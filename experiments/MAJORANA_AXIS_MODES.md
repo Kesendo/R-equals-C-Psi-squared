@@ -1,11 +1,15 @@
 <!-- QUARTER-CURRENT -->
 # N=4 axis-mode coefficient census under R parity
 
-Current reading: the script reports a finite operator-basis coefficient census,
-including `94+2` leakage rather than the predicted 96-row layer.  R-parity of an
-operator-space subspace does not make each Liouvillian eigenvector individually
-self-conjugate or Pi-fixed. A separate full-spectrum match has 14 F1-fixed eigenvalues
-and 121 two-member F1 orbits; that orbit census is not the 18-entry silent bin.
+Current reading: the script reports a finite operator-basis coefficient census.
+Its 94 modes on the line Re λ = −Σγ and its 18 at λ = −Σγ are the exact counts at
+its parameters, the 18 being the multiplicity of that eigenvalue; the strings of
+XY weight N/2 are not the line, and the gaps to them, 2 of 96 at N = 4 and 552 of
+1,280 at N = 6, are not leakage
+([The Centre Line across the Light](THE_CENTRE_LINE_ACROSS_THE_LIGHT.md), where
+the cluster at |Im λ| ≈ 2.224 below is also read: a conjugate pair of line modes
+whose frequency the light pulls in second order). R-parity of an operator-space subspace does
+not make each Liouvillian eigenvector individually self-conjugate or Pi-fixed.
 
 <!-- QUARTER-HISTORICAL -->
 **Historical record:** the Majorana and self-conjugacy narrative below records
@@ -130,9 +134,8 @@ Majorana self-conjugacy are separate vector claims and are not proved here.
 
 **Silent count = multiplicity of the eigenvalue (−σ, 0) in L:**
 
-- N=4: this axis selection reports 18 silent entries. The independent full
-  F1 matching reports 14 fixed eigenvalues and 121 two-member orbits, so the
-  18-entry basis census must not be identified with the fixed-orbit count.
+- N=4: 18 silent entries, the exact multiplicity of the eigenvalue −σ on this
+  chain; the other 238 eigenvalues form 119 two-member F1 orbits.
 - N=6: 0 silent modes. The fixed point exists geometrically at (−σ, 0), but no L-eigenvalue happens to coincide with it. The richer many-body spectrum at N=6 (three positive single-particle energies {±1.802, ±1.247, ±0.445}) spreads eigenmodes away from exact Im=0 inside the axis layer.
 
 The scalar center is present at every N. Whether the spectrum contains that

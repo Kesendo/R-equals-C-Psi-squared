@@ -1,0 +1,10 @@
+The C# exact centre-line counter (compute/RCPsiSquared.Diagnostics/Foundation/CentreLineExactCount.cs via SelfMirrorObject),
+a second implementation of the method of simulations/centre_line_across_the_light.py section (A): the Heisenberg chain
+at N = 4 in the spin convention (J/4) sum sigma.sigma, so --J 4 is the Pauli coupling J = 1, uniform gamma.
+
+$ dotnet run --project compute/RCPsiSquared.Cli -- inspect --root selfmirror --N 4 --htype heisenberg --J 4 --gamma 0.05
+└── the object itself: conjugate-composite fixed line  —  152 modes at Re λ = −σ are fixed by λ ↦ −2σ − conj(λ). 14 of them also have Im λ = 0 and are fixed by the linear F1 map λ ↦ −2σ − λ, whose fixed-point equation is λ = −σ; the other 138 sit on the line at Im λ ≠ 0 and pair with their conjugates. Counted exactly: a Gaussian-integer characteristic polynomial per connected block of L, roots on the line by Sturm sequences, none rounded.  [stored]
+
+$ dotnet run --project compute/RCPsiSquared.Cli -- inspect --root selfmirror --N 4 --htype heisenberg --J 4 --gamma 1
+└── the object itself: conjugate-composite fixed line  —  90 modes at Re λ = −σ are fixed by λ ↦ −2σ − conj(λ). 20 of them also have Im λ = 0 and are fixed by the linear F1 map λ ↦ −2σ − λ, whose fixed-point equation is λ = −σ; the other 70 sit on the line at Im λ ≠ 0 and pair with their conjugates. Counted exactly: a Gaussian-integer characteristic polynomial per connected block of L, roots on the line by Sturm sequences, none rounded.  [stored]
+

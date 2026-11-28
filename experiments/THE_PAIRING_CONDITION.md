@@ -387,9 +387,10 @@ unbroken-to-broken transition of the standard passive PT picture, two rates
 splitting to σ ∓ δ. On the XY chains most departures, counted at γ = 10⁻⁶, are
 consistent with the standard thresholdless breaking of a degenerate eigenvalue of
 mixed sign; on the
-Heisenberg chain 4 modes leave at once and 4 more at the first collision. Later
-collisions, and returns to the centre at strong dephasing, are not tracked
-here. On
+Heisenberg chain 4 modes leave at once and 4 more at the first collision. The
+later collisions, and the return to the centre under strong light, are tracked
+for the Heisenberg chain in [The Centre Line across the Light](THE_CENTRE_LINE_ACROSS_THE_LIGHT.md);
+on the XY chains they are not tracked. On
 a degenerate eigenvalue only the inertia (n₊, n₋) of the form on the whole
 eigenspace is invariant, and by Krein's rule a small perturbation releases at
 most 2·min(n₊, n₋) of its modes; a definite eigenspace releases none. At γ = 0

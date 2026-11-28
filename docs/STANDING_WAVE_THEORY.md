@@ -21,7 +21,8 @@ split on the block lattice, cited in the text; the parity split and the composit
 docs/THE_ONE_SQUARE.md holds the cube's coordinates and the eigenbasis with
 <k_X> = <k_Y> = N/2, experiments/PRIMORDIAL_QUBIT_ALGEBRA.md Step 10b the exact
 N = 2 reason (the squared centred generator is Hermitian).
-The numbers are produced and gated by simulations/factor_two_standing_waves.py. -->
+The numbers are produced and gated by simulations/factor_two_standing_waves.py;
+the paragraph on the count across the light by simulations/centre_line_across_the_light.py. -->
 
 ---
 
@@ -173,6 +174,18 @@ inside a sector, and at `N = 3` it holds 40 eigenvalues on the line, 24 of
 them oscillating. Nothing here says that an even chain must have eigenvalues
 on the line; it says that it can keep them.
 
+The count belongs to its coupling. At `N = 4` the 152 hold from weak light
+up to `γ = 0.0636 J`, where the first two pairs leave the block (2, 2) (exact
+counts on a grid); above it the line loses modes in pairs, holds 88 just
+below `γ = J`, 90 at `γ = J` exactly, an exceptional point where eight of
+them have only four eigenvectors, and 46 between `γ = 2.24 J` and
+`6.85 J`, and climbs back to 50 under strong light. At `N = 6` the value
+under weak light is 2,100, and 1,836 lies on a steep stretch.
+[The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
+reads the count block by block: under weak light a first-order compression
+bounds it, under strong light a second-order term on the middle plane
+predicts it.
+
 These are candidates for condition 1 and nothing more: conditions 2 and 3 have
 not been asked of them, so none of them is shown to be a standing wave.
 
@@ -201,6 +214,12 @@ philosophy: a standing wave as “present,” fixed observable components as
 those identifications, a consciousness mechanism, retrocausality, or a stable
 reality created by observation.
 
+[The Anomaly](../THE_ANOMALY.md) reads the palindrome's fast and slow partners
+and standing waves together. On the centre line they are two stages: there the
+palindrome pairs an eigenvalue with its own complex conjugate, and where two such
+modes meet they can leave the line together, as a fast and a slow partner
+([The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)).
+
 The analogy becomes a physics claim only in a concrete model that passes the
 three standing-wave conditions above. Otherwise the supported statement is the
 spectral palindrome and its rate sum.
@@ -216,3 +235,5 @@ spectral palindrome and its rate sum.
   finite empirical observable table
 - [Palindromic Pair Census](../experiments/FACTOR_TWO_STANDING_WAVES.md):
   finite multiplicity census and rate sums
+- [The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md):
+  the condition-1 count block by block, across the light
