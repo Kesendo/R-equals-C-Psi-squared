@@ -75,6 +75,9 @@ only shows its strengths is not a theory
 If you work with neural networks: [Neural Palindrome](docs/neural/README.md)
 (no quantum prerequisites).
 
+If you work with NMR or MRI: [the textbook relaxation of a spin-3/2 nucleus, as we recall it, row by row beside our reading](experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-handshake-with-nmr),
+and [published rates at three agarose concentrations against the mean-rate identity](experiments/SODIUM_ONE_POOL_OR_MORE.md).
+
 ---
 
 ## 1. One equation governs the spectrum
@@ -377,7 +380,7 @@ Full list in [Predictions](docs/PREDICTIONS.md) and [What We Got Wrong](docs/WEA
 
 ## Repository structure
 
-`docs/` proofs and synthesis · `experiments/` ~230 tested results and null results · `hypotheses/` tier-labeled speculation · `reflections/` synthesis arcs · `simulations/` the Python `framework/` cockpit plus ~1,000 one-shot scripts · `compute/` the C# layers (Core = typed F-claims; Compute = eigendecomposition N=2–8; Propagate = RK4 / matrix-free to N=15; plus Diagnostics, Cli, Runtime) · `data/` IBM measurement data · `recovered/` five early documents restored from git, kept for honesty.
+`docs/` proofs and synthesis · `experiments/` ~260 tested results and null results · `hypotheses/` tier-labeled speculation · `reflections/` synthesis arcs · `simulations/` the Python `framework/` cockpit plus ~1,150 one-shot scripts · `compute/` the C# layers (Core = typed F-claims; Compute = eigendecomposition N=2–8; Propagate = RK4 / matrix-free to N=15; plus Diagnostics, Cli, Runtime; [MirrorWorld](compute/MirrorWorld/README.md) = the sober base and its instruments, `help` lists its run modes) · `data/` IBM hardware data, and values read off three figures of [Simon Reichert's sodium NMR thesis](data/reichert2024_sodium_agarose/README.md) · `recovered/` five early documents restored from git, kept for honesty.
 
 The framework itself lives in Markdown; Python and C# are view-layers operationalising it. The typed C# Core (`compute/RCPsiSquared.Core/`) has been the active development front since 2026-04-30. Live introspection: start with `dotnet run --project compute/RCPsiSquared.Cli -- inspect --root world --max-depth 2` (the whole object manager: roots, claims, confirmations, open arcs), `--root glossary` for the house terms, `--root symphony` for one system read by every lens at once.
 

@@ -3,6 +3,13 @@ using MirrorWorld;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;   // dots, not commas
 
+// ---- run mode "help": every run mode with one line (RunModes; RunModesTests holds that list against this dispatch) ----
+if (args.Length > 0 && args[0] == "help")
+{
+    foreach (var line in RunModes.Lines()) Console.WriteLine(line);
+    return;
+}
+
 // ---- run mode "neural": the conditional F36/F37 matrix identity ----
 if (args.Length > 0 && args[0] == "neural")
 {
@@ -2993,7 +3000,7 @@ if (args.Length > 0 && args[0] == "theodolite")
 
 if (args.Length > 0)
 {
-    Console.Error.WriteLine($"unknown run mode '{args[0]}'");
+    Console.Error.WriteLine($"unknown run mode '{args[0]}' (help lists every mode)");
     Environment.ExitCode = 2;
     return;
 }
