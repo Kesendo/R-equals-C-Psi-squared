@@ -2403,14 +2403,18 @@ List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].
     : new List<string[]> { a.Skip(from).ToArray() };
 (int N, List<(PauliString Term, long Coefficient)> H, List<(int Site, string Kind, long Rate)> Jumps) ParseSettingLine(string[] p, string defaultJump)
 {
+    // a number past the 64-bit integers is refused like any other malformed entry, not thrown past the door's catch
+    static long Integer(string s) { try { return long.Parse(s); } catch (OverflowException) { throw new ArgumentException($"{s} lies past the 64-bit integers"); } }
     if (p.Length < 3 || p.Length > 4) throw new ArgumentException("N BONDS RATES [JUMP]");
-    int n = int.Parse(p[0]);
+    long sites0 = Integer(p[0]);
+    if (sites0 < 1 || sites0 > PauliString.MaxSites) throw new ArgumentException($"N = {sites0}: a line takes 1 to {PauliString.MaxSites} sites");
+    int n = (int)sites0;
     var h = new List<(PauliString, long)>();
     foreach (var q in p[1].Split(',').Select(t => t.Split(':')))
     {
         if (q.Length != 2) throw new ArgumentException($"bond {string.Join(":", q)}: TEMPLATE:COEFFICIENT");
         if (q[0].Length == 0 || q[0].Length > n) throw new ArgumentException($"template {q[0]}: 1 to {n} letters");
-        long c = long.Parse(q[1]);
+        long c = Integer(q[1]);
         foreach (var placed in LetterCube.ChainTerms(new[] { q[0] }, n)) h.Add((placed, c));
     }
     var kinds = (p.Length > 3 ? p[3] : defaultJump).Split('+');
@@ -2424,7 +2428,7 @@ List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].
         var r = sites[l].Split('/');
         if (r.Length != kinds.Length) throw new ArgumentException($"site {l}: {r.Length} rates for {kinds.Length} jump kinds ({string.Join("+", kinds)})");
         for (int j = 0; j < kinds.Length; j++)
-            if (long.Parse(r[j]) is var v && v != 0) jumps.Add((l, kinds[j], v));
+            if (Integer(r[j]) is var v && v != 0) jumps.Add((l, kinds[j], v));
     }
     return (n, h, jumps);
 }

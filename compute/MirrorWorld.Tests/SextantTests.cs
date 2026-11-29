@@ -872,4 +872,267 @@ public class SextantTests
         Assert.Equal(new BigInteger(4), word.TraceRe);
         Assert.True(word.TraceIm.IsZero);
     }
+
+    // ---- the input side: integers, a ceiling, and what a rate's size can move ----
+
+    // A setting is held in long, so its integers are bounded before anything is built. Without the ceiling, the hopping
+    // pair with a Z field and Z light on both sites, H at 2^61, reads Witnessed by the reflection rho -> X⊗X·rho, since -8·2^61
+    // wraps to 0 in long and the Hamiltonian part is gone, where at coefficient 1 it reads Obstructed by F158's odd word
+    // Tr(H·ZI), and a word's trace only scales with H.
+    [Fact]
+    public void A_Setting_Past_The_Ceiling_Is_Refused()
+    {
+        var Z = LetterCube.LetterMatrix('Z');
+        const long big = 1L << 61;
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            Sextant.Setting.Chain(2, new[] { ("XX", big), ("YY", big), ("Z", big) }, Every(2, Z, 1)));
+        var unit = Sextant.Decide(Sextant.Setting.Chain(2, new[] { ("XX", 1L), ("YY", 1L), ("Z", 1L) }, Every(2, Z, 1)));
+        Assert.Equal(Sextant.Palindrome.Obstructed, unit.Kind);
+        Assert.StartsWith("F158, the end count: Tr(H·ZI) is not zero", unit.Detail);
+        // the wrapped generator is the one without H, which reads Witnessed by rho -> X⊗X·rho
+        var bare = Sextant.Decide(Sextant.Setting.Chain(2, Array.Empty<(string, long)>(), Every(2, Z, 1)));
+        Assert.Equal("Reflection: I -> X, X -> I, Y -> iZ, Z -> -iY (c = 4)", bare.Detail);
+    }
+
+    // At the ceiling the integers are still exact, judged in BigInteger: N = 6, the largest 4^N, a Heisenberg chain
+    // with the ZZ of bond 0 listed twice and Z light at unequal rates, with input sum 32, scaled by MaxInputSum/32 so
+    // that its input sum is MaxInputSum exactly. Every entry of four times its Hamiltonian part and of four times its
+    // dissipator is that factor times the entry at 32, and so is minus twice the trace of four times the dissipator,
+    // which one Ask reports, 2^59; R still reflects. Raising the ceiling to 2^50 wraps that trace and fails here. The
+    // sums inside Ask are not reported, and that they stay below 2^63 for every setting under the ceiling is the
+    // derivation in Setting, not this test.
+    [Fact]
+    public void At_The_Ceiling_The_Generator_Is_Still_Exact()
+    {
+        const int n = 6;
+        var Z = LetterCube.LetterMatrix('Z');
+        var bonds = new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L), ("ZZIIII", 1L) };
+        var rates = new long[] { 1, 1, 1, 1, 2, 2 };
+        Sextant.Setting Scaled(long k, long extra) => Sextant.Setting.Chain(n, bonds.Select(b => (b.Item1, k * b.Item2)),
+            rates.Select((r, l) => (l, Z, k * r + (l == 0 ? extra : 0))));
+        long factor = Sextant.Setting.MaxInputSum / 32;
+        var unit = Scaled(1, 0);
+        var top = Scaled(factor, 0);
+        foreach (var (a, b) in new[] { (unit.HamiltonianTimesFour, top.HamiltonianTimesFour), (unit.DissipatorTimesFour, top.DissipatorTimesFour) })
+        {
+            Assert.Equal(a.Keys.OrderBy(k => (k.Row.X, k.Row.Z, k.Col.X, k.Col.Z)), b.Keys.OrderBy(k => (k.Row.X, k.Row.Z, k.Col.X, k.Col.Z)));
+            foreach (var (key, v) in a)
+                Assert.True(new BigInteger(b[key].Re) == factor * new BigInteger(v.Re) && new BigInteger(b[key].Im) == factor * new BigInteger(v.Im), $"{key}");
+        }
+        var r = LetterCube.TableMoves(n).Single(m => m.Name.StartsWith("R,"));
+        var (low, high) = (Sextant.Ask(unit, r), Sextant.Ask(top, r));
+        Assert.Equal((Sextant.Verdict.Reflection, Sextant.Verdict.Reflection), (low.Verdict, high.Verdict));
+        Assert.Equal(new BigInteger(1L << 18), new BigInteger(low.MinusTwoTraceTimesFour));
+        Assert.Equal(factor * new BigInteger(low.MinusTwoTraceTimesFour), new BigInteger(high.MinusTwoTraceTimesFour));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Scaled(factor, 1));
+    }
+
+    // With every jump a Pauli letter at a positive rate, whether the spectrum pairs does not move with the sizes of the
+    // rates, nor does the end count's verdict: F158's two ends do not see the rates inside the open orthant (section (f3)
+    // of docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md), and the end count is handed the letters alone. In the four
+    // settings here neither the answer nor the reader that gives it moves. The search reads the rates, and so do the
+    // theodolite and the traces. With one letter on each lit site, what a uniform map of the closure must do to the
+    // dephasing there involves no rate, so the search finds the same maps at every positive profile, asserted here for
+    // the first case; with several letters on one site the heights of the letters coincide or not by equalities among
+    // the rates, and the maps it finds move while the answer does not. Each
+    // setting is read at two profiles, the second with unequal rates where it has several sites lit, and the two lines
+    // agree up to c, which is 2σ at both. For the three cases the end count reads, a pin rather than evidence, since no
+    // rate reaches the count; the first case, read by the search, is evidence that its maps do not move. The control
+    // that can fail is the zero rate below.
+    [Fact]
+    public void The_Answer_Does_Not_Move_With_The_Sizes_Of_Positive_Rates()
+    {
+        var X = LetterCube.LetterMatrix('X'); var Y = LetterCube.LetterMatrix('Y'); var Z = LetterCube.LetterMatrix('Z');
+        var zzxi = new[] { (PauliString.Parse("ZZ"), 1L), (PauliString.Parse("XI"), 1L) };
+        var cases = new (Func<long[], Sextant.Setting> Make, long[] One, long[] Other)[]
+        {
+            (r => Heisenberg(3, r.Select((x, l) => (l, Z, x))), new long[] { 1, 1, 1 }, new long[] { 2, 7, 3 }),
+            (r => Sextant.Setting.Chain(2, new[] { ("XX", 1L), ("YY", 1L), ("Z", 1L) }, r.Select((x, l) => (l, Z, x))),
+                new long[] { 1, 1 }, new long[] { 2, 9 }),
+            (r => Sextant.Setting.Chain(2, new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L) },
+                    new[] { (0, X, r[0]), (0, Y, r[1]), (0, Z, r[2]), (1, X, r[3]), (1, Y, r[4]), (1, Z, r[5]) }),
+                new long[] { 1, 1, 1, 1, 1, 1 }, new long[] { 2, 3, 5, 7, 1, 4 }),
+            (r => new Sextant.Setting(2, zzxi, new[] { (1, X, r[0]) }), new long[] { 5 }, new long[] { 2 }),
+        };
+        var readers = new List<string>();
+        foreach (var (make, one, other) in cases)
+        {
+            var (a, b) = (Sextant.Decide(make(one)), Sextant.Decide(make(other)));
+            Assert.Equal(a.Kind, b.Kind);
+            Assert.Contains($"c = {2 * one.Sum()}", a.Detail);
+            Assert.Equal(a.Detail.Replace($"c = {2 * one.Sum()}", $"c = {2 * other.Sum()}"), b.Detail);
+            readers.Add(a.Detail[..a.Detail.IndexOf(' ')]);
+        }
+        // the cases are read by the search, through an element of the closure, and by three of the end count's readings,
+        // the odd word, the two counts and a colouring
+        Assert.Equal(new[] { "Reflection:", "F158,", "F158,", "F158," }, readers);
+        Assert.Contains("(BrokenByWord;", Sextant.Decide(cases[1].Make(cases[1].One)).Detail);
+        Assert.Contains("(BrokenByCount;", Sextant.Decide(cases[2].Make(cases[2].One)).Detail);
+        Assert.Contains("(PalindromeByColour;", Sextant.Decide(cases[3].Make(cases[3].One)).Detail);
+        // the search's maps: the same at both profiles with one letter on each lit site (the first case); with X, Y and
+        // Z on each site (the third), every map found is a copy, and at rate 1 everywhere it finds copies that the
+        // unequal rates take away
+        List<(string, Sextant.Verdict)> Maps(Sextant.Setting s) => Sextant.Search(s).Select(f => (f.Map.Describe(), f.Reading.Verdict)).ToList();
+        Assert.Equal(Maps(cases[0].Make(cases[0].One)), Maps(cases[0].Make(cases[0].Other)));
+        var (even, uneven) = (Maps(cases[2].Make(cases[2].One)), Maps(cases[2].Make(cases[2].Other)));
+        Assert.All(even, m => Assert.Equal(Sextant.Verdict.Copy, m.Item2));
+        Assert.Subset(even.ToHashSet(), uneven.ToHashSet());
+        Assert.NotEmpty(even.Except(uneven));
+    }
+
+    // A zero rate is another setting: the jump leaves the end count, a site with no other jump is no longer watched, and
+    // the answer can turn. F158's gate 10b, the fence on γ_l > 0 in docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md: a ZZ
+    // bond with an X field on site 0 and X light on both sites is broken while both rates are on, by the odd word
+    // Tr(H·XI), and pairs the moment site 0 is no longer watched, the string IZ a colouring; site 1 unwatched instead
+    // keeps the word, and the answer stays.
+    [Fact]
+    public void A_Zero_Rate_Is_Another_Setting()
+    {
+        var X = LetterCube.LetterMatrix('X');
+        var zzxi = new[] { (PauliString.Parse("ZZ"), 1L), (PauliString.Parse("XI"), 1L) };
+        Sextant.Decision At(long r0, long r1) => Sextant.Decide(new Sextant.Setting(2, zzxi, new[] { (0, X, r0), (1, X, r1) }));
+        foreach (var (r0, r1) in new[] { (3L, 5L), (1L, 5L), (3L, 0L) })
+        {
+            var d = At(r0, r1);
+            Assert.Equal(Sextant.Palindrome.Obstructed, d.Kind);
+            Assert.StartsWith("F158, the end count: Tr(H·XI) is not zero, XI a jump on site 0;", d.Detail);
+        }
+        var dark = At(0, 5);
+        Assert.Equal(Sextant.Palindrome.Witnessed, dark.Kind);
+        Assert.StartsWith("F158, the end count: the Pauli string IZ commutes with every Pauli string of H", dark.Detail);
+    }
+
+    // A qubit under loss and Z light at once, on its own: for loss at a and Z light at b its eigenvalues are 0, -a/2 - 2b
+    // twice and -a, so at a > 0 it pairs only where b = 0 (at a = 0 it is Z light alone, which pairs), and the third
+    // trace of M is (3/2)·a²·b; the sextant reads it as
+    // Tr((16M)^3) = 6144·a²·b modulo each prime, here at four rate pairs, the last the rates of T₁ = 87.3 µs and T₂ = 61.0 µs
+    // in inverse seconds. Loss leaves F158 out, so this trace is what makes a Z rate whose error bar holds zero two
+    // settings for this qubit.
+    [Fact]
+    public void A_Lone_Qubit_Under_Loss_And_Z_Light_Pairs_Only_Without_The_Z_Light()
+    {
+        var Z = LetterCube.LetterMatrix('Z');
+        Sextant.Setting Qubit(long a, long b) => new Sextant.Setting(1, Array.Empty<(PauliString, long)>(),
+            new[] { (0, LetterCube.Lowering, a), (0, Z, b) });
+        foreach (var (a, b) in new[] { (1L, 1L), (3L, 7L), (2L, 5L), (11455L, 5333L) })
+        {
+            foreach (long p in ModP.Primes)
+            {
+                var third = Sextant.CentredTracesModP(Qubit(a, b), 3, p).Single(x => x.Power == 3).Trace;
+                Assert.Equal((long)(new BigInteger(6144) * a * a * b % p), third);
+            }
+            Assert.Equal(Sextant.Palindrome.Obstructed, Sextant.Decide(Qubit(a, b)).Kind);
+        }
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Qubit(1, 0)).Kind);
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Qubit(11455, 0)).Kind);
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Qubit(0, 3)).Kind);
+    }
+
+    // At the polarization z∞ = 0, cooling and heating at one rate r are X and Y light at r/2 each, exactly: σ⁻ρσ⁺ +
+    // σ⁺ρσ⁻ is (XρX + YρY)/2 and σ⁺σ⁻ + σ⁻σ⁺ is the identity, so the two dissipators are one matrix, compared here entry
+    // by entry. Beside Z light the site then carries all three letters, no string anticommutes with them all, the far
+    // end is empty while the near end holds the identity, and with every jump a Pauli letter the spectrum does not pair
+    // at any H (F158); typed as letters, the end count reads it, here at one H.
+    [Fact]
+    public void At_Zero_Polarization_Cooling_And_Heating_Are_X_And_Y_Light()
+    {
+        var X = LetterCube.LetterMatrix('X'); var Y = LetterCube.LetterMatrix('Y'); var Z = LetterCube.LetterMatrix('Z');
+        var bonds = new[] { ("XX", 3L), ("YY", 3L), ("ZZ", 1L) };
+        var bath = Sextant.Setting.Chain(2, bonds, new[] { (0, LetterCube.Lowering, 4L), (0, LetterCube.Raising, 4L), (1, LetterCube.Lowering, 6L), (1, LetterCube.Raising, 6L) });
+        var light = Sextant.Setting.Chain(2, bonds, new[] { (0, X, 2L), (0, Y, 2L), (1, X, 3L), (1, Y, 3L) });
+        static bool Same(Sextant.Setting a, Sextant.Setting b) => a.DissipatorTimesFour.Count == b.DissipatorTimesFour.Count
+            && a.DissipatorTimesFour.All(kv => b.DissipatorTimesFour.TryGetValue(kv.Key, out var v) && v == kv.Value);
+        Assert.True(Same(bath, light));
+        // the control: cooling and heating at unequal rates on site 0 are no such pair of letters
+        var unequal = Sextant.Setting.Chain(2, bonds, new[] { (0, LetterCube.Lowering, 4L), (0, LetterCube.Raising, 2L), (1, LetterCube.Lowering, 6L), (1, LetterCube.Raising, 6L) });
+        Assert.False(Same(unequal, light));
+        var withZ = Sextant.Decide(Sextant.Setting.Chain(2, bonds, new[] { (0, X, 2L), (0, Y, 2L), (0, Z, 1L), (1, X, 3L), (1, Y, 3L), (1, Z, 5L) }));
+        Assert.Equal(Sextant.Palindrome.Obstructed, withZ.Kind);
+        Assert.StartsWith("F158, the end count:", withZ.Detail);
+        Assert.Contains("(BrokenByCount;", withZ.Detail);
+    }
+
+    // Under cooling and heating the sizes count. On the triangle with XX + YY on two bonds and XY - YX on the third,
+    // whose three hops have one modulus and a flux of a quarter turn, F137's law is exact: the spectrum pairs exactly at
+    // one ratio of cooling to heating on every site with a jump or where two sites share one rate point (cooling,
+    // heating). Rate points (2, 1), (3, 1), (5, 1) do not pair, the seventh trace ruling it out where the fifth is silent
+    // on their line, and with the second rounded onto the first they pair; so do (2, 1), (5, 4), (2, 1), where sites 0
+    // and 2 share a point. The theodolite reads each pairing as the swap of the two sites that share it. The law's
+    // other case, one ratio on every site, is SextantFluxAreaTests' decision test.
+    [Fact]
+    public void On_The_Equal_Triangle_Two_Rate_Points_Rounded_Together_Pair()
+    {
+        var triangle = new[] { ("XXI", 1L), ("YYI", 1L), ("IXX", 1L), ("IYY", 1L), ("YIX", 1L), ("XIY", -1L) }
+            .Select(x => (PauliString.Parse(x.Item1), x.Item2)).ToList();
+        Sextant.Decision At(long[] cool, long[] heat) => Sextant.Decide(new Sextant.Setting(3, triangle,
+            Enumerable.Range(0, 3).SelectMany(l => new[] { (l, LetterCube.Lowering, cool[l]), (l, LetterCube.Raising, heat[l]) })));
+        var apart = At(new long[] { 2, 3, 5 }, new long[] { 1, 1, 1 });
+        Assert.Equal(Sextant.Palindrome.Obstructed, apart.Kind);
+        Assert.StartsWith("Tr(M^7) is not zero", apart.Detail);
+        var met01 = At(new long[] { 2, 2, 5 }, new long[] { 1, 1, 1 });
+        Assert.Equal(Sextant.Palindrome.Witnessed, met01.Kind);
+        Assert.Contains("relabelled l -> [1, 0, 2]", met01.Detail);
+        var met02 = At(new long[] { 2, 5, 2 }, new long[] { 1, 4, 1 });
+        Assert.Equal(Sextant.Palindrome.Witnessed, met02.Kind);
+        Assert.Contains("relabelled l -> [2, 1, 0]", met02.Detail);
+    }
+
+    // A locus of H: the Heisenberg chain of three sites with two nonzero bonds J₁ and J₂, Z light on the middle site, an
+    // X field on site 0 and a Y field on site 2, pairs exactly where one of the two fields is zero, or where the two have
+    // one magnitude and J₁ = J₂, by the proposition on the triangle's palindromic locus at N = 3 in
+    // docs/proofs/PROOF_ONE_DEPHASED_SEAT.md (the path is its triangle with J_uv = 0, the one zero coupling the
+    // proposition allows, so e₂ = J₁·J₂ is not zero and class C is out): class B at one magnitude and equal bonds, its element the swap of the two end sites times
+    // (n·σ)^⊗3 with n on a bisector of x and y, which the end count finds; class A, a colouring, with one field zero,
+    // which the search finds first, at any two nonzero bonds by the proposition (here at J₂ = 1 and 2). At two unequal
+    // nonzero magnitudes, or at one magnitude on unequal bonds, the two counts differ. Each class at more than one rate
+    // on the middle site. A rounding that makes two magnitudes or two bonds equal or unequal, or a small field zero,
+    // moves the answer; a bond rounded to zero leaves the proposition, and with J₁ = 0 the fields 1 and 2 pair through
+    // the colouring XYY.
+    [Fact]
+    public void On_The_Path_Two_Fields_Pair_At_One_Magnitude_On_Equal_Bonds_Or_With_One_Of_Them_Zero()
+    {
+        var Z = LetterCube.LetterMatrix('Z');
+        Sextant.Decision At(long x, long y, long rate, long j2 = 1, long j1 = 1) => Sextant.Decide(new Sextant.Setting(3,
+            new[] { ("XXI", j1), ("YYI", j1), ("ZZI", j1), ("IXX", j2), ("IYY", j2), ("IZZ", j2), ("XII", x), ("IIY", y) }
+                .Select(t => (PauliString.Parse(t.Item1), t.Item2)), new[] { (1, Z, rate) }));
+        foreach (var (x, y, rate) in new[] { (1L, 1L, 1L), (5L, 5L, 3L), (-2L, 2L, 1L) })
+        {
+            var d = At(x, y, rate);
+            Assert.Equal(Sextant.Palindrome.Witnessed, d.Kind);
+            Assert.Contains("(PalindromeByElement;", d.Detail);
+        }
+        // the element printed at (1, 1) is the swap of sites 0 and 2 times (X + Y) on every site: the product, half the
+        // sum of III, XIX, YIY and ZIZ times the eight strings of X and Y, computed string by string, times two
+        var twice = new Dictionary<string, (long, long)>();
+        foreach (var p in new[] { "III", "XIX", "YIY", "ZIZ" })
+            foreach (var q in from a in "XY" from b in "XY" from c in "XY" select $"{a}{b}{c}")
+            {
+                var (s, k) = PauliString.Multiply(PauliString.Parse(p), PauliString.Parse(q));
+                var unit = (((k % 4) + 4) % 4) switch { 0 => (1L, 0L), 1 => (0L, 1L), 2 => (-1L, 0L), _ => (0L, -1L) };
+                var old = twice.TryGetValue(s.ToString(3), out var o) ? o : (0L, 0L);
+                twice[s.ToString(3)] = (old.Item1 + unit.Item1, old.Item2 + unit.Item2);
+            }
+        var printed = new Dictionary<string, (long, long)>
+        {
+            ["IXI"] = (2, 0), ["YXX"] = (2, 0), ["YYX"] = (2, 0), ["IYI"] = (2, 0),
+            ["XYY"] = (2, 0), ["ZYZ"] = (-2, 0), ["ZXZ"] = (-2, 0), ["XXY"] = (2, 0),
+        };
+        Assert.Equal(printed.OrderBy(kv => kv.Key), twice.Where(kv => kv.Value != (0, 0)).OrderBy(kv => kv.Key));
+        Assert.Contains("W = IXI + YXX + YYX + IYI + XYY - ZYZ - ZXZ + XXY,", At(1, 1, 1).Detail);
+        foreach (var (x, y, rate, j2) in new[] { (1L, 0L, 1L, 1L), (0L, 3L, 2L, 1L), (1L, 0L, 1L, 2L), (0L, 3L, 1L, 2L) })
+        {
+            var d = At(x, y, rate, j2);
+            Assert.Equal(Sextant.Palindrome.Witnessed, d.Kind);
+            Assert.StartsWith("Reflection:", d.Detail);
+        }
+        foreach (var (x, y, rate, j2) in new[] { (1L, 2L, 1L, 1L), (5L, 4L, 3L, 1L), (1L, 1L, 1L, 2L), (3L, -3L, 2L, 2L) })
+        {
+            var d = At(x, y, rate, j2);
+            Assert.Equal(Sextant.Palindrome.Obstructed, d.Kind);
+            Assert.Contains("(BrokenByCount;", d.Detail);
+        }
+        var apart = At(1, 2, 1, j2: 1, j1: 0);
+        Assert.Equal(Sextant.Palindrome.Witnessed, apart.Kind);
+        Assert.StartsWith("F158, the end count: the Pauli string XYY commutes with every Pauli string of H", apart.Detail);
+    }
 }

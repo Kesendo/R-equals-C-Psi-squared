@@ -160,7 +160,7 @@ public class SextantFluxAreaTests
         Assert.Contains("Tr(M^7)", decided.Detail);
         // one ratio pairs: the reading must not stand in the way of a witness
         var oneRatio = Sextant.Decide(new Sextant.Setting(3, UnitTriangle(), Bath(new long[] { 2, 4, 6 }, new long[] { 1, 2, 3 })));
-        Assert.NotEqual(Sextant.Palindrome.Obstructed, oneRatio.Kind);
+        Assert.Equal(Sextant.Palindrome.Witnessed, oneRatio.Kind);
     }
 
     [Fact]

@@ -396,6 +396,26 @@ public sealed class Sextant : GameObject
         public IReadOnlyDictionary<(PauliString Row, PauliString Col), Gauss> HamiltonianTimesFour { get; }
         public IReadOnlyDictionary<(PauliString Row, PauliString Col), Gauss> DissipatorTimesFour { get; }
 
+        // The integer ceiling of a setting, beside EndCount's MaxCoefficient and the MaxCoupling of BlindSeat and
+        // GreyRoom. A setting's input sum W is the sum of |coefficient| over the terms of H and of |rate|·|K|² over the
+        // jumps K, |K|² the sum of the squared moduli of a jump's four entries, and W may not pass MaxInputSum. A jump
+        // at rate zero adds nothing to W and needs no bound of its own: its entries are multiplied with each other
+        // before the rate, and in unchecked long a wrapped product times zero is still zero. What the sextant computes
+        // from a setting in unchecked long then stays inside it: every entry of four times the generator is at most 8W
+        // in modulus, its trace times four at most 8·4^N·W, and the largest sum Ask forms, -4^N·v̄ + 2·Tr on the
+        // diagonal, at most 24·4^N·W, below 2^63 at N = 6 for every W below 2^48/3; the odd traces sum entries reduced
+        // modulo a prime and a trace that stays below 8·4^N·W, and the theodolite's site matrices, built from the same
+        // integers in a turned frame, stay below 2^9·W; the fifth trace off the triangles is read in BigInteger, and
+        // the end count holds its own ceiling, 2^62, above this one. The colour readers multiply inputs with each other
+        // in checked arithmetic and step aside where a product would not fit, so inside the ceiling a large setting can
+        // fall to a later reader. A wrapped entry is another generator, and the readers answer for it: without the
+        // ceiling, the hopping pair with a Z field and Z light on both sites, H at 2^61, reads Witnessed by the
+        // reflection rho -> X⊗X·rho, since -8·2^61 wraps to 0 and the Hamiltonian part is gone, where at coefficient 1
+        // F158's odd word Tr(H·ZI) is not zero, and a word's trace only scales with H. A false no is as constructible,
+        // a wrapped entry reduced modulo a prime, and is not shown. Intertwines multiplies the generator by a sandwich
+        // sum's entries, which a setting does not bound.
+        public const long MaxInputSum = 1L << 46;
+
         public Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps)
         {
             if (n < 1 || n > 6) throw new ArgumentOutOfRangeException(nameof(n), n, "1 to 6 sites (4^n strings)");
@@ -407,6 +427,17 @@ public sealed class Sextant : GameObject
                 if (((term.X | term.Z) & ~inside) != 0) throw new ArgumentException($"a term of H reaches past site {n - 1}", nameof(h));
             foreach (var (site, _, _) in Jumps)
                 if (site < 0 || site >= n) throw new ArgumentOutOfRangeException(nameof(jumps), site, $"sites run from 0 to {n - 1}");
+            var sum = BigInteger.Zero;
+            foreach (var (_, c) in H) sum += BigInteger.Abs(c);
+            foreach (var (_, jump, rate) in Jumps)
+            {
+                var square = BigInteger.Zero;
+                foreach (var e in jump) square += (BigInteger)e.Re * e.Re + (BigInteger)e.Im * e.Im;
+                sum += BigInteger.Abs(rate) * square;
+            }
+            if (sum > MaxInputSum)
+                throw new ArgumentOutOfRangeException(null, sum,
+                    $"the sum of |coefficient| over the terms of H and of |rate|·|K|² over the jumps K passes {MaxInputSum}");
             var lh = new Dictionary<(PauliString, PauliString), Gauss>();
             foreach (var s in LetterCube.Strings(n))
                 foreach (var (t, c) in H)
