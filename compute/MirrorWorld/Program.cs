@@ -2390,22 +2390,25 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "tilted")
     return;
 }
 
-// A setting of one's own, one line, shared by sextant decide, theodolite read and carrier: N BONDS RATES [JUMP], or @FILE
-// with one such line per setting ('#' starts a comment line). BONDS "XX:1,XY:2,ZZ:1" places each template on every
-// window of the open chain (a one-letter template is a field on every site, a template of length N is that one string,
-// so "XXI:1,IXX:1,XIX:1" is a triangle and "ZII:1" a field on site 0 alone); JUMP one kind (loss, gain, X, Y or Z) or
-// several joined by '+', each on every site; RATES one entry per site, an integer for each kind joined by '/' in the
-// order of JUMP, 0 where a site has no jump of that kind, so "3/1,2/1 loss+gain" cools and heats two sites at two
-// ratios and "1,0,1 Z" dephases the ends.
+// A setting of one's own, one line, shared by sextant decide, theodolite read and carrier: N BONDS RATES [JUMP [STRINGS]],
+// or @FILE with one such line per setting ('#' starts a comment line). BONDS "XX:1,XY:2,ZZ:1" places each template on
+// every window of the open chain (a one-letter template is a field on every site, a template of length N is that one
+// string, so "XXI:1,IXX:1,XIX:1" is a triangle and "ZII:1" a field on site 0 alone); JUMP one kind (loss, gain, X, Y or
+// Z) or several joined by '+', each on every site; RATES one entry per site, an integer for each kind joined by '/' in
+// the order of JUMP, 0 where a site has no jump of that kind, so "3/1,2/1 loss+gain" cools and heats two sites at two
+// ratios and "1,0,1 Z" dephases the ends. STRINGS "ZZ:3,ZX:1" gives jump strings, rho -> J·rho·J at a rate, each
+// template placed on every window as in BONDS (a template of length N is that one string, one letter is that jump on
+// every site), so on two sites "1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3" is the sodium nucleus's five jumps with XI and YI among the
+// one-site ones.
 List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].StartsWith('@')
     ? File.ReadAllLines(a[from][1..]).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))
         .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToList()
     : new List<string[]> { a.Skip(from).ToArray() };
-(int N, List<(PauliString Term, long Coefficient)> H, List<(int Site, string Kind, long Rate)> Jumps) ParseSettingLine(string[] p, string defaultJump)
+(int N, List<(PauliString Term, long Coefficient)> H, List<(int Site, string Kind, long Rate)> Jumps, List<(PauliString Jump, long Rate)> Strings) ParseSettingLine(string[] p, string defaultJump)
 {
     // a number past the 64-bit integers is refused like any other malformed entry, not thrown past the door's catch
     static long Integer(string s) { try { return long.Parse(s); } catch (OverflowException) { throw new ArgumentException($"{s} lies past the 64-bit integers"); } }
-    if (p.Length < 3 || p.Length > 4) throw new ArgumentException("N BONDS RATES [JUMP]");
+    if (p.Length < 3 || p.Length > 5) throw new ArgumentException("N BONDS RATES [JUMP [STRINGS]]");
     long sites0 = Integer(p[0]);
     if (sites0 < 1 || sites0 > PauliString.MaxSites) throw new ArgumentException($"N = {sites0}: a line takes 1 to {PauliString.MaxSites} sites");
     int n = (int)sites0;
@@ -2430,7 +2433,17 @@ List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].
         for (int j = 0; j < kinds.Length; j++)
             if (Integer(r[j]) is var v && v != 0) jumps.Add((l, kinds[j], v));
     }
-    return (n, h, jumps);
+    var strings = new List<(PauliString, long)>();
+    if (p.Length > 4)
+        foreach (var q in p[4].Split(',').Select(t => t.Split(':')))
+        {
+            if (q.Length != 2) throw new ArgumentException($"jump string {string.Join(":", q)}: TEMPLATE:RATE");
+            if (q[0].Length == 0 || q[0].Length > n) throw new ArgumentException($"jump string {q[0]}: 1 to {n} letters");
+            if (q[0].All(c => c == 'I')) throw new ArgumentException($"jump string {q[0]}: the identity is no jump");
+            long rate = Integer(q[1]);
+            foreach (var placed in LetterCube.ChainTerms(new[] { q[0] }, n)) strings.Add((placed, rate));
+        }
+    return (n, h, jumps, strings);
 }
 LetterCube.Gauss[,] JumpMatrix(string jump) => jump switch
 {
@@ -2440,7 +2453,7 @@ LetterCube.Gauss[,] JumpMatrix(string jump) => jump switch
     var other => throw new ArgumentException($"jump {other}: loss, gain, X, Y or Z"),
 };
 
-// the sextant asked of a setting of one's own: sextant decide N BONDS RATES [JUMP] (JUMP loss by default) or @FILE
+// the sextant asked of a setting of one's own: sextant decide N BONDS RATES [JUMP [STRINGS]] (JUMP loss by default) or @FILE
 if (args.Length > 1 && args[0] == "sextant" && args[1] == "decide")
 {
     foreach (var p in SettingLines(args, 2))
@@ -2448,21 +2461,21 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "decide")
         string text = string.Join(" ", p);
         try
         {
-            var (dn, dh, djumps) = ParseSettingLine(p, "loss");
-            var setting = new Sextant.Setting(dn, dh, djumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)));
+            var (dn, dh, djumps, dstrings) = ParseSettingLine(p, "loss");
+            var setting = new Sextant.Setting(dn, dh, djumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)), dstrings);
             var dd = Sextant.Decide(setting);
             Console.WriteLine($"{text}  ->  {dd.Kind}: {dd.Detail}");
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)
         {
-            Console.Error.WriteLine($"{text}: {e.Message} (sextant decide N BONDS RATES [JUMP], e.g. sextant decide 3 XX:1,XY:2,ZZ:1 1,2,1 loss or sextant decide 2 XX:1,YY:1 3/1,2/1 loss+gain)");
+            Console.Error.WriteLine($"{text}: {e.Message} (sextant decide N BONDS RATES [JUMP [STRINGS]], e.g. sextant decide 3 XX:1,XY:2,ZZ:1 1,2,1 loss or sextant decide 2 XX:1,YY:1 3/1,2/1 loss+gain)");
             Environment.ExitCode = 2;
         }
     }
     return;
 }
 
-// the theodolite asked of a setting of one's own: theodolite read N BONDS RATES [JUMP] (JUMP Z by default) or @FILE;
+// the theodolite asked of a setting of one's own: theodolite read N BONDS RATES [JUMP [STRINGS]] (JUMP Z by default) or @FILE;
 // every way it reads (site-local, after a relabelling of the sites, in a turned frame, conditioned on the bits of the
 // unwatched sites) for each relation (the Pi-reflection -L - c, the reflection -L^dagger - c, the copy), every reading
 // printed and the silences named; a silence decides nothing (sextant decide asks the rest)
@@ -2483,8 +2496,8 @@ if (args.Length > 1 && args[0] == "theodolite" && args[1] == "read")
         string text = string.Join(" ", p);
         try
         {
-            var (tn, th, tjumps) = ParseSettingLine(p, "Z");
-            var ts = new Theodolite.Setting(tn, th, tjumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)));
+            var (tn, th, tjumps, tstrings) = ParseSettingLine(p, "Z");
+            var ts = new Theodolite.Setting(tn, th, tjumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)), tstrings);
             Console.WriteLine(text);
             foreach (var (rel, form) in relations)
             {
@@ -2501,15 +2514,16 @@ if (args.Length > 1 && args[0] == "theodolite" && args[1] == "read")
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)
         {
-            Console.Error.WriteLine($"{text}: {e.Message} (theodolite read N BONDS RATES [JUMP], e.g. theodolite read 3 XX:1,YY:1,ZZ:1 1,1,1 Z)");
+            Console.Error.WriteLine($"{text}: {e.Message} (theodolite read N BONDS RATES [JUMP [STRINGS]], e.g. theodolite read 3 XX:1,YY:1,ZZ:1 1,1,1 Z)");
             Environment.ExitCode = 2;
         }
     }
     return;
 }
 
-// the carrier of a setting of one's own: carrier N BONDS RATES [JUMP] (JUMP X, Y or Z, or several joined by '+', Z by
-// default; each Pauli jump on every site where its rate is nonzero, the rate's size not entering F158's count) or @FILE
+// the carrier of a setting of one's own: carrier N BONDS RATES [JUMP [STRINGS]] (JUMP X, Y or Z, or several joined by '+',
+// Z by default; each Pauli jump on every site where its rate is nonzero, and each jump string at a nonzero rate, the
+// rate's size not entering F158's count) or @FILE
 if (args.Length > 1 && args[0] == "carrier")
 {
     var ccWorld = new World();
@@ -2518,11 +2532,12 @@ if (args.Length > 1 && args[0] == "carrier")
         string text = string.Join(" ", p);
         try
         {
-            var (cn, ch, cjumps) = ParseSettingLine(p, "Z");
+            var (cn, ch, cjumps, cstrings) = ParseSettingLine(p, "Z");
             if (cjumps.FirstOrDefault(j => j.Kind is not ("X" or "Y" or "Z")) is { Kind: not null } bad)
                 throw new ArgumentException($"jump {bad.Kind}: the end count reads Pauli jumps, X, Y or Z");
-            if (cjumps.Any(j => j.Rate < 0)) throw new ArgumentException("rates are nonnegative");
-            var jumps = cjumps.Select(j => new string('I', j.Site) + j.Kind + new string('I', cn - 1 - j.Site)).ToList();
+            if (cjumps.Any(j => j.Rate < 0) || cstrings.Any(j => j.Rate < 0)) throw new ArgumentException("rates are nonnegative");
+            var jumps = cjumps.Select(j => new string('I', j.Site) + j.Kind + new string('I', cn - 1 - j.Site))
+                .Concat(cstrings.Where(j => j.Rate != 0).Select(j => j.Jump.ToString(cn))).ToList();
             var count = new EndCount(ccWorld, cn, ch.Select(t => (t.Term.ToString(cn), t.Coefficient)).ToList(), jumps);
             var (near, far) = count.UpperCounts();
             Console.WriteLine(text);
@@ -2544,7 +2559,7 @@ if (args.Length > 1 && args[0] == "carrier")
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)
         {
-            Console.Error.WriteLine($"{text}: {e.Message} (carrier N BONDS RATES [JUMP], e.g. carrier 3 XXI:3,YYI:3,ZZI:3,XIX:6,YIY:6,ZIZ:6,IXX:-2,IYY:-2,IZZ:-2,IXI:1,IIY:1 1,0,0 Z)");
+            Console.Error.WriteLine($"{text}: {e.Message} (carrier N BONDS RATES [JUMP [STRINGS]], e.g. carrier 3 XXI:3,YYI:3,ZZI:3,XIX:6,YIY:6,ZIZ:6,IXX:-2,IYY:-2,IZZ:-2,IXI:1,IIY:1 1,0,0 Z)");
             Environment.ExitCode = 2;
         }
     }

@@ -6,8 +6,9 @@ using static MirrorWorld.LetterCube;
 // The sextant (built 2026-10-14 beside docs/THE_ONE_SQUARE.md §9; the name is Tom's). Why the name: a sextant brings two
 // images into coincidence through two mirrors and reads off the angle at which they meet. This object sets the image
 // S L S^-1 of a move beside L and beside -L^dagger - c and -L - c, reports whether they coincide, and reads off c, the
-// offset at which they do. It reads a setting against the letter cube: given H in Pauli strings with integer coefficients and one-site jumps with integer rates (1 to 6
-// sites), it holds the generator exactly in the string basis, its Hamiltonian part and its dissipator apart, and asks
+// offset at which they do. It reads a setting against the letter cube: given H in Pauli strings with integer coefficients, one-site jumps and jump strings (Pauli
+// strings on two or more sites, the sodium nucleus's ZZ, ZX and ZY among them) with integer rates (1 to 6 sites), it
+// holds the generator exactly in the string basis, its Hamiltonian part and its dissipator apart, and asks
 // every move of the cube the relation form of §9's two questions on the full generator: a copy (S L S^-1 = L), the
 // reflection of §9 (S L S^-1 = -L^dagger - c, F158's far end), the reflection of F1's Pi (S L S^-1 = -L - c), or
 // neither, c fixed by the trace; the readings on L_H and on the dissipator annotate the verdict. Its search asks the
@@ -17,11 +18,12 @@ using static MirrorWorld.LetterCube;
 //
 // Its decision has two exact answers and two that are not. WITNESSED: an element of the closure reflects (a yes, exact
 // at this N), or there are no jumps, where -L^dagger = L and the identity reflects with c = 0, or every jump at a
-// nonzero rate is a Pauli letter at a positive rate (F158's hypothesis, a zero rate removing its jump) and EndCount's
-// verdict is an exact palindrome; there the element can
+// nonzero rate is a Pauli letter or a jump string at a positive rate (F158's hypothesis, a zero rate removing its
+// jump) and EndCount's verdict is an exact palindrome; there the element can
 // sit outside the closure, a site-dependent string (EndCount's colouring) or a product with a turned letter such as
-// X⊗Z⊗(Y − 2X), whose angle the couplings set; or every jump at a nonzero rate lies along an integer axis n·σ at a
-// positive rate, where F158 holds as well, and a colour on the circle, a product of one-site letters m·σ perpendicular
+// X⊗Z⊗(Y − 2X), whose angle the couplings set; or there are no jump strings and every jump at a nonzero rate lies
+// along an integer axis n·σ at a positive rate, where F158 holds as well, and a colour on the circle, a product of
+// one-site letters m·σ perpendicular
 // to the watched axes, commutes with H, its letters possibly between the Pauli letters ((X + Y - Z)⊗Y for -3XX + 3YX
 // under X + Z dephasing at (2, 1)); or the theodolite reads a sandwich A·ρ^(T)·B of monomial factors,
 // site-local, after a relabelling of the sites that keeps the supports, in a frame carrying one axis per site onto
@@ -29,11 +31,11 @@ using static MirrorWorld.LetterCube;
 // (its binomial system has a solution in nonzero complex numbers, decided exactly, so the element exists, with turns
 // that may be roots and may differ from site to site, outside the uniform closure); or F169's colour law holds an
 // admitted colour. OBSTRUCTED: an exact broken EndCount verdict there (F158's necessity), F169's colour law where it
-// holds (Heisenberg bonds and fields on a connected graph, one integer axis watched on every site) finding no
-// admitted colour, or an odd centred trace Tr((L + c/2)^m) not zero, so no
+// holds (Heisenberg bonds and fields on a connected graph, one integer axis watched on every site, no jump strings)
+// finding no admitted colour, or an odd centred trace Tr((L + c/2)^m) not zero, so no
 // element of any kind, inside the search or outside it, reflects (a no, exact): the fifth one read off the triangles
-// as an integer where F137's closed form applies (FluxAreaFifth, asked before anything is searched), otherwise the
-// traces modulo a prime. SYMMETRIC-MOD-P: every odd trace up
+// as an integer where F137's closed form applies (FluxAreaFifth, asked before anything is searched and only without
+// jump strings), otherwise the traces modulo a prime. SYMMETRIC-MOD-P: every odd trace up
 // to the dimension vanishes modulo the two fixed primes and no element of the closure reflects; evidence that the
 // spectrum is symmetric, not a proof (the integers could be multiples of both primes), and even a symmetric spectrum is
 // a pairing, not yet an element (Jordan blocks).
@@ -49,11 +51,11 @@ using static MirrorWorld.LetterCube;
 // cube's and inherited; its own are the verdict, the search, the decision and the intertwining (a sandwich sum set
 // beside two settings, the relation for a map with a kernel, below). Under F158's hypothesis the decision asks
 // EndCount (a sibling under the frame, not a parent; an unwatched site's jump is dropped, as F158 section (a) says),
-// then the colours on the circle for jumps along any integer axis, and past them the theodolite (a sibling under the
-// cube), so the zone left SYMMETRIC-MOD-P holds settings whose element is neither in the uniform closure, nor a
-// colour of the candidates read off the sites, nor a sandwich of monomial factors, site-local, relabelled, in a frame
-// carrying one axis per site onto Z or conditioned on unwatched bits, and Pauli-letter settings whose end count stays
-// a rank reading.
+// then, without jump strings, the colours on the circle for jumps along any integer axis, and past them the
+// theodolite (a sibling under the cube), so the zone left SYMMETRIC-MOD-P holds settings whose element is neither in
+// the uniform closure, nor, in a setting without jump strings, a colour of the candidates read off the sites, nor a
+// sandwich of monomial factors, site-local, relabelled, in a frame carrying one axis per site onto Z or conditioned on
+// unwatched bits, and settings of Pauli letters and jump strings whose end count stays a rank reading.
 //
 // Deliberately outside: spectra (the verdicts are exact identities of the generator, no eigensolver), site
 // permutations in the closure search (EndCount.SymmetryElement holds the half-turn composed with one, the theodolite
@@ -65,10 +67,11 @@ using static MirrorWorld.LetterCube;
 // verdict and its Reading.
 public sealed class Sextant : GameObject
 {
-    // F158's hypothesis on the jumps: every one a Pauli letter at a positive rate. A zero rate removes its jump (F158
-    // section (a), EndCount's header), so an unwatched site is read with fewer jumps, its letter conserved or not.
-    // There the end count decides the palindrome about -sigma, and its exact readings are the sextant's exact answers;
-    // a rank reading is not taken.
+    // F158's hypothesis on the jumps: every one a Pauli letter or a jump string at a positive rate. A zero rate removes
+    // its jump (F158 section (a), EndCount's header), so an unwatched site is read with fewer jumps, its letter
+    // conserved or not. There the end count decides the palindrome about -sigma, and its exact readings are the
+    // sextant's exact answers; a rank reading is not taken. The jumps go to EndCount as strings, the one-site jumps in
+    // the order of s.Jumps and then the jump strings in the order of s.StringJumps.
     static Decision? EndCountReading(Setting s)
     {
         var letters = new List<string>();
@@ -79,11 +82,16 @@ public sealed class Sextant : GameObject
             if (letter is null || rate < 0) return null;
             letters.Add(new string(Enumerable.Range(0, s.N).Select(l => l == site ? letter.Value : 'I').ToArray()));
         }
+        foreach (var (j, rate) in s.StringJumps)
+        {
+            if (rate < 0) return null;
+            letters.Add(j.ToString(s.N));
+        }
         if (letters.Count == 0) return null;
         var count = new EndCount(new World(), s.N, s.H.Select(h => (h.Term.ToString(s.N), h.Coefficient)).ToList(), letters);
         var reading = count.Verdict();
         if (!EndCount.IsExact(reading)) return null;
-        long c = 2 * s.Jumps.Sum(j => j.Rate);
+        long c = 2 * (s.Jumps.Sum(j => j.Rate) + s.StringJumps.Sum(j => j.Rate));
         string words = EndCountInWords(count, reading, letters, s.N);
         return EndCount.IsPalindrome(reading)
             ? new Decision(Palindrome.Witnessed, $"F158, the end count: {words} ({reading}; c = {c}; no element of the closure reflects, the element sits outside it)")
@@ -96,8 +104,9 @@ public sealed class Sextant : GameObject
     // an invertible element of the far end carries L to -L^dagger - c by multiplication from the left. Why every word in
     // H and the jumps with an odd number of jump factors is traceless where the spectrum pairs is section (f5) of
     // docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md. The odd word names a jump A_i by its place among the letters handed
-    // to EndCount, here in the order of s.Jumps with every jump at rate zero skipped, which shifts the places after it;
-    // the line names that jump and its site, and prints the far element W as its integer combination of strings.
+    // to EndCount, here in the order of s.Jumps with every jump at rate zero skipped, which shifts the places after it,
+    // and then the jump strings; the line names that jump and its site, or a jump string's sites, and prints the far
+    // element W as its integer combination of strings.
     static string EndCountInWords(EndCount count, EndCount.Reading reading, IReadOnlyList<string> letters, int n)
     {
         switch (reading)
@@ -110,7 +119,9 @@ public sealed class Sextant : GameObject
                 string word = name.Replace("H^1·", "H·");
                 for (int i = letters.Count - 1; i >= 0; i--) word = word.Replace($"A{i}", letters[i]);
                 string jump = letters[int.Parse(name[(name.LastIndexOf('A') + 1)..])];             // one jump factor: maxJumps 1
-                return $"Tr({word}) is not zero, {jump} a jump on site {jump.IndexOfAny(new[] { 'X', 'Y', 'Z' })}; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair";
+                var on = Enumerable.Range(0, n).Where(l => jump[l] != 'I').ToList();
+                string sites = on.Count == 1 ? $"site {on[0]}" : $"sites {string.Join(", ", on.Take(on.Count - 1))} and {on[^1]}";
+                return $"Tr({word}) is not zero, {jump} a jump on {sites}; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair";
             case EndCount.Reading.BrokenByCount:
                 return "an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair";
             case EndCount.Reading.PalindromeByElement:
@@ -148,9 +159,12 @@ public sealed class Sextant : GameObject
     // perpendicular to it; on an unwatched site the identity, the letters, the factors, their crosses and the crosses
     // of two watched axes. [H, G] = 0 is checked exactly in the string basis, in checked arithmetic (an overflow
     // declines rather than wrapping to a false zero); a silence, including more than 2^16 candidate products, decides
-    // nothing.
+    // nothing. The colours are asked of one-site jumps only: with a jump string the reader is silent, since a colour
+    // chosen against the one-site jumps alone can commute with the string (Y⊗Y with the Heisenberg pair under Z light
+    // and the jump string XX), and rho -> G·rho then reflects nothing.
     public static IReadOnlyList<(long X, long Y, long Z)>? CircleColour(Setting s)
     {
+        if (s.StringJumps.Count > 0) return null;
         var watched = Enumerable.Range(0, s.N).Select(_ => new List<(long, long, long)>()).ToArray();
         foreach (var (site, jump, rate) in s.Jumps)
         {
@@ -295,10 +309,11 @@ public sealed class Sextant : GameObject
     // one jump at a positive rate along an integer axis n·σ. There the palindrome about -c/2 holds exactly when a
     // colour m, perpendicular to every axis, carries every field, and ⊗(m·σ) is then the element; without an
     // admitted colour the spectrum does not pair about -c/2 (F158), so no element of any kind reflects. On a
-    // disconnected graph, or for any other setting, a silence. Public so that its yes, which the
+    // disconnected graph, with a jump string, or for any other setting, a silence. Public so that its yes, which the
     // circle colour usually finds first inside Decide, can be asked on its own.
     public static Decision? ColourLaw(Setting s)
     {
+        if (s.StringJumps.Count > 0) return null;
         var axes = new (long X, long Y, long Z)?[s.N];
         foreach (var (site, jump, rate) in s.Jumps)
         {
@@ -347,10 +362,11 @@ public sealed class Sextant : GameObject
     }
 
     // The theodolite's yes: a sandwich (site-local, relabelled, in a turned frame or conditioned on unwatched bits)
-    // whose letters' binomial system is solvable; a silence decides nothing.
+    // whose letters' binomial system is solvable; a silence decides nothing. The jump strings go with the setting, each
+    // jump support adding its own equations (Theodolite's head comment).
     static Decision? TheodoliteReading(Setting s)
     {
-        var t = new Theodolite.Setting(s.N, s.H, s.Jumps);
+        var t = new Theodolite.Setting(s.N, s.H, s.Jumps, s.StringJumps);
         long dim = 1L << (2 * s.N);
         long traceTimesFour = s.DissipatorTimesFour.Where(kv => kv.Key.Row == kv.Key.Col).Sum(kv => kv.Value.Re);
         var relations = new[] { (Theodolite.Relation.Reflection, "-L^dagger - c"), (Theodolite.Relation.Pi, "-L - c") };
@@ -385,27 +401,38 @@ public sealed class Sextant : GameObject
     public override IReadOnlyList<string> Own => new[] { "verdict", "search", "decision", "intertwining" };
 
 
-    // A setting: n sites, H as Pauli strings with integer coefficients, and one-site jumps (site, matrix, integer
-    // rate). Its generator is held four times over in the string basis, the Hamiltonian part and the dissipator
-    // apart, entries Gaussian integers.
+    // A setting: n sites, H as Pauli strings with integer coefficients, one-site jumps (site, matrix, integer rate) and
+    // jump strings (a Pauli string on two or more sites at an integer rate, rho -> J·rho·J). Its generator is held four
+    // times over in the string basis, the Hamiltonian part and the dissipator apart, entries Gaussian integers.
     public sealed class Setting
     {
         public int N { get; }
         public IReadOnlyList<(PauliString Term, long Coefficient)> H { get; }
         public IReadOnlyList<(int Site, Gauss[,] Jump, long Rate)> Jumps { get; }
+
+        // Jumps that are Pauli strings on two or more sites at once, rate·(J·rho·J - rho), as in the theodolite: a string
+        // with one letter is moved to Jumps as that letter's matrix, a rate of zero drops the jump, and a negative rate
+        // is formal, read like any other, the readers that need a positive one stepping aside. On a string s of the basis
+        // the dissipator is -2·rate where J and s anticommute and 0 where they commute, so it is diagonal there.
+        public IReadOnlyList<(PauliString Jump, long Rate)> StringJumps { get; }
         public IReadOnlyDictionary<(PauliString Row, PauliString Col), Gauss> HamiltonianTimesFour { get; }
         public IReadOnlyDictionary<(PauliString Row, PauliString Col), Gauss> DissipatorTimesFour { get; }
 
         // The integer ceiling of a setting, beside EndCount's MaxCoefficient and the MaxCoupling of BlindSeat and
         // GreyRoom. A setting's input sum W is the sum of |coefficient| over the terms of H and of |rate|·|K|² over the
-        // jumps K, |K|² the sum of the squared moduli of a jump's four entries, and W may not pass MaxInputSum. A jump
+        // jumps K, |K|² the sum of the squared moduli of a jump's entries: its four entries for a one-site jump, and for
+        // a jump string on k sites the entries of its matrix on those sites, 2^k of modulus one; W may not pass
+        // MaxInputSum. A jump string's entries of four times the dissipator are -8·rate, on the diagonal, at most
+        // 2·|rate|·2^k in modulus, so each bound below holds with its share of W. A jump
         // at rate zero adds nothing to W and needs no bound of its own: its entries are multiplied with each other
         // before the rate, and in unchecked long a wrapped product times zero is still zero. What the sextant computes
         // from a setting in unchecked long then stays inside it: every entry of four times the generator is at most 8W
         // in modulus, its trace times four at most 8·4^N·W, and the largest sum Ask forms, -4^N·v̄ + 2·Tr on the
         // diagonal, at most 24·4^N·W, below 2^63 at N = 6 for every W below 2^48/3; the odd traces sum entries reduced
         // modulo a prime and a trace that stays below 8·4^N·W, and the theodolite's site matrices, built from the same
-        // integers in a turned frame, stay below 2^9·W; the fifth trace off the triangles is read in BigInteger, and
+        // integers in a turned frame, stay below 2^9·W, as do the entries of its jump-support equations, sums of the
+        // rates of the jump strings on one support times a unit, four times each rate in a turned frame and two sides
+        // of one entry; the fifth trace off the triangles is read in BigInteger, and
         // the end count holds its own ceiling, 2^62, above this one. The colour readers multiply inputs with each other
         // in checked arithmetic and step aside where a product would not fit, so inside the ceiling a large setting can
         // fall to a later reader. A wrapped entry is another generator, and the readers answer for it: without the
@@ -417,14 +444,30 @@ public sealed class Sextant : GameObject
         public const long MaxInputSum = 1L << 46;
 
         public Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps)
+            : this(n, h, jumps, Array.Empty<(PauliString, long)>()) { }
+
+        public Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps,
+            IEnumerable<(PauliString, long)> stringJumps)
         {
             if (n < 1 || n > 6) throw new ArgumentOutOfRangeException(nameof(n), n, "1 to 6 sites (4^n strings)");
             N = n;
             H = h.ToList();
-            Jumps = jumps.ToList();
+            var oneSite = jumps.ToList();
+            var strings = new List<(PauliString, long)>();
             ulong inside = (1UL << n) - 1;
             foreach (var (term, _) in H)
                 if (((term.X | term.Z) & ~inside) != 0) throw new ArgumentException($"a term of H reaches past site {n - 1}", nameof(h));
+            foreach (var (j, rate) in stringJumps)
+            {
+                if (j.IsIdentity) throw new ArgumentException("a jump string is not the identity", nameof(stringJumps));
+                if (((j.X | j.Z) & ~inside) != 0) throw new ArgumentException($"a jump string reaches past site {n - 1}", nameof(stringJumps));
+                if (rate == 0) continue;
+                var on = Enumerable.Range(0, n).Where(l => j.Letter(l) != 'I').ToArray();
+                if (on.Length == 1) oneSite.Add((on[0], LetterMatrix(j.Letter(on[0])), rate));
+                else strings.Add((j, rate));
+            }
+            Jumps = oneSite;
+            StringJumps = strings;
             foreach (var (site, _, _) in Jumps)
                 if (site < 0 || site >= n) throw new ArgumentOutOfRangeException(nameof(jumps), site, $"sites run from 0 to {n - 1}");
             var sum = BigInteger.Zero;
@@ -435,6 +478,8 @@ public sealed class Sextant : GameObject
                 foreach (var e in jump) square += (BigInteger)e.Re * e.Re + (BigInteger)e.Im * e.Im;
                 sum += BigInteger.Abs(rate) * square;
             }
+            foreach (var (j, rate) in StringJumps)
+                sum += BigInteger.Abs(rate) * (BigInteger.One << BitOperations.PopCount(j.X | j.Z));
             if (sum > MaxInputSum)
                 throw new ArgumentOutOfRangeException(null, sum,
                     $"the sum of |coefficient| over the terms of H and of |rate|·|K|² over the jumps K passes {MaxInputSum}");
@@ -460,6 +505,10 @@ public sealed class Sextant : GameObject
                         if (!t4[a, b].IsZero) Add(ld, (LetterCube.WithLetter(s, l, a), s), t4[a, b]);
                 }
             }
+            // a jump string J at rate r: r·(J·s·J - s) = -2r·s where J and s anticommute, 0 where they commute; times four
+            foreach (var (j, rate) in StringJumps)
+                foreach (var s in LetterCube.Strings(n))
+                    if (!PauliString.Commute(j, s)) Add(ld, (s, s), new Gauss(-8 * rate, 0));
             DissipatorTimesFour = Clean(ld);
         }
 
@@ -753,8 +802,9 @@ public sealed class Sextant : GameObject
     {
         if (s.DissipatorTimesFour.Count == 0)
             return new Decision(Palindrome.Witnessed, "no jumps: -L^dagger = L, the identity reflects with c = 0");
-        // an exact odd trace that is not zero rules out every element, so nothing below could witness: asked first
-        if (FluxAreaFifth(s.N, s.H, s.Jumps) is { } fifth && !fifth.IsZero)
+        // an exact odd trace that is not zero rules out every element, so nothing below could witness: asked first, and
+        // only without jump strings, since F137's class has one-site jumps alone and FluxAreaFifth reads s.Jumps
+        if (s.StringJumps.Count == 0 && FluxAreaFifth(s.N, s.H, s.Jumps) is { } fifth && !fifth.IsZero)
             return new Decision(Palindrome.Obstructed, $"Tr((2L + c)^5) = {fifth}, flux times the area of the rate triangle (F137), exact");
         var witness = Search(s).FirstOrDefault(f => f.Reading.Verdict is Verdict.Reflection or Verdict.PiReflection);
         if (witness.Map is not null)

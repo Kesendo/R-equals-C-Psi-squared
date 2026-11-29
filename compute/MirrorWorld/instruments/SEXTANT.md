@@ -1,10 +1,10 @@
 # The Sextant
 
-**The question it answers.** You give it a setting: a Hamiltonian in Pauli strings, jumps on single sites, integer coefficients and rates, one to six sites. It answers whether the spectrum of the setting's Lindblad generator L pairs, that is, whether its eigenvalues, counted with multiplicity, are unchanged under λ ↦ −λ − c, and it names the reader, one of the eight tests below, that decided. A pairing can only be centred at the mean eigenvalue, −c/2 = Tr L / 4^N, so the setting fixes c.
+**The question it answers.** You give it a setting: a Hamiltonian in Pauli strings, jumps on single sites and jump strings on several, integer coefficients and rates, one to six sites. It answers whether the spectrum of the setting's Lindblad generator L pairs, that is, whether its eigenvalues, counted with multiplicity, are unchanged under λ ↦ −λ − c, and it names the reader, one of the eight tests below, that decided. A pairing can only be centred at the mean eigenvalue, −c/2 = Tr L / 4^N, so the setting fixes c.
 
 <!-- STAGE 0 SWEEP RECORD
 Stores searched for a page that tells how to use the sextant, and what they returned. compute/MirrorWorld/README.md:
-the Sextant row of the table (about 8,600 characters, the object's full account) and the Run block, which lists
+the Sextant row of the table (about 9,700 characters, the object's full account) and the Run block, which lists
 sextant decide with two examples; no page of its own. CLAUDE.md: the Sextant paragraph of the MirrorWorld section,
 the source of the reader order below, checked line by line against Sextant.Decide in compute/MirrorWorld/Sextant.cs
 and its header comment. compute/MirrorWorld.Tests/SextantTests.cs: the setting that ends SymmetricModP (the "unseen"
@@ -12,8 +12,14 @@ chain, written here as one line). compute/MirrorWorld.Tests/TheodoliteTests.cs, 
 the theodolite through Theodolite.Setting.Of with jump strings and the end count through Sieve.Count of that
 setting; one nucleus's map S is read by Theodolite.Read on the setting without the ZZ jump, the two-nucleus chain
 between the setting and its twin with the J0 rates reversed (ReadBetween), and with the ZZ jump and a splitting
-nothing pairs. The rule for one centre is that of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md, its theorem and, with
-the dynamic frequency shift, its moved exceptions; this is the second limit below. docs/THE_ONE_SQUARE.md section 9:
+nothing pairs. The rule for one centre is that of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md, its theorem and its
+rule with the dynamic frequency shift (J0 = 0 as before, the cases at zero splitting moved to the offsets 6K1 and
+3K2); this is the second limit below. For the jump strings: compute/MirrorWorld/Theodolite.cs, its Setting with jump
+strings (one letter a one-site jump, a zero rate dropped), its jump-support equations, and ReadSectors and
+Automorphisms with them (a site in a jump string's support is no control, a relabelling keeps the jump supports);
+EndCount takes its jumps as strings; experiments/ONE_NUCLEUS_TWO_BASES.md, The two bases (the five jumps at 3J0/2,
+3J1/2 and 3J2/2) and its paragraph on the count read by the Sextant;
+compute/RCPsiSquared.Core/Quadrupolar/Spin32Strings.cs, the same jumps and H in strings. docs/THE_ONE_SQUARE.md section 9:
 the moves the search asks. docs/GLOSSARY.md: entries for the letter cube and the blind seat, none for the sextant. The
 OpenArcs registry: no arc on pages for the instruments; nearest stranger_door (retired 2026-06-29, the house dialect
 without a doormat, its doors in the Cli) and mirrorworld_what_is_missing (open, the extension backlog). Adjacency:
@@ -59,14 +65,24 @@ The outputs below are real runs, made on 2026-11-29.
 
 ## What goes in
 
-One line, `N BONDS RATES [JUMP]`, after `dotnet run --project compute/MirrorWorld -- sextant decide`:
+One line, `N BONDS RATES [JUMP [STRINGS]]`, after `dotnet run --project compute/MirrorWorld -- sextant decide`:
 
 - `N`, the number of sites, 1 to 6.
 - `BONDS`, terms `TEMPLATE:COEFFICIENT` joined by commas. Each template sits on every window of the open chain: one letter is a field on every site, a template of N letters is that one string. At N = 3, `XXI:1,IXX:1,XIX:1` is a triangle and `ZII:1` a field on site 0 alone.
 - `RATES`, one entry per site, site 0 first. With several kinds of jump, one integer per kind joined by `/`, in the order of `JUMP`, and 0 where a site has no jump of that kind.
 - `JUMP`, one of `loss`, `gain`, `X`, `Y`, `Z`, or several joined by `+`. Each acts on every site where its rate is not 0. Left out, it is `loss`.
+- `STRINGS`, jump strings `TEMPLATE:RATE` joined by commas: jumps that are Pauli strings, acting on several sites at once. Each template sits on every window of the open chain, as in `BONDS`; a template of N letters is that one string, and a template of one letter is a one-site jump on every site. `JUMP` comes before it; rates of 0 in `RATES` leave the one-site jumps out.
 
-The generator is L(ρ) = −i[H, ρ] + Σ r·(KρK† − ½{K†K, ρ}), summed over the jumps K at their rates r, with H the sum of the BONDS terms as products of Pauli matrices (ħ = 1, so a bond J·S·S between two spins ½ enters as XX, YY and ZZ at J/4) and Z|0⟩ = |0⟩. `Z` at rate r is then r·(ZρZ − ρ), dephasing along Z, which this page also calls Z light; `loss` is K = |0⟩⟨1| and `gain` is K = |1⟩⟨0|.
+The generator is L(ρ) = −i[H, ρ] + Σ r·(KρK† − ½{K†K, ρ}), summed over the jumps K at their rates r, with H the sum of the BONDS terms as products of Pauli matrices (ħ = 1, so a bond J·S·S between two spins ½ enters as XX, YY and ZZ at J/4) and Z|0⟩ = |0⟩. `Z` at rate r is then r·(ZρZ − ρ), dephasing along Z, which this page also calls Z light; `loss` is K = |0⟩⟨1| and `gain` is K = |1⟩⟨0|. A jump string is such a K on several sites, a Pauli string other than the identity, and since K·K = 1 it enters as r·(KρK − ρ).
+
+The sodium nucleus has jump strings. [One Nucleus, Two Bases](../../../experiments/ONE_NUCLEUS_TWO_BASES.md#the-two-bases) reads it on two qubits, the levels |3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ labelled |00⟩, |01⟩, |10⟩, |11⟩ as Souza et al. do, the first letter on site 0, and there its relaxation is dephasing by five strings, the jumps ZZ at the rate 3J₀/2, ZX and ZY at 3J₁/2, XI and YI at 3J₂/2. J₀, J₁ and J₂ are the spectral densities in the normalization of the conventions of [the sodium page](../../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md), so they are rates; that page and One Nucleus, Two Bases relate them to the rates the papers they read print. A static splitting enters H as q·ZZ, with q the coefficient One Nucleus, Two Bases relates to a measured splitting, and an offset ω as ω·(ZI + ½IZ), on the two sites apart (`ZI:2,IZ:1` at ω = 2), not as the one-letter `Z`; `Spin32Strings` in Core writes these terms in strings with the dynamic frequency shift beside them. Under "Inputs from measurements" below, the conversions from relaxation times and temperature are a qubit's; its notes on rounding rates hold for the nucleus too. XI and YI have one letter each, so they can go in through `RATES` and `JUMP`, as X and Y on site 0. At the rates 6, 3, 3, 1 and 1 (J₀ = 4, J₁ = 2 and J₂ = 2/3), with q = 2 and with no Hamiltonian (`Z:0`, the zero term):
+
+```
+2 ZZ:2 1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3  ->  Obstructed: F158, the end count: Tr(H·ZZ) is not zero, ZZ a jump on sites 0 and 1; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair (BrokenByWord; c = 28)
+2 Z:0 1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3  ->  Obstructed: F158, the end count: an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair (BrokenByCount; c = 28)
+```
+
+When the whole spectrum of the nucleus has one centre is the theorem of [its page](../../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#when-the-whole-spectrum-has-one-centre), and with the dynamic frequency shift the rule of [its section on the shift](../../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-dynamic-frequency-shift); both put a density at zero. Where it has none, it can still pair within sectors about two centres, which the sextant does not read (under "What it cannot do"); that page writes them as −c₁ and −c₂, and the sextant's −c/2 lies midway between them, its c = 28 above being c₁ + c₂.
 
 Several settings at once: `@FILE`, one line each, `#` for a comment line. In PowerShell, quote it: `'@settings.txt'`.
 
@@ -106,24 +122,24 @@ A chain under loss whose element lies outside the closure, found after the sites
 | 1 | none needed | there are no jumps | yes, c = 0 |
 | 2 | the fifth trace off the triangles ([F137](../../../docs/ANALYTICAL_FORMULAS.md#f137)) | only loss and gain, on bonds a·(XX + YY) + b·(XY − YX) + Δ·ZZ, no fields | no, when it is not zero |
 | 3 | the search over the letter cube's one-site closure (192 maps of one site, up to a phase), the same map on every site | always | yes |
-| 4 | the end count ([F158](../../../docs/ANALYTICAL_FORMULAS.md#f158)) | every jump at a nonzero rate is a Pauli letter at a positive rate | yes or no, where its verdict is exact |
-| 5 | a colour on the circle | every jump at a nonzero rate lies along an integer axis n·σ, at a positive rate | yes |
-| 6 | the colour law ([F169](../../../docs/ANALYTICAL_FORMULAS.md#f169)) | Heisenberg bonds and fields on a connected graph, every site under exactly one jump, along an integer axis n·σ at a positive rate | yes or no |
-| 7 | the theodolite's sandwich A·ρ·B or A·ρᵀ·B, its one-site factors diagonal or anti-diagonal, read site by site; asked in four ways one after the other: site-local, after a relabelling of the sites that keeps the supports of H's terms on two or more sites, in a frame turning one of X, Y or Z onto Z on each site, and conditioned on the bits of unwatched sites where H uses exactly one letter other than I, that letter turned onto Z, this last also in turned frames of the other sites; the conditions under which each reads are in [the theodolite's source](../Theodolite.cs), its head comment first | always | yes |
+| 4 | the end count ([F158](../../../docs/ANALYTICAL_FORMULAS.md#f158)) | every jump at a nonzero rate is a Pauli letter or a jump string at a positive rate | yes or no, where its verdict is exact |
+| 5 | a colour on the circle | no jump strings, and every jump at a nonzero rate lies along an integer axis n·σ, at a positive rate | yes |
+| 6 | the colour law ([F169](../../../docs/ANALYTICAL_FORMULAS.md#f169)) | Heisenberg bonds and fields on a connected graph, no jump strings, every site under exactly one jump, along an integer axis n·σ at a positive rate | yes or no |
+| 7 | the theodolite's sandwich A·ρ·B or A·ρᵀ·B, its one-site factors diagonal or anti-diagonal, read site by site; asked in four ways one after the other: site-local, after a relabelling of the sites that keeps the supports of H's terms on two or more sites and those of the jump strings, in a frame turning one of X, Y or Z onto Z on each site, and conditioned on the bits of unwatched sites where H uses exactly one letter other than I, that letter turned onto Z, this last also in turned frames of the other sites; the conditions under which each reads are in [the theodolite's source](../Theodolite.cs), its head comment first | always | yes |
 | 8 | the odd traces of M = L + c/2, modulo two primes | always | no; all zero leaves SymmetricModP or Open |
 
-A site is watched when it has a jump.
+A site is watched when a jump at a nonzero rate acts on it: a one-site jump on its own site, a jump string on every site where its letter is not I.
 
 ## What it cannot do
 
-- **Jumps on several sites.** A jump that is a string on two or more sites, such as ZZ, ZX or ZY, goes in neither through the line nor through `Sextant.Setting`. The sodium nucleus has such jumps. From code, the theodolite takes it through `Theodolite.Setting.Of` with jump strings, and the end count through its own constructor, which takes any Pauli strings as jumps; its count needs every rate positive and does not use their size.
+- **Jumps on several sites other than Pauli strings.** A jump on several sites goes in only as a Pauli string K, ρ ↦ KρK at its rate.
 - **Two centres, or a part.** It asks whether the whole spectrum pairs about one centre. A spectrum that pairs only within invariant sectors, about different centres, or [only in part](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md), reads as not pairing. The sodium nucleus is such a spectrum: under its quadrupolar relaxation, with any splitting and offset, it pairs within two sectors about two centres 3J₀ apart ([the two mirrors](../../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-two-mirrors)), and its whole spectrum has one centre only in the cases [its page lists](../../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#when-the-whole-spectrum-has-one-centre).
 - **Every N.** Every answer holds at the N asked. For a family of cells, a bond template read at every length, the [sieve](../../../experiments/THE_SIEVE_AND_THE_STITCH.md).
 - **Eigenvalues.** It computes none. A yes says that the spectrum pairs and that an element exists, not what the eigenvalues are.
 - **The real parts alone.** Every answer is about the complex spectrum. Whether the real parts alone pair is another question.
 - **A failed search.** No element found is never a no. Only Obstructed is.
 
-Inputs are integers. A negative rate goes in as a formal setting, and readers 4 to 6 then step aside. Through the line the jumps are the five kinds above; `Sextant.Setting` in code takes any one-site jump with Gaussian-integer entries.
+Inputs are integers. A negative rate goes in as a formal setting, and readers 4 to 6 then step aside. Through the line the one-site jumps are the five kinds above and a jump string is any Pauli string other than the identity; `Sextant.Setting` in code takes any one-site jump with Gaussian-integer entries beside its jump strings.
 
 ## Inputs from measurements
 
@@ -147,11 +163,11 @@ A Heisenberg pair at T₁ = 87.3 µs, T₂ = 61.0 µs, p = 1 % (z∞ = 0.98) and
 2 XX:157080,YY:157080,ZZ:157080 11340/115/5333,11340/115/5333 loss+gain+Z  ->  Obstructed: Tr(M^3) is not zero modulo 998244353
 ```
 
-The line is in inverse seconds. In another unit, every coefficient and every rate is scaled by one common positive factor and then rounded. The factor does not change whether the spectrum pairs, since the spectrum of kL is that of L stretched by k. A larger factor keeps more digits through the rounding and leaves less room under the integer ceiling. Choose it so that the smallest rate keeps the digits the measurement has: a rate that rounds to zero drops its jump, and the setting becomes another one, down to one with no jumps at all, which row 1 witnesses with c = 0. The sextant holds its generator and its sums in 64-bit integers, so a setting's input sum may not pass 2⁴⁶ = 70368744177664, `Sextant.Setting.MaxInputSum`. The input sum is the sum of |coefficient| over the terms of H as placed on the chain and of |rate|·|K|² over the jumps K, where |K|² is the sum of the squared moduli of a jump's entries: 2 for a Pauli letter, 1 for `loss` or `gain`. A setting past the ceiling is refused, on the error stream, with its sum:
+The line is in inverse seconds. In another unit, every coefficient and every rate is scaled by one common positive factor and then rounded. The factor does not change whether the spectrum pairs, since the spectrum of kL is that of L stretched by k. A larger factor keeps more digits through the rounding and leaves less room under the integer ceiling. Choose it so that the smallest rate keeps the digits the measurement has: a rate that rounds to zero drops its jump, and the setting becomes another one, down to one with no jumps at all, which row 1 witnesses with c = 0. The sextant holds its generator and its sums in 64-bit integers, so a setting's input sum may not pass 2⁴⁶ = 70368744177664, `Sextant.Setting.MaxInputSum`. The input sum is the sum of |coefficient| over the terms of H as placed on the chain and of |rate|·|K|² over the jumps K, where |K|² is the sum of the squared moduli of a jump's entries: 2 for a Pauli letter, 1 for `loss` or `gain`, and 2ᵏ for a jump string on k sites, its matrix on those sites. A setting past the ceiling is refused, on the error stream, with its sum:
 
 ```
 2 XX:1,YY:1,ZZ:1 40000000000000,1 Z: the sum of |coefficient| over the terms of H and of |rate|·|K|² over the jumps K passes 70368744177664
-Actual value was 80000000000005. (sextant decide N BONDS RATES [JUMP], e.g. sextant decide 3 XX:1,XY:2,ZZ:1 1,2,1 loss or sextant decide 2 XX:1,YY:1 3/1,2/1 loss+gain)
+Actual value was 80000000000005. (sextant decide N BONDS RATES [JUMP [STRINGS]], e.g. sextant decide 3 XX:1,XY:2,ZZ:1 1,2,1 loss or sextant decide 2 XX:1,YY:1 3/1,2/1 loss+gain)
 ```
 
 Below the ceiling, the colour readers of rows 5 and 6 multiply inputs with each other; where a product would pass 64 bits they step aside, and a later reader answers, at times only with SymmetricModP or Open.
@@ -176,7 +192,7 @@ What the rounding can move depends on the jumps and on H.
   ```
 
   Each site's rates are a point (cooling, heating). Where the three points span a triangle, the fifth trace, proportional to |t|³·sin Φ times the area of that rate triangle ([F137](../../../docs/ANALYTICAL_FORMULAS.md#f137)), rules the pairing out: the first line. On this triangle F137's law is exact: at a flux other than 0 and π the spectrum pairs exactly at one ratio of cooling to heating on every site with a jump, the second line, whose points lie on a line through the origin, or where two sites share one rate point, the last line. The third set is a temperature gradient at one coupling, whose points lie on a line (F137), one that misses the origin; the fifth trace says nothing there, and the seventh power rules the pairing out. The fourth set and the last differ only in site 1's cooling rate, 3 against 2.
-- **Pauli letters at positive rates.** With every jump one of `X`, `Y` and `Z`, whether the spectrum pairs does not depend on how large the rates are, only on H and on which sites carry which letters: the two ends of F158 do not see the rates while every one of them is positive ([§(f3) of its proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). The end count is handed the letters and not the rates, so where it decides, it decides alike at every positive rate. A rate can be rounded freely, but not to zero.
+- **Pauli letters and jump strings at positive rates.** With every jump one of `X`, `Y` and `Z` or a jump string, whether the spectrum pairs does not depend on how large the rates are, only on H and on which jumps act: the two ends of F158 do not see the rates while every one of them is positive ([§(f3) of its proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). The end count is handed the jumps as strings and not the rates, so where it decides, it decides alike at every positive rate. A rate can be rounded freely, but not to zero.
 - **A zero rate is another setting.** A jump at rate zero drops out, a site with no other jump is no longer watched, and the answer can turn. A ZZ bond with a field along X on site 0, under X light on both sites, and the same with site 0 unwatched, the example of F158's proof for its condition that every rate be positive:
 
   ```
@@ -184,7 +200,7 @@ What the rounding can move depends on the jumps and on H.
   2 ZZ:1,XI:1 0,5 X  ->  Witnessed: F158, the end count: the Pauli string IZ commutes with every Pauli string of H and anticommutes with every jump at a nonzero rate, so rho -> IZ·rho carries L to -L^dagger - c (PalindromeByColour; c = 10; no element of the closure reflects, the element sits outside it)
   ```
 
-  Where every jump is a Pauli letter, a rate whose error bar holds zero is two settings. Ask both; where the two answers differ, the measurement does not decide the question.
+  Where every jump is a Pauli letter or a jump string, a rate whose error bar holds zero is two settings. Ask both; where the two answers differ, the measurement does not decide the question.
 - **Equal inputs.** An answer that holds only where two inputs are equal, or where one of them is zero, can be made or broken by rounding. The Heisenberg chain of three sites with two nonzero bonds J₁ and J₂, Z light on the middle site, a field along X on site 0 and one along Y on site 2, pairs exactly where one of the two fields is zero, or where the two have one magnitude and J₁ = J₂, by the proposition on the triangle's palindromic locus at N = 3 in [the proof for one dephased seat](../../../docs/proofs/PROOF_ONE_DEPHASED_SEAT.md). There the element is the swap of the two end sites times (X ± Y) on every site, the half-turn about a bisector of X and Y that carries the one field onto the other; with one field zero it is X or Y on every site, a colouring like the string IZ above. A bond rounded to zero leaves the proposition: with J₁ = 0 the fields 1 and 2 pair, through the colouring XYY. Equal fields with J₁ = J₂ = 1, unequal fields, equal fields with J₁ = 1 and J₂ = 2, one field zero, and J₁ = 0:
 
   ```

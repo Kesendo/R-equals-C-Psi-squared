@@ -8,6 +8,7 @@ namespace MirrorWorldTests;
 // branches (carrier: the census, and a setting of one's own) has two lines, so the two are compared as lists, not sets.
 // The reading of the source is held too: every line that compares args[0] must have the one form the pattern reads, so
 // a branch written another way (an else-if, an alias, a third word, a pattern match) fails here instead of slipping by.
+// And the three doors that read a setting line are run through the program's entry point.
 public class RunModesTests
 {
     static readonly Regex Dispatch = new(
@@ -69,5 +70,70 @@ public class RunModesTests
         Assert.True(wide.Count == 0, $"lines wider than 120 characters: {string.Join(" | ", wide)}");
         Assert.All(RunModes.All, m => Assert.False(string.IsNullOrWhiteSpace(m.Line)));
         Assert.Equal(RunModes.All.Count, RunModes.All.Select(m => m.Usage).Distinct().Count());
+    }
+
+    // The program itself, its entry point called in this process with a mode's arguments: its two streams and its exit
+    // code are read back, and the console, the culture and the exit code are put back as they were, also when the call
+    // throws. The console and the exit code are the process's, so the capture holds while nothing else writes to the
+    // console or sets the exit code meanwhile; nothing in MirrorWorld outside Program.cs, and nothing in these tests, does.
+    static readonly object ConsoleLock = new();
+
+    static (string Out, string Err, int Exit) RunProgram(params string[] args)
+    {
+        lock (ConsoleLock)
+        {
+            var (stdout, stderr, culture, code) = (Console.Out, Console.Error, System.Globalization.CultureInfo.CurrentCulture, Environment.ExitCode);
+            var o = new StringWriter();
+            var e = new StringWriter();
+            int exit;
+            Console.SetOut(o);
+            Console.SetError(e);
+            Environment.ExitCode = 0;
+            try { typeof(Sextant).Assembly.EntryPoint!.Invoke(null, new object[] { args }); }
+            finally
+            {
+                exit = Environment.ExitCode;
+                Console.SetOut(stdout);
+                Console.SetError(stderr);
+                System.Globalization.CultureInfo.CurrentCulture = culture;
+                Environment.ExitCode = code;
+            }
+            return (o.ToString().Replace("\r\n", "\n"), e.ToString().Replace("\r\n", "\n"), exit);
+        }
+    }
+
+    // The three doors that read a setting line (sextant decide, theodolite read, carrier) take its jump strings, the
+    // fifth field: each prints what its reader says of the setting with the strings, on a line where the setting without
+    // them reads otherwise. The Heisenberg pair under Z light with the jump string XX is ruled out by F158's odd word on
+    // XX, where without the string the closure's reflection witnesses it; XX + 2XY + ZZ under loss at (1, 2) with the
+    // jump string ZX leaves the theodolite silent in every way, where without it the reflection reads site-local; the
+    // splitting ZZ with X and Y light on site 0 and the jump strings ZX and ZY has the carrier ZZ, where without them the
+    // far end holds two strings and there is none. A jump string that is the identity is refused on the error stream,
+    // with the exit code 2.
+    [Fact]
+    public void Each_Door_That_Reads_A_Setting_Line_Takes_Its_Jump_Strings()
+    {
+        var withXX = new Sextant.Setting(2, new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L) }.Select(t => (PauliString.Parse(t.Item1), t.Item2)),
+            new[] { (0, LetterCube.LetterMatrix('Z'), 1L), (1, LetterCube.LetterMatrix('Z'), 1L) },
+            new[] { (PauliString.Parse("XX"), 1L) });
+        var d = Sextant.Decide(withXX);
+        Assert.StartsWith("F158, the end count: Tr(H·XX) is not zero, XX a jump on sites 0 and 1;", d.Detail);
+        Assert.Equal($"2 XX:1,YY:1,ZZ:1 1,1 Z XX:1  ->  {d.Kind}: {d.Detail}\n", RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z", "XX:1").Out);
+        Assert.StartsWith("2 XX:1,YY:1,ZZ:1 1,1 Z  ->  Witnessed: Reflection:", RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z").Out);
+
+        Assert.Equal("2 XX:1,XY:2,ZZ:1 1,2 loss ZX:1\n  the Pi-reflection -L - c: silent in every way\n" +
+                     "  the reflection -L^dagger - c: silent in every way\n  the copy L: silent in every way\n",
+            RunProgram("theodolite", "read", "2", "XX:1,XY:2,ZZ:1", "1,2", "loss", "ZX:1").Out);
+        Assert.Contains("  the reflection -L^dagger - c, site-local:\n", RunProgram("theodolite", "read", "2", "XX:1,XY:2,ZZ:1", "1,2", "loss").Out);
+
+        var carrier = RunProgram("carrier", "2", "ZZ:1", "7/11,0/0", "X+Y", "ZX:3,ZY:5").Out;
+        Assert.Contains("  the end count's upper bounds: near 1, far 1\n  carrier: 1 strings,", carrier);
+        Assert.Contains(" ZZ   (k_Z, k_X, k_Y)", carrier);
+        Assert.Contains("  the end count's upper bounds: near 2, far 2\n  no carrier:", RunProgram("carrier", "2", "ZZ:1", "7/11,0/0", "X+Y").Out);
+
+        var refused = RunProgram("sextant", "decide", "2", "ZZ:1", "1/1,0/0", "X+Y", "II:1");
+        Assert.Equal("", refused.Out);
+        Assert.StartsWith("2 ZZ:1 1/1,0/0 X+Y II:1: jump string II: the identity is no jump (sextant decide N BONDS RATES [JUMP [STRINGS]]", refused.Err);
+        Assert.Equal(2, refused.Exit);
     }
 }

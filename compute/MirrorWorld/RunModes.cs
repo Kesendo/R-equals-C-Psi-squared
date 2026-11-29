@@ -12,7 +12,7 @@ public static class RunModes
         public string Usage => string.Join(" ", new[] { Name.Length == 0 ? "(no mode)" : Name, Arguments }.Where(s => s.Length > 0));
     }
 
-    const string Own = "A setting of one's own: one line N BONDS RATES [JUMP], or @FILE with one per line";
+    const string Own = "A setting of one's own: one line N BONDS RATES [JUMP [STRINGS]], or @FILE with one per line";
     const string Instruments = "The instruments, demonstrated";
     const string Objects = "The closed-form objects";
     const string Engine = "The running engine";
@@ -23,9 +23,9 @@ public static class RunModes
         new("", "", "", "the full sober run: the closed-form base"),
         new("", "help", "", "this list"),
 
-        new(Own, "sextant decide", "N BONDS RATES [JUMP] | @FILE", "does the spectrum pair, and which reader decided (instruments/SEXTANT.md)"),
-        new(Own, "theodolite read", "N BONDS RATES [JUMP] | @FILE", "every way the theodolite reads it, the silences named"),
-        new(Own, "carrier", "N BONDS RATES [JUMP] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
+        new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, and which reader decided (instruments/SEXTANT.md)"),
+        new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way the theodolite reads it, the silences named"),
+        new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 
         new(Instruments, "lettercube", "[N]", "LetterCube: strings on the tetrahedron, heights, half-turns, arrows, moves"),
         new(Instruments, "sextant", "[N]", "Sextant: the cube's moves asked of three settings; the search; the intertwining"),
@@ -105,6 +105,8 @@ public static class RunModes
         yield return "  window of the open chain (one letter: a field on every site; N letters: that one string). RATES: one entry per";
         yield return "  site, one integer per jump kind joined by '/'. JUMP: loss, gain, X, Y or Z, several joined by '+', each on every";
         yield return "  site where its rate is not 0; left out, loss for sextant decide and Z for theodolite read and carrier.";
+        yield return "  STRINGS: jump strings TEMPLATE:RATE,... rho -> J·rho·J, each template on every window as in BONDS; the";
+        yield return "  sodium nucleus on two sites: 1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3, with XI and YI among the one-site jumps.";
         yield return "The sieve's LETTERS: jump letters written together, such as Z or XZ.";
         yield return "Instrument pages: compute/MirrorWorld/instruments/.";
     }

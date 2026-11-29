@@ -1137,4 +1137,310 @@ public class SextantTests
         Assert.Equal(Sextant.Palindrome.Witnessed, apart.Kind);
         Assert.StartsWith("F158, the end count: the Pauli string XYY commutes with every Pauli string of H", apart.Detail);
     }
+
+    // ---- jump strings: jumps on several sites at once ----
+
+    // The sodium nucleus as two bits, as TheodoliteTests reads it (experiments/ONE_NUCLEUS_TWO_BASES.md): the jumps ZZ,
+    // ZX, ZY, XI and YI written as strings, XI and YI landing among the one-site jumps, at the unequal rates 2, 3, 5, 7
+    // and 11, so that no tie between two of them hides anything, and four Hamiltonians: none, the splitting ZZ, the
+    // offset ZI + IZ/2 (times two) and both.
+    static readonly string[] SodiumJumps = { "ZZ", "ZX", "ZY", "XI", "YI" };
+    static readonly Dictionary<string, long> SodiumRates = new() { ["ZZ"] = 2, ["ZX"] = 3, ["ZY"] = 5, ["XI"] = 7, ["YI"] = 11 };
+    static readonly Dictionary<string, (string, long)[]> SodiumH = new()
+    {
+        ["none"] = Array.Empty<(string, long)>(),
+        ["splitting"] = new[] { ("ZZ", 1L) },
+        ["offset"] = new[] { ("ZI", 2L), ("IZ", 1L) },
+        ["both"] = new[] { ("ZZ", 2L), ("ZI", 6L), ("IZ", 3L) },
+    };
+
+    static readonly (int, LetterCube.Gauss[,], long)[] NoOneSiteJumps = Array.Empty<(int, LetterCube.Gauss[,], long)>();
+
+    static Sextant.Setting Sodium(string h, IEnumerable<string> jumps) => new(2,
+        SodiumH[h].Select(t => (PauliString.Parse(t.Item1), t.Item2)), NoOneSiteJumps,
+        jumps.Select(j => (PauliString.Parse(j), SodiumRates[j])));
+
+    static IEnumerable<(PauliString, long)> Terms(params (string Letters, long Coefficient)[] h)
+        => h.Select(t => (PauliString.Parse(t.Letters), t.Coefficient));
+
+    // c = -2·Tr(L)/4^N read off the generator held in the setting, not off its rates; an integer for Pauli jumps
+    static long TraceC(Sextant.Setting s)
+    {
+        long dim = 1L << (2 * s.N);
+        long trace4 = s.DissipatorTimesFour.Where(kv => kv.Key.Row == kv.Key.Col).Sum(kv => kv.Value.Re);
+        Assert.Equal(0, (-2 * trace4) % (4 * dim));
+        return -2 * trace4 / (4 * dim);
+    }
+
+    static bool SameJump(LetterCube.Gauss[,] a, LetterCube.Gauss[,] b)
+        => Enumerable.Range(0, 4).All(k => a[k / 2, k % 2] == b[k / 2, k % 2]);
+
+    // A jump string with one letter is a one-site jump, that letter's matrix on its site, so every reader sees XI as the
+    // X on site 0 it is, and IZ as the Z on site 1; a rate of zero drops the jump, a negative rate stays (formal), and the
+    // identity and a string past the last site are refused.
+    [Fact]
+    public void A_Jump_String_With_One_Letter_Is_A_One_Site_Jump()
+    {
+        var s = Sodium("none", SodiumJumps);
+        Assert.Equal(new[] { "ZZ", "ZX", "ZY" }, s.StringJumps.Select(j => j.Jump.ToString(2)).ToArray());
+        Assert.Equal(new[] { (0, 7L), (0, 11L) }, s.Jumps.Select(j => (j.Site, j.Rate)).ToArray());
+        Assert.True(SameJump(LetterCube.LetterMatrix('X'), s.Jumps[0].Jump) && SameJump(LetterCube.LetterMatrix('Y'), s.Jumps[1].Jump));
+        var z = new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("IZ", 4)));
+        Assert.Empty(z.StringJumps);
+        Assert.Equal((1, 4L), (z.Jumps.Single().Site, z.Jumps.Single().Rate));
+        Assert.True(SameJump(LetterCube.LetterMatrix('Z'), z.Jumps.Single().Jump));
+        var dropped = new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("ZX", 0), ("XI", 0), ("ZZ", 3), ("YX", -2)));
+        Assert.Equal(new[] { ("ZZ", 3L), ("YX", -2L) }, dropped.StringJumps.Select(j => (j.Jump.ToString(2), j.Rate)).ToArray());
+        Assert.Empty(dropped.Jumps);
+        Assert.Throws<ArgumentException>(() => new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("II", 1))));
+        Assert.Throws<ArgumentException>(() => new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("ZZZ", 1))));
+    }
+
+    // The generator with jump strings by a second route: L built densely from H, the one-site jumps,
+    // r·(KρK† − ½{K†K, ρ}), and the jump strings, r·(JρJ − ρ), applied to every Pauli string as a matrix and read back
+    // in the string basis, entry (t, s) four times Tr(t·L(s))/2^N, against the Hamiltonian part and the dissipator the
+    // setting holds, every entry compared exactly (small dyadic numbers): the sodium nucleus with its five jumps under both
+    // terms of H, and three sites with loss on two of them, X light on the third, and the jump strings ZZI and XIY.
+    [Fact]
+    public void A_Jump_String_Enters_The_Generator_As_The_Dense_Route_Builds_It()
+    {
+        var three = new Sextant.Setting(3, Terms(("XXI", 1), ("YYI", 2), ("IZZ", 1), ("IXI", -1)),
+            new[] { (0, LetterCube.Lowering, 2L), (1, LetterCube.Lowering, 1L), (2, LetterCube.LetterMatrix('X'), 3L) },
+            Terms(("ZZI", 5), ("XIY", 2)));
+        foreach (var s in new[] { Sodium("both", SodiumJumps), three })
+        {
+            int n = s.N, d = 1 << n;
+            var H = new Complex[d, d];
+            foreach (var (term, c) in s.H) Acc(H, DenseString(term.ToString(n)), c);
+            var ones = s.Jumps.Select(j => (Site(n, j.Site, ToComplex(j.Jump)), (double)j.Rate)).ToList();
+            var strings = s.StringJumps.Select(j => (DenseString(j.Jump.ToString(n)), (double)j.Rate)).ToList();
+            Assert.NotEmpty(strings);
+            var held = new Dictionary<(PauliString, PauliString), Complex>();
+            foreach (var part in new[] { s.HamiltonianTimesFour, s.DissipatorTimesFour })
+                foreach (var (key, v) in part)
+                    held[key] = (held.TryGetValue(key, out var old) ? old : Complex.Zero) + new Complex(v.Re, v.Im);
+            int seen = 0;
+            foreach (var source in LetterCube.Strings(n))
+            {
+                var S = DenseString(source.ToString(n));
+                var l = new Complex[d, d];
+                var hs = Mul(H, S); var sh = Mul(S, H);
+                for (int i = 0; i < d; i++) for (int j = 0; j < d; j++) l[i, j] = -Complex.ImaginaryOne * (hs[i, j] - sh[i, j]);
+                foreach (var (K, r) in ones)
+                {
+                    var Kd = Dag4(K); var KdK = Mul(Kd, K);
+                    var sand = Mul(K, Mul(S, Kd)); var a = Mul(KdK, S); var b = Mul(S, KdK);
+                    for (int i = 0; i < d; i++) for (int j = 0; j < d; j++) l[i, j] += r * (sand[i, j] - 0.5 * (a[i, j] + b[i, j]));
+                }
+                foreach (var (J, r) in strings)
+                {
+                    var jsj = Mul(J, Mul(S, J));
+                    for (int i = 0; i < d; i++) for (int j = 0; j < d; j++) l[i, j] += r * (jsj[i, j] - S[i, j]);
+                }
+                foreach (var t in LetterCube.Strings(n))
+                {
+                    var entry = 4 * Trace(Mul(DenseString(t.ToString(n)), l)) / d;
+                    var kept = held.TryGetValue((t, source), out var v) ? v : Complex.Zero;
+                    Assert.True(entry == kept, $"{t.ToString(n)} from {source.ToString(n)}: dense {entry}, held {kept}");
+                    if (entry != Complex.Zero) seen++;
+                }
+            }
+            Assert.Equal(held.Count(kv => kv.Value != Complex.Zero), seen);
+        }
+    }
+
+    // The sodium nucleus through the sextant's door: every set of its five jumps under each of the four Hamiltonians, 124
+    // settings. The decision is exact on every one: Witnessed exactly where F158's end count, asked here of the jump
+    // strings directly, says the spectrum pairs, 75 of them, and Obstructed on the other 49. The odd traces, a route that
+    // does not pass through the end count, vanish modulo both primes up to the dimension on exactly those 75 and obstruct
+    // on each of the 49. Where the end count's line decides, its c is the one the trace of the generator gives, and among
+    // those lines are settings with jump strings, so the strings' rates are in it. A decision that handed the end count
+    // the one-site jumps alone would read a colouring with the offset where the ZZ jump rules the pairing out, and
+    // fail here.
+    [Fact]
+    public void The_Sodium_Nucleus_Is_Decided_On_Every_Set_Of_Its_Jumps()
+    {
+        int pairs = 0, byCount = 0;
+        var failures = new List<string>();
+        for (int mask = 1; mask < 32; mask++)
+        {
+            var js = SodiumJumps.Where((_, i) => ((mask >> i) & 1) == 1).ToList();
+            foreach (var h in SodiumH.Keys)
+            {
+                var s = Sodium(h, js);
+                string name = $"{h} {string.Join(",", js)}";
+                var verdict = new EndCount(new World(), 2, SodiumH[h], js).Verdict();
+                Assert.True(EndCount.IsExact(verdict), $"{name}: {verdict}");
+                bool pal = EndCount.IsPalindrome(verdict);
+                if (pal) pairs++;
+                var d = Sextant.Decide(s);
+                if (d.Kind != (pal ? Sextant.Palindrome.Witnessed : Sextant.Palindrome.Obstructed))
+                    failures.Add($"{name}: {d.Kind} where the end count reads {verdict}");
+                bool vanish = Sextant.OddTraceObstruction(s, 16) is null;
+                if (vanish != pal) failures.Add($"{name}: the odd traces {(vanish ? "vanish" : "obstruct")} where the end count reads {verdict}");
+                if (d.Detail.StartsWith("F158, the end count"))
+                {
+                    if (s.StringJumps.Count > 0) byCount++;
+                    if (!d.Detail.Contains($"; c = {TraceC(s)}")) failures.Add($"{name}: c in {d.Detail}, the trace gives {TraceC(s)}");
+                }
+            }
+        }
+        Assert.True(failures.Count == 0, string.Join("\n", failures));
+        Assert.Equal(75, pairs);
+        Assert.True(byCount > 0);
+    }
+
+    // The colour readers are asked of one-site jumps only and step aside for a jump string. The Heisenberg pair under
+    // Z light on both sites pairs, and both readers find a colour; with the jump string XX at rate 1 beside the Z light
+    // the colour the circle names, Y⊗Y, commutes with the new jump, so rho -> G·rho reflects nothing there, and the setting
+    // does not pair: the far end holds XY + YX alone against II and ZZ at the near end, and F158's odd word
+    // Tr(H·XX) = 4 rules it out, the line naming the jump's two sites and c = 6, the trace's. Through the decision the
+    // end count answers first, so the two readers are asked here on their own; without their silence each would
+    // name a colour.
+    [Fact]
+    public void The_Colour_Readers_Step_Aside_For_A_Jump_String()
+    {
+        var Z = LetterCube.LetterMatrix('Z');
+        var heisenberg = Terms(("XX", 1), ("YY", 1), ("ZZ", 1)).ToList();
+        var plain = new Sextant.Setting(2, heisenberg, Every(2, Z, 1));
+        var withXX = new Sextant.Setting(2, heisenberg, Every(2, Z, 1), Terms(("XX", 1)));
+        var colour = Sextant.CircleColour(plain);
+        Assert.NotNull(colour);
+        var g = PauliString.Parse(string.Concat(colour!.Select(m => m switch { (1, 0, 0) => 'X', (0, 1, 0) => 'Y', _ => '?' })));
+        Assert.Equal("YY", g.ToString(2));                                    // the one Sextant.CircleColour's comment names
+        Assert.All(new[] { "ZI", "IZ" }, j => Assert.False(PauliString.Commute(g, PauliString.Parse(j))));
+        Assert.True(PauliString.Commute(g, PauliString.Parse("XX")));
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.ColourLaw(plain)!.Kind);
+        Assert.Null(Sextant.CircleColour(withXX));
+        Assert.Null(Sextant.ColourLaw(withXX));
+        var d = Sextant.Decide(withXX);
+        Assert.Equal(Sextant.Palindrome.Obstructed, d.Kind);
+        Assert.Equal("F158, the end count: Tr(H·XX) is not zero, XX a jump on sites 0 and 1; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair (BrokenByWord; c = 6)", d.Detail);
+        Assert.Equal(6, TraceC(withXX));
+        Assert.Equal((2, 1), new EndCount(new World(), 2, new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L) }, new[] { "ZI", "IZ", "XX" }).UpperCounts());
+    }
+
+    // F137's fifth trace is read off the triangles for one-site jumps alone. On the triangle of the sextant's page under
+    // cooling and heating at three rate points that span a triangle, it is -245760, and the traces modulo each prime
+    // give 32·64^5 times it; with the jump string ZZI at rate 1 beside them the fifth trace is another number, and the
+    // decision prints no line of F137's for it (an unguarded one would print -245760, the setting's without the string).
+    [Fact]
+    public void The_Fifth_Trace_Off_The_Triangles_Waits_For_A_Setting_Without_Jump_Strings()
+    {
+        var triangle = Terms(("XXI", 1), ("YYI", 1), ("IXX", 1), ("IYY", 1), ("YIX", 1), ("XIY", -1)).ToList();
+        long[] cool = { 2, 1, 3 }, heat = { 1, 3, 1 };
+        var jumps = Enumerable.Range(0, 3).SelectMany(l => new[] { (l, LetterCube.Lowering, cool[l]), (l, LetterCube.Raising, heat[l]) }).ToList();
+        var bare = new Sextant.Setting(3, triangle, jumps);
+        var strung = new Sextant.Setting(3, triangle, jumps, Terms(("ZZI", 1)));
+        var fifth = Sextant.FluxAreaFifth(3, triangle, jumps)!.Value;
+        Assert.Equal(new BigInteger(-245760), fifth);
+        Assert.Equal("Tr((2L + c)^5) = -245760, flux times the area of the rate triangle (F137), exact", Sextant.Decide(bare).Detail);
+        foreach (long p in ModP.Primes)
+        {
+            long predicted = (long)(((32 * BigInteger.Pow(64, 5) * fifth) % p + p) % p);
+            Assert.Equal(predicted, Sextant.CentredTracesModP(bare, 5, p).Single(t => t.Power == 5).Trace);
+            Assert.NotEqual(predicted, Sextant.CentredTracesModP(strung, 5, p).Single(t => t.Power == 5).Trace);
+        }
+        Assert.DoesNotContain("F137", Sextant.Decide(strung).Detail);
+    }
+
+    // The theodolite is asked with the jump strings. On two sites XX + 2XY + ZZ under loss at (1, 2) pairs through a
+    // site-local sandwich, anti-diagonal on both sides of both sites, that only the theodolite reads; with the jump
+    // string XZ beside the loss the theodolite still reads such a sandwich, and the odd traces vanish; with ZX, the same
+    // letters on the other sites, the fifth trace obstructs, and a theodolite handed the one-site jumps alone would read
+    // the sandwich of the setting without the string, so this line and the chain below are where the test sees the
+    // strings reach the theodolite. The cooled chain
+    // XX + 2XY + ZZ at rates (1, 2, 1), read by the theodolite after its reversal, loses its pairing with the jump
+    // string ZZ on both bonds, a support the reversal keeps: the third trace obstructs.
+    [Fact]
+    public void The_Theodolite_Reads_With_The_Jump_Strings()
+    {
+        var bond = Terms(("XX", 1), ("XY", 2), ("ZZ", 1)).ToList();
+        var loss = new[] { (0, LetterCube.Lowering, 1L), (1, LetterCube.Lowering, 2L) };
+        Sextant.Setting Pair(params (string, long)[] strings) => new(2, bond, loss, Terms(strings));
+        foreach (var s in new[] { Pair(), Pair(("XZ", 1)) })
+        {
+            var d = Sextant.Decide(s);
+            Assert.Equal(Sextant.Palindrome.Witnessed, d.Kind);
+            Assert.StartsWith("the theodolite: a site-local A·rho·B carries L to -L^dagger - c, kinds [aa aa]", d.Detail);
+            Assert.Null(Sextant.OddTraceObstruction(s, 16));
+        }
+        var other = Sextant.Decide(Pair(("ZX", 1)));
+        Assert.Equal(Sextant.Palindrome.Obstructed, other.Kind);
+        Assert.StartsWith("Tr(M^5) is not zero", other.Detail);
+        var chain = Sextant.Setting.Chain(3, new[] { ("XX", 1L), ("XY", 2L), ("ZZ", 1L) }, new[] { (0, LetterCube.Lowering, 1L), (1, LetterCube.Lowering, 2L), (2, LetterCube.Lowering, 1L) });
+        Assert.Contains("the theodolite: after the sites are relabelled l -> [2, 1, 0]", Sextant.Decide(chain).Detail);
+        var strung = Sextant.Decide(new Sextant.Setting(3, chain.H, chain.Jumps, Terms(("ZZI", 1), ("IZZ", 1))));
+        Assert.Equal(Sextant.Palindrome.Obstructed, strung.Kind);
+        Assert.StartsWith("Tr(M^3) is not zero", strung.Detail);
+    }
+
+    // Every yes with jump strings beside loss, alone or with gain, checked by the odd traces, a route apart from the
+    // search and the theodolite that say the yes:
+    // on two sites, four Hamiltonians under loss at (1, 2), or under loss and gain at (2, 1) and (1, 2), each with one of
+    // the nine strings with a letter on both sites at rate 1, and the DM bond under loss alone with every pair of the
+    // nine at rates 1 and 2. Every decision is exact, every
+    // Witnessed one has every odd trace up to the dimension vanishing modulo both primes, and among them the theodolite
+    // reads with a string; the strings are seen, settings where the theodolite reads the one-site jumps alone in some
+    // way ending Obstructed.
+    [Fact]
+    public void Every_Yes_With_Jump_Strings_Beside_Loss_Has_Vanishing_Odd_Traces()
+    {
+        var hs = new[] { "XX:1,XY:2,ZZ:1", "XX:1,YY:1,XY:1,YX:-1", "XY:1", "XX:1,YY:1,Z:1" };
+        var nine = new[] { "ZZ", "XX", "YY", "XY", "YX", "ZX", "XZ", "ZY", "YZ" };
+        var settings = new List<Sextant.Setting>();
+        foreach (var h in hs)
+        {
+            var terms = h.Split(',').Select(t => t.Split(':')).SelectMany(t => LetterCube.ChainTerms(new[] { t[0] }, 2).Select(p => (p, long.Parse(t[1])))).ToList();
+            foreach (var bath in new[] { new[] { (0, LetterCube.Lowering, 1L), (1, LetterCube.Lowering, 2L) },
+                                         new[] { (0, LetterCube.Lowering, 2L), (0, LetterCube.Raising, 1L), (1, LetterCube.Lowering, 1L), (1, LetterCube.Raising, 2L) } })
+            {
+                foreach (var j in nine) settings.Add(new Sextant.Setting(2, terms, bath, Terms((j, 1))));
+                if (h == hs[1] && bath.Length == 2)                          // the DM bond under loss alone
+                    for (int a = 0; a < 9; a++) for (int b = a + 1; b < 9; b++) settings.Add(new Sextant.Setting(2, terms, bath, Terms((nine[a], 1), (nine[b], 2))));
+            }
+        }
+        int theodolite = 0, seen = 0;
+        foreach (var s in settings)
+        {
+            var d = Sextant.Decide(s);
+            Assert.True(d.Kind is Sextant.Palindrome.Witnessed or Sextant.Palindrome.Obstructed, d.Detail);
+            if (d.Kind == Sextant.Palindrome.Witnessed)
+            {
+                Assert.Null(Sextant.OddTraceObstruction(s, 16));
+                if (d.Detail.StartsWith("the theodolite")) theodolite++;
+            }
+            else
+            {
+                var alone = new Theodolite.Setting(2, s.H, s.Jumps);
+                bool reads = new[] { Theodolite.Relation.Reflection, Theodolite.Relation.Pi }.Any(rel =>
+                    Theodolite.Read(alone, rel) is not null || Theodolite.ReadRelabelled(alone, rel) is not null
+                    || Theodolite.ReadRotated(alone, rel) is not null || Theodolite.ReadSectors(alone, rel) is not null);
+                if (reads) seen++;
+            }
+        }
+        Assert.True(theodolite > 0);
+        Assert.True(seen > 0);
+    }
+
+    // A jump string counts toward the ceiling with |rate|·2^k, the squared moduli of the entries of its matrix on its k
+    // sites: on two sites ZZ at MaxInputSum/4 is a setting at the ceiling, its dissipator -8 times the rate on a string
+    // it anticommutes with, and one more is refused, as is the negative rate of that size; on three sites XZY at
+    // MaxInputSum/8, and one more is refused, while ZZI, on two of the three sites, passes at MaxInputSum/4 and is
+    // refused one above. Counted like a letter, 2 per unit of rate, or not at all, each setting one past the ceiling
+    // would pass; counted as 2^N for the system's N sites, ZZI at MaxInputSum/4 would be refused.
+    [Fact]
+    public void A_Jump_String_Counts_Toward_The_Ceiling()
+    {
+        long top = Sextant.Setting.MaxInputSum;
+        var at = new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("ZZ", top / 4)));
+        Assert.Equal(new LetterCube.Gauss(-8 * (top / 4), 0), at.DissipatorTimesFour[(PauliString.Parse("XI"), PauliString.Parse("XI"))]);
+        Assert.False(at.DissipatorTimesFour.ContainsKey((PauliString.Parse("XX"), PauliString.Parse("XX"))));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("ZZ", top / 4 + 1))));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(2, Terms(), NoOneSiteJumps, Terms(("ZZ", -(top / 4) - 1))));
+        Assert.Single(new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("XZY", top / 8))).StringJumps);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("XZY", top / 8 + 1))));
+        Assert.Single(new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("ZZI", top / 4))).StringJumps);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("ZZI", top / 4 + 1))));
+    }
 }
