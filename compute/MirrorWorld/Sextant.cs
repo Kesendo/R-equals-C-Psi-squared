@@ -48,18 +48,20 @@ using static MirrorWorld.LetterCube;
 // that L is real in the Pauli basis (it preserves Hermiticity), so its spectrum is closed under conjugation.
 //
 // Parent: the letter cube. Everything the sextant reads with (coordinates, heights, steps, arrows, the moves) is the
-// cube's and inherited; its own are the verdict, the search, the decision and the intertwining (a sandwich sum set
-// beside two settings, the relation for a map with a kernel, below). Under F158's hypothesis the decision asks
-// EndCount (a sibling under the frame, not a parent; an unwatched site's jump is dropped, as F158 section (a) says),
-// then, without jump strings, the colours on the circle for jumps along any integer axis, and past them the
-// theodolite (a sibling under the cube), so the zone left SYMMETRIC-MOD-P holds settings whose element is neither in
-// the uniform closure, nor, in a setting without jump strings, a colour of the candidates read off the sites, nor a
-// sandwich of monomial factors, site-local, relabelled, in a frame carrying one axis per site onto Z or conditioned on
-// unwatched bits, and settings of Pauli letters and jump strings whose end count stays a rank reading.
+// cube's and inherited; its own are the verdict, the search, the decision, the sectors (beside the decision, a shift
+// that is one number on each of several sectors, each pairing about its own centre, below) and the intertwining (a
+// sandwich sum set beside two settings, the relation for a map with a kernel, below). Under F158's hypothesis the
+// decision asks EndCount (a sibling under the frame, not a parent; an unwatched site's jump is dropped, as F158
+// section (a) says), then, without jump strings, the colours on the circle for jumps along any integer axis, and past
+// them the theodolite (a sibling under the cube), so the zone left SYMMETRIC-MOD-P holds settings whose element is
+// neither in the uniform closure, nor, in a setting without jump strings, a colour of the candidates read off the
+// sites, nor a sandwich of monomial factors, site-local, relabelled, in a frame carrying one axis per site onto Z or
+// conditioned on unwatched bits, and settings of Pauli letters and jump strings whose end count stays a rank reading.
 //
 // Deliberately outside: spectra (the verdicts are exact identities of the generator, no eigensolver), site
 // permutations in the closure search (EndCount.SymmetryElement holds the half-turn composed with one, the theodolite
-// the relabellings that keep the supports), non-uniform moves beyond what a caller builds by hand.
+// the relabellings that keep the supports), non-uniform moves beyond what a caller builds by hand and the sectors'
+// left multiplications by Pauli strings.
 //
 // Words, fenced at the door: "reflection" here is the generator relation, not the chain's site reversal or Seed's
 // reflection seat; "copy" is a move commuting with L; "setting" is the system read, not a configuration of MirrorWorld's
@@ -398,7 +400,7 @@ public sealed class Sextant : GameObject
     public Sextant(LetterCube cube) : base(cube) { }
 
     // left: what the sextant itself produces.
-    public override IReadOnlyList<string> Own => new[] { "verdict", "search", "decision", "intertwining" };
+    public override IReadOnlyList<string> Own => new[] { "verdict", "search", "decision", "sectors", "intertwining" };
 
 
     // A setting: n sites, H as Pauli strings with integer coefficients, one-site jumps (site, matrix, integer rate) and
@@ -661,16 +663,29 @@ public sealed class Sextant : GameObject
     // Tr((4 dim M)^m) modulo p for m = 1, 2, ... up to maxPower, one after the other (the powers are built as they are
     // asked for), M = L + c/2 = L - (Tr L / dim) 1
     public static IEnumerable<(int Power, long Trace)> CentredTracesModP(Setting s, int maxPower, long p)
+        => CentredTracesModP(s, maxPower, p, null);
+
+    // The same on a block: L restricted to the span of the strings given, each once and each on the setting's sites,
+    // which L must keep (an entry of L from one of them to a string outside throws, as does a string given twice or one
+    // past the last site; an entry where the Hamiltonian part and the dissipator cancel is no entry),
+    // M = L_V - (Tr L_V / dim V) 1 centred at the block's own mean; null is every string.
+    public static IEnumerable<(int Power, long Trace)> CentredTracesModP(Setting s, int maxPower, long p, IReadOnlyCollection<PauliString>? block)
     {
-        var strings = LetterCube.Strings(s.N).ToList();
+        var strings = block?.ToList() ?? LetterCube.Strings(s.N).ToList();
         int dim = strings.Count;
+        ulong inside = s.N == 64 ? ulong.MaxValue : (1UL << s.N) - 1;
         var index = new Dictionary<PauliString, int>();
-        for (int i = 0; i < dim; i++) index[strings[i]] = i;
+        for (int i = 0; i < dim; i++)
+        {
+            if (((strings[i].X | strings[i].Z) & ~inside) != 0)
+                throw new ArgumentException($"a string of the block reaches past site {s.N - 1}", nameof(block));
+            if (!index.TryAdd(strings[i], i)) throw new ArgumentException($"{strings[i].ToString(s.N)} twice in the block", nameof(block));
+        }
         long trace4 = 0;
         var full = new Dictionary<(PauliString, PauliString), Gauss>();
         foreach (var kv in s.HamiltonianTimesFour) Add(full, kv.Key, kv.Value);
         foreach (var kv in s.DissipatorTimesFour) Add(full, kv.Key, kv.Value);
-        foreach (var ((r, c), v) in full) if (r == c) trace4 += v.Re;
+        foreach (var ((r, c), v) in full) if (r == c && index.ContainsKey(r)) trace4 += v.Re;
         long root = ModP.SqrtMinusOne(p);
         long G(Gauss g) => ModP.Mod(ModP.Mod(g.Re, p) + ModP.MulMod(ModP.Mod(g.Im, p), root, p), p);
         // the columns of 4 dim M = dim (4L) - (4 Tr L) 1, sparse
@@ -679,6 +694,9 @@ public sealed class Sextant : GameObject
         var diag = new long[dim];
         foreach (var ((r, c), v) in full)
         {
+            if (v.IsZero || !index.ContainsKey(c)) continue;
+            if (!index.ContainsKey(r))
+                throw new ArgumentException($"L carries {c.ToString(s.N)} out of the block, to {r.ToString(s.N)}", nameof(block));
             long x = ModP.MulMod(ModP.Mod(dim, p), G(v), p);
             if (r == c) diag[index[r]] = ModP.AddMod(diag[index[r]], x, p);
             else cols[index[c]].Add((index[r], x));
@@ -825,6 +843,249 @@ public sealed class Sextant : GameObject
         return upTo >= dim
             ? new Decision(Palindrome.SymmetricModP, $"every odd trace up to m = {dim} vanishes modulo two primes (evidence, not proof); no element of the closure reflects")
             : new Decision(Palindrome.Open, $"no odd trace up to m = {upTo} obstructs, below the dimension {dim}; no element of the closure reflects");
+    }
+
+    // ---- the sectors: a shift that is one number on each sector ----
+    //
+    // The decision asks whether the whole spectrum pairs about one centre. Beside it the sextant reads sectors: an
+    // element S carrying L to -L^dagger - C or to -L - C, with C diagonal in the string basis and not one number, where
+    // L keeps every level set of C (no entry of L joins two strings at which C differs) and S keeps every one. The
+    // relation then holds on each block of L by itself, and the spectrum of L on each level set, a sector, pairs about
+    // its own centre -c/2, c the value of C there; exactly, in Gaussian integers, the generator times four as
+    // everywhere here. C needs no check of being real: L is real in the string basis and S is monomial with unit
+    // phases, so the diagonal of S L S^-1 is the diagonal of L permuted, and C at the image of a string is minus L's
+    // diagonal there and at the string, two heights added. The case it was built for is the sodium nucleus: where ZZ
+    // commutes with H, left multiplication by ZZ copies the jump ZZ, which commutes with it, and reflects the four jumps
+    // that anticommute with it, so the strings commuting with ZZ and those anticommuting with it pair about two centres
+    // 3J0 apart (F167 in docs/ANALYTICAL_FORMULAS.md; experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md, The two mirrors for
+    // the centres and, under Why spin 3/2, One map for both mirrors for the map S(X) = Gamma0·X^T, which reads the same
+    // sectors as -L - C where H is real and commutes with ZZ; experiments/THE_SODIUM_CHAIN.md, its lemma and its ladder,
+    // for a jump that commutes with the element kept and one that anticommutes reflected, written there for S and a
+    // real H). The theodolite reads S's form between a setting and its twin with every kept jump's rate reversed
+    // (Theodolite.ReadBetween, at two nuclei in TheodoliteTests).
+    //
+    // Two routes offer S: left multiplication by every Pauli string that commutes with every term of H (its terms
+    // collected, so a zero term asks nothing; the left-hand twin of One Square §9's corner shift, rho -> rho·F there,
+    // asked of the jumps one by one; F158 §(f11), docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md, takes that row to a
+    // far element with a kernel and a part pairing about -sigma, and its record names F167's hulls as parts no far
+    // element reaches: at two nuclei under the Ising coupling this reading reads the ladder's rungs through ZZZZ), and
+    // every uniform map of the one-site closure, as the search asks them. The first
+    // route is limited to the strings that commute with H as the setting writes it, and every candidate of either is
+    // checked exactly; a jump with a trace hides part of the Hamiltonian in its dissipator (the note at Reading), and a
+    // string that commutes only with the Hamiltonian L carries is not asked. A reading is kept only where one of its
+    // sectors says something, more than two strings and off its centre line. Where
+    // L + L^dagger = -c on a sector, every eigenvalue there lies on the line Re lambda = -c/2 and pairs about -c/2 of
+    // itself: the centre line (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md; with Pauli-string jumps such a sector is a
+    // grey room of docs/THE_GREY_GLASS.md, F171 and MirrorWorld's GreyRoom, F153's boundary blocks among them), another
+    // object, and with Pauli-string jumps the identity reads every sector so wherever H keeps the levels of the
+    // dissipator; and a sector of one or two strings pairs about its mean whatever the element, its eigenvalues summing
+    // to its trace. The rule reads sectors, not the blocks L splits them into: a sector made of copies of one small block,
+    // such as a qubit's beside an idle site, is kept and says no more than that block; which sectors say something is
+    // not settled here. Of the readings left, the one with the fewest sectors is kept, the first met among those (the
+    // strings in their order, then the closure). It is one reading among those that can exist: without a Hamiltonian
+    // the sodium nucleus has one for each of its five jumps. A shift that is one number is the decision's verdict, not
+    // a reading here; a silence reads nothing and rules nothing out, and this reading never enters Decide. The sectors
+    // are named by Pauli strings: C is its mean plus a sum over the other strings Q of its Walsh support of
+    // a_Q·(-1)^<Q,s>, <Q,s> = 0 where Q and s commute, so a sector is a set of patterns of commuting and
+    // anticommuting with a basis of that support's span, chosen shortest first and in the strings' order; with more
+    // than three basis strings only the sizes are given.
+    //
+    // Words, fenced: a sector here is a level set of C, not the theodolite's ReadSectors (the bits of unwatched sites)
+    // or its sector reading, EndCount's charge sectors and sector connections, Block's joint-popcount sectors,
+    // PauliMode's sector of disagreement count k or the sodium chain's sign patterns; a centre is the point -c/2 a
+    // sector pairs about, not Atmosphere's centres (the blocks of a correlated price), the letter cube's centre point
+    // or BlindSeat's centre seat, and the centre line is the line Re lambda = -c/2, not the cube's centre line of One
+    // Square §9.
+
+    public sealed record Sector(IReadOnlyList<PauliString> Strings, long CTimesFour, string Words)
+    {
+        public string Centre => Fraction(-CTimesFour, 8);
+    }
+
+    public sealed record SectorReading(string Element, Verdict Verdict, IReadOnlyList<PauliString> Parities, IReadOnlyList<Sector> Sectors)
+    {
+        public string Detail
+        {
+            get
+            {
+                string form = Verdict == Verdict.Reflection ? "-L^dagger - C" : "-L - C";
+                var parts = Sectors.Select((x, k) => k == 0
+                    ? $"the spectrum of L on the {x.Strings.Count} {(x.Strings.Count == 1 ? "string" : "strings")} {x.Words} pairs about {x.Centre}"
+                    : $"on the {x.Strings.Count} {(x.Words.StartsWith("of one") ? "of another" : x.Words)} about {x.Centre}");
+                return $"{Element} carries L to {form}, C one number on each sector: {string.Join(", ", parts)}";
+            }
+        }
+    }
+
+    // The generator times four as the sector reading reads it: its entries, those off the diagonal, its diagonal (real,
+    // L being real in the string basis), and for every place off the diagonal where L + L^dagger is not zero the column
+    // of one entry of L there (L keeps every level, so both of the place's strings lie in that column's level).
+    sealed class SectorGenerator
+    {
+        public readonly List<PauliString> Strings;
+        public readonly Dictionary<(PauliString, PauliString), Gauss> Full;
+        public readonly List<(PauliString Row, PauliString Col, Gauss Value)> Off = new();
+        public readonly Dictionary<PauliString, long> Diagonal = new();
+        public readonly List<PauliString> HermitianOff = new();
+
+        public SectorGenerator(Setting s)
+        {
+            Strings = LetterCube.Strings(s.N).ToList();
+            var l = new Dictionary<(PauliString, PauliString), Gauss>();
+            foreach (var kv in s.HamiltonianTimesFour) Add(l, kv.Key, kv.Value);
+            foreach (var kv in s.DissipatorTimesFour) Add(l, kv.Key, kv.Value);
+            Full = Clean(l);
+            foreach (var str in Strings) Diagonal[str] = 0;
+            foreach (var ((r, c), v) in Full)
+            {
+                if (r == c) { Diagonal[r] = v.Re; continue; }
+                Off.Add((r, c, v));
+                if (!(v + (Full.TryGetValue((c, r), out var w) ? w.Conj : Gauss.Zero)).IsZero) HermitianOff.Add(c);
+            }
+        }
+    }
+
+    // The relation by sectors for one move: its form and C times four on every string, or null.
+    static (Verdict Verdict, Dictionary<PauliString, long> CTimesFour)? SectorShift(SectorGenerator g, LetterCube.Move m)
+    {
+        // Off the diagonal each entry of S L S^-1 must cancel the entry of L^dagger, or of L, at its place; S is monomial,
+        // so its images sit at distinct places, and both carry as many entries as L, so then nothing is left there. The
+        // first entry that does not cancel ends the form.
+        Verdict? form = null;
+        foreach (var verdict in new[] { Verdict.Reflection, Verdict.PiReflection })
+        {
+            bool cancels = true;
+            foreach (var (r, c, v) in g.Off)
+            {
+                var (ri, rp) = m.Apply(r);
+                var (ci, cp) = m.Apply(c);
+                Gauss other = verdict == Verdict.Reflection
+                    ? (g.Full.TryGetValue((ci, ri), out var w) ? w.Conj : Gauss.Zero)
+                    : (g.Full.TryGetValue((ri, ci), out var u) ? u : Gauss.Zero);
+                if (!(rp * v * cp.Conj + other).IsZero) { cancels = false; break; }
+            }
+            if (cancels) { form = verdict; break; }
+        }
+        if (form is null) return null;
+        // on the diagonal S L S^-1 holds L's diagonal permuted, so C at the image of s is minus the sum of L's diagonal at
+        // s and at its image, the same in both forms
+        var image = new Dictionary<PauliString, PauliString>();
+        foreach (var s in g.Strings) image[s] = m.Apply(s).Image;
+        var c4 = new Dictionary<PauliString, long>();
+        foreach (var s in g.Strings) c4[image[s]] = -(g.Diagonal[s] + g.Diagonal[image[s]]);
+        if (c4.Values.Distinct().Count() < 2) return null;
+        if (g.Off.Any(e => c4[e.Row] != c4[e.Col])) return null;
+        if (g.Strings.Any(s => c4[image[s]] != c4[s])) return null;
+        // a sector that says something: more than two strings, and off its centre line, where L + L^dagger + C is not zero
+        // on its block
+        var off = g.HermitianOff.Select(s => c4[s]).ToHashSet();
+        foreach (var s in g.Strings) if (2 * g.Diagonal[s] + c4[s] != 0) off.Add(c4[s]);
+        if (!c4.Values.GroupBy(v => v).Any(x => x.Count() > 2 && off.Contains(x.Key))) return null;
+        return (form.Value, c4);
+    }
+
+    static LetterCube.Move LeftBy(PauliString g, int n)
+    {
+        var sites = Enumerable.Range(0, n)
+            .Select(l => FromSandwich($"{g.Letter(l)}.rho", LetterMatrix(g.Letter(l)), LetterMatrix('I')))
+            .ToArray();
+        return new LetterCube.Move($"rho -> {g.ToString(n)}·rho", sites);
+    }
+
+    static SectorReading DescribeSectors(string element, Verdict verdict, Dictionary<PauliString, long> c4, IReadOnlyList<PauliString> strings, int n)
+    {
+        // the Walsh support of C under the commutation characters, and a basis of its span over GF(2)
+        var support = strings.Where(q => !q.IsIdentity)
+            .Where(q => strings.Aggregate(Int128.Zero, (w, s) => PauliString.Commute(q, s) ? w + c4[s] : w - c4[s]) != 0)
+            .OrderBy(q => BitOperations.PopCount(q.X | q.Z))
+            .ToList();
+        var basis = new List<PauliString>();
+        var table = new Dictionary<int, ulong>();
+        foreach (var q in support)
+        {
+            ulong v = q.X | (q.Z << n);
+            for (int bit = 2 * n - 1; bit >= 0 && v != 0; bit--)
+            {
+                if (((v >> bit) & 1) == 0) continue;
+                if (table.TryGetValue(bit, out var row)) v ^= row;
+                else { table[bit] = v; basis.Add(q); v = 0; }
+            }
+        }
+        int Pattern(PauliString s) => basis.Select((b, i) => PauliString.Commute(b, s) ? 0 : 1 << i).Sum();
+        var valueOf = new Dictionary<int, long>();
+        foreach (var s in strings)
+        {
+            int p = Pattern(s);
+            if (valueOf.TryGetValue(p, out var v) && v != c4[s])
+                throw new InvalidOperationException("C is not a function of the parities of its Walsh support");
+            valueOf[p] = c4[s];
+        }
+        static string And(IReadOnlyList<string> xs) => xs.Count == 1 ? xs[0] : $"{string.Join(", ", xs.Take(xs.Count - 1))} and {xs[^1]}";
+        string Words(int p)
+        {
+            var with = basis.Where((_, i) => ((p >> i) & 1) == 0).Select(b => b.ToString(n)).ToList();
+            var against = basis.Where((_, i) => ((p >> i) & 1) == 1).Select(b => b.ToString(n)).ToList();
+            if (against.Count == 0) return $"commuting with {And(with)}";
+            if (with.Count == 0) return $"anticommuting with {And(against)}";
+            return $"commuting with {And(with)} and anticommuting with {And(against)}";
+        }
+        var sectors = strings.GroupBy(s => c4[s]).OrderBy(g => g.Key).Select(g => new Sector(g.ToList(), g.Key,
+            basis.Count <= 3
+                ? string.Join(" or ", g.Select(Pattern).Distinct().OrderBy(p => p).Select(Words))
+                : "of one sector")).ToList();
+        return new SectorReading(element, verdict, basis, sectors);
+    }
+
+    // The relation by sectors asked of one move.
+    public static SectorReading? AskBySectors(Setting sys, LetterCube.Move m)
+    {
+        if (m.Sites.Length != sys.N) throw new ArgumentException("the move acts on the system's sites", nameof(m));
+        if (m.Sites.Any(site => site.Image.Distinct().Count() != 4))
+            throw new ArgumentException("the move sends two letters of a site to one", nameof(m));
+        if (m.Sites.Any(site => site.Phase.Any(u => Math.Abs(u.Re) + Math.Abs(u.Im) != 1)))
+            throw new ArgumentException("the move's phases are units (1, i, -1, -i)", nameof(m));
+        var g = new SectorGenerator(sys);
+        return SectorShift(g, m) is { } r ? DescribeSectors(m.Name, r.Verdict, r.CTimesFour, g.Strings, sys.N) : null;
+    }
+
+    // The sextant's sectors: both routes, the reading with the fewest sectors, or null.
+    public static SectorReading? Sectors(Setting sys)
+    {
+        var gen = new SectorGenerator(sys);
+        var strings = gen.Strings;
+        var terms = new Dictionary<PauliString, long>();
+        foreach (var (t, c) in sys.H) terms[t] = (terms.TryGetValue(t, out var old) ? old : 0) + c;
+        var h = terms.Where(kv => kv.Value != 0 && !kv.Key.IsIdentity).Select(kv => kv.Key).ToList();
+        (string Element, Verdict Verdict, Dictionary<PauliString, long> C)? best = null;
+        int fewest = int.MaxValue;
+        void Keep(string element, LetterCube.Move m)
+        {
+            if (SectorShift(gen, m) is not { } r) return;
+            int count = r.CTimesFour.Values.Distinct().Count();
+            if (count < fewest) (best, fewest) = ((element, r.Verdict, r.CTimesFour), count);
+        }
+        // Two strings that act alike on every jump, with the same commutation with each Pauli-letter jump and jump string
+        // and the same letter on the site of any other jump, carry L to one image, so they give one form and one C; and a
+        // left multiplication is an involution on the strings, so it keeps every level of the C it gives (C at the image
+        // of s is minus L's diagonal at s and at the image, the same at either end). They read alike, the element's name
+        // apart, and the first of them in the strings' order is asked for all.
+        var asked = new HashSet<string>();
+        foreach (var g in strings)
+        {
+            if (!h.All(t => PauliString.Commute(g, t))) continue;
+            var action = new System.Text.StringBuilder();
+            foreach (var (site, jump, _) in sys.Jumps)
+            {
+                char letter = g.Letter(site);
+                char? pauli = "XYZ".Cast<char?>().FirstOrDefault(c => SameMatrix(jump, LetterMatrix(c!.Value)));
+                action.Append(pauli is { } p ? (letter == 'I' || letter == p ? '+' : '-') : letter);
+            }
+            foreach (var (j, _) in sys.StringJumps) action.Append(PauliString.Commute(g, j) ? '+' : '-');
+            if (asked.Add(action.ToString())) Keep($"rho -> {g.ToString(sys.N)}·rho", LeftBy(g, sys.N));
+        }
+        foreach (var m in LetterCube.Closure())
+            Keep($"the map {m.Describe()} on every site", LetterCube.Move.Uniform(m, sys.N, m.Describe()));
+        return best is { } b ? DescribeSectors(b.Element, b.Verdict, b.C, strings, sys.N) : null;
     }
 
     // ---- the intertwining: a sandwich sum set beside two settings ----

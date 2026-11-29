@@ -23,7 +23,7 @@ public static class RunModes
         new("", "", "", "the full sober run: the closed-form base"),
         new("", "help", "", "this list"),
 
-        new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, and which reader decided (instruments/SEXTANT.md)"),
+        new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, by which reader; its sectors (instruments/SEXTANT.md)"),
         new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way the theodolite reads it, the silences named"),
         new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 

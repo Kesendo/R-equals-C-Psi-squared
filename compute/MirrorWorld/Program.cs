@@ -2465,6 +2465,7 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "decide")
             var setting = new Sextant.Setting(dn, dh, djumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)), dstrings);
             var dd = Sextant.Decide(setting);
             Console.WriteLine($"{text}  ->  {dd.Kind}: {dd.Detail}");
+            if (Sextant.Sectors(setting) is { } sectors) Console.WriteLine($"    within sectors: {sectors.Detail}");
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)
         {
@@ -2667,7 +2668,7 @@ if (args.Length > 0 && args[0] == "sextant")
     }
     Console.WriteLine();
     Console.WriteLine("  WHAT THE TWO BUCKETS SAY. The sextant reads with the cube: coordinates, heights, steps, arrows and moves are");
-    Console.WriteLine("  inherited; the verdict, the search, the decision and the intertwining are its own.");
+    Console.WriteLine("  inherited; the verdict, the search, the decision, the sectors and the intertwining are its own.");
     Console.WriteLine($"    own       (left) : {string.Join(", ", sextant.Own)}");
     Console.WriteLine($"    inherited (right): {string.Join(", ", sextant.Inherited)}");
     return;

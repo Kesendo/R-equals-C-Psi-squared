@@ -17,7 +17,7 @@ public class SextantTests
     public void The_Sextant_Owns_The_Verdict_And_The_Search_And_Inherits_The_Cube()
     {
         var sextant = new Sextant(new LetterCube(W));
-        Assert.Equal(new[] { "verdict", "search", "decision", "intertwining" }, sextant.Own);
+        Assert.Equal(new[] { "verdict", "search", "decision", "sectors", "intertwining" }, sextant.Own);
         Assert.Equal(new[] { "coordinates", "height", "step", "arrow", "moves", "x", "y", "z" }, sextant.Inherited);
     }
 
@@ -1442,5 +1442,376 @@ public class SextantTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("XZY", top / 8 + 1))));
         Assert.Single(new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("ZZI", top / 4))).StringJumps);
         Assert.Throws<ArgumentOutOfRangeException>(() => new Sextant.Setting(3, Terms(), NoOneSiteJumps, Terms(("ZZI", top / 4 + 1))));
+    }
+
+    // ---- the sectors: a shift that is one number on each sector ----
+
+    static List<PauliString> CommutingWith(string q, bool commuting)
+        => LetterCube.Strings(2).Where(s => PauliString.Commute(PauliString.Parse(q), s) == commuting).ToList();
+
+    // The route that passes through no element: the odd traces of L on one sector, centred at the sector's own mean,
+    // modulo both primes up to the sector's dimension.
+    static bool OddTracesVanishOn(Sextant.Setting s, IReadOnlyCollection<PauliString> sector)
+        => ModP.Primes.All(p => Sextant.CentredTracesModP(s, sector.Count, p, sector).All(t => t.Power % 2 == 0 || t.Trace == 0));
+
+    // The mean of L's eigenvalues on a block, Tr L_V / dim V, as a fraction in the centres' form.
+    static string MeanOf(Sextant.Setting s, IReadOnlyCollection<PauliString> block)
+    {
+        var on = block.ToHashSet();
+        long trace4 = s.HamiltonianTimesFour.Concat(s.DissipatorTimesFour).Where(kv => kv.Key.Row == kv.Key.Col && on.Contains(kv.Key.Row)).Sum(kv => kv.Value.Re);
+        long den = 4L * block.Count, g = (long)BigInteger.GreatestCommonDivisor(Math.Abs(trace4), den);
+        if (trace4 == 0) return "0";
+        return den / g == 1 ? $"{trace4 / g}" : $"{trace4 / g}/{den / g}";
+    }
+
+    static LetterCube.Move Left(string g) => new($"rho -> {g}·rho",
+        g.Select(c => LetterCube.FromSandwich($"{c}.rho", LetterCube.LetterMatrix(c), LetterCube.LetterMatrix('I'))).ToArray());
+
+    // The reading's conditions computed from scratch, a route of its own beside SectorShift's, for the form -L^dagger - C
+    // (the one each case below is asked in): S L S^-1 + L^dagger formed entry by entry and whether it is diagonal,
+    // whether C is one number, whether L and S keep its levels, and each level in the order of C with its size and
+    // whether it lies off its centre line (L + L^dagger + C not zero on it).
+    static (bool Diagonal, bool OneNumber, bool LKeeps, bool SKeeps, (int Size, bool Off)[] Levels) Conditions(
+        Sextant.Setting s, LetterCube.Move m)
+    {
+        var zero = LetterCube.Gauss.Zero;
+        var l = new Dictionary<(PauliString, PauliString), LetterCube.Gauss>();
+        foreach (var part in new[] { s.HamiltonianTimesFour, s.DissipatorTimesFour })
+            foreach (var (k, v) in part) l[k] = (l.TryGetValue(k, out var o) ? o : zero) + v;
+        LetterCube.Gauss At((PauliString, PauliString) k) => l.TryGetValue(k, out var v) ? v : zero;
+        var y = new Dictionary<(PauliString, PauliString), LetterCube.Gauss>();
+        void Put((PauliString, PauliString) k, LetterCube.Gauss v) => y[k] = (y.TryGetValue(k, out var o) ? o : zero) + v;
+        foreach (var ((r, c), v) in l)
+        {
+            var (ri, rp) = m.Apply(r);
+            var (ci, cp) = m.Apply(c);
+            Put((ri, ci), rp * v * cp.Conj);
+            Put((c, r), v.Conj);
+        }
+        var strings = LetterCube.Strings(s.N).ToList();
+        var c4 = strings.ToDictionary(x => x, x => y.TryGetValue((x, x), out var v) ? -v.Re : 0L);
+        bool diagonal = y.All(kv => kv.Key.Item1 == kv.Key.Item2 || kv.Value.IsZero);
+        bool lKeeps = l.All(kv => kv.Value.IsZero || c4[kv.Key.Item1] == c4[kv.Key.Item2]);
+        bool sKeeps = strings.All(x => c4[m.Apply(x).Image] == c4[x]);
+        var levels = c4.GroupBy(kv => kv.Value).OrderBy(g => g.Key).Select(g => (g.Count(), g.Select(kv => kv.Key).Any(a => strings.Any(b =>
+            !(At((a, b)) + At((b, a)).Conj + (a == b ? new LetterCube.Gauss(c4[a], 0) : zero)).IsZero)))).ToArray();
+        return (diagonal, c4.Values.Distinct().Count() == 1, lKeeps, sKeeps, levels);
+    }
+
+    static readonly (int, LetterCube.Gauss[,], long)[] PageXY = { (0, LetterCube.LetterMatrix('X'), 1L), (0, LetterCube.LetterMatrix('Y'), 1L) };
+
+    // The sodium nucleus of the sextant's page: the rates 6, 3, 3, 1 and 1 (J0 = 4, J1 = 2, J2 = 2/3) and the splitting
+    // q = 2. Its whole spectrum does not pair, and left multiplication by ZZ carries L to -L^dagger - C with C one number
+    // on the strings commuting with ZZ and another on those anticommuting with it: F167's two centres, -c1 = -3(J1 + J2)
+    // and -c2 = -c1 - 3J0 (docs/ANALYTICAL_FORMULAS.md), in the rates -2(r_ZX + r_XI) = -8 and -8 - 2 r_ZZ = -20; the
+    // odd traces of each sector vanish, those of the whole spectrum do not. F167's own map, S(X) = Gamma0·X^T, the
+    // transpose followed by Z on both sites, reads the same two sectors about the same centres as -L - C. With the
+    // term XY added, which commutes with ZZ and is not real, the left multiplication still reads them and S reads
+    // nothing: the transpose no longer reverses -i[H, ·].
+    [Fact]
+    public void The_Sodium_Nucleus_Pairs_Within_Its_Two_Sectors_About_The_Centres_Of_F167()
+    {
+        var page = new Sextant.Setting(2, Terms(("ZZ", 2)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        Assert.Equal(Sextant.Palindrome.Obstructed, Sextant.Decide(page).Kind);
+        var r = Sextant.Sectors(page);
+        Assert.NotNull(r);
+        Assert.Equal("rho -> ZZ·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 8 strings "
+            + "commuting with ZZ pairs about -8, on the 8 anticommuting with ZZ about -20", r!.Detail);
+        Assert.Equal(new[] { "ZZ" }, r.Parities.Select(q => q.ToString(2)).ToArray());
+        Assert.Equal(CommutingWith("ZZ", true), r.Sectors[0].Strings);
+        Assert.Equal(CommutingWith("ZZ", false), r.Sectors[1].Strings);
+        long c1 = 2 * (3 + 1), c2 = c1 + 2 * 6;
+        Assert.Equal(new[] { $"{-c1}", $"{-c2}" }, r.Sectors.Select(x => x.Centre).ToArray());
+        Assert.All(r.Sectors, x => Assert.True(OddTracesVanishOn(page, x.Strings)));
+        Assert.NotNull(Sextant.OddTraceObstruction(page, 16));
+        var s = LetterCube.Move.Uniform(LetterCube.FromSandwich("Z.rho^T", LetterCube.LetterMatrix('Z'), LetterCube.LetterMatrix('I'), transpose: true), 2);
+        var viaS = Sextant.AskBySectors(page, s);
+        Assert.Equal(Sextant.Verdict.PiReflection, viaS!.Verdict);
+        Assert.Equal(r.Sectors.Select(x => (x.Centre, string.Join(",", x.Strings))), viaS.Sectors.Select(x => (x.Centre, string.Join(",", x.Strings))));
+        var turned = new Sextant.Setting(2, Terms(("ZZ", 2), ("XY", 1)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        Assert.Equal(r.Detail, Sextant.Sectors(turned)!.Detail);
+        Assert.Null(Sextant.AskBySectors(turned, s));
+        // a zero term asks nothing of the element: written as X:0 on both sites, no Hamiltonian leaves rho -> ZZ·rho
+        var zero = new Sextant.Setting(2, Terms(("XI", 0), ("IX", 0)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        Assert.Equal("rho -> ZZ·rho", Sextant.Sectors(zero)!.Element);
+    }
+
+    // Every set of the nucleus's five jumps, at the unequal rates 2, 3, 5, 7 and 11, under the four Hamiltonians of the
+    // census above and two more that commute with ZZ, the central transition's lock XX + YY and a splitting with the
+    // term XY, which is not real. Wherever the jump ZZ acts beside another jump, the reading is ZZ's two sectors about
+    // -sigma' and -sigma' - 2 r_ZZ, sigma' the summed rates of the other jumps present: F167's two centres, at rates
+    // that need not be the model's (ZX and ZY at one rate, XI and YI at another), 90 settings. Why ZZ's: left
+    // multiplication by ZZ commutes with every such H, keeps the jump ZZ and reflects the four others, so it reads two
+    // sectors, the fewest a reading has. Before it the strings are asked in the order II, ZI, IZ: II keeps every jump,
+    // which puts every sector on its centre line; ZI keeps ZZ and whichever of ZX and ZY act, IZ keeps ZZ and whichever
+    // of XI and YI act, and ZZ, ZX, ZY are independent strings over GF(2), as are ZZ, XI, YI, so beside ZZ any further
+    // kept jump, at a nonzero rate, gives C a third value; their one reading of two sectors is ZZ's, with ZI or IZ as
+    // its element where it acts on the jumps as ZZ does. (Beside a jump outside the five this fails: with X light on
+    // site 0, Y light on site 1 and the strings ZZ and ZX, ZI keeps ZZ, ZX and IY, which are dependent, and where those
+    // three share one rate it reads 4 and 12 strings.) With ZZ alone every sector lies on
+    // its centre line under the splitting, the offset or both, and nothing is read there. The 31 other readings, 16
+    // without a Hamiltonian and 15 under the offset, name other sectors; under the offset without ZZ, with XI and YI, the element is the quarter-turn about Z on both sites, which
+    // keeps the offset and carries XI's jump onto YI's, at another rate. On every sector of every reading the odd
+    // traces vanish, the route through no element.
+    [Fact]
+    public void Every_Sector_Reading_Of_The_Nucleus_Pairs_By_Its_Odd_Traces()
+    {
+        var hamiltonians = SodiumH.Select(kv => (kv.Key, kv.Value))
+            .Append(("lock", new[] { ("XX", 1L), ("YY", 1L) }))
+            .Append(("imaginary", new[] { ("ZZ", 1L), ("XY", 1L) })).ToList();
+        var read = new Dictionary<string, int>();
+        var failures = new List<string>();
+        for (int mask = 1; mask < 32; mask++)
+        {
+            var js = SodiumJumps.Where((_, i) => ((mask >> i) & 1) == 1).ToList();
+            foreach (var (h, terms) in hamiltonians)
+            {
+                var s = new Sextant.Setting(2, terms.Select(x => (PauliString.Parse(x.Item1), x.Item2)), NoOneSiteJumps,
+                    js.Select(j => (PauliString.Parse(j), SodiumRates[j])));
+                string name = $"{h} {string.Join(",", js)}";
+                bool kept = js.Contains("ZZ") && js.Count > 1;
+                var r = Sextant.Sectors(s);
+                if (r is null)
+                {
+                    if (kept) failures.Add($"{name}: no reading");
+                    continue;
+                }
+                string kind = kept ? "ZZ beside another jump" : h;
+                read[kind] = read.GetValueOrDefault(kind) + 1;
+                foreach (var x in r.Sectors)
+                {
+                    if (!OddTracesVanishOn(s, x.Strings)) failures.Add($"{name}: an odd trace on the sector about {x.Centre}");
+                    if (x.Centre != MeanOf(s, x.Strings)) failures.Add($"{name}: the sector about {x.Centre} has its mean at {MeanOf(s, x.Strings)}");
+                }
+                if (!kept) continue;
+                long sigma = js.Where(j => j != "ZZ").Sum(j => SodiumRates[j]);
+                var want = new[] { ($"{-sigma}", CommutingWith("ZZ", true)), ($"{-sigma - 2 * SodiumRates["ZZ"]}", CommutingWith("ZZ", false)) };
+                if (r.Sectors.Count != 2 || Enumerable.Range(0, 2).Any(k => r.Sectors[k].Centre != want[k].Item1 || !r.Sectors[k].Strings.SequenceEqual(want[k].Item2)))
+                    failures.Add($"{name}: {r.Detail}");
+            }
+        }
+        Assert.True(failures.Count == 0, string.Join("\n", failures));
+        Assert.Equal("ZZ beside another jump: 90; none: 16; offset: 15", string.Join("; ", read.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => $"{kv.Key}: {kv.Value}")));
+        foreach (var h in new[] { "splitting", "offset", "both" }) Assert.Null(Sextant.Sectors(Sodium(h, new[] { "ZZ" })));
+        Assert.Equal("the map I -> I, X -> Y, Y -> -X, Z -> Z on every site", Sextant.Sectors(Sodium("offset", new[] { "XI", "YI" }))!.Element);
+    }
+
+    // The strings commuting with ZZ and those anticommuting with it are kept apart by L wherever H commutes with ZZ and
+    // every jump is a Pauli string; that alone does not make them pair. Under the offset 2ZI + IZ with the jumps ZZ, XI,
+    // IX and XX at the rates 2, 3, 5 and 7, the trace of M^3 on each, M centred at its own mean, is not zero modulo a
+    // prime, so neither pairs about any centre, and the sextant reads no sectors there. The traces are asked only of a
+    // block L keeps, each string once and on the setting's sites: XI alone L does not keep (the offset's ZI carries it
+    // to YI), II given twice would count its block twice, and XIZ reaches past the second site; asking any of them
+    // throws. A jump with a trace hides part of a Hamiltonian (1 + iZ at the rate 1 is Z light and a field -Z): beside
+    // the field Z the two cancel, L is Z light alone and keeps {I, X}, and the traces there are read; beside the field
+    // -Z they add, and L carries X to Y.
+    [Fact]
+    public void Two_Blocks_That_L_Keeps_Apart_Need_Not_Pair()
+    {
+        var s = new Sextant.Setting(2, Terms(("ZI", 2), ("IZ", 1)), NoOneSiteJumps, Terms(("ZZ", 2), ("XI", 3), ("IX", 5), ("XX", 7)));
+        Assert.Null(Sextant.Sectors(s));
+        foreach (var commuting in new[] { true, false })
+            Assert.Contains(Sextant.CentredTracesModP(s, 3, ModP.Primes[0], CommutingWith("ZZ", commuting)), t => t.Power == 3 && t.Trace != 0);
+        Assert.Throws<ArgumentException>(() => Sextant.CentredTracesModP(s, 3, ModP.Primes[0], new[] { PauliString.Parse("XI") }).ToList());
+        Assert.Throws<ArgumentException>(() => Sextant.CentredTracesModP(s, 3, ModP.Primes[0], new[] { PauliString.Parse("II"), PauliString.Parse("II") }).ToList());
+        Assert.Throws<ArgumentException>(() => Sextant.CentredTracesModP(s, 3, ModP.Primes[0], new[] { PauliString.Parse("XIZ") }).ToList());
+        var one = LetterCube.Gauss.One;
+        var traced = new[,] { { one + LetterCube.Gauss.I, LetterCube.Gauss.Zero }, { LetterCube.Gauss.Zero, one - LetterCube.Gauss.I } };
+        var iAndX = new[] { PauliString.Parse("I"), PauliString.Parse("X") };
+        var cancelled = new Sextant.Setting(1, Terms(("Z", 1)), new[] { (0, traced, 1L) });
+        Assert.Equal(new[] { 0L, 128L }, Sextant.CentredTracesModP(cancelled, 2, ModP.Primes[0], iAndX).Select(x => x.Trace).ToArray());
+        var added = new Sextant.Setting(1, Terms(("Z", -1)), new[] { (0, traced, 1L) });
+        Assert.Throws<ArgumentException>(() => Sextant.CentredTracesModP(added, 2, ModP.Primes[0], iAndX).ToList());
+    }
+
+    // Jumps that are not Pauli letters. Loss and gain at one rate on site 0 are X and Y light at half the rate there, and
+    // beside Z light at 2 on site 1, without a Hamiltonian, left multiplication by ZI reflects them and keeps the Z light:
+    // two sectors, the strings commuting with IZ about -1 and the others about -5. Left multiplications are grouped by
+    // what they do to each jump, and a letter on the site of a jump that is not a Pauli letter is part of that. A tilted
+    // jump X + Z on site 0 of two, again without a Hamiltonian: the map that turns Y and Z by a half-turn about X on every
+    // site reads three sectors about 0, -2 and -4, the middle one off its centre line through the entries of
+    // L + L^dagger off the diagonal, which the tilted jump has. A move that sends two letters of a site to one is refused.
+    [Fact]
+    public void Jumps_That_Are_Not_Pauli_Letters_Are_Read_Through_What_The_Element_Does_To_Them()
+    {
+        var lossGain = new Sextant.Setting(2, Terms(("XX", 0)),
+            new[] { (0, LetterCube.Lowering, 1L), (0, LetterCube.Raising, 1L), (1, LetterCube.LetterMatrix('Z'), 2L) });
+        Assert.Equal("rho -> ZI·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 8 strings "
+            + "commuting with IZ pairs about -1, on the 8 anticommuting with IZ about -5", Sextant.Sectors(lossGain)!.Detail);
+        var one = LetterCube.Gauss.One;
+        var tilted = new Sextant.Setting(2, Terms(), new[] { (0, new[,] { { one, one }, { one, -one } }, 1L) });
+        Assert.Equal("the map I -> I, X -> X, Y -> -Y, Z -> -Z on every site carries L to -L^dagger - C, C one number on each sector: "
+            + "the spectrum of L on the 4 strings commuting with ZI and XI pairs about 0, on the 8 commuting with XI and anticommuting "
+            + "with ZI or commuting with ZI and anticommuting with XI about -2, on the 4 anticommuting with ZI and XI about -4",
+            Sextant.Sectors(tilted)!.Detail);
+        var squash = new LetterCube.SiteMove("X -> I", new[] { 0, 0, 2, 3 }, Enumerable.Repeat(one, 4).ToArray());
+        Assert.Throws<ArgumentException>(() => Sextant.AskBySectors(tilted, LetterCube.Move.Uniform(squash, 2)));
+        var scaled = new LetterCube.SiteMove("2 on I", new[] { 0, 1, 2, 3 }, new[] { new LetterCube.Gauss(2, 0), one, one, one });
+        Assert.Throws<ArgumentException>(() => Sextant.AskBySectors(tilted, LetterCube.Move.Uniform(scaled, 2)));
+    }
+
+    // The sodium chain's ladder (experiments/THE_SODIUM_CHAIN.md, the ladder, typed in Core as
+    // SodiumChainMirrorLadderClaim): two nuclei on four sites, each with its five jumps written at full length, and the
+    // Ising coupling 4·I_z⊗I_z = 4ZIZI + 2ZIIZ + 2IZZI + IZIZ between them, which commutes with ZZII and IIZZ. Left
+    // multiplication by ZZZZ keeps the two jumps ZZ and reflects the eight others, and the part with bright set B pairs
+    // about -s_B, s_B the summed rate of the reflected jumps plus twice the ZZ rates of the nuclei in B: at rates of
+    // their own on the two nuclei four rungs, and at one set of rates for both three, the middle rung holding the
+    // strings bright on either nucleus alone. Each rung is its sector's mean, and the odd traces up to the seventh power
+    // vanish there.
+    [Fact]
+    public void Two_Sodium_Nuclei_Read_The_Ladder_Of_The_Sodium_Chain()
+    {
+        var ising = Terms(("ZIZI", 4), ("ZIIZ", 2), ("IZZI", 2), ("IZIZ", 1)).ToList();
+        string[] jumps = { "ZZ", "ZX", "ZY", "XI", "YI" };
+        foreach (var (first, second) in new[]
+        {
+            (new long[] { 2, 3, 5, 7, 11 }, new long[] { 13, 17, 19, 23, 29 }),
+            (new long[] { 6, 3, 3, 1, 1 }, new long[] { 6, 3, 3, 1, 1 }),
+        })
+        {
+            var strings = jumps.Select((j, k) => (PauliString.Parse(j + "II"), first[k]))
+                .Concat(jumps.Select((j, k) => (PauliString.Parse("II" + j), second[k])));
+            var s = new Sextant.Setting(4, ising, NoOneSiteJumps, strings);
+            var r = Sextant.Sectors(s);
+            long reflected = first.Skip(1).Sum() + second.Skip(1).Sum();
+            var rungs = new[] { 0, 2 * first[0], 2 * second[0], 2 * first[0] + 2 * second[0] }
+                .Select(x => reflected + x).Distinct().OrderBy(x => x).Select(x => $"{-x}").ToArray();
+            Assert.Equal("rho -> ZZZZ·rho", r!.Element);
+            Assert.Equal(rungs, r.Sectors.Select(x => x.Centre).ToArray());
+            Assert.All(r.Sectors, x => Assert.Equal(MeanOf(s, x.Strings), x.Centre));
+            Assert.All(r.Sectors, x => Assert.True(ModP.Primes.All(p => Sextant.CentredTracesModP(s, 7, p, x.Strings).All(tr => tr.Power % 2 == 0 || tr.Trace == 0))));
+        }
+    }
+
+    // The sectors are named by a basis of the strings whose parities C reads, shortest first. Without a Hamiltonian,
+    // with X light on site 0 at the rate 7, Y light on site 1 at 5 and the jump strings ZZ and ZX at 2 and 3, left
+    // multiplication by ZI copies ZZ, ZX and the Y light and reflects the X light: C reads the parities of IY and ZZ
+    // (ZX's being the product of the two), four sectors of four strings, each written as its pattern. With three
+    // basis strings the words still stand: under Z light at the rates 1 to 4 on four sites, XIII copies the light on
+    // sites 1 to 3, eight sectors of 32 strings. With four, only the sizes: on five sites at the rates 1 to 5, XIIII
+    // reads levels of 64 and 128 strings, rates that sum alike falling into one level.
+    [Fact]
+    public void The_Sectors_Are_Named_By_A_Basis_Of_The_Parities_C_Reads()
+    {
+        var mixed = new Sextant.Setting(2, Terms(), new[] { (0, LetterCube.LetterMatrix('X'), 7L), (1, LetterCube.LetterMatrix('Y'), 5L) },
+            Terms(("ZZ", 2), ("ZX", 3)));
+        var a = Sextant.AskBySectors(mixed, Left("ZI"));
+        Assert.Equal("rho -> ZI·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 4 strings commuting "
+            + "with IY and ZZ pairs about -7, on the 4 commuting with IY and anticommuting with ZZ about -17, on the 4 anticommuting "
+            + "with IY and ZZ about -21, on the 4 commuting with ZZ and anticommuting with IY about -23", a!.Detail);
+        Assert.Equal(new[] { "IY", "ZZ" }, a.Parities.Select(q => q.ToString(2)).ToArray());
+        var z4 = new Sextant.Setting(4, Terms(), Enumerable.Range(0, 4).Select(l => (l, LetterCube.LetterMatrix('Z'), (long)(l + 1))));
+        var b = Sextant.AskBySectors(z4, Left("XIII"));
+        Assert.Equal((3, 8), (b!.Parities.Count, b.Sectors.Count));
+        Assert.StartsWith("rho -> XIII·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 32 strings "
+            + "commuting with IZII, IIZI and IIIZ pairs about -1, on the 32 commuting with IIZI and IIIZ and anticommuting with IZII about -5,", b.Detail);
+        var z5 = new Sextant.Setting(5, Terms(), Enumerable.Range(0, 5).Select(l => (l, LetterCube.LetterMatrix('Z'), (long)(l + 1))));
+        var c = Sextant.AskBySectors(z5, Left("XIIII"));
+        Assert.Equal(4, c!.Parities.Count);
+        Assert.StartsWith("rho -> XIIII·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 64 strings "
+            + "of one sector pairs about -1, on the 64 of another about -5,", c.Detail);
+        Assert.Contains("on the 128 of another about -11", c.Detail);
+    }
+
+    // An element that differs from site to site: under the offset 2ZI + IZ with the jump strings ZZ, ZX and XX at the
+    // rates 2, 3 and 5, left multiplication by IZ commutes with H, copies ZZ and reflects ZX and XX, and reads ZZ's two
+    // sectors about -8 and -12; no uniform map of the closure reads a sector there.
+    [Fact]
+    public void A_Sector_Element_Can_Differ_From_Site_To_Site()
+    {
+        var s = new Sextant.Setting(2, Terms(("ZI", 2), ("IZ", 1)), NoOneSiteJumps, Terms(("ZZ", 2), ("ZX", 3), ("XX", 5)));
+        var r = Sextant.Sectors(s);
+        Assert.Equal("rho -> IZ·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 8 strings "
+            + "commuting with ZZ pairs about -8, on the 8 anticommuting with ZZ about -12", r!.Detail);
+        Assert.All(r.Sectors, x => Assert.True(OddTracesVanishOn(s, x.Strings)));
+        Assert.All(LetterCube.Closure(), m => Assert.Null(Sextant.AskBySectors(s, LetterCube.Move.Uniform(m, 2))));
+    }
+
+    // What is not a sector reading. A shift that is one number is the decision's verdict: on the Heisenberg chain of
+    // three sites under Z light, R reflects with c = 6, and asked by sectors it reads nothing, nor does the whole search.
+    // A copy of the dissipator puts every sector on its centre line: on the Ising pair under Z light at the rate 1 on
+    // both sites, the identity and left multiplication by ZI, IZ and ZZ carry L to -L^dagger - C with C = -(L +
+    // L^dagger), one number on each level of the dissipator (4, 8 and 4 strings), each eigenvalue there its own partner
+    // on the line Re = -c/2; none is read, and the pair is Witnessed as a whole. And a block of one or two strings pairs
+    // about its mean whatever the element: one qubit under X light at the rate 1 and Z light at 3, where rho -> X·rho
+    // carries L to -L^dagger - C with C one number on {I, X} and another on {Y, Z}, off the centre line on both, and
+    // nothing is read. At the rates 1 and 2 the decay rates of Z, X and Y, 2, 4 and 6, are evenly spaced, and the
+    // quarter-turn about X, exchanging Y and Z, reads the three strings about -4: a pairing that equal steps between
+    // inputs make.
+    [Fact]
+    public void A_Shift_That_Is_One_Number_And_The_Centre_Line_Are_No_Sector_Readings()
+    {
+        var qubit = new Sextant.Setting(1, Terms(), new[] { (0, LetterCube.LetterMatrix('X'), 1L), (0, LetterCube.LetterMatrix('Z'), 3L) });
+        var q = Conditions(qubit, Left("X"));
+        Assert.Equal((true, false, true, true), (q.Diagonal, q.OneNumber, q.LKeeps, q.SKeeps));
+        Assert.Equal(new[] { (2, true), (2, true) }, q.Levels);
+        Assert.Null(Sextant.AskBySectors(qubit, Left("X")));
+        Assert.Null(Sextant.Sectors(qubit));
+        var even = new Sextant.Setting(1, Terms(), new[] { (0, LetterCube.LetterMatrix('X'), 1L), (0, LetterCube.LetterMatrix('Z'), 2L) });
+        Assert.Equal("the map I -> I, X -> X, Y -> Z, Z -> -Y on every site carries L to -L^dagger - C, C one number on each sector: "
+            + "the spectrum of L on the 1 string commuting with Z and X pairs about 0, on the 3 commuting with X and anticommuting with Z "
+            + "or commuting with Z and anticommuting with X or anticommuting with Z and X about -4", Sextant.Sectors(even)!.Detail);
+        var chain = Heisenberg(3, Every(3, LetterCube.LetterMatrix('Z'), 1));
+        var r = LetterCube.TableMoves(3).Single(m => m.Name.StartsWith("R,"));
+        Assert.Equal((Sextant.Verdict.Reflection, "6"), (Sextant.Ask(chain, r).Verdict, Sextant.Ask(chain, r).C));
+        Assert.Null(Sextant.AskBySectors(chain, r));
+        Assert.Null(Sextant.Sectors(chain));
+        var ising = Sextant.Setting.Chain(2, new[] { ("ZZ", 1L) }, Every(2, LetterCube.LetterMatrix('Z'), 1));
+        foreach (var g in new[] { "II", "ZI", "IZ", "ZZ" })
+        {
+            var i = Conditions(ising, Left(g));
+            Assert.Equal((true, false, true, true), (i.Diagonal, i.OneNumber, i.LKeeps, i.SKeeps));
+            Assert.Equal(new[] { (4, false), (8, false), (4, false) }, i.Levels);
+            Assert.Null(Sextant.AskBySectors(ising, Left(g)));
+        }
+        Assert.Null(Sextant.Sectors(ising));
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(ising).Kind);
+    }
+
+    // The whole spectrum can pair while the two sector centres stay apart (docs/CAUGHT_ERRORS.md, the stale maps of
+    // 2026-11-01: the two centres once written as coinciding where only the whole spectrum has one). With H = IZ and the
+    // jump strings ZZ, ZX and ZY at the rates 2, 3 and 5 (no XI or YI; the sodium page's section on the dynamic
+    // frequency shift has such points), XI commutes with H and anticommutes with every jump, so the whole spectrum pairs
+    // about -10, while ZZ's sectors pair about -8 and -12, 2 r_ZZ apart, with -10 their midpoint.
+    [Fact]
+    public void The_Whole_Spectrum_Can_Pair_While_The_Sector_Centres_Stay_Apart()
+    {
+        var s = new Sextant.Setting(2, Terms(("IZ", 1)), NoOneSiteJumps, Terms(("ZZ", 2), ("ZX", 3), ("ZY", 5)));
+        var d = Sextant.Decide(s);
+        Assert.Equal(Sextant.Palindrome.Witnessed, d.Kind);
+        Assert.EndsWith("c = 20)", d.Detail.Replace("; no element of the closure reflects, the element sits outside it", ""));
+        var r = Sextant.Sectors(s);
+        Assert.Equal(new[] { "-8", "-12" }, r!.Sectors.Select(x => x.Centre).ToArray());
+        Assert.Equal(new[] { "ZZ" }, r.Parities.Select(q => q.ToString(2)).ToArray());
+    }
+
+    // Each condition on the levels can fail alone. Under the offset at the census rates, left multiplication by ZI copies
+    // ZZ, ZX and ZY and reflects XI and YI: S L S^-1 + L^dagger is diagonal and ZI keeps every level, but L does not, its
+    // term IZ joining strings at which C differs (it trades ZX's parity for ZY's, at the rates 3 and 5), so nothing is
+    // read, though one level holds four strings. Without a Hamiltonian, under X, Y and Z light at the rates 1, 2 and 3 on
+    // both sites, the letters turned X to Y to Z to X on both sites give a diagonal S L S^-1 + L^dagger whose levels L,
+    // being diagonal, keeps, but the turn carries strings to other levels (one level holds three strings), so nothing is
+    // read. Of several readings the one with the fewest sectors is printed: under the offset at the page's rates, where XI
+    // and YI share one rate and ZX and ZY another, left multiplication by ZI reads five sectors and by IZ six, and the
+    // sextant reads ZZ's two.
+    [Fact]
+    public void A_Level_That_L_Or_The_Element_Does_Not_Keep_Reads_Nothing_And_The_Fewest_Sectors_Are_Read()
+    {
+        var zi = Conditions(Sodium("offset", SodiumJumps), Left("ZI"));
+        Assert.Equal((true, false, false, true), (zi.Diagonal, zi.OneNumber, zi.LKeeps, zi.SKeeps));
+        Assert.Contains(zi.Levels, x => x.Size == 4 && x.Off);
+        Assert.Null(Sextant.AskBySectors(Sodium("offset", SodiumJumps), Left("ZI")));
+        var light = new Sextant.Setting(2, Terms(),
+            new[] { 0, 1 }.SelectMany(l => new[] { (l, LetterCube.LetterMatrix('X'), 1L), (l, LetterCube.LetterMatrix('Y'), 2L), (l, LetterCube.LetterMatrix('Z'), 3L) }));
+        var cycle = new LetterCube.SiteMove("X -> Y -> Z -> X", new[] { 0, 2, 3, 1 }, Enumerable.Repeat(LetterCube.Gauss.One, 4).ToArray());
+        var turned = Conditions(light, LetterCube.Move.Uniform(cycle, 2));
+        Assert.Equal((true, false, true, false), (turned.Diagonal, turned.OneNumber, turned.LKeeps, turned.SKeeps));
+        Assert.Contains(turned.Levels, x => x.Size == 3 && x.Off);
+        Assert.Null(Sextant.AskBySectors(light, LetterCube.Move.Uniform(cycle, 2)));
+        var offset = new Sextant.Setting(2, Terms(("ZI", 2), ("IZ", 1)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        Assert.Equal(5, Sextant.AskBySectors(offset, Left("ZI"))!.Sectors.Count);
+        Assert.Equal(6, Sextant.AskBySectors(offset, Left("IZ"))!.Sectors.Count);
+        var r = Sextant.Sectors(offset);
+        Assert.Equal((2, "ZZ"), (r!.Sectors.Count, string.Join(",", r.Parities.Select(q => q.ToString(2)))));
     }
 }

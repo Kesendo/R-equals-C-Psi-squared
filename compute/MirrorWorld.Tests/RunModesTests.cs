@@ -105,11 +105,12 @@ public class RunModesTests
     // The three doors that read a setting line (sextant decide, theodolite read, carrier) take its jump strings, the
     // fifth field: each prints what its reader says of the setting with the strings, on a line where the setting without
     // them reads otherwise. The Heisenberg pair under Z light with the jump string XX is ruled out by F158's odd word on
-    // XX, where without the string the closure's reflection witnesses it; XX + 2XY + ZZ under loss at (1, 2) with the
-    // jump string ZX leaves the theodolite silent in every way, where without it the reflection reads site-local; the
-    // splitting ZZ with X and Y light on site 0 and the jump strings ZX and ZY has the carrier ZZ, where without them the
-    // far end holds two strings and there is none. A jump string that is the identity is refused on the error stream,
-    // with the exit code 2.
+    // XX, where without the string the closure's reflection witnesses it, and sextant decide prints below it the sectors
+    // of XX as a second line (left multiplication by XX, about -2 and -4), and none without the string; XX + 2XY + ZZ
+    // under loss at (1, 2) with the jump string ZX leaves the theodolite silent in every way, where without it the
+    // reflection reads site-local; the splitting ZZ with X and Y light on site 0 and the jump strings ZX and ZY has the
+    // carrier ZZ, where without them the far end holds two strings and there is none. A jump string that is the identity
+    // is refused on the error stream, with the exit code 2.
     [Fact]
     public void Each_Door_That_Reads_A_Setting_Line_Takes_Its_Jump_Strings()
     {
@@ -118,8 +119,14 @@ public class RunModesTests
             new[] { (PauliString.Parse("XX"), 1L) });
         var d = Sextant.Decide(withXX);
         Assert.StartsWith("F158, the end count: Tr(H·XX) is not zero, XX a jump on sites 0 and 1;", d.Detail);
-        Assert.Equal($"2 XX:1,YY:1,ZZ:1 1,1 Z XX:1  ->  {d.Kind}: {d.Detail}\n", RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z", "XX:1").Out);
-        Assert.StartsWith("2 XX:1,YY:1,ZZ:1 1,1 Z  ->  Witnessed: Reflection:", RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z").Out);
+        var sectors = Sextant.Sectors(withXX);
+        Assert.Equal("rho -> XX·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 8 strings "
+            + "commuting with XX pairs about -2, on the 8 anticommuting with XX about -4", sectors!.Detail);
+        Assert.Equal($"2 XX:1,YY:1,ZZ:1 1,1 Z XX:1  ->  {d.Kind}: {d.Detail}\n    within sectors: {sectors.Detail}\n",
+            RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z", "XX:1").Out);
+        var plain = RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z").Out;
+        Assert.StartsWith("2 XX:1,YY:1,ZZ:1 1,1 Z  ->  Witnessed: Reflection:", plain);
+        Assert.Single(plain.TrimEnd('\n').Split('\n'));
 
         Assert.Equal("2 XX:1,XY:2,ZZ:1 1,2 loss ZX:1\n  the Pi-reflection -L - c: silent in every way\n" +
                      "  the reflection -L^dagger - c: silent in every way\n  the copy L: silent in every way\n",
