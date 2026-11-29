@@ -19,7 +19,7 @@ OpenArcs registry: no arc on pages for the instruments; nearest stranger_door (r
 without a doormat, its doors in the Cli) and mirrorworld_what_is_missing (open, the extension backlog). Adjacency:
 experiments/THE_SIEVE_AND_THE_STITCH.md, How to run them, is the nearest page that tells how to run an instrument, and
 experiments/THE_CUBE_SITE_BY_SITE.md, The instrument, describes the theodolite without a call; neither cites this
-object's decision as an entry. The outputs below are real runs at the commit that added this page.
+object's decision as an entry. The outputs below are real runs, made on 2026-11-29.
 -->
 
 ## What goes in
@@ -39,7 +39,7 @@ Several settings at once: `@FILE`, one line each, `#` for a comment line. In Pow
 
 The setting, then one of four answers and its detail.
 
-- **Witnessed**, exact: an invertible element S carries L to −L† − c or to −L − c (the closure search names the two Reflection and PiReflection). Either pairs the spectrum about −c/2. For −L† − c the partner of λ is −λ̄ − c; L keeps Hermiticity, so its spectrum is closed under conjugation, and −λ − c is then an eigenvalue of the same multiplicity. The detail names the element or the reader that found it, and c.
+- **Witnessed**, exact: an invertible element S carries L to −L† − c or to −L − c (the search of row 3 below names the two relations Reflection and PiReflection). Either pairs the spectrum about −c/2. For −L† − c the partner of λ is −λ̄ − c; L keeps Hermiticity, so its spectrum is closed under conjugation, and −λ − c is then an eigenvalue of the same multiplicity. The detail names the element or the reader that found it, and c.
 - **Obstructed**, exact: the spectrum does not pair, so no element of any kind exists. The detail names why: F158's end count (its count or an odd word), F169's colour law, or an odd power of M = L + c/2, the generator centred at its mean, whose trace is not zero.
 - **SymmetricModP**, evidence that the spectrum pairs, not proof: every odd trace of M up to the dimension 4^N vanishes modulo two primes, where the integers could be multiples of both, and no reader found an element. A pairing need not have an element when L has Jordan blocks; where L is diagonalizable and the spectrum does pair, an element exists that none of the readers found.
 - **Open**, no answer: from five sites on the traces are read only up to the 64th power, none of them obstructs, and no reader found an element.
@@ -57,7 +57,7 @@ The other answers, each a real line:
 
 ```
 3 XX:1,XY:2,ZZ:1 1,2,1 loss  ->  Witnessed: the theodolite: after the sites are relabelled l -> [2, 1, 0], a sandwich A·rho·B carries L to -L^dagger - c, kinds [aa aa aa] (d diagonal, a anti-diagonal; outside the closure; c = 4)
-2 XX:1,YY:1,ZZ:1 1/1/1,1/1/1 X+Y+Z  ->  Obstructed: F158, the end count: BrokenByCount
+2 XX:1,YY:1,ZZ:1 1/1/1,1/1/1 X+Y+Z  ->  Obstructed: F158, the end count: an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair (BrokenByCount; c = 12)
 4 XX:1,YY:1,ZZ:2,X:1 1,0,0,0 loss  ->  Obstructed: Tr(M^3) is not zero modulo 998244353
 2 YZ:1,Z:-3 1/0,0/3 X+gain  ->  SymmetricModP: every odd trace up to m = 16 vanishes modulo two primes (evidence, not proof); no element of the closure reflects
 ```
@@ -74,7 +74,7 @@ A chain under loss whose element lies outside the closure, found after the sites
 | 4 | the end count ([F158](../../../docs/ANALYTICAL_FORMULAS.md#f158)) | every jump at a nonzero rate is a Pauli letter at a positive rate | yes or no, where its verdict is exact |
 | 5 | a colour on the circle | every jump at a nonzero rate lies along an integer axis n·σ, at a positive rate | yes |
 | 6 | the colour law ([F169](../../../docs/ANALYTICAL_FORMULAS.md#f169)) | Heisenberg bonds and fields on a connected graph, every site under exactly one jump, along an integer axis n·σ at a positive rate | yes or no |
-| 7 | the theodolite's sandwich, site by site, after a relabelling that keeps the supports, in a frame that turns one axis per site onto Z, or conditioned on the bits of unwatched sites whose letter H conserves | always | yes |
+| 7 | the theodolite's sandwich A·ρ·B or A·ρᵀ·B, its one-site factors diagonal or anti-diagonal, read site by site; asked in four ways one after the other: site-local, after a relabelling of the sites that keeps the supports of H's terms on two or more sites, in a frame turning one of X, Y or Z onto Z on each site, and conditioned on the bits of unwatched sites where H uses exactly one letter, that letter turned onto Z, this last also in turned frames of the other sites; the conditions under which each reads are in [the theodolite's source](../Theodolite.cs), its head comment first | always | yes |
 | 8 | the odd traces of M = L + c/2, modulo two primes | always | no; all zero leaves SymmetricModP or Open |
 
 A site is watched when it has a jump.

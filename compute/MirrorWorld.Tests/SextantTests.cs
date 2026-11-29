@@ -811,4 +811,65 @@ public class SextantTests
         Assert.Equal((2, 0), e.UpperCounts());
         Assert.Throws<ArgumentException>(() => new Sextant.Setting(2, new[] { (PauliString.Parse("XXX"), 1L) }, new[] { (0, X, 1L) }));
     }
+
+    // The end count's line speaks in words and names its reading after them, for each of the five exact readings the
+    // sextant prints, compared as whole strings: the X + Y + Z pair of instruments/SEXTANT.md (fewer eigenvectors at
+    // -c than at 0), ZZ + IX with Z watched on site 0 and X on site 1, the X listed first and an idle X on site 0 before
+    // both (the odd word H·IX, whose trace 4 EndCount gives; names read off the jumps in reverse would print ZI, names
+    // that counted the idle jump while EndCount is handed the list without it would print XI, and a site printed as
+    // the jump's place in that list would read 0), ZZ + XI with the watchings the other way round (the colouring XY),
+    // the second and the fourth of the five palindromes outside the closure (one eigenvector at -c, an element, the
+    // second printed with signs and magnitudes) and -3XY - 2X with site 0 unwatched (the two counts, equal and exact;
+    // with Z on site 0 counted as well, as a list that kept the idle jump would hand it to EndCount, the same H reads
+    // BrokenByCount instead).
+    [Fact]
+    public void The_End_Count_Speaks_In_Words_And_Names_Its_Reading()
+    {
+        var X = LetterCube.LetterMatrix('X'); var Y = LetterCube.LetterMatrix('Y'); var Z = LetterCube.LetterMatrix('Z');
+        var zzix = new[] { (PauliString.Parse("ZZ"), 1L), (PauliString.Parse("IX"), 1L) };
+        var zzxi = new[] { (PauliString.Parse("ZZ"), 1L), (PauliString.Parse("XI"), 1L) };
+        var h3 = new[] { ("IYX", 2L), ("IZY", 2L), ("IZZ", -2L), ("YXI", 2L), ("ZYI", 2L), ("ZZI", -2L) };
+        var h3b = new[] { ("IXY", 2L), ("IXZ", 1L), ("XYI", 2L), ("XZI", 1L) };
+        const string Outside = "; no element of the closure reflects, the element sits outside it)";
+        var cases = new (Sextant.Setting Setting, Sextant.Palindrome Kind, string Detail)[]
+        {
+            (Sextant.Setting.Chain(2, new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L) },
+                 new[] { (0, X, 1L), (0, Y, 1L), (0, Z, 1L), (1, X, 1L), (1, Y, 1L), (1, Z, 1L) }),
+             Sextant.Palindrome.Obstructed,
+             "F158, the end count: an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair (BrokenByCount; c = 12)"),
+            (new Sextant.Setting(2, zzix, new[] { (0, X, 0L), (1, X, 1L), (0, Z, 1L) }),
+             Sextant.Palindrome.Obstructed,
+             "F158, the end count: Tr(H·IX) is not zero, IX a jump on site 1; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair (BrokenByWord; c = 4)"),
+            (new Sextant.Setting(2, zzxi, new[] { (1, X, 1L), (0, Z, 1L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: the Pauli string XY commutes with every Pauli string of H and anticommutes with every jump at a nonzero rate, so rho -> XY·rho carries L to -L^dagger - c (PalindromeByColour; c = 4" + Outside),
+            (new Sextant.Setting(3, h3.Select(t => (PauliString.Parse(t.Item1), t.Item2)), new[] { (0, X, 1L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: the eigenvectors of L at -c are the multiples of one operator W = YXY + YXZ, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c (PalindromeByElement; c = 2" + Outside),
+            (new Sextant.Setting(3, h3b.Select(t => (PauliString.Parse(t.Item1), t.Item2)),
+                 new[] { (0, Z, 2L), (0, Y, 3L), (1, X, 2L), (2, X, 1L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: the eigenvectors of L at -c are the multiples of one operator W = -2XZZ - 4XYZ + 2XYY + XZY, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c (PalindromeByElement; c = 16" + Outside),
+            (Sextant.Setting.Chain(2, new[] { ("XY", -3L), ("X", -2L) }, new[] { (0, Z, 0L), (1, Z, 3L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: L has as many independent eigenvectors at -c as at 0, both counted exactly, so by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c (PalindromeByCount; c = 6" + Outside),
+        };
+        foreach (var (setting, kind, detail) in cases)
+        {
+            var d = Sextant.Decide(setting);
+            Assert.Equal(kind, d.Kind);
+            Assert.Equal(detail, d.Detail);
+        }
+        // every exact reading EndCount has is among them, so a reading added there without words fails here
+        foreach (var r in Enum.GetValues<EndCount.Reading>().Where(EndCount.IsExact))
+            Assert.Contains(cases, x => x.Detail.Contains($"({r}; c = "));
+        // the comment's counterfactual: with Z on site 0 counted as well, the same H reads BrokenByCount
+        Assert.Equal(EndCount.Reading.BrokenByCount,
+            new EndCount(new World(), 2, new[] { ("XY", -3L), ("XI", -2L), ("IX", -2L) }, new[] { "ZI", "IZ" }).Verdict());
+        // the odd word's trace, read off EndCount with the two watched letters in the order the sextant hands them
+        var word = new EndCount(new World(), 2, new[] { ("ZZ", 1L), ("IX", 1L) }, new[] { "IX", "ZI" }).Word();
+        Assert.Equal("H^1·A0", word!.Word);
+        Assert.Equal(new BigInteger(4), word.TraceRe);
+        Assert.True(word.TraceIm.IsZero);
+    }
 }

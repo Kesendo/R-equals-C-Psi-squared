@@ -84,9 +84,55 @@ public sealed class Sextant : GameObject
         var reading = count.Verdict();
         if (!EndCount.IsExact(reading)) return null;
         long c = 2 * s.Jumps.Sum(j => j.Rate);
+        string words = EndCountInWords(count, reading, letters, s.N);
         return EndCount.IsPalindrome(reading)
-            ? new Decision(Palindrome.Witnessed, $"F158, the end count: {reading} (c = {c}; no element of the closure reflects, the element sits outside it)")
-            : new Decision(Palindrome.Obstructed, $"F158, the end count: {reading}");
+            ? new Decision(Palindrome.Witnessed, $"F158, the end count: {words} ({reading}; c = {c}; no element of the closure reflects, the element sits outside it)")
+            : new Decision(Palindrome.Obstructed, $"F158, the end count: {words} ({reading}; c = {c})");
+    }
+
+    // An exact reading of the end count in words, its own name printed after it. The clauses are the readings' comments
+    // in EndCount and F158's statement (docs/ANALYTICAL_FORMULAS.md): the eigenvectors of L at 0 are the near end, ker L,
+    // those at -c = -2·sigma the far end, ker(L + c), and the spectrum pairs exactly when the two have the same dimension;
+    // an invertible element of the far end carries L to -L^dagger - c by multiplication from the left. Why every word in
+    // H and the jumps with an odd number of jump factors is traceless where the spectrum pairs is section (f5) of
+    // docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md. The odd word names a jump A_i by its place among the letters handed
+    // to EndCount, here in the order of s.Jumps with every jump at rate zero skipped, which shifts the places after it;
+    // the line names that jump and its site, and prints the far element W as its integer combination of strings.
+    static string EndCountInWords(EndCount count, EndCount.Reading reading, IReadOnlyList<string> letters, int n)
+    {
+        switch (reading)
+        {
+            case EndCount.Reading.PalindromeByColour:
+                string g = count.Colourings()[0].ToString(n);
+                return $"the Pauli string {g} commutes with every Pauli string of H and anticommutes with every jump at a nonzero rate, so rho -> {g}·rho carries L to -L^dagger - c";
+            case EndCount.Reading.BrokenByWord:
+                string name = count.Word()!.Word;
+                string word = name.Replace("H^1·", "H·");
+                for (int i = letters.Count - 1; i >= 0; i--) word = word.Replace($"A{i}", letters[i]);
+                string jump = letters[int.Parse(name[(name.LastIndexOf('A') + 1)..])];             // one jump factor: maxJumps 1
+                return $"Tr({word}) is not zero, {jump} a jump on site {jump.IndexOfAny(new[] { 'X', 'Y', 'Z' })}; by F158 every word in H and the jumps at nonzero rates (a product of them in any order) with an odd number of jump factors is traceless when the spectrum pairs, so it does not pair";
+            case EndCount.Reading.BrokenByCount:
+                return "an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair";
+            case EndCount.Reading.PalindromeByElement:
+                return $"the eigenvectors of L at -c are the multiples of one operator W = {SumOfStrings(count.FarElement()!.Value.Element)}, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c";
+            case EndCount.Reading.PalindromeByCount:
+                return "L has as many independent eigenvectors at -c as at 0, both counted exactly, so by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c";
+            default:
+                throw new ArgumentOutOfRangeException(nameof(reading), reading, "only an exact reading reaches the decision");
+        }
+    }
+
+    // An integer combination of Pauli strings as it reads, XZY - 2XZX.
+    static string SumOfStrings(IReadOnlyList<(string Letters, long Coefficient)> sum)
+    {
+        var text = new System.Text.StringBuilder();
+        for (int j = 0; j < sum.Count; j++)
+        {
+            var (letters, c) = sum[j];
+            string term = (Math.Abs(c) == 1 ? "" : Math.Abs(c).ToString(System.Globalization.CultureInfo.InvariantCulture)) + letters;
+            text.Append(j == 0 ? (c < 0 ? "-" : "") : (c < 0 ? " - " : " + ")).Append(term);
+        }
+        return text.ToString();
     }
 
     // F158 on any axis (docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md §(h) proves it for jumps n·σ along any
