@@ -938,7 +938,9 @@ public class SextantTests
     // setting is read at two profiles, the second with unequal rates where it has several sites lit, and the two lines
     // agree up to c, which is 2σ at both. For the three cases the end count reads, a pin rather than evidence, since no
     // rate reaches the count; the first case, read by the search, is evidence that its maps do not move. The control
-    // that can fail is the zero rate below.
+    // that can fail is the zero rate below. A rate dependence that leaves every reading as it was goes unseen here: an
+    // end count that dropped the jumps above rate 6 would keep all four lines, the third case's site 0 holding all
+    // three letters either way and the second case's word standing; one that dropped the jumps at rate 2 fails here.
     [Fact]
     public void The_Answer_Does_Not_Move_With_The_Sizes_Of_Positive_Rates()
     {
