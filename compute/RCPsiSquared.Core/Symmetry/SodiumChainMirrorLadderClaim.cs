@@ -15,8 +15,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// L_{J₀} = −3·Σ_k J₀,k·P_k: the mirror image is the chain with its J₀ rates reversed, a negative
 /// density. The ladder: if H commutes with every ZZ_k, the part whose bright nuclei form the set B
 /// is palindromic about −s_B, s_B = 3·Σ_k(J₁,k + J₂,k) + 3·Σ_{k∈B} J₀,k (<see cref="TwiceCentre"/>),
-/// for identical rates s_m = 3n(J₁ + J₂) + 3m·J₀ (<see cref="TwiceRung"/>); the Ising coupling and
-/// the secular dipolar coupling between nuclei of unequal, non-zero splittings qualify. Equal
+/// for identical rates s_m = 3n(J₁ + J₂) + 3m·J₀ (<see cref="TwiceRung"/>); the Ising coupling qualifies,
+/// and so does the secular dipolar coupling truncated by unequal splittings, |ω_Q,1| ≠ |ω_Q,2|, both
+/// non-zero, at equal offsets. Equal
 /// splittings: the coupling keeps Q but moves brightness, and K_m, the largest L-invariant subspace
 /// inside the cells with m bright nuclei (identical rates), is palindromic about −s_m. The full
 /// secular dipolar coupling: its eight √3 strings anticommute with Q and break S; at J₀ = 0,
@@ -93,9 +94,9 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "Coupled spin-3/2 nuclei, each a qubit pair with its own quadrupolar relaxation (in the Redfield picture at infinite " +
             "temperature, secular in the Larmor frequency with each nucleus's splitting kept whole): for a real H commuting with " +
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
-            "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings the ladder holds " +
-            "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0, the " +
-            "global mirror, while the invariant part of the √3 coupling's two-sided kernel pairs on every rung",
+            "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings and identical rates the ladder holds " +
+            "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
+            "global mirror, while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung",
             Tier.Tier1Derived,
             "experiments/THE_SODIUM_CHAIN.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
@@ -107,8 +108,8 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
         "F167: the sodium chain, a ladder of mirrors one rung per set of bright nuclei";
 
     public override string Summary =>
-        "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
-        "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m, the full dipolar " +
+        "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image whenever H is real and commutes with ⊗ZZ_k, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
+        "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m for identical rates, the full dipolar " +
         $"coupling breaks the map at its √3 strings ({Tier.Label()}; live witness: inspect --root sodiumchain)";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -121,11 +122,11 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             yield return new InspectableNode("the ladder",
                 summary: "[H, ZZ_k] = 0 for every k: P_k commutes with L, and the part with bright set B pairs about −s_B, " +
                          "s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; identical rates: n + 1 rungs 3J₀ apart, the parent's two at n = 1; " +
-                         "the Ising coupling and the unequal-splitting truncation of the dipolar coupling qualify");
+                         "the Ising coupling and the dipolar coupling truncated by unequal splittings (|ω_Q,1| ≠ |ω_Q,2|, both non-zero, equal offsets) qualify");
             yield return new InspectableNode("equal splittings and the full coupling",
-                summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and K_m pairs about −s_m; the full " +
+                summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates, K_m pairs about −s_m; the full " +
                          "secular dipolar coupling: eight √3 strings anticommuting with Q break S, the global mirror about −σ breaks at " +
-                         "J₀ = 0 (F158), U_m inside the √3 coupling's two-sided kernel pairs on every rung, K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+                         "J₀ = 0 with J₁, J₂ > 0 (F158), for identical rates U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
         }
     }
 }

@@ -444,7 +444,7 @@ No sodium data were compared on this page. The model is a single isolated spin 3
 
 - [F121](../docs/ANALYTICAL_FORMULAS.md) and [PROOF_QUDIT_PARTIAL_PALINDROME](../docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md), the equidistant d > 2 case.
 - [Qubit Necessity](../docs/QUBIT_NECESSITY.md), the d² − 2d = 0 trunk and the open d > 2 dissipators.
-- [The Sodium Chain](THE_SODIUM_CHAIN.md), coupled nuclei: a ladder of centres, one per number of bright nuclei.
+- [The Sodium Chain](THE_SODIUM_CHAIN.md): coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei.
 - [The Mirror under a Shared Field](THE_MIRROR_UNDER_A_SHARED_FIELD.md), blockwise centres for qubit chains.
 - [The Shared Field in a Crystal](THE_SHARED_FIELD_IN_A_CRYSTAL.md), the multiple-quantum companion page.
 - [F158](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md), the two-end count, and [F118](../docs/proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md), the palindromizer as a transpose and a multiplication.
