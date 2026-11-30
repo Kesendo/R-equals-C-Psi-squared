@@ -2398,7 +2398,7 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "tilted")
 // the order of JUMP, 0 where a site has no jump of that kind, so "3/1,2/1 loss+gain" cools and heats two sites at two
 // ratios and "1,0,1 Z" dephases the ends. STRINGS "ZZ:3,ZX:1" gives jump strings, rho -> J·rho·J at a rate, each
 // template placed on every window as in BONDS (a template of length N is that one string, one letter is that jump on
-// every site), so on two sites "1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3" is the sodium nucleus's five jumps with XI and YI among the
+// every site), so on two sites "1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3" is the sodium nucleus's five jumps with XI and YI among the
 // one-site ones.
 List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].StartsWith('@')
     ? File.ReadAllLines(a[from][1..]).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))

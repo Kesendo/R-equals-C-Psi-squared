@@ -1500,10 +1500,10 @@ public class SextantTests
 
     static readonly (int, LetterCube.Gauss[,], long)[] PageXY = { (0, LetterCube.LetterMatrix('X'), 1L), (0, LetterCube.LetterMatrix('Y'), 1L) };
 
-    // The sodium nucleus of the sextant's page: the rates 6, 3, 3, 1 and 1 (J0 = 4, J1 = 2, J2 = 2/3) and the splitting
+    // The sodium nucleus of the sextant's page: the rates 9, 3, 3, 1 and 1 (J0 = 6, J1 = 2, J2 = 2/3) and the splitting
     // q = 2. Its whole spectrum does not pair, and left multiplication by ZZ carries L to -L^dagger - C with C one number
     // on the strings commuting with ZZ and another on those anticommuting with it: F167's two centres, -c1 = -3(J1 + J2)
-    // and -c2 = -c1 - 3J0 (docs/ANALYTICAL_FORMULAS.md), in the rates -2(r_ZX + r_XI) = -8 and -8 - 2 r_ZZ = -20; the
+    // and -c2 = -c1 - 3J0 (docs/ANALYTICAL_FORMULAS.md), in the rates -2(r_ZX + r_XI) = -8 and -8 - 2 r_ZZ = -26; the
     // odd traces of each sector vanish, those of the whole spectrum do not. F167's own map, S(X) = Gamma0·X^T, the
     // transpose followed by Z on both sites, reads the same two sectors about the same centres as -L - C. With the
     // term XY added, which commutes with ZZ and is not real, the left multiplication still reads them and S reads
@@ -1511,16 +1511,16 @@ public class SextantTests
     [Fact]
     public void The_Sodium_Nucleus_Pairs_Within_Its_Two_Sectors_About_The_Centres_Of_F167()
     {
-        var page = new Sextant.Setting(2, Terms(("ZZ", 2)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        var page = new Sextant.Setting(2, Terms(("ZZ", 2)), PageXY, Terms(("ZZ", 9), ("ZX", 3), ("ZY", 3)));
         Assert.Equal(Sextant.Palindrome.Obstructed, Sextant.Decide(page).Kind);
         var r = Sextant.Sectors(page);
         Assert.NotNull(r);
         Assert.Equal("rho -> ZZ·rho carries L to -L^dagger - C, C one number on each sector: the spectrum of L on the 8 strings "
-            + "commuting with ZZ pairs about -8, on the 8 anticommuting with ZZ about -20", r!.Detail);
+            + "commuting with ZZ pairs about -8, on the 8 anticommuting with ZZ about -26", r!.Detail);
         Assert.Equal(new[] { "ZZ" }, r.Parities.Select(q => q.ToString(2)).ToArray());
         Assert.Equal(CommutingWith("ZZ", true), r.Sectors[0].Strings);
         Assert.Equal(CommutingWith("ZZ", false), r.Sectors[1].Strings);
-        long c1 = 2 * (3 + 1), c2 = c1 + 2 * 6;
+        long c1 = 2 * (3 + 1), c2 = c1 + 2 * 9;
         Assert.Equal(new[] { $"{-c1}", $"{-c2}" }, r.Sectors.Select(x => x.Centre).ToArray());
         Assert.All(r.Sectors, x => Assert.True(OddTracesVanishOn(page, x.Strings)));
         Assert.NotNull(Sextant.OddTraceObstruction(page, 16));
@@ -1528,11 +1528,11 @@ public class SextantTests
         var viaS = Sextant.AskBySectors(page, s);
         Assert.Equal(Sextant.Verdict.PiReflection, viaS!.Verdict);
         Assert.Equal(r.Sectors.Select(x => (x.Centre, string.Join(",", x.Strings))), viaS.Sectors.Select(x => (x.Centre, string.Join(",", x.Strings))));
-        var turned = new Sextant.Setting(2, Terms(("ZZ", 2), ("XY", 1)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        var turned = new Sextant.Setting(2, Terms(("ZZ", 2), ("XY", 1)), PageXY, Terms(("ZZ", 9), ("ZX", 3), ("ZY", 3)));
         Assert.Equal(r.Detail, Sextant.Sectors(turned)!.Detail);
         Assert.Null(Sextant.AskBySectors(turned, s));
         // a zero term asks nothing of the element: written as X:0 on both sites, no Hamiltonian leaves rho -> ZZ·rho
-        var zero = new Sextant.Setting(2, Terms(("XI", 0), ("IX", 0)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
+        var zero = new Sextant.Setting(2, Terms(("XI", 0), ("IX", 0)), PageXY, Terms(("ZZ", 9), ("ZX", 3), ("ZY", 3)));
         Assert.Equal("rho -> ZZ·rho", Sextant.Sectors(zero)!.Element);
     }
 
@@ -1792,7 +1792,7 @@ public class SextantTests
     // both sites, the letters turned X to Y to Z to X on both sites give a diagonal S L S^-1 + L^dagger whose levels L,
     // being diagonal, keeps, but the turn carries strings to other levels (one level holds three strings), so nothing is
     // read. Of several readings the one with the fewest sectors is printed: under the offset at the page's rates, where XI
-    // and YI share one rate and ZX and ZY another, left multiplication by ZI reads five sectors and by IZ six, and the
+    // and YI share one rate and ZX and ZY another, left multiplication by ZI and by IZ reads six sectors each, and the
     // sextant reads ZZ's two.
     [Fact]
     public void A_Level_That_L_Or_The_Element_Does_Not_Keep_Reads_Nothing_And_The_Fewest_Sectors_Are_Read()
@@ -1808,8 +1808,8 @@ public class SextantTests
         Assert.Equal((true, false, true, false), (turned.Diagonal, turned.OneNumber, turned.LKeeps, turned.SKeeps));
         Assert.Contains(turned.Levels, x => x.Size == 3 && x.Off);
         Assert.Null(Sextant.AskBySectors(light, LetterCube.Move.Uniform(cycle, 2)));
-        var offset = new Sextant.Setting(2, Terms(("ZI", 2), ("IZ", 1)), PageXY, Terms(("ZZ", 6), ("ZX", 3), ("ZY", 3)));
-        Assert.Equal(5, Sextant.AskBySectors(offset, Left("ZI"))!.Sectors.Count);
+        var offset = new Sextant.Setting(2, Terms(("ZI", 2), ("IZ", 1)), PageXY, Terms(("ZZ", 9), ("ZX", 3), ("ZY", 3)));
+        Assert.Equal(6, Sextant.AskBySectors(offset, Left("ZI"))!.Sectors.Count);
         Assert.Equal(6, Sextant.AskBySectors(offset, Left("IZ"))!.Sectors.Count);
         var r = Sextant.Sectors(offset);
         Assert.Equal((2, "ZZ"), (r!.Sectors.Count, string.Join(",", r.Parities.Select(q => q.ToString(2)))));

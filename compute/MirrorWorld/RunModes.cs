@@ -106,7 +106,7 @@ public static class RunModes
         yield return "  site, one integer per jump kind joined by '/'. JUMP: loss, gain, X, Y or Z, several joined by '+', each on every";
         yield return "  site where its rate is not 0; left out, loss for sextant decide and Z for theodolite read and carrier.";
         yield return "  STRINGS: jump strings TEMPLATE:RATE,... rho -> J·rho·J, each template on every window as in BONDS; the";
-        yield return "  sodium nucleus on two sites: 1/1,0/0 X+Y ZZ:6,ZX:3,ZY:3, with XI and YI among the one-site jumps.";
+        yield return "  sodium nucleus on two sites: 1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3, with XI and YI among the one-site jumps.";
         yield return "The sieve's LETTERS: jump letters written together, such as Z or XZ.";
         yield return "Instrument pages: compute/MirrorWorld/instruments/.";
     }
