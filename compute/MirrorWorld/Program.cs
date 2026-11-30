@@ -2805,6 +2805,8 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
         Environment.ExitCode = 2;
         return;
     }
+    // a coefficient past the 64-bit integers is refused like any other malformed entry, as on the setting lines
+    static long CellCoefficient(string s) { try { return long.Parse(s); } catch (OverflowException) { throw new ArgumentException($"{s} lies past the 64-bit integers"); } }
     var scLines = args[3].StartsWith('@')
         ? File.ReadAllLines(args[3][1..]).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))
             .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToList()
@@ -2825,7 +2827,7 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
             string jumps = p.Length > 1 ? p[1] : "Z";
             if (jumps.Length == 0 || jumps.Any(c => c is not ('X' or 'Y' or 'Z'))) throw new ArgumentException($"jumps {jumps}: letters X Y Z");
             var cell = new Theodolite.Cell(jumps.Select(j => (LetterCube.LetterMatrix(j), 1L)), null,
-                templates.Select(q => (q[0], Enumerable.Range(0, q[0].Length).ToArray(), long.Parse(q[1]))));
+                templates.Select(q => (q[0], Enumerable.Range(0, q[0].Length).ToArray(), CellCoefficient(q[1]))));
             string name = p.Length > 2 ? string.Join(" ", p.Skip(2)) : p[0];
             var e = Sieve.Run(name, cell, scMaxN);
             string Describe(Sieve.Pass pass) => $"{pass.Verdict,-8} N from {pass.From}: {pass.Letters}"

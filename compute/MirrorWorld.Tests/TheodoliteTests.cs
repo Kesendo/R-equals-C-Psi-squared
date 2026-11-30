@@ -1611,4 +1611,131 @@ public class TheodoliteTests
         foreach (var rel in new[] { Theodolite.Relation.Pi, Theodolite.Relation.Reflection, Theodolite.Relation.Copy })
             Assert.Null(Theodolite.ReadSectors(watched, rel));
     }
+
+    // ---- the integer ceiling ----
+
+    static Theodolite.Setting Scaled(Theodolite.Setting s, long k) => new(s.N, s.H.Select(t => (t.Term, k * t.Coefficient)),
+        s.Jumps.Select(j => (j.Site, j.Jump, k * j.Rate)), s.StringJumps.Select(j => (j.Jump, k * j.Rate)));
+
+    static string Said(Theodolite.Reading? r) => r is null ? "silent" : string.Join("\n", r.Lines());
+
+    static readonly Func<Theodolite.Setting, Theodolite.Relation, Theodolite.Reading?>[] EveryWay =
+    {
+        (s, r) => Theodolite.Read(s, r), (s, r) => Theodolite.ReadRelabelled(s, r),
+        (s, r) => Theodolite.ReadRotated(s, r), (s, r) => Theodolite.ReadSectors(s, r),
+    };
+
+    static readonly Theodolite.Relation[] EveryRelation = { Theodolite.Relation.Pi, Theodolite.Relation.Reflection, Theodolite.Relation.Copy };
+
+    // Every equation and comparison the theodolite reads is homogeneous in the inputs, so a setting with its
+    // coefficients and rates scaled by k reads the kinds and the reduced system it reads at one, unless a wrap changes
+    // a decision or a constant on the way. Five settings, one for each way of reading (the Heisenberg chain under Z
+    // light site-locally, the cooled chain after the reversal, X dephasing in a turned frame, the unwatched bit by
+    // sectors) and the sodium nucleus with its jump strings, each scaled to an input sum at MaxInputSum or just below
+    // it, print every line of every way and every relation as at one, and each reads in its way at one, so the
+    // comparison is not of silences. It goes red where a way refuses what it is handed at the ceiling (a turned setting
+    // held to less than four times the ceiling) or a wrap changes a reading; it does not gate the height of the ceiling
+    // (the field below does).
+    [Fact]
+    public void Below_The_Ceiling_Every_Way_Reads_As_At_One()
+    {
+        var x = LetterMatrix('X');
+        var cooled = new[] { ("XX", -2L), ("XY", -2L), ("YX", 1L), ("YY", -2L), ("ZZ", -2L) };
+        var cases = new (Theodolite.Setting S, int Way)[]
+        {
+            (Theodolite.Setting.Of(3, Heisenberg(3), new[] { (0, Zm, 7L), (1, Zm, 10L), (2, Zm, 12L) }), 0),
+            (Theodolite.Setting.Of(3, cooled.SelectMany(t => new[] { (t.Item1 + "I", t.Item2), ("I" + t.Item1, t.Item2) }),
+                new[] { (0, Lowering, 2L), (1, Lowering, 7L), (2, Lowering, 2L) }), 1),
+            (Theodolite.Setting.Of(3, new[] { ("YII", -2L), ("IYI", -2L), ("IIY", -2L), ("ZII", 1L), ("IZI", 1L), ("IIZ", 1L) },
+                new[] { (0, x, 2L), (1, x, 0L), (2, x, 3L) }), 2),
+            (Theodolite.Setting.Of(2, new[] { ("XY", -3L), ("XI", -2L), ("IX", -2L) }, new[] { (0, Zm, 0L), (1, Zm, 3L) }), 3),
+            (Sodium("splitting", new[] { "ZX", "ZY", "XI", "YI" }), 0),
+        };
+        foreach (var (s, way) in cases)
+        {
+            Assert.Contains(EveryRelation, q => EveryWay[way](s, q) is not null);
+            long k = Theodolite.Setting.MaxInputSum / (long)s.InputSum;
+            var top = Scaled(s, k);
+            Assert.True(top.InputSum <= Theodolite.Setting.MaxInputSum && 2 * top.InputSum > Theodolite.Setting.MaxInputSum);
+            foreach (var w in EveryWay)
+                foreach (var q in EveryRelation)
+                    Assert.Equal(Said(w(s, q)), Said(w(top, q)));
+        }
+    }
+
+    // A field c·X on one site, read in the frame that carries X onto Z, is the field 4c·Z there: its site table times
+    // two holds ±16c·i, the traceless part times eight ±64c·i (half the derivation's bound, its trace being zero), and
+    // a site equation adds two such entries where they meet in one monomial, ±2^7·c with W = c, half of 2^8·c. At
+    // c = MaxInputSum every way reads as at one. The gate can fail: with the ceiling raised to 2^57 two table entries
+    // of 2^63 meet in one monomial as zero, a kind the reading rejected is accepted, and the lines at the ceiling stop
+    // being the lines at one. Raised to 2^56 their sum is -2^63, still not zero in a monomial that is asked only
+    // whether it is zero, and the gate stays green. That the ceiling is low enough for every setting is the derivation
+    // in Setting, not this test.
+    [Fact]
+    public void A_Field_In_A_Turned_Frame_At_The_Ceiling_Reads_As_At_One()
+    {
+        var field = Theodolite.Setting.Of(1, new[] { ("X", 1L) }, Array.Empty<(int, Gauss[,], long)>());
+        Assert.Equal(System.Numerics.BigInteger.One, field.InputSum);
+        var top = Scaled(field, Theodolite.Setting.MaxInputSum);
+        Assert.Equal(new System.Numerics.BigInteger(Theodolite.Setting.MaxInputSum), top.InputSum);
+        var read = new List<string>();
+        foreach (var w in EveryWay)
+            foreach (var q in EveryRelation)
+            {
+                Assert.Equal(Said(w(field, q)), Said(w(top, q)));
+                read.Add(Said(w(field, q)));
+            }
+        Assert.Contains(read, r => r != "silent");
+    }
+
+    // Past the ceiling a setting is refused where it is built, its sum taken in BigInteger: a coefficient of
+    // long.MinValue is refused like any other and does not throw on its absolute value, and a jump with an entry 2^32,
+    // whose squared modulus 2^64 is zero in 64 bits, is refused at rate one. A setting at the ceiling turns once, into a
+    // frame where its sum is four times larger, and turned once more it is refused inside the reader that turns it.
+    [Fact]
+    public void Past_The_Ceiling_A_Setting_Is_Refused()
+    {
+        long top = Theodolite.Setting.MaxInputSum;
+        var none = Array.Empty<(int, Gauss[,], long)>();
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(2, new[] { ("XX", top), ("ZZ", 1L) }, none));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(1, new[] { ("Z", long.MinValue) }, none));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(1, Array.Empty<(string, long)>(), new[] { (0, Zm, top / 2 + 1) }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(2, Array.Empty<(string, long)>(), none,
+            new[] { ("ZZ", top / 4 + 1) }));
+        var big = new[,] { { new Gauss(1L << 26, 0), Gauss.Zero }, { Gauss.Zero, Gauss.Zero } };    // |K|² = 2^52
+        Assert.Equal(new System.Numerics.BigInteger(top), Theodolite.Setting.Of(1, Array.Empty<(string, long)>(), new[] { (0, big, 1L) }).InputSum);
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(1, Array.Empty<(string, long)>(), new[] { (0, big, 2L) }));
+        var wide = new[,] { { new Gauss(1L << 32, 0), Gauss.Zero }, { Gauss.Zero, Gauss.Zero } };   // |K|² = 2^64
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.Setting.Of(1, Array.Empty<(string, long)>(), new[] { (0, wide, 1L) }));
+        var atTop = Theodolite.Setting.Of(1, new[] { ("Z", top) }, none);
+        var turned = atTop.Rotated("X");
+        Assert.Equal(new System.Numerics.BigInteger(top) * 4, turned.InputSum);
+        Assert.Throws<ArgumentOutOfRangeException>(() => turned.Rotated("X"));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Theodolite.ReadRotated(turned, Theodolite.Relation.Pi));
+    }
+
+    // A cell holds its own ceiling, counting every rate at least once. Just below it the Heisenberg cell under Z light
+    // reads every N, open and closed, as at one; a cell at it with one window, its chain and its ring of twelve sites
+    // twelve copies at most, gives settings inside theirs; one past it a cell is refused, by its windows, by its
+    // fields, or by a jump at rate zero whose entries alone pass it.
+    [Fact]
+    public void A_Cell_Holds_Its_Own_Ceiling()
+    {
+        var bond = new[] { 0, 1 };
+        Theodolite.Cell Heis(long k) => new(new[] { (Zm, k) }, null, new[] { ("XX", bond, k), ("YY", bond, k), ("ZZ", bond, k) });
+        long k = Theodolite.Cell.MaxInputSum / 5;                                       // 3k for the windows, 2k for the light
+        foreach (var rel in EveryRelation)
+            foreach (bool closed in new[] { false, true })
+                Assert.Equal(Theodolite.EveryN(Heis(1), rel, closed: closed)?.Lines() is { } a ? string.Join("\n", a) : "silent",
+                    Theodolite.EveryN(Heis(k), rel, closed: closed)?.Lines() is { } b ? string.Join("\n", b) : "silent");
+        Assert.NotNull(Theodolite.EveryN(Heis(1), Theodolite.Relation.Pi));
+        var full = new Theodolite.Cell(new[] { (Zm, 1L) }, null, new[] { ("XX", bond, Theodolite.Cell.MaxInputSum - 2) });
+        Assert.True(full.Chain(12).InputSum <= Theodolite.Setting.MaxInputSum);
+        Assert.True(full.Ring(12).InputSum <= Theodolite.Setting.MaxInputSum);
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Theodolite.Cell(new[] { (Zm, 1L) }, null,
+            new[] { ("XX", bond, Theodolite.Cell.MaxInputSum - 1) }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Theodolite.Cell(new[] { (Zm, 1L) }, new[] { ('X', Theodolite.Cell.MaxInputSum - 1) }));
+        var big = new[,] { { new Gauss(1L << 24, 0), Gauss.Zero }, { Gauss.Zero, new Gauss(1, 0) } };   // |K|² = 2^48 + 1
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Theodolite.Cell(new[] { (big, 0L) }));
+    }
 }

@@ -1,6 +1,7 @@
 namespace MirrorWorld;
 
 using static MirrorWorld.LetterCube;
+using BigInteger = System.Numerics.BigInteger;
 
 // The theodolite (built 2026-10-20 beside experiments/THE_CUBE_SITE_BY_SITE.md and its Python twin
 // simulations/framework/diagnostics/cube_letters.py; the name is Tom's). Why the name: a surveyor sets a theodolite up
@@ -166,11 +167,45 @@ public sealed class Theodolite : GameObject
         // the largest support a jump string may have: its equations run over the 4^k cells of the support
         public const int MaxJumpSupport = 8;
 
+        // The integer ceiling, in the sextant's measure: a setting's input sum W is the sum of |coefficient| over the
+        // terms of H and of |rate|·|K|² over the jumps K, |K|² the sum of the squared moduli of a jump's entries, 2^k
+        // for a jump string on k sites, summed in BigInteger; W may not pass MaxInputSum. A jump at rate zero, or with
+        // a zero matrix, adds nothing to W and needs no bound of its own: what is computed from its entries alone or
+        // from its rate alone, wrapped or not, is multiplied by the other, zero, before it enters a table, and in
+        // unchecked long a wrapped value times zero is still zero. The sextant's own ceiling, 2^46, sits below this
+        // one, so every setting the sextant hands over passes. Everything else computed from the inputs in unchecked
+        // long stays below 2^6 times the W of the setting in the frame it is read in (between two settings, the larger
+        // of the two). A site's table times two is at most four times the site's share of W: the field part -2i(h·rho -
+        // rho·h') at most 2·2·Σ|c|, the jump part rate·(2·J·rho·J^dagger - J^dagger·J·rho - rho·J^dagger·J) at most
+        // 4·|rate|·|K|², each entry of J⊗J̄ and of J^dagger·J at most |K|² by Cauchy-Schwarz. Its traceless part times
+        // eight, four times it less its trace, is at most 32 times, and an entry of a site equation sums two of those,
+        // the sandwich being one monomial per row and column: 64 times. A support's Hamiltonian sums coefficients times
+        // units, at most W, and its equations compare entries; a jump support's dissipator sums rates times units, at
+        // most W/4, and an entry of its equation sums two; a sector's constant sums coefficients, at most W, and
+        // differences of two are compared. Rotated carries a setting into a frame where each coefficient and rate is up
+        // to four times larger (a turned jump M·J·M^dagger, M = √2·U, has four times the |K|² at the same rate); it,
+        // Relabelled and the sector settings are settings again, built against four times the ceiling. So a setting
+        // inside the ceiling is read in every frame below 2^6·2^54 = 2^60, and a turned setting whose next turn would
+        // pass four times the ceiling is refused where that turn is built, inside the reader. The solver (Binomials)
+        // holds the constants in BigInteger; its exponents come from the kinds and the sites, not from the inputs. A
+        // cell holds its own ceiling (Cell.MaxInputSum); the stitch's arithmetic is not covered here.
+        public const long MaxInputSum = 1L << 52;
+
+        // the bound a setting carried from another one is built against: Rotated's factor four
+        internal const long CarriedInputSum = 4 * MaxInputSum;
+
+        // W, the input sum the ceiling bounds
+        public BigInteger InputSum { get; }
+
         public Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps)
             : this(n, h, jumps, Array.Empty<(PauliString, long)>()) { }
 
         public Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps,
             IEnumerable<(PauliString, long)> stringJumps)
+            : this(n, h, jumps, stringJumps, MaxInputSum) { }
+
+        internal Setting(int n, IEnumerable<(PauliString, long)> h, IEnumerable<(int, Gauss[,], long)> jumps,
+            IEnumerable<(PauliString, long)> stringJumps, long ceiling)
         {
             if (n < 1 || n > 12) throw new ArgumentOutOfRangeException(nameof(n), n, "1 to 12 sites");
             N = n;
@@ -195,6 +230,24 @@ public sealed class Theodolite : GameObject
             StringJumps = strings;
             foreach (var (site, _, _) in Jumps)
                 if (site < 0 || site >= n) throw new ArgumentOutOfRangeException(nameof(jumps), site, $"sites run from 0 to {n - 1}");
+            var sum = BigInteger.Zero;
+            foreach (var (_, c) in H) sum += BigInteger.Abs(c);
+            foreach (var (_, jump, rate) in Jumps)
+                sum += BigInteger.Abs(rate) * SquaredNorm(jump);
+            foreach (var (j, rate) in StringJumps)
+                sum += BigInteger.Abs(rate) * (BigInteger.One << Support(j).Length);
+            InputSum = sum;
+            if (sum > ceiling)
+                throw new ArgumentOutOfRangeException(null, sum,
+                    $"the sum of |coefficient| over the terms of H and of |rate|·|K|² over the jumps K passes {ceiling}");
+        }
+
+        // |K|², the sum of the squared moduli of a matrix's entries, in BigInteger
+        internal static BigInteger SquaredNorm(Gauss[,] k)
+        {
+            var s = BigInteger.Zero;
+            foreach (var e in k) s += (BigInteger)e.Re * e.Re + (BigInteger)e.Im * e.Im;
+            return s;
         }
 
         // H from strings, site 0 first ("XIY" puts X on site 0 and Y on site 2)
@@ -245,7 +298,7 @@ public sealed class Theodolite : GameObject
                 for (int l = 0; l < N; l++) letters[l] = Turn(axes[l], j.Jump.Letter(l)).Item1;
                 return (PauliString.Parse(new string(letters)), 4 * j.Rate);
             });
-            return new Setting(N, h, jumps, strings);
+            return new Setting(N, h, jumps, strings, CarriedInputSum);
         }
 
         // the letter P becomes sign·P' under U·P·U^dagger
@@ -287,7 +340,7 @@ public sealed class Theodolite : GameObject
                 return PauliString.Parse(new string(letters));
             }
             return new Setting(N, H.Select(t => (Moved(t.Term), t.Coefficient)), Jumps.Select(j => (pi[j.Site], j.Jump, j.Rate)),
-                StringJumps.Select(j => (Moved(j.Jump), j.Rate)));
+                StringJumps.Select(j => (Moved(j.Jump), j.Rate)), CarriedInputSum);
         }
     }
 
@@ -299,12 +352,27 @@ public sealed class Theodolite : GameObject
         public IReadOnlyList<(char Letter, long Coefficient)> Fields { get; }
         public IReadOnlyList<(string Letters, int[] Offsets, long Coefficient)> Windows { get; }
 
+        // The cell's own ceiling, in the setting's measure with every rate counted at least once, since EveryN with
+        // rateFree reads each channel at rate 1: the sum of |coefficient| over the fields and the windows and of
+        // max(|rate|, 1)·|K|² over the jumps may not pass it. EveryN computes the site tables of the cell itself, below
+        // 2^6 times that sum, and every chain or ring built from the cell (Chain, Ring, at most the twelve sites a
+        // setting holds) holds each field, window and jump at most once per site, so its W is at most twelve times the
+        // cell's, below the setting's ceiling.
+        public const long MaxInputSum = 1L << 48;
+
         public Cell(IEnumerable<(Gauss[,], long)> jumps, IEnumerable<(char, long)>? fields = null,
             IEnumerable<(string, int[], long)>? windows = null)
         {
             Jumps = jumps.ToList();
             Fields = (fields ?? Enumerable.Empty<(char, long)>()).ToList();
             Windows = (windows ?? Enumerable.Empty<(string, int[], long)>()).ToList();
+            var sum = BigInteger.Zero;
+            foreach (var (_, c) in Fields) sum += BigInteger.Abs(c);
+            foreach (var (_, _, c) in Windows) sum += BigInteger.Abs(c);
+            foreach (var (jump, rate) in Jumps) sum += BigInteger.Max(BigInteger.Abs(rate), BigInteger.One) * Setting.SquaredNorm(jump);
+            if (sum > MaxInputSum)
+                throw new ArgumentOutOfRangeException(null, sum,
+                    $"the sum of |coefficient| over the fields and windows and of max(|rate|, 1)·|K|² over the jumps passes {MaxInputSum}");
         }
 
         // identity letters dropped, offsets shifted to start at 0, one-letter windows moved to the fields
@@ -891,7 +959,8 @@ public sealed class Theodolite : GameObject
                 if (controls.Any(u => j.Jump.Letter(u) != 'I')) throw new InvalidOperationException("a jump string touches a control");
                 return (PauliString.Parse(new string(rest.Select(j.Jump.Letter).ToArray())), j.Rate);
             });
-            sectors[sg] = new Setting(m, terms.Select(kv => (PauliString.Parse(kv.Key), kv.Value)), jumps, strings);
+            sectors[sg] = new Setting(m, terms.Select(kv => (PauliString.Parse(kv.Key), kv.Value)), jumps, strings,
+                Setting.CarriedInputSum);
         }
         string Bits(int sg) => new string(Enumerable.Range(0, k).Select(i => (char)('0' + ((sg >> i) & 1))).ToArray());
         string Xs(int i, int sg) => $"x{rest[i]}.{Bits(sg)}";

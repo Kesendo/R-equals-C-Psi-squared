@@ -8,7 +8,7 @@ namespace MirrorWorldTests;
 // branches (carrier: the census, and a setting of one's own) has two lines, so the two are compared as lists, not sets.
 // The reading of the source is held too: every line that compares args[0] must have the one form the pattern reads, so
 // a branch written another way (an else-if, an alias, a third word, a pattern match) fails here instead of slipping by.
-// And the three doors that read a setting line are run through the program's entry point.
+// And the three doors that read a setting line, and sieve cells, are run through the program's entry point.
 public class RunModesTests
 {
     static readonly Regex Dispatch = new(
@@ -142,5 +142,30 @@ public class RunModesTests
         Assert.Equal("", refused.Out);
         Assert.StartsWith("2 ZZ:1 1/1,0/0 X+Y II:1: jump string II: the identity is no jump (sextant decide N BONDS RATES [JUMP [STRINGS]]", refused.Err);
         Assert.Equal(2, refused.Exit);
+    }
+
+    // The theodolite's ceilings at its doors. theodolite read on the Heisenberg chain of three under Z light, every
+    // coefficient and rate K, input sum 12K: just below the ceiling it prints the lines it prints at one, the echoed
+    // input aside; at K = 2^58 it refuses the setting on the error stream with the exit code 2. sieve cells refuses a
+    // cell past the cell's ceiling and a coefficient past the 64-bit integers the same way.
+    [Fact]
+    public void The_Doors_Refuse_What_Passes_The_Theodolites_Ceilings()
+    {
+        (string Out, string Err, int Exit) Read(long k) => RunProgram("theodolite", "read", "3", $"XX:{k},YY:{k},ZZ:{k}", $"{k},{k},{k}", "Z");
+        static IEnumerable<string> Body(string o) => o.Split('\n').Skip(1);
+        var one = Read(1);
+        var near = Read(Theodolite.Setting.MaxInputSum / 12);
+        Assert.Equal((0, ""), (near.Exit, near.Err));
+        Assert.Contains("the Pi-reflection -L - c, site-local:", one.Out);
+        Assert.Equal(Body(one.Out), Body(near.Out));
+        var past = Read(1L << 58);
+        Assert.Equal((2, ""), (past.Exit, past.Out));
+        Assert.Contains("passes 4503599627370496", past.Err);
+        var cell = RunProgram("sieve", "cells", "4", $"XX:{Theodolite.Cell.MaxInputSum}");
+        Assert.Equal(2, cell.Exit);
+        Assert.Contains("passes 281474976710656", cell.Err);
+        var wide = RunProgram("sieve", "cells", "4", "XX:99999999999999999999");
+        Assert.Equal(2, wide.Exit);
+        Assert.Contains("lies past the 64-bit integers", wide.Err);
     }
 }
