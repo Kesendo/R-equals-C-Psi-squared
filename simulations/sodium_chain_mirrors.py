@@ -2,8 +2,9 @@
 
 Verifier for experiments/THE_SODIUM_CHAIN.md. Nucleus k is the two qubits 2k, 2k+1 in Souza et al.'s labelling
 (|3/2>, |1/2>, |-1/2>, |-3/2> = |00>, |01>, |10>, |11>), its relaxation Pauli-string dephasing with the jumps ZZ at
-3J0/2, ZX and ZY at 3J1/2, XI and YI at 3J2/2 (experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md), an independent
-gradient on every nucleus. S(rho) = (⊗ZZ_k)·rho^T.
+3J0/2, ZX and ZY at 3J1/2, XI and YI at 3J2/2 (the Redfield generator of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md,
+secular in the Larmor frequency with the nucleus's static splitting kept whole, at infinite temperature), an independent gradient
+on every nucleus. S(rho) = (⊗ZZ_k)·rho^T.
 
 Exactness. H is taken times 4 and the rates as even integers, so every entry of L is a small Gaussian integer and
 float64 arithmetic on it is exact; such residuals are compared with == 0. The sqrt(3) part of the dipolar coupling is

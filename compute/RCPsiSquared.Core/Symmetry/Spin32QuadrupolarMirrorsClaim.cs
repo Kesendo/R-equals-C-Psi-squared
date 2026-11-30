@@ -114,10 +114,12 @@ public sealed class Spin32QuadrupolarMirrorsClaim : Claim
 
     public Spin32QuadrupolarMirrorsClaim(PalindromeTwoEndCountClaim twoEndCount)
         : base(
-            "Spin-3/2 quadrupolar relaxation: the five Hermitian quadrupole components are Dirac matrices (only at " +
+            "Spin-3/2 quadrupolar relaxation (the Redfield generator, secular in the Larmor frequency with the static " +
+            "splitting kept whole, at infinite temperature): the five Hermitian quadrupole components are Dirac matrices (only at " +
             "I = 3/2), so the dissipator is Pauli-string dephasing; S(X) = Γ₀·Xᵀ gives S·L·S⁻¹ = −L + 2·L_{J₀} − 6(J₁ + J₂) " +
             "at every ω_Q and ω, the dark modes pairing about −3(J₁ + J₂) and the bright ones about a centre 3J₀ further " +
-            "out; the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0",
+            "out; without the dynamic frequency shift the whole spectrum has one centre exactly when J₀ = 0, or " +
+            "ω_Q = ω = 0 and J₁·J₂ = 0",
             Tier.Tier1Derived,
             "experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
@@ -128,8 +130,10 @@ public sealed class Spin32QuadrupolarMirrorsClaim : Claim
         "F167: the spin-3/2 nucleus carries two exact mirrors, one map S(X) = Γ₀·Xᵀ";
 
     public override string Summary =>
-        "five Dirac matrices at I = 3/2 make quadrupolar relaxation Pauli-string dephasing; S·L·S⁻¹ = −L + 2·L_{J₀} − 6(J₁ + J₂), " +
-        "dark modes about −3(J₁ + J₂), bright ones about −3(J₀ + J₁ + J₂); one global centre −s, 2s = 3J₀ + 6J₁ + 6J₂, " +
+        "in the Redfield picture, secular in the Larmor frequency with the static splitting kept whole, at infinite " +
+        "temperature, five Dirac matrices at I = 3/2 make quadrupolar relaxation Pauli-string dephasing; S·L·S⁻¹ = " +
+        "−L + 2·L_{J₀} − 6(J₁ + J₂), dark modes about −3(J₁ + J₂), bright ones about −3(J₀ + J₁ + J₂); without the " +
+        "dynamic frequency shift, one global centre −s, 2s = 3J₀ + 6J₁ + 6J₂, " +
         $"exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0 ({Tier.Label()}; live witness: inspect --root sodium)";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -173,7 +177,8 @@ public sealed class Spin32QuadrupolarMirrorsClaim : Claim
                          "e^(Lt)·T₁,₁ at ω_Q = ω = 0, in the ladder's phases, is (√6/5)(e^(−3(J₀ + J₁)t) − e^(−c₁t)); S carries T₂,±₂ onto T₃,∓₂, the double quanta of " +
                          "rank 2 and 3 being mirror partners about −c₂; XX + YY and XX − YY share one rate at orders ±1 and ±3, so an order filter projects onto a span of strings only at p = 0 and |p| = 2");
             yield return new InspectableNode("global-centre theorem",
-                summary: "one centre −s, 2s = 3J₀ + 6J₁ + 6J₂, exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0, every real J; the " +
+                summary: "without the dynamic frequency shift, one centre −s, 2s = 3J₀ + 6J₁ + 6J₂, exactly when J₀ = 0, or " +
+                         "ω_Q = ω = 0 and J₁·J₂ = 0, every real J; the " +
                          "coefficients of χ(−x − 2s) − χ(x) generate the ideal (J₀·ω_Q², J₀·(9J₁² + ω²)·(9J₂² + 4ω²)); for J ≥ 0 " +
                          "F158 gives it again as dim ker L = dim ker(L + 2s)");
         }

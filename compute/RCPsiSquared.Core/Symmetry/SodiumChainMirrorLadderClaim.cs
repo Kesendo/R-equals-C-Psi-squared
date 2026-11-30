@@ -90,7 +90,8 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
 
     public SodiumChainMirrorLadderClaim(Spin32QuadrupolarMirrorsClaim nucleus, PalindromeTwoEndCountClaim twoEndCount)
         : base(
-            "Coupled spin-3/2 nuclei, each a qubit pair with its own quadrupolar relaxation: for a real H commuting with " +
+            "Coupled spin-3/2 nuclei, each a qubit pair with its own quadrupolar relaxation (in the Redfield picture at infinite " +
+            "temperature, secular in the Larmor frequency with each nucleus's splitting kept whole): for a real H commuting with " +
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
             "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings the ladder holds " +
             "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0, the " +
