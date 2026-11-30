@@ -30,17 +30,17 @@ using BigInteger = System.Numerics.BigInteger;
 //                 each pairing of F158's count there, without the ZZ jump the sodium page's S = ZZ·rho^T and,
 //                 between two settings, F167's chain onto -L - c of the chain with its J0 rates reversed
 //                 (SodiumChainMirrorLadderClaim).
-// The plain all-diagonal copies are left out: they form a group holding the identity, which the solver would return,
-// so a copy's silence means no copy of the other kinds, not no symmetry (the turns about Z and the moves by Z^N, the
-// turn rho -> Z^N·rho·Z^N, MirrorGroup.AdZ, and the shift rho -> rho·Z^N, are in the group left out). They are left
-// out in a turned frame too (ReadRotated, ReadSectors), where they show with other kinds: a copy read there is one
-// some of whose solutions lie outside the group (Binomials.Implies decides it), and that frame's own diagonal
-// copies, turns about X or Y, are read; a sector reading is read up to its per-sector scalars, which on a control
-// whose letter X or Y is carried onto Z are the turns about that letter, copies there that are never read. The
+// The plain all-diagonal copies are left out: they form a group holding the identity, which the solver would return, so
+// a copy's silence, site-local or in a turned frame, means no copy outside that group, not no symmetry (the turns about
+// Z and the moves by Z^N, the turn rho -> Z^N·rho·Z^N, MirrorGroup.AdZ, and the shift rho -> rho·Z^N, are in the group
+// left out). They are left out in a turned frame too (ReadRotated, ReadSectors), where they show with other kinds: a
+// copy read there is one some of whose solutions lie outside the group (Binomials.Implies decides it), and that frame's
+// own diagonal copies, turns about X or Y, are read; a sector reading is read up to its per-sector scalars, which on a
+// control whose letter X or Y is carried onto Z are the turns about that letter, copies there that are never read. The
 // dephasing's own flow at imaginary time, the cell map |a><b| -> w^popcount(a xor b)·|a><b| with |w| = 1, is a sandwich
 // only at w = ±1, since per site the multiplier [[1, w], [w, 1]] is a product alpha_a·beta_b only when w² = 1: the
-// identity and the turn by Z^N, which is that flow at gamma·t = i·pi/2 (docs/THE_ONE_SQUARE.md §7). The first copy read so is U =
-// Sigma·rho^T·Sigma on the XY chain, Sigma the sign on every second site, the involution
+// identity and the turn by Z^N, which is that flow at gamma·t = i·pi/2 (docs/THE_ONE_SQUARE.md §7). The first copy read
+// so is U = Sigma·rho^T·Sigma on the XY chain, Sigma the sign on every second site, the involution
 // docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md splits the block (1, 1) by.
 // A reading is the reduced binomial system with the kinds of the factors; it never holds a number. On a chain built
 // from one repeated cell the same equations with a step per site, x_l = x_0·r^l and y_l = y_0·s^l, read every length
@@ -60,7 +60,7 @@ using BigInteger = System.Numerics.BigInteger;
 // nonzero at rates the reversal keeps: the reversal times a uniform turn, then S_XY
 // (experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md).
 //
-// Sectors (ReadSectors): an unwatched site where H uses exactly one letter (so H conserves it) is a control: turned onto Z, its bit is a number H never changes, so H = sum over the controls' bits sigma of
+// Sectors (ReadSectors): an unwatched site where H uses exactly one letter other than I (so H conserves it) is a control: turned onto Z, its bit is a number H never changes, so H = sum over the controls' bits sigma of
 // |sigma><sigma| ⊗ H_sigma, and a bond to a control is a field on its neighbour whose sign the bit sets
 // (docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md Theorem 4). The sandwich may then depend on the bits: A =
 // sum_sigma |pi_A(sigma)><sigma| ⊗ A_sigma and B likewise, every A_sigma, B_tau a product of monomial factors on the
@@ -863,13 +863,14 @@ public sealed class Theodolite : GameObject
     public static Reading? Read(Setting s, Relation rel, bool? branch = null) => Between(s, s, null, rel, branch, same: true);
 
     // A sandwich in a turned frame: per site one axis (X, Y or Z) is carried onto Z by a one-site Clifford U_l (the
-    // cube's h_zx for X, the quarter turn about X for Y, nothing for Z), and the letters are read there, so the element
-    // is E·Ad_U with Ad_U = ⊗U_l·(.)·U_l^dagger, a similarity. X dephasing read on its own axis becomes Z dephasing and
-    // a field in the YZ plane a field in the XY plane, the theodolite's own ground; a thermal weight along X or Y, a
-    // full 2x2 matrix in the plain frame, becomes a diagonal factor there. Axes is the word of the axes, site
-    // 0 first; the all-Z word is Read itself and is not asked. A site's axis is asked only where that site's table can
-    // be carried onto itself in that frame, and the first word that reads is returned; null when none does. A site
-    // with no field and no jump fits every axis, so a silence costs 3^k readings for k such sites.
+    // cube's h_zx for X, the quarter turn about X for Y, nothing for Z), and the letters are read there: the sandwich
+    // E is read on the setting carried into the frame, whose generator is Ad_U·L·Ad_U^-1 (times Rotated's common
+    // factor four) with Ad_U = ⊗U_l·(.)·U_l^dagger, a similarity, so the element of L itself is Ad_U^-1·E·Ad_U. X dephasing read on its own
+    // axis becomes Z dephasing and a field in the YZ plane a field in the XY plane, the theodolite's own ground; a
+    // thermal weight along X or Y, a full 2x2 matrix in the plain frame, becomes a diagonal factor there. Axes is the
+    // word of the axes, site 0 first; the all-Z word is Read itself and is not asked. A site's axis is asked only where
+    // that site's table can be carried onto itself in that frame, and the first word that reads is returned; null when
+    // none does. A site with no field and no jump fits every axis, so a silence costs 3^k readings for k such sites.
     public static Reading? ReadRotated(Setting s, Relation rel, bool? branch = null)
     {
         int n = s.N;
@@ -1354,8 +1355,18 @@ public sealed class Theodolite : GameObject
                 Shape.Periodic => $"periodic, period {Period}: rho -> {form}",
                 _ => $"stepped: rho -> {form}, the turns step from site to site without a turn of the map",
             };
+            // the turns as the unknowns of the system printed below: X0 and Y0 on every site (uniform), X0·r^l and
+            // Y0·s^l on site l (turned, stepped), Pc and Qc on the sites l with l mod p = c (periodic)
             for (int c = 0; c < Kinds.Count; c++)
-                yield return $"  class {c}: A {Name(Kinds[c].A, "x")}, B {Name(Kinds[c].B, "y")}";
+            {
+                var (x, y) = Shape switch
+                {
+                    Shape.Uniform => ("X0", "Y0"),
+                    Shape.Periodic => ($"P{c}", $"Q{c}"),
+                    _ => ("X0·r^l", "Y0·s^l"),
+                };
+                yield return $"  class {c}: A {Name(Kinds[c].A, x)}, B {Name(Kinds[c].B, y)}";
+            }
             foreach (var line in System.Lines()) yield return $"  {line}";
         }
     }
@@ -1562,7 +1573,8 @@ public sealed class Theodolite : GameObject
     //
     // A missing N is not decided here: a ring may carry a product of another shape (turns neither stepping nor
     // repeating) or of a period past the ones read (the chain of 2p + Span - 1 sites must fit the twelve a setting
-    // holds, so p stops at (13 - Span)/2), and Read on the ring itself decides it.
+    // holds, so p stops at (13 - Span)/2), and Read on the ring itself decides it, up to the twelve sites a setting
+    // holds.
     static Traverse? ClosedTraverse(Cell cell, Relation rel, bool[] branches, Dictionary<bool, List<(Kind, Kind)>> allowed,
         IReadOnlyList<Gauss[,]> pieces, int maxPeriod)
     {

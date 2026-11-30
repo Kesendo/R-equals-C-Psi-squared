@@ -140,7 +140,7 @@ The other answers, each a real line:
 2 YZ:1,Z:-3 1/0,0/3 X+gain  ->  SymmetricModP: every odd trace up to m = 16 vanishes modulo two primes (evidence, not proof); no element of the closure reflects
 ```
 
-A chain under loss whose element lies outside the closure, found after the sites are turned end to end. Two sites, each under X, Y and Z light at once, which F158's count rules out. A chain with a field along X on every site and loss on its first site, ruled out by the third power of M. And a setting where the traces see nothing and no reader finds an element.
+A chain under loss whose element lies outside the closure, found after the sites are turned end to end; its bond XX + 2XY + ZZ does not keep the number of excitations, so loss alone on it is F137's formal setting at zero splitting: the physical bath there has equal cooling and heating rates, and at those every H commuting with Z⊗N pairs ([which bonds pair under cooling](../../../experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md)). Two sites, each under X, Y and Z light at once, which F158's count rules out. A chain with a field along X on every site and loss on its first site, ruled out by the third power of M. And a setting where the traces see nothing and no reader finds an element.
 
 ## Who decides, in this order
 
@@ -152,7 +152,7 @@ A chain under loss whose element lies outside the closure, found after the sites
 | 4 | the end count ([F158](../../../docs/ANALYTICAL_FORMULAS.md#f158)) | every jump at a nonzero rate is a Pauli letter or a jump string at a positive rate | yes or no, where its verdict is exact |
 | 5 | a colour on the circle | no jump strings, and every jump at a nonzero rate lies along an integer axis n·σ, at a positive rate | yes |
 | 6 | the colour law ([F169](../../../docs/ANALYTICAL_FORMULAS.md#f169)) | Heisenberg bonds and fields on a connected graph, no jump strings, every site under exactly one jump, along an integer axis n·σ at a positive rate | yes or no |
-| 7 | the theodolite's sandwich A·ρ·B or A·ρᵀ·B, its one-site factors diagonal or anti-diagonal, read site by site; asked in four ways one after the other: site-local, after a relabelling of the sites that keeps the supports of H's terms on two or more sites and those of the jump strings, in a frame turning one of X, Y or Z onto Z on each site, and conditioned on the bits of unwatched sites where H uses exactly one letter other than I, that letter turned onto Z, this last also in turned frames of the other sites; the conditions under which each reads are in [the theodolite's source](../Theodolite.cs), its head comment first | always | yes |
+| 7 | the theodolite's sandwich A·ρ·B or A·ρᵀ·B, its one-site factors diagonal or anti-diagonal, read site by site; asked in four ways one after the other: site-local, after a relabelling of the sites that keeps the supports of H's terms on two or more sites and those of the jump strings, in a frame turning one of X, Y or Z onto Z on each site, and conditioned on the bits of unwatched sites where H uses exactly one letter other than I, that letter turned onto Z, this last also in turned frames of the other sites; the conditions under which each reads are on [the theodolite's page](THEODOLITE.md) and in [its source](../Theodolite.cs), its head comment first | always | yes |
 | 8 | the odd traces of M = L + c/2, modulo two primes | always | no; all zero leaves SymmetricModP or Open |
 
 A site is watched when a jump at a nonzero rate acts on it: a one-site jump on its own site, a jump string on every site where its letter is not I.

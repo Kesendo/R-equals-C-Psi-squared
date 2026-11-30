@@ -2476,10 +2476,11 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "decide")
     return;
 }
 
-// the theodolite asked of a setting of one's own: theodolite read N BONDS RATES [JUMP [STRINGS]] (JUMP Z by default) or @FILE;
-// every way it reads (site-local, after a relabelling of the sites, in a turned frame, conditioned on the bits of the
-// unwatched sites) for each relation (the Pi-reflection -L - c, the reflection -L^dagger - c, the copy), every reading
-// printed and the silences named; a silence decides nothing (sextant decide asks the rest)
+// the theodolite asked of a setting of one's own: theodolite read N BONDS RATES [JUMP [STRINGS]] (JUMP Z by default) or
+// @FILE; every way it reads (site-local, after a relabelling of the sites, in a turned frame, conditioned on the bits
+// of the controls, unwatched sites where H uses exactly one letter other than I) for each relation (the Pi-reflection
+// -L - c, the reflection -L^dagger - c, the copy), the first reading of each printed and the silences named; a silence
+// decides nothing (sextant decide asks the rest, on up to six sites)
 if (args.Length > 1 && args[0] == "theodolite" && args[1] == "read")
 {
     var ways = new (string Name, Func<Theodolite.Setting, Theodolite.Relation, Theodolite.Reading?> Read)[]
@@ -2970,7 +2971,7 @@ if (args.Length > 0 && args[0] == "theodolite")
         foreach (var tdLine in tdCopy.Lines()) Console.WriteLine($"      {tdLine}");
     }
     Console.WriteLine();
-    Console.WriteLine("  every N, a chain of one repeated cell, every open chain at once:");
+    Console.WriteLine("  every N, a chain of one repeated cell, every open chain at once; the Pi-reflection, both branches:");
     var tdBond = new[] { 0, 1 };
     var tdWindow = new[] { 0, 1, 2 };
     var tdCells = new (string, Theodolite.Cell)[]
@@ -2994,7 +2995,8 @@ if (args.Length > 0 && args[0] == "theodolite")
     }
     Console.WriteLine();
     Console.WriteLine("  every ring, the closed traverse: the turns must come back to themselves after one round, so the reading for");
-    Console.WriteLine("  every N is the misclosure, a set of moduli (a missing N is not decided; Read on that ring decides it):");
+    Console.WriteLine("  every N is the misclosure, a set of moduli (a missing N is not decided; Read decides it on rings of up to");
+    Console.WriteLine("  12 sites); the Pi-reflection, on the plain branch:");
     var tdRatio = new[] { (LetterCube.Lowering, 4L), (LetterCube.Raising, 1L) };
     var tdRings = new (string, Theodolite.Cell)[]
     {

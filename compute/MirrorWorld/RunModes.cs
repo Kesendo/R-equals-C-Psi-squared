@@ -24,13 +24,13 @@ public static class RunModes
         new("", "help", "", "this list"),
 
         new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, by which reader; its sectors (instruments/SEXTANT.md)"),
-        new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way the theodolite reads it, the silences named"),
+        new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way it reads, the silences named (instruments/THEODOLITE.md)"),
         new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 
         new(Instruments, "lettercube", "[N]", "LetterCube: strings on the tetrahedron, heights, half-turns, arrows, moves"),
         new(Instruments, "sextant", "[N]", "Sextant: the cube's moves asked of three settings; the search; the intertwining"),
         new(Instruments, "sextant tilted", "[N] [TRIALS] [SEED]", "F138's bond classes read off the letters against the decision, over random draws"),
-        new(Instruments, "theodolite", "[N]", "Theodolite: site-local mirrors as binomial systems, and every N on seven cells"),
+        new(Instruments, "theodolite", "[N]", "Theodolite: site-local mirrors as binomial systems, every N on chains and rings"),
         new(Instruments, "sieve", "[TERMS] [MAXN] [LETTERS] [bonds | fields | windows]", "Sieve: a family of cells, fast no and every-N readers first, end count last"),
         new(Instruments, "sieve cells", "MAXN TEMPLATES [LETTERS] [NAME] | MAXN @FILE", "the sieve on cells of one's own, on the chain and the ring"),
         new(Instruments, "endcount", "[N]", "EndCount: the palindrome as a count of the spectrum's two ends (F158)"),

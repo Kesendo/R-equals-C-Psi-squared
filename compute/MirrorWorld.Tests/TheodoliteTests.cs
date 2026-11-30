@@ -183,8 +183,12 @@ public class TheodoliteTests
     static bool Reflects(Theodolite.Setting s, Theodolite.Relation rel, bool transposed,
         IReadOnlyList<(Theodolite.Kind A, Theodolite.Kind B)> kinds,
         IReadOnlyList<(GaussBig, GaussBig)> x, IReadOnlyList<(GaussBig, GaussBig)> y, IReadOnlyList<int>? relabelling = null)
+        => Satisfies(s, rel, SandwichCells(s.N, transposed, kinds, x, y, relabelling));
+
+    // the sandwich rho -> A·rho^(T)·B in cells at the turns x and y, and with a relabelling E·P_pi, P_pi acting first
+    static Gauss[,] SandwichCells(int n, bool transposed, IReadOnlyList<(Theodolite.Kind A, Theodolite.Kind B)> kinds,
+        IReadOnlyList<(GaussBig, GaussBig)> x, IReadOnlyList<(GaussBig, GaussBig)> y, IReadOnlyList<int>? relabelling = null)
     {
-        int n = s.N;
         var E = new Gauss[1, 1] { { Gauss.One } };
         int[] perm = { 0, 2, 1, 3 };
         for (int l = 0; l < n; l++)
@@ -217,7 +221,7 @@ public class TheodoliteTests
             }
             E = moved;
         }
-        return Satisfies(s, rel, E);
+        return E;
     }
 
     // E·L = (T(L) - c)·E on the full generator, exactly (a copy: E·L = L·E)
@@ -627,6 +631,52 @@ public class TheodoliteTests
         Assert.NotNull(t);
         Assert.Equal(Theodolite.Shape.Periodic, t!.Shape);
         Assert.Equal(4, t.Period);
+    }
+
+    // The class lines of an every-N reading name the turns as the unknowns of the system printed under them: on the open
+    // chain X0 and Y0 on every site (uniform), X0·r^l and Y0·s^l on site l (turned, stepped) and Pc and Qc on the sites of
+    // class c (periodic), round a ring Pc·r^b and Qc·s^b in period b. Every name in a class line other than the site l
+    // and the period b is an unknown of the system it heads, and every unknown but the turned map's z is named there; the
+    // left factor A names only X0, r or its own class's Pc, the right factor B only Y0, s or its own class's Qc. Over the
+    // rings' cells, open and closed, each half with routes of its own, the open shapes read include uniform, turned and
+    // periodic.
+    [Fact]
+    public void The_Class_Lines_Name_The_Turns_The_Rows_Hold()
+    {
+        static IEnumerable<string> Names(string text) => System.Text.RegularExpressions.Regex.Matches(text, @"[A-Za-z]\w*")
+            .Select(m => m.Value).Where(w => w is not ("A" or "B" or "diag" or "l" or "b"));
+        var shapes = new HashSet<Theodolite.Shape>();
+        var routes = new Dictionary<bool, int> { [false] = 0, [true] = 0 };
+        foreach (var (name, cell, rel, _, _) in Rings())
+            foreach (bool closed in new[] { false, true })
+            {
+                if (Theodolite.EveryN(cell, rel, closed: closed) is not { } t) continue;
+                if (!closed) shapes.Add(t.Shape);
+                var parts = t.Closures is { } cs
+                    ? cs.Select(c => (Lines: c.Lines().ToList(), Rows: c.System)).ToList()
+                    : new List<(List<string> Lines, Binomials.Reduced Rows)> { (t.Lines().ToList(), t.System) };
+                foreach (var (lines, rows) in parts)
+                {
+                    routes[closed]++;
+                    string where = $"{name}, {(closed ? "closed" : "open")}";
+                    var classLines = lines.Select(l => l.TrimStart()).Where(l => l.StartsWith("class ")).ToList();
+                    var named = classLines.SelectMany(l => Names(l.Split(':', 2)[1])).ToHashSet();
+                    var held = rows.Unknowns.Where(u => u != "z").ToHashSet();
+                    Assert.True(held.SetEquals(named), $"{where}: the class lines name " +
+                        $"{string.Join(" ", named.Order())}, the rows hold {string.Join(" ", held.Order())}");
+                    foreach (var line in classLines)
+                    {
+                        int c = int.Parse(line["class ".Length..line.IndexOf(':')]);
+                        var body = line[(line.IndexOf(':') + 1)..];
+                        int split = body.IndexOf(", B ");
+                        Assert.All(Names(body[..split]), w => Assert.True(w is "X0" or "r" || w == $"P{c}", $"{where}: A names {w} in class {c}"));
+                        Assert.All(Names(body[split..]), w => Assert.True(w is "Y0" or "s" || w == $"Q{c}", $"{where}: B names {w} in class {c}"));
+                    }
+                }
+            }
+        Assert.True(shapes.IsSupersetOf(new[] { Theodolite.Shape.Uniform, Theodolite.Shape.Turned, Theodolite.Shape.Periodic }),
+            string.Join(", ", shapes));
+        Assert.True(routes[false] >= 12 && routes[true] >= 10, $"open routes {routes[false]}, closed routes {routes[true]}");
     }
 
     // ---- the closed traverse: every ring ----
@@ -1156,17 +1206,7 @@ public class TheodoliteTests
         {
             var L = GeneratorTimesFour(setting);
             var Lt = GeneratorTimesFour(setting.Rotated(axes));
-            var S = new Gauss[1, 1] { { Gauss.One } };
-            var Sinv = new Gauss[1, 1] { { Gauss.One } };
-            foreach (char a in axes)
-            {
-                if (a == 'Z') { S = Kron(S, Scaled(2, Identity(4))); Sinv = Kron(Sinv, Scaled(2, Identity(4))); continue; }
-                var m = a == 'X'
-                    ? new[,] { { Gauss.One, Gauss.One }, { Gauss.One, -Gauss.One } }                    // X + Z
-                    : new[,] { { Gauss.One, new Gauss(0, -1) }, { new Gauss(0, -1), Gauss.One } };     // 1 - iX
-                S = Kron(S, Kron(m, Conjugate(m)));                 // rho -> M rho M^dagger in cells: kron(M, conj M)
-                Sinv = Kron(Sinv, Kron(Dagger(m), Transpose2(m)));  // rho -> M^dagger rho M: kron(M^dagger, M^T)
-            }
+            var (S, Sinv) = FrameCells(axes);
             var lhs = Scaled(4, Mul(Mul(S, L), Sinv));
             var rhs = Scaled(1L << (2 * 3), Lt);
             int dd = L.GetLength(0);
@@ -1174,6 +1214,54 @@ public class TheodoliteTests
                 for (int j = 0; j < dd; j++)
                     Assert.Equal(rhs[i, j], lhs[i, j]);
         }
+    }
+
+    // A turned frame reads the sandwich E on the setting carried into that frame, whose generator is L' =
+    // Ad_U·L·Ad_U^-1 up to Rotated's common factor four, so on the setting itself the element is Ad_U^-1·E·Ad_U, and
+    // E·Ad_U carries L onto T(L') - c instead. A Heisenberg pair with a field across its light, along X (where Ad_U^-1
+    // = Ad_U) and along Y (where it is not), is read by no site-local sandwich and is read in a turned frame; at the
+    // reading's rational point the sandwich carried back meets the relation on the full generator of the setting
+    // itself, exactly. Two controls: E·Ad_U does not, nor, in the Y frame, Ad_U·E·Ad_U^-1, the other order. Ad_U is
+    // held as rho -> M·rho·M^dagger with M = √2·U on every site (FrameCells), its inverse up to 4^N as rho ->
+    // M^dagger·rho·M, and the relation is homogeneous in the element.
+    [Fact]
+    public void In_A_Turned_Frame_The_Element_Is_The_Sandwich_Carried_Back()
+    {
+        foreach (var (field, light) in new[] { ('Y', 'X'), ('X', 'Y') })
+        {
+            var s = Theodolite.Setting.Of(2, new[] { ("XX", 1L), ("YY", 1L), ("ZZ", 1L), (field + "I", -2L), ("I" + field, -2L),
+                ("ZI", 1L), ("IZ", 1L) }, new[] { (0, LetterMatrix(light), 1L), (1, LetterMatrix(light), 1L) });
+            Assert.Null(Theodolite.Read(s, Theodolite.Relation.Pi));
+            var r = Theodolite.ReadRotated(s, Theodolite.Relation.Pi);
+            Assert.NotNull(r);
+            Assert.Equal(new string(light, 2), r!.Axes);
+            var sol = Binomials.RationalSolution(r.System);
+            Assert.NotNull(sol);
+            var E = SandwichCells(2, r.Transposed, r.Kinds, new[] { sol!["x0"], sol["x1"] }, new[] { sol["y0"], sol["y1"] });
+            var (frame, back) = FrameCells(r.Axes!);
+            Assert.True(Satisfies(s.Rotated(r.Axes!), Theodolite.Relation.Pi, E));
+            Assert.True(Satisfies(s, Theodolite.Relation.Pi, Mul(Mul(back, E), frame)));
+            Assert.False(Satisfies(s, Theodolite.Relation.Pi, Mul(E, frame)));
+            if (light == 'Y') Assert.False(Satisfies(s, Theodolite.Relation.Pi, Mul(Mul(frame, E), back)));
+        }
+    }
+
+    // rho -> M·rho·M^dagger and rho -> M^dagger·rho·M in cells, M = √2·U on every site (X + Z for X, 1 - iX for Y, √2 on a
+    // site left on Z, where each map is 2·rho), so that the second after the first is 4^N times the identity
+    static (Gauss[,] Frame, Gauss[,] Back) FrameCells(string axes)
+    {
+        var S = new Gauss[1, 1] { { Gauss.One } };
+        var Sinv = new Gauss[1, 1] { { Gauss.One } };
+        foreach (char a in axes)
+        {
+            if (a == 'Z') { S = Kron(S, Scaled(2, Identity(4))); Sinv = Kron(Sinv, Scaled(2, Identity(4))); continue; }
+            var m = a == 'X'
+                ? new[,] { { Gauss.One, Gauss.One }, { Gauss.One, -Gauss.One } }
+                : new[,] { { Gauss.One, new Gauss(0, -1) }, { new Gauss(0, -1), Gauss.One } };
+            S = Kron(S, Kron(m, Conjugate(m)));                 // rho -> M rho M^dagger in cells: kron(M, conj M)
+            Sinv = Kron(Sinv, Kron(Dagger(m), Transpose2(m)));  // rho -> M^dagger rho M: kron(M^dagger, M^T)
+        }
+        return (S, Sinv);
     }
 
     static Gauss[,] Identity(int d)
