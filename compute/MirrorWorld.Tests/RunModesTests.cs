@@ -8,7 +8,7 @@ namespace MirrorWorldTests;
 // branches (carrier: the census, and a setting of one's own) has two lines, so the two are compared as lists, not sets.
 // The reading of the source is held too: every line that compares args[0] must have the one form the pattern reads, so
 // a branch written another way (an else-if, an alias, a third word, a pattern match) fails here instead of slipping by.
-// And the three doors that read a setting line, and sieve cells, are run through the program's entry point.
+// And the four doors that read a setting line, and sieve cells, are run through the program's entry point.
 public class RunModesTests
 {
     static readonly Regex Dispatch = new(
@@ -102,15 +102,16 @@ public class RunModesTests
         }
     }
 
-    // The three doors that read a setting line (sextant decide, theodolite read, carrier) take its jump strings, the
-    // fifth field: each prints what its reader says of the setting with the strings, on a line where the setting without
-    // them reads otherwise. The Heisenberg pair under Z light with the jump string XX is ruled out by F158's odd word on
-    // XX, where without the string the closure's reflection witnesses it, and sextant decide prints below it the sectors
-    // of XX as a second line (left multiplication by XX, about -2 and -4), and none without the string; XX + 2XY + ZZ
-    // under loss at (1, 2) with the jump string ZX leaves the theodolite silent in every way, where without it the
-    // reflection reads site-local; the splitting ZZ with X and Y light on site 0 and the jump strings ZX and ZY has the
-    // carrier ZZ, where without them the far end holds two strings and there is none. A jump string that is the identity
-    // is refused on the error stream, with the exit code 2.
+    // The four doors that read a setting line (sextant decide, theodolite read, endcount read, carrier) take its jump
+    // strings, the fifth field: each prints what its reader says of the setting with the strings, on a line where the
+    // setting without them reads otherwise. The Heisenberg pair under Z light with the jump string XX is ruled out by
+    // F158's odd word on XX, where without the string the closure's reflection witnesses it, and sextant decide prints
+    // below it the sectors of XX as a second line (left multiplication by XX, about -2 and -4), and none without the
+    // string; XX + 2XY + ZZ under loss at (1, 2) with the jump string ZX leaves the theodolite silent in every way,
+    // where without it the reflection reads site-local; the splitting ZZ with X and Y light on site 0 and the jump
+    // strings ZX and ZY has the carrier ZZ, where without them the far end holds two strings and there is none, and
+    // endcount read the one colouring ZZ, where without them it reads two. A jump string that is the identity is
+    // refused on the error stream, with the exit code 2.
     [Fact]
     public void Each_Door_That_Reads_A_Setting_Line_Takes_Its_Jump_Strings()
     {
@@ -137,11 +138,71 @@ public class RunModesTests
         Assert.Contains("  the end count's upper bounds: near 1, far 1\n  carrier: 1 strings,", carrier);
         Assert.Contains(" ZZ   (k_Z, k_X, k_Y)", carrier);
         Assert.Contains("  the end count's upper bounds: near 2, far 2\n  no carrier:", RunProgram("carrier", "2", "ZZ:1", "7/11,0/0", "X+Y").Out);
+        Assert.Equal("2 ZZ:1 7/11,0/0 X+Y ZX:3,ZY:5\n  jumps XI, YI, ZX, ZY (c = 52): 1 dark string, 1 lit string\n"
+            + "  near 1, far 1 (upper bounds; exact lower bounds 1, 1 from single strings, 1, 1 with the lifted kernels); "
+            + "PalindromeByColour (exact)\n  colourings: ZZ\n", RunProgram("endcount", "read", "2", "ZZ:1", "7/11,0/0", "X+Y", "ZX:3,ZY:5").Out);
+        Assert.EndsWith("  colourings: ZI, ZZ\n", RunProgram("endcount", "read", "2", "ZZ:1", "7/11,0/0", "X+Y").Out);
 
         var refused = RunProgram("sextant", "decide", "2", "ZZ:1", "1/1,0/0", "X+Y", "II:1");
         Assert.Equal("", refused.Out);
         Assert.StartsWith("2 ZZ:1 1/1,0/0 X+Y II:1: jump string II: the identity is no jump (sextant decide N BONDS RATES [JUMP [STRINGS]]", refused.Err);
         Assert.Equal(2, refused.Exit);
+    }
+
+    // endcount read, the end count's door. Per line the jumps as strings with c, the sizes of the two spans, the two
+    // ends' bounds and the reading, then for three readings their evidence: the Heisenberg chain of three under Z light,
+    // near = far = 4 (F158 (f2): N + 1) with the colourings XXX and YYY; a field along Z, broken by the odd word on ZI,
+    // and on site 1 alone, by the word on IZ; the pair under X, Y and Z light, no lit string at all; the path of three
+    // sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2, its lifted far element
+    // W. A word on the eleventh of twelve jumps names that jump, not the second followed by a digit; a jump string at
+    // rate zero is no jump (with it the pair would read the word on XX); no Hamiltonian under Z light on four sites has
+    // sixteen colourings, eight printed. Where the sextant answers through the end count it names the same reading, here
+    // the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at any rate and at both doors, a
+    // negative rate, a span past the cap (one jump on nine sites, 2^17 strings) at both doors, a line past the carrier's
+    // ten sites, and an @FILE that does not exist (here and at sieve cells) are refused on the error stream with the
+    // exit code 2, and nothing is printed on the output stream.
+    [Fact]
+    public void The_End_Counts_Door_Prints_The_Two_Ends_And_The_Reading()
+    {
+        Assert.Equal("3 XX:1,YY:1,ZZ:1 1,1,1 Z\n  jumps ZII, IZI, IIZ (c = 6): 8 dark strings, 8 lit strings\n"
+            + "  near 4, far 4 (upper bounds; exact lower bounds 2, 2 from single strings, 4, 4 with the lifted kernels); PalindromeByColour (exact)\n"
+            + "  colourings: XXX, YYY\n", RunProgram("endcount", "read", "3", "XX:1,YY:1,ZZ:1", "1,1,1", "Z").Out);
+        Assert.Equal("2 XX:1,YY:1,ZZ:1,Z:-5 1,1 Z\n  jumps ZI, IZ (c = 4): 4 dark strings, 4 lit strings\n"
+            + "  near 3, far 1 (upper bounds; exact lower bounds 2, 0 from single strings, 3, 1 with the lifted kernels); BrokenByWord (exact)\n"
+            + "  odd word: Tr(H·ZI) = -20\n", RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1,Z:-5", "1,1", "Z").Out);
+        Assert.Contains("(c = 12): 1 dark string, 0 lit strings\n  near 1, far 0 (upper bounds;",
+            RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1", "1/1/1,1/1/1", "X+Y+Z").Out);
+        Assert.EndsWith("PalindromeByElement (exact)\n  far element: W = IXI + YXX + YYX + IYI + XYY - ZYZ - ZXZ + XXY, W·W = 8·I\n",
+            RunProgram("endcount", "read", "3", "XX:1,YY:1,ZZ:1,XII:1,IIY:1", "0,1,0", "Z").Out);
+        Assert.EndsWith("  odd word: Tr(H·IZ) = -20\n", RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1,IZ:-5", "1,1", "Z").Out);
+        Assert.EndsWith("  odd word: Tr(H·IIIIIX) = -320\n",
+            RunProgram("endcount", "read", "6", "XX:1,YY:1,ZZ:1,IIIIIX:-5", "1/1,1/1,1/1,1/1,1/1,1/1", "X+Z").Out);
+        Assert.EndsWith("PalindromeByColour (exact)\n  colourings: XX, YY\n", RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z", "XX:0").Out);
+        Assert.EndsWith("  colourings: XXXX, YXXX, YYXX, XYXX, XYYX, YYYX, YXYX, XXYX, and 8 more\n",
+            RunProgram("endcount", "read", "4", "Z:0", "1,1,1,1", "Z").Out);
+
+        var line = new[] { "2", "ZZ:1,XI:1", "0,5", "X" };
+        Assert.Contains("PalindromeByColour (exact)\n  colourings: IZ, XY\n", RunProgram(new[] { "endcount", "read" }.Concat(line).ToArray()).Out);
+        Assert.Contains("rho -> IZ·rho carries L to -L^dagger - c (PalindromeByColour; c = 10;",
+            RunProgram(new[] { "sextant", "decide" }.Concat(line).ToArray()).Out);
+
+        foreach (var (args, message) in new (string[], string)[]
+        {
+            (new[] { "endcount", "read", "2", "XX:1", "1,1", "loss" }, "jump loss: the end count reads Pauli jumps, X, Y or Z"),
+            (new[] { "endcount", "read", "2", "XX:1", "1/0,1/0", "Z+loss" }, "jump loss: the end count reads Pauli jumps, X, Y or Z"),
+            (new[] { "carrier", "2", "XX:1", "1,1", "loss" }, "jump loss: the end count reads Pauli jumps, X, Y or Z"),
+            (new[] { "endcount", "read", "2", "XX:1", "1,-1", "Z" }, "rates are nonnegative"),
+            (new[] { "carrier", "11", "XX:1", "1,1,1,1,1,1,1,1,1,1,1", "Z" }, "the carrier reads up to 10 sites"),
+            (new[] { "endcount", "read", "9", "XX:1", "1,0,0,0,0,0,0,0,0", "Z" }, "a span of 2^17 strings exceeds 2^16"),
+            (new[] { "carrier", "9", "XX:1", "1,0,0,0,0,0,0,0,0", "Z" }, "a span of 2^17 strings exceeds 2^16"),
+            (new[] { "endcount", "read", "@no-such-file.txt" }, "@no-such-file.txt: "),
+            (new[] { "sieve", "cells", "4", "@no-such-file.txt" }, "@no-such-file.txt: "),
+        })
+        {
+            var refused = RunProgram(args);
+            Assert.Equal((2, ""), (refused.Exit, refused.Out));
+            Assert.Contains(message, refused.Err);
+        }
     }
 
     // The theodolite's ceilings at its doors. theodolite read on the Heisenberg chain of three under Z light, every

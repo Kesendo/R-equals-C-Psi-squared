@@ -135,8 +135,8 @@ public sealed class Sextant : GameObject
         }
     }
 
-    // An integer combination of Pauli strings as it reads, XZY - 2XZX.
-    static string SumOfStrings(IReadOnlyList<(string Letters, long Coefficient)> sum)
+    // An integer combination of Pauli strings as it reads, XZY - 2XZX; endcount read prints a far element with it too.
+    internal static string SumOfStrings(IReadOnlyList<(string Letters, long Coefficient)> sum)
     {
         var text = new System.Text.StringBuilder();
         for (int j = 0; j < sum.Count; j++)

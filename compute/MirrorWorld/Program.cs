@@ -2285,6 +2285,61 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
     return;
 }
 
+// ---- run mode "endcount read N BONDS RATES [JUMP [STRINGS]]" or @FILE: a setting of one's own ----
+// The setting line, read by EndCountOfLine as carrier reads it (Pauli jumps, Z by default, nonnegative rates, a jump at
+// rate zero no jump). Per line: the jumps as strings with c = 2·sigma, the sizes of the two spans, the two ends' bounds
+// and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for three of the
+// readings, their evidence: the colourings, the odd word with its trace, or the far element with its square. Everything
+// is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap is
+// refused like a malformed line, on the error stream with the exit code 2, and any other InvalidOperationException, the
+// sign of a broken invariant, is left to stop the run.
+if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
+{
+    var erWorld = new World();
+    foreach (var p in SettingLines(args, 2))
+    {
+        string text = string.Join(" ", p);
+        try
+        {
+            var (count, c) = EndCountOfLine(erWorld, p);
+            var reading = count.Verdict();
+            var lines = new List<string>
+            {
+                text,
+                $"  {(count.Jumps.Count == 1 ? "jump" : "jumps")} {string.Join(", ", count.Jumps)} (c = {c}): {Strings(count.DarkStrings().Count, "dark")}, {Strings(count.LitStrings().Count, "lit")}",
+                $"  {EndCountLine(count, reading)}",
+            };
+            switch (reading)
+            {
+                case EndCount.Reading.PalindromeByColour:
+                    var colours = count.Colourings().Select(s => s.ToString(count.N)).ToList();
+                    lines.Add($"  colourings: {string.Join(", ", colours.Take(8))}{(colours.Count > 8 ? $", and {colours.Count - 8} more" : "")}");
+                    break;
+                case EndCount.Reading.BrokenByWord:
+                    var odd = count.Word()!;
+                    string word = odd.Word.Replace("H^1·", "H·");
+                    for (int i = count.Jumps.Count - 1; i >= 0; i--) word = word.Replace($"A{i}", count.Jumps[i]);
+                    string trace = odd.TraceIm.IsZero ? $"{odd.TraceRe}"
+                        : $"{odd.TraceRe}{(odd.TraceIm.Sign < 0 ? "-" : "+")}{System.Numerics.BigInteger.Abs(odd.TraceIm)}i";
+                    lines.Add($"  odd word: Tr({word}) = {trace}");
+                    break;
+                case EndCount.Reading.PalindromeByElement:
+                    var (element, check) = count.FarElement()!.Value;
+                    lines.Add($"  far element: W = {Sextant.SumOfStrings(element)}, W·W = {check.SquareScalar}·I");
+                    break;
+            }
+            foreach (var line in lines) Console.WriteLine(line);
+        }
+        catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException
+                                  || e is InvalidOperationException && e.Message.StartsWith("a span of", StringComparison.Ordinal))
+        {
+            Console.Error.WriteLine($"{text}: {e.Message} (endcount read N BONDS RATES [JUMP [STRINGS]], e.g. endcount read 3 XX:1,YY:1,ZZ:1 1,1,1 Z)");
+            Environment.ExitCode = 2;
+        }
+    }
+    return;
+}
+
 // ---- run mode "endcount": the palindrome as a count of the spectrum's two ends (F158) ----
 // Adopted 2026-09-30 from docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (claim PalindromeTwoEndCountClaim,
 // witness `inspect --root twoend`, which ranks L on 4^N columns and stops at N = 4). Here each end is the
@@ -2309,14 +2364,7 @@ if (args.Length > 0 && args[0] == "endcount")
     List<(string, long)> Heis(int n)
         => Enumerable.Range(0, n - 1).SelectMany(i => "XYZ".Select(p => (Put(n, (i, p), (i + 1, p)), 100L))).ToList();
     List<string> ZJumps(int n) => Enumerable.Range(0, n).Select(l => Put(n, (l, 'Z'))).ToList();
-    string Show(EndCount e, EndCount.Reading r)
-    {
-        var up = e.UpperCounts();
-        var lo = e.LowerCounts();
-        var li = e.LiftedLowerCounts();
-        return $"near {up.Near}, far {up.Far} (upper bounds; exact lower bounds {lo.Near}, {lo.Far} from single strings, {li.Near}, {li.Far} with the lifted kernels); {r}"
-             + (EndCount.IsExact(r) ? " (exact)" : " (a rank reading)");
-    }
+    string Show(EndCount e, EndCount.Reading r) => EndCountLine(e, r);
 
     Console.WriteLine($"the end count (F158): the spectrum pairs about -sigma exactly when dim ker L = dim ker(L + 2 sigma)");
     Console.WriteLine("  source docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md; string face experiments/THE_PALINDROME_AS_A_COLOURING.md");
@@ -2390,20 +2438,63 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "tilted")
     return;
 }
 
-// A setting of one's own, one line, shared by sextant decide, theodolite read and carrier: N BONDS RATES [JUMP [STRINGS]],
-// or @FILE with one such line per setting ('#' starts a comment line). BONDS "XX:1,XY:2,ZZ:1" places each template on
-// every window of the open chain (a one-letter template is a field on every site, a template of length N is that one
-// string, so "XXI:1,IXX:1,XIX:1" is a triangle and "ZII:1" a field on site 0 alone); JUMP one kind (loss, gain, X, Y or
-// Z) or several joined by '+', each on every site; RATES one entry per site, an integer for each kind joined by '/' in
-// the order of JUMP, 0 where a site has no jump of that kind, so "3/1,2/1 loss+gain" cools and heats two sites at two
-// ratios and "1,0,1 Z" dephases the ends. STRINGS "ZZ:3,ZX:1" gives jump strings, rho -> J·rho·J at a rate, each
-// template placed on every window as in BONDS (a template of length N is that one string, one letter is that jump on
-// every site), so on two sites "1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3" is the sodium nucleus's five jumps with XI and YI among the
-// one-site ones.
+// A setting of one's own, one line, shared by sextant decide, theodolite read, endcount read and carrier: N BONDS RATES
+// [JUMP [STRINGS]], or @FILE with one such line per setting ('#' starts a comment line). BONDS "XX:1,XY:2,ZZ:1" places
+// each template on every window of the open chain (a one-letter template is a field on every site, a template of length
+// N is that one string, so "XXI:1,IXX:1,XIX:1" is a triangle and "ZII:1" a field on site 0 alone); JUMP one kind (loss,
+// gain, X, Y or Z) or several joined by '+', each on every site; RATES one entry per site, an integer for each kind
+// joined by '/' in the order of JUMP, 0 where a site has no jump of that kind, so "3/1,2/1 loss+gain" cools and heats
+// two sites at two ratios and "1,0,1 Z" dephases the ends. STRINGS "ZZ:3,ZX:1" gives jump strings, rho -> J·rho·J at a
+// rate, each template placed on every window as in BONDS (a template of length N is that one string, one letter is that
+// jump on every site), so on two sites "1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3" is the sodium nucleus's five jumps with XI and YI
+// among the one-site ones.
 List<string[]> SettingLines(string[] a, int from) => a.Length > from && a[from].StartsWith('@')
-    ? File.ReadAllLines(a[from][1..]).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))
-        .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToList()
+    ? FileLines(a[from][1..]) ?? new List<string[]>()
     : new List<string[]> { a.Skip(from).ToArray() };
+// The lines of an @FILE, blank lines and '#' comment lines skipped, each split at its spaces; a file that cannot be
+// read is refused on the error stream with the exit code 2, and null comes back.
+List<string[]>? FileLines(string path)
+{
+    try
+    {
+        return File.ReadAllLines(path).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))
+            .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToList();
+    }
+    catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+    {
+        Console.Error.WriteLine($"@{path}: {e.Message}");
+        Environment.ExitCode = 2;
+        return null;
+    }
+}
+// The end count of a setting line, shared by endcount read and carrier so that a line reads alike at both: every
+// one-site jump kind a Pauli letter (X, Y or Z), whatever its rates, and every rate nonnegative; a jump at rate zero is
+// no jump, and every other goes to EndCount as a Pauli string, the one-site jumps site by site and then the jump
+// strings, its rate left behind (F158's two ends do not see the size of a positive rate). Also c = 2·sigma, twice the
+// summed rates.
+(EndCount Count, System.Numerics.BigInteger C) EndCountOfLine(World world, string[] p)
+{
+    var (n, h, jumps, strings) = ParseSettingLine(p, "Z");
+    if ((p.Length > 3 ? p[3] : "Z").Split('+').FirstOrDefault(k => k is not ("X" or "Y" or "Z")) is { } bad)
+        throw new ArgumentException($"jump {bad}: the end count reads Pauli jumps, X, Y or Z");
+    if (jumps.Any(j => j.Rate < 0) || strings.Any(j => j.Rate < 0)) throw new ArgumentException("rates are nonnegative");
+    var letters = jumps.Select(j => new string('I', j.Site) + j.Kind + new string('I', n - 1 - j.Site))
+        .Concat(strings.Where(j => j.Rate != 0).Select(j => j.Jump.ToString(n))).ToList();
+    var c = 2 * (jumps.Aggregate(System.Numerics.BigInteger.Zero, (s, j) => s + j.Rate)
+                 + strings.Aggregate(System.Numerics.BigInteger.Zero, (s, j) => s + j.Rate));
+    return (new EndCount(world, n, h.Select(t => (t.Term.ToString(n), t.Coefficient)).ToList(), letters), c);
+}
+// The end count's two ends as the endcount demo and endcount read print them: the upper bounds, the exact lower bounds
+// from single strings and with the lifted kernels, and the reading with whether it is exact.
+string EndCountLine(EndCount e, EndCount.Reading r)
+{
+    var up = e.UpperCounts();
+    var lo = e.LowerCounts();
+    var li = e.LiftedLowerCounts();
+    return $"near {up.Near}, far {up.Far} (upper bounds; exact lower bounds {lo.Near}, {lo.Far} from single strings, {li.Near}, {li.Far} with the lifted kernels); {r}"
+         + (EndCount.IsExact(r) ? " (exact)" : " (a rank reading)");
+}
+string Strings(int k, string kind) => $"{k} {kind} string{(k == 1 ? "" : "s")}";
 (int N, List<(PauliString Term, long Coefficient)> H, List<(int Site, string Kind, long Rate)> Jumps, List<(PauliString Jump, long Rate)> Strings) ParseSettingLine(string[] p, string defaultJump)
 {
     // a number past the 64-bit integers is refused like any other malformed entry, not thrown past the door's catch
@@ -2523,9 +2614,10 @@ if (args.Length > 1 && args[0] == "theodolite" && args[1] == "read")
     return;
 }
 
-// the carrier of a setting of one's own: carrier N BONDS RATES [JUMP [STRINGS]] (JUMP X, Y or Z, or several joined by '+',
-// Z by default; each Pauli jump on every site where its rate is nonzero, and each jump string at a nonzero rate, the
-// rate's size not entering F158's count) or @FILE
+// the carrier of a setting of one's own: carrier N BONDS RATES [JUMP [STRINGS]] (JUMP X, Y or Z, or several joined by
+// '+', Z by default; each Pauli jump on every site where its rate is nonzero, and each jump string at a nonzero rate,
+// the rate's size not entering F158's count) or @FILE; a span past the end count's cap is refused like a malformed
+// line, a line past the carrier's ten sites too, and both before anything of the line is printed
 if (args.Length > 1 && args[0] == "carrier")
 {
     var ccWorld = new World();
@@ -2534,17 +2626,11 @@ if (args.Length > 1 && args[0] == "carrier")
         string text = string.Join(" ", p);
         try
         {
-            var (cn, ch, cjumps, cstrings) = ParseSettingLine(p, "Z");
-            if (cjumps.FirstOrDefault(j => j.Kind is not ("X" or "Y" or "Z")) is { Kind: not null } bad)
-                throw new ArgumentException($"jump {bad.Kind}: the end count reads Pauli jumps, X, Y or Z");
-            if (cjumps.Any(j => j.Rate < 0) || cstrings.Any(j => j.Rate < 0)) throw new ArgumentException("rates are nonnegative");
-            var jumps = cjumps.Select(j => new string('I', j.Site) + j.Kind + new string('I', cn - 1 - j.Site))
-                .Concat(cstrings.Where(j => j.Rate != 0).Select(j => j.Jump.ToString(cn))).ToList();
-            var count = new EndCount(ccWorld, cn, ch.Select(t => (t.Term.ToString(cn), t.Coefficient)).ToList(), jumps);
+            var (count, _) = EndCountOfLine(ccWorld, p);
             var (near, far) = count.UpperCounts();
+            var car = Carrier.Of(count);
             Console.WriteLine(text);
             Console.WriteLine($"  the end count's upper bounds: near {near}, far {far}");
-            var car = Carrier.Of(count);
             if (car is null)
             {
                 Console.WriteLine((near, far) == (1, 1)
@@ -2559,7 +2645,8 @@ if (args.Length > 1 && args[0] == "carrier")
             for (int i = 0; i < car.Element.Count; i++)
                 Console.WriteLine($"    {car.Element[i].Coefficient,6} {car.Element[i].Letters}   (k_Z, k_X, k_Y) = ({points[i].KZ}, {points[i].KX}, {points[i].KY})");
         }
-        catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)
+        catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException
+                                  || e is InvalidOperationException && e.Message.StartsWith("a span of", StringComparison.Ordinal))
         {
             Console.Error.WriteLine($"{text}: {e.Message} (carrier N BONDS RATES [JUMP [STRINGS]], e.g. carrier 3 XXI:3,YYI:3,ZZI:3,XIX:6,YIY:6,ZIZ:6,IXX:-2,IYY:-2,IZZ:-2,IXI:1,IIY:1 1,0,0 Z)");
             Environment.ExitCode = 2;
@@ -2808,10 +2895,8 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
     }
     // a coefficient past the 64-bit integers is refused like any other malformed entry, as on the setting lines
     static long CellCoefficient(string s) { try { return long.Parse(s); } catch (OverflowException) { throw new ArgumentException($"{s} lies past the 64-bit integers"); } }
-    var scLines = args[3].StartsWith('@')
-        ? File.ReadAllLines(args[3][1..]).Where(l => !string.IsNullOrWhiteSpace(l) && !l.TrimStart().StartsWith('#'))
-            .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToList()
-        : new List<string[]> { args.Skip(3).ToArray() };
+    var scLines = args[3].StartsWith('@') ? FileLines(args[3][1..]) : new List<string[]> { args.Skip(3).ToArray() };
+    if (scLines is null) return;
     Console.WriteLine($"=== the sieve on cells of one's own, N up to {scMaxN} ===");
     Console.WriteLine("  letters per N from the smallest: E theodolite, S/s stitch (every N / this N), F free chain, C the stitch's no,");
     Console.WriteLine("  P/B the end count exactly (p/b by its ranks); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'");

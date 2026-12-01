@@ -25,6 +25,7 @@ public static class RunModes
 
         new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, by which reader; its sectors (instruments/SEXTANT.md)"),
         new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way it reads, the silences named (instruments/THEODOLITE.md)"),
+        new(Own, "endcount read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the spectrum's two ends counted (F158), the reading"),
         new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 
         new(Instruments, "lettercube", "[N]", "LetterCube: strings on the tetrahedron, heights, half-turns, arrows, moves"),
@@ -101,10 +102,10 @@ public static class RunModes
             }
         }
         yield return "";
-        yield return "The setting line (sextant decide, theodolite read, carrier). BONDS: TEMPLATE:INTEGER,... each template on every";
-        yield return "  window of the open chain (one letter: a field on every site; N letters: that one string). RATES: one entry per";
-        yield return "  site, one integer per jump kind joined by '/'. JUMP: loss, gain, X, Y or Z, several joined by '+', each on every";
-        yield return "  site where its rate is not 0; left out, loss for sextant decide and Z for theodolite read and carrier.";
+        yield return "The setting line (sextant decide, theodolite read, endcount read, carrier). BONDS: TEMPLATE:INTEGER,... each";
+        yield return "  template on every window of the open chain (one letter: a field on every site; N letters: that one string).";
+        yield return "  RATES: one entry per site, one integer per jump kind joined by '/'. JUMP: loss, gain, X, Y or Z, several joined";
+        yield return "  by '+', each on every site where its rate is not 0; left out, loss for sextant decide and Z for the others.";
         yield return "  STRINGS: jump strings TEMPLATE:RATE,... rho -> J·rho·J, each template on every window as in BONDS; the";
         yield return "  sodium nucleus on two sites: 1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3, with XI and YI among the one-site jumps.";
         yield return "The sieve's LETTERS: jump letters written together, such as Z or XZ.";

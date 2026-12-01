@@ -12,35 +12,36 @@ Setting (every equation homogeneous in one site's table or one support's terms; 
 derivation). compute/MirrorWorld/Binomials.cs, its head: a system has a solution in nonzero complex numbers exactly
 when every row the elimination empties reads Num = Den, the answer is the reduced system, x^2 = 3 and not a root, and
 a free unknown is one without a pivot; Solve keeps the pivot rows alone. compute/MirrorWorld/Program.cs: the setting
-line shared with sextant decide and carrier; theodolite read asks the four ways for the three relations and prints the
-first reading of each (Between searches the kinds site by site, the plain branch before the transposed); the demo
-theodolite N. compute/MirrorWorld/RunModes.cs, the help lines. compute/MirrorWorld.Tests/TheodoliteTests.cs: readings
-checked on the full generator at a rational point, a sweep of random settings at three sites, the five settings read
-as at one close to the ceiling, the class lines against the unknowns of their systems, a turned frame's sandwich
-carried back onto the setting itself; RunModesTests runs theodolite read through the program's entry point (a jump
-string leaving every way silent, a reading site-local, the body near the ceiling as at one, the refusal past it). A
-check of the families beside the code, in a scratchpad: the site-local readings of this page's Heisenberg chain under
-Z light (at x = 2, y = 3i) and of its chain cooled and heated at the ratio 4 hold on the full generator and fail at
-turns the rows exclude; the cooled chain's reading holds with the relabelling and fails without it; with a splitting
-alone the sodium nucleus's line prints a plain Pi-reflection first, and with the splitting and the offset the
-transposed block below, which holds S; a turned frame's sandwich E holds on the turned generator, and on the setting
-itself Ad_U^-1 E Ad_U does while E Ad_U does not, nor in a Y frame Ad_U E Ad_U^-1. Setting refuses more than twelve
-sites, so Read decides a ring only up to twelve. docs/proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md: Pi_Z(rho) = rho^T times
-X on every site, the first block's point x = y = 1. experiments/THE_CUBE_SITE_BY_SITE.md, The instrument: the
-instrument in words, the Python twin simulations/framework/diagnostics/cube_letters.py, which takes roots, and
-cube_reflector.py, which decides a silence at one length by its pre-check, cube search and general solve, the last
-able to run out of time; What this is about: with cooling and heating on every site, XXZ bonds commuting with Z^N and
-no light, where the ratio of cooling to heating changes along a hopping bond no tensor product of site maps is a
-Pi-reflection (derived without light), which decides this page's ratio example; What it found: F137's S_XY carries L
-onto the reflection for XXZ bonds without DM terms and without fields, with no light or light along X or Y on each
-site, at any rates. experiments/ONE_NUCLEUS_TWO_BASES.md, the count read by the Theodolite (75 of 124 settings, S on
-the transposed branch). experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md, The answer: the cooled chain carried by its
-reversal, this page's second example; Which setting this is: loss alone on a bond that does not keep the excitation
-number is F137's formal setting at zero splitting. experiments/SCAR_COHERENCES_AND_THEIR_PARTNERS.md: a run of
-theodolite read on a ring of six sites. experiments/THE_SIEVE_AND_THE_STITCH.md, compute/MirrorWorld/Sieve.cs and a
-run of sieve cells: the sieve asks the every-N reading for the two reflections after the stitch's quick no and prints
-the letter E. instruments/SEXTANT.md: its line grammar and its section on measured inputs, to which this page points,
-and its row 7, the four ways asked one after the other. docs/THE_ONE_SQUARE.md, Where the cube is silent, and
+line shared with sextant decide, endcount read and carrier; theodolite read asks the four ways for the three relations
+and prints the first reading of each (Between searches the kinds site by site, the plain branch before the
+transposed); the demo theodolite N. compute/MirrorWorld/RunModes.cs, the help lines.
+compute/MirrorWorld.Tests/TheodoliteTests.cs: readings checked on the full generator at a rational point, a sweep of
+random settings at three sites, the five settings read as at one close to the ceiling, the class lines against the
+unknowns of their systems, a turned frame's sandwich carried back onto the setting itself; RunModesTests runs
+theodolite read through the program's entry point (a jump string leaving every way silent, a reading site-local, the
+body near the ceiling as at one, the refusal past it). A check of the families beside the code, in a scratchpad: the
+site-local readings of this page's Heisenberg chain under Z light (at x = 2, y = 3i) and of its chain cooled and
+heated at the ratio 4 hold on the full generator and fail at turns the rows exclude; the cooled chain's reading holds
+with the relabelling and fails without it; with a splitting alone the sodium nucleus's line prints a plain
+Pi-reflection first, and with the splitting and the offset the transposed block below, which holds S; a turned frame's
+sandwich E holds on the turned generator, and on the setting itself Ad_U^-1 E Ad_U does while E Ad_U does not, nor in
+a Y frame Ad_U E Ad_U^-1. Setting refuses more than twelve sites, so Read decides a ring only up to twelve.
+docs/proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md: Pi_Z(rho) = rho^T times X on every site, the first block's point x = y =
+1. experiments/THE_CUBE_SITE_BY_SITE.md, The instrument: the instrument in words, the Python twin
+simulations/framework/diagnostics/cube_letters.py, which takes roots, and cube_reflector.py, which decides a silence
+at one length by its pre-check, cube search and general solve, the last able to run out of time; What this is about:
+with cooling and heating on every site, XXZ bonds commuting with Z^N and no light, where the ratio of cooling to
+heating changes along a hopping bond no tensor product of site maps is a Pi-reflection (derived without light), which
+decides this page's ratio example; What it found: F137's S_XY carries L onto the reflection for XXZ bonds without DM
+terms and without fields, with no light or light along X or Y on each site, at any rates.
+experiments/ONE_NUCLEUS_TWO_BASES.md, the count read by the Theodolite (75 of 124 settings, S on the transposed
+branch). experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md, The answer: the cooled chain carried by its reversal, this
+page's second example; Which setting this is: loss alone on a bond that does not keep the excitation number is F137's
+formal setting at zero splitting. experiments/SCAR_COHERENCES_AND_THEIR_PARTNERS.md: a run of theodolite read on a
+ring of six sites. experiments/THE_SIEVE_AND_THE_STITCH.md, compute/MirrorWorld/Sieve.cs and a run of sieve cells: the
+sieve asks the every-N reading for the two reflections after the stitch's quick no and prints the letter E.
+instruments/SEXTANT.md: its line grammar and its section on measured inputs, to which this page points, and its row 7,
+the four ways asked one after the other. docs/THE_ONE_SQUARE.md, Where the cube is silent, and
 docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, the carriers' locality: the lemma that decides a silence from outside where
 the far end holds one element, naming the theodolite's sandwiches, relabellings and sectors, the proof's clause
 sending the identity to a product under a frame change, a transposition or a relabelling by conjugation, and to a
