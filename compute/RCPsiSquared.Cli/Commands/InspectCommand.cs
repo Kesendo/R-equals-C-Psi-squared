@@ -1034,10 +1034,16 @@ public static class InspectCommand
         new("twoendstrings", "F158 ON PAULI STRINGS (proof PROOF_PALINDROME_TWO_END_COUNT.md, the second " +
             "corollary to Lemma 1 and section (f5); claim PalindromeTwoEndCountClaim): for Pauli-string jumps each " +
             "end of the spectrum is the commutator with H on a span of strings, the dark ones (commuting with " +
-            "every jump) for ker L and the lit ones (anticommuting) for ker(L + 2σ), 2^N strings where L has 4^N " +
-            "columns. The counts are GF(p) upper bounds and single strings give exact lower bounds; a colouring " +
-            "certifies the palindrome, a one-jump word with a nonzero trace rules it out, and the ranks decide " +
-            "only between them, the verdict saying which. At N <= 4 the dense witness twoend is read beside it. " +
+            "every jump) for ker L and the lit ones (anticommuting) for ker(L + 2σ), 2^N strings under one " +
+            "dephasing axis per site, where L has 4^N columns. The counts are GF(p) upper bounds, the smaller over " +
+            "two primes, and single strings give exact " +
+            "lower bounds; a colouring certifies the palindrome, a one-jump word with a nonzero trace rules it " +
+            "out, and so does a far upper bound below a near lower bound; the kernels lifted from GF(p) and " +
+            "checked exactly raise the lower bounds, certify the palindrome where the smaller upper bound is 1 and " +
+            "the far end's one lifted vector squares to a nonzero multiple of 1, and certify it where the lower " +
+            "bounds with them meet the near end's upper bound at both ends; the ranks decide " +
+            "only where no exact reading applies, the verdict saying which. At N <= 4 and XYZ bonds the dense " +
+            "witness twoend is read beside it. " +
             "Args: --N (2..12, default 3), --deph Z.Z, --field X.X, --topology chain|ring|complete, --bonds " +
             "XYZ|XY|ZZ (default XYZ); a span past 2^16 strings (many undephased sites) is refused at inspect time",
             c => new PalindromeStringSpanWitness(

@@ -10205,7 +10205,7 @@ strings (the proof's second corollary to Lemma 1), past the witness's N = 4 (the
 canonical chain is pinned there to N = 10), and computes §(f5)'s odd-word
 pre-filter. In the typed layer the same route is live at `inspect --root
 twoendstrings` (`PalindromeStringSpanWitness`, the one-jump words, N up to 12),
-which reads `twoend` beside itself at N ≤ 4. F158 is [F138](#f138)'s Proof
+which reads `twoend` beside itself at N ≤ 4 with Heisenberg bonds. F158 is [F138](#f138)'s Proof
 anchor, the clauses its one-colour corollary through the colouring.
 
 ---

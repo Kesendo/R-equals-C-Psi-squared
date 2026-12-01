@@ -55,9 +55,11 @@ widened past the colouring page's letter per site without saying so; the theodol
 negative rates), two of 2026-11-25 (a z part on the dephased seat left open beside the odd word that decides it;
 section (f11)), 2026-11-29 (the sextant's printed lines: an odd number of jump factors, not each jump an odd number of
 times; every Pauli string of H, not every term, since entries can cancel; the jumps at nonzero rates), 2026-11-29 (a
-wrapped coefficient read as Witnessed where the end count reads the odd word) and 2026-12-01 twice (this door: the
-span cap and a missing @FILE passing the catch, the catch narrowed to the cap; this page: a hazard of the ranks
-written as the instance that showed it, and the verdict's three weaknesses left to a landing of their own). Adjacency:
+wrapped coefficient read as Witnessed where the end count reads the odd word) and 2026-12-01 four times (this door:
+the span cap and a missing @FILE passing the catch, the catch narrowed to the cap; this page: a hazard of the ranks
+written as the instance that showed it, and the verdict's three weaknesses left to a landing of their own; the
+verdict's hardening, 78e4b8f7: a rank hazard named by one construction that meets it, and a bound used as evidence;
+and the end count's typed twin twoendstrings brought to the verdict's order). Adjacency:
 EndCount.SectorConnection and Theodolite.ReadSectors read one theorem and cite neither the other (named in
 THEODOLITE.md's record); the odd word beside F117's odd power sums of the centred generator, which the sextant's odd
 traces read (Hardness.OddPowerSums), their relation to the word called not worked out in EndCount's head comment;
@@ -70,12 +72,13 @@ root trianglelocus), which decides this page's chain of three exactly; section (
 both ends at once (the proof's three-prime blocks reduce that residue), which a test's scaled setting constructs at
 two primes, where its congruent setting inflates the far end alone; F165 and F169, which the F158 entry names, the
 first read by ComplementConnection; the ledger entry of 2026-10-16, a left multiplication remembered as a right one.
-For the bounds: Lemma 3's inequality is a check in simulations/f138_rank_criterion.py (gate 6, on 3,600 rows), and a
-search of compute/ and simulations/ for a minimum of the far and near counts found this object's alone; the live
-witness twoendstrings reads its upper bounds at two primes, with no cap and its element only at a far bound of 1,
-twoend ranks L at two primes, and f158_end_count.py names an element whatever the far dimension. Copies of the primes
-this change touches, beside the README's EndCount row and two sentences of F158's proof: ModP.cs's head comment and
-the README's ModP row (one prime list, which EndCount's ten extend), and the gates of
+For the bounds: Lemma 3's inequality is a check in simulations/f138_rank_criterion.py (gate 6, on 3,600 rows), and in
+compute/ and simulations/ a minimum of the far and near counts is taken by this object and by the live witness
+twoendstrings alone, the witness reading its upper bounds at two primes and its readings in this object's order, with
+Lemma 3 in the same two places; twoend ranks L at two primes, and f158_end_count.py names an element whatever the far
+dimension. Copies of the primes the verdict's hardening (78e4b8f7) touched, beside the README's EndCount row and two
+sentences of F158's proof:
+ModP.cs's head comment and the README's ModP row (one prime list, which EndCount's ten extend), and the gates of
 docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, which hold the local system's two primes against the end
 count's counts.
 The outputs below are real runs, made on 2026-12-01.
@@ -216,4 +219,4 @@ Ratios among the coefficients of H count, as on the sextant's page under "Equal 
 
 ## Where it comes from
 
-The object in full: the EndCount row of the [MirrorWorld README](../README.md), and the head comment of `compute/MirrorWorld/EndCount.cs`. The theorem: [the two-end count](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) (F158 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f158)), and its string face, [the palindrome as a colouring](../../../experiments/THE_PALINDROME_AS_A_COLOURING.md). Its tests: `compute/MirrorWorld.Tests/EndCountTests.cs`. In the main repository's typed layer, `dotnet run --project compute/RCPsiSquared.Cli -- inspect --root twoend` ranks L itself on its 4^N columns up to N = 4, and `inspect --root twoendstrings` counts on the string spans as here, for its own families of bonds, its upper bounds read at two primes with no cap and its kernels lifted at one prime. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.
+The object in full: the EndCount row of the [MirrorWorld README](../README.md), and the head comment of `compute/MirrorWorld/EndCount.cs`. The theorem: [the two-end count](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) (F158 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f158)), and its string face, [the palindrome as a colouring](../../../experiments/THE_PALINDROME_AS_A_COLOURING.md). Its tests: `compute/MirrorWorld.Tests/EndCountTests.cs`. In the main repository's typed layer, `dotnet run --project compute/RCPsiSquared.Cli -- inspect --root twoend` ranks L itself on its 4^N columns up to N = 4, and `inspect --root twoendstrings` counts on the string spans as here, for its own families of bonds, its upper bounds read at two primes and its kernels lifted at one prime. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.

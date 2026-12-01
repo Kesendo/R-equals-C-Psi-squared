@@ -28,8 +28,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para><b>Ranks, never a spectrum, and the one-sidedness is disclosed.</b> Reduction mod p is a
 /// ring map, so a RANK can only come out too small and a NULLITY too LARGE. Both dimensions read
 /// here are therefore upper bounds on the true ones, and the SMALLER nullity over the primes is
-/// kept, which is the tightening direction. Two primes are used because a rank is blind to a
-/// factor of p in every entry. The polynomial side is one-sided in the opposite way and says so:
+/// kept, which is the tightening direction. Two primes are used because a rank drops modulo p
+/// exactly where every minor of the size of the rank over Q(i) reduces to zero there, and the
+/// smaller of the two nullities is too large only where that happens at both. The polynomial side
+/// is one-sided in the opposite way and says so:
 /// a BREAK at one point is a proof over Q(i), while a HOLD is a certificate at the sampled points
 /// and primes, exactly as <c>simulations/f138_exact_palindrome_test.py</c> documents. There is no
 /// tolerance anywhere in this file because nothing compared is a float.</para>

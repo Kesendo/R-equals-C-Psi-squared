@@ -10,30 +10,36 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// (proof <c>docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md</c>, second corollary to Lemma 1 and
 /// section (f5)).
 ///
-/// <para>Every count is judged against <see cref="PalindromeTwoEndCountWitness"/>, which ranks the
-/// Liouvillian itself and never forms a span, so each meeting is two constructions agreeing. The
-/// seven N = 3 rows are that witness's own test rows. The decision each row takes is derived, not
+/// <para>The first test and the one on topologies judge the two upper counts and the verdict against
+/// <see cref="PalindromeTwoEndCountWitness"/>, which ranks the Liouvillian itself and never forms a span,
+/// so each meeting is two constructions agreeing; the first test's first seven rows are that witness's
+/// own test rows. The decision each row takes is derived, not
 /// read off: a Heisenberg bond forces one colour per component, which the fields must accept; the
 /// Z-field row's word is Tr(H Z_0) = 2^3 · 3 at fields 3; a global pi rotation about an axis
 /// orthogonal to a jump's letter fixes the Heisenberg chain and flips the jump, so every one-jump
 /// word vanishes on the XYZ row and the far bound 0 decides; on (.X., X.X) H^1 A has no X_1 to pick up
 /// and H^2 A picks up 2 · (10 · 3) from each bond, 120, times 2^3.</para>
 ///
-/// <para>The two rank rows come out of a scan of all 4032 N = 3 chain rows of this family (numpy
-/// ranks of the integer ad matrices and fw.odd_word_obstruction, 2026-09-30, and an independent review
-/// scan): twelve rows carry no colouring, fire no one-jump word up to H^4 and have a far bound not
-/// below the near lower bound, so only the ranks decide. Six are broken at (2, 1), such as (.X., YZY),
+/// <para>The two rows the lifted kernels decide come out of a scan of all 4032 N = 3 chain rows of this
+/// family (numpy ranks of the integer ad matrices and fw.odd_word_obstruction, 2026-09-30, and an
+/// independent review scan): twelve rows carry no colouring, fire no one-jump word up to H^4 and have a
+/// far bound not below the near lower bound, so without the lifted kernels only the ranks decide. Six
+/// are broken at (2, 1), such as (.X., YZY),
 /// where the dense witness's characteristic polynomial separates the two sides at a point, a proof over
 /// Q(i); six pair at (1, 1), such as (.X., Y.Z), where the polynomial identity holds at the sampled
 /// points. These rows carry fields of EQUAL magnitude, which the colouring page's census (distinct
 /// magnitudes) did not cover. The review scan took exact rational ranks and found the same twelve;
 /// on the broken six no one-jump word fires up to H^12 either, nor a three-jump word up to power 4,
-/// so on them the rank is the only reading at every budget tried.</para>
+/// so on them no word decides at any budget tried; the lifted kernels decide all twelve, every row of
+/// the family being decided by an exact reading (No_Row_Of_The_Three_Site_Chain_Family_Is_Left_To_The_Ranks).</para>
 ///
 /// <para>One property is stated rather than gated: keeping the smaller nullity over TWO primes.
-/// On every row tried here the two primes agree, and the Hamiltonian's coefficients are fixed (bonds
-/// 10, fields 3), so no row was found that reduces badly at one prime, and a witness reading only the
-/// first prime passes these tests, as MirrorWorld's CollisionGap records for its own second prime.</para></summary>
+/// On every row tried here the two primes agree, no row was found that reduces badly at one prime,
+/// and a witness reading only the first prime passes these tests, as MirrorWorld's CollisionGap
+/// records for its own second prime. The order of the readings, and Lemma 3's place in them, matter
+/// only where both primes read a bound too large; the Hamiltonian's coefficients are fixed (bonds 10,
+/// fields 3), so no such row can be built by choosing them, and both are held on the bounds as the
+/// decision receives them (The_Exact_Readings_Come_Before_The_Ranks).</para></summary>
 public class PalindromeStringSpanWitnessTests
 {
     [Theory]
@@ -126,6 +132,97 @@ public class PalindromeStringSpanWitnessTests
         Assert.Contains("PalindromeByElement: the far end's one lifted vector", node, StringComparison.Ordinal);
     }
 
+    // Every row of the N = 3 chain family at each bond set (a dephasing letter or none per site, at least
+    // one, and a field letter or none per site: 63 x 64 rows) is decided by an exact reading. The tally at
+    // XYZ is the one MirrorWorld's EndCountTests pins for the same family
+    // (No_Row_Of_The_Three_Site_Family_Is_Left_To_The_Ranks), a route that shares no code with this one.
+    [Theory]
+    [InlineData("XYZ", 603, 6, 0, 252, 3171)]
+    [InlineData("XY", 603, 24, 2, 302, 3101)]
+    [InlineData("ZZ", 1323, 0, 62, 208, 2439)]
+    public void No_Row_Of_The_Three_Site_Chain_Family_Is_Left_To_The_Ranks(string bonds, int colour, int element,
+                                                                          int count, int brokenByCount, int word)
+    {
+        const string letters = ".XYZ";
+        string Pattern(int code) => new(Enumerable.Range(0, 3).Select(l => letters[(code >> (2 * l)) & 3]).ToArray());
+        var verdicts = Enumerable.Range(1, 63).AsParallel().AsOrdered()
+            .SelectMany(dc => Enumerable.Range(0, 64).Select(fc =>
+                new PalindromeStringSpanWitness(3, Pattern(dc), Pattern(fc), bonds: bonds).Read().Verdict))
+            .ToList();
+        Assert.Equal(4032, verdicts.Count);
+        Assert.All(verdicts, v => Assert.True(PalindromeStringSpanWitness.IsExact(v), v.ToString()));
+        Assert.Equal(colour, verdicts.Count(v => v == D.PalindromeByColour));
+        Assert.Equal(element, verdicts.Count(v => v == D.PalindromeByElement));
+        Assert.Equal(count, verdicts.Count(v => v == D.PalindromeByCount));
+        Assert.Equal(brokenByCount, verdicts.Count(v => v == D.BrokenByCount));
+        Assert.Equal(word, verdicts.Count(v => v == D.BrokenByWord));
+    }
+
+    // A row the count decides, at ZZ bonds: no colouring, and the lower bounds with the lifted vectors meet
+    // the near end's upper bound of two at both ends.
+    [Fact]
+    public void A_ZZ_Row_Pairs_By_The_Lifted_Count()
+    {
+        var r = new PalindromeStringSpanWitness(3, "X..", "YXZ", bonds: "ZZ").Read();
+        Assert.Equal((2, 2), (r.NearUpper, r.FarUpper));
+        Assert.Equal((2, 0), (r.NearLower, r.FarLower));
+        Assert.Equal((2, 2), (r.NearLifted, r.FarLifted));
+        Assert.Equal(D.PalindromeByCount, r.Verdict);
+    }
+
+    // A row of this witness's families that is left to the ranks: no colouring, no word up to H^4 and no single-string count
+    // decides it, and its spans hold 2048 strings, past what the lift takes, so nothing is lifted and the
+    // node on the lifted kernels says so.
+    [Fact]
+    public void A_Row_Past_The_Lift_Is_Left_To_The_Ranks()
+    {
+        var w = new PalindromeStringSpanWitness(6, "X.....", "YXZ...", bonds: "ZZ");
+        var r = w.Read();
+        Assert.Equal((2048, 2048), (r.DarkStrings, r.LitStrings));
+        Assert.Equal((40, 40), (r.NearUpper, r.FarUpper));
+        Assert.Equal((16, 0), (r.NearLower, r.FarLower));
+        Assert.Null(r.Word);
+        Assert.Equal(D.PalindromeByRank, r.Verdict);
+        Assert.Contains("Not lifted on this row: its spans hold 2048 strings", w.Children.ElementAt(4).Summary,
+            StringComparison.Ordinal);
+    }
+
+    // A row the lift at one prime leaves short: at ZZ bonds on five sites one of the far end's sixteen kernel
+    // vectors does not survive the lift, the far end keeps fifteen against its upper bound of sixteen, and
+    // the ranks decide.
+    [Fact]
+    public void A_Row_The_Lift_At_One_Prime_Leaves_Short()
+    {
+        var r = new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ").Read();
+        Assert.Equal((512, 512), (r.DarkStrings, r.LitStrings));
+        Assert.Equal((16, 16), (r.NearUpper, r.FarUpper));
+        Assert.Equal((16, 15), (r.NearLifted, r.FarLifted));
+        Assert.Equal(D.PalindromeByRank, r.Verdict);
+    }
+
+    // The decision on bounds as it receives them. In the first four rows both primes read a bound too large,
+    // which this witness takes no coefficients to build (the first, third and fourth are the bounds of
+    // MirrorWorld's constructed settings, EndCountTests,
+    // Where_The_Primes_Read_The_Far_End_Larger_Lemma_3_Holds_It_At_The_Near_Bound): the element and the count
+    // decide before the ranks, and the ranks read the bounds as read. The next two hold the conditions the
+    // code reads: the count does not fire where the far end meets only its own bound, and the element is
+    // read only where the smaller bound is 1, the end count's condition. The last three are the ordinary
+    // kinds.
+    [Theory]
+    //          nearUp farUp farLo word   nearLift farLift element  verdict
+    [InlineData(1,     2,    0,    false, 1,       1,      true,    D.PalindromeByElement)]  // the far end read larger
+    [InlineData(2,     1,    0,    false, 1,       1,      true,    D.PalindromeByElement)]  // the near end read larger
+    [InlineData(4,     8,    0,    false, 4,       4,      false,   D.PalindromeByCount)]    // beside a free site
+    [InlineData(1,     2,    0,    false, 1,       0,      false,   D.BrokenByRank)]         // broken, far read larger
+    [InlineData(2,     1,    0,    false, 1,       1,      false,   D.BrokenByRank)]         // far end meets only its own bound
+    [InlineData(2,     2,    0,    false, 1,       1,      true,    D.PalindromeByRank)]     // no bound of 1
+    [InlineData(2,     1,    0,    false, 2,       1,      false,   D.BrokenByCount)]
+    [InlineData(4,     4,    2,    false, 2,       2,      false,   D.PalindromeByColour)]
+    [InlineData(4,     0,    0,    true,  4,       0,      false,   D.BrokenByWord)]
+    public void The_Exact_Readings_Come_Before_The_Ranks(int nearUp, int farUp, int farLo, bool word, int nearLift,
+                                                          int farLift, bool element, D verdict) =>
+        Assert.Equal(verdict, PalindromeStringSpanWitness.Decide(nearUp, farUp, farLo, word, nearLift, farLift, element));
+
     [Fact]
     public void Exactness_Is_Labelled_Per_Decision()
     {
@@ -163,6 +260,8 @@ public class PalindromeStringSpanWitnessTests
         Assert.Equal(8, children.Count);
         Assert.All(children, c => Assert.False(string.IsNullOrWhiteSpace(c.Summary)));
         Assert.Contains("2 at the near end and 1 at the far end", children[4].Summary, StringComparison.Ordinal);
+        // the canonical row is decided by its colourings, and the lift is not run there
+        Assert.Contains("Not lifted on this row", new PalindromeStringSpanWitness(3).Children.ElementAt(4).Summary, StringComparison.Ordinal);
         Assert.Contains("They meet.", children[5].Summary, StringComparison.Ordinal);
         Assert.Contains("Not run", new PalindromeStringSpanWitness(6).Children.ElementAt(5).Summary, StringComparison.Ordinal);
         // the falsifier row beside the canonical one, at a size the dense witness cannot reach
