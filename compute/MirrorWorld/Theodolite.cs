@@ -1457,7 +1457,9 @@ public sealed class Theodolite : GameObject
     // A chain built from one repeated cell, read from the letters for every length (open chains), or null when the
     // letters are silent. rateFree: the element must hold at every rate of every channel. branch: as in Read. closed:
     // the rings of the cell instead, read for every N as the closed traverse (ClosedTraverse), periods up to maxPeriod
-    // and at most (13 - Span)/2.
+    // and at most (13 - Span)/2. On open chains a period p is read on a chain of p + Span - 1 sites, so periods up to
+    // maxPeriod and at most 13 - Span, a setting holding twelve sites; the uniform and turned readings take a chain of
+    // Span + 1 sites, so a cell of twelve sites or more is refused there.
     public static Traverse? EveryN(Cell cell, Relation rel, bool rateFree = false, int maxPeriod = 4, bool? branch = null,
         bool closed = false)
     {
@@ -1523,7 +1525,7 @@ public sealed class Theodolite : GameObject
             }
             stepped ??= new Traverse(Shape.Stepped, 1, tr, new[] { kp }, red, null);
         }
-        for (int p = 2; p <= maxPeriod; p++)
+        for (int p = 2; p <= Math.Min(maxPeriod, 13 - span); p++)
         {
             int len = p + span - 1;
             var classes = Enumerable.Range(0, p).SelectMany(c => new[] { $"P{c}", $"Q{c}" }).ToList();

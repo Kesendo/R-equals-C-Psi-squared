@@ -117,6 +117,18 @@ public class SieveTests
         Assert.Equal((Sieve.Verdict.Read, 4, "E"), (e.Chain.Verdict, e.Chain.From, e.Chain.Letters));
     }
 
+    // A cell of ten sites at N = 10: the theodolite's open traverse reads a period p on a chain of p + span - 1 sites and
+    // asks no period past 13 - span, a setting holding twelve sites, so the cell is read rather than refused; the end
+    // count pairs the chain of ten as well.
+    [Fact]
+    public void A_Cell_Of_Ten_Sites_Is_Read_At_Ten_Sites()
+    {
+        var cell = Cell('Z', ("XXIIIIIIIY", 1), ("YZIIIIIIIX", 1));
+        var e = Sieve.Run("wide", cell, 10);
+        Assert.Equal((Sieve.Verdict.Read, 10, "E"), (e.Chain.Verdict, e.Chain.From, e.Chain.Letters));
+        Assert.True(EndCount.IsPalindrome(Sieve.Count(cell.Normalized().Chain(10)).Verdict()));
+    }
+
     // A ring law that exists decides every N of a pass whose letters below its guard are exact, whatever the verdict:
     // XY on the ring is Read (the theodolite on even rings, broken at the odd N read) and Theorem D decides every odd
     // ring as well; XIY needs its guard, N = 5, among the N read or one past them; XIX − XXZ + ZXX, Mixed at the N read,
