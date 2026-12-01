@@ -136,7 +136,8 @@ public sealed class Stitch : GameObject
         return Binomials.Solve(e.Equations, Unknowns(norm.Span)) is null ? Answer.Silent : Answer.Reads;
     }
 
-    // The cell on one ring or chain of n sites: the reduced system of the factors, or null when silent.
+    // The cell on one ring or chain of n sites: the reduced system of the factors, or null when silent or broken (Decide
+    // tells the two apart).
     public static Binomials.Reduced? At(Theodolite.Cell cell, int n, bool ring)
     {
         var norm = cell.Normalized();
@@ -464,7 +465,7 @@ public sealed class Stitch : GameObject
             {
                 var a = Entry(terms, col);
                 var b = Entry(terms, all ^ col);
-                if (a == (0, 0) || b == (0, 0) || a.Re * a.Re + a.Im * a.Im != b.Re * b.Re + b.Im * b.Im) { Fail(mask); break; }
+                if (a == (0, 0) || b == (0, 0) || Big(a).Norm != Big(b).Norm) { Fail(mask); break; }    // moduli compared exactly
             }
         if (!chainOk && !ringOk) return null;
         // r(v, F) = <v|H|v⊕F> / <v̄|H|v̄⊕F>, as the pair (numerator, denominator)

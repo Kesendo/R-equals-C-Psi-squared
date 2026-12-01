@@ -220,21 +220,43 @@ public class StitchTests
             }
     }
 
-    // Unequal moduli silence it: an X field of 3 with XZ + ZX gives single-flip ratios H_xy/H_x̄ȳ of 5, 1 and 1/5, which a
-    // product of factors can absorb in one direction of (★) while the other direction fails; the cell is broken by the
-    // end count (near 1, far 0) on rings N = 4..6, and the stitch is silent there and on every ring past its window.
+    // Unequal moduli are the stitch's no: an X field of 3 with XZ + ZX gives single-flip ratios H_xy/H_x̄ȳ of 5, 1 and
+    // 1/5, an edge whose two entries differ in modulus, so condition (i) of Theorem 2 fails. The equation set of each
+    // ring N = 4..6 answers Breaks, where the end count breaks the cell exactly too; the local no finds such an edge on a
+    // run of three sites, so the every-N reading breaks every ring from three sites on.
     [Fact]
-    public void Unequal_Moduli_On_An_Edge_Silence_The_Stitch()
+    public void Unequal_Moduli_On_An_Edge_Are_The_Stitchs_No()
     {
         var cell = new Theodolite.Cell(new[] { (Zm, 1L) }, new[] { ('X', 3L) },
             new[] { ("XZ", new[] { 0, 1 }, 1L), ("ZX", new[] { 0, 1 }, 1L) });
         for (int n = 4; n <= 6; n++)
         {
+            Assert.Equal(Stitch.Answer.Breaks, Stitch.Decide(cell, n, ring: true));
             Assert.Null(Stitch.At(cell, n, ring: true));
             var v = Sieve.Count(cell.Normalized().Ring(n)).Verdict();
             Assert.True(!EndCount.IsPalindrome(v) && EndCount.IsExact(v), $"N = {n}: {v}");
         }
-        Assert.Null(Stitch.EveryN(cell, ring: true)!.Bulk);
+        Assert.Equal(3, Stitch.LocalHolonomy(cell).Ring);
+        var reach = Stitch.EveryN(cell, ring: true)!;
+        Assert.Equal((3, (object?)null), (reach.BreaksFrom, (object?)reach.Bulk));
+    }
+
+    // The free chain compares the moduli of an edge's two entries exactly: X·(X + Y)·X with both coefficients 2^40, whose
+    // squared moduli pass the 64-bit integers, reads on the chain and the ring as at 1. In a build that checks integer
+    // overflow (dotnet build with -p:CheckForOverflowUnderflow=true and --no-incremental, then dotnet test --no-build), a
+    // comparison in 64-bit integers throws here; in an ordinary build equal moduli wrap alike, so this cell tells an
+    // exact comparison from a wrapping one only there.
+    [Fact]
+    public void The_Free_Chain_Reads_At_Large_Coefficients_As_At_One()
+    {
+        static Theodolite.Cell Scaled(long k)
+            => new(new[] { (Zm, 1L) }, null, new[] { ("XXX", new[] { 0, 1, 2 }, k), ("XYX", new[] { 0, 1, 2 }, k) });
+        foreach (bool ring in new[] { false, true })
+        {
+            var one = Stitch.FreeEveryN(Scaled(1), ring)!;
+            var big = Stitch.FreeEveryN(Scaled(1L << 40), ring)!;
+            Assert.Equal((one.From, string.Join(",", one.Moduli)), (big.From, string.Join(",", big.Moduli)));
+        }
     }
 
     [Fact]

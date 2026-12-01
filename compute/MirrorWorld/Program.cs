@@ -2898,7 +2898,7 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
     var scLines = args[3].StartsWith('@') ? FileLines(args[3][1..]) : new List<string[]> { args.Skip(3).ToArray() };
     if (scLines is null) return;
     Console.WriteLine($"=== the sieve on cells of one's own, N up to {scMaxN} ===");
-    Console.WriteLine("  letters per N from the smallest: E theodolite, S/s stitch (every N / this N), F free chain, C the stitch's no,");
+    Console.WriteLine("  letters per N from the smallest: E theodolite, S/s stitch (with / without a reading at its window), F free chain, C the stitch's no,");
     Console.WriteLine("  P/B the end count exactly (p/b by its ranks); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'");
     Console.WriteLine("  says every N is decided: below its guard by the letters, from it on by the law; light along X or Y is turned to Z");
     Console.WriteLine("  for the stitch's readers");
@@ -2936,16 +2936,16 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
     return;
 }
 
-// the sieve: sieve [maxTerms] [maxN] [jumps], every bond cell of one to maxTerms of the nine two-letter terms (signs
-// ±) through the stitch's no first, the theodolite's every-N reading, the stitch's yes and the end count only on the
-// rest, on the chain and on the ring
+// the sieve: sieve [maxTerms] [maxN] [jumps] [bonds | fields | windows], every cell of a family (by default every bond
+// cell of one to maxTerms of the nine two-letter terms, signs ±) through the stitch's local no first, the theodolite's every-N
+// reading, the stitch's yes and the end count only on the rest, on the chain and on the ring
 if (args.Length > 0 && args[0] == "sieve")
 {
-    int svTerms = args.Length > 1 ? int.Parse(args[1]) : 3;
-    int svMaxN = args.Length > 2 ? int.Parse(args[2]) : 6;
+    int svTerms = 3, svMaxN = 6;
+    bool svNumbers = (args.Length < 2 || int.TryParse(args[1], out svTerms)) && (args.Length < 3 || int.TryParse(args[2], out svMaxN));
     string svJumps = args.Length > 3 ? args[3] : "Z";
     string svFamily = args.Length > 4 ? args[4] : "bonds";
-    if (svTerms < 1 || svTerms > 9 || svMaxN < 3 || svMaxN > 10 || svJumps.Length == 0 || svJumps.Any(c => c is not ('X' or 'Y' or 'Z'))
+    if (!svNumbers || svTerms < 1 || svTerms > 9 || svMaxN < 3 || svMaxN > 10 || svJumps.Length == 0 || svJumps.Any(c => c is not ('X' or 'Y' or 'Z'))
         || svFamily is not ("bonds" or "fields" or "windows"))
     {
         Console.Error.WriteLine("sieve [maxTerms 1..9] [maxN 3..10] [jumps, letters of X Y Z] [bonds | fields | windows], e.g. sieve 3 6 Z");
@@ -2960,11 +2960,11 @@ if (args.Length > 0 && args[0] == "sieve")
         _ => $"bond cells of 1 to {svTerms} two-letter terms",
     };
     Console.WriteLine($"=== the sieve: {svWhat}, signs ±, jumps {svJumps} on every site, N up to {svMaxN} ===");
-    Console.WriteLine("  the fast no first: the stitch's local no (Theorem 2's conditions, no solve; one jump letter, turned to Z), then the theodolite's");
-    Console.WriteLine("  every-N reading (a yes holds at every N), the stitch's yes where it is silent, and the end count (F158) only on the");
-    Console.WriteLine("  rest, at fixed N, exactly. Letters per N: E read by the theodolite, S by the stitch, F by the free chain,");
+    Console.WriteLine("  the fast no first: the stitch's local no (conditions (i) and (iii) of Theorem 2 on short runs, no solve; one jump letter, turned to Z),");
+    Console.WriteLine("  then the theodolite's every-N reading, the stitch's yes where it is silent, and the end count (F158) only on the rest, at fixed N.");
+    Console.WriteLine("  Letters per N: E read by the theodolite, S/s by the stitch (with / without a reading at its window), F by the free chain,");
     Console.WriteLine("  C broken by the stitch's no (a condition of Theorem 2 fails), P/B palindromic/broken by the end count");
-    Console.WriteLine("  (p/b by its ranks).");
+    Console.WriteLine("  exactly (p/b by its ranks).");
     var sw = System.Diagnostics.Stopwatch.StartNew();
     var family = svFamily switch
     {

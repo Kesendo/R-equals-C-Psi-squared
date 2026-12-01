@@ -3,8 +3,8 @@ using static MirrorWorld.LetterCube;
 
 namespace MirrorWorldTests;
 
-// From-below guard for the sieve (built 2026-11-10). The theodolite's every-N reading passes first and the end count
-// (F158) is asked only on the rest; the guard asks the end count on what the sieve skipped as well, so a yes the
+// From-below guard for the sieve (built 2026-11-10). The sieve's readers answer first and the end count (F158) is
+// asked only on the rest; the guard asks the end count on what the sieve skipped as well, so a yes the
 // reading gives is checked by a route that never sees the letters. The first census and its residue are pinned: on
 // the chain nothing lies between the reading and the end count, on the ring the residue is the XZ ± ZY family and its
 // twin, paired by a far element that is no product.
@@ -103,6 +103,19 @@ public class SieveTests
 
     static Theodolite.Cell Cell(char light, params (string Letters, long C)[] terms)
         => new(new[] { (LetterMatrix(light), 1L) }, null, terms.Select(t => (t.Letters, Enumerable.Range(0, t.Letters.Length).ToArray(), t.C)));
+
+    // Both geometries start at max(3, span) sites, so a cell wider than the largest N asked has no N to read: it is
+    // refused, not given a verdict over no letters. At maxN equal to its span it is read, XXXX by the theodolite on every
+    // chain.
+    [Fact]
+    public void A_Cell_Wider_Than_The_Largest_N_Asked_Is_Refused()
+    {
+        var cell = Cell('Z', ("XXXX", 1));
+        Assert.Contains("smallest chain and ring have 4 sites", Assert.Throws<ArgumentException>(() => Sieve.Run("XXXX", cell, 3)).Message);
+        Assert.Throws<ArgumentException>(() => Sieve.Run("XXXX", cell, 3, stitch: false));
+        var e = Sieve.Run("XXXX", cell, 4);
+        Assert.Equal((Sieve.Verdict.Read, 4, "E"), (e.Chain.Verdict, e.Chain.From, e.Chain.Letters));
+    }
 
     // A ring law that exists decides every N of a pass whose letters below its guard are exact, whatever the verdict:
     // XY on the ring is Read (the theodolite on even rings, broken at the odd N read) and Theorem D decides every odd

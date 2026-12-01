@@ -8,7 +8,7 @@ namespace MirrorWorldTests;
 // branches (carrier: the census, and a setting of one's own) has two lines, so the two are compared as lists, not sets.
 // The reading of the source is held too: every line that compares args[0] must have the one form the pattern reads, so
 // a branch written another way (an else-if, an alias, a third word, a pattern match) fails here instead of slipping by.
-// And the four doors that read a setting line, and sieve cells, are run through the program's entry point.
+// And the four doors that read a setting line, and the sieve's two doors, are run through the program's entry point.
 public class RunModesTests
 {
     static readonly Regex Dispatch = new(
@@ -228,5 +228,41 @@ public class RunModesTests
         var wide = RunProgram("sieve", "cells", "4", "XX:99999999999999999999");
         Assert.Equal(2, wide.Exit);
         Assert.Contains("lies past the 64-bit integers", wide.Err);
+    }
+
+    // sieve cells, the sieve's door for cells of one's own: X·(X + Y)·X under Z light up to N = 9 prints its name with
+    // the jumps, then the chain and the ring, each with its verdict, its first N, a letter per N and the readers that
+    // reach past the N read (the free chain, and on the ring F173's Corollary E2). From a file, a cell wider than MAXN, which no N reads, is refused
+    // on the error stream with the exit code 2 and the line after it is still read. The family mode refuses a TERMS or a
+    // MAXN that is no integer, or one past the 32-bit integers, with its usage line and the exit code 2, and prints nothing.
+    [Fact]
+    public void The_Sieves_Doors_Print_The_Letters_And_Refuse_What_They_Cannot_Read()
+    {
+        var run = RunProgram("sieve", "cells", "9", "XXX:1,XYX:1", "Z");
+        Assert.Equal((0, ""), (run.Exit, run.Err));
+        Assert.EndsWith("  XXX:1,XYX:1 (Z)\n    chain Read     N from 3: sFFFFFF, free from 3\n"
+            + "    ring  Law      N from 3: PssBPFB, free from 8 off 3 | N, F173 Corollary E2: one flip shape, read through "
+            + "gcd(f, x^N + 1), f = 1 + x + x^2, from N = 5, every N decided\n", run.Out);
+
+        string file = Path.Combine(Path.GetTempPath(), $"sieve-cells-{Guid.NewGuid():N}.txt");
+        try
+        {
+            File.WriteAllLines(file, new[] { "XIIIX:1 Z", "XX:1,YY:1,ZZ:1 Z" });
+            var listed = RunProgram("sieve", "cells", "4", "@" + file);
+            Assert.Equal(2, listed.Exit);
+            Assert.Contains("XIIIX:1 Z: the cell's smallest chain and ring have 5 sites (it spans 5), past the largest N asked (4)",
+                listed.Err);
+            Assert.DoesNotContain("XIIIX:1 (Z)", listed.Out);
+            Assert.EndsWith("  XX:1,YY:1,ZZ:1 (Z)\n    chain Read     N from 3: EE, theodolite\n    ring  Read     N from 3: EE, theodolite, "
+                + "complement connection Theorem 8 (hopping): pairs on every ring, from N = 3, every N decided\n", listed.Out);
+        }
+        finally { File.Delete(file); }
+
+        foreach (var args in new[] { new[] { "sieve", "x" }, new[] { "sieve", "3", "six" }, new[] { "sieve", "99999999999" }, new[] { "sieve", "3", "99999999999" } })
+        {
+            var refused = RunProgram(args);
+            Assert.Equal((2, ""), (refused.Exit, refused.Out));
+            Assert.Contains("sieve [maxTerms 1..9] [maxN 3..10]", refused.Err);
+        }
     }
 }

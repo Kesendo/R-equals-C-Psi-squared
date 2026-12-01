@@ -3,13 +3,14 @@ namespace MirrorWorld;
 using static MirrorWorld.LetterCube;
 
 // The sieve (built 2026-11-10; Tom's word for what it does is narrowing down). A whole family of cells is passed
-// through the theodolite's every-N reading first: what it reads holds on every open chain (and on the rings its closed
-// traverse names), a proof for every N in milliseconds, and nothing more is asked of it. Only the rest goes to the end
-// count (F158, EndCount), at fixed N, exactly, where the cost grows with 2^N. Per cell and geometry (chain, ring) the
-// N read are split into the covered ones (a route of the reading holds there) and the uncovered ones, where the reading
-// is silent and the end count is asked; the verdict:
+// through readers that answer for many N at once, the theodolite's every-N reading among them: what it reads holds on
+// every open chain (and on the rings its closed traverse names), and the end count is not asked there. Only the rest
+// goes to the end count (F158, EndCount), at fixed N, where the cost grows with 2^N. Per cell and geometry (chain, ring) the N
+// read are split into the covered ones (a reading holds there: E, S or F below) and the uncovered ones, where the
+// stitch at that N or the end count answers; the verdict:
 //   Read      a reading (the theodolite's, or the stitch's on what it leaves silent) covers some N read, and every uncovered N read is broken (on the chain the open traverse
-//             covers every N, so nothing is asked);
+//             covers every N, so nothing is asked); or the free chain covers every N from its From on, with no
+//             modulus, and every N below it is P or s;
 //   Broken    no N read is covered, and every N read is broken (BrokenEveryN: every N from the pass's first is
 //             exactly broken, by the end count below the stitch's threshold and by its no, a failing condition (i), (ii)
 //             or (iii) of Theorem 2, from there on);
@@ -27,10 +28,13 @@ using static MirrorWorld.LetterCube;
 //             Whatever the verdict, a pass whose law's guard lies within the N read (or one past them) and whose letters
 //             below the guard are exact is decided at every N (Pass.DecidedByLaw): a Read ring cell broken at the
 //             uncovered N read, such as XY (BEBE), is then decided past them too, its odd rings broken.
-// The yes side is exact for every N, and so is a Broken with BrokenEveryN; the rest is exact at the N read and says
-// nothing past them. A silence is not a no: the residue is where it isn't, and an element understood there is a reader
-// the sieve can gain. The order is the fast no first: the stitch's no (a local check, no solve) is asked before the
-// theodolite's and the stitch's yes, which are not asked where the no already decides every N.
+// The yes side holds for every N it covers, a BrokenFrom for every N from it on (from the pass's first N for a Broken
+// with BrokenEveryN), and a ring law for every N from its guard on, every N from the first being decided where
+// DecidedByLaw says so; the rest holds at the N read (p and b only as the end count's rank readings, evidence at most)
+// and says nothing past them. A silence is not
+// a no: the residue is where it isn't, and an element understood there is a reader the sieve can gain. The order is the
+// fast no first: the stitch's local no (Stitch.LocalHolonomy, a local check, no solve) is asked before the theodolite's
+// reading, which is not asked on a geometry whose every N the local no already decides.
 //
 // The first census (ClaudeTasks/2026-11-10-everyn-census, private): every cell of one to three of the nine two-letter
 // bond terms, signs ±, under Z dephasing, N up to 6. On the chain the reading and the end count split it with nothing
@@ -44,9 +48,10 @@ using static MirrorWorld.LetterCube;
 // cell of one or two terms under X or Y light then answers at every N read as its turned cell under Z, with no residue;
 // ten of them the theodolite reads only turned, and the sieve reads them through the stitch on the turned cell.
 //
-// Parent: the theodolite, whose every-N reading is the sieve's first pass; the end count is asked, not inherited.
+// Parent: the theodolite, whose every-N reading is the sieve's first yes; the end count is asked, not inherited.
 // Only Pauli-letter jumps (X, Y or Z) at rates of zero or more, since the end count reads Pauli-string jumps; positive
-// rates do not enter its kernels, a rate of zero drops the jump, and a negative one is refused.
+// rates do not enter its kernels, a rate of zero drops the jump, and a negative one is refused where the end count is
+// asked.
 public sealed class Sieve : GameObject
 {
     public Sieve(Theodolite theodolite) : base(theodolite) { }
@@ -58,13 +63,13 @@ public sealed class Sieve : GameObject
 
     // One cell through the sieve on one geometry: the every-N reading (null when silent), and per N read a letter:
     // E covered by the reading (no end count asked), P/B palindromic/broken by the end count exactly, p/b by its ranks.
-    // S: covered by the stitch's every-N yes, where the theodolite was silent; s: the stitch's yes at that one N only
-    // (no every-N reading; it counts like the end count's P); C: broken by the stitch's no (a condition of
-    // Theorem 2 fails), exact, no end count asked. BrokenFrom: the smallest N from which every N is exactly broken (B or
-    // C below the stitch's threshold, C from it), null where the stitch gives no every-N no; BrokenEveryN: a Broken
-    // whose BrokenFrom is its first N. A Mixed with a BrokenFrom pairs only below it. F: covered by the free chain
+    // S: the stitch reads this N, where the theodolite was silent, and its solve at the window reads every N from the
+    // window on; s: the stitch's yes at that one N, with no reading at the window (it counts like the end count's P);
+    // C: broken by the stitch's no (a condition of Theorem 2 fails), exact, no end count asked. BrokenFrom: the smallest
+    // N from which every N is exactly broken (B or C below the stitch's threshold, C from it), null where the stitch
+    // gives no every-N no; BrokenEveryN: a Broken whose BrokenFrom is its first N. A Mixed with a BrokenFrom pairs only below it. F: covered by the free chain
     // (Stitch.FreeEveryN), every N from its From on and, on the ring, every N no modulus of it divides; a cell the free
-    // chain covers from its From on, every N below an exact yes, is Read.
+    // chain covers from its From on with no modulus, every N below it P or s, is Read.
     // DecidedByLaw: a ring law exists, its guard lies within the lengths read or one past them, and every letter below
     // the guard is exact, so every N from the first is decided, below the guard by its letter and from the guard on by
     // the law (which every exact letter from the guard on agrees with), whatever the verdict says: a Read cell whose
@@ -79,18 +84,24 @@ public sealed class Sieve : GameObject
 
     static readonly Theodolite.Relation[] Pairing = { Theodolite.Relation.Pi, Theodolite.Relation.Reflection };
 
-    // stitch: on what the theodolite leaves silent, ask the stitch second (one jump letter on every site, turned to Z)
+    // stitch: ask the stitch's readers too (its local no first, its yes where the theodolite leaves N uncovered; one jump
+    // letter on every site, turned to Z)
     public static Entry Run(string name, Theodolite.Cell cell, int maxN, bool stitch = true)
     {
         var norm = cell.Normalized();
         JumpLetters(norm.Jumps.Select(j => j.Jump));                                   // Pauli letters only, before any work
+        // both geometries start at max(3, span) sites: a cell whose smallest chain and ring pass maxN has no N to read
+        // and is refused, not given a verdict over no letters
+        int chainFrom = Math.Max(3, norm.Span), ringFrom = norm.SmallestRing;
+        if (Math.Min(chainFrom, ringFrom) > maxN)
+            throw new ArgumentException($"the cell's smallest chain and ring have {Math.Min(chainFrom, ringFrom)} sites (it spans {norm.Span}), "
+                + $"past the largest N asked ({maxN})");
         // the stitch's readers read light along Z; one other letter on every site is turned to Z first (TurnedToZ), the
         // theodolite and the end count reading the cell as it is
         var z = stitch ? TurnedToZ(norm) ?? norm : norm;
-        // the fast no first: the stitch's local no (no solve); where it decides every N of a geometry no yes is asked
-        // there. Then the theodolite (milliseconds), and the stitch's yes (a solve at its window) only where the
-        // theodolite leaves N uncovered.
-        int chainFrom = Math.Max(3, norm.Span), ringFrom = norm.SmallestRing;
+        // the fast no first: the stitch's local no (no solve); where it decides every N of a geometry the theodolite is
+        // not asked there. Then the theodolite (milliseconds), and the stitch's yes (a solve at its window) only where
+        // the theodolite leaves N uncovered.
         var (holChain, holRing) = stitch ? Stitch.LocalHolonomy(z) : (null, null);
         bool chainDecided = holChain is int hc && hc <= chainFrom;
         bool ringDecided = holRing is int hr && hr <= ringFrom;
