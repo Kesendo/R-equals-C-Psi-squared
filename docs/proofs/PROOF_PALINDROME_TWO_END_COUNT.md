@@ -163,7 +163,7 @@ reviewers checked it against the stores at source.
   mostly as a **shift constant**: GammaFold adds `−2σ·Id` per cell and wears
   `e^(−2σt)` as a veil; Mirror's price 2Nγ is a fold's affine cocycle between
   two different blocks. Three objects read the far end itself: EndCount counts
-  both ends of this theorem modulo two primes and returns far elements, Stitch
+  both ends of this theorem modulo primes and returns far elements, Stitch
   builds far elements X^⊗N·D off the flat sections, and Carrier holds one row's
   single far element; `Cat`'s `|0…0⟩⟨1…1|` at −2Nγ lives at H = 0.
 - **Returned nothing, or less than it seems.** `recovered/` returned nothing.
@@ -366,7 +366,7 @@ neither kernel. The second span is empty when no string anticommutes with every
 jump, and then 𝒲 = 0. This is the route the live witness `inspect --root
 twoendstrings` (`PalindromeStringSpanWitness`) and
 [`compute/MirrorWorld/EndCount.cs`](../../compute/MirrorWorld/EndCount.cs)
-count by, with the ranks taken modulo two primes, and the route of
+count by, the witness with its ranks taken modulo two primes and EndCount modulo ten, and the route of
 [`simulations/anticommuting_sum_census.py`](../../simulations/anticommuting_sum_census.py).
 
 ## (c) Lemma 2: both ends are semisimple

@@ -6,8 +6,8 @@ namespace MirrorWorld;
 /// Several objects here walk past the wall by refusing floating point: Seed's nullity surplus,
 /// Divisor's multiplicity, BlindSeat's blind count, LevelCollision's cyclotomic levels, Crack's
 /// characteristic-polynomial identity, CollisionGap's comb readings and EndCount's two ends are all EXACT
-/// ranks and residues over GF(p) at two primes, with no eigensolver anywhere. This is the arithmetic all
-/// seven of them are written in.
+/// ranks and residues over GF(p) at two primes (EndCount's at ten, these two first), with no eigensolver
+/// anywhere. This is the arithmetic all seven of them are written in.
 ///
 /// ONE PRIME LIST, and the choice is forced rather than preferred: both primes are 1 mod 4, so -1
 /// is a square at each, and the GAUSSIAN ranks (Divisor works over Z[i], embedding i as a square

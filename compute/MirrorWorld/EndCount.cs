@@ -26,7 +26,7 @@ namespace MirrorWorld;
 // columns. And the commutator is integer: for a term T of H and a string P that anticommute,
 // [T, P]/2i is plus or minus the single string T·P, and for a fixed P distinct terms give distinct
 // strings, so every entry of the matrix is plus or minus ONE coefficient of H, never a sum. The
-// rank is taken over GF(p) at the two primes of ModP, sparse (ModP.SparseRank).
+// rank is taken over GF(p), sparse (ModP.SparseRank), at the primes of LiftPrimes, up to ten.
 //
 // That answers the premise the arc mirrorworld_what_is_missing set before any adoption: read through
 // Block (Grading B), the count could only run where F1 already forces the two ends equal, since Block
@@ -36,7 +36,9 @@ namespace MirrorWorld;
 // on one site, fields along any letter, the families where the criterion has content.
 //
 // What is exact and what is a bound. A rank mod p can only DROP, so each nullity read here is an
-// UPPER bound on the rational one (the convention of Seed, Divisor and BlindSeat). Two exact LOWER
+// UPPER bound on the rational one (the convention of Seed, Divisor and BlindSeat), the smallest over the primes
+// kept; since Lemma 3 puts dim W_ under dim N_, the readings by element and by count hold the far end against the
+// smaller of the two bounds, while the bounds printed and compared by the ranks are the nullities read. Two exact LOWER
 // bounds come from single strings: a dark string that commutes with every term of H lies in N_ (and
 // commuting with H is commuting term by term, since the products T·P cannot cancel), and a lit
 // string that does lies in W_ (and once one such lit string F exists, multiplying by F matches the
@@ -52,8 +54,9 @@ namespace MirrorWorld;
 // exact over the Gaussian integers; the budget is the caller's, and the default reads one jump letter
 // (the Python default also reads three, whose count grows as the cube of the jump count). Over EVERY word the condition is also
 // sufficient, the traces of all words fixing a finite-dimensional *-representation up to unitary
-// equivalence; a finite budget decides only when it fires. Only between these exact readings do the
-// two ranks decide, and then the verdict says so.
+// equivalence; a finite budget decides only when it fires. The lifted kernels (LiftedKernel) add exact lower
+// bounds and an element; only where none of these exact readings applies do the ranks decide, and then the
+// verdict says so.
 //
 // An element found elsewhere can certify as well: CheckElement asks whether a real combination of
 // strings is lit, commutes with H and squares to a nonzero multiple of the identity, all in exact
@@ -114,7 +117,8 @@ public sealed class EndCount : GameObject
     readonly World world;
 
     List<PauliString>? dark, lit;
-    (int Near, int Far)? upper;
+    (int Near, int Far)? lower;
+    readonly Dictionary<(bool Far, int Prime), int> nullity = new();   // an end's nullity at the i-th prime of LiftPrimes
 
     public EndCount(World world, int n, IReadOnlyList<(string Letters, long Coefficient)> hamiltonian,
         IReadOnlyList<string> jumps) : base(world)
@@ -246,18 +250,32 @@ public sealed class EndCount : GameObject
         return (d.Count - ModP.SparseRank(Columns(d), p), l.Count - ModP.SparseRank(Columns(l), p));
     }
 
-    /// <summary>The counts as upper bounds: the smaller nullity over the two primes at each end.</summary>
-    public (int Near, int Far) UpperCounts()
+    /// <summary>The counts as upper bounds: at each end the smallest nullity over the first primes of LiftPrimes
+    /// (all of them by default, the bounds the run modes print). A nullity modulo p exceeds the rational one exactly
+    /// where p divides every minor of the rational rank's size; a further prime can only lower the minimum, and the
+    /// code takes a bound as exact only where an exact lower bound meets it. The primes are read in order until a
+    /// bound meets that end's exact lower bound from single strings, below which no prime reads; each prime's
+    /// nullity is read once and kept.</summary>
+    public (int Near, int Far) UpperCounts(int primes = 0)
     {
-        if (upper is { } u) return u;
-        var d = DarkStrings();
-        var l = LitStrings();
-        var dc = Columns(d);
-        var lc = Columns(l);
-        int near = d.Count - ModP.SparseRank(dc);
-        int far = l.Count - ModP.SparseRank(lc);
-        upper = (near, far);
-        return upper.Value;
+        if (primes < 0 || primes > LiftPrimes.Length) throw new ArgumentOutOfRangeException(nameof(primes));
+        int budget = primes == 0 ? LiftPrimes.Length : primes;
+        var (loNear, loFar) = LowerCounts();
+        return (Smallest(far: false, loNear), Smallest(far: true, loFar));
+
+        int Smallest(bool far, int floor)
+        {
+            var span = far ? LitStrings() : DarkStrings();
+            List<IReadOnlyDictionary<int, long>>? cols = null;
+            int best = span.Count;
+            for (int i = 0; i < budget && best > floor; i++)
+            {
+                if (!nullity.TryGetValue((far, i), out int k))
+                    nullity[(far, i)] = k = span.Count - ModP.SparseRank(cols ??= Columns(span), LiftPrimes[i]);
+                best = Math.Min(best, k);
+            }
+            return best;
+        }
     }
 
     bool CommutesTermwise(PauliString p) => terms.All(t => PauliString.Commute(t.S, p));
@@ -269,7 +287,7 @@ public sealed class EndCount : GameObject
     /// multiplication by F carries the dark strings commuting with H one to one onto the lit ones
     /// that do, so the two bounds are then equal and Lemma 3's near >= far adds nothing to them.</summary>
     public (int Near, int Far) LowerCounts()
-        => (DarkStrings().Count(CommutesTermwise), Colourings().Count);
+        => lower ??= (DarkStrings().Count(CommutesTermwise), Colourings().Count);
 
     // ---- the odd word, F158 section (f5) ----
 
@@ -1663,7 +1681,7 @@ public sealed class EndCount : GameObject
         PalindromeByRank,     // the two upper bounds agree (a rank reading, not a certificate)
         BrokenByRank,         // the two upper bounds differ (a rank reading, not a certificate)
         PalindromeByElement,  // exact: the far end's one kernel vector, lifted to the integers, certifies
-        PalindromeByCount,    // exact: both counts met by lifted, exactly checked kernel vectors, and equal
+        PalindromeByCount,    // exact: the lower bounds with the lifted kernels meet the near end's upper bound at both ends
     }
 
     public static bool IsPalindrome(Reading r) =>
@@ -1679,10 +1697,10 @@ public sealed class EndCount : GameObject
 
     readonly Dictionary<bool, List<List<(string Letters, long Coefficient)>>> lifted = new();
 
-    /// <summary>The primes a lift may combine: ModP's two, then the primes just below the first, found by
-    /// ModP.IsPrime. Each added prime widens the rational-reconstruction bound by about 2^15; a vector
-    /// whose rationals exceed what all ten reach, or whose integers pass MaxCoefficient, stays unlifted
-    /// and its row goes to the ranks.</summary>
+    /// <summary>The primes the upper bounds are read at (UpperCounts) and a lift may combine: ModP's two, then the
+    /// primes just below the first, found by ModP.IsPrime. Each added prime widens the rational-reconstruction bound
+    /// by about 2^15; a vector whose rationals exceed what all ten reach, or whose integers pass MaxCoefficient, stays
+    /// unlifted and adds nothing to its end's lower bound.</summary>
     public static readonly long[] LiftPrimes = ModP.Primes.Concat(
         Enumerable.Range(0, 8).Aggregate((List: new List<long>(), Next: ModP.Primes[0] - 2), (acc, _) =>
         {
@@ -1838,13 +1856,15 @@ public sealed class EndCount : GameObject
         return (Math.Max(n0, LiftedKernel(far: false).Count), Math.Max(f0, LiftedKernel(far: true).Count));
     }
 
-    /// <summary>When the far end's upper bound is 1, its one lifted vector together with its exact
-    /// check (lit, commuting with H, square a multiple of 1): a certifying check makes it an exact
-    /// invertible element of W_. With near = 1 any element of W_ squares to a multiple of the identity,
-    /// since its square lies in N_ = span{1}. Null when the bound is not 1 or no vector survived.</summary>
-    public (IReadOnlyList<(string Letters, long Coefficient)> Element, ElementCheck Check)? FarElement()
+    /// <summary>When the smaller of the two upper bounds UpperCounts(primes) is 1, the far end's one lifted vector
+    /// together with its exact check (lit, commuting with H, square a multiple of 1). Lemma 3 puts dim W_ under
+    /// dim N_, so the far end then holds at most one dimension, and a certifying check makes the vector an exact
+    /// invertible element of W_, W_ its multiples. With near = 1 any element of W_ squares to a multiple of the
+    /// identity, since its square lies in N_ = span{1}. Null when that bound is not 1 or no vector survived.</summary>
+    public (IReadOnlyList<(string Letters, long Coefficient)> Element, ElementCheck Check)? FarElement(int primes = 0)
     {
-        if (UpperCounts().Far != 1) return null;
+        var (near, far) = UpperCounts(primes);
+        if (Math.Min(near, far) != 1) return null;
         var k = LiftedKernel(far: true);
         if (k.Count != 1) return null;
         return (k[0], CheckElement(k[0]));
@@ -1853,25 +1873,45 @@ public sealed class EndCount : GameObject
     /// <summary>The exact readings first (colouring, odd word, counts, the lifted kernels), the ranks
     /// only where none applies. With a colouring no word is read: F158 makes every odd word traceless
     /// then, so the budget would be spent to learn nothing (the tests hold the two against each other
-    /// instead). lift = false skips the lifted kernels, leaving the single-string bounds. An upper bound
+    /// instead). The readings by element and by count hold the far end against the smaller of the two upper
+    /// bounds, since Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read, a far bound above
+    /// the near one being an error of the primes and no evidence that the ends agree. lift = false skips the lifted
+    /// kernels, leaving the single-string bounds. primes is the budget of the upper bounds, as in UpperCounts, and
+    /// leaves the lift's own primes alone. An explicit budget is read as given; by default ModP's two primes are
+    /// read first and all of LiftPrimes only where the two leave the row to the ranks, which gives the full
+    /// budget's reading, since each reading by count or element is exact at any budget and a larger budget can only
+    /// lower the bounds (the tests hold the two against each other). Where the bounds are read, an upper bound
     /// below a lower one would contradict the one-sidedness, and throws.</summary>
-    public Reading Verdict(int maxPower = 4, int maxJumps = 1, bool lift = true)
+    public Reading Verdict(int maxPower = 4, int maxJumps = 1, bool lift = true, int primes = 0)
     {
-        var (upNear, upFar) = UpperCounts();
+        if (primes < 0 || primes > LiftPrimes.Length) throw new ArgumentOutOfRangeException(nameof(primes));
         var (loNear, loFar) = LowerCounts();
-        if (upNear < loNear || upFar < loFar)
-            throw new InvalidOperationException(
-                $"an upper bound fell below a lower one (near {upNear} < {loNear} or far {upFar} < {loFar})");
         if (loFar > 0) return Reading.PalindromeByColour;
         if (Word(maxPower, maxJumps) is not null) return Reading.BrokenByWord;
-        if (upFar < loNear) return Reading.BrokenByCount;
-        if (!lift) return upNear == upFar ? Reading.PalindromeByRank : Reading.BrokenByRank;
-        // the ranks alone would decide from here; the lifted kernels give exact lower bounds first
-        var (liftNear, liftFar) = LiftedLowerCounts();
-        if (upFar < liftNear) return Reading.BrokenByCount;
-        if (upNear != upFar) return Reading.BrokenByRank;
-        if (FarElement() is { Check.Certifies: true }) return Reading.PalindromeByElement;
-        if (liftNear == upNear && liftFar == upFar) return Reading.PalindromeByCount;
-        return Reading.PalindromeByRank;
+        if (primes == 0 && Exact(ModP.Primes.Length) is { } early) return early;
+        int budget = primes == 0 ? LiftPrimes.Length : primes;
+        if (Exact(budget) is { } exact) return exact;
+        var (upNear, upFar) = UpperCounts(budget);
+        return upNear == upFar ? Reading.PalindromeByRank : Reading.BrokenByRank;
+
+        // the readings by count and by element at a budget of primes, or null where they leave the row to the ranks
+        Reading? Exact(int b)
+        {
+            var (upNear, upFar) = UpperCounts(b);
+            if (upNear < loNear || upFar < loFar)
+                throw new InvalidOperationException(
+                    $"an upper bound fell below a lower one (near {upNear} < {loNear} or far {upFar} < {loFar})");
+            if (upFar < loNear) return Reading.BrokenByCount;
+            if (!lift) return null;
+            // the lifted kernels give exact lower bounds, and the far one may give an element
+            var (liftNear, liftFar) = LiftedLowerCounts();
+            if (upNear < liftNear || upFar < liftFar)
+                throw new InvalidOperationException(
+                    $"an upper bound fell below a lifted lower one (near {upNear} < {liftNear} or far {upFar} < {liftFar})");
+            if (upFar < liftNear) return Reading.BrokenByCount;
+            if (FarElement(b) is { Check.Certifies: true }) return Reading.PalindromeByElement;
+            if (liftNear == upNear && liftFar == upNear) return Reading.PalindromeByCount;   // far >= liftFar = near
+            return null;
+        }
     }
 }

@@ -275,52 +275,135 @@ public class EndCountTests
         }
     }
 
-    // The upper bounds are nullities modulo the two primes of ModP, so a Hamiltonian that agrees at both primes with
-    // another under the same jumps reads that one's bounds, which coefficients under MaxCoefficient can do, the product
-    // of the two primes lying below it. The path of three sites with Z light in the middle, equal bonds and the fields
-    // X on site 0 and Y on site 2 at 1 and 2 is broken by count; scaled by 1000 or by one prime it reads the same;
-    // scaled by the product of the primes every rank reads zero, the bounds are the spans and the reading falls to
-    // PalindromeByRank, wrong; with the second field 1 + p1·p2 it takes the bounds of equal fields (the setting it is
-    // congruent to, read by its element), wrong the same way. The lower bounds stay true, so no exact reading is wrong;
-    // a rank reading can be. Equal fields scaled by p1·p2 still lift their eight-string W, which the two primes cannot
-    // give (every rank zero there) and a further prime of LiftPrimes does. The broken and the pairing settings are
-    // those of the N = 3 proposition on the triangle's palindromic locus in docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, and
-    // the exact counts (1, 0) and (1, 1) are those of end_count in simulations/framework/diagnostics/f158_end_count.py,
-    // ranks over the Gaussian rationals. instruments/ENDCOUNT.md says so.
-    [Fact]
-    public void A_Hamiltonian_Congruent_At_Both_Primes_Reads_Another_Settings_Upper_Bounds()
+    // The path of three sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2.
+    static EndCount Path(long bond, long x, long y) => new(W, 3, new List<(string, long)>
     {
-        long both = ModP.Primes[0] * ModP.Primes[1];
-        EndCount Path(long scale, long second) => new(W, 3, new List<(string, long)>
+        ("XXI", bond), ("YYI", bond), ("ZZI", bond), ("IXX", bond), ("IYY", bond), ("IZZ", bond), ("XII", x), ("IIY", y),
+    }, new[] { "IZI" });
+
+    // The upper bounds are nullities modulo the primes of LiftPrimes, the smallest kept at each end. A nullity modulo p
+    // exceeds the rational one exactly where p divides every minor of the commutator's matrix of the rational rank's
+    // size, so a budget of too few primes can read a bound too large. The path is broken by count at the fields 1 and
+    // 2, and so it reads scaled by 1000 or by one prime. Read at ModP's two primes alone (primes: 2), three settings
+    // read PalindromeByRank where the count is broken: scaled by p1·p2, where every rank is zero and the bounds are the
+    // spans; with the second field 1 + p1·p2, which agrees with equal fields at both primes; and at the fields
+    // (p1 + p2)/2 = 1001390081 and (p2 - p1)/2 = 3145728, which agree with equal fields modulo p1 and with opposite
+    // fields modulo p2, each of the two primes reading them so. The third prime reads all three (1, 0), and the full
+    // budget reads them broken by count, exactly. Equal fields scaled by p1·p2 lift
+    // their eight-string W, which the two primes cannot give (every rank zero there), and pair by it. The broken and the
+    // pairing settings are those of the N = 3 proposition on the triangle's palindromic locus in
+    // docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, and the exact counts (1, 0) and (1, 1) are those of end_count in
+    // simulations/framework/diagnostics/f158_end_count.py, ranks over the Gaussian rationals.
+    [Fact]
+    public void Settings_Misread_At_Two_Primes_Are_Read_Exactly_At_The_Full_Budget()
+    {
+        long p1 = EndCount.LiftPrimes[0], p2 = EndCount.LiftPrimes[1];
+        long both = p1 * p2;
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1, 1, 2).Verdict());
+        Assert.Equal(EndCount.Reading.PalindromeByElement, Path(1, 1, 1).Verdict());
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1000, 1000, 2000).Verdict());
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(p1, p1, 2 * p1).Verdict());
+        foreach (var (e, twoPrimes) in new[]
         {
-            ("XXI", scale), ("YYI", scale), ("ZZI", scale), ("IXX", scale), ("IYY", scale), ("IZZ", scale),
-            ("XII", scale), ("IIY", second),
-        }, new[] { "IZI" });
-        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1, 2).Verdict());
-        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1000, 2000).Verdict());
-        Assert.Equal(EndCount.Reading.BrokenByCount, Path(ModP.Primes[0], 2 * ModP.Primes[0]).Verdict());
-        var scaled = Path(both, 2 * both);
-        Assert.Equal((32, 32), scaled.UpperCounts());
-        Assert.Equal((1, 0), scaled.LiftedLowerCounts());
-        Assert.Equal(EndCount.Reading.PalindromeByRank, scaled.Verdict());
-        var congruent = Path(1, 1 + both);
-        Assert.Equal(Path(1, 1).UpperCounts(), congruent.UpperCounts());
-        Assert.Equal((1, 0), congruent.LiftedLowerCounts());
-        Assert.Equal(EndCount.Reading.PalindromeByRank, congruent.Verdict());
-        Assert.Equal(EndCount.Reading.PalindromeByElement, Path(1, 1).Verdict());
-        var equalScaled = Path(both, both);
-        Assert.Equal((32, 32), equalScaled.UpperCounts());
+            (Path(both, both, 2 * both), (32, 32)),
+            (Path(1, 1, 1 + both), (1, 1)),
+            (Path(1, (p1 + p2) / 2, (p2 - p1) / 2), (1, 1)),
+        })
+        {
+            foreach (long p in EndCount.LiftPrimes.Take(2)) Assert.Equal(twoPrimes, e.NullitiesAt(p));
+            Assert.Equal((1, 0), e.NullitiesAt(EndCount.LiftPrimes[2]));
+            Assert.Equal(twoPrimes, e.UpperCounts(primes: 2));
+            Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict(primes: 2));
+            Assert.Equal((1, 0), e.UpperCounts());
+            Assert.Equal((1, 0), e.LiftedLowerCounts());
+            Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
+        }
+        var equalScaled = Path(both, both, both);
+        Assert.Equal((32, 32), equalScaled.UpperCounts(primes: 2));
+        Assert.Equal(EndCount.Reading.PalindromeByRank, equalScaled.Verdict(primes: 2));
+        Assert.Equal((1, 1), equalScaled.UpperCounts());
         Assert.Equal((1, 0), equalScaled.LowerCounts());
         Assert.Equal((1, 1), equalScaled.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByElement, equalScaled.Verdict());
+        Assert.Equal(8, equalScaled.FarElement()!.Value.Element.Count);
+    }
+
+    // Every prime of a budget can read a bound too large at once. On the same path, fields whose squares differ by the
+    // product of the first k primes, under MaxCoefficient: (p2·p3 + p1)/2 and (p2·p3 - p1)/2 for three primes, and
+    // (p1·p2 + p3·p4)/2 and (p1·p2 - p3·p4)/2 for four. At each of those primes the far end reads one vector where the
+    // count is (1, 0): the budget of k primes reads PalindromeByRank, wrong, the next prime reads (1, 0), and so does
+    // the full budget, exactly. A larger budget can only narrow the inputs that mislead it; a rank reading stays a rank
+    // reading.
+    [Fact]
+    public void Every_Prime_Of_A_Budget_Can_Read_A_Bound_Too_Large()
+    {
+        long p1 = EndCount.LiftPrimes[0], p2 = EndCount.LiftPrimes[1], p3 = EndCount.LiftPrimes[2], p4 = EndCount.LiftPrimes[3];
+        foreach (var (x, y, k) in new[] { ((p2 * p3 + p1) / 2, (p2 * p3 - p1) / 2, 3), ((p1 * p2 + p3 * p4) / 2, (p1 * p2 - p3 * p4) / 2, 4) })
+        {
+            var primes = EndCount.LiftPrimes.Take(k).ToList();
+            Assert.Equal(primes.Aggregate(BigInteger.One, (a, p) => a * p), (BigInteger)x * x - (BigInteger)y * y);
+            var e = Path(1, x, y);
+            foreach (long p in primes) Assert.Equal((1, 1), e.NullitiesAt(p));
+            Assert.Equal((1, 0), e.NullitiesAt(EndCount.LiftPrimes[k]));
+            Assert.Equal((1, 1), e.UpperCounts(primes: k));
+            Assert.Equal((1, 0), e.LiftedLowerCounts());
+            Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict(primes: k));
+            Assert.Equal((1, 0), e.UpperCounts());
+            Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
+        }
+    }
+
+    // F158's Lemma 3 puts dim W_ under dim N_, so the readings by element and by count hold the far end against the
+    // smaller of the two bounds, while the ranks compare the bounds the primes read. On two sites with Z light on site 0
+    // and H = x·XX + 2·ZX + b·YX - ZZ, at x = 938286716 and b = 349843161, whose squares sum to p1·p2, and at
+    // x = 28056402581369 and b = 14623609228814, whose squares sum to p1·p2·p3, the far end reads two vectors at each of
+    // those primes over the near end's one, where the counts are (1, 1): the smaller bound is 1 and the lone lifted far
+    // vector certifies; with the lift off the ranks read BrokenByRank, wrong here. Beside a free third site the counts
+    // are (4, 4) and two primes read (4, 8): the lifted kernels meet the near bound at both ends, and the count decides.
+    // With p1·p2·XY added the setting breaks, (1, 0), and two primes still read (1, 2): the ranks read BrokenByRank,
+    // right there, where a far bound lowered to the near one would read PalindromeByRank. The exact counts are those of
+    // end_count, as above; the next prime reads each setting as its count.
+    [Fact]
+    public void Where_The_Primes_Read_The_Far_End_Larger_Lemma_3_Holds_It_At_The_Near_Bound()
+    {
+        long both = EndCount.LiftPrimes[0] * EndCount.LiftPrimes[1];
+        List<(string, long)> Pair(long x, long b, string pad = "") => new()
+            { ("XX" + pad, x), ("ZX" + pad, 2), ("YX" + pad, b), ("ZZ" + pad, -1) };
+        foreach (var (x, b, budget) in new[] { (938286716L, 349843161L, 2), (28056402581369L, 14623609228814L, 3) })
+        {
+            var primes = EndCount.LiftPrimes.Take(budget).ToList();
+            Assert.Equal(primes.Aggregate(BigInteger.One, (a, p) => a * p), (BigInteger)x * x + (BigInteger)b * b);
+            var e = new EndCount(W, 2, Pair(x, b), new[] { "ZI" });
+            foreach (long p in primes) Assert.Equal((1, 2), e.NullitiesAt(p));
+            Assert.Equal((1, 2), e.UpperCounts(primes: budget));
+            Assert.Equal(EndCount.Reading.BrokenByRank, e.Verdict(lift: false, primes: budget));
+            Assert.Equal(EndCount.Reading.PalindromeByElement, e.Verdict(primes: budget));
+            Assert.True(e.FarElement(primes: budget)!.Value.Check.Certifies);
+            Assert.Equal((1, 1), e.NullitiesAt(EndCount.LiftPrimes[budget]));
+        }
+        var free = new EndCount(W, 3, Pair(938286716, 349843161, "I"), new[] { "ZII" });
+        Assert.Equal((4, 8), free.UpperCounts(primes: 2));
+        Assert.Equal((4, 4), free.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByCount, free.Verdict(primes: 2));
+        Assert.Equal((4, 4), free.NullitiesAt(EndCount.LiftPrimes[2]));
+        var broken = new EndCount(W, 2, Pair(938286716, 349843161).Append(("XY", both)).ToList(), new[] { "ZI" });
+        Assert.Equal((1, 2), broken.UpperCounts(primes: 2));
+        Assert.Equal((1, 0), broken.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.BrokenByRank, broken.Verdict(primes: 2));
+        Assert.Equal((1, 0), broken.NullitiesAt(EndCount.LiftPrimes[2]));
+        Assert.Equal(EndCount.Reading.BrokenByCount, broken.Verdict());
     }
 
     // Measured with the run mode `endcount sweep 3 chain` (2026-09-30): once the kernels are lifted no
     // row of the three-site family is left to the ranks: 603 coloured, 6 by a lifted element, 252 by the
-    // counts, 3171 by a one-jump word, of 4032.
+    // counts, 3171 by a one-jump word, of 4032. The default verdict reads two primes first; read on fresh objects at
+    // the full budget at once, every row reads the same.
     [Fact]
     public void No_Row_Of_The_Three_Site_Family_Is_Left_To_The_Ranks()
     {
         var readings = Family(3, Chain(3), everySiteDephased: false).Select(e => e.Verdict()).ToList();
+        var full = Family(3, Chain(3), everySiteDephased: false).Select(e => e.Verdict(primes: EndCount.LiftPrimes.Length)).ToList();
+        Assert.Equal(readings, full);
         Assert.Equal(4032, readings.Count);
         Assert.All(readings, r => Assert.True(EndCount.IsExact(r), r.ToString()));
         Assert.Equal(603, readings.Count(r => r == EndCount.Reading.PalindromeByColour));
@@ -1434,8 +1517,9 @@ public class EndCountTests
     // Theorem 6, the local system: with a spanning tree of every component whose blocks of H and of H̄ are
     // invertible and the two supports equal, both ends read at one base point per component from the transported generators equal the end
     // count's own string-span counts, on random Pauli Hamiltonians at N = 2 to 4 with one or two undephased
-    // sites and random single-letter jumps on the rest (fixed seed). Both readings are nullities over GF(p), the
-    // smaller over the primes; they share no code (blocks and transports here, commutators on strings there).
+    // sites and random single-letter jumps on the rest (fixed seed). Both readings are nullities over GF(p) kept as
+    // upper bounds (the end count's over more primes); they share no code (blocks and transports here, commutators on
+    // strings there).
     [Fact]
     public void Local_System_Counts_Equal_The_End_Count()
     {
