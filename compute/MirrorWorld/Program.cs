@@ -2289,7 +2289,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
 // The setting line, read by EndCountOfLine as carrier reads it (Pauli jumps, Z by default, nonnegative rates, a jump at
 // rate zero no jump). Per line: the jumps as strings with c = 2·sigma, the sizes of the two spans, the two ends' bounds
 // and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for three of the
-// readings, their evidence: the colourings, the odd word with its trace, or the far element with its square. Everything
+// readings, their certificate: the colourings, the odd word with its trace, or the far element with its square. Everything
 // is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap is
 // refused like a malformed line, on the error stream with the exit code 2, and any other InvalidOperationException, the
 // sign of a broken invariant, is left to stop the run.

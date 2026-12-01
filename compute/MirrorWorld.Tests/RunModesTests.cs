@@ -150,17 +150,17 @@ public class RunModesTests
     }
 
     // endcount read, the end count's door. Per line the jumps as strings with c, the sizes of the two spans, the two
-    // ends' bounds and the reading, then for three readings their evidence: the Heisenberg chain of three under Z light,
-    // near = far = 4 (F158 (f2): N + 1) with the colourings XXX and YYY; a field along Z, broken by the odd word on ZI,
-    // and on site 1 alone, by the word on IZ; the pair under X, Y and Z light, no lit string at all; the path of three
-    // sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2, its lifted far element
-    // W. A word on the eleventh of twelve jumps names that jump, not the second followed by a digit; a jump string at
-    // rate zero is no jump (with it the pair would read the word on XX); no Hamiltonian under Z light on four sites has
-    // sixteen colourings, eight printed. Where the sextant answers through the end count it names the same reading, here
-    // the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at any rate and at both doors, a
-    // negative rate, a span past the cap (one jump on nine sites, 2^17 strings) at both doors, a line past the carrier's
-    // ten sites, and an @FILE that does not exist (here and at sieve cells) are refused on the error stream with the
-    // exit code 2, and nothing is printed on the output stream.
+    // ends' bounds and the reading, then for three readings their certificate: the Heisenberg chain of three under Z
+    // light, near = far = 4 (F158 (f2): N + 1) with the colourings XXX and YYY; a field along Z, broken by the odd word
+    // on ZI, and on site 1 alone, by the word on IZ; the pair under X, Y and Z light, no lit string at all; the path of
+    // three sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2 at one magnitude,
+    // its lifted far element W. A word on the eleventh of twelve jumps names that jump, not the second followed by a
+    // digit; a jump string at rate zero is no jump (with it the pair would read the word on XX); no Hamiltonian under Z
+    // light on four sites has sixteen colourings, eight printed. Where the sextant answers through the end count it
+    // names the same reading, here the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at
+    // any rate and at both doors, a negative rate, a span past the cap (one jump on nine sites, 2^17 strings) at both
+    // doors, a line past the carrier's ten sites, and an @FILE that does not exist (here and at sieve cells) are
+    // refused on the error stream with the exit code 2, and nothing is printed on the output stream.
     [Fact]
     public void The_End_Counts_Door_Prints_The_Two_Ends_And_The_Reading()
     {

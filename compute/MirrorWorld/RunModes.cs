@@ -25,7 +25,7 @@ public static class RunModes
 
         new(Own, "sextant decide", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "does the spectrum pair, by which reader; its sectors (instruments/SEXTANT.md)"),
         new(Own, "theodolite read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "every way it reads, the silences named (instruments/THEODOLITE.md)"),
-        new(Own, "endcount read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the spectrum's two ends counted (F158), the reading"),
+        new(Own, "endcount read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the two ends counted (F158), the reading (instruments/ENDCOUNT.md)"),
         new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 
         new(Instruments, "lettercube", "[N]", "LetterCube: strings on the tetrahedron, heights, half-turns, arrows, moves"),

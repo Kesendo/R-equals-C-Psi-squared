@@ -275,6 +275,45 @@ public class EndCountTests
         }
     }
 
+    // The upper bounds are nullities modulo the two primes of ModP, so a Hamiltonian that agrees at both primes with
+    // another under the same jumps reads that one's bounds, which coefficients under MaxCoefficient can do, the product
+    // of the two primes lying below it. The path of three sites with Z light in the middle, equal bonds and the fields
+    // X on site 0 and Y on site 2 at 1 and 2 is broken by count; scaled by 1000 or by one prime it reads the same;
+    // scaled by the product of the primes every rank reads zero, the bounds are the spans and the reading falls to
+    // PalindromeByRank, wrong; with the second field 1 + p1·p2 it takes the bounds of equal fields (the setting it is
+    // congruent to, read by its element), wrong the same way. The lower bounds stay true, so no exact reading is wrong;
+    // a rank reading can be. Equal fields scaled by p1·p2 still lift their eight-string W, which the two primes cannot
+    // give (every rank zero there) and a further prime of LiftPrimes does. The broken and the pairing settings are
+    // those of the N = 3 proposition on the triangle's palindromic locus in docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, and
+    // the exact counts (1, 0) and (1, 1) are those of end_count in simulations/framework/diagnostics/f158_end_count.py,
+    // ranks over the Gaussian rationals. instruments/ENDCOUNT.md says so.
+    [Fact]
+    public void A_Hamiltonian_Congruent_At_Both_Primes_Reads_Another_Settings_Upper_Bounds()
+    {
+        long both = ModP.Primes[0] * ModP.Primes[1];
+        EndCount Path(long scale, long second) => new(W, 3, new List<(string, long)>
+        {
+            ("XXI", scale), ("YYI", scale), ("ZZI", scale), ("IXX", scale), ("IYY", scale), ("IZZ", scale),
+            ("XII", scale), ("IIY", second),
+        }, new[] { "IZI" });
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1, 2).Verdict());
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(1000, 2000).Verdict());
+        Assert.Equal(EndCount.Reading.BrokenByCount, Path(ModP.Primes[0], 2 * ModP.Primes[0]).Verdict());
+        var scaled = Path(both, 2 * both);
+        Assert.Equal((32, 32), scaled.UpperCounts());
+        Assert.Equal((1, 0), scaled.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByRank, scaled.Verdict());
+        var congruent = Path(1, 1 + both);
+        Assert.Equal(Path(1, 1).UpperCounts(), congruent.UpperCounts());
+        Assert.Equal((1, 0), congruent.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByRank, congruent.Verdict());
+        Assert.Equal(EndCount.Reading.PalindromeByElement, Path(1, 1).Verdict());
+        var equalScaled = Path(both, both);
+        Assert.Equal((32, 32), equalScaled.UpperCounts());
+        Assert.Equal((1, 0), equalScaled.LowerCounts());
+        Assert.Equal((1, 1), equalScaled.LiftedLowerCounts());
+    }
+
     // Measured with the run mode `endcount sweep 3 chain` (2026-09-30): once the kernels are lifted no
     // row of the three-site family is left to the ranks: 603 coloured, 6 by a lifted element, 252 by the
     // counts, 3171 by a one-jump word, of 4032.
