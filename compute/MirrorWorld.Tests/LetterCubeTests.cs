@@ -536,7 +536,7 @@ public class LetterCubeTests
     // ---- the moves (§9) ----
 
     // The one-site closure of the generators (one-sided X and Z on either side, the letter swap X <-> Z, the
-    // quarter-turn about Z, the transpose) holds every named move of the table, each once modulo a global phase;
+    // quarter-turn about Z, the transpose) holds each of the fourteen named uniform moves, once modulo a global phase;
     // its size is pinned at 192.
     [Fact]
     public void The_Closure_Holds_Every_Named_Move()

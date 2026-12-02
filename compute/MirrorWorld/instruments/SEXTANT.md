@@ -148,7 +148,7 @@ A chain under loss whose element lies outside the closure, found after the sites
 |---|---|---|---|
 | 1 | none needed | there are no jumps | yes, c = 0 |
 | 2 | the fifth trace off the triangles ([F137](../../../docs/ANALYTICAL_FORMULAS.md#f137)) | only loss and gain, on bonds a·(XX + YY) + b·(XY − YX) + Δ·ZZ, no fields | no, when it is not zero |
-| 3 | the search over the letter cube's one-site closure (192 maps of one site, up to a phase), the same map on every site | always | yes |
+| 3 | the search over the [letter cube](LETTERCUBE.md)'s one-site closure (192 maps of one site, up to a phase), the same map on every site | always | yes |
 | 4 | the end count ([F158](../../../docs/ANALYTICAL_FORMULAS.md#f158); [its page](ENDCOUNT.md)) | every jump at a nonzero rate is a Pauli letter or a jump string at a positive rate | yes or no, where its verdict is exact |
 | 5 | a colour on the circle | no jump strings, and every jump at a nonzero rate lies along an integer axis n·σ, at a positive rate | yes |
 | 6 | the colour law ([F169](../../../docs/ANALYTICAL_FORMULAS.md#f169)) | Heisenberg bonds and fields on a connected graph, no jump strings, every site under exactly one jump, along an integer axis n·σ at a positive rate | yes or no |

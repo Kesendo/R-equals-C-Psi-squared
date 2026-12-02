@@ -28,7 +28,7 @@ public static class RunModes
         new(Own, "endcount read", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the two ends counted (F158), the reading (instruments/ENDCOUNT.md)"),
         new(Own, "carrier", "N BONDS RATES [JUMP [STRINGS]] | @FILE", "Pauli jumps: the end count's bounds and, where near = far = 1, the carrier"),
 
-        new(Instruments, "lettercube", "[N]", "LetterCube: strings on the tetrahedron, heights, half-turns, arrows, moves"),
+        new(Instruments, "lettercube", "[N]", "LetterCube: points, heights, steps, arrows, moves (instruments/LETTERCUBE.md)"),
         new(Instruments, "sextant", "[N]", "Sextant: the cube's moves asked of three settings; the search; the intertwining"),
         new(Instruments, "sextant tilted", "[N] [TRIALS] [SEED]", "F138's bond classes read off the letters against the decision, over random draws"),
         new(Instruments, "theodolite", "[N]", "Theodolite: site-local mirrors as binomial systems, every N on chains and rings"),
