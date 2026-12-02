@@ -179,7 +179,7 @@ ZZ anticommutes with ZX and with ZY as whole strings, though its letter Z on sit
 - `carrier` reads the same line, on up to ten sites, and prints the two upper bounds and, where both are 1 and the far element is read, that element, the carrier, with its heights and points on the letter cube, its turns and its sheets.
 - `endcount N`, N from 3 to 16, 10 when left out, reads the Heisenberg chain under Z light on every site at N, the same chain with a field along Z on site 0, stage E of the colouring page (an element that is a sum of two strings), the golden router's chain (on at most eight sites) and a pair with one site under X, Y and Z light.
 - `endcount sweep [N] [TOPOLOGY] [OUT.csv] [OPTIONS]` reads, by default on Heisenberg bonds, every pattern of one dephasing letter or none and one field letter or none per site with at least one site dephased, on a chain, ring, star or complete graph, one CSV row each, and `endcount f138 M0 M1 M2 [OUT.csv] [chain | complete]` F138's grid on three sites at three field magnitudes; the sweep's options (`dephased`, `free=k`, `bonds=`, `weight=`, `mags=`) are in the README's Run block.
-- `sieve` asks the count last, at each N its every-N readers leave, and prints P or B for an exact reading and p or b for a rank reading ([the sieve](../../../experiments/THE_SIEVE_AND_THE_STITCH.md)).
+- `sieve` asks the count last, at each N its other readers leave, and prints P or B for an exact reading and p or b for a rank reading ([the sieve](SIEVE.md)).
 - From code: `CheckElement` for an element found elsewhere, `Word` with up to three jump factors, as `fw.odd_word_obstruction` reads by default, and readers past the verdict (`SymmetryElement`, `CliffordSymmetry`, `GrammarElement`, `ComplementConnection` for F165, `SectorConnection`, `ChargeSectors`, `LocalSystem`), each with its conditions in the comments of `compute/MirrorWorld/EndCount.cs`.
 
 ## What it cannot do
@@ -191,7 +191,7 @@ ZZ anticommutes with ZX and with ZY as whole strings, though its letter Z on sit
 - **Proof from ranks.** PalindromeByRank and BrokenByRank are evidence at most.
 - **Eigenvalues, and the real parts alone.** It computes no eigenvalue, and every answer is about the complex spectrum.
 - **How far from pairing.** A no gives no distance: it says nothing about how near the spectrum comes to pairing.
-- **Every N.** Every answer holds at the N asked; for a family of cells at every length, the sieve.
+- **Every N.** Every answer holds at the N asked; for a cell of templates under Pauli-letter jumps on every site, at every length as far as its readers reach, [the sieve](SIEVE.md).
 
 ## Inputs from measurements
 

@@ -23,7 +23,7 @@ compute/RCPsiSquared.Core/Quadrupolar/Spin32Strings.cs, the same jumps and H in 
 the moves the search asks. docs/GLOSSARY.md: entries for the letter cube and the blind seat, none for the sextant. The
 OpenArcs registry: no arc on pages for the instruments; nearest stranger_door (retired 2026-06-29, the house dialect
 without a doormat, its doors in the Cli) and mirrorworld_what_is_missing (open, the extension backlog). Adjacency:
-experiments/THE_SIEVE_AND_THE_STITCH.md, How to run them, is the nearest page that tells how to run an instrument, and
+experiments/THE_SIEVE_AND_THE_STITCH.md, How to run them, tells how to run the sieve and points to its page here, and
 experiments/THE_CUBE_SITE_BY_SITE.md, The instrument, describes the theodolite without a call; neither cites this
 object's decision as an entry.
 For the inputs from measurements: docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md, section (f3) (the criterion cannot
@@ -161,7 +161,7 @@ A site is watched when a jump at a nonzero rate acts on it: a one-site jump on i
 
 - **Jumps on several sites other than Pauli strings.** A jump on several sites goes in only as a Pauli string K, ρ ↦ KρK at its rate.
 - **A part, and sectors outside its two kinds of element.** On the first line a spectrum that pairs [only in part](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) (its §(f11)) reads as not pairing. The second line reads parts only where they are sectors that left multiplication by a Pauli string commuting with H, or a map of the closure, reaches; sectors that pair through another element are not read, and of several readings only the one with the fewest sectors is printed.
-- **Every N.** Every answer holds at the N asked. For a family of cells, a bond template read at every length, the [sieve](../../../experiments/THE_SIEVE_AND_THE_STITCH.md).
+- **Every N.** Every answer holds at the N asked. For a cell of templates under Pauli-letter jumps on every site, at every length as far as its readers reach, [the sieve](SIEVE.md).
 - **Eigenvalues.** It computes none. A yes says that the spectrum pairs and that an element exists, not what the eigenvalues are.
 - **The real parts alone.** Every answer is about the complex spectrum. Whether the real parts alone pair is another question.
 - **A failed search.** No element found is never a no. Only Obstructed is.

@@ -32,8 +32,8 @@ public static class RunModes
         new(Instruments, "sextant", "[N]", "Sextant: the cube's moves asked of three settings; the search; the intertwining"),
         new(Instruments, "sextant tilted", "[N] [TRIALS] [SEED]", "F138's bond classes read off the letters against the decision, over random draws"),
         new(Instruments, "theodolite", "[N]", "Theodolite: site-local mirrors as binomial systems, every N on chains and rings"),
-        new(Instruments, "sieve", "[TERMS] [MAXN] [LETTERS] [bonds | fields | windows]", "Sieve: a family of cells, fast no and every-N readers first, end count last"),
-        new(Instruments, "sieve cells", "MAXN TEMPLATES [LETTERS] [NAME] | MAXN @FILE", "the sieve on cells of one's own, on the chain and the ring"),
+        new(Instruments, "sieve", "[TERMS] [MAXN] [JUMPS] [bonds | fields | windows]", "Sieve: a family of cells, fast no and every-N readers first, end count last"),
+        new(Instruments, "sieve cells", "MAXN TEMPLATES [JUMPS] [NAME] | MAXN @FILE", "the sieve on cells of one's own, chain and ring (instruments/SIEVE.md)"),
         new(Instruments, "endcount", "[N]", "EndCount: the palindrome as a count of the spectrum's two ends (F158)"),
         new(Instruments, "endcount sweep", "[N] [TOPOLOGY] [OUT.csv] [OPTIONS]", "EndCount over every dephasing and field pattern of the twoend family, as CSV"),
         new(Instruments, "endcount f138", "M0 M1 M2 [OUT.csv] [chain | complete]", "EndCount on F138's three-site grid at three field magnitudes, CSV and tally"),
@@ -108,7 +108,7 @@ public static class RunModes
         yield return "  by '+', each on every site where its rate is not 0; left out, loss for sextant decide and Z for the others.";
         yield return "  STRINGS: jump strings TEMPLATE:RATE,... rho -> J·rho·J, each template on every window as in BONDS; the";
         yield return "  sodium nucleus on two sites: 1/1,0/0 X+Y ZZ:9,ZX:3,ZY:3, with XI and YI among the one-site jumps.";
-        yield return "The sieve's LETTERS: jump letters written together, such as Z or XZ.";
+        yield return "The sieve's JUMPS: jump letters written together, such as Z or XZ.";
         yield return "Instrument pages: compute/MirrorWorld/instruments/.";
     }
 }

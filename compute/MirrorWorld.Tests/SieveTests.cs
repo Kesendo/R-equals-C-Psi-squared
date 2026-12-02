@@ -119,14 +119,15 @@ public class SieveTests
 
     // A cell of ten sites at N = 10: the theodolite's open traverse reads a period p on a chain of p + span - 1 sites and
     // asks no period past 13 - span, a setting holding twelve sites, so the cell is read rather than refused; the end
-    // count pairs the chain of ten as well.
+    // count pairs the chain of ten as well, by an exact reading.
     [Fact]
     public void A_Cell_Of_Ten_Sites_Is_Read_At_Ten_Sites()
     {
         var cell = Cell('Z', ("XXIIIIIIIY", 1), ("YZIIIIIIIX", 1));
         var e = Sieve.Run("wide", cell, 10);
         Assert.Equal((Sieve.Verdict.Read, 10, "E"), (e.Chain.Verdict, e.Chain.From, e.Chain.Letters));
-        Assert.True(EndCount.IsPalindrome(Sieve.Count(cell.Normalized().Chain(10)).Verdict()));
+        var v = Sieve.Count(cell.Normalized().Chain(10)).Verdict();
+        Assert.True(EndCount.IsPalindrome(v) && EndCount.IsExact(v), $"{v}");
     }
 
     // A ring law that exists decides every N of a pass whose letters below its guard are exact, whatever the verdict:
@@ -882,7 +883,7 @@ public class SieveTests
         Assert.All(c.Where(e => e.Ring.Verdict == Sieve.Verdict.Mixed), e => Assert.Equal("PBBB", e.Ring.Letters));
     }
 
-    // The second pass: with the stitch asked where the theodolite is silent, the ring residue is read (S) at every N
+    // The second pass: with the stitch asked where the theodolite leaves lengths, the ring residue is read (S) at every N
     // read and the residue is empty; what stays mixed pairs on the triangle alone (a yes at one N, of the end count or of
     // the stitch, is no every-N reading); the chain's verdicts do not move, but its broken cells are now broken for every N.
     [Fact]

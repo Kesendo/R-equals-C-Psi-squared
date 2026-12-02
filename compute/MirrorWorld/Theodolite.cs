@@ -1458,8 +1458,8 @@ public sealed class Theodolite : GameObject
     // letters are silent. rateFree: the element must hold at every rate of every channel. branch: as in Read. closed:
     // the rings of the cell instead, read for every N as the closed traverse (ClosedTraverse), periods up to maxPeriod
     // and at most (13 - Span)/2. On open chains a period p is read on a chain of p + Span - 1 sites, so periods up to
-    // maxPeriod and at most 13 - Span, a setting holding twelve sites; the uniform and turned readings take a chain of
-    // Span + 1 sites, so a cell of twelve sites or more is refused there.
+    // maxPeriod and at most 13 - Span, a setting holding twelve sites; the uniform, turned and stepped readings take a chain of
+    // Span + 1 sites, so a cell of twelve sites or more can be refused there.
     public static Traverse? EveryN(Cell cell, Relation rel, bool rateFree = false, int maxPeriod = 4, bool? branch = null,
         bool closed = false)
     {

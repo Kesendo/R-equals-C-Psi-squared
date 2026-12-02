@@ -142,7 +142,7 @@ public sealed class Sieve : GameObject
         string s = letters.ToString();
         bool anyCovered = s.Contains('E') || s.Contains('S') || s.Contains('F');
         bool anyPal = s.Any(c => c is 'P' or 'p' or 's'), anyBroken = s.Any(c => c is 'B' or 'b' or 'C');
-        // the free chain covers every N from its From on: the N below it, each an exact yes, make the cell read
+        // the free chain covers every N from its From on: the N below it, each read and each P or s, make the cell read
         bool freeTail = free is { Moduli.Count: 0 } && free.From <= maxN + 1
             && Enumerable.Range(from, Math.Max(0, free.From - from)).All(n => n > maxN || s[n - from] is 'P' or 's');
         Verdict verdict = freeTail && !anyBroken ? Verdict.Read

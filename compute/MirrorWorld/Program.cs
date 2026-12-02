@@ -2961,7 +2961,7 @@ if (args.Length > 0 && args[0] == "sieve")
     };
     Console.WriteLine($"=== the sieve: {svWhat}, signs ±, jumps {svJumps} on every site, N up to {svMaxN} ===");
     Console.WriteLine("  the fast no first: the stitch's local no (conditions (i) and (iii) of Theorem 2 on short runs, no solve; one jump letter, turned to Z),");
-    Console.WriteLine("  then the theodolite's every-N reading, the stitch's yes where it is silent, and the end count (F158) only on the rest, at fixed N.");
+    Console.WriteLine("  then the theodolite's every-N reading, the stitch's yes where it leaves lengths, and the end count (F158) only on the rest, at fixed N.");
     Console.WriteLine("  Letters per N: E read by the theodolite, S/s by the stitch (with / without a reading at its window), F by the free chain,");
     Console.WriteLine("  C broken by the stitch's no (a condition of Theorem 2 fails), P/B palindromic/broken by the end count");
     Console.WriteLine("  exactly (p/b by its ranks).");
