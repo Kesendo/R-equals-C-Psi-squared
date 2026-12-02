@@ -14,8 +14,9 @@ using static MirrorWorld.LetterCube;
 //   Broken    no N read is covered, and every N read is broken (BrokenEveryN: every N from the pass's first is
 //             exactly broken, by the end count below the stitch's threshold and by its no, a failing condition (i), (ii)
 //             or (iii) of Theorem 2, from there on);
-//   Residue   every uncovered N read is palindromic: an element the every-N reading does not see (no product of its
-//             site factors, or a relabelling, a turned frame or a longer period, which it leaves out);
+//   Residue   some N read is uncovered, every uncovered N read is palindromic and the free chain's tail does not hold:
+//             an element the every-N reading does not see (no product of its site factors, or a relabelling, a
+//             turned frame or a longer period, which it leaves out);
 //   Mixed     the uncovered N read are palindromic at some N and broken at others;
 //   Law       on the ring, a cell that would be Mixed (with no tail the stitch's no decides) or a Residue whose every N from the guard on is decided by a ring law
 //             (Stitch.RingLaw: F173's Theorem D, one string per flip set; F173's Corollary E2, one flip shape with a
