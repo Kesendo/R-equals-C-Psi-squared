@@ -544,7 +544,10 @@ public class LetterCubeTests
         var closure = LetterCube.Closure();
         Assert.Equal(192, closure.Count);
         var keys = closure.Select(m => m.Key).ToHashSet();
-        foreach (var m in LetterCube.TableMoves(1)) Assert.Contains(m.Sites[0].Key, keys);
+        var named = LetterCube.TableMoves(1).Select(m => m.Sites[0].Key).ToList();
+        Assert.Equal(14, named.Count);
+        Assert.Equal(14, named.Distinct().Count());        // distinct modulo a global phase: Key divides it out
+        foreach (var k in named) Assert.Contains(k, keys);
         Assert.All(closure, m => Assert.Equal(4, m.Image.Distinct().Count()));
     }
 
