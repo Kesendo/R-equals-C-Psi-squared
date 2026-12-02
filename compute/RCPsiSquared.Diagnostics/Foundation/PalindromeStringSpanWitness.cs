@@ -34,10 +34,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// ker(L + 2σ). The exact readings come first: a colouring is an invertible element of the far space,
 /// so by Lemma 3 it certifies the palindrome; a word in {H, A_1 .. A_m} with one jump letter and a
 /// nonzero trace rules it out (section (f5)); and a far upper bound below the near lower bound rules
-/// it out. Where none of these applies, each end's kernel basis at the first prime is LIFTED, on spans
-/// of at most <see cref="MaxLiftColumns"/> strings, to the integers by rational reconstruction and every
-/// vector kept only if it commutes with H exactly; the
-/// kept vectors are exact lower bounds too, so a far upper bound below the lifted near count rules the
+/// it out. Where none of these applies, each end's kernel basis is LIFTED, on spans of at most
+/// <see cref="MaxLiftColumns"/> strings, to the integers by rational reconstruction, every vector kept only if
+/// it commutes with H exactly; a vector not kept at one prime is read again over further primes of
+/// <see cref="LiftPrimes"/>, combined by the Chinese remainder theorem (<see cref="LiftKernel"/>, written as
+/// MirrorWorld's EndCount lifts its kernels, whose doc gives the rule for a prime that reduces badly). The
+/// number kept is an exact lower bound too, so a far upper bound below the lifted near count rules the
 /// palindrome out, and a lifted far vector whose square is not a multiple of 1 puts that square at the
 /// near end beside 1 (a product of two far elements commutes with H and with every jump), so the near end
 /// then holds at least two. A lifted far vector squaring to a nonzero multiple of 1 is an invertible far
@@ -69,6 +71,15 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     public const int MaxWordPower = 4;
 
     private static readonly long[] Primes = { 998244353L, 1004535809L };
+
+    /// <summary>The primes a lift reads, in order: the two primes of the upper bounds, then the eight primes just
+    /// below the first, found here by trial division, the list of MirrorWorld's EndCount.LiftPrimes. Each prime
+    /// the lift combines widens the rational-reconstruction bound by about 2^15.</summary>
+    internal static readonly long[] LiftPrimes = Primes.Concat(PrimesBelow(Primes[0], 8)).ToArray();
+
+    /// <summary>The largest coefficient a lifted vector may carry, EndCount's MaxCoefficient.</summary>
+    internal const long MaxCoefficient = 1L << 62;
+
     private const long Bond = 10, Field = 3;
 
     private readonly int _n;
@@ -77,14 +88,21 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     private readonly PauliMask[] _jumps;
 
     private readonly bool _lift;
+    private readonly int _liftPrimes;
 
     /// <param name="liftKernels">false leaves the lifted kernels out, so only the single-string bounds
     /// and the ranks decide past the colouring and the word; the default lifts.</param>
     /// <param name="bonds">the letters every bond carries: XYZ (Heisenberg, the default), XY or ZZ.</param>
+    /// <param name="liftPrimes">how many of <see cref="LiftPrimes"/>, in order, a lift may read, 1 to 10; 0, the
+    /// default, takes all ten. A smaller budget reads the lift as fewer primes would.</param>
     public PalindromeStringSpanWitness(int n, string? deph = null, string? field = null, string? topology = null,
-                                       bool liftKernels = true, string? bonds = null)
+                                       bool liftKernels = true, string? bonds = null, int liftPrimes = 0)
     {
         _lift = liftKernels;
+        if (liftPrimes < 0 || liftPrimes > LiftPrimes.Length)
+            throw new ArgumentOutOfRangeException(nameof(liftPrimes), liftPrimes,
+                $"liftPrimes takes 0 (all {LiftPrimes.Length}) or 1..{LiftPrimes.Length}");
+        _liftPrimes = liftPrimes == 0 ? LiftPrimes.Length : liftPrimes;
         if (n < 2 || n > MaxN)
             throw new ArgumentOutOfRangeException(nameof(n), n,
                 $"--root twoendstrings enumerates spans of Pauli strings and is guarded at N in 2..{MaxN}; got {n}. " +
@@ -297,70 +315,155 @@ public sealed class PalindromeStringSpanWitness : IInspectable
 
     // ---- the kernels, lifted from GF(p) ----
 
-    // The reduced-echelon basis of the kernel at the first prime, one vector per free column, each entry
-    // lifted to the rationals by rational reconstruction and scaled to coprime integers, KEPT only if it
-    // commutes with H exactly. Kept vectors are independent (each carries its own free column) and lie in
-    // the span, so their number is an exact lower bound on that end's count, whatever the prime did.
+    // The kernel of the commutator on a span, lifted by LiftKernel at this reading's budget of primes, each kept
+    // vector as its strings and integer coefficients; the exact check is the commutator with H on those strings.
+    // Kept vectors are independent and lie in the span, so their number is an exact lower bound on that end's
+    // count, whatever the primes did.
     private List<Dictionary<PauliMask, long>> LiftedKernel(IReadOnlyList<PauliMask> span, List<Dictionary<int, long>> cols)
     {
         var kept = new List<Dictionary<PauliMask, long>>();
-        int s = span.Count;
-        if (s == 0 || s > MaxLiftColumns) return kept;
-        long p = Primes[0];
-        int rows = cols.Max(c => c.Count == 0 ? 0 : c.Keys.Max() + 1);
-        var m = new long[rows][];
-        for (int r = 0; r < rows; r++) m[r] = new long[s];
-        for (int j = 0; j < s; j++)
-            foreach (var (r, x) in cols[j]) m[r][j] = Mod(x, p);
-        var pivotOfRow = new List<int>();
-        int rank = 0;
-        for (int c = 0; c < s && rank < rows; c++)
+        if (span.Count == 0 || span.Count > MaxLiftColumns) return kept;
+        Dictionary<PauliMask, long> AsOperator(long[] v)
         {
-            int piv = -1;
-            for (int r = rank; r < rows; r++) if (m[r][c] != 0) { piv = r; break; }
-            if (piv < 0) continue;
-            (m[rank], m[piv]) = (m[piv], m[rank]);
-            long inv = CrossFormCertificate.Inv(m[rank][c], p);
-            for (int j = c; j < s; j++) m[rank][j] = MulMod(m[rank][j], inv, p);
-            for (int r = 0; r < rows; r++)
-            {
-                if (r == rank || m[r][c] == 0) continue;
-                long f = m[r][c];
-                for (int j = c; j < s; j++) m[r][j] = Mod(m[r][j] - MulMod(f, m[rank][j], p), p);
-            }
-            pivotOfRow.Add(c);
-            rank++;
-        }
-        foreach (int fc in Enumerable.Range(0, s).Except(pivotOfRow))
-        {
-            var v = new long[s];
-            v[fc] = 1;
-            for (int i = 0; i < rank; i++) v[pivotOfRow[i]] = Mod(-m[i][fc], p);
-            var fracs = new (BigInteger Num, BigInteger Den)[s];
-            bool ok = true;
-            for (int j = 0; j < s && ok; j++)
-            {
-                var q = Reconstruct(v[j], p);
-                if (q is null) ok = false; else fracs[j] = q.Value;
-            }
-            if (!ok) continue;
-            BigInteger lcm = fracs.Aggregate(BigInteger.One, (a, f) => a / BigInteger.GreatestCommonDivisor(a, f.Den) * f.Den);
-            var ints = fracs.Select(f => f.Num * (lcm / f.Den)).ToArray();
-            BigInteger g = ints.Aggregate(BigInteger.Zero, (a, x) => BigInteger.GreatestCommonDivisor(a, x));
-            if (ints.Any(x => BigInteger.Abs(x / g) > long.MaxValue / 2)) continue;
             var vec = new Dictionary<PauliMask, long>();
-            for (int j = 0; j < s; j++)
-                if (!ints[j].IsZero) vec[span[j]] = (long)(ints[j] / g);
-            if (CommutesWithH(vec)) kept.Add(vec);
+            for (int j = 0; j < v.Length; j++)
+                if (v[j] != 0) vec[span[j]] = v[j];
+            return vec;
         }
+        foreach (var vector in LiftKernel(cols, _liftPrimes, candidate => CommutesWithH(AsOperator(candidate))))
+            kept.Add(AsOperator(vector));
         return kept;
     }
 
-    // a/b with |a|, b <= sqrt(p/2) and a = b*x mod p, by the extended Euclidean algorithm; null if none
-    private static (BigInteger Num, BigInteger Den)? Reconstruct(long x, long p)
+    /// <summary>Kernel vectors of the integer matrix with the columns cols, lifted from GF(p) as MirrorWorld's
+    /// EndCount lifts its kernels: the reduced-echelon basis at the first of <see cref="LiftPrimes"/>, one vector
+    /// per free column; the same basis at further primes, up to budget primes read in all, combined by the Chinese
+    /// remainder theorem; each vector lifted entry by entry to the rationals by rational reconstruction, scaled to
+    /// coprime integers and KEPT only where <paramref name="exact"/> accepts it. The first prime is the anchor,
+    /// whose pivot columns a prime must share to be combined with it: a prime of larger rank, or of equal rank and
+    /// earlier pivot columns, becomes the anchor instead, the vectors kept so far dropped; any other prime whose
+    /// pivot columns differ, of smaller rank or of equal rank and later pivots, is skipped (the prime skipped, or
+    /// the anchor replaced, reduced badly). Primes are added only until every vector passes, since the bound the
+    /// reconstruction needs grows with the vector's coefficients, not with the matrix; a vector whose rationals
+    /// exceed what the budget reaches, or whose integers exceed <see cref="MaxCoefficient"/>, is not kept. The kept
+    /// vectors are independent, each carrying its own free column of one anchor, and a basis of the kernel where
+    /// every free column's vector passes. Since an anchor that moves drops what was kept, a larger budget can keep
+    /// fewer vectors.</summary>
+    internal static List<long[]> LiftKernel(IReadOnlyList<Dictionary<int, long>> cols, int budget, Func<long[], bool> exact)
     {
-        BigInteger bound = new BigInteger(Math.Sqrt(p / 2.0));
-        BigInteger r0 = p, r1 = x, t0 = 0, t1 = 1;
+        if (budget < 1 || budget > LiftPrimes.Length) throw new ArgumentOutOfRangeException(nameof(budget));
+        var kept = new List<long[]>();
+        int s = cols.Count;
+        if (s == 0) return kept;
+        int rows = cols.Max(c => c.Count == 0 ? 0 : c.Keys.Max() + 1);
+
+        // the reduced-echelon kernel basis at one prime: pivot columns and, per free column, its vector
+        (List<int> Pivots, Dictionary<int, long[]> Basis) Echelon(long p)
+        {
+            var m = new long[rows][];
+            for (int r = 0; r < rows; r++) m[r] = new long[s];
+            for (int j = 0; j < s; j++)
+                foreach (var (r, x) in cols[j]) m[r][j] = Mod(x, p);
+            var pivots = new List<int>();
+            int rank = 0;
+            for (int c = 0; c < s && rank < rows; c++)
+            {
+                int piv = -1;
+                for (int r = rank; r < rows; r++) if (m[r][c] != 0) { piv = r; break; }
+                if (piv < 0) continue;
+                (m[rank], m[piv]) = (m[piv], m[rank]);
+                long inv = CrossFormCertificate.Inv(m[rank][c], p);
+                for (int j = c; j < s; j++) m[rank][j] = MulMod(m[rank][j], inv, p);
+                for (int r = 0; r < rows; r++)
+                {
+                    if (r == rank || m[r][c] == 0) continue;
+                    long f = m[r][c];
+                    for (int j = c; j < s; j++) m[r][j] = Mod(m[r][j] - MulMod(f, m[rank][j], p), p);
+                }
+                pivots.Add(c);
+                rank++;
+            }
+            var basis = new Dictionary<int, long[]>();
+            foreach (int fc in Enumerable.Range(0, s).Except(pivots))
+            {
+                var v = new long[s];
+                v[fc] = 1;
+                for (int i = 0; i < rank; i++) v[pivots[i]] = Mod(-m[i][fc], p);
+                basis[fc] = v;
+            }
+            return (pivots, basis);
+        }
+
+        // the anchor: the prime whose profile the others must share. A rank mod p never exceeds the rational
+        // rank on any prefix of the columns, so a bad prime's pivots sit at or after the rational ones, pivot by
+        // pivot, and the rational profile is the lexicographically smallest of maximal rank: a later prime of
+        // larger rank, or of equal rank and a smaller profile, shows the anchor's reduction was bad (it can keep
+        // the full rank and only move a pivot). The lift then restarts on that prime, dropping what it kept
+        // (exact vectors, but on the bad profile's free columns, whose independence from the new ones is not given)
+        List<int> profile = null!;
+        Dictionary<int, BigInteger[]> residues = null!;
+        BigInteger modulus = 0;
+        SortedSet<int> open = null!;
+        void Anchor(long p, (List<int> Pivots, Dictionary<int, long[]> Basis) e)
+        {
+            kept.Clear();
+            profile = e.Pivots;
+            residues = e.Basis.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => (BigInteger)x).ToArray());
+            modulus = p;
+            open = new SortedSet<int>(e.Basis.Keys);
+        }
+        Anchor(LiftPrimes[0], Echelon(LiftPrimes[0]));
+        int next = 1;
+        while (true)
+        {
+            foreach (int fc in open.ToList())
+                if (TryLift(residues[fc], modulus) is { } vec) { kept.Add(vec); open.Remove(fc); }
+            if (open.Count == 0 || next >= budget) break;
+            long p = LiftPrimes[next++];
+            var e = Echelon(p);
+            if (e.Pivots.Count > profile.Count || (e.Pivots.Count == profile.Count && Earlier(e.Pivots, profile)))
+            {
+                Anchor(p, e);
+                continue;
+            }
+            if (!e.Pivots.SequenceEqual(profile)) continue;
+            foreach (int fc in open)
+                for (int j = 0; j < s; j++)
+                    residues[fc][j] = Crt(residues[fc][j], modulus, e.Basis[fc][j], p);
+            modulus *= p;
+        }
+        return kept;
+
+        static bool Earlier(List<int> a, List<int> b)
+        {
+            for (int i = 0; i < a.Count; i++)
+                if (a[i] != b[i]) return a[i] < b[i];
+            return false;
+        }
+
+        long[]? TryLift(BigInteger[] v, BigInteger mod)
+        {
+            var fracs = new (BigInteger Num, BigInteger Den)[s];
+            for (int j = 0; j < s; j++)
+            {
+                if (Reconstruct(v[j], mod) is not { } q) return null;
+                fracs[j] = q;
+            }
+            BigInteger lcm = fracs.Aggregate(BigInteger.One, (a, f) => a / BigInteger.GreatestCommonDivisor(a, f.Den) * f.Den);
+            var ints = fracs.Select(f => f.Num * (lcm / f.Den)).ToArray();
+            BigInteger g = ints.Aggregate(BigInteger.Zero, (a, x) => BigInteger.GreatestCommonDivisor(a, x));
+            if (ints.Any(x => BigInteger.Abs(x / g) > MaxCoefficient)) return null;
+            var vec = ints.Select(x => (long)(x / g)).ToArray();
+            return exact(vec) ? vec : null;
+        }
+    }
+
+    // n/d with |n|, d ≤ ⌊√(m/2)⌋ and n ≡ d·x mod m (Wang's bound, under which such a fraction is unique),
+    // by the extended Euclidean algorithm; null if none. d is positive.
+    private static (BigInteger Num, BigInteger Den)? Reconstruct(BigInteger x, BigInteger m)
+    {
+        BigInteger bound = ISqrt(m / 2);
+        BigInteger r0 = m, r1 = ((x % m) + m) % m, t0 = 0, t1 = 1;
         while (r1 > bound)
         {
             BigInteger q = r0 / r1;
@@ -369,6 +472,44 @@ public sealed class PalindromeStringSpanWitness : IInspectable
         }
         if (t1.IsZero || BigInteger.Abs(t1) > bound) return null;
         return t1.Sign < 0 ? (-r1, -t1) : (r1, t1);
+    }
+
+    // ⌊√n⌋ for n ≥ 0, by Newton's iteration from a start above the root
+    private static BigInteger ISqrt(BigInteger n)
+    {
+        if (n < 2) return n;
+        var x = BigInteger.One << (int)((n.GetBitLength() + 1) / 2);
+        while (true)
+        {
+            var y = (x + n / x) >> 1;
+            if (y >= x) return x;
+            x = y;
+        }
+    }
+
+    // the residue mod m·p that is a mod m and b mod p, for m coprime to the prime p and a in [0, m):
+    // a + m·((b − a)·m⁻¹ mod p), the inverse by Fermat
+    private static BigInteger Crt(BigInteger a, BigInteger m, long b, long p)
+    {
+        var mInv = BigInteger.ModPow(m % p, p - 2, p);
+        var t = ((b - a) % p + p) % p * mInv % p;
+        return a + m * t;
+    }
+
+    // the count primes just below p, descending, by trial division
+    private static IEnumerable<long> PrimesBelow(long p, int count)
+    {
+        for (long q = p - 2; count > 0; q -= 2)
+            if (IsPrime(q)) { count--; yield return q; }
+    }
+
+    private static bool IsPrime(long m)
+    {
+        if (m < 2) return false;
+        if (m % 2 == 0) return m == 2;
+        for (long d = 3; d * d <= m; d += 2)
+            if (m % d == 0) return false;
+        return true;
     }
 
     // [H, sum c_P P] = 0 exactly: [T, P] = 2 i^k T·P for anticommuting T, P, with k odd
@@ -607,16 +748,19 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                     : r.DarkStrings > MaxLiftColumns || r.LitStrings > MaxLiftColumns
                     ? $"Not lifted on this row: its spans hold {r.DarkStrings} strings, past the {MaxLiftColumns} the lift takes."
                     : string.Format(CultureInfo.InvariantCulture,
-                        "Where no colouring, no word and no single-string count decided, each end's kernel basis at " +
-                        "the first prime is lifted to the integers by rational reconstruction, on spans of at most " +
-                        "{5} strings, and every vector kept only if it commutes with H exactly; with the kept vectors " +
+                        "Where no colouring, no word and no single-string count decided, each end's kernel basis is " +
+                        "lifted to the integers by rational reconstruction, on spans of at most {5} strings, {6}, and " +
+                        "every vector kept only if it commutes with H exactly; with the kept vectors " +
                         "counted in, and at the near end a far vector's square that is not a multiple of 1, the exact " +
                         "lower bounds are {0} at the near end and {1} at the far end, against the upper bounds {2} " +
                         "and {3}.{4}",
                         r.NearLifted, r.FarLifted, r.NearUpper, r.FarUpper,
                         r.FarElement is null ? ""
                             : Math.Min(r.NearUpper, r.FarUpper) == 1 ? $" The far end's one vector is {r.FarElement}."
-                            : $" A far vector that certifies is {r.FarElement}.", MaxLiftColumns));
+                            : $" A far vector that certifies is {r.FarElement}.", MaxLiftColumns,
+                        _liftPrimes == 1 ? "at the first prime alone"
+                            : "at one prime and, where a vector does not pass there, over further primes combined by " +
+                              $"the Chinese remainder theorem, reading up to {_liftPrimes} primes in all"));
 
             yield return new InspectableNode("the dense witness, beside this one",
                 summary: MeetTheDenseWitness(r));
@@ -626,8 +770,8 @@ public sealed class PalindromeStringSpanWitness : IInspectable
 
             yield return new InspectableNode("what this witness does NOT decide",
                 summary: "Rows no exact reading decides: lifting can fall short (an entry past the reconstruction " +
-                         "bound, a lifted vector that fails the exact check, a coefficient too large " +
-                         $"to hold, a span past {MaxLiftColumns} strings), and both primes can read a bound too " +
+                         "bound of the primes combined, a lifted vector that fails the exact check, a coefficient too large " +
+                         $"to hold, a span past {MaxLiftColumns} strings), and both primes of the upper bounds can read a bound too " +
                          "large; there the verdict is a rank reading, and exhibiting an element is a separate " +
                          "construction, done for the census in simulations/anticommuting_sum_census.py and in " +
                          "compute/MirrorWorld/EndCount.cs's CheckElement. A lifted far vector whose square is not a " +

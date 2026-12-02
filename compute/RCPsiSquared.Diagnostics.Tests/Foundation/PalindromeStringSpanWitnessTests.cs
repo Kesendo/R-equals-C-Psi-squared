@@ -33,17 +33,18 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// so on them no word decides at any budget tried; the lifted kernels decide all twelve, every row of
 /// the family being decided by an exact reading (No_Row_Of_The_Three_Site_Chain_Family_Is_Left_To_The_Ranks).</para>
 ///
-/// <para>One property is stated rather than gated: keeping the smaller nullity over TWO primes.
-/// On every row tried here the two primes agree, no row was found that reduces badly at one prime,
-/// and a witness reading only the first prime passes these tests, as MirrorWorld's CollisionGap
+/// <para>One property of the bounds is stated rather than gated: keeping the smaller nullity over TWO primes.
+/// On every row of these families tried here the two primes agree, none was found whose commutator
+/// reduces badly at one prime, and a witness reading its nullities at the first prime alone passes
+/// these tests, as MirrorWorld's CollisionGap
 /// records for its own second prime. The order of the readings changes whether a row reads as pairing
 /// only where both primes read a bound too large; the Hamiltonian's coefficients are fixed (bonds 10,
 /// fields 3), so no such row can be built by choosing them, and the order is held on the bounds as the
 /// decision receives them (The_Exact_Readings_Come_Before_The_Ranks), where it also names which exact
 /// reading decides where two apply. Lemma 3's place in the count, the element at a bound
 /// above 1 and a far vector's square at the near end decide also where a lift falls short of its kernel
-/// on bounds the primes read right, the element on a row of these families
-/// (A_Row_The_Lift_At_One_Prime_Leaves_Short).</para></summary>
+/// on bounds the primes read right, the element on a row of these families at a lift budget of one prime
+/// (A_Row_One_Lift_Prime_Leaves_Short_Is_Counted_At_Two).</para></summary>
 public class PalindromeStringSpanWitnessTests
 {
     [Theory]
@@ -139,7 +140,8 @@ public class PalindromeStringSpanWitnessTests
     // Every row of the N = 3 chain family at each bond set (a dephasing letter or none per site, at least
     // one, and a field letter or none per site: 63 x 64 rows) is decided by an exact reading. The tally at
     // XYZ is the one MirrorWorld's EndCountTests pins for the same family
-    // (No_Row_Of_The_Three_Site_Family_Is_Left_To_The_Ranks), a route that shares no code with this one.
+    // (No_Row_Of_The_Three_Site_Family_Is_Left_To_The_Ranks), a route that shares no code with this one, its lift
+    // the same algorithm written twice.
     [Theory]
     [InlineData("XYZ", 603, 6, 0, 252, 3171)]
     [InlineData("XY", 603, 24, 2, 302, 3101)]
@@ -191,22 +193,97 @@ public class PalindromeStringSpanWitnessTests
             StringComparison.Ordinal);
     }
 
-    // A row the lift at one prime leaves short: at ZZ bonds on five sites one of the far end's sixteen kernel
-    // vectors does not survive the lift, the far end keeps fifteen against its upper bound of sixteen, so the
-    // count does not decide, and a kept vector squaring to a nonzero multiple of 1, an invertible far element,
-    // does.
+    // A row one lift prime leaves short: at ZZ bonds on five sites one of the far end's sixteen kernel vectors
+    // carries rationals past the bound one prime reconstructs (a denominator of 91,000 against 22,341), so one
+    // prime returns other fractions and the vector they make fails the exact check. At a lift budget of one prime
+    // the far end keeps fifteen against the near end's upper bound of sixteen, the count does not decide, and a kept vector
+    // squaring to a nonzero multiple of 1 does: W = 3·YZIII + 10·ZIIII anticommutes with the jump X on site 0,
+    // commutes with H (of the terms of H, W's term YZIII anticommutes only with the bond ZZIII and its term ZIIII
+    // only with the field YIIII, the two commutators, W's term first, 60i·XIIII and −60i·XIIII) and squares to
+    // 109, its two terms anticommuting. With a second prime the sixteenth vector lifts and the count decides, the
+    // reading the default budget gives, which prints no far element: one is printed only where the element decides,
+    // or where the smaller upper bound is 1 and one far vector is kept.
     [Fact]
-    public void A_Row_The_Lift_At_One_Prime_Leaves_Short()
+    public void A_Row_One_Lift_Prime_Leaves_Short_Is_Counted_At_Two()
     {
-        var r = new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ").Read();
-        Assert.Equal((512, 512), (r.DarkStrings, r.LitStrings));
-        Assert.Equal((16, 16), (r.NearUpper, r.FarUpper));
-        Assert.Equal((16, 15), (r.NearLifted, r.FarLifted));
-        Assert.Equal(D.PalindromeByElement, r.Verdict);
+        var one = new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ", liftPrimes: 1);
+        var r1 = one.Read();
+        Assert.Equal((512, 512), (r1.DarkStrings, r1.LitStrings));
+        Assert.Equal((16, 16), (r1.NearUpper, r1.FarUpper));
+        Assert.Equal((16, 15), (r1.NearLifted, r1.FarLifted));
+        Assert.Equal(D.PalindromeByElement, r1.Verdict);
+        Assert.True(r1.FarCertifies);
+        Assert.Equal("+3 YZIII +10 ZIIII", r1.FarElement);
+        string node = one.Children.ElementAt(4).Summary;
+        Assert.Contains("at the first prime alone", node, StringComparison.Ordinal);
+        Assert.Contains("A far vector that certifies is +3 YZIII +10 ZIIII.", node, StringComparison.Ordinal);
+
+        var two = new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ", liftPrimes: 2).Read();
+        Assert.Equal((16, 16), (two.NearLifted, two.FarLifted));
+        Assert.Equal(D.PalindromeByCount, two.Verdict);
+
+        var all = new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ");
+        var r = all.Read();
+        Assert.Equal((16, 16), (r.NearLifted, r.FarLifted));
+        Assert.Equal(D.PalindromeByCount, r.Verdict);
         Assert.True(r.FarCertifies);
-        Assert.NotNull(r.FarElement);
-        Assert.Contains($"A far vector that certifies is {r.FarElement}.",
-            new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ").Children.ElementAt(4).Summary, StringComparison.Ordinal);
+        Assert.Null(r.FarElement);
+        Assert.Contains("reading up to 10 primes in all", all.Children.ElementAt(4).Summary, StringComparison.Ordinal);
+    }
+
+    // The lift's primes: the two primes of the upper bounds, then the eight primes just below the first, the list
+    // MirrorWorld's EndCount.LiftPrimes derives by the same rule (no test project references both MirrorWorld and
+    // Diagnostics, so no test sees both lists; compute/MirrorWorld/instruments/ENDCOUNT.md names this copy).
+    [Fact]
+    public void The_Lift_Primes_Are_The_Two_And_The_Eight_Below_The_First() =>
+        Assert.Equal(new[] { 998244353L, 1004535809L, 998244341L, 998244311L, 998244277L, 998244263L, 998244259L,
+                             998244251L, 998244227L, 998244209L }, PalindromeStringSpanWitness.LiftPrimes);
+
+    // The anchor rule on integer matrices built to reduce badly at one prime, each with the vectors kept below the
+    // budget at which its kernel first lifts in full and those kept at it. The one-row matrix (q, 1), kernel
+    // (−1, q): with q the first lift prime, that prime keeps the rank and only moves the pivot to the second column,
+    // so the second prime, of equal rank and an earlier pivot, becomes the anchor; with q the third lift prime, the
+    // first prime anchors and the third, whose pivot comes later, is skipped. Either way the rational −1/q, q near
+    // 10^9, lies past the bound √(m/2) of a modulus m of two primes (about 7.1·10^8) and inside that of three, so
+    // the vector lifts at a budget of four primes and not of three: of the four, one reduces badly and three build
+    // the modulus. The one-row matrix (p, 2p), p the first lift prime, vanishes there, so the second prime, of
+    // larger rank, becomes the anchor and (−2, 1) lifts at once; the two rows (p, 0, 1) and (0, p, 1), p the third
+    // lift prime, lose a rank there, a prime of smaller rank that is skipped, and (−1, −1, p) lifts at four. With
+    // an empty third column added to (q, 1), q the first lift prime, the bad first prime keeps (0, 0, 1), and the
+    // second prime, taking the anchor over, drops it before keeping it again, so it is kept once. With a third
+    // column 1 instead, the bad first prime keeps (0, −1, 1) and the second drops it, while the new anchor's
+    // vectors carry q: two and three primes keep fewer vectors than one, until four keep both.
+    [Fact]
+    public void A_Prime_That_Reduces_Badly_Hands_On_The_Anchor_Or_Is_Skipped()
+    {
+        long p0 = PalindromeStringSpanWitness.LiftPrimes[0], p2 = PalindromeStringSpanWitness.LiftPrimes[2];
+        var none = Array.Empty<long[]>();
+        var cases = new (List<Dictionary<int, long>> Cols, int First, long[][] Before, long[][] At)[]
+        {
+            (new() { new() { [0] = p0 }, new() { [0] = 1 } }, 4, none, new[] { new[] { -1L, p0 } }),
+            (new() { new() { [0] = p2 }, new() { [0] = 1 } }, 4, none, new[] { new[] { -1L, p2 } }),
+            (new() { new() { [0] = p0 }, new() { [0] = 2 * p0 } }, 2, none, new[] { new[] { -2L, 1 } }),
+            (new() { new() { [0] = p2 }, new() { [1] = p2 }, new() { [0] = 1, [1] = 1 } }, 4, none,
+                new[] { new[] { -1L, -1, p2 } }),
+            (new() { new() { [0] = p0 }, new() { [0] = 1 }, new() }, 4, new[] { new[] { 0L, 0, 1 } },
+                new[] { new[] { 0L, 0, 1 }, new[] { -1L, p0, 0 } }),
+        };
+        foreach (var (cols, first, before, at) in cases)
+        {
+            int rows = cols.Max(c => c.Count == 0 ? 0 : c.Keys.Max() + 1);
+            bool Exact(long[] v) => Enumerable.Range(0, rows).All(r =>
+                cols.Select((c, j) => (BigInteger)c.GetValueOrDefault(r) * v[j]).Aggregate(BigInteger.Zero, (a, x) => a + x).IsZero);
+            for (int budget = 1; budget < first; budget++)
+                Assert.Equal(before, PalindromeStringSpanWitness.LiftKernel(cols, budget, Exact));
+            Assert.Equal(at, PalindromeStringSpanWitness.LiftKernel(cols, first, Exact));
+        }
+        var fewer = new List<Dictionary<int, long>> { new() { [0] = p0 }, new() { [0] = 1 }, new() { [0] = 1 } };
+        bool OnFewer(long[] v) => (BigInteger)p0 * v[0] + v[1] + v[2] == 0;
+        Assert.Equal(new[] { new[] { 0L, -1, 1 } }, PalindromeStringSpanWitness.LiftKernel(fewer, 1, OnFewer));
+        for (int budget = 2; budget <= 3; budget++)
+            Assert.Empty(PalindromeStringSpanWitness.LiftKernel(fewer, budget, OnFewer));
+        Assert.Equal(new[] { new[] { -1L, p0, 0 }, new[] { -1L, 0, p0 } },
+            PalindromeStringSpanWitness.LiftKernel(fewer, 4, OnFewer));
     }
 
     // Class S of the N = 3 proposition with a planar field on d in docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, on the triangle of
@@ -294,6 +371,11 @@ public class PalindromeStringSpanWitnessTests
         Assert.Throws<ArgumentException>(() => new PalindromeStringSpanWitness(3, deph: "ZQZ"));
         Assert.Throws<ArgumentException>(() => new PalindromeStringSpanWitness(3, deph: "ZZ"));
         Assert.Throws<ArgumentException>(() => new PalindromeStringSpanWitness(3, topology: "star"));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PalindromeStringSpanWitness(3, liftPrimes: -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PalindromeStringSpanWitness(3, liftPrimes: 11));
+        var cols = new List<Dictionary<int, long>> { new() { [0] = 1 } };
+        Assert.Throws<ArgumentOutOfRangeException>(() => PalindromeStringSpanWitness.LiftKernel(cols, 0, _ => true));
+        Assert.Throws<ArgumentOutOfRangeException>(() => PalindromeStringSpanWitness.LiftKernel(cols, 11, _ => true));
         // one jump on twelve sites leaves 2^23 dark strings: refused, not enumerated
         Assert.Throws<InvalidOperationException>(() =>
             new PalindromeStringSpanWitness(12, deph: "Z" + new string('.', 11)).Read());

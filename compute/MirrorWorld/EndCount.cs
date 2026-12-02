@@ -1712,18 +1712,19 @@ public sealed class EndCount : GameObject
             return (acc.List, q - 2);
         }).List).ToArray();
 
-    /// <summary>A basis of the commutator's kernel on the dark (far = false) or lit (far = true) span,
+    /// <summary>Kernel vectors of the commutator on the dark (far = false) or lit (far = true) span,
     /// lifted from GF(p): the reduced-echelon basis at the first prime, one vector per free column; the
     /// same basis at further primes of LiftPrimes, combined by the Chinese remainder theorem, entry by
     /// entry lifted to the rationals by rational reconstruction and scaled to coprime integers, and KEPT
     /// only if it commutes with H exactly. A prime of larger rank, or of equal rank and earlier pivot
-    /// columns, becomes the anchor; a prime whose pivot columns come later is skipped (either way one of
-    /// the two reductions was bad, and the later profile is the bad one). Primes are added only until the vector passes, since the bound the
+    /// columns, becomes the anchor, the vectors kept so far dropped; any other prime whose pivot columns
+    /// differ, of smaller rank or of equal rank and later pivots, is skipped (the prime skipped, or the
+    /// anchor replaced, reduced badly). Primes are added only until every vector passes, since the bound the
     /// reconstruction needs grows with the vector's coefficients, not with the span. The kept vectors lie
     /// in the span and are independent (each carries its own free column), so their number is an exact
     /// LOWER bound on that end's count, whatever the primes did: a lift is a guess and the exact check
-    /// decides it. Empty past MaxLiftColumns. primes limits how many of LiftPrimes may be combined (all
-    /// by default, the reading the verdict takes; a smaller budget is read fresh, not cached).</summary>
+    /// decides it. Empty past MaxLiftColumns. primes limits how many of LiftPrimes the lift reads, in order
+    /// (all by default, the reading the verdict takes; a smaller budget is read fresh, not cached).</summary>
     public IReadOnlyList<IReadOnlyList<(string Letters, long Coefficient)>> LiftedKernel(bool far, int primes = 0)
     {
         if (primes < 0 || primes > LiftPrimes.Length) throw new ArgumentOutOfRangeException(nameof(primes));
