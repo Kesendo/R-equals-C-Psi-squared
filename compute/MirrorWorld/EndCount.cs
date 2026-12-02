@@ -37,8 +37,9 @@ namespace MirrorWorld;
 //
 // What is exact and what is a bound. A rank mod p can only DROP, so each nullity read here is an
 // UPPER bound on the rational one (the convention of Seed, Divisor and BlindSeat), the smallest over the primes
-// kept; since Lemma 3 puts dim W_ under dim N_, the readings by element and by count hold the far end against the
-// smaller of the two bounds, while the bounds printed and compared by the ranks are the nullities read. Two exact LOWER
+// kept. PalindromeByCount holds the far end's lifted lower bound against the near end's upper bound, since Lemma 3
+// puts dim W_ under dim N_; a lifted far vector that certifies is an invertible element whatever the bounds read; the
+// bounds printed and compared by the ranks are the nullities read. Two exact LOWER
 // bounds come from single strings: a dark string that commutes with every term of H lies in N_ (and
 // commuting with H is commuting term by term, since the products T·P cannot cancel), and a lit
 // string that does lies in W_ (and once one such lit string F exists, multiplying by F matches the
@@ -55,8 +56,9 @@ namespace MirrorWorld;
 // (the Python default also reads three, whose count grows as the cube of the jump count). Over EVERY word the condition is also
 // sufficient, the traces of all words fixing a finite-dimensional *-representation up to unitary
 // equivalence; a finite budget decides only when it fires. The lifted kernels (LiftedKernel) add exact lower
-// bounds and an element; only where none of these exact readings applies do the ranks decide, and then the
-// verdict says so.
+// bounds, at the near end also through a far vector's square that is not a multiple of the identity (NearWithSquares),
+// and the elements that certify (CertifyingFarElement); only where none of these exact readings applies do the ranks
+// decide, and then the verdict says so.
 //
 // An element found elsewhere can certify as well: CheckElement asks whether a real combination of
 // strings is lit, commutes with H and squares to a nonzero multiple of the identity, all in exact
@@ -1680,8 +1682,8 @@ public sealed class EndCount : GameObject
         BrokenByCount,        // exact: the far end's upper bound is below the near end's lower bound
         PalindromeByRank,     // the two upper bounds agree (a rank reading, not a certificate)
         BrokenByRank,         // the two upper bounds differ (a rank reading, not a certificate)
-        PalindromeByElement,  // exact: the far end's one kernel vector, lifted to the integers, certifies
-        PalindromeByCount,    // exact: the lower bounds with the lifted kernels meet the near end's upper bound at both ends
+        PalindromeByElement,  // exact: a far kernel vector, lifted to the integers, certifies
+        PalindromeByCount,    // exact: the far end's lower bound with the lifted kernel meets the near end's upper bound
     }
 
     public static bool IsPalindrome(Reading r) =>
@@ -1849,12 +1851,26 @@ public sealed class EndCount : GameObject
     }
 
     /// <summary>The exact lower bounds with the lifted kernels counted in: at each end the larger of
-    /// the single-string bound and the number of lifted vectors that passed the exact check.</summary>
+    /// the single-string bound and the number of lifted vectors that passed the exact check, and at the near
+    /// end at least 2 where a lifted far vector squares to an operator that is not a multiple of the identity
+    /// (NearWithSquares).</summary>
     public (int Near, int Far) LiftedLowerCounts()
     {
         var (n0, f0) = LowerCounts();
-        return (Math.Max(n0, LiftedKernel(far: false).Count), Math.Max(f0, LiftedKernel(far: true).Count));
+        int near = NearWithSquares(Math.Max(n0, LiftedKernel(far: false).Count), LiftedFarChecks().Any(c => c.SquareScalar.IsZero));
+        return (near, Math.Max(f0, LiftedKernel(far: true).Count));
     }
+
+    /// <summary>The near end's lower bound with the lifted far vectors' squares counted in. The square of an element
+    /// of W_ commutes with H and with every jump, so it lies in N_ (F158's proof: a product of two far elements lies at
+    /// the near end); one that is not a multiple of the identity lies there beside 1, and the near end holds at least
+    /// 2. A lifted far vector has integer coefficients on Pauli strings, so it is Hermitian and its square, W†W, is not
+    /// zero: a SquareScalar of zero (CheckElement) says exactly that the square is not a multiple of the identity.</summary>
+    public static int NearWithSquares(int near, bool squareOutside) => squareOutside ? Math.Max(near, 2) : near;
+
+    // the exact checks of the lifted far vectors, in the order LiftedKernel keeps them
+    IReadOnlyList<ElementCheck> LiftedFarChecks() => liftedFarChecks ??= LiftedKernel(far: true).Select(CheckElement).ToList();
+    IReadOnlyList<ElementCheck>? liftedFarChecks;
 
     /// <summary>When the smaller of the two upper bounds UpperCounts(primes) is 1, the far end's one lifted vector
     /// together with its exact check (lit, commuting with H, square a multiple of 1). Lemma 3 puts dim W_ under
@@ -1870,32 +1886,70 @@ public sealed class EndCount : GameObject
         return (k[0], CheckElement(k[0]));
     }
 
+    /// <summary>The first lifted far vector whose exact check certifies, with that check, or null where none does. It is
+    /// an invertible element of W_ (its inverse is itself divided by its square), so left multiplication carries N_ into
+    /// W_ one to one, and with Lemma 3 the two ends are equal: the palindrome holds whatever the bounds read. Where the
+    /// smaller of the two upper bounds is 1 the far end holds at most this one vector, and FarElement returns it as the
+    /// far end's only direction; elsewhere the far end can hold more. A vector whose square is not a multiple of the
+    /// identity is not thereby singular (on the three-site Heisenberg chain under Z on every site, XYY + YXY + YYX is a
+    /// far vector of determinant 9), so where none certifies nothing follows about an invertible element.</summary>
+    public (IReadOnlyList<(string Letters, long Coefficient)> Element, ElementCheck Check)? CertifyingFarElement()
+    {
+        var k = LiftedKernel(far: true);
+        var checks = LiftedFarChecks();
+        for (int i = 0; i < k.Count; i++)
+            if (checks[i].Certifies) return (k[i], checks[i]);
+        return null;
+    }
+
+    /// <summary>The readings by count and by element from one budget's upper bounds and the exact lower bounds with the
+    /// lifted kernels (LiftedLowerCounts), or null where they leave the row to the ranks, in this order: the far end's
+    /// upper bound below the near end's lower bound (BrokenByCount); a certifying lifted far vector where the smaller of
+    /// the two upper bounds is 1 (PalindromeByElement); the far end's lifted lower bound meeting the near end's upper
+    /// bound (PalindromeByCount: far >= liftFar = upNear >= near, and Lemma 3 puts far under near); a certifying lifted
+    /// far vector at any other bound (PalindromeByElement). Each reading is exact; the order only names which one
+    /// decided: where the smaller bound is 1 the element, elsewhere the count before any element. certifies says that
+    /// CertifyingFarElement found a vector.</summary>
+    public static Reading? ReadLifted(int upNear, int upFar, int liftNear, int liftFar, bool certifies) =>
+        upFar < liftNear ? Reading.BrokenByCount
+        : certifies && Math.Min(upNear, upFar) == 1 ? Reading.PalindromeByElement
+        : liftFar == upNear ? Reading.PalindromeByCount
+        : certifies ? Reading.PalindromeByElement
+        : null;
+
     /// <summary>The exact readings first (colouring, odd word, counts, the lifted kernels), the ranks
     /// only where none applies. With a colouring no word is read: F158 makes every odd word traceless
     /// then, so the budget would be spent to learn nothing (the tests hold the two against each other
-    /// instead). The readings by element and by count hold the far end against the smaller of the two upper
-    /// bounds, since Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read, a far bound above
+    /// instead). The readings with the lifted kernels are ReadLifted's: a lifted far vector that certifies is an
+    /// invertible element whatever the bounds read, and the count holds the far end's lifted lower bound against the
+    /// near end's upper bound, since
+    /// Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read, a far bound above
     /// the near one being an error of the primes and no evidence that the ends agree. lift = false skips the lifted
     /// kernels, leaving the single-string bounds. primes is the budget of the upper bounds, as in UpperCounts, and
     /// leaves the lift's own primes alone. An explicit budget is read as given; by default ModP's two primes are
-    /// read first and all of LiftPrimes only where the two leave the row to the ranks, which gives the full
-    /// budget's reading, since each reading by count or element is exact at any budget and a larger budget can only
-    /// lower the bounds (the tests hold the two against each other). Where the bounds are read, an upper bound
-    /// below a lower one would contradict the one-sidedness, and throws.</summary>
+    /// read first and all of LiftPrimes only where the two leave the row to the ranks or would read the element at a
+    /// bound above 1, which gives the full budget's reading, since a larger budget can only lower the bounds: a break
+    /// by count at two primes is one at the full budget; so is the element where the smaller bound is 1, which stays
+    /// 1, both ends holding a vector; and so is the count, which met the near bound with the far end's lifted count,
+    /// at least 2 there (at a near bound of 1 the element is read first), and keeps it. The element at a bound above
+    /// 1 is not: where two primes read the bounds too large, the full budget's bounds can drop to the lifted far
+    /// count, and the count meets them first (the tests hold the two against each other). Where the bounds are
+    /// read, an upper bound below a lower one would contradict the one-sidedness, and throws.</summary>
     public Reading Verdict(int maxPower = 4, int maxJumps = 1, bool lift = true, int primes = 0)
     {
         if (primes < 0 || primes > LiftPrimes.Length) throw new ArgumentOutOfRangeException(nameof(primes));
         var (loNear, loFar) = LowerCounts();
         if (loFar > 0) return Reading.PalindromeByColour;
         if (Word(maxPower, maxJumps) is not null) return Reading.BrokenByWord;
-        if (primes == 0 && Exact(ModP.Primes.Length) is { } early) return early;
+        if (primes == 0 && Exact(ModP.Primes.Length, early: true) is { } early) return early;
         int budget = primes == 0 ? LiftPrimes.Length : primes;
-        if (Exact(budget) is { } exact) return exact;
+        if (Exact(budget, early: false) is { } exact) return exact;
         var (upNear, upFar) = UpperCounts(budget);
         return upNear == upFar ? Reading.PalindromeByRank : Reading.BrokenByRank;
 
-        // the readings by count and by element at a budget of primes, or null where they leave the row to the ranks
-        Reading? Exact(int b)
+        // the readings by count and by element at a budget of primes, or null where they leave the row to the ranks;
+        // at the early stage the element at a bound above 1 waits for the full budget
+        Reading? Exact(int b, bool early)
         {
             var (upNear, upFar) = UpperCounts(b);
             if (upNear < loNear || upFar < loFar)
@@ -1908,10 +1962,8 @@ public sealed class EndCount : GameObject
             if (upNear < liftNear || upFar < liftFar)
                 throw new InvalidOperationException(
                     $"an upper bound fell below a lifted lower one (near {upNear} < {liftNear} or far {upFar} < {liftFar})");
-            if (upFar < liftNear) return Reading.BrokenByCount;
-            if (FarElement(b) is { Check.Certifies: true }) return Reading.PalindromeByElement;
-            if (liftNear == upNear && liftFar == upNear) return Reading.PalindromeByCount;   // far >= liftFar = near
-            return null;
+            var reading = ReadLifted(upNear, upFar, liftNear, liftFar, CertifyingFarElement() is not null);
+            return early && reading == Reading.PalindromeByElement && Math.Min(upNear, upFar) != 1 ? null : reading;
         }
     }
 }

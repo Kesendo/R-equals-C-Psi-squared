@@ -813,13 +813,15 @@ public class SextantTests
     }
 
     // The end count's line speaks in words and names its reading after them, for each of the five exact readings the
-    // sextant prints, compared as whole strings: the X + Y + Z pair of instruments/SEXTANT.md (fewer eigenvectors at
+    // sextant prints (the element in its form for a far end of one dimension; its other form, for a far end the bounds
+    // leave larger, none of these settings reaches), compared as whole strings: the X + Y + Z pair of instruments/SEXTANT.md (fewer eigenvectors at
     // -c than at 0), ZZ + IX with Z watched on site 0 and X on site 1, the X listed first and an idle X on site 0 before
     // both (the odd word H·IX, whose trace 4 EndCount gives; names read off the jumps in reverse would print ZI, names
     // that counted the idle jump while EndCount is handed the list without it would print XI, and a site printed as
     // the jump's place in that list would read 0), ZZ + XI with the watchings the other way round (the colouring XY),
     // the second and the fourth of the five palindromes outside the closure (one eigenvector at -c, an element, the
-    // second printed with signs and magnitudes) and -3XY - 2X with site 0 unwatched (the two counts, equal and exact;
+    // second printed with signs and magnitudes) and -3XY - 2X with site 0 unwatched (the far end counted exactly at the
+    // near end's upper bound;
     // with Z on site 0 counted as well, as a list that kept the idle jump would hand it to EndCount, the same H reads
     // BrokenByCount instead).
     [Fact]
@@ -852,7 +854,7 @@ public class SextantTests
              "F158, the end count: the eigenvectors of L at -c are the multiples of one operator W = -2XZZ - 4XYZ + 2XYY + XZY, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c (PalindromeByElement; c = 16" + Outside),
             (Sextant.Setting.Chain(2, new[] { ("XY", -3L), ("X", -2L) }, new[] { (0, Z, 0L), (1, Z, 3L) }),
              Sextant.Palindrome.Witnessed,
-             "F158, the end count: L has as many independent eigenvectors at -c as at 0, both counted exactly, so by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c (PalindromeByCount; c = 6" + Outside),
+             "F158, the end count: L has at least as many independent eigenvectors at -c, found and checked exactly, as an upper bound on their number at 0, and never more at -c than at 0 (F158's Lemma 3), so the two numbers are equal and by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c (PalindromeByCount; c = 6" + Outside),
         };
         foreach (var (setting, kind, detail) in cases)
         {

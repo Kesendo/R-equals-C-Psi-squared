@@ -2150,7 +2150,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "f138")
                 var up = e.UpperCounts();
                 var reading = e.Verdict();
                 string colouring = string.Join(" ", e.Colourings().Select(c => c.ToString(3)));
-                string element = reading == EndCount.Reading.PalindromeByElement && e.FarElement() is { } fe
+                string element = reading == EndCount.Reading.PalindromeByElement && e.CertifyingFarElement() is { } fe
                     ? string.Join(" ", fe.Element.Select(t => $"{(t.Coefficient > 0 ? "+" : "")}{t.Coefficient}{t.Letters}")) : "";
                 int moving = EndCount.IsPalindrome(reading) ? e.Symmetries().Count(g => g.MovesSites) : -1;
                 string field = string.Concat(fs.Select(f => f.Letter == '.' ? "." : (f.Sign > 0 ? "+" : "-") + f.Letter));
@@ -2171,7 +2171,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "f138")
 // Every pattern of one dephasing letter (or none) per site and one field letter (or none) per site on
 // a graph, by default the Heisenberg family of the main repo's twoend / twoendstrings witnesses (bonds 10
 // on XX, YY, ZZ, fields 3), otherwise the bond letters and magnitudes the options name: per row the counts, both bounds, the reading, the firing word and, on a row
-// read PalindromeByElement, the lifted far element. near_lo and far_lo are the single-string lower bounds
+// read PalindromeByElement, the far element read (CertifyingFarElement). near_lo and far_lo are the single-string lower bounds
 // only; a row read exactly by lifted vectors (PalindromeByCount) can show them below the upper bounds.
 // Rows are written as they are read. With
 // "dephased" only the patterns that dephase every site are read (3^N of the 4^N - 1), whose spans have
@@ -2264,7 +2264,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
                     symCount = syms.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     symMoving = syms.Count(g => g.MovesSites).ToString(System.Globalization.CultureInfo.InvariantCulture);
                 }
-                if (reading == EndCount.Reading.PalindromeByElement && e.FarElement() is { } fe)
+                if (reading == EndCount.Reading.PalindromeByElement && e.CertifyingFarElement() is { } fe)
                     element = string.Join(" ", fe.Element.Select(t => $"{(t.Coefficient > 0 ? "+" : "")}{t.Coefficient}{t.Letters}"));
                 lines[fc] = $"{sn},{stopo},{deph},{field},{e.DarkStrings().Count},{e.LitStrings().Count},{up.Near},{up.Far},{lo.Near},{lo.Far},{reading},{word?.Word ?? ""},{word?.TraceRe ?? 0},{word?.TraceIm ?? 0},{element},{word3?.Word ?? ""},{symCount},{symMoving},{explained}";
                 rowKeys.Add(reading.ToString());
@@ -2289,7 +2289,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
 // The setting line, read by EndCountOfLine as carrier reads it (Pauli jumps, Z by default, nonnegative rates, a jump at
 // rate zero no jump). Per line: the jumps as strings with c = 2·sigma, the sizes of the two spans, the two ends' bounds
 // and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for three of the
-// readings, their certificate: the colourings, the odd word with its trace, or the far element with its square. Everything
+// readings, their certificate: the colourings, the odd word with its trace, or a far element with its square. Everything
 // is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap is
 // refused like a malformed line, on the error stream with the exit code 2, and any other InvalidOperationException, the
 // sign of a broken invariant, is left to stop the run.
@@ -2324,7 +2324,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
                     lines.Add($"  odd word: Tr({word}) = {trace}");
                     break;
                 case EndCount.Reading.PalindromeByElement:
-                    var (element, check) = count.FarElement()!.Value;
+                    var (element, check) = count.CertifyingFarElement()!.Value;
                     lines.Add($"  far element: W = {Sextant.SumOfStrings(element)}, W·W = {check.SquareScalar}·I");
                     break;
             }

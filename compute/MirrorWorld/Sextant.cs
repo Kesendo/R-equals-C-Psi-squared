@@ -127,9 +127,12 @@ public sealed class Sextant : GameObject
             case EndCount.Reading.BrokenByCount:
                 return "an upper bound on the number of independent eigenvectors of L at -c lies below a lower bound on their number at 0, so L has fewer at -c than at 0, and by F158 the spectrum does not pair";
             case EndCount.Reading.PalindromeByElement:
-                return $"the eigenvectors of L at -c are the multiples of one operator W = {SumOfStrings(count.FarElement()!.Value.Element)}, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c";
+                string w = SumOfStrings(count.CertifyingFarElement()!.Value.Element);
+                return count.FarElement() is { Check.Certifies: true }
+                    ? $"the eigenvectors of L at -c are the multiples of one operator W = {w}, found and checked exactly, which commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c"
+                    : $"the operator W = {w}, an eigenvector of L at -c found and checked exactly, commutes with H, anticommutes with every jump at a nonzero rate and squares to a nonzero multiple of the identity, so rho -> W·rho carries L to -L^dagger - c";
             case EndCount.Reading.PalindromeByCount:
-                return "L has as many independent eigenvectors at -c as at 0, both counted exactly, so by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c";
+                return "L has at least as many independent eigenvectors at -c, found and checked exactly, as an upper bound on their number at 0, and never more at -c than at 0 (F158's Lemma 3), so the two numbers are equal and by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c";
             default:
                 throw new ArgumentOutOfRangeException(nameof(reading), reading, "only an exact reading reaches the decision");
         }

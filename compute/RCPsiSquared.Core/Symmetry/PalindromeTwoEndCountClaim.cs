@@ -227,7 +227,7 @@ public sealed class PalindromeTwoEndCountClaim : Claim
                          "invertible element of the far space and certifies the palindrome; a word with an odd " +
                          "number of jump letters and a nonzero trace rules it out (section (f5)). Where neither " +
                          "decides, each kernel basis lifted from GF(p) to the integers and kept only if it commutes " +
-                         "with H exactly gives exact lower bounds, and a lone far vector squaring to a nonzero " +
+                         "with H exactly gives exact lower bounds, and a lifted far vector squaring to a nonzero " +
                          "multiple of 1 an exact element. Live: inspect --root twoendstrings, which reads twoend " +
                          "beside itself at N <= 4 with Heisenberg bonds. With one jump on every site both ends " +
                          "become functions on " +

@@ -10,8 +10,11 @@ compute/MirrorWorld/EndCount.cs: the head comment (Lemma 1 on Pauli strings, the
 sets, every matrix entry plus or minus one coefficient of H, the counts as upper bounds and the single strings as
 exact lower bounds, the colouring, the odd word of F158 section (f5) ported from fw.odd_word_obstruction with one jump
 factor by default, the rates never entering, the words fenced at the door), Verdict and its order, the exact readings
-before the ranks, the upper bounds read at the ten LiftPrimes, the readings by element and by count holding the far
-end against the smaller bound (Lemma 3), the lifted kernels (MaxLiftColumns 1024), the span cap MaxSpanBits 16 on the
+before the ranks, the upper bounds read by default at ModP's two primes first and at the ten LiftPrimes only where the
+two leave the row to the ranks or would read the element at a bound above 1, the reading by count holding the far end's lifted lower
+bound against the near end's upper bound (Lemma 3), a certifying lifted far vector read at any bound
+(CertifyingFarElement, ReadLifted), the square of one that does not certify counted at the near end (NearWithSquares),
+the lifted kernels (MaxLiftColumns 1024), the span cap MaxSpanBits 16 on the
 free columns, 2N less the rank of the jumps, and MaxCoefficient 2^62 on each coefficient after merging.
 compute/MirrorWorld/Program.cs: the run modes endcount N, endcount sweep and endcount f138; endcount read reads the
 setting line through the conversion carrier uses and prints the demo's counts line, and the carrier modes read the
@@ -22,7 +25,10 @@ other families read exactly row by row (ZZ and XY bonds at three sites, one unde
 dephased against the complement connection, hopping bonds under Z up to N = 6), where the sweeps of the whole family
 at N = 4 and of parts of it at N = 5 that the README and CLAUDE.md name are the run mode's and not committed; the
 canonical chain to N = 10, 32 sites under X and Z light on every site, a span of exactly 2^16 accepted and of 2^17
-refused, F138's 78 rows as 72 by element and 6 by count, the router chains read by count, and the rank readings
+refused, F138's 78 rows as 72 by element and 6 by count, the router chains read by count, the readings with the
+lifted kernels on bounds as ReadLifted receives them, class S of the proof for one dephased seat, whose far vector's
+square is the near end's second direction, the default verdict reading the full budget's count where two primes read
+the near end too large, and the rank readings
 asserted with the lift off, and with it on at a smaller budget of primes in the tests of settings misread at two
 primes, of every prime of a budget reading a bound too large and of the primes reading the far end larger than the
 near one (that test with the lift off as well), the random draws skipping one where it comes; RunModesTests runs
@@ -59,7 +65,8 @@ wrapped coefficient read as Witnessed where the end count reads the odd word) an
 the span cap and a missing @FILE passing the catch, the catch narrowed to the cap; this page: a hazard of the ranks
 written as the instance that showed it, and the verdict's three weaknesses left to a landing of their own; the
 verdict's hardening, 78e4b8f7: a rank hazard named by one construction that meets it, and a bound used as evidence;
-and the end count's typed twin twoendstrings brought to the verdict's order). Adjacency:
+and the end count's typed twin twoendstrings brought to the verdict's order) and 2026-12-02 (the certificates the
+lifted kernels hold, read in both objects, and a default reading renamed by its two-prime stage). Adjacency:
 EndCount.SectorConnection and Theodolite.ReadSectors read one theorem and cite neither the other (named in
 THEODOLITE.md's record); the odd word beside F117's odd power sums of the centred generator, which the sextant's odd
 traces read (Hardness.OddPowerSums), their relation to the word called not worked out in EndCount's head comment;
@@ -68,7 +75,17 @@ anticommutes with every jump (an invertible element of the far end), not cited b
 experiments/ONE_NUCLEUS_TWO_BASES.md, The centre as a count, and F167, where this page's example with jump strings is
 the sodium nucleus's jump set without the jump ZZ under a splitting, read by the same count;
 docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, the proposition on the triangle's palindromic locus at N = 3 (live at inspect
-root trianglelocus), which decides this page's chain of three exactly; section (g) of F158's proof, a prime inflating
+root trianglelocus), which decides this page's chain of three exactly, and, in its section on the triangle with a
+planar field on d, class S, whose near end outside A holds 1 and 1_d ⊗ P_s; section (f11) of F158's proof puts the range
+projector of a singular Hermitian far element at the near end (its step 1) and names S's near end, and there the far
+element's square is a positive multiple of that projector, the square NearWithSquares counts; the colouring page's frame
+theorem (Beyond the colouring: the same string in another frame), whose proof squares a Hermitian far element into
+the near end (K² ∈ 𝒩), the same step; EndCount's Invertible, an exact
+one-sided test of invertibility (full rank modulo a prime) that GrammarElement asks, beside the verdict's element,
+which reads squares only (an invertible far vector can square to an operator that is not a multiple of the identity,
+as XYY + YXY + YYX does on the Heisenberg chain of three under Z light on every site), and
+experiments/THE_PAIRING_CONDITION.md, which decides invertibility inside the far end by random draws, a route the
+count does not take; section (g) of F158's proof, a prime inflating
 both ends at once (the proof's three-prime blocks reduce that residue), which a test's scaled setting constructs at
 two primes, where its congruent setting inflates the far end alone; F165 and F169, which the F158 entry names, the
 first read by ComplementConnection; the ledger entry of 2026-10-16, a left multiplication remembered as a right one.
@@ -76,7 +93,7 @@ For the bounds: Lemma 3's inequality is a check in simulations/f138_rank_criteri
 compute/ and simulations/ a minimum of the far and near counts is taken by this object and by the live witness
 twoendstrings alone, the witness reading its upper bounds at two primes and its readings in this object's order, with
 Lemma 3 in the same two places; twoend ranks L at two primes, and f158_end_count.py names an element whatever the far
-dimension. Copies of the primes the verdict's hardening (78e4b8f7) touched, beside the README's EndCount row and two
+dimension, the verdict one only where neither a colouring nor, at a bound above 1, the count comes first. Copies of the primes the verdict's hardening (78e4b8f7) touched, beside the README's EndCount row and two
 sentences of F158's proof:
 ModP.cs's head comment and the README's ModP row (one prime list, which EndCount's ten extend), and the gates of
 docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, which hold the local system's two primes against the end
@@ -112,20 +129,20 @@ The setting, two lines, and for three of the readings a third:
 ```
 
 - **The jumps**, as the Pauli strings the count takes (`jump` where there is one), the one-site jumps site by site and then the jump strings, with c, and the sizes of the two spans. Conjugation by a jump sends every Pauli string to plus or minus itself, so the near end lies in the span of the dark strings and the far end in that of the lit ones, each the kernel of the commutator with H on its span (the second corollary to [F158's Lemma 1](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). There can be no lit string at all, and then the far end is empty. Dark and lit name strings here, and the far end is the spectrum's end at −c, not the glossary's far end of a mode's lifetime, where a dark mode lasts longest.
-- **The counts**: near, the dimension of the near end, and far, that of the far end. First upper bounds, ranks taken modulo ten primes, 998244353, 1004535809 and the eight primes just below the first, the smallest count kept (a rank modulo a prime can only drop, so a count read there can only rise); then two exact lower bounds, from single strings (a dark or lit string that commutes with every Pauli string of H is an eigenvector on its own) and with the lifted kernels (a basis of each kernel read at the primes and carried to the integers by rational reconstruction over up to ten of them, each vector kept only where it commutes with H exactly; a span past 1024 strings is not lifted, so readings 4 and 5 below need a span of at most 1024). Then the reading, and whether it is exact.
-- **The certificate**, for three readings: the colourings, up to eight of them, for PalindromeByColour; the odd word and its trace for BrokenByWord; the far element W and its square for PalindromeByElement.
+- **The counts**: near, the dimension of the near end, and far, that of the far end. First upper bounds, ranks taken modulo ten primes, 998244353, 1004535809 and the eight primes just below the first, the smallest count kept (a rank modulo a prime can only drop, so a count read there can only rise); then two exact lower bounds, from single strings (a dark or lit string that commutes with every Pauli string of H is an eigenvector on its own) and with the lifted kernels (a basis of each kernel read at the primes and carried to the integers by rational reconstruction over up to ten of them, each vector kept only where it commutes with H exactly, and at the near end at least 2 where a kept far vector squares to an operator that is not a multiple of the identity, since the square of an element of the far end lies in the near end, there beside the identity; a span past 1024 strings is not lifted, so readings 4 and 5 below need a span of at most 1024). Then the reading, and whether it is exact.
+- **The certificate**, for three readings: the colourings, up to eight of them, for PalindromeByColour; the odd word and its trace for BrokenByWord; a far element W and its square for PalindromeByElement.
 
-The readings, in the order the count tries them (`EndCount.Verdict`); the first that applies is the reading. By [F158's Lemma 3](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) the far end is never the larger of the two, so the near end's upper bound bounds the far end too: reading 4 asks the smaller of the two bounds to be 1, so that the far end is the multiples of W, and reading 5 asks the lifted kernels to meet the near end's bound at both ends. The rank readings compare the two bounds as the primes read them:
+The readings, in the order the count tries them (`EndCount.Verdict`); the first that applies is the reading, except that where the smaller of the two upper bounds is not 1, reading 4 is tried after reading 5. By [F158's Lemma 3](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) the far end is never the larger of the two, so the near end's upper bound bounds the far end too: reading 5 asks the far end's lower bound with the lifted kernel to meet the near end's upper bound, which pins both ends to that number. The vector W of reading 4 is an invertible element of the far end whatever the bounds read; where the smaller of the two bounds is 1, the far end is the multiples of W. The rank readings compare the two bounds as the primes read them:
 
 | | reading | when | it says |
 |---|---|---|---|
 | 1 | PalindromeByColour | some lit string commutes with every Pauli string of H, a colouring | pairs, exact |
 | 2 | BrokenByWord | the trace of one of the words H^k·A, k up to 4 and A a jump, is not zero | does not pair, exact |
-| 3 | BrokenByCount | the far end's upper bound lies below the near end's lower bound | does not pair, exact |
-| 4 | PalindromeByElement | the smaller of the two upper bounds is 1, and the far end's lifted vector W is lit, commutes with H and squares to a nonzero multiple of the identity | pairs, exact |
-| 5 | PalindromeByCount | at both ends the lower bound with the lifted kernels meets the near end's upper bound | pairs, exact |
+| 3 | BrokenByCount | the far end's upper bound lies below a lower bound of the near end's | does not pair, exact |
+| 4 | PalindromeByElement | a lifted far vector W is lit, commutes with H and squares to a nonzero multiple of the identity | pairs, exact |
+| 5 | PalindromeByCount | the far end's lower bound with the lifted kernel meets the near end's upper bound | pairs, exact |
 | 6 | BrokenByRank | the two upper bounds differ | evidence that it does not pair, where the far bound lies below the near one; a far bound above the near one is an error of the primes, and the reading says nothing there |
-| 7 | PalindromeByRank | the two upper bounds agree, and they are not both met | evidence that it pairs |
+| 7 | PalindromeByRank | the two upper bounds agree | evidence that it pairs |
 
 A colouring G is an invertible element of the far end, so ρ ↦ G·ρ carries L to −L† − c; so does W. A palindrome read by count names no element, though by F158's Lemma 3 the far end then holds an invertible one. Under one-site jumps the colourings are those of [the palindrome as a colouring](../../../experiments/THE_PALINDROME_AS_A_COLOURING.md#the-colouring), a letter on each site that anticommutes with every jump there, any letter or I on a site without one, commuting with every Pauli string of H; with jump strings, lit means anticommuting with each jump as a whole string, which a string can do while one of its letters commutes with the jump's letter on that site (an example below). Where the spectrum pairs, every word in H and the jumps (a product of them in any order) with an odd number of jump factors is traceless, since an invertible element of the far end commutes with H and anticommutes with every jump ([§(f5) of F158's proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)); a nonzero trace, exact over the Gaussian integers, is a no at every positive rate. The count reads the words H^k·A for k up to 4 and every jump A, one jump factor each. Over every word the condition is also sufficient; a finite budget decides only where it fires. The rank readings are evidence at most (under "Inputs from measurements", the point on large coefficients).
 
@@ -156,7 +173,7 @@ The other exact readings, each a real run:
   near 4, far 4 (upper bounds; exact lower bounds 4, 0 from single strings, 4, 4 with the lifted kernels); PalindromeByCount (exact)
 ```
 
-A Heisenberg pair with the field −5 along Z on both sites: the first odd word with a nonzero trace in the count's order, H times the jump on site 0, has the trace 2²·(−5), the field's coefficient on a site with Z light ([F158, §(f5)](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). The decay rates alone, the real parts, still pair here, as that section notes for Heisenberg under a uniform field; the count answers for the complex spectrum. A field along a site's own jump letter breaks the pairing so, by the same word, which makes the answer depend on the frame H is written in ([the sextant's page](SEXTANT.md#inputs-from-measurements), under "Frequencies"). The pair under X, Y and Z light on both sites: only the identity commutes with all six jumps, and no string anticommutes with them all, so the far end is empty. The Heisenberg chain of three sites with Z light on the middle site and the fields X on site 0 and Y on site 2: one eigenvector at each end, the far one W, eight strings found and checked exactly, the element the sextant prints for this setting ([its page](SEXTANT.md#inputs-from-measurements), under "Equal inputs"). The golden window's chain, the terms XZX + XZY + YZX on every three neighbouring sites of the open chain under Z light: no Pauli string is a colouring, and four vectors lifted and checked at each end meet the upper bounds, so the count decides and prints no element. [The golden router](../../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md) (F116) holds one, the operator its map makes of the identity, a product over the sites of a = φ·X + Y and b = X − φ·Y in the rhythm a, a, b, b down the chain, φ the golden ratio; each factor squares to (1 + φ²) times the identity, so the column is invertible, and it is no integer sum of strings (the tests check its two integer parts, lit and commuting with H). The colouring page reads it as a colouring with colours on a circle ([colours on the circle](../../../experiments/THE_PALINDROME_AS_A_COLOURING.md#colours-on-the-circle-the-golden-router)), letters n·σ that are not Pauli letters; the count looks for colourings among the Pauli strings only.
+A Heisenberg pair with the field −5 along Z on both sites: the first odd word with a nonzero trace in the count's order, H times the jump on site 0, has the trace 2²·(−5), the field's coefficient on a site with Z light ([F158, §(f5)](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). The decay rates alone, the real parts, still pair here, as that section notes for Heisenberg under a uniform field; the count answers for the complex spectrum. A field along a site's own jump letter breaks the pairing so, by the same word, which makes the answer depend on the frame H is written in ([the sextant's page](SEXTANT.md#inputs-from-measurements), under "Frequencies"). The pair under X, Y and Z light on both sites: only the identity commutes with all six jumps, and no string anticommutes with them all, so the far end is empty. The Heisenberg chain of three sites with Z light on the middle site and the fields X on site 0 and Y on site 2: one eigenvector at each end, the far one W, eight strings found and checked exactly, the element the sextant prints for this setting ([its page](SEXTANT.md#inputs-from-measurements), under "Equal inputs"). The golden window's chain, the terms XZX + XZY + YZX on every three neighbouring sites of the open chain under Z light: no Pauli string is a colouring, and four vectors lifted and checked at each end meet the upper bounds; the far end's four meet the near end's upper bound, so the count decides and prints no element. [The golden router](../../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md) (F116) holds one, the operator its map makes of the identity, a product over the sites of a = φ·X + Y and b = X − φ·Y in the rhythm a, a, b, b down the chain, φ the golden ratio; each factor squares to (1 + φ²) times the identity, so the column is invertible, and it is no integer sum of strings (the tests check its two integer parts, lit and commuting with H). The colouring page reads it as a colouring with colours on a circle ([colours on the circle](../../../experiments/THE_PALINDROME_AS_A_COLOURING.md#colours-on-the-circle-the-golden-router)), letters n·σ that are not Pauli letters; the count looks for colourings among the Pauli strings only.
 
 Jump strings go in as on the sextant's line. H = ZZ with X light at rate 7 and Y light at rate 11 on site 0 and the jump strings ZX and ZY at the rates 3 and 5, and the same without the strings:
 
@@ -188,6 +205,7 @@ ZZ anticommutes with ZX and with ZY as whole strings, though its letter Z on sit
 - **A negative rate.** It is refused. A rate of 0 is no refusal but another setting, with its jump gone (the sextant's page, under "A zero rate is another setting"), and a setting with no jump left is refused, where the sextant witnesses it with c = 0.
 - **A part.** A spectrum that pairs only in part reads as not pairing ([§(f11) of F158's proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)).
 - **An element, every time.** A palindrome read by count, or by the ranks, comes without one.
+- **Every invertible element.** A lifted far vector qualifies as an element only where it squares to a nonzero multiple of the identity. One that is invertible with another square is not read as one, nor is an invertible combination of lifted vectors: on the Heisenberg chain of three under Z light on every site, XYY + YXY + YYX lies in the far end with determinant 9 and a square that is not a multiple of the identity (that row pairs by its colourings XXX and YYY). [The pairing condition](../../../experiments/THE_PAIRING_CONDITION.md) decides invertibility inside a subspace by random draws; the count does not.
 - **Proof from ranks.** PalindromeByRank and BrokenByRank are evidence at most.
 - **Eigenvalues, and the real parts alone.** It computes no eigenvalue, and every answer is about the complex spectrum.
 - **How far from pairing.** A no gives no distance: it says nothing about how near the spectrum comes to pairing.

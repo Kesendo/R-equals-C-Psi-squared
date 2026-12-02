@@ -36,10 +36,14 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// <para>One property is stated rather than gated: keeping the smaller nullity over TWO primes.
 /// On every row tried here the two primes agree, no row was found that reduces badly at one prime,
 /// and a witness reading only the first prime passes these tests, as MirrorWorld's CollisionGap
-/// records for its own second prime. The order of the readings, and Lemma 3's place in them, matter
+/// records for its own second prime. The order of the readings changes whether a row reads as pairing
 /// only where both primes read a bound too large; the Hamiltonian's coefficients are fixed (bonds 10,
-/// fields 3), so no such row can be built by choosing them, and both are held on the bounds as the
-/// decision receives them (The_Exact_Readings_Come_Before_The_Ranks).</para></summary>
+/// fields 3), so no such row can be built by choosing them, and the order is held on the bounds as the
+/// decision receives them (The_Exact_Readings_Come_Before_The_Ranks), where it also names which exact
+/// reading decides where two apply. Lemma 3's place in the count, the element at a bound
+/// above 1 and a far vector's square at the near end decide also where a lift falls short of its kernel
+/// on bounds the primes read right, the element on a row of these families
+/// (A_Row_The_Lift_At_One_Prime_Leaves_Short).</para></summary>
 public class PalindromeStringSpanWitnessTests
 {
     [Theory]
@@ -129,7 +133,7 @@ public class PalindromeStringSpanWitnessTests
         var got = pairs.FarElement!.Split(' ').Chunk(2).Select(c => $"{c[0]} {c[1]}").ToArray();
         Assert.True(got.SequenceEqual(predicted) || got.SequenceEqual(flipped), pairs.FarElement);
         var node = new PalindromeStringSpanWitness(3, ".X.", "Y.Z").Children.ElementAt(3).Summary;
-        Assert.Contains("PalindromeByElement: the far end's one lifted vector", node, StringComparison.Ordinal);
+        Assert.Contains("PalindromeByElement: a lifted far vector squares to a nonzero multiple of 1", node, StringComparison.Ordinal);
     }
 
     // Every row of the N = 3 chain family at each bond set (a dephasing letter or none per site, at least
@@ -158,8 +162,8 @@ public class PalindromeStringSpanWitnessTests
         Assert.Equal(word, verdicts.Count(v => v == D.BrokenByWord));
     }
 
-    // A row the count decides, at ZZ bonds: no colouring, and the lower bounds with the lifted vectors meet
-    // the near end's upper bound of two at both ends.
+    // A row the count decides, at ZZ bonds: no colouring, and the far end's lower bound with the lifted vectors
+    // meets the near end's upper bound of two, the near end's lifted bound being two as well.
     [Fact]
     public void A_ZZ_Row_Pairs_By_The_Lifted_Count()
     {
@@ -188,8 +192,9 @@ public class PalindromeStringSpanWitnessTests
     }
 
     // A row the lift at one prime leaves short: at ZZ bonds on five sites one of the far end's sixteen kernel
-    // vectors does not survive the lift, the far end keeps fifteen against its upper bound of sixteen, and
-    // the ranks decide.
+    // vectors does not survive the lift, the far end keeps fifteen against its upper bound of sixteen, so the
+    // count does not decide, and a kept vector squaring to a nonzero multiple of 1, an invertible far element,
+    // does.
     [Fact]
     public void A_Row_The_Lift_At_One_Prime_Leaves_Short()
     {
@@ -197,31 +202,73 @@ public class PalindromeStringSpanWitnessTests
         Assert.Equal((512, 512), (r.DarkStrings, r.LitStrings));
         Assert.Equal((16, 16), (r.NearUpper, r.FarUpper));
         Assert.Equal((16, 15), (r.NearLifted, r.FarLifted));
-        Assert.Equal(D.PalindromeByRank, r.Verdict);
+        Assert.Equal(D.PalindromeByElement, r.Verdict);
+        Assert.True(r.FarCertifies);
+        Assert.NotNull(r.FarElement);
+        Assert.Contains($"A far vector that certifies is {r.FarElement}.",
+            new PalindromeStringSpanWitness(5, "X....", "YZXYX", bonds: "ZZ").Children.ElementAt(4).Summary, StringComparison.Ordinal);
+    }
+
+    // Class S of the N = 3 proposition with a planar field on d in docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, on the triangle of
+    // this witness's families: Z light on site 0 (d), the field X there and Y on sites 1 and 2 (u, v), every bond
+    // Heisenberg. The far end is the multiples of X_d ⊗ (σ_u·σ_v − 1), singular, so the lifted vector does not certify,
+    // and the near end holds 1 and σ_u·σ_v, the second direction being that vector's square up to its identity part.
+    [Fact]
+    public void Class_S_Lifts_A_Far_Vector_That_Does_Not_Certify()
+    {
+        var r = new PalindromeStringSpanWitness(3, "Z..", "XYY", "complete").Read();
+        Assert.Equal((2, 1), (r.NearUpper, r.FarUpper));
+        Assert.Equal((1, 0), (r.NearLower, r.FarLower));
+        Assert.Equal((2, 1), (r.NearLifted, r.FarLifted));
+        Assert.False(r.FarCertifies);
+        var predicted = new[] { "-1 XII", "+1 XXX", "+1 XYY", "+1 XZZ" };
+        var flipped = predicted.Select(t => (t[0] == '+' ? "-" : "+") + t[1..]).ToArray();
+        var got = r.FarElement!.Split(' ').Chunk(2).Select(c => $"{c[0]} {c[1]}").ToArray();
+        Assert.True(got.SequenceEqual(predicted) || got.SequenceEqual(flipped), r.FarElement);
+        Assert.Equal(D.BrokenByCount, r.Verdict);
     }
 
     // The decision on bounds as it receives them. In the first four rows both primes read a bound too large,
     // which this witness takes no coefficients to build (the first, third and fourth are the bounds of
     // MirrorWorld's constructed settings, EndCountTests,
     // Where_The_Primes_Read_The_Far_End_Larger_Lemma_3_Holds_It_At_The_Near_Bound): the element and the count
-    // decide before the ranks, and the ranks read the bounds as read. The next two hold the conditions the
-    // code reads: the count does not fire where the far end meets only its own bound, and the element is
-    // read only where the smaller bound is 1, the end count's condition. The last three are the ordinary
-    // kinds.
+    // decide before the ranks, and the ranks read the bounds as read. The next four hold what the code reads:
+    // the count fires where the far end's lifted bound meets the near end's upper bound, the near lift short of
+    // it, and not where the far end meets only its own bound; a certifying far vector at a bound above 1
+    // decides after the count, which keeps every row it meets. Every row is consistent with F158: a certifying
+    // vector only on a row that pairs, and a lifted far vector that does not certify squaring to an operator
+    // that is not a multiple of 1, so nearLift holds that square (NearWithSquares). The last three are the
+    // ordinary kinds.
     [Theory]
-    //          nearUp farUp farLo word   nearLift farLift element  verdict
-    [InlineData(1,     2,    0,    false, 1,       1,      true,    D.PalindromeByElement)]  // the far end read larger
-    [InlineData(2,     1,    0,    false, 1,       1,      true,    D.PalindromeByElement)]  // the near end read larger
-    [InlineData(4,     8,    0,    false, 4,       4,      false,   D.PalindromeByCount)]    // beside a free site
-    [InlineData(1,     2,    0,    false, 1,       0,      false,   D.BrokenByRank)]         // broken, far read larger
-    [InlineData(2,     1,    0,    false, 1,       1,      false,   D.BrokenByRank)]         // far end meets only its own bound
-    [InlineData(2,     2,    0,    false, 1,       1,      true,    D.PalindromeByRank)]     // no bound of 1
-    [InlineData(2,     1,    0,    false, 2,       1,      false,   D.BrokenByCount)]
-    [InlineData(4,     4,    2,    false, 2,       2,      false,   D.PalindromeByColour)]
-    [InlineData(4,     0,    0,    true,  4,       0,      false,   D.BrokenByWord)]
+    //          nearUp farUp farLo word   nearLift farLift certifies verdict
+    [InlineData(1,     2,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the far end read larger
+    [InlineData(2,     1,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the near end read larger
+    [InlineData(4,     8,    0,    false, 4,       4,      true,     D.PalindromeByCount)]    // beside a free site
+    [InlineData(1,     2,    0,    false, 1,       0,      false,    D.BrokenByRank)]         // broken, far read larger
+    [InlineData(3,     3,    0,    false, 2,       3,      false,    D.PalindromeByCount)]    // the near lift short
+    [InlineData(3,     2,    0,    false, 2,       2,      false,    D.BrokenByRank)]         // far end meets only its own bound
+    [InlineData(2,     2,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the element at a bound above 1
+    [InlineData(3,     3,    0,    false, 3,       3,      true,     D.PalindromeByCount)]    // the count before it
+    [InlineData(2,     1,    0,    false, 2,       1,      false,    D.BrokenByCount)]
+    [InlineData(4,     4,    2,    false, 2,       2,      false,    D.PalindromeByColour)]
+    [InlineData(4,     0,    0,    true,  4,       0,      false,    D.BrokenByWord)]
     public void The_Exact_Readings_Come_Before_The_Ranks(int nearUp, int farUp, int farLo, bool word, int nearLift,
-                                                          int farLift, bool element, D verdict) =>
-        Assert.Equal(verdict, PalindromeStringSpanWitness.Decide(nearUp, farUp, farLo, word, nearLift, farLift, element));
+                                                          int farLift, bool certifies, D verdict) =>
+        Assert.Equal(verdict, PalindromeStringSpanWitness.Decide(nearUp, farUp, farLo, word, nearLift, farLift, certifies));
+
+    // A lifted far vector whose square is not a multiple of 1 puts that square at the near end beside 1: with the
+    // far end read at one dimension the row breaks, where a near lift keeping 1 alone would leave it to the ranks.
+    // No row of these tests has a near lift short of a far square, so the square is held here on bounds, and its place
+    // in Read on no row.
+    [Fact]
+    public void A_Far_Square_Counts_At_The_Near_End()
+    {
+        Assert.Equal(2, PalindromeStringSpanWitness.NearWithSquares(1, squareOutside: true));
+        Assert.Equal(1, PalindromeStringSpanWitness.NearWithSquares(1, squareOutside: false));
+        Assert.Equal(3, PalindromeStringSpanWitness.NearWithSquares(3, squareOutside: true));
+        Assert.Equal(D.BrokenByCount, PalindromeStringSpanWitness.Decide(2, 1, 0, false,
+            PalindromeStringSpanWitness.NearWithSquares(1, squareOutside: true), 1, false));
+    }
 
     [Fact]
     public void Exactness_Is_Labelled_Per_Decision()

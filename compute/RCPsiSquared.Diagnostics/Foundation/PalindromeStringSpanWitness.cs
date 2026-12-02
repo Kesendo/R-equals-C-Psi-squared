@@ -38,10 +38,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// of at most <see cref="MaxLiftColumns"/> strings, to the integers by rational reconstruction and every
 /// vector kept only if it commutes with H exactly; the
 /// kept vectors are exact lower bounds too, so a far upper bound below the lifted near count rules the
-/// palindrome out. A lifted far vector squaring to a nonzero multiple of 1 certifies the palindrome,
-/// and is read as the element where the smaller of the two upper bounds is 1, Lemma 3 putting the far
-/// end under the near one so that the far end is then its multiples; and the lower bounds with the
-/// lifted kernels, meeting the near end's upper bound at both ends, certify it. Only
+/// palindrome out, and a lifted far vector whose square is not a multiple of 1 puts that square at the
+/// near end beside 1 (a product of two far elements commutes with H and with every jump), so the near end
+/// then holds at least two. A lifted far vector squaring to a nonzero multiple of 1 is an invertible far
+/// element and certifies the palindrome at any bound: where the smaller of the two upper bounds is 1 it is
+/// read before the count, Lemma 3 putting the far end under the near one so that the far end is then its
+/// multiples, and elsewhere after it; and the far end's lower bound with the lifted kernel, meeting the
+/// near end's upper bound, certifies it, the near end lying between the two (Lemma 3 below, the rank above). Only
 /// where none of these readings applies do the two ranks decide, comparing the two upper bounds as
 /// read: a rank reading is evidence at most, and none where the far bound lies above the near one,
 /// which Lemma 3 rules out for the rational counts. The verdict says which reading decided
@@ -191,10 +194,9 @@ public sealed class PalindromeStringSpanWitness : IInspectable
         BrokenByCount,        // exact: the far upper bound is below a near lower bound
         PalindromeByRank,     // no exact reading applies, and the two upper bounds agree
         BrokenByRank,         // no exact reading applies, and the two upper bounds differ
-        PalindromeByElement,  // exact: the smaller upper bound is 1 and the far end's one lifted kernel vector
-                              // squares to a nonzero multiple of 1
-        PalindromeByCount,    // exact: the lower bounds with the lifted kernels meet the near end's upper bound at
-                              // both ends, and Lemma 3 puts the far end under the near one
+        PalindromeByElement,  // exact: a lifted far kernel vector squares to a nonzero multiple of 1
+        PalindromeByCount,    // exact: the far end's lower bound with the lifted kernel meets the near end's upper
+                              // bound, and Lemma 3 puts the far end under the near one
     }
 
     public static bool IsExact(Decision d) =>
@@ -208,14 +210,15 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     /// <summary>The largest span whose kernel is lifted; the elimination is dense.</summary>
     public const int MaxLiftColumns = 1024;
 
-    /// <summary>What one inspect recomputes. Every field is a live number.</summary>
+    /// <summary>What one inspect recomputes. Every field is a live number; FarCertifies says that some lifted far
+    /// vector squares to a nonzero multiple of 1.</summary>
     public sealed record Reading(
         int DarkStrings, int LitStrings,
         int NearUpper, int FarUpper, int NearLower, int FarLower,
         IReadOnlyList<string> Colourings,
         string? Word, GaussianInteger WordTrace,
         int NearLifted, int FarLifted, string? FarElement,
-        Decision Verdict);
+        Decision Verdict, bool FarCertifies);
 
     private Reading? _reading;
 
@@ -243,39 +246,49 @@ public sealed class PalindromeStringSpanWitness : IInspectable
         var nearKernel = undecided && _lift ? LiftedKernel(dark, dc) : new List<Dictionary<PauliMask, long>>();
         var farKernel = undecided && _lift ? LiftedKernel(lit, lc) : new List<Dictionary<PauliMask, long>>();
         int nearLift = Math.Max(nearLo, nearKernel.Count), farLift = Math.Max(farLo, farKernel.Count);
+        var farSquares = farKernel.Select(Square).ToList();
+        nearLift = NearWithSquares(nearLift, farSquares.Any(LeavesTheIdentity));
         if (nearUp < nearLift || farUp < farLift)
             throw new InvalidOperationException(
                 $"an upper bound fell below a lifted lower one (near {nearUp} < {nearLift} or far {farUp} < {farLift})");
-        bool farElement = farKernel.Count == 1 && SquareIsNonzeroScalar(farKernel[0]);
-        Decision verdict = Decide(nearUp, farUp, farLo, word is not null, nearLift, farLift, farElement);
+        bool farCertifies = farSquares.Any(IsNonzeroScalar);
+        Decision verdict = Decide(nearUp, farUp, farLo, word is not null, nearLift, farLift, farCertifies);
         // the far end's one lifted vector, printed where the smaller upper bound holds the far end to one
-        // dimension (the near one through Lemma 3)
-        string? element = Math.Min(nearUp, farUp) == 1 && farKernel.Count == 1 ? Format(farKernel[0]) : null;
+        // dimension (the near one through Lemma 3), and elsewhere the first certifying one where the verdict
+        // reads it
+        string? element = Math.Min(nearUp, farUp) == 1 && farKernel.Count == 1 ? Format(farKernel[0])
+            : verdict == Decision.PalindromeByElement ? Format(farKernel[farSquares.FindIndex(IsNonzeroScalar)]) : null;
         return _reading = new Reading(dark.Count, lit.Count, nearUp, farUp, nearLo, farLo,
-            colourings.Select(c => c.ToString(_n)).ToList(), word, trace, nearLift, farLift, element, verdict);
+            colourings.Select(c => c.ToString(_n)).ToList(), word, trace, nearLift, farLift, element, verdict, farCertifies);
     }
 
     /// <summary>The verdict from what one reading computed, in the order of the head comment: a colouring,
-    /// an odd word, a far upper bound below the near lower bound (single strings and lifted vectors alike),
-    /// the far element and the lifted counts, and the two ranks only where none of these applies. The
-    /// element is read where the smaller of the two upper bounds is 1, where Lemma 3, the far end under the
-    /// near one, makes the far end the multiples of the one lifted vector; the count asks the lower bounds
-    /// with the lifted kernels to meet the NEAR end's upper bound at both ends; the ranks compare the two
-    /// bounds as read. nearLift and farLift are the exact lower bounds with the
-    /// lifted kernels counted in (the single-string ones where nothing was lifted), and farElement says
-    /// that the far end's lifted kernel is one vector squaring to a nonzero multiple of 1. No flag for the
-    /// lift is needed: where no colouring was found the single strings put nothing at the far end, so
-    /// farLift reaches the near upper bound, which the identity (dark and commuting with H) keeps at 1 or
-    /// more, only through lifted vectors.</summary>
+    /// an odd word, a far upper bound below the near lower bound (single strings, lifted vectors and a far
+    /// vector's square alike), the far element where the smaller of the two upper bounds is 1, the count,
+    /// the far element at any other bound, and the two ranks only where none of these applies. Where the
+    /// smaller bound is 1, Lemma 3, the far end under the near one, makes the far end the multiples of the
+    /// one lifted vector; the count asks the far end's lower bound with the lifted kernel to meet the NEAR
+    /// end's upper bound (far >= farLift = nearUp >= near >= far); the ranks compare the two bounds as read.
+    /// nearLift and farLift are the exact lower bounds with the lifted kernels counted in (the single-string
+    /// ones where nothing was lifted), nearLift at least 2 where a lifted far vector's square is not a
+    /// multiple of 1, and farCertifies says that some lifted far vector squares to a nonzero multiple of 1,
+    /// an invertible far element. No flag for the lift is needed: where no colouring was found the single
+    /// strings put nothing at the far end, so farLift reaches the near upper bound, which the identity (dark
+    /// and commuting with H) keeps at 1 or more, only through lifted vectors.</summary>
     internal static Decision Decide(int nearUp, int farUp, int farLo, bool word, int nearLift, int farLift,
-                                    bool farElement) =>
+                                    bool farCertifies) =>
         farLo > 0 ? Decision.PalindromeByColour
         : word ? Decision.BrokenByWord
         : farUp < nearLift ? Decision.BrokenByCount
-        : farElement && Math.Min(nearUp, farUp) == 1 ? Decision.PalindromeByElement
-        : nearLift == nearUp && farLift == nearUp ? Decision.PalindromeByCount   // far >= farLift = near >= far
+        : farCertifies && Math.Min(nearUp, farUp) == 1 ? Decision.PalindromeByElement
+        : farLift == nearUp ? Decision.PalindromeByCount   // far >= farLift = nearUp >= near >= far
+        : farCertifies ? Decision.PalindromeByElement
         : nearUp == farUp ? Decision.PalindromeByRank
         : Decision.BrokenByRank;
+
+    /// <summary>The near end's lower bound with the lifted far vectors' squares counted in: a far vector's square
+    /// that is not a multiple of 1 lies in the near space beside 1, so the near end holds at least 2.</summary>
+    internal static int NearWithSquares(int near, bool squareOutside) => squareOutside ? Math.Max(near, 2) : near;
 
     // a row is left to the lifted kernels where no colouring, no word and no single-string count decided it
     private static bool LeftToTheLift(int farLo, bool word, int farUp, int nearLo) => farLo == 0 && !word && farUp >= nearLo;
@@ -373,11 +386,19 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     }
 
     // W^2 = c·1 with c != 0: W is then invertible, and (lit and commuting with H) an element of the far space
-    private static bool SquareIsNonzeroScalar(Dictionary<PauliMask, long> w)
+    private static bool IsNonzeroScalar(Dictionary<PauliMask, GaussianInteger> sq) =>
+        sq.Count == 1 && sq.TryGetValue(PauliMask.Identity, out var c) && c != GaussianInteger.Zero;
+
+    // W^2 holds a string other than 1: a product of two far elements commutes with H and with every jump, so
+    // W^2 lies in the near space beside 1. A lifted vector has integer coefficients on Pauli strings, so it is
+    // Hermitian and W^2 = W†W is not zero: a lifted far vector either certifies or does this.
+    private static bool LeavesTheIdentity(Dictionary<PauliMask, GaussianInteger> sq) =>
+        sq.Keys.Any(k => !k.Equals(PauliMask.Identity));
+
+    private static Dictionary<PauliMask, GaussianInteger> Square(Dictionary<PauliMask, long> w)
     {
         var g = w.ToDictionary(kv => kv.Key, kv => (GaussianInteger)(BigInteger)kv.Value);
-        var sq = Mul(g, g);
-        return sq.Count == 1 && sq.TryGetValue(PauliMask.Identity, out var c) && c != GaussianInteger.Zero;
+        return Mul(g, g);
     }
 
     private string Format(Dictionary<PauliMask, long> w) =>
@@ -571,8 +592,8 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                     Decision.PalindromeByColour => "a colouring, an exact certificate.",
                     Decision.BrokenByWord => "an odd word with a nonzero trace, an exact certificate.",
                     Decision.BrokenByCount => "the far upper bound lies below a near lower bound, exact.",
-                    Decision.PalindromeByElement => "the far end's one lifted vector squares to a nonzero multiple of 1, an exact invertible element.",
-                    Decision.PalindromeByCount => "the lower bounds with the lifted, exactly checked kernel vectors meet the near end's upper bound at both ends, and Lemma 3 puts the far end under the near one, exact.",
+                    Decision.PalindromeByElement => "a lifted far vector squares to a nonzero multiple of 1, an exact invertible element.",
+                    Decision.PalindromeByCount => "the far end's lower bound with the lifted, exactly checked kernel vectors meets the near end's upper bound, and Lemma 3 puts the far end under the near one, exact.",
                     Decision.PalindromeByRank => "no exact reading applies, and the two upper bounds agree: modular evidence.",
                     Decision.BrokenByRank => "no exact reading applies, and the two upper bounds differ: modular evidence where the far bound is the smaller, none where it is the larger, which Lemma 3 rules out for the rational counts.",
                     _ => throw new InvalidOperationException($"unnamed decision {r.Verdict}"),
@@ -589,10 +610,13 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                         "Where no colouring, no word and no single-string count decided, each end's kernel basis at " +
                         "the first prime is lifted to the integers by rational reconstruction, on spans of at most " +
                         "{5} strings, and every vector kept only if it commutes with H exactly; with the kept vectors " +
-                        "counted in, the exact lower bounds are {0} at the near end and {1} at the far end, against " +
-                        "the upper bounds {2} and {3}.{4}",
+                        "counted in, and at the near end a far vector's square that is not a multiple of 1, the exact " +
+                        "lower bounds are {0} at the near end and {1} at the far end, against the upper bounds {2} " +
+                        "and {3}.{4}",
                         r.NearLifted, r.FarLifted, r.NearUpper, r.FarUpper,
-                        r.FarElement is null ? "" : $" The far end's one vector is {r.FarElement}.", MaxLiftColumns));
+                        r.FarElement is null ? ""
+                            : Math.Min(r.NearUpper, r.FarUpper) == 1 ? $" The far end's one vector is {r.FarElement}."
+                            : $" A far vector that certifies is {r.FarElement}.", MaxLiftColumns));
 
             yield return new InspectableNode("the dense witness, beside this one",
                 summary: MeetTheDenseWitness(r));
@@ -606,11 +630,10 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                          $"to hold, a span past {MaxLiftColumns} strings), and both primes can read a bound too " +
                          "large; there the verdict is a rank reading, and exhibiting an element is a separate " +
                          "construction, done for the census in simulations/anticommuting_sum_census.py and in " +
-                         "compute/MirrorWorld/EndCount.cs's CheckElement. Two certificates are read under the end " +
-                         "count's conditions only: a lifted far vector squaring to a nonzero multiple of 1 certifies " +
-                         "the palindrome at any bound, but is read as the element only where the smaller upper bound " +
-                         "is 1; and a far lower bound reaching the near end's upper bound certifies it alone, but the " +
-                         "count asks for the near end met as well. Nor jumps that are not Pauli " +
+                         "compute/MirrorWorld/EndCount.cs's CheckElement. A lifted far vector whose square is not a " +
+                         "multiple of 1 is not thereby singular, and an invertible combination of lifted vectors is " +
+                         "not looked for: the element read is a lifted vector squaring to a nonzero multiple of 1. " +
+                         "Nor jumps that are not Pauli " +
                          "strings, where conjugation does not act diagonally on strings. The guards on N and on the " +
                          "span are the cost of enumeration and carry no physics.");
         }

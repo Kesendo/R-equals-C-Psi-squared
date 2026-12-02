@@ -290,7 +290,9 @@ public class EndCountTests
     // (p1 + p2)/2 = 1001390081 and (p2 - p1)/2 = 3145728, which agree with equal fields modulo p1 and with opposite
     // fields modulo p2, each of the two primes reading them so. The third prime reads all three (1, 0), and the full
     // budget reads them broken by count, exactly. Equal fields scaled by p1·p2 lift
-    // their eight-string W, which the two primes cannot give (every rank zero there), and pair by it. The broken and the
+    // their eight-string W, which the two primes cannot give (every rank zero there), and pair by it: at the full budget
+    // as the far end's one direction, and at the two primes, whose bounds are the spans, as a certifying far vector at
+    // that larger bound. The broken and the
     // pairing settings are those of the N = 3 proposition on the triangle's palindromic locus in
     // docs/proofs/PROOF_ONE_DEPHASED_SEAT.md, and the exact counts (1, 0) and (1, 1) are those of end_count in
     // simulations/framework/diagnostics/f158_end_count.py, ranks over the Gaussian rationals.
@@ -320,12 +322,14 @@ public class EndCountTests
         }
         var equalScaled = Path(both, both, both);
         Assert.Equal((32, 32), equalScaled.UpperCounts(primes: 2));
-        Assert.Equal(EndCount.Reading.PalindromeByRank, equalScaled.Verdict(primes: 2));
+        Assert.Null(equalScaled.FarElement(primes: 2));
+        Assert.Equal(EndCount.Reading.PalindromeByElement, equalScaled.Verdict(primes: 2));
         Assert.Equal((1, 1), equalScaled.UpperCounts());
         Assert.Equal((1, 0), equalScaled.LowerCounts());
         Assert.Equal((1, 1), equalScaled.LiftedLowerCounts());
         Assert.Equal(EndCount.Reading.PalindromeByElement, equalScaled.Verdict());
         Assert.Equal(8, equalScaled.FarElement()!.Value.Element.Count);
+        Assert.Equal(equalScaled.FarElement()!.Value.Element, equalScaled.CertifyingFarElement()!.Value.Element);
     }
 
     // Every prime of a budget can read a bound too large at once. On the same path, fields whose squares differ by the
@@ -353,13 +357,14 @@ public class EndCountTests
         }
     }
 
-    // F158's Lemma 3 puts dim W_ under dim N_, so the readings by element and by count hold the far end against the
-    // smaller of the two bounds, while the ranks compare the bounds the primes read. On two sites with Z light on site 0
+    // F158's Lemma 3 puts dim W_ under dim N_, so the count holds the far end's lifted lower bound against the near
+    // end's upper bound, and where the smaller of the two bounds is 1 the far end is the multiples of its one lifted
+    // vector, while the ranks compare the bounds the primes read. On two sites with Z light on site 0
     // and H = x·XX + 2·ZX + b·YX - ZZ, at x = 938286716 and b = 349843161, whose squares sum to p1·p2, and at
     // x = 28056402581369 and b = 14623609228814, whose squares sum to p1·p2·p3, the far end reads two vectors at each of
     // those primes over the near end's one, where the counts are (1, 1): the smaller bound is 1 and the lone lifted far
     // vector certifies; with the lift off the ranks read BrokenByRank, wrong here. Beside a free third site the counts
-    // are (4, 4) and two primes read (4, 8): the lifted kernels meet the near bound at both ends, and the count decides.
+    // are (4, 4) and two primes read (4, 8): the far end's lifted kernel meets the near bound, and the count decides.
     // With p1·p2·XY added the setting breaks, (1, 0), and two primes still read (1, 2): the ranks read BrokenByRank,
     // right there, where a far bound lowered to the near one would read PalindromeByRank. The exact counts are those of
     // end_count, as above; the next prime reads each setting as its count.
@@ -392,6 +397,107 @@ public class EndCountTests
         Assert.Equal(EndCount.Reading.BrokenByRank, broken.Verdict(primes: 2));
         Assert.Equal((1, 0), broken.NullitiesAt(EndCount.LiftPrimes[2]));
         Assert.Equal(EndCount.Reading.BrokenByCount, broken.Verdict());
+    }
+
+    // ReadLifted on bounds as it receives them, every row consistent with F158: an upper bound at least the lower one,
+    // Lemma 3's far <= near, a certifying vector only on a row that pairs, and a far vector squaring to an operator that
+    // is not a multiple of the identity counted at the near end (NearWithSquares). A certifying far vector is an
+    // invertible element whatever the bounds read, and is read where the smaller bound is 1 before the count, elsewhere
+    // after it, so that every row the
+    // count meets there stays the count's; (32, 32) are the bounds of equal fields scaled by p1·p2 read at two primes,
+    // above. The count holds the far end's lifted lower bound against the near end's upper bound alone: at (3, 3) with
+    // three far vectors lifted and two near ones, far >= 3 >= near >= far, and not where the far end meets only its own
+    // bound: at (3, 2) with two far vectors lifted the near end holds 2 or 3. A far vector whose square is not a multiple
+    // of the identity puts that square at the near end beside 1: with the far end read at one dimension the row breaks,
+    // where a near lift keeping 1 alone would leave it to the ranks. On every row of the censuses in this file an exact
+    // reading decides without the one-sided count and without the square; they decide where the near lift keeps fewer
+    // vectors than its kernel holds. No row of these tests has a near lift short of a far square, so the square is held
+    // here on bounds, and its place in LiftedLowerCounts on no row.
+    [Fact]
+    public void The_Lifted_Readings_Hold_Each_Certificate_Against_Its_Own_Bound()
+    {
+        Assert.Equal(EndCount.Reading.PalindromeByElement, EndCount.ReadLifted(1, 2, 1, 1, certifies: true));
+        Assert.Equal(EndCount.Reading.PalindromeByElement, EndCount.ReadLifted(32, 32, 1, 1, certifies: true));
+        Assert.Null(EndCount.ReadLifted(32, 32, 2, 1, certifies: false));
+        Assert.Equal(EndCount.Reading.PalindromeByCount, EndCount.ReadLifted(3, 3, 3, 3, certifies: true));
+        Assert.Equal(EndCount.Reading.PalindromeByCount, EndCount.ReadLifted(3, 3, 2, 3, certifies: false));
+        Assert.Null(EndCount.ReadLifted(3, 2, 2, 2, certifies: false));
+        Assert.Equal(EndCount.Reading.BrokenByCount, EndCount.ReadLifted(2, 1, 2, 1, certifies: false));
+        Assert.Equal(2, EndCount.NearWithSquares(1, squareOutside: true));
+        Assert.Equal(1, EndCount.NearWithSquares(1, squareOutside: false));
+        Assert.Equal(3, EndCount.NearWithSquares(3, squareOutside: true));
+        Assert.Equal(EndCount.Reading.BrokenByCount,
+            EndCount.ReadLifted(2, 1, EndCount.NearWithSquares(1, squareOutside: true), 1, certifies: false));
+    }
+
+    // Class S of the N = 3 proposition with a planar field on d in docs/proofs/PROOF_ONE_DEPHASED_SEAT.md (d, u, v the sites
+    // 0, 1, 2, light along Z on d, equal Heisenberg bonds from d, f_u = f_v off the line of f_d): the far end is the
+    // multiples of X_d ⊗ (σ_u·σ_v − 1), singular, against a near end that holds 1 and σ_u·σ_v. That second near
+    // direction is, up to its identity part, the far vector's square, 4·(1 − σ_u·σ_v) on u and v, which commutes with
+    // H: the square of a far element lies at the near end, and one that is not a multiple of the identity counts a
+    // second near dimension.
+    // Here the near lift keeps both directions itself, so the count reads the break either way; the exact counts
+    // (2, 1) are those of end_count in simulations/framework/diagnostics/f158_end_count.py.
+    [Fact]
+    public void A_Far_Vector_Whose_Square_Is_No_Multiple_Of_1_Puts_That_Square_At_The_Near_End()
+    {
+        var s = new EndCount(W, 3, new List<(string, long)>
+        {
+            ("XXI", 1), ("YYI", 1), ("ZZI", 1), ("XIX", 1), ("YIY", 1), ("ZIZ", 1), ("IXX", 2), ("IYY", 2), ("IZZ", 2),
+            ("XII", 3), ("IXI", 1), ("IYI", 2), ("IIX", 1), ("IIY", 2),
+        }, new[] { "ZII" });
+        Assert.Equal((2, 1), s.UpperCounts());
+        Assert.Equal((1, 0), s.LowerCounts());
+        Assert.Equal((2, 1), s.LiftedLowerCounts());
+        Assert.Equal(2, s.LiftedKernel(far: false).Count);
+        var (w, check) = s.FarElement()!.Value;
+        long sign = Math.Sign(w.Single(t => t.Letters == "XXX").Coefficient);
+        Assert.Equal(new[] { ("XII", -1L), ("XXX", 1L), ("XYY", 1L), ("XZZ", 1L) },
+            w.Select(t => (t.Letters, sign * t.Coefficient)).OrderBy(t => t.Letters));
+        Assert.True(check is { AllLit: true, CommutesWithH: true });
+        Assert.True(check.SquareScalar.IsZero);
+        Assert.Null(s.CertifyingFarElement());
+        var square = new List<(string, long)> { ("III", 4), ("IXX", -4), ("IYY", -4), ("IZZ", -4) };
+        Assert.True(s.CommutesWithH(square));
+        Assert.Equal(EndCount.Reading.BrokenByCount, s.Verdict());
+    }
+
+    // The default verdict reads an element at a bound above 1 only at the full budget, which decides where ModP's two
+    // primes read the near end too large. On three sites with X light on site 1 and H = x·XII + b·YXI + ZII − IIY,
+    // x = 938286716 and b = 349843161, whose squares sum to p1·p2, the counts are (8, 8) and each of the first two
+    // primes reads (12, 12), the third (8, 8): at the two primes the count does not meet the bounds while a lifted far
+    // vector certifies, so a budget of two reads PalindromeByElement; at the full budget the bounds drop to the eight
+    // lifted far vectors, the count meets them, and the default reads that. With Y light on site 2 and
+    // H = x·YZI + b·XZY + 2·YZZ + 2·XZZ − 2·XIZ the counts are (3, 3) and two primes read (4, 3); the first of the three
+    // lifted far vectors squares to an operator that is not a multiple of the identity, and the element read is the
+    // first that certifies. The exact counts are those of end_count in simulations/framework/diagnostics/f158_end_count.py.
+    [Fact]
+    public void The_Default_Verdict_Reads_The_Full_Budgets_Count_Where_Two_Primes_Misread_The_Near_End()
+    {
+        long x = 938286716, b = 349843161;
+        Assert.Equal((BigInteger)EndCount.LiftPrimes[0] * EndCount.LiftPrimes[1], (BigInteger)x * x + (BigInteger)b * b);
+        var e = new EndCount(W, 3, new List<(string, long)> { ("XII", x), ("YXI", b), ("ZII", 1), ("IIY", -1) }, new[] { "IXI" });
+        foreach (long p in EndCount.LiftPrimes.Take(2)) Assert.Equal((12, 12), e.NullitiesAt(p));
+        Assert.Equal((8, 8), e.NullitiesAt(EndCount.LiftPrimes[2]));
+        Assert.Equal((12, 12), e.UpperCounts(primes: 2));
+        Assert.Equal((8, 8), e.UpperCounts());
+        Assert.Equal((4, 0), e.LowerCounts());
+        Assert.Equal((8, 8), e.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByElement, e.Verdict(primes: 2));
+        Assert.Equal(EndCount.Reading.PalindromeByCount, e.Verdict(primes: EndCount.LiftPrimes.Length));
+        Assert.Equal(EndCount.Reading.PalindromeByCount, e.Verdict());
+
+        var f = new EndCount(W, 3, new List<(string, long)> { ("YZI", x), ("XZY", b), ("YZZ", 2), ("XZZ", 2), ("XIZ", -2) },
+            new[] { "IIY" });
+        Assert.Equal((4, 3), f.UpperCounts(primes: 2));
+        Assert.Equal((3, 3), f.UpperCounts());
+        Assert.Equal((3, 3), f.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByElement, f.Verdict(primes: 2));
+        Assert.Equal(EndCount.Reading.PalindromeByCount, f.Verdict());
+        var lifted = f.LiftedKernel(far: true);
+        Assert.Equal(3, lifted.Count);
+        Assert.False(f.CheckElement(lifted[0]).Certifies);
+        Assert.Equal(lifted.First(v => f.CheckElement(v).Certifies), f.CertifyingFarElement()!.Value.Element);
     }
 
     // Measured with the run mode `endcount sweep 3 chain` (2026-09-30): once the kernels are lifted no
@@ -827,7 +933,8 @@ public class EndCountTests
         Assert.True(e.UpperCounts().Far >= 1);
         Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict(maxPower: 2, maxJumps: 1, lift: false));
         // lifted, both ends are met exactly (four vectors each at these (n, c), an independent sympy
-        // computation of both nullities in the review round of 2026-09-30), and the count decides
+        // computation of both nullities in the review round of 2026-09-30), and the count decides on the far end's
+        // four, which meet the near end's upper bound
         Assert.Equal((4, 4), e.LiftedLowerCounts());
         Assert.Equal(EndCount.Reading.PalindromeByCount, e.Verdict(maxPower: 2, maxJumps: 1));
 

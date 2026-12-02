@@ -1039,9 +1039,9 @@ public static class InspectCommand
             "two primes, and single strings give exact " +
             "lower bounds; a colouring certifies the palindrome, a one-jump word with a nonzero trace rules it " +
             "out, and so does a far upper bound below a near lower bound; the kernels lifted from GF(p) and " +
-            "checked exactly raise the lower bounds, certify the palindrome where the smaller upper bound is 1 and " +
-            "the far end's one lifted vector squares to a nonzero multiple of 1, and certify it where the lower " +
-            "bounds with them meet the near end's upper bound at both ends; the ranks decide " +
+            "checked exactly raise the lower bounds (a far vector's square that is not a multiple of 1 counting at " +
+            "the near end), certify the palindrome where a lifted far vector squares to a nonzero multiple of 1, " +
+            "and certify it where the far end's lower bound with them meets the near end's upper bound; the ranks decide " +
             "only where no exact reading applies, the verdict saying which. At N <= 4 and XYZ bonds the dense " +
             "witness twoend is read beside it. " +
             "Args: --N (2..12, default 3), --deph Z.Z, --field X.X, --topology chain|ring|complete, --bonds " +
