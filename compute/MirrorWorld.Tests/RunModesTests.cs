@@ -8,7 +8,8 @@ namespace MirrorWorldTests;
 // branches (carrier: the census, and a setting of one's own) has two lines, so the two are compared as lists, not sets.
 // The reading of the source is held too: every line that compares args[0] must have the one form the pattern reads, so
 // a branch written another way (an else-if, an alias, a third word, a pattern match) fails here instead of slipping by.
-// And the four doors that read a setting line, and the sieve's two doors, are run through the program's entry point.
+// And the four doors that read a setting line, the sieve's two doors and the letter cube's are run through the program's
+// entry point.
 public class RunModesTests
 {
     static readonly Regex Dispatch = new(
@@ -263,6 +264,49 @@ public class RunModesTests
             var refused = RunProgram(args);
             Assert.Equal((2, ""), (refused.Exit, refused.Out));
             Assert.Contains("sieve [maxTerms 1..9] [maxN 3..10]", refused.Err);
+        }
+    }
+
+    // The letter cube's door reads N from 1 to 8, and 4 without one. Its step lines list every step the placed terms of
+    // four families make on a chain of min(N, 4) sites, the line naming that length (pinned at N = 1, 3 and 8): on one
+    // site no two-site term fits, and the three bond families say so where they would list nothing, while the field
+    // family lists the field's two steps on a face diagonal and says the bonds do not fit. A number outside 1 to 8, or a
+    // word, is refused on the error stream with the exit code 2, and nothing goes to the output stream.
+    [Fact]
+    public void The_Letter_Cubes_Door_Lists_The_Steps_And_Says_Where_No_Term_Fits()
+    {
+        var one = RunProgram("lettercube", "1");
+        Assert.Equal((0, ""), (one.Exit, one.Err));
+        Assert.Contains("  the Hamiltonian's steps (§8) on the chain, every step (dk_Z, dk_X, dk_Y) the placed terms make:\n"
+            + "    Heisenberg XX + YY + ZZ (N = 1): none, no term fits on one site\n"
+            + "    XY XX + YY (N = 1): none, no term fits on one site\n"
+            + "    Ising ZZ (N = 1): none, no term fits on one site\n"
+            + "    Heisenberg + an X field (N = 1): (-1, 0, 1) (1, 0, -1), from the field alone: no bond fits on one site\n", one.Out);
+
+        var three = RunProgram("lettercube", "3");
+        Assert.Equal((0, ""), (three.Exit, three.Err));
+        Assert.Contains("    Ising ZZ (N = 3): (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0)\n"
+            + "    Heisenberg + an X field (N = 3): (-2, 0, 0) (-1, 0, 1) (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0) (1, 0, -1) (2, 0, 0)\n",
+            three.Out);
+
+        var eight = RunProgram("lettercube", "8");
+        Assert.Equal((0, ""), (eight.Exit, eight.Err));
+        Assert.StartsWith("=== the letter cube, N = 8 ", eight.Out);
+        Assert.Contains("    Heisenberg XX + YY + ZZ (N = 4): (-2, 0, 0) (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0) (2, 0, 0)\n"
+            + "    XY XX + YY (N = 4): (-2, 0, 0) (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0) (2, 0, 0)\n"
+            + "    Ising ZZ (N = 4): (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0)\n"
+            + "    Heisenberg + an X field (N = 4): (-2, 0, 0) (-1, 0, 1) (0, -2, 0) (0, 0, -2) (0, 0, 2) (0, 2, 0) (1, 0, -1) (2, 0, 0)\n",
+            eight.Out);
+
+        var bare = RunProgram("lettercube");
+        Assert.Equal((0, ""), (bare.Exit, bare.Err));
+        Assert.StartsWith("=== the letter cube, N = 4 ", bare.Out);
+
+        foreach (var arg in new[] { "0", "9", "x" })
+        {
+            var refused = RunProgram("lettercube", arg);
+            Assert.Equal((2, ""), (refused.Exit, refused.Out));
+            Assert.Equal("lettercube N: N from 1 to 8\n", refused.Err);
         }
     }
 }
