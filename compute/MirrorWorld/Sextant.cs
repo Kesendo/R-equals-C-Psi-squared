@@ -1307,7 +1307,7 @@ public sealed class Sextant : GameObject
     // ---- at every value: the inputs whose parts one element carries alone ----
     //
     // The generator is linear in the inputs of a setting line, L = sum over i of x_i·L_i: one input for each Pauli
-    // string the bonds place on the chain, its coefficients summed over the templates that place it, and one for each
+    // string the BONDS place on the chain, its coefficients summed over the templates that place it, and one for each
     // rate the line types, zero included (each site and kind, each placed jump string); L_i, the part of input i, is
     // the setting with that input at one and every other at zero. An element E that carries L to -L^dagger - c or to -L
     // - c, and carries the part of every input of a set S alone in the same form, carries L at every value of the
