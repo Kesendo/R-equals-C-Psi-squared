@@ -128,7 +128,8 @@ public class RunModesTests
             RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z", "XX:1").Out);
         var plain = RunProgram("sextant", "decide", "2", "XX:1,YY:1,ZZ:1", "1,1", "Z").Out;
         Assert.StartsWith("2 XX:1,YY:1,ZZ:1 1,1 Z  ->  Witnessed: Reflection:", plain);
-        Assert.Single(plain.TrimEnd('\n').Split('\n'));
+        Assert.Equal(2, plain.TrimEnd('\n').Split('\n').Length);                 // the answer and the reading at every value
+        Assert.DoesNotContain("within sectors", plain);
 
         Assert.Equal("2 XX:1,XY:2,ZZ:1 1,2 loss ZX:1\n  the Pi-reflection -L - c: silent in every way\n" +
                      "  the reflection -L^dagger - c: silent in every way\n  the copy L: silent in every way\n",
@@ -148,6 +149,33 @@ public class RunModesTests
         Assert.Equal("", refused.Out);
         Assert.StartsWith("2 ZZ:1 1/1,0/0 X+Y II:1: jump string II: the identity is no jump (sextant decide N BONDS RATES [JUMP [STRINGS]]", refused.Err);
         Assert.Equal(2, refused.Exit);
+    }
+
+    // sextant decide prints the reading at every value as the line below a Witnessed answer, from the inputs of the line
+    // itself, a typed zero among them and each placed term its own input, and no such line below another answer: the
+    // Heisenberg pair under Z light, every input free; ZZ with a field X on site 0 under X light on site 1 alone, the zero
+    // rate on site 0 held (gate 10b of F158's proof); the same with both rates, obstructed, one line; the theodolite's
+    // chain under loss, not decided; the chain of three of the swap class, whose element carries the template ZZ and
+    // neither placed ZZ alone, only the light in the middle free.
+    [Fact]
+    public void Sextant_Decide_Prints_Below_A_Witness_What_Holds_At_Every_Value()
+    {
+        string[] Lines(params string[] line) => RunProgram(new[] { "sextant", "decide" }.Concat(line).ToArray()).Out.TrimEnd('\n').Split('\n');
+        Assert.Equal("    at every value: the map I -> X, X -> I, Y -> iZ, Z -> -iY on every site carries L to -L^dagger - c and the part of "
+            + "every input on the line alone, so the spectrum pairs at every value of these inputs", Lines("2", "XX:1,YY:1,ZZ:1", "1,1", "Z")[1]);
+        Assert.Equal("    at every value of every input but X light on site 0: rho -> IZ·rho carries L to -L^dagger - c and the part of each "
+            + "other input alone, so the spectrum pairs at every value of those, X light on site 0 as typed", Lines("2", "ZZ:1,XI:1", "0,5", "X")[1]);
+        Assert.Single(Lines("2", "ZZ:1,XI:1", "3,5", "X"));
+        Assert.Equal("    at other values: not decided here", Lines("3", "XX:1,XY:2,ZZ:1", "1,2,1", "loss")[1]);
+        var swap = Lines("3", "XX:1,YY:1,ZZ:1,XII:1,IIY:1", "0,1,0", "Z")[1];
+        Assert.StartsWith("    at every value of Z light on site 1: rho -> W·rho, W = ", swap);
+        Assert.EndsWith(" and that input's part alone, so the spectrum pairs at every value of it, every other input as typed", swap);
+        // a string two templates place is one input with its coefficients summed: XXI placed by XX and by XXI, where a
+        // sum taken wrong trips the reading's guard, and ZI placed twice, held once by name
+        Assert.StartsWith("    at every value: ", Lines("3", "XX:1,XXI:2,YY:1,ZZ:1", "1,1,1", "Z")[1]);
+        Assert.StartsWith("    at every value of every input but ZI: ", Lines("2", "XX:1,YY:1,ZZ:1,ZI:0,ZI:0", "0,0", "Z")[1]);
+        // a jump string is an input too, named as a jump: XX typed at rate 0 beside ZX and ZY, held
+        Assert.StartsWith("    at every value of every input but XX as a jump: ", Lines("2", "ZZ:1", "7/11,0/0", "X+Y", "ZX:3,ZY:5,XX:0")[1]);
     }
 
     // endcount read, the end count's door. Per line the jumps as strings with c, the sizes of the two spans, the two

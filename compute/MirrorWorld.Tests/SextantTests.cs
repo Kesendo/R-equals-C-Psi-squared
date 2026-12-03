@@ -17,7 +17,7 @@ public class SextantTests
     public void The_Sextant_Owns_The_Verdict_And_The_Search_And_Inherits_The_Cube()
     {
         var sextant = new Sextant(new LetterCube(W));
-        Assert.Equal(new[] { "verdict", "search", "decision", "sectors", "intertwining" }, sextant.Own);
+        Assert.Equal(new[] { "verdict", "search", "decision", "sectors", "intertwining", "every value" }, sextant.Own);
         Assert.Equal(new[] { "coordinates", "height", "step", "arrow", "moves", "x", "y", "z" }, sextant.Inherited);
     }
 
@@ -1815,5 +1815,233 @@ public class SextantTests
         Assert.Equal(6, Sextant.AskBySectors(offset, Left("IZ"))!.Sectors.Count);
         var r = Sextant.Sectors(offset);
         Assert.Equal((2, "ZZ"), (r!.Sectors.Count, string.Join(",", r.Parities.Select(q => q.ToString(2)))));
+    }
+
+    // ---- at every value: the inputs whose parts one element carries alone ----
+    //
+    // L is linear in the inputs of a setting line, one per placed term of H and one per rate, so an element that carries
+    // the setting and the part of every input of a set alone, in one form, carries L at every value of those inputs with
+    // the others as typed. Each case below has its answer by hand or from a proof.
+
+    static Sextant.Input Term(int n, string letters, long value)
+        => new(letters, value, new Sextant.Setting(n, new[] { (PauliString.Parse(letters), 1L) }, Array.Empty<(int, LetterCube.Gauss[,], long)>()));
+
+    static Sextant.Input RateOf(int n, int site, string kind, long value)
+        => new(kind is "loss" or "gain" ? $"{kind} on site {site}" : $"{kind} light on site {site}", value, new Sextant.Setting(n, Array.Empty<(PauliString, long)>(),
+            new[] { (site, kind switch { "loss" => LetterCube.Lowering, "gain" => LetterCube.Raising, _ => LetterCube.LetterMatrix(kind[0]) }, 1L) }));
+
+    // the setting the inputs make, every input at its value
+    static Sextant.Setting Made(int n, IReadOnlyList<Sextant.Input> inputs)
+    {
+        var h = new List<(PauliString, long)>();
+        var jumps = new List<(int, LetterCube.Gauss[,], long)>();
+        foreach (var x in inputs.Where(x => x.Value != 0))
+        {
+            foreach (var (t, _) in x.Part.H) h.Add((t, x.Value));
+            foreach (var (site, j, _) in x.Part.Jumps) jumps.Add((site, j, x.Value));
+        }
+        return new Sextant.Setting(n, h, jumps);
+    }
+
+    static Sextant.Input[] With(Sextant.Input[] inputs, params long[] values)
+        => inputs.Select((x, i) => x with { Value = values[i] }).ToArray();
+
+    // F1's case, every term reflected on its own: the Heisenberg pair under Z light, each bond letter its own input
+    [Fact]
+    public void The_Heisenberg_Pair_Under_Z_Light_Pairs_At_Every_Value_Of_Every_Input()
+    {
+        var inputs = new[] { Term(2, "XX", 1), Term(2, "YY", 1), Term(2, "ZZ", 1), RateOf(2, 0, "Z", 1), RateOf(2, 1, "Z", 1) };
+        var r = Sextant.EveryValue(Made(2, inputs), inputs);
+        Assert.Empty(r.Held);
+        Assert.Equal(inputs.Select(x => x.Name), r.Free);
+        Assert.StartsWith("at every value: ", r.Line);
+    }
+
+    // Gate 10b of F158's proof: ZZ with a field X on site 0, X light on site 1 alone. The colourings carry the bond, the
+    // field and the light on site 1, and no element read here carries L and X light on site 0 alone, which, switched on, breaks the
+    // pairing.
+    [Fact]
+    public void A_Typed_Zero_The_Element_Does_Not_Carry_Is_Held_At_Zero()
+    {
+        var inputs = new[] { Term(2, "ZZ", 1), Term(2, "XI", 1), RateOf(2, 0, "X", 0), RateOf(2, 1, "X", 5) };
+        var r = Sextant.EveryValue(Made(2, inputs), inputs);
+        Assert.Equal(new[] { "ZZ", "XI", "X light on site 1" }, r.Free);
+        Assert.Equal(new[] { "X light on site 0" }, r.Held);
+        Assert.StartsWith("at every value of every input but X light on site 0: ", r.Line);
+        Assert.Equal(Sextant.Palindrome.Obstructed, Sextant.Decide(Made(2, With(inputs, 1, 1, 3, 5))).Kind);
+    }
+
+    // With no jumps Ask reads a map that keeps L_H as a copy, though it reflects with c = 0: two maps of the closure on
+    // both sites carry the bond and loss on either site, rho -> X·rho·XZ among them, so the reading asks every map in
+    // both forms by its own check.
+    [Fact]
+    public void A_Map_Ask_Reads_As_A_Copy_Carries_Loss_At_Every_Value()
+    {
+        var inputs = new[] { Term(2, "XX", 1), RateOf(2, 0, "loss", 0), RateOf(2, 1, "loss", 0) };
+        var r = Sextant.EveryValue(Made(2, inputs), inputs);
+        Assert.Empty(r.Held);
+        Assert.NotEqual(Sextant.Palindrome.Obstructed, Sextant.Decide(Made(2, With(inputs, 1, 2, 3))).Kind);
+    }
+
+    // Class B of the triangle's palindromic locus (PROOF_ONE_DEPHASED_SEAT): the chain of three with Z light in the
+    // middle and the fields X on site 0 and Y on site 2. Its element is the swap of the end sites times (X + Y) on
+    // every site, which carries the bonds and the fields only in the pairs it exchanges, XXI with IYY, YYI with IXX,
+    // ZZI with IZZ and XII with IIY, so of the placed terms none alone; it carries the light in the middle alone.
+    [Fact]
+    public void The_Swap_Class_Element_Carries_The_Light_In_The_Middle_Alone_And_No_Placed_Term()
+    {
+        string[] terms = { "XXI", "IXX", "YYI", "IYY", "ZZI", "IZZ", "XII", "IIY" };
+        var inputs = terms.Select(t => Term(3, t, 1)).Concat(new[] { RateOf(3, 0, "Z", 0), RateOf(3, 1, "Z", 1), RateOf(3, 2, "Z", 0) }).ToArray();
+        var r = Sextant.EveryValue(Made(3, inputs), inputs);
+        Assert.Equal(new[] { "Z light on site 1" }, r.Free);
+        Assert.Equal(10, r.Held.Count);
+        Assert.StartsWith("at every value of Z light on site 1: ", r.Line);
+        foreach (long rate in new[] { 2L, 5L })
+            Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Made(3, With(inputs, 1, 1, 1, 1, 1, 1, 1, 1, 0, rate, 0))).Kind);
+    }
+
+    // Two elements, two sets: with no jumps the identity carries the field ZI alone and the map X on both sites from the
+    // left carries the light on both sites alone, and ZI with that light breaks the pairing (F158's odd word). The line
+    // names the element with the larger set and says nothing of the others.
+    [Fact]
+    public void The_Line_Speaks_Only_For_The_Element_It_Names()
+    {
+        var inputs = new[] { Term(2, "XX", 1), Term(2, "YY", 1), Term(2, "ZZ", 1), Term(2, "ZI", 0), RateOf(2, 0, "Z", 0), RateOf(2, 1, "Z", 0) };
+        var r = Sextant.EveryValue(Made(2, inputs), inputs);
+        Assert.Equal(new[] { "XX", "YY", "ZZ", "Z light on site 0", "Z light on site 1" }, r.Free);
+        Assert.Equal(new[] { "ZI" }, r.Held);
+        Assert.Equal("at every value of every input but ZI: the map I -> X, X -> I, Y -> iZ, Z -> -iY on every site carries L to "
+            + "-L^dagger - c and the part of each other input alone, so the spectrum pairs at every value of those, ZI as typed", r.Line);
+        Assert.True(Sextant.Carries(inputs[3].Part, Sextant.Element.Identity(), Sextant.Verdict.Reflection));
+        Assert.Equal(Sextant.Palindrome.Obstructed, Sextant.Decide(Made(2, With(inputs, 1, 1, 1, 2, 1, 1))).Kind);
+    }
+
+    // The theodolite's chain under loss, its element after a relabelling of the sites and outside every element this
+    // reading applies: nothing is decided at other values.
+    [Fact]
+    public void Where_No_Element_Read_Here_Carries_The_Setting_Other_Values_Are_Not_Decided()
+    {
+        string[] terms = { "XXI", "IXX", "XYI", "IXY", "ZZI", "IZZ" };
+        long[] coefficients = { 1, 1, 2, 2, 1, 1 };
+        var inputs = terms.Select((t, i) => Term(3, t, coefficients[i]))
+            .Concat(new[] { RateOf(3, 0, "loss", 1), RateOf(3, 1, "loss", 2), RateOf(3, 2, "loss", 1) }).ToArray();
+        var s = Made(3, inputs);
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(s).Kind);
+        var r = Sextant.EveryValue(s, inputs);
+        Assert.Empty(r.Free);
+        Assert.Equal("at other values: not decided here", r.Line);
+    }
+
+    // The free inputs the reading names moved to other values, zero and negative among them, the held ones as typed: the
+    // decision never obstructs, a second route to the reading (an exact no would falsify it).
+    [Fact]
+    public void At_Other_Values_Of_The_Free_Inputs_The_Decision_Never_Obstructs()
+    {
+        var pair = new[] { Term(2, "XX", 1), Term(2, "YY", 1), Term(2, "ZZ", 1), RateOf(2, 0, "Z", 1), RateOf(2, 1, "Z", 1) };
+        var gate = new[] { Term(2, "ZZ", 1), Term(2, "XI", 1), RateOf(2, 0, "X", 0), RateOf(2, 1, "X", 5) };
+        long[] values = { 2, -3, 0, 4, -1, 5 };
+        foreach (var inputs in new[] { pair, gate })
+        {
+            var free = Sextant.EveryValue(Made(2, inputs), inputs).Free.ToHashSet();
+            for (int trial = 0; trial < 3; trial++)
+            {
+                var moved = inputs.Select((x, i) => free.Contains(x.Name) ? x with { Value = values[(i + 2 * trial) % values.Length] } : x).ToArray();
+                Assert.NotEqual(Sextant.Palindrome.Obstructed, Sextant.Decide(Made(2, moved)).Kind);
+            }
+        }
+    }
+
+    // The reading's check against two routes it does not share: Ask on a setting where L is neither Hermitian nor
+    // anti-Hermitian, so that its labels name one form each, every map of the closure; and the end count's CheckElement
+    // on the swap class's element, in its setting and in the setting with the field on site 2 doubled.
+    [Fact]
+    public void The_Check_Agrees_With_Ask_And_With_The_End_Counts_Element_Check()
+    {
+        var s = Heisenberg(2, Every(2, LetterCube.LetterMatrix('Z'), 1));
+        int reflections = 0, pis = 0;
+        foreach (var m in LetterCube.Closure())
+        {
+            var move = LetterCube.Move.Uniform(m, 2);
+            var ask = Sextant.Ask(s, move).Verdict;
+            bool r = Sextant.Carries(s, Sextant.Element.Of(move), Sextant.Verdict.Reflection);
+            bool p = Sextant.Carries(s, Sextant.Element.Of(move), Sextant.Verdict.PiReflection);
+            Assert.Equal(ask == Sextant.Verdict.Reflection, r);
+            Assert.Equal(ask == Sextant.Verdict.PiReflection, p);
+            if (r) reflections++;
+            if (p) pis++;
+        }
+        Assert.True(reflections > 0 && pis > 0);
+        string[] terms = { "XXI", "IXX", "YYI", "IYY", "ZZI", "IZZ", "XII", "IIY" };
+        var chain = new Sextant.Setting(3, terms.Select(t => (PauliString.Parse(t), 1L)), new[] { (1, LetterCube.LetterMatrix('Z'), 1L) });
+        var w = new List<(string, long)> { ("IXI", 1), ("YXX", 1), ("YYX", 1), ("IYI", 1), ("XYY", 1), ("ZYZ", -1), ("ZXZ", -1), ("XXY", 1) };
+        var count = new EndCount(W, 3, terms.Select(t => (t, 1L)).ToList(), new[] { "IZI" });
+        Assert.True(count.CheckElement(w).Certifies);
+        Assert.True(Sextant.Carries(chain, Sextant.Element.LeftBy(3, w), Sextant.Verdict.Reflection));
+        // the field on site 2 doubled: W still squares to 8, and the relation fails
+        var bentTerms = terms.Select(t => (t, t == "IIY" ? 2L : 1L)).ToList();
+        var bent = new Sextant.Setting(3, bentTerms.Select(t => (PauliString.Parse(t.Item1), t.Item2)), new[] { (1, LetterCube.LetterMatrix('Z'), 1L) });
+        Assert.True(Sextant.Element.LeftBy(3, w).Invertible);
+        Assert.False(new EndCount(W, 3, bentTerms, new[] { "IZI" }).CheckElement(w).Certifies);
+        Assert.False(Sextant.Carries(bent, Sextant.Element.LeftBy(3, w), Sextant.Verdict.Reflection));
+    }
+
+    // The circle colour of the tilted axis, -3XX + 3YX under dephasing along X + Z: G = (X + Y - Z)⊗Y anticommutes with
+    // both jumps, so it frees both rates, and commutes with -3XX + 3YX but with neither term alone ({X + Y - Z, X} and
+    // {X + Y - Z, Y} are both twice the identity, so the two commutators cancel only in that sum): the line holds both
+    // terms though the element carries them moving together.
+    [Fact]
+    public void The_Circle_Colour_Frees_The_Tilted_Rates_And_Carries_Its_Terms_Only_Together()
+    {
+        var tilt = new[,] { { LetterCube.Gauss.One, LetterCube.Gauss.One }, { LetterCube.Gauss.One, -LetterCube.Gauss.One } };
+        var none = Array.Empty<(int, LetterCube.Gauss[,], long)>();
+        var inputs = new[]
+        {
+            Term(2, "XX", -3), Term(2, "YX", 3),
+            new Sextant.Input("X+Z light on site 0", 2, new Sextant.Setting(2, Array.Empty<(PauliString, long)>(), new[] { (0, tilt, 1L) })),
+            new Sextant.Input("X+Z light on site 1", 1, new Sextant.Setting(2, Array.Empty<(PauliString, long)>(), new[] { (1, tilt, 1L) })),
+        };
+        var r = Sextant.EveryValue(Made(2, inputs), inputs);
+        Assert.StartsWith("rho -> G·rho, G = (X + Y - Z)⊗Y", r.Element);
+        Assert.Equal(new[] { "X+Z light on site 0", "X+Z light on site 1" }, r.Free);
+        Assert.Equal(new[] { "XX", "YX" }, r.Held);
+        // as many free as held: the free list is printed
+        Assert.Equal("at every value of X+Z light on site 0 and X+Z light on site 1: rho -> G·rho, G = (X + Y - Z)⊗Y carries L to "
+            + "-L^dagger - c and the part of each of these alone, so the spectrum pairs at every value of these, every other input "
+            + "as typed", r.Line);
+        Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Made(2, With(inputs, -3, 3, 5, 7))).Kind);
+    }
+
+    // The converse fails: H = aX + bY on one site under Z light pairs at every a and b not both zero, through
+    // W = aX + bY, an element that moves with them, and no element read here carries L and X or Y alone, so the line
+    // frees the light only.
+    [Fact]
+    public void An_Element_That_Moves_With_The_Inputs_Leaves_Them_Held()
+    {
+        var inputs = new[] { Term(1, "X", 2), Term(1, "Y", 3), RateOf(1, 0, "Z", 1) };
+        var r = Sextant.EveryValue(Made(1, inputs), inputs);
+        Assert.Equal(new[] { "Z light on site 0" }, r.Free);
+        Assert.Equal(new[] { "X", "Y" }, r.Held);
+        Assert.Equal("rho -> W·rho, W = 2X + 3Y", r.Element);
+        foreach (var v in new[] { new long[] { 5, -1, 2 }, new long[] { 0, 4, 1 }, new long[] { 7, 7, 3 } })
+            Assert.Equal(Sextant.Palindrome.Witnessed, Sextant.Decide(Made(1, With(inputs, v))).Kind);
+    }
+
+    // A map with a kernel carries nothing: with H = ZZ and no jumps, left multiplication by II + ZZ commutes with H, so the
+    // relation holds, but II + ZZ is twice a projector; ZZ alone, its square the identity, carries.
+    [Fact]
+    public void An_Element_Not_Known_To_Be_Invertible_Carries_Nothing()
+    {
+        var s = new Sextant.Setting(2, new[] { (PauliString.Parse("ZZ"), 1L) }, Array.Empty<(int, LetterCube.Gauss[,], long)>());
+        Assert.True(Sextant.Carries(s, Sextant.Element.LeftBy(2, new[] { ("ZZ", 1L) }), Sextant.Verdict.Reflection));
+        Assert.False(Sextant.Carries(s, Sextant.Element.LeftBy(2, new[] { ("II", 1L), ("ZZ", 1L) }), Sextant.Verdict.Reflection));
+        Assert.False(Sextant.Carries(s, Sextant.Element.LeftBy(2, new[] { ("XX", 0L) }), Sextant.Verdict.Reflection));
+    }
+
+    // The inputs must make the setting: a part left out is a bug of the caller, refused as one.
+    [Fact]
+    public void Inputs_That_Do_Not_Make_The_Setting_Are_Refused_As_A_Bug()
+    {
+        var all = new[] { Term(2, "XX", 1), Term(2, "YY", 1), RateOf(2, 0, "Z", 1) };
+        Assert.Throws<InvalidOperationException>(() => Sextant.EveryValue(Made(2, all), all.Take(2).ToArray()));
     }
 }

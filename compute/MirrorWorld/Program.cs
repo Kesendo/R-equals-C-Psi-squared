@@ -2537,6 +2537,35 @@ string Strings(int k, string kind) => $"{k} {kind} string{(k == 1 ? "" : "s")}";
         }
     return (n, h, jumps, strings);
 }
+// The inputs of a setting line, for the sextant's reading at every value: one for each Pauli string BONDS places on the
+// chain, its coefficients summed over the templates that place it; one for each entry of RATES, a site and a kind, zero
+// included, named by its kind and site (X light on site 0, loss on site 2); one for each string STRINGS places, its rates
+// summed. A term of H is named by its placed string. Each comes with its part, the setting of that input
+// alone at one. The line is read by ParseSettingLine first, so a malformed one is refused there; the rates are read
+// again here from the line itself, since the parse drops a zero rate.
+List<Sextant.Input> SettingInputs(string[] p, string defaultJump)
+{
+    var (n, h, _, strings) = ParseSettingLine(p, defaultJump);
+    var noJumps = Array.Empty<(int, LetterCube.Gauss[,], long)>();
+    var noTerms = Array.Empty<(PauliString, long)>();
+    var inputs = new List<Sextant.Input>();
+    foreach (var g in h.GroupBy(t => t.Term))
+        inputs.Add(new(g.Key.ToString(n), g.Sum(t => t.Coefficient), new Sextant.Setting(n, new[] { (g.Key, 1L) }, noJumps)));
+    var kinds = (p.Length > 3 ? p[3] : defaultJump).Split('+');
+    var sites = p[2].Split(',');
+    for (int l = 0; l < n; l++)
+    {
+        var r = sites[l].Split('/');
+        for (int j = 0; j < kinds.Length; j++)
+            inputs.Add(new(kinds[j] is "loss" or "gain" ? $"{kinds[j]} on site {l}" : $"{kinds[j]} light on site {l}",
+                long.Parse(r[j], System.Globalization.CultureInfo.InvariantCulture),
+                new Sextant.Setting(n, noTerms, new[] { (l, JumpMatrix(kinds[j]), 1L) })));
+    }
+    foreach (var g in strings.GroupBy(t => t.Jump))
+        inputs.Add(new($"{g.Key.ToString(n)} as a jump", g.Sum(t => t.Rate),
+            new Sextant.Setting(n, noTerms, noJumps, new[] { (g.Key, 1L) })));
+    return inputs;
+}
 LetterCube.Gauss[,] JumpMatrix(string jump) => jump switch
 {
     "loss" => LetterCube.Lowering,
@@ -2557,6 +2586,7 @@ if (args.Length > 1 && args[0] == "sextant" && args[1] == "decide")
             var setting = new Sextant.Setting(dn, dh, djumps.Select(j => (j.Site, JumpMatrix(j.Kind), j.Rate)), dstrings);
             var dd = Sextant.Decide(setting);
             Console.WriteLine($"{text}  ->  {dd.Kind}: {dd.Detail}");
+            if (dd.Kind == Sextant.Palindrome.Witnessed) Console.WriteLine($"    {Sextant.EveryValue(setting, SettingInputs(p, "loss")).Line}");
             if (Sextant.Sectors(setting) is { } sectors) Console.WriteLine($"    within sectors: {sectors.Detail}");
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IndexOutOfRangeException)

@@ -28,6 +28,7 @@ public readonly record struct GaussBig(BigInteger Re, BigInteger Im)
     public static GaussBig Of(LetterCube.Gauss g) => new(g.Re, g.Im);
     public static GaussBig operator *(GaussBig a, GaussBig b) => new(a.Re * b.Re - a.Im * b.Im, a.Re * b.Im + a.Im * b.Re);
     public static GaussBig operator -(GaussBig a, GaussBig b) => new(a.Re - b.Re, a.Im - b.Im);
+    public static GaussBig operator +(GaussBig a, GaussBig b) => new(a.Re + b.Re, a.Im + b.Im);
     public static GaussBig operator -(GaussBig a) => new(-a.Re, -a.Im);
     public GaussBig Conj => new(Re, -Im);
     public bool IsZero => Re.IsZero && Im.IsZero;

@@ -49,14 +49,16 @@ using static MirrorWorld.LetterCube;
 //
 // Parent: the letter cube. Everything the sextant reads with (coordinates, heights, steps, arrows, the moves) is the
 // cube's and inherited; its own are the verdict, the search, the decision, the sectors (beside the decision, a shift
-// that is one number on each of several sectors, each pairing about its own centre, below) and the intertwining (a
-// sandwich sum set beside two settings, the relation for a map with a kernel, below). Under F158's hypothesis the
-// decision asks EndCount (a sibling under the frame, not a parent; an unwatched site's jump is dropped, as F158
-// section (a) says), then, without jump strings, the colours on the circle for jumps along any integer axis, and past
-// them the theodolite (a sibling under the cube), so the zone left SYMMETRIC-MOD-P holds settings whose element is
-// neither in the uniform closure, nor, in a setting without jump strings, a colour of the candidates read off the
-// sites, nor a sandwich of monomial factors, site-local, relabelled, in a frame carrying one axis per site onto Z or
-// conditioned on unwatched bits, and settings of Pauli letters and jump strings whose end count stays a rank reading.
+// that is one number on each of several sectors, each pairing about its own centre, below), the intertwining (a
+// sandwich sum set beside two settings, the relation for a map with a kernel, below) and the reading at every value
+// (below a witness, the inputs of the setting line whose parts one element carries alone, at the end of this file).
+// Under F158's hypothesis the decision asks EndCount (a sibling under the frame, not a parent; an unwatched site's jump
+// is dropped, as F158 section (a) says), then, without jump strings, the colours on the circle for jumps along any
+// integer axis, and past them the theodolite (a sibling under the cube), so the zone left SYMMETRIC-MOD-P holds
+// settings whose element is neither in the uniform closure, nor, in a setting without jump strings, a colour of the
+// candidates read off the sites, nor a sandwich of monomial factors, site-local, relabelled, in a frame carrying one
+// axis per site onto Z or conditioned on unwatched bits, and settings of Pauli letters and jump strings whose end count
+// stays a rank reading.
 //
 // Deliberately outside: spectra (the verdicts are exact identities of the generator, no eigensolver), site
 // permutations in the closure search (EndCount.SymmetryElement holds the half-turn composed with one, the theodolite
@@ -76,6 +78,21 @@ public sealed class Sextant : GameObject
     // the order of s.Jumps and then the jump strings in the order of s.StringJumps.
     static Decision? EndCountReading(Setting s)
     {
+        if (CountOf(s) is not { } count) return null;
+        var reading = count.Verdict();
+        if (!EndCount.IsExact(reading)) return null;
+        long c = 2 * (s.Jumps.Sum(j => j.Rate) + s.StringJumps.Sum(j => j.Rate));
+        string words = EndCountInWords(count, reading, count.Jumps, s.N);
+        return EndCount.IsPalindrome(reading)
+            ? new Decision(Palindrome.Witnessed, $"F158, the end count: {words} ({reading}; c = {c}; no element of the closure reflects, the element sits outside it)")
+            : new Decision(Palindrome.Obstructed, $"F158, the end count: {words} ({reading}; c = {c})");
+    }
+
+    // The end count of a setting where F158's hypothesis holds, every jump at a nonzero rate a Pauli letter or a jump
+    // string at a positive rate and at least one of them, and null elsewhere: the reader of row 4, asked by the decision
+    // and by the reading at every value alike.
+    static EndCount? CountOf(Setting s)
+    {
         var letters = new List<string>();
         foreach (var (site, jump, rate) in s.Jumps)
         {
@@ -90,14 +107,7 @@ public sealed class Sextant : GameObject
             letters.Add(j.ToString(s.N));
         }
         if (letters.Count == 0) return null;
-        var count = new EndCount(new World(), s.N, s.H.Select(h => (h.Term.ToString(s.N), h.Coefficient)).ToList(), letters);
-        var reading = count.Verdict();
-        if (!EndCount.IsExact(reading)) return null;
-        long c = 2 * (s.Jumps.Sum(j => j.Rate) + s.StringJumps.Sum(j => j.Rate));
-        string words = EndCountInWords(count, reading, letters, s.N);
-        return EndCount.IsPalindrome(reading)
-            ? new Decision(Palindrome.Witnessed, $"F158, the end count: {words} ({reading}; c = {c}; no element of the closure reflects, the element sits outside it)")
-            : new Decision(Palindrome.Obstructed, $"F158, the end count: {words} ({reading}; c = {c})");
+        return new EndCount(new World(), s.N, s.H.Select(h => (h.Term.ToString(s.N), h.Coefficient)).ToList(), letters);
     }
 
     // An exact reading of the end count in words, its own name printed after it. The clauses are the readings' comments
@@ -316,7 +326,10 @@ public sealed class Sextant : GameObject
     // admitted colour the spectrum does not pair about -c/2 (F158), so no element of any kind reflects. On a
     // disconnected graph, with a jump string, or for any other setting, a silence. Public so that its yes, which the
     // circle colour usually finds first inside Decide, can be asked on its own.
-    public static Decision? ColourLaw(Setting s)
+    public static Decision? ColourLaw(Setting s) => ColourLawRead(s)?.Decision;
+
+    // The colour law's decision and, where it witnesses, its admitted colour m, the element being (m·sigma)^⊗N.
+    static (Decision Decision, (long X, long Y, long Z)? Colour)? ColourLawRead(Setting s)
     {
         if (s.StringJumps.Count > 0) return null;
         var axes = new (long X, long Y, long Z)?[s.N];
@@ -356,12 +369,12 @@ public sealed class Sextant : GameObject
                 string cause = TiltedAxes.ColourDimension(s.N, ax) == 0 ? "the axes span space, so there is no colour"
                     : Enumerable.Range(0, s.N).Any(l => checked(fields[l][0] * ax[l].X + fields[l][1] * ax[l].Y + fields[l][2] * ax[l].Z) != 0) ? "a field has a part along its own site's axis"
                     : "no single colour carries every field";
-                return new Decision(Palindrome.Obstructed, $"F169, the colour law: {cause}; the spectrum does not pair about -c/2 (F158), so no element of any kind reflects");
+                return (new Decision(Palindrome.Obstructed, $"F169, the colour law: {cause}; the spectrum does not pair about -c/2 (F158), so no element of any kind reflects"), null);
             }
             long dim = 1L << (2 * s.N);
             long traceTimesFour = s.DissipatorTimesFour.Where(kv => kv.Key.Row == kv.Key.Col).Sum(kv => kv.Value.Re);
-            return new Decision(Palindrome.Witnessed,
-                $"F169, the colour law: G = {Describe(colour)}^⊗{s.N} commutes with H and anticommutes with every jump (c = {Fraction(-2 * traceTimesFour, 4 * dim)})");
+            return (new Decision(Palindrome.Witnessed,
+                $"F169, the colour law: G = {Describe(colour)}^⊗{s.N} commutes with H and anticommutes with every jump (c = {Fraction(-2 * traceTimesFour, 4 * dim)})"), colour);
         }
         catch (OverflowException) { return null; }
     }
@@ -403,7 +416,7 @@ public sealed class Sextant : GameObject
     public Sextant(LetterCube cube) : base(cube) { }
 
     // left: what the sextant itself produces.
-    public override IReadOnlyList<string> Own => new[] { "verdict", "search", "decision", "sectors", "intertwining" };
+    public override IReadOnlyList<string> Own => new[] { "verdict", "search", "decision", "sectors", "intertwining", "every value" };
 
 
     // A setting: n sites, H as Pauli strings with integer coefficients, one-site jumps (site, matrix, integer rate) and
@@ -1289,5 +1302,303 @@ public sealed class Sextant : GameObject
             rank = Math.Max(rank, ModP.SparseRank(rows, p));
         }
         return new Intertwining(m.Name, onH, onD, verdict, c, heightParity, classKept, rank);
+    }
+
+    // ---- at every value: the inputs whose parts one element carries alone ----
+    //
+    // The generator is linear in the inputs of a setting line, L = sum over i of x_i·L_i: one input for each Pauli
+    // string the bonds place on the chain, its coefficients summed over the templates that place it, and one for each
+    // rate the line types, zero included (each site and kind, each placed jump string); L_i, the part of input i, is
+    // the setting with that input at one and every other at zero. An element E that carries L to -L^dagger - c or to -L
+    // - c, and carries the part of every input of a set S alone in the same form, carries L at every value of the
+    // inputs of S with the others as typed: L there is L plus a real combination of parts of S, and the relation is
+    // linear in L with c = -2 Tr(L)/4^N, linear too. This is F1's reading term by term
+    // (docs/proofs/MIRROR_SYMMETRY_PROOF.md: each term of H anticommuting with Pi separately, so that no cancellation
+    // between terms does the work, each site's dissipator reflected about its own rate) and of a string that commutes
+    // with H, which commutes with each term of H separately, the commutator with a string being a sum of distinct
+    // strings (docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, the proof of Theorem 3, step (e)), read for every
+    // element the readers find. It reads single inputs: an element can carry a combination of parts and neither alone
+    // (the swap class's element carries two fields of one magnitude together), and the line then holds both. Its
+    // converse fails: an element that moves with the inputs can pair the spectrum at every value with no one element
+    // carrying every part (H = aX + bY under Z light on one site pairs at every a and b not both zero through W = aX +
+    // bY, and at a = 2, b = 3 no element read here carries L and X or Y alone), so a set this reading does not name is
+    // not decided here. The set of inputs where the spectrum pairs is closed, the odd centred traces being polynomials
+    // in the inputs (experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md: p_k homogeneous of degree k in the couplings and
+    // the rates), so an exact no holds on a neighbourhood of the inputs read, of a size not computed here.
+    //
+    // The elements asked: the identity, every uniform map of the closure in both forms, and where their readers apply
+    // the end count's colourings and its certifying far element, the circle colour and the colour law's colour, each
+    // checked here exactly and never through Ask's label (with no jumps Ask calls a map that keeps L_H a copy, though
+    // it reflects with c = 0); an element of those three readers met twice is asked once. Of those that carry L, the
+    // one carrying the most inputs alone is kept, the first met among them, the search ending where one carries them
+    // all; its set speaks for that element alone, another element can carry an input it holds, and the free sets of two
+    // elements do not combine.
+    //
+    // Words, fenced: an input is a placed term of the setting line, a rate of one kind on one site or a placed jump
+    // string, and its part is the setting of that input alone at one, not a sector, a block or the parts L_H and D that
+    // Ask annotates; "at every value" is every real value, zero and negative included, a negative rate being a formal
+    // setting.
+
+    public sealed record Input(string Name, long Value, Setting Part);
+
+    // An element as a linear map on the Pauli strings, each string carried to a combination with Gaussian-integer
+    // weights, and invertible where that is known: the identity, a move of the cube (every map of the closure is
+    // invertible; Of takes a move built by hand on trust), and a left multiplication whose square is a nonzero multiple
+    // of the identity.
+    public sealed class Element
+    {
+        public string Name { get; }
+        public bool Invertible { get; }
+        internal string? Key { get; private init; }              // a left multiplication's W up to a nonzero factor
+        readonly Func<PauliString, IReadOnlyList<(PauliString String, GaussBig Weight)>> apply;
+
+        Element(string name, bool invertible, Func<PauliString, IReadOnlyList<(PauliString String, GaussBig Weight)>> apply)
+        {
+            Name = name;
+            Invertible = invertible;
+            this.apply = apply;
+        }
+
+        public IReadOnlyList<(PauliString String, GaussBig Weight)> Apply(PauliString s) => apply(s);
+
+        public static Element Identity() => new("the identity", true, s => new[] { (s, GaussBig.One) });
+
+        public static Element Of(LetterCube.Move m) => new(m.Name, true, s =>
+        {
+            var (image, phase) = m.Apply(s);
+            return new[] { (image, GaussBig.Of(phase)) };
+        });
+
+        // rho -> W·rho, W the integer combination of strings given
+        public static Element LeftBy(int n, IReadOnlyList<(string Letters, long Coefficient)> w, string? name = null)
+        {
+            var terms = new Dictionary<PauliString, BigInteger>();
+            foreach (var (letters, c) in w)
+            {
+                if (letters.Length != n) throw new ArgumentException($"'{letters}' has {letters.Length} letters on {n} sites", nameof(w));
+                var p = PauliString.Parse(letters);
+                terms[p] = (terms.TryGetValue(p, out var old) ? old : BigInteger.Zero) + c;
+            }
+            return LeftBy(terms, name ?? $"rho -> {SumOfStrings(w)}·rho");
+        }
+
+        internal static Element LeftBy(IReadOnlyDictionary<PauliString, BigInteger> w, string name)
+        {
+            var terms = w.Where(kv => !kv.Value.IsZero).ToList();
+            var square = new Dictionary<PauliString, GaussBig>();
+            foreach (var (p, a) in terms)
+                foreach (var (q, b) in terms)
+                {
+                    var (product, k) = PauliString.Multiply(p, q);
+                    AddTo(square, product, new GaussBig(a * b, 0) * IPowerBig(k));
+                }
+            var left = square.Where(kv => !kv.Value.IsZero).ToList();
+            bool invertible = left.Count == 1 && left[0].Key == PauliString.Identity;
+            var g = terms.Aggregate(BigInteger.Zero, (x, kv) => BigInteger.GreatestCommonDivisor(x, kv.Value));
+            if (g.IsZero) g = BigInteger.One;
+            int sign = terms.Count > 0 && terms.MinBy(kv => (kv.Key.X, kv.Key.Z)).Value.Sign < 0 ? -1 : 1;
+            string key = string.Join(",", terms.OrderBy(kv => (kv.Key.X, kv.Key.Z)).Select(kv => $"{kv.Key.X}.{kv.Key.Z}:{sign * kv.Value / g}"));
+            return new(name, invertible, s =>
+            {
+                var image = new Dictionary<PauliString, GaussBig>();
+                foreach (var (p, a) in terms)
+                {
+                    var (product, k) = PauliString.Multiply(p, s);
+                    AddTo(image, product, new GaussBig(a, 0) * IPowerBig(k));
+                }
+                return image.Where(kv => !kv.Value.IsZero).Select(kv => (kv.Key, kv.Value)).ToList();
+            }) { Key = key };
+        }
+    }
+
+    static GaussBig IPowerBig(int k) => (((k % 4) + 4) % 4) switch
+    {
+        0 => GaussBig.One,
+        1 => new GaussBig(BigInteger.Zero, BigInteger.One),
+        2 => new GaussBig(BigInteger.MinusOne, BigInteger.Zero),
+        _ => new GaussBig(BigInteger.Zero, BigInteger.MinusOne),
+    };
+
+    static void AddTo(Dictionary<PauliString, GaussBig> m, PauliString key, GaussBig v)
+        => m[key] = m.TryGetValue(key, out var old) ? old + v : v;
+
+    // A setting's generator times four, exactly, by column and by row, with its trace.
+    sealed class Generator
+    {
+        public readonly int N;
+        public readonly Dictionary<(PauliString Row, PauliString Col), GaussBig> Entries;
+        public readonly Dictionary<PauliString, List<(PauliString Row, GaussBig Value)>> ByCol = new();
+        public readonly Dictionary<PauliString, List<(PauliString Col, GaussBig Value)>> ByRow = new();
+        public readonly BigInteger Trace;
+
+        public Generator(Setting s) : this(s.N, Merged(new[] { (BigInteger.One, s) })) { }
+
+        Generator(int n, Dictionary<(PauliString, PauliString), GaussBig> entries)
+        {
+            N = n;
+            Entries = entries.Where(kv => !kv.Value.IsZero).ToDictionary(kv => kv.Key, kv => kv.Value);
+            foreach (var ((r, c), v) in Entries)
+            {
+                if (!ByCol.TryGetValue(c, out var col)) ByCol[c] = col = new();
+                col.Add((r, v));
+                if (!ByRow.TryGetValue(r, out var row)) ByRow[r] = row = new();
+                row.Add((c, v));
+                if (r == c) Trace += v.Re;
+            }
+        }
+
+        // sum over the settings given of a factor times the generator
+        public static Generator Sum(int n, IEnumerable<(BigInteger Factor, Setting Part)> parts) => new(n, Merged(parts));
+
+        static Dictionary<(PauliString, PauliString), GaussBig> Merged(IEnumerable<(BigInteger Factor, Setting Part)> parts)
+        {
+            var m = new Dictionary<(PauliString, PauliString), GaussBig>();
+            foreach (var (f, s) in parts)
+                foreach (var kv in s.HamiltonianTimesFour.Concat(s.DissipatorTimesFour))
+                {
+                    var v = new GaussBig(f, 0) * GaussBig.Of(kv.Value);
+                    m[kv.Key] = m.TryGetValue(kv.Key, out var old) ? old + v : v;
+                }
+            return m;
+        }
+
+        public bool SameAs(Generator o) => N == o.N && Entries.Count == o.Entries.Count
+            && Entries.All(kv => o.Entries.TryGetValue(kv.Key, out var v) && v == kv.Value);
+    }
+
+    // Does E carry L to -L^dagger - c (Reflection) or to -L - c (PiReflection), c = -2 Tr(L)/4^N? Exactly, on every
+    // string: E·(4L) + F·E + 4c·E = 0 times 4^N, F = (4L)^dagger or 4L. An element not known to be invertible carries
+    // nothing.
+    public static bool Carries(Setting s, Element e, Verdict form) => Carries(new Generator(s), e, form);
+
+    static bool Carries(Generator g, Element e, Verdict form)
+    {
+        if (form is not (Verdict.Reflection or Verdict.PiReflection))
+            throw new ArgumentOutOfRangeException(nameof(form), form, "a reflection: Reflection or PiReflection");
+        if (!e.Invertible) return false;
+        var dim = new GaussBig(BigInteger.One << (2 * g.N), BigInteger.Zero);
+        var shift = new GaussBig(-2 * g.Trace, BigInteger.Zero);
+        foreach (var str in LetterCube.Strings(g.N))
+        {
+            var acc = new Dictionary<PauliString, GaussBig>();
+            if (g.ByCol.TryGetValue(str, out var col))
+                foreach (var (r, v) in col)
+                    foreach (var (t, x) in e.Apply(r)) AddTo(acc, t, dim * v * x);
+            foreach (var (t, x) in e.Apply(str))
+            {
+                if (form == Verdict.Reflection)
+                {
+                    if (g.ByRow.TryGetValue(t, out var row))
+                        foreach (var (c, v) in row) AddTo(acc, c, dim * v.Conj * x);
+                }
+                else if (g.ByCol.TryGetValue(t, out var col2))
+                    foreach (var (r, v) in col2) AddTo(acc, r, dim * v * x);
+                AddTo(acc, t, shift * x);
+            }
+            if (acc.Values.Any(v => !v.IsZero)) return false;
+        }
+        return true;
+    }
+
+    // The reading: the element kept, its form, the inputs whose parts it carries alone (Free) and the rest (Held), in
+    // the order of the inputs; Element null where no element read here carries L.
+    public sealed record EveryValueReading(string? Element, Verdict? Form, IReadOnlyList<string> Free, IReadOnlyList<string> Held)
+    {
+        public string Line
+        {
+            get
+            {
+                if (Element is null || Free.Count == 0) return "at other values: not decided here";
+                string form = Form == Verdict.Reflection ? "-L^dagger - c" : "-L - c";
+                if (Held.Count == 0)
+                    return $"at every value: {Element} carries L to {form} and the part of every input on the line alone, so the spectrum pairs at every value of these inputs";
+                if (Held.Count < Free.Count)
+                    return $"at every value of every input but {Names(Held)}: {Element} carries L to {form} and the part of each other input alone, so the spectrum pairs at every value of those, {Names(Held)} as typed";
+                return Free.Count == 1
+                    ? $"at every value of {Free[0]}: {Element} carries L to {form} and that input's part alone, so the spectrum pairs at every value of it, every other input as typed"
+                    : $"at every value of {Names(Free)}: {Element} carries L to {form} and the part of each of these alone, so the spectrum pairs at every value of these, every other input as typed";
+            }
+        }
+
+        static string Names(IReadOnlyList<string> names) => names.Count switch
+        {
+            1 => names[0],
+            2 => $"{names[0]} and {names[1]}",
+            _ => string.Join(", ", names.Take(names.Count - 1)) + $" and {names[^1]}",
+        };
+    }
+
+    // The elements the readers find and this reading can apply, each with the forms it is asked in.
+    static IEnumerable<(Element Element, Verdict[] Forms)> Candidates(Setting s)
+    {
+        var both = new[] { Verdict.Reflection, Verdict.PiReflection };
+        var reflection = new[] { Verdict.Reflection };
+        yield return (Element.Identity(), reflection);
+        foreach (var m in LetterCube.Closure())
+            yield return (Element.Of(LetterCube.Move.Uniform(m, s.N, $"the map {m.Describe()} on every site")), both);
+        if (CountOf(s) is { } count)
+        {
+            foreach (var g in count.Colourings())
+                yield return (Element.LeftBy(s.N, new[] { (g.ToString(s.N), 1L) }, $"rho -> {g.ToString(s.N)}·rho"), reflection);
+            if (count.CertifyingFarElement() is { } far)
+                yield return (Element.LeftBy(s.N, far.Element, $"rho -> W·rho, W = {SumOfStrings(far.Element)}"), reflection);
+        }
+        IReadOnlyList<(long X, long Y, long Z)>? circle = null;
+        try { circle = CircleColour(s); }
+        catch (OverflowException) { }                                  // as ColourReading: too large to cross in a long
+        if (circle is not null) yield return (ColourElement(s.N, circle), reflection);
+        if (ColourLawRead(s) is { Colour: { } law })
+            yield return (ColourElement(s.N, Enumerable.Repeat(law, s.N).ToList()), reflection);
+    }
+
+    // rho -> G·rho for G = ⊗ m_l·sigma, expanded in strings (the zero vector is the identity on its site)
+    static Element ColourElement(int n, IReadOnlyList<(long X, long Y, long Z)> colour)
+    {
+        var g = new Dictionary<PauliString, BigInteger> { [PauliString.Identity] = BigInteger.One };
+        for (int l = 0; l < n; l++)
+        {
+            var (mx, my, mz) = colour[l];
+            if ((mx, my, mz) == (0, 0, 0)) continue;
+            var next = new Dictionary<PauliString, BigInteger>();
+            foreach (var (str, c) in g)
+                foreach (var (bx, bz, m) in new[] { (1UL, 0UL, mx), (1UL, 1UL, my), (0UL, 1UL, mz) })
+                    if (m != 0) next[new PauliString(str.X | (bx << l), str.Z | (bz << l))] = c * m;
+            g = next;
+        }
+        return Element.LeftBy(g, $"rho -> G·rho, G = {string.Join("⊗", colour.Select(Describe))}");
+    }
+
+    // The reading at every value of a setting made by its inputs: each input's value times its part summed must give
+    // the setting's generator exactly, or the caller has a bug. Asked where the decision witnesses; where no element
+    // read here carries L and the part of an input alone, the reading says that nothing is decided.
+    public static EveryValueReading EveryValue(Setting s, IReadOnlyList<Input> inputs)
+    {
+        if (inputs.Any(x => x.Part.N != s.N)) throw new ArgumentException("every part acts on the setting's sites", nameof(inputs));
+        var target = new Generator(s);
+        if (!target.SameAs(Generator.Sum(s.N, inputs.Select(x => ((BigInteger)x.Value, x.Part)))))
+            throw new InvalidOperationException("the inputs do not make the setting: the sum of each value times its part is another generator");
+        var parts = inputs.Select(x => new Generator(x.Part)).ToList();
+        (Element Element, Verdict Form, List<int> Free)? best = null;
+        var seen = new HashSet<string>();
+        foreach (var (e, forms) in Candidates(s))
+        {
+            if (e.Key is { } key && !seen.Add(key)) continue;
+            foreach (var form in forms)
+            {
+                if (!Carries(target, e, form)) continue;
+                var free = new List<int>();
+                for (int i = 0; i < inputs.Count; i++)
+                {
+                    if (best is { } leader && free.Count + inputs.Count - i <= leader.Free.Count) break;   // cannot free more
+                    if (Carries(parts[i], e, form)) free.Add(i);
+                }
+                if (best is null || free.Count > best.Value.Free.Count) best = (e, form, free);
+            }
+            if (best is { } all && all.Free.Count == inputs.Count) break;      // nothing frees more than every input
+        }
+        if (best is not { } b) return new EveryValueReading(null, null, Array.Empty<string>(), inputs.Select(x => x.Name).ToList());
+        var kept = b.Free.ToHashSet();
+        return new EveryValueReading(b.Element.Name, b.Form, b.Free.Select(i => inputs[i].Name).ToList(),
+            Enumerable.Range(0, inputs.Count).Where(i => !kept.Contains(i)).Select(i => inputs[i].Name).ToList());
     }
 }
