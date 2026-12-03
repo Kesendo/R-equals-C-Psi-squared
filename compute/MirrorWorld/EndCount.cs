@@ -103,8 +103,12 @@ public sealed class EndCount : GameObject
     /// 2^MaxSpanBits strings is the most either end is asked to rank.</summary>
     public const int MaxSpanBits = 16;
 
-    /// <summary>The largest coefficient magnitude. Every matrix entry is plus or minus one coefficient,
-    /// so this is only the bound that keeps a negated coefficient inside long.</summary>
+    /// <summary>The largest coefficient magnitude. It bounds H's terms once those on one string are summed and an
+    /// element handed to CheckElement or CommutesWithH, refusing either past it; every matrix entry is plus or minus one
+    /// coefficient of H, so on H it keeps a negated coefficient inside long. It also bounds the integers of what the
+    /// count builds: a lifted kernel vector at either end, taken coprime, past it is not kept, which can leave a row
+    /// whose H lies far below the bound to the ranks, and an element of the grammar or a symmetry's U past it is not
+    /// kept either, which changes what Explanation reads and not the reading.</summary>
     public const long MaxCoefficient = 1L << 62;
 
     public int N { get; }
@@ -1716,8 +1720,8 @@ public sealed class EndCount : GameObject
     /// lifted from GF(p): the reduced-echelon basis at the first prime, one vector per free column; the
     /// same basis at further primes of LiftPrimes, combined by the Chinese remainder theorem, entry by
     /// entry lifted to the rationals by rational reconstruction and scaled to coprime integers, and KEPT
-    /// only if it commutes with H exactly. A prime of larger rank, or of equal rank and earlier pivot
-    /// columns, becomes the anchor, the vectors kept so far dropped; any other prime whose pivot columns
+    /// only if those stay within MaxCoefficient and it commutes with H exactly. A prime of larger rank, or of
+    /// equal rank and earlier pivot columns, becomes the anchor, the vectors kept so far dropped; any other prime whose pivot columns
     /// differ, of smaller rank or of equal rank and later pivots, is skipped (the prime skipped, or the
     /// anchor replaced, reduced badly). Primes are added only until every vector passes, since the bound the
     /// reconstruction needs grows with the vector's coefficients, not with the span. The kept vectors lie

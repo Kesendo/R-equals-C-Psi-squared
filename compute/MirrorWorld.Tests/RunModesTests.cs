@@ -160,7 +160,8 @@ public class RunModesTests
     // light on four sites has sixteen colourings, eight printed. Where the sextant answers through the end count it
     // names the same reading, here the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at
     // any rate and at both doors, a negative rate, a span past the cap (one jump on nine sites, 2^17 strings) at both
-    // doors, a line past the carrier's ten sites, and an @FILE that does not exist (here and at sieve cells) are
+    // doors, a coefficient past the end count's integer ceiling at both doors (at carrier also two within it whose sum
+    // passes it), a line past the carrier's ten sites, and an @FILE that does not exist (here and at sieve cells) are
     // refused on the error stream with the exit code 2, and nothing is printed on the output stream.
     [Fact]
     public void The_End_Counts_Door_Prints_The_Two_Ends_And_The_Reading()
@@ -196,6 +197,9 @@ public class RunModesTests
             (new[] { "carrier", "11", "XX:1", "1,1,1,1,1,1,1,1,1,1,1", "Z" }, "the carrier reads up to 10 sites"),
             (new[] { "endcount", "read", "9", "XX:1", "1,0,0,0,0,0,0,0,0", "Z" }, "a span of 2^17 strings exceeds 2^16"),
             (new[] { "carrier", "9", "XX:1", "1,0,0,0,0,0,0,0,0", "Z" }, "a span of 2^17 strings exceeds 2^16"),
+            (new[] { "endcount", "read", "2", "XX:4611686018427387905", "1,1", "Z" }, "|coefficient| exceeds 4611686018427387904"),
+            (new[] { "carrier", "2", "XX:4611686018427387905", "1,1", "Z" }, "|coefficient| exceeds 4611686018427387904"),
+            (new[] { "carrier", "2", "XX:4611686018427387904,XX:1", "1,1", "Z" }, "|coefficient| exceeds 4611686018427387904"),
             (new[] { "endcount", "read", "@no-such-file.txt" }, "@no-such-file.txt: "),
             (new[] { "sieve", "cells", "4", "@no-such-file.txt" }, "@no-such-file.txt: "),
         })
@@ -204,6 +208,85 @@ public class RunModesTests
             Assert.Equal((2, ""), (refused.Exit, refused.Out));
             Assert.Contains(message, refused.Err);
         }
+    }
+
+    // The carrier's ceiling is the end count's: the carrier reads the line through the end count's conversion, so a
+    // coefficient may not pass EndCount.MaxCoefficient = 2^62 after the terms on one string are summed (the refusals
+    // above). Its example, every coefficient scaled by 2^59 (the largest, 6·2^59, under 2^62), and once with a rate at
+    // the 64-bit edge, which the count does not read, prints the lines it prints at one, the echoed input aside, and
+    // endcount read prints the same reading at that rate. This catches a refusal or a narrowed parse below the ceiling.
+    // It reads no more: a scale that is a power
+    // of two leaves every rank modulo an odd prime as it was, and a sum that vanishes vanishes modulo 2^64 as well, so a
+    // check carried out wholly in 64 bits passes here. The check's exactness is pinned in EndCountTests, the ranks at
+    // large coefficients stay with ENDCOUNT.md's "Large coefficients", and a far element whose own integers pass the
+    // ceiling is the next test.
+    [Fact]
+    public void The_Carrier_Reads_Near_The_End_Counts_Ceiling_As_At_One()
+    {
+        static string[] Line(long k, string rates) => new[] { "3", FormattableString.Invariant(
+            $"XXI:{3 * k},YYI:{3 * k},ZZI:{3 * k},XIX:{6 * k},YIY:{6 * k},ZIZ:{6 * k},IXX:{-2 * k},IYY:{-2 * k},IZZ:{-2 * k},IXI:{k},IIY:{k}"),
+            rates, "Z" };
+        (string Out, string Err, int Exit) Read(string door, long k, string rates = "1,0,0")
+            => RunProgram(door.Split(' ').Concat(Line(k, rates)).ToArray());
+        static IEnumerable<string> Body(string o) => o.Split('\n').Skip(1);
+        string edge = FormattableString.Invariant($"{long.MaxValue},0,0");
+        var one = Read("carrier", 1);
+        Assert.Equal((0, ""), (one.Exit, one.Err));
+        Assert.Contains("  carrier: 8 strings, heights [1 3], turns Z-, sheets 2\n", one.Out);
+        foreach (var other in new[] { Read("carrier", 1L << 59), Read("carrier", 1, edge) })
+        {
+            Assert.Equal((0, ""), (other.Exit, other.Err));
+            Assert.Equal(Body(one.Out), Body(other.Out));
+        }
+        var counted = Read("endcount read", 1);
+        var countedAtEdge = Read("endcount read", 1, edge);
+        Assert.Equal((0, ""), (countedAtEdge.Exit, countedAtEdge.Err));
+        Assert.Contains("PalindromeByElement (exact)", counted.Out);
+        Assert.Contains("(c = 18446744073709551614)", countedAtEdge.Out);
+        Assert.Equal(counted.Out.Split('\n').Skip(2), countedAtEdge.Out.Split('\n').Skip(2));
+    }
+
+    // The same ceiling bounds the integers of a lifted kernel vector, taken coprime (EndCount.MaxCoefficient's summary),
+    // so a row whose H lies far below it can be left to the ranks. The triangle of Heisenberg bonds with Z light on site
+    // 0, the fields X on site 1 and Y on site 2 of one size, and the bonds p(p + q) from site 0 to site 1, q(p + q) from
+    // site 0 to site 2 and -pq from site 1 to site 2, on the reciprocal locus of docs/proofs/PROOF_ONE_DEPHASED_SEAT.md
+    // where p, q and p + q are not zero: at p = 1, q = 2 (the carrier's example) and at p = 2^20 + 1, q = 2^20 - 1 both
+    // doors read its far element, whose eight integers are p^3 and q^3 once each and p^2·q and p·q^2 three times each,
+    // up to sign, p and q being coprime at all three settings; at p = 2^21 - 1, q = 2^21 - 3, where no coefficient of H reaches 2^43 and those four integers all lie
+    // between 2^62 and 2^63, endcount read reads the row by rank with no far vector kept, and carrier reads no carrier.
+    // The four lie below 2^63, so the vector fits the 64-bit integers and only the ceiling drops it.
+    [Fact]
+    public void A_Far_Element_Past_The_Ceiling_Is_Not_Read_Where_H_Lies_Far_Below_It()
+    {
+        static string[] Line(long p, long q)
+        {
+            long a = p * (p + q), b = q * (p + q), c = -p * q;
+            return new[] { "3", FormattableString.Invariant(
+                $"XXI:{a},YYI:{a},ZZI:{a},XIX:{b},YIY:{b},ZIZ:{b},IXX:{c},IYY:{c},IZZ:{c},IXI:1,IIY:1"), "1,0,0", "Z" };
+        }
+        foreach (var (p, q) in new[] { (1L, 2L), ((1L << 20) + 1, (1L << 20) - 1) })
+        {
+            var read = RunProgram(new[] { "endcount", "read" }.Concat(Line(p, q)).ToArray());
+            Assert.Contains("PalindromeByElement (exact)", read.Out);
+            var carrier = RunProgram(new[] { "carrier" }.Concat(Line(p, q)).ToArray());
+            Assert.Contains("  carrier: 8 strings, heights [1 3], turns Z-, sheets 2\n", carrier.Out);
+            var printed = carrier.Out.Split('\n').Skip(3).Where(l => l.Length > 0)
+                .Select(l => System.Numerics.BigInteger.Abs(System.Numerics.BigInteger.Parse(l.Trim().Split(' ')[0],
+                    System.Globalization.CultureInfo.InvariantCulture)))
+                .OrderBy(x => x).ToList();
+            var expected = new[] { p * p * p, p * p * q, p * p * q, p * p * q, p * q * q, p * q * q, p * q * q, q * q * q }
+                .Select(x => (System.Numerics.BigInteger)x).OrderBy(x => x).ToList();
+            Assert.Equal(expected, printed);
+        }
+        long bigP = (1L << 21) - 1, bigQ = (1L << 21) - 3;
+        foreach (var x in new[] { bigP * bigP * bigP, bigP * bigP * bigQ, bigP * bigQ * bigQ, bigQ * bigQ * bigQ })
+            Assert.True(x > EndCount.MaxCoefficient && x < long.MaxValue, $"{x} lies between 2^62 and 2^63");
+        Assert.True(bigP * (bigP + bigQ) < 1L << 43);
+        var rank = RunProgram(new[] { "endcount", "read" }.Concat(Line(bigP, bigQ)).ToArray());
+        Assert.Contains("  near 1, far 1 (upper bounds; exact lower bounds 1, 0 from single strings, 1, 0 with the lifted kernels); PalindromeByRank (a rank reading)\n", rank.Out);
+        var none = RunProgram(new[] { "carrier" }.Concat(Line(bigP, bigQ)).ToArray());
+        Assert.Equal((0, ""), (none.Exit, none.Err));
+        Assert.Contains("  no carrier read: the far element neither certifies as an exact element nor is the row's one colouring\n", none.Out);
     }
 
     // The theodolite's ceilings at its doors. theodolite read on the Heisenberg chain of three under Z light, every

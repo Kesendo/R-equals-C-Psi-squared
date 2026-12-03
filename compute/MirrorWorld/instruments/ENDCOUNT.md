@@ -15,7 +15,8 @@ two leave the row to the ranks or would read the element at a bound above 1, the
 bound against the near end's upper bound (Lemma 3), a certifying lifted far vector read at any bound
 (CertifyingFarElement, ReadLifted), the square of one that does not certify counted at the near end (NearWithSquares),
 the lifted kernels (MaxLiftColumns 1024), the span cap MaxSpanBits 16 on the
-free columns, 2N less the rank of the jumps, and MaxCoefficient 2^62 on each coefficient after merging.
+free columns, 2N less the rank of the jumps, and MaxCoefficient 2^62 on each coefficient after merging and on the
+integers of a lifted vector.
 compute/MirrorWorld/Program.cs: the run modes endcount N, endcount sweep and endcount f138; endcount read reads the
 setting line through the conversion carrier uses and prints the demo's counts line, and the carrier modes read the
 count as well. compute/MirrorWorld/Sextant.cs: EndCountReading asks the count after the closure search, with the
@@ -101,7 +102,7 @@ ModP.cs's head comment and the README's ModP row (one prime list, which EndCount
 docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, which hold the local system's two primes against the end
 count's counts. The ten are derived once more, by the same rule, as LiftPrimes in the twin twoendstrings
 (PalindromeStringSpanWitness), whose tests pin the list.
-The outputs below are real runs, made on 2026-12-01.
+The outputs below are real runs, made on 2026-12-01, the one at the lifted vectors' bound on 2026-12-03.
 -->
 
 ## What goes in
@@ -132,7 +133,7 @@ The setting, two lines, and for three of the readings a third:
 ```
 
 - **The jumps**, as the Pauli strings the count takes (`jump` where there is one), the one-site jumps site by site and then the jump strings, with c, and the sizes of the two spans. Conjugation by a jump sends every Pauli string to plus or minus itself, so the near end lies in the span of the dark strings and the far end in that of the lit ones, each the kernel of the commutator with H on its span (the second corollary to [F158's Lemma 1](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). There can be no lit string at all, and then the far end is empty. Dark and lit name strings here, and the far end is the spectrum's end at −c, not the glossary's far end of a mode's lifetime, where a dark mode lasts longest.
-- **The counts**: near, the dimension of the near end, and far, that of the far end. First upper bounds, ranks taken modulo ten primes, 998244353, 1004535809 and the eight primes just below the first, the smallest count kept (a rank modulo a prime can only drop, so a count read there can only rise); then two exact lower bounds, from single strings (a dark or lit string that commutes with every Pauli string of H is an eigenvector on its own) and with the lifted kernels (a basis of each kernel read at the primes and carried to the integers by rational reconstruction over up to ten of them, each vector kept only where it commutes with H exactly, and at the near end at least 2 where a kept far vector squares to an operator that is not a multiple of the identity, since the square of an element of the far end lies in the near end, there beside the identity; a span past 1024 strings is not lifted, so readings 4 and 5 below need a span of at most 1024). Then the reading, and whether it is exact.
+- **The counts**: near, the dimension of the near end, and far, that of the far end. First upper bounds, ranks taken modulo ten primes, 998244353, 1004535809 and the eight primes just below the first, the smallest count kept (a rank modulo a prime can only drop, so a count read there can only rise); then two exact lower bounds, from single strings (a dark or lit string that commutes with every Pauli string of H is an eigenvector on its own) and with the lifted kernels (a basis of each kernel read at the primes and carried to the integers by rational reconstruction over up to ten of them, each vector kept only where its integers, taken coprime, stay within the integer ceiling (under "Inputs from measurements") and it commutes with H exactly, and at the near end at least 2 where a kept far vector squares to an operator that is not a multiple of the identity, since the square of an element of the far end lies in the near end, there beside the identity; a span past 1024 strings is not lifted, so readings 4 and 5 below need a span of at most 1024). Then the reading, and whether it is exact.
 - **The certificate**, for three readings: the colourings, up to eight of them, for PalindromeByColour; the odd word and its trace for BrokenByWord; a far element W and its square for PalindromeByElement.
 
 The readings, in the order the count tries them (`EndCount.Verdict`); the first that applies is the reading, except that where the smaller of the two upper bounds is not 1, reading 4 is tried after reading 5. By [F158's Lemma 3](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) the far end is never the larger of the two, so the near end's upper bound bounds the far end too: reading 5 asks the far end's lower bound with the lifted kernel to meet the near end's upper bound, which pins both ends to that number. The vector W of reading 4 is an invertible element of the far end whatever the bounds read; where the smaller of the two bounds is 1, the far end is the multiples of W. The rank readings compare the two bounds as the primes read them:
@@ -196,7 +197,7 @@ ZZ anticommutes with ZX and with ZY as whole strings, though its letter Z on sit
 ## Other doors
 
 - `sextant decide` asks the count as its fourth reader, on up to six sites, and prints its exact readings in words and no rank reading; it asks the search over the closure first, so where that finds an element, the count is not asked ([the sextant's page](SEXTANT.md#who-decides-in-this-order)).
-- `carrier` reads the same line, on up to ten sites, and prints the two upper bounds and, where both are 1 and the far element is read, that element, the carrier, with its heights and points on the letter cube, its turns and its sheets.
+- `carrier` reads the same line on up to ten sites, refusing what this door refuses, among it a span past 2^16 strings (under "What goes in") and a coefficient past the integer ceiling (under "Inputs from measurements"), and prints the two upper bounds and, where both are 1 and the far element is read, that element, the carrier, with its heights and points on the letter cube, its turns and its sheets.
 - `endcount N`, N from 3 to 16, 10 when left out, reads the Heisenberg chain under Z light on every site at N, the same chain with a field along Z on site 0, stage E of the colouring page (an element that is a sum of two strings), the golden router's chain (on at most eight sites) and a pair with one site under X, Y and Z light.
 - `endcount sweep [N] [TOPOLOGY] [OUT.csv] [OPTIONS]` reads, by default on Heisenberg bonds, every pattern of one dephasing letter or none and one field letter or none per site with at least one site dephased, on a chain, ring, star or complete graph, one CSV row each, and `endcount f138 M0 M1 M2 [OUT.csv] [chain | complete]` F138's grid on three sites at three field magnitudes; the sweep's options (`dephased`, `free=k`, `bonds=`, `weight=`, `mags=`) are in the README's Run block.
 - `sieve` asks the count last, at each N its other readers leave, and prints P or B for an exact reading and p or b for a rank reading ([the sieve](SIEVE.md)).
@@ -219,11 +220,19 @@ ZZ anticommutes with ZX and with ZY as whole strings, though its letter Z on sit
 The integers can come from measurements, converted as on [the sextant's page](SEXTANT.md#inputs-from-measurements), which also holds its notes on rounding. Of its conversions this door takes those that give Pauli letters, cooling and heating only at infinite temperature, where they are X and Y light (the sextant's page, under "Loss or gain", which also says what Z light beside them does); at a finite temperature the sextant reads them. Three points.
 
 - **Rates.** While every rate is positive, only which jumps act enters ([§(f3) of F158's proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)), so a rate can be rounded freely, but not to zero. That is no robustness: which rates are zero decides, a channel the model leaves out is a jump at rate zero, and a rate whose error bar holds zero is two settings to ask (the sextant's page, under "A zero rate is another setting").
-- **The integer ceiling.** Each coefficient of H, after the terms on one string are summed, may not pass 2⁶² = 4611686018427387904 (`EndCount.MaxCoefficient`), and there is no input sum to bound, since no rate enters:
+- **The integer ceiling.** Each coefficient of H, after the terms on one string are summed, may not pass 2⁶² = 4611686018427387904 (`EndCount.MaxCoefficient`), here and at `carrier`:
 
   ```
   2 XX:3000000000000000000,XX:2000000000000000000 1,1 Z: |coefficient| exceeds 4611686018427387904 (Parameter 'terms')
   Actual value was 5000000000000000000. (endcount read N BONDS RATES [JUMP [STRINGS]], e.g. endcount read 3 XX:1,YY:1,ZZ:1 1,1,1 Z)
+  ```
+
+  There is no input sum to bound, since no rate enters, and a rate as large as the 64-bit integers allow is read like any other. The same bound holds the integers of a lifted kernel vector at either end, taken coprime: a vector past it is not kept and adds nothing to its end's lower bound, so a row whose H lies far below the ceiling can still be left to the ranks, and `carrier` then reads no carrier. The triangle of Heisenberg bonds with Z light on site 0, the fields X on site 1 and Y on site 2 of one size, and the bonds p(p + q) from site 0 to site 1, q(p + q) from site 0 to site 2 and −pq from site 1 to site 2, with p, q and p + q not zero, lies on the reciprocal locus of [the proof for one dephased seat](../../../docs/proofs/PROOF_ONE_DEPHASED_SEAT.md), where it pairs. Its far element is that proof's W(s, t) at s = p(p + q) and t = q(p + q), divided by (p + q)³: eight strings with the integers p³ and q³ once each and p²q and pq² three times each, up to sign, which for coprime p and q is the vector the doors print. At p = 1, q = 2 and at p = 2²⁰ + 1, q = 2²⁰ − 1 both doors read it, near 2⁶⁰ at the second; at p = 2²¹ − 1, q = 2²¹ − 3, where no coefficient of H reaches 2⁴³ and the four integers all lie between 2⁶² and 2⁶³, the count reads the row by rank:
+
+  ```
+  3 XXI:8796080439300,YYI:8796080439300,ZZI:8796080439300,XIX:8796072050700,YIY:8796072050700,ZIZ:8796072050700,IXX:-4398038122499,IYY:-4398038122499,IZZ:-4398038122499,IXI:1,IIY:1 1,0,0 Z
+    jump ZII (c = 2): 32 dark strings, 32 lit strings
+    near 1, far 1 (upper bounds; exact lower bounds 1, 0 from single strings, 1, 0 with the lifted kernels); PalindromeByRank (a rank reading)
   ```
 
 - **Large coefficients.** The upper bounds are nullities read modulo ten primes. A nullity modulo a prime exceeds the rational one exactly where the prime divides every minor of the commutator's matrix of the size of its rational rank, a polynomial condition on the coefficients of H, met in the example below near the primes' size; the count does not check which coefficients are small enough to rule it out. The Heisenberg chain of three with Z light in the middle and the fields X 1001390081 on site 0 and Y 3145728 on site 2, whose difference is the first prime and whose sum the second: its far end is empty, yet each of those two primes reads one vector there; the third reads none, and the count reads the chain broken, exactly:

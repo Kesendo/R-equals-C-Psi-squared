@@ -1006,8 +1006,30 @@ public class EndCountTests
             new EndCount(W, 2, new List<(string, long)> { ("XX", -big), ("XX", -big) }, new[] { "ZI" }));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new EndCount(W, 2, new List<(string, long)> { ("XX", big), ("XX", big), ("XX", big) }, new[] { "ZI" }));
-        // and a sum that returns inside the bound is accepted
+        // and a sum that returns inside the bound is accepted, as is the bound itself, on either side
         Assert.Equal(8, new EndCount(W, 2, new List<(string, long)> { ("XX", big), ("XX", 5 - big) }, new[] { "ZI" }).DarkStrings().Count);
+        Assert.Equal(("XX", big), new EndCount(W, 2, new List<(string, long)> { ("XX", big) }, new[] { "ZI" }).Terms.Single());
+        Assert.Equal(("XX", -big), new EndCount(W, 2, new List<(string, long)> { ("XX", -big) }, new[] { "ZI" }).Terms.Single());
+        // an element handed to the checks is held to the same bound
+        var e = new EndCount(W, 2, new List<(string, long)> { ("XX", 1) }, new[] { "ZI" });
+        Assert.Throws<ArgumentOutOfRangeException>(() => e.CheckElement(new List<(string, long)> { ("YI", big + 1) }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => e.CommutesWithH(new List<(string, long)> { ("YI", big + 1) }));
+        Assert.True(e.CheckElement(new List<(string, long)> { ("YI", big) }).AllLit);
+    }
+
+    // The check is exact where the 64-bit integers would call a commutator zero: with H = 2^62·XX and the element 4·ZI,
+    // [H, 4·ZI] = -2^65·i·YX, every coefficient a multiple of 2^64 (the control: the product 2^62·4 wraps to zero), so a
+    // check carried out in 64-bit integers, its products or its sums, would read an element that does not commute as
+    // one that does.
+    [Fact]
+    public void The_Commutator_Is_Read_Exactly_Where_The_64_Bit_Integers_Would_Read_Zero()
+    {
+        long big = EndCount.MaxCoefficient;
+        Assert.Equal(0L, unchecked(big * 4));
+        var e = new EndCount(W, 2, new List<(string, long)> { ("XX", big) }, new[] { "ZI" });
+        Assert.False(e.CommutesWithH(new List<(string, long)> { ("ZI", 4) }));
+        Assert.False(e.CheckElement(new List<(string, long)> { ("ZI", 4) }).CommutesWithH);
+        Assert.True(e.CommutesWithH(new List<(string, long)> { ("ZZ", 4) }));
     }
 
     // ---- the guards ----

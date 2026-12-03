@@ -68,11 +68,12 @@ public sealed class Carrier : GameObject
     }
 
     /// <summary>The carrier of a row, where the row pairs through one far element: the count's upper bounds are
-    /// near = far = 1 and either its lifted far vector certifies as an exact invertible element or, where it does not
-    /// lift (a lit span past EndCount.MaxLiftColumns, N = 6 to 8 under one jump, where EndCount's span cap ends the
-    /// count, or a vector past the reconstruction), the row's one colouring is that element. Null otherwise: a row
-    /// that does not pair has no carrier, a larger far end leaves the identity's image open, and a far element that
-    /// neither lifts nor is a single colouring is not read. Throws past MaxSites, and EndCount's span cap throws first
+    /// near = far = 1 and either its lifted far vector certifies as an exact invertible element or, where the lit span
+    /// passes EndCount.MaxLiftColumns (under one jump at N = 6 to 8, for one, before EndCount's span cap ends the
+    /// count), the row's one colouring is that element. Null otherwise: a row that does not pair has no carrier, a
+    /// larger far end leaves the identity's image open, and a far element that neither lifts nor is a single colouring
+    /// is not read, a vector past the reconstruction or past EndCount.MaxCoefficient among them, since a colouring,
+    /// where the row has one, is itself the lifted vector. Throws past MaxSites, and EndCount's span cap throws first
     /// where the jumps are too few (every one-jump row from N = 9).</summary>
     public static Carrier? Of(EndCount count)
     {

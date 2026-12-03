@@ -2290,9 +2290,10 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
 // rate zero no jump). Per line: the jumps as strings with c = 2·sigma, the sizes of the two spans, the two ends' bounds
 // and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for three of the
 // readings, their certificate: the colourings, the odd word with its trace, or a far element with its square. Everything
-// is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap is
-// refused like a malformed line, on the error stream with the exit code 2, and any other InvalidOperationException, the
-// sign of a broken invariant, is left to stop the run.
+// is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap and a
+// coefficient past the integer ceiling, 2^62 after the terms on one string are summed, are refused like a malformed
+// line, on the error stream with the exit code 2, and any other InvalidOperationException, the sign of a broken
+// invariant, is left to stop the run.
 if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
 {
     var erWorld = new World();
@@ -2617,7 +2618,8 @@ if (args.Length > 1 && args[0] == "theodolite" && args[1] == "read")
 // the carrier of a setting of one's own: carrier N BONDS RATES [JUMP [STRINGS]] (JUMP X, Y or Z, or several joined by
 // '+', Z by default; each Pauli jump on every site where its rate is nonzero, and each jump string at a nonzero rate,
 // the rate's size not entering F158's count) or @FILE; a span past the end count's cap is refused like a malformed
-// line, a line past the carrier's ten sites too, and both before anything of the line is printed
+// line, a line past the carrier's ten sites too, and a coefficient past the end count's integer ceiling, 2^62 after the
+// terms on one string are summed, all before anything of the line is printed
 if (args.Length > 1 && args[0] == "carrier")
 {
     var ccWorld = new World();
