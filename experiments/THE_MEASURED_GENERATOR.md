@@ -143,7 +143,8 @@ it had read our own parameterized fits, never a free-form fit or one made by som
    tokens unchanged, and, for the paper's Fig. 8,
    [`measured_generator_samach_fig8.py`](../simulations/measured_generator_samach_fig8.py) (it needs cvxpy), which
    also reads [the figure's markers](../simulations/results/measured_generator/samach_2021_fig8.json), read off the
-   figure's own file, and the example named in that section. The verdicts come from the sextant runs shown.
+   figure's own file, and an example within the rounding bounds (the section on Fig. 8). The verdicts come from
+   the sextant runs shown.
 2. **The translation is part of the trial.** Every step from a paper's numbers to an instrument's input is written
    down: units and frame, scale and rounding, the conventions mapped term by term (the rate in front of the
    dissipator, the normalization of the jumps, σ⁻ = |0⟩⟨1|, the order of the qubits), and what is left out. Where a
@@ -243,7 +244,8 @@ program (cvxpy with the Clarabel solver), after reproducing three closed forms w
 the Werner-Holevo channels, two unitary channels). For the reading the figure selects, with Eq. (12) by its
 Hermitian part, each of the 161 values is held between a lower bound from an explicit input state and an upper bound
 from a feasible point of the dual, the two within 10⁻⁶; the other two readings of the misprint, the comparison of
-readings, the assumed misprint below, the draws and the example use the solver's values.
+readings and, below, the assumed misprint, the rounding draws and an example within their bounds use the
+solver's values.
 
 - **One reading follows the figure, at half the norm.** A factor k is fitted to "figure = k × distance" at 41 of
   the markers (every fourth), for two distances and for the 24 combinations of four choices. Two of them are
