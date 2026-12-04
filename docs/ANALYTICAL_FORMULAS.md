@@ -8072,7 +8072,7 @@ a genuine Spin(4) one and does not descend to SO(4) = Spin(4)/Z2; the name
 SO(4) follows standard Hubbard usage and the dimension count, which is what
 the argument uses, is the same either way.) That is one dimension in each of
 the 3(N − 1) band blocks: the three ladders are the three spin components of
-one object, and the band is three lines wide because j_spin = 1.
+one object, and the copies span three lines because j_spin = 1.
 
 **Floor, not equality.** What is derived here is that those copies are
 PRESENT, which is the ⌊N/2⌋ floor. That the band holds nothing besides them
@@ -8115,9 +8115,12 @@ S⁺ does not commute there, and it fills the off-diagonal block anyway (2, 5 an
 9 frozen modes at N = 5, 6, 7). Read the entry as naming a mechanism, not a
 criterion for occupancy.
 
-**Scope.** j_spin ≤ 1 is the band statement |p − q| ∈ {0, 2} of
-[XY_FROZEN_BAND](../experiments/XY_FROZEN_BAND.md), which is measured with a
-mechanism argument for its edge, not proved; everything else here is derived.
+**Scope.** The copies above are derived, j_spin = 1 included: the spin
+ladder keeps p + q, and at the seeds' p + q = 2 the only blocks are (2,0),
+(1,1) and (0,2), so no spin above 1 fits; on the uniform chain F145 writes
+that triplet out, one per chiral pair. The band statement |p − q| ∈ {0, 2}
+of [XY_FROZEN_BAND](../experiments/XY_FROZEN_BAND.md) is measured with a
+mechanism argument for its edge, not proved, and is not used here.
 
 **See also:** [The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md), the two ladders read on the palindrome's centre line.
 

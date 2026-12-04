@@ -6801,8 +6801,8 @@ public static class OpenArcsRegistry
                 "sorts by multiplet family membership, not defectiveness, not the rate value alone; the -8/-4 chain " +
                 "assignment is the frozen band's: (1,3) holds the frozen root -4 on the side line |p-q| = 2 " +
                 "and its gamma-fold partner -8 on the image p+q = N-2 (XY_FROZEN_BAND), PROOF_FROZEN_BAND_SO4 " +
-                "Prop. 3.2 places the -4 side, given the band statement, in (j_eta, j_spin) = (2, 1), l=2 " +
-                "under Phi, and that the frozen space holds nothing else is the band's ceiling (generic at " +
+                "Prop. 3.2 places copies of (j_eta, j_spin) = (2, 1), l=2 under Phi, in the -4 side, " +
+                "and that the frozen space holds nothing else is the band's ceiling (generic at " +
                 "N >= 6, F142); the bra flip P_f = rho X^N (the census's P_f, not the site reflection R) " +
                 "keeps (1,3), swaps the heights 2 and 4 and carries Phi to S+ (P_f Phi P_f = S+); " +
                 "on the open XY chain at uniform gamma, which chain kills which side reads off the heights " +

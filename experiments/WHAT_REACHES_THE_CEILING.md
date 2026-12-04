@@ -464,7 +464,7 @@ restriction. The crossing product is not missing; it is dependent.
 **Dead: the maximizers ARE the spin singlets.** The saturating vectors are killed by
 the F142 spin ladder (Corollary 7.3), and on a diagonal rung the spin z-component is
 zero, so they are singlets. The count 1, 1, 3, 6, 15, 36 is also exactly the number
-of su(2) singlets in the ℓ-fold tensor of the SPIN-1 representation, and the band is
+of su(2) singlets in the ℓ-fold tensor of the SPIN-1 representation, and the band contains
 ⌊N/2⌋ copies of an irrep with j_spin = 1 by Proposition 3.2, one per chiral pair. The
 identification is therefore very tempting. It is false as stated: the singlet space
 inside LW_ℓ ∩ V₀ is several times larger than the maximizer space (18 against 4 at
