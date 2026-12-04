@@ -15,7 +15,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// spin formula first (the turn about z from I_z) and the generator taken from the shared builder in Core. A child of
 /// <see cref="SodiumTwoMirrorsWitness"/>; the page's verifier (<c>simulations/sodium_two_mirrors.py experiment</c>)
 /// holds the twelve statements the first twelve gates read, in sympy (φ a symbol, time functions, the Theodolite's echo),
-/// and the statement the fourteenth reads.
+/// the statement the fourteenth reads, and the fifteenth's with its symbolic maps, characteristic polynomials and
+/// fast-exchange series beside it.
 ///
 /// <para>How "every φ" is read without a symbol: each identity in a pulse's phase φ is a Laurent polynomial in
 /// e^{iφ} (the turn about z alone in e^{iφ/2}, read in ψ = φ/2) whose exponents span at most 13 values, and the
@@ -49,6 +50,15 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// projector (among the 24 turns the mean over {1, h} is idempotent exactly where Ad(h)² = 1, and a Hadamard, no Pauli
 /// string, is one too); and what a step of 150° leaves. The verifier holds the same, the turns with Ad(h)² = 1 solved for
 /// and the step error a symbol.</para>
+///
+/// <para>A fifteenth gate reads a spin whose densities, splitting and offset depend on which of two exchanging pools it
+/// sits in, on the cells a pool label carries: the label's Z times S carrying L to −L minus a shift that is one number on
+/// each pool and sector, one shift on a whole sector exactly where the pools' numbers agree, the two-state reflection
+/// times S on a sector where the pools act alike, the label-summed state and one dark coherence's 2 × 2, read off the block
+/// ⊕L_c + W ⊗ 1 assembled from Core's one-pool generators, exact over ℚ(i) at points. The verifier derives the block from the full generator of
+/// label and spin, reads both conditions (the second also up to a constant) and the two further pairings with every parameter
+/// a symbol, the mirror block by block through exact characteristic polynomials beyond the 2 × 2s', the dark sector's eight
+/// closed 2 × 2s, the 2 × 2's exceptional point and the fast-exchange series; these stay there.</para>
 ///
 /// <para>Typed home <see cref="Core.Symmetry.Spin32QuadrupolarMirrorsClaim"/>.</para></summary>
 public sealed class SodiumExperimentInStringsWitness : IInspectable
@@ -261,13 +271,42 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
     public bool TwoScansHold => TwoScanFactorization && TwoScanOnTheQuietEdge && TwoScanStringWeights
         && TwoScanInvolutionCriterion && TwoScanProjectorTurns.SequenceEqual(new[] { 0, 12 }) && TwoScanStepResidual;
 
+    // ===== gate 15: a spin whose surroundings depend on the pool =====
+    /// <summary>On the cells a pool label carries, |c⟩⟨c| ⊗ |m⟩⟨m′| (index 16·c + 4·m + m′), the generator is each pool's
+    /// own L_c (its densities, splitting and offset, Core's builder) plus the exchange on the label's populations, W ⊗ 1;
+    /// Z ⊗ S, the label's Z (diag(1, −1)) times S(X) = Γ₀·Xᵀ on the spin, carries it to −L minus a shift that is one
+    /// number on each pool and sector, 2·(e_c + c₁(c)) on the dark cells of pool c and 2·(e_c + c₂(c)) on its bright cells
+    /// (e_c the rate out of pool c, c₁ = 3(J₁ + J₂), c₂ = c₁ + 3J₀), exactly at four points; it fails without the label's
+    /// Z and with the bright cells' shift set to the dark one.</summary>
+    public bool PoolLabelPriceIdentity { get; }
+    /// <summary>One shift on a whole sector carries it under Z ⊗ S exactly where the exit rate plus the pool's own centre on
+    /// the sector is the same in both pools, e_c + c₁(c) on the dark sector and e_c + c₂(c) on the bright: both sectors, the dark alone, the bright alone and
+    /// neither at the four points.</summary>
+    public bool PoolLabelSectorNumbers { get; }
+    /// <summary>A second map, at an unequal fraction: where the two pools act alike on a sector, M_W ⊗ S carries it to
+    /// −L − (2c + e₀ + e₁), M_W the exact swap of the exchange's steady state and its decaying difference, from the fractions
+    /// alone (M_W·W = (−W − (e₀ + e₁))·M_W); it carries both
+    /// sectors of identical pools, the dark sector alone where only the splitting differs (the dark cells commute with Γ₀
+    /// and do not see it), and neither where the offset differs.</summary>
+    public bool PoolLabelAlikeAtAnyFraction { get; }
+    /// <summary>For identical pools, at two fractions, the label-summed state evolves as one pool does, and M_W (det −1)
+    /// carries the exchange's steady state (e₁, e₀) to a vector whose sum over the label is zero; one dark coherence across
+    /// the pools, the central transition and the triple quantum, is a closed 2 × 2 [[d₀, e₁], [e₀, d₁]] of the assembled block,
+    /// and its s² = ((d₀ − d₁)/2)² + e₀e₁, read off the block at three points, is e₀e₁ − (p·Δw/2)² where the two cells' total
+    /// decay rates agree (Δw the offsets' difference), real where the offsets agree, and not real where both differ, and the
+    /// characteristic polynomial keeps the word fence's mirror at the first two points and not at the third. The
+    /// rest of the verifier's reading stays there.</summary>
+    public bool PoolLabelReceiverAndCoherence { get; }
+    public bool PoolLabelHolds => PoolLabelPriceIdentity && PoolLabelSectorNumbers && PoolLabelAlikeAtAnyFraction
+        && PoolLabelReceiverAndCoherence;
+
     /// <summary>The field's own control: [[1, √2], [√2, 2]] and [[√3, 3], [1, √3]] have rank 1 over ℚ(ζ₂₄), [[1, √2],
     /// [√2, 3]] rank 2.</summary>
     public bool FieldRankControl { get; }
 
     public bool AllHold => LabellingHolds && CoherenceOrderHolds && UnitalityHolds && InversionRecoveryHolds && TurnHolds
         && PhaseCycleHolds && Pulse180Holds && EchoHolds && Pulse180PageBitsHolds && Pulse90Holds && ReceiverHolds && PoolsHold
-        && TripleQuantaHold && TwoScansHold && FieldRankControl;
+        && TripleQuantaHold && TwoScansHold && PoolLabelHolds && FieldRankControl;
 
     private readonly Dictionary<string, Mat> _s = new();
     private readonly Mat _iz, _ip, _im, _ix, _iy, _pab, _pwrong;
@@ -311,6 +350,7 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
         (LongitudinalTripleQuantum, TransverseTripleQuantum, TripleQuantumRatio, TripleQuantumSquares) = ReadTripleQuanta();
         (TwoScanFactorization, TwoScanOnTheQuietEdge, TwoScanStringWeights, TwoScanInvolutionCriterion, TwoScanProjectorTurns,
             TwoScanStepResidual) = ReadTwoScans();
+        (PoolLabelPriceIdentity, PoolLabelSectorNumbers, PoolLabelAlikeAtAnyFraction, PoolLabelReceiverAndCoherence) = ReadPoolLabel();
     }
 
     // ===== gate 14 =====
@@ -909,6 +949,191 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
         return (ptm && atPoints, steady && swappedFails);
     }
 
+    // ===== gate 15 =====
+
+    private static (bool, bool, bool, bool) ReadPoolLabel()
+    {
+        const int cells = Levels * Levels;                                           // 16 cells of the spin
+        int[] g0 = { 1, -1, -1, 1 };                                                  // Γ₀ on m = 3/2, 1/2, −1/2, −3/2
+        bool Dark(int m, int n) => g0[m] == g0[n];
+        bool DarkCell(int i) => Dark(i % cells / Levels, i % Levels);
+        BigRational Q(long p, long q) => new(p, q);
+        GaussianRational[,] Pool((BigRational J0, BigRational J1, BigRational J2) j, BigRational q, BigRational w) =>
+            new QuadrupolarGenerator(SpinSpace.Of(3), new QuadrupolarRates(j.J0, j.J1, j.J2), SecularHamiltonian.Of(q, w)).Physical();
+        // the label-diagonal block: each pool's generator on its 16 cells, the exchange W ⊗ 1 between them
+        GaussianRational[,] Block(GaussianRational[,] la, GaussianRational[,] lb, BigRational ea, BigRational eb)
+        {
+            var l = GM.Zero(2 * cells);
+            for (int r = 0; r < cells; r++)
+                for (int c = 0; c < cells; c++)
+                {
+                    l[r, c] = la[r, c];
+                    l[cells + r, cells + c] = lb[r, c];
+                }
+            for (int k = 0; k < cells; k++)
+            {
+                l[k, k] -= ea;                                                       // out of pool 0
+                l[cells + k, k] += ea;                                               // into pool 1
+                l[cells + k, cells + k] -= eb;                                       // out of pool 1
+                l[k, cells + k] += eb;                                               // back into pool 0
+            }
+            return l;
+        }
+        // (label factor) ⊗ S on the 32 cells: S sends the cell (m′, m) to Γ₀(m) times the cell (m, m′)
+        GaussianRational[,] Map(GaussianRational[,] label)
+        {
+            var map = GM.Zero(2 * cells);
+            for (int a = 0; a < 2; a++)
+                for (int b = 0; b < 2; b++)
+                    for (int m = 0; m < Levels; m++)
+                        for (int n = 0; n < Levels; n++)
+                            map[cells * a + Levels * m + n, cells * b + Levels * n + m] = label[a, b] * new BigRational(g0[m]);
+            return map;
+        }
+        (BigRational C1, BigRational C2) Centres((BigRational J0, BigRational J1, BigRational J2) j)
+        {
+            var c1 = 3 * (j.J1 + j.J2);
+            return (c1, c1 + 3 * j.J0);
+        }
+        // the shift: 2·(e_c + c₁(c)) on the dark cells of pool c, 2·(e_c + c₂(c)) on its bright cells
+        GaussianRational[,] Shift((BigRational J0, BigRational J1, BigRational J2)[] js, BigRational[] exits, bool brightAsDark)
+        {
+            var shift = GM.Zero(2 * cells);
+            for (int i = 0; i < 2 * cells; i++)
+            {
+                var (c1, c2) = Centres(js[i / cells]);
+                shift[i, i] = 2 * (exits[i / cells] + (DarkCell(i) || brightAsDark ? c1 : c2));
+            }
+            return shift;
+        }
+        bool CarriesOn(GaussianRational[,] map, GaussianRational[,] l, GaussianRational[,] shift, bool darkSector)
+        {
+            var lhs = GM.Multiply(map, l);
+            var rhs = GM.Multiply(GM.Subtract(GM.Scale(l, -GaussianRational.One), shift), map);
+            for (int i = 0; i < 2 * cells; i++)
+                for (int j = 0; j < 2 * cells; j++)
+                    if (DarkCell(i) == darkSector && DarkCell(j) == darkSector && lhs[i, j] != rhs[i, j])
+                        return false;
+            return true;
+        }
+        GaussianRational[,] Constant(GaussianRational v) => GM.Scale(GM.Identity(2 * cells), v);
+
+        var ja = (J0: Q(9, 10), J1: Q(1, 2), J2: Q(3, 10));
+        var jb = (J0: Q(9, 10), J1: Q(1, 5), J2: Q(3, 20));
+        var jb2 = (J0: Q(2, 5), J1: Q(1, 5), J2: Q(3, 20));
+        BigRational qa = Q(7, 10), wa = Q(2, 5), qb = Q(-3, 10), wb = Q(11, 10);
+        var ea = Q(3, 5);
+        var (ca1, ca2) = Centres(ja);
+        var points = new[]
+        {
+            (Js: new[] { ja, jb }, Exits: new[] { ea, ea + ca1 - Centres(jb).C1 }, Expected: (true, true)),
+            (Js: new[] { ja, jb2 }, Exits: new[] { ea, ea + ca1 - Centres(jb2).C1 }, Expected: (true, false)),
+            (Js: new[] { ja, jb2 }, Exits: new[] { ea, ea + ca2 - Centres(jb2).C2 }, Expected: (false, true)),
+            (Js: new[] { ja, jb }, Exits: new[] { ea, ea + ca1 - Centres(jb).C1 + Q(37, 100) }, Expected: (false, false)),
+        };
+        var zs = Map(new GaussianRational[,] { { 1, 0 }, { 0, -1 } });
+        var plain = Map(new GaussianRational[,] { { 1, 0 }, { 0, 1 } });
+        bool identity = true, controls = true, sectors = true;
+        foreach (var pt in points)
+        {
+            var l = Block(Pool(pt.Js[0], qa, wa), Pool(pt.Js[1], qb, wb), pt.Exits[0], pt.Exits[1]);
+            var shift = Shift(pt.Js, pt.Exits, false);
+            var minus = GM.Subtract(GM.Scale(l, -GaussianRational.One), shift);
+            identity &= GM.AreEqual(GM.Multiply(zs, l), GM.Multiply(minus, zs));
+            controls &= !GM.AreEqual(GM.Multiply(plain, l), GM.Multiply(minus, plain));
+            var flat = GM.Subtract(GM.Scale(l, -GaussianRational.One), Shift(pt.Js, pt.Exits, true));
+            controls &= !GM.AreEqual(GM.Multiply(zs, l), GM.Multiply(flat, zs));
+            int firstDark = Enumerable.Range(0, 2 * cells).First(DarkCell);
+            int firstBright = Enumerable.Range(0, 2 * cells).First(i => !DarkCell(i));
+            sectors &= (CarriesOn(zs, l, Constant(shift[firstDark, firstDark]), true),
+                        CarriesOn(zs, l, Constant(shift[firstBright, firstBright]), false)) == pt.Expected;
+        }
+
+        // the second map: M_W = [[1 + f₀f₁, 1 − f₀²], [f₁² − 1, −1 − f₀f₁]], the fractions f₀ = e₁/k, f₁ = e₀/k: it sends the
+        // steady state (f₀, f₁) to (1, −1) and back, dimensionless, diagonal at no fraction; read at unequal fractions
+        BigRational e0 = Q(3, 5), e1 = Q(17, 10), kk = e0 + e1;
+        BigRational fr0 = e1 / kk, fr1 = e0 / kk;
+        var mw = new GaussianRational[,] { { 1 + fr0 * fr1, 1 - fr0 * fr0 }, { fr1 * fr1 - 1, -1 - fr0 * fr1 } };
+        var w2 = new GaussianRational[,] { { -e0, e1 }, { e0, -e1 } };
+        bool kron = GM.AreEqual(GM.Multiply(mw, w2), GM.Multiply(GM.Subtract(GM.Scale(w2, -GaussianRational.One),
+            GM.Scale(GM.Identity(2), kk)), mw));
+        var big = Map(mw);
+        var alike = new[]
+        {
+            (Qb: qa, Wb: wa, Expected: (true, true)),                                // identical pools
+            (Qb: qb, Wb: wa, Expected: (true, false)),                               // the splitting alone differs
+            (Qb: qa, Wb: wb, Expected: (false, false)),                              // the offset alone differs
+        };
+        foreach (var al in alike)
+        {
+            var l = Block(Pool(ja, qa, wa), Pool(ja, al.Qb, al.Wb), e0, e1);
+            kron &= (CarriesOn(big, l, Constant(2 * ca1 + kk), true), CarriesOn(big, l, Constant(2 * ca2 + kk), false)) == al.Expected;
+        }
+
+        // the label-summed state: for identical pools it evolves as one pool does (at two fractions); M_W is invertible
+        // (det −1) and sends the exchange's steady state (e₁, e₀) to a vector whose sum over the label is zero
+        var lpool = Pool(ja, qa, wa);
+        var summing = GM.Zero(cells, 2 * cells);
+        for (int k = 0; k < cells; k++)
+        {
+            summing[k, k] = GaussianRational.One;
+            summing[k, cells + k] = GaussianRational.One;
+        }
+        bool receiver = new[] { (e0, e1), (Q(1, 2), Q(1, 2)) }.All(ex =>
+            GM.AreEqual(GM.Multiply(summing, Block(lpool, lpool, ex.Item1, ex.Item2)), GM.Multiply(lpool, summing)));
+        var image0 = mw[0, 0] * fr0 + mw[0, 1] * fr1;
+        var image1 = mw[1, 0] * fr0 + mw[1, 1] * fr1;
+        receiver &= image0 == GaussianRational.One && image1 == -GaussianRational.One
+                    && (mw[0, 0] * mw[1, 1] - mw[0, 1] * mw[1, 0]) == -GaussianRational.One && !mw[0, 1].IsZero && !mw[1, 0].IsZero;
+        // one dark coherence across the pools, read off the assembled block: the central transition (order 1, cells 1/2 → −1/2)
+        // and the triple quantum (order 3, cells 3/2 → −3/2) are closed 2 × 2s [[d₀, e₁], [e₀, d₁]], d_c = −a_c − i·p·w_c with
+        // a_c = c₁(c) + e_c the cell's total decay rate; s² = ((d₀ − d₁)/2)² + e₀e₁ read off the block has Im s² =
+        // p·(a₀ − a₁)·(w₀ − w₁)/2: it equals e₀e₁ − (p·Δw/2)² where the total rates agree (the compensated point), is real where
+        // the offsets agree (the swapped pools), and is not real where both differ (the point neither compensated)
+        bool coherence = true;
+        var readings = new[]
+        {
+            (Pt: points[0], Swapped: false, Kind: 0),
+            (Pt: (Js: new[] { ja, (J0: ja.J0, J1: ja.J2, J2: ja.J1) }, Exits: new[] { e0, e1 }, Expected: (true, false)), Swapped: true, Kind: 1),
+            (Pt: points[3], Swapped: false, Kind: 2),
+        };
+        foreach (var rd in readings)
+        {
+            var pt = rd.Pt;
+            BigRational wB = rd.Swapped ? wa : wb;                                   // the swapped pools are alike but for J₁, J₂
+            BigRational qB = rd.Swapped ? qa : qb;
+            var l = Block(Pool(pt.Js[0], qa, wa), Pool(pt.Js[1], qB, wB), pt.Exits[0], pt.Exits[1]);
+            foreach (var (row, col, p) in new[] { (1, 2, 1), (0, 3, 3) })
+            {
+                int c0 = Levels * row + col, c1 = cells + Levels * row + col;
+                var a0 = Centres(pt.Js[0]).C1 + pt.Exits[0];
+                var a1 = Centres(pt.Js[1]).C1 + pt.Exits[1];
+                bool entries = l[c0, c0] == -(GaussianRational)a0 - GaussianRational.I * (p * wa)
+                               && l[c1, c1] == -(GaussianRational)a1 - GaussianRational.I * (p * wB)
+                               && l[c0, c1] == (GaussianRational)pt.Exits[1] && l[c1, c0] == (GaussianRational)pt.Exits[0];
+                bool closedBlock = Enumerable.Range(0, 2 * cells).All(j => j == c0 || j == c1
+                    || (l[c0, j].IsZero && l[c1, j].IsZero && l[j, c0].IsZero && l[j, c1].IsZero));
+                var half = (l[c0, c0] - l[c1, c1]) / 2;
+                var ssq = half * half + l[c0, c1] * l[c1, c0];
+                // the mirror read from the characteristic polynomial x² − t·x + δ instead: it keeps λ ↦ −λ̄ − 2c with
+                // c = −Re t/2 exactly where Im δ = Re t·Im t/2; it must agree with s² being real
+                var trace = l[c0, c0] + l[c1, c1];
+                var det = l[c0, c0] * l[c1, c1] - l[c0, c1] * l[c1, c0];
+                bool mirror = det.Im == trace.Re * trace.Im / 2;
+                bool imaginaryPart = ssq.Im == p * (a0 - a1) * (wa - wB) / 2;
+                var dwHalf = p * (wB - wa) / 2;
+                bool kind = rd.Kind switch
+                {
+                    0 => ssq == (GaussianRational)(pt.Exits[0] * pt.Exits[1] - dwHalf * dwHalf),
+                    1 => ssq.Im.IsZero,
+                    _ => !ssq.Im.IsZero,
+                };
+                coherence &= entries && closedBlock && imaginaryPart && kind && mirror == ssq.Im.IsZero && mirror == (rd.Kind != 2);
+            }
+        }
+        return (identity && controls, sectors, kron, receiver && coherence);
+    }
+
     // ===== gate 13 =====
 
     private (bool, bool, bool, IReadOnlyList<BigRational>) ReadTripleQuanta()
@@ -1126,15 +1351,16 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
     private static string Verdict(bool ok, string yes, string no) => ok ? yes : no;
 
     public string Summary =>
-        $"fourteen gates on preparation, pulses, phase cycle, receiver and pools in strings, one pool's two triple quanta, two scans and the field's own control, {(AllHold ? "all holding" : "NOT all holding")}: " +
+        $"fifteen gates on preparation, pulses, phase cycle, receiver and pools in strings, one pool's two triple quanta, two scans, a spin whose surroundings depend on the pool and the field's own control, {(AllHold ? "all holding" : "NOT all holding")}: " +
         $"the labelling {Verdict(LabellingHolds, "holds", "FAILS")}, the coherence order {Verdict(CoherenceOrderHolds, "holds", "FAILS")}, " +
         $"unitality and the thermal source {Verdict(UnitalityHolds, "hold", "FAIL")}, the inversion recovery {Verdict(InversionRecoveryHolds, "holds", "FAILS")}, " +
         $"the turn about z {Verdict(TurnHolds, "holds", "FAILS")}, the phase cycle {Verdict(PhaseCycleHolds, "holds", "FAILS")}, " +
         $"the 180° pulse {Verdict(Pulse180Holds, "holds", "FAILS")}, the echo {Verdict(EchoHolds, "holds", "FAILS")}, " +
         $"the 180° pulse in the page's bits {Verdict(Pulse180PageBitsHolds, "holds", "FAILS")}, the 90° pulse {Verdict(Pulse90Holds, "holds", "FAILS")}, " +
         $"the receiver {Verdict(ReceiverHolds, "holds", "FAILS")}, the pools {Verdict(PoolsHold, "hold", "FAIL")}, " +
-        $"the two triple quanta {Verdict(TripleQuantaHold, "hold", "FAIL")}, two scans {Verdict(TwoScansHold, "hold", "FAIL")}; " +
-        $"every φ of a pulse read at the 24 phases k·15° (the turn about z at k·30°, its half-angle at k·15°), every point at the five unit points (the triple quanta at three of them, zero splitting and offset).";
+        $"the two triple quanta {Verdict(TripleQuantaHold, "hold", "FAIL")}, two scans {Verdict(TwoScansHold, "hold", "FAIL")}, " +
+        $"a spin whose surroundings depend on the pool {Verdict(PoolLabelHolds, "holds", "FAILS")}; " +
+        $"every φ of a pulse read at the 24 phases k·15° (the turn about z at k·30°, its half-angle at k·15°), every point at the five unit points (the triple quanta at three of them, zero splitting and offset); a spin whose surroundings depend on the pool at its own points.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -1208,6 +1434,13 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                 $"{Verdict(TwoScanStringWeights, "(XX alone no eigenstring; the factor alone (1 + i)/2 on the order 1, (1 − i)/2 on the order 3)", "(FAIL)")}; the mean over {{1, a turn at k·15°}} idempotent at k = " +
                 $"{string.Join(", ", TwoScanProjectorTurns)}, exactly where the conjugation squares to 1{Verdict(TwoScanInvolutionCriterion, ", the turn at 180° IZ keeping the strings whose second letter is I or Z, and over a Hadamard on bit 2, no Pauli string, idempotent too", " (FAILS)")}; " +
                 $"a step of 150° leaves {Verdict(TwoScanStepResidual, "1/2 = sin 30° at v = (1, 0)", "NOT sin 30° (FAILS)")}.");
+            yield return Node("a spin whose surroundings depend on the pool",
+                $"on the cells a pool label carries, Z ⊗ S (the label's Z times S(X) = Γ₀·Xᵀ) carries L to −L minus a shift, one number on each " +
+                $"pool and sector, 2·(e + c₁) dark and 2·(e + c₂) bright, {Verdict(PoolLabelPriceIdentity, "exactly at four points of each pool's own densities, splitting and offset, and neither without the label's Z nor with the bright shift set to the dark one", "FAILS")}; " +
+                $"one shift on a sector {Verdict(PoolLabelSectorNumbers, "carries it where e + c₁ (dark) or e + c₂ (bright) is the same in both pools: both, the dark alone, the bright alone, neither at the four points", "does NOT carry as stated")}; " +
+                $"where the pools act alike on a sector, M_W ⊗ S {Verdict(PoolLabelAlikeAtAnyFraction, "carries it at an unequal fraction: both sectors of identical pools, the dark alone where only the splitting differs, neither where the offset differs", "does NOT carry as stated")}; " +
+                $"the label-summed state and one dark coherence's 2 × 2 {Verdict(PoolLabelReceiverAndCoherence, "as stated (identical pools evolve as one in the sum, M_W invertible, from the fractions alone, and sending the steady state to its decaying difference, the 2 × 2 closed in the assembled block, s² real where the two cells' total decay rates or their frequencies agree, not where both differ, and the characteristic polynomial's mirror with it)", "NOT as stated")}; " +
+                $"the rest of the verifier's reading (the block's derivation, every symbolic reading, the characteristic polynomials beyond the 2 × 2s', the fast-exchange series) is the verifier's.");
             yield return Node("the field",
                 $"ranks over ℚ(ζ₂₄) through the regular representation: the controls {Verdict(FieldRankControl, "read 1, 1, 2", "FAIL")}.");
         }

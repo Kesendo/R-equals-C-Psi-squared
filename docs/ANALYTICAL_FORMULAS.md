@@ -11375,7 +11375,7 @@ parents [F1](#f1) and the Absorption Theorem; grew from
 ---
 
 <a id="f167"></a>
-### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei (Tier 1: derived and gated 2026-10-17 to 2026-11-16 in [The Sodium Nucleus: Two Mirrors](../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
+### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei (Tier 1: derived and gated 2026-10-17 to 2026-12-04 in [The Sodium Nucleus: Two Mirrors](../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
 
 **Why a number, and why it says so.** This entry indexes; it does not
 discover. Everything below is stated, proven and gated on the two pages named
@@ -11462,7 +11462,7 @@ oscillating D_ω = √(D² − R₁(4/5)²) apart, with D = 4q the nominal separ
 R₁(4/5) = 6J₂ the rate of the 4/5 longitudinal component. The eigenvalues meet
 at the point; the satellite part's lines separate only at
 (2q)² = (c₂ + 3J₂)³/(3c₂ + 3J₂), the line merging of two-site exchange in form
-(no exchange is in the model), which the whole spectrum's side maxima need as
+(no chemical exchange is in one spin's generator), which the whole spectrum's side maxima need as
 well. Which comes first is the observable's: a pair read through the sum of its
 two cells, with c its centre and κ the coupling between them (c > |κ|), has its
 line threshold past the exceptional point by c²(c + 3κ)/(3c + κ) in g², g half
@@ -11569,11 +11569,13 @@ over the identity and a turn h projects exactly when Ad(h)² = 1, which among th
 holds only at 180°, and PC2, the common turn after that mean, is no projector either, its weights on the odd orders
 of modulus 1/√2: it keeps the satellites and the central transition at −1/√2 and the triple quantum
 at +1/√2 and removes the double quanta, on which a step 135° + ε leaves sin 2ε. The thermal
-state, the relaxation toward it and the pools are outside the model of the mirrors: written in strings, not
-part of its results. Gated in the page's verifier (`python simulations/sodium_two_mirrors.py experiment`) and
+state, the relaxation toward it and the pools are outside the model of the mirrors, written in strings and not
+part of its results, except what the page reads for a spin whose surroundings depend on the pool. Gated in the page's verifier (`python simulations/sodium_two_mirrors.py experiment`) and
 live in its witness as the child `SodiumExperimentInStringsWitness` (`inspect --root sodium`), exactly, over
 ℚ(ζ₂₄) and for a cycle's selection rule over ℤ[ζ_n]; the page's echo is read there by superoperator identities on the
-strings, the Theodolite's reading of it and the verifier's phases π/5 and π/7 staying in the verifier.
+strings, the Theodolite's reading of it, the verifier's phases π/5 and π/7 and, of its reading of a spin whose
+surroundings depend on the pool, all but the two maps, the label-summed state and one dark coherence's 2 × 2
+staying in the verifier.
 
 **Beyond spin 3/2.**
 - At every spin I ≥ 1 other than 3/2, J₀ alone breaks the mirror: the cells of
@@ -11727,7 +11729,8 @@ the rotations' Casimir and its eigenspaces the ranks, read at these spins and pr
 the rule at 3/2), and as its child `SodiumExperimentInStringsWitness` the experiment in strings
 (twelve exact gates over ℚ(ζ₂₄), the field of i, √2, √3 and every 15° phase, and for a cycle's selection rule
 over ℤ[ζ_n]; a thirteenth gate reads One Sodium Pool or More's coefficient count of one pool's two triple quanta,
-their ratio 4/3 for ideal pulses, one pathway each, and a fourteenth its cycle PC2 as two scans). The
+their ratio 4/3 for ideal pulses, one pathway each, a fourteenth its cycle PC2 as two scans, and a fifteenth,
+at points, the two maps of a spin whose surroundings depend on the pool, the label-summed state and one dark coherence's 2 × 2). The
 chain is typed as `SodiumChainMirrorLadderClaim` (parents the single-nucleus claim
 and F158), live as `SodiumChainWitness` at `inspect --root sodiumchain`, two
 nuclei exactly over ℚ(i): the dictionary, the lemma for the Ising coupling and
@@ -11741,7 +11744,7 @@ K₂ = U₂ everywhere and that at J₁ = J₂ = 0 the dissipator is the rung on
 gradient (the price identity with an operator price, the conserved sign pattern
 and the Hamiltonian terms that break it). Gated by
 [`sodium_two_mirrors.py`](../simulations/sodium_two_mirrors.py) (exact sympy,
-186 checks; the planes at I = 2 to 6 read plane by plane in
+192 checks; the planes at I = 2 to 6 read plane by plane in
 `NumericalRangePlanesTests` of Core's tests) and [`sodium_chain_mirrors.py`](../simulations/sodium_chain_mirrors.py)
 (99 checks, 103 with `--n3`; integer and Gaussian-integer arithmetic where a
 statement is exact, two primes where it is read modulo p).
@@ -11755,8 +11758,17 @@ independent gradients (a shared one at two nuclei) and a static coupling (the lo
 the coupling and τ_c the gradient's correlation time); all in the Redfield
 picture, secular in the Larmor frequency with the splitting kept whole, at
 infinite temperature. Finite polarization, multiple compartments, exchange and
-terms non-secular in the Larmor frequency are outside, and so is the dynamic
-frequency shift, except at spin 3/2 as its Lamb-shift Hamiltonian (beyond 3/2
+terms non-secular in the Larmor frequency are outside, except that two pools under a
+label enter at spin 3/2, through what the page reads for a spin whose densities, splitting
+and offset depend on which of the two exchanging pools it sits in, on the cells the
+label carries: two conditions that make a sector pair (each pool's exit rate plus its
+own centre on the sector the same, or the pools alike on the sector up to a constant;
+sufficient, not a classification), two further pairings at every value of the
+parameters for two relations between the pools (pools that differ only in the sign of
+their splitting, on the bright sector; J₁ and J₂ swapped under one offset, whatever
+their J₀ and splittings, on the dark), one dark coherence's 2 × 2
+and, for identical pools, the label-summed state. The dynamic
+frequency shift is outside too, except at spin 3/2 as its Lamb-shift Hamiltonian (beyond 3/2
 only in the numerical-range bound, which holds for every Hermitian H; not in the chain). No sodium data were compared on the indexed pages.
 **Open:** a global centre on the planes where two population rates coincide,
 beyond I = 6 on resonance and at every I ≥ 2 with a splitting off resonance, outside the region
@@ -11770,6 +11782,8 @@ in which it holds within the printed errors ([One Nucleus, Two Bases](../experim
 exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
 K_m beyond three nuclei;
+which sectors of two pools under a label pair beyond the two conditions (the dark sector at
+equal offsets, where its four population 2 × 2s decide; the bright sector);
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; shared or partly correlated gradients.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.

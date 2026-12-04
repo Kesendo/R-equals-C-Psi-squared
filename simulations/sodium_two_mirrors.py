@@ -92,6 +92,14 @@ Checks:
     on a pathway and a uniform cycle's selection, two scans (PC2) and why they do not project, the echo read by the
     Theodolite's letter layer, the receiver's cells and the pool label's exchange as the letter cube's heights and
     arrow.
+  - a spin whose densities, splitting and offset depend on which of two exchanging pools it sits in, on the cells the
+    pool label carries: the label's Z times S and a reflection of the exchange times S, each pairing a sector under its
+    own condition, with every parameter a symbol; the word fence's mirror block by block through exact characteristic
+    polynomials over Q(i), at points and, for pools alike up to a constant and for two relations between pools that pair
+    outside both conditions (pools that differ only in the sign of their splitting, the bright sector; J1 and J2 swapped
+    under one offset, whatever their J0 and splittings, the dark), with every
+    parameter a symbol; one dark coherence's closed 2 x 2, the dark sector's eight 2 x 2s and the fast-exchange term as an
+    exact series; the label-summed state.
 
 Run `python simulations/sodium_two_mirrors.py experiment` for the experiment in strings alone (under a minute).
 
@@ -877,6 +885,343 @@ def experiment_in_strings(L, syms):
           zero(Llab(sp.diag(f0, g)).subs(g, 1 - f0))
           and zero(ptm1 - sp.Matrix([[0, 0, 0, 0], [0, -k / 2, 0, 0], [0, 0, -k / 2, 0], [k * (2 * f0 - 1), 0, 0, -k]]))
           and sp.expand((P1["Z"] * sp.diag(f0, 1 - f0)).trace() - (2 * f0 - 1)) == 0)
+    pool_label_mirrors()
+
+
+def pool_label_mirrors():
+    """A spin whose surroundings (densities, splitting and offset) depend on which of two pools it sits in. On the
+    label-diagonal cells, the only ones a pool label carries, the generator is (+)_c L_c + W (x) 1, W the exchange on the
+    label's populations, read off the full generator of label and spin. Two maps pair a sector, each under its own condition, read with every parameter a symbol: Z (x) S (the
+    label's Z, diag(1, -1), times the page's S(X) = Gamma0·X^T) carries it to -L minus a shift, one number on each pool
+    and sector, 2·(e_c + c1(c)) on the dark cells and 2·(e_c + c2(c)) on the bright (Z·W·Z = -W - 2·diag(e) for any
+    two-state W; S·L_c·S^-1 = -L_c - C_c); M_W (x) S, M_W the reflection of the exchange that exchanges its steady state
+    (f0, f1) = (e1, e0)/k and its decaying difference (1, -1), carries a sector on which the pools act alike, at any
+    fraction. Then
+    the mirror of the word fence, block by block, by exact characteristic polynomials over Q(i) at points where a map
+    carries a sector and at points where neither does, and with every parameter a symbol for pools alike up to a
+    constant (those that differ only in J0) and for the two pairings outside both conditions; the closed 2 x 2 of one dark
+    coherence across the pools, the dark sector's split into eight closed 2 x 2s, the mirror condition and the
+    fast-exchange term as an exact series; and the label-summed state."""
+    print("\nthe pool label beside a spin whose surroundings depend on it")
+    from sympy.polys.matrices import DomainMatrix
+    R = sp.Rational
+    ms, Iz, T = spin_ops(R(3, 2))
+    d = 4
+    G0 = sp.diag(1, -1, -1, 1)
+    kron = sp.kronecker_product
+    MSv = [R(3, 2), R(1, 2), R(-1, 2), R(-3, 2)]
+
+    def pool_generator(J, q, w):
+        """One pool's Lindblad generator on the spin, row-major vec: vec(A X B) = (A kron B^T) vec(X)."""
+        H = q * G0 + w * Iz
+        Id = sp.eye(d)
+        Lc = -sp.I * (kron(H, Id) - kron(Id, H.T))
+        for g, A in [(J[0], T[0]), (J[1], T[1]), (J[1], T[-1]), (J[2], T[2]), (J[2], T[-2])]:
+            AdA = A.H * A
+            Lc += g * (kron(A, A.conjugate()) - kron(AdA, Id) / 2 - kron(Id, AdA.T) / 2)
+        return Lc.applyfunc(sp.expand)
+
+    def label_diagonal_block(pools, exits):
+        """(+)_c L_c + W (x) 1 on the cells |c><c| (x) |m><m'|, index 16·c + 4·m + m'; exits[c] = rate out of pool c."""
+        Ld = sp.zeros(32)
+        for c, (J, q, w) in enumerate(pools):
+            Ld[16 * c:16 * c + 16, 16 * c:16 * c + 16] = pool_generator(J, q, w)
+        W = sp.Matrix([[-exits[0], exits[1]], [exits[0], -exits[1]]])
+        return Ld + kron(W, sp.eye(16))
+
+    def is_dark(m, n):
+        return G0[m, m] == G0[n, n]
+
+    def dark_cell(i):
+        return is_dark((i % 16) // 4, i % 4)
+
+    def order(i):
+        return MSv[(i % 16) // 4] - MSv[i % 4]
+
+    def spin_map(label):
+        """(label factor) (x) S on the 32 cells: S sends X_{m'm} to Gamma0(m)·X_{m'm} at the cell (m, m')"""
+        M = sp.zeros(32)
+        for a in range(2):
+            for b in range(2):
+                for m in range(d):
+                    for n in range(d):
+                        M[16 * a + 4 * m + n, 16 * b + 4 * n + m] = label[a, b] * G0[m, m]
+        return M
+
+    def centres(J):
+        c1 = 3 * (J[1] + J[2])
+        return c1, c1 + 3 * J[0]
+
+    def shift(pools, exits, bright_as_dark=False):
+        C = sp.zeros(32)
+        for i in range(32):
+            c1, c2 = centres(pools[i // 16][0])
+            C[i, i] = 2 * (exits[i // 16] + (c1 if dark_cell(i) or bright_as_dark else c2))
+        return C
+
+    def residual(M, Ld, C, cells=None):
+        X = M * Ld - (-Ld - C) * M
+        if cells is not None:
+            X = X[cells, :][:, cells]
+        return X.applyfunc(lambda z: sp.cancel(sp.expand(z)))
+
+    def vanishes(X):
+        return all(z == 0 for z in X)
+
+    dark_cells = [i for i in range(32) if dark_cell(i)]
+    bright_cells = [i for i in range(32) if not dark_cell(i)]
+
+    # ---- the label's sign, every parameter a symbol
+    J0a, J1a, J2a, qa, wa, J0b, J1b, J2b, qb, wb = sp.symbols("J0a J1a J2a qa wa J0b J1b J2b qb wb", real=True)
+    e0, e1 = sp.symbols("e0 e1", positive=True)
+    PA, PB = ((J0a, J1a, J2a), qa, wa), ((J0b, J1b, J2b), qb, wb)
+    Lsym = label_diagonal_block([PA, PB], (e0, e1))
+    Csym = shift([PA, PB], (e0, e1))
+    # the block is read off the full generator of label and spin: pool-resolved jumps |c><c| (x) sqrt(J)·T, the exchange's
+    # two jumps on the label, H = sum_c |c><c| (x) H_c; its label-diagonal cells are closed and equal the block
+    P2 = [sp.diag(1, 0), sp.diag(0, 1)]
+    up = sp.Matrix([[0, 0], [1, 0]])
+    Hfull = sum((kron(P2[c], pool[1] * G0 + pool[2] * Iz) for c, pool in enumerate((PA, PB))), sp.zeros(8))
+    rated = [(g, kron(P2[c], A)) for c, pool in enumerate((PA, PB))
+             for g, A in [(pool[0][0], T[0]), (pool[0][1], T[1]), (pool[0][1], T[-1]), (pool[0][2], T[2]), (pool[0][2], T[-2])]]
+    rated += [(e0, kron(up, sp.eye(4))), (e1, kron(up.T, sp.eye(4)))]
+    Id8 = sp.eye(8)
+    Lfull = -sp.I * (kron(Hfull, Id8) - kron(Id8, Hfull.T))
+    for g, Jm in rated:                                                 # each jump at its rate g: g·(J rho J^dag - ...)
+        JdJ = Jm.H * Jm
+        Lfull += g * (kron(Jm, Jm.conjugate()) - kron(JdJ, Id8) / 2 - kron(Id8, JdJ.T) / 2)
+    diag_cells = [8 * (4 * c + m) + (4 * c + n) for c in range(2) for m in range(4) for n in range(4)]
+    other = [i for i in range(64) if i not in diag_cells]
+    derived = (vanishes((Lfull[diag_cells, :][:, diag_cells] - Lsym).applyfunc(sp.expand))
+               and vanishes(Lfull[diag_cells, :][:, other].applyfunc(sp.expand))
+               and vanishes(Lfull[other, :][:, diag_cells].applyfunc(sp.expand)))
+    ZS = spin_map(sp.diag(1, -1))
+    plain = spin_map(sp.eye(2))
+    zs_identity = vanishes(residual(ZS, Lsym, Csym))
+    zs_controls = (not vanishes(residual(plain, Lsym, Csym))
+                   and not vanishes(residual(ZS, Lsym, shift([PA, PB], (e0, e1), True))))
+    claim("pools: on the cells a pool label carries, Z (x) S (the label's Z times S) carries L to -L minus a shift, one number "
+          "on each pool and sector, 2·(e + c1) dark and 2·(e + c2) bright, with every pool's J0, J1, J2, splitting, offset and "
+          "both exit rates a symbol, the block read off the full generator of label and spin; neither without the label's Z "
+          "nor with the bright cells' shift set to the dark one",
+          derived and zs_identity and zs_controls)
+    # one shift on a whole sector: the residual is proportional to the difference of the two pools' numbers
+    c1a, c2a = centres(PA[0])
+    c1b, c2b = centres(PB[0])
+    dark_res = residual(ZS, Lsym, 2 * (e0 + c1a) * sp.eye(32), dark_cells)
+    bright_res = residual(ZS, Lsym, 2 * (e0 + c2a) * sp.eye(32), bright_cells)
+    dark_ok = (not vanishes(dark_res)) and vanishes(dark_res.subs(e1, e0 + c1a - c1b).applyfunc(sp.cancel))
+    bright_ok = (not vanishes(bright_res)) and vanishes(bright_res.subs(e1, e0 + c2a - c2b).applyfunc(sp.cancel))
+    # both ways: with a free shift s the residual on a sector is exactly (s·1 - C)·(Z (x) S) there, and Z (x) S on a sector
+    # is a signed permutation of its cells, so the residual vanishes exactly where s equals the shift of every cell
+    s_free = sp.symbols("s_free")
+    for cells in (dark_cells, bright_cells):
+        res = residual(ZS, Lsym, s_free * sp.eye(32), cells)
+        want = ((s_free * sp.eye(32) - Csym) * ZS)[cells, :][:, cells]
+        perm = ZS[cells, :][:, cells]
+        signed_perm = all(sorted(abs(z) for z in perm.row(r)) == [0] * (len(cells) - 1) + [1] for r in range(len(cells)))
+        both_ways = vanishes((res - want).applyfunc(sp.cancel)) and signed_perm
+        dark_ok, bright_ok = (dark_ok and both_ways, bright_ok) if cells is dark_cells else (dark_ok, bright_ok and both_ways)
+    claim("pools: one shift carries the dark sector exactly where e + c1 is the same in both pools and the bright sector where "
+          "e + c2 is, every parameter a symbol",
+          dark_ok and bright_ok)
+
+    x = sp.symbols("x")
+
+    # ---- the second map: M_W (x) S where the pools act alike on a sector, any fraction
+    def two_state_reflection(x0, x1):
+        """sends the steady state (f0, f1) = (x1, x0)/k to (1, -1) and (1, -1) back; dimensionless, the fractions alone"""
+        f_0, f_1 = x1 / (x0 + x1), x0 / (x0 + x1)
+        return sp.Matrix([[1 + f_0 * f_1, 1 - f_0 ** 2], [f_1 ** 2 - 1, -1 - f_0 * f_1]])
+    MW = two_state_reflection(e0, e1)
+    W = sp.Matrix([[-e0, e1], [e0, -e1]])
+    pi = sp.Matrix([e1, e0]) / (e0 + e1)
+    mw_ok = (vanishes((MW * W - (-W - (e0 + e1) * sp.eye(2)) * MW).applyfunc(sp.cancel))
+             and sp.cancel(MW.det() + 1) == 0
+             and vanishes((MW * pi - sp.Matrix([1, -1])).applyfunc(sp.cancel)))
+    # diagonal at no fraction: the two off-diagonal entries, as functions of pool 0's fraction, have no common root
+    # (1 - f² vanishes at -1 and 1, (1 - f)² - 1 at 0 and 2); the exact swap is one member of the maps that exchange the
+    # two vectors up to scale, and this is a property of that member (the label's Z is another member at f = 1/2)
+    ff = sp.symbols("ff", real=True)                                      # pool 0's fraction
+    MWf = sp.Matrix([[1 + ff * (1 - ff), 1 - ff ** 2], [(1 - ff) ** 2 - 1, -1 - ff * (1 - ff)]])
+    off_roots = (set(sp.solve(MWf[0, 1], ff)), set(sp.solve(MWf[1, 0], ff)))
+    mw_ok = mw_ok and off_roots == ({-1, 1}, {0, 2}) and not (off_roots[0] & off_roots[1])
+    BIG = spin_map(MW)
+    J0c, J1c, J2c, qc, wc, q2, w2 = sp.symbols("J0c J1c J2c qc wc q2 w2", real=True)
+    Jc = (J0c, J1c, J2c)
+    c1c, c2c = centres(Jc)
+    alike = [("identical pools", [(Jc, qc, wc), (Jc, qc, wc)], (True, True)),
+             ("the splitting alone differs", [(Jc, qc, wc), (Jc, q2, wc)], (True, False)),
+             ("the offset alone differs", [(Jc, qc, wc), (Jc, qc, w2)], (False, False))]
+    kron_reads = []
+    for name, pools, expected in alike:
+        Lk = label_diagonal_block(pools, (e0, e1))
+        got = (vanishes(residual(BIG, Lk, (2 * c1c + e0 + e1) * sp.eye(32), dark_cells)),
+               vanishes(residual(BIG, Lk, (2 * c2c + e0 + e1) * sp.eye(32), bright_cells)))
+        kron_reads.append(got == expected)
+        print(f"   {name}, every parameter a symbol: M_W (x) S carries the dark sector {got[0]}, the bright {got[1]}")
+    # pools alike on a sector up to a constant: the sector is a Kronecker sum of the common part and a real 2 x 2 of the
+    # exchange, so it pairs at any fraction; pools that differ only in J0 are alike on the dark cells (J0 acts as 0 there)
+    # and alike up to the constant -3·J0 on the bright cells
+    J0d, J0e = sp.symbols("J0d J0e", positive=True)
+    Lj = label_diagonal_block([((J0d, J1c, J2c), qc, wc), ((J0e, J1c, J2c), qc, wc)], (e0, e1))
+    j0_only = True
+    for cells in (dark_cells, bright_cells):
+        cen = -sum(Lj[i, i] for i in cells) / len(cells)
+        for pp in sorted({order(i) for i in cells}):
+            idx = [i for i in cells if order(i) == pp]
+            blk = Lj[idx, :][:, idx]
+            n = blk.rows
+            P = sp.expand((x * sp.eye(n) - blk).det(method="berkowitz"))
+            Q = sp.expand((-1) ** n * sp.conjugate(P).subs(sp.conjugate(x), x).subs(x, -x - 2 * cen))
+            j0_only &= sp.expand(P - Q) == 0
+    claim("pools: M_W, which swaps the exchange's steady state and its decaying difference exactly (det -1, from the fractions "
+          "alone, diagonal at no fraction), carries with S a sector on which the pools act alike to -L - (2c + e0 + e1), every "
+          "parameter a symbol: both sectors of identical pools, the dark sector alone where only the splitting differs (the dark "
+          "cells commute with Gamma0), neither where the offset differs; and pools alike up to a constant on a sector pair there: "
+          "both sectors of pools that differ only in J0, every parameter a symbol",
+          mw_ok and all(kron_reads) and j0_only)
+
+    # ---- the word fence's mirror, block by block: chi(x) = (-1)^n·conj(chi)(-x - 2c) for each order block of a sector,
+    # c the sector's centre (minus its mean eigenvalue, rational here), exact over Q(i)
+
+    def sector_pairs(Ld, dark_sector):
+        cells = [i for i in range(32) if dark_cell(i) == dark_sector]
+        c = -sum(Ld[i, i] for i in cells) / len(cells)
+        if sp.im(c) != 0:
+            return False
+        c = sp.re(c)
+        for pp in sorted({order(i) for i in cells}):
+            idx = [i for i in cells if order(i) == pp]
+            blk = Ld[idx, :][:, idx]
+            cp = DomainMatrix.from_Matrix(blk).convert_to(sp.QQ_I).charpoly()
+            P = sp.Poly([sp.QQ_I.to_sympy(z) for z in cp], x)
+            n = P.degree()
+            Pc = sp.Poly([sp.conjugate(z) for z in P.all_coeffs()], x)
+            Q = sp.expand((-1) ** n * Pc.as_expr().subs(x, -x - 2 * c))
+            if sp.expand(P.as_expr() - Q) != 0:
+                return False
+        return True
+
+    A = ((R(9, 10), R(1, 2), R(3, 10)), R(7, 10), R(2, 5))
+    B = ((R(9, 10), R(1, 5), R(3, 20)), R(-3, 10), R(11, 10))
+    B2 = ((R(2, 5), R(1, 5), R(3, 20)), R(-3, 10), R(11, 10))
+    exA = R(3, 5)
+    cA1, cA2 = centres(A[0])
+    f0, f1 = R(3, 5), R(17, 10)
+    Jsw = (A[0][0], A[0][2], A[0][1])
+    points = [("one J0, both sectors compensated", [A, B], (exA, exA + cA1 - centres(B[0])[0]), (True, True)),
+              ("two J0, the dark sector compensated", [A, B2], (exA, exA + cA1 - centres(B2[0])[0]), (True, False)),
+              ("two J0, the bright sector compensated", [A, B2], (exA, exA + cA2 - centres(B2[0])[1]), (False, True)),
+              ("one J0, neither compensated", [A, B], (exA, exA + cA1 - centres(B[0])[0] + R(37, 100)), (False, False)),
+              ("identical pools, unequal fractions", [A, A], (f0, f1), (True, True)),
+              ("the splitting alone differs, unequal fractions", [A, (A[0], R(-3, 10), A[2])], (f0, f1), (True, False)),
+              ("the offset alone differs, unequal fractions", [A, (A[0], A[1], R(11, 10))], (f0, f1), (False, False)),
+              ("only the sign of the splitting differs, unequal fractions", [A, (A[0], -A[1], A[2])], (f0, f1), (True, True)),
+              ("J1 and J2 exchanged, all else alike, unequal fractions", [A, (Jsw, A[1], A[2])], (f0, f1), (True, False))]
+    exact_ok = True
+    for name, pools, exits, expected in points:
+        Lp = label_diagonal_block(pools, exits)
+        got = (sector_pairs(Lp, True), sector_pairs(Lp, False))
+        exact_ok &= got == expected
+        print(f"   {name}: the dark sector pairs {got[0]}, the bright {got[1]}")
+    # outside both conditions: at the last two points neither Z (x) S nor M_W (x) S carries the sector that pairs (the
+    # reflection being one member of a family, other members with other spin maps are not ruled out); and the two pairings hold with
+    # every parameter a symbol (characteristic polynomials by Berkowitz)
+    Lsign = label_diagonal_block(points[7][1], points[7][2])
+    Lswap = label_diagonal_block(points[8][1], points[8][2])
+    MWp = spin_map(two_state_reflection(f0, f1))
+    beyond = (not vanishes(residual(MWp, Lsign, (2 * cA2 + f0 + f1) * sp.eye(32), bright_cells))
+              and not vanishes(residual(ZS, Lsign, 2 * (f0 + cA2) * sp.eye(32), bright_cells))
+              and not vanishes(residual(MWp, Lswap, (2 * cA1 + f0 + f1) * sp.eye(32), dark_cells))
+              and not vanishes(residual(ZS, Lswap, 2 * (f0 + cA1) * sp.eye(32), dark_cells)))
+
+    def symbolic_mirror(blk, c):
+        n = blk.rows
+        P = sp.expand((x * sp.eye(n) - blk).det(method="berkowitz"))
+        Q = sp.expand((-1) ** n * sp.conjugate(P).subs(sp.conjugate(x), x).subs(x, -x - 2 * c))
+        return sp.expand(P - Q) == 0
+    Js0, Js1, Js2, qs, ws, J0t, qt, qu = sp.symbols("Js0 Js1 Js2 qs ws J0t qt qu", positive=True)
+    Lg = label_diagonal_block([((Js0, Js1, Js2), qs, ws), ((Js0, Js1, Js2), -qs, ws)], (e0, e1))
+    cg = 3 * (Js1 + Js2) + 3 * Js0 + (e0 + e1) / 2
+    general_sign = all(symbolic_mirror(Lg[[i for i in bright_cells if order(i) == pp], :][:, [i for i in bright_cells if order(i) == pp]], cg)
+                       for pp in (1, -1, 2, -2))
+    Lh = label_diagonal_block([((Js0, Js1, Js2), qt, ws), ((J0t, Js2, Js1), qu, ws)], (e0, e1))
+    ch = 3 * (Js1 + Js2) + (e0 + e1) / 2
+    general_swap = all(symbolic_mirror(Lh[[i for i in dark_cells if order(i) == pp], :][:, [i for i in dark_cells if order(i) == pp]], ch)
+                       for pp in (0, 1, -1, 3, -3))
+    claim("pools: the word fence's mirror, block by block, by exact characteristic polynomials over Q(i): the sector pairs "
+          "where Z (x) S or M_W (x) S carries it, and also where neither does: the bright sector of pools that differ only in the sign of their "
+          "splitting, and the dark sector of pools whose J1 and J2 are exchanged under one offset, whatever their J0 and splittings, "
+          "both at unequal fractions and with every parameter a symbol; at the other points read it does not pair",
+          exact_ok and beyond and general_sign and general_swap)
+
+    # ---- one dark coherence across the pools (the central transition, order 1; the triple quantum, order 3): a closed
+    # 2 x 2 of the generator, read with every parameter a symbol: [[d0, e1], [e0, d1]], d_c = -a_c - i·p·w_c with
+    # a_c = c1(c) + e_c the cell's total decay rate. Its eigenvalues (d0 + d1)/2 +- s, s² = ((d0 - d1)/2)² + e0·e1, keep
+    # the word fence's mirror exactly when s² is real; Im s² = p·(a0 - a1)·(w0 - w1)/2, zero where the two total decay
+    # rates agree or the two frequencies do; at equal rates s² = e0·e1 - (p·dw/2)², zero at p·dw = 2·sqrt(e0·e1)
+    closed = True
+    for pp in (1, 3):
+        idx = [i for i in dark_cells if order(i) == pp]
+        out = [i for i in range(32) if i not in idx]
+        want = sp.Matrix([[-c1a - e0 - sp.I * pp * wa, e1], [e0, -c1b - e1 - sp.I * pp * wb]])
+        closed &= (len(idx) == 2 and vanishes((Lsym[idx, :][:, idx] - want).applyfunc(sp.expand))
+                   and vanishes(Lsym[idx, :][:, out]) and vanishes(Lsym[out, :][:, idx]))
+        blk = Lsym[idx, :][:, idx]
+        ssq = sp.expand(((blk[0, 0] - blk[1, 1]) / 2) ** 2 + blk[0, 1] * blk[1, 0])
+        a0, a1 = c1a + e0, c1b + e1
+        closed &= sp.expand(sp.im(ssq) - pp * (a0 - a1) * (wa - wb) / 2) == 0
+        closed &= sp.expand(ssq.subs(e1, e0 + c1a - c1b) - (e0 * (e0 + c1a - c1b) - (pp * (wa - wb) / 2) ** 2)) == 0
+        # the mirror about the 2 x 2's own centre (minus the mean of the two cells' total decay rates) fails by exactly
+        # -2i·Im s², so it holds exactly where s² is real; and N = block - mean·1 squares to s²·1, nonzero (the exit rates
+        # off the diagonal), so where s² = 0 the 2 x 2 is defective: the eigenvalues coalesce at an exceptional point
+        Pc = sp.Poly(sp.expand((x * sp.eye(2) - blk).det()), x)
+        Qc = sp.expand(sp.Poly([sp.conjugate(z) for z in Pc.all_coeffs()], x).as_expr().subs(x, -x - (a0 + a1)))
+        closed &= sp.expand(Pc.as_expr() - Qc + 2 * sp.I * sp.im(ssq)) == 0
+        Nc = blk - (blk[0, 0] + blk[1, 1]) / 2 * sp.eye(2)
+        closed &= vanishes((Nc * Nc - ssq * sp.eye(2)).applyfunc(sp.expand)) and not vanishes(Nc)
+    # fast exchange, one c1 in both pools, at the central transition (order 1) and the triple quantum (order 3), the
+    # cells' frequency difference dw (pool 1's offset dw/p above pool 0's): with e0 = (1 - f)/u, e1 = f/u,
+    # 4u²·s² = 1 + a·u + b·u² read off the block, then the slow root as an exact series in u = 1/k
+    f, dw, u = sp.symbols("f dw u", positive=True)
+    series_ok = True
+    for pp in (1, 3):
+        idx = [i for i in dark_cells if order(i) == pp]
+        blk1 = Lsym[idx, :][:, idx].subs({J1b: J1a, J2b: J2a}).subs({e0: (1 - f) / u, e1: f / u, wa: 0, wb: dw / pp})
+        ssq1 = sp.expand(((blk1[0, 0] - blk1[1, 1]) / 2) ** 2 + blk1[0, 1] * blk1[1, 0])
+        a_, b_ = 2 * sp.I * (2 * f - 1) * dw, -dw ** 2
+        form_ok = sp.simplify(4 * u ** 2 * ssq1 - (1 + a_ * u + b_ * u ** 2)) == 0
+        srt = sp.series(sp.sqrt(1 + a_ * u + b_ * u ** 2), u, 0, 4).removeO()
+        mean = sp.expand((blk1[0, 0] + blk1[1, 1]) / 2 + 3 * (J1a + J2a))
+        slow_plus_c = sp.expand(mean + srt / (2 * u))
+        series_ok &= (form_ok and sp.simplify(slow_plus_c.coeff(u, -1)) == 0
+                      and sp.simplify(slow_plus_c.coeff(u, 0) + (1 - f) * sp.I * dw) == 0
+                      and sp.simplify(slow_plus_c.coeff(u, 1) + f * (1 - f) * dw ** 2) == 0)
+    Ustr = sp.Matrix([[1, 1, 1, 1], [1, -1, 1, -1], [1, 1, -1, -1], [1, -1, -1, 1]]) / 2
+    pop = [i for i in dark_cells if order(i) == 0]                        # |c><c| (x) |m><m|, in the order of c, then m
+    Upop = kron(sp.eye(2), Ustr)
+    rot = (Upop * Lsym[pop, :][:, pop] * Upop.T).applyfunc(sp.expand)
+    split = all(rot[i, j] == 0 for i in range(8) for j in range(8) if i % 4 != j % 4)
+    split = split and not (rot.free_symbols & {J0a, J0b, qa, qb, wa, wb})        # the populations see no J0, splitting, offset
+    closed = closed and split
+    claim("pools: one dark coherence across the pools is a closed 2 x 2 of the generator, every parameter a symbol, and the "
+          "populations' block splits into four closed 2 x 2s on the strings II, IZ, ZI, ZZ, blind to J0, the splittings and the "
+          "offsets, so the dark sector is eight; the coherence's eigenvalues keep the word fence's mirror exactly where s² is "
+          "real (the residual is -2i·Im s²), that is where the two cells' total decay rates or their frequencies agree, "
+          "coalesce at an exceptional point (the 2 x 2 defective) where the cells' frequency difference reaches 2 sqrt(e0 e1) "
+          "when the rates agree, and at one c1 in both pools the slow root in fast exchange decays by f0(1 - f0)·dw²/k more than c1 "
+          "at any fraction, at the central transition and the triple quantum (an exact series read off the block)",
+          closed and series_ok)
+
+    # ---- the label-summed state: for identical pools it evolves as one pool does, every parameter a symbol
+    Lc_pool = pool_generator(Jc, qc, wc)
+    summing = kron(sp.Matrix([[1, 1]]), sp.eye(16))
+    summed_ok = vanishes((summing * label_diagonal_block([(Jc, qc, wc), (Jc, qc, wc)], (e0, e1)) - Lc_pool * summing)
+                         .applyfunc(sp.expand))
+    claim("pools: for identical pools the label-summed state evolves as one pool does at any fraction, every parameter a "
+          "symbol, and M_W sends the steady state of the exchange to its decaying difference, whose sum over the label is zero",
+          summed_ok and mw_ok)
 
 
 def build():

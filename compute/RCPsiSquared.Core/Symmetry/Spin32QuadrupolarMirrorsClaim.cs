@@ -61,8 +61,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// experiment in strings (preparation, pulses, phase cycle and receiver in Souza et al.'s bits, a pool label beside them) exactly over
 /// ℚ(ζ₂₄), the field of i, √2, √3 and every 15° phase (a cycle's selection rule over ℤ[ζ_n]), and in a further gate the
 /// coefficient count of <c>experiments/SODIUM_ONE_POOL_OR_MORE.md</c> for one pool's two triple-quantum amplitudes, their
-/// ratio 4/3 for ideal pulses, one pathway each, and in another that page's cycle PC2 as two scans, one common turn times
-/// the mean over two turns, no projector.</para></summary>
+/// ratio 4/3 for ideal pulses, one pathway each, in another that page's cycle PC2 as two scans, one common turn times
+/// the mean over two turns, no projector, and in a further gate, over ℚ(i) at points, the two maps, the label-summed state
+/// and one dark coherence's 2 × 2 of a spin whose surroundings depend on which of two exchanging pools it sits in.</para></summary>
 public sealed class Spin32QuadrupolarMirrorsClaim : Claim
 {
     public PalindromeTwoEndCountClaim TwoEndCount { get; }
