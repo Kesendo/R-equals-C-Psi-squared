@@ -3,7 +3,7 @@
 **Date:** 2026-12-03 and 2026-12-04
 **Authors:** Thomas Wicht, Claude (Opus 5.5)
 **Status:** One published two-transmon Lindblad tomography (Samach et al.) read by the sextant, the
-repository's exact instrument for pairing, and in floating point. The restricted fit is taken exactly, the free fit in floating point; the paper's Fig. 8 is read against both through a
+repository's exact instrument for pairing, on the letter cube and in floating point. The restricted fit is taken exactly, the free fit in floating point; the paper's Fig. 8 is read against both through a
 semidefinite program for the diamond norm. Boulant et al. (liquid NMR) is not yet read.
 **Scripts:** [`measured_generator_samach.py`](../simulations/measured_generator_samach.py) (seconds, needs sympy)
 and [`measured_generator_samach_fig8.py`](../simulations/measured_generator_samach_fig8.py) (about 70 minutes, needs
@@ -131,6 +131,17 @@ before its division by the spectral radius, the branch Σ_l a_l/2 on a star, wit
 reproduction, not checked here). The greedy meters (F1SpectrumStatistics, the framework's symmetry.py) take the sum
 of the Z rates as their centre and match greedily, so on these generators they could read another number.
 
+The letters and the numerical-range bound (read; a reader with the repository lens): F172's proof §4 (the bound
+for any dissipator and any H, one way only, adding up over sites); the absorption theorem's remark on generality (the
+Rayleigh mean, damping's values (−1 ± √2)γ/2 and −γ/2); F158's strip; F5's row and its closing lines (no operator
+anticommutes with all three Pauli operators of a site); NumericalRangeBound and Spin32QuadrupolarMirrorsClaim in
+compute/RCPsiSquared.Core, SodiumTwoMirrorsWitness in compute/RCPsiSquared.Diagnostics, THE_SODIUM_NUCLEUS_TWO_MIRRORS.md
+(the same bound); the sextant's loss paragraph (no pairing at any H without the arrow, the case with an arrow left to
+the rates); LETTERCUBE.md (heights and the arrow; the cube decides nothing about a spectrum) and THE_ONE_SQUARE.md §9.
+This instance, loss, gain and co-axial Z light with an arrow, was not found (searched: numerical range, Bendixson,
+self-adjoint part, partner of the steady state, for any H). Adjacent: the sodium page reads the same bound and does
+not cite this page.
+
 Adjacency: the instrument pages cite the fitted-generator line (SEXTANT.md cites F81_VIOLATION_HARDWARE_BRIDGE.md
 for the temperature split and F113_T1_EXTRACTION_KINGSTON.md), but none of that line (the bridge, the adapter,
 F112, F113) cites an instrument page, so the link runs one way (read, grep in both directions).
@@ -174,12 +185,12 @@ What came out, in short:
   and is read in floating point only; there V gives its first reading of a free-form fit made by someone else,
   0.07196 /µs with the rates in 1/µs and its jumps as printed, its difference from the restricted fit's not read without a refit-noise
   null.
-- **The restricted fit, as printed, does not pair** (a lone qubit under loss and Z light does not either): an
-  exact no at any common scale of its rates, with its jump
-  operators normalized or bare (the paper fixes them only up to a factor). What V and the pairing distance of the
-  real parts say about it is read back from its rates: V is twice the 2-norm of the net fluxes Γ↓ − Γ↑, and the
-  distance, with the fit's T₂ ≤ T₁ on both qubits, half the summed totals Γ↓ + Γ↑ (in the reading Fig. 8 selects,
-  0.0270 /µs from the dissipators alone, 0.02704 with the whole Hamiltonian).
+- **The restricted fit's noise pairs for no Hamiltonian:** its letters on the letter cube, through the
+  numerical-range bound, keep every eigenvalue at least Σ_l 1/(2T₁,l), T₁ = 1/(Γ↓ + Γ↑) of the fit, 0.027 /µs in the
+  reading Fig. 8 selects, from the partner the steady state would need, whatever Hermitian H is. With the printed H
+  the sextant returns an exact no, which the exact odd trace keeps at any common scale of the rates, its jump
+  operators normalized or bare (the paper fixes them only up to a factor), and in that reading the real parts miss
+  pairing by 0.02704 /µs. V on it is a readback of its rates, twice the 2-norm of the net fluxes Γ↓ − Γ↑.
 - **The fits differ from the paper's Table 1,** another estimator on other data: in the reading Fig. 8 selects,
   the restricted fit's qubit A relaxes in about 36 µs against 26 µs, and in both fits each qubit's coherence, the other qubit in |0⟩, decays 29
   to 42 % faster than the Ramsey times there.
@@ -239,8 +250,10 @@ advance follows from the model class rather than from the data:
   pairs only at b = 0, the third trace of M, the generator shifted by its centre, being (3/2)·a²·b
   ([the sextant's page](../compute/MirrorWorld/instruments/SEXTANT.md), the loss paragraph, with no Hamiltonian);
   [F137](../docs/ANALYTICAL_FORMULAS.md#f137)'s co-axial row reads the same break on the Heisenberg chain of three
-  sites, at one point of its rates. For two coupled qubits with fields the repository has no exact statement; the
-  sextant answers where it can take the setting.
+  sites, at one point of its rates. With a Hermitian Hamiltonian, on any number of
+  qubits, the numerical-range bound of [F172's proof](../docs/proofs/PROOF_QUDIT_CLOCK_MIRROR.md), §4, excludes a
+  pairing from the rates alone wherever the margin it gives is positive, and says nothing elsewhere (the section on the letters and
+  the bound).
 - **The asymmetry scalar is a readback on a restricted fit.** On a generator whose channels are exactly dephasing,
   emission and absorption on each qubit, V equals the closed form of the fitted rates by construction
   ([the adapter](../docs/outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md), sections 5 and 6). Within the local σ± and
@@ -382,6 +395,41 @@ terms in 1 and in s² are exactly zero), with both coefficients positive on all 
 nonzero at every s > 0, 2π among them. The line at every value (the sextant's reading
 of which inputs a yes survives) prints nothing, being printed only below a yes.
 
+## The letters and the numerical-range bound
+
+On the [letter cube](../compute/MirrorWorld/instruments/LETTERCUBE.md) each qubit of the restricted fit carries all
+three lights. Its loss and gain, Γ↓·D[σ⁻] + Γ↑·D[σ⁺], are light along X and along Y at a/4 each, a = Γ↓ + Γ↑, with
+one arrow from I to Z of weight δ = Γ↓ − Γ↑, and its Z light at rate b charges X and Y. The letters stand at the
+heights 0 (I), a/2 + 2b (X and Y) and a (Z), and no letter is charged by all three lights: each of X, Y and Z
+anticommutes with two of them, I with none, as the closing lines of
+[F5](../docs/ANALYTICAL_FORMULAS.md#f5-depolarizing-error-tier-1-proven)'s row on Pauli channels say of the three
+Pauli operators of a site. The steady state, at height 0, would need a partner at −c in a pairing, the full height
+a + 2b on every qubit, and no letter has it: the highest, X and Y where the fit's T₂ ≤ T₁ (T₁ = 1/a and
+1/T₂ = a/2 + 2b; T₁ = 35.7 and 38.5 µs), falls a/2 short of it.
+
+The cube decides nothing about a spectrum by itself; the numerical-range bound does. For a Hermitian H, −i[H, ·] is
+skew-adjoint, so every eigenvalue's real part is a mean of the dissipator's self-adjoint part over its mode (the
+remark on generality in [the absorption theorem](../docs/proofs/PROOF_ABSORPTION_THEOREM.md)), and no H brings a
+mode below that part's lowest value. On X and Y that part is minus the height, −(a/2 + 2b); on I and Z the arrow turns it into the
+values (−a ± √(a² + δ²))/2. The bound runs one way: it excludes a pairing wherever the summed margin
+Σ_l min(a_l/2, (a_l + 4b_l − √(a_l² + δ_l²))/2) is positive, which each term is while b > (√(a² + δ²) − a)/4, and
+says nothing otherwise; a term is a/2 = 1/(2T₁) while b ≥ √(a² + δ²)/4. The fit's Z light, 0.0178 and 0.0228 /µs,
+clears both, the second at 0.0097 and 0.0085. So for every Hermitian H every eigenvalue's real part lies at least
+Σ_l 1/(2T₁,l) = 0.02700 /µs above −c, in the reading Fig. 8 selects (0.054 or more in every reading it excludes):
+the restricted fit's noise pairs for no Hamiltonian, and its real parts miss pairing by at least that. With H dropped
+or only the diagonal of Eq. (33) kept they miss by exactly that, with the printed H by 0.02704, and over 3000 random
+H, scaled from 10⁻³ to 10², the lowest real part never comes nearer to −c than that.
+
+This is the bound of [F172's proof](../docs/proofs/PROOF_QUDIT_CLOCK_MIRROR.md), §4 ("No palindrome, for any H"),
+whose argument holds for any dissipator, as [the sodium nucleus's page](THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) says,
+which reads it on a self-adjoint dissipator and holds it typed there (NumericalRangeBound in
+compute/RCPsiSquared.Core); without the arrow it is F5's row, and the sextant's
+"does not pair at any H" in its loss paragraph, which leaves the case with an arrow to the size of the rates: the case
+this measured noise is. The free fit's dissipator, whose jumps are not letters, gives by the same bound, from the
+lowest eigenvalue of its self-adjoint part, at least 0.01824 /µs for every Hermitian H; its printed H gives 0.02710.
+The reading needs only that H be Hermitian, so the size of the exchange entry and the sign of the printed H do not
+touch it.
+
 ## The second route
 
 The generators built in floating point (`lindbladian_general`, H in rad/µs, rates in 1/µs, basis |AB⟩ with σ⁻ =
@@ -406,6 +454,8 @@ and their reflection about the centre Tr L/16:
   [F173's paragraph on amplitude damping](../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md), and more dephasing does not
   move it. The restricted fit has T₂ ≤ T₁ on both qubits; its dissipators give 0.02700 /µs, with its
   Hamiltonian dropped or only the diagonal of Eq. (33) kept, and the off-diagonal part of Eq. (33) adds 0.00004.
+  For every Hermitian H it is at least 0.02700, the fit's Z light exceeding √(a² + δ²)/4 (the section on the
+  letters and the bound).
   V and this distance are norms of the same rates: twice the 2-norm of the net fluxes Γ↓ − Γ↑, half the 1-norm of
   the totals Γ↓ + Γ↑.
 - **V on the free fit,** 0.07196 /µs, is the scalar's first reading of a free-form fit made by someone else. It is

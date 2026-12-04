@@ -289,6 +289,48 @@ def main():
         print(f"   Tr(Mc^3)(s), {label}, exact: {t1} s + {t3} s^3 (= {float(t1):.6f} s + {float(t3):.4e} s^3; the"
               f" constant and s^2 terms are exactly 0)")
 
+    # the numerical-range bound, read through the letters, for every Hermitian H: -i[H, .] is skew-adjoint, so Re lambda >= lambda_min of the dissipator's
+    # self-adjoint part (F172 section 4); per qubit the letters X, Y sit at -(a/2 + 2b) and the I-Z block, the loss's
+    # arrow of weight d = G_down - G_up, at (-a +- sqrt(a^2 + d^2))/2; the partner of the eigenvalue 0 sits at twice the centre
+    print("\n== the numerical-range bound through the letters, for every Hermitian H, with the centre c0 = Tr L/16:"
+          " Re lambda - 2 c0 >= lambda_min(self-adjoint part of the dissipator) - 2 c0")
+    d_q = [0.5 * (g_res[2] - g_res[4]), 0.5 * (g_res[3] - g_res[5])]
+    m_q = [min(a_q[i] / 2, (a_q[i] + 4 * b_q[i] - np.hypot(a_q[i], d_q[i])) / 2) for i in range(2)]
+    need = [(np.hypot(a_q[i], d_q[i]) - a_q[i]) / 4 for i in range(2)]
+    print(f"   restricted, per qubit: margin {m_q[0]:.5f}, {m_q[1]:.5f} /us, sum {sum(m_q):.5f} /us; the margin is positive"
+          f" while b > (sqrt(a^2 + d^2) - a)/4 = {need[0]:.5f}, {need[1]:.5f}, and equals a/2 = 1/(2 T1) while"
+          f" b >= sqrt(a^2 + d^2)/4 = {np.hypot(a_q[0], d_q[0]) / 4:.5f}, {np.hypot(a_q[1], d_q[1]) / 4:.5f};"
+          f" b = {b_q[0]:.5f}, {b_q[1]:.5f}")
+    for label, lf, zf, u in (("one-qubit normalized", 1.0, 0.5, 1.0), ("bare", 1.0, 1.0, 1.0),
+                             ("rates read as 2 pi/us", 0.5, 0.25, 2 * np.pi),
+                             ("one-qubit normalized, rates read as 2 pi/us", 1.0, 0.5, 2 * np.pi),
+                             ("bare, rates read as 2 pi/us", 1.0, 1.0, 2 * np.pi)):
+        aa = [u * lf * (g_res[2] + g_res[4]), u * lf * (g_res[3] + g_res[5])]
+        dd = [u * lf * (g_res[2] - g_res[4]), u * lf * (g_res[3] - g_res[5])]
+        bb = [u * zf * g_res[0], u * zf * g_res[1]]
+        mm = sum(min(aa[i] / 2, (aa[i] + 4 * bb[i] - np.hypot(aa[i], dd[i])) / 2) for i in range(2))
+        print(f"   restricted, {label} (excluded by Fig. 8, read with the printed numbers): margin {mm:.5f} /us")
+    rng_h = np.random.default_rng(5)
+    for name, c_ops, H_pr in (("restricted", c_norm, as_complex(H33)),
+                              ("free", [np.sqrt(g) * J for g, J in zip(g_free, jumps)], versions["Hermitian part"])):
+        D0 = lindbladian_general(np.zeros((4, 4), dtype=complex), c_ops)
+        cc = (np.trace(D0) / 16).real
+        margin = float(np.linalg.eigvalsh((D0 + D0.conj().T) / 2).min() - 2 * cc)
+        gaps = []
+        for H in [np.zeros((4, 4), dtype=complex), H_pr]:
+            ev = np.linalg.eigvals(lindbladian_general(H, c_ops))
+            gaps.append(float(ev.real.min() - 2 * cc))
+        lowest = np.inf
+        for _ in range(3000):
+            G = rng_h.normal(size=(4, 4)) + 1j * rng_h.normal(size=(4, 4))
+            ev = np.linalg.eigvals(lindbladian_general(10 ** rng_h.uniform(-3, 2) * (G + G.conj().T) / 2, c_ops))
+            lowest = min(lowest, float(ev.real.min() - 2 * cc))
+        assert lowest >= margin - 1e-9 and min(gaps) >= margin - 1e-9, (name, margin, lowest, gaps)
+        if name == "restricted":   # the closed form per qubit and the eigensolver on the self-adjoint part, two routes
+            assert abs(margin - sum(m_q)) < 1e-12, (margin, sum(m_q))
+        print(f"   {name}: margin {margin:.7f} /us; Re lambda_min - 2 c0 at H = 0 {gaps[0]:.5f}, with the printed H"
+              f" {gaps[1]:.5f}, over 3000 random H (scaled 1e-3 to 1e2) at least {lowest:.5f}")
+
     # what moves the complex distance: frames that differ by fields, exactly equivalent on the diagonal part of Eq. (33)
     print("\n== the diagonal part of Eq. (33) in three frames that differ by fields (complex, real-part distance)")
     H33c = as_complex(H33)
