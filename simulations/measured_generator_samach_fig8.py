@@ -4,17 +4,20 @@ The paper's delta(t), its Eq. (19), is the diamond norm of the difference of the
 its Fig. 8 is captioned and labelled with it, and the run below shows that, read with the printed numbers, the figure
 plots half of that norm, at 161 durations. The markers are read off the figure's SVG file into
 simulations/results/measured_generator/samach_2021_fig8.json (the --extract mode below, standard library only).
-Every number about Fig. 8 on experiments/THE_MEASURED_GENERATOR.md is printed here.
+Every number about Fig. 8 on experiments/THE_MEASURED_GENERATOR.md is printed here, the count of tokens printed
+with other than three decimals by measured_generator_samach.py.
 
 The diamond norm: Watrous' semidefinite program for a difference of two channels,
     (1/2) ||Phi||_dia = max Re Tr(J W)  over  0 <= W <= 1_out (x) rho,  rho a density matrix on the input,
 J the Choi matrix sum_ij Phi(E_ij) (x) E_ij (output factor first). A certified value is held between a lower bound
 from an explicit input state, the purification of the optimal rho, and an upper bound from a feasible point of the
-dual (Z >= J, Z >= 0, 2 ||Tr_out Z||_inf). The route is first held to three closed forms. Needs cvxpy with the
-Clarabel solver. Conventions as in measured_generator_samach.py: basis |AB>, sigma_minus = |0><1|, H in rad/us,
-a channel acting on rho.reshape(-1).
+dual (Z >= J, Z >= 0, 2 ||Tr_out Z||_inf). The route is first held to three closed forms. A generator with the
+exchange entry one-sided does not preserve Hermiticity; for it the run uses Watrous' general program on the
+unsymmetrized Choi matrix, first held to two closed forms for such maps. Needs cvxpy with the Clarabel solver.
+Conventions as in measured_generator_samach.py: basis |AB>, sigma_minus = |0><1|, H in rad/us, a channel acting on
+rho.reshape(-1).
 
-Run (about 40 minutes):    python simulations/measured_generator_samach_fig8.py
+Run (about 70 minutes):    python simulations/measured_generator_samach_fig8.py
 Re-derive the markers:     python -I simulations/measured_generator_samach_fig8.py --extract <Sfig_Diamond_v3.svg>
 """
 import hashlib
@@ -318,6 +321,94 @@ def main():
           f" norm with the printed entry: {rms_half_sel:.5f}); at 80 us {v_lam[-1]:.4f} against the figure's {F[-1]:.4f};"
           f" delta(infinity) {trace_norm(steady(L_lam) - steady(Lr_sel)):.4f} (the paper: 0.06)")
 
+    # ---- outside the readings: the exchange entry one-sided, the way the public two-qubit likelihood sets H(3,2) ----
+    # -i(H rho - rho H) with H not Hermitian does not preserve Hermiticity: the Choi matrix of a difference is not
+    # Hermitian, the half program above does not apply, and the Choi matrix must not be symmetrized. Watrous' general
+    # program: ||Phi||_dia = max Re Tr(J^dag X) over [[1 (x) r0, X], [X^dag, 1 (x) r1]] >= 0, r0, r1 density matrices;
+    # dual min (||Tr_out Y0|| + ||Tr_out Y1||)/2 over [[Y0, -J], [-J^dag, Y1]] >= 0.
+    def choi_raw(E):
+        J = np.zeros((d * d, d * d), dtype=complex)
+        for i in range(d):
+            for j in range(d):
+                Eij = np.zeros((d, d), dtype=complex)
+                Eij[i, j] = 1
+                J += np.kron((E @ Eij.reshape(-1)).reshape(d, d), Eij)
+        return J
+
+    Jg = cp.Parameter((d * d, d * d), complex=True)
+    Xg = cp.Variable((d * d, d * d), complex=True)
+    r0, r1 = cp.Variable((d, d), hermitian=True), cp.Variable((d, d), hermitian=True)
+    general = cp.Problem(cp.Maximize(cp.real(cp.trace(Jg.H @ Xg))),
+                         [cp.bmat([[cp.kron(np.eye(d), r0), Xg], [Xg.H, cp.kron(np.eye(d), r1)]]) >> 0, r0 >> 0, r1 >> 0,
+                          cp.real(cp.trace(r0)) == 1, cp.real(cp.trace(r1)) == 1])
+    Yg0, Yg1 = cp.Variable((d * d, d * d), hermitian=True), cp.Variable((d * d, d * d), hermitian=True)
+    tg0, tg1 = cp.Variable(), cp.Variable()
+    general_dual = cp.Problem(cp.Minimize((tg0 + tg1) / 2),
+                              [cp.bmat([[Yg0, -Jg], [-Jg.H, Yg1]]) >> 0,
+                               tg0 * np.eye(d) - cp.partial_trace(Yg0, [d, d], axis=0) >> 0,
+                               tg1 * np.eye(d) - cp.partial_trace(Yg1, [d, d], axis=0) >> 0])
+
+    def diamond_general(J, certify=False):
+        Jg.value = J
+        general.solve(solver=cp.CLARABEL)
+        if not certify:
+            return float(general.value)
+        lo = 0.0
+        for a0 in (r0.value, r0.value.T):
+            for a1 in (r1.value, r1.value.T):
+                sq = []
+                for a in (a0, a1):
+                    w_, U_ = np.linalg.eigh((a + a.conj().T) / 2)
+                    w_ = np.clip(w_, 0, None)
+                    sq.append(np.kron(np.eye(d), psd_sqrt((U_ * (w_ / w_.sum())) @ U_.conj().T)))
+                lo = max(lo, float(np.sum(np.linalg.svd(sq[0] @ J @ sq[1], compute_uv=False))))
+        general_dual.solve(solver=cp.CLARABEL)
+        Ya, Yb = [(Y.value + Y.value.conj().T) / 2 for Y in (Yg0, Yg1)]
+        blk = np.block([[Ya, -J], [-J.conj().T, Yb]])
+        eps = max(0.0, -float(np.linalg.eigvalsh((blk + blk.conj().T) / 2).min()))
+        Ya, Yb = Ya + eps * np.eye(d * d), Yb + eps * np.eye(d * d)
+        return lo, (float(np.linalg.eigvalsh(tr_out(Ya)).max()) + float(np.linalg.eigvalsh(tr_out(Yb)).max())) / 2
+
+    print("\n== outside the readings: the exchange entry one-sided or halved, at the full norm (k = 1), all 161 markers;"
+          " Watrous' general program, first held to two closed forms for maps that do not preserve Hermiticity")
+    rg = np.random.default_rng(11)
+    Ag, Bg, Sg = [rg.normal(size=(d, d)) + 1j * rg.normal(size=(d, d)) for _ in range(3)]
+    for name, E, exp_ in (("X -> A X B, ||A||_inf ||B||_inf", channel(lambda X: Ag @ X @ Bg), np.linalg.norm(Ag, 2) * np.linalg.norm(Bg, 2)),
+                          ("X -> Tr(X) S with S not Hermitian, ||S||_1", channel(lambda X: np.trace(X) * Sg),
+                           float(np.sum(np.linalg.svd(Sg, compute_uv=False))))):
+        lo, hi = diamond_general(choi_raw(E), certify=True)
+        assert lo - 1e-7 <= exp_ <= hi + 1e-7 and hi - lo < 1e-6, (name, lo, hi, exp_)
+        print(f"   {name}: certified [{lo:.9f}, {hi:.9f}], closed form {exp_:.9f}")
+
+    def treated(H, how):
+        H = H.copy()
+        if how == "|01><10| kept, |10><01| zero":
+            H[2, 1] = 0
+        elif how == "|10><01| kept, |01><10| zero":
+            H[1, 2] = 0
+        elif how == "halved, Hermitian":
+            H[1, 2] /= 2
+            H[2, 1] /= 2
+        return H
+
+    def gen_any(H, c_ops):
+        Ha = (H - H.conj().T) / 2
+        return lindbladian_general((H + H.conj().T) / 2, c_ops) - 1j * (np.kron(Ha, np.eye(d)) - np.kron(np.eye(d), Ha.T))
+
+    one_sided = []
+    for how in ("|01><10| kept, |10><01| zero", "|10><01| kept, |01><10| zero", "halved, Hermitian"):
+        for alike in (False, True):
+            Lf = gen_any(treated(Hh, how), [np.sqrt(g) * J for g, J in zip(g_free, jumps)])
+            Lr = gen_any(treated(H33, how) if alike else H33, [np.sqrt(g) * O for g, O in zip(g_res, norms["two-qubit normalized"])])
+            v = np.array([diamond_general(choi_raw(expm(Lf * t) - expm(Lr * t))) for t in T])
+            r1_ = float(np.sqrt(np.mean((F - v) ** 2)))
+            c, r = fitc(F, v)
+            one_sided.append(r1_)
+            print(f"   free fit's entry {how:28s}, restricted fit's {'treated alike' if alike else 'as printed  '}: rms(fig - norm)"
+                  f" {r1_:.5f}, rms at 1/2 {np.sqrt(np.mean((F - v / 2) ** 2)):.5f}, k = {c:.4f} (rms {r:.5f}); at 80 us"
+                  f" {v[-1]:.4f}, largest {v.max():.4f} at {T[int(np.argmax(v))]:.1f} us (solver values)")
+    print(f"   the smallest rms at the full norm among the six: {min(one_sided):.5f}")
+
     # ---- the rounding of the printed tokens as the error model ----
     print("\n== the printed digits: each printed number (Eq. (12) by its Hermitian part) drawn within +-0.0005 of itself"
           " (half a unit of the third decimal, the digit the paper prints almost everywhere), H kept Hermitian")
@@ -350,7 +441,7 @@ def main():
           f" {DRAWS} draws")
     print(f"   delta(infinity), full norm, over the draws: from {dinf_k.min():.5f} to {dinf_k.max():.5f}")
 
-    # ---- a pair of generators within +-0.0005 of the printed numbers, found by a search, kept as a witness ----
+    # ---- one choice of the two generators within +-0.0005 of the printed numbers, found by a search, an example ----
     w = json.load(open(WITHIN, encoding="utf-8"))
     cx = lambda M: np.array([[complex(a, b) for a, b in row] for row in M])
     Hw, Hrw = cx(w["H_free"]), cx(w["H_restricted"])
@@ -382,7 +473,7 @@ def main():
     Lrw = lindbladian_general(Hrw, [np.sqrt(g) * O for g, O in zip(grw, norms["two-qubit normalized"])])
     vw = np.array([diamond(choi(expm(Lfw * t) - expm(Lrw * t))) for t in T])
     kw, _ = fitc(F, vw)
-    print(f"\n== the pair within +-0.0005 of the printed numbers, Eq. (12) by its Hermitian part ({WITHIN.name}): largest"
+    print(f"\n== the example within +-0.0005 of the printed numbers, Eq. (12) by its Hermitian part ({WITHIN.name}): largest"
           f" distance {float(dev_w):.10f}, at most 1/2000 exactly; {on_edge} of its {len(devs)} numbers within 1e-6 of the bounds;"
           f" all 161 markers: rms(fig - norm/2) {np.sqrt(np.mean((F - vw / 2) ** 2)):.5f}, largest |fig - norm/2|"
           f" {np.max(np.abs(F - vw / 2)):.5f}, k = {kw:.4f} (solver values)")

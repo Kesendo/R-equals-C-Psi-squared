@@ -218,6 +218,15 @@
   ]
  },
  "table_1": {
+  "idling_frequency_GHz": {
+   "A": "4.744",
+   "B": "4.222"
+  },
+  "anharmonicity_MHz": {
+   "A": "-175",
+   "B": "-190"
+  },
+  "coupling_g_MHz": "12",
   "T1_us": {
    "A": "26",
    "B": "35"
