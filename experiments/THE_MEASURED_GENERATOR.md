@@ -26,7 +26,7 @@ upward by fit noise, to be read against a refit-noise null (read). The outbound 
 (docs/outbound/README.md, read); its un-park conditions name a reason to contact a community, a clean review and
 verified citations.
 
-experiments/: no generator measured by someone else. IBM_HARDWARE_SYNTHESIS.md, "What would measure palindromic
+experiments/: apart from this page, no generator measured by someone else. IBM_HARDWARE_SYNTHESIS.md, "What would measure palindromic
 pairing": direct measurement on qubit hardware not performed, it would need process tomography or Hamiltonian
 learning (read). F81_VIOLATION_HARDWARE_BRIDGE.md: the number is the net flux γ↓ − γ↑ = z∞/T₁, not 1/T₁; the
 identity-velocity identification is exact for the local σ± and Pauli-channel family only, and tilted-axis
@@ -47,8 +47,10 @@ site_resolved_vacuum_block measured, at the Torino profile, a factor 4 between t
 Hamiltonian and the J/4 one (read).
 
 fw.Confirmations: 24 entries, all IBM, the latest dated 2026-07-15; "tomograph" there means state tomography in
-our own flights; none comes from an outside dataset. The entries that bear on noise models: price_pair (not an
-exact F1 centre measurement), f84_heating_leg, f120 (T₁ telegraphs on minute scales), gamma_0, f83, chiral_mirror
+our own flights; none comes from an outside dataset. The entries that bear on noise models:
+price_pair_locality_marrakesh_july2026 (not an exact F1 centre measurement),
+f84_heating_leg_attribution_kingston_july2026, f120_moment_tower_kingston_june2026 (T₁ telegraphs on minute scales),
+gamma_0_marrakesh_calibration, f83_pi2_class_signature_marrakesh, chiral_mirror_law
 (a reader; the count, through fw.Confirmations.list_names, and the dates checked).
 
 docs/GLOSSARY.md: the T₂ → γ section (the factor-2 trap; T₂ > 2T₁ as a broken record; echo and Ramsey times are
@@ -74,13 +76,34 @@ two-qubit Kossakowski matrix fit no setting. Floating-point builders take any H 
 LindbladianBuilder.Build), and spectrum_pairing_error reads the distance of a spectrum from pairing at a centre
 passed to it.
 
+The objects of the section on Fig. 8 (grep over the stores and the code): outside this page's own files (its Fig. 8
+script and data files, its index row in experiments/README.md, docs/CAUGHT_ERRORS.md), "diamond norm" appears
+nowhere; the repository's own "diamond" names other objects, among them the containment diamond of sectors under
+F125 (docs/ANALYTICAL_FORMULAS.md, PROOF_CODIM1_BY_ADDITIVITY.md, the OpenArcs registry). The Helstrom phrase
+appears for states in PROOF_RECORD_PARITY_LAW.md ("the Helstrom single-shot readout quality"), beside a trace
+distance between two states that is a product of factors bounded by 1, so the halved norm (the OpenArcs registry calls the phrase a gloss): the same half against full
+question, on the side of states (read).
+Besides this page and its Fig. 8 script, the word Choi appears in 23 tracked files, among them as the Choi-Jamiolkowski
+map in KMS_DETAILED_BALANCE.md, as a positivity check in
+PROOF_F112_CROSS_DEPHASE_VIA_KLEIN_V4.md, as a rank in THE_LABEL_MAP.md and CrossoverMirrorSqrtNinetyClaim, and in
+SodiumExperimentInStringsWitness with the input factor first, where the Fig. 8 script puts the output first; of those
+read, none measures a distance between two channels (simulations/choi_jamiolkowski_test.py compares the Choi
+matrices of Π and of the transpose, neither of them a channel). Watrous' semidefinite program and cvxpy: nothing
+else (no other committed file imports cvxpy).
+
 Outside literature (a scout, arXiv pages): no downloadable continuous-time Lindbladian of one to three qubits with
 error bars was found. Printed as numbers without error bars: Samach et al. (two transmons), Boulant et al. (two
 protons in liquid NMR); Howard et al. (one NV centre) prints its jump operators in the text and only plots its
 dissipation matrix. With error bars and data, but per
 gate rather than idle: gate-set tomography error generators (Mądzik et al., arXiv:2106.03082; Blume-Kohout et al.,
 arXiv:1605.07674). Sparse Pauli-Lindblad models (van den Berg et al., arXiv:2201.09866) only in figures. Not opened:
-Chen et al., arXiv:2111.04754, exceptional points of a transmon's Liouvillian.
+Chen et al., arXiv:2111.04754, exceptional points of a transmon's Liouvillian. The authors' public code
+(github.com/jborregaard/Lindblad_tomography; its 35 code and readme files grepped, the two-qubit driver Lindbladian.m
+and its likelihood likelihood_Lindblad1.m read): no file computes δ, a diamond norm or Fig. 8, and none fits the
+restricted model. Its two-qubit parameter file Lindblad2020.mat, created 16 April 2021 and stored in the order B ⊗ A,
+holds rates 0.102, 0.068, 0.058 and 0.054 and an exchange entry of magnitude 0.016 rad/µs, so it is not the printed
+fit. The driver and the likelihood place H at different ends of the parameter vector, and the likelihood sets H(3,2)
+to conj(H(3,2)) where the driver sets conj(H(2,3)).
 
 Adjacency: the instrument pages cite the fitted-generator line (SEXTANT.md cites F81_VIOLATION_HARDWARE_BRIDGE.md
 for the temperature split and F113_T1_EXTRACTION_KINGSTON.md), but none of that line (the bridge, the adapter,
@@ -114,15 +137,18 @@ it had read our own parameterized fits, never a free-form fit or one made by som
 
 1. **A verdict is the instruments' when it comes out of a run,** with the command and its output on this page.
    What a paper says is marked as read at the source; what someone else computed is used only after it has been
-   recomputed here. Every number below that comes from a published generator is printed by
+   recomputed here. Every number below that comes from a published generator is printed by one of two scripts:
    [`measured_generator_samach.py`](../simulations/measured_generator_samach.py), which reads the matrices the paper
    prints from [a data file](../simulations/results/measured_generator/samach_2021_printed.json) holding the printed
-   tokens unchanged; the verdicts come from the sextant runs shown.
+   tokens unchanged, and, for the paper's Fig. 8,
+   [`measured_generator_samach_fig8.py`](../simulations/measured_generator_samach_fig8.py) (it needs cvxpy), which
+   also reads [the figure's markers](../simulations/results/measured_generator/samach_2021_fig8.json), read off the
+   figure's own file, and the witness named in that section. The verdicts come from the sextant runs shown.
 2. **The translation is part of the trial.** Every step from a paper's numbers to an instrument's input is written
    down: units and frame, scale and rounding, the conventions mapped term by term (the rate in front of the
    dissipator, the normalization of the jumps, σ⁻ = |0⟩⟨1|, the order of the qubits), and what is left out. Where a
    paper can be read more than one way, every reading is carried until one of the paper's own numbers decides
-   between them, and a number that decided a reading is not then counted as a check.
+   between them, and a number that decided a reading is not then counted as a check of it.
 3. **Every reading gets a second route that shares none of the instruments' code:** the generator built in
    floating point from the paper's numbers ([`lindbladian_general`](../simulations/framework/lindblad.py)) and its
    spectrum computed by an eigensolver.
@@ -136,10 +162,12 @@ it had read our own parameterized fits, never a free-form fit or one made by som
   duration. A free fit, Eq. (12)
   for H and Eqs. (29) to (32) for four jump operators normalized to Tr(L L†) = 1 at rates 0.071, 0.097, 0.042 and
   0.055 "MHz"; a restricted fit, Eq. (33) for H, with jumps "∝" σ_z ⊗ 𝕀, 𝕀 ⊗ σ_z, σ⁻ ⊗ 𝕀, 𝕀 ⊗ σ⁻, σ⁺ ⊗ 𝕀, 𝕀 ⊗ σ⁺ at
-  0.071, 0.091, 0.055, 0.048, 0.001 and 0.004 "MHz". Table 1 gives T₁ = 26 µs and 35 µs and Ramsey T₂ = 25 µs and
+  0.071, 0.091, 0.055, 0.048, 0.001 and 0.004 "MHz". Fig. 8 plots what the paper calls δ(t), the distance between
+  the two fits' channels, at 161 durations up to 80 µs (from t = 0 every 0.2 µs to 20 µs, then every µs). Table 1 gives T₁ = 26 µs and 35 µs and Ramsey T₂ = 25 µs and
   24 µs, from fits of the raw data of subsets of the single-qubit tomography sequence with no pulses on the
   neighbouring qubit: another estimator on other data. Appendix D gives single-qubit jump operators and rates for
-  qubit A, Eqs. (35) and (36), with no Hamiltonian. The ZZ shift from the fit, 416 kHz, against 425 kHz from the device parameters.
+  qubit A, Eqs. (35) and (36), with no Hamiltonian. The paper computes the ZZ shift from the free fit's H as 416 kHz,
+  against 425 kHz from the device parameters.
 - **Two protons in liquid NMR** (not yet read at the source): Boulant, Havel, Pravia and Cory, quant-ph/0211046.
 
 ## What the repository says before the numbers go in
@@ -170,60 +198,132 @@ translation or the grammar ends.
 
 Samach et al., free and restricted fit:
 
-- **Units.** The paper labels H "in units of 2π×MHz", but converts its own 0.258 into 41.1 kHz, so the entries are
-  angular frequencies in rad/µs; the ZZ shift of 416 kHz read this way meets the 425 kHz from the device parameters.
-  The rates, labelled "MHz", are read as 1/µs. Read as 2π×1/µs instead, they grow by 2π against H: V grows by
-  exactly 2π and the pairing distances change. The verdict does not: the odd centred trace is a polynomial in a
-  common scale s of the rates with rational coefficients, nonzero at s = 1 (the runs below), so it vanishes at no
-  transcendental s such as 2π or 1/(2π); in floating point it is s·(a·s² + b) with a, b > 0 on both lines, zero
-  at no s > 0.
+- **Units.** The paper labels H "in units of 2π×MHz", but converts qubit A's detuning in Eq. (12), 0.258, into
+  0.258/2π MHz = 41.1 kHz, so the entries are angular frequencies in rad/µs; the ZZ shift read this way, 416 kHz in
+  the paper and 416.2 kHz recomputed here, lies 2.1 % below the 425 kHz the paper derives from the device
+  parameters (read at the source).
+  The rates, labelled "MHz", are in 1/µs, the reading Fig. 8 decides when read with the printed numbers (the next
+  section); read as cyclic frequencies, 2π times the printed number per µs, they would grow by 2π against H.
+- **The free fit's jumps are used as printed.** Their Tr(L L†) is 1.0000, 1.0006, 0.9992 and 1.0008 rather than the
+  stated 1; renormalized, they move the free fit's numbers below in the fifth decimal (V 0.07194 against 0.07196).
+- **The dissipator.** The paper's master equation, its Eq. (8), puts each rate γ in front of
+  D[L]ρ = LρL† − ½{L†L, ρ}, the form the sextant and the floating-point route below take as well.
 - **A misprint.** Eq. (12) prints the entries (2,4) and (4,2) both as −0.019 + 0.004i, so it is not Hermitian.
   Three readings are carried: its Hermitian part, which sets both to −0.019, and the two that keep one printed
-  entry and conjugate the other. They move the free fit's numbers below in the fifth decimal at most, and V not at
-  all; the table shows the Hermitian part.
+  entry and conjugate the other. They move the free fit's numbers below in the fifth decimal at most, V not at all,
+  and the rms residual against Fig. 8 (the next section) by less than 10⁻⁴; the table shows the Hermitian part.
 - **Frame.** H is written relative to the frame of the driving pulses (the paper, at Eq. (12)), the frame the fits
   were made in; everything below is read in it.
-- **The restricted fit's normalization is not printed** ("∝"). Both readings are carried: the operators normalized
-  to Tr(L L†) = 1 (σ_z ⊗ 𝕀/2, σ⁻ ⊗ 𝕀/√2), and the bare operators, a factor 4 on the dephasing and 2 on emission and
-  absorption between them.
+- **The restricted fit's normalization is not printed** ("∝"); Fig. 8 decides it when read with the printed numbers
+  (the next section): the operators
+  are normalized as two-qubit operators, Tr(L L†) = 1 over both qubits like the free fit's, σ_z ⊗ 𝕀/2 and
+  σ⁻ ⊗ 𝕀/√2, so a printed rate γ stands as γ/4 in front of D[σ_z ⊗ 𝕀] and as γ/2 in front of D[σ⁻ ⊗ 𝕀].
 - **Into the setting line, exactly.** Every Pauli coefficient of Eq. (33) is a multiple of 1/4000 rad/µs, and every
   rate of the restricted fit becomes an integer at the same scale, so at scale 4000 nothing is rounded. In the
-  sextant's conventions (`Z` light at rate r is r·D[Z], `loss` is r·D[σ⁻]) the two readings are the lines below; the
-  identity term is left out.
-- **The free fit does not fit the grammar.** Its L1 is close to σ_z ⊗ 𝕀/2 and its L4 is close to −i(0.703 σ⁻ − 0.078 σ⁺) on
-  qubit A, but L2 and L3 mix dephasing, emission and absorption on qubit B, and their blocks for qubit A at 0 and at
+  sextant's conventions (`Z` light at rate r is r·D[Z], `loss` is r·D[σ⁻], `gain` is r·D[σ⁺]; the rates are written
+  loss/gain/Z for each site, the sites separated by a comma) it is the first line under "What the instruments say";
+  the identity term is left out.
+- **The free fit does not fit the grammar.** Read off the printed tokens, its L1 is close to σ_z ⊗ 𝕀/2 and its L4
+  is close to −i(0.703 σ⁻ − 0.078 σ⁺) on qubit A, but L2 and L3 mix dephasing, emission and absorption on qubit B, and their blocks for qubit A at 0 and at
   1 differ by 1.5 % and 4.2 % in norm (up to 17 % in a single entry): jumps across both sites that are not Pauli
   strings.
+
+## What the paper's Fig. 8 decides
+
+The paper compares its two fits by δ(t) = ‖Φ(𝕃free, t) − Φ(𝕃restricted, t)‖◇, its Eq. (19), with Φ(𝕃, t) "the
+Choi-matrix representation of e^{𝕃t}" (𝕃 the generator): the diamond-norm distance
+between the channels e^(𝕃t) of the two fits, the quantity its Fig. 8 is captioned and labelled with. Its text adds
+"For t≤80 μs, we find that δ(t)≤0.2", "δ(∞)=0.06", and (1−δ/2)/2 as the minimum error probability of telling the
+two channels apart in one shot (read at the source). The figure's 161 markers are read off its own file in the
+arXiv HTML version (v5), `Sfig_Diamond_v3.svg`, to about 10⁻⁶ in value ([the markers](../simulations/results/measured_generator/samach_2021_fig8.json),
+with the file's checksum and the axis calibration).
+[`measured_generator_samach_fig8.py`](../simulations/measured_generator_samach_fig8.py) computes the diamond norm
+itself, with no factor ½, of the difference between the two printed generators' channels by Watrous' semidefinite
+program (cvxpy with the Clarabel solver), after reproducing three closed forms with it (two replacement channels,
+the Werner-Holevo channels, two unitary channels). For the reading the figure selects, with Eq. (12) by its
+Hermitian part, each of the 161 values is held between a lower bound from an explicit input state and an upper bound
+from a feasible point of the dual, the two within 10⁻⁶; the other two readings of the misprint, the comparison of
+readings, the assumed misprint below, the draws and the witness use the solver's values.
+
+- **One reading follows the figure, at half the norm.** A factor k is fitted to "figure = k × distance" at 41 of
+  the markers (every fourth), for two distances and for the 24 combinations of four choices. Two of them are
+  readings still open: the restricted fit's operators normalized as two-qubit operators, as one-qubit operators or
+  not at all; the rates in 1/µs or 2π/µs. Two others are tested beside them: H in rad/µs or in 2π times that,
+  decided before by the paper's conversion; the exchange entry |01⟩⟨10| = 0.098i of Eq. (12) as printed or removed
+  (Eq. (33) prints 0.007 + 0.003i there). Eq. (12) is taken by its Hermitian part. The distances are the diamond
+  norm and the trace norm of the difference of the two Choi matrices divided by 4 (the Choi distance). One
+  combination follows the figure's shape: the restricted fit normalized as two-qubit operators, the rates in 1/µs,
+  H in rad/µs and the exchange entry as printed. Refitted at all 161 markers, it gives k = 0.506 with the diamond
+  norm, an rms residual of 0.0017, and 0.0021 at k = ½ exactly; with the Choi distance it follows the shape at
+  k = 0.647 (rms 0.0037), a factor that is neither ½ nor 1, and misses by 0.026 at ½. At the 41 markers every other
+  combination misses by an rms of 0.027 or more at its own best k, with either distance, and no combination, the
+  selected one included, comes closer than 0.0347 at k = 1, the full norm. Read with the numbers the paper prints,
+  the convention of Fig. 8 is half the diamond norm.
+- **An assumed misprint of the exchange entry is the one alternative computed that comes near.** The 24
+  combinations read the numbers the paper prints. Were the exchange entry of Eq. (12) misprinted, the full norm
+  could follow the figure: with the entry scaled by λ = 0.487 (fitted at the 41 markers) it does so at an rms of
+  0.0052 over the 161 markers, against 0.0021 for half the norm with the entry as printed; at 80 µs it lies at
+  0.058, where the figure has 0.049 and is still falling. So the factor ½ rests on the exchange entry as printed.
+- **The residual of 0.0021 is not read.** The paper prints three decimals almost everywhere. Moving every printed
+  number of both fits (the entries of H, Eq. (12) by its Hermitian part, the entries of the jumps, and the rates)
+  within ±0.0005 of itself, independently and uniformly, with H kept Hermitian and the jumps not renormalized,
+  moves half the norm by an rms of 0.0011 at the 41 markers (the median of 160 draws); 8 of the 160 draws move it as
+  far as the figure lies from it there, 0.00215, or farther. One choice of the two generators within those bounds,
+  found by a least-squares search and kept as a witness with
+  [its numbers](../simulations/results/measured_generator/samach_2021_fig8_witness_pair.json), meets the figure at
+  half its norm with an rms of 0.0009 over all 161 markers. Whether a choice within those bounds meets the figure
+  to within the reading of its markers, the page does not know.
+- **The paper's values and its labels sort into the two conventions.** Eq. (19) writes the full norm, and the
+  caption of Fig. 8 ("calculated as the diamond norm of the difference between the two superoperators, as in
+  Eq. (19)") and the figure's axis label ("Diamond Norm") point to it; so do δ(∞) = 0.06 and the error probability.
+  Read with the printed numbers, the plotted values and "δ(t)≤0.2" are half of it, to the paper's one decimal. In the reading the figure selects, the full norm of the
+  printed generators reaches 0.404 at 3.6 µs, the largest of its values at the 161 marker times, half of it 0.202,
+  where the figure's largest marker is 0.2015. At long times each channel prepares its own steady state and the
+  full norm becomes the trace norm of their difference: 0.0594 from the printed generators in the reading the
+  figure selects (0.05469 to 0.07437 over the draws), half of it 0.030; the figure's last marker, 0.049 at 80 µs and
+  still falling, already lies below 0.06. The error probability (1−δ/2)/2 holds with δ the full norm.
+- **What it decides, and what it still checks.** Read with the printed numbers, Fig. 8 decides three things: what it
+  plots (half the diamond norm, not the Choi distance), the restricted fit's normalization and the unit of the rates,
+  and it is no check of these. It still checks two things it did not decide, each at the 41 markers and at its own
+  best k. The unit of H, decided by the paper's own conversion of 0.258 into 41.1 kHz: every combination with H read
+  as 2π times rad/µs misses by an rms of 0.027 or more. And the presence of the exchange entry of Eq. (12): every
+  combination without it misses by an rms of 0.030 or more. Its size and the factor ½ go together (the assumed
+  misprint above).
 
 ## What the instruments say
 
 ```
 dotnet run --project compute/MirrorWorld -- sextant decide 2 IX:-22,IY:-40,IZ:-553,XI:-28,XX:32,XY:30,XZ:40,YI:6,YX:18,YY:-4,YZ:2,ZI:-2101,ZX:26,ZY:-40,ZZ:2617 110/2/71,96/8/91 loss+gain+Z
   ->  Obstructed: Tr(M^3) is not zero modulo 998244353
+dotnet run --project compute/MirrorWorld -- sextant decide 2 IX:-22,IY:-40,IZ:-553,XI:-28,XX:32,XY:30,XZ:40,YI:6,YX:18,YY:-4,YZ:2,ZI:-2101,ZX:26,ZY:-40,ZZ:2617 220/4/142,192/16/182 loss+gain+Z
+  ->  Obstructed: Tr(M^3) is not zero modulo 998244353
 dotnet run --project compute/MirrorWorld -- sextant decide 2 IX:-22,IY:-40,IZ:-553,XI:-28,XX:32,XY:30,XZ:40,YI:6,YX:18,YY:-4,YZ:2,ZI:-2101,ZX:26,ZY:-40,ZZ:2617 220/4/284,192/16/364 loss+gain+Z
   ->  Obstructed: Tr(M^3) is not zero modulo 998244353
 ```
 
-The first line is the normalized reading, the second the bare one. Both are obstructed: the restricted fit's two
-coupled qubits, as printed, do not pair, an exact no reached by the odd centred trace. The second route agrees:
-the real parts alone miss pairing (the table below). The line at every value (the
-sextant's reading of which inputs a yes survives) prints nothing, being printed only below a yes.
+The restricted fit's two coupled qubits, as printed, do not pair: an exact no, reached by the odd centred trace. The
+second route agrees: the real parts alone miss pairing (the table below). The second and third lines carry the two
+normalizations Fig. 8 excludes when read with the printed numbers, one-qubit operators normalized and bare
+operators; both are obstructed too, and on
+the second route their real parts miss pairing by 0.05408 and 0.05416 /µs, so the no does not rest on that
+decision. Nor does it rest on the unit of the rates: the odd centred trace is a polynomial in a common scale s of
+the rates with rational coefficients, nonzero at s = 1, so it vanishes at no transcendental s such as 2π; in
+floating point it is s·(a·s² + b) with a, b > 0 on all three lines. The line at every value (the sextant's reading
+of which inputs a yes survives) prints nothing, being printed only below a yes.
 
 ## The second route
 
 The generators built in floating point (`lindbladian_general`, H in rad/µs, rates in 1/µs, basis |AB⟩ with σ⁻ =
-|0⟩⟨1|). The pairing distance of the real parts is the bottleneck distance between the real parts of the spectrum
+|0⟩⟨1|, the restricted fit normalized as two-qubit operators, Eq. (12) by its Hermitian part). The pairing distance of the real parts is the bottleneck distance between the real parts of the spectrum
 and their reflection about the centre Tr L/16:
 
 | | centre Tr L/16 | pairing distance, real parts | V |
 |---|---|---|---|
 | free fit | −0.06627 /µs | 0.02710 /µs | 0.07196 /µs |
-| restricted, normalized | −0.06750 /µs | 0.02704 /µs | 0.06966 /µs |
-| restricted, bare | −0.21600 /µs | 0.05416 /µs | 0.13931 /µs |
+| restricted fit | −0.06750 /µs | 0.02704 /µs | 0.06966 /µs |
 
-- **V on the restricted fit is the readback the adapter warns of:** 0.06966 /µs in the normalized reading and
-  0.13931 /µs in the bare one, each equal to the closed form 2·√(Σ (Γ↓ − Γ↑)²) to all printed digits, Γ being the
-  coefficient of D[σ±] in each reading (half the printed rate in the normalized one).
+- **V on the restricted fit is the readback the adapter warns of:** 0.06966 /µs, equal to the closed form
+  2·√(Σ (Γ↓ − Γ↑)²) to all printed digits, Γ being the coefficient of D[σ±], half the printed rate.
 - **V on the free fit,** 0.07196 /µs, is the scalar's first reading of a free-form fit made by someone else. It is
   not read as a net flux: L2 and L3 mix σ_z with σ± on B, and such jumps can register in V beside the net flux
   (the adapter, section 6). The net-flux form 2·√(Σ_l n_l²) of the fluxes read straight off L(𝟙), n_l = Tr(Z_l L(𝟙/4)), is 0.06950 /µs on the
@@ -234,8 +334,8 @@ and their reflection about the centre Tr L/16:
   is not read.
 - **Relaxation, fit by fit.** The free fit's two slowest real rates are 0.02605 and 0.03165 /µs as printed,
   relaxation times of 38.4 µs and 31.6 µs; the exchange entry of Eq. (12), |01⟩⟨10| = 0.098i, moves both, the
-  faster one most, and without it they are 0.02547 and 0.02757 /µs (39.3 µs and 36.3 µs). The normalized restricted fit implies 35.7 µs (A) and 38.5 µs (B), the bare one 17.9 µs and
-  19.2 µs. Table 1, from its other estimator on other data, says 26 µs and 35 µs.
+  faster one most, and without it they are 0.02547 and 0.02757 /µs (39.3 µs and 36.3 µs). The restricted fit,
+  in the reading Fig. 8 selects, implies 35.7 µs (A) and 38.5 µs (B). Table 1, from its other estimator on other data, says 26 µs and 35 µs.
 - **The pairing distance of the complex spectrum is not a measurement here: it moves with the frame.** On the
   diagonal part of Eq. (33), where frames that differ by fields describe the same physics, it reads 0.081 /µs in the
   drive frame, 0.048 /µs in the resonant frame diag(0, 0, 0, ζ) and 0.027 /µs with ZZ alone, while the real parts'
@@ -247,11 +347,13 @@ and their reflection about the centre Tr L/16:
 
 - **The free fit,** whose jumps on B depend on A's state as printed: the sextant's setting takes none of the off-diagonal
   entries of a Kossakowski matrix that join two sites (a Pauli-string jump is a diagonal entry and is taken); one
-  kind, a covariance among the Z_l, is taken by MirrorWorld's Atmosphere, the sharedfield witness and the
-  framework. The floating-point route and V take the free fit whole.
+  kind, a covariance among the Z_l, is taken by MirrorWorld's Atmosphere (at one common site rate), the
+  sharedfield witness and the framework. The floating-point route and V take the free fit whole.
 - **Error bars:** no instrument takes one, and the paper prints none.
-- **A refit-noise null** for V on the free fit is not built here. A parametric one needs the authors' fitting code,
-  which is public, and their measurement design; one from the data themselves needs the raw data, which the paper
+- **A refit-noise null** for V on the free fit is not built here. A parametric one needs the measurement design,
+  which the paper and its public driver largely give (36 initial states and 9 measurement bases, 1000 shots per
+  setting), and a working fit of the free model, where the public two-qubit driver and likelihood disagree on where
+  H sits in the parameter vector; one from the data themselves needs the raw data, which the paper
   says "may be made available upon reasonable request of the corresponding authors and with the permission of the
   US Government sponsors".
 
@@ -263,17 +365,25 @@ and their reflection about the centre Tr L/16:
   Two of our reviewers report its largest operator to be a correlated dephasing across both spins.
 - Appendix D's single-qubit jump operators for qubit A (Eqs. 35 and 36, at rates 0.029 and 0.037 "MHz", no
   Hamiltonian printed): the like-for-like comparand for qubit A, not yet computed here.
-- The paper's δ(t), the diamond-norm distance between the channels of its two fits (its Fig. 8, and "For
-  t≤80 μs, we find that δ(t)≤0.2"), against the printed generators. A reviewer reports that half the diamond norm of the printed
-  generators, the restricted fit normalized and the exchange entry |01⟩⟨10| = 0.098i of Eq. (12) as printed,
-  reproduces Fig. 8, its oscillation of about 7.8 µs being that entry's signature, while the paper's error
-  probability (1 − δ/2)/2 and its δ(∞) = 0.06 take the full norm; not yet verified here. If it holds, Fig. 8
-  decides the normalization, and the question becomes what a static exchange of that size in the drive frame
-  represents between qubits 522 MHz apart.
+- What the exchange entry of Eq. (12) represents: 0.098 rad/µs, about 16 kHz, static in the drive frame between
+  two qubits idling 522 MHz apart and coupled at g/2π = 12 MHz (Table 1). Fig. 8 shows that the free fit the
+  paper compares carries such an entry, whose size goes with the factor ½ (the section on Fig. 8). The paper says that its Lindblad-tomography code "can be found in the public GitHub
+  repository" (github.com/jborregaard/Lindblad_tomography). There the two-qubit likelihood function
+  (likelihood_Lindblad1.m) carries that element on one side only: the entry H(3,2), counted from 1, is set to its
+  own conjugate and so stays zero, where the two-qubit driver script (Lindbladian.m) sets it to the conjugate of
+  H(2,3). Whether the printed fit came from such a model, the files cannot say: that driver writes H into one end of
+  the vector of fit parameters and that likelihood reads it from the other (the single-qubit driver and likelihood
+  agree on where H sits), and the two-qubit parameter file there was not written by the driver's save line.
+- Why, read with the printed numbers, the plotted values of Fig. 8 are half of what Eq. (19), its caption and its
+  axis label point to. The paper's
+  own distance between states, D(ρ, σ) = |ρ − σ|/2, carries a ½; its public code holds no computation of δ, a
+  diamond norm or Fig. 8, and none for the restricted fit.
+- Whether a choice of the two generators within ±0.0005 of the printed numbers (Eq. (12) by its Hermitian part)
+  meets Fig. 8 at half its norm to within the reading of its markers: the printed numbers leave an rms of 0.0021,
+  the best choice found within those bounds 0.0009, with 122 of its 170 numbers within 10⁻⁶ of the bounds.
 - Chen et al., arXiv:2111.04754, exceptional points of a transmon's Liouvillian: the only named source that may have
   measured a spectrum, and a measured spectrum is what could check a pairing verdict against the device itself.
-- A parametric refit-noise null for V on the free fit, with the authors' public fitting code
-  (github.com/jborregaard/Lindblad_tomography).
+- A parametric refit-noise null for V on the free fit (what it needs: "Where they are silent").
 - The outbound arc's un-park conditions name a reason to contact a community, a clean review and verified
   citations. Whether the scalar can read a generator measured by someone else is not among them, and it is what this
   page tries.
