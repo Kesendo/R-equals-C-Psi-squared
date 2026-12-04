@@ -1115,8 +1115,9 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                     || (l[c0, j].IsZero && l[c1, j].IsZero && l[j, c0].IsZero && l[j, c1].IsZero));
                 var half = (l[c0, c0] - l[c1, c1]) / 2;
                 var ssq = half * half + l[c0, c1] * l[c1, c0];
-                // the mirror read from the characteristic polynomial x² − t·x + δ instead: it keeps λ ↦ −λ̄ − 2c with
-                // c = −Re t/2 exactly where Im δ = Re t·Im t/2; it must agree with s² being real
+                // the mirror read in the characteristic polynomial x² − t·x + δ, the definition for a 2 × 2: it keeps
+                // λ ↦ −λ̄ − 2c with c = −Re t/2 exactly where Im δ = Re t·Im t/2, which is s² real in other letters
+                // (s² = t²/4 − δ), so it is a reading of the page's sentence in its own terms, not a second route
                 var trace = l[c0, c0] + l[c1, c1];
                 var det = l[c0, c0] * l[c1, c1] - l[c0, c1] * l[c1, c0];
                 bool mirror = det.Im == trace.Re * trace.Im / 2;
@@ -1128,7 +1129,7 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                     1 => ssq.Im.IsZero,
                     _ => !ssq.Im.IsZero,
                 };
-                coherence &= entries && closedBlock && imaginaryPart && kind && mirror == ssq.Im.IsZero && mirror == (rd.Kind != 2);
+                coherence &= entries && closedBlock && imaginaryPart && kind && mirror == (rd.Kind != 2);
             }
         }
         return (identity && controls, sectors, kron, receiver && coherence);
