@@ -1,0 +1,65 @@
+The centre line on the XY chain by the isotypic components of its two ladders (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
+(A) the two ladders and the fold, as integer matrices compared with == 0
+  [PASS] XY N=4: Phi and S+ commute with the Hamiltonian term and the light on every block, and so do Phi^T and S-  (0, 0, 0)
+  [PASS] XY N=4: [S+, S-] = p - q and [Phi, Phi^T] = p + q - N on every block; Phi S+ = S+ Phi and Phi S- = S- Phi  (0, 0, 0, 0)
+  [PASS] XY N=4: R Phi R = S+; the fold carries 4 C_spin on (p,q) to 4 C_eta on (p,N-q) and back, and L + sigma to -(L + sigma)  (0, 0, 0, 0)
+  [PASS] XY N=5: Phi and S+ commute with the Hamiltonian term and the light on every block, and so do Phi^T and S-  (0, 0, 0)
+  [PASS] XY N=5: [S+, S-] = p - q and [Phi, Phi^T] = p + q - N on every block; Phi S+ = S+ Phi and Phi S- = S- Phi  (0, 0, 0, 0)
+  [PASS] XY N=5: R Phi R = S+; the fold carries 4 C_spin on (p,q) to 4 C_eta on (p,N-q) and back, and L + sigma to -(L + sigma)  (0, 0, 0, 0)
+  [PASS] XY N=6: Phi and S+ commute with the Hamiltonian term and the light on every block, and so do Phi^T and S-  (0, 0, 0)
+  [PASS] XY N=6: [S+, S-] = p - q and [Phi, Phi^T] = p + q - N on every block; Phi S+ = S+ Phi and Phi S- = S- Phi  (0, 0, 0, 0)
+  [PASS] XY N=6: R Phi R = S+; the fold carries 4 C_spin on (p,q) to 4 C_eta on (p,N-q) and back, and L + sigma to -(L + sigma)  (0, 0, 0, 0)
+  [PASS] XY N=6, couplings [2, 2, 3, 5, 5], rates [2, 7, 2, 1, 3, 1]: Phi and S+ commute with the Hamiltonian term and the light on every block, and so do Phi^T and S-  (0, 0, 0)
+  [PASS] XY N=6, couplings [2, 2, 3, 5, 5], rates [2, 7, 2, 1, 3, 1]: [S+, S-] = p - q and [Phi, Phi^T] = p + q - N on every block; Phi S+ = S+ Phi and Phi S- = S- Phi  (0, 0, 0, 0)
+  [PASS] XY N=6, couplings [2, 2, 3, 5, 5], rates [2, 7, 2, 1, 3, 1]: R Phi R = S+; the fold carries 4 C_spin on (p,q) to 4 C_eta on (p,N-q) and back, and L + sigma to -(L + sigma)  (0, 0, 0, 0)
+  [PASS] control, the Heisenberg chain (ZZ on) at N = 4: both ladders fail the Hamiltonian term  (8, 8)
+  [PASS] control, S+ without its stagger (-1)^l: fails the Hamiltonian term, keeps the light  (4, 0)
+  [PASS] control, the transpose (no fold): does not carry C_spin to C_eta  (35)
+(B) the components of the blocks, XY N=6: dimensions and heights
+  [PASS] block (2,2): components (1, 0) 84, (1, 1) 90, (1, 2) 15, (2, 0) 20, (2, 1) 15, (3, 0) 1; sum 225 = 225; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (4,4): components (1, 0) 84, (1, 1) 90, (1, 2) 15, (2, 0) 20, (2, 1) 15, (3, 0) 1; sum 225 = 225; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (2,4): components (0, 1) 84, (0, 2) 20, (0, 3) 1, (1, 1) 90, (1, 2) 15, (2, 1) 15; sum 225 = 225; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (4,2): components (0, 1) 84, (0, 2) 20, (0, 3) 1, (1, 1) 90, (1, 2) 15, (2, 1) 15; sum 225 = 225; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (1,3): components (1, 1) 90, (1, 2) 15, (2, 1) 15; sum 120 = 120; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (3,3): components (0, 0) 70, (0, 1) 84, (0, 2) 20, (0, 3) 1, (1, 0) 84, (1, 1) 90, (1, 2) 15, (2, 0) 20, (2, 1) 15, (3, 0) 1; sum 400 = 400; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (2,3): components (1/2, 1/2) 140, (1/2, 3/2) 64, (1/2, 5/2) 6, (3/2, 1/2) 64, (3/2, 3/2) 20, (5/2, 1/2) 6; sum 300 = 300; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (1,2): components (3/2, 1/2) 64, (3/2, 3/2) 20, (5/2, 1/2) 6; sum 90 = 90; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (0,3): components (3/2, 3/2) 20; sum 20 = 20; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+  [PASS] block (3,0): components (3/2, 3/2) 20; sum 20 = 20; each = sum_k C(N,k) m_k(j_spin) m_(N-k)(j_eta); each on exactly the heights 2 j_spin to N - 2 j_eta in steps of 2
+(C) the fold returned to (2,2): G = Phi^dagger S+ R, (2,2) -> (2,4) -> (3,3) -> (2,2)
+  [PASS] G commutes with the Hamiltonian term and anticommutes with the light plus sigma, so G followed by complex conjugation anticommutes with L + sigma on (2,2)
+  [PASS] rank G = 120; one-to-one on the component (1, 1) and into it; the components (2, 1) and (1, 2) exchanged; the components with j_spin = 0 annihilated  ((1, 0): rank 0 into [], (1, 1): rank 90 into ['(1, 1)'], (1, 2): rank 15 into ['(2, 1)'], (2, 0): rank 0 into [], (2, 1): rank 15 into ['(1, 2)'], (3, 0): rank 0 into [])
+(D) one polynomial: the component (1, 1) of three blocks, each restricted in its own basis (gamma = 1/1000)
+  [PASS] the component (1, 1) of the blocks (2,2), (1,3) and (3,3): one characteristic polynomial over Z[i], exactly  (degree 90)
+  [PASS] the component (1, 0) of the blocks (2,2) and (3,3), joined by Phi: one polynomial too  (degree 84)
+  [PASS] control: the component (1, 1) of the block (2,2) at gamma = 1/1000 against that of the block (1,3) at gamma = 1/999; the comparison tells them apart
+(E) the line by component, XY N=6, gamma = 1/1000 (exact counts; one eigensolver reading, marked)
+  (0, 0): on the line 32 in each of 1 blocks; (0, 1): on the line 0 in each of 3 blocks; (0, 2): on the line 0 in each of 5 blocks; (0, 3): on the line 0 in each of 7 blocks; (1/2, 1/2): on the line 40 in each of 4 blocks; (1/2, 3/2): on the line 0 in each of 8 blocks; (1/2, 5/2): on the line 0 in each of 12 blocks; (1, 0): on the line 0 in each of 3 blocks; (1, 1): on the line 24 in each of 9 blocks; (1, 2): on the line 0 in each of 15 blocks; (3/2, 1/2): on the line 0 in each of 8 blocks; (3/2, 3/2): on the line 20 in each of 16 blocks; (2, 0): on the line 0 in each of 5 blocks; (2, 1): on the line 0 in each of 15 blocks; (5/2, 1/2): on the line 0 in each of 12 blocks; (3, 0): on the line 0 in each of 7 blocks
+  [PASS] the six blocks read hold every component of the lattice, and each component has one count in every block read
+  [PASS] only the components with j_eta = j_spin hold modes on the line: (0, 0) 32, (1/2, 1/2) 40, (1, 1) 24, (3/2, 3/2) 20
+  [PASS] the line over the lattice, each component once in every block holding it: 728 = 32 + 4*40 + 9*24 + 16*20 = 728
+  [PASS] whole blocks: (1,3) 24, (2,2) 24 on the line
+  [PASS] second route: the committed run of centre_line_across_the_light.py counts (1,3) exactly at 24  (('24', '36'))
+  [PASS] eigensolver reading: the component (1, 1) of the block (2,2): 24 at the rounding floor (2.7e-13), nothing else within ten floors (the next real part 5.6e-11); each alone at its frequency in the component, the nearest other frequency 0.176 away
+(F) across the light: (2,2) and (1,3) whole, and the components of (2,2) (exact)
+  [PASS] the ten fold-line couplings, as the census and exact-count tables of F89_PATH_K_DIABOLIC.md list them, fall one into each gap between the test points q = 7/2, 317/100, 5/2, 17/10, 6/5, 4/5, 69/100, 627/1000, 11/20, 2893/6250, 2/5  (read from that page: [0.4630013, 0.6400121, 0.7450837, 0.9184132, 1.5109958, 3.0922209, 1.9567664, 3.2608458, 0.6133162, 0.4627729])
+  [PASS] at gamma = 1/1000, at gamma = 1/q for those test points, and at 50: the blocks (2,2) = (1,3) = the component (1, 1) of (2,2) on the line, the other components of (2,2) none; the count [24, 24, 20, 16, 12, 16, 12, 8, 12, 8, 4, 0, 0], moving by four across each fold-line coupling  (steps [-4, -4, -4, 4, -4, -4, 4, -4, -4, -4])
+  [PASS] gamma = 50: on the line {'(3/2, 3/2)': 20, '(1/2, 1/2)': 16}, every other component none; over the lattice 384 = 4*16 + 16*20, the committed run's strong-light count  (run: ('384',))
+(G) the zeros of the weak-light compression by component, XY N=6, every block (floats, the criterion of centre_line_across_the_light.py)
+  [PASS] zeros only in the components with j_eta = j_spin: {'(3/2, 3/2)': 20, '(1, 1)': 36, '(1/2, 1/2)': 68, '(0, 0)': 32}; over the lattice 948, the committed run's count; counted at most 2.0e-14, the rest from 0.29
+  [PASS] departures (zeros less the exact count at gamma = 1/1000): (1/2, 1/2) 28 and (1, 1) 12 per block, 4*28 + 9*12 = 220; counted by block, in self-folded blocks 172, in the type (2,2) 48, the committed run's split
+(H) N = 4 by component, every block (exact)
+  [PASS] gamma = 1/1000: on the line 94, at the point 18; components holding them (0, 0) [(8, 0)], (1/2, 1/2) [(8, 0)], (1, 1) [(6, 2)]
+  [PASS] gamma = 1/10: on the line 94, at the point 18; components holding them (0, 0) [(8, 0)], (1/2, 1/2) [(8, 0)], (1, 1) [(6, 2)]
+  [PASS] second route: the committed run counts N=4 XY at gamma = 1/10 as 94 on the line and 18 at the point  (('94', '18'))
+(I) odd N: 2 j_eta + 2 j_spin has the parity of N, so no component has equal spins; every block (exact)
+  [PASS] XY N=3, one common rate gamma = 1/1000: modes on the line in all blocks: 0
+  [PASS] XY N=3, one common rate gamma = 1/2: modes on the line in all blocks: 0
+  [PASS] XY N=3, couplings [2, 1], rates [1, 2, 3]/10: modes on the line in all blocks: 0
+  [PASS] XY N=5, one common rate gamma = 1/1000: modes on the line in all blocks: 0
+  [PASS] XY N=5, one common rate gamma = 1/2: modes on the line in all blocks: 0
+  [PASS] XY N=5, couplings [5, 5, 3, 1], rates [1, 3, 4, 5, 4]/10: modes on the line in all blocks: 0
+(J) unequal rates and couplings under weak light (rates 0.01 to 0.08, couplings 1 to 5), XY N=6 (exact)
+  [PASS] couplings [4, 5, 1, 5, 3], rates [5, 6, 3, 8, 1, 3]/100, blocks (1,3), (2,2), (1,2), (2,3): on the line only in components with equal spins; (1, 1) 24 in (1,3) and 24 in (2,2); (1/2, 1/2) 40; (3/2, 3/2) 8 of 20 in (1,2) and 8 in (2,3)  ((1,3): (1, 1) 24; (2,2): (1, 1) 24; (1,2): (3/2, 3/2) 8; (2,3): (1/2, 1/2) 40, (3/2, 3/2) 8)
+  [PASS] couplings [2, 3, 3, 1, 1], rates [1, 1, 2, 8, 2, 6]/100, blocks (1,3), (2,2), (1,2), (2,3): on the line only in components with equal spins; (1, 1) 24 in (1,3) and 24 in (2,2); (1/2, 1/2) 40; (3/2, 3/2) 8 of 20 in (1,2) and 8 in (2,3)  ((1,3): (1, 1) 24; (2,2): (1, 1) 24; (1,2): (3/2, 3/2) 8; (2,3): (1/2, 1/2) 40, (3/2, 3/2) 8)
+VERDICT: ALL PASS (52/52)

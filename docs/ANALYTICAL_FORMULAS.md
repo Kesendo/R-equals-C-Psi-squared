@@ -8119,6 +8119,8 @@ criterion for occupancy.
 [XY_FROZEN_BAND](../experiments/XY_FROZEN_BAND.md), which is measured with a
 mechanism argument for its edge, not proved; everything else here is derived.
 
+**See also:** [The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md), the two ladders read on the palindrome's centre line.
+
 **Proved in** [PROOF_FROZEN_BAND_SO4](proofs/PROOF_FROZEN_BAND_SO4.md)
 Sections 2 and 3.
 **Verification:** [`simulations/eta_ceiling_reduction.py`](../simulations/eta_ceiling_reduction.py), blocks V1 and V2, the injectivity in V2(b).

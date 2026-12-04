@@ -6603,7 +6603,10 @@ public static class OpenArcsRegistry
                 "the repo's own PT-break real-count scan (the real seed census's instrument, immune to " +
                 "closest-pair masking). The real-lambda species is NOT (1,3)-own: (2,4)/(2,2)/(1,5)@" +
                 "N=6 all carry real-count transitions, several at the same q* (ladder containment), " +
-                "so (1,3) owns the fold-line geometry, not the species. Gated verifier " +
+                "so (1,3) owns neither the species nor the fold-line loci, which recur at the same q* in every " +
+                "block that meets the component (j_eta, j_spin) = (1, 1), (2,4)/(2,2) included, where channel B is " +
+                "blind to them (derived in THE_CENTRE_LINE_ACROSS_THE_LIGHT.md). " +
+                "Gated verifier " +
                 "simulations/disc13_n6_census.py (~9 min quiet), census section in F89_PATH_K_DIABOLIC.md. " +
                 "Three structure facts, all gated: the B3 prior got its one-line derivation (self-fold " +
                 "entry-wise at real q => spectrum closed under lambda -> -conj(lambda)-2N => disc real; " +
