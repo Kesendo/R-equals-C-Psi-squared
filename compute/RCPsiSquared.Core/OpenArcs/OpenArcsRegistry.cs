@@ -9479,11 +9479,15 @@ public static class OpenArcsRegistry
                 "proof, and that fence is the likely reason the sober world never took it.",
             ParkedAt: "Step (1) of NextStep is built; no object owns a duration yet. The inventory is taken " +
                 "and every load-bearing line verified in the source. Two smaller finds sit beside it, owned by no arc: Formulas.D6_MixingTime " +
-                "(n log 4 / 2 gamma) is a genuine DURATION and is UNTESTED, printed at Program.cs:1767 " +
+                "(n log 4 / 2 gamma) is a genuine DURATION and is UNTESTED, printed at Program.cs:3304 " +
                 "while SmokeTests pins D6_Gap beside it and not it; and two live tensions in the main " +
                 "repo: F14 in TRAPPED_LIGHT_LOCALIZATION now carries its fixed-readout, Hamiltonian-dead " +
                 "Bell+ gamma-sweep scope, not a universal time theorem; hypotheses/WHAT_QUBITS_EXPERIENCE.md " +
-                "stating the arrow-as-bent-angle reading that its own typed claim marks EXCLUDED.",
+                "stating the arrow-as-bent-angle reading that its own typed claim marks EXCLUDED. " +
+                "docs/WHERE_T_GOES.md (2026-12-05) sorts what becomes of t in the repository's results and records what any " +
+                "answer to step (2) has to respect: by the generator's homogeneity every duration the model computes is a " +
+                "function of dimensionless ratios times a unit time, 1/gamma or equally 1/J where that rate is not zero, once " +
+                "thresholds, windows and step sizes count among the ratios, the unit being a choice; it settles neither (2) nor (3).",
             NextStep: "(1) The small move is built (2026-11-21): given N, Clock owns the chain's two hands, " +
                 "the Takt hand 2 gamma (a Pair's rate at one disagreement) and the coherence hand " +
                 "Formulas.OmegaMem, and the geared angle between them, arctan(Q cos(pi/(N+1))) for N>=3 " +

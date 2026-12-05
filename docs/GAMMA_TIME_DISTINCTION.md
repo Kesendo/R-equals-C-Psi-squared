@@ -342,6 +342,7 @@ local Z dephasing), preparation, time window, and observable set.
 - [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md): the system is certified open; the origin of γ cannot be settled inside the formalism
 - [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md): the γ-as-time reading and how far it reaches
 - [Q Belongs to No Substance](Q_BELONGS_TO_NO_SUBSTANCE.md): the same scaling identity, L(J, γ) = γ·L₁(Q)
+- [Where t Goes](WHERE_T_GOES.md): what becomes of t in the repository's results, sorted from the one place it enters with the scaling identity beside it, and where it stays
 - [two_qubits_no_noise.py](../simulations/two_qubits_no_noise.py): what time looks like without γ
 - [disprove_gamma_is_time.py](../simulations/disprove_gamma_is_time.py): the original tests, reread above
 - [gamma_is_time_proof.py](../simulations/gamma_is_time_proof.py): the three parts (what γ changes, the two corners, the two-armed τ collapse)

@@ -111,3 +111,4 @@ One caution this investigation does **not** dissolve, and should not be read as 
 - [`PRIMORDIAL_GAMMA_CONSTANT.md`](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), [`PRIMORDIAL_QUBIT.md`](../hypotheses/PRIMORDIAL_QUBIT.md): γ₀ as framework constant; the inside-observability theorem.
 - [`OPEN_THREAD_GAMMA0_INFORMATION.md`](../review/OPEN_THREAD_GAMMA0_INFORMATION.md), [`EQ014_FINDINGS.md`](../review/EQ014_FINDINGS.md): the "Carrier" role-label; the EQ-014 retraction.
 - [`ON_THE_PAINTER_PRINCIPLE.md`](../reflections/ON_THE_PAINTER_PRINCIPLE.md): the discipline: mark the spot, be careful with inherited words, add do not replace.
+- [`WHERE_T_GOES.md`](WHERE_T_GOES.md): what becomes of the time t, and why being free of t differs from being free of γ.
