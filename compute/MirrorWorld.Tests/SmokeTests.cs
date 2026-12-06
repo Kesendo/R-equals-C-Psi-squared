@@ -291,6 +291,29 @@ public class SmokeTests
         Assert.Equal(0.5, Formulas.D4_CrossingRhs(2), 10);
         Assert.Equal(1.5, Formulas.D4_CrossingRhs(4), 10);
         Assert.Equal(1.0, Formulas.D6_Gap(0.5), 10);                       // gap = 2g
+        // D6's time is ln(4^N)/gap = N ln(4)/(2g). Error model for the value checks: each reference is
+        // N ln(4)/(2g) of the exact double inputs at 40 digits (mpmath), rounded once; the evaluation
+        // costs one log, one product and one quotient (2g is exact), a few ulps, so the bound is 4 ε
+        // relative. Then what the number is: at that time e^(-gap·t) = 4^(-N). The exponent N ln(4)
+        // carries a few ulps of relative error, which the exponential turns into that many ulps times
+        // N ln(4), so the bound grows with N: (4·N·ln(4) + 2) ε relative.
+        (int n, double g, double time)[] d6 =
+        {
+            (4, 0.5, 5.545177444479562),
+            (5, 0.05, 69.31471805599453),                      // D06's verification rate (inexact double)
+            (3, 0.3, 6.931471805599453),
+            (2, 0.001, 1386.2943611198905),
+            (7, 123.456, 0.039301696668607576),
+        };
+        foreach (var (n, g, time) in d6)
+        {
+            double t = Formulas.D6_MixingTime(n, g);
+            Assert.True(Math.Abs(t - time) <= 4 * 2.220446049250313e-16 * time,
+                $"D6_MixingTime({n}, {g}) = {t:R}, reference {time:R}");
+            double fallen = Math.Exp(-Formulas.D6_Gap(g) * t), onePart = Math.Pow(4.0, -n);
+            Assert.True(Math.Abs(fallen - onePart) <= (4 * n * Math.Log(4.0) + 2) * 2.220446049250313e-16 * onePart,
+                $"e^(-gap·t) at D6's time, N = {n}, g = {g}: {fallen:R}, 4^(-N) = {onePart:R}");
+        }
     }
 
     [Fact]

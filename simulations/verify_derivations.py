@@ -589,7 +589,7 @@ def verify_D5(out, J=1.0):
 
 
 # ==================================================================
-# D6: Spectral gap = 2*gamma (from formulas 1 + 3)
+# D6: Spectral gap = 2*gamma (from formula 3)
 # ==================================================================
 # Measured by bisection, see simulations/absorption_ladder_regimes.py.
 # Below Q*_gap, the gap is Zeno-suppressed and 2*gamma is simply the wrong value,
@@ -600,7 +600,8 @@ D6_Q_THRESHOLD = {2: 0.500000, 3: 0.800243, 4: 1.342243, 5: 1.819350}
 def verify_D6(out, J=1.0, gamma=0.05):
     out.append("=" * 60)
     out.append("D6: Spectral gap = 2*gamma  (only where Q = J/gamma > Q*_gap(N))")
-    out.append("    Mixing time <= N*ln(4) / (2*gamma), same condition")
+    out.append("    The time N*ln(4) / (2*gamma), at which e^(-2*gamma*t) = 4^-N, is printed here;")
+    out.append("    simulations/d6_time_reading.py reads it against runs")
     out.append("=" * 60)
     Q = J / gamma
     out.append(f"\n  Coupling ratio Q = J/gamma = {Q:.4f}")
@@ -616,14 +617,14 @@ def verify_D6(out, J=1.0, gamma=0.05):
         nonzero = sorted(r for r in rates if r > 1e-8)
         gap = nonzero[0] if nonzero else 0.0
         gap_f = 2 * gamma
-        mix_time = N * np.log(4) / (2 * gamma)
+        t_d6 = N * np.log(4) / (2 * gamma)
 
         err = abs(gap - gap_f)
         out.append(f"\n  N={N}:")
         out.append(f"    Spectral gap:     {gap:.10f}")
         out.append(f"    Expected 2*gamma: {gap_f:.10f}")
         out.append(f"    Deviation:        {err:.2e}")
-        out.append(f"    Mixing time bound: {mix_time:.4f}")
+        out.append(f"    Time N*ln(4)/(2*gamma): {t_d6:.4f}")
 
         above = Q > D6_Q_THRESHOLD[N]
         out.append("    Q*_gap({}) = {:.4f} -> {}".format(

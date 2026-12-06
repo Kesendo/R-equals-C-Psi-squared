@@ -14,7 +14,7 @@ eigenvalues (N=2-5).
 | [D03](D03_CROSSING_TIME_RATIOS.md) | t_X/t_Z = 2.320 | 27 | VERIFIED |
 | [D04](D04_DIMENSIONAL_FACTOR.md) | f(1+f^2) = (d-1)/2 | 12 + 25 | VERIFIED |
 | [D05](D05_DYNAMIC_MODE_COUNT.md) | Osc = 4^N-Stat(N) (γ = 0) | 4 + 22 + 23 | VERIFIED |
-| [D06](D06_SPECTRAL_GAP.md) | Gap = 2*gamma (Q = J/gamma above Q*_gap(N)) | 1 + 3 | VERIFIED above Q*_gap; the Q → 0 asymptote proved (Theorem E of PROOF_WEIGHT1_DEGENERACY) |
+| [D06](D06_SPECTRAL_GAP.md) | Gap = 2*gamma (Q = J/gamma above Q*_gap(N)) | 3 | VERIFIED above Q*_gap; the Q → 0 asymptote proved (Theorem E of PROOF_WEIGHT1_DEGENERACY) |
 | [D07](D07_Q_DISTRIBUTION.md) | Q ~ arcsine distribution | 2 + 7 | VERIFIED |
 | [D08](D08_CROOKS_RATE_IDENTITY.md) | ln(d_fast/d_slow) = 2·artanh(Δd/(2Σγ)) | 1 | PROVEN |
 | [D09](D09_SECTOR_SFF_PAIRING.md) | Equal SFF for palindrome-reflected decay-rate bands | 1 | PROVEN |
@@ -39,10 +39,10 @@ F4 (Stat(N)) -------> D5 (oscillating count)
 F22 (XOR drain) ---/
 F23 (XOR vanish) -/
 
-F1 (palindrome) ----> D6 (spectral gap)
-F3 (decay bounds) -/
-                        \--> D8 (algebraic pair-rate log identity)
-                        \--> D9 (reflected-band SFF pairing)
+F3 (decay bounds) --> D6 (spectral gap)
+
+F1 (palindrome) ----> D8 (algebraic pair-rate log identity)
+                 \--> D9 (reflected-band SFF pairing)
 
 Tight-binding reduction -----> D10 ((0,1) block dispersion)
                                 |---> F7 (Q spectrum)
@@ -72,6 +72,8 @@ Explored but no closed formula found:
 ## Verification Scripts
 
 - [`simulations/verify_derivations.py`](../../../simulations/verify_derivations.py) (D1-D6)
+- [`simulations/d6_time_reading.py`](../../../simulations/d6_time_reading.py) (D6's time read against runs)
 - [`simulations/derivation_cascades.py`](../../../simulations/derivation_cascades.py) (D7 + failed cascades)
 - Results: [`simulations/results/verify_derivations.txt`](../../../simulations/results/verify_derivations.txt)
+- Results: [`simulations/results/d6_time_reading.txt`](../../../simulations/results/d6_time_reading.txt)
 - Results: [`simulations/results/derivation_cascades.txt`](../../../simulations/results/derivation_cascades.txt)

@@ -191,12 +191,15 @@ public static class Formulas
     // D4 (T1): the crossing condition scales with Hilbert dimension as (d-1)/2. d=2: f*(1+f*^2)=1/2; d=4: =3/2.
     public static double D4_CrossingRhs(int d) => (d - 1) / 2.0;
 
-    // D6 (T1 above the coupling threshold): spectral gap = 2γ (min nonzero rate);
-    // mixing time <= N ln(4)/(2γ). PRECONDITION for both: Q = J/γ above Q*_gap(N), which is
-    // 0.50, 0.80, 1.34, 1.82 at N = 2..5 on the Heisenberg chain (Pauli-J units). Below
-    // that the gap is Zeno-suppressed, these return values that are too large (gap) and
-    // too small (mixing time). The signatures take no J, so the caller carries the
-    // precondition.
+    // D6 (T1 above the coupling threshold): spectral gap = 2γ (min nonzero rate). PRECONDITION:
+    // Q = J/γ above Q*_gap(N), which is 0.50, 0.80, 1.34, 1.82 at N = 2..5 on the Heisenberg
+    // chain (Pauli-J units). Below that the gap is Zeno-suppressed and D6_Gap returns a value
+    // that is too large. The signatures take no J, so the caller carries the precondition.
+    // D6_MixingTime is N ln(4)/(2γ), above the threshold ln(4^N)/gap: the time at which
+    // e^(-gap·t) has fallen to 4^(-N), one part in the number of modes. How far a run is
+    // from its long-time state at that time is read in
+    // docs/proofs/derivations/D06_SPECTRAL_GAP.md (gate simulations/d6_time_reading.py),
+    // not here.
     public static double D6_Gap(double gamma) => 2.0 * gamma;
     public static double D6_MixingTime(int n, double gamma) => n * Math.Log(4.0) / (2.0 * gamma);
 

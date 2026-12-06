@@ -3301,7 +3301,7 @@ Console.WriteLine($"  F15 theta compass at CPsi=0.5: {Formulas.F15_ThetaDeg(0.5)
 Console.WriteLine($"  F34 qubit necessity: d^2-2d=0 -> d in {{{string.Join(", ", Formulas.F34_QubitNecessity())}}} (d=0 nothing, d=2 the qubit, the polarity root)");
 Console.WriteLine($"  D1 BW=8J cos(pi/N) (N=4,J=1) = {Formulas.D1_Bandwidth(4, 1.0):0.000} -> 8J at large N");
 Console.WriteLine($"  D4 crossing rhs (d-1)/2: d=2 -> {Formulas.D4_CrossingRhs(2):0.0}, d=4 -> {Formulas.D4_CrossingRhs(4):0.0}");
-Console.WriteLine($"  D6 gap=2g={Formulas.D6_Gap(0.5):0.0}, mixing time (N=4) <= {Formulas.D6_MixingTime(4, 0.5):0.00} (both above Q*_gap(N) only);  F38 Pi^2=(-1)^(nY+nZ)=X^N (order 4)");
+Console.WriteLine($"  D6 gap=2g={Formulas.D6_Gap(0.5):0.0}, ln(4^N)/gap (N=4) = {Formulas.D6_MixingTime(4, 0.5):0.00}, the time at which e^(-gap t) = 4^(-N) (both above Q*_gap(N) only);  F38 Pi^2=(-1)^(nY+nZ)=X^N (order 4)");
 Console.WriteLine($"  F18 fold threshold Sg_crit/J: product={Formulas.F18_FoldThresholdProduct} (N-flat over N=2..5), "
                   + $"GHZ={Formulas.F18_FoldThresholdBellN2} at N=2 only; "
                   + $"CPsi(0)=1/(2^N-1) clears 1/4 nowhere else (N=3: {Formulas.F18_GhzInitialCPsi(3):F5})");

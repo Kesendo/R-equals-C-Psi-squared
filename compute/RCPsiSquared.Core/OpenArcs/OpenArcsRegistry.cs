@@ -3585,15 +3585,15 @@ public static class OpenArcsRegistry
             Opened: "2026-08-01",
             Origin: "the 2026-08-01 prose audit's one finding that is a CHAIN rather than a sentence, left for its " +
                 "own pass because every link sits in a different document and the repair is a tier decision, not " +
-                "a wording fix. Verified: ANALYTICAL_FORMULAS.md:1457 stamps 'F55. Absorption dose K_death (Tier 1 " +
-                "above Q*_gap(N), from D6)'. Its source experiments/TRAPPED_LIGHT_LOCALIZATION.md:19 stamps ITSELF " +
+                "a wording fix. Verified: ANALYTICAL_FORMULAS.md stamps 'F55. Absorption dose K_death (Tier 1 " +
+                "above Q*_gap(N), from D6)'. Its source experiments/TRAPPED_LIGHT_LOCALIZATION.md stamps ITSELF " +
                 "'Tier: 4-5 (structural exploration, not proof)', while that same document's own numbered list at " +
-                "the end tiers its results 2 to 4-5 item by item. D6, the derivation F55 cites, is marked in the " +
+                "the end tiers its results 2 to 4-5 item by item. D6, the derivation F55 cites, was marked in the " +
                 "registry as quoted rather than verified. So a Tier-1 registry entry rests on a document that " +
-                "calls itself Tier 4-5, through a derivation whose label is SPLIT. Correction, verified after " +
-                "this arc was written and before acting on it: D6 reads [gap VERIFIED above Q*_gap(N); " +
+                "calls itself Tier 4-5, through a derivation whose label was SPLIT. Correction, verified after " +
+                "this arc was written and before acting on it: D6 then read [gap VERIFIED above Q*_gap(N); " +
                 "mixing-time bound quoted, not verified], and F55 uses ONLY the gap (rate_min = 2 gamma). " +
-                "So the quoted-not-verified half is not the half F55 stands on, and the NextStep below is " +
+                "So the quoted-not-verified half was not the half F55 stands on, and the NextStep below is " +
                 "aimed too wide. The genuine caveat is narrower and already recorded in D06_SPECTRAL_GAP.md: " +
                 "Q*_gap(N) is bisected, at N = 2..5 identified with an exact point of F50's exceptional set " +
                 "(a theorem wherever the 2γ regime exists, since every mode slower than 2γ is a real mode of a " +
@@ -3608,11 +3608,17 @@ public static class OpenArcsRegistry
                 "row, 'Even N = confocal' marked with a cross because N=3 odd (56 percent) beats N=6 even (50 " +
                 "percent). Four of five cavity tests pass; the narration rounds that to the cavity reading being " +
                 "established. The one hunk of docs/ANALYTICAL_FORMULAS.md left unstaged from the older four-commit " +
-                "split was this F55 hunk; it landed in 78dc31c, so it is not in the working tree to look for.",
-            NextStep: "start at D6, because everything above it inherits from there: re-derive it or find who did, " +
-                "and record which. Then the tier follows almost mechanically. If D6 holds, F55's Tier 1 is fine " +
+                "split was this F55 hunk; it landed in 78dc31c, so it is not in the working tree to look for. " +
+                "No store names a source for D6's time, N ln(4)/(2 gamma), and none derives it as a bound on a mixing time. " +
+                "D06_SPECTRAL_GAP states what it computes, above Q*_gap(N) the time at which " +
+                "e^(-gap t) = 4^(-N), F55's K_death being the same at the fraction 1/100, and reads it against runs with a trace distance " +
+                "and two sizes of it (simulations/d6_time_reading.py). So for the time the question who derived D6 " +
+                "is answered by this record, no store holding a derivation, and F55 stands on the gap alone, whose tier this reading " +
+                "does not change.",
+            NextStep: "start at D6's gap (its time is read, ParkedAt), because everything above it inherits from there: re-derive it or find who did, " +
+                "and record which. Then the tier follows almost mechanically. If the gap holds, F55's Tier 1 is fine " +
                 "and TRAPPED_LIGHT's self-stamp is the loose end (its Tier 4-5 preface is about the mass reading, " +
-                "not about K_death, which is a different scope and should say so). If D6 does not hold, F55 is " +
+                "not about K_death, which is a different scope and should say so). If the gap does not hold, F55 is " +
                 "UNVERIFIED-but-open, which is a demotion to Tier 3 / OpenQuestion, not a retraction. Separately " +
                 "and independently: fix the GAMMA_IS_LIGHT narration to carry the failed row, which is a one-" +
                 "sentence repair and does not need the tier question settled first. Hazard, learned in the " +
@@ -4818,8 +4824,8 @@ public static class OpenArcsRegistry
                 "TWO CLASS-B SITES THE SECOND ITEM DOES NOT NAME, both load-bearing and both reached WITHOUT " +
                 "citing the Edge lemma, so they are independent re-derivations of the same collapse rather than " +
                 "inheritance. D06_SPECTRAL_GAP states Spectral gap = 2*gamma with tau_slow = 1/(2*gamma) and " +
-                "t_mix <= N*ln(4)/(2*gamma) downstream, and the word uniform does not occur in the file at all; its three " +
-                "fences are on Q, on N, and on the number-conserving XY/Heisenberg family, gamma being the one " +
+                "the time N*ln(4)/(2*gamma) downstream, and no fence of a uniform rate on the value 2*gamma; its " +
+                "fences are on Q, on N, on the graph (where the regime exists) and on the number-conserving XY/Heisenberg family, gamma being the one " +
                 "axis nobody fenced. " +
                 "And the F2b corollary at ANALYTICAL_FORMULAS :165-175 derives the gamma-protected clock from " +
                 "|vac><psi_k| being a SIMULTANEOUS EIGENOPERATOR of L_D at eigenvalue -2*gamma. The two break " +
@@ -9478,9 +9484,13 @@ public static class OpenArcsRegistry
                 "clocks, and THE CUT IS T, which carries its own fence, this is a seeing and not a " +
                 "proof, and that fence is the likely reason the sober world never took it.",
             ParkedAt: "Step (1) of NextStep is built; no object owns a duration yet. The inventory is taken " +
-                "and every load-bearing line verified in the source. Two smaller finds sit beside it, owned by no arc: Formulas.D6_MixingTime " +
-                "(n log 4 / 2 gamma) is a genuine DURATION and is UNTESTED, printed at Program.cs:3304 " +
-                "while SmokeTests pins D6_Gap beside it and not it; and two live tensions in the main " +
+                "and every load-bearing line verified in the source. Two smaller finds sit beside it: Formulas.D6_MixingTime " +
+                "(n log 4 / 2 gamma) is a genuine DURATION, above Q*_gap(N) the time at which e^(-gap t) has fallen to 4^(-N), one part in " +
+                "the number of modes; SmokeTests pins its value beside D6_Gap and the arithmetic e^(-D6_Gap t) = 4^(-N) " +
+                "at it, a test no spectrum and no run enters, and Program.cs " +
+                "prints it, while how far a run is from its long-time state at that time is read in D06_SPECTRAL_GAP by " +
+                "simulations/d6_time_reading.py, in Python, " +
+                "no run of this world reading it (the arc f55_cavity_tier_chain records the reading); and two live tensions in the main " +
                 "repo: F14 in TRAPPED_LIGHT_LOCALIZATION now carries its fixed-readout, Hamiltonian-dead " +
                 "Bell+ gamma-sweep scope, not a universal time theorem; hypotheses/WHAT_QUBITS_EXPERIENCE.md " +
                 "stating the arrow-as-bent-angle reading that its own typed claim marks EXCLUDED. " +
@@ -9509,8 +9519,8 @@ public static class OpenArcsRegistry
                 "paths stay in the main repo) and Seed.cs refined it (the way's LEAF comes home, the " +
                 "way does not). Whether a duration is a leaf or a way is what to settle before anything " +
                 "is built, and it is the same question ON_LEAVING_THE_CIRCLE answers with THE CUT IS T. " +
-                "(4) The two smaller finds in ParkedAt are cheap and are not this arc's subject; they " +
-                "belong to whoever passes next.",
+                "(4) The smaller finds in ParkedAt are not this arc's subject: D6's time is pinned and read as recorded there, " +
+                "and the two tensions in the main repo belong to whoever passes next.",
             Status: OpenArcStatus.Open),
 
         new OpenArc(

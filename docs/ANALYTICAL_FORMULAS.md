@@ -1627,23 +1627,23 @@ counted inside Stat(N). Fraction → 1 exponentially.
 acquires a frequency (Heisenberg chain at γ = 0.05: 210 at
 N=4 against 202, 928 at N=5 against 904).
 
-### D6. Spectral gap and mixing time [gap VERIFIED above Q*_gap(N), its Q → 0 asymptote proved; mixing-time bound quoted, not verified]
+### D6. Spectral gap and the time ln(dim)/gap [gap VERIFIED above Q*_gap(N), its Q → 0 asymptote proved; the time read against runs at sampled couplings]
 
     Spectral gap = 2*gamma            (Q = J/gamma above Q*_gap(N) only)
-    Mixing time  <= N*ln(4) / (2*gamma)   (same condition)
+    e^(-gap*t) = 4^(-N)  at  t = N*ln(4) / (2*gamma)   (same condition)
 
 **Not immediate from the Absorption Theorem.** The theorem gives
 gap = 2γ · min{⟨n_XY⟩ > 0} and places NO lower bound on that minimum, so
 it does not by itself yield 2γ. Above an N-dependent threshold the slowest
 non-kernel modes do sit on pure weight-1 strings, ⟨n_XY⟩ is exactly 1, and
-the gap is exactly 2γ (deviation < 1e-14): the cost of one X/Y Pauli factor.
+the gap is exactly 2γ (deviation < 1e-14 at Q = 20): the cost of one X/Y Pauli factor.
 Q*_gap(N) = 0.5000, 0.8002, 1.3422, 1.8194 at N = 2, 3, 4, 5. At N = 2, 3, 4 these are closed
 forms: Q*_gap(2) = 1/2, Q*_gap(3) = √((1 + √17)/8) = 0.800243, Q*_gap(4) = 1/x₀ = 1.342243 with
 x₀ = 0.745022 the smallest positive root of 9x¹² + 132x¹⁰ + 68x⁸ − 1696x⁶ − 2240x⁴ + 1280x² + 256
 (x = γ/J). These closed forms are exact as points of F50's exceptional set: the chain's largest J/γ at
 which a real eigenvalue −2γ exceeds the F50 count. Their identification with the bisected Q*_gap holds at
 N = 2..5 (by hand at N = 2; at N = 3, 4, 5 the exact root agrees with the six decimals the bisection
-prints, with the spectrum checked on both sides of it at relative offset 10⁻⁶); wherever the 2γ regime exists (exactly when every block's exceptional count is full, Theorem D, read exactly on the chain through N = 5) it is a consequence of F50 with Theorems A and D of [the count as a plane crossing](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing), every mode slower than 2γ being a real mode of a diagonal block that leaves the half-plane only at a point of E ([the count at exceptional couplings](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-at-exceptional-couplings),
+prints, with the spectrum checked on both sides of it at relative offset 10⁻⁶); wherever the 2γ regime exists (exactly when every block's exceptional count is full, Corollary D.3 of Theorem D, proved on the chain through N = 5, read in float at N = 6 and at the Hamiltonian end through N = 16, on the uniform XY chain proved at every N) it is a consequence of F50 with Theorems A and D of [the count as a plane crossing](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing), every mode slower than 2γ being a real mode of a diagonal block that leaves the half-plane only at a point of E ([the count at exceptional couplings](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-at-exceptional-couplings),
 gate [`f50_exceptional_couplings.py`](../simulations/f50_exceptional_couplings.py) G6); at N = 5, the point is 1/0.549647 = 1.819350 with 0.549647 a root of a degree-48 polynomial from the (2, 2) block (the gate's `--n5` run).
 
 Below the threshold the gap is Zeno-suppressed, approaching as Q → 0
@@ -1659,7 +1659,12 @@ tree, is that of block p = 1
 [`f50_zeno_end_ferromagnet.py`](../simulations/f50_zeno_end_ferromagnet.py), live at `inspect --root zeno`).
 
 At N=3, γ=0.3, J=0.001 the gap is 1.1e-5 of 2γ, five orders below the value
-above. The mixing-time bound inverts the gap and fails with it in that regime.
+above. The time N·ln(4)/(2γ) is built on the gap 2γ and is no longer ln(dim)/gap in that regime.
+Above the threshold it is the time at which the slowest exponential has fallen to one part in
+4^N, the number of modes; [F55](#f55)'s K_death is the same reading at the fraction 1/100. What it
+says about a run, a bound on the trace distance to the long-time state at that time for every start,
+evaluated in floating point at sampled couplings of the open Heisenberg and XY chains at N = 2..5 and that distance exactly for |+⟩^N on the Heisenberg chain, is read in
+[D06](proofs/derivations/D06_SPECTRAL_GAP.md#the-time-read-against-runs).
 See [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md) §4.3.
 
 **Verified:** [`simulations/absorption_ladder_regimes.py`](../simulations/absorption_ladder_regimes.py)
@@ -2134,6 +2139,7 @@ against the death dose of the 2γ regime, not an N-independent constant.
 e^{−rate_min · t} = 0.01, so rate_min · t = ln(100). By formula D6:
 rate_min = 2γ (spectral gap). Therefore t = ln(100)/(2γ), and
 K = γ · t = ln(100)/2 = ln(10) = 2.303. Independent of N, γ and topology wherever the rate is 2γ.
+D6's time N·ln(4)/(2γ) is the same reading at the fraction 4^(−N) in place of 1/100.
 
 **Regime condition (inherited from D6):** rate_min = 2γ holds only above the
 N-dependent coupling threshold Q*_gap(N). Below it the slowest mortal mode is
