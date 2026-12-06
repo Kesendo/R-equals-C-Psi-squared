@@ -11580,7 +11580,7 @@ part of its results, except what the page reads for a spin whose surroundings de
 live in its witness as the child `SodiumExperimentInStringsWitness` (`inspect --root sodium`), exactly, over
 ℚ(ζ₂₄) and for a cycle's selection rule over ℤ[ζ_n]; the page's echo is read there by superoperator identities on the
 strings, the Theodolite's reading of it, the verifier's phases π/5 and π/7 and, of its reading of a spin whose
-surroundings depend on the pool, all but the two maps, the label-summed state and one dark coherence's 2 × 2
+surroundings depend on the pool, all but the two maps, the label-summed state, one dark coherence's 2 × 2 and, at eleven points, the bright order blocks' and the populations' verdicts
 staying in the verifier.
 
 **Beyond spin 3/2.**
@@ -11736,7 +11736,7 @@ the rule at 3/2), and as its child `SodiumExperimentInStringsWitness` the experi
 (twelve exact gates over ℚ(ζ₂₄), the field of i, √2, √3 and every 15° phase, and for a cycle's selection rule
 over ℤ[ζ_n]; a thirteenth gate reads One Sodium Pool or More's coefficient count of one pool's two triple quanta,
 their ratio 4/3 for ideal pulses, one pathway each, a fourteenth its cycle PC2 as two scans, and a fifteenth,
-at points, the two maps of a spin whose surroundings depend on the pool, the label-summed state and one dark coherence's 2 × 2). The
+at points, the two maps of a spin whose surroundings depend on the pool, the label-summed state, one dark coherence's 2 × 2 and, at eleven points, the bright order blocks' and the populations' verdicts). The
 chain is typed as `SodiumChainMirrorLadderClaim` (parents the single-nucleus claim
 and F158), live as `SodiumChainWitness` at `inspect --root sodiumchain`, two
 nuclei exactly over ℚ(i): the dictionary, the lemma for the Ising coupling and
@@ -11750,7 +11750,7 @@ K₂ = U₂ everywhere and that at J₁ = J₂ = 0 the dissipator is the rung on
 gradient (the price identity with an operator price, the conserved sign pattern
 and the Hamiltonian terms that break it). Gated by
 [`sodium_two_mirrors.py`](../simulations/sodium_two_mirrors.py) (exact sympy,
-192 checks; the planes at I = 2 to 6 read plane by plane in
+194 checks; the planes at I = 2 to 6 read plane by plane in
 `NumericalRangePlanesTests` of Core's tests) and [`sodium_chain_mirrors.py`](../simulations/sodium_chain_mirrors.py)
 (99 checks, 103 with `--n3`; integer and Gaussian-integer arithmetic where a
 statement is exact, two primes where it is read modulo p).
@@ -11768,11 +11768,14 @@ terms non-secular in the Larmor frequency are outside, except that two pools und
 label enter at spin 3/2, through what the page reads for a spin whose densities, splitting
 and offset depend on which of the two exchanging pools it sits in, on the cells the
 label carries: two conditions that make a sector pair (each pool's exit rate plus its
-own centre on the sector the same, or the pools alike on the sector up to a constant;
-sufficient, not a classification), two further pairings at every value of the
-parameters for two relations between the pools (pools that differ only in the sign of
-their splitting, on the bright sector; J₁ and J₂ swapped under one offset, whatever
-their J₀ and splittings, on the dark), one dark coherence's 2 × 2
+own centre on the sector the same, or the pools alike on the sector up to a constant),
+which, with the second read up to similarity (the pools' own blocks on each order block
+carried onto each other by an invertible matrix, up to a real multiple of the identity)
+and J₁, J₂ and the exchange's two rates positive, classify both sectors (pools that
+differ only in the sign of their splitting, q ≠ 0, on the bright sector, and pools whose J₁ and
+J₂ (J₁ ≠ J₂) are swapped at equal offsets, whatever their J₀ and splittings, on the dark, are cases where
+the blocks are similar and do not agree; the bright sector and the dark identities read
+with every parameter a symbol, the dark sector's last step an inequality on the page), one dark coherence's 2 × 2
 and, for identical pools, the label-summed state. The dynamic
 frequency shift is outside too, except at spin 3/2 as its Lamb-shift Hamiltonian (beyond 3/2
 only in the numerical-range bound, which holds for every Hermitian H; not in the chain). No sodium data were compared on the indexed pages.
@@ -11788,8 +11791,6 @@ in which it holds within the printed errors ([One Nucleus, Two Bases](../experim
 exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
 K_m beyond three nuclei;
-which sectors of two pools under a label pair beyond the two conditions (the dark sector at
-equal offsets, where its four population 2 × 2s decide; the bright sector);
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; shared or partly correlated gradients.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.

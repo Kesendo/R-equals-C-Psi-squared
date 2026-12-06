@@ -95,11 +95,13 @@ Checks:
   - a spin whose densities, splitting and offset depend on which of two exchanging pools it sits in, on the cells the
     pool label carries: the label's Z times S and a reflection of the exchange times S, each pairing a sector under its
     own condition, with every parameter a symbol; the word fence's mirror block by block through exact characteristic
-    polynomials over Q(i), at points and, for pools alike up to a constant and for two relations between pools that pair
-    outside both conditions (pools that differ only in the sign of their splitting, the bright sector; J1 and J2 swapped
-    under one offset, whatever their J0 and splittings, the dark), with every
+    polynomials over Q(i), at points and, for pools alike up to a constant and for two relations between pools whose
+    blocks are similar and do not agree (pools that differ only in the sign of their splitting, the bright sector; J1
+    and J2 swapped at equal offsets, whatever their J0 and splittings, the dark), with every
     parameter a symbol; one dark coherence's closed 2 x 2, the dark sector's eight 2 x 2s and the fast-exchange term as an
-    exact series; the label-summed state.
+    exact series; both sectors classified where J1, J2 and the exchange's two rates are positive (the first condition, or
+    the pools' own blocks similar up to a real multiple of the identity on each order block), the bright with every parameter a symbol, the dark at equal
+    offsets by exact identities and the page's inequality; the label-summed state.
 
 Run `python simulations/sodium_two_mirrors.py experiment` for the experiment in strings alone (under a minute).
 
@@ -899,9 +901,10 @@ def pool_label_mirrors():
     fraction. Then
     the mirror of the word fence, block by block, by exact characteristic polynomials over Q(i) at points where a map
     carries a sector and at points where neither does, and with every parameter a symbol for pools alike up to a
-    constant (those that differ only in J0) and for the two pairings outside both conditions; the closed 2 x 2 of one dark
+    constant (those that differ only in J0) and for the two pairings that neither map carries; the closed 2 x 2 of one dark
     coherence across the pools, the dark sector's split into eight closed 2 x 2s, the mirror condition and the
-    fast-exchange term as an exact series; and the label-summed state."""
+    fast-exchange term as an exact series; the bright sector and the dark sector at equal offsets classified; and the
+    label-summed state."""
     print("\nthe pool label beside a spin whose surroundings depend on it")
     from sympy.polys.matrices import DomainMatrix
     R = sp.Rational
@@ -1125,7 +1128,7 @@ def pool_label_mirrors():
         got = (sector_pairs(Lp, True), sector_pairs(Lp, False))
         exact_ok &= got == expected
         print(f"   {name}: the dark sector pairs {got[0]}, the bright {got[1]}")
-    # outside both conditions: at the last two points neither Z (x) S nor M_W (x) S carries the sector that pairs (the
+    # where neither map carries: at the last two points neither Z (x) S nor M_W (x) S carries the sector that pairs (the
     # reflection being one member of a family, other members with other spin maps are not ruled out); and the two pairings hold with
     # every parameter a symbol (characteristic polynomials by Berkowitz)
     Lsign = label_diagonal_block(points[7][1], points[7][2])
@@ -1152,7 +1155,7 @@ def pool_label_mirrors():
                        for pp in (0, 1, -1, 3, -3))
     claim("pools: the word fence's mirror, block by block, by exact characteristic polynomials over Q(i): the sector pairs "
           "where Z (x) S or M_W (x) S carries it, and also where neither does: the bright sector of pools that differ only in the sign of their "
-          "splitting, and the dark sector of pools whose J1 and J2 are exchanged under one offset, whatever their J0 and splittings, "
+          "splitting, and the dark sector of pools whose J1 and J2 are exchanged at equal offsets, whatever their J0 and splittings, "
           "both at unequal fractions and with every parameter a symbol; at the other points read it does not pair",
           exact_ok and beyond and general_sign and general_swap)
 
@@ -1213,6 +1216,141 @@ def pool_label_mirrors():
           "when the rates agree, and at one c1 in both pools the slow root in fast exchange decays by f0(1 - f0)·dw²/k more than c1 "
           "at any fraction, at the central transition and the triple quantum (an exact series read off the block)",
           closed and series_ok)
+
+    # ---- the bright sector, classified. Each bright order block (p = 1 the satellites, p = 2 the double quantum) holds two
+    # cells per pool: pool c's own 2 x 2 is -c2(c) - e_c - i·p·w_c + M_c, M_c = [[-i·d_c, g_c], [g_c, i·d_c]] with d = 2q
+    # (q the coefficient of Gamma0) and g = 3J2 (p = 1) or -3J1 (p = 2), M_c² = s_c²·1, s² = g² - d² the page's square
+    # under the root (9J2² - 4q², 9J1² - 4q²; the page's own letters are delta = 3J and g = 2q); the exchange joins
+    # the same cell of the two pools. In pool 0's frame (x -> x - i·p·w_a) and about C = (c2(0) + c2(1) + e0 + e1)/2 the
+    # word fence's mirror holds exactly where the monic quartic has Re c3 = Im c2 = Re c1 = Im c0 = 0, and these read
+    # Im c2 = W·X, Re c1 = -X·(W² + d0² - d1² - g0² + g1²), Im c0 = -W·X·(X² + 4e0e1 + 4d0² - 4g0²)/4, X = c2(0) + e0 -
+    # c2(1) - e1, W = p·(w_b - w_a): so a bright block pairs exactly where X = 0 (the first condition) or W = 0 and s0² = s1²
+    bright_ok = True
+    C2 = (c2a + c2b + e0 + e1) / 2
+    X2 = c2a + e0 - c2b - e1
+    for pp, ga, gb in ((1, 3 * J2a, 3 * J2b), (2, -3 * J1a, -3 * J1b)):
+        idx = [i for i in bright_cells if order(i) == pp]
+        out = [i for i in range(32) if i not in idx]
+        blk = Lsym[idx, :][:, idx]
+        bright_ok &= len(idx) == 4 and vanishes(Lsym[idx, :][:, out]) and vanishes(Lsym[out, :][:, idx])
+        hand = sp.zeros(4)
+        for c, (c2_, ex, q_, w_, g_) in enumerate(((c2a, e0, qa, wa, ga), (c2b, e1, qb, wb, gb))):
+            hand[2 * c:2 * c + 2, 2 * c:2 * c + 2] = (-c2_ - ex - sp.I * pp * w_) * sp.eye(2) + sp.Matrix(
+                [[-sp.I * 2 * q_, g_], [g_, sp.I * 2 * q_]])
+        hand[2:4, 0:2] = e0 * sp.eye(2)
+        hand[0:2, 2:4] = e1 * sp.eye(2)
+        bright_ok &= vanishes((blk - hand).applyfunc(sp.expand))
+        cp = sp.Poly(sp.expand((x * sp.eye(4) - (blk + (C2 + sp.I * pp * wa) * sp.eye(4))).det(method="berkowitz")), x)
+        c4, c3, cc2, cc1, cc0 = [sp.expand(z) for z in cp.all_coeffs()]
+        Wp = pp * (wb - wa)
+        d0_, d1_ = 2 * qa, 2 * qb
+        bright_ok &= (c4 == 1 and sp.expand(sp.re(c3)) == 0
+                      and sp.expand(sp.im(cc2) - Wp * X2) == 0
+                      and sp.expand(sp.re(cc1) + X2 * (Wp ** 2 + d0_ ** 2 - d1_ ** 2 - ga ** 2 + gb ** 2)) == 0
+                      and sp.expand(sp.im(cc0) + Wp * X2 * (X2 ** 2 + 4 * e0 * e1 + 4 * d0_ ** 2 - 4 * ga ** 2) / 4) == 0)
+        # which map: on such a block V = M0 + M1 carries pool 0's M onto pool 1's wherever s0² = s1², and V² is a number
+        N0m = blk[0:2, 0:2] - (blk[0, 0] + blk[1, 1]) / 2 * sp.eye(2)
+        N1m = blk[2:4, 2:4] - (blk[2, 2] + blk[3, 3]) / 2 * sp.eye(2)
+        Vm = N0m + N1m
+        ssq = lambda N: sp.expand((N * N)[0, 0])
+        on_family = ({J2b: sp.sqrt(J2a ** 2 - (d0_ ** 2 - d1_ ** 2) / 9)} if pp == 1
+                     else {J1b: sp.sqrt(J1a ** 2 - (d0_ ** 2 - d1_ ** 2) / 9)})
+        # the sum's square, read off the generator's blocks: (g0 + g1)² - (d0 + d1)² times the identity (a traceless 2 x 2
+        # squares to a scalar by Cayley-Hamilton, so the content is the scalar), and each pool's M squares to its own s²
+        bright_ok &= vanishes((Vm * Vm - ((ga + gb) ** 2 - (d0_ + d1_) ** 2) * sp.eye(2)).applyfunc(sp.expand))
+        bright_ok &= sp.expand(ssq(N0m) - (ga ** 2 - d0_ ** 2)) == 0 and sp.expand(ssq(N1m) - (gb ** 2 - d1_ ** 2)) == 0
+        bright_ok &= (vanishes((Vm * N0m - N1m * Vm).subs(on_family).applyfunc(sp.expand))
+                      and not vanishes((Vm * N0m - N1m * Vm).applyfunc(sp.expand)))
+    # where the sum's square vanishes on the family at positive couplings: both pools at their own exceptional points with
+    # splittings of one sign (d_c = g_c for both, or d_c = -g_c for both), and nowhere else
+    gg0, gg1 = sp.symbols("gg0 gg1", positive=True)
+    dd0, dd1 = sp.symbols("dd0 dd1", real=True)
+    sq_zero = sp.solve([gg0 ** 2 - dd0 ** 2 - gg1 ** 2 + dd1 ** 2, (gg0 + gg1) ** 2 - (dd0 + dd1) ** 2], [dd0, dd1], dict=True)
+    bright_ok &= ({tuple(sorted(s_.items(), key=str)) for s_ in sq_zero}
+                  == {((dd0, gg0), (dd1, gg1)), ((dd0, -gg0), (dd1, -gg1))})
+    # exact at points, the whole bright sector by sector_pairs: a pair of pools neither condition's map carries
+    # (different splittings balanced by J1 and J2, J0 different, unequal exits), both pools at their own exceptional points,
+    # and two controls (one splitting moved; one offset moved), each also reading the dark sector
+    Pf0, Pf1 = ((1, R(5, 2), R(13, 6)), 3, R(7, 10)), ((3, R(3, 2), R(5, 6)), 0, R(7, 10))
+    Pe0, Pe1 = ((1, 2, 2), 3, R(7, 10)), ((R(5, 2), 1, 1), R(3, 2), R(7, 10))
+    family_points = [("balanced splittings", [Pf0, Pf1], (1, R(5, 2)), (False, True)),
+                     ("both pools at their own exceptional points", [Pe0, Pe1], (1, 3), (False, True)),
+                     ("control: one splitting moved", [Pf0, (Pf1[0], R(1, 10), Pf1[2])], (1, R(5, 2)), (False, False)),
+                     ("control: one offset moved", [Pf0, (Pf1[0], Pf1[1], R(4, 5))], (1, R(5, 2)), (False, False))]
+    for name, pools, exits, expected in family_points:
+        Lp = label_diagonal_block(pools, exits)
+        got = (sector_pairs(Lp, True), sector_pairs(Lp, False))
+        bright_ok &= got == expected
+        print(f"   {name}: the dark sector pairs {got[0]}, the bright {got[1]}")
+    # at the two family points neither condition's map carries the bright sector onto -L minus one number: Z (x) S with
+    # pool 0's number 2(e0 + c2(0)) on the whole sector (with each pool's own number it carries L always, the first claim)
+    # and M_W (x) S about the sector's centre leave a residual; and at both pools' exceptional points the sum's square is 0
+    for pools, exits in ((family_points[0][1], family_points[0][2]), (family_points[1][1], family_points[1][2])):
+        Lp = label_diagonal_block(pools, exits)
+        c2s = [centres(pl[0])[1] for pl in pools]
+        MWf = spin_map(two_state_reflection(*exits))
+        bright_ok &= (not vanishes(residual(ZS, Lp, 2 * (exits[0] + c2s[0]) * sp.eye(32), bright_cells))
+                      and not vanishes(residual(MWf, Lp, (c2s[0] + c2s[1] + exits[0] + exits[1]) * sp.eye(32), bright_cells)))
+    Lep = label_diagonal_block(family_points[1][1], family_points[1][2])
+    for pp in (1, 2):
+        idx = [i for i in bright_cells if order(i) == pp]
+        blk = Lep[idx, :][:, idx]
+        Vep = (blk[0:2, 0:2] - (blk[0, 0] + blk[1, 1]) / 2 * sp.eye(2)) + (blk[2:4, 2:4] - (blk[2, 2] + blk[3, 3]) / 2 * sp.eye(2))
+        bright_ok &= vanishes((Vep * Vep).applyfunc(sp.expand)) and not vanishes(Vep)
+    claim("pools: the bright sector classified, every parameter a symbol: each bright order block (the satellites, the double "
+          "quantum), read off the generator, keeps the word fence's mirror exactly where the first condition holds or the offsets "
+          "agree and the pools have the same Omega², sign included, 9J2² - 4q² for the satellites and 9J1² - 4q² "
+          "for the double quantum, whatever the J0 and the exit rates; the sum of the pools' 2 x 2s, each less its mean, squares "
+          "to (3J(0) + 3J(1))² - 4(q0 + q1)² and, where the Omega² agree, carries one onto the other wherever that is not zero, "
+          "which at positive couplings fails only at both pools' exceptional points with splittings of one sign; "
+          "exact at points where neither condition's map carries the sector, with two controls",
+          bright_ok)
+
+    # ---- the dark sector at equal offsets, classified. The central transition and the triple quantum pair there by the
+    # claim above (equal frequencies), about C = (c1(0) + c1(1) + e0 + e1)/2; the populations decide: four 2 x 2s with rates
+    # 0, a = 6J1, b = 6J2, a + b in each pool (IZ carries J1). Q(x) = P(x) - P(-x - 2C) for their product P: every coefficient
+    # is divisible by X1 = c1(0) + e0 - c1(1) - e1; the leading quotient is a0² - a1² + b0² - b1²; and Q(0) = -P(-2C) =
+    # delta·X1·det(II + 2C)·det(IZ + 2C)·det(ZI + 2C), delta = c1(0) - c1(1). Off X1 = 0 the leading quotient and Q(0) must
+    # vanish: delta = 0 gives (a0 - a1)(a0 + a1 - b0 - b1) = 0, the pools' J1 and J2 equal or swapped; det(IZ + 2C) = 0 or
+    # det(ZI + 2C) = 0 is impossible beside it at positive rates (the proof is on the page: where B = b0 + b1 > 0,
+    # |b0 - b1| > a0 + a1 >= |a0 - a1| > B >= |b0 - b1|; where B = 0 the leading quotient alone gives the pools' J1
+    # equal); det(II + 2C) = (c1(0) + c1(1) + k)(c1(0) + c1(1)) has no zero there
+    pblocks = [rot[[s, s + 4], :][:, [s, s + 4]] for s in range(4)]           # II, IZ, ZI, ZZ, each over the two pools
+    ra = [6 * J1a, 6 * J2a]; rb = [6 * J1b, 6 * J2b]
+    rates_want = [(0, 0), (ra[0], rb[0]), (ra[1], rb[1]), (ra[0] + ra[1], rb[0] + rb[1])]
+    dark_eq_ok = all(sp.expand(pblocks[s][0, 0] + rates_want[s][0] + e0) == 0 and sp.expand(pblocks[s][1, 1] + rates_want[s][1] + e1) == 0
+                     and sp.expand(pblocks[s][0, 1] - e1) == 0 and sp.expand(pblocks[s][1, 0] - e0) == 0 for s in range(4))
+    C1 = (c1a + c1b + e0 + e1) / 2
+    X1 = c1a + e0 - c1b - e1
+    Pp = sp.expand(sp.prod([(x * sp.eye(2) - B).det() for B in pblocks]))
+    Qp = sp.Poly(sp.expand(Pp - Pp.subs(x, -x - 2 * C1)), x)
+    qco = [z for z in Qp.all_coeffs() if z != 0]
+    quot = [sp.cancel(z / X1) for z in qco]
+    dark_eq_ok &= all(sp.fraction(sp.together(z))[1].free_symbols == set() for z in quot)   # X1 divides every coefficient
+    dark_eq_ok &= sp.expand(quot[0] - (ra[0] ** 2 - rb[0] ** 2 + ra[1] ** 2 - rb[1] ** 2)) == 0
+    det2C = [sp.expand((B + 2 * C1 * sp.eye(2)).det()) for B in pblocks]
+    dark_eq_ok &= sp.expand(Qp.as_expr().subs(x, 0) - (c1a - c1b) * X1 * det2C[0] * det2C[1] * det2C[2]) == 0
+    dark_eq_ok &= sp.expand(det2C[3] + (c1a - c1b) * X1) == 0              # det(ZZ + 2C) = -delta·X1
+    # the page's rewritings: det(II + 2C) = (c1(0) + c1(1) + k)(c1(0) + c1(1)); -4·det(IZ + 2C) = d(d + 2u) - B(B + 2k) with
+    # d = a0 - a1, u = e0 - e1, B = b0 + b1; the same for ZI with a and b exchanged
+    kk = e0 + e1
+    dark_eq_ok &= sp.expand(det2C[0] - (c1a + c1b + kk) * (c1a + c1b)) == 0
+    # at delta = 0 (b1 = a0 + b0 - a1) the leading quotient is (a0 - a1)(a0 + a1 - b0 - b1)
+    on_delta0 = {J2b: J1a + J2a - J1b}
+    dark_eq_ok &= sp.expand(quot[0].subs(on_delta0) - ((ra[0] - rb[0]) * (ra[0] + rb[0] - ra[1] - rb[1])).subs(on_delta0)) == 0
+    for s_, (p0, p1, o0, o1) in ((1, (ra[0], rb[0], ra[1], rb[1])), (2, (ra[1], rb[1], ra[0], rb[0]))):
+        dd, BB = p0 - p1, o0 + o1
+        dark_eq_ok &= sp.expand(-4 * det2C[s_] - (dd * (dd + 2 * (e0 - e1)) - BB * (BB + 2 * kk))) == 0
+    # both ways at the three cases, and not at a fourth relation (the pools' J1 alone equal)
+    allzero = lambda sub: all(sp.cancel(z.subs(sub)) == 0 for z in qco)
+    dark_eq_ok &= (allzero({e1: e0 + c1a - c1b}) and allzero({J1b: J1a, J2b: J2a}) and allzero({J1b: J2a, J2b: J1a})
+                   and not allzero({J1b: J1a}))
+    claim("pools: the dark sector at equal offsets classified, every parameter a symbol: the populations' four 2 x 2s read off the "
+          "generator (rates 0, 6J1, 6J2, 6(J1 + J2)) keep the mirror about the central transition's centre exactly where the first "
+          "condition holds, or, off it, the leading quotient a0² - a1² + b0² - b1² and delta·det(IZ + 2C)·det(ZI + 2C) vanish: "
+          "the pools' J1 and J2 equal or swapped (beside the leading quotient's zero the two determinants have none at positive rates, "
+          "proved on the page; the page writes r-bar for C and Delta c1 for delta)",
+          dark_eq_ok)
 
     # ---- the label-summed state: for identical pools it evolves as one pool does, every parameter a symbol
     Lc_pool = pool_generator(Jc, qc, wc)

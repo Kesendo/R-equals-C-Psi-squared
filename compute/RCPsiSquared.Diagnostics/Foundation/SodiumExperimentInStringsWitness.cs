@@ -54,10 +54,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>A fifteenth gate reads a spin whose densities, splitting and offset depend on which of two exchanging pools it
 /// sits in, on the cells a pool label carries: the label's Z times S carrying L to −L minus a shift that is one number on
 /// each pool and sector, one shift on a whole sector exactly where the pools' numbers agree, the two-state reflection
-/// times S on a sector where the pools act alike, the label-summed state and one dark coherence's 2 × 2, read off the block
+/// times S on a sector where the pools act alike, the label-summed state, one dark coherence's 2 × 2 and, at eleven points,
+/// the bright order blocks' and the populations' verdicts against the classification, read off the block
 /// ⊕L_c + W ⊗ 1 assembled from Core's one-pool generators, exact over ℚ(i) at points. The verifier derives the block from the full generator of
-/// label and spin, reads both conditions (the second also up to a constant) and the two further pairings with every parameter
-/// a symbol, the mirror block by block through exact characteristic polynomials beyond the 2 × 2s', the dark sector's eight
+/// label and spin, reads both conditions (the second also up to a constant), the two pairings neither map carries and the
+/// classification with every parameter a symbol (the dark sector's last step an inequality the page proves), the dark sector's eight
 /// closed 2 × 2s, the 2 × 2's exceptional point and the fast-exchange series; these stay there.</para>
 ///
 /// <para>Typed home <see cref="Core.Symmetry.Spin32QuadrupolarMirrorsClaim"/>.</para></summary>
@@ -297,8 +298,21 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
     /// characteristic polynomial keeps the word fence's mirror at the first two points and not at the third. The
     /// rest of the verifier's reading stays there.</summary>
     public bool PoolLabelReceiverAndCoherence { get; }
+    /// <summary>The two sectors' classification, read on the bright order blocks and the populations at eleven points (the
+    /// dark sector where the offsets differ is the coherence 2 × 2 above; that the two named maps fail at the family points
+    /// is the verifier's): the word fence's mirror of each bright order block (the
+    /// satellites and the double quantum, two cells per pool) and of the populations' block, read by the characteristic
+    /// polynomial over ℚ(i) (Faddeev-LeVerrier) about the block's own centre, agrees at every point and block with the
+    /// prediction from the parameters alone: the first condition (exit rate plus own centre the same in both pools), or, for
+    /// a bright block, equal offsets and an equal 9J₂² − 4q² (satellites) or 9J₁² − 4q² (double quantum), or, for the
+    /// populations, the pools' J₁ and J₂ equal or swapped; the points hold both verdicts, pairs the two named maps do not
+    /// carry among them (balanced splittings, both pools at their own exceptional points), a point where one bright block
+    /// pairs and the other does not, and three points that tell apart rules a careless prediction could put in place: the
+    /// populations' first condition alone, equal dark centres with J₁ and J₂ neither equal nor swapped (no pairing), and
+    /// the satellites' Ω² equal in size and opposite in sign (no pairing).</summary>
+    public bool PoolLabelClassified { get; }
     public bool PoolLabelHolds => PoolLabelPriceIdentity && PoolLabelSectorNumbers && PoolLabelAlikeAtAnyFraction
-        && PoolLabelReceiverAndCoherence;
+        && PoolLabelReceiverAndCoherence && PoolLabelClassified;
 
     /// <summary>The field's own control: [[1, √2], [√2, 2]] and [[√3, 3], [1, √3]] have rank 1 over ℚ(ζ₂₄), [[1, √2],
     /// [√2, 3]] rank 2.</summary>
@@ -350,7 +364,8 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
         (LongitudinalTripleQuantum, TransverseTripleQuantum, TripleQuantumRatio, TripleQuantumSquares) = ReadTripleQuanta();
         (TwoScanFactorization, TwoScanOnTheQuietEdge, TwoScanStringWeights, TwoScanInvolutionCriterion, TwoScanProjectorTurns,
             TwoScanStepResidual) = ReadTwoScans();
-        (PoolLabelPriceIdentity, PoolLabelSectorNumbers, PoolLabelAlikeAtAnyFraction, PoolLabelReceiverAndCoherence) = ReadPoolLabel();
+        (PoolLabelPriceIdentity, PoolLabelSectorNumbers, PoolLabelAlikeAtAnyFraction, PoolLabelReceiverAndCoherence,
+            PoolLabelClassified) = ReadPoolLabel();
     }
 
     // ===== gate 14 =====
@@ -951,7 +966,7 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
 
     // ===== gate 15 =====
 
-    private static (bool, bool, bool, bool) ReadPoolLabel()
+    private static (bool, bool, bool, bool, bool) ReadPoolLabel()
     {
         const int cells = Levels * Levels;                                           // 16 cells of the spin
         int[] g0 = { 1, -1, -1, 1 };                                                  // Γ₀ on m = 3/2, 1/2, −1/2, −3/2
@@ -1132,7 +1147,110 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                 coherence &= entries && closedBlock && imaginaryPart && kind && mirror == (rd.Kind != 2);
             }
         }
-        return (identity && controls, sectors, kron, receiver && coherence);
+
+        // the two sectors classified: the mirror of each bright order block (cells (0,1), (2,3) the satellites; (0,2), (1,3)
+        // the double quantum; two per pool) and of the populations' block, read by the characteristic polynomial about the
+        // block's own centre, against the prediction from the parameters alone
+        var classified = new[]
+        {
+            (A: (J: (J0: Q(1, 1), J1: Q(5, 2), J2: Q(13, 6)), q: Q(3, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(3, 1), J1: Q(3, 2), J2: Q(5, 6)), q: Q(0, 1), w: Q(7, 10)), Ea: Q(1, 1), Eb: Q(5, 2)),   // balanced splittings
+            (A: (J: (J0: Q(1, 1), J1: Q(2, 1), J2: Q(2, 1)), q: Q(3, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(5, 2), J1: Q(1, 1), J2: Q(1, 1)), q: Q(3, 2), w: Q(7, 10)), Ea: Q(1, 1), Eb: Q(3, 1)),   // both at their EPs
+            (A: (J: (J0: Q(1, 1), J1: Q(5, 2), J2: Q(13, 6)), q: Q(3, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(3, 1), J1: Q(3, 2), J2: Q(5, 6)), q: Q(1, 10), w: Q(7, 10)), Ea: Q(1, 1), Eb: Q(5, 2)),  // splitting moved
+            (A: (J: (J0: Q(1, 1), J1: Q(5, 2), J2: Q(13, 6)), q: Q(3, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(3, 1), J1: Q(3, 2), J2: Q(5, 6)), q: Q(0, 1), w: Q(4, 5)), Ea: Q(1, 1), Eb: Q(5, 2)),    // offset moved
+            (A: (J: ja, q: qa, w: wa), B: (J: (J0: Q(2, 5), J1: ja.J2, J2: ja.J1), q: qb, w: wa), Ea: e0, Eb: e1),     // J₁, J₂ swapped
+            (A: (J: ja, q: qa, w: wa), B: (J: (J0: ja.J0, J1: ja.J1, J2: Q(1, 5)), q: qa, w: wa), Ea: e0, Eb: e1),    // J₁ alone equal
+            (A: (J: ja, q: qa, w: wa), B: (J: jb2, q: qb, w: wb), Ea: ea, Eb: ea + ca2 - Centres(jb2).C2),          // first condition, bright
+            (A: (J: ja, q: qa, w: wa), B: (J: ja, q: -qa, w: wa), Ea: e0, Eb: e1),                                    // opposite splittings
+            (A: (J: (J0: Q(1, 1), J1: Q(1, 2), J2: Q(1, 2)), q: Q(1, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(2, 1), J1: Q(1, 1), J2: Q(1, 2)), q: Q(2, 1), w: Q(7, 10)), Ea: Q(2, 1), Eb: Q(1, 2)),   // dark first condition alone
+            (A: (J: (J0: Q(1, 1), J1: Q(1, 2), J2: Q(1, 2)), q: Q(1, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(1, 1), J1: Q(3, 4), J2: Q(1, 4)), q: Q(1, 1), w: Q(7, 10)), Ea: Q(1, 1), Eb: Q(2, 1)),   // equal c₁, neither equal nor swapped
+            (A: (J: (J0: Q(1, 1), J1: Q(1, 1), J2: Q(5, 3)), q: Q(2, 1), w: Q(7, 10)),
+             B: (J: (J0: Q(1, 1), J1: Q(1, 1), J2: Q(4, 3)), q: Q(5, 2), w: Q(7, 10)), Ea: Q(1, 1), Eb: Q(3, 1)),   // satellites' Ω² = 9 against −9
+        };
+        bool classifiedOk = true;
+        int yes = 0, no = 0;
+        bool mixed = false;
+        foreach (var pt in classified)
+        {
+            var l = Block(Pool(pt.A.J, pt.A.q, pt.A.w), Pool(pt.B.J, pt.B.q, pt.B.w), pt.Ea, pt.Eb);
+            var (a1, a2) = Centres(pt.A.J);
+            var (b1, b2) = Centres(pt.B.J);
+            BigRational SSq(BigRational j, BigRational q) => 9 * j * j - 4 * q * q;
+            bool brightFirst = a2 + pt.Ea == b2 + pt.Eb, sameOffset = pt.A.w == pt.B.w;
+            var blocks = new[]
+            {
+                (Cells: new[] { (0, 1), (2, 3) }, Predicted: brightFirst || (sameOffset && SSq(pt.A.J.J2, pt.A.q) == SSq(pt.B.J.J2, pt.B.q))),
+                (Cells: new[] { (0, 2), (1, 3) }, Predicted: brightFirst || (sameOffset && SSq(pt.A.J.J1, pt.A.q) == SSq(pt.B.J.J1, pt.B.q))),
+                (Cells: new[] { (0, 0), (1, 1), (2, 2), (3, 3) },
+                 Predicted: a1 + pt.Ea == b1 + pt.Eb || (pt.A.J.J1 == pt.B.J.J1 && pt.A.J.J2 == pt.B.J.J2)
+                            || (pt.A.J.J1 == pt.B.J.J2 && pt.A.J.J2 == pt.B.J.J1)),
+            };
+            var verdicts = new List<bool>();
+            foreach (var bl in blocks)
+            {
+                var idx = new List<int>();
+                for (int c = 0; c < 2; c++)
+                    foreach (var (m, n) in bl.Cells) idx.Add(c * cells + Levels * m + n);
+                bool closedBlock = idx.All(i => Enumerable.Range(0, 2 * cells).All(j => idx.Contains(j) || (l[i, j].IsZero && l[j, i].IsZero)));
+                var sub = GM.Zero(idx.Count);
+                for (int r = 0; r < idx.Count; r++)
+                    for (int c = 0; c < idx.Count; c++) sub[r, c] = l[idx[r], idx[c]];
+                bool mirrors = KeepsWordFenceMirror(sub);
+                classifiedOk &= closedBlock && mirrors == bl.Predicted;
+                if (mirrors) yes++; else no++;
+                verdicts.Add(mirrors);
+            }
+            mixed |= verdicts[0] != verdicts[1];
+        }
+        classifiedOk &= yes > 0 && no > 0 && mixed;
+        return (identity && controls, sectors, kron, receiver && coherence, classifiedOk);
+    }
+
+    /// <summary>Whether the spectrum of a block is unchanged under λ ↦ −λ̄ − 2c, c = −Re tr/n the block's own centre: the
+    /// characteristic polynomial P (Faddeev-LeVerrier over ℚ(i), monic) equals (−1)ⁿ·conj(P)(−x − 2c) coefficient by
+    /// coefficient.</summary>
+    private static bool KeepsWordFenceMirror(GaussianRational[,] a)
+    {
+        int n = a.GetLength(0);
+        var p = new GaussianRational[n + 1];
+        p[n] = GaussianRational.One;
+        var m = GM.Zero(n);
+        for (int k = 1; k <= n; k++)
+        {
+            var next = GM.Multiply(a, m);
+            for (int i = 0; i < n; i++) next[i, i] += p[n - k + 1];
+            m = next;
+            var am = GM.Multiply(a, m);
+            GaussianRational tr = GaussianRational.Zero;
+            for (int i = 0; i < n; i++) tr += am[i, i];
+            p[n - k] = -tr / (GaussianRational)new BigRational(k);
+        }
+        GaussianRational trace = GaussianRational.Zero;
+        for (int i = 0; i < n; i++) trace += a[i, i];
+        BigRational twoC = -2 * trace.Re / n;
+        // (−1)ⁿ·Σ_k conj(p_k)·(−1)^k·(x + 2c)^k
+        var q = new GaussianRational[n + 1];
+        for (int j = 0; j <= n; j++) q[j] = GaussianRational.Zero;
+        for (int k = 0; k <= n; k++)
+        {
+            var coef = p[k].Conjugate * (k % 2 == 0 ? 1 : -1) * (n % 2 == 0 ? 1 : -1);
+            BigRational binom = 1;
+            for (int j = 0; j <= k; j++)
+            {
+                if (j > 0) binom = binom * (k - j + 1) / j;
+                BigRational pow = 1;
+                for (int t = 0; t < k - j; t++) pow *= twoC;
+                q[j] += coef * (GaussianRational)(binom * pow);
+            }
+        }
+        for (int j = 0; j <= n; j++)
+            if (p[j] != q[j]) return false;
+        return true;
     }
 
     // ===== gate 13 =====
@@ -1441,7 +1559,8 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                 $"one shift on a sector {Verdict(PoolLabelSectorNumbers, "carries it where e + c₁ (dark) or e + c₂ (bright) is the same in both pools: both, the dark alone, the bright alone, neither at the four points", "does NOT carry as stated")}; " +
                 $"where the pools act alike on a sector, M_W ⊗ S {Verdict(PoolLabelAlikeAtAnyFraction, "carries it at an unequal fraction: both sectors of identical pools, the dark alone where only the splitting differs, neither where the offset differs", "does NOT carry as stated")}; " +
                 $"the label-summed state and one dark coherence's 2 × 2 {Verdict(PoolLabelReceiverAndCoherence, "as stated (identical pools evolve as one in the sum, M_W invertible, from the fractions alone, and sending the steady state to its decaying difference, the 2 × 2 closed in the assembled block, s² real where the two cells' total decay rates or their frequencies agree, not where both differ, and the characteristic polynomial's mirror with it)", "NOT as stated")}; " +
-                $"the rest of the verifier's reading (the block's derivation, every symbolic reading, the characteristic polynomials beyond the 2 × 2s', the fast-exchange series) is the verifier's.");
+                $"the bright order blocks' and the populations' verdicts {Verdict(PoolLabelClassified, "as stated at eleven points (each bright order block's and the populations' mirror, read by the characteristic polynomial, agrees with the prediction from the parameters: the first condition, or equal offsets and an equal 9J₂² − 4q² or 9J₁² − 4q², or the pools' J₁ and J₂ equal or swapped)", "NOT as stated")}; " +
+                $"the rest of the verifier's reading (the block's derivation, every symbolic reading, the whole-sector readings at points, the fast-exchange series) is the verifier's.");
             yield return Node("the field",
                 $"ranks over ℚ(ζ₂₄) through the regular representation: the controls {Verdict(FieldRankControl, "read 1, 1, 2", "FAIL")}.");
         }

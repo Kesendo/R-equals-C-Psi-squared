@@ -7,8 +7,8 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The experiment in strings, live (<c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>, F167): the
 /// experiment's statements of the page's verifier, all but the Theodolite's echo and the phases π/5 and π/7, which the
-/// witness replaces, and, for a spin whose surroundings depend on the pool, only the two maps, the label-summed state and
-/// one dark coherence's 2 × 2, over ℚ(i) at points; with One Sodium Pool or More's 4/3, read exactly over ℚ(ζ₂₄), most
+/// witness replaces, and, for a spin whose surroundings depend on the pool, the two maps, the label-summed state, one dark
+/// coherence's 2 × 2 and the bright order blocks' and the populations' verdicts at eleven points, over ℚ(i) at points; with One Sodium Pool or More's 4/3, read exactly over ℚ(ζ₂₄), most
 /// gates carrying a control inside the witness; the readings the gates hold are pinned here, as numbers or as verdicts.</summary>
 public class SodiumExperimentInStringsWitnessTests
 {
@@ -128,6 +128,7 @@ public class SodiumExperimentInStringsWitnessTests
         Assert.True(W.PoolLabelSectorNumbers);
         Assert.True(W.PoolLabelAlikeAtAnyFraction);
         Assert.True(W.PoolLabelReceiverAndCoherence);
+        Assert.True(W.PoolLabelClassified);
     }
 
     [Fact]
@@ -158,7 +159,8 @@ public class SodiumExperimentInStringsWitnessTests
         var text = string.Join(" ", W.Children.Select(c => c.Summary).Prepend(W.Summary));
         Assert.Contains("the Theodolite's reading of the same is the verifier's", text);
         Assert.Contains("what LetterCube reads for a one-site jump (named, not run)", text);
-        Assert.Contains("the rest of the verifier's reading (the block's derivation, every symbolic reading, the characteristic polynomials beyond the 2 × 2s', the fast-exchange series) is the verifier's", text);
+        Assert.Contains("the rest of the verifier's reading (the block's derivation, every symbolic reading, the whole-sector readings at points, the fast-exchange series) is the verifier's", text);
+        Assert.Contains("the bright order blocks' and the populations' verdicts as stated at eleven points", text);
         Assert.DoesNotContain("FAIL", text);
         Assert.DoesNotContain(" NOT ", text);                   // the failure branches' word ("CNOT" is not one)
         Assert.DoesNotContain("(NOT", text);
