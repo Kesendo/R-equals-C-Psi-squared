@@ -103,7 +103,7 @@ Checks:
     the pools' own blocks similar up to a real multiple of the identity on each order block), the bright with every parameter a symbol, the dark at equal
     offsets by exact identities and the page's inequality; the label-summed state.
 
-Run `python simulations/sodium_two_mirrors.py experiment` for the experiment in strings alone (under a minute).
+Run `python simulations/sodium_two_mirrors.py experiment` for the experiment in strings alone (about a minute).
 
 Import-inert; prints only, and exits with status 1 if any check fails.
 """
@@ -1371,7 +1371,7 @@ def build():
 def main():
     R = sp.Rational
     (J0, J1, J2, wQ, w), ms, T, L = build()
-    if sys.argv[1:] == ["experiment"]:                             # the experiment in strings alone, under a minute
+    if sys.argv[1:] == ["experiment"]:                             # the experiment in strings alone, about a minute
         experiment_in_strings(L, (J0, J1, J2, wQ, w))
         held = sum(CLAIMS)
         print(f"\n{held} of {len(CLAIMS)} claims hold.")
