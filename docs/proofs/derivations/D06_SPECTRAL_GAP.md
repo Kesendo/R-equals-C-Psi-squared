@@ -20,7 +20,8 @@ experiments/: K_DOSIMETRY (|+⟩^N on the Heisenberg chain, Hamiltonian-dead, it
 docs/CAUGHT_ERRORS.md: the entry of 2026-08-20 (the gap 2γ stated without the fence of a uniform rate; the population diagonal puts 0 in the numerical range) and of 2026-11-14 (e^(tL) contracts the Hilbert-Schmidt norm); none against the line itself, which the entry of 2026-08-20 quotes as downstream of the gap.
 The OpenArcs registry: f55_cavity_tier_chain (its next step starts at D6's gap), mirrorworld_owns_no_time (D6's time as a duration the world holds), site_resolved_vacuum_block (the fence of a uniform rate).
 The typed layer: no Claim for D6; F3DecayRateBoundsPi2Inheritance and F55 on the gap; ExceptionalCouplingSetClaim with ExceptionalCouplingWitness (the threshold as a point of F50's set, N = 2 a defective double root), ZenoEndWitness, CoherenceHorizonWitness, HandoverFloorClaim (the floor crossing of the XY chain) and TwoByTwoExceptionalPointClaim; ingredients of the reading under other objects: PhaseRigidity in Core (the Petermann factors of the eigenmodes of a non-normal L, which CoherenceHorizonWitness uses), an exact steady state in MirrorLocalityBoundWitness, a closed-form long-time state of a Dicke start in KIntermediateAsymptoteQuarterInheritance (F98) and a trace distance between two states in RecordLawWitness; no store states a prefactor of the norm of e^(tL) as such, and LocalGlobalEpLink in Core holds what such a prefactor is made of, the condition number of an eigenvector matrix and a Riesz projector's norm; the distance of a run from its long-time state is held as a share and not as a trace distance, with no size attached: DZeroDecomposition in Diagnostics (ρ_d0 the long-time state) with MemoryAxisRho.MemoryFraction, printed along a run by the exploration test F80LiftDynamicsExploration and tabulated as "Memory / total" in docs/water/PROTON_WATER_CHAIN. compute/MirrorWorld: Formulas.D6_MixingTime, pinned as the formula. simulations/: verify_derivations.py prints the time; simulations/framework's d_zero_decomposition builds the long-time state. fw.Confirmations: nothing on the time; ibm_ep_onset_may2026 names the 1/N long-time value of a dephased single-excitation walk and says its Part A hardware does not test that asymptote.
-Adjacent, checked: F55 and this time are one reading at two fractions, and F55 derives from D6's gap only; K_DOSIMETRY's start is the exact start here, PROOF_ABSORPTION_THEOREM §5 already points to it, and TAU_MAX_SPECTRAL_GAP does not cite it; the defective point of PROOF_WEIGHT1_DEGENERACY at N = 2 is this page's threshold Q*_gap(2) = 1/2, and the glossary's exceptional point on the floor is the XY chain's threshold at N = 2 and N = 3.
+For the third bound, swept 2026-12-06 by the primitive (a bound on the trace distance through the Choi matrix; the diamond norm; Watrous' program; a dual point Z ⪰ J): experiments/THE_MEASURED_GENERATOR.md with simulations/measured_generator_samach_fig8.py, the same program on a difference of two fitted channels, and experiments/README.md's row for it; docs/CAUGHT_ERRORS.md, the entries of that landing and of this section's (where the bound was reported by a reader and left open); docs/ANALYTICAL_FORMULAS.md, docs/GLOSSARY.md, docs/proofs/, the OpenArcs registry and fw.Confirmations: no diamond norm; the typed layer: no diamond norm, and a Choi matrix in other roles (SodiumExperimentInStringsWitness, a test that a map is no pulse; CrossoverMirrorSqrtNinetyClaim, a Choi rank), none as a norm; the measured generator's sweep record holds the repository's other uses of the word Choi, none of them a distance between channels.
+Adjacent, checked: the third bound here and the Fig. 8 reading of the measured generator are one program on two maps, a difference of two fitted channels there and of e^(tL) and its long-time projection here, and the two pages now point at each other (this section's paragraph, that page's sweep record); F55 and this time are one reading at two fractions, and F55 derives from D6's gap only; K_DOSIMETRY's start is the exact start here, PROOF_ABSORPTION_THEOREM §5 already points to it, and TAU_MAX_SPECTRAL_GAP does not cite it; the defective point of PROOF_WEIGHT1_DEGENERACY at N = 2 is this page's threshold Q*_gap(2) = 1/2, and the glossary's exceptional point on the floor is the XY chain's threshold at N = 2 and N = 3.
 -->
 
 ## Derivation
@@ -133,24 +134,41 @@ the popcounts of ket and bra, so that e^(tL) − P falls into blocks E_ab:
     T(t) <= lambda_max(K),   K_aa = (1/2) * ||E_aa|| * sqrt(C_a - 1),   K_ab = (1/2) * sqrt(min(C_a, C_b)) * ||E_ab||
 
 with C_a = C(N, a) and K a symmetric matrix of N + 1 rows, derived in the header of
-[`d6_time_reading.py`](../../../simulations/d6_time_reading.py). That gate evaluates both
+[`d6_time_reading.py`](../../../simulations/d6_time_reading.py). A third bound reads the Choi
+matrix J = Σ_ij E(|i⟩⟨j|) ⊗ |i⟩⟨j| of E = e^(tL) − P. E(ρ₀) = ρ(t) − ρ_∞ is Hermitian and
+traceless, so T is the largest Tr(M·E(ρ₀)) over 0 ≤ M ≤ I, and that trace is
+Tr((M ⊗ ρ₀ᵀ)·J); for any Z ⪰ 0 with Z ⪰ J
+
+    T(t) <= lambda_max(Tr_out Z)
+
+The least value this takes over such Z is, by Watrous' duality (not derived here), half the
+diamond norm of e^(tL) − P, a difference of two channels (P is one,
+ρ ↦ Σ_w Tr(P_w ρ)·P_w/C(N, w)): the dual side of the semidefinite program that
+[`measured_generator_samach_fig8.py`](../../../simulations/measured_generator_samach_fig8.py)
+runs for [the measured generator](../../../experiments/THE_MEASURED_GENERATOR.md#what-the-papers-fig-8-decides).
+Since e^(tL) − P annihilates the trace of every operator, that value bounds starts entangled
+with an ancilla as well. The gate takes Z = J₊, the positive part of J, which needs no solver, and solves the program where J₊ leaves 1/100 undecided, on the
+C(2N, N) pairs of output and input configurations with equal popcount, off which J vanishes;
+each point is read on the full space after a shift that leaves Z − J and Z without a negative
+eigenvalue, never at the solver's own value. That gate evaluates the three
 bounds in floating point at t_D6 on the open Heisenberg and on the open XY
 chain, at twenty couplings from 1.0001 to 40 times the threshold, beside ten starts, seven
 named and three random pure states (two of the named coincide at N = 2 and N = 3), and a
 search over pure starts that begins from them and from ten more random ones. At t_D6
 above the threshold the least the norm can be is 4^(−N); at the scan points it lies between
 1 and 11.4 times that, and is 1.0000 times it at 65 of the 160 (twenty couplings, two chains,
-four N). The second bound is the smaller of the two at the couplings nearest the threshold
-and not at all of them. Each bound's largest value over those couplings, rounded up, each
+four N). The second bound is the smaller of the first two at the couplings nearest the threshold
+and not at all of them, and the third, at Z = J₊, is below both at every scan point. Each
+bound's largest value over those couplings, rounded up, each
 at the coupling nearest the threshold (at N = 2 the two Hamiltonians differ by a function
 of the popcount, and the two chains are one reading):
 
-| N | Heisenberg, first bound | by blocks | XY, first bound | by blocks |
-|---|-----------|----|-----------|----|
-| 2 | 0.3575 | 0.1892 | 0.3575 | 0.1892 |
-| 3 | 0.1319 | 0.0803 | 0.1864 | 0.1073 |
-| 4 | 0.0385 | 0.0230 | 0.0816 | 0.0480 |
-| 5 | 0.0112 | 0.0077 | 0.0313 | 0.0183 |
+| N | Heisenberg, first bound | by blocks | by the Choi matrix, Z = J₊ | XY, first bound | by blocks | by the Choi matrix, Z = J₊ |
+|---|-----------|----|----|-----------|----|----|
+| 2 | 0.3575 | 0.1892 | 0.1806 | 0.3575 | 0.1892 | 0.1806 |
+| 3 | 0.1319 | 0.0803 | 0.0506 | 0.1864 | 0.1073 | 0.0708 |
+| 4 | 0.0385 | 0.0230 | 0.0125 | 0.0816 | 0.0480 | 0.0260 |
+| 5 | 0.0112 | 0.0077 | 0.0031 | 0.0313 | 0.0183 | 0.0080 |
 
 At the threshold itself, where it is a defective point (N = 2 on both chains, N = 3 on
 the XY chain), the norm the gate computes equals the larger singular value of the 2×2 block the hand
@@ -179,11 +197,12 @@ Read as "every start is within ε of its long-time state at t_D6":
   described in the gate's header; what it finds is a start, never a bound) adds 1.05 there,
   with 0.0143, and on the Heisenberg chain the three couplings, with 0.0116 at 1.0001 (these
   three values rounded down), none
-  of the ten starts exceeding 1/100 on that chain at N = 4. At the other couplings of N = 4
-  and at N = 5 the smaller of the two bounds is at most 1/100 at some, on the Heisenberg
-  chain at N = 5 at all twenty, and these two bounds leave the rest undecided, the search finding at most 0.0098
-  at an undecided coupling; the gate lists these sets, and the undecided couplings are not
-  all next to the threshold (XY, N = 4: 1.75 is undecided between 1.5 and 2).
+  of the ten starts exceeding 1/100 on that chain at N = 4. At every other coupling of N = 4
+  and at every coupling of N = 5 one of the three bounds, the third at Z = J₊ or at the program's
+  point, is at most 1/100, so 1/100 holds there for every start: J₊ decides all of them but one, Heisenberg at N = 4 and 1.02 times the
+  threshold, where the program's point gives 0.00975 (rounded up) beside the search's start
+  at 0.009746 (rounded down). At each of the 160 scan points either a start is found above
+  1/100 or a bound is at or below it.
 
 Both ε are trace distances: this 1/4 is not the CΨ quarter, and this 1/100 is a distance
 where F55's 1/100 is the fraction left of the slowest exponential. Apart from the exact values of |+⟩^N, the comparisons
@@ -223,7 +242,7 @@ that tolerance at 0.9999 times each threshold.
 
 Script: [`simulations/verify_derivations.py`](../../../simulations/verify_derivations.py) for the gap;
 [`simulations/d6_time_reading.py`](../../../simulations/d6_time_reading.py) for the time read against runs
-(results in `simulations/results/d6_time_reading.txt`).
+(results in `simulations/results/d6_time_reading.txt`; it needs cvxpy with the Clarabel solver).
 
 ## Replaces
 

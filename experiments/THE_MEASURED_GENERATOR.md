@@ -87,18 +87,20 @@ passed to it.
 
 The objects of the section on Fig. 8 (grep over the stores and the code): outside this page's own files (its Fig. 8
 script and data files, its index row in experiments/README.md, docs/CAUGHT_ERRORS.md), "diamond norm" appears
-nowhere; the repository's own "diamond" names other objects, among them the containment diamond of sectors under
+only in D06_SPECTRAL_GAP.md and its gate simulations/d6_time_reading.py, where the dual side of the same program
+bounds how far a run is from its long-time state (half the diamond norm of e^(tL) minus the projection onto the
+kernel); the repository's own "diamond" names other objects, among them the containment diamond of sectors under
 F125 (docs/ANALYTICAL_FORMULAS.md, PROOF_CODIM1_BY_ADDITIVITY.md, the OpenArcs registry). The Helstrom phrase
 appears for states in PROOF_RECORD_PARITY_LAW.md ("the Helstrom single-shot readout quality"), beside a trace
 distance between two states that is a product of factors bounded by 1, so the halved norm (the OpenArcs registry calls the phrase a gloss): the same half against full
 question, on the side of states (read).
-Besides this page and its Fig. 8 script, the word Choi appears in 23 tracked files, among them as the Choi-Jamiolkowski
+Besides this page and its Fig. 8 script, the word Choi appears in 32 tracked files, among them as the Choi-Jamiolkowski
 map in KMS_DETAILED_BALANCE.md, as a positivity check in
 PROOF_F112_CROSS_DEPHASE_VIA_KLEIN_V4.md, as a rank in THE_LABEL_MAP.md and CrossoverMirrorSqrtNinetyClaim, and in
 SodiumExperimentInStringsWitness with the input factor first, where the Fig. 8 script puts the output first; of those
-read, none measures a distance between two channels (simulations/choi_jamiolkowski_test.py compares the Choi
-matrices of Π and of the transpose, neither of them a channel). Watrous' semidefinite program and cvxpy: nothing
-else (no other committed file imports cvxpy).
+read, none besides D06 and its gate (named above) measures a distance between two channels (simulations/choi_jamiolkowski_test.py compares the Choi
+matrices of Π and of the transpose, neither of them a channel). Watrous' semidefinite program and cvxpy: no other
+committed file imports cvxpy than D06's gate, named above.
 
 Outside literature (a scout, arXiv pages): no downloadable continuous-time Lindbladian of one to three qubits with
 error bars was found. Printed as numbers without error bars: Samach et al. (two transmons), Boulant et al. (two

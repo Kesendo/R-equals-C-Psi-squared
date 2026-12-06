@@ -35,8 +35,8 @@ Q = J/γ. The thresholds are six-decimal values: the Heisenberg row is D06's,
 the XY row that of compute/MirrorWorld/Formulas.cs and
 simulations/absorption_ladder_regimes.py (D06 prints it to four decimals).
 
-A second bound is taken block by block, the smaller of the two near the
-threshold (the gate prints both). L keeps the popcounts of ket and bra, so
+A second bound is taken block by block, the smaller of the first two near the
+threshold (the gate prints all three). L keeps the popcounts of ket and bra, so
 E = e^(tL) − P is block-diagonal over (a, b). Take a pure start with sector
 weights p_a, and C_a = C(N, a). A diagonal block (a, a) adds at most
 ½·p_a·‖E_aa‖·√(C_a − 1) to T (E kills P_a, ‖χχ† − P_a/C_a‖₂ = √(1 − 1/C_a),
@@ -49,6 +49,29 @@ quadratic form qᵀKq of the symmetric matrix
     K_aa = ½·‖E_aa‖·√(C_a − 1),   K_ab = ½·√min(C_a, C_b)·‖E_ab‖,
 so for every pure start and, T being convex in the start, for every start,
     T ≤ λ_max(K).
+
+A third bound reads the Choi matrix of E = e^(tL) − P,
+    J = Σ_ij E(|i⟩⟨j|) ⊗ |i⟩⟨j|   (output factor first).
+E(ρ₀) = ρ(t) − ρ_∞ is Hermitian and traceless, so T = max Tr(M·E(ρ₀)) over 0 ≤ M ≤ I,
+and Tr(M·E(ρ₀)) = Tr((M ⊗ ρ₀ᵀ)·J). For any Z ⪰ 0 with Z ⪰ J, M ⊗ ρ₀ᵀ ⪰ 0 gives
+Tr((M ⊗ ρ₀ᵀ)·J) ≤ Tr((M ⊗ ρ₀ᵀ)·Z) ≤ Tr((I ⊗ ρ₀ᵀ)·Z) = Tr(ρ₀ᵀ·Tr_out Z), hence
+    T ≤ λ_max(Tr_out Z).
+The least such value is half the diamond norm of E, a difference of two channels (P is one,
+ρ ↦ Σ_w Tr(P_w ρ)·P_w/C_w with C_w = C(N, w)), the dual side of Watrous' semidefinite
+program, the one simulations/measured_generator_samach_fig8.py runs, by Watrous' duality and
+not derived here; since E annihilates the trace of every operator (both channels keep it), it
+bounds starts entangled with an ancilla as well. Z = J₊, the positive part of J, needs no
+solver and is taken at every scan point. Where it leaves 1/100 undecided the program is
+solved, and a solver is needed there; on the full space at N = 4 (a matrix variable of 256
+rows) it ran out of memory on the machine it was written on. J vanishes
+exactly off the pairs (a, i) of output and input configurations with equal popcount (E keeps
+the popcounts of ket and bra), C(2N, N) of them; averaging Z over e^(iθ(n_out − n_in)),
+which fixes J, keeps Z ⪰ 0 and Z ⪰ J and does not raise λ_max(Tr_out Z), and the part of
+the average off those pairs can be dropped, so the program runs on them. Its answer is then
+embedded and read on the full space as a point like J₊: shifted by a multiple of the identity
+until Z − J and Z have no negative eigenvalue, with a margin of SHIFT_C·eps·‖Z‖₂ for the
+eigensolver, both smallest eigenvalues recomputed after the shift, and λ_max(Tr_out Z) read.
+The solver's own value is never used.
 
 Where the threshold is a defective point (N = 2 on both chains, N = 3 on the XY
 chain; docs/GLOSSARY.md on the XY gap threshold), the norm at the threshold
@@ -75,8 +98,14 @@ closed form exists, at the defective threshold: there the norm is compared
 with σ·e^(−x), σ = x + √(1 + x²), and at N = 2 the block bound with λ_max of
 the K written from σ·e^(−x), e^(−x) and e^(−2x) (the blocks with one
 disagreement hold e^(−2γt), the cell with two e^(−4γt)), and bound_every_start
-with ½·2^(N/2)·σ·e^(−x), all three within the tolerance. Away from it the check that the search is never above either bound is loose:
-a prefactor wrong by a small factor leaves it green.
+with ½·2^(N/2)·σ·e^(−x), all three within the tolerance. Away from it the check that the search is never above any of the three bounds is loose:
+a prefactor wrong by a small factor leaves it green. The third bound is tied to a start: at
+N = 2 and 1.0001 times the threshold the program's point and the search's start both round
+up to the same five decimals (Z = J₊ alone is about 1% above them there), so a third
+bound low or high by one part in 10⁴ there turns that check red. J is symmetric under the
+exchange of its two factors here (H and the dissipator are real, F119 §7's reciprocity), so
+λ_max(Tr_in J₊) = λ_max(Tr_out J₊) and the J₊ checks cannot tell the two partial traces apart;
+the program's point at N = 4 can.
 Controls run the same functions where they must fail: at a coupling below or
 off the threshold, with one sector left out of P, on a single configuration. The last section compares the
 numbers of D06_SPECTRAL_GAP's section "The time read against runs" with this
@@ -89,7 +118,7 @@ the coin formula at t_D6 for N = 2..5 and the hand formula at three times at
 N = 2; the doses themselves, and the normal approximation, are reached by no
 run.
 
-Run:  python simulations/d6_time_reading.py
+Run:  python simulations/d6_time_reading.py   (needs cvxpy with the Clarabel solver, for the program)
 Writes simulations/results/d6_time_reading.txt
 """
 import sys
@@ -111,6 +140,7 @@ RATIOS = [1.0001, 1.001, 1.01, 1.02, 1.05, 1.1, 1.2, 1.35, 1.5, 1.75,
           2.0, 2.5, 3.0, 4.0, 6.0, 8.0, 12.0, 16.0, 24.0, 40.0]
 FLOAT_MODEL_C = 64.0      # float-vs-exact gate: |difference| <= C·eps·t·‖L‖₂, a tolerance; the measured ratios are printed
 RATE_C = 1e4              # a rate counts as 2γ, or as a kernel rate, within RATE_C·eps·‖L‖₂, and as below 2γ beyond it
+SHIFT_C = 64.0            # a dual point is shifted by SHIFT_C·eps·‖Z‖₂ past its smallest eigenvalue, the eigensolver's margin
 
 # What docs/proofs/derivations/D06_SPECTRAL_GAP.md states, compared in stated_numbers().
 STATED_TABLE = {("Heisenberg", 2): 3575, ("Heisenberg", 3): 1319, ("Heisenberg", 4): 385, ("Heisenberg", 5): 112,
@@ -123,12 +153,17 @@ STATED_HAND = 1463                                                              
 STATED_VIOLATED = {("Heisenberg", 2): "all", ("Heisenberg", 3): "all", ("Heisenberg", 4): [], ("Heisenberg", 5): [],
                    ("XY", 2): "all", ("XY", 3): "all", ("XY", 4): [1.0001, 1.001, 1.01, 1.02], ("XY", 5): []}
 STATED_BELOW_HUNDREDTH = {("Heisenberg", 2): [], ("Heisenberg", 3): [], ("XY", 2): [], ("XY", 3): [],
-                    ("Heisenberg", 4): [r for r in RATIOS if r >= 1.2], ("Heisenberg", 5): list(RATIOS),
-                    ("XY", 4): [1.5] + [r for r in RATIOS if r >= 2.0], ("XY", 5): [r for r in RATIOS if r >= 1.05]}   # the smaller bound ≤ 1/100
+                    ("Heisenberg", 4): [r for r in RATIOS if r >= 1.02], ("Heisenberg", 5): list(RATIOS),
+                    ("XY", 4): [r for r in RATIOS if r >= 1.1], ("XY", 5): list(RATIOS)}   # the smallest of the three bounds ≤ 1/100
 STATED_FOUND_ABOVE = {("Heisenberg", 2): "all", ("Heisenberg", 3): "all", ("Heisenberg", 4): [1.0001, 1.001, 1.01],
                       ("Heisenberg", 5): [], ("XY", 2): "all", ("XY", 3): "all",
                       ("XY", 4): [1.0001, 1.001, 1.01, 1.02, 1.05], ("XY", 5): []}       # the search finds a start above 1/100
-STATED_SEARCH_H4, STATED_SEARCH_XY4, STATED_SEARCH_OPEN = 116, 143, 98                  # floor, floor, ceil of ·1e4: Heisenberg N = 4 at 1.0001, XY N = 4 at 1.05, largest at an undecided coupling
+STATED_SEARCH_H4, STATED_SEARCH_XY4 = 116, 143                                         # floor of ·1e4: Heisenberg N = 4 at 1.0001, XY N = 4 at 1.05
+STATED_THIRD = {("Heisenberg", 2): 1806, ("Heisenberg", 3): 506, ("Heisenberg", 4): 125, ("Heisenberg", 5): 31,
+                ("XY", 2): 1806, ("XY", 3): 708, ("XY", 4): 260, ("XY", 5): 80}                                                                       # ceil(largest third bound at Z = J₊ ·1e4)
+STATED_PROGRAM_AT = [("Heisenberg", 4, 1.02)]                                           # where Z = J₊ leaves 1/100 undecided
+STATED_PROGRAM, STATED_SEARCH_PROGRAM = 975, 9746                                       # there: ceil(·1e5) of the program's point, floor(·1e6) of the search
+STATED_ANCHOR, STATED_ANCHOR_FREE = 17871, 18052                                        # ceil(·1e5) at N = 2, 1.0001: program and search; Z = J₊
 STATED_1100 = 193                                                                       # floor(T(|1100⟩)·1e4), XY N = 4, ratio 1.0001
 STATED_DOSE = {2: 441, 3: 529, 4: 603, 5: 634, 1000: 1952}                              # round(K(1/4)·1e3)
 STATED_DOSE_BAND = (0.22, 0.27)                                                         # K − ln(N)/4 at the seven N
@@ -398,6 +433,71 @@ def block_bound(L, N, t):
     return np.linalg.eigvalsh(K)[-1], off
 
 
+def choi_raw(E, N):
+    d = 2 ** N
+    return E.reshape(d, d, d, d).transpose(0, 2, 1, 3).reshape(d * d, d * d)
+
+
+def choi(E, N):
+    """J = Σ_ij E(|i⟩⟨j|) ⊗ |i⟩⟨j|, output factor first, its Hermitian part (E keeps Hermiticity; the scan prints
+    the largest |J − J†| it drops).
+
+    E acts on ρ.reshape(-1), so column i·d + j of E is vec E(|i⟩⟨j|) and J[(a, i), (b, j)] = E(|i⟩⟨j|)[a, b]."""
+    J = choi_raw(E, N)
+    return (J + J.conj().T) / 2
+
+
+def tr_out(M, N):
+    d = 2 ** N
+    return np.einsum("aiaj->ij", M.reshape(d, d, d, d))
+
+
+def dual_point_bound(J, Z, N):
+    """λ_max(Tr_out Z) after shifting Z by a multiple of the identity until Z − J ⪰ 0 and Z ⪰ 0 (module docstring).
+
+    Returns (bound, total shift, smallest eigenvalue of Z − J and of Z recomputed after the shift)."""
+    I = np.eye(len(J))
+    total = 0.0
+    for part in (lambda Z: Z - J, lambda Z: Z):
+        low = np.linalg.eigvalsh(part(Z))[0]
+        if low < 0:
+            s = -low + SHIFT_C * EPS * np.linalg.norm(Z, 2)
+            Z, total = Z + s * I, total + s
+    return np.linalg.eigvalsh(tr_out(Z, N))[-1], total, np.linalg.eigvalsh(Z - J)[0], np.linalg.eigvalsh(Z)[0]
+
+
+def third_bound_free(E, N):
+    """The third bound at Z = J₊, the positive part of the Choi matrix: (bound, shift, smallest eigenvalues after it)."""
+    J = choi(E, N)
+    w, U = np.linalg.eigh(J)
+    return dual_point_bound(J, (U * np.clip(w, 0, None)) @ U.conj().T, N)
+
+
+def third_bound_program(E, N):
+    """The third bound at the dual point of Watrous' program, solved on the pairs of equal popcount and read on the
+    full space (module docstring). Returns (bound, shift, smallest eigenvalues after it, largest |J| off those pairs)."""
+    import cvxpy as cp
+    d, pc = 2 ** N, popcounts(N)
+    J = choi(E, N)
+    pairs = np.array([a * d + i for a in range(d) for i in range(d) if pc[a] == pc[i]])
+    off = np.ones(d * d, bool)
+    off[pairs] = False
+    outside = max(np.abs(J[off]).max(), np.abs(J[:, off]).max())
+    m = len(pairs)
+    Z = cp.Variable((m, m), hermitian=True)
+    s = cp.Variable()
+    traced = 0
+    for a in range(d):
+        ks = [k for k, p in enumerate(pairs) if p // d == a]
+        S = np.zeros((d, m))
+        S[[pairs[k] % d for k in ks], ks] = 1.0
+        traced = traced + S @ Z @ S.T
+    cp.Problem(cp.Minimize(s), [Z >> 0, Z - J[np.ix_(pairs, pairs)] >> 0, s * np.eye(d) - traced >> 0]).solve(solver=cp.CLARABEL)
+    full = np.zeros((d * d, d * d), complex)
+    full[np.ix_(pairs, pairs)] = (Z.value + Z.value.conj().T) / 2
+    return dual_point_bound(J, full, N) + (outside,)
+
+
 def slowest_rate(L):
     """(smallest decay rate that is not a kernel rate, number of kernel rates, ‖L‖₂, largest |kernel rate|).
 
@@ -471,14 +571,16 @@ def float_part(exact_tv):
 
     # ---- the bound across the scan
     say()
-    say("The first bound at t_D6 for every start, ½·2^(N/2)·‖e^(tL) − P‖, the block bound λ_max(K), the largest T among ten starts")
+    say("The first bound at t_D6 for every start, ½·2^(N/2)·‖e^(tL) − P‖, the block bound λ_max(K), the third bound at Z = J₊,")
+    say("the largest T among ten starts")
     say("(seven named, three random pure states; at N = 2 and N = 3 the left-half and the first-site start coincide)")
     say("and the largest T a search over pure starts finds (alternating maximisation from the ten and ten random ones),")
     say("at Q = ratio × threshold.")
-    say("Columns: ratio, ‖e^(tL) − P‖·4^N, first bound, block bound, largest T among the ten (start), largest T of the search,")
+    say("Columns: ratio, ‖e^(tL) − P‖·4^N, first bound, block bound, third bound (Z = J₊), largest T among the ten (start),")
+    say("largest T of the search,")
     say("smallest decay rate that is no kernel rate over 2γ minus 1, and the largest entry of L·vec(P_w) over w.")
     say("A rate within %g·eps·‖L‖₂ of zero counts as a kernel rate." % RATE_C)
-    table = {}
+    table, herm_defect = {}, 0.0
     for family in ("Heisenberg", "XY"):
         for N in (2, 3, 4, 5):
             say()
@@ -496,8 +598,11 @@ def float_part(exact_tv):
                 gap, zeros, normL, kmax = slowest_rate(L)
                 kres = max(np.abs(L @ d).max() for d in sector_vectors(N))
                 blk, off = block_bound(L, N, t)
-                table[(family, N, r)] = (bnd, worst, who, gap, normL, kres, np.linalg.norm(E, 2), zeros, kmax, found, blk, off)
-                say(f"    {r:8.4f}  {np.linalg.norm(E, 2) * 4 ** N:9.4f}  {bnd:.4e}  {blk:.4e}  {worst:.4e} ({who:10s})  {found:.4e}  {gap / (2 * GAMMA) - 1:+.1e}  {kres:.1e}")
+                third = third_bound_free(E, N)
+                Jraw = choi_raw(E, N)
+                herm_defect = max(herm_defect, np.abs(Jraw - Jraw.conj().T).max())
+                table[(family, N, r)] = (bnd, worst, who, gap, normL, kres, np.linalg.norm(E, 2), zeros, kmax, found, blk, off, third)
+                say(f"    {r:8.4f}  {np.linalg.norm(E, 2) * 4 ** N:9.4f}  {bnd:.4e}  {blk:.4e}  {third[0]:.4e}  {worst:.4e} ({who:10s})  {found:.4e}  {gap / (2 * GAMMA) - 1:+.1e}  {kres:.1e}")
     say()
 
     # the scan sits in the 2γ regime, and the thresholds are bracketed: 2γ just above, below 2γ just below
@@ -524,21 +629,56 @@ def float_part(exact_tv):
     check("L·vec(P_w) is exactly 0.0 for every sector at every scan point", all(v[5] == 0.0 for v in table.values()))
     check("L has no entry between two blocks at any scan point (exactly 0.0; the block bound's precondition)",
           all(v[11] == 0.0 for v in table.values()))
-    check("the search is never above either bound, nor below the largest T among the ten starts",
-          all(min(v[0], v[10]) >= v[9] >= v[1] for v in table.values()))
+    check("the search is never above any of the three bounds, nor below the largest T among the ten starts",
+          all(min(v[0], v[10], v[12][0]) >= v[9] >= v[1] for v in table.values()),
+          f"smallest third bound − search {min(v[12][0] - v[9] for v in table.values()):.2e}")
+    say(f"  The largest |J − J†| over the scan, dropped where J is replaced by its Hermitian part: {herm_defect:.1e}")
+    check("the third bound (Z = J₊) is below the first two at every scan point",
+          all(v[12][0] < min(v[0], v[10]) for v in table.values()),
+          f"largest ratio to the smaller of the two {max(v[12][0] / min(v[0], v[10]) for v in table.values()):.3f}")
+    check("Z = J₊ is a dual point at every scan point: after its shift Z − J and Z have no negative eigenvalue (recomputed)",
+          all(v[12][2] >= 0 and v[12][3] >= 0 for v in table.values()),
+          f"largest shift {max(v[12][1] for v in table.values()):.1e}")
+
+    # ---- the program, where Z = J₊ leaves 1/100 undecided, and at the anchor N = 2, 1.0001
+    program = {}
+    say()
+    say("Watrous' program on the pairs of equal popcount, its point read on the full space (module docstring)")
+    open_after_free = sorted(k for k, v in table.items() if min(v[0], v[10], v[12][0]) > 0.01 >= v[9])
+    for key in open_after_free + [("Heisenberg", 2, 1.0001)]:
+        family, N, r = key
+        progress(f"program {family} N={N} ratio {r}")
+        E = expm(liouvillian(N, r * THRESHOLD[family][N], family) * (N * log(4) / (2 * GAMMA))) - kernel_projector(N)
+        program[key] = third_bound_program(E, N)
+        bound, shift, low1, low2, outside = program[key]
+        say(f"    {family:10s} N={N} ratio {r:g}: bound {bound:.9f} (Z = J₊: {table[key][12][0]:.9f}), search {table[key][9]:.9f}, "
+            f"shift {shift:.1e}, smallest eigenvalues after it {low1:.1e} {low2:.1e}, largest |J| off the pairs {outside:.1e}")
+    check("J is exactly 0.0 off the pairs of equal popcount where the program runs (the reduction's precondition)",
+          all(v[4] == 0.0 for v in program.values()))
+    check("the program's points, after their shift, have Z − J and Z without a negative eigenvalue (recomputed)",
+          all(v[2] >= 0 and v[3] >= 0 for v in program.values()), f"largest shift {max(v[1] for v in program.values()):.1e}")
+    check("the program's points are never below the search nor above Z = J₊",
+          all(table[k][9] <= v[0] <= table[k][12][0] for k, v in program.items()))
+
+    def smallest(key):
+        v = table[key]
+        return min(v[0], v[10], v[12][0], program[key][0] if key in program else np.inf)
 
     # readings at 1/4 and 1/100
+
     def by_group(keys):
         return "; ".join(f"{f} N={N}: ratios " + ",".join(f"{r:g}" for (ff, NN, r) in keys if (ff, NN) == (f, N))
                          for f, N in sorted({(k[0], k[1]) for k in keys})) or "none"
-    say("  The block bound is the larger of the two at: " + by_group(sorted(k for k, v in table.items() if v[10] > v[0])))
+    say("  The block bound is the larger of the first two at: " + by_group(sorted(k for k, v in table.items() if v[10] > v[0])))
     say("  Scan points where the first bound exceeds 1/4: " + by_group(sorted(k for k, v in table.items() if v[0] > 0.25)))
     say("  Scan points where the block bound exceeds 1/4: " + by_group(sorted(k for k, v in table.items() if v[10] > 0.25)))
     say("  One of the ten starts exceeds 1/100 at: " + by_group(sorted(k for k, v in table.items() if v[1] > 0.01)))
     say("  The search finds a start above 1/100 at: " + by_group(sorted(k for k, v in table.items() if v[9] > 0.01)))
-    say("  The smaller of the two bounds is at most 1/100 at: " + by_group(sorted(k for k, v in table.items() if min(v[0], v[10]) <= 0.01)))
-    say("  Undecided at 1/100 (both bounds above it, no start found above it): " +
-        by_group(sorted(k for k, v in table.items() if min(v[0], v[10]) > 0.01 >= v[9])))
+    say("  The smaller of the first two bounds is at most 1/100 at: " + by_group(sorted(k for k, v in table.items() if min(v[0], v[10]) <= 0.01)))
+    say("  Z = J₊ alone leaves 1/100 undecided at: " + by_group(open_after_free))
+    say("  The smallest of the three bounds is at most 1/100 at: " + by_group(sorted(k for k in table if smallest(k) <= 0.01)))
+    say("  Undecided at 1/100 (every bound above it, no start found above it): " +
+        by_group(sorted(k for k, v in table.items() if smallest(k) > 0.01 >= v[9])))
 
     # ---- the defective thresholds: the norm against the defective 2×2 block's
     say()
@@ -592,10 +732,10 @@ def float_part(exact_tv):
     check("control: with the sector w = 1 left out of P the norm ‖e^(tL) − P‖ is not below 1", ok_norm)
     check("control: L applied to a single configuration's projector is not 0.0 (the partner of L·vec(P_w))", ok_partner)
     say()
-    return table, hand_at_td6, at_threshold
+    return table, hand_at_td6, at_threshold, program
 
 
-def stated_numbers(table, hand_at_td6, at_threshold, dose):
+def stated_numbers(table, hand_at_td6, at_threshold, program, dose):
     """The numbers of D06_SPECTRAL_GAP's section on the time, against this run, as integers after the stated rounding."""
     say("=" * 78)
     say("THE NUMBERS D06 STATES IN \"THE TIME READ AGAINST RUNS\"")
@@ -609,8 +749,12 @@ def stated_numbers(table, hand_at_td6, at_threshold, dose):
     check("the table: largest block bound per chain and N, rounded up at four decimals",
           all(ceil(largest_blk[g][0] * 1e4) == STATED_BLOCK[g] for g in groups),
           ", ".join(f"{largest_blk[g][0]:.6f}" for g in groups))
+    largest_third = {g: max((table[(g[0], g[1], r)][12][0], r) for r in RATIOS) for g in groups}
+    check("the table: largest third bound (Z = J₊) per chain and N, rounded up at four decimals",
+          all(ceil(largest_third[g][0] * 1e4) == STATED_THIRD[g] for g in groups),
+          ", ".join(f"{largest_third[g][0]:.6f}" for g in groups))
     check("each of those largest values sits at the coupling nearest the threshold",
-          all(largest[g][1] == RATIOS[0] and largest_blk[g][1] == RATIOS[0] for g in groups))
+          all(largest[g][1] == RATIOS[0] and largest_blk[g][1] == RATIOS[0] and largest_third[g][1] == RATIOS[0] for g in groups))
     check("at the defective thresholds the first bound rounds to 0.35750 (N = 2, both chains) and 0.18642 (XY, N = 3)",
           all(round(at_threshold[g] * 1e5) == STATED_AT_THRESHOLD[g] for g in STATED_AT_THRESHOLD),
           ", ".join(f"{at_threshold[g]:.7f}" for g in STATED_AT_THRESHOLD))
@@ -626,24 +770,42 @@ def stated_numbers(table, hand_at_td6, at_threshold, dose):
     check("N = 2 at Q = 1/2 from |01⟩: the hand formula at t_D6 rounds to 0.1463", round(hand_at_td6 * 1e4) == STATED_HAND,
           f"{hand_at_td6:.6f}")
     violated = {g: [r for r in RATIOS if table[(g[0], g[1], r)][1] > 0.01] for g in groups}
-    below = {g: [r for r in RATIOS if min(table[(g[0], g[1], r)][0], table[(g[0], g[1], r)][10]) <= 0.01] for g in groups}
+    def smallest(key):
+        v = table[key]
+        return min(v[0], v[10], v[12][0], program[key][0] if key in program else np.inf)
+    below = {g: [r for r in RATIOS if smallest((g[0], g[1], r)) <= 0.01] for g in groups}
     check("1/100: one of the ten starts exceeds it at every coupling for N = 2, 3, at four for XY N = 4, at no other",
           all(violated[g] == (RATIOS if STATED_VIOLATED[g] == "all" else STATED_VIOLATED[g]) for g in groups))
-    check("1/100: the smaller bound is at most 1/100 at the pinned couplings (Heisenberg N = 5: all twenty; XY N = 4: 1.5 and 2, not 1.75)",
+    check("1/100: the smallest of the three bounds is at most 1/100 at N = 4 from 1.02 (Heisenberg) and 1.1 (XY) on, at every coupling of N = 5, at no other",
           all(below[g] == STATED_BELOW_HUNDREDTH[g] for g in groups))
+    check("Z = J₊ alone leaves 1/100 undecided at Heisenberg, N = 4, 1.02 times the threshold, and nowhere else",
+          sorted(k for k in program if k != ("Heisenberg", 2, 1.0001)) == STATED_PROGRAM_AT)
+    key = STATED_PROGRAM_AT[0]
+    check("there the program's point gives 0.00975 (rounded up) and the search's start 0.009746 (rounded down)",
+          ceil(program[key][0] * 1e5) == STATED_PROGRAM and floor(table[key][9] * 1e6) == STATED_SEARCH_PROGRAM,
+          f"{program[key][0]:.9f}, {table[key][9]:.9f}")
+    anchor = ("Heisenberg", 2, 1.0001)
+    check("N = 2, 1.0001: the program's point and the search's start both round up to 0.17871; Z = J₊ to 0.18052",
+          ceil(program[anchor][0] * 1e5) == STATED_ANCHOR and ceil(table[anchor][9] * 1e5) == STATED_ANCHOR
+          and ceil(table[anchor][12][0] * 1e5) == STATED_ANCHOR_FREE,
+          f"{program[anchor][0]:.9f}, {table[anchor][9]:.9f}, {table[anchor][12][0]:.9f}")
     above = {g: [r for r in RATIOS if table[(g[0], g[1], r)][9] > 0.01] for g in groups}
     check("1/100: the search finds a start above it at every coupling for N = 2, 3, at N = 4 up to 1.01 (Heisenberg) and 1.05 (XY), at no other",
           all(above[g] == (RATIOS if STATED_FOUND_ABOVE[g] == "all" else STATED_FOUND_ABOVE[g]) for g in groups))
-    open_found = [v[9] for k, v in table.items() if min(v[0], v[10]) > 0.01 >= v[9]]
-    check("the search finds 0.0116 (Heisenberg, N = 4, 1.0001) and 0.0143 (XY, N = 4, 1.05), rounded down, and at most 0.0098 at an undecided coupling",
+    undecided = [k for k, v in table.items() if smallest(k) > 0.01 >= v[9]]
+    check("the search finds 0.0116 (Heisenberg, N = 4, 1.0001) and 0.0143 (XY, N = 4, 1.05), rounded down, and no coupling is left undecided at 1/100",
           floor(table[("Heisenberg", 4, 1.0001)][9] * 1e4) == STATED_SEARCH_H4 and floor(table[("XY", 4, 1.05)][9] * 1e4) == STATED_SEARCH_XY4
-          and ceil(max(open_found) * 1e4) == STATED_SEARCH_OPEN,
-          f"{table[('Heisenberg', 4, 1.0001)][9]:.6f}, {table[('XY', 4, 1.05)][9]:.6f}, {max(open_found):.6f}")
+          and undecided == [] and len(below[("Heisenberg", 5)]) == len(RATIOS),
+          f"{table[('Heisenberg', 4, 1.0001)][9]:.6f}, {table[('XY', 4, 1.05)][9]:.6f}, undecided {undecided}")
     compared = []          # (distance from ε over the tolerance, value, ε)
     for (family, N, r), v in table.items():
         tol = FLOAT_MODEL_C * EPS * (N * log(4) / (2 * GAMMA)) * v[4] * 0.5 * sqrt(2 ** N)
         compared += [(abs(v[0] - 0.25) / tol, v[0], 0.25), (abs(v[0] - 0.01) / tol, v[0], 0.01), (abs(v[1] - 0.01) / tol, v[1], 0.01),
                      (abs(v[9] - 0.01) / tol, v[9], 0.01), (abs(v[10] - 0.25) / tol, v[10], 0.25), (abs(v[10] - 0.01) / tol, v[10], 0.01)]
+        tol3 = FLOAT_MODEL_C * EPS * (N * log(4) / (2 * GAMMA)) * v[4] * 2 ** N          # Tr_out sums 2^N blocks of J
+        compared += [(abs(v[12][0] - 0.25) / tol3, v[12][0], 0.25), (abs(v[12][0] - 0.01) / tol3, v[12][0], 0.01)]
+        if (family, N, r) in program:
+            compared.append((abs(program[(family, N, r)][0] - 0.01) / tol3, program[(family, N, r)][0], 0.01))
     nearest = min(compared, key=lambda c: abs(c[1] - c[2]))
     check("no compared value lies within the tolerance of the ε it is compared with; the nearest is 0.00988 against 1/100",
           min(c[0] for c in compared) > 1 and nearest[2] == 0.01 and round(nearest[1] * 1e5) == STATED_NEAREST,
@@ -669,8 +831,8 @@ def main():
     say("H = J·Σ(XX + YY + ZZ) or J·Σ(XX + YY), open chain, Z dephasing γ = 1 on every site, Q = J/γ")
     say()
     exact_tv, dose = exact_part()
-    table, hand_at_td6, at_threshold = float_part(exact_tv)
-    stated_numbers(table, hand_at_td6, at_threshold, dose)
+    table, hand_at_td6, at_threshold, program = float_part(exact_tv)
+    stated_numbers(table, hand_at_td6, at_threshold, program, dose)
     say("=" * 78)
     n_ok = sum(ok for _, ok in CHECKS)
     say(f"{n_ok}/{len(CHECKS)} checks passed")

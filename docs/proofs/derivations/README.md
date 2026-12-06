@@ -72,7 +72,7 @@ Explored but no closed formula found:
 ## Verification Scripts
 
 - [`simulations/verify_derivations.py`](../../../simulations/verify_derivations.py) (D1-D6)
-- [`simulations/d6_time_reading.py`](../../../simulations/d6_time_reading.py) (D6's time read against runs)
+- [`simulations/d6_time_reading.py`](../../../simulations/d6_time_reading.py) (D6's time read against runs; needs cvxpy with the Clarabel solver)
 - [`simulations/derivation_cascades.py`](../../../simulations/derivation_cascades.py) (D7 + failed cascades)
 - Results: [`simulations/results/verify_derivations.txt`](../../../simulations/results/verify_derivations.txt)
 - Results: [`simulations/results/d6_time_reading.txt`](../../../simulations/results/d6_time_reading.txt)
