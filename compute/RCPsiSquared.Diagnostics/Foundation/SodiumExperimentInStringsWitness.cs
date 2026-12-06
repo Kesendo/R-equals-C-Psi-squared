@@ -311,8 +311,18 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
     /// populations' first condition alone, equal dark centres with J₁ and J₂ neither equal nor swapped (no pairing), and
     /// the satellites' Ω² equal in size and opposite in sign (no pairing).</summary>
     public bool PoolLabelClassified { get; }
+    /// <summary>A third map, M_sw ⊗ (V⁻¹·S) with M_sw = X·diag(e₀, e₁)·Z on the label: where an order-keeping V carries the two pools' blocks, each
+    /// shifted by its own centre, onto each other both ways, it carries the sector to −L − (c(0) + c(1) + k), read at four
+    /// points: opposite splittings at equal offsets with each pool its own J₀, V(ρ) = P·ρᵀ·P (P reversing m), both sectors; J₁ and J₂
+    /// swapped at equal offsets with their own J₀ and splittings, V the swap of the populations of m = 1/2 and −1/2, the dark
+    /// sector; pools that differ only in J₀, V = 1, both sectors; balanced splittings (the first classified point), V the sum
+    /// of the pools' bright 2 × 2s each less its mean, its square a nonzero multiple of 1 on each bright order block; it fails
+    /// where the second pool's J₂ is moved and where the swapped pools' offsets differ. The general statement is the page's
+    /// proof; the cases with every parameter a symbol and the stratum it does not reach (both pools at their own exceptional
+    /// point, splittings of one sign, centred blocks that differ) are the verifier's.</summary>
+    public bool PoolLabelThirdMap { get; }
     public bool PoolLabelHolds => PoolLabelPriceIdentity && PoolLabelSectorNumbers && PoolLabelAlikeAtAnyFraction
-        && PoolLabelReceiverAndCoherence && PoolLabelClassified;
+        && PoolLabelReceiverAndCoherence && PoolLabelClassified && PoolLabelThirdMap;
 
     /// <summary>The field's own control: [[1, √2], [√2, 2]] and [[√3, 3], [1, √3]] have rank 1 over ℚ(ζ₂₄), [[1, √2],
     /// [√2, 3]] rank 2.</summary>
@@ -365,7 +375,7 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
         (TwoScanFactorization, TwoScanOnTheQuietEdge, TwoScanStringWeights, TwoScanInvolutionCriterion, TwoScanProjectorTurns,
             TwoScanStepResidual) = ReadTwoScans();
         (PoolLabelPriceIdentity, PoolLabelSectorNumbers, PoolLabelAlikeAtAnyFraction, PoolLabelReceiverAndCoherence,
-            PoolLabelClassified) = ReadPoolLabel();
+            PoolLabelClassified, PoolLabelThirdMap) = ReadPoolLabel();
     }
 
     // ===== gate 14 =====
@@ -966,7 +976,7 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
 
     // ===== gate 15 =====
 
-    private static (bool, bool, bool, bool, bool) ReadPoolLabel()
+    private static (bool, bool, bool, bool, bool, bool) ReadPoolLabel()
     {
         const int cells = Levels * Levels;                                           // 16 cells of the spin
         int[] g0 = { 1, -1, -1, 1 };                                                  // Γ₀ on m = 3/2, 1/2, −1/2, −3/2
@@ -1208,7 +1218,67 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
             mixed |= verdicts[0] != verdicts[1];
         }
         classifiedOk &= yes > 0 && no > 0 && mixed;
-        return (identity && controls, sectors, kron, receiver && coherence, classifiedOk);
+
+        // a third map, M_sw ⊗ (V⁻¹·S) with M_sw = X·diag(e₀, e₁)·Z = [[0, −e₁], [e₀, 0]]: where V carries the two pools' blocks, each
+        // shifted by its own centre, onto each other both ways, it carries the sector to −L − (c(0) + c(1) + k)
+        GaussianRational[,] Third(BigRational ex0, BigRational ex1, GaussianRational[,] vInv)
+        {
+            var k3 = new GaussianRational[,] { { GaussianRational.Zero, -(GaussianRational)ex1 }, { (GaussianRational)ex0, GaussianRational.Zero } };
+            var lift = GM.Zero(2 * cells);
+            for (int c = 0; c < 2; c++)
+                for (int r = 0; r < cells; r++)
+                    for (int s = 0; s < cells; s++)
+                        lift[c * cells + r, c * cells + s] = vInv[r, s];
+            return GM.Multiply(lift, Map(k3));
+        }
+        var vRev = GM.Zero(cells);                                                    // V(ρ) = P·ρᵀ·P: the cell (m, n) to (3 − n, 3 − m)
+        for (int m = 0; m < Levels; m++)
+            for (int n = 0; n < Levels; n++)
+                vRev[Levels * (Levels - 1 - n) + (Levels - 1 - m), Levels * m + n] = GaussianRational.One;
+        var vSwap = GM.Identity(cells);                                               // the populations of m = 1/2 and −1/2 swapped
+        vSwap[5, 5] = vSwap[10, 10] = GaussianRational.Zero;
+        vSwap[5, 10] = vSwap[10, 5] = GaussianRational.One;
+        var jOwn = (J0: Q(2, 5), J1: ja.J1, J2: ja.J2);
+        var jOwnMoved = (J0: Q(2, 5), J1: ja.J1, J2: ja.J2 + Q(1, 3));
+        var jSwapped = (J0: Q(2, 5), J1: ja.J2, J2: ja.J1);
+        BigRational Sum3(BigRational a, BigRational b) => a + b + kk;
+        var lOpp = Block(Pool(ja, qa, wa), Pool(jOwn, -qa, wa), e0, e1);
+        bool third = CarriesOn(Third(e0, e1, vRev), lOpp, Constant(Sum3(ca2, Centres(jOwn).C2)), false)
+                     && CarriesOn(Third(e0, e1, vRev), lOpp, Constant(Sum3(ca1, ca1)), true);
+        bool thirdControls = !CarriesOn(Third(e0, e1, vRev), Block(Pool(ja, qa, wa), Pool(jOwnMoved, -qa, wa), e0, e1),
+                                        Constant(Sum3(ca2, Centres(jOwnMoved).C2)), false);
+        third &= CarriesOn(Third(e0, e1, vSwap), Block(Pool(ja, qa, wa), Pool(jSwapped, qb, wa), e0, e1), Constant(Sum3(ca1, ca1)), true);
+        thirdControls &= !CarriesOn(Third(e0, e1, vSwap), Block(Pool(ja, qa, wa), Pool(jSwapped, qb, wb), e0, e1), Constant(Sum3(ca1, ca1)), true);
+        var lJ0 = Block(Pool(ja, qa, wa), Pool(jOwn, qa, wa), e0, e1);
+        third &= CarriesOn(Third(e0, e1, GM.Identity(cells)), lJ0, Constant(Sum3(ca2, Centres(jOwn).C2)), false)
+                 && CarriesOn(Third(e0, e1, GM.Identity(cells)), lJ0, Constant(Sum3(ca1, ca1)), true);
+        // balanced splittings (the first classified point): V the sum of the pools' centred 2 × 2s on each bright order block,
+        // V² a nonzero multiple of 1 there, so V⁻¹ = V / V²
+        var balA = classified[0].A; var balB = classified[0].B;
+        var poolA = Pool(balA.J, balA.q, balA.w); var poolB = Pool(balB.J, balB.q, balB.w);
+        var vBal = GM.Identity(cells);
+        foreach (var (m0, n0, m1, n1) in new[] { (0, 1, 2, 3), (1, 0, 3, 2), (0, 2, 1, 3), (2, 0, 3, 1) })
+        {
+            int i0 = Levels * m0 + n0, i1 = Levels * m1 + n1;
+            int[] ix = { i0, i1 };
+            var v = GM.Zero(2);
+            foreach (var pool in new[] { poolA, poolB })
+            {
+                var half = (pool[i0, i0] + pool[i1, i1]) / 2;
+                for (int r = 0; r < 2; r++)
+                    for (int s = 0; s < 2; s++)
+                        v[r, s] = v[r, s] + pool[ix[r], ix[s]] - (r == s ? half : GaussianRational.Zero);
+            }
+            var sq = GM.Multiply(v, v);
+            third &= sq[0, 1].IsZero && sq[1, 0].IsZero && sq[0, 0] == sq[1, 1] && !sq[0, 0].IsZero;
+            for (int r = 0; r < 2; r++)
+                for (int s = 0; s < 2; s++)
+                    vBal[ix[r], ix[s]] = v[r, s] / sq[0, 0];
+        }
+        third &= CarriesOn(Third(classified[0].Ea, classified[0].Eb, vBal),
+                           Block(poolA, poolB, classified[0].Ea, classified[0].Eb),
+                           Constant(Centres(balA.J).C2 + Centres(balB.J).C2 + classified[0].Ea + classified[0].Eb), false);
+        return (identity && controls, sectors, kron, receiver && coherence, classifiedOk, third && thirdControls);
     }
 
     /// <summary>Whether the spectrum of a block is unchanged under λ ↦ −λ̄ − 2c, c = −Re tr/n the block's own centre: the
@@ -1560,7 +1630,8 @@ public sealed class SodiumExperimentInStringsWitness : IInspectable
                 $"where the pools act alike on a sector, M_W ⊗ S {Verdict(PoolLabelAlikeAtAnyFraction, "carries it at an unequal fraction: both sectors of identical pools, the dark alone where only the splitting differs, neither where the offset differs", "does NOT carry as stated")}; " +
                 $"the label-summed state and one dark coherence's 2 × 2 {Verdict(PoolLabelReceiverAndCoherence, "as stated (identical pools evolve as one in the sum, M_W invertible, from the fractions alone, and sending the steady state to its decaying difference, the 2 × 2 closed in the assembled block, s² real where the two cells' total decay rates or their frequencies agree, not where both differ, and the characteristic polynomial's mirror with it)", "NOT as stated")}; " +
                 $"the bright order blocks' and the populations' verdicts {Verdict(PoolLabelClassified, "as stated at eleven points (each bright order block's and the populations' mirror, read by the characteristic polynomial, agrees with the prediction from the parameters: the first condition, or equal offsets and an equal 9J₂² − 4q² or 9J₁² − 4q², or the pools' J₁ and J₂ equal or swapped)", "NOT as stated")}; " +
-                $"the rest of the verifier's reading (the block's derivation, every symbolic reading, the whole-sector readings at points, the fast-exchange series) is the verifier's.");
+                $"a third map, M_sw ⊗ (V⁻¹·S) with M_sw = X·diag(e₀, e₁)·Z, {Verdict(PoolLabelThirdMap, "carries the sector to −L − (c(0) + c(1) + k) at four points (opposite splittings at equal offsets, both sectors, V = ρ transposed and conjugated by the reversal of m; J₁ and J₂ swapped at equal offsets, the dark sector, V the swap of the populations of m = ±1/2; pools differing only in J₀, V = 1; balanced splittings, the bright sector, V the sum of the centred 2 × 2s), and not at two controls", "NOT as stated")}; " +
+                $"the rest of the verifier's reading (the block's derivation, every symbolic reading, the whole-sector readings at points, the fast-exchange series, the third map's cases with every parameter a symbol and the stratum it does not reach, the qubit) is the verifier's.");
             yield return Node("the field",
                 $"ranks over ℚ(ζ₂₄) through the regular representation: the controls {Verdict(FieldRankControl, "read 1, 1, 2", "FAIL")}.");
         }

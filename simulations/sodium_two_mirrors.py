@@ -101,7 +101,10 @@ Checks:
     parameter a symbol; one dark coherence's closed 2 x 2, the dark sector's eight 2 x 2s and the fast-exchange term as an
     exact series; both sectors classified where J1, J2 and the exchange's two rates are positive (the first condition, or
     the pools' own blocks similar up to a real multiple of the identity on each order block), the bright with every parameter a symbol, the dark at equal
-    offsets by exact identities and the page's inequality; the label-summed state.
+    offsets by exact identities and the page's inequality; a third map, the label map that swaps the pools and reverses the exchange times
+    V^-1·S, on every further pairing the page names, and the stratum where both pools sit at their own exceptional point
+    with splittings of one sign and centred blocks that differ, which it does not reach; the label-summed state; and the same composition on a qubit (one qubit, every parameter a
+    symbol, and a chain whose dephasing profile is reversed between the pools, on bonds the reflection keeps).
 
 Run `python simulations/sodium_two_mirrors.py experiment` for the experiment in strings alone (about a minute).
 
@@ -888,6 +891,197 @@ def experiment_in_strings(L, syms):
           and zero(ptm1 - sp.Matrix([[0, 0, 0, 0], [0, -k / 2, 0, 0], [0, 0, -k / 2, 0], [k * (2 * f0 - 1), 0, 0, -k]]))
           and sp.expand((P1["Z"] * sp.diag(f0, 1 - f0)).trace() - (2 * f0 - 1)) == 0)
     pool_label_mirrors()
+    qubit_label_twin()
+
+
+def qubit_label_twin():
+    """The same composition with a qubit in place of the spin: a qubit whose damping, Z dephasing and frequency follow the
+    hopping label, as a T1 that switches between values does. One qubit, every parameter a symbol: the populations pair
+    exactly where the damping rates agree or the first condition holds, the coherence (the page's 2 x 2 across the pools)
+    where the frequencies agree or the first condition holds. A chain under Z dephasing (XXZ) whose dephasing profile is
+    reversed between the pools, on bonds the reflection keeps: the third map with S = F1's Pi and V = the chain's reflection carries it to -L - (2·sigma + k),
+    every parameter a symbol at N = 2 and at a point at N = 3; at N = 3 and unequal fractions the whole spectrum, by exact
+    characteristic polynomials, pairs for the reflection-symmetric chain and not for bonds 1 and 2, nor for a profile of the same sum that
+    is not reversed."""
+    print("\nthe same composition on a qubit")
+    import itertools
+    from sympy.polys.matrices import DomainMatrix
+    R = sp.Rational
+    kron = sp.kronecker_product
+    x = sp.symbols("x")
+    e0, e1 = sp.symbols("e0 e1", positive=True)
+    k = e0 + e1
+    W = sp.Matrix([[-e0, e1], [e0, -e1]])
+    Xl, Zl = sp.Matrix([[0, 1], [1, 0]]), sp.diag(1, -1)
+    sz = sp.diag(1, -1)
+    sm = sp.Matrix([[0, 1], [0, 0]])
+    I2 = sp.eye(2)
+
+    def Lq(g, G, w):
+        H = w / 2 * sz
+        L = -sp.I * (kron(H, I2) - kron(I2, H.T))
+        L += g * (kron(sz, sz) - sp.eye(4))
+        smd = sm.T * sm
+        L += G * (kron(sm, sm) - kron(smd, I2) / 2 - kron(I2, smd.T) / 2)
+        return L
+
+    g0, g1, G0, G1 = sp.symbols("g0 g1 G0 G1", positive=True)
+    w0, w1 = sp.symbols("w0 w1", real=True)
+    Ld = sp.diag(Lq(g0, G0, w0), Lq(g1, G1, w1)) + kron(W, sp.eye(4))
+    pop, coh = [0, 3, 4, 7], [1, 5]
+    rest_p = [i for i in range(8) if i not in pop]
+    rest_c = [i for i in range(8) if i not in coh]
+    closed = (all(z == 0 for z in Ld[pop, :][:, rest_p]) and all(z == 0 for z in Ld[rest_p, :][:, pop])
+              and all(z == 0 for z in Ld[coh, :][:, rest_c]) and all(z == 0 for z in Ld[rest_c, :][:, coh]))
+    Bp = Ld[pop, :][:, pop]
+    cp = -Bp.trace() / 4
+    Pp = sp.expand((x * sp.eye(4) - Bp).det(method="berkowitz"))
+    Qp = sp.Poly(sp.expand(Pp - Pp.subs(x, -x - 2 * cp)), x)
+    gq = sp.factor(sp.gcd_list([sp.factor(cf) for cf in Qp.all_coeffs() if cf != 0]))
+    want = (G0 - G1) * (G0 + G1) * (G0 - G1 + 2 * e0 - 2 * e1)      # G0 + G1 > 0 at positive damping
+    lead = Qp.all_coeffs()[0] if Qp.all_coeffs()[0] != 0 else Qp.all_coeffs()[1]
+    pop_ok = (sp.simplify(gq / want).is_number and sp.simplify(gq / want) != 0
+              and sp.simplify(lead / want).is_number                     # one coefficient is the product itself: only if
+              and all(sp.expand(cf.subs(G1, G0)) == 0 for cf in Qp.all_coeffs())
+              and all(sp.expand(cf.subs(G1, G0 + 2 * e0 - 2 * e1)) == 0 for cf in Qp.all_coeffs()))
+    Bc = Ld[coh, :][:, coh]
+    ssq = sp.expand(((Bc[0, 0] - Bc[1, 1]) / 2) ** 2 + Bc[0, 1] * Bc[1, 0])
+    a0, a1 = G0 / 2 + 2 * g0, G1 / 2 + 2 * g1
+    ratio = sp.simplify(sp.im(ssq) / ((e0 + a0 - e1 - a1) * (w0 - w1)))
+    coh_ok = (ratio.is_number and ratio != 0
+              and all(z == 0 for z in (Bc - sp.Matrix([[-e0 - a0 - sp.I * w0, e1], [e0, -e1 - a1 - sp.I * w1]])).applyfunc(sp.expand)))
+    claim("qubit twin: one qubit whose damping, Z dephasing and frequency follow the label, every parameter a symbol: the "
+          "populations and the coherence across the pools are closed blocks; the populations pair exactly where the damping rates "
+          "G = 1/T1 agree or e0 + G0/2 = e1 + G1/2, the first condition with the populations' centre G/2 (the gcd of the mirror residual's "
+          "coefficients is the product of the two differences and G0 + G1, positive at positive damping); the coherence is the page's 2 x 2 with total rate e + G/2 + 2g, "
+          "Im s² the product of the first condition's difference and the frequencies' difference",
+          closed and pop_ok and coh_ok)
+
+    # ---- a chain under Z dephasing whose profile is reversed between the pools, in the Pauli-string basis
+    Pm = {"I": I2, "X": Xl, "Y": sp.Matrix([[0, -sp.I], [sp.I, 0]]), "Z": sz}
+
+    def pauli_L(N, bonds, Dz, gam):
+        strs = ["".join(s) for s in itertools.product("IXYZ", repeat=N)]
+        ops = []
+        for s_ in strs:
+            o_ = Pm[s_[0]]
+            for ch in s_[1:]:
+                o_ = kron(o_, Pm[ch])
+            ops.append(o_)
+        dd = 2 ** N
+        def op(s_):
+            return ops[strs.index(s_)]
+        H = sp.zeros(dd, dd)
+        for (l, J) in bonds:
+            for a_, wgt in (("X", 1), ("Y", 1), ("Z", Dz)):
+                s_ = ["I"] * N; s_[l] = a_; s_[l + 1] = a_
+                H += J * wgt * op("".join(s_))
+        Zs = []
+        for l in range(N):
+            s_ = ["I"] * N; s_[l] = "Z"; Zs.append(op("".join(s_)))
+        M = sp.zeros(len(strs), len(strs))
+        for j, Pj in enumerate(ops):
+            out = -sp.I * (H * Pj - Pj * H)
+            for l in range(N):
+                out += gam[l] * (Zs[l] * Pj * Zs[l] - Pj)
+            for i, Pi_ in enumerate(ops):
+                M[i, j] = sp.expand((Pi_ * out).trace() / dd)
+        return M, strs
+
+    def site_map(strs, one):
+        idx = {s_: i for i, s_ in enumerate(strs)}
+        M = sp.zeros(len(strs), len(strs))
+        for s_ in strs:
+            t_, ph = "", 1
+            for ch in s_:
+                c2, p_ = one[ch]; t_ += c2; ph *= p_
+            M[idx[t_], idx[s_]] = ph
+        return M
+
+    def reflection(strs):
+        idx = {s_: i for i, s_ in enumerate(strs)}
+        M = sp.zeros(len(strs), len(strs))
+        for s_ in strs:
+            M[idx[s_[::-1]], idx[s_]] = 1
+        return M
+
+    def third_on_chain(N, bonds, Dz, gam):
+        L0, strs = pauli_L(N, bonds, Dz, gam)
+        L1, _ = pauli_L(N, bonds, Dz, list(reversed(gam)))
+        sig = sum(gam)
+        n = L0.shape[0]
+        Pi = site_map(strs, {"I": ("X", 1), "X": ("I", 1), "Y": ("Z", sp.I), "Z": ("Y", sp.I)})
+        pi_both = all(all(z == 0 for z in (Pi * Lc * Pi.inv() + Lc + 2 * sig * sp.eye(n)).applyfunc(sp.expand)) for Lc in (L0, L1))
+        C = sp.diag(L0, L1) + kron(W, sp.eye(n))
+        E = kron(Xl * sp.diag(e0, e1) * Zl, reflection(strs) * Pi)
+        carried = all(z == 0 for z in (E * C + (C + (2 * sig + k) * sp.eye(2 * n)) * E).applyfunc(sp.expand))
+        first = all(z == 0 for z in (kron(Zl, Pi) * C + (C + (2 * sig + 2 * e0) * sp.eye(2 * n)) * kron(Zl, Pi)).applyfunc(sp.expand))
+        first_eq = all(z == 0 for z in (kron(Zl, Pi) * C + (C + (2 * sig + 2 * e0) * sp.eye(2 * n)) * kron(Zl, Pi)).subs(e1, e0).applyfunc(sp.expand))
+        return pi_both and carried and not first and first_eq
+
+    ga, gb, Jb, Db = sp.symbols("ga gb Jb Db", positive=True)
+    chain2 = third_on_chain(2, [(0, Jb)], Db, [ga, gb])
+    chain3 = third_on_chain(3, [(0, 1), (1, 1)], R(1, 2), [R(1), R(1, 2), R(3)])
+
+    # the whole spectrum at N = 3, exact, in (label) x (ket popcount, bra popcount) blocks of the computational basis
+    def comp_H(N, Js, Dz):
+        Hd = {}
+        for i in range(2 ** N):
+            dg = 0
+            for l, J in enumerate(Js):
+                bl, br = (i >> l) & 1, (i >> (l + 1)) & 1
+                dg += J * Dz * (1 if bl == br else -1)
+                if bl != br:
+                    kk_ = i ^ (1 << l) ^ (1 << (l + 1))
+                    Hd[(kk_, i)] = Hd.get((kk_, i), 0) + 2 * J
+            Hd[(i, i)] = Hd.get((i, i), 0) + dg
+        return Hd
+
+    def whole_pairs(N, Hd, gp, ex0, ex1):
+        rows = {}
+        for (i, kk_), v in Hd.items():
+            rows.setdefault(i, []).append((kk_, v))
+        Ptot, n_tot, tr = sp.Integer(1), 0, sp.Integer(0)
+        for p_ in range(N + 1):
+            for q_ in range(N + 1):
+                kets = [i for i in range(2 ** N) if bin(i).count("1") == p_]
+                bras = [j for j in range(2 ** N) if bin(j).count("1") == q_]
+                cells = [(c, i, j) for c in (0, 1) for i in kets for j in bras]
+                ix = {cl: m for m, cl in enumerate(cells)}
+                n = len(cells)
+                M = sp.zeros(n, n)
+                for (c, i, j) in cells:
+                    r = ix[(c, i, j)]
+                    for (kk_, v) in rows.get(i, []):
+                        if (c, kk_, j) in ix:
+                            M[r, ix[(c, kk_, j)]] += -sp.I * v
+                    for (kk_, v) in rows.get(j, []):
+                        if (c, i, kk_) in ix:
+                            M[r, ix[(c, i, kk_)]] += sp.I * v
+                    M[r, r] += -2 * sum(gp[c][l] for l in range(N) if ((i >> l) & 1) != ((j >> l) & 1))
+                    M[r, r] += -(ex0 if c == 0 else ex1)
+                    M[r, ix[(1 - c, i, j)]] += ex1 if c == 0 else ex0
+                cf = DomainMatrix.from_Matrix(M).convert_to(sp.QQ_I).charpoly()
+                cf = [sp.QQ_I.to_sympy(z) for z in cf]
+                Ptot = sp.expand(Ptot * sum(z * x ** (n - m) for m, z in enumerate(cf)))
+                n_tot += n
+                tr += -cf[1]
+        c_ = -sp.re(tr) / n_tot
+        co = sp.Poly(Ptot, x).all_coeffs()
+        Pc = sum(sp.conjugate(z) * x ** (len(co) - 1 - m) for m, z in enumerate(co))
+        return sp.expand(Ptot - (-1) ** n_tot * Pc.subs(x, -x - 2 * c_)) == 0
+
+    gp3 = [R(1), R(1, 2), R(3)]
+    ex = (R(1, 3), R(1, 2))
+    spec_sym = whole_pairs(3, comp_H(3, [1, 1], R(1, 2)), [gp3, list(reversed(gp3))], *ex)
+    spec_asym = whole_pairs(3, comp_H(3, [1, 2], R(1, 2)), [gp3, list(reversed(gp3))], *ex)
+    spec_same_sum = whole_pairs(3, comp_H(3, [1, 1], R(1, 2)), [gp3, [R(1, 2), R(1), R(3)]], *ex)
+    claim("qubit twin: a chain under Z dephasing (XXZ) whose dephasing profile is reversed between the pools: M_sw (x) (V^-1·Pi), V "
+          "the chain's reflection and Pi F1's map (one Pi for every profile), carries the composite to -L - (2·sigma + k), every "
+          "parameter a symbol at N = 2 and at a point at N = 3, where Z (x) Pi alone does not at unequal fractions and does at equal ones; at N = 3 and unequal fractions the "
+          "whole spectrum pairs for the reflection-symmetric chain, and not for bonds 1 and 2 with the same reversed profiles, nor "
+          "for a profile of the same sum that is not reversed",
+          chain2 and chain3 and spec_sym and not spec_asym and not spec_same_sum)
 
 
 def pool_label_mirrors():
@@ -903,7 +1097,8 @@ def pool_label_mirrors():
     carries a sector and at points where neither does, and with every parameter a symbol for pools alike up to a
     constant (those that differ only in J0) and for the two pairings that neither map carries; the closed 2 x 2 of one dark
     coherence across the pools, the dark sector's split into eight closed 2 x 2s, the mirror condition and the
-    fast-exchange term as an exact series; the bright sector and the dark sector at equal offsets classified; and the
+    fast-exchange term as an exact series; the bright sector and the dark sector at equal offsets classified; a third map,
+    M_sw (x) (V^-1·S) with M_sw = X·diag(e0, e1)·Z, where an order-keeping V carries the pools' centred blocks onto each other both ways; and the
     label-summed state."""
     print("\nthe pool label beside a spin whose surroundings depend on it")
     from sympy.polys.matrices import DomainMatrix
@@ -1128,9 +1323,9 @@ def pool_label_mirrors():
         got = (sector_pairs(Lp, True), sector_pairs(Lp, False))
         exact_ok &= got == expected
         print(f"   {name}: the dark sector pairs {got[0]}, the bright {got[1]}")
-    # where neither map carries: at the last two points neither Z (x) S nor M_W (x) S carries the sector that pairs (the
-    # reflection being one member of a family, other members with other spin maps are not ruled out); and the two pairings hold with
-    # every parameter a symbol (characteristic polynomials by Berkowitz)
+    # where neither map carries: at the last two points neither Z (x) S nor M_W (x) S carries the sector that pairs (the third
+    # map below, another member of M_W's family times another spin map, does); and the two pairings hold with every parameter
+    # a symbol (characteristic polynomials by Berkowitz)
     Lsign = label_diagonal_block(points[7][1], points[7][2])
     Lswap = label_diagonal_block(points[8][1], points[8][2])
     MWp = spin_map(two_state_reflection(f0, f1))
@@ -1351,6 +1546,135 @@ def pool_label_mirrors():
           "the pools' J1 and J2 equal or swapped (beside the leading quotient's zero the two determinants have none at positive rates, "
           "proved on the page; the page writes r-bar for C and Delta c1 for delta)",
           dark_eq_ok)
+
+    # ---- a third map, M_sw (x) (V^-1·S), M_sw = X·diag(e0, e1)·Z (Kl here). Where S carries each pool about its own centre c_c on a sector
+    # and an invertible V that keeps each order block carries the pools' blocks onto each other both ways up to the difference of centres,
+    # V·(L0 + c0)·V^-1 = L1 + c1 and V·(L1 + c1)·V^-1 = L0 + c0, it carries the sector to -L - (c0 + c1 + k): the label's
+    # Z gives -W'^T - k with W' = X·W·X (the rates traded), diag(e0, e1) undoes the transpose, X (x) V^-1 swaps the pools back.
+    Xl = sp.Matrix([[0, 1], [1, 0]])
+    Kl = Xl * sp.diag(e0, e1) * sp.diag(1, -1)
+    kk3 = e0 + e1
+    # M_sw (Kl) is the member of the reflection family (steady state to decaying difference and back, each up to scale) that swaps
+    # the pools: the anti-diagonal members are one ray
+    al_, be_ = sp.symbols("al_ be_")
+    dd_ = sp.Matrix([1, -1])
+    fam = sp.Matrix.hstack(al_ * dd_, be_ * pi) * sp.Matrix.hstack(pi, dd_).inv()
+    anti = sp.solve([sp.cancel(fam[0, 0]), sp.cancel(fam[1, 1])], [al_, be_], dict=True)
+    ray = fam.subs(anti[0]).subs(be_, 1).applyfunc(sp.cancel) if len(anti) == 1 and len(anti[0]) == 1 else None
+    k_member = (ray is not None and ray[0, 0] == 0 and ray[1, 1] == 0 and ray[0, 1] != 0
+                and sp.cancel(ray[0, 1] * Kl[1, 0] - ray[1, 0] * Kl[0, 1]) == 0
+                and vanishes((Kl * W - (-W - kk3 * sp.eye(2)) * Kl).applyfunc(sp.cancel)))
+    S16 = sp.zeros(16)
+    for m in range(d):
+        for n in range(d):
+            S16[4 * m + n, 4 * n + m] = G0[m, m]
+
+    def third_carries(Vspin, Lx, const, cells):
+        E3 = kron(Kl, Vspin.inv() * S16)
+        rest = [i for i in range(32) if i not in cells]
+        return vanishes(residual(E3, Lx, const * sp.eye(32), cells)) and vanishes(E3[rest, :][:, cells])
+
+    Vrev = sp.zeros(16)                      # V(rho) = P·rho^T·P, P reversing m: the cell (m, m') to (-m', -m)
+    for m in range(d):
+        for n in range(d):
+            Vrev[4 * (3 - n) + (3 - m), 4 * m + n] = 1
+    Vswp = sp.eye(16)                        # the populations of m = 1/2 and m = -1/2 swapped, every other cell kept
+    Vswp[5, 5] = Vswp[10, 10] = 0
+    Vswp[5, 10] = Vswp[10, 5] = 1
+    P4 = sp.zeros(4)
+    for m in range(4):
+        P4[3 - m, m] = 1
+    rev_is_xx = P4 == kron(Xl, Xl) and G0 == kron(sp.diag(1, -1), sp.diag(1, -1))
+    J0g, J0h, J1g, J2g, qg, wg, qh, wh = sp.symbols("J0g J0h J1g J2g qg wg qh wh", real=True)
+    c1g = 3 * (J1g + J2g)
+    Lop = label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0h, J1g, J2g), -qg, wg)], (e0, e1))
+    L0g, L1g = pool_generator((J0g, J1g, J2g), qg, wg), pool_generator((J0g, J1g, J2g), -qg, wg)
+    rev_swaps = (vanishes((Vrev * L0g - L1g * Vrev).applyfunc(sp.expand)) and vanishes((Vrev * L1g - L0g * Vrev).applyfunc(sp.expand)))
+    opp = (third_carries(Vrev, Lop, 2 * c1g + 3 * (J0g + J0h) + kk3, bright_cells)
+           and third_carries(Vrev, Lop, 2 * c1g + kk3, dark_cells))
+    opp_ctrl = not third_carries(Vrev, label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0g, J1g, J2g + R(1, 3)), -qg, wg)], (e0, e1)),
+                                 2 * c1g + 6 * J0g + R(1, 1) + kk3, bright_cells)
+    Lsw = label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0h, J2g, J1g), qh, wg)], (e0, e1))
+    swp = third_carries(Vswp, Lsw, 2 * c1g + kk3, dark_cells)
+    swp_ctrl = (not third_carries(Vswp, label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0h, J2g, J1g), qh, wh)], (e0, e1)),
+                                  2 * c1g + kk3, dark_cells)
+                and not third_carries(Vswp, label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0h, J2g, J1g + R(1, 4)), qh, wg)], (e0, e1)),
+                                      2 * c1g + R(3, 4) + kk3, dark_cells))   # the moved pool's c1 is 3/4 larger
+    Lj0 = label_diagonal_block([((J0g, J1g, J2g), qg, wg), ((J0h, J1g, J2g), qg, wg)], (e0, e1))
+    alike_k = (third_carries(sp.eye(16), Lj0, 2 * c1g + 3 * (J0g + J0h) + kk3, bright_cells)
+               and third_carries(sp.eye(16), Lj0, 2 * c1g + kk3, dark_cells)
+               and not third_carries(sp.eye(16), Lj0, 2 * c1g + 6 * J0g + kk3, bright_cells))
+
+    def centred_blocks(pool):
+        Lp_ = pool_generator(*pool)
+        out = {}
+        for pp in (1, -1, 2, -2):
+            idx = [i for i in range(16) if not is_dark(i // 4, i % 4) and MSv[i // 4] - MSv[i % 4] == pp]
+            B_ = Lp_[idx, :][:, idx]
+            out[pp] = (idx, (B_ - (B_.trace() / 2) * sp.eye(2)).applyfunc(sp.expand))
+        return out
+
+    # balanced splittings at the bright bullet's point: V the sum of the two pools' centred 2 x 2s on each bright order block
+    wb3 = R(2, 7)
+    PBa, PBb = ((R(1), R(5, 2), R(13, 6)), R(3), wb3), ((R(3), R(3, 2), R(5, 6)), R(0), wb3)
+    ca_, cb_ = centred_blocks(PBa), centred_blocks(PBb)
+    Vbal = sp.eye(16)
+    vbal_sq = True
+    for pp in (1, -1, 2, -2):
+        idx, Na = ca_[pp]
+        Vp = Na + cb_[pp][1]
+        sqp = (Vp * Vp).applyfunc(sp.expand)
+        vbal_sq = (sqp[0, 1] == 0 and sqp[1, 0] == 0 and sp.expand(sqp[0, 0] - sqp[1, 1]) == 0 and sqp[0, 0] != 0) and vbal_sq
+        for a_, i in enumerate(idx):
+            for b_, j in enumerate(idx):
+                Vbal[i, j] = Vp[a_, b_]
+    ex_b = (R(1), R(5, 2))
+    Lbal = label_diagonal_block([PBa, PBb], ex_b).subs({e0: ex_b[0], e1: ex_b[1]})
+    bal_const = 3 * sum(PBa[0]) + 3 * sum(PBb[0]) + sum(ex_b)
+    E_bal = kron(Kl.subs({e0: ex_b[0], e1: ex_b[1]}), Vbal.inv() * S16)
+    bal = vbal_sq and vanishes(residual(E_bal, Lbal, bal_const * sp.eye(32), bright_cells))
+    Lbal_c = label_diagonal_block([PBa, ((R(3), R(3, 2), R(5, 6) + R(1, 5)), R(0), wb3)], ex_b)
+    bal_ctrl = not vanishes(residual(E_bal, Lbal_c, (bal_const + R(3, 5)) * sp.eye(32), bright_cells))   # its c2 moved by 3/5
+
+    # both pools at their own exceptional point on an order block, splittings of one sign: the centred 2 x 2s are nilpotent
+    # and proportional, so no V carries them both ways (it would scale N0 by a factor and by its inverse), and the order
+    # block's characteristic polynomial is that of the exchange 2 x 2 of the pools' means, squared, whatever J0, the other
+    # density, the offset and the exit rates: it pairs because that 2 x 2 has a real s² at equal offsets
+    ja, jb, Jpa, Jpb, Joa, Job, wq = sp.symbols("ja jb Jpa Jpb Joa Job wq", positive=True)
+    ep_ok = True
+    for pp, pools_ep in ((1, [((Joa, Jpa, ja), 3 * ja / 2, wq), ((Job, Jpb, jb), 3 * jb / 2, wq)]),
+                         (2, [((Joa, ja, Jpa), 3 * ja / 2, wq), ((Job, jb, Jpb), 3 * jb / 2, wq)])):
+        Lep = label_diagonal_block(pools_ep, (e0, e1))
+        for sgn in (1, -1):
+            idx = [i for i in bright_cells if order(i) == sgn * pp]
+            Bep = Lep[idx, :][:, idx]
+            own = [Bep[:2, :2] + e0 * sp.eye(2), Bep[2:, 2:] + e1 * sp.eye(2)]
+            mm = [sp.expand(o_.trace() / 2) for o_ in own]
+            Nn = [(o_ - m_ * sp.eye(2)).applyfunc(sp.expand) for o_, m_ in zip(own, mm)]
+            Aep = sp.Matrix([[mm[0] - e0, e1], [e0, mm[1] - e1]])
+            ep_ok &= (vanishes((Nn[0] * Nn[0]).applyfunc(sp.expand)) and vanishes((Nn[1] * Nn[1]).applyfunc(sp.expand))
+                      and not vanishes(Nn[0])
+                      and vanishes((ja * Nn[1] - jb * Nn[0]).applyfunc(sp.expand))
+                      and sp.expand((x * sp.eye(4) - Bep).det(method="berkowitz") - ((x * sp.eye(2) - Aep).det()) ** 2) == 0)
+    # at the bright bullet's point every matrix carrying one centred 2 x 2 onto the other both ways is singular
+    cpa, cpb = centred_blocks(((R(1), R(2), R(2)), R(3), wb3)), centred_blocks(((R(5, 2), R(1), R(1)), R(3, 2), wb3))
+    vv = sp.symbols("vv0:4")
+    Vv = sp.Matrix(2, 2, vv)
+    for pp in (1, 2):
+        Na, Nb = cpa[pp][1], cpb[pp][1]
+        sol_ = list(sp.linsolve(list(Vv * Na - Nb * Vv) + list(Vv * Nb - Na * Vv), vv))[0]
+        ep_ok &= sp.expand(sp.Matrix(2, 2, list(sol_)).det()) == 0
+    claim("pools: a third map, M_sw (x) (V^-1·S) with M_sw = X·diag(e0, e1)·Z, the label map that swaps the pools and reverses the exchange (the "
+          "anti-diagonal members of the family that swaps steady state and decaying difference are one ray), carries a sector to "
+          "-L - (c0 + c1 + k) where an order-keeping V carries the pools' centred blocks onto each other both ways, every parameter a symbol: "
+          "opposite splittings at equal offsets with V = P·rho^T·P (P = X (x) X reverses m), both sectors, each pool its own J0; J1 and J2 swapped at "
+          "equal offsets, any J0 and splittings, the dark sector, V the swap of the populations of m = 1/2 and -1/2; pools that "
+          "differ only in J0, V = 1; balanced splittings at the page's point, V the sum of the centred 2 x 2s, its square a nonzero multiple of 1; controls that fail with the right "
+          "constant (the opposite-splitting, swap and balanced ones); and where both pools sit at "
+          "their own exceptional point on an order block with splittings of one sign, the centred 2 x 2s are proportional and the "
+          "block's polynomial is the exchange 2 x 2's squared, every parameter a symbol, and at the page's point, where they differ, "
+          "every matrix carrying one onto the other both ways is singular",
+          k_member and rev_is_xx and rev_swaps and opp and opp_ctrl and swp and swp_ctrl and alike_k and bal and bal_ctrl and ep_ok)
 
     # ---- the label-summed state: for identical pools it evolves as one pool does, every parameter a symbol
     Lc_pool = pool_generator(Jc, qc, wc)
