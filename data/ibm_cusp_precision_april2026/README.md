@@ -78,6 +78,6 @@ magnitude trace.
 
 Curated copy of the full run, which lives external to this repo in the IBM tomography directory
 (`ibm_quantum_tomography/run_cusp_precision.py`, results folder). See
-[CRITICAL_SLOWING_AT_THE_CUSP.md](../../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md) (the April-26
+[CRITICAL_SLOWING_AT_THE_CUSP.md](../../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (the April-26
 precision update) for the full analysis. The JSON here is the authoritative record of the values
 the repo's plots read.

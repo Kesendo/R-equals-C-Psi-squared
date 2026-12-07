@@ -73,13 +73,13 @@ so every odd-Y reading of soft is zero for any real channel, up to a small
 floor from noise inside the compiled frames and the readout's leak. The
 same reading, on path [4, 5, 6] with the gates of the 2026-04-30 run, came
 out nonzero again on 2026-10-29
-([the reality-window flight](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md)),
+([the reality-window flight](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)),
 and the same reading stood at the same sign on Kingston [13, 14, 15]
 on 2026-11-16 (raw +0.067), on a day whose readout broke the guards on
 two of its qubits, the odd-Y readings there not seen to turn with
 the frame of any of the three path qubits, at that flight's sensitivity
 and within the limits stated in
-[the driver's frame](../../experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md) §7.
+[the driver's frame](../../experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md) §7.
 
 ## Other discriminating Pauli expectations
 
@@ -116,7 +116,7 @@ circuit's Trotter order, to 3·10⁻¹⁶: the soft − truly difference is one
 dynamics at two middle-qubit states. The residual M = Π·L·Π⁻¹ + L + 2Σγ·I
 is nonzero for XY+YX and zero for XX+YY because Π is written in one
 frame; Π turned by V is an exact mirror of XY+YX
-([MARRAKESH_THREE_LAYERS](../../experiments/MARRAKESH_THREE_LAYERS.md),
+([MARRAKESH_THREE_LAYERS](../../experiments/hardware/MARRAKESH_THREE_LAYERS.md),
 Layer 3).
 
 With amplitude damping the identification with XX+YY fails, because the X
@@ -145,7 +145,7 @@ The run-time on Marrakesh queue + execution: ~3 minutes total.
 
 ## Pointers
 
-- [V_EFFECT_FINE_STRUCTURE](../../experiments/V_EFFECT_FINE_STRUCTURE.md): the 3/19/14 split from which the three Hamiltonians are drawn.
+- [V_EFFECT_FINE_STRUCTURE](../../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md): the 3/19/14 split from which the three Hamiltonians are drawn.
 - [ON_THE_SOFT_BREAK](../../reflections/ON_THE_SOFT_BREAK.md): the super-operator framing.
 - [PROOF_ZERO_IMMUNITY](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): analytical anchor for the (w=0, w=N) extreme-sector immunity that grounds the framework's strict test.
 - [framework/](../../simulations/framework/): the lean cockpit package; primitives used to build the Hamiltonians and predict observables.

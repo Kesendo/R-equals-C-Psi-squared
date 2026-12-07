@@ -1,11 +1,11 @@
 # The drive-frame flight, ibm_fez, ibm_marrakesh, ibm_kingston, 2026-11-13 to 2026-11-16
 
 The raw record of the flight pre-registered and read in
-[`experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md`](../../experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md)
+[`experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md`](../../experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md)
 (arm A, the October XY+YX circuit with one qubit's drive frame turned, a
 readout arm and the forest qubits read beside the path) and, on Marrakesh
 and Kingston, in
-[`experiments/X3_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/X3_WINDOW_HARDWARE_PREDICTION.md)
+[`experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md)
 (arm B, the April YZ+ZY circuit under the same turns, and arm Q, each path
 qubit's idle precession). One job per chip, each circuit twice at 4096
 shots, submitted from commit `39defc7c`; §7 of both pages holds the

@@ -67,7 +67,7 @@ computes the derived columns (r\_param, crosses\_quarter).
 - **Q98** (57.5% crossing rate): clear lifecycle pattern (tune, pulse, fade)
 - **Q72** (66.9%): balanced rhythmic alternation
 - **Q105** (56.9%): long active phase, then silent
-- **Q80** (validated in [IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md)):
+- **Q80** (validated in [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md)):
   consistently crosses (r ≈ 0.07-0.11), 1.9% deviation from theory
 
 See [Both Sides Visible](../../docs/BOTH_SIDES_VISIBLE.md) for the

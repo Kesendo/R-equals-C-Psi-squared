@@ -19,7 +19,7 @@ delay and reconstructs a named off-diagonal complex coordinate. It therefore
 measures a finite phase response; it does not realize the roots or domain of
 [F95](../../docs/ANALYTICAL_FORMULAS.md#f95). The natural Kingston Z-detuning
 is uncontrolled and not small (it turns against the injected phase;
-[F113](../../experiments/F113_T1_EXTRACTION_KINGSTON.md) reads it off this data), so the comparison retains a residual rather than
+[F113](../../experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md) reads it off this data), so the comparison retains a residual rather than
 promoting the injected phase to an exact actuator law.
 
 The stable historical Confirmation identifier is
@@ -150,7 +150,7 @@ Each `trajectory` entry saves the full 4×4 density matrix (`rho2_real` + `rho2_
 The run is described and analyzed in:
 
 - **Typed Confirmation:** [`f95_angle_steering_kingston_may2026`](../../compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs), or via the Python registry `fw.Confirmations.lookup('f95_angle_steering_kingston_may2026')`.
-- **Conceptual predecessor:** [`experiments/CPSI_COMPLEX_PLANE.md`](../../experiments/CPSI_COMPLEX_PLANE.md), whose open questions motivated the injected-phase comparison. The finite table above is the present answer; exact scaling remains open.
+- **Conceptual predecessor:** [`experiments/crossing/CPSI_COMPLEX_PLANE.md`](../../experiments/crossing/CPSI_COMPLEX_PLANE.md), whose open questions motivated the injected-phase comparison. The finite table above is the present answer; exact scaling remains open.
 - **F95 comparison object:** [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](../../docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md) concerns roots of `z²-2bz+c`; those variables are not reconstructed by this run.
 - **F97 comparison object:** [`PROOF_F97_CARDIOID_HALF_FIXED_POINT.md`](../../docs/proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md) concerns recurrence parameter `c=z-z²` on the period-one cardioid. A radial magnitude of a density-matrix diagnostic is a different object.
 - **Tick reflection:** [`reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md`](../../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md) is an interpretive invitation, not a hardware identification of Ω with an F95 coordinate.

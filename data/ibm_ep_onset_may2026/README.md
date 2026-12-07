@@ -3,7 +3,7 @@
 `ibm_ep_onset_may2026` is the historical run identifier, not the current physical verdict.
 
 Single-excitation coherent walk on a 3-site chain (Q13-Q14-Q15) of ibm_kingston, the hardware
-reading of [`experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md`](../../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)
+reading of [`experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md`](../../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)
 (a finite-time population record beside the ideal model's separate 1/N stationary-sector theorem).
 
 - Prepare |100>, Trotter gates RXX(J dt) RYY(J dt), corresponding to H = (J/2)·(XX+YY)
@@ -51,7 +51,7 @@ has a single EP at Q > 0, the coherence horizon Q*(3) = √2 (algebraic multipli
 by exact rank), which is Q_label ≈ 0.71, between the two lowest flown points. The bracket itself
 moves with the probe time: the walk's first coherent return comes at 2π/(√2 J) = 2.96 us, inside
 the probe window {2, 3} us, and a later probe moves the bracket up. Numbers and derivation:
-[THE_FLOW_BETWEEN_TWO_SINGULARITIES § Part B](../../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md#the-sampled-se-walk-handover-part-b-inject-dephasing-and-scan-q).
+[THE_FLOW_BETWEEN_TWO_SINGULARITIES § Part B](../../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md#the-sampled-se-walk-handover-part-b-inject-dephasing-and-scan-q).
 The result tracks the validated twirl simulation (K=16 exact-statevector instances,
 0.28 → 0.84 across the same scan). At Q_label=20 the measured 0.703 is below that K=16
 simulation's 0.842 (raw 0.8417853730254796); the difference is consistent with accumulated

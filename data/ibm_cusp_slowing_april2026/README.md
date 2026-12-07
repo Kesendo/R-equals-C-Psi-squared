@@ -85,8 +85,8 @@ Each `trajectory` entry saves the full 4×4 density matrix (`rho2_real` + `rho2_
 
 The run is analyzed in two frames:
 
-- **1D framing (real CΨ, F57 γ-invariance):** covered in [CRITICAL_SLOWING_AT_THE_CUSP.md](../../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md) and the hardware-extension notes therein.
-- **2D framing (complex CΨ in the c-plane):** [experiments/CPSI_COMPLEX_PLANE.md](../../experiments/CPSI_COMPLEX_PLANE.md). Uses the saved density matrices to show that both pairs follow logarithmic spirals in the c-plane with opposite rotation directions (Kingston residual Z-detunings: Pair A ≈ −2.6°/μs, Pair B ≈ +1.57°/μs).
+- **1D framing (real CΨ, F57 γ-invariance):** covered in [CRITICAL_SLOWING_AT_THE_CUSP.md](../../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) and the hardware-extension notes therein.
+- **2D framing (complex CΨ in the c-plane):** [experiments/crossing/CPSI_COMPLEX_PLANE.md](../../experiments/crossing/CPSI_COMPLEX_PLANE.md). Uses the saved density matrices to show that both pairs follow logarithmic spirals in the c-plane with opposite rotation directions (Kingston residual Z-detunings: Pair A ≈ −2.6°/μs, Pair B ≈ +1.57°/μs).
 
 ## Reproducing the analysis plots
 

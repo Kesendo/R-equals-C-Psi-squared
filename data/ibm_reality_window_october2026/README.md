@@ -1,7 +1,7 @@
 # The reality-window flight, ibm_marrakesh, 2026-10-29
 
 The raw record of the flight pre-registered and read in
-[`experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md):
+[`experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md):
 XY+YX on path [4, 5, 6] from |+−+⟩, where every reading with an odd number
 of Y letters is zero for any real channel (up to a small floor from noise
 inside the compiled frames and the readout's leak): ten arms of nine bases

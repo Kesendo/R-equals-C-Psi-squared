@@ -6,7 +6,7 @@
 
 **Producer:** [`simulations/read_reichert_thesis_figures.py`](../../simulations/read_reichert_thesis_figures.py), run on a local copy of the thesis PDF (the PDF is not in the repository); its output is [`reader_output.txt`](reader_output.txt). Each axis is calibrated by a straight line through its tick marks; the script prints the residuals of those lines and the coordinate step of the figure's content stream, and names the curves of Fig. 4.11 and the phase cycles of Fig. 4.14 by the colours of their legends.
 
-**Used by:** [One Sodium Pool or More](../../experiments/SODIUM_ONE_POOL_OR_MORE.md), through Parts 9 and 10 of [`simulations/sodium_one_pool_or_more.py`](../../simulations/sodium_one_pool_or_more.py).
+**Used by:** [One Sodium Pool or More](../../experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md), through Parts 9 and 10 of [`simulations/sodium_one_pool_or_more.py`](../../simulations/sodium_one_pool_or_more.py).
 
 | file | figure | what it holds |
 |---|---|---|

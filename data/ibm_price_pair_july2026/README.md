@@ -3,7 +3,7 @@
 The archived result files of the four-run pre-registered campaign testing the F89d fold at the ρ level
 (the price law Γ(D) + Γ(D̄) = Σγ as a device invariant, i.e. the LOCALITY premise under the
 F-formulas). Pre-registration, review round, all run records and the campaign verdict:
-[experiments/PRICE_PAIR_HARDWARE_PREDICTION.md](../../experiments/PRICE_PAIR_HARDWARE_PREDICTION.md).
+[experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md](../../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md).
 Runner (external pipeline): `AIEvolution.UI/experiments/ibm_quantum_tomography/run_price_pair.py`
 (modes `--simulate/--null/--aer/--hardware/--zztest/--analyze`). The RUN 1-3 datasets
 can be re-analyzed with `--analyze FILE`; RUN 4 stores fitted outputs only and cannot.

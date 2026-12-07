@@ -5,7 +5,7 @@ collision measured as a standing Ramsey fringe (slope ≈ 0) against a winding c
 job `d9br4vmg26ic73dgbgk0`, ONE Batch, 64 PUBs × 16384 shots, billed ≈ 5.0 QPU min.
 Pre-registration (v2.5, frozen at commit 5bf3b79), the compiler and 7a/7b gate
 records, the flight RECORD, and the three-clause verdict:
-[experiments/IBM_F129_RAMSEY_FRINGE.md](../../experiments/IBM_F129_RAMSEY_FRINGE.md).
+[experiments/hardware/IBM_F129_RAMSEY_FRINGE.md](../../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md).
 Runner (external pipeline): `AIEvolution.UI/experiments/ibm_quantum_tomography/run_f129_ramsey_fringe.py`
 (modes `--calibrate/--certify/--simulate/--hardware/--recover/--analyze`).
 

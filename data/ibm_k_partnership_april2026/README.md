@@ -1,7 +1,7 @@
 # IBM Marrakesh K-Partnership Cross-Validation, April 2026
 
 Raw data from a five-receiver K-partnership cross-validation on IBM Marrakesh
-(Heron r2). Companion to [`experiments/IBM_K_PARTNERSHIP_SKETCH.md`](../../experiments/IBM_K_PARTNERSHIP_SKETCH.md).
+(Heron r2). Companion to [`experiments/hardware/IBM_K_PARTNERSHIP_SKETCH.md`](../../experiments/hardware/IBM_K_PARTNERSHIP_SKETCH.md).
 
 ## Files
 
@@ -43,7 +43,7 @@ Per-receiver MI(0, 4) on live Marrakesh:
 
 K-partnership ([PROOF_K_PARTNERSHIP](../../docs/proofs/PROOF_K_PARTNERSHIP.md)) predicts pair-identity to within shot-noise under any γ_l-profile and a real, K-odd Hamiltonian (KHK = −H). Aer with the Marrakesh noise model gives 0.02 to 0.25 %. Live Marrakesh shows 15 to 46 %. A γ or T1 profile cannot produce that: K is a product of Z on the odd sites, which commutes with every dephasing and amplitude-damping dissipator at any rate. Pauli gate errors commute with that symmetry too; in the circuits they split a pair only through the gate-level differences between the partners' circuits, small at these error rates and consistent with Aer. The difference is hardware asymmetry of another kind: coherent (non-Pauli) errors acting through the partners' different preparation circuits, crosstalk, and any readout bias the Aer model does not carry.
 
-[GAMMA_AS_SIGNAL](../../experiments/GAMMA_AS_SIGNAL.md) and [CMRR_BREAK_NONUNIFORM_GAMMA](../../experiments/CMRR_BREAK_NONUNIFORM_GAMMA.md) read the γ-profile through channels that do see it; the K-difference channel is blind to it.
+[GAMMA_AS_SIGNAL](../../experiments/gamma/GAMMA_AS_SIGNAL.md) and [CMRR_BREAK_NONUNIFORM_GAMMA](../../experiments/dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md) read the γ-profile through channels that do see it; the K-difference channel is blind to it.
 
 The run does not establish a new fundamental phenomenon beyond what is already in PROOF_K_PARTNERSHIP. It is a hardware existence proof: the receiver-menu folding ⌈N/2⌉ is operationally distinguishable on Marrakesh (different K-classes give different MI; K-partner pairs sit much closer to each other than to other classes), and the size of the K-partner deviation is consistent with the Marrakesh path-asymmetry.
 

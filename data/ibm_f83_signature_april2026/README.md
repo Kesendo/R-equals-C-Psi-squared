@@ -7,7 +7,7 @@ an N = 3 chain, one for each F87 Π²-class (truly / pure Π²-odd / pure
 (YZ+ZY) a circuit that leaves the start in place in the Z model; it does not
 read the classes, whose labels a frame that keeps the Z-dephasing moves: XY+YX is
 the truly XX+YY with the middle qubit turned by (X+Y)/√2
-([MARRAKESH_THREE_LAYERS](../../experiments/MARRAKESH_THREE_LAYERS.md)), and
+([MARRAKESH_THREE_LAYERS](../../experiments/hardware/MARRAKESH_THREE_LAYERS.md)), and
 S on every site carries YZ+ZY onto −(XZ+ZX), a Π²-odd pair whose F83
 anti-fraction is 1/2 where YZ+ZY's is 0
 ([`pi2_lens_and_t1_silence_gate.py`](../../simulations/pi2_lens_and_t1_silence_gate.py) G5).
@@ -108,7 +108,7 @@ q1 read as well), and read ⟨Y₀Z₂⟩ nonzero again; a fresh compile of the
 same logical circuit read it near zero. Every fit arm of that flight
 carries an odd-Y excess, and no single one of nineteen physical letters
 accounts for it
-([the reality-window flight](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md)).
+([the reality-window flight](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)).
 Away from these forbidden readings, the Trotter + γ_Z model holds on
 hardware for every one of the four Hamiltonians, not only for the two
 pure anchors; neither r nor the anti-fraction 1/(2+4r) is measured (see below).
@@ -158,7 +158,7 @@ Something breaks X^⊗3 on this Hamiltonian at 4σ, and it is not calibration-sc
 σ⁻: σ⁻ leaves ⟨Y⟩ at zero, and gives ⟨Z₂⟩ a tenth of what is measured.
 Nor is it the Trotter circuit: YZ and ZY each commute with X^⊗3, so every
 Trotter factor keeps it, as the continuous evolution does
-([the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md),
+([the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md),
 its paragraph "Against each term"); the native rz, sx and cz that compile a
 factor do not commute with X^⊗3 one by one, so a coherent error inside a
 factor can break it. Stochastic Pauli noise between the factors cannot
@@ -200,14 +200,14 @@ lever does not account for the Hamiltonians: truly's ⟨Z₀⟩ here is as large
 YZ+ZY's, as calibration-scale σ⁻ would make it (the table above). A tilt
 common to every sx and x pulse on a qubit cannot carry it: it is a turn of
 that qubit's drive frame, the identity on the logical circuit
-([the driver's frame](../../experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md)
+([the driver's frame](../../experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md)
 §1), and the replay gives it machine zero. A tilt of the sx pulses against
 the x pulses can, 0.06 rad on q4 and q6 moving the forbidden readings that
 carry no X letter by up to 0.09, and so can the pulses' amplitude, 1 % on q4 by up to 0.05 and on
 q6 by 0.014 (arm B of the pre-registration linked below, under the
 October snapshot; [`x3_window_power.py`](../../simulations/x3_window_power.py)). On
 the flown circuits, replayed with the day's T1, T2 and readout as in
-[REALITY_WINDOW_HARDWARE_PREDICTION](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md)
+[REALITY_WINDOW_HARDWARE_PREDICTION](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)
 §2, against the 18 readings these two Hamiltonians forbid (16 by X^⊗3, two of
 YZ+ZY's by the parity of n_Y), a detuning of the two end qubits inside its
 bound takes the sum of squared residuals from 94 to 70 (76 with the gates as
@@ -233,7 +233,7 @@ and keeps others (under a phase of 0.05 after every cz ⟨Z₂⟩ goes from
 single-qubit letters as well
 ([`x3_window_arms_scout.py`](../../simulations/x3_window_arms_scout.py)).
 What was flown instead is
-[the X^⊗3 window under a turned frame](../../experiments/X3_WINDOW_HARDWARE_PREDICTION.md):
+[the X^⊗3 window under a turned frame](../../experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md):
 these circuits read with one qubit's drive frame turned, which Z letters and
 own-frame letters do not see and a foreign transverse letter does, beside
 the idle detuning of each qubit measured directly. On Kingston [13, 14, 15]
