@@ -1,0 +1,16 @@
+local T1/T2, random per site               ratio range [2.607455335, 2.607455335]  spread 2.21e-13  <XXX>(30)=0.0405
+  (expected  cot^3 phi = 2.607455335)      ratio range [2.607455335, 2.607455335]  spread 2.21e-13  <XXX>(30)=0.0405
++ detuning 0.02 on site 0                  ratio range [0.786265340, 2.607455335]  spread 1.82e+00  <XXX>(30)=0.0243
++ drive bleed 0.02 X on site 1             ratio range [2.607455335, 5.065761479]  spread 2.46e+00  <XXX>(30)=0.0405
++ coherent ZZ 0.05 on 0-1                  ratio range [2.607455335, 2.607455335]  spread 3.65e-13  <XXX>(30)=0.0405
++ ZX crosstalk 0.02 on 0-1                 ratio range [0.120051084, 2.607455335]  spread 2.49e+00  <XXX>(30)=0.0019
++ correlated Z dephasing on 0,1            ratio range [1.499808844, 2.607455335]  spread 1.11e+00  <XXX>(30)=0.0201
++ XXZ anisotropy (Delta=0.7, still symmetric) ratio range [2.607455335, 2.607455335]  spread 1.75e-13  <XXX>(30)=0.0405
++ uniform Z field 0.02 (commutes with H)   ratio range [0.045318748, 2.607455335]  spread 2.56e+00  <XXX>(30)=0.0029
+
+readout error (asymmetric, per qubit) on the base run:
+  t=   0  <XXX>=+0.49141  <YYY>=+0.19042  ratio=2.580588
+  t=   5  <XXX>=+0.32153  <YYY>=+0.12481  ratio=2.576201
+  t=  10  <XXX>=+0.21053  <YYY>=+0.08185  ratio=2.572095
+  t=  20  <XXX>=+0.09043  <YYY>=+0.03531  ratio=2.561403
+  t=  30  <XXX>=+0.03898  <YYY>=+0.01530  ratio=2.547819

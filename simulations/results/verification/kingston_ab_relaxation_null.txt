@@ -1,0 +1,18 @@
+mode: null (T1 + T2)
+  step  2: X5=+8.897e-01  Y5=+3.934e-08  XYXYX=+5.977e-04  YXYXY=+4.675e-06   (cz = 48)
+  step  4: X5=+7.922e-01  Y5=-3.618e-08  XYXYX=+4.644e-04  YXYXY=-5.115e-05   (cz = 96)
+  step  6: X5=+7.055e-01  Y5=+7.736e-08  XYXYX=+3.529e-04  YXYXY=-3.456e-06   (cz = 144)
+  step  8: X5=+6.285e-01  Y5=+3.013e-07  XYXYX=-3.569e-05  YXYXY=-3.227e-06   (cz = 192)
+  step 10: X5=+5.600e-01  Y5=+4.858e-07  XYXYX=-1.773e-04  YXYXY=+5.197e-05   (cz = 240)
+mode: --t2only
+  step  2: X5=+8.911e-01  Y5=+6.065e-17  XYXYX=+4.854e-04  YXYXY=-5.196e-17   (cz = 48)
+  step  4: X5=+7.945e-01  Y5=+5.201e-17  XYXYX=+4.481e-04  YXYXY=+3.466e-17   (cz = 96)
+  step  6: X5=+7.084e-01  Y5=+2.780e-17  XYXYX=+4.602e-04  YXYXY=-4.319e-17   (cz = 144)
+  step  8: X5=+6.316e-01  Y5=+1.613e-16  XYXYX=-8.777e-05  YXYXY=+2.097e-16   (cz = 192)
+  step 10: X5=+5.631e-01  Y5=+1.556e-17  XYXYX=-2.348e-04  YXYXY=-6.751e-17   (cz = 240)
+mode: --inject
+  step  2: X5=+7.693e-01  Y5=-6.748e-04  XYXYX=+4.660e-02  YXYXY=-1.153e-02   (cz = 48)
+  step  4: X5=+4.358e-01  Y5=-1.645e-02  XYXYX=+1.177e-01  YXYXY=-6.124e-02   (cz = 96)
+  step  6: X5=+1.710e-01  Y5=-8.601e-02  XYXYX=+1.301e-01  YXYXY=-1.130e-01   (cz = 144)
+  step  8: X5=+4.028e-02  Y5=-2.243e-01  XYXYX=+8.106e-02  YXYXY=-1.126e-01   (cz = 192)
+  step 10: X5=+3.905e-03  Y5=-3.770e-01  XYXYX=+2.483e-02  YXYXY=-5.946e-02   (cz = 240)

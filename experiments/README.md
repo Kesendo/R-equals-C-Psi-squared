@@ -11,6 +11,9 @@ cases. Its retained **four-decimal** frequency-bin comparison is **11/4**; the
 separate coarser **three-decimal** side table is **8/4**. The **F6 Q-edge gain**
 `V(N)=Q_max/Q_mean=1+cos(pi/N)` is a different, within-N object.
 
+**Area folders.** [verification/](verification/README.md): checking open dynamics on a quantum computer,
+the direction and its first two tests.
+
 <!-- QUARTER-HISTORICAL -->
 **Historical record:** the index below preserves older titles so links remain
 stable.  Follow each target's current-reading door for its present scope.
