@@ -103,7 +103,7 @@ public class Disc13SturmTests
         Assert.Equal(new[] { simpleLayerDeg, doubleLayerDeg }, r.StrippedLayerDegreesSecondPrime);
 
         // The Sturm count on the exact split (design §3 + §4): the census pins of THIS parity
-        // (experiments/F89_PATH_K_DIABOLIC.md, the census table) PLUS the two loci this count
+        // (experiments/spectral/F89_PATH_K_DIABOLIC.md, the census table) PLUS the two loci this count
         // found first (2026-08-11, sympy-isolated from the landed A): the ninth R-even locus
         // q ≈ 0.6133162 (between the census pins 0.4630 and 0.6400, missed by both census
         // channels) and the R-odd close-pair twin q ≈ 0.4627729 beside the census 0.4635508

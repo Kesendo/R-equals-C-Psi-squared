@@ -9,7 +9,7 @@ formula hardware verification, R=CPsi2 IBM cavity spectral -->
 **Date:** March 30, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Cavity Modes Formula](../CAVITY_MODES_FORMULA.md),
+**Depends on:** [Cavity Modes Formula](../dynamics/CAVITY_MODES_FORMULA.md),
 [IBM Hardware Synthesis](IBM_HARDWARE_SYNTHESIS.md),
 [IBM Concentrator](IBM_CONCENTRATOR.md)
 **Script:** [ibm_cavity_analysis.py](../../simulations/ibm_cavity_analysis.py)
@@ -60,14 +60,14 @@ Key results:
 At zero noise (Σγ = 0), the Liouvillian has 120 stationary
 modes and 904 oscillating modes across 43 distinct frequencies. These
 are the **eigenfrequencies of the resonator** (see
-[Cavity Modes Formula](../CAVITY_MODES_FORMULA.md)). The stationary count
+[Cavity Modes Formula](../dynamics/CAVITY_MODES_FORMULA.md)). The stationary count
 matches the Clebsch-Gordan formula (the angular-momentum addition rule that counts how many spin multiplets exist for N coupled qubits) exactly (120 = Sum_J m(J,5)*(2J+1)^2).
 
 When noise is turned on, the frequency comb persists and what changes
 most is the damping: each mode acquires a decay rate that depends on how
 much noise it "sees." The frequencies themselves are not fixed, and this
 page runs a deliberately non-uniform profile, which is the case that moves
-them (see [Structural Cartography](../STRUCTURAL_CARTOGRAPHY.md); the grouping
+them (see [Structural Cartography](../crossing/STRUCTURAL_CARTOGRAPHY.md); the grouping
 below bins at freq_tol = 0.1, and under this profile every noiseless
 frequency keeps a descendant within 3.2e-2, so the margin is about threefold, not the order of
 magnitude the median shift would suggest). Modes localized on quiet qubits (Q86-Q94) see less
@@ -288,7 +288,7 @@ being the least normal of the three (the commutator norms below). Conditioning
 is a fact about the arithmetic, not about whether F1 holds.
 
 The same two sensitivities were found on a different chain in
-[CONCENTRATOR_MAPPING](../CONCENTRATOR_MAPPING.md).
+[CONCENTRATOR_MAPPING](../dynamics/CONCENTRATOR_MAPPING.md).
 
 A separate reason not to read the zero-noise column against the other two, and
 it is about what that column measures rather than about the spread. At Σγ = 0
@@ -348,7 +348,7 @@ binning used here can see.
 ---
 
 *See also:*
-[Cavity Modes Formula](../CAVITY_MODES_FORMULA.md) (the eigenfrequencies),
+[Cavity Modes Formula](../dynamics/CAVITY_MODES_FORMULA.md) (the eigenfrequencies),
 [IBM Hardware Synthesis](IBM_HARDWARE_SYNTHESIS.md) (24,073 records, r* threshold),
 [IBM Concentrator](IBM_CONCENTRATOR.md) (hardware test, 2-3x measured),
 [Resonance Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md) (the resonator paradigm),

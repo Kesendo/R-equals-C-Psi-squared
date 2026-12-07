@@ -135,7 +135,7 @@ carried and the broken populations. Sorting for that comparison keys on rounded
 Pauli book: H = J * sum_bonds (XX + YY + Delta*ZZ), plus an optional longitudinal
 field. |a><b| at a*d + b, site 0 the most significant bit.
 
-Docs: experiments/WHAT_THE_R90_LOCUS_BUYS.md
+Docs: experiments/spectral/WHAT_THE_R90_LOCUS_BUYS.md
 Output: simulations/results/two_sources_gate.txt
 """
 

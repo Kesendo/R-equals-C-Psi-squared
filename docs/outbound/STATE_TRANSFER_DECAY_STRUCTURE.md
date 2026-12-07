@@ -24,11 +24,11 @@ and should be verified against the primary sources before any outreach.
 **Date:** July 5, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Related:** [QST Bridge](../../experiments/QST_BRIDGE.md) (the underlying study,
+**Related:** [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md) (the underlying study,
 12 configurations), [Mirror Symmetry Proof](../proofs/MIRROR_SYMMETRY_PROOF.md)
 (the spectral theorem), [Absorption Theorem](../proofs/PROOF_ABSORPTION_THEOREM.md)
-(the per-mode rate law), [Relay Protocol](../../experiments/RELAY_PROTOCOL.md)
-(the finite unmatched-endpoint comparison), [Theta-Palindrome-Echo](../../experiments/THETA_PALINDROME_ECHO.md)
+(the per-mode rate law), [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md)
+(the finite unmatched-endpoint comparison), [Theta-Palindrome-Echo](../../experiments/crossing/THETA_PALINDROME_ECHO.md)
 (the channel-quality witness), [Selective Decoupling Selection Rule](SELECTIVE_DECOUPLING_SELECTION_RULE.md),
 [Shifted Order-4 Chiral Symmetry](SHIFTED_ORDER4_CHIRAL_SYMMETRY.md) and
 [Noise Asymmetry Symmetry Scalar](NOISE_ASYMMETRY_SYMMETRY_SCALAR.md)
@@ -179,7 +179,7 @@ configurations do (chains, stars, triangles, uniform, weak-end, N = 2 to 5).
   across the channel's input states: an in-situ quality indicator that
   needs no process tomography. This one is a correlation, not a law; its
   documented failure modes are in the source
-  ([Theta-Palindrome-Echo](../../experiments/THETA_PALINDROME_ECHO.md)).
+  ([Theta-Palindrome-Echo](../../experiments/crossing/THETA_PALINDROME_ECHO.md)).
 
 ---
 
@@ -191,10 +191,10 @@ configurations do (chains, stars, triangles, uniform, weak-end, N = 2 to 5).
 - **The transfer benchmarks** (F = 0.886 star, 0.872 mirror chain, 0.834
   uniform; the 2:1 optimum; the linear cost table; the γ-invariant timing)
   are **Python simulation** (NumPy/SciPy), 12 configurations, N = 2 to 5
-  ([QST Bridge](../../experiments/QST_BRIDGE.md), scripts and outputs linked
+  ([QST Bridge](../../experiments/dynamics/QST_BRIDGE.md), scripts and outputs linked
   there). No hardware run of ours backs these numbers.
 - **The time-staged candidate:** the N=11 C# RK4
-  [Relay record](../../experiments/RELAY_PROTOCOL.md) stores 0.131700 at
+  [Relay record](../../experiments/dynamics/RELAY_PROTOCOL.md) stores 0.131700 at
   integrated t=4.50 versus the passive sampled maximum 0.071576 at t=4.00:
   about +84.0%, not a matched-time or matched-dose comparison. Nominal
   0.78/stage (4.68 total) executes as 0.75/stage (4.50 total). This is not
@@ -233,7 +233,7 @@ such a device, our structure makes three independent, cheap predictions:
 >    coupling-dependent modes whose rates sum to 8γ, while on the chain and the
 >    star eight of the fourteen band modes are the
 >    2.4607γ level of the reflection-odd parts, which no such triple contains
->    ([The Reflection Keeps Past and Future Apart](../../experiments/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md),
+>    ([The Reflection Keeps Past and Future Apart](../../experiments/mirror/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md),
 >    §2, §3 and §5).
 > 2. **The timing invariance:** the optimal readout time does not move as
 >    dephasing grows; only the arriving fidelity falls, linearly, with slope

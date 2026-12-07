@@ -29,7 +29,7 @@ entry's Bloch sphere),
 chapter), [The Label Map](THE_LABEL_MAP.md) (the orientation index),
 [On How the Angle Appears at Zero](../../reflections/ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md),
 [On the Defending Family](../../reflections/ON_THE_DEFENDING_FAMILY.md),
-[Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md),
+[Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md),
 [It's All Waves](../ITS_ALL_WAVES.md),
 [Klein V₄ proof](../proofs/PROOF_KLEIN_V4_DEPHASE_SWAPS_OPERATOR_SPACE.md)
 
@@ -150,7 +150,7 @@ or the letter the light holds.** The repository hit this while working on
 the Born rule: σ_x
 and
 σ_y dephasing attack |0⟩ because "they see |0⟩ as a superposition in their
-basis" ([Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md), whose own
+basis" ([Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md), whose own
 next line calls that wording loose and names the split as parity, the genuine
 superpositions being the mirror modes (|01⟩ ± |10⟩)/√2, which is this
 document's point arriving early). Our
@@ -214,7 +214,7 @@ relational reading goes all the way down.
 
 Our plain-language layer uses the pop gloss too.
 [What We Found](../WHAT_WE_FOUND.md) asks whether a qubit "can still be in
-two states at once"; [Gamma as Signal](../../experiments/GAMMA_AS_SIGNAL.md)
+two states at once"; [Gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md)
 narrates a qubit that "forgets that it was both at once." That is a ladder,
 and ladders are fine to climb: the phrase gives a newcomer something to hold
 before the operator space exists for them. The [glossary](../GLOSSARY.md) is

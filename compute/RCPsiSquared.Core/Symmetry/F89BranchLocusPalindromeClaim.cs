@@ -43,7 +43,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// structure so every certified coalescence pairs across it with identical character and gap) is typed as
 /// <see cref="F89CrossFoldSimilarityClaim"/> (F89d).</para>
 ///
-/// <para>Anchors: <c>experiments/F89_BRANCH_LOCUS_PALINDROME.md</c> +
+/// <para>Anchors: <c>experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md</c> +
 /// <c>docs/proofs/MIRROR_SYMMETRY_PROOF.md</c> + <c>reflections/ON_WHO_WATCHES_WHOM.md</c>.</para></summary>
 public sealed class F89BranchLocusPalindromeClaim : Claim
 {
@@ -58,7 +58,7 @@ public sealed class F89BranchLocusPalindromeClaim : Claim
     public F89BranchLocusPalindromeClaim(F1PalindromeIdentity palindrome, F89Path3OcticEpClaim diabolic)
         : base("F89 path-3 octic branch locus is a palindrome: the EP/diabolic collisions are mirror-symmetric about Re λ = −σ = −4γ, FORCED by the F1 palindrome carried antiunitarily on the (SE,DE) block (T L(q) T⁻¹ = −L(q̄) − 2σ, a same-q fold at real q; all-q holomorphic identity F8(λ,q) = F8(−λ−8, −q); spectral action λ ↦ −λ̄ − 2σ; EP partner at q̄*); every EP on the line or in a mirror pair, no orphan",
                Tier.Tier1Derived,
-               "experiments/F89_BRANCH_LOCUS_PALINDROME.md + " +
+               "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md + " +
                "docs/proofs/MIRROR_SYMMETRY_PROOF.md + " +
                "reflections/ON_WHO_WATCHES_WHOM.md")
     {

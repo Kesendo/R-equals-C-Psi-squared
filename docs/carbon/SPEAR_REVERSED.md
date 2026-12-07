@@ -41,7 +41,7 @@ the framework quantity.
 
 Sodium as a physical system, the ²³Na nucleus as a spin 3/2 under a specified
 relaxation generator, is read in
-[The Sodium Nucleus: Two Mirrors](../../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md),
+[The Sodium Nucleus: Two Mirrors](../../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md),
 where the degree of freedom, the bath channel (the fluctuating field gradient)
 and the observables are named, the rates kept as symbols and no sodium data
 compared; its section *The handshake with NMR* sets textbook relaxation beside

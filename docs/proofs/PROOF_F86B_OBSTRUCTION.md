@@ -37,7 +37,7 @@ Both retractions followed extended-N data showing the apparent matches at N=7 we
 
 The conjecture meets the data at N = 7 and misses it on both sides; the c = 3 Endpoint Q_peak reads 2.584 and 2.583 at N = 7 and 8, while csc(π/(N+1)) keeps rising. No closed form identified.
 
-**Interior c=3 pentagonal asymptote:** conjectured `Q_peak(Interior, c=3) → csc(π/5) = 1.7013` as N → ∞; refuted by the envelope trend 1.600 → 1.679 → 1.712 → 1.723 for N=5..8 (crosses csc(π/5) between N=6 and N=7 and continues above). At c=4: 1.760 (N=7) → 1.791 (N=8). The N=4 golden-ratio structure ({±φ, ±1/φ} OBC dispersion, Im(λ) decompose into integer combinations of {φ, 1/φ, 1, √5}; [`experiments/MAJORANA_AXIS_MODES.md`](../../experiments/MAJORANA_AXIS_MODES.md)) is real but does not propagate to a closed form for Q_peak at general (c, N).
+**Interior c=3 pentagonal asymptote:** conjectured `Q_peak(Interior, c=3) → csc(π/5) = 1.7013` as N → ∞; refuted by the envelope trend 1.600 → 1.679 → 1.712 → 1.723 for N=5..8 (crosses csc(π/5) between N=6 and N=7 and continues above). At c=4: 1.760 (N=7) → 1.791 (N=8). The N=4 golden-ratio structure ({±φ, ±1/φ} OBC dispersion, Im(λ) decompose into integer combinations of {φ, 1/φ, 1, √5}; [`experiments/spectral/MAJORANA_AXIS_MODES.md`](../../experiments/spectral/MAJORANA_AXIS_MODES.md)) is real but does not propagate to a closed form for Q_peak at general (c, N).
 
 ---
 

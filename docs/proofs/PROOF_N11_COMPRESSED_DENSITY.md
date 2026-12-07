@@ -78,11 +78,11 @@ spanned by the differences P_k − P_k̄"; [PROOF_CODIM1_BY_ADDITIVITY](PROOF_CO
 §6 puts the N = 5 chiral pairs at the window bottom; [PROOF_SCALAR_COUNT](PROOF_SCALAR_COUNT.md)
 §7 measures the rung-2 resonances at 6|M, 15|M and 21|M;
 [PROOF_UNIFORM_LAW](PROOF_UNIFORM_LAW.md) holds the Δ = 1 second law.
-`experiments/`: [THE_ENDPOINTS_ARE_A_DENSITY_LAW](../../experiments/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md),
-[THE_TWO_SPIN_ZEROS](../../experiments/THE_TWO_SPIN_ZEROS.md),
-[THE_MIRROR_TRANSVERSAL_CERTIFICATE](../../experiments/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md),
-[XY_FROZEN_BAND](../../experiments/XY_FROZEN_BAND.md) (−4γ̄ along the XY band,
-`(1,1)` included, at depth ⌊N/2⌋), [WHAT_THE_R90_LOCUS_BUYS](../../experiments/WHAT_THE_R90_LOCUS_BUYS.md)
+`experiments/`: [THE_ENDPOINTS_ARE_A_DENSITY_LAW](../../experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md),
+[THE_TWO_SPIN_ZEROS](../../experiments/spectral/THE_TWO_SPIN_ZEROS.md),
+[THE_MIRROR_TRANSVERSAL_CERTIFICATE](../../experiments/spectral/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md),
+[XY_FROZEN_BAND](../../experiments/spectral/XY_FROZEN_BAND.md) (−4γ̄ along the XY band,
+`(1,1)` included, at depth ⌊N/2⌋), [WHAT_THE_R90_LOCUS_BUYS](../../experiments/spectral/WHAT_THE_R90_LOCUS_BUYS.md)
 (the corner's 8γ̄·P_D); no null result and no flight on this object.
 `docs/CAUGHT_ERRORS.md`: its 2026-08-04 entry records F143 itself as a narrower
 re-derivation of a lemma the repo already held, Lemma 5 above, which is the

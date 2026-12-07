@@ -9,7 +9,7 @@ using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Comp
 namespace RCPsiSquared.Core.Receivers;
 
 /// <summary>F71 receiver-engineering signature for a state ψ on a chain. See
-/// experiments/J_BLIND_RECEIVER_CLASSES.md.</summary>
+/// experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.</summary>
 public sealed record ReceiverSignature(
     int N,
     int? F71Eigenvalue,
@@ -79,7 +79,7 @@ public sealed class Receiver
 
     /// <summary>F71-based receiver-engineering favorability forecast.
     /// Tier 2: verified at N=5 (balanced, F71-eigenstate optimal) and N=6 (unbalanced, F71-breaking wins).
-    /// See experiments/J_BLIND_RECEIVER_CLASSES.md.</summary>
+    /// See experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.</summary>
     public ReceiverSignature Signature()
     {
         var (nSym, nAsym) = ChainMirror.BondMirrorCounts(N);

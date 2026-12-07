@@ -2,7 +2,7 @@
 dose gamma_phi = 4 gamma, or is it a slowly-varying function of (n, gamma)?
 
 This verifier pins the answer to the last open item of
-experiments/COUPLING_DEFECT_WALK_TIME_STEP.md (the front-survival A). The prior
+experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md (the front-survival A). The prior
 script simulations/cone_walk_time_residuals.py measured A ~ 2.8 ~ 0.7 gamma_phi in
 the n ~ 15-55 window and left it as an apparent constant. It is not a constant.
 

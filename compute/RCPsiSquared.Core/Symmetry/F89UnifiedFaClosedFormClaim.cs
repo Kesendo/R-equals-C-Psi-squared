@@ -76,7 +76,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>f89_path5_at_locked_amplitude_symbolic.py</c>,
 /// <c>f89_path6_at_locked_amplitude_symbolic.py</c>,
 /// <c>f89_path5_cardano_cubic_individuals.py</c>,
-/// <c>experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> § "Unified closed form".</para></summary>
+/// <c>experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> § "Unified closed form".</para></summary>
 public sealed class F89UnifiedFaClosedFormClaim : Claim
 {
     // Parent-edge marker for Schicht-1 wiring (consumed by ClaimRegistryBuilder; not used in this class body).
@@ -344,7 +344,7 @@ public sealed class F89UnifiedFaClosedFormClaim : Claim
     public F89UnifiedFaClosedFormClaim(F89TopologyOrbitClosure f89, F89PathKAtLockMechanismClaim atLock)
         : base("F89 unified F_a AT-locked amplitude closed form across path-3..9: sigs[F_a:n](N) = P_path(y_n)/[D_path·N²(N-1)] with y_n = 4cos(πn/(N_block+1)) on the SE-anti Bloch orbit; (P_path, D_path) tabulated per path; sum F_a is rational across all paths via Newton's identities on the cyclotomic minimal polynomial",
                Tier.Tier1Derived,
-               "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
+               "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "simulations/f89_path3_at_locked_amplitude_symbolic.py + " +
                "simulations/f89_path4_at_locked_amplitude_symbolic.py + " +
                "simulations/f89_path5_at_locked_amplitude_symbolic.py + " +

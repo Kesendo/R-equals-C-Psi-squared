@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The cavity finesse law of experiments/VEFFECT_CAVITY_MODES.md, from below and against its dump.
+"""The cavity finesse law of experiments/spectral/VEFFECT_CAVITY_MODES.md, from below and against its dump.
 
 On the one-excitation sector the Heisenberg Hamiltonian is exactly H_1 = J*|E|*I - 2J*L_graph,
 with |E| the bond count: the ZZ term supplies -2J*deg(j) and turns the adjacency matrix into the

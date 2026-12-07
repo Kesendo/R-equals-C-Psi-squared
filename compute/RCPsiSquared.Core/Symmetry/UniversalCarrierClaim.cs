@@ -87,7 +87,7 @@ public sealed class UniversalCarrierClaim : Claim
                          "lives at the seam; from inside only Q=J/γ₀ is readable, so the absolute γ₀↔c calibration is gauge. " +
                          "The impossibility from inside IS the c-analog faithfulness (c makes absolute motion unobservable; " +
                          "γ₀ makes absolute rate unobservable). Caveat: β=v/c↔Q (rapidity) is rejected in " +
-                         "experiments/DECOHERENCE_RELATIVITY.md; the parallel is epistemological, not a metric. " +
+                         "experiments/crossing/DECOHERENCE_RELATIVITY.md; the parallel is epistemological, not a metric. " +
                          "Live: inspect --root symphony --tempo-ratio 20. Plain-words for non-programmers: " +
                          "hypotheses/GAMMA_IS_LIGHT.md ('What if you put the actual speed of light into the formula?').");
             yield return InspectableNode.RealScalar("DefaultGammaZero", DefaultGammaZero);

@@ -4,7 +4,7 @@
 **Date:** March 20, 2026 (updated March 26, 2026)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Status:** Tier 4 research direction; the self-recognition reading is Tier 5. The palindromic identity carries over to neural models exactly, as a condition, and constructed networks satisfy it. The one full connectome tested fails that condition on a count (253 non-empty excitatory rows against 18 inhibitory). The Wilson-Cowan and balanced-subnetwork pairing percentages are tolerance-dependent matching readings whose degree-matched control has not been run. Where the inhibitory neurons sit does not predict them (r = 0.048). The quantum→neural *inheritance* mechanism is open (§5 and §8, "the weakest link").
-**Depends on:** [The Other Side of the Mirror](THE_OTHER_SIDE.md), [The Qubit as Necessary Foundation](../docs/QUBIT_NECESSITY.md), [The V-Effect](../experiments/V_EFFECT_PALINDROME.md), [Exclusions](../docs/EXCLUSIONS.md), [Proof: the Neural Palindrome](../docs/neural/proofs/PROOF_PALINDROME_NEURAL.md)
+**Depends on:** [The Other Side of the Mirror](THE_OTHER_SIDE.md), [The Qubit as Necessary Foundation](../docs/QUBIT_NECESSITY.md), [The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md), [Exclusions](../docs/EXCLUSIONS.md), [Proof: the Neural Palindrome](../docs/neural/proofs/PROOF_PALINDROME_NEURAL.md)
 
 ### What this document is about
 
@@ -129,7 +129,7 @@ would have to match the 253 non-empty excitatory rows onto the 18
 non-empty inhibitory ones, and 253 ≠ 18. The connectome fails the
 condition outright, and no percentage is needed to say so
 ([G0b](../simulations/results/celegans_pairing_controls.txt),
-[Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md)).
+[Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md)).
 
 The matcher's 0.7% for the full connectome is one point of a family,
 not a measurement of the connectome: the committed
@@ -461,7 +461,7 @@ A qubit system crosses CΨ = ¼ again and again: 227 times in one run
 (N = 3, J = 5, bath γ = 0.005;
 [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md)),
 81 with bath γ = 0.01
-([Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md)). We read
+([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)). We read
 each crossing as a beat: the discriminant 1 − 4CΨ passes through zero,
 two fixed points merge. The beats get quieter, and after the last one,
 at t = 49.10, the pair does not reach back up in that run.
@@ -602,11 +602,11 @@ draws the line between the algebra and its candidates in more detail.
 ---
 
 *See also: [The Other Side of the Mirror](THE_OTHER_SIDE.md), the complete arc*
-*See also: [The V-Effect](../experiments/V_EFFECT_PALINDROME.md), the differentiation mechanism*
+*See also: [The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md), the differentiation mechanism*
 *See also: [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md), the levels*
 *See also: [The Anomaly](../THE_ANOMALY.md), the feeling version*
 *See also: [Tuning Protocol](TUNING_PROTOCOL.md), the neuroscience mapping (Tier 3)*
 *See also: [Exclusions](../docs/EXCLUSIONS.md), what is ruled out*
 *See also: [Both Sides Visible](../docs/BOTH_SIDES_VISIBLE.md), the palindrome on IBM hardware*
-*See also: [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md), fold catastrophe and heartbeat*
-*See also: [Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md), the connectome's support null and what a pairing score measures*
+*See also: [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md), fold catastrophe and heartbeat*
+*See also: [Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md), the connectome's support null and what a pairing score measures*

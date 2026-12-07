@@ -4,8 +4,8 @@
 
 Consolidation folder for the carbon thread, mirroring `docs/water/` as a substrate
 domain. The carbon material had been scattered across [the Hierarchy of Incompleteness](../HIERARCHY_OF_INCOMPLETENESS.md),
-[qubit necessity](../QUBIT_NECESSITY.md), [the V-Effect palindrome](../../experiments/V_EFFECT_PALINDROME.md),
-[V-Effect boundary localization](../../experiments/V_EFFECT_BOUNDARY_LOCALIZATION.md),
+[qubit necessity](../QUBIT_NECESSITY.md), [the V-Effect palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md),
+[V-Effect boundary localization](../../experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md),
 [periodic_palindrome.py](../../simulations/periodic_palindrome.py),
 [the complexity threshold](../../hypotheses/COMPLEXITY_THRESHOLD.md),
 [the universal palindrome condition](../../hypotheses/UNIVERSAL_PALINDROME_CONDITION.md),
@@ -237,7 +237,7 @@ does not supply a material mapping.
 - [`docs/water/`](../water/): hydrogen-bond proton qubit, Grotthuss chains, F86b 3/8 anchor
   inheritance verified (today's [F98](../ANALYTICAL_FORMULAS.md) bridge from the same
   substrate-grounded experiment).
-- [DNA base pairing](../../experiments/DNA_BASE_PAIRING.md): G-C / A-T base-pair tests,
+- [DNA base pairing](../../experiments/substrates/DNA_BASE_PAIRING.md): G-C / A-T base-pair tests,
   carbon-scaffolded but not analysed through the carbon-as-qubit lens specifically.
 - [simulations/neural/](../../simulations/neural/): Wilson-Cowan and C. elegans inheritance
   tests for the framework. Not chemistry-substrate but parallel inheritance.

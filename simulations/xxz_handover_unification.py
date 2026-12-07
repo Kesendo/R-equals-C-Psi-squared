@@ -1,6 +1,6 @@
 """Verify the Q<->Delta handover UNIFICATION (the xxz_axis_handover arc conjecture).
 
-Claim: the Delta-handover (XXZ anisotropy axis, experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md)
+Claim: the Delta-handover (XXZ anisotropy axis, experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md)
 is the SAME band-edge-floor crossing as the Q-handover (simulations/carbon/handover_q.py,
 HandoverFloorClaim). Both = the interior/Lebensader dressed mode's light content <n_XY> crossing 1
 (= the Absorption-Theorem band-edge floor 2*gamma). Three falsifiable predictions:

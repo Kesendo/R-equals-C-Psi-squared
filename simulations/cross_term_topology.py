@@ -25,7 +25,7 @@ Outputs:
         cross_term_topology.png      (bar chart)
 
 Task file: ClaudeTasks/TASK_CROSS_TERM_TOPOLOGY.md
-Parent: experiments/PRIMORDIAL_QUBIT_ALGEBRA.md ("What to compute next" item 1)
+Parent: experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md ("What to compute next" item 1)
 """
 
 import numpy as np

@@ -15,7 +15,7 @@ and it is SAME-SITE BILINEAR:
     asymmetry = (4^N / 2) · Σ_l ω_l · (γ_pump,l − γ_T1,l),   H ⊃ Σ_l (ω_l/2)·Z_l
 
 Each site contributes its own product and cross-site pairs contribute nothing
-(registered 2026-05-26, `experiments/F113_BREAK_MAGNITUDE_FORMULA.md` item 5).
+(registered 2026-05-26, `experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md` item 5).
 So the balance question is never about a class of systems: the sum is zero when
 every term is zero (no Z anywhere, or detailed balance everywhere, or carrier and
 imbalance simply sitting on different sites) and also when nonzero terms cancel
@@ -98,7 +98,7 @@ is an OBSERVATION here, not a taxonomy, and the sweep is what earns the words.
   * The comparisons against F113's closed form (G3, G4) have a value of their own
     to divide by and sit at a few ulp (7e-16 relative). They keep the relative
     bound F113 itself is registered at, 1e-12
-    (`experiments/F113_BREAK_MAGNITUDE_FORMULA.md`).
+    (`experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md`).
 
 VEC CONVENTION: mirrors `framework.lindblad.lindbladian_general` exactly, as
 `simulations/f112_nojump_cancellation_gate.py` does:

@@ -8,7 +8,7 @@ Tr(rho_AB^2) times the largest eigenvalue of rho_A moves from 0.500 to 0.250.
 
 Script:  simulations/test2_no_signalling.py
 Output:  simulations/results/test2_no_signalling.txt
-Docs:    experiments/NO_SIGNALLING_BOUNDARY.md
+Docs:    experiments/crossing/NO_SIGNALLING_BOUNDARY.md
 """
 
 import argparse

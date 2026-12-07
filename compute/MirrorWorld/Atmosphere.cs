@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace MirrorWorld;
 
-// The atmosphere (adopted 2026-10-11 from experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md, typed in the
+// The atmosphere (adopted 2026-10-11 from experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md, typed in the
 // main repo as CorrelatedZDephasingPriceClaim, Tier 1 derived, live at `inspect --root sharedfield`).
 // The Mirror watches every site at one rate gamma and pays its fold one number, 2*N*gamma. That number
 // is a featureless atmosphere's: the main repo's gamma_0, which "carries no information ITSELF" and which

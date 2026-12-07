@@ -39,8 +39,8 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// mirror's existing C# realisation, Tier1Derived). All three are at least as strong as
 /// Tier2Empirical, so the strength-inheritance check (parent ≥ child) passes.</para>
 ///
-/// <para>Anchor: <c>experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md</c> +
-/// <c>experiments/NON_HEISENBERG_PALINDROME.md</c> +
+/// <para>Anchor: <c>experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md</c> +
+/// <c>experiments/mirror/NON_HEISENBERG_PALINDROME.md</c> +
 /// <c>simulations/framework/diagnostics/q_family_routing.py</c> (the Python reference) +
 /// <see cref="TwoTermPalindromeRouting"/> + <c>TwoTermPalindromeRoutingTests</c>.</para></summary>
 public sealed class TwoTermPalindromeRoutingClaim : Claim
@@ -73,8 +73,8 @@ public sealed class TwoTermPalindromeRoutingClaim : Claim
     public TwoTermPalindromeRoutingClaim(ChainSystem chain)
         : base("Q-pair routing: hidden-Q (P1/P4) two-term Klein classifier, verified vs the spectral authority",
                Tier.Tier2Empirical,
-               "experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md + " +
-               "experiments/NON_HEISENBERG_PALINDROME.md + " +
+               "experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md + " +
+               "experiments/mirror/NON_HEISENBERG_PALINDROME.md + " +
                "simulations/framework/diagnostics/q_family_routing.py")
     {
         Chain = chain ?? throw new ArgumentNullException(nameof(chain));

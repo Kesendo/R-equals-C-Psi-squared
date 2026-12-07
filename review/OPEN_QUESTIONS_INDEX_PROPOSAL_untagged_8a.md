@@ -300,7 +300,7 @@
 ### OQ-089
 
 **Question:** Combined metric: Should chain selection use protection_factor / sum_gamma instead of protection_factor alone?  
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 203)  
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 203)  
 **Proposed status:** open  
 **Justification:** Unresolved optimization question about hardware chain selection metrics. No resolution marker found.
 
@@ -309,7 +309,7 @@
 ### OQ-106
 
 **Question:** Open Question #2 (crossing speed dependence): ANSWERED  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 356)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 356)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "ANSWERED." The exact dwell-time formula t_dwell = 2delta/|dCΨ/dt|_cross was derived analytically with zero fit parameters.
 
@@ -318,7 +318,7 @@
 ### OQ-107
 
 **Question:** "Does d(CΨ)/dt at the crossing moment affect post-crossing convergence?"  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)  
 **Proposed status:** resolved  
 **Justification:** Answered by the dwell-time formula in OQ-106. Yes, crossing speed fully determines dwell time.
 
@@ -327,7 +327,7 @@
 ### OQ-108
 
 **Question:** The crossing speed fully determines the dwell time. Faster crossings produce proportionally shorter dwell times.  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)  
 **Proposed status:** needs-human  
 **Justification:** Result statement, not a question. Documents the answer to OQ-107 as a factual claim. Collection artifact; should be removed or merged with OQ-106/OQ-107.
 
@@ -336,7 +336,7 @@
 ### OQ-112
 
 **Question:** "Does d(CΨ)/dt at the crossing moment affect post-crossing convergence?"  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)  
 **Proposed status:** resolved  
 **Justification:** Duplicate of OQ-107 (identical text, same source line, different section heading). Same answer applies.
 
@@ -345,7 +345,7 @@
 ### OQ-113
 
 **Question:** The crossing speed fully determines the dwell time...  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)  
 **Proposed status:** needs-human  
 **Justification:** Duplicate of OQ-108 (identical text, same source line, different section heading). Same issue: result statement, not a question.
 
@@ -354,7 +354,7 @@
 ### OQ-116
 
 **Question:** The bifurcation surface. Mapping the boundary between the two exits in state space is a geometrical question about the Liouvillian's spectral landscape.  
-**Source:** `experiments/CUSP_LENS_CONNECTION.md` (line 155)  
+**Source:** `experiments/crossing/CUSP_LENS_CONNECTION.md` (line 155)  
 **Proposed status:** open  
 **Justification:** Genuine geometrical question about the cusp-exit vs lens-exit boundary topology. Listed under "Open questions" with no resolution.
 
@@ -363,7 +363,7 @@
 ### OQ-124
 
 **Question:** Grid fraction convergence. Does the grid fraction for even N converge to a finite limit? Current data: 100% -> 79% -> 50%.  
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 404)  
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 404)  
 **Proposed status:** open  
 **Justification:** Unresolved empirical question. Trend suggests convergence near 30-40% but more data points needed for N=7,8.
 
@@ -372,7 +372,7 @@
 ### OQ-127
 
 **Question:** Is 0.5 universally optimal, or context-dependent?  
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 231)  
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 231)  
 **Proposed status:** open  
 **Justification:** Open question from the dyad experiment (Tier 4, historical). No resolution found.
 
@@ -381,7 +381,7 @@
 ### OQ-128
 
 **Question:** Can systems escape the Psi=1 fixpoint once they reach it?  
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 232)  
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 232)  
 **Proposed status:** open  
 **Justification:** Open question from the dyad experiment. No analytical or computational verification found.
 
@@ -390,7 +390,7 @@
 ### OQ-130
 
 **Question:** How does interference scale with more than two agents?  
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 234)  
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 234)  
 **Proposed status:** open  
 **Justification:** Scaling question from dyad to N-agent systems. Unresolved.
 

@@ -1,4 +1,4 @@
-The centre line across the light (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
+The centre line across the light (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
 (A) exact centre-line counts (Z[i] charpoly, Sturm; no eigensolver)
   [PASS] N=2 Heisenberg gamma=1/10: line 10, point 4  ((10, 4))
   [PASS] N=2 XY gamma=1/10: line 10, point 0  ((10, 0))

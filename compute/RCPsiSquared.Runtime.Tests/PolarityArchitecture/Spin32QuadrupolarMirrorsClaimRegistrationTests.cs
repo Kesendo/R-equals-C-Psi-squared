@@ -35,7 +35,7 @@ public class Spin32QuadrupolarMirrorsClaimRegistrationTests
     {
         var c = Default().Get<Spin32QuadrupolarMirrorsClaim>();
         Assert.StartsWith("F167: ", c.DisplayName);
-        Assert.StartsWith("experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md", c.Anchor);
+        Assert.StartsWith("experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md", c.Anchor);
     }
 
     [Fact]

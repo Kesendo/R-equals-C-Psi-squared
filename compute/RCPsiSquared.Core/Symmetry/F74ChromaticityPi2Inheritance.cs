@@ -48,7 +48,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Pi2-Foundation anchoring is composition through Pi2DyadicLadder.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F74 (line 1652) +
-/// <c>experiments/Q_SCALE_THREE_BANDS.md</c> +
+/// <c>experiments/gamma/Q_SCALE_THREE_BANDS.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
 public sealed class F74ChromaticityPi2Inheritance : Claim, IZ2AxisClaim
 {
@@ -123,7 +123,7 @@ public sealed class F74ChromaticityPi2Inheritance : Claim, IZ2AxisClaim
         : base("F74 chromaticity c(n, N) = min(n, N−1−n) + 1; pure rates 2γ₀·HD with HD ∈ {1, 3, ..., 2c−1}; mono at n=0/N−1, c_max at center; mirror palindromic in n",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F74 + " +
-               "experiments/Q_SCALE_THREE_BANDS.md + " +
+               "experiments/gamma/Q_SCALE_THREE_BANDS.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
         Ladder = ladder ?? throw new ArgumentNullException(nameof(ladder));

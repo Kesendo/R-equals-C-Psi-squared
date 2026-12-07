@@ -60,7 +60,7 @@ public class PalindromeSoftCertifierCeilingTests
         // templates CROSS-TEMPLATE inside one window, which the per-term lens cannot see. The ceiling
         // closes 6 → 4 → 2 → 0. (The formerly-counted XIX+XIY+YIX, YIY+XIY+YIX and the two I-heavy
         // IXI+IIY+YII, IYI+IIX+XII are LOCAL too: see the I-heavy theory below, KBodyPalindromeRoutingTests,
-        // and experiments/CEILING_FOUR_NONLOCAL_CASES.md.) Checked at N=4 and N=5.
+        // and experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md.) Checked at N=4 and N=5.
         var terms = H(labels);
         foreach (var n in new[] { 4, 5 })
         {

@@ -90,6 +90,6 @@ and producers.
   [`simulations/periodic_palindrome.py`](../../simulations/periodic_palindrome.py)
   (the palindrome test itself)
 - Hierarchy framing: [the Hierarchy of Incompleteness](../HIERARCHY_OF_INCOMPLETENESS.md)
-- The Level-0 V-Effect: [V-Effect boundary localization](../../experiments/V_EFFECT_BOUNDARY_LOCALIZATION.md),
-  [the V-Effect palindrome](../../experiments/V_EFFECT_PALINDROME.md)
+- The Level-0 V-Effect: [V-Effect boundary localization](../../experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md),
+  [the V-Effect palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md)
 - Parent: [README.md](README.md)

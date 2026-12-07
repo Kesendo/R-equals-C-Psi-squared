@@ -10,7 +10,7 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for Z dephasing with correlated site fields
-/// (<c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): the palindrome's price becomes the
+/// (<c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): the palindrome's price becomes the
 /// operator {K, ·}, K = Σ_μ c_μ†c_μ = Σ_kl a_kl Z_l Z_k, so that for a real H commuting with X^⊗N the
 /// residual M = Π·L·Π⁻¹ + L + 2σ·I (σ = tr a) is exactly −{K − σ, ·}, with
 /// ‖M‖²_F = 8·4^N·Σ_{k&lt;l} a_kl².

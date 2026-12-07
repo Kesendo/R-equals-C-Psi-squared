@@ -2,7 +2,7 @@
 
 S_T(t) = Σ_i S_(k_i)(t) − (m − 1) · N · S_bare(t; N) for any T = (k_1, ..., k_m).
 
-See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Mixed-topology additive
+See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Mixed-topology additive
 identity" for the derivation from Lindbladian factorisation.
 """
 

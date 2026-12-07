@@ -1,6 +1,6 @@
 namespace MirrorWorld;
 
-// The flavor split of experiments/FLAVOR_RESOLVED_T2_INHERITANCE.md's neural reading, read as F36's pairing in
+// The flavor split of experiments/substrates/FLAVOR_RESOLVED_T2_INHERITANCE.md's neural reading, read as F36's pairing in
 // closed form (adopted 2026-10-08 from that page's neural section and simulations/neural/flavor_split_is_f36.py).
 //
 // The generator is J = [[-gE I + c A, -h I], [h I, -gI I - c A]] on an adjacency A scaled to spectral radius one

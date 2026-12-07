@@ -178,7 +178,7 @@ def test_confirmations_lookup_ibm_ep_onset():
     assert 'floor and the onset are clean' not in e['description']
     assert 'critical-damping' not in e['predicted_value']['se_walk_handover_reading']
     assert 'ExceptionalPointClock' not in e['framework_primitive']
-    assert e['experiment_doc'] == 'experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md'
+    assert e['experiment_doc'] == 'experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md'
 
 
 def test_gamma0_lever_entry_is_a_finite_grid_bracket_not_a_carrier_calibration():

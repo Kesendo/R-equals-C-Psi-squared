@@ -3,7 +3,7 @@
 The numbers behind reflections/ON_THE_WAVE_RECOGNIZING_THAT_IT_IS_NOT_ALONE.md.
 Sections 1 to 9 lay known facts side by side so the reflection can point at
 numbers instead of words; section 10 is the matrix route of F168
-(experiments/THE_CAT_UNDER_A_TURNED_FIELD.md), section 11 the cat under a
+(experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md), section 11 the cat under a
 twisted coupling, section 12 a far element that is no single word.
 
 1. The self-encounter S_A(t) = Tr(A† e^{tL} A) of a qubit cannot tell two
@@ -103,7 +103,7 @@ twisted coupling, section 12 a far element that is no single word.
    alike under H and −H; a loss parts them for the complex states drawn. N = 2, 3
    (the Z field at N = 2); all asserted.
 10. The cat under a field turned by φ in the equator plane, at one angle on every
-   bit, with XXZ bonds and Z watching (experiments/THE_CAT_UNDER_A_TURNED_FIELD.md,
+   bit, with XXZ bonds and Z watching (experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md,
    F168): for the cat with phase θ, (|0…0⟩ + e^{iθ}|1…1⟩)/√2, the centred odd
    moments m_k = Tr(ρ (L + σ)^k ρ) vanish for k < 2N + 1 and the first is
    m_{2N+1} = (σ/3)·(2N + 1)!·∏h_l²·sin²(Nφ − θ), σ the sum of the watching rates
@@ -149,7 +149,7 @@ twisted coupling, section 12 a far element that is no single word.
    at itself reaches"): for XZ + ZY on the ring under Z watching at rates of
    its own on every bit no single word with X or Y at every bit leaves H
    unchanged (asserted exactly), and the stitch of compute/MirrorWorld (Stitch.cs,
-   experiments/THE_SIEVE_AND_THE_STITCH.md) carries the palindrome with
+   experiments/mirror/THE_SIEVE_AND_THE_STITCH.md) carries the palindrome with
    W = X^N·S^N·∏CZ. Asserted exactly (entries in {0, ±1, ±i}, every product
    exact in floating point): W commutes with H, anticommutes with every Z_l
    and squares to i^(−N), and W is a sum of 2^N words with X or Y at every bit
@@ -158,7 +158,7 @@ twisted coupling, section 12 a far element that is no single word.
    phase). A state with W~ρ = ±ρ (a random vector of either eigenspace, the cat
    (|0…0⟩ + e^(iπN/4)|1…1⟩)/√2 among them) meets itself the same way forwards
    and, paying the price, backwards on the ring of N = 3 to 6, to 1e-12 of the
-   self-encounter (the trace form of experiments/THE_PAIRING_CONDITION.md read
+   self-encounter (the trace form of experiments/mirror/THE_PAIRING_CONDITION.md read
    at one state); controls: the same states on the open chain, and |+⟩^N on
    the ring, and a sum of one state of each kind on the ring, part by more
    than 1e-8. The cat at phase πN/4 is returned by W~ at every N, and by X^N

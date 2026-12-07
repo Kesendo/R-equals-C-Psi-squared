@@ -36,7 +36,7 @@ tolerance-dependent finite-precision pattern, not an exact degeneracy census and
 energy-difference mechanism for every mode.
 
 CONTEXT: the chain's degeneracy/multiplicity palindrome is already a full document,
-experiments/DEGENERACY_PALINDROME.md ('The Palindrome Inside the Palindrome', d_total(k)=d_total(N-k)
+experiments/spectral/DEGENERACY_PALINDROME.md ('The Palindrome Inside the Palindrome', d_total(k)=d_total(N-k)
 from Pi, with closed forms). That document is chain-only; the NEW content here is the TOPOLOGY axis
 of the tolerance-cluster count (chain < ring < star < complete), the systematic
 version of its Open Question 2.

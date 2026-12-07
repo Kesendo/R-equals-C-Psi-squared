@@ -102,7 +102,7 @@ def lindbladian_correlated_z_dephasing(H, a):
     The price of the palindrome is then the operator {K, ·}, K = Σ_kl a_kl Z_l Z_k, not the
     number 2Σγ: for real a and real H with [H, X^⊗N] = 0, Π_Z L Π_Z⁻¹ = −L − {K, ·}, so
     `palindrome_residual(L, trace(a), N)` carries the norm of −{K − tr(a), ·},
-    ‖M‖_F² = 8·4^N·Σ_{k<l} a_kl² (experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
+    ‖M‖_F² = 8·4^N·Σ_{k<l} a_kl² (experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
 
     SITE ORDER as `lindbladian_z_dephasing`: big-endian, a[k][l] couples the k-th and l-th
     Kronecker factors from the left.
@@ -136,7 +136,7 @@ def shared_field_kossakowski(gamma_l, kappa):
     −1/(N − 1) ≤ η ≤ 1; η = 1 is the single collective jump √γ·Σ_k Z_k. Under a
     popcount-conserving H this noise acts on each joint-popcount block (p, q) as local
     dephasing at the rates γ_k − κ plus the constant −2κ(p − q)²
-    (experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
+    (experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
     """
     gamma_l = np.asarray(gamma_l, dtype=float)
     N = len(gamma_l)
@@ -272,7 +272,7 @@ def palindrome_residual_norm_squared_factor_graph(N, B, D2, hamiltonian_class='m
 
     where B(G) = bond count, D2(G) = Σ_i deg_G(i)². Verified on chain, ring,
     star, K_N at N=4, 5 to machine precision. See
-    experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
+    experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
     """
     if N < 2:
         raise ValueError(f"N must be >= 2; got {N}")

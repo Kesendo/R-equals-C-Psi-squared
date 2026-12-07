@@ -57,8 +57,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// 0.8632 per unit q. Live witness
 /// <c>inspect --root crossfold</c> (<c>CrossFoldSimilarityWitness</c>, on the shared
 /// <c>WeightCoherenceBlock</c> builder + the bra-complement permutation). Anchors:
-/// <c>experiments/F89_PATH_K_DIABOLIC.md</c> (the cross-fold section) + <c>docs/ANALYTICAL_FORMULAS.md</c> (F89d)
-/// + <c>experiments/F89_BRANCH_LOCUS_PALINDROME.md</c>. The Move-4 grounding of the diabolic_over_higher_n
+/// <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> (the cross-fold section) + <c>docs/ANALYTICAL_FORMULAS.md</c> (F89d)
+/// + <c>experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md</c>. The Move-4 grounding of the diabolic_over_higher_n
 /// arc.</para></summary>
 public sealed class F89CrossFoldSimilarityClaim : Claim
 {
@@ -78,9 +78,9 @@ public sealed class F89CrossFoldSimilarityClaim : Claim
     public F89CrossFoldSimilarityClaim(F1PalindromeIdentity palindrome, F89BranchLocusPalindromeClaim spectrumFold)
         : base("F89d cross-fold similarity: the (SE,DE)=(w1,w2) <-> (SE,w_{N-2})=(w1,N-2) fold is an EXACT antiunitary similarity L(1,N-2)(qbar) = -P conj(L(1,2)(q)) P^T - 2N I (machine zero, N=4..9, all q, all Delta), upgrading the branch-locus palindrome's spectrum match to a Jordan-structure-preserving similarity, so a certified (SE,DE) coalescence at (q,lambda) pairs with a (SE,w_{N-2}) coalescence at (qbar,-lambdabar-2N) with identical character and gap; the N=4 self-fold is the degenerate partner=self case",
                Tier.Tier1Derived,
-               "experiments/F89_PATH_K_DIABOLIC.md + " +
+               "experiments/spectral/F89_PATH_K_DIABOLIC.md + " +
                "docs/ANALYTICAL_FORMULAS.md + " +
-               "experiments/F89_BRANCH_LOCUS_PALINDROME.md")
+               "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md")
     {
         Palindrome = palindrome ?? throw new ArgumentNullException(nameof(palindrome));
         SpectrumFold = spectrumFold ?? throw new ArgumentNullException(nameof(spectrumFold));

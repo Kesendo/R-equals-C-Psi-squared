@@ -16,7 +16,7 @@ namespace RCPsiSquared.Core.F86;
 /// <b>unverified anchors</b>, not derived constants and not witness-backed per (c, N):</para>
 ///
 /// <list type="bullet">
-///   <item>The empirical W_peak table in <c>experiments/Q_SCALE_THREE_BANDS.md</c>
+///   <item>The empirical W_peak table in <c>experiments/gamma/Q_SCALE_THREE_BANDS.md</c>
 ///         (lines 95–123) shows W_peak ranges 0.832 (N=4 c=2) → 0.9996 (N=9 c=3); 0.99
 ///         is the high-c high-N asymptote, NOT a universal constant.</item>
 ///   <item>The empirical W_plateau is measured at Q = 50 (not Q = 20) in the same table
@@ -36,7 +36,7 @@ namespace RCPsiSquared.Core.F86;
 public sealed class DressedModeWeightClaim : Claim
 {
     /// <summary>Approximate W at Q_peak from one historical simulation; high-c high-N
-    /// asymptote per <c>experiments/Q_SCALE_THREE_BANDS.md</c>, NOT a universal constant
+    /// asymptote per <c>experiments/gamma/Q_SCALE_THREE_BANDS.md</c>, NOT a universal constant
     /// (W_peak ranges 0.832 at N=4 c=2 to 0.9996 at N=9 c=3).</summary>
     public double WeightAtQPeak { get; } = 0.99;
 
@@ -53,7 +53,7 @@ public sealed class DressedModeWeightClaim : Claim
         : base("dressed-mode probe weight near Q_peak (empirical observation; EP cause open; specific values unverified anchors)",
                Tier.Tier2Empirical,
                "docs/ANALYTICAL_FORMULAS.md F86 mixed-mode-weight observation (empirical; EP cause open); " +
-               "experiments/Q_SCALE_THREE_BANDS.md (empirical W tables, NOT matching hardcoded 0.99/0.31); " +
+               "experiments/gamma/Q_SCALE_THREE_BANDS.md (empirical W tables, NOT matching hardcoded 0.99/0.31); " +
                "simulations/eq022_b1_step_c_time_evolution.py (dressed_weight calculator)")
     { }
 

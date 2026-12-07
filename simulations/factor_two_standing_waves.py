@@ -304,7 +304,7 @@ def render_report():
     log(f"coupling out of the weight-1 sector: {leak:.1e}; its eigenvalues: "
         + ", ".join(f"{v.real:+.3f}{v.imag:+.3f}i" for v in sorted(sector, key=lambda z: z.imag)))
     # Exact, not gated: at one bond every L_H transition joins strings whose XY
-    # weights sum to 2 (experiments/PRIMORDIAL_QUBIT_ALGEBRA.md, Step 10) and D is
+    # weights sum to 2 (experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md, Step 10) and D is
     # diagonal, so weight 1 couples only to itself and the entry is zero by structure.
     assert leak == 0.0, leak
     log()

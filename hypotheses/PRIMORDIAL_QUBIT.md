@@ -342,10 +342,10 @@ temperature?
 | X = A − Q·A·Q⁻¹ decomposition exists | **Proven** (trivially, A = X/2) |
 | Canonical choice of A with physical meaning | **Identified** (April 15, 2026): the C2xC2 factorization gives bit_a (n_XY, Absorption) and bit_b (w_YZ, Pi^2-parity) as the two natural axes. Section 9. |
 | Noise IS the other side (not from outside) | **Hypothesis**, operationally unfalsifiable from inside (Section 9: only Q=J/gamma measurable) |
-| Pi related to Tomita-Takesaki modular conjugation | **Falsified** (Pi linear, J anti-linear; [Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 3) |
-| Z2-grading forces doubling of ambient algebra | **Confirmed in two senses** (April 15, 2026): (1) M_{2\|2}(C) super-algebra is real and forced ([Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 2); (2) [L, Pi^2] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), L respects the Z2-grading on its eigenmodes (Section 9) |
+| Pi related to Tomita-Takesaki modular conjugation | **Falsified** (Pi linear, J anti-linear; [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 3) |
+| Z2-grading forces doubling of ambient algebra | **Confirmed in two senses** (April 15, 2026): (1) M_{2\|2}(C) super-algebra is real and forced ([Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 2); (2) [L, Pi^2] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), L respects the Z2-grading on its eigenmodes (Section 9) |
 | L_c as modular Hamiltonian (TFD construction) | **Blocked** (QDB violation = 1.0, maximal; L_c = antisym + sym, no metric reconciles; [`primordial_qubit_kms_test.py`](../simulations/primordial_qubit_kms_test.py)) |
-| {L_H, L_D+Σγ} = 0 (oscillation ⊥ cooling) | **Confirmed at N=2**, fails at N≥3 (~2%); [Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 4 |
+| {L_H, L_D+Σγ} = 0 (oscillation ⊥ cooling) | **Confirmed at N=2**, fails at N≥3 (~2%); [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 4 |
 | Time reversal at N > 2 | **Not established**: what is proven is lost orthogonality; whether the flow separates is the commutator, nonzero at N=2 too, and the arrow-of-time reading is Tier 3 ([Time Irreversibility Exclusion](../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md)) |
 
 ---
@@ -370,7 +370,7 @@ L_c = antisymmetric L_H + symmetric L_D; no inner product makes both
 self-adjoint simultaneously. The centered Liouvillian cannot be a
 modular Hamiltonian. Script: [`simulations/primordial_qubit_kms_test.py`](../simulations/primordial_qubit_kms_test.py).
 
-Full results: [Primordial Qubit Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md)
+Full results: [Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md)
 
 ---
 
@@ -454,7 +454,7 @@ The C2xC2 sector decomposition is therefore universal (all N), not N=2-specific.
 
 The two w_YZ-parity sectors map to existing framework structures (connection identified April 15, 2026):
 
-**Even sector (w_YZ-parity = 0):** {II, IX, XI, XX, YY, YZ, ZY, ZZ} at N=2. Contains ZZ (universal node, [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md)), XX/YY (antinodes). Bell+ = (II + ZZ + XX - YY)/4 lives entirely here. Oscillation frequencies Im ≈ ±1.0 only. This is the **cavity sector**: standing waves between the mirrors.
+**Even sector (w_YZ-parity = 0):** {II, IX, XI, XX, YY, YZ, ZY, ZZ} at N=2. Contains ZZ (universal node, [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)), XX/YY (antinodes). Bell+ = (II + ZZ + XX - YY)/4 lives entirely here. Oscillation frequencies Im ≈ ±1.0 only. This is the **cavity sector**: standing waves between the mirrors.
 
 **Odd sector (w_YZ-parity = 1):** {IY, IZ, XY, XZ, YI, YX, ZI, ZX} at N=2. Contains cross-correlations (XY, XZ, YX, ZX), single-site coherences (IY, YI) and single-site populations (IZ, ZI). Oscillation frequencies Im ≈ ±1.0 AND ±2.0 (fastest frequency exclusive to this sector). This is the **transport sector**: modes that break S ↔ B exchange symmetry.
 

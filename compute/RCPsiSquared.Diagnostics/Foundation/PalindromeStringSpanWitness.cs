@@ -30,7 +30,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para><b>What is exact and what is a bound.</b> A rank mod p can only drop, so each count read
 /// here is an UPPER bound on the rational one, the smaller over two primes kept. Single strings give
 /// exact LOWER bounds: a dark string commuting with every term lies in ker L, and a lit one, a
-/// COLOURING in the sense of <c>experiments/THE_PALINDROME_AS_A_COLOURING.md</c>, lies in
+/// COLOURING in the sense of <c>experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md</c>, lies in
 /// ker(L + 2σ). The exact readings come first: a colouring is an invertible element of the far space,
 /// so by Lemma 3 it certifies the palindrome; a word in {H, A_1 .. A_m} with one jump letter and a
 /// nonzero trace rules it out (section (f5)); and a far upper bound below the near lower bound rules

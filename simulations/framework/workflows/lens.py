@@ -10,7 +10,7 @@ Python parallel of the C# `LensAnalysis.cs` pipeline (compute/RCPsiSquared.Compu
 for N ≤ 6 where dense numpy eigendecomposition is feasible. The C# version
 handles N = 7-8 with native memory and ILP64 LAPACK.
 
-Used by experiments/CUSP_LENS_CONNECTION.md and several Python lens scripts
+Used by experiments/crossing/CUSP_LENS_CONNECTION.md and several Python lens scripts
 (slow_mode_lens_analysis.py, slow_mode_shapes_vs_J.py, n7_central_defect_check.py,
 observer_time_slow_mode_analysis.py, kingston_gamma0_test.py, etc.).
 

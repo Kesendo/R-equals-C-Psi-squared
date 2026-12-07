@@ -7,7 +7,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The live witness for the chain part of F167 (<c>experiments/THE_SODIUM_CHAIN.md</c>) at
+/// <summary>The live witness for the chain part of F167 (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>) at
 /// two nuclei: the 256 × 256 generator exact over ℚ(i), the coupling read from the spin-3/2
 /// matrices, the √3 of the full dipolar coupling carried by a diagonal similarity that makes the
 /// generator rational. Every gate is two-sided: the statement holds and its control breaks. The

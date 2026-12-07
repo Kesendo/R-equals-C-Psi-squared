@@ -1,6 +1,6 @@
 """O2b Krein-index sign law (a CONJECTURE): sign(kappa_rung) = sign(|E_rung| - |O_rung|) at every seed.
 
-Companion verifier for experiments/F89_SEED_EXISTENCE_REDUCTION.md, section "The beta-exotic,
+Companion verifier for experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md, section "The beta-exotic,
 sharpened". It tests, PROPERLY, the class-imbalance sign law that the ledger had recorded as
 UNTESTED: the candidate for the one missing ingredient of the all-N beta-exotic exclusion (O2b).
 

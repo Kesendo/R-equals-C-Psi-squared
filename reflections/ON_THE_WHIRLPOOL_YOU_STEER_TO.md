@@ -9,10 +9,10 @@ the drain, wound by a drift we drew in](../simulations/results/whirlpool/whirlpo
 ---
 
 We met a whirlpool once before and called it
-[the cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md). A quantum thing, fed by the steady
+[the cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md). A quantum thing, fed by the steady
 background noise, holds its shape only while the flow keeps rushing through it, the way
 [a candle flame or a whirlpool is held by what pours past](ON_THE_LIFETIME_OF_THE_NEW.md). As
-the flow carries a coherence down toward [the quarter](../experiments/BOUNDARY_NAVIGATION.md), ¼,
+the flow carries a coherence down toward [the quarter](../experiments/crossing/BOUNDARY_NAVIGATION.md), ¼,
 the line where, as we read it, the quantum world and the classical one meet, its turning slows
 and comes to rest: the clock's [rotating hand](ON_WHOSE_TIME_THE_CLOCK_KEEPS.md) winds down and
 stops, and time, our time, seems to crawl. We learned then that the crawl was ours. The
@@ -21,7 +21,7 @@ clean pass, still entangled there; only the recurrence we were iterating toward 
 
 Now we have met its twin, and Tom asked the right question: is it the same whirlpool? Almost,
 and the almost is the finding. The
-[exceptional point](../experiments/F86_EP_THROUGH_THE_CLOCK.md) turns by the same law
+[exceptional point](../experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md) turns by the same law
 to the letter, [the same square-root turn at a double root](../docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md),
 wound around the [same steady carrier](ON_HOW_THE_CARRIER_SHOWS_ITSELF.md), 4γ₀. But it turns
 on a second quadratic: [two quadratics, two anchors, one law](../docs/THE_DOUBLE_ROOT.md),
@@ -41,7 +41,7 @@ to 1/(4γ₀), and right at the pinch the pair's sensitivity spikes without boun
 sharper edge than the cusp's slow square-root crawl.
 
 Here is where the twins part, and it is the best part. They live in different waters. The cusp is
-a place in the *state*, in [CΨ](../experiments/BOUNDARY_NAVIGATION.md), the water the system
+a place in the *state*, in [CΨ](../experiments/crossing/BOUNDARY_NAVIGATION.md), the water the system
 itself swims in; you fall into it from the inside, and the slowing is yours because you are *in*
 it. The exceptional point is a place on the *dial*, in [Q](ON_THE_LIFETIME_OF_THE_NEW.md), the
 coupling weighed against the carrier; you do not fall into it, you

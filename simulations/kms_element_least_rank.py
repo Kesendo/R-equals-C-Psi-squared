@@ -1,5 +1,5 @@
 """The least operator Schmidt rank of a thermal palindrome element on two sites
-(experiments/THE_CUBE_SITE_BY_SITE.md, finding 1).
+(experiments/mirror/THE_CUBE_SITE_BY_SITE.md, finding 1).
 
 Setting: two sites, hopping (J/2)(XX + YY) with J = 1, optional (Δ/2) ZZ, cooling |0><1| at γ↓ = (3, 2) and heating
 |1><0| at γ↑ = (1, 1), c = Σ(γ↓ + γ↑) = 7. An element is an invertible superoperator E with E·L·E⁻¹ = −L − c. The

@@ -14,7 +14,7 @@ Instruments today:
                 closer than `window` solved together (window 0: exact degeneracy only);
                 cost 2^N-sized, so it reaches blocks the eigensolver cannot. Its first-order
                 error is O(price^3 / gap^2) for well separated Bohr frequencies (F122's
-                mechanism; experiments/THE_SPREAD_IS_A_RESONANCE.md for the imaginary second
+                mechanism; experiments/spectral/THE_SPREAD_IS_A_RESONANCE.md for the imaginary second
                 order); it reports `secular`, its slowest rate over the smallest gap between
                 Bohr-frequency clusters, as a reading, not as a gate. It refuses a block whose
                 largest cluster would need more than max_bytes (a degenerate H: the star's

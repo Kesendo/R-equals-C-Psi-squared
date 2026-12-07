@@ -4,7 +4,7 @@
 **Date:** 2026-05-26
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Script:** [`simulations/f113_coefficient_proof.py`](../../simulations/f113_coefficient_proof.py)
-**Builds on:** F112 ([F112](PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md)), F113 empirical anchor ([F113 break-magnitude formula](../../experiments/F113_BREAK_MAGNITUDE_FORMULA.md))
+**Builds on:** F112 ([F112](PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md)), F113 empirical anchor ([F113 break-magnitude formula](../../experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md))
 
 ## Abstract
 
@@ -14,7 +14,7 @@
 
 **The motivating question.** [F112](PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md) characterised *when* the polarity asymmetry vanishes (Hermitian H plus bit_b-homogeneous c). The natural next question, once the vanishing case is settled, is the magnitude case: for inputs that break the F112 hypothesis, how big is the resulting asymmetry, and how does it depend on the input parameters of L? The most important such input is the T1 σ⁻ jump operator, which is genuinely bit_b-mixed: σ⁻ has support on both X (bit_b = 0) and Y (bit_b = 1) Pauli components, so it is not bit_b-homogeneous.
 
-**The empirical anchor.** [F113 break-magnitude formula](../../experiments/F113_BREAK_MAGNITUDE_FORMULA.md) had already established the closed form to a relative deviation below 1e-12 across all (Z-drive, σ⁻/σ⁺ T1) configurations tested at N = 2, 3, 4: `asymmetry = (4^N / 2) · Σ_l ω_l · (γ_pump,l − γ_T1,l)`. The pattern was clean enough to type as Tier1Candidate. What was missing was the structural derivation that lifts the formula from "bit-exact at every N tested" to "general N".
+**The empirical anchor.** [F113 break-magnitude formula](../../experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md) had already established the closed form to a relative deviation below 1e-12 across all (Z-drive, σ⁻/σ⁺ T1) configurations tested at N = 2, 3, 4: `asymmetry = (4^N / 2) · Σ_l ω_l · (γ_pump,l − γ_T1,l)`. The pattern was clean enough to type as Tier1Candidate. What was missing was the structural derivation that lifts the formula from "bit-exact at every N tested" to "general N".
 
 **What this proof closes.** The argument does two things. First, it isolates the algebraic core via the cross-term reduction: PROOF_F112's Lemmas A and B plus the new Lemma C close the asymmetry to a single Frobenius cross term, independent of N. Second, it evaluates that cross term via per-site tensor factorization in the Pauli basis, with each factor in the final coefficient `(4^N / 2)` traceable to a specific structural origin:
 
@@ -391,5 +391,5 @@ No bit-exact numerical anchor is required for the general-N statement.
 
 - **F112 PROOF**: parent theorem (asymmetry = 0 for Hermitian H + bit_b-homogeneous c).
 - **F112 non-Hermitian extension** ([F112 non-Hermitian extension](PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md), Tier1Derived universal-N via Welle 11): closes the commutator-superoperator balance ‖L_{H,+i}‖² = ‖L_{H,-i}‖² for any H. It concerns the commutator −i[H,·], **not** the dissipator self-term; the T1-self-term ‖L_{T1,+i}‖² = ‖L_{T1,-i}‖² is closed general-N by this proof's own single-site shifted-support + tensor-factorization argument (the T1-self-term note in the reduction chain).
-- **F113 empirical anchor**: `experiments/F113_BREAK_MAGNITUDE_FORMULA.md` (closed-form Tier1Derived at N = 2, 3, 4).
+- **F113 empirical anchor**: `experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md` (closed-form Tier1Derived at N = 2, 3, 4).
 - **F38, F63**: Π² = (-1)^{bit_b} on Pauli strings (foundational input for the tensor factorization of Π).

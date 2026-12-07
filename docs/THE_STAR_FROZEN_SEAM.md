@@ -44,7 +44,7 @@ and `StarFrozenSeamWitness` build the star's XY hopping Hamiltonian with no ZZ d
 this is exactly the survivor light content, `⟨n_XY⟩(Q→∞) = 4/(N−1)`.
 
 The **Heisenberg** survivor (`XX+YY+ZZ`) is the one
-[`SURVIVOR_FLIP_AND_REFLECTION_ODD`](../experiments/SURVIVOR_FLIP_AND_REFLECTION_ODD.md) reads, the chain's at half filling,
+[`SURVIVOR_FLIP_AND_REFLECTION_ODD`](../experiments/spectral/SURVIVOR_FLIP_AND_REFLECTION_ODD.md) reads, the chain's at half filling,
 the choice proved at the Zeno end by [Theorem E (d)](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end), while
 `SurvivalIncompletenessMirrorClaim` and this star's own witness carry the XY network. The Heisenberg
 star survivor darkens *further*, to **`⟨n_XY⟩(Q→∞) = 4/N`** (verified N = 5..8 on the boundary block
@@ -114,7 +114,7 @@ star by a **commutant** (the mode commutes with `H`). Both are frozen; the chain
   `SecondClockRegimeClaim`) + the live witness `StarFrozenSeamWitness` (`inspect --root starseam`, recomputes the
   `g2 = 4/(N−1)` commutant ceiling and the `|Im|(Q)` frozen/un-freeze sweep, N≤5).
 - The seam picture this extends: `docs/STERILE_BIRTHCANAL_AND_THE_JUNCTION.md` (chain/ring frozen vs
-  oscillating); the sibling negative result `experiments/THE_HUB_KILLS_THE_HORIZON.md` (a hub removes the
+  oscillating); the sibling negative result `experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md` (a hub removes the
   horizon however dispersive the leaves).
 - The unified view: [`docs/THE_TRICHOTOMY_SEEN.md`](THE_TRICHOTOMY_SEEN.md), the chain/ring/star trichotomy
   rendered as one figure + the live `inspect --root trichotomy` tree; this star frozen seam sits there

@@ -91,7 +91,7 @@ namespace RCPsiSquared.Core.F86;
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c> (F86 local instance, Statement 1),
 /// <c>hypotheses/FRAGILE_BRIDGE.md</c> (separate Σγ=0 gain-loss system at two qubits per chain, its threshold generically a defective EP2 on the real γ axis, K=403), and
-/// <c>experiments/PT_SYMMETRY_ANALYSIS.md</c> (shifted-generator P-type relation, the shared
+/// <c>experiments/mirror/PT_SYMMETRY_ANALYSIS.md</c> (shifted-generator P-type relation, the shared
 /// algebraic substrate; the full irreducible SRP class remains open).</para>
 /// </summary>
 public sealed class LocalGlobalEpLink : Claim
@@ -183,7 +183,7 @@ public sealed class LocalGlobalEpLink : Claim
                Tier.OpenQuestion,
                "docs/proofs/PROOF_F86A_EP_MECHANISM.md (F86 Statement 1, toy 2×2 EP) + " +
                "hypotheses/FRAGILE_BRIDGE.md (separate Σγ=0 gain-loss system, two qubits per chain; threshold generically a defective EP2 on the real γ axis; K=403 finite-offset) + " +
-               "experiments/PT_SYMMETRY_ANALYSIS.md (shifted-generator sectorwise P-type relation; full SRP class open) + " +
+               "experiments/mirror/PT_SYMMETRY_ANALYSIS.md (shifted-generator sectorwise P-type relation; full SRP class open) + " +
                "docs/superpowers/syntheses/2026-05-06-petermann-sweep-c2.md (cautionary non-normality record)")
     { }
 

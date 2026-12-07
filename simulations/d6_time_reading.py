@@ -25,7 +25,7 @@ beside it the time ln(4^N)/gap. This script reads that time:
     the top eigenvector of E†(U), so T does not fall from sweep to sweep and
     every value printed is the T of an actual start;
   * one start in exact arithmetic: |+⟩^N on the Heisenberg chain commutes with
-    H along its whole run (experiments/K_DOSIMETRY.md), ρ(t) = ⊗(I + g·X)/2 with
+    H along its whole run (experiments/gamma/K_DOSIMETRY.md), ρ(t) = ⊗(I + g·X)/2 with
     g = e^(−2γt), and its trace distance to I/2^N is the total variation
     between N coins of bias g and N fair ones.
 

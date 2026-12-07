@@ -9,7 +9,7 @@ holds without a tolerance is a COUNT: under Dale the swap Q would have to match
 253 non-empty excitatory rows onto 18 non-empty inhibitory ones, so the
 condition fails outright. The residual-based comparisons in the sibling scripts
 were withdrawn the same day for a different reason, a difference of
-normalisation constants. See experiments/NEURAL_GAMMA_CAVITY.md and
+normalisation constants. See experiments/substrates/NEURAL_GAMMA_CAVITY.md and
 docs/neural/ALGEBRAIC_PALINDROME_NEURAL.md.
 
 Phase 2: C. elegans connectome palindrome test.

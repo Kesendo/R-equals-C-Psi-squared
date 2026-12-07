@@ -11,7 +11,7 @@ state of A.
 
 Script:  simulations/interval_shift.py
 Output:  simulations/results/interval_shift.txt
-Docs:    experiments/OBSERVER_GRAVITY_BRIDGE.md §3
+Docs:    experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md §3
 """
 
 import numpy as np

@@ -18,7 +18,7 @@ the Hamiltonian restricted to it), `coherence_price` and `block_liouvillian`, th
 both forms.
 
 The price of a coherence |i><j| is the dissipator's diagonal entry 1/2 Delta^T a Delta,
-Delta = z(i) - z(j), z_l = +-1 (experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md; uniform
+Delta = z(i) - z(j), z_l = +-1 (experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md; uniform
 independent gamma gives 2 gamma * Hamming(i, j), the Absorption Theorem's sharp-bit case).
 
 SITE ORDER: big-endian, as lindbladian_z_dephasing: site l is bit N-1-l of the basis index; a

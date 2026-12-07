@@ -4,7 +4,7 @@
 **Date:** March 28, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Depends on:** [Hydrogen Bond Qubit](../docs/water/HYDROGEN_BOND_QUBIT.md),
-[Resonant Return](../experiments/RESONANT_RETURN.md) (the concentrator formula)
+[Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (the concentrator formula)
 
 **Naming note (2026-07-05):** renamed from "The Protein as Sacrifice Zone".
 The edge element sacrifices nothing; it concentrates environmental noise and
@@ -150,7 +150,7 @@ If the spectral densities are the same: no concentrator effect.
 ---
 
 *See also:*
-[Resonant Return](../experiments/RESONANT_RETURN.md) (concentrator formula),
+[Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (concentrator formula),
 [Hydrogen Bond Qubit](../docs/water/HYDROGEN_BOND_QUBIT.md) (J/γ regimes),
 [IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md) (hardware verification),
 [Inside and Outside the Sacrifice Zone](../docs/INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md) (the inside/outside observer reading, where "sacrifice" is the inside canvas)

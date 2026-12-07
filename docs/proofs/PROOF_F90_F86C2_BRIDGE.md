@@ -156,4 +156,4 @@ The bridge is structural: it explains WHY F86 c=2's per-bond-class HWHM constant
 - Typed claim: [`F90F86C2BridgeIdentity.cs`](../../compute/RCPsiSquared.Core/Symmetry/F90F86C2BridgeIdentity.cs)
 - F89 parents: [`F89TopologyOrbitClosure.cs`](../../compute/RCPsiSquared.Core/Symmetry/F89TopologyOrbitClosure.cs), [`F89PathKAtLockMechanismClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/F89PathKAtLockMechanismClaim.cs)
 - F86 anchor (bridged target): [`C2HwhmRatio.cs`](../../compute/RCPsiSquared.Core/F86/Item1Derivation/C2HwhmRatio.cs), [`ResonanceScan.cs`](../../compute/RCPsiSquared.Core/Resonance/ResonanceScan.cs), [`PROOF_F86_QPEAK.md`](PROOF_F86_QPEAK.md)
-- F89 deep-dive: [`F89_TOPOLOGY_ORBIT_CLOSURE.md`](../../experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md)
+- F89 deep-dive: [`F89_TOPOLOGY_ORBIT_CLOSURE.md`](../../experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md)

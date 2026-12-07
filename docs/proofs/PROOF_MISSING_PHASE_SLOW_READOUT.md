@@ -6,7 +6,7 @@
 **Typed claim:** [`MissingPhaseSlowReadoutClaim`](../../compute/RCPsiSquared.Diagnostics/Foundation/MissingPhaseSlowReadoutClaim.cs)
 **Live exact witness:** [`MissingPhaseSlowReadoutWitness`](../../compute/RCPsiSquared.Diagnostics/Foundation/MissingPhaseSlowReadoutWitness.cs), §2 to §7.1
 **Symbolic three-spin check:** [`missing_phase_three_spin_readout.py`](../../simulations/missing_phase_three_spin_readout.py)
-**Owning experiment:** [The Motion and the Missing Phase](../../experiments/THE_MOTION_AND_THE_MISSING_PHASE.md)
+**Owning experiment:** [The Motion and the Missing Phase](../../experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md)
 
 ## What this is about
 
@@ -88,7 +88,7 @@ the [blind-seat proof](PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md), the
 second-order rates of the same blind dyads this residue is built on.
 `experiments/`, including null results and prior hardware flights, returned
 the owning preparation and physical maps, the separate N=4 readout problem
-in [Route-B virtual readout](../../experiments/ROUTE_B_N4_VIRTUAL_READOUT.md),
+in [Route-B virtual readout](../../experiments/spectral/ROUTE_B_N4_VIRTUAL_READOUT.md),
 and the [price-pair flight](../../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md).
 Neither that sweep nor searches of both `simulations/framework/confirmations.py`
 and `compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs` returned

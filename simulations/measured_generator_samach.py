@@ -1,7 +1,7 @@
 """The measured generator of Samach et al. read through the repository's floating-point route, with the setting lines
 and the odd centred trace of the restricted fit exact (sympy).
 
-Every number in the body of experiments/THE_MEASURED_GENERATOR.md that comes from the printed transmon generators is
+Every number in the body of experiments/verification/THE_MEASURED_GENERATOR.md that comes from the printed transmon generators is
 printed by this script, those about the paper's Fig. 8 by measured_generator_samach_fig8.py, from the matrices the paper prints
 (simulations/results/measured_generator/samach_2021_printed.json, the printed tokens copied unchanged).
 

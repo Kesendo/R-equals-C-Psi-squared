@@ -3,7 +3,7 @@ using static MirrorWorld.LetterCube;
 
 namespace MirrorWorldTests;
 
-// From-below guard for the theodolite (built 2026-10-20 beside experiments/THE_CUBE_SITE_BY_SITE.md and its Python twin
+// From-below guard for the theodolite (built 2026-10-20 beside experiments/mirror/THE_CUBE_SITE_BY_SITE.md and its Python twin
 // simulations/framework/diagnostics/cube_letters.py). A reading with rational turns is judged by a route that never
 // sees the letters: the generator built row-major from the Lindblad formula, times four in Gaussian integers, permuted
 // to the per-site order, must satisfy E·L - (T(L) - c)·E = 0 exactly. A reading that needs a root (x^2 = 3, the golden
@@ -832,7 +832,7 @@ public class TheodoliteTests
     // ---- relabelling the sites ----
 
     // Under loss alone a bond with ZZ and s, a, w all nonzero pairs exactly at rates the chain's reversal keeps, and the
-    // carrier is the reversal times a uniform turn, then S_XY (experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md, "The
+    // carrier is the reversal times a uniform turn, then S_XY (experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md, "The
     // reversal"). No site-local sandwich reads it; after the reversal one does, and the element E·P_pi, built densely at
     // the rational point of the reading, carries the full generator onto -L^dagger - c (the second route). At rates the
     // reversal moves no relabelling reads, and the reading at the kept rates does not carry the moved setting.
@@ -1318,7 +1318,7 @@ public class TheodoliteTests
 
     // ---- jump strings: jumps on several sites at once ----
 
-    // The sodium nucleus as two bits (experiments/ONE_NUCLEUS_TWO_BASES.md): the jumps ZZ, ZX, ZY, XI, YI, written as
+    // The sodium nucleus as two bits (experiments/nmr/ONE_NUCLEUS_TWO_BASES.md): the jumps ZZ, ZX, ZY, XI, YI, written as
     // strings (XI and YI have one letter and land among the one-site jumps), and four Hamiltonians: none, the splitting
     // ZZ, the offset ZI + IZ/2 (times two) and both. Unequal rates unless asked, so that no free turn hides anything.
     static readonly Gauss[,] Ym = LetterMatrix('Y');

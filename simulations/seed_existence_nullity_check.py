@@ -1,8 +1,8 @@
 """Endpoint-nullity surplus verifier for the (1,2) block.
 
-Companion verifier for experiments/F89_SEED_EXISTENCE_REDUCTION.md. It proves the algebraic endpoint
+Companion verifier for experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md. It proves the algebraic endpoint
 surplus, not literal finite-q seed existence; it complements the EXCLUSION shell census of
-experiments/F89_MULTI_SECTOR_MONODROMY.md and the census table of experiments/F89_PATH_K_DIABOLIC.md).
+experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md and the census table of experiments/spectral/F89_PATH_K_DIABOLIC.md).
 
 The (1,2) block pencil is L(q) = A + q*C on coherences |a><b| (a a 2-excitation ket, b a
 1-excitation bra) of the XY chain under uniform Z-dephasing:

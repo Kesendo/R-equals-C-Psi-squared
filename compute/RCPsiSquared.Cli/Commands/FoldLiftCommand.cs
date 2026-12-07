@@ -10,7 +10,7 @@ namespace RCPsiSquared.Cli.Commands;
 
 /// <summary>Does the F89 branch-locus palindrome LIFT beyond path-3? The fold Re λ = −σ on the path-3
 /// (SE,DE) octic is the antiunitary symmetry T·L(q)·T⁻¹ = −L(q̄)−2σ, claimed topology/N-general in
-/// experiments/F89_BRANCH_LOCUS_PALINDROME.md (the F1 palindrome + weight-complement P are topology-general).
+/// experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md (the F1 palindrome + weight-complement P are topology-general).
 /// This probe FEEDS the existing exact block builder F89PathKSeDeBlock.BuildTwoTimesSymBlock(q, nBlock) for
 /// path-k = nBlock−1, computes the block spectrum at a real integer q, and applies the same two-sided gate as
 /// BranchLocusPalindromeWitness: the spectrum must close under the ANTIUNITARY mirror λ↦−λ̄−2σ (residual ≈ 0)

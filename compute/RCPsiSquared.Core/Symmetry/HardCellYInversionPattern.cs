@@ -112,7 +112,7 @@ public sealed class HardCellYInversionPattern : Claim, IZ2AxisClaim
                "docs/proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md + " +
                "docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md + " +
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md + " +
-               "experiments/THE_PALINDROME_AS_A_COLOURING.md + " +
+               "experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md + " +
                "docs/proofs/PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md + " +
                "docs/proofs/PROOF_F109_MOTHER_SOFT_Y_PARITY_ONE_PURITY.md + " +
                "simulations/f107_f110_route_gate.py (the exact gate of the route) + " +

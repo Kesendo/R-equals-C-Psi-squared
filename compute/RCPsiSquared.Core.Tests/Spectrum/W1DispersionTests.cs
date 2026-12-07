@@ -52,7 +52,7 @@ public class W1DispersionTests
     }
 
     /// <summary>Bit-exact reproduction of the 15 pinned frequencies tabulated in
-    /// experiments/ANALYTICAL_SPECTRUM.md (J = 1). The pinned table was verified to machine
+    /// experiments/spectral/ANALYTICAL_SPECTRUM.md (J = 1). The pinned table was verified to machine
     /// precision against numerical Liouvillian eigenvalues; we reproduce it here as a
     /// drift-check anchor for the closed-form ω_k = 4J·(1 − cos(πk/N)).</summary>
     [Theory]

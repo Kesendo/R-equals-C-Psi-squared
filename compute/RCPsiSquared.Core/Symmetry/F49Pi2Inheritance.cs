@@ -29,7 +29,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// inheritance explicit. Both parents must be Tier1Derived for the inheritance to
 /// pass the registry's tier check (5 ≥ 5).</para>
 ///
-/// <para>Anchors: <c>experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md</c> +
+/// <para>Anchors: <c>experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md</c> +
 /// <c>compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs</c>.</para></summary>
@@ -56,7 +56,7 @@ public sealed class F49Pi2Inheritance : Claim, IZ2AxisClaim
     public F49Pi2Inheritance(Pi2DyadicLadderClaim ladder, Pi2OperatorSpaceMirrorClaim mirror)
         : base("F49 ‖M‖²_F scaling's 4^(N−2) factor inherits from Pi2-Foundation (= d² for (N−2) qubits)",
                Tier.Tier1Derived,
-               "experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md + " +
+               "experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md + " +
                "compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs")

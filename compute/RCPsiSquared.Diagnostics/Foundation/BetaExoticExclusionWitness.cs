@@ -6,7 +6,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for the per-N β-exotic exclusion, which the claim certifies at N = 5, 7 and 9
 /// (Anchor: <c>BetaExoticPerNExclusionClaim</c>,
-/// <c>inspect --root betaexotic</c>; <c>experiments/F89_BETA_EXOTIC_GENERICITY.md</c>, section "The
+/// <c>inspect --root betaexotic</c>; <c>experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md</c>, section "The
 /// β-exotic is excluded at N = 5 and N = 7"). This witness runs the bivariate D-only route, which reaches
 /// N = 5 and N = 7; the N = 9 leg is certified by a different route, the proved layer identity of the gcd
 /// certificate, run in Python only (<c>simulations/o2b_gcd_certificate.py 9</c>, ~3.4 h) and not

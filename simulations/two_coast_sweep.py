@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The two coasts of the protected island, recomputed from below with an honest pairing metric.
-See experiments/THE_PALINDROME_CLASSIFIER.md.
+See experiments/mirror/THE_PALINDROME_CLASSIFIER.md.
 
 Why this script exists. The original sweep behind that experiment lives in
 simulations/results/tilt_sweep_csharp.tsv, dumped by a C# runner that is no longer in the repo,

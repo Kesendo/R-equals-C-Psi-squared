@@ -5,7 +5,7 @@
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Script:** [`simulations/f113_t1_extraction_kingston.py`](../../simulations/f113_t1_extraction_kingston.py)
 **Data:** [`data/ibm_f95_angle_steering_may2026/`](../../data/ibm_f95_angle_steering_may2026/) (2 omega × 2 pair-runs × 6 t-points each, Kingston, 2026-05-16)
-**Builds on:** F113 ([`F113_BREAK_MAGNITUDE_FORMULA.md`](../F113_BREAK_MAGNITUDE_FORMULA.md), [`PROOF_F113_COEFFICIENT_DERIVATION.md`](../../docs/proofs/PROOF_F113_COEFFICIENT_DERIVATION.md))
+**Builds on:** F113 ([`F113_BREAK_MAGNITUDE_FORMULA.md`](../mirror/F113_BREAK_MAGNITUDE_FORMULA.md), [`PROOF_F113_COEFFICIENT_DERIVATION.md`](../../docs/proofs/PROOF_F113_COEFFICIENT_DERIVATION.md))
 
 ## Idea
 

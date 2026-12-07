@@ -5,7 +5,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 
 /// <summary>Schicht-1 wiring of <see cref="SeedExistenceCountingClaim"/> (the counting theorem
 /// r(0⁺) − r(∞) = N − 1 for odd N on the (1,2) block,
-/// <c>experiments/F89_SEED_EXISTENCE_REDUCTION.md</c>). Two typed parent edges:
+/// <c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c>). Two typed parent edges:
 ///
 /// <list type="bullet">
 ///   <item><see cref="AbsorptionTheoremClaim"/>: the rate law behind the dephasing diagonal

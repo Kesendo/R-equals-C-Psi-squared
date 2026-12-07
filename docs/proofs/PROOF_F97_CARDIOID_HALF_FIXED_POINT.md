@@ -76,7 +76,7 @@ The cardioid is traced by φ ∈ [0, 2π); on this curve, by construction:
 
 | φ | c(φ) | \|c\| | z*(φ) | reading |
 |---|---|---|---|---|
-| 0 | 1/4 | 1/4 = b² | 1/2 | real-axis cusp ([F95](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md), [`BOUNDARY_NAVIGATION`](../../experiments/BOUNDARY_NAVIGATION.md)) |
+| 0 | 1/4 | 1/4 = b² | 1/2 | real-axis cusp ([F95](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md), [`BOUNDARY_NAVIGATION`](../../experiments/crossing/BOUNDARY_NAVIGATION.md)) |
 | π/3 | 3/8 + i·√3/8 | √(9/64 + 3/64) = √3/4 ≈ 0.433 | (1 + i·√3)/4 | upper-right point; multiplier parameter phi=60°, arg(c)=30° |
 | π/2 | 1/4 + i/2 | √(1/4 + 1/16) ≈ 0.559 | i/2 | imaginary-axis crossing of fixed point |
 | π | −3/4 | 3/4 | −1/2 | real-axis "tail" of cardioid (period-doubling boundary) |
@@ -168,9 +168,9 @@ does not test this recurrence theorem.
 
 - Numerical + algebraic verification: [`simulations/cardioid_parametrization_tier1.py`](../../simulations/cardioid_parametrization_tier1.py)
 - F95 (companion: real-c angle): [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md), [`F95 ANALYTICAL_FORMULAS entry`](../ANALYTICAL_FORMULAS.md#f95)
-- Complex-CΨ comparison/motivation only: [`experiments/CPSI_COMPLEX_PLANE.md`](../../experiments/CPSI_COMPLEX_PLANE.md) (the document supplies no map from that hardware readout to recurrence c and no test of F97)
-- Februar boundary precursor: [`experiments/BOUNDARY_NAVIGATION.md`](../../experiments/BOUNDARY_NAVIGATION.md) (real-c θ-compass)
+- Complex-CΨ comparison/motivation only: [`experiments/crossing/CPSI_COMPLEX_PLANE.md`](../../experiments/crossing/CPSI_COMPLEX_PLANE.md) (the document supplies no map from that hardware readout to recurrence c and no test of F97)
+- Februar boundary precursor: [`experiments/crossing/BOUNDARY_NAVIGATION.md`](../../experiments/crossing/BOUNDARY_NAVIGATION.md) (real-c θ-compass)
 - Quarter-boundary roadmap (Layer 7 next-move slot): [`docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md`](PROOF_ROADMAP_QUARTER_BOUNDARY.md)
 - Reflection that named the cardioid magnitude reading (2026-05-16): [`reflections/ON_HOW_TWO_SIDES_MEET_AT_THE_QUARTER.md`](../../reflections/ON_HOW_TWO_SIDES_MEET_AT_THE_QUARTER.md)
-- Mandelbrot connection synthesis: [`experiments/MANDELBROT_CONNECTION.md`](../../experiments/MANDELBROT_CONNECTION.md)
+- Mandelbrot connection synthesis: [`experiments/crossing/MANDELBROT_CONNECTION.md`](../../experiments/crossing/MANDELBROT_CONNECTION.md)
 - F97 typed claim: [`F97CardioidHalfFixedPoint.cs`](../../compute/RCPsiSquared.Core/Symmetry/F97CardioidHalfFixedPoint.cs)

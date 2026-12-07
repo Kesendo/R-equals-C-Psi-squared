@@ -229,7 +229,7 @@ selects eigenvalues by decay rate, |Re λ| = 2γ, and rounds to 10⁻⁶ before
 comparing; at that resolution every frequency it finds is an ω_k, with
 max_err = 0.00e+00 at every N. That this rate shell holds nothing but this
 block's frequencies is measured, in Result 4 of
-[the cavity modes experiment](../../../experiments/VEFFECT_CAVITY_MODES.md),
+[the cavity modes experiment](../../../experiments/spectral/VEFFECT_CAVITY_MODES.md),
 and is not assumed here. See
 [`simulations/analytical_spectrum_verify.py`](../../../simulations/analytical_spectrum_verify.py).
 

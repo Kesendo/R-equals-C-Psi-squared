@@ -44,7 +44,7 @@ Two registry entries share this raw record. These entries are not five independe
 | C·Ψ = ¼ crossing during free decoherence | Crossing exists | t*/T₂* = 1.04 | **CONFIRMED** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
 | Generalized crossing equation | t*/T₂* = 0.95 (at r = T₂*/T₁ = 0.50) | t*/T₂* = 1.04 (9% deviation, the same T₂* on both sides) | **Finite same-record fitted comparison; not independent confirmation** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
 | T₂* ≠ T₂ for free induction decay | T₂* < T₂ | T₂*/T₂ = 0.37 (factor 2.7×) | **CONFIRMED** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
-| x³ + x = ½ is the r → 0 limit of crossing fraction | 0.858 (pure dephasing) | N/A (algebraic context) | **Algebraic r → 0 limit; not a hardware test** | [Universal Quantum Lifetime](../experiments/UNIVERSAL_QUANTUM_LIFETIME.md) |
+| x³ + x = ½ is the r → 0 limit of crossing fraction | 0.858 (pure dephasing) | N/A (algebraic context) | **Algebraic r → 0 limit; not a hardware test** | [Universal Quantum Lifetime](../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |
 | Absorption Theorem ratio Re(λ)/(−2γ⟨n_XY⟩) | = 1 | 1.03 (3%, Q52; two fits to the same N=1 decay record) | **Same-record N=1 fit consistency; the N ≥ 2 prediction, additivity 2(γ_a + γ_b), unmeasured** | [Q52 hardware record](../experiments/hardware/IBM_ABSORPTION_THEOREM.md), [Absorption Theorem](ANALYTICAL_FORMULAS.md#at-absorption-theorem-tier-1-proven), [proof](proofs/PROOF_ABSORPTION_THEOREM.md) |
 
 **Hardware:** ibm_torino, T₁ = 221 μs, T₂(echo) = 298 μs, T₂*(FID) = 110 μs.
@@ -81,48 +81,48 @@ below).
 
 | Prediction | Value | Falsified if | Source |
 |------------|-------|-------------|--------|
-| Fixed-book Bell+ gamma sweep | Retained 0.039 ± 0.001 feedback fit over 50×; clean Hamiltonian-dead Wootters book K=ln(4/3)/8 | K varies within the same fixed preparation/readout/book | [Gravitational Invariance](../experiments/GRAVITATIONAL_INVARIANCE.md) |
-| θ decreases continuously to 0 at C·Ψ = ¼ | Smooth trajectory observed | Discontinuity at boundary | [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md) |
-| Two real fixed points emerge below ¼ | Topology change confirmed | No bifurcation at ¼ | [Dynamic Fixed Points](../experiments/DYNAMIC_FIXED_POINTS.md) |
-| Operator feedback: γ_eff = γ₀(1 − κ⟨O_int⟩) | On Bell+ under σ_z jumps and any H commuting with σ_x⊗σ_x, x = ⟨σ_x⊗σ_x⟩ obeys x/(1 − κx) = e^(−4γ₀t)/(1 − κ): for 0 < κ < 1 the decay is slowed while x is large and, at late times, shifted later by ln(1/(1 − κ))/(4γ₀), its late rate unchanged; γ_eff 0.0025 → 0.00275 by t = 10 at γ₀ = 0.005, κ = 0.5 | A propagation of the model departs from the closed form (the law is the tool's model, so this checks the derivation) | [Operator Feedback](../experiments/OPERATOR_FEEDBACK.md) §2 |
-| Readout-dependent quarter equalities | C(f), then evolution book, then C(f)f/3=1/4; clean t=0.5931/0.7192/1.4384 and feedback t=0.6529/0.7735/1.4384 at γ=0.05 | Shared producer fails the named scalar roots | [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md) |
-| Two never bridges in the finite taxonomy | mutual_purity C=0.5 and overlap C=0.25 stay below the selected quarter level | These fixed bridges cross in either named book | [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md) |
-| Noise coverage of the taxonomy | One local σ_z sweep, printed by the retired tool under the σ_x and σ_y names too; real σ_x and σ_y keep every bridge's C curve but hold Ψ at 1/3 and move every crossing; depolarizing turns the correlation bridge Type B | A real σ_x run keeps the σ_z crossing times | [Noise Robustness](../experiments/NOISE_ROBUSTNESS.md) |
-| N-scaling barrier | Ψ(0) = l₁/(2ᴺ − 1) blocks crossing for GHZ N≥3 and W N≥4 | GHZ N≥3 or W N≥4 cross in this named readout/book | [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) |
-| W N=3 crosses, GHZ N=3 does not | W: Ψ(0)=0.286 > ¼, GHZ: Ψ(0)=0.143 < ¼ | Both cross or both fail | [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) |
-| Type A survives at N=3,4 | Correlation C=1.0 for W N=3 (until t≈2.3) and W N=4 (until t≈1.5) | Correlation C drops below 1.0 at larger N | [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) |
-| Subsystem pairs cross when full system cannot | Bell+⊗Bell+ N=4: pairs (0,1) and (2,3) cross at t=0.080 despite full-system Ψ=0.200 | Pairs fail to cross | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) |
-| Bell+⊗Bell+ cross-pairs never cross | N=4 ring, γ=0.05, concurrence book: the cross-pairs start at C = 0, l₁ = 0; the Hamiltonian entangles them (concurrence up to 0.56 in t ≤ 5), but CΨ peaks at 0.147 | A cross-pair reaches CΨ ≥ 1/4 (concurrence book) | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
-| Product state: Ψ=1 but C=0 means no crossing | \|+⟩⊗⁴: every pair has Ψ(0)=1.0 and C=0.000 at all times | \|+⟩⊗⁴ pairs develop nonzero C | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) |
-| GHZ pair-level coherence is zero | GHZ N=4 traced to any pair: l₁=0.000 at all times | GHZ pairs carry nonzero off-diagonal coherence | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) |
-| Initial \|+⟩⊗ᴺ is a Heisenberg eigenstate | Zero initial Hamiltonian variance does not imply zero Lindblad dynamics; a dissipator may act | Initial variance nonzero in the named model | [Dynamic Entanglement](../experiments/DYNAMIC_ENTANGLEMENT.md) |
-| Product states generate upward crossings | Reproduced (canonical pair-CΨ book, γ=0.05): chain \|0+0+⟩ pair (1,2) 0.310; ring \|+-+-⟩ 0.284, \|0+0-⟩ 0.256 | No product state reaches CΨ ≥ ¼ | [Dynamic Entanglement](../experiments/DYNAMIC_ENTANGLEMENT.md) (reproduction note) + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
-| Dephasing kills most dynamic crossings | \|0+0+⟩ ring at γ=0.05: in the concurrence book no pair crosses (best ≈0.20); in the pairwise bridge (P_AB − P_A·P_B)/(1 − P_A·P_B) under exact propagation only the diagonal (0,2) crosses (t ≈ 0.285, max 0.320) | All pairs cross equally under dephasing | [Dynamic Entanglement](../experiments/DYNAMIC_ENTANGLEMENT.md) (reproduction note) |
-| Four finite log-coherence traces | Regenerated from the call log: the rate ratios 2.010 / 4.041 / 2.235 are the Euler image (dt = 0.05) of 2, 4 and 20/9, the tool's scalar law at a constant bridge, in runs where H does nothing; the σ_x row is the σ_z run. Not arbitrary-Hamiltonian log-linearity | The transcription departs from the logged tails, or exact propagation from 2, 4, 20/9 | [Algebraic Exploration](../experiments/ALGEBRAIC_EXPLORATION.md) |
+| Fixed-book Bell+ gamma sweep | Retained 0.039 ± 0.001 feedback fit over 50×; clean Hamiltonian-dead Wootters book K=ln(4/3)/8 | K varies within the same fixed preparation/readout/book | [Gravitational Invariance](../experiments/crossing/GRAVITATIONAL_INVARIANCE.md) |
+| θ decreases continuously to 0 at C·Ψ = ¼ | Smooth trajectory observed | Discontinuity at boundary | [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md) |
+| Two real fixed points emerge below ¼ | Topology change confirmed | No bifurcation at ¼ | [Dynamic Fixed Points](../experiments/crossing/DYNAMIC_FIXED_POINTS.md) |
+| Operator feedback: γ_eff = γ₀(1 − κ⟨O_int⟩) | On Bell+ under σ_z jumps and any H commuting with σ_x⊗σ_x, x = ⟨σ_x⊗σ_x⟩ obeys x/(1 − κx) = e^(−4γ₀t)/(1 − κ): for 0 < κ < 1 the decay is slowed while x is large and, at late times, shifted later by ln(1/(1 − κ))/(4γ₀), its late rate unchanged; γ_eff 0.0025 → 0.00275 by t = 10 at γ₀ = 0.005, κ = 0.5 | A propagation of the model departs from the closed form (the law is the tool's model, so this checks the derivation) | [Operator Feedback](../experiments/crossing/OPERATOR_FEEDBACK.md) §2 |
+| Readout-dependent quarter equalities | C(f), then evolution book, then C(f)f/3=1/4; clean t=0.5931/0.7192/1.4384 and feedback t=0.6529/0.7735/1.4384 at γ=0.05 | Shared producer fails the named scalar roots | [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md) |
+| Two never bridges in the finite taxonomy | mutual_purity C=0.5 and overlap C=0.25 stay below the selected quarter level | These fixed bridges cross in either named book | [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md) |
+| Noise coverage of the taxonomy | One local σ_z sweep, printed by the retired tool under the σ_x and σ_y names too; real σ_x and σ_y keep every bridge's C curve but hold Ψ at 1/3 and move every crossing; depolarizing turns the correlation bridge Type B | A real σ_x run keeps the σ_z crossing times | [Noise Robustness](../experiments/crossing/NOISE_ROBUSTNESS.md) |
+| N-scaling barrier | Ψ(0) = l₁/(2ᴺ − 1) blocks crossing for GHZ N≥3 and W N≥4 | GHZ N≥3 or W N≥4 cross in this named readout/book | [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) |
+| W N=3 crosses, GHZ N=3 does not | W: Ψ(0)=0.286 > ¼, GHZ: Ψ(0)=0.143 < ¼ | Both cross or both fail | [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) |
+| Type A survives at N=3,4 | Correlation C=1.0 for W N=3 (until t≈2.3) and W N=4 (until t≈1.5) | Correlation C drops below 1.0 at larger N | [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) |
+| Subsystem pairs cross when full system cannot | Bell+⊗Bell+ N=4: pairs (0,1) and (2,3) cross at t=0.080 despite full-system Ψ=0.200 | Pairs fail to cross | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) |
+| Bell+⊗Bell+ cross-pairs never cross | N=4 ring, γ=0.05, concurrence book: the cross-pairs start at C = 0, l₁ = 0; the Hamiltonian entangles them (concurrence up to 0.56 in t ≤ 5), but CΨ peaks at 0.147 | A cross-pair reaches CΨ ≥ 1/4 (concurrence book) | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
+| Product state: Ψ=1 but C=0 means no crossing | \|+⟩⊗⁴: every pair has Ψ(0)=1.0 and C=0.000 at all times | \|+⟩⊗⁴ pairs develop nonzero C | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) |
+| GHZ pair-level coherence is zero | GHZ N=4 traced to any pair: l₁=0.000 at all times | GHZ pairs carry nonzero off-diagonal coherence | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) |
+| Initial \|+⟩⊗ᴺ is a Heisenberg eigenstate | Zero initial Hamiltonian variance does not imply zero Lindblad dynamics; a dissipator may act | Initial variance nonzero in the named model | [Dynamic Entanglement](../experiments/crossing/DYNAMIC_ENTANGLEMENT.md) |
+| Product states generate upward crossings | Reproduced (canonical pair-CΨ book, γ=0.05): chain \|0+0+⟩ pair (1,2) 0.310; ring \|+-+-⟩ 0.284, \|0+0-⟩ 0.256 | No product state reaches CΨ ≥ ¼ | [Dynamic Entanglement](../experiments/crossing/DYNAMIC_ENTANGLEMENT.md) (reproduction note) + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
+| Dephasing kills most dynamic crossings | \|0+0+⟩ ring at γ=0.05: in the concurrence book no pair crosses (best ≈0.20); in the pairwise bridge (P_AB − P_A·P_B)/(1 − P_A·P_B) under exact propagation only the diagonal (0,2) crosses (t ≈ 0.285, max 0.320) | All pairs cross equally under dephasing | [Dynamic Entanglement](../experiments/crossing/DYNAMIC_ENTANGLEMENT.md) (reproduction note) |
+| Four finite log-coherence traces | Regenerated from the call log: the rate ratios 2.010 / 4.041 / 2.235 are the Euler image (dt = 0.05) of 2, 4 and 20/9, the tool's scalar law at a constant bridge, in runs where H does nothing; the σ_x row is the σ_z run. Not arbitrary-Hamiltonian log-linearity | The transcription departs from the logged tails, or exact propagation from 2, 4, 20/9 | [Algebraic Exploration](../experiments/crossing/ALGEBRAIC_EXPLORATION.md) |
 | One memory-feedback log-coherence trace | Regenerated at κ = 0.5, τ = 1.0: the historical 24.5% reads as the spread of ξ's slope over ten windows of 0.5 in the tool's run (24.3% in exact propagation); exactly, ξ decays at a rate (per unit time, γ_base = 0.1) that starts at 0.400, falls to 0.284 and rises to 0.340. Plain dephasing at the same time-dependent rate gives the same trajectory without memory, so curvature alone is not a memory certificate | The transcription departs from the logged tail | [Core Algebra](historical/CORE_ALGEBRA.md) §11 |
-| Coherence-purity bound holds throughout Lindblad trajectory | 0 violations for Bell+ (d=4) and W (d=8) | Trajectory violates C ≥ Ψ²(d-1)/d + 1/d | [Algebraic Exploration](../experiments/ALGEBRAIC_EXPLORATION.md) |
-| CΨ after Eve intercept-resend depends on Eve's measurement basis | R(θ_Eve) = [sin²θ + \|sin2θ\|]²/18, closed form | R independent of θ_Eve | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Concurrence is basis-blind under intercept-resend | Conc = 1−f for all θ_Eve (exact) | Concurrence varies with θ_Eve at fixed f | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| CΨ distinguishes Eve from channel noise at equal Concurrence | 4 causes at Conc=0.80 give CΨ ∈ {0.058, 0.068, 0.115} | CΨ identical for Eve and noise at same Conc | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Off-diagonal ratio breaks θ_Eve degeneracy | \|ρ₀₁\|/\|ρ₀₃\| = cot(θ_Eve), monotonic | Ratio non-monotonic or θ_Eve-independent | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| All four Bell states give identical CΨ under Eve attack | CΨ(Φ+)=CΨ(Φ−)=CΨ(Ψ+)=CΨ(Ψ−) for all θ_Eve | Any Bell state differs | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| R(θ_Eve) has azimuthal symmetry | R depends on θ_Eve only, not φ | R varies with φ | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| R(θ_Eve) maximum at ~60°, not σ_x | R_max = 0.145 at θ_Eve ≈ 60° | Maximum at 90° (σ_x) | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| MI and Correlation are θ_Eve-independent | ΔMI, ΔCorr identical at all θ_Eve for fixed f | MI or Corr varies with θ_Eve | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Bridge framework detects Eve at stealth angle | Conc/MI/Corr show 17-24% delta at CΨ stealth | Eve invisible to all metrics at stealth | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| ξ-curvature identical for Eve and noise | d²ξ/dp² difference = 0.0% under added depolarization | Curvature discriminates Eve from noise | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Off-diagonal ratio invertible under noise | \|ρ₀₁\|/\|ρ₀₃\| is a unique function of θ_Eve at fixed (p,f), not cot(θ) but still invertible | Ratio degenerate or constant | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| θ_stealth deterministic function of (p,f) | θ_stealth(0.10, 0.20) = 72.2°, computable from calibration | θ_stealth unpredictable | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| No-signalling: rho_A unchanged by remote measurement | \|\|Δρ_A\|\| = 0 for Bell+ under B Z-measurement (averaged) | rho_A changes (no-signalling violated) | [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md) |
-| CΨ under remote measurement (to ¼ in the eigenvalue book) | With Ψ the largest eigenvalue of ρ_A: CΨ 0.500 → 0.250 (C drops 1.0→0.5, Ψ unchanged at 0.5); with Ψ = l₁(ρ)/(d−1): 1/3 → 0 | In the eigenvalue book: CΨ unchanged, or a value ≠ ¼ | [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md) |
-| Joint scalar change invisible to the separated local subsystem | At J=0 the uncommunicated trace-preserving B operation leaves A's marginal unchanged | A's marginal changes with B's uncommunicated choice | [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md) |
-| Critical slowing at the cusp: asymptotic K(ε, tol) | (1/2)·ln(4ε/tol) + [−4 + (1/2)·ln(16·tol)]·√ε, zero fit parameters; finite-ε residuals remain, while the correction coefficient agrees at 0.5-2% across the tested tolerance grid | Expansion fails to approach the direct iteration count in its stated scale-separated regime | [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md) |
-| Cusp dwell time is γ-invariant | K_dwell = γ·t_dwell = 1.080088·δ for Bell+, std < 2×10⁻¹⁷ across γ ∈ [0.1, 10] | K_dwell varies with γ in rescaled units | [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md) |
+| Coherence-purity bound holds throughout Lindblad trajectory | 0 violations for Bell+ (d=4) and W (d=8) | Trajectory violates C ≥ Ψ²(d-1)/d + 1/d | [Algebraic Exploration](../experiments/crossing/ALGEBRAIC_EXPLORATION.md) |
+| CΨ after Eve intercept-resend depends on Eve's measurement basis | R(θ_Eve) = [sin²θ + \|sin2θ\|]²/18, closed form | R independent of θ_Eve | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Concurrence is basis-blind under intercept-resend | Conc = 1−f for all θ_Eve (exact) | Concurrence varies with θ_Eve at fixed f | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| CΨ distinguishes Eve from channel noise at equal Concurrence | 4 causes at Conc=0.80 give CΨ ∈ {0.058, 0.068, 0.115} | CΨ identical for Eve and noise at same Conc | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Off-diagonal ratio breaks θ_Eve degeneracy | \|ρ₀₁\|/\|ρ₀₃\| = cot(θ_Eve), monotonic | Ratio non-monotonic or θ_Eve-independent | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| All four Bell states give identical CΨ under Eve attack | CΨ(Φ+)=CΨ(Φ−)=CΨ(Ψ+)=CΨ(Ψ−) for all θ_Eve | Any Bell state differs | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| R(θ_Eve) has azimuthal symmetry | R depends on θ_Eve only, not φ | R varies with φ | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| R(θ_Eve) maximum at ~60°, not σ_x | R_max = 0.145 at θ_Eve ≈ 60° | Maximum at 90° (σ_x) | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| MI and Correlation are θ_Eve-independent | ΔMI, ΔCorr identical at all θ_Eve for fixed f | MI or Corr varies with θ_Eve | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Bridge framework detects Eve at stealth angle | Conc/MI/Corr show 17-24% delta at CΨ stealth | Eve invisible to all metrics at stealth | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| ξ-curvature identical for Eve and noise | d²ξ/dp² difference = 0.0% under added depolarization | Curvature discriminates Eve from noise | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Off-diagonal ratio invertible under noise | \|ρ₀₁\|/\|ρ₀₃\| is a unique function of θ_Eve at fixed (p,f), not cot(θ) but still invertible | Ratio degenerate or constant | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| θ_stealth deterministic function of (p,f) | θ_stealth(0.10, 0.20) = 72.2°, computable from calibration | θ_stealth unpredictable | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| No-signalling: rho_A unchanged by remote measurement | \|\|Δρ_A\|\| = 0 for Bell+ under B Z-measurement (averaged) | rho_A changes (no-signalling violated) | [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) |
+| CΨ under remote measurement (to ¼ in the eigenvalue book) | With Ψ the largest eigenvalue of ρ_A: CΨ 0.500 → 0.250 (C drops 1.0→0.5, Ψ unchanged at 0.5); with Ψ = l₁(ρ)/(d−1): 1/3 → 0 | In the eigenvalue book: CΨ unchanged, or a value ≠ ¼ | [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) |
+| Joint scalar change invisible to the separated local subsystem | At J=0 the uncommunicated trace-preserving B operation leaves A's marginal unchanged | A's marginal changes with B's uncommunicated choice | [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) |
+| Critical slowing at the cusp: asymptotic K(ε, tol) | (1/2)·ln(4ε/tol) + [−4 + (1/2)·ln(16·tol)]·√ε, zero fit parameters; finite-ε residuals remain, while the correction coefficient agrees at 0.5-2% across the tested tolerance grid | Expansion fails to approach the direct iteration count in its stated scale-separated regime | [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md) |
+| Cusp dwell time is γ-invariant | K_dwell = γ·t_dwell = 1.080088·δ for Bell+, std < 2×10⁻¹⁷ across γ ∈ [0.1, 10] | K_dwell varies with γ in rescaled units | [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md) |
 
 The separate universal-noise claim does not hold: the retired tool's three
 channel columns are one σ_z run, and under a real σ_x the correlation
 bridge crosses only after its plateau ends (C = 0.75). See
-[Noise Robustness](../experiments/NOISE_ROBUSTNESS.md).
+[Noise Robustness](../experiments/crossing/NOISE_ROBUSTNESS.md).
 
 ---
 
@@ -175,22 +175,22 @@ basis-pulse leak of ⟨Z⟩ (the sign flips).
 
 **Tier: 3, Concrete protocols, testable on existing quantum hardware or NMR**
 
-> Note: the QKD-forensics rows below verify the *mathematics* (the closed forms reproduce bit-exact), but the eavesdropping-*detection* application they were framed for is retired: the source [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) is marked Fallen for the application ("cannot replace or improve standard QKD detection"). The closed forms stand; the forensic protocol claim does not.
+> Note: the QKD-forensics rows below verify the *mathematics* (the closed forms reproduce bit-exact), but the eavesdropping-*detection* application they were framed for is retired: the source [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) is marked Fallen for the application ("cannot replace or improve standard QKD detection"). The closed forms stand; the forensic protocol claim does not.
 
 | Prediction | Specific value | Test protocol | Falsified if | Source |
 |------------|---------------|---------------|-------------|--------|
-| Critical slowing at CΨ = ¼ | Diverging convergence period | Tune system toward ¼, measure convergence time | No critical slowing | [Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md) |
-| Bridge fingerprints: initial state determines crossing trajectory | State-specific C(t), Ψ(t) curves | Prepare different initial states, run tomography through ¼ | All states show identical crossing | [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md) |
-| Discriminate a specified memory model from Markovian alternatives | The Markovian H=Y control gives ξ″(0)=−7; no iff test follows | Specify alternative generators and compare full trajectories | Diagnostic cannot distinguish its declared alternatives | [Algebraic Exploration](../experiments/ALGEBRAIC_EXPLORATION.md), [Core Algebra](historical/CORE_ALGEBRA.md) §11 |
-| QKD eavesdropping forensics | R(θ_E) = [sin²θ+\|sin2θ\|]²/18, ~500 pairs for 3.8σ (noiseless, naive Eve) | Prepare Bell+, intercept-resend on Bob, joint tomography | CΨ carries no θ_E information | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Multi-metric forensics detects Eve at stealth | MI/Conc/Corr > 17% delta even at CΨ stealth angle | Simultaneous tomography with multiple bridge metrics | All metrics fooled at stealth angle | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| CΨ identifies Eve's measurement basis | R(θ_E) = [sin²θ_E + \|sin 2θ_E\|]²/18 | Joint tomography of Bell+ after intercept-resend | CΨ constant across all θ_E | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Concurrence = 1−f (basis-independent) | Linear, θ_E-independent | Concurrence measurement on partially intercepted pairs | Concurrence depends on θ_E | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| CΨ azimuthally symmetric under Eve attack | R depends only on θ_E, not φ | Vary φ at fixed θ_E, compute CΨ | CΨ varies with φ | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Off-diagonal ratio (noiseless = cot(θ_E)) | \|ρ₀₁\|/\|ρ₀₃\| monotonic, breaks degeneracy; noiseless it equals cot(θ_E), under channel noise it deviates but stays invertible (see §2) | Tomographic element extraction | Ratio not monotonic in θ_E | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Eve σ_z ≈ dephasing in CΨ | CΨ = 0.058 for both at Conc = 0.80 (noiseless) | Compare Eve σ_z with pure dephasing | Distinguishable CΨ values | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| All four Bell states identical under Eve | R(θ_E) same for Φ+, Φ−, Ψ+, Ψ− | Repeat with all Bell states | CΨ depends on initial Bell state | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Strategic Eve has stealth angle | θ_stealth ≈ 42-74° makes CΨ(Eve+noise) ≈ CΨ(noise) | Optimize θ_E against CΨ detection | No stealth angle exists | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
+| Critical slowing at CΨ = ¼ | Diverging convergence period | Tune system toward ¼, measure convergence time | No critical slowing | [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) |
+| Bridge fingerprints: initial state determines crossing trajectory | State-specific C(t), Ψ(t) curves | Prepare different initial states, run tomography through ¼ | All states show identical crossing | [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md) |
+| Discriminate a specified memory model from Markovian alternatives | The Markovian H=Y control gives ξ″(0)=−7; no iff test follows | Specify alternative generators and compare full trajectories | Diagnostic cannot distinguish its declared alternatives | [Algebraic Exploration](../experiments/crossing/ALGEBRAIC_EXPLORATION.md), [Core Algebra](historical/CORE_ALGEBRA.md) §11 |
+| QKD eavesdropping forensics | R(θ_E) = [sin²θ+\|sin2θ\|]²/18, ~500 pairs for 3.8σ (noiseless, naive Eve) | Prepare Bell+, intercept-resend on Bob, joint tomography | CΨ carries no θ_E information | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Multi-metric forensics detects Eve at stealth | MI/Conc/Corr > 17% delta even at CΨ stealth angle | Simultaneous tomography with multiple bridge metrics | All metrics fooled at stealth angle | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| CΨ identifies Eve's measurement basis | R(θ_E) = [sin²θ_E + \|sin 2θ_E\|]²/18 | Joint tomography of Bell+ after intercept-resend | CΨ constant across all θ_E | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Concurrence = 1−f (basis-independent) | Linear, θ_E-independent | Concurrence measurement on partially intercepted pairs | Concurrence depends on θ_E | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| CΨ azimuthally symmetric under Eve attack | R depends only on θ_E, not φ | Vary φ at fixed θ_E, compute CΨ | CΨ varies with φ | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Off-diagonal ratio (noiseless = cot(θ_E)) | \|ρ₀₁\|/\|ρ₀₃\| monotonic, breaks degeneracy; noiseless it equals cot(θ_E), under channel noise it deviates but stays invertible (see §2) | Tomographic element extraction | Ratio not monotonic in θ_E | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Eve σ_z ≈ dephasing in CΨ | CΨ = 0.058 for both at Conc = 0.80 (noiseless) | Compare Eve σ_z with pure dephasing | Distinguishable CΨ values | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| All four Bell states identical under Eve | R(θ_E) same for Φ+, Φ−, Ψ+, Ψ− | Repeat with all Bell states | CΨ depends on initial Bell state | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
+| Strategic Eve has stealth angle | θ_stealth ≈ 42-74° makes CΨ(Eve+noise) ≈ CΨ(noise) | Optimize θ_E against CΨ detection | No stealth angle exists | [QKD Eavesdropping Forensics](../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) |
 | Moment-tower pump channel (F120, added 2026-06-11; **RUN same day on ibm_kingston**) | slope of ⟨H_p^j⟩ from I/d = (1/d)·Σ_l Δγ_l·t_j(l); first nonzero rung k ⟹ palindrome hard at m\* ≤ 2k+1; rung-2 witness has slope⟨H⟩ = 0 exactly next to firing slope⟨H²⟩ | Basis-state-averaged preparation, free evolution under the chip's own damping, Pauli-polynomial readout of ⟨H_p^j⟩ early-window slopes | Slopes deviate from the closed form at the device's true pump vector, or the null rung fires | **Structure CONFIRMED** (double null z = 1.47/0.04, first firing rung 2 read from hardware (the ⟨H²⟩ identity holds by construction and is not evidence), site tracking, 0.3-5.7% reproducibility); the in-situ pump ≤ Γ bound holds on all qubits (prep-conditioned, same-day correction of an initial cross-epoch misread); finding: minute-scale T1 telegraphing on q13 and q9; the protocol is self-arbitrating (pump, Γ, γ↑ from one circuit set). [Experiment](../experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md), [proof + protocol](proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md), registry entry `f120_moment_tower_kingston_june2026` |
 
 ---
@@ -201,8 +201,8 @@ basis-pulse leak of ⟨Z⟩ (the sign flips).
 
 | Prediction | Direction | Would require | Falsified if | Source |
 |------------|-----------|---------------|-------------|--------|
-| θ measures proximity to ¼ boundary | θ = arctan(√(4CΨ−1)) | Continuous CΨ monitoring near boundary | θ uncorrelated with distance to ¼ | [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md) |
-| Fractal structure in coherence decay near ¼ | Self-similar patterns | High-resolution time series near boundary | Smooth exponential decay | [Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md) |
+| θ measures proximity to ¼ boundary | θ = arctan(√(4CΨ−1)) | Continuous CΨ monitoring near boundary | θ uncorrelated with distance to ¼ | [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md) |
+| Fractal structure in coherence decay near ¼ | Self-similar patterns | High-resolution time series near boundary | Smooth exponential decay | [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) |
 
 ---
 
@@ -212,8 +212,8 @@ basis-pulse leak of ⟨Z⟩ (the sign flips).
 
 | Prediction | Implication | Would require | Falsified if | Source |
 |------------|------------|---------------|--------------|--------|
-| Experienced time = rate of ¼ crossings | High C → more crossings/sec → denser time | Subjective time measurement against coupling strength | Time perception independent of coupling | [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md) |
-| Anesthesia = C → 0 for environmental coupling | Zero crossings → zero experienced time | Neural coupling measurement during anesthesia | Time perception persists with C = 0 | [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md) |
+| Experienced time = rate of ¼ crossings | High C → more crossings/sec → denser time | Subjective time measurement against coupling strength | Time perception independent of coupling | [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md) |
+| Anesthesia = C → 0 for environmental coupling | Zero crossings → zero experienced time | Neural coupling measurement during anesthesia | Time perception persists with C = 0 | [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md) |
 
 ---
 
@@ -240,19 +240,19 @@ basis-pulse leak of ⟨Z⟩ (the sign flips).
 
 **Tier: 4, Generated by 120B-parameter local LLM agents using tools no longer available. Could not be independently reproduced (2026-02-08). These are hypotheses, not results.**
 
-See [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md), Sections 8-9, for full context.
+See [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md), Sections 8-9, for full context.
 
 | Claim | Claimed value | Why unverified | Falsified if | Source |
 |-------|--------------|----------------|-------------|--------|
-| C_int ≫ C_ext (33:1 ratio) | 0.427 vs 0.013 | Refuted, see below | No 33:1 on Bell+ in either set-up (met, see below) | [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §9 |
-| t_coh ~ N (linear scaling) | Linear, N = 2 to 6 | Not reproduced by MCP tools | Exponential decay with N | [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §9 |
-| δ requires dynamics (H ≠ 0) | δ = 0 when H = 0 | Not reproduced by MCP tools | δ > 0 with H = 0 | [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §8 |
-| C = 0.5 is optimal observer | Maximum R at C = 0.5 | Not independently tested | Peak at C ≠ 0.5 | [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) |
+| C_int ≫ C_ext (33:1 ratio) | 0.427 vs 0.013 | Refuted, see below | No 33:1 on Bell+ in either set-up (met, see below) | [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §9 |
+| t_coh ~ N (linear scaling) | Linear, N = 2 to 6 | Not reproduced by MCP tools | Exponential decay with N | [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §9 |
+| δ requires dynamics (H ≠ 0) | δ = 0 when H = 0 | Not reproduced by MCP tools | δ > 0 with H = 0 | [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §8 |
+| C = 0.5 is optimal observer | Maximum R at C = 0.5 | Not independently tested | Peak at C ≠ 0.5 | [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) |
 
 These claims may be correct. They may also be artifacts of the agent's training data or tool usage. Until independently verified, they carry no epistemic weight.
 
 **Current status** (two of the four are settled):
-- **C_int ≫ C_ext (33:1): REFUTED on Bell+, in both set-ups.** At a fixed noise budget, [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §9: 21 splits on Bell+ give identical dynamics. In the retired tool's own comparison, γ on both sites against γ on one: δ = −0.111 against −0.074 at γ = 0.1, t = 1 ([Mediator as Quantum Transistor](../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md) §2.3).
+- **C_int ≫ C_ext (33:1): REFUTED on Bell+, in both set-ups.** At a fixed noise budget, [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §9: 21 splits on Bell+ give identical dynamics. In the retired tool's own comparison, γ on both sites against γ on one: δ = −0.111 against −0.074 at γ = 0.1, t = 1 ([Mediator as Quantum Transistor](../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md) §2.3).
 - **"δ requires dynamics (H≠0)": REFUTED.** [The Genesis of an Oscillation](THE_GENESIS_OF_AN_OSCILLATION.md): the oscillation is J-driven with no threshold (born at Q=0+); §9 records a finite positive-J interval-shift scan; it does not prove an all-J detectability theorem.
 - **"C=0.5 is optimal observer": still unverified.** The literal "max R at C=0.5" claim has not been re-tested. Equal normalized E/I fractions give one half arithmetically, but [Complexity Threshold](../hypotheses/COMPLEXITY_THRESHOLD.md) supplies no persistence optimum or neural boundary from that equality.
 - **"t_coh ~ N linear": still unverified** (no later test located).
@@ -265,7 +265,7 @@ These claims may be correct. They may also be artifacts of the agent's training 
 
 | Prediction | Result | Implication | Source |
 |------------|--------|-------------|--------|
-| Single-system sims discriminate metric forms | **Null:** Cannot distinguish | A γ-form discrimination null; not a framework failure (the earlier "equivalence principle" reading rested on the now-retired gravity interpretation) | [Metric Discrimination](../experiments/METRIC_DISCRIMINATION.md) |
+| Single-system sims discriminate metric forms | **Null:** Cannot distinguish | A γ-form discrimination null; not a framework failure (the earlier "equivalence principle" reading rested on the now-retired gravity interpretation) | [Metric Discrimination](../experiments/crossing/METRIC_DISCRIMINATION.md) |
 
 ---
 
@@ -276,9 +276,9 @@ These claims may be correct. They may also be artifacts of the agent's training 
 | Prediction | Why falsified | Correct result | Source |
 |------------|---------------|----------------|--------|
 | E = mγ² (decay energy quadratic in γ) | The decay law is **linear** in γ, not quadratic | Absorption Theorem: Re(λ) = −2γ⟨n_XY⟩ (linear; proven, and read numerically on 1,342 modes as ratio 1.000000, CV 0.0000 at the printed digits) | [the Absorption Theorem proof](proofs/PROOF_ABSORPTION_THEOREM.md) |
-| Dephasing survival is basis-dependent: σ_x dephasing moves the surviving \|0+0+⟩ pair from (0,2) to (1,3) | Under σ_x the same single pair (0,2) crosses and (1,3) stays below | N=4 ring, γ=0.05, pairwise bridge under exact propagation: (0,2) max 0.320 under σ_z and 0.335 under σ_x; (1,3) max 0.224 and 0.240 | [Dynamic Entanglement](../experiments/DYNAMIC_ENTANGLEMENT.md) §5.3 + [delta_calc_pairwise_bridge.py](../simulations/delta_calc_pairwise_bridge.py) |
-| Cross-pairs stay incoherent: Bell+⊗Bell+ cross-pairs keep C = 0, l₁ = 0 at all times | The Hamiltonian entangles them | N=4 ring, γ=0.05, t ≤ 5: concurrence up to 0.56 and l₁ up to 0.84; they still never cross (concurrence-book CΨ ≤ 0.147) | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) §3.3 + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
-| Strong dynamics needed for CΨ > ¼ (threshold at h ≈ 0.9) | The sweep's C·Ψ column sat below ¼ because Ψ was fixed at 0.27, not for lack of dynamics | The same runs, read with the density matrix's own Ψ (concurrence × l₁/3), stay above ¼ at h = 0.7 as at h = 1.0 | [Simulation Evidence](../experiments/SIMULATION_EVIDENCE.md) §2 note + [Operator Feedback](../experiments/OPERATOR_FEEDBACK.md) §4 + [delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py) |
+| Dephasing survival is basis-dependent: σ_x dephasing moves the surviving \|0+0+⟩ pair from (0,2) to (1,3) | Under σ_x the same single pair (0,2) crosses and (1,3) stays below | N=4 ring, γ=0.05, pairwise bridge under exact propagation: (0,2) max 0.320 under σ_z and 0.335 under σ_x; (1,3) max 0.224 and 0.240 | [Dynamic Entanglement](../experiments/crossing/DYNAMIC_ENTANGLEMENT.md) §5.3 + [delta_calc_pairwise_bridge.py](../simulations/delta_calc_pairwise_bridge.py) |
+| Cross-pairs stay incoherent: Bell+⊗Bell+ cross-pairs keep C = 0, l₁ = 0 at all times | The Hamiltonian entangles them | N=4 ring, γ=0.05, t ≤ 5: concurrence up to 0.56 and l₁ up to 0.84; they still never cross (concurrence-book CΨ ≤ 0.147) | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) §3.3 + [subsystem_crossing_pairs.py](../simulations/subsystem_crossing_pairs.py) |
+| Strong dynamics needed for CΨ > ¼ (threshold at h ≈ 0.9) | The sweep's C·Ψ column sat below ¼ because Ψ was fixed at 0.27, not for lack of dynamics | The same runs, read with the density matrix's own Ψ (concurrence × l₁/3), stay above ¼ at h = 0.7 as at h = 1.0 | [Simulation Evidence](../experiments/crossing/SIMULATION_EVIDENCE.md) §2 note + [Operator Feedback](../experiments/crossing/OPERATOR_FEEDBACK.md) §4 + [delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py) |
 
 ---
 
@@ -288,30 +288,30 @@ These claims may be correct. They may also be artifacts of the agent's training 
 
 | Hypothesis | Result | Why closed | What survives | Source |
 |------------|--------|-----------|---------------|--------|
-| Bridge protocol (dynamic: B signals A via CΨ crossing) | **Dead for J=0.** No-signalling holds exactly. ρ_A unchanged. CΨ regime change invisible to A. | C is global (ρ_AB), not local. No single-qubit measurement accesses it. | QKD forensics with a channel | [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md) |
-| Bridge protocol (pre-encoded crossing schedule) | No demonstrated advantage at J=0 | Joint fingerprints are not locally available; no-signalling does not equate all entangled correlations with shared randomness | Coupled finite readouts, not a channel-free reopening | [Bridge Closure](../experiments/BRIDGE_CLOSURE.md) |
+| Bridge protocol (dynamic: B signals A via CΨ crossing) | **Dead for J=0.** No-signalling holds exactly. ρ_A unchanged. CΨ regime change invisible to A. | C is global (ρ_AB), not local. No single-qubit measurement accesses it. | QKD forensics with a channel | [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) |
+| Bridge protocol (pre-encoded crossing schedule) | No demonstrated advantage at J=0 | Joint fingerprints are not locally available; no-signalling does not equate all entangled correlations with shared randomness | Coupled finite readouts, not a channel-free reopening | [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md) |
 
 **Tier: 2, finite inter-qubit J-coupling readings (J > 0), not a channel-free reopening.** The
 "environments" in the cited experiment are γ values (0.01-0.50), not
 gravitational fields; the experiment's own gravity reading is fallen
-(recorded in [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md),
+(recorded in [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md),
 which keeps its historical filename). The J-coupling results below stand.
 
 | Prediction | Result | Source |
 |-----------|--------|--------|
-| Fixed-book Bell+ concurrence crossing | Hamiltonian-dead Bell+ with Wootters concurrence and equal local Z-dephasing: K_conc=ln(4/3)/8=0.0359602590564726. The fixed book includes generator, state, readout, target and crossing convention; no arbitrary-H/readout/channel factorization follows. A fixed-J gamma sweep generally moves Q=J/γ. See the [F14 scope](ANALYTICAL_FORMULAS.md#f14-k-invariance-tier-2-lindblad-scaling) | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| K is state-dependent (varies with initial entanglement) | Confirmed, in closed form: K_conc(α) = ln(4 sin²(2α)/3)/8 on cosα\|00⟩ + sinα\|11⟩, initial equality at α = 30°, not a positive-time downward crossing | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Interval shift in the sampled positive-J range | No threshold seen in this finite scan; J = 0.001 gives about 0.03% shift. Detectability needs an acquisition/error model | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Different local readouts in the named run | \|++⟩ reaches the selected local quarter level; Bell+ does not in that run; neither is an experienced clock | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Concurrence-book α < 30° has no positive downward crossing | The Hamiltonian-dead cosα\|00⟩+sinα\|11⟩ family starts below the selected level; no claim about time | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Finite coupled-model crossing-time shift | Δt = -0.218 at J=0.01, a 2.54% shift against 8.5837; this is not a channel-capacity measurement | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Toy repeated-trajectory jitter estimate | N_min=(σ/Δt)² gives about 21 at σ=1.0 (11.7% of t₀), or ~1550 at full-t₀ jitter; no acquisition/error criterion or one-bit channel is established | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| Coupling accelerates local crossing vs single qubit (0.07x at J=1) | Confirmed. \|+,0⟩ with J=1: t=0.64 vs single \|+⟩: t=8.58 | [Observer × Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md) |
-| No energy threshold for crossing: same ⟨H⟩, different crossing | Confirmed. ⟨H⟩ = J for all α, crossing depends on CΨ(0) | [Minimum Crossing Energy](../experiments/MINIMUM_CROSSING_ENERGY.md) |
-| α_critical = 30° exactly, CΨ(0) = ¼ exactly | Confirmed. Binary search to 10⁻¹⁵ precision | [Minimum Crossing Energy](../experiments/MINIMUM_CROSSING_ENERGY.md) |
-| Product-state pumping in the finite run | \|01> and \|10> reach 0.308/YES in the current producer at J/γ=20 (historical table: 0.309). The separate \|+,0>, \|0,+>, \|+,1> rows are unresolved: current producer 0.077/NO versus historical 0.295/YES | [Minimum Crossing Energy](../experiments/MINIMUM_CROSSING_ENERGY.md) |
-| Three named initial eigenstates: finite CΨ_max=0 | \|++⟩, \|00⟩, \|11⟩ in the recorded concurrence run; \|++⟩ dephases and its purity changes, while \|00⟩ and \|11⟩ are stationary | [Minimum Crossing Energy](../experiments/MINIMUM_CROSSING_ENERGY.md) |
-| Finite \|01> product J/γ sweep | The stated scan crosses between J/γ=5 (0.248/NO) and 10 (0.286/YES), not a state-universal threshold | [Minimum Crossing Energy](../experiments/MINIMUM_CROSSING_ENERGY.md) |
+| Fixed-book Bell+ concurrence crossing | Hamiltonian-dead Bell+ with Wootters concurrence and equal local Z-dephasing: K_conc=ln(4/3)/8=0.0359602590564726. The fixed book includes generator, state, readout, target and crossing convention; no arbitrary-H/readout/channel factorization follows. A fixed-J gamma sweep generally moves Q=J/γ. See the [F14 scope](ANALYTICAL_FORMULAS.md#f14-k-invariance-tier-2-lindblad-scaling) | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| K is state-dependent (varies with initial entanglement) | Confirmed, in closed form: K_conc(α) = ln(4 sin²(2α)/3)/8 on cosα\|00⟩ + sinα\|11⟩, initial equality at α = 30°, not a positive-time downward crossing | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Interval shift in the sampled positive-J range | No threshold seen in this finite scan; J = 0.001 gives about 0.03% shift. Detectability needs an acquisition/error model | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Different local readouts in the named run | \|++⟩ reaches the selected local quarter level; Bell+ does not in that run; neither is an experienced clock | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Concurrence-book α < 30° has no positive downward crossing | The Hamiltonian-dead cosα\|00⟩+sinα\|11⟩ family starts below the selected level; no claim about time | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Finite coupled-model crossing-time shift | Δt = -0.218 at J=0.01, a 2.54% shift against 8.5837; this is not a channel-capacity measurement | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Toy repeated-trajectory jitter estimate | N_min=(σ/Δt)² gives about 21 at σ=1.0 (11.7% of t₀), or ~1550 at full-t₀ jitter; no acquisition/error criterion or one-bit channel is established | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| Coupling accelerates local crossing vs single qubit (0.07x at J=1) | Confirmed. \|+,0⟩ with J=1: t=0.64 vs single \|+⟩: t=8.58 | [Observer × Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) |
+| No energy threshold for crossing: same ⟨H⟩, different crossing | Confirmed. ⟨H⟩ = J for all α, crossing depends on CΨ(0) | [Minimum Crossing Energy](../experiments/crossing/MINIMUM_CROSSING_ENERGY.md) |
+| α_critical = 30° exactly, CΨ(0) = ¼ exactly | Confirmed. Binary search to 10⁻¹⁵ precision | [Minimum Crossing Energy](../experiments/crossing/MINIMUM_CROSSING_ENERGY.md) |
+| Product-state pumping in the finite run | \|01> and \|10> reach 0.308/YES in the current producer at J/γ=20 (historical table: 0.309). The separate \|+,0>, \|0,+>, \|+,1> rows are unresolved: current producer 0.077/NO versus historical 0.295/YES | [Minimum Crossing Energy](../experiments/crossing/MINIMUM_CROSSING_ENERGY.md) |
+| Three named initial eigenstates: finite CΨ_max=0 | \|++⟩, \|00⟩, \|11⟩ in the recorded concurrence run; \|++⟩ dephases and its purity changes, while \|00⟩ and \|11⟩ are stationary | [Minimum Crossing Energy](../experiments/crossing/MINIMUM_CROSSING_ENERGY.md) |
+| Finite \|01> product J/γ sweep | The stated scan crosses between J/γ=5 (0.248/NO) and 10 (0.286/YES), not a state-universal threshold | [Minimum Crossing Energy](../experiments/crossing/MINIMUM_CROSSING_ENERGY.md) |
 
 ---
 
@@ -337,5 +337,5 @@ which keeps its historical filename). The J-coupling results below stand.
 
 *This document consolidates predictions from across the R = CΨ² framework.*
 *For the proven algebra, see [Core Algebra](historical/CORE_ALGEBRA.md). For the interpretive framework, see [Interpretive Framework](../hypotheses/archive/INTERPRETIVE_FRAMEWORK.md).*
-*For the phase boundary analysis, see [Dynamic Fixed Points](../experiments/DYNAMIC_FIXED_POINTS.md).*
+*For the phase boundary analysis, see [Dynamic Fixed Points](../experiments/crossing/DYNAMIC_FIXED_POINTS.md).*
 *For weaknesses and honest self-assessment, see [Weaknesses](WEAKNESSES_OPEN_QUESTIONS.md).*

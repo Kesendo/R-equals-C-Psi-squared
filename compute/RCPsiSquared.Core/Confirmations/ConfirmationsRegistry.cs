@@ -43,7 +43,7 @@ public static class ConfirmationsRegistry
             PredictedValue: "F25: CΨ(t) = f·(1+f²)/6 with f = exp(-4·γ·t)",
             MeasuredValue: "RMS residual 0.0097 vs in-situ γ_fit",
             HardwareData: "data/ibm_cusp_precision_april2026/cusp_precision_ibm_kingston_20260426_115939.json",
-            ExperimentDoc: "experiments/CRITICAL_SLOWING_AT_THE_CUSP.md",
+            ExperimentDoc: "experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md",
             FrameworkPrimitive: "F25 closed-form CΨ(t)",
             Description: "Bell+ trajectory through CΨ=1/4 cusp confirmed point-by-point on Kingston (19 delay points, qubits 14-15)."),
 
@@ -56,7 +56,7 @@ public static class ConfirmationsRegistry
             PredictedValue: "F57: γ-independent, F25 prefactor 1.0801 for pure Z-dephasing",
             MeasuredValue: "Pair A 0.6492, Pair B 0.6937 (6.4% spread despite 2.55× γ ratio)",
             HardwareData: "data/ibm_cusp_slowing_april2026/cusp_slowing_ibm_kingston_20260416_212042.json",
-            ExperimentDoc: "experiments/CRITICAL_SLOWING_AT_THE_CUSP.md",
+            ExperimentDoc: "experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md",
             FrameworkPrimitive: "K_dwell formula in F57",
             Description: "Two Kingston Bell+ pairs at 2.55× different fitted γ give K_dwell/δ within 6.4% of each other, at an " +
                 "absolute prefactor 0.67 against the pure-Z prediction 1.0801. An approximate two-pair comparison: pair identity " +
@@ -233,12 +233,12 @@ public static class ConfirmationsRegistry
                 "(Pair B_high Ω=0.13 produced no magnitude crossing in the delay window: its first sample, at t = 1.86 μs, read |CΨ_com| = 0.245, within shot noise of 1/4 like the first samples of the three that crossed (0.253 to 0.256), so the window opened at the threshold.) " +
                 "Residuals shrink as Ω increases (15.7° → 9.1° at Ω 0.13 → 0.25 on Pair A_mid); what the residual carries is read in the data README.",
             HardwareData: "data/ibm_f95_angle_steering_may2026/cusp_complex_phase_hardware_ibm_kingston_omega0.{130,250}_20260516_*.json (+ matching PNGs and partial-run JSONs; see README.md in that directory for details)",
-            ExperimentDoc: "experiments/CPSI_COMPLEX_PLANE.md (conceptual predecessor; F95 closed form derived 2026-05-16 same day)",
+            ExperimentDoc: "experiments/crossing/CPSI_COMPLEX_PLANE.md (conceptual predecessor; F95 closed form derived 2026-05-16 same day)",
             FrameworkPrimitive: "complex CΨ_com signed-sum-of-off-diagonals extension (the steered phase arg(CΨ_com)) + " +
                 "F25 Lindblad CΨ trajectory + F95AngleAtQuadraticZero (θ(c;b) = arctan(√(c/b² − 1)), " +
                 "finite b>0; the square-root form the dwell arc length shares)",
             Description:
-                "Hardware phase response of the complex-CΨ angle arg(CΨ_com), which shares the square-root form of F95 in its dwell arc length but is not the θ of F95 itself (experiments/CPSI_COMPLEX_PLANE.md), to per-chunk RZ(Ω·Δt) injection on one qubit of each Bell-like pair on IBM Kingston. " +
+                "Hardware phase response of the complex-CΨ angle arg(CΨ_com), which shares the square-root form of F95 in its dwell arc length but is not the θ of F95 itself (experiments/crossing/CPSI_COMPLEX_PLANE.md), to per-chunk RZ(Ω·Δt) injection on one qubit of each Bell-like pair on IBM Kingston. " +
                 "Two Ω values (0.13 and 0.25 rad/μs) on two qubit pairs (A_mid mid-T2 [82,83], B_high high-T2 [13,14]) in 14 minutes total billed QPU. " +
                 "All four conditions sat at |CΨ_com| ≈ 1/4 by their first sample (0.245 to 0.256, within shot noise of 1/4), where the run model predicted the crossing at 10.8 and 18.6 μs; three were read as crossings inside the first delay interval. " +
                 "The listed arg_predicted is φ₀ − Ω·t_cross at the MEASURED crossing time, so the residuals (6.8° to 15.7°) compare the read phase with the injected phase and contain no γ. " +
@@ -290,7 +290,7 @@ public static class ConfirmationsRegistry
             HardwareData:
                 "data/ibm_ep_onset_may2026/ (Part A ep_onset_hardware_ibm_kingston_20260531_060943.json, " +
                 "Part B ep_onset_hardware_ep_ibm_kingston_20260531_064022.json + same-day simulate JSONs)",
-            ExperimentDoc: "experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md",
+            ExperimentDoc: "experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md",
             FrameworkPrimitive:
                 "CoherenceHorizonClaim (the (1,1)-block EP of the walk, Q*(3) = √2, inspect --root horizon) + EpCharacterWitness (inspect --root epcharacter, DEFECTIVE) + EpField hardware node (inspect --axis ep), with the hardware curve converted from the runner's coherence-rate labels to canonical Lindblad Q",
             Description:

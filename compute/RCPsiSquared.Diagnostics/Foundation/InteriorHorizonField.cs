@@ -13,7 +13,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>Five readings use a geometric |ε|-ladder around ¼: the scalar marks; the F95 heading
 /// θ → 0 from c &gt; ¼; the recurrence iteration count from c &lt; ¼; the relative-stop control
 /// showing how much of the rescaled count belongs to the stopping rule; and the Bell+/pure-Z dwell
-/// with its Kingston records (experiments/CRITICAL_SLOWING_AT_THE_CUSP.md).</para>
+/// with its Kingston records (experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md).</para>
 ///
 /// <para>The heading reads from the complex-root side (¼ + |ε|, plus ¼ itself where the
 /// closed form is exactly θ = 0). The recurrence reads from the two-real-root side

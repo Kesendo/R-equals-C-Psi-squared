@@ -28,7 +28,7 @@ measured separation.
 **Script:** [`simulations/f138_rank_criterion.py`](../../simulations/f138_rank_criterion.py)
 → [`f138_rank_criterion.txt`](../../simulations/results/f138_rank_criterion.txt)
 **Builds on:**
-- [The pairing condition](../../experiments/THE_PAIRING_CONDITION.md), whose
+- [The pairing condition](../../experiments/mirror/THE_PAIRING_CONDITION.md), whose
   criterion this sharpens and whose sufficiency calculation it consumes
   unchanged; this file supplies the derivation of necessity.
 - [F1](../ANALYTICAL_FORMULAS.md) for the palindrome, and
@@ -39,7 +39,7 @@ measured separation.
 - [PROOF_F103_F87_Z2_CUBED_REFINEMENT](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)
   §7.5 for the forcing step in a narrower setting, and §7.12 for the three rows
   gated here.
-- [Degeneracy Palindrome](../../experiments/DEGENERACY_PALINDROME.md) Result 2
+- [Degeneracy Palindrome](../../experiments/spectral/DEGENERACY_PALINDROME.md) Result 2
   for both counts of the canonical case.
 
 <!-- STAGE 0 SWEEP RECORD (for us, not for the reader: hidden on GitHub, read by every session, agent and hook)
@@ -109,7 +109,7 @@ reviewers checked it against the stores at source.
   [PROOF_ASYMPTOTIC_SECTOR_PROJECTION](PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md)
   Step 2 owns the fixed-point algebra as decoherence-free subalgebra ∩
   commutant, which is the frame Lemma 1's kernel end lands in.
-- **[`experiments/`](../../experiments/), and the join is narrow.** [DEGENERACY_PALINDROME](../../experiments/DEGENERACY_PALINDROME.md)
+- **[`experiments/`](../../experiments/), and the join is narrow.** [DEGENERACY_PALINDROME](../../experiments/spectral/DEGENERACY_PALINDROME.md)
   Result 2 carries **both** counts, on **one page**, and states the bijection
   outright: *"At Re = 0: these are the N + 1 conserved quantities … At Re = −Nγ:
   these are the N + 1 XOR sector modes, the fastest-decaying … conserved
@@ -122,11 +122,11 @@ reviewers checked it against the stores at source.
   trap** (fenced in [GLOSSARY](../GLOSSARY.md) and
   [CAUGHT_ERRORS](../CAUGHT_ERRORS.md)):
   DEGENERACY_PALINDROME writes the far end as −Nγ at γ = 0.1 per site, while
-  [XOR_SPACE](../../experiments/XOR_SPACE.md) writes it as −2Σγ in the canonical
+  [XOR_SPACE](../../experiments/spectral/XOR_SPACE.md) writes it as −2Σγ in the canonical
   Lindblad book. Those are the same point (γ_there = 2γ_canonical; at N = 3 and
   γ = 0.05 the GLOSSARY row gives 2Σγ = 0.30), and this file works throughout in the canonical
   book, in which the far end is −2σ.
-  [SYMMETRY_CENSUS](../../experiments/SYMMETRY_CENSUS.md) carries both operator
+  [SYMMETRY_CENSUS](../../experiments/mirror/SYMMETRY_CENSUS.md) carries both operator
   conditions months old and reads them as invariance, correctly for the two-sided
   conjugation; the pairing-condition page adds that one-sided multiplication by
   the same X^⊗N reflects.
@@ -183,7 +183,7 @@ reviewers checked it against the stores at source.
   family of palindromic cases.
 -->
 
-**And one page in exactly this territory:** [DEPOLARIZING_PALINDROME](../../experiments/DEPOLARIZING_PALINDROME.md)
+**And one page in exactly this territory:** [DEPOLARIZING_PALINDROME](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)
 §8 states an iff in exactly this territory, *"the Liouvillian palindrome holds under dephasing
 noise if and only if the noise has at most two Pauli axes"*, and it is the
 SAME-SITE reading, where F138 clause 1 and the pairing page answer the
@@ -260,7 +260,7 @@ commutes with H and carries every jump onto its negative, U·A_l·U† = −A_l,
 the conjugation ρ ↦ UρU† keeps each dissipator and commutes with L: a weak
 symmetry, and not a strong one, since [U, A_l] = 2·U·A_l ≠ 0. Not every
 unitary weak symmetry lies in 𝒩 or 𝒲: one that keeps some jumps and reverses
-others, or exchanges two jumps of equal rate, lies in neither. [The colouring page](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)
+others, or exchanges two jumps of equal rate, lies in neither. [The colouring page](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)
 reads a colouring, a Pauli string in 𝒲, this way.
 
 **Two fences, both load bearing, and one consequence.** The rate fence is gated (10b);
@@ -459,7 +459,7 @@ alg(0) = alg(−2σ). By Lemma 2 both are geometric, so dim ker L = dim ker(L+2�
     ℒ_U L ℒ_U⁻¹ = −L† − 2σ
 
 directly, the computation carried out in
-[The pairing condition](../../experiments/THE_PAIRING_CONDITION.md): only the
+[The pairing condition](../../experiments/mirror/THE_PAIRING_CONDITION.md): only the
 left factor is conjugated, the commutator term is untouched, the dissipator's
 U A U⁻¹ ρ A becomes −AρA, and the surviving −σρ against the +σρ of −L† is where
 the −2σ comes from. Within §(a)'s class, where the Hermitian jumps make the dissipator self-adjoint, it needs U invertible and nothing more; for a unitary
@@ -505,7 +505,7 @@ line through it.
 **(f2) The canonical chain.** For the Heisenberg chain under Z-dephasing on
 every site, 𝒩 is spanned by the N+1 magnetization-sector projectors and 𝒲 by
 the N+1 XOR-sector modes. Both counts are on one page,
-[DEGENERACY_PALINDROME](../../experiments/DEGENERACY_PALINDROME.md) Result 2,
+[DEGENERACY_PALINDROME](../../experiments/spectral/DEGENERACY_PALINDROME.md) Result 2,
 which states the bijection between them outright and reads it as a consequence
 of Π. The theorem inverts that reading: the bijection is not downstream of the
 palindrome, it **is** the palindrome, and it decides cases where Π is not
@@ -564,7 +564,7 @@ arithmetic: `fw.odd_word_obstruction`
 ([`simulations/framework/diagnostics/f158_odd_word.py`](../../simulations/framework/diagnostics/f158_odd_word.py))
 finds the shortest such word with a nonzero trace, multiplying Pauli strings over
 the Gaussian rationals, so a nonzero trace is a certificate and not a reading. On
-the N = 3 census of [the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)
+the N = 3 census of [the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)
 (36,288 rows) it never fires on the 9,609 rows this theorem's two ranks call
 palindromic, and it certifies 24,671 of the 26,679 broken rows with one jump letter
 (Tr(H^k·A), k ≤ 4) and 25,831 with up to three, each by an exact trace, so those
@@ -874,7 +874,7 @@ exactly (U scaled to Gaussian-integer entries, [U, H] = 0 and U Z₂ = −Z₂ U
 compared with == 0; with the site-4 field doubled the commutator is nonzero):
 the "if" of the theorem beyond any colouring, at N = 5 on the chain with four
 undephased sites, outside the sweep of
-[the colouring page](../../experiments/THE_PALINDROME_AS_A_COLOURING.md),
+[the colouring page](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md),
 whose five-site rows with two undephased sites find no symmetry element on
 the chain, 36 on the star and 60 on K₅, and which states the in-place rule on
 the five-site ring: every dephased site must stay fixed. Its control with the magnitudes unequal
@@ -929,7 +929,7 @@ magnetization and commutes with X^⊗N, the sector of coherences |i⟩⟨j| with
 popcounts (p, q) still pairs with the sector (q, N − p), about −(K_p + K_q)/2, wherever
 K = Σ_μ c_μ†c_μ takes one value K_p on popcount p and one value K_q on popcount q, which every
 sector does under one covariance common to every pair
-([The Mirror under a Shared Field](../../experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md)).
+([The Mirror under a Shared Field](../../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md)).
 
 **What would falsify it:** one configuration where the two nullities agree and
 the spectrum does not pair, or one where it pairs and they differ. Either would

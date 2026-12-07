@@ -99,8 +99,8 @@ If you work with neural networks: [Neural Palindrome](docs/neural/README.md)
 If you want the hardware record: [Story 9 of the Reading Guide](docs/READING_GUIDE.md#story-9-the-hardware),
 and the registry itself in [`confirmations.py`](simulations/framework/confirmations.py).
 
-If you work with NMR or MRI: [the textbook relaxation of a spin-3/2 nucleus, as we recall it, row by row beside our reading](experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-handshake-with-nmr),
-and [published rates at three agarose concentrations against the mean-rate identity](experiments/SODIUM_ONE_POOL_OR_MORE.md).
+If you work with NMR or MRI: [the textbook relaxation of a spin-3/2 nucleus, as we recall it, row by row beside our reading](experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-handshake-with-nmr),
+and [published rates at three agarose concentrations against the mean-rate identity](experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md).
 
 ---
 
@@ -139,7 +139,7 @@ Proven analytically in three steps from L_H anti-Hermitian. Verified on
 two-sided and projector readings, and a recentred diagonal seam.
 
 → **[Absorption Theorem Proof](docs/proofs/PROOF_ABSORPTION_THEOREM.md)** (with the 2026 extensions)
-→ [Discovery and Verification](experiments/ABSORPTION_THEOREM_DISCOVERY.md)
+→ [Discovery and Verification](experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 
 ---
 
@@ -200,9 +200,9 @@ signal, absorbed), and each standing wave oscillates between being the
 one and the other.
 
 → **[Mirror Symmetry Proof](docs/proofs/MIRROR_SYMMETRY_PROOF.md)**
-→ [All standard models](experiments/NON_HEISENBERG_PALINDROME.md) (all 36 two-term combinations resolved)
-→ [Standing Wave Analysis](experiments/FACTOR_TWO_STANDING_WAVES.md)
-→ [Light and Lens](experiments/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)
+→ [All standard models](experiments/mirror/NON_HEISENBERG_PALINDROME.md) (all 36 two-term combinations resolved)
+→ [Standing Wave Analysis](experiments/mirror/FACTOR_TWO_STANDING_WAVES.md)
+→ [Light and Lens](experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)
 → [Zero Is the Mirror](hypotheses/ZERO_IS_THE_MIRROR.md) (the palindrome before the shift)
 
 ---
@@ -248,7 +248,7 @@ qubit that every even qudit carries inside.
 → [The Moment Tower](docs/proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md) (the pump channel, run on hardware the same day)
 → [The Qudit Partial Palindrome](docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md) (what survives at d > 2, and the operator that carries it)
 → [The Clock Mirror](docs/proofs/PROOF_QUDIT_CLOCK_MIRROR.md) (the full mirror at every even d, and the no at odd d)
-→ [The Palindrome Classifier](experiments/THE_PALINDROME_CLASSIFIER.md) (the trichotomy as a tool)
+→ [The Palindrome Classifier](experiments/mirror/THE_PALINDROME_CLASSIFIER.md) (the trichotomy as a tool)
 
 ---
 
@@ -274,7 +274,7 @@ family of approaches sharing the carrier 4γ.
 
 → **[Uniqueness Proof](docs/proofs/UNIQUENESS_PROOF.md)** (¼ is the only fold of the recursion)
 → [Monotonicity](docs/proofs/PROOF_MONOTONICITY_CPSI.md) | [Proof Roadmap](docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md) (seven layers, the core closed)
-→ [Mandelbrot Connection](experiments/MANDELBROT_CONNECTION.md) | [Born Rule Shadow](experiments/BORN_RULE_SHADOW.md)
+→ [Mandelbrot Connection](experiments/crossing/MANDELBROT_CONNECTION.md) | [Born Rule Shadow](experiments/foundations/BORN_RULE_SHADOW.md)
 → [Both Sides Visible](docs/BOTH_SIDES_VISIBLE.md) (IBM hardware, 180 days, 133 qubits)
 
 ---
@@ -374,8 +374,8 @@ below the list):
    break it. For a system of
    up to six sites, ask the sextant of section 8.
 
-→ [Receiver vs γ-Sacrifice](experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) | [IBM Receiver Engineering](experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md)
-→ [Cockpit Universality](experiments/COCKPIT_UNIVERSALITY.md) | [γ as Signal](experiments/GAMMA_AS_SIGNAL.md) | [K-Dosimetry](experiments/K_DOSIMETRY.md)
+→ [Receiver vs γ-Sacrifice](experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) | [IBM Receiver Engineering](experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md)
+→ [Cockpit Universality](experiments/dynamics/COCKPIT_UNIVERSALITY.md) | [γ as Signal](experiments/gamma/GAMMA_AS_SIGNAL.md) | [K-Dosimetry](experiments/gamma/K_DOSIMETRY.md)
 
 ---
 
@@ -418,10 +418,10 @@ Published relaxation rates of sodium in agarose are read against it.
 Water and carbon translations live in their own folders, written in the
 target layer's language.
 
-→ **[Neural Gamma Cavity](experiments/NEURAL_GAMMA_CAVITY.md)** (the withdrawal, and the limit cycle that survives it) | [Neural Palindrome](docs/neural/README.md) (no quantum prerequisites)
+→ **[Neural Gamma Cavity](experiments/substrates/NEURAL_GAMMA_CAVITY.md)** (the withdrawal, and the limit cycle that survives it) | [Neural Palindrome](docs/neural/README.md) (no quantum prerequisites)
 → [Heisenberg Reloaded](hypotheses/HEISENBERG_RELOADED.md) (the form the two parities select) | [Zero Immunity](docs/proofs/PROOF_ZERO_IMMUNITY.md) (the extreme diagonal blocks of the palindrome residual immune to any two-site bilinear H)
 → [Qudit Partial Palindrome](docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md) (the ceiling at d > 2) | [The Clock Mirror](docs/proofs/PROOF_QUDIT_CLOCK_MIRROR.md) (every even d)
-→ [The Sodium Nucleus: Two Mirrors](experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) (F167) | [One Pool or More](experiments/SODIUM_ONE_POOL_OR_MORE.md) (the published rates) | [Water](docs/water/README.md) (the proton in a hydrogen bond)
+→ [The Sodium Nucleus: Two Mirrors](experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) (F167) | [One Pool or More](experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md) (the published rates) | [Water](docs/water/README.md) (the proton in a hydrogen bond)
 
 ---
 
@@ -502,11 +502,11 @@ eigenvalue staying at least 0.027 /µs away from the partner the steady
 state would need.
 
 → **[The Two-End Count](docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)** (F158, both directions)
-→ [The Palindrome as a Colouring](experiments/THE_PALINDROME_AS_A_COLOURING.md) | [The Colour Law](docs/proofs/PROOF_HEISENBERG_COLOURS_OFF_THE_LETTERS.md) (F169)
+→ [The Palindrome as a Colouring](experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md) | [The Colour Law](docs/proofs/PROOF_HEISENBERG_COLOURS_OFF_THE_LETTERS.md) (F169)
 → [The Complement Connection](docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) (F165) | [The Signed Balance of the Flip Masks](docs/proofs/PROOF_SIGNED_MASK_BALANCE.md) (F173) | [The One Dephased Seat](docs/proofs/PROOF_ONE_DEPHASED_SEAT.md)
 → [The One Square](docs/THE_ONE_SQUARE.md) (the letter cube, §7 to §9; F137 on it)
-→ [The Cube, Site by Site](experiments/THE_CUBE_SITE_BY_SITE.md) (the theodolite) | [The Sieve and the Stitch](experiments/THE_SIEVE_AND_THE_STITCH.md)
-→ [The Measured Generator](experiments/THE_MEASURED_GENERATOR.md) (what the instruments take of a tomography, and where they fall silent)
+→ [The Cube, Site by Site](experiments/mirror/THE_CUBE_SITE_BY_SITE.md) (the theodolite) | [The Sieve and the Stitch](experiments/mirror/THE_SIEVE_AND_THE_STITCH.md)
+→ [The Measured Generator](experiments/verification/THE_MEASURED_GENERATOR.md) (what the instruments take of a tomography, and where they fall silent)
 → Reading Guide: [Story 7](docs/READING_GUIDE.md#story-7-the-anatomy-of-the-mirror-june-to-october-2026), items 7 and 8 (the count and the cube), then [Story 10](docs/READING_GUIDE.md#story-10-what-carries-the-palindrome-september-to-november-2026) (the carriers, as a reading order)
 
 ---

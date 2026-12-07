@@ -5,7 +5,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The experiment in strings, live (<c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>, F167): the
+/// <summary>The experiment in strings, live (<c>experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>, F167): the
 /// experiment's statements of the page's verifier, all but the Theodolite's echo and the phases π/5 and π/7, which the
 /// witness replaces, and, for a spin whose surroundings depend on the pool, the two maps, the label-summed state, one dark
 /// coherence's 2 × 2, the bright order blocks' and the populations' verdicts at eleven points and the third map at four, over ℚ(i) at points; with One Sodium Pool or More's 4/3, read exactly over ℚ(ζ₂₄), most

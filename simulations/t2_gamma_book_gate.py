@@ -45,7 +45,7 @@ Z = np.array([[1, 0], [0, -1]], dtype=complex)
 SIGMA_MINUS = np.array([[0, 1], [0, 0]], dtype=complex)
 
 # Real IBM Torino calibration pairs (T1, T2) in microseconds, from the two
-# chains of experiments/CHAIN_SELECTION_TEST.md, plus two synthetic ends:
+# chains of experiments/dynamics/CHAIN_SELECTION_TEST.md, plus two synthetic ends:
 # a T1-unlimited qubit and a strongly T1-limited one.
 CALIBRATION_PAIRS = [
     ("Q80", 103.3, 27.7),
@@ -205,7 +205,7 @@ def check_form_C_domain():
 
     The bound T2 <= 2*T1 is physical, but reported calibrations cross it, and
     one such qubit sits in a live experiment table (Q53 of
-    experiments/CHAIN_SELECTION_TEST.md, T1 = 22.4, T2 = 62.4).
+    experiments/dynamics/CHAIN_SELECTION_TEST.md, T1 = 22.4, T2 = 62.4).
     """
     print("\n4. The domain of form C on real calibration data")
     t1_q53, t2_q53 = 22.4, 62.4

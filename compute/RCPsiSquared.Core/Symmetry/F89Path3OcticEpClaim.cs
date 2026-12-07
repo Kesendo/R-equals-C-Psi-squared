@@ -18,7 +18,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// discriminant's even/double zero (3q⁴+q²−1)²; semisimple, descending from a γ=0 multiplet but
 /// re-coalescing only at finite q). The same octic's other real- and complex-q
 /// <b>DEFECTIVE</b> branch points (simple zeros of the squarefree P_10 factor; the S₈ monodromy
-/// transpositions; a γ-driven single-particle coalescence) are in <c>experiments/F89_MONODROMY_MIRROR.md</c>.
+/// transpositions; a γ-driven single-particle coalescence) are in <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c>.
 /// The free-fermion-kernel rule (defective = single-particle coalescence; diabolic = frequency-difference
 /// coincidence) and the artifact-free test live in <c>EpCharacterWitness</c>. Convention: q = J/γ in the
 /// OCTIC / J(XX+YY) normalization (q = Q_carrier/2; see <c>docs/GLOSSARY.md</c>). A defective sibling in
@@ -60,7 +60,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// factorisation), <c>simulations/f89_path3_ep_locator.py</c> (numerical
 /// degeneracy location), <c>simulations/f89_jordan_definitive.py</c> +
 /// <c>f89_jordan_corroborate.py</c> (the diabolic-character verdict),
-/// <c>experiments/F89_PATH_K_GALOIS.md</c>
+/// <c>experiments/spectral/F89_PATH_K_GALOIS.md</c>
 /// § "Path-3 octic diabolic-degeneracy location", and
 /// <c>docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md</c> for the conditional
 /// twin-scalar character route.</para></summary>
@@ -93,7 +93,7 @@ public sealed class F89Path3OcticEpClaim : Claim
     public F89Path3OcticEpClaim(F89TopologyOrbitClosure f89, F89PathKAtLockMechanismClaim atLock)
         : base("F89 path-3 octic diabolic degeneracy (semisimple) at q² = (−1+√13)/6, q ≈ 0.658983, with merged eigenvalue λ_EP = −4γ + 2iJ; the EP subscript is a stable identifier inherited from the retracted 2026-06-21 reading, NOT a claim of defectiveness, the crossing is transversal and the eigenvectors stay independent; Re(λ_EP) = −4γ sits at the AT-spectral midpoint of rate 2γ (overlap) and rate 6γ (no-overlap)",
                Tier.Tier1Derived,
-               "experiments/F89_PATH_K_GALOIS.md + " +
+               "experiments/spectral/F89_PATH_K_GALOIS.md + " +
                "simulations/f89_path3_octic_galois.py + " +
                "simulations/f89_path3_ep_locator.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F89PathKAtLockMechanismClaim.cs + " +

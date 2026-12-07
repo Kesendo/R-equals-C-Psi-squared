@@ -19,7 +19,7 @@ speaks of path-k blocks. Checked for adjacency: MirrorWorld's Mirror has
 self-folded blocks (trace L = -N gamma dim) only at even N, the same even/odd
 split on the block lattice, cited in the text; the parity split and the composite line were never read together;
 docs/THE_ONE_SQUARE.md holds the cube's coordinates and the eigenbasis with
-<k_X> = <k_Y> = N/2, experiments/PRIMORDIAL_QUBIT_ALGEBRA.md Step 10b the exact
+<k_X> = <k_Y> = N/2, experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md Step 10b the exact
 N = 2 reason (the squared centred generator is Hermitian).
 The numbers are produced and gated by simulations/factor_two_standing_waves.py;
 the paragraph on the count across the light by simulations/centre_line_across_the_light.py. -->
@@ -95,7 +95,7 @@ and neither is a wave count.
 ## What the N=3 computation now measures
 
 The repaired finite calculation in
-[N=3 Direct Pauli-Observable Time Traces](../experiments/STANDING_WAVE_ANALYSIS.md)
+[N=3 Direct Pauli-Observable Time Traces](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)
 propagates four specified states in the `N=3` Heisenberg chain and reports
 sampled ranges of seven direct Pauli expectations. It deliberately does not
 report `sum |c_k|^2` as eigenmode “state weight”: for a non-normal generator
@@ -146,7 +146,7 @@ sector: the eight strings of weight 1 are the odd-`k_Z` sector there, all eight
 of their modes sit on the line, and four of them oscillate, at `mu = +/- 4i`.
 That every oscillating mode at `N = 2` sits on the line has an exact reason
 at uniform rates: there the squared centred generator is Hermitian, so every `mu` is purely real
-or purely imaginary ([Primordial Qubit Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md),
+or purely imaginary ([Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md),
 Step 10b).
 
 At odd `N` the half height `N/2` is a weight no single string has, but an
@@ -181,7 +181,7 @@ below `γ = J`, 90 at `γ = J` exactly, an exceptional point where eight of
 them have only four eigenvectors, and 46 between `γ = 2.24 J` and
 `6.85 J`, and climbs back to 50 under strong light. At `N = 6` the value
 under weak light is 2,100, and 1,836 lies on a steep stretch.
-[The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
+[The Centre Line across the Light](../experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
 reads the count block by block: under weak light a first-order compression
 bounds it, under strong light a second-order term on the middle plane
 predicts it.
@@ -218,7 +218,7 @@ reality created by observation.
 and standing waves together. On the centre line they are two stages: there the
 palindrome pairs an eigenvalue with its own complex conjugate, and where two such
 modes meet they can leave the line together, as a fast and a slow partner
-([The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)).
+([The Centre Line across the Light](../experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)).
 
 The analogy becomes a physics claim only in a concrete model that passes the
 three standing-wave conditions above. Otherwise the supported statement is the
@@ -227,13 +227,13 @@ spectral palindrome and its rate sum.
 ## Sources
 
 - [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): exact F1 identity
-- [Palindromic Pair Census](../experiments/FACTOR_TWO_STANDING_WAVES.md): the
+- [Palindromic Pair Census](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md): the
   two orbit censuses and the condition-1 candidates at every size
-- [Pi as a Centered Spectral Mirror](../experiments/PI_AS_TIME_REVERSAL.md):
+- [Pi as a Centered Spectral Mirror](../experiments/mirror/PI_AS_TIME_REVERSAL.md):
   operator action and `N=3` eigenspace verification
-- [N=3 Oscillation and Pauli-Fingerprint Analysis](../experiments/STANDING_WAVE_ANALYSIS.md):
+- [N=3 Oscillation and Pauli-Fingerprint Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md):
   finite empirical observable table
-- [Palindromic Pair Census](../experiments/FACTOR_TWO_STANDING_WAVES.md):
+- [Palindromic Pair Census](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md):
   finite multiplicity census and rate sums
-- [The Centre Line across the Light](../experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md):
+- [The Centre Line across the Light](../experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md):
   the condition-1 count block by block, across the light

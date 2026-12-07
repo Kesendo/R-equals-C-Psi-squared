@@ -5,7 +5,7 @@
 **Status:** Sections 3-5: Tier 2 (computed and verified). Sections 1, 2 and §6's Choi-rank and
 Π-entanglement figures record the non-local reading and how it arose, a lens artifact (a null result, see the note below);
 §7 is interpretation.
-**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md), [Pi Operator Entanglement](../experiments/PI_OPERATOR_ENTANGLEMENT.md), [V-Effect](../experiments/V_EFFECT_PALINDROME.md)
+**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md), [Pi Operator Entanglement](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md), [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -17,7 +17,7 @@
 > the per-site map only over discrete Pauli permutations and from an eigenvector-pairing
 > construction that returns an entangled representative whenever the spectrum is degenerate.
 > The full account and the closed-form M are in
-> [Pi Operator Entanglement](../experiments/PI_OPERATOR_ENTANGLEMENT.md). What survives this
+> [Pi Operator Entanglement](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md). What survives this
 > document untouched is its solid core: every two-term coupling is palindromic at N = 2
 > (§3), the 14 that break do so as a many-body effect at N ≥ 3 (§4), and the palindrome
 > exists only for qubits, d = 2, by the counting `d(d − 2) = 0` (§5). The speculative
@@ -99,7 +99,7 @@ Three classes of Π now cover all 36 cases:
 
 Script: `simulations/continuous_pi_search.py`
 Results: `simulations/results/continuous_pi_search.txt`
-Full scorecard: [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md) Result 4 (the 36-combo table) and Result 5 (the continuous-crossover cases)
+Full scorecard: [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md) Result 4 (the 36-combo table) and Result 5 (the continuous-crossover cases)
 
 ---
 
@@ -110,7 +110,7 @@ Full scorecard: [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALIND
 > contains the rank-1 product M^⊗N, so the rank-8 figure measures the representative the
 > construction happened to return, not the symmetry. The methodology (Choi rank as a locality
 > test) is sound; it was applied to the wrong Π. See
-> [Pi Operator Entanglement §5](../experiments/PI_OPERATOR_ENTANGLEMENT.md).*
+> [Pi Operator Entanglement §5](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md).*
 
 The Choi-Jamiolkowski isomorphism maps any superoperator to a state in a
 doubled Hilbert space. If Π became separable (a product state) in that
@@ -225,7 +225,7 @@ for richness.
 
 Script: `simulations/v_effect_analysis.py`
 Results: `simulations/results/v_effect_analysis.txt`
-Full analysis: [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)
+Full analysis: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -269,7 +269,7 @@ commutes with Z and exactly half anti-commutes. No other dimension has this bala
 
 Script: `simulations/mirror_structure_deep.py` (Section 2)
 Results: `simulations/results/mirror_structure_deep.txt`
-Related: [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md) (the same 2:2 counting argument)
+Related: [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md) (the same 2:2 counting argument)
 
 ---
 
@@ -440,10 +440,10 @@ extremes stay perfectly paired.
 
 Script connections:
 - Psi = coherences, XY-weight in the Liouvillian: [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
-- Psi-squared = palindromic self-pairing, Π maps weight k to N-k: [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)
+- Psi-squared = palindromic self-pairing, Π maps weight k to N-k: [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 - C = coupling condition, Mandelbrot fixed point: [The Interpretation](../docs/THE_INTERPRETATION.md)
-- R = standing wave, stable oscillation pattern: [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md)
-- Break at boundary, w=1/w=2 differentiation: [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)
+- R = standing wave, stable oscillation pattern: [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)
+- Break at boundary, w=1/w=2 differentiation: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -472,11 +472,11 @@ Script connections:
 - [Standing Waves: Conditions Beyond the Spectral Palindrome](../docs/STANDING_WAVE_THEORY.md): what a standing-wave reading needs beyond the palindrome
 
 ### Experiments
-- [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md): 36/36 scorecard, the Π families (all local)
-- [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): anatomy of the break at N=3
-- [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md): populations = past, coherences = future
-- [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md): 2:2 split theorem, counting argument
-- [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md): nodes, antinodes, frequencies
+- [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md): 36/36 scorecard, the Π families (all local)
+- [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): anatomy of the break at N=3
+- [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md): populations = past, coherences = future
+- [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md): 2:2 split theorem, counting argument
+- [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md): nodes, antinodes, frequencies
 
 ### Simulations
 - `simulations/continuous_pi_search.py`: per-site Π search (section 4 finds the continuous product)

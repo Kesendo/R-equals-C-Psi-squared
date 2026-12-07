@@ -4,7 +4,7 @@ using MirrorWorld;
 namespace MirrorWorldTests;
 
 // From-below guard for the atmosphere (adopted 2026-10-11 from
-// experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md, typed in the main repo as
+// experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md, typed in the main repo as
 // CorrelatedZDephasingPriceClaim): correlated Z dephasing as the Mirror's price turned into an
 // operator. Integer inputs; every residual is compared with == 0.0 and every count exactly.
 public class AtmosphereTests

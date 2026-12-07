@@ -4,7 +4,7 @@
 **Date:** 2026-04-30
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Data:** [`data/ibm_soft_break_april2026/`](../../data/ibm_soft_break_april2026/) (ibm_marrakesh, Heron r2, path [48,49,50], 2026-04-26)
-**See also:** [V-Effect fine structure](../V_EFFECT_FINE_STRUCTURE.md), [the F80 Bloch sign-walk proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md), [the formula registry](../../docs/ANALYTICAL_FORMULAS.md) (F87, F80)
+**See also:** [V-Effect fine structure](../mirror/V_EFFECT_FINE_STRUCTURE.md), [the F80 Bloch sign-walk proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md), [the formula registry](../../docs/ANALYTICAL_FORMULAS.md) (F87, F80)
 
 ---
 
@@ -163,7 +163,7 @@ The framework column is continuous Lindblad. In the circuit's Trotter model (n =
 
 Initial state |+,−,+⟩ has marginal ⟨n⟩₀ = 1.0 on (q₀, q₂). All three Hamiltonians separate by ≥ 0.10 in ⟨n⟩, well above the maximum per-case deviation of 0.033 (~3% relative). The reading uses no phase information; the off-diagonal Pauli expectations do not enter.
 
-⟨n⟩ does not read the F87 class: truly from |+,−i,+⟩ gives soft's 1.2786. XX+YY conserves the total Z-magnetization, and its turned copy XY+YX conserves Z₀ − Z₁ + Z₂ instead, the hidden U(1) that [the PTF palindrome-breaking experiment](../PTF_PALINDROME_BREAKING_PERTURBATIONS.md) finds through a sublattice X-flip. In truly's frame the excitation is conserved and moves from the middle qubit to the ends (⟨Z₁⟩ = +0.557, ⟨Z₀⟩ = ⟨Z₂⟩ = −0.279 at t = 0.8 from |+,−i,+⟩), which lifts ⟨n⟩ on (q₀, q₂) to 1.2786; XX+XY lowers it.
+⟨n⟩ does not read the F87 class: truly from |+,−i,+⟩ gives soft's 1.2786. XX+YY conserves the total Z-magnetization, and its turned copy XY+YX conserves Z₀ − Z₁ + Z₂ instead, the hidden U(1) that [the PTF palindrome-breaking experiment](../mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) finds through a sublattice X-flip. In truly's frame the excitation is conserved and moves from the middle qubit to the ends (⟨Z₁⟩ = +0.557, ⟨Z₀⟩ = ⟨Z₂⟩ = −0.279 at t = 0.8 from |+,−i,+⟩), which lifts ⟨n⟩ on (q₀, q₂) to 1.2786; XX+XY lowers it.
 
 The framework primitive is `fw.sector_populations(rho_or_psi, N)` from [`simulations/framework/diagnostics/d_zero.py`](../../simulations/framework/diagnostics/d_zero.py). The reproducible analysis is [`simulations/d_zero_trichotomy_marrakesh.py`](../../simulations/d_zero_trichotomy_marrakesh.py); the registry entry is `Confirmations.lookup('d_zero_sector_trichotomy_marrakesh')`.
 

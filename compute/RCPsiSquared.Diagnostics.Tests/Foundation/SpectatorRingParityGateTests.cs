@@ -87,7 +87,7 @@ public class SpectatorRingParityGateTests
     [InlineData(6, new[] { 5, 1, 2, 3, 1, 4 }, new[] { 3, 2, 1, 1, 2, 1 })]
     [InlineData(7, new[] { 2, 4, 1, 3, 5, 1, 3 }, new[] { 2, 1, 3, 1, 2, 3, 1 })]
     // A negative wrap coupling makes the base the π-flux ring, so these rows gate the step from the π-flux ring
-    // onto the ring as a source in its own right (the even rungs of experiments/XY_FROZEN_BAND.md start there).
+    // onto the ring as a source in its own right (the even rungs of experiments/spectral/XY_FROZEN_BAND.md start there).
     [InlineData(5, new[] { 1, 2, 4, 3, -5 }, new[] { 1, 2, 3, 1, 3 })]
     [InlineData(6, new[] { 5, 1, 2, 3, 1, -4 }, new[] { 3, 2, 1, 1, 2, 1 })]
     public void Ring_W_And_WSquared_ByHeightParity(int n, int[] j, int[] g)

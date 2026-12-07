@@ -9,7 +9,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Five readings for one (γ, Ω, φ₀): the radial ring; the spiral; an Ω-ladder (the crossing
 /// time flat, the crossing argument moving, the steerable freedom); the Kingston records; and the
-/// comparison with the recurrence and its F95 heading (experiments/CPSI_COMPLEX_PLANE.md). The closed
+/// comparison with the recurrence and its F95 heading (experiments/crossing/CPSI_COMPLEX_PLANE.md). The closed
 /// forms are N-free within this setup; the crossing is structural, never gravitational.</para></summary>
 public sealed class ComplexCuspSpiralField : IInspectable
 {

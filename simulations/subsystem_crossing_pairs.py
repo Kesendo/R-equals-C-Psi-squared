@@ -1,6 +1,6 @@
 """
 Finite N=4 scalar-readout catalogue: the four pair-level tables of
-experiments/SUBSYSTEM_CROSSING.md, rebuilt from scratch.  Every threshold
+experiments/crossing/SUBSYSTEM_CROSSING.md, rebuilt from scratch.  Every threshold
 statement below is scoped to the selected preparation, topology, and time
 grid.  It is not a local quantum/classical transition, measurement law, or
 entanglement boundary.
@@ -27,13 +27,13 @@ Original tables: February 2026 QuTiP runs read with the pairwise bridge
 this script rebuilds them in the concurrence book.
 
 Also reproduces the upward-crossing product-state tables of
-experiments/ORPHANED_RESULTS.md section 2a-2c: at gamma=0.05 |0+0+> on the
+experiments/crossing/ORPHANED_RESULTS.md section 2a-2c: at gamma=0.05 |0+0+> on the
 N=4 ring peaks at CPsi = 0.201 (no crossing), as on the complete graph, but
 crosses on the CHAIN (pair (1,2), 0.310) and the STAR (pair (0,2), 0.351); on
 the ring |+-+-> (0.284, ring neighbours) and |0+0-> (0.256, diagonal) cross;
 and the ring's diagonal pair (1,3) of |0+0+> crosses for gamma below 0.0214,
 at its first peak near t = pi/4. The ring-(0,2) table in
-experiments/DYNAMIC_ENTANGLEMENT.md is read in the pairwise bridge, in which
+experiments/crossing/DYNAMIC_ENTANGLEMENT.md is read in the pairwise bridge, in which
 that pair crosses; in this book it does not (see the reproduction note there).
 """
 

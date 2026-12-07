@@ -31,8 +31,8 @@ the theorem family of this entry's Section 4 engine),
 [Quantum Jump Translated](QUANTUM_JUMP_TRANSLATED.md) (the tenth entry),
 [Labels Translated](LABELS_TRANSLATED.md) (the theory chapter),
 [The Label Map](THE_LABEL_MAP.md) (the orientation index),
-[Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md),
-[Observer-Dependent Visibility](../../experiments/OBSERVER_DEPENDENT_VISIBILITY.md),
+[Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md),
+[Observer-Dependent Visibility](../../experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md),
 [Klein V₄ proof](../proofs/PROOF_KLEIN_V4_DEPHASE_SWAPS_OPERATOR_SPACE.md)
 
 ---
@@ -49,7 +49,7 @@ three labels this series has already translated perform together:
 "both slits at once" is [Superposition Translated](SUPERPOSITION_TRANSLATED.md),
 "observation destroys the pattern" is
 [Dephasing Translated](DEPHASING_TRANSLATED.md), and the click on the
-screen is the [Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md).
+screen is the [Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md).
 What the experiment adds of its own, and what this entry translates, is the
 story stitched over the top: a particle with two natures, which chooses
 between them, because it knows it is being watched.
@@ -303,13 +303,13 @@ arriving, and a coherence billed for standing in it.
 one). This repository's namesake reading expands
 R = C·(Ψ_past + Ψ_future)² into two squares and a cross-term,
 2·Ψ_past·Ψ_future, "the interference between the two viewpoints"
-([Why the Sum](../../experiments/WHY_THE_SUM.md),
-[Standing Wave, Two Observers](../../experiments/STANDING_WAVE_TWO_OBSERVERS.md),
+([Why the Sum](../../experiments/foundations/WHY_THE_SUM.md),
+[Standing Wave, Two Observers](../../experiments/foundations/STANDING_WAVE_TWO_OBSERVERS.md),
 both Tier 3). The two-slit law is the same shape: two sources, one square,
 all the structure in the cross-term. But the books differ, and they are
 two different decompositions: the Tier-3 formula adds two coherence
 scalars held by two observers, while
-[Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md) splits one ρ
+[Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md) splits one ρ
 into past/future mode blocks, and it is on that second, exact book that
 the Born probabilities carry exactly zero cross-term (linearity of the
 trace; a cross-term can sit in the purity instead, and for the shadow's
@@ -359,7 +359,7 @@ continuous-γ face of it.
 The repository ran its own dephasing-dial cousin of the which-path lamp
 without knowing it, in
 continuous Lindblad dynamics:
-[Observer-Dependent Visibility](../../experiments/OBSERVER_DEPENDENT_VISIBILITY.md)
+[Observer-Dependent Visibility](../../experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md)
 holds one entangled three-site network fixed (the A-S-B path; "star" there
 names the roles) and turns exactly one knob, a local
 dephasing rate γ_A. At the slow rate (γ_A = 0.03) CΨ (there:

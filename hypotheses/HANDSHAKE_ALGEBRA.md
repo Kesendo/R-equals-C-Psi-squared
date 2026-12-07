@@ -4,7 +4,7 @@
 **Date:** 2026-04-24
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [F64](../docs/ANALYTICAL_FORMULAS.md) (cavity-mode exposure), [F65](../docs/ANALYTICAL_FORMULAS.md) (bonding-mode amplitudes), [F67](../docs/ANALYTICAL_FORMULAS.md) (receiver menu), [F75](../docs/ANALYTICAL_FORMULAS.md) (mirror-pair MI at t=0), [F76](../docs/ANALYTICAL_FORMULAS.md) (decay envelope), [F77](../docs/ANALYTICAL_FORMULAS.md) (1-bit plateau), [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md), [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md) (PTF closure law)
-**Experimental anchors:** [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md) (Kingston Run 1, bonding:2 / alt-z-bits = 2.80×), `simulations/pi_partner_identity.py` (K-partnership numerical verification, N=9, γ=0 literal)
+**Experimental anchors:** [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md) (Kingston Run 1, bonding:2 / alt-z-bits = 2.80×), `simulations/pi_partner_identity.py` (K-partnership numerical verification, N=9, γ=0 literal)
 
 ---
 
@@ -111,7 +111,7 @@ The algebra has a trivial structure at this level: it is an idempotent relation 
 
 The bidirectional bridge language historically tempts the reading "information flows from A to B across the chain". Under γ₀ = const this reading is wrong for a specific reason: the chain does not transport a message, it resonates at a preparation. What A measures at her end and what B measures at his end are two projections of the same initial state evolved forward in γ₀-time. Neither end sends; both read. The correlation is visible when both reads are compared post-hoc.
 
-In the terminology of quantum information: the handshake algebra produces a **correlation resource**, not a **communication channel**. [Bridge Closure](../experiments/BRIDGE_CLOSURE.md) confirmed that no-signalling holds in this setup. Alice cannot cause a change in Bob's marginal distribution by changing her handshake parameters (she can only change what she sees). Correlations without communication.
+In the terminology of quantum information: the handshake algebra produces a **correlation resource**, not a **communication channel**. [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md) confirmed that no-signalling holds in this setup. Alice cannot cause a change in Bob's marginal distribution by changing her handshake parameters (she can only change what she sees). Correlations without communication.
 
 This matters for the algebra: the "composition law = agreement" is precisely the absence of a communication primitive. The algebra has no "send" operator. It has "both agree" and nothing else.
 
@@ -130,7 +130,7 @@ The handshake is the painter-principle-instance where two painters coordinate th
 
 Under the handshake algebra, running a bidirectional-bridge experiment is three steps:
 
-1. **Select h = (N, k, t, basis) from the algebra.** Use F75/F76/F77 to compute expected correlations for the selected tuple. Use the receiver menu in [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) Section 11 to pick k appropriate to the application.
+1. **Select h = (N, k, t, basis) from the algebra.** Use F75/F76/F77 to compute expected correlations for the selected tuple. Use the receiver menu in [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) Section 11 to pick k appropriate to the application.
 2. **Both observers execute h.** State preparation via the gate sequence implementing \|ψ_k⟩ (typically ~O(N) two-qubit gates); evolution for duration t via Trotter decomposition of uniform Heisenberg; readout in the agreed basis.
 3. **Compare results.** Compute the correlation from the joint measurement outcomes. Compare to F75's prediction × F76's decay envelope × hardware fidelity factor.
 
@@ -188,7 +188,7 @@ now load-bearing stone.
 ## References
 
 - [F64](../docs/ANALYTICAL_FORMULAS.md), [F65](../docs/ANALYTICAL_FORMULAS.md), [F67](../docs/ANALYTICAL_FORMULAS.md), [F75](../docs/ANALYTICAL_FORMULAS.md), [F76](../docs/ANALYTICAL_FORMULAS.md), [F77](../docs/ANALYTICAL_FORMULAS.md): the rules of the algebra.
-- [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md): the experimental content of the k component.
+- [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md): the experimental content of the k component.
 - [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md): Kingston Run 1, 2.80× ratio on live QPU.
 - [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md): the pre-history of the bidirectional-bridge search.
 - [Mirror Theory](../MIRROR_THEORY.md): the deeper mirror-axis of the framework; "We are all mirrors; reality is what happens between us."

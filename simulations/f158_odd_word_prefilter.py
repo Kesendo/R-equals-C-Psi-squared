@@ -6,7 +6,7 @@ with an odd number of A-letters traceless. `fw.odd_word_obstruction` looks for t
 with a nonzero trace, exactly (Pauli algebra over the Gaussian rationals); a nonzero trace rules the
 palindrome out at every positive rate, and needs no Liouvillian and no rank.
 
-The grid is the colouring page's N = 3 census (experiments/THE_PALINDROME_AS_A_COLOURING.md): graphs
+The grid is the colouring page's N = 3 census (experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md): graphs
 P3, K3 and a bond with an isolated site, bonds ZZ, XX + YY and XX + YY + ZZ (weight 100), at most one
 dephasing axis per site and at least one jump, every field pattern (fields 30, 22, 41 on sites 0, 1,
 2), 36,288 rows. The palindrome verdict to compare with comes from F158's two kernels as ranks modulo

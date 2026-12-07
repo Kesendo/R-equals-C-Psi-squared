@@ -47,7 +47,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// anchoring is composition through Pi2DyadicLadder.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F4 (line 150) +
-/// <c>experiments/CAVITY_MODES_FORMULA.md</c> +
+/// <c>experiments/dynamics/CAVITY_MODES_FORMULA.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
 public sealed class F4StationaryModeCountPi2Inheritance : Claim, IZ2AxisClaim
 {
@@ -157,7 +157,7 @@ public sealed class F4StationaryModeCountPi2Inheritance : Claim, IZ2AxisClaim
         : base("F4 stationary mode count Stat(N) = Σ_J m(J)·(2J+1)² (Clebsch-Gordan SU(2)-irrep decomposition); 2 = a_0 in 2J+1; verified N=2..5: 10, 24, 54, 120",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F4 + " +
-               "experiments/CAVITY_MODES_FORMULA.md + " +
+               "experiments/dynamics/CAVITY_MODES_FORMULA.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
         Ladder = ladder ?? throw new ArgumentNullException(nameof(ladder));

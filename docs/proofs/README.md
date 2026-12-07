@@ -206,9 +206,9 @@ exact accessibility statement; Bit-b Parity doubles the symmetry group
 the Direct-Sum decomposition works with; the three Cross-Term Formulas
 provide closed-form values for the N=3 cross term first reported in
 Time Irreversibility Exclusion; and the Absorption Theorem is the
-spectral backbone that several recent experiments ([V-Effect Cavity Modes](../../experiments/VEFFECT_CAVITY_MODES.md),
+spectral backbone that several recent experiments ([V-Effect Cavity Modes](../../experiments/spectral/VEFFECT_CAVITY_MODES.md),
 [IBM Absorption Theorem](../../experiments/hardware/IBM_ABSORPTION_THEOREM.md),
-[Concentrator Geometry](../../experiments/CONCENTRATOR_GEOMETRY.md)) rely on.
+[Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md)) rely on.
 
 The remaining five (ΔN Selection, c₁ Mirror, Asymptotic Sector
 Projection, Chromaticity, K-Partnership) are independent side theorems

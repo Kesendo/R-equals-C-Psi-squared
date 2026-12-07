@@ -6,7 +6,7 @@ using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for the chain part of F167 (<c>experiments/THE_SODIUM_CHAIN.md</c>) at two
+/// <summary>The live lab for the chain part of F167 (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>) at two
 /// nuclei: each spin 3/2 a qubit pair (|3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ = |00⟩, |01⟩, |10⟩, |11⟩),
 /// per nucleus H_k = q_k·ZZ_k + ω_k·I_z,k (q_k = ω_Q,k·√6/2, the coefficient of ZZ, as in
 /// <see cref="SodiumTwoMirrorsWitness"/>), jumps ZZ at 3J₀/2, ZX and ZY at 3J₁/2, XI and YI at

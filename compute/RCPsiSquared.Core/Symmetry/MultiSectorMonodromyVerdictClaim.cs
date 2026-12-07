@@ -96,7 +96,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// that pairs Family B with Family A and whose N=4 self-fold IS the confinement), and
 /// <see cref="SpectatorIntertwinerClaim"/> (Theorem B, the exact W intertwiner that carries the shared λ up the
 /// diamond and derives the containment half of membership). Live: <c>inspect --root sectorbraid</c>. Anchor:
-/// <c>experiments/F89_MULTI_SECTOR_MONODROMY.md</c>; the exact N=5 12-set is the regression test
+/// <c>experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md</c>; the exact N=5 12-set is the regression test
 /// <c>Census_N5_BraidSpreadsBeyondOrbit_ReachesDenseCore</c>.</para>
 ///
 /// <para><b>Rate scope: this verdict is a UNIFORM-γ verdict, and the file cannot say so in its own
@@ -158,7 +158,7 @@ public sealed class MultiSectorMonodromyVerdictClaim : Claim
                "RemainderR4InteriorExclusionTests); N≥6 broad exclusion stays census (with the intertwiner's N≥7 " +
                "blockers); the gap byte-identity is likewise DERIVED (the full-spectrum fold, §7).",
                Tier.Tier1Derived,
-               "experiments/F89_MULTI_SECTOR_MONODROMY.md + " +
+               "experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/MultiSectorMonodromyCensus.cs + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/SectorBraidWitness.cs (inspect --root sectorbraid) + " +
                "compute/RCPsiSquared.Core/F89PathK/FoldResultantCertificate.cs (gates FoldResultantCertificateTests " +

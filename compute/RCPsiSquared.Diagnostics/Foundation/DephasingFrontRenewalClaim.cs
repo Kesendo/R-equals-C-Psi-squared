@@ -39,7 +39,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>The representation is topology-blind: the derivation splits the generator at the diagonal refill
 /// and never uses the chain, so (★) holds verbatim for ANY hopping matrix h (only the closed form (☆) is
 /// the infinite chain's). Verified 2026-08-31 on the cracked RING with an off-diagonal observable, the
-/// circulation of <c>experiments/THE_CRACKED_BELL.md</c> (ladder = exact superoperator to 2e-8, O(dt²);
+/// circulation of <c>experiments/dynamics/THE_CRACKED_BELL.md</c> (ladder = exact superoperator to 2e-8, O(dt²);
 /// <c>simulations/ring_renewal_current.py</c>): the rebirth kernels C_a(τ) = ⟨a|G†MG|a⟩ vanish exactly on
 /// the perfect ring (the crack gives the reborn their sense of circulation), generation zero's clock is
 /// γ-independent, and the warble's dressed zero crossing is carried entirely by the reborn generations,
@@ -55,7 +55,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <see cref="SurvivorDiffusionGradientClaim"/> / F123 reads the (☆)-pole diffusion constant D = 2J²/Γ.</para>
 ///
 /// <para><b>Corollary READINGS (Tier1Candidate, NOT part of the Tier-1 statement; see the proof's Corollaries
-/// section and <c>experiments/COUPLING_DEFECT_WALK_TIME_STEP.md</c> follow-ups):</b> the survival ceiling
+/// section and <c>experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md</c> follow-ups):</b> the survival ceiling
 /// A_∞(γ) = 4 − φ(2J)/γ (Gärtner-Ellis on the tilted pole); the leading prefactor C(γ) =
 /// (2π)^{−1/2}·(γ/(γ+J))^{1/4}; the closed refill constant I₁ = 1/12 + ¼∫₀^{2c} Ai(−w) dw = 0.27694424; and
 /// the diffusive-plateau peak-tracking reading (peak-survival exponent exactly zero). These cap at Tier1
@@ -120,7 +120,7 @@ public sealed class DephasingFrontRenewalClaim : Claim
                          "light converts out of the front and releases to run again. Closed form " +
                          "Ŝ(p,z) = 1/(√(z²+a²)−Γ), a = 4J·sin(p/2).");
             yield return new InspectableNode("corollary readings (Tier1Candidate, not this statement)",
-                summary: "read in four limits (experiments/COUPLING_DEFECT_WALK_TIME_STEP.md): the survival ceiling " +
+                summary: "read in four limits (experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md): the survival ceiling " +
                          "A_∞(γ) = 4 − φ(2J)/γ; the prefactor C(γ) = (2π)^{−1/2}·(γ/(γ+J))^{1/4}; the closed refill " +
                          "constant I₁ = 1/12 + ¼∫₀^{2c} Ai(−w) dw = 0.27694424; the diffusive-plateau peak-tracking " +
                          "reading (peak-survival exponent exactly zero). Held as witness battery readings.");

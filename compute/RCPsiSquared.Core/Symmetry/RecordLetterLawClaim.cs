@@ -61,7 +61,7 @@ public sealed class RecordLetterLawClaim : Claim
                "girth >= 5 + leafless is dark",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_RECORD_LETTER_LAW.md + " +
-               "experiments/QUANTUM_DARWINISM_POINTER_DOOR.md")
+               "experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md")
     {
         ParityLaw = parityLaw ?? throw new ArgumentNullException(nameof(parityLaw));
     }

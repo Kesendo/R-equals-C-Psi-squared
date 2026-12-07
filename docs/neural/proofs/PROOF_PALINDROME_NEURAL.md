@@ -17,7 +17,7 @@ conditions, or that a paired spectrum is real, stable, or silent.
 The algebra is indexed by [F36 and F37](../../ANALYTICAL_FORMULAS.md#f36-neural-palindrome-condition-tier-1-derived-algebra).
 The quantum proof supplies the conjugation pattern; the neural conditions
 below are checked on the neural Jacobian itself. The
-[C. elegans event record](../../../experiments/NEURAL_GAMMA_CAVITY.md)
+[C. elegans event record](../../../experiments/substrates/NEURAL_GAMMA_CAVITY.md)
 supplies a support obstruction, not a biological confirmation.
 
 ## Theorem
@@ -208,7 +208,7 @@ scales. This full-connectome obstruction does not decide each chosen
 subnetwork. The counts and gate G0b are owned by
 [celegans_pairing_controls.py](../../../simulations/neural/celegans_pairing_controls.py)
 using [celegans_connectome.json](../../../simulations/neural/celegans_connectome.json);
-the [Neural Gamma Cavity event record](../../../experiments/NEURAL_GAMMA_CAVITY.md)
+the [Neural Gamma Cavity event record](../../../experiments/substrates/NEURAL_GAMMA_CAVITY.md)
 holds the support result and the pairing-analysis withdrawal. No
 biological pairing verification follows from that record.
 

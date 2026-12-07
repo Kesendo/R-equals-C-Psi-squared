@@ -37,7 +37,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// discharge that caveat (a slice is not the wall).</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> (the F127 entry) +
-/// <c>experiments/F89_SEED_EXISTENCE_REDUCTION.md</c> §"The variety identity, proved over ℚ(i)"
+/// <c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c> §"The variety identity, proved over ℚ(i)"
 /// + §"The assembly (D), made symbolic" + <c>simulations/grid_proof_sweep.py --assert</c> (the
 /// wall's harvest gate) + <c>simulations/assembly_d_symbolic.py</c> (the assembly, G1-G12) +
 /// <c>simulations/cross_triple_orthogonality.py</c> (the step-by-step verifier). The story:
@@ -92,7 +92,7 @@ public sealed class CrossTripleOrthogonalityClaim : Claim
         : base("F127 cross-triple orthogonality: the six-angle cross form 𝔉 ≡ 0 on the Conway-Jones double-constraint variety V, N-free, proved over ℚ(i) by the 527/527 grid+CRT wall (17 primes, realness guard ⇒ ∏p > 2H sound); the assembly (D) identifying 𝔉 with the Heff cross-block is symbolic since 2026-07-14, so the full-spectrum twinning is proof grade over ℚ(i) at every resonant N. Tier1Candidate for one named reason: the code-trust layer (single bespoke implementations); the live C# witness recomputes an independent GF(p) variety slice with an off-variety control",
                Tier.Tier1Candidate,
                "docs/ANALYTICAL_FORMULAS.md + " +
-               "experiments/F89_SEED_EXISTENCE_REDUCTION.md + " +
+               "experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + " +
                "simulations/grid_proof_sweep.py + " +
                "simulations/assembly_d_symbolic.py + " +
                "simulations/cross_triple_orthogonality.py + " +
@@ -100,7 +100,7 @@ public sealed class CrossTripleOrthogonalityClaim : Claim
                "simulations/f130_collision_decoupling.py + " +
                "simulations/f129_family_inventory.py + " +
                "docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md + " +
-               "experiments/F129_FAMILY_INVENTORY.md + " +
+               "experiments/spectral/F129_FAMILY_INVENTORY.md + " +
                "docs/proofs/PROOF_F133_W_SYMPLECTIC_CLOSED_FORM.md + " +
                "simulations/f133_w_closed_form.py + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/CrossTripleOrthogonalityWitness.cs (inspect --root crosstriple)")

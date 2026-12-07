@@ -3,7 +3,7 @@
 **Date:** 2026-05-30
 **Authors:** Tom + Claude
 **Status:** Tier 3 conditional analogy. The V-Effect exchange `J_eff = (3/8)·α²/J` is a Tier 1-2 framework/model result; the proposed connection to singlet fission is neither a physical mapping nor a confirmed mechanism.
-**Builds on:** [exchange from the V-Effect](../../experiments/EXCHANGE_FROM_V_EFFECT.md), [the Frost circle as the clock face](FROST_CIRCLE_AS_THE_CLOCK_FACE.md), the F87 trichotomy, and [Heisenberg reloaded](../../hypotheses/HEISENBERG_RELOADED.md).
+**Builds on:** [exchange from the V-Effect](../../experiments/mirror/EXCHANGE_FROM_V_EFFECT.md), [the Frost circle as the clock face](FROST_CIRCLE_AS_THE_CLOCK_FACE.md), the F87 trichotomy, and [Heisenberg reloaded](../../hypotheses/HEISENBERG_RELOADED.md).
 
 ---
 
@@ -24,7 +24,7 @@ and the small-`α` second-order ground-state shift is
     δE_GS^(2) = −(3/8) · α² / J,
     J_eff = (3/8) · α² / J.
 
-The factor `3/8` is the named Pauli-algebra/direct-Heisenberg-bridge result, with its N=4 numerical check, in [exchange from the V-Effect](../../experiments/EXCHANGE_FROM_V_EFFECT.md). It is neither a molecular Hamiltonian nor a parameter assignment for a material. The producing calculation explicitly records that mapping `α` and `J` to a specific physical system requires independently identifying those parameters.
+The factor `3/8` is the named Pauli-algebra/direct-Heisenberg-bridge result, with its N=4 numerical check, in [exchange from the V-Effect](../../experiments/mirror/EXCHANGE_FROM_V_EFFECT.md). It is neither a molecular Hamiltonian nor a parameter assignment for a material. The producing calculation explicitly records that mapping `α` and `J` to a specific physical system requires independently identifying those parameters.
 
 ## The singlet-fission analogy
 
@@ -40,7 +40,7 @@ The framework depth/absorption and F87 classification remain framework statement
 
 ## The depth rail: a separate framework result
 
-The [Absorption Theorem](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md) sorts framework coherences by drain depth, the number of sites at which a bra and ket differ. Its parity relation is `n_diff ≡ Δpopcount (mod 2)`: odd `Δpopcount` has odd `n_diff`, while number-conserving (`Δpopcount = 0`) coherences have even `n_diff`.
+The [Absorption Theorem](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md) sorts framework coherences by drain depth, the number of sites at which a bra and ket differ. Its parity relation is `n_diff ≡ Δpopcount (mod 2)`: odd `Δpopcount` has odd `n_diff`, while number-conserving (`Δpopcount = 0`) coherences have even `n_diff`.
 
 That classification is not an optical assignment for a molecule. It does not identify a molecular bright or dark state, make a triplet pair a particular framework coherence, or show that the V-Effect bridge connects the two clock models.
 
@@ -53,7 +53,7 @@ That classification is not an optical assignment for a molecule. It does not ide
 
 ## Anchor
 
-- **V-Effect producer/model:** [exchange from the V-Effect](../../experiments/EXCHANGE_FROM_V_EFFECT.md)
+- **V-Effect producer/model:** [exchange from the V-Effect](../../experiments/mirror/EXCHANGE_FROM_V_EFFECT.md)
   and its [`level1_emergent_exchange.py` calculation](../../simulations/level1_emergent_exchange.py):
   the named four-site direct-Heisenberg system with intra-pair `J` and bridge `α`.
 - **Clock producer/model:** [the Frost circle as the clock face](FROST_CIRCLE_AS_THE_CLOCK_FACE.md)

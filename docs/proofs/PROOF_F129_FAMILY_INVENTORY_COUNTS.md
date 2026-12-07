@@ -1,6 +1,6 @@
 # PROOF F129 addendum: the family-inventory counts, derived
 
-*2026-07-15, the same day the inventory landed. [experiments/F129_FAMILY_INVENTORY](../../experiments/F129_FAMILY_INVENTORY.md) recorded thirteen families with closed-form counts at verified grade; this document derives the counts. The derivation was carried out in four parallel strands (A+B, the d=2 trio, E+F, the constants), each independently verified against the exact census; residual code-trust steps are collected in §8, honestly. One discovery en route: the bundled family M splits as 40 + 0 + 60 over the three CDK order-210 types, and the middle type can NEVER fire (§6).*
+*2026-07-15, the same day the inventory landed. [experiments/F129_FAMILY_INVENTORY](../../experiments/spectral/F129_FAMILY_INVENTORY.md) recorded thirteen families with closed-form counts at verified grade; this document derives the counts. The derivation was carried out in four parallel strands (A+B, the d=2 trio, E+F, the constants), each independently verified against the exact census; residual code-trust steps are collected in §8, honestly. One discovery en route: the bundled family M splits as 40 + 0 + 60 over the three CDK order-210 types, and the middle type can NEVER fire (§6).*
 
 ## §1 The counting frame
 
@@ -72,7 +72,7 @@ A single minimal piece on an ODD skeleton R_P (P = 7, 11): conjugation must act 
 
 ## §7 Assembly
 
-Every family formula of [experiments/F129_FAMILY_INVENTORY](../../experiments/F129_FAMILY_INVENTORY.md) is reproduced: A from two free coset labels (§2); B from one free label times the shared-mode freedom (§2); C, E, F from one free label line (§§3, 5); D, G, H from zero free labels times the shared-mode freedom (§4); the constants from the fixed-vertex assignment count (§6). The degrees-count-freedom reading of the inventory is now DERIVED, in the precise form: the polynomial degree equals the number of free coset labels PLUS one for the shared mode s of a d = 2 family (each free label and the s-line contribute one factor linear in n; a rigid assignment contributes a constant).
+Every family formula of [experiments/F129_FAMILY_INVENTORY](../../experiments/spectral/F129_FAMILY_INVENTORY.md) is reproduced: A from two free coset labels (§2); B from one free label times the shared-mode freedom (§2); C, E, F from one free label line (§§3, 5); D, G, H from zero free labels times the shared-mode freedom (§4); the constants from the fixed-vertex assignment count (§6). The degrees-count-freedom reading of the inventory is now DERIVED, in the precise form: the polynomial degree equals the number of free coset labels PLUS one for the shared mode s of a d = 2 family (each free label and the s-line contribute one factor linear in n; a rigid assignment contributes a constant).
 
 ## §8 What remains code-trust (honesty)
 

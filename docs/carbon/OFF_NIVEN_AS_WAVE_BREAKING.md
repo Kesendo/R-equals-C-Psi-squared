@@ -52,7 +52,7 @@ survey does not by itself establish a dynamical or material classification.
 
 ## Selected-model V-gain angles π/(2N)
 
-[`experiments/THERMAL_BREAKING.md`](../../experiments/THERMAL_BREAKING.md)
+[`experiments/spectral/THERMAL_BREAKING.md`](../../experiments/spectral/THERMAL_BREAKING.md)
 defines the selected-model gain `V(N) = 2·cos²(π/(2N))` from the `(0,1)`
 coherence-block dynamics of a Heisenberg chain with uniform local-Z
 dephasing. Its values are:
@@ -159,7 +159,7 @@ relation. None is supplied here.
   - [Quarter and half in carbon](QUARTER_HALF_IN_CARBON.md)
   - [Benzene Hückel through framework lens](BENZENE_HUCKEL_FRAMEWORK_LENS.md)
 - Framework anchors: [F86b](../ANALYTICAL_FORMULAS.md#f86), [F98](../ANALYTICAL_FORMULAS.md#f98), [F99](../ANALYTICAL_FORMULAS.md#f99)
-- Selected-model V-gain source: [experiments/THERMAL_BREAKING.md](../../experiments/THERMAL_BREAKING.md)
+- Selected-model V-gain source: [experiments/spectral/THERMAL_BREAKING.md](../../experiments/spectral/THERMAL_BREAKING.md)
 - Reading-mode memory pointers:
   - `[[project_polarity_as_inherent_field]]`: polarity ±0.5 as inherent Z structure
   - `[[project_qubit_as_inheritance_lens]]`: qubit understanding inherits to higher systems

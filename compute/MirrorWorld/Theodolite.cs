@@ -3,7 +3,7 @@ namespace MirrorWorld;
 using static MirrorWorld.LetterCube;
 using BigInteger = System.Numerics.BigInteger;
 
-// The theodolite (built 2026-10-20 beside experiments/THE_CUBE_SITE_BY_SITE.md and its Python twin
+// The theodolite (built 2026-10-20 beside experiments/mirror/THE_CUBE_SITE_BY_SITE.md and its Python twin
 // simulations/framework/diagnostics/cube_letters.py; the name is Tom's). Why the name: a surveyor sets a theodolite up
 // at one station after another along a traverse and reads two angles at each. This object reads, site by site, a
 // mirror of the generator that is a product over the sites: at every site a turn about Z and a thermal weight (an
@@ -26,7 +26,7 @@ using BigInteger = System.Numerics.BigInteger;
 //                 on two or more sites, StringJumps) whose support is exactly S: two-sided on every site of S where
 //                 the terms of H are one-sided, so it never mixes with them or with the site tables, and every entry
 //                 is one or two monomials, the left and the right turns in one equation (JumpSupportEquations). It
-//                 reads the sodium nucleus (experiments/ONE_NUCLEUS_TWO_BASES.md, the count read by the Theodolite):
+//                 reads the sodium nucleus (experiments/nmr/ONE_NUCLEUS_TWO_BASES.md, the count read by the Theodolite):
 //                 each pairing of F158's count there, without the ZZ jump the sodium page's S = ZZ·rho^T and,
 //                 between two settings, F167's chain onto -L - c of the chain with its J0 rates reversed
 //                 (SodiumChainMirrorLadderClaim).
@@ -58,7 +58,7 @@ using BigInteger = System.Numerics.BigInteger;
 // the letters of a bond's string around (XY on (l, l+1) becomes YX), so the same binomial reading, asked between the
 // relabelled setting and the setting itself, decides it. It reads, under loss alone, a bond with ZZ and s, a, w all
 // nonzero at rates the reversal keeps: the reversal times a uniform turn, then S_XY
-// (experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md).
+// (experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md).
 //
 // Sectors (ReadSectors): an unwatched site where H uses exactly one letter other than I (so H conserves it) is a control: turned onto Z, its bit is a number H never changes, so H = sum over the controls' bits sigma of
 // |sigma><sigma| ⊗ H_sigma, and a bond to a control is a field on its neighbour whose sign the bit sets
@@ -73,7 +73,7 @@ using BigInteger = System.Numerics.BigInteger;
 // reflection or a copy, its negative for the Pi-reflection. It reads -3XY with fields -2X under Z dephasing at (0, 3),
 // where no product reads: in sector s site 1 sees the field (-2, -3s), perpendicular to its watching, and its turn
 // follows the sector, the conditioned turn exp(-i·theta·X_0·Z_1), a frame in the sense of
-// experiments/THE_PALINDROME_AS_A_COLOURING.md (it commutes with every jump), read without its angle. The frames of
+// experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md (it commutes with every jump), read without its angle. The frames of
 // the other sites are asked blind, 3^k of them for k sites that are not controls.
 //
 // Parent: the letter cube, whose letters, heights, arrows and one-site moves it reads with; the sextant's sibling,

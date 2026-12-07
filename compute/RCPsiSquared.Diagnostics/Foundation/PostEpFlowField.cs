@@ -14,7 +14,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <summary>The single-excitation population flow as a live Object-Manager GameObject: an excitation on site 0
 /// of an XY chain under Z-dephasing, evolved across a Q-grid, with per-site occupation ⟨n_site⟩(τ)
 /// relaxing toward the equipartitioned target 1/N for the connected Q &gt; 0 flow. The C# home of <c>simulations/post_ep_dynamics_4d.py</c>
-/// and the loop of <c>experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md</c>.
+/// and the loop of <c>experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md</c>.
 ///
 /// <para>Two distinct objects live on this node, the two parity sectors of the drain-depth / n_XY axis:
 /// the EVEN-rung single-excitation FLOW (number-conserving, the occupation trajectories ⟨n⟩(τ)

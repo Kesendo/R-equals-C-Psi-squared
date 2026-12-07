@@ -44,7 +44,7 @@ namespace MirrorWorld;
 // commuting with H is commuting term by term, since the products T·P cannot cancel), and a lit
 // string that does lies in W_ (and once one such lit string F exists, multiplying by F matches the
 // two sets string for string, so the two bounds are equal). The single lit strings commuting
-// with H are the COLOURINGS of experiments/THE_PALINDROME_AS_A_COLOURING.md, and each is invertible,
+// with H are the COLOURINGS of experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md, and each is invertible,
 // so by Lemma 3 a colouring CERTIFIES the palindrome. The palindrome's absence is certified in two
 // ways: by the counts, when the far end's upper bound falls below the near end's lower bound (an
 // empty lit coset is the extreme case: far is exactly 0 while the identity keeps near >= 1), and by
@@ -1361,7 +1361,7 @@ public sealed class EndCount : GameObject
     /// <summary>The largest lit span the grammar's clique search is run on.</summary>
     public const int MaxGrammarStrings = 256;
 
-    /// <summary>An element of the far space built by the grammar of experiments/THE_PALINDROME_AS_A_COLOURING.md
+    /// <summary>An element of the far space built by the grammar of experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md
     /// ("What a sum is"), ported from simulations/anticommuting_sum_census.py, with its kind:
     ///   "sum"          the lifted kernel of the commutator with H on a maximal set of pairwise
     ///                  anticommuting lit strings (such a combination squares to its length times 1);

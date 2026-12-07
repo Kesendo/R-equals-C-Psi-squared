@@ -68,7 +68,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// Π³-images by the reflection λ ↦ −2σ − λ. Both rules hold whenever a unitary W = X^⊗N·D
 /// with D diagonal commutes with H. W anticommutes with every Z jump, so ρ ↦ ρ·W carries L to
 /// −L† − 2σ under local Z dephasing (−L† − {K, ·} when the site fields are correlated,
-/// <see cref="Symmetry.CorrelatedZDephasingPriceClaim"/>) (the far-end relation of <c>experiments/THE_PAIRING_CONDITION.md</c>, written
+/// <see cref="Symmetry.CorrelatedZDephasingPriceClaim"/>) (the far-end relation of <c>experiments/mirror/THE_PAIRING_CONDITION.md</c>, written
 /// there with U on the left); composed with F119's dagger ρ ↦ ρ†, which every Lindbladian
 /// commutes with and which sends sector (p_c, p_r) to (p_r, p_c) and conjugates its spectrum,
 /// the map ρ ↦ ρ†·W moves sector s onto Π(s), W moving sectors as X^⊗N does, so
@@ -101,7 +101,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// carrying such an H to Hᵀ with L(Hᵀ) = L(H)ᵀ, and fails the check. A palindromic H that
 /// commutes with
 /// X^⊗N only in a diagonal frame, such as an XY − YX bond on a chain (the frame theorem of
-/// <c>experiments/THE_PALINDROME_AS_A_COLOURING.md</c>), pairs exactly as well but fails the
+/// <c>experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md</c>), pairs exactly as well but fails the
 /// check and is solved sector by sector. <see cref="SectorPairing"/> chooses the rule: the
 /// Π-orbit pairing (the default), the X⊗N copy alone, under which a sector and its Π-image
 /// are solved separately so that a palindrome check on the output stays a check, or none.

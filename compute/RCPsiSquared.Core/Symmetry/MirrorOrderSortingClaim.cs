@@ -52,7 +52,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// a broken parity hypothesis, not a broken mirror. No Pauli string is R-odd, so no entry of
 /// the Π-protected census witnesses R's zero cell; its ⟨X₀IZ₂⟩ zero from |+−+⟩ under Z
 /// dephasing and any Π²-even H is the (−,+) cell of X^N in place of R, the law's third mirror
-/// (experiments/LATTICE_H_THREAD.md).</para>
+/// (experiments/mirror/LATTICE_H_THREAD.md).</para>
 ///
 /// <para><b>Self-check battery (Theorem A, N = 3):</b> built in the constructor on the
 /// 64×64 Liouville superoperator, moment-level, with no eigensolver and no matrix
@@ -166,7 +166,7 @@ public sealed class MirrorOrderSortingClaim : Claim
         "in both examined linear leaks the failure was a broken parity hypothesis, not a broken " +
         "mirror. No Pauli string is R-odd, so no entry of the Π-protected census witnesses R's zero cell; " +
         "its ⟨X₀IZ₂⟩ zero from |+−+⟩ under Z dephasing and any Π²-even H is the (−,+) cell of X^N, the law's " +
-        "third mirror (experiments/LATTICE_H_THREAD.md).";
+        "third mirror (experiments/mirror/LATTICE_H_THREAD.md).";
 
     public override string DisplayName =>
         "F131: the mirror's order-sorting law — response orders sort by q·σ_eff (four cells, two theorems)";

@@ -1,4 +1,4 @@
-"""Design gate for experiments/THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md (a design record; not flown).
+"""Design gate for experiments/mirror/THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md (a design record; not flown).
 
 The object: F119 §7, readings 3 and 4 (docs/proofs/PROOF_ANTILINEAR_TRIANGLE.md), on hardware. A payload
 Phi+ on a pair, the rest in |0>, sent along a number-conserving real chain; the far pair's span entries p00,

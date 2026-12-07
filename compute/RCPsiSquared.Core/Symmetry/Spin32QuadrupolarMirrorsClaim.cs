@@ -4,7 +4,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>F167, the spin-3/2 nucleus and its two mirrors (Tier 1 derived,
-/// <c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one spin 3/2, levels m = 3/2, 1/2, −1/2,
+/// <c>experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one spin 3/2, levels m = 3/2, 1/2, −1/2,
 /// −3/2, under the Redfield generator of quadrupolar relaxation, secular in the Larmor frequency with the
 /// static splitting kept whole, at infinite temperature,
 /// dissipator Σ_m J_|m|·(T₂ₘρT₂ₘ† − ½{T₂ₘ†T₂ₘ, ρ}) (m = −2 … 2, T₂₀ = (3I_z² − I(I + 1))/√6,
@@ -49,7 +49,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Typed parent: <see cref="PalindromeTwoEndCountClaim"/> (F158), which for non-negative
 /// densities gives the global-centre theorem a second, independent route (the normalised jumps are
 /// Hermitian strings squaring to 1, σ = s). The coupled-nuclei ladder of
-/// <c>experiments/THE_SODIUM_CHAIN.md</c>, indexed by F167 as well, is typed as its child
+/// <c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, indexed by F167 as well, is typed as its child
 /// <see cref="SodiumChainMirrorLadderClaim"/>.</para>
 ///
 /// <para>Live witness: <c>inspect --root sodium</c>
@@ -60,7 +60,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>simulations/sodium_two_mirrors.py</c>. The witness's child <c>SodiumExperimentInStringsWitness</c> reads the page's
 /// experiment in strings (preparation, pulses, phase cycle and receiver in Souza et al.'s bits, a pool label beside them) exactly over
 /// ℚ(ζ₂₄), the field of i, √2, √3 and every 15° phase (a cycle's selection rule over ℤ[ζ_n]), and in a further gate the
-/// coefficient count of <c>experiments/SODIUM_ONE_POOL_OR_MORE.md</c> for one pool's two triple-quantum amplitudes, their
+/// coefficient count of <c>experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md</c> for one pool's two triple-quantum amplitudes, their
 /// ratio 4/3 for ideal pulses, one pathway each, in another that page's cycle PC2 as two scans, one common turn times
 /// the mean over two turns, no projector, and in a further gate, over ℚ(i) at points, the two maps, the label-summed state,
 /// one dark coherence's 2 × 2, at eleven points the bright order blocks' and the populations' verdicts and at four points the third map of a spin whose surroundings depend on which of two exchanging pools it sits in.</para></summary>
@@ -122,7 +122,7 @@ public sealed class Spin32QuadrupolarMirrorsClaim : Claim
             "out; without the dynamic frequency shift the whole spectrum has one centre exactly when J₀ = 0, or " +
             "ω_Q = ω = 0 and J₁·J₂ = 0",
             Tier.Tier1Derived,
-            "experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
+            "experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
         TwoEndCount = twoEndCount ?? throw new ArgumentNullException(nameof(twoEndCount));
     }

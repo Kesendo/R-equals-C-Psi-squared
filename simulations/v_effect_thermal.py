@@ -150,12 +150,12 @@ def palindrome_reading(evals):
     than the tolerance, so a rate rarely grabbed its true mirror, and tightening
     the tolerance SATURATES the printed percentage long before it fixes the
     pairing. A 100% therefore carried less information than a 91%. See
-    experiments/CONCENTRATOR_MAPPING.md; the check used instead is the repo's
+    experiments/dynamics/CONCENTRATOR_MAPPING.md; the check used instead is the repo's
     canonical one, fw.max_f1_pairing_distance.
 
     THE CENTRE. The old call sites passed the Z-dephasing centre even for rows
     with an amplitude-damping channel running, which is the "centre is
-    estimated" caveat experiments/THERMAL_BREAKING.md warned about. It need not
+    estimated" caveat experiments/spectral/THERMAL_BREAKING.md warned about. It need not
     be estimated at all: a multiset closed under lambda -> 2*mu - lambda has
     sum(lambda) = n*mu, so mu = mean(lambda) EXACTLY. There is one candidate
     centre and it is read off the trace, whatever the channels are. A large

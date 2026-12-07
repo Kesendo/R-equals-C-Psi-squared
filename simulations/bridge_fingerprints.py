@@ -15,7 +15,7 @@ and prints each subsystem's passages of 1/4.
 
 Script:  simulations/bridge_fingerprints.py
 Output:  simulations/results/bridge_fingerprints.txt
-Docs:    experiments/BRIDGE_FINGERPRINTS.md
+Docs:    experiments/crossing/BRIDGE_FINGERPRINTS.md
 """
 
 import numpy as np

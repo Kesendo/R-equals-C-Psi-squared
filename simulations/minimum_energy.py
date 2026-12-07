@@ -19,7 +19,7 @@ Tests:
 
 Script:  simulations/minimum_energy.py
 Output:  simulations/results/minimum_energy.txt
-Docs:    experiments/MINIMUM_CROSSING_ENERGY.md
+Docs:    experiments/crossing/MINIMUM_CROSSING_ENERGY.md
 """
 
 import numpy as np

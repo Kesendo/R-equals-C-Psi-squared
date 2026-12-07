@@ -50,7 +50,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// continuous-uniform per-site Q (continuous-sum, the 6 to 4 step), IXI+IIY+YII, IYI+IIX+XII route via a
 /// site-varying per-site product of single-site crossover maps, certified by SingleSiteField (the 4 to 2
 /// step), and the Z-middle pair routes via the golden window-summed router (the 2 to 0 step), see
-/// experiments/CEILING_FOUR_NONLOCAL_CASES.md.</para>
+/// experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md.</para>
 ///
 /// <para>Tier: Tier1Candidate. The routing mechanisms are reused as HELPERS (like
 /// <see cref="PalindromeMaskClassifier"/>; the k-body and window-summed legs via

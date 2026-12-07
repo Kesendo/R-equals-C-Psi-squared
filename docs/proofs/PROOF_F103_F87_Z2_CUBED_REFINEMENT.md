@@ -405,7 +405,7 @@ moment route closes the converse after all, with no residual since 2026-06-10 (t
 below). That set-level statement is also derived in §7.5 (the odd cycle obstructs the chiral
 functional that would supply the gain channel's reflection-floor mode, pairing its population
 Perron mode), modulo the first-order reduction itself. See
-[Bipartite Chirality Diagonal Cell](../../experiments/BIPARTITE_CHIRALITY_DIAGONAL_CELL.md).
+[Bipartite Chirality Diagonal Cell](../../experiments/mirror/BIPARTITE_CHIRALITY_DIAGONAL_CELL.md).
 
 ### 7.4 Full support closes the soft direction (the flip-generator count)
 
@@ -955,7 +955,7 @@ the colouring is a lit chiral, since F does not reverse XZY, and the golden a^�
 in fact LOCAL: a continuous-uniform per-site Q palindromizes them (verified N=3,4,5), it simply routes via
 continuous-sum cancellation rather than per term. Two further cases once counted here, the I-heavy
 IXI+IIY+YII and IYI+IIX+XII, are also LOCAL, by the single-site transverse-field lemma below. See
-experiments/CEILING_FOUR_NONLOCAL_CASES.md. Mixing excitation gradings breaks the structure outright: a pairing (Δn = ±2) plus an odd
+experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Mixing excitation gradings breaks the structure outright: a pairing (Δn = ±2) plus an odd
 flip (Δn = ±1) gives the edge-difference set {1, 2}, whose ℤ-Cayley graph is non-bipartite, so the
 excitation colourings fail and the Hamiltonian can be hard. (Verified:
 [`f87_door2_colouring_family.py`](../../simulations/f87_door2_colouring_family.py) and, for (a)'s
@@ -1008,7 +1008,7 @@ equal parity, and that sorts the four cells:
 
 In the mirror's-letter cell the two other letters include Y, since A is X or Z, so "both even" is "Y
 even". No off-diagonal cell is ever hard, at any body count, any couplings and any per-site rates,
-because each is coloured in the sense of [the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md): for a cell letter K
+because each is coloured in the sense of [the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md): for a cell letter K
 outside {I, D}, K⊗N is lit on every site (it anticommutes with each D_l) and commutes with every string
 of the cell, so by F158 the spectrum pairs. In these cells the colouring completes to an operator
 identity: W(ρ) = D⊗N·ρ·K⊗N·D⊗N gives W·𝓛·W⁻¹ = −𝓛 − 2σ for the Lindbladian 𝓛 of any Hamiltonian of
@@ -1026,7 +1026,7 @@ every non-mother cell holds 32 strings of each y_par
 {I, D} with its damped pair: A(D) and D ⊕ A(D). The quarter turn about D, Q ↦ i·Q·D for Q ∉ {I, D},
 commutes with the D-dissipator and carries the one to the other, so it carries the canonical Π to
 another palindromizer of the same dissipator (for Z-dephasing the M₂ map of the P4 family, I ↔ Y
-and X ↔ Z, in [the non-Heisenberg palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md)). Against
+and X ↔ Z, in [the non-Heisenberg palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md)). Against
 the quarter-turned mirror the table holds with A and D ⊕ A exchanged: the wholly soft cell and the
 half-truly cell exchange, and where its letter is Y (for Z- and X-dephasing) the truly half is the
 y_par = 1 half, so the half-truly cell is then soft on y_par = 0. Which cell is wholly soft the
@@ -1040,7 +1040,7 @@ the cell to all of it. Patterns B and C as
 §3.5 names them (soft proportional to the enumeration, soft y_par = 1-pure) are the canonical
 mirror's: its letter places Pattern B, its phases make the other cell Pattern C. What does not depend on the mirror is the spectrum, and with it the hard class and the
 union of truly and soft; the line between truly and soft is exactly what moves.
-[Softness is N-dependent](../../experiments/SOFTNESS_IS_N_DEPENDENT.md) reaches the same conclusion for
+[Softness is N-dependent](../../experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md) reaches the same conclusion for
 two pairs of three-term sets, and F107's y_par = 0 purity of truly belongs to the canonical mirrors.
 
 <!-- STAGE 0 SWEEP RECORD for this section (for us, not for the reader)
@@ -1052,7 +1052,7 @@ found no statement of the rule and no count against it, and fw.Confirmations hol
 -->
 
 **Prior work.** Its pieces stood apart: F85 and F107 for which strings are truly; F110 §2 for which cell can be hard,
-by the colouring of [the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)
+by the colouring of [the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)
 with F158, which settles every non-diagonal cell at every k; and the softness experiment for the
 dependence on the mirror. None of them pointed at this question.
 

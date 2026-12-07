@@ -298,7 +298,7 @@ if (args.Length > 0 && args[0] == "collision")
     var cworld = new World();
     Console.WriteLine("the level-collision law (F129, the six-cosine sibling of the seed world -- adopted 2026-07-14)");
     Console.WriteLine("  sources docs/proofs/PROOF_F129_LEVEL_COLLISION_LAW.md + simulations/f129_level_collision_law.py");
-    Console.WriteLine("  + the inventory experiments/F129_FAMILY_INVENTORY.md, counts derived in");
+    Console.WriteLine("  + the inventory experiments/spectral/F129_FAMILY_INVENTORY.md, counts derived in");
     Console.WriteLine("  docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md (gate simulations/f129_family_inventory.py)");
     Console.WriteLine("  Seed asks which triples sum to ZERO (resonance); this asks which triples sum to EACH OTHER");
     Console.WriteLine("  (coincidence). The law: distinct CLEAN triples with equal levels exist iff 3|n (n>=9) or 10|n");
@@ -359,7 +359,7 @@ if (args.Length > 0 && args[0] == "gap")
     int gn = args.Length > 1 ? int.Parse(args[1]) : 30;
     if (gn < 9) { Console.WriteLine("the smallest firing comb is n = 9; below it there is no collision to have a gap"); return; }
     Console.WriteLine("the collision gap (F161, what the crack's road does to a level collision -- adopted 2026-09-08)");
-    Console.WriteLine("  sources docs/proofs/PROOF_COLLISION_GAP_ODD_ORDERS.md + experiments/THE_COMB_ON_THE_ROAD.md");
+    Console.WriteLine("  sources docs/proofs/PROOF_COLLISION_GAP_ODD_ORDERS.md + experiments/spectral/THE_COMB_ON_THE_ROAD.md");
     Console.WriteLine("  (gate simulations/collision_gap_odd_orders.py)");
     Console.WriteLine("  A level moves as E_k(u) = 2cos(theta) + sum_m d_m u^m at the CHAIN end u = 0. Each computed");
     Console.WriteLine("  coefficient reads ONE comb under an integer multiplier: odd orders on X_2j = -M_{n+2j}, even");
@@ -440,7 +440,7 @@ if (args.Length > 0 && args[0] == "seed")
     const double sg = 0.5;
     var sworld = new World();
     Console.WriteLine("the within-block self-dual seed (the shadow's source, as a count -- adopted 2026-07-07)");
-    Console.WriteLine("  sources experiments/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md");
+    Console.WriteLine("  sources experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md");
     Console.WriteLine("  Mirror holds the between-block folds; this holds the endpoint-nullity surplus beside the seed problem.");
     Console.WriteLine("  It is a rank identity only, with no eigensolver and no finite-q Jordan verdict:");
     Console.WriteLine("  surplus = r(0+) - r(inf) for the pencil A + q*C.");
@@ -809,7 +809,7 @@ if (args.Length > 0 && args[0] == "atmosphere")
     };
 
     Console.WriteLine("the atmosphere: the mirror's price when the watchings co-vary (adopted 2026-10-11)");
-    Console.WriteLine("  source experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md (typed: CorrelatedZDephasingPriceClaim)");
+    Console.WriteLine("  source experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md (typed: CorrelatedZDephasingPriceClaim)");
     Console.WriteLine("  The Mirror pays its fold one number, 2*N*gamma. Let the sites' Z watchings co-vary, a = gamma*I + C,");
     Console.WriteLine("  and the fold pays each cell its Ising energy K(ket) + K(bra) instead; the table reads whether the legs hold.");
     Console.WriteLine();
@@ -889,7 +889,7 @@ if (args.Length > 0 && args[0] == "blind")
     var bworld = new World();
 
     Console.WriteLine("the blind seat: put the watching on ONE seat and count what it cannot touch (adopted 2026-08-24)");
-    Console.WriteLine("  source experiments/THE_SEAT_THAT_CUTS.md + experiments/THE_BLIND_SITE.md (F157)");
+    Console.WriteLine("  source experiments/seats/THE_SEAT_THAT_CUTS.md + experiments/seats/THE_BLIND_SITE.md (F157)");
     Console.WriteLine("  blind(seat) = N - rank of the seat's Krylov matrix, read exactly at two GF(p) primes;");
     Console.WriteLine("  this bounds rational blindness from above and can be strict if both primes are bad.");
     Console.WriteLine("  No eigensolver; on the UNIFORM chain the rational law closes to integers, one per book.");
@@ -1519,7 +1519,7 @@ if (args.Length > 0 && args[0] == "lattice")
     Console.WriteLine($"  k-histogram e: [{string.Join(", ", rep.HistogramE.Select(v => v.ToString("0.000")))}]");
     Console.WriteLine($"  k-histogram L: [{string.Join(", ", rep.HistogramL.Select(v => v.ToString("0.000")))}]  (the e one, read backward)");
     Console.WriteLine();
-    Console.WriteLine("  the opening law (experiments/LATTICE_OPENING_LAW.md): on the cat pair cos|0..0> + sin|1..1>,");
+    Console.WriteLine("  the opening law (experiments/mirror/LATTICE_OPENING_LAW.md): on the cat pair cos|0..0> + sin|1..1>,");
     Console.WriteLine("  opening(t) = max(cos^2, sin^2) - cos*sin*e^(-2*N*gamma*t) -- the heavier sock minus the LIVING spook;");
     Console.WriteLine($"  worst |measured - closed form| at theta = 30/45 deg: {lattice.OpeningLawDeviation(Math.PI / 6, 0.05, 40):E1} / {lattice.OpeningLawDeviation(Math.PI / 4, 0.05, 40):E1}  (J-free: the cat sector is H-dead)");
     Console.WriteLine();
@@ -1812,7 +1812,7 @@ if (args.Length > 0 && args[0] == "spread")
 }
 
 // ---- run mode "walk decode": the walk-time step read backwards, beside the DefectDecoder's carrier ----
-// Built 2026-10-30 beside experiments/THE_DECODER_AND_THE_FRONT.md: the arrival-time letters of a site-0 seed,
+// Built 2026-10-30 beside experiments/dynamics/THE_DECODER_AND_THE_FRONT.md: the arrival-time letters of a site-0 seed,
 // one per bond, are nested steps of full rank (several defects read back at once); on the whole population
 // trajectory a carrier holding few modes (the bonding mode, the decoder's) reads anti-collinear, poorly conditioned
 // letters and a localized carrier does not. (Before the plain `walk` mode, which would parse "decode" as N.)
@@ -1907,7 +1907,7 @@ if (args.Length > 1 && args[0] == "walk" && args[1] == "decode")
 }
 
 // ---- run mode "walk": the walk-time step of a coupling defect (distance is t, locally additive) ----
-// Adopted 2026-07-13 from experiments/COUPLING_DEFECT_WALK_TIME_STEP.md: deform one bond to J' = J(1+delta)
+// Adopted 2026-07-13 from experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md: deform one bond to J' = J(1+delta)
 // and the front's arrival-time profile is a step -- zero upstream, near -delta/(2J) downstream. The one bond's
 // walk-time is the only summand that changes; the front pays the bond's local walk-time and nothing else.
 // At the tested weak-watching point gamma=0.05, J=1, N=60 (Q=20), the step survives while the
@@ -1941,7 +1941,7 @@ if (args.Length > 0 && args[0] == "walk")
 }
 
 // ---- run mode "warble": the cracked ring read in time (the wrap-bond crack as a beat) ----
-// Built 2026-08-31 beside experiments/THE_CRACKED_BELL.md: crack the wrap bond to J' = J(1-delta) and
+// Built 2026-08-31 beside experiments/dynamics/THE_CRACKED_BELL.md: crack the wrap bond to J' = J(1-delta) and
 // every m <-> N-m pair splits by the same 4*delta*J/N to first order (flat in mode space at that order). A launched
 // traveling wave fully reverses at T_rev ~ pi*N/(4*delta*J): the walk-time step's discarded O(delta)
 // reflection, resonantly accumulated. On this (1,1) block the watching DRESSES the clock (the zero
@@ -1984,7 +1984,7 @@ if (args.Length > 0 && args[0] == "warble")
 }
 
 // ---- run mode "crack": the ring's wrap bond detuned to u*J, SOLVED rather than sampled ----
-// Built 2026-09-01 beside experiments/THE_CRACKED_BELL.md section E (registry F160). Warble propagates
+// Built 2026-09-01 beside experiments/dynamics/THE_CRACKED_BELL.md section E (registry F160). Warble propagates
 // the crack and reads a beat; this one never propagates anything and never calls an eigensolver. The
 // whole spectrum is the zero set of one curve, and the curve is the characteristic polynomial
 // U_N(x/2) - u^2 U_{N-2}(x/2) - 2u met against the matrix over the INTEGERS. Its two ends are the two
@@ -2010,7 +2010,7 @@ if (args.Length > 0 && args[0] == "crack")
     var kcomb = new Cyclotomy();
     var kcrack = new Crack(kcomb, kn, kp, kq);
     Console.WriteLine($"the crack: ring N={kn}, wrap bond detuned to u*J, u = {kcrack.UNum}/{kcrack.UDen} = {kcrack.U} (u<1 weakens, the crack; u>1 strengthens, the walk-time knob; a decimal u is read to five places, so 1.000001 is the ring and 1e-6 the open chain here, p/q is exact)");
-    Console.WriteLine("  source experiments/THE_CRACKED_BELL.md section E, registry F160; gate simulations/cracked_bell_gate.py stage E");
+    Console.WriteLine("  source experiments/dynamics/THE_CRACKED_BELL.md section E, registry F160; gate simulations/cracked_bell_gate.py stage E");
     Console.WriteLine("  G(k) = (1-u^2) sin(Nk) cos k + [(1+u^2) cos(Nk) - 2u] sin k = sin((N+1)k) - u^2 sin((N-1)k) - 2u sin k;  E = 2J cos k");
     Console.WriteLine("  det(x I - H) = U_N(x/2) - u^2 U_{N-2}(x/2) - 2u  (Chebyshev U, x = 2 cos k): the identity met EXACTLY, integer coefficients");
     Console.WriteLine();
@@ -2368,7 +2368,7 @@ if (args.Length > 0 && args[0] == "endcount")
     string Show(EndCount e, EndCount.Reading r) => EndCountLine(e, r);
 
     Console.WriteLine($"the end count (F158): the spectrum pairs about -sigma exactly when dim ker L = dim ker(L + 2 sigma)");
-    Console.WriteLine("  source docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md; string face experiments/THE_PALINDROME_AS_A_COLOURING.md");
+    Console.WriteLine("  source docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md; string face experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md");
     Console.WriteLine();
     var canon = new EndCount(eworld, en, Heis(en), ZJumps(en));
     Console.WriteLine($"  the canonical chain, N = {en}, Heisenberg, Z on every site: spans of {canon.DarkStrings().Count} dark and {canon.LitStrings().Count} lit strings where L has 4^N = {System.Numerics.BigInteger.Pow(4, en)} columns");
@@ -3055,7 +3055,7 @@ if (args.Length > 0 && args[0] == "theodolite")
         return;
     }
     var tdTheodolite = new Theodolite(new LetterCube(new World()));
-    Console.WriteLine($"=== the theodolite: site-local mirrors read off the letters, a chain of N = {tdN} (experiments/THE_CUBE_SITE_BY_SITE.md) ===");
+    Console.WriteLine($"=== the theodolite: site-local mirrors read off the letters, a chain of N = {tdN} (experiments/mirror/THE_CUBE_SITE_BY_SITE.md) ===");
     Console.WriteLine("  a sandwich rho -> A·rho^(T)·B, every site factor diagonal or anti-diagonal, a turn on the letters; every equation");
     Console.WriteLine("  binomial, a product of turns equal to a constant; the answer is the reduced system, never a number.");
     Func<int, IEnumerable<(string, long)>> tdHeis = n => Enumerable.Range(0, n - 1)

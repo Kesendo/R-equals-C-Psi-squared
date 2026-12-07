@@ -20,7 +20,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Ptf;
 /// baseline 5, J-defect 5, Z-field 5, X-field 1, +ε(XY+YX) 2 (the parity remnant),
 /// replacement XY+YX 5 (the hidden sublattice-flip U(1)).</para>
 ///
-/// <para>Sources: <c>experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5
+/// <para>Sources: <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5
 /// result"), <c>reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md</c> ("Seen again
 /// 2026-06-10").</para></summary>
 public class StationaryManifoldTests

@@ -2,7 +2,7 @@
 invisible on a sector that does not see J.
 
 NOT an F-number. The scale law itself is owned, Tier 1, by
-experiments/Q_SCALE_THREE_BANDS.md:83 ("L(lambda*J, lambda*gamma_0) =
+experiments/gamma/Q_SCALE_THREE_BANDS.md:83 ("L(lambda*J, lambda*gamma_0) =
 lambda*L(J, gamma_0)"), its unit reading by docs/THE_GENESIS_OF_AN_OSCILLATION.md,
 and the statement that scaling gamma alone moves Q by
 docs/proofs/INCOMPLETENESS_PROOF.md. This file measures them, and measures the

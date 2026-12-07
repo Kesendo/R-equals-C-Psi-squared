@@ -57,7 +57,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Live witness <c>inspect --root gauge</c> (<c>BipartiteGaugeWitness</c>). Implementation
 /// <see cref="WeightCoherenceBlock.BipartiteGaugeSigns"/> and
 /// <see cref="WeightCoherenceBlock.BipartiteGaugeCommutesWithReflection"/>. Anchors:
-/// <c>docs/ANALYTICAL_FORMULAS.md</c> (F151) + <c>experiments/F89_PATH_K_DIABOLIC.md</c> + the arc
+/// <c>docs/ANALYTICAL_FORMULAS.md</c> (F151) + <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> + the arc
 /// <c>sideways_spin_ladder</c>.</para></summary>
 public sealed class BipartiteGaugeCriterionClaim : Claim
 {
@@ -90,7 +90,7 @@ public sealed class BipartiteGaugeCriterionClaim : Claim
                "reads 'N odd'). Sufficient, not necessary; Delta=0, real J, open chain with NN hops",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md + " +
-               "experiments/F89_PATH_K_DIABOLIC.md + " +
+               "experiments/spectral/F89_PATH_K_DIABOLIC.md + " +
                "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md")
     {
         SublatticeGauge = sublatticeGauge ?? throw new ArgumentNullException(nameof(sublatticeGauge));

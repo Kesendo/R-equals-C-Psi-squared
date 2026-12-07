@@ -2,7 +2,7 @@ using MirrorWorld;
 
 namespace MirrorWorldTests;
 
-// From-below guard for the walk-time step (experiments/COUPLING_DEFECT_WALK_TIME_STEP.md, 2026-07-12/13):
+// From-below guard for the walk-time step (experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md, 2026-07-12/13):
 // a single defect bond J' = J(1+delta) edits exactly one summand of the front's walk-time. The arrival-time
 // delay profile is a step: zero upstream of the bond, a flat plateau downstream near -delta/(2J) (first
 // order; the broadband seed undershoots, the committed plateau numbers are pinned here). The dose the front
@@ -72,7 +72,7 @@ public class WalkTimeTests
         Assert.Equal(1.0, edited.Structure, 9);
     }
 
-    // ---- the inverse (experiments/THE_DECODER_AND_THE_FRONT.md, run mode `walk decode`) ----
+    // ---- the inverse (experiments/dynamics/THE_DECODER_AND_THE_FRONT.md, run mode `walk decode`) ----
     // Seed site 0, J = 1, gamma = 0.05 (Q = 20, the DefectDecoder's protocol point), letters by the central
     // difference at +-0.02, dt = 0.005, tMax = 0.75 N + 3.
     static double TMax(int n) => 0.75 * n + 3.0;
@@ -182,7 +182,7 @@ public class WalkTimeTests
     }
 
     // At equal cost (one shot = one position at one time, equal shots per time): the per-shot Fisher matrix of
-    // every bond's delta. Handshake with the bond/seat study (experiments/THE_BOND_AND_THE_SEAT_WITH_FINITE_SHOTS.md):
+    // every bond's delta. Handshake with the bond/seat study (experiments/dynamics/THE_BOND_AND_THE_SEAT_WITH_FINITE_SHOTS.md):
     // N = 7, J = 0.075, gamma = 0.05 (Q = 1.5), the bonding mode on that page's baseline schedule
     // [2, 4, 6, 8, 10, 12, 15, 18, 24, 30] with 1e5 shots per time, in additive units (divided by J^2): its smallest
     // eigenvalue is 190,443 there, 190443.2487 on the exact route of simulations/decoder_carrier_dictionary.py. The
@@ -254,7 +254,7 @@ public class WalkTimeTests
     }
 
     // The letters of every bond add up to the letter of the uniform rescaling of every bond, because h is the sum of
-    // its bonds (experiments/THE_DECODER_AND_THE_FRONT.md §4). At gamma = 0 that rescaling is a rescaling of time, and
+    // its bonds (experiments/dynamics/THE_DECODER_AND_THE_FRONT.md §4). At gamma = 0 that rescaling is a rescaling of time, and
     // a carrier at rest under H does not move under it: the bonding mode's letters add up to nothing. What is left of
     // the sum is the central difference's own error, which goes as delta^2, so halving delta quarters it; the RK4 step
     // cannot break the rule, since its propagator keeps psi1 an eigenvector of every rescaled h. A first-order sum that
@@ -283,7 +283,7 @@ public class WalkTimeTests
         Assert.True(Cancellation(seed, 0.01) > 0.5, "the site seed's letters add up to its motion");
     }
 
-    // The bonding mode's weakest direction is the sum of its letters (experiments/THE_DECODER_AND_THE_FRONT.md §4):
+    // The bonding mode's weakest direction is the sum of its letters (experiments/dynamics/THE_DECODER_AND_THE_FRONT.md §4):
     // along the norm vector (|l_0|, .., |l_N-2|) its normalised letters add up to the uniform rescaling's letter, of
     // which it has little (only the halo's), so at Q = 20 the norm vector's Rayleigh quotient on the cosine matrix sits
     // just above the smallest eigenvalue (it cannot lie below it): 1.20526709 times it at N = 5 on the exact route of

@@ -26,7 +26,7 @@ public static class OpenArcsRegistry
                 "but does not isolate, a residual integrability mechanism; " +
                 "the N=4 self-fold [an antiunitary mirror the watched (SE,DE)=single-excitation/double-excitation " +
                 "coherence block has ONLY at N=4] = what put ONE diabolic on the real axis): the placement result is Tier 1, while the residual " +
-                "mechanism remains conditional; full write-up + the term defined in experiments/F89_PATH_K_DIABOLIC.md. Tom's " +
+                "mechanism remains conditional; full write-up + the term defined in experiments/spectral/F89_PATH_K_DIABOLIC.md. Tom's " +
                 "question, the arc: does the structure " +
                 "(complex-q-only, sampled Δ response, and HOW MANY) generalize over N, and what would it " +
                 "take to pursue it at path-5 (N=6), path-6 (N=7), and beyond?",
@@ -128,7 +128,7 @@ public static class OpenArcsRegistry
                 "form is residual-density driven and likely does NOT exist); the residual " +
                 "grounding is already DONE (in DiabolicReflectionParityWitness), and the one bounded probe IF you still want to push " +
                 "it is under 'REMAINING EDGES (a)' below. ARC TERMS (all glossed " +
-                "in experiments/F89_PATH_K_DIABOLIC.md, its 'What this is about' + 'Terms used here' sections): path-k = the " +
+                "in experiments/spectral/F89_PATH_K_DIABOLIC.md, its 'What this is about' + 'Terms used here' sections): path-k = the " +
                 "(k+1)-site chain, so path-6 = N=7; (SE,DE) = the single-excitation/double-excitation coherence block; AT = the " +
                 "Absorption-Theorem decay rate: one basis coherence with disagreement n_diff pays the positive cell rate " +
                 "2*gamma*n_diff, while an AT-locked eigenmode has Re lambda = -2*gamma*<n_XY>_v. A residual eigenmode can mix " +
@@ -257,7 +257,7 @@ public static class OpenArcsRegistry
                 "the isolation radius, so the certificate declines them (Uncertified), and from q=2.6280 no zero is reached; neither says " +
                 "anything about existence. So the " +
                 "real-q diabolics are NOT a new species; the N=7 onset is a PLACEMENT mechanism, not a new protection. Full write-up: " +
-                "experiments/F89_PATH_K_DIABOLIC.md (the Delta-test section). " +
+                "experiments/spectral/F89_PATH_K_DIABOLIC.md (the Delta-test section). " +
                 "ONSET RESOLVED (2026-06-30): the placement question - threshold, parity, or one-off? - is " +
                 "now answered by running the (rebuild-free) exact instrument at N=8 and N=9. KEY GROUNDING that made it a run not " +
                 "a build (it CORRECTS this arc's own earlier 'needs F89PathKFdOracle + ForPathK extended past k=6'): the locator " +
@@ -329,7 +329,7 @@ public static class OpenArcsRegistry
                 "a cross-fold mirror diabolic at −λ̄_d−2N in the partner. (5) Real-q placement requires its own mechanism; " +
                 "the positive-real N=5 R-odd example already excludes an all-N absence rule from loss of self-fold. " +
                 "Tooling to extend only when k>6: F89PathKFdOracle + F89AtFactorReconstruction.ForPathK (locator " +
-                "only; the Δ-test block needs nothing). See experiments/F89_PATH_K_DIABOLIC.md, " +
+                "only; the Δ-test block needs nothing). See experiments/spectral/F89_PATH_K_DIABOLIC.md, " +
                 "hypotheses/DIABOLIC_BY_INTEGRABILITY.md, and the zeros_connecting_structure arc. " +
                 "RUN 2026-06-29 (move 1, path-5/N=6): the cheap full-block scan does NOT extend to N=6 - it FLOODS. " +
                 "pkmono --diabolic --k 4 reproduces the doc's 15 (11 residual diabolics) EXACTLY (instrument validated " +
@@ -367,7 +367,7 @@ public static class OpenArcsRegistry
                 "with alg=geo=2, each a double zero of the pair discriminant; at Delta=0.02 each has split into two Jordan EP2s " +
                 "(alg 2, geo 1; departures 0.028/0.032, 0.0035/0.0038 and 0.016/0.022). At Delta=0.1 the residual-tracked " +
                 "proposals of the first two seeds certify as EP2s of those seeds; a proposal whose zero lies beyond its seed's " +
-                "isolation radius is left Uncertified. See experiments/F89_PATH_K_DIABOLIC.md (path-5 section).",
+                "isolation radius is left Uncertified. See experiments/spectral/F89_PATH_K_DIABOLIC.md (path-5 section).",
             Status: OpenArcStatus.Open),
 
         new OpenArc(
@@ -391,7 +391,7 @@ public static class OpenArcsRegistry
                 "invariant-subspace isolation, F89HbMixedIsolation.Isolate = the triple R=0/deg=d/gcd=1); the Python " +
                 "engine of record (f89_pathk_galois.py full-d); the typed claim F89PathKHbMixedDegreesClaim " +
                 "(degree-table Tier1Candidate / Galois-verdict Tier1Derived); the doc section 'Computing the " +
-                "path-3..6 Galois groups live' (experiments/F89_PATH_K_GALOIS.md) + the " +
+                "path-3..6 Galois groups live' (experiments/spectral/F89_PATH_K_GALOIS.md) + the " +
                 "galois_of_spectral_polynomial recipe (isolate-before-DDF + invariant-subspace). The RESULT is " +
                 "closed; the doors are the next research, none started.",
             NextStep: "RESUMING IN ONE LINE (2026-09-07): door C's bounded fixed-q comparison is complete (finite N=6..8 " +
@@ -409,7 +409,7 @@ public static class OpenArcsRegistry
                 "(A) [FIRST EXEMPLAR LANDED 2026-06-24] NON-CHAIN TOPOLOGY Galois groups: YES, topology controls " +
                 "radical-writability. Computed star/ring/complete (SE,DE) H_B-mixed Galois groups at N=4,5,6 " +
                 "(simulations/topology_galois_writability.py, gate-validated by reproducing the chain S_8/S_18/S_32; " +
-                "experiments/F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md). RESULT: the COMPLETE graph K_N is the WRITABLE " +
+                "experiments/spectral/F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md). RESULT: the COMPLETE graph K_N is the WRITABLE " +
                 "EXTREME (every H_B-mixed factor degree <= 4, definitively radical-solvable, at N=4,5,6), while the " +
                 "chain (S_8/18/32), the star (S_9 from N=5), and the ring (S_15 by N=6) all scramble to the full " +
                 "symmetric group S_n. Conjectured mechanism: K_N's degenerate single-particle spectrum {N-1, -1 with " +
@@ -419,7 +419,7 @@ public static class OpenArcsRegistry
                 "and capped at 4 (Kostka K_{lambda,(N-2,1,1)}+K_{lambda,(N-3,2,1)}, max 4 at the standard rep [N-1,1]); " +
                 "so by Schur every (SE,DE) factor is a quartic-or-less => K_N radically writable for ALL N. The " +
                 "H_B-mixed degree histogram {4:N-1, 3:N(N-3)/2, 2:(N-1)(N-2)/2} is verified exactly at N=5,6,7,8 " +
-                "(experiments/F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md, now Tier-1 derived for the complete graph). " +
+                "(experiments/spectral/F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md, now Tier-1 derived for the complete graph). " +
                 "STAR ALSO DERIVED (Tier 1, 2026-06-24): Aut(star) = S_{N-1}; the multiplicity of the standard rep " +
                 "std_{N-1} in V is 9 (N-independent: 4+2+2+1 over the SE/DE tensor components), so the star caps at " +
                 "degree 9 with N-2 degree-9 factors => a FIXED S_9 scramble for all N>=5 (bounded, but >4 so " +
@@ -459,7 +459,7 @@ public static class OpenArcsRegistry
                 "while the dilute value stays near -0.04; <|z|> is already near its reference. This is a bounded " +
                 "filling-associated finite-size trend, not proof of convergence, thermalization, or a thermodynamic " +
                 "threshold. W=2 and Delta=0 are additional controls, not a causal isolation of filling. LANDED: " +
-                "FillingThresholdWitness, RANDOM_MATRIX_THEORY.md Result 5, and experiments/FILLING_THRESHOLD_CHAOS.md " +
+                "FillingThresholdWitness, RANDOM_MATRIX_THEORY.md Result 5, and experiments/spectral/FILLING_THRESHOLD_CHAOS.md " +
                 "hold the evidence and its scope. The galoischaos witness remains the Delta=0 dilute control. " +
                 "SEPARATE still-open direction: where S_d " +
                 "DOES live spectrally is the q-PARAMETRIC monodromy/braid (the discriminant/EP loci, --root " +
@@ -472,7 +472,7 @@ public static class OpenArcsRegistry
                 "F89PathKLiveGaloisWitness}.cs (inspect --root f89galois); compute/RCPsiSquared.Core/F89PathK/" +
                 "{F89PathKSeDeBlock, F89AtFactorReconstruction, F89HbMixedIsolation}.cs + Numerics/" +
                 "{GaussianMatrixCharpoly, GaussianPolynomial, OcticGaloisCertificate}.cs; " +
-                "simulations/f89_pathk_galois.py (full-d); experiments/F89_PATH_K_GALOIS.md (the live-Galois " +
+                "simulations/f89_pathk_galois.py (full-d); experiments/spectral/F89_PATH_K_GALOIS.md (the live-Galois " +
                 "section); the galois_of_spectral_polynomial recipe; reflections/ON_WHAT_CANNOT_CLOSE.md (the " +
                 "will-not/cannot frame the seeing sharpens).",
             Status: OpenArcStatus.Open),
@@ -549,7 +549,7 @@ public static class OpenArcsRegistry
                 "SEAM, NOT settled: computed only for path-3/N=4; whether '± is always the road' holds across " +
                 "topology/N is the untested open edge (the same missing topology/N sweep as the fold-occupation). " +
                 "A SECOND seam, RESOLVED 2026-06-26 by feeding the existing gmscan (widened region, NO rebuild, no " +
-                "Python) AND reading our own record (experiments/F89_BRANCH_LOCUS_PALINDROME.md, Tier-1): the genuine " +
+                "Python) AND reading our own record (experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md, Tier-1): the genuine " +
                 "EP count is TWENTY, exact in the octic discriminant disc_λ(F_8) = const·q²⁴·(3q⁴+q²−1)²·P_20(q) " +
                 "(P_20 = deg 10 in q²), plus 4 DIABOLIC points from the squared factor (±0.659 real, ±0.876i " +
                 "imaginary, silent/semisimple, not EPs). The default window im[−0.22,0.22] saw only 14 (it missed the " +
@@ -644,7 +644,7 @@ public static class OpenArcsRegistry
                 "Here is where we continue hand-over-hand.",
             NextStep: "UPDATE 2026-07-14 (thread (b) CLOSED 2026-07-13, commit 05b5b82, registered as F127): the cross-triple ℚ(i) variety identity " +
                 "(cross_form == 0 on V) is PROVED by the grid+CRT wall, 527/527 items, 17 primes, realness guard => prod p > 2H sound; " +
-                "see docs/ANALYTICAL_FORMULAS.md F127 + experiments/F89_SEED_EXISTENCE_REDUCTION.md (the variety-identity section) + " +
+                "see docs/ANALYTICAL_FORMULAS.md F127 + experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md (the variety-identity section) + " +
                 "reflections/ON_LEAVING_THE_CIRCLE.md (fourth + fifth visit). The assembly (D) closed SAME DAY 2026-07-14 " +
                 "(simulations/assembly_d_symbolic.py: D1-D4 + the endpoint bridge symbolic, the branch bookkeeping one-line integer " +
                 "arguments + exhaustive sweeps, exact N=9 anchor; twinning now proof " +
@@ -659,7 +659,7 @@ public static class OpenArcsRegistry
                 "F129's named corner CLOSED as EMPTY (the Poonen-Rubinstein weight <= 12 classification, verified against " +
                 "arXiv:2008.11268 Thm 3.3 + Table 1: all five weight-12 minimal types have 3 | order; the law is now " +
                 "unconditional, PROOF_F129 SS4). The F129 family inventory closed at VERIFIED grade the same day " +
-                "(13 families, closed-form counts, experiments/F129_FAMILY_INVENTORY.md + gate " +
+                "(13 families, closed-form counts, experiments/spectral/F129_FAMILY_INVENTORY.md + gate " +
                 "f129_family_inventory.py; the counting DERIVATION closed the same evening, " +
                 "PROOF_F129_FAMILY_INVENTORY_COUNTS: degree = free coset labels, parity deficits = single " +
                 "extra excluded labels, M = 40+0+60 with the middle CDK 210-type impossible; code-trust " +
@@ -711,7 +711,7 @@ public static class OpenArcsRegistry
                 "'NEW N=9 seed q*=1.4994' is ADJUDICATED OUT: semisimple real-real crossing (linear gap exponent " +
                 "2.0, not sqrt 1.41; ProbeDefectiveAnywhere reads no defective cluster) = the count-change census's " +
                 "declared blind-spot class, so the 7-entry N=9 seed list was right; gate ScoutSeedAdjudicationProbe. " +
-                "Results: experiments/F89_MULTI_SECTOR_MONODROMY.md (the shell-census section) + " +
+                "Results: experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md (the shell-census section) + " +
                 "simulations/results/sector_shell_census/*.csv; proof open-item 4 updated; F125 updated. " +
                 "NEXT (the program's remaining surface; THIS (a)/(b)/(c) list supersedes every earlier (a)/(b)/(c) " +
                 "numbering in the journal layers below): (a) DONE 2026-07-06 -- the SPARSE sigma_min path was BUILT " +
@@ -730,7 +730,7 @@ public static class OpenArcsRegistry
                 "finite-q existence. LOCATING count-change positions q* for " +
                 "the N=13/15 shellcensus runs of (a) is a legitimate, DIFFERENT use of the same instrument. The " +
                 "theorem behind the DO-NOT: " +
-                "experiments/F89_SEED_EXISTENCE_REDUCTION.md + " +
+                "experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + " +
                 "simulations/seed_existence_nullity_check.py prove r(0+)-r(inf)=N-1 for endpoint-nullity surrogates " +
                 "(r(0+) = n2+n6, with n2/n6 = nullity(P-2 C P-2)/nullity(P-6 C P-6), the two " +
                 "dephasing-rung compressions; r(inf)=nullity(C)=the " +
@@ -790,7 +790,7 @@ public static class OpenArcsRegistry
                 "no ACCIDENTAL coupling-zero beta_eff(q*)=0 at a forced seed; the free-fermion/third-quantization " +
                 "rapidity form of beta_eff is the candidate structure to bound it from zero. Live O2 thread; " +
                 "MacKay 1986 gives the GENERIC-defective verdict and can be cited. " +
-                "UPDATE 2026-07-08 (O2b RUNG-6 REDUCTION landed to experiments/F89_SEED_EXISTENCE_REDUCTION.md " +
+                "UPDATE 2026-07-08 (O2b RUNG-6 REDUCTION landed to experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md " +
                 "section 'The beta-exotic, sharpened'): O2b REDUCES to one scalar -- s6 != 0 at every forced " +
                 "seed (s6 = the -6-rung transpose-weight of the coalescing eigenvector). Exact identity " +
                 "r^T C r = (1/q)[(lam+2) r^T r + 4 s6], so at the EP (r^T r->0) r^T C r = (4/q*) s6 = the " +
@@ -1511,7 +1511,7 @@ public static class OpenArcsRegistry
                 "answered it, the +2.349 σ_T twin pair (strands 5,7) merges onto the fold at λ_EP=−4+1.318i, " +
                 "'{−0,0,+0}' confirmed as a RATE structure (the half-filling line Re=−4, not a zero eigenvalue), " +
                 "via gmscan --trace. THE FORWARD EDGE off (a) ANSWERED 2026-06-27 (pkmono --diabolic, see " +
-                "experiments/F89_PATH_K_DIABOLIC.md): NO analogous twin-pair-onto-fold merge at N≥5, because the " +
+                "experiments/spectral/F89_PATH_K_DIABOLIC.md): NO analogous twin-pair-onto-fold merge at N≥5, because the " +
                 "within-block self-fold is gone. But path-4 DOES have diabolics (integrability creates inter-sector " +
                 "level crossings of the additive free-fermion spectrum E_DE=ε_j+ε_k, abundant at all N, semisimple " +
                 "because H and the diagonal dissipator do not mix occupation sectors), only they sit at COMPLEX q " +
@@ -1560,7 +1560,7 @@ public static class OpenArcsRegistry
                 "{−0,0,+0} layer at d=0 -> {−½,0,+½} at d=2 (0.5-shift ρ=(I+r·σ)/2) -> the F89 spectral fold (four " +
                 "σ_T-fixed strands + two twin 2-cycles) was already compared (2026-06-25 survey) and HELD at 'rhyme, " +
                 "NOT identity' by cardinality (4 zeros not 1) and provenance (spectral not operator-space; the " +
-                "polarity-0 ⟂ the Σγ-mirror-0, see experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md 'do not force a " +
+                "polarity-0 ⟂ the Σγ-mirror-0, see experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md 'do not force a " +
                 "single three-point map'); do not re-tread this axis as if new. (d-dynamic, LIVE + unwritten): the " +
                 "connection is on the OTHER axis, polarity-as-a-VERB. THE_POLARITY_LAYER.md reading (b) already holds " +
                 "'the +0/−0 differentiation IS what constitutes a layer; layers are emergent from polarity, not " +
@@ -1575,7 +1575,7 @@ public static class OpenArcsRegistry
                 "(DissipatorAxis, dissipator) / is ROUTED (F89, spectral). The open seam: are these ONE motion seen in " +
                 "operator/dissipative/spectral space, or three rhyming motions? Tool: gmscan --zeros " +
                 "(GaloisMonodromyScanCommand.PrintZeros). See hypotheses/THE_POLARITY_LAYER.md (reading b) + " +
-                "experiments/F89_MONODROMY_MIRROR.md + reflections/ON_WHO_WATCHES_WHOM.md + " +
+                "experiments/spectral/F89_MONODROMY_MIRROR.md + reflections/ON_WHO_WATCHES_WHOM.md + " +
                 "hypotheses/ZERO_IS_THE_MIRROR.md. " +
                 "NOTE 2026-07-02: the codim-1-by-additivity theorem is LANDED " +
                 "(docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md): the site-summed spectator W(ρ)=Σ_l c_l†ρc_l (JW " +
@@ -2076,7 +2076,7 @@ public static class OpenArcsRegistry
         new OpenArc(
             Name: "birth_canal_surface",
             Opened: "2026-05-31",
-            Origin: "experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md + PostEpFlowField",
+            Origin: "experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md + PostEpFlowField",
             ParkedAt: "LANDED 2026-06-13: live witness BirthCanalSurfaceWitness / inspect --root surface " +
                 "draws the sterile<->birth-canal boundary as a 2D slice of gamma-profile space (symmetric " +
                 "profiles by (w_edge, w_center), bulk solved by sum=N), the boundary curve extracted live " +
@@ -2427,7 +2427,7 @@ public static class OpenArcsRegistry
             Name: "xxz_axis_handover",
             Opened: "2026-06-14",
             Origin: "noticed while banking the Q-axis handover (HandoverFloorClaim, simulations/carbon/handover_q.py): " +
-                "the Delta-axis 'baton relay' of experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md (2026-05-30) + " +
+                "the Delta-axis 'baton relay' of experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md (2026-05-30) + " +
                 "hypotheses/HEISENBERG_RELOADED.md (the 'Return' section) is a SIBLING handover - on the Hamiltonian-" +
                 "anisotropy axis rather than the dephasing axis",
             ParkedAt: "THE Delta-HANDOVER (verified N=4,5, Tier2, simulations/xxz_axis_bandedge_lebensader.py): walking " +
@@ -2468,7 +2468,7 @@ public static class OpenArcsRegistry
                 "exponent is non-universal (alpha~1.16-1.73), consistent with the SU(2)-point marginal/log corrections (which is " +
                 "why no clean power law fits). Mechanism: the descent runs AGAINST the naive Neel-ordering intuition (which predicts " +
                 "a rise) - the offset above 1 is the finite Neel correlation length, and the dissipative handover tracks the " +
-                "closed-system critical point as N exceeds it. (experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md + the " +
+                "closed-system critical point as N exceeds it. (experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md + the " +
                 "ANALYTICAL_FORMULAS handover entry updated.) STILL OPEN (a deeper stone, not the original axis question): a " +
                 "rigorous Bethe-ansatz derivation that the limit is EXACTLY Delta=1, and the log-correction structure of the " +
                 "approach. RING TOPOLOGY RESOLVED 2026-06-14 (simulations/ring_xxz_delta_star_descent.py, self-validating; " +
@@ -2537,7 +2537,7 @@ public static class OpenArcsRegistry
                 "border: N=3/Q=2000 resolves no rise on its stated grid (every maximum falls, raw); N=4 brackets a " +
                 "reporting-bar change between Q=13 and Q=40 (a finite scan reads Q ≈ 27); N=5 is below the bar at " +
                 "Q=40, where it carries a refinement-stable 3.1e-4 rise, and above it at Q=500 (a finite scan reads " +
-                "Q ≈ 45; experiments/ENVELOPE_RISE_BOUNDARY.md). Same-(N,Q,K) rescaled pairs agree to eigensolver " +
+                "Q ≈ 45; experiments/crossing/ENVELOPE_RISE_BOUNDARY.md). Same-(N,Q,K) rescaled pairs agree to eigensolver " +
                 "rounding (1.4e-14 on the curve). At N=2 the literal successive-maxima claim has counterexamples in " +
                 "every class: local fields raise the main peaks (H = X⊗I + 0.37·I⊗Y from |01⟩, 0.734893 → 0.991268 " +
                 "at γ = 0 and 0.650531 → 0.688512 at γ = 0.05), and under a number-conserving H damping moves the " +
@@ -3052,7 +3052,7 @@ public static class OpenArcsRegistry
                 "docs/LITERATURE_REVIEW.md, so the adapter leads with the placement statement or with the clean " +
                 "Pi^2 component; the MIRROR_SYMMETRY_PROOF lit " +
                 "section got the placement + nearest-neighbour arXiv:2605.20930 entries 2026-07-05); S3 relay -> " +
-                "QST-under-dephasing 3/5 (experiments/QST_BRIDGE.md is a near-complete proto-adapter in the old " +
+                "QST-under-dephasing 3/5 (experiments/dynamics/QST_BRIDGE.md is a near-complete proto-adapter in the old " +
                 "experiment genre; the contact-the-experimentalists step was never executed); S4 the watching -> " +
                 "quantum noise spectroscopy 3/5 (the f81_violation one-number T1-vs-T2 discriminator is novel as a " +
                 "method but needs a hardware-measurable bridge). Doc-side tracker: docs/quantum/THE_LABEL_MAP.md " +
@@ -3268,7 +3268,7 @@ public static class OpenArcsRegistry
             Name: "two_coast_classifier_repair",
             Opened: "2026-08-01",
             Origin: "the ON_FORGETTING rewrite (eight review rounds, none empty) established from below that the " +
-                "two-coast reading in experiments/THE_PALINDROME_CLASSIFIER.md is wrong in five places, and the " +
+                "two-coast reading in experiments/mirror/THE_PALINDROME_CLASSIFIER.md is wrong in five places, and the " +
                 "reflection now carries the corrected version while its parent does not. The sweep behind both " +
                 "documents is N=4, gamma=0.05, uniform single-site field H(theta) = sum_l (cos theta X_l + sin theta Z_l), " +
                 "Z-dephasing, NO bond terms; reproduced exactly at every angle. Its depth 0.4 is exactly 2 sigma and is a " +
@@ -3313,7 +3313,7 @@ public static class OpenArcsRegistry
                 "reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md:29. This is claim-surface: empty rounds before it lands.",
             Status: OpenArcStatus.Retired,
             RetiredReason: "RESOLVED 2026-08-01, after five review rounds, none of them empty. " +
-                "WHAT LANDED: the five sites in experiments/THE_PALINDROME_CLASSIFIER.md are repaired, and the " +
+                "WHAT LANDED: the five sites in experiments/mirror/THE_PALINDROME_CLASSIFIER.md are repaired, and the " +
                 "orphan artifact is an orphan no longer. simulations/two_coast_sweep.py recomputes both coasts " +
                 "from below, with the parameters in its header, the nine radian-ladder angles recovered exactly " +
                 "from the source column four-decimal rounding, and OPTIMAL (bottleneck) pairing adapted onto the " +
@@ -3421,7 +3421,7 @@ public static class OpenArcsRegistry
                 "half of the line already says. For (3) the rename is mechanical but touches a typed claim's public " +
                 "surface; weigh it against leaving the residue with its :123 disclaimer. HARD CONSTRAINT, learned the " +
                 "expensive way: do NOT merge the 'three faces' (F80 / F91-shadow / crossover square root) with the " +
-                "'three clocks' of experiments/ONE_FOUR_THESIS.md (Pi's grading / Clifford degree / EP holonomy). They " +
+                "'three clocks' of experiments/mirror/ONE_FOUR_THESIS.md (Pi's grading / Clifford degree / EP holonomy). They " +
                 "are different triples, and that thesis DECIDED on 2026-07-16 that the clocks are pairwise distinct and " +
                 "share only the scalar i. A cold reviewer reading three of these documents will report the family as a " +
                 "fusion error; it is not, but the STEP matters, and the F1 spectrum palindrome is the family's " +
@@ -3490,7 +3490,7 @@ public static class OpenArcsRegistry
         new OpenArc(
             Name: "f115_valuation_gate_width",
             Opened: "2026-08-01",
-            Origin: "scoping the closed-form section of experiments/THE_PALINDROME_CLASSIFIER.md to what the code " +
+            Origin: "scoping the closed-form section of experiments/mirror/THE_PALINDROME_CLASSIFIER.md to what the code " +
                 "actually certifies (the two_coast_classifier_repair rounds) opened two gaps between F115's " +
                 "registry statement and the shipped certifier. Both are about how WIDE the (1+x)-valuation " +
                 "criterion really is, neither is the experiment's business, and the experiment no longer " +
@@ -3533,7 +3533,7 @@ public static class OpenArcsRegistry
             Name: "concentrator_amplitude_signs",
             Opened: "2026-08-01",
             Origin: "the biggest single unfixed finding of the 2026-08-01 prose audit, now verified from below: " +
-                "every psi_opt tabulated in experiments/CONCENTRATOR_GEOMETRY.md is the componentwise MAGNITUDE of " +
+                "every psi_opt tabulated in experiments/dynamics/CONCENTRATOR_GEOMETRY.md is the componentwise MAGNITUDE of " +
                 "the lens eigenvector, not the eigenvector. LensAnalysis.cs takes Complex.Abs of each component " +
                 "before normalising, a step that appears in no derivation in the document. Measured at N=5 and N=6 " +
                 "and at every F9 (gamma_base, epsilon) pair tried: on symmetric edge-concentrator profiles the " +
@@ -3586,7 +3586,7 @@ public static class OpenArcsRegistry
             Origin: "the 2026-08-01 prose audit's one finding that is a CHAIN rather than a sentence, left for its " +
                 "own pass because every link sits in a different document and the repair is a tier decision, not " +
                 "a wording fix. Verified: ANALYTICAL_FORMULAS.md stamps 'F55. Absorption dose K_death (Tier 1 " +
-                "above Q*_gap(N), from D6)'. Its source experiments/TRAPPED_LIGHT_LOCALIZATION.md stamps ITSELF " +
+                "above Q*_gap(N), from D6)'. Its source experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md stamps ITSELF " +
                 "'Tier: 4-5 (structural exploration, not proof)', while that same document's own numbered list at " +
                 "the end tiers its results 2 to 4-5 item by item. D6, the derivation F55 cites, was marked in the " +
                 "registry as quoted rather than verified. So a Tier-1 registry entry rests on a document that " +
@@ -3604,7 +3604,7 @@ public static class OpenArcsRegistry
                 "and the audit's own rule is that FALSE gets retracted while UNVERIFIED-but-open gets demoted, so " +
                 "the first job is finding out which this is. A second link belongs to the same chain and is worse " +
                 "than a tier mismatch: hypotheses/GAMMA_IS_LIGHT.md narrates the cavity evidence as measured " +
-                "rather than assumed, while experiments/OPTICAL_CAVITY_ANALYSIS.md's own table carries a FAILED " +
+                "rather than assumed, while experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md's own table carries a FAILED " +
                 "row, 'Even N = confocal' marked with a cross because N=3 odd (56 percent) beats N=6 even (50 " +
                 "percent). Four of five cavity tests pass; the narration rounds that to the cavity reading being " +
                 "established. The one hunk of docs/ANALYTICAL_FORMULAS.md left unstaged from the older four-commit " +
@@ -3876,7 +3876,7 @@ public static class OpenArcsRegistry
                 + "termination rested on it: REPAIRED 2026-08-29, the termination does not need the withdrawn "
                 + "premise because a unit does not regress, and that file's own 'What remains open' already said "
                 + "so),hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md:22/63/171 (a Tier "
-                + "column reading 1), experiments/TRAPPED_LIGHT_LOCALIZATION.md:154-156, "
+                + "column reading 1), experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md:154-156, "
                 + "reflections/ON_THE_SENDING_END.md:38, hypotheses/RESONANT_RETURN.md:313/327, "
                 + "hypotheses/GRAVITY_FROM_WAVE_DEATH.md:147, plus README index rows and two abstracts. "
                 + "ALREADY DONE, do not redo: hypotheses/GAMMA_IS_LIGHT.md, whose first 'thing we know for certain' asserted the elimination as proven and is repaired, and simulations/two_qubits_no_noise.py. "
@@ -4208,7 +4208,7 @@ public static class OpenArcsRegistry
                 + "inspect --root trianglelocus with --fu, --fv); neither sits "
                 + "on a blind seat (Open item 'Fields off the letters and other bonds at N = 3', gate "
                 + "simulations/n3_offletter_locus_gate.py).",
-            NextStep: "THE CLAUSES ARE A COLOURING (2026-09-29, experiments/THE_PALINDROME_AS_A_COLOURING.md, gate "
+            NextStep: "THE CLAUSES ARE A COLOURING (2026-09-29, experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md, gate "
                 + "simulations/f138_palindrome_colouring.py). A single Pauli string in F158's far kernel is a colouring of "
                 + "the graph by lit letters, one per site that all its jumps light (bond P(x)P: both ends or neither "
                 + "anticommute with P; field P: colour I or P); "
@@ -4341,7 +4341,7 @@ public static class OpenArcsRegistry
             Origin: "THE OBJECT: the (0,1) coherence block, the N-dimensional span of the |0><j| between the " +
                 "ferromagnet and the single excitations, under a Z-dephasing PROFILE rather than a uniform " +
                 "rate. Two TYPED owners hold one half each and neither holds both, but the composite is not "
-                + "unwritten prose: experiments/ANALYTICAL_SPECTRUM.md's non-uniform-dephasing paragraph "
+                + "unwritten prose: experiments/spectral/ANALYTICAL_SPECTRUM.md's non-uniform-dephasing paragraph "
                 + "states -2iJ*Laplacian - 2*diag(gamma) outright. What was missing is a live, gated "
                 + "OPERATOR, not the formula. D10 " +
                 "(docs/proofs/derivations/D10_W1_DISPERSION.md Step 3) has L|(0,1) = -2iJ*Laplacian - " +
@@ -4351,12 +4351,12 @@ public static class OpenArcsRegistry
                 "term (below). The composite is what this arc is about. HOW IT OPENED: a review round derived " +
                 "that generator from below and reported it as new. It was not new, it was D10 reached by the " +
                 "same route, with two registry faces, both Tier 1: F2 the frequencies, F7 the Q-factors. A " +
-                "prior-work survey caught it before anything landed; experiments/VEFFECT_CAVITY_MODES.md now " +
+                "prior-work survey caught it before anything landed; experiments/spectral/VEFFECT_CAVITY_MODES.md now " +
                 "cites D10 instead of deriving it again, and what that section legitimately adds is the " +
                 "graph-general reading (star mu_max = N, gated by simulations/veffect_finesse_law.py).",
             ParkedAt: "2026-08-22, THE REAL PART NOW HAS A CLOSED FORM ON THE R90 LOCUS, which this "
                 + "entry previously said it had nowhere: on the (0,1) block source 2 of "
-                + "experiments/WHAT_THE_R90_LOCUS_BUYS.md (TWO hypotheses, gamma anti-palindromic AND H "
+                + "experiments/spectral/WHAT_THE_R90_LOCUS_BUYS.md (TWO hypotheses, gamma anti-palindromic AND H "
                 + "reflection-symmetric under the same reflection) gives the pairing lambda -> "
                 + "-conj(lambda) - 4*gbar, which PRESERVES Im and reflects Re about -2*gbar, so ANY "
                 + "eigenvalue whose Im is shared with no other is its own image and has Re = -2*gbar "
@@ -4398,7 +4398,7 @@ public static class OpenArcsRegistry
                 "(1) IT IS THE MISSING HALF BETWEEN TWO OWNERS, not a new object. The markdown survey said no " +
                 "document treats the site-resolved block as an operator and the TYPED survey overruled it, so an " +
                 "earlier draft here drew the lesson 'the typed layer wins'. THAT LESSON IS WRONG, and the 2026-08-02 " +
-                "review rounds showed it: experiments/ANALYTICAL_SPECTRUM.md writes the composite operator " +
+                "review rounds showed it: experiments/spectral/ANALYTICAL_SPECTRUM.md writes the composite operator " +
                 "-2iJ*Laplacian - 2*diag(gamma) outright, so the markdown survey was wrong on MARKDOWN'S OWN " +
                 "TERMS. What the typed layer gave was not the only home, it was the findable one. The typed side: VacuumBlockReductionClaim (Tier1Derived, parent AbsorptionTheoremClaim, " +
                 "witness SectorReductionWitness, inspect --root reduction) already states " +
@@ -4413,7 +4413,7 @@ public static class OpenArcsRegistry
                 "OneSidedSectorClosedForm's closed form (lambda_k = -2*gamma - 2iJ*cos(pi k/(N+1))) is " +
                 "uniform-gamma and chain-XY only, so the SPECTRUM of the non-normal site-resolved operator has no " +
                 "closed form anywhere. (2) IT GIVES psi_opt A CLOSED FORM. " +
-                "experiments/CONCENTRATOR_GEOMETRY.md:180 records H_eff = -J*adjacency - i*diag(gamma) as " +
+                "experiments/dynamics/CONCENTRATOR_GEOMETRY.md:180 records H_eff = -J*adjacency - i*diag(gamma) as " +
                 "FALSIFIED at cosine similarity 0.925 and concludes 'psi_opt has no known closed form' (carried " +
                 "into review/OPEN_QUESTIONS_INDEX.md:1646). Reproduced here, and mind the scales, which the NextStep's item (3) spells out: at ITS OWN hopping amplitude 1 the adjacency form gives 0.9249 and " +
                 "the Laplacian form gives 1.0000. The falsified hypothesis was one term short and the missing " +
@@ -4532,7 +4532,7 @@ public static class OpenArcsRegistry
                 "it, and a mutation check (a site-ordered prediction must NOT match, on a non-palindromic " +
                 "per-bond J) rides along so it cannot go vacuous. " +
                 "WHAT IS AND IS NOT NEW, overall, because three reviews all landed on this: the " +
-                "non-normality under a profile is ALREADY written, in experiments/ANALYTICAL_SPECTRUM.md's " +
+                "non-normality under a profile is ALREADY written, in experiments/spectral/ANALYTICAL_SPECTRUM.md's " +
                 "non-uniform-dephasing paragraph and in docs/ANALYTICAL_FORMULAS' F2 fence, both of which " +
                 "say the block stays exactly closed while diag(gamma) and the Laplacian stop commuting. " +
                 "AND SO IS THE GENERATOR ITSELF: that same ANALYTICAL_SPECTRUM paragraph writes " +
@@ -4888,7 +4888,7 @@ public static class OpenArcsRegistry
                 "over a list that outlives it is the same staleness this arc records for counts. " +
                 "(a) THE NOVELTY CLAIM IS CONTRADICTED BY COMMITTED MATERIAL IN THIS SAME ARC's neighbourhood, and " +
                 "the sweep record names neither: section (e) claims as its addition 'real discriminant ⟹ one real " +
-                "equation ⟹ existence by sign change', which experiments/F89_PATH_K_DIABOLIC.md:167 already states " +
+                "equation ⟹ existence by sign change', which experiments/spectral/F89_PATH_K_DIABOLIC.md:167 already states " +
                 "('A real zero of a real discriminant is codimension 1, generic') and F89PathK/" +
                 "FoldResultantCertificate.cs already states ('the self-fold antiunitary makes the codimension " +
                 "1'). Worse, the reality identity itself is composable on the very page being refuted: " +
@@ -5278,7 +5278,7 @@ public static class OpenArcsRegistry
                 "that asserts frequency immunity without its uniform-gamma scope. One result from it " +
                 "belongs here: on the (0,1) block a gamma PROFILE moves the frequencies and a uniform " +
                 "gamma provably cannot, the move is monotone in the unevenness, and it passes the " +
-                "level s own half-width at N=8. experiments/CONCENTRATOR_OPTICS.md Result 3 now states " +
+                "level s own half-width at N=8. experiments/dynamics/CONCENTRATOR_OPTICS.md Result 3 now states " +
                 "that, with its range and its three fences. " +
                 "THE DOC HALF IS DONE (2026-08-02, the same day it was triaged), and four things came out of " +
                 "it that the triage had not seen. (1) The off-diagonal popcount sectors are not pinned at " +
@@ -5558,7 +5558,7 @@ public static class OpenArcsRegistry
                 "adjective: the Absorption-Theorem agreement is 1.8e-15 / 6.8e-14 / 1.0e-13 at N=4/5/6, which " +
                 "GROWS with N and was published as '0.000% relative error, bit-exact'. Its consumers were four " +
                 "sites in F1_DISSIPATION_GAP_PATTERN.md (not the two the earlier note listed) plus ten in " +
-                "experiments/CHAIN_GAP_SECTOR_DIAGNOSTIC.md, all repaired. A guard now exists: " +
+                "experiments/spectral/CHAIN_GAP_SECTOR_DIAGNOSTIC.md, all repaired. A guard now exists: " +
                 ".githooks/check_bit_exact.py, wired into pre-commit, warns when a line spends the word beside " +
                 "a tolerance, a residual, a percentage or 'machine precision', exempting negated uses because " +
                 "denying the word beside the number is the model wording (the first draft of the hook reported " +
@@ -5936,7 +5936,7 @@ public static class OpenArcsRegistry
                 "FIXED IN THE SWEEP: f113_break_formula_derivation.py printed R^2 = 1.000000 for " +
                 "the gamma_Z scan, where ss_tot is EXACTLY 0.0 (measured, floor confirmed firing) " +
                 "because the asymmetry is bit-identically constant. That manufactured 1.000000 had " +
-                "reached experiments/F113_BREAK_MAGNITUDE_FORMULA.md's table AND this very " +
+                "reached experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md's table AND this very " +
                 "assembly's LindbladBitBPiBreakMagnitude claim string. All three now say undefined, " +
                 "and say why the constancy is the STRONGER reading: the gamma_Z exponent is exact, " +
                 "not fitted. SurvivorDiffusionGradientWitness's CV floor is changed to NaN and its " +
@@ -5946,7 +5946,7 @@ public static class OpenArcsRegistry
                 "VERIFIED FROM BELOW AND SETTLED, 2026-08-07, the mirror_transition lead of the " +
                 "list below: its best_sym = 100% measures nothing, and the DIAGNOSIS is settled " +
                 "while the script is NOT converted, so it still stands in the Shape B census of " +
-                "experiments/CONCENTRATOR_MAPPING.md and its committed output still prints 100% " +
+                "experiments/dynamics/CONCENTRATOR_MAPPING.md and its committed output still prints 100% " +
                 "with no marker. The mechanism needs no count, which is why none is quoted: " +
                 "check_mirror_symmetry scores ANY center at or below min(rates) + tol against an " +
                 "empty below-set and returns 1.0 from that branch alone, best_symmetry_center's " +
@@ -6134,7 +6134,7 @@ public static class OpenArcsRegistry
                 "exclusion itself is closed by the rate window and the R4 certificates, ladder-free), is " +
                 "APPENDED to item (ii) since 2026-08-09, beside V's failure rather than replacing it. " +
                 "EVEN N, MEASURED 2026-08-10 (the even-N real-q defective check in " +
-                "experiments/F89_PATH_K_DIABOLIC.md): the walk's input at even N is a real-q defective (1,2) " +
+                "experiments/spectral/F89_PATH_K_DIABOLIC.md): the walk's input at even N is a real-q defective (1,2) " +
                 "locus (wider than the repo's 'seed', which is the real-lambda census object), and N=4 HAS " +
                 "four (ReferenceDefectiveLoci, the self-fold's real discriminant), so the even-N chain " +
                 "reading RAN at N=4 the same day (simulations/eta_ladder_chain_n4.py, gated, all four " +
@@ -6847,7 +6847,7 @@ public static class OpenArcsRegistry
                 "profile, the exact pair the spectator gate already built with, so the chain walk went on top " +
                 "of those and the ladder landed as SpectatorIntertwiner.BuildSPlus beside BuildW. " +
                 "2026-08-08, and it is this arc's own lesson recurring: open item 4 of " +
-                "experiments/THE_EXCEPTIONAL_COUPLINGS.md was closed using S+ and S- as an su(2) pair, and " +
+                "experiments/spectral/THE_EXCEPTIONAL_COUPLINGS.md was closed using S+ and S- as an su(2) pair, and " +
                 "it rebuilt the [L, S+-] = 0 measurement and one of the five break-inputs from scratch " +
                 "without finding this entry, which had both a day earlier. The note now cites the arc. What " +
                 "the note adds that is NOT here: [S+, S-] = 2*S_z, hence mult(m=0) >= mult(m) on the frozen " +
@@ -6872,7 +6872,7 @@ public static class OpenArcsRegistry
                 "new document cited the last. And: 'bei dem Fehler haben wir in die falsche Richtung " +
                 "geschaut', which is the point of this arc. It is not a word cleanup. " +
                 "THE CHRONOLOGY IS GIT-VERIFIED, NOT SUPPOSED, and it says the sending frame came FIRST. " +
-                "docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md (2026-03-21), experiments/GAMMA_AS_SIGNAL.md (03-22) and " +
+                "docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md (2026-03-21), experiments/gamma/GAMMA_AS_SIGNAL.md (03-22) and " +
                 "hypotheses/GAMMA_IS_LIGHT.md (04-03) carry ZERO occurrences of watching/watched/watcher. On " +
                 "2026-03-21 a label was already recomputed once here, 'noise' -> SIGNAL, and it unlocked the " +
                 "whole applied side: the relay protocol the same day, the antenna reading the next ('before " +
@@ -6998,7 +6998,7 @@ public static class OpenArcsRegistry
                 "PROOF_F91:15/:33. LEFT STANDING with the campaign, named so it is not re-found: " +
                 "reflections/ON_THE_REFUND is a whole page in the old register (heading 'The watched " +
                 "walker...' + body); changing its heading alone would tear the page, it moves as one " +
-                "reflection slice. experiments/FRONT_PEDIGREE.md, cited from the F126 entry, was not " +
+                "reflection slice. experiments/dynamics/FRONT_PEDIGREE.md, cited from the F126 entry, was not " +
                 "swept (experiments/ is unswept per NOT DONE). PROOF_F91:15's 'two observers clock " +
                 "each site' neighbours the F71 fix " +
                 "and stays for the proofs sweep. One instance-(2) sibling was pulled in by the same " +
@@ -7889,11 +7889,11 @@ public static class OpenArcsRegistry
             Name: "compressed_density_laws",
             Opened: "2026-08-15",
             Origin:
-                "The R90-locus chain (experiments/WHAT_THE_R90_LOCUS_BUYS.md -> " +
-                "experiments/THE_SPREAD_IS_A_RESONANCE.md) had thread content in three arcs " +
+                "The R90-locus chain (experiments/spectral/WHAT_THE_R90_LOCUS_BUYS.md -> " +
+                "experiments/spectral/THE_SPREAD_IS_A_RESONANCE.md) had thread content in three arcs " +
                 "(xxz_axis_handover, topology_band_edge, f_registry_meets_the_typed_layer) but no arc " +
                 "of its own; this one registers it. Subject, from " +
-                "experiments/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md (gate " +
+                "experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md (gate " +
                 "simulations/endpoint_density_gate.py, VERDICT green 2026-08-15): the saturation " +
                 "endpoints of the strong-coupling resonances are compressed density statements on the " +
                 "degenerate ad_H eigenspaces Omega of a coherence block, in two layers. LAYER 1, a " +
@@ -7928,7 +7928,7 @@ public static class OpenArcsRegistry
                 "reflection law, not the Delta = 1 uniform law, whose T_s line NextStep (2) derives " +
                 "for any SU(2)-invariant H). The Delta = 1 break/hold census was widened 2026-08-16 " +
                 "to all fifteen N = 6 blocks with the two-spin-zeros rule and closed-form sizes " +
-                "(experiments/THE_TWO_SPIN_ZEROS.md; NextStep (3) first half). " +
+                "(experiments/spectral/THE_TWO_SPIN_ZEROS.md; NextStep (3) first half). " +
                 "Off-locus overshoots: on the self-folded (1,3) the two ends are ONE fact (the " +
                 "undressed one-sided X^N fold F: (a,b) -> (a, complement b) with F D F = -D - " +
                 "2*sigma, exact for any Delta and profile; the sibling full-block statement at " +
@@ -7956,7 +7956,7 @@ public static class OpenArcsRegistry
                 "the pair-equalities, Hadamard-closed, and class purity kills the compression's " +
                 "cross terms identically. Generic-H control: a random SWAP graph keeps the law and " +
                 "loses the enhancement (gated on all blocks at N = 6, corner blocks at N = 8). " +
-                "(3) FIRST HALF CLOSED 2026-08-16 (experiments/THE_TWO_SPIN_ZEROS.md, gate " +
+                "(3) FIRST HALF CLOSED 2026-08-16 (experiments/spectral/THE_TWO_SPIN_ZEROS.md, gate " +
                 "simulations/mixed_break_rule_gate.py): what separates the Delta = 1, N = 6 mixed " +
                 "spaces is two Clebsch-Gordan zeros on the one-sector density legs (the " +
                 "Wigner-Eckart triangle |Delta S| >= 2, and the m = 0 same-S zero " +
@@ -7969,7 +7969,7 @@ public static class OpenArcsRegistry
                 "side protects one omega sign via the ferromagnetic S = N/2 level at the global " +
                 "energy maximum, (3,3) both sides, holds everywhere; frontier: no mixed spaces " +
                 "at any N in 3..8 except N = 6, all blocks. SECOND HALF CLOSED the same day " +
-                "(experiments/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md, gate " +
+                "(experiments/spectral/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md, gate " +
                 "simulations/locus_containment_gate.py): containment holds for EVERY physical " +
                 "locus profile by a corner reduction (the locus box's corners are the mirror " +
                 "transversals, one site per pair lit at 2*gbar, its partner dark; lambda_max " +
@@ -8274,7 +8274,7 @@ public static class OpenArcsRegistry
                 "so kT/hbar is not a universal bath-correlation time and supplies no Q floor. " +
                 "(2) 50 cm^-1, " +
                 "used by simulations/water/proton_water_chain.py line 281 and " +
-                "experiments/DNA_BASE_PAIRING.md lines 96-97 with an IDENTICAL three-regime set. " +
+                "experiments/substrates/DNA_BASE_PAIRING.md lines 96-97 with an IDENTICAL three-regime set. " +
                 "dna_base_pairing.py line 193 names HYDROGEN_BOND_QUBIT.md as its source and " +
                 "that file contains NO cm^-1 at all: its 0.2-1 meV and 25 meV are 1.6-8.1 and " +
                 "201.6 cm^-1, against the 0.5 and 50 used. The numerical quotients 250/50 = 5.0 " +
@@ -8483,7 +8483,7 @@ public static class OpenArcsRegistry
                 "together. (1) RUN THE COMB TEST: take the cheapest comb law and detune the comb, solving " +
                 "rather than sampling. (Since 2026-09-01 the SOLVED detuned comb exists: F160, the cracked " +
                 "ring's exact curve, u = J'/J on one bond interpolating the ring comb at u = 1 and this " +
-                "chain comb at u = 0.) RUN 2026-09-02 for F129, experiments/THE_COMB_ON_THE_ROAD.md, gate " +
+                "chain comb at u = 0.) RUN 2026-09-02 for F129, experiments/spectral/THE_COMB_ON_THE_ROAD.md, gate " +
                 "simulations/comb_road_f129.py: every one of the 2558 exact F129 collision pairs at the " +
                 "nine firing n <= 30 separates as the road leaves the comb (and none is closed at u = 1/2 to " +
                 "forty digits), 2335 at first order by a THEOREM (the " +
@@ -8561,7 +8561,7 @@ public static class OpenArcsRegistry
                 "profile; a control built from an index map no perturbation can touch is 'a tautology " +
                 "dressed as a control' (F143's first version, caught in review); and THE_SEAT_THAT_CUTS's " +
                 "own open item asks for a DETUNED BOND rather than a Delta, so do not report one as the " +
-                "other. RUN 2026-09-02, experiments/THE_BLIND_SEAT_ON_THE_ROAD.md, gate " +
+                "other. RUN 2026-09-02, experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md, gate " +
                 "simulations/blind_seat_on_the_road.py: the detuned bond walked, the two kept apart. " +
                 "F157's count splits by SEAT rather than by summand (a reflection-fixed seat keeps it " +
                 "at every coupling; every other seat loses it off a finite locus), and at odd N = 5..17 " +
@@ -8797,7 +8797,7 @@ public static class OpenArcsRegistry
                 "outward reading of the evening is reflections/ON_FIVE_PAGES_THAT_NEVER_MET.md.",
             NextStep: "ONE REMAINS; the first is DONE (2026-08-23) and carries a same-day ANNOTATION that reverses one of its own conclusions, plus the check that annotation called for, run the same day. " +
                 "(1) READ THE FLAT GATE PROPERLY: DONE, and it went both ways. " +
-                "experiments/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, with the sector engine " +
+                "experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, with the sector engine " +
                 "simulations/bridge_sector.py (popcount-{0,2}, 56 dims instead of 2048, " +
                 "calibrated to 4.9e-7 against 33 committed March numbers). The coarse " +
                 "eight-point grid HALVES the effect: converged, the gamma_M span is 15.6 percent, " +
@@ -8824,7 +8824,7 @@ public static class OpenArcsRegistry
                 "structure, and the blocks are FIVE-qubit halves, not four as this entry said. " +
                 "ANNOTATION 2026-08-23, reversing the last clause of (1): the mediator seat's " +
                 "nodal peculiarity is NOT measurably inert, it was INVISIBLE to the observable " +
-                "that step used. experiments/THE_BLIND_SITE.md proves that Z-dephasing at a " +
+                "that step used. experiments/seats/THE_BLIND_SITE.md proves that Z-dephasing at a " +
                 "single seat j of an open UNIFORM Heisenberg chain leaves a SINGLE-EXCITATION " +
                 "subspace of dimension exactly (gcd(2j+1, N) - 1)/2 untouched (verified at " +
                 "two primes for " +
@@ -8843,7 +8843,7 @@ public static class OpenArcsRegistry
                 "non-centre seat, and every prior run lived there. THE CHECK IS NOW RUN " +
                 "(2026-08-23, simulations/blind_seat_mi_sweep.py, output in " +
                 "simulations/results/blind_site/blind_seat_mi_sweep.txt, written up in " +
-                "section 7 of experiments/THE_BLIND_SITE.md, which is where the detail " +
+                "section 7 of experiments/seats/THE_BLIND_SITE.md, which is where the detail " +
                 "lives; what follows is only what an arc reader needs). The runner is " +
                 "gated first on Bell-on-vacuum, where it returns all eleven published " +
                 "rows to a worst deviation of 0.005 against a table printed to two " +
@@ -8870,14 +8870,14 @@ public static class OpenArcsRegistry
                 "+0.189 percent near gamma_5 = 2 and crosses to -10.76 at 100, while the " +
                 "window-mean occupation of the centre falls from 0.0663 to 0.0310. That " +
                 "is Zeno at the bottleneck, and it is a counterexample on this " +
-                "preparation to experiments/GAMMA_CONTROL.md line 31. NOTE ON THE " +
+                "preparation to experiments/gamma/GAMMA_CONTROL.md line 31. NOTE ON THE " +
                 "NUMBERS: the window mean is NOT window-converged, unlike this entry's " +
                 "peak; the centre reads 0.0809, 0.0497, 0.0272 percent at t_max = 20, 40, " +
                 "80 and the other seats fall in step, so the quotable quantity is the " +
                 "RATIO, 150.7 / 148.5 / 149.3, stable to about one percent. STILL OPEN: " +
                 "where the cancellation lands, and whether a window-stable functional " +
                 "exists for this comparison at all. BOTH CANDIDATES THIS ENTRY NAMED ARE " +
-                "NOW SPENT (2026-08-24, experiments/THE_SEAT_THAT_CUTS.md, " +
+                "NOW SPENT (2026-08-24, experiments/seats/THE_SEAT_THAT_CUTS.md, " +
                 "simulations/seat_cut_blindness.py). The integrated one dilutes with the " +
                 "window. The steady-state one fails harder: wherever dephasing at a " +
                 "SINGLE seat leaves no blind subspace the stationary state is the " +
@@ -8967,7 +8967,7 @@ public static class OpenArcsRegistry
                 "the question those two surfaces left open, whether a ZERO-FREE OPEN " +
                 "CHAIN can make the component mechanism undercount, which it cannot, " +
                 "every m_i being 1 there. The fence-free statement was already " +
-                "committed in experiments/THE_BLIND_SITE.md section 5 as a Krylov " +
+                "committed in experiments/seats/THE_BLIND_SITE.md section 5 as a Krylov " +
                 "complement, and the seat page reached the criterion without using it; " +
                 "that section itself fences the one case where the Krylov branch is not " +
                 "the whole blind space, an isolated seat leaving the seat's own ray " +
@@ -9089,7 +9089,7 @@ public static class OpenArcsRegistry
                 "Topology.MediatorBridge(jInternal, jBridge, jMeta) jointly for the first time, and run a " +
                 "permutation OUTSIDE the reversal class on the bridge topology rather than the bare " +
                 "chain. Also untested: the walk-time corollary of " +
-                "experiments/COUPLING_DEFECT_WALK_TIME_STEP.md, whose step law is locally additive per " +
+                "experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md, whose step law is locally additive per " +
                 "bond, predicting that a permutation of a fixed multiset leaves the total transit time " +
                 "invariant while relocating the step edges. The trap note stands: the control must be a " +
                 "different ARRANGEMENT of the same numbers, never a chain compared with itself.",
@@ -9104,7 +9104,7 @@ public static class OpenArcsRegistry
                 "gates check numbers and these are names. (a) V-SHAPE IS INVERTED. docs/GLOSSARY.md " +
                 "line 162 defines 'V-shape profile' as 'edges higher than center', example " +
                 "[0.070, 0.060, 0.050, 0.060, 0.070], which is also the geometry: plot gamma against " +
-                "site and high-low-high is a V. experiments/GAMMA_CONTROL.md calls " +
+                "site and high-low-high is a V. experiments/gamma/GAMMA_CONTROL.md calls " +
                 "[0.01, 0.03, 0.05, 0.03, 0.01] the V-shape, edges LOWER, and calls the true V the " +
                 "'inverse V'. The glossary is right and the experiment page has both names backwards; " +
                 "the page now says so explicitly rather than silently swapping them, because the " +
@@ -9527,7 +9527,7 @@ public static class OpenArcsRegistry
             Name: "relaxation_scale_as_the_defect_vanishes",
             Opened: "2026-09-05",
             Origin:
-                "The former question from experiments/THE_MOTION_AND_THE_MISSING_PHASE.md: determine from " +
+                "The former question from experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md: determine from " +
                 "the generator how the N = 7 centre-dephased system's slow spectral scale diverges when its " +
                 "one-end defect epsilon tends to zero, rather than reading the singular order of limits as a " +
                 "finite-time jump. The preserved Stage-0 inventory is the exact short-time " +
@@ -9556,7 +9556,7 @@ public static class OpenArcsRegistry
                 "backbone P_0 = 1, P_1 = x, P_k = x P_(k-1) - 4 P_(k-2), with " +
                 "det(x I - h_r) = x P_(N-1) - 4 r^2 P_(N-2) and normalization " +
                 "P_k(x) = 2^k U_k(x/4). Reuse the seat-pencil identity already owned by " +
-                "experiments/THE_BLIND_SITE.md Section 5 and simulations/seat_pencil.py: its " +
+                "experiments/seats/THE_BLIND_SITE.md Section 5 and simulations/seat_pencil.py: its " +
                 "adjugate/cofactor form makes det(lambda I - K_r) affine in gamma without using an inverse at " +
                 "a singular Hamiltonian root. That affinity does not establish a quadratic discriminant or " +
                 "otherwise determine its degree; the discriminant must be computed separately. " +
@@ -9786,7 +9786,7 @@ public static class OpenArcsRegistry
                 "across 45 files at HEAD; outside this registry and the append-only ledger, 28 occurrences " +
                 "in 10 files remain, 15 of them in the one stale snapshot named below and the other 13 " +
                 "either forbidding the usage by name or carrying another sense. The two closest to the " +
-                "line are the title and one body sentence of experiments/SURVIVOR_FLIP_AND_REFLECTION_ODD.md, " +
+                "line are the title and one body sentence of experiments/spectral/SURVIVOR_FLIP_AND_REFLECTION_ODD.md, " +
                 "which use the noun for the MODE property rather than for the number and are read here as " +
                 "the licensed sense; a reader who disagrees has two sites to change, not a sweep. The surface was " +
                 "LARGER than the Origin above records, 260 against 214, because the fence that took that " +
@@ -9803,8 +9803,8 @@ public static class OpenArcsRegistry
                 "record class, the LENS LETTERS {I, Z} themselves (CrossoverMirrorSqrtNinetyClaim's Dark = " +
                 "{ 0, 2 }, chain_gap_sector_diagnostic.py), a site carrying gamma_l = 0, and modal " +
                 "observability; the repo already fences several of these locally, and " +
-                "experiments/THE_MOTION_AND_THE_MISSING_PHASE.md fences three of them in one sentence. Nor " +
-                "is the comparative itself uniform: experiments/NAKED_VS_CHAIN_BENCHMARK.md calls the " +
+                "experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md fences three of them in one sentence. Nor " +
+                "is the comparative itself uniform: experiments/dynamics/NAKED_VS_CHAIN_BENCHMARK.md calls the " +
                 "bonding mode's palindromic partner the dark twin while saying in the same breath that it " +
                 "carries the COMPLEMENTARY, larger light content and decays nearly as fast as a naked qubit. " +
                 "One sense was removed, not a word swept, and the Glossary section now lists what it does " +

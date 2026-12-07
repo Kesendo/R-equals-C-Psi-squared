@@ -7,7 +7,7 @@ light through where the point agrees with it:
   J1, J2   the measured spectral densities (a band of +-10 % relative, our choice: the source gives no error bars);
   tau      an independent rotational correlation time, 12 +- 2 ns in 2.4 % agarose (the width is our choice);
   free ion a >= the flat density of free Na+ in the same apparatus, 1/(2 * 56 ms) (an assumption: the gel slows water).
-The bottom edge a = 0 is the single-motion model, the one Lorentzian of experiments/THE_NUCLEUS_AS_A_KEY.md.
+The bottom edge a = 0 is the single-motion model, the one Lorentzian of experiments/nmr/THE_NUCLEUS_AS_A_KEY.md.
 Light is the product of the layers' transmissions, so the brightness-only panel carries everything; the hue only says
 which layer let light through, and the palette is the viewer's choice. The script also prints the w0*tau interval that
 J1 and J2 alone allow (product of their bands above 1/2): within +-10 % they bound tau from below only.

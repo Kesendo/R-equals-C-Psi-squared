@@ -2,7 +2,7 @@ namespace RCPsiSquared.Core.Numerics;
 
 /// <summary>The F129 family inventory recomputed exactly at inspect time (the counts, derived:
 /// <c>docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md</c> +
-/// <c>experiments/F129_FAMILY_INVENTORY.md</c>): every colliding pair of clean triples
+/// <c>experiments/spectral/F129_FAMILY_INVENTORY.md</c>): every colliding pair of clean triples
 /// decomposes into minimal vanishing pieces of the complete Poonen-Rubinstein/CDK list,
 /// sorting the census into exactly THIRTEEN families A..M, each with a derived closed-form
 /// count. This surface holds the closed arithmetic (doors, counts, the d-split, the M split)

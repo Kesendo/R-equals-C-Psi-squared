@@ -404,7 +404,7 @@ public class CrossTripleOrthogonalityTests
         var claim = KnowledgeRegistryFactory.BuildDefault().Get<CrossTripleOrthogonalityClaim>();
         Assert.Contains("f129_family_inventory.py", claim.Anchor);
         Assert.Contains("docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md", claim.Anchor);
-        Assert.Contains("experiments/F129_FAMILY_INVENTORY.md", claim.Anchor);
+        Assert.Contains("experiments/spectral/F129_FAMILY_INVENTORY.md", claim.Anchor);
     }
 
     // ---- F133: the symplectic closed form of the F128 cofactor W ----

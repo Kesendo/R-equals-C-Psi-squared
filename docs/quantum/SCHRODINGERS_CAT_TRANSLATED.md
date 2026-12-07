@@ -30,7 +30,7 @@ entry; it reads the birth certificate),
 [Quantum Jump Translated](QUANTUM_JUMP_TRANSLATED.md) (the tenth entry),
 [Labels Translated](LABELS_TRANSLATED.md) (the theory chapter),
 [The Label Map](THE_LABEL_MAP.md) (the orientation index),
-[XOR Space](../../experiments/XOR_SPACE.md),
+[XOR Space](../../experiments/spectral/XOR_SPACE.md),
 [Coherence horizon slope proof](../proofs/PROOF_COHERENCE_HORIZON_SLOPE.md),
 [The Anomaly](../../THE_ANOMALY.md),
 [On the Two Columns](../../reflections/ON_THE_TWO_COLUMNS.md) (the
@@ -274,7 +274,7 @@ is the far wall of the same mirror this repository proves at every N,
 the reflection of the immortal diagonal. And the laboratory's cats sit
 exactly there: the GHZ off-diagonal |0…0⟩⟨1…1| has Hamming distance N, so
 local Z-dephasing charges it the maximal rate 2Σγ, while a W or Bell
-coherence pays for a distance of 2 ([XOR Space](../../experiments/XOR_SPACE.md);
+coherence pays for a distance of 2 ([XOR Space](../../experiments/spectral/XOR_SPACE.md);
 the registry carries it as F22, Tier 2). That is the algebra under the
 folk knowledge that GHZ states are fragile, and it reaches the prepared
 state too: the N+1 edge modes are left and right eigenvectors at once, so
@@ -293,13 +293,13 @@ Two repository numbers sharpen the same point
 from other sides. The GHZ cat is already born below the quarter: the
 global CΨ(0) for GHZ_N equals 1/(2^N − 1) (F60, Tier 1), under ¼ from
 N = 3 on, so before any light arrives its fixed-point pair is already real
-([Dwell Prefactor Generalized](../../experiments/DWELL_PREFACTOR_GENERALIZED.md)),
+([Dwell Prefactor Generalized](../../experiments/crossing/DWELL_PREFACTOR_GENERALIZED.md)),
 which places GHZ relative to the cusp: ¼ is a level a trajectory can
 re-enter ([glossary](../GLOSSARY.md), the Quarter cusp row).
 And the edge itself narrows: the XOR eigenspace's share of operator
 space is (N+1)/4^N on that family (F23, Tier 1), 6.25% at N = 3 and
 about 10⁻¹¹ at N = 20
-([N to Infinity Palindrome](../../experiments/N_INFINITY_PALINDROME.md)).
+([N to Infinity Palindrome](../../experiments/mirror/N_INFINITY_PALINDROME.md)).
 That is a count of dimensions, not a probability over states: it says
 how thin the far wall of the mirror is, not how often a prepared state
 lands on it. A macroscopic both is a single entry, paying the largest
@@ -376,7 +376,7 @@ What this entry leaves to its neighbours: it translates the cat's
 coherence and its price. It does not translate the
 measurement click that ends the hour, the single outcome a run shows,
 which the light does not choose and which belongs to the
-[Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md), nor the
+[Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md), nor the
 "observer" as such, which the fourth entry already returned to the
 algebra as a price list read off one held letter, with no mind behind it.
 

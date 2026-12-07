@@ -1,6 +1,6 @@
 namespace MirrorWorld;
 
-// The walk-time reading (adopted 2026-07-13 from experiments/COUPLING_DEFECT_WALK_TIME_STEP.md): distance
+// The walk-time reading (adopted 2026-07-13 from experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md): distance
 // in the measured ballistic-front regime is walk-time converted by J, and the conversion is locally
 // additive. Deform one bond to J' = J(1+delta) and the observed downstream arrival-time delay is a step,
 // near -delta/(2J) to first order. At strong watching the front is diffusive and this law is not claimed. The
@@ -41,7 +41,7 @@ public static class WalkTime
         return profile;
     }
 
-    // ---- the inverse (2026-10-30, experiments/THE_DECODER_AND_THE_FRONT.md) ----
+    // ---- the inverse (2026-10-30, experiments/dynamics/THE_DECODER_AND_THE_FRONT.md) ----
     // Read backwards, the step is a dictionary: one letter per bond, letter[b][i] = d(arrival at site i)/d(delta_b),
     // the central difference at +-delta of the profile above (the seed site reads 0). Near -1/(2J) beyond the bond
     // and near 0 before it, with a positive bump on the site just before the bond that grows with the bond's distance
@@ -186,7 +186,7 @@ public static class WalkTime
         return min;
     }
 
-    // The same readings at equal cost (experiments/THE_DECODER_AND_THE_FRONT.md §5): one shot is one preparation of
+    // The same readings at equal cost (experiments/dynamics/THE_DECODER_AND_THE_FRONT.md §5): one shot is one preparation of
     // the carrier and one Z measurement of every site at one time, and it returns the excitation's position j with
     // probability p_j(t). The per-shot Fisher matrix of every bond's relative delta, averaged over the schedule's
     // times (equal shots per time), is F_ab = mean_t sum_j dp_j/da dp_j/db / p_j, the central difference at

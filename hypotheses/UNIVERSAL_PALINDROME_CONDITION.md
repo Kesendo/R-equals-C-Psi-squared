@@ -88,7 +88,7 @@ modes, and what causes the change is open in both domains. On the quantum
 side the 109 come from a Heisenberg mediator bridge that stays palindromic
 as a whole, and the one comparison of intact against broken pairing
 changes the bond term along with the break, so it cannot isolate the break
-as the cause ([The V-Effect](../experiments/V_EFFECT_PALINDROME.md)). On the
+as the cause ([The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md)). On the
 neural side exact palindromes oscillate too
 ([Proof: V-Effect Mechanism](../docs/neural/proofs/PROOF_VEFFECT_MECHANISM.md)).
 
@@ -408,7 +408,7 @@ Erdős-Rényi comparison are normalised the same way only a much smaller
 residue of open origin is left, and on the connectome itself the
 palindrome condition does not hold at all, its support failing on a count
 of 253 non-empty excitatory rows against 18 inhibitory ones
-([Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md), 2026-08-25).
+([Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md), 2026-08-25).
 The same equation, then, but the worm is not an instance of it. The gap
 between a qubit and a neuron is vast, but the algebra that would organize
 both is one line:
@@ -583,7 +583,7 @@ the quadratic 1/4; the 1/d² is the polarity coincidence. See
 - [Algebraic Palindrome Neural](../docs/neural/ALGEBRAIC_PALINDROME_NEURAL.md): C. elegans, matched controls
 - [V-Effect Neural](../docs/neural/V_EFFECT_NEURAL.md): the frequency census, external drive
 - [Neural translation gate](../simulations/neural/neural_translation_gate.py): constructed palindromes and unstable instances
-- [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): 5 frequencies uncoupled, 109 coupled
+- [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): 5 frequencies uncoupled, 109 coupled
 - [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md): the levels
 - [Energy Partition](ENERGY_PARTITION.md): the 2× ratio, the thermal census
 - [Exclusions](../docs/EXCLUSIONS.md): what the math rules out

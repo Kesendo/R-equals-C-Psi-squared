@@ -7,7 +7,7 @@ empirical break/hold list for the PTF closure under six bilinear Hamiltonians
     breaks: IY+YI (Σ ln α = −6.91), YZ+ZY (−5.58), XZ+XZ (−0.52, asymmetric)
     holds:  XY+YX (−0.018), XZ+ZX (+0.018)
 Is the whole list predicted by the perturbation's U(1)/Klein content alone, per
-the Π-break dichotomy (experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md:
+the Π-break dichotomy (experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md:
 closure rides on U(1); breaking U(1) lifts the F4 stationary sector-projectors)?
 
 PROTOCOL FACTS read off the reflection's source (the tour script + captured

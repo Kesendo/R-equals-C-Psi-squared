@@ -31,7 +31,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <see cref="AbsorptionTheoremClaim"/> (the −2Σγ on the w=N corner that Π carries back).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_ZERO_IMMUNITY.md</c> +
-/// <c>experiments/V_EFFECT_BOUNDARY_LOCALIZATION.md</c>.</para></summary>
+/// <c>experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md</c>.</para></summary>
 public sealed class ZeroSectorImmunityClaim : Claim
 {
     public F1PalindromeIdentity F1Palindrome { get; }

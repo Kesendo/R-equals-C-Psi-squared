@@ -123,7 +123,7 @@ The H-block residual M_H = Π · L_H · Π⁻¹ + L_H is built entirely from the
 
     ‖M_H‖²_F  =  c_H · F(N, G)
 
-from [PalindromeResidualScalingClaim](../../compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs) (anchored at [Operator-Level Rigidity Across the Cusp](../../experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md), F(N, chain) = (N−1) · 4^(N−2) for main class) therefore holds verbatim for non-uniform γ, with the same c_H and the same F(N, G). The OpenQuestion's hypothesis (that F(N, G) gains a Σγ_l² factor) is incorrect.    ∎
+from [PalindromeResidualScalingClaim](../../compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs) (anchored at [Operator-Level Rigidity Across the Cusp](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md), F(N, chain) = (N−1) · 4^(N−2) for main class) therefore holds verbatim for non-uniform γ, with the same c_H and the same F(N, G). The OpenQuestion's hypothesis (that F(N, G) gains a Σγ_l² factor) is incorrect.    ∎
 
 ### Step 6: Why the conjecture seemed plausible (negative-result diagnostic)
 
@@ -163,7 +163,7 @@ The Z-dephasing case is the only F1 dissipator where the σ-shift exactly cancel
 ### Repository entries
 
 - **F1 palindrome identity** ([`docs/ANALYTICAL_FORMULAS.md` F1](../ANALYTICAL_FORMULAS.md#f1-palindrome-equation-tier-1-proven), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)): the underlying Π·L·Π⁻¹ + L + 2σ·I = 0 identity. This proof extends to non-uniform γ by Step 4.
-- **F1 H-block scaling** ([PalindromeResidualScalingClaim](../../compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs), [Operator-Level Rigidity Across the Cusp](../../experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md)): ‖M_H‖²_F = c_H · F(N, G). This proof confirms it is γ-independent.
+- **F1 H-block scaling** ([PalindromeResidualScalingClaim](../../compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs), [Operator-Level Rigidity Across the Cusp](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md)): ‖M_H‖²_F = c_H · F(N, G). This proof confirms it is γ-independent.
 - **F1 T1 closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md), [F1T1ResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs)): sibling dissipator-block closed form for T1; demonstrates that T1 DOES carry both Σγ² and (Σγ)² structure, unlike Z-dephasing.
 - **F1 depol closed form** ([F1 residual under depolarizing noise](PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md), [F1DepolResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs)): sibling for depol; same conclusion as T1.
 - **F49 cross-term formula** ([`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven), [the Cross-Term Formula proof](PROOF_CROSS_TERM_FORMULA.md)): the cross-term `‖{L_H, L_Dc}‖²` does pick up γ_l dependence under non-uniform γ; the closed form is derived in [the F49 non-uniform γ extension](PROOF_F49_NONUNIFORM_GAMMA_EXTENSION.md) as spectator + bond-asymmetry parts with per-class G(bond, H) = 4·‖L_{ZZ-part}^bond‖². See ["Resolved follow-ups"](#resolved-follow-ups) below for the closure summary.

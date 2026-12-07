@@ -243,7 +243,7 @@ they do not, and the reason is not that τ is the wrong time variable.
 Holding J while sweeping γ moves Q, so those five runs are five
 different systems compared at matched τ, and what the failure measures
 is the second knob. The generator's scaling symmetry is **joint**,
-L(λJ, λγ) = λ·L(J, γ) ([Q Scale Three Bands](../experiments/Q_SCALE_THREE_BANDS.md),
+L(λJ, λγ) = λ·L(J, γ) ([Q Scale Three Bands](../experiments/gamma/Q_SCALE_THREE_BANDS.md),
 Tier 1), and the left table alone, read as "irreversible observables do
 not scale with τ", mistakes a change of system for a failure of the
 time variable.
@@ -260,7 +260,7 @@ failure. Both are observables whose verdict is fixed before the run.
 ### Why Bell+ collapses at fixed J anyway: the state
 
 [F14](ANALYTICAL_FORMULAS.md) reports K = γ·t_cross constant across a γ
-sweep at fixed J ([Crossing Taxonomy](../experiments/CROSSING_TAXONOMY.md)),
+sweep at fixed J ([Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md)),
 and the left table above reports the trajectory not collapsing in τ.
 Both are right, and what separates them is the initial state. F14 runs
 **Bell+**, the eigenstate: Z-dephasing keeps it in its sector, J never

@@ -13,8 +13,8 @@
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) (ω ↔ −ω pairing)
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) (a palindrome centred away from zero certifies that the system is open)
 - [Uniqueness Proof](../docs/proofs/UNIQUENESS_PROOF.md) (CΨ = 1/4 as the fold of the recursion)
-- [Primordial Qubit Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md) (Pythagorean theorem)
-- [Resonant Return](../experiments/RESONANT_RETURN.md) (sacrifice zone formula)
+- [Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) (Pythagorean theorem)
+- [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (sacrifice zone formula)
 
 ---
 
@@ -126,9 +126,9 @@ unit J, the profile depended on the probe: [4.71, 5.39, 5.27, 5.00,
 [1.75, 1.91, 2.87, 3.24, 3.21] for dickepair:1, where it is. The
 details are in "Computational test results" below.
 
-Separately, the information throughput across the chain also benefits from the sacrifice profile: [Resonant Return](../experiments/RESONANT_RETURN.md) Test 8 reports Peak Sum-MI for |+⟩^N at N=5 is 360× higher under sacrifice-zone γ than under a V-shape baseline. Scaling: N=5: 360×, N=7: 180×, N=9: 139×, N=11: 91× (clean ratio at [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) line 13). This is a different observable from t_cross.
+Separately, the information throughput across the chain also benefits from the sacrifice profile: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) Test 8 reports Peak Sum-MI for |+⟩^N at N=5 is 360× higher under sacrifice-zone γ than under a V-shape baseline. Scaling: N=5: 360×, N=7: 180×, N=9: 139×, N=11: 91× (clean ratio at [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) line 13). This is a different observable from t_cross.
 
-Source: [Resonant Return](../experiments/RESONANT_RETURN.md), [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md) (F14, F25, F27), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
+Source: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md), [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md) (F14, F25, F27), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
 
 <!-- F14-INTERPRETIVE -->
 
@@ -282,7 +282,7 @@ upward.
 
 ### The sacrifice zone connection
 
-*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure is a ratio against a J-blind receiver baseline; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
+*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure is a ratio against a J-blind receiver baseline; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
 
 The sacrifice zone (high γ at one edge, low γ elsewhere) is the
 optimal configuration for mode protection (360× at N=5). The edge

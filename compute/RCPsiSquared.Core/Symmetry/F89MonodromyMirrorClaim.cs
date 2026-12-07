@@ -25,7 +25,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Live witness <c>inspect --root monodromymirror</c> (<c>MonodromyMirrorWitness</c>): the spectral
 /// sanities, the per-EP q ↦ −q̄ intertwining (σ_K = id), and σ_T's fixed-and-twin structure. Anchors:
-/// <c>experiments/F89_MONODROMY_MIRROR.md</c> + <c>reflections/ON_WHO_WATCHES_WHOM.md</c>.</para></summary>
+/// <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c> + <c>reflections/ON_WHO_WATCHES_WHOM.md</c>.</para></summary>
 public sealed class F89MonodromyMirrorClaim : Claim
 {
     // Parent-edge marker (the S_8 monodromy this mirror analysis acts on).
@@ -36,7 +36,7 @@ public sealed class F89MonodromyMirrorClaim : Claim
     public F89MonodromyMirrorClaim(F89OcticMonodromyClaim monodromy, F89BranchLocusPalindromeClaim branchLocus)
         : base("F89 path-3 mirror splits at the Galois boundary: the q↦−q̄ reflection (L(q)*=L(−q̄)) is an exact family symmetry so it intertwines the octic monodromy (σ_K = identity in the aligned labelling, τ(−q̄*) = τ(q*) for the cluster EPs), but the Re λ = −4 spectral fold induces a strand involution σ_T (four fixed on the fold + two mirror-twin 2-cycles) that is NON-CENTRAL: commuting with the full S_8 monodromy would force it central and Z(S_8) = 1, so σ_T does not commute with the braiding (not a loop-independent symmetry; conjugation by it is still a nontrivial inner automorphism of S_8)",
                Tier.Tier1Derived,
-               "experiments/F89_MONODROMY_MIRROR.md + " +
+               "experiments/spectral/F89_MONODROMY_MIRROR.md + " +
                "reflections/ON_WHO_WATCHES_WHOM.md + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/MonodromyMirrorWitness.cs (inspect --root monodromymirror)")
     {

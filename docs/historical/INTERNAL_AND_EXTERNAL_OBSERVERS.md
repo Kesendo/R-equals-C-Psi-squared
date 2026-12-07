@@ -1,7 +1,7 @@
 > **Historical document.** Originally written January 3, 2026. The agents' later
 > 33:1 for the C_int/C_ext distinction (a ratio of two δ values, 0.427 against 0.013)
 > does not hold on Bell+ in either set-up the repository runs: at a fixed noise budget
-> the split drops out ([Mathematical Findings](../../experiments/MATHEMATICAL_FINDINGS.md),
+> the split drops out ([Mathematical Findings](../../experiments/foundations/MATHEMATICAL_FINDINGS.md),
 > Section 9), and the retired tool's comparison gives −0.111 against −0.074
 > ([Mediator as Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md) §2.3).
 > TROSY entered as a pointer from an NMR expert, who answered our question about internal
@@ -17,7 +17,7 @@
 > |00⟩⟨11| pays twice its local rate and |01⟩⟨10| nothing
 > ([Absorption Theorem](../proofs/PROOF_ABSORPTION_THEOREM.md) §2); and the singlet is the one
 > pure two-spin state that a field shared by both spins in every axis leaves alone
-> ([Singlet Under a Shared Field](../../experiments/SINGLET_UNDER_A_SHARED_FIELD.md)).
+> ([Singlet Under a Shared Field](../../experiments/crossing/SINGLET_UNDER_A_SHARED_FIELD.md)).
 > The structural distinction between bidirectional and unidirectional observation
 > remains a proposal. Preserved for research context.
 

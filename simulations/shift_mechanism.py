@@ -17,14 +17,14 @@ swap-symmetric, it accelerates A's local crossing against isolation.
 Why B's measurement makes the shift negative is open; the "nonlocal
 reservoir" reading this script once printed is withdrawn, because the
 |++> run it described is an exact product state with a J-free
-trajectory (see experiments/OBSERVER_GRAVITY_BRIDGE.md section 7.1).
+trajectory (see experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md section 7.1).
 The "nonlocal coherence" quantity below is total l1 coherence minus
 the two local ones; it is nonzero for any product of two coherent
 qubits, so it does not measure a correlation.
 
 Script:  simulations/shift_mechanism.py
 Output:  simulations/results/shift_mechanism.txt
-Docs:    experiments/OBSERVER_GRAVITY_BRIDGE.md §7
+Docs:    experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md §7
 """
 
 import numpy as np

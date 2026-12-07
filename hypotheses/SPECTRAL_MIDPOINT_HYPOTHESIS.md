@@ -11,7 +11,7 @@ palindromic mirror both sides see center, quantum classical boundary spectral re
 **Date:** March 25, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Temporal Sacrifice (fold observation)](../experiments/TEMPORAL_SACRIFICE.md), [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Crossing Taxonomy](../experiments/CROSSING_TAXONOMY.md)
+**Depends on:** [Temporal Sacrifice (fold observation)](../experiments/crossing/TEMPORAL_SACRIFICE.md), [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md)
 
 ---
 
@@ -27,7 +27,7 @@ this project?
   the Liouvillian's mirror-symmetric decay spectrum (every rate d has
   a partner at 2Σγ - d)
 
-This hypothesis arose from the [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md)
+This hypothesis arose from the [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)
 experiment, where we observed that endpoint mutual information peaks,
 on a coarse time grid, at the same timestep as the endpoint CΨ
 crosses ¼. The question: why there?
@@ -360,8 +360,8 @@ And CΨ = ¼ is the moment where the program runs.
 
 ## References
 
-- [Temporal Sacrifice (fold observation)](../experiments/TEMPORAL_SACRIFICE.md)
+- [Temporal Sacrifice (fold observation)](../experiments/crossing/TEMPORAL_SACRIFICE.md)
 - [Mirror Symmetry Proof (Π conjugation)](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
 - [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md)
-- [Crossing Taxonomy](../experiments/CROSSING_TAXONOMY.md)
+- [Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md)
 - [Mathematical Connections (fold, Mandelbrot)](../docs/MATHEMATICAL_CONNECTIONS.md)

@@ -10,7 +10,7 @@ with Z_k = I − 2|k⟩⟨k| on the sector. Two jump sets give this one generato
     the house's own jumps   c_k = √γ·Z_k            (N of them, Σ c†c = Nγ·I),
     the site projectors      c_n = √Γ·|n⟩⟨n|        (N of them, Σ c†c = Γ·I),
 
-the second being the jump set whose refill order F126's ladder counts (experiments/FRONT_PEDIGREE.md). A counting field s
+the second being the jump set whose refill order F126's ladder counts (experiments/dynamics/FRONT_PEDIGREE.md). A counting field s
 on the jump term, L_s = L₀ + s·𝒥, generates the jump-count distribution: the coefficient of s^j in tr e^{t·L_s}ρ₀ is the
 probability of j jumps by time t, and the coefficient of s^j in its diagonal is the population carried by j-jump histories.
 

@@ -27,7 +27,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>simulations/f89_path3_se_de_symbolic.py</c> (sympy
 /// charpoly + factor), <c>simulations/f89_path3_octic_factor_test.py</c>
-/// (irreducibility), <c>experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md</c>
+/// (irreducibility), <c>experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md</c>
 /// § "Path-3 (SE, DE) S_2-symmetric sub-block: deg-2·deg-2·deg-8 factorisation".</para></summary>
 public sealed class F89Path3SeDeFactorisationClaim : Claim
 {
@@ -78,7 +78,7 @@ public sealed class F89Path3SeDeFactorisationClaim : Claim
     public F89Path3SeDeFactorisationClaim(F89TopologyOrbitClosure f89, F89PathKAtLockMechanismClaim atLock)
         : base("F89 path-3 (SE,DE) S_2-sym sub-block char(λ) = F_a · F_b · F_8 (deg 2·2·8); F_a, F_b roots in closed form λ = −{2,6}γ + iJ(−1±√5); F_8 octic irreducible over Q[i, √5]",
                Tier.Tier1Derived,
-               "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
+               "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "simulations/f89_path3_se_de_symbolic.py + " +
                "simulations/f89_path3_octic_factor_test.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F89PathKAtLockMechanismClaim.cs")

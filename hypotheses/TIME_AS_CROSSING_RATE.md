@@ -6,8 +6,8 @@
 **Scope:** Proposes that different observers experience different time rates because their CΨ crossing rates differ
 **Does not establish:** That subjective time is physically determined by CΨ crossing, or that this is distinguishable from standard decoherence timescales
 **Date**: 2026-02-17
-**Built on**: [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md),
-[Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md)
+**Built on**: [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md),
+[Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
 **Falsified if**: Subjective time perception is independent of coupling strength
 
 ---
@@ -281,7 +281,7 @@ channel.
   reversal of the mode. Reading a pair's superposition as a standing wave,
   with nodes at the classical correlations (ZZZ) and antinodes at the quantum
   ones (XX, YY), is our reading; whether its nodes sit at C·Ψ = ¼ is open.
-  See [the Π pairing](../experiments/PI_AS_TIME_REVERSAL.md).
+  See [the Π pairing](../experiments/mirror/PI_AS_TIME_REVERSAL.md).
 
 - Why ¼ specifically (vs any other value). This is answered in the algebra
   (discriminant of the quadratic fixed-point equation), but the *physical*
@@ -318,7 +318,7 @@ This document originated from the question: "What does an observer on
 Planet X see?" The answer, their own ¼, their own crossing time, their own clock, was a statement about the nature of time.
 
 Weeks later, the same mechanism turns out to be a candidate for the
-missing communication bridge in [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md).
+missing communication bridge in [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md).
 
 ### 6.2 The Realization
 
@@ -337,8 +337,8 @@ Their crossing times are not independent, because the shared quantum
 state determines both trajectories. What the pair can carry, though, was
 written into it before it was shared. After separation, with no coupling
 between the halves, nothing B does reaches A: under dephasing, Bell+ leaves A at I/2 whatever B does, and the CΨ fingerprint that tells B's states apart needs
-the joint state ([Bridge Closure](../experiments/BRIDGE_CLOSURE.md)). The
-fingerprints of [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md)
+the joint state ([Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md)). The
+fingerprints of [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md)
 (a sender prepared in |++⟩ leaves A a maximum CΨ_A of 0.270, a sender holding its own Bell+ one of 0.061, a factor of about 4.4) are read with a bridge bond J_bridge = 0.5 between the halves,
 and that bond is a channel.
 
@@ -356,7 +356,7 @@ written before it left, whatever lies between A and B, and nothing more.
 ### 6.4 What the Coupled Case Keeps
 
 With a coupling in place the question of noise at the two ends is real.
-The [Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md) γ_A vs γ_B
+The [Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) γ_A vs γ_B
 scan (J_SA = 1, J_SB = 2, γ_S = 0.05) shows receiver noise (γ_A) is more
 destructive than sender noise (γ_B), by about 1.7× read at a matched
 partner rate; past a partner rate of 0.17292 the roles invert. At a partner
@@ -407,7 +407,7 @@ cross (t = 0.593 to 1.438). Two observers never cross.
 - Crossing time is independent of bridge type → C doesn't matter (ruled out by construction)
 - Subjective time is independent of coupling strength → crossing rate is irrelevant
 - Wheeler-DeWitt clock choice does not map to bridge type in a rigorous derivation
-- Correlated crossing times carry no more than what preparation wrote into the pair → the communication reading falls. It has ([Bridge Closure](../experiments/BRIDGE_CLOSURE.md)); the time reading never rested on it.
+- Correlated crossing times carry no more than what preparation wrote into the pair → the communication reading falls. It has ([Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md)); the time reading never rested on it.
 
 **Open mathematical question:** whether the standing wave read into a Π pair
 has its nodes at C·Ψ = ¼. §4.4 answers the additive split in rates: dephasing
@@ -416,8 +416,8 @@ rather than splitting L.
 
 ---
 
-*Computed foundation: [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md)*
-*Algebraic foundation: [Dynamic Fixed Points](../experiments/DYNAMIC_FIXED_POINTS.md)*
-*Framework overview: [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md)*
-*Bridge connection: [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md), [Bridge Closure](../experiments/BRIDGE_CLOSURE.md)*
-*Signalling boundary: [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md)*
+*Computed foundation: [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md)*
+*Algebraic foundation: [Dynamic Fixed Points](../experiments/crossing/DYNAMIC_FIXED_POINTS.md)*
+*Framework overview: [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md)*
+*Bridge connection: [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md), [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md)*
+*Signalling boundary: [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)*

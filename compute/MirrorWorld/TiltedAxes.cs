@@ -6,7 +6,7 @@ using static MirrorWorld.LetterCube;
 // sextant reads them against; machinery for the run mode `sextant tilted` and its test, not a GameObject.
 // docs/ANALYTICAL_FORMULAS.md F138 states its two clauses for letter axes; F158 holds for dephasing along any axis n·σ
 // (docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md §(h)) and the colouring reads the same way with colours on a circle
-// (experiments/THE_PALINDROME_AS_A_COLOURING.md, "Colours on the circle"): a site's colours are the m·σ with m
+// (experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md, "Colours on the circle"): a site's colours are the m·σ with m
 // perpendicular to its watched axes, and a field on it lies along its colour. A bond sum_k w_k σ_k⊗σ_k with coupling
 // matrix W commutes with (a·σ)⊗(b·σ) exactly when (W·a)×b = 0 = (W·b)×a, so where W·a ≠ 0 the bond carries the
 // colour a of one end to W·a at the other: Heisenberg (W = 1) takes one colour per component, perpendicular to every watched axis and along

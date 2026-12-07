@@ -58,7 +58,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F72 (line 1586) +
 /// <c>docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md</c> +
-/// <c>experiments/ORTHOGONALITY_SELECTION_FAMILY.md</c> §2.3 +
+/// <c>experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md</c> §2.3 +
 /// <c>simulations/eq018_kernel_extract.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
@@ -128,7 +128,7 @@ public sealed class F72BlockDiagonalPurityPi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F72 + " +
                "docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md + " +
-               "experiments/ORTHOGONALITY_SELECTION_FAMILY.md (§2.3) + " +
+               "experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md (§2.3) + " +
                "simulations/eq018_kernel_extract.py + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs (HalfAsStructuralFixedPointClaim) + " +

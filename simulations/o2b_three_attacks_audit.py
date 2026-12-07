@@ -1,6 +1,6 @@
 """Self-asserting verifier for the F89 section "Three attacks on the sign law" (2026-07-09).
 
-Companion to experiments/F89_SEED_EXISTENCE_REDUCTION.md. Recomputes from below, and ASSERTS,
+Companion to experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md. Recomputes from below, and ASSERTS,
 every machine-checkable claim of that section (promoted from the empty-review auditor's script that
 reproduced the section number for number):
 

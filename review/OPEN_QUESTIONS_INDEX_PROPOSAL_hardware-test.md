@@ -138,7 +138,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** open (Q52 late-component mechanism; a measurement offset leading, its form unranked; boundary reading closed as proposed)
 **Confidence:** high
 **Resolving documents:** none
-**Related evidence:** `experiments/hardware/FIXED_POINT_SHADOW.md` closes the boundary reading as proposed on Q52's own record (the coherence turned straight through the crossing, and the late direction lies 4.4 standard errors from the fixed point's; the late phase is static with equal ⟨X⟩ and ⟨Y⟩ offsets) and reads the March records as each qubit's detuning (Q102 in magnitude as the Ramsey fits in `data/ibm_run3_march2026/` read it, the March 12 fit also in `experiments/QUANTUM_SONAR.md`; Q80 within what its fits resolve), taken with a late window that closed before a residual of Q52's size could show; `experiments/hardware/IBM_ABSORPTION_THEOREM.md` §4 reads the same tail as a readout offset.
+**Related evidence:** `experiments/hardware/FIXED_POINT_SHADOW.md` closes the boundary reading as proposed on Q52's own record (the coherence turned straight through the crossing, and the late direction lies 4.4 standard errors from the fixed point's; the late phase is static with equal ⟨X⟩ and ⟨Y⟩ offsets) and reads the March records as each qubit's detuning (Q102 in magnitude as the Ramsey fits in `data/ibm_run3_march2026/` read it, the March 12 fit also in `experiments/dynamics/QUANTUM_SONAR.md`; Q80 within what its fits resolve), taken with a late window that closed before a residual of Q52's size could show; `experiments/hardware/IBM_ABSORPTION_THEOREM.md` §4 reads the same tail as a readout offset.
 **Rationale:** A detuning cannot be the Q52 late component: its phase does not rotate, and a detuning leaves |ρ₀₁| unchanged. A measurement offset leads without being certified, and the record does not rank its two simple forms (a readout asymmetry, against which the t = 0 sample's ⟨Y⟩ stands, and a basis-pulse leak of ⟨Z⟩); the |+⟩/|−⟩ control narrows the mechanism to one of two families (a preparation-independent offset or a prepared coherence), and a readout-assignment measurement with |0⟩ and |1⟩ read in X and Y separates the readout part from the leak.
 **Search terms used:** "late-time coherence", "Q52", "detuning hypothesis"
 
@@ -187,7 +187,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** open
 **Confidence:** high
 **Resolving documents:** none
-**Rationale:** The finite N=11 Relay record compares 0.131700 at integrated t=4.50 with the passive sampled maximum 0.071576 at t=4.00 (about +84.0%, unmatched time and dose). Nominal 0.78/stage executes as 0.75/stage. Before a hardware proposal, compare passive and staged arms at common integrated time, add a matched-dose arm, and isolate receiver order from aggregate exposure and coupling. This remains an open follow-up, not a hardware-ready result; see `experiments/RELAY_PROTOCOL.md`.
+**Rationale:** The finite N=11 Relay record compares 0.131700 at integrated t=4.50 with the passive sampled maximum 0.071576 at t=4.00 (about +84.0%, unmatched time and dose). Nominal 0.78/stage executes as 0.75/stage. Before a hardware proposal, compare passive and staged arms at common integrated time, add a matched-dose arm, and isolate receiver order from aggregate exposure and coupling. This remains an open follow-up, not a hardware-ready result; see `experiments/dynamics/RELAY_PROTOCOL.md`.
 **Search terms used:** "relay protocol", "IBM Torino", "hardware validation"
 
 ---
@@ -196,7 +196,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Trotter initial state:** What is the effective initial state on IBM hardware? The standard Trotter circuit for Heisenberg evolution starts from |0...0> or |+...+>.
 
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 207)
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 207)
 **Section:** Open questions
 **Date:** unknown
 
@@ -212,7 +212,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **The adjacent pair PC1 proxy transition (Section 7) is observed but not characterized.** It would be worth a separate experiment to find the exact N at which the transition occurs.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 291)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 291)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 
@@ -228,7 +228,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Markovian noise only.** The simulations assume memoryless dephasing. Real hardware can carry colored noise and two-level-system defects. The hardware residuals seen so far need no memory: Q102's phase turns at its own detuning, and Q52's late component is a static offset with the pattern of a measurement (SPAM) offset, its mechanism open until a |+⟩/|−⟩ control and a readout-assignment measurement. Which independently diagnosed memory model changes the finite dashboard?
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 316)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 316)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 
@@ -244,14 +244,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **The blanket Petermann null is refuted.** Pure Z-dephasing can be strongly non-normal and carries certified defective seeds at N=5,7,9. Which simple isolated modes or invariant subspaces control an experimentally accessible response remains open.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 329)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 329)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 
 **Proposed Status:** open
 **Confidence:** high that the original negative premise is false; low on the remaining hardware observable
 **Resolving documents:**
-- `experiments/COCKPIT_UNIVERSALITY.md` (Section 5): records the refutation of the old blanket null
+- `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (Section 5): records the refutation of the old blanket null
 - `docs/proofs/PROOF_F86A_EP_MECHANISM.md`: strong pure-Z-dephasing non-normality and certified defective seeds
 **Rationale:** The early near-1 sample does not generalize. Single-vector Petermann factors apply only to simple isolated modes; at degeneracy the evidence must be formulated with invariant-subspace or Jordan diagnostics.
 **Status boundary:** This is not a `needs-human / open` hybrid: the negative premise is closed, while the remaining response question is one open entry.
@@ -263,15 +263,15 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** c) For lab qubits, gamma_grav << gamma_total. Can the gravitational contribution be extracted by comparing identical qubits at different potentials with all other noise held constant?
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 342)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 342)
 **Section:** 11. Open Questions
 **Date:** unknown
 
 **Proposed Status:** obsolete
 **Confidence:** high
 **Resolving documents:**
-- `experiments/DECOHERENCE_RELATIVITY.md`: explicitly marked [FALLEN]; the gravity-decoherence connection has not been established
-- `experiments/OBSERVER_GRAVITY_BRIDGE.md`: gravitational bridge hypothesis fallen; J_grav approximately 25 orders of magnitude too weak
+- `experiments/crossing/DECOHERENCE_RELATIVITY.md`: explicitly marked [FALLEN]; the gravity-decoherence connection has not been established
+- `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md`: gravitational bridge hypothesis fallen; J_grav approximately 25 orders of magnitude too weak
 **Rationale:** The gravitational bridge interpretation underlying this question has been explicitly retired. The [FALLEN] marker in the source document makes this obsolete.
 **Search terms used:** "gravitational", "gamma_grav", "FALLEN", "different potentials"
 
@@ -281,14 +281,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** Which fixed readouts and Hamiltonian-dead preparations retain a gamma-only crossing coordinate?
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 352)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 352)
 **Section:** 11. Open Questions
 **Date:** unknown
 
 **Proposed Status:** partially-resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/OBSERVER_GRAVITY_BRIDGE.md`: the Wootters-concurrence readout on cos(α)|00>+sin(α)|11> stays Hamiltonian-dead for the stated isotropic coupling and equal local Z-dephasing.
+- `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md`: the Wootters-concurrence readout on cos(α)|00>+sin(α)|11> stays Hamiltonian-dead for the stated isotropic coupling and equal local Z-dephasing.
 **Rationale:** K_conc=ln(4sin²(2α)/3)/8 is fixed during that gamma sweep where α>30° gives a positive downward crossing; α=30° is initial equality and below it there is no such crossing. This is not arbitrary-observer or Hamiltonian-independent factorization. Experienced time and predetermined outcomes remain interpretations.
 **Search terms used:** "K depends", "initial state", "Hamiltonian", "predetermined", "factorization"
 
@@ -298,7 +298,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** Q3: Is there a noise model where Type C becomes Type B?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 251)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 251)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** unknown
 
@@ -314,7 +314,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Not tested conclusively.** The bridge metric definitions used in the original delta_calc experiments could not be exactly reproduced locally. The qualitative behavior matches but the exact values differ.
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 253)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 253)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** unknown
 
@@ -330,7 +330,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** The time-perception interpretation (Section 4.3) is Tier 3 speculation. We have no way to measure subjective time flow against C experimentally.
 
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 313)
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 313)
 **Section:** 5.3 Limitations
 **Date:** unknown
 
@@ -346,14 +346,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Gravitational J calculation**: Exact Penrose-Diosi J_grav for realistic systems (NV centers, optomechanical oscillators, Bose-Marletto-Vedral experiment). Is there a regime where J/gamma is not hopelessly small?
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 266)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 266)
 **Section:** 6. Open Questions
 **Date:** unknown
 
 **Proposed Status:** obsolete
 **Confidence:** high
 **Resolving documents:**
-- `experiments/OBSERVER_GRAVITY_BRIDGE.md` (lines 1-12): [FALLEN] markers; gravitational bridge hypothesis retired; J_grav approximately 25 orders of magnitude too weak
+- `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (lines 1-12): [FALLEN] markers; gravitational bridge hypothesis retired; J_grav approximately 25 orders of magnitude too weak
 **Rationale:** The gravitational bridge hypothesis that motivated this calculation has been explicitly marked as fallen. The regime problem is insurmountable (25 orders of magnitude gap).
 **Search terms used:** "Penrose-Diosi", "J_grav", "NV centers", "FALLEN", "hopelessly small"
 
@@ -363,14 +363,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Direction of the shift:** Why are the shifts negative on the tested positive-J grid? The mechanism and a universal sign statement remain open; a coherence-reservoir explanation is not established.
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` §7
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` §7
 **Section:** 6. Open Questions
 **Date:** unknown
 
 **Proposed Status:** open (mechanism and universal sign unresolved)
 **Confidence:** high that the current source leaves the mechanism open; finite numerical evidence only for the tested negative shifts.
 **Current evidence:**
-- [Observer-Gravity Bridge §7](../experiments/OBSERVER_GRAVITY_BRIDGE.md#7-why-the-shift-is-negative-open): the unperturbed swap-symmetric trajectory is Hamiltonian-dead; the mechanism behind the intervention-dependent shift remains open.
+- [Observer-Gravity Bridge §7](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md#7-why-the-shift-is-negative-open): the unperturbed swap-symmetric trajectory is Hamiltonian-dead; the mechanism behind the intervention-dependent shift remains open.
 **Rationale:** The sampled negative shifts do not establish a universal sign law or a measurement-sensitivity theorem. A controlled mechanism test is still needed.
 **Search terms used:** "direction of shift", "tested J", "open mechanism"
 
@@ -380,7 +380,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Non-projective attacks**: Does the protocol extend to weak measurements or partial intercepts (not full projective)?
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 554)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 554)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 
@@ -396,7 +396,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Ratio cost reduction**: The ~200k pair requirement for Phase 3 is expensive. Compressed sensing or Bayesian tomography might reduce this by an order of magnitude.
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 559)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 559)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 
@@ -412,14 +412,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** The shadow effect (Z-measurement on A suppressing R_SB) remains visible but is NOT the stable ~94% from Section 4.6. In the Bell-based N-observer setup it is 8-21%.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 613)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 613)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** partially-resolved
 **Confidence:** medium
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 613-616, Section 8.1): effect quantified at 8-21% suppression with irregular N-dependence
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 613-616, Section 8.1): effect quantified at 8-21% suppression with irregular N-dependence
 **Rationale:** The shadow effect in the N-observer setup is measured and characterized (8-21% range, irregular), but the mechanism explaining why it differs from the stable 94% in the original Section 4.6 context is not explicitly explained.
 **Search terms used:** "shadow effect", "Z-measurement", "R_SB", "94%", "8-21%"
 
@@ -429,14 +429,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** 2 Continuous measurement: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 617)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 617)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 617-648, Section 8.2): complete analysis with data table comparing baseline, sudden projective, and ramp methods
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 617-648, Section 8.2): complete analysis with data table comparing baseline, sudden projective, and ramp methods
 **Rationale:** Full experimental data with conclusions: suppression saturates at approximately 69% for continuous dephasing vs 99% for projective measurement. Near-instantaneous ramps do not converge to sudden measurement.
 **Search terms used:** "continuous measurement", "ANSWERED", "ramp", "saturates"
 
@@ -446,14 +446,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **The shadow grows gradually but never matches sudden measurement.**
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 622)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 622)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 622-637): data table and conclusion showing saturation at approximately 69%, not approaching 99%
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 622-637): data table and conclusion showing saturation at approximately 69%, not approaching 99%
 **Rationale:** Quantitative result documented with data: suppression grows with gamma_A but saturates well below projective measurement levels. Slower ramps produce weaker suppression.
 **Search terms used:** "shadow grows gradually", "never matches", "saturates"
 
@@ -463,14 +463,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Unexpected finding:** Near-instantaneous ramps (gamma_A=50, Delta-t<=0.01) do NOT converge to sudden measurement. They actually *increase* peak R_SB by ~36%.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 639)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 639)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 639-643): finding documented with mechanism (continuous sigma_z dephasing creates transient correlations projective measurement destroys)
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 639-643): finding documented with mechanism (continuous sigma_z dephasing creates transient correlations projective measurement destroys)
 **Rationale:** Quantitative finding with mechanistic explanation. The 36% increase is documented and attributed to transient correlations created by dephasing.
 **Search terms used:** "near-instantaneous", "ramp", "gamma_A=50", "36%", "do NOT converge"
 
@@ -480,14 +480,14 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** **Conclusion:** Observation is not a smooth limit. Projective measurement (external observation) and strong decoherence (environmental noise) have different signatures.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 645)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 645)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 645-648): conclusion stated with supporting data from the full Section 8.2 analysis
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 645-648): conclusion stated with supporting data from the full Section 8.2 analysis
 **Rationale:** This is the documented conclusion of the continuous measurement analysis, supported by quantitative comparison. Projective and decoherence-based "observation" are shown to have qualitatively different effects.
 **Search terms used:** "smooth limit", "projective measurement", "different signatures"
 
@@ -497,15 +497,15 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** AB never crosses in symmetric 3-qubit experiments. This is consistent with N_SCALING_BARRIER.md Section 7: crossing occurs where entanglement lives.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 670)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 670)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 670-681, Section 8.4): complete explanation with reference to entanglement locality principle
-- `experiments/N_SCALING_BARRIER.md` (Section 7): validates the principle
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 670-681, Section 8.4): complete explanation with reference to entanglement locality principle
+- `experiments/crossing/N_SCALING_BARRIER.md` (Section 7): validates the principle
 **Rationale:** Explicitly answered: AB pair lacks initial entanglement (C=0), crossing requires concurrence, and with symmetric coupling (J_SB/J_SA = 1.0) transferred entanglement never reaches 1/4.
 **Search terms used:** "AB never crosses", "symmetric 3-qubit", "entanglement lives", "N_SCALING_BARRIER"
 
@@ -515,7 +515,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** Computable (no hardware needed)
 
-**Source:** `experiments/THERMAL_BREAKING.md` (line 452)
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 452)
 **Section:** Open Questions
 **Date:** unknown
 
@@ -531,7 +531,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** Requires controlled thermal injection on hardware
 
-**Source:** `experiments/THERMAL_BREAKING.md` (line 465)
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 465)
 **Section:** Open Questions
 **Date:** unknown
 
@@ -547,7 +547,7 @@ protocol in the repository has closed those gates, so the question remains open.
 
 **Question:** Can the frequency-diversity explosion at n_bar > 0 be observed on superconducting qubit hardware by intentionally heating qubits (e.g., driving with a thermal microwave source)?
 
-**Source:** `experiments/THERMAL_BREAKING.md` (line 467)
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 467)
 **Section:** Open Questions
 **Date:** unknown
 
@@ -603,7 +603,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/SCALING_CURVE.md` (lines 85-99): N=3-11 empirical falsification; hierarchy produces identical MI to uniform chain
+- `experiments/dynamics/SCALING_CURVE.md` (lines 85-99): N=3-11 empirical falsification; hierarchy produces identical MI to uniform chain
 - `hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md` (Section 7.3, marked [FALSIFIED])
 **Rationale:** Explicitly answered and marked with strikethrough. Hierarchy provides no advantage; uniform chains with sacrifice-zone formula outperform.
 **Search terms used:** "hierarchy", "falsified", "SCALING_CURVE", "ANSWERED"
@@ -621,7 +621,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** partially-resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/NON_HEISENBERG_PALINDROME.md`: identifies three operator families (P1/P4, alternating M1xM2xM1, non-local entangled Pi)
+- `experiments/mirror/NON_HEISENBERG_PALINDROME.md`: identifies three operator families (P1/P4, alternating M1xM2xM1, non-local entangled Pi)
 **Rationale:** The entry itself says "PARTIAL." Three conjugation operator families are identified, but the explicit mapping from the 12 parity-breaking preservers onto these families remains unfinished.
 **Search terms used:** "conjugation operator families", "P1", "P4", "NON_HEISENBERG_PALINDROME"
 
@@ -638,7 +638,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md`: finite matched-partner boundary scan, as scoped in `hypotheses/TIME_AS_CROSSING_RATE.md`
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md`: finite matched-partner boundary scan, as scoped in `hypotheses/TIME_AS_CROSSING_RATE.md`
 **Rationale:** Resolved only as this finite coupled-model boundary comparison, not a universal receiver/sender asymmetry or channel-free timing protocol.
 **Search terms used:** "receiver noise", "gamma_A vs gamma_B", "destructive", "STAR_TOPOLOGY"
 

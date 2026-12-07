@@ -60,7 +60,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F49c +
 /// <c>docs/proofs/PROOF_CROSS_TERM_CROSSING.md</c> +
-/// <c>experiments/CROSS_TERM_CROSSING.md</c> +
+/// <c>experiments/mirror/CROSS_TERM_CROSSING.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs</c>.</para></summary>
 public sealed class F49cShadowCrossingPi2Inheritance : Claim, IZ2AxisClaim
@@ -158,7 +158,7 @@ public sealed class F49cShadowCrossingPi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F49c + " +
                "docs/proofs/PROOF_CROSS_TERM_CROSSING.md + " +
-               "experiments/CROSS_TERM_CROSSING.md + " +
+               "experiments/mirror/CROSS_TERM_CROSSING.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs")
     {

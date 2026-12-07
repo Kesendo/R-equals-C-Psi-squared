@@ -92,7 +92,7 @@ cannot paint. The in-between we navigate is the lit, far-bank side.
 
 ## The frame is already built, for one in-between
 
-[Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md) is the navigation system in miniature,
+[Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md) is the navigation system in miniature,
 and it already understood this. Its triangulation, destination CΨ = 1/4, heading
 θ = arctan(√(4CΨ − 1)), ETA t_coh, reads one in-between: the approach to the cusp. Its load-bearing
 sentence is the reframe itself: *"the cusp does not slow down or speed up; we approach it, or we
@@ -243,7 +243,7 @@ Hamiltonian and read its spectrum. This one sweeps a coherence, CΨ, toward the 
 a horizon. We did not discover that; we had already written it. The critical slowing at this cusp is
 closed-form and counted in the recursion: the recursion R = C(Ψ + R)² is the Mandelbrot iteration u → u² + c with
 c = CΨ, its two fixed points merge at the cardioid cusp ¼ (the point we read as the quantum-classical
-boundary), and a Bell+ state crossing ¼ was caught point-by-point on IBM Kingston ([Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md),
+boundary), and a Bell+ state crossing ¼ was caught point-by-point on IBM Kingston ([Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md),
 which registers two confirmations; with the angle-steering and
 block-CΨ-saturation entries the fold carries four Kingston
 confirmations across the registry). [Pair Breaking at the Horizon](../hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md)
@@ -309,11 +309,11 @@ spiral straightens into the real-axis line and crosses head-on: the 1D interior 
 of the 2D wheel.
 
 The hardware says both halves of this honestly, and they come from different runs. The magnitude
-crossing is confirmed densely and point-by-point: a [precision run](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md)
+crossing is confirmed densely and point-by-point: a [precision run](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md)
 walked nineteen delays across ¼, eight of them packed right at the fold, the F25 law fitting with γ the
 only free parameter. Those points carry no phase, so they sit on the real axis, the Ω = 0 spoke, the
 head-on crossing. The phase, the thing that turns a crossing into a winding, comes from a second,
-[sparser run](../experiments/CPSI_COMPLEX_PLANE.md) that saved the full state: six points per pair,
+[sparser run](../experiments/crossing/CPSI_COMPLEX_PLANE.md) that saved the full state: six points per pair,
 enough to watch the trajectory leave the axis as a small arc, one clockwise, one counter-clockwise, each
 still crossing the same circle. The angle itself moves with an injected drift: a Z rotation added by hand turns it by construction,
 and the hardware read it back against the chip's own detuning. That angle is arg(CΨ_com),
@@ -471,12 +471,12 @@ what remains open:
 
 ## Cross-references
 
-- [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md): the original one-in-between compass; the instruments-are-ours reframe.
+- [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): the original one-in-between compass; the instruments-are-ours reframe.
 - [F95](proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md): the universal discriminant angle (a mark).
 - [F99](ANALYTICAL_FORMULAS.md#f99) / CanonicalTrigAnchor: α = sin²(θ)/2, angle-to-ladder (the marks).
 - [Crossover mirror = √(NinetyDegreeMirror)](proofs/PROOF_CROSSOVER_MIRROR_SQRT_NINETY.md): the operator-axis, derived.
 - [On the Square Root of the Mirror](../reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md): the S/T-gate reading.
-- [Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md): the closed-form recursion K(ε) (asymptotic, with its finite-ε residuals), the Bell+/pure-Z dwell law, and the approximate two-pair Kingston check of it (the interior horizon, hardware).
-- [CΨ in the Complex Plane](../experiments/CPSI_COMPLEX_PLANE.md): the 2D spirals, the cusp as a circle |CΨ| = ¼, the Kingston angle-steering (the interior axis in 2D, hardware).
+- [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md): the closed-form recursion K(ε) (asymptotic, with its finite-ε residuals), the Bell+/pure-Z dwell law, and the approximate two-pair Kingston check of it (the interior horizon, hardware).
+- [CΨ in the Complex Plane](../experiments/crossing/CPSI_COMPLEX_PLANE.md): the 2D spirals, the cusp as a circle |CΨ| = ¼, the Kingston angle-steering (the interior axis in 2D, hardware).
 - [Pair Breaking at the Horizon](../hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md): the cusp ¼ as the fold where the recursion's time stops (the horizon reading, structural).
 - The live Object Manager: `compute/RCPsiSquared.Cli` `inspect` (roots `between`, `mirror`, `flow`, `horizon`, `pi2`, and `--claim`).

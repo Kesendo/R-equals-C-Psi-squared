@@ -11,7 +11,7 @@ Different noise profiles open or close the visibility window.
 
 Script:  simulations/proper_time_intersection_test.py
 Output:  simulations/results/proper_time_intersection_test.txt
-Docs:    experiments/OBSERVER_DEPENDENT_VISIBILITY.md
+Docs:    experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md
 """
 
 import numpy as np

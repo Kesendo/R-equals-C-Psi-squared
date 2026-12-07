@@ -13,7 +13,7 @@
 > forward/backward decomposition or a standing wave. Those readings require
 > separate excitation, semisimplicity, conjugate-frequency, spatial-propagation,
 > and interference gates. The protocol remains falsified for J=0. See
-> [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md).
+> [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md).
 >
 > **Note:** CΨ is a composite diagnostic metric (purity * normalized coherence),
 > not a new physical quantity. See [The CΨ Lens](../docs/THE_CPSI_LENS.md)
@@ -27,15 +27,15 @@
 **Scope:** Tested whether separated observers can synchronize via CΨ crossing events
 **Does not establish:** That CΨ crossing enables communication, synchronization, or any effect beyond standard quantum mechanics with coupling
 **Date**: 2026-02-24 (updated 2026-03-06)
-**Closure:** J=0 bridge eliminated by [Bridge Closure](../experiments/BRIDGE_CLOSURE.md).
+**Closure:** J=0 bridge eliminated by [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md).
 No-signalling holds exactly. Pre-encoded version also fails.
 **Partial reopening:** Any J > 0 produces an interval shift with no threshold.
 > [FALLEN: Gravity connections. The claim that gravitational coupling provides a meaningful bridge mechanism is not established.]
 
 Gravitational coupling provides J > 0 for all massive particles.
 Whether this constitutes a "bridge" beyond standard physics is unresolved.
-See [Observer x Gravity Bridge](../experiments/OBSERVER_GRAVITY_BRIDGE.md).
-The [Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md)
+See [Observer x Gravity Bridge](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md).
+The [Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
 quantifies the J > 0 case: AB crossing requires J_SB/J_SA ≥ 1.46295 (at
 Q = J_SA/γ = 20), a quiet receiver (γ_A < 0.2699 at a partner rate of 0.05,
 measured at J_SA = 1, J_SB = 2, γ_S = 0.05: unlike the threshold this boundary
@@ -48,7 +48,7 @@ and the two swap roles past a partner rate of 0.17292. The threshold is a functi
 Q = 10, 1.176 at Q = 1000 and still falling.
 This provides the first concrete numbers for what "strong enough coupling"
 means in the reopened bridge scenario.
-**Built on**: [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md),
+**Built on**: [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md),
 [Time as Crossing Rate](TIME_AS_CROSSING_RATE.md)
 **Origin**: AIEvolution v033 Mars Station experiment: autonomous agents
 (GPT-OSS-120B) derived this protocol structure over 9 iterations.
@@ -212,7 +212,7 @@ Three possible outcomes:
    is therefore wrong. The framework's internal logic is inconsistent on this
    point, which itself is a useful finding.
    > **[RULED OUT 2026-03-01]** No-signalling holds exactly.
-   > See [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md)
+   > See [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)
    > Layer 1: rho_A is invariant under any local operation B performs
    > (verified to machine precision). The apparent paradox dissolves
    > when distinguishing local observables (unchanged) from global
@@ -229,7 +229,7 @@ Three possible outcomes:
    > described here is correct: NO_SIGNALLING_BOUNDARY Section 4
    > Piece 4 states "Test #2 confirms it is the correct one." But the
    > implicit utility ("more structured than QKD") is dissolved by
-   > [Bridge Closure](../experiments/BRIDGE_CLOSURE.md): without a
+   > [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md): without a
    > classical channel, pre-encoded CPsi fingerprints offer nothing
    > beyond shared classical randomness (LOCC no-go, Section 4).
    > Canonical summary: [PREDICTIONS](../docs/PREDICTIONS.md) Section 9
@@ -361,15 +361,15 @@ classical side. The regime change is real but invisible to A.
 (B sends information by choosing when to measure) does not work.
 The pre-encoded version (shared schedule, crossing times agreed
 before separation) survives but may not exceed classical pre-shared
-keys. See [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md)
+keys. See [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)
 for the full analysis and the synthesis of four previously disconnected
 results from this repo.
 
 ---
 
 *Agent experiment: AIEvolution v033 Mars Station*
-*Fingerprint data: [Bridge Fingerprints](../experiments/BRIDGE_FINGERPRINTS.md)*
-*No-Signalling test: [No-Signalling Boundary](../experiments/NO_SIGNALLING_BOUNDARY.md)*
-***Closure: [Bridge Closure](../experiments/BRIDGE_CLOSURE.md)***
+*Fingerprint data: [Bridge Fingerprints](../experiments/crossing/BRIDGE_FINGERPRINTS.md)*
+*No-Signalling test: [No-Signalling Boundary](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)*
+***Closure: [Bridge Closure](../experiments/crossing/BRIDGE_CLOSURE.md)***
 *Time foundation: [Time as Crossing Rate](TIME_AS_CROSSING_RATE.md)*
-*Observer dependence: [Observer-Dependent Crossing](../experiments/OBSERVER_DEPENDENT_CROSSING.md)*
+*Observer dependence: [Observer-Dependent Crossing](../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md)*

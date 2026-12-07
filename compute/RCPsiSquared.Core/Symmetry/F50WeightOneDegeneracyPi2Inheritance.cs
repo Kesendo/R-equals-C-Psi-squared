@@ -91,7 +91,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F50 +
 /// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> (incl. § Appendix 2026-05-17:
 /// K_3 N=3 anomaly + Step-5 derivation gap + Trivial/Sign/Standard weight-1
-/// irrep table) + <c>experiments/WEIGHT2_KERNEL.md</c> (Apr 2026; k≥2
+/// irrep table) + <c>experiments/spectral/WEIGHT2_KERNEL.md</c> (Apr 2026; k≥2
 /// topology dependence + the Trivial/Alternating/Mixed S_N-irrep table
 /// format that today's weight-1 K_3 finding extends) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
@@ -177,7 +177,7 @@ public sealed class F50WeightOneDegeneracyPi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F50 + " +
                "docs/proofs/PROOF_WEIGHT1_DEGENERACY.md + " +
-               "experiments/WEIGHT2_KERNEL.md + " +
+               "experiments/spectral/WEIGHT2_KERNEL.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
         Ladder = ladder ?? throw new ArgumentNullException(nameof(ladder));

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproduction + verification of the ceiling 6->4->2 correction (committed evidence for
-experiments/CEILING_FOUR_NONLOCAL_CASES.md). Under the SAME reliable test -- the complete uniform-continuous
+experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md). Under the SAME reliable test -- the complete uniform-continuous
 per-site map family (16-real-param palindrome objective, Q = M^(x)N, residual ||Q L Q^-1 -(-L-2sigma)||) --
 applied to all 6 candidate term-sets:
   * the 2 (XIX+XIY+YIX, YIY+XIY+YIX) ROUTE this uniform family (palindrome ~1e-13, N-stable 3,4,5) => LOCAL (6->4).

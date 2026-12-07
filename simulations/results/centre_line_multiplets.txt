@@ -1,4 +1,4 @@
-The centre line on the XY chain by the isotypic components of its two ladders (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
+The centre line on the XY chain by the isotypic components of its two ladders (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)
 (A) the two ladders and the fold, as integer matrices compared with == 0
   [PASS] XY N=4: Phi and S+ commute with the Hamiltonian term and the light on every block, and so do Phi^T and S-  (0, 0, 0)
   [PASS] XY N=4: [S+, S-] = p - q and [Phi, Phi^T] = p + q - N on every block; Phi S+ = S+ Phi and Phi S- = S- Phi  (0, 0, 0, 0)

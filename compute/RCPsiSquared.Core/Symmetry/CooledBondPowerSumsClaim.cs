@@ -5,7 +5,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>Where the pairing under cooling alone has to fail, and where it cannot be seen early
-/// (<c>experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>, the seventh power sum and the rings; F137's
+/// (<c>experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>, the seventh power sum and the rings; F137's
 /// index entry in <c>docs/ANALYTICAL_FORMULAS.md</c>).
 ///
 /// <para>The setting: a chain of N sites, every bond the same element of the class
@@ -80,7 +80,7 @@ public sealed class CooledBondPowerSumsClaim : Claim
                "−7·2¹⁷·4^(N−3)·Δ·S·A·W·(γ₁γ₂ − γ_{N−1}γ_N), reading only the chain's ends; on every ring of one " +
                "repeated class bond p₃, p₅ and p₇ vanish at every rate profile",
                Tier.Tier1Derived,
-               "experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md + docs/ANALYTICAL_FORMULAS.md (F137, the index entry)")
+               "experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md + docs/ANALYTICAL_FORMULAS.md (F137, the index entry)")
     {
     }
 

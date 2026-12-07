@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Constructive verification of the ceiling 4->2 correction (committed evidence in C# as the
 SingleSiteField strategy; see compute/RCPsiSquared.Diagnostics/F87/PalindromeSoftCertifier.cs and
-experiments/CEILING_FOUR_NONLOCAL_CASES.md).
+experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md).
 
 The two I-heavy cases IXI+IIY+YII and IYI+IIX+XII, once counted in the non-local ceiling, are in fact
 LOCAL. Summed over the windows of an N-chain each is a sum of weight-1 TRANSVERSE single-site fields:

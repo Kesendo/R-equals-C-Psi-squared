@@ -3,7 +3,7 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>The mirror's locality bound (experiments/THE_CUBE_SITE_BY_SITE.md, finding 1, the Z corner;
+/// <summary>The mirror's locality bound (experiments/mirror/THE_CUBE_SITE_BY_SITE.md, finding 1, the Z corner;
 /// 2026-10-30). For a Lindbladian L = −i[H, ·] + Σ_l D_l with on every site a thermal bath (cooling σ⁻ at γ↓_l,
 /// heating σ⁺ at γ↑_l) and an H commuting with Z⊗N, the string Z⊗N, the letter cube's vertex at (0, N, N) and the
 /// deepest string under the baths, is an eigenvector of L at −c, c = Σ_l (γ↓_l + γ↑_l). Any element E with
@@ -67,7 +67,7 @@ public sealed class MirrorLocalityBoundClaim : Claim
                "hopping bond of XXZ bonds it is no product over the sites, so no invertible product map over the sites is an " +
                "element there",
                Tier.Tier1Derived,
-               "experiments/THE_CUBE_SITE_BY_SITE.md")
+               "experiments/mirror/THE_CUBE_SITE_BY_SITE.md")
     {
         TwoEndCount = twoEndCount ?? throw new ArgumentNullException(nameof(twoEndCount));
         ThermalChannel = thermalChannel ?? throw new ArgumentNullException(nameof(thermalChannel));

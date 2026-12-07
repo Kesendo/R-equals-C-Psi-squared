@@ -42,9 +42,9 @@ public class CrackedRingExactCurveClaimTests
     {
         var anchor = BuildClaim().Anchor;
         Assert.Contains("docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md", anchor);
-        Assert.Contains("experiments/THE_CRACKED_BELL.md", anchor);
-        Assert.Contains("experiments/COUPLING_DEFECT_WALK_TIME_STEP.md", anchor);
-        Assert.Contains("experiments/THE_COMB_ON_THE_ROAD.md", anchor);
+        Assert.Contains("experiments/dynamics/THE_CRACKED_BELL.md", anchor);
+        Assert.Contains("experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md", anchor);
+        Assert.Contains("experiments/spectral/THE_COMB_ON_THE_ROAD.md", anchor);
         Assert.Contains("docs/ANALYTICAL_FORMULAS.md", anchor);
         Assert.Contains("compute/MirrorWorld/Crack.cs", anchor);
     }

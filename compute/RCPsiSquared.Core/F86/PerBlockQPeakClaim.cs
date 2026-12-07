@@ -24,7 +24,7 @@ public sealed class PerBlockQPeakClaim : Claim
         bool saturated, string? caveat = null)
         : base($"per-block Q_peak (c={chromaticity})",
                caveat is null ? Tier.Tier2Empirical : Tier.Tier1Candidate,
-               "docs/ANALYTICAL_FORMULAS.md F86 + experiments/Q_SCALE_THREE_BANDS.md")
+               "docs/ANALYTICAL_FORMULAS.md F86 + experiments/gamma/Q_SCALE_THREE_BANDS.md")
     {
         Chromaticity = chromaticity;
         QPeakValue = qPeak;

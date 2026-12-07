@@ -138,7 +138,7 @@ def is_both_parity_even(idx_pair):
 #
 # Empirical (EQ-024 2026-04-28): F71-eigenstate receivers are
 # capacity-optimal at odd N, capacity-suboptimal at even N. See
-# experiments/J_BLIND_RECEIVER_CLASSES.md.
+# experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
 
 def zn_mirror_state(psi_or_rho, N):
     """Apply Z⊗N (= ⊗_l Z_l) globally to a state vector or density matrix.
@@ -679,7 +679,7 @@ def k_partner(N, k):
 #
 # It lives here because the Python side had grown three hand-copies of the same
 # port while converting the defective greedy palindrome scorers inventoried in
-# experiments/CONCENTRATOR_MAPPING.md, which is precisely the cockpit signal
+# experiments/dynamics/CONCENTRATOR_MAPPING.md, which is precisely the cockpit signal
 # that a primitive was missing.
 
 def max_f1_pairing_distance(spectrum, sigma):

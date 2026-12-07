@@ -3,7 +3,7 @@ using MirrorWorld;
 namespace MirrorWorldTests;
 
 // From-below guard for the within-block self-dual seed (adopted 2026-07-07 from
-// experiments/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md). The seed
+// experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md). The seed
 // count is the nullity surplus r(0+) - r(inf) of the (1,2) pencil A + q*C, taken over GF(p) with no
 // eigensolver. Pinned against F89's proven value: N-1 at odd N, and 0 at even N (the unmirrorable-seat
 // asymmetry the census reads and this holds algebraically).

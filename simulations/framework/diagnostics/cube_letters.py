@@ -1,6 +1,6 @@
 """The letter layer of the Theodolite: site-local mirrors read off the letters, in closed form.
 
-See experiments/THE_CUBE_SITE_BY_SITE.md. The element is a sandwich E(rho) = A·rho^(T)·B with A = ⊗A_l and
+See experiments/mirror/THE_CUBE_SITE_BY_SITE.md. The element is a sandwich E(rho) = A·rho^(T)·B with A = ⊗A_l and
 B = ⊗B_l, every site factor monomial: diagonal 'd' = diag(1, x) or anti-diagonal 'a' = [[0, x], [1, 0]] = X·diag(1, x).
 On the letters such a factor is a pure turn: it multiplies sigma^+ by a power of x or swaps sigma^+ and sigma^- with
 phases, and keeps or flips Z. Every condition is therefore binomial in the turns, a monomial equal to a constant:

@@ -145,7 +145,7 @@ public sealed class EnvelopeTheoremWitness : IInspectable
                          $"max Δ = {_globalBell.MaxRiseMagnitude.ToString("0.#####", Inv)}. " +
                          "No-rise rows are finite null samples; rise rows are finite numerical evidence. A finite " +
                          "scan puts the change across the reporting bar near Q ≈ 27 at N=4 and Q ≈ 45 at N=5, " +
-                         "bar-dependent readings (experiments/ENVELOPE_RISE_BOUNDARY.md). At N=2 successive " +
+                         "bar-dependent readings (experiments/crossing/ENVELOPE_RISE_BOUNDARY.md). At N=2 successive " +
                          "maxima can rise in every class (PROOF_MONOTONICITY_CPSI Part 5).");
 
             yield return new InspectableNode("the freedom (the local carrier-pair reading)",

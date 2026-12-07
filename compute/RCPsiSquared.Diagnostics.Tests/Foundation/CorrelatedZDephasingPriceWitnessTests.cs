@@ -6,7 +6,7 @@ using Xunit;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live witness for Z dephasing with correlated site fields
-/// (<c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): with integer jumps c_μ = Σ_k B_μk Z_k
+/// (<c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): with integer jumps c_μ = Σ_k B_μk Z_k
 /// (Kossakowski matrix a = BᵀB + 1, every covariance nonzero) and the integer XXZ chain, the
 /// palindrome residual in the Pauli basis is exactly −{K − σ, ·}, K = Σ c†c, its squared norm
 /// exactly 8·4^N·Σ_{k&lt;l} a_kl²; the shared field realised as independent plus collective jumps

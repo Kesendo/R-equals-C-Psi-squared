@@ -1,7 +1,7 @@
 """
 The reflection keeps past and future apart: the Born shadow's cross term in the reflection sectors
 ================================================================================================
-experiments/BORN_RULE_SHADOW.md splits rho(t) of a Z-dephased chain at the rate Σγ into a slow
+experiments/foundations/BORN_RULE_SHADOW.md splits rho(t) of a Z-dephased chain at the rate Σγ into a slow
 part (the past) and a fast part (the rest) and reads the purity cross term 2·Tr(rho_slow·rho_fast).
 Books: H = J Σ_bonds (XX + YY + Δ·ZZ) with Pauli matrices and uniform bonds, and the dissipator
 γ Σ_l (Z_l rho Z_l − rho), so a coherence |i><j| decays at 2γ times the number of sites where i
@@ -9,7 +9,7 @@ and j differ (as in simulations/born_rule_shadow.py). At N = 3 on the open chain
 chain's reflection symmetry (R rho R = rho, R the site reversal 0 <-> 2, F71's spatial mirror)
 carries no cross term at any time exactly when (4 − Δ²)·J² > γ² (for J ≠ 0). This script gates
 the exact premises of that statement and of its companions, and prints numerical readings beside
-them (experiments/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md).
+them (experiments/mirror/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md).
 
 Exact part (sympy, symbolic in J, γ and a real Δ; every check is an identity and can fail):
   E1  of the sixteen joint-popcount blocks (p, q) only (1,1), (2,2), (1,2), (2,1) carry more than

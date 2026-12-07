@@ -1,5 +1,5 @@
 """The decoder and the front: one bond defect, read through two kinds of carrier
-(experiments/THE_DECODER_AND_THE_FRONT.md). The second route beside the C# readings in compute/MirrorWorld
+(experiments/dynamics/THE_DECODER_AND_THE_FRONT.md). The second route beside the C# readings in compute/MirrorWorld
 (WalkTime.Letters / Decode / DecodeOne / TrajectoryLetters, run mode `walk decode`, pinned in WalkTimeTests):
 this script propagates the single-excitation block exactly (one matrix exponential per time step) where the
 C# runs the Cone's RK4, so the two meet only through the physics.
@@ -9,7 +9,7 @@ The block: open XY chain, hopping J on the bonds (the Pauli convention H = J * s
 point). A letter is the derivative of a reading with respect to one bond's delta (J_b = J (1 + delta)).
 
   [1] the arrival letters of a site-0 seed (relative threshold 0.2 of the clean per-site peak, as in
-      experiments/COUPLING_DEFECT_WALK_TIME_STEP.md), N = 3..10: worst signed cos, smallest singular value;
+      experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md), N = 3..10: worst signed cos, smallest singular value;
       the DefectDecoder's confuser at N = 5; every bond at once at N = 5 and 8, and the half-delta law.
   [2] the same observable for every carrier, the whole population trajectory (every site, t = 0.25..20):
       stationary eigenmodes, a mirror-broken mode superposition, mirror-even localized carriers, the site seed.

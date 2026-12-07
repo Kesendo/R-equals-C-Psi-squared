@@ -2,7 +2,7 @@
 the orthogonal jet nu_q -- the two are DIFFERENT invariants (F89 beta-exotic arc).
 
 Companion gate for the "second gauge-free equivalent" paragraph of
-experiments/F89_BETA_EXOTIC_GENERICITY.md (the Hermitian Krein pencil
+experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md (the Hermitian Krein pencil
 Q(lambda, q) = T(A - lambda) + iq*T*K = T(L(q) - lambda)). Asserts, from below:
 
   T1  L(q) is T-selfadjoint (T L T = L^dagger) and Q is Hermitian for real (lambda, q);

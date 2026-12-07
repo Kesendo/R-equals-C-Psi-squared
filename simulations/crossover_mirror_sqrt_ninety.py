@@ -2,7 +2,7 @@
 """The crossover mirror is the canonical Π turned by √(NinetyDegreeMirror).
 
 This locks down the angle-branch reading of the XZ+YZ / ZX+ZY locality result
-(experiments/PI_OPERATOR_ENTANGLEMENT.md). The local mirror found there, the continuous
+(experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md). The local mirror found there, the continuous
 per-site map M with Π = M^⊗N, is not new structure: it sits on the framework's Pi2-Z₄
 rotational axis (NinetyDegreeMirrorMemoryClaim / F91), at the 45° point the discrete Z₄
 skips.

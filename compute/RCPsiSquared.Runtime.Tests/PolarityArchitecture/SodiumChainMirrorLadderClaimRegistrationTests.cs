@@ -37,7 +37,7 @@ public class SodiumChainMirrorLadderClaimRegistrationTests
     {
         var c = Default().Get<SodiumChainMirrorLadderClaim>();
         Assert.StartsWith("F167: the sodium chain", c.DisplayName);
-        Assert.StartsWith("experiments/THE_SODIUM_CHAIN.md", c.Anchor);
+        Assert.StartsWith("experiments/nmr/THE_SODIUM_CHAIN.md", c.Anchor);
     }
 
     [Fact]

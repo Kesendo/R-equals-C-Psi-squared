@@ -103,7 +103,7 @@ public class Pi2I4MemoryLoopClaimTests
     [Fact]
     public void CanonicalPowers_MatchPiOperatorEigenvaluesFromErrorCorrectionPalindromeMarch2026()
     {
-        // experiments/ERROR_CORRECTION_PALINDROME.md (March 19, 2026) reports:
+        // experiments/mirror/ERROR_CORRECTION_PALINDROME.md (March 19, 2026) reports:
         //   "The Π operator has eigenvalues {+1, -1, +i, -i}, each with multiplicity 16."
         //   "This means Π⁴ = I (fourth-order, not second-order). The 64-dimensional
         //    Pauli space decomposes into four 16-dimensional sectors."

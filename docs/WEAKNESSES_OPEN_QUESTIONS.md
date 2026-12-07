@@ -56,7 +56,7 @@ interpretation of what it measures was wrong.
 
 **3. The 33:1 coherence ratio (refuted).** On Bell+ it holds in neither
 set-up: proper Lindblad simulations over 21 splits of a fixed noise budget
-give identical dynamics ([Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md)
+give identical dynamics ([Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md)
 §9), and the retired tool's own comparison, γ on both sites against γ on
 one, gives δ = −0.111 against −0.074 at γ = 0.1, t = 1
 ([Mediator as Quantum Transistor](../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md) §2.3).
@@ -146,7 +146,7 @@ superconducting devices, with accuracies that depend strongly on the
 specific test. Independent physical platforms and direct Concurrence
 tomography are still missing.
 
-See [Cockpit Scaling](../experiments/COCKPIT_SCALING.md),
+See [Cockpit Scaling](../experiments/dynamics/COCKPIT_SCALING.md),
 [IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md).
 
 ### 4. The natural variable u has no interpretation
@@ -169,7 +169,7 @@ independent information beyond that real recurrence remains untested.
 Any complex-plane extension must use the separately defined CΨ_com;
 non-symmetric states or non-Z dephasing do not by themselves make the
 original CΨ complex. See
-[Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md)
+[Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md)
 §8, "Active Weakness #4 (the natural variable u)".
 
 ### 5. Sacrifice-zone formula has known limitations
@@ -199,8 +199,8 @@ longer lifetime, protected end-to-end transfer, or optimality. One Torino run
 shows a smaller but positive contrast at its five tested time points; it is
 not a replication claim.
 
-See [Resonant Return](../experiments/RESONANT_RETURN.md),
-[Cockpit Universality](../experiments/COCKPIT_UNIVERSALITY.md).
+See [Resonant Return](../experiments/gamma/RESONANT_RETURN.md),
+[Cockpit Universality](../experiments/dynamics/COCKPIT_UNIVERSALITY.md).
 
 ---
 
@@ -210,10 +210,10 @@ These were once on the active list. They have since been answered.
 
 | Weakness | Resolution |
 |---|---|
-| N-Scaling Barrier | Resolved: crossing is local to entangled pairs. See [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) |
-| Gravitational invariance | Scoped result retained in [Gravitational Invariance](../experiments/GRAVITATIONAL_INVARIANCE.md): the Bell+ Lindblad runs exhibit the stated dimensionless rate/time scaling. The interpretation of γ as gravitational field strength or a GR metric coefficient is retired there. |
+| N-Scaling Barrier | Resolved: crossing is local to entangled pairs. See [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) |
+| Gravitational invariance | Scoped result retained in [Gravitational Invariance](../experiments/crossing/GRAVITATIONAL_INVARIANCE.md): the Bell+ Lindblad runs exhibit the stated dimensionless rate/time scaling. The interpretation of γ as gravitational field strength or a GR metric coefficient is retired there. |
 | Spectral boundaries | Scoped result: for the uniform-Z Heisenberg chain above Q*_gap(N), the generic band has min 2γ and max 2(N−1)γ; the kernel and XOR drain lie outside it. The identity Re(λ) = −2γ⟨n_XY⟩ is broader than those edge formulas. See [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md) |
-| Why factor 2 | Resolved within the F8 scope: for local Z-dephasing instances with Σγ > 0 satisfying the F1 palindromizer hypotheses whose spectrum reaches both endpoints, it is the ratio of the full range (0 to 2Σγ) to the centre (Σγ), not a ratio between two sets of modes. See [Absorption Theorem](proofs/PROOF_ABSORPTION_THEOREM.md) §4.4 and [Standing Waves](../experiments/FACTOR_TWO_STANDING_WAVES.md) Result 3 |
+| Why factor 2 | Resolved within the F8 scope: for local Z-dephasing instances with Σγ > 0 satisfying the F1 palindromizer hypotheses whose spectrum reaches both endpoints, it is the ratio of the full range (0 to 2Σγ) to the centre (Σγ), not a ratio between two sets of modes. See [Absorption Theorem](proofs/PROOF_ABSORPTION_THEOREM.md) §4.4 and [Standing Waves](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md) Result 3 |
 | Spectral gap | Resolved above Q*_gap(N): 2γ = one absorption quantum, the cost of a single X/Y Pauli factor. Below the threshold the gap is Zeno-suppressed and the theorem supplies no lower bound, its Q → 0 end being D06's asymptote, the leading term of the gap at every N ([the Zeno end](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end)); see [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md) §4.3 |
 | IBM hardware | Resolved as far as one qubit reaches: on Q52 the Absorption Theorem ratio is 1.03, the consistency of two fits to one decay (the rate ladder needs N ≥ 2). The apparent fringes are the echo-versus-free-decay baseline mismatch plus a qubit-frame detuning (−5.7 kHz as the alias nearest zero), not cavity resonances. See [IBM Fringes + Absorption](../experiments/hardware/IBM_ABSORPTION_THEOREM.md) |
 
@@ -241,8 +241,8 @@ These could be answered with the code and hardware we already have.
    two-sector states, F58/F59 already derive the state-dependent local
    prefactor from sector weights; the open extension is the general
    multi-sector case and the genuinely post-crossing timescale.
-   See [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md),
-   [Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md) (Section 6).
+   See [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md),
+   [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Section 6).
 
 2. **Formula optimality:** Is single-edge sacrifice provably optimal?
    Could multi-site sacrifice beat it at large N?
@@ -272,7 +272,7 @@ Under that uniform-rate specialization, the decay-rate identity is
 α = 2γ⟨n_XY⟩. For a nonuniform rate profile the theorem uses the
 site-weighted sum instead. Its linearity in the rates follows from the
 dissipator; it is not a mass-energy relation.
-See [Absorption Theorem Discovery](../experiments/ABSORPTION_THEOREM_DISCOVERY.md).
+See [Absorption Theorem Discovery](../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md).
 
 On IBM hardware (Q52 tomography): the Absorption Theorem ratio is 1.03,
 the consistency of two fits to one decay (at N = 1 the dephasing rate is
@@ -294,11 +294,11 @@ These need mathematics or computational methods we have not built yet.
    linearization variable, not a dynamical one. Whether u behaves
    differently after an explicitly defined complex extension is an open
    question; that extension is CΨ_com, not the original real CΨ. See
-   [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md).
+   [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md).
 
 5. **Cockpit scaling beyond N=11:** Does the first-three-PC cumulative
    coverage remain high at N=50-100? Does n95 grow linearly or saturate for
-   dense topologies? The N=5-11 baseline is in [Cockpit Scaling](../experiments/COCKPIT_SCALING.md).
+   dense topologies? The N=5-11 baseline is in [Cockpit Scaling](../experiments/dynamics/COCKPIT_SCALING.md).
 
 6. **Non-Markovian noise:** Does the cockpit framework hold under
    colored noise (noise whose strength depends on frequency, unlike white noise which is flat), 1/f spectra, or TLS coupling?

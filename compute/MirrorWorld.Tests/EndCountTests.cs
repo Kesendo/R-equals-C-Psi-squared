@@ -13,7 +13,7 @@ namespace MirrorWorldTests;
 //     moves under a common scale;
 //   - the registry and the claim: the canonical chain holds N + 1 at both ends (F158 section (f2),
 //     PalindromeTwoEndCountClaim.CanonicalChainCount);
-//   - experiments/THE_PALINDROME_AS_A_COLOURING.md: stage E's sum, the defect cascade and its Tr(H^2 A)
+//   - experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md: stage E's sum, the defect cascade and its Tr(H^2 A)
 //     = 8 eps, the SWAP row outside the anticommuting-sum grammar, the non-commuting-jump row, and the
 //     golden router's colours;
 //   - Router's own frame and MirrorGroup's own R, read off those objects.
@@ -1054,7 +1054,7 @@ public class EndCountTests
 
     // ---- the contrast: one- and two-letter bonds at distinct magnitudes ----
 
-    // The anticommuting-sum census of experiments/THE_PALINDROME_AS_A_COLOURING.md ("The census"): bonds
+    // The anticommuting-sum census of experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md ("The census"): bonds
     // of one letter set, bond weight 100, fields at F138's committed magnitudes 30, 22, 41 (one per site,
     // positive), every dephasing and field pattern. The palindromic rows the colouring does not reach are
     // F138's own rejected-palindrome counts on P3, 62 at a one-letter bond and 22 at a two-letter bond.

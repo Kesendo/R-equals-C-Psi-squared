@@ -1,4 +1,4 @@
-"""The sodium nucleus layer by layer: experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md drawn as stacked filters.
+"""The sodium nucleus layer by layer: experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md drawn as stacked filters.
 
 Spin 3/2 is two qubits; the quadrupolar jumps are the Pauli strings ZZ, ZX, ZY, XI, YI (Gamma0..Gamma4) at rates
 3J0/2, 3J1/2, 3J1/2, 3J2/2, 3J2/2. Each jump is a layer that lights the strings it anticommutes with and charges them

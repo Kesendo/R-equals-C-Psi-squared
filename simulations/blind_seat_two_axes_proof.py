@@ -1,7 +1,7 @@
 """Why the crack axis and the anisotropy axis carry one seat-blindness locus, and at odd N one count.
 
 Companion proof: docs/proofs/PROOF_BLIND_SEAT_TWO_AXES.md
-Companion page:  experiments/THE_BLIND_SEAT_ON_THE_ROAD.md  (whose section (c) and whose open
+Companion page:  experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md  (whose section (c) and whose open
                  item 1 this closes: the locus in blocks L to T, the count in block K, the
                  index on that count in block S, and the two constants of the proof's sections
                  (g) and (h) in block W)
@@ -1606,7 +1606,7 @@ def gate_K():
 #
 # The sign law itself is NOT new here and the file does not claim it: R*psi_k = (-1)^(k+1)*psi_k
 # is owned for the uniform chain's own comb in PROOF_COLLISION_GAP_ODD_ORDERS (b), in
-# experiments/SLOW_MODE_R_PARITY.md, and typed as MirrorWorld's Formulas.F71_ReflectionParity.
+# experiments/spectral/SLOW_MODE_R_PARITY.md, and typed as MirrorWorld's Formulas.F71_ReflectionParity.
 # What is read here is that it TRANSPORTS to the node comb, whose modulus N_node = |N-1-2j| is at
 # most N-1 and so never the chain's N+1 (arithmetic, not a gate: an earlier build asserted it as
 # one and no input could have reddened it), and what that transport buys is the k-index on b_E and

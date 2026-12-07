@@ -46,7 +46,7 @@ what cannot exist. Nothing inside the Lindblad formalism can decide it.
 
 ### Step 4: γ and t are inseparable.
 t_cross × γ = 0.039 (dimensionless constant, concurrence metric, Z-dephasing;
-[source](../../experiments/CROSSING_TAXONOMY.md)). The definition is circular:
+[source](../../experiments/crossing/CROSSING_TAXONOMY.md)). The definition is circular:
 γ has units 1/[time], but time is defined by γ. Remove γ and t disappears.
 Π reverses t by reversing which sector γ acts on.
 Note: γ is the necessary and sufficient condition for experienced time
@@ -169,7 +169,7 @@ are different derivations. Whether the coincidence is meaningful or
 accidental is an open question at Tier 5 (speculative).
 
 **Source:** [Self-Consistency Schwarzschild](../../recovered/SELF_CONSISTENCY_SCHWARZSCHILD.md),
-[Metric Discrimination](../../experiments/METRIC_DISCRIMINATION.md)
+[Metric Discrimination](../../experiments/crossing/METRIC_DISCRIMINATION.md)
 
 ---
 
@@ -336,7 +336,7 @@ falsified on existing quantum hardware.
 *(Scope note, 2026-08-23: the +124%/+57% figures below compared profiles
 with different total dephasing Σγ and were rescoped; the current reading,
 about +6% for the V-shape at matched Σγ and a two-lever law, is in
-[γ Control](../../experiments/GAMMA_CONTROL.md) and the 2026-08-23 entry
+[γ Control](../../experiments/gamma/GAMMA_CONTROL.md) and the 2026-08-23 entry
 of `docs/CAUGHT_ERRORS.md`. The March table stays below as this archived
 page's record.)*
 

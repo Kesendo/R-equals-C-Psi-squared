@@ -58,7 +58,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// not Pi2-anchored.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F89 (line 2436) +
-/// <c>experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> +
+/// <c>experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> +
 /// <c>simulations/bond_isolate_compare_n7.py</c> +
 /// <c>simulations/bond_isolate_long_range_verify.py</c> +
 /// <c>simulations/bond_isolate_topology_classes_n7.py</c> +
@@ -197,7 +197,7 @@ public sealed class F89TopologyOrbitClosure : Claim
         : base("F89 topology orbit closure: S(t) for ρ_cc + uniform-J multi-bond XY depends only on the S_N-orbit of the bond set; for chain-restricted B, orbit = topology class (sorted multiset of connected-path-lengths)",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F89 + " +
-               "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
+               "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "simulations/bond_isolate_compare_n7.py + " +
                "simulations/bond_isolate_long_range_verify.py + " +
                "simulations/bond_isolate_topology_classes_n7.py + " +

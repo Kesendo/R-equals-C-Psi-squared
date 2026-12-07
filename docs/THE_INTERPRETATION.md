@@ -169,9 +169,9 @@ still a product (local) operator: a single uniform per-site unitary M
 (M² = −I), the same on every site. (These two were reported in March as
 non-local with Bell-state structure; that was an artifact of the
 discrete-only search and the degenerate eigenvector-pairing construction,
-corrected 2026-06-02. See [Pi Operator Entanglement](../experiments/PI_OPERATOR_ENTANGLEMENT.md).)
+corrected 2026-06-02. See [Pi Operator Entanglement](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md).)
 
-See: [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md),
+See: [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md),
 [The Mirror That Looked Non-Local](../hypotheses/THE_BOOT_SCRIPT.md)
 
 **Centered structural mirror (Tier 1):** In the rescaled frame
@@ -193,7 +193,7 @@ eigenspace at -lambda-2Σγ, preserving algebraic multiplicity. A numerical
 pairing of individual eigenvectors is basis-dependent inside degenerate
 eigenspaces and is not the theorem.
 
-See: [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)
+See: [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 
 **Where it breaks (March 19, Tier 1):** The palindrome requires a balanced
 per-site split between immune and decaying Pauli operators. Z-dephasing
@@ -212,7 +212,7 @@ one rate is zero (dephasing along at most two Pauli axes). Three axes on one
 site break it under every Hamiltonian; the two-axis half depends on H, and a
 field along either noise axis breaks it ([F158](proofs/PROOF_PALINDROME_TWO_END_COUNT.md)).
 
-See: [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md)
+See: [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md)
 
 ---
 
@@ -239,7 +239,7 @@ eigenvector expansion is not retained as state weight: a non-normal
 Liouvillian has no orthonormal right eigenbasis, and degeneracies make an
 individual-vector assignment non-unique.
 
-See: [Direct Pauli-observable traces](../experiments/STANDING_WAVE_ANALYSIS.md)
+See: [Direct Pauli-observable traces](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)
 
 ---
 
@@ -320,9 +320,9 @@ the endpoint eigenspace's share of operator space vanishes as `(N+1)/4^N`.
 Neither statement is a prepared-state probability or a proved Gaussian limit
 for the interacting Liouvillian eigenvalue rates.
 
-See: [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md),
-[V-Effect](../experiments/V_EFFECT_PALINDROME.md),
-[N Infinity](../experiments/N_INFINITY_PALINDROME.md)
+See: [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md),
+[V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md),
+[N Infinity](../experiments/mirror/N_INFINITY_PALINDROME.md)
 
 ---
 
@@ -353,8 +353,8 @@ classification:
   algebra, and therefore any BDI/CI/other class label, is OPEN. The global
   finite-N pooled spacing statistics cannot supply that missing classification
   and do not prove integrability.
-  See [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md)
-  and [Random Matrix Theory](../experiments/RANDOM_MATRIX_THEORY.md).
+  See [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md)
+  and [Random Matrix Theory](../experiments/spectral/RANDOM_MATRIX_THEORY.md).
 
 Roberts-Lingenfelter-Clerk hidden TRS (PRX Quantum 2021) is a close comparison:
 it supplies a known hidden-time-reversal framework for open systems, while the
@@ -426,7 +426,7 @@ classification alphabet has four profiles and 100% accuracy in that finite
 sample. The rank also survives a palindrome-breaking control, so the
 palindrome organizes the reading but is not established as its cause.
 
-See: [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md)
+See: [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 
 **The concentrator formula (March 24).** The SVD analysis of the
 palindromic response matrix revealed that mode 2 (edge-hot, center-cold)
@@ -477,7 +477,7 @@ DD. The registered concentrator result is a site contrast on IBM Kingston: a
 dephasing sink on the payload's own site costs it coherence, and the same
 dose two sites away does not (≈ 5.8σ in sign, the magnitude off its band).
 
-See: [Resonant Return](../experiments/RESONANT_RETURN.md)
+See: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md)
 
 ---
 
@@ -518,7 +518,7 @@ measurement on the proposed substrate.
 20. Concentrator formula: 139-360× in peak created Sum-MI over a V-shaped profile at N = 5-9 in simulation, via spatial dephasing optimization (Section 8)
 21. V-Effect: specified coupling and frequency-bin protocols change their
     finite counts; the numbers are not model-independent created modes or a
-    cross-level mechanism. See [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md).
+    cross-level mechanism. See [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md).
 22. Energy Partition: removing zero roots from the tested quantum spectra leaves their mirror partners unmatched. The resulting decay-rate ratio is a filtered-spectrum diagnostic, not a universal separation of signal and noise or a neural law. See [Energy Partition](../hypotheses/ENERGY_PARTITION.md).
 23. The neural palindrome Q·J·Q + J + 2sI = 0 requires one involutive permutation Q, one scalar s, and both the diagonal and effective-weight conditions of F36. Constructed networks pass; exact pairing can coexist with oscillation or instability. The full committed C. elegans chemical model fails the support condition. See [Neural Palindrome](neural/ALGEBRAIC_PALINDROME_NEURAL.md).
 24. Hydrogen-bond model: a stipulated two-level |L⟩/|R⟩ proton model can
@@ -642,7 +642,7 @@ Key milestones:
 [The Qubit as Necessary Foundation](QUBIT_NECESSITY.md)*
 
 *For the concentrator formula, see
-[Resonant Return](../experiments/RESONANT_RETURN.md)*
+[Resonant Return](../experiments/gamma/RESONANT_RETURN.md)*
 
 *For the full notation reference, see
 [Glossary](../docs/GLOSSARY.md)*

@@ -1,7 +1,7 @@
 """
 The log-coherence traces of February 19 in the retired tool's own reading, and exactly
 =====================================================================================
-experiments/ALGEBRAIC_EXPLORATION.md (Finding 1, and the slope spread of lambda among its rejected
+experiments/crossing/ALGEBRAIC_EXPLORATION.md (Finding 1, and the slope spread of lambda among its rejected
 findings) and docs/historical/CORE_ALGEBRA.md §11 report
 rate ratios gamma_eff/gamma_base of xi = ln(Psi) from four runs of the retired delta_calc MCP tool
 (its source is kept outside the repo and is transcribed here, not imported), and a fifth run under

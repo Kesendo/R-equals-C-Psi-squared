@@ -1,6 +1,6 @@
 """The cooled XY triangle at flux pi/2: the mirror reverses the arrow, and where it cannot be undone.
 
-Gates for experiments/THE_PALINDROME_WITHOUT_A_CARRIER.md. Under cooling alone (sigma^- on every site, no
+Gates for experiments/mirror/THE_PALINDROME_WITHOUT_A_CARRIER.md. Under cooling alone (sigma^- on every site, no
 heating, no dephasing) the Liouvillian L0 of an XY ring with longitudinal fields is block-triangular in the joint
 popcount (p, q) of ket and bra: the feeding sigma^- rho sigma^+ steps (p, q) -> (p - 1, q - 1).
 

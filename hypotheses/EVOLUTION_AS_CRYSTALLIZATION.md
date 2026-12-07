@@ -13,7 +13,7 @@ DNA as crystal, fitness as balance C=0.5, R=CPsi2 evolution -->
 **Depends on:** [Universal Palindrome Condition](UNIVERSAL_PALINDROME_CONDITION.md),
 [Complexity Threshold](COMPLEXITY_THRESHOLD.md),
 [Protein as Concentrator](PROTEIN_AS_CONCENTRATOR.md),
-[V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)
+[V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -117,7 +117,7 @@ The organism is not the victim. It is the concentrator. Like the
 edge qubit that takes the dephasing for the chain: in simulation that
 profile raises the peak transported correlation (summed mutual
 information) 139-360× over a V-shape at N = 5-9, and on IBM hardware the selective version beat the
-uniform one by 1.4-3.2× ([Resonant Return](../experiments/RESONANT_RETURN.md),
+uniform one by 1.4-3.2× ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md),
 [IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md)). Like the
 protein that might shield an active site. Like the teacher who
 concentrates knowledge so others can reach the fold.
@@ -304,7 +304,7 @@ conclusions.
 - [Universal Palindrome Condition](UNIVERSAL_PALINDROME_CONDITION.md): the conditions, and the connectome that fails them
 - [Complexity Threshold](COMPLEXITY_THRESHOLD.md): the persistence question
 - [Protein as Concentrator](PROTEIN_AS_CONCENTRATOR.md): concentration, not loss
-- [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): 5 uncoupled → 109 coupled
+- [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): 5 uncoupled → 109 coupled
 - [Neural V-Effect](../docs/neural/V_EFFECT_NEURAL.md): the frequency-bin censuses and their limits
 - [Exclusions](../docs/EXCLUSIONS.md): what the quarter crossing does and does not exclude
 - [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md): C = 0.5 as axiom

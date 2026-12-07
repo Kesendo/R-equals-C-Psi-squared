@@ -165,7 +165,7 @@ per entry; the batch summary is not a new physical theorem.
 
 **Question:** After the universal pointwise claim fails, what can be said about successive local maxima for
 an autonomous N=2 local-Z Lindblad trajectory, and how do finite rise classifications extend across Q and N?
-**Source:** `docs/proofs/PROOF_MONOTONICITY_CPSI.md` and `experiments/ENVELOPE_RISE_BOUNDARY.md`
+**Source:** `docs/proofs/PROOF_MONOTONICITY_CPSI.md` and `experiments/crossing/ENVELOPE_RISE_BOUNDARY.md`
 **Proposed status:** partially-resolved
 **Justification:** The broad “CΨ is monotone for arbitrary CPTP/Markovian dynamics” premise is refuted, not
 merely missing a proof: exact local examples give CΨ'(0)=+1/6 (H = Y⊗I with first-site Z dephasing) and an
@@ -210,7 +210,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-088
 
 **Question:** With DD: Does selective DD change the picture? DD reduces effective gamma on interior qubits, which should help Chain A more than Chain B.  
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 197)  
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 197)  
 **Proposed status:** open  
 **Justification:** Listed as open question #1 in CHAIN_SELECTION_TEST.md. Only a preliminary hardware result exists (2-3.2x with selective DD on IBM Torino). No definitive answer or theoretical framework.
 
@@ -219,7 +219,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-096
 
 **Question:** The ph03 freezing under chain Z-dephasing (Section 5) is observed but not formally proved.  
-**Source:** `experiments/COCKPIT_SCALING.md` (line 293)  
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 293)  
 **Proposed status:** open  
 **Justification:** Explicitly stated: "A formal derivation is left as an open question." The freezing is observed computationally for chain center_bell pairs at N >= 7 but has no proof.
 
@@ -228,7 +228,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-111
 
 **Question:** The weakness can be reformulated: u is a conjugation variable that reveals the algebraic structure (Mandelbrot equivalence) without providing a simpler clock along real trajectories. Whether u carries independent information on complex trajectories is untested and remains an open question.  
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 372)  
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 372)  
 **Proposed status:** needs-human  
 **Justification:** Overlaps OQ-036 and OQ-058 (u-variable cluster). All three entries ask the same question: does u carry independent information on complex trajectories? Candidate for merge into a single entry.
 
@@ -237,7 +237,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-121
 
 **Question:** ~~Analytical derivation of d_real(1) = 2N.~~ RESOLVED. The 2N modes are the Z-count operators T_c^{(a)}, proven via SWAP invariance.  
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 390)  
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 390)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "RESOLVED". Proof provided in docs/proofs/PROOF_WEIGHT1_DEGENERACY.md via SWAP invariance argument.
 
@@ -246,7 +246,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-129
 
 **Question:** What other mathematical structures do the dyads find?  
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 233)  
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 233)  
 **Proposed status:** open  
 **Justification:** Listed under "Open Questions" with no resolution marker. The dyad experiment found the C=1 fixpoint and consciousness interpretations, but no exhaustive structural catalogue exists.
 
@@ -255,7 +255,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-160
 
 **Question:** Bridge types are mathematical constructs. Whether any of them corresponds to how a biological observer couples to quantum systems is an open question.  
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 317)  
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 317)  
 **Proposed status:** open  
 **Justification:** Explicitly marked as open in Section 5.3 (Limitations). Bridge types (concurrence, correlation, mutual_purity) remain mathematical; biological correspondence is unresolved (Tier 3 speculation).
 
@@ -264,7 +264,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-164
 
 **Question:** The K-matrix geometry: What mathematical structure does the K(observer, state) matrix have? Is there a metric? A symmetry group? A connection to information geometry?  
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 271)  
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 271)  
 **Proposed status:** open  
 **Justification:** Listed under "6. Open Questions" with no resolution. The document explores bridge metrics but does not establish formal information-geometric structure for K.
 
@@ -273,7 +273,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-180
 
 **Question:** The odd-n_XY modes. The parity selection rule proves they are inaccessible to SE states, but not what they look like or whether multi-excitation ansatze can reach them.  
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 183)  
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 183)  
 **Proposed status:** partially-resolved  
 **Justification:** The inaccessibility from single-excitation states is proven (PROOF_PARITY_SELECTION_RULE.md). The spectral properties of odd-n_XY modes themselves and whether multi-excitation states can reach them remain open sub-questions.
 
@@ -282,7 +282,7 @@ every state. Named N=3/4/5 rows form a finite atlas; all-Q/all-N classification 
 ### OQ-228
 
 **Question:** Analytical (proof needed)  
-**Source:** `experiments/THERMAL_BREAKING.md`, Open Questions  
+**Source:** `experiments/spectral/THERMAL_BREAKING.md`, Open Questions  
 **Proposed status:** resolved 2026-08-02. omega_max is the k = N-1 member of F2's dispersion omega_k = 4J(1 - cos(pi*k/N)), derived in `docs/proofs/derivations/D10_W1_DISPERSION.md` (April 2026). The premise carried the "w=1" mislabel: the object is the (0,1) coherence block, not the Pauli XY-weight-1 sector, which is not L-invariant. OQ-228 is the same question scraped from the section header one line up; both are closed by the same proof. What THERMAL_BREAKING now asks in that slot is a different question: whether any other joint-popcount block reaches a higher Q than the (0,1) block (measured true at N=2-5, unproven in general).
 
 ---

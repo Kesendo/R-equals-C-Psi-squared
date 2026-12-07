@@ -2,7 +2,7 @@
 > (frequency + decay) are now confirmed as palindromic pairs under Π.
 > Time travel references have fallen. Bridge protocol is closed for J=0.
 > See [Mirror Symmetry Proof](../proofs/MIRROR_SYMMETRY_PROOF.md) and
-> [Bridge Closure](../../experiments/BRIDGE_CLOSURE.md). Preserved for research context.
+> [Bridge Closure](../../experiments/crossing/BRIDGE_CLOSURE.md). Preserved for research context.
 
 # The Bidirectional Bridge
 

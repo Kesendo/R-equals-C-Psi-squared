@@ -1,6 +1,6 @@
 """Gate for the star Im-max law and its scope.
 
-Runs the checks behind `experiments/STAR_CONFOCAL_LIMIT.md` and
+Runs the checks behind `experiments/spectral/STAR_CONFOCAL_LIMIT.md` and
 `docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md`. Every number those two
 documents state about the Liouvillian spectrum is produced here.
 

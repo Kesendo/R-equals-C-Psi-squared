@@ -26,7 +26,7 @@ public class F95AngleAtQuadraticZeroTests
         Assert.Equal(Math.PI / 3.0, BuildClaim().ThetaGeneral(c, b), precision: 14);
     }
 
-    // experiments/BOUNDARY_NAVIGATION.md's trajectory table prints CΨ to three decimals and θ to
+    // experiments/crossing/BOUNDARY_NAVIGATION.md's trajectory table prints CΨ to three decimals and θ to
     // one; θ steepens toward ¼, so only the rows away from the boundary are reproducible from the
     // printed CΨ within the 0.1° of the printed θ (the t = 0.7 row, CΨ = 0.254, is not).
     [Theory]

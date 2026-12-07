@@ -12,7 +12,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Proven in docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md.
 ///
 /// Empirically (EQ-024 2026-04-28): F71-eigenstate receivers are capacity-optimal at odd N,
-/// capacity-suboptimal at even N. See experiments/J_BLIND_RECEIVER_CLASSES.md.
+/// capacity-suboptimal at even N. See experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
 /// </summary>
 public static class ChainMirror
 {

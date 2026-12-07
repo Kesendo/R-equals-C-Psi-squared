@@ -10,7 +10,7 @@ using Xunit.Abstractions;
 namespace RCPsiSquared.Core.Tests.F89PathK;
 
 /// <summary>The typed registry of (1,2)-block count-change loci used by the shell census
-/// (gate RealSeedCensusTests / SLOW_SEEDCENSUS; table in experiments/F89_PATH_K_DIABOLIC.md), with the
+/// (gate RealSeedCensusTests / SLOW_SEEDCENSUS; table in experiments/spectral/F89_PATH_K_DIABOLIC.md), with the
 /// classification it records recomputed from below at an N=11 locus, where it stands without a
 /// certificate.</summary>
 public class RealDefectiveSeedsTests

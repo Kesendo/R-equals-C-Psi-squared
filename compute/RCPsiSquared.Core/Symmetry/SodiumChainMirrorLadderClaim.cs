@@ -3,7 +3,7 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F167, the sodium chain (Tier 1 derived, <c>experiments/THE_SODIUM_CHAIN.md</c>): n spins
+/// <summary>F167, the sodium chain (Tier 1 derived, <c>experiments/nmr/THE_SODIUM_CHAIN.md</c>): n spins
 /// 3/2, each a qubit pair (|3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ = |00⟩, |01⟩, |10⟩, |11⟩) relaxing by its
 /// own field gradient, per nucleus H_k = ω_Q,k·T₂₀ + ω_k·I_z and the jumps ZZ at 3J₀,k/2, ZX and ZY
 /// at 3J₁,k/2, XI and YI at 3J₂,k/2 (<see cref="Spin32QuadrupolarMirrorsClaim"/>), coupled by a real
@@ -53,7 +53,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Adjacency the page names and leaves open: the lemma's kept part is the dark remainder of
 /// the corner-shift row of <c>docs/THE_ONE_SQUARE.md</c> §9, F137's kept jump, and MirrorWorld's
 /// GammaFold gain turn read on the J₀ channel alone; the ladder and the sharp/blurred split are the
-/// blockwise centres of <c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c> in another
+/// blockwise centres of <c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c> in another
 /// dissipator; the hulls K_m and U_m are the construction of F157's blind subspace. Whether one
 /// statement holds them is not decided, and no typed edge joins them here.</para>
 ///
@@ -98,7 +98,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
             "global mirror, while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung",
             Tier.Tier1Derived,
-            "experiments/THE_SODIUM_CHAIN.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
+            "experiments/nmr/THE_SODIUM_CHAIN.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
         Nucleus = nucleus ?? throw new ArgumentNullException(nameof(nucleus));
         TwoEndCount = twoEndCount ?? throw new ArgumentNullException(nameof(twoEndCount));

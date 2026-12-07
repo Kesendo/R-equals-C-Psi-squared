@@ -20,7 +20,7 @@ public readonly record struct LocusCharacter(EpCharacter.EpKind Kind, int Algebr
 /// <see cref="Classified"/> is the numerical reading (null where none was taken), and
 /// <see cref="CharacterCertified"/> is true only where an exact certificate excludes the alternatives
 /// (N=5,7,9: the gcd-layer certificate puts every count drop on the simple layer A₁, where the
-/// simple-zero lemma forces a defective EP2; experiments/F89_BETA_EXOTIC_GENERICITY.md). A locus can be
+/// simple-zero lemma forces a defective EP2; experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md). A locus can be
 /// classified and uncertified at once, which is what every N=11 entry is.
 /// RParity = the residual sector whose real-root count jumped (+1 R-even, −1 R-odd). LambdaA is the
 /// recorded 4-decimal value; census runs REFINE both q* and λ_A from the (1,2) block spectrum before
@@ -32,7 +32,7 @@ public readonly record struct RealSeed(
 
 /// <summary>The recorded real count-change loci, N = 5..11 (source: the PT-break count-change census,
 /// PathKMonodromyScout.FindRealDefectiveByCountChange, gates RealSeedCensusTests / SLOW_SEEDCENSUS;
-/// the table lives in experiments/F89_PATH_K_DIABOLIC.md). Census window q ∈ [0.2, 3]. Every one of the
+/// the table lives in experiments/spectral/F89_PATH_K_DIABOLIC.md). Census window q ∈ [0.2, 3]. Every one of the
 /// 26 is classified a defective EP2 (the census's AT-aware defective-anywhere reading at each count
 /// change, and a Riesz-compression reading at the refined locus: nullity 1 at alg 2, gap exponent ½);
 /// the N=5,7,9 seeds are certified as well, the nine N=11 loci are not (no exact layer certificate

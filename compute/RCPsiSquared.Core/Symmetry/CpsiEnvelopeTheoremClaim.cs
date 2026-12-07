@@ -98,7 +98,7 @@ public sealed class CpsiEnvelopeTheoremClaim : Claim
                "compute/RCPsiSquared.Diagnostics/Foundation/QuarterEnvelope.cs + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/EnvelopeTheoremWitness.cs + " +
                "compute/RCPsiSquared.Diagnostics.Tests/Foundation/EnvelopeBoundaryTests.cs + " +
-               "experiments/ENVELOPE_RISE_BOUNDARY.md")
+               "experiments/crossing/ENVELOPE_RISE_BOUNDARY.md")
     {
         F25 = f25 ?? throw new ArgumentNullException(nameof(f25));
         Quarter = quarter ?? throw new ArgumentNullException(nameof(quarter));

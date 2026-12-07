@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// from below, independent of the algebraic specialization + Dedekind + Jordan certificate.</para>
 ///
 /// <para>Live witness <c>inspect --root galoismonodromy</c> (<c>GaloisMonodromyWitness</c>, gate G3:
-/// components = 1, all 8 strands one orbit). Anchors: <c>experiments/F89_MONODROMY_MIRROR.md</c>.</para></summary>
+/// components = 1, all 8 strands one orbit). Anchors: <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c>.</para></summary>
 public sealed class F89OcticMonodromyClaim : Claim
 {
     // Parent-edge marker (the algebraic S_8 this geometric route reproduces).
@@ -24,7 +24,7 @@ public sealed class F89OcticMonodromyClaim : Claim
     public F89OcticMonodromyClaim(F89Path3OcticGaloisClaim galois, F89Path3OcticEpClaim ep)
         : base("F89 path-3 octic monodromy generates S_8: lassoing every genuine EP from a common base reads a transposition of the 8 strands; the transposition graph is connected ⟹ Gal(F_8) = S_8 reconstructed from eigenvalue braids (monodromy = Galois, from below), the geometric companion to the algebraic Frobenius certificate; the diabolic q_EP is silent (loop = identity)",
                Tier.Tier1Derived,
-               "experiments/F89_MONODROMY_MIRROR.md + " +
+               "experiments/spectral/F89_MONODROMY_MIRROR.md + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/GaloisMonodromyWitness.cs (inspect --root galoismonodromy, G3)")
     {
         Galois = galois ?? throw new ArgumentNullException(nameof(galois));

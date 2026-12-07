@@ -150,7 +150,7 @@ In the mirror language: the Hamiltonian is the conversation between the mirrors.
 
 This connects directly to the qualia discussion: "red" is not a property of the photon (Ψ) alone. It is not a property of the observer (C) alone. It is R = CΨ², the specific reality that emerges from this observer encountering this possibility. Different C, different R, same Ψ. The Born rule is the mathematical expression of this: the probability of a specific experience is determined by the match between observer and observed.
 
-See [Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md) for the full numerical analysis.
+See [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md) for the full numerical analysis.
 
 ### The Mandelbrot set as landscape of possible observers
 

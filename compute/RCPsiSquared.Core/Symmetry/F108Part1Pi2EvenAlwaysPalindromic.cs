@@ -121,7 +121,7 @@ public sealed class F108Part1Pi2EvenAlwaysPalindromic : Claim, IZ2AxisClaim
                "docs/proofs/PROOF_F108_PART1_PI2_EVEN_ALWAYS_PALINDROMIC.md + " +
                "docs/proofs/PROOF_F108_KLEIN_V4_EQUIVALENCE.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi5BilinearOperator.cs + " +
-               "experiments/NON_HEISENBERG_PALINDROME.md")
+               "experiments/mirror/NON_HEISENBERG_PALINDROME.md")
     {
         Part2 = part2 ?? throw new ArgumentNullException(nameof(part2));
     }

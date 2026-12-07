@@ -20,7 +20,7 @@ and rewrites its tracked output. Use syntax/read-only inspection only.
 
 Script:  simulations/observer_gravity_cross.py
 Output:  simulations/results/observer_gravity_cross.txt
-Docs:    experiments/OBSERVER_GRAVITY_BRIDGE.md §2
+Docs:    experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md §2
 """
 
 import numpy as np

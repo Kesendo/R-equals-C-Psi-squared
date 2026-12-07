@@ -176,7 +176,7 @@ The block-spectrum infrastructure (`JointPopcountSectorBuilder` + `LiouvillianBl
 ## Cross-references
 
 - Bond-disjointness (the substantive analytic content): [the Cross-Term Formula proof](PROOF_CROSS_TERM_FORMULA.md) (Lemma 3 + Corollary).
-- Algebraic origin of (B, D2) prefactors: [Operator-Level Rigidity Across the Cusp](../../experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md) "Algebraic origin" and "Topology generalisation" sections.
+- Algebraic origin of (B, D2) prefactors: [Operator-Level Rigidity Across the Cusp](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md) "Algebraic origin" and "Topology generalisation" sections.
 - γ-independence: [the non-uniform γ closure](PROOF_F1_NONUNIFORM_GAMMA.md).
 - Typed claim (verification record): [`F1GeneralTopologyVerifiedClaim`](../../compute/RCPsiSquared.Core/F1/F1GeneralTopologyVerifiedClaim.cs): fields `VerifiedNValues = {5, 6, 7, 8, 9}`, `ScaleUpToN = {5, 6, 7, 8, 9}`, `ScaleFrontierBlockedAtN = 10` with `ScaleFrontierBlockerReason` documenting the memory-pressure × parallelism frontier (the N=9 LP64 frontier was crossed 2026-05-19 via the MklDirect bridge), `NamedGraphsVerified = 23`, and `SpectrumMetricsDataFiles` listing the four N=8 JSON metric files plus `chain_N9.json`.
 - F1 master identity: [F1PalindromeIdentity](../../compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md).

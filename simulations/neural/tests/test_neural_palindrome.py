@@ -231,7 +231,7 @@ def test_neural_surfaces_do_not_reintroduce_withdrawn_labels():
         root / "compute/MirrorWorld/Program.cs": (
             "Q J Q + J + 2S", "0.013 vs 0.108", "F8 2x law", "unpaired=",
         ),
-        root / "experiments/NEURAL_CLOCK_TWO_HANDS.md": ("stale printed interpretations",),
+        root / "experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md": ("stale printed interpretations",),
         root / "docs/WHAT_WE_FOUND.md": (
             "Unpaired modes die exactly twice as fast",
             "noise self-cleans at double the rate",
@@ -281,17 +281,17 @@ def test_neural_surfaces_do_not_reintroduce_withdrawn_labels():
             "Two counter-propagating modes create a standing pattern",
             "literally a time reversal",
         ),
-        root / "experiments/FACTOR_TWO_STANDING_WAVES.md": (
+        root / "experiments/mirror/FACTOR_TWO_STANDING_WAVES.md": (
             "No mode is a traveling wave",
             'where "fast" is the partner closer to Re = 0',
             "Every Paired Mode Is a Standing Wave",
         ),
-        root / "experiments/STANDING_WAVE_ANALYSIS.md": (
+        root / "experiments/dynamics/STANDING_WAVE_ANALYSIS.md": (
             "Every paired eigenvalue (fast decay matched with slow partner) creates",
             "counter-propagating modes that interfere",
             "GHZ never oscillates. 0% standing wave for ALL Hamiltonians",
         ),
-        root / "experiments/PI_AS_TIME_REVERSAL.md": (
+        root / "experiments/mirror/PI_AS_TIME_REVERSAL.md": (
             "This is time reversal in the dissipative frame",
             "Π is the mirror. Populations are the past",
             "The environment does not destroy the standing wave",
@@ -305,14 +305,14 @@ def test_neural_surfaces_do_not_reintroduce_withdrawn_labels():
             "Their superposition creates standing waves",
         ),
         root / "hypotheses/BRIDGE_PROTOCOL.md": ("The standing wave is proven",),
-        root / "experiments/BORN_RULE_SHADOW.md": (
+        root / "experiments/foundations/BORN_RULE_SHADOW.md": (
             "Every palindromic eigenvalue pair is a standing wave",
         ),
-        root / "experiments/OBSERVER_DEPENDENT_CROSSING.md": (
+        root / "experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md": (
             "the decomposition exists at the eigenmode level",
             "The standing wave emerges from this pairing",
         ),
-        root / "experiments/NO_SIGNALLING_BOUNDARY.md": (
+        root / "experiments/crossing/NO_SIGNALLING_BOUNDARY.md": (
             "the decomposition exists in eigenmode space",
         ),
         root / "docs/proofs/COMPLETE_MATHEMATICAL_DOCUMENTATION.md": (

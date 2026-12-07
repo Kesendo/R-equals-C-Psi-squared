@@ -27,7 +27,7 @@ WHAT THIS SCRIPT SHOWS, and what it does NOT
   the reading below has something to point at, and NOT a measurement of a new
   conservation law.
 
-  Nor is the reading itself unprecedented. experiments/N_INFINITY_PALINDROME.md
+  Nor is the reading itself unprecedented. experiments/mirror/N_INFINITY_PALINDROME.md
   already says "the Hamiltonian shifts rates within palindromic pairs but never
   breaks the pairing", and hypotheses/README.md says the same of
   ZERO_IS_THE_MIRROR, which the horizon document lists as a dependency. What is

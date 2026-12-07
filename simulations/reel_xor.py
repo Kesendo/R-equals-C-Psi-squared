@@ -11,7 +11,7 @@ each system is one additive colour CHANNEL on a binned density of the centred sp
     XOR, the symmetric difference, where each molecule departs from the shared object.
 
 XOR is the dephasing's native operation: the light content the environment reads is
-popcount(i XOR j) (see experiments/XOR_SPACE.md), so asking "what is the XOR of these
+popcount(i XOR j) (see experiments/spectral/XOR_SPACE.md), so asking "what is the XOR of these
 reels" lands on the physics, not just the picture.
 
 Caveat (honest): the binning resolution is a representation choice; the qualitative split

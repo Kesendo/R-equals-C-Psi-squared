@@ -320,14 +320,14 @@ normalised as √γ(Z₁+Z₂)/√2 and √γ(X₁+X₂)/√2. Local dephasing i
 and the anti-correlated √γ(Z₁−Z₂)/√2 ([Absorption Theorem](PROOF_ABSORPTION_THEOREM.md) §2, the pair
 (Z₀ ± Z₁)/√2), and Bell+ is dark to the anti-correlated one, so on Bell+ the two runs agree; the same
 holds for X in the X basis. Without the 1/√2 the collective rate on Bell+'s coherence is 8γ
-([Noise Robustness](../../experiments/NOISE_ROBUSTNESS.md) Q1). Anti-correlated Z noise
+([Noise Robustness](../../experiments/crossing/NOISE_ROBUSTNESS.md) Q1). Anti-correlated Z noise
 `Z₁-Z₂` leaves Bell+ in a decoherence-free subspace. These finite and symmetry-specific facts do not
 classify all collective noise. One exact statement, on the coherence rather than on CΨ, reaches
 further. At N sites the analogue of Bell+'s coherence is the GHZ coherence |0…0⟩⟨1…1|, which is free
 of dephasing exactly when every row of the noise's Kossakowski matrix over the Z_k sums to zero (that
 matrix being positive semidefinite, the covariance matrix of the site fields); the anti-correlated
 jump above is the two-site case
-([The Mirror under a Shared Field](../../experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md)).
+([The Mirror under a Shared Field](../../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md)).
 
 ### N > 2 subsystems (Test C)
 
@@ -599,7 +599,7 @@ is not by itself a pair of successive local maxima; the rising pairs of the prev
 Hamiltonian. Named Bell+ runs at N=4 and N=5 resolve predecessor rises above a reporting bar, while the
 named N=3 runs resolve none: there every global maximum falls. Same-(N,Q,K) rescaled pairs agree to
 eigensolver rounding. Those are finite numerical observations: they yield no all-Q/all-N classification,
-absence claim, or mechanism. See [The Finite Envelope-Rise Atlas](../../experiments/ENVELOPE_RISE_BOUNDARY.md).
+absence claim, or mechanism. See [The Finite Envelope-Rise Atlas](../../experiments/crossing/ENVELOPE_RISE_BOUNDARY.md).
 
 Beside the atlas, observed numerically and not proven (the producer's part D, windows J·t ≤ 125): the
 strong-coupling rows that rise belong to carriers whose γ = 0 maxima are unequal, and the silent N=3 rows to
@@ -752,7 +752,7 @@ only route to an upward CΨ crossing, because Part 6 supplies a fixed local Mark
 
 ### Related experiments and hypotheses
 
-- [Information Geometry](../../experiments/INFORMATION_GEOMETRY.md): Bures-geodesic picture of dCΨ/dt for Bell+ (states the Hamiltonian moves are off the geodesic)
-- [Temporal Sacrifice](../../experiments/TEMPORAL_SACRIFICE.md): a named CΨ-heartbeat experiment; instantaneous Pauli invariance alone does not explain its whole trajectory
-- [V-Effect Palindrome](../../experiments/V_EFFECT_PALINDROME.md): finite frequency-bin and F87 routing censuses under explicitly different generators; no mode ancestry or coupling-only complexity mechanism is inferred
+- [Information Geometry](../../experiments/crossing/INFORMATION_GEOMETRY.md): Bures-geodesic picture of dCΨ/dt for Bell+ (states the Hamiltonian moves are off the geodesic)
+- [Temporal Sacrifice](../../experiments/crossing/TEMPORAL_SACRIFICE.md): a named CΨ-heartbeat experiment; instantaneous Pauli invariance alone does not explain its whole trajectory
+- [V-Effect Palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md): finite frequency-bin and F87 routing censuses under explicitly different generators; no mode ancestry or coupling-only complexity mechanism is inferred
 - [Resonance Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md): the resonator framework around the named coupled-system runs

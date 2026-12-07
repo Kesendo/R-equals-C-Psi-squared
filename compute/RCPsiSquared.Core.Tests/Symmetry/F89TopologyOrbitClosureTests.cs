@@ -16,7 +16,7 @@ public class F89TopologyOrbitClosureTests
     {
         var anchor = new F89TopologyOrbitClosure(new Pi2DyadicLadderClaim()).Anchor;
         Assert.Contains("docs/ANALYTICAL_FORMULAS.md F89", anchor);
-        Assert.Contains("experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md", anchor);
+        Assert.Contains("experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md", anchor);
     }
 
     [Theory]

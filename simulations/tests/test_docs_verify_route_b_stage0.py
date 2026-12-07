@@ -16,9 +16,9 @@ import docs_verify
 
 N6 = json.loads((SIMULATIONS / "results" / "route_b_a2_n6.json").read_text(encoding="utf-8"))
 READOUT_DOCS = (
-    ROOT / "experiments" / "ROUTE_B_N4_VIRTUAL_READOUT.md",
-    ROOT / "experiments" / "ROUTE_B_N4_READOUT_SEARCH.md",
-    ROOT / "experiments" / "ROUTE_B_N4_HISTOGRAM_FILTER.md",
+    ROOT / "experiments" / "spectral" / "ROUTE_B_N4_VIRTUAL_READOUT.md",
+    ROOT / "experiments" / "spectral" / "ROUTE_B_N4_READOUT_SEARCH.md",
+    ROOT / "experiments" / "spectral" / "ROUTE_B_N4_HISTOGRAM_FILTER.md",
 )
 EXPECTED_TEST = "ReadingPowerWitnessTests.FiIsMonotoneOnTheSevenPointSampledQGrid_InEveryBasis"
 

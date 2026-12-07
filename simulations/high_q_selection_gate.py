@@ -1,6 +1,6 @@
 """The high-Q selection gate: flat is generic, spread is a resonance.
 
-Companion gate of experiments/THE_SPREAD_IS_A_RESONANCE.md. Every number that
+Companion gate of experiments/spectral/THE_SPREAD_IS_A_RESONANCE.md. Every number that
 note asserts is computed here and compared against its committed value; a drift
 either way fails. Writes simulations/results/high_q_selection_gate.txt; the
 last line is the VERDICT line, and a file whose last line is not one was cut

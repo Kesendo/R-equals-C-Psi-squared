@@ -1,4 +1,4 @@
-"""Gate for the lattice opening law (experiments/LATTICE_OPENING_LAW.md).
+"""Gate for the lattice opening law (experiments/mirror/LATTICE_OPENING_LAW.md).
 
 THE LAW (found playing the bridged lattice, 2026-07-16 evening): seed the cat pair
 psi(theta) = cos(theta)|0..0> + sin(theta)|1..1> on the open XY chain with local Z

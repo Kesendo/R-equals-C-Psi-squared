@@ -15,7 +15,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>There is no operator to find and no subspace to sample: the criterion is two nullities
 /// compared, each an exact rank. It replaces the existence predicate of
-/// <c>experiments/THE_PAIRING_CONDITION.md</c> ("there is an invertible U with [U,H] = 0 and
+/// <c>experiments/mirror/THE_PAIRING_CONDITION.md</c> ("there is an invertible U with [U,H] = 0 and
 /// U A_l U^-1 = -A_l"), which is the same statement read one notch less sharply, and it supplies
 /// the NECESSITY direction that page could only measure over 140861 rows.</para>
 ///
@@ -77,7 +77,7 @@ public sealed class PalindromeTwoEndCountClaim : Claim
     /// <summary>The canonical Heisenberg chain under Z-dephasing on every site: both counts are
     /// N + 1, the magnetization-sector projectors at the near end and the XOR-sector modes at the
     /// far one. Both numbers are already in the repo, together, on one page
-    /// (<c>experiments/DEGENERACY_PALINDROME.md</c> Result 2), which states the bijection between
+    /// (<c>experiments/spectral/DEGENERACY_PALINDROME.md</c> Result 2), which states the bijection between
     /// them and reads it as a consequence of Pi. The theorem inverts that reading: the bijection
     /// is not downstream of the palindrome, it IS the palindrome, and it decides cases where Pi is
     /// not available.</summary>
@@ -106,7 +106,7 @@ public sealed class PalindromeTwoEndCountClaim : Claim
                "at odd total d, so there the theorem holds with both sides false (the local dimension is free)",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (primary: Lemmas 1-3 and the theorem) + " +
-               "experiments/THE_PAIRING_CONDITION.md (the criterion this sharpens, and the sufficiency " +
+               "experiments/mirror/THE_PAIRING_CONDITION.md (the criterion this sharpens, and the sufficiency " +
                "calculation consumed unchanged) + " +
                "docs/ANALYTICAL_FORMULAS.md (F158; F1 for the operator identity, F138 for the law whose converse " +
                "fails, F137 for the non-unitary fence, F4 for the near count) + " +
@@ -114,7 +114,7 @@ public sealed class PalindromeTwoEndCountClaim : Claim
                "step in a stronger form and is cited rather than re-derived) + " +
                "docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md (7.5 the forcing step in a narrower setting, " +
                "7.12 the three rows gated as an agreement test) + " +
-               "experiments/DEGENERACY_PALINDROME.md (Result 2: both counts, on one page)")
+               "experiments/spectral/DEGENERACY_PALINDROME.md (Result 2: both counts, on one page)")
     {
         PalindromeIdentity = palindromeIdentity ?? throw new ArgumentNullException(nameof(palindromeIdentity));
     }
@@ -178,7 +178,7 @@ public sealed class PalindromeTwoEndCountClaim : Claim
                 summary: $"Heisenberg chain, Z-dephasing on every site: both counts are N + 1 " +
                          $"(N = 3 gives {CanonicalChainCount(3)}, N = 5 gives {CanonicalChainCount(5)}), the " +
                          "magnetization-sector projectors at the near end and the XOR-sector modes at the far " +
-                         "one. experiments/DEGENERACY_PALINDROME.md Result 2 carries BOTH counts, on one page, " +
+                         "one. experiments/spectral/DEGENERACY_PALINDROME.md Result 2 carries BOTH counts, on one page, " +
                          "and states the bijection between them, reading it as a consequence of Pi. What the " +
                          "theorem adds is that their equality is not downstream of the palindrome but the same " +
                          "statement, and decides cases where Pi is not available. Note the two gamma books: that " +

@@ -15,7 +15,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// </list>
 ///
 /// <para>Tier consistency: F23 is Tier 1 combinatorial (proof in
-/// <c>experiments/N_INFINITY_PALINDROME.md</c>); valid for any N,
+/// <c>experiments/mirror/N_INFINITY_PALINDROME.md</c>); valid for any N,
 /// Z-dephasing. Both parent claims Tier1Derived.</para>
 ///
 /// <para>Requires: <see cref="Pi2DyadicLadderRegistration.RegisterPi2DyadicLadder"/> +

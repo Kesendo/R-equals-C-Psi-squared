@@ -32,8 +32,8 @@ letter is the axis this entry's spine turns on),
 [Spooky Action Translated](SPOOKY_ACTION_TRANSLATED.md),
 [Labels Translated](LABELS_TRANSLATED.md) (the theory chapter),
 [The Label Map](THE_LABEL_MAP.md) (the orientation index),
-[Degeneracy Hunt](../../experiments/DEGENERACY_HUNT.md),
-[Cavity Modes Formula](../../experiments/CAVITY_MODES_FORMULA.md),
+[Degeneracy Hunt](../../experiments/spectral/DEGENERACY_HUNT.md),
+[Cavity Modes Formula](../../experiments/dynamics/CAVITY_MODES_FORMULA.md),
 [Ring N4 proof](../proofs/PROOF_RING_N4_DIHEDRAL_LOCK.md),
 [Heisenberg Reloaded](../../hypotheses/HEISENBERG_RELOADED.md)
 
@@ -61,7 +61,7 @@ substrate everywhere, defined nowhere under either name. [The
 F-registry](../ANALYTICAL_FORMULAS.md) and [docs/proofs/](../proofs/)
 returned real spin work: the F4 mode count (Tier 1), the ring-N4 Casimir
 lock (Tier 1 derived), the F145 seed triplet. The experiments returned the
-entry's spine, the [Degeneracy Hunt](../../experiments/DEGENERACY_HUNT.md)
+entry's spine, the [Degeneracy Hunt](../../experiments/spectral/DEGENERACY_HUNT.md)
 verdict that Z-dephasing does not conserve total spin. The open-arcs
 registry returned `sideways_spin_ladder`, a live multiplet measurement from
 August 2026. The hardware Confirmations returned two-level language only,
@@ -265,7 +265,7 @@ m(J,N) the multiplicity of total spin J among N spin-1/2 sites, the
 square because the count lives in operator space, bra and ket each
 carrying one multiplet. Measured against full eigendecomposition, N = 2
 through 7, chain topology, exact match each time
-([Cavity Modes Formula](../../experiments/CAVITY_MODES_FORMULA.md),
+([Cavity Modes Formula](../../experiments/dynamics/CAVITY_MODES_FORMULA.md),
 stationary counts 10, 24, 54, 120, 260, 560 against d² = 16 through
 16384). The formula is exact for the chain and a lower bound wherever
 symmetry adds more (star, ring, complete: any H whose copies of one J share
@@ -294,7 +294,7 @@ connected labelled N = 4 graphs also reach, so the multiplets own the
 degeneracies, not the number).
 
 **The spine: what remains of the rotation under a held letter.** The
-[Degeneracy Hunt](../../experiments/DEGENERACY_HUNT.md) measured it
+[Degeneracy Hunt](../../experiments/spectral/DEGENERACY_HUNT.md) measured it
 directly (verdict April 12, 2026, structurally refined 2026-05-12): for
 the
 Heisenberg chain, [S², H] = 0, the Hamiltonian is fully rotation-blind;

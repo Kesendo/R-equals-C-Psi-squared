@@ -9,7 +9,7 @@ That setting is written out rather than named, on purpose. It used to be called 
 "deep-quantum convention" here, but `docs/Q_REGIME_ANCHORS.md` fixes deep-quantum at
 Q = J/γ₀ = 20, a factor of ten away; the collision comes from J = 1 meaning a
 different Q depending on which γ it is divided by. See the naming note in
-`experiments/STAR_CONFOCAL_LIMIT.md` for the same setting's other retired name.
+`experiments/spectral/STAR_CONFOCAL_LIMIT.md` for the same setting's other retired name.
 
 If we move the same four topologies to the framework's clean substrate
 convention γ₀ = 0.05 with two J-values:

@@ -5,7 +5,7 @@
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Pipeline:** `D:\Entwicklung\Projekte\.NET Projekte\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography` (external)
 **Budget context:** IBM gifted 180 QPU minutes (April 2026 through April 2027), ~15 min/month average. Every run must be planned to preserve reserve.
-**See also:** [Receiver choice beats γ-profile engineering](../RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM quantum tomography](IBM_QUANTUM_TOMOGRAPHY.md), [F75](../../docs/ANALYTICAL_FORMULAS.md), [primordial gamma as framework constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)
+**See also:** [Receiver choice beats γ-profile engineering](../gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM quantum tomography](IBM_QUANTUM_TOMOGRAPHY.md), [F75](../../docs/ANALYTICAL_FORMULAS.md), [primordial gamma as framework constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)
 
 ---
 
@@ -158,7 +158,7 @@ Template for new script: copy `run_bonding_mode.py`, strip the R-qubit block (li
 
 ## References
 
-- [Receiver choice beats γ-profile engineering](../RECEIVER_VS_GAMMA_SACRIFICE.md): the simulation findings that motivate this test.
+- [Receiver choice beats γ-profile engineering](../gamma/RECEIVER_VS_GAMMA_SACRIFICE.md): the simulation findings that motivate this test.
 - [F75](../../docs/ANALYTICAL_FORMULAS.md): the analytical MM(0) formula that predicts the MI peak values.
 - [IBM quantum tomography](IBM_QUANTUM_TOMOGRAPHY.md), [the IBM Run 3 palindrome validation](IBM_RUN3_PALINDROME.md): prior Kingston / Torino Heron hardware runs for methodology.
 - [the IBM concentrator run](IBM_CONCENTRATOR.md): hardware realization of γ-profile engineering via DD; compare against receiver-engineering.

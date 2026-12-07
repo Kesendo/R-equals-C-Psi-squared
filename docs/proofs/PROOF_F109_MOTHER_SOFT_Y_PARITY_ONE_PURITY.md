@@ -7,7 +7,7 @@
 - [PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md](PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md) (per-dephase truly criteria)
 - [PROOF_F85_KBODY_GENERALIZATION.md](PROOF_F85_KBODY_GENERALIZATION.md) (k-body truly criterion under Z-dephasing)
 - [PROOF_PALINDROME_TWO_END_COUNT.md](PROOF_PALINDROME_TWO_END_COUNT.md) (F158 §(e): an invertible operator that commutes with H and anticommutes with every jump reflects L to −L† − 2σ, and the spectrum pairs about −σ)
-- [The palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md) (a lit Pauli string commuting with H is such an operator)
+- [The palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md) (a lit Pauli string commuting with H is such an operator)
 - [PROOF_F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) (every non-diagonal Klein cell is coloured)
 
 ## Abstract
@@ -71,7 +71,7 @@ Let A be the letter the canonical mirror flips by: X for Z- and Y-dephasing, Z f
 
     R · L · R⁻¹ = −L† − 2σ,    σ = Σ_l γ_l.
 
-This is the colouring of [the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md), a lit string commuting with H, and the sufficiency step of [F158](PROOF_PALINDROME_TWO_END_COUNT.md) §(e) turns it into a palindrome: spec(L) = {−λ̄ − 2σ : λ ∈ spec(L)}, and since L preserves hermiticity its spectrum is closed under conjugation, so spec(L) = {−λ − 2σ : λ ∈ spec(L)}. That holds for every Hamiltonian of the cell, every coupling and every per-site rate, so Klein (0, 0) holds no hard pair, and its non-truly pairs are soft. For Z-dephasing the map R is the factor R of Π_Z = R·D in [the Π factorization](PROOF_PI_FACTORS_AS_R_TIMES_D.md) §3 (D there is the transpose), which keeps the Hamiltonian commutator exactly when H commutes with X^⊗N. [F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) settles the other non-diagonal Klein cells the same way.
+This is the colouring of [the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md), a lit string commuting with H, and the sufficiency step of [F158](PROOF_PALINDROME_TWO_END_COUNT.md) §(e) turns it into a palindrome: spec(L) = {−λ̄ − 2σ : λ ∈ spec(L)}, and since L preserves hermiticity its spectrum is closed under conjugation, so spec(L) = {−λ − 2σ : λ ∈ spec(L)}. That holds for every Hamiltonian of the cell, every coupling and every per-site rate, so Klein (0, 0) holds no hard pair, and its non-truly pairs are soft. For Z-dephasing the map R is the factor R of Π_Z = R·D in [the Π factorization](PROOF_PI_FACTORS_AS_R_TIMES_D.md) §3 (D there is the transpose), which keeps the Hamiltonian commutator exactly when H commutes with X^⊗N. [F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) settles the other non-diagonal Klein cells the same way.
 
 No mirror of the F108 family reaches these strings: its three per-site mirrors carry L_σ to −L_σ for exactly the Π²-D-even strings σ of even weight (an even number of non-identity letters), and an all-odd string has odd weight. The canonical Π_D has M ≠ 0 on them by Step 3. [`f107_f110_route_gate.py`](../../simulations/f107_f110_route_gate.py) checks R·L·R⁻¹ = −L† − 2σ exactly at N = 4 on random Π²-D-even Hamiltonians of any body count, mother strings among them, with random per-site rates, and checks that none of the 24 mother non-truly strings at N = 4 is reached by an F108 mirror.
 

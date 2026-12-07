@@ -5,7 +5,7 @@
 **Authors:** Thomas Wicht, Claude (Fable 5)
 **Builds on:**
 - The F127 registry entry in [Analytical Formulas](../ANALYTICAL_FORMULAS.md) (~§F127): the theorem statement and the grid+CRT certificate this proof replaces as primary.
-- [experiments/F89_SEED_EXISTENCE_REDUCTION.md](../../experiments/F89_SEED_EXISTENCE_REDUCTION.md), sections "The cross-triple orthogonality" and "The variety identity, proved over ℚ(i): the grid+CRT wall": where 𝔉 comes from (the twinning of resonant levels) and how the wall was built.
+- [experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md](../../experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md), sections "The cross-triple orthogonality" and "The variety identity, proved over ℚ(i): the grid+CRT wall": where 𝔉 comes from (the twinning of resonant levels) and how the wall was built.
 - [`simulations/cross_triple_orthogonality.py`](../../simulations/cross_triple_orthogonality.py): the committed definition of `cross_form` (𝔉) and the ℚ-proof of the mirror specialisation, this proof's anchor (§6).
 - [`simulations/residue_assembly_close.py`](../../simulations/residue_assembly_close.py): the committed w₃-eliminated frame; its structure results (simple poles, Laurent window) are load-bearing inputs (§5).
 - [`simulations/halfangle_residue_proof.py`](../../simulations/halfangle_residue_proof.py): the committed pre-elimination residue results; §4's transport reconciles the two frames.

@@ -157,7 +157,7 @@ def test_zero_frequency_sff_is_constant_and_pair_square_has_doubled_frequency():
 
 def test_producer_has_no_misdefined_decay_or_vacuous_connected_kernel():
     source = (Path(__file__).resolve().parents[1] / "spectral_form_factor.py").read_text(encoding="utf-8")
-    document = (Path(__file__).resolve().parents[2] / "experiments" / "SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
+    document = (Path(__file__).resolve().parents[2] / "experiments" / "spectral" / "SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
     for stale in ("def sff_dissipative", "def sff_connected", "K_diss", "overflow/NaN"):
         assert stale not in source + document
     assert "physical Liouvillian propagation would involve" in document
@@ -169,7 +169,7 @@ def test_f2_frequency_is_block_reference_not_full_spectrum_minimum():
     root = Path(__file__).resolve().parents[2]
     source = (root / "simulations" / "spectral_form_factor.py").read_text(encoding="utf-8")
     artifact = (root / "simulations" / "results" / "spectral_form_factor.txt").read_text(encoding="utf-8")
-    document = (root / "experiments" / "SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
+    document = (root / "experiments" / "spectral" / "SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
     combined = source + artifact + document
 
     assert "(0,1)-block k=1 reference" in combined

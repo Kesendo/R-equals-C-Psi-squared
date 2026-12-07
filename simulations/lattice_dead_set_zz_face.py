@@ -1,7 +1,7 @@
-"""Gate for the zz face of the dead-set law (experiments/LATTICE_DEAD_SET_ZZ_FACE.md):
+"""Gate for the zz face of the dead-set law (experiments/mirror/LATTICE_DEAD_SET_ZZ_FACE.md):
 how the dead set lifts as the interaction grows from zero.
 
-Context: F132 (experiments/LATTICE_DEAD_SET_RULE.md) proves the free-world
+Context: F132 (experiments/mirror/LATTICE_DEAD_SET_RULE.md) proves the free-world
 dead set and gates its zz boundary only at zz = 0.7 (V and F die, layer K
 persists, the lone fermionic survivor is the conserved parity Z^N). The open
 question carried by the handover: jump or crossover at small zz? Answer,

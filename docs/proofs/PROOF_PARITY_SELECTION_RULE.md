@@ -106,7 +106,7 @@ has definite n_XY parity. QED (Part 2).
 |i⟩⟨j|, the n_XY parity equals popcount(i⊕j) mod 2 = |w_bra − w_ket|
 mod 2, so V_even and V_odd are the mod-2 coarsening of the finer U(1)
 joint-popcount grading (w, w′) that number conservation already
-provides ([SYMMETRY_CENSUS](../../experiments/SYMMETRY_CENSUS.md) §1.2).
+provides ([SYMMETRY_CENSUS](../../experiments/mirror/SYMMETRY_CENSUS.md) §1.2).
 The parity rule adds no block-diagonalization beyond U(1); its value is
 the selection-rule consequences (Parts 3-4), which are what U(1) alone
 does not state.
@@ -309,4 +309,4 @@ n_XY=1 is odd, SE density matrices are even, overlap is zero.
 
 - Script: `simulations/slow_mode_lens_analysis.py`
 - Results: `simulations/results/slow_mode_lens/slow_mode_lens_results.txt`
-- Writeup: [Concentrator Geometry](../../experiments/CONCENTRATOR_GEOMETRY.md) Phase 3
+- Writeup: [Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md) Phase 3

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """xy_frozen_band.py
 
-Verifier for experiments/XY_FROZEN_BAND.md: where the F140 frozen root -4*gbar lives once the
+Verifier for experiments/spectral/XY_FROZEN_BAND.md: where the F140 frozen root -4*gbar lives once the
 chain is XY rather than Heisenberg, and what decides it.
 
 Prints "XY frozen band: ALL GREEN" when every check passes. Runtime about two minutes; the

@@ -1,6 +1,6 @@
 """One sodium pool or more: the mean-rate identity against published agarose data.
 
-Reads experiments/SODIUM_ONE_POOL_OR_MORE.md. For a single sodium pool under secular Redfield
+Reads experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md. For a single sodium pool under secular Redfield
 quadrupolar relaxation, at any spectral density, static splitting, offset or dynamic shift,
 
     1/T2s = (1/T1s + 1/T1f)/2                       (the mean-rate identity of the sodium page)

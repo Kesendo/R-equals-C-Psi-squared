@@ -10,7 +10,7 @@ namespace MirrorWorld;
 public enum TripleFamily { Triv, Rot3, Pent }
 
 // The within-block self-dual seed (adopted 2026-07-07 from the F89 seed-existence reduction,
-// experiments/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md).
+// experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md).
 //
 // Mirror.cs holds the BETWEEN-block folds (t / f_P / f_Q map one block onto another, exactly). This
 // holds the WITHIN-block self-duality the folds leave untouched: the point where a state meets the

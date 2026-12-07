@@ -47,7 +47,7 @@ namespace RCPsiSquared.Core.SymmetryFamily;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> (F1; Π² = X⊗N is F1²);
 /// <c>docs/proofs/MIRROR_SYMMETRY_PROOF.md</c> (the Π·L·Π⁻¹ = −L − 2Σγ·I proof);
-/// <c>experiments/THE_PAIRING_CONDITION.md</c> (the far-end relation behind the sector relation
+/// <c>experiments/mirror/THE_PAIRING_CONDITION.md</c> (the far-end relation behind the sector relation
 /// for every H commuting with X⊗N); <c>compute/RCPsiSquared.Core.Tests/BlockSpectrum/BlockSpectrumPairingGuardTests.cs</c>
 /// (the relation read off independent eigensolves);
 /// <c>compute/RCPsiSquared.Core/Symmetry/PiOperator.cs</c> (Π in the 4^N Pauli-string
@@ -60,7 +60,7 @@ public sealed class F1PalindromeOrbitPairing : Claim
     public F1PalindromeOrbitPairing(SymmetryFamilyInventory inventory)
         : base("F1PalindromeOrbitPairing: the F1 palindrome Π permutes joint-popcount sectors as the whole-sector cycle (p_c, p_r) ↦ (N − p_r, p_c) in orbits of size 4; one eigendecomposition per orbit feeds the X⊗N follower (verbatim) and the two Π/Π³ followers (reflected through λ ↦ −2Σγ − λ), whenever H commutes with X⊗N.",
                Tier.Tier1Derived,
-               "docs/proofs/MIRROR_SYMMETRY_PROOF.md (the F1 identity Π·L·Π⁻¹ = −L − 2Σγ·I); docs/ANALYTICAL_FORMULAS.md (F1 and the F1² corollary Π² = X⊗N); Π is order-4 with Π² = X⊗N so the whole-sector cycle subsumes the XGlobalChargeConjugationPairing X⊗N pair; experiments/THE_PAIRING_CONDITION.md and LiouvillianBlockSpectrum's class summary (the sector relation for every H commuting with X⊗N, complex H included); verified against the dense eigensolver and the unpaired per-block path in BlockSpectrumF1OrbitPairingTests, and read off independent eigensolves in BlockSpectrumPairingGuardTests")
+               "docs/proofs/MIRROR_SYMMETRY_PROOF.md (the F1 identity Π·L·Π⁻¹ = −L − 2Σγ·I); docs/ANALYTICAL_FORMULAS.md (F1 and the F1² corollary Π² = X⊗N); Π is order-4 with Π² = X⊗N so the whole-sector cycle subsumes the XGlobalChargeConjugationPairing X⊗N pair; experiments/mirror/THE_PAIRING_CONDITION.md and LiouvillianBlockSpectrum's class summary (the sector relation for every H commuting with X⊗N, complex H included); verified against the dense eigensolver and the unpaired per-block path in BlockSpectrumF1OrbitPairingTests, and read off independent eigensolves in BlockSpectrumPairingGuardTests")
     {
         _inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
     }

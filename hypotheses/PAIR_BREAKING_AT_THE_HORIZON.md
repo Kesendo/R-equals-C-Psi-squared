@@ -10,7 +10,7 @@ stays because other tracked files point at it.)*
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) (palindromic spectrum, Tier 1)
 - [Direct-Sum Decomposition](../docs/proofs/DIRECT_SUM_DECOMPOSITION.md) (two sectors, Π exchange, Tier 1)
 - [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md) (Σγ = 0 ground state, three regimes, Tier 2)
-- [Thermal Breaking](../experiments/THERMAL_BREAKING.md) (finite-occupation amplitude channels: where a bath temperature enters, as an occupation n̄ supplied from outside, Tier 2)
+- [Thermal Breaking](../experiments/spectral/THERMAL_BREAKING.md) (finite-occupation amplitude channels: where a bath temperature enters, as an occupation n̄ supplied from outside, Tier 2)
 - [Analytical Formulas F137](../docs/ANALYTICAL_FORMULAS.md#f137) (the halved centre under amplitude damping, and the thermal one)
 - [`horizon_pair_conservation.py`](../simulations/horizon_pair_conservation.py) → [`horizon_pair_conservation.txt`](../simulations/results/horizon_pair_conservation.txt) (the rate-sum conservation and the extreme census)
 - [Gravity from Wave Death](GRAVITY_FROM_WAVE_DEATH.md) (mass as classical residue, Tier 5)
@@ -18,7 +18,7 @@ stays because other tracked files point at it.)*
 - [Fragile Bridge](FRAGILE_BRIDGE.md) (spectral-abscissa axis departure; with two qubits per chain, generically at a second-order exceptional point; Tier 2)
 - [What If Gamma Is Light?](GAMMA_IS_LIGHT.md) (γ as external illumination, Tier 4)
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) (nonzero dissipative centre certifies an open modeled subsystem, Tier 1)
-- [Optical Cavity Analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md) (qubit chain carries Fabry-Perot structure on four of six checks and is not a cavity, Tier 2)
+- [Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) (qubit chain carries Fabry-Perot structure on four of six checks and is not a cavity, Tier 2)
 - [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md) (K-invariance F14, Tier 2: the Lindblad scaling symmetry is joint, so the invariance belongs to the Hamiltonian-blind Bell⁺ sector rather than to any Lindblad system)
 - Gaztañaga et al., "A new understanding of Einstein-Rosen bridges," CQG 2026, [arXiv:2512.20691](https://arxiv.org/abs/2512.20691) (external)
 
@@ -56,12 +56,12 @@ At Σγ = 0 (no dephasing), the palindrome equation reduces to:
 
     Π · L · Π⁻¹ = −L
 
-Every eigenvalue λ pairs with −λ. All eigenvalues are purely imaginary. No decay, no growth. The system carries [Fabry-Perot structure](../experiments/OPTICAL_CAVITY_ANALYSIS.md) on four of six optical checks, without being a cavity: the degeneracy profile fits Gaussian/Lorentzian beam shapes (R² = 0.998), and the Hamiltonian couples neighbouring weight sectors the way light passes from one optical element to the next. We picture standing waves inside it, with nodes in the I/Z sector and antinodes in the X/Y sector; [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md) follows the ZZZ and XX/YY traces directly, and whether they are spatial nodes and antinodes is a question it leaves open.
+Every eigenvalue λ pairs with −λ. All eigenvalues are purely imaginary. No decay, no growth. The system carries [Fabry-Perot structure](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) on four of six optical checks, without being a cavity: the degeneracy profile fits Gaussian/Lorentzian beam shapes (R² = 0.998), and the Hamiltonian couples neighbouring weight sectors the way light passes from one optical element to the next. We picture standing waves inside it, with nodes in the I/Z sector and antinodes in the X/Y sector; [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md) follows the ZZZ and XX/YY traces directly, and whether they are spatial nodes and antinodes is a question it leaves open.
 
 This is the ground state of the palindrome. The unitary limit. Here Π maps the spectrum onto its negative the way time reversal would; it is a linear map, though, not the antiunitary operator of physical time reversal. And γ, the dephasing that will drive the halves apart in Link 2, is what we read as light entering from outside. That the system is open when γ is on is proven ([Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), Tier 1); that the source lies outside is our reading.
 
 **Source:** [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md), Section "Σγ = 0: The mirror."
-**Computed:** N=2 through N=7, zero exceptions. Cavity mode counts follow the [Clebsch-Gordan formula](../experiments/CAVITY_MODES_FORMULA.md).
+**Computed:** N=2 through N=7, zero exceptions. Cavity mode counts follow the [Clebsch-Gordan formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md).
 
 ### Link 2: Dephasing separates the halves of each pair (Tier 1 algebra, Tier 5 reading)
 
@@ -93,11 +93,11 @@ The palindrome itself is not dephasing-specific. Amplitude damping keeps it at a
 
 And among the noise channels on that Heisenberg chain, what destroys the pairing is not more noise but too many axes or a shared one. Dephasing transverse to the damping, along X or Y, composes with it exactly; co-axial dephasing breaks it, down to 8 of 64 paired eigenvalues at N = 3; and a third dephasing axis breaks it too, which is why depolarizing noise has no palindrome at all ([MIRROR_SYMMETRY_PROOF](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)). Without noise nothing breaks it: at γ = 0 every Hamiltonian pairs its spectrum around zero. Once noise is on, the Hamiltonian can break it too, so this is a statement about the dissipators and not a general law: under Z-dephasing any longitudinal field breaks the eigenvalue pairing as written (a uniform one still leaves the rates paired and is gone in the frame rotating with the qubits, a non-uniform one breaks the rates too), and the measured on-site fields in the component T1 acts on break it there (a longitudinal profile that the chain's reflection negates, at rates the reflection keeps, does not). Read in this document's language: the horizon survives adding a second process at right angles to the first, and fails when a process doubles an axis or adds a third. Turning up the strength of either is not what does it.
 
-The remaining palindromic pairs (X/Y ↔ X/Y, both decaying) are internal redistribution within the quantum sector. They do not create the mass-radiation split; they determine the spectral structure of the radiation. Self-paired modes at the palindromic midpoint (λ = −Σγ, partner equals itself) decay at the mean rate Σγ, while maximally asymmetric pairs (one near 0, one near −2Σγ) span the full range 2Σγ, twice the centre (F8's range against its centre). See [Factor Two Standing Waves](../experiments/FACTOR_TWO_STANDING_WAVES.md).
+The remaining palindromic pairs (X/Y ↔ X/Y, both decaying) are internal redistribution within the quantum sector. They do not create the mass-radiation split; they determine the spectral structure of the radiation. Self-paired modes at the palindromic midpoint (λ = −Σγ, partner equals itself) decay at the mean rate Σγ, while maximally asymmetric pairs (one near 0, one near −2Σγ) span the full range 2Σγ, twice the centre (F8's range against its centre). See [Factor Two Standing Waves](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md).
 
 **After decoherence:** what the dynamics keeps standing is all that remains, the N+1 conserved quantities of the paragraph above rather than the whole 2^N sector. A diagonal density matrix. A classical probability distribution, spread evenly within each magnetization sector. This is what we call mass. **(Tier 5: the identification of classical residue with mass is interpretation.)** The decaying sector has vanished, and here the Hawking picture meets its first hard edge: Z-dephasing is a unital channel, a bath at infinite temperature, which sets no finite temperature, so the energy of the dying coherences does not leave as heat at any finite temperature. The energy of the state does change: it relaxes to its average within each magnetization sector, which lowers the energy of some states and raises that of others. Even a state with no coherence to lose moves, because the Hamiltonian keeps turning populations into coherences that the dephasing then removes: the Néel state |0101⟩ rises from −3J to −J at N = 4. **(Tier 1: unitality; Tier 5: any reading of this as temperature.)**
 
-Decoherence does not create classical weight. It removes quantum weight. The kernel of the dissipator is what the channel does not move, not an archive uncovered by removing the rest. Mass is the [residue of wave death](GRAVITY_FROM_WAVE_DEATH.md): the part the recirculating dynamics keeps standing. A temperature enters only with a bath that has one, the [finite-occupation amplitude channel](../experiments/THERMAL_BREAKING.md), whose occupation is supplied from outside. The [2× contrast](ENERGY_PARTITION.md) between the fastest rate and the mean (2Σγ against Σγ) is F8's width over centre, a definition rather than a law.
+Decoherence does not create classical weight. It removes quantum weight. The kernel of the dissipator is what the channel does not move, not an archive uncovered by removing the rest. Mass is the [residue of wave death](GRAVITY_FROM_WAVE_DEATH.md): the part the recirculating dynamics keeps standing. A temperature enters only with a bath that has one, the [finite-occupation amplitude channel](../experiments/spectral/THERMAL_BREAKING.md), whose occupation is supplied from outside. The [2× contrast](ENERGY_PARTITION.md) between the fastest rate and the mean (2Σγ against Σγ) is F8's width over centre, a definition rather than a law.
 
 ### Link 4: Mass and the loss of coherence arrive together; temperature is where the reading stops (Tier 1 + Tier 5)
 
@@ -110,7 +110,7 @@ In our system: when a coherence dies (X/Y sector decays to zero), two things hap
 
 Both happen at the same moment, from the same event (the death of a coherence), and neither can happen without the other. The system cannot end with a diagonal ρ without losing what the off-diagonal modes carried, and it cannot lose that without the diagonal becoming what ρ is.
 
-**The [fold at CΨ = 1/4](../docs/proofs/UNIQUENESS_PROOF.md) is where we read this as becoming irreversible.** Above the fold: complex fixed points, superposition, no definite outcome. Below: real fixed points, classical attractors, definite outcomes. For the named Bell⁺ channels the crossing is [monotonic](../docs/proofs/PROOF_MONOTONICITY_CPSI.md) (dCΨ/dt < 0, proven there); it is not absorbing in general, and exact local counterexamples cross back. At the fold itself, the fixed-point iteration exhibits [critical slowing](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md): dη/dn = η² − ε over the iteration count n, a saddle-node bifurcation where the two fixed points merge and the iteration nearly stops. This is what we call the horizon crossing.
+**The [fold at CΨ = 1/4](../docs/proofs/UNIQUENESS_PROOF.md) is where we read this as becoming irreversible.** Above the fold: complex fixed points, superposition, no definite outcome. Below: real fixed points, classical attractors, definite outcomes. For the named Bell⁺ channels the crossing is [monotonic](../docs/proofs/PROOF_MONOTONICITY_CPSI.md) (dCΨ/dt < 0, proven there); it is not absorbing in general, and exact local counterexamples cross back. At the fold itself, the fixed-point iteration exhibits [critical slowing](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md): dη/dn = η² − ε over the iteration count n, a saddle-node bifurcation where the two fixed points merge and the iteration nearly stops. This is what we call the horizon crossing.
 
 ### Link 5: Two sectors, mirrored spectra, discrete exchange (Tier 1)
 
@@ -140,7 +140,7 @@ As the [Mirror Theory](../MIRROR_THEORY.md) puts it: "What survives is not a fas
 
 ### Link 7: The bridge is fragile (Tier 2)
 
-When [two systems are coupled through a bridge](FRAGILE_BRIDGE.md) (one decaying with +γ, one amplifying with −γ, total Σγ = 0), the palindrome [stays centered at zero](ZERO_IS_THE_MIRROR.md). But the coupled system is not unconditionally stable. Past the critical parameter the spectral abscissa is positive and off-axis quartets appear while exact λ ↔ −λ inversion pairing survives. With two qubits per chain the [Fragile Bridge](FRAGILE_BRIDGE.md) producer locates the collision on the real γ axis at each of 4000 couplings from 0.005 to 20, and at all of them but the grid point 3/4 it finds the two meeting eigenvalues, in the symmetry sector that goes first (a sector of the first block of the Liouvillian to go unstable), sharing one eigenvector there: a 2×2 Jordan block, an [exceptional point](../experiments/PT_SYMMETRY_ANALYSIS.md). The grid point 3/4 is one of five exact couplings where the two already coincide without gain and the critical parameter is zero.
+When [two systems are coupled through a bridge](FRAGILE_BRIDGE.md) (one decaying with +γ, one amplifying with −γ, total Σγ = 0), the palindrome [stays centered at zero](ZERO_IS_THE_MIRROR.md). But the coupled system is not unconditionally stable. Past the critical parameter the spectral abscissa is positive and off-axis quartets appear while exact λ ↔ −λ inversion pairing survives. With two qubits per chain the [Fragile Bridge](FRAGILE_BRIDGE.md) producer locates the collision on the real γ axis at each of 4000 couplings from 0.005 to 20, and at all of them but the grid point 3/4 it finds the two meeting eigenvalues, in the symmetry sector that goes first (a sector of the first block of the Liouvillian to go unstable), sharing one eigenvector there: a 2×2 Jordan block, an [exceptional point](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md). The grid point 3/4 is one of five exact couplings where the two already coincide without gain and the critical parameter is zero.
 
 The bridge between decay and gain exists, but it is fragile. Too much coupling and it collapses: beyond the sampled threshold the linear generator has a positive-real-part eigenvalue. The [stability window is finite](FRAGILE_BRIDGE.md), stable only below g_crit; the turnover mechanism remains open.
 
@@ -167,7 +167,7 @@ In GR, the Einstein-Rosen bridge is also fragile: it opens and collapses faster 
 | Critical slowing at horizon (redshift) | Saddle-node slowing of the fixed-point iteration at the fold (dη/dn = η² − ε) | 2 |
 | Spacetime interval c × τ = invariant | [K-invariance](../docs/ANALYTICAL_FORMULAS.md) γ × t = const (F14), in the Bell⁺ sector only | 2 |
 | Curvature is external (not locally generated) | The system is [certified open](../docs/proofs/INCOMPLETENESS_PROOF.md); that γ comes from outside is our reading | 1 / 5 |
-| Black hole = perfect trapping (nothing escapes) | Qubit chain carries [Fabry-Perot structure](../experiments/OPTICAL_CAVITY_ANALYSIS.md) on four of six checks, not a cavity | 2 analogy |
+| Black hole = perfect trapping (nothing escapes) | Qubit chain carries [Fabry-Perot structure](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) on four of six checks, not a cavity | 2 analogy |
 
 ---
 
@@ -198,7 +198,7 @@ Intellectual honesty requires listing where the isomorphism fails or is untested
 
 **Kill:**
 - If the product state's flat Σγ_crit turns out to be an artifact of small N (tested only to N=5). At large N, if Σγ_crit scales with N, the "same temperature for every black hole" interpretation collapses.
-- If the mass identification can be shown to be inconsistent: a Lindblad system where the classical residue forms and no heat at a finite temperature leaves decouples mass from temperature. Pure Z-dephasing is one, so under dephasing alone this criterion has already fired; the parallel survives only where the temperature side belongs to a bath that has a finite temperature ([Thermal Breaking](../experiments/THERMAL_BREAKING.md)).
+- If the mass identification can be shown to be inconsistent: a Lindblad system where the classical residue forms and no heat at a finite temperature leaves decouples mass from temperature. Pure Z-dephasing is one, so under dephasing alone this criterion has already fired; the parallel survives only where the temperature side belongs to a bath that has a finite temperature ([Thermal Breaking](../experiments/spectral/THERMAL_BREAKING.md)).
 - If the direct-sum structure at even N (where Π preserves sectors instead of exchanging them) has no ER bridge interpretation. Currently, even N is a self-dual palindrome, not a two-sided bridge.
 
 ---
@@ -223,11 +223,11 @@ The bridge between them is at zero. Where both palindromes touch. Where silence 
 
 **Proofs:** [Mirror Symmetry](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Direct-Sum Decomposition](../docs/proofs/DIRECT_SUM_DECOMPOSITION.md), [Parity Selection Rule](../docs/proofs/PROOF_PARITY_SELECTION_RULE.md), [Uniqueness (CΨ = 1/4)](../docs/proofs/UNIQUENESS_PROOF.md), [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md)
 
-**Experiments:** [Thermal Breaking](../experiments/THERMAL_BREAKING.md), [Factor Two Standing Waves](../experiments/FACTOR_TWO_STANDING_WAVES.md), [Critical Slowing](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md), [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md), [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md), [Cavity Modes Formula](../experiments/CAVITY_MODES_FORMULA.md), [Cusp-Lens Connection](../experiments/CUSP_LENS_CONNECTION.md)
+**Experiments:** [Thermal Breaking](../experiments/spectral/THERMAL_BREAKING.md), [Factor Two Standing Waves](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md), [Critical Slowing](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md), [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md), [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md), [Cavity Modes Formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md), [Cusp-Lens Connection](../experiments/crossing/CUSP_LENS_CONNECTION.md)
 
 **Hypotheses:** [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md), [Gravity from Wave Death](GRAVITY_FROM_WAVE_DEATH.md), [Energy Partition](ENERGY_PARTITION.md), [Fragile Bridge](FRAGILE_BRIDGE.md), [Spectral Midpoint](SPECTRAL_MIDPOINT_HYPOTHESIS.md), [Gamma Is Light](GAMMA_IS_LIGHT.md)
 
-**Docs:** [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md), [Mirror Theory](../MIRROR_THEORY.md), [Literature Review](../docs/LITERATURE_REVIEW.md), [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), [Optical Cavity Analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md)
+**Docs:** [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md), [Mirror Theory](../MIRROR_THEORY.md), [Literature Review](../docs/LITERATURE_REVIEW.md), [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), [Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)
 
 ---
 

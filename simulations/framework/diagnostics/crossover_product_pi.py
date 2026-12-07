@@ -1,6 +1,6 @@
 """The closed-form local mirror for the two continuous-crossover pairs (XZ+YZ, ZX+ZY).
 
-[Non-Heisenberg Palindrome](../../../experiments/NON_HEISENBERG_PALINDROME.md) once
+[Non-Heisenberg Palindrome](../../../experiments/mirror/NON_HEISENBERG_PALINDROME.md) once
 classified XZ+YZ and ZX+ZY as the only two of 36 two-term bilinear Hamiltonians whose
 palindrome mirror Π is "genuinely non-local" (entangled across sites, operator-Schmidt
 rank 8-9). That verdict was a lens artifact: it came from restricting the per-site map

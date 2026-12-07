@@ -569,7 +569,7 @@ public class SextantTests
     // so no element of any kind reflects it; DM bonds under loss, which F137 pairs by another route, are WITNESSED by the
     // theodolite, a site-local sandwich outside the closure. The cooled chain XX + 2XY + ZZ at rates (1, 2, 1) is
     // WITNESSED by the theodolite after the chain's reversal (its carrier, the reversal times a turn about Z); at
-    // (1, 2, 3) the seventh trace obstructs, as experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md has it. YZ with Z fields
+    // (1, 2, 3) the seventh trace obstructs, as experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md has it. YZ with Z fields
     // under X dephasing on one site and gain on the other, at (1, 3), stays SYMMETRIC-MOD-P (no instrument reads an
     // element there), and read only to the third power, OPEN. With no jumps the identity reflects (WITNESSED).
     [Fact]
@@ -1142,7 +1142,7 @@ public class SextantTests
 
     // ---- jump strings: jumps on several sites at once ----
 
-    // The sodium nucleus as two bits, as TheodoliteTests reads it (experiments/ONE_NUCLEUS_TWO_BASES.md): the jumps ZZ,
+    // The sodium nucleus as two bits, as TheodoliteTests reads it (experiments/nmr/ONE_NUCLEUS_TWO_BASES.md): the jumps ZZ,
     // ZX, ZY, XI and YI written as strings, XI and YI landing among the one-site jumps, at the unequal rates 2, 3, 5, 7
     // and 11, so that no tie between two of them hides anything, and four Hamiltonians: none, the splitting ZZ, the
     // offset ZI + IZ/2 (times two) and both.
@@ -1652,7 +1652,7 @@ public class SextantTests
         Assert.Throws<ArgumentException>(() => Sextant.AskBySectors(tilted, LetterCube.Move.Uniform(scaled, 2)));
     }
 
-    // The sodium chain's ladder (experiments/THE_SODIUM_CHAIN.md, the ladder, typed in Core as
+    // The sodium chain's ladder (experiments/nmr/THE_SODIUM_CHAIN.md, the ladder, typed in Core as
     // SodiumChainMirrorLadderClaim): two nuclei on four sites, each with its five jumps written at full length, and the
     // Ising coupling 4·I_z⊗I_z = 4ZIZI + 2ZIIZ + 2IZZI + IZIZ between them, which commutes with ZZII and IIZZ. Left
     // multiplication by ZZZZ keeps the two jumps ZZ and reflects the eight others, and the part with bright set B pairs

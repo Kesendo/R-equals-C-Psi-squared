@@ -1,6 +1,6 @@
 """Gamma-channel rank probe: is the full-rank gamma-Jacobian caused by the palindrome?
 
-Discriminating test for the mechanism claim in experiments/GAMMA_AS_SIGNAL.md
+Discriminating test for the mechanism claim in experiments/gamma/GAMMA_AS_SIGNAL.md
 ("the palindromic pairing creates a full-rank response matrix"). Strategy: keep
 the knobs (per-site dephasing rates) and the feature set fixed, and destroy the
 spectral palindrome with a spectator amplitude-damping channel beside the

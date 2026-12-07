@@ -24,7 +24,7 @@ What the sweep returned
 `docs/ANALYTICAL_FORMULAS.md` returned the bit-exact γ₀-invariance of Q_peak
 and HWHM_left/Q_peak across γ₀ ∈ {0.025, 0.05, 0.10} (`:2870`), the measurement
 half of the scale claim. `experiments/` returned the theorem half twice:
-[`Q_SCALE_THREE_BANDS.md`](../experiments/Q_SCALE_THREE_BANDS.md) (Tier 1,
+[`Q_SCALE_THREE_BANDS.md`](../experiments/gamma/Q_SCALE_THREE_BANDS.md) (Tier 1,
 2026-04-22) owns the rescaling identity `L(λ·J, λ·γ₀) = λ·L(J, γ₀)` at `:83`,
 with a λ-sweep spanning a factor 100 in γ₀ at N=5 (`:66-81`) in which two of the
 four columns agree to three decimals; the source explains the γ₀ = 0.01 scatter
@@ -171,7 +171,7 @@ because what it turns out to be is not a second estimate.
 |---|---|---|---|---|
 | liquid water, 300 K | 0.02 (historical direct-liquid-water value) | J ~ 0.5 meV: a round value inside the ice-scoped cited row (Bove 2009, pre-repair baseline `ec7cc619fa075d82137698cedee27b742b7dd6fc:docs/water/HYDROGEN_BOND_QUBIT.md:204`), applied to liquid water without comment | the 25 meV estimate | pre-repair baseline `ec7cc619fa075d82137698cedee27b742b7dd6fc:docs/water/HYDROGEN_BOND_QUBIT.md:211` |
 | Zundel cation | 4.8 (historical; no current Zundel-Q assignment) | J = 124 meV, no source. The pre-repair baseline `ec7cc619fa075d82137698cedee27b742b7dd6fc:docs/water/PROTON_WIRE_CROSSING.md:244-251` identifies 124 meV = 1000.1 cm⁻¹ as the H₅O₂⁺ shared-proton stretch fundamental, i.e. a vibrational quantum rather than an inter-site coupling | the 25 meV estimate | pre-repair baseline `ec7cc619fa075d82137698cedee27b742b7dd6fc:docs/water/HYDROGEN_BOND_QUBIT.md:255` |
-| DNA base pair | 0.01 | J = 0.5 cm⁻¹ | γ = 50 cm⁻¹ ≈ 6.2 meV, and **not** the 25 meV estimate. Both come from the cm⁻¹ set below | `experiments/DNA_BASE_PAIRING.md:101` (J), `:102` (γ) |
+| DNA base pair | 0.01 | J = 0.5 cm⁻¹ | γ = 50 cm⁻¹ ≈ 6.2 meV, and **not** the 25 meV estimate. Both come from the cm⁻¹ set below | `experiments/substrates/DNA_BASE_PAIRING.md:101` (J), `:102` (γ) |
 | liquid water again, 300 K | 0.01 | the same J = 0.5 cm⁻¹ | the same γ = 50 cm⁻¹ | `simulations/water/proton_water_chain.py:280-285` |
 | enzyme active site | ~1 | J ~ 0.5 meV, water's numerator | γ ≈ 0.5 meV, a stipulated 50× reduction of the 25 meV estimate | `hypotheses/PROTEIN_AS_CONCENTRATOR.md:71` |
 | π-conjugated carbon, 300 K | ~100 (historical energy quotient; no current carbon-Q assignment) | Hückel β ≈ 2.4 eV, written without a source citation in [the framework lens](carbon/BENZENE_HUCKEL_FRAMEWORK_LENS.md#framework-vocabulary-translation) | the 25 meV thermal energy, not an established γ | [carbon's conditional C4 and C6 working model](carbon/README.md#conditional-c4-and-c6-working-model) |
@@ -232,10 +232,10 @@ In the pre-repair baseline `ec7cc619fa075d82137698cedee27b742b7dd6fc`, the
 `docs/water/PROTON_WATER_CHAIN.md:55,270`,
 `ec7cc619fa075d82137698cedee27b742b7dd6fc:docs/carbon/README.md:386`) and six
 DNA readings (`docs/water/HYDROGEN_BOND_QUBIT.md:178`,
-`experiments/DNA_BASE_PAIRING.md:47,99,141,219`, and
+`experiments/substrates/DNA_BASE_PAIRING.md:47,99,141,219`, and
 `experiments/README.md:138`). The baseline's two bare sweep rows were
 `docs/water/HYDROGEN_BOND_QUBIT.md:141` and
-`experiments/DNA_BASE_PAIRING.md:99`.
+`experiments/substrates/DNA_BASE_PAIRING.md:99`.
 
 **The rule this leaves.** γ is a rate, obtained either from a measured time as
 1/(2T₂) or computed from a bath spectral density together with a coupling
@@ -320,11 +320,11 @@ not.
 1. **Q = J/γ₀**, the scale. This document, `Q_REGIME_ANCHORS.md`,
    `Q_SCALE_THREE_BANDS.md`.
 2. **Q_max = |Im λ| / |Re λ|**, a resonator quality factor, defined at
-   `experiments/VEFFECT_CAVITY_MODES.md:189` as `J·μ_max/γ` and computed at
+   `experiments/spectral/VEFFECT_CAVITY_MODES.md:189` as `J·μ_max/γ` and computed at
    `simulations/neural/neural_gamma_cavity.py:247`. Both numbers in the
    comparison it draws (C. elegans 0.1 against the qubit chain's 68 to 75) are
    this object, not object 1. That comparison was withdrawn on 2026-08-25: see
-   `experiments/NEURAL_GAMMA_CAVITY.md`, Result 2b, which supplies the
+   `experiments/substrates/NEURAL_GAMMA_CAVITY.md`, Result 2b, which supplies the
    numerator and denominator provenance item (5)(b) of the arc
    `substrate_q_provenance` asked for. The arc stays open; (5)(b)'s third leg,
    the thermal-regime explanation, was deleted rather than answered. The 68 to
@@ -357,7 +357,7 @@ not.
 - Not that one ratio always suffices. With J, γ_A and γ_B the unit still
   divides out, since L is homogeneous of degree 1 in all its rates jointly, but
   the shape then depends on J/γ_A and γ_B/γ_A separately rather than on a single
-  Q (`experiments/OBSERVER_DEPENDENT_VISIBILITY.md`, its "Important Correction"
+  Q (`experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md`, its "Important Correction"
   section, which resolves the same document's earlier "depends on the absolute
   noise rate" wording into exactly these ratios; that wording has since been
   withdrawn from the prose there and from the linked script, though the stored
@@ -372,7 +372,7 @@ not.
   collapse a band. [The README's open follow-ups](water/README.md#open-follow-ups)
   scopes the needed γ_Z(T) estimate and pump-probe IR data.
 - **The Zundel coupling.** 124 meV is unsourced and suspected to be a stretch
-  fundamental; `experiments/DNA_BASE_PAIRING.md:101` carries the same cation at
+  fundamental; `experiments/substrates/DNA_BASE_PAIRING.md:101` carries the same cation at
   250 cm⁻¹ ≈ 31 meV. The historical 4.8 and 5.0 figures assign no current
   Zundel Q; neither candidate coupling is sourced. [Open item 1](water/PROTON_WIRE_CROSSING.md#open)
   retains the primary-source question.
@@ -400,7 +400,7 @@ not.
 
 ## Related
 
-- [`experiments/Q_SCALE_THREE_BANDS.md`](../experiments/Q_SCALE_THREE_BANDS.md): the scale result and the three bands, with the rescaling identity.
+- [`experiments/gamma/Q_SCALE_THREE_BANDS.md`](../experiments/gamma/Q_SCALE_THREE_BANDS.md): the scale result and the three bands, with the rescaling identity.
 - [`docs/Q_REGIME_ANCHORS.md`](Q_REGIME_ANCHORS.md): the ten named anchors on the Q axis.
 - [`docs/THE_GENESIS_OF_AN_OSCILLATION.md`](THE_GENESIS_OF_AN_OSCILLATION.md): the exact factorisation L = γ₀·L₁(Q).
 - [`docs/THE_ATMOSPHERE_AND_THE_CANCELLED_FORMULAS.md`](THE_ATMOSPHERE_AND_THE_CANCELLED_FORMULAS.md): what cancelling the unit costs.

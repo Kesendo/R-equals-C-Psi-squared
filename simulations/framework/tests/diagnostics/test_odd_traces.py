@@ -1,6 +1,6 @@
 """The odd centred power sums modulo primes (framework.diagnostics.odd_traces), the Python twin of the sextant's
 OddTraceObstruction: the same verdicts as compute/MirrorWorld.Tests/SextantTests.cs on the same settings, and the
-seventh against the closed form of experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md."""
+seventh against the closed form of experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md."""
 from __future__ import annotations
 
 import sys

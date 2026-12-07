@@ -4,7 +4,7 @@ M = Π·L·Π⁻¹ + L + 2Σγ·I in the Pauli-string basis (Π per site: I↔X 
 Y→iZ, Z→iY; Z-dephasing γ(ZρZ − ρ)), blocked by XY-weight w. The zero-immunity
 theorem (docs/proofs/PROOF_ZERO_IMMUNITY.md) is about the diagonal blocks
 (0,0) and (N,N); this script reads all blocks, for the numbers quoted in
-experiments/V_EFFECT_BOUNDARY_LOCALIZATION.md and in the proof's section
+experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md and in the proof's section
 "Where the theorem stops":
 
   1. Tests 3 and 5 of veffect_weight_immunity.py: the break off the diagonal.

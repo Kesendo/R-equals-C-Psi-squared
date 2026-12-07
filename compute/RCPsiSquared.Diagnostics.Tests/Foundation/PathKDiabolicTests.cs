@@ -217,7 +217,7 @@ public class PathKDiabolicTests
     // The exact pipeline reproduces the science: on the path-4 near-axis box it finds the same complex-q
     // diabolic (q≈0.6118±0.012i) the tracked path does, semisimple and off-axis — so the new path is gated on
     // a known result before it is trusted to count path-6 (N=7). The full N=5→11 / N=6→16 counts are the CLI
-    // re-gate (documented in experiments/F89_PATH_K_DIABOLIC.md, too slow for a unit test).
+    // re-gate (documented in experiments/spectral/F89_PATH_K_DIABOLIC.md, too slow for a unit test).
     [Fact]
     public void FindDiabolicsExact_Path4_FindsNearAxisDiabolic_Semisimple()
     {

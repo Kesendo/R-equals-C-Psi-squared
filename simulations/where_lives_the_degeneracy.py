@@ -81,7 +81,7 @@ print("  fast partner. So Tom's hunch is right -- the two structures DO connect 
 print("  '97', and the degeneracy is mirror-symmetric, not future-heavy. F94's named N=4 Dyson")
 print("  coefficient is separate; the link between degeneracy and the slow/fast axis is the palindrome.")
 print("* ALREADY KNOWN: this multiplicity-mirror is the central result of")
-print("  experiments/DEGENERACY_PALINDROME.md ('The Palindrome Inside the Palindrome', 2026-04-03):")
+print("  experiments/spectral/DEGENERACY_PALINDROME.md ('The Palindrome Inside the Palindrome', 2026-04-03):")
 print("  d_total(k) = d_total(N-k) proven from Pi, with the full per-grid sequence and closed forms.")
 print("  This script is the coarse (two-half-sum) rediscovery; its NEW axis is topology (see")
 print("  rmt_topology_csr.py), which that chain-only document does not sweep.")

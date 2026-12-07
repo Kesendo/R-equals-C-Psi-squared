@@ -27,7 +27,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///
 /// <para>Tier1Derived: follows from already-derived parents, F83's anti-fraction closed form (½ at
 /// r=0) and F115's valuation verdict. Anchors: docs/ANALYTICAL_FORMULAS.md F81/F83/F115 +
-/// experiments/F115_OBSTRUCTION_DISTRIBUTION.md (Connection to the bit_b axis).</para></summary>
+/// experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md (Connection to the bit_b axis).</para></summary>
 public sealed class AntiFractionObstructionOrthogonalityClaim : Claim, IZ2AxisClaim
 {
     public readonly record struct BatteryCase(string Name, string Detail, string Expected, string Actual)
@@ -48,7 +48,7 @@ public sealed class AntiFractionObstructionOrthogonalityClaim : Claim, IZ2AxisCl
         : base("F81/F115 orthogonality: the anti-fraction is degenerate (1/2) in the diagonal cell where the (1+x)-valuation carries the verdict on chains of N >= 2k-2 sites",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F81/F83/F115 + " +
-               "experiments/F115_OBSTRUCTION_DISTRIBUTION.md (Connection to the bit_b axis)")
+               "experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md (Connection to the bit_b axis)")
     {
         AntiFractionClaim = antiFraction ?? throw new ArgumentNullException(nameof(antiFraction));
         ObstructionClaim = obstruction ?? throw new ArgumentNullException(nameof(obstruction));

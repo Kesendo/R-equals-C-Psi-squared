@@ -37,11 +37,11 @@ namespace RCPsiSquared.Core.F1;
 /// commuting with X^⊗N (Π_Z(ρ) = ρᵀ·X^⊗N being this claim's Π; a Y-directed field lies outside this fixed Π but inside the rotated one above,
 /// R_z(π/2) commuting with every Z_k), the identity
 /// becomes Π_Z·L·Π_Z⁻¹ = −L − {Σc†c, ·}, Σc†c the jumps' decay operator (<c>CorrelatedZDephasingPriceClaim</c>,
-/// <c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>). Mixed dephasing axes across sites also stay palindromic
+/// <c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>). Mixed dephasing axes across sites also stay palindromic
 /// as long as at most two distinct axes appear in any one connected component of the graph.
 /// Two Π families exist (P1, P4). The DM bond is palindromic too, but
 /// under a site-alternating Π, not this uniform one, so it is NOT in this claim's validity
-/// set (see <c>experiments/NON_HEISENBERG_PALINDROME.md</c>). Breaks for depolarizing
+/// set (see <c>experiments/mirror/NON_HEISENBERG_PALINDROME.md</c>). Breaks for depolarizing
 /// noise: with the standard convention (total rate γ per site = γ/3 per axis) the residual
 /// is (2/3)Σγ, linear in γ and N, measured as the max entry of M IN THE PAULI-STRING BASIS
 /// (a max entry is not a norm; the same operator reads (2/9)Σγ in the computational basis,

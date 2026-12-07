@@ -1,7 +1,7 @@
 """
 The N = 6 ring of Dynamic Entanglement §9.1, in the retired tool's reading and exactly
 =====================================================================================
-experiments/DYNAMIC_ENTANGLEMENT.md §9.1 reports the retired delta_calc tool's
+experiments/crossing/DYNAMIC_ENTANGLEMENT.md §9.1 reports the retired delta_calc tool's
 simulate_subsystem_crossing on the alternating state |0+0+0+> on the six-site Heisenberg ring,
 gamma 0.05, t_max 5 (the Claude Desktop log of the chat's MCP holds the call, 2026-02-18 11:29 UTC,
 and keeps its head and its tail, crossing_count 0, but not the maxima). The tool returns each

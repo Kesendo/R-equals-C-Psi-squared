@@ -24,7 +24,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// in <c>docs/proofs/MIRROR_SYMMETRY_PROOF.md</c>.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F87 +
-/// <c>experiments/V_EFFECT_FINE_STRUCTURE.md</c> +
+/// <c>experiments/mirror/V_EFFECT_FINE_STRUCTURE.md</c> +
 /// <c>compute/RCPsiSquared.Diagnostics/F87/F87TrichotomyClassification.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c>.</para></summary>
 public sealed class F87Pi2Inheritance : Claim, IZ2AxisClaim
@@ -51,7 +51,7 @@ public sealed class F87Pi2Inheritance : Claim, IZ2AxisClaim
         : base("F87 trichotomy inherits from Pi2-Foundation: discriminator via F1 (2 = a_0)",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F87 + " +
-               "experiments/V_EFFECT_FINE_STRUCTURE.md + " +
+               "experiments/mirror/V_EFFECT_FINE_STRUCTURE.md + " +
                "compute/RCPsiSquared.Diagnostics/F87/F87TrichotomyClassification.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs")
     {

@@ -2,7 +2,7 @@
 """XZ+YZ and ZX+ZY have a LOCAL palindrome mirror: a continuous uniform per-site map.
 
 This is the committed demonstration behind the correction of the old "genuinely non-local
-/ entangled Π" verdict (experiments/PI_OPERATOR_ENTANGLEMENT.md, hypotheses/THE_BOOT_SCRIPT.md).
+/ entangled Π" verdict (experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md, hypotheses/THE_BOOT_SCRIPT.md).
 The old verdict came from two narrowing lenses:
 
   1. the per-site map was searched only over the discrete signed-permutation crossovers

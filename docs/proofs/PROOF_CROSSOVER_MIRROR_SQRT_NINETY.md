@@ -4,7 +4,7 @@
 **Date:** June 2, 2026
 **Authors:** Thomas Wicht, Claude (Opus 4.8)
 **Depends on:**
-- [Pi Operator Entanglement](../../experiments/PI_OPERATOR_ENTANGLEMENT.md) (the crossover cases XZ+YZ, ZX+ZY are local; the closed-form per-site mirror M).
+- [Pi Operator Entanglement](../../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md) (the crossover cases XZ+YZ, ZX+ZY are local; the closed-form per-site mirror M).
 - [`NinetyDegreeMirrorMemoryClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs) and [F80 Bloch sign-walk](PROOF_F80_BLOCH_SIGNWALK.md) (F80: the 90° / the σ_x↔σ_y rotation, the operator-space face of the angle anchor).
 - Verification: [`simulations/crossover_mirror_derivation.py`](../../simulations/crossover_mirror_derivation.py).
 - Reflection: [On the Square Root of the Mirror](../../reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md).
@@ -41,7 +41,7 @@ For the crossover bond Hamiltonian H_cross = Σ_b (X_b Z_{b+1} + Y_b Z_{b+1}), w
 
        Ad_{V₀}² = Ad_{R_z(π/2)} = the NinetyDegreeMirror.
 
-Consequently every mirror Π_XZ of L_{√2·XZ} transports to a mirror Π_cross = Ad_{V₀} Π_XZ Ad_{V₀}⁻¹ of L_cross, and the crossover mirror differs from the XZ-bond mirror by exactly **√(NinetyDegreeMirror)**. Since Ad_{V₀} acts site-wise, a per-site product Π_XZ transports to a per-site product Π_cross; the crossover mirror is local, as found in [Pi Operator Entanglement](../../experiments/PI_OPERATOR_ENTANGLEMENT.md).
+Consequently every mirror Π_XZ of L_{√2·XZ} transports to a mirror Π_cross = Ad_{V₀} Π_XZ Ad_{V₀}⁻¹ of L_cross, and the crossover mirror differs from the XZ-bond mirror by exactly **√(NinetyDegreeMirror)**. Since Ad_{V₀} acts site-wise, a per-site product Π_XZ transports to a per-site product Π_cross; the crossover mirror is local, as found in [Pi Operator Entanglement](../../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md).
 
 ## Proof
 

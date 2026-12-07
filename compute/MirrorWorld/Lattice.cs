@@ -117,7 +117,7 @@ public sealed class Lattice : GameObject
             e.WeightByDisagreement(), l.WeightByDisagreement());
     }
 
-    // ---- the opening law (experiments/LATTICE_OPENING_LAW.md, found playing 2026-07-16): on the
+    // ---- the opening law (experiments/mirror/LATTICE_OPENING_LAW.md, found playing 2026-07-16): on the
     // cat pair psi(theta) = cos|0..0> + sin|1..1> the entry-wise distance between e and its
     // one-sided reading L has the closed form
     //     opening(t) = max(|cos^2 - x|, |sin^2 - x|), x = cos*sin * e^(-2*G*t), G = N*gamma.

@@ -1,4 +1,4 @@
-r"""grid_proof_sweep.py  (deterministic grid+CRT runner; see experiments/F89_SEED_EXISTENCE_REDUCTION.md).
+r"""grid_proof_sweep.py  (deterministic grid+CRT runner; see experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md).
 
 DETERMINISTIC PROOF that the committed cross_form (simulations/cross_triple_orthogonality.py)
 vanishes identically on the variety  V = {cos a1+cos a2+cos a3 = 0} x {cos b1+cos b2+cos b3 = 0},

@@ -320,7 +320,7 @@ def gate_axis_membership(report):
 
     NOTHING HERE IS A NEW LAW, and it belongs to a CLAUSE of F153 rather than a number of its own.
     Committed already: the identity (*) `P^T L P = -conj(L) - c*Id` of
-    experiments/WHAT_THE_R90_LOCUS_BUYS.md, with algebraic multiplicities and no normality needed,
+    experiments/spectral/WHAT_THE_R90_LOCUS_BUYS.md, with algebraic multiplicities and no normality needed,
     and the reading that for real c the pairing reflects Re and leaves Im UNCHANGED; F153's own
     statement that the symmetry holds at every REAL coupling while flatness sets in only above one;
     and the generator itself (F152). The self-pairing step is owned too, as a typed claim:

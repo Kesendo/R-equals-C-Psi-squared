@@ -4,7 +4,7 @@
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [Uniqueness of the 1/4 Boundary](../docs/proofs/UNIQUENESS_PROOF.md), [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md), [Primordial Qubit](PRIMORDIAL_QUBIT.md), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md)
-**See also:** [the K-partnership proof](../docs/proofs/PROOF_K_PARTNERSHIP.md), [Z⊗N Partnership](../experiments/Z_N_PARTNERSHIP.md)
+**See also:** [the K-partnership proof](../docs/proofs/PROOF_K_PARTNERSHIP.md), [Z⊗N Partnership](../experiments/mirror/Z_N_PARTNERSHIP.md)
 
 ---
 

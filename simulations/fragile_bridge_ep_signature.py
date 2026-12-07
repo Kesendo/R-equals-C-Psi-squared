@@ -92,7 +92,7 @@ every grid coupling the Jordan rank of the collision in the symmetry sector that
 
 Section 7 prints gamma_crit * J_bridge at six couplings from 20 to 1000, as samples.
 
-Anchors: hypotheses/FRAGILE_BRIDGE.md Sections 2 and 3, experiments/PT_SYMMETRY_ANALYSIS.md,
+Anchors: hypotheses/FRAGILE_BRIDGE.md Sections 2 and 3, experiments/mirror/PT_SYMMETRY_ANALYSIS.md,
 docs/ANALYTICAL_FORMULAS.md F19 and F40, F118 (PROOF_PI_FACTORS_AS_R_TIMES_D.md).
 """
 import ast

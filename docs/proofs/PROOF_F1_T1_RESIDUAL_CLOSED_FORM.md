@@ -20,7 +20,7 @@ Let L = L_H + L_Z + L_T1 be the Lindbladian for a 2-bilinear Pauli Hamiltonian H
 
     M := Π · L · Π⁻¹ + L + 2 · Σ_l γ_l · I.
 
-In the framework's orthonormal Pauli-string basis (the basis used by `palindrome_residual` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py); see also [F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven) and [the F49 Frobenius dictionary in `project_palindrome_frobenius_scaling`](../../experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md)), the residual norm decomposes orthogonally as
+In the framework's orthonormal Pauli-string basis (the basis used by `palindrome_residual` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py); see also [F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven) and [the F49 Frobenius dictionary in `project_palindrome_frobenius_scaling`](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md)), the residual norm decomposes orthogonally as
 
     ‖M‖²_F = 2^(N+2) · n_YZ · ‖H‖²_F  +  4^(N−1) · [ 3 · Σ_l γ^{T1}²_l  +  4 · (Σ_l γ^{T1}_l)² ].
 

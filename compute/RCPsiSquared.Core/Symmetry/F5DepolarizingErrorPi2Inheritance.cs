@@ -34,12 +34,12 @@ namespace RCPsiSquared.Core.Symmetry;
 /// channel at unit budget. Hence 2/3.</para>
 ///
 /// <para>Tier outcome: <b>Tier1Derived</b>. F5 is Tier 1 proven in
-/// <c>experiments/DEPOLARIZING_PALINDROME.md</c> + ANALYTICAL_FORMULAS F5; the
+/// <c>experiments/mirror/DEPOLARIZING_PALINDROME.md</c> + ANALYTICAL_FORMULAS F5; the
 /// Pi2-Foundation anchoring of its three constants is algebraic-trivial
 /// composition once F5 is granted.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F5 +
-/// <c>experiments/DEPOLARIZING_PALINDROME.md</c> +
+/// <c>experiments/mirror/DEPOLARIZING_PALINDROME.md</c> +
 /// <c>compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs</c> (the parent F1
 /// identity which BREAKS for depolarizing, with this measured residual) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
@@ -94,7 +94,7 @@ public sealed class F5DepolarizingErrorPi2Inheritance : Claim, IZ2AxisClaim
         : base("F5 depolarizing error coefficient (2N/3 = (2/3)·Σγ) inherits from Pi2-Foundation",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F5 + " +
-               "experiments/DEPOLARIZING_PALINDROME.md + " +
+               "experiments/mirror/DEPOLARIZING_PALINDROME.md + " +
                "compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs")

@@ -142,7 +142,7 @@ public sealed class OneDephasedSeatClaim : Claim
                "docs/ANALYTICAL_FORMULAS.md (F165, the index entry; F157, the blind seat) + " +
                "docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md (Theorem 6's far equations) + " +
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (F158, Lemma 1's second corollary, Lemma 3 and section (f5)) + " +
-               "experiments/THE_PALINDROME_AS_A_COLOURING.md (the colouring rule)")
+               "experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md (the colouring rule)")
     {
         TwoEndCount = twoEndCount ?? throw new ArgumentNullException(nameof(twoEndCount));
         ComplementConnection = complementConnection ?? throw new ArgumentNullException(nameof(complementConnection));
@@ -274,7 +274,7 @@ public sealed class OneDephasedSeatClaim : Claim
                          "Read at the rows the proof names (C, D, E and the N = 4 family have rank 2 at the watched seat, " +
                          "so neither kind of mirror carries them); live: the operator Schmidt ranks of W across the three " +
                          "cuts at inspect --root trianglelocus. The same lemma in rank form, for a thermal steady state, is " +
-                         "MirrorLocalityBoundClaim's (finding 1 of experiments/THE_CUBE_SITE_BY_SITE.md), adjacent, not a parent.");
+                         "MirrorLocalityBoundClaim's (finding 1 of experiments/mirror/THE_CUBE_SITE_BY_SITE.md), adjacent, not a parent.");
 
             yield return new InspectableNode("scope, and what would falsify it",
                 summary: "The triangle's loci need Heisenberg bonds with at most one coupling zero and the jump Z on d " +

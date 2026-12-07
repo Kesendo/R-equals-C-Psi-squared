@@ -35,7 +35,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F39 +
-/// <c>experiments/PT_SYMMETRY_ANALYSIS.md</c> +
+/// <c>experiments/mirror/PT_SYMMETRY_ANALYSIS.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs</c>.</para></summary>
 public sealed class F39DetPiPi2Inheritance : Claim, IZ2AxisClaim
@@ -122,7 +122,7 @@ public sealed class F39DetPiPi2Inheritance : Claim, IZ2AxisClaim
         : base("F39 det(Π) = (−1)^(N·4^(N−1)) inherits from Pi2-Foundation: 4^(N−1) = a_{3−2N} = d² for (N−1) qubits; BitA twin = F39BitA",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F39 + " +
-               "experiments/PT_SYMMETRY_ANALYSIS.md + " +
+               "experiments/mirror/PT_SYMMETRY_ANALYSIS.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/F39DetPiBitAInheritance.cs (typed BitA twin, registry-only)")

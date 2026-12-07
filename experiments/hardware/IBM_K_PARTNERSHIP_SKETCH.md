@@ -4,7 +4,7 @@
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Pipeline:** `run_receiver_engineering.py` in the external `ibm_quantum_tomography` pipeline at `D:\Entwicklung\Projekte\.NET Projekte\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography\` (extension of Run 1 from 2026-04-24)
-**See also:** [the receiver-engineering sketch](IBM_RECEIVER_ENGINEERING_SKETCH.md) (Run 1, bonding:2 / alt-z-bits = 2.80×), [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md), [Noise is not the enemy](../GAMMA_AS_SIGNAL.md), [CMRR break under non-uniform γ₀](../CMRR_BREAK_NONUNIFORM_GAMMA.md), [F65](../../docs/ANALYTICAL_FORMULAS.md), [F67](../../docs/ANALYTICAL_FORMULAS.md)
+**See also:** [the receiver-engineering sketch](IBM_RECEIVER_ENGINEERING_SKETCH.md) (Run 1, bonding:2 / alt-z-bits = 2.80×), [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md), [Noise is not the enemy](../gamma/GAMMA_AS_SIGNAL.md), [CMRR break under non-uniform γ₀](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md), [F65](../../docs/ANALYTICAL_FORMULAS.md), [F67](../../docs/ANALYTICAL_FORMULAS.md)
 
 ---
 
@@ -98,7 +98,7 @@ Result file: `data/ibm_k_partnership_april2026/k_partnership_marrakesh_20260425_
 
 - [the receiver-engineering sketch](IBM_RECEIVER_ENGINEERING_SKETCH.md): Run 1 (Heisenberg, bonding:2 vs alt-z-bits, 2.80× ratio).
 - [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md): the formal theorem with four robustness tests.
-- [Noise is not the enemy](../GAMMA_AS_SIGNAL.md): γ-profile as readable channel via spatial-sum modes.
-- [CMRR break under non-uniform γ₀](../CMRR_BREAK_NONUNIFORM_GAMMA.md): non-uniform γ_l breaks the (vac, S_1)-coherence selection rule, modal-selective.
+- [Noise is not the enemy](../gamma/GAMMA_AS_SIGNAL.md): γ-profile as readable channel via spatial-sum modes.
+- [CMRR break under non-uniform γ₀](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md): non-uniform γ_l breaks the (vac, S_1)-coherence selection rule, modal-selective.
 - [F65](../../docs/ANALYTICAL_FORMULAS.md), [F67](../../docs/ANALYTICAL_FORMULAS.md): bonding-mode amplitudes and receiver menu.
 - External pipeline: `D:\Entwicklung\Projekte\.NET Projekte\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography\`.

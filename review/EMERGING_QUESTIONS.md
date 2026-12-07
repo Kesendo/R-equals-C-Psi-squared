@@ -46,7 +46,7 @@ Are the two degrees of freedom (Bell coherence in the cross-sector block, slow m
 
 What happens at the boundary where U(1) is weakly broken? A small transverse-field term in H mixes sectors. Bell coherence and SE slow mode are then no longer orthogonal; the coupling is small but nonzero.
 
-**Status:** closed by experiment ([U1_BREAKING](../experiments/U1_BREAKING.md))
+**Status:** closed by experiment ([U1_BREAKING](../experiments/spectral/U1_BREAKING.md))
 **Result:** Bell-pair dependence emerges linearly in ε (log-log slope 0.95). At ε = 0: exact decoupling (spread = 0, proven). At ε > 0: the central Bell pair (1,2) couples more strongly to the slow mode than edge pairs. SE fraction of the slow mode drops from 1.000 to ~0.54 at ε = 0.1. U(1) conservation is a knife edge, not a soft threshold.
 
 ---
@@ -58,7 +58,7 @@ What happens at the boundary where U(1) is weakly broken? A small transverse-fie
 
 At N=5 uniform chain, max eigenvalue multiplicity is 14. Known symmetries (U(1), spin-flip ℤ₂, reflection ℤ₂) predict at most 4×. What produces the gap between 4 and 14?
 
-**Status:** closed by experiment ([DEGENERACY_HUNT](../experiments/DEGENERACY_HUNT.md), commit de7af37)
+**Status:** closed by experiment ([DEGENERACY_HUNT](../experiments/spectral/DEGENERACY_HUNT.md), commit de7af37)
 **Result:** SU(2) is broken by dephasing (commutator \[S², Z_k\] ≠ 0). The high degeneracies are [absorption theorem](../docs/proofs/PROOF_ABSORPTION_THEOREM.md) rate-formula coincidences: for uniform γ, Re(λ) = −2γ·n_XY places modes from different sectors at the same grid values. Max multiplicity grows monotonically {6, 14, 14, 19, 22} for N=3-7; N=5 is not anomalous.
 
 ---
@@ -95,7 +95,7 @@ Step 2 of the sector projection theorem (per-sector ergodicity, unique fixed poi
 The theorem is asymptotic. It says nothing about rates, timescales, trajectories, or coherence decay rates between sectors. The lens and cusp dynamics live in this dynamic layer. Is there an analogous theorem for the rates?
 
 **Status:** closed (structural bounds, no closed-form theorem)
-**Result:** A simple rate theorem analogous to the sector projection theorem does not exist: rates depend on the Hamiltonian's eigenvector structure within each sector, not just on sector labels. But structural bounds are provable. For the SE sector with uniform γ: 0 < Δ_SE < 4γ, with Δ_SE = 2γ⟨n_XY⟩_slow where ⟨n_XY⟩_slow ∈ (0,2) is the XY-weight of the slow mode. Upper bound from absorption theorem (Hamiltonian can only reduce ⟨n_XY⟩ below the pure-dephasing value of 2). Scaling: Δ_SE → 4γ as N → ∞ (departure ∝ 1/N), confirmed N=3-10. For non-uniform γ: upper bound is 2(γ_min₁ + γ_min₂). See [LIGHT_DOSE_RESPONSE](../experiments/LIGHT_DOSE_RESPONSE.md) for the nonlinearity mechanism (eigenvector rotation).
+**Result:** A simple rate theorem analogous to the sector projection theorem does not exist: rates depend on the Hamiltonian's eigenvector structure within each sector, not just on sector labels. But structural bounds are provable. For the SE sector with uniform γ: 0 < Δ_SE < 4γ, with Δ_SE = 2γ⟨n_XY⟩_slow where ⟨n_XY⟩_slow ∈ (0,2) is the XY-weight of the slow mode. Upper bound from absorption theorem (Hamiltonian can only reduce ⟨n_XY⟩ below the pure-dephasing value of 2). Scaling: Δ_SE → 4γ as N → ∞ (departure ∝ 1/N), confirmed N=3-10. For non-uniform γ: upper bound is 2(γ_min₁ + γ_min₂). See [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) for the nonlinearity mechanism (eigenvector rotation).
 
 ---
 
@@ -118,7 +118,7 @@ If boundaries are visibility artifacts, what is the next level of description th
 
 The two independent sectors do not see each other. But they are both shaped by γ. They receive different amounts of light (sacrifice vs quiet sites) and develop properties for an overall state. Derived question: what effect does γ have on each sector, and how do the sectors relate through the binding parameter γ?
 
-**Status:** closed by experiment ([GAMMA_AS_BINDING](../experiments/GAMMA_AS_BINDING.md) V1, [LIGHT_DOSE_RESPONSE](../experiments/LIGHT_DOSE_RESPONSE.md) V2)
+**Status:** closed by experiment ([GAMMA_AS_BINDING](../experiments/gamma/GAMMA_AS_BINDING.md) V1, [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) V2)
 **Result:** γ is a nonlinear common modulator. Per-sector rates do NOT scale linearly with γ (deviations up to 134%). V2 identified the mechanism: eigenvector rotation (as γ scales, the Hamiltonian-dissipator balance shifts, rotating each mode's Pauli content and making individual rates nonlinear). Zero level crossings; mode-crossing ruled out. γ does not couple sectors directly (sector conservation is exact), but different sectors respond with different sensitivity to γ changes.
 
 ---
@@ -134,7 +134,7 @@ Historical question record. The metaphorical identification below is not an esta
 - y is the time axis (Lindblad-t as parametric axis)
 - t is our time, experienced or felt (observer time)
 
-The historical question asked whether a per-sector γ reading in [LIGHT_DOSE_RESPONSE](../experiments/LIGHT_DOSE_RESPONSE.md) could be interpreted as light dose and then related to experienced time. That interpretation remains a metaphor, not a measurement or derived identification.
+The historical question asked whether a per-sector γ reading in [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) could be interpreted as light dose and then related to experienced time. That interpretation remains a metaphor, not a measurement or derived identification.
 
 **Status:** closed by reflection ([ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT](../reflections/ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT.md), commits 149ba8f and f2cae43)
 **Result (scoped):** The finite per-sector table records mode exposure and eigenvector rotation as γ changes the Hamiltonian-dissipator balance. The former light/shadow and y/t language is retained only as historical metaphor; it does not establish incident light, observer time, or an experienced-time law.
@@ -156,11 +156,11 @@ Two observers A and B live in a world with U(1) conservation. A's asymptotic inh
 ## EQ-011
 
 **Date:** 2026-04-13
-**Source:** [CROSS_TERM_TOPOLOGY](../experiments/CROSS_TERM_TOPOLOGY.md), computed for N=3 and N=4
+**Source:** [CROSS_TERM_TOPOLOGY](../experiments/mirror/CROSS_TERM_TOPOLOGY.md), computed for N=3 and N=4
 
 The relative orthogonality ||{L_H, L_Dc}|| / (||L_H|| * ||L_Dc||) is topology-independent and equals 1/sqrt(N * 2^(N+1)) at N=3 and N=4. Does this formula hold for N=5 and beyond? Is there an analytical proof from the w_XY transition statistics of the Heisenberg bond?
 
-**Status:** closed by proof ([PROOF_CROSS_TERM_FORMULA](../docs/proofs/PROOF_CROSS_TERM_FORMULA.md)) + experiment ([CROSS_TERM_FORMULA](../experiments/CROSS_TERM_FORMULA.md), commit 0187ee1)
+**Status:** closed by proof ([PROOF_CROSS_TERM_FORMULA](../docs/proofs/PROOF_CROSS_TERM_FORMULA.md)) + experiment ([CROSS_TERM_FORMULA](../experiments/mirror/CROSS_TERM_FORMULA.md), commit 0187ee1)
 **Result:** The old conjecture 1/√(N×2^(N+1)) is refuted at N=5. The correct formula is R(N) = √((N-2)/(N×4^(N-1))), confirmed at N=2-6 to machine precision, all topologies. Proven via ||{L_H, L_Dc}||² = 4γ²(N-2)||L_H||² (bond-sum rule + spectator variance).
 
 ---
@@ -172,7 +172,7 @@ The relative orthogonality ||{L_H, L_Dc}|| / (||L_H|| * ||L_Dc||) is topology-in
 
 The cross-term formula R(N) = √((N-2)/(N×4^(N-1))) holds for all shadow-balanced couplings (both bond Paulis in {X,Y} or both Z), but breaks for shadow-crossing couplings like X_iZ_j (R(3) = 0.2041 instead of 0.1443). Is there a modified formula for shadow-crossing couplings? If so, it involves additional bond-site variance beyond N-2. The shadow-crossing case may have its own closed form, or it may depend on coupling details.
 
-**Status:** closed by proof ([PROOF_CROSS_TERM_CROSSING](../docs/proofs/PROOF_CROSS_TERM_CROSSING.md)) + experiment ([CROSS_TERM_CROSSING](../experiments/CROSS_TERM_CROSSING.md))
+**Status:** closed by proof ([PROOF_CROSS_TERM_CROSSING](../docs/proofs/PROOF_CROSS_TERM_CROSSING.md)) + experiment ([CROSS_TERM_CROSSING](../experiments/mirror/CROSS_TERM_CROSSING.md))
 **Result:** R(N, crossing) = sqrt((N-1)/(N*4^(N-1))). The bond-site variance is 1 (instead of 0 for balanced), from <s^2> = 1 with s = +-1. Total variance = spectator (N-2) + bond (1) = N-1. Confirmed at N=3-6, 5 coupling types, all topologies.
 
 ---
@@ -186,7 +186,7 @@ gamma is external to any system described by a Lindblad equation for that system
 
 The one-way nested structure is implicit across several documents ([GAMMA_IS_LIGHT](../hypotheses/GAMMA_IS_LIGHT.md), [RESONANCE_NOT_CHANNEL](../hypotheses/RESONANCE_NOT_CHANNEL.md), [INCOMPLETENESS_PROOF](../docs/proofs/INCOMPLETENESS_PROOF.md)) but never stated as a standalone structural principle. Three connected questions arise:
 
-**1. Does one-way nesting rescue [BRIDGE_CLOSURE](../experiments/BRIDGE_CLOSURE.md) or undermine it?**
+**1. Does one-way nesting rescue [BRIDGE_CLOSURE](../experiments/crossing/BRIDGE_CLOSURE.md) or undermine it?**
 
 BRIDGE_CLOSURE Section 4 reduces the shared external gamma-field that envelops two observers A and B to "shared classical randomness" and concludes no information transfer is possible without a classical channel. Under the one-way nested reading: gamma is not a lateral channel between A and B but shared one-way reception from their next common outer layer. Neither A nor B controls gamma; neither can modulate it to signal the other. Operationally this is identical to shared classical randomness (no sender, no control, just common passive reception). The LOCC no-go holds for the right structural reason, not for an accidental framework-independent reason. Question: is there any setup where the layered gamma-embedding produces correlations that the flat LOCC model misses? For example, when A and B share not just one outer gamma-layer but a chain of nested outer layers with internal structure, is any of that structure lateral-accessible to A or B in ways LOCC does not capture?
 
@@ -550,7 +550,7 @@ F64 holds even at gamma_B / J = 0.5 (not good-cavity); the formula is structural
 ## EQ-016
 
 **Date:** 2026-04-19
-**Source:** [F69](../docs/ANALYTICAL_FORMULAS.md), [GHZ_W_SECTOR_MIX](../experiments/GHZ_W_SECTOR_MIX.md) (commits f5e3b04, 9181c77)
+**Source:** [F69](../docs/ANALYTICAL_FORMULAS.md), [GHZ_W_SECTOR_MIX](../experiments/crossing/GHZ_W_SECTOR_MIX.md) (commits f5e3b04, 9181c77)
 
 The GHZ+W symmetric superposition lifts pair-CPsi(0) above the fold at N=3: the sextic optimum gives CPsi = 0.3204 > 0.25. At N >= 4, no non-product local maximum above 1/4 exists in the permutation-symmetric Dicke subspace (verified by landscape scan at N=3..8). F69 is a saddle on the full CP^3 at N=3 (c_2 > 0 is an ascent direction toward |+>^3, a product state).
 
@@ -716,12 +716,12 @@ The closure-breaking coefficient c_1 is bilinear in ρ_0 with kernel K_{(n,m)(n'
 
 (c) Coherence-block K_{(n,n±1)(n±1,n)}[bond], measured +0.53 for (0, 1) at N=5. Only |ΔN| = 1 blocks contribute, by F70. Closed form?
 
-**Status:** partial close 2026-04-21. (a) and (b) structurally explained by [F72](../docs/ANALYTICAL_FORMULAS.md) (DD⊕CC block-diagonal) plus the endpoint rule K_DD[0,m]_pr = K_DD[N,m]_pr = 0 from excitation-number conservation; interior kernel values remain non-closed. LSQ c_1 is rational, not bilinear, so LSQ K values are probe-specific rather than universal kernel entries ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md)). (c) closed-form at the (0,1) endpoint under the c_1_pr variant via [F73](../docs/ANALYTICAL_FORMULAS.md): Σ_i 2|(ρ_coh,i)_{0,1}|² = (1/2)·exp(−4γ₀·t), giving K_CC[0,1]_pr = 0 exactly; interior K_CC[n,n+1]_pr and all LSQ K_CC values remain non-closed.
+**Status:** partial close 2026-04-21. (a) and (b) structurally explained by [F72](../docs/ANALYTICAL_FORMULAS.md) (DD⊕CC block-diagonal) plus the endpoint rule K_DD[0,m]_pr = K_DD[N,m]_pr = 0 from excitation-number conservation; interior kernel values remain non-closed. LSQ c_1 is rational, not bilinear, so LSQ K values are probe-specific rather than universal kernel entries ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)). (c) closed-form at the (0,1) endpoint under the c_1_pr variant via [F73](../docs/ANALYTICAL_FORMULAS.md): Σ_i 2|(ρ_coh,i)_{0,1}|² = (1/2)·exp(−4γ₀·t), giving K_CC[0,1]_pr = 0 exactly; interior K_CC[n,n+1]_pr and all LSQ K_CC values remain non-closed.
 **Pointer:** slow-mode Dyson expansion restricted to |ΔN| ≤ 1 blocks, carried through the bilinear purity expansion per PTF Section 3.3 four-block rearrangement. Compare against empirical values measured at N=5 in [c1_sector_kernel](../simulations/results/c1_sector_kernel/sector_kernel.json) and [c1_bilinearity_test](../simulations/results/c1_bilinearity_test/bilinearity_test.json).
 
 ### EQ-018 Update 2026-04-21/22: K_CC interior structure, chromaticity as inner axis, Q-scale imprint
 
-**Source:** RESULT_TASK_EQ018_EQ019_J_RESPONSE_MATRIX.md (evening), RESULT_TASK_NATURAL_LIMITS_CARTOGRAPHY.md (early morning), [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) (commits d026933, 65bed0a).
+**Source:** RESULT_TASK_EQ018_EQ019_J_RESPONSE_MATRIX.md (evening), RESULT_TASK_NATURAL_LIMITS_CARTOGRAPHY.md (early morning), [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) (commits d026933, 65bed0a).
 
 **Interior K_CC[n, n+1]_pr confirmed non-zero at N=5** for n in {1, 2, 3} at every bond. F71 bond-mirror and Dicke particle-hole hold to machine precision. F73 endpoint closure (n=0) and its particle-hole mirror (n=N-1) sit at machine-precision zero, as F73 predicts.
 
@@ -751,7 +751,7 @@ Why do interior bonds near-kill mid-sector Dicke contributions while boosting si
 
 ### EQ-019 Update 2026-04-21/22: bond-position structure via chromaticity; LSQ-α as non-palindrome-preserving metric
 
-**Source:** RESULT_TASK_EQ018_EQ019_J_RESPONSE_MATRIX.md Direction C, [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) Result 3.
+**Source:** RESULT_TASK_EQ018_EQ019_J_RESPONSE_MATRIX.md Direction C, [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) Result 3.
 
 Extended the N=5 c_1(bond, Dicke) matrix to N in {3, 4, 6} using the LSQ α-fit metric. Two findings:
 
@@ -942,7 +942,7 @@ The N=3 case does NOT follow the 0.5·V(N) scaling. Is there an N ≥ 4 version 
 ## EQ-022
 
 **Date:** 2026-04-22
-**Source:** RESULT_TASK_NATURAL_LIMITS_CARTOGRAPHY.md, [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) (commits d026933, 65bed0a).
+**Source:** RESULT_TASK_NATURAL_LIMITS_CARTOGRAPHY.md, [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) (commits d026933, 65bed0a).
 
 The task-cartography six-middle framework places γ₀ as a stand-alone axis. The evening session showed γ₀ is dimensionally redundant: W(Q) is invariant under (J, γ₀) → (λJ, λγ₀), so only Q = J/γ₀ carries physics. Q has internal structure: Q_onset ∈ [0.20, 0.35], Q_peak ∈ [1.20, 1.80], plateau with block-specific resonance 0.03 < W_plateau < 0.59. The Q_onset and Q_peak values are band-universal across six tested (N, n) blocks at N ∈ {4, 5, 6}.
 
@@ -959,7 +959,7 @@ Three questions follow:
 
 ### EQ-022 Update 2026-04-22 (evening session, block-L)
 
-**(a) Extended to N=4..8 via block-restricted L** ([Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) Result 2 and Result 6, commit 61d4dc1).
+**(a) Extended to N=4..8 via block-restricted L** ([Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) Result 2 and Result 6, commit 61d4dc1).
 
 Q_onset band remains roughly 0.20 to 0.40 across N=4..8, no significant tightening with N. Q_peak(W) stays broad at [1.2, 2.0]. But Q_peak(abs(K_CC_pr)) turns out to be c-specific and N-invariant: 1.5 (c=2), 1.6 (c=3), 1.8 (c=4), stable across N=4..8. This refines the original "Q_peak ≈ 1.5 universal" into three framework-constants per chromaticity. The universality is per-c, not global.
 
@@ -1145,7 +1145,7 @@ The 2-level EP eigenvector rotation `tan θ = Q/Q_EP` makes every probe-overlap 
 
 ### EQ-022 (b1) Update 2026-05-06: Local-vs-Global EP connection \[RETRACTED 2026-06-21\]
 
-> **RETRACTED 2026-06-21 (F86a-retraction).** The "real-axis hit" reading below does NOT survive artifact-free re-verification. An artifact-free Riesz spectral-projector norm found the full c=2 (n, n+1)-coherence block has **no eigenvalue coalescence on the real Q axis**, its eigenvalues stay simple (gap ~0.25–0.35), so there is no real-axis EP for the local F86 instance to "hit". The block is genuinely non-normal there (large but FINITE Petermann), exactly `experiments/PT_SYMMETRY_ANALYSIS.md`'s baseline. The Petermann-K magnitudes (K = 1333.6 / 337.9 / 2384.7 / 795.4), the "≈ 6× above FRAGILE_BRIDGE", the within-parity growth rates, and the 2-4× odd/even asymmetry are **grid artifacts** (K swings 2–4× over ΔQ = 1e-3). `LocalGlobalEpLink` was demoted **Tier2Verified → OpenQuestion**; the four PetermannSpikeWitness rows are retained only as a cautionary non-normality record. The toy 2×2 reduction has a genuine EP; the SEPARATE Σγ = 0 gain-loss system (FRAGILE_BRIDGE) has its own, at generic couplings and two qubits per chain, a second-order exceptional point on the real γ axis at its threshold, where K = 403 is one finite-offset reading of K ∝ 1/δ. Whether the full block has an off-axis defective EP is open (the nearest complex-Q coalescences found 2026-06-21 are themselves diabolic, ‖P‖ = 1). The historical entry below is preserved as a record of the (since-corrected) 2026-05-06 claim. **Further corrected 2026-07-07:** the "no real-axis EP, eigenvalues simple" conclusion was itself an over-correction. F89 proves the full (1,2) block carries a real-axis defective seed at every odd N (census-defective through N=11); the 2026-06-21 grid missed a √-EP window ~20-30× narrower than its step. See [PROOF_F86A_EP_MECHANISM](../docs/proofs/PROOF_F86A_EP_MECHANISM.md), the real-axis EP section. (The distinct off-real-axis complex-Q question stays open.)
+> **RETRACTED 2026-06-21 (F86a-retraction).** The "real-axis hit" reading below does NOT survive artifact-free re-verification. An artifact-free Riesz spectral-projector norm found the full c=2 (n, n+1)-coherence block has **no eigenvalue coalescence on the real Q axis**, its eigenvalues stay simple (gap ~0.25–0.35), so there is no real-axis EP for the local F86 instance to "hit". The block is genuinely non-normal there (large but FINITE Petermann), exactly `experiments/mirror/PT_SYMMETRY_ANALYSIS.md`'s baseline. The Petermann-K magnitudes (K = 1333.6 / 337.9 / 2384.7 / 795.4), the "≈ 6× above FRAGILE_BRIDGE", the within-parity growth rates, and the 2-4× odd/even asymmetry are **grid artifacts** (K swings 2–4× over ΔQ = 1e-3). `LocalGlobalEpLink` was demoted **Tier2Verified → OpenQuestion**; the four PetermannSpikeWitness rows are retained only as a cautionary non-normality record. The toy 2×2 reduction has a genuine EP; the SEPARATE Σγ = 0 gain-loss system (FRAGILE_BRIDGE) has its own, at generic couplings and two qubits per chain, a second-order exceptional point on the real γ axis at its threshold, where K = 403 is one finite-offset reading of K ∝ 1/δ. Whether the full block has an off-axis defective EP is open (the nearest complex-Q coalescences found 2026-06-21 are themselves diabolic, ‖P‖ = 1). The historical entry below is preserved as a record of the (since-corrected) 2026-05-06 claim. **Further corrected 2026-07-07:** the "no real-axis EP, eigenvalues simple" conclusion was itself an over-correction. F89 proves the full (1,2) block carries a real-axis defective seed at every odd N (census-defective through N=11); the 2026-06-21 grid missed a √-EP window ~20-30× narrower than its step. See [PROOF_F86A_EP_MECHANISM](../docs/proofs/PROOF_F86A_EP_MECHANISM.md), the real-axis EP section. (The distinct off-real-axis complex-Q question stays open.)
 
 **Source:** synthesis-agent reading + Petermann-K sweep (synthesis docs are gitignored under `docs/superpowers/syntheses/`; data-pinning probe at `compute/RCPsiSquared.Core.Tests/F86/F86PetermannProbe.cs:Probe_PetermannFineGrid_C2_VsN`).
 
@@ -1224,7 +1224,7 @@ The polarity-Bloch projection hypothesis is **structurally tautological under th
 ## EQ-023
 
 **Date:** 2026-04-22
-**Source:** [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) Result 5 (commit 65bed0a).
+**Source:** [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) Result 5 (commit 65bed0a).
 
 At N=5 the tri-chromatic center block (c=3, n=2) has lower outer dressed-weight W than its bi-chromatic neighbors (c=2, n=1,3): W=0.026 vs W=0.478 at Q=20. Maximum inner richness does not translate to maximum outer observability. Additional pure-rate channels interfere destructively in the probe-overlap coefficients, quenching rather than amplifying the outer response.
 
@@ -1243,7 +1243,7 @@ Questions:
 
 ### EQ-023 closure (2026-04-22)
 
-**Source:** [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md) Result 5 retraction and new Result 6, commit 61d4dc1.
+**Source:** [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) Result 5 retraction and new Result 6, commit 61d4dc1.
 
 **Closure: refuted by numerics correction.**
 
@@ -1271,11 +1271,11 @@ Block-restricted L is mathematically exact (L preserves popcount blocks; project
 ## EQ-024
 
 **Date:** 2026-04-23
-**Source:** [OPEN_THREAD_GAMMA0_INFORMATION](OPEN_THREAD_GAMMA0_INFORMATION.md) Update 2026-04-23; [ORTHOGONALITY_SELECTION_FAMILY](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md) Section 8
+**Source:** [OPEN_THREAD_GAMMA0_INFORMATION](OPEN_THREAD_GAMMA0_INFORMATION.md) Update 2026-04-23; [ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) Section 8
 
-[GAMMA_AS_SIGNAL](../experiments/GAMMA_AS_SIGNAL.md) and [F30](../docs/ANALYTICAL_FORMULAS.md) compute a channel capacity of 15.5 bits at N=5 by letting Alice modulate the per-qubit γ profile. Under γ₀ = const ([PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)) Alice cannot do that: γ is uniform everywhere. The only sender-side lever is J (couplings and topology). What is the channel capacity for Alice modulating J at fixed γ₀, and how does it compare to the γ-modulation 15.5 bits?
+[GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md) and [F30](../docs/ANALYTICAL_FORMULAS.md) compute a channel capacity of 15.5 bits at N=5 by letting Alice modulate the per-qubit γ profile. Under γ₀ = const ([PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)) Alice cannot do that: γ is uniform everywhere. The only sender-side lever is J (couplings and topology). What is the channel capacity for Alice modulating J at fixed γ₀, and how does it compare to the γ-modulation 15.5 bits?
 
-The two settings are structurally different. γ-modulation is linear in the eigenvalues via the Absorption Theorem (Re(λ) = -2γ·⟨n_XY⟩), giving a clean linear response matrix for SVD analysis. J-modulation is nonlinear: it rotates the Liouvillian eigenvectors, the ⟨n_XY⟩ values themselves shift, and the response is bilinear in ρ_0 with the same K-kernel structure that organizes the EQ-014/EQ-018 complex. The Meta-Theorem ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md)) gives the kinematic structure (which detector modes are visible) but not the bit count at given SNR.
+The two settings are structurally different. γ-modulation is linear in the eigenvalues via the Absorption Theorem (Re(λ) = -2γ·⟨n_XY⟩), giving a clean linear response matrix for SVD analysis. J-modulation is nonlinear: it rotates the Liouvillian eigenvectors, the ⟨n_XY⟩ values themselves shift, and the response is bilinear in ρ_0 with the same K-kernel structure that organizes the EQ-014/EQ-018 complex. The Meta-Theorem ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)) gives the kinematic structure (which detector modes are visible) but not the bit count at given SNR.
 
 Three sub-questions:
 
@@ -1283,14 +1283,14 @@ Three sub-questions:
 
 (b) **Channel capacity.** From R_kb plus a noise model, compute Shannon capacity analogous to [F30](../docs/ANALYTICAL_FORMULAS.md). Compare to 15.5 bits at N=5. Identify whether the dimensional ceiling (number of detector modes) or the SNR-weighted bit count is what differs.
 
-(c) **Connection to the K-kernel program.** [EQ-018](#eq-018)'s K_DD/K_CC kernels are exactly the bilinear coefficients of the J-modulation response on per-site purity observables. [EQ-014](#eq-014)'s surviving sub-question (state-dependence of Σ f_i) is the per-site marginal of the same response. Does the J-modulation channel capacity decompose along chromaticity c(n, N) the way Q_peak(c) does in [Q_SCALE_THREE_BANDS](../experiments/Q_SCALE_THREE_BANDS.md)?
+(c) **Connection to the K-kernel program.** [EQ-018](#eq-018)'s K_DD/K_CC kernels are exactly the bilinear coefficients of the J-modulation response on per-site purity observables. [EQ-014](#eq-014)'s surviving sub-question (state-dependence of Σ f_i) is the per-site marginal of the same response. Does the J-modulation channel capacity decompose along chromaticity c(n, N) the way Q_peak(c) does in [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md)?
 
 **Status:** closed by experiment (operationally; structural follow-ups open as listed below)
-**Pointer:** linearization script analogous to [GAMMA_AS_SIGNAL](../experiments/GAMMA_AS_SIGNAL.md)'s response matrix construction but with δJ instead of δγ. Operating point: uniform-J chain at N=5 to match F30's anchor. Compare full SVD spectrum, not just rank. Adjacent: dynamical-attractor reading of PTF closure ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md) §4a, time-resolved Σ_i ln(α_i)) is a separate test that may inform the SNR side of (b) by characterizing the natural relaxation time scale of the J-perturbation response.
+**Pointer:** linearization script analogous to [GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md)'s response matrix construction but with δJ instead of δγ. Operating point: uniform-J chain at N=5 to match F30's anchor. Compare full SVD spectrum, not just rank. Adjacent: dynamical-attractor reading of PTF closure ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) §4a, time-resolved Σ_i ln(α_i)) is a separate test that may inform the SNR side of (b) by characterizing the natural relaxation time scale of the J-perturbation response.
 
 ### EQ-024 Update 2026-04-23 (closure + structural surplus)
 
-**Source:** Three CC commits on 2026-04-23. Morning (`cfa1bbc`) built the J-Jacobian + SVD pipeline analogous to F30 and produced the M_x-polynomial blindness theorem (proof via Newton's identities + SU(2) symmetry of H). Afternoon refinement ran H-scope check (Direction 1, `c0919eb`) and receiver optimization (Direction 3, `6aae630`); Direction 2 was dropped as ill-posed under γ₀ = const. Synthesis doc at [`J_BLIND_RECEIVER_CLASSES`](../experiments/J_BLIND_RECEIVER_CLASSES.md) (`e5326fa`).
+**Source:** Three CC commits on 2026-04-23. Morning (`cfa1bbc`) built the J-Jacobian + SVD pipeline analogous to F30 and produced the M_x-polynomial blindness theorem (proof via Newton's identities + SU(2) symmetry of H). Afternoon refinement ran H-scope check (Direction 1, `c0919eb`) and receiver optimization (Direction 3, `6aae630`); Direction 2 was dropped as ill-posed under γ₀ = const. Synthesis doc at [`J_BLIND_RECEIVER_CLASSES`](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md) (`e5326fa`).
 
 **Sub-question (b) operational answer.** At N=5 Heisenberg, F71-symmetric receiver optimization (39 structured points + 4 Nelder-Mead local runs) saturates near **C ≤ 12.07 bits**. Best receiver: random-phase F71-symmetric product state with θ ≈ (3.02, 1.14, 3.26), φ ≈ (5.30, 0.62, 1.72) (reduced mod 2π from raw optimizer output). Local optima cluster in 11.56 to 12.07 bits; saturation signal is strong. Non-product F71-symmetric superpositions are strictly worse. Complex phases give ~0.15 bits over real-amplitude equivalents. The 12-bit ceiling is the operational answer to "what is J-modulation channel capacity at N=5"; F71-breaking receivers were not swept (deferred, see open sub-questions).
 
@@ -1316,14 +1316,14 @@ H-robustness table (Heisenberg / XY-only / generic): Class 1 blind / blind / bli
 - **Chromaticity of the Nelder-Mead optimum.** The best receiver θ ≈ (3.02, 1.14, 3.26), φ ≈ (5.30, 0.62, 1.72) (mod 2π): does it sit in a specific chromaticity sector or interpolate across them?
 - **Operational meaning of the 12-vs-15 gap.** The ~3-bit gain-gap (J sv_max ≈ 10 vs γ sv_max ≈ 21.4) is the non-dimensional part of the asymmetry. Is the J-to-γ ratio fixed (~46%) across N, or does it scale?
 
-**Pointer for follow-up:** the three-class decomposition is the structural finding most worth lifting next. Realized: [`J_BLIND_RECEIVER_CLASSES`](../experiments/J_BLIND_RECEIVER_CLASSES.md) (`e5326fa`) describes the three classes with numerical verification from `cfa1bbc` (Heisenberg baseline), `c0919eb` (XY H-truncation counterexample), and `6aae630` (Direction 3 saturation). Open candidates: the strong form of Class 3 (the M_x-polynomial blindness theorem with Newton-identities proof) potentially as a stand-alone F-entry; integration as the sixth instance of the [ORTHOGONALITY_SELECTION_FAMILY](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md) Meta-Theorem (conservation = SU(2)-Casimir, measurement = J-bond perturbation, blind subspace = M_α-polynomial algebra).
+**Pointer for follow-up:** the three-class decomposition is the structural finding most worth lifting next. Realized: [`J_BLIND_RECEIVER_CLASSES`](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md) (`e5326fa`) describes the three classes with numerical verification from `cfa1bbc` (Heisenberg baseline), `c0919eb` (XY H-truncation counterexample), and `6aae630` (Direction 3 saturation). Open candidates: the strong form of Class 3 (the M_x-polynomial blindness theorem with Newton-identities proof) potentially as a stand-alone F-entry; integration as the sixth instance of the [ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) Meta-Theorem (conservation = SU(2)-Casimir, measurement = J-bond perturbation, blind subspace = M_α-polynomial algebra).
 
 ---
 
 ## EQ-025
 
 **Date:** 2026-04-26
-**Source:** Cusp precision run on Kingston pair (14, 15), commit 1c2545a; doc [CRITICAL_SLOWING_AT_THE_CUSP §6 Precision update](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md#precision-update-april-26-2026-point-by-point-f25-confirmation-t2-echo-gap-revealed)
+**Source:** Cusp precision run on Kingston pair (14, 15), commit 1c2545a; doc [CRITICAL_SLOWING_AT_THE_CUSP §6 Precision update](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md#precision-update-april-26-2026-point-by-point-f25-confirmation-t2-echo-gap-revealed)
 
 The April-26 dense-sampling cusp run on Kingston pair (14, 15) found γ_fit / γ_calib_T2-echo = **9.08×**. The April-16 run on the same pair found 1.2-1.5×. The pair was selected as the most stable always-crosser across 15 calibration files (mean T2_min = 311.6 μs, CV 13%, never below 269.5 μs). The single-qubit T2-echo metric reported by IBM systematically and severely underestimates the effective dephasing rate of the joint Bell+ free evolution. **Is this multiplicative gap pair-specific, backend-specific, or a structural property of how T2-echo (Hahn-refocused) relates to joint two-qubit free dephasing on Heron r2?**
 
@@ -1394,7 +1394,7 @@ instrument that can see wiring on blocks this sparse.
 **Date:** 2026-04-26
 **Source:** Cusp precision run (commit 1c2545a) + framework.py palindrome_residual
 
-The cusp at CΨ = 1/4 is a state-level event observed on the Bell+ trajectory ([CRITICAL_SLOWING_AT_THE_CUSP](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md)). The palindrome Π·L·Π⁻¹ + L + 2Σγ·I = 0 is operator-level and holds throughout the Bell+ + Z-dephasing dynamics (verified machine-precision zero by the framework's [palindrome_residual](../simulations/framework/lindblad.py)). **Is there an operator-level signature — a specific block of M, an eigenvalue collision, an eigenvector reorientation — that corresponds to the state-level critical slowing at CΨ → 1/4? Or is the cusp purely a state-level phenomenon with no operator-level analogue?**
+The cusp at CΨ = 1/4 is a state-level event observed on the Bell+ trajectory ([CRITICAL_SLOWING_AT_THE_CUSP](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md)). The palindrome Π·L·Π⁻¹ + L + 2Σγ·I = 0 is operator-level and holds throughout the Bell+ + Z-dephasing dynamics (verified machine-precision zero by the framework's [palindrome_residual](../simulations/framework/lindblad.py)). **Is there an operator-level signature — a specific block of M, an eigenvalue collision, an eigenvector reorientation — that corresponds to the state-level critical slowing at CΨ → 1/4? Or is the cusp purely a state-level phenomenon with no operator-level analogue?**
 
 framework.py grounds: palindrome_residual at all times for Bell+/Heisenberg/Z-dephasing remains zero. The state-level CΨ trajectory passes through 1/4. Two layers, no obvious bridge primitive yet.
 
@@ -1422,7 +1422,7 @@ This unifies with today's Lebensader / Stromkabel readings (EQ-030): the operato
 ## EQ-029
 
 **Date:** 2026-04-26
-**Source:** Cockpit re-read session ([COCKPIT_UNIVERSALITY](../experiments/COCKPIT_UNIVERSALITY.md)) flagged that framework.py operates at operator/Liouvillian level, while diagnostics like Concurrence, Purity, Bures geometry, PCA dimensionality operate at state level. No primitive currently bridges them. The cockpit's claim "n95 ~ N" and "PC1 = Concurrence or Purity" are not derivable from framework.py.
+**Source:** Cockpit re-read session ([COCKPIT_UNIVERSALITY](../experiments/dynamics/COCKPIT_UNIVERSALITY.md)) flagged that framework.py operates at operator/Liouvillian level, while diagnostics like Concurrence, Purity, Bures geometry, PCA dimensionality operate at state level. No primitive currently bridges them. The cockpit's claim "n95 ~ N" and "PC1 = Concurrence or Purity" are not derivable from framework.py.
 
 **What primitive would bridge framework.py's Π / palindrome_residual / both_parity_even_terms (operator level) to the state-level diagnostic suite (Concurrence, Bures, PCA-on-features)? Concretely: given an admissible H and an initial state ρ₀, can framework.py's algebra predict which reduced 2-qubit observables are Π-protected (stay near 0) and which are Π-active (carry the soft-break signature)?**
 

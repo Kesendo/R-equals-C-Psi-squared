@@ -10,7 +10,7 @@
 [F110 hard-cell proof](../docs/proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md),
 [F155 polarity break](../docs/proofs/PROOF_F155_PHYSICAL_GENERATOR_POLARITY_BREAK.md),
 [On the Residual](../reflections/ON_THE_RESIDUAL.md),
-[Orthogonality-Selection Family](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md),
+[Orthogonality-Selection Family](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md),
 [The Primordial Qubit](PRIMORDIAL_QUBIT.md),
 [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md),
 [Gamma Is Light](GAMMA_IS_LIGHT.md),
@@ -338,7 +338,7 @@ I with Y, not to the code's Π_X, which pairs I with Z. Under the letter
 relabellings of those two turns, the ones that build Π_X and Π_Y, the
 fates of the 36 two-term Hamiltonians built from identity-free two-site
 bilinears match in full, truly and soft included, with zero mismatches at
-N = 3 and 4 ([Two-Term Palindrome Klein Routing](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)).
+N = 3 and 4 ([Two-Term Palindrome Klein Routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)).
 
 Two structural facts hold at every body count:
 
@@ -350,7 +350,7 @@ Two structural facts hold at every body count:
    ([F110](../docs/proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md) §2).
 2. **Hardness is dissipator-aligned, not orthogonal** (for pairs within
    one Klein cell). This is the dual of the Orthogonality-Selection
-   meta-theorem ([Orthogonality-Selection Family](../experiments/ORTHOGONALITY_SELECTION_FAMILY.md)):
+   meta-theorem ([Orthogonality-Selection Family](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)):
    the meta-theorem characterizes blindness via orthogonality;
    dissipator alignment characterizes hardness.
 
@@ -388,7 +388,7 @@ This document does not replace any prior hypothesis; it connects them:
 
 [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md) is about a different zero,
 Σγ = 0 on the noise axis. That zero and the polarity zero are orthogonal
-axes ([The Flow Between Two Singularities](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)).
+axes ([The Flow Between Two Singularities](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)).
 
 ---
 
@@ -419,7 +419,7 @@ axes ([The Flow Between Two Singularities](../experiments/THE_FLOW_BETWEEN_TWO_S
   one σ_T-fixed zero on Re λ = −Σγ to the next runs through the ± twin
   modes: "0, through ±, to 0". Checked against the complete set of twenty
   exceptional points (the octic discriminant P₂₀,
-  [F89 Branch Locus Palindrome](../experiments/F89_BRANCH_LOCUS_PALINDROME.md)),
+  [F89 Branch Locus Palindrome](../experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md)),
   the zeros 1 and 2 stay the one direct zero-zero bond and every other
   zero pair is one twin apart. Polarity would then constitute (reading
   b, operator space), be selected (the dephasing letter) and be routed

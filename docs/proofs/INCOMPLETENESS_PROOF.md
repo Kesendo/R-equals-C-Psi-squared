@@ -428,7 +428,7 @@ not a time-reversal theorem: the dynamical
 separability criterion is the commutator [L_H, L_Dc], nonzero at every
 N. See
 [Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md) and
-[Primordial Qubit Algebra](../../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md).
+[Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md).
 
 ---
 

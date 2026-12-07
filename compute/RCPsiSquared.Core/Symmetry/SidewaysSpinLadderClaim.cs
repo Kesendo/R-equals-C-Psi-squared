@@ -90,7 +90,7 @@ public sealed class SidewaysSpinLadderClaim : Claim
     /// <c>Disc13SturmTests</c>, closed the census at 9 + 6 = fifteen), and the walk from those seeds
     /// ran 2026-08-11, at all fifteen 2026-08-12, on the NON-canonical (p+q = 4, d = −2) chains
     /// (simulations/eta_ladder_chain_n6.py), outside this orbit accounting
-    /// (experiments/F89_PATH_K_DIABOLIC.md).</summary>
+    /// (experiments/spectral/F89_PATH_K_DIABOLIC.md).</summary>
     public static int OrbitSizeOddN(int n) => (n & 1) == 1
         ? 4 * n - 8
         : throw new ArgumentOutOfRangeException(nameof(n),
@@ -221,7 +221,7 @@ public sealed class SidewaysSpinLadderClaim : Claim
                          "SLOW_SIDEWAYS9, ~2 min). The measurement is robust to the fold pair's closeness " +
                          "(members −12.878060/−12.880829, split 2.77e-3, eigenvector angle ~1.8e-3): both " +
                          "members AND every in-plane mix transport at the same CG norm, verified to nine " +
-                         "decimals in review. EVEN N (experiments/F89_PATH_K_DIABOLIC.md): N=4 HAS four " +
+                         "decimals in review. EVEN N (experiments/spectral/F89_PATH_K_DIABOLIC.md): N=4 HAS four " +
                          "real-q defective loci (self-fold, real discriminant), so the even-N walk RAN at " +
                          "N=4 (ℓ = 1/2, one rung, CG norm 1.000000000, band and fold freight sharing the 4 " +
                          "sectors, 8 seats; the sibling node above, simulations/eta_ladder_chain_n4.py, " +

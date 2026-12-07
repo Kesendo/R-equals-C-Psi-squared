@@ -392,7 +392,7 @@ public static class WindowedObstructionScan
     /// At D = 4..7, the range computed, the maximal-size (2D+1) obstruction pairs are the repunit
     /// family ({R_D with R_{D-1} or x·R_{D-1}}), two pairs, the densest no-cancellation extreme
     /// (D=2,3 edge cases give 3, 4 pairs). Characterization documented in <see cref="WindowedHardnessClaim"/> +
-    /// experiments/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6; see simulations/f87_size_cells.py.</summary>
+    /// experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6; see simulations/f87_size_cells.py.</summary>
     public static ulong Repunit(int D)
     {
         if (D < 0 || D > 62) throw new ArgumentOutOfRangeException(nameof(D));

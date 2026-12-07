@@ -12,12 +12,12 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>It SHARES the order-4 (Z₄) structure of the algebraic i⁴ = 1 memory loop (the Pi2 Z₄ /
 /// NinetyDegreeMirrorMemory) — a correspondence DECIDED 2026-07-16 (the third-clock control,
-/// experiments/SEED_HOLONOMY_THIRD_CLOCK.md): the holonomy Z₄ is NOT Π's Z₄ and not the Clifford-degree
+/// experiments/spectral/SEED_HOLONOMY_THIRD_CLOCK.md): the holonomy Z₄ is NOT Π's Z₄ and not the Clifford-degree
 /// mod-4 — it is generic EP2 geometry. A random complex-symmetric pencil with no palindrome, chain, or
 /// Clifford structure carries the identical ±i / M₂=−I / M₄=+I signature (simulations/seed_holonomy_generic.py:
 /// 5/5 random pencils plus a disguised deterministic EP2, machine-zero residuals, √ε gap slope 0.500; C# pin
 /// <c>EigenvectorHolonomyTests.DisguisedPiFreeEP2_SameMod4Holonomy_TheThirdClockIsGeneric</c>). What the clocks
-/// share is the scalar i alone (see experiments/ONE_FOUR_THESIS.md). Gauge note: ±i / mod-4 is the
+/// share is the scalar i alone (see experiments/mirror/ONE_FOUR_THESIS.md). Gauge note: ±i / mod-4 is the
 /// biorthogonal-gauge reading; the gauge-invariant content is the swap (a Hermitian gauge gives only the
 /// mod-2 ±1 swap; gated as the scout's gauge-contingency control).</para>
 ///
@@ -37,11 +37,11 @@ public sealed class SeedHolonomyClaim : Claim
         Tier.Tier1Candidate,
         "compute/RCPsiSquared.Core/Numerics/EigenvectorHolonomy.cs (biorthogonal vᵀv frame transport) + " +
         "compute/RCPsiSquared.Diagnostics/Foundation/SeedHolonomyWitness.cs (inspect --root holonomy) + " +
-        "experiments/F89_SEED_EXISTENCE_REDUCTION.md supplies the exact all-odd endpoint-nullity surplus and " +
+        "experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md supplies the exact all-odd endpoint-nullity surplus and " +
         "count-change census through N=11; the defective seeds used here, at N=5 and N=9, are classified by " +
         "the local numerics here and certified by the gcd layer certificate " +
-        "(experiments/F89_BETA_EXOTIC_GENERICITY.md) + " +
-        "experiments/F86_EP_THROUGH_THE_CLOCK.md is cited for the borrowed forgetting-to-remembering reading; " +
+        "(experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md) + " +
+        "experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md is cited for the borrowed forgetting-to-remembering reading; " +
         "note its F86a-retraction denied a real-axis defective EP on this block; the F89 census locates the " +
         "isolated seed that earlier real-axis scan reported absent, and F86 is now corrected accordingly " +
         "(PROOF_F86A_EP_MECHANISM.md section The real-axis EP, 2026-07-07: the scan missed a √-EP window 20-30× " +
@@ -75,9 +75,9 @@ public sealed class SeedHolonomyClaim : Claim
                 "the correspondence (decided: the third clock)",
                 summary: "shares the order-4/±i shape with the algebraic Pi2 Z₄ (NinetyDegreeMirrorMemory), but " +
                          "is NOT it: a Π-free random complex-symmetric EP2 carries the identical holonomy " +
-                         "(experiments/SEED_HOLONOMY_THIRD_CLOCK.md, 2026-07-16), so the mod-4 here is generic " +
+                         "(experiments/spectral/SEED_HOLONOMY_THIRD_CLOCK.md, 2026-07-16), so the mod-4 here is generic " +
                          "EP2 geometry — a third clock wound by the same scalar i, beside Π's spectral Z₄ and " +
-                         "the Clifford-degree mod-4 (experiments/ONE_FOUR_THESIS.md).");
+                         "the Clifford-degree mod-4 (experiments/mirror/ONE_FOUR_THESIS.md).");
             yield return new InspectableNode(
                 "the reading (whose it is)",
                 summary: "the eigenvectors — the turning half, the residue — rotate 90° per loop around the EP " +

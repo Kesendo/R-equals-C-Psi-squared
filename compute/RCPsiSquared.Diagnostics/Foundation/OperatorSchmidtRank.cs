@@ -12,7 +12,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// change per site, a transposition or a relabelling of the sites by conjugation, sends a product to a product; a map
 /// of operator Schmidt rank r across a split sends a product to an operator of rank at most r across it. So a product
 /// carried onto a non-product rules every such map out, the lemma of finding 1 of
-/// <c>experiments/THE_CUBE_SITE_BY_SITE.md</c> and, applied to the identity, of F116 §4
+/// <c>experiments/mirror/THE_CUBE_SITE_BY_SITE.md</c> and, applied to the identity, of F116 §4
 /// (<c>docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md</c>).</para></summary>
 public static class OperatorSchmidtRank
 {

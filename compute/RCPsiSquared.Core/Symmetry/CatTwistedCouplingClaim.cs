@@ -4,7 +4,7 @@ using RCPsiSquared.Core.Numerics;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F168 under a twisted coupling (Tier 1 derived, <c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
+/// <summary>F168 under a twisted coupling (Tier 1 derived, <c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
 /// section "Under a twisted coupling"): a hopping with a twist δ_e on each bond e = (a, b), oriented
 /// from a to b, J_e cos δ_e·(X_aX_b + Y_aY_b) + J_e sin δ_e·(X_aY_b − Y_aX_b), ZZ terms beside it, a
 /// field h_l·(cos φ_l·X + sin φ_l·Y) at an angle of its own on every bit (h_l ≠ 0) and Z watching at
@@ -84,7 +84,7 @@ public sealed class CatTwistedCouplingClaim : Claim
             "(on a ring only at flux 0 or π); otherwise m_7 = 96·Σ_l γ_l·(div j)_l², the look seeing where the " +
             "twisted current j_e = h_a·h_b·J_e·sin β_e piles up at a watched bit",
             Tier.Tier1Derived,
-            "experiments/THE_CAT_UNDER_A_TURNED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F168, the index entry)")
+            "experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F168, the index entry)")
     {
         CatTurnedField = catTurnedField ?? throw new ArgumentNullException(nameof(catTurnedField));
     }

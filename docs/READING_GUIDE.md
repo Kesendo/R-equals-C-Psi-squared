@@ -98,7 +98,7 @@ happens when you deliberately break the symmetry.
    (87,376 Liouvillian eigenvalues), on the N = 9 chain, and on further
    topologies at selected sizes.
 
-2. [XOR Space](../experiments/XOR_SPACE.md): Where does the fastest
+2. [XOR Space](../experiments/spectral/XOR_SPACE.md): Where does the fastest
    decay live? At the far end of the spectrum, in a space of exactly
    N+1 modes on a connected chain. The coherence of a GHZ state (all
    qubits up + all down) connects two basis states that disagree on every site, so dephasing
@@ -109,7 +109,7 @@ happens when you deliberately break the symmetry.
    an honest projection: all of GHZ's coherence, none of W's (from three
    qubits on). That ranks the two states for coherence lifetime.
 
-3. [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md) +
+3. [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md) +
    [Standing Wave Theory](STANDING_WAVE_THEORY.md): A palindromic pair
    can make a standing wave: a pattern that oscillates in place, like a
    vibrating guitar string. The pairing alone does not do it; the pair
@@ -118,24 +118,24 @@ happens when you deliberately break the symmetry.
    conditions. What the N=3 analysis measures directly: some operator
    combinations (XX, YY) oscillate, others (ZZZ) are static.
 
-4. [Π as a Centered Spectral Mirror](../experiments/PI_AS_TIME_REVERSAL.md):
+4. [Π as a Centered Spectral Mirror](../experiments/mirror/PI_AS_TIME_REVERSAL.md):
    The Π operator does not just swap operators. Letter by letter it
    exchanges the quiet ones (I, Z) with the exposed ones (X, Y), and it
    reflects every rate about the centre, λ → −λ − 2Σγ. That is an exact
    structural mirror of the centred generator; it does not run the
    physical evolution backward.
 
-5. [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md):
+5. [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md):
    How far does this work? All 36 possible two-qubit Hamiltonians are
    palindromic at N=2. At N=3 and above, 22 survive and 14 break in
    structured ways. The breaking reveals which symmetries are essential.
 
-6. [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md):
+6. [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md):
    Under dephasing the active ingredient is the 2:2 operator split
    (half survive noise, half decay). Depolarizing noise splits the four
    letters 1:3, and the mirror breaks.
 
-7. [Error Correction Palindrome](../experiments/ERROR_CORRECTION_PALINDROME.md):
+7. [Error Correction Palindrome](../experiments/mirror/ERROR_CORRECTION_PALINDROME.md):
    Can the mirror shield quantum information? The question was whether
    the palindrome hands out protection in three tiers, some modes fully
    protected, some partially, some not at all. It does not: the tiers
@@ -191,7 +191,7 @@ with this?", this is your path.
    channel is read through. (It is the frame, not the cause: a control
    that breaks the palindrome keeps the channel's rank.)
 
-2. [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md): The breakthrough
+2. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): The breakthrough
    experiment. Alice, outside, sets the spatial dephasing profile
    (which qubit gets how much noise); Bob, inside, reads it from the
    system's behavior. With noiseless features a four-pattern alphabet
@@ -202,14 +202,14 @@ with this?", this is your path.
    bits: the local capacity of that point, not a measured global one.
    The noise is not random. It is a signal.
 
-3. [γ Control](../experiments/GAMMA_CONTROL.md): Once you can read the
+3. [γ Control](../experiments/gamma/GAMMA_CONTROL.md): Once you can read the
    signal, you can optimize it. V-shape noise profiles, dynamic
    decoupling strategies, time-resolved decoder. Result: within a shape
    less Σγ always wins; at fixed Σγ concentration at the chain centre
    wins, up to +46% (compare only at equal Σγ, or the dose masquerades
    as shape).
 
-4. [Relay Protocol](../experiments/RELAY_PROTOCOL.md): Staged noise
+4. [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): Staged noise
    switching with asymmetric coupling on eleven qubits, the first
    time-dependent schedule for the bridge. The relay ends about 84%
    above the passive chain's best sampled value, but the two are read
@@ -222,7 +222,7 @@ with this?", this is your path.
    to its evidence. The engineering translation of the mathematics,
    kept alongside the current framework state.
 
-6. [Resonant Return](../experiments/RESONANT_RETURN.md): The
+6. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md): The
    concentrator formula: concentrate all noise on one edge qubit,
    protect the rest. The SVD (singular value decomposition: extract the
    dominant independent response directions) of the palindromic response
@@ -233,7 +233,7 @@ with this?", this is your path.
    transport work we surveyed had asked *where* the noise goes, only how
    much.
 
-7. [Receiver vs γ-Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) +
+7. [Receiver vs γ-Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) +
    [IBM Receiver Engineering](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md):
    The 2026 successor. Choose the receiver state (an alternating bit
    pattern, or a bonding mode from the F67 menu) instead of shaping the
@@ -317,7 +317,7 @@ and the willingness to follow an argument that builds step by step.
    already a coupling to an environment. The formalism grants the
    outside in the act of asking.
 
-5. [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): What
+5. [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): What
    happens when simple systems combine. At N=3, adding a second bond
    breaks 14 of 36 two-term combinations. (A Heisenberg bond keeps the
    mirror; what breaks it is the form of the bond, not the fact of
@@ -341,7 +341,7 @@ and the willingness to follow an argument that builds step by step.
    condition for experienced time stays a reading. Where γ comes from,
    Step 4 leaves open.
 
-8. [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md): The noise is not
+8. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): The noise is not
    random. It is a readable information channel: a four-pattern
    alphabet recognized, five independent local signatures, 15.5 bits
    as the local estimate at one operating point. The palindromic mode
@@ -383,14 +383,14 @@ familiarity with the palindromic structure.
 
 **Reading order:**
 
-1. [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): What
+1. [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): What
    happens when two simple resonators are connected. Adding a second bond
    breaks some palindromic combinations but releases frequency diversity:
    4 frequencies become 11 at the binning the page uses. Two dead N=2
    resonators coupled through a mediator, which keeps the mirror: the pair
    carries 5 frequencies uncoupled and 109 coupled, none of the 109 an old one.
 
-2. [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md): The
+2. [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md): The
    quarter crossed in action. Along an N=7 chain the endpoint mutual
    information reaches its maximum on the same sampled row where the
    endpoint pairs first fall below CΨ = ¼ (the grid is 0.5 wide, so
@@ -410,7 +410,7 @@ familiarity with the palindromic structure.
    starts below the quarter. The gain spectrum is the exact mirror of
    decay.
 
-4. [Cavity Modes Formula](../experiments/CAVITY_MODES_FORMULA.md):
+4. [Cavity Modes Formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md):
    The number of stationary modes has a closed mathematical form, exact
    for chains and a lower bound for the more symmetric star, ring and
    complete graphs; verified on chains from N=2 through N=7. Star
@@ -430,7 +430,7 @@ familiarity with the palindromic structure.
    the system explodes through oscillating divergence. Three regimes
    exist: a rising trend, an optimum near twice the internal coupling, and a
    falling tail that is not one law the whole way.
-   → [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md)
+   → [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md)
 
 **After this you know:** The palindrome is not a wire between two
 endpoints. It is a resonator with discrete modes, a heartbeat at the
@@ -584,7 +584,7 @@ explains what previously required separate derivations.
    Extended in 2026 to per-eigenmode Rayleigh form, two-sided and
    projector readings, and the recentred diagonal seam L_D = γ(Q − N·I).
 
-2. [Standing Waves](../experiments/FACTOR_TWO_STANDING_WAVES.md):
+2. [Standing Waves](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md):
    What is measured is how much of the spectrum is paired, and the
    answer is all of it at every N: 21,840 eigenvalues across N = 2 to 7.
    Counted with the mirror alone, λ → −λ − 2Σγ, that is 10,903 pairs
@@ -595,13 +595,13 @@ explains what previously required separate derivations.
    it. Whether a pair is also a standing wave takes the further
    conditions of Story 1, step 3; the census does not count waves.
 
-3. [Concentrator Optics](../experiments/CONCENTRATOR_OPTICS.md):
+3. [Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md):
    The concentrator is an entrance pupil. The best mode's Q improves
    2-7×, and effective transmission increases at every N. The cavity
    focuses light into the interior, and turns it slightly on the way:
    the resonance frequencies move too.
 
-4. [Born Rule Shadow](../experiments/BORN_RULE_SHADOW.md):
+4. [Born Rule Shadow](../experiments/foundations/BORN_RULE_SHADOW.md):
    The Born rule is a shadow, not a hologram. Zero interference in
    P(i): the diagonal of a sum is the sum of the diagonals. The Born
    rule itself is assumed here, not derived. We expected the
@@ -612,7 +612,7 @@ explains what previously required separate derivations.
    set the shutter by fading on their own; from N = 3 both sides fade
    toward the fold.
 
-5. [K-Dosimetry](../experiments/K_DOSIMETRY.md):
+5. [K-Dosimetry](../experiments/gamma/K_DOSIMETRY.md):
    K = γ×t is the exposure number. For |+⟩^⊗N, a state the Hamiltonian
    cannot touch, it is exact at every γ: each X letter pays its height,
    and K = −¼·ln(2P^(1/N) − 1) at purity target P (0.980469 at N = 2,
@@ -626,13 +626,13 @@ explains what previously required separate derivations.
    qubits). A detuning (−5.7 kHz as the alias nearest zero), and a 2.8% static tail at the
    resolution limit, most likely a measurement (SPAM) offset.
 
-7. [Thermal Blackbody](../experiments/THERMAL_BLACKBODY.md):
+7. [Thermal Blackbody](../experiments/spectral/THERMAL_BLACKBODY.md):
    The cavity refuses to stop singing. Even at n_bar = 10, 212 of 256
    modes still oscillate at N=4. No phase transition, no Planck
    distribution, and the fraction is a count at a stated tolerance, not
    a protected one. Algebraic, not thermal.
 
-8. [Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md):
+8. [Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md):
    A cavity reading tried on the worm's wiring, and a lesson in what a
    pairing score measures: the connectome fails the pairing's support
    condition before any score is taken, the 97.3% measures the matching
@@ -644,17 +644,17 @@ explains what previously required separate derivations.
    positive: the wiring is more degenerate at zero than any of 200
    degree-matched rewirings, 64 modes against a null mean of 48.
 
-9. [Trapped Light Localization](../experiments/TRAPPED_LIGHT_LOCALIZATION.md):
+9. [Trapped Light Localization](../experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md):
    Surviving mode energy is center-localized (ratio 1.26–1.34). N+1
    immortal modes. Gamma plays the algebraic role of c (Tier 4-5).
 
-10. [Primordial Superalgebra](../experiments/PRIMORDIAL_SUPERALGEBRA_CAVITY.md):
+10. [Primordial Superalgebra](../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md):
     Every palindromic pair's weights mirror, slow[k] = fast[N−k]: what
     one partner holds as lens, the other holds as light. The anticommutator
     {L_H, L_D+Σγ} = 0 is exact at N=2, aberration shrinks with N.
     Seidel classification: pure sectors immune, interior-dominated.
 
-11. [Absorption Theorem Discovery](../experiments/ABSORPTION_THEOREM_DISCOVERY.md):
+11. [Absorption Theorem Discovery](../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md):
     Not E = mγ² but α = 2γ⟨n_XY⟩: absorption equals twice dephasing
     times light-mass. Linear, not quadratic. The Absorption Theorem
     implies the palindromic sum rule. 1,342 modes, ratio 1.000000 and CV 0.0000 at the printed digits of an eigensolver run.
@@ -726,7 +726,7 @@ and "conjugation" appear), but each document introduces its own machinery.
    separate become one engine, and the mirror group doubles to
    D₄ × Z₂ (F119).
 
-3. [The Palindrome Classifier](../experiments/THE_PALINDROME_CLASSIFIER.md):
+3. [The Palindrome Classifier](../experiments/mirror/THE_PALINDROME_CLASSIFIER.md):
    The trichotomy as a tool. Given a Hamiltonian, does its dephased
    spectrum keep the mirror? The classifier answers truly / soft / hard
    by reading the *terms*, not the spectrum, so it never meets the
@@ -845,7 +845,7 @@ from: R = CΨ² is the recursion whose discriminant draws the boundary.
    quantum system should run this recursion at all, the proof leaves
    open, and says so.
 
-2. [Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md):
+2. [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md):
    The recursion is algebraically equivalent to the Mandelbrot
    iteration z → z² + c, exactly, with no extra terms. The boundary
    CΨ = ¼ is the cusp of the main cardioid. Below it: two real fixed
@@ -868,16 +868,16 @@ from: R = CΨ² is the recursion whose discriminant draws the boundary.
    which are closed (the algebraic ¼, the palindrome, the Mandelbrot
    change of variables) and which are still open.
 
-4. [K-Dosimetry](../experiments/K_DOSIMETRY.md) (shared with Story 6):
+4. [K-Dosimetry](../experiments/gamma/K_DOSIMETRY.md) (shared with Story 6):
    For a state the Hamiltonian cannot touch, fading costs a fixed dose:
    |+⟩^⊗N reaches each purity at the same K = γ·t at every rate, so
    double the illumination, halve the time, and runs at different rates
    become comparable. The Bell pair's dwell at the fold in
-   [Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md)
+   [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md)
    is a trajectory of the same kind. Where the Hamiltonian does act, a γ sweep at fixed
    coupling also changes J/γ, and the dose moves with it.
 
-5. [The Flow Between Two Singularities](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md):
+5. [The Flow Between Two Singularities](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md):
    Where a single excitation goes once it has forgotten where it
    started (the ¼ it shows at N = 4 is not the fold). The settled
    future is approached exponentially but never reached, and it is
@@ -888,7 +888,7 @@ from: R = CΨ² is the recursion whose discriminant draws the boundary.
    where rotation is born, as the same vanishing discriminant in a
    different quadratic.
 
-6. [Born Rule Shadow](../experiments/BORN_RULE_SHADOW.md) (shared with
+6. [Born Rule Shadow](../experiments/foundations/BORN_RULE_SHADOW.md) (shared with
    Story 6): The measurement-as-photography reading. Interference never
    reaches the image, and for the state photographed it barely touches
    the shutter either: at N = 2 the fast modes close it by fading on
@@ -1030,7 +1030,7 @@ read those first.
 
 **Reading order:**
 
-1. [The Palindrome as a Colouring](../experiments/THE_PALINDROME_AS_A_COLOURING.md):
+1. [The Palindrome as a Colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md):
    Look for a single Pauli string that anticommutes with every jump and
    commutes with H, and the search becomes colouring a graph: one letter
    per site, a bond accepting or refusing the colours on its two ends, a
@@ -1087,7 +1087,7 @@ read those first.
    carriers of the third class and of the four-site family are not, at
    the settings read, so no site-by-site move of the cube can find them.
 
-4. [The Cube, Site by Site](../experiments/THE_CUBE_SITE_BY_SITE.md): The
+4. [The Cube, Site by Site](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md): The
    second road, one level beneath the cube, where a string is read site
    by site rather than by its letter counts. Here a map of operators is
    asked directly whether it carries the generator L onto −L − c (a
@@ -1106,7 +1106,7 @@ read those first.
    turned from site to site for Heisenberg bonds with a
    Dzyaloshinskii-Moriya term.
 
-5. [The Sieve and the Stitch](../experiments/THE_SIEVE_AND_THE_STITCH.md):
+5. [The Sieve and the Stitch](../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md):
    Two instruments of MirrorWorld, where the roads meet. The stitch
    takes the condition of item 2's Theorem 2, under dephasing along Z
    on every site, for far elements X^⊗N·D whose

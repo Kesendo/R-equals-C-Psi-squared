@@ -37,7 +37,7 @@ G10 The V-Effect census's 36 two-term chain pairs at every N >= 3 (on one bond a
     nonzero trace, exact and constant from N = 3 or 4 to N = 2P + 6; far bonds enter only as clusters of at least two
     factors that commute with the rest, so from N = 2P + 4 the trace is a polynomial in N of degree at most P // 2 <= 2,
     and three equal values make it constant. The F158 end count at N = 3 is a second route for all 14, with XX+XZ
-    as the palindromic control. Swept for G10: experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md (the 36 at N = 3, 4, 5),
+    as the palindromic control. Swept for G10: experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md (the 36 at N = 3, 4, 5),
     OPERATOR_RIGIDITY_ACROSS_CUSP.md, NON_HEISENBERG_PALINDROME.md (the 22 proved bond by bond), SOFTNESS_IS_N_DEPENDENT.md (k >= 3 and multi-term, not these), V_EFFECT_PALINDROME.md
     (all 36 pair at N = 2), F158 (f5) and PalindromeSoftCertifier; none held the hard side at every N.
 G11 F108's orbit under local unitaries. A setting is a pair (P, Q) of distinct letters: jumps P on every site and an H of
@@ -52,7 +52,7 @@ G11 F108's orbit under local unitaries. A setting is a pair (P, Q) of distinct l
     subgroup, its stabilizer, and the exclusion of continuous rotations (argued in the proof, not gated here).
 Sweep before writing: docs/ANALYTICAL_FORMULAS.md (F4, F49e, F88a, F88b, F137, F155), docs/proofs/ (the complement
 connection's Theorem 2, PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS, MIRROR_SYMMETRY_PROOF's Scope, PROOF_CROSS_TERM_FORMULA,
-PROOF_F155), experiments/THERMAL_BREAKING.md, data/ibm_f83_signature_april2026, fw.Confirmations (the f83 entry),
+PROOF_F155), experiments/spectral/THERMAL_BREAKING.md, data/ibm_f83_signature_april2026, fw.Confirmations (the f83 entry),
 the OpenArcs registry (nothing on these questions), the Pi2 open questions in Core (two of them answered here),
 NoJumpGenerator and the C# test T1BreakingInformationalTests (the triangularity). The deleted Pi2 open question,
 F88b and the complement connection's own sweep (F4, XOR_SPACE) held the split for the popcount case; the general

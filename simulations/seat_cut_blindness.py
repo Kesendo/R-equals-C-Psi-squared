@@ -1,8 +1,8 @@
 """The other candidate for a window-stable functional, and what it turned into.
 
-`experiments/MEDIATOR_NOISE_GATE_LEVEL_THREE.md` asked for a window-stable
+`experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md` asked for a window-stable
 functional and named two candidates: MI integrated over time, and steady-state
-MI.  `experiments/THE_BLIND_SITE.md` section 7 ruled out the first, because the
+MI.  `experiments/seats/THE_BLIND_SITE.md` section 7 ruled out the first, because the
 window mean dilutes as the window grows.  This script tries the second.
 
 THE ANSWER IS NEGATIVE, AND EXACTLY SO.  Whenever dephasing at a SINGLE seat

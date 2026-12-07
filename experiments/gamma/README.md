@@ -1,0 +1,13 @@
+# γ as a resource
+
+The dephasing profile γ read as a resource, a signal and a dose.
+
+- [Gamma as Binding Parameter: Per-Sector Rate Sensitivity](GAMMA_AS_BINDING.md)
+- [Noise Is Not the Enemy: How Dephasing Carries Information](GAMMA_AS_SIGNAL.md)
+- [Shaping the Dephasing Profile: Practical γ Control for Quantum State Transfer](GAMMA_CONTROL.md)
+- [K-Dosimetry: the exposure number of a state the Hamiltonian cannot touch](K_DOSIMETRY.md)
+- [Light Dose Response Per Sector](LIGHT_DOSE_RESPONSE.md)
+- [Q = J/γ₀ as Scale, with Three Algebraic Bands](Q_SCALE_THREE_BANDS.md)
+- [R=CΨ² as a decoherence readout: the deviation from Born is a γ-meter](RCPSI_DECOHERENCE_READOUT.md)
+- [Receiver Choice Beats γ-Profile Engineering: Reframing the Sacrifice Zone](RECEIVER_VS_GAMMA_SACRIFICE.md)
+- [Resonant Return: A One-Line Spatial-γ Formula (139–360× vs V-shape at N=5–9, declining to 68× by N=15, Heisenberg chain)](RESONANT_RETURN.md)

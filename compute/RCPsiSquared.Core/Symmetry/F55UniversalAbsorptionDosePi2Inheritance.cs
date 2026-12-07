@@ -53,7 +53,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// universality" below gives where it does). Pi2-Foundation anchoring is composition through F50 + Pi2DyadicLadder.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F55 +
-/// <c>experiments/TRAPPED_LIGHT_LOCALIZATION.md</c> +
+/// <c>experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F50WeightOneDegeneracyPi2Inheritance.cs</c>
 /// (the 2γ level: existence anchor, not minimality) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
@@ -135,7 +135,7 @@ public sealed class F55UniversalAbsorptionDosePi2Inheritance : Claim, IZ2AxisCla
         : base("F55 absorption dose K_death = ln(10) ≈ 2.303 from D6 rate_min = 2γ (holds above the coupling threshold Q*_gap(N); F50 gives existence at 2γ, not minimality); 99% absorption time t = ln(10)/γ; immortal modes = N+1",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F55 + " +
-               "experiments/TRAPPED_LIGHT_LOCALIZATION.md + " +
+               "experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/F50WeightOneDegeneracyPi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {

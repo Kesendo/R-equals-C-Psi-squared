@@ -35,7 +35,7 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 ///
 /// <para><b>Sources</b>: probe <c>simulations/ptf_carrier_seam_retrodiction.py</c> (Edge 5 of
 /// the 2026-06-10 PTF fresh-eyes chain); experiment
-/// <c>experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5 result"); reflection
+/// <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5 result"); reflection
 /// <c>reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md</c> ("Seen again 2026-06-10"); the PTF
 /// α-closure observable itself is EQ-014.</para></summary>
 public static class StationaryManifold

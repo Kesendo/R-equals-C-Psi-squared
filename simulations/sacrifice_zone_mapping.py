@@ -27,7 +27,7 @@ F1SpectrumStatistics.MaxF1PairingDistance, ported once as fw.max_f1_pairing_dist
 units of eps * spectral radius. A rates-only sorted-multiset residual stood here
 between those two states for part of the same day and is a strictly weaker test;
 see the comment at the palindrome check in spectral_analysis for the error model,
-and experiments/CONCENTRATOR_MAPPING.md for the working.
+and experiments/dynamics/CONCENTRATOR_MAPPING.md for the working.
 """
 
 import sys

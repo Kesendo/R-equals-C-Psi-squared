@@ -9,7 +9,7 @@ directional bias) confirmed. **Hierarchy: FALSIFIED** (no advantage over uniform
 **Repository**: `R-equals-C-Psi-squared`
 **Finite computation and interpretive analogy:** the mediator spectrum
 (N=5, 1024/1024 palindromic) does not confirm a transistor architecture.
-The [Relay Protocol](../experiments/RELAY_PROTOCOL.md) stores 0.131700 at
+The [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md) stores 0.131700 at
 integrated t=4.50 versus a passive sampled maximum 0.071576 at t=4.00,
 about +84.0%. Nominal 0.78/stage executes as 0.75/stage; time and dose differ.
 No isolated mediator/order benefit, gain, channel bound, or MI bound follows.
@@ -143,7 +143,7 @@ Dephasing both sites lowers the purity more, as it should. The δ's carry no int
 δ_int = ½(e^(−8γt) − e^(−4γt)),    δ_ext = ½(e^(−4γt) − e^(−2γt)).
 ```
 
-Against the purity of dephasing at each run's own rate both vanish; the rates of the two sites add, as [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §9 found for the whole dynamics of Bell+, which depends on γ_A + γ_B alone.
+Against the purity of dephasing at each run's own rate both vanish; the rates of the two sites add, as [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §9 found for the whole dynamics of Bell+, which depends on γ_A + γ_B alone.
 
 **Scaling with γ** (the tool's values, and Δδ exactly):
 
@@ -190,7 +190,7 @@ In the operator_feedback noise model, the decoherence rate becomes state-depende
 γ_eff(t) = max(0, γ_base · (1 − κ · ⟨O_int⟩))
 ```
 
-where ⟨O_int⟩ is the expectation of the interaction operator. Wherever that operator can see the state, this closes a feedback loop: the mediator's noise then depends on the coherence it is mediating. Our simulation (GHZ, N=3, operator feedback, κ=0.5, γ=0.05, h=0; Appendix A.2) is a case where it cannot. Its interaction operator σ_x⊗σ_x flips two bits, so its expectation is zero on every state built from the GHZ branches |000⟩ and |111⟩, and the Heisenberg ring keeps the state on them: γ_eff stays at γ_base, and the run is plain dephasing, the symmetric case of [Operator Feedback](../experiments/OPERATOR_FEEDBACK.md) §2, where ⟨σ_x⊗σ_x⟩ starts at zero and stays there. The purity falls from 1.0 toward ½. Each qubit alone stays maximally mixed, so the correlation bridge reads C = min(1, 2(P − ⅛)): it holds at its ceiling of 1.0 until t ≈ 2.3, then follows the purity down to 0.75 at t = 10. Where the operator does see the state, a larger κ is expected to sharpen the transistor's transfer characteristic: higher gain, sharper on/off transition.
+where ⟨O_int⟩ is the expectation of the interaction operator. Wherever that operator can see the state, this closes a feedback loop: the mediator's noise then depends on the coherence it is mediating. Our simulation (GHZ, N=3, operator feedback, κ=0.5, γ=0.05, h=0; Appendix A.2) is a case where it cannot. Its interaction operator σ_x⊗σ_x flips two bits, so its expectation is zero on every state built from the GHZ branches |000⟩ and |111⟩, and the Heisenberg ring keeps the state on them: γ_eff stays at γ_base, and the run is plain dephasing, the symmetric case of [Operator Feedback](../experiments/crossing/OPERATOR_FEEDBACK.md) §2, where ⟨σ_x⊗σ_x⟩ starts at zero and stays there. The purity falls from 1.0 toward ½. Each qubit alone stays maximally mixed, so the correlation bridge reads C = min(1, 2(P − ⅛)): it holds at its ceiling of 1.0 until t ≈ 2.3, then follows the purity down to 0.75 at t = 10. Where the operator does see the state, a larger κ is expected to sharpen the transistor's transfer characteristic: higher gain, sharper on/off transition.
 
 ### 3.2 Opening and Closing the Channel
 
@@ -411,7 +411,7 @@ This is feasible on IBM Torino's heavy-hex lattice where each qubit has 2-3 near
 
 > **FALSIFIED (March 21, 2026):** The hierarchical architecture produces
 > identical MI to a uniform chain of equal length. The recursive structure
-> provides no scaling advantage. See [Scaling Curve](../experiments/SCALING_CURVE.md).
+> provides no scaling advantage. See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).
 > The transistor properties (Sections 1-6) survive; the hierarchy does not.
 
 The most speculative and most interesting extension. The framework's self-similar property states that a {pair + mediator} composite can itself serve as a "super-pair" connected by a "meta-mediator":
@@ -433,7 +433,7 @@ Each level adds 2×(previous) + 1 qubits. The self-similar structure suggests th
 architecture was tested at N=11 and produces identical MI to a uniform chain of
 equal length. The transistor properties (threshold, gate control, directional bias)
 are real; the hierarchical scaling advantage is not.
-See [Scaling Curve](../experiments/SCALING_CURVE.md).
+See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).
 
 **Hardware requirement for Level 1**: 3² = 9 qubits. For Level 2: 3³ = 27 qubits. IBM Torino's 133 qubits could support up to Level 4 (81 qubits) with room for ancillas.
 
@@ -538,7 +538,7 @@ The R=CΨ² approach is more constrained but potentially more controllable, sinc
 
 4. **What about non-Heisenberg Hamiltonians?** The simulations primarily use Heisenberg coupling. How does the transistor architecture perform under XY, Ising, or more exotic Hamiltonians?
 
-5. **~~Is the self-similar hierarchy experimentally feasible?~~** [ANSWERED: No advantage. Hierarchy falsified March 21, 2026. Uniform chains with sacrifice-zone formula outperform hierarchical topologies. See [Scaling Curve](../experiments/SCALING_CURVE.md).]
+5. **~~Is the self-similar hierarchy experimentally feasible?~~** [ANSWERED: No advantage. Hierarchy falsified March 21, 2026. Uniform chains with sacrifice-zone formula outperform hierarchical topologies. See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).]
 
 6. **Memory kernel effects**: With non-Markovian dynamics, the mediator develops memory. Can this be exploited for "quantum caching," storing frequently-used correlations in the mediator's non-Markovian memory?
 
@@ -554,7 +554,7 @@ The R=CΨ² approach is more constrained but potentially more controllable, sinc
 ### A.2 Dynamic Lindblad, 3-Qubit Mediator (Operator Feedback)
 - **Config**: GHZ, Heisenberg ring, N=3, γ=0.05, J=1, h=0, κ=0.5, correlation bridge C = min(1, 2(P − ∏P_k)), t_max 10
 - **Result**: Purity decays 1.0 → 0.501; bridge C holds at 1.0 until t ≈ 2.3, then follows the purity down to 0.752; δ reaches its minimum −0.125 at t ≈ 2.3
-- **Interpretation**: The feedback is blind here (⟨σ_x⊗σ_x⟩ = 0 on the GHZ branches, the symmetric case of [Operator Feedback](../experiments/OPERATOR_FEEDBACK.md) §2): the run at κ = 0.5 records the same values as at κ = 0. It is plain dephasing of the GHZ coherence, P = ½ + ½e^(−0.6t), with C = 2(P − ⅛) once C leaves its ceiling at P = ⅝. δ is the purity against the tool's dephasing prediction ½ + ½e^(−0.3t), which runs at half the Lindblad rate, so δ = ½(e^(−0.6t) − e^(−0.3t)) has its minimum −⅛ where the two exponentials part most, t = ln 2/0.3 ≈ 2.3 ([delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py) regenerates the run).
+- **Interpretation**: The feedback is blind here (⟨σ_x⊗σ_x⟩ = 0 on the GHZ branches, the symmetric case of [Operator Feedback](../experiments/crossing/OPERATOR_FEEDBACK.md) §2): the run at κ = 0.5 records the same values as at κ = 0. It is plain dephasing of the GHZ coherence, P = ½ + ½e^(−0.6t), with C = 2(P − ⅛) once C leaves its ceiling at P = ⅝. δ is the purity against the tool's dephasing prediction ½ + ½e^(−0.3t), which runs at half the Lindblad rate, so δ = ½(e^(−0.6t) − e^(−0.3t)) has its minimum −⅛ where the two exponentials part most, t = ln 2/0.3 ≈ 2.3 ([delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py) regenerates the run).
 
 ### A.3 Subsystem Crossing, Bell Pairs (N=4)
 - **Config**: bell_pairs, Heisenberg ring, N=4, J = 1 (Pauli book), γ=0.05, pairwise bridge
@@ -569,7 +569,7 @@ The R=CΨ² approach is more constrained but potentially more controllable, sinc
 ### A.5 N-Scaling with Operator Feedback
 - **Config**: GHZ, Heisenberg ring, N=3-5, γ=0.05, κ=0.5
 - **Result**: δ_final = {-0.087, -0.059, -0.038} for N = {3, 4, 5}. Purity final → 0.5 with increasing N.
-- **Interpretation**: The feedback is blind here too (A.2): κ = 0.5 and κ = 0 record the same values, and δ is the GHZ_N coherence dephasing, ½(e^(−4Nγt) − e^(−2Nγt)) at t = 5, at a rate that grows with N. [Hierarchical architecture was tested and falsified; uniform chains with sacrifice-zone formula are superior. See [Scaling Curve](../experiments/SCALING_CURVE.md).]
+- **Interpretation**: The feedback is blind here too (A.2): κ = 0.5 and κ = 0 record the same values, and δ is the GHZ_N coherence dephasing, ½(e^(−4Nγt) − e^(−2Nγt)) at t = 5, at a rate that grows with N. [Hierarchical architecture was tested and falsified; uniform chains with sacrifice-zone formula are superior. See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).]
 
 ### A.6 Lindbladian Spectrum, 3-Qubit Mediator
 - **Config**: GHZ, Heisenberg ring, N=3, γ=0.05
@@ -613,4 +613,4 @@ partner rate 0.2:   γ_receiver < 0.1619,  γ_sender < 0.1105
 
 ---
 
-*This document is part of the R=CΨ² research program. Simulation data come from the delta_calc MCP tools (Appendix A) unless a section names another source: the mediator-bridge values (the QST fidelity, the mutual information, the spectral palindrome, the XZ cross-dissipation test) come from [mediator_bridge.py](../simulations/mediator_bridge.py), the exact-propagation values of §1.3, §4.2 and A.3 come from [delta_calc_pairwise_bridge.py](../simulations/delta_calc_pairwise_bridge.py), the operator-feedback run of §3.1 and A.2 is regenerated by a transcription of the tool's routine, [delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py), the runs of §2.3, §7.1, A.1, A.4 and A.5 by [delta_calc_mediator_runs.py](../simulations/delta_calc_mediator_runs.py), and the star-topology thresholds and rates from [Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md) ([star_topology_converged.py](../simulations/star_topology_converged.py)). Speculative claims are flagged throughout. The transistor analogy is a conceptual framework for thinking about mediator architectures, not a claim of physical equivalence to semiconductor devices.*
+*This document is part of the R=CΨ² research program. Simulation data come from the delta_calc MCP tools (Appendix A) unless a section names another source: the mediator-bridge values (the QST fidelity, the mutual information, the spectral palindrome, the XZ cross-dissipation test) come from [mediator_bridge.py](../simulations/mediator_bridge.py), the exact-propagation values of §1.3, §4.2 and A.3 come from [delta_calc_pairwise_bridge.py](../simulations/delta_calc_pairwise_bridge.py), the operator-feedback run of §3.1 and A.2 is regenerated by a transcription of the tool's routine, [delta_calc_feedback_runs.py](../simulations/delta_calc_feedback_runs.py), the runs of §2.3, §7.1, A.1, A.4 and A.5 by [delta_calc_mediator_runs.py](../simulations/delta_calc_mediator_runs.py), and the star-topology thresholds and rates from [Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) ([star_topology_converged.py](../simulations/star_topology_converged.py)). Speculative claims are flagged throughout. The transistor analogy is a conceptual framework for thinking about mediator architectures, not a claim of physical equivalence to semiconductor devices.*

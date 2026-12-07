@@ -6,7 +6,7 @@ using RealMatrix = MathNet.Numerics.LinearAlgebra.Matrix<double>;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for the endpoint-nullity surplus theorem
-/// (<c>experiments/F89_SEED_EXISTENCE_REDUCTION.md</c>; verifier
+/// (<c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c>; verifier
 /// <c>simulations/seed_existence_nullity_check.py</c>): on the (1,2) block pencil
 /// L(q) = A + q·C of the XY chain under uniform Z-dephasing, the endpoint-nullity identity
 ///

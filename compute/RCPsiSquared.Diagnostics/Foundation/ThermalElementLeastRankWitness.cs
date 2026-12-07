@@ -7,7 +7,7 @@ using ZPoly = System.Collections.Generic.Dictionary<RCPsiSquared.Core.Numerics.P
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The least Schmidt rank of a thermal palindrome element on two sites, the exact half
-/// (<c>experiments/THE_CUBE_SITE_BY_SITE.md</c>, finding 1; claim <see cref="Core.Symmetry.MirrorLocalityBoundClaim"/>,
+/// (<c>experiments/mirror/THE_CUBE_SITE_BY_SITE.md</c>, finding 1; claim <see cref="Core.Symmetry.MirrorLocalityBoundClaim"/>,
 /// its node "the least rank at two sites"). Two sites, hopping (J/2)(XX + YY), optionally (Δ/2)·ZZ, cooling |0⟩⟨1|
 /// at γ↓_l and heating |1⟩⟨0| at γ↑_l on each site, c = Σ(γ↓ + γ↑). An element is an invertible superoperator E with
 /// E·L·E⁻¹ = −L − c; the Z corner bounds its Schmidt rank across the cut below by the steady state's, 4 here.

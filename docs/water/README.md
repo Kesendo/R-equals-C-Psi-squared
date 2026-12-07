@@ -155,7 +155,7 @@ is the relevant F1 exception here, and no operator repairs it; see [the bias-fie
 - **DNA tautomer coordinates.** A DNA application would need its own
   coordinate, Hamiltonian, channel, and scope check; it does not inherit this
   water-wire mapping automatically. The existing context is
-  [`experiments/DNA_BASE_PAIRING.md`](../../experiments/DNA_BASE_PAIRING.md).
+  [`experiments/substrates/DNA_BASE_PAIRING.md`](../../experiments/substrates/DNA_BASE_PAIRING.md).
 - **Charged and branched extensions.** Extending the coordinate to an excess
   proton, a branch, or a transport observable is separate work, not a
   continuation inside this neutral one-dimensional state space.

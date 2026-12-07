@@ -31,7 +31,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// diagonal the break can reach the extremes, which this curve does not read).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_ZERO_IMMUNITY.md</c> +
-/// <c>experiments/V_EFFECT_BOUNDARY_LOCALIZATION.md</c>; typed home
+/// <c>experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md</c>; typed home
 /// <see cref="ZeroSectorImmunityClaim"/>.</para></summary>
 public sealed class ZeroSectorImmunityWitness : IInspectable
 {

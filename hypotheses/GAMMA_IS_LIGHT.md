@@ -49,7 +49,7 @@ parity or back into its own, the way light is passed between optical
 elements. The even-odd parity of the chain length decides where the
 beam waist sits, on a grid point or between two, and the waist alternates
 with it. This was measured, not assumed, and the
-[optical analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md) keeps the two
+[optical analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) keeps the two
 failing checks beside the four that pass: the strict confocal check (N = 3
 beats N = 6 on the grid fraction) and pure two-step propagation.
 
@@ -541,9 +541,9 @@ This is a late-night intuition, not a derivation.
 ## References
 
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) (the system is open; the origin is not settled)
-- [Optical Cavity Analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md) (four of six cavity checks pass; not a cavity)
-- [Bures Degeneracy](../experiments/BURES_DEGENERACY.md) (the |+⟩^⊗N speed is a closed form the degeneracy does not enter)
-- [Degeneracy Palindrome](../experiments/DEGENERACY_PALINDROME.md) (the palindrome inside the palindrome)
+- [Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) (four of six cavity checks pass; not a cavity)
+- [Bures Degeneracy](../experiments/crossing/BURES_DEGENERACY.md) (the |+⟩^⊗N speed is a closed form the degeneracy does not enter)
+- [Degeneracy Palindrome](../experiments/spectral/DEGENERACY_PALINDROME.md) (the palindrome inside the palindrome)
 - [Proof: d(1) = 2N](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md) (the 2N silent dancers)
 - [Analytical Formulas, F14](../docs/ANALYTICAL_FORMULAS.md) (K-invariance of the Hamiltonian-dead crossing)
 - [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md) (the soundbox paradigm)

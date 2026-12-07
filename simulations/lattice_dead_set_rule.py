@@ -1,7 +1,7 @@
-"""Gate for the dead-set rule (experiments/LATTICE_DEAD_SET_RULE.md): which Pauli
+"""Gate for the dead-set rule (experiments/mirror/LATTICE_DEAD_SET_RULE.md): which Pauli
 readouts are identically zero at every h on the h-thread setup, as a closed rule.
 
-Setup (experiments/LATTICE_H_THREAD.md): open XY chain + longitudinal field h_l Z_l,
+Setup (experiments/mirror/LATTICE_H_THREAD.md): open XY chain + longitudinal field h_l Z_l,
 local Z-dephasing (any watching profile), prep = the operator-X-even population pair
 rho(0) = (P_s + P_~s)/2, optionally + a cross coherence c|s><~s| + h.c. (real or
 imaginary c). Scan h along a fixed generic direction; a readout O is ALIVE if

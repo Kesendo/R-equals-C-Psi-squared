@@ -55,9 +55,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F38 +
-/// <c>experiments/PT_SYMMETRY_ANALYSIS.md</c> +
+/// <c>experiments/mirror/PT_SYMMETRY_ANALYSIS.md</c> +
 /// <c>docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md</c> +
-/// <c>experiments/ERROR_CORRECTION_PALINDROME.md</c> (Π⁴ = I bit-exact at N=3) +
+/// <c>experiments/mirror/ERROR_CORRECTION_PALINDROME.md</c> (Π⁴ = I bit-exact at N=3) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2I4MemoryLoopClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs</c>.</para></summary>
@@ -202,9 +202,9 @@ public sealed class F38Pi2InvolutionPi2Inheritance : Claim, IZ2AxisClaim
         : base("F38 Π² = (−1)^w_YZ inherits from Pi2-Foundation: half-half split of 4^N = a_0·a_{3−2N} per sector; HalfHalfBalance = 1/2 (Half); BitA twin = F38BitA",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F38 + " +
-               "experiments/PT_SYMMETRY_ANALYSIS.md + " +
+               "experiments/mirror/PT_SYMMETRY_ANALYSIS.md + " +
                "docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md + " +
-               "experiments/ERROR_CORRECTION_PALINDROME.md (Π⁴ = I bit-exact N=3) + " +
+               "experiments/mirror/ERROR_CORRECTION_PALINDROME.md (Π⁴ = I bit-exact N=3) + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2I4MemoryLoopClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs + " +

@@ -60,7 +60,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// the (1,3)@N=6 row which is SLOW_EVEN_DISC13) and, for the (1,4)@N=8 confirmation, <c>Disc14N8ScoutTests</c>
 /// (Category SLOW_EVEN_DISC14, over two hours). Implementation
 /// <c>FoldResultantCertificate.CheckerboardRead</c>. Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> (F150) +
-/// <c>experiments/F89_PATH_K_DIABOLIC.md</c> + the arc <c>sideways_spin_ladder</c>.</para></summary>
+/// <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> + the arc <c>sideways_spin_ladder</c>.</para></summary>
 public sealed class FoldCheckerboardParityClaim : Claim
 {
     // Parent-edge marker for Schicht-1 wiring: the fold lattice supplies the leg this law takes determinants of.
@@ -90,7 +90,7 @@ public sealed class FoldCheckerboardParityClaim : Claim
                "charpoly; on F_res the descent needs the AT factor to carry the same parity, which is MEASURED",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md + " +
-               "experiments/F89_PATH_K_DIABOLIC.md + " +
+               "experiments/spectral/F89_PATH_K_DIABOLIC.md + " +
                "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md")
     {
         FoldLattice = foldLattice ?? throw new ArgumentNullException(nameof(foldLattice));

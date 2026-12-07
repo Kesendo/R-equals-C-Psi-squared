@@ -7,7 +7,7 @@ their couplings are real and their merged eigenvalues obey Re λ = −4.
 This is a local theorem; no explicit ε radius is asserted.
 
 The repository survey found the operator identity in
-[F89d](../../experiments/F89_BRANCH_LOCUS_PALINDROME.md), the seed and its
+[F89d](../../experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md), the seed and its
 independent semisimple character in
 [F89Path3OcticEpClaim](../../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticEpClaim.cs),
 and the complete response transport in
@@ -152,12 +152,12 @@ numerical ε radius, a guarantee for other directions or ZZ perturbations,
 or an experimental visibility claim. N=5 has real-q crossings without an
 internal (1,2) bra fold; the present sufficient mechanism is not necessary.
 
-The [range companion](../../experiments/ROUTE_B_N4_RANGE.md) tracks these
+The [range companion](../../experiments/spectral/ROUTE_B_N4_RANGE.md) tracks these
 germs farther and certifies seven boundary points independently. It finds
 both EP3 collisions and EP2 turning points, including the exact equal-end
 turn at ε = √2−2, q = 2, λ = −4+2i. The selected negative-slope
 equal-end germ has a separate
-[validated forward continuation](../../experiments/ROUTE_B_N4_SECOND_ARM.md)
+[validated forward continuation](../../experiments/spectral/ROUTE_B_N4_SECOND_ARM.md)
 through this turn to infinity. Its R = +1 mode stays EP2 for all q > q₀;
 two cross-parity coincidences have full-block character J₂ ⊕ J₁.
 The other boundary connections remain numerical; point certificates

@@ -8,11 +8,11 @@ script is its fourth sighting rather than its discovery. Named stores:
   * `docs/ANALYTICAL_FORMULAS.md` (F137): "The centre is an identity and carries
     no evidence ... it is equally well-defined for a spectrum that does not
     pair. ... The pairing is the claim."
-  * `experiments/CHAIN_SELECTION_TEST.md` (correction of 2026-08-05): the same
+  * `experiments/dynamics/CHAIN_SELECTION_TEST.md` (correction of 2026-08-05): the same
     defect found and repaired on the qubit side, an absolute tolerance against
     level gaps mostly smaller than it, verdict "a measure of how a greedy
     first-fit scrambles in a clustered spectrum". Also
-    `experiments/CONCENTRATOR_MAPPING.md`, a saturating score: "these
+    `experiments/dynamics/CONCENTRATOR_MAPPING.md`, a saturating score: "these
     percentages carry no information".
   * `docs/neural/ALGEBRAIC_PALINDROME_NEURAL.md`: the degree-null ALREADY RUN on this
     animal, on a different instrument. Read with care: as of 2026-08-26 BOTH

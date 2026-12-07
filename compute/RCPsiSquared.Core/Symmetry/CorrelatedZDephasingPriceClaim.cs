@@ -6,7 +6,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The palindrome under a shared field (Tier 1 derived,
-/// <c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): for Z dephasing with a real symmetric
+/// <c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>): for Z dephasing with a real symmetric
 /// Kossakowski matrix a over the Z_k (site rates on the diagonal, the fields' covariances off it)
 /// and a real H commuting with X^⊗N, Π_Z·L·Π_Z⁻¹ = −L − {K, ·}, K = Σ_kl a_kl Z_l Z_k (= Σ_μ c_μ†c_μ for any
 /// jumps realising a ⪰ 0), Π_Z(ρ) = ρᵀ·X^⊗N,
@@ -206,7 +206,7 @@ public sealed class CorrelatedZDephasingPriceClaim : Claim
             "matrix a over the Z_k and a real H commuting with X^⊗N; for such an H that also conserves the popcount, under " +
             "one common covariance the spectrum pairs block by block, each joint-popcount block with its image about a centre of its own",
             Tier.Tier1Derived,
-            "experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F166, the index entry)")
+            "experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F166, the index entry)")
     {
         F1Palindrome = f1Palindrome ?? throw new ArgumentNullException(nameof(f1Palindrome));
         AbsorptionTheorem = absorptionTheorem ?? throw new ArgumentNullException(nameof(absorptionTheorem));

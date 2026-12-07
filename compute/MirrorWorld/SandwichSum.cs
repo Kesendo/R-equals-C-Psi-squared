@@ -46,7 +46,7 @@ using static MirrorWorld.LetterCube;
 // parity (F142's Lemma 2.3, Sigma h Sigma = -h, which for nearest-neighbour hopping PROOF_K_PARTNERSHIP's Lemma 1
 // proves as KHK = -H, its K counted from 0). And
 // the two ladders are one map seen through the bra's flip, F166's identity Pi_Z W Pi_Z^-1 = S+
-// (experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md: the transpose leaves W fixed, and R, a particle-hole
+// (experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md: the transpose leaves W fixed, and R, a particle-hole
 // transformation of the bra species, carries W onto S+; CorrelatedZDephasingPriceClaim calls it a staggered Shiba
 // map): on the letters the shift R,
 // rho -> rho X^N, turns the right-hand sigma^- into sigma^+ and every Z of the right-hand string into -Z, X Z X = -Z,

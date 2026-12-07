@@ -1,6 +1,6 @@
 """The literal real-eigenvalue population of the (1,2) block at even N, across the measured q-grid.
 
-Companion to the even-N real-q defective check in experiments/F89_PATH_K_DIABOLIC.md (the
+Companion to the even-N real-q defective check in experiments/spectral/F89_PATH_K_DIABOLIC.md (the
 sideways-ladder arc's even-N half). The nullity endpoints of F89_SEED_EXISTENCE_REDUCTION give,
 at even N, r0 = r_inf = 3*Z3 with zero surplus: no seed is FORCED, but the counting cannot say
 whether the literal real population supports an accidental one. This script measures the literal

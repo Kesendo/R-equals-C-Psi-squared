@@ -4,7 +4,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The endpoint-nullity surplus theorem (Tier 1 derived;
-/// <c>experiments/F89_SEED_EXISTENCE_REDUCTION.md</c>, all three pieces proved 2026-07-04): on
+/// <c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c>, all three pieces proved 2026-07-04): on
 /// the (1,2) block pencil L(q) = A + q·C of the XY chain under uniform Z-dephasing, the
 /// endpoint-nullity identity
 ///
@@ -77,7 +77,7 @@ public sealed class SeedExistenceCountingClaim : Claim
                "literal finite-q transition or Jordan character. The literal drop is probed exactly at N=5,7,9 and " +
                "measured at N=11 (27 -> 17); Puiseux-1/2 EP2 character is certified at N=5,7,9 and classified at N=11",
                Tier.Tier1Derived,
-               "experiments/F89_SEED_EXISTENCE_REDUCTION.md + " +
+               "experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md + " +
                "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md + " +
                "simulations/seed_existence_nullity_check.py")
     {

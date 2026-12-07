@@ -6,7 +6,7 @@
 **Depends on:**
 - [F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) (every non-diagonal Klein cell is coloured) and §6-§7 (the counting rule and the bipartite mechanism)
 - [PROOF_PALINDROME_TWO_END_COUNT.md](PROOF_PALINDROME_TWO_END_COUNT.md) (F158 §(e): an invertible operator that commutes with H and anticommutes with every jump reflects L to −L† − 2σ, and the spectrum pairs about −σ)
-- [The palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md) (a lit Pauli string commuting with H is such an operator)
+- [The palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md) (a lit Pauli string commuting with H is such an operator)
 - Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) (the split at full support for every k and below it at k = 4, 5, exact pair by pair)
 - [F111](PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md) (Aspect B at k = N = 4, derived there inside the diagonal cell that Aspect A leaves)
 - [F107](PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md), [F109](PROOF_F109_MOTHER_SOFT_Y_PARITY_ONE_PURITY.md) (the two purity statements beside this one)
@@ -34,7 +34,7 @@ The diagnostic upshot is that y-parity reads the truly pairs, the Mother cell's 
 
 **Aspect C (purity at full support, derived via F103 §6/§7 and F111):**
 - k = 3, N = 4 (F103 anchor): 42:8 biased split per diagonal cell
-- k = 3, N = 5 (F105 anchor): identical 42:8 (N-stable from N = 4 per F103 §6; F85's own N-stability is the per-term Π²-class, a different cut of the word, see `experiments/SOFTNESS_IS_N_DEPENDENT.md`)
+- k = 3, N = 5 (F105 anchor): identical 42:8 (N-stable from N = 4 per F103 §6; F85's own N-stability is the per-term Π²-class, a different cut of the word, see `experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md`)
 - k = 4, N = 4 (F106 anchor): 228:0 fully pure with Y-inversion preserved, as k = 3 is at N = 3 (34:0) and k = 5 at N = 5 (2056:0)
 - below full support, saturated: 356:320 at k = 4, N = 6, 7, 8 and 6536:4480 at k = 5, N = 8 (Z dephasing, `DiagonalCellComplementConnectionTests`)
 
@@ -45,7 +45,7 @@ Every string has a Klein letter K, the product of its letters up to phase: I for
 - **K ∉ {I, D}**, the two off-diagonal cells: K itself is lit, and K^⊗N commutes with every string of the cell.
 - **K = I**, the Mother sector: its strings commute with both lit letter strings.
 
-In these three cells a lit letter string F commutes with every Hamiltonian H of the cell and anticommutes with every jump. Right multiplication ρ ↦ ρ·F then keeps −i[H, ·] and reflects the dissipator, R·L·R⁻¹ = −L† − 2σ ([F109](PROOF_F109_MOTHER_SOFT_Y_PARITY_ONE_PURITY.md) Step 5 writes the two lines out), and by the sufficiency step of [F158](PROOF_PALINDROME_TWO_END_COUNT.md) §(e) and hermiticity preservation the spectrum pairs about −σ, for every coupling and every per-site rate. No pair of these cells is F87-hard. This is the colouring of [the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md); in the two off-diagonal cells it completes to the operator identity W·L·W⁻¹ = −L − 2σ with W(ρ) = D^⊗N·ρ·K^⊗N·D^⊗N ([F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)).
+In these three cells a lit letter string F commutes with every Hamiltonian H of the cell and anticommutes with every jump. Right multiplication ρ ↦ ρ·F then keeps −i[H, ·] and reflects the dissipator, R·L·R⁻¹ = −L† − 2σ ([F109](PROOF_F109_MOTHER_SOFT_Y_PARITY_ONE_PURITY.md) Step 5 writes the two lines out), and by the sufficiency step of [F158](PROOF_PALINDROME_TWO_END_COUNT.md) §(e) and hermiticity preservation the spectrum pairs about −σ, for every coupling and every per-site rate. No pair of these cells is F87-hard. This is the colouring of [the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md); in the two off-diagonal cells it completes to the operator identity W·L·W⁻¹ = −L − 2σ with W(ρ) = D^⊗N·ρ·K^⊗N·D^⊗N ([F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)).
 
 - **K = D**, the diagonal cell: its strings anticommute with both lit letter strings, and no letter string colours it. This is where hard pairs occur (§3).
 

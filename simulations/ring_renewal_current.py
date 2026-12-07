@@ -1,6 +1,6 @@
 """Gate-first: F126's renewal ladder on the cracked-ring CURRENT (the warble's dressed clock).
 
-Verifier for the renewal section of experiments/THE_CRACKED_BELL.md (2026-08-31).
+Verifier for the renewal section of experiments/dynamics/THE_CRACKED_BELL.md (2026-08-31).
 Plays the open point of THE_CRACKED_BELL x F126: the (1,1)
 warble equation rho-dot = -i[h,rho] - Gamma(rho - diag rho), Gamma = 4*gamma, IS
 F126's generator for ANY h (the derivation never uses the chain). Splitting at the

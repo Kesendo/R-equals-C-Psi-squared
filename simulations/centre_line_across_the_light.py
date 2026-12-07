@@ -1,4 +1,4 @@
-"""The centre line across the light: gates for experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md.
+"""The centre line across the light: gates for experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md.
 
 The centre line is Re(lambda) = -sigma, sigma = N*gamma, of L = -i[H, .] + gamma * sum_l (Z_l . Z_l - .) on the
 open chain H = J * sum_b (X X + Y Y + Delta Z Z) (Pauli convention, J = 1). Every count is taken per joint-popcount
@@ -795,7 +795,7 @@ def section_G():
 
 
 def main():
-    say('The centre line across the light (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)')
+    say('The centre line across the light (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)')
     for sec in (section_A, section_B, section_C, section_D, section_E, section_F, section_G):
         sec()
     n_checks = sum(1 for s in LINES if s.startswith('  [PASS]') or s.startswith('  [FAIL]'))

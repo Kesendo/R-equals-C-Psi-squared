@@ -47,7 +47,7 @@ namespace RCPsiSquared.Core.F1;
 /// <c>simulations/f1_general_topology_verify.py</c> + C# test class
 /// <c>compute/RCPsiSquared.Core.Tests/F1/F1GeneralTopologyN7BlockSpectrumTests.cs</c>.</para>
 ///
-/// <para>Source: <c>experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md</c>. The scaling
+/// <para>Source: <c>experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md</c>. The scaling
 /// computation lives in <see cref="PalindromeResidualScaling"/>.</para>
 /// </summary>
 public sealed class PalindromeResidualScalingClaim : Claim, IDriftCheckable
@@ -77,7 +77,7 @@ public sealed class PalindromeResidualScalingClaim : Claim, IDriftCheckable
         int? bondCount = null, int? degreeSquaredSum = null)
         : base($"F1 residual ‖M‖² scaling, {hClass} class",
                Tier.Tier1Derived,
-               "RCPsiSquared.Core.Lindblad.PalindromeResidualScaling + experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md")
+               "RCPsiSquared.Core.Lindblad.PalindromeResidualScaling + experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md")
     {
         if (N < 2) throw new ArgumentOutOfRangeException(nameof(N), $"N must be ≥ 2; got {N}");
         this.N = N;

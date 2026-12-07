@@ -71,8 +71,8 @@ gate. In particular, several execute their entire experiment on import.
 | `neural_heartbeat.py`, `fragile_bridge_neural.py` | Particular time-domain and bridge probes. An example with real eigenvalues supplies no silence or biological-safety theorem. |
 | `cpsi_candidates.py`, `cpsi_deep_dive.py`, `cpsi_interference.py` | Candidate neural quantities; none establishes a quantum CΨ observable or universal neural quarter boundary. |
 | `hopf_threshold.py`, `complexity_threshold.py`, `exact_pairing_test.py` | Threshold and matcher explorations; any bifurcation claim needs a converged equilibrium branch and crossing/nondegeneracy checks. |
-| `neural_gamma_cavity.py`, `neural_gamma_cavity_unpaired.py` | Absolute-tolerance/order-sensitive pairing instruments. Read the [cavity event record](../../experiments/NEURAL_GAMMA_CAVITY.md) and current support controls before using their output. |
-| `neural_clock_two_hands.py`, `neural_crown_switch.py` | Trace/angle and leading-mode probes. The [clock record](../../experiments/NEURAL_CLOCK_TWO_HANDS.md) states their scope: a fixed trace does not fix individual rates, and its fitted diagonal residual is vacuous. |
+| `neural_gamma_cavity.py`, `neural_gamma_cavity_unpaired.py` | Absolute-tolerance/order-sensitive pairing instruments. Read the [cavity event record](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md) and current support controls before using their output. |
+| `neural_clock_two_hands.py`, `neural_crown_switch.py` | Trace/angle and leading-mode probes. The [clock record](../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md) states their scope: a fixed trace does not fix individual rates, and its fitted diagonal residual is vacuous. |
 | `celegans_trichotomy.py`, `neural_flavor_rule.py` | Exploratory classifications; classification labels do not establish F36 or biological pairing. |
 
 The canonical gate, shared primitives, `veffect_exact.py`,

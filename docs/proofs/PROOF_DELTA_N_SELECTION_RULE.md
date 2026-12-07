@@ -104,6 +104,6 @@ It does NOT say which |ΔN| ≤ 1 contributions are nonzero; those are determine
 
 ## Relation to existing repo results
 
-- **[XOR Space](../../experiments/XOR_SPACE.md):** The N+1 endpoint eigenoperators are `X^N P_k`, mapping excitation sector k to N−k and therefore carrying `|ΔN|=|N−2k|`. Their one-site partial traces vanish because every basis term has all-bit Hamming disagreement. Only k=0,N have |ΔN|=N; the interior members are not all consequences of F70.
+- **[XOR Space](../../experiments/spectral/XOR_SPACE.md):** The N+1 endpoint eigenoperators are `X^N P_k`, mapping excitation sector k to N−k and therefore carrying `|ΔN|=|N−2k|`. Their one-site partial traces vanish because every basis term has all-bit Hamming disagreement. Only k=0,N have |ΔN|=N; the interior members are not all consequences of F70.
 - **[F61 n_XY parity selection rule](../ANALYTICAL_FORMULAS.md):** a different selection (about Pauli-string XY parity under dephasing). Related but orthogonal.
 - **[Pi-pair closure investigation](../../simulations/results/pi_pair_closure_investigation/FINDINGS.md):** the kinematic |ΔN| ≤ 1 restriction plus Π-pair identity together explain the c₁ patterns observed at N = 3, 5, 6, 7.

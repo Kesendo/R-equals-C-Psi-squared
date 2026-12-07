@@ -1,7 +1,7 @@
 """THE ENDPOINT DENSITY GATE: why the resonances saturate exactly on the
 size-class-centre interval, endpoints attained.
 
-Answers the first open item of experiments/THE_SPREAD_IS_A_RESONANCE.md. The
+Answers the first open item of experiments/spectral/THE_SPREAD_IS_A_RESONANCE.md. The
 objects: a degenerate eigenspace Omega of ad_H on a coherence block (p, q); N_l
 the diagonal indicator that a cell's ket and bra disagree at site l (the
 site-resolved face of the dissipator, D = -2 Sum_l gamma_l N_l, and of F122's

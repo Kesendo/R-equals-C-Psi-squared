@@ -9,7 +9,7 @@ universal sector decomposition all N, R=CPsi2 bit_b proof -->
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Numerical verification:** [`simulations/primordial_bit_a_bit_b.py`](../../simulations/primordial_bit_a_bit_b.py), [`simulations/primordial_bit_a_bit_b_N_scaling.py`](../../simulations/primordial_bit_a_bit_b_N_scaling.py), [`simulations/f63_three_turns_gate.py`](../../simulations/f63_three_turns_gate.py)
-**Depends on:** [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md), [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md), [Primordial Qubit Algebra](../../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md), [The One Square](../THE_ONE_SQUARE.md) §7 (the letter cube)
+**Depends on:** [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md), [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md), [Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md), [The One Square](../THE_ONE_SQUARE.md) §7 (the letter cube)
 
 ---
 

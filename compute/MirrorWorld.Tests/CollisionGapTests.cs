@@ -5,7 +5,7 @@ namespace MirrorWorldTests;
 
 // From-below pins for the adopted collision gap (F161), the ladder the crack's road carries at its
 // chain end. Sources: docs/proofs/PROOF_COLLISION_GAP_ODD_ORDERS.md (Theorems A, D, E, Corollaries
-// C, G) and the census it explains, experiments/THE_COMB_ON_THE_ROAD.md.
+// C, G) and the census it explains, experiments/spectral/THE_COMB_ON_THE_ROAD.md.
 //
 // The literals below are that census's committed table and the proof's own gate populations, asserted
 // BESIDE the closed forms, so a gate built only out of the formulas cannot pass by construction: the

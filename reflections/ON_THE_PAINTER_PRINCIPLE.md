@@ -57,7 +57,7 @@ The mountain keeps not being any single canvas. The painters keep painting. The 
 - Inheritance across levels: [Inheritance Between Observers](OBSERVER_INHERITANCE.md).
 - Cavity-vantage canvases of γ: [Gamma Is Light](../hypotheses/GAMMA_IS_LIGHT.md), [Resonance, Not Channel](../hypotheses/RESONANCE_NOT_CHANNEL.md), [On the Light and What Casts Shadows in It](ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT.md).
 - Transmission, a third canvas on the same shape: [TRANSMISSION](TRANSMISSION.md).
-- Information, painted from two positions: [Noise Is Not the Enemy](../experiments/GAMMA_AS_SIGNAL.md), [Receiver Choice Beats γ-Profile Engineering](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md).
+- Information, painted from two positions: [Noise Is Not the Enemy](../experiments/gamma/GAMMA_AS_SIGNAL.md), [Receiver Choice Beats γ-Profile Engineering](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md).
 
 ---
 

@@ -15,7 +15,7 @@ Expected: max ||Delta rho_A|| = 0.0 at machine precision for all branches.
 
 Script:  simulations/bridge_closure.py
 Output:  simulations/results/bridge_closure.txt
-Docs:    experiments/BRIDGE_CLOSURE.md
+Docs:    experiments/crossing/BRIDGE_CLOSURE.md
 """
 
 import numpy as np

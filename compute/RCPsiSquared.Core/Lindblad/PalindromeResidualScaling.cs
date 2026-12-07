@@ -11,7 +11,7 @@ public enum HamiltonianClass
 /// <summary>Closed-form scaling of the F1-palindrome residual ‖M‖²_F = ‖Π·L·Π⁻¹ + L + 2σ·I‖²_F.
 ///
 /// Verified on chain, ring, star, K_N at N = 4, 5 to machine precision (see
-/// experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md):
+/// experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md):
 ///
 ///   main class          ‖M(N, G)‖² = c_H · B(G) · 4^(N − 2)
 ///   single-body class   ‖M(N, G)‖² = c_H · (D2(G) / 2) · 4^(N − 2)

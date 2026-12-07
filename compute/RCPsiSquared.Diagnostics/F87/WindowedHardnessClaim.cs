@@ -49,7 +49,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// the first cell without a monomial generator, (3,2) at size 5, and the size-5 and size-7 totals of
 /// the gcd-formula layer are not polynomials in D (a polynomial count of total weight σ has degree at
 /// most σ−2, and their differences of order σ−1 do not vanish).
-/// See experiments/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6.</para>
+/// See experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6.</para>
 ///
 /// <para>Anchor: <c>docs/ANALYTICAL_FORMULAS.md</c> F115 +
 /// <c>docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md</c> §7.7-7.9 +

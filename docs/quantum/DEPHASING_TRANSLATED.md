@@ -157,7 +157,7 @@ tier:
   15.5 bits of theoretical capacity in the linearized N = 5 model, through
   5 independent SVD modes at 1% readout noise per feature (four profiles,
   2 bits, told apart without error from exact readings in simulation)
-  ([Gamma as Signal](../../experiments/GAMMA_AS_SIGNAL.md), Tier 2; the
+  ([Gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md), Tier 2; the
   palindromic mode structure is the reading frame). Shaping where the
   light falls beats a smooth profile by 360× at N = 5, 139× at N = 9, in
   simulation (peak created nearest-neighbour MI, a transport number), and
@@ -169,7 +169,7 @@ tier:
   "decoherence kills quantum transport", fails twice, measured. The front
   in the light keeps its schedule for as long as there is a front at all:
   the dose the front pays is amplitude, not schedule
-  ([the walk-time experiment](../../experiments/COUPLING_DEFECT_WALK_TIME_STEP.md)).
+  ([the walk-time experiment](../../experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md)).
   And the amplitude bill is never collected in full: every refill (a catch, in
   the projector reading) re-seeds
   a fresh wave, a co-moving halo that refunds a fixed fraction of the front's
@@ -323,7 +323,7 @@ included) beats a smoothly graded
 profile by 360× at N = 5, 139× at N = 9, in simulation (a peak created
 nearest-neighbour Sum-MI ratio, a transport number, not a lifetime), while
 on ibm_torino the companion measurement beat uniform
-decoupling by up to 3.2×, its mechanism attribution still open. The [Relay Protocol](../../experiments/RELAY_PROTOCOL.md)
+decoupling by up to 3.2×, its mechanism attribution still open. The [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md)
 shapes WHEN: relay stations take turns standing in the light, each stage
 clocked at 0.78 (the February tool's K ≈ 0.039 over γ; the integrator
 rounds it down to 0.75), for

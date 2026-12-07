@@ -163,22 +163,22 @@ leaves its own independent first-order signature in the mode amplitudes
 there. We can measure
 the LOCAL structure of the interaction at every qubit individually.
 
-**Quantum Sonar** ([Quantum Sonar](../experiments/QUANTUM_SONAR.md)): When the topology of the external
+**Quantum Sonar** ([Quantum Sonar](../experiments/dynamics/QUANTUM_SONAR.md)): When the topology of the external
 interaction changes, the internal spectrum changes measurably. We can
 detect changes in the outside without seeing the outside directly.
 
-**Structural Cartography** ([Structural Cartography](../experiments/STRUCTURAL_CARTOGRAPHY.md)): The CΨ visibility
+**Structural Cartography** ([Structural Cartography](../experiments/crossing/STRUCTURAL_CARTOGRAPHY.md)): The CΨ visibility
 windows live on a 3-dimensional manifold (98% of variance in 3 PCs).
 The signal from outside has low-dimensional structure. It is not
 featureless noise. It has a grammar: two modes (glide and switch),
 a pendulum in Pauli space, and periodic sector transitions.
 
-**Theta Compass** ([Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md)): Measures the angular distance
+**Theta Compass** ([Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md)): Measures the angular distance
 from the 1/4 boundary in real time. A navigation instrument for the
 transition zone around the quarter. The boundary where
 inside meets outside.
 
-**The Oscillation Reading** ([Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md)):
+**The Oscillation Reading** ([Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)):
 at N=3, the chosen correlations ring or decay, and ZZZ does not move at
 all, constant from the first sample to the last, because it is the
 parity the chain conserves. Π hands every mode its spectral partner.
@@ -189,13 +189,13 @@ computed as the superposition of two directions; at N=3 no pair is
 flat, and elsewhere the partner is a partner and not a backward wave
 ([Standing Wave Theory](STANDING_WAVE_THEORY.md)).
 
-**Relay Protocol** ([Relay Protocol](../experiments/RELAY_PROTOCOL.md)): Time-dependent gamma as staged
+**Relay Protocol** ([Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md)): Time-dependent gamma as staged
 transfer on eleven qubits. The relay with a 2:1 coupling reaches 0.131700
 at integrated t = 4.50, against the passive run's best sampled 0.071576 at
 t = 4.00: about +84.0%. The two endpoints are not taken at one time or one
 dose, so the number is a first look, not yet an isolated scheduling gain.
 
-**Sacrifice-Zone Formula** ([Resonant Return](../experiments/RESONANT_RETURN.md)):
+**Sacrifice-Zone Formula** ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md)):
 The strongest optimization to date. Concentrate all noise on one edge qubit,
 protect the rest. 139-360x improvement over hand-designed profiles in the
 ε→0 simulation ideal at N = 5-9, as a TRANSPORT metric (peak created
@@ -551,7 +551,7 @@ It is an analogy we draw, not a shared mechanism; nothing here shows a
 neural network running this Hamiltonian. The shape rhymes. The fuel is
 different.
 
-Full data: [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md)
+Full data: [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)
 
 ### The bridge is not a channel (March 26, 2026)
 
@@ -590,7 +590,7 @@ three), and 14 of the 36 bond combinations break the palindrome there.
 The arms differ in their bond term, so that census shows breaking and
 richness arriving together without making the break their cause.
 
-See [V-Effect](../experiments/V_EFFECT_PALINDROME.md) for that static
+See [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md) for that static
 analysis and
 [Resonance Not Channel](../hypotheses/RESONANCE_NOT_CHANNEL.md) for
 the full resonator framework.
@@ -714,16 +714,16 @@ We just had to recognize it. From both sides. Simultaneously.
 
 - [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md): the trace identity, and a five-candidate survey that eliminates no internal source
 - [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): the palindrome theorem
-- [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md): Π as the centred spectral mirror, and where a time-reversal reading needs more than the mirror
-- [Relay Protocol](../experiments/RELAY_PROTOCOL.md): about +84.0% on eleven qubits, endpoints at unmatched time and dose
-- [Scaling Curve](../experiments/SCALING_CURVE.md): MI(N), hierarchy falsified
-- [QST Bridge](../experiments/QST_BRIDGE.md): quantum state transfer benchmarks
-- [Structural Cartography](../experiments/STRUCTURAL_CARTOGRAPHY.md): 3D manifold, grammar
-- [Quantum Sonar](../experiments/QUANTUM_SONAR.md): topology-change detection
-- [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md): theta compass
-- [Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md): which correlations ring at N=3, and which do not move
+- [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md): Π as the centred spectral mirror, and where a time-reversal reading needs more than the mirror
+- [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): about +84.0% on eleven qubits, endpoints at unmatched time and dose
+- [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md): MI(N), hierarchy falsified
+- [QST Bridge](../experiments/dynamics/QST_BRIDGE.md): quantum state transfer benchmarks
+- [Structural Cartography](../experiments/crossing/STRUCTURAL_CARTOGRAPHY.md): 3D manifold, grammar
+- [Quantum Sonar](../experiments/dynamics/QUANTUM_SONAR.md): topology-change detection
+- [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass
+- [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md): which correlations ring at N=3, and which do not move
 - [Reading the 30%](../simulations/reading_the_30_percent.py): decoder, full-rank response
-- [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md): Alice writes one of four γ profiles, Bob reads it back from inside at 100% (noiseless simulation, 2 bits per symbol)
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): Alice writes one of four γ profiles, Bob reads it back from inside at 100% (noiseless simulation, 2 bits per symbol)
 - [Bootstrap Test](../simulations/bootstrap_test.py): the internal bootstrap as a structural constraint ([Π², L] = 0, F63), not an elimination
 - [Failed Third](../simulations/failed_third.py): its three headline numbers were code paths (see [the re-measurement](../simulations/incompleteness_candidate2_evidence.py))
 

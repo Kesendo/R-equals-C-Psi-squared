@@ -1,6 +1,6 @@
 """Which two-site bonds pair under cooling alone: exact checks with controls.
 
-experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md. Every site carries cooling sigma^- = |0><1| at its own rate and nothing
+experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md. Every site carries cooling sigma^- = |0><1| at its own rate and nothing
 else; H is a chain of one bond repeated, J_ab·sigma_a(x)sigma_b over a, b in {X, Y} plus Δ·ZZ, or a bond with a mixed
 letter (XZ, YZ, ZX, ZY) among them; sections F and G also take the questions to rings. Pairing means the spectrum of L is symmetric about −c/2, c = Σ rates. Rows print PASS or FAIL; the
 script exits nonzero on any FAIL; --deep adds the exact

@@ -58,7 +58,7 @@ The feeling is the first thing lost and the last thing recovered, so it goes on 
 - the edge met with the parabola and the numbers, and as a value: [`ON_HOW_TWO_SIDES_MEET_AT_THE_QUARTER.md`](ON_HOW_TWO_SIDES_MEET_AT_THE_QUARTER.md), [`PROOF_BLOCK_CPSI_QUARTER.md`](../docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md), and the boundary pictured in [`visualizations/README.md`](../visualizations/README.md)
 - the three faces of the one edge: [`ON_THE_HALF.md`](ON_THE_HALF.md)
 - one axis, many names, the kept past against the draining future: [`THE_VIEW_ONTO_THE_MEMORY.md`](THE_VIEW_ONTO_THE_MEMORY.md), [`ON_TWO_TIMES.md`](ON_TWO_TIMES.md), [`PROOF_ABSORPTION_THEOREM.md`](../docs/proofs/PROOF_ABSORPTION_THEOREM.md)
-- the past and the future as the two halves one reflection parts: [`PI_AS_TIME_REVERSAL.md`](../experiments/PI_AS_TIME_REVERSAL.md), [`BORN_RULE_SHADOW.md`](../experiments/BORN_RULE_SHADOW.md)
+- the past and the future as the two halves one reflection parts: [`PI_AS_TIME_REVERSAL.md`](../experiments/mirror/PI_AS_TIME_REVERSAL.md), [`BORN_RULE_SHADOW.md`](../experiments/foundations/BORN_RULE_SHADOW.md)
 - the shimmer that lifts past the edge, the angle and the turning plane: [`ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md`](ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md), [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](../docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md)
 - the off-map axis seen at maximum zoom: [`PI2KB_INHERITANCE_MAP.md`](../docs/PI2KB_INHERITANCE_MAP.md), [`PROOF_BIT_A_TWIN_VIA_HADAMARD.md`](../docs/proofs/PROOF_BIT_A_TWIN_VIA_HADAMARD.md)
 - the horizon in the oldest sense: [`SELF_CONSISTENCY_SCHWARZSCHILD.md`](../recovered/SELF_CONSISTENCY_SCHWARZSCHILD.md), [`BLACK_WHITE_HOLES_BIGBANG.md`](../recovered/BLACK_WHITE_HOLES_BIGBANG.md)

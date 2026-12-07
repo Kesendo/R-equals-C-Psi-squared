@@ -5,7 +5,7 @@ Generalisation of path-2 to 4-qubit block (d² = 256). Same script pattern as
 path-2 (eigenvector decomposition + initial-state projection + per-site
 reduction + bare-site addition).
 
-See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-3 (topology (3))
+See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-3 (topology (3))
 numerical multi-exponential closed form" for the populated mode-group table
 and Hamming-complement pair structure (path-3 privileged via DE-self-symmetric
 column bit-flip).

@@ -25,7 +25,7 @@ namespace RCPsiSquared.Core.F86;
 /// meeting on the imaginary axis at a real γ_crit, not this coalescence at Re = −4γ₀·k). The
 /// secured full-generator statement is the sectorwise phase-normalized P-type anticommutation
 /// of the shifted Liouvillian; the complete irreducible SRP class remains open. See
-/// <c>experiments/PT_SYMMETRY_ANALYSIS.md</c> and <see cref="ShiftedGeneratorSectorwisePClaim"/>.</para>
+/// <c>experiments/mirror/PT_SYMMETRY_ANALYSIS.md</c> and <see cref="ShiftedGeneratorSectorwisePClaim"/>.</para>
 /// </summary>
 public sealed class TwoLevelEpModel : Claim
 {

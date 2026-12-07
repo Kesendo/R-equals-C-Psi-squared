@@ -54,7 +54,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// is composition through W1Dispersion + Pi2DyadicLadder.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F2 +
-/// <c>experiments/ANALYTICAL_SPECTRUM.md</c> +
+/// <c>experiments/spectral/ANALYTICAL_SPECTRUM.md</c> +
 /// <c>docs/proofs/derivations/D10_W1_DISPERSION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Spectrum/W1Dispersion.cs</c> (typed primitive
 /// with same closed form) +
@@ -115,7 +115,7 @@ public sealed class F2W1DispersionPi2Inheritance : Claim, IZ2AxisClaim
         : base("F2 (0,1) coherence block dispersion ω_k = 4J·(1−cos(πk/N)), k=1..N−1; 4 = a_{-1}, 2J hopping = a_0; N−1 distinct frequencies",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F2 + " +
-               "experiments/ANALYTICAL_SPECTRUM.md + " +
+               "experiments/spectral/ANALYTICAL_SPECTRUM.md + " +
                "docs/proofs/derivations/D10_W1_DISPERSION.md + " +
                "compute/RCPsiSquared.Core/Spectrum/W1Dispersion.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")

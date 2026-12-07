@@ -52,7 +52,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// ladder, ρ ↦ Σ_l d†_l ρ d_l, which commutes with the whole Liouvillian for any γ profile and
 /// carries the corner's frozen modes up the diagonal; the ZZ term is quartic in the fermions and
 /// removes it, while an R-invariant DIAGONAL on h does not (that one empties only the off-diagonal
-/// half of the band, through its seed). See experiments/XY_FROZEN_BAND.md.</para>
+/// half of the band, through its seed). See experiments/spectral/XY_FROZEN_BAND.md.</para>
 ///
 /// <para><b>The cofactor and the ladder.</b> det(εI − M̃) = ε^⌊N/2⌋·q(ε) with
 /// q(0) = (−1)^N·(4γ̄)^⌈N/2⌉·det((X P_{O₊} X)|_{V₋}), one N(N−1)/2 determinant free of γ̄; its

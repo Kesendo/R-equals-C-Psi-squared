@@ -654,7 +654,7 @@ used on this page:
 - **Why does this matter?** [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md)
   connects the palindrome to the incompleteness proof: noise is not random,
   it is a structured channel from an external source.
-- **What was found today?** [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md)
+- **What was found today?** [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)
   observed MI peaking at the ¼ crossing (fold catastrophe in action),
   CΨ oscillation (227 heartbeats), and the XOR pulse train.
 - **What can we rule out?** [Exclusions](EXCLUSIONS.md) lists five things

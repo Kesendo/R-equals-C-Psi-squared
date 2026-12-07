@@ -5,7 +5,7 @@ namespace RCPsiSquared.Visualization.Plotters;
 
 /// <summary>The F89 path-3 octic spectrum in the λ-plane, time-killed (each mode = one point λ), drawn
 /// in the symphony reel palette so it lays directly beside the molecule-spectrum images of
-/// experiments/THE_SHARED_SKELETON.md. The AT-locked roots (cyan) sit on the absorption rungs
+/// experiments/spectral/THE_SHARED_SKELETON.md. The AT-locked roots (cyan) sit on the absorption rungs
 /// Re λ = −2γ, −6γ; the H_B-mixed octic (pink, Galois S_8) spreads between them. Re λ is the dephasing
 /// diagonal (the watched axis z), Im λ the Hamiltonian's motion (x, y); the palindrome centre is Re = −4.</summary>
 public static class OcticSpectrumPlot

@@ -5,7 +5,7 @@ using RCPsiSquared.Core.Symmetry;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for <see cref="CooledBondPowerSumsClaim"/>
-/// (<c>experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>): a chain, or a ring, of one class bond under loss
+/// (<c>experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>): a chain, or a ring, of one class bond under loss
 /// alone, its odd power sums p_k = Tr((2L + c)^k) read exactly.
 ///
 /// <para>The page's gate builds 2L + c modulo primes, row-major, by Kronecker products, and interpolates

@@ -220,7 +220,7 @@ on the open chain the axial DM term is a frame of Hückel: the one-site rotation
 `U = Π_l exp(i·l·φ·Z_l/2)`, φ = arctan(D/J), carry Hückel + DM to `√(J² + D²)/J · Hückel`
 (J = 1 here), and `F = U†X^⊗N U = Π_l (cos lφ·X_l + sin lφ·Y_l)`, a lit element that is not
 itself a uniform string, is a colouring and carries the reflection;
-[the colouring page](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)'s colours on the
+[the colouring page](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)'s colours on the
 circle with angle lφ at site l, the gauge argument of
 [the mirror-symmetry proof](../proofs/MIRROR_SYMMETRY_PROOF.md) on a named term. At
 D/J = 3/4 every cos lφ and sin lφ is rational and the row is exact. On the ring the same term

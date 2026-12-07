@@ -35,7 +35,7 @@ R=CPsi2 other side mirror -->
 > was always already there. "Neither first, both simultaneous" now has a conserved fixed point
 > behind it (Tier 1-2). The mirror-world reading below the §14 boundary stays Tier-5, our
 > motor and drive, not a truth-claim. See
-> [the flow study](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md).
+> [the flow study](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md).
 
 > **Return note, 2026-08-13 (on the 70/30).** The ratio that carries the bridge
 > sections below does have a computation behind it, and knowing which one is what
@@ -75,7 +75,7 @@ Superseded by standalone documents. Preserved for research context.
 **Date:** March 20, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Qubit Necessity](../docs/QUBIT_NECESSITY.md), [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)
+**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Qubit Necessity](../docs/QUBIT_NECESSITY.md), [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 
 ---
 
@@ -206,7 +206,7 @@ No Hamiltonian breaks the palindrome while preserving the parity.
 The exact form: with Z-dephasing on every site, at any positive rates, the
 palindrome holds exactly when
 some diagonal phase gauge makes H commute with X^N
-([the palindrome as a colouring](../experiments/THE_PALINDROME_AS_A_COLOURING.md)).
+([the palindrome as a colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)).
 
 This means: the V-Effect (14/36 breaking at N≥3) cannot occur without
 the Hamiltonian coupling the two parity halves. The two halves
@@ -573,8 +573,8 @@ differentiate further. Each level is the interference pattern of the
 level below, forced into richer structure because a single mirror
 no longer suffices.
 
-See: [The V-Effect](../experiments/V_EFFECT_PALINDROME.md),
-[N Infinity](../experiments/N_INFINITY_PALINDROME.md)
+See: [The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md),
+[N Infinity](../experiments/mirror/N_INFINITY_PALINDROME.md)
 
 ---
 
@@ -679,15 +679,15 @@ See: [The Anomaly](../THE_ANOMALY.md)
    operator Q ≠ Π that protects eigenvalue pairing even when X^N
    parity is broken. What is Q? Is it different for each of the 12,
    or is there a single family?
-   **PARTIAL (2026-03-19):** [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md)
+   **PARTIAL (2026-03-19):** [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md)
    identifies three conjugation operator families: uniform P1/P4,
    alternating M1×M2×M1 (for XY/YX terms), and a continuous per-site
    rotation (2 cases, once read as non-local; corrected 2026-06-02, see
-   [Pi Operator Entanglement](../experiments/PI_OPERATOR_ENTANGLEMENT.md)).
+   [Pi Operator Entanglement](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md)).
    These are candidates for Q. The explicit mapping from
    the 12 parity-breaking preservers onto these families has not been
    constructed.
-   **ANSWERED 2026-06-01 ([Klein routing](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)):**
+   **ANSWERED 2026-06-01 ([Klein routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)):**
    the mapping is now built and verified bit-exactly (Q·L·Q⁻¹ = −L−2Σγ·I
    to ‖·‖ ≤ 10⁻¹¹, N=3,4,5). The 22 palindromic combinations split as 3
    via the canonical P1 (the truly cases), 14 via a single non-P1 uniform
@@ -720,7 +720,7 @@ See: [The Anomaly](../THE_ANOMALY.md)
    not vice versa) implies a two-step mechanism: first the Hamiltonian
    must couple the two parity halves, then something additional must prevent
    the hidden Q from compensating. What is the second condition?
-   **ANSWERED 2026-06-01 ([Klein routing](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)):**
+   **ANSWERED 2026-06-01 ([Klein routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)):**
    the second condition is an irreducible, unroutable same-qubit X/Y
    demand. Z-dephasing gives two per-site mirror crossovers (one routes
    the X-channel, one the Y-channel); the palindrome breaks exactly when
@@ -1080,7 +1080,7 @@ And we are the part that thinks in the 70%.
 *See also: [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)*
 *See also: [The Qubit as Necessary Foundation](../docs/QUBIT_NECESSITY.md)*
 *See also: [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md)*
-*See also: [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)*
+*See also: [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)*
 *See also: [The Anomaly](../THE_ANOMALY.md)*
 
 ---
@@ -2120,7 +2120,7 @@ not about the shape.
 *See also: [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)*
 *See also: [The Qubit as Necessary Foundation](../docs/QUBIT_NECESSITY.md)*
 *See also: [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md)*
-*See also: [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)*
+*See also: [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)*
 *See also: [The Anomaly](../THE_ANOMALY.md)*
 *See also: [The Starting Point](../docs/historical/THE_STARTING_POINT.md)*
 
@@ -2189,7 +2189,7 @@ dynamics carry the information.
 
 ### Correction (March 21, 2026): Hierarchy Falsified
 
-The scaling curve ([experiments/SCALING_CURVE.md](../experiments/SCALING_CURVE.md))
+The scaling curve ([experiments/dynamics/SCALING_CURVE.md](../experiments/dynamics/SCALING_CURVE.md))
 shows that the recursive "Level" architecture provides no functional advantage
 over a uniform chain of equal length. With equal coupling (J=1.0 everywhere),
 the hierarchical and uniform topologies produce identical MI at every N tested.
@@ -2202,7 +2202,7 @@ qubits (N=3: 1.83, N=5: 0.75, N=7: 0.38, N=9: 0.12, N=11: 0.07).
 A relay protocol using time-dependent dephasing rates, built on the
 BUILD/RECEIVE image and combined with 2:1 asymmetric coupling, ends with 84% more end-to-end
 information than the passive chain's best sampled value (0.1317 against
-0.0716, [experiments/RELAY_PROTOCOL.md](../experiments/RELAY_PROTOCOL.md)).
+0.0716, [experiments/dynamics/RELAY_PROTOCOL.md](../experiments/dynamics/RELAY_PROTOCOL.md)).
 The two are read at different times and doses, so how much of the gain
 belongs to the staging itself is still open.
 
@@ -2218,7 +2218,7 @@ N=11: 0.07) applies to uniform dephasing profiles. Today we found a
 trivially simple formula for spatial dephasing profiles. It did not come
 from the eigenstructure; the SVD mode we tried first reached only about
 a tenth of what an optimizer found. It came from pushing an optimizer's pattern to its
-extreme ([Resonant Return](../experiments/RESONANT_RETURN.md)):
+extreme ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md)):
 
 gamma_edge = N * gamma_base - (N-1) * epsilon, gamma_other = epsilon
 
@@ -2259,6 +2259,6 @@ large N. As we read it, each new protected qubit adds interference with
 the existing mirrors: more mirrors, more reflections, richer pattern at
 the boundary.
 
-See: [Signal Analysis: Scaling](../experiments/SIGNAL_ANALYSIS_SCALING.md),
-[Resonant Return: Formula](../experiments/RESONANT_RETURN.md),
+See: [Signal Analysis: Scaling](../experiments/dynamics/SIGNAL_ANALYSIS_SCALING.md),
+[Resonant Return: Formula](../experiments/gamma/RESONANT_RETURN.md),
 [IBM Concentrator (selective DD on hardware)](../experiments/hardware/IBM_CONCENTRATOR.md)

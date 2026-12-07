@@ -24,7 +24,7 @@ WHAT WAS MISSING, and what this script measures
 
   F137 covers sigma^- only, i.e. n_bar = 0. KMS has the thermal per-site rates
   but never writes them as a centre. Neither cites the other, and
-  experiments/THERMAL_BREAKING.md has called the question open since
+  experiments/spectral/THERMAL_BREAKING.md has called the question open since
   2026-03-30. Joining them predicts, for a bath with per-site cooling rate
   gamma_down_l and heating rate gamma_up_l:
 

@@ -7,7 +7,7 @@ hopped Slater-seed cross block
     B(tau, sigma) = (K26 W_tau)^T (K26 W_sigma)
                   = [[U+, U+, 0], [U+, U+ + U-, U-], [0, U-, U-]],
 
-with U+/U- the two half-Gram numbers (experiments/F89_SEED_EXISTENCE_REDUCTION.md,
+with U+/U- the two half-Gram numbers (experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md,
 "The two-number reduction").  The LEVEL of a triple is S(tau) = sum_i cos(k_i pi/n)
 (half the energy sum, lam_k = 2 cos(k pi/n)).  F130 says: for ANY two distinct
 triples with EQUAL levels S(tau) = S(sigma), the whole cross block vanishes,

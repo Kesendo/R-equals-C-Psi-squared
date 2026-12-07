@@ -198,7 +198,7 @@ public sealed class LindbladBitBPiBalance : Claim, IZ2AxisClaim
         "1050 off-diagonal pairs, 4368 all-pair F-values, all max deviations < 1e-12, " +
         "i.e. machine zero to numpy double precision). The Welle 10a Python enumeration " +
         "above is genuinely bit-exact at N ≤ 4 (rational matrix entries); the Welle 11 " +
-        "verifier is numerical. See experiments/F112_NONHERMITIAN_BASIS_ENUMERATION.md.";
+        "verifier is numerical. See experiments/mirror/F112_NONHERMITIAN_BASIS_ENUMERATION.md.";
 
     // ============================================================
     // Static helpers (delegating to PauliLetter.BitB())

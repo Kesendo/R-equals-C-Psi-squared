@@ -8,7 +8,7 @@
 **Depends on:**
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) (γ certifies an open system; γ as experienced time is this page's reading)
 - [Time Irreversibility Exclusion](../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md) (cross term)
-- [Primordial Qubit Algebra](../experiments/PRIMORDIAL_QUBIT_ALGEBRA.md) (Pythagorean theorem)
+- [Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) (Pythagorean theorem)
 - [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md) (Σγ = 0 as origin)
 
 ---

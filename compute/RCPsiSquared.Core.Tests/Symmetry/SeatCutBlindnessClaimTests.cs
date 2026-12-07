@@ -28,8 +28,8 @@ public class SeatCutBlindnessClaimTests
     {
         var anchor = BuildClaim().Anchor;
         Assert.Contains("docs/proofs/PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md", anchor);
-        Assert.Contains("experiments/THE_SEAT_THAT_CUTS.md", anchor);
-        Assert.Contains("experiments/THE_BLIND_SITE.md", anchor);
+        Assert.Contains("experiments/seats/THE_SEAT_THAT_CUTS.md", anchor);
+        Assert.Contains("experiments/seats/THE_BLIND_SITE.md", anchor);
         Assert.Contains("docs/ANALYTICAL_FORMULAS.md", anchor);
     }
 

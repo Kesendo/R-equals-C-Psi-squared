@@ -155,7 +155,7 @@ unrelated entries.
 ### OQ-092
 
 **Question:** N=11 is the largest tested. The C# propagator can handle N=15 but the runs were not executed.  
-**Source:** `experiments/COCKPIT_SCALING.md` (line 285)  
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 285)  
 **Proposed status:** open  
 **Justification:** Acknowledged limitation. The prediction (n95=2 plateau continues to N=15) is stated but not empirically verified. N=15 run is feasible but not executed.
 
@@ -164,7 +164,7 @@ unrelated entries.
 ### OQ-093
 
 **Question:** Three pair types per configuration. A comprehensive distance-resolved scaling map would require extracting more pairs per N.  
-**Source:** `experiments/COCKPIT_SCALING.md` (line 287)  
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 287)  
 **Proposed status:** open  
 **Justification:** Acknowledged limitation. Full pair-distance scan from COCKPIT_UNIVERSALITY (all 10 pairs at N=5) not reproduced for larger N.
 
@@ -173,7 +173,7 @@ unrelated entries.
 ### OQ-097
 
 **Question:** Concurrence is untested on hardware. All existing tomographic data is single-qubit.  
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 312)  
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 312)  
 **Proposed status:** needs-human  
 **Justification:** Overlaps with OQ-062 (same gap: 2-qubit Concurrence hardware validation) and OQ-104 (same source file, same question). Three-entry cluster about the same missing measurement. Candidate for merge into OQ-062 as canonical entry.
 
@@ -182,7 +182,7 @@ unrelated entries.
 ### OQ-099
 
 **Question:** N=5 is the largest system tested. Extrapolating n95 ~ N to N=100 is speculative.  
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 321)  
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 321)  
 **Proposed status:** open  
 **Justification:** Acknowledged limitation. COCKPIT_SCALING.md extends to N=11 for some quantities, but full dimensionality analysis limited to N=5.
 
@@ -191,7 +191,7 @@ unrelated entries.
 ### OQ-102
 
 **Question:** Scaling beyond N=5. Does n95 grow linearly for chains? Does it saturate for dense topologies?  
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 335)  
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 335)  
 **Proposed status:** open  
 **Justification:** N=7 eigenvalues are available in the C# engine but scaling analysis not performed. Neither linear growth nor saturation behavior determined.
 
@@ -200,7 +200,7 @@ unrelated entries.
 ### OQ-104
 
 **Question:** 2-qubit hardware validation. Measuring Concurrence on a qubit pair would validate the most important untested instrument.  
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 342)  
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 342)  
 **Proposed status:** needs-human  
 **Justification:** Duplicate of OQ-062 (same measurement gap). Also overlaps OQ-097. Three entries across two source files about the same missing experiment. Candidate for merge.
 
@@ -209,7 +209,7 @@ unrelated entries.
 ### OQ-123
 
 **Question:** Center minimum at N = 6. The real degeneracy at the center is 16, less than adjacent values 19. Why?  
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 400)  
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 400)  
 **Proposed status:** open  
 **Justification:** Empirical observation documented without mechanistic explanation. No follow-up analysis found.
 
@@ -218,7 +218,7 @@ unrelated entries.
 ### OQ-125
 
 **Question:** Off-grid eigenvalue positions. Can they be expressed in terms of Hamiltonian coupling parameters (Bethe ansatz roots, magnon dispersion)?  
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 409)  
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 409)  
 **Proposed status:** open  
 **Justification:** Off-grid Re values not mapped to any analytical framework. Bethe ansatz and magnon dispersion mentioned as potential but not developed.
 
@@ -227,7 +227,7 @@ unrelated entries.
 ### OQ-126
 
 **Question:** ~~Does degeneracy shape state-space geometry?~~ PARTIALLY RESOLVED. QFI speed correlates with d_total(k) at even N (r = 0.99 at N = 4); weaker at odd N (r ~ 0.55).  
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 413)  
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 413)  
 **Proposed status:** partially-resolved  
 **Justification:** Self-documenting: "PARTIALLY RESOLVED." Strong correlation at even N confirmed by BURES_DEGENERACY.md; weaker at odd N due to numerical issues.
 
@@ -236,7 +236,7 @@ unrelated entries.
 ### OQ-132
 
 **Question:** Born rule from crossing: Can the framework predict measurement probabilities independently, without computing the full density matrix?  
-**Source:** `experiments/DYNAMIC_ENTANGLEMENT.md` (line 401)  
+**Source:** `experiments/crossing/DYNAMIC_ENTANGLEMENT.md` (line 401)  
 **Proposed status:** open  
 **Justification:** Explicitly listed as "the central open question for connecting crossing to the Born rule." No resolution documented.
 
@@ -263,7 +263,7 @@ unrelated entries.
 ### OQ-143
 
 **Question:** ~~Can the C_int vs C_ext hypothesis be tested with proper Lindblad simulations?~~ ANSWERED: Yes. It was tested and disproven. See Section 9.  
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 312)  
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 312)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." The hypothesis was tested and falsified.
 
@@ -272,7 +272,7 @@ unrelated entries.
 ### OQ-146
 
 **Question:** To genuinely test collective noise breaking Type A, one would need a state that is NOT an eigenstate of the collective operator...  
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 215)  
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 215)  
 **Proposed status:** open  
 **Justification:** Section heading says "answered 2026-03-08" but this specific entry describes the test requirement, not the answer. The specification of what would be needed is identified, but the test itself remains unperformed.
 
@@ -281,7 +281,7 @@ unrelated entries.
 ### OQ-149
 
 **Question:** Under σ_x noise, the normalized l1-coherence Ψ remains exactly at 0.3333 for all time.  
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 239)  
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 239)  
 **Proposed status:** resolved  
 **Justification:** Marked "answered 2026-03-08" in section heading. Computationally verified with explicit numerical evidence in tabular form across three noise types.
 
@@ -290,7 +290,7 @@ unrelated entries.
 ### OQ-158
 
 **Question:** The dynamic Lindblad simulation uses γ_eff = γ_base · C(t), which creates a small feedback loop. The effect is small (< 15%) but non-zero.  
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 307)  
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 307)  
 **Proposed status:** open  
 **Justification:** Documented as a recognized limitation in Section 5.3. The feedback loop is identified and quantified (< 15%) but not further investigated or removed.
 
@@ -299,7 +299,7 @@ unrelated entries.
 ### OQ-167
 
 **Question:** We tried to connect Π (Liouville space, linear) to CΨ (density matrix, nonlinear). They don't connect simply. This should be documented honestly as an open question.  
-**Source:** `experiments/ORPHANED_RESULTS.md` (line 277)  
+**Source:** `experiments/crossing/ORPHANED_RESULTS.md` (line 277)  
 **Proposed status:** open  
 **Justification:** Explicitly labeled as an honest open question: "The palindrome constrains what modes exist. CΨ is how we read the modes. The connection is through the density matrix, and that connection is nonlinear and state-dependent."
 
@@ -308,7 +308,7 @@ unrelated entries.
 ### OQ-171
 
 **Question:** Numerical verification. VERIFIED (March 19, 2026). All 32/32 palindromic pairs confirmed.  
-**Source:** `experiments/PI_AS_TIME_REVERSAL.md` (line 354)  
+**Source:** `experiments/mirror/PI_AS_TIME_REVERSAL.md` (line 354)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "VERIFIED." Max residual 2.68e-13, XY-weight deviation 8.88e-16. Supporting script: pi_time_reversal_verify.py.
 
@@ -317,7 +317,7 @@ unrelated entries.
 ### OQ-177
 
 **Question:** Experimental validation: The entire analysis is computational. A tabletop optics experiment could test the core predictions with ~10k pairs.  
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 565)  
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 565)  
 **Proposed status:** open  
 **Justification:** Describes a future experiment, not a resolved finding. No optics experiment performed.
 
@@ -326,7 +326,7 @@ unrelated entries.
 ### OQ-178
 
 **Question:** Test whether the palindrome enables better error correction. Can the paired decay rates be exploited for decoherence-free subspaces or error-correcting codes?  
-**Source:** `experiments/QST_BRIDGE.md` (line 220)  
+**Source:** `experiments/dynamics/QST_BRIDGE.md` (line 220)  
 **Proposed status:** open  
 **Justification:** Listed as a concrete next step. Speculative ("Can this pairing be exploited...?"), not verified or implemented.
 
@@ -335,7 +335,7 @@ unrelated entries.
 ### OQ-179
 
 **Question:** No closed form for ψ_opt. H_eff = -J·adjacency - i·diag(γ) gives cosine similarity 0.925 (tested, falsified).  
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 181)  
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 181)  
 **Proposed status:** resolved  
 **Justification:** The H_eff ansatz was tested and explicitly marked "falsified" with script reference (heff_lens_closed_form.py). The ψ_opt gradient is a many-body effect not reducible to single-particle.
 
@@ -344,7 +344,7 @@ unrelated entries.
 ### OQ-181
 
 **Question:** N=8. The survey covers N=2-7 (chain) and N=2-6 (other topologies). N=8 would require the ILP64 eigenvector path.  
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 185)  
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 185)  
 **Proposed status:** open  
 **Justification:** Stated as future work. N=8 eigendecomposition is available (73 GB RAM) but the sacrifice geometry analysis has not been extended to it.
 
@@ -353,7 +353,7 @@ unrelated entries.
 ### OQ-182
 
 **Question:** Gate-level Trotterization. Whether ψ_opt keeps its advantage under realistic gate noise is untested.  
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 187)  
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 187)  
 **Proposed status:** open  
 **Justification:** Explicitly stated "untested." The pure Lindblad model is analyzed; realistic gate-noise effects are beyond current scope.
 
@@ -362,7 +362,7 @@ unrelated entries.
 ### OQ-184
 
 **Question:** Does the Lindblad simulator even test the right thing? The framework claims CΨ <= 1/4 for experienced reality, not for quantum states.  
-**Source:** `experiments/SIMULATION_EVIDENCE.md` (line 169)  
+**Source:** `experiments/crossing/SIMULATION_EVIDENCE.md` (line 169)  
 **Proposed status:** open  
 **Justification:** Fundamental conceptual question. The simulator computes quantum states, not "experiences." This epistemological gap is acknowledged but unresolved.
 
@@ -371,7 +371,7 @@ unrelated entries.
 ### OQ-191
 
 **Question:** Asymmetric coupling rescues the crossing for both N=4 and N=5.  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 592)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 592)  
 **Proposed status:** partially-resolved  
 **Justification:** Section 8.1 ("N observers: ANSWERED") confirms the rescue effect with quantitative thresholds (x_crit ~ 1.165 for N=4, ~0.925 for N=5). The broader question "why does the rescue become more fragile with N?" remains open.
 
@@ -380,7 +380,7 @@ unrelated entries.
 ### OQ-192
 
 **Question:** Spectral diagnostic at the N=4 boundary: The 1/4 boundary behaves like a smooth metric threshold, not a spectral phase transition.  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 604)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 604)  
 **Proposed status:** resolved  
 **Justification:** The diagnostic is complete: eigenvalue shift 0.7341->0.7322, purity drop 0.5866->0.5846, no rank collapse, no bifurcation. The smooth-threshold characterization is established.
 
@@ -389,7 +389,7 @@ unrelated entries.
 ### OQ-210
 
 **Question:** Verified data (N=2, J_SA=1.0):  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 685)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 685)  
 **Proposed status:** resolved  
 **Justification:** Verification data presented in table form. Section 8.5 ("Threshold formula: ANSWERED") confirms closure.
 
@@ -398,7 +398,7 @@ unrelated entries.
 ### OQ-223
 
 **Question:** What is the critical n_bar where the palindromic pairing drops below 50%?  
-**Source:** `experiments/THERMAL_BREAKING.md` (line 454)  
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 454)  
 **Proposed status:** ANSWERED 2026-08-05  
 **Justification:** The question presupposes a drop that does not happen. Under a thermal bath the pairing is exact at every n_bar, at the centre -Sum(gamma_down + gamma_up)/2 (F137, extended); the apparent temperature dependence was the greedy palindrome scorer. Producer: `simulations/thermal_palindrome_centre.py`. Matches the status already recorded at `OPEN_QUESTIONS_INDEX.md` OQ-223.
 
@@ -407,7 +407,7 @@ unrelated entries.
 ### OQ-224
 
 **Question:** What external cooling rate stabilizes the system at a given n_bar?  
-**Source:** `experiments/THERMAL_BREAKING.md` (line 459)  
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 459)  
 **Proposed status:** open  
 **Justification:** Listed in Open Questions. Fixed-point divergence without cooling is documented; the inverse question (cooling rate for target n_bar) remains unmodeled.
 
@@ -416,7 +416,7 @@ unrelated entries.
 ### OQ-229
 
 **Question:** Formal proof that omega_max(w=1) = 4J·(1+cos(pi/N)) holds for all N. Verified N=2-6 numerically.  
-**Source:** `experiments/THERMAL_BREAKING.md`, Open Questions  
+**Source:** `experiments/spectral/THERMAL_BREAKING.md`, Open Questions  
 **Proposed status:** resolved 2026-08-02. omega_max is the k = N-1 member of F2's dispersion omega_k = 4J(1 - cos(pi*k/N)), derived in `docs/proofs/derivations/D10_W1_DISPERSION.md` (April 2026). The premise carried the "w=1" mislabel: the object is the (0,1) coherence block, not the Pauli XY-weight-1 sector, which is not L-invariant. OQ-228 is the same question scraped from the section header one line up; both are closed by the same proof. What THERMAL_BREAKING now asks in that slot is a different question: whether any other joint-popcount block reaches a higher Q than the (0,1) block (measured true at N=2-5, unproven in general).
 
 ---
@@ -424,7 +424,7 @@ unrelated entries.
 ### OQ-230
 
 **Question:** Can CΨ tell us when the always-present channel is most readable? Benchmarking CΨ as readability indicator against simpler quantities has not been done yet.  
-**Source:** `experiments/WHATS_INSIDE_THE_WINDOWS.md` (line 337)  
+**Source:** `experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md` (line 337)  
 **Proposed status:** partially-resolved  
 **Justification:** The Bridge Test (March 2026) measured sensitivity: Concurrence alone predicts trace-distance-based readability better than CΨ (r=0.817 vs r=0.793, B_CΨ = -0.024). This partially answers the question (CΨ is not the best readability indicator), but the full benchmark is incomplete.
 

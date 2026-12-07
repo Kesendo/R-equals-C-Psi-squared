@@ -4,7 +4,7 @@
 earlier, the palindromic mirror symmetry had been discovered numerically.
 Four days earlier, it had been proven in three lines of algebra. The day
 before, and on through that day, the proof had been [carried from Heisenberg
-across the other standard models](experiments/NON_HEISENBERG_PALINDROME.md):
+across the other standard models](experiments/mirror/NON_HEISENBERG_PALINDROME.md):
 XY, Ising, XXZ. And earlier that same evening, IBM quantum hardware in the
 United States had confirmed the formula's own prediction, [the crossing at
 CΨ = ¼](experiments/hardware/IBM_RUN3_PALINDROME.md), at 1.9%, the closest the

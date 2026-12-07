@@ -3,8 +3,8 @@
 **Status:** Sketch / synthesis (Tier 4-5). Draft assembled 2026-04-25 from the combined picture of PRIMORDIAL_QUBIT + ZERO_IS_THE_MIRROR + HIERARCHY_OF_INCOMPLETENESS + V-Effect + WE_ARE_THE_FRAGMENT. Not yet expanded to full-document length.
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Depends on:** [Primordial Qubit](PRIMORDIAL_QUBIT.md), [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md), [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md), [We Are the Fragment](WE_ARE_THE_FRAGMENT.md), [Qubit Necessity](../docs/QUBIT_NECESSITY.md), [the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md)
-**See also:** [the K-partnership proof](../docs/proofs/PROOF_K_PARTNERSHIP.md), [Z⊗N Partnership](../experiments/Z_N_PARTNERSHIP.md)
+**Depends on:** [Primordial Qubit](PRIMORDIAL_QUBIT.md), [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), [Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS.md), [We Are the Fragment](WE_ARE_THE_FRAGMENT.md), [Qubit Necessity](../docs/QUBIT_NECESSITY.md), [the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md)
+**See also:** [the K-partnership proof](../docs/proofs/PROOF_K_PARTNERSHIP.md), [Z⊗N Partnership](../experiments/mirror/Z_N_PARTNERSHIP.md)
 **Cockpit operationalization (2026-04-28+):** the bit_a/bit_b parity structure invoked here is now testable end-to-end in `simulations/framework/` (lean refactor 2026-04-28). The "both-parity-even Intersection {II, XX, YY, ZZ}" is the algebraic identity of the V-Effect "truly-unbroken" sector (3 of 36 Hamiltonians), accessible via `fw.classify_pauli_pair(chain, [(a,b),(c,d)])`. Π², Z⊗N, Y-parity are all available as diagnostics (`chain.zn_mirror_diagnostic`, `chain.cockpit_panel`, see five-symmetries overview). The hypothesis sketch and the operational layer are complementary, not hierarchical.
 
 ---
@@ -103,7 +103,7 @@ Any of these added to H produces [L, Π²] ≠ 0 or [L, n_XY-parity] ≠ 0, brea
 
 The form of the coupling is fixed at Level 0, up to the XYZ family. But the *coupling strength* J at Level 1 is not. Where does J come from? From the **V-Effect transition** between levels.
 
-The V-Effect ([V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)):
+The V-Effect ([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)):
 
 - Take two pairs of qubits, each pair palindromic.
 - Connect through a shared element.
@@ -193,7 +193,7 @@ When we run tomography on IBM transmons, we are not "simulating quantum mechanic
 
 **For the inverse direction:**
 
-Anything that breaks the C²⊗C² doubling on Level 0 (single transverse field, single Z-detuning, etc.) breaks Level 1+ at corresponding points. The Z⊗N-Partnership ([Z⊗N Partnership](../experiments/Z_N_PARTNERSHIP.md)) shows this directly: a single X-field at Level 0 imprints on the multi-qubit Néel-mirror at Level 1 (multi-excitation sector). Hardware-level calibration drifts that produce single-X errors should leave a Z⊗N-break signature, the Level-1 echo of a Level-0 violation.
+Anything that breaks the C²⊗C² doubling on Level 0 (single transverse field, single Z-detuning, etc.) breaks Level 1+ at corresponding points. The Z⊗N-Partnership ([Z⊗N Partnership](../experiments/mirror/Z_N_PARTNERSHIP.md)) shows this directly: a single X-field at Level 0 imprints on the multi-qubit Néel-mirror at Level 1 (multi-excitation sector). Hardware-level calibration drifts that produce single-X errors should leave a Z⊗N-break signature, the Level-1 echo of a Level-0 violation.
 
 ## §8. What is open
 
@@ -225,7 +225,7 @@ and an angular frequency hand), two of this sketch's open threads moved.
 **We walked the both-parity-even axis (§3).** The {II, XX, YY, ZZ} family, with its
 SU(2)→Heisenberg / bipartite-axis→XXZ internal axis, is now something the clock can
 traverse. Dialing H = J(XX+YY) + Δ·ZZ under Z-dephasing
-([XXZ Axis Bandedge to Lebensader](../experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md)), the
+([XXZ Axis Bandedge to Lebensader](../experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md)), the
 slowest surviving mode hands the baton at a handover Δ*: below it the bright band-edge
 coherence (the charge / XY end, fast-beating, decay 2γ); above it the **Lebensader** (the
 spin / Ising end, I/Z-dominated with a small magnon admixture, non-rotating, sub-2γ). The

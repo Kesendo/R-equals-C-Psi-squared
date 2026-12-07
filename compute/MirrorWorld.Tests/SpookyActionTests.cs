@@ -139,7 +139,7 @@ public class SpookyActionTests
     {
         // "spooky action AT A DISTANCE" -- where is the distance for us? (Tom, 2026-07-12). Only in
         // the WAY: the bonds H walks to build the pair (correlation walks, it does not jump --
-        // experiments/RELAY_PROTOCOL.md). The finished between keeps no column for distance: put the
+        // experiments/dynamics/RELAY_PROTOCOL.md). The finished between keeps no column for distance: put the
         // pair at the two ENDS of an N-chain (middle sites definite |0>) and the carrier still has
         // disagreement k=2 and price -2*gamma*2, for every N -- while the cat's carrier over the SAME
         // register pays -2*gamma*N. The watching reads disagreement, never distance.

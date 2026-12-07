@@ -16,7 +16,7 @@
 
 **Rationale.**
 
-Initial read of the source (`experiments/COCKPIT_SCALING.md` Section 6
+Initial read of the source (`experiments/dynamics/COCKPIT_SCALING.md` Section 6
 and Section 10 point 4) showed that the scientific content was already
 settled in-document: `far_edge` pairs pass sanity Gates 2 and 3, get
 analyzed by PCA, and produce formally clean but non-informative numbers.
@@ -117,7 +117,7 @@ not as a default to accept.
 - **Final decision:** resolved
 - **Deviation from proposal:** none
 - **Session:** 2026-04-14
-- **Resolver:** [NO_SIGNALLING_BOUNDARY](../experiments/NO_SIGNALLING_BOUNDARY.md) Layer 1 (Tier 2 verified 2026-03-01), cross-check in [BRIDGE_CLOSURE](../experiments/BRIDGE_CLOSURE.md) Section 2
+- **Resolver:** [NO_SIGNALLING_BOUNDARY](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) Layer 1 (Tier 2 verified 2026-03-01), cross-check in [BRIDGE_CLOSURE](../experiments/crossing/BRIDGE_CLOSURE.md) Section 2
 
 **Rationale.**
 
@@ -171,7 +171,7 @@ of what the three outcomes originally were.
 - **Final decision:** resolved (with explicit caveat pointing to EQ-013)
 - **Deviation from proposal:** none on the core classification
 - **Session:** 2026-04-14
-- **Resolver:** [NO_SIGNALLING_BOUNDARY](../experiments/NO_SIGNALLING_BOUNDARY.md) Section 4 Piece 4 (mechanism confirmed, Tier 2, 2026-03-01); [BRIDGE_CLOSURE](../experiments/BRIDGE_CLOSURE.md) Sections 2-4 (no advantage over classical pre-shared randomness, proven via LOCC); canonical summary in [PREDICTIONS](../docs/PREDICTIONS.md) Section 9 row 2
+- **Resolver:** [NO_SIGNALLING_BOUNDARY](../experiments/crossing/NO_SIGNALLING_BOUNDARY.md) Section 4 Piece 4 (mechanism confirmed, Tier 2, 2026-03-01); [BRIDGE_CLOSURE](../experiments/crossing/BRIDGE_CLOSURE.md) Sections 2-4 (no advantage over classical pre-shared randomness, proven via LOCC); canonical summary in [PREDICTIONS](../docs/PREDICTIONS.md) Section 9 row 2
 
 **Rationale.**
 

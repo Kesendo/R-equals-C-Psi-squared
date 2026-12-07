@@ -166,7 +166,7 @@ names (docs/GLOSSARY.md, D06_SPECTRAL_GAP, PROOF_ABSORPTION_THEOREM).
 The crossover exists at BOTH baselines; gamma_centre = 0.5 simply
 sits on different sides of it.  So the sign is not unexplained, and
 it is a counterexample, on THIS preparation, to the reading that the
-mediator's own noise always harms (experiments/GAMMA_CONTROL.md).
+mediator's own noise always harms (experiments/gamma/GAMMA_CONTROL.md).
 
 ------------------------------------------------------------------------
 

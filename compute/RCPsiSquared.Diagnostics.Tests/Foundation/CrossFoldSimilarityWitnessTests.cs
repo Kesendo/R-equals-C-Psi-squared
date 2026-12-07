@@ -10,7 +10,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// L(1,N−2)(q̄) = −P·conj(L(1,2)(q))·Pᵀ − 2N·I to machine zero (so the whole Jordan structure is preserved across
 /// the fold), reproduce the N=7 real-q diabolic pairing at its certified location, and read an N=7 Δ = 0.02 EP2
 /// and its partner turning defective in lockstep. The witness for the cross-fold section of
-/// experiments/F89_PATH_K_DIABOLIC.md.</summary>
+/// experiments/spectral/F89_PATH_K_DIABOLIC.md.</summary>
 public class CrossFoldSimilarityWitnessTests
 {
     [Theory]

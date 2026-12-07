@@ -310,7 +310,7 @@ Structural observation: disc(p_α) primes ⊆ primes(m) (cyclotomic ramification
 
 ## Cross-References
 
-- **F89 orbit-closure experiments:** `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md`
+- **F89 orbit-closure experiments:** `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md`
 - **Path-3 symbolic amplitude verification:** `simulations/f89_path3_at_locked_amplitude_symbolic.py`
 - **Structure probe (k=3..15 extraction):** `simulations/f89_path_d_structure_probe.py`
 - **Theory probe (angles A-D):** `simulations/f89_path_d_theory_probe.py`

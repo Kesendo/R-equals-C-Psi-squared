@@ -22,18 +22,18 @@ CHECK 1: Broken Links
     Fix: changed to ../recovered/PREDICTIONS.md (Tier 4, not restored)
   - docs/CORE_ALGEBRA.md -> ../experiments/PREDICTIONS.md (1 link)
     Fix: changed to ../recovered/PREDICTIONS.md (Tier 4, not restored)
-  - experiments/QKD_EAVESDROPPING_FORENSICS.md -> PREDICTIONS.md (1 link)
+  - experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md -> PREDICTIONS.md (1 link)
     Fix: changed to ../recovered/PREDICTIONS.md (Tier 4, not restored)
-  - experiments/METRIC_DISCRIMINATION.md -> SELF_CONSISTENCY_SCHWARZSCHILD.md (1 link)
+  - experiments/crossing/METRIC_DISCRIMINATION.md -> SELF_CONSISTENCY_SCHWARZSCHILD.md (1 link)
     Fix: changed to ../recovered/SELF_CONSISTENCY_SCHWARZSCHILD.md (Tier 4)
-  - experiments/OPERATOR_FEEDBACK.md -> ../docs/SIMULATION_EVIDENCE.md (1 link)
+  - experiments/crossing/OPERATOR_FEEDBACK.md -> ../docs/SIMULATION_EVIDENCE.md (1 link)
     Fix: changed to SIMULATION_EVIDENCE.md (file is in experiments/, same dir)
 
   NEEDS HUMAN DECISION:
-  - experiments/BRIDGE_FINGERPRINTS.md -> ../simulations/bridge_fingerprints.py
+  - experiments/crossing/BRIDGE_FINGERPRINTS.md -> ../simulations/bridge_fingerprints.py
     File does not exist. Script was never created or was deleted.
     Options: (a) create the script, (b) remove the link
-  - experiments/MANDELBROT_CONNECTION.md -> ../visualizations/heatmap_wave.png
+  - experiments/crossing/MANDELBROT_CONNECTION.md -> ../visualizations/heatmap_wave.png
     File does not exist. May have been ../visualizations/mandelbrot_boundary.png
     Options: (a) fix to correct image, (b) remove the link
 
@@ -194,9 +194,9 @@ SUMMARY
   Needs human decision: 5
 
   HUMAN DECISIONS NEEDED:
-  1. experiments/BRIDGE_FINGERPRINTS.md links to nonexistent bridge_fingerprints.py
+  1. experiments/crossing/BRIDGE_FINGERPRINTS.md links to nonexistent bridge_fingerprints.py
      -> Create script or remove link?
-  2. experiments/MANDELBROT_CONNECTION.md links to nonexistent heatmap_wave.png
+  2. experiments/crossing/MANDELBROT_CONNECTION.md links to nonexistent heatmap_wave.png
      -> Fix to correct image or remove link?
   3. 4 Python scripts have Unicode in print() that may break on Windows cp1252
      -> Replace with ASCII or leave as-is?

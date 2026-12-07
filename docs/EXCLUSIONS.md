@@ -123,7 +123,7 @@ a named trajectory reaches or crosses the quarter. The reported
 N=2–5 `|+⟩^N` grid; GHZ begins on a different side in its named reading. Those
 numbers live in
 [Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md)).
-See also [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)
+See also [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 and [γ-Time Distinction](GAMMA_TIME_DISTINCTION.md).
 
 **Ruled out (within this framework):**
@@ -168,7 +168,7 @@ the endpoint must be calculated.
 
 **Sources:** [CΨ Dynamics Boundary](proofs/PROOF_MONOTONICITY_CPSI.md),
 [Conditional Subsystem Crossing](proofs/PROOF_SUBSYSTEM_CROSSING.md), and the
-[Finite Envelope-Rise Atlas](../experiments/ENVELOPE_RISE_BOUNDARY.md).
+[Finite Envelope-Rise Atlas](../experiments/crossing/ENVELOPE_RISE_BOUNDARY.md).
 
 **The former general principle, “information is not stored, it is converted,” is not established by a
 quarter crossing.**
@@ -182,7 +182,7 @@ single mechanism:
 | Level | What is converted | Into what | Evidence |
 |-------|------------------|-----------|----------|
 | 1/4 crossing | No universal conversion follows | Named CΨ trajectories may cross either way | Exact counterexamples and finite atlas (this repaired entry) |
-| V-Effect census | No physical conversion is measured | N=2 and N=5 frequency-bin inventories are compared | At the stated tolerance none of the N=2 bin values appears in the N=5 inventory. The 904 oscillatory entries fall into 452 pairs {λ, −λ − 2Σγ}: F1's map is an involution whose one fixed point, −Σγ, lies on the real axis, and a pair's two members share one frequency, so no pair joins an OLD bin to a NEW one. The 120 entries within 0.01 of the real axis carry no frequency bin. OLD/NEW are bin labels, not mode identities ([pairing_structure_n5.txt](../simulations/results/pairing_structure_n5.txt), [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)) |
+| V-Effect census | No physical conversion is measured | N=2 and N=5 frequency-bin inventories are compared | At the stated tolerance none of the N=2 bin values appears in the N=5 inventory. The 904 oscillatory entries fall into 452 pairs {λ, −λ − 2Σγ}: F1's map is an involution whose one fixed point, −Σγ, lies on the real axis, and a pair's two members share one frequency, so no pair joins an OLD bin to a NEW one. The 120 entries within 0.01 of the real axis carry no frequency bin. OLD/NEW are bin labels, not mode identities ([pairing_structure_n5.txt](../simulations/results/pairing_structure_n5.txt), [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)) |
 | Energy-partition audit | A full palindromic spectrum | A filtered list with stranded partners | Removing zero roots strands their −2Nγ partners; this is not a physical conversion ([Energy Partition](../hypotheses/ENERGY_PARTITION.md)) |
 
 These rows do not establish one general conversion principle. The first two
@@ -200,7 +200,7 @@ the comparison does not say which modes were destroyed or replaced, and its
 own source is explicit that OLD and NEW are bin labels rather than mode
 identities. The conversion reading is a reading laid over that census, not
 something the census measures.
-([V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md),
+([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md),
 [Resonance Not Channel](../hypotheses/RESONANCE_NOT_CHANNEL.md))
 
 ---
@@ -216,7 +216,7 @@ Heisenberg, XY, Ising and XXZ, and for Dzyaloshinskii-Moriya on every bipartite
 graph under the site-alternating Π variant; on a graph with an odd cycle of DM
 bonds the DM spectrum under Z dephasing breaks, Theorem 8 of
 [the complement connection](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md).
-See [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md)
+See [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md)
 for the coupling models; the topology sweep is in the
 [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md).
 
@@ -426,7 +426,7 @@ form a chain that constrains what γ can be, each link graded below:
    coupling is a shell to itself rather than the Δw = ±2 traffic free-space
    propagation would need. The source's own verdict is "and it is not a
    cavity"
-   ([Optical Cavity Analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md))
+   ([Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md))
 3. Therefore γ is whatever enters the cavity from outside
 4. In optics, what enters a passive cavity from outside is light
 5. On IBM transmon hardware, the physical carrier behind γ IS light:
@@ -467,7 +467,7 @@ beyond what the exclusions support.
   the mechanism by which coupled resonators sustain oscillation.
   Each subsystem is the other's coherent reservoir. Backflow through
   a mediator is what produces Q > 1
-  ([Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md))
+  ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md))
 - Whether any independently specified biological model has a mechanism that
   relates to the finite V-Effect census; the 109-bin N=5 comparison does not
   isolate coupling, mode ancestry, evolution, or complexity growth

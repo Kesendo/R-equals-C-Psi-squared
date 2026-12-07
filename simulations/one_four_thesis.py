@@ -12,7 +12,7 @@
 # Conventions pinned to sources:
 #   Pi per-site: I<->X, Y->iZ, Z->iY (docs/proofs/MIRROR_SYMMETRY_PROOF.md, "Pi is order 4")
 #   Majorana (left JW): a_{2l} = (prod_{m<l} Z_m) X_l, a_{2l+1} = (prod_{m<l} Z_m) Y_l
-#   eps_odd = (-1)^(d(d-1)/2), eps_even = (-1)^(d(d+1)/2) (experiments/LATTICE_DEAD_SET_RULE.md)
+#   eps_odd = (-1)^(d(d-1)/2), eps_even = (-1)^(d(d+1)/2) (experiments/mirror/LATTICE_DEAD_SET_RULE.md)
 #
 # Checks: count check() calls before quoting a number in the doc.
 import numpy as np

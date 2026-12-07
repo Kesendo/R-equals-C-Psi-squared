@@ -9,7 +9,7 @@ namespace RCPsiSquared.Cli.Commands;
 
 /// <summary>Where do the N=4 "zeros" (on-line self-mirror strands) GO for N≥5? The branch-locus self-fold of
 /// the (SE,DE)=(w1,w2) block is N=4-only (see `foldlift`), because at N=4 the DE sector is its own Hamming
-/// complement. The F89c structural lemma (experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md, Tier 1) gives the right
+/// complement. The F89c structural lemma (experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md, Tier 1) gives the right
 /// partner: the palindrome's column bit-flip ρ[a,b] → ρ[a,bar(b)] (flip the BRA index) carries n_diff(a,b) ↔
 /// n_diff(a,bar(b)) = N − n_diff, so it maps the (SE,DE) block to the (SE, w_{N−2}) block (ket stays w1, bra
 /// w2 → w_{N−2}). At N=4, w_{N−2} = w2 = DE → partner is itself (the self-fold). For N≥5 the partner is a

@@ -123,7 +123,7 @@ need to look them up elsewhere:
   a term the condition is linear in. So every bipartite graph carries it; on a graph with an
   odd cycle no element carries it, the spectrum itself breaking (Theorem 8 of
   [the complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md)). It and the other non-Heisenberg bonds are
-  catalogued in [Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md),
+  catalogued in [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md),
   which also finds that not every two-qubit bond combination preserves the
   palindrome (14 of 36 break). For the uniform Heisenberg/XY/Ising/XXZ map, the
   connections can form any pattern: a chain, a ring, a star, a tree, any graph.
@@ -199,7 +199,7 @@ carries dephasing at all*:
 
 The clauses also take every dephasing axis to be a letter. Off the letters they
 are not the law. There the palindrome is read by a colour per site in the sense of
-[the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md),
+[the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md),
 a direction perpendicular to the site's dephasing axes that every bond carries to its
 neighbour through the bond's coupling matrix: three coplanar axes can pair on
 Heisenberg bonds and two axes can fail on XX + YY bonds (F138's paragraph
@@ -212,7 +212,7 @@ bond, 776 / 732 / 520 at one letter, and 78 of 21,952 on the full XX+YY+ZZ bond
 when the two END sites of P₃ carry equal field magnitudes. In three classes it holds, exactly and at every magnitude, all with Heisenberg bonds on a connected graph: every site dephased along Z with fields along letters, every site dephased along mixed axes with fields of any direction, and every site but one dephased with fields along letters ([PROOF_PALINDROME_COMPLEMENT_CONNECTION](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), Theorems 1, 3 and 5). Two of the 22 are
 clause-1 rows rather than clause-2 rows, so the ceiling of two axes is sufficient
 and not necessary in the same way. This paragraph does not derive the clauses;
-[the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)
+[the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)
 derives the SUFFICIENT direction: the two-axis clauses for every bond set of
 terms P⊗P, and the three-axis lift with one dephasing axis per site and one bond
 letter per component. What decides the same setting in both directions is
@@ -254,7 +254,7 @@ the word needs H², and on P₃ (under XX with jumps X on site 0 and Y, Z on sit
 Tr(H²·X₀Y₂Z₂) ≠ 0 while Tr(H·X₀Y₂Z₂) = 0) it does not vanish. Where the trace is
 nonzero, [F158 §(f5)](PROOF_PALINDROME_TWO_END_COUNT.md) rules the palindrome out. On a cycle with couplings of both signs the trace can
 vanish and the palindrome survive, as on a ring of four sites under ZZ
-([the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md#where-the-proviso-needs-its-scope)). And the
+([the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md#where-the-proviso-needs-its-scope)). And the
 clauses admit a three-axis component only **field-free**: this is not a separate condition
 but clause 2 read carefully, since no direction is orthogonal to X, Y and Z
 at once, so the clause is unsatisfiable there and only the empty field passes
@@ -279,7 +279,7 @@ exception:
 - **Depolarizing is clause 1 failing**, three axes inside one component, not
   a separate phenomenon. Do not confuse clause 1 with the similarly worded
   two-axis theorem in
-  [Depolarizing Palindrome](../../experiments/DEPOLARIZING_PALINDROME.md):
+  [Depolarizing Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md):
   that one is about several axes acting on the *same* site and turns on a
   per-site rate-pairing argument, while clause 1 gives each site a single
   axis and lets the axes differ *between* sites. Same slogan, different
@@ -299,7 +299,7 @@ exception:
   Π image (q, N − p), λ ↦ −λ − 2Σγᵢ + 2ih(2p − N), the real parts
   about the one centre and each complex centre moved off the axis by its own
   h(2p − N), never zero at N = 3
-  ([The Mirror under a Shared Field](../../experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md)). These shifts are a change of frame: in the frame rotating with the qubits the uniform field is gone and
+  ([The Mirror under a Shared Field](../../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md)). These shifts are a change of frame: in the frame rotating with the qubits the uniform field is gone and
   the eigenvalues pair again, so the uniform field's break is the lab frame's; [F137](../ANALYTICAL_FORMULAS.md#f137) reads its spectra in the rotating frame.
 
 **Why X looks special and is not.** Held against this proof's fixed Π, a
@@ -319,7 +319,7 @@ that commute with every jump, not only products of one-site rotations, reach
 every palindrome with commuting jumps: for some such V, VHV† commutes with a
 Pauli string that anticommutes with every jump, although V is built from the
 far kernel rather than read off H
-([the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md)).
+([the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)).
 
 **Evidence, and its limits.** Clause 1 is swept exhaustively: every one of
 the 3^N per-site axis assignments, at N=3 over chain, ring and complete and
@@ -352,7 +352,7 @@ because it is a different channel rather than another axis:
 
 - **T1 alone** is outside Π's reach but not outside the palindrome's. No
   site-local Π of the shape used here reproduces T1, nor is any product of one-site maps a Π-reflection (onto −L − c) once
-  a bond touches a site with cooling alone and no field ([THE_CUBE_SITE_BY_SITE](../../experiments/THE_CUBE_SITE_BY_SITE.md),
+  a bond touches a site with cooling alone and no field ([THE_CUBE_SITE_BY_SITE](../../experiments/mirror/THE_CUBE_SITE_BY_SITE.md),
   finding 1), and yet, for the Hamiltonians
   [F137](../ANALYTICAL_FORMULAS.md#f137) names, the spectrum still pairs, centered on −Σγᵢ/2 instead of −Σγᵢ: the shift is halved, not
   lost. Exact as a multiset on all 18 configurations swept (N=2 through 5,
@@ -508,7 +508,7 @@ Further uniform Π's for Z-dephasing exist too, the P4 partner of the P1 shown
 above among them ([the factorization](PROOF_PI_FACTORS_AS_R_TIMES_D.md) §5
 describes them). Alternating and continuous per-site Π families cover the bond
 types that need them, catalogued by bond type in
-[Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md).
+[Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md).
 The proof below uses the P1 / Z-dephasing Π throughout.
 
 **Physical meaning:** Π swaps populations (I, Z = diagonal elements of the
@@ -574,7 +574,7 @@ Since Π acts site-by-site and H is a sum of bonds: Π · L_H · Π⁻¹ = −L_
 Extensions to bond types beyond the Heisenberg-XXZ family (Ising,
 Dzyaloshinskii-Moriya, alternating XY+YX) require analogous per-bond
 verification; the catalogue lives in
-[Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md).
+[Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md).
 
 In words: the mirror Π reverses the effect of the Hamiltonian. If the
 Hamiltonian pushes a state in one direction, the mirrored version pushes
@@ -1143,11 +1143,11 @@ Two placement notes:
 
 ## Related experiments
 
-- [Π as time reversal](../../experiments/PI_AS_TIME_REVERSAL.md): connects proof, standing wave theory, and computation
-- [Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md): mirror quality measurements
-- [Orphaned Results](../../experiments/ORPHANED_RESULTS.md): palindrome pair activation explains which states cross 1/4
-- [QST Bridge](../../experiments/QST_BRIDGE.md): palindrome applies to all QST channels, provides decay diagnostics
-- [Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md): the Π families (P1/P4, alternating, continuous per-site), all local, sorted by bond type
+- [Π as time reversal](../../experiments/mirror/PI_AS_TIME_REVERSAL.md): connects proof, standing wave theory, and computation
+- [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md): mirror quality measurements
+- [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md): palindrome pair activation explains which states cross 1/4
+- [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md): palindrome applies to all QST channels, provides decay diagnostics
+- [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md): the Π families (P1/P4, alternating, continuous per-site), all local, sorted by bond type
 - [Absorption Theorem](PROOF_ABSORPTION_THEOREM.md): the full-mode rate law Re(λ) = −2γ⟨n_XY⟩, with integer quantization belonging to the dissipator cells, the principal descendant of F1
 
 ## The spectrum, drawn live

@@ -6,7 +6,7 @@ using RCPsiSquared.Core.Numerics;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for the mirror's locality bound under a temperature gradient
-/// (<c>experiments/THE_CUBE_SITE_BY_SITE.md</c>, finding 1, the paragraph on the Z corner; claim
+/// (<c>experiments/mirror/THE_CUBE_SITE_BY_SITE.md</c>, finding 1, the paragraph on the Z corner; claim
 /// <see cref="Core.Symmetry.MirrorLocalityBoundClaim"/>). The system: an open chain of N sites, a number-conserving
 /// Hamiltonian H = Σ (J/2)(X_lX_{l+1} + Y_lY_{l+1}) + (Δ/2) Z_lZ_{l+1}, and on every site a thermal bath, cooling σ⁻ at
 /// γ↓_l and heating σ⁺ at γ↑_l. The argument the witness checks the ingredients of:

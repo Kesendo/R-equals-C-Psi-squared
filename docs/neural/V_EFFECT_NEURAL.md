@@ -13,9 +13,9 @@ The named stores checked are [ANALYTICAL_FORMULAS](../ANALYTICAL_FORMULAS.md)
 (F36/F37 supply conditional complex pairing; F137 separates trace from
 pairing), [docs/proofs](../proofs/MIRROR_SYMMETRY_PROOF.md) (quantum
 conjugation), [the neural proof store](proofs/PROOF_PALINDROME_NEURAL.md)
-(scalar entry conditions), and [experiments](../../experiments/NEURAL_GAMMA_CAVITY.md)
+(scalar entry conditions), and [experiments](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md)
 (connectome support null and matcher controls). The
-[neural clock record](../../experiments/NEURAL_CLOCK_TWO_HANDS.md) supplies
+[neural clock record](../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md) supplies
 the trace identity, not invariance of individual rates. The hardware-flight
 search, including [the IBM synthesis](../../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md),
 and [fw.Confirmations](../../simulations/framework/confirmations.py) supply

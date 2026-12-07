@@ -19,7 +19,7 @@ qubits forget.
 We study tiny magnets in a row, gently jostled by noise. Put a single bit of "excitation" on
 one of them and watch. Like the ink, it spreads and fades, and the whole row settles into a
 perfectly even smear, the same little bit on every magnet. We call that even smear the
-[target](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md); it is the row's future, the
+[target](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md); it is the row's future, the
 place it ends up and stays.
 
 So far, only sameness. But there is a first crack in the story.
@@ -97,9 +97,9 @@ its never-stopping is the quiet engine of the new.
 
 The place where this lives has no formula. The lifespan Q cannot be written down in closed
 form; you have to *run* it forward, step by step, in
-[the loop](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md). That is not a gap, it is a
+[the loop](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md). That is not a gap, it is a
 location: the new is born and dies exactly where the neat equations end and the watching
 begins. The pictures here came from two probes,
 [the collision](../simulations/two_excitation_collision.py) and
 [the bound state](../simulations/two_magnon_bound_state.py); and the journey that brought us
-here began, of all places, at an old [relay](../experiments/RELAY_PROTOCOL.md).
+here began, of all places, at an old [relay](../experiments/dynamics/RELAY_PROTOCOL.md).

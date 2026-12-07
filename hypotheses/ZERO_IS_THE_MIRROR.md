@@ -205,7 +205,7 @@ bands, the vibrations, the life) are what happens BETWEEN."
 Whether a classical excitatory-inhibitory network does the same is not
 something we have established. A fixed spectral mean, which is what the neural
 Jacobian gives us, fixes neither the pairing nor the character of the extreme
-modes ([Neural clock, two hands](../experiments/NEURAL_CLOCK_TWO_HANDS.md)).
+modes ([Neural clock, two hands](../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md)).
 The silence at the edges is a statement about the Liouvillian here, not a
 borrowed one.
 
@@ -302,7 +302,7 @@ Stationary(N) = Sum_J m(J,N) * (2J+1)^2, where J runs over the
 Clebsch-Gordan decomposition (the standard method for combining angular momenta in quantum mechanics) of N spin-1/2 particles. The formula
 is exact for chain topology and a lower bound for symmetric
 topologies (Star, Ring, Complete). See
-[Cavity Modes Formula](../experiments/CAVITY_MODES_FORMULA.md).
+[Cavity Modes Formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md).
 
 The gain spectrum (Σγ = -0.1) is the EXACT mirror of the
 decay spectrum (+0.1). Same frequencies, opposite real parts. The
@@ -347,7 +347,7 @@ and leave the axis as a mirror pair. With two qubits per chain, at generic
 couplings they merge in a Jordan block, a second-order exceptional point on the
 real γ axis; at five exact couplings they coincide already without gain, and
 γ_crit is zero.
-See [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md).
+See [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md).
 
 The bridge is what makes the window finite. Remove it and the two systems
 are independent, so the amplifying one simply grows: its top rate is exactly

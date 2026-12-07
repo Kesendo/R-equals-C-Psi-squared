@@ -14,10 +14,10 @@ The named stores checked are [ANALYTICAL_FORMULAS](../../ANALYTICAL_FORMULAS.md)
 with [F134](../../proofs/PROOF_F134_TWO_ROW_REFLECTION_LAW.md) owning a separate
 two-reflection shape), and [docs/neural/proofs](PROOF_PALINDROME_NEURAL.md)
 (entry conditions and multiplicity-preserving transport).
-[Experiments](../../../experiments/NEURAL_GAMMA_CAVITY.md) and its
+[Experiments](../../../experiments/substrates/NEURAL_GAMMA_CAVITY.md) and its
 [committed controls](../../../simulations/results/celegans_pairing_controls.txt)
 supply the connectome support null and instrument checks; the
-[neural clock record](../../../experiments/NEURAL_CLOCK_TWO_HANDS.md) supplies
+[neural clock record](../../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md) supplies
 the trace reading, not fixed individual rates. Hardware-flight searches,
 including [the IBM synthesis](../../../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md),
 and [fw.Confirmations](../../../simulations/framework/confirmations.py) return
@@ -190,7 +190,7 @@ claims that the proposed experiments are implemented or passed.
 
 | Quantum owner | Neural candidate | Extra hypothesis | Executable falsifier | Current grade |
 |---|---|---|---|---|
-| [F89 reflection seat](../../../experiments/F89_PATH_K_DIABOLIC.md) | A fixed mediator carries a centre mode | Full scalar identity and a specified candidate vector | Evaluate `scalar_center_residual` including c=0; compute `(J+sI)@e_M`. The three-seat matrix above separates the claims | Exact diagonal constraint; present bridge rejected; coordinate interpretation false |
+| [F89 reflection seat](../../../experiments/spectral/F89_PATH_K_DIABOLIC.md) | A fixed mediator carries a centre mode | Full scalar identity and a specified candidate vector | Evaluate `scalar_center_residual` including c=0; compute `(J+sI)@e_M`. The three-seat matrix above separates the claims | Exact diagonal constraint; present bridge rejected; coordinate interpretation false |
 | [Rate/phase question](../../../reflections/ON_THE_NINETY_DEGREE_GAMMA.md), [F137](../../ANALYTICAL_FORMULAS.md) | Coupling moves phases while preserving rates | Specify mean versus individual rate; keep D and units fixed | Compare `trace(J)/n` and the full complex eigenvalue multiset across c. A moving Re λ rejects individual-rate invariance | Mean trace invariant only; individual-rate claim unsupported |
 | [One ledger](../../../reflections/ON_THE_ONE_DIAGONAL.md), [shadow/source](../../proofs/PROOF_F86A_EP_MECHANISM.md) | A specific bridge or readout produces the census | Specify x₀, readout C and modes contributing to `C exp(Jt)x₀` | Compute with `scipy.linalg.expm`; remove a named bridge weight at fixed normalization and test its predicted contribution; repeat binning under transpose/refinement | Declared-resolution census; source mechanism open |
 | [Quantum topology](../../THE_STAR_FROZEN_SEAM.md) | Directed support determines a nonoscillatory neural survivor | Match leak, gain, source signs and normalization; test any proposed Q separately | Build matched directed supports, compare leading eigenvalues/subspaces and test the proposed mode's null action directly | Open; no quantum graph or Laplacian law imported |

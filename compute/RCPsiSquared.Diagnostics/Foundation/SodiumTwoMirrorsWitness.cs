@@ -7,7 +7,7 @@ using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for F167 (<c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one spin
+/// <summary>The live lab for F167 (<c>experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one spin
 /// 3/2, levels m = 3/2, 1/2, −1/2, −3/2, under quadrupolar relaxation secular in the Larmor frequency
 /// (the splitting kept whole) at infinite temperature, dissipator Σ_m J_|m|·(T₂ₘρT₂ₘ† − ½{T₂ₘ†T₂ₘ, ρ}), Hamiltonian ω_Q·T₂₀ + ω·I_z.
 ///

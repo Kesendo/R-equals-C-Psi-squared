@@ -43,7 +43,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// propagation (rel err 2.8·10⁻¹⁶ at N=4, 3.8·10⁻¹⁴ at N=5 for clean SVD encoding).</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F68 (line 1435) +
-/// <c>experiments/PALINDROMIC_PARTNER_MODE.md</c> +
+/// <c>experiments/mirror/PALINDROMIC_PARTNER_MODE.md</c> +
 /// <c>simulations/palindromic_partner_f67.py</c> +
 /// <c>simulations/bell_pair_partner_mode.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c> (palindrome identity) +
@@ -117,7 +117,7 @@ public sealed class F68PalindromicPartnerPi2Inheritance : Claim, IZ2AxisClaim
         : base("F68 palindromic partner of bonding mode: α_p = 2γ₀ − α_b (F1 palindrome at eigenvalue level); rank-1 operational at N ≥ 4",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F68 + " +
-               "experiments/PALINDROMIC_PARTNER_MODE.md + " +
+               "experiments/mirror/PALINDROMIC_PARTNER_MODE.md + " +
                "simulations/palindromic_partner_f67.py + " +
                "simulations/bell_pair_partner_mode.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs + " +

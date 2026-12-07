@@ -9,7 +9,7 @@
 - [F108 Klein-V₄ equivalence](PROOF_F108_KLEIN_V4_EQUIVALENCE.md) (Part 2 from Part 1 by the Hadamard, whose mirror U_op · Π_5b(Z) · U_op^† = (−1)^N · Π_5b(X)⁻¹ is this proof's in the other orientation, or by H.)
 - [F85 k-body generalization](PROOF_F85_KBODY_GENERALIZATION.md) (Z-dephasing k-body truly criterion)
 - [F107](PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md) (X-dephasing truly criterion: #X even AND #Y even, from the Hadamard transport of Π_Z)
-- [Palindromic Symmetry Beyond Heisenberg](../../experiments/NON_HEISENBERG_PALINDROME.md) (Π-family classification: P1, P4, alternating, continuous per-site, all local)
+- [Palindromic Symmetry Beyond Heisenberg](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md) (Π-family classification: P1, P4, alternating, continuous per-site, all local)
 - [`compute/RCPsiSquared.Core/Symmetry/Pi5BilinearOperator.cs`](../../compute/RCPsiSquared.Core/Symmetry/Pi5BilinearOperator.cs) (Π_5bilinear builder, X-deph variant)
 
 ## Abstract

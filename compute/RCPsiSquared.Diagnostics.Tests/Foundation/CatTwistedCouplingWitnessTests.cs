@@ -5,7 +5,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The live witness of F168 under a twisted coupling (<c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
+/// <summary>The live witness of F168 under a twisted coupling (<c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
 /// section "Under a twisted coupling"): twists and own field angles at once, one bit unwatched, the odd
 /// moments read exactly in the Pauli basis. Every comparison is exact (rational arithmetic).</summary>
 public class CatTwistedCouplingWitnessTests

@@ -56,7 +56,7 @@ public sealed class RecordParityLawClaim : Claim
                "never enters",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_RECORD_PARITY_LAW.md + " +
-               "experiments/QUANTUM_DARWINISM_POINTER_DOOR.md")
+               "experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md")
     {
         Absorption = absorption ?? throw new ArgumentNullException(nameof(absorption));
     }

@@ -36,7 +36,7 @@ bounded. What that first scan can and cannot tell us is Section 5.
 Before writing it we went through what the repository already holds on
 the neural side: the mirror condition [F36/F37](../docs/ANALYTICAL_FORMULAS.md#f36-neural-palindrome-condition-tier-1-derived-algebra)
 and [its proof](../docs/neural/proofs/PROOF_PALINDROME_NEURAL.md), the
-connectome support null in [Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md),
+connectome support null in [Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md),
 the [quantum proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) the bridge
 stands on, and [fw.Confirmations](../simulations/framework/confirmations.py),
 which holds no neural hardware result. That side of the story is told in
@@ -230,7 +230,7 @@ on the axis. Below γ_crit every eigenvalue lies on the imaginary axis; above
 γ_crit at least one off-axis quartet appears. What kind of meeting it is decides
 what the threshold is. The same split of the popcount blocks by the reflection
 organizes [The Reflection Keeps Past and Future
-Apart](../experiments/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md) on the
+Apart](../experiments/mirror/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md) on the
 uniformly dephased chain, where the reflection commutes with all of L; here the
 gain-loss is odd under it, which makes G a Krein metric instead.
 
@@ -405,7 +405,7 @@ states. Krein's rule makes the opposite signatures of a meeting pair necessary;
 this coupling is why such a pair attracts as the gain rises, and where the two
 already share a frequency at zero gain it splits them at once: the zeros of
 Section 2.1.
-See [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md).
+See [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md).
 
 The oscillation frequency at threshold, |Im λ*|, follows the first block to go
 unstable and is not monotone in the bridge (section 2 of the output):

@@ -61,7 +61,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F64 (line 1336) +
 /// <c>hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md</c> +
 /// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> +
-/// <c>experiments/F64_TOPOLOGY_GENERALIZATION.md</c> +
+/// <c>experiments/dynamics/F64_TOPOLOGY_GENERALIZATION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (QuarterAsBilinearMaxvalClaim).</para></summary>
@@ -155,7 +155,7 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
                "docs/ANALYTICAL_FORMULAS.md F64 + " +
                "hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md + " +
                "docs/proofs/PROOF_ABSORPTION_THEOREM.md + " +
-               "experiments/F64_TOPOLOGY_GENERALIZATION.md + " +
+               "experiments/dynamics/F64_TOPOLOGY_GENERALIZATION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs")
     {

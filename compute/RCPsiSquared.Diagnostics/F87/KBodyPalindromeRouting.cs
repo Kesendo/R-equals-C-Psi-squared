@@ -43,14 +43,14 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// decoration: at N = 3, the shortest chain a k = 3 template fits, the same set is SOFT, ‖M‖ = 22.6 and
 /// pairing 1.8·10⁻¹⁴. A Hard verdict is measured per N and does not inherit either way, and at k = 4 the
 /// same family contains XXXX+XYYY+YYYX, soft at N = 5 and hard at N = 6; see
-/// experiments/SOFTNESS_IS_N_DEPENDENT.md.) <see cref="Routes"/> returning false for it IS N-free, since
+/// experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md.) <see cref="Routes"/> returning false for it IS N-free, since
 /// the per-term check lives on the 4^k window, which is exactly why a false answer cannot follow from it
 /// in the soft direction: the certifier is one-sided, and N = 3 is a live instance of that. EVERY soft
 /// member of this family is per-site routable: the I-heavy via
 /// single-site fields, the once-counted XIX+XIY+YIX, YIY+XIY+YIX via a continuous-uniform per-site Q, and
 /// the Z-middle pair via the golden router (<see cref="RoutesWindowSummed"/>), with the per-term Routes
 /// returning false on those six only because their routers are outside its per-term scalable strategies,
-/// see experiments/CEILING_FOUR_NONLOCAL_CASES.md.</para></summary>
+/// see experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md.</para></summary>
 public static class KBodyPalindromeRouting
 {
     /// <summary>The single-site operator basis order for THIS file: I = 0, X = 1, Y = 2, Z = 3. The per-site

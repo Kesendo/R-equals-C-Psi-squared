@@ -29,7 +29,7 @@ WARNING: Part 2 (3-state spherical scan) reports a peak at min pair-CΨ(0)
   simulations/sector_mix_spherical_artifact.py first (30 seconds, three
   independent product-state tests all confirm |+>^3). The genuine
   sector-mix optimum is the GHZ+W optimum in Part 1 (F69, pair-CΨ ≈
-  0.3204). See experiments/GHZ_W_SECTOR_MIX.md for the full analysis.
+  0.3204). See experiments/crossing/GHZ_W_SECTOR_MIX.md for the full analysis.
 ----------------------------------------------------------------------
 
 Date: 2026-04-16 (Parts 1-5 original run)

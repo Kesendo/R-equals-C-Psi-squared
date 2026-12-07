@@ -27,7 +27,7 @@ def test_palindrome_residual_norm_squared_factor_graph_topologies():
 
 
 # ----------------------------------------------------------------------
-# Correlated Z dephasing (experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
+# Correlated Z dephasing (experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md).
 # Integer couplings and integer Kossakowski entries keep every entry a
 # multiple of 1/2, so the comparisons below are exact.
 # ----------------------------------------------------------------------

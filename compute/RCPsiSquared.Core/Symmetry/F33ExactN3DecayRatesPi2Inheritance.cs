@@ -70,7 +70,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// through F50 + Pi2DyadicLadder.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F33 +
-/// <c>experiments/SIGNAL_PROCESSING_VIEW.md</c> +
+/// <c>experiments/spectral/SIGNAL_PROCESSING_VIEW.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F50WeightOneDegeneracyPi2Inheritance.cs</c>
 /// (rate_1 = 2γ universal anchor) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
@@ -164,7 +164,7 @@ public sealed class F33ExactN3DecayRatesPi2Inheritance : Claim, IZ2AxisClaim
         : base("F33 N=3 rate ladder: pure-weight rungs 0, 2γ (= F50 specialization), 4γ, 6γ exact at every J; rate_2 → 8γ/3 and rate_3 → 10γ/3 as J/γ → ∞ only; Absorption Theorem α = 2γ·⟨n_XY⟩",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F33 + " +
-               "experiments/SIGNAL_PROCESSING_VIEW.md + " +
+               "experiments/spectral/SIGNAL_PROCESSING_VIEW.md + " +
                "compute/RCPsiSquared.Core/Symmetry/F50WeightOneDegeneracyPi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {

@@ -3,7 +3,7 @@ using System.Numerics;
 namespace MirrorWorld;
 
 // The collision gap (F161), adopted 2026-09-08 from docs/proofs/PROOF_COLLISION_GAP_ODD_ORDERS.md
-// + experiments/THE_COMB_ON_THE_ROAD.md + simulations/collision_gap_odd_orders.py: what happens to
+// + experiments/spectral/THE_COMB_ON_THE_ROAD.md + simulations/collision_gap_odd_orders.py: what happens to
 // two levels that agree, when the road starts to move under them.
 //
 // THE LAW. Write a chain level's motion in the wrap bond as E_k(u) = 2cos(theta_k) + sum_m d_m u^m.

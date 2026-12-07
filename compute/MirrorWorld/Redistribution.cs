@@ -12,7 +12,7 @@ namespace MirrorWorld;
 // convention), the N=3 numbers rise (to 4, 16, 16, 4) at F50's exceptional couplings, where real
 // modes of the diagonal blocks join the rungs (PROOF_WEIGHT1_DEGENERACY, the count at exceptional
 // couplings), and N=4's centre 152 holds from weak light up to gamma = 0.0636 J (exact counts on a
-// grid), above which the centre line loses modes in pairs (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md).
+// grid), above which the centre line loses modes in pairs (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md).
 public static class Redistribution
 {
     // d_total(k) on-grid, H on (DEGENERACY_PALINDROME Result 3). null = outside the adopted table.

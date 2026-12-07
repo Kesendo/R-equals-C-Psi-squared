@@ -193,24 +193,24 @@ All timings measured on Intel Core Ultra 9 285k (24 cores), 128 GB RAM, Windows 
 
 | Experiment document | Uses Compute for |
 |--------------------|-----------------|
-| [Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md) | Eigendecomposition across XY, Ising, XXZ, DM models. Two Pi families (P1, P4) |
-| [XOR Space](../../experiments/XOR_SPACE.md) | Eigenvalue-to-mode mapping. GHZ vs W initial state spectral decomposition |
-| [Standing Wave Analysis](../../experiments/STANDING_WAVE_ANALYSIS.md) | Spectral structure behind XX/YY oscillation and ZZZ static behavior |
-| [Structural Cartography](../../experiments/STRUCTURAL_CARTOGRAPHY.md) | 3D spectral manifold, rate count statistics, topology survey |
-| [Cavity Modes Formula](../../experiments/CAVITY_MODES_FORMULA.md) | Zero-noise eigenfrequencies N=2-7. Closed-form via Clebsch-Gordan. Topology comparison |
+| [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md) | Eigendecomposition across XY, Ising, XXZ, DM models. Two Pi families (P1, P4) |
+| [XOR Space](../../experiments/spectral/XOR_SPACE.md) | Eigenvalue-to-mode mapping. GHZ vs W initial state spectral decomposition |
+| [Standing Wave Analysis](../../experiments/dynamics/STANDING_WAVE_ANALYSIS.md) | Spectral structure behind XX/YY oscillation and ZZZ static behavior |
+| [Structural Cartography](../../experiments/crossing/STRUCTURAL_CARTOGRAPHY.md) | 3D spectral manifold, rate count statistics, topology survey |
+| [Cavity Modes Formula](../../experiments/dynamics/CAVITY_MODES_FORMULA.md) | Zero-noise eigenfrequencies N=2-7. Closed-form via Clebsch-Gordan. Topology comparison |
 | [IBM Cavity Spectral](../../experiments/hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Sacrifice zone protects cavity modes at 2.80x. Real IBM T2* data |
-| [Random Matrix Theory](../../experiments/RANDOM_MATRIX_THEORY.md) | Direct raw-multiset consecutive-gap ratios of 21,840 eigenvalues (N=2-7), including zero gaps and separately counted undefined 0/0; no standard-ensemble calibration for this degenerate unresolved population. The centered shifted generator has a sectorwise P symmetry after resolving Π²; its full irreducible symmetry class remains OPEN. Uses `rmt` CSV export |
-| [PTF Palindrome-Breaking Perturbations](../../experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) | Full left+right eigendecomposition at N=7 (XY chain, PTF convention) for EP / channel-uniform mode geometry. Uses `ptf` binary export |
+| [Random Matrix Theory](../../experiments/spectral/RANDOM_MATRIX_THEORY.md) | Direct raw-multiset consecutive-gap ratios of 21,840 eigenvalues (N=2-7), including zero gaps and separately counted undefined 0/0; no standard-ensemble calibration for this degenerate unresolved population. The centered shifted generator has a sectorwise P symmetry after resolving Π²; its full irreducible symmetry class remains OPEN. Uses `rmt` CSV export |
+| [PTF Palindrome-Breaking Perturbations](../../experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) | Full left+right eigendecomposition at N=7 (XY chain, PTF convention) for EP / channel-uniform mode geometry. Uses `ptf` binary export |
 
 ## Related standalone analyses (no Compute dependency)
 
-[Crossing Taxonomy](../../experiments/CROSSING_TAXONOMY.md) is owned by
+[Crossing Taxonomy](../../experiments/crossing/CROSSING_TAXONOMY.md) is owned by
 `simulations/crossing_taxonomy_books.py`, not by this Compute engine.
 It fixes the readout C(f), chooses one of two evolution books, and solves
 C(f)f/3=1/4: six finite crossings and two never bridges. This is a finite
 scalar-response classification, not an eigenvalue or physical-observer theorem.
 
-[Cavity Mode Localization](../../experiments/CAVITY_MODE_LOCALIZATION.md)
+[Cavity Mode Localization](../../experiments/dynamics/CAVITY_MODE_LOCALIZATION.md)
 is owned by `simulations/cavity_mode_localization.py`; it is a standalone
 Python analysis, not a Compute export consumer.
 

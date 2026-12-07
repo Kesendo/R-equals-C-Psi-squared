@@ -4,7 +4,7 @@ Delta* = where the Lebensader (the dead-centre (ceil(N/2),ceil(N/2)) half-fillin
 XXZ chain under Z-dephasing) rate crosses the band-edge floor 2*gamma (= where its light content <n_XY>=1).
 The arc recast the open "closed form for Delta*(N)" as the closed form for THIS Lebensader rate law.
 
-Known (experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md, full L): Delta*(4)=1.618 (near phi at Q=20), Delta*(5)=1.525.
+Known (experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md, full L): Delta*(4)=1.618 (near phi at Q=20), Delta*(5)=1.525.
 phi = 2cos(pi/5) = 2cos(pi/(N+1)) at N=4 - but N=5 gives 1.525 != 2cos(pi/6)=1.732,
 so that is flagged an accident. This probe: get Delta*(N) for N=4..8 via SECTOR reduction (the dead-
 centre block, cheap to N=8), validated bit-for-bit vs the full 4^N L at N=4,5; check Q-dependence;

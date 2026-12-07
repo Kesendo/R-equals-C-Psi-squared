@@ -12,7 +12,7 @@ excitation sector), the hop amplitude is fixed to 1, and gamma only sets the run
 denominator, so its levels (18/n, 6/n) and (24/n, 8/n) are shape numbers, not decay rates.
 Twinning is an isospectrality and is invariant under both scalings.
 
-VOCABULARY.  As in `y_zero_and_level_law.py` and in `experiments/F89_SEED_EXISTENCE_REDUCTION.md`,
+VOCABULARY.  As in `y_zero_and_level_law.py` and in `experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md`,
 section "The twinning is a selection rule, and the level law is one line" -- with ONE index
 shift, stated here because it is a real stumbling block:
 

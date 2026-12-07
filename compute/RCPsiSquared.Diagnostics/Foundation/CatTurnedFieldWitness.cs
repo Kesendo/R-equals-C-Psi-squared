@@ -6,7 +6,7 @@ using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for F168 (<c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): the cat
+/// <summary>The live lab for F168 (<c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): the cat
 /// (|0…0⟩ + |1…1⟩)/√2 under Z dephasing, a field in the equator plane at one angle and a coupling
 /// commuting with X^⊗N and Σ Z_l; its centred odd moments m_k = Tr(ρ·(L + σ)^k ρ) read exactly.
 ///

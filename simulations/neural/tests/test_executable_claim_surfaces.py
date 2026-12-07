@@ -254,7 +254,7 @@ def test_repaired_cross_domain_surfaces_keep_scope_fences():
             "gamma is the source of experienced time",
             "necessary and sufficient condition for experienced time",
         ),
-        "experiments/PI_PAIR_FLUX_BALANCE.md": (
+        "experiments/mirror/PI_PAIR_FLUX_BALANCE.md": (
             "N ≡ 4 (mod 10)",
             "18 self-Π",
         ),

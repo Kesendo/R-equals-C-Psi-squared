@@ -211,7 +211,7 @@ name: every column of the location dictionary sums over the bonds to
 ⟨ψ_k|Σ_b V_b|ψ_1⟩ = 0, since Σ_b V_b is the hopping itself and ψ_1 its eigenvector, so the one bond combination it
 leaves unseen is the uniform
 rescaling of every bond, and along it the bare letters add up to nothing. That, and not the rank count alone, makes
-them point against each other on average ([THE_DECODER_AND_THE_FRONT](../experiments/THE_DECODER_AND_THE_FRONT.md)
+them point against each other on average ([THE_DECODER_AND_THE_FRONT](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md)
 §4); it does not pick the worst pair. N = 5's (1, 3), for one, is the bond combination (0, 1, 0, 1), which sits about
 half on the painted Gram's uniform eigenvector and half on its staggered one (0.45 and 0.50 of its weight).
 With the observable held fixed instead, the carrier moves the angle: on the whole population trajectory a
@@ -219,7 +219,7 @@ localized carrier (one excitation at site 0, or at the ends, or at the centre) r
 dictionary several times better conditioned than ψ₁'s, while carriers holding few modes stay anti-collinear; on
 the one-stretch-per-site letter, a projection the α fit does not support for such carriers, the localized carriers
 trade the opposite pairs for nearly identical letters
-([THE_DECODER_AND_THE_FRONT](../experiments/THE_DECODER_AND_THE_FRONT.md) §2).
+([THE_DECODER_AND_THE_FRONT](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md) §2).
 
 **Identifiability is not FI(Q).** The Gram spectrum is a *rank* statement (which bond directions are
 distinguishable in a noiseless dictionary). FI(Q), the next section, is a *precision* statement (the
@@ -299,7 +299,7 @@ nearly every N, the worst pair a mirror pair or a pair across the centre (`Decod
 (a carrier of parity `(−1)^{c−1}` gives `(−1)^{k−c}`). That the carrier's state is R-invariant is the premise of
 the mirror law cos = 1 − 2w, not the source of the confusion: R-invariant localized carriers (the end pair, the end
 mixture, the centre site) obey the law and are not anti-collinear on the trajectory, while (ψ₁ + ψ₂)/√2, whose
-state R does not leave fixed, is ([THE_DECODER_AND_THE_FRONT](../experiments/THE_DECODER_AND_THE_FRONT.md) §3). Typed as `DefectReadingEquivarianceClaim`
+state R does not leave fixed, is ([THE_DECODER_AND_THE_FRONT](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md) §3). Typed as `DefectReadingEquivarianceClaim`
 (Tier1Derived, parent `KPartnerSelectionRuleClaim`, `inspect --claim DefectReadingEquivarianceClaim`);
 verifier [`handshake_reading_equivariance.py`](../simulations/handshake_reading_equivariance.py).
 
@@ -362,7 +362,7 @@ letters and shadow letters, and three addresses pin where the shadow sits.
   lit-XY content 5e-26 against a 12-dim rotating {X, Y} remainder, the mode-space shadow,
   bit-exact (the `between` axis, `DimensionSweep`).
 - **Spatial shadow:** the surviving-mode energy is center-localized (ratio 1.26–1.34), the
-  chain's edges in relative shadow. See [`TRAPPED_LIGHT_LOCALIZATION.md`](../experiments/TRAPPED_LIGHT_LOCALIZATION.md).
+  chain's edges in relative shadow. See [`TRAPPED_LIGHT_LOCALIZATION.md`](../experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md).
 - **The distribution:** light_l ∈ [0, 1] per site, with TotalLight = ⟨n_XY⟩ the formalized
   field (`SlowLightDistribution`).
 - Beneath all three sits rung 0: ⟨n_XY⟩ = 0 gets no light at all, immortal.
@@ -405,7 +405,7 @@ What is readable from inside the chain is a triple, plus a field:
    (the FI(Q) law makes the coordinate and the budget the same number);
 3. **K = γ₀·t** - felt time, the dose of the irreversible; t alone is as unreadable as γ₀,
    only the product K is experienced. Aging happens in K (see [`GAMMA_TIME_DISTINCTION.md`](../docs/GAMMA_TIME_DISTINCTION.md),
-   [`TEMPORAL_SACRIFICE.md`](../experiments/TEMPORAL_SACRIFICE.md)).
+   [`TEMPORAL_SACRIFICE.md`](../experiments/crossing/TEMPORAL_SACRIFICE.md)).
 
 The fourth coordinate is the light field itself, the bright/dark distribution of the
 previous section: the state-side position to the carrier, read as a field of who answers and
@@ -429,7 +429,7 @@ who is written upon.
   the painters' α-profile → (bond b, strength δJ), and characterize the per-feature FI(Q)
   shapes. This is the heart the codebook frames, not a result in it.
 
-The ancestral instance is already on record: [`GAMMA_AS_SIGNAL.md`](../experiments/GAMMA_AS_SIGNAL.md)
+The ancestral instance is already on record: [`GAMMA_AS_SIGNAL.md`](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 read 15.5 bits from the γ-profile, feature → reading before the codebook language existed.
 
 ---

@@ -45,14 +45,14 @@ solution of F160's polynomial over ℚ, at the comb points where cos θ_k is rat
 - [PROOF_CRACKED_RING_EXACT_CURVE](PROOF_CRACKED_RING_EXACT_CURVE.md) Theorem A for the
   polynomial det(x·I − H(u)) = U_N(x/2) − u²·U_{N−2}(x/2) − 2u, which is the whole input,
   and Theorem G for the first order, which is this file's Theorem A read at m = 1.
-- [THE_COMB_ON_THE_ROAD](../../experiments/THE_COMB_ON_THE_ROAD.md), whose census this
+- [THE_COMB_ON_THE_ROAD](../../experiments/spectral/THE_COMB_ON_THE_ROAD.md), whose census this
   file explains rather than repeats: its gate R3b is Theorem D at j = 1, its R4c is
   §(f)'s term-by-term argument for the Θ-mirror pairs, and the 212 pairs it recorded as reported
 and not explained are what this file answers. That page is edited by the same change that lands this one, so its
   sentence is no longer there to quote; what it said is what is answered here.
 - [PROOF_F129_LEVEL_COLLISION_LAW](PROOF_F129_LEVEL_COLLISION_LAW.md) for the firing
   condition 3 | n or 10 | n, which Theorem F uses and does not reprove.
-- [F89_SEED_EXISTENCE_REDUCTION](../../experiments/F89_SEED_EXISTENCE_REDUCTION.md) for
+- [F89_SEED_EXISTENCE_REDUCTION](../../experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md) for
   the Conway-Jones classification of vanishing cosine triples into TRIV, ROT3 and PENT (the
   first two unions of cosets of a prime-order subgroup, PENT not), and for the general
   Galois criterion *"every Galois automorphism σ_j: ζ ↦ ζ^j

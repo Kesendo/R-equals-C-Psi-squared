@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "entropy_production.py"
 RESULT = ROOT / "results" / "entropy_production.txt"
-DOCUMENT = Path(__file__).parents[2] / "experiments" / "ENTROPY_PRODUCTION.md"
+DOCUMENT = Path(__file__).parents[2] / "experiments" / "foundations" / "ENTROPY_PRODUCTION.md"
 
 
 def test_source_and_artifact_keep_thermodynamics_out_of_algebraic_diagnostics():

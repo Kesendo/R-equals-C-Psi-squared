@@ -1,4 +1,4 @@
-# seed_holonomy_generic.py -- the third-clock gate (owner: experiments/SEED_HOLONOMY_THIRD_CLOCK.md)
+# seed_holonomy_generic.py -- the third-clock gate (owner: experiments/spectral/SEED_HOLONOMY_THIRD_CLOCK.md)
 # The discriminating test for the seed-holonomy seam: is the i^4=1 frame monodromy
 # (M1 eigenvalues +-i, M2=-I, M4=+I in the v^T v gauge) GENERIC for any
 # complex-symmetric order-2 EP, i.e. present in a random pencil A + qC with NO

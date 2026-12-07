@@ -40,7 +40,7 @@ STATEMENT (derived 2026-09-02, proved in docs/proofs/PROOF_COLLISION_GAP_ODD_ORD
   first surviving rung and it CAN enter at FIFTH order.  Whether it does is dX_6 != 0, an
   exact decision per pair rather than a theorem about all of them; it holds on all 212 and
   fails on exactly the 11 Theta-mirror pairs.  That accounts for the measured "the odd part
-  starts at u^5" of experiments/THE_COMB_ON_THE_ROAD.md.
+  starts at u^5" of experiments/spectral/THE_COMB_ON_THE_ROAD.md.
 
   WORD FENCE.  "Multiplier ladder" here is the sequence of evaluations M_{n+2j} of ONE
   comb and nothing else: not F142's spin ladder (eta_ladder_breakinput.py), not

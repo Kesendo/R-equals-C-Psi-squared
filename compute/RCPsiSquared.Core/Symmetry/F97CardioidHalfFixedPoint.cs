@@ -32,7 +32,7 @@ public sealed class F97CardioidHalfFixedPoint : Claim
             "docs/proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md + " +
             "docs/ANALYTICAL_FORMULAS.md F97 + " +
             "simulations/cardioid_parametrization_tier1.py + " +
-            "experiments/CPSI_COMPLEX_PLANE.md")
+            "experiments/crossing/CPSI_COMPLEX_PLANE.md")
     {
         Quarter = quarter ?? throw new ArgumentNullException(nameof(quarter));
     }

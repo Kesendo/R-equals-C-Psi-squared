@@ -1,4 +1,4 @@
-"""Reading 3 of experiments/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, plus the three
+"""Reading 3 of experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, plus the three
 convergence checks the page's Reading 1 and Reading 2 rely on.
 
 Reading 3 tests two things and they come out differently.  The nodal mechanism
@@ -24,7 +24,7 @@ reflection-odd single-excitation preparation the centre reads a factor of 151
 below the smallest other seat, and a factor of 94 below what the centre reads on
 THIS script's own preparation.  Both are window MEANS: the PEAK functional used
 here cannot carry that state at all, since it starts at its maximum and never
-rises (experiments/THE_BLIND_SITE.md section 7 and
+rises (experiments/seats/THE_BLIND_SITE.md section 7 and
 simulations/blind_seat_mi_sweep.py).
 
 Also here, because the page states them and nothing else checks them:

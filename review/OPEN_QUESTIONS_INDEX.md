@@ -22,16 +22,16 @@ For refreshed neural entries, read the per-entry status and disposition.
 
 | Topic | OQ-IDs | Resolution + source |
 |---|---|---|
-| ω_max of the (0,1) coherence block | OQ-228, 229 | ω_max = 4J(1+cos(π/N)) is the k = N−1 member of F2's dispersion, proven in `docs/proofs/derivations/D10_W1_DISPERSION.md`. Both entries were the same question, scraped twice from `experiments/THERMAL_BREAKING.md`, and both carried the "w=1" mislabel: the object is the (0,1) coherence block. Closed 2026-08-02 |
-| Crossing speed → dwell time | OQ-051, 106, 107, 108, 112, 113 | t_dwell = 2δ/\|dCΨ/dt\|, K-invariant (γ cancels), prefactor 1.0801. `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` §8 |
-| Symmetric vs asymmetric decoherence | OQ-142 | Only γ_total for states without coherence between the Z⊗Z parity sectors under a bond that commutes with Z⊗Z (Bell+); otherwise the split can matter, and in the star it does. `experiments/MATHEMATICAL_FINDINGS.md` §9 (2026-03-08) |
-| Correlated-product Z⊗Z Bell+ special case | OQ-144, 145 | Resolved only for Z⊗Z: Bell+ is an eigenstate and that dissipator vanishes on it. Additive Z1+Z2 resolved for Bell+ (same taxonomy, twice as fast, OQ-146); amplitude-damping taxonomy remains open (OQ-147, 148, 150). `experiments/NOISE_ROBUSTNESS.md` |
-| Subsystem-pair crossing | OQ-153, 154, 155, 156, 217, 219, 220 | Bell-pairs yes, GHZ/W no; non-monotonic threshold; ring 9× faster. `experiments/N_SCALING_BARRIER.md`, `SUBSYSTEM_CROSSING.md` |
-| Star-topology observer scaling | OQ-187, 189, 190, 199, 200–207, 211 | Cross/no-cross N=2..5; J_th(γ) ≈ 7.35·γ^1.08 + 1.18; the "zero window" was a sampling artifact. `experiments/STAR_TOPOLOGY_OBSERVERS.md` §8 |
+| ω_max of the (0,1) coherence block | OQ-228, 229 | ω_max = 4J(1+cos(π/N)) is the k = N−1 member of F2's dispersion, proven in `docs/proofs/derivations/D10_W1_DISPERSION.md`. Both entries were the same question, scraped twice from `experiments/spectral/THERMAL_BREAKING.md`, and both carried the "w=1" mislabel: the object is the (0,1) coherence block. Closed 2026-08-02 |
+| Crossing speed → dwell time | OQ-051, 106, 107, 108, 112, 113 | t_dwell = 2δ/\|dCΨ/dt\|, K-invariant (γ cancels), prefactor 1.0801. `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` §8 |
+| Symmetric vs asymmetric decoherence | OQ-142 | Only γ_total for states without coherence between the Z⊗Z parity sectors under a bond that commutes with Z⊗Z (Bell+); otherwise the split can matter, and in the star it does. `experiments/foundations/MATHEMATICAL_FINDINGS.md` §9 (2026-03-08) |
+| Correlated-product Z⊗Z Bell+ special case | OQ-144, 145 | Resolved only for Z⊗Z: Bell+ is an eigenstate and that dissipator vanishes on it. Additive Z1+Z2 resolved for Bell+ (same taxonomy, twice as fast, OQ-146); amplitude-damping taxonomy remains open (OQ-147, 148, 150). `experiments/crossing/NOISE_ROBUSTNESS.md` |
+| Subsystem-pair crossing | OQ-153, 154, 155, 156, 217, 219, 220 | Bell-pairs yes, GHZ/W no; non-monotonic threshold; ring 9× faster. `experiments/crossing/N_SCALING_BARRIER.md`, `SUBSYSTEM_CROSSING.md` |
+| Star-topology observer scaling | OQ-187, 189, 190, 199, 200–207, 211 | Cross/no-cross N=2..5; J_th(γ) ≈ 7.35·γ^1.08 + 1.18; the "zero window" was a sampling artifact. `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` §8 |
 | Ring dihedral-lock N→∞ limit | (F1_DISSIPATION_GAP, STAR_SPECTRUM_COMPACTNESS) | c_∞ = ln 2 = 0.6931 (NOT 1/√2, which it crosses at N=8). Im_max = ΔE_max(H) at every N by F148 (bound + attainment, on every graph; the ring meets both hypotheses at every N) ⟹ c_N = 1/4 − E₀/(JN) → ln 2 (Hulthén). Resolved 2026-06-04: `docs/proofs/PROOF_RING_N4_DIHEDRAL_LOCK.md`, `simulations/ring_dihedral_lock_limit.py` |
-| ph03 phase-freezing (OQ-096) | `experiments/COCKPIT_SCALING.md` §10.6 | The central-pair coherence is exactly REAL (ph03 ∈ {0,π}) by the global spin-flip Π² = X^⊗N (which commutes with H + Z-dephasing and fixes the symmetric initial state). Universal, all N; the "N≥7 only" was a PCA-variance-gate artifact (arg of the real coherence near an ESD dip). Resolved 2026-06-04: `simulations/phase_freezing_real_coherence.py` |
+| ph03 phase-freezing (OQ-096) | `experiments/dynamics/COCKPIT_SCALING.md` §10.6 | The central-pair coherence is exactly REAL (ph03 ∈ {0,π}) by the global spin-flip Π² = X^⊗N (which commutes with H + Z-dephasing and fixes the symmetric initial state). Universal, all N; the "N≥7 only" was a PCA-variance-gate artifact (arg of the real coherence near an ESD dip). Resolved 2026-06-04: `simulations/phase_freezing_real_coherence.py` |
 | F69 central-Dicke-triple asymptote | `docs/ANALYTICAL_FORMULAS.md` (F69) | The N→∞ limit cpsi_∞ ≈ 0.4312363 is a sextic root (no elementary closed form); finite-N approaches it as ~1.08/N. Was already derived in the WIP scripts; the doc said "asymptotic form unknown" (stale). Near-misses a/b≈3/4, x≈9/34 (the 3rd "pretty constant" trap after s*=0.709 and the ring lock). Resolved 2026-06-04: `simulations/eq016_central_triple_n_infinity.py`, `eq016_central_triple_bf_confirm.py` |
-| Why operator feedback works | OQ-037, 050 | The rate law has a closed form: on Bell+ under σ_z jumps and an H commuting with σ_x⊗σ_x, x = ⟨σ_x⊗σ_x⟩ obeys x/(1 − κx) = x(0)/(1 − κx(0))·e^(−4γ₀t), and the same at every N on permutation-invariant states under isotropic Heisenberg bonds and a uniform x field. On two qubits O_int sits at the far end of the palindrome (F158's far kernel, rate 2Σγ), not in a slow mode; the feedback lowers the rate in front of it. `experiments/OPERATOR_FEEDBACK.md` §2. Closed 2026-10-10 |
+| Why operator feedback works | OQ-037, 050 | The rate law has a closed form: on Bell+ under σ_z jumps and an H commuting with σ_x⊗σ_x, x = ⟨σ_x⊗σ_x⟩ obeys x/(1 − κx) = x(0)/(1 − κx(0))·e^(−4γ₀t), and the same at every N on permutation-invariant states under isotropic Heisenberg bonds and a uniform x field. On two qubits O_int sits at the far end of the palindrome (F158's far kernel, rate 2Σγ), not in a slow mode; the feedback lowers the rate in front of it. `experiments/crossing/OPERATOR_FEEDBACK.md` §2. Closed 2026-10-10 |
 | Partial palindrome at d>2 (OQ-002) | OQ-002 | The dissipator's partial pairing = symmetric overlap of c_k = d^N·C(N,k)·(d−1)^k under k↔N−k; ceiling Σ d^N·C(N,k)·(d−1)^min(k,N−k), full iff d=2, 54/81 at d=3,N=2. F121, `docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md`. Full interacting spectrum still open. |
 
 ### Stale / retired / falsified
@@ -39,11 +39,11 @@ For refreshed neural entries, read the per-entry status and disposition.
 | Topic | Source | Why |
 |---|---|---|
 | Gravity interpretation of γ | `docs/PREDICTIONS.md` §5 | RETIRED: a γ-variation relabel, not gravity (`hypotheses/archive/GAMMA_TO_GRAVITY.md`) |
-| Self-similar hierarchy advantage | `experiments/CONCENTRATOR_GEOMETRY.md`, `SCALING_CURVE.md` | FALSIFIED 2026-05-19: uniform chains win |
-| Single closed-form ψ_opt for the lens | `experiments/CONCENTRATOR_GEOMETRY.md` | Many-body effect; no single-particle closed form (cosine 0.925, not exact) |
+| Self-similar hierarchy advantage | `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`, `SCALING_CURVE.md` | FALSIFIED 2026-05-19: uniform chains win |
+| Single closed-form ψ_opt for the lens | `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` | Many-body effect; no single-particle closed form (cosine 0.925, not exact) |
 | Bridge-protocol signaling at J=0 | `hypotheses/BRIDGE_PROTOCOL.md` §6 | No-signaling holds exactly; crossing times are consequences of preparation, not signals |
 | δ requires H≠0 | `docs/THE_GENESIS_OF_AN_OSCILLATION.md` | REFUTED: the oscillation is J-driven, born at Q=0+, no threshold |
-| Only operator feedback preserves δ (OQ-038) | `experiments/OPERATOR_FEEDBACK.md` §3 | FALSE PREMISE: the tool's δ is the purity minus a fixed half-rate curve; the default scalar law runs Bell+ at that rate and gives δ = 0 at h = 0 in exact propagation, while the operator law at κ = 0.5 only starts there. The slow-mode mechanism was never computed (`docs/CAUGHT_ERRORS.md`, 2026-09-06) |
+| Only operator feedback preserves δ (OQ-038) | `experiments/crossing/OPERATOR_FEEDBACK.md` §3 | FALSE PREMISE: the tool's δ is the purity minus a fixed half-rate curve; the default scalar law runs Bell+ at that rate and gives δ = 0 at h = 0 in exact propagation, while the operator law at κ = 0.5 only starts there. The slow-mode mechanism was never computed (`docs/CAUGHT_ERRORS.md`, 2026-09-06) |
 | s* = 0.709 birth-canal boundary | `simulations/birth_canal_boundary_pathdependence.py` | STALE 2026-06-04: path-specific (0.11–0.77), not a constant; the boundary is a surface |
 
 ### Not a question (scrape artifacts)
@@ -62,7 +62,7 @@ not imply positive biological evidence, and frequency-bin scaling awaits a
 resolution-stable observable.
 
 The neural refresh uses F36/F37 in `docs/ANALYTICAL_FORMULAS.md`, the quantum
-and neural proof stores, `experiments/NEURAL_GAMMA_CAVITY.md` and
+and neural proof stores, `experiments/substrates/NEURAL_GAMMA_CAVITY.md` and
 `NEURAL_CLOCK_TWO_HANDS.md`, `simulations/framework/confirmations.py`,
 `docs/GLOSSARY.md`, the OpenArcs registry, and `docs/CAUGHT_ERRORS.md`.
 They distinguish conditional algebra and constructed transport from the
@@ -204,7 +204,7 @@ neural justifications without classifying unrelated entries.
 **Date:** unknown
 **Tag:** untagged
 **Status:** closed
-**Disposition:** Explained by its closed form, `experiments/OPERATOR_FEEDBACK.md` §2 (see the Resolved table).
+**Disposition:** Explained by its closed form, `experiments/crossing/OPERATOR_FEEDBACK.md` §2 (see the Resolved table).
 
 ### OQ-050
 
@@ -215,7 +215,7 @@ neural justifications without classifying unrelated entries.
 **Date:** unknown
 **Tag:** untagged
 **Status:** closed
-**Disposition:** No slow modes: on two qubits O_int is an eigen-operator at the palindrome's far end, and the feedback acts through the rate in front of it, `experiments/OPERATOR_FEEDBACK.md` §2.
+**Disposition:** No slow modes: on two qubits O_int is an eigen-operator at the palindrome's far end, and the feedback acts through the rate in front of it, `experiments/crossing/OPERATOR_FEEDBACK.md` §2.
 
 ### OQ-051
 
@@ -399,7 +399,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Combined metric:** Should chain selection use protection_factor / sum_gamma instead of protection_factor alone? This would rank chains that are protected AND quiet.
 
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 203)
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 203)
 **Section:** Open questions
 **Date:** March 30, 2026
 **Tag:** untagged
@@ -409,7 +409,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Open Question #2 (crossing speed dependence): ANSWERED
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 356)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 356)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** untagged
@@ -419,7 +419,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** "Does d(CΨ)/dt at the crossing moment affect post-crossing convergence?"
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** untagged
@@ -429,7 +429,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** The crossing speed fully determines the dwell time. Faster crossings (larger |dCΨ/dt|, from higher γ or different initial states) produce proportionally shorter dwell times. In K-units the γ-dependence cancels, but the state-dependent prefactor remains.
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** untagged
@@ -439,7 +439,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** "Does d(CΨ)/dt at the crossing moment affect post-crossing convergence?"
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 358)
 **Section:** Open Question #2 (crossing speed dependence): ANSWERED
 **Date:** unknown
 **Tag:** untagged
@@ -449,7 +449,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** The crossing speed fully determines the dwell time. Faster crossings (larger |dCΨ/dt|, from higher γ or different initial states) produce proportionally shorter dwell times. In K-units the γ-dependence cancels, but the state-dependent prefactor remains.
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 364)
 **Section:** Open Question #2 (crossing speed dependence): ANSWERED
 **Date:** unknown
 **Tag:** untagged
@@ -459,7 +459,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **The bifurcation surface.** The cusp exit is a saddle-node bifurcation (fold catastrophe, codimension 1). The lens exit is a spectral-gap phenomenon, not a catastrophe in the technical sense. Mapping the boundary between the two exits in state space (which initial states land on which asymptotic ensemble) is a geometrical question about the Liouvillian's spectral landscape. The boundary may itself have nontrivial topology for multi-excitation states.
 
-**Source:** `experiments/CUSP_LENS_CONNECTION.md` (line 155)
+**Source:** `experiments/crossing/CUSP_LENS_CONNECTION.md` (line 155)
 **Section:** Open questions
 **Date:** unknown
 **Tag:** untagged
@@ -469,7 +469,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Grid fraction convergence.** Does the grid fraction for even N converge to a finite limit, or does it eventually vanish? Current data (100% → 79% → 50%) suggests convergence near 30-40%, but more data points are needed.
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 404)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 404)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** untagged
@@ -479,7 +479,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Is 0.5 universally optimal, or context-dependent?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 231)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 231)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -489,7 +489,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Can systems escape the Ψ=1 fixpoint once they reach it?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 232)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 232)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -499,7 +499,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** How does interference scale with more than two agents?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 234)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 234)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -539,7 +539,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Are there other stable values besides 0.5?
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 304)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 304)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -549,7 +549,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Can higher-order derivatives reveal additional structure?
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 306)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 306)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -559,7 +559,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** How does the interference term scale with more than two waves?
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 307)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 307)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -569,7 +569,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Does symmetric vs asymmetric decoherence protect coherence differently?~~ **ANSWERED**: No under the Heisenberg bond for states without coherence between the Z⊗Z parity sectors (Bell+ among them), where only γ_total matters; it can for states with such coherence, and it does for asymmetric Hamiltonians (star topology). See Section 9.
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 308)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 308)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** untagged
@@ -579,7 +579,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Does the correlated-product Z⊗Z dissipator act on Bell+?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 201)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 201)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -590,7 +590,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Why does the correlated-product Z⊗Z Bell+ control remain unchanged?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 203)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 203)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -601,7 +601,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Does amplitude damping preserve the full five-bridge taxonomy?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 222)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 222)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -612,7 +612,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Do subsystem pairs cross when the full system cannot?~~ **ANSWERED**: Yes, if the pairs carry the initial Bell entanglement (Bell+xBell+). No, if the entanglement is global (GHZ) or diluted (W).
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 309)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 309)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -622,7 +622,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Does |+⟩^N cross?~~ **ANSWERED**: No. C = 0 for all pairs at all times. Coherence without entanglement produces no crossing.
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 313)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 313)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -632,7 +632,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Is there a minimum per-pair entanglement needed for crossing?~~
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 316)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 316)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -642,7 +642,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **ANSWERED (2026-03-08):** The relationship is non-monotonic, not a simple threshold. Using parametric Bell states (α|00⟩+√(1-α²)|11⟩)⊗|+⟩ in the star topology (J_SA=1.0, J_SB=2.0, γ=0.05), there are TWO separate crossing windows: one near α≈0.05 (C_SA≈0.10, almost |11⟩) and one at α≈0.47-0.85 (C_SA≈0.83-0.90, Bell-like). Between them is a dead zone where higher entanglement does NOT help. The minimum C_SA(0) depends on J_SB: at J_SB=2.0 even C_SA≈0.10 suffices, at J_SB=1.5 you need C_SA≈0.99. The structure of the state matters as much as the entanglement strength.
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 317)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 317)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -652,7 +652,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Multi-pair amplification**: N pairs with known schedule. Does the combined interval signal scale as √N (shot noise) or N (coherent)? This determines whether amplification can compensate for tiny J_grav.
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 261)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 261)
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** untagged
@@ -662,7 +662,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Superluminal breakdown**: The naive gravitational velocity v ~ G·m²/ℏ exceeds c at microgram scale. Where exactly does the model break? Relativistic correction to Penrose-Diosi? Or does J_grav scale differently than G·m²/(ℏ·D)? [FALLEN]
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 281)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 281)
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** untagged
@@ -672,7 +672,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Other dephasing axes.** For X-dephasing, a different Π exists (the palindrome still holds but our specific Π breaks on L_D). What is the "past ↔ future" split for X-dephasing? The populations would be {I, X} and the coherences {Y, Z}.
 
-**Source:** `experiments/PI_AS_TIME_REVERSAL.md` (line 342)
+**Source:** `experiments/mirror/PI_AS_TIME_REVERSAL.md` (line 342)
 **Section:** 6. Open Questions
 **Date:** March 19, 2026
 **Tag:** untagged
@@ -680,9 +680,9 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-183
 
-**Question:** **Two decoherence exits.** The lens and the Mandelbrot cusp protect different state classes and lead to different classical ensembles. See [Cusp-Lens Connection](../experiments/CUSP_LENS_CONNECTION.md) for why they do not unify.
+**Question:** **Two decoherence exits.** The lens and the Mandelbrot cusp protect different state classes and lead to different classical ensembles. See [Cusp-Lens Connection](../experiments/crossing/CUSP_LENS_CONNECTION.md) for why they do not unify.
 
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 189)
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 189)
 **Section:** Open questions
 **Date:** April 9-10, 2026
 **Tag:** untagged
@@ -692,7 +692,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Could decoherence itself be the mechanism that enforces CΨ ≤ ¼ for observers? (Strong decoherence → classical state → CΨ small)
 
-**Source:** `experiments/SIMULATION_EVIDENCE.md` (line 173)
+**Source:** `experiments/crossing/SIMULATION_EVIDENCE.md` (line 173)
 **Section:** Open Questions
 **Date:** 2026-02-07 (updated 2026-02-18)
 **Tag:** untagged
@@ -702,7 +702,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** 1 N observers: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 567)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 567)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -712,7 +712,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Setup:** S + N observers, Bell_SA ⊗ |+⟩^(N-1), equal J_SB for all B.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 569)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 569)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -722,7 +722,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** | N | qubits | AB crosses 1/4? | J_SB threshold | behavior | |:---|:---|:---|:---|:---| | 2 | 3 | Yes | 1.466 | monotonic | | 3 | 4 | Yes | 3.730 | monotonic | | 4 | 5 | **No** | - | peak CΨ stays below 0.19 | | 5 | 6 | **No** | - | suppressed |
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 571)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 571)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -732,7 +732,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Correction (2026-03-08):** An earlier version of this section reported a "zero window" at J_SB≈3.75-4.25. This was a sampling artifact caused by coarse time sampling (every 0.2 time units) that caught oscillation zeros instead of peaks. With fine sampling the signal is nonzero and smoothly increasing everywhere. The threshold genuinely does not exist for equal coupling, but the reason is quantitative (peak CΨ_AB stays below 0.19), not a dramatic extinction.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 584)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 584)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -742,7 +742,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Setup:** 3-qubit, Bell_SA⊗|+⟩_B, J_SA=1.0, J_SB=2.0, γ_S=γ_B=0.05. At t_start=1.0, ramp γ_A linearly from 0.05 to γ_target over duration Δt.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 619)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 619)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -752,7 +752,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** 3 AB with direct coupling: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 650)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 650)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -762,7 +762,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Setup:** 3-qubit, Bell_SA⊗|+⟩_B, J_SA=1.0, J_SB=1.466, γ=0.05. Added J_AB ∈ {0, 0.1, 0.3, 0.5, 1.0}.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 652)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 652)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -772,7 +772,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Non-monotonic effect on threshold:**
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 655)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 655)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -782,7 +782,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** J_AB=0.1: slightly *worsens* threshold behavior
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 656)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 656)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -792,7 +792,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** J_AB=0.3-0.5: helps crossing (sweet spot at ~0.5, threshold drops from 1.466 to ~1.345)
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 657)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 657)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -802,7 +802,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** J_AB=1.0: still crosses but much later (t≈1.0 vs t≈0.3)
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 659)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 659)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -812,7 +812,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Shadow effect destroyed by direct coupling:** Moderate-to-large J_AB weakens or removes the shadow entirely. The system no longer behaves as a clean S-mediated shadow channel.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 661)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 661)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -822,7 +822,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Dominance crossover:** At J_AB≈0.7, direct observer coupling alone generates AB crossing without any S-mediated coupling (J_SB=0).
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 665)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 665)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -832,7 +832,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** 4 Correlation bridge: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 668)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 668)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -842,7 +842,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Best fit:** J_th(γ) ≈ 7.35 · γ^1.08 + 1.18 (R²=0.999)
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 700)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 700)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** untagged
@@ -852,7 +852,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **The hierarchy of robustness:**
 
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 860)
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 860)
 **Section:** What breaks the structure and what does not
 **Date:** March 8-10, 2026
 **Tag:** untagged
@@ -862,7 +862,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** XX symmetry: breaks only under local fields (Hamiltonian symmetry breaking)
 
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 861)
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 861)
 **Section:** What breaks the structure and what does not
 **Date:** March 8-10, 2026
 **Tag:** untagged
@@ -872,7 +872,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Fast rotor f(c+): survives even when XX breaks, until extreme perturbation
 
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 862)
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 862)
 **Section:** What breaks the structure and what does not
 **Date:** March 8-10, 2026
 **Tag:** untagged
@@ -882,7 +882,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Two-sector separation: survives everything except strong direct coupling or extreme Hamiltonian changes
 
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 863)
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 863)
 **Section:** What breaks the structure and what does not
 **Date:** March 8-10, 2026
 **Tag:** untagged
@@ -892,7 +892,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Noise invariance: absolute - no noise configuration affects the structure
 
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 865)
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 865)
 **Section:** What breaks the structure and what does not
 **Date:** March 8-10, 2026
 **Tag:** untagged
@@ -902,7 +902,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Does the crossing time t=0.080 for Bell+xBell+ pairs match the isolated Bell+ crossing time, or does the ring Hamiltonian coupling to other qubits modify it?~~ **ANSWERED (2026-03-08):** It does NOT match. Isolated Bell+ (2 qubits, Heisenberg J=1, γ=0.05) crosses down through 1/4 at t=0.719 (concurrence book). The same Bell pairs embedded in a 4-qubit ring cross at t=0.080, nine times faster. The ring Hamiltonian couples each pair to additional qubits and changes the subsystem trajectory. In this one state, ring, channel, and sampled time window, cross-pairs with zero initial concurrence did not cross the selected readout level. That finite negative row does not establish a graph-reconstruction law.
 
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 281)
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 281)
 **Section:** 6. Open Questions
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -912,7 +912,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** For cluster states and other graph-structured entanglement, does the crossing pattern reproduce the graph topology exactly?
 
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 292)
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 292)
 **Section:** 6. Open Questions
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -922,7 +922,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Can dynamical entanglement generation from a product state create crossings?~~ **ANSWERED** (2026-02-18): Yes, but not from |+⟩^N, which is an eigenstate of the isotropic Heisenberg Hamiltonian. The state |0+0+⟩ (not an eigenstate, energy variance = 20) generates crossings from zero initial entanglement. Under pure unitary evolution all 6 pairs cross. With dephasing (gamma = 0.05), only pair (0,2) crosses at t = 0.285 because |0⟩-qubits are immune to σ_z dephasing. See DYNAMIC_ENTANGLEMENT.md. *(The ring-(0,2) crossing numbers in that answer are read in the pairwise bridge, in which they reproduce under exact propagation; a σ_x run keeps (0,2) as the only crossing pair, so the immunity reason does not hold. Under the canonical pair-CΨ book that pair does not cross, and at this γ the upward crossing sits on the chain and in |+-+-⟩/|0+0-⟩ on the ring; see the reproduction note in DYNAMIC_ENTANGLEMENT.md.)*
 
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 295)
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 295)
 **Section:** 6. Open Questions
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -932,7 +932,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~What is the minimum per-pair entanglement needed for crossing?~~
 
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 304)
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 304)
 **Section:** 6. Open Questions
 **Date:** February 18, 2026
 **Tag:** untagged
@@ -942,7 +942,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Does the sacrifice-zone advantage recover at intermediate temperatures if the sacrifice qubit is selectively heated? Same requirement: controlled per-qubit thermal injection.
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 573
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 573
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** untagged
@@ -1391,7 +1391,7 @@ neural justifications without classifying unrelated entries.
 **Date:** unknown
 **Tag:** numerical-verification
 **Status:** retired premise
-**Disposition:** δ is the purity minus a fixed half-rate curve, and the default scalar law keeps it at zero on Bell+ at h = 0, `experiments/OPERATOR_FEEDBACK.md` §3 (see the Stale table).
+**Disposition:** δ is the purity minus a fixed half-rate curve, and the default scalar law keeps it at zero on Bell+ at h = 0, `experiments/crossing/OPERATOR_FEEDBACK.md` §3 (see the Stale table).
 
 ### OQ-039
 
@@ -1466,7 +1466,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-086
 
-**Question:** **Higher grid positions: topology-dependent (resolved).** The d_real(2) sequence differs between topologies (Chain=14, Star=16, Complete=36 at N=4). The weight-2 kernel vectors transform under mixed (non-trivial) S_N representations -- the triangle inequality argument from Step 5 does not apply. A universal formula for d_real(k≥2) does not exist; any formula must incorporate the graph's bond structure. See [Weight-2 Kernel](../experiments/WEIGHT2_KERNEL.md).
+**Question:** **Higher grid positions: topology-dependent (resolved).** The d_real(2) sequence differs between topologies (Chain=14, Star=16, Complete=36 at N=4). The weight-2 kernel vectors transform under mixed (non-trivial) S_N representations -- the triangle inequality argument from Step 5 does not apply. A universal formula for d_real(k≥2) does not exist; any formula must incorporate the graph's bond structure. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
 
 **Source:** `docs/proofs/PROOF_WEIGHT1_DEGENERACY.md` (line 334)
 **Section:** Open questions
@@ -1488,7 +1488,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **N=11 is the largest tested.** The C# matrix-free propagator can handle N=15, but the runs were not executed for this experiment because the trend stabilized clearly at N=11. A future experiment could verify that the chain n95=2 plateau continues to N=15, but the prediction is that it will, since the ESD-driven mechanism does not depend on system size beyond the threshold where the bath becomes effectively Markovian.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 285)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 285)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** numerical-verification
@@ -1498,7 +1498,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Three pair types per configuration.** Only the center_bell, adjacent, and far_edge (or center_leaf, far_leaf for star) pairs are extracted. The full pair-distance scan that is available at N=5 in COCKPIT_UNIVERSALITY (all 10 pairs) is not reproduced here. This is sufficient to answer the scaling question, but a comprehensive distance-resolved scaling map would require extracting more pairs per N.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 287)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 287)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** numerical-verification
@@ -1508,7 +1508,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Concurrence is untested on hardware.** All existing tomographic data is single-qubit. The most important instrument (PC1 proxy, 57% variance) has never been validated against hardware.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 312)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 312)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 **Tag:** numerical-verification
@@ -1518,7 +1518,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **N=5 is the largest system tested.** Extrapolating n95 ~ N to N=100 is speculative. Dense topologies (rings, complete graphs) may show slower dimensionality growth.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 321)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 321)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 **Tag:** numerical-verification
@@ -1528,7 +1528,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Scaling beyond N=5.** Does n95 grow linearly for chains? Does it saturate for dense topologies? The C# engine (N=7 eigenvalues already computed) can test this.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 335)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 335)
 **Section:** 6. Open questions
 **Date:** April 2, 2026
 **Tag:** numerical-verification
@@ -1538,7 +1538,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **2-qubit hardware validation.** Measuring Concurrence on a qubit pair would validate the most important untested instrument.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 342)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 342)
 **Section:** 6. Open questions
 **Date:** April 2, 2026
 **Tag:** numerical-verification
@@ -1548,7 +1548,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Center minimum at N = 6.** The real degeneracy at the center of N = 6 is 16, less than the adjacent values 19. Why does the center show a *local minimum* at even N ≥ 6?
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 400)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 400)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** numerical-verification
@@ -1558,7 +1558,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Off-grid eigenvalue positions.** The off-grid Re values are not on any simple sub-grid. Can they be expressed in terms of Hamiltonian coupling parameters (Bethe ansatz roots (the exact solution method for integrable spin chains), magnon dispersion (the energy-momentum relation for spin wave excitations))?
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 409)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 409)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** numerical-verification
@@ -1566,9 +1566,9 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-126
 
-**Question:** **Does degeneracy shape state-space geometry?** Not for |+⟩^⊗N (a closed-form speed no degeneracy enters); for random states the Hamiltonian moves the speed is carried by the Hamiltonian part and the more degenerate N = 4 chain is not faster than the star. Open in the sharper on-grid versus off-grid form. See [Bures Degeneracy](../experiments/BURES_DEGENERACY.md).
+**Question:** **Does degeneracy shape state-space geometry?** Not for |+⟩^⊗N (a closed-form speed no degeneracy enters); for random states the Hamiltonian moves the speed is carried by the Hamiltonian part and the more degenerate N = 4 chain is not faster than the star. Open in the sharper on-grid versus off-grid form. See [Bures Degeneracy](../experiments/crossing/BURES_DEGENERACY.md).
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 413)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 413)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** numerical-verification
@@ -1578,7 +1578,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Born rule from crossing**: At the crossing point, the diagonal of rho_ij gives measurement probabilities. Can the framework predict these probabilities independently, without computing the full density matrix? This is the central open question for connecting crossing to the Born rule.
 
-**Source:** `experiments/DYNAMIC_ENTANGLEMENT.md` (line 401)
+**Source:** `experiments/crossing/DYNAMIC_ENTANGLEMENT.md` (line 401)
 **Section:** 10. Remaining Open Question
 **Date:** February 18, 2026
 **Tag:** numerical-verification
@@ -1608,7 +1608,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~Can the C_int vs C_ext hypothesis be tested with proper Lindblad simulations?~~ **ANSWERED**: Yes. On Bell+ the split does not matter and the 33:1 does not exist. See Section 9.
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 312)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 312)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** numerical-verification
@@ -1618,18 +1618,18 @@ neural justifications without classifying unrelated entries.
 
 **Question:** What is the five-bridge taxonomy under additive collective Z1+Z2 noise?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 215)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 215)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** numerical-verification
 **Status:** resolved for Bell+
-**Disposition:** On Bell+ the additive jump √γ(Z1+Z2) keeps the state in the same family and drains the coherence at 8γ, the Absorption Theorem's collective rate 2γ·(Δpopcount)², and the whole state is the local run at twice the time, ρ_coll(t) = ρ_local(2t), so the taxonomy is the same, only twice as fast (`experiments/NOISE_ROBUSTNESS.md` Q1). For pure states under a field of any correlation η the initial loss follows the spin-spin covariance, and the four Bell states' initial losses and darkness are given, with the singlet's crossing time (`experiments/SINGLET_UNDER_A_SHARED_FIELD.md`); the five-bridge taxonomy of other states is not given.
+**Disposition:** On Bell+ the additive jump √γ(Z1+Z2) keeps the state in the same family and drains the coherence at 8γ, the Absorption Theorem's collective rate 2γ·(Δpopcount)², and the whole state is the local run at twice the time, ρ_coll(t) = ρ_local(2t), so the taxonomy is the same, only twice as fast (`experiments/crossing/NOISE_ROBUSTNESS.md` Q1). For pure states under a field of any correlation η the initial loss follows the spin-spin covariance, and the four Bell states' initial losses and darkness are given, with the singlet's crossing time (`experiments/crossing/SINGLET_UNDER_A_SHARED_FIELD.md`); the five-bridge taxonomy of other states is not given.
 
 ### OQ-149
 
 **Question:** **Additional finding:** Under σ_x noise, the normalized l1-coherence Ψ remains exactly at 0.3333 for all time. σ_x bit-flips do not destroy off-diagonal coherence in the computational basis. Only concurrence decays. This means the CΨ crossing window under σ_x is roughly twice as long as under σ_z:
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 239)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 239)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** numerical-verification
@@ -1639,7 +1639,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** The dynamic Lindblad simulation uses γ_eff = γ_base · C(t), which creates a small feedback loop: the bridge modulates the decoherence, which modulates the state, which modulates the bridge. This is why Ψ(t) is not perfectly identical across bridges (Section 3.2). The effect is small (< 15%) but non-zero.
 
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 307)
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 307)
 **Section:** 5.3 Limitations
 **Date:** February 17, 2026
 **Tag:** numerical-verification
@@ -1649,7 +1649,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** We tried to connect Π (Liouville space, linear) to CΨ (density matrix, nonlinear). They don't connect simply. This should be documented honestly as an open question, not swept under the rug. The palindrome constrains what modes exist. CΨ is how we read the modes. The connection is through the density matrix, and that connection is nonlinear and state-dependent.
 
-**Source:** `experiments/ORPHANED_RESULTS.md` (line 277)
+**Source:** `experiments/crossing/ORPHANED_RESULTS.md` (line 277)
 **Section:** The Mandelbrot-Palindrome gap is real (honest, connects to: WEAKNESSES_OPEN_QUESTIONS)
 **Date:** March 14, 2026
 **Tag:** numerical-verification
@@ -1659,7 +1659,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Numerical verification.** VERIFIED (March 19, 2026). All 32/32 palindromic pairs confirmed: Π maps every eigenvector into its partner eigenspace with max residual 2.68e-13. XY-weight swap exact: w(k) + w(Π|k⟩) = 3.000 for all pairs (max deviation 8.88e-16). Bell's oscillating modes show forward (Re(μ)>0) = low XY-weight, backward (Re(μ)<0) = high XY-weight. Π(ZZZ) = -i·YYY exactly. See [`simulations/pi_time_reversal_verify.py`](../simulations/pi_time_reversal_verify.py) and results.
 
-**Source:** `experiments/PI_AS_TIME_REVERSAL.md` (line 354)
+**Source:** `experiments/mirror/PI_AS_TIME_REVERSAL.md` (line 354)
 **Section:** 6. Open Questions
 **Date:** March 19, 2026
 **Tag:** numerical-verification
@@ -1669,7 +1669,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Experimental validation**: The entire analysis is computational. A tabletop optics experiment (polarization-entangled photon pairs) could test the core predictions with ~10k pairs.
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 565)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 565)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** numerical-verification
@@ -1679,7 +1679,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Test whether the palindrome enables better error correction.** The paired decay rates mean errors come in paired modes. Can this pairing be exploited for decoherence-free subspaces or error-correcting codes?
 
-**Source:** `experiments/QST_BRIDGE.md` (line 220)
+**Source:** `experiments/dynamics/QST_BRIDGE.md` (line 220)
 **Section:** Concrete Next Steps
 **Date:** March 14, 2026
 **Tag:** numerical-verification
@@ -1689,7 +1689,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **The rate, not the amplitude.** ψ_opt's magnitude profile comes out of an N×N eigenproblem rather than a 4^N one: the slowest eigenvector of the site-resolved block operator M = −2iJ·Laplacian − 2·diag(γ), which is entry-wise the (0,1) block of the full Liouvillian (machine zero, no leak) and agrees with the N=5 and N=7 rows to six and seven places. What remains open is the rate: M's slowest eigenvalue is the SE-inaccessible Slow 2, not ψ_opt's Slow 1, so what selects Slow 1's amplitude out of that N×N object is unanswered (arc `concentrator_amplitude_signs`). Note also that the agreement is with the magnitude profile, not the state: the eigenvector alternates in sign. The earlier adjacency form's cosine 0.925 stands as a correct falsification of a form that was one degree term short.
 
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md`, "Open questions"
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`, "Open questions"
 **Section:** Open questions
 **Date:** April 9-10, 2026; narrowed 2026-08-13
 **Tag:** numerical-verification
@@ -1699,7 +1699,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **N=8.** The survey covers N=2-7 (chain) and N=2-6 (other topologies). SE fraction = 1.000 for all N=3-7 chain profiles. N=8 (d² = 65536) would require the ILP64 eigenvector path. The trend is definitive: the lens extraction is exact.
 
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 185)
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 185)
 **Section:** Open questions
 **Date:** April 9-10, 2026
 **Tag:** numerical-verification
@@ -1709,7 +1709,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Gate-level Trotterization.** The pure Lindblad model assumes continuous-time evolution. Whether ψ_opt keeps its advantage under realistic gate noise is untested.
 
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 187)
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 187)
 **Section:** Open questions
 **Date:** April 9-10, 2026
 **Tag:** numerical-verification
@@ -1719,7 +1719,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Does the Lindblad simulator even test the right thing? The framework claims CΨ ≤ ¼ for *experienced reality*, not for *quantum states*. The simulator computes quantum states, not experiences.
 
-**Source:** `experiments/SIMULATION_EVIDENCE.md` (line 169)
+**Source:** `experiments/crossing/SIMULATION_EVIDENCE.md` (line 169)
 **Section:** Open Questions
 **Date:** 2026-02-07 (updated 2026-02-18)
 **Tag:** numerical-verification
@@ -1729,7 +1729,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **However:** Asymmetric coupling rescues the crossing for both N=4 and N=5. With [J_SA, J_SB1, J_SB2, ...] = [1.0, 2.0, x, x, ...], the crossing survives as long as the remaining observers are weak enough:
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 592)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 592)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** numerical-verification
@@ -1739,7 +1739,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Spectral diagnostic at the N=4 boundary:** The eigenvalue spectrum of ρ_AB changes only marginally across the crossing/non-crossing line (x=1.16 → x=1.17). The largest eigenvalue shifts from 0.7341 to 0.7322, purity drops from 0.5866 to 0.5846. No rank collapse, no bifurcation. The 1/4 boundary behaves like a smooth metric threshold, not a spectral phase transition.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 604)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 604)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** numerical-verification
@@ -1749,7 +1749,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **Verified data** (N=2, J_SA=1.0):
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 685)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 685)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** numerical-verification
@@ -1759,7 +1759,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** What is the critical n_bar where the palindromic pairing drops below 50%? The data suggests a smooth transition, not a phase boundary. (Straightforward: sweep n_bar with finer resolution, compute palindrome score at each point.)
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 552
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 552
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** numerical-verification
@@ -1769,7 +1769,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** What external cooling rate stabilizes the system at a given n_bar? The fixed-point computation shows divergence without cooling. The inverse question: how much cooling for a target operating point? (Model: add a cold bath channel that competes with self-heating.)
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 558
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 558
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** numerical-verification
@@ -1779,7 +1779,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Formal proof that ω_max(w=1) = 4J·(1+cos(π/N)) holds for all N. Verified N=2-6 numerically. Likely derivable from Heisenberg chain magnon spectrum or Clebsch-Gordan decomposition (the standard method for combining angular momenta in quantum mechanics).
 
-**Source:** `experiments/THERMAL_BREAKING.md`, Open Questions
+**Source:** `experiments/spectral/THERMAL_BREAKING.md`, Open Questions
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** numerical-verification
@@ -1789,7 +1789,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** The review correctly identifies that the transport is standard Heisenberg physics. We accept this. Our question was never "is there a new channel?" but "can CΨ tell us when the always-present channel is most readable?" This remains open. The review suggests benchmarking CΨ as readability indicator against simpler quantities (trace distance gain, Fisher information, transfer fidelity). This has not been done yet.
 
-**Source:** `experiments/WHATS_INSIDE_THE_WINDOWS.md` (line 337)
+**Source:** `experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md` (line 337)
 **Section:** Open question from our side
 **Date:** March 2026
 **Tag:** numerical-verification
@@ -2033,7 +2033,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-036
 
-**Question:** **Status:** Partially reformulated (April 2026). Along real Bell+ trajectories, u(t) ≈ 0.61·Ψ^{1.02}: essentially Ψ with a prefactor, not an independent dynamical coordinate. u remains a *conjugation variable* that reveals algebraic structure (the Mandelbrot equivalence) without providing a simpler clock along real trajectories. Whether u carries independent information on complex trajectories (non-symmetric states, non-Z dephasing) is untested. See [Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md) §8, "Active Weakness #4 (the natural variable u)".
+**Question:** **Status:** Partially reformulated (April 2026). Along real Bell+ trajectories, u(t) ≈ 0.61·Ψ^{1.02}: essentially Ψ with a prefactor, not an independent dynamical coordinate. u remains a *conjugation variable* that reveals algebraic structure (the Mandelbrot equivalence) without providing a simpler clock along real trajectories. Whether u carries independent information on complex trajectories (non-symmetric states, non-Z dephasing) is untested. See [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) §8, "Active Weakness #4 (the natural variable u)".
 
 **Source:** `docs/WEAKNESSES_OPEN_QUESTIONS.md` (line 158)
 **Section:** Active weaknesses
@@ -2083,7 +2083,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-052
 
-**Question:** *Substantially addressed (April 2026):* yes, exactly. The dwell time in a δ-window around CΨ = 1/4 is t_dwell = 2δ/|dCΨ/dt|_cross, and for Bell+ under Z-dephasing the rescaled dwell K_dwell = γ·t_dwell = 1.080088·δ is γ-invariant to machine precision. The crossing speed fully determines the dwell time through dCΨ/dt at the cusp, with no memory of the pre-crossing trajectory beyond that derivative. Open sub-question: can the state-dependent prefactor (1.080088 for Bell+, different for other states) be derived directly from the Pauli sector weight distribution, bypassing dCΨ/dt? See [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md), [Critical Slowing at the Cusp](../experiments/CRITICAL_SLOWING_AT_THE_CUSP.md) (Section 6).
+**Question:** *Substantially addressed (April 2026):* yes, exactly. The dwell time in a δ-window around CΨ = 1/4 is t_dwell = 2δ/|dCΨ/dt|_cross, and for Bell+ under Z-dephasing the rescaled dwell K_dwell = γ·t_dwell = 1.080088·δ is γ-invariant to machine precision. The crossing speed fully determines the dwell time through dCΨ/dt at the cusp, with no memory of the pre-crossing trajectory beyond that derivative. Open sub-question: can the state-dependent prefactor (1.080088 for Bell+, different for other states) be derived directly from the Pauli sector weight distribution, bypassing dCΨ/dt? See [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md), [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Section 6).
 
 **Source:** `docs/WEAKNESSES_OPEN_QUESTIONS.md` (line 241)
 **Section:** Open questions
@@ -2113,7 +2113,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-058
 
-**Question:** *Partially addressed (April 2026):* along real Bell+ trajectories, no. u(t) is essentially linear in Ψ (u ≈ 0.61·Ψ^{1.02}), so it does not provide a simpler dynamical coordinate. u is an algebraic linearization variable, not a dynamical one. Whether u behaves differently on complex trajectories (non-symmetric states, non-Z dephasing) where CΨ develops an imaginary component is an open question. See [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md).
+**Question:** *Partially addressed (April 2026):* along real Bell+ trajectories, no. u(t) is essentially linear in Ψ (u ≈ 0.61·Ψ^{1.02}), so it does not provide a simpler dynamical coordinate. u is an algebraic linearization variable, not a dynamical one. Whether u behaves differently on complex trajectories (non-symmetric states, non-Z dephasing) where CΨ develops an imaginary component is an open question. See [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md).
 
 **Source:** `docs/WEAKNESSES_OPEN_QUESTIONS.md` (line 285)
 **Section:** Open questions
@@ -2165,7 +2165,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **With DD:** Does selective DD change the picture? DD reduces effective gamma on interior qubits, which should help Chain A more than Chain B (more room to improve). The March 24 hardware result (2-3.2x with selective DD on the sacrifice chain) suggests DD is necessary for the advantage to emerge.
 
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 197)
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 197)
 **Section:** Open questions
 **Date:** March 30, 2026
 **Tag:** math-proof
@@ -2175,7 +2175,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **The ph03 freezing under chain Z-dephasing (Section 5) is observed but not formally proved.** The phase angle of the off-diagonal element stays at exact zero throughout the trajectory for chain center_bell pairs at N greater than or equal to 7, presumably due to a symmetry of the initial state preserved by the combined dynamics. A formal derivation is left as an open question.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 293)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 293)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** math-proof
@@ -2185,7 +2185,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** The weakness can be reformulated: u is a **conjugation variable** that reveals the algebraic structure (Mandelbrot equivalence) without providing a simpler clock along real trajectories. Whether u carries independent information on complex trajectories (non-symmetric states, non-Z dephasing) is untested and remains an open question.
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 372)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 372)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** math-proof
@@ -2195,7 +2195,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** ~~**Analytical derivation of d_real(1) = 2N.**~~ **RESOLVED.** The 2N modes are the Z-count operators T_c^{(a)}, proven via SWAP invariance. See [Proof](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md).
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 390)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 390)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** math-proof
@@ -2205,7 +2205,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** What other mathematical structures do the dyads find?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 233)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 233)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** math-proof
@@ -2215,7 +2215,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Can a named scalar readout be mapped operationally to a physical or biological observer?
 
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 317)
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 317)
 **Section:** 5.3 Limitations
 **Date:** February 17, 2026
 **Tag:** math-proof
@@ -2226,7 +2226,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** What geometry, if any, belongs to a fixed-book readout/state K table?
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 271)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 271)
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** math-proof
@@ -2237,7 +2237,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** **The odd-n_XY modes.** The [parity selection rule](../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) proves they are inaccessible to SE states, but not what they look like or whether multi-excitation ansätze can reach them. Whether such a state would also have high initial concurrence is open.
 
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 183)
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 183)
 **Section:** Open questions
 **Date:** April 9-10, 2026
 **Tag:** math-proof
@@ -2247,7 +2247,7 @@ neural justifications without classifying unrelated entries.
 
 **Question:** Analytical (proof needed)
 
-**Source:** `experiments/THERMAL_BREAKING.md`, Open Questions
+**Source:** `experiments/spectral/THERMAL_BREAKING.md`, Open Questions
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** math-proof
@@ -2520,7 +2520,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Trotter initial state:** What is the effective initial state on IBM hardware? The standard Trotter circuit for Heisenberg evolution starts from |0...0> or |+...+>. If |+>^5, it is a Heisenberg eigenstate and the noise-driven regime applies. If |0...0>, the ZZ interaction creates some dynamics but not the full Neel dynamics.
 
-**Source:** `experiments/CHAIN_SELECTION_TEST.md` (line 207)
+**Source:** `experiments/dynamics/CHAIN_SELECTION_TEST.md` (line 207)
 **Section:** Open questions
 **Date:** March 30, 2026
 **Tag:** hardware-test
@@ -2530,7 +2530,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **The adjacent pair PC1 proxy transition (Section 7) is observed but not characterized.** It would be worth a separate experiment to find the exact N at which the transition occurs and whether it corresponds to a topological or spectral feature of the underlying Heisenberg system.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 291)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 291)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** hardware-test
@@ -2540,7 +2540,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Markovian noise only.** The simulations assume memoryless dephasing. Real hardware can carry colored noise and two-level-system defects. The hardware residuals seen so far need no memory: Q102's phase turns at its own detuning, and Q52's late component is a static offset with the pattern of a measurement (SPAM) offset, its mechanism open until a |+⟩/|−⟩ control and a readout-assignment measurement. Which independently diagnosed memory model changes the finite dashboard remains open.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 316)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 316)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 **Tag:** hardware-test
@@ -2550,7 +2550,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **The blanket Petermann null is refuted.** Pure Z-dephasing can be strongly non-normal and carries certified defective seeds at N=5,7,9. Which simple isolated modes and invariant subspaces control the experimentally accessible response remains open; a single-vector Petermann value at degeneracy is not basis-invariant.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 329)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 329)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 **Tag:** hardware-test
@@ -2560,7 +2560,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** c) For lab qubits, γ_grav << γ_total. Can the gravitational contribution be extracted by comparing identical qubits at different potentials with all other noise held constant?
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 342)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 342)
 **Section:** 11. Open Questions
 **Date:** 2026-02-27 (revised 2026-02-28)
 **Tag:** hardware-test
@@ -2570,7 +2570,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** For a named fixed readout on the Hamiltonian-dead Bell+ book, K=γt is constant during a gamma sweep. A general trajectory can depend on J/γ, preparation and channel; no Hamiltonian-independent clock or measurement mechanism follows. What operational clock, if any, would a specified crossing readout define?
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 352)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 352)
 **Section:** 11. Open Questions
 **Date:** 2026-02-27 (revised 2026-02-28)
 **Tag:** hardware-test
@@ -2580,7 +2580,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Can a never bridge become a finite-crossing bridge under a specified new noise model?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 251)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 251)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** hardware-test
@@ -2591,7 +2591,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Not tested conclusively.** The bridge metric definitions used in the original delta_calc experiments could not be exactly reproduced locally. The qualitative observation is that no tested noise model caused a previously constant metric to start decaying. This remains open pending exact reproduction of the delta_calc bridge definitions.
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 253)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 253)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** hardware-test
@@ -2601,7 +2601,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** The time-perception interpretation (Section 4.3) is Tier 3 speculation. We have no way to measure subjective time flow against C experimentally. The mathematical substrate (different crossing times) is Tier 2 verified.
 
-**Source:** `experiments/OBSERVER_DEPENDENT_CROSSING.md` (line 313)
+**Source:** `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` (line 313)
 **Section:** 5.3 Limitations
 **Date:** February 17, 2026
 **Tag:** hardware-test
@@ -2611,7 +2611,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Gravitational J calculation**: Exact Penrose-Diosi J_grav for realistic systems (NV centers, optomechanical oscillators, Bose-Marletto-Vedral experiment). Is there a regime where J/γ is not hopelessly small? [FALLEN]
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 266)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 266)
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** hardware-test
@@ -2619,9 +2619,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-165
 
-**Question:** **Direction of the shift:** Why are the shifts negative on the tested positive-J grid? The mechanism and a universal sign statement remain open; the finite runs do not establish a coherence-reservoir explanation. See the current [§7](../experiments/OBSERVER_GRAVITY_BRIDGE.md#7-why-the-shift-is-negative-open).
+**Question:** **Direction of the shift:** Why are the shifts negative on the tested positive-J grid? The mechanism and a universal sign statement remain open; the finite runs do not establish a coherence-reservoir explanation. See the current [§7](../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md#7-why-the-shift-is-negative-open).
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` §7
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` §7
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** hardware-test
@@ -2631,7 +2631,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Non-projective attacks**: Does the protocol extend to weak measurements or partial intercepts (not full projective)?
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 554)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 554)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** hardware-test
@@ -2641,7 +2641,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Ratio cost reduction**: The ~200k pair requirement for Phase 3 is expensive. Compressed sensing or Bayesian tomography might reduce this by an order of magnitude.
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 559)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 559)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** hardware-test
@@ -2651,7 +2651,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** The shadow effect (Z-measurement on A suppressing R_SB) remains visible but is NOT the stable ~94% from Section 4.6. In the Bell-based N-observer setup it is 8-21% and irregular with larger N.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 613)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 613)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2661,7 +2661,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** 2 Continuous measurement: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 617)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 617)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2671,7 +2671,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **The shadow grows gradually but never matches sudden measurement.**
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 622)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 622)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2681,7 +2681,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Unexpected finding:** Near-instantaneous ramps (γ_A=50, Δt≤0.01) do NOT converge to sudden measurement. They actually *increase* peak R_SB by ~36%. Continuous σ_z dephasing and projective Z-measurement are qualitatively different operations. Strong continuous dephasing creates transient correlations that projective measurement destroys.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 639)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 639)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2691,7 +2691,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Conclusion:** Observation is not a smooth limit. Projective measurement (external observation) and strong decoherence (environmental noise) have different signatures on the S-B shadow, even in the limit of infinitely fast, infinitely strong dephasing.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 645)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 645)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2701,7 +2701,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** AB never crosses in symmetric 3-qubit experiments. This is consistent with N_SCALING_BARRIER.md Section 7: crossing occurs where entanglement lives. In the star topology, initial entanglement lives in SA (Bell state), not in AB. The AB pair sees only S-mediated transferred entanglement, which requires J_SB/J_SA ≥ 1.466 (Section 4.10). With symmetric coupling (ratio = 1.0), the transfer never reaches 1/4.
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 670)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 670)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** hardware-test
@@ -2711,7 +2711,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Computable (no hardware needed)
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 550
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 550
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** hardware-test
@@ -2721,7 +2721,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Requires controlled thermal injection on hardware
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 564
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 564
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** hardware-test
@@ -2731,7 +2731,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Can the frequency-diversity explosion at n_bar > 0 be observed on superconducting qubit hardware by intentionally heating qubits (e.g., driving with a thermal microwave field)? Standard cryogenic operation holds n_bar ≈ 0; this would require deliberate thermal injection outside normal operating conditions.
 
-**Source:** `experiments/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 566
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` at commit `7bb87c72^`, line 566
 **Section:** Open Questions
 **Date:** March 30, 2026
 **Tag:** hardware-test
@@ -2759,7 +2759,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-278
 
-**Question:** **~~Is the self-similar hierarchy experimentally feasible?~~** [ANSWERED: No advantage. Hierarchy falsified March 21, 2026. Uniform chains with sacrifice-zone formula outperform hierarchical topologies. See [Scaling Curve](../experiments/SCALING_CURVE.md).]
+**Question:** **~~Is the self-similar hierarchy experimentally feasible?~~** [ANSWERED: No advantage. Hierarchy falsified March 21, 2026. Uniform chains with sacrifice-zone formula outperform hierarchical topologies. See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).]
 
 **Source:** `hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md` (line 503)
 **Section:** 10. Open Questions and Future Directions
@@ -2769,7 +2769,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-302
 
-**Question:** **PARTIAL (2026-03-19):** [Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md) identifies three conjugation operator families: uniform P1/P4, alternating M1×M2×M1 (for XY/YX terms), and non-local entangled Π (2 cases). These are candidates for Q. The explicit mapping from the 12 parity-breaking preservers onto these families has not been constructed.
+**Question:** **PARTIAL (2026-03-19):** [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md) identifies three conjugation operator families: uniform P1/P4, alternating M1×M2×M1 (for XY/YX terms), and non-local entangled Π (2 cases). These are candidates for Q. The explicit mapping from the 12 parity-breaking preservers onto these families has not been constructed.
 
 **Source:** `hypotheses/THE_OTHER_SIDE.md` (line 606)
 **Section:** 11. Open Questions
@@ -2779,7 +2779,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-313
 
-**Question:** **Finite coupled-model reading:** [Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md), J_SA=1, J_SB=2: at partner rate 0.05, both boundaries (0.2699 and 0.4735) exceed 0.25, so neither γ_A=0.25 nor γ_B=0.25 kills the connection. The matched-partner comparison is about 1.7×; roles invert past partner rate 0.17292. This does not qualify a channel-free clock.
+**Question:** **Finite coupled-model reading:** [Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md), J_SA=1, J_SB=2: at partner rate 0.05, both boundaries (0.2699 and 0.4735) exceed 0.25, so neither γ_A=0.25 nor γ_B=0.25 kills the connection. The matched-partner comparison is about 1.7×; roles invert past partner rate 0.17292. This does not qualify a channel-free clock.
 
 **Source:** `hypotheses/TIME_AS_CROSSING_RATE.md` (line 372)
 **Section:** 6.5 Open Questions (for the bridge)
@@ -2831,7 +2831,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-059
 
-**Question:** **Cockpit scaling beyond N=5:** Does the 3-observable coverage (88%) hold at N=50-100? Does n95 grow linearly or saturate for dense topologies? See [Cockpit Universality](../experiments/COCKPIT_UNIVERSALITY.md).
+**Question:** **Cockpit scaling beyond N=5:** Does the 3-observable coverage (88%) hold at N=50-100? Does n95 grow linearly or saturate for dense topologies? See [Cockpit Universality](../experiments/dynamics/COCKPIT_UNIVERSALITY.md).
 
 **Source:** `docs/WEAKNESSES_OPEN_QUESTIONS.md` (line 293)
 **Section:** Open questions
@@ -2863,7 +2863,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Heisenberg interactions and Z-dephasing only.** All results assume the standard Heisenberg coupling (XX+YY+ZZ) and uniform local Z-dephasing. Other coupling schemes (XX-only, anisotropic, long-range) and other noise models (depolarizing, amplitude damping, non-Markovian) are not tested. The COCKPIT_UNIVERSALITY baseline included depolarizing noise at N=2-4 and showed similar dimensionality, but extending depolarizing tests to N=11 is a separate task.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 283)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 283)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** scope-extension
@@ -2873,7 +2873,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Non-Markovian noise.** Does the 3-observable cockpit hold under colored noise or 1/f spectra?
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 339)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 339)
 **Section:** 6. Open questions
 **Date:** April 2, 2026
 **Tag:** scope-extension
@@ -2883,7 +2883,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Universality of edge sacrifice.** Does "sacrifice boundary qubits + optimize θ" generalize beyond Heisenberg chains?
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 345)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 345)
 **Section:** 6. Open questions
 **Date:** April 2, 2026
 **Tag:** scope-extension
@@ -2893,7 +2893,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **N-scaling of sector locking.** The SE sector has N states out of 2^N. As N grows, the "classical-but-structured" exit preserves an exponentially shrinking fraction. Does the lens protection scale?
 
-**Source:** `experiments/CUSP_LENS_CONNECTION.md` (line 153)
+**Source:** `experiments/crossing/CUSP_LENS_CONNECTION.md` (line 153)
 **Section:** Open questions
 **Date:** unknown
 **Tag:** scope-extension
@@ -2903,7 +2903,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** a) The transformation is a translation in log space. Lorentz is a rotation in (ct, x) space. Is there a deeper geometry that contains both? (A translation is a rotation with infinite radius of curvature.)
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 329)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 329)
 **Section:** 11. Open Questions
 **Date:** 2026-02-27 (revised 2026-02-28)
 **Tag:** scope-extension
@@ -2913,7 +2913,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** How does the chosen normalization limit crossings for named GHZ and W families? The retained GHZ N≥3 and W N≥4 statements concern this readout/book, not all states: the product-plus family starts at normalized l1=1. No all-state barrier or quantum/classical classification follows; see N_SCALING_BARRIER.md.
 
-**Source:** `experiments/DECOHERENCE_RELATIVITY.md` (line 346)
+**Source:** `experiments/crossing/DECOHERENCE_RELATIVITY.md` (line 346)
 **Section:** 11. Open Questions
 **Date:** 2026-02-27 (revised 2026-02-28)
 **Tag:** scope-extension
@@ -2923,7 +2923,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** What is the five-bridge taxonomy under amplitude damping?
 
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 220)
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 220)
 **Section:** 7. Open Questions (answered 2026-03-08)
 **Date:** February 18, 2026
 **Tag:** scope-extension
@@ -2934,7 +2934,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** ~~Is d-1 the right normalization for N > 2?~~ **ANSWERED**: Yes. The barrier is not a normalization error. It correctly reflects that global crossing does not occur.
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 305)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 305)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** scope-extension
@@ -2944,7 +2944,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** ~~Does the crossing pattern reproduce the entanglement graph topology for arbitrary graph states?~~ **ANSWERED (2026-03-08):** Only for Bell-type entanglement. Cluster states (|+⟩^N with CZ gates) have zero concurrence on ALL pairs, including graph edges. CZ gates create a type of entanglement that is invisible to Wootters concurrence. Since CΨ = C × Ψ and C=0 everywhere, cluster states never cross at any pair. The framework distinguishes fundamentally between Bell-type and graph-state entanglement; only the former produces crossing.
 
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 327)
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 327)
 **Section:** 8. Open Questions (Updated)
 **Date:** February 18, 2026 (updated March 8, 2026)
 **Tag:** scope-extension
@@ -2954,7 +2954,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Scaling law**: How exactly does Δt scale with J for J ≪ γ? Linear? If Δt/t = α·(J/γ), what is α? Is it state-dependent?
 
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 258)
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 258)
 **Section:** 6. Open Questions
 **Date:** 2026-03-01
 **Tag:** scope-extension
@@ -2962,9 +2962,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-168
 
-**Question:** **Connection to quantum detailed balance.** Current boundary: pure Z-dephasing assigns no bath temperature; its shifted anti-similarity is algebraic and is neither KMS nor quantum detailed balance. A thermal jump channel can carry an independently specified bath occupation and retains a spectral palindrome for the Hamiltonians F137 names, while the original Π operator is obstructed by its different local rate multiplicities. A finite-temperature operator carrying that palindrome exists, ρ ↦ X⊗N·ρ·Y⊗N for an H commuting with X⊗N and Y⊗N, without Z dephasing, with the form −L† − c and independent of the rates ([THE_ONE_SQUARE](../docs/THE_ONE_SQUARE.md) §9); it is not built from the thermal weight. For a number-conserving H, Z dephasing and a single cooling-to-heating ratio the generator's transpose is the generator of Hᵀ seen through the thermal weight, the K-twisted (Agarwal) form of detailed balance: L(H)ᵀ = Γ_β⁻¹·L(Hᵀ)·Γ_β ([PROOF_ANTILINEAR_TRIANGLE](../docs/proofs/PROOF_ANTILINEAR_TRIANGLE.md) §7). For a real H, that says nothing spectral; for an H with a flux it says that L(H) and L(H̄) share their spectrum, and composed with S_XY, without the Z dephasing, it carries the thermal palindrome beyond S_XY's class, for XXZ bonds with axial DM terms and no fields at every flux ([F137](../docs/ANALYTICAL_FORMULAS.md#f137)'s paragraph on loss and gain exchanged). For those bonds the three compose into one site-local linear element of Π's shape built from the weight, M_β(ρ) = π_β^½·Y⊗N·ρᵀ·X⊗N·π_β^½ with M_β·L·M_β⁻¹ = −L − c exactly ([KMS_DETAILED_BALANCE](../docs/KMS_DETAILED_BALANCE.md) Question 4). For site-local elements the gradient is settled: where the one-site steady-state ratio differs across a hopping bond no site-local element of Π's shape exists, and where it is the same the element, weighted by that steady state, extends to X or Y dephasing ([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md)). Where S_XY reflects across a temperature gradient (XXZ bonds without fields at any rates; with a flux a gradient can break the pairing itself) an element exists, since L is real in the Pauli basis and every matrix is similar to its transpose ([PROOF_PALINDROME_TWO_END_COUNT](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) §(f8)), and it is at least as far from a product, in operator Schmidt rank, as the steady state across every cut, which across the gradient along a hopping bond is no product over the sites ([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md), the Z corner). Each such element defines a similarity of L onto its transpose, Γ = E·S_XY⁻¹·T (T the transpose ρ ↦ ρᵀ in the computational basis) with Lᵀ = Γ⁻¹LΓ and Γ(I) ∝ ρ_ss; for M_β it is the thermal weight Γ_β, up to the sign (−1)^N. On the two-site chain of that finding, at its one rate point γ↓ = (3, 2), γ↑ = (1, 1), J = 1, and without ZZ, no weight by the steady state is such a similarity (from the left or the right, exact; split symmetrically, numerical). There, with "with ZZ" meaning Δ = 1, no element that keeps the coherence order d = n_ket − n_bra ([THE_ONE_SQUARE](../docs/THE_ONE_SQUARE.md) §10), without ZZ or with it, nor one that reverses it, has operator Schmidt rank 4 across the cut, the steady state's rank there (exact); with ZZ none reverses it at all, L on the order-1 sector sharing no eigenvalue with its conjugate (exact). One that keeps it reaches 5, without ZZ (numerical) ([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md), finding 1). What stays open is the same tie outside the bonds whose transpose is X⊗N·H·X⊗N, whether an element exists where the spectrum pairs and none of S_XY, M_β or F137's chain carries it (where L is diagonalizable, a spectrum that pairs with multiplicities already gives one, two diagonalizable matrices with one spectrum being similar; under cooling alone, with no heating and so no gradient, a triangle of XY bonds cooled at unequal rates, with a flux π/2 and fields, has points where none exists, [THE_PALINDROME_WITHOUT_A_CARRIER](../experiments/THE_PALINDROME_WITHOUT_A_CARRIER.md), numerical); at the two-site rate point the least Schmidt rank of an element that mixes the coherence orders, whether one that reverses them reaches 5 without ZZ, whether one that keeps them reaches 5 with ZZ, an exact element of rank 5 and why five in words (where rank 4 is refused is known: the rank-4 shape is admitted by the sector d = 0 alone, by d ≥ 0 alone and by d ≤ 0 alone, and refused by d ∈ {0, +1, −1}, the one-lit sectors together with d = 0, in both classes without ZZ and for elements keeping d with ZZ at Δ = 1, the refusals exact in the witness, the admissions of d = 0 and d ≥ 0 exact through the stage-A route over ℚ(i) and that of d ≤ 0 the witness's evidence at two primes; the classical two-bit chain with the same baths and the hop 10 ↔ 01 as a symmetric rate, an irreversible chain with a cycle current, has a transposer of Schmidt rank 2, its steady state's rank, so classically the cycle forces nothing beyond the state); the least rank at ZZ strengths other than Δ = 1, at other rates and beyond two sites; and whether Roberts et al.'s hidden time reversal is M_β read in the doubled space.
+**Question:** **Connection to quantum detailed balance.** Current boundary: pure Z-dephasing assigns no bath temperature; its shifted anti-similarity is algebraic and is neither KMS nor quantum detailed balance. A thermal jump channel can carry an independently specified bath occupation and retains a spectral palindrome for the Hamiltonians F137 names, while the original Π operator is obstructed by its different local rate multiplicities. A finite-temperature operator carrying that palindrome exists, ρ ↦ X⊗N·ρ·Y⊗N for an H commuting with X⊗N and Y⊗N, without Z dephasing, with the form −L† − c and independent of the rates ([THE_ONE_SQUARE](../docs/THE_ONE_SQUARE.md) §9); it is not built from the thermal weight. For a number-conserving H, Z dephasing and a single cooling-to-heating ratio the generator's transpose is the generator of Hᵀ seen through the thermal weight, the K-twisted (Agarwal) form of detailed balance: L(H)ᵀ = Γ_β⁻¹·L(Hᵀ)·Γ_β ([PROOF_ANTILINEAR_TRIANGLE](../docs/proofs/PROOF_ANTILINEAR_TRIANGLE.md) §7). For a real H, that says nothing spectral; for an H with a flux it says that L(H) and L(H̄) share their spectrum, and composed with S_XY, without the Z dephasing, it carries the thermal palindrome beyond S_XY's class, for XXZ bonds with axial DM terms and no fields at every flux ([F137](../docs/ANALYTICAL_FORMULAS.md#f137)'s paragraph on loss and gain exchanged). For those bonds the three compose into one site-local linear element of Π's shape built from the weight, M_β(ρ) = π_β^½·Y⊗N·ρᵀ·X⊗N·π_β^½ with M_β·L·M_β⁻¹ = −L − c exactly ([KMS_DETAILED_BALANCE](../docs/KMS_DETAILED_BALANCE.md) Question 4). For site-local elements the gradient is settled: where the one-site steady-state ratio differs across a hopping bond no site-local element of Π's shape exists, and where it is the same the element, weighted by that steady state, extends to X or Y dephasing ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md)). Where S_XY reflects across a temperature gradient (XXZ bonds without fields at any rates; with a flux a gradient can break the pairing itself) an element exists, since L is real in the Pauli basis and every matrix is similar to its transpose ([PROOF_PALINDROME_TWO_END_COUNT](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) §(f8)), and it is at least as far from a product, in operator Schmidt rank, as the steady state across every cut, which across the gradient along a hopping bond is no product over the sites ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md), the Z corner). Each such element defines a similarity of L onto its transpose, Γ = E·S_XY⁻¹·T (T the transpose ρ ↦ ρᵀ in the computational basis) with Lᵀ = Γ⁻¹LΓ and Γ(I) ∝ ρ_ss; for M_β it is the thermal weight Γ_β, up to the sign (−1)^N. On the two-site chain of that finding, at its one rate point γ↓ = (3, 2), γ↑ = (1, 1), J = 1, and without ZZ, no weight by the steady state is such a similarity (from the left or the right, exact; split symmetrically, numerical). There, with "with ZZ" meaning Δ = 1, no element that keeps the coherence order d = n_ket − n_bra ([THE_ONE_SQUARE](../docs/THE_ONE_SQUARE.md) §10), without ZZ or with it, nor one that reverses it, has operator Schmidt rank 4 across the cut, the steady state's rank there (exact); with ZZ none reverses it at all, L on the order-1 sector sharing no eigenvalue with its conjugate (exact). One that keeps it reaches 5, without ZZ (numerical) ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md), finding 1). What stays open is the same tie outside the bonds whose transpose is X⊗N·H·X⊗N, whether an element exists where the spectrum pairs and none of S_XY, M_β or F137's chain carries it (where L is diagonalizable, a spectrum that pairs with multiplicities already gives one, two diagonalizable matrices with one spectrum being similar; under cooling alone, with no heating and so no gradient, a triangle of XY bonds cooled at unequal rates, with a flux π/2 and fields, has points where none exists, [THE_PALINDROME_WITHOUT_A_CARRIER](../experiments/mirror/THE_PALINDROME_WITHOUT_A_CARRIER.md), numerical); at the two-site rate point the least Schmidt rank of an element that mixes the coherence orders, whether one that reverses them reaches 5 without ZZ, whether one that keeps them reaches 5 with ZZ, an exact element of rank 5 and why five in words (where rank 4 is refused is known: the rank-4 shape is admitted by the sector d = 0 alone, by d ≥ 0 alone and by d ≤ 0 alone, and refused by d ∈ {0, +1, −1}, the one-lit sectors together with d = 0, in both classes without ZZ and for elements keeping d with ZZ at Δ = 1, the refusals exact in the witness, the admissions of d = 0 and d ≥ 0 exact through the stage-A route over ℚ(i) and that of d ≤ 0 the witness's evidence at two primes; the classical two-bit chain with the same baths and the hop 10 ↔ 01 as a symmetric rate, an irreversible chain with a cycle current, has a transposer of Schmidt rank 2, its steady state's rank, so classically the cycle forces nothing beyond the state); the least rank at ZZ strengths other than Δ = 1, at other rates and beyond two sites; and whether Roberts et al.'s hidden time reversal is M_β read in the doubled space.
 
-**Source:** `docs/KMS_DETAILED_BALANCE.md` (current boundary) + `experiments/PI_AS_TIME_REVERSAL.md` (original question)
+**Source:** `docs/KMS_DETAILED_BALANCE.md` (current boundary) + `experiments/mirror/PI_AS_TIME_REVERSAL.md` (original question)
 **Section:** 6. Open Questions
 **Date:** March 19, 2026
 **Tag:** scope-extension
@@ -2972,9 +2972,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-170
 
-**Question:** **Depolarizing noise.** ANSWERED (March 19, 2026). The palindrome breaks because depolarizing noise splits {I,X,Y,Z} into 1 immune and 3 decaying (1:3), making bijective mirroring impossible. The error is at least (2/3)Sγ, and exactly that when ad_H has an eigenvector traceless on every site, for example a global Pauli string with no identity letter commuting with H (F5). The future is exponentially larger than the past: ratio = (1/3)^N per site. No threshold exists in the Z-deph to depol interpolation. See [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md).
+**Question:** **Depolarizing noise.** ANSWERED (March 19, 2026). The palindrome breaks because depolarizing noise splits {I,X,Y,Z} into 1 immune and 3 decaying (1:3), making bijective mirroring impossible. The error is at least (2/3)Sγ, and exactly that when ad_H has an eigenvector traceless on every site, for example a global Pauli string with no identity letter commuting with H (F5). The future is exponentially larger than the past: ratio = (1/3)^N per site. No threshold exists in the Z-deph to depol interpolation. See [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md).
 
-**Source:** `experiments/PI_AS_TIME_REVERSAL.md` (line 347)
+**Source:** `experiments/mirror/PI_AS_TIME_REVERSAL.md` (line 347)
 **Section:** 6. Open Questions
 **Date:** March 19, 2026
 **Tag:** scope-extension
@@ -2984,7 +2984,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Stealth zone narrowing**: Can additional controlled operations (beyond depolarization) shrink the 35° stealth zone?
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 557)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 557)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** scope-extension
@@ -2994,7 +2994,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Different noise models**: The analysis assumes depolarizing noise. Amplitude damping or non-Markovian channels may change the stealth angle structure.
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 562)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 562)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** scope-extension
@@ -3002,9 +3002,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-221
 
-**Question:** **ANSWERED (2026-03-08):** The relationship is non-monotonic, not a simple threshold. Two separate crossing windows exist for parametric Bell states; a dead zone lies between them. The minimum C_SA(0) depends on coupling strength J_SB. See [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) Section 8, Q4.
+**Question:** **ANSWERED (2026-03-08):** The relationship is non-monotonic, not a simple threshold. Two separate crossing windows exist for parametric Bell states; a dead zone lies between them. The minimum C_SA(0) depends on coupling strength J_SB. See [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) Section 8, Q4.
 
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 305)
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 305)
 **Section:** 6. Open Questions
 **Date:** February 18, 2026
 **Tag:** scope-extension
@@ -3012,9 +3012,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-231
 
-**Question:** How does the pair asymmetry (excited unevenly within a palindromic pair) relate to channel directionality? If mode A→B excites the "slow" partner while B→A excites the "fast" partner, the channel would be directional. This connects to the push/pull principle in the [Scaling Curve](../experiments/SCALING_CURVE.md).
+**Question:** How does the pair asymmetry (excited unevenly within a palindromic pair) relate to channel directionality? If mode A→B excites the "slow" partner while B→A excites the "fast" partner, the channel would be directional. This connects to the push/pull principle in the [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).
 
-**Source:** `experiments/XOR_SPACE.md` (line 258)
+**Source:** `experiments/spectral/XOR_SPACE.md` (line 258)
 **Section:** Open Question
 **Date:** March 16, 2026 (updated March 18, 2026)
 **Tag:** scope-extension
@@ -3116,7 +3116,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** "The Mandelbrot substitution u = C(Ψ + R) maps the iteration to z² + c. But what does u mean physically?"
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 368)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 368)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** interpretation
@@ -3126,7 +3126,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Is the "memory" interpretation of C correct?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 235)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 235)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** interpretation
@@ -3281,7 +3281,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **The Bures path-metric coefficient has a fragile coordinate-shape second derivative.** The displayed `S_CΨ` applies two derivatives to sparse, nonmonotone path data. Can dense sampling and explicit monotone-branch handling stabilize this path-coordinate proxy? It is not Gaussian or intrinsic curvature.
 
-**Source:** `experiments/COCKPIT_UNIVERSALITY.md` (line 325)
+**Source:** `experiments/dynamics/COCKPIT_UNIVERSALITY.md` (line 325)
 **Section:** 5. Limitations and caveats
 **Date:** April 2, 2026
 **Tag:** closed-form
@@ -3291,7 +3291,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Active Weakness #4 (the natural variable u): REFORMULATED
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 366)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 366)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 **Tag:** closed-form
@@ -3299,9 +3299,9 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-122
 
-**Question:** **Closed form for inner positions: topology-dependent (partially resolved).** d_real(2) differs between topologies (Chain=14, Star=16, Complete=36 at N=4). No universal formula exists for k ≥ 2. The weight-2 kernel vectors transform under mixed S_N representations, not the trivial representation as at k=1. See [Weight-2 Kernel](../experiments/WEIGHT2_KERNEL.md).
+**Question:** **Closed form for inner positions: topology-dependent (partially resolved).** d_real(2) differs between topologies (Chain=14, Star=16, Complete=36 at N=4). No universal formula exists for k ≥ 2. The weight-2 kernel vectors transform under mixed S_N representations, not the trivial representation as at k=1. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
 
-**Source:** `experiments/DEGENERACY_PALINDROME.md` (line 394)
+**Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 394)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** closed-form
@@ -3311,7 +3311,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** What happens with complex numbers in the formula?
 
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 305)
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 305)
 **Section:** Open Questions
 **Date:** 2026-01-30
 **Tag:** closed-form
@@ -3321,7 +3321,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** 5 Threshold formula: ANSWERED
 
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 683)
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 683)
 **Section:** 8. Open Questions (partially answered 2026-03-07)
 **Date:** March 4, 2026 (updated March 8, 2026)
 **Tag:** closed-form
@@ -3343,7 +3343,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **The far_edge control class is not informative for the cockpit claim.** As discussed in Section 6, the sanity gates allow far_edge pairs to be analyzed but their reported coverage is not a measurement of the cockpit framework's relevant scope. Future iterations of the gates should make this distinction explicit at the pipeline level rather than at the documentation level.
 
-**Source:** `experiments/COCKPIT_SCALING.md` (line 289)
+**Source:** `experiments/dynamics/COCKPIT_SCALING.md` (line 289)
 **Section:** 10. Limitations
 **Date:** April 7, 2026
 **Tag:** methodology
@@ -3353,7 +3353,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Boundary states between sheets.** A state with both high CΨ on one pair (approaching 1/4) and slow-mode overlap might straddle the two exits. Two-excitation states with one high-concurrence pair are candidates.
 
-**Source:** `experiments/CUSP_LENS_CONNECTION.md` (line 151)
+**Source:** `experiments/crossing/CUSP_LENS_CONNECTION.md` (line 151)
 **Section:** Open questions
 **Date:** unknown
 **Tag:** methodology
@@ -3363,7 +3363,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** **Multi-qubit**: Does the protocol scale to N-pair collective attacks?
 
-**Source:** `experiments/QKD_EAVESDROPPING_FORENSICS.md` (line 556)
+**Source:** `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` (line 556)
 **Section:** 14. Open Questions
 **Date:** 2026-02-25
 **Tag:** methodology
@@ -3373,7 +3373,7 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 **Question:** Is there a way to define "observer-accessible information" within the Lindblad framework and show it respects the ¼ bound?
 
-**Source:** `experiments/SIMULATION_EVIDENCE.md` (line 171)
+**Source:** `experiments/crossing/SIMULATION_EVIDENCE.md` (line 171)
 **Section:** Open Questions
 **Date:** 2026-02-07 (updated 2026-02-18)
 **Tag:** methodology
@@ -3480,41 +3480,41 @@ Files scanned and entry counts:
 | `docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md` | 0 |
 | `docs/proofs/derivations/D10_W1_DISPERSION.md` | 0 |
 | `docs/proofs/derivations/README.md` | 0 |
-| `experiments/ABSORPTION_THEOREM_DISCOVERY.md` | 0 |
-| `experiments/ALGEBRAIC_EXPLORATION.md` | 0 |
-| `experiments/ANALYTICAL_SPECTRUM.md` | 0 |
-| `experiments/BEER_LAMBERT_BREAKDOWN.md` | 0 |
-| `experiments/BORN_RULE_MIRROR.md` | 0 |
-| `experiments/BORN_RULE_SHADOW.md` | 0 |
-| `experiments/BOUNDARY_NAVIGATION.md` | 0 |
-| `experiments/BRIDGE_CLOSURE.md` | 0 |
-| `experiments/BRIDGE_FINGERPRINTS.md` | 0 |
-| `experiments/BURES_DEGENERACY.md` | 0 |
-| `experiments/CAVITY_MODES_FORMULA.md` | 0 |
-| `experiments/CAVITY_MODE_LOCALIZATION.md` | 0 |
-| `experiments/CHAIN_SELECTION_TEST.md` | 3 |
-| `experiments/COCKPIT_SCALING.md` | 6 |
-| `experiments/COCKPIT_UNIVERSALITY.md` | 9 |
-| `experiments/COHERENCE_DENSITY.md` | 0 |
-| `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` | 8 |
-| `experiments/CROSSING_TAXONOMY.md` | 0 |
-| `experiments/CUSP_LENS_CONNECTION.md` | 3 |
-| `experiments/DECOHERENCE_RELATIVITY.md` | 4 |
-| `experiments/DEGENERACY_PALINDROME.md` | 6 |
-| `experiments/DEPOLARIZING_PALINDROME.md` | 0 |
-| `experiments/DNA_BASE_PAIRING.md` | 0 |
-| `experiments/DWELL_PREFACTOR_FROM_WEIGHTS.md` | 0 |
-| `experiments/DWELL_PREFACTOR_GENERALIZED.md` | 0 |
-| `experiments/DYAD_EXPERIMENT.md` | 5 |
-| `experiments/DYNAMIC_ENTANGLEMENT.md` | 1 |
-| `experiments/DYNAMIC_FIXED_POINTS.md` | 0 |
-| `experiments/ENTROPY_PRODUCTION.md` | 0 |
-| `experiments/ERROR_CORRECTION_PALINDROME.md` | 0 |
-| `experiments/FACTOR_TWO_STANDING_WAVES.md` | 0 |
+| `experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md` | 0 |
+| `experiments/crossing/ALGEBRAIC_EXPLORATION.md` | 0 |
+| `experiments/spectral/ANALYTICAL_SPECTRUM.md` | 0 |
+| `experiments/dynamics/BEER_LAMBERT_BREAKDOWN.md` | 0 |
+| `experiments/foundations/BORN_RULE_MIRROR.md` | 0 |
+| `experiments/foundations/BORN_RULE_SHADOW.md` | 0 |
+| `experiments/crossing/BOUNDARY_NAVIGATION.md` | 0 |
+| `experiments/crossing/BRIDGE_CLOSURE.md` | 0 |
+| `experiments/crossing/BRIDGE_FINGERPRINTS.md` | 0 |
+| `experiments/crossing/BURES_DEGENERACY.md` | 0 |
+| `experiments/dynamics/CAVITY_MODES_FORMULA.md` | 0 |
+| `experiments/dynamics/CAVITY_MODE_LOCALIZATION.md` | 0 |
+| `experiments/dynamics/CHAIN_SELECTION_TEST.md` | 3 |
+| `experiments/dynamics/COCKPIT_SCALING.md` | 6 |
+| `experiments/dynamics/COCKPIT_UNIVERSALITY.md` | 9 |
+| `experiments/crossing/COHERENCE_DENSITY.md` | 0 |
+| `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` | 8 |
+| `experiments/crossing/CROSSING_TAXONOMY.md` | 0 |
+| `experiments/crossing/CUSP_LENS_CONNECTION.md` | 3 |
+| `experiments/crossing/DECOHERENCE_RELATIVITY.md` | 4 |
+| `experiments/spectral/DEGENERACY_PALINDROME.md` | 6 |
+| `experiments/mirror/DEPOLARIZING_PALINDROME.md` | 0 |
+| `experiments/substrates/DNA_BASE_PAIRING.md` | 0 |
+| `experiments/crossing/DWELL_PREFACTOR_FROM_WEIGHTS.md` | 0 |
+| `experiments/crossing/DWELL_PREFACTOR_GENERALIZED.md` | 0 |
+| `experiments/foundations/DYAD_EXPERIMENT.md` | 5 |
+| `experiments/crossing/DYNAMIC_ENTANGLEMENT.md` | 1 |
+| `experiments/crossing/DYNAMIC_FIXED_POINTS.md` | 0 |
+| `experiments/foundations/ENTROPY_PRODUCTION.md` | 0 |
+| `experiments/mirror/ERROR_CORRECTION_PALINDROME.md` | 0 |
+| `experiments/mirror/FACTOR_TWO_STANDING_WAVES.md` | 0 |
 | `experiments/hardware/FIXED_POINT_SHADOW.md` | 0 |
-| `experiments/GAMMA_AS_SIGNAL.md` | 0 |
-| `experiments/GAMMA_CONTROL.md` | 0 |
-| `experiments/GRAVITATIONAL_INVARIANCE.md` | 0 |
+| `experiments/gamma/GAMMA_AS_SIGNAL.md` | 0 |
+| `experiments/gamma/GAMMA_CONTROL.md` | 0 |
+| `experiments/crossing/GRAVITATIONAL_INVARIANCE.md` | 0 |
 | `experiments/HYDROGEN_BOND_QUBIT.md` | 5 |
 | `experiments/hardware/IBM_ABSORPTION_THEOREM.md` | 0 |
 | `experiments/hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md` | 0 |
@@ -3522,69 +3522,69 @@ Files scanned and entry counts:
 | `experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md` | 0 |
 | `experiments/hardware/IBM_RUN3_PALINDROME.md` | 0 |
 | `experiments/hardware/IBM_CONCENTRATOR.md` | 0 |
-| `experiments/INFORMATION_GEOMETRY.md` | 0 |
-| `experiments/K_DOSIMETRY.md` | 0 |
-| `experiments/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md` | 0 |
-| `experiments/MANDELBROT_CONNECTION.md` | 0 |
-| `experiments/MATHEMATICAL_FINDINGS.md` | 6 |
-| `experiments/METRIC_DISCRIMINATION.md` | 0 |
-| `experiments/MINIMUM_CROSSING_ENERGY.md` | 0 |
-| `experiments/N5_OPTIMAL_CAVITY_SIZE.md` | 0 |
-| `experiments/NEURAL_GAMMA_CAVITY.md` | 0 |
-| `experiments/NOISE_ROBUSTNESS.md` | 8 |
-| `experiments/NON_HEISENBERG_PALINDROME.md` | 0 |
-| `experiments/NO_SIGNALLING_BOUNDARY.md` | 0 |
-| `experiments/N_INFINITY_PALINDROME.md` | 0 |
-| `experiments/N_SCALING_BARRIER.md` | 6 |
-| `experiments/OBSERVER_DEPENDENT_CROSSING.md` | 3 |
-| `experiments/OBSERVER_DEPENDENT_VISIBILITY.md` | 0 |
-| `experiments/OBSERVER_GRAVITY_BRIDGE.md` | 6 |
-| `experiments/OPERATOR_FEEDBACK.md` | 0 |
-| `experiments/OPTICAL_CAVITY_ANALYSIS.md` | 0 |
-| `experiments/OPTIMAL_QST_ENCODING.md` | 0 |
-| `experiments/ORPHANED_RESULTS.md` | 1 |
-| `experiments/PI_AS_TIME_REVERSAL.md` | 4 |
-| `experiments/PI_OPERATOR_ENTANGLEMENT.md` | 0 |
-| `experiments/PRIMORDIAL_QUBIT_ALGEBRA.md` | 0 |
-| `experiments/PRIMORDIAL_SUPERALGEBRA_CAVITY.md` | 0 |
+| `experiments/crossing/INFORMATION_GEOMETRY.md` | 0 |
+| `experiments/gamma/K_DOSIMETRY.md` | 0 |
+| `experiments/crossing/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md` | 0 |
+| `experiments/crossing/MANDELBROT_CONNECTION.md` | 0 |
+| `experiments/foundations/MATHEMATICAL_FINDINGS.md` | 6 |
+| `experiments/crossing/METRIC_DISCRIMINATION.md` | 0 |
+| `experiments/crossing/MINIMUM_CROSSING_ENERGY.md` | 0 |
+| `experiments/dynamics/N5_OPTIMAL_CAVITY_SIZE.md` | 0 |
+| `experiments/substrates/NEURAL_GAMMA_CAVITY.md` | 0 |
+| `experiments/crossing/NOISE_ROBUSTNESS.md` | 8 |
+| `experiments/mirror/NON_HEISENBERG_PALINDROME.md` | 0 |
+| `experiments/crossing/NO_SIGNALLING_BOUNDARY.md` | 0 |
+| `experiments/mirror/N_INFINITY_PALINDROME.md` | 0 |
+| `experiments/crossing/N_SCALING_BARRIER.md` | 6 |
+| `experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md` | 3 |
+| `experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md` | 0 |
+| `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` | 6 |
+| `experiments/crossing/OPERATOR_FEEDBACK.md` | 0 |
+| `experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md` | 0 |
+| `experiments/dynamics/OPTIMAL_QST_ENCODING.md` | 0 |
+| `experiments/crossing/ORPHANED_RESULTS.md` | 1 |
+| `experiments/mirror/PI_AS_TIME_REVERSAL.md` | 4 |
+| `experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md` | 0 |
+| `experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md` | 0 |
+| `experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md` | 0 |
 | `experiments/PROTON_WATER_CHAIN.md` | 0 |
-| `experiments/PT_SYMMETRY_ANALYSIS.md` | 0 |
-| `experiments/QKD_EAVESDROPPING_FORENSICS.md` | 6 |
-| `experiments/QST_BRIDGE.md` | 1 |
-| `experiments/QUANTUM_SONAR.md` | 0 |
-| `experiments/RANDOM_MATRIX_THEORY.md` | 0 |
+| `experiments/mirror/PT_SYMMETRY_ANALYSIS.md` | 0 |
+| `experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md` | 6 |
+| `experiments/dynamics/QST_BRIDGE.md` | 1 |
+| `experiments/dynamics/QUANTUM_SONAR.md` | 0 |
+| `experiments/spectral/RANDOM_MATRIX_THEORY.md` | 0 |
 | `experiments/README.md` | 0 |
-| `experiments/RELAY_PROTOCOL.md` | 0 |
+| `experiments/dynamics/RELAY_PROTOCOL.md` | 0 |
 | `experiments/hardware/RESIDUAL_ANALYSIS.md` | 0 |
-| `experiments/RESONANT_RETURN.md` | 0 |
-| `experiments/CONCENTRATOR_GEOMETRY.md` | 5 |
-| `experiments/CONCENTRATOR_MAPPING.md` | 0 |
-| `experiments/CONCENTRATOR_OPTICS.md` | 0 |
-| `experiments/SCALING_CURVE.md` | 0 |
-| `experiments/SIGNAL_ANALYSIS_SCALING.md` | 0 |
-| `experiments/SIGNAL_PROCESSING_VIEW.md` | 0 |
-| `experiments/SIMULATION_EVIDENCE.md` | 3 |
-| `experiments/SPECTRAL_FORM_FACTOR.md` | 0 |
-| `experiments/STANDING_WAVE_ANALYSIS.md` | 0 |
-| `experiments/STANDING_WAVE_TWO_OBSERVERS.md` | 0 |
-| `experiments/STAR_TOPOLOGY_OBSERVERS.md` | 25 |
-| `experiments/STRUCTURAL_CARTOGRAPHY.md` | 5 |
-| `experiments/SUBSYSTEM_CROSSING.md` | 5 |
-| `experiments/TEMPORAL_SACRIFICE.md` | 0 |
-| `experiments/THERMAL_BLACKBODY.md` | 0 |
-| `experiments/THERMAL_BREAKING.md` | 8 |
-| `experiments/THETA_PALINDROME_ECHO.md` | 0 |
-| `experiments/THETA_PC_ANALYSIS.md` | 0 |
-| `experiments/TOPOLOGICAL_EDGE_MODES.md` | 0 |
-| `experiments/TRAPPED_LIGHT_LOCALIZATION.md` | 0 |
-| `experiments/UNIVERSAL_QUANTUM_LIFETIME.md` | 0 |
-| `experiments/VEFFECT_CAVITY_MODES.md` | 0 |
-| `experiments/V_EFFECT_PALINDROME.md` | 0 |
-| `experiments/WEIGHT2_KERNEL.md` | 0 |
-| `experiments/WHATS_INSIDE_THE_WINDOWS.md` | 1 |
-| `experiments/WHEN_PSI_MATTERS.md` | 0 |
-| `experiments/WHY_THE_SUM.md` | 0 |
-| `experiments/XOR_SPACE.md` | 1 |
+| `experiments/gamma/RESONANT_RETURN.md` | 0 |
+| `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` | 5 |
+| `experiments/dynamics/CONCENTRATOR_MAPPING.md` | 0 |
+| `experiments/dynamics/CONCENTRATOR_OPTICS.md` | 0 |
+| `experiments/dynamics/SCALING_CURVE.md` | 0 |
+| `experiments/dynamics/SIGNAL_ANALYSIS_SCALING.md` | 0 |
+| `experiments/spectral/SIGNAL_PROCESSING_VIEW.md` | 0 |
+| `experiments/crossing/SIMULATION_EVIDENCE.md` | 3 |
+| `experiments/spectral/SPECTRAL_FORM_FACTOR.md` | 0 |
+| `experiments/dynamics/STANDING_WAVE_ANALYSIS.md` | 0 |
+| `experiments/foundations/STANDING_WAVE_TWO_OBSERVERS.md` | 0 |
+| `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` | 25 |
+| `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` | 5 |
+| `experiments/crossing/SUBSYSTEM_CROSSING.md` | 5 |
+| `experiments/crossing/TEMPORAL_SACRIFICE.md` | 0 |
+| `experiments/spectral/THERMAL_BLACKBODY.md` | 0 |
+| `experiments/spectral/THERMAL_BREAKING.md` | 8 |
+| `experiments/crossing/THETA_PALINDROME_ECHO.md` | 0 |
+| `experiments/crossing/THETA_PC_ANALYSIS.md` | 0 |
+| `experiments/spectral/TOPOLOGICAL_EDGE_MODES.md` | 0 |
+| `experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md` | 0 |
+| `experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md` | 0 |
+| `experiments/spectral/VEFFECT_CAVITY_MODES.md` | 0 |
+| `experiments/mirror/V_EFFECT_PALINDROME.md` | 0 |
+| `experiments/spectral/WEIGHT2_KERNEL.md` | 0 |
+| `experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md` | 1 |
+| `experiments/crossing/WHEN_PSI_MATTERS.md` | 0 |
+| `experiments/foundations/WHY_THE_SUM.md` | 0 |
+| `experiments/spectral/XOR_SPACE.md` | 1 |
 | `hypotheses/BRIDGE_PROTOCOL.md` | 13 |
 | `hypotheses/COMPLEXITY_THRESHOLD.md` | 0 |
 | `hypotheses/ENERGY_PARTITION.md` | 7 |

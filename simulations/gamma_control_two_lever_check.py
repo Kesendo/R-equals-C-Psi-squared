@@ -1,4 +1,4 @@
-"""Gate for experiments/GAMMA_CONTROL.md (the 2026-08-23 two-lever repair).
+"""Gate for experiments/gamma/GAMMA_CONTROL.md (the 2026-08-23 two-lever repair).
 
 Recomputes, through the committed N=5 primitives in mediator_bridge.py,
 every number the repaired page's tables assert: the eight March profiles

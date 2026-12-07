@@ -9,7 +9,7 @@ super-operator + ρ_cc partial-trace machinery used by:
   - f89_vac_se_parseval_closed.py
   - f89_path6_full_chain.py
 
-See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` for derivation context.
+See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` for derivation context.
 """
 
 from __future__ import annotations

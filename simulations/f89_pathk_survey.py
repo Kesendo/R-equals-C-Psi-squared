@@ -1,7 +1,7 @@
 """F89-(k) survey: multi-exponential closed-form derivation across path-k=2..5.
 
 Bond-isolate verification + populated mode-group survey for path-k blocks at
-N=7. See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-k survey" for
+N=7. See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-k survey" for
 the result table and structural interpretation (path-3 privileged via
 DE-self-symmetric Hamming complement at N_block=4).
 """

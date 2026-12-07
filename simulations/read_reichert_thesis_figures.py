@@ -14,7 +14,7 @@ images, and a third holds the thesis's own refit of the same data:
 Usage: python simulations/read_reichert_thesis_figures.py PATH/TO/Dissertation_SimonReichert_PDFA.pdf \
            > data/reichert2024_sodium_agarose/reader_output.txt
 The PDF is not in the repository; the data files this writes are, under data/reichert2024_sodium_agarose/, read by
-experiments/SODIUM_ONE_POOL_OR_MORE.md through simulations/sodium_one_pool_or_more.py (Parts 9 and 10). Each axis is
+experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md through simulations/sodium_one_pool_or_more.py (Parts 9 and 10). Each axis is
 calibrated by a straight line through its tick marks, whose positions the path's own tick segments give; the
 residuals of that line and the coordinate quantum of the figure's content stream are printed.
 """

@@ -3,7 +3,7 @@ namespace RCPsiSquared.Core.Resonance;
 /// <summary>The F86 envelope max_t |K_b(Q, t)| read off a seed t-grid and refined in continuous t.
 ///
 /// <para>F86's Q_peak is the peak of the ENVELOPE, argmax_Q max_t |K_b(Q, t)| (the origin,
-/// <c>experiments/Q_SCALE_THREE_BANDS.md</c> Result 4, takes the maximum over t; a fixed-t slice
+/// <c>experiments/gamma/Q_SCALE_THREE_BANDS.md</c> Result 4, takes the maximum over t; a fixed-t slice
 /// is a different observable). A grid maximum alone is not that envelope: it reads the fixed-t
 /// slice K_b(Q, t_j) at the winning grid point t_j, and its Q_peak sits off the envelope's by
 /// s·(t_j − t*), linear in the distance of the true maximiser t* from the grid point, where

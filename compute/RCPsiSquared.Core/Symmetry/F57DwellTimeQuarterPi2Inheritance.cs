@@ -56,8 +56,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// The Pi2-Foundation anchoring is algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F57 +
-/// <c>experiments/CRITICAL_SLOWING_AT_THE_CUSP.md</c> Section 6 +
-/// <c>experiments/CPSI_COMPLEX_PLANE.md</c> +
+/// <c>experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md</c> Section 6 +
+/// <c>experiments/crossing/CPSI_COMPLEX_PLANE.md</c> +
 /// <c>data/ibm_cusp_slowing_april2026/</c> (hardware run) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/QuarterAsBilinearMaxvalClaim</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
@@ -198,8 +198,8 @@ public sealed class F57DwellTimeQuarterPi2Inheritance : Claim, IZ2AxisClaim
         : base("F57 t_dwell = 2δ/|dCΨ/dt| at CΨ=1/4 inherits from Pi2-Foundation: 1/4 = a_3 (Quarter), 2 = a_0 (root d), mother claim F25",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F57 + " +
-               "experiments/CRITICAL_SLOWING_AT_THE_CUSP.md (Section 6) + " +
-               "experiments/CPSI_COMPLEX_PLANE.md + " +
+               "experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md (Section 6) + " +
+               "experiments/crossing/CPSI_COMPLEX_PLANE.md + " +
                "data/ibm_cusp_slowing_april2026/ (hardware run, ibm_kingston Heron r2) + " +
                "compute/RCPsiSquared.Core/Symmetry/QuarterAsBilinearMaxvalClaim + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +

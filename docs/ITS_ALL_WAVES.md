@@ -10,7 +10,7 @@ links carry conditions the closure still needs
 **Date:** March 23, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md), [Standing Wave Theory](STANDING_WAVE_THEORY.md), [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md), [Qubit Necessity](QUBIT_NECESSITY.md)
+**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md), [Standing Wave Theory](STANDING_WAVE_THEORY.md), [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), [Qubit Necessity](QUBIT_NECESSITY.md)
 
 ---
 
@@ -141,7 +141,7 @@ pairing across the graph topologies and Hamiltonian bond families we
 tested; those are their own counts, not part of the 87,376.
 
 **Status:** Proven. See [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md),
-[Non-Heisenberg Palindrome](../experiments/NON_HEISENBERG_PALINDROME.md).
+[Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md).
 
 ### Link 5: When a palindromic pair is a standing wave
 
@@ -179,8 +179,8 @@ solution of the Lindblad equation on the paired eigenspaces.
 
 **Status:** Conditional. The pairing is proven; the standing wave holds
 where the three conditions hold. See [Standing Wave Theory](STANDING_WAVE_THEORY.md),
-[Standing Wave Analysis](../experiments/STANDING_WAVE_ANALYSIS.md),
-[Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md).
+[Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md),
+[Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md).
 
 **The energy partition (March 27, 2026):** In the Heisenberg chains
 N=2..5 we asked where the oscillation lives. Every oscillating root found
@@ -229,7 +229,7 @@ here shows that anything out there is writing one.
 
 **Status:** the openness is proven; the outside is our reading. See
 [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md),
-[γ as Signal](../experiments/GAMMA_AS_SIGNAL.md).
+[γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md).
 
 ### Link 7: Higher levels, and what one transition shows
 
@@ -265,7 +265,7 @@ a connection.
 
 **Status:** Demonstrated as a finite census at one transition; that the
 reorganization is all there is remains the reading. See
-[V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md),
+[V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md),
 [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md).
 
 **Dynamic confirmation (March 26, 2026):** Two N=2 resonators (each
@@ -294,7 +294,7 @@ does not hold: the first condition, an oscillating pair on a flat envelope,
 fails for every mode of the odd chains (`N = 3, 5, 7`) and for all but 1,964
 of the 21,840 eigenvalues at `N = 2` to `7`; 34 more sit on the flat envelope
 without a frequency
-([Palindromic Pair Census](../experiments/FACTOR_TWO_STANDING_WAVES.md)).
+([Palindromic Pair Census](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md)).
 Whether the 1,820 at `N = 6` are semisimple, and whether any of the 1,964
 meet the other two conditions, is open.
 
@@ -423,8 +423,8 @@ The incompleteness is not: "We cannot know." The incompleteness is:
 - [Qubit Necessity](QUBIT_NECESSITY.md): d²−2d=0, only d=2 carries the full local mirror
 - [Qudit Partial Palindrome](proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md): what remains above d=2 (F121)
 - [Standing Wave Theory](STANDING_WAVE_THEORY.md): when a palindromic pair is a standing wave
-- [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): what a second bond breaks, and what it brings
+- [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): what a second bond breaks, and what it brings
 - [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md): levels build on levels
-- [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md): a written γ profile read back from inside (15.5 bits, linearized N=5 model)
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): a written γ profile read back from inside (15.5 bits, linearized N=5 model)
 - [Complete Mathematical Documentation](proofs/COMPLETE_MATHEMATICAL_DOCUMENTATION.md): the Tafelwerk
 - [Energy Partition](../hypotheses/ENERGY_PARTITION.md): where the oscillation lives in the Heisenberg chains, and why the filtered list strands the zero modes' partners

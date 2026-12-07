@@ -99,7 +99,7 @@ and, on the far side, the period-doubling cascade for c < −3/4,
 governed by the Feigenbaum constant δ_F ≈ 4.6692 and accumulating at
 c ≈ −1.4011. Past the cusp (real c > 1/4) orbits escape: no real fixed
 points remain, two complex ones appear
-([Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md) calls
+([Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) calls
 this the divergence zone).
 
 In our framework:
@@ -222,9 +222,9 @@ rather than qubit Liouville space).
 What a real element-anchor would need: a prediction a smooth ramp
 cannot fake. The hardened analysis names the candidates: the
 particle-hole-odd parity of the survivor mode
-([Survivor Flip and Reflection Odd](../experiments/SURVIVOR_FLIP_AND_REFLECTION_ODD.md)),
+([Survivor Flip and Reflection Odd](../experiments/spectral/SURVIVOR_FLIP_AND_REFLECTION_ODD.md)),
 the Π-vs-fermionic-particle-hole operator identity
-([Majorana axis modes](../experiments/MAJORANA_AXIS_MODES.md)), and the
+([Majorana axis modes](../experiments/spectral/MAJORANA_AXIS_MODES.md)), and the
 T2 anisotropy
 ([`carbon_painter_t2_anisotropy.py`](../simulations/carbon_painter_t2_anisotropy.py)).
 
@@ -260,6 +260,6 @@ None of these exist. File under "probably a coincidence."
 
 - [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md): the formal theorem
 - [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md): seven-layer roadmap
-- [Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md): CΨ ↔ c
+- [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md): CΨ ↔ c
 - [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): F1 palindrome theorem on the Liouvillian
 - [Periodic palindrome script](../simulations/periodic_palindrome.py): three-layer test, no internet required

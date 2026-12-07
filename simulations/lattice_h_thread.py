@@ -1,4 +1,4 @@
-"""Gate for the h thread (experiments/LATTICE_H_THREAD.md): the lattice meets F131.
+"""Gate for the h thread (experiments/mirror/LATTICE_H_THREAD.md): the lattice meets F131.
 
 A longitudinal field h_l Z_l is X-ODD (X Z X = -Z), so X^N conjugation reflects the
 field: X H(h) X = H(-h) exactly. That makes X^N a mirror in the F131 order-sorting
@@ -16,7 +16,7 @@ Four findings, each gated below:
       guess was falsified by this gate's scout run (0.819).
   T2  the opening law is h-ROBUST with the UNCHANGED closed form, for any h profile:
       both worlds ride the same cell detunes E_i - E_j, so every candidate magnitude
-      of the opening is h-free (experiments/LATTICE_OPENING_LAW.md). NAMING CARE: the
+      of the opening is h-free (experiments/mirror/LATTICE_OPENING_LAW.md). NAMING CARE: the
       world measured here is the TURNED-WATCHING world run single-field (the opening
       law's L vertex), NOT T1's mixed-pencil reading X^N rho(t), whose distance to e
       IS phase-dependent under a field.
@@ -31,7 +31,7 @@ Four findings, each gated below:
       h because the two mirrors disagree there. Which non-diagonal strings die is
       OBSERVED here (48/63 at N = 3), not derived; the derivation is open.
       (Since resolved: the closed three-layer rule is derived and gated in
-      simulations/lattice_dead_set_rule.py / experiments/LATTICE_DEAD_SET_RULE.md.)
+      simulations/lattice_dead_set_rule.py / experiments/mirror/LATTICE_DEAD_SET_RULE.md.)
 
 Runtime ~30 s. Scout history: a local scratch scout (falsified the crossed-bridge
 guess, found the enumeration), folded into this gate.

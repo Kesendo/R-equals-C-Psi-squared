@@ -1,7 +1,7 @@
 """
 The February 7 feedback runs in the retired tool's own reading
 ==============================================================
-experiments/SIMULATION_EVIDENCE.md §2 reports four runs of the retired delta_calc MCP tool
+experiments/crossing/SIMULATION_EVIDENCE.md §2 reports four runs of the retired delta_calc MCP tool
 (its source is kept outside the repo and is transcribed here, not imported):
 simulate_dynamic_lindblad with noise_type = operator_feedback. The Claude Desktop log of the
 chat's MCP holds the four calls (2026-02-07, 16:57 to 16:58 UTC) with these arguments and the
@@ -20,7 +20,7 @@ digit for digit (all twelve values the log shows of each call are checked). The 
 Both factors come from the density matrix. This script regenerates §2's four runs (CPsi_final,
 purity_final), prints each run's start, largest value and end, matches the prose ranges and §4's
 Psi values against the runs' turning points, and regenerates the agents' sweep of §3 and
-experiments/OPERATOR_FEEDBACK.md §4: the tool's sweep routine wraps the same routine, run with its
+experiments/crossing/OPERATOR_FEEDBACK.md §4: the tool's sweep routine wraps the same routine, run with its
 concurrence bridge to t_max 10 (the settings under which the column regenerates), and prints
 C_final * psi_approx, a fixed 0.27; read with the density matrix's own Psi (concurrence * l1/3)
 the same runs stay above 1/4 at every Euler step.

@@ -1,12 +1,12 @@
 """The centre line on the XY chain, read component by component under its two ladders.
 
 Gate for the section "On the XY chain: two ladders, and the fold between them" of
-experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md. About a minute and a half; writes
+experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md. About a minute and a half; writes
 simulations/results/centre_line_multiplets.txt and exits 0 only if every check passes.
 
 Setting, as in simulations/centre_line_across_the_light.py, whose builders are copied here rather than imported
 (sections (E) to (H) read that script's committed run, and (F) the census and exact-count tables of
-experiments/F89_PATH_K_DIABOLIC.md): the open chain, H = sum_b J_b (XX + YY + Delta ZZ), so a hop has the
+experiments/spectral/F89_PATH_K_DIABOLIC.md): the open chain, H = sum_b J_b (XX + YY + Delta ZZ), so a hop has the
 matrix element 2 J_b; Z light at integer rates g_l over a common denominator s, gamma_l = g_l / s.
 On a block (p, q) (ket popcount, bra popcount) the script works with Y := i s (L + sigma) = s A + i E,
 A = ad_H, E = s (D + sigma) = diag(sum_l g_l eps_l), eps_l = +1 where ket and bra agree at site l
@@ -511,7 +511,7 @@ def section_E(ch):
 # The couplings q* at which F89_PATH_K_DIABOLIC's census and exact count of (1,3) at N = 6 find a fold pair
 # meeting on the line (the OpenArcs arc sideways_spin_ladder lists them). That page's knob is q = J/gamma in the
 # book H = J (XX + YY), which is this page's, so gamma = 1/q*. Section (F) reads the list off that page's tables.
-F89_PAGE = os.path.join(HERE, '..', 'experiments', 'F89_PATH_K_DIABOLIC.md')
+F89_PAGE = os.path.join(HERE, '..', 'experiments', 'spectral', 'F89_PATH_K_DIABOLIC.md')
 FOLD_LINE_ROW = re.compile(r'\| R-(?:even|odd) \| ([0-9]+\.[0-9]+) \|.*fold pair on the line')
 
 
@@ -674,7 +674,7 @@ def section_J():
 
 
 def main():
-    say('The centre line on the XY chain by the isotypic components of its two ladders (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)')
+    say('The centre line on the XY chain by the isotypic components of its two ladders (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md)')
     section_A()
     ch6 = Chain(6)
     section_B(ch6)

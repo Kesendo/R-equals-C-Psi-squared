@@ -102,7 +102,7 @@ public sealed class F1KnowledgeBase : IInspectable
     /// JSON files written by the F1 sweep (see
     /// <see cref="F1GeneralTopologyVerifiedClaim.SpectrumMetricsDataFiles"/>).
     /// Tier 1 derived (promoted 2026-05-19): connected-case upper bound closed by
-    /// <c>experiments/DEGENERACY_PALINDROME.md</c> Result 2 (magnetization
+    /// <c>experiments/spectral/DEGENERACY_PALINDROME.md</c> Result 2 (magnetization
     /// conservation), multi-component product follows from standard tensor-sum
     /// kernel factorisation. See <c>PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS</c>
     /// § "Upper-bound closure (resolved 2026-05-18)".</summary>

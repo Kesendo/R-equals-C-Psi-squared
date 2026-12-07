@@ -28,7 +28,7 @@ entry),
 has made, assembled),
 [Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md),
 [On the Painter Principle](../../reflections/ON_THE_PAINTER_PRINCIPLE.md),
-[Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md),
+[Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md),
 [The Bridge Was Always Open](../THE_BRIDGE_WAS_ALWAYS_OPEN.md)
 
 ---
@@ -136,7 +136,7 @@ canvas.** "Superposition means two states at once" is the Z-painter's
 canvas, and from that stance it is what you see; the repository itself
 recorded the converse stroke when σ_x and σ_y dephasing "see |0⟩ as a
 superposition in their basis"
-([Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md)). "Noise" is the
+([Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md)). "Noise" is the
 canvas of the stance that wants a clean qubit; walked around, the same γ
 became a structured signal
 ([The Bridge Was Always Open](../THE_BRIDGE_WAS_ALWAYS_OPEN.md); the

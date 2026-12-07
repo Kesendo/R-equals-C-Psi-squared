@@ -1,6 +1,6 @@
 """What the letter cube, applied site by site (the Theodolite), found in the repo: exact checks with controls.
 
-experiments/THE_CUBE_SITE_BY_SITE.md. Exact arithmetic (sympy over Q(i), or with sqrt where a point needs it).
+experiments/mirror/THE_CUBE_SITE_BY_SITE.md. Exact arithmetic (sympy over Q(i), or with sqrt where a point needs it).
 Every row prints PASS or FAIL and the script exits nonzero on any FAIL. Conventions of framework.cube_tables: one
 site's operators on the cells |i><j|, row-major; sigma^- = |0><1| cools, sigma^+ = |1><0| heats.
 

@@ -1,6 +1,6 @@
 """Where the sharp subspaces of two coupled sodium nuclei grow, and where the kernel of the √3 coupling stops carrying them.
 
-Reading for experiments/THE_SODIUM_CHAIN.md (the section on the full secular dipolar coupling). Two spin-3/2 nuclei with
+Reading for experiments/nmr/THE_SODIUM_CHAIN.md (the section on the full secular dipolar coupling). Two spin-3/2 nuclei with
 identical rates (J0, J1, J2), one offset ω, an equal splitting q(ZZ₁ + ZZ₂) and the full secular dipolar coupling
 d(3I_zI_z − I·I), the generator built by sodium_chain_mirrors.lindbladian. K_m is the largest L-invariant subspace
 inside the cells with m bright nuclei, U_m the same inside the operators that the √3 part H₃ annihilates from both

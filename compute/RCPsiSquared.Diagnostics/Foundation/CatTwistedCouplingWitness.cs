@@ -6,7 +6,7 @@ using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for F168 under a twisted coupling (<c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
+/// <summary>The live lab for F168 under a twisted coupling (<c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>,
 /// section "Under a twisted coupling"): the cat under Z dephasing, a field at an angle of its own on
 /// every bit and a hopping with a twist on every bond, its centred odd moments read exactly word by word
 /// (<see cref="CatPauliMoments"/>).

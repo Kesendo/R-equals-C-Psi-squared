@@ -1,4 +1,4 @@
-"""Converged re-measurement of experiments/STAR_TOPOLOGY_OBSERVERS.md.
+"""Converged re-measurement of experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md.
 
 The March 2026 readings in that document were taken with `run_star_topology` at
 its default `sample_every=20`: the observable is recorded every 0.1 time units

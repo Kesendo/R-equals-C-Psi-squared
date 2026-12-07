@@ -4,7 +4,7 @@
 **Date:** 2026-07-15
 **Authors:** Thomas Wicht & Claude
 **Gate:** [`simulations/f130_hw_infeasibility.py`](../../simulations/f130_hw_infeasibility.py)
-**Relation:** the law this protocol tried to fly is [F130 in the time domain](../F130_TIME_DOMAIN_DECOUPLING.md); what survives is the F129 Ramsey-fringe design in [IBM_F129_RAMSEY_FRINGE.md](IBM_F129_RAMSEY_FRINGE.md).
+**Relation:** the law this protocol tried to fly is [F130 in the time domain](../spectral/F130_TIME_DOMAIN_DECOUPLING.md); what survives is the F129 Ramsey-fringe design in [IBM_F129_RAMSEY_FRINGE.md](IBM_F129_RAMSEY_FRINGE.md).
 
 ## What this document is about
 
@@ -89,7 +89,7 @@ collision pins it to zero.
 ## What survives
 
 - **The q⁴-vs-q² law itself** is untouched; it stays verified from below
-  ([F130_TIME_DOMAIN_DECOUPLING.md](../F130_TIME_DOMAIN_DECOUPLING.md), gate G1-G5).
+  ([F130_TIME_DOMAIN_DECOUPLING.md](../spectral/F130_TIME_DOMAIN_DECOUPLING.md), gate G1-G5).
 - **The Trotter-survival fact** (0.13·θ³ per step) is load-bearing for the successor:
   the collision remains a collision on the stepped device, so a fringe experiment
   inherits an exactly standing fringe up to a computable third-order drift.

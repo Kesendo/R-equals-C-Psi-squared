@@ -6,7 +6,7 @@ using RCPsiSquared.Core.Numerics;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>F168, the cat under a turned field (Tier 1 derived,
-/// <c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): N bits under Z dephasing at rates γ_l
+/// <c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): N bits under Z dephasing at rates γ_l
 /// (σ = Σγ_l &gt; 0), a field h_l·(cos φ·X + sin φ·Y) at one common angle with every h_l ≠ 0, and a
 /// Hermitian coupling H_c commuting with X^⊗N and with Σ_l Z_l. For the cat with phase θ the
 /// centred odd moments m_k = Tr(ρ·(L + σ)^k ρ) vanish for odd k &lt; 2N + 1, every odd moment is
@@ -77,7 +77,7 @@ public sealed class CatTurnedFieldSelfEncounterClaim : Claim
             "exactly when sin(Nφ − θ) = 0: its centred odd moments vanish below order 2N + 1 and the first is " +
             "(σ/3)·(2N + 1)!·∏h_l²·sin²(Nφ − θ), free of any coupling commuting with X^⊗N and Σ Z_l",
             Tier.Tier1Derived,
-            "experiments/THE_CAT_UNDER_A_TURNED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F168, the index entry)")
+            "experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md + docs/ANALYTICAL_FORMULAS.md (F168, the index entry)")
     {
         F63 = f63 ?? throw new ArgumentNullException(nameof(f63));
         XGlobalEigenstate = xGlobalEigenstate ?? throw new ArgumentNullException(nameof(xGlobalEigenstate));

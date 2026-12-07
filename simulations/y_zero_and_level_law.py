@@ -1,6 +1,6 @@
 """The twinning orthogonality Y = 0 and the coupled-level law, step by step.
 
-Companion to `experiments/F89_SEED_EXISTENCE_REDUCTION.md`, section
+Companion to `experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md`, section
 "The twinning is a selection rule, and the level law is one line (2026-07-10d)".
 Sibling of `simulations/resonant_n_twinning.py`, which measures the two facts this
 script's steps prove. Nothing here is a fit: every step is an identity, and the

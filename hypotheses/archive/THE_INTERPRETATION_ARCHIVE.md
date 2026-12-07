@@ -92,7 +92,7 @@ standard coupled oscillator network: c+/c- = even/odd supermodes,
 frequencies = imaginary parts of system poles, damping = real parts,
 sonar = topology perturbation detection from local modal spectra.
 
-See: experiments/SIGNAL_PROCESSING_VIEW.md
+See: experiments/spectral/SIGNAL_PROCESSING_VIEW.md
 
 ## Graph Symmetry test (March 13)
 
@@ -137,7 +137,7 @@ search reaches that window; 1.0 is also what it hardcodes when it is given
 fewer than two rates. So best_sym is pinned at 100% for every input and
 could never have fallen. The same column reads a flat 100% on TEST 2's
 depolarizing blend in this run, which
-[DEPOLARIZING_PALINDROME](../../experiments/DEPOLARIZING_PALINDROME.md)
+[DEPOLARIZING_PALINDROME](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)
 proves does break, so the vacuity is visible twice in one output file.
 The center observation is the half of this entry that survived: amplitude
 damping alone keeps the palindrome, at Ng/2, for the Hamiltonians
@@ -146,7 +146,7 @@ measured here among them). The blend does break,
 and the reason needs no new measurement: every alpha strictly between the
 endpoints carries BOTH channels on EVERY site, which is the co-axial row
 "Z-dephasing and amplitude damping: none exists" in
-[THERMAL_BREAKING](../../experiments/THERMAL_BREAKING.md). That is why the
+[THERMAL_BREAKING](../../experiments/spectral/THERMAL_BREAKING.md). That is why the
 next entry, reading the same physics at the fixed center Ng, reports
 amplitude damping as breaking: 0% at Ng and 100% at the midpoint is F137's
 halved center seen from the wrong one. The fallen claim still votes

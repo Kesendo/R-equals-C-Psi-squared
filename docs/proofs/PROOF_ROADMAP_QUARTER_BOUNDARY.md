@@ -96,8 +96,8 @@ it is a pure number, independent of any physical constants. Algebraically it
 is [D4](../ANALYTICAL_FORMULAS.md#d4-dimensional-factor-in-crossing-from-f12--f25-verified)'s single-qubit crossing condition
 $f^*(1+f^{*2}) = 1/2$, the $d = 2$ member of the dimensional family $(d-1)/2$:
 Bell+ has $3/2$, GHZ$_N$ has $(2^N-1)/2$
-([Decoherence Relativity](../../experiments/DECOHERENCE_RELATIVITY.md),
-[Coherence Density](../../experiments/COHERENCE_DENSITY.md)).
+([Decoherence Relativity](../../experiments/crossing/DECOHERENCE_RELATIVITY.md),
+[Coherence Density](../../experiments/crossing/COHERENCE_DENSITY.md)).
 
 **The Mandelbrot correspondence.** The main cardioid of the Mandelbrot set is the set of $c$ values for which $z_{n+1} = z_n^2 + c$ has an attracting fixed point. On the real axis, the cardioid boundary is at $c = 1/4$. Our mapping sends $C\Psi \mapsto c$, so our critical boundary $C\Psi = 1/4$ sits exactly on the Mandelbrot cardioid cusp. This is not analogy. It is identity.
 
@@ -105,7 +105,7 @@ Bell+ has $3/2$, GHZ$_N$ has $(2^N-1)/2$
 
 $$\theta(c; b) = \arctan\sqrt{c/b^2 - 1}$$
 
-valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discriminant-negative regime. With the framework's $b = 1/2$ (`HalfAsStructuralFixedPointClaim`) and threshold $b^2 = 1/4$ (`QuarterAsBilinearMaxvalClaim`), this collapses to $\theta(c) = \arctan\sqrt{4c - 1}$: exactly the $\theta$-compass introduced state-specifically in [`BOUNDARY_NAVIGATION.md`](../../experiments/BOUNDARY_NAVIGATION.md) (Feb 8, 2026), now promoted to the positive-b polynomial-foundation identity used here. Derivation is 4 lines; numerical verification against the February table agrees within machine precision. See [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md) and the companion reflection [`ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md`](../../reflections/ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md). This is the *angle-side* closed form of the discriminant-zero crossing; the *magnitude-side* closed form for per-outcome Born deviations in specific setups is [F94 = $(4/3) \cdot Q^2 \cdot K^3$](../ANALYTICAL_FORMULAS.md#f94).
+valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discriminant-negative regime. With the framework's $b = 1/2$ (`HalfAsStructuralFixedPointClaim`) and threshold $b^2 = 1/4$ (`QuarterAsBilinearMaxvalClaim`), this collapses to $\theta(c) = \arctan\sqrt{4c - 1}$: exactly the $\theta$-compass introduced state-specifically in [`BOUNDARY_NAVIGATION.md`](../../experiments/crossing/BOUNDARY_NAVIGATION.md) (Feb 8, 2026), now promoted to the positive-b polynomial-foundation identity used here. Derivation is 4 lines; numerical verification against the February table agrees within machine precision. See [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md) and the companion reflection [`ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md`](../../reflections/ON_HOW_THE_ANGLE_APPEARS_AT_ZERO.md). This is the *angle-side* closed form of the discriminant-zero crossing; the *magnitude-side* closed form for per-outcome Born deviations in specific setups is [F94 = $(4/3) \cdot Q^2 \cdot K^3$](../ANALYTICAL_FORMULAS.md#f94).
 
 ### What Is HARDWARE-CONFIRMED
 
@@ -291,7 +291,7 @@ ALL Heisenberg/XXZ systems on ANY graph with local Z-dephasing
 through N=8 (87,376 eigenvalues; chain, star, ring, complete; binary tree at
 N=4,5). Time propagation extends the framework's dynamics to N=11, where
 MI(end-to-end) decays exponentially with N
-([Scaling Curve](../../experiments/SCALING_CURVE.md)).
+([Scaling Curve](../../experiments/dynamics/SCALING_CURVE.md)).
 The non-monotonic δ(N) of the GHZ table needs no mechanism beyond the
 dephasing: the Heisenberg ring does nothing on GHZ_N, and δ(N) is the gap between the purity and the tool's reference curve, most
 negative at a = 2Nγt = ln 2 (What Is ALREADY PROVEN, above).
@@ -398,7 +398,7 @@ old universal channel story fails.
 
 **Finite mixed-noise catalogue.** The dynamic suite stores local, collective, operator-feedback, and memory-kernel-feedback configurations. Their recorded crossings are finite observations, not a channel classification.
 
-**Finite jump catalogue.** Stored runs use σ_z, xx, yy, zz, and x_pairs jumps ([Operator Feedback](../../experiments/OPERATOR_FEEDBACK.md) §8); runs labelled σ_x or σ_y are the tool's σ_z run, since its local noise builds σ_z on every site whatever the jump setting says ([Noise Robustness](../../experiments/NOISE_ROBUSTNESS.md)). Their reported quarter-crossing times belong only to those runs.
+**Finite jump catalogue.** Stored runs use σ_z, xx, yy, zz, and x_pairs jumps ([Operator Feedback](../../experiments/crossing/OPERATOR_FEEDBACK.md) §8); runs labelled σ_x or σ_y are the tool's σ_z run, since its local noise builds σ_z on every site whatever the jump setting says ([Noise Robustness](../../experiments/crossing/NOISE_ROBUSTNESS.md)). Their reported quarter-crossing times belong only to those runs.
 
 **Amplitude damping** (March 22, 2026). Direct amplitude damping
 (`L=√γ|0⟩⟨1|`) on both qubits of the named Bell+ pair gives a downward
@@ -464,7 +464,7 @@ one-excitation block clock fall? At γ = 0 those main peaks are equal for every 
 the XY chain, not a verdict. Named N=4/N=5 rows resolve rises, one N=3/Q=2000 row resolves none, and
 same-(N,Q,K) rescaled pairs agree to eigensolver rounding. All-Q, all-N, and mechanism classification
 remains open in `envelope_n4_rise`. See
-[The Finite Envelope-Rise Atlas](../../experiments/ENVELOPE_RISE_BOUNDARY.md) and
+[The Finite Envelope-Rise Atlas](../../experiments/crossing/ENVELOPE_RISE_BOUNDARY.md) and
 [F17](../ANALYTICAL_FORMULAS.md#f17).
 
 ---
@@ -539,7 +539,7 @@ The correspondence $C\Psi \leftrightarrow c$ maps the quantum boundary to the cu
 
 **What about the full complex plane?** Our variables $C$ and $\Psi$ are real and non-negative. But the Mandelbrot set is defined for complex $c$. Is there a natural complexification of the quantum problem that accesses the full cardioid boundary $c(\varphi) = \frac{1}{2}e^{i\varphi} - \frac{1}{4}e^{2i\varphi}$?
 
-**Status:** ANSWERED (May 17, 2026). [F95](../ANALYTICAL_FORMULAS.md#f95) closed the angle-of-the-fixed-point question for real c: for real $c > 1/4$, the complex fixed point of $z^2 - z + c = 0$ has argument $\theta(c) = \arctan\sqrt{4c - 1}$ exactly, the positive-b angle-emergence formula at this quadratic discriminant zero. [F97](../ANALYTICAL_FORMULAS.md#f97) then closed the complex-c direction: the full Mandelbrot cardioid boundary is parametrized by $c(\varphi) = b \cdot e^{i\varphi} - b^2 \cdot e^{2i\varphi}$ with $b = 1/2$, and on this curve the period-1 fixed point is $z^*(\varphi) = b \cdot e^{i\varphi}$ with magnitude $|z^*| = b$ invariant and argument $\arg(z^*) = \varphi$ tracing the cardioid parameter. Bit-exact algebraic identity, machine-precision numerical verification. The structural reading: the Mandelbrot cardioid IS the locus in complex-c where the period-1 fixed-point magnitude equals the framework's `HalfAsStructuralFixedPointClaim` anchor; the `QuarterAsBilinearMaxvalClaim` ($b^2 = 1/4$) enters only at the real-axis cusp ($\varphi = 0$), the one tangent point shared with F95. The hardware 2D spirals on `ibm_kingston` (2026-04-16, [`CPSI_COMPLEX_PLANE`](../../experiments/CPSI_COMPLEX_PLANE.md)) and the [`f95_angle_steering_kingston_may2026`](../ANALYTICAL_FORMULAS.md#f95) Confirmation read the complex CΨ_com on a radial ring, |CΨ_com| = 1/4; they do not trace this cardioid, which lives in the recurrence parameter c ([the run's data README](../../data/ibm_f95_angle_steering_may2026/README.md)). See [`PROOF_F97_CARDIOID_HALF_FIXED_POINT.md`](PROOF_F97_CARDIOID_HALF_FIXED_POINT.md). Together F95 + F97 cover both projections of the quadratic discriminant structure on the Mandelbrot c-plane.
+**Status:** ANSWERED (May 17, 2026). [F95](../ANALYTICAL_FORMULAS.md#f95) closed the angle-of-the-fixed-point question for real c: for real $c > 1/4$, the complex fixed point of $z^2 - z + c = 0$ has argument $\theta(c) = \arctan\sqrt{4c - 1}$ exactly, the positive-b angle-emergence formula at this quadratic discriminant zero. [F97](../ANALYTICAL_FORMULAS.md#f97) then closed the complex-c direction: the full Mandelbrot cardioid boundary is parametrized by $c(\varphi) = b \cdot e^{i\varphi} - b^2 \cdot e^{2i\varphi}$ with $b = 1/2$, and on this curve the period-1 fixed point is $z^*(\varphi) = b \cdot e^{i\varphi}$ with magnitude $|z^*| = b$ invariant and argument $\arg(z^*) = \varphi$ tracing the cardioid parameter. Bit-exact algebraic identity, machine-precision numerical verification. The structural reading: the Mandelbrot cardioid IS the locus in complex-c where the period-1 fixed-point magnitude equals the framework's `HalfAsStructuralFixedPointClaim` anchor; the `QuarterAsBilinearMaxvalClaim` ($b^2 = 1/4$) enters only at the real-axis cusp ($\varphi = 0$), the one tangent point shared with F95. The hardware 2D spirals on `ibm_kingston` (2026-04-16, [`CPSI_COMPLEX_PLANE`](../../experiments/crossing/CPSI_COMPLEX_PLANE.md)) and the [`f95_angle_steering_kingston_may2026`](../ANALYTICAL_FORMULAS.md#f95) Confirmation read the complex CΨ_com on a radial ring, |CΨ_com| = 1/4; they do not trace this cardioid, which lives in the recurrence parameter c ([the run's data README](../../data/ibm_f95_angle_steering_may2026/README.md)). See [`PROOF_F97_CARDIOID_HALF_FIXED_POINT.md`](PROOF_F97_CARDIOID_HALF_FIXED_POINT.md). Together F95 + F97 cover both projections of the quadratic discriminant structure on the Mandelbrot c-plane.
 
 ### Period-Doubling and Feigenbaum
 
@@ -575,7 +575,7 @@ cusp at c = 1/4: both live in parameter space. The repo also uses "fold" and
 "cusp" for two SPECTRAL seams of the Liouvillian: the conservation fold (the
 palindrome axis Re = −Σγ) and the merge cusp (the defective exceptional
 point). Those two spectral seams coincide only at N = 2 and separate for
-larger N ([Fold and Cusp, Two Seams](../../experiments/FOLD_AND_CUSP_TWO_SEAMS.md)).
+larger N ([Fold and Cusp, Two Seams](../../experiments/spectral/FOLD_AND_CUSP_TWO_SEAMS.md)).
 Same words, different objects; when a sentence mixes recursion-space and
 spectrum, check which pair it means.
 

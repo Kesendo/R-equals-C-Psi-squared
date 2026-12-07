@@ -46,8 +46,8 @@ public sealed record RealResidualReading(
 /// The witness also reproduces the C# scout's N=7 (λ=−4.942) and N=9 (λ=−5.424) diabolics in the R-even
 /// sector, from the full block.</para>
 ///
-/// <para>Anchor: <c>experiments/F89_PATH_K_DIABOLIC.md</c> (the "mechanism, grounded from below" section);
-/// the precedent is <c>experiments/SLOW_MODE_R_PARITY.md</c> (the reflection-fixed odd-N JW band-centre
+/// <para>Anchor: <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> (the "mechanism, grounded from below" section);
+/// the precedent is <c>experiments/spectral/SLOW_MODE_R_PARITY.md</c> (the reflection-fixed odd-N JW band-centre
 /// zero mode). The persistent evidence for the <c>diabolic_over_higher_n</c> arc's mechanism.</para></summary>
 public sealed class DiabolicReflectionParityWitness : IInspectable
 {

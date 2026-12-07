@@ -50,7 +50,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F44 (line 879) +
 /// <c>docs/proofs/derivations/D08_*.md</c> +
-/// <c>experiments/ENTROPY_PRODUCTION.md</c> +
+/// <c>experiments/foundations/ENTROPY_PRODUCTION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c> (palindrome
 /// identity at eigenvalue level) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
@@ -142,7 +142,7 @@ public sealed class F44AlgebraicPairRateLogIdentityPi2Inheritance : Claim, IZ2Ax
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F44 + " +
                "docs/proofs/derivations/D08 + " +
-               "experiments/ENTROPY_PRODUCTION.md + " +
+               "experiments/foundations/ENTROPY_PRODUCTION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {

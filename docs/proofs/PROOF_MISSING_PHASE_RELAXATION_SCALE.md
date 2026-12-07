@@ -6,7 +6,7 @@
 **Exact producer:** [`missing_phase_relaxation_scale.py`](../../simulations/missing_phase_relaxation_scale.py)
 **Certificate:** [`missing_phase_relaxation_scale.json`](../../simulations/results/missing_phase_relaxation_scale.json)
 **Tests:** [`test_missing_phase_relaxation_scale.py`](../../simulations/tests/test_missing_phase_relaxation_scale.py)
-**Owning experiment:** [The Motion and the Missing Phase](../../experiments/THE_MOTION_AND_THE_MISSING_PHASE.md)
+**Owning experiment:** [The Motion and the Missing Phase](../../experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md)
 
 ## 1. Statement and fences
 
@@ -212,7 +212,7 @@ Q_r(lambda) = lambda^6 + 2 gamma lambda^5
 ```
 
 Its affine dependence on `gamma` is the seat-pencil identity already owned by
-[The Blind Site](../../experiments/THE_BLIND_SITE.md) Section 5 and gated by
+[The Blind Site](../../experiments/seats/THE_BLIND_SITE.md) Section 5 and gated by
 [`seat_pencil.py`](../../simulations/seat_pencil.py). With
 `M=lambda I+i h_r`, multilinearity in the watched column, equivalently the
 adjugate/cofactor form of the rank-one determinant identity, gives

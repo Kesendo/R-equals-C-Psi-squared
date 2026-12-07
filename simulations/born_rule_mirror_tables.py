@@ -1,6 +1,6 @@
 """Born-rule-mirror tables probe: the February diagonals, reproduced and decoded.
 
-Reproduces every table of experiments/BORN_RULE_MIRROR.md from first principles
+Reproduces every table of experiments/foundations/BORN_RULE_MIRROR.md from first principles
 and pins three things the February record left open:
 
 1. THE CONVENTION. The tables reproduce EXACTLY under the PAULI convention

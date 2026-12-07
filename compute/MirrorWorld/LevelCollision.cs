@@ -23,7 +23,7 @@ namespace MirrorWorld;
 /// The mechanism anchors (n = 15: four rotated R3 cycles; n = 20: the R5 conjugate pair +
 /// the zero mode) are checked as root-sum zeros mod both primes.
 ///
-/// THE FAMILY INVENTORY (adopted 2026-07-15 from experiments/F129_FAMILY_INVENTORY.md +
+/// THE FAMILY INVENTORY (adopted 2026-07-15 from experiments/spectral/F129_FAMILY_INVENTORY.md +
 /// docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md): every colliding pair decomposes into
 /// minimal vanishing pieces of the complete Poonen-Rubinstein/CDK list, and the pieces sort
 /// the census into exactly THIRTEEN families A..M, each with a DERIVED closed-form count.

@@ -53,7 +53,7 @@ Relation to typed knowledge (the two Klein axes are already in the registry):
 The new content here is neither axis but their DISSOCIATION at the PTF closure:
 the closure rides on bit_a (U(1), PTF Layer 3.2 protection #1, the F4 stationary
 sector projectors) and is independent of protection #2 (Π-invariance) and
-of the spectral palindrome. See experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md.
+of the spectral palindrome. See experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md.
 """
 from __future__ import annotations
 

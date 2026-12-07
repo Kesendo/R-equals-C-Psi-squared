@@ -14,7 +14,7 @@ Changing the ends equally already opens the crossing. Changing them
 oppositely enters only at second order. Spatial reflection sorts the order
 of the response; it does not preserve this coincidence.
 
-The starting point is the [Route-B atlas](../../experiments/ROUTE_B_N6_A2_LOCUS_ATLAS.md).
+The starting point is the [Route-B atlas](../../experiments/spectral/ROUTE_B_N6_A2_LOCUS_ATLAS.md).
 The prior-work sweep searched the F-registry, proof corpus, experiments
 including null results and hardware flights, glossary, caught-errors ledger,
 Core claims, OpenArcs, Diagnostics and Python confirmations. F131 and
@@ -219,7 +219,7 @@ common first coefficient c_j. Write the opposite-end branches as
 
 This is an exact corollary on the same A2 loci. Multiplying all parameter
 coefficients by -i carries it unchanged to the q convention. The
-[next-coefficient study](../../experiments/ROUTE_B_N6_LOCAL_VALIDITY.md#the-next-coefficient-from-the-full-block)
+[next-coefficient study](../../experiments/spectral/ROUTE_B_N6_LOCAL_VALIDITY.md#the-next-coefficient-from-the-full-block)
 gives a graph recurrence evaluating the coefficients without fitting paths.
 
 Define the polar form `b(X,Y)=4 tr(XY)-2 tr(X)tr(Y)` of the discriminant.
@@ -266,7 +266,7 @@ simple even-profile leading roots are required. Nonzero odd Omega is the
 additional condition for two distinct quadratic odd EP branches. These
 hypotheses must be established for each new instance; the N=6 family
 certificate is not an all-N proof of them. The
-[N=4/5 comparison](../../experiments/ROUTE_B_OTHER_N_UNFOLDING.md) checks two
+[N=4/5 comparison](../../experiments/spectral/ROUTE_B_OTHER_N_UNFOLDING.md) checks two
 N=4 crossings and all 58 stored N=5 q loci numerically.
 
 ## 5. The odd sector and the boundary of the result

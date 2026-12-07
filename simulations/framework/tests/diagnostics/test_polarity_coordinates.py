@@ -98,7 +98,7 @@ def test_t1_does_not_break_balance_for_bilinear_H():
 
     This replaces an earlier red test that encoded the pre-F113 working hypothesis
     ("T1 breaks the balance for any Hermitian H"). F113 refuted it: the break is
-    selective to single-site Z-drives (see experiments/F113_BREAK_MAGNITUDE_FORMULA.md
+    selective to single-site Z-drives (see experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md
     and test_t1_breaks_balance_for_z_drive_matches_f113 below). The asymmetry = 0 here
     is the discovery, now encoded as the expected value rather than left as a failure."""
     chain = fw.ChainSystem(N=3, gamma_0=0.05)
@@ -118,7 +118,7 @@ def test_t1_breaks_balance_for_z_drive_matches_f113():
 
     Only the Z-drive contributes ([Z, σ⁻] ∝ σ⁻ is non-Hermitian, the F112-breaking
     structure); bilinears and X/Y-drives give 0. Verified bit-exact at N=2,3,4 in
-    experiments/F113_BREAK_MAGNITUDE_FORMULA.md."""
+    experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md."""
     N = 3
     I = np.eye(2, dtype=complex)
     Z = np.array([[1, 0], [0, -1]], dtype=complex)

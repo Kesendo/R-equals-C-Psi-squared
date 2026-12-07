@@ -184,7 +184,7 @@ public static class LensAnalysis
         // N=6, 0.0022 at N=5. On the IBM Torino gradient the components share a sign and |v| reproduces v
         // to 0.974, which is why the survey tables read as if they carried the mode. Whether the
         // SIGNED state is the better preparation is untested; see the concentrator_amplitude_signs
-        // open arc, and experiments/CONCENTRATOR_GEOMETRY.md for the reader-facing scope.
+        // open arc, and experiments/dynamics/CONCENTRATOR_GEOMETRY.md for the reader-facing scope.
         var amps = new double[nQubits];
         double norm = 0;
         for (int k = 0; k < nQubits; k++)

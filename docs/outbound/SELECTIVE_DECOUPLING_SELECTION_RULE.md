@@ -30,7 +30,7 @@ docs/outbound arc, see [README](README.md).)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Related:** [Inside/Outside the Sacrifice Zone](../INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md),
-[Resonant Return](../../experiments/RESONANT_RETURN.md) (the profile formula),
+[Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) (the profile formula),
 [IBM Concentrator](../../experiments/hardware/IBM_CONCENTRATOR.md) (the natural-sink hardware run),
 [Concentrator A-vs-B Mechanism Test](../../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md) (the engineered-sink mechanism test, run 2026-07-05),
 [Absorption Theorem](../proofs/PROOF_ABSORPTION_THEOREM.md) (the theorem it rests on),

@@ -57,7 +57,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// algebraic-trivial composition through the 2·J coefficient.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F41 (line 838) +
-/// <c>experiments/SPECTRAL_FORM_FACTOR.md</c> +
+/// <c>experiments/spectral/SPECTRAL_FORM_FACTOR.md</c> +
 /// <c>docs/proofs/derivations/D10_W1_DISPERSION.md</c> (parent derivation) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c> (palindrome
 /// identity at spectral level) +
@@ -128,7 +128,7 @@ public sealed class F41PalindromicTimePi2Inheritance : Claim, IZ2AxisClaim
         : base("F41 palindromic-pair trace-amplitude period t_Pi = π/(4J·sin²(π/(2N))); D10 supplies ω_min, conjugation its −ω_min partner at the same rate, and F1 the mirrored band",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F41 + " +
-               "experiments/SPECTRAL_FORM_FACTOR.md + " +
+               "experiments/spectral/SPECTRAL_FORM_FACTOR.md + " +
                "docs/proofs/derivations/D10_W1_DISPERSION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")

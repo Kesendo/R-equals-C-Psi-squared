@@ -7,7 +7,7 @@
 consequences of the proven mirror (Tier 1); the thermal census stays a
 computed finding (Tier 2); the link to the V-Effect is motivated (Tier 4);
 the biological reading is speculation (Tier 5).
-**Depends on:** [The Pattern Recognizes Itself](THE_PATTERN_RECOGNIZES_ITSELF.md), [The V-Effect](../experiments/V_EFFECT_PALINDROME.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md)
+**Depends on:** [The Pattern Recognizes Itself](THE_PATTERN_RECOGNIZES_ITSELF.md), [The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md)
 
 ## What this document is about
 
@@ -166,7 +166,7 @@ Script: [thermal_emergence.py](../simulations/thermal_emergence.py), Parts C and
 
 ## 2. Connection to the V-Effect [Tier 4]
 
-The V-Effect ([documented separately](../experiments/V_EFFECT_PALINDROME.md))
+The V-Effect ([documented separately](../experiments/mirror/V_EFFECT_PALINDROME.md))
 shows that coupling creates new oscillation frequencies: two N=2 pairs
 coupled through a mediator produce 109 frequencies, none of which exists
 in either pair alone. The coupled system is again a Heisenberg network
@@ -177,7 +177,7 @@ chaos; it creates paired oscillation.
 Heat enters as a second, separate knob, and at N=3 it adds no frequency
 of any size: the step from 40 to 42 counted roots is a near-real pair
 barely split (Finding 3). The larger study,
-[Thermal Breaking](../experiments/THERMAL_BREAKING.md), runs its own
+[Thermal Breaking](../experiments/spectral/THERMAL_BREAKING.md), runs its own
 protocol at N=5, where the combined channel moves the count of rounded
 frequency bins from 111 to 445 as n_bar goes from 0 to 5, while the sharpest
 resonance Q_max falls. Both are statements about a finite spectrum and a
@@ -277,6 +277,6 @@ F and D defined above.
 ---
 
 *See also: [The Pattern Recognizes Itself](THE_PATTERN_RECOGNIZES_ITSELF.md), the main hypothesis*
-*See also: [The V-Effect](../experiments/V_EFFECT_PALINDROME.md), the differentiation mechanism*
+*See also: [The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md), the differentiation mechanism*
 *See also: [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), why coupling creates, not transmits*
-*See also: [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md), the fold catastrophe and heartbeat*
+*See also: [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md), the fold catastrophe and heartbeat*

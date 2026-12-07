@@ -351,7 +351,7 @@ public sealed class BlockSpectrumWitness : IInspectable
     /// The two TYPED owners each carry half of this: D10 (<c>D10_W1_DISPERSION.md</c>) has the ZZ
     /// degree term but uniform γ; <see cref="VacuumBlockReductionClaim"/> has the γ profile but an
     /// XY H, hence no degree term. The composite itself is NOT new prose, and the arc's older
-    /// "neither owner carries it" framing was too strong: <c>experiments/ANALYTICAL_SPECTRUM.md</c>
+    /// "neither owner carries it" framing was too strong: <c>experiments/spectral/ANALYTICAL_SPECTRUM.md</c>
     /// writes −2iJ·𝓛 − 2·diag(γ) outright in its non-uniform-dephasing paragraph, in D10's
     /// convention: the CONJUGATE orientation and the Pauli normalisation, which is why its sign is
     /// −i and its J is a quarter of this one. Do not copy that sign here either. What is new here
@@ -362,7 +362,7 @@ public sealed class BlockSpectrumWitness : IInspectable
     /// scale J·N + 2·max γ, not relative to 1; a gate on it must scale with that, and the gates do.
     /// <para>SCOPE: XXX only. The Laplacian appears because the ZZ coefficient equals the XY one;
     /// for XXZ the generator is +i·(1/2)·(Δ·diag(deg) − A), which is not a Laplacian.</para>
-    /// <para>The non-normality this makes visible is not new here: <c>experiments/ANALYTICAL_SPECTRUM.md</c>
+    /// <para>The non-normality this makes visible is not new here: <c>experiments/spectral/ANALYTICAL_SPECTRUM.md</c>
     /// (the non-uniform-dephasing paragraph) and <c>docs/ANALYTICAL_FORMULAS.md</c>'s F2 fence both
     /// already state that under a profile the block stays exactly closed while diag(γ) and 𝓛 stop
     /// commuting, so the eigenvalues are not −2γ_j − 2iJ·μ_m. What is new here is the entry-wise
@@ -697,7 +697,7 @@ public sealed class BlockSpectrumWitness : IInspectable
                 summary: $"M = +i·(J/2)·𝓛 − 2·diag(γ) on the open chain (𝓛 = diag(deg) − A): residual " +
                          $"{residual.ToString("E3", Inv)}. The two typed owners carry half each: D10 has the ZZ " +
                          "degree term at uniform γ, VacuumBlockReductionClaim has the γ profile with an XY H " +
-                         "(no degree term). The composite in PROSE is not new; experiments/ANALYTICAL_SPECTRUM.md " +
+                         "(no degree term). The composite in PROSE is not new; experiments/spectral/ANALYTICAL_SPECTRUM.md " +
                          "writes it in its non-uniform-dephasing paragraph. What is new is entry-wise, live, and " +
                          "gated across four graph families. " +
                          "XXX only: for XXZ the ZZ coefficient no longer matches the XY one " +

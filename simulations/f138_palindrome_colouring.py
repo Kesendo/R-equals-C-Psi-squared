@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F138's clauses as a colouring of the graph by lit letters (experiments/THE_PALINDROME_AS_A_COLOURING.md).
+"""F138's clauses as a colouring of the graph by lit letters (experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md).
 
 F158's far kernel is W = {W : [H, W] = 0, A_l W A_l = -W for every jump}; a Pauli string F in W
 carries the palindrome (F158's sufficiency with an invertible element). For H a sum of distinct
@@ -58,7 +58,7 @@ Stages (all must pass; prints "ALL STAGES PASS"):
      [V, A] = 0 and [V H V^dagger, F] = 0 sit at least six decades below the control V = 1 (no lit
      string commutes with H on these rows). (iii) under uniform Z-dephasing V is diagonal, so the palindrome is a diagonal
      phase gauge to an X^N-symmetric Hamiltonian: on the 36 two-term bilinear pairs on the open chain
-     at N = 3 (experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md: 22 palindromic, 14 hard;
+     at N = 3 (experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md: 22 palindromic, 14 hard;
      hypotheses/THE_OTHER_SIDE.md: 26 break the parity), every palindromic pair gets a diagonal V
      with [V H V^dagger, X^N] = 0, six decades below the parity breaking of H as written. (iv) without
      a jump that commutes with all the others the frame can fail: jumps X and Z on site 0 of three, the other sites undephased,

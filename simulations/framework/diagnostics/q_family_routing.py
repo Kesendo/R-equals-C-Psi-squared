@@ -60,7 +60,7 @@ _FAM = {
 # continuous per-site rotation M (M² = −I) does, so the mirror is LOCAL, not entangled
 # (the old "non-local" reading was an artifact of the discrete-permutation search and
 # the degenerate eigenvector-pairing construction). The closed-form M lives in
-# diagnostics/crossover_product_pi.py; see experiments/PI_OPERATOR_ENTANGLEMENT.md.
+# diagnostics/crossover_product_pi.py; see experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md.
 _CONTINUOUS_PAIRS = {frozenset({'XZ', 'YZ'}), frozenset({'ZX', 'ZY'})}
 
 _MOTHER = {'XX', 'YY', 'ZZ'}

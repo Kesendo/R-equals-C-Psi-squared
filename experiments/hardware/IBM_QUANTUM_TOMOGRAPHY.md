@@ -429,7 +429,7 @@ to that same trace; the resulting agreement is not a fully independent test.
 ## Relation to the scale-free proxy calculation
 
 The ideal limit is documented in
-[the scale-free proxy calculation](../UNIVERSAL_QUANTUM_LIFETIME.md):
+[the scale-free proxy calculation](../crossing/UNIVERSAL_QUANTUM_LIFETIME.md):
 
 - The cubic x³ + x = ½ is the **r → 0 limit** of the generalized equation.
 - The published T₁/T₂ data analysis remains valid for platforms where T₁ >> T₂ (trapped ions, NV centers).
@@ -463,5 +463,5 @@ if the queue is slow.
 
 ---
 
-*Back to [experiments overview](../README.md) | Related: [Universal Quantum Lifetime](../UNIVERSAL_QUANTUM_LIFETIME.md)*
+*Back to [experiments overview](../README.md) | Related: [Universal Quantum Lifetime](../crossing/UNIVERSAL_QUANTUM_LIFETIME.md)*
 *See also: [Fixed Point Shadow](FIXED_POINT_SHADOW.md), the late-time residual of this run: not a boundary effect; a static offset with the pattern of a measurement (SPAM) offset, mechanism open*

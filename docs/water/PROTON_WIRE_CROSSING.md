@@ -179,7 +179,7 @@ the same on every pair of basis states one flip apart, and with every `J_l ≠ 0
 connect all of them, so `D = c·I`; then `[Σ δ_l Z_l, X^⊗N] = 2(Σ δ_l Z_l)·X^⊗N` forces every
 `δ_l = 0`. So by F158 no operator carries the palindrome under any bias profile: not a
 weighted sum of strings, not a rotated frame (the ones
-[the palindrome as a colouring](../../experiments/THE_PALINDROME_AS_A_COLOURING.md) builds), and
+[the palindrome as a colouring](../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md) builds), and
 not for a profile that sums to zero (W7, exact at N = 3 and 4: dimension 1 without bias, 0
 under a uniform bias and under the profile `(δ, −δ, …)`).
 
@@ -217,7 +217,7 @@ out by a second model, Codex).
   `H(−E)` and `P` to `−P`, and leaves the Z dephasing alone, so from any preparation it
   leaves unchanged, `⟨P⟩_E(t) = −⟨P⟩_{−E}(t)` at all times. That is F131's mirror
   order-sorting with the mirror `X^⊗N`, sighted for a longitudinal field in
-  [the h thread](../../experiments/LATTICE_H_THREAD.md) §1 (`X^N·H(h)·X^N = H(−h)`), here on
+  [the h thread](../../experiments/mirror/LATTICE_H_THREAD.md) §1 (`X^N·H(h)·X^N = H(−h)`), here on
   the wire; its §3 sweeps the four readout cells of the same mirror. The response is not trivially zero: from `|+⟩^⊗N` its curvature at the start
   is `P''(0) = −E·Σ_l J_l`.
 - **The total dipole can hide a bias.** On a wire that is mirror-symmetric, in its
@@ -310,7 +310,7 @@ inheritance claims and the incompleteness witness, none a move. Checked for adja
 three moves against the table, where each stood without the wire; the first against
 [the hydrogen bond as a qubit](HYDROGEN_BOND_QUBIT.md), which reads the same pairing as
 exact; the third against the Néel entry, the same surviving operator, and against
-[the h thread](../../experiments/LATTICE_H_THREAD.md), where `X^⊗N` is F131's third sighted
+[the h thread](../../experiments/mirror/LATTICE_H_THREAD.md), where `X^⊗N` is F131's third sighted
 mirror after the site reversal, the two factors of S; the Z height against `Pair`.
 -->
 
@@ -363,7 +363,7 @@ bath is the F137 caveat below.
   `H = −J X`, doublet `|±⟩`; in that basis X plays the role of the population difference
   and Z, Y of the coherence, and the rates are the cube's own,
   `2(γ_Z·k_Z + γ_X·k_X + γ_Y·k_Y)` per string ([the cube](../THE_ONE_SQUARE.md#7-the-cube-three-squares-at-once) §7,
-  [the depolarizing experiment](../../experiments/DEPOLARIZING_PALINDROME.md)'s rate vector). Under X reading the populations are dark, `L(X) = 0` exactly,
+  [the depolarizing experiment](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)'s rate vector). Under X reading the populations are dark, `L(X) = 0` exactly,
   and only the coherence decays, at exactly `2γ`: the tunnelling line broadens and no
   population moves between the split levels. Under Z reading X is an eigenvector of L at
   exactly `−2γ`, so the doublet relaxes with `T₁ = 1/(2γ)`, while the coherence is the
@@ -391,7 +391,7 @@ bath is the F137 caveat below.
   string anticommuting with every jump is `Y^⊗N`, and the tunnelling and the bias both have
   odd k_Y, so no lit string commutes with H and by F158 the spectrum does not pair; only the
   Ising pair term (k_Y = 2) keeps `Y^⊗N`. That is
-  [the depolarizing experiment](../../experiments/DEPOLARIZING_PALINDROME.md)'s two-axis clause
+  [the depolarizing experiment](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)'s two-axis clause
   on the wire: the two-axis half depends on H, and a field along either noise axis breaks it;
   the tunnelling is such a field. On the N = 3 wire with tunnelling and ZZ, `γ_Z = 0.5`, a ten percent X admixture
   `γ_X = 0.05` gives a pairing distance of 0.30, one sampled point between the pure Z

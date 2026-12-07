@@ -25,9 +25,9 @@ primary sources before any outreach.
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Related:** [Mirror Symmetry Proof](../proofs/MIRROR_SYMMETRY_PROOF.md) (the
 identity and its verification), [KMS and Detailed Balance](../KMS_DETAILED_BALANCE.md)
-(the placement analysis), [Random Matrix Theory](../../experiments/RANDOM_MATRIX_THEORY.md)
-(the statistics), [PT-Symmetry Analysis](../../experiments/PT_SYMMETRY_ANALYSIS.md)
-(the direct operator classification), [Filling Threshold Chaos](../../experiments/FILLING_THRESHOLD_CHAOS.md)
+(the placement analysis), [Random Matrix Theory](../../experiments/spectral/RANDOM_MATRIX_THEORY.md)
+(the statistics), [PT-Symmetry Analysis](../../experiments/mirror/PT_SYMMETRY_ANALYSIS.md)
+(the direct operator classification), [Filling Threshold Chaos](../../experiments/spectral/FILLING_THRESHOLD_CHAOS.md)
 (the sector-resolved crossover), [K Partnership proof](../proofs/PROOF_K_PARTNERSHIP.md)
 (the Hamiltonian-level altitude, kept separate), [Selective Decoupling Selection Rule](SELECTIVE_DECOUPLING_SELECTION_RULE.md),
 [State Transfer Decay Structure](STATE_TRANSFER_DECAY_STRUCTURE.md) and
@@ -124,7 +124,7 @@ The operator's profile, each property separately pinned in the sources:
 - **Site-local:** a tensor product of single-site operations, so it survives
   arbitrary coupling graphs and inhomogeneous rates γ_i unchanged.
 - **Chiral for both:** after centering, Π anti-commutes with L_c and with
-  L_c† ([PT-Symmetry Analysis](../../experiments/PT_SYMMETRY_ANALYSIS.md),
+  L_c† ([PT-Symmetry Analysis](../../experiments/mirror/PT_SYMMETRY_ANALYSIS.md),
   residuals 0.0).
 
 ---
@@ -181,7 +181,7 @@ The classification's random-matrix predictions apply within irreducible
 symmetry sectors. The repository's existing global rate-spacing statistic
 pools many exact joint-popcount blocks, so it is descriptive data rather than
 a test of one classified ensemble
-([Random Matrix Theory](../../experiments/RANDOM_MATRIX_THEORY.md)):
+([Random Matrix Theory](../../experiments/spectral/RANDOM_MATRIX_THEORY.md)):
 
 - **Symmetry axis:** the centered spectrum is exactly ± paired (machine
   precision, ~1e-15) at every tested N. This is the spectral consequence of
@@ -196,7 +196,7 @@ a test of one classified ensemble
 
 Sector-resolved, the picture sharpens into a data point for your
 class-statistics correspondence
-([Filling Threshold Chaos](../../experiments/FILLING_THRESHOLD_CHAOS.md)):
+([Filling Threshold Chaos](../../experiments/spectral/FILLING_THRESHOLD_CHAOS.md)):
 
 - **Dilute coherence sectors stay Poisson-like at the tested N and operating points**,
   including the canonical Delta=1 plus disorder comparison. Nonzero Delta breaks free-fermion

@@ -17,7 +17,7 @@ and it registers §(i) and nothing else. Whether the §(a) to §(f) harvest earn
 left open rather than decided here.
 **Status:** Tier 1 derived. Lemma 1 is a matrix identity at every N and every complex u.
 Lemma 2a is the fence-free Cramer argument of [The Seat That
-Cuts](../../experiments/THE_SEAT_THAT_CUTS.md) §7 read per eigenvalue; Lemma 2b, the sector split,
+Cuts](../../experiments/seats/THE_SEAT_THAT_CUTS.md) §7 read per eigenvalue; Lemma 2b, the sector split,
 is this file's. Lemma 3 is Lemma J of the node-lemma proof. Lemma 4 is this file's own
 boundary-system argument and is deliberately independent of F160, whose simplicity clause is
 fenced to u ≥ 0 while half of the u axis here is negative. Lemmas 6 and 7, the split of the struck
@@ -58,7 +58,7 @@ Corollary 8a's b_E, together with Corollary 11a's seat-versus-fold reading, the 
 against F157's four committed rows with its pinned per-row scales, the K1B_SIGNS convention
 reading and W0 to W0d, all of which stay in this script.
 **Closes:** the two questions carried by open item 1 of [The Blind Seat on the
-Road](../../experiments/THE_BLIND_SEAT_ON_THE_ROAD.md). Its §(c) was an observation with an
+Road](../../experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md). Its §(c) was an observation with an
 identified mechanism at odd N = 5..17 and at 44 of 66 even-N seats; that page states the relation,
 and §(a) to §(f) here state why it holds, why it fails at the other 22, and why it holds at every
 N rather than at the ones that were reached. The item's second question asked whether a seat is
@@ -148,7 +148,7 @@ axis. All four are recorded rather than quietly absorbed.
   anisotropic OPEN chain puts the SAME +t in both folded blocks, which is the crack's even block
   at u = +t and its odd block at u = −t. That file's simplicity clause also gives a route to
   Lemma 4, and §(d) explains why this file does not take it.
-- **`experiments/THE_SEAT_THAT_CUTS.md` §7**: owns Lemma 2a in all but the phrasing, fence-free
+- **`experiments/seats/THE_SEAT_THAT_CUTS.md` §7**: owns Lemma 2a in all but the phrasing, fence-free
   and for arbitrary real symmetric H. *"By Cramer's rule the (j, j) entry of the adjugate of
   xI − H IS the characteristic polynomial of the principal submatrix, so
   χ(H_cut)/χ(H) = [(xI − H)⁻¹]_{jj} = Σ_λ ‖P_λ e_j‖²/(x − λ) ... An eigenvalue the seat projects
@@ -203,7 +203,7 @@ axis. All four are recorded rather than quietly absorbed.
   sector, which is exactly what Lemma 3 excludes here.
 - **Nothing** from `recovered/` and from `fw.Confirmations`, both checked entry by entry; the
   nearest confirmation is 24, on the n = 9 comb, a neighbour and not a hit.
-- **A near-miss worth naming, because it looks like a hit:** `experiments/CROSSING_TAXONOMY.md`,
+- **A near-miss worth naming, because it looks like a hit:** `experiments/crossing/CROSSING_TAXONOMY.md`,
   `SUBSYSTEM_CROSSING.md` and every "crossing" row in the glossary are the CΨ boundary crossing,
   not a level crossing. The repo owns no general statement of when levels in different
   reflection sectors cross.
@@ -867,7 +867,7 @@ The sign
 law is owned in at least six places, none of them about F157:
 [PROOF_COLLISION_GAP_ODD_ORDERS](PROOF_COLLISION_GAP_ODD_ORDERS.md) §(b) states it as *"which
 sector one is in is decided by the parity of k"*;
-[SLOW_MODE_R_PARITY](../../experiments/SLOW_MODE_R_PARITY.md) derives it, *"b_k is R-even when k
+[SLOW_MODE_R_PARITY](../../experiments/spectral/SLOW_MODE_R_PARITY.md) derives it, *"b_k is R-even when k
 is odd, R-odd when k is even"*; [PROOF_K_PARTNERSHIP](PROOF_K_PARTNERSHIP.md) writes
 Rψ_k = (−1)^{k+1}ψ_k and credits F71; [HANDSHAKE_GEOMETRY](../../hypotheses/HANDSHAKE_GEOMETRY.md) carries it with a
 carrier-parity generalization (−1)^{k−c}; `Diagnostics/Ptf/DefectReadingEquivarianceClaim.cs`
@@ -885,7 +885,7 @@ of it.
 returned nothing was the assignment for F157's k, and it said so in writing in three
 places: [ANALYTICAL_FORMULAS](../ANALYTICAL_FORMULAS.md) F157, the arc
 `the_forced_and_the_met` in `OpenArcsRegistry.cs`, and [The Blind Seat on the
-Road](../../experiments/THE_BLIND_SEAT_ON_THE_ROAD.md), the last adding *"A parity of k is the
+Road](../../experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md), the last adding *"A parity of k is the
 obvious guess and is not checked here"*. **This paragraph records what the sweep found, not what
 those three now say**: the same change that added this section rewrote all three to carry the
 answer, so the sentence quoted above no longer exists in the tree. `fw.Confirmations` (all 24
@@ -1017,7 +1017,7 @@ every coupling by (N−1)/2; §(g)'s centre-seat corollary covers it and §(h) d
   has its own involution k ↦ N_node − k, and the Remark above says what that one does; it is not
   the chiral partner map and it does not act on the same modulus.
 - **Not Ad_R.** The reflection's grading on OPERATOR space is not this Hilbert-space parity.
-  [The Blind Site](../../experiments/THE_BLIND_SITE.md) records that confusion as caught twice,
+  [The Blind Site](../../experiments/seats/THE_BLIND_SITE.md) records that confusion as caught twice,
   and every ψ here is a single-excitation vector.
 - **Not the superseded reflection-parity reading of the blind LAW.**
   `Core/Symmetry/SeatCutBlindnessClaim.cs` records a *"reflection-parity reading"* as a rival to
@@ -1123,7 +1123,7 @@ the addition formula. [`docs/proofs/`](.): Five other files in `docs/proofs/` fo
 `PROOF_F127_RESIDUE_COLLAPSE` and `PROOF_F87_WINDOWED_MONOMIAL_CONVERSE` are resultant-and-Sturm
 questions on a different parameter; none states a closed form for a resultant.
 [`experiments/`](../../experiments/), null results included: nothing on either constant;
-[The Blind Seat on the Road](../../experiments/THE_BLIND_SEAT_ON_THE_ROAD.md) meets the rational
+[The Blind Seat on the Road](../../experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md) meets the rational
 multiple, records that its `_squarefree` discards it, and writes *"No gate here reads it."*
 [`OpenArcsRegistry.cs`](../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs): the arc
 `the_forced_and_the_met` carried both as open and as two DIFFERENT indeterminacies, which was the
@@ -1568,9 +1568,9 @@ answer rather than the obstacle: it is the sector's own strike disconnecting a J
 the count is in the resultant doubled. The item's own diagnosis was right about the polynomial
 and wrong about what follows from it.
 
-Related: [The Blind Seat on the Road](../../experiments/THE_BLIND_SEAT_ON_THE_ROAD.md) ·
+Related: [The Blind Seat on the Road](../../experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md) ·
 [PROOF_CRACKED_RING_EXACT_CURVE](PROOF_CRACKED_RING_EXACT_CURVE.md) ·
 [PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA](PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md) ·
 [PROOF_COLLISION_GAP_ODD_ORDERS](PROOF_COLLISION_GAP_ODD_ORDERS.md) ·
-[The Seat That Cuts](../../experiments/THE_SEAT_THAT_CUTS.md) ·
-[The Cracked Bell](../../experiments/THE_CRACKED_BELL.md)
+[The Seat That Cuts](../../experiments/seats/THE_SEAT_THAT_CUTS.md) ·
+[The Cracked Bell](../../experiments/dynamics/THE_CRACKED_BELL.md)

@@ -18,7 +18,7 @@
 
 The entry text is a section heading, not a question: "Active Weakness
 #4 (the natural variable u): REFORMULATED" in
-`experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (Section 8). The section
+`experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (Section 8). The section
 is itself the resolution document, and it explicitly reformulates the
 original weakness: u is a conjugation variable that linearises the
 Mandelbrot iteration but does not provide a simpler dynamical clock
@@ -50,7 +50,7 @@ question that still needs an in-place status marker.
 **Rationale.**
 
 The entry text is a section heading: "5 Threshold formula: ANSWERED"
-(numbered 8.5) in `experiments/STAR_TOPOLOGY_OBSERVERS.md`. The section
+(numbered 8.5) in `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md`. The section
 directly below it contains the resolution: the AB crossing threshold
 J_th as a function of gamma was fitted from 10 verified data points
 (gamma in {0.001, 0.010, 0.020, 0.050, 0.070, 0.100, 0.120, 0.150,
@@ -93,7 +93,7 @@ points directly at Section 7.3, which is explicitly marked
 > structure provides no scaling advantage. See Scaling Curve. The
 > transistor properties (Sections 1-6) survive; the hierarchy does not."
 
-The empirical verification lives in `experiments/SCALING_CURVE.md`:
+The empirical verification lives in `experiments/dynamics/SCALING_CURVE.md`:
 hierarchical vs uniform chain tested at N=3, 5, 7, 9, 11; MI identical
 across the range; conclusion in the hypothesis document itself: "The
 hierarchy exists in the naming convention, not in the physics."
@@ -119,7 +119,7 @@ the implication in-place; no intervention needed.
 
 **Rationale.**
 
-The entry originates in `experiments/DEGENERACY_PALINDROME.md` (Open
+The entry originates in `experiments/spectral/DEGENERACY_PALINDROME.md` (Open
 questions, April 3, 2026) and reads in full: "Closed form for inner
 positions: topology-dependent (partially resolved). d_real(2) differs
 between topologies (Chain=14, Star=16, Complete=36 at N=4). No universal
@@ -133,7 +133,7 @@ exists." This is a definitive negative answer with a structural
 reason (weight-2 kernel vectors transform under mixed S_N
 representations, not the trivial representation).
 
-The full characterization lives in `experiments/WEIGHT2_KERNEL.md`,
+The full characterization lives in `experiments/spectral/WEIGHT2_KERNEL.md`,
 which tests N=3 through 6 across chain, star, and complete topologies,
 records the topology-dependent dimensions, and documents the SWAP
 eigenvalue structure. Kernel dimension table (N=4): Chain=13,

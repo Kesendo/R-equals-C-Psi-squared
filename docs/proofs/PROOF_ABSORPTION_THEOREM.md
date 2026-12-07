@@ -6,7 +6,7 @@
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 4.6)
 **Statement:** `Re(λ) = −2γ ⟨n_XY⟩` for any Lindblad eigenmode under uniform Z-dephasing
 **Typed claim:** [`AbsorptionTheoremClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/AbsorptionTheoremClaim.cs) (Tier 1 derived)
-**Discovery experiment:** [`ABSORPTION_THEOREM_DISCOVERY.md`](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md)
+**Discovery experiment:** [`ABSORPTION_THEOREM_DISCOVERY.md`](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 
 ---
 
@@ -77,12 +77,12 @@ this list the results the theorem unifies.
 | Component | Status | Source |
 |-----------|--------|--------|
 | Analytical proof | **Proven** | This document, §2, Steps 1-3 |
-| Numerical verification | **Verified** (N=2-5, 1,342 modes, ratio 1.000000 to six decimals, CV 0.0000 to four) | [Absorption Theorem Discovery](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md) |
+| Numerical verification | **Verified** (N=2-5, 1,342 modes, ratio 1.000000 to six decimals, CV 0.0000 to four) | [Absorption Theorem Discovery](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md) |
 | Consequence 1: Spectral boundaries | **Derived** | [Analytical Formulas](../ANALYTICAL_FORMULAS.md) F3 |
 | Consequence 2: Palindromic sum rule | **Derived** | This document, §4.2 |
 | Consequence 3: Spectral gap | **Not derived** (§4.3: 2γ only above an N-dependent Q*_gap) | [Analytical Formulas](../ANALYTICAL_FORMULAS.md) D6 |
 | Consequence 4: full-range/centre ratio | **Derived within the F1 endpoint scope** | [Analytical Formulas](../ANALYTICAL_FORMULAS.md) F8 |
-| Consequence 5: Mode classification | **Derived** | [XOR Space](../../experiments/XOR_SPACE.md) |
+| Consequence 5: Mode classification | **Derived** | [XOR Space](../../experiments/spectral/XOR_SPACE.md) |
 | Consequence 6: N=3 rate ladder | **Derived** | [Analytical Formulas](../ANALYTICAL_FORMULAS.md) F33 |
 | Consequence 7: The recentred face | **Derived** | This document, Section 4.7 |
 
@@ -341,7 +341,7 @@ off-diagonal 0.2 at N=3, γ=0.05) is diagonal in the coherence basis, where
 |A⟩⟨B| pays 2γ·(popcount A − popcount B)² and Re λ = −2γ⟨(Δpopcount)²⟩.
 On two qubits that is a common field's interference: |00⟩⟨11| pays 8γ, twice
 its local rate, and |01⟩⟨10| pays nothing, where local dephasing charges each
-4γ (the 8γ of Bell+ in [Noise Robustness](../../experiments/NOISE_ROBUSTNESS.md)
+4γ (the 8γ of Bell+ in [Noise Robustness](../../experiments/crossing/NOISE_ROBUSTNESS.md)
 Q1; with the jump normalised as (Z₀ + Z₁)/√2, as in
 [Monotonicity](PROOF_MONOTONICITY_CPSI.md) Test B, |00⟩⟨11| pays 4γ, the local
 rate). A field that every pair shares with correlation η and every site feels at
@@ -354,7 +354,7 @@ excess that is one constant on each joint-popcount block (A's popcount p, B's
 q). For a popcount-conserving H that commutes with X^⊗N, the F1 palindrome
 survives between each block (p, q) and its Π image (q, N − p), Π(|A⟩⟨B|) = |B⟩⟨Ā|, each pair about
 a centre of its own
-([The Mirror under a Shared Field](../../experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md), checked in
+([The Mirror under a Shared Field](../../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md), checked in
 [`mirror_under_shared_field.py`](../../simulations/mirror_under_shared_field.py)). The
 Hermitian part of a local dissipator such as amplitude damping is diagonal in
 the product of its per-site eigenbases, and Re λ is the weighted mean of each product element's summed
@@ -469,7 +469,7 @@ than to this ladder; see
 ## 3. Numerical Verification
 
 The theorem was verified computationally in
-[Absorption Theorem Discovery](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md):
+[Absorption Theorem Discovery](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md):
 
 | Parameter | Range | Ratio α/(2γ⟨n_XY⟩) | CV |
 |-----------|-------|---------------------|-----|
@@ -484,7 +484,7 @@ total row pools the N rows, which the producer prints per N). The
 fourteen-digit agreement on record is a separate check: over all 1,024 modes of
 the N=5 Heisenberg chain the largest deviation of Re λ from −2γ⟨n_XY⟩ is
 2.4·10⁻¹⁴ ([`simulations/path_d_bell_pair_absorption.py`](../../simulations/path_d_bell_pair_absorption.py),
-recorded in [Cockpit Scaling](../../experiments/COCKPIT_SCALING.md) §11).
+recorded in [Cockpit Scaling](../../experiments/dynamics/COCKPIT_SCALING.md) §11).
 
 The 1,342 are the modes on which the ratio is defined: 4²+4³+4⁴+4⁵ = 1,360
 minus the 18 = Σ(N+1) kernel modes, where α/(2γ⟨n_XY⟩) is 0/0. The kernel is
@@ -627,10 +627,10 @@ than confirming the rule. Lindblad spectra are also closed under complex
 conjugation; composing that separate closure with F1 gives the
 frequency-preserving spectral representative −λ̄−2Σγ. It is not the vector
 transport performed by Π. The derivation below is what establishes the sum.
-**Source:** [Standing Waves](../../experiments/FACTOR_TWO_STANDING_WAVES.md)
+**Source:** [Standing Waves](../../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md)
 
 **Now a one-line corollary.** The palindromic weight swap
-([Light and Lens](../../experiments/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)) gives:
+([Light and Lens](../../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)) gives:
 
     ⟨n_XY⟩_fast + ⟨n_XY⟩_slow = N
 
@@ -805,7 +805,7 @@ breaks F1 need not have width 2Nγ or centre Nγ.
 
 **Previously:** The XOR drain contains N+1 modes at maximum decay rate 2Σγ,
 carrying all-{X,Y} Pauli content.
-**Source:** [XOR Space](../../experiments/XOR_SPACE.md)
+**Source:** [XOR Space](../../experiments/spectral/XOR_SPACE.md)
 
 **Now a complete classification.** Every Liouvillian eigenmode has a
 light content ⟨n_XY⟩ that determines its absorption:
@@ -922,14 +922,14 @@ and 5/3, in the same limit.
 
 Where the band's levels sit against the palindrome's centre Σγ = 3γ decides
 whether any state with the chain's reflection symmetry can carry a past/future
-cross term in the [Born shadow](../../experiments/BORN_RULE_SHADOW.md). The
+cross term in the [Born shadow](../../experiments/foundations/BORN_RULE_SHADOW.md). The
 branches that read 2.6040 and 2.6980 at J/γ = 1.5 live in the reflection-even
 parts of the single-excitation coherences and of their spin-flip copy, where all
 three stay below the centre exactly when J > γ/√3 (below it the pair that reads
 2.6980 crosses); the reflection-odd parts, which hold the branch that reads 2.4607
 beside the 10γ/3 band's 3.5393, keep modes on both sides of the centre at every
 coupling. Above J > γ/√3 the odd parts carry the cross term of every state
-([The Reflection Keeps Past and Future Apart](../../experiments/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md)).
+([The Reflection Keeps Past and Future Apart](../../experiments/mirror/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md)).
 
 ### 4.7 The recentred face: one diagonal, three pillars
 
@@ -993,7 +993,7 @@ See: [Primordial Qubit](../../hypotheses/PRIMORDIAL_QUBIT.md)
 not quadratic. That power follows from the generator's linear dependence on
 γ and the dissipator's diagonal action, not merely from the differential
 equation being first order in time. There is no E = mc² in the Lindblad cavity.
-See: [Absorption Theorem Discovery](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md)
+See: [Absorption Theorem Discovery](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 
 **"Absorption" is a name, not a process.** The word is in the title and runs
 through this document, and nothing is absorbed. The dissipator annihilates every
@@ -1034,7 +1034,7 @@ The boundary between theorem and interpretation is sharp:
   Other Pauli-string jump operators keep the form but change the count
   (n_YZ, n_XZ, or 4γ·n_nonI for depolarizing), per §2.
 - **Observed:** K = γt works as a dimensionless exposure coordinate (for the
-  Hamiltonian-dead |+⟩^⊗N of [K-Dosimetry](../../experiments/K_DOSIMETRY.md)
+  Hamiltonian-dead |+⟩^⊗N of [K-Dosimetry](../../experiments/gamma/K_DOSIMETRY.md)
   the reciprocity is exact at every γ).
 - **Interpreted:** γ is illumination, {I,Z} is the lens, the cavity is an optical instrument
 
@@ -1120,13 +1120,13 @@ the qutrit included, none of the three keeps it
 ## Source
 
 - Proof: this document
-- Numerical verification: [Absorption Theorem Discovery](../../experiments/ABSORPTION_THEOREM_DISCOVERY.md)
+- Numerical verification: [Absorption Theorem Discovery](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 - Simulation: [`simulations/absorption_theorem_discovery.py`](../../simulations/absorption_theorem_discovery.py)
 - Regime map for Section 4: [`simulations/absorption_ladder_regimes.py`](../../simulations/absorption_ladder_regimes.py)
-- Palindromic sum rule: [Standing Waves](../../experiments/FACTOR_TWO_STANDING_WAVES.md)
-- Weight swap: [Light and Lens](../../experiments/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)
+- Palindromic sum rule: [Standing Waves](../../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md)
+- Weight swap: [Light and Lens](../../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)
 - Spectral formulas: [Analytical Formulas](../ANALYTICAL_FORMULAS.md) (Formulas 3, 8, 33, D6)
-- XOR drain: [XOR Space](../../experiments/XOR_SPACE.md)
+- XOR drain: [XOR Space](../../experiments/spectral/XOR_SPACE.md)
 - Palindrome proof: [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)
 - Π definition: see the notation block in Section 1
 

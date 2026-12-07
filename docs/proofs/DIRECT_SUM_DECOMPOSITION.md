@@ -421,7 +421,7 @@ section for the same split stated at the parent theorem.
 
 - **Finer gradings:** V_even/V_odd is the mod-2 coarsening of the U(1)
   joint-popcount grading that number conservation already provides
-  ([SYMMETRY_CENSUS §1.2](../../experiments/SYMMETRY_CENSUS.md)); and this
+  ([SYMMETRY_CENSUS §1.2](../../experiments/mirror/SYMMETRY_CENSUS.md)); and this
   proof's own Π² = (−1)^{n_YZ} (Step 3, conjugation by X^⊗N) is a SECOND
   independent Z₂ charge, proven four days later as
   [Bit-b Parity](PROOF_BIT_B_PARITY_SYMMETRY.md). Together bit_a (n_XY,
@@ -431,7 +431,7 @@ section for the same split stated at the parent theorem.
   direct sum here is the coarsest layer of that structure.
 - [Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md): gain-loss coupled system; odd/even N stability asymmetry
 - [Standing Wave Theory](../STANDING_WAVE_THEORY.md): palindromic mode pairing; at odd N, when no further mirror acts inside a sector, the sector exchange leaves nothing to hold eigenvalues on the centre line Re λ = −Σγ, while at even N each sector's own mirror can keep them there
-- [PT Symmetry Analysis](../../experiments/PT_SYMMETRY_ANALYSIS.md): Π-sector P relation; full SRP class open
+- [PT Symmetry Analysis](../../experiments/mirror/PT_SYMMETRY_ANALYSIS.md): Π-sector P relation; full SRP class open
 
 ## External reference
 

@@ -8,7 +8,7 @@ SCRIPT = Path(__file__).parents[1] / "pt_symmetry_analysis.py"
 RESULT = Path(__file__).parents[1] / "results" / "pt_symmetry_analysis.txt"
 PHASE3_SCRIPT = Path(__file__).parents[1] / "pt_palindrome_breaking.py"
 PHASE3_RESULT = Path(__file__).parents[1] / "results" / "pt_palindrome_breaking.txt"
-DOCUMENT = Path(__file__).parents[2] / "experiments" / "PT_SYMMETRY_ANALYSIS.md"
+DOCUMENT = Path(__file__).parents[2] / "experiments" / "mirror" / "PT_SYMMETRY_ANALYSIS.md"
 EXPERIMENTS_README = Path(__file__).parents[2] / "experiments" / "README.md"
 SIMULATIONS = Path(__file__).parents[1]
 if str(SIMULATIONS) not in sys.path:

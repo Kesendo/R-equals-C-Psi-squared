@@ -2,7 +2,7 @@
 Optimal state search for the N=5 sacrifice-zone chain.
 =======================================================
 Question: does the "optimal protection state" story from
-experiments/ERROR_CORRECTION_PALINDROME.md survive when we move
+experiments/mirror/ERROR_CORRECTION_PALINDROME.md survive when we move
 from N=3 uniform-gamma to N=5 sacrifice-gamma? And does any state
 in the low-excitation subspace beat W5 full on slow-mode weight?
 

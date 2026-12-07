@@ -52,7 +52,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// lcm of the divisors, which agrees on every single seat and must miss on some sets, or the sweep
 /// could not tell the two rules apart. Read beside the derivation, each agreement is exact rather
 /// than a bound: the GF(p) rank can only overstate blindness, and the node modes the closed form
-/// counts (eigenvectors with a zero at every seat of the set, <c>experiments/THE_BLIND_SITE.md</c>
+/// counts (eigenvectors with a zero at every seat of the set, <c>experiments/seats/THE_BLIND_SITE.md</c>
 /// §5) lie in the blind subspace and bound it from below. The witness does not rebuild those modes;
 /// the lower half is the derivation's, and the same sandwich makes the single-seat MATCH exact
 /// too.</para>

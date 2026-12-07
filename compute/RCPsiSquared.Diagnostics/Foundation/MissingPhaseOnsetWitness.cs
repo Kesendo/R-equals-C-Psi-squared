@@ -7,7 +7,7 @@ using RCPsiSquared.Core.Numerics;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The lab for §8 of <c>experiments/THE_MOTION_AND_THE_MISSING_PHASE.md</c>: the three readings
+/// <summary>The lab for §8 of <c>experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md</c>: the three readings
 /// of a broken mirror do not share an onset, and each one's first nonzero Taylor order and leading
 /// coefficient is an exact Gaussian rational. §9 of that page states the recurrence and names this
 /// object as the home of its exact-arithmetic checks at N = 5, 7, 9, 11, 13; they run here, at inspect

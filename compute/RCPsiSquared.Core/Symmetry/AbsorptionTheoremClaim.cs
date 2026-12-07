@@ -92,7 +92,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// boundary actually runs"; each case checked in <c>simulations/absorption_ladder_regimes.py</c>). A field that
 /// every pair shares with correlation η and every site feels at γ has a dissipator still diagonal in the
 /// coherence basis, |A⟩⟨B| paying 2γ[(1 − η)·Hamming(A, B) + η·(Δpopcount)²] (proof §2;
-/// <c>experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>, <see cref="CorrelatedZDephasingPriceClaim"/>).</para>
+/// <c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>, <see cref="CorrelatedZDephasingPriceClaim"/>).</para>
 ///
 /// <para><b>The coefficient 2.</b> It comes straight from Step 2: Z anticommutes with X and Y, so
 /// ZXZ − X = −2X, and no dimension enters. The repository also carries it as the Pi2 dyadic
@@ -132,7 +132,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// ratio is 0/0, are the ⟨n_XY⟩ = 0 end of the law rather than exceptions to it). Over all 1,024
 /// modes of the N = 5 Heisenberg chain the largest deviation is 2.4·10⁻¹⁴
 /// (<c>simulations/path_d_bell_pair_absorption.py</c>, recorded in
-/// <c>experiments/COCKPIT_SCALING.md</c> §11). The per-site law on the N = 3 Heisenberg chain with
+/// <c>experiments/dynamics/COCKPIT_SCALING.md</c> §11). The per-site law on the N = 3 Heisenberg chain with
 /// a non-uniform γ: <c>simulations/absorption_gamma_vector.py</c>. In C#,
 /// <c>AbsorptionTheoremClaimTests</c> checks Herm(L) = diag(−2·Σ_l γ_l·Δ_l) entry by entry and
 /// exactly for a random complex Hermitian H, and the per-site law on every right and every left
@@ -172,8 +172,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: the proof (Theorems 1 and 2, the Extensions, §4.7),
 /// <c>docs/ANALYTICAL_FORMULAS.md</c> (entry AT and the entries in <see cref="FNumberedDirectChildren"/>),
-/// <c>experiments/ABSORPTION_THEOREM_DISCOVERY.md</c>, <c>experiments/hardware/IBM_ABSORPTION_THEOREM.md</c>,
-/// <c>experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> (the cell costs and the Hamming-complement sum)
+/// <c>experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md</c>, <c>experiments/hardware/IBM_ABSORPTION_THEOREM.md</c>,
+/// <c>experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> (the cell costs and the Hamming-complement sum)
 /// and <see cref="Pi2DyadicLadderClaim"/>.</para></summary>
 public sealed class AbsorptionTheoremClaim : Claim
 {
@@ -339,9 +339,9 @@ public sealed class AbsorptionTheoremClaim : Claim
                "docs/proofs/PROOF_ABSORPTION_THEOREM.md + " +
                "docs/proofs/PROOF_F1_NONUNIFORM_GAMMA.md + " +
                "docs/ANALYTICAL_FORMULAS.md (AT and the entries in FNumberedDirectChildren) + " +
-               "experiments/ABSORPTION_THEOREM_DISCOVERY.md + " +
+               "experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md + " +
                "experiments/hardware/IBM_ABSORPTION_THEOREM.md + " +
-               "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
+               "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
         Ladder = ladder ?? throw new ArgumentNullException(nameof(ladder));
@@ -382,7 +382,7 @@ public sealed class AbsorptionTheoremClaim : Claim
                          "with it, or the Name's title closing with it in parentheses); the others are not listed, " +
                          "and knowledge descendants AbsorptionTheoremClaim walks the whole set.");
             yield return new InspectableNode("numerical verification",
-                summary: "1,342 active modes of the N = 2..5 Heisenberg chain (J = 1, γ₀ = 0.05), ratio mean 1.000000, CV 0.0000 to the printed digits (simulations/absorption_theorem_discovery.py); N = 5, all 1,024 modes, largest deviation 2.4·10⁻¹⁴ (simulations/path_d_bell_pair_absorption.py, experiments/COCKPIT_SCALING.md §11); per-site law on right and left eigenvectors with a complex H and non-uniform γ at N = 2, 3 gated in AbsorptionTheoremClaimTests.");
+                summary: "1,342 active modes of the N = 2..5 Heisenberg chain (J = 1, γ₀ = 0.05), ratio mean 1.000000, CV 0.0000 to the printed digits (simulations/absorption_theorem_discovery.py); N = 5, all 1,024 modes, largest deviation 2.4·10⁻¹⁴ (simulations/path_d_bell_pair_absorption.py, experiments/dynamics/COCKPIT_SCALING.md §11); per-site law on right and left eigenvectors with a complex H and non-uniform γ at N = 2, 3 gated in AbsorptionTheoremClaimTests.");
             yield return new InspectableNode("hardware reading and its fence",
                 summary: "IBM Torino Q52 single qubit: excess/(2γ*) = 1.03 on the T2* baseline (experiments/hardware/IBM_ABSORPTION_THEOREM.md). " +
                          "At N = 1 γ* comes from the same envelope, so the ratio is 1 by construction up to the T1 each side " +

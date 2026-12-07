@@ -396,7 +396,7 @@ def palindrome_residual_norm_squared_factor_graph(N, B, D2, hamiltonian_class='m
 
     The c_H anchor is graph-independent: at N=2 chain and any topology
     with one bond it equals ‖M(2, single bond)‖². See
-    experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
+    experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
 
     Args:
         N: number of sites in the graph (>= 2)
@@ -442,7 +442,7 @@ def palindrome_residual_norm_squared_factor(N, hamiltonian_class='main'):
     where c_H = ‖M(2)‖² is a per-Hamiltonian anchor constant fixed at the
     minimum chain length (one bond). Verified to machine precision (std
     < 3·10⁻¹⁶) at N ∈ {2, 3, 4, 5} on representative Hamiltonians from each
-    class; see experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
+    class; see experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
 
     The (N − 1) factor counts bonds; the 4^(N − 2) factor is the operator-
     space extension when adding qubits beyond the minimal 2-site bond. The
@@ -512,7 +512,7 @@ def palindrome_residual_norm_ratio_squared(N1, N2, hamiltonian_class='main'):
 
     Verified at N=3 → N=4 and N=4 → N=5 across all 120 unordered
     Pauli-pair chain Hamiltonians at γ = 0.1, J = 1.0; see
-    experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
+    experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
 
     Args:
         N1: source chain length (>= 2, i.e. >= 1 bond)
@@ -1967,7 +1967,7 @@ def k_local_purity(rho, sites, N):
 # capacity than F71-breaking ones at odd N (balanced split, e.g. N=5)
 # and LOWER capacity at even N (unbalanced split, e.g. N=6). The
 # capacity-optimal receiver class flips with bond-count parity.
-# Documented in experiments/J_BLIND_RECEIVER_CLASSES.md.
+# Documented in experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
 
 def chain_mirror_state(N):
     """Chain-mirror operator R on 2^N Hilbert space.
@@ -2051,8 +2051,8 @@ def receiver_engineering_signature(psi):
     (predicted balanced 3+3, F71-eigenstate wins) and N=8 (predicted
     unbalanced 4+3, F71-breaking wins) is testable but uncomputed.
 
-    See experiments/J_BLIND_RECEIVER_CLASSES.md (Update 2026-04-28 N-scaling)
-    and experiments/RECEIVER_VS_GAMMA_SACRIFICE.md.
+    See experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md (Update 2026-04-28 N-scaling)
+    and experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md.
 
     Args:
         psi: state vector in C^{2^N}
@@ -2496,7 +2496,7 @@ class Confirmations:
             'measured_value': {'truly': +0.011, 'soft': -0.711, 'hard': +0.205,
                                'delta_soft_minus_truly': -0.722},
             'hardware_data': 'data/ibm_soft_break_april2026/soft_break_ibm_marrakesh_20260426_001101.json',
-            'experiment_doc': 'experiments/V_EFFECT_FINE_STRUCTURE.md',
+            'experiment_doc': 'experiments/mirror/V_EFFECT_FINE_STRUCTURE.md',
             'framework_primitive': 'palindrome_residual + classify_pauli_pair',
             'description': 'Super-operator palindrome trichotomy (truly/soft/hard) tomographically distinguishable on Heron r2 hardware at N=3. T1/T2 noise actually amplifies the soft-break signal.',
         },
@@ -2508,7 +2508,7 @@ class Confirmations:
             'predicted_value': 'F25: CΨ(t) = f·(1+f²)/6 with f = exp(-4·γ·t)',
             'measured_value': 'RMS residual 0.0097 vs in-situ γ_fit',
             'hardware_data': 'data/ibm_cusp_slowing_april2026/ (April 26 precision run)',
-            'experiment_doc': 'experiments/CRITICAL_SLOWING_AT_THE_CUSP.md',
+            'experiment_doc': 'experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md',
             'framework_primitive': 'F25 closed-form CΨ(t)',
             'description': 'Bell+ trajectory through CΨ=1/4 cusp confirmed point-by-point on Kingston (19 delay points, qubits 14-15).',
         },
@@ -2520,7 +2520,7 @@ class Confirmations:
             'predicted_value': 'F57: γ-independent, F25 prefactor 1.0801 for pure Z-dephasing',
             'measured_value': 'Pair A 0.6492, Pair B 0.6937 (6.3% spread despite 2.55× γ ratio)',
             'hardware_data': 'data/ibm_cusp_slowing_april2026/cusp_slowing_ibm_kingston_20260416_212042.json',
-            'experiment_doc': 'experiments/CRITICAL_SLOWING_AT_THE_CUSP.md',
+            'experiment_doc': 'experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md',
             'framework_primitive': 'K_dwell formula in F57',
             'description': 'γ-invariance of K_dwell at CΨ=1/4 boundary verified on Kingston with two qubit pairs at 2.55× different γ. Absolute prefactor 0.67 vs predicted 1.08 due to T1 amplitude damping.',
         },

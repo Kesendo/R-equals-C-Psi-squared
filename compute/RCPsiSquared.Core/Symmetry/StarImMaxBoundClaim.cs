@@ -78,7 +78,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// itself is common to every Heisenberg topology.</para>
 ///
 /// <para><b>Cavity-picture reading.</b> This claim is the typed-statement form of
-/// <c>experiments/STAR_CONFOCAL_LIMIT.md</c> (the point-focus limit of the
+/// <c>experiments/spectral/STAR_CONFOCAL_LIMIT.md</c> (the point-focus limit of the
 /// optical-cavity framework). The γ=0.5, J=1 reading "Im/σ = 1 when
 /// J = 2γ" is the Q = 2 row of the Im/σ = Q/2 lock; the γ-independent statement
 /// makes clear the closed form is a property of star geometry, not of any
@@ -86,7 +86,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Heisenberg topology and is not the star's (see the node below).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md</c> (primary derivation) +
-/// <c>experiments/STAR_CONFOCAL_LIMIT.md</c> (the cavity-picture sibling reading) +
+/// <c>experiments/spectral/STAR_CONFOCAL_LIMIT.md</c> (the cavity-picture sibling reading) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/RingN4DihedralLockClaim.cs</c> (sister bound via same Casimir technique) +
 /// <c>compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs</c> (parent F1) +
 /// 24 <c>simulations/results/q_sweep_anchor/star_N{3..6}_Q*.json</c> + <c>simulations/results/f1_n8_n9_metrics/star_N8.json</c>.</para>
@@ -211,7 +211,7 @@ public sealed class StarImMaxBoundClaim : Claim
         : base("Im_max(star, N, J) = J·N/2 at uniform γ, independent of γ; closed-form via the H_star = J·S_0·S_L hub-leaf Casimir, realised by the |β_k⟩⟨ferro| coherences; J·N/2 is the MINIMUM of ΔE_max over connected graphs (star the unique minimiser, exhaustive at N ≤ 6), while the saturation itself is common to every Heisenberg topology; 25 distinct (N, Q) anchors over 29 runs from the 2026-05-19 Q-sweep and the SLOW_N8 sweep, worst relative deviation 1.98e-14",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md (primary derivation) + " +
-               "experiments/STAR_CONFOCAL_LIMIT.md (the cavity-picture sibling reading) + " +
+               "experiments/spectral/STAR_CONFOCAL_LIMIT.md (the cavity-picture sibling reading) + " +
                "compute/RCPsiSquared.Core/Symmetry/RingN4DihedralLockClaim.cs (sister bound via same Casimir technique) + " +
                "compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs (parent F1) + " +
                "simulations/results/q_sweep_anchor/star_N{3..6}_Q*.json (24 anchors) + " +

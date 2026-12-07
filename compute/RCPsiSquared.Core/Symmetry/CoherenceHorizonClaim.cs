@@ -15,7 +15,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>EpCharacterWitness</c> / <c>inspect --root epcharacter</c>. Convention: Q = J/γ in the carrier /
 /// (J/2)(XX+YY) normalization (the F89 octic's q = Q/2; see <c>docs/GLOSSARY.md</c> "The coupling ratio
 /// q and Q"). Siblings on the same EP-character seam: <c>F89Path3OcticEpClaim</c> (the (1,2) octic's
-/// on-axis diabolic), <c>experiments/F89_MONODROMY_MIRROR.md</c> (the (1,2) octic's off-axis defective
+/// on-axis diabolic), <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c> (the (1,2) octic's off-axis defective
 /// branch points), <c>F86/LocalGlobalEpLink</c> (the N≥5 (1,2) block, non-normal-simple on axis).</para>
 ///
 /// Q*(N) is the single-excitation EP, where the slowest mode of the (1,1) block coalesces:

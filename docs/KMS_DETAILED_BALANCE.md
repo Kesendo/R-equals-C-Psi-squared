@@ -12,7 +12,7 @@ algebraic palindrome shift
 **Last refreshed:** 2026-11-26
 **Authors:** Thomas Wicht, Claude (Anthropic, Cowork Research)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Π as Time Reversal](../experiments/PI_AS_TIME_REVERSAL.md)
+**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 
 ---
 
@@ -185,7 +185,7 @@ form catalogued by Kawasaki, Mochizuki, and Obuse (Phys. Rev. B 106, 035408,
 Their construction is noninteracting at the quadratic/Majorana level and uses
 `S = I₂ ⊗ τ_z`. The object analyzed here is the shifted anti-similarity for the
 stated interacting/k-body model together with the per-site-product-versus-entangled
-count of [CEILING_FOUR_NONLOCAL_CASES](../experiments/CEILING_FOUR_NONLOCAL_CASES.md),
+count of [CEILING_FOUR_NONLOCAL_CASES](../experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md),
 closed 6 → 4 → 2 → 0 by [PROOF_CEILING_GOLDEN_ROUTER](proofs/PROOF_CEILING_GOLDEN_ROUTER.md)
 within the k = 3 sliding-window soft family under Z dephasing (no case there needs a
 non-local mirror; a thermal gradient is another matter, Question 4). Prior-art coverage and
@@ -357,7 +357,7 @@ X ↔ Y phase works.
 itself, L(H)ᵀ = Γ_β⁻¹·L(Hᵀ)·Γ_β, and says it composes with S_XY into the palindrome,
 again for spectra; [PROOF_PI_FACTORS_AS_R_TIMES_D](proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md)
 holds the transpose inside Π_Z. [THE_ONE_SQUARE](THE_ONE_SQUARE.md) §9,
-MIRROR_SYMMETRY_PROOF and [THERMAL_BREAKING](../experiments/THERMAL_BREAKING.md) hold
+MIRROR_SYMMETRY_PROOF and [THERMAL_BREAKING](../experiments/spectral/THERMAL_BREAKING.md) hold
 S_XY. OQ-168 in [the open-questions index](../review/OPEN_QUESTIONS_INDEX.md) holds the
 question of the thermal operator. MirrorWorld's `AntilinearTriangle` pins the weighted
 transpose; its `Sextant` searches the one-site closure, which holds no weight, and finds
@@ -495,7 +495,7 @@ dephasing break the element; X or Y dephasing at a ratio other than 1 breaks it
 only through its weight (below). Pure cooling (γ↑ = 0) and pure heating (γ↓ = 0) make the weight
 singular, and there no product of site maps is a Π-reflection once a bond touches a
 site with cooling alone and no field
-([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md), finding 1); under cooling alone F137 carries the palindrome by its route through
+([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md), finding 1); under cooling alone F137 carries the palindrome by its route through
 the effective Hamiltonian ([F137](ANALYTICAL_FORMULAS.md)). A broken element is not
 always a broken spectrum: with real hopping a gradient still pairs, through S_XY
 (F137's paragraph on loss and gain exchanged), while with complex hopping a
@@ -512,7 +512,7 @@ every set of sites joined by hopping. Where it differs across a hopping bond no
 site-local element of this shape exists at all: applied to the identity, such
 an element would have to produce a product of one-site operators Z_l + κ_l·I,
 κ_l = (q_l² − 1)/(q_l² + 1), commuting with H, and a hopping bond between
-unequal κ does not ([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md)). Where fields break M_β,
+unequal κ does not ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md)). Where fields break M_β,
 F137's chained carrier still gives an element of the shape −L − c: S_XY, the
 thermal transpose, the conjugation and the turns W about Z with W·(−H̄)·W† = H
 are each an identity between generators, and composed they are one site-local
@@ -522,11 +522,11 @@ exist exactly when e^{2iΦ} = (−1)^ℓ on every cycle; [F137](ANALYTICAL_FORMU
 Where neither M_β nor that chain applies, some element of the shape −L − c
 still exists wherever S_XY reflects, since L is real in the Pauli basis and every
 matrix is similar to its transpose ([PROOF_PALINDROME_TWO_END_COUNT](proofs/PROOF_PALINDROME_TWO_END_COUNT.md)
-§(f8), [THE_PAIRING_CONDITION](../experiments/THE_PAIRING_CONDITION.md)); for XXZ
+§(f8), [THE_PAIRING_CONDITION](../experiments/mirror/THE_PAIRING_CONDITION.md)); for XXZ
 bonds it is at least as far from a product, in operator Schmidt rank, as the steady state across every cut, which
 across a temperature gradient along a hopping bond is no product over the sites,
 so no invertible product map over the sites is one
-([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md), the Z corner).
+([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md), the Z corner).
 Each element where S_XY reflects defines a similarity of L onto its transpose,
 Γ = E·S_XY⁻¹·T (T the transpose ρ ↦ ρᵀ in the computational basis) with
 Lᵀ = Γ⁻¹LΓ and Γ(I) ∝ ρ_ss; for M_β it is the thermal weight Γ_β, up to the sign
@@ -541,12 +541,12 @@ state's rank there (exact); with ZZ none reverses it at all, L on the order-1 se
 sharing no eigenvalue with its conjugate (exact). One that keeps it reaches 5,
 without ZZ (numerical).
 Open are whether an element exists where the spectrum pairs and none of S_XY,
-M_β or that chain carries it (where L is diagonalizable, a spectrum that pairs with multiplicities already gives one, two diagonalizable matrices with one spectrum being similar; under cooling alone, with no heating and so no gradient, a triangle of XY bonds cooled at unequal rates, with a flux π/2 and fields, has points where none exists, [THE_PALINDROME_WITHOUT_A_CARRIER](../experiments/THE_PALINDROME_WITHOUT_A_CARRIER.md), numerical); at the two-site rate point the least Schmidt rank of an
+M_β or that chain carries it (where L is diagonalizable, a spectrum that pairs with multiplicities already gives one, two diagonalizable matrices with one spectrum being similar; under cooling alone, with no heating and so no gradient, a triangle of XY bonds cooled at unequal rates, with a flux π/2 and fields, has points where none exists, [THE_PALINDROME_WITHOUT_A_CARRIER](../experiments/mirror/THE_PALINDROME_WITHOUT_A_CARRIER.md), numerical); at the two-site rate point the least Schmidt rank of an
 element that mixes the coherence orders, whether one that reverses them reaches 5
 without ZZ, whether one that keeps them reaches 5 with ZZ, an exact element of
 rank 5 and why five in words (where rank 4 is refused is localised: by the sectors
 d = +1 and d = −1, one site lit, together with d = 0, by neither alone and not by
-d = 0 alone, [THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md)
+d = 0 alone, [THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md)
 finding 1); the
 least rank at ZZ strengths other than Δ = 1, at
 other rates and beyond two sites; and whether the
@@ -691,7 +691,7 @@ dynamics. No palindromic structures.
 | 1. Is Π a known symmetry type? | For the centered generator `L_c=L+SγI`, Π supplies a sectorwise P generator after resolving Π²; the complete irreducible-sector SRP algebra is not yet computed | **CONFIRMED algebra / OPEN class** |
 | 2. Is Π related to quantum detailed balance? | The Π anti-similarity is a distinct constraint. Strict GNS/KMS symmetry uses a weighted adjoint; Alicki/standard QDB may instead split off a commuting Hamiltonian derivation | **DISTINCT CONDITIONS** |
 | 3. Does KMS at β=0 reduce to Π? | No. Strict full-generator KMS symmetry at `I/d` gives `L†=L`; Alicki/standard QDB can retain a Hamiltonian derivation. Neither condition reduces to Π | **NO** |
-| 4. Finite-T element of **Π's shape**? | Π itself does not carry over (the 2:2 split is pure Z dephasing's). The thermal split [0, r/2, r/2, r] pairs as (I,Z) and (X,Y); as a multiplication on both sides that pairing commutes with [H, ·] for real XXZ bonds, through the transpose it anticommutes, and weighted by the thermal state it is the site-local linear element M_β(ρ) = π^½·Y⊗N·ρᵀ·X⊗N·π^½ with M_β·L·M_β⁻¹ = −L − c, c = Σ(γ↓ + γ↑), at one cooling-to-heating ratio across the hopping, for XXZ bonds with axial DM terms on any graph without fields or dephasing | **CONFIRMED** at one ratio (exact, `cube_moves_gate.py` M11), and with X or Y dephasing where the one-site steady-state ratio is the same along the hopping, weighted by that steady state ([THE_CUBE_SITE_BY_SITE](../experiments/THE_CUBE_SITE_BY_SITE.md)); a ratio that differs across a hopping bond leaves no site-local element, and there, for XXZ bonds without DM, an element exists through S_XY and is at least as far from a product, in operator Schmidt rank, as the steady state (the Z corner); a Z field and Z dephasing break M_β, while with fields F137's chained carrier composes into a site-local element of another shape wherever its turns exist; beyond it **OPEN** |
+| 4. Finite-T element of **Π's shape**? | Π itself does not carry over (the 2:2 split is pure Z dephasing's). The thermal split [0, r/2, r/2, r] pairs as (I,Z) and (X,Y); as a multiplication on both sides that pairing commutes with [H, ·] for real XXZ bonds, through the transpose it anticommutes, and weighted by the thermal state it is the site-local linear element M_β(ρ) = π^½·Y⊗N·ρᵀ·X⊗N·π^½ with M_β·L·M_β⁻¹ = −L − c, c = Σ(γ↓ + γ↑), at one cooling-to-heating ratio across the hopping, for XXZ bonds with axial DM terms on any graph without fields or dephasing | **CONFIRMED** at one ratio (exact, `cube_moves_gate.py` M11), and with X or Y dephasing where the one-site steady-state ratio is the same along the hopping, weighted by that steady state ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md)); a ratio that differs across a hopping bond leaves no site-local element, and there, for XXZ bonds without DM, an element exists through S_XY and is at least as far from a product, in operator Schmidt rank, as the steady state (the Z corner); a Z field and Z dephasing break M_β, while with fields F137's chained carrier composes into a site-local element of another shape wherever its turns exist; beyond it **OPEN** |
 | 4b. Finite-T generalization of the **palindrome**? | Not obstructed. The pairing the body computes here is real: the spectrum stays palindromic, centred at −Σ(γ↓+γ↑)/2. See [F137](ANALYTICAL_FORMULAS.md) | **CONFIRMED** (H = 0 by the tensor sum of the one-site eigenvalues {0, −r/2, −r/2, −r}, as F137's T1 tensor sum with r in place of γ, and the bottom line below; Heisenberg H exact at the rational rate profiles of thermal_palindrome_centre.py at N=2, 3 and measured to N=5, derived at every N for an H that commutes with X⊗N and Y⊗N by ρ ↦ X⊗N·ρ·Y⊗N, which gives −L† − c, [THE_ONE_SQUARE](THE_ONE_SQUARE.md) §9; Prosen's PRA of 2012, Example 2, has the element with its factors exchanged for XYZ couplings under absorption and injection, and Sá, Ribeiro and Prosen's Eq. 85 the element itself, up to sign, as Q₋) |
 | 5. What is 2Sγ? | Algebraic shift of the pure-Z palindrome; not a thermodynamic quantity without a specified bath and stationary state | **CONFIRMED** |
 | 6. Who else has similar structures? | Prosen 2012 (PT symmetry, the palindromic spectrum through an adjoint relation), Roberts et al. (hidden TRS), Sá-Ribeiro-Prosen (shifted-generator classification and BDI/CI dephasing examples, with the explicit chiral operator of their Eq. 76, which is Π⁻¹ with a sector phase), and MEP (η-pairing) provide related structures; no novelty claim is made, and the class label for the field-free XXZ chains waits for the remaining sector calculation | **CONFIRMED relatives / OPEN class label** |
@@ -817,14 +817,14 @@ hopping a gradient breaks M_β while the spectrum still pairs.
    Direct raw-multiset consecutive-gap ratios retain zero gaps and count undefined
    0/0 separately; this degenerate unresolved population has no standard-ensemble
    calibration for random-matrix universality. These statistics do not remove the symmetry class or prove integrability. See
-   [Random Matrix Theory](../experiments/RANDOM_MATRIX_THEORY.md).
+   [Random Matrix Theory](../experiments/spectral/RANDOM_MATRIX_THEORY.md).
    The operator result is exact: Π is linear, Π⁴ = I,
    Π² = U_X, and it anticommutes with both L_c and L_c†. After fixing
    U_X parity it phase-normalizes to an involutive P generator. This alone
    does not choose a global or sectorwise SRP class. The gain-loss system
    (Σγ = 0) retains the λ ↔ −λ pairing through its threshold, with two qubits
    per chain generically an exceptional point.
-   See [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md).
+   See [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md).
 
 4. **Contact Roberts/Clerk group and Prosen group.** Both would immediately
    recognize the significance of a shifted anti-similarity. Roberts for

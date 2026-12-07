@@ -50,7 +50,7 @@ public sealed record RoutingResult(
 /// <para>This routing reproduces <see cref="PauliPairTrichotomy.Classify(Core.ChainSystems.ChainSystem,
 /// IReadOnlyList{PauliTerm}, double, double, PauliLetter)"/> bit-exactly across all 36 two-term combos.
 /// The fate it reads holds from N = 3 on (at N = 2, a single bond, all 36 two-term sets pair,
-/// experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md); the optional <c>n</c> drives only the parity-break cross-check
+/// experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md); the optional <c>n</c> drives only the parity-break cross-check
 /// ‖[H, X^⊗N]‖ &gt; 0. Ported from <c>simulations/framework/diagnostics/q_family_routing.py</c>.</para></summary>
 public static class TwoTermPalindromeRouting
 {

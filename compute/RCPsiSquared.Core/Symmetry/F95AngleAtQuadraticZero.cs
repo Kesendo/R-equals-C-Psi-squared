@@ -54,7 +54,7 @@ public sealed class F95AngleAtQuadraticZero : Claim
             "docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md + " +
             "docs/ANALYTICAL_FORMULAS.md F95 + " +
             "simulations/angle_at_zero_tier1_candidate.py + " +
-            "experiments/BOUNDARY_NAVIGATION.md")
+            "experiments/crossing/BOUNDARY_NAVIGATION.md")
     {
     }
 

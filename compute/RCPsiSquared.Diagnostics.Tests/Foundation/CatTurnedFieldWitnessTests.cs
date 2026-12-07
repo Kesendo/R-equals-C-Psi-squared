@@ -6,7 +6,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The live witness of F168 (<c>experiments/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): the cat under
+/// <summary>The live witness of F168 (<c>experiments/mirror/THE_CAT_UNDER_A_TURNED_FIELD.md</c>): the cat under
 /// Z dephasing, a field at cos φ = 3/5 and a coupling commuting with X^⊗N and Σ Z_l, its centred odd
 /// moments read exactly in the Pauli basis. Every comparison is exact (rational arithmetic).</summary>
 public class CatTurnedFieldWitnessTests

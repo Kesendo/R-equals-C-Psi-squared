@@ -150,7 +150,7 @@ for YZ+ZY
 [X3_WINDOW_HARDWARE_PREDICTION](../../experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md)
 §1). X^⊗3 is Π²_Z, the conjugation the
 [F88b](../ANALYTICAL_FORMULAS.md#f88b) lens reads, and X^N is this law's
-third mirror in [LATTICE_H_THREAD](../../experiments/LATTICE_H_THREAD.md)
+third mirror in [LATTICE_H_THREAD](../../experiments/mirror/LATTICE_H_THREAD.md)
 §1: the zero is the (−,+) cell of this proof's §1 with M = X^⊗3 in place
 of R, an M-even generator, an operator-M-even preparation and an M-odd
 readout. On YZ+ZY at equal rates the zero needs no rule at all: H

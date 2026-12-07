@@ -3,7 +3,7 @@
 **Status:** Fully proven (all three steps analytic). Steps 2–3 additionally verified numerically.
 **Date:** April 12, 2026
 **Authors:** Thomas Wicht, Claude (chat)
-**Context:** Identified during Track B of the three-values investigation (chat session 2026-04-12). Recorded here before the companion Track B experiment ([Sector Projection Formula](../../experiments/SECTOR_PROJECTION_FORMULA.md)) wrote it, so the experiment could cite the proof rather than re-derive it.
+**Context:** Identified during Track B of the three-values investigation (chat session 2026-04-12). Recorded here before the companion Track B experiment ([Sector Projection Formula](../../experiments/dynamics/SECTOR_PROJECTION_FORMULA.md)) wrote it, so the experiment could cite the proof rather than re-derive it.
 
 ---
 
@@ -57,7 +57,7 @@ Let N_op = Σ_k (I − Z_k)/2 be the total-excitation-number operator. Direct co
 
 Therefore dp_w/dt = 0. This holds for all t, in particular p_w(∞) = p_w(0) = Tr(P_w ρ₀). End Step 1.
 
-**Note:** Step 1 is equivalent to the sector conservation theorem proven independently in [Cusp-Lens Connection](../../experiments/CUSP_LENS_CONNECTION.md) and formalized in the [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md). It is re-derived here for self-containedness.
+**Note:** Step 1 is equivalent to the sector conservation theorem proven independently in [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md) and formalized in the [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md). It is re-derived here for self-containedness.
 
 Step 1 is also **wider than the theorem it feeds**. Nothing in it needs a rate to be nonzero or a graph to be connected: the computation above only uses that H and every L_k commute with N_op. So sector-population conservation holds for γ_k ≥ 0 on any graph. The stronger hypothesis enters at Step 2.
 
@@ -73,7 +73,7 @@ The claim is: restricted to the (w, w) diagonal sector (operators of the form P_
 
 **(a) ∩ (b) = {α · I_w}.** The unique density matrix in this algebra is P_w / d_w. End Step 2.
 
-**Numerical cross-check:** verified for N=3-7 chain, and at N=4-5 for the four connected topologies (chain, ring, star, complete) surveyed in [Symmetry Census](../../experiments/SYMMETRY_CENSUS.md). Zero exceptions.
+**Numerical cross-check:** verified for N=3-7 chain, and at N=4-5 for the four connected topologies (chain, ring, star, complete) surveyed in [Symmetry Census](../../experiments/mirror/SYMMETRY_CENSUS.md). Zero exceptions.
 
 ### Step 2b (off-diagonal sectors decay to zero)
 
@@ -101,9 +101,9 @@ End proof.
 
 2. **Asymptotic state is a function of (p_0, ..., p_N) alone.** Two initial states with identical sector populations produce identical asymptotic states, regardless of their coherences or sector-internal structure. The vector (p_0, ..., p_N) is a complete invariant for the purpose of predicting ρ(∞).
 
-3. **"Number of exits used" is the Hilbert-sector support size.** The number of attractors that ρ₀ contributes to is |{w : p_w > 0}|. A product state uses 1, a Bell+ state on two qubits uses 2, a GHZ state uses 2 (w=0 and w=N). The |+⟩⊗N state uses all N+1. Note: [Symmetry Census, "Which sectors are reachable"](../../experiments/SYMMETRY_CENSUS.md) counts these as Liouville blocks (w_bra, w_ket); a GHZ state populates 2 Hilbert sectors but 4 Liouville blocks (the two diagonal blocks plus the off-diagonal coherences that decay). Both counts are valid; they describe different objects.
+3. **"Number of exits used" is the Hilbert-sector support size.** The number of attractors that ρ₀ contributes to is |{w : p_w > 0}|. A product state uses 1, a Bell+ state on two qubits uses 2, a GHZ state uses 2 (w=0 and w=N). The |+⟩⊗N state uses all N+1. Note: [Symmetry Census, "Which sectors are reachable"](../../experiments/mirror/SYMMETRY_CENSUS.md) counts these as Liouville blocks (w_bra, w_ket); a GHZ state populates 2 Hilbert sectors but 4 Liouville blocks (the two diagonal blocks plus the off-diagonal coherences that decay). Both counts are valid; they describe different objects.
 
-4. **The cusp exit and lens exit are both instances of this theorem.** The lens exit (thermalization within a single excitation sector, see [Concentrator Geometry](../../experiments/CONCENTRATOR_GEOMETRY.md)) corresponds to initial states with p_1 = 1 (single-excitation sector only). The cusp exit (simultaneous thermalization across multiple sectors, see [Cusp-Lens Connection](../../experiments/CUSP_LENS_CONNECTION.md)) corresponds to initial states with p_w > 0 for two or more w. The "two exits" framing of earlier documents is a special case of the general N+1-exit structure.
+4. **The cusp exit and lens exit are both instances of this theorem.** The lens exit (thermalization within a single excitation sector, see [Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md)) corresponds to initial states with p_1 = 1 (single-excitation sector only). The cusp exit (simultaneous thermalization across multiple sectors, see [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md)) corresponds to initial states with p_w > 0 for two or more w. The "two exits" framing of earlier documents is a special case of the general N+1-exit structure.
 
 ---
 
@@ -111,7 +111,7 @@ End proof.
 
 - **Holds for:** Heisenberg Hamiltonian on any **connected** graph topology, local Z-dephasing with γ_k > 0 at **every** site, any N ≥ 2. Step 1 alone is wider, holding for γ_k ≥ 0 on any graph.
 - **Breaks for:** Amplitude damping (L_k = √(γ_k) σ_k⁻ does not commute with N_op), transverse-field Hamiltonians (H includes X_k or Y_k terms that do not commute with N_op), non-Markovian dynamics (no Lindblad form), and disconnected graphs (Step 2 part (b)'s adjacent-transposition argument has no path between two configurations in different components).
-- **The argument needs a support covering every site; the conclusion need not.** With γ = 0 at some sites, Step 2 part (a) and Step 2b have no k to spend for pairs that agree wherever γ is nonzero, so the proof stops. The `scope` run of [The Blind Site](../../experiments/THE_BLIND_SITE.md) decides eight supports at N = 5 on the uniform chain, the full one and seven sparse ones, without an eigensolver. It bounds the undamped space of L, the span of every eigenvector whose eigenvalue lies on the imaginary axis (The Node Pair's peripheral space), from above by a GF(p) rank and from below by the N+1 sector projectors, which are stationary for every support; that is the instrument of [The Node Pair](PROOF_NODE_PAIR_RESOLVENT.md)'s gate G5, run on the full space. For seven of the eight supports the two bounds meet at 6: the undamped space is the span of the P_w, and every initial state converges to Σ_w p_w P_w/d_w. The eighth, the single centre seat, is where they do not meet at 6; there the upper bound is 24, and the next point meets it from below. Other N and other graphs are not decided here; the certificate runs on any support.
+- **The argument needs a support covering every site; the conclusion need not.** With γ = 0 at some sites, Step 2 part (a) and Step 2b have no k to spend for pairs that agree wherever γ is nonzero, so the proof stops. The `scope` run of [The Blind Site](../../experiments/seats/THE_BLIND_SITE.md) decides eight supports at N = 5 on the uniform chain, the full one and seven sparse ones, without an eigensolver. It bounds the undamped space of L, the span of every eigenvector whose eigenvalue lies on the imaginary axis (The Node Pair's peripheral space), from above by a GF(p) rank and from below by the N+1 sector projectors, which are stationary for every support; that is the instrument of [The Node Pair](PROOF_NODE_PAIR_RESOLVENT.md)'s gate G5, run on the full space. For seven of the eight supports the two bounds meet at 6: the undamped space is the span of the P_w, and every initial state converges to Σ_w p_w P_w/d_w. The eighth, the single centre seat, is where they do not meet at 6; there the upper bound is 24, and the next point meets it from below. Other N and other graphs are not decided here; the certificate runs on any support.
 - **At the centre seat the long-time behaviour depends on where the state sits.** With M the site reversal, [Z_k, M] = 0 only at the fixed centre, so a centre support conserves the two mirror-parity projectors on top of the N+1 sector projectors. On the mirror-even side the same certificate, run on operators that live on the even space on both sides, meets at 6 again: a state with no weight in the mirror-odd space converges to the maximally mixed state on the even part of each sector. For |+⟩^5 that limit differs from Σ_w p_w P_w/d_w by exactly +1/48 on each mirror-symmetric configuration of the sectors w = 1–4, −1/192 on each configuration there that has a partner, and 5/192 on each partner coherence; the propagated state at t = 400 sits 3.962·10⁻¹⁰ from it in maximum entrywise difference, and 5/192 = 2.604·10⁻² from the per-sector state. The mirror-odd side need not mix at all. At popcount 1 it is spanned by (|0⟩−|4⟩)/√2 and (|1⟩−|3⟩)/√2 and has no amplitude at the centre, so the centre jump acts on it as the identity, while H acts as [[2,2],[2,0]]: a pure state there that is not an eigenvector of that matrix moves unitarily forever. That space is the centre's blind subspace in The Blind Site. The Node Pair §8 names, on the XY chain, the undamped space of the single-excitation block with light on the centre, End(D) ⊕ ⟨I_E⟩ (D the blind modes, I_E the identity on the others), of dimension m² + 1 at N = 2m + 1; its argument needs only that D is spanned by eigenvectors of H with a node at the centre, so the same space is undamped here, D being the mirror-odd space spanned above. The count closes at 24 = 6 + 10 + 8, each term in its own parity block, so the dimensions add: the 6 even parts of the sector projectors; 10 on the odd side, all of End(odd part) at popcounts 1 and 4 (4 each) and only the odd part's identity at popcounts 2 and 3; and 8 parity-crossing coherences, |00000⟩⟨o|, |o⟩⟨00000| with o in the popcount-1 odd part (The Blind Site §5, the (0,1) block of F152) and |11111⟩⟨o′|, |o′⟩⟨11111| with o′ in the popcount-4 odd part. The last eight agree on the centre, whose bit is 0 in every popcount-1 odd state and 1 in every popcount-4 one, and the `scope` run builds them as integer matrices and checks over ℚ, with no prime, that they have rank 8 and that their commutators with H stay in their span. That lower bound of 24 meets the GF(p) upper bound, so at the centre seat the undamped space is exactly this span, and the part of any state outside it decays.
 - **Does not address:** Rates of convergence, transient structure, crossing behavior at CΨ = 1/4, or any dynamical feature on finite t. The theorem is asymptotic only.
 
@@ -119,12 +119,12 @@ End proof.
 
 ## References
 
-- [Symmetry Census](../../experiments/SYMMETRY_CENSUS.md) ("Asymptotic attractors per sector" and "Topology comparison": numerical verification of Steps 2–3)
-- [Cusp-Lens Connection](../../experiments/CUSP_LENS_CONNECTION.md) (sector conservation theorem, precursor of Step 1)
-- [Concentrator Geometry](../../experiments/CONCENTRATOR_GEOMETRY.md) (lens exit as p_1 = 1 case)
+- [Symmetry Census](../../experiments/mirror/SYMMETRY_CENSUS.md) ("Asymptotic attractors per sector" and "Topology comparison": numerical verification of Steps 2–3)
+- [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md) (sector conservation theorem, precursor of Step 1)
+- [Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md) (lens exit as p_1 = 1 case)
 - [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md) (formal proof of sector conservation, equivalent to Step 1)
-- [The Blind Site](../../experiments/THE_BLIND_SITE.md) (what a dephasing support that misses sites leaves untouched, and the N = 5 case that bounds the scope above)
+- [The Blind Site](../../experiments/seats/THE_BLIND_SITE.md) (what a dephasing support that misses sites leaves untouched, and the N = 5 case that bounds the scope above)
 
 ---
 
-*Walked into existence by Tom and Claude (chat) on 2026-04-12 during Track B of the three-values investigation. Recorded so the experiment document ([Sector Projection Formula](../../experiments/SECTOR_PROJECTION_FORMULA.md)) could cite it rather than re-prove it.*
+*Walked into existence by Tom and Claude (chat) on 2026-04-12 during Track B of the three-values investigation. Recorded so the experiment document ([Sector Projection Formula](../../experiments/dynamics/SECTOR_PROJECTION_FORMULA.md)) could cite it rather than re-prove it.*

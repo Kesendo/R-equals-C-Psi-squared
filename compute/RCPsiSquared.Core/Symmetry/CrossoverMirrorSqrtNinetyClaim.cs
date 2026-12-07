@@ -12,7 +12,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>The two-term bilinear Hamiltonians XZ+YZ and ZX+ZY were once read as having a
 /// "genuinely non-local" palindrome mirror (operator-Schmidt / Choi rank 8-9). They do not:
 /// they have a LOCAL mirror, a single continuous per-site unitary M with Π = M^⊗N, verified
-/// to machine precision at N = 2..6 (see <c>experiments/PI_OPERATOR_ENTANGLEMENT.md</c>). This
+/// to machine precision at N = 2..6 (see <c>experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md</c>). This
 /// claim names where that continuous M sits in the Pi2-Z₄ angle branch: it is the canonical Π
 /// turned by the square root of the 90° angle-anchor.</para>
 ///
@@ -65,7 +65,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>docs/proofs/PROOF_CROSSOVER_MIRROR_SQRT_NINETY.md</c>.</para>
 ///
 /// <para>Anchors: <c>simulations/crossover_mirror_sqrt_ninety.py</c> (verification),
-/// <c>experiments/PI_OPERATOR_ENTANGLEMENT.md</c> (the locality result),
+/// <c>experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md</c> (the locality result),
 /// <c>reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md</c> (the synthesis).</para></summary>
 public sealed class CrossoverMirrorSqrtNinetyClaim : Claim
 {
@@ -77,7 +77,7 @@ public sealed class CrossoverMirrorSqrtNinetyClaim : Claim
         : base("crossover mirror = XZ-bond mirror · √(NinetyDegreeMirror): the crossover bond is the XZ bond with its lit site rotated R_z(π/4), V commutes with the dephasing axis so L_cross = Ad_V L_XZ Ad_V⁻¹ exactly, and Ad_V² = σ_x↔σ_y 90° = NinetyDegreeMirror; derived (the T-gate to the anchor's S-gate), exact on the full operator space",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_CROSSOVER_MIRROR_SQRT_NINETY.md (derivation) + " +
-               "experiments/PI_OPERATOR_ENTANGLEMENT.md (locality) + " +
+               "experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md (locality) + " +
                "simulations/crossover_mirror_derivation.py (steps a-d bit-exact) + " +
                "simulations/crossover_mirror_sqrt_ninety.py (per-site-map witness) + " +
                "reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md + " +

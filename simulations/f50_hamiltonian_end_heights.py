@@ -36,7 +36,7 @@ Rows (Pauli book, H = sum XX + YY + ZZ, J = 1, gamma/J the unit; every N from 4 
   H5  control: the ZZ term dropped (XY chain) at p = 1 must give heights 2N/(N+1) and 2 (the proof's sine-mode
       formula), and the N = 4 ring at p = 1 must show a height exactly 1 at the Hamiltonian end (the K = pi mode
       of gate R7 of f50_plane_crossing_count.py that never crosses).
-  H6  the identity with F87's first-order omega = 0 block (experiments/F87_WINDOWED_CONVERSE_PER_BLOCK.md): on the
+  H6  the identity with F87's first-order omega = 0 block (experiments/mirror/F87_WINDOWED_CONVERSE_PER_BLOCK.md): on the
       populations M_0 = sum_l (Z_l o Z_l) - N I equals 4 W_p - 4p I (Z_l = 1 - 2 n_l), two routes to one matrix.
   H7  the uniform XY chain, every block N = 4..8, on the FULL kernel (its free-fermion levels are degenerate): m_p = 0
       and the smallest non-stationary height equals the l = 1 value 2N/(N + 1) (PROOF_FROZEN_BAND_SO4 Theorem 6.2,

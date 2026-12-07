@@ -61,7 +61,7 @@ public sealed class JwBondQPeakUnified : Claim
     public const double OldOldRatioThreshold = 1.3;
 
     /// <summary>Lorentzian width for the NEW-NEW regime sum, structurally anchored in
-    /// `experiments/ANALYTICAL_SPECTRUM.md` + `docs/proofs/derivations/D10_W1_DISPERSION.md`:
+    /// `experiments/spectral/ANALYTICAL_SPECTRUM.md` + `docs/proofs/derivations/D10_W1_DISPERSION.md`:
     /// the (0,1) coherence block has uniform decay rate 2γ at uniform γ (Tier1Derived in D10
     /// via reduction to nearest-neighbour tight-binding; the larger Pauli w=1 sector is not
     /// L-invariant and is not what carries the reduction, see D10 Step 6). In Q-units (Q = J/γ) this becomes

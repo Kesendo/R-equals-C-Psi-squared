@@ -73,7 +73,7 @@ measured lifetime. The
 sacrifice qubit does not compromise the chain. It enables the interior
 to operate at its optimum.
 
-Source: [Resonant Return](../experiments/RESONANT_RETURN.md),
+Source: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md),
 with a weaker test on [IBM hardware](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md):
 selective DD (dynamical decoupling: periodic pulse sequences that refocus
 unwanted noise) created 2.0x more Sum-MI than uniform DD on average and
@@ -154,11 +154,11 @@ March 14, 2026: The palindromic spectrum is proven analytically.
 
 March 16, 2026: SVD (singular value decomposition: extracting the dominant independent response directions) of the palindromic response matrix reveals that
 the system responds to spatial noise profiles.
-([Gamma as Signal](../experiments/GAMMA_AS_SIGNAL.md))
+([Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md))
 
 March 24, 2026: The sacrifice-zone formula crystallizes. The key
 insight: separate the noise spatially.
-([Resonant Return](../experiments/RESONANT_RETURN.md))
+([Resonant Return](../experiments/gamma/RESONANT_RETURN.md))
 
 March 28, 2026: 24,073 IBM calibration records, read through the
 crossing model, separate at a sharp r* threshold; the model both makes

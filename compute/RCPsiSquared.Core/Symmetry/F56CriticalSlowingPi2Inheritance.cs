@@ -53,7 +53,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// 0.500.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F56 entry +
-/// <c>experiments/CRITICAL_SLOWING_AT_THE_CUSP.md</c> +
+/// <c>experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (QuarterAsBilinearMaxvalClaim, HalfAsStructuralFixedPointClaim).</para></summary>
@@ -146,7 +146,7 @@ public sealed class F56CriticalSlowingPi2Inheritance : Claim, IZ2AxisClaim
         : base("F56 critical-slowing asymptotic K(ε, tol) = (1/2)·ln(4ε/tol) + α·√ε with α = −4 + (1/2)·ln(16·tol); nonzero finite-ε residual; cardioid cusp at 1/4 = a_3 (CΨ = 1/4)",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F56 + " +
-               "experiments/CRITICAL_SLOWING_AT_THE_CUSP.md + " +
+               "experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs")
     {

@@ -7,7 +7,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// <summary>The finite envelope_n4_rise atlas, gate-first. These tests preserve the named N=3/4/5,
 /// Q, K-window and grid rows on the XY chain and reuse the witness's detector. They test finite
 /// observations and one same-(N,Q,K) rescaling comparison; they do not infer an all-Q/all-N threshold,
-/// an absence theorem, or a mechanism. See experiments/ENVELOPE_RISE_BOUNDARY.md.</summary>
+/// an absence theorem, or a mechanism. See experiments/crossing/ENVELOPE_RISE_BOUNDARY.md.</summary>
 public class EnvelopeBoundaryTests
 {
     private const double Bar = EnvelopeTheoremWitness.RiseReportingBar;

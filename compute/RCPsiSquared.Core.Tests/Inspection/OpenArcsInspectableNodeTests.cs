@@ -246,7 +246,7 @@ public class OpenArcsInspectableNodeTests
             "P_0 = 1, P_1 = x, P_k = x P_(k-1) - 4 P_(k-2)",
             "det(x I - h_r) = x P_(N-1) - 4 r^2 P_(N-2)",
             "P_k(x) = 2^k U_k(x/4)",
-            "experiments/THE_BLIND_SITE.md Section 5",
+            "experiments/seats/THE_BLIND_SITE.md Section 5",
             "simulations/seat_pencil.py",
             "adjugate/cofactor",
             "K_r carries an embedded A branch only for N ≡ 3 (mod 4), not at N = 9",
@@ -279,7 +279,7 @@ public class OpenArcsInspectableNodeTests
             "det(x I - h_r) = x P_(N-1) - 4 r^2 P_(N-2)",
             nextStep);
         Assert.Contains("P_k(x) = 2^k U_k(x/4)", nextStep);
-        Assert.Contains("experiments/THE_BLIND_SITE.md Section 5", nextStep);
+        Assert.Contains("experiments/seats/THE_BLIND_SITE.md Section 5", nextStep);
         Assert.Contains("simulations/seat_pencil.py", nextStep);
         Assert.Contains("adjugate/cofactor", nextStep);
         Assert.Contains(

@@ -43,7 +43,7 @@ Every locus is SOLVED (the real roots of a resultant), never sampled: gate B1 ev
 blindness ON the solved locus, because a sampled interior point misses it by construction.
 Gates C1a and C1b take their expectations as LITERALS from F157's committed table.
 
-Companion page: experiments/THE_BLIND_SEAT_ON_THE_ROAD.md
+Companion page: experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md
 """
 from fractions import Fraction
 import itertools

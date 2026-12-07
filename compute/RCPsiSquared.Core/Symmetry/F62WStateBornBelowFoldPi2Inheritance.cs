@@ -69,7 +69,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F62 +
 /// <c>simulations/cpsi_wn_analytical.py</c> +
-/// <c>experiments/CUSP_LENS_CONNECTION.md</c> +
+/// <c>experiments/crossing/CUSP_LENS_CONNECTION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (QuarterAsBilinearMaxvalClaim) +
@@ -160,7 +160,7 @@ public sealed class F62WStateBornBelowFoldPi2Inheritance : Claim, IF99AnchorBear
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F62 + " +
                "simulations/cpsi_wn_analytical.py + " +
-               "experiments/CUSP_LENS_CONNECTION.md + " +
+               "experiments/crossing/CUSP_LENS_CONNECTION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs (QuarterAsBilinearMaxval) + " +
                "compute/RCPsiSquared.Core/Symmetry/F60GhzBornBelowFoldPi2Inheritance.cs (sibling) + " +

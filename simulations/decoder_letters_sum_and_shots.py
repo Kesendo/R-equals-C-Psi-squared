@@ -1,4 +1,4 @@
-"""The decoder and the front, the open items (experiments/THE_DECODER_AND_THE_FRONT.md §4 and §5): why a carrier that
+"""The decoder and the front, the open items (experiments/dynamics/THE_DECODER_AND_THE_FRONT.md §4 and §5): why a carrier that
 holds few modes reads nearly opposite letters, an actual decode at finite shots, and the decoder's de-lossed path with
 other carriers. Built on simulations/decoder_carrier_dictionary.py (the same exact propagation of the single-excitation
 block, J = 1, gamma = 0.05 unless stated), so the two scripts meet on the same letters.

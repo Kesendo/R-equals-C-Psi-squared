@@ -27,18 +27,18 @@ namespace RCPsiSquared.Core.Spectrum;
 /// <para>Tier 1 derived: the dispersion is proved analytically in
 /// <c>docs/proofs/derivations/D10_W1_DISPERSION.md</c> via reduction to the tight-binding
 /// chain; verified for N=2..6 against a full Liouvillian eigendecomposition (15/15
-/// frequencies, zero error) in <c>experiments/ANALYTICAL_SPECTRUM.md</c>, and entry-wise
+/// frequencies, zero error) in <c>experiments/spectral/ANALYTICAL_SPECTRUM.md</c>, and entry-wise
 /// through N=10 by block closure (<c>simulations/d10_block_closure_verify.py</c>). The N≥3 ctor pre-condition rejects N≤1 (no
 /// modes) and N≥0 sanity. J=0 is allowed (gives flat zero spectrum, modes exist as labels);
 /// γ&gt;0 is required because Q-factors and decay rate divide by γ.</para>
 ///
-/// <para>Anchors: <c>experiments/ANALYTICAL_SPECTRUM.md</c>,
+/// <para>Anchors: <c>experiments/spectral/ANALYTICAL_SPECTRUM.md</c>,
 /// <c>docs/proofs/derivations/D10_W1_DISPERSION.md</c>.</para>
 /// </summary>
 public sealed class W1Dispersion : Claim
 {
     public const string AnchorPath =
-        "experiments/ANALYTICAL_SPECTRUM.md + docs/proofs/derivations/D10_W1_DISPERSION.md";
+        "experiments/spectral/ANALYTICAL_SPECTRUM.md + docs/proofs/derivations/D10_W1_DISPERSION.md";
 
     public int N { get; }
     public double J { get; }

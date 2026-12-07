@@ -14,7 +14,7 @@ Predictions under test (REVISED, post-review):
       t_arr <~ 1/(4 gamma); far field is diffusive (descriptive).
       OUTCOME: the far field carried the step after all (the front's TIMING stays
       ballistic while its amplitude decays); see the [Probe] block and the writeup
-      experiments/COUPLING_DEFECT_WALK_TIME_STEP.md.
+      experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md.
 Controls: relative threshold theta*max_t P_i|clean, theta in {0.1,0.2,0.4};
   dt-halving reproducibility; lattice-reflection mirror (seed AND defect mirrored).
 """

@@ -233,7 +233,7 @@ layers where 1/4 emerges as its maxval:
 - **Pi2KnowledgeBase: `BilinearApexClaim`** (Tier 1 derived,
   [`Pi2KnowledgeBaseClaims.cs:256`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs)).
   "p·(1−p) is maximised at p = 1/2 universally", anchored on
-  [the Orthogonality-Selection Family](../../experiments/ORTHOGONALITY_SELECTION_FAMILY.md).
+  [the Orthogonality-Selection Family](../../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md).
   The synthesis claim `HalfAsStructuralFixedPointClaim` then closes 1/2's
   three faces (bridge / horizon / substrate) on this primitive.
 - **Theorem 2 (this proof).** C_block ≤ p_n · p_{n+1} ≤ 1/4 with maximum at

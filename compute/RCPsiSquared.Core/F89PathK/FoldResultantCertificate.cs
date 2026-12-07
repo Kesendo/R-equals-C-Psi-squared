@@ -62,7 +62,7 @@ public sealed record RouteBN6ExactPencil(
 /// <para>THE CERTIFIED DISC-LAYER READING (the β-exotic exclusion; landed 2026-07-09 after three empty
 /// reviews; spec in ClaudeTasks/BETA_EXOTIC_DISC_MULTIPLICITY_CERTIFICATE.md). The report carries D's
 /// squarefree layer degrees, the N=5 image of the N=4 disc structure disc = q²⁴·(diabolic)²·P_20
-/// (experiments/F89_BRANCH_LOCUS_PALINDROME.md): every nonzero root of the squarefree, coprime
+/// (experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md): every nonzero root of the squarefree, coprime
 /// multiplicity-1 layer is a simple discriminant zero and hence a Puiseux-1/2 defective EP2. The
 /// multiplicity-2 layer carries order-two silent-degeneracy candidates whose character still needs
 /// pair isolation and a local gate. R shares nothing with either (the layer
@@ -84,7 +84,7 @@ public sealed record RouteBN6ExactPencil(
 /// at every q (AT UNIFORM γ, where per rate sector D is one scalar, so the restriction is r₀·I + i·q·K|_W
 /// with K diagonal-similar to real symmetric, diagonalizable on every invariant subspace), disc_Λ(F_res)
 /// misses no defect. THE RATE SCOPE, and this sentence is the ORIGINAL that two derivative sites quote
-/// (<c>experiments/F89_PATH_K_DIABOLIC.md</c> and the arc <c>sideways_spin_ladder</c>, both fenced
+/// (<c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> and the arc <c>sideways_spin_ladder</c>, both fenced
 /// 2026-08-22): "D is one scalar per rate sector" IS the uniform-γ hypothesis, unnamed. Under a per-site
 /// profile the sector diagonal carries one rate-weighted subset sum per cell instead of one scalar, the
 /// restriction is no longer r₀·I + i·q·K, and this leg of the certificate's soundness argument fails. The
@@ -98,7 +98,7 @@ public sealed record RouteBN6ExactPencil(
 ///
 /// <para>THE Re/Im GCD CERTIFICATE (even N, landed 2026-08-10): where the disc is genuinely COMPLEX
 /// (the (1,2) block at even N ≥ 6 carries no within-block antiunitary; the self-fold is
-/// block-scoped and sits on the (p, N/2) blocks there, experiments/F89_PATH_K_DIABOLIC.md's
+/// block-scoped and sits on the (p, N/2) blocks there, experiments/spectral/F89_PATH_K_DIABOLIC.md's
 /// mechanism paragraph), <see cref="CertifyDiscReImGcd"/> proves, when GcdDeg = 0 at a certified
 /// prime and one-way as ever (anything else is refine-not-refute), the window-free statement that
 /// NO real q ≠ 0 carries ANY repeated Λ-root of F_res, stronger than the scanned-strip verdict that
@@ -584,7 +584,7 @@ public static class FoldResultantCertificate
     /// only by cross-prime agreement (run nth = 0 and 1). For the (1,3)@N=6 census block the
     /// multiplicity-2 layer is the separating object: away from Λ = −2N a doubled defective locus is
     /// a DOUBLE root of the sector disc while a doubled diabolic crossing is a QUADRUPLE one (the
-    /// Klein orbits of the census section in experiments/F89_PATH_K_DIABOLIC.md), so the layer
+    /// Klein orbits of the census section in experiments/spectral/F89_PATH_K_DIABOLIC.md), so the layer
     /// profile reads the two species apart — a squarefree part or sign count would erase exactly
     /// that (docs/CAUGHT_ERRORS.md 2026-07-01 B1). The Λ = −2N stratum is NOT separated here; it
     /// gets its own read (<see cref="WeightLambdaStratumAtNthPrime"/>).</summary>
@@ -2303,7 +2303,7 @@ public static class FoldResultantCertificate
     /// which is WHY four real defective loci and the diabolic quartic exist there — the foil that
     /// makes an empty N=6 axis non-trivial; committed anchors: the B3 entry in
     /// <c>docs/CAUGHT_ERRORS.md</c>, the mechanism paragraph of
-    /// <c>experiments/F89_PATH_K_DIABOLIC.md</c>, the disc-reality gate of
+    /// <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c>, the disc-reality gate of
     /// <c>simulations/even_n_literal_real_count.py</c>), so <c>ImIsZero</c> must come back true
     /// there; at N=6 the disc is genuinely complex and the question is live. Consistency gate, per
     /// prime and non-vacuous: the i ↦ r reduction IS D mod p, so max(deg Re, deg Im) must equal

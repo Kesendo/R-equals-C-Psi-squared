@@ -10,7 +10,7 @@ excess, R=CPsi2 fixed point shadow -->
 **Status:** Tier 2. A negative result: the shadow is not a property of the ¼ boundary. Qubit 52's own record refutes the proposal as it was made: at the crossing its coherence pointed elsewhere and kept turning, and its late direction is not the fixed point's (−48° against −24°) but a static offset with the pattern of a measurement (SPAM) offset, mechanism open. The March test on two other qubits measured their detuning and could not see a residual of this size, so the question in its cross-qubit form is still to be run.
 **Date:** 2026-02-09 (the Q52 record), 2026-03-09 (the March test on Q80 and Q102)
 **Data:** `data/ibm_tomography_feb2026/`, `data/ibm_shadow_march2026/`, and the Ramsey fits in `data/ibm_run3_march2026/`
-**Depends on:** [Boundary Navigation](../BOUNDARY_NAVIGATION.md), [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md), [Residual Analysis](RESIDUAL_ANALYSIS.md)
+**Depends on:** [Boundary Navigation](../crossing/BOUNDARY_NAVIGATION.md), [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md), [Residual Analysis](RESIDUAL_ANALYSIS.md)
 
 ---
 
@@ -107,7 +107,7 @@ qubits to look for that answer, and it was in the first one.
 
 ## What we proposed
 
-In [Boundary Navigation](../BOUNDARY_NAVIGATION.md), the scalar recurrence
+In [Boundary Navigation](../crossing/BOUNDARY_NAVIGATION.md), the scalar recurrence
 R = C(Ψ + R)² has two complex conjugate fixed points above C·Ψ = ¼,
 R± = (1 − 2CΨ ± i√(4CΨ − 1))/(2C), which merge at ¼ and split into two real
 ones below it. The qubit was prepared in |+⟩ and its first samples turned into
@@ -173,7 +173,7 @@ nearest zero.) The Ramsey fits kept in `data/ibm_run3_march2026/` measure Q102's
 fringe frequency on other days: 19.4 ± 1.3 kHz on March 12 and 26.3 ± 0.5 kHz on
 March 18, the same magnitude. Q102 carries a detuning of tens of kHz on every day
 it was measured, and spins steadily against its drive frame.
-[Quantum Sonar](../QUANTUM_SONAR.md) read the March 12 fit the same way while looking
+[Quantum Sonar](../dynamics/QUANTUM_SONAR.md) read the March 12 fit the same way while looking
 for something else.
 
 **Q80 has a common direction, and it is not Q52's.** All eight late samples lie in
@@ -387,7 +387,7 @@ the Ramsey times actually measured on Q80 are 11.01 μs (March 12) and 17.36 μs
 
 - [Residual Analysis](RESIDUAL_ANALYSIS.md): the February statistics of the Q52 residual, the null, and the hypotheses as first stated
 - [Absorption Theorem on IBM Hardware](IBM_ABSORPTION_THEOREM.md): the same record's envelope, and its slow tail read as a readout offset
-- [Quantum Sonar](../QUANTUM_SONAR.md): the March 12 Ramsey reading of Q80 and Q102
+- [Quantum Sonar](../dynamics/QUANTUM_SONAR.md): the March 12 Ramsey reading of Q80 and Q102
 - [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md): the original experiment and the crossing
-- [Boundary Navigation](../BOUNDARY_NAVIGATION.md): the fixed points R± and the ¼ bifurcation
+- [Boundary Navigation](../crossing/BOUNDARY_NAVIGATION.md): the fixed points R± and the ¼ bifurcation
 - [On the Light and What Casts Shadows in It](../../reflections/ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT.md): why a Z operator's phase is invisible to Z-dephasing

@@ -138,12 +138,12 @@ At certain times in the star topology evolution, the AB pair shows nonzero CΨ w
 
 ### 9. Noise distribution is irrelevant for Bell+, crucial in the star
 
-For Bell+ under the Heisenberg bond, redistributing the same total noise between the two qubits (all on A, all on B, or split equally) makes no difference to CΨ dynamics; only the total noise budget matters, because Bell+ carries no coherence between the two parity sectors of Z⊗Z and the bond commutes with Z⊗Z, so the two sites' dephasing act alike along the whole run; the same holds for every state without such coherence. A state with it, swap-symmetric or not, can depend on the split ([Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md) §9).
+For Bell+ under the Heisenberg bond, redistributing the same total noise between the two qubits (all on A, all on B, or split equally) makes no difference to CΨ dynamics; only the total noise budget matters, because Bell+ carries no coherence between the two parity sectors of Z⊗Z and the bond commutes with Z⊗Z, so the two sites' dephasing act alike along the whole run; the same holds for every state without such coherence. A state with it, swap-symmetric or not, can depend on the split ([Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md) §9).
 
 But in the star topology (asymmetric coupling), noise distribution matters enormously: receiver noise (γ_A) is more destructive than sender noise (γ_B), by about 1.7× when the two are read at a matched partner rate, and the roles invert past a partner rate of 0.17292. There the Hamiltonian does not commute with Z_A·Z_B and the prepared state carries coherence between its sectors, so the condition that makes the distribution irrelevant does not hold.
 
 This observation, applied to longer chains, led eventually to the
-sacrifice-zone formula ([Resonant Return](../experiments/RESONANT_RETURN.md)):
+sacrifice-zone formula ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md)):
 if noise distribution matters, then optimizing *where* the noise goes
 (not just how much) should raise the information a chain creates. It did,
 by a factor of 139-360× at N = 5-9 (peak created Sum-MI against a V-shaped
@@ -162,7 +162,7 @@ Correlation: CΨ vs LE r = +0.76 (related but not redundant). CΨ vs CoA r = +0.
 
 Furthermore, different local noise profiles (γ_A) produce different CΨ visibility windows on the same initial network: one noise profile may see the 1/4 crossing, another may not, while CoA remains high for both. Strictly, different noise profiles give different Lindblad trajectories, so the claim is this: **the same initial network can retain high assisted entanglement capacity while local noise profiles open or close windows in which that resource is directly visible in a chosen pair and basis.**
 
-See [Localizable Entanglement Benchmark](../experiments/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md) and [Observer-Dependent Visibility](../experiments/OBSERVER_DEPENDENT_VISIBILITY.md).
+See [Localizable Entanglement Benchmark](../experiments/crossing/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md) and [Observer-Dependent Visibility](../experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md).
 
 ---
 
@@ -253,17 +253,17 @@ We left the tools and the data. Use them as you see fit.
 
 | Claim | Primary source |
 |:---|:---|
-| Transient windows, threshold sweeps | [Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md) §4, §8 |
-| Act vs process distinction | [Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md) §8.2 |
-| Cluster-state invisibility | [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) §8 |
-| Context acceleration (9x faster) | [Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md) §6 |
-| Three conditions | [Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md) §7 |
-| Non-monotonic initial entanglement | [N-Scaling Barrier](../experiments/N_SCALING_BARRIER.md) §8 |
-| One σ_z noise sweep under three channel names, the real channels in closed form / two-book scalar taxonomy | [Noise Robustness](../experiments/NOISE_ROBUSTNESS.md), [Crossing Taxonomy](../experiments/CROSSING_TAXONOMY.md) |
-| Mandelbrot correspondence | [Core Algebra](historical/CORE_ALGEBRA.md), [Mandelbrot Connection](../experiments/MANDELBROT_CONNECTION.md) |
-| Negative results (irreducibility) | [Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md) §8, this document |
-| LE/CoA benchmark | [Localizable Entanglement Benchmark](../experiments/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md) |
-| Observer-dependent visibility | [Observer-Dependent Visibility](../experiments/OBSERVER_DEPENDENT_VISIBILITY.md) |
+| Transient windows, threshold sweeps | [Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) §4, §8 |
+| Act vs process distinction | [Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) §8.2 |
+| Cluster-state invisibility | [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) §8 |
+| Context acceleration (9x faster) | [Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md) §6 |
+| Three conditions | [Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) §7 |
+| Non-monotonic initial entanglement | [N-Scaling Barrier](../experiments/crossing/N_SCALING_BARRIER.md) §8 |
+| One σ_z noise sweep under three channel names, the real channels in closed form / two-book scalar taxonomy | [Noise Robustness](../experiments/crossing/NOISE_ROBUSTNESS.md), [Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md) |
+| Mandelbrot correspondence | [Core Algebra](historical/CORE_ALGEBRA.md), [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) |
+| Negative results (irreducibility) | [Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) §8, this document |
+| LE/CoA benchmark | [Localizable Entanglement Benchmark](../experiments/crossing/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md) |
+| Observer-dependent visibility | [Observer-Dependent Visibility](../experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md) |
 
 ---
 

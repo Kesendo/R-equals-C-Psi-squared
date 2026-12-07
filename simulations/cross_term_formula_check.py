@@ -17,7 +17,7 @@ Outputs:
         cross_term_formula.json     (structured data)
 
 Task file: ClaudeTasks/TASK_CROSS_TERM_FORMULA.md
-Parent: experiments/CROSS_TERM_TOPOLOGY.md
+Parent: experiments/mirror/CROSS_TERM_TOPOLOGY.md
 """
 
 import numpy as np

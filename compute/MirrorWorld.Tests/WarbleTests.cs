@@ -2,7 +2,7 @@ using MirrorWorld;
 
 namespace MirrorWorldTests;
 
-// From-below guard for the warble (experiments/THE_CRACKED_BELL.md, 2026-08-31): crack the ring's wrap
+// From-below guard for the warble (experiments/dynamics/THE_CRACKED_BELL.md, 2026-08-31): crack the ring's wrap
 // bond to J' = J(1-delta) and a launched traveling wave reverses its sense of circulation, fully, at
 // T_rev = pi*N/(4*delta*J) + O(delta) -- the crack's O(delta) reflection accumulated over round trips.
 // The circulation I(t) = sum_a Im rho[a, a+1 mod N]; R(t) = I(t)/I(0), 1 launched, -1 reversed.

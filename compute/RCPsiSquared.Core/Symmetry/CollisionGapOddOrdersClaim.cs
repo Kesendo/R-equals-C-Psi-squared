@@ -73,7 +73,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Proof <c>docs/proofs/PROOF_COLLISION_GAP_ODD_ORDERS.md</c>, gate
 /// <c>simulations/collision_gap_odd_orders.py</c> (fifteen blocks L1..L14, every one exact except L4, an error-model
-/// law on an eigensolver). The census this proof explains is <c>experiments/THE_COMB_ON_THE_ROAD.md</c>. Everything
+/// law on an eigensolver). The census this proof explains is <c>experiments/spectral/THE_COMB_ON_THE_ROAD.md</c>. Everything
 /// below recomputes at call time, in ℤ[ζ_2n] over <see cref="CyclotomicRing"/> or in exact rationals; no count is
 /// stored.</para></summary>
 public sealed class CollisionGapOddOrdersClaim : Claim
@@ -115,7 +115,7 @@ public sealed class CollisionGapOddOrdersClaim : Claim
                "rank-one sector fold, Corollary C the multiplier form, Theorem D the Galois kill and its converse, " +
                "Theorem E the ROT3 rung lemma, Theorem F where the ladder stops, Corollary G the second order and " +
                "the piece criterion) + " +
-               "experiments/THE_COMB_ON_THE_ROAD.md (the census this proof explains: 2558 pairs at the nine firing " +
+               "experiments/spectral/THE_COMB_ON_THE_ROAD.md (the census this proof explains: 2558 pairs at the nine firing " +
                "n <= 30, 2335 separating at first order and 223 standing) + " +
                "docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md (F160 Theorem A, the polynomial that is the whole " +
                "input, and Theorem G, this series at first order) + " +
@@ -123,7 +123,7 @@ public sealed class CollisionGapOddOrdersClaim : Claim
                "reproved) + " +
                "docs/proofs/PROOF_F129_FAMILY_INVENTORY_COUNTS.md (families C and L, their doors and closed-form " +
                "counts, which are the second order's bound) + " +
-               "experiments/F89_SEED_EXISTENCE_REDUCTION.md (Conway-Jones TRIV/ROT3/PENT and the general Galois " +
+               "experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md (Conway-Jones TRIV/ROT3/PENT and the general Galois " +
                "criterion Theorem D cites) + " +
                "docs/proofs/PROOF_K_PARTNERSHIP.md (R psi_k = (-1)^(k+1) psi_k, Lemma B's only input beyond " +
                "arithmetic; the sign itself is F71's) + " +

@@ -41,8 +41,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// the positive decay z_decay = b = 4γ₀.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md</c> (F95) +
-/// <c>experiments/F86_EP_THROUGH_THE_CLOCK.md</c> (the EP 2-level + the clock Rotation) +
-/// <c>experiments/CRITICAL_SLOWING_AT_THE_CUSP.md</c> (the cusp recursion) +
+/// <c>experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md</c> (the EP 2-level + the clock Rotation) +
+/// <c>experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md</c> (the cusp recursion) +
 /// <c>docs/NAVIGATING_THE_DIMENSIONS.md</c> (the interior-horizon axis) +
 /// <c>hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md</c> (the fold / break reading) +
 /// <c>hypotheses/FRAGILE_BRIDGE.md</c> (the separate gain-loss system, whose threshold at two qubits per chain is generically its own EP2 on the real γ axis).</para></summary>
@@ -63,8 +63,8 @@ public sealed class TransitionBridgeF95SiblingClaim : Claim
                "z_rec²−z_rec+CΨ at b=½, and the F86 decay polynomial in z_decay=−λ at b=4γ₀; " +
                "the two F86 angle evaluations agree within numerical tolerance, without identifying the objects",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md + experiments/F86_EP_THROUGH_THE_CLOCK.md + " +
-               "experiments/CRITICAL_SLOWING_AT_THE_CUSP.md + docs/NAVIGATING_THE_DIMENSIONS.md + " +
+               "docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md + experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md + " +
+               "experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md + docs/NAVIGATING_THE_DIMENSIONS.md + " +
                "hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md + hypotheses/FRAGILE_BRIDGE.md")
     {
         F95 = f95 ?? throw new ArgumentNullException(nameof(f95));

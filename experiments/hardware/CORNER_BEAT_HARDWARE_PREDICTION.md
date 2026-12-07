@@ -131,8 +131,8 @@ Swept 2026-08-16 (two store-sweep agents + the session's own reads), by
 store:
 -->
 
-- `experiments/THE_TWO_SPIN_ZEROS.md` (45e2f29) and
-  `experiments/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md` (e3dbab0): the theory
+- `experiments/spectral/THE_TWO_SPIN_ZEROS.md` (45e2f29) and
+  `experiments/spectral/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md` (e3dbab0): the theory
   this flight rides. The (1,1) ω = −2 room at N = 6, Δ = 1 is dim 3,
   breaking (no C_l protection on (1,1)), with gated w = 1/3, δ = 0,
   TIGHT at the UPPER edge of the centre interval
@@ -254,7 +254,7 @@ store:
   wording said it breaks K, which that sentence does not say; the
   K statement is a separate one later in the proof). Mind the
   polarity either way: what disqualifies a chain in that proof is
-  our circuit element. And `experiments/CONCENTRATOR_GEOMETRY.md`,
+  our circuit element. And `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`,
   this flight's own parent-genre record, in the same words ("the ZZ
   coupling contributes a degree diagonal, which turns the adjacency
   matrix into the graph Laplacian"). Note that D10 Step 3 is titled
@@ -2821,7 +2821,7 @@ store-sweep agents, by store.
   citation): the rate-book confusion, logged twice.
 - One store the earlier sweep never named, named here because Amendment 2.4b
   would otherwise collide with it:
-  `experiments/THE_EXCEPTIONAL_COUPLINGS.md`. It is a DIFFERENT object
+  `experiments/spectral/THE_EXCEPTIONAL_COUPLINGS.md`. It is a DIFFERENT object
   and says so itself, pointing out that `PROOF_R90_FROZEN_DIVISOR` §9
   "spends the word exceptional on a different object". Amendment 2.4b carries the
   return fence.
@@ -3209,7 +3209,7 @@ silently wrong and returned a degree of 40 where the a-priori bound is
 plausibility of the output.
 
 **AND THE RETURN FENCE, which the repo owed in one direction only.**
-`experiments/THE_EXCEPTIONAL_COUPLINGS.md` is a DIFFERENT object and
+`experiments/spectral/THE_EXCEPTIONAL_COUPLINGS.md` is a DIFFERENT object and
 already says so: that document is the ceiling arc's, on the UNIFORM
 profile and the block (2,2). This item is §9's object, on the
 non-uniform locus profiles and the corner block. Neither is the Trotter

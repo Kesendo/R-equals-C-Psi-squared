@@ -1,7 +1,7 @@
 """
 The sodium nucleus: two mirrors in the quadrupolar relaxation of a spin 3/2
 ==========================================================================
-experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md. One spin 3/2 (23Na), Lindblad generator with the five
+experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md. One spin 3/2 (23Na), Lindblad generator with the five
 rank-2 jumps T_{2,m}, m = -2..2, at rates J0, J1, J1, J2, J2 (the Redfield form of quadrupolar
 relaxation, secular in the Larmor frequency with the splitting kept whole, at infinite temperature), a static
 quadrupolar splitting wQ·T20 and an offset

@@ -1,5 +1,5 @@
 """The two AT eigenspaces of block (1,3) of the XY chain at N = 6 (lambda = -8 and -4, gamma = 1), read off the
-heights on the letter cube: the second route beside F142's frozen band (experiments/F89_PATH_K_DIABOLIC.md, the
+heights on the letter cube: the second route beside F142's frozen band (experiments/spectral/F89_PATH_K_DIABOLIC.md, the
 walk from a (1,3) seed, where -8 is l=2 under S+ and -4 is l=2 under Phi).
 
 Both ladders keep every cell's height k = popcount(a XOR b) (PROOF_FROZEN_BAND_SO4 Lemma 2.1), and every cell of a

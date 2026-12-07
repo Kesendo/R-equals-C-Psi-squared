@@ -1,10 +1,10 @@
-"""Two spin-3/2 nuclei (Na and Cl) as four qubits: the filter reading of experiments/THE_NUCLEUS_AS_A_KEY.md.
+"""Two spin-3/2 nuclei (Na and Cl) as four qubits: the filter reading of experiments/nmr/THE_NUCLEUS_AS_A_KEY.md.
 
 Rows are the Na strings, columns the Cl strings, the shade is the summed decay rate at illustrative densities. A string lit
 by every jump of both nuclei and kept by H is a colour. Before drawing, every panel is read two ways: the surviving
 words, and the residual of S(rho) = ZZZZ * rho^T against S L S^-1 = -L - 2 sigma, entry by entry (exactly 0 where
-the colour survives). The couplings and their verdicts are those of experiments/THE_SODIUM_CHAIN.md and the spin-lock
-section of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md; between Na and Cl the flip-flop is non-secular and drawn
+the colour survives). The couplings and their verdicts are those of experiments/nmr/THE_SODIUM_CHAIN.md and the spin-lock
+section of experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md; between Na and Cl the flip-flop is non-secular and drawn
 only as the like-nuclei case.
 Writes visualizations/nacl_layers_neon.png and visualizations/nacl_layers_okabe.png.
 """

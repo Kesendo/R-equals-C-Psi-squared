@@ -629,7 +629,7 @@ the artifact's.
 **Downgrade 2: created interior MI measures transport, and "protection" was
 this arc's own label error on it.** Tom's question, verbatim: "how do we know
 large MI is better?" We do not, and the question reaches further than these
-runs. The 139-360× headline of [Resonant Return](../RESONANT_RETURN.md) is a
+runs. The 139-360× headline of [Resonant Return](../gamma/RESONANT_RETURN.md) is a
 PEAK CREATED-MI ratio (its "Formula vs Optimizers" table's Peak SumMI column:
 0.230 vs 0.000639 at N = 5; |+⟩^⊗N initial state, where the uniform profile
 gives Sum-MI ≡ 0); the formula was derived by maximizing the Mode-2 TRANSPORT
@@ -655,7 +655,7 @@ in simulation or on hardware, and is now the named open instrument.
 
 **Downgrade 3: "the formula dose" was a reference value, not the formula's
 optimum.** The concentrator formula γ_edge = N·γ_base − (N−1)·ε is the corner
-of a BUDGET-CONSTRAINED optimization ([Resonant Return](../RESONANT_RETURN.md):
+of a BUDGET-CONSTRAINED optimization ([Resonant Return](../gamma/RESONANT_RETURN.md):
 "the total noise across the chain stays the same, only its distribution
 changes"), and it prescribes the TOTAL edge rate of a chain whose interior is
 protected at ε. The flown runs conserve no budget (the sink ADDS noise to an
@@ -727,7 +727,7 @@ concentrator mechanism protects anything.
 stands AS A TRANSPORT RESULT: under true Lindblad profiles at a fixed budget,
 the concentrated profile creates more peak summed nearest-neighbour MI (360× at
 N=5, declining with N to ~63× by N=15) than the
-V-profile ([Resonant Return](../RESONANT_RETURN.md)); Downgrade 1 does not touch
+V-profile ([Resonant Return](../gamma/RESONANT_RETURN.md)); Downgrade 1 does not touch
 it (the sim used true channels, not the frozen construction). The March
 natural-sink run's 5-of-5 Sum-MI ordering stands as recorded, with its
 bias-floor and attribution caveats ([IBM Concentrator](IBM_CONCENTRATOR.md)).

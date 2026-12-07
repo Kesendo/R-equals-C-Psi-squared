@@ -1,7 +1,7 @@
 """
 The correlation bridge of Noise Robustness §3, in the retired tool's step and exactly
 ====================================================================================
-experiments/NOISE_ROBUSTNESS.md §3 reports the correlation bridge C of Bell+ on the two-site
+experiments/crossing/NOISE_ROBUSTNESS.md §3 reports the correlation bridge C of Bell+ on the two-site
 Heisenberg chain (J = 1, h = 0) under local sigma_z dephasing at gamma 0.05, the tool's scalar
 law: the rate gamma * C(rho) in front of sigma_z on both sites, with
 C = max(0, min(1, 2 (P_AB - P_A P_B))). The retired delta_calc tool's source is kept outside the

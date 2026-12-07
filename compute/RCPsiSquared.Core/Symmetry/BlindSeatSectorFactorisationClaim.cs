@@ -150,7 +150,7 @@ public sealed class BlindSeatSectorFactorisationClaim : Claim
                "turns on, cited and not repeated) + " +
                "docs/proofs/PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md (F157's Lemma J, the node route the locus " +
                "polynomial is defined on) + " +
-               "experiments/THE_BLIND_SEAT_ON_THE_ROAD.md (the road page whose open items (g) and (h) left) + " +
+               "experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md (the road page whose open items (g) and (h) left) + " +
                "docs/ANALYTICAL_FORMULAS.md (F162; F157 the locus it factorises, F160 the Cassini step) + " +
                "docs/CAUGHT_ERRORS.md (2026-09-03, thirteen items: the repair of a check that cannot fail is " +
                "where the next one is written) + " +

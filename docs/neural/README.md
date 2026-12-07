@@ -12,7 +12,7 @@ The stores checked for this page are [the F-registry](../ANALYTICAL_FORMULAS.md)
 (F36/F37 own the conditional theorem; F137 separates a trace from pairing),
 [docs/proofs](../proofs/MIRROR_SYMMETRY_PROOF.md) (the quantum conjugation),
 [the neural proof store](proofs/PROOF_PALINDROME_NEURAL.md) (the scalar conditions
-and mode transport), and [experiments](../../experiments/NEURAL_GAMMA_CAVITY.md)
+and mode transport), and [experiments](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md)
 (the connectome support null and matcher controls). Searches of the hardware
 flight records and [fw.Confirmations](../../simulations/framework/confirmations.py)
 returned no neural hardware confirmation. [The glossary](../GLOSSARY.md) fences
@@ -53,7 +53,7 @@ algebraic multiplicity: the centre is −s and the partner shift is −2s.
 gives λ + λ′ = −(1/τ_E + 1/τ_I) when d_i = −1/τ_i and Q exchanges the two
 time-constant populations, so s = (1/τ_E + 1/τ_I)/2. One generator already in the
 repo meets both conditions identically: the excitation/inhibition network of
-[the flavor-split experiment](../../experiments/FLAVOR_RESOLVED_T2_INHERITANCE.md#neural-excitationinhibition-network),
+[the flavor-split experiment](../../experiments/substrates/FLAVOR_RESOLVED_T2_INHERITANCE.md#neural-excitationinhibition-network),
 whose flavor split of lifetimes is this pairing read on its overdamped blocks (which
 flavor is the slow one is the sign of Δ + ca, not F36), each excitation-dominant mode at
 rate r having an inhibition-dominant partner at 2s − r, with the closed form λ = −s ± √((Δ + ca)² − h²) per adjacency eigenvalue a
@@ -118,7 +118,7 @@ a bijection between those two sets, so no qualifying E/I swap exists for the
 full matrix with nonzero gain and positive rate scales. The
 [G0b code](../../simulations/neural/celegans_pairing_controls.py),
 [stored output](../../simulations/results/celegans_pairing_controls.txt), and
-[event record](../../experiments/NEURAL_GAMMA_CAVITY.md) own this result.
+[event record](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md) own this result.
 It does not decide every selected subnetwork or every neural model.
 
 A fitted off-diagonal residual can be zero while the scalar diagonal condition
@@ -176,8 +176,8 @@ For the synthetic censuses, use the same UTF-8 setting and run
 `python simulations/neural/celegans_pairing_controls.py` reruns the larger
 connectome audit and rewrites its linked result file.
 
-Related readings: [the neural clock](../../experiments/NEURAL_CLOCK_TWO_HANDS.md)
-for the trace invariant; [the connectome event](../../experiments/NEURAL_GAMMA_CAVITY.md)
+Related readings: [the neural clock](../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md)
+for the trace invariant; [the connectome event](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md)
 for its separate cavity and zero-multiplicity questions; and
 [the initiating hypothesis](../../hypotheses/THE_PATTERN_RECOGNIZES_ITSELF.md)
 for the cross-domain question.

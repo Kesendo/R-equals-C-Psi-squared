@@ -368,7 +368,7 @@ What enabled the discovery: comparing M's eigenvalues directly to H's many-body 
   - Real-space single-body operator layer: F78 (any (c, P) with given |c| and P ∈ {Y, Z} → same M_l spectrum)
   - Momentum-space chain 2-body operator layer: F80 (4 Π²-odd Pauli pairs → same M-spectrum via Bloch sign-walk)
 
-- **Π²-even XY-summed cousin at N=4**: the same JW Bloch dispersion, J·ε(k) = 2J·cos(πk/(N+1)) = J·{±φ, ±1/φ}, governs the Π²-even chain H = (J/2)·Σ(XX+YY). Its axis modes at J = 1 and γ = 0.05 are counted under site reflection in [`experiments/MAJORANA_AXIS_MODES.md`](../../experiments/MAJORANA_AXIS_MODES.md).
+- **Π²-even XY-summed cousin at N=4**: the same JW Bloch dispersion, J·ε(k) = 2J·cos(πk/(N+1)) = J·{±φ, ±1/φ}, governs the Π²-even chain H = (J/2)·Σ(XX+YY). Its axis modes at J = 1 and γ = 0.05 are counted under site reflection in [`experiments/spectral/MAJORANA_AXIS_MODES.md`](../../experiments/spectral/MAJORANA_AXIS_MODES.md).
 
 ---
 

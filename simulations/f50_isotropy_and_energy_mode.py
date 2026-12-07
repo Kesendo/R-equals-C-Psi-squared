@@ -32,7 +32,7 @@ E3  The sector's energy mode, exact in rationals: for X = H_p - <H_p> in block (
 E4  The energy mode is a Ritz vector, so h(H_p - <H_p>) is an UPPER bound on the minimum height 2 (p - mu_2); the
     reading: the gap times N and the overlap of the minimizer with the energy mode, N = 4..12 at half filling.
 E5  The same matrix on the Delta axis: the golden-rule rate matrix R of simulations/xxz_delta_star_descent.py
-    (experiments/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md, Delta* <=> gap(R) = 2) equals 4 W_p - 4 p I entry for entry, two
+    (experiments/spectral/XXZ_AXIS_BANDEDGE_TO_LEBENSADER.md, Delta* <=> gap(R) = 2) equals 4 W_p - 4 p I entry for entry, two
     routes to one matrix (rounding, ratio gated), so gap(R) = 2 h_min and the handover Delta* is mu_2 = p - 1/2 moved
     along Delta. READING beside it, ungated: the two lowest heights and the lowest mode's overlap with the energy mode
     on Delta = 1.00..1.32 in steps of 0.02 for N = 6..12, printed at five of the points with the minimum gap over the

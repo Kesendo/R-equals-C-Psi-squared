@@ -1,8 +1,8 @@
 """Section 7's prediction, run: the site-by-site gamma sweep on a blind state.
 
-`experiments/MEDIATOR_NOISE_GATE_LEVEL_THREE.md` swept gamma site by site on an
+`experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md` swept gamma site by site on an
 eleven-site chain and read the mediator seat as unremarkable, fourth of the nine
-interior sites.  `experiments/THE_BLIND_SITE.md` section 7 argued that the seat's
+interior sites.  `experiments/seats/THE_BLIND_SITE.md` section 7 argued that the seat's
 node structure is not inert but invisible to that sweep's preparation, a
 Bell-on-vacuum state living in popcount {0, 2} where the blind dimension is 0 at
 every seat, and predicted that the same sweep on a reflection-odd
@@ -35,7 +35,7 @@ reflection-symmetric and the Liouvillian is exactly reflection-covariant
 Ad_R-EVEN: the grading is conserved and the state sits in its trivial half.  The
 off-centre rows of the sweep are not reflection-covariant at all, which is a
 second reason covariance cannot be the explanation.  That distinction is the one
-`experiments/THE_BLIND_SITE.md` section 3 was written to make, and this script
+`experiments/seats/THE_BLIND_SITE.md` section 3 was written to make, and this script
 measures both sides of it in the `algebra` part.
 
 THE RESIDUAL IS NOT A LEAK MAGNITUDE.  At the sweep's own uniform baseline of
@@ -70,7 +70,7 @@ T_MAX = 20.0
 DT_GATE = 0.05
 DT = 0.02
 
-# experiments/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, the eleven-row table
+# experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md, the eleven-row table
 PUBLISHED = [39.67, 36.33, 28.04, 19.47, 12.30,
              15.57, 23.96, 18.04, 9.97, 4.59, 5.02]
 
@@ -372,7 +372,7 @@ def run_zeno():
     print("The crossover exists at BOTH baselines; gamma_centre = 0.5 simply")
     print("sits on different sides of it.  So the sign is not unexplained, and")
     print("it is a counterexample, on THIS preparation, to the reading that the")
-    print("mediator's own noise always harms (experiments/GAMMA_CONTROL.md).")
+    print("mediator's own noise always harms (experiments/gamma/GAMMA_CONTROL.md).")
 
 
 def run_converge():

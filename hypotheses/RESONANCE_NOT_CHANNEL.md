@@ -12,9 +12,9 @@ Tier 5 (personal narrative at end). See tier boundary below.
 **Date:** March 26, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md),
-[Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md),
-[gamma as Signal](../experiments/GAMMA_AS_SIGNAL.md),
+**Depends on:** [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md),
+[Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md),
+[gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md),
 [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md),
 [CΨ Monotonicity + Pauli Invariance](../docs/proofs/PROOF_MONOTONICITY_CPSI.md),
 [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md),
@@ -72,7 +72,7 @@ What failed and why:
   does not require a dedicated bath qubit. The chain itself is the
   reservoir. The "bath" was not external: it was the rest of the
   system, seen from a subsystem perspective.
-  ([Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md),
+  ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md),
   "The chain IS the bath")
 
 - **Duplex protocol (send/receive/refresh):** Assumes two separate
@@ -110,7 +110,7 @@ The sacrifice-zone formula is not a channel optimizer. It is the
 shape of the box. The 360x gain over hand-designed profiles (N = 5,
 in simulation) is not "more signal." It is better resonance.
 
-The [optical cavity analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md)
+The [optical cavity analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)
 (April 3, 2026) confirmed this quantitatively: the degeneracy profile is
 a beam profile (R² = 0.998), the Hamiltonian moves weight sectors in even
 steps, and even chains put the beam waist on a grid point while odd chains
@@ -273,7 +273,7 @@ send or receive. Biology learned to OSCILLATE AT THE RIGHT FREQUENCY.
 |-------------------|-------------|------------------------|
 | Gamma oscillations (40 Hz) | E/I populations cross threshold | 40 impedance transitions per second |
 | ATP-driven ion pumps | Maintain membrane potential | Keep the resonator tuned (J-coupling) |
-| E/I balance (1:1) | Balance the excitatory and inhibitory drive (the C. elegans pairing readings do not hold: [Neural Gamma Cavity](../experiments/NEURAL_GAMMA_CAVITY.md)) | Impedance matching condition |
+| E/I balance (1:1) | Balance the excitatory and inhibitory drive (the C. elegans pairing readings do not hold: [Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md)) | Impedance matching condition |
 | Synaptic plasticity | Adjust coupling strengths | Retune the resonator to new frequencies |
 
 The right-hand column is a reading, not a measurement. The neural
@@ -495,12 +495,12 @@ cannot sustain a heartbeat, and we read that as the missing reservoir:
 both qubits ARE the system, and there is nothing to bounce coherence back.
 
 When two such pairs are connected through a mediator qubit (forming
-N=5 in the [MediatorBridge](../experiments/SCALING_CURVE.md) topology),
+N=5 in the [MediatorBridge](../experiments/dynamics/SCALING_CURVE.md) topology),
 the Liouvillian has 109 distinct frequencies, and not one of them
 lies within 10⁻⁴ of the pairs' own. They emerge from the coupling.
 The Q-factor jumps from 1 (dead) to 19+ (sustained oscillation).
 
-This is the [V-Effect](../experiments/V_EFFECT_PALINDROME.md) measured
+This is the [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md) measured
 dynamically, and the static count says the same thing: two uncoupled N=2
 resonators carry 5 frequencies between them (each one's two and their
 sums), the coupled N=5 has 109 at γ = 0.05. Two
@@ -538,7 +538,7 @@ Two results from IBM Torino fit the resonator picture on real silicon:
 pair move from the sacrifice edge (pair 0,1 at t=1 us) to the center
 (pair 2,3 at t=3-5 us). We read that as the wave travelling through the
 chain; a handful of time points cannot show the propagation itself. Data in
-[Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md).
+[Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md).
 
 **Impedance gradient (February 9, 2026):** ||ZρZ - ρ|| computed from
 25 hardware-measured density matrices (Qubit 52, state tomography).
@@ -669,20 +669,20 @@ vibration. It is what the vibration leaves behind when it stops.
 
 ## References
 
-- [Temporal Sacrifice](../experiments/TEMPORAL_SACRIFICE.md): Heartbeat,
+- [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md): Heartbeat,
   fold catastrophe, chain-as-bath, sweep protocol
-- [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md): theta compass,
+- [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass,
   non-Markovian CΨ reversals (the key sentence)
 - [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md): the named
   monotone decays, the counterexamples, and Pauli invariance
-- [gamma as Signal](../experiments/GAMMA_AS_SIGNAL.md): 15.5 bits, palindromic
+- [gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits, palindromic
   antenna, full-rank response matrix
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): what the
   c+/c- standing-wave reading still needs
 - [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md):
   noise is the interaction, mediator topology
 - [It's All Waves](../docs/ITS_ALL_WAVES.md): closure argument, d=2 only
-- [Resonant Return](../experiments/RESONANT_RETURN.md): sacrifice-zone
+- [Resonant Return](../experiments/gamma/RESONANT_RETURN.md): sacrifice-zone
   formula, 139-360x at N = 5-9 in simulation, the shape of the box
 - [The Pattern Recognizes Itself](THE_PATTERN_RECOGNIZES_ITSELF.md):
   Wilson-Cowan heartbeat, E/I balance, and the C. elegans pairing reading,

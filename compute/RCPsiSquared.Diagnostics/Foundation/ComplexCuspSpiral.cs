@@ -22,7 +22,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// Ω = 0 the argument stays at φ₀; for Bell+ (φ₀ = 0) the spiral is the real-axis F25 curve
 /// <see cref="InteriorHorizon.BellPlusCpsi"/> reads.</para>
 ///
-/// <para>The documented reading (experiments/CPSI_COMPLEX_PLANE.md): the radial dwell is F57, and the
+/// <para>The documented reading (experiments/crossing/CPSI_COMPLEX_PLANE.md): the radial dwell is F57, and the
 /// steered angle arg(CΨ_com) shares F95's square-root form in its dwell arc length,
 /// ≈ 2δ·√(1 + (Ω/(4γ·|CΨ_com|))²), but is not F95's θ itself. The heading θ = arctan(√(4c − 1)) is F95
 /// at b = ½ on the recurrence quadratic; this ring is not that quadratic's root locus and not the F97

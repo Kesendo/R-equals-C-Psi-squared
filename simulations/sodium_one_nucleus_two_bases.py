@@ -1,7 +1,7 @@
 """One nucleus, two bases: the rate relations of one spin-3/2 sample, and one published data set read against them
-(experiments/ONE_NUCLEUS_TWO_BASES.md).
+(experiments/nmr/ONE_NUCLEUS_TWO_BASES.md).
 
-The generator is the one of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md: jumps ZZ at 3J0/2, ZX and ZY at 3J1/2,
+The generator is the one of experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md: jumps ZZ at 3J0/2, ZX and ZY at 3J1/2,
 XI and YI at 3J2/2, each g(P rho P - rho), splitting q*ZZ, in Souza et al.'s labelling (|3/2>, |1/2>, |-1/2>,
 |-3/2> = |00>, |01>, |10>, |11>). Built twice: from the strings, and from the tensors T_{2,m} with the Lindblad form
 of the page's Conventions; compared entry by entry, exactly.

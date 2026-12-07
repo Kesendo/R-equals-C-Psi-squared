@@ -5,7 +5,7 @@
 **Status:** Hypothesis (Tier 5), resting on Tier 1-2 results where the chain begins; the refinement link is open
 **Date:** April 3, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [V-Effect](../experiments/V_EFFECT_PALINDROME.md), [Energy Partition](ENERGY_PARTITION.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), [It's All Waves](../docs/ITS_ALL_WAVES.md)
+**Depends on:** [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md), [Energy Partition](ENERGY_PARTITION.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), [It's All Waves](../docs/ITS_ALL_WAVES.md)
 
 ---
 

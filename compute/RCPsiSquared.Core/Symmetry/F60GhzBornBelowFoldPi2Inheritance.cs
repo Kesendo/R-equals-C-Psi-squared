@@ -66,7 +66,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F60 +
-/// <c>experiments/DWELL_PREFACTOR_GENERALIZED.md</c> (Section 4) +
+/// <c>experiments/crossing/DWELL_PREFACTOR_GENERALIZED.md</c> (Section 4) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (PolarityLayerOriginClaim, QuarterAsBilinearMaxvalClaim).</para></summary>
@@ -164,7 +164,7 @@ public sealed class F60GhzBornBelowFoldPi2Inheritance : Claim, IF99AnchorBearing
         : base("F60 GHZ_N CΨ(0) = 1/(2^N - 1) inherits from Pi2-Foundation: 1/2 off-diagonal = ±0.5 polarity pair; 2^N = a_{1-N}; fold = a_3",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F60 + " +
-               "experiments/DWELL_PREFACTOR_GENERALIZED.md (Section 4) + " +
+               "experiments/crossing/DWELL_PREFACTOR_GENERALIZED.md (Section 4) + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs (PolarityLayerOrigin, QuarterAsBilinearMaxval, ArgmaxMaxvalPair)")
     {

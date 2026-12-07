@@ -41,7 +41,7 @@ complex.
 
 The sweep, stores by name
 
-`experiments/F89_PATH_K_DIABOLIC.md` holds both the bounded R-even scan and the
+`experiments/spectral/F89_PATH_K_DIABOLIC.md` holds both the bounded R-even scan and the
 complete Route-B inventory. The former does not reach this R-odd locus; the latter
 contains it and records the stable numerical character, while F164 supplies its
 exact certificate. The same file supplies the
@@ -87,7 +87,7 @@ carries the numerical predecessors `RouteBA2Inventory` and
 than the current exact owner.
 
 Two further stores, swept and returning a different object.
-`experiments/F89_PATH_K_GALOIS.md` is the repo's Galois file, but it certifies that
+`experiments/spectral/F89_PATH_K_GALOIS.md` is the repo's Galois file, but it certifies that
 the path-3 octic's group is S₈, a negative result about radicals, and carries no
 conjugacy transfer; its "isolate before DDF" degree-pollution principle is, however,
 the same care the χ = AT·F_res remark below takes.
@@ -107,7 +107,7 @@ hardware measurement of this point exists.
 ## What this adds
 
 **Step 2 below is prior work, and saying so strengthens it.** The Hermitian anchors
-are not asserted here for the first time: `experiments/F89_PATH_K_DIABOLIC.md:145`
+are not asserted here for the first time: `experiments/spectral/F89_PATH_K_DIABOLIC.md:145`
 already reads the R-odd negative-w family as "semisimple by Hermiticity exactly as on
 the R-even side (the block is real-symmetric at Re q = 0)", and
 `docs/CAUGHT_ERRORS.md:2676-2677` states the same with the generator written out,
@@ -231,7 +231,7 @@ no hardware proposal.
 
 The remark that alg = 2 leans on a third input beyond the two below, namely that AT
 does not vanish at (λ₀, w₀). That one is read off the repo's own description of the
-rungs rather than a factorisation: `experiments/F89_PATH_K_DIABOLIC.md:143` gives the
+rungs rather than a factorisation: `experiments/spectral/F89_PATH_K_DIABOLIC.md:143` gives the
 R-odd AT strands as λ = r₀ + 2isq with r₀ ∈ {−2, −6}, which at real q is non-real
 unless s = 0, and at s = 0 is −2 or −6. λ₀ is real and is neither. The
 semisimplicity statement itself does not use this input at all.
@@ -357,7 +357,7 @@ headroom rather than the fifteen orders the w₀ read alone suggests.
 
 ## Links
 
-- [F89 path-k diabolic census](../../experiments/F89_PATH_K_DIABOLIC.md), which
+- [F89 path-k diabolic census](../../experiments/spectral/F89_PATH_K_DIABOLIC.md), which
   holds the locus, the R-even scope caveats, and the numerical verdict
 - [The double root](../THE_DOUBLE_ROOT.md), the N=5 layer certificate and character
   table

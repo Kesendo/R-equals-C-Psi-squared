@@ -159,7 +159,7 @@ def verify_route_b_mechanism_current_truth():
         "is measured by the Δ-test (does an XXZ anisotropy flip them defective, as it does the complex-q ones?) is run",
     )
     surfaces = {
-        "experiments/F89_PATH_K_DIABOLIC.md": (
+        "experiments/spectral/F89_PATH_K_DIABOLIC.md": (
             "ε_k = 4J cos(kπ/(N+1))", "AT-locked Hamiltonian eigenoperators",
             "Residual semisimplicity is conditional on the twin-scalar restriction",
             "Tier 2 for the residual integrability mechanism",
@@ -237,7 +237,7 @@ def verify_route_b_mechanism_current_truth():
             "Loss of the W/H intertwining identity is an algebraic statement",
             "every zero the certificate claims inside the seed's isolation disk is a Jordan EP2",
         ),
-        "experiments/F89_BRANCH_LOCUS_PALINDROME.md": (
+        "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md": (
             "N=4 twin-scalar restriction", "stays on the line but becomes defective",
             "palindrome proof is independent of the Tier-2 hypothesis",
         ),
@@ -367,7 +367,7 @@ def verify_route_b_mechanism_current_truth():
               bool(set(defects(source.casefold().replace(required[0].casefold(), ""), required)) - baseline))
         check(f"Route B mechanism rejects all-N promotion: {relative_path}",
               bool(set(defects(source + " Integrability governs existence at every N.", required)) - baseline))
-        if relative_path == "experiments/F89_PATH_K_DIABOLIC.md":
+        if relative_path == "experiments/spectral/F89_PATH_K_DIABOLIC.md":
             check("Route B mechanism rejects the half-hopping energy normalization",
                   bool(set(defects(source.replace("ε_k = 4J cos", "ε_k = 2J cos"), required)) - baseline))
         if relative_path.endswith("/BranchLocusPalindromeWitness.cs"):
@@ -410,9 +410,9 @@ def verify_random_field_current_truth():
             "recomputed eigenvalues by their current real parts", "not an invariant AT/residual decomposition",
             "unchanged dissipator does not fix eigenmode real parts",
             "finite-precision cluster representatives", "tolerance-dependent", "not an exact degeneracy census"),
-        "experiments/FILLING_THRESHOLD_CHAOS.md": distinction + (
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": distinction + (
             "1e-9 finite-precision cluster representative", "tolerance-dependent", "not an exact degeneracy census"),
-        "experiments/RANDOM_MATRIX_THEORY.md": distinction + (
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": distinction + (
             "nor proves integrability inside a block",
             "does not run backward to integrability"),
     }
@@ -450,7 +450,7 @@ def verify_random_field_current_truth():
             check(f"Random-field requires {ascii(phrase)}: {path}",
                   bool(set(errors(source.replace(phrase, ""), required)) - baseline))
 
-    rmt = (root / "experiments/RANDOM_MATRIX_THEORY.md").read_text(encoding="utf-8")
+    rmt = (root / "experiments/spectral/RANDOM_MATRIX_THEORY.md").read_text(encoding="utf-8")
     result5 = rmt.split("## Result 5:", 1)[1].split("## What This Does Not Answer", 1)[0]
     result5_required = (
         "1e-9 finite-precision cluster representative", "tolerance-dependent",
@@ -481,9 +481,9 @@ def verify_poisson_inference_current_truth():
         "docs/THE_INTERPRETATION.md": ("do not prove integrability", "remaining sectorwise algebra", "class label, is OPEN"),
         "docs/KMS_DETAILED_BALANCE.md": (
             "statistics do not remove the symmetry class or prove integrability", "random-matrix universality"),
-        "experiments/TOPOLOGICAL_EDGE_MODES.md": ("do not prove integrability or topology",),
-        "experiments/SPECTRAL_FORM_FACTOR.md": ("does not prove integrability",),
-        "experiments/RANDOM_MATRIX_THEORY.md": ("does not assign the full irreducible-sector symmetry class",),
+        "experiments/spectral/TOPOLOGICAL_EDGE_MODES.md": ("do not prove integrability or topology",),
+        "experiments/spectral/SPECTRAL_FORM_FACTOR.md": ("does not prove integrability",),
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": ("does not assign the full irreducible-sector symmetry class",),
         "compute/RCPsiSquared.Diagnostics/Foundation/GaloisSpectralChaosWitness.cs": (
             "structured Delta=0 XY frequency lattice", "does not classify the Liouvillian as integrable"),
         "compute/RCPsiSquared.Diagnostics.Tests/Foundation/GaloisSpectralChaosWitnessTests.cs": (
@@ -524,9 +524,9 @@ def verify_csr_producer_and_crossover_current_truth():
                  "not a causal or thermodynamic threshold theorem")
     surfaces = {
         "experiments/README.md": crossover + ("No standard-ensemble calibration for this degenerate unresolved population",),
-        "experiments/F89_MULTI_SECTOR_MONODROMY.md": crossover,
-        "experiments/RANDOM_MATRIX_THEORY.md": crossover,
-        "experiments/FILLING_THRESHOLD_CHAOS.md": crossover,
+        "experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md": crossover,
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": crossover,
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": crossover,
         "compute/RCPsiSquared.Diagnostics/Foundation/FillingThresholdWitness.cs": crossover + (
             "finite-precision cluster representatives", "tolerance-dependent", "not an exact degeneracy census"),
         "compute/RCPsiSquared.Diagnostics.Tests/Foundation/IntegrabilityBreakingCsrTests.cs": (
@@ -655,7 +655,7 @@ def verify_sff_windows_and_current_boundaries():
     import sympy as sp
     angle = sp.Symbol("angle")
     coefficient = sp.diff(4 * (1 - sp.cos(angle)), angle, 2).subs(angle, 0) / 2
-    sff_doc = (root / "experiments/SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
+    sff_doc = (root / "experiments/spectral/SPECTRAL_FORM_FACTOR.md").read_text(encoding="utf-8")
 
     def asymptotic_matches_dispersion(text):
         matches = re.findall(r"ω_F2\s*~\s*(\d*)J?π²/N²", text)
@@ -673,14 +673,14 @@ def verify_sff_windows_and_current_boundaries():
         "hypotheses/DIABOLIC_BY_INTEGRABILITY.md": (
             "N=4 twin-scalar restriction", "Tier-2 residual interpretation",
             "uniform XXZ chain remains Bethe-integrable", "N=6 inventory is complete", "N=7 remains the inventory boundary"),
-        "experiments/SPECTRAL_FORM_FACTOR.md": (
+        "experiments/spectral/SPECTRAL_FORM_FACTOR.md": (
             "raw non-unfolded frequency SFF", "1/M", "not sampled", "reached window",
             "not a universality-class proof", "only this raw oscillation-frequency SFF",
             "physical Liouvillian propagation would involve", "requires a specified ensemble or averaging prescription",
             "raw multiset density scale", "multiplicity-dependent", "N=4 third", "N=6 second", "N=7 has no match", "114%",
             "(0,1)-block k=1 reference", "not the smallest nonzero frequency of the full spectrum"),
         "experiments/README.md": ("raw non-unfolded frequency SFF", "reached window", "not a universality-class proof", "raw multiset density scale"),
-        "experiments/RANDOM_MATRIX_THEORY.md": ("cannot classify universality",),
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": ("cannot classify universality",),
         "docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md": ("measured finite-N contrast", "convergence is a proposed extension"),
         "simulations/spectral_form_factor.py": ("independent_phase_reference", "format_sample", "raw non-unfolded frequency SFF",
                                                 "2*cos", "doubled and cross frequencies",
@@ -898,19 +898,19 @@ def delta_tracker_path_errors(source):
 def verify_task8_current_truth():
     root = Path(__file__).resolve().parents[1]
     surfaces = {
-        "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md": (("ε_k = 4J·cos(πk/(N+1))",), ("ε_k = 2J·cos(πk/(N+1))",)),
+        "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md": (("ε_k = 4J·cos(πk/(N+1))",), ("ε_k = 2J·cos(πk/(N+1))",)),
         "compute/RCPsiSquared.Core/F86/JordanWigner/XyJordanWignerModes.cs": ((
             "H_XY = (J/2)·Σ_b (X_b X_{b+1} + Y_b Y_{b+1})",
             "h[i, i±1] = J", "ε_k = 2·J·cos"),
             ("H_XY = J·Σ_b (X_b X_{b+1} + Y_b Y_{b+1})",)),
         "docs/proofs/PROOF_F90_F86C2_BRIDGE.md": (("ε_k = 2J·cos(πk/(N+1))", "ε_k = 4J·cos(πk/(N+1))"), ("ε_k = J·cos", "from L_super")),
-        "experiments/F89_BRANCH_LOCUS_PALINDROME.md": (("q_octic = Q_carrier/2", "Q_carrier = 1.5 corresponds to q_octic = 0.75"), ("On the real axis q = Q", "q and Q (same ratio, different role)")),
+        "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md": (("q_octic = Q_carrier/2", "Q_carrier = 1.5 corresponds to q_octic = 0.75"), ("On the real axis q = Q", "q and Q (same ratio, different role)")),
         "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md": (("single-multiplet descent remains conditional", "numerical twin-scalar character"), ("additivity's semisimplicity route extends verbatim", "no unexplained residual coincidence remains at N=5")),
-        "experiments/F89_PATH_K_DIABOLIC.md": (("AT semisimple crossings are diabolics, not residual A2 diabolics", "3/16", "Uncertified", "double zero of the pair discriminant", "every zero the certificate claims is a Jordan EP2"),
+        "experiments/spectral/F89_PATH_K_DIABOLIC.md": (("AT semisimple crossings are diabolics, not residual A2 diabolics", "3/16", "Uncertified", "double zero of the pair discriminant", "every zero the certificate claims is a Jordan EP2"),
                                                   ("These are not diabolics but", "each path-5 diabolic reads cleanly", "three real-q diabolics become defective and one lifts", "ResidualRootsExactXxz",
                                                    "N=4, N=5, N=6 and N=7 diabolics flip defective or lift")),
         "docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md": (("palindrome-paired decay-rate bands", "average-light bins", "constant (N+1)²", "normalized SFF is 1"), ("restricted to XY-weight sector", "(N+1)² × δ(t)", "stationary + near-stationary")),
-        "experiments/RANDOM_MATRIX_THEORY.md": (("executed N=6..8 fixed-parameter comparison",), ("question is resolved in Result 5",)),
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": (("executed N=6..8 fixed-parameter comparison",), ("question is resolved in Result 5",)),
         "compute/RCPsiSquared.Diagnostics/Foundation/PathKMonodromyScout.cs": (("ResidualRootsCompressedXxz", "proposal roots"), ("ResidualRootsExactXxz",)),
         "compute/RCPsiSquared.Diagnostics/Foundation/XxzCoherenceBlock.cs": ((
             "FullBlockCoincidenceTolerance = 1e-6", "fullGap > FullBlockCoincidenceTolerance",
@@ -984,9 +984,9 @@ def verify_task8_current_truth():
             "N+1 stationary modes", "a delta spike at zero frequency, not an impulse at time zero",
             "F158's two-end count"),
             ("physical Heisenberg time t_H ~ 4^N", "normalized endpoint K(t) = delta(t)", "endpoint multiplicity 2^N")),
-        "experiments/DEGENERACY_HUNT.md": (("Re(λ) = −2γ·⟨n_XY⟩_v", "Only a basis coherence has the integer count", "neither equal"),
+        "experiments/spectral/DEGENERACY_HUNT.md": (("Re(λ) = −2γ·⟨n_XY⟩_v", "Only a basis coherence has the integer count", "neither equal"),
             ("every eigenmode has integer n_diff",)),
-        "experiments/SYMMETRY_CENSUS.md": (("Re(λ) = −2γ·⟨n_XY⟩_v", "not necessarily one integer-weight basis sector",
+        "experiments/mirror/SYMMETRY_CENSUS.md": (("Re(λ) = −2γ·⟨n_XY⟩_v", "not necessarily one integer-weight basis sector",
             "not invariant fixed-XY-weight eigenspaces"), ("every eigenmode has integer n_diff",)),
         "docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md": ((
             "Order 4 globally, involutive sectorwise", "P_px=√px·Π|px", "P_px²=I",
@@ -1118,10 +1118,10 @@ def verify_task8_current_truth():
             ("AbsorptionTheoremClaim.AbsorptionQuantum", "AbsorptionTheoremClaim.Rate(",
              "AbsorptionTheoremClaim.MaxRate(", "AbsorptionTheoremClaim.NXyFromRate(",
              "AbsorptionTheoremClaim.PerCoherenceRateComputationalBasis(", "ChiralAiiiClassification")),
-        "experiments/FILLING_THRESHOLD_CHAOS.md": ((
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": ((
             "not a symmetry-class assignment", "does not exhaust possible residual antiunitary symmetries",
             "is OPEN; finding it needs every commuting unitary symmetry resolved first"), ("FillingThresholdWitness class-A gate",)),
-        "experiments/CONCENTRATOR_MAPPING.md": ((
+        "experiments/dynamics/CONCENTRATOR_MAPPING.md": ((
             "FillingThresholdWitness` conjugation-match diagnostic", "alongside its GinUE comparison",
             "That diagnostic does not assign a symmetry class"), ("FillingThresholdWitness class-A gate",)),
         "hypotheses/ZERO_IS_THE_MIRROR.md": ((
@@ -1134,7 +1134,7 @@ def verify_task8_current_truth():
         "every zero the certificate claims inside the seed's isolation disk is a Jordan EP2",),
         proof_forbidden + ("Uncertified proposals supply measured departure",
                            "These controls support the conditional residual mechanism"))
-    surfaces["experiments/ROUTE_B_N6_A2_LOCUS_ATLAS.md"] = ((
+    surfaces["experiments/spectral/ROUTE_B_N6_A2_LOCUS_ATLAS.md"] = ((
         "every zero the certificate claims inside the seed's isolation disk is a Jordan EP2",
         "this atlas carries that response to none of its own loci"),
         ("Uncertified under strict full-block checking",))
@@ -1145,14 +1145,14 @@ def verify_task8_current_truth():
         interpretation_forbidden + ("the structure is new rather than a rediscovery is established",))
     surfaces["docs/KMS_DETAILED_BALANCE.md"] = (required + (
         "CONFIRMED algebra / OPEN class", "complete irreducible-sector SRP algebra is not yet computed"), forbidden)
-    for path in ("experiments/F89_PATH_K_DIABOLIC.md", "compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs"):
+    for path in ("experiments/spectral/F89_PATH_K_DIABOLIC.md", "compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs"):
         required, forbidden = surfaces[path]
         surfaces[path] = (required, forbidden + ("Every positive-Delta N=5/N=6 proposal is Defective",))
     path = "compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs"
     required, forbidden = surfaces[path]
     surfaces[path] = (required + (
         "while the sampled Delta=0 crossings remain Diabolic with alg=geo=2",), forbidden)
-    path = "experiments/F89_PATH_K_DIABOLIC.md"
+    path = "experiments/spectral/F89_PATH_K_DIABOLIC.md"
     required, forbidden = surfaces[path]
     surfaces[path] = (required + (
         "a semisimple crossing is a *double* zero of f",
@@ -1164,8 +1164,8 @@ def verify_task8_current_truth():
     required, forbidden = surfaces["docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md"]
     surfaces["docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md"] = (required, forbidden + (
         "fixed XY-weight eigenvalue sectors", "normalized endpoint K(t) = delta(t)"))
-    required, forbidden = surfaces["experiments/RANDOM_MATRIX_THEORY.md"]
-    surfaces["experiments/RANDOM_MATRIX_THEORY.md"] = (required + (
+    required, forbidden = surfaces["experiments/spectral/RANDOM_MATRIX_THEORY.md"]
+    surfaces["experiments/spectral/RANDOM_MATRIX_THEORY.md"] = (required + (
         "Finite-size computational study", "does not assign the full irreducible-sector symmetry class",
         "not identify Hamiltonian or Liouvillian integrability",
         "exactly invariant under a common affine rescaling",
@@ -1225,9 +1225,9 @@ def verify_task8_current_truth():
             "fixed XY-weight eigenvalue sectors", "normalized endpoint K(t) = delta(t)", "endpoint multiplicity 2^N",
             "canonical Pauli-string weight partition"),
         "docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md": ("fixed XY-weight eigenvalue sectors", "normalized endpoint K(t) = delta(t)"),
-        "experiments/DEGENERACY_HUNT.md": ("every eigenmode has integer n_diff",),
-        "experiments/SYMMETRY_CENSUS.md": ("every eigenmode has integer n_diff",),
-        "experiments/RANDOM_MATRIX_THEORY.md": ("the dense block is chaotic at every N", "the global Liouvillian is class AIII"),
+        "experiments/spectral/DEGENERACY_HUNT.md": ("every eigenmode has integer n_diff",),
+        "experiments/mirror/SYMMETRY_CENSUS.md": ("every eigenmode has integer n_diff",),
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": ("the dense block is chaotic at every N", "the global Liouvillian is class AIII"),
         "docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md": ("the global Liouvillian is class AIII", "the constant shift is outside SRP"),
         "docs/KMS_DETAILED_BALANCE.md": ("the global Liouvillian is class AIII", "the constant shift is outside SRP"),
         "docs/THE_INTERPRETATION.md": ("the global Liouvillian is class AIII",),
@@ -1244,10 +1244,10 @@ def verify_task8_current_truth():
             "public double NXyFromRate(double rate, double gammaZero)",
             "eigenmode decay rates are integer multiples of 2γ"),
     }
-    mutation_cases["experiments/RANDOM_MATRIX_THEORY.md"] += (
+    mutation_cases["experiments/spectral/RANDOM_MATRIX_THEORY.md"] += (
         "spacing ratios are invariant under arbitrary smooth nonlinear transformations",
         "confirming that the Liouvillian is a proper generator",)
-    mutation_cases["experiments/F89_PATH_K_DIABOLIC.md"] = (
+    mutation_cases["experiments/spectral/F89_PATH_K_DIABOLIC.md"] = (
         "Every positive-Delta N=5/N=6 proposal is Defective", "full-pair gap exceeds coalesceTol=0.001",
         "Every sampled positive-Delta N=4/N=5/N=6 proposal is Uncertified",)
     mutation_cases["compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs"] += (
@@ -1268,8 +1268,8 @@ def verify_task8_current_truth():
         "compute/RCPsiSquared.Compute/README.md": ("chiral symmetry class AIII",),
         "compute/RCPsiSquared.Core/F_FORMULA_CROSSWALK.md": (
             "AbsorptionTheoremClaim.AbsorptionQuantum", "AbsorptionTheoremClaim.Rate(", "ChiralAiiiClassification"),
-        "experiments/FILLING_THRESHOLD_CHAOS.md": ("FillingThresholdWitness class-A gate",),
-        "experiments/CONCENTRATOR_MAPPING.md": ("FillingThresholdWitness class-A gate",),
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": ("FillingThresholdWitness class-A gate",),
+        "experiments/dynamics/CONCENTRATOR_MAPPING.md": ("FillingThresholdWitness class-A gate",),
         "hypotheses/ZERO_IS_THE_MIRROR.md": ("makes γ the rung spacing of the rate spectrum",),
         "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md": ("Uncertified proposals supply measured departure",),
     })
@@ -1320,7 +1320,7 @@ def verify_task8_current_truth():
         ("N6 positive-Delta EP2 erased", "compute/RCPsiSquared.Diagnostics.Tests/Foundation/XxzDeltaFlipTests.cs",
          "AssertEp2AtOneOf(XxzCoherenceBlock.TrackDiabolicUnderDelta(6, N6Seeds[0].Q, N6Seeds[0].Lam, 0.1, residualOnly: true)",
          "AssertUncertified(XxzCoherenceBlock.TrackDiabolicUnderDelta(6, N6Seeds[0].Q, N6Seeds[0].Lam, 0.1, residualOnly: true)"),
-        ("nonlinear spacing invariance", "experiments/RANDOM_MATRIX_THEORY.md",
+        ("nonlinear spacing invariance", "experiments/spectral/RANDOM_MATRIX_THEORY.md",
          "exactly invariant under a common affine rescaling", "exactly invariant under every smooth nonlinear rescaling"),
     )
     for name, path, original, replacement in replacements:
@@ -1767,7 +1767,7 @@ def verify_round4_artifacts_and_consumers():
         "docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md": ((
             "finite $b>0$", "positive-b polynomial-foundation identity used here"),
             ("valid for any monic quadratic", "universal angle-emergence formula at any quadratic discriminant zero")),
-        "experiments/BOUNDARY_NAVIGATION.md": ((
+        "experiments/crossing/BOUNDARY_NAVIGATION.md": ((
             "finite b > 0", "positive decay variable z=−λ", "angle from the negative λ-axis"),
             ("for any monic quadratic", "universal polynomial-foundation identity")),
         "compute/RCPsiSquared.Core/Symmetry/F97CardioidHalfFixedPoint.cs": ((
@@ -1825,7 +1825,7 @@ def verify_round4_artifacts_and_consumers():
             ("chiral phase", "still a HOPF bifurcation", "changed to SADDLE-NODE",
              "palindrome IS the protection mechanism", "added damping dominates",
              "instability-branch check", "unstable branch oscillates")),
-        "experiments/PT_SYMMETRY_ANALYSIS.md": (("the final SRP class remains OPEN", "sqrt(p_x) Pi",
+        "experiments/mirror/PT_SYMMETRY_ANALYSIS.md": (("the final SRP class remains OPEN", "sqrt(p_x) Pi",
             "Spectral reflection alone does not assign AIII", "m = trace(L)/dim(L)",
             "imaginary-axis regime", "does not isolate their causal contributions",
             "2γ - 4epsilon/3", "eigenmode property of the full coupled generator",
@@ -1870,13 +1870,13 @@ def verify_round4_artifacts_and_consumers():
         "hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md": ((),
             ("tracked axis departure", "tracked gain-loss instability")),
         "docs/proofs/PROOF_F86A_EP_MECHANISM.md": ((), ("tracked axis crossing",)),
-        "experiments/F86_EP_THROUGH_THE_CLOCK.md": (("Only the toy 2×2 end has the stated discriminant",),
+        "experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md": (("Only the toy 2×2 end has the stated discriminant",),
             ("the dynamics escape into self-sustained oscillation", "Hopf can push")),
         "simulations/memory_fate_across_the_takt.py": (("linear amplitude GROWS",),
             ("real gain-loss Hopf", "Hopf / runaway", "the Hopf, the runaway")),
         "simulations/entropy_production.py": (entropy_required, entropy_forbidden),
         "simulations/results/entropy_production.txt": (entropy_required, entropy_forbidden),
-        "experiments/ENTROPY_PRODUCTION.md": (("no thermodynamic interpretation is established",
+        "experiments/foundations/ENTROPY_PRODUCTION.md": (("no thermodynamic interpretation is established",
             "not an inverse temperature", "run does not establish a unique stationary state",
             "not a Jarzynski test", "largest sampled dS/dt", "not a continuum-time peak",
             "grows logarithmically as t approaches zero from above",
@@ -1927,7 +1927,7 @@ def verify_round4_artifacts_and_consumers():
              "stabilizes the sampled system")),
         "simulations/rmt_analysis.py": (rmt_required, rmt_forbidden),
         "simulations/results/rmt_analysis.txt": (rmt_required, rmt_forbidden),
-        "experiments/RANDOM_MATRIX_THEORY.md": (("No explicit spectral unfolding was applied",
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": (("No explicit spectral unfolding was applied",
             "only approximately robust when the mean density varies slowly",
             "not invariant under general smooth reparameterizations", "0/0 is undefined",
             "no standard Poisson/GOE/GUE calibration", "no cutoff or deduplication",
@@ -1953,10 +1953,10 @@ def verify_round4_artifacts_and_consumers():
             "At J_bridge = 1.0 and 1.9", "For two qubits per chain"),
             ("interacting eigenmode rates form a 2γ-spaced ladder",
              "optimal region (twice the internal coupling)", "tracked oscillatory axis departure")),
-        "experiments/F89_BRANCH_LOCUS_PALINDROME.md": (("stays on the line but becomes defective",
+        "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md": (("stays on the line but becomes defective",
             "real q = 0.6569356380 and 0.6602489409", "certified pointwise, not to all orders"),
             ("sampled positive-Delta proposals remain split", "neither persistence of an on-line degeneracy nor defective character")),
-        "experiments/F89_PATH_K_DIABOLIC.md": (("the crossings split into Jordan EP2s under XXZ anisotropy",
+        "experiments/spectral/F89_PATH_K_DIABOLIC.md": (("the crossings split into Jordan EP2s under XXZ anisotropy",
             "every zero the certificate claims is a Jordan EP2", "the defective control stays defective"),
             ("Every sampled positive-Delta proposal is Uncertified", "no positive-Delta character is strictly certified at N=4 through N=7")),
         "review/EMERGING_QUESTIONS.md": (("PT-like phenomenology, full class OPEN",
@@ -2005,7 +2005,7 @@ def verify_round4_artifacts_and_consumers():
             "Tier-2 empirical weight redistribution", "does not identify the full block's Q_peak",
             "any full-block EP mechanism remain open"),
             ("Q_peak is a generalised exceptional-point resonance condition",)),
-        "experiments/COCKPIT_UNIVERSALITY.md": ((
+        "experiments/dynamics/COCKPIT_UNIVERSALITY.md": ((
             "old blanket Petermann null is refuted", "pure Z-dephasing Liouvillians can be strongly non-normal",
             "not basis-invariant inside a degenerate eigenspace"),
             ("K_P ~ 1", "relevant only in gain-loss")),
@@ -2023,7 +2023,7 @@ def verify_round4_artifacts_and_consumers():
             "blanket Petermann null is refuted", "needs-human / open",
             "single-vector Petermann factors apply only to simple isolated modes"),
             ("confirming eigenvector near-orthogonality",)),
-        "experiments/FILLING_THRESHOLD_CHAOS.md": ((
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": ((
             "separately sampled realization ensembles", "not a within-realization intervention",
             "does not thereby make the full Liouvillian a quadratic free-fermion generator",
             "fixed interacting-disorder distribution, not one fixed disorder realization"),
@@ -2055,8 +2055,8 @@ def verify_round4_artifacts_and_consumers():
     for path, (required_add, forbidden_add) in physics_scope_surfaces.items():
         required, forbidden = surfaces.get(path, ((), ()))
         surfaces[path] = (required + required_add, forbidden + forbidden_add)
-    pooled_consumers = ("experiments/RANDOM_MATRIX_THEORY.md", "experiments/README.md",
-        "experiments/SPECTRAL_FORM_FACTOR.md", "compute/RCPsiSquared.Compute/README.md",
+    pooled_consumers = ("experiments/spectral/RANDOM_MATRIX_THEORY.md", "experiments/README.md",
+        "experiments/spectral/SPECTRAL_FORM_FACTOR.md", "compute/RCPsiSquared.Compute/README.md",
         "docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md", "docs/KMS_DETAILED_BALANCE.md")
     for path in pooled_consumers:
         required, forbidden = surfaces.get(path, ((), ()))
@@ -2153,21 +2153,21 @@ def verify_round4_artifacts_and_consumers():
         "simulations/results/pt_symmetry_analysis.txt": ("Class AIII", "chiral breaking", "No classical EP"),
         "simulations/pt_palindrome_breaking.py": ("chiral phase", "still a HOPF bifurcation", "changed to SADDLE-NODE", "palindrome IS the protection mechanism"),
         "simulations/results/pt_palindrome_breaking.txt": ("chiral phase", "still a HOPF bifurcation", "changed to SADDLE-NODE", "palindrome IS the protection mechanism"),
-        "experiments/PT_SYMMETRY_ANALYSIS.md": ("The full irreducible SRP class is AIII",),
-        "experiments/F86_EP_THROUGH_THE_CLOCK.md": (
+        "experiments/mirror/PT_SYMMETRY_ANALYSIS.md": ("The full irreducible SRP class is AIII",),
+        "experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md": (
             "the dynamics escape into self-sustained oscillation", "Hopf can push"),
         "simulations/memory_fate_across_the_takt.py": ("real gain-loss Hopf", "Hopf / runaway",
             "the Hopf, the runaway"),
         "simulations/entropy_production.py": ("maximum entropy production", "No net entropy production", "Carnot"),
         "simulations/results/entropy_production.txt": ("maximum entropy production", "No net entropy production", "Carnot"),
-        "experiments/ENTROPY_PRODUCTION.md": ("The rate sum is a thermodynamic entropy-production scale",),
+        "experiments/foundations/ENTROPY_PRODUCTION.md": ("The rate sum is a thermodynamic entropy-production scale",),
         "experiments/README.md": ("The rate sum is a thermodynamic entropy-production scale", "+0.988", "stabilizes the sampled system"),
         "simulations/rmt_analysis.py": ("def unfold", "NNSD", "classify_r"),
         "simulations/results/rmt_analysis.txt": ("NNSD", "Class (all)", "Nearest: Poisson"),
-        "experiments/RANDOM_MATRIX_THEORY.md": ("rank unfolding supplies a valid NNSD", "spacing ratios are invariant under nonlinear maps"),
+        "experiments/spectral/RANDOM_MATRIX_THEORY.md": ("rank unfolding supplies a valid NNSD", "spacing ratios are invariant under nonlinear maps"),
         "docs/WHAT_WE_FOUND.md": ("interacting eigenmode rates form a 2γ-spaced ladder",),
-        "experiments/F89_BRANCH_LOCUS_PALINDROME.md": ("sampled positive-Delta proposals remain split",),
-        "experiments/F89_PATH_K_DIABOLIC.md": ("no positive-Delta character is strictly certified at N=4 through N=7",),
+        "experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md": ("sampled positive-Delta proposals remain split",),
+        "experiments/spectral/F89_PATH_K_DIABOLIC.md": ("no positive-Delta character is strictly certified at N=4 through N=7",),
         "review/EMERGING_QUESTIONS.md": ("Π class AIII chiral", "K_1 = Π on H_1 sine-mode basis"),
         "hypotheses/DIABOLIC_BY_INTEGRABILITY.md": ("their character and departure are Uncertified",),
         "hypotheses/README.md": ("sampled positive-Delta proposals are split and Uncertified",),
@@ -2259,7 +2259,7 @@ def verify_round4_artifacts_and_consumers():
         changed = band_artifact.replace(old, new, 1)
         check(f"RMT band CSV mutation rejects {name}", changed != band_artifact and
               bool(set(rmt_band_artifact_errors(changed, inputs)) - baseline))
-    document = (root / "experiments/RANDOM_MATRIX_THEORY.md").read_text(encoding="utf-8")
+    document = (root / "experiments/spectral/RANDOM_MATRIX_THEORY.md").read_text(encoding="utf-8")
     baseline = set(rmt_document_table_errors(document, artifact, band_artifact))
     check("RMT document tables consume executed artifact rows", not baseline, ascii("; ".join(baseline)))
     for old,new in (("| 16384 | 136 | 16366 | 16 |", "| 16384 | 136 | 16382 | 0 |"),
@@ -2410,7 +2410,7 @@ def verify_final_five_repairs():
              "coherence horizon Q*(3) = √2", "not an F86-block EP anchor"),
             ("Q_EP got its hardware anchor", "rotation born at the F86a exceptional point",
              "Q_EP onset (hardware)", "post-EP dynamics", "reborn mode")),
-        "experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md": (
+        "experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md": (
             ("sampled SE-walk population handover", "Q_label", "Q_Lindblad = 2 Q_label",
              "rank(L₍₁,₁₎ − λ*) = 8 of 9", "fixed positive per-site profile",
              "not a physical CP dephasing channel", "not an isolated global sink",
@@ -2586,7 +2586,7 @@ def verify_final_five_repairs():
             ("Q_label=J/Γ", "canonical Q_Lindblad=3→5", "horizon Q*(3) = √2",
              "no branch continuation or doorway"),
             ("1/N equipartition floor", "overdamped→revival handover", "post-EP flow")),
-        "experiments/COUPLING_DEFECT_WALK_TIME_STEP.md": (
+        "experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md": (
             ("Q_label=1.5→2.5", "canonical Q_Lindblad=3→5",
              "populations supply no Q*, critical-damping, or EP certificate"),
             ("two hardware-confirmed handovers",)),
@@ -2599,7 +2599,7 @@ def verify_final_five_repairs():
             ("Illustrative γ₀ value", "finite-time", "does not isolate a dephasing rate",
              "unresolved finite-grid/finite-N bracket"),
             ("Hardware anchor for the Q", "critical-damping threshold", "hardware-anchored axis")),
-        "experiments/RELAY_PROTOCOL.md": (
+        "experiments/dynamics/RELAY_PROTOCOL.md": (
             ("baseline γ remains a model choice", "finite-time transfer overshoot",
              "no critical damping", "no calibrated error model", "does not measure γ₀"),
             ("turned out to be a measurement", "Trotterization-limited", "post-EP/reborn mode")),
@@ -2769,7 +2769,7 @@ def verify_final_five_repairs():
     exact_twirl_endpoint = repr(sim_revival[-1])
     exact_twirl_consumers = {
         "raw-data README": root / "data/ibm_ep_onset_may2026/README.md",
-        "flow synthesis": root / "experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md",
+        "flow synthesis": root / "experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md",
         "C# confirmation registry": root / "compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs",
         "Python confirmation registry": root / "simulations/framework/confirmations.py",
     }
@@ -2828,7 +2828,7 @@ def verify_final_five_repairs():
              "ClusterBootstrap_DuplicateIdenticalSpectraDoNotManufacturePrecision",
              "DeterministicGridReading_DoesNotClaimSamplingConfidenceInterval"),
             ("with 95% bootstrap CI",)),
-        "experiments/FILLING_THRESHOLD_CHAOS.md": (
+        "experiments/spectral/FILLING_THRESHOLD_CHAOS.md": (
             ("ReduceIndependentSpectra", "whole independent spectra",
              "SpectrumClusterBootstrap95", "seed=4001", "seed=4002",
              "400 bootstrap resamples", "[0.676,0.685]", "[0.716,0.719]",
@@ -2873,8 +2873,8 @@ def verify_route_b_a2_current_truth():
     root = Path(__file__).resolve().parents[1]
     surfaces = (
         ("primary", "docs/THE_DOUBLE_ROOT.md"),
-        ("path experiment", "experiments/F89_PATH_K_DIABOLIC.md"),
-        ("genericity", "experiments/F89_BETA_EXOTIC_GENERICITY.md"),
+        ("path experiment", "experiments/spectral/F89_PATH_K_DIABOLIC.md"),
+        ("genericity", "experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md"),
         ("arc", "compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs"),
     )
     forbidden = (
@@ -3068,9 +3068,9 @@ def verify_route_b_a2_current_truth():
             ("live readout lab", "NoEpPeak_InAnyBasis_FiMonotoneInQ",
              "exceptional point Q = 1", "Q = 1 (EP)"))
         for path in (
-            "experiments/ROUTE_B_N4_VIRTUAL_READOUT.md",
-            "experiments/ROUTE_B_N4_READOUT_SEARCH.md",
-            "experiments/ROUTE_B_N4_HISTOGRAM_FILTER.md",
+            "experiments/spectral/ROUTE_B_N4_VIRTUAL_READOUT.md",
+            "experiments/spectral/ROUTE_B_N4_READOUT_SEARCH.md",
+            "experiments/spectral/ROUTE_B_N4_HISTOGRAM_FILTER.md",
         )
     }
     readout_surfaces["hypotheses/HANDSHAKE_GEOMETRY.md"] = (
@@ -3127,8 +3127,8 @@ def verify_node_pair_current_truth():
         "arcs": root / "compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs",
         "f157": root / "docs/ANALYTICAL_FORMULAS.md",
         "parent": root / "docs/proofs/PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md",
-        "blindsite": root / "experiments/THE_BLIND_SITE.md",
-        "road": root / "experiments/THE_BLIND_SEAT_ON_THE_ROAD.md",
+        "blindsite": root / "experiments/seats/THE_BLIND_SITE.md",
+        "road": root / "experiments/seats/THE_BLIND_SEAT_ON_THE_ROAD.md",
         "twoaxes": root / "docs/proofs/PROOF_BLIND_SEAT_TWO_AXES.md",
         "ledger": root / "docs/CAUGHT_ERRORS.md",
     }

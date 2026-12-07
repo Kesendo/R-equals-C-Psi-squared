@@ -5,7 +5,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 
 /// <summary>Schicht-1 wiring of <see cref="BetaExoticPerNExclusionClaim"/> (the β-exotic excluded
 /// exactly at N = 5, N = 7, and N = 9, both R-parities, by certified disc-multiplicity readings;
-/// <c>experiments/F89_SEED_EXISTENCE_REDUCTION.md</c>). One typed parent edge:
+/// <c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c>). One typed parent edge:
 ///
 /// <list type="bullet">
 ///   <item><see cref="SeedExistenceCountingClaim"/> supplies the N − 1 endpoint-nullity surplus

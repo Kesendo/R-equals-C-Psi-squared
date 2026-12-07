@@ -106,7 +106,7 @@ public sealed class F87CanonicalWitness : Claim
                 new PauliPairBondTerm(PauliLetter.X, PauliLetter.Y),
             },
             expectedClass: TrichotomyClass.Hard,
-            anchor: "docs/ANALYTICAL_FORMULAS.md F87 + experiments/V_EFFECT_FINE_STRUCTURE.md"),
+            anchor: "docs/ANALYTICAL_FORMULAS.md F87 + experiments/mirror/V_EFFECT_FINE_STRUCTURE.md"),
         new F87CanonicalWitness(
             name: "XY+YX (bond-flip soft)",
             description: "Bond-flipped Z-free pair, soft by the spectral test; both terms Π²-odd.",

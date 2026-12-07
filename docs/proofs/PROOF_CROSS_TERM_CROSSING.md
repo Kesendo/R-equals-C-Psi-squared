@@ -138,7 +138,7 @@ QED.
 | Component | Location |
 |-----------|----------|
 | Parent proof (balanced) | [Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md) |
-| Experiment | [Cross-Term Crossing experiment](../../experiments/CROSS_TERM_CROSSING.md) |
+| Experiment | [Cross-Term Crossing experiment](../../experiments/mirror/CROSS_TERM_CROSSING.md) |
 | Verification script | [simulations/cross_term_crossing.py](../../simulations/cross_term_crossing.py) |
 
 ---

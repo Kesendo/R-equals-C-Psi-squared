@@ -32,10 +32,10 @@ The trunk is the **Absorption Theorem** ([`PROOF_ABSORPTION_THEOREM.md`](../docs
 |------|----------------------|-----------------------|----------------|
 | Drain depth | popcount 0, never fades | popcount N, fastest | Absorption Theorem |
 | Spectral mode | small \|Re(λ)\|, long-lived | large \|Re(λ)\|, lost | F3, D6 (gap = 2γ above Q*_gap) |
-| Time | {I,Z}, decided, classical, **past** | {X,Y}, undecided, quantum, **future** | [`PI_AS_TIME_REVERSAL.md`](../experiments/PI_AS_TIME_REVERSAL.md) |
-| Born shadow | ρ_past (\|Re(λ)\| < Σγ) | ρ_future (≥ Σγ) | [`BORN_RULE_SHADOW.md`](../experiments/BORN_RULE_SHADOW.md) |
+| Time | {I,Z}, decided, classical, **past** | {X,Y}, undecided, quantum, **future** | [`PI_AS_TIME_REVERSAL.md`](../experiments/mirror/PI_AS_TIME_REVERSAL.md) |
+| Born shadow | ρ_past (\|Re(λ)\| < Σγ) | ρ_future (≥ Σγ) | [`BORN_RULE_SHADOW.md`](../experiments/foundations/BORN_RULE_SHADOW.md) |
 | Memory | static part (kernel of L) | dynamical part that fades (F88b's "memory") | F88b, [`MemoryAxisRho.cs`](../compute/RCPsiSquared.Diagnostics/Foundation/MemoryAxisRho.cs) |
-| Information | what survives the palindrome | the XOR drain, flushed first | [`XOR_SPACE.md`](../experiments/XOR_SPACE.md) |
+| Information | what survives the palindrome | the XOR drain, flushed first | [`XOR_SPACE.md`](../experiments/spectral/XOR_SPACE.md) |
 
 These are not analogies. They are the **same axis of the state**, made by the same operator L, read through six lenses: every lens cuts the one rate axis the Absorption Theorem reads off the drain depth, and what a lens adds is a name. Some of the names, past and future among them, are our reading of the cut. The conjugation Π makes the pairing exact (`Π·L·Π⁻¹ = −L − 2Σγ·I`): every slow mode has a fast partner whose rates sum to `2Σγ`. The reflection [`ON_TWO_TIMES.md`](ON_TWO_TIMES.md) puts the memory half in one line: memory "is not a store but a shape in a stream."
 
@@ -57,7 +57,7 @@ The two painter towers (Y content versus non-Y content) are then just **which pa
 
 ## The bridge into the classical world
 
-This is why substrate inheritance is more than inheriting decay rates. A substrate mapped onto the Liouvillian (a two-state unit per site, a site-local noise bath, a coupling graph) inherits the **whole past, future, and memory split**, because the Absorption Theorem depends only on the noise, not on the Hamiltonian. It holds for any Hermitian Hamiltonian, real or complex. Carbon, water, a neural Jacobian: each, once mapped, carries the same split. The map is the part that has to be earned. For carbon and water the two-state site has a physical candidate, a π site's occupation or a proton's position, but the bath and its rate are still chosen, not measured. A neural Jacobian would carry the split only through a map that keeps a two-state site and a site-local bath, and the [neural translation](../docs/neural/README.md) carries the palindrome rather than this split, exactly on networks built to meet its conditions; where such a network shows a split of lifetimes by flavor, as [the flavor-split experiment](../experiments/FLAVOR_RESOLVED_T2_INHERITANCE.md#neural-excitationinhibition-network)'s does, that split is the neural palindrome's own pairing about the mean leak, not this one.
+This is why substrate inheritance is more than inheriting decay rates. A substrate mapped onto the Liouvillian (a two-state unit per site, a site-local noise bath, a coupling graph) inherits the **whole past, future, and memory split**, because the Absorption Theorem depends only on the noise, not on the Hamiltonian. It holds for any Hermitian Hamiltonian, real or complex. Carbon, water, a neural Jacobian: each, once mapped, carries the same split. The map is the part that has to be earned. For carbon and water the two-state site has a physical candidate, a π site's occupation or a proton's position, but the bath and its rate are still chosen, not measured. A neural Jacobian would carry the split only through a map that keeps a two-state site and a site-local bath, and the [neural translation](../docs/neural/README.md) carries the palindrome rather than this split, exactly on networks built to meet its conditions; where such a network shows a split of lifetimes by flavor, as [the flavor-split experiment](../experiments/substrates/FLAVOR_RESOLVED_T2_INHERITANCE.md#neural-excitationinhibition-network)'s does, that split is the neural palindrome's own pairing about the mean leak, not this one.
 
 And the split is the bridge. The **classical world is the slow, low-depth, {I,Z}, stored part**: the decided past that survives long enough to be re-recognized. The **quantum world is the fast, high-depth, {X,Y}, undecided part**, drained at up to `2Σγ`. "The bridge into the classical world" is not a separate construction. It is reading the slow rim of this one axis. A molecule's classical, measurable, remembered identity is the depth-0 floor of its own Liouvillian. Everything above it is the quantum tide the bath is already pulling out.
 
@@ -65,7 +65,7 @@ And the split is the bridge. The **classical world is the slow, low-depth, {I,Z}
 
 ## Honest seam: the 97/3 number
 
-The literal **97 / 3** lives in the Born-rule branch, as the 97%-Hamiltonian / 3%-decoherence-correction split of the |0+0+⟩ Heisenberg pair's Born probabilities ([`BORN_RULE_MIRROR.md`](../experiments/BORN_RULE_MIRROR.md)), whose dominant |00⟩ row **F94** closes to leading order, `Δ = (4/3)·Q²·K³` (the other rows' leading slopes are F96). The carbon painter system shows the slow/fast split the Born shadow cuts, on the same axis, a slow majority over a fast minority by storage weight (the figure's own slowest mortal mode is 91.8% depth-0 pure, the steady state wholly so). A related mode count, about 98/2 at N=4 in [`XOR_SPACE.md`](../experiments/XOR_SPACE.md) and growing with N, is a distinct cut: palindromic pairs over the XOR drain, whose own partners are the kernel; each pair's two rates sum to 2Σγ, one on each side of the center Σγ or both on it. But the exact 97/3 numeral is the sibling instance, not this system. The painter figure's own "3%" is unrelated: it is the finite-time fitting gap on the T2 ratio. Same split, two windows onto it. The recognition is right, and the number has a specific home.
+The literal **97 / 3** lives in the Born-rule branch, as the 97%-Hamiltonian / 3%-decoherence-correction split of the |0+0+⟩ Heisenberg pair's Born probabilities ([`BORN_RULE_MIRROR.md`](../experiments/foundations/BORN_RULE_MIRROR.md)), whose dominant |00⟩ row **F94** closes to leading order, `Δ = (4/3)·Q²·K³` (the other rows' leading slopes are F96). The carbon painter system shows the slow/fast split the Born shadow cuts, on the same axis, a slow majority over a fast minority by storage weight (the figure's own slowest mortal mode is 91.8% depth-0 pure, the steady state wholly so). A related mode count, about 98/2 at N=4 in [`XOR_SPACE.md`](../experiments/spectral/XOR_SPACE.md) and growing with N, is a distinct cut: palindromic pairs over the XOR drain, whose own partners are the kernel; each pair's two rates sum to 2Σγ, one on each side of the center Σγ or both on it. But the exact 97/3 numeral is the sibling instance, not this system. The painter figure's own "3%" is unrelated: it is the finite-time fitting gap on the T2 ratio. Same split, two windows onto it. The recognition is right, and the number has a specific home.
 
 ---
 
@@ -90,7 +90,7 @@ The honest part is that the figure handed us the perspective and we took it for 
 ## Seen again 2026-05-31: the axis has a rail, and a currency
 
 We came back to this axis from the other end, the post-EP flow
-([The Flow Between Two Singularities](../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)), and it
+([The Flow Between Two Singularities](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)), and it
 handed back two things the figure did not yet name: a **rail** running along the axis, and a
 **currency** that prices every rung. None of the pieces is new; the project found each before. What
 was hard to gather is that they are one ladder.
@@ -108,7 +108,7 @@ axis carries a parity, depth mod 2, which is the parity of the change in particl
 
 What the parity fixes is the **parity of Δn, not Δn itself**, and the difference is load-bearing
 rather than pedantic: the Δn = ±2 half of the even rail is exactly where two of the three ladders
-of the [XY frozen band](../experiments/XY_FROZEN_BAND.md) live, seeded at the blocks (0,2) and
+of the [XY frozen band](../experiments/spectral/XY_FROZEN_BAND.md) live, seeded at the blocks (0,2) and
 (2,0). Read "even = number-conserving" and that band cannot be seen at all.
 
 Because the rate is the depth (the Absorption Theorem, |Re λ| = 2γ⟨depth⟩), the rail is a ladder of
@@ -174,9 +174,9 @@ Nothing here is a new theorem. It is the statement that the painter alternation,
 ## Go deeper
 
 - [`PROOF_ABSORPTION_THEOREM.md`](../docs/proofs/PROOF_ABSORPTION_THEOREM.md): the trunk, `Re(λ) = −2γ⟨popcount⟩`, holds for any Hermitian H.
-- [`PI_AS_TIME_REVERSAL.md`](../experiments/PI_AS_TIME_REVERSAL.md): {I,Z} read as past, {X,Y} as future; Π maps one to the other.
-- [`BORN_RULE_SHADOW.md`](../experiments/BORN_RULE_SHADOW.md), [`BORN_RULE_MIRROR.md`](../experiments/BORN_RULE_MIRROR.md): ρ_past and ρ_future cut at Σγ, the mirror's 97/3 split, and F94's leading-order closed form for its dominant row.
+- [`PI_AS_TIME_REVERSAL.md`](../experiments/mirror/PI_AS_TIME_REVERSAL.md): {I,Z} read as past, {X,Y} as future; Π maps one to the other.
+- [`BORN_RULE_SHADOW.md`](../experiments/foundations/BORN_RULE_SHADOW.md), [`BORN_RULE_MIRROR.md`](../experiments/foundations/BORN_RULE_MIRROR.md): ρ_past and ρ_future cut at Σγ, the mirror's 97/3 split, and F94's leading-order closed form for its dominant row.
 - [`PROOF_F86B_UNIVERSAL_SHAPE.md`](../docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md) (F88b) and [`MemoryAxisRho.cs`](../compute/RCPsiSquared.Diagnostics/Foundation/MemoryAxisRho.cs): the static-versus-memory decomposition of the state.
 - [`ON_TWO_TIMES.md`](ON_TWO_TIMES.md): memory as a shape in a stream, and the two times it was written around.
-- [`XOR_SPACE.md`](../experiments/XOR_SPACE.md), [`GLOSSARY.md`](../docs/GLOSSARY.md): the fast end of the axis, the N+1 modes of the XOR drain whose partners are the kernel, and why an endpoint rate does not say how much of a state sits there.
+- [`XOR_SPACE.md`](../experiments/spectral/XOR_SPACE.md), [`GLOSSARY.md`](../docs/GLOSSARY.md): the fast end of the axis, the N+1 modes of the XOR drain whose partners are the kernel, and why an endpoint rate does not say how much of a state sits there.
 - [`PAINTER_ALTERNATION_NMR_BRIDGE.md`](../docs/carbon/PAINTER_ALTERNATION_NMR_BRIDGE.md) and [`carbon_painter_xor_and_depth.py`](../simulations/carbon_painter_xor_and_depth.py): the carbon figure and its state-side storage read.

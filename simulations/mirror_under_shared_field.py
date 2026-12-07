@@ -1,14 +1,14 @@
 """
 The mirror under a shared field: the palindrome's price becomes an operator
 ===========================================================================
-experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md. N qubits, Z dephasing whose site fields may be
+experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md. N qubits, Z dephasing whose site fields may be
 correlated: the Kossakowski form
 
     D_a(rho) = sum_kl a_kl (Z_k rho Z_l - 1/2 {Z_l Z_k, rho}),   a real symmetric,
 
 with a diagonal for local dephasing (F1's setting) and a = gamma [(1 - eta) 1 + eta 11^T] for a field
 shared by every pair with correlation coefficient eta (the N-site form of
-experiments/SINGLET_UNDER_A_SHARED_FIELD.md). Pi_Z(rho) = rho^T X^N is the canonical palindromizer
+experiments/crossing/SINGLET_UNDER_A_SHARED_FIELD.md). Pi_Z(rho) = rho^T X^N is the canonical palindromizer
 (docs/proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md); K = sum_kl a_kl Z_l Z_k is sum_mu c_mu^dag c_mu for any
 choice of jumps realising a.
 

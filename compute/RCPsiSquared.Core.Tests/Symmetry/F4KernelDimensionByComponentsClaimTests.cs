@@ -33,7 +33,7 @@ public class F4KernelDimensionByComponentsClaimTests
     public void Anchor_NamesDegeneracyPalindrome()
     {
         // The 2026-05-19 promotion to Tier 1 derived hinges on
-        // experiments/DEGENERACY_PALINDROME.md Result 2 closing the connected-case
+        // experiments/spectral/DEGENERACY_PALINDROME.md Result 2 closing the connected-case
         // upper bound. Anchor string must surface it for inspection-time traceability.
         Assert.Contains("DEGENERACY_PALINDROME", BuildClaim().Anchor);
     }

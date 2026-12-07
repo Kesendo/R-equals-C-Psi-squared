@@ -8,7 +8,7 @@ carries the identity onto that end's one element W. What shape is W?
                           no product no mirror that factorises over the sites (linear or antilinear, after a frame
                           change per site, a transposition or a relabelling by conjugation) carries the row: the
                           lemma of F116 §4 (docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md) and, in rank form, of
-                          finding 1 of experiments/THE_CUBE_SITE_BY_SITE.md. A mirror conditioned on the bits of a
+                          finding 1 of experiments/mirror/THE_CUBE_SITE_BY_SITE.md. A mirror conditioned on the bits of a
                           site is not covered.
   kind patterns           per string the bits, site by site, 1 where the letter anticommutes with that site's axis
                           letter (Z by default: the per-site share of the cube's k_Z), 0 where it commutes.

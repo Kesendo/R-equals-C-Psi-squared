@@ -55,7 +55,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// eigenvector route gives the same number as 2 psi_k(0) psi_k(N-1). That is F65's endpoint rate
 /// alpha_k/gamma_0 carrying an alternating sign, so the crack's first-order motion of the chain comb IS the
 /// dephased endpoint's rates, read as a comb. It is what decides which of F129's comb collisions survive the road to first
-/// order (experiments/THE_COMB_ON_THE_ROAD.md).</para>
+/// order (experiments/spectral/THE_COMB_ON_THE_ROAD.md).</para>
 ///
 /// <para><b>What this class is NOT.</b> The XY adjacency book only (PROOF_RING_GAP_DOMINANCE's block, not the
 /// Heisenberg Laplacian of D10 and not the (1,1) Haken-Strobl block); uniform bonds off the crack; no gamma
@@ -108,11 +108,11 @@ public sealed class CrackedRingExactCurveClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md (primary: the determinant, the curve, the two ends, the " +
                "join, the split's next order, the departure count, the chain-end velocity) + " +
-               "experiments/THE_CRACKED_BELL.md (the section 'The crack is exactly solvable', where the law was derived " +
+               "experiments/dynamics/THE_CRACKED_BELL.md (the section 'The crack is exactly solvable', where the law was derived " +
                "and gated 2026-08-31, stage E of simulations/cracked_bell_gate.py) + " +
-               "experiments/COUPLING_DEFECT_WALK_TIME_STEP.md (the transmission amplitude since 2026-07-12 and the " +
+               "experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md (the transmission amplitude since 2026-07-12 and the " +
                "paragraph 'The same amplitude quantizes a ring with one deformed bond') + " +
-               "experiments/THE_COMB_ON_THE_ROAD.md (the chain-end velocity as F65's comb, and F129's collisions on " +
+               "experiments/spectral/THE_COMB_ON_THE_ROAD.md (the chain-end velocity as F65's comb, and F129's collisions on " +
                "the road) + " +
                "docs/ANALYTICAL_FORMULAS.md (F160; F2b the u = 0 end, F65 the rate comb, F129 the comb law, F122 the " +
                "ring degeneracy it lifts) + " +
@@ -352,7 +352,7 @@ public sealed class CrackedRingExactCurveClaim : Claim
                          $"N = 5, k = 1..5: {string.Join(", ", Enumerable.Range(1, 5).Select(k => ChainEndVelocity(5, k).ToString("F6")))} " +
                          "(F65's 1/6, 1/2, 2/3, 1/2, 1/6 with alternating sign). So F129's collisions on the chain comb " +
                          "move at first order by the signed F65 sums, and which survive is decided exactly there " +
-                         "(experiments/THE_COMB_ON_THE_ROAD.md).");
+                         "(experiments/spectral/THE_COMB_ON_THE_ROAD.md).");
 
             yield return new InspectableNode("scope, and the fences that do not lift",
                 summary: "The XY adjacency book (H_se = J * adjacency), uniform bonds off the crack, u >= 0 rational " +

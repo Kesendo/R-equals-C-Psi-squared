@@ -1,7 +1,7 @@
 """
 The runs of Dynamic Fixed Points §4 in the retired tool's own reading, and exactly
 =================================================================================
-experiments/DYNAMIC_FIXED_POINTS.md §4 reports runs of the retired delta_calc MCP tool (its source
+experiments/crossing/DYNAMIC_FIXED_POINTS.md §4 reports runs of the retired delta_calc MCP tool (its source
 is kept outside the repo and is transcribed here, not imported): simulate_dynamic_lindblad with
 noise_type local and the mutual-purity bridge, J = 1, t_max = 10, dt = 0.01. The Claude Desktop log
 of the chat's MCP holds the six local runs among the eight calls of 2026-02-08, 13:57 to 14:01 UTC

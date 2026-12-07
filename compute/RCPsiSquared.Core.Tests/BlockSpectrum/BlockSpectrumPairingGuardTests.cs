@@ -87,7 +87,7 @@ public class BlockSpectrumPairingGuardTests
 
     // (name, H commutes with X^⊗N, the pairing rule holds sector by sector). The XY − YX bond on
     // a chain commutes with X^⊗N only in a diagonal frame (the frame theorem of
-    // experiments/THE_PALINDROME_AS_A_COLOURING.md): it pairs, yet fails the check, which is
+    // experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md): it pairs, yet fails the check, which is
     // sufficient and not necessary, so the engine solves its sectors one by one.
     public static TheoryData<string, bool, bool> Cases => new()
     {

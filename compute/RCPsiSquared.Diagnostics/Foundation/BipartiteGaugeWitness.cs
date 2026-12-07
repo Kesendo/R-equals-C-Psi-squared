@@ -54,7 +54,7 @@ public sealed record BipartiteGaugeReading(int N, int Blocks, double WorstResidu
 /// the same parity as the general 3(N−1) and is not a disagreement.</para>
 ///
 /// <para>Gate <c>BipartiteGaugeCriterionTests</c> (Category EVEN_DISC13_SCOUT). Reading
-/// <c>experiments/F89_PATH_K_DIABOLIC.md</c> and the arc <c>sideways_spin_ladder</c>.</para></summary>
+/// <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> and the arc <c>sideways_spin_ladder</c>.</para></summary>
 public sealed class BipartiteGaugeWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

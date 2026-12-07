@@ -179,7 +179,7 @@ When the Δn=0 interior is the survivor, its nature is topology-set, not γ-prof
 - Verifier: `simulations/birth_canal_junction_nature.py` (control + Stage 0 nature + Stage 1
   freezing-robustness continuation + Stage 2 the seam).
 - Sibling cluster docs: `docs/THE_STAR_FROZEN_SEAM.md` (the star's commutant route to |Im|=0),
-  `experiments/THE_HUB_KILLS_THE_HORIZON.md` (a dominant hub removes the horizon however dispersive the
+  `experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md` (a dominant hub removes the horizon however dispersive the
   leaves), `docs/proofs/PROOF_STRUCTURAL_CEILING.md` §7 (the g2 = 4/(N−1) ceiling) and
   `docs/proofs/PROOF_COHERENCE_HORIZON_SLOPE.md` (the chain's horizon Q*(N)); and the unified view
   [`docs/THE_TRICHOTOMY_SEEN.md`](THE_TRICHOTOMY_SEEN.md): this Δn-seam alongside the chain/ring/star

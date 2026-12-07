@@ -13,7 +13,7 @@ Where `RCPsiSquared.Compute` diagonalizes the Liouvillian to get the *spectrum*,
 - **Pull mode**: Scaling curves, finite coupling comparisons, and the N=11
   relay record: about +84.0% from stored six-decimal values in a finite
   unmatched-time, unmatched-dose comparison. Read the [Relay clock and exposure
-  fence](../../experiments/RELAY_PROTOCOL.md) before interpreting that ratio.
+  fence](../../experiments/dynamics/RELAY_PROTOCOL.md) before interpreting that ratio.
 
 ## Requirements
 
@@ -75,7 +75,7 @@ RESULT SumMI=0.408000 PeakMI=0.012345 PeakT=3.50 CPsi01=0.187654 Purity=0.001234
 
 Fields: SumMI (sum of MI for all adjacent pairs at best time), PeakMI (peak MI between endpoints 0 and N-1), PeakT (time of peak SumMI), CPsi01 (CΨ of qubit pair 0-1 at peak), Purity (global purity at peak), SumMI5 (SumMI at t=5.0).
 
-Initial state is always |+>^N. Product states are the optimal choice because each qubit must respond independently to its local dephasing rate (GHZ states are completely blind to spatial dephasing profiles, see [gamma as Signal](../../experiments/GAMMA_AS_SIGNAL.md)). Hamiltonian is a Heisenberg chain with J=1.0 on all bonds.
+Initial state is always |+>^N. Product states are the optimal choice because each qubit must respond independently to its local dephasing rate (GHZ states are completely blind to spatial dephasing profiles, see [gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md)). Hamiltonian is a Heisenberg chain with J=1.0 on all bonds.
 
 **Note:** Only one profile evaluation can run at a time (the executable locks while running). Plan batch runs sequentially.
 
@@ -117,7 +117,7 @@ Initial state is always |+>^N. Product states are the optimal choice because eac
 
 **Staged propagation for relay protocol.** The density matrix carries across
 six rate profiles without reset. The requested stage is 0.78 = K/γ at γ = 0.05,
-with K ≈ 0.039 the February concurrence-feedback dose (experiments/RELAY_PROTOCOL.md),
+with K ≈ 0.039 the February concurrence-feedback dose (experiments/dynamics/RELAY_PROTOCOL.md),
 but `(int)(0.78/0.05)=15` RK4 steps integrate 0.75. The log shows the nominal total
 4.68 beside the integrated total 4.50, or 90 steps.
 The source's scalar-crossing heuristic is not a palindrome timing theorem.
@@ -127,7 +127,7 @@ maximum 0.071576 at 4.00: about +84.0%. Statistic-attached sum-rate exposures
 are 2.200 at 4.00 versus 2.17125 at 4.50. The separate equal-4.50 counterfactual
 exposure is 2.475 versus 2.17125; it does not supply a passive MI denominator.
 These unmatched statistics establish no MI bound, isolated staging effect or
-schedule optimum. See the [primary comparison](../../experiments/RELAY_PROTOCOL.md).
+schedule optimum. See the [primary comparison](../../experiments/dynamics/RELAY_PROTOCOL.md).
 
 ## Topology: The hierarchical mediator bridge
 
@@ -144,12 +144,12 @@ Each level wraps the previous in a pair-mediator-pair structure. Level 3 connect
 
 | Experiment document | Uses Propagate for |
 |--------------------|--------------------|
-| [Resonant Return](../../experiments/RESONANT_RETURN.md) | Sacrifice-zone formula validation (profile mode), N=5 through N=13 |
-| [Signal Analysis: Scaling](../../experiments/SIGNAL_ANALYSIS_SCALING.md) | Formula scaling curve, quadratic growth analysis |
+| [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) | Sacrifice-zone formula validation (profile mode), N=5 through N=13 |
+| [Signal Analysis: Scaling](../../experiments/dynamics/SIGNAL_ANALYSIS_SCALING.md) | Formula scaling curve, quadratic growth analysis |
 | [IBM Concentrator](../../experiments/hardware/IBM_CONCENTRATOR.md) | Simulation baselines for IBM hardware comparison |
-| [Relay Protocol](../../experiments/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio; finite unmatched-time, unmatched-dose comparison |
-| [Scaling Curve](../../experiments/SCALING_CURVE.md) | MI vs N, hierarchical vs uniform |
-| [Star Topology Observers](../../experiments/STAR_TOPOLOGY_OBSERVERS.md) | Entanglement echo, Bohr frequencies |
+| [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio; finite unmatched-time, unmatched-dose comparison |
+| [Scaling Curve](../../experiments/dynamics/SCALING_CURVE.md) | MI vs N, hierarchical vs uniform |
+| [Star Topology Observers](../../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) | Entanglement echo, Bohr frequencies |
 
 ## See also
 

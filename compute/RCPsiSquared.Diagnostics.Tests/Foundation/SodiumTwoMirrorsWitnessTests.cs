@@ -9,7 +9,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The live witness for F167 (<c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one
+/// <summary>The live witness for F167 (<c>experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c>): one
 /// spin 3/2 under quadrupolar relaxation secular in the Larmor frequency, the gates read from the spin matrices and the
 /// generator taken from the shared builder in Core, exactly over ℚ(i) (the √3 of I_± factored out of every T₂,ₘ with m ≠ 0, the √6 of T₂₀ taken
 /// into the integer parameter q). Every gate is two-sided: the statement holds and its control

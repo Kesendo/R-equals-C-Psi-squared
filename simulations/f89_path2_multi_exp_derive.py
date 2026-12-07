@@ -4,7 +4,7 @@ Topology (2): single connected path of 3 sites (path-2 block) + N-3 bare sites.
 Eigenvector decomposition + initial-state projection + per-site reduction.
 Verified against bond-isolate CSV at N=7.
 
-See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-2 (topology (2))
+See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-2 (topology (2))
 numerical multi-exponential closed form" for the structural mode-group
 breakdown and Hamming-complement pair analysis.
 """

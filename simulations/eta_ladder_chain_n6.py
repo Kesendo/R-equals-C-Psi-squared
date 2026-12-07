@@ -54,7 +54,7 @@ threshold: both edges sit >= 6x from every measured value.
 
 Seeds: the 13 pinned (q*, lambda) of simulations/disc13_n6_census.py plus the
 TWO loci the exact Sturm count added past the census floors (ef8f77d, doc
-section "The exact real-root count" in experiments/F89_PATH_K_DIABOLIC.md):
+section "The exact real-root count" in experiments/spectral/F89_PATH_K_DIABOLIC.md):
 q* = 0.6133162 R-even fold (inside the window, both census channels blind) and
 q* = 0.4627729 R-odd fold (7.8e-4 beside the axis locus 0.4635508, below
 channel A's grid step; the mixed-species close pair). Their lambda were read
@@ -93,7 +93,7 @@ def check(ok, label, detail=""):
 
 
 # (q*, species, sector, lambda_census) from the census table
-# (experiments/F89_PATH_K_DIABOLIC.md). species 'fold' = fold pair on
+# (experiments/spectral/F89_PATH_K_DIABOLIC.md). species 'fold' = fold pair on
 # Re lambda = -6, conj-doubled (lambda = -6 + y i, twin = conj);
 # species 'axis' = conjugate pair on the real axis, s-doubled, PT-breaking
 # (lambda real, twin = -12 - lambda is the other printed member).

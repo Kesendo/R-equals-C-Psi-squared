@@ -38,7 +38,7 @@ namespace RCPsiSquared.Core.F89PathK;
 /// q → q̄) and holds at an arbitrary profile with the affine constant 2σ, gated in
 /// <c>WeightCoherenceBlockGammaProfileTests</c>; it is not F1's linear palindrome, which shares the 2σ and
 /// nothing else. See
-/// experiments/F89_BRANCH_LOCUS_PALINDROME.md and the diabolic cross-fold (Move 4).</para></summary>
+/// experiments/spectral/F89_BRANCH_LOCUS_PALINDROME.md and the diabolic cross-fold (Move 4).</para></summary>
 public static class WeightCoherenceBlock
 {
     /// <summary>All n-bit masks with exactly w set bits, in ascending order.</summary>
@@ -262,7 +262,7 @@ public static class WeightCoherenceBlock
 
     /// <summary>The BIPARTITE GAUGE 𝒟 on the (wKet, wBra) block: the diagonal of signs
     /// 𝒟[t] = (−1)^(σ(a)+σ(b)) for the basis element |a⟩⟨b| at index t, σ = <see cref="SiteIndexSum"/>.
-    /// Written 𝒟 in PROOF_CODIM1_BY_ADDITIVITY §7 ingredient (iv) and in experiments/F89_PATH_K_DIABOLIC.md;
+    /// Written 𝒟 in PROOF_CODIM1_BY_ADDITIVITY §7 ingredient (iv) and in experiments/spectral/F89_PATH_K_DIABOLIC.md;
     /// the same object is called T in <see cref="FoldResultantCertificate"/> and in the OpenArcs registry, and
     /// its p+q = 3 specialisation is BetaExoticPerNExclusionClaim's metric. It is NOT the fold antiunitary
     /// T = P·K, NOT the transpose leg, and NOT the bra/ket complement permutations above.

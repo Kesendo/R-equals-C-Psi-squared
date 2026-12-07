@@ -152,7 +152,7 @@ public class KBodyPalindromeRoutingTests
     /// <summary>The hard set stays hard on a longer chain, and the per-term router still declines it
     /// there. Every other test in this file is fixed at N = 4, so the class summary's statement about
     /// the hard witness at N &gt; 4 had nothing under it; the soft/hard line is length-sensitive at
-    /// k ≥ 3 (experiments/SOFTNESS_IS_N_DEPENDENT.md), so "hard here" does not carry itself to the
+    /// k ≥ 3 (experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md), so "hard here" does not carry itself to the
     /// next N and has to be measured. <see cref="KBodyPalindromeRouting.Routes"/> is the exception:
     /// its check lives on the 4^k window, so its answer cannot move with N, and the assertion below
     /// records that rather than re-deriving it.</summary>

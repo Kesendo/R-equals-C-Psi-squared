@@ -1,7 +1,7 @@
 """
 The singlet under a shared field: exact closed forms against exact propagation
 ==============================================================================
-experiments/SINGLET_UNDER_A_SHARED_FIELD.md. Two qubits, the Heisenberg bond
+experiments/crossing/SINGLET_UNDER_A_SHARED_FIELD.md. Two qubits, the Heisenberg bond
 H = J (XX + YY + ZZ) (J = 1, the Pauli book). For every noise axis a in a set S (S = {z} or
 S = {x, y, z}) each site feels sigma_a at rate gamma, and eta in [-1, 1] is the correlation
 coefficient of the two sites' fields: per axis the Kossakowski matrix is gamma [[1, eta], [eta, 1]],

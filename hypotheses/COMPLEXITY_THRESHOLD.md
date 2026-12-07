@@ -11,7 +11,7 @@ R=CPsi2 complexity threshold -->
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Depends on:** [Universal Palindrome Condition](UNIVERSAL_PALINDROME_CONDITION.md),
 [Energy Partition](ENERGY_PARTITION.md),
-[V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md),
+[V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md),
 [Proof: V-Effect Mechanism](../docs/neural/proofs/PROOF_VEFFECT_MECHANISM.md)
 
 ---
@@ -37,7 +37,7 @@ moving change with size, and why?
 
 A single N=2 resonator crosses 1/4 once and dies. Q=1. One chance.
 One door. Silence. (Q here is the Q-factor of
-[the V-Effect experiment](../experiments/V_EFFECT_PALINDROME.md), the
+[the V-Effect experiment](../experiments/mirror/V_EFFECT_PALINDROME.md), the
 number of CΨ = ¼ crossings before the system settles, not the ratio J/γ.)
 
 Two such resonators coupled through a mediator (N=5) cross the quarter

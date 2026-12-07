@@ -37,7 +37,7 @@ public enum SeatCutBook
 /// modes that are multiples of (N+1)/h_j).
 /// Neighbouring seats are never jointly blind, a mirror pair carries one divisor, and two seats
 /// see everything together exactly when their divisors are coprime. Derived in
-/// <c>experiments/THE_BLIND_SITE.md</c> §5; see <see cref="BlindSet"/>. This is the COUNT only:
+/// <c>experiments/seats/THE_BLIND_SITE.md</c> §5; see <see cref="BlindSet"/>. This is the COUNT only:
 /// the span theorem below stays one-seat, because with several seats the algebra need not contain a
 /// full matrix block.</para>
 ///
@@ -142,7 +142,7 @@ public enum SeatCutBook
 /// blindness, and checks it against the closed forms below. Gate <c>simulations/blind_seat_span_proof.py</c> (9 gates, about 19 s) for
 /// the proof file, <c>simulations/seat_cut_blindness.py</c> for the criterion and the sweeps.
 /// Anchors: <c>docs/proofs/PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md</c> +
-/// <c>experiments/THE_SEAT_THAT_CUTS.md</c> + <c>experiments/THE_BLIND_SITE.md</c> +
+/// <c>experiments/seats/THE_SEAT_THAT_CUTS.md</c> + <c>experiments/seats/THE_BLIND_SITE.md</c> +
 /// <c>docs/ANALYTICAL_FORMULAS.md</c> (F157). Typed sibling in the sober base:
 /// <c>compute/MirrorWorld/BlindSeat.cs</c>, which owns the COUNT and deliberately not the gcd
 /// phrasing. Adjacent: the same Krylov question asked under equal light on every site instead of one lit seat,
@@ -268,8 +268,8 @@ public sealed class SeatCutBlindnessClaim : Claim
                "either book. Sufficient and not necessary on H itself; the zero bond is not the discriminator",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md (primary: Theorem A, Corollary C, Lemma J) + " +
-               "experiments/THE_SEAT_THAT_CUTS.md (the criterion, the chain laws, the Cramer identity) + " +
-               "experiments/THE_BLIND_SITE.md (the count, the derivation, the isolated-seat fence, the several-seat " +
+               "experiments/seats/THE_SEAT_THAT_CUTS.md (the criterion, the chain laws, the Cramer identity) + " +
+               "experiments/seats/THE_BLIND_SITE.md (the count, the derivation, the isolated-seat fence, the several-seat " +
                "gcd form) + " +
                "docs/ANALYTICAL_FORMULAS.md (F157) + " +
                "docs/CAUGHT_ERRORS.md (2026-08-24: the commutant framing at general popcount, whose one-seat " +

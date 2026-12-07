@@ -1,7 +1,7 @@
 """tau_max vs the spectral gap: is the extracted formula tau_max = h / sqrt(lambda2(L) * J^2) real?
 
 Spec:     docs/superpowers/specs/2026-05-28-tau-max-spectral-gap-design.md
-Write-up: experiments/TAU_MAX_SPECTRAL_GAP.md
+Write-up: experiments/dynamics/TAU_MAX_SPECTRAL_GAP.md
 
 Finding: the relaxation timescale is the INVERSE spectral gap,
 

@@ -32,8 +32,8 @@ The contraction design is not new here, and its source is in the same arc. The N
 certificates already choose a fixed nonsingular matrix Y, bound the row sums of
 I − Y·∂E/∂x below one, keep the Newton image strictly inside the chosen radius, and
 close with Banach's theorem in outward-rounded high-precision balls:
-[`ROUTE_B_N4_SECOND_ARM`](../../experiments/ROUTE_B_N4_SECOND_ARM.md) over 197 tiles
-on z, and [`ROUTE_B_N4_RANGE`](../../experiments/ROUTE_B_N4_RANGE.md), whose
+[`ROUTE_B_N4_SECOND_ARM`](../../experiments/spectral/ROUTE_B_N4_SECOND_ARM.md) over 197 tiles
+on z, and [`ROUTE_B_N4_RANGE`](../../experiments/spectral/ROUTE_B_N4_RANGE.md), whose
 inclusion inequality is the one restated below. What is new is the object the design
 is applied to, and it is why nothing could be imported: the N=4 certificates run real
 balls on a scalar polynomial system, while the crossing here is a complex-ball problem

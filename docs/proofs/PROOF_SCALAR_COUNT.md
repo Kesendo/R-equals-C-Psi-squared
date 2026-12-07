@@ -123,7 +123,7 @@ three dimensions have, exactly and cell by cell:
 
 where ε is the antisymmetric form supported where the three m-values are +1, 0, −1 in
 some order, with the permutation sign. The 2-block is the six-term closed form
-[ETA_CEILING_REDUCTION](../../experiments/ETA_CEILING_REDUCTION.md) already carried;
+[ETA_CEILING_REDUCTION](../../experiments/spectral/ETA_CEILING_REDUCTION.md) already carried;
 the 3-block is twelve terms with entries ±1, one pair full in the bra, another full in
 the ket, a shared mode of the third, and it is transpose-ANTIsymmetric where the
 2-block is symmetric. (Gate W2: 83 blocks in the default run, all 258 at
@@ -335,7 +335,7 @@ W6). So the extra maximizers are a second family beside the scalars, not more of
 
 ---
 
-**Measured in** [WHAT_REACHES_THE_CEILING](../../experiments/WHAT_REACHES_THE_CEILING.md),
+**Measured in** [WHAT_REACHES_THE_CEILING](../../experiments/spectral/WHAT_REACHES_THE_CEILING.md),
 which carries the measurements in the order they were made, including the two readings
 that died on the way.
 **Gate:** [`simulations/scalar_count.py`](../../simulations/scalar_count.py).

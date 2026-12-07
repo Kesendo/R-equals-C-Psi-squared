@@ -78,7 +78,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// rank is at least W's. A mirror that factorises over the sites, linear or antilinear, after a frame change per site,
 /// a transposition or a relabelling of the sites by conjugation, sends the identity to a product. So where W is not a
 /// product no such mirror carries the row: the lemma of F116 §4 and, in rank form, of finding 1 of
-/// <c>experiments/THE_CUBE_SITE_BY_SITE.md</c>. A mirror conditioned on the bits of a site is not covered (it sends
+/// <c>experiments/mirror/THE_CUBE_SITE_BY_SITE.md</c>. A mirror conditioned on the bits of a site is not covered (it sends
 /// the identity to a sum over sectors), and a one-sided multiplication by a site permutation, such as B's
 /// SWAP_uv·(m·σ)^⊗3, is not a relabelling.</para>
 ///
@@ -894,7 +894,7 @@ public sealed class TrianglePalindromeLocusWitness : IInspectable
                         "Operator Schmidt ranks of the far element: {0} across d|uv, {1} across u|dv, {2} across v|du. {3} " +
                         "A mirror, onto −L − 2σ or onto −L† − 2σ, sends the identity onto the far end, so across every " +
                         "cut its own Schmidt rank is at least the element's; a site-factorised one sends it onto a product " +
-                        "(F116 §4; in rank form finding 1 of experiments/THE_CUBE_SITE_BY_SITE.md). Mirrors conditioned on " +
+                        "(F116 §4; in rank form finding 1 of experiments/mirror/THE_CUBE_SITE_BY_SITE.md). Mirrors conditioned on " +
                         "the bits of a site are not covered.",
                         loc.DUv, loc.UDv, loc.VDu,
                         loc.Product ? "It is a product, so a site-local mirror is not ruled out."

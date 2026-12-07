@@ -30,7 +30,7 @@ derive the particular feedback law. Within the assumed Rényi-power family,
 (Step 6 below). That is a family-internal statement, not a physical forcing.
 
 The same number reappears at the real cusp after the chosen
-[Mandelbrot change of variables](../../experiments/MANDELBROT_CONNECTION.md)
+[Mandelbrot change of variables](../../experiments/crossing/MANDELBROT_CONNECTION.md)
 and in several F-formulas (F60, F62, F64, F69). Each occurrence needs its
 own derivation; numerical equality alone does not give it this discriminant as
 a common physical cause. The full seven-layer
@@ -222,8 +222,8 @@ Source: [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py)
 - [Proof Roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md): the seven-layer roadmap (this document covers Layers 1, 2, 6)
 - [CΨ Dynamics Boundary](PROOF_MONOTONICITY_CPSI.md): named formulas, exact counterexamples, N=2 peak sequences that rise, and the open main-peak question
 - [Conditional Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md): convergence to a low-CΨ target implies eventual stay-below
-- [Mandelbrot Connection](../../experiments/MANDELBROT_CONNECTION.md): in the chosen coordinates `c=CΨ`, the same normal form has its real cusp at 1/4
-- [Boundary Navigation](../../experiments/BOUNDARY_NAVIGATION.md): theta compass
+- [Mandelbrot Connection](../../experiments/crossing/MANDELBROT_CONNECTION.md): in the chosen coordinates `c=CΨ`, the same normal form has its real cusp at 1/4
+- [Boundary Navigation](../../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass
 - [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md): hardware confirmation at 1.9%
 - [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md): fold catastrophe, Feigenbaum
 

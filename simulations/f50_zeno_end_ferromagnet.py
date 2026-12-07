@@ -87,7 +87,7 @@ the ratio to it; a reading prints and gates nothing):
       singlet joins the two lifted modes at lambda_1 = 2 in block p = 2).  The equality holds there by the route
       the proof recognizes afterwards (the exclusion process a quotient of the interchange process, whose gap
       Caputo, Liggett and Richthammer proved equal to lambda_1); this row reads it exactly.
-  Z8  Reading, not gated: the chain prefactors that experiments/CHAIN_GAP_SECTOR_DIAGNOSTIC.md and
+  Z8  Reading, not gated: the chain prefactors that experiments/spectral/CHAIN_GAP_SECTOR_DIAGNOSTIC.md and
       hypotheses/F1_DISSIPATION_GAP_PATTERN.md quote, in their book H = (J/4) sum sigma.sigma, gamma (Z rho Z - rho):
       the slowest rate over the diagonal blocks (every gap printed lies below 2 gamma, so by Theorem A it is a real
       mode of a diagonal block), as <n_XY> N^2/Q^2 and gap N^2/(gamma Q^2), for the XXX and the XX chain at Q = 2,
@@ -154,7 +154,7 @@ the ratio to it; a reading prints and gates nothing):
       every filling ties, so that the spin star's split at x^6 is consistent with its exchange statistics, and the
       chain N = 6 with ZZ couplings (+1, +1, -1, -1, +1), whose hops have flanking couplings of opposite sign and whose
       split is the uniform chain's reversed, the boundary slowest; each row prints the split
-      (block p's slowest level less block 1's)/x^4; and the Heisenberg chain N = 5 under experiments/GAMMA_AS_BINDING.md's profile of rates (IBM
+      (block p's slowest level less block 1's)/x^4; and the Heisenberg chain N = 5 under experiments/gamma/GAMMA_AS_BINDING.md's profile of rates (IBM
       Torino T2, four of five sites far below J), at its own rates and with the same shape at the Zeno end, with the
       slowest rate over every block (p, q) at those rates, the (0, 1) band edge's, and the next block's, and the same
       chain at uniform rates 0.05, 0.5, 2; and
@@ -1460,7 +1460,7 @@ def slowest_rate_per_block_profile(N, H, gam, x):
     return np.array(out), scale
 
 
-# experiments/GAMMA_AS_BINDING.md's profile: rates proportional to 1/T2 of IBM Torino, the smallest 0.05, at J = 1
+# experiments/gamma/GAMMA_AS_BINDING.md's profile: rates proportional to 1/T2 of IBM Torino, the smallest 0.05, at J = 1
 T2_TORINO = np.array([5.22, 122.70, 243.85, 169.97, 237.57])
 g_ibm = (1 / (2 * T2_TORINO)) / (1 / (2 * T2_TORINO)).min() * 0.05
 H5 = ham_matrix(5, chain(5), delta=Fraction(1))

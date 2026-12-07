@@ -43,7 +43,7 @@ a factor-of-two difference in the reported magnitude cannot cross that.
 SLOW: five N=6 dense eigendecompositions of the 4096² Liouvillian, plus the twelve-set census
 at N=4 and N=5.
 
-Companion experiment: experiments/SOFTNESS_IS_N_DEPENDENT.md.
+Companion experiment: experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md.
 """
 from __future__ import annotations
 

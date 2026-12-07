@@ -43,7 +43,7 @@ using static MirrorWorld.LetterCube;
 //
 // The traces are the moment route the repo already holds: Hardness.OddPowerSums (F117's trace face, odd power sums
 // of the recentred A + gamma Q under Z dephasing), F120's moment tower (docs/proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md)
-// and the third-moment row of experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md. Its fence holds here too: the traces
+// and the third-moment row of experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md. Its fence holds here too: the traces
 // decide the pairing of the complex spectrum, not whether the rates (real parts) alone pair. The reflection logic uses
 // that L is real in the Pauli basis (it preserves Hermiticity), so its spectrum is closed under conjugation.
 //
@@ -163,7 +163,7 @@ public sealed class Sextant : GameObject
 
     // F158 on any axis (docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md §(h) proves it for jumps n·σ along any
     // axis): when every jump at a nonzero rate is Hermitian and traceless, n·σ with n an integer vector, at a positive
-    // rate, a string of colours on the circle G = ⊗ m_l·σ (experiments/THE_PALINDROME_AS_A_COLOURING.md, "Colours on
+    // rate, a string of colours on the circle G = ⊗ m_l·σ (experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md, "Colours on
     // the circle"), every m_l perpendicular to the axes watched on its site, anticommutes with every jump and squares
     // to a positive multiple of the identity. If it commutes with H it is an invertible element of F158's far kernel,
     // and rho -> G·rho carries L to -L^dagger - c. The colours are asked among integer vectors read off the setting,
@@ -873,9 +873,9 @@ public sealed class Sextant : GameObject
     // diagonal there and at the string, two heights added. The case it was built for is the sodium nucleus: where ZZ
     // commutes with H, left multiplication by ZZ copies the jump ZZ, which commutes with it, and reflects the four jumps
     // that anticommute with it, so the strings commuting with ZZ and those anticommuting with it pair about two centres
-    // 3J0 apart (F167 in docs/ANALYTICAL_FORMULAS.md; experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md, The two mirrors for
+    // 3J0 apart (F167 in docs/ANALYTICAL_FORMULAS.md; experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md, The two mirrors for
     // the centres and, under Why spin 3/2, One map for both mirrors for the map S(X) = Gamma0·X^T, which reads the same
-    // sectors as -L - C where H is real and commutes with ZZ; experiments/THE_SODIUM_CHAIN.md, its lemma and its ladder,
+    // sectors as -L - C where H is real and commutes with ZZ; experiments/nmr/THE_SODIUM_CHAIN.md, its lemma and its ladder,
     // for a jump that commutes with the element kept and one that anticommutes reflected, written there for S and a
     // real H). The theodolite reads S's form between a setting and its twin with every kept jump's rate reversed
     // (Theodolite.ReadBetween, at two nuclei in TheodoliteTests).
@@ -891,7 +891,7 @@ public sealed class Sextant : GameObject
     // string that commutes only with the Hamiltonian L carries is not asked. A reading is kept only where one of its
     // sectors says something, more than two strings and off its centre line. Where
     // L + L^dagger = -c on a sector, every eigenvalue there lies on the line Re lambda = -c/2 and pairs about -c/2 of
-    // itself: the centre line (experiments/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md; with Pauli-string jumps such a sector is a
+    // itself: the centre line (experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md; with Pauli-string jumps such a sector is a
     // grey room of docs/THE_GREY_GLASS.md, F171 and MirrorWorld's GreyRoom, F153's boundary blocks among them), another
     // object, and with Pauli-string jumps the identity reads every sector so wherever H keeps the levels of the
     // dissipator; and a sector of one or two strings pairs about its mean whatever the element, its eigenvalues summing
@@ -1134,7 +1134,7 @@ public sealed class Sextant : GameObject
     // spectrum partially at most (F125's Jordan transport needs M·x₁ ≠ 0), so this reading never enters Decide: it
     // reads which generator a ladder carries a generator onto, not whether a spectrum pairs. Not called "carries"
     // as the relation's name: that word is the palindrome
-    // carrier's (EndCount, experiments/THE_PALINDROME_WITHOUT_A_CARRIER.md) and the moves' on the cube.
+    // carrier's (EndCount, experiments/mirror/THE_PALINDROME_WITHOUT_A_CARRIER.md) and the moves' on the cube.
 
     public sealed record Intertwining(string Move, OnHamiltonian OnH, OnDissipator OnD, Verdict Verdict, string C, int? HeightParity, bool ClassKept, int Rank)
     {
@@ -1323,7 +1323,7 @@ public sealed class Sextant : GameObject
     // carrying every part (H = aX + bY under Z light on one site pairs at every a and b not both zero through W = aX +
     // bY, and at a = 2, b = 3 no element read here carries L and X or Y alone), so a set this reading does not name is
     // not decided here. The set of inputs where the spectrum pairs is closed, the odd centred traces being polynomials
-    // in the inputs (experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md: p_k homogeneous of degree k in the couplings and
+    // in the inputs (experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md: p_k homogeneous of degree k in the couplings and
     // the rates), so an exact no holds on a neighbourhood of the inputs read, of a size not computed here.
     //
     // The elements asked: the identity, every uniform map of the closure in both forms, and where their readers apply

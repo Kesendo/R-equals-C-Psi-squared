@@ -4,7 +4,7 @@ The paper's delta(t), its Eq. (19), is the diamond norm of the difference of the
 its Fig. 8 is captioned and labelled with it, and the run below shows that, read with the printed numbers, the figure
 plots half of that norm, at 161 durations. The markers are read off the figure's SVG file into
 simulations/results/measured_generator/samach_2021_fig8.json (the --extract mode below, standard library only).
-Every number about Fig. 8 on experiments/THE_MEASURED_GENERATOR.md is printed here, the count of tokens printed
+Every number about Fig. 8 on experiments/verification/THE_MEASURED_GENERATOR.md is printed here, the count of tokens printed
 with other than three decimals by measured_generator_samach.py.
 
 The diamond norm: Watrous' semidefinite program for a difference of two channels,

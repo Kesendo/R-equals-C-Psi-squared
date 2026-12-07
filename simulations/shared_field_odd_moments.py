@@ -1,7 +1,7 @@
 """
 The shared field's odd moments: where the third moment is blind, the fifth sees the break
 =========================================================================================
-experiments/THE_MIRROR_UNDER_A_SHARED_FIELD.md, the global break. Z dephasing with one covariance kappa common to
+experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md, the global break. Z dephasing with one covariance kappa common to
 every pair of sites (a_kk = gamma, a_kl = kappa) on the open XY chain H = J sum (XX + YY) and on the open
 Heisenberg chain H = J sum (XX + YY + ZZ). A palindrome about the only candidate centre -sigma (sigma = N gamma, the
 mean eigenvalue) makes every odd power sum of (lambda + sigma) vanish. The script computes the third and fifth

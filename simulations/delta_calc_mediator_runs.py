@@ -30,8 +30,8 @@ half-rate curve, (exp(-4 N gamma t) - exp(-2 N gamma t)) / 2 at t = 5.
 It also gates what other pages state about the same comparison: the closed form's minimum and
 the two places it reaches -8e-4 (docs/historical/CORE_ALGEBRA.md §8), the parabola
 delta = (w^2 - w)/2 with its bound -1/8 and its symmetry w <-> 1 - w
-(experiments/OPERATOR_FEEDBACK.md §3), and the parity criterion of
-experiments/MATHEMATICAL_FINDINGS.md §9: a state commuting with Z (x) Z, under a bond that commutes
+(experiments/crossing/OPERATOR_FEEDBACK.md §3), and the parity criterion of
+experiments/foundations/MATHEMATICAL_FINDINGS.md §9: a state commuting with Z (x) Z, under a bond that commutes
 with it, feels Z_A and Z_B alike, with a swap-symmetric counterexample that does not commute.
 
 Import-inert; prints only, and exits with status 1 if any check fails.

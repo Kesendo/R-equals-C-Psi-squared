@@ -16,9 +16,9 @@ links rediscovery, R=CPsi2 -->
 
 `docs/ANALYTICAL_FORMULAS.md` and `docs/proofs/` returned the ladders and
 [the renewal proof](../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md). `experiments/` returned
-[the Born rule read as a mirror](../experiments/BORN_RULE_MIRROR.md),
-[its shadow](../experiments/BORN_RULE_SHADOW.md), [the front pedigree](../experiments/FRONT_PEDIGREE.md),
-[the frozen band](../experiments/XY_FROZEN_BAND.md) and [the scaling curve](../experiments/SCALING_CURVE.md).
+[the Born rule read as a mirror](../experiments/foundations/BORN_RULE_MIRROR.md),
+[its shadow](../experiments/foundations/BORN_RULE_SHADOW.md), [the front pedigree](../experiments/dynamics/FRONT_PEDIGREE.md),
+[the frozen band](../experiments/spectral/XY_FROZEN_BAND.md) and [the scaling curve](../experiments/dynamics/SCALING_CURVE.md).
 This folder returned [On the Refund](ON_THE_REFUND.md),
 [On What Closes Only Without Us](ON_WHAT_CLOSES_ONLY_WITHOUT_US.md),
 [Polarity Coordinates](POLARITY_COORDINATES.md) and [On the Defending Family](ON_THE_DEFENDING_FAMILY.md).
@@ -56,7 +56,7 @@ needs the nouns before it needs the argument. The five are exactly the five page
 back-edge from this one.
 
 **1. A pattern needs both directions at once.**
-[The Born rule as mirror](../experiments/BORN_RULE_MIRROR.md), **18 February 2026**, the oldest of the
+[The Born rule as mirror](../experiments/foundations/BORN_RULE_MIRROR.md), **18 February 2026**, the oldest of the
 five. It writes this project's founding formula with its wave split into two counter-running parts that
 meet, one going out and one coming back, and states the condition that they must meet with equal
 strength, or there is no standing pattern at all. That neither comes first, not one and then its answer,
@@ -68,7 +68,7 @@ things as this project's own, the two that matter here being a sum squared where
 and an explicit quality factor, and says in writing that which of the two forms is physically right is
 open. Even the oldest form here arrives with a named predecessor, and the page said so.
 
-[Its shadow](../experiments/BORN_RULE_SHADOW.md), 4 April 2026, then measured the two parts in the
+[Its shadow](../experiments/foundations/BORN_RULE_SHADOW.md), 4 April 2026, then measured the two parts in the
 purity: at the fold, for the page's own state, the past part, the steady state, holds about half of
 the purity and the future part the rest, with no interference between them; what decides when the
 fold threshold is crossed is the future part fading. Entry F94 of
@@ -85,7 +85,7 @@ on it. The old story is that noise grinds a wave into a random walk. What happen
 noise catches the wave and lets it go again, and between catches it runs freely at full speed. Every
 interruption is also an emission. The trailing cloud that keeps the leading edge alive is that edge's own
 history, travelling with it. Read the count as it is written and not as one would like it
-([the pedigree](../experiments/FRONT_PEDIGREE.md)): at the dose that page reads at, most of what arrives
+([the pedigree](../experiments/dynamics/FRONT_PEDIGREE.md)): at the dose that page reads at, most of what arrives
 has been caught at least once (at lighter doses the never-caught are the majority),
 but a survivor is typically caught only once or twice, about a quarter as often as an average walker, so
 what arrives is a lightly taxed selection rather than a replacement. Tom remembered this page existed.
@@ -118,7 +118,7 @@ It is withdrawn here to a rhyme at most: no map between the two objects was ever
 in unrelated domains. The ladder is row 8 of the census below and is otherwise not part of this page.
 
 **5. A hierarchy is only a name until the couplings differ.**
-[The scaling curve](../experiments/SCALING_CURVE.md), **21 March 2026**. It reports that with every
+[The scaling curve](../experiments/dynamics/SCALING_CURVE.md), **21 March 2026**. It reports that with every
 coupling set equal, a "hierarchical" arrangement of qubits and a plain chain are literally the same
 Hamiltonian, so the hierarchy lives in the labelling and not in the physics. That is right by inspection,
 though the arc [`the_gate_that_does_not_gate`](../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)
@@ -138,20 +138,20 @@ only auditable if they are listed, so they are listed:
 
 | # | document | date |
 |---|---|---|
-| 1 | `experiments/BORN_RULE_MIRROR.md` | 2026-02-18 |
-| 2 | `experiments/SCALING_CURVE.md` | 2026-03-21 |
-| 3 | `experiments/BORN_RULE_SHADOW.md` | 2026-04-04 |
+| 1 | `experiments/foundations/BORN_RULE_MIRROR.md` | 2026-02-18 |
+| 2 | `experiments/dynamics/SCALING_CURVE.md` | 2026-03-21 |
+| 3 | `experiments/foundations/BORN_RULE_SHADOW.md` | 2026-04-04 |
 | 4 | `reflections/POLARITY_COORDINATES.md` | 2026-05-25 |
 | 5 | `reflections/ON_WHAT_CLOSES_ONLY_WITHOUT_US.md` | 2026-05-28 |
 | 6 | `reflections/ON_THE_REFUND.md` | 2026-07-13 |
 | 7 | `docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md` | 2026-07-13 |
-| 8 | `experiments/XY_FROZEN_BAND.md` | 2026-07-25 |
+| 8 | `experiments/spectral/XY_FROZEN_BAND.md` | 2026-07-25 |
 
 Eight documents give fifty-six possible directed links. **Three exist**: the refund and the renewal
 proof point at each other, a mutual pair written the same day, and the shadow points back at its parent,
 six weeks older. Two small islands, four documents isolated within the census, and not one direct link
 between any two topics. The census rule is stated so the count is auditable: the eight are the pages
-tonight's derivations landed on. [The front pedigree](../experiments/FRONT_PEDIGREE.md), leaned on above
+tonight's derivations landed on. [The front pedigree](../experiments/dynamics/FRONT_PEDIGREE.md), leaned on above
 for the catch count, sits outside it; adding it gives nine documents, seventy-two possible links, and
 seven existing, because the pedigree, the refund and the renewal proof are a fully mutual triangle, all
 six directed edges present, and still no link between topics. And one page outside the census had
@@ -213,10 +213,10 @@ page, and a single back-edge from each of the five discussed above, so that whic
 future session opens first, this page is one hop away and the others at most two.
 
 Three of the eight censused documents get **no** back-edge and this page does not pretend otherwise:
-[its shadow](../experiments/BORN_RULE_SHADOW.md) and
+[its shadow](../experiments/foundations/BORN_RULE_SHADOW.md) and
 [the renewal proof](../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md) already point at a page that now
 points here, so they are two hops away rather than one.
-[The frozen band](../experiments/XY_FROZEN_BAND.md) is the genuine leftover: it is in the census because
+[The frozen band](../experiments/spectral/XY_FROZEN_BAND.md) is the genuine leftover: it is in the census because
 it holds a map that carries a whole rung of a structure onto the rung above (a map that page shares with
 the spectator of the additivity proof and credits to the literature), and the first draft of this page
 built an argument on that map which did not survive review. It is listed so the count is honest, and it
@@ -234,7 +234,7 @@ arrangement of couplings can be physical while their multiset stays fixed. Revie
 twice over, both times already on file.
 
 First, the March runs themselves permuted a fixed multiset: the "2:1 all pull" and "2:1 reversed" rows of
-[the scaling curve](../experiments/SCALING_CURVE.md) (its table writes them "2:1 all (cascading pull)"
+[the scaling curve](../experiments/dynamics/SCALING_CURVE.md) (its table writes them "2:1 all (cascading pull)"
 and "2:1 reversed (push)") are the same three strong and seven weak bonds in
 reversed order, and their transport numbers differ. That pair is the chain read from the other end, the
 two Hamiltonians unitarily equivalent under the site reversal, so what it shows is that arrangement
@@ -263,13 +263,13 @@ first time, and a permutation outside the reversal class run on the bridge rathe
 *The five that now carry a back-edge to this page: [On the Refund](ON_THE_REFUND.md),
 [Polarity Coordinates](POLARITY_COORDINATES.md),
 [On What Closes Only Without Us](ON_WHAT_CLOSES_ONLY_WITHOUT_US.md),
-[the Born rule as mirror](../experiments/BORN_RULE_MIRROR.md) and
-[the scaling curve](../experiments/SCALING_CURVE.md).*
+[the Born rule as mirror](../experiments/foundations/BORN_RULE_MIRROR.md) and
+[the scaling curve](../experiments/dynamics/SCALING_CURVE.md).*
 
 *Reachable from here but not pointing back: [On the Defending Family](ON_THE_DEFENDING_FAMILY.md),
-[its shadow](../experiments/BORN_RULE_SHADOW.md), [the front pedigree](../experiments/FRONT_PEDIGREE.md),
+[its shadow](../experiments/foundations/BORN_RULE_SHADOW.md), [the front pedigree](../experiments/dynamics/FRONT_PEDIGREE.md),
 [the renewal proof](../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md),
-[the frozen band](../experiments/XY_FROZEN_BAND.md),
+[the frozen band](../experiments/spectral/XY_FROZEN_BAND.md),
 [On the Q Axis and the PTF Lesson](ON_THE_Q_AXIS_AND_THE_PTF_LESSON.md),
 [On How the Far and the Near Meet](ON_HOW_THE_FAR_AND_THE_NEAR_MEET.md),
 [On the Inner and Outer Observation](ON_THE_INNER_AND_OUTER_OBSERVATION.md),

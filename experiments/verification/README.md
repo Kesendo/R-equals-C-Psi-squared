@@ -48,7 +48,7 @@ on a subspace condition, not a spectral symmetry. That is not proof that none ex
 Under local noise on each qubit (damping at 1/T₁, dephasing, coherence decaying at 1/T₂), a Pauli string whose
 letters are only I, X and Y is an eigenoperator of the adjoint dissipator, at the rate Σ 1/T₂,l over its X and Y
 sites; a Z letter is excluded because damping maps Z to Z plus a multiple of I. A string with X or Y on every
-site that commutes with H (a colouring, [the palindrome as a colouring](../THE_PALINDROME_AS_A_COLOURING.md))
+site that commutes with H (a colouring, [the palindrome as a colouring](../mirror/THE_PALINDROME_AS_A_COLOURING.md))
 therefore decays as one exponential whatever H does; [the X3 window](../hardware/X3_WINDOW_HARDWARE_PREDICTION.md) writes
 this law for ⟨X₀X₁X₂⟩. Two such strings decay at the same rate, so their ratio is constant in time with no
 knowledge of T₁ or T₂. On the N = 3 Heisenberg chain with random T₁ and T₂ per site the ratio ⟨XXX⟩/⟨YYY⟩ holds
@@ -69,7 +69,7 @@ that decay at one rate, and van Caspel and Gritsev (PRA 2018, arXiv:1802.05293) 
 uniformly under an additional weak symmetry: there, by the abstract, the staggered magnetization of the XXZ chain
 under bulk dephasing keeps its unitary dynamics up to one exponential factor after a Néel quench, at weak
 coupling, from a non-degenerate PT-symmetric generator and a weak parity under which the observable is odd. The repo lists that paper in
-[structural cartography](../STRUCTURAL_CARTOGRAPHY.md). The scopes differ: their subspace carries every
+[structural cartography](../crossing/STRUCTURAL_CARTOGRAPHY.md). The scopes differ: their subspace carries every
 observable inside it, while the law here carries one string per colouring, exact at arbitrary per-site T₁ and T₂
 and with no weak coupling. Its one-site content is the Bloch equations (X and Y relax at 1/T₂); what it adds is
 the condition that the string has X or Y on every site and commutes with H. Whether it is a case of either
@@ -158,3 +158,8 @@ number of shots, does not shrink as L grows. Full-weight strings fail it, their 
 e^(−t Σ_l 1/T₂,l); predicted zeros of few-site strings can pass it and are already in use, blind to errors that keep
 their symmetry. Whether a rate, a pairing read from few-site observables, or
 something else passes it is not known.
+
+## Also in this area
+
+- [The measured generator](THE_MEASURED_GENERATOR.md): our instruments read a published
+  Lindblad tomography of two transmons.

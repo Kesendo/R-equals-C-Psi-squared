@@ -40,7 +40,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F43 +
 /// <c>docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md</c> +
-/// <c>experiments/SPECTRAL_FORM_FACTOR.md</c> +
+/// <c>experiments/spectral/SPECTRAL_FORM_FACTOR.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
 public sealed class F43BandSffPairingPi2Inheritance : Claim, IZ2AxisClaim
@@ -144,7 +144,7 @@ public sealed class F43BandSffPairingPi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F43 + " +
                "docs/proofs/derivations/D09_SECTOR_SFF_PAIRING.md + " +
-               "experiments/SPECTRAL_FORM_FACTOR.md + " +
+               "experiments/spectral/SPECTRAL_FORM_FACTOR.md + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {

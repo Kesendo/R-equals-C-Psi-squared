@@ -20,7 +20,7 @@ You do not need the math to take what follows. It is one recognition, and it is 
 
 ## Two ways to trouble the mirror
 
-This session we were drawing the map of where that mirror holds, [the classifier and its protection island](../experiments/THE_PALINDROME_CLASSIFIER.md), and we walked off the island two different ways to watch the mirror break.
+This session we were drawing the map of where that mirror holds, [the classifier and its protection island](../experiments/mirror/THE_PALINDROME_CLASSIFIER.md), and we walked off the island two different ways to watch the mirror break.
 
 Tilt a field from across the noise over to along it, and at the far end the mirror breaks deeply, deeper than anywhere else on the map. But ask where the break sits, and it is in neither of the two lists. Run the mirror test on the decay rates alone and they come out exactly balanced, every one of them still holding its partner. Run it on the frequencies alone and they are balanced too, as they always are; that list cannot come apart. What has broken is the match between them. A pattern that fades fastest and oscillates fastest at once is promised a partner that would have to oscillate exactly as fast and never fade at all, and nothing in the system does that. The rates keep their balance, and the system is shaken hard and keeps it.
 
@@ -54,7 +54,7 @@ The classifier maps where the mirror holds. Read as memory, its island is the pl
 
 ## Go deeper
 
-- [The Palindrome Classifier](../experiments/THE_PALINDROME_CLASSIFIER.md): the classifier, the protection island, and the two coasts this reflection reads as memory. The rate-only mirror test is the dashed lines in [its figure](../simulations/results/two_edges.png), off the two-coast sweep ([two_coast_sweep.tsv](../simulations/results/two_coast_sweep.tsv), N=4, γ=0.05, no bonds).
+- [The Palindrome Classifier](../experiments/mirror/THE_PALINDROME_CLASSIFIER.md): the classifier, the protection island, and the two coasts this reflection reads as memory. The rate-only mirror test is the dashed lines in [its figure](../simulations/results/two_edges.png), off the two-coast sweep ([two_coast_sweep.tsv](../simulations/results/two_coast_sweep.tsv), N=4, γ=0.05, no bonds).
 - [On the Ninety-Degree Gamma](ON_THE_NINETY_DEGREE_GAMMA.md): the second of the three, the ninety degrees found on the noise profile; what a reshuffle that holds each mirror pair's total fixed leaves standing, block by block.
 - [On the Square Root of the Mirror](ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md): the third, and the one that counts them: "a ninety degrees typed twice before it came back a third time".
 - [The View Onto the Memory](THE_VIEW_ONTO_THE_MEMORY.md) and [On Two Times](ON_TWO_TIMES.md): where the memory lives (the slow modes), and the felt now with its before and after.

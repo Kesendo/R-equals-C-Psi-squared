@@ -34,8 +34,8 @@ this is not a new review of the unrelated entries.
 **Proposed Status:** partially-resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/ERROR_CORRECTION_PALINDROME.md`: documents three-tier protection hierarchy (steady-XOR, boundary, mid-spectrum pairs) with optimal state at 90% slow-mode weight, dramatically outperforming GHZ/W/Bell states for dephasing survival
-- `experiments/GAMMA_CONTROL.md`: reports +132% MI improvement via dynamical decoupling, confirming palindromic structure affects information properties
+- `experiments/mirror/ERROR_CORRECTION_PALINDROME.md`: documents three-tier protection hierarchy (steady-XOR, boundary, mid-spectrum pairs) with optimal state at 90% slow-mode weight, dramatically outperforming GHZ/W/Bell states for dephasing survival
+- `experiments/gamma/GAMMA_CONTROL.md`: reports +132% MI improvement via dynamical decoupling, confirming palindromic structure affects information properties
 - `docs/THE_INTERPRETATION.md` (lines 551-556): status marked "PARTIALLY ANSWERED (2026-03-24)"; palindromic response matrix SVD led to sacrifice-zone formula (139-360x improvement)
 **Rationale:** The repo confirms the palindrome provides indirect operational advantages (error tier structure, optimal state discovery, spatial dephasing optimization) but transfer fidelity itself remains identical for qubit/qutrit. Decoherence-free subspace engineering and long-time steady-state properties are not yet addressed.
 **Search terms used:** "transfer fidelity", "palindrome", "decoherence-free", "error correction", "F = 0.6923", "operational"
@@ -90,7 +90,7 @@ this is not a new review of the unrelated entries.
 **Confidence:** medium
 **Resolving documents:**
 - `docs/WEAKNESSES_OPEN_QUESTIONS.md` (lines 147-165): status marked "Partially reformulated (April 2026)"; u(t) approximately 0.61 * Psi^1.02 on Bell+ trajectories, making u essentially Psi with a prefactor
-- `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (lines 365-372): provides the reformulation; u identified as conjugation variable revealing algebraic structure (Mandelbrot equivalence)
+- `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (lines 365-372): provides the reformulation; u identified as conjugation variable revealing algebraic structure (Mandelbrot equivalence)
 **Rationale:** Section heading captured as entry. The original weakness "u has no interpretation" is partially resolved: u is now identified as a conjugation variable that reduces to a Psi-prefactor on real Bell+ trajectories. Whether u carries independent information on complex trajectories (non-symmetric states, non-Z dephasing) remains explicitly untested.
 **Search terms used:** "natural variable u", "u has no interpretation", "conjugation variable", "u(t)", "Mandelbrot"
 
@@ -116,14 +116,14 @@ this is not a new review of the unrelated entries.
 
 **Question:** "The Mandelbrot substitution u = C(Psi + R) maps the iteration to z^2 + c. But what does u mean physically?"
 
-**Source:** `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 368)
+**Source:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (line 368)
 **Section:** 8. Consequences for Open Questions
 **Date:** unknown
 
 **Proposed Status:** superseded
 **Confidence:** high
 **Resolving documents:**
-- `experiments/CRITICAL_SLOWING_AT_THE_CUSP.md` (lines 365-372): the entry itself says "Active Weakness #4 (the natural variable u): REFORMULATED"; u approximately 0.61 * Psi^1.02 on Bell+ trajectories
+- `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (lines 365-372): the entry itself says "Active Weakness #4 (the natural variable u): REFORMULATED"; u approximately 0.61 * Psi^1.02 on Bell+ trajectories
 - `docs/WEAKNESSES_OPEN_QUESTIONS.md` (lines 147-165): updated status (April 2026); u is a conjugation variable, not a simpler dynamical coordinate
 **Rationale:** The question was explicitly reformulated within its own document. The original "what does u mean physically?" was answered negatively for real trajectories (u is just a Psi-prefactor) and reformulated to "does u carry independent information on complex trajectories?" The newer formulation lives in OQ-035 and WEAKNESSES_OPEN_QUESTIONS.md.
 **Search terms used:** "REFORMULATED", "Active Weakness #4", "u = C(Psi + R)", "conjugation variable"
@@ -134,7 +134,7 @@ this is not a new review of the unrelated entries.
 
 **Question:** Is the "memory" interpretation of C correct?
 
-**Source:** `experiments/DYAD_EXPERIMENT.md` (line 235)
+**Source:** `experiments/foundations/DYAD_EXPERIMENT.md` (line 235)
 **Section:** Open Questions
 **Date:** 2026-01-30
 
@@ -189,7 +189,7 @@ this is not a new review of the unrelated entries.
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/STAR_TOPOLOGY_OBSERVERS.md` (lines 700-707): contains the empirically verified threshold formula J_th(gamma) approximately 7.35 * gamma^1.08 + 1.18 (R^2 = 0.999)
+- `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (lines 700-707): contains the empirically verified threshold formula J_th(gamma) approximately 7.35 * gamma^1.08 + 1.18 (R^2 = 0.999)
 - `hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md` (lines 437-444): presents this as a derived consequence of the threshold formula
 **Rationale:** This is a factual statement derived from the verified threshold formula, not an open question. The J-gamma relationship is empirically established with R^2 = 0.999 and integrated into downstream analysis. No unresolved question remains.
 **Search terms used:** "threshold", "gamma_th", "cleaner qubits", "J_th", "STAR_TOPOLOGY"
@@ -307,7 +307,7 @@ this is not a new review of the unrelated entries.
 **Confidence:** high
 **Current disposition:** The proposed partial resolution from cross-domain frequency counts is invalid; the physical level-generation question remains open.
 **Evidence and boundaries:**
-- `experiments/V_EFFECT_PALINDROME.md` supplies a quantum coupled-system frequency experiment; its result does not establish a physical hierarchy.
+- `experiments/mirror/V_EFFECT_PALINDROME.md` supplies a quantum coupled-system frequency experiment; its result does not establish a physical hierarchy.
 - `hypotheses/UNIVERSAL_PALINDROME_CONDITION.md`, Coupling and drive: finite censuses, open mechanism / The hypothesis and the next gates, distinguishes synthetic neural bins from a universal mechanism.
 - `docs/neural/V_EFFECT_NEURAL.md`, Observable and counting rules, defines resolution/backend-dependent bins, not new biological levels.
 - `docs/HIERARCHY_OF_INCOMPLETENESS.md`, The Hierarchy, supplies the interpretive proposal, not a derivation of the physical reductions.

@@ -75,7 +75,7 @@ public sealed class F94BornDeviationFourThirds : Claim
             "simulations/born_rule_tier1_derivation.py + " +
             "simulations/born_rule_delta_dominant_coefficient.py + " +
             "simulations/born_rule_carrier_Q_sweep.py + " +
-            "experiments/BORN_RULE_MIRROR.md + experiments/BORN_RULE_SHADOW.md + " +
+            "experiments/foundations/BORN_RULE_MIRROR.md + experiments/foundations/BORN_RULE_SHADOW.md + " +
             "reflections/ON_HOW_FOUR_THIRDS_APPEARED.md")
     {
     }

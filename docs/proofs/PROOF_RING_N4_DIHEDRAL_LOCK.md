@@ -185,7 +185,7 @@ The even rows alone do not determine the shape of the sequence. The neighbouring
 
 ## Relationship to the star saturation
 
-[STAR_CONFOCAL_LIMIT.md](../../experiments/STAR_CONFOCAL_LIMIT.md) shows the analogous result for the star topology:
+[STAR_CONFOCAL_LIMIT.md](../../experiments/spectral/STAR_CONFOCAL_LIMIT.md) shows the analogous result for the star topology:
 
     Im_max(star, N, J)  =  J·N/2
 
@@ -205,7 +205,7 @@ The maximum, unlike the minimum, has no unique attainer and does not survive the
 ## Cross-references
 
 - Parent: [F1PalindromeIdentity](../../compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs) (the F1 master under which this Im-max bound is verified by the same SLOW_N* sweep infrastructure).
-- Sister Im-max bound, closed in the same style on 2026-05-19: [the star optical-confocal saturation proof](PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md), with the record in [STAR_CONFOCAL_LIMIT.md](../../experiments/STAR_CONFOCAL_LIMIT.md).
+- Sister Im-max bound, closed in the same style on 2026-05-19: [the star optical-confocal saturation proof](PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md), with the record in [STAR_CONFOCAL_LIMIT.md](../../experiments/spectral/STAR_CONFOCAL_LIMIT.md).
 - Sister Q-universal lock: ring N=6 at 0.717129·J·N = ((5+√13)/12)·J·N, a quadratic surd from the exact S_z=0 characteristic polynomial (see [F1_DISSIPATION_GAP_PATTERN.md](../../hypotheses/F1_DISSIPATION_GAP_PATTERN.md) "Ring N=6 dihedral lock" section). The constant that stays open is the general-N one.
 - Companion typed claim from the same May 2026 sharpening sprint: [F4KernelDimensionByComponentsClaim](../../compute/RCPsiSquared.Core/Symmetry/F4KernelDimensionByComponentsClaim.cs) (kernel-dim factorisation across components, Tier 1 derived 2026-05-19).
 - Q-anchor canonical table: [`docs/Q_REGIME_ANCHORS.md`](../Q_REGIME_ANCHORS.md).

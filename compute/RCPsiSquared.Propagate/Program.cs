@@ -1111,7 +1111,7 @@ void RunPull3()
     double gamma = 0.05;
     double gammaQuiet = 0.005;
     double stageTime = 0.78;    // 0.039/γ = 0.039/0.05, the February concurrence-feedback dose K ≈ 0.039
-                                // (experiments/RELAY_PROTOCOL.md); a heuristic, not a palindrome or F14 timing law.
+                                // (experiments/dynamics/RELAY_PROTOCOL.md); a heuristic, not a palindrome or F14 timing law.
     // Requested 0.78/stage (4.68 total); integrated 0.75/stage (4.50 total).
     // 6 * 15 = 90 RK4 updates per staged arm. The log shows both totals.
     // Stored A:D 0.131700 / passive sampled maximum 0.071576 gives about +84.0%.

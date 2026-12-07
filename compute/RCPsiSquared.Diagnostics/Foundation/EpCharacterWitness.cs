@@ -27,7 +27,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// q≈0.659 (<c>F89Path3OcticEpClaim</c>), the (1,1) block's −4γ point. The gate's two toys instantiate
 /// exactly these. Convention seam: q_octic = Q_carrier/2 (see <c>docs/GLOSSARY.md</c> "The coupling ratio
 /// q and Q"). Verdicts on this seam: <c>CoherenceHorizonClaim</c>, <c>F89Path3OcticEpClaim</c>,
-/// <c>experiments/F89_MONODROMY_MIRROR.md</c>, <c>F86/LocalGlobalEpLink</c>.</para>
+/// <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c>, <c>F86/LocalGlobalEpLink</c>.</para>
 ///
 /// <para><b>Why this exists.</b> The only EP-character instrument in C# was
 /// <see cref="PhaseRigidity"/>, which reads r = 1/√K off a single <c>Evd(L)</c> — a raw eigenvector

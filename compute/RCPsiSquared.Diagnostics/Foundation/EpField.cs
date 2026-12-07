@@ -114,7 +114,7 @@ public sealed class EpField : IInspectable
                          "Populations alone locate no coalescence. The walk model's one-excitation (1,1) block has a single EP at Q > 0, " +
                          "the coherence horizon Q*(3)=√2 (CoherenceHorizonClaim; EpCharacterWitness reads it DEFECTIVE), Q_label≈0.71, " +
                          "between the two lowest samples; the handover bracket is a probe-time crossover of the revival amplitude, not a " +
-                         "spectral event (experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md). " +
+                         "spectral event (experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md). " +
                          "The historical ep_onset_may2026 name identifies the run, not its present verdict.",
                 payload: new InspectablePayload.Curve("Kingston revival vs canonical Lindblad Q", hwQLindblad, hwRev,
                     "Q_Lindblad = 2 Q_label", "revival (population return)"));

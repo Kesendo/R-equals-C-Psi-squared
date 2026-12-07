@@ -14,7 +14,7 @@ public sealed class ShiftedGeneratorSectorwisePClaim : Claim
     public ShiftedGeneratorSectorwisePClaim()
         : base("shifted generator has sectorwise phase-normalized P-type anticommutation",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_F86A_EP_MECHANISM.md + experiments/PT_SYMMETRY_ANALYSIS.md")
+               "docs/proofs/PROOF_F86A_EP_MECHANISM.md + experiments/mirror/PT_SYMMETRY_ANALYSIS.md")
     { }
 
     public static Complex PhaseForPi2Character(int px) => px switch
@@ -60,7 +60,7 @@ public sealed class FullIrreducibleSrpClassQuestion : Claim
     public FullIrreducibleSrpClassQuestion()
         : base("full irreducible-sector SRP class — OPEN",
                Tier.OpenQuestion,
-               "docs/proofs/PROOF_F86A_EP_MECHANISM.md + experiments/PT_SYMMETRY_ANALYSIS.md")
+               "docs/proofs/PROOF_F86A_EP_MECHANISM.md + experiments/mirror/PT_SYMMETRY_ANALYSIS.md")
     { }
 
     public override string DisplayName => "F86 full irreducible-sector SRP class — OPEN";

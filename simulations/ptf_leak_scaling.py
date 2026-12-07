@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Edge 2 of the PTF fresh-eyes chain (2026-06-10): leak-channel scaling probe.
 
-QUESTION. The Π-break experiment (experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md)
+QUESTION. The Π-break experiment (experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md)
 found the Z-field arm keeps the PTF closure Σ_i ln α_i ≈ 0, but with a small honest
 residual that wanders O(0.5), peaking near ε ≈ 1 before receding. The leak channel
 got a closed form the same day (simulations/f87_deg1_face_cell_free.py): the palindrome

@@ -4,7 +4,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The per-N β-exotic exclusion, certified at N = 5, N = 7, and N = 9 (Tier 1 derived;
-/// <c>experiments/F89_BETA_EXOTIC_GENERICITY.md</c>): on the (1,2) coherence pencil
+/// <c>experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md</c>): on the (1,2) coherence pencil
 /// L(q) = A + q·C of the N-site XY chain under uniform Z-dephasing, no branch locus q\* ≠ 0 of the
 /// residual charpoly factor F_res carries the Puiseux exponent 3/2 of the β-exotic. Both R-parity
 /// sectors, exactly, over ℚ(i), at N = 5, N = 7, and N = 9.
@@ -125,7 +125,7 @@ public sealed class BetaExoticPerNExclusionClaim : Claim
                "Python only (simulations/o2b_gcd_certificate.py 9), with no C# gate at N=9. The all-N " +
                "item (s6 != 0 at every forced seed) is untouched and open",
                Tier.Tier1Derived,
-               "experiments/F89_BETA_EXOTIC_GENERICITY.md + " +
+               "experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md + " +
                "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md + " +
                "simulations/o2b_gcd_certificate.py (the N=9 leg)")
     {

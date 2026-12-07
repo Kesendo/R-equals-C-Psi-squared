@@ -21,7 +21,7 @@ public sealed class QubitDimensionalAnchorClaim : Claim
     public QubitDimensionalAnchorClaim()
         : base("1/2 = 1/d (qubit dimensional anchor; root of all framework half-anchors)",
                Tier.Tier1Derived,
-               "docs/EXCLUSIONS.md:251 (d²−2d=0 with C=1/2) + experiments/ORTHOGONALITY_SELECTION_FAMILY.md:357 (apex synthesis)")
+               "docs/EXCLUSIONS.md:251 (d²−2d=0 with C=1/2) + experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md:357 (apex synthesis)")
     { }
 
     public override string DisplayName => "1/2 = 1/d (root anchor; qubit dimensionality)";
@@ -259,7 +259,7 @@ public sealed class BilinearApexClaim : Claim
     public BilinearApexClaim()
         : base("Bilinear apex p = 1/2 (recurring framework half-anchor)",
                Tier.Tier1Derived,
-               "experiments/ORTHOGONALITY_SELECTION_FAMILY.md:357 + F81 50/50 + F83 anti-fraction r=0")
+               "experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md:357 + F81 50/50 + F83 anti-fraction r=0")
     { }
 
     public override string DisplayName => "Apex 1/2 of any bilinear form p·(1−p)";
@@ -409,7 +409,7 @@ public sealed class HalfIntegerMirrorClaim : Claim
     public HalfIntegerMirrorClaim(int N)
         : base($"Half-integer mirror w_XY = N/2 (regime classifier; N = {N})",
                Tier.Tier1Derived,
-               "experiments/OPERATOR_RIGIDITY_ACROSS_CUSP.md:34 + review/EMERGING_QUESTIONS.md (EQ-026 stage-fixing)")
+               "experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md:34 + review/EMERGING_QUESTIONS.md (EQ-026 stage-fixing)")
     {
         if (N < 1) throw new ArgumentOutOfRangeException(nameof(N), $"N must be ≥ 1; got {N}");
         this.N = N;

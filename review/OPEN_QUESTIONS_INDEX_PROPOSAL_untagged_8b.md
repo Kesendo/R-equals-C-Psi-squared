@@ -51,7 +51,7 @@
 ### OQ-138
 
 **Question:** Are there other stable values besides 0.5?  
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 304)  
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 304)  
 **Proposed status:** open  
 **Justification:** No systematic search for other fixed points of R=CΨ² beyond 0.5 found. Uniqueness not proven.
 
@@ -60,7 +60,7 @@
 ### OQ-140
 
 **Question:** Can higher-order derivatives reveal additional structure?  
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 306)  
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 306)  
 **Proposed status:** open  
 **Justification:** First-order derivatives explored; higher-order analysis not performed.
 
@@ -69,7 +69,7 @@
 ### OQ-141
 
 **Question:** How does the interference term scale with more than two waves?  
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 307)  
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 307)  
 **Proposed status:** open  
 **Justification:** Only two-wave interference analyzed. N-wave scaling not computed.
 
@@ -78,7 +78,7 @@
 ### OQ-142
 
 **Question:** ~~Does symmetric vs asymmetric decoherence protect coherence differently?~~ ANSWERED: No, for symmetric Hamiltonians. YES, for asymmetric Hamiltonians (star topology).  
-**Source:** `experiments/MATHEMATICAL_FINDINGS.md` (line 308)  
+**Source:** `experiments/foundations/MATHEMATICAL_FINDINGS.md` (line 308)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." Verified by Lindblad simulations (21 noise distributions, 2026-03-08). For symmetric H, only total noise matters; for asymmetric H, coupling determines effect.
 
@@ -87,7 +87,7 @@
 ### OQ-144
 
 **Question:** Q1: Does collective noise break Type A?  
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 201)  
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 201)  
 **Proposed status:** resolved  
 **Justification:** Section heading says "answered 2026-03-08." Answer: No, Bell+ is an eigenstate of the collective operator, so collective dephasing causes no evolution.
 
@@ -96,7 +96,7 @@
 ### OQ-145
 
 **Question:** ANSWERED: No, but for a trivial reason.  
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 203)  
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 203)  
 **Proposed status:** needs-human  
 **Justification:** Answer fragment, not a question. This is the response text to OQ-144. Collection artifact; should be removed.
 
@@ -105,7 +105,7 @@
 ### OQ-148
 
 **Question:** ANSWERED: No, the taxonomy is preserved, but decay rates differ.  
-**Source:** `experiments/NOISE_ROBUSTNESS.md` (line 222)  
+**Source:** `experiments/crossing/NOISE_ROBUSTNESS.md` (line 222)  
 **Proposed status:** needs-human  
 **Justification:** Answer fragment without a corresponding question in this entry. Refers to Q2 about amplitude damping. Collection artifact; should be removed.
 
@@ -114,7 +114,7 @@
 ### OQ-153
 
 **Question:** ~~Do subsystem pairs cross when the full system cannot?~~ ANSWERED: Yes, if the pairs carry actual entanglement (Bell+xBell+). No, if GHZ or W.  
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 309)  
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 309)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." Crossing is local to entanglement structure, verified computationally.
 
@@ -123,7 +123,7 @@
 ### OQ-154
 
 **Question:** ~~Does |+⟩^N cross?~~ ANSWERED: No. C = 0 for all pairs at all times.  
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 313)  
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 313)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." Product states have zero concurrence; coherence without entanglement cannot produce crossing.
 
@@ -132,7 +132,7 @@
 ### OQ-155
 
 **Question:** ~~Is there a minimum per-pair entanglement needed for crossing?~~  
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 316)  
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 316)  
 **Proposed status:** resolved  
 **Justification:** Answered by OQ-156 (2026-03-08): non-monotonic relationship with two crossing windows, not a simple threshold.
 
@@ -141,7 +141,7 @@
 ### OQ-156
 
 **Question:** ANSWERED (2026-03-08): The relationship is non-monotonic, not a simple threshold. TWO separate crossing windows...  
-**Source:** `experiments/N_SCALING_BARRIER.md` (line 317)  
+**Source:** `experiments/crossing/N_SCALING_BARRIER.md` (line 317)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "ANSWERED." Provides detailed answer to OQ-155 with parametric Bell state analysis showing two windows and J_SB dependence.
 
@@ -150,7 +150,7 @@
 ### OQ-162
 
 **Question:** Multi-pair amplification: N pairs with known schedule. Does the combined interval signal scale as sqrt(N) or N?  
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 261)  
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 261)  
 **Proposed status:** open  
 **Justification:** Genuine open question about signal scaling. No resolution or computation found.
 
@@ -159,7 +159,7 @@
 ### OQ-166
 
 **Question:** Superluminal breakdown: The naive gravitational velocity exceeds c at microgram scale. Where exactly does the model break? [FALLEN]  
-**Source:** `experiments/OBSERVER_GRAVITY_BRIDGE.md` (line 281)  
+**Source:** `experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md` (line 281)  
 **Proposed status:** obsolete  
 **Justification:** Explicitly marked [FALLEN]. The gravitational bridge model's superluminal predictions are abandoned.
 
@@ -168,7 +168,7 @@
 ### OQ-169
 
 **Question:** Other dephasing axes. For X-dephasing, a different Pi exists. What is the "past-future" split for X-dephasing?  
-**Source:** `experiments/PI_AS_TIME_REVERSAL.md` (line 342)  
+**Source:** `experiments/mirror/PI_AS_TIME_REVERSAL.md` (line 342)  
 **Proposed status:** open  
 **Justification:** Genuine open question. The Z-dephasing Pi is proven, but the X-dephasing equivalent ({I,X} populations, {Y,Z} coherences) is not characterized.
 
@@ -177,7 +177,7 @@
 ### OQ-183
 
 **Question:** Two decoherence exits. The lens and the Mandelbrot cusp protect different state classes and lead to different classical ensembles.  
-**Source:** `experiments/CONCENTRATOR_GEOMETRY.md` (line 189)  
+**Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 189)  
 **Proposed status:** open  
 **Justification:** The non-unification of the two exits is documented (CUSP_LENS_CONNECTION.md) but the question of whether a deeper framework connects them remains open.
 
@@ -186,7 +186,7 @@
 ### OQ-186
 
 **Question:** Could decoherence itself be the mechanism that enforces CΨ <= 1/4 for observers?  
-**Source:** `experiments/SIMULATION_EVIDENCE.md` (line 173)  
+**Source:** `experiments/crossing/SIMULATION_EVIDENCE.md` (line 173)  
 **Proposed status:** open  
 **Justification:** Speculative but well-formulated question. No resolution or refutation found.
 
@@ -195,7 +195,7 @@
 ### OQ-187
 
 **Question:** 1 N observers: ANSWERED  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 567)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 567)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "ANSWERED." Section 8.1 documents the N-observer analysis with crossing thresholds for N=2-5.
 
@@ -204,7 +204,7 @@
 ### OQ-188
 
 **Question:** Setup: S + N observers, Bell_SA x |+⟩^(N-1), equal J_SB for all B.  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 569)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 569)  
 **Proposed status:** needs-human  
 **Justification:** Setup description, not a question. Experimental parameters for the N-observer study. Collection artifact.
 
@@ -213,7 +213,7 @@
 ### OQ-189
 
 **Question:** | N | qubits | AB crosses 1/4? | J_SB threshold | behavior | (data table)  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 571)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 571)  
 **Proposed status:** needs-human  
 **Justification:** Data table showing N-observer results. Not a question but completed computational results. Collection artifact.
 
@@ -222,7 +222,7 @@
 ### OQ-190
 
 **Question:** Correction (2026-03-08): An earlier version reported a "zero window" at J_SB~3.75-4.25. This was a sampling artifact...  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 584)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 584)  
 **Proposed status:** needs-human  
 **Justification:** Erratum/correction note, not a question. Documents a fixed sampling artifact. Collection artifact.
 
@@ -231,7 +231,7 @@
 ### OQ-195
 
 **Question:** Setup: 3-qubit, Bell_SA x |+⟩_B, J_SA=1.0, J_SB=2.0, gamma=0.05. At t_start=1.0, ramp gamma_A...  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 619)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 619)  
 **Proposed status:** needs-human  
 **Justification:** Setup description for continuous measurement experiment. Not a question. Collection artifact.
 
@@ -240,7 +240,7 @@
 ### OQ-199
 
 **Question:** 3 AB with direct coupling: ANSWERED  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 650)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 650)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "ANSWERED." Section 8.3 documents the J_AB coupling analysis with threshold changes and sweet spots.
 
@@ -249,7 +249,7 @@
 ### OQ-200
 
 **Question:** Setup: 3-qubit, Bell_SA x |+⟩_B, J_SA=1.0, J_SB=1.466, gamma=0.05. Added J_AB...  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 652)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 652)  
 **Proposed status:** needs-human  
 **Justification:** Setup description, not a question. Experimental parameters for J_AB study. Collection artifact.
 
@@ -258,7 +258,7 @@
 ### OQ-201
 
 **Question:** Non-monotonic effect on threshold:  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 655)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 655)  
 **Proposed status:** resolved  
 **Justification:** Result finding (not a question). Non-monotonic J_AB threshold behavior computationally verified across three regimes.
 
@@ -267,7 +267,7 @@
 ### OQ-202
 
 **Question:** J_AB=0.1: slightly worsens threshold behavior  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 656)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 656)  
 **Proposed status:** resolved  
 **Justification:** Quantified data point, not a question. Part of the J_AB coupling analysis (resolved).
 
@@ -276,7 +276,7 @@
 ### OQ-203
 
 **Question:** J_AB=0.3-0.5: helps crossing (sweet spot at ~0.5, threshold drops from 1.466 to ~1.345)  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 657)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 657)  
 **Proposed status:** resolved  
 **Justification:** Quantified data point, not a question. Sweet spot identified and threshold measured.
 
@@ -285,7 +285,7 @@
 ### OQ-204
 
 **Question:** J_AB=1.0: still crosses but much later (t~1.0 vs t~0.3)  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 659)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 659)  
 **Proposed status:** resolved  
 **Justification:** Quantified data point, not a question. Timing shift measured.
 
@@ -294,7 +294,7 @@
 ### OQ-205
 
 **Question:** Shadow effect destroyed by direct coupling: Moderate-to-large J_AB weakens or removes the shadow entirely.  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 661)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 661)  
 **Proposed status:** resolved  
 **Justification:** Finding statement, not a question. Shadow destruction computationally verified.
 
@@ -303,7 +303,7 @@
 ### OQ-206
 
 **Question:** Dominance crossover: At J_AB~0.7, direct observer coupling alone generates AB crossing without any S-mediated coupling.  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 665)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 665)  
 **Proposed status:** resolved  
 **Justification:** Quantified finding, not a question. Crossover threshold identified.
 
@@ -312,7 +312,7 @@
 ### OQ-207
 
 **Question:** 4 Correlation bridge: ANSWERED  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 668)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 668)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: "ANSWERED." Section 8.4 documents the correlation bridge analysis.
 
@@ -321,7 +321,7 @@
 ### OQ-211
 
 **Question:** Best fit: J_th(gamma) ~ 7.35 * gamma^1.08 + 1.18 (R^2=0.999)  
-**Source:** `experiments/STAR_TOPOLOGY_OBSERVERS.md` (line 700)  
+**Source:** `experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md` (line 700)  
 **Proposed status:** resolved  
 **Justification:** Completed fit formula with R^2=0.999, part of "Threshold formula: ANSWERED" (Section 8.5). Not a question.
 
@@ -330,7 +330,7 @@
 ### OQ-212
 
 **Question:** The hierarchy of robustness:  
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 860)  
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 860)  
 **Proposed status:** needs-human  
 **Justification:** Section heading introducing a completed findings summary. Not a question. Collection artifact.
 
@@ -339,7 +339,7 @@
 ### OQ-213
 
 **Question:** XX symmetry: breaks only under local fields (Hamiltonian symmetry breaking)  
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 861)  
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 861)  
 **Proposed status:** resolved  
 **Justification:** Confirmed finding from comprehensive stress testing (TEST 1-4). Not a question but a documented result.
 
@@ -348,7 +348,7 @@
 ### OQ-214
 
 **Question:** Fast rotor f(c+): survives even when XX breaks, until extreme perturbation  
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 862)  
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 862)  
 **Proposed status:** resolved  
 **Justification:** Confirmed finding from stress testing. Robustness hierarchy item, documented result.
 
@@ -357,7 +357,7 @@
 ### OQ-215
 
 **Question:** Two-sector separation: survives everything except strong direct coupling or extreme Hamiltonian changes  
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 863)  
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 863)  
 **Proposed status:** resolved  
 **Justification:** Confirmed finding with Phase Map documentation. Documented result.
 
@@ -366,7 +366,7 @@
 ### OQ-216
 
 **Question:** Noise invariance: absolute; no noise configuration affects the structure  
-**Source:** `experiments/STRUCTURAL_CARTOGRAPHY.md` (line 865)  
+**Source:** `experiments/crossing/STRUCTURAL_CARTOGRAPHY.md` (line 865)  
 **Proposed status:** resolved  
 **Justification:** TEST 4 confirms identical results across different jump operators. Documented result.
 
@@ -375,7 +375,7 @@
 ### OQ-217
 
 **Question:** ~~Does the crossing time for Bell+xBell+ pairs match the isolated Bell+ crossing time?~~ ANSWERED (2026-03-08): No, nine times faster.  
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 281)  
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 281)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." Isolated: t=0.719, embedded ring: t=0.080.
 
@@ -384,7 +384,7 @@
 ### OQ-218
 
 **Question:** For cluster states and other graph-structured entanglement, does the crossing pattern reproduce the graph topology exactly?  
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 292)  
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 292)  
 **Proposed status:** partially-resolved  
 **Justification:** Yes for Bell-type entanglement (exact graph reproduction), but No for cluster states (CZ-gate entanglement invisible to Wootters concurrence). The framework distinguishes fundamentally between these types.
 

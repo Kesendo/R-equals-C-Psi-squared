@@ -15,8 +15,8 @@ F157 gives a quantum blindness candidate),
 [F134's two-row reflection](../proofs/PROOF_F134_TWO_ROW_REFLECTION_LAW.md)),
 [docs/neural/proofs](proofs/PROOF_PALINDROME_NEURAL.md) (the conditional
 derivation and the [V-effect counterexamples](proofs/PROOF_VEFFECT_MECHANISM.md)),
-and [experiments](../../experiments/NEURAL_GAMMA_CAVITY.md) (the connectome null,
-matcher controls and [neural trace reading](../../experiments/NEURAL_CLOCK_TWO_HANDS.md)).
+and [experiments](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md) (the connectome null,
+matcher controls and [neural trace reading](../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md)).
 The hardware-flight search and [fw.Confirmations](../../simulations/framework/confirmations.py)
 returned no neural hardware confirmation. [GLOSSARY](../GLOSSARY.md) separates
 evidence grades; [OpenArcs](../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)
@@ -133,7 +133,7 @@ the stored labels. A sign-reversing Q must biject those two nonempty sets.
 The unequal counts rule out a qualifying permutation before magnitudes are
 tested, for the full Dale-signed chemical matrix with nonzero gain and
 positive rate scales. The [output](../../simulations/results/celegans_pairing_controls.txt)
-and [event record](../../experiments/NEURAL_GAMMA_CAVITY.md) hold the result.
+and [event record](../../experiments/substrates/NEURAL_GAMMA_CAVITY.md) hold the result.
 An equal count would only remove this obstruction; it would not prove F36.
 Selected subnetworks and other models require their own support and rate tests.
 
@@ -219,8 +219,8 @@ support, sign, permutation and dynamics hypotheses.
 | Quantum owner → neural candidate | Extra neural hypothesis | From-below gate | Current landing / grade |
 |---|---|---|---|
 | [F1 mirror](../proofs/MIRROR_SYMMETRY_PROOF.md) → an E/I pair with one fixed spectral centre (axis 2) | One involutive permutation; both scalar-diagonal and effective-weight conditions, not Dale signs alone | Full scalar residual, full complex assignment, and Q-subspace transport; mutate a leak or Q | F36/F37 conditional theorem; constructed gates pass; full connectome support null |
-| [F89 reflection-seat question](../../experiments/F89_PATH_K_DIABOLIC.md) → a mediator fixed by Q (axis 10) | The neural fixed seat needs d_i = −s and all incident paired weights; no quantum reality conclusion is inherited | Include the mediator diagonal at zero coupling before scanning coupling; the dyadic fixed-seat control rejects it | Exact neural diagonal constraint; the current coupled construction fails it |
-| [Clock and trace](../../experiments/NEURAL_CLOCK_TWO_HANDS.md), with [F137](../ANALYTICAL_FORMULAS.md) → invariant spectral mean versus moving individual rates/frequencies (axes 1, 4) | Fixed D, zero-diagonal coupling, fixed time unit and operating-point convention | Record trace(J)/n alongside each Re λ and Im λ; vary coupling with D held fixed | Trace invariant is algebraic; invariance of individual rates is not implied |
+| [F89 reflection-seat question](../../experiments/spectral/F89_PATH_K_DIABOLIC.md) → a mediator fixed by Q (axis 10) | The neural fixed seat needs d_i = −s and all incident paired weights; no quantum reality conclusion is inherited | Include the mediator diagonal at zero coupling before scanning coupling; the dyadic fixed-seat control rejects it | Exact neural diagonal constraint; the current coupled construction fails it |
+| [Clock and trace](../../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md), with [F137](../ANALYTICAL_FORMULAS.md) → invariant spectral mean versus moving individual rates/frequencies (axes 1, 4) | Fixed D, zero-diagonal coupling, fixed time unit and operating-point convention | Record trace(J)/n alongside each Re λ and Im λ; vary coupling with D held fixed | Trace invariant is algebraic; invariance of individual rates is not implied |
 | [F157 BlindSeat](../../compute/MirrorWorld/BlindSeat.cs) → a mode invisible to a chosen neural readout C (axes 3, 5) | Specify dx/dt = Jx and y = Cx; readout has no feedback into this J. The quantum real-symmetric H/gcd formula is not assumed for directed J | Build the observability rows C, CJ, …, CJ^(n−1); test a candidate in their joint kernel and propagate it; perturb C so the proposed blindness can fail | Open neural direction; invisibility to C would not by itself imply slow decay or stability |
 | [Topology-dependent quantum survivor](../THE_STAR_FROZEN_SEAM.md) → a topology-dependent neural slow mode (axis 6) | Fix the neural leak, gain, Dale assignment and normalization; specify a family of directed supports and any proposed Q | Compare leading eigenvalues and invariant subspaces across supports with matched scales; directly check any claimed null action on a mode | Open neural direction; no inherited chain, star or Laplacian law |
 | [Mirror versus the particular response](../../reflections/ON_WHAT_CLOSES_ONLY_WITHOUT_US.md) → separate F36 from one seed's census (axis 7) | State which matrices satisfy the identity and which seed/drive protocol supplies the observation | Keep the operator test beside the 200-seed census; a nonreal exact example defeats a universal silence claim | Conditional algebra and finite census are distinct; no universal V-effect mechanism |

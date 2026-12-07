@@ -83,9 +83,9 @@ document.
   [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md)). Under
   "noise = garbage" the combinations that define the applied side of the
   project were unavailable. They appeared with the re-read: the relay
-  protocol the same day ([Relay Protocol](../experiments/RELAY_PROTOCOL.md),
+  protocol the same day ([Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md),
   2026-03-21), the antenna reading the next
-  ([Gamma as Signal](../experiments/GAMMA_AS_SIGNAL.md), 2026-03-22, whose own
+  ([Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md), 2026-03-22, whose own
   words are "before this result we had a symmetry, after it we had a
   communication channel"), the concentrator two days later. Nothing
   comparable exists anywhere before 2026-03-21.

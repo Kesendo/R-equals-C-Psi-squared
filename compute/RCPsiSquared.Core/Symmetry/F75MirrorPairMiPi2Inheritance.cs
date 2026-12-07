@@ -61,14 +61,14 @@ namespace RCPsiSquared.Core.Symmetry;
 /// </code>
 ///
 /// <para>Tier1Derived: F75 is Tier 1 proven algebraic
-/// (experiments/RECEIVER_VS_GAMMA_SACRIFICE.md); verified numerically
+/// (experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md); verified numerically
 /// against C# brecher propagation at N=5..13, k=1..7, ~25 data points;
 /// PeakMM = 0.925..0.931 × MM(0) with tight consistency. The
 /// Pi2-Foundation anchoring is algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F75 (line 1711) +
 /// <c>simulations/mm_zero_derivation.py</c> +
-/// <c>experiments/RECEIVER_VS_GAMMA_SACRIFICE.md</c> +
+/// <c>experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (BilinearApexClaim) +
@@ -168,7 +168,7 @@ public sealed class F75MirrorPairMiPi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F75 + " +
                "simulations/mm_zero_derivation.py + " +
-               "experiments/RECEIVER_VS_GAMMA_SACRIFICE.md + " +
+               "experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs (BilinearApexClaim) + " +
                "compute/RCPsiSquared.Core/Symmetry/F71MirrorSymmetryPi2Inheritance.cs + " +

@@ -1,7 +1,7 @@
 """
 The operator-feedback runs of February 2026, regenerated and read against exact propagation
 ===========================================================================================
-experiments/OPERATOR_FEEDBACK.md reports runs of the retired delta_calc MCP tool (its source is kept
+experiments/crossing/OPERATOR_FEEDBACK.md reports runs of the retired delta_calc MCP tool (its source is kept
 outside the repo and is transcribed here, not imported): simulate_dynamic_lindblad with
 noise_type = operator_feedback. The tool
 
@@ -25,7 +25,7 @@ the transcription reproduces every <O_int> value the log shows of each (the log 
 response to its tail) and regenerates the §8.2 table. No GHZ call at the §8.1 settings is in the
 log; the transcription regenerates the page's GHZ rows under the §8.2 settings with 'x_pairs'.
 
-The numbers experiments/OPERATOR_FEEDBACK.md derives from runs are compared here, at the page's
+The numbers experiments/crossing/OPERATOR_FEEDBACK.md derives from runs are compared here, at the page's
 precision, with the values computed here (check: a literal from the page against a computation); the
 page's quotes of the log are compared with this file's transcription of the log (quote); statements
 that compare two computations, or a computation with a bound from its error model, are claims
@@ -53,7 +53,7 @@ simulations/delta_calc_feedback_runs.py. Beside the tool's Euler numbers stand e
 Conventions (the tool's): Bell+ = (|00> + |11>)/sqrt(2); GHZ_N = (|0..0> + |1..1>)/sqrt(2); W_N the
 even superposition of the single excitations; qubit 0 the most significant bit; gamma_0 = 0.1,
 J = 1, h = 0.5, t_max 5 unless stated. Exits with status 1 if any check fails. The summary counts
-the values printed on experiments/OPERATOR_FEEDBACK.md and on the pages whose numbers it quotes.
+the values printed on experiments/crossing/OPERATOR_FEEDBACK.md and on the pages whose numbers it quotes.
 
 Import-inert; prints only.
 """

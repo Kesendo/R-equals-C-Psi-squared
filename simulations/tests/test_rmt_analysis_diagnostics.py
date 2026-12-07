@@ -158,7 +158,7 @@ def test_csv_producer_regenerates_artifact_in_isolated_directory(tmp_path, produ
 def test_document_tables_are_tied_to_executed_artifacts(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT))
     from simulations.docs_verify import rmt_document_table_errors
-    doc = (ROOT.parent / 'experiments/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
+    doc = (ROOT.parent / 'experiments/spectral/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
     artifacts = [(ROOT / 'results' / name).read_text(encoding='utf-8')
                  for name in ('rmt_analysis.txt', 'rmt_band_multiset.txt')]
     assert not rmt_document_table_errors(doc, *artifacts)
@@ -171,7 +171,7 @@ def test_document_tables_are_tied_to_executed_artifacts(monkeypatch):
 
 
 def test_document_does_not_infer_cptp_from_eigenvalue_real_parts():
-    doc = ' '.join((ROOT.parent / 'experiments/RANDOM_MATRIX_THEORY.md')
+    doc = ' '.join((ROOT.parent / 'experiments/spectral/RANDOM_MATRIX_THEORY.md')
                    .read_text(encoding='utf-8').split())
     assert 'does not establish complete positivity or trace preservation' in doc
     assert 'The Lindblad construction supplies those properties independently' in doc
@@ -179,7 +179,7 @@ def test_document_does_not_infer_cptp_from_eigenvalue_real_parts():
 
 
 def test_document_names_f1_palindrome_without_global_chiral_shortcut():
-    doc = ' '.join((ROOT.parent / 'experiments/RANDOM_MATRIX_THEORY.md')
+    doc = ' '.join((ROOT.parent / 'experiments/spectral/RANDOM_MATRIX_THEORY.md')
                    .read_text(encoding='utf-8').split())
     assert 'The F1 palindrome (the centered spectrum has exact ± pairing)' in doc
     assert 'The chiral symmetry (centered spectrum has exact ± pairing)' not in doc
@@ -189,7 +189,7 @@ def test_document_names_f1_palindrome_without_global_chiral_shortcut():
 def test_result2_labels_the_executed_real_part_projection_not_full_complex_matching():
     source = SCRIPT.read_text(encoding='utf-8')
     result = RESULT.read_text(encoding='utf-8')
-    doc = (ROOT.parent / 'experiments/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
+    doc = (ROOT.parent / 'experiments/spectral/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
     combined = source + result + doc
     assert 'Centered Decay-Rate Reflection Check' in doc
     assert 'multiplicity-preserving perfect matching of the full real-part projection' in result
@@ -210,7 +210,7 @@ def test_centered_rate_projection_rejects_an_unmatched_reflected_multiplicity():
 
 
 def test_framework_connection_does_not_claim_unmeasured_cause_of_pooled_ratios():
-    doc = (ROOT.parent / 'experiments/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
+    doc = (ROOT.parent / 'experiments/spectral/RANDOM_MATRIX_THEORY.md').read_text(encoding='utf-8')
     normalized = ' '.join(doc.split())
     assert 'does not isolate block mixing as the cause' in normalized
     assert 'does not measure whether that pairing changes the pooled statistic' in normalized

@@ -44,7 +44,7 @@ public class W1DispersionRegistrationTests
     public void RegisterW1Dispersion_PinnedFrequenciesReproduced()
     {
         // Drift-check: the registered claim returns the same pinned frequency table that
-        // experiments/ANALYTICAL_SPECTRUM.md anchors. Same as the Core test, but exercised
+        // experiments/spectral/ANALYTICAL_SPECTRUM.md anchors. Same as the Core test, but exercised
         // through the registry to ensure the Schicht-1 wiring does not mutate the values.
         var registry = new ClaimRegistryBuilder()
             .RegisterW1Dispersion(N: 5, J: 1.0, gammaZero: 0.05)

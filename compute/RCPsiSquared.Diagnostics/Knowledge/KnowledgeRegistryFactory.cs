@@ -975,7 +975,7 @@ public static class KnowledgeRegistryFactory
             // field, proven on every connected graph. Parent: F158 (F165 adjacent, a second route).
             .RegisterHeisenbergColourLawClaim()
             // F160, the cracked ring is exactly solvable (Tier 1 derived, 2026-09-02; the law derived and gated
-            // 2026-08-31 in experiments/THE_CRACKED_BELL.md): one bond of the XY ring detuned to u*J has
+            // 2026-08-31 in experiments/dynamics/THE_CRACKED_BELL.md): one bond of the XY ring detuned to u*J has
             // det(x I - H) = U_N(x/2) - u^2 U_{N-2}(x/2) - 2u, so the whole single-excitation spectrum is the
             // zero set of one curve G(k) on (0, pi); u is a boundary condition between the chain comb (u = 0,
             // F2b) and the ring comb (u = 1); the condition is the walk-time step's transmission amplitude with

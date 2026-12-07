@@ -49,7 +49,7 @@ public class EigenvectorHolonomyTests
         // conjugating by a complex-orthogonal Q (QᵀQ = I, complex Givens rotations) preserves complex
         // symmetry and defectiveness while mixing the toy across all six dimensions — unlike the bare
         // 2×2 toy above, the coalescing pair here lives in no preferred basis and has spectators, the
-        // regime where the vᵀv tracking is actually exercised. Owner: experiments/SEED_HOLONOMY_THIRD_CLOCK.md.
+        // regime where the vᵀv tracking is actually exercised. Owner: experiments/spectral/SEED_HOLONOMY_THIRD_CLOCK.md.
         const int n = 6;
         var s4 = RandomComplexSymmetricShifted(seedState: 20260716);
         var q = ComplexOrthogonal(n, rotations: 12, seedState: 424242);

@@ -17,7 +17,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// (the sublattice gauge, the hopping flip), <see cref="AntilinearTriangleClaim"/>
 /// (conj as the antilinear leg), <see cref="MirrorOrderSortingClaim"/> (F131, whose
 /// third-mirror sighting opened the doubly-mirrored zeros this law closes). Anchor:
-/// <c>experiments/LATTICE_DEAD_SET_RULE.md</c> +
+/// <c>experiments/mirror/LATTICE_DEAD_SET_RULE.md</c> +
 /// <c>simulations/lattice_dead_set_rule.py</c> (gate, 21 checks) +
 /// <c>docs/ANALYTICAL_FORMULAS.md</c> (F132).</para></summary>
 public static class DeadSetLawClaimRegistration

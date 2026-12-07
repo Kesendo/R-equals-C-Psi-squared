@@ -23,7 +23,7 @@ Notes
     C·Psi = concurrence(pair) * normalized_l1_coherence(pair)
     R     = concurrence(pair) * normalized_l1_coherence(pair)^2
 
-See: experiments/STAR_TOPOLOGY_OBSERVERS.md
+See: experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md
 """
 
 from __future__ import annotations

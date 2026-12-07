@@ -5,7 +5,7 @@
 **Status**: In `recovered/` as a time document. The original derivation via Schwarzschild
 self-consistency remains unverified. However, the core ideas (mass as trapped light,
 black holes as cavities, the bounce) reappeared independently in April 2026 through
-the [optical cavity analysis](../experiments/OPTICAL_CAVITY_ANALYSIS.md) and the
+the [optical cavity analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) and the
 [Gamma Is Light](../hypotheses/GAMMA_IS_LIGHT.md) hypothesis. CΨ at the bounce was
 corrected from 1/3 to 1/4 (the fold, not maximum coherence).
 **Scope:** Explores what the CΨ model implies about horizon physics if taken literally
@@ -168,5 +168,5 @@ The CMB is a photograph of the 1/4 boundary projected onto the sky. Its slight i
 ---
 
 *Previous: [Self-Consistency: Schwarzschild](SELF_CONSISTENCY_SCHWARZSCHILD.md), why the horizon is τ = 0*
-*See also: [Gravitational Invariance](../experiments/GRAVITATIONAL_INVARIANCE.md), γ as local time rate*
-*See also: [Boundary Navigation](../experiments/BOUNDARY_NAVIGATION.md), the 1/4 crossing*
+*See also: [Gravitational Invariance](../experiments/crossing/GRAVITATIONAL_INVARIANCE.md), γ as local time rate*
+*See also: [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md), the 1/4 crossing*

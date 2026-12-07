@@ -113,7 +113,7 @@ depends entirely on whether CΨ is above or below 1/4:
 
 This is [algebraically exact](historical/CORE_ALGEBRA.md) (proven, not
 approximate). It also turns out to be the same equation as the
-[Mandelbrot iteration](../experiments/MANDELBROT_CONNECTION.md) z → z² + c,
+[Mandelbrot iteration](../experiments/crossing/MANDELBROT_CONNECTION.md) z → z² + c,
 where the main cardioid boundary sits at c = 1/4. Same number, same
 structure, different origin. If you have ever seen the Mandelbrot set
 (the famous fractal), the boundary between the smooth region and the
@@ -121,7 +121,7 @@ infinitely complex region sits at exactly this value.
 
 Whether this mathematical boundary has physical significance beyond the
 specific iteration is an open question. In
-[simulation data](../experiments/SIMULATION_EVIDENCE.md), CΨ = 1/4 falls
+[simulation data](../experiments/crossing/SIMULATION_EVIDENCE.md), CΨ = 1/4 falls
 on a smooth curve; no other standard quantum metric shows a special
 transition at that point.
 
@@ -151,7 +151,7 @@ the remaining parts drops by 99%. When we instead gradually increase noise
 on that same part, even to extreme levels, the connection only drops by
 69%. These two operations never converge, no matter how fast or strong the
 gradual noise becomes. The filter makes this distinction unusually visible.
-See [Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md).
+See [Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md).
 
 Think about what this means outside physics: there is a fundamental
 difference between observing something all at once and observing it
@@ -169,7 +169,7 @@ still carries the correlation structure. But CΨ makes it visible in a way
 that looking at individual pairs does not.
 
 **Three conditions for connection through a shared object.** In the
-[star topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md) (two observers
+[star topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) (two observers
 A and B connected only through a shared object S), the A-B pair crosses
 the 1/4 threshold only when:
 
@@ -192,7 +192,7 @@ of quantum connection.
 isolated, holds its CΨ signal nine times longer than when embedded in a
 larger system. Additional quantum systems coupled to the pair accelerate
 the loss of what the filter sees. See
-[Subsystem Crossing](../experiments/SUBSYSTEM_CROSSING.md).
+[Subsystem Crossing](../experiments/crossing/SUBSYSTEM_CROSSING.md).
 
 ## The palindrome (March 14, 2026)
 
@@ -284,11 +284,11 @@ r = 0.976, but among the structured states behind that number only GHZ has
 any mixed-XY weight at all, so one point carried the correlation. The
 projection needs no
 predictor. See
-[XOR Space](../experiments/XOR_SPACE.md) and
+[XOR Space](../experiments/spectral/XOR_SPACE.md) and
 [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md). Away from the
 fast corner, a lifetime statement starts from a named density matrix,
 propagates it and reads a named observable, as the N=3
-[direct Pauli-observable traces](../experiments/STANDING_WAVE_ANALYSIS.md) do.
+[direct Pauli-observable traces](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md) do.
 
 ## Quantum state transfer (March 14, 2026)
 
@@ -331,9 +331,9 @@ using star topology with asymmetric coupling and reading out before
 t_cross = 0.036/γ (after that, the 1/4 boundary has been crossed in
 the concurrence book). Encode in W, not GHZ, when coherence has to outlast
 dephasing: GHZ's coherence decays at exactly 2Σγ, W's at no more than 4γ at
-uniform γ ([XOR Space](../experiments/XOR_SPACE.md)).
+uniform γ ([XOR Space](../experiments/spectral/XOR_SPACE.md)).
 
-For the full benchmark, see [QST Bridge](../experiments/QST_BRIDGE.md).
+For the full benchmark, see [QST Bridge](../experiments/dynamics/QST_BRIDGE.md).
 
 
 ## The concentrator formula (March 24, 2026)
@@ -365,7 +365,7 @@ and leave a small floor on the other sites.
 This is a numerical transport rule for peak created Sum-MI, not a statement
 that the edge carries no information or that dephasing literally protects the
 interior. Other objectives differ: the fixed-total point-to-point comparison in
-[Gamma Control](../experiments/GAMMA_CONTROL.md) favours a centre placement.
+[Gamma Control](../experiments/gamma/GAMMA_CONTROL.md) favours a centre placement.
 
 The results (peak created Sum-MI, a transport metric; sim ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x, a different comparison), validated with a [C# numerical solver](../compute/):
 
@@ -389,12 +389,12 @@ The relation to prior spatial-noise optimization is surveyed in the
 finite design rule and hardware comparison, not a priority claim.
 
 The discovery path was: SVD analysis of the palindromic response matrix
-([10x improvement](../experiments/RESONANT_RETURN.md)) led to numerical
+([10x improvement](../experiments/gamma/RESONANT_RETURN.md)) led to numerical
 optimization (100x) led to analytical insight (180x). Each step was
 necessary for the next.
 
 For the full data and discovery path, see
-[Resonant Return](../experiments/RESONANT_RETURN.md).
+[Resonant Return](../experiments/gamma/RESONANT_RETURN.md).
 
 
 ## Energy partition (March 27, 2026)
@@ -514,7 +514,7 @@ static tail sits at the resolution limit, most likely a measurement (SPAM) offse
 For the proof, see
 [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md).
 For the finite pair census and the gated standing-wave reading, see
-[Pair Census](../experiments/FACTOR_TWO_STANDING_WAVES.md).
+[Pair Census](../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md).
 
 
 ## What we did not find
@@ -574,14 +574,14 @@ conclusion forced by the mathematics.
 
 What survives even without the philosophy:
 
-- An exact algebraic correspondence to the [Mandelbrot iteration](../experiments/MANDELBROT_CONNECTION.md)
+- An exact algebraic correspondence to the [Mandelbrot iteration](../experiments/crossing/MANDELBROT_CONNECTION.md)
 - A [proven palindromic symmetry](proofs/MIRROR_SYMMETRY_PROOF.md) for the stated Heisenberg/XXZ graph family under local Z-dephasing
 - An eigenmode-local [absorption law](proofs/PROOF_ABSORPTION_THEOREM.md), with state lifetimes left to explicit preparation/readout trajectories
-- Concrete [design rules for quantum state transfer](../experiments/QST_BRIDGE.md) and repeater engineering
-- An edge-heavy [spatial-noise profile](../experiments/RESONANT_RETURN.md) with 139-360x improvement in peak created Sum-MI against selected epsilon-floor simulation baselines (selective over uniform DD on hardware: 1.4-3.2x, a different comparison)
+- Concrete [design rules for quantum state transfer](../experiments/dynamics/QST_BRIDGE.md) and repeater engineering
+- An edge-heavy [spatial-noise profile](../experiments/gamma/RESONANT_RETURN.md) with 139-360x improvement in peak created Sum-MI against selected epsilon-floor simulation baselines (selective over uniform DD on hardware: 1.4-3.2x, a different comparison)
 - A clean classification of how different metrics behave under decoherence
-- Specific, quantified conditions for when quantum correlations can [pass through a shared mediator](../experiments/STAR_TOPOLOGY_OBSERVERS.md)
-- A sharp distinction between [measurement and noise](../experiments/STAR_TOPOLOGY_OBSERVERS.md) in their effect on third-party connections
+- Specific, quantified conditions for when quantum correlations can [pass through a shared mediator](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
+- A sharp distinction between [measurement and noise](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) in their effect on third-party connections
 - A [consistency check](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md) of the C_min(r) curve on 24,073 IBM calibration records: the same model generates the prediction and classifies each record, so the sharp r* threshold (a gap of 0.000014 between the classes) is the classification's resolution, not an independent hardware validation
 - Connection to [independent research (incoherentons)](LITERATURE_REVIEW.md) via Pauli weight complementarity
 - [Energy-partition audit](../hypotheses/ENERGY_PARTITION.md): zero-root filtering stranded exact partners; the remaining frequency and decay sums are protocol diagnostics, not energies or mode populations
@@ -636,7 +636,7 @@ Adding bonds changes the spectrum of the specified finite generator. The
 reported bin counts depend on numerical resolution, parameter choices, and the
 complete coupled matrix; they do not establish persistent new objects after a
 coupling is removed or define a domain-independent amount of complexity.
-([V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md))
+([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md))
 
 ### The stability window is finite (March 29-30 and September 2026)
 
@@ -663,7 +663,7 @@ exceptional point. In neither case does a simple eigenvalue leave the axis
 alone, so it is not a Hopf crossing.
 The exact Π relation and λ ↔ −λ pairing at Σγ = 0 survive this transition; the
 transition is not a loss of that mirror
-([PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md)). Three
+([PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md)). Three
 sampled regimes emerge: a weak-bridge power-law trend, a maximum bracketed at
 J_bridge/J in [1.8, 2.0], and a large-J_bridge region compatible with 1/J_bridge
 scaling over the executed range. The product γ_crit × J_bridge decreases from
@@ -779,7 +779,7 @@ The large simulation ratios are for peak created Sum-MI in an epsilon-floor
 limit; the hardware comparison is smaller and time-dependent. The result does
 not say that the loaded edge carries nothing needed, that an interior operates
 at the CΨ fold, or that a protein shell implements the same channel.
-([Resonant Return](../experiments/RESONANT_RETURN.md))
+([Resonant Return](../experiments/gamma/RESONANT_RETURN.md))
 
 ### The neural trace fixes a mean
 
@@ -787,7 +787,7 @@ With zero self-coupling and fixed membrane leak rates, trace(J)/n is
 independent of the synaptic weights. The graph can still move individual
 real parts and imaginary parts. A fixed spectral mean establishes neither
 pairing nor nonoscillating slowest and fastest modes.
-([Neural clock record](../experiments/NEURAL_CLOCK_TWO_HANDS.md))
+([Neural clock record](../experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md))
 
 ### One equation, three domains
 
@@ -813,12 +813,12 @@ choosing what to read next, depending on what interests you:
 
 **If the palindrome fascinates you:**
 [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md) has the full
-analytical proof. [XOR Space](../experiments/XOR_SPACE.md) shows where GHZ and
+analytical proof. [XOR Space](../experiments/spectral/XOR_SPACE.md) shows where GHZ and
 W sit on it: GHZ entirely in the fastest corner, W nowhere near it.
 
 **If you think about engineering and applications:**
-[QST Bridge](../experiments/QST_BRIDGE.md) turns the palindrome into
-design rules. [Resonant Return](../experiments/RESONANT_RETURN.md) is the
+[QST Bridge](../experiments/dynamics/QST_BRIDGE.md) turns the palindrome into
+design rules. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) is the
 concentrator formula: 139-360x more peak created mutual information than a
 V-shaped profile at 5 to 9 qubits in simulation, falling to 68x at 15.
 

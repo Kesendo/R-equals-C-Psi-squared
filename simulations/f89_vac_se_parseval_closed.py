@@ -5,7 +5,7 @@ S^(vac,SE)_block(t; k, N) = (k+1)·(N-k-1)²/(N²·(N-1))·exp(-4γ₀ t)
 Verification script: compare closed form against numerical (vac, SE)-only
 contribution (computed by zeroing the (SE, DE) sector of ρ_block(0)).
 
-See `experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-k (vac, SE)
+See `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Path-k (vac, SE)
 self-contribution" for derivation and smooth-backbone application.
 """
 

@@ -5,7 +5,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The exact-arithmetic checks §9 of <c>experiments/THE_MOTION_AND_THE_MISSING_PHASE.md</c>
+/// <summary>The exact-arithmetic checks §9 of <c>experiments/seats/THE_MOTION_AND_THE_MISSING_PHASE.md</c>
 /// names, run here rather than by hand.
 /// <para>How independent the oracle is, exactly, since the answer differs by reading. The PROPAGATION
 /// is independent: §8 counts hops on the page and the recurrence iterates the generator here. Of the

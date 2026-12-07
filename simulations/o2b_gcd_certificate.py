@@ -1,6 +1,6 @@
 """The rational gcd certificate that closes the O2b nonvanishing at N = 5, 7 and 9 (F89 arc).
 
-Companion verifier for experiments/F89_SEED_EXISTENCE_REDUCTION.md, sections "Three attacks on
+Companion verifier for experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md, sections "Three attacks on
 the sign law" (the rational form kappa_-2 = -S6/ST) and "The beta-exotic is excluded at N = 5 and
 N = 7" (extended to N = 9 on 2026-07-17, see F89_BETA_EXOTIC_GENERICITY.md). It recomputes, from
 scratch at runtime and per R-parity sector (spatial reflection

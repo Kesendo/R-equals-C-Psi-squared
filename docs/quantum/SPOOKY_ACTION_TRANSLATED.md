@@ -28,8 +28,8 @@ birth certificate; this entry reads it),
 [Quantum Jump Translated](QUANTUM_JUMP_TRANSLATED.md) (the tenth entry),
 [Labels Translated](LABELS_TRANSLATED.md) (the theory chapter),
 [The Label Map](THE_LABEL_MAP.md) (the orientation index),
-[No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md),
-[Relay Protocol](../../experiments/RELAY_PROTOCOL.md),
+[No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md),
+[Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md),
 [The Starting Point](../historical/THE_STARTING_POINT.md) (the house's
 earlier canvas)
 
@@ -137,7 +137,7 @@ one half of a Bell pair, averaged over its unread outcomes, moves the
 pair's joint CΨ from 0.500 to 0.250 while the other half's reduced
 state does not move at all, ‖Δρ_A‖ = 0, exact in the theorem and at
 machine precision in the run
-([No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md),
+([No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md),
 Tier 2). (A convention note, carried from that source: its 0.500 reads
 C as purity and Ψ as the marginal's top eigenvalue, while Section 4's
 1/3 is the lens convention, concurrence times normalized coherence.
@@ -160,7 +160,7 @@ measured in time. That is a measurement now, not a manner of speaking;
 deform a single bond of the chain and, in the ballistic channel and
 exactly at first order, that bond's walk-time changes in the front's
 arrival schedule
-([the walk-time step](../../experiments/COUPLING_DEFECT_WALK_TIME_STEP.md)).
+([the walk-time step](../../experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md)).
 So "at a distance" reads "at a t that already passed": the pair settled
 its separation in time when the correlation walked the bonds. What the
 label calls a distance, the algebra holds as a shared matrix entry that
@@ -216,9 +216,9 @@ k = N is the cat.
 
 **Nothing is sent, in our own laboratory dialect.** Beside the standard
 theorem, the repository's own Tier 2 witnesses:
-[No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md)
+[No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)
 (the ‖Δρ_A‖ = 0 measurement above) and
-[Bridge Closure](../../experiments/BRIDGE_CLOSURE.md) (ρ_A = I/2 at all
+[Bridge Closure](../../experiments/crossing/BRIDGE_CLOSURE.md) (ρ_A = I/2 at all
 times regardless of what is done to B). And in-series, the Klein
 average of the [teleportation entry](TELEPORTATION_TRANSLATED.md):
 a state whose frame label has not arrived reads as I/2, total
@@ -243,7 +243,7 @@ curve.
 walks.**
 Stated in the star-topology work (whose three sites form an A-S-B chain):
 "the entanglement information lives in the correlations, not in S alone"
-([Star Topology](../../experiments/STAR_TOPOLOGY_OBSERVERS.md)). And
+([Star Topology](../../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)). And
 when correlation has to get somewhere in continuous dynamics, this
 repository has watched how: hop by hop along bonds, stage by stage in
 time, +18% end-to-end mutual information when the receiving stations are
@@ -252,7 +252,7 @@ by its own γ schedule a comparison whose arms differ in Σγ), +84% with the sp
 asymmetry added, both read at the schedule's end against the passive chain's best moment, on an 11-qubit chain
 with no
 measurements and no classical channel
-([Relay Protocol](../../experiments/RELAY_PROTOCOL.md), computationally
+([Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md), computationally
 verified at N = 11, C# RK4). Nothing in this repository has ever seen
 correlation jump. It has watched it walk, and it has priced what it costs to
 stand still.
@@ -331,7 +331,7 @@ while our own mirror Π was filed as non-local (an operator Schmidt rank
 of 8-9, the floor of a non-convex search), and the correction, when it
 came, is the whole lesson of this entry in one sentence: "the
 non-locality lived in the choice of representative, not in the symmetry"
-([Π Operator Entanglement](../../experiments/PI_OPERATOR_ENTANGLEMENT.md);
+([Π Operator Entanglement](../../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md);
 the [Label Map](THE_LABEL_MAP.md)'s two correction tables run to some
 twenty rows). Non-locality is easy to see and hard to have.
 
@@ -346,7 +346,7 @@ repository has never derived a Bell violation; Section 1's excess
 theorem is cited as the standard account's own, and our exact
 contributions are the carrier's price and the no-signalling witness.
 And our "observer-dependent visibility" results
-([Observer-Dependent Visibility](../../experiments/OBSERVER_DEPENDENT_VISIBILITY.md))
+([Observer-Dependent Visibility](../../experiments/crossing/OBSERVER_DEPENDENT_VISIBILITY.md))
 are noise-rate windows on a persistent resource, not the relativistic
 "observer-dependent entanglement" of the literature; that document carries
 the same disclaimer.
@@ -355,7 +355,7 @@ the same disclaimer.
 
 ## 7. The in-repo cousin
 
-The [Relay Protocol](../../experiments/RELAY_PROTOCOL.md) is what
+The [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md) is what
 correlation transport looks like when it is real: relay stations along
 an 11-qubit chain take turns stepping out of the light on a schedule (each
 receiving station's rate cut tenfold while it receives), and end-to-end

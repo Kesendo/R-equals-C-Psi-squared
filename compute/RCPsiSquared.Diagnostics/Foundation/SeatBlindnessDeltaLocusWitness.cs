@@ -1204,7 +1204,7 @@ public sealed class SeatBlindnessDeltaLocusWitness : IInspectable
                          "seat leaves behind, which is F157's FENCED phrasing: SeatCutBlindnessClaim records it " +
                          "as wrong on all 1682 zero-bond (profile, seat) pairs at N = 3..6 ON THE HEISENBERG " +
                          "BOOK and on most, not all, of the XY ones; the 60 that still come out right are counted in " +
-                         "experiments/THE_BLIND_SITE.md and in F4's seat bullet, not in the claim. So the " +
+                         "experiments/seats/THE_BLIND_SITE.md and in F4's seat bullet, not in the claim. So the " +
                          "derivation " +
                          "needs a chain with no zero bond, which a uniform chain is. The repo already owns the " +
                          "trigonometric node route at BOTH endpoints, exactly and to N = 200 " +

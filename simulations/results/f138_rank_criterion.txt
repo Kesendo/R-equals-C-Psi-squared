@@ -84,7 +84,7 @@ the char-poly palindrome p(x) = p(-x - 2*sigma) holds exactly when
 
 ## Gate 5: the canonical configuration, where the repo already held BOTH numbers
 
-  experiments/DEGENERACY_PALINDROME.md Result 2 records N+1
+  experiments/spectral/DEGENERACY_PALINDROME.md Result 2 records N+1
   conserved quantities at Re = 0 and N+1 XOR sector modes at the
   far end, and calls the map between them bijective. Those are
   exactly dim ker L and dim ker(L+2*sigma). The criterion says the

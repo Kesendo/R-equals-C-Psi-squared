@@ -187,12 +187,12 @@ mode.
 | Center `[10, 10, 100, 10, 10]` | 8.43 | 4.6× |
 
 For the N = 5 Heisenberg chain with all-site Z-dephasing profiles, the
-[cavity-mode calculation](../../experiments/CAVITY_MODE_LOCALIZATION.md)
+[cavity-mode calculation](../../experiments/dynamics/CAVITY_MODE_LOCALIZATION.md)
 reports a `0.994` correlation between prescribed sacrifice weight and decay
 rate. Separately, at N = 5 with uniform `γ₀ = 0.05` on every site and uniform
 `J = 1`, the selected alt-z-bits receiver gives an `11.5×` Peak Sum-MI advantage
 over that source's γ-sacrifice reference. See
-[the fixed-receiver comparison](../../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md).
+[the fixed-receiver comparison](../../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md).
 Neither is a water observable.
 
 ### Parameterized-model comparison

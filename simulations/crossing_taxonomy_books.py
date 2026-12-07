@@ -1,8 +1,8 @@
 """Crossing-taxonomy probe: five scalar readouts in two books.
 
 Resolves the February crossing numbers (t = 0.652 / 0.773 / 1.437 at
-gamma = 0.05; K = 0.033 / 0.039 / 0.072) of experiments/CROSSING_TAXONOMY.md,
-experiments/OBSERVER_DEPENDENT_CROSSING.md and experiments/METRIC_DISCRIMINATION.md.
+gamma = 0.05; K = 0.033 / 0.039 / 0.072) of experiments/crossing/CROSSING_TAXONOMY.md,
+experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md and experiments/crossing/METRIC_DISCRIMINATION.md.
 
 The trajectory: Bell+ under local Z-dephasing is J-independent (Heisenberg
 eigenstate); rho(t) = diag(1/2,0,0,1/2) + (f/2)(|00><11| + h.c.). Psi = f/3.

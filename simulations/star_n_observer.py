@@ -9,7 +9,7 @@ Key finding: AB crossing SURVIVES at N=4 and N=5.
 The agent claim of "scaling failure" was wrong
 (concurrence bug: eigvalsh vs eigvals).
 
-See: experiments/STAR_TOPOLOGY_OBSERVERS.md
+See: experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md
 """
 import numpy as np
 from itertools import combinations

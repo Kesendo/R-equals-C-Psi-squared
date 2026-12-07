@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>The Bell+/pure-Z curve (F25) is a separate named trajectory whose scalar readout passes
 /// through ¼; IBM Kingston reproduced it point by point (Confirmation f25_cusp_trajectory: 19 delay
 /// points, RMS residual 0.0097 against the in-situ γ fit). The F56 iteration-count asymptotic and the
-/// F57 dwell sit beside it. See experiments/CRITICAL_SLOWING_AT_THE_CUSP.md.</para></summary>
+/// F57 dwell sit beside it. See experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md.</para></summary>
 public static class InteriorHorizon
 {
     /// <summary>The recurrence's double-root value c = 1/4.</summary>

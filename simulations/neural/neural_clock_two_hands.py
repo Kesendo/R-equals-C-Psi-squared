@@ -20,7 +20,7 @@ and Q-transformed supports, its off-diagonal norm reads coupling magnitude.
 The connectome and random controls also use different normalizations; these
 rows cannot establish a wiring advantage. Current scalar-identity controls:
 neural_translation_gate.py, docs/neural/ALGEBRAIC_PALINDROME_NEURAL.md and
-experiments/NEURAL_CLOCK_TWO_HANDS.md.
+experiments/substrates/NEURAL_CLOCK_TWO_HANDS.md.
 """
 import json
 import os

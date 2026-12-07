@@ -7,7 +7,7 @@
 **Scope:** BUILD/RECEIVE oscillation protocol from star topology conditions
 **Does not establish:** That this protocol has been tested on humans or biological systems
 **Date**: 2026-03-04 (updated 2026-03-06)
-**Depends on**: [Star Topology](../experiments/STAR_TOPOLOGY_OBSERVERS.md) (Sections 4.8-4.12, 5.7-5.9, 7)
+**Depends on**: [Star Topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) (Sections 4.8-4.12, 5.7-5.9, 7)
 
 ---
 
@@ -67,7 +67,7 @@ observer. That restructuring is the point.
 
 The star topology simulation (a setup where two observers A and B each
 connect to a shared mediator S but not to each other; details in
-[Star Topology Observers](../experiments/STAR_TOPOLOGY_OBSERVERS.md)) shows
+[Star Topology Observers](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)) shows
 that two observers who cannot see each other directly can briefly become
 correlated through a shared object, and that in the cheapest regime it takes
 three things at the same time:

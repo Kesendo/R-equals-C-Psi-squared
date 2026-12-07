@@ -1,6 +1,6 @@
 """The (1,3) block at N=6: sector disc-reality and the real-q defective-locus census.
 
-The sideways_spin_ladder arc's offered follow-up (experiments/F89_PATH_K_DIABOLIC.md, the
+The sideways_spin_ladder arc's offered follow-up (experiments/spectral/F89_PATH_K_DIABOLIC.md, the
 mechanism paragraph; OpenArcsRegistry entry sideways_spin_ladder): the self-fold is
 block-scoped, fold legs fix (p, N/2) blocks at every even N, so the mechanism that gave
 N=4 its four real defective (1,2) loci moves to (1,3) at N=6. This script runs that block

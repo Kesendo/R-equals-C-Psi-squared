@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The anticommuting-sum census at N = 3 and N = 4 (experiments/THE_PALINDROME_AS_A_COLOURING.md,
+"""The anticommuting-sum census at N = 3 and N = 4 (experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md,
 section "What a sum is").
 
 For Pauli jumps (at most one dephasing axis per site) F158's two kernels are kernels of ad_H on

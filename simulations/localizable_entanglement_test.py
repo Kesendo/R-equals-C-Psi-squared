@@ -6,7 +6,7 @@ assistance (CoA) on the star topology. Tests whether CΨ is a witness
 for coherent, localizable pairwise entanglement.
 
 Date: 2026-03-08
-See: experiments/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md
+See: experiments/crossing/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md
 """
 import numpy as np
 import sys

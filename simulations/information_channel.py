@@ -12,7 +12,7 @@ Computes:
 
 Script:  simulations/information_channel.py
 Output:  simulations/results/information_channel.txt
-Docs:    experiments/OBSERVER_GRAVITY_BRIDGE.md §8
+Docs:    experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md §8
 """
 
 import numpy as np

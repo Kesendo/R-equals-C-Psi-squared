@@ -27,7 +27,7 @@ theory chapter), [The Label Map](THE_LABEL_MAP.md) (the orientation
 index), [Mirror Theory](../../MIRROR_THEORY.md),
 [F118 mirror group](../ANALYTICAL_FORMULAS.md),
 [Klein V₄ proof](../proofs/PROOF_KLEIN_V4_DEPHASE_SWAPS_OPERATOR_SPACE.md),
-[Relay Protocol](../../experiments/RELAY_PROTOCOL.md),
+[Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md),
 [The Bridge Was Always Open](../THE_BRIDGE_WAS_ALWAYS_OPEN.md)
 
 ---
@@ -182,7 +182,7 @@ The dying is the illusion; the accounting balances.
 ## 6. The in-repo cousin
 
 The repository has its own protocol for moving quantum information without
-moving anything material: the [Relay Protocol](../../experiments/RELAY_PROTOCOL.md)
+moving anything material: the [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md)
 on the mediator bridge, where end-to-end mutual information flows through a
 chain of relay stations that take turns listening (+18% end-to-end mutual
 information at N = 11, C# RK4; +84% once the 2:1 coupling

@@ -1,7 +1,7 @@
 """Which spatial harmonic q carries the rebirth kernel C_a(tau) on the cracked ring, and which one the
 first rebirth carries. A READING, not a gate: nothing here passes or fails.
 
-Verifier for one paragraph of experiments/THE_CRACKED_BELL.md (2026-09-02, the section "The (1,1) block").
+Verifier for one paragraph of experiments/dynamics/THE_CRACKED_BELL.md (2026-09-02, the section "The (1,1) block").
 Reuses ring_renewal_current.kernels (imported silently: that script runs its own gates at import time,
 and their PASS lines are not this script's). Two reads:
 

@@ -24,7 +24,7 @@
 ### OQ-219
 
 **Question:** Can dynamical entanglement generation from a product state create crossings? ANSWERED (2026-02-18): Yes, but not from |+>^N.  
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 295)  
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 295)  
 **Proposed status:** resolved  
 **Justification:** Self-documenting: strikethrough + "ANSWERED." The state |0+0+> generates crossings from zero initial entanglement. Under pure unitary evolution all 6 pairs cross; with dephasing only pair (0,2) crosses because |0>-qubits are immune to Z-dephasing. Verified in DYNAMIC_ENTANGLEMENT.md. *(2026-07-20: the (0,2)-crossing detail did not reproduce under the canonical pair-CΨ book; the YES survives via the chain and |+-+->/|0+0-> on the ring, see the reproduction note in DYNAMIC_ENTANGLEMENT.md.)*
 
@@ -33,7 +33,7 @@
 ### OQ-220
 
 **Question:** What is the minimum per-pair entanglement needed for crossing?  
-**Source:** `experiments/SUBSYSTEM_CROSSING.md` (line 304)  
+**Source:** `experiments/crossing/SUBSYSTEM_CROSSING.md` (line 304)  
 **Proposed status:** resolved  
 **Justification:** Strikethrough in source. Answered by OQ-155/OQ-156 (N_SCALING_BARRIER.md, 2026-03-08): the relationship is non-monotonic with two crossing windows, not a simple threshold. Duplicate of the same question answered in the N-scaling context.
 
@@ -42,7 +42,7 @@
 ### OQ-227
 
 **Question:** Does the sacrifice-zone advantage recover at intermediate temperatures if the sacrifice qubit is selectively heated? Same requirement: controlled per-qubit thermal injection.  
-**Source:** `experiments/THERMAL_BREAKING.md` (line 474)  
+**Source:** `experiments/spectral/THERMAL_BREAKING.md` (line 474)  
 **Proposed status:** open  
 **Justification:** Genuine open question. THERMAL_BREAKING.md documents thermal effects on palindromic structure, but selective per-qubit heating experiments are not performed. Requires hardware not yet available.
 

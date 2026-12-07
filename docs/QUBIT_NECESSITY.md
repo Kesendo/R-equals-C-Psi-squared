@@ -12,7 +12,7 @@ partial-qudit ceiling; finite computational censuses are Tier 2-3
 **Last refreshed:** 2026-09-06 (the change history lives in git)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Depolarizing Palindrome](../experiments/DEPOLARIZING_PALINDROME.md)
+**Depends on:** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md), [Depolarizing Palindrome](../experiments/mirror/DEPOLARIZING_PALINDROME.md)
 
 ---
 
@@ -182,7 +182,7 @@ it does not classify all mirrors in every dimension.
 
 ### 3d. The multi-qubit richness lives in the break, not in an entangled mirror
 
-[Pi Operator Entanglement](../experiments/PI_OPERATOR_ENTANGLEMENT.md) shows
+[Pi Operator Entanglement](../experiments/mirror/PI_OPERATOR_ENTANGLEMENT.md) shows
 that the XZ+YZ and ZX+ZY mirrors are local continuous per-site rotations, not
 Bell-state-entangled operators. Of the 36 two-term combinations, 14 lose both
 the operator equation and spectral pairing at every N ≥ 3 (F158
@@ -350,7 +350,7 @@ quadrupolar relaxation at extreme narrowing, where its three spectral densities 
 for every Hermitian Hamiltonian of the nucleus at every spin I ≥ 1, so at
 every d ≥ 3; the two centres of spin 3/2 above are not one centre for the
 whole spectrum, and the bound does not touch them
-([the sodium nucleus](../experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md)).
+([the sodium nucleus](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md)).
 
 ### 8b. Relaxed mirror conditions
 

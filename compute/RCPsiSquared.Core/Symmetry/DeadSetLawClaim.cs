@@ -116,7 +116,7 @@ public sealed class DeadSetLawClaim : Claim
                "sufficiency gated (twelve censuses + two zz controls); the zz knob kills V and F and is the " +
                "free-world fence. Tier1Derived (the necessity face; every ingredient owned)",
                Tier.Tier1Derived,
-               "experiments/LATTICE_DEAD_SET_RULE.md (owner: the three-layer discovery + the collapse) + " +
+               "experiments/mirror/LATTICE_DEAD_SET_RULE.md (owner: the three-layer discovery + the collapse) + " +
                "simulations/lattice_dead_set_rule.py (gate, 21 checks incl. the N = 6 divergence " +
                "2047-vs-1055 and the binomial anatomy) + " +
                "docs/ANALYTICAL_FORMULAS.md (F132, minted 2026-07-16)")

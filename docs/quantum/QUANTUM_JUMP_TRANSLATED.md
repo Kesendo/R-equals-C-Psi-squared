@@ -36,8 +36,8 @@ stance),
 [Labels Translated](LABELS_TRANSLATED.md) (the theory chapter),
 [The Label Map](THE_LABEL_MAP.md) (the orientation index),
 [the renewal proof](../proofs/PROOF_DEPHASING_FRONT_RENEWAL.md),
-[The Pedigree of the Front](../../experiments/FRONT_PEDIGREE.md),
-[Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md)
+[The Pedigree of the Front](../../experiments/dynamics/FRONT_PEDIGREE.md),
+[Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md)
 
 ---
 
@@ -78,20 +78,20 @@ the no-jump (physical) generator for any H = A + iB, and the record laws F135
 and F136, which read who records what when spins watch a spin through an
 Ising coupling under Z-dephasing.
 [The experiments](../../experiments/) returned
-[The Pedigree of the Front](../../experiments/FRONT_PEDIGREE.md), where a
+[The Pedigree of the Front](../../experiments/dynamics/FRONT_PEDIGREE.md), where a
 quantum-jump unraveling is said to sample F126's ladder "as jump counts", the
-[Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md), whose analogy table
+[Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md), whose analogy table
 sets a shutter that "clicks" beside the time at which CΨ crosses ¼, the
 [Bridge Protocol](../../hypotheses/BRIDGE_PROTOCOL.md), which calls that
 crossing a click, and
-[the lattice dead set](../../experiments/LATTICE_DEAD_SET_ZZ_FACE.md), where a
+[the lattice dead set](../../experiments/mirror/LATTICE_DEAD_SET_ZZ_FACE.md), where a
 set "jumps" at a threshold and a gate shows the jump to depend on the
 detection threshold. The hardware
 [Confirmations](../../simulations/framework/confirmations.py) returned F120's
 "T1 telegraphs on minute scale", a switching of the device's decay rate, not
 of its state, and `ibm_ep_onset_may2026`, a single-excitation walk on
 ibm_kingston whose Part B flew under injected random-Z-twirl dephasing
-([The Flow Between Two Singularities](../../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)),
+([The Flow Between Two Singularities](../../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)),
 whose rate book sets the random phases and the jump √γ·Z side by side as two
 books for one decay. [Caught Errors](../CAUGHT_ERRORS.md) returned the
 commutator-against-no-jump-generator confusion and nothing on jumps as events;
@@ -300,7 +300,7 @@ wave. That is exactly the jump expansion of the unravelling whose jump
 operators are the site projectors √Γ·|n⟩⟨n|: each of its jumps localises the
 excitation on one site, a catch, and the refill order is that unravelling's
 jump count, the catch count
-[The Pedigree of the Front](../../experiments/FRONT_PEDIGREE.md) resolves.
+[The Pedigree of the Front](../../experiments/dynamics/FRONT_PEDIGREE.md) resolves.
 
 **Here, no jump announces itself.** In the two sets of jumps considered here,
 the house's √γ·Z_k and the projectors √Γ·|n⟩⟨n|, the sum Σ c†c is a number
@@ -398,7 +398,7 @@ phases on each site's amplitude in the model of
 engineered uniform arm is this sector's dephasing, and the
 random-Z twirl of a single-excitation walk flown on ibm_kingston
 (`ibm_ep_onset_may2026`, Part B,
-[The Flow Between Two Singularities](../../experiments/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md),
+[The Flow Between Two Singularities](../../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md),
 which writes Γ for 2γ where this entry writes Γ for 4γ), whose injected
 channel, averaged over the distribution it samples, damps the sector's
 coherences as here. The house said it
@@ -489,9 +489,9 @@ term σ⁻ρσ⁺ makes the generator block-triangular in the joint popcount, so
 spectrum is that of the no-jump blocks
 ([the mirror proof](../proofs/MIRROR_SYMMETRY_PROOF.md), its paragraph
 "Amplitude damping sits outside this rule"): there the recycling term sets no
-rate at all, while it still shapes the eigenvectors and the steady state. The [Born Rule Shadow](../../experiments/BORN_RULE_SHADOW.md)
+rate at all, while it still shapes the eigenvectors and the steady state. The [Born Rule Shadow](../../experiments/foundations/BORN_RULE_SHADOW.md)
 holds the house's reading of measurement; [The Pedigree of the
-Front](../../experiments/FRONT_PEDIGREE.md) is the catch count at work, the
+Front](../../experiments/dynamics/FRONT_PEDIGREE.md) is the catch count at work, the
 front's survivors caught 0.28 to 0.35 times as often as the crowd, in the
 projector unravelling's count.
 

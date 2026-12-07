@@ -65,8 +65,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// setups). The Pi2-Foundation anchoring is algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F73 (line 1612) +
-/// <c>experiments/ORTHOGONALITY_SELECTION_FAMILY.md</c> §2.4 +
-/// <c>experiments/F73_U1_GENERALIZATION.md</c> +
+/// <c>experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md</c> §2.4 +
+/// <c>experiments/dynamics/F73_U1_GENERALIZATION.md</c> +
 /// <c>simulations/eq018_c1_purity_response.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F70DeltaNSelectionRulePi2Inheritance.cs</c>
@@ -153,8 +153,8 @@ public sealed class F73SpatialSumPurityClosurePi2Inheritance : Claim, IZ2AxisCla
         : base("F73 Σ_i 2·|coh|² = (1/2)·exp(−4γ₀t) inherits from Pi2-Foundation: 1/2 = a_2 (baseline), 4 = a_{-1} (decay), 2 = a_0 (per-site); F70/F72 cited",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F73 + " +
-               "experiments/ORTHOGONALITY_SELECTION_FAMILY.md (§2.4) + " +
-               "experiments/F73_U1_GENERALIZATION.md + " +
+               "experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md (§2.4) + " +
+               "experiments/dynamics/F73_U1_GENERALIZATION.md + " +
                "simulations/eq018_c1_purity_response.py + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/F70DeltaNSelectionRulePi2Inheritance.cs (cited) + " +

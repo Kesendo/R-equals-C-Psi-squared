@@ -1,10 +1,10 @@
 # On the Q Axis and the PTF Lesson
 
-**Status:** Reflection. Synthesises the F86 universal-shape finding (2026-05-02) with the shifted Liouvillian's sectorwise P symmetry after Π² reduction ([PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md)); the full irreducible symmetry class remains OPEN. It also draws on the Inside-Observability theorem ([Primordial Qubit §9](../hypotheses/PRIMORDIAL_QUBIT.md)) and the two-time reading ([On Two Times](ON_TWO_TIMES.md)). The methodology is calibrated against the PTF retraction arc (EQ-014, 2026-04-19) which had structurally the same convergence-of-many-threads pattern.
+**Status:** Reflection. Synthesises the F86 universal-shape finding (2026-05-02) with the shifted Liouvillian's sectorwise P symmetry after Π² reduction ([PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md)); the full irreducible symmetry class remains OPEN. It also draws on the Inside-Observability theorem ([Primordial Qubit §9](../hypotheses/PRIMORDIAL_QUBIT.md)) and the two-time reading ([On Two Times](ON_TWO_TIMES.md)). The methodology is calibrated against the PTF retraction arc (EQ-014, 2026-04-19) which had structurally the same convergence-of-many-threads pattern.
 
 **Date:** 2026-05-02
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Depends on:** [F86 in the Analytical Formulas registry](../docs/ANALYTICAL_FORMULAS.md), [the F86 Q-peak proof](../docs/proofs/PROOF_F86_QPEAK.md), [PT-Symmetry Analysis](../experiments/PT_SYMMETRY_ANALYSIS.md), [The Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md), [Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md), [On Two Times](ON_TWO_TIMES.md), [Primordial Qubit](../hypotheses/PRIMORDIAL_QUBIT.md), EQ-014 and EQ-022 in [Emerging Questions](../review/EMERGING_QUESTIONS.md), `memory/project_retraction_lesson_ptf_to_f86`.
+**Depends on:** [F86 in the Analytical Formulas registry](../docs/ANALYTICAL_FORMULAS.md), [the F86 Q-peak proof](../docs/proofs/PROOF_F86_QPEAK.md), [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md), [The Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md), [Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md), [On Two Times](ON_TWO_TIMES.md), [Primordial Qubit](../hypotheses/PRIMORDIAL_QUBIT.md), EQ-014 and EQ-022 in [Emerging Questions](../review/EMERGING_QUESTIONS.md), `memory/project_retraction_lesson_ptf_to_f86`.
 
 ---
 

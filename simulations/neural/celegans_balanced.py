@@ -8,7 +8,7 @@ GLOBALLY normalised weight matrix, which is the defect that withdrew the
 residual comparisons in the sibling scripts. What holds without a tolerance is
 a COUNT: under Dale the swap Q would have to match 253 non-empty excitatory
 rows onto 18 non-empty inhibitory ones, so the condition fails outright. See
-experiments/NEURAL_GAMMA_CAVITY.md and
+experiments/substrates/NEURAL_GAMMA_CAVITY.md and
 docs/neural/ALGEBRAIC_PALINDROME_NEURAL.md.
 
 Phase 2b: C. elegans with ACTIVITY-balanced E/I.

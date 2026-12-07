@@ -72,7 +72,7 @@ to credit both groups.
 - **Wiseman & Milburn (2009).** *Quantum Measurement and Control.*
   Cambridge University Press. More focused on measurement and feedback,
   relevant for our operator-feedback results
-  (see [Dynamic Fixed Points](../experiments/DYNAMIC_FIXED_POINTS.md)).
+  (see [Dynamic Fixed Points](../experiments/crossing/DYNAMIC_FIXED_POINTS.md)).
 
 - **Nielsen & Chuang (2000).** *Quantum Computation and Quantum
   Information.* Cambridge University Press. Chapter 8 (quantum noise)
@@ -159,7 +159,7 @@ operators on a general Hilbert space: P(ρ) = UρW with U and W unitary involuti
 commuting with H; a real orthogonal involution S on the jump indices (his Z) with
 U L_m = −Σ_{m'} S_{mm'} L_{m'}† U and W L_m = Σ_{m'} S_{mm'} L_{m'}† W; and
 {L_m, L_m†} = c_m·1 for every jump. The third
-condition is the step [The Pairing Condition](../experiments/THE_PAIRING_CONDITION.md)
+condition is the step [The Pairing Condition](../experiments/mirror/THE_PAIRING_CONDITION.md)
 takes past A² = 1, jumps with A†A + AA† ∝ 1, and the clock pair's one-sided element and the first route
 of the lone clock jump of [F172](ANALYTICAL_FORMULAS.md#f172) meet all three as stated. The
 paper's examples are spin 1/2: the first finds this symmetry for arbitrary two-spin XYZ couplings on
@@ -174,7 +174,7 @@ by the weak symmetry ρ ↦ Z^⊗N·ρ·Z^⊗N).
 Heisenberg/XXZ (indeed XYZ) couplings on arbitrary graphs under local Z
 dephasing, at any rate profile. Prosen's parity is the element 𝓕R of the
 dihedral group of [F118](proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md), and his
-relation is the one [The Pairing Condition](../experiments/THE_PAIRING_CONDITION.md)
+relation is the one [The Pairing Condition](../experiments/mirror/THE_PAIRING_CONDITION.md)
 derives, where the explicit Π is that relation composed with the transpose.
 
 **What differs:** Π is not his P, and it is built from it. In that
@@ -431,7 +431,7 @@ selection rule and the palindrome, both verified.
 
 This section covers the ENAQT literature, which became directly relevant
 after the sacrifice-zone formula discovery
-(see [Resonant Return](../experiments/RESONANT_RETURN.md)).
+(see [Resonant Return](../experiments/gamma/RESONANT_RETURN.md)).
 
 ### Founding paper
 
@@ -495,7 +495,7 @@ optimizes it spatially:
 |--------|--------|-------------------|------------|
 | Uniform γ optimization | Plenio & Huelga 2008 | Scalar γ | ~2-3× |
 | Coupling optimization (Bayesian) | IBM PST 2025 | J values | +8% |
-| **Spatial γ formula (this work)** | [Resonant Return](../experiments/RESONANT_RETURN.md) | **Per-site γ** | **139-360×** (N = 5-9, simulation) |
+| **Spatial γ formula (this work)** | [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) | **Per-site γ** | **139-360×** (N = 5-9, simulation) |
 
 The last column does not hold one quantity: the ENAQT figure is a gain in
 transport efficiency, ours a ratio of peak created Sum-MI against a

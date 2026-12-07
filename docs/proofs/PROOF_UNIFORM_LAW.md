@@ -16,7 +16,7 @@ and that no degenerate eigenspace at ω ≠ 0 meets a class purely, is gated at
 N = 5..8, not derived.
 
 stated and gated in
-[THE_ENDPOINTS_ARE_A_DENSITY_LAW.md](../../experiments/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md)
+[THE_ENDPOINTS_ARE_A_DENSITY_LAW.md](../../experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md)
 ("The uniform law"), is here derived. The arc's registered guess for the engine
 was "an SU(2) ladder argument in F144's genre"; the actual engine is one level
 more elementary on the generic layer (a permutation orbit sum and a double

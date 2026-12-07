@@ -21,8 +21,8 @@ The gate is two-sided: it fires if a sector leaks, if its minimum |Re| is not th
 predicted floor, or if its flatness disagrees with the touching rule in EITHER
 direction. Swept over several (J, gamma) so no single lucky parameter passes it.
 
-Docs: experiments/CHAIN_GAP_SECTOR_DIAGNOSTIC.md (Finding 1),
-      experiments/SYMMETRY_CENSUS.md (off-diagonal sector rates),
+Docs: experiments/spectral/CHAIN_GAP_SECTOR_DIAGNOSTIC.md (Finding 1),
+      experiments/mirror/SYMMETRY_CENSUS.md (off-diagonal sector rates),
       docs/proofs/PROOF_ABSORPTION_THEOREM.md (Re = -2*gamma*<n_XY>).
 Output: simulations/results/offdiag_sector_floor.txt
 """

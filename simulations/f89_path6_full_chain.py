@@ -5,7 +5,7 @@ np.linalg.eig at this dim: ~12 GB RAM, ~30-60 min (often longer).
 
 Trivially satisfies the additive identity since m=1 → no subtraction term:
 S_(6)(t) = block contribution = full result. See
-`experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md` for context.
+`experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` for context.
 """
 
 from __future__ import annotations

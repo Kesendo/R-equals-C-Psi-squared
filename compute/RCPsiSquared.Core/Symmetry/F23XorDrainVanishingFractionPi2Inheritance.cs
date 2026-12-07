@@ -55,7 +55,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// sector: F4's kernel dimension for a connected chain, Π_c(|c|+1) over components
 /// (PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md), carried onto the −2Σγ eigenspace by
 /// F1 where F1 holds, and the same vectors directly under a uniform field; the table is in
-/// <c>experiments/N_INFINITY_PALINDROME.md</c>. Combined with the 4^N total it gives
+/// <c>experiments/mirror/N_INFINITY_PALINDROME.md</c>. Combined with the 4^N total it gives
 /// the closed form directly. Valid for any N under Z-dephasing on the
 /// XY/Heisenberg chain with every bond non-zero and every site dephased (γ_l > 0),
 /// whose count the N+1 is (a zero bond raises it to Π_c(|c|+1); a zero γ on one seat
@@ -66,7 +66,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// none (GLOSSARY, the −2Σγ row).</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F23 +
-/// <c>experiments/N_INFINITY_PALINDROME.md</c> +
+/// <c>experiments/mirror/N_INFINITY_PALINDROME.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs</c>
 /// (sibling).</para></summary>
@@ -138,7 +138,7 @@ public sealed class F23XorDrainVanishingFractionPi2Inheritance : Claim, IZ2AxisC
         : base("F23 XOR drain vanishing fraction: fraction(XOR) = (N+1)/4^N; 4 = a_{-1}; 4^N is Pi2OperatorSpaceMirror sibling; vanishes exponentially at macroscopic N",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F23 + " +
-               "experiments/N_INFINITY_PALINDROME.md + " +
+               "experiments/mirror/N_INFINITY_PALINDROME.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2OperatorSpaceMirrorClaim.cs")
     {

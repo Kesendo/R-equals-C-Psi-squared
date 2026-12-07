@@ -122,7 +122,7 @@ The 22 V-Effect-unbroken Hamiltonians at N=3 are not 22; they are 3 truly unbrok
 
 ---
 
-What breaks is Π's equation, and Π is written in one frame. A one-site turn that keeps the Z-dephasing mixes X with Y and leaves every Z where it is, while truly asks every string of H for an even number of Y and an even number of Z: a turn can change the first count, never the second. Three of the 19 carry no string with an odd number of Z: XY+YX, XY+ZZ and YX+ZZ, the three whose mirror in [the Klein routing of the two-term palindrome](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md) alternates between odd and even sites. With every second site turned by (X + Y)/√2 they are truly, XY+YX becoming XX+YY itself, and their mirror is Π turned. The other sixteen each carry an XZ, ZX, YZ or ZY term, and no such turn makes them truly: the size of M has a floor, set by those terms, that no such turn lowers. Their mirrors, built in the Klein routing note, are products of one-site maps too, but not Π seen from a frame of one-site turns that keep the Z-dephasing.
+What breaks is Π's equation, and Π is written in one frame. A one-site turn that keeps the Z-dephasing mixes X with Y and leaves every Z where it is, while truly asks every string of H for an even number of Y and an even number of Z: a turn can change the first count, never the second. Three of the 19 carry no string with an odd number of Z: XY+YX, XY+ZZ and YX+ZZ, the three whose mirror in [the Klein routing of the two-term palindrome](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md) alternates between odd and even sites. With every second site turned by (X + Y)/√2 they are truly, XY+YX becoming XX+YY itself, and their mirror is Π turned. The other sixteen each carry an XZ, ZX, YZ or ZY term, and no such turn makes them truly: the size of M has a floor, set by those terms, that no such turn lowers. Their mirrors, built in the Klein routing note, are products of one-site maps too, but not Π seen from a frame of one-site turns that keep the Z-dephasing.
 
 The hardware pair was one of the three. Soft XY+YX from |+−+⟩ is truly XX+YY from |+, −i, +⟩ on every reading the run took, in the Z-dephasing model that fits it, so its ⟨X₀Z₂⟩ of −0.62 (−0.72 in the circuit) measures where the middle qubit starts against the turn, not the break ([Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)).
 
@@ -134,9 +134,9 @@ The hardware pair was one of the three. Soft XY+YX from |+−+⟩ is truly XX+YY
 
 ## Pointers
 
-- [V-Effect Fine Structure](../experiments/V_EFFECT_FINE_STRUCTURE.md): the empirical 3/19/14 decomposition.
-- [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md): the original 14/22 finding, March 2026.
-- [Two-Term Palindrome, Klein Routing](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md): the explicit mirror of each of the 19.
+- [V-Effect Fine Structure](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md): the empirical 3/19/14 decomposition.
+- [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): the original 14/22 finding, March 2026.
+- [Two-Term Palindrome, Klein Routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md): the explicit mirror of each of the 19.
 - [the zero-immunity proof](../docs/proofs/PROOF_ZERO_IMMUNITY.md): the analytical (w=0, w=N) extreme-sector immunity that grounds the framework's strict test.
 - [Heisenberg Reloaded](../hypotheses/HEISENBERG_RELOADED.md): the level-stack picture.
 - [On the Painter Principle](ON_THE_PAINTER_PRINCIPLE.md): every painter from their spot. The framework is our spot; the soft break is what we see from it.

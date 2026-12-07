@@ -154,7 +154,7 @@ public class LatticeTests
                 }
     }
 
-    // the opening law (experiments/LATTICE_OPENING_LAW.md, found playing 2026-07-16): on the cat
+    // the opening law (experiments/mirror/LATTICE_OPENING_LAW.md, found playing 2026-07-16): on the cat
     // pair psi(theta) = cos|0..0> + sin|1..1>, the entry-wise distance between the e world and its
     // one-sided reading L has the closed form
     //     opening(t) = max(cos^2, sin^2) - cos*sin * e^(-2*Gamma*t),   Gamma = N*gamma (uniform),

@@ -162,7 +162,7 @@ of that bracket to a critical-damping or carrier parameter.
 
 - The regime axis and its anchors: [`Q_REGIME_ANCHORS`](../../docs/Q_REGIME_ANCHORS.md).
 - The carrier as the tick we cannot read from inside, only as Q.
-- Where coherence crosses ¼ and the angle dies: [`CRITICAL_SLOWING_AT_THE_CUSP`](../CRITICAL_SLOWING_AT_THE_CUSP.md).
+- Where coherence crosses ¼ and the angle dies: [`CRITICAL_SLOWING_AT_THE_CUSP`](../crossing/CRITICAL_SLOWING_AT_THE_CUSP.md).
 - The two ratios that came before this one tonight: the within-state popcount
   [ladder](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md), born under ¼ (its
   [block ceiling](../../docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md)); and the between-preparation

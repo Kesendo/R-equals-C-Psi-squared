@@ -71,6 +71,6 @@ a missing measurement: under a gamma PROFILE the block stays exactly
 closed, but diag(gamma) stops commuting with the block's Laplacian, so
 Q_k is no longer (frequency)/(2 gamma) with a common denominator. The
 frequencies move as well
-([Concentrator Optics](../../../experiments/CONCENTRATOR_OPTICS.md)
+([Concentrator Optics](../../../experiments/dynamics/CONCENTRATOR_OPTICS.md)
 Result 3). So the arcsine shape carries no prediction for
 sacrifice-zone design, which is a profile by construction.

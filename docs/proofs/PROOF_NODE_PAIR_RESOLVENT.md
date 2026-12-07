@@ -80,7 +80,7 @@ here and none is claimed.
 In the typed layer's Diagnostics half, `KPartnerSelectionRuleClaim` (Tier 1 derived,
 machine-exact N = 3…8) owns `⟨ψ_N|V_b|ψ_1⟩ = 0` for every bond defect: the same two-term bond
 matrix element §5 kills, in the lit sector, killed by the same staggering, and
-[ORTHOGONALITY_SELECTION_FAMILY](../../experiments/ORTHOGONALITY_SELECTION_FAMILY.md) is the
+[ORTHOGONALITY_SELECTION_FAMILY](../../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) is the
 repo's home for that genre. The Core half holds `SeatCutBlindnessClaim` (F157) and
 `AbsorptionTheoremClaim`. Also in the Diagnostics half, and also `Claim`s rather than witnesses,
 are `JDefectLightMigrationClaim`, which owns §8's rate-is-light identity at every defect value,
@@ -128,7 +128,7 @@ closes the same-baseline-energy iff for any zero-free Jacobi path with fixed dia
 New-root classification for arbitrary arms, the equality branch and the straddling mechanism remain open.
 `relaxation_scale_as_the_defect_vanishes` is retired beside it. **`docs/CAUGHT_ERRORS.md`** carries
 this work's own defects, appended the same day, and warned in advance against reading a
-characteristic polynomial as a statement about an eigenvector. **`experiments/THE_BLIND_SITE.md`**
+characteristic polynomial as a statement about an eigenvector. **`experiments/seats/THE_BLIND_SITE.md`**
 §"What is still open" asks whether the dissipator-killed operator space coincides with the
 stationary space; §8 answers **no** and also separates the invariant peripheral space from both.
 `hypotheses/`, `reflections/` and `recovered/` hold nothing that bears on the theorems; `review/`
@@ -207,7 +207,7 @@ is identically zero at a pair of nodes, so no limit is taken. For x > y exchange
 
 **Corollary A.** For any seat j and any mode blind to it, ⟨j|𝓡_k|j⟩ = 0. With (J3) this is two
 lines from the Cramer identity `χ(H struck at j)/χ(H) = [(xI − H)⁻¹]_{jj}` of
-[THE_SEAT_THAT_CUTS](../../experiments/THE_SEAT_THAT_CUTS.md), read at a blind energy.
+[THE_SEAT_THAT_CUTS](../../experiments/seats/THE_SEAT_THAT_CUTS.md), read at a blind energy.
 
 **Gates.** G1 certifies Theorem 1 on every node-node pair at N = 7, 9, 11, 13, exactly, by
 minimal polynomial over ℚ. G1b runs the same sum on node/non-node pairs, where it does not
@@ -429,7 +429,7 @@ reflection does commute with h, and at N = 5 every class is such a pair.
 
 ## 8. The peripheral algebra, and where the dyad picture is the rate
 
-This section answers an item [THE_BLIND_SITE](../../experiments/THE_BLIND_SITE.md) leaves open:
+This section answers an item [THE_BLIND_SITE](../../experiments/seats/THE_BLIND_SITE.md) leaves open:
 does the operator space killed by the dissipator alone coincide with the stationary space killed
 by the dissipator and commutator together? **No.** Three spaces must be kept separate. In the
 N = 2m+1 centre-watched (1,1) block at `ε=0`, write `L_D = γ(z⊗zᵀ−I)` for the dissipator

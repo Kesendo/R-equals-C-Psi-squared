@@ -18,7 +18,7 @@ Take a chain of qubits and dephase it *non-uniformly*: pile the noise onto one e
 there) and protect the interior (low γ everywhere else). The interior then sits at the fold. The
 improvement is large and has an analytic form: 360× at N=5, declining with N
 (139× at N=9, ~63× by N=15), measured against a smoothly graded "V-shaped" γ-profile
-([`experiments/RESONANT_RETURN.md`](../experiments/RESONANT_RETURN.md)). Label note (2026-07-05):
+([`experiments/gamma/RESONANT_RETURN.md`](../experiments/gamma/RESONANT_RETURN.md)). Label note (2026-07-05):
 that figure is PEAK CREATED nearest-neighbour MI (Sum-MI), a transport metric (the source maximizes
 Sum-MI, summed over adjacent pairs including the edge pair, so not purely interior); this
 paragraph's earlier "rings far longer than under uniform noise" was a lifetime reading the arc
@@ -106,9 +106,9 @@ proven. Reporting the refuted attempt is the point: it is why the surviving clai
 
 ## See also (repo-internal)
 
-- The mechanism and its evidence: [`experiments/RESONANT_RETURN.md`](../experiments/RESONANT_RETURN.md) (the analytic formula),
+- The mechanism and its evidence: [`experiments/gamma/RESONANT_RETURN.md`](../experiments/gamma/RESONANT_RETURN.md) (the analytic formula),
   [`experiments/hardware/IBM_CONCENTRATOR.md`](../experiments/hardware/IBM_CONCENTRATOR.md) (the hardware run), [`hypotheses/PROTEIN_AS_CONCENTRATOR.md`](../hypotheses/PROTEIN_AS_CONCENTRATOR.md) and
-  [`docs/WHAT_WE_FOUND.md`](WHAT_WE_FOUND.md) (concentration, not loss), [`experiments/RECEIVER_VS_GAMMA_SACRIFICE.md`](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md).
-- The refuted probe: [`simulations/star_hub_decoupled_survivor.py`](../simulations/star_hub_decoupled_survivor.py), and the sibling refutation it later joined, [`experiments/THE_HUB_KILLS_THE_HORIZON.md`](../experiments/THE_HUB_KILLS_THE_HORIZON.md) (the hub has no coherence horizon).
+  [`docs/WHAT_WE_FOUND.md`](WHAT_WE_FOUND.md) (concentration, not loss), [`experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md`](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md).
+- The refuted probe: [`simulations/star_hub_decoupled_survivor.py`](../simulations/star_hub_decoupled_survivor.py), and the sibling refutation it later joined, [`experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md`](../experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md) (the hub has no coherence horizon).
 - Adjacent: [`docs/historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md`](historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md), and the substrate-side sibling [`reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md`](../reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md) (the same inside/outside wall, reached from the carrier vector; names the typed `TwoReadingsClaim`).
 - The proven operator both readings rest on: the Absorption Theorem `Re(λ) = −2γ·⟨n_XY⟩` ([`AbsorptionTheoremClaim.cs`](../compute/RCPsiSquared.Core/Symmetry/AbsorptionTheoremClaim.cs), Tier 1 derived).

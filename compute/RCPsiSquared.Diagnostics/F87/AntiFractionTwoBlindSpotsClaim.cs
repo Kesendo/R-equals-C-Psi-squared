@@ -25,7 +25,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <para>Cross-axis connector, so <see cref="Z2Axis"/> = <see cref="Symmetry.Z2Axis.Klein2"/>; not a bit_b
 /// Claim needing a bit_a twin, so the twin slot is not applicable. Tier1Derived: follows from its two
 /// already-derived parents. Anchors: docs/ANALYTICAL_FORMULAS.md F83 + F89 + F115 +
-/// experiments/F115_OBSTRUCTION_DISTRIBUTION.md.</para></summary>
+/// experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md.</para></summary>
 public sealed class AntiFractionTwoBlindSpotsClaim : Claim, IZ2AxisClaim
 {
     public readonly record struct BatteryCase(string Name, string Detail, string Expected, string Actual)
@@ -45,7 +45,7 @@ public sealed class AntiFractionTwoBlindSpotsClaim : Claim, IZ2AxisClaim
         F89F87BreakPredictionFromF83 zeroEnd, AntiFractionObstructionOrthogonalityClaim halfEnd)
         : base("F83 anti-fraction has two blind spots: at 1/2 (r=0, diagonal cell) blind to the F115 hard/soft verdict, at 0 (HOdd^2=0) blind to Truly-vs-Soft (F89); each rescued by a finer probe, informative only in the interior",
                Tier.Tier1Derived,
-               "docs/ANALYTICAL_FORMULAS.md F83 + F89 + F115 + experiments/F115_OBSTRUCTION_DISTRIBUTION.md")
+               "docs/ANALYTICAL_FORMULAS.md F83 + F89 + F115 + experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md")
     {
         ZeroEndClaim = zeroEnd ?? throw new ArgumentNullException(nameof(zeroEnd));
         HalfEndClaim = halfEnd ?? throw new ArgumentNullException(nameof(halfEnd));

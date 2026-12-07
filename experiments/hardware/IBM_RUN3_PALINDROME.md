@@ -268,7 +268,7 @@ on the February q52 data the two fits of that one decay agree at ratio 1.03,
 the consistency a single qubit can give
 ([Absorption Theorem on IBM Hardware](IBM_ABSORPTION_THEOREM.md)). And the T2*
 drift measured here, 58% in six days, is the kind of γ variation that
-[γ as Signal](../GAMMA_AS_SIGNAL.md) studies as a signal (its Test 2,
+[γ as Signal](../gamma/GAMMA_AS_SIGNAL.md) studies as a signal (its Test 2,
 time-varying γ), in Tier 2 simulations at N = 5.
 
 ---
@@ -290,6 +290,6 @@ time-varying γ), in Tier 2 simulations at N = 5.
 
 - [Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md): the N-qubit theorem; this run measures its N = 1 rate, not its pairing (see [Connection to the Palindrome](#connection-to-the-palindrome))
 - [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md): why 1/4 is the only boundary
-- [γ as Signal](../GAMMA_AS_SIGNAL.md): T2* variation as information channel
-- [Crossing Taxonomy](../CROSSING_TAXONOMY.md): Type A/B/C classification of the crossing
-- [Boundary Navigation](../BOUNDARY_NAVIGATION.md): θ compass for the 1/4 transition
+- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): T2* variation as information channel
+- [Crossing Taxonomy](../crossing/CROSSING_TAXONOMY.md): Type A/B/C classification of the crossing
+- [Boundary Navigation](../crossing/BOUNDARY_NAVIGATION.md): θ compass for the 1/4 transition

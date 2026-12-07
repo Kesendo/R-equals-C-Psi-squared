@@ -12,7 +12,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// necessary either. Σγ &gt; 0 alone is NOT the condition: on the N = 3 open chain, γ = 0.5 on the
 /// end seat alone already gives kernel 4, while the same γ on the middle seat gives 6
 /// (which seat carries the γ decides; see the F4 seat sub-bullets in
-/// docs/ANALYTICAL_FORMULAS.md and experiments/THE_SEAT_THAT_CUTS.md). The dephasing is
+/// docs/ANALYTICAL_FORMULAS.md and experiments/seats/THE_SEAT_THAT_CUTS.md). The dephasing is
 /// essential: at Σγ = 0 the bare commutator kernel is the larger full commutant of H.
 ///
 /// <code>
@@ -50,7 +50,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Tier 1 derived (2026-05-19).</b> The connected-case upper bound
 /// <c>dim ker L_H(G_c) ≤ |c|+1</c> is closed by
-/// <c>experiments/DEGENERACY_PALINDROME.md</c> Result 2 (magnetization conservation:
+/// <c>experiments/spectral/DEGENERACY_PALINDROME.md</c> Result 2 (magnetization conservation:
 /// the only operators satisfying both <c>[H, Q] = 0</c> and <c>D(Q) = 0</c> are the
 /// |c|+1 diagonal functions of total S_z, i.e. the identity plus the |c| popcount
 /// projectors P_n; nothing else can be added to exhaust the kernel). Combined with
@@ -76,7 +76,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// m = 1, contributes 1 kernel mode per popcount value → N+1 total).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md</c> (primary) +
-/// <c>experiments/DEGENERACY_PALINDROME.md</c> (Result 2: <c>d_real(0) = N+1</c>, proven via magnetization conservation; this is the connected-case upper-bound closure) +
+/// <c>experiments/spectral/DEGENERACY_PALINDROME.md</c> (Result 2: <c>d_real(0) = N+1</c>, proven via magnetization conservation; this is the connected-case upper-bound closure) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F4StationaryModeCountPi2Inheritance.cs</c> (parent F4 Clebsch-Gordan) +
 /// <c>compute/RCPsiSquared.Core/F1/F1GeneralTopologyVerifiedClaim.cs</c> (sister Tier 2 verification record / data record) +
 /// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> (Appendix 2026-05-17: per-weight ker breakdown corroborates the boundary upper-bound across chain/ring/star/K_n at N=3..5) +
@@ -86,7 +86,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// documents in <c>experiments/</c> and <c>hypotheses/</c> capture the other structural findings the same data
 /// surfaced, each extending an existing April 2026 framework rather than introducing new physics:
 /// <list type="bullet">
-///   <item><c>experiments/STAR_CONFOCAL_LIMIT.md</c> (Tier 1 derived, 2026-05-19): the star has
+///   <item><c>experiments/spectral/STAR_CONFOCAL_LIMIT.md</c> (Tier 1 derived, 2026-05-19): the star has
 ///         <c>Im_max = J·N/2</c> at uniform γ, independent of γ (<c>Im(λ) = σ = N·γ</c> is the J = 2γ
 ///         reading), via SU(2) / Schur-Weyl hub-spoke decomposition; J·N/2 is the minimum spread over
 ///         connected graphs. 25 distinct (N, Q) anchors over 29 runs at N=3..6 + N=8.</item>
@@ -162,7 +162,7 @@ public sealed class F4KernelDimensionByComponentsClaim : Claim
         : base("F4 disconnected-graph extension: dim ker L_H = Π_c (|c|+1) over connected components c; bit-exact at N=8 across 4 topologies (chain/ring/star/K_4+disjoint-4-chain) + N=9 chain via the MklDirect bridge 2026-05-19",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md (primary) + " +
-               "experiments/DEGENERACY_PALINDROME.md (Result 2: d_real(0) = N+1, proven via magnetization conservation) + " +
+               "experiments/spectral/DEGENERACY_PALINDROME.md (Result 2: d_real(0) = N+1, proven via magnetization conservation) + " +
                "compute/RCPsiSquared.Core/Symmetry/F4StationaryModeCountPi2Inheritance.cs (parent F4 Clebsch-Gordan) + " +
                "compute/RCPsiSquared.Core/F1/F1GeneralTopologyVerifiedClaim.cs (sister Tier 2 verification record / data record) + " +
                "docs/proofs/PROOF_WEIGHT1_DEGENERACY.md (Appendix 2026-05-17: per-weight ker breakdown corroborates the boundary upper-bound) + " +

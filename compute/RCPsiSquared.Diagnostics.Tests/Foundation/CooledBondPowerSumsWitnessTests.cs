@@ -7,7 +7,7 @@ using Xunit;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live witness of <see cref="CooledBondPowerSumsClaim"/>
-/// (<c>experiments/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>): a chain and a ring of one class bond under loss
+/// (<c>experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md</c>): a chain and a ring of one class bond under loss
 /// alone, the odd power sums of 2L + c read exactly. Every comparison is exact.</summary>
 public class CooledBondPowerSumsWitnessTests
 {

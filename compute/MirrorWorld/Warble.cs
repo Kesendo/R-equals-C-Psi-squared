@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace MirrorWorld;
 
-// The warble (built 2026-08-31 beside experiments/THE_CRACKED_BELL.md, the bell-founder's word for the
+// The warble (built 2026-08-31 beside experiments/dynamics/THE_CRACKED_BELL.md, the bell-founder's word for the
 // beat of a cracked bell): crack the ring's wrap bond to J' = J(1-delta) (the walk-time knob strengthens
 // its bond, J(1+delta); the crack weakens -- mind the sign when porting delta) and the uniform ring's m <-> N-m
 // traveling-wave pairs, degenerate before the crack, split by the SAME 4*delta*J/N at every m TO FIRST
@@ -20,7 +20,7 @@ namespace MirrorWorld;
 // read but whether the dissipator on it is a SCALAR, and then only for reads whose times are
 // ZEROS: the (0,1) block's own beat deficit peaks at t = 1/(2*gamma), a time gamma sets
 // entirely. Why the walk-time step's clock survives on THIS block is not settled; see
-// experiments/THE_CRACKED_BELL.md, which withdrew the timescale answer it first gave.
+// experiments/dynamics/THE_CRACKED_BELL.md, which withdrew the timescale answer it first gave.
 // The same crack SOLVED, with no propagation and no eigensolver, is Crack (registry F160, 2026-09-01):
 // the split this beat rides is the distance between two roots of one curve, and the 0.9705 the clock
 // keeps at N=12, delta=0.1 is that curve's 0.971754 seen through the (1,1) block's own O(delta^2) read.

@@ -248,7 +248,7 @@ public sealed class LindbladBitBPiBreakMagnitude : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F113 + " +
                "docs/proofs/PROOF_F113_COEFFICIENT_DERIVATION.md + " +
-               "experiments/F113_BREAK_MAGNITUDE_FORMULA.md + " +
+               "experiments/mirror/F113_BREAK_MAGNITUDE_FORMULA.md + " +
                "simulations/f113_break_formula_derivation.py + " +
                "simulations/f113_coefficient_proof.py + " +
                "simulations/f113_lemma_c_step5_closure.py + " +

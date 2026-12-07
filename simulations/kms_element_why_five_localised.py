@@ -1,5 +1,5 @@
 """Why five, localised: where the fifth term of a thermal palindrome element is forced
-(experiments/THE_CUBE_SITE_BY_SITE.md, finding 1; the second route to ThermalElementLeastRankWitness.Localisation).
+(experiments/mirror/THE_CUBE_SITE_BY_SITE.md, finding 1; the second route to ThermalElementLeastRankWitness.Localisation).
 
 Setting as in kms_element_least_rank.py: two sites, H = J·(σ⁺σ⁻ + σ⁻σ⁺) with J = 1 (no ZZ), cooling |0><1| at
 γ↓ = (3, 2) and heating |1><0| at γ↑ = (1, 1), c = 7. The Z-corner bound reads 2 + 1 + 1 = 4 on the blocks of the first

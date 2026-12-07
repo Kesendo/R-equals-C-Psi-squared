@@ -33,7 +33,7 @@ H. This requires deeper rep-theory than the naive class-sum check.
 
 References:
 - PROOF_WEIGHT1_DEGENERACY § Appendix (2026-05-17): the K_3 N=3 anomaly + Step-5 derivation gap
-- experiments/WEIGHT2_KERNEL.md: the Trivial/Alternating/Mixed framework that today's K_3 finding extends to weight-1
+- experiments/spectral/WEIGHT2_KERNEL.md: the Trivial/Alternating/Mixed framework that today's K_3 finding extends to weight-1
 - f50_topology_anomaly_sweep.py: the empirical topology sweep that established the anomaly
 """
 from __future__ import annotations

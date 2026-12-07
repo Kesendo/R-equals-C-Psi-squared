@@ -18,7 +18,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// <para>PRE-COMMITTED CRITERIA: a count-change point at real q in [0.2, 3] whose AT-aware
 /// defective-anywhere reading on the raw (1,2) block is Defective is CLASSIFIED a defective locus;
 /// it is a certified seed where an exact certificate also reaches (N=5,7,9, the gcd-layer certificate
-/// of experiments/F89_BETA_EXOTIC_GENERICITY.md). The nine N=11 loci are classified and uncertified;
+/// of experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md). The nine N=11 loci are classified and uncertified;
 /// RealDefectiveSeedsTests recomputes that classification at every one of them.
 /// Diabolic tangencies (count changes that read semisimple) are reported, not counted. Coverage is the window, as always. Run:
 /// <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" --filter "Category=SEEDCENSUS"

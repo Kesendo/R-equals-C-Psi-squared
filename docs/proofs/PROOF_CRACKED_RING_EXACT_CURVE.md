@@ -36,9 +36,9 @@ exact-integer meeting of Theorem A is `CrackTests` on
 claim's own from-below tests are `CrackedRingExactCurveClaimTests` in
 `compute/RCPsiSquared.Core.Tests/`.
 **Builds on:**
-- [The Cracked Bell](../../experiments/THE_CRACKED_BELL.md) §The crack is exactly
+- [The Cracked Bell](../../experiments/dynamics/THE_CRACKED_BELL.md) §The crack is exactly
   solvable, where the curve was found from the matching condition and gated through an
-  eigensolver, and [Coupling Defect Walk-Time Step](../../experiments/COUPLING_DEFECT_WALK_TIME_STEP.md),
+  eigensolver, and [Coupling Defect Walk-Time Step](../../experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md),
   which has carried the transmission amplitude of the same bond since 2026-07-12 and
   since 2026-08-31 states the join. This file supplies the determinant route, which the
   pages did not have, and the derivations the registry entry could only name.
@@ -59,7 +59,7 @@ claim's own from-below tests are `CrackedRingExactCurveClaimTests` in
 - [F2b](../ANALYTICAL_FORMULAS.md) for the open chain's comb and its two virtual
   sites, [F65](../ANALYTICAL_FORMULAS.md) for the endpoint rate comb that Theorem G
   meets, [F129](../ANALYTICAL_FORMULAS.md) for the comb law that Theorem G is then
-  applied to in [The Comb on the Road](../../experiments/THE_COMB_ON_THE_ROAD.md).
+  applied to in [The Comb on the Road](../../experiments/spectral/THE_COMB_ON_THE_ROAD.md).
 
 <!-- STAGE 0 SWEEP RECORD (for us, not for the reader: hidden on GitHub, read by every session, agent and hook)
 
@@ -129,7 +129,7 @@ evening before and adding what a record auditor then found missing from it
   No cracked or warble-shaped arc. `the_forced_and_the_met` NextStep (1) asks for the
   comb test on exactly this curve's u = 0 end and recorded, until this change, that none
   of the five comb laws had been run on the road; that item is taken up in
-  [The Comb on the Road](../../experiments/THE_COMB_ON_THE_ROAD.md), not here, and the
+  [The Comb on the Road](../../experiments/spectral/THE_COMB_ON_THE_ROAD.md), not here, and the
   same change rewrites the arc's item.
 - **[`docs/GLOSSARY.md`](../GLOSSARY.md).** No entry for the object, none for *comb*,
   none for *crack*; *Band* is spent in a pre-registration sense that this file's *band*
@@ -294,7 +294,7 @@ over 1050 (N, δ) points and said so (*"measured rather than proved"*, a clause 
 now reads as history), and the page now
 reads *"nothing here proved it for every N and δ"*. The factorization proves it, and it
 is what makes the labelling of the road's levels by descending energy the same as their
-continuation from u = 0, which [The Comb on the Road](../../experiments/THE_COMB_ON_THE_ROAD.md)
+continuation from u = 0, which [The Comb on the Road](../../experiments/spectral/THE_COMB_ON_THE_ROAD.md)
 rests on. The factorization was found by a review lens on 2026-09-02, not by the writer,
 and the prefactor step that makes it a proof by a second lens the same day: the first
 written version inferred simplicity of A's zeros from their coinciding with a reflection
@@ -503,7 +503,7 @@ cos((N+1)θ) = (−1)^k substituted); the typed claim's test meets the closed fo
 finite difference of the polynomial's roots at u = 1e-3 and 1e-4 by a decade law. What
 Theorem G is then good for, F129's collisions moving
 along the road by the signed F65 sums, is the subject of
-[The Comb on the Road](../../experiments/THE_COMB_ON_THE_ROAD.md).
+[The Comb on the Road](../../experiments/spectral/THE_COMB_ON_THE_ROAD.md).
 
 ## (i) The gates, in one table
 

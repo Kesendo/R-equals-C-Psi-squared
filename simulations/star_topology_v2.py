@@ -4,7 +4,7 @@ STAR TOPOLOGY v2: RK4 Integration
 Fixes Euler-stepping artifacts (purity > 1.0).
 Runs key experiments from v1, validates qualitative findings.
 
-See: experiments/STAR_TOPOLOGY_OBSERVERS.md
+See: experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md
 """
 import numpy as np
 

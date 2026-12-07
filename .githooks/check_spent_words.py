@@ -105,7 +105,7 @@ DISPLACED = {
               "expressive: 'total noise' is a SCALAR, so it can say the budget lever and "
               "cannot say the assignment lever, which is a spatial pattern. That is not a "
               "search inconvenience; it is how the March 2026 Sigma-gamma confound happened "
-              "(experiments/GAMMA_CONTROL.md; docs/CAUGHT_ERRORS.md 2026-08-23 entry). "
+              "(experiments/gamma/GAMMA_CONTROL.md; docs/CAUGHT_ERRORS.md 2026-08-23 entry). "
               "Legitimate uses remain: hardware pages meeting IBM's vocabulary, and "
               "genuinely external stochastic perturbation that is not gamma."),
 }

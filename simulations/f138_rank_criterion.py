@@ -683,7 +683,7 @@ def gate5_canonical():
     print('## Gate 5: the canonical configuration, where the repo already '
           'held BOTH numbers')
     print()
-    print('  experiments/DEGENERACY_PALINDROME.md Result 2 records N+1')
+    print('  experiments/spectral/DEGENERACY_PALINDROME.md Result 2 records N+1')
     print('  conserved quantities at Re = 0 and N+1 XOR sector modes at the')
     print('  far end, and calls the map between them bijective. Those are')
     print('  exactly dim ker L and dim ker(L+2*sigma). The criterion says the')

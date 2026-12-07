@@ -1,7 +1,7 @@
 # PROOF: the mixed-space reflection law, or why the parity halves cannot hear each other
 
 *2026-08-15. Closes the first open item of
-[THE_ENDPOINTS_ARE_A_DENSITY_LAW](../../experiments/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md)
+[THE_ENDPOINTS_ARE_A_DENSITY_LAW](../../experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md)
 (the arc `compressed_density_laws`, NextStep 1): the 91 parity-mixed ad_H
 eigenspaces at N = 8, Δ = 0 satisfy C_l = 0 although the symmetry argument leaves
 their cross block free. That was a LAW, measured and underived. It is now a
@@ -72,9 +72,9 @@ R ψ_k = (−1)^(k+1) ψ_k (measured and derived in
 `review/OBC_SINE_BASIS_FINDINGS.md`).
 `experiments/`: the endpoint note holds the measured law, the census (91 mixed
 spaces: 20 of 59 on (1,3), 21 of 83 on (1,4), 50 of 143 on (2,4)) and the open
-item; `experiments/SLOW_MODE_R_PARITY.md` holds the operator-space product rule
+item; `experiments/spectral/SLOW_MODE_R_PARITY.md` holds the operator-space product rule
 "R-parity of σ_(a,b) is the product ε_a·ε_b" and the diagonal action of R on
-Bogoliubov modes; `experiments/F89_SEED_EXISTENCE_REDUCTION.md` Lemma 3 holds the
+Bogoliubov modes; `experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md` Lemma 3 holds the
 mode-triple reflection sign, the p = 3 case of the product rule proved below in
 general. `fw.Confirmations`: nothing (no hardware content). `docs/GLOSSARY.md`:
 nothing for the mixed/scalar split. `docs/CAUGHT_ERRORS.md`: the standing shapes
@@ -119,7 +119,7 @@ it stops.
 ## §2 The Slater pair eigenbasis
 
 At Δ = 0 the chain is free-fermionic (Jordan-Wigner; the route the repo already
-owns: `experiments/N10_BLOCK_SPECTRUM_PUSH.md`, `JwSlaterPairBasis` in
+owns: `experiments/spectral/N10_BLOCK_SPECTRUM_PUSH.md`, `JwSlaterPairBasis` in
 Core/BlockSpectrum/JordanWigner, PROOF_SCALAR_COUNT's Symbols block). The p-particle sector
 is diagonalized by the Slater states |A⟩ = b†_{k₁}···b†_{k_p}|0⟩ over p-subsets
 A ⊂ {1..M−1}, E_A = Σ_{k∈A} ε_k, and the block operator

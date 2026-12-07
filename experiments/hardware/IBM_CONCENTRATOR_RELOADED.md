@@ -101,7 +101,7 @@ device background. The far-sink leakage is 4th-order tiny here
 (scouting slope(E) ≈ −0.0003/step, far below every noise term), so its
 verdict is a null-consistency readout, not an expected detection. The kindred repo anchor stays correctly typed: the
 concentrator/uniform Q_max ratio 4.9× at N = 5 ([concentrator
-optics](../CONCENTRATOR_OPTICS.md), Result 1) is a matched-budget slow-mode
+optics](../dynamics/CONCENTRATOR_OPTICS.md), Result 1) is a matched-budget slow-mode
 quality factor, a different quantity; it motivates, it does not predict.
 
 ## 3. Instruments: three arms, one payload, one interleaved job
@@ -585,7 +585,7 @@ chronologically. The state gated by the NEXT review round is this one
   reckoning that specified this run
 - [The absorption theorem proof](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md),
   the exact anchor
-- [Concentrator optics](../CONCENTRATOR_OPTICS.md), the kindred matched-budget
+- [Concentrator optics](../dynamics/CONCENTRATOR_OPTICS.md), the kindred matched-budget
   Q_max anchor
 - [The parked DD adapter](../../docs/outbound/SELECTIVE_DECOUPLING_SELECTION_RULE.md),
   whose S2-specific un-park prerequisite this run is

@@ -194,7 +194,7 @@ F94's canonical lens (|0+0+⟩ N=4 Heisenberg ring + Z-dephasing, pair (0, 2)) g
 
 This (+8, −4, −4, 0) signature characterizes the "canonical symmetric" configuration. Empirically ([`simulations/f94_topology_visibility_probe.py`](../../simulations/f94_topology_visibility_probe.py), 2026-05-17):
 
-- **K_4 (full graph at N=4) gives the same signature, exactly**: F94 is blind to the diagonal bonds (0,2) and (1,3): the swaps 0↔2 and 1↔3 are symmetries of the ring and of the uniform dissipator, and |0+0+⟩ is invariant under both, so ρ(t) commutes with both swaps at all times and the two extra Heisenberg bonds, each a swap plus a constant, act on it trivially. The whole state is the same on both graphs, which [Orphaned Results](../../experiments/ORPHANED_RESULTS.md) §2b meets in the concurrence book (on ring and complete graph alike, the best pair (1,3) peaks at CΨ = 0.201). This blindness is the diagnostic's robustness: F94 reads (+8, −4, −4, 0) for ring or K_4 equivalently.
+- **K_4 (full graph at N=4) gives the same signature, exactly**: F94 is blind to the diagonal bonds (0,2) and (1,3): the swaps 0↔2 and 1↔3 are symmetries of the ring and of the uniform dissipator, and |0+0+⟩ is invariant under both, so ρ(t) commutes with both swaps at all times and the two extra Heisenberg bonds, each a swap plus a constant, act on it trivially. The whole state is the same on both graphs, which [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) §2b meets in the concurrence book (on ring and complete graph alike, the best pair (1,3) peaks at CΨ = 0.201). This blindness is the diagnostic's robustness: F94 reads (+8, −4, −4, 0) for ring or K_4 equivalently.
 - **Chain gives (+5, −4, −1, 0)**: the chain breaks the 0 ↔ 2 reflection that ring and K_4 share, and the |10⟩ outcome moves from −4 to −1. The K_4 vs chain difference is +3 at |00⟩, 0 at |01⟩, −3 at |10⟩, 0 at |11⟩, a topology-asymmetry signature.
 - **Asymmetric initial states** (|++00⟩, |10+0⟩): F94 shifts in antisymmetric patterns between bit-flip-paired outcomes. The K_4 vs ring shift becomes visible: |++00⟩ pair (0,2) gives (0, −3, +3, 0) K_4 − Ring difference, |10+0⟩ pair (0,1) gives (−1, 0, +1, 0).
 
@@ -233,7 +233,7 @@ of the named N=4 ring calculation, and its typed claim is parentless.
 - Q-K invariance test: [`simulations/born_rule_carrier_Q_sweep.py`](../../simulations/born_rule_carrier_Q_sweep.py)
 - 2D (Q, K) map: [`simulations/born_rule_delta_QK_map.py`](../../simulations/born_rule_delta_QK_map.py)
 - Companion reflection (the path): [`reflections/ON_HOW_FOUR_THIRDS_APPEARED.md`](../../reflections/ON_HOW_FOUR_THIRDS_APPEARED.md)
-- Born-rule precursors (Februar/April 2026): [`experiments/BORN_RULE_MIRROR.md`](../../experiments/BORN_RULE_MIRROR.md), [`experiments/BORN_RULE_SHADOW.md`](../../experiments/BORN_RULE_SHADOW.md)
+- Born-rule precursors (Februar/April 2026): [`experiments/foundations/BORN_RULE_MIRROR.md`](../../experiments/foundations/BORN_RULE_MIRROR.md), [`experiments/foundations/BORN_RULE_SHADOW.md`](../../experiments/foundations/BORN_RULE_SHADOW.md)
 - F-formula registry entry: [`docs/ANALYTICAL_FORMULAS.md`](../ANALYTICAL_FORMULAS.md) F94
 - Sibling state-specific closed-form F-claims: F25 (Bell+ CΨ), F60 (GHZ pair-CΨ), F62 (W-state pair-CΨ)
 - Historical Q/K sweep: useful as a scale check inside the same N=4 ring setup,

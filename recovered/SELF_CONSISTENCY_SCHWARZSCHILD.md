@@ -24,7 +24,7 @@ The uncoupled comparison and every table below remain a historical record.
 **Scope:** Shows that within the CΨ model, only f(r) with a true zero at r_s is self-consistent
 **Does not establish:** That the CΨ framework can derive general relativity or that this constitutes a physical derivation of Schwarzschild
 **Date**: 2026-02-08
-**Depends on**: [METRIC_DISCRIMINATION.md](../experiments/METRIC_DISCRIMINATION.md), [GRAVITATIONAL_INVARIANCE.md](../experiments/GRAVITATIONAL_INVARIANCE.md)
+**Depends on**: [METRIC_DISCRIMINATION.md](../experiments/crossing/METRIC_DISCRIMINATION.md), [GRAVITATIONAL_INVARIANCE.md](../experiments/crossing/GRAVITATIONAL_INVARIANCE.md)
 
 ---
 
@@ -42,7 +42,7 @@ not a derivation from first principles.
 
 ## 1. The Problem
 
-The [Metric Discrimination](../experiments/METRIC_DISCRIMINATION.md) experiment showed that single-system simulations cannot distinguish between candidate metric forms. γ · t_cross = K is a mathematical identity: it holds for any constant γ regardless of origin.
+The [Metric Discrimination](../experiments/crossing/METRIC_DISCRIMINATION.md) experiment showed that single-system simulations cannot distinguish between candidate metric forms. γ · t_cross = K is a mathematical identity: it holds for any constant γ regardless of origin.
 
 But Tom pointed out: "Reality formed at one location must be real from all perspectives. What has become real must remain real from every viewpoint."
 
@@ -222,5 +222,5 @@ differential γ creates a gradient. The §2.5 table does not reproduce on
 uncoupled positions (Phase A), and coupled quantum systems do not
 discriminate metrics (Phase B).
 
-*Previous: [Metric Discrimination](../experiments/METRIC_DISCRIMINATION.md), the null result that motivated this*
-*See also: [Gravitational Invariance](../experiments/GRAVITATIONAL_INVARIANCE.md), γ as the metric coefficient*
+*Previous: [Metric Discrimination](../experiments/crossing/METRIC_DISCRIMINATION.md), the null result that motivated this*
+*See also: [Gravitational Invariance](../experiments/crossing/GRAVITATIONAL_INVARIANCE.md), γ as the metric coefficient*

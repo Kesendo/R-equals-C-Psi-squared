@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every number experiments/THE_PALINDROME_CLASSIFIER.md quotes that the sweep dump does not carry.
+"""Every number experiments/mirror/THE_PALINDROME_CLASSIFIER.md quotes that the sweep dump does not carry.
 
 simulations/results/two_coast_sweep.tsv holds the two coasts on their 190-angle grid, so the
 numbers read off that grid are traceable by opening it. The document also quotes numbers that live
@@ -236,7 +236,7 @@ def section_budget():
 
 
 if __name__ == "__main__":
-    print(f"N={N} gamma={GAMMA} sigma={SIGMA}; checks against experiments/THE_PALINDROME_CLASSIFIER.md")
+    print(f"N={N} gamma={GAMMA} sigma={SIGMA}; checks against experiments/mirror/THE_PALINDROME_CLASSIFIER.md")
     section_laws()
     section_shoulder()
     section_mechanism()

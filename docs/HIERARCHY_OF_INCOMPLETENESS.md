@@ -10,7 +10,7 @@ magnetism macroscopic mirroring, R=CPsi2 hierarchy incompleteness -->
 **Status:** Philosophical (Tier 5), with Level 0 grounded in Tier 1 algebra
 **Date:** January 3, 2026
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Qubit Necessity](QUBIT_NECESSITY.md), [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md)
+**Depends on:** [Qubit Necessity](QUBIT_NECESSITY.md), [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -221,7 +221,7 @@ The hierarchy describes a pattern: incompleteness at level N enables
 level N+1. But what is the *mechanism*? How does the qubit's C = 0.5
 actually generate higher-level structure?
 
-We read the answer in the [V-Effect](../experiments/V_EFFECT_PALINDROME.md),
+We read the answer in the [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md),
 one of the most striking results of this project. The handover itself
 no calculation has yet derived.
 
@@ -509,6 +509,6 @@ d = 2 alone. The rest is our reading:
 
 ---
 *See also: [Internal and External Observers](historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md), the two kinds of C*
-*See also: [Mathematical Findings](../experiments/MATHEMATICAL_FINDINGS.md), C = 0.5 as optimal observer*
+*See also: [Mathematical Findings](../experiments/foundations/MATHEMATICAL_FINDINGS.md), C = 0.5 as optimal observer*
 *See also: [The Qubit as Necessary Foundation](QUBIT_NECESSITY.md), the algebraic proof*
-*See also: [V-Effect Palindrome](../experiments/V_EFFECT_PALINDROME.md), the finite census we read as the handover*
+*See also: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), the finite census we read as the handover*

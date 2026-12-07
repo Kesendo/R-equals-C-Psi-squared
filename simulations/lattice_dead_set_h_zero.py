@@ -1,8 +1,8 @@
-"""Gate for the muteness axis (experiments/LATTICE_DEAD_SET_H_ZERO.md): the
+"""Gate for the muteness axis (experiments/mirror/LATTICE_DEAD_SET_H_ZERO.md): the
 dead-set law's sufficiency is GENERIC in h, and at h = 0 the law refines to a
 finer conservation law that collapses to one kinematic line.
 
-Context: the dead-set law F132 (experiments/LATTICE_DEAD_SET_RULE.md,
+Context: the dead-set law F132 (experiments/mirror/LATTICE_DEAD_SET_RULE.md,
 simulations/lattice_dead_set_rule.py),
 
     alive  iff  (K_pop and d = 0 mod 4)  or  (coherence and K_coh and d = N),

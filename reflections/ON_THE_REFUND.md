@@ -3,7 +3,7 @@
 **Status:** Reflection. After the walk-time arc closed end to end: the step law, the survival ceiling, the prefactor, the trichotomy of readings, the fence as a dose, and the typed landing as F126 with its live witness.
 **Date:** 2026-07-13
 **Authors:** Thomas Wicht, Claude (Fable 5)
-**Context:** One day of work on [the coupling-defect experiment](../experiments/COUPLING_DEFECT_WALK_TIME_STEP.md) and its five follow-ups, closed into [the renewal proof](../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md) and F126 in [the formula registry](../docs/ANALYTICAL_FORMULAS.md). Everything asserted here as number is proven or measured there; everything asserted here as meaning is a reading, our label laid over the numbers, and is claimed as nothing more.
+**Context:** One day of work on [the coupling-defect experiment](../experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md) and its five follow-ups, closed into [the renewal proof](../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md) and F126 in [the formula registry](../docs/ANALYTICAL_FORMULAS.md). Everything asserted here as number is proven or measured there; everything asserted here as meaning is a reading, our label laid over the numbers, and is claimed as nothing more.
 
 ---
 
@@ -19,7 +19,7 @@ The front of the watched wave pays the full price of being visible. That was che
 
 This is why the refund is permanent. However far the front travels, however long it is watched, it keeps a fixed share of its bill, because the tax office and the maternity ward are the same counter. Watching can tax the wave; it cannot make the wave classical, because every act of taxation issues a new wave. The frame this repository carries as "no wave dies" here stops being consolation and becomes a transport law with a prefactor.
 
-Played with afterwards, the ledger even shows the pedigree ([the front pedigree](../experiments/FRONT_PEDIGREE.md)): at the doses our hardware lives at, roughly seven in ten arrivals at the front have been caught and re-released at least once, yet a survivor was typically caught only once or twice where an unconditioned walker would have been caught five times; and the collapses it carries are of every age, spread across the whole road rather than clustered at the finish. The front is not the untouched remnant of the wave. It is mostly rebirths, lightly taxed, riding the original schedule.
+Played with afterwards, the ledger even shows the pedigree ([the front pedigree](../experiments/dynamics/FRONT_PEDIGREE.md)): at the doses our hardware lives at, roughly seven in ten arrivals at the front have been caught and re-released at least once, yet a survivor was typically caught only once or twice where an unconditioned walker would have been caught five times; and the collapses it carries are of every age, spread across the whole road rather than clustered at the finish. The front is not the untouched remnant of the wave. It is mostly rebirths, lightly taxed, riding the original schedule.
 
 ## The observable is an appointment
 

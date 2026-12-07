@@ -1,6 +1,6 @@
 """Gate-first: the CRACKED BELL, the ring's wrap-bond crack read in the time domain.
 
-Verifier for experiments/THE_CRACKED_BELL.md (2026-08-31). The object: XY ring,
+Verifier for experiments/dynamics/THE_CRACKED_BELL.md (2026-08-31). The object: XY ring,
 H = (J/2) Sum (XX+YY), uniform Z-dephasing gamma per site, wrap bond cracked to
 J' = J*(1-delta). Convention: the hopping book of PROOF_RING_GAP_DOMINANCE.md,
 single-excitation block H_se = J*A (A = ring adjacency), J = 1 throughout. This is

@@ -1,5 +1,5 @@
 """Walk-time step, the two named-open items resolved (follow-up to
-cone_defect_arrival.py; see experiments/COUPLING_DEFECT_WALK_TIME_STEP.md).
+cone_defect_arrival.py; see experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md).
 
 The original experiment landed the first-order step law -delta/(2J) and named two
 residuals open. This script pins both, reusing the same single-excitation engine

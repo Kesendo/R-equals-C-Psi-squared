@@ -1,7 +1,7 @@
 """The spin-3/2 nucleus as a key: the sixteen string rates as a linear code of the three spectral densities,
-read back, and the densities read back to the motion (experiments/THE_NUCLEUS_AS_A_KEY.md).
+read back, and the densities read back to the motion (experiments/nmr/THE_NUCLEUS_AS_A_KEY.md).
 
-At zero splitting and offset the sixteen strings of experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md are the
+At zero splitting and offset the sixteen strings of experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md are the
 dissipator's eigenoperators, each decaying at twice the summed rate of the jumps ZZ, ZX, ZY, XI, YI (rates
 3J0/2, 3J1/2, 3J1/2, 3J2/2, 3J2/2) it anticommutes with. This script
   1. builds the 16 x 3 integer generator G (rate = G @ (J0, J1, J2)), checks it against the page's rate table,

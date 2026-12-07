@@ -622,7 +622,7 @@ def test_f47_coordinate_shape_is_not_intrinsic_curvature():
 # The one-dimensional Bures path coefficient g_path(CPsi) and its coordinate-shape
 # second derivative, per host: (phrases the host states, curvature labels it must not use).
 F47_HOSTS = {
-    "experiments/COCKPIT_UNIVERSALITY.md": (
+    "experiments/dynamics/COCKPIT_UNIVERSALITY.md": (
         ("Bures path-metric coefficient", "coordinate-shape second derivative", "not Gaussian or intrinsic curvature"),
         ("Bures curvature", "curvature grows with system size"),
     ),
@@ -640,7 +640,7 @@ F47_HOSTS = {
         ("Bures path-metric coefficient", "coordinate-shape second derivative"),
         ("Gaussian curvature",),
     ),
-    "experiments/INFORMATION_GEOMETRY.md": (
+    "experiments/crossing/INFORMATION_GEOMETRY.md": (
         ("Bures path-metric coefficient", "coordinate-shape second derivative", "not a curvature"),
         ("Gaussian curvature", "hyperbolic"),
     ),
@@ -726,7 +726,7 @@ def test_bures_geodesic_holds_for_the_commuting_bell_family_and_fails_where_h_mo
 # The geodesic and susceptibility labels INFORMATION_GEOMETRY once carried: a one-dimensional
 # geodesic equation that holds for any monotone curve, and d2CPsi/dgamma2 called a Fisher
 # susceptibility. Each host must not say either again.
-GEODESIC_HOSTS = ("experiments/INFORMATION_GEOMETRY.md", "simulations/information_geometry.py",
+GEODESIC_HOSTS = ("experiments/crossing/INFORMATION_GEOMETRY.md", "simulations/information_geometry.py",
                   "simulations/results/information_geometry.txt")
 GEODESIC_STALE = ("approximately geodesic", "geodesic deviation", "Fisher susceptibility")
 

@@ -1,7 +1,7 @@
 """The assembly (D), made symbolic: (U+ - U-) * (n/2)^3 = cross_form(a; b), given D1-D4.
 
 THE STATEMENT. The object-identification bridge of the twinning proof
-(experiments/F89_SEED_EXISTENCE_REDUCTION.md; registered as F127 in docs/ANALYTICAL_FORMULAS.md):
+(experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md; registered as F127 in docs/ANALYTICAL_FORMULAS.md):
 the discrete Gram difference of the -6-rung Slater lifts equals the six-angle cross form,
 
     (U+ - U-) * (n/2)^3  =  cross_form(a; b),   a_i = k_i*theta, b_j = l_j*theta, theta = pi/n,

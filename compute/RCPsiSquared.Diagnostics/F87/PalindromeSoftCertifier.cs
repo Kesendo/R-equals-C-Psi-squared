@@ -72,7 +72,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// 6 to 4 step), and IXI+IIY+YII, IYI+IIX+XII route via a site-varying product of single-site crossover
 /// maps, certified by <see cref="CertifyBySingleSiteField"/> (the 4 to 2 step). The arc completes
 /// 6 → 4 → 2 → 0: within the k=3 sliding-window soft family no case needs a non-local mirror, see
-/// experiments/CEILING_FOUR_NONLOCAL_CASES.md. What remains is coverage/scalability (soft cases whose
+/// experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. What remains is coverage/scalability (soft cases whose
 /// routers sit outside the scalable strategies), not locality; NotCertified still does not imply
 /// not-soft.</para>
 ///

@@ -79,8 +79,8 @@ convention.
 See: [Uniqueness Proof](UNIQUENESS_PROOF.md),
 [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 [Proof Roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md),
-[Why the Sum](../../experiments/WHY_THE_SUM.md),
-[Standing Wave: Two Observers](../../experiments/STANDING_WAVE_TWO_OBSERVERS.md)
+[Why the Sum](../../experiments/foundations/WHY_THE_SUM.md),
+[Standing Wave: Two Observers](../../experiments/foundations/STANDING_WAVE_TWO_OBSERVERS.md)
 
 ---
 
@@ -122,7 +122,7 @@ A PARTIAL palindrome survives at d>2 with a closed-form ceiling
 of the disagreement count; live witness `inspect --root qudit`).
 
 See: [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md),
-[Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md),
+[Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md),
 [Qubit Necessity](../QUBIT_NECESSITY.md)
 
 ---
@@ -175,7 +175,7 @@ C(f)f/3=1/4. Each book has three finite crossings and two never bridges;
 these are scalar-response classes, not physical observers or measurements.
 F14's constant K belongs to a fixed readout on a Hamiltonian-dead Bell-like
 trajectory during a gamma sweep. The old 13.5% ratio gloss is not a general
-observer law; [Observer-Gravity](../../experiments/OBSERVER_GRAVITY_BRIDGE.md)
+observer law; [Observer-Gravity](../../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md)
 owns the exact concurrence-family scope and the
 [two-book producer](../../simulations/crossing_taxonomy_books.py) owns the finite values.
 
@@ -202,10 +202,10 @@ real fixed points in the R = CΨ² iteration.
 
 See: [Uniqueness Proof](UNIQUENESS_PROOF.md),
 [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md),
-[When Psi Matters](../../experiments/WHEN_PSI_MATTERS.md),
-[Observer-Dependent Crossing](../../experiments/OBSERVER_DEPENDENT_CROSSING.md),
+[When Psi Matters](../../experiments/crossing/WHEN_PSI_MATTERS.md),
+[Observer-Dependent Crossing](../../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md),
 [Fixed Point Shadow](../../experiments/hardware/FIXED_POINT_SHADOW.md),
-[Simulation Evidence](../../experiments/SIMULATION_EVIDENCE.md),
+[Simulation Evidence](../../experiments/crossing/SIMULATION_EVIDENCE.md),
 [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py)
 
 ---
@@ -266,7 +266,7 @@ beats the DE optimizer by 80% and computes in 3 seconds instead of 90
 minutes. C#-validated results: 360x vs V-shape (N=5), 180x (N=7), 139x
 (N=9). These factors are peak created summed nearest-neighbour MI, a
 TRANSPORT metric in the ε→0 simulation ideal; on hardware the gain is
-~2-3× (label note in [Resonant Return](../../experiments/RESONANT_RETURN.md)).
+~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 The ENAQT literature (Environment-Assisted Quantum Transport, Plenio & Huelga 2008+) achieves 2-3x with
 uniform dephasing. Nobody optimizes spatial dephasing profiles. Edge
 sacrifice beats center sacrifice by 2.2x because edge qubits have
@@ -278,9 +278,9 @@ Tested with both |+⟩⊗N and Bell initial states; Sum-MI decays
 monotonically for all profiles. Spatial contrast (mode 2), not temporal
 modulation, is the mechanism.
 
-See: [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md),
-[γ Control](../../experiments/GAMMA_CONTROL.md),
-[Resonant Return](../../experiments/RESONANT_RETURN.md)
+See: [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md),
+[γ Control](../../experiments/gamma/GAMMA_CONTROL.md),
+[Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)
 
 ---
 
@@ -316,7 +316,7 @@ the ring-(0,2) tables of Dynamic Entanglement are February QuTiP runs read
 with a pairwise correlation bridge, in which they reproduce under exact
 propagation; in this concurrence book that pair does not cross
 (reproduction note in
-[Dynamic Entanglement](../../experiments/DYNAMIC_ENTANGLEMENT.md)).
+[Dynamic Entanglement](../../experiments/crossing/DYNAMIC_ENTANGLEMENT.md)).
 
 **Three regimes in the named scan.** (1) Some preparations started above ¼ and crossed downward.
 (2) Some started below and crossed upward under H in the sampled J/γ range. (3) Some stayed below throughout
@@ -335,11 +335,11 @@ orders as Tier-1 closed forms on exactly this lens:
 [F94](../ANALYTICAL_FORMULAS.md) (dominant outcome) and
 [F96](../ANALYTICAL_FORMULAS.md) (subdominant slopes).
 
-See: [Universal Quantum Lifetime](../../experiments/UNIVERSAL_QUANTUM_LIFETIME.md),
-[Coherence Density](../../experiments/COHERENCE_DENSITY.md),
-[Dynamic Entanglement](../../experiments/DYNAMIC_ENTANGLEMENT.md),
-[Minimum Crossing Energy](../../experiments/MINIMUM_CROSSING_ENERGY.md),
-[Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md)
+See: [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md),
+[Coherence Density](../../experiments/crossing/COHERENCE_DENSITY.md),
+[Dynamic Entanglement](../../experiments/crossing/DYNAMIC_ENTANGLEMENT.md),
+[Minimum Crossing Energy](../../experiments/crossing/MINIMUM_CROSSING_ENERGY.md),
+[Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md)
 
 ---
 
@@ -385,16 +385,16 @@ leaves ρ_A completely unchanged while the global purity drops (C: 1.0 → 0.5).
 Where CΨ lands depends on the Ψ book: with this page's Ψ = l₁(ρ)/(d−1) it
 falls from 1/3 to 0, the classical side; with Ψ the largest eigenvalue of
 ρ_A, the convention of
-[No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md), it falls
+[No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md), it falls
 from 0.500 to 0.250, onto ¼.
 The regime change is real but invisible locally. Bridge protocol permanently closed for J=0.
 
-See: [Orphaned Results](../../experiments/ORPHANED_RESULTS.md),
-[Bridge Fingerprints](../../experiments/BRIDGE_FINGERPRINTS.md),
-[Phase Transport (What's Inside the Windows)](../../experiments/WHATS_INSIDE_THE_WINDOWS.md),
-[No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md),
-[Star Topology Observers](../../experiments/STAR_TOPOLOGY_OBSERVERS.md),
-[Bridge Closure](../../experiments/BRIDGE_CLOSURE.md)
+See: [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md),
+[Bridge Fingerprints](../../experiments/crossing/BRIDGE_FINGERPRINTS.md),
+[Phase Transport (What's Inside the Windows)](../../experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md),
+[No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md),
+[Star Topology Observers](../../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md),
+[Bridge Closure](../../experiments/crossing/BRIDGE_CLOSURE.md)
 
 ---
 
@@ -414,7 +414,7 @@ at t=4.00 gives about +84.0%. Nominal 0.78/stage (4.68 total) executes as
 0.75/stage (4.50 total). Statistic-attached exposure is 2.200 versus 2.17125;
 at equal t=4.50 the passive exposure would instead be 2.475. No matched-time
 or matched-dose comparison, MI bound, isolated staging benefit, optimization,
-or palindrome timing follows. See [the protocol](../../experiments/RELAY_PROTOCOL.md).
+or palindrome timing follows. See [the protocol](../../experiments/dynamics/RELAY_PROTOCOL.md).
 
 **V-shape γ gradient.** [0.01, 0.03, 0.05, 0.03, 0.01]: about +6% at
 matched Σγ; the March +124% compared arms with different total dephasing
@@ -435,11 +435,11 @@ threshold timing, push/pull selection, clocked relay, sacrifice-zone.
 optimal for QST through palindromic channels. No custom encoding scheme
 improved transfer fidelity.
 
-See: [Relay Protocol](../../experiments/RELAY_PROTOCOL.md),
-[Gamma Control](../../experiments/GAMMA_CONTROL.md),
-[Scaling Curve](../../experiments/SCALING_CURVE.md),
-[Optimal QST Encoding](../../experiments/OPTIMAL_QST_ENCODING.md),
-[Receiver vs γ-Sacrifice](../../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md);
+See: [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md),
+[Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md),
+[Scaling Curve](../../experiments/dynamics/SCALING_CURVE.md),
+[Optimal QST Encoding](../../experiments/dynamics/OPTIMAL_QST_ENCODING.md),
+[Receiver vs γ-Sacrifice](../../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md);
 main README Section 6 (engineering consequences; the F67 receiver menu is Rule 2 there).
 
 ---
@@ -484,31 +484,31 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | Crossing cubic root | b = 0.4239 | b³ + b = ½, Cardano (§6 writes the same root as x) |
 | Bell+/Z final stay-below crossing dose K_final,Z (N=2) | 0.03735 | [F-registry](../ANALYTICAL_FORMULAS.md) (t_cross · γ; 0.747 · 0.05 at γ=0.05) |
 | IBM deviation | 1.9% | [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md) |
-| Pauli weight correlation | r = 0.976 | [XOR Space](../../experiments/XOR_SPACE.md) |
-| Best QST fidelity | F = 0.888 | [QST Bridge](../../experiments/QST_BRIDGE.md) |
-| Relay finite unmatched-endpoint MI ratio | about +84.0% from 0.131700/0.071576; not an isolated benefit | [Relay Protocol](../../experiments/RELAY_PROTOCOL.md) |
-| V-shape improvement (matched Σγ) | ~+6% | [Gamma Control](../../experiments/GAMMA_CONTROL.md) (the March +124% was a Σγ confound) |
-| DD M+Recv improvement | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/GAMMA_CONTROL.md) |
+| Pauli weight correlation | r = 0.976 | [XOR Space](../../experiments/spectral/XOR_SPACE.md) |
+| Best QST fidelity | F = 0.888 | [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md) |
+| Relay finite unmatched-endpoint MI ratio | about +84.0% from 0.131700/0.071576; not an isolated benefit | [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md) |
+| V-shape improvement (matched Σγ) | ~+6% | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) (the March +124% was a Σγ confound) |
+| DD M+Recv improvement | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) |
 | N=8 eigenvalues (100% paired) | 65,536 | [block spectra](../../simulations/results/f1_n8_n9_metrics/) (RCPsiSquared.Core; the default C# Compute suite scores only the 54,118-rate oscillatory subset) |
 | Mediator bridge error | 1.41e-13 | [mediator_bridge.py](../../simulations/mediator_bridge.py) |
-| γ channel capacity (N=5, 1%) | 15.5 bits | [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md) |
-| SVD information modes | 5 | [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md) |
-| γ optimization factor (combined) | 21.5× | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md) |
-| Universal lifetime fraction | t*/T₂ = 0.858 | [Universal Quantum Lifetime](../../experiments/UNIVERSAL_QUANTUM_LIFETIME.md) |
-| Bell+ entanglement penalty | ~8% of min(T₂) | [Universal Quantum Lifetime](../../experiments/UNIVERSAL_QUANTUM_LIFETIME.md) |
-| Product states crossing on ring | 150/256 (59%) | [Orphaned Results](../../experiments/ORPHANED_RESULTS.md) |
-| Born rule Hamiltonian dominance | ~97% | [Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md) |
-| SVD mode 2 vs V-shape (N=5) | 10.2x | [Resonant Return](../../experiments/RESONANT_RETURN.md) |
-| DE optimizer vs V-shape (N=7) | 100x | [Resonant Return](../../experiments/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=5)** | **360x** | [Resonant Return](../../experiments/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=7)** | **180x** | [Resonant Return](../../experiments/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=9)** | **139x** | [Resonant Return](../../experiments/RESONANT_RETURN.md) |
+| γ channel capacity (N=5, 1%) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| SVD information modes | 5 | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| γ optimization factor (combined) | 21.5× | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| Universal lifetime fraction | t*/T₂ = 0.858 | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |
+| Bell+ entanglement penalty | ~8% of min(T₂) | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |
+| Product states crossing on ring | 150/256 (59%) | [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) |
+| Born rule Hamiltonian dominance | ~97% | [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md) |
+| SVD mode 2 vs V-shape (N=5) | 10.2x | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| DE optimizer vs V-shape (N=7) | 100x | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| **Formula vs V-shape (N=5)** | **360x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| **Formula vs V-shape (N=7)** | **180x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| **Formula vs V-shape (N=9)** | **139x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
 | C# RK4 speedup vs Python expm (N=7) | 5,900x | [RCPsiSquared.Propagate](../../compute/RCPsiSquared.Propagate/) |
 | GHZ analytical match | max delta = 2.08e-17 | [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py) |
 
 The SVD-mode/optimizer/formula factors (10.2x through 360x) are peak created
 summed nearest-neighbour MI, a transport metric in the ε→0 simulation ideal;
-hardware shows ~2-3× (label note in [Resonant Return](../../experiments/RESONANT_RETURN.md)).
+hardware shows ~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 
 ---
 
@@ -525,38 +525,38 @@ hardware shows ~2-3× (label note in [Resonant Return](../../experiments/RESONAN
 - [The Bridge Was Always Open](../THE_BRIDGE_WAS_ALWAYS_OPEN.md)
 
 ### Key experiments
-- [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md)
-- [γ Control](../../experiments/GAMMA_CONTROL.md)
+- [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md)
+- [γ Control](../../experiments/gamma/GAMMA_CONTROL.md)
 - [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md)
-- [Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md)
-- [Universal Quantum Lifetime](../../experiments/UNIVERSAL_QUANTUM_LIFETIME.md)
-- [Coherence Density](../../experiments/COHERENCE_DENSITY.md)
-- [Dynamic Entanglement](../../experiments/DYNAMIC_ENTANGLEMENT.md)
-- [Born Rule Mirror](../../experiments/BORN_RULE_MIRROR.md)
-- [Orphaned Results](../../experiments/ORPHANED_RESULTS.md)
-- [Bridge Fingerprints](../../experiments/BRIDGE_FINGERPRINTS.md)
-- [Phase Transport (Windows)](../../experiments/WHATS_INSIDE_THE_WINDOWS.md)
-- [When Psi Matters](../../experiments/WHEN_PSI_MATTERS.md)
-- [Observer-Dependent Crossing](../../experiments/OBSERVER_DEPENDENT_CROSSING.md)
-- [No-Signalling Boundary](../../experiments/NO_SIGNALLING_BOUNDARY.md)
-- [Star Topology Observers](../../experiments/STAR_TOPOLOGY_OBSERVERS.md)
-- [Bridge Closure](../../experiments/BRIDGE_CLOSURE.md)
-- [Relay Protocol](../../experiments/RELAY_PROTOCOL.md)
-- [Scaling Curve](../../experiments/SCALING_CURVE.md)
-- [Standing Wave Analysis](../../experiments/STANDING_WAVE_ANALYSIS.md)
-- [Optimal QST Encoding](../../experiments/OPTIMAL_QST_ENCODING.md)
-- [Resonant Return](../../experiments/RESONANT_RETURN.md)
+- [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md)
+- [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md)
+- [Coherence Density](../../experiments/crossing/COHERENCE_DENSITY.md)
+- [Dynamic Entanglement](../../experiments/crossing/DYNAMIC_ENTANGLEMENT.md)
+- [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md)
+- [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md)
+- [Bridge Fingerprints](../../experiments/crossing/BRIDGE_FINGERPRINTS.md)
+- [Phase Transport (Windows)](../../experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md)
+- [When Psi Matters](../../experiments/crossing/WHEN_PSI_MATTERS.md)
+- [Observer-Dependent Crossing](../../experiments/crossing/OBSERVER_DEPENDENT_CROSSING.md)
+- [No-Signalling Boundary](../../experiments/crossing/NO_SIGNALLING_BOUNDARY.md)
+- [Star Topology Observers](../../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
+- [Bridge Closure](../../experiments/crossing/BRIDGE_CLOSURE.md)
+- [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md)
+- [Scaling Curve](../../experiments/dynamics/SCALING_CURVE.md)
+- [Standing Wave Analysis](../../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)
+- [Optimal QST Encoding](../../experiments/dynamics/OPTIMAL_QST_ENCODING.md)
+- [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)
 
 ### Absorbed/fallen experiments (results used above)
 - [Fixed Point Shadow](../../experiments/hardware/FIXED_POINT_SHADOW.md) (the boundary reading closed on Q52's own record: the coherence kept turning through the crossing, and the late direction is not the fixed point's; its late component is a static offset with the pattern of a measurement (SPAM) offset, mechanism open; the March records establish Q102's detuning)
-- [Simulation Evidence](../../experiments/SIMULATION_EVIDENCE.md) (CΨ > ¼ under active H)
-- [Why the Sum](../../experiments/WHY_THE_SUM.md) (sum vs product formulation)
-- [Standing Wave Two Observers](../../experiments/STANDING_WAVE_TWO_OBSERVERS.md) (two-observer metaphor)
-- [Decoherence Relativity](../../experiments/DECOHERENCE_RELATIVITY.md) (fixed-bridge, Hamiltonian-dead Bell+ gamma sweep; gravity fallen)
-- [Metric Discrimination](../../experiments/METRIC_DISCRIMINATION.md) (null result; gravity fallen)
-- [Observer-Gravity Bridge](../../experiments/OBSERVER_GRAVITY_BRIDGE.md) (interval shift; gravity fallen)
-- [QKD Eavesdropping Forensics](../../experiments/QKD_EAVESDROPPING_FORENSICS.md) (Pauli math; QKD application fallen)
-- [Dyad Experiment](../../experiments/DYAD_EXPERIMENT.md) (Tier 4 agent historical)
+- [Simulation Evidence](../../experiments/crossing/SIMULATION_EVIDENCE.md) (CΨ > ¼ under active H)
+- [Why the Sum](../../experiments/foundations/WHY_THE_SUM.md) (sum vs product formulation)
+- [Standing Wave Two Observers](../../experiments/foundations/STANDING_WAVE_TWO_OBSERVERS.md) (two-observer metaphor)
+- [Decoherence Relativity](../../experiments/crossing/DECOHERENCE_RELATIVITY.md) (fixed-bridge, Hamiltonian-dead Bell+ gamma sweep; gravity fallen)
+- [Metric Discrimination](../../experiments/crossing/METRIC_DISCRIMINATION.md) (null result; gravity fallen)
+- [Observer-Gravity Bridge](../../experiments/crossing/OBSERVER_GRAVITY_BRIDGE.md) (interval shift; gravity fallen)
+- [QKD Eavesdropping Forensics](../../experiments/crossing/QKD_EAVESDROPPING_FORENSICS.md) (Pauli math; QKD application fallen)
+- [Dyad Experiment](../../experiments/foundations/DYAD_EXPERIMENT.md) (Tier 4 agent historical)
 
 ### Hypotheses
 - [Bridge Protocol](../../hypotheses/BRIDGE_PROTOCOL.md) (closed: J=0 dead, J>0 standard coupling)

@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// at ODD N the reflection-fixed central site makes dim(even) − dim(odd) = (N−1)/2 ≠ 0, forbidding the
 /// cross-pairing, so each sector is self-conjugate and carries real eigenvalues that can cross semisimply
 /// (the real-q diabolic). These tests pin that structure live, including the reproduction of the known
-/// N=7/N=9 diabolics in the R-even sector. The witness for experiments/F89_PATH_K_DIABOLIC.md.</summary>
+/// N=7/N=9 diabolics in the R-even sector. The witness for experiments/spectral/F89_PATH_K_DIABOLIC.md.</summary>
 public class DiabolicReflectionParityWitnessTests
 {
     [Theory]

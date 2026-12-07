@@ -9,7 +9,7 @@ using Mat = RCPsiSquared.Core.Numerics.Cyclotomic24[,];
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The experiment in strings, live: the section of that name in
-/// <c>experiments/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c> (F167), read for one spin 3/2 in Souza et al.'s labelling
+/// <c>experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md</c> (F167), read for one spin 3/2 in Souza et al.'s labelling
 /// |3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ = |00⟩, |01⟩, |10⟩, |11⟩ (the first bit high), exactly over ℚ(ζ₂₄)
 /// (<see cref="Cyclotomic24"/>: i, √2, √3 and every phase that is a multiple of 15°), the spin operators built from the
 /// spin formula first (the turn about z from I_z) and the generator taken from the shared builder in Core. A child of
@@ -37,7 +37,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <c>LetterCube</c>'s reading of a one-site jump on the page and run by neither. The verifier's phases π/5 and π/7 lie
 /// in no field here; the witness reads the 24 phases instead.</para>
 ///
-/// <para>A thirteenth gate is <c>experiments/SODIUM_ONE_POOL_OR_MORE.md</c>'s: one pool's ratio 4/3 of the longitudinal to
+/// <para>A thirteenth gate is <c>experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md</c>'s: one pool's ratio 4/3 of the longitudinal to
 /// the transverse triple-quantum amplitude, each over its own single quantum, read as that page's coefficient count, one
 /// pathway each, through squared norms compared in the field (at 90° they are rational, where the norms are not), at 90°
 /// (the factors also at 60°, as their control) and, for the ratio, at 30°, 60°, 120° and 150°; that page's Part 8 holds each count at 90° and their ratio at every angle strictly between 0°

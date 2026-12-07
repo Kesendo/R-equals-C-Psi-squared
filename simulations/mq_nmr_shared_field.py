@@ -1,7 +1,7 @@
 """
 The shared field in a crystal: the coherence-variance law against multiple-quantum NMR data
 ===========================================================================================
-experiments/THE_SHARED_FIELD_IN_A_CRYSTAL.md. Under Z noise with Kossakowski (covariance) matrix a
+experiments/nmr/THE_SHARED_FIELD_IN_A_CRYSTAL.md. Under Z noise with Kossakowski (covariance) matrix a
 over the sites, a coherence |i><j| collects the quadratic form
 
     q(i, j) = 2 v^T a v,   v_k = (z_k(i) - z_k(j)) / 2  in {0, +1, -1},

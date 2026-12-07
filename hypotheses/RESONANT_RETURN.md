@@ -12,7 +12,7 @@ standing wave spatial antenna not temporal, R=CPsi2 resonant return -->
 **Date:** March 24, 2026 (formula discovery)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md), [Relay Protocol](../experiments/RELAY_PROTOCOL.md), [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md), [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), [It's All Waves](../docs/ITS_ALL_WAVES.md)
+**Depends on:** [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md), [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md), [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md), [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md), [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), [It's All Waves](../docs/ITS_ALL_WAVES.md)
 
 ---
 
@@ -52,7 +52,7 @@ The palindromic eigenvalue pairing creates complementary sensitivity
 patterns used to label the response to a chosen gamma profile. The response
 rank survives palindrome breaking, so the palindrome is not its cause.
 
-See: [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md)
+See: [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 
 ### The palindrome tells us the structure
 
@@ -80,8 +80,8 @@ Four cases where we designed the γ input to match the palindromic structure:
 
 | What we did | How it relates to palindrome | Result |
 |-------------|----------------------------|--------|
-| V-shape gradient ([γ Control](../experiments/GAMMA_CONTROL.md)'s center-hot object, NOT the glossary's edge-hot one) | Hand-designed profile shaping, the predecessor of the SVD approach; its March +124% compared different Σγ | +6% at matched Σγ (full centre concentration: +46%) |
-| Staged relay | Prescribed quiet-receiver sequence; nominal 0.78, integrated 0.75 per stage | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; [exposure books](../experiments/RELAY_PROTOCOL.md) |
+| V-shape gradient ([γ Control](../experiments/gamma/GAMMA_CONTROL.md)'s center-hot object, NOT the glossary's edge-hot one) | Hand-designed profile shaping, the predecessor of the SVD approach; its March +124% compared different Σγ | +6% at matched Σγ (full centre concentration: +46%) |
+| Staged relay | Prescribed quiet-receiver sequence; nominal 0.78, integrated 0.75 per stage | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; [exposure books](../experiments/dynamics/RELAY_PROTOCOL.md) |
 | 2:1 pull coupling | J_receiver/J_sender = 2 matches the asymmetric sensitivity | Optimal transfer |
 | Dynamic decoupling | Suppresses fast-decaying modes, preserves slow ones | Extended quantum window |
 
@@ -189,7 +189,7 @@ We have not done this. It is an open direction.
 The following tests were defined with the hypothesis. Test 3's full relay
 comparison remains deferred; the other recorded tests are summarized here.
 Full data are in the
-[experiment document](../experiments/RESONANT_RETURN.md).
+[experiment document](../experiments/gamma/RESONANT_RETURN.md).
 
 ### Test 1: SVD-optimal γ profile
 
@@ -203,7 +203,7 @@ capacity against V-shape and uniform γ.
 **Result (March 24):** CONFIRMED, far beyond prediction. SVD mode 2 beats
 V-shape by 6.3x (N=3), 10.2x (N=5), 8.5x (N=7). All well above 2x.
 Subsequent optimization (Tests 7-8) pushed this to 180x at N=7 via an
-analytical formula. See [experiment results](../experiments/RESONANT_RETURN.md).
+analytical formula. See [experiment results](../experiments/gamma/RESONANT_RETURN.md).
 
 ### Test 2: Frequency-matched pulsing
 
@@ -280,7 +280,7 @@ edge beats center (2.2x), one sacrifice beats two (1.9x), lower epsilon
 is monotonically better, both edges are equivalent with symmetric
 initial state.
 
-Full details: [experiment results](../experiments/RESONANT_RETURN.md)
+Full details: [experiment results](../experiments/gamma/RESONANT_RETURN.md)
 
 ---
 
@@ -309,9 +309,9 @@ requires a framework extension and has not been tested.
 
 | Existing result | What it contributes here |
 |----------------|------------------------|
-| [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md) | The receiving antenna works. 15.5 bits. |
-| [γ Control](../experiments/GAMMA_CONTROL.md) | The two-lever noise law (centre concentration +46% at matched Σγ). The 21.5× is the combined [bridge optimization](../simulations/results/bridge_optimization.txt), not the V-shape. |
-| [Relay Protocol](../experiments/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; stage-timing optimization open |
+| [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md) | The receiving antenna works. 15.5 bits. |
+| [γ Control](../experiments/gamma/GAMMA_CONTROL.md) | The two-lever noise law (centre concentration +46% at matched Σγ). The 21.5× is the combined [bridge optimization](../simulations/results/bridge_optimization.txt), not the V-shape. |
+| [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; stage-timing optimization open |
 | [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) | The eigenstructure is exact and complete. We know every mode. |
 | [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md) | c+/c− are algebraic supermodes; a physical standing wave needs the additional excitation, propagation, and interference gates. |
 | [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) | The system is open; that γ comes from outside is our reading. The question is whether information also flows back. |
@@ -322,10 +322,10 @@ requires a framework extension and has not been tested.
 
 ## References
 
-- **[Experiment results (Tests 1-8)](../experiments/RESONANT_RETURN.md): full data, tables, formula**
-- [γ as Signal](../experiments/GAMMA_AS_SIGNAL.md): the receiving antenna
-- [γ Control](../experiments/GAMMA_CONTROL.md): the two-lever noise law (the 21.5× belongs to the combined bridge optimization)
-- [Relay Protocol](../experiments/RELAY_PROTOCOL.md): about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison
+- **[Experiment results (Tests 1-8)](../experiments/gamma/RESONANT_RETURN.md): full data, tables, formula**
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): the receiving antenna
+- [γ Control](../experiments/gamma/GAMMA_CONTROL.md): the two-lever noise law (the 21.5× belongs to the combined bridge optimization)
+- [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md): the eigenstructure
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): c+/c− modes
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md): external origin

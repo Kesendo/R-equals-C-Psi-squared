@@ -76,7 +76,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Relationship to the star saturation.</b> The star topology saturates
 /// the analogous bound <c>Im_max(star, N, J) = J·N/2</c> via a parallel hub-spoke
-/// Casimir construction (see <c>experiments/STAR_CONFOCAL_LIMIT.md</c>). Ring N=4
+/// Casimir construction (see <c>experiments/spectral/STAR_CONFOCAL_LIMIT.md</c>). Ring N=4
 /// carries 50% more imaginary spread than star N=4 (3/4 vs 1/2 prefactor), and the
 /// two sit at the two ends of one range: J·N/2 is the MINIMUM of ΔE_max over
 /// connected graphs with the star its unique minimiser (F147, searched exhaustively
@@ -97,7 +97,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// rather than computes: BOTH parity branches asserted, the ln 2 limit gated as the π²/12 conformal
 /// finite-size law rather than as a threshold, F148's attainment certified at every N of the ladder,
 /// and c₆, c₈, c₁₀ as the largest roots of their integer minimal polynomials) +
-/// <c>experiments/STAR_CONFOCAL_LIMIT.md</c> (sister bound via the same Casimir technique) +
+/// <c>experiments/spectral/STAR_CONFOCAL_LIMIT.md</c> (sister bound via the same Casimir technique) +
 /// <c>compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs</c> (parent F1, the master under which
 /// the Liouvillian eigenmode construction lives) +
 /// the six <c>simulations/results/q_sweep_anchor/ring_N4_Q*.json</c> data files.</para>
@@ -197,7 +197,7 @@ public sealed class RingN4DihedralLockClaim : Claim
                "simulations/ring_dihedral_lock_limit.py (ladder gate: both parity branches, the " +
                "π²/12 finite-size law for the ln 2 limit, F148 attainment certified at N=4..16 even " +
                "and 5..13 odd, c₆/c₈/c₁₀ as largest roots of their minimal polynomials) + " +
-               "experiments/STAR_CONFOCAL_LIMIT.md (sister bound via the same Casimir technique) + " +
+               "experiments/spectral/STAR_CONFOCAL_LIMIT.md (sister bound via the same Casimir technique) + " +
                "compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs (parent F1) + " +
                "simulations/results/q_sweep_anchor/ring_N4_Q{0.5,1.0,1.5,1.7321,2.0,2.5}.json (6 anchors)")
     { }

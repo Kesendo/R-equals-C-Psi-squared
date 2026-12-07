@@ -360,7 +360,7 @@ constructed matrices and molecular calculations are separate model results.
 **Evidence types:** Observed IBM entries are hardware measurements;
 predicted entries remain proposals for tests. Neural F36/F37
 are conditional algebra with constructed computational examples; the
-[connectome support test](../NEURAL_GAMMA_CAVITY.md) is null for the proposed
+[connectome support test](../substrates/NEURAL_GAMMA_CAVITY.md) is null for the proposed
 biological landing. The [neural frequency census](../../docs/neural/V_EFFECT_NEURAL.md)
 has an open mechanism. Molecular entries are model calculations. None of
 these substitutions extends what the IBM experiments measured.
@@ -382,7 +382,7 @@ under its Hamiltonian and dephasing assumptions. The
 [neural proof](../../docs/neural/proofs/PROOF_PALINDROME_NEURAL.md) owns F36/F37
 under both scalar-diagonal and effective-weight conditions. Its constructed
 examples test that algebra, not biological neural circuits or IBM hardware.
-The [full connectome support obstruction](../NEURAL_GAMMA_CAVITY.md) prevents
+The [full connectome support obstruction](../substrates/NEURAL_GAMMA_CAVITY.md) prevents
 that model from furnishing a biological example. A molecular-model result
 likewise does not substitute for a hardware spectral measurement.
 

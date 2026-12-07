@@ -60,7 +60,7 @@ with the watcher ratios r_k = Δ_jk/Δ_S. The trichotomy is the arithmetic of th
 - **any r_k an odd integer** → β_j = 0 → **I = 0 exactly**: the witness is blind (the leaf law's erasure, as a parity);
 - **otherwise** → 0 < I < 1, the generic in-between (e.g. r = 3/2: β = √2/2, I = 1 − h₂((2+√2)/4) = 0.399124).
 
-The leaf law ([the experiment record](../../experiments/QUANTUM_DARWINISM_POINTER_DOOR.md)) is the empty-product case N(j)∖{S} = ∅. Uniform coupling makes every r_k = 1, odd: that is why, uniformly, only leaves record.
+The leaf law ([the experiment record](../../experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md)) is the empty-product case N(j)∖{S} = ∅. Uniform coupling makes every r_k = 1, odd: that is why, uniformly, only leaves record.
 
 **Signed-coherence corollary (the record returns rotated).** Proposition 1's third-site
 factor is the signed real cosine, not its magnitude: j's conditional coherence carries the
@@ -123,7 +123,7 @@ All statements gated in [`simulations/qd_pointer_opt.py`](../../simulations/qd_p
 
 Three empty-session review rounds (referee + record auditor + mathematician; then a fresh referee + fresh auditor; then a closing fresh reviewer) drove the statements to this scope; every reviewer-found number was verified from below before a fix landed (among them: the t_opt/MI split, the plaquette's anti-pointer channel, the triangle hypothesis).
 
-The sightings that led here (leaf law, shared-dresser exclusion, transport ≠ broadcast, γ as collector) are recorded in [experiments/QUANTUM_DARWINISM_POINTER_DOOR.md](../../experiments/QUANTUM_DARWINISM_POINTER_DOOR.md).
+The sightings that led here (leaf law, shared-dresser exclusion, transport ≠ broadcast, γ as collector) are recorded in [experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md](../../experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md).
 
 ## Where this sits
 

@@ -194,7 +194,7 @@ public sealed class PalindromeComplementConnectionClaim : Claim
                "docs/ANALYTICAL_FORMULAS.md (F165, the index entry) + " +
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (F158, section (f10)) + " +
                "docs/ANALYTICAL_FORMULAS.md (F138, whose converse holds exactly in three classes) + " +
-               "experiments/THE_PALINDROME_AS_A_COLOURING.md (the colouring rule and the frame theorem)")
+               "experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md (the colouring rule and the frame theorem)")
     {
         TwoEndCount = twoEndCount ?? throw new ArgumentNullException(nameof(twoEndCount));
     }

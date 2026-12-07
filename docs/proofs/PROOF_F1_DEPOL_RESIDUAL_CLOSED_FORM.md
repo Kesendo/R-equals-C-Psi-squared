@@ -45,11 +45,11 @@ Three structural facts follow immediately and are verified to machine precision:
   See [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md) (the "Conjugation Operator Π" section). On the full Pauli string Π is the tensor product of per-site rules with phases multiplied. Π is unitary, order-4: Π² is diagonal with eigenvalue (−1)^{Σ_l bit_b(α_l)} on the string σ_α (see [F81](PROOF_F81_PI_CONJUGATION_OF_M.md) Step 1).
 - **Depolarizing dissipator** uses the standard isotropic-Pauli convention. The per-site channel is
       D_{depol, l}(ρ) = (γ_l / 3) · Σ_{P ∈ {X, Y, Z}} (P_l ρ P_l − ρ).
-  Equivalently in jump-operator form (used by `lindbladian_general`): three Lindblad operators per site, c_{l, P} = √(γ_l/3) · P_l for P ∈ {X, Y, Z}; D[c]ρ = c ρ c† − ½{c†c, ρ} reduces to (γ_l/3) · (P_l ρ P_l − ρ) since each P is Hermitian and squares to I. Same normalization as F5 in [Why Depolarizing Noise Breaks the Palindrome](../../experiments/DEPOLARIZING_PALINDROME.md).
+  Equivalently in jump-operator form (used by `lindbladian_general`): three Lindblad operators per site, c_{l, P} = √(γ_l/3) · P_l for P ∈ {X, Y, Z}; D[c]ρ = c ρ c† − ½{c†c, ρ} reduces to (γ_l/3) · (P_l ρ P_l − ρ) since each P is Hermitian and squares to I. Same normalization as F5 in [Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md).
 
 ## Empirical anchor (motivation, observed earlier)
 
-[F5](../ANALYTICAL_FORMULAS.md#f5-depolarizing-error-tier-1-proven) records the extreme pair-sum shortfall for the depolarizing channel, at least `(2/3) · Σ_l γ_l` and exactly that when ad_H has an eigenvector among the operators traceless on every site ([Why Depolarizing Noise Breaks the Palindrome](../../experiments/DEPOLARIZING_PALINDROME.md)). In the centered diagonal residual (2/3)·Σγ is the spectral norm, for every H. The Frobenius norm derived here is a different diagnostic of the same split, not a trace projection of the bare residual. The earlier `F1OpenQuestions` item "depolarizing noise: residual scaling" is closed by this document, promoting the entry to the Tier-1-derived [`F1DepolResidualClosedForm`](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs) claim on `F1KnowledgeBase`.
+[F5](../ANALYTICAL_FORMULAS.md#f5-depolarizing-error-tier-1-proven) records the extreme pair-sum shortfall for the depolarizing channel, at least `(2/3) · Σ_l γ_l` and exactly that when ad_H has an eigenvector among the operators traceless on every site ([Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)). In the centered diagonal residual (2/3)·Σγ is the spectral norm, for every H. The Frobenius norm derived here is a different diagnostic of the same split, not a trace projection of the bare residual. The earlier `F1OpenQuestions` item "depolarizing noise: residual scaling" is closed by this document, promoting the entry to the Tier-1-derived [`F1DepolResidualClosedForm`](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs) claim on `F1KnowledgeBase`.
 
 ## Proof
 
@@ -66,7 +66,7 @@ In the single-qubit orthonormal Pauli basis (I, X, Y, Z), the depolarizing dissi
 
 (Take γ = 1 for the closed-form derivation; the formula will be γ²-homogeneous in the per-site contribution and γ_l γ_{l′}-bilinear in the cross-site contribution.)
 
-The depolarizing dissipator is **Pauli-basis-diagonal**: each non-identity Pauli decays uniformly at rate 4γ/3, the identity is immune. This is the canonical "isotropic Pauli channel" structure ([Why Depolarizing Noise Breaks the Palindrome](../../experiments/DEPOLARIZING_PALINDROME.md) §2: "the 1:3 split").
+The depolarizing dissipator is **Pauli-basis-diagonal**: each non-identity Pauli decays uniformly at rate 4γ/3, the identity is immune. This is the canonical "isotropic Pauli channel" structure ([Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md) §2: "the 1:3 split").
 
 ### Step 2: Π conjugation on the per-site Pauli-basis matrix
 
@@ -203,7 +203,7 @@ The closed form makes the centered F1 depol-block residual a quantitative, **Ham
 ### Repository entries
 
 - **F1 palindrome equation** ([`docs/ANALYTICAL_FORMULAS.md` F1](../ANALYTICAL_FORMULAS.md#f1-palindrome-equation-tier-1-proven), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)): the underlying Π·L·Π⁻¹ + L + 2Σγ·I = 0 identity for Z-dephasing.
-- **F5 depolarizing error** ([`docs/ANALYTICAL_FORMULAS.md` F5](../ANALYTICAL_FORMULAS.md), [Why Depolarizing Noise Breaks the Palindrome](../../experiments/DEPOLARIZING_PALINDROME.md)): the extreme pair-sum shortfall, at least `(2/3)Σγ`, the spectral norm of the centered diagonal residual, and equal to it when F5's bound is attained.
+- **F5 depolarizing error** ([`docs/ANALYTICAL_FORMULAS.md` F5](../ANALYTICAL_FORMULAS.md), [Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)): the extreme pair-sum shortfall, at least `(2/3)Σγ`, the spectral norm of the centered diagonal residual, and equal to it when F5's bound is attained.
 - **F49 Frobenius residual scaling** ([`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven), [the Cross-Term Formula proof](PROOF_CROSS_TERM_FORMULA.md)): companion closed form for the Hamiltonian block.
 - **F1 T1-residual closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md)): sibling closed form for amplitude damping; contrasts with depol via the Π²-decomposition non-triviality (T1's M_anti = D_{T1, odd}, depol's M_anti = 0).
 

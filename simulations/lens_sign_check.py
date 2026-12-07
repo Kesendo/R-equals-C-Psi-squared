@@ -2,7 +2,7 @@
 """Does the tabulated psi_opt carry the lens mode's signs? It does not.
 
 This is the verifier behind the magnitude-versus-mode paragraph in
-experiments/CONCENTRATOR_GEOMETRY.md, behind the measurement comment in
+experiments/dynamics/CONCENTRATOR_GEOMETRY.md, behind the measurement comment in
 compute/RCPsiSquared.Compute/LensAnalysis.cs, and behind the open arc
 `concentrator_amplitude_signs`. It reproduces that document's own recipe (steps 1 to 7) from
 below and compares the eigenvector of M against the |.|-only amplitudes the C# reports.
