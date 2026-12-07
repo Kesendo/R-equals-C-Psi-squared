@@ -186,7 +186,7 @@ has its own crossing dose; the F25 value is recorded below.
 
 **Crossing is observed computationally.** Under Heisenberg Hamiltonian with local dephasing:
 
-- Bell pairs (0,1) and (2,3) in a 4-qubit `bell_pairs` state start at $C\Psi=1/3$ and cross down through 1/4 at $t\approx0.080$ (γ=0.05; reproduced in [subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py)). That finite concurrence-book run gives γt≈0.004, while the isolated-pair concurrence-book dose is about 0.036 and the separate F25 purity-book dose is `K_Z=0.0373501…`. The shorter time is a finite observation; cross-bond acceleration is an open mechanism hypothesis, not a consequence of the quarter algebra.
+- Bell pairs (0,1) and (2,3) in a 4-qubit `bell_pairs` state start at $C\Psi=1/3$ and cross down through 1/4 at $t\approx0.080$ (γ=0.05; reproduced in [subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py)). That finite concurrence-book run gives γt≈0.004, while the isolated-pair concurrence-book dose is about 0.036 and the separate F25 purity-book dose is `K_Z=0.0373501…`. The shorter time is a finite observation; cross-bond acceleration is an open mechanism hypothesis, not a consequence of the quarter algebra.
 - Cross-pairs (0,2), (0,3), (1,2), (1,3) start at $C\Psi = 0$ and remain below 1/4 in this recorded run, although the Hamiltonian entangles them; their maximum is 0.147 in this concurrence book
 - The initially entangled pairs cross downward in this recorded run
 - Pairs (0,3) and (1,2) show perfect symmetry, as do pairs (0,2) and (1,3): the reflection swapping 0↔1 and 2↔3 fixes the state and exchanges both
@@ -254,7 +254,7 @@ extremes. The maximum comes from the gap to the reference curve: δ = ½(e^(−2
 with a = 2Nγt is most negative at a = ln 2, N ≈ 3.5 at γt = 0.1, which puts
 N = 3 and 4 close together (exactly −0.1238 and −0.1237; the four-digit tie of
 the table is the tool's Euler step,
-[delta_calc_mediator_runs.py](../../simulations/delta_calc_mediator_runs.py)).
+[delta_calc_mediator_runs.py](../../simulations/dynamics/delta_calc_mediator_runs.py)).
 Nothing else enters: the two branches of GHZ_N are degenerate eigenstates of the
 Heisenberg ring and dephasing keeps the state on them, so H does nothing, and the
 purity is the dephasing form of What Is CLOSED below.

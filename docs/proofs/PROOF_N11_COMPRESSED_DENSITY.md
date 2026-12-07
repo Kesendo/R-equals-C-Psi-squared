@@ -1,6 +1,6 @@
 # N=11: the fixed-frequency mirror contrast speaks, while the `(1,1)` interval holds
 
-*2026-09-23. A scoped sequel to [the mixed-space reflection law](PROOF_MIXED_SPACE_REFLECTION_LAW.md) and [F154](../ANALYTICAL_FORMULAS.md#f154). The exact physical-cell certificate is `simulations/n11_compressed_density_gate.py`; the typed reading is `CompressedDensityLocusClaim` with `CompressedDensityN11Witness` (`inspect --root compresseddensity`), which recomputes the same radicals in exact Q(√2, √3) arithmetic, all 55 N = 11 frequency rooms included. The measured readings beyond N = 11 are produced by `simulations/n11_compressed_density_census.py` into `simulations/results/n11_compressed_density_census.txt`, sections (A) to (E), each with its error model.*
+*2026-09-23. A scoped sequel to [the mixed-space reflection law](PROOF_MIXED_SPACE_REFLECTION_LAW.md) and [F154](../ANALYTICAL_FORMULAS.md#f154). The exact physical-cell certificate is `simulations/spectral/n11_compressed_density_gate.py`; the typed reading is `CompressedDensityLocusClaim` with `CompressedDensityN11Witness` (`inspect --root compresseddensity`), which recomputes the same radicals in exact Q(√2, √3) arithmetic, all 55 N = 11 frequency rooms included. The measured readings beyond N = 11 are produced by `simulations/n11_compressed_density_census.py` into `simulations/results/n11_compressed_density_census.txt`, sections (A) to (E), each with its error model.*
 
 ## What this is about
 

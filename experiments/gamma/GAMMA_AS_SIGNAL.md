@@ -61,7 +61,7 @@ not imply global injectivity. The [palindromic spectral symmetry](../../docs/pro
 is the structural frame we read the channel through; the full rank
 itself is a generic property of independent local rate perturbations,
 not a consequence of the palindrome (probe:
-[gamma_channel_rank_probe.py](../../simulations/gamma_channel_rank_probe.py)).
+[gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
 ---
 
@@ -128,7 +128,7 @@ identifiability, not global recovery of every per-site profile. The palindrome
 supplies the mode bookkeeping this readout is organized by (the paired
 immune/decaying sectors); the full rank itself does not require the
 palindrome (it survives palindrome breaking, see
-[gamma_channel_rank_probe.py](../../simulations/gamma_channel_rank_probe.py)).
+[gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
 ### CΨ: the metric
 
@@ -498,7 +498,7 @@ direction that is **linearly independent to first order at this point** from
 perturbations at any other site. The SVD analysis verifies this (5 non-zero
 singular values for 5 sites, condition number 14.8). The full rank itself is not
 *caused* by the palindrome. The discriminating probe
-([gamma_channel_rank_probe.py](../../simulations/gamma_channel_rank_probe.py))
+([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py))
 breaks the palindrome with a spectator amplitude-damping channel
 (palindrome residual ~1e-1 instead of ~1e-14) and the γ-Jacobian stays
 full rank at essentially the same conditioning (17 vs 18). What the
@@ -584,7 +584,7 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
   [Relay Protocol](../dynamics/RELAY_PROTOCOL.md).
 - The mechanism attribution was scoped 2026-07-21: the full-rank
   response matrix survives palindrome breaking
-  ([gamma_channel_rank_probe.py](../../simulations/gamma_channel_rank_probe.py));
+  ([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py));
   the palindrome is the reading frame, not the cause of the rank.
 
 ---

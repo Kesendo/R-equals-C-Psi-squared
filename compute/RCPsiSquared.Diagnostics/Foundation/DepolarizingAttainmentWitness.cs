@@ -8,7 +8,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for F5 (registry <c>docs/ANALYTICAL_FORMULAS.md</c> F5, claim
 /// <see cref="RCPsiSquared.Core.Symmetry.F5DepolarizingErrorPi2Inheritance"/>, gate
-/// <c>simulations/f5_depolarizing_attainment.py</c>): the depolarizing error is a lower bound for
+/// <c>simulations/mirror/f5_depolarizing_attainment.py</c>): the depolarizing error is a lower bound for
 /// every H and exact when ad_H has an eigenvector among the operators traceless on every site.
 ///
 /// <code>
@@ -618,7 +618,7 @@ public sealed class DepolarizingAttainmentWitness : IInspectable
                          "far end; and nothing beyond N = 4, a cost guard. The window-edge lemma behind the " +
                          "criterion is PROOF_CODIM1_BY_ADDITIVITY section 6; the gate that scores the criterion " +
                          "on random chains in three classes and on the Pauli channel is " +
-                         "simulations/f5_depolarizing_attainment.py.");
+                         "simulations/mirror/f5_depolarizing_attainment.py.");
         }
     }
 }

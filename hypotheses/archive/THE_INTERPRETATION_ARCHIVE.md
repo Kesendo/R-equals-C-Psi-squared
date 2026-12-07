@@ -150,14 +150,14 @@ endpoints carries BOTH channels on EVERY site, which is the co-axial row
 next entry, reading the same physics at the fixed center Ng, reports
 amplitude damping as breaking: 0% at Ng and 100% at the midpoint is F137's
 halved center seen from the wrong one. The fallen claim still votes
-downstream, in simulations/triage_recovered.py.*
+downstream, in simulations/foundations/triage_recovered.py.*
 
 Mirror transition experiment (dephasing -> amplitude damping, 101 alpha
 values, N=3,4,5): best_sym = 100% at EVERY alpha. The mirrors never
 break. They shift their center. Under dephasing: center at Ng. Under
 amplitude damping: center at Ng/2.
 
-Script: simulations/mirror_transition.py
+Script: simulations/dynamics/mirror_transition.py
 
 ## When the mirrors shift (March 13)
 
@@ -175,7 +175,7 @@ Pattern: mirrors survive as long as noise only FADES information
 (dephasing). They break when noise DESTROYS information (amplitude
 damping, depolarizing).
 
-Script: simulations/mirror_symmetry_deep.py
+Script: simulations/dynamics/mirror_symmetry_deep.py
 
 ## The mirrors in the spectrum (March 13)
 
@@ -185,7 +185,7 @@ provides the analytical explanation.*
 The decay rate spectrum is EXACTLY symmetric around Ng at every N.
 N=3: 20 matched pairs, 0 unmatched. N=5: 388 matched, 0 unmatched.
 
-Script: simulations/deep_band_structure.py
+Script: simulations/dynamics/deep_band_structure.py
 
 ## Band structure discovered (March 13)
 
@@ -197,7 +197,7 @@ AVOIDED CROSSINGS CONFIRMED: rate bands never cross. Smallest gap
 is 0.0013g but never zero. Topological protection analogous to
 electronic band gaps.
 
-Script: simulations/band_structure.py
+Script: simulations/dynamics/band_structure.py
 
 ## 4-qubit breakdown mapped (March 13)
 
@@ -206,7 +206,7 @@ small for middle rates to move). At 4 qubits, only boundary rates
 stay fixed, everything between wanders freely with coupling strengths.
 The gamma scaling also breaks at 4 qubits.
 
-Script: simulations/four_qubit_breakdown.py
+Script: simulations/spectral/four_qubit_breakdown.py
 
 ## Outside-in: from materials to qubits (March 13)
 

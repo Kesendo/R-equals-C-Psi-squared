@@ -115,7 +115,7 @@ def test_F84_pauli_channels_pi2_symmetric():
 def test_F84_pauli_string_boundary():
     """The lemma's scope: the cancellation boundary is neither unitality nor
     the Pauli axis; PROOF_F82's section "Other dissipators" reads the odd part
-    off the jump (the exact gate is simulations/f82_dissipator_odd_part_gate.py).
+    off the jump (the exact gate is simulations/mirror/f82_dissipator_odd_part_gate.py).
 
     - Correlated Pauli STRINGS (Z⊗Z, X⊗Y) as Lindblad operators: violation 0.
     - Correlated decay σ⁻⊗σ⁻: nonzero odd content.

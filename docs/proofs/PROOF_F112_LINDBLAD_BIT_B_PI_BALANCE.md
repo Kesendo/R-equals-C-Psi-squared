@@ -8,7 +8,7 @@
 - F63 ([L, Π²] = 0 for Z-dephasing; `docs/ANALYTICAL_FORMULAS.md` F63 entry)
 - F108 Part 1 ([F108 Part 1](PROOF_F108_PART1_PI2_EVEN_ALWAYS_PALINDROMIC.md)); shared bit_b Z₂ grading
 - `polarity_coordinates_from_L` primitive (`simulations/framework/diagnostics/polarity_coordinates.py`, added 2026-05-25)
-- F87 dissipator-resonance law (orthogonal axis; first observed via `simulations/polarity_probe_f87_connection.py`, derived 2026-06-10 in the dated section below)
+- F87 dissipator-resonance law (orthogonal axis; first observed via `simulations/mirror/polarity_probe_f87_connection.py`, derived 2026-06-10 in the dated section below)
 
 ## Abstract
 
@@ -112,7 +112,7 @@ For the dissipator term `np.kron(c, c.conj())` (numpy kron / Liouville-superoper
 
 So `np.kron(c, c^*)` lies entirely in the Π²-conjugation +1 eigenspace.
 
-**Numerical verification** (`simulations/polarity_proof_verify.py`):
+**Numerical verification** (`simulations/mirror/polarity_proof_verify.py`):
 
 | c structure (N=2, 3) | Π²=+1 content | Π²=−1 content |
 |---|---|---|

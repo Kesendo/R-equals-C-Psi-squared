@@ -3,7 +3,7 @@
 **Status:** Tier-1-Derived (2026-05-15). Closed-form `(P_k, D_k)` derived algebraically via Chebyshev-expansion + orbit-polynomial-reduction pipeline, now available as a native C# runtime (`compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs`, exposed via `F89UnifiedFaClosedFormClaim.ComputePathPolynomialBig`). Verified bit-exact k=3..46 (44/44 match against the cached `PathPolynomial` tabulation and `PredictDenominator` formula); extends past the int.MaxValue boundary at k=47 (D_47 = 4,632,608,768 > 2^31−1). The three open Gaps (poly-degree term, k-self 2-adic, deep-2-power bonus) are all closed by the structural derivation.
 **Date:** 2026-05-13 (Tier-1-Candidate); 2026-05-14 (two-layer framing); 2026-05-15 (Tier-1-Derived closure + native C# pipeline)
 **Native runtime:** `compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs` (exact BigInteger / BigRational arithmetic; no floating-point approximation). Original prototype: `simulations/f89_pathk_symbolic_derivation.py` (sympy-based, retained as cross-check probe).
-**Probe scripts:** `simulations/f89_path_d_theory_probe.py`, `simulations/f89_path_d_structure_probe.py`, `simulations/f89_path_d_verify_k16_k17.py`, `simulations/f89_path_d_extend_k18_k24.py`, `simulations/f89_pathk_symbolic_derivation.py` (Tier-1-Derived closure prototype)
+**Probe scripts:** `simulations/spectral/f89_path_d_theory_probe.py`, `simulations/f89_path_d_structure_probe.py`, `simulations/f89_path_d_verify_k16_k17.py`, `simulations/f89_path_d_extend_k18_k24.py`, `simulations/f89_pathk_symbolic_derivation.py` (Tier-1-Derived closure prototype)
 
 ---
 
@@ -156,7 +156,7 @@ D_k = 2^{max(0, ⌊(k−5)/2⌋)} · k² / 2^{min(v2(k), 2)}.
 
 In this form the "deep-2-power bonus" does not appear at all. There are not three contributions, there are two: the Chebyshev degree-growth 2-power 2^{⌊(k−5)/2⌋} (untouched), and a single k² from the eigenvector 1/√k normalisation squared (p_n = |S_c|²·‖Mv‖²/2 carries 1/k from S_c and 1/k from Mv), of which at most a factor of 4 cancels. The cancellation caps at 2^{min(v2,2)}: odd k cancels nothing (k²), k ≡ 2 (mod 4) cancels one factor (k²/2), and 4 | k cancels two (k²/4 = (k/2)²) no matter how many further factors of 2 the chain length carries. The "2-adic over-divisibility chain" was the shadow this single cap casts when forced through the odd(k)² base.
 
-Verified bit-exact against the full table k=3..300 and proved algebraically equivalent to the three-term E(k) for k=3..600 by `simulations/f89_dk_clean_form.py`. The structural question this leaves, why the k² eigenvector-norm loses exactly 2^{min(v2,2)}, is answered down to one isolated integer-valuation lemma in the next subsection.
+Verified bit-exact against the full table k=3..300 and proved algebraically equivalent to the three-term E(k) for k=3..600 by `simulations/spectral/f89_dk_clean_form.py`. The structural question this leaves, why the k² eigenvector-norm loses exactly 2^{min(v2,2)}, is answered down to one isolated integer-valuation lemma in the next subsection.
 
 ### Why the cap is 2^{min(v2,2)}: a rigorous reduction chain modulo one integer-valuation lemma (2026-06-04)
 
@@ -176,13 +176,13 @@ Two rigorous sub-results fall out on the way. A(0) = m exactly for k ≡ 2 (mod 
 
 ### The leading coefficient L̃ in closed form: the "+1" made elementary (2026-06-04)
 
-Part (ii), val₂(L̃), closes. L̃ is the leading coefficient of the reduced integer numerator, equal to the codifferent trace L̃ = Σ_j G(c_j)/Φ'(c_j) over the orbit nodes c_j = cos(2πj/m), j = 1..FA. Three node identities (verified to ~1e-55 in `simulations/f89_plus1_scout.py`) make it explicit:
+Part (ii), val₂(L̃), closes. L̃ is the leading coefficient of the reduced integer numerator, equal to the codifferent trace L̃ = Σ_j G(c_j)/Φ'(c_j) over the orbit nodes c_j = cos(2πj/m), j = 1..FA. Three node identities (verified to ~1e-55 in `simulations/spectral/f89_plus1_scout.py`) make it explicit:
 
 - At a node θ = 2πj/m the sin-denominators of U_j(cos θ) = sin((j+1)θ)/sin θ cancel against (1−c²)² = sin⁴θ, so G(c_j) = S₁(θ)²·S₂(θ), with S₁ = Σ_i (m−2i) sin(iθ) (odd k), the pulled-out Σ_i (m/2 − i) sin(iθ) (even k), and S₂ the matching squared sum.
 - The first sum closes: S₁(θ_j) = m·cot(πj/m) (odd k), (m/2)·cot(πj/m) (even k), from Σ_i i·sin(iθ_j) = −(m/2)·cot(πj/m).
 - For odd m, T_m(c) − 1 = 2^{m−1}(c−1)·Φ(c)², so Φ'(c_j)² = −m²/(2^m (c_j−1)(1−c_j²)): the 2^m is the codifferent's 2-adic carrier.
 
-Summing the trace gives a closed form for L̃ (bit-exact k = 3..51, `simulations/f89_plus1_closed.py`):
+Summing the trace gives a closed form for L̃ (bit-exact k = 3..51, `simulations/spectral/f89_plus1_closed.py`):
 
 ```
 odd  k:  L̃ = 2^{FA−2} · m²     · (m² + 3),          m = k + 2
@@ -235,7 +235,7 @@ p_n = |S_c(n)|^2 * ||Mv(n)||^2 / 2
 
 **Path-3 exact derivation** (k=3, n_block=4, m=5):
 
-From `F89_TOPOLOGY_ORBIT_CLOSURE.md` and `simulations/f89_path3_at_locked_amplitude_symbolic.py`:
+From `F89_TOPOLOGY_ORBIT_CLOSURE.md` and `simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py`:
 
 - F_a eigenvector entries: A = sqrt((5+√5)/60), B = sqrt((5−√5)/60) on 12 overlap pairs (6 of each amplitude).
 - For n=2 (y_2 = √5−1 = 1.2361):
@@ -271,7 +271,7 @@ S_c(n) and Mv(n) both depend on sums of OBC tight-binding amplitudes ψ_n[j] = s
 
 **Conclusion:** The cyclotomic ring-of-integers approach does not account for D_k.
 
-**Extended 2026-05-15 (`simulations/f89_path_d_galois_probe.py`):** Probe of disc(p_α) for α = 2·cos(π/m), k=3..14. (Note: the original probe above quotes the discriminant of the 4·cos(π/m) minimal polynomial; same Galois conjugacy class, differ by a factor of 2^(2·deg) in the discriminant. Disjointness conclusion below is invariant under the choice.):
+**Extended 2026-05-15 (`simulations/spectral/f89_path_d_galois_probe.py`):** Probe of disc(p_α) for α = 2·cos(π/m), k=3..14. (Note: the original probe above quotes the discriminant of the 4·cos(π/m) minimal polynomial; same Galois conjugacy class, differ by a factor of 2^(2·deg) in the discriminant. Disjointness conclusion below is invariant under the choice.):
 
 | k | m | disc(p_α) factorisation | D_k factorisation | shared primes |
 |---:|---:|---|---|---|
@@ -311,12 +311,12 @@ Structural observation: disc(p_α) primes ⊆ primes(m) (cyclotomic ramification
 ## Cross-References
 
 - **F89 orbit-closure experiments:** `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md`
-- **Path-3 symbolic amplitude verification:** `simulations/f89_path3_at_locked_amplitude_symbolic.py`
+- **Path-3 symbolic amplitude verification:** `simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py`
 - **Structure probe (k=3..15 extraction):** `simulations/f89_path_d_structure_probe.py`
-- **Theory probe (angles A-D):** `simulations/f89_path_d_theory_probe.py`
+- **Theory probe (angles A-D):** `simulations/spectral/f89_path_d_theory_probe.py`
 - **Extension k=18..24:** `simulations/f89_path_d_extend_k18_k24.py`
 - **Verification k=16,17 (deep-2-power bonus):** `simulations/f89_path_d_verify_k16_k17.py`
-- **F89 polynomial extraction attempt:** `simulations/f89_path7_polynomial_extraction.py` (negative result: eigenvector-max proxy too crude; blocked on correct probe-overlap matrix elements)
+- **F89 polynomial extraction attempt:** `simulations/spectral/f89_path7_polynomial_extraction.py` (negative result: eigenvector-max proxy too crude; blocked on correct probe-overlap matrix elements)
 
 ---
 
@@ -333,7 +333,7 @@ The closed form D_k = odd(k)²·2^{E(k)} with E(k) = max(0,⌊(k-5)/2⌋) + v2(k
 
 ## F89c amplitude-layer pair-sum analogue: NOT universal (2026-05-15 probe)
 
-`simulations/f89c_amplitude_pair_sum_probe.py` tests whether σ_n + σ_{k+2−n} (chiral pair under the involution y_n ↔ y_{k+2−n} = −y_n) carries a closed-form structure analogous to F89c's full-block spectral pair-sum. The current Absorption-Theorem helper `AbsorptionTheoremClaim.HammingComplementCellCostSum` supplies only the basis-cell cost sum 2γN; the spectral F89c statement additionally uses the Hamiltonian transport in the full-block column-flip relation.
+`simulations/spectral/f89c_amplitude_pair_sum_probe.py` tests whether σ_n + σ_{k+2−n} (chiral pair under the involution y_n ↔ y_{k+2−n} = −y_n) carries a closed-form structure analogous to F89c's full-block spectral pair-sum. The current Absorption-Theorem helper `AbsorptionTheoremClaim.HammingComplementCellCostSum` supplies only the basis-cell cost sum 2γN; the spectral F89c statement additionally uses the Hamiltonian transport in the full-block column-flip relation.
 
 Empirical finding (k=4, 6, 8):
 - k=4: pair (2, 4) → σ_2 + σ_4 = 1/8. Rational. Denominator 2³ ≠ structurally tied to D_4 = 4.
@@ -382,7 +382,7 @@ The closed-form pipeline is the **algebraic mechanism**, no longer an empirical 
 
 ### Does this closure transfer to F86's g_eff? Negative (2026-05-15 probe)
 
-`simulations/f86_geff_via_f90_bridge_probe.py` tests the natural extrapolation: F90 (`PROOF_F90_F86C2_BRIDGE.md`) identifies F86's per-bond K_b(Q, t) as the Hellmann-Feynman derivative ∂_J of F89's path-(N−1) signal; could differentiating D_k(J) yield g_eff(b)?
+`simulations/spectral/f86_geff_via_f90_bridge_probe.py` tests the natural extrapolation: F90 (`PROOF_F90_F86C2_BRIDGE.md`) identifies F86's per-bond K_b(Q, t) as the Hellmann-Feynman derivative ∂_J of F89's path-(N−1) signal; could differentiating D_k(J) yield g_eff(b)?
 
 Negative. The F89 closed form lives on σ_n(N) = P_k(y_n) / [D_k · N²·(N−1)], a UNIFORM-J quantity summed over the S_2-anti Bloch orbit. F86's K_b uses Hellmann-Feynman in J_b (one bond's coupling alone), whose Duhamel integral has the structure
 

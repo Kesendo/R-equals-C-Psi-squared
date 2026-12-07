@@ -106,7 +106,7 @@ Every configuration of this section with active Hamiltonian dynamics produces C�
 > qubits 0 and 1, an Euler step of dt 0.01 with the negative eigenvalues
 > clipped, t_max 5) reproduces their logged ⟨O_int⟩ tails digit for digit
 > and regenerates every CΨ_final and purity_final of the four runs
-> ([delta_calc_feedback_runs.py](../../simulations/delta_calc_feedback_runs.py)).
+> ([delta_calc_feedback_runs.py](../../simulations/crossing/delta_calc_feedback_runs.py)).
 > The prose ranges name turning points of the runs: for GHZ its start and its
 > largest value, for W a later trough and peak rather than its extremes. §4's Ψ
 > is the same l₁/(d−1), and each value it prints is a turning point of the
@@ -129,7 +129,7 @@ Every configuration of this section with active Hamiltonian dynamics produces C�
 > tool, so its "Yes" and the exact "No" at t = 5 are the window's edge, after
 > 3.89 of its 5 time units above ¼; and the GHZ₃ and W₃ ⟨O_int⟩ drifts of §5 are
 > the tool's clipping ([Operator Feedback](OPERATOR_FEEDBACK.md) §4 and §5,
-> [operator_feedback_jump_runs.py](../../simulations/operator_feedback_jump_runs.py)).
+> [operator_feedback_jump_runs.py](../../simulations/crossing/operator_feedback_jump_runs.py)).
 
 ---
 
@@ -252,7 +252,7 @@ between initially unentangled subsystems:
 > Z-dephasing γ = 0.05); every number reproduces under exact propagation,
 > and the peak itself is 0.320 at t = 0.367, the §5.2 maximum of Dynamic
 > Entanglement
-> ([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+> ([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 > The retired delta_calc tool carries the same formula. Under the
 > canonical pair-CΨ book (concurrence · l₁/3) this pair never crosses ¼.
 > See the reproduction note in
@@ -297,7 +297,7 @@ See [Dynamic Entanglement](DYNAMIC_ENTANGLEMENT.md),
 [Subsystem Crossing](SUBSYSTEM_CROSSING.md),
 [Born Rule Mirror](../foundations/BORN_RULE_MIRROR.md). These tables
 reproduce exactly (Pauli J = 1; committed probe
-[born_rule_mirror_tables.py](../../simulations/born_rule_mirror_tables.py),
+[born_rule_mirror_tables.py](../../simulations/foundations/born_rule_mirror_tables.py),
 2026-07-21); the deviations have their leading orders in F94/F96.
 
 ---

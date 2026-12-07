@@ -5,7 +5,7 @@ figure and one tree so it is legible without running anything.
 **Date:** 2026-06-18
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 4.8)
 **Witness:** `inspect --root trichotomy` ([`TrichotomyWitness`](../compute/RCPsiSquared.Diagnostics/Foundation/TrichotomyWitness.cs))
-**Figures:** [`trichotomy_witness_figure.py`](../simulations/trichotomy_witness_figure.py) (light content),
+**Figures:** [`trichotomy_witness_figure.py`](../simulations/spectral/trichotomy_witness_figure.py) (light content),
 [`trichotomy_ep_figure.py`](../simulations/trichotomy_ep_figure.py) (the rigidity EP),
 [`trichotomy_petermann.py`](../simulations/trichotomy_petermann.py) (the Petermann factor K=1/r²)
 
@@ -219,7 +219,7 @@ found this, and the split is the fix.
   [`STERILE_BIRTHCANAL_AND_THE_JUNCTION.md`](STERILE_BIRTHCANAL_AND_THE_JUNCTION.md),
   [`proofs/PROOF_STRUCTURAL_CEILING.md`](proofs/PROOF_STRUCTURAL_CEILING.md) (F122),
   [`proofs/PROOF_COHERENCE_HORIZON_SLOPE.md`](proofs/PROOF_COHERENCE_HORIZON_SLOPE.md).
-- Regenerate the figures: [`simulations/trichotomy_witness_figure.py`](../simulations/trichotomy_witness_figure.py)
+- Regenerate the figures: [`simulations/spectral/trichotomy_witness_figure.py`](../simulations/spectral/trichotomy_witness_figure.py)
   (light content, data verbatim from `inspect --root trichotomy --N 6`) and
   [`simulations/trichotomy_ep_figure.py`](../simulations/trichotomy_ep_figure.py) (the rigidity EP, from a
   half-filling-sector `Q`-sweep of the witness' public `CarbonImAndRigidity` / `CarbonSlowestRate`) and

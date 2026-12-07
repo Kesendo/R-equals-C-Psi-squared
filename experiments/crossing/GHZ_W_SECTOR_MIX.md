@@ -330,4 +330,4 @@ All scripts are pure Python (numpy, scipy, sympy), no external dependencies beyo
 
 **What is structurally privileged at N=3:** the *closed form* (irreducible sextic) of the GHZ+W slice; but this same flavor of sextic-root structure recurs at the N→∞ central-triple slice. Sextic-asymptote is a generic feature of the slice-saddle landscape of pair-CΨ, not unique to N=3.
 
-**Scripts:** [`eq016_n4_full_landscape.py`](../../simulations/eq016_n4_full_landscape.py), [`eq016_verify_full_sphere.py`](../../simulations/eq016_verify_full_sphere.py), [`eq016_central_triple_asymptotics.py`](../../simulations/eq016_central_triple_asymptotics.py), [`eq016_central_triple_n_infinity.py`](../../simulations/eq016_central_triple_n_infinity.py).
+**Scripts:** [`eq016_n4_full_landscape.py`](../../simulations/eq016_n4_full_landscape.py), [`eq016_verify_full_sphere.py`](../../simulations/eq016_verify_full_sphere.py), [`eq016_central_triple_asymptotics.py`](../../simulations/crossing/eq016_central_triple_asymptotics.py), [`eq016_central_triple_n_infinity.py`](../../simulations/crossing/eq016_central_triple_n_infinity.py).

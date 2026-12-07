@@ -4,7 +4,7 @@
 **Source:** EQ-014 (chiral mirror law, site-painter), EQ-020 (extension to all k-painter).
 **Tier:** 1 (kinematic prediction; follows from H being real and K_1-odd, K_1HK_1 = −H, under Z-dephasing).
 **Scripts:** [`eq020_chiral_mirror_hw_prediction.py`](../../simulations/eq020_chiral_mirror_hw_prediction.py)
-**Framework primitives:** [`single_excitation_sine_mode`](../../simulations/framework_archive.py), [`k_local_reduced_density`](../../simulations/framework_archive.py) (historical location; both predate the framework.py → framework/ package split).
+**Framework primitives:** [`single_excitation_sine_mode`](../../simulations/mirror/framework_archive.py), [`k_local_reduced_density`](../../simulations/mirror/framework_archive.py) (historical location; both predate the framework.py → framework/ package split).
 
 ---
 

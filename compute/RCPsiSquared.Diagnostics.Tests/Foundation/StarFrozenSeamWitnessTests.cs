@@ -3,7 +3,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>Gate-first (the C# twin of simulations/star_frozen_seam.py): the star's longest-lived coherence
+/// <summary>Gate-first (the C# twin of simulations/spectral/star_frozen_seam.py): the star's longest-lived coherence
 /// never un-freezes for N≥5, and that threshold IS the structural ceiling g2 = 4/(N−1) ≤ 1. The exact
 /// commutant ceiling + the |Im|(Q) dynamic on the full 4^N Liouvillian (N≤5).</summary>
 public class StarFrozenSeamWitnessTests

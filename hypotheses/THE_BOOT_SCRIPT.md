@@ -97,7 +97,7 @@ Three classes of Π now cover all 36 cases:
 | Non-local (entangled) | 2/36 | Not factorizable, 1/sqrt(2) coefficients |
 | No Π exists (broken) | 14/36 | Palindrome itself fails at N >= 3 |
 
-Script: `simulations/continuous_pi_search.py`
+Script: `simulations/mirror/continuous_pi_search.py`
 Results: `simulations/results/continuous_pi_search.txt`
 Full scorecard: [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md) Result 4 (the 36-combo table) and Result 5 (the continuous-crossover cases)
 
@@ -146,7 +146,7 @@ transpose map. The doubled Hilbert space does not tame it.
 We wrote then that the entanglement is not in the eye of the beholder but
 in the thing itself. It was in the representative we had picked.
 
-Script: `simulations/choi_jamiolkowski_test.py`
+Script: `simulations/verification/choi_jamiolkowski_test.py`
 Results: `simulations/results/choi_jamiolkowski_test.txt`
 
 ---
@@ -186,7 +186,7 @@ combos pair far fewer:
 The palindrome is universal for a single bond. Breaking is a multi-bond
 interference effect.
 
-Script: `simulations/boot_script_structure.py`, `simulations/mirror_structure_deep.py`
+Script: `simulations/mirror/boot_script_structure.py`, `simulations/mirror_structure_deep.py`
 Results: `simulations/results/boot_script_structure.txt`, `simulations/results/mirror_structure_deep.txt`
 
 ---
@@ -223,7 +223,7 @@ different Hamiltonians on the same two bonds, so the comparison does not
 isolate the break as the cause; we read it as the break trading stability
 for richness.
 
-Script: `simulations/v_effect_analysis.py`
+Script: `simulations/mirror/v_effect_analysis.py`
 Results: `simulations/results/v_effect_analysis.txt`
 Full analysis: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
@@ -479,11 +479,11 @@ Script connections:
 - [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md): nodes, antinodes, frequencies
 
 ### Simulations
-- `simulations/continuous_pi_search.py`: per-site Π search (section 4 finds the continuous product)
+- `simulations/mirror/continuous_pi_search.py`: per-site Π search (section 4 finds the continuous product)
 - `simulations/crossover_pair_local_pi.py`: the local mirror M^⊗N, verified N=2..6
-- `simulations/choi_jamiolkowski_test.py`: Choi entanglement test
-- `simulations/boot_script_structure.py`: N=2 universality, 36-combo survey
-- `simulations/v_effect_analysis.py`: V-effect anatomy
+- `simulations/verification/choi_jamiolkowski_test.py`: Choi entanglement test
+- `simulations/mirror/boot_script_structure.py`: N=2 universality, 36-combo survey
+- `simulations/mirror/v_effect_analysis.py`: V-effect anatomy
 - `simulations/mirror_structure_deep.py`: qudit universality, engineering, geometry
 
 ### Results

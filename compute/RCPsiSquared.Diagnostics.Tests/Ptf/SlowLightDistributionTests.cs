@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Ptf;
 ///
 /// <para>All numbers pinned against the Python reference run (N=5 dimensionless XY chain,
 /// γ-profiles summing to N, same construction as <c>simulations/light_content.py</c> /
-/// <c>simulations/birth_canal_boundary_pathdependence.py</c>): uniform is sterile with the
+/// <c>simulations/gamma/birth_canal_boundary_pathdependence.py</c>): uniform is sterile with the
 /// distribution exactly [0.2]⁵ frozen between canonical Q=3 and Q=2000 (drift ~10⁻¹⁷ in the
 /// reference); flat-bulk-edge [0.25,1.5,1.5,1.5,0.25] is in the birth canal, its distribution
 /// drifting [0.35034, 0.02180, 0.25572, …] → [⅓, 0, ⅓, 0, ⅓] (max per-site drift 7.76·10⁻²)

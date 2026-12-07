@@ -245,7 +245,7 @@ a second double root or a triple root at every nonzero w is that file's item 3b.
 
 ## The gate
 
-`simulations/n5_a2_rodd_character_gate.py`, five steps. The proof is exact; this
+`simulations/spectral/n5_a2_rodd_character_gate.py`, five steps. The proof is exact; this
 gate is not, and it does not fill the artifact's empty `exactRankCertificates`.
 
 **Anchor.** The inventory shape the proof needs is checked first: A₂_O of degree

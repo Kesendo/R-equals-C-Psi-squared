@@ -4,7 +4,7 @@
 **Date:** April 14, 2026
 **Depends on:**
 - [Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md) (parent proof; Lemmas 1, 3 reused)
-- [cross_term_crossing.py](../../simulations/cross_term_crossing.py) (numerical verification)
+- [cross_term_crossing.py](../../simulations/mirror/cross_term_crossing.py) (numerical verification)
 **Status:** Proven (all graph topologies, all shadow-crossing couplings)
 **Scope:** Any bond coupling alpha_i beta_j with one Pauli in {X,Y} and
 one in {I,Z}, on any graph, uniform Z-dephasing.
@@ -139,7 +139,7 @@ QED.
 |-----------|----------|
 | Parent proof (balanced) | [Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md) |
 | Experiment | [Cross-Term Crossing experiment](../../experiments/mirror/CROSS_TERM_CROSSING.md) |
-| Verification script | [simulations/cross_term_crossing.py](../../simulations/cross_term_crossing.py) |
+| Verification script | [simulations/mirror/cross_term_crossing.py](../../simulations/mirror/cross_term_crossing.py) |
 
 ---
 

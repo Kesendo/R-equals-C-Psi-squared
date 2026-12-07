@@ -170,7 +170,7 @@ public class SeatBlindnessDeltaLocusWitnessTests
     /// is in no seat's locus at all. A second omission on the same surfaces: N = 11 seat 2 carries
     /// 2√3/3, which neither bench names. (The NUMBER is not a stranger to the repo: 2/√3 is a
     /// standing constant in <c>PROOF_CHAIN_GAP_DOMINANCE.md</c> and <c>ANALYTICAL_FORMULAS.md</c>,
-    /// and <c>simulations/exceptional_couplings.py</c> carries the same minimal polynomial as
+    /// and <c>simulations/spectral/exceptional_couplings.py</c> carries the same minimal polynomial as
     /// <c>3 * J ** 2 - 4</c>. An earlier draft of this sentence said "no committed surface names
     /// it", which is false and which the ledger entry it describes has already retracted.)
     /// </para></summary>

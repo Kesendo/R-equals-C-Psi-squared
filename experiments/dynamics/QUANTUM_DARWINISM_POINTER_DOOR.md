@@ -1,7 +1,7 @@
 # Quantum Darwinism in our chain: the pointer door
 
 **Date:** 2026-07-18
-**Scripts:** [`simulations/qd_scout.py`](../../simulations/qd_scout.py) (the door), [`simulations/qd_pointer_opt.py`](../../simulations/qd_pointer_opt.py) (the optimization; 22/22 gates), [`simulations/qd_witness_play.py`](../../simulations/qd_witness_play.py) (the fully-witnessed census), [`simulations/qd_heavyhex_map.py`](../../simulations/qd_heavyhex_map.py) (the dark map)
+**Scripts:** [`simulations/dynamics/qd_scout.py`](../../simulations/dynamics/qd_scout.py) (the door), [`simulations/dynamics/qd_pointer_opt.py`](../../simulations/dynamics/qd_pointer_opt.py) (the optimization; 22/22 gates), [`simulations/qd_witness_play.py`](../../simulations/qd_witness_play.py) (the fully-witnessed census), [`simulations/qd_heavyhex_map.py`](../../simulations/qd_heavyhex_map.py) (the dark map)
 **Results:** [`simulations/results/qd_pointer/`](../../simulations/results/qd_pointer/), [`simulations/results/qd_witness/`](../../simulations/results/qd_witness/)
 **Laws minted from this arc:** F135, [PROOF_RECORD_PARITY_LAW](../../docs/proofs/PROOF_RECORD_PARITY_LAW.md); F136, [PROOF_RECORD_LETTER_LAW](../../docs/proofs/PROOF_RECORD_LETTER_LAW.md)
 

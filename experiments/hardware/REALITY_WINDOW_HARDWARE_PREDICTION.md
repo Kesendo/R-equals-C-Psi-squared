@@ -588,7 +588,7 @@ its output
   phase moves that way is not tested.
 
 **Read on the cube** (one site, by hand, after the fits; the second route is
-[`simulations/reality_window_cube_frames.py`](../../simulations/reality_window_cube_frames.py),
+[`simulations/hardware/reality_window_cube_frames.py`](../../simulations/hardware/reality_window_cube_frames.py),
 exact in sympy, 22 rows with two anti-vacuity rows, which must print "cube
 frame gate: ALL GREEN"; the house instruments carry the same moduli in
 Gaussian integers, the Theodolite's `Setting.Rotated("Y")`, which turns a

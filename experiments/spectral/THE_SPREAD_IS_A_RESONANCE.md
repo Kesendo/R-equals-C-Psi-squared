@@ -338,7 +338,7 @@ behaviour's band edges as a closed form.
 
 ## The gate
 
-`simulations/high_q_selection_gate.py`, writing
+`simulations/spectral/high_q_selection_gate.py`, writing
 `simulations/results/high_q_selection_gate.txt`; the last line is the VERDICT line.
 Five sections mirror this note: (A) the rule with the two-term error model (the 1/J²
 ratio gated in [30, 300] per decade, the reference floor at 32·eps·J·‖A‖, the below-J*

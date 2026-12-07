@@ -6,7 +6,7 @@ reversal caveat, populations coherences, conditional standing wave -->
 **Status:** Algebraic identity proven; physical time-reversal and standing-wave
 readings require additional hypotheses
 **Date:** March 19, 2026
-**Verification:** [`simulations/pi_time_reversal_verify.py`](../../simulations/pi_time_reversal_verify.py)
+**Verification:** [`simulations/mirror/pi_time_reversal_verify.py`](../../simulations/mirror/pi_time_reversal_verify.py)
 
 ---
 
@@ -106,7 +106,7 @@ and [On Two Times](../../reflections/ON_TWO_TIMES.md).
 
 ## Reproducibility
 
-- Script: [`simulations/pi_time_reversal_verify.py`](../../simulations/pi_time_reversal_verify.py)
+- Script: [`simulations/mirror/pi_time_reversal_verify.py`](../../simulations/mirror/pi_time_reversal_verify.py)
 - Output: [`simulations/results/pi_time_reversal_verify.txt`](../../simulations/results/pi_time_reversal_verify.txt)
 - Proof: [Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
 - Conditional wave account: [Standing Wave Theory](../../docs/STANDING_WAVE_THEORY.md)

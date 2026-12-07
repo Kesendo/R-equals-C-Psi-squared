@@ -6,7 +6,7 @@ it is a corollary of two established results.
 
 **Date:** April 11, 2026
 **Typed:** `DirectSumDecompositionClaim` (child of F1 + F61); live witness `inspect --root directsum`
-**Scope probe:** [`simulations/direct_sum_scope_probe.py`](../../simulations/direct_sum_scope_probe.py)
+**Scope probe:** [`simulations/mirror/direct_sum_scope_probe.py`](../../simulations/mirror/direct_sum_scope_probe.py)
 
 **Motivation:** The paper "A new understanding of Einstein-Rosen bridges"
 (Gaztañaga, Kumar, Marto; Class. Quantum Grav. 43, 015023, 2026;
@@ -387,7 +387,7 @@ structure (odd N). An N=6 ring and an N=6 chain are both self-dual
 
 **Breaks selectively.** The four statements do not stand or fall together,
 and the two standard perturbations break OPPOSITE halves of the structure
-(probe: [`simulations/direct_sum_scope_probe.py`](../../simulations/direct_sum_scope_probe.py)):
+(probe: [`simulations/mirror/direct_sum_scope_probe.py`](../../simulations/mirror/direct_sum_scope_probe.py)):
 
 - **A transverse field** (any Hamiltonian term with odd n_XY, e.g. h·X_k)
   enters the commutator one-sided and mixes V_even with V_odd: the direct

@@ -38,7 +38,7 @@ public static class F25CPsiBellPlusPi2InheritanceRegistration
             var quarter = b.Get<QuarterAsBilinearMaxvalClaim>();
             // The carrier 4γ = rung 2 of the absorption ladder, split per-site into
             // two one-disagreement cell costs 2γ_l (|00⟩⟨11| exact at −2(γ₁+γ₂), residual 0.0; see
-            // simulations/at_rung2_per_site_split.py). Edge added 2026-06-10.
+            // simulations/spectral/at_rung2_per_site_split.py). Edge added 2026-06-10.
             _ = b.Get<AbsorptionTheoremClaim>();
             return new F25CPsiBellPlusPi2Inheritance(ladder, quarter);
         });

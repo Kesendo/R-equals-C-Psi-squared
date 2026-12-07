@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 /// the nine pure Π²_X-even non-truly pairs at N = 3, 4, 5, with the pure dissipator and a mixed
 /// truly + non-truly H at N = 3, residual below 1e-10.
 /// Mirrors the F108 Part 1 test structure and the Python scan in
-/// <c>simulations/f108_part2_x_dephasing_scan.py</c>.</summary>
+/// <c>simulations/mirror/f108_part2_x_dephasing_scan.py</c>.</summary>
 public class F108Part2Pi2XEvenAlwaysPalindromicTests
 {
     // ============================================================
@@ -171,7 +171,7 @@ public class F108Part2Pi2XEvenAlwaysPalindromicTests
     public void AllNinePi2XEvenNonTrulyPairs_XDephResidualIsZero_AtN(int N)
     {
         // Mirrors the 9-pair Phase 2 enumeration in
-        // simulations/f108_part2_x_dephasing_scan.py.
+        // simulations/mirror/f108_part2_x_dephasing_scan.py.
         var pairs = EnumeratePurePi2XEvenNonTrulyPairs();
         Assert.Equal(9, pairs.Count);
         foreach (var (label, terms) in pairs)

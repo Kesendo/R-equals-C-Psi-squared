@@ -25,7 +25,7 @@ public enum SlowLightParity
 /// γ, redistribution can be invisible because only the γ-weighted sum enters the rate. The
 /// distribution therefore diagnoses the mechanism underneath the N=5 rate classification.
 /// The boundary in γ-profile space is a SURFACE, not a number: s* crossings range 0.11–0.77
-/// across endpoint pairs (<c>simulations/birth_canal_boundary_pathdependence.py</c>, 2026-06-04;
+/// across endpoint pairs (<c>simulations/gamma/birth_canal_boundary_pathdependence.py</c>, 2026-06-04;
 /// the once-celebrated 0.709 is one hand-picked line's crossing of it). This primitive computes
 /// the distribution itself, so the surface can be probed pointwise.</para>
 ///

@@ -100,7 +100,7 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
     /// scale on the order-0 coordinates; ω^d on the order-1, or order −1, coordinates where S has them). A refusal
     /// of the relaxation (every chart a replayed unit over ℚ(i)) refuses the full system; an admission (a chart
     /// closed without a unit at two primes) is evidence of a point of the relaxation, no proof. The second route,
-    /// simulations/kms_element_why_five_localised.py part C, keeps only the minors whose entries all lie in S, a
+    /// simulations/mirror/kms_element_why_five_localised.py part C, keeps only the minors whose entries all lie in S, a
     /// smaller set, modulo one prime; over one field the verdicts agree in the directions that carry (its EMPTY
     /// implies this one's, this one's point implies its).</summary>
     public sealed record Localisation(string Sectors, int Coordinates, int EquationCount, int ChartCount, int ChartsSkipped,

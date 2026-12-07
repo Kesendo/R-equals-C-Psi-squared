@@ -408,7 +408,7 @@ The full Liouvillian is exactly block-diagonal in the `(popcount_a, popcount_b)`
 purely-real, on-grid eigenvalues summed over the small per-`(p,q)` blocks. This is gate-verified
 against the full CSVs through N=7 and reaches N=8,9 cheaply
 ([`dreal_block_decomposed.py`](../../simulations/dreal_block_decomposed.py),
-[`dreal_block_n9.py`](../../simulations/dreal_block_n9.py)). The key the document's original
+[`dreal_block_n9.py`](../../simulations/spectral/dreal_block_n9.py)). The key the document's original
 `[3,6,14,14,19,22]` hid is **parity**: it mixed even and odd N. Separated, the **sparse** topologies
 have clean linear inner closed forms:
 
@@ -449,7 +449,7 @@ So the dip at the even-N center is, as far as computed, a small-N event: at N = 
 The sweep for this went to the registry (F4, F50 and the F2 boundary values, F140), the weight-1, R90 frozen-divisor and uniform-law proofs, [the structural ceiling](../../docs/proofs/PROOF_STRUCTURAL_CEILING.md), the Absorption Theorem, the experiments on the weight-2 kernel and on the reflection keeping past and future apart, the OpenArcs registry, `docs/CAUGHT_ERRORS.md` (the d_real(1) = 2N correction), the typed claims `F50WeightOneDegeneracyPi2Inheritance`, `F4KernelDimensionByComponentsClaim` and `FrozenDivisorClaim` with their witnesses, `fw.Confirmations` and the glossary; the uniform-law proof held the bound and the corner rows (below), the R90 proof the corner multiplicity, the weight-1 proof the k = 1 case and the per-weight table, CAUGHT_ERRORS the weight-1 correction, and the OpenArcs registry, `fw.Confirmations` and the glossary nothing on d_real for k ≥ 2.
 -->
 
-Checked for adjacency: the uniform law holds the bound as its Lemma A1 and the chain's three enhanced rows as its Layer B, here read as degeneracy counts; the reflection experiment identifies the frozen corner modes with those rows at the uniform point; the weight-2 kernel's naive count 3(N − 1) is the bound at k = 2; the [weight-1 proof's appendix](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md) tabulates the same per-weight commutant dimensions on several graphs at N = 4, 5 (chain N = 4: 13, ring: 23) as an excess over the chain. Gate: [`dreal_lower_bound_gate.py`](../../simulations/dreal_lower_bound_gate.py).
+Checked for adjacency: the uniform law holds the bound as its Lemma A1 and the chain's three enhanced rows as its Layer B, here read as degeneracy counts; the reflection experiment identifies the frozen corner modes with those rows at the uniform point; the weight-2 kernel's naive count 3(N − 1) is the bound at k = 2; the [weight-1 proof's appendix](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md) tabulates the same per-weight commutant dimensions on several graphs at N = 4, 5 (chain N = 4: 13, ring: 23) as an excess over the chain. Gate: [`dreal_lower_bound_gate.py`](../../simulations/spectral/dreal_lower_bound_gate.py).
 
 ---
 

@@ -78,7 +78,7 @@ over. What we cannot read from it is that pairing is a *condition* for
 oscillation in open systems generally; this chain and this counting
 convention are what the table speaks for.
 
-Script: [energy_partition.py](../simulations/energy_partition.py)
+Script: [energy_partition.py](../simulations/mirror/energy_partition.py)
 
 ### Finding 2: The 2× decay ratio
 
@@ -260,7 +260,7 @@ side of the story in full.
 
 Run from the repository root with `PYTHONIOENCODING=utf-8` set on Windows.
 
-**[energy_partition.py](../simulations/energy_partition.py)** (Finding 1)
+**[energy_partition.py](../simulations/mirror/energy_partition.py)** (Finding 1)
 - Experiment 1: V-Effect scaling N=2..5, oscillatory content in matched vs unmatched modes
 - Experiment 2: Dephasing sweep at N=3, matched fraction stable at 93.3%
 - Experiment 3: Coupling sweep at N=3, F/D crossover between J/γ = 1 and 1.5

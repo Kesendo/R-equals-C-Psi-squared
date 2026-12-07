@@ -7,7 +7,7 @@ one quantity, `rate_slow(Q)` decomposed by the change-number Δn. The open chain
 N = 2 … 6 (`FreeFermionFloorWitness`).
 **Date:** 2026-06-17
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 4.8)
-**Verifier:** [`birth_canal_junction_nature.py`](../simulations/birth_canal_junction_nature.py)
+**Verifier:** [`birth_canal_junction_nature.py`](../simulations/gamma/birth_canal_junction_nature.py)
 (self-validating, gate-first).
 **Builds on:** [`VacuumBlockReductionClaim`](../compute/RCPsiSquared.Diagnostics/Foundation/VacuumBlockReductionClaim.cs)
 (the (0,1) reduction), `HandoverFloorClaim` (the junction = the handover Q_h, = Q*(N) at N=2,3 only),
@@ -176,7 +176,7 @@ When the Δn=0 interior is the survivor, its nature is topology-set, not γ-prof
 
 ## See also
 
-- Verifier: `simulations/birth_canal_junction_nature.py` (control + Stage 0 nature + Stage 1
+- Verifier: `simulations/gamma/birth_canal_junction_nature.py` (control + Stage 0 nature + Stage 1
   freezing-robustness continuation + Stage 2 the seam).
 - Sibling cluster docs: `docs/THE_STAR_FROZEN_SEAM.md` (the star's commutant route to |Im|=0),
   `experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md` (a dominant hub removes the horizon however dispersive the
@@ -194,7 +194,7 @@ When the Δn=0 interior is the survivor, its nature is topology-set, not γ-prof
 - F86, the same Δn = 1 blocks read by their response rather than their slowest rate:
   [PROOF_F86_QPEAK](proofs/PROOF_F86_QPEAK.md), [F86_VALUES_INVENTORY](F86_VALUES_INVENTORY.md).
 - Prior ground truth: `simulations/carbon/handover_q.py` (the chain handover Q_h, = Q*(N) at N=2,3 only / ring = N√3/(2π), slope DERIVED in `docs/proofs/PROOF_RING_HANDOVER_SLOPE.md`),
-  `simulations/birth_canal_n6_mode_crossing.py` (the N=6 deep-edge crossing).
+  `simulations/gamma/birth_canal_n6_mode_crossing.py` (the N=6 deep-edge crossing).
 - `docs/ANALYTICAL_FORMULAS.md` F2b corollary (the handover entry); `docs/HIERARCHY_OF_INCOMPLETENESS.md`
   (the C=0.5 / sterile reading).
 

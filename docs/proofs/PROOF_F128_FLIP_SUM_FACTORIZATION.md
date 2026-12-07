@@ -30,7 +30,7 @@ Scope, honestly: until today every sharper {e₁ = f₁} statement in the repo w
 
 with T the F127 core function, T(a; b) = Σ_{i,j} (−1)^{i+j} α_i(a) α_j(b) · cot((a_i+b_j)/2), where α_i is the sine difference of the other two angles of its own triple (α_i(a) = sin a_l − sin a_j over the complement {j < l} of i).
 
-**(II) The closed form of T** ([PROOF_F127_RESIDUE_COLLAPSE §3](PROOF_F127_RESIDUE_COLLAPSE.md), gate G1 of [f127_closed_form.py](../../simulations/f127_closed_form.py), 864 monomials per side over ℚ(i)):
+**(II) The closed form of T** ([PROOF_F127_RESIDUE_COLLAPSE §3](PROOF_F127_RESIDUE_COLLAPSE.md), gate G1 of [f127_closed_form.py](../../simulations/spectral/f127_closed_form.py), 864 monomials per side over ℚ(i)):
 
   T · P = ⅛ · [ 2 cos s · ((e₁−f₁)² − 2 sin²s) + sin s · Σ_u sin 2x_u ] · V_a V_b.
 

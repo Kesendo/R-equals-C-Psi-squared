@@ -14,7 +14,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (the fraction is (2/d)^N with no floating division) on the d ≤ 5 grid, shows the d = 6 row where
 /// the (0, 2) pairing beats the swap, and confirms the full-iff-d=2 gate. The complementary half (the
 /// decay rates 2γ·Hamming and the structural ceiling 4/N are d-INDEPENDENT) is gate-verified in
-/// <c>simulations/qudit_g2_split.py</c>.</summary>
+/// <c>simulations/spectral/qudit_g2_split.py</c>.</summary>
 public sealed class QuditMirrorProtectionWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -74,7 +74,7 @@ public sealed class QuditMirrorProtectionWitness : IInspectable
             yield return new InspectableNode("the contrast (rates stay): d-independence",
                 summary: "the dissipator ladder 2γ·Hamming and the structural ceiling g2(K_N)=4/N are d-INDEPENDENT " +
                          "(Hamming distance + S_N principal angle carry no d; gate-verified at d=3, " +
-                         "simulations/qudit_g2_split.py). A qudit decays like a qubit but loses mirror protection as (2/d)^N.");
+                         "simulations/spectral/qudit_g2_split.py). A qudit decays like a qubit but loses mirror protection as (2/d)^N.");
 
             yield return new InspectableNode("the qubit-necessity reading",
                 summary: "full mirror ⟺ P(d, N) = d^{2N} ⟺ d² − 2d = 0 ⟺ d = 2: the open-system palindrome is " +

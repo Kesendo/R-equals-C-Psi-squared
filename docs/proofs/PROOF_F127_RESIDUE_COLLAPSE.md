@@ -148,7 +148,7 @@ All gates run from the repo root; outputs land next to the scripts. Runtimes on 
 
 | script | proves | runtime |
 |---|---|---|
-| `simulations/f127_closed_form.py` | §3 primary: the closed form T·P = RHS exact over ℚ(i) (864 monomials), the bordered Frobenius determinant, all three corollaries numeric | ~75 s |
+| `simulations/spectral/f127_closed_form.py` | §3 primary: the closed form T·P = RHS exact over ℚ(i) (864 monomials), the bordered Frobenius determinant, all three corollaries numeric | ~75 s |
 | `simulations/f127_global_representation.py` | §3A: 𝔉 = −4·𝒪[T·cot s], term-by-term over ℚ(i), 288 cells (bijection + term identities + numeric pin) | ~1 min |
 | `simulations/f127_core_identity.py` | §3 cross-check: naked-T falsification, N assembly (540 terms), Res \| E exact, branch check | ~4 min |
 | `simulations/f127_core_locus_patch.py` | §3.2: forcing chain, gcd(Res, S_w−m₀S_z) = 1, sublocus r₀ = r₁ = 0 | 19 s |

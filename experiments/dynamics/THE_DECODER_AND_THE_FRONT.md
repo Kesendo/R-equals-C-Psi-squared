@@ -66,7 +66,7 @@ defect against Q, N = 4, psi_1); HANDSHAKE_GEOMETRY's "The resolution law (measu
 "Identifiability is not FI(Q)" paragraph (rank against precision, the distinction §5 turns into numbers); the Route-B
 readout pages ROUTE_B_N4_READOUT_SEARCH, ROUTE_B_N4_HISTOGRAM_FILTER, ROUTE_B_N4_VIRTUAL_READOUT (readout Fisher, no
 carrier comparison) and COHERENCE_HORIZON_EP_SENSOR_DEBATE (metrology, parked; nothing on carriers); the arc handshake_decoder's M2c
-read-cost test (simulations/handshake_read_cost.py: the dose to the best read falls with Q, not as 2/Q); and the
+read-cost test (simulations/dynamics/handshake_read_cost.py: the dose to the best read falls with Q, not as 2/Q); and the
 bond/seat family, experiments/dynamics/THE_BOND_AND_THE_SEAT.md, THE_BOND_AND_THE_SEAT_AT_FIXED_GAMMA.md and
 THE_BOND_AND_THE_SEAT_WITH_FINITE_SHOTS.md (psi_1 at Q = 1.5, the six-bond full-position Fisher matrix, a
 thirteen-way classifier at 1e6 shots). None compares carriers at equal cost; all hold psi_1. Adjacency: the
@@ -92,7 +92,7 @@ unnamed (it is (1, .., 1)). Adjacency: one rank deficit of one square matrix, it
 and its bond side the uniform rescaling; HANDSHAKE_GEOMETRY holds the first, THE_BOND_AND_THE_SEAT both without
 joining them, and none reads the sum as the source of the opposite signs; joined here and on both. The join exposed
 HANDSHAKE_GEOMETRY's sector sentence, which put the K-partner null in the mirror-odd sector by a labelling rule of
-simulations/handshake_gram_metric.py; the painted Gram's small mirror-odd eigenvector is the staggered wave, the
+simulations/dynamics/handshake_gram_metric.py; the painted Gram's small mirror-odd eigenvector is the staggered wave, the
 mirror-even one the uniform rescaling (repaired there, CAUGHT_ERRORS 2026-10-30). Nothing in the stores reads the sum of the
 bond letters for other carriers. Finite shots: THE_BOND_AND_THE_SEAT_WITH_FINITE_SHOTS classifies on psi_1 at 1e6
 shots, BandEdgeResolutionLimitClaim reads a conditioning; nothing draws shots for another carrier. The de-lossed path:

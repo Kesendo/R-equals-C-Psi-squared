@@ -54,7 +54,7 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 /// the linear letter there.</para>
 ///
 /// <para>Anchors: hypotheses/HANDSHAKE_GEOMETRY.md + SingleExcitationPainterDictionary.cs (the dictionary in
-/// the single-excitation block; its Python predecessor is simulations/handshake_rk_block.py) + DefectDecoder.cs
+/// the single-excitation block; its Python predecessor is simulations/spectral/handshake_rk_block.py) + DefectDecoder.cs
 /// (DictionaryWorstAntiCos, the live quantity, read over all sites, which is the reliable-site reading at the
 /// decoder's N ≤ 5 since every site is reliable there) + ReadingPowerWitness.cs (the live node at the inspect
 /// root decoder). Verifiers: SingleExcitationPainterDictionaryTests (the handshake with the full pipeline at

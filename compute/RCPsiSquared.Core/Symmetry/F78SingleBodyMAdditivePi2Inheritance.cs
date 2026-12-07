@@ -62,7 +62,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F78 +
 /// <c>docs/proofs/PROOF_SVD_CLUSTER_STRUCTURE.md</c> +
 /// <c>simulations/svd_active_spectator.py</c> +
-/// <c>simulations/f78_gamma_check.py</c> (M built at γ ≠ 1) +
+/// <c>simulations/mirror/f78_gamma_check.py</c> (M built at γ ≠ 1) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs</c> (M residual) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2I4MemoryLoopClaim.cs</c>.</para></summary>
@@ -134,7 +134,7 @@ public sealed class F78SingleBodyMAdditivePi2Inheritance : Claim, IZ2AxisClaim
                "docs/ANALYTICAL_FORMULAS.md F78 + " +
                "docs/proofs/PROOF_SVD_CLUSTER_STRUCTURE.md + " +
                "simulations/svd_active_spectator.py + " +
-               "simulations/f78_gamma_check.py + " +
+               "simulations/mirror/f78_gamma_check.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F1Pi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2I4MemoryLoopClaim.cs")

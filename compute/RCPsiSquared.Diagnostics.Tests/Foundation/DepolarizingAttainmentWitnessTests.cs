@@ -3,7 +3,7 @@ using RCPsiSquared.Diagnostics.Foundation;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>From-below pins for <see cref="DepolarizingAttainmentWitness"/>, the F5 live lab
-/// (registry F5, gate <c>simulations/f5_depolarizing_attainment.py</c>).
+/// (registry F5, gate <c>simulations/mirror/f5_depolarizing_attainment.py</c>).
 ///
 /// <para>The witness rebuilds the Hamiltonians as Gaussian-integer matrices, finds the commuting
 /// global strings exactly, applies the dissipator to them exactly, and reads the spectrum with its

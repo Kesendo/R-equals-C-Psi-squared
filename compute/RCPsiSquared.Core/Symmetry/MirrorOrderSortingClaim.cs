@@ -63,7 +63,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// mixed-scan fence (O(1) rejection), the σ_eff = +1 static column, the preparation
 /// parities as operator identities, the even/odd/zero cells (odd cell non-vacuous, generic
 /// cell responding), and the exactly-affine ε-leak (halving ratio 2). Mirrors the committed
-/// gate simulations/mirror_order_sorting.py (which adds the spectral-evenness face by
+/// gate simulations/mirror/mirror_order_sorting.py (which adds the spectral-evenness face by
 /// optimal-assignment matching) and the MirrorWorld adoption
 /// compute/MirrorWorld/OrderSorting.cs (twin RK4, run mode `sorting N`).</para>
 ///
@@ -128,7 +128,7 @@ public sealed class MirrorOrderSortingClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_MIRROR_ORDER_SORTING.md + " +
                "docs/proofs/PROOF_ZETA2_ANTI_PROTECTION.md + " +
-               "simulations/mirror_order_sorting.py (gate, PASS N = 4, 5 default; N = 6 via --deep) + " +
+               "simulations/mirror/mirror_order_sorting.py (gate, PASS N = 4, 5 default; N = 6 via --deep) + " +
                "simulations/zeta2_anti_protection.py (Theorem B gate) + " +
                "compute/MirrorWorld/OrderSorting.cs (the MirrorWorld adoption, run mode sorting N)")
     {

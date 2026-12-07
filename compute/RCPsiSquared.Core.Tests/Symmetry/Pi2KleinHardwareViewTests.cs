@@ -15,7 +15,7 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 ///
 /// <para>The reason, in docs/ANALYTICAL_FORMULAS.md's Klein view: Z dephasing keeps every string,
 /// a commutator adds the term's Klein cell and turns the y-parity by y(h) + 1, and the f83 start
-/// |+-+> is real with X strings in Pm (simulations/cube_old_questions_gate.py G5). The measured
+/// |+-+> is real with X strings in Pm (simulations/mirror/cube_old_questions_gate.py G5). The measured
 /// values are in ConfirmationsRegistry entry "f83_pi2_class_signature_marrakesh"; here the
 /// Klein-cell algebra alone is locked.</para>
 /// </summary>

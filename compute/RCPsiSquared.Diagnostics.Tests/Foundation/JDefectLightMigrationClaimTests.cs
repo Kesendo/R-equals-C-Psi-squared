@@ -14,7 +14,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// nonzero migration); (b) an independent dense check at δJ = 0.05, a point the battery
 /// does not touch, with the FULL greedy pairing and per-pair complementarity; (c) registry
 /// wiring (typed parents AbsorptionTheoremClaim + F1PalindromeIdentity, Tier1Derived).
-/// Python twin at N=4 and N=5: <c>simulations/jdefect_light_migration.py</c>.</summary>
+/// Python twin at N=4 and N=5: <c>simulations/spectral/jdefect_light_migration.py</c>.</summary>
 public class JDefectLightMigrationClaimTests
 {
     private const int N = 3;

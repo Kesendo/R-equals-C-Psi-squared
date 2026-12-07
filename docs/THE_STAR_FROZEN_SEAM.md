@@ -6,7 +6,7 @@ never un-freezes for N ≥ 5; the frozen seam is the structural ceiling g2 = 4/(
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 4.8)
 **Typed claim:** [`StarFrozenSeamClaim`](../compute/RCPsiSquared.Core/Symmetry/StarFrozenSeamClaim.cs)
 (Tier 1 candidate) + the live witness `StarFrozenSeamWitness` (`inspect --root starseam`).
-**Verifier:** [`star_frozen_seam.py`](../simulations/star_frozen_seam.py) (self-validating, N = 4..8).
+**Verifier:** [`star_frozen_seam.py`](../simulations/spectral/star_frozen_seam.py) (self-validating, N = 4..8).
 **Builds on:** [`PROOF_STRUCTURAL_CEILING.md`](proofs/PROOF_STRUCTURAL_CEILING.md) §7 (the star has no
 coherence horizon, the structural ceiling g2 = 4/(N−1)); `SecondClockRegimeClaim`, `CoherenceHorizonClaim`.
 
@@ -50,7 +50,7 @@ the choice proved at the Zeno end by [Theorem E (d)](proofs/PROOF_WEIGHT1_DEGENE
 star survivor darkens *further*, to **`⟨n_XY⟩(Q→∞) = 4/N`** (verified N = 5..8 on the boundary block
 (1, 1)): the single-excitation ZZ potential (hub `−(N−1)`, leaves `N−3`) shifts which `ad_H`-kernel
 commutant is darkest, from `4/(N−1)` (XY) to `4/N` (Heisenberg). Companion verifier:
-[`star_survivor_heisenberg.py`](../simulations/star_survivor_heisenberg.py).
+[`star_survivor_heisenberg.py`](../simulations/spectral/star_survivor_heisenberg.py).
 
 What is **model-robust** (holds in both XY and Heisenberg): the survivor is frozen (`|Im λ| = 0`) at
 every Q for N ≥ 5; it is the `[H,ρ] = 0` commutant only in the high-Q *limit* (`‖[H,ρ]‖ ∝ 1/Q`, not zero
@@ -58,7 +58,7 @@ at finite Q); it sits at the `(1,1)/(N−1,N−1)` popcount boundary (toward the
 shares the leading slowest rate, and with ZZ the next order picks the boundary, a hop between the hub and an arm
 being detuned by the imbalance of the other arms (the detuning form of [the Zeno end](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end), the hops' own
 correction read shared on the stars N = 4 to 7 and not proved there); without ZZ the boundary arrives at the order
-after, (J/γ)⁶, consistent with the spins' exchange statistics, free fermions on the same star tying every filling; in the Heisenberg star the block's slowest mode changes on the way, from the lifted wave to the hub-against-arms mode, in the arm-symmetric sector, whose populations are by that symmetry the energy mode's, at a level crossing between Q = 2 and 4 for N = 5 to 8 in the Pauli book, the mode whose ⟨n_XY⟩ → 4/N is the value above, a limiting height below 1 from N = 5 (read at N = 5 to 8) that makes it a Krein debt of [Theorem D](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing), and at N = 4, where the limit is 1 itself, the star's (1, 1) debt that Corollary D.1 counts, below the plane at every Q, which is why this star never hands its survivor to the band edge, while the XY star keeps the wave, row Z15 of [`f50_zeno_end_ferromagnet.py`](../simulations/f50_zeno_end_ferromagnet.py)); the star has no coherence horizon. Only
+after, (J/γ)⁶, consistent with the spins' exchange statistics, free fermions on the same star tying every filling; in the Heisenberg star the block's slowest mode changes on the way, from the lifted wave to the hub-against-arms mode, in the arm-symmetric sector, whose populations are by that symmetry the energy mode's, at a level crossing between Q = 2 and 4 for N = 5 to 8 in the Pauli book, the mode whose ⟨n_XY⟩ → 4/N is the value above, a limiting height below 1 from N = 5 (read at N = 5 to 8) that makes it a Krein debt of [Theorem D](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing), and at N = 4, where the limit is 1 itself, the star's (1, 1) debt that Corollary D.1 counts, below the plane at every Q, which is why this star never hands its survivor to the band edge, while the XY star keeps the wave, row Z15 of [`f50_zeno_end_ferromagnet.py`](../simulations/spectral/f50_zeno_end_ferromagnet.py)); the star has no coherence horizon. Only
 the light content *value* is model-specific. (The XY threshold logic, frozen iff `g2 = 4/(N−1) ≤ 1` with the N=4
 outlier, is likewise XY-specific; the Heisenberg star's `4/N` is at most 1 at N = 4 to 8 where read, and at N = 4 its survivor stays real at every Q read, its height rising to 1 (row Z15), so the N = 4 outlier is the XY star's alone.)
 
@@ -66,7 +66,7 @@ outlier, is likewise XY-specific; the Heisenberg star's `4/N` is at most 1 at N 
 
 A single `Q` does not tell the topologies apart: *below* its coherence horizon every topology's slowest
 mode is overdamped (real, `|Im| = 0`). At `Q = 1.5` the chain (every filling tied), ring `(2,2)`, and star `(1,1)`
-survivors are all frozen. The signature is the `|Im|(Q)` *curve* (gate-verified, `simulations/star_frozen_seam.py`):
+survivors are all frozen. The signature is the `|Im|(Q)` *curve* (gate-verified, `simulations/spectral/star_frozen_seam.py`):
 
 | topology | survivor as `Q` grows | un-freezes? |
 |---|---|---|
@@ -105,7 +105,7 @@ star by a **commutant** (the mode commutes with `H`). Both are frozen; the chain
 
 ## See also
 
-- Verifier (self-validating): `simulations/star_frozen_seam.py` (the pin at `Q=1.5`; the `|Im|(Q)` sweep;
+- Verifier (self-validating): `simulations/spectral/star_frozen_seam.py` (the pin at `Q=1.5`; the `|Im|(Q)` sweep;
   the `g2 = 4/(N−1) ≤ 1` threshold across `N = 4..8`). Reuses `simulations/carbon/incompleteness_survivor.py`
   (the sector-projected survivor, validated bit-for-bit vs the full `4^N` `L` at `N = 4`).
 - The ceiling: `docs/proofs/PROOF_STRUCTURAL_CEILING.md` (`g2 = 4/(N−1)`, §7 no-horizon); `StructuralCeilingClaim`,

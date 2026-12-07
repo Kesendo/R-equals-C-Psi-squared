@@ -22,7 +22,7 @@ between the anchors Q=0, Q_EP, Q_peak:
      coherence-rate label Q_label. Canonical Lindblad Q is 2 Q_label; populations alone
      do not identify an EP or its Jordan character.
 
-Console sibling (clock + defectiveness, text): simulations/f86_ep_through_the_clock.py.
+Console sibling (clock + defectiveness, text): simulations/spectral/f86_ep_through_the_clock.py.
 Produces: simulations/results/ep_transition/ep_transition.png
 """
 from __future__ import annotations

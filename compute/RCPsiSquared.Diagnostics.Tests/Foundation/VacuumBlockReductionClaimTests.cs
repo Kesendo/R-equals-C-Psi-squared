@@ -12,7 +12,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// the resolved V-Effect identity and absent aromaticity thesis named in the Summary); (b) the
 /// bit-exact N=5 anchor the claim banks, recomputed live through its witness; (c) registry wiring
 /// (typed parent AbsorptionTheoremClaim). Witness twin: <see cref="SectorReductionWitness"/>
-/// (inspect --root reduction); Python twin: <c>simulations/birth_canal_vacuum_block_verifier.py</c>.</summary>
+/// (inspect --root reduction); Python twin: <c>simulations/gamma/birth_canal_vacuum_block_verifier.py</c>.</summary>
 public class VacuumBlockReductionClaimTests
 {
     // ------------------------------------------------------------------

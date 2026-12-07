@@ -132,7 +132,7 @@ public readonly struct Sqrt23 : IEquatable<Sqrt23>
 /// conditional identity and of the zero-frequency endpoint room, recomputed at inspect time in
 /// exact Q(√2, √3) arithmetic (<see cref="Sqrt23"/>). Every check is an equality or an exact sign;
 /// frequency membership is decided exactly as well, so no tolerance enters anywhere. The SymPy gate
-/// <c>simulations/n11_compressed_density_gate.py</c> computes the same radicals independently.</summary>
+/// <c>simulations/spectral/n11_compressed_density_gate.py</c> computes the same radicals independently.</summary>
 public sealed class CompressedDensityN11Witness : IInspectable
 {
     public const int SiteCount = 11;

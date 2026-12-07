@@ -12,7 +12,7 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 /// on Hamiltonians of Π²-even bilinears + Z-dephasing: the YZ+ZY chain and the nine
 /// pure Π²-even non-truly pairs at N = 3, 4, 5, with the pure dissipator and a mixed truly +
 /// non-truly H at N = 3, residual below 1e-10. Mirrors the
-/// numerical scan in <c>simulations/f108_part1_pi_family_scan.py</c>.</summary>
+/// numerical scan in <c>simulations/mirror/f108_part1_pi_family_scan.py</c>.</summary>
 public class F108Part1Pi2EvenAlwaysPalindromicTests
 {
     private static F108Part1Pi2EvenAlwaysPalindromic Make() =>
@@ -211,7 +211,7 @@ public class F108Part1Pi2EvenAlwaysPalindromicTests
     public void AllNinePi2EvenNonTrulyPairs_ResidualIsZero_AtN(int N)
     {
         // Mirrors the 9-pair Phase 2 enumeration in
-        // simulations/f108_part1_pi_family_scan.py. Each pair must have
+        // simulations/mirror/f108_part1_pi_family_scan.py. Each pair must have
         // operator-level residual = 0 under Π_5bilinear.
         var pairs = EnumeratePurePi2EvenNonTrulyPairs();
         Assert.Equal(9, pairs.Count); // Sanity: exactly 9 pairs per Phase 1 of the scan.

@@ -1,7 +1,7 @@
 # The lattice opening law: the heavier sock minus the living spook
 
 **Date:** 2026-07-16 (evening, found playing)
-**Status:** verified from below. Gate: [`simulations/lattice_opening_law.py`](../../simulations/lattice_opening_law.py) (N = 2, 3, all PASS, exit 0). C# pin: `LatticeTests.The_Opening_Law_Holds_On_The_Cat_Pair` in `compute/MirrorWorld.Tests`.
+**Status:** verified from below. Gate: [`simulations/mirror/lattice_opening_law.py`](../../simulations/mirror/lattice_opening_law.py) (N = 2, 3, all PASS, exit 0). C# pin: `LatticeTests.The_Opening_Law_Holds_On_The_Cat_Pair` in `compute/MirrorWorld.Tests`.
 **Where it came from:** playing the bridged lattice (`compute/MirrorWorld/Lattice.cs`, the Klein V₄ of watchings) with the SpookyAction seed, in an interactive toy built the same evening. Tom read the curves and said the closed form approaches the lattice curve; chasing that sentence produced the general law. The first headwork guess ("the Bell seed closes the lattice for all t") was WRONG; the measured number 0.432 = (1 − e⁻²)/2 exposed the closed form.
 
 ## Setup
@@ -87,7 +87,7 @@ uniform watching until a second consumer wants the profile).
 
 ## Files
 
-- Gate: [`simulations/lattice_opening_law.py`](../../simulations/lattice_opening_law.py)
+- Gate: [`simulations/mirror/lattice_opening_law.py`](../../simulations/mirror/lattice_opening_law.py)
   (T0 site-resolved turned rule + wrong-rule discriminator, T1 the law across θ for
   one- and two-sided watching, T2 J/ZZ blindness, T3 the Bell corner; N = 2, 3).
 - C# pin: `The_Opening_Law_Holds_On_The_Cat_Pair` in

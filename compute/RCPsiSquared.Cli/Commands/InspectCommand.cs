@@ -999,7 +999,7 @@ public static class InspectCommand
             _ => new NodePairResolventWitness(),
             RequiresN: false, HonorsOptionalN: false),
         new("depol", "F5 THE DEPOLARIZING ERROR AS A BOUND AND ITS ATTAINMENT (registry F5, claim " +
-            "F5DepolarizingErrorPi2Inheritance, gate simulations/f5_depolarizing_attainment.py): the rate shortfall " +
+            "F5DepolarizingErrorPi2Inheritance, gate simulations/mirror/f5_depolarizing_attainment.py): the rate shortfall " +
             "2σ − r_max is at least (2/3)σ for every H, equal exactly when ad_H has an eigenvector among " +
             "the operators traceless on every site; off the isotropic class a Pauli channel's bound is " +
             "2 Σ_l min_P γ_P^l with the fast span in place of E. Three computations meet at inspect time: " +

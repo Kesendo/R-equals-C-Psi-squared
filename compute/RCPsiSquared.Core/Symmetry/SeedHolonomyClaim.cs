@@ -14,7 +14,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// NinetyDegreeMirrorMemory) — a correspondence DECIDED 2026-07-16 (the third-clock control,
 /// experiments/spectral/SEED_HOLONOMY_THIRD_CLOCK.md): the holonomy Z₄ is NOT Π's Z₄ and not the Clifford-degree
 /// mod-4 — it is generic EP2 geometry. A random complex-symmetric pencil with no palindrome, chain, or
-/// Clifford structure carries the identical ±i / M₂=−I / M₄=+I signature (simulations/seed_holonomy_generic.py:
+/// Clifford structure carries the identical ±i / M₂=−I / M₄=+I signature (simulations/spectral/seed_holonomy_generic.py:
 /// 5/5 random pencils plus a disguised deterministic EP2, machine-zero residuals, √ε gap slope 0.500; C# pin
 /// <c>EigenvectorHolonomyTests.DisguisedPiFreeEP2_SameMod4Holonomy_TheThirdClockIsGeneric</c>). What the clocks
 /// share is the scalar i alone (see experiments/mirror/ONE_FOUR_THESIS.md). Gauge note: ±i / mod-4 is the

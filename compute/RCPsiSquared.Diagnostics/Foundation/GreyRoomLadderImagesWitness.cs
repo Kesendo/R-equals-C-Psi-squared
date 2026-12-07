@@ -10,7 +10,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for F171, the grey rooms inside the coloured blocks (claim
 /// <see cref="GreyRoomLadderImagesClaim"/>, proof <c>docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md</c>, gates
-/// <c>simulations/grey_glass_gate.py</c> and <c>simulations/grey_glass_ring_rooms.py</c>, the page
+/// <c>simulations/spectral/grey_glass_gate.py</c> and <c>simulations/spectral/grey_glass_ring_rooms.py</c>, the page
 /// <c>docs/THE_GREY_GLASS.md</c>): under Z dephasing at one rate on every site the dissipator is one number
 /// −2γk on each Hamming plane of a joint-popcount block, and the η ladder Φ and the spin ladder S⁻ carry the
 /// boundary block (k, 0) of the XY chain, one-to-one, into every block (p, q) whose window holds k, a grey room

@@ -102,7 +102,7 @@ equals exactly 1/4 in this normalization. For any
 other α it carries a Ψ^(α − 2) factor and depends on the coherence. So 1/4 is
 singled out within this assumed recurrence family. It is not a derivation of
 the family from Rényi entropy or Lindblad dynamics. (Derived algebraically and verified
-symbolically in `simulations/review2_A3_renyi.py`; full treatment in the
+symbolically in `simulations/foundations/review2_A3_renyi.py`; full treatment in the
 [roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md), Layer 6.) QED for the conditional algebra.
 
 ---

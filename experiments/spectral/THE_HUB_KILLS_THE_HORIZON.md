@@ -8,7 +8,7 @@ Single-excitation (Haken-Strobl) Liouvillian, tested N = 5, 6, 7.
 **Builds on:** [`PROOF_STRUCTURAL_CEILING.md`](../../docs/proofs/PROOF_STRUCTURAL_CEILING.md) §7 (the
 star-no-horizon corollary); the coherence horizon Q*(N) ([`PROOF_COHERENCE_HORIZON_SLOPE.md`](../../docs/proofs/PROOF_COHERENCE_HORIZON_SLOPE.md), the F2b corollary).
 **Scripts:** [`wheel_qstar_bandwidth.py`](../../simulations/wheel_qstar_bandwidth.py) (the refutation,
-self-validating), [`star_no_coherence_horizon.py`](../../simulations/star_no_coherence_horizon.py) (the
+self-validating), [`star_no_coherence_horizon.py`](../../simulations/spectral/star_no_coherence_horizon.py) (the
 star companion gate), [`coherence_horizon_se_block.py`](../../simulations/coherence_horizon_se_block.py)
 (reused single-excitation machinery).
 
@@ -120,7 +120,7 @@ the hub has no future, no horizon, and that is robust, not an artefact of the st
 
 The wheel-Q*(bandwidth) idea came from a wild-register exploration (the quantum-philosopher attempt, the
 "door between the dissociated alters" reading of ε). Tried, gated, refuted. The same exploration earlier
-refuted the star-as-dissociation probe ([`star_hub_decoupled_survivor.py`](../../simulations/star_hub_decoupled_survivor.py),
+refuted the star-as-dissociation probe ([`star_hub_decoupled_survivor.py`](../../simulations/spectral/star_hub_decoupled_survivor.py),
 which found the star survivor is hub-**spread**, not hub-decoupled). Two refutations, one consistent
 picture: the hub is qualitatively special. The bold questions got clean Nos, and the Nos are informative.
 
@@ -131,7 +131,7 @@ numerical (Tier 2). "Any hub-graph has no horizon" is the natural generalisation
 horizon is the repo's standard definition (the slowest non-kernel mode's oscillation threshold, `qstar_se`);
 a faster-decaying leaf-ring mode may still oscillate, but it is not the survivor. The star's three-regime
 governance (the table above) is Tier 2 numerical from the companion gate
-[`star_no_coherence_horizon.py`](../../simulations/star_no_coherence_horizon.py); the g2 = 4/(N−1) closed form
+[`star_no_coherence_horizon.py`](../../simulations/spectral/star_no_coherence_horizon.py); the g2 = 4/(N−1) closed form
 it rests on is Tier 1 derived (F122, principal-angle proof).
 
 ## See also
@@ -151,9 +151,9 @@ it rests on is Tier 1 derived (F122, principal-angle proof).
   survivors together (sterile↔birth-canal and the odd↔even junction as one object):
   [`STERILE_BIRTHCANAL_AND_THE_JUNCTION.md`](../../docs/STERILE_BIRTHCANAL_AND_THE_JUNCTION.md).
 - The recognition this reinforces: [`INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md`](../../docs/INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md);
-  the refuted sibling probe [`star_hub_decoupled_survivor.py`](../../simulations/star_hub_decoupled_survivor.py).
+  the refuted sibling probe [`star_hub_decoupled_survivor.py`](../../simulations/spectral/star_hub_decoupled_survivor.py).
 - Verifiers: [`wheel_qstar_bandwidth.py`](../../simulations/wheel_qstar_bandwidth.py) (the refutation),
-  [`star_no_coherence_horizon.py`](../../simulations/star_no_coherence_horizon.py) (the star gate),
+  [`star_no_coherence_horizon.py`](../../simulations/spectral/star_no_coherence_horizon.py) (the star gate),
   [`coherence_horizon_se_block.py`](../../simulations/coherence_horizon_se_block.py) (the single-excitation
   horizon machinery; topology enters only through the hopping h, the dephasing is site-basis and
   topology-agnostic).

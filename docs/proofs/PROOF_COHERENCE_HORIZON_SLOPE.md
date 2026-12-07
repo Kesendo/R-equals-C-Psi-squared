@@ -147,7 +147,7 @@ geometric resummation, recovering the discrete accident.
   the same "second clock" family.
 - F-registry: the F2b "two clocks" corollary, `docs/ANALYTICAL_FORMULAS.md`.
 - Verifiers: `simulations/coherence_horizon_slope.py` (self-validating: slope refutes √2/π, q_min·N → π, the
-  8γ dispersion via overdamped real roots) and `simulations/coherence_horizon_slope_largeN.py` (the sparse
+  8γ dispersion via overdamped real roots) and `simulations/spectral/coherence_horizon_slope_largeN.py` (the sparse
   shift-invert sweep to N=120), on top of `simulations/coherence_horizon_se_block.py` (the SE-EP reduction,
   self-validating N=2..8).
 

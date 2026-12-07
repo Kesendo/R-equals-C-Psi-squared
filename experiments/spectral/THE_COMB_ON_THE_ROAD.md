@@ -105,7 +105,7 @@ omitting F130's, and did not know that the census's first column is a committed 
   at the flown pair only. The nearest bond detuning of a collision object is F130's, not one of the
   five: `f130_time_domain_decoupling.py` gate G4, *"the broken comb: a defect bond (delta = 0.15) destroys
   the eigenmultiplet property"*, on a level-collision multiplet whose pair 2 + 10 = 12 = n is not clean
-  (`simulations/endpoint_density_gate.py` also builds chains from per-bond vectors and reads level
+  (`simulations/spectral/endpoint_density_gate.py` also builds chains from per-bond vectors and reads level
   coincidences of ad_H eigenspaces off them, a different object again, no F129 in it).
   Every other detuning in the tree is on other laws or other objects: F160/Crack/Warble, F157/BlindSeat, the two
   gap-dominance Scope fences, F155/F112/F113, XY_FROZEN_BAND, F92/F93, and F142's ladder break-inputs
@@ -140,7 +140,7 @@ omitting F130's, and did not know that the census's first column is a committed 
   the arc calls a NEGATIVE CONTROL (a configuration where the law must not fire); deciding n·D in
   ℤ[ζ_2n] instead of sampling u is the arc's own first trap avoided, the F157 Δ-locus move on the u axis.
 - **The code.** `compute/MirrorWorld/LevelCollision.cs` (`CensusOf(int n)`), `Seed.cs`
-  (`VanishingTriples()`), `simulations/scalar_count.py` (`energy_classes(N, l)`),
+  (`VanishingTriples()`), `simulations/spectral/scalar_count.py` (`energy_classes(N, l)`),
   `simulations/f129_level_collision_law.py` (`level_vec(n, t)`): every one builds the comb from n
   internally and none accepts a level array. `Crack.Levels(points)` returns the road's N levels at any
   rational u with no eigensolver; F129's census and the crack's road had never been composed. This
@@ -150,7 +150,7 @@ omitting F130's, and did not know that the census's first column is a committed 
   typed census of F129's collisions by the same exact route, live to n ≤ 60; like the others it builds
   the comb from n.   Two committed scripts already write Theorem G's Hellmann-Feynman element on the
   chain's sine modes, one bond in: `simulations/handshake_rk_first_principles.py` (*"d eps_1/dJ_b =
-  <psi_1|V_b|psi_1> = 2 psi_1(b)psi_1(b+1)"*) and `simulations/handshake_rk_block.py`; the wrap-bond
+  <psi_1|V_b|psi_1> = 2 psi_1(b)psi_1(b+1)"*) and `simulations/spectral/handshake_rk_block.py`; the wrap-bond
   form and its identity with F65's rate are new, the move is not.
 - **[`docs/GLOSSARY.md`](../../docs/GLOSSARY.md) and the words.** No *comb*, no *crack*. *Road* is spent in
   F89's arc in a path sense F160's sweep record judged shared rather than colliding. *Survivor* is

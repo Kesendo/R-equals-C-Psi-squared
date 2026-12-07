@@ -59,7 +59,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// and F112-Y (docs/proofs/PROOF_F112_CROSS_DEPHASE_VIA_KLEIN_V4.md) gives
 /// the full cross-dephase F112 family this way. F108 Parts 1, 2, 3
 /// (docs/proofs/PROOF_F108_KLEIN_V4_EQUIVALENCE.md, gates
-/// simulations/f107_f110_route_gate.py G1 and simulations/f108_klein_transport_gate.py;
+/// simulations/f107_f110_route_gate.py G1 and simulations/mirror/f108_klein_transport_gate.py;
 /// on Π_5b the roles of H and Q_zx are exchanged relative to the canonical Π_d):
 /// the Klein-V₄ acts simply transitively on the four oriented Π_5b mirrors Π_5b(Z), Π_5b(X), Π_5b(Y) = (−1)^N·Π_5b(Z)⁻¹ and (−1)^N·Π_5b(X)⁻¹ (D: Z↔Y, H: Z↔X, Q_zx: X↔Y, each sending the remaining variant to (−1)^N·Π_5b(X)⁻¹). Part 2 follows from Part 1 by the Hadamard (Q_zx, landing on the other orientation) or by H, which carries Π_5b(Z) to Π_5b(X) and L_Z to L_X; Part 3 by the quarter turn about X, outside the V₄, which carries L_Z to L_Y and fixes Π_5b(Z), or by D on the mirror with the dissipator identity re-checked for Y (D keeps the letter).</para>
 ///

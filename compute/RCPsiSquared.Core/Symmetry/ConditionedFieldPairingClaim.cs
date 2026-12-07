@@ -29,7 +29,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Live witness: <c>compute/RCPsiSquared.Diagnostics/Foundation/ConditionedFieldPairingWitness.cs</c>,
 /// <c>inspect --root conditionedfield</c>, which proves the block identities on a grid of parameter points one wider
 /// than their degree (a polynomial of degree at most four in each of five variables that vanishes on such a grid is
-/// zero), beside the registry's gate <c>simulations/thermal_third_moment.py</c>, which proves them with h, w and the
+/// zero), beside the registry's gate <c>simulations/mirror/thermal_third_moment.py</c>, which proves them with h, w and the
 /// rates as symbols. Parent: <see cref="ThermalThirdMomentClaim"/>, whose law at this H is the x¹³ coefficient.
 /// Adjacent: <see cref="MomentTowerPumpChannelClaim"/> (whose battery takes X₀ + X₀Z₁ as its rung-2 case),
 /// <see cref="PalindromeComplementConnectionClaim"/> (Theorem 4 conditions on the bits of undephased sites, the same

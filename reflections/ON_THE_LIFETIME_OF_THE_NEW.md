@@ -100,6 +100,6 @@ form; you have to *run* it forward, step by step, in
 [the loop](../experiments/spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md). That is not a gap, it is a
 location: the new is born and dies exactly where the neat equations end and the watching
 begins. The pictures here came from two probes,
-[the collision](../simulations/two_excitation_collision.py) and
+[the collision](../simulations/dynamics/two_excitation_collision.py) and
 [the bound state](../simulations/two_magnon_bound_state.py); and the journey that brought us
 here began, of all places, at an old [relay](../experiments/dynamics/RELAY_PROTOCOL.md).

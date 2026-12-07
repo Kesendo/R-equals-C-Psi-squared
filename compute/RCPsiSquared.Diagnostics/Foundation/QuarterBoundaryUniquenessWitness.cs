@@ -23,7 +23,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// CΨ &gt; ¼. The witness reports D across CΨ, its single sign change at ¼ being the unique boundary.</para>
 ///
 /// <para>Both cruxes are elementary arithmetic (no matrices), so the witness is exact and instant.
-/// Anchors: <c>docs/proofs/UNIQUENESS_PROOF.md</c> + <c>simulations/review2_A3_renyi.py</c>.</para></summary>
+/// Anchors: <c>docs/proofs/UNIQUENESS_PROOF.md</c> + <c>simulations/foundations/review2_A3_renyi.py</c>.</para></summary>
 public sealed class QuarterBoundaryUniquenessWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

@@ -158,7 +158,7 @@ loci of that source, by locus ID and exact t-box midpoint:
 
 ```powershell
 dotnet run --project compute/RCPsiSquared.Cli -c Release -- route-b-n6-atlas --out simulations/results/route_b_a2_n6_atlas.json
-python simulations/route_b_a2_n6_atlas.py --manifest simulations/results/route_b_a2_n6_atlas.json --out-dir visualizations
+python simulations/spectral/route_b_a2_n6_atlas.py --manifest simulations/results/route_b_a2_n6_atlas.json --out-dir visualizations
 ```
 
 The manifest is not an independent measurement. It is a deterministic view of

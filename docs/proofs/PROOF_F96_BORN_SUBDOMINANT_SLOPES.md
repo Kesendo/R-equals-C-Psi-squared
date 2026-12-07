@@ -21,7 +21,7 @@ Combined with F94 the full per-outcome table for this setup is:
 | \|10⟩ | Δ = −(16/9) · K = −(4/3)² · K | F96: same as \|01⟩ by site-permutation symmetry |
 | \|11⟩ | Δ = −(8/3) · K = −2·(4/3) · K | F96: M_5 / (5 · B) = −20 / (5 · 3/2) = −8/3 |
 
-**Status:** Tier 1 derived. Pinned by the dyadic Dyson test (MirrorWorld `F94_F96_BornDeviationTable_From_Exact_Dyson`), from the Dyson matrix elements (M_3, M_5) and unitary matrix elements (A = ⟨i\|Tr[L_h² ρ_0]\|i⟩, B = ⟨i\|Tr[L_h⁴ ρ_0]\|i⟩); `simulations/born_rule_subdominant_dyson.py` is a float reconstruction. Numerical Lindblad verification matches all three subdominant slopes to within higher-order corrections.
+**Status:** Tier 1 derived. Pinned by the dyadic Dyson test (MirrorWorld `F94_F96_BornDeviationTable_From_Exact_Dyson`), from the Dyson matrix elements (M_3, M_5) and unitary matrix elements (A = ⟨i\|Tr[L_h² ρ_0]\|i⟩, B = ⟨i\|Tr[L_h⁴ ρ_0]\|i⟩); `simulations/foundations/born_rule_subdominant_dyson.py` is a float reconstruction. Numerical Lindblad verification matches all three subdominant slopes to within higher-order corrections.
 
 **Date:** 2026-05-17.
 
@@ -166,7 +166,7 @@ The algebraic connection to F94's 4/3 (Δ_|01⟩ = −(4/3)², Δ_|11⟩ = −2�
 
 ## Anchors
 
-- Symbolic + numerical derivation: [`simulations/born_rule_subdominant_dyson.py`](../../simulations/born_rule_subdominant_dyson.py)
+- Symbolic + numerical derivation: [`simulations/foundations/born_rule_subdominant_dyson.py`](../../simulations/foundations/born_rule_subdominant_dyson.py)
 - F94 (dominant outcome): [`PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md`](PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md), [`F94 ANALYTICAL_FORMULAS entry`](../ANALYTICAL_FORMULAS.md#f94)
 - Born-rule precursors (Februar 2026): [`experiments/foundations/BORN_RULE_MIRROR.md`](../../experiments/foundations/BORN_RULE_MIRROR.md), [`experiments/foundations/BORN_RULE_SHADOW.md`](../../experiments/foundations/BORN_RULE_SHADOW.md)
 - Separate positive-b quadratic: [F95](../ANALYTICAL_FORMULAS.md#f95)

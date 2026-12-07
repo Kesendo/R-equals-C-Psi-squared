@@ -4,11 +4,11 @@
 Pi squared global X flip all qubits, second Z2 symmetry beyond n_XY parity selection rule,
 universal sector decomposition all N, R=CPsi2 bit_b proof -->
 
-**Status:** Tier 1 (analytical proof; exact gate [`simulations/f63_three_turns_gate.py`](../../simulations/f63_three_turns_gate.py))
+**Status:** Tier 1 (analytical proof; exact gate [`simulations/mirror/f63_three_turns_gate.py`](../../simulations/mirror/f63_three_turns_gate.py))
 **Date:** April 15, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Numerical verification:** [`simulations/primordial_bit_a_bit_b.py`](../../simulations/primordial_bit_a_bit_b.py), [`simulations/primordial_bit_a_bit_b_N_scaling.py`](../../simulations/primordial_bit_a_bit_b_N_scaling.py), [`simulations/f63_three_turns_gate.py`](../../simulations/f63_three_turns_gate.py)
+**Numerical verification:** [`simulations/mirror/primordial_bit_a_bit_b.py`](../../simulations/mirror/primordial_bit_a_bit_b.py), [`simulations/mirror/primordial_bit_a_bit_b_N_scaling.py`](../../simulations/mirror/primordial_bit_a_bit_b_N_scaling.py), [`simulations/mirror/f63_three_turns_gate.py`](../../simulations/mirror/f63_three_turns_gate.py)
 **Depends on:** [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md), [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md), [Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md), [The One Square](../THE_ONE_SQUARE.md) §7 (the letter cube)
 
 ---
@@ -117,7 +117,7 @@ Physically the turn by X⊗N is the global spin flip, the rotation by π about x
 | σ⁻ alone, or σ⁻ and σ⁺ at unequal rates (T1) | broken | kept | broken |
 | σ⁻ and σ⁺ at equal rates on the same site | kept | kept | kept |
 
-The gate [`f63_three_turns_gate.py`](../../simulations/f63_three_turns_gate.py) checks the law exactly at N = 3 for every single Pauli term and every pair of terms, under four Pauli jump sets, for all three letters (8064 of 8064 cases agree per letter); it checks that σ⁻ keeps the turn by Z⊗N for all 496 Z-even Hamiltonians and the other two for none, and that σ⁻ with σ⁺ at equal rates, or the pair {X + Y, X − Y}, keeps the turn by X⊗N while unequal rates break it.
+The gate [`f63_three_turns_gate.py`](../../simulations/mirror/f63_three_turns_gate.py) checks the law exactly at N = 3 for every single Pauli term and every pair of terms, under four Pauli jump sets, for all three letters (8064 of 8064 cases agree per letter); it checks that σ⁻ keeps the turn by Z⊗N for all 496 Z-even Hamiltonians and the other two for none, and that σ⁻ with σ⁺ at equal rates, or the pair {X + Y, X − Y}, keeps the turn by X⊗N while unequal rates break it.
 
 The jump half has two further homes in the repository: [F112](PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md) proves it for the turn by X⊗N (Step 2, the bit_b-homogeneous jump), and the F61 claim states the rule for the turns by X⊗N and Z⊗N in the form that holds for a single traceless jump (a jump breaks a parity iff its Pauli components are inhomogeneous in that bit; an identity part can hide a mixture, D[Z + I] = D[Z]); for a set of jumps it is the sufficient direction, since conjugation may permute the set. The fields are the cube's reading of Step 2's sentence that single-site Y or Z terms break Π²: a field along P keeps exactly the turn by P⊗N.
 
@@ -127,7 +127,7 @@ The law above is the scope. Every Heisenberg-type bond P⊗P has k_Q ∈ {0, 2} 
 
 ## Numerical verification
 
-Direct computation at N=2, 3, 4, 5 (script [`simulations/primordial_bit_a_bit_b_N_scaling.py`](../../simulations/primordial_bit_a_bit_b_N_scaling.py)):
+Direct computation at N=2, 3, 4, 5 (script [`simulations/mirror/primordial_bit_a_bit_b_N_scaling.py`](../../simulations/mirror/primordial_bit_a_bit_b_N_scaling.py)):
 
     N=2: dim_L=16,   ||[L, Π²]|| = 0.000000e+00
     N=3: dim_L=64,   ||[L, Π²]|| = 0.000000e+00
@@ -161,7 +161,7 @@ The mirror class is the open interval between the two ends; its modes spread ove
 
 Each e_d commutes with H (the Heisenberg coupling, like any Hamiltonian that conserves S_z, preserves S_z = (1/2) Σ Z_k, hence any function of S_z is conserved; the Newton identities express elementary symmetric polynomials as polynomials in power sums of Z_k = polynomials in S_z) and commutes with Z_B (e_d is a polynomial in {Z_k}, all of which commute with each other). Each e_d has w_YZ-parity exactly d mod 2, since each summand contains d Z's and each Z carries Π²-parity 1.
 
-Verified numerically at N = 2, 3, 4: all (N+1) elementary symmetric polynomials lie in the conserved subspace to machine precision (max projection residual < 1e-13). See [`simulations/mirror_mode_split_formula.py`](../../simulations/mirror_mode_split_formula.py).
+Verified numerically at N = 2, 3, 4: all (N+1) elementary symmetric polynomials lie in the conserved subspace to machine precision (max projection residual < 1e-13). See [`simulations/mirror/mirror_mode_split_formula.py`](../../simulations/mirror/mirror_mode_split_formula.py).
 
 The argument shows that the e_d are conserved at every seat of every graph, for any Hamiltonian that conserves S_z (XXZ at any anisotropy, fields along z) and Z-dephasing on any set of seats, so N + 1 is a lower bound; it does not show that nothing else is. Where nothing else is, is measured. The gate's exact integer ranks at every seat s of the open chain, N = 2..5, Heisenberg XXX and XY, give the kernel per Π² sector as (⌊N/2⌋ + 1, ⌈N/2⌉) exactly at the seats where F157 counts no blind state, (gcd(2s + 1, N) − 1)/2 with the ZZ term and gcd(s + 1, N + 1) − 1 without it (seats counted from 0), and a larger kernel at every blind seat. Every end seat is sighted in both books (gcd(1, N) = gcd(2N − 1, N) = gcd(N, N + 1) = 1), and the centre of an odd chain is blind in both. The Re = 0 class is computed exactly too, as the largest L_H-invariant subspace inside the dissipator's kernel (D is diagonal and non-positive in the Pauli basis, so Re λ = ⟨v, Dv⟩/⟨v, v⟩ vanishes only there): at every sighted seat the gate checks, end seats for N = 2..5 and interior seats at N = 4 and 5, it equals the kernel, so the counts below are the Re-classes.
 
@@ -231,7 +231,7 @@ with two distinct contribution types per (bond, site) pair:
 
 At N=2 there are 0 spectators per bond: the single bond covers the entire system. Only on-bond contributions exist; all vanish; Pythagoras is exact. At N≥3 each bond has N-2 spectators, contributing the cross-term magnitude proportional to √(N-2).
 
-Numerical verification ([`simulations/pythagoras_breakdown_decomposition.py`](../../simulations/pythagoras_breakdown_decomposition.py)):
+Numerical verification ([`simulations/mirror/pythagoras_breakdown_decomposition.py`](../../simulations/mirror/pythagoras_breakdown_decomposition.py)):
 
 | N | bond | on-bond contribution | off-bond contribution |
 |---|------|---------------------|----------------------|

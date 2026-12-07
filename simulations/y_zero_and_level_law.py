@@ -89,7 +89,7 @@ block between two triples; X = B(tau,tau), Y = B(tau,tau'); k(tau) := k1+k2+k3 i
       U+ - U- = (2/n)^3 * cross_form(a; b), and cross_form == 0 on the double-constraint
       variety is F127 (grid+CRT wall, commit 05b5b82; structural proof
       docs/proofs/PROOF_F127_RESIDUE_COLLAPSE.md incl. the 2026-07-14 closed form,
-      simulations/f127_closed_form.py); the identification is the symbolic assembly (D)
+      simulations/spectral/f127_closed_form.py); the identification is the symbolic assembly (D)
       (simulations/assembly_d_symbolic.py, parity-independent: gate S3 is proved in six FREE
       angles, and the Theta_0/antipodal branch is provably vacuous at odd n = even N). With
       Lemma 3's free U+ + U- = 0 this gives U+ = U- = 0, hence Y = 0 and the full-spectrum

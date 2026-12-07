@@ -6,7 +6,7 @@
 **Authors:** Thomas Wicht, Claude Opus 4.7 (1M context)
 **Scripts:**
 - [`bond_isolate_compare_n7.py`](../../simulations/bond_isolate_compare_n7.py): N=7 single-bond pairwise comparison (six bonds, 30 ordered pairs).
-- [`bond_isolate_long_range_verify.py`](../../simulations/bond_isolate_long_range_verify.py): N=4 single-pair NN + long-range verification (6 site pairs, direct expm-of-Liouvillian).
+- [`bond_isolate_long_range_verify.py`](../../simulations/spectral/bond_isolate_long_range_verify.py): N=4 single-pair NN + long-range verification (6 site pairs, direct expm-of-Liouvillian).
 - [`bond_isolate_topology_classes_n7.py`](../../simulations/bond_isolate_topology_classes_n7.py): N=7 multi-bond topology-class consistency (14 classes).
 
 **Outputs:** [`bond_isolate/`](../../simulations/results/bond_isolate/) (28 CSVs at N=7 + two comparison plots).
@@ -414,7 +414,7 @@ with the topology-class oscillatory residual coming entirely from per-block (SE,
 
 Path-2 has only S_2 chain-mirror symmetry of H_B (sites 0 ↔ 2 exchange, site 1 fixed). The 9-dim (SE, DE) sub-block of L_super splits into S_2-sym (5-dim) + S_2-anti (4-dim). ρ_block(0)'s S_3-symmetric component lies entirely in the S_2-sym 5-dim subspace.
 
-The characteristic polynomial of the 5×5 S_2-sym L_super sub-block factors **explicitly** ([`f89_path2_se_de_symbolic.py`](../../simulations/f89_path2_se_de_symbolic.py)):
+The characteristic polynomial of the 5×5 S_2-sym L_super sub-block factors **explicitly** ([`f89_path2_se_de_symbolic.py`](../../simulations/spectral/f89_path2_se_de_symbolic.py)):
 
     char(λ) = −(λ + 2γ)·(λ + 6γ)·[λ³ + 10γ·λ² + (28γ² + 32J²)·λ + (24γ³ + 96γJ²)]
 
@@ -463,7 +463,7 @@ The remaining 8 eigenvalues live in:
     F_8(λ) = λ⁸ + 32·λ⁷ + (72q² + 432)·λ⁶ + (−64iq³ + 1728q² + 3200)·λ⁵
               + (1200q⁴ − 1280iq³ + 16608q² + 14176)·λ⁴ + (… higher q-powers)
 
-`F_8` is **irreducible** over Q, Q[i], Q[√5], and Q[i, √5] (verified via [`f89_path3_octic_factor_test.py`](../../simulations/f89_path3_octic_factor_test.py)). Combined with the Galois analysis in [F89_PATH_K_GALOIS.md](F89_PATH_K_GALOIS.md) (Gal(F_8) = S_8, non-solvable), its eight roots admit no radical closure as functions of q. For q = 1.5 they cluster around λ_avg = −4γ (consistent with the centred form μ = λ + 4γ killing the λ⁷ term; trace(F_8) = −32 spreads 8 eigenvalues at average rate 4γ, between the AT-quantized 2γ and 6γ).
+`F_8` is **irreducible** over Q, Q[i], Q[√5], and Q[i, √5] (verified via [`f89_path3_octic_factor_test.py`](../../simulations/spectral/f89_path3_octic_factor_test.py)). Combined with the Galois analysis in [F89_PATH_K_GALOIS.md](F89_PATH_K_GALOIS.md) (Gal(F_8) = S_8, non-solvable), its eight roots admit no radical closure as functions of q. For q = 1.5 they cluster around λ_avg = −4γ (consistent with the centred form μ = λ + 4γ killing the λ⁷ term; trace(F_8) = −32 spreads 8 eigenvalues at average rate 4γ, between the AT-quantized 2γ and 6γ).
 
 | Eigenvalue source | Count | Closed form |
 |---|---|---|
@@ -498,7 +498,7 @@ For each of the 10 path-3 populated mode-groups at q=1.5, fit the per-mode ampli
 
 #### AT-lock mechanism: F_a, F_b eigenvectors live in overlap-only / no-overlap-only subspaces (Tier 1 derived)
 
-Why are F_a, F_b eigenvalues exactly at AT rates 2γ and 6γ, given that H_B generally mixes overlap (2γ) and no-overlap (6γ) basis pairs? Numerical verification ([`f89_path3_at_lock_mechanism.py`](../../simulations/f89_path3_at_lock_mechanism.py)) of the 12 S_2-sym eigenvectors shows the AT-locking arises from **eigenvector support confinement**:
+Why are F_a, F_b eigenvalues exactly at AT rates 2γ and 6γ, given that H_B generally mixes overlap (2γ) and no-overlap (6γ) basis pairs? Numerical verification ([`f89_path3_at_lock_mechanism.py`](../../simulations/spectral/f89_path3_at_lock_mechanism.py)) of the 12 S_2-sym eigenvectors shows the AT-locking arises from **eigenvector support confinement**:
 
 | Eigenvalue | Overlap-support | No-overlap-support |
 |---|---|---|
@@ -514,7 +514,7 @@ The 4 F_a/F_b eigenvectors are entirely supported on the 12-dim overlap (resp 12
 
 #### Path-3 F_a AT-locked amplitude: closed form in (N) with √5 algebraic (Tier 1 derived)
 
-The (SE, DE) F_a contribution to the path-3 multi-exponential decomposition has **q-independent closed form** in N with √5 algebraic ([`f89_path3_at_locked_amplitude_symbolic.py`](../../simulations/f89_path3_at_locked_amplitude_symbolic.py)):
+The (SE, DE) F_a contribution to the path-3 multi-exponential decomposition has **q-independent closed form** in N with √5 algebraic ([`f89_path3_at_locked_amplitude_symbolic.py`](../../simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py)):
 
     sigs[F_a:E_2](N) = (33 + 14√5) / [9·N²(N−1)]    (mode (rate 2γ, ω = +J(√5−1)))
     sigs[F_a:E_4](N) = (33 − 14√5) / [9·N²(N−1)]    (mode (rate 2γ, ω = −J(1+√5)))
@@ -554,7 +554,7 @@ The Liouvillian L_super of any per-block dynamics decomposes over computational-
 | 3-qubit block (k=2) | {0, 2, 2.556, 2.889, 3.112, 3.444, 4, 6} (eight rates, including fractional) |
 | 4-qubit block (k=3) | 25 distinct rates including many fractional |
 
-For path-2 (3 qubits) the fractional rates 2.556 and 3.444 sum to 6γ₀ (likewise 2.889 + 3.112 = 6γ₀). Per-sector decomposition of L_super (verified by direct sub-block diagonalization in [`f89c_cross_sector_pair_structure.py`](../../simulations/f89c_cross_sector_pair_structure.py)): the (SE, DE)_B sub-block alone yields rates {2.0, 3.112, 3.444, 4.0, 6.0}γ₀; the rates 2.556 and 2.889 originate in the (SE, SE)_B sub-block (single-excitation populations coupled to SE-SE off-diagonal coherences via H_B mixing).
+For path-2 (3 qubits) the fractional rates 2.556 and 3.444 sum to 6γ₀ (likewise 2.889 + 3.112 = 6γ₀). Per-sector decomposition of L_super (verified by direct sub-block diagonalization in [`f89c_cross_sector_pair_structure.py`](../../simulations/spectral/f89c_cross_sector_pair_structure.py)): the (SE, DE)_B sub-block alone yields rates {2.0, 3.112, 3.444, 4.0, 6.0}γ₀; the rates 2.556 and 2.889 originate in the (SE, SE)_B sub-block (single-excitation populations coupled to SE-SE off-diagonal coherences via H_B mixing).
 
 **Cell costs and full-eigenmode rates are different objects.** The dephasing superoperator is diagonal in the Pauli basis, with eigenvalue −2γ₀n_XY on a Pauli string. A computational-basis coherence |A⟩⟨B| decomposes per site into purely {I,Z} when A_l=B_l or purely {X,Y} when A_l≠B_l, so every term in that cell has n_XY=n_diff(A,B). Thus its dissipator cell cost is 2γ₀n_diff: 2γ₀ for overlap (SE,DE) cells and 6γ₀ for no-overlap cells at N=3. A general eigenmode of the **full** Liouvillian need not occupy one cell; the Absorption Theorem gives Re λ=−2γ₀⟨n_XY⟩_v, which accounts for the fractional rates in the table. Cell-cost complementation alone therefore does not prove a full-spectrum pair-sum.
 
@@ -564,7 +564,7 @@ For path-2 (3 qubits) the fractional rates 2.556 and 3.444 sum to 6γ₀ (likewi
 2. **Hamming complement identity**: for any N-bit strings a, b, n_diff(a, b) + n_diff(a, bar(b)) = N exactly, hence dissipator cell costs transform as 2γ₀·k ↔ 2γ₀·(N−k) under the column bit flip `ρ[a,b] → ρ[a,bar(b)]`. For N=3 the complementary cell costs sum to 2γ₀N=6γ₀ exactly; the spectral pair-sum additionally uses steps 1 and 3.
 3. The column bit-flip operation maps the (SE, SE) sub-block to the (SE, DE) sub-block (via DE = bar(SE) at N=3). Combining the **full block** relation supplied by H_SS=H_DD with the complemented dissipator diagonal yields the eigenvalue pairing; in positive decay-rate notation, Γ_(SE,DE)={6γ₀−Γ : Γ in (SE,SE)}. This spectral conclusion uses the Hamiltonian relation as well as the cell-cost identity.
 
-**Empirical verification** (in [`f89c_cross_sector_pair_structure.py`](../../simulations/f89c_cross_sector_pair_structure.py)):
+**Empirical verification** (in [`f89c_cross_sector_pair_structure.py`](../../simulations/spectral/f89c_cross_sector_pair_structure.py)):
 
 - (SE, SE) eigenvalues: {0, 2, 2.556, 2.889, 4}γ₀ (with multiplicities 1, 2, 2, 1, 3 → 9 modes total)
 - (DE, DE) eigenvalues: bit-exact identical to (SE, SE) (X⊗N maps (SE, SE) to (DE, DE) at N=3 directly, since X⊗N maps SE↔DE elementwise; verified H1 = True)
@@ -616,9 +616,9 @@ Each requirement is necessary; relaxing any one breaks orbit invariance:
 
 **Tier 1 derived** for the **path-3 F_a AT-locked amplitude closed form**: sigs[F_a:E_2](N) = (33 + 14√5)/[9·N²(N−1)] and sigs[F_a:E_4](N) = (33 − 14√5)/[9·N²(N−1)], q-independent, verified bit-exact (10⁻¹⁷ diff) across N=5..20 and q=0.5..3. Sum = 22/[3·N²(N−1)] is rational. F_b modes have zero per-site reduced contribution (eigenvector lives in no-overlap, w[l] requires overlap).
 
-**Tier 1 derived** for the **AT-lock mechanism generalisation to path-4, path-5**: numerical scan ([`f89_path4_path5_at_lock_scan.py`](../../simulations/f89_path4_path5_at_lock_scan.py)) confirms 100% overlap (F_a) / 100% no-overlap (F_b) eigvec support at all AT-locked rates 2γ, 6γ. AT-locked counts grow {4, 8, 13} for path {3, 4, 5}; H_B-mixed degrees {8, 18, 32}. F_a ω matches SE-anti single-particle Bloch eigenvalues; F_b ω matches DE 2-particle Slater eigenvalues E_(j,k) = E_j + E_k (path-3 was the special case where DE=0 multiplicity 2 absorbed F_b into single-particle freqs).
+**Tier 1 derived** for the **AT-lock mechanism generalisation to path-4, path-5**: numerical scan ([`f89_path4_path5_at_lock_scan.py`](../../simulations/spectral/f89_path4_path5_at_lock_scan.py)) confirms 100% overlap (F_a) / 100% no-overlap (F_b) eigvec support at all AT-locked rates 2γ, 6γ. AT-locked counts grow {4, 8, 13} for path {3, 4, 5}; H_B-mixed degrees {8, 18, 32}. F_a ω matches SE-anti single-particle Bloch eigenvalues; F_b ω matches DE 2-particle Slater eigenvalues E_(j,k) = E_j + E_k (path-3 was the special case where DE=0 multiplicity 2 absorbed F_b into single-particle freqs).
 
-**Tier 1 derived** for the **path-4 F_a AT-locked amplitude closed form** ([`f89_path4_at_locked_amplitude_symbolic.py`](../../simulations/f89_path4_at_locked_amplitude_symbolic.py)): two F_a modes at λ = −2γ ± 2iJ (ω = ±2J = ±E_2/E_4 single-particle SE-anti Bloch at N_block=5) have rational amplitudes:
+**Tier 1 derived** for the **path-4 F_a AT-locked amplitude closed form** ([`f89_path4_at_locked_amplitude_symbolic.py`](../../simulations/spectral/f89_path4_at_locked_amplitude_symbolic.py)): two F_a modes at λ = −2γ ± 2iJ (ω = ±2J = ±E_2/E_4 single-particle SE-anti Bloch at N_block=5) have rational amplitudes:
 
     sigs[F_a:E_2](N) = 45 / [4·N²(N−1)]    (mode at ω = +2J)
     sigs[F_a:E_4](N) = 5 / [4·N²(N−1)]     (mode at ω = −2J)
@@ -626,7 +626,7 @@ Each requirement is necessary; relaxing any one breaks orbit invariance:
 
 Asymmetry ratio E_high/E_low = 9 = 3² (compare path-3 where the analogous ratio was (33+14√5)/(33−14√5) ≈ 17.94, irrational). Path-4's clean rational arises because N_block+1=6 gives Bloch eigenvalues at ±2J (cos(π/3) = 1/2 exactly).
 
-**Tier 1 derived** for the **path-5 F_a AT-locked amplitude sum closed form** (Tier 2 for individual modes, Cardano-cubic radicals): path-5 (N_block=6) has 3 F_a modes corresponding to SE-anti Bloch n=2, 4, 6 with frequencies ω/J = {+2.494, −0.890, −3.604} = {4cos(2π/7), 4cos(4π/7), 4cos(6π/7)} which are roots of the irreducible cubic y³ + 2y² − 8y − 8 = 0. Numerically ([`f89_path5_at_locked_amplitude_symbolic.py`](../../simulations/f89_path5_at_locked_amplitude_symbolic.py)):
+**Tier 1 derived** for the **path-5 F_a AT-locked amplitude sum closed form** (Tier 2 for individual modes, Cardano-cubic radicals): path-5 (N_block=6) has 3 F_a modes corresponding to SE-anti Bloch n=2, 4, 6 with frequencies ω/J = {+2.494, −0.890, −3.604} = {4cos(2π/7), 4cos(4π/7), 4cos(6π/7)} which are roots of the irreducible cubic y³ + 2y² − 8y − 8 = 0. Numerically ([`f89_path5_at_locked_amplitude_symbolic.py`](../../simulations/spectral/f89_path5_at_locked_amplitude_symbolic.py)):
 
     sigs[F_a:E_2](N) ≈ 16.5745 / [N²(N−1)]    (Cardano-cubic algebraic)
     sigs[F_a:E_4](N) ≈ 2.6525  / [N²(N−1)]    (Cardano-cubic algebraic)
@@ -635,7 +635,7 @@ Asymmetry ratio E_high/E_low = 9 = 3² (compare path-3 where the analogous ratio
 
 The **sum** is rational across all three paths (path-3: 22/3; path-4: 25/2; path-5: 483/25): Galois-conjugate radicals always cancel in symmetric polynomials of the roots. **Individual amplitudes** track the algebraic complexity of N_block+1: prime 5 (golden √5), composite 6 (rational only), prime 7 (Cardano-cubic).
 
-**Tier 1 derived** for the **path-6 F_a AT-locked amplitude closed form** ([`f89_path6_at_locked_amplitude_symbolic.py`](../../simulations/f89_path6_at_locked_amplitude_symbolic.py)): three F_a modes at λ = −2γ + iJ·{+2√2, 0, −2√2} (= SE-anti Bloch E_2, E_4, E_6 at N_block=7 with cos(π/4) = √2/2 and cos(π/2) = 0). Closed forms in Q[√2]:
+**Tier 1 derived** for the **path-6 F_a AT-locked amplitude closed form** ([`f89_path6_at_locked_amplitude_symbolic.py`](../../simulations/spectral/f89_path6_at_locked_amplitude_symbolic.py)): three F_a modes at λ = −2γ + iJ·{+2√2, 0, −2√2} (= SE-anti Bloch E_2, E_4, E_6 at N_block=7 with cos(π/4) = √2/2 and cos(π/2) = 0). Closed forms in Q[√2]:
 
     sigs[F_a:E_2](N) = 4·(3 + 2√2) / [N²(N−1)]    (mode at ω = +2√2·J)
     sigs[F_a:E_4](N) = 40 / [9·N²(N−1)]            (mode at ω = 0, rational)
@@ -676,7 +676,7 @@ All four paths (3, 4, 5, 6) admit a single template for the F_a AT-locked amplit
 
 The polynomial degree equals (F_a count − 1) = floor(N_block/2) − 1: the polynomial is determined by interpolation through the empirical values at the F_a count distinct y_n. The coefficients `(P_path, D_path)` are path-specific (no universal closed form in N_block was found from data fitting; the path-by-path coefficients reflect the cyclotomic structure of Φ_{N_block+1} but do not collapse to a simpler N_block-parametric formula).
 
-**Verification** ([`f89_path5_cardano_cubic_individuals.py`](../../simulations/f89_path5_cardano_cubic_individuals.py) for path-5; analog scripts for path-3/4/6):
+**Verification** ([`f89_path5_cardano_cubic_individuals.py`](../../simulations/spectral/f89_path5_cardano_cubic_individuals.py) for path-5; analog scripts for path-3/4/6):
 - Path-3 (F_a count 2, P degree 1): 14·y + 47 evaluated at y = √5−1 gives 33+14√5 (= 9·sigs·N²(N−1)); at y = −(1+√5) gives 33−14√5 ✓
 - Path-4 (F_a count 2, P degree 1): 10·y + 25 evaluated at y = ±2 gives 45 (E_2) and 5 (E_4) ✓
 - Path-5 (F_a count 3, P degree 2): solves linear system in y, y², y³ with three Cardano-cubic roots y_n = 4cos(2πk/7) ✓
@@ -700,7 +700,7 @@ geometric sibling is [F89_MONODROMY_MIRROR.md](F89_MONODROMY_MIRROR.md).
 
 **Open / Tier 2 empirical work**:
 - F_a AT-locked amplitude closed forms unified across path-3..6: sigs[F_a:n](N) = P_path(y_n) / [D_path · N²(N−1)] with y_n = 4cos(πn/(N_block+1)). Path-3..6 path-specific coefficients tabulated in §"Unified closed form" above. Path-7+ extension (e.g. N_block=8, cyclotomic Φ_9) open. Path-3 octic-mode amplitude closed forms in q are obstructed by Galois non-solvability, now Tier-1 derived: **Gal(F_8) = S_8** (the specialization + Dedekind + Jordan certificate, in [F89_PATH_K_GALOIS.md](F89_PATH_K_GALOIS.md); the earlier "beyond Gal ⊄ A_8 still open" is now closed). No N_block-parametric closed form for the (P_path, D_path) coefficients was found from 4-point data fitting.
-- Path-4 and path-5 (SE, DE) symbolic characteristic-polynomial factorisations. Numerical AT-lock scan ([`f89_path4_path5_at_lock_scan.py`](../../simulations/f89_path4_path5_at_lock_scan.py)) shows the AT-lock mechanism (eigvec overlap-only / no-overlap-only support) GENERALISES to both path-4 (N_block=5) and path-5 (N_block=6), but the F_a/F_b count asymmetry emerges:
+- Path-4 and path-5 (SE, DE) symbolic characteristic-polynomial factorisations. Numerical AT-lock scan ([`f89_path4_path5_at_lock_scan.py`](../../simulations/spectral/f89_path4_path5_at_lock_scan.py)) shows the AT-lock mechanism (eigvec overlap-only / no-overlap-only support) GENERALISES to both path-4 (N_block=5) and path-5 (N_block=6), but the F_a/F_b count asymmetry emerges:
   - **Path-4** (S_2-sym dim 26): 8 AT-locked = 2 F_a + 6 F_b. F_a ω = ±3J = ±E^SE_anti (single-particle Bloch); F_b ω in {±2J(√3+1), ±2J, ±2J(√3-1)} = 2-particle DE Slater E_(j,k) = E_j + E_k. H_B-mixed sub-factor degree 18.
   - **Path-5** (S_2-sym dim 45): 13 AT-locked = 3 F_a + 10 F_b. The 3 F_a frequencies are the SE-anti single-particle Bloch values ω/J = {2.494, −0.890, −3.604} = 4·cos(πn/7) for n=2,4,6 (Cardano-cubic roots). The 10 F_b frequencies are DE 2-particle Slater sums E_(j,k) = E_j + E_k; some fall **numerically at the same three values** with multiplicity 2 each (2 at −3.604, 2 at +2.494, 2 at −0.890). Whether this F_a/F_b frequency coincidence is a symmetry-protected degeneracy or an artifact of the N_block=6 spectrum is open. H_B-mixed sub-factor degree 32.
   - The path-3 coincidence (F_a freq = F_b freq = SE-anti Bloch) was N_block=4-specific: at N_block=4, DE=0 multiplicity-2 absorbed all F_b modes into single-particle freq matching. For N_block ≥ 5, F_b modes spread across DE Slater multi-particle frequencies.

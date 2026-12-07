@@ -66,7 +66,7 @@ public class TrichotomyWitnessTests
     [Fact]
     public void Deviation_CanalN5_IsGlobal_NotSectorPinned()
     {
-        // The EXACT "canal N=5" profile from simulations/birth_canal_junction_nature.py line 281
+        // The EXACT "canal N=5" profile from simulations/gamma/birth_canal_junction_nature.py line 281
         // (_stage2_seam cases). The global slowest mode stays the (0,1) edge-survivor (odd-drift,
         // no sector switch) — its rate-drift is 0.085, NOT the sector-pinned 0.304 (R2).
         var canal = new[] { 0.25, 1.5, 1.5, 1.5, 0.25 };

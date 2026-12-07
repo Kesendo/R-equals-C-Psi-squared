@@ -61,7 +61,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         rates keeps the turn by X⊗N). Π² is the X turn, F61 the Z turn, the Y turn their product,
 ///         so the conjugation characters give no third independent Z₂ (L has
 ///         other structure: joint-popcount blocks, graph symmetries).
-///         Gate: simulations/f63_three_turns_gate.py.</item>
+///         Gate: simulations/mirror/f63_three_turns_gate.py.</item>
 /// </list>
 ///
 /// <para>Per-sector mode counts (Heisenberg XXX or XY on the open chain,
@@ -88,8 +88,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F63 +
 /// <c>docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md</c> +
 /// <c>hypotheses/PRIMORDIAL_QUBIT.md</c> Section 9 +
-/// <c>simulations/primordial_bit_a_bit_b_N_scaling.py</c> +
-/// <c>simulations/mirror_mode_split_formula.py</c> +
+/// <c>simulations/mirror/primordial_bit_a_bit_b_N_scaling.py</c> +
+/// <c>simulations/mirror/mirror_mode_split_formula.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F38Pi2InvolutionPi2Inheritance.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
 public sealed class F63LCommutesPi2Pi2Inheritance : Claim, IZ2AxisClaim
@@ -221,8 +221,8 @@ public sealed class F63LCommutesPi2Pi2Inheritance : Claim, IZ2AxisClaim
                "docs/ANALYTICAL_FORMULAS.md F63 + " +
                "docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md + " +
                "hypotheses/PRIMORDIAL_QUBIT.md (Section 9) + " +
-               "simulations/primordial_bit_a_bit_b_N_scaling.py + " +
-               "simulations/mirror_mode_split_formula.py + " +
+               "simulations/mirror/primordial_bit_a_bit_b_N_scaling.py + " +
+               "simulations/mirror/mirror_mode_split_formula.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F38Pi2InvolutionPi2Inheritance.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/F63BitAReference.cs (typed BitA twin via F61, registry-only)")

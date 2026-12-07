@@ -299,7 +299,7 @@ public static class CrossFormCertificate
         return (good, bad, ctrlNonzero, ctrlEval);
     }
 
-    /// <summary>The §3 CLOSED FORM (2026-07-14, <c>simulations/f127_closed_form.py</c> gate G1)
+    /// <summary>The §3 CLOSED FORM (2026-07-14, <c>simulations/spectral/f127_closed_form.py</c> gate G1)
     /// checked live at GENERIC points: T·P = ⅛[2cos s((e₁−f₁)² − 2sin²s) + sin s(Σsin2a + Σsin2b)]
     /// ·V_a·V_b is an UNCONDITIONAL identity, so no variety construction is needed; the strongest
     /// check is at free half-angle points ζᵢ, ωⱼ (zᵢ = ζᵢ², wⱼ = ωⱼ², e^{is} = Πζ·Πω). P, V_a, V_b

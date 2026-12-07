@@ -23,7 +23,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// invariance on the three scanned axes). Anchor:
 /// <c>docs/proofs/PROOF_MIRROR_ORDER_SORTING.md</c> +
 /// <c>docs/proofs/PROOF_ZETA2_ANTI_PROTECTION.md</c> +
-/// <c>simulations/mirror_order_sorting.py</c>; MirrorWorld adoption
+/// <c>simulations/mirror/mirror_order_sorting.py</c>; MirrorWorld adoption
 /// <c>compute/MirrorWorld/OrderSorting.cs</c> (run mode sorting N).</para></summary>
 public static class MirrorOrderSortingClaimRegistration
 {

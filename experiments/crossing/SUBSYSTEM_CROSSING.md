@@ -130,7 +130,7 @@ concurrence is 0.5, and CΨ = concurrence·Ψ = 0.083. The February run
 read the same pair with the pairwise bridge
 (P_AB − P_A·P_B)/(1 − P_A·P_B) = 7/39 ≈ 0.18, which gives
 CΨ = 7/234 ≈ 0.030
-([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py));
+([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py));
 the verdict holds in every one of these books.) W state pairs have
 nonzero coherence (l1 = 0.5), but the product CΨ = 0.083 stays far below
 the crossing threshold. The W
@@ -157,14 +157,14 @@ identical to an isolated Bell+ state. They cross at t = 0.080 in the
 concurrence book, as the reproduction script below and Open Question 1's
 own nine-times ratio both give; the pairwise bridge the February run was
 read with crosses the same pair at t = 0.073 under exact propagation
-([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 The cross-pairs (0,2), (0,3), (1,2), (1,3) start with l1 = 0 and C = 0,
 and the Hamiltonian then entangles them: within t ≤ 5 the ring
 neighbours (0,3) and (1,2) reach concurrence 0.56 and l1 0.83, the
 diagonals (0,2) and (1,3) concurrence 0.35 and l1 0.84. Their CΨ stays
 low, at most 0.147 for the neighbours and 0.098 for the diagonals, and
 none crosses
-([subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py)).
+([subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py)).
 
 **In this finite book, the selected full-system trace does not cross while the
 two initially entangled pair readouts do.**
@@ -256,9 +256,9 @@ neural activity, not with a single global variable.
 The four result tables were first computed in February 2026 with QuTiP
 `mesolve`, as sketched below, and read with the pairwise bridge
 (P_AB − P_A·P_B)/(1 − P_A·P_B)
-([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 The committed reproduction in the concurrence book is
-[`simulations/subsystem_crossing_pairs.py`](../../simulations/subsystem_crossing_pairs.py),
+[`simulations/crossing/subsystem_crossing_pairs.py`](../../simulations/crossing/subsystem_crossing_pairs.py),
 which rebuilds all four tables (and the isolated-Bell+ baseline of Open
 Question 1) from scratch. Do not confuse it with
 [`simulations/subsystem_crossing.py`](../../simulations/subsystem_crossing.py),

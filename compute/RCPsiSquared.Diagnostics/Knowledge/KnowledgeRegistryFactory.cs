@@ -224,7 +224,7 @@ public static class KnowledgeRegistryFactory
             // exact invariant sub-block (ket#/bra# bi-grading conserved by H_unit + Z-dephasing) -
             // DERIVED; its N-dim block L_(1,0) = -iQ·h - 2·diag(γ) carries the global slowest across
             // the whole γ-surface at N=5 - VERIFIED bit-exact (SectorReductionWitness vs PostEpFlowField,
-            // inspect --root reduction; simulations/birth_canal_vacuum_block_verifier.py). Flat-γ
+            // inspect --root reduction; simulations/gamma/birth_canal_vacuum_block_verifier.py). Flat-γ
             // blindness Re λ = -2γ is analytic at every N. SCOPE N=5; at N>=6 a {0,2}-coherence can
             // win (the birth_canal_horizon_junction arc); V-Effect identity RESOLVED 2026-06-14 = distinct (w = n_diff + Z-shadow). Tier1Derived. Single
             // typed parent AbsorptionTheoremClaim (registered above; the (0,1)-block rate is the
@@ -643,7 +643,7 @@ public static class KnowledgeRegistryFactory
             // StructuralCeilingClaim (the CEILING regime, 4/(m+1) the bridge) + the star-no-horizon (GRADUAL) into
             // one node. Two typed parents = the two regimes, both registered above: CoherenceHorizonClaim +
             // StructuralCeilingClaim (both Tier1Derived). Gate-verified 15/15
-            // (simulations/second_clock_regime_axis.py); live N=4 full-Liouvillian gate (inspect --root secondclock).
+            // (simulations/spectral/second_clock_regime_axis.py); live N=4 full-Liouvillian gate (inspect --root secondclock).
             .RegisterSecondClockRegimeClaim()
             // The star's frozen seam (Tier1Candidate, 2026-06-18): on the star the longest-lived coherence never
             // un-freezes — its survivor is the darkest [H,A]=0 commutant (1,1) coherence (frozen by living in the
@@ -654,7 +654,7 @@ public static class KnowledgeRegistryFactory
             // the g2 threshold + the commutant mechanism) + SecondClockRegimeClaim (Tier1Derived, the regime
             // map it sharpens). No longer parent-capped since 2026-07-19; stays Tier1Candidate on its own
             // standing (the all-Q survivor statement is gate-verified N=4..8, not proven for general N).
-            // Gate-verified N=4..8 (simulations/star_frozen_seam.py); live
+            // Gate-verified N=4..8 (simulations/spectral/star_frozen_seam.py); live
             // inspect --root starseam.
             .RegisterStarFrozenSeamClaim()
             // The Niven root (Tier1Derived, 2026-06-17): Niven's theorem on the SE cyclotomic angle π/(N+1)
@@ -669,7 +669,7 @@ public static class KnowledgeRegistryFactory
             // historical alias: V-Effect gain).
             // N=4 = first golden on both SE faces (band edge = φ = 2cos(π/5)). Two Tier1Derived typed parents,
             // both registered above: TopologyBandEdgeClaim (the IM-face) + F65XxChainSpectrumPi2Inheritance (the
-            // RE-face first-order comb). Gate-first sympy-exact verifier simulations/niven_rationality_root.py; live witness
+            // RE-face first-order comb). Gate-first sympy-exact verifier simulations/spectral/niven_rationality_root.py; live witness
             // NivenRationalityRootWitness (inspect --root niven). Folds the n3_special_cases arc's number-theoretic root.
             .RegisterNivenRationalityRootClaim()
             .RegisterF86HwhmClosedFormClaim()

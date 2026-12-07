@@ -24,7 +24,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// refined further by bit_b (F63) into the Klein-V₄ four-sector split.</para>
 ///
 /// <para>Selective breaking (the two standard perturbations break OPPOSITE
-/// halves; <c>simulations/direct_sum_scope_probe.py</c>): a transverse field
+/// halves; <c>simulations/mirror/direct_sum_scope_probe.py</c>): a transverse field
 /// (odd-n_XY Hamiltonian term, one-sided in the commutator) destroys the
 /// direct sum and the superselection charge while the palindrome relation
 /// survives; amplitude damping (bilinear sandwich, σ∓ bit_a-homogeneous)
@@ -54,7 +54,7 @@ public sealed class DirectSumDecompositionClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/DIRECT_SUM_DECOMPOSITION.md + " +
                "docs/ANALYTICAL_FORMULAS.md F61 + " +
-               "simulations/direct_sum_scope_probe.py")
+               "simulations/mirror/direct_sum_scope_probe.py")
     {
         F1 = f1 ?? throw new ArgumentNullException(nameof(f1));
         F61 = f61 ?? throw new ArgumentNullException(nameof(f61));

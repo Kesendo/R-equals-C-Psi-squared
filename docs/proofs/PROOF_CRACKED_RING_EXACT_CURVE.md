@@ -26,11 +26,11 @@ curve alone and some through an eigensolver, which this file cites and does not 
 **Date:** 2026-09-02 (the law derived and gated 2026-08-31 on the experiment page; this
 file written the day after the F160 mint)
 **Authors:** Thomas Wicht, Claude (Fable 5.1)
-**Script:** [`simulations/cracked_ring_exact_curve_proof.py`](../../simulations/cracked_ring_exact_curve_proof.py)
+**Script:** [`simulations/spectral/cracked_ring_exact_curve_proof.py`](../../simulations/spectral/cracked_ring_exact_curve_proof.py)
 (nine symbolic gates P1 to P9, exact in sympy; run committed at
 [`cracked_ring_exact_curve_proof_run.txt`](../../simulations/results/cracked_ring_exact_curve/cracked_ring_exact_curve_proof_run.txt)).
 The eigensolver gates are stage E of
-[`simulations/cracked_bell_gate.py`](../../simulations/cracked_bell_gate.py), the
+[`simulations/dynamics/cracked_bell_gate.py`](../../simulations/dynamics/cracked_bell_gate.py), the
 exact-integer meeting of Theorem A is `CrackTests` on
 [`compute/MirrorWorld/Crack.cs`](../../compute/MirrorWorld/Crack.cs), and the typed
 claim's own from-below tests are `CrackedRingExactCurveClaimTests` in
@@ -121,7 +121,7 @@ evening before and adding what a record auditor then found missing from it
   the (real) bond overlap of the single-excitation mode at the defect bond (b, b+1)."*, and
   two committed scripts state the same Hellmann-Feynman element on the chain's sine modes in
   the repo's own notation, `simulations/handshake_rk_first_principles.py` (*"d eps_1/dJ_b =
-  <psi_1|V_b|psi_1> = 2 psi_1(b)psi_1(b+1)"*) and `simulations/handshake_rk_block.py`. What
+  <psi_1|V_b|psi_1> = 2 psi_1(b)psi_1(b+1)"*) and `simulations/spectral/handshake_rk_block.py`. What
   Theorem G adds is the closed form at the wrap bond, the product of the two END amplitudes
   being the signed F65 rate. A first version of this record listed `hypotheses/` under
   *nothing found* and did not open `simulations/` for the move at all.

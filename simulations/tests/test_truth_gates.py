@@ -499,7 +499,7 @@ def test_f94_f96_exact_rational_controls_are_distinct():
 
 
 def test_qutrit_closed_form_is_40_over_27(tmp_path):
-    source = read_host("simulations/f94_qutrit_born_mirror.py")
+    source = read_host("simulations/foundations/f94_qutrit_born_mirror.py")
     prelude = "from fractions import Fraction\n"
     copied = source_copy_definitions(source, {"c_closed"}, tmp_path, prelude=prelude)
     assert copied["c_closed"](2) == Fraction(4, 3)
@@ -510,7 +510,7 @@ def test_qutrit_closed_form_is_40_over_27(tmp_path):
 
 
 def test_formula_four_qutrit_refutes_ancestry(tmp_path):
-    source = read_host("simulations/formula_four_classification.py")
+    source = read_host("simulations/foundations/formula_four_classification.py")
     prelude = "from fractions import Fraction\n"
     function = source_copy_definitions(source, {"f94_qudit_coefficient"}, tmp_path, prelude=prelude)[
         "f94_qudit_coefficient"]
@@ -553,7 +553,7 @@ def test_f97_period_one_cardioid_is_not_the_quarter_circle():
 
 
 def test_f97_selected_and_other_roots_are_distinct(tmp_path):
-    source = read_host("simulations/cardioid_parametrization_tier1.py")
+    source = read_host("simulations/crossing/cardioid_parametrization_tier1.py")
     names = {"period_one_cardioid_point", "fixed_points_at", "fixed_point_at", "wrapped_angle"}
     functions = source_copy_definitions(source, names, tmp_path)
     radial_magnitudes = []

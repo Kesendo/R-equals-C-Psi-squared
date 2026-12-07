@@ -8,7 +8,7 @@ variance, Heisenberg Z-dephasing universal constant, EQ-011 -->
 Tier 1, proven in [the cross-term formula proof](../../docs/proofs/PROOF_CROSS_TERM_FORMULA.md))
 **Date:** April 13, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Script:** [cross_term_formula_check.py](../../simulations/cross_term_formula_check.py)
+**Script:** [cross_term_formula_check.py](../../simulations/mirror/cross_term_formula_check.py)
 **Output:** [cross_term_formula/](../../simulations/results/cross_term_formula/)
 **Proof:** [the cross-term formula proof](../../docs/proofs/PROOF_CROSS_TERM_FORMULA.md)
 **Depends on:**
@@ -229,7 +229,7 @@ faster than the cross-term).
 
 | Component | Location |
 |-----------|----------|
-| Script | [simulations/cross_term_formula_check.py](../../simulations/cross_term_formula_check.py) |
+| Script | [simulations/mirror/cross_term_formula_check.py](../../simulations/mirror/cross_term_formula_check.py) |
 | Log | [simulations/results/cross_term_formula/cross_term_formula.txt](../../simulations/results/cross_term_formula/cross_term_formula.txt) |
 | Data | [simulations/results/cross_term_formula/cross_term_formula.json](../../simulations/results/cross_term_formula/cross_term_formula.json) |
 

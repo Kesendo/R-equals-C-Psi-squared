@@ -1,7 +1,7 @@
 # The seed holonomy is the third clock: generic EP2 geometry, not Π's Z₄
 
 **Date:** 2026-07-16
-**Status:** Closed. The one seam [the one-four thesis](../mirror/ONE_FOUR_THESIS.md) left open is decided: the i⁴ = 1 eigenvector-frame holonomy around the defective seed is generic exceptional-point geometry, present identically in systems with no palindrome, chain, or Clifford structure. Gate: [seed_holonomy_generic.py](../../simulations/seed_holonomy_generic.py) (24 checks); C# pins in `EigenvectorHolonomyTests` (the disguised Π-free EP2 + the Lᵀ = L precondition).
+**Status:** Closed. The one seam [the one-four thesis](../mirror/ONE_FOUR_THESIS.md) left open is decided: the i⁴ = 1 eigenvector-frame holonomy around the defective seed is generic exceptional-point geometry, present identically in systems with no palindrome, chain, or Clifford structure. Gate: [seed_holonomy_generic.py](../../simulations/spectral/seed_holonomy_generic.py) (24 checks); C# pins in `EigenvectorHolonomyTests` (the disguised Π-free EP2 + the Lᵀ = L precondition).
 
 *Before the formulas: the one-four thesis ended with one four undecided. The frame of
 eigenvectors circling our N = 9 seed turns 90° per loop and comes home after four, i⁴ = 1,
@@ -103,7 +103,7 @@ does not touch that question; the claim stays Tier 1 candidate for exactly that 
 
 ## Verification
 
-    python simulations/seed_holonomy_generic.py
+    python simulations/spectral/seed_holonomy_generic.py
     dotnet test compute/RCPsiSquared.Core.Tests --filter "FullyQualifiedName~EigenvectorHolonomy"
 
 24 Python checks (five random pencils × three certificates each, the disguised EP2 × four,

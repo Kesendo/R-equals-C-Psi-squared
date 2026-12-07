@@ -67,7 +67,7 @@ This is the leading non-vanishing γ-contribution at the J² order to ρ(t) at t
 
 Set J = γ = 1 and compute sym3·ρ_0 as a 16×16 matrix (full state space), then partial-trace on qubits 1 and 3 to a 4×4 pair (0,2) reduced state, then read off the |00⟩⟨00| element.
 
-This is a tolerance-based NumPy reconstruction in `simulations/born_rule_tier1_derivation.py`; `Fraction.limit_denominator` recognizes a nearby rational but is not an exact certificate. Exact N=4 value 8 and coefficient 8/6 are supplied separately by the algebraic Dyson derivation and the exact dyadic from-below test; they do not come from the float read. The reconstructed result is
+This is a tolerance-based NumPy reconstruction in `simulations/foundations/born_rule_tier1_derivation.py`; `Fraction.limit_denominator` recognizes a nearby rational but is not an exact certificate. Exact N=4 value 8 and coefficient 8/6 are supplied separately by the algebraic Dyson derivation and the exact dyadic from-below test; they do not come from the float read. The reconstructed result is
 
     ⟨00|_pair Tr_{1,3}[sym3·ρ_0] |00⟩_pair = 8.000...   (finite NumPy reconstruction within tolerance)
 
@@ -101,7 +101,7 @@ and the J²γ²t⁴ term gives −(5/3)·Q²K⁴, so Δ = (4/3)Q²K³ − (5/3)Q
 
 ## Structural decomposition of the integer 8
 
-Enumerating all 4·4·4·3·3·3 = 1728 (bond_1, bond_2, site, ordering, component_1, component_2) sextuples that the sym3 expansion produces and computing each one's ⟨00|_pair element directly (`simulations/born_rule_sym3_decomposition.py`), exactly 32 sextuples are non-vanishing. Each non-vanishing diagram contributes the same value: **1/4 in the J = γ = 1 normalization** (equivalently 4 in "bare Pauli" units before the (J/4)² Heisenberg coupling factor is restored). Hence
+Enumerating all 4·4·4·3·3·3 = 1728 (bond_1, bond_2, site, ordering, component_1, component_2) sextuples that the sym3 expansion produces and computing each one's ⟨00|_pair element directly (`simulations/foundations/born_rule_sym3_decomposition.py`), exactly 32 sextuples are non-vanishing. Each non-vanishing diagram contributes the same value: **1/4 in the J = γ = 1 normalization** (equivalently 4 in "bare Pauli" units before the (J/4)² Heisenberg coupling factor is restored). Hence
 
     8 = 32 × (1/4)
 
@@ -156,7 +156,7 @@ with:
 
 The 4 equals the dyadic-ladder term a₋₁ = 4 at d = 2, and that equality is numerical only.
 
-> **Caution (the a_{−1}/3 reading is a d = 2 coincidence; qutrit-refuted 2026-06-17).** The "4/3 = a_{−1}/3" reading suggests the 4 is the squared-dimension discriminant a_{−1} = d² (which would give c → d²/3 = 3 at the qutrit). It is **not**: the qutrit generalization (see "Qudit generalization" below) gives c(d) = 4(d+2)(d−1)/(3d²), with c(2) = 4/3 but c(3) = 40/27, **not** 3. The (J/4) per-bond factor is the spin S = σ/2 normalization (1/2)², equal to 1/d² **only at d=2**, and the dynamics is the d-independent (J/2)·SWAP. So a_{−1} = d² and the (J/4) coupling coincide only at the qubit; F94's 4 is the (J/4)² spin normalization acting on the raw Pauli value 4 per diagram, not the discriminant. Verifier: [`simulations/f94_qutrit_born_mirror.py`](../../simulations/f94_qutrit_born_mirror.py).
+> **Caution (the a_{−1}/3 reading is a d = 2 coincidence; qutrit-refuted 2026-06-17).** The "4/3 = a_{−1}/3" reading suggests the 4 is the squared-dimension discriminant a_{−1} = d² (which would give c → d²/3 = 3 at the qutrit). It is **not**: the qutrit generalization (see "Qudit generalization" below) gives c(d) = 4(d+2)(d−1)/(3d²), with c(2) = 4/3 but c(3) = 40/27, **not** 3. The (J/4) per-bond factor is the spin S = σ/2 normalization (1/2)², equal to 1/d² **only at d=2**, and the dynamics is the d-independent (J/2)·SWAP. So a_{−1} = d² and the (J/4) coupling coincide only at the qubit; F94's 4 is the (J/4)² spin normalization acting on the raw Pauli value 4 per diagram, not the discriminant. Verifier: [`simulations/foundations/f94_qutrit_born_mirror.py`](../../simulations/foundations/f94_qutrit_born_mirror.py).
 
 ## Scope and topology counterexample
 
@@ -174,7 +174,7 @@ The "setup-specific" caveat above is quantitative. Lift the F94 setup to local d
 - **L'_dis**[ρ]_{a,b} = −2·Hamming(a,b)·ρ_{a,b} (the full-Cartan equidistant dephasing; = Σ_l (Z_l ρ Z_l − ρ) at d=2).
 - **|+⟩** = (Σ_k |k⟩)/√d (equal superposition); ρ_0 = |0+0+⟩.
 
-Computing c = ⟨00|_pair Tr_{1,3}[sym₃ ρ_0]|00⟩_pair / (6 · P_u0) gives a row numerically reconstructed for d=2..7 within tolerance by [`simulations/f94_qutrit_born_mirror.py`](../../simulations/f94_qutrit_born_mirror.py); its Gell-Mann and (J/2)·SWAP builds agree numerically. The exact closed-form candidate/evaluation is a separate symbolic statement:
+Computing c = ⟨00|_pair Tr_{1,3}[sym₃ ρ_0]|00⟩_pair / (6 · P_u0) gives a row numerically reconstructed for d=2..7 within tolerance by [`simulations/foundations/f94_qutrit_born_mirror.py`](../../simulations/foundations/f94_qutrit_born_mirror.py); its Gell-Mann and (J/2)·SWAP builds agree numerically. The exact closed-form candidate/evaluation is a separate symbolic statement:
 
     c(d) = 4(d+2)(d−1) / (3d²) = (4/3)·(1 + 1/d − 2/d²)
 
@@ -192,7 +192,7 @@ F94's canonical lens (|0+0+⟩ N=4 Heisenberg ring + Z-dephasing, pair (0, 2)) g
     ⟨10|_pair Tr_{1,3}[sym3 · ρ_0] |10⟩_pair = −4
     ⟨11|_pair Tr_{1,3}[sym3 · ρ_0] |11⟩_pair =  0
 
-This (+8, −4, −4, 0) signature characterizes the "canonical symmetric" configuration. Empirically ([`simulations/f94_topology_visibility_probe.py`](../../simulations/f94_topology_visibility_probe.py), 2026-05-17):
+This (+8, −4, −4, 0) signature characterizes the "canonical symmetric" configuration. Empirically ([`simulations/foundations/f94_topology_visibility_probe.py`](../../simulations/foundations/f94_topology_visibility_probe.py), 2026-05-17):
 
 - **K_4 (full graph at N=4) gives the same signature, exactly**: F94 is blind to the diagonal bonds (0,2) and (1,3): the swaps 0↔2 and 1↔3 are symmetries of the ring and of the uniform dissipator, and |0+0+⟩ is invariant under both, so ρ(t) commutes with both swaps at all times and the two extra Heisenberg bonds, each a swap plus a constant, act on it trivially. The whole state is the same on both graphs, which [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) §2b meets in the concurrence book (on ring and complete graph alike, the best pair (1,3) peaks at CΨ = 0.201). This blindness is the diagnostic's robustness: F94 reads (+8, −4, −4, 0) for ring or K_4 equivalently.
 - **Chain gives (+5, −4, −1, 0)**: the chain breaks the 0 ↔ 2 reflection that ring and K_4 share, and the |10⟩ outcome moves from −4 to −1. The K_4 vs chain difference is +3 at |00⟩, 0 at |01⟩, −3 at |10⟩, 0 at |11⟩, a topology-asymmetry signature.
@@ -227,9 +227,9 @@ of the named N=4 ring calculation, and its typed claim is parentless.
 ## Anchors
 
 - Numerical verification: [`simulations/born_rule_delta_dominant_coefficient.py`](../../simulations/born_rule_delta_dominant_coefficient.py)
-- Finite NumPy reconstruction: [`simulations/born_rule_tier1_derivation.py`](../../simulations/born_rule_tier1_derivation.py)
+- Finite NumPy reconstruction: [`simulations/foundations/born_rule_tier1_derivation.py`](../../simulations/foundations/born_rule_tier1_derivation.py)
 - Exact dyadic from-below test: [`compute/MirrorWorld.Tests/SmokeTests.cs`](../../compute/MirrorWorld.Tests/SmokeTests.cs), method `F94_F96_BornDeviationTable_From_Exact_Dyson`
-- Structural decomposition (32 surviving diagrams enumeration): [`simulations/born_rule_sym3_decomposition.py`](../../simulations/born_rule_sym3_decomposition.py)
+- Structural decomposition (32 surviving diagrams enumeration): [`simulations/foundations/born_rule_sym3_decomposition.py`](../../simulations/foundations/born_rule_sym3_decomposition.py)
 - Q-K invariance test: [`simulations/born_rule_carrier_Q_sweep.py`](../../simulations/born_rule_carrier_Q_sweep.py)
 - 2D (Q, K) map: [`simulations/born_rule_delta_QK_map.py`](../../simulations/born_rule_delta_QK_map.py)
 - Companion reflection (the path): [`reflections/ON_HOW_FOUR_THIRDS_APPEARED.md`](../../reflections/ON_HOW_FOUR_THIRDS_APPEARED.md)

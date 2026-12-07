@@ -22,8 +22,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (chiral-only, proved for M prime, M = 2p and M = 2^a), so neither reduces to an entry-wise read.
 /// Not because a rank is out of reach: <see cref="SeedRungGramWitness.CertifiedRank"/> is itself an exact
 /// GF(p) rank, and <see cref="FrozenDivisorClaim"/> carries its multiplicity by one. They stay measured in
-/// <c>simulations/eta_ceiling_reduction.py</c> (F144, blocks V10 to V12) and
-/// <c>simulations/scalar_count.py</c> (F145 and F146, blocks W1 to W7). F145 is the near miss and is
+/// <c>simulations/spectral/eta_ceiling_reduction.py</c> (F144, blocks V10 to V12) and
+/// <c>simulations/spectral/scalar_count.py</c> (F145 and F146, blocks W1 to W7). F145 is the near miss and is
 /// recorded as such in the arc: its ladder relations ARE exact, but they live in the cell basis of mode
 /// SETS, which the typed layer has no primitive for; building one is a bigger move than typing this
 /// matrix, and it is also why F145 cannot simply become a member on <c>SidewaysSpinLadderClaim</c>, which
@@ -98,7 +98,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F143 + <c>docs/proofs/PROOF_FROZEN_BAND_SO4.md</c> §6
 /// (Lemma 6.1 and Theorem 6.2) + <c>docs/proofs/PROOF_R90_FROZEN_DIVISOR.md</c> Lemma 5 (the two-chain
-/// form) + <c>simulations/eta_ceiling_reduction.py</c> block V5 (the Python gate, to N = 40 under
+/// form) + <c>simulations/spectral/eta_ceiling_reduction.py</c> block V5 (the Python gate, to N = 40 under
 /// <c>--deep</c>).</para></summary>
 public sealed class SeedRungGramClaim : Claim
 {
@@ -229,8 +229,8 @@ public sealed class SeedRungGramClaim : Claim
         "The rest of the seed-rung chain. F144's floor 𝒦 ≥ ℓ(N − ℓ)/(N + 1) is a bound on a COMPRESSION of " +
         "𝒦 to a subspace that must be built before it can be read, F145's spin-1 triplet lives in the cell " +
         "basis of mode SETS, and F146's dim 𝓜 = C(⌊N/2⌋, ℓ)·R_ℓ is a rank count carrying a number-theoretic " +
-        "hypothesis on M. Their evidence is measured in simulations/eta_ceiling_reduction.py (F144) and " +
-        "simulations/scalar_count.py (F145 and F146) and proved in PROOF_FROZEN_BAND_SO4 §7 and " +
+        "hypothesis on M. Their evidence is measured in simulations/spectral/eta_ceiling_reduction.py (F144) and " +
+        "simulations/spectral/scalar_count.py (F145 and F146) and proved in PROOF_FROZEN_BAND_SO4 §7 and " +
         "PROOF_SCALAR_COUNT; none of the three reduces to an entry-wise read, " +
         "so a typed carrier for them would be a shell around a number rather than a live witness. That is " +
         "not a statement about ranks being out of reach, since this claim's own completeness check IS an " +
@@ -265,7 +265,7 @@ public sealed class SeedRungGramClaim : Claim
             Tier.Tier1Derived,
             "docs/ANALYTICAL_FORMULAS.md F143 + docs/proofs/PROOF_FROZEN_BAND_SO4.md §6 (Lemma 6.1, " +
             "Theorem 6.2) + docs/proofs/PROOF_R90_FROZEN_DIVISOR.md Lemma 5 (the site-indexed B Bᵀ for both " +
-            "chains, five days earlier) + simulations/eta_ceiling_reduction.py block V5 + " +
+            "chains, five days earlier) + simulations/spectral/eta_ceiling_reduction.py block V5 + " +
             "compute/RCPsiSquared.Diagnostics/Foundation/SeedRungGramWitness.cs (inspect --root seedrung)")
     {
         ChiralK = chiralK ?? throw new ArgumentNullException(nameof(chiralK));

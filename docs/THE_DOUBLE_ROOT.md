@@ -307,7 +307,7 @@ matrix is the one its page writes, or, where the page writes a characteristic po
 equation, that equation's companion matrix, this page's construction. A companion matrix with a double root is
 always one Jordan block, so its Jordan block proves nothing about the physics: the verdict has to come from the
 physical block, which is one Jordan block exactly when it is not scalar at the point; the rows say where that is
-shown. [`two_by_two_ep_family.py`](../simulations/two_by_two_ep_family.py) checks its transcription
+shown. [`two_by_two_ep_family.py`](../simulations/spectral/two_by_two_ep_family.py) checks its transcription
 of every row exactly: d against the row's value, the page's eigenvalues as roots, the nilpotent part at the page's point (for
 a companion matrix a reading that cannot fail). The law is typed as `TwoByTwoExceptionalPointClaim`, the parent of
 `QEpLaw`, `LEffMirrorAxisClaim`, `CoherenceHorizonClaim`, `TransitionBridgeF95SiblingClaim`,

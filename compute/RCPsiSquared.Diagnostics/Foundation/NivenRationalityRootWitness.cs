@@ -27,7 +27,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>N=4 is the first golden on both SE faces (band edge IS φ = 2cos(π/5); the first-order comb carries √5). The exact
 /// minimal-polynomial proof (degree = φ_euler(2(N+1))/2) is the sympy gate in
-/// simulations/niven_rationality_root.py; this witness is the live recomputation, citing it. J-independent
+/// simulations/spectral/niven_rationality_root.py; this witness is the live recomputation, citing it. J-independent
 /// (pure arithmetic), so it takes no J/γ.</para></summary>
 public sealed class NivenRationalityRootWitness : IInspectable
 {

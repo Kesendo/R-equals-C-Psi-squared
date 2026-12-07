@@ -70,7 +70,7 @@ public class KBodyPalindromeRoutingTests
 
     /// <summary>The 2 I-heavy cases: spectrally Soft AND LOCAL (a site-varying per-site product Q palindromizes
     /// them, a product of single-site crossover maps, constructive, machine-precision N=4,5,6,
-    /// simulations/ceiling_4to2_iheavy_local.py). PalindromeSoftCertifier.Certify certifies them via the
+    /// simulations/mirror/ceiling_4to2_iheavy_local.py). PalindromeSoftCertifier.Certify certifies them via the
     /// SingleSiteField strategy. But that router is single-site (not a discrete period≤2 per-term pattern), so
     /// the per-term KBodyPalindromeRouting.Routes does not see it and returns false: the honest coverage gap of
     /// the per-term router, NOT non-locality. The 4 to 2 correction; they are no longer in the ceiling.</summary>
@@ -82,7 +82,7 @@ public class KBodyPalindromeRoutingTests
 
     /// <summary>The 2 LOCAL cases the per-term router cannot reach: spectrally Soft AND a per-site product Q
     /// DOES palindromize them (a continuous-uniform M, residual ~1e-13, verified N=3,4,5,
-    /// simulations/ceiling_6to4_verification.py). But that M routes via continuous-SUM cancellation, which the
+    /// simulations/mirror/ceiling_6to4_verification.py). But that M routes via continuous-SUM cancellation, which the
     /// per-term {Q_k,[T,.]_k}=0 check does not see, AND it is an arbitrary continuous map (not a candidate), so
     /// Routes == false here too: the honest coverage gap, NOT non-locality. Not part of the 4-case ceiling.</summary>
     public static IEnumerable<object[]> LocalButNotPerTermRoutable() => new[]

@@ -2,7 +2,7 @@
 
 **Status:** F145 proved at every N; F146 proved at every rung for M = N + 1 prime,
 M = 2p and M = 2^a, and measured elsewhere. Gate:
-[`simulations/scalar_count.py`](../../simulations/scalar_count.py), 67 checks in
+[`simulations/spectral/scalar_count.py`](../../simulations/spectral/scalar_count.py), 67 checks in
 about a minute; `--deep` reaches 78, adding the rungs ℓ = 9 and ℓ = 10, the M = 44
 prediction and a wider range of N in the checks W2, W3, W5 and W6,
 and takes well over an hour.
@@ -338,6 +338,6 @@ W6). So the extra maximizers are a second family beside the scalars, not more of
 **Measured in** [WHAT_REACHES_THE_CEILING](../../experiments/spectral/WHAT_REACHES_THE_CEILING.md),
 which carries the measurements in the order they were made, including the two readings
 that died on the way.
-**Gate:** [`simulations/scalar_count.py`](../../simulations/scalar_count.py).
+**Gate:** [`simulations/spectral/scalar_count.py`](../../simulations/spectral/scalar_count.py).
 **Parent:** [PROOF_FROZEN_BAND_SO4](PROOF_FROZEN_BAND_SO4.md) Section 7 (F144), whose
 open attainment question this answers.

@@ -40,13 +40,13 @@ Measured Q*_gap(N) by bisection at gamma = 0.05: 0.5000 (N=2), 0.8002 (N=3),
 a real eigenvalue -2*gamma from a diagonal joint-popcount block (p,p) sits on the line,
 is known exactly
 ([the count at exceptional couplings](../PROOF_WEIGHT1_DEGENERACY.md#the-count-at-exceptional-couplings),
-gate [`f50_exceptional_couplings.py`](../../../simulations/f50_exceptional_couplings.py) G6),
+gate [`f50_exceptional_couplings.py`](../../../simulations/spectral/f50_exceptional_couplings.py) G6),
 and at N = 2..5 it is 1/Q*_gap(N): by hand at N = 2, and at N = 3, 4, 5 the exact root agrees
 with the six decimals the bisection prints, with the spectrum checked on both sides of it at
 relative offset 10⁻⁶. The identification is a consequence of F50 together with
 [the count as a plane crossing](../PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing): every mode
 slower than 2γ is a real, semisimple mode of a diagonal block, never a complex pair, and it leaves the
-half-plane above the line only at a point of E, so wherever the 2γ regime exists its threshold is 1/min E(N, G). The regime exists exactly when every block's count is full, #E_p = C(N, p) − c_p (Corollary D.3 there, of the inertia identity, Theorem D), which on the chain is proved through N = 5 and read in float at N = 6 and at the Hamiltonian end through N = 16, on the uniform XY chain proved at every N, and fails on the N = 4 ring and K₄ and, under Heisenberg coupling, on the N = 4 star (the XY star at N = 4 has it, its debts zero, the outlier of [THE_STAR_FROZEN_SEAM](../../THE_STAR_FROZEN_SEAM.md); gate I6 of [`f50_inertia_identity.py`](../../../simulations/f50_inertia_identity.py)).
+half-plane above the line only at a point of E, so wherever the 2γ regime exists its threshold is 1/min E(N, G). The regime exists exactly when every block's count is full, #E_p = C(N, p) − c_p (Corollary D.3 there, of the inertia identity, Theorem D), which on the chain is proved through N = 5 and read in float at N = 6 and at the Hamiltonian end through N = 16, on the uniform XY chain proved at every N, and fails on the N = 4 ring and K₄ and, under Heisenberg coupling, on the N = 4 star (the XY star at N = 4 has it, its debts zero, the outlier of [THE_STAR_FROZEN_SEAM](../../THE_STAR_FROZEN_SEAM.md); gate I6 of [`f50_inertia_identity.py`](../../../simulations/spectral/f50_inertia_identity.py)).
 That gives closed forms at N = 2, 3, 4: Q*_gap(2) = 1/2, Q*_gap(3) = √((1 + √17)/8)
 = 0.800243, Q*_gap(4) = 1/x₀ = 1.342243 with x₀ = 0.745022 the smallest positive root
 of 9x¹² + 132x¹⁰ + 68x⁸ − 1696x⁶ − 2240x⁴ + 1280x² + 256 (x = gamma/J); at N = 5, Q*_gap(5) = 1/0.549647 = 1.819350 with 0.549647 a root of a degree-48 polynomial from the (2, 2) block. Q*_gap is a function of the Hamiltonian as well: the
@@ -63,7 +63,7 @@ which is the spin-½ ferromagnet Σ_b(1 − SWAP_b) for every anisotropy, and on
 chain, as on every tree, its gap in every popcount block 1 ≤ p ≤ N − 1 is that of block p = 1, the path's, so
 at uniform γ and J this asymptote is the gap of L as Q → 0 at every N
 ([the Zeno end](../PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end),
-gate [`f50_zeno_end_ferromagnet.py`](../../../simulations/f50_zeno_end_ferromagnet.py), live at `inspect --root zeno`),
+gate [`f50_zeno_end_ferromagnet.py`](../../../simulations/spectral/f50_zeno_end_ferromagnet.py), live at `inspect --root zeno`),
 reached in every block 1 ≤ p ≤ N − 1 by the same density wave Σ_l cos(π(l − ½)/N)·n_l, l = 1, …, N;
 under a positive profile of rates and couplings the bonds carry the weights 4J_b²/(γ_i + γ_j)
 and the gap is that weighted chain's. At N = 3, γ = 0.3, J = 0.001 the gap is 1.1·10⁻⁵ of 2γ. This is an
@@ -251,4 +251,4 @@ that regime the late decay rate needs only gamma, and t_D6 only N and gamma; bel
 it the rate needs J as well, and N·ln(4)/(2γ) is no longer ln(dim)/gap.
 
 See [the Absorption Theorem proof](../PROOF_ABSORPTION_THEOREM.md) section 4.3
-and [`simulations/absorption_ladder_regimes.py`](../../../simulations/absorption_ladder_regimes.py).
+and [`simulations/spectral/absorption_ladder_regimes.py`](../../../simulations/spectral/absorption_ladder_regimes.py).

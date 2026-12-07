@@ -54,7 +54,7 @@ That classification is not an optical assignment for a molecule. It does not ide
 ## Anchor
 
 - **V-Effect producer/model:** [exchange from the V-Effect](../../experiments/mirror/EXCHANGE_FROM_V_EFFECT.md)
-  and its [`level1_emergent_exchange.py` calculation](../../simulations/level1_emergent_exchange.py):
+  and its [`level1_emergent_exchange.py` calculation](../../simulations/mirror/level1_emergent_exchange.py):
   the named four-site direct-Heisenberg system with intra-pair `J` and bridge `α`.
 - **Clock producer/model:** [the Frost circle as the clock face](FROST_CIRCLE_AS_THE_CLOCK_FACE.md)
   and [`frost_circle_as_clock.py`](../../simulations/carbon/frost_circle_as_clock.py): the

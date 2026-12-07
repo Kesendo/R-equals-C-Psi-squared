@@ -762,7 +762,7 @@ the right bricks for a room nobody had built from that side, because the invaria
 minimum ODD weight, not the free distance) is one it had no reason to single out. We are at the seam, and
 on this stretch of it we are ahead of the catalogued math, not behind it. (Verified bit-exact:
 [`f87_coding_theory_scout.py`](../../simulations/f87_coding_theory_scout.py) for the quasi-cyclic
-dictionary, k = 4, 5, 6; [`f87_hardcount_closedform.py`](../../simulations/f87_hardcount_closedform.py)
+dictionary, k = 4, 5, 6; [`f87_hardcount_closedform.py`](../../simulations/mirror/f87_hardcount_closedform.py)
 for the class sizes, the count, the d = 3 form, and free-distance-4 vs odd-weight-2k−3, k = 3 … 10.)
 
 ### 7.9 The other factors: the size law is layered (2026-06-05)
@@ -795,8 +795,8 @@ chains of N ≥ 2k − 2 sites), and
 the shared non-(1 + x) factor degree decides HOW BIG the obstruction is. The full size law is
 max obstruction = min(2W − 1, 2k − 3 − 2·deg(g_rest)), and the 3, 5, 7, 9 size distribution is the
 layering by d. (Verified bit-exact:
-[`f87_beyond_x1_scout.py`](../../simulations/f87_beyond_x1_scout.py) for the unique-prime fact,
-[`f87_size_second_layer.py`](../../simulations/f87_size_second_layer.py) for the layered cap.)
+[`f87_beyond_x1_scout.py`](../../simulations/mirror/f87_beyond_x1_scout.py) for the unique-prime fact,
+[`f87_size_second_layer.py`](../../simulations/mirror/f87_size_second_layer.py) for the layered cap.)
 
 The same degree d organises the hard COUNT, not only the size cap. Splitting the A203241 hard
 mask-pairs of §7.8 by d = deg(g_rest),
@@ -808,7 +808,7 @@ B(k) = 4B(k−1) + 2(k−2), B(3) = 2), and the deepest layer d = k − 3 holds 
 B(k) + Σ_{d≥1} 2^{d-1}B(k − d) = (4^{k-1} − 3·2^{k-1} + 2)/3 = A203241, the §7.8 total. So the
 shared non-(1 + x) factor degree sets both the obstruction-size cap (2k − 3 − 2d) and the population of
 each layer in closed form: the layering is total. Verified k = 3 … 8
-([`f87_dlayer_count.py`](../../simulations/f87_dlayer_count.py)).
+([`f87_dlayer_count.py`](../../simulations/mirror/f87_dlayer_count.py)).
 
 ### 7.10 Does the factorization reach the physics? Mostly no (2026-06-05)
 
@@ -980,7 +980,7 @@ and N-independently. A single-site Z (longitudinal) field is by contrast HARD: i
 fields and excludes Z. The derived k-body per-term router (Stufe B) declines these two only because its
 construction is a discrete period-2 per-term pattern, not a single-site product; the `SingleSiteField`
 strategy supplies the missing certificate. Verified to machine precision (residual ~1e-14) at N=4,5,6 by
-[`ceiling_4to2_iheavy_local.py`](../../simulations/ceiling_4to2_iheavy_local.py).
+[`ceiling_4to2_iheavy_local.py`](../../simulations/mirror/ceiling_4to2_iheavy_local.py).
 
 ## 8. Which off-diagonal cell is Pattern B and which is Pattern C
 

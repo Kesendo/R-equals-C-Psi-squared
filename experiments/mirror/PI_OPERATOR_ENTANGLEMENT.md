@@ -274,7 +274,7 @@ The closed-form map M and its verification are the framework primitive
 (`simulations/framework/diagnostics/crossover_product_pi.py`), with tests in
 `simulations/framework/tests/diagnostics/test_crossover_product_pi.py`. The original
 discrete search and eigenvector construction live in `simulations/pi_operator_entanglement.py`
-and `simulations/continuous_pi_search.py` (section 4 of which already found the product).
+and `simulations/mirror/continuous_pi_search.py` (section 4 of which already found the product).
 
 ---
 

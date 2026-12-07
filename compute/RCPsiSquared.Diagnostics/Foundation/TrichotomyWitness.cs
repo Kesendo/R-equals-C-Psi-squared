@@ -12,7 +12,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// from IncompletenessSurvivorWitness.Survivor) + birth-canal deviation. Pure assembly of the
 /// existing route-detectors (horizon / starseam / ceiling / surface); no new linear algebra, no new Claim.
 /// Breadcrumbs StarFrozenSeamClaim / CoherenceHorizonClaim / HandoverFloorClaim / SecondClockRegimeClaim /
-/// VacuumBlockReductionClaim. C# twin of simulations/birth_canal_junction_nature.py + star_frozen_seam.py.
+/// VacuumBlockReductionClaim. C# twin of simulations/gamma/birth_canal_junction_nature.py + star_frozen_seam.py.
 /// Spec: docs/superpowers/specs/2026-06-18-trichotomy-witness-design.md.</summary>
 public sealed class TrichotomyWitness : IInspectable
 {
@@ -316,7 +316,7 @@ public sealed class TrichotomyWitness : IInspectable
     }
 
     /// <summary>3. DeltaNSeam — the ABSOLUTE seam read (uniform/canal/deep-edge), reproducing
-    /// simulations/birth_canal_junction_nature.py. NOTE: for chain N=6 this calls the slow PostEpFlowField
+    /// simulations/gamma/birth_canal_junction_nature.py. NOTE: for chain N=6 this calls the slow PostEpFlowField
     /// path (full 4^N, ~2 min) — it is LAZY (<see cref="SeamRows"/> is a <c>yield</c> iterator), so the
     /// <see cref="ClassifySeam"/> work runs ONLY when this node's children are enumerated by the renderer,
     /// not when this method is called. A shallow render (this slice header only) fires none of it. Drives
@@ -332,7 +332,7 @@ public sealed class TrichotomyWitness : IInspectable
     /// without paying for the seam compute.</summary>
     private IEnumerable<IInspectable> SeamRows()
     {
-        // The EXACT profiles from simulations/birth_canal_junction_nature.py.
+        // The EXACT profiles from simulations/gamma/birth_canal_junction_nature.py.
         var cases = new (string Name, int N, double[] Profile)[]
         {
             ("uniform N=5",   5, Uniform(5, 0.5).ToArray()),

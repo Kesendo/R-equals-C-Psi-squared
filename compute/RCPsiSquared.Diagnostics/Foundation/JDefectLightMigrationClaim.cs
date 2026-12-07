@@ -37,7 +37,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// complementarity. What is new is the composition read ON the axis: the Π-invariant
 /// non-similarity's spectral motion is exactly eigenvector light migration.</para>
 ///
-/// <para><b>Verification</b> (<c>simulations/jdefect_light_migration.py</c>, N=4 and N=5,
+/// <para><b>Verification</b> (<c>simulations/spectral/jdefect_light_migration.py</c>, N=4 and N=5,
 /// γ=0.05 uniform, δJ ∈ {0, 0.05, 0.1} on bond (0,1)): identity residual ≤ 8.4·10⁻¹⁵ (N=4)
 /// and ≤ 1.6·10⁻¹⁴ (N=5) over every mode at every δJ; kernel exactly N+1 modes with light
 /// ≤ 5.4·10⁻²⁸; complete pairing with |light_s + light_f − N| ≤ 7.9·10⁻¹⁴ per pair at every
@@ -47,7 +47,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> +
 /// <c>docs/proofs/MIRROR_SYMMETRY_PROOF.md</c> +
-/// <c>simulations/jdefect_light_migration.py</c>.</para></summary>
+/// <c>simulations/spectral/jdefect_light_migration.py</c>.</para></summary>
 public sealed class JDefectLightMigrationClaim : Claim
 {
     /// <summary>One dense self-check of the composed identity on the axis at N = 3.</summary>
@@ -64,7 +64,7 @@ public sealed class JDefectLightMigrationClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_ABSORPTION_THEOREM.md + " +
                "docs/proofs/MIRROR_SYMMETRY_PROOF.md + " +
-               "simulations/jdefect_light_migration.py")
+               "simulations/spectral/jdefect_light_migration.py")
     {
         Cases = BuildBattery();
     }
@@ -109,7 +109,7 @@ public sealed class JDefectLightMigrationClaim : Claim
             yield return new InspectableNode("The kernel constraint (U(1), no migration)", summary: KernelConstraint);
             yield return new InspectableNode("The complementarity (partner migrations cancel)", summary: Complementarity);
             yield return new InspectableNode("The composition (what is proven, what is new)", summary: Composition);
-            yield return new InspectableNode("Verification (simulations/jdefect_light_migration.py)",
+            yield return new InspectableNode("Verification (simulations/spectral/jdefect_light_migration.py)",
                 summary: "N=4: identity ≤ 8.4e-15, kernel 5 modes light ≤ 1.1e-28, complementarity ≤ 2.0e-14, " +
                          "max migration 0.0268 (88/256 modes); N=5: identity ≤ 1.6e-14, kernel 6 modes light " +
                          "≤ 5.3e-28, complementarity ≤ 7.9e-14, max migration 0.0449 (672/1024 modes); " +

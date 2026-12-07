@@ -3781,7 +3781,7 @@ for key, want in (("N6a", (3, 4, 5, 6, 7, 7)), ("N6b", (3, 4, 5, 6, 7, 7)),
 # floor(N/2) free entries u of d. Each real root is certified by the Krawczyk test on
 # a REAL box: K(X) inside the interior of X proves exactly one root in X, and a root in
 # a real box is real. The seeds are the 17-digit readings printed by
-# simulations/xy_nilpotent_single_particle.py; the certificate does not trust them.
+# simulations/spectral/xy_nilpotent_single_particle.py; the certificate does not trust them.
 print()
 print("G20 a real nilpotent m at every N computed: the XY bound 2N - 3 reached")
 

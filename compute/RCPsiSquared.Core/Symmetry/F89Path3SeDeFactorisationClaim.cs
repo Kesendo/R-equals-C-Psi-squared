@@ -26,7 +26,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <see cref="F89Path3OcticGaloisClaim"/>).</para>
 ///
 /// <para>Anchors: <c>simulations/f89_path3_se_de_symbolic.py</c> (sympy
-/// charpoly + factor), <c>simulations/f89_path3_octic_factor_test.py</c>
+/// charpoly + factor), <c>simulations/spectral/f89_path3_octic_factor_test.py</c>
 /// (irreducibility), <c>experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md</c>
 /// § "Path-3 (SE, DE) S_2-symmetric sub-block: deg-2·deg-2·deg-8 factorisation".</para></summary>
 public sealed class F89Path3SeDeFactorisationClaim : Claim
@@ -80,7 +80,7 @@ public sealed class F89Path3SeDeFactorisationClaim : Claim
                Tier.Tier1Derived,
                "experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "simulations/f89_path3_se_de_symbolic.py + " +
-               "simulations/f89_path3_octic_factor_test.py + " +
+               "simulations/spectral/f89_path3_octic_factor_test.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F89PathKAtLockMechanismClaim.cs")
     {
         F89 = f89 ?? throw new ArgumentNullException(nameof(f89));

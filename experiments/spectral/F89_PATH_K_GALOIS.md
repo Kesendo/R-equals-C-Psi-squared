@@ -20,9 +20,9 @@ the live isolate-before-DDF pipeline; Tier 2 empirical for the octic-mode amplit
 **Scripts:**
 - [`f89_path3_octic_galois.py`](../../simulations/f89_path3_octic_galois.py): the gate-first q0 = 2 Frobenius certificate for Gal(F_8) = S_8 (+ multi-q0 and base-field robustness).
 - [`f89_pathk_galois.py`](../../simulations/f89_pathk_galois.py): the path-3..6 engine of record (`full-d`): isolate F_d, certify Gal(F_d) = S_d for d = 8/18/32/53.
-- [`f89_path3_ep_locator.py`](../../simulations/f89_path3_ep_locator.py): the diabolic-degeneracy locator (3q⁴+q²−1 = 0).
-- [`f89_jordan_definitive.py`](../../simulations/f89_jordan_definitive.py): the artifact-free diabolic-vs-defective test at q_EP (g1=2, dep=0).
-- [`f89_path3_octic_amplitude_q_scan.py`](../../simulations/f89_path3_octic_amplitude_q_scan.py): the octic-mode amplitude q-scan (no polynomial fit).
+- [`f89_path3_ep_locator.py`](../../simulations/spectral/f89_path3_ep_locator.py): the diabolic-degeneracy locator (3q⁴+q²−1 = 0).
+- [`f89_jordan_definitive.py`](../../simulations/spectral/f89_jordan_definitive.py): the artifact-free diabolic-vs-defective test at q_EP (g1=2, dep=0).
+- [`f89_path3_octic_amplitude_q_scan.py`](../../simulations/spectral/f89_path3_octic_amplitude_q_scan.py): the octic-mode amplitude q-scan (no polynomial fit).
 
 **Typed claims / live witnesses:** [`F89Path3OcticGaloisClaim`](../../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticGaloisClaim.cs) (live at `inspect --root f89galois`), [`F89PathKHbMixedDegreesClaim`](../../compute/RCPsiSquared.Core/Symmetry/F89PathKHbMixedDegreesClaim.cs), [`F89Path3OcticEpClaim`](../../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticEpClaim.cs) (`inspect --root epcharacter`, `inspect --root f89octic`).
 **Related:** [F89_TOPOLOGY_ORBIT_CLOSURE.md](F89_TOPOLOGY_ORBIT_CLOSURE.md) (the parent: where F_8 is born), [F89_MONODROMY_MIRROR.md](F89_MONODROMY_MIRROR.md) (the same S_8 from eigenvalue braids), [F89_BRANCH_LOCUS_PALINDROME.md](F89_BRANCH_LOCUS_PALINDROME.md) (the branch locus is a palindrome), [F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md](F89_TOPOLOGY_CONTROLS_GALOIS_WRITABILITY.md) (the four-topology sequel: graph symmetry caps writability), [F89_PATH_K_DIABOLIC.md](F89_PATH_K_DIABOLIC.md) (diabolic points across path-k), [`hypotheses/DIABOLIC_BY_INTEGRABILITY.md`](../../hypotheses/DIABOLIC_BY_INTEGRABILITY.md) (why the degeneracy is diabolic), [`reflections/ON_WHAT_CANNOT_CLOSE.md`](../../reflections/ON_WHAT_CANNOT_CLOSE.md) (the plain-words reading).
@@ -47,7 +47,7 @@ This S_8 is the small-symmetry (chain) row of a wider four-topology law: on a mo
 
 ## Path-3 octic-mode amplitude q-dependence: no closed-form fit (Tier 2)
 
-For each of the 8 octic-derived modes, sigs(N) follows const(q)/[N²(N−1)] (degree-0 polynomial in N). The constant **does NOT admit a polynomial fit ≤ degree 5 in q** ([`f89_path3_octic_amplitude_q_scan.py`](../../simulations/f89_path3_octic_amplitude_q_scan.py)):
+For each of the 8 octic-derived modes, sigs(N) follows const(q)/[N²(N−1)] (degree-0 polynomial in N). The constant **does NOT admit a polynomial fit ≤ degree 5 in q** ([`f89_path3_octic_amplitude_q_scan.py`](../../simulations/spectral/f89_path3_octic_amplitude_q_scan.py)):
 
 | q | Σ_8 octic sigs · N²(N−1) | Dominant mode (largest sigs · N²(N−1)) |
 |---|---|---|
@@ -65,7 +65,7 @@ The Σ has no monotone behavior; it rises from 1.68 (q=0.5) to ≈3.0 (q=2.5−3
 
 ## Path-3 octic diabolic-degeneracy location (Tier 1 derived)
 
-The (3q⁴+q²−1)² perfect-square factor of disc(F_8) locates a **diabolic degeneracy at q = √((−1+√13)/6) ≈ 0.658983** (verified bit-exact: 3q⁴+q²−1 = O(10⁻¹⁶) at this q in [`f89_path3_ep_locator.py`](../../simulations/f89_path3_ep_locator.py)). The factor is a *perfect square*: the EP-condition (3q⁴+q²−1) appears to even multiplicity 2, a *double* zero of the discriminant in q, so the two eigenvalues cross linearly/analytically (a defective √-branch EP would force a *simple* zero, so the perfect square is consistent with an analytic crossing but is corroborating, not decisive, on its own); the crossing is semisimple (diabolic), established decisively by the scalar-λI restriction of the octic onto the coalescing span and confirmed artifact-free (g1=2, dep=0, ‖P‖≈3.88 finite; `f89_jordan_definitive.py`, `inspect --root epcharacter`). Numerical sweep around q_EP identifies the merging pair: two octic eigenvalues with rates approaching 4γ and 4γ (from above and below the spectral midpoint of rate 2γ and rate 6γ) and frequencies converging to 2J. Together:
+The (3q⁴+q²−1)² perfect-square factor of disc(F_8) locates a **diabolic degeneracy at q = √((−1+√13)/6) ≈ 0.658983** (verified bit-exact: 3q⁴+q²−1 = O(10⁻¹⁶) at this q in [`f89_path3_ep_locator.py`](../../simulations/spectral/f89_path3_ep_locator.py)). The factor is a *perfect square*: the EP-condition (3q⁴+q²−1) appears to even multiplicity 2, a *double* zero of the discriminant in q, so the two eigenvalues cross linearly/analytically (a defective √-branch EP would force a *simple* zero, so the perfect square is consistent with an analytic crossing but is corroborating, not decisive, on its own); the crossing is semisimple (diabolic), established decisively by the scalar-λI restriction of the octic onto the coalescing span and confirmed artifact-free (g1=2, dep=0, ‖P‖≈3.88 finite; `f89_jordan_definitive.py`, `inspect --root epcharacter`). Numerical sweep around q_EP identifies the merging pair: two octic eigenvalues with rates approaching 4γ and 4γ (from above and below the spectral midpoint of rate 2γ and rate 6γ) and frequencies converging to 2J. Together:
 
     λ_EP ≈ −4γ + 2iJ
 
@@ -97,9 +97,9 @@ dotnet run --project compute/RCPsiSquared.Cli -- inspect --root epcharacter   # 
 dotnet run --project compute/RCPsiSquared.Cli -- inspect --root f89octic      # the ported octic block + the live DIABOLIC verdict
 python simulations/f89_path3_octic_galois.py                                  # the octic q0=2 Frobenius certificate, gate-first
 python simulations/f89_pathk_galois.py                                        # the path-k engine of record (full-d)
-python simulations/f89_path3_ep_locator.py                                    # the diabolic locator
-python simulations/f89_jordan_definitive.py                                   # g1=2, dep=0 at q_EP (artifact-free)
-python simulations/f89_path3_octic_amplitude_q_scan.py                        # the amplitude q-scan
+python simulations/spectral/f89_path3_ep_locator.py                                    # the diabolic locator
+python simulations/spectral/f89_jordan_definitive.py                                   # g1=2, dep=0 at q_EP (artifact-free)
+python simulations/spectral/f89_path3_octic_amplitude_q_scan.py                        # the amplitude q-scan
 ```
 
 ---

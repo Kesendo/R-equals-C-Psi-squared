@@ -6,7 +6,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>Gate-first: the live N=4 full-Liouvillian classification reproduces the gate-verified 2D regime
 /// map (all three regimes present at N=4), and the high-Q ceiling knob matches the commutant closed forms.
-/// The C# twin of simulations/second_clock_regime_axis.py (N=4 slice). N=4 = 256² Liouvillian, fast.</summary>
+/// The C# twin of simulations/spectral/second_clock_regime_axis.py (N=4 slice). N=4 = 256² Liouvillian, fast.</summary>
 public class SecondClockRegimeWitnessTests
 {
     [Theory]

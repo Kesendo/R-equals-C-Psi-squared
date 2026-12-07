@@ -1,7 +1,7 @@
 # The mirror's order-sorting law: one principle, two theorems
 
 **Date:** 2026-07-16
-**Status:** assembly proof. One new identity family; every cell witness is an already-proven Tier-1 result or the committed gate. Gate: [`simulations/mirror_order_sorting.py`](../../simulations/mirror_order_sorting.py) (N = 4, 5 default, N = 6 via `--deep`; all PASS, exit 0). The antiunitary column's own gate is [`simulations/zeta2_anti_protection.py`](../../simulations/zeta2_anti_protection.py).
+**Status:** assembly proof. One new identity family; every cell witness is an already-proven Tier-1 result or the committed gate. Gate: [`simulations/mirror/mirror_order_sorting.py`](../../simulations/mirror/mirror_order_sorting.py) (N = 4, 5 default, N = 6 via `--deep`; all PASS, exit 0). The antiunitary column's own gate is [`simulations/zeta2_anti_protection.py`](../../simulations/zeta2_anti_protection.py).
 **Registry:** minted **F131** (2026-07-16, Tom's call after the review rounds); entry at the end of [ANALYTICAL_FORMULAS](../ANALYTICAL_FORMULAS.md).
 
 Before the algebra, the shape: a mirror does not throw information away, it
@@ -185,7 +185,7 @@ for X^⊗3's zero cell of §5, the entry `pi_protected_xiz_yzzy` and
 
 ## 7. Where the pieces live
 
-- This proof + gate [`mirror_order_sorting.py`](../../simulations/mirror_order_sorting.py)
+- This proof + gate [`mirror_order_sorting.py`](../../simulations/mirror/mirror_order_sorting.py)
   (T0 identity + γ-corollary, T1 spectral evenness, T2 both response cells,
   T3 the zero cell, T4 the leak; N = 4, 5, `--deep` 6).
 - Theorem B: [PROOF_ZETA2_ANTI_PROTECTION](PROOF_ZETA2_ANTI_PROTECTION.md) +

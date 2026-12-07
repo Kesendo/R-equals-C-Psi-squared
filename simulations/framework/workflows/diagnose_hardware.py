@@ -264,7 +264,7 @@ def diagnose_hardware(
         # below 1e-25. The two denominators convert by F83's anti-fraction, new = old*(2+4r)
         # with r = ||H_even_nontruly||^2/||H_odd||^2. Mirrors
         # PolarityCoordinatesResult.RelativeAsymmetry in C#; the same denominator has been in
-        # simulations/polarity_step5_stress.py line 86 since it was written.
+        # simulations/mirror/polarity_step5_stress.py line 86 since it was written.
         m_anti_sq = pol['norm_sq']['M_plus_half'] + pol['norm_sq']['M_minus_half']
         # STRUCTURAL first, float second. The exact test reads the Pauli letters and holds
         # at every N; the float `== 0.0` fallback only fires at N = 2, because the

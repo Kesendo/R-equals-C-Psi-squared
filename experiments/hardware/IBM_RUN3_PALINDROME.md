@@ -49,7 +49,7 @@ T2*: the off-diagonal elements of the density matrix decay as exp(−t/T2*)
 γ* of [IBM_ABSORPTION_THEOREM](IBM_ABSORPTION_THEOREM.md) subtracts that
 share; both locked predictions below reproduce exactly under this
 convention with the T1 population term, committed check
-[ibm_run3_crossing_check.py](../../simulations/ibm_run3_crossing_check.py)).
+[ibm_run3_crossing_check.py](../../simulations/hardware/ibm_run3_crossing_check.py)).
 The product
 CΨ = Tr(ρ²) × L₁/(d−1) combines purity (how mixed the state is) with coherence
 (how much phase information remains). It starts above 1/4 for any state with
@@ -174,7 +174,7 @@ where b = exp(−t/T2*), r = T2*/T1
 predicts the crossing time to 1.9% with same-day parameters. It is the
 single-qubit Lindblad solution with T1 and T2*, purity times coherence for
 |+⟩, written out in the committed check
-[ibm_run3_crossing_check.py](../../simulations/ibm_run3_crossing_check.py); the
+[ibm_run3_crossing_check.py](../../simulations/hardware/ibm_run3_crossing_check.py); the
 1/4 it crosses is the fold of the
 [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md). The hardware validates
 that closed form and the fold, with the dephasing rate as input.

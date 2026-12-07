@@ -57,7 +57,7 @@ F86's `BlockLDecomposition.Build` constructs a Liouvillian on the (n=1, n+1=2) c
 
 5. **Probe ρ_0 (`DickeBlockProbe`)** = `1/(2·√(N·C(N,2)))` per basis pair, identical to F89's `compute_rho_block_0` (SE, DE) Term-1 which has uniform `pre/2 = 1/(2·√(N²(N-1)/2)) = 1/√(2N²(N-1))` per basis pair (algebraically identical: `1/(2·√(N·C(N,2))) = 1/(2·√(N·N(N-1)/2)) = 1/√(2N²(N-1)) = pre/2`).
 
-6. **S_kernel (`SpatialSumKernel`)** = `Σ_site 2·|w_site⟩⟨w_site|` where w_site picks basis pairs (p, q) differing at exactly one site (the site index) with p_site = 0, q_site = 1. For (SE, DE) basis pairs (i, jk), this means w_site picks pairs where site ∈ jk AND i = the OTHER element of {j, k}: exactly F89's `per_site_reduction_within_block_se_de` matrix (per `simulations/f89_path3_at_locked_amplitude_symbolic.py:per_site_reduction_within_block_se_de`; C# port available in [`F89PathK/F89BlockSiteReduction.cs`](../../compute/RCPsiSquared.Core/F89PathK/F89BlockSiteReduction.cs)).
+6. **S_kernel (`SpatialSumKernel`)** = `Σ_site 2·|w_site⟩⟨w_site|` where w_site picks basis pairs (p, q) differing at exactly one site (the site index) with p_site = 0, q_site = 1. For (SE, DE) basis pairs (i, jk), this means w_site picks pairs where site ∈ jk AND i = the OTHER element of {j, k}: exactly F89's `per_site_reduction_within_block_se_de` matrix (per `simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py:per_site_reduction_within_block_se_de`; C# port available in [`F89PathK/F89BlockSiteReduction.cs`](../../compute/RCPsiSquared.Core/F89PathK/F89BlockSiteReduction.cs)).
 
 All ingredients identical. The only difference is the J convention factor, hence Q_F89 = Q_F86 / 2.
 

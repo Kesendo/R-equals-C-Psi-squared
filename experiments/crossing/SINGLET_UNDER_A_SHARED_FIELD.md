@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-10
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 5.5)
-**Verifier:** [`singlet_shared_field.py`](../../simulations/singlet_shared_field.py) (exact propagation against every closed form below; all green)
+**Verifier:** [`singlet_shared_field.py`](../../simulations/crossing/singlet_shared_field.py) (exact propagation against every closed form below; all green)
 **Grew from:** a pointer an NMR expert gave in answer to our question about internal correlation, recorded on the banner of [Internal and External Observers](../../docs/historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md): TROSY, where two relaxation mechanisms interfere because the same molecular motions drive both, and long-lived nuclear singlet states as a related idea.
 **A word fence:** a *shared* field acts on both sites at once, one jump operator for the pair; the repository's other words for it are *collective* ([Absorption Theorem](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md) §2, [Noise Robustness](NOISE_ROBUSTNESS.md) Q1) and *correlated* ([Quantum Sonar](../dynamics/QUANTUM_SONAR.md)). η here is the correlation coefficient of the two sites' fields; it is not the η-pairing of the frozen-band proofs, not the Glossary's watcher factor η(r), and *correlation* here is not the retired tool's correlation bridge. *Covariance* is the state's spin-spin covariance Cov_a; the field's own covariance, the off-diagonal ηγ, appears in the price-pair page's book as c_ij = 2ηγ. *Dark* means annihilated by a jump.
 
@@ -80,4 +80,4 @@ It does not model TROSY, which is a cross-correlation between two different rela
 
 ## Reproduction
 
-`python simulations/singlet_shared_field.py` (a few seconds): the per-site rate on random mixed states, the covariance law on random pure states (both signs, and a finite-time reversal), the Bell-state rule over η ∈ {−1, −0.5, 0, 0.5, 0.9, 1}, the annihilation table, every closed-form trajectory and the dose rescaling at t = 0.5, 2, 7, every crossing root-found on exact propagation, the η = 1 kernel, and the triplet crossings.
+`python simulations/crossing/singlet_shared_field.py` (a few seconds): the per-site rate on random mixed states, the covariance law on random pure states (both signs, and a finite-time reversal), the Bell-state rule over η ∈ {−1, −0.5, 0, 0.5, 0.9, 1}, the annihilation table, every closed-form trajectory and the dose rescaling at t = 0.5, 2, 7, every crossing root-found on exact propagation, the η = 1 kernel, and the triplet crossings.

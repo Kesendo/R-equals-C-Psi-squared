@@ -91,7 +91,7 @@ public sealed class DephasingFrontRenewalClaim : Claim
                "Live: inspect --root renewal.",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md + " +
-               "simulations/cone_front_survival_asymptote.py + " +
+               "simulations/dynamics/cone_front_survival_asymptote.py + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/DephasingFrontRenewalWitness.cs")
     {
         RateLaw = rateLaw ?? throw new ArgumentNullException(nameof(rateLaw));

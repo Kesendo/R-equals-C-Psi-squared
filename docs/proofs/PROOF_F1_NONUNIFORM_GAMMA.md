@@ -199,4 +199,4 @@ with G(bond_b, H) = 4·‖L_{ZZ-class part of H_b}^bond_b‖²_F. The candidate-
 | XY J·(XX+YY)            | 0               |
 | Soft Π²-odd J·(XY+YX)   | 0               |
 
-The N = 3 Heisenberg γ = [0.1, 0.2, 0.3] anchor decomposes as spectator 153.60 + asymmetry 10.24 = **163.84**, matching truth bit-exact. Verified at N = 3, 4, 5 across all four canonical H classes ([`simulations/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/f49_nonuniform_gamma_crossterm_verify.py), Phase 1 + Phase 2). Uniform γ recovers F49's `4γ²·(N−2)·‖L_H‖²_F` as a corollary.
+The N = 3 Heisenberg γ = [0.1, 0.2, 0.3] anchor decomposes as spectator 153.60 + asymmetry 10.24 = **163.84**, matching truth bit-exact. Verified at N = 3, 4, 5 across all four canonical H classes ([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py), Phase 1 + Phase 2). Uniform γ recovers F49's `4γ²·(N−2)·‖L_H‖²_F` as a corollary.

@@ -7,7 +7,7 @@ Current verdict:
   |0...0><1...1| and its adjoint differ on every site and therefore
   receive the maximal local Z-dephasing charge 2*sum(gamma_l).
   The state-level shares (GHZ's non-stationary part 100% in the XOR
-  sector, W's 0% for N >= 3) are checked in simulations/xor_verify.py.
+  sector, W's 0% for N >= 3) are checked in simulations/spectral/xor_verify.py.
 
 operator                                   distance     charge
 --------------------------------------------------------------

@@ -63,8 +63,8 @@ public sealed class TopologyBandEdgeClaim : Claim
                "docs/proofs/PROOF_CHAIN_GAP_DOMINANCE.md (the chain gap-dominance proof that lifts the cap) + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/TopologyBandEdgeWitness.cs (inspect --root bandedge) + " +
                "simulations/topology_band_edge_review.py (the gate-first verifier, full Q-sweep to Q=1000) + " +
-               "docs/proofs/PROOF_RING_GAP_DOMINANCE.md + simulations/ring_gap_dominance.py + " +
-               "simulations/ring_gap_completeness.py (the ring node and its N=4 exception)")
+               "docs/proofs/PROOF_RING_GAP_DOMINANCE.md + simulations/spectral/ring_gap_dominance.py + " +
+               "simulations/spectral/ring_gap_completeness.py (the ring node and its N=4 exception)")
     {
         ChainInstance = chainInstance ?? throw new ArgumentNullException(nameof(chainInstance));
         Absorption = absorption ?? throw new ArgumentNullException(nameof(absorption));

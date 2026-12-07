@@ -40,7 +40,7 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 /// the readout concentrating weight on the R-odd seesaw (<see cref="DecoderAntiCollinearitySeesawClaim"/>); the
 /// painted worst pair, −0.97 (handshake_gram_metric.py), is (1,3), across the centre, not a mirror pair.</para>
 ///
-/// <para>Anchor: hypotheses/HANDSHAKE_GEOMETRY.md + simulations/handshake_reading_equivariance.py
+/// <para>Anchor: hypotheses/HANDSHAKE_GEOMETRY.md + simulations/dynamics/handshake_reading_equivariance.py
 /// + compute/RCPsiSquared.Diagnostics/Foundation/DefectDecoder.cs (the decoder whose sign-location
 /// ambiguity this explains structurally) + compute/RCPsiSquared.Diagnostics/Ptf/KPartnerSelectionRuleClaim.cs
 /// (the parent: the dictionary, the null column, rank N−2).</para>
@@ -69,7 +69,7 @@ public sealed class DefectReadingEquivarianceClaim : Claim
                "dictionary's within-feature stabilizer is the K-partner null (KPartnerSelectionRuleClaim)",
                Tier.Tier1Derived,
                "hypotheses/HANDSHAKE_GEOMETRY.md + " +
-               "simulations/handshake_reading_equivariance.py (R-parity + equivariance + cosine, machine-exact N = 4,5,6) + " +
+               "simulations/dynamics/handshake_reading_equivariance.py (R-parity + equivariance + cosine, machine-exact N = 4,5,6) + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/DefectDecoder.cs (the sign-location ambiguity this explains) + " +
                "compute/RCPsiSquared.Diagnostics/Ptf/KPartnerSelectionRuleClaim.cs (the parent: dictionary, null column, rank N−2)")
     {

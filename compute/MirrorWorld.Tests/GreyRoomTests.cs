@@ -5,7 +5,7 @@ namespace MirrorWorldTests;
 // From-below guard for the grey room (adopted 2026-11-06 from docs/THE_GREY_GLASS.md and
 // docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md, F171). Everything here is a rank by elimination over GF(p) at
 // two primes: no eigensolver anywhere, the Seed genre. The literals are the page's numbers, read there by the
-// committed gates simulations/grey_glass_gate.py (G7, G8, G10) and asserted BESIDE the ladder theorem's closed
+// committed gates simulations/spectral/grey_glass_gate.py (G7, G8, G10) and asserted BESIDE the ladder theorem's closed
 // form C(N, k), so a gate built only from the formula cannot pass by construction. Where the page states no
 // number the test asserts only what must hold between the two bounds.
 public class GreyRoomTests

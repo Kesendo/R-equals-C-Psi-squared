@@ -18,7 +18,7 @@ counting relation, in Section 6 the front's number as a coherence of ρ for
 a seed that carries the vacuum, and the drift identity behind the Z kicks'
 mean amplitude), elementary in themselves and standard in kind, checked in
 exact arithmetic by
-[`quantum_jump_unravelings.py`](../../simulations/quantum_jump_unravelings.py)
+[`quantum_jump_unravelings.py`](../../simulations/dynamics/quantum_jump_unravelings.py)
 (61 checks); the readings in Section 5 are readings and labeled.
 **Date:** October 23, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
@@ -360,7 +360,7 @@ at every N, is gated on every matrix unit at N = 3, 4, 5, 6, which with the
 scalar Σ c†c implies the counting relation for every state and every order; as a
 consistency check, from the site-0 seed the j-resolved expansions agree with
 it to order t⁶ in exact arithmetic
-([`quantum_jump_unravelings.py`](../../simulations/quantum_jump_unravelings.py),
+([`quantum_jump_unravelings.py`](../../simulations/dynamics/quantum_jump_unravelings.py),
 61 checks).
 
 All of this is standard open-system physics in a sector the house owns: that

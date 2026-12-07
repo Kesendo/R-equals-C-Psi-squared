@@ -10,7 +10,7 @@ the bound also lives in C# (`MirrorLocalityBoundWitness`, `inspect --root locali
 computed in [`simulations/kms_element_least_rank.py`](../../simulations/kms_element_least_rank.py), exact where it says
 so and numerical at the rank-5 point; its exact exclusion of rank 4 also lives in C# (`ThermalElementLeastRankWitness`,
 `inspect --root leastrank`), and so does where it is forced (the refusals exact, the admissions partly a point's
-evidence), with [`simulations/kms_element_why_five_localised.py`](../../simulations/kms_element_why_five_localised.py)
+evidence), with [`simulations/mirror/kms_element_why_five_localised.py`](../../simulations/mirror/kms_element_why_five_localised.py)
 as the second route of the frames without ZZ, modulo one prime. Where a statement below rests on an argument or on a computation rather than on
 a check, it says so.
 
@@ -321,7 +321,7 @@ Localisation`, `inspect --root leastrank`, the d ≥ 0 entry reproducing stage A
 second route); its second route for the frames without ZZ, modulo one prime and on the smaller set of minors whose
 entries lie in the sectors, so that its refusals carry over to the witness's set and its admissions are implied by
 the witness's, and the classical shadow, exact, are in
-[`simulations/kms_element_why_five_localised.py`](../../simulations/kms_element_why_five_localised.py). What is known
+[`simulations/mirror/kms_element_why_five_localised.py`](../../simulations/mirror/kms_element_why_five_localised.py). What is known
 further, in two classes. At the rank-5 element, which
 keeps d, R₀ has rank 3, the rank of its population block (that block's singular values, scaled to its largest: 1,
 0.31, 4·10⁻⁴, and a fourth that follows the digits kept, 4·10⁻⁸¹ at 80), so its generalized Schur complement vanishes

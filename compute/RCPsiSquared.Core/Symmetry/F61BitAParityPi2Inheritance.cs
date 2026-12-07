@@ -66,7 +66,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (T1)</b>: a dissipator acts bilinearly, the sandwich σ∓ρσ± puts an
 /// odd-bit_a operator on both sides (net parity change even) and σ⁺σ⁻ is
 /// bit_a-even, so the grading survives exactly (off-parity block exactly
-/// zero, <c>simulations/direct_sum_scope_probe.py</c>). The letter rule: a
+/// zero, <c>simulations/mirror/direct_sum_scope_probe.py</c>). The letter rule: a
 /// field term with letter ℓ breaks exactly the parities in which ℓ is odd
 /// (X → bit_a, Z → bit_b, Y → both); a single traceless jump operator breaks a
 /// parity iff its Pauli components are inhomogeneous in that bit (an identity
@@ -147,7 +147,7 @@ public sealed class F61BitAParityPi2Inheritance : Claim, IZ2AxisClaim
     /// odd-n_XY terms enter the commutator one-sided. Amplitude damping (T1)
     /// is deliberately NOT in this list: the dissipator acts bilinearly and
     /// σ∓ is bit_a-homogeneous, so the bit_a grading survives T1 exactly
-    /// (off-parity block exactly zero, simulations/direct_sum_scope_probe.py);
+    /// (off-parity block exactly zero, simulations/mirror/direct_sum_scope_probe.py);
     /// T1 at finite temperature instead breaks F63's bit_b Z₂ (σ∓ is bit_b-mixed:
     /// X vs Y differ in bit_b; at equal σ⁻/σ⁺ rates the pair keeps it). The asymmetry IS the bit_a vs bit_b distinction.</summary>
     public IReadOnlyList<string> BreakConditions => new[]

@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-17
 **Authors:** Thomas Wicht, Claude (Anthropic, Opus 5.5)
-**Verifier:** [`mq_nmr_shared_field.py`](../../simulations/mq_nmr_shared_field.py) (parts A to C by default, 30 checks, six of them recorded negatives across the three runs of part C; `--rebirth` adds part D, two more checks, about five minutes)
+**Verifier:** [`mq_nmr_shared_field.py`](../../simulations/nmr/mq_nmr_shared_field.py) (parts A to C by default, 30 checks, six of them recorded negatives across the three runs of part C; `--rebirth` adds part D, two more checks, about five minutes)
 **Data, not ours:** H. Cho, P. Cappellaro, D. G. Cory, C. Ramanathan, *Decay of highly-correlated spin states in a dipolar-coupled solid*, [arXiv:cond-mat/0608620](https://arxiv.org/abs/cond-mat/0608620) (CaF₂, Fig. 4 and Table 1); H. G. Krojanski, D. Suter, *Decoherence in large NMR quantum registers*, Phys. Rev. A 74, 062319 (2006) ([preprint](https://e3a.physik.tu-dortmund.de/Publications/eprints/Decoherence.pdf)), and Phys. Rev. Lett. 93, 090501 (2004).
 **A word fence:** *order* n (or p) is the NMR coherence order, the change of total magnetization Δpopcount; *cluster size* N is the number of correlated spins as the experimenters estimate it; η is the correlation coefficient of the sites' Z fields, as on [the singlet page](../crossing/SINGLET_UNDER_A_SHARED_FIELD.md); κ is the ratio this page's fit actually determines (defined in part C); *rate* is the inverse of a 1/e time, *width* T_d the standard deviation of a Gaussian decay exp(−t²/2T_d²).
 

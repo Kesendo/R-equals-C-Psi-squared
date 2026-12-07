@@ -5,7 +5,7 @@ The letter: while logical qubit k is pulsed (sx/x, rotation rate `rate` about th
 physical drive phase is the accumulated circuit rz TH[k]), its neighbour j receives the field
     eps * rate / 2 * (cos phi X_j + sin phi Y_j),   phi = TH[j] - TH[k] + delta,
 (the handedness: IBM's rz(theta) deferred past a pulse turns the pulse's axis by -theta, so a field at k's drive
-phase sits in the replay's frame for j at TH[j] - TH[k]; gated in simulations/drive_frame_handedness_gate.py)
+phase sits in the replay's frame for j at TH[j] - TH[k]; gated in simulations/hardware/drive_frame_handedness_gate.py)
 one (eps, delta) per ordered neighbour pair (k -> j) of the path [4, 5, 6], parametrised as (eps cos delta, eps sin delta)
 = letters ('xtc', (k, j)), ('xts', (k, j)) on PHYSICAL qubits; and the spectator's Z letter during the neighbour's pulses
 (an AC Stark shift), ('stx', (k, j)) in rad/us. Fitted alone and beside the five letters of the post-flight fits. Gate: with no letter the patched replay equals the frozen replay exactly (baseline path).

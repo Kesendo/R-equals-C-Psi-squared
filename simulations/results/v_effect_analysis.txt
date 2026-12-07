@@ -95,7 +95,7 @@ SECTION 2: Structure in the Error
   target 2*Sg by O(gamma) (e.g. XX+XY: fastest rate 4g vs 2*Sg = 6g, err = 2g).
   The gamma^2 law with CONSTANT coefficient (~1.31 g^2 for XX+XY) holds for the
   INTERIOR (nonzero, non-extreme) modes; that metric lives in
-  simulations/non_heisenberg_deep.py Section 6 (see NON_HEISENBERG_PALINDROME.md).
+  simulations/mirror/non_heisenberg_deep.py Section 6 (see NON_HEISENBERG_PALINDROME.md).
 
   2b. Error spectrum for XX+XY (per-pair error vs decay rate):
         Rate    Pair err      |Im|   Level

@@ -300,7 +300,7 @@ than they can oscillate; Q_max = K/γ for A-T and 2K/γ for G-C there, K the int
 - [Boot Script](../../hypotheses/THE_BOOT_SCRIPT.md): the Choi-Jamiolkowski results, N=2 universality
 - [Π as Time Reversal](PI_AS_TIME_REVERSAL.md): populations = past, coherences = future
 - [Error Correction](ERROR_CORRECTION_PALINDROME.md): three-tier protection hierarchy
-- Script: [`simulations/v_effect_analysis.py`](../../simulations/v_effect_analysis.py)
+- Script: [`simulations/mirror/v_effect_analysis.py`](../../simulations/mirror/v_effect_analysis.py)
 - Results: [`simulations/results/v_effect_analysis.txt`](../../simulations/results/v_effect_analysis.txt)
 
 ---

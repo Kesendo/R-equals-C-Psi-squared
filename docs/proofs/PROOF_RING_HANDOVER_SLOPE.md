@@ -124,7 +124,7 @@ mechanism: it equals the SE-EP at N=2,3 and sits just below it from N=4.
 Axis: the dephasing Q-axis (XY, free fermions) only. The XXZ anisotropy Δ-axis handover (`Δ*`, the same
 `⟨n_XY⟩ = 1` floor driven by the anisotropy instead of Q; ANALYTICAL_FORMULAS "the handover Δ",
 `Δ*(N) → 1`) is a **distinct, interacting mechanism**: turning on the ZZ term moves the handover off
-`Q·q = √3` (gate-checked, `simulations/ring_handover_zz_extension.py`: at N = 6, 8 the (2,2) handover
+`Q·q = √3` (gate-checked, `simulations/spectral/ring_handover_zz_extension.py`: at N = 6, 8 the (2,2) handover
 `Q_h·q_min` shifts at Δ = 0.5 and the crossing leaves the range by Δ = 1), so √3 is XY/free-fermion-specific
 and the dispersion `λ² + 8γλ + 4J²q²` does not survive the ZZ coupling. The two handovers mirror only
 through the shared `⟨n_XY⟩ = 1` floor (Q_h grows ~N, Δ* descends to 1); the Δ* closed form stays the open

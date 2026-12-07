@@ -67,12 +67,12 @@ namespace RCPsiSquared.Core.Symmetry;
 /// complement at (3,1), (3,2), (4,1); the group law at d = 2, 3, 4; the d = 2 degeneracy; the
 /// global ceiling-reacher at (3, 2); the chirality swap at d = 3; the non-product part
 /// ceiling − P; and the TI rank mod p at (2, 2), (3, 2), (4, 2) (the (3, 3) rank is a test).
-/// Mirrors the blocks of <c>simulations/qudit_product_mirror_cap.py</c> and
+/// Mirrors the blocks of <c>simulations/mirror/qudit_product_mirror_cap.py</c> and
 /// <c>simulations/qudit_ti_intermediate.py</c>.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md</c> §6 (the cap) and §7
 /// (the translation-invariant non-product part) +
-/// <c>simulations/qudit_product_mirror_cap.py</c> +
+/// <c>simulations/mirror/qudit_product_mirror_cap.py</c> +
 /// <c>simulations/qudit_ti_intermediate.py</c>.</para></summary>
 public sealed class QuditProductMirrorCap : Claim
 {
@@ -116,7 +116,7 @@ public sealed class QuditProductMirrorCap : Claim
                "Tier1Derived (exact integer, permutation and GF(p) arithmetic)",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md + " +
-               "simulations/qudit_product_mirror_cap.py + " +
+               "simulations/mirror/qudit_product_mirror_cap.py + " +
                "simulations/qudit_ti_intermediate.py")
     {
         PartialPalindrome = partialPalindrome ?? throw new ArgumentNullException(nameof(partialPalindrome));

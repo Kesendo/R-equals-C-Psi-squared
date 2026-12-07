@@ -13,7 +13,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// norm bound, no floats. A mirror M is a monomial map on the matrix units |j⟩⟨k| (a permutation with roots of unity,
 /// after a transpose or not), and M·L·M⁻¹ = −L′ − c is checked as M(L(E)) + L′(M(E)) + c·M(E) = 0 on every matrix unit
 /// E, L applied to a unit directly from H and the jumps. That is a different road from the page's gate
-/// (<c>simulations/qudit_clock_mirror_gate.py</c>), which reduces whole superoperators modulo two primes and closes them
+/// (<c>simulations/mirror/qudit_clock_mirror_gate.py</c>), which reduces whole superoperators modulo two primes and closes them
 /// with a norm bound; the Hamiltonians drawn here come from their own seeds.</para>
 ///
 /// <para>Children, the hidden qubit first: X^{d/2} Z X^{−d/2} = −Z on the operators and Z = Z_b ⊗ diag(ω^{j′}), beside

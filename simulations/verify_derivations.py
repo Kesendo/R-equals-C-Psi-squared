@@ -591,7 +591,7 @@ def verify_D5(out, J=1.0):
 # ==================================================================
 # D6: Spectral gap = 2*gamma (from formula 3)
 # ==================================================================
-# Measured by bisection, see simulations/absorption_ladder_regimes.py.
+# Measured by bisection, see simulations/spectral/absorption_ladder_regimes.py.
 # Below Q*_gap, the gap is Zeno-suppressed and 2*gamma is simply the wrong value,
 # so a run that never crosses Q*_gap cannot see the boundary at all.
 D6_Q_THRESHOLD = {2: 0.500000, 3: 0.800243, 4: 1.342243, 5: 1.819350}

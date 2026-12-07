@@ -37,7 +37,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// p_n = P_k(y_n) / D_k bit-exactly at every (k, n) sampled in
 /// <c>F89AmplitudeLayerClaimTests</c>. The k=3 algebraic anchor
 /// <c>(33±14√5)/9</c> is the path-3 instance of the same formula
-/// (<c>simulations/f89_path3_at_locked_amplitude_symbolic.py</c>); promotion
+/// (<c>simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py</c>); promotion
 /// rests on the same Chebyshev-expansion + orbit-polynomial-reduction pipeline
 /// that closed <see cref="F89UnifiedFaClosedFormClaim"/> on 2026-05-15
 /// (<see cref="F89PathPolynomialPipeline"/>).</para>
@@ -50,7 +50,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// k ∈ {2, 4} and at k = 6 (the m = 8 member, cos²(π/4) = 1/2), and
 /// irrational for k ≥ 8. The amplitude layer's structure is genuinely
 /// richer than F89c's pair-sum form. See
-/// <c>simulations/f89c_amplitude_pair_sum_probe.py</c>.</para>
+/// <c>simulations/spectral/f89c_amplitude_pair_sum_probe.py</c>.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md</c> Angle A +
 /// the F_a anatomy numerical instrument

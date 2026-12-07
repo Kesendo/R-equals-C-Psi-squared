@@ -18,7 +18,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// = 1 ⟺ d = 2 (the cap saturates the space), and (2/3)^N, (2/4)^N, (2/5)^N &lt; 1 for the qudits
 /// below d = 6. This is the ratio of the two TERMS of the trunk polynomial d² − 2d = 0 raised to the
 /// N-th power: the swap term 2d over the squared-dimension term d² (see the two-family split in
-/// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> §2 and <c>simulations/qudit_g2_split.py</c>). The two
+/// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> §2 and <c>simulations/spectral/qudit_g2_split.py</c>). The two
 /// terms coincide only at the root d = 2, which is exactly why the fraction is 1 only there: the qubit
 /// magic is the trunk's root. From d = 6 on, pairing a dark-only site with a lit-only site beats the
 /// swap, and the fraction becomes ((d − 1)/d²)^(N/2) at even N and (2/d)·((d − 1)/d²)^((N−1)/2) at odd
@@ -27,7 +27,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para><b>The contrast (what makes the law physical).</b> The protection falls with d, but the DECAY
 /// RATES do not: the dissipator ladder is 2γ·Hamming and the structural ceiling g2(K_N) = 4/N are both
 /// d-INDEPENDENT (Hamming distance and the S_N principal angle carry no d; gate-verified at d = 3 in
-/// <c>simulations/qudit_g2_split.py</c>, validated against the full d = 3 Liouvillian). So a qudit decays
+/// <c>simulations/spectral/qudit_g2_split.py</c>, validated against the full d = 3 Liouvillian). So a qudit decays
 /// at the same rates as a qubit but loses product-mirror protection as (2/d)^N (d ≤ 5; faster from
 /// d = 6). The qubit is the
 /// only carrier whose open-system mirror is complete, for product mirrors and for any mirror of the
@@ -41,8 +41,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md</c> §6 (the cap) +
 /// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> §2 (the two-family split of the four) +
-/// <c>simulations/qudit_g2_split.py</c> (the rates-d-independent half, gate-first) +
-/// <c>simulations/qudit_product_mirror_cap.py</c> (the cap, F121).</para></summary>
+/// <c>simulations/spectral/qudit_g2_split.py</c> (the rates-d-independent half, gate-first) +
+/// <c>simulations/mirror/qudit_product_mirror_cap.py</c> (the cap, F121).</para></summary>
 public sealed class QuditMirrorProtectionScalingClaim : Claim
 {
     /// <summary>Parent: the F121 product-mirror cap P(d, N). The protected fraction is this cap divided
@@ -95,8 +95,8 @@ public sealed class QuditMirrorProtectionScalingClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md + " +
                "docs/proofs/PROOF_ABSORPTION_THEOREM.md (§2 the two-family split) + " +
-               "simulations/qudit_g2_split.py + " +
-               "simulations/qudit_product_mirror_cap.py")
+               "simulations/spectral/qudit_g2_split.py + " +
+               "simulations/mirror/qudit_product_mirror_cap.py")
     {
         Cap = cap ?? throw new ArgumentNullException(nameof(cap));
     }
@@ -131,7 +131,7 @@ public sealed class QuditMirrorProtectionScalingClaim : Claim
             yield return new InspectableNode("the contrast (rates stay): d-independence",
                 summary: "the dissipator ladder 2γ·Hamming and the structural ceiling g2(K_N)=4/N are d-INDEPENDENT " +
                          "(Hamming distance + S_N principal angle carry no d; gate-verified at d=3, " +
-                         "simulations/qudit_g2_split.py). A qudit decays like a qubit but loses mirror protection as (2/d)^N.");
+                         "simulations/spectral/qudit_g2_split.py). A qudit decays like a qubit but loses mirror protection as (2/d)^N.");
             yield return new InspectableNode("the qubit-necessity reading",
                 summary: "full mirror ⟺ P(d, N) = d^{2N} ⟺ d² − 2d = 0 ⟺ d = 2: the open-system palindrome is " +
                          "complete ONLY for qubits, for product mirrors and (F121's ceiling) for any mirror of the " +

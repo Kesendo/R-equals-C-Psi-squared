@@ -14,7 +14,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// all real and nonzero, and field h(X1+Y2), the common Z0-odd commutant of the bond Hamiltonian and X1+Y2
 /// is a line iff (s-t)(st+sr+tr)=0, zero otherwise. Its generator squares to (s²+t²)³ I. This classifies
 /// one invertible carrier independent of h, not every fixed-h palindrome. Exact symbolic gate:
-/// <c>simulations/triangle_common_carrier_gate.py</c>.</para>
+/// <c>simulations/mirror/triangle_common_carrier_gate.py</c>.</para>
 ///
 /// <para><b>The triangle's palindromic locus at N = 3.</b> Heisenberg triangle, jump Z on site 0 only, a letter field
 /// of free magnitude on every site, at most one coupling zero: a row pairs exactly when it is coloured, carries the
@@ -28,7 +28,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// f_v) of any direction perpendicular to z, at most one coupling zero: a row pairs exactly when f₁ ∥ f₂, when J01 = J02 and |f₁| = |f₂|,
 /// when e₂ = 0 and |f₁| = |f₂| at any angle, or on R1 = J12(J01 − J02)² − J01J02(J01 + J02) = 0, R2 = f₁·f₂ + 2e₂ = 0,
 /// R3 = (J01 + J12)|f₁|² + (J02 + J12)|f₂|² + 2(J01 + J02 + J12)(f₁·f₂) = 0; with site 0 at an end only the first.
-/// Both directions exact and computer-assisted: <c>simulations/n3_planar_field_locus_gate.py</c>; live at
+/// Both directions exact and computer-assisted: <c>simulations/mirror/n3_planar_field_locus_gate.py</c>; live at
 /// <c>inspect --root trianglelocus</c> with <c>--fu</c>, <c>--fv</c>, which recomputes both ends exactly over Q at
 /// points and on a planar grid.</para>
 ///
@@ -54,9 +54,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// dephased seat under the signed one-magnon Laplacian is −(s − t)·e₂: s = t a site symmetry fixing it, e₂ = 0 a rank
 /// drop that blinds every seat (F157, <see cref="SeatCutBlindnessClaim"/>). At N = 4, H = e·σ1·σ2 + a·(σ0 − σ3)·(σ1 − σ2) with fields 0, −h·X1, h·X2, g·Y3
 /// pairs for every real a, g ≠ 0 and every real e, h, for h ≠ 0 with neither a colouring nor a site symmetry fixing site 0, its carrier
-/// in closed form and depending on h (exact, computer-assisted: <c>simulations/n4_pair_channel_family.py</c>, elimination and dense gate);
+/// in closed form and depending on h (exact, computer-assisted: <c>simulations/mirror/n4_pair_channel_family.py</c>, elimination and dense gate);
 /// at N = 7 a construction, a dephased centre joined to two scalene weighted triangles with different weight sets, equivalent as spin representations carrying their Hamiltonians, pairs with no rank drop and no site symmetry
-/// (<c>simulations/blind_seat_carriers_gate.py</c>). The sheet and blindness: on the triangle with Heisenberg bonds of
+/// (<c>simulations/seats/blind_seat_carriers_gate.py</c>). The sheet and blindness: on the triangle with Heisenberg bonds of
 /// which at most one is zero, the jump Z on site 0 alone and nonzero planar fields f₁, f₂ on sites 1 and 2 neither
 /// parallel nor antiparallel, a far element of odd height (every string with an odd number of letters X or Y) exists
 /// with no field on site 0 exactly when site 0 is blind and |f₁| = |f₂|, and with a nonzero planar field f₀ on site 0 exactly
@@ -170,7 +170,7 @@ public sealed class OneDephasedSeatClaim : Claim
                          "the common odd commutant of the bond Hamiltonian and X1+Y2 is a line exactly when " +
                          "(s-t)(st+sr+tr)=0, including the branch intersection, and zero otherwise. Its generator " +
                          "squares to (s^2+t^2)^3 I. This classifies one invertible carrier independent of h, not " +
-                         "every fixed-h palindrome. Exact symbolic gate: simulations/triangle_common_carrier_gate.py.");
+                         "every fixed-h palindrome. Exact symbolic gate: simulations/mirror/triangle_common_carrier_gate.py.");
 
             yield return new InspectableNode("the triangle's palindromic locus at N = 3",
                 summary: "Same triangle and jump, a letter field of free real magnitude on every site, at most one " +
@@ -187,7 +187,7 @@ public sealed class OneDephasedSeatClaim : Claim
                          "e2 = 0 and |f1| = |f2| at any angle (C), or on R1 = J12(J01-J02)^2 - J01J02(J01+J02) = 0, " +
                          "R2 = f1.f2 + 2e2 = 0, R3 = (J01+J12)|f1|^2 + (J02+J12)|f2|^2 + 2(J01+J02+J12)(f1.f2) = 0 (E); " +
                          "with site 0 at an end only A. Both directions exact and computer-assisted: " +
-                         "simulations/n3_planar_field_locus_gate.py; live: inspect --root trianglelocus --J 1,2,6 " +
+                         "simulations/mirror/n3_planar_field_locus_gate.py; live: inspect --root trianglelocus --J 1,2,6 " +
                          "--fu 8,0 --fv -5,3.");
 
             yield return new InspectableNode("the triangle with a planar field on d",
@@ -229,11 +229,11 @@ public sealed class OneDephasedSeatClaim : Claim
                          "no bonds between them, fields " +
                          "h X on one and h Y on the other, h != 0) pairs with no rank drop and no site symmetry, the centre " +
                          "still blind. Gates: " +
-                         "simulations/n4_pair_channel_family.py, simulations/blind_seat_carriers_gate.py. That under Heisenberg " +
+                         "simulations/mirror/n4_pair_channel_family.py, simulations/seats/blind_seat_carriers_gate.py. That under Heisenberg " +
                          "bonds with letter fields a palindrome without a colouring at one dephased seat needs that seat " +
                          "blind is a conjecture; " +
                          "off the letters at N = 3 blindness is not necessary, a Heisenberg row pairing with the seat not blind " +
-                         "(simulations/n3_offletter_locus_gate.py, PROOF_ONE_DEPHASED_SEAT's Open list; those rows, E and D, pair through far " +
+                         "(simulations/mirror/n3_offletter_locus_gate.py, PROOF_ONE_DEPHASED_SEAT's Open list; those rows, E and D, pair through far " +
                          "elements that are not of odd height, of no definite height, E's at the rows read and D's on every row of " +
                          "the family off the colouring class, by the section with a planar field on d). On the triangle with Heisenberg bonds of which at most one is zero, the jump Z " +
                          "on site 0 alone and nonzero planar fields f1, f2 on sites 1 and 2 neither parallel nor antiparallel, a " +

@@ -30,7 +30,7 @@ Z-dephasing (jump operator L_k = sqrt(gamma_k) Z_k) does not flip bits: Z|0> = |
 
 The underlying symmetry is U(1) conservation: both H and the dephasing channel commute with the total excitation number operator Σ_k (I − Z_k)/2. This directly implies sector locking. An additional, finer symmetry is the [n_XY Parity Selection Rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md), which proves that the Liouvillian block-diagonalizes by n_XY parity (even vs. odd count of X,Y operators in the Pauli-string basis). Single-excitation density matrices live entirely in the even-parity subspace and cannot couple to odd-parity modes. The PSR is a consequence of the same U(1) symmetry but operates at the level of the Liouvillian superoperator rather than the Hamiltonian.
 
-The theorem holds for any N, any graph topology, and any Z-dephasing profile. It breaks for transverse-field Hamiltonians (odd-n_XY terms); amplitude damping (T1) leaves the parity grading intact and breaks the Π mirror instead ([`direct_sum_scope_probe.py`](../../simulations/direct_sum_scope_probe.py)): the Π operator, not the spectral palindrome, which survives T1 at a halved centre for the Hamiltonians [F137](../../docs/ANALYTICAL_FORMULAS.md#f137) names.
+The theorem holds for any N, any graph topology, and any Z-dephasing profile. It breaks for transverse-field Hamiltonians (odd-n_XY terms); amplitude damping (T1) leaves the parity grading intact and breaks the Π mirror instead ([`direct_sum_scope_probe.py`](../../simulations/mirror/direct_sum_scope_probe.py)): the Π operator, not the spectral palindrome, which survives T1 at a halved centre for the Hamiltonians [F137](../../docs/ANALYTICAL_FORMULAS.md#f137) names.
 
 ---
 
@@ -220,7 +220,7 @@ From this: Tr(rho_ab^2) = (N^2 - 4N + 8)/N^2, L1 = 2/N, Psi = L1/3 = 2/(3N).
 
 **CΨ(0) for W_N = 2(N^2 - 4N + 8) / (3N^3)**
 
-Verified numerically at N=2-10 within machine precision (`simulations/cpsi_wn_analytical.py`). At N=2 this gives 1/3 (recovering Bell+). At N=3: 10/81 = 0.123. At N=5: 26/375 = 0.069.
+Verified numerically at N=2-10 within machine precision (`simulations/crossing/cpsi_wn_analytical.py`). At N=2 this gives 1/3 (recovering Bell+). At N=3: 10/81 = 0.123. At N=5: 26/375 = 0.069.
 
 **Corollary: W_N states are born below the fold for N >= 3.** The inequality CΨ(0) < 1/4 holds for all N >= 3 (the cubic 3N^3 - 8N^2 + 32N - 64 is positive for N >= 3). The corollary is a statement about W_N at t = 0 and does not extend to single-excitation states in general: (|1_0⟩ + |1_1⟩)/√2 has pair-CΨ = 1/3 on the pair (0,1) at t = 0, and a walker |1_0⟩ on the N = 3 Heisenberg chain (Pauli convention H = J Σ(XX+YY+ZZ), J = 1, γ = 0.05) rises from pair-CΨ 0 to 0.263 on (0,1) at t ≈ 0.31. The [Parity Selection Rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) and sector conservation constrain which modes a single-excitation state can reach, not the value of a t = 0 pair reading.
 

@@ -141,7 +141,7 @@ carotenoid dark / triplet-pair side lives on the Lebensader end, and the V-Effec
     [`simulations/xxz_delta_star_descent.py`](../../simulations/xxz_delta_star_descent.py) (γ·gap(R)
     reproduces the full-Liouvillian Lebensader rate as γ→0, ratio→1). R is the matrix F50's Hamiltonian end compresses the dissipator
     onto, 4W_p − 4p·I with W_p = Σ_l n_l ∘ n_l entry for entry
-    ([`simulations/f50_isotropy_and_energy_mode.py`](../../simulations/f50_isotropy_and_energy_mode.py) row E5),
+    ([`simulations/spectral/f50_isotropy_and_energy_mode.py`](../../simulations/spectral/f50_isotropy_and_energy_mode.py) row E5),
     so gap(R) = 2 is the threshold μ₂(W_p) = p − ½ of F50's open statement moved along Δ
     ([the count as a plane crossing](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing)):
     at Δ = 1 the slowest height rises with N along each parity (1.2332 at N = 6 to 1.2830 at N = 12,

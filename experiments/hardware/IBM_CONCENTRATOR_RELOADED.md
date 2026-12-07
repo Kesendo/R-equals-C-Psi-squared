@@ -255,7 +255,7 @@ protection grading)? Outcome recorded either way; found → design amendment
 part of the record.
 
 **7a RECORDED (2026-07-11; [the 7a
-script](../../simulations/concentrator_reloaded_7a.py), seeds
+script](../../simulations/hardware/concentrator_reloaded_7a.py), seeds
 20260711/770711/110711; output reproduced exactly on an independent
 rerun; promoted from its WIP name at this commit):** representative background = the median of the 56 rule-passing
 Kingston qubits from the 2026-07-11T10:02Z calibration (T1 278.1 µs, T2

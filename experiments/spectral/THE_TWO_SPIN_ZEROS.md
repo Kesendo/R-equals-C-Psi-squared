@@ -16,7 +16,7 @@ eigensolver floor instead. (The name says "spin zeros" and not "two zeros"
 deliberately: "quotient of two zeros" already means something else in this
 repo, the SILENT third answer of F112 in the polarity witnesses.)
 
-Gate: [`simulations/mixed_break_rule_gate.py`](../../simulations/mixed_break_rule_gate.py),
+Gate: [`simulations/spectral/mixed_break_rule_gate.py`](../../simulations/spectral/mixed_break_rule_gate.py),
 writing `simulations/results/mixed_break_rule_gate.txt`, VERDICT last line, all
 green 2026-08-16. Every number quoted here is from that gate or from a named
 committed predecessor.

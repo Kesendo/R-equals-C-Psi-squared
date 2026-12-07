@@ -25,7 +25,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// seam IS the structural ceiling, read dynamically (the survivor-level form of the "star has no coherence
 /// horizon" corollary, PROOF_STRUCTURAL_CEILING §7).</para>
 ///
-/// <para>Tier1Candidate: gate-verified across N=4,5,6,7,8 (simulations/star_frozen_seam.py — star frozen at
+/// <para>Tier1Candidate: gate-verified across N=4,5,6,7,8 (simulations/spectral/star_frozen_seam.py — star frozen at
 /// all Q for N ≥ 5, max |Im| &lt; 1e-15; N=4 un-freezes at 1.73) and live (the commutant ceiling is exact and
 /// cheap; the |Im|(Q) sweep is the full 4^N at N≤5). Two typed parents: <see cref="StructuralCeilingClaim"/>
 /// (Tier1Derived, the g2 = 4/(N−1) threshold + the commutant mechanism it reuses) and
@@ -39,7 +39,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// the star's XY hopping H with no ZZ diagonal, so for the XY star it is exactly the survivor light content.
 /// The Heisenberg star (XX+YY+ZZ) survivor darkens further to ⟨n_XY⟩(Q→∞) = 4/N: the
 /// single-excitation ZZ potential (hub −(N−1), leaves N−3) shifts which ad_H-kernel commutant is darkest,
-/// from 4/(N−1) (XY) to 4/N (Heisenberg), verified N=5..8 (simulations/star_survivor_heisenberg.py, on block (1,1));
+/// from 4/(N−1) (XY) to 4/N (Heisenberg), verified N=5..8 (simulations/spectral/star_survivor_heisenberg.py, on block (1,1));
 /// the Heisenberg block (1,1) changes its slowest mode on the way, from the lifted wave to the hub-against-arms mode,
 /// whose populations are by its arm symmetry the energy mode's, at a level crossing between Q = 2 and 4 (N = 5..8, Pauli book; PROOF_WEIGHT1_DEGENERACY gate row Z15), while the
 /// XY star keeps the lifted wave.
@@ -73,9 +73,9 @@ public sealed class StarFrozenSeamClaim : Claim
                "(level crossing)/star(commutant); the high-Q ceiling and the all-Q frozenness are one fact. " +
                "g2 is not only the threshold but the value the survivor light content saturates at: " +
                "⟨n_XY⟩(Q→∞) = min(g2, 1) — on g2 below the floor (0.800 at N=6, 0.667 at N=7) or the −2γ floor 1 " +
-               "above it (N≤5, where it un-freezes). Gate-verified N=4..8 (simulations/star_frozen_seam.py).",
+               "above it (N≤5, where it un-freezes). Gate-verified N=4..8 (simulations/spectral/star_frozen_seam.py).",
                Tier.Tier1Candidate,
-               "simulations/star_frozen_seam.py + " +
+               "simulations/spectral/star_frozen_seam.py + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/StarFrozenSeamWitness.cs (StarFrozenSeamWitness, inspect --root starseam)")
     {
         Ceiling = ceiling ?? throw new ArgumentNullException(nameof(ceiling));

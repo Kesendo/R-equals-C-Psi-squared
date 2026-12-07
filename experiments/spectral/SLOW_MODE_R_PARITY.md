@@ -6,7 +6,7 @@
 **Depends on:**
 - [Majorana Axis Modes](MAJORANA_AXIS_MODES.md), the R-parity decomposition at the axis end (Re(λ) = −Nγ₀, fast-decay modes)
 - [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md), [the F86b obstruction proof](../../docs/proofs/PROOF_F86B_OBSTRUCTION.md), the F86 channel-uniform L_eff construction
-- Script: [`simulations/slow_modes_r_parity.py`](../../simulations/slow_modes_r_parity.py)
+- Script: [`simulations/spectral/slow_modes_r_parity.py`](../../simulations/spectral/slow_modes_r_parity.py)
 
 ---
 
@@ -34,7 +34,7 @@ Under Jordan-Wigner, R maps b_k to (−1)^(k+1)·P·b_k, P = Z^⊗N the fermion 
 
 ---
 
-## Empirical findings (J = 1.0, γ₀ = 0.05; reproduce with `python simulations/slow_modes_r_parity.py N`)
+## Empirical findings (J = 1.0, γ₀ = 0.05; reproduce with `python simulations/spectral/slow_modes_r_parity.py N`)
 
 ### Stationary subspace (Re(λ) = 0): exclusively R-even
 
@@ -113,7 +113,7 @@ Cost: comparable to standard F86 tomography. Diagnostic value: a parallel Q_peak
 
 ### Channel-uniform L_eff is diagonal (sanity check, reproduces F86B observation)
 
-Script: [`simulations/r_parity_leff_diag_check.py`](../../simulations/r_parity_leff_diag_check.py)
+Script: [`simulations/spectral/r_parity_leff_diag_check.py`](../../simulations/spectral/r_parity_leff_diag_check.py)
 
 At N=4, projecting L onto channel-uniform basis {|c_1⟩, |c_3⟩} (R-even by construction) and computing the 2×2 L_eff across Q ∈ [0.3, 3.0]:
 
@@ -126,7 +126,7 @@ The R-odd channel-uniform-analogue basis (slowest R-odd L-eigenmode at HD=1 and 
 
 ### Full-L Q-sweep with R-block decomposition
 
-Script: [`simulations/r_parity_q_sweep.py`](../../simulations/r_parity_q_sweep.py)
+Script: [`simulations/spectral/r_parity_q_sweep.py`](../../simulations/spectral/r_parity_q_sweep.py)
 
 Block-diagonalizing the full L by R-parity and tracking the slowest 2 non-stationary modes per block over Q ∈ [0.3, 3.0] reveals **distinct Q-transitions per parity**:
 
@@ -158,7 +158,7 @@ This is the natural follow-up. The Q-sweep we DID do (above) probes a different 
 
 ## V_inter SVD R-parity decomposition: parity-of-N split
 
-Scripts: [`simulations/v_inter_svd_r_parity.py`](../../simulations/v_inter_svd_r_parity.py) (single-N detailed with Q-sweep verification), [`simulations/v_inter_svd_scan.py`](../../simulations/v_inter_svd_scan.py) (N=3..6 quick scan).
+Scripts: [`simulations/spectral/v_inter_svd_r_parity.py`](../../simulations/spectral/v_inter_svd_r_parity.py) (single-N detailed with Q-sweep verification), [`simulations/spectral/v_inter_svd_scan.py`](../../simulations/spectral/v_inter_svd_scan.py) (N=3..6 quick scan).
 
 V_inter (J=1 reference) block-diagonalizes by R: V_inter = V_inter⁺ ⊕ V_inter⁻. Cross-blocks vanish at machine precision (10⁻¹⁶) for all tested N=3..6, confirming the R-symmetry of M_H_total.
 
@@ -343,7 +343,7 @@ Either route promotes Step 6 from "open" to "tractable using existing infrastruc
 
 ### Step 6 closure: empirical verification on c=2 stratum + structural argument
 
-Script: [`simulations/step6_c2_v_inter.py`](../../simulations/step6_c2_v_inter.py)
+Script: [`simulations/spectral/step6_c2_v_inter.py`](../../simulations/spectral/step6_c2_v_inter.py)
 
 We compute V_inter restricted to the **c=2 stratum** (popcount-1 ↔ popcount-2 coherences, the exact stratum that `JwBlockBasis` covers) and apply the same R-block decomposition as the full-op-space V_inter analysis.
 

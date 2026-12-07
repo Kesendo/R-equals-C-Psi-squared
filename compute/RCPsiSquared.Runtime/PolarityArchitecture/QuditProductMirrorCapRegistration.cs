@@ -11,7 +11,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// rank d^(2N), ord(Π_d) = 2d, and ⟨Π_d, D⟩ ≅ Z_d ≀ Z₂ of order 2d² (D₄ at d = 2). Typed parents <see cref="QuditPartialPalindromeCeiling"/> (F121, the combinatorial
 /// ceiling) and <see cref="QubitNecessityPi2Inheritance"/>. Anchor:
 /// <c>docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md</c> §6 +
-/// <c>simulations/qudit_product_mirror_cap.py</c>.
+/// <c>simulations/mirror/qudit_product_mirror_cap.py</c>.
 ///
 /// <para>Requires <see cref="QuditPartialPalindromeCeilingRegistration.RegisterQuditPartialPalindromeCeiling"/>
 /// and <see cref="QubitNecessityPi2InheritanceRegistration.RegisterQubitNecessityPi2Inheritance"/>

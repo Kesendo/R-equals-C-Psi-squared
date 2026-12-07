@@ -11,7 +11,7 @@ fidelity, Christandl perfect state transfer, R=CPsi2 QST bridge -->
 **Status:** Computationally verified (12 configurations, N=2 to N=5)
 **Date:** March 14, 2026
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Script:** [qst_bridge.py](../../simulations/qst_bridge.py)
+**Script:** [qst_bridge.py](../../simulations/dynamics/qst_bridge.py)
 
 ---
 
@@ -221,7 +221,7 @@ That is the contribution: not new physics, but new understanding of existing phy
    one-shot coherent information does not rule out positive multi-shot capacity.
    (Note: GPT-5.4 originally claimed positive I_coh = +0.185. This was verified
    to be wrong; I_coh is negative at every tested parameter point. The negative
-   result is the verified one. See [`simulations/verify_channel.py`](../../simulations/verify_channel.py).)
+   result is the verified one. See [`simulations/dynamics/verify_channel.py`](../../simulations/dynamics/verify_channel.py).)
 
 3. **Test whether the palindrome enables better error correction.** The paired
    decay rates mean errors come in paired modes. Can this pairing be exploited
@@ -269,9 +269,9 @@ The "contact QST experimentalists" step below now has its vehicle.
 
 | Script | What it computes |
 |--------|-------------------|
-| [qst_bridge.py](../../simulations/qst_bridge.py) | Full QST benchmark (8 tests, 12 configs) |
+| [qst_bridge.py](../../simulations/dynamics/qst_bridge.py) | Full QST benchmark (8 tests, 12 configs) |
 | [qst_bridge.txt](../../simulations/results/qst_bridge.txt) | Complete output |
-| [verify_channel.py](../../simulations/verify_channel.py) | Channel capacity verification |
+| [verify_channel.py](../../simulations/dynamics/verify_channel.py) | Channel capacity verification |
 
 Requirements: Python, NumPy, SciPy. Runtime: ~2 minutes for all configs.
 Repository: https://github.com/Kesendo/R-equals-C-Psi-squared

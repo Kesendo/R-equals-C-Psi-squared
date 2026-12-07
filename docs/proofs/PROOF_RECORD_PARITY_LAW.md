@@ -112,7 +112,7 @@ Watching the system itself (γ_S) never touches D_j: it erases S's own coherence
 
 ## Verification
 
-All statements gated in [`simulations/qd_pointer_opt.py`](../../simulations/qd_pointer_opt.py), output [`simulations/results/qd_pointer/qd_pointer_opt_out.txt`](../../simulations/results/qd_pointer/qd_pointer_opt_out.txt), 22/22 gates:
+All statements gated in [`simulations/dynamics/qd_pointer_opt.py`](../../simulations/dynamics/qd_pointer_opt.py), output [`simulations/results/qd_pointer/qd_pointer_opt_out.txt`](../../simulations/results/qd_pointer/qd_pointer_opt_out.txt), 22/22 gates:
 
 - Proposition 1 vs direct RK4 Lindblad at N=8: max entry deviation ≤ 7·10⁻⁸ over four configs (uniform, aligned, γ-dressed, broom) × three times × all pairs.
 - Law A: even → I = 1 exactly (closed form; RK4 0.9999999, both neighbors watched); odd → I ≤ 4·10⁻¹⁵ (RK4) and 0.0 (closed form); generic r = 3/2 → 0.399124 = 1 − h₂((2+√2)/4) to 10⁻⁹.

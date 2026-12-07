@@ -31,7 +31,7 @@ namespace RCPsiSquared.Core.F1;
 /// </list></para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md</c> (Steps 1-7).
-/// Verification: <c>simulations/f1_depol_residual_verify.py</c> (seven sections,
+/// Verification: <c>simulations/mirror/f1_depol_residual_verify.py</c> (seven sections,
 /// match to machine precision N = 2..5 across uniform and non-uniform γ).</para>
 /// </summary>
 public sealed class F1DepolResidualClosedForm : Claim
@@ -112,7 +112,7 @@ public sealed class F1DepolResidualClosedForm : Claim
                          "entries ±2γ_l/3, spectral norm (2/3)Σγ (no H in it), not a trace projection of the bare " +
                          "residual; F5's pair-sum shortfall is at least that, equal when F5's bound is attained.");
             yield return new InspectableNode("verification",
-                summary: "verified to machine precision at N = 2..5, uniform and non-uniform γ (simulations/f1_depol_residual_verify.py)");
+                summary: "verified to machine precision at N = 2..5, uniform and non-uniform γ (simulations/mirror/f1_depol_residual_verify.py)");
         }
     }
 }

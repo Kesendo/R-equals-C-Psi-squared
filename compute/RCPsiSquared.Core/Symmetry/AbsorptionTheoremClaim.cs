@@ -44,7 +44,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Hᵀ = H* (no reality assumption). So v†L_H v is purely imaginary, the Hamiltonian drops out of
 /// Re λ through the Rayleigh quotient, and Herm(L) = (L + L†)/2 is the dephasing dissipator alone:
 /// complex Hermitian H, Dzyaloshinskii-Moriya, transverse or Y terms, any graph (proof Step 1;
-/// <c>simulations/popcount_identity_h_independence.py</c> reads the difference as exactly 0 against
+/// <c>simulations/spectral/popcount_identity_h_independence.py</c> reads the difference as exactly 0 against
 /// a random complex Hermitian H). The Hamiltonian decides where a mode's light sits, never what a
 /// unit of it costs.</para>
 ///
@@ -67,7 +67,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// number-conserving XY/Heisenberg family (the XOR drain, proof §4.1), so there the ladder is spanned
 /// end to end; for a generic Hermitian H it need not be: at N = 3, γ₀ = 0.05 a generic real symmetric
 /// H reaches no mode at 2Nγ₀, its fastest sitting at 4.20γ₀ on the draw the proof's regime script
-/// fixes (proof §4 and §6, <c>simulations/absorption_ladder_regimes.py</c>).</para>
+/// fixes (proof §4 and §6, <c>simulations/spectral/absorption_ladder_regimes.py</c>).</para>
 ///
 /// <para><b>Four more readings of the same Rayleigh quotient</b> (proof §2 Extensions and §4.7).
 /// (i) Two-sided: a left eigenvector w (w†L = λw†) carries the same weighted light as the right
@@ -89,7 +89,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// their Hermitian part is local Z-dephasing at rate a + b. Where Herm(L_D) is not diagonal in the Pauli
 /// basis (collective dephasing through the one jump Σ_k Z_k, amplitude damping) the Rayleigh identity
 /// still holds and reads the rate in the basis that diagonalizes Herm(L_D) (proof §2, "Where the
-/// boundary actually runs"; each case checked in <c>simulations/absorption_ladder_regimes.py</c>). A field that
+/// boundary actually runs"; each case checked in <c>simulations/spectral/absorption_ladder_regimes.py</c>). A field that
 /// every pair shares with correlation η and every site feels at γ has a dissipator still diagonal in the
 /// coherence basis, |A⟩⟨B| paying 2γ[(1 − η)·Hamming(A, B) + η·(Δpopcount)²] (proof §2;
 /// <c>experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md</c>, <see cref="CorrelatedZDephasingPriceClaim"/>).</para>

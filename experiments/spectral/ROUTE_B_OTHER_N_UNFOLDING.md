@@ -42,7 +42,7 @@ N=4 uses the known algebraic coordinates
 Both lambda signs are included in the coefficient survey; only the positive
 imaginary sign is followed in epsilon. This is not a census of all N=4 loci.
 The seed is inherited from the F89 path-3 octic study, including
-[the existing full-block Jordan probe](../../simulations/f89_jordan_definitive.py).
+[the existing full-block Jordan probe](../../simulations/spectral/f89_jordan_definitive.py).
 
 N=5 consumes every entry of
 [the stored inventory](../../simulations/results/route_b_a2_n5.json): 29 A2(w)

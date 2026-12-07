@@ -207,7 +207,7 @@ Do NOT try to test the pair indexing by walking one pair off balance. It cannot 
 
 ## Verification
 
-[`simulations/xy_frozen_band.py`](../../simulations/xy_frozen_band.py), 174 checks, about two minutes, prints `XY frozen band: ALL GREEN`.
+[`simulations/spectral/xy_frozen_band.py`](../../simulations/spectral/xy_frozen_band.py), 174 checks, about two minutes, prints `XY frozen band: ALL GREEN`.
 
 - **V1** the band law by full (p, q) census at N = 4..7: the carrier set, the whole-⌊N/2⌋ depth, the count 3(N−1), and the fold image. The script reports how many of its reads were exact, and since the elimination was vectorized that is all of them.
 - **V2** the band edge at N = 8, 9, 10, three profile-and-coupling combinations each: at N = 8 every |p − q| = 4 block, at N = 9 and 10 the two that fit inside the size cap.

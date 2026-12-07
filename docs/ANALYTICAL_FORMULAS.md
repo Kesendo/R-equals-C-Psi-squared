@@ -113,7 +113,7 @@ and there are fields violating clause 2 whose spectrum pairs regardless; at N = 
 **Correlated Z-dephasing residual (closed form, 2026-10-10):**
 - For Z dephasing with a real symmetric Kossakowski matrix a over the Z_k (the site rates on its diagonal, the fields' covariances off it), against F1's shift 2σ, σ = tr(a): the dissipator's residual is M_D = −{K − σ, ·}, K = Σ_kl a_kl Z_l Z_k (the jumps' Σc†c), with ‖M_D‖²_F = 8·4^N·Σ_{k<l} a_kl² (H-independent, zero exactly for local noise), and ‖M‖²_F = ‖M_H‖²_F + ‖M_D‖²_F for every Hermitian H, M_D being real and diagonal on matrix units while the diagonal of M_H is imaginary.
 - M_D is Π-invariant: jumps built linearly from the Z_k are of one bit_b parity and have no Π²-odd part, so F82's Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} ("Other dissipators") adds no dissipator term.
-- Anchor: [The Mirror under a Shared Field](../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md), indexed as [F166](#f166); verification: [simulations/mirror_under_shared_field.py](../simulations/mirror_under_shared_field.py) (exact, N = 2..5); typed: CorrelatedZDephasingPriceClaim, live as CorrelatedZDephasingPriceWitness (`inspect --root sharedfield`, N = 3..5)
+- Anchor: [The Mirror under a Shared Field](../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md), indexed as [F166](#f166); verification: [simulations/mirror/mirror_under_shared_field.py](../simulations/mirror/mirror_under_shared_field.py) (exact, N = 2..5); typed: CorrelatedZDephasingPriceClaim, live as CorrelatedZDephasingPriceWitness (`inspect --root sharedfield`, N = 3..5)
 
 **General-topology universality (closed 2026-05-18):**
 - The (B, D2) parameterisation of ‖M(N, G)‖²_F = c_H · F(N, G) extends to all connected graphs (path, cycle, star, K_N, K_{2,N−2}, random connected Erdős-Rényi), disconnected components (B and D2 sum across components), weighted edges (B → Σ_b J²_b), and the single-body class (D2/2 prefactor).
@@ -371,7 +371,7 @@ at moderate N is finite-N.) So the V-Effect seam is NOT "co-located at even N": 
 SE-EP are mechanistically distinct and their values merely CROSS near N≈10 (the N=6 ring's 2.0-vs-1.609
 split is a small-N feature; N=6 = exactly 2 is a hexagon coincidence).
 **Verified:** the ladder N=2..5 and which of the two events its three decimals belong to
-(`simulations/handover_vs_ep_digits.py`); the {0,2}-coherence
+(`simulations/spectral/handover_vs_ep_digits.py`); the {0,2}-coherence
 EP at all N via phase rigidity (2026-06-13); the single-excitation reduction, the N=2,3 closed forms
 and the N≥4 transcendental verdict (`simulations/coherence_horizon_se_block.py`, self-validating
 N=2..8).
@@ -383,7 +383,7 @@ where the half-filling Lebensader rate crosses 2γ. In the γ→0 limit it is a 
 Hamiltonian alone, **Δ* ⟺ gap(R) = 2**, R the Z-coupled classical rate matrix among the half-filling
 XXZ eigenstates (a Pauli / Fermi-golden-rule relaxation; γ·gap(R) reproduces the full-Liouvillian
 Lebensader rate as γ→0). R is 4W_p − 4p·I for the compression W_p of [F50](#f50)'s Hamiltonian end
-(`simulations/f50_isotropy_and_energy_mode.py` row E5), so gap(R) = 2 is F50's open μ₂ = p − ½ moved
+(`simulations/spectral/f50_isotropy_and_energy_mode.py` row E5), so gap(R) = 2 is F50's open μ₂ = p − ½ moved
 along Δ; at Δ = 1 the slowest height rises along each parity of N toward the isotropy floor 4/3 (read
 to N = 16), while at Δ ≥ 1.2 it falls with N (read to N = 12), one lowest branch bending, so the two
 limits are read as not commuting.
@@ -467,7 +467,7 @@ with N is the threshold. Located by bisection, Q*_gap = 0.5000 (N=2), 0.8002 (N=
 1.8194 (N=5), so at the canonical Q = 1.5 the erosion first appears at N=5. The first three are
 closed forms, 1/2, √((1 + √17)/8) and 1/x₀ (x₀ = 0.745022, a root of a degree-12 polynomial in γ/J; D6
 below), exact as the chain's largest J/γ at which the F50 count is exceeded ([F50](#f50); gate
-[`f50_exceptional_couplings.py`](../simulations/f50_exceptional_couplings.py) G6). That this point is the
+[`f50_exceptional_couplings.py`](../simulations/spectral/f50_exceptional_couplings.py) G6). That this point is the
 bisected threshold holds wherever the 2γ regime exists (by hand at N = 2, bisection and exact root agreeing
 at N = 3, 4, 5): every mode slower than 2γ is a real, semisimple mode of a diagonal block, never a complex pair,
 and it leaves the half-plane only at a point of E ([the count as a plane crossing](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing)).
@@ -489,7 +489,7 @@ width 2Nγ is untouched: at N=5, Q=1.5 the extreme GENERIC-BAND rates are
 themselves are still the kernel at 0 and the XOR drain at 2Nγ, both multiplicity
 N+1, and those do not move.
 
-**Verified:** [`simulations/absorption_ladder_regimes.py`](../simulations/absorption_ladder_regimes.py)
+**Verified:** [`simulations/spectral/absorption_ladder_regimes.py`](../simulations/spectral/absorption_ladder_regimes.py)
 
 **Valid for:** Heisenberg chain, uniform Z-dephasing, all N, with the band
 edges holding only above the coupling threshold Q*_gap(N) given above.
@@ -597,7 +597,7 @@ positive rate, and no nonzero operator anticommutes with X_l, Y_l and Z_l at
 once (their product is a multiple of the identity), so every site needs a zero
 rate; and
 only at the point −2σ must it also commute with H.
-**Typed:** live at `inspect --root depol` (`DepolarizingAttainmentWitness`, breadcrumbed from `F5DepolarizingErrorPi2Inheritance`): the commuting string of the fast span and 30·L(P) = −(2σ − bound)·P exactly on Gaussian integers, the fastest rate off the dissipator over all 4^N strings exactly, the spectrum's shortfall against the bound with the rounding read, the general criterion by singular values deciding the ladder row, a generic chain beside every non-generic row, and the Pauli-channel bound under `--pauli`; tests `DepolarizingAttainmentWitnessTests`. **Gate:** [`simulations/f5_depolarizing_attainment.py`](../simulations/f5_depolarizing_attainment.py)
+**Typed:** live at `inspect --root depol` (`DepolarizingAttainmentWitness`, breadcrumbed from `F5DepolarizingErrorPi2Inheritance`): the commuting string of the fast span and 30·L(P) = −(2σ − bound)·P exactly on Gaussian integers, the fastest rate off the dissipator over all 4^N strings exactly, the spectrum's shortfall against the bound with the rounding read, the general criterion by singular values deciding the ladder row, a generic chain beside every non-generic row, and the Pauli-channel bound under `--pauli`; tests `DepolarizingAttainmentWitnessTests`. **Gate:** [`simulations/mirror/f5_depolarizing_attainment.py`](../simulations/mirror/f5_depolarizing_attainment.py)
 → [`f5_depolarizing_attainment.txt`](../simulations/results/f5_depolarizing_attainment.txt)
 checks the commuting string for every measured Hamiltonian and Ising in an X
 field at N = 2, 3, 4 entry by entry, applies L to X^3 at a non-uniform rational
@@ -636,7 +636,7 @@ and rates, residuals 0.0) for Heisenberg, XY and XXZ(Δ = 3) chains, Heisenberg
 rings and stars, and XXZ with random couplings and anisotropies on the complete
 graph, N = 2..5, with multiplicity N+1 and no Jordan blocks by GF(p) ranks on the
 chains and the complete graph, N = 2..4
-([`xor_verify.py`](../simulations/xor_verify.py)). A transverse field, a generic
+([`xor_verify.py`](../simulations/spectral/xor_verify.py)). A transverse field, a generic
 H or XYZ leaves no X^⊗N·P_k an eigenvector; a non-uniform longitudinal field or
 a DM term keeps k = 0 and k = N, all GHZ needs; a uniform field keeps all N+1,
 shifted by 2ih(N − 2k). The `r = 0.976` mixed-XY predictor stays retired: it was
@@ -700,7 +700,7 @@ regime Q = 1.5 the "8*gamma/3" band is in fact 2.4607, 2.6040, 2.6980 gamma, up
 to 7.7% away from 8/3. Cite 8*gamma/3 and 10*gamma/3 as a limit, never as exact
 rational rates.
 
-**Verified:** [`simulations/absorption_ladder_regimes.py`](../simulations/absorption_ladder_regimes.py)
+**Verified:** [`simulations/spectral/absorption_ladder_regimes.py`](../simulations/spectral/absorption_ladder_regimes.py)
 (asserts every number above; Pauli-J normalization, H = J·Σ(XX+YY+ZZ) with unit
 coefficient, the finite-coupling rates quoted at Q = J/γ = 1.5).
 
@@ -818,9 +818,9 @@ to k=0 and k=1. For k >= 2, d_real(k) is topology-dependent
 every bond weight give d_real(k) >= (k+1)(N-k+1), the symmetrised Pauli multisets
 (DEGENERACY_PALINDROME). See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
 **Resolution (2026-05-17 evening):** the K_3 N=3 "weight-1 anomaly" is not a special algebraic phenomenon. It is the **small-N manifestation of a universal "central-weight excess in high-symmetry topologies" pattern**: every connected graph with non-trivial automorphism beyond chain has centralizer excess at the central weights `w ∈ {floor(N/2), ceil(N/2)}`, palindromic by F1 Π-conjugation. K_N has the largest excess; ring, star, K_N − e all have smaller-but-non-zero central excess. F50 specifically tracks weight-1, which coincides with the central weight only at N=3. For N ≥ 4 the central weight is ≥ 2, so F50's weight-1 count remains 2N for all tested topologies (chain, ring, star, K_N, paw, bowtie, book, K_4 − e). Empirical magnitudes: K_3 N=3 (+2 at w=1 / w=2), K_4 N=4 (+23 at w=2, self-palindromic), K_5 N=5 (+40 at w=2 / w=3). [`experiments/spectral/WEIGHT2_KERNEL.md`](../experiments/spectral/WEIGHT2_KERNEL.md) (April 2026) had documented the topology dependence at weight-2 for N=4..6 weeks ago; we now understand the K_3 N=3 case as the SAME phenomenon at N=3 (where central weight = 1 = F50's tracked weight). What remains open: a closed-form formula for the excess in terms of (G, N, w), and a representation-theoretic micro-structural identification of the central-weight extras beyond the empirical magnitudes. See [the Weight-1 Degeneracy proof § Appendix Resolution](proofs/PROOF_WEIGHT1_DEGENERACY.md) for the full sweep table and the matrix-commutator-framework derivation.
-**Partial closed-form (2026-05-17 late evening):** the central-weight excess decomposes by spin-isotypic sector as `central-w-excess(K_N) = Σ_{S < N/2} single_block(S, central_w) + multi_block_diff`. The **max-spin block** (S = N/2, dim N+1, 1 SU(2)-copy) contributes the universal palindromic pattern `(2, 4, 4, ..., 4, 2)` with sum `4N`, identical for all K_N and contributing equally to every weight: max-spin alone does NOT create central excess. The **sub-max spin blocks** concentrate their pure-weight content at central weights only, with a parity selection rule (K_6 S=2 contributes only at even w=2,4; K_6 S=0 vanishes entirely). The K_3 N=3 +2 excess is entirely a single-block phenomenon (S=1/2 block adds 2 at w=1, multi-block matches chain). The K_4 N=4 +23 excess decomposes as +27 single-block (mostly S=1 block adding 26 at w=2) minus −4 multi-block diff. A full closed-form for `single_block(S, w)` as `f(m_S, 2S+1, N, w)` is the remaining piece. See [`simulations/f50_spin_isotypic_decomposition.py`](../simulations/f50_spin_isotypic_decomposition.py) and [the Weight-1 Degeneracy proof § Spin-isotypic decomposition](proofs/PROOF_WEIGHT1_DEGENERACY.md) for the full per-(S, w) table at K_3..K_6.
-**Max-spin closed-form (2026-05-17 late evening, Tier 1 derived):** the max-spin contribution to single-block has a complete identification as **Dicke endpoint ladder rungs**: `single_block(S=N/2, w) = 2 if w ∈ {0, N}, else 4`. Explicit basis: w=0 → {|D_0⟩⟨D_0|, |D_N⟩⟨D_N|} (diagonal endpoint projectors with closed-form `|D_0⟩⟨D_0| = (1/2^N) Π_i (I + Z_i)` and `|D_N⟩⟨D_N| = (1/2^N) Π_i (I - Z_i)`); w=N → {|D_0⟩⟨D_N| ± h.c.} (full-ladder jump); 1 ≤ w ≤ N-1 → {|D_0⟩⟨D_w| ± h.c., |D_{N-w}⟩⟨D_N| ± h.c.} (two endpoint-anchored rungs). Total 4N pure-weight ops + (N-1)² multi-weight = (N+1)² operators in M(N+1). The multi-weight (N-1)² ops correspond to **middle-Dicke transitions** |D_k⟩⟨D_l| for k, l ∈ {1, ..., N-1} which intrinsically mix Pauli weights. Verified bit-exact N=2..5. Confirms structural reason for central-weight excess: max-spin is weight-uniform (no central bias), so excess MUST come from sub-max sectors. See [`simulations/f50_max_spin_closed_form.py`](../simulations/f50_max_spin_closed_form.py).
-**The centre rung.** The rung k is the line −2kγ, and at even N the centre block (N/2, N/2) sits at the centre of the palindrome, −Nγ. At N ≡ 0 mod 4 it has cells on that rung, so the argument that fences E above does not reach it; at N ≡ 2 mod 4 it has none and reaches −Nγ only at finitely many couplings. For a real, number-conserving H that commutes with X^⊗N (XXZ on any bonds) the block splits under that flip, and at all but finitely many γ it holds −Nγ at most as often as the shifted dephasing D + N compressed onto H's commutant has nullity. At N = 4 the X^⊗N-even half meets that count for its own commutant on every such graph, exactly at all but finitely many γ and as a lower bound at every γ; on the chain at Δ = 1 these are T₂, the orbit sum over the block's Hamming-2 cells, and a weight-mixing partner, the mode by which d_real(2) = 14 exceeds the commutant count 13. On the N = 8 Heisenberg chain the bound is 2 and is met, the second mode a polynomial in γ of degree 267 modulo two primes (at least 267 over ℚ), with two more modes at each of eight real couplings found in floating point, crossings. Wherever H's restrictions to the X-even and the X-odd states of popcount N/2 share no eigenvalue, that is where the Sylvester operator 𝒮(U) = h_𝓔·U − U·h_𝓞 between those two restrictions is invertible, the X^⊗N-odd half reaches −Nγ exactly at γ = 1/|ω| for the real nonzero eigenvalues ω of the Green's matrix 𝒢 = t·𝒮⁻¹·(D + N), t the transposition (at N = 4 the proposition's 3 × 3 Green's matrix, which reads γ = 1/(4|ω|)): on the N = 4 chain at Δ = 1 once, at γ = J with order two; on the N = 8 chain at Δ = 1 at 48 couplings, each an exceptional point. Wherever 𝒮 is invertible, a signature count forces at least C(N, N/2)/2 − 𝔰₀ real nonzero eigenvalues of 𝒢, multiplicity counted, 𝔰₀ the signature of the dephasing's pair form on the root subspace of 𝒢 at 0. At N ≡ 2 mod 4 that form is invertible and 𝔰₀ = 0, so at N = 6 the X-odd half reaches −6γ at least ten times, counted with multiplicity (at least five distinct couplings when the eigenvalues are simple), on every such H with 𝒮 invertible; where 𝒮 is singular the bound has no hold. On the N = 8 chain at Δ = 1, 𝔰₀ = 1 forces 34 of the 48. Open: why the degree is 267, why 𝔰₀ = 1 at N = 8, and what keeps the other 14 on the axis. [The centre rung](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-centre-rung-at-n--4); gates [`f50_centre_rung_green.py`](../simulations/f50_centre_rung_green.py) and [`f50_centre_mode_degree.py`](../simulations/f50_centre_mode_degree.py).
+**Partial closed-form (2026-05-17 late evening):** the central-weight excess decomposes by spin-isotypic sector as `central-w-excess(K_N) = Σ_{S < N/2} single_block(S, central_w) + multi_block_diff`. The **max-spin block** (S = N/2, dim N+1, 1 SU(2)-copy) contributes the universal palindromic pattern `(2, 4, 4, ..., 4, 2)` with sum `4N`, identical for all K_N and contributing equally to every weight: max-spin alone does NOT create central excess. The **sub-max spin blocks** concentrate their pure-weight content at central weights only, with a parity selection rule (K_6 S=2 contributes only at even w=2,4; K_6 S=0 vanishes entirely). The K_3 N=3 +2 excess is entirely a single-block phenomenon (S=1/2 block adds 2 at w=1, multi-block matches chain). The K_4 N=4 +23 excess decomposes as +27 single-block (mostly S=1 block adding 26 at w=2) minus −4 multi-block diff. A full closed-form for `single_block(S, w)` as `f(m_S, 2S+1, N, w)` is the remaining piece. See [`simulations/spectral/f50_spin_isotypic_decomposition.py`](../simulations/spectral/f50_spin_isotypic_decomposition.py) and [the Weight-1 Degeneracy proof § Spin-isotypic decomposition](proofs/PROOF_WEIGHT1_DEGENERACY.md) for the full per-(S, w) table at K_3..K_6.
+**Max-spin closed-form (2026-05-17 late evening, Tier 1 derived):** the max-spin contribution to single-block has a complete identification as **Dicke endpoint ladder rungs**: `single_block(S=N/2, w) = 2 if w ∈ {0, N}, else 4`. Explicit basis: w=0 → {|D_0⟩⟨D_0|, |D_N⟩⟨D_N|} (diagonal endpoint projectors with closed-form `|D_0⟩⟨D_0| = (1/2^N) Π_i (I + Z_i)` and `|D_N⟩⟨D_N| = (1/2^N) Π_i (I - Z_i)`); w=N → {|D_0⟩⟨D_N| ± h.c.} (full-ladder jump); 1 ≤ w ≤ N-1 → {|D_0⟩⟨D_w| ± h.c., |D_{N-w}⟩⟨D_N| ± h.c.} (two endpoint-anchored rungs). Total 4N pure-weight ops + (N-1)² multi-weight = (N+1)² operators in M(N+1). The multi-weight (N-1)² ops correspond to **middle-Dicke transitions** |D_k⟩⟨D_l| for k, l ∈ {1, ..., N-1} which intrinsically mix Pauli weights. Verified bit-exact N=2..5. Confirms structural reason for central-weight excess: max-spin is weight-uniform (no central bias), so excess MUST come from sub-max sectors. See [`simulations/spectral/f50_max_spin_closed_form.py`](../simulations/spectral/f50_max_spin_closed_form.py).
+**The centre rung.** The rung k is the line −2kγ, and at even N the centre block (N/2, N/2) sits at the centre of the palindrome, −Nγ. At N ≡ 0 mod 4 it has cells on that rung, so the argument that fences E above does not reach it; at N ≡ 2 mod 4 it has none and reaches −Nγ only at finitely many couplings. For a real, number-conserving H that commutes with X^⊗N (XXZ on any bonds) the block splits under that flip, and at all but finitely many γ it holds −Nγ at most as often as the shifted dephasing D + N compressed onto H's commutant has nullity. At N = 4 the X^⊗N-even half meets that count for its own commutant on every such graph, exactly at all but finitely many γ and as a lower bound at every γ; on the chain at Δ = 1 these are T₂, the orbit sum over the block's Hamming-2 cells, and a weight-mixing partner, the mode by which d_real(2) = 14 exceeds the commutant count 13. On the N = 8 Heisenberg chain the bound is 2 and is met, the second mode a polynomial in γ of degree 267 modulo two primes (at least 267 over ℚ), with two more modes at each of eight real couplings found in floating point, crossings. Wherever H's restrictions to the X-even and the X-odd states of popcount N/2 share no eigenvalue, that is where the Sylvester operator 𝒮(U) = h_𝓔·U − U·h_𝓞 between those two restrictions is invertible, the X^⊗N-odd half reaches −Nγ exactly at γ = 1/|ω| for the real nonzero eigenvalues ω of the Green's matrix 𝒢 = t·𝒮⁻¹·(D + N), t the transposition (at N = 4 the proposition's 3 × 3 Green's matrix, which reads γ = 1/(4|ω|)): on the N = 4 chain at Δ = 1 once, at γ = J with order two; on the N = 8 chain at Δ = 1 at 48 couplings, each an exceptional point. Wherever 𝒮 is invertible, a signature count forces at least C(N, N/2)/2 − 𝔰₀ real nonzero eigenvalues of 𝒢, multiplicity counted, 𝔰₀ the signature of the dephasing's pair form on the root subspace of 𝒢 at 0. At N ≡ 2 mod 4 that form is invertible and 𝔰₀ = 0, so at N = 6 the X-odd half reaches −6γ at least ten times, counted with multiplicity (at least five distinct couplings when the eigenvalues are simple), on every such H with 𝒮 invertible; where 𝒮 is singular the bound has no hold. On the N = 8 chain at Δ = 1, 𝔰₀ = 1 forces 34 of the 48. Open: why the degree is 267, why 𝔰₀ = 1 at N = 8, and what keeps the other 14 on the axis. [The centre rung](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-centre-rung-at-n--4); gates [`f50_centre_rung_green.py`](../simulations/spectral/f50_centre_rung_green.py) and [`f50_centre_mode_degree.py`](../simulations/spectral/f50_centre_mode_degree.py).
 **Replaces:** eigenvector analysis at the first grid position;
 numerical counting of purely-real eigenvalues (modulo the K_3 N=3 case, off E).
 **Source:** [Weight-1 Degeneracy Proof](proofs/PROOF_WEIGHT1_DEGENERACY.md)
@@ -1160,7 +1160,7 @@ The former “all primitive CPTP maps” and broad “physical noise” absorber
 CΨ = Tr(ρ²)·L₁/(d−1), and iterating from Bell+ never crosses below 1/4. The old
 "100 random maps, max 0.138" is a Ginibre n_kraus=4 sampling artifact (the same
 sweep at n_kraus=2 violates ~8.5%). Separability, locality, and primitivity do not bound CΨ: the separable
-product |+⟩⊗|+⟩ has CΨ=1. Verifier: `simulations/review2_A5_subsystem.py`.
+product |+⟩⊗|+⟩ has CΨ=1. Verifier: `simulations/crossing/review2_A5_subsystem.py`.
 
 **Valid for:** any continuous trajectory with the two displayed hypotheses, in any finite dimension.
 **Does not replace:** the generator-specific convergence and target calculation.
@@ -1644,7 +1644,7 @@ x₀ = 0.745022 the smallest positive root of 9x¹² + 132x¹⁰ + 68x⁸ − 16
 which a real eigenvalue −2γ exceeds the F50 count. Their identification with the bisected Q*_gap holds at
 N = 2..5 (by hand at N = 2; at N = 3, 4, 5 the exact root agrees with the six decimals the bisection
 prints, with the spectrum checked on both sides of it at relative offset 10⁻⁶); wherever the 2γ regime exists (exactly when every block's exceptional count is full, Corollary D.3 of Theorem D, proved on the chain through N = 5, read in float at N = 6 and at the Hamiltonian end through N = 16, on the uniform XY chain proved at every N) it is a consequence of F50 with Theorems A and D of [the count as a plane crossing](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing), every mode slower than 2γ being a real mode of a diagonal block that leaves the half-plane only at a point of E ([the count at exceptional couplings](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-at-exceptional-couplings),
-gate [`f50_exceptional_couplings.py`](../simulations/f50_exceptional_couplings.py) G6); at N = 5, the point is 1/0.549647 = 1.819350 with 0.549647 a root of a degree-48 polynomial from the (2, 2) block (the gate's `--n5` run).
+gate [`f50_exceptional_couplings.py`](../simulations/spectral/f50_exceptional_couplings.py) G6); at N = 5, the point is 1/0.549647 = 1.819350 with 0.549647 a root of a degree-48 polynomial from the (2, 2) block (the gate's `--n5` run).
 
 Below the threshold the gap is Zeno-suppressed, approaching as Q → 0
 
@@ -1656,7 +1656,7 @@ exclusion graph's Laplacian, the spin-½ ferromagnet Σ_b(1 − SWAP_b) for ever
 couplings reweights the bonds to 4J_b²/(γ_i + γ_j)), whose gap in every popcount block 1 ≤ p ≤ N − 1 of the chain, and of every
 tree, is that of block p = 1
 ([the Zeno end](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end), by cutting a leaf; gate
-[`f50_zeno_end_ferromagnet.py`](../simulations/f50_zeno_end_ferromagnet.py), live at `inspect --root zeno`).
+[`f50_zeno_end_ferromagnet.py`](../simulations/spectral/f50_zeno_end_ferromagnet.py), live at `inspect --root zeno`).
 
 At N=3, γ=0.3, J=0.001 the gap is 1.1e-5 of 2γ, five orders below the value
 above. The time N·ln(4)/(2γ) is built on the gap 2γ and is no longer ln(dim)/gap in that regime.
@@ -1667,7 +1667,7 @@ evaluated in floating point at sampled couplings of the open Heisenberg and XY c
 [D06](proofs/derivations/D06_SPECTRAL_GAP.md#the-time-read-against-runs).
 See [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md) §4.3.
 
-**Verified:** [`simulations/absorption_ladder_regimes.py`](../simulations/absorption_ladder_regimes.py)
+**Verified:** [`simulations/spectral/absorption_ladder_regimes.py`](../simulations/spectral/absorption_ladder_regimes.py)
 
 ### D7. Q-factor distribution (from F2 + F7) [VERIFIED]
 
@@ -2001,7 +2001,7 @@ soft XY+YX, and any sum of such bond terms), any graph topology, any
 non-uniform γ pattern on Z-dephasing, all N ≥ 2.
 **Breaks for:** shadow-crossing couplings, where the bond-sum rule fails; [F49e](#f49e-per-letter-rates-light-along-x-y-and-z-tier-1-proven) supplies their bond term (4γ_j² for X_iZ_j).
 **Verified:** N = 3, 4, 5 across all four canonical H classes
-([`simulations/f49_nonuniform_gamma_crossterm_verify.py`](../simulations/f49_nonuniform_gamma_crossterm_verify.py),
+([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py),
 Phase 1 commit `1c6701c` + Phase 2 assertions).
 **Replaces:** the F1-OpenQuestion-era conjecture that the cross-term gains
 a Σγ_l² factor (closed by this extension; the structure is per-bond
@@ -2041,7 +2041,7 @@ bonds the per-bond sum plus one term per pair of bonds sharing a site; Heisenber
 Ising part; [the cross-term proof's Open questions](proofs/PROOF_CROSS_TERM_FORMULA.md#open-questions)).
 **Verified:** exactly, integer data compared with ==, at N = 3, 4 for random term sets and random
 rates, the special cases at N = 2 to 5
-([`f49_per_letter_cross_term_gate.py`](../simulations/f49_per_letter_cross_term_gate.py)).
+([`f49_per_letter_cross_term_gate.py`](../simulations/mirror/f49_per_letter_cross_term_gate.py)).
 **Source:** [Proof, section *Per-letter rates*](proofs/PROOF_CROSS_TERM_FORMULA.md#per-letter-rates-light-along-x-y-and-z).
 Typed in part: Z light in F49NonUniformCrossTermClaim, uniform X light through the Hadamard notes
 of the F49b and F49c claims; Y light, mixed light and the per-letter form are not typed.
@@ -2345,7 +2345,7 @@ bit_b (w_YZ parity, F63). Combined, they decompose the operator space into
 
 **Valid for:** any isotropic Heisenberg (XX+YY+ZZ) or XY (XX+YY) model,
 any graph topology, any site-dependent Z-dephasing gamma_k, any N.
-**Breaks for:** transverse fields (odd-n_XY Hamiltonian terms enter the commutator one-sided and mix the sectors). NOT broken by amplitude damping (T1): a dissipator acts bilinearly and σ∓'s Pauli components share odd parity, so the n_XY grading survives exactly (off-parity block exactly zero, [`direct_sum_scope_probe.py`](../simulations/direct_sum_scope_probe.py)); what T1 breaks is the Π operator's identity (F82/F84) and the U(1) popcount grading, not this one, and not the spectral palindrome either ([F137](#f137): T1 alone keeps it for the Hamiltonians named there, at a halved centre).
+**Breaks for:** transverse fields (odd-n_XY Hamiltonian terms enter the commutator one-sided and mix the sectors). NOT broken by amplitude damping (T1): a dissipator acts bilinearly and σ∓'s Pauli components share odd parity, so the n_XY grading survives exactly (off-parity block exactly zero, [`direct_sum_scope_probe.py`](../simulations/mirror/direct_sum_scope_probe.py)); what T1 breaks is the Π operator's identity (F82/F84) and the U(1) popcount grading, not this one, and not the spectral palindrome either ([F137](#f137): T1 alone keeps it for the Hamiltonians named there, at a halved centre).
 **Verified:** 69 configurations (chain N=2-7, ring N=2-6, star N=3-6,
 complete N=3-4, 4 gamma profiles each, plus the IBM-sacrifice profile at
 N=5 chain). Zero violations: all 60 configs with a distinct second slow
@@ -2400,7 +2400,7 @@ parity) does not enter a t = 0 pair value.
 
 **Valid for:** W_N on any N-qubit system, pair-independent (permutation symmetry).
 **Verified:** numerically at N=2-10, all within machine precision.
-**Source:** `simulations/cpsi_wn_analytical.py`,
+**Source:** `simulations/crossing/cpsi_wn_analytical.py`,
 [Cusp-Lens Connection](../experiments/crossing/CUSP_LENS_CONNECTION.md)
 
 ### F63. w_YZ Parity Symmetry, \[L, Pi^2\] = 0 (Tier 1, proven analytically, verified N=2-5)
@@ -2430,7 +2430,7 @@ by Z⊗N (Π²_X), the turn by Y⊗N their product. Physically the turn by X⊗N
 the global spin flip S_z → −S_z, broken by whatever picks a magnetization
 direction. Heisenberg-type bonds P⊗P keep all three turns; a field along P
 keeps only the turn by P⊗N; σ⁻ alone keeps only the turn by Z⊗N. Gate:
-[`f63_three_turns_gate.py`](../simulations/f63_three_turns_gate.py), exact
+[`f63_three_turns_gate.py`](../simulations/mirror/f63_three_turns_gate.py), exact
 at N = 3 for every single term and every pair of terms.
 
 **Two independent Z₂ symmetries.** Together with F61 (n_XY parity, bit_a),
@@ -2475,8 +2475,8 @@ at finite temperature). The jump condition is sufficient, not necessary.
 **Verified:** ||\[L, Pi^2\]|| = 0.000000e+00 (identically zero, not numerically
 small) at N=2, 3, 4, 5. Also for Heisenberg XXX with uniform gamma at N=3.
 Per-sector mode count formula verified at N=2-5; conserved-modes-as-e_d(Z) verified at N=2-4.
-Data: `simulations/primordial_bit_a_bit_b_N_scaling.py`,
-`simulations/mirror_mode_split_formula.py`.
+Data: `simulations/mirror/primordial_bit_a_bit_b_N_scaling.py`,
+`simulations/mirror/mirror_mode_split_formula.py`.
 **Downstream (bit_b axis derived theorems):** F108 Parts 1 to 3 (Π²-even
 palindrome closure under Z-, X- and Y-dephasing) use the Π² parity to sort
 the bilinears their palindrome operators accept, Parts 1 and 3 the turn by
@@ -2496,7 +2496,7 @@ equivalently in Liouvillian-eigenvalue units:
 
     α = 2γ_B · |a_B|²           (Liouvillian decay constant, α = -Re(λ))
 
-where a_B is the B-site amplitude of the single-excitation Hamiltonian eigenvector. The factor of 2 between the two forms is the standard QM convention: ρ_{ij}(t) ∝ exp(-γ_eff·t) corresponds to a Liouvillian eigenvalue λ = -2γ_eff. Both express the same content; choose the convention that fits the surrounding context. This is the Absorption Theorem (F1/AT) applied to the single-excitation sector: α = 2γ_B · ⟨n_XY⟩_B. The identity α = 2γ_B · ⟨n_XY⟩_B holds to machine precision ([`factor_two_clarification.py`](../simulations/factor_two_clarification.py)); the second step ⟨n_XY⟩_B = |a_B|² with a_B read off the *Hamiltonian* eigenvector is first-order in γ_B/J (see F65, "Perturbative nature": the relative full-Liouvillian rate shift is O((γ_B/J)²), equivalently the absolute shift is O(γ_B³/J²)). The exact form at any γ_B replaces the H-eigenvector by the eigenvector of the coherence-sector Liouvillian itself: −Re(λ_k) = 2γ_B·|v_k(B)|² with v_k the L_coh eigenvector, mode by mode, max relative error 6.2·10⁻¹³ across chain, ring, star (hub and leaf), Y-junction, and K₅ at the swept γ_B = 0.01 (the identity itself is algebraic in γ_B) ([EQ-015 closure](../review/EMERGING_QUESTIONS.md#eq-015)). Two objects share the name a_B; the perturbative one is the H-eigenvector reading.
+where a_B is the B-site amplitude of the single-excitation Hamiltonian eigenvector. The factor of 2 between the two forms is the standard QM convention: ρ_{ij}(t) ∝ exp(-γ_eff·t) corresponds to a Liouvillian eigenvalue λ = -2γ_eff. Both express the same content; choose the convention that fits the surrounding context. This is the Absorption Theorem (F1/AT) applied to the single-excitation sector: α = 2γ_B · ⟨n_XY⟩_B. The identity α = 2γ_B · ⟨n_XY⟩_B holds to machine precision ([`factor_two_clarification.py`](../simulations/spectral/factor_two_clarification.py)); the second step ⟨n_XY⟩_B = |a_B|² with a_B read off the *Hamiltonian* eigenvector is first-order in γ_B/J (see F65, "Perturbative nature": the relative full-Liouvillian rate shift is O((γ_B/J)²), equivalently the absolute shift is O(γ_B³/J²)). The exact form at any γ_B replaces the H-eigenvector by the eigenvector of the coherence-sector Liouvillian itself: −Re(λ_k) = 2γ_B·|v_k(B)|² with v_k the L_coh eigenvector, mode by mode, max relative error 6.2·10⁻¹³ across chain, ring, star (hub and leaf), Y-junction, and K₅ at the swept γ_B = 0.01 (the identity itself is algebraic in γ_B) ([EQ-015 closure](../review/EMERGING_QUESTIONS.md#eq-015)). Two objects share the name a_B; the perturbative one is the H-eigenvector reading.
 
 γ_B appears as a constant prefactor. It is not diminished by intervening sites.
 
@@ -2516,7 +2516,7 @@ Derived from the 3×3 single-excitation Hamiltonian eigenvalues {0, ±√(J_SM²
 **Valid for:** any graph topology (chain, star, ring, complete, tree), uniform or non-uniform per-bond J, XX+YY or Heisenberg single-excitation, Z-dephasing on any single site B. The H-eigenvector reading is first-order in γ/J and degrades as γ/J grows (relative error ∝ (γ/J)², F65 "Perturbative nature": ≈ 4·10⁻³ at γ₀/J = 0.05, N=5); the L_coh-eigenvector form (EQ-015) is exact at every γ/J, so what breaks in the bad cavity is the H-eigenvector *reading*, not the rate law.
 **Topology + non-uniform J generalization (2026-04-24).** Extended from uniform-J chains to arbitrary connected graphs under either uniform or non-uniform per-bond J. When H^(1) has degenerate eigenvalues (star center-mode, ring translational eigenmodes, complete-graph symmetric modes), F64 holds after standard degenerate perturbation theory: within each H-degenerate subspace, diagonalise the site-B projector P_B to get the corrected basis; F64 then applies to the eigenvalues of P_B in that basis. Verified at N=5 and N=7 across chain, star, ring, complete, Y-tree for XY and Heisenberg; max relative error < 0.007 at γ/J = 0.01 uniform J (< 0.001 outside the N=7 Heisenberg chain and Y-tree; the worst case falls as γ², the next-order correction). For random J per bond in \[0.5, 1.5\] (60 (N, topology, Hamiltonian, trial) configurations, 3 trials per N), max rel err < 0.02 in 58/60 cases; the remaining two sit at 0.068 and 0.027 (both Heisenberg at N=7) and are consistent with expected second-order PT corrections ~(γ·δJ)/J² at the non-uniform-J scale.
 **Verified:** N=3 chain (max relative error 1.8% vs 64×64 Liouvillian), N=4 chain (9 configs, ratio 1.0000 ± 0.0003 vs 256×256 Liouvillian), N=5 and N=7 on chain+star+ring+complete+Y-tree uniform J (2026-04-24, via single-excitation coherence Liouvillian directly, dim N×N, max rel err < 0.007 across all (topology, B, Hamiltonian) combinations, < 0.001 outside the N=7 Heisenberg chain and Y-tree), N=5 and N=7 same topologies non-uniform J per bond in \[0.5, 1.5\] over 3 random trials (2026-04-24, max rel err 0.068 in the worst case, well inside first-order PT regime).
-**Scripts:** [`primordial_gamma_analytical.py`](../simulations/primordial_gamma_analytical.py), [`primordial_gamma_stacking_4qubit.py`](../simulations/primordial_gamma_stacking_4qubit.py), [`factor_two_clarification.py`](../simulations/factor_two_clarification.py), [`f64_topology_scan.py`](../simulations/f64_topology_scan.py) (topology generalization).
+**Scripts:** [`primordial_gamma_analytical.py`](../simulations/dynamics/primordial_gamma_analytical.py), [`primordial_gamma_stacking_4qubit.py`](../simulations/dynamics/primordial_gamma_stacking_4qubit.py), [`factor_two_clarification.py`](../simulations/spectral/factor_two_clarification.py), [`f64_topology_scan.py`](../simulations/spectral/f64_topology_scan.py) (topology generalization).
 **Source:** [Primordial Gamma as Framework Constant](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), [The Absorption Theorem](proofs/PROOF_ABSORPTION_THEOREM.md), [F64 on non-chain topologies](../experiments/dynamics/F64_TOPOLOGY_GENERALIZATION.md)
 
 <a id="f65-single-excitation-spectrum-of-uniform-open-xx-chain-tier-1-proven-verified-n3-30"></a>
@@ -2548,7 +2548,7 @@ values of cos(qπ) are {0, ±1/2, ±1}. Every k clears that bar exactly when N+1
 - N=4: a ∈ {0.276393, 0.723607, 0.723607, 0.276393} (algebraic irrationals from sin²(π/5), sin²(2π/5); golden-ratio family)
 - N=5: a ∈ {1/6, 1/2, 2/3, 1/2, 1/6}
 
-**Band-edge companion (the IM-face of the same Niven root).** The coefficient criterion above is the *real* (decay) face, on the angle 2π/(N+1). The *imaginary* (frequency) face is the band edge ω/J = 2cos(π/(N+1)) (F2b corollary / TopologyBandEdge), on the angle π/(N+1): its algebraic degree is at most 2 iff N ≤ 5. Within that range it is rational for N ≤ 2 (last N=2 = 1), and a single quadratic surd a±√b exactly for N ∈ {3,4,5} (√2, **φ**, √3; φ = 2cos(π/5) is the golden ratio). Its algebraic degree is ≥ 3 (first a cubic) from N=6, the exact degree being φ_euler(2(N+1))/2. So N=4 is the **first golden** on both single-excitation faces (the first-order comb carries √5, the band edge *is* φ), while the F6 Q-edge gain 1+cos(π/N) (historical alias: V-Effect gain; a third face, angle π/N) has its golden shifted to N=5, see `docs/carbon/OFF_NIVEN_AS_WAVE_BREAKING.md`. The two SE cutoffs differ ({1,2,3,4,6} for the coefficient comb vs the degree-at-most-two condition N+1≤6 for the band edge) because of the double angle; this is exactly why N=3's coefficient is rational while its band edge is √2. Gate-first exact verifier: the complete low-totient classification supplies the all-N cutoff, while the bounded SymPy minimal-polynomial cross-check through N=10 is a control (`simulations/niven_rationality_root.py`); collected with the small-N anomalies in the `n3_special_cases` open arc.
+**Band-edge companion (the IM-face of the same Niven root).** The coefficient criterion above is the *real* (decay) face, on the angle 2π/(N+1). The *imaginary* (frequency) face is the band edge ω/J = 2cos(π/(N+1)) (F2b corollary / TopologyBandEdge), on the angle π/(N+1): its algebraic degree is at most 2 iff N ≤ 5. Within that range it is rational for N ≤ 2 (last N=2 = 1), and a single quadratic surd a±√b exactly for N ∈ {3,4,5} (√2, **φ**, √3; φ = 2cos(π/5) is the golden ratio). Its algebraic degree is ≥ 3 (first a cubic) from N=6, the exact degree being φ_euler(2(N+1))/2. So N=4 is the **first golden** on both single-excitation faces (the first-order comb carries √5, the band edge *is* φ), while the F6 Q-edge gain 1+cos(π/N) (historical alias: V-Effect gain; a third face, angle π/N) has its golden shifted to N=5, see `docs/carbon/OFF_NIVEN_AS_WAVE_BREAKING.md`. The two SE cutoffs differ ({1,2,3,4,6} for the coefficient comb vs the degree-at-most-two condition N+1≤6 for the band edge) because of the double angle; this is exactly why N=3's coefficient is rational while its band edge is √2. Gate-first exact verifier: the complete low-totient classification supplies the all-N cutoff, while the bounded SymPy minimal-polynomial cross-check through N=10 is a control (`simulations/spectral/niven_rationality_root.py`); collected with the small-N anomalies in the `n3_special_cases` open arc.
 
 **The road's velocity (2026-09-02).** The same comb appears a third time, as a
 derivative. Along F160's road (proof
@@ -2583,7 +2583,7 @@ The two poles are palindromic partners under the conjugation Π. Their exact end
 
 **Multiplicity:** exactly N+1 at each pole, verified for N=3..7. Each α = 0 mode corresponds to one of the N+1 elementary symmetric polynomials e_d(Z_1, ..., Z_N) in F63 (commuting with both H and Z_B). The α = 2γ₀ sector has matching multiplicity by Π-symmetry.
 
-**Scope.** Verified for the uniform XY chain with B at the endpoint (N = 3..7). At the interior seats measured the α = 0 multiplicity follows F157 rather than the position as such: N + 1 at the sighted seats 1 and 2 of N = 4, larger at the blind seats of N = 5 (seat 1, blind once: 20; the centre, blind twice: 64, the structure-points scan's value), exact with [`f63_three_turns_gate.py`](../simulations/f63_three_turns_gate.py) (G4, the undamped subspace as an integer rank). Whether N + 1 holds at every sighted interior seat, and other topologies (ring, star, Y-junction), are open. F157 also bounds a second reading of this paragraph without closing the item (The Blind Site says so of itself): at interior B the F65 sector DOES reach α = 0, holding single-excitation modes that are exactly undamped, gcd(B+1, N+1) − 1 of them on this XY chain (e.g. one at B = 1, N = 5). So the sentence above that the F65 sector never reaches either pole is endpoint-B-specific, as is the placement of both poles in the extreme XY-weight sectors (an interior blind mode is w = 1 content at α = 0).
+**Scope.** Verified for the uniform XY chain with B at the endpoint (N = 3..7). At the interior seats measured the α = 0 multiplicity follows F157 rather than the position as such: N + 1 at the sighted seats 1 and 2 of N = 4, larger at the blind seats of N = 5 (seat 1, blind once: 20; the centre, blind twice: 64, the structure-points scan's value), exact with [`f63_three_turns_gate.py`](../simulations/mirror/f63_three_turns_gate.py) (G4, the undamped subspace as an integer rank). Whether N + 1 holds at every sighted interior seat, and other topologies (ring, star, Y-junction), are open. F157 also bounds a second reading of this paragraph without closing the item (The Blind Site says so of itself): at interior B the F65 sector DOES reach α = 0, holding single-excitation modes that are exactly undamped, gcd(B+1, N+1) − 1 of them on this XY chain (e.g. one at B = 1, N = 5). So the sentence above that the F65 sector never reaches either pole is endpoint-B-specific, as is the placement of both poles in the extreme XY-weight sectors (an interior blind mode is w = 1 content at α = 0).
 
 **Verified:** ⟨n_XY⟩_B = 1.000000 exact for all α = 2γ₀ modes (N=3..5, from Pauli basis projection). Dominant Pauli strings have total XY-weight N for α = 2γ₀ modes and total XY-weight 0 for α = 0 modes (N=3, N=4 explicit). Multiplicity N+1 at each pole verified for N=3..7. Dynamical check of F63 conservation: all N+1 elementary symmetric polynomials e_d(Z_1,...,Z_N) drift by < 10⁻¹⁴ under Lindblad evolution for N=4 over 80 time units, while the non-symmetric control Z_0 Z_2 drifts by 3 × 10⁻². Confirms the conserved observables at the α = 0 pole are precisely the e_d, not arbitrary Z-products.
 **Scripts:** [`two_gamma_pole.py`](../simulations/two_gamma_pole.py), [`f65_dynamic_verification.py`](../simulations/f65_dynamic_verification.py)
@@ -2703,7 +2703,7 @@ which is **irreducible over ℚ** (sympy `Poly.is_irreducible` returns True; `fa
 
 The central-Dicke-triple slice is privileged at every tested N (purity_A 0.83-0.94, genuinely entangled). What was actually privileged about N=3 was the irreducible-sextic *closed form* of the GHZ+W slice. The original "F69 is special" reading conflated this algebraic feature with geometric uniqueness; geometrically, F69 is one slice-saddle among many, and not even the highest at N=3.
 
-**Asymptotic form (resolved 2026-06-04).** The N→∞ limit is cpsi_∞ ≈ 0.4312363, derived analytically: at half-filling the reduced pair matrix converges to a closed ρ_∞ (all diagonals 1/4; off-diagonals ab/2, a²/4, 1/4), and maximizing cpsi_∞ = Tr(ρ_∞²)·L1_off/3 subject to 2a²+b²=1 gives x = a²_opt ≈ 0.264715, a root of the explicit sextic (x − 2x²)·(19 − 30x − 93x²)² = (12 + 144x − 1132x² + 1488x³)². The finite-N sequence (0.8011, 0.7136, 0.6492, 0.6163, …, brute-force-confirmed N=3..13) approaches it as cpsi(N) ≈ cpsi_∞ + C/N with C ≈ 1.08 (a clean 1/N finite-size correction). There is NO elementary closed form: the value is a sextic root, and the tempting near-misses (a/b ≈ 3/4, x ≈ 9/34) are not exact (off by ~1e-5), the third "pretty constant" near-miss alongside s*=0.709 and the ring dihedral lock (both of which looked like 1/√2 and were not). Scripts: [`eq016_central_triple_n_infinity.py`](../simulations/eq016_central_triple_n_infinity.py) (the ρ_∞ derivation + the sextic), [`eq016_central_triple_bf_confirm.py`](../simulations/eq016_central_triple_bf_confirm.py) (the 1/N finite-N confirmation, validated against this sequence).
+**Asymptotic form (resolved 2026-06-04).** The N→∞ limit is cpsi_∞ ≈ 0.4312363, derived analytically: at half-filling the reduced pair matrix converges to a closed ρ_∞ (all diagonals 1/4; off-diagonals ab/2, a²/4, 1/4), and maximizing cpsi_∞ = Tr(ρ_∞²)·L1_off/3 subject to 2a²+b²=1 gives x = a²_opt ≈ 0.264715, a root of the explicit sextic (x − 2x²)·(19 − 30x − 93x²)² = (12 + 144x − 1132x² + 1488x³)². The finite-N sequence (0.8011, 0.7136, 0.6492, 0.6163, …, brute-force-confirmed N=3..13) approaches it as cpsi(N) ≈ cpsi_∞ + C/N with C ≈ 1.08 (a clean 1/N finite-size correction). There is NO elementary closed form: the value is a sextic root, and the tempting near-misses (a/b ≈ 3/4, x ≈ 9/34) are not exact (off by ~1e-5), the third "pretty constant" near-miss alongside s*=0.709 and the ring dihedral lock (both of which looked like 1/√2 and were not). Scripts: [`eq016_central_triple_n_infinity.py`](../simulations/crossing/eq016_central_triple_n_infinity.py) (the ρ_∞ derivation + the sextic), [`eq016_central_triple_bf_confirm.py`](../simulations/eq016_central_triple_bf_confirm.py) (the 1/N finite-N confirmation, validated against this sequence).
 
 Script: [`eq016_n4_full_landscape.py`](../simulations/eq016_n4_full_landscape.py), [`eq016_verify_full_sphere.py`](../simulations/eq016_verify_full_sphere.py) (saddle-confirmation perturbation tests).
 
@@ -2755,7 +2755,7 @@ for all bond indices b ∈ {0, ..., N−2} and any reflection-symmetric initial 
 
 Proof: the F86 observable is `K_b(Q, t) = 2·Re ⟨ρ(t)| S_kernel | ∂ρ/∂J_b ⟩`. Under R, every component is invariant (uniform Z-dephasing L_D, uniform-J Hamiltonian H_xy, the Dicke probe, and the spatial-sum kernel S), while the bond-flip transforms as `R · ∂L/∂J_b · R⁻¹ = ∂L/∂J_{N−2−b}`. Hence K_b(Q, t) = K_{N−2−b}(Q, t) as functions of (Q, t), and their argmax-Q values coincide. Numerical verification: max deviation < 10⁻¹⁰ across c=2 N=5..7 and c=3 N=5..6 (`F86NewIdeasTests.F71MirrorInvariance_PerBondQPeak_BitExactSymmetricUnderBondMirror`). The per-F71-orbit substructure observed in F86 (Interior bonds not uniform within the F71-orbit grouping; central self-paired bond differs from flanking) refines the simple Endpoint/Interior dichotomy into a per-orbit classification: the F71 symmetry gives the pairing, not the value. See [the F86c F71-mirror proof, Statement 3](proofs/PROOF_F86C_F71_MIRROR.md#statement-3-f71-spatial-mirror-invariance-of-per-bond-q_peak-tier-1-derived).
 
-**Valid for:** any Hamiltonian with \[H, R\] = 0 (uniform coupling on a symmetric graph), any dissipator with \[D, R_sup\] = 0 (uniform or R-symmetric dephasing), any exactly R-invariant initial state. For initial states that are R-symmetric only up to coherence signs (even-k ψ_k + vac), the sign flip must additionally be a local symmetry of L: \[L, U_sup\] = 0 with U = (−1)^n̂ = ∏ Z_i. XY hopping, Z-dephasing and amplitude damping all satisfy this; a uniform transverse field satisfies \[H, R\] = 0 but not \[L, U_sup\] = 0, and the mirror fails at linear order in the field (see the proof's Scope section and [`c1_mirror_scope_probe.py`](../simulations/c1_mirror_scope_probe.py)). Purely kinematic.
+**Valid for:** any Hamiltonian with \[H, R\] = 0 (uniform coupling on a symmetric graph), any dissipator with \[D, R_sup\] = 0 (uniform or R-symmetric dephasing), any exactly R-invariant initial state. For initial states that are R-symmetric only up to coherence signs (even-k ψ_k + vac), the sign flip must additionally be a local symmetry of L: \[L, U_sup\] = 0 with U = (−1)^n̂ = ∏ Z_i. XY hopping, Z-dephasing and amplitude damping all satisfy this; a uniform transverse field satisfies \[H, R\] = 0 but not \[L, U_sup\] = 0, and the mirror fails at linear order in the field (see the proof's Scope section and [`c1_mirror_scope_probe.py`](../simulations/mirror/c1_mirror_scope_probe.py)). Purely kinematic.
 **Breaks for:** non-uniform coupling J_b ≠ J_{N−2−b}; non-uniform dephasing γ_i ≠ γ_{N−1−i}; initial states without reflection symmetry in purity. The non-uniform-J breakdown is now characterised by [F100](#f100): it is graceful, with the bond-mirror deviation D(b) = c₁(b) − c₁(N−2−b) exactly odd in the F71-anti-palindromic component of J (zero for any palindromic J, leading-order linear in the asymmetry). The non-uniform-γ breakdown is characterised by [F101](#f101): the bond-mirror deviation D(b) = c₁(b) − c₁(N−2−b) is exactly odd in the F71-anti-palindromic component of the per-site γ profile (zero for any palindromic γ, leading-order linear in the asymmetry).
 **Verified:** ψ_1+vac at N = 3, 4, 5, 6 (residuals < 2·10⁻⁹, largest 1.32·10⁻⁹ at N = 6) and ψ_2+vac at N = 4, 5, 6 (residuals < 5·10⁻¹⁰). Source: [`eq021_obc_sine_basis.py`](../simulations/eq021_obc_sine_basis.py), [`c1_veffect_scaling_small.py`](../simulations/c1_veffect_scaling_small.py).
 **Replaces:** empirical observation of mirror-symmetric c₁ bond profiles with an analytical kinematic proof.
@@ -2983,7 +2983,7 @@ Under Heisenberg evolution on the uniform chain, bonding mode ψ_k mixes with it
 **Valid for:** any pure single-excitation state with c_{N−1−j} = ±c_j on a linear N-site chain. Extends to non-linear mirror-symmetric graphs (ring, Y-junction with mirror axis) with corresponding modification of the mirror-partner indexing.
 **Breaks for:** states with multi-excitation content (formula no longer applies because `ρ[|11⟩⟨11|]` ≠ 0 in general), or states without mirror amplitude symmetry (where p_ℓ ≠ p_{N−1−ℓ} gives an asymmetric 2-qubit reduced matrix).
 **Verified:** Algebraic derivation confirmed against direct C# brecher propagation at N = 5, 7, 9 for k = 1, 2, 3, at N = 11 for k = 1, 2, 3, 4, 6, and at N = 13 for k = 1, 2, 3, 4, 5, 7 (the latter via matrix-free propagator); MM(0) formula matches simulation PeakMM within 7% (full decay envelope explained by 4γ₀·t dephasing + mirror-partner oscillation at t = 0.1). The sim/analytic ratio sits at **0.925 to 0.931 across all (N ≥ 7, k) tested (~25 data points)**, i.e. PeakMM = 0.93 × MM(0) with tight consistency. F75 is therefore a reliable predictor of PeakMM without any propagation.
-**Scripts:** [`check_brecher_n5_finegrid.py`](../simulations/check_brecher_n5_finegrid.py), [`Program.cs brecher mode`](../compute/RCPsiSquared.Propagate/Program.cs), `mm_zero_derivation.py` (table above).
+**Scripts:** [`check_brecher_n5_finegrid.py`](../simulations/gamma/check_brecher_n5_finegrid.py), [`Program.cs brecher mode`](../compute/RCPsiSquared.Propagate/Program.cs), `mm_zero_derivation.py` (table above).
 **Source:** F65 (bonding-mode amplitudes), F67 (bonding as optimal decay receiver), F71 (mirror symmetry that justifies c_{N−1−j} = ±c_j), [Receiver Choice Beats γ-Profile Engineering](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) (numerical context).
 
 ### F76. Pure-dephasing decay of the mirror-pair MI for bonding:k (Tier 1, proven algebraic + weak-mixing argument)
@@ -3023,7 +3023,7 @@ At t → ∞: λ = 0, eigenvalues {1-2p, p, p, 0}, S_{ab} = h(1-2p) + 2p (max-en
 | 13 | 4 | 0.926 | 0.926 | 0.926 |
 
 *(Pure-dephasing column for the N = 9, 11, 13 rows corrected 2026-07-04 against a rerun of
-[`envelope_study.py`](../simulations/envelope_study.py) (0.9292, 0.9274, 0.9264); the exact-Lindblad
+[`envelope_study.py`](../simulations/dynamics/envelope_study.py) (0.9292, 0.9274, 0.9264); the exact-Lindblad
 and brecher columns were always right. The correction surfaced when the closed form was adopted
 into `compute/MirrorWorld/Formulas.cs` and pinned from below.)*
 
@@ -3035,7 +3035,7 @@ Agreement to within 0.5% across all tested (N, k). Difference between "pure-deph
 
 **Valid for:** bonding:k initial states on uniform-J open Heisenberg chains with uniform Z-dephasing, short γ₀·t such that V²t²/γ₀t is small. Breaks for ratios γ₀/J comparable to 1 (outside the weak-dephasing regime) or t such that γ₀·t ≳ 1 (full decoherence).
 **Verified:** Against the full Lindblad single-excitation-sector simulation for N = 5..13, k = 1..5. Sim/analytic ratio within 0.5%.
-**Scripts:** [`envelope_study.py`](../simulations/envelope_study.py) (commit `e1ee822`).
+**Scripts:** [`envelope_study.py`](../simulations/dynamics/envelope_study.py) (commit `e1ee822`).
 **Source:** F75 (static MI formula), F65 (bonding mode amplitudes), F68 (palindromic-partner structure of mixing).
 
 ### F77. Multi-drop MM(0) saturates at 1 bit for large N (Tier 1, asymptotic proven)
@@ -3084,7 +3084,7 @@ The rescaled deviation (MM − 1)·(N + 1) converges to 3/(4 ln 2) = 1.0820 with
 **Valid for:** best-bonding-k* initial state, uniform-J Heisenberg or XY chain, uniform γ₀ dephasing, t = 0. At t > 0 the decay envelope F76 applies multiplicatively.
 **Breaks for:** multi-excitation states (F75's single-excitation structure required), non-mirror-symmetric receivers (closure Σ_pair p_ℓ = 1/2 depends on even-k reflection symmetry).
 **Verified:** N up to 10⁴ numerically, leading coefficient 3/(4 ln 2) confirmed to 4 decimals.
-**Scripts:** [`mm_asymptotic.py`](../simulations/mm_asymptotic.py) (asymptotic scan and coefficient check).
+**Scripts:** [`mm_asymptotic.py`](../simulations/dynamics/mm_asymptotic.py) (asymptotic scan and coefficient check).
 **Source:** F75 (small-p Taylor expansion of the entropy), F65 (sin² amplitudes), standard Parseval-type identity for sin⁴ sums.
 
 ### F78. Single-body M decomposes additively over sites (Tier 1, verified N=3-5, 3 topologies, 3 Pauli letters)
@@ -3108,7 +3108,7 @@ Therefore, with P_l ∈ {Y, Z} on every site, M's eigenvalues are Σ_l ε_l · 2
 **Valid for:** single-body bond-bilinears (I·P + P·I), single-body site sums, any topology (chain, star, ring, complete K_N, arbitrary graph), uniform Z-dephasing.
 **Breaks for:** 2-body bond-bilinears (XX, XY, YZ+ZY, ...): L does not factor as Σ_l L_l. Befund 3 ("hard XX+XY uniform SVD") falls outside this theorem; separate analysis required.
 **Verified:** numerical match for N=3, 4, 5; topologies chain, star, complete; Pauli letters X, Y, Z.
-**Scripts:** [`svd_active_spectator.py`](../simulations/svd_active_spectator.py), [`svd_single_body_extension.py`](../simulations/svd_single_body_extension.py) (both at γ = 1), [`f78_gamma_check.py`](../simulations/f78_gamma_check.py) (M built at γ ≠ 1); 2-body open-question probe in [`svd_two_body_probe.py`](../simulations/svd_two_body_probe.py).
+**Scripts:** [`svd_active_spectator.py`](../simulations/svd_active_spectator.py), [`svd_single_body_extension.py`](../simulations/svd_single_body_extension.py) (both at γ = 1), [`f78_gamma_check.py`](../simulations/mirror/f78_gamma_check.py) (M built at γ ≠ 1); 2-body open-question probe in [`svd_two_body_probe.py`](../simulations/svd_two_body_probe.py).
 **Source:** Analytical proof in [the M SVD cluster-structure proof](proofs/PROOF_SVD_CLUSTER_STRUCTURE.md) (joint with F79). Master Lemma + per-site additive structure + direct M_l matrix computation.
 **Lebensader connection:** This is the same broad-in → focused-out Π-palindrome funnel that `lebensader.py::cockpit_panel` instantiates at the state layer (the Pauli strings → one count of silent strings). F78 instantiates the funnel at the single-body operator layer: any (c_l, P_l)-choice with given |c_l|, P ∈ {Y, Z} → same M_l-spectrum. The Lebensader is the through-line that holds The Connection upright across all layers.
 
@@ -3294,7 +3294,7 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 **Diagnostic interpretation.** f81_violation is a hardware-T1 readout that is independent of (a) the system's Hamiltonian, (b) the Z-dephasing rate γ_z, (c) the topology. Inverting recovers the RMS γ_T1 across sites. For the Marrakesh dataset (N=3, joint fit gives γ_T1 ≈ 0): F82 predicts f81_violation ≈ 0; any γ_T1 > 0.001 would have produced violation > 0.007, well above numerical noise.
 
 **Valid for:** any 2-bilinear Hamiltonian H, Z-dephasing + T1 amplitude damping, any topology, any N ≥ 2.
-**Other dissipators:** the identity Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} holds for any dissipator, and D_{diss, odd} can be read off the jump: for J = Σ_i c_i P_i it is the sum of the cross terms between strings of opposite bit_b. A single Pauli string has none, so X-, Y-, Z-noise, ZZ-dephasing and depolarizing leave f81_violation at exactly zero; a single traceless jump has an odd part exactly when its strings mix bit_b parity (the F61 claim's letter rule), and the odd parts of several jumps can cancel (σ⁻ against σ⁺ at equal rates). σ⁻ = (X+iY)/2 pairs X with Y, which is T1's whole odd part; an axis with both an X and a Y or Z component, such as (X+Z)/√2, mixes too, while (Y+Z)/√2 does not; the pair-decay jump σ⁻⊗σ⁻ has an odd part with ‖·‖²_F = (3/2)·γ²·4^(N−2) = 6·γ²·4^(N−3) for one pair of sites, the number [`2qubit_dissipator_exploration.py`](../simulations/2qubit_dissipator_exploration.py) found. The rule is derived, and the pair-decay number counted, in [the F82 proof's section on other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators); gate [`f82_dissipator_odd_part_gate.py`](../simulations/f82_dissipator_odd_part_gate.py).
+**Other dissipators:** the identity Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} holds for any dissipator, and D_{diss, odd} can be read off the jump: for J = Σ_i c_i P_i it is the sum of the cross terms between strings of opposite bit_b. A single Pauli string has none, so X-, Y-, Z-noise, ZZ-dephasing and depolarizing leave f81_violation at exactly zero; a single traceless jump has an odd part exactly when its strings mix bit_b parity (the F61 claim's letter rule), and the odd parts of several jumps can cancel (σ⁻ against σ⁺ at equal rates). σ⁻ = (X+iY)/2 pairs X with Y, which is T1's whole odd part; an axis with both an X and a Y or Z component, such as (X+Z)/√2, mixes too, while (Y+Z)/√2 does not; the pair-decay jump σ⁻⊗σ⁻ has an odd part with ‖·‖²_F = (3/2)·γ²·4^(N−2) = 6·γ²·4^(N−3) for one pair of sites, the number [`2qubit_dissipator_exploration.py`](../simulations/2qubit_dissipator_exploration.py) found. The rule is derived, and the pair-decay number counted, in [the F82 proof's section on other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators); gate [`f82_dissipator_odd_part_gate.py`](../simulations/mirror/f82_dissipator_odd_part_gate.py).
 **Replaces:** the previously-empirical observation that f81_violation grows linearly with γ_T1; F82 is now an analytical theorem with closed-form scaling.
 **Verified:** N = 2, 3, 4, 5 at all listed configurations, machine-precision residual (5e-16).
 **Framework primitives:**
@@ -3673,7 +3673,7 @@ The Marrakesh run (2026-04-26, ibm_marrakesh job `d7mjnjjaq2pc73a1pk4g`, observa
 
 **Π² classifier dependence on dephase letter** (commit 435c4b2). Per `PiOperator.SquaredEigenvalue`, the Π²-class index is bit_b for Z- and Y-dephasing and bit_a for X-dephasing (Π_Y shares Π_Z's bit_a-flip convention; Π_X flips bit_b instead). The (bit_a, bit_b) parity pairs are Z = (0, 1), X = (1, 0), Y = (1, 1) in the PauliLetter convention. **F87 hardness is defined combinatorially via Pauli-pair compatibility (commit 81caf67), not via any 4-cell label.** As a structural reading, however, the F87 hardness of pairs within one Klein cell sits in the (bit_a, bit_b) parity cell matching the dissipator letter. That no Klein-homogeneous pair outside the matched cell is hard holds at every body count, since each of the other three cells is coloured ([F110 §2](proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md)); a pair whose two terms sit in the two unmatched cells other than the Mother sector can be hard (YZ + ZX under Z-dephasing, [the two-term Klein routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)), while a Mother term beside either is still coloured. The (Π²_Z, Π²_X) two-axis decomposition is treated separately as F88a below; F87 itself uses only one axis (Π²_Z under Z-dephasing). Verified at N=4, k=3 across 294 Z₂³-homogeneous pairs.
 
-**Orthogonal axis on shared bit_b Z₂-grading (F112).** F87's trichotomy lives in ‖M‖_F magnitude + spec(L) palindromy; F112 (Lindblad Π-eigenvalue balance under bit_b-homogeneous c) lives in M_anti's Π +i / −i Frobenius split. Both projections of the same Π² = (−1)^{bit_b} grading on the Pauli group. Empirically orthogonal: all three F87 classes (truly, soft, hard) at N=3 under standard single-Pauli Z-deph give F112 balance asymmetry = 0 bit-exact (`simulations/polarity_probe_f87_connection.py`), since single-Pauli c is trivially bit_b-homogeneous. Weigh that anchor at four of its seven cases: the two `truly` rows and the Π²-even `soft` row have a Π²-even H, so their polarity content is zero as a theorem and they carry no reading either way. The split is by Π²-parity, not by F87 class; `soft` contains Π²-odd members that do contribute, while `truly` cannot contribute on this path, because every truly term-set is Π²-even by construction; the operative reason is the parity, not a vanishing M, and adding amplitude damping gives a truly H genuine polarity content (2026-08-07).
+**Orthogonal axis on shared bit_b Z₂-grading (F112).** F87's trichotomy lives in ‖M‖_F magnitude + spec(L) palindromy; F112 (Lindblad Π-eigenvalue balance under bit_b-homogeneous c) lives in M_anti's Π +i / −i Frobenius split. Both projections of the same Π² = (−1)^{bit_b} grading on the Pauli group. Empirically orthogonal: all three F87 classes (truly, soft, hard) at N=3 under standard single-Pauli Z-deph give F112 balance asymmetry = 0 bit-exact (`simulations/mirror/polarity_probe_f87_connection.py`), since single-Pauli c is trivially bit_b-homogeneous. Weigh that anchor at four of its seven cases: the two `truly` rows and the Π²-even `soft` row have a Π²-even H, so their polarity content is zero as a theorem and they carry no reading either way. The split is by Π²-parity, not by F87 class; `soft` contains Π²-odd members that do contribute, while `truly` cannot contribute on this path, because every truly term-set is Π²-even by construction; the operative reason is the parity, not a vanishing M, and adding amplitude damping gives a truly H genuine polarity content (2026-08-07).
 
 **Valid for:** uniform single-letter dephasing on any graph; arbitrary k-body Pauli terms (k ≥ 2; F85 lifts the criterion to higher body); dephase letter ∈ {X, Y, Z} (SU(2)-rotation-equivalent under (bit_a, bit_b) cell permutation).
 **Breaks for:** depolarizing noise (F1 itself breaks with linear-in-γ residual, see F5); non-uniform γ_i or graph asymmetries that already break F1.
@@ -3716,9 +3716,9 @@ F80's "universality across 4 Π²-odd cases" is therefore a universality across 
     Pi2OddPure subgroup A H (Mp)                    → ⟨X₀ I Z₂⟩ in Mm   (X-axis flip of Mp)
     Mixed H (M-active in Mp and Pm)                 → ⟨Z₀ I X₂⟩ in Mm   (X-axis flip of Mp)
 
-**Why the X-axis flip.** Z dephasing is diagonal in the Pauli basis and keeps every string, and a commutator −i[h, P] with an H term adds h's Klein cell and turns the parity of the number of Y letters (real against imaginary) by y(h) + 1. A string is therefore reachable only at (cell(P) + Σⱼ nⱼ·cell(hⱼ), y(P) + Σⱼ nⱼ·(y(hⱼ) + 1)), P in the start's support: the Klein cells with the y-parity as a third bit. The f83 test started in |+ − +⟩, real, its support the products of X letters: those with an odd number of X in Pm, the cell of the letter X, the others in Pp. The three non-truly Hamiltonians carry one Y per term, so ρ(t) stays real, and the real two-site observables P₀IP₂ lie in Pp (XX, YY, ZZ) and Mm (XZ, ZX) only, every two-site string of Mp and Pm having exactly one Y. A commutator chain therefore lands in {Pp, Pm} plus the cells of the H terms it used, so the flip letter is the start's letter: Mm is the X-axis flip of the XY-type cell Mp (for the mixed XY+YZ, whose YZ term sits in Pm, Mm is also Pm plus Mp), and the YZ+ZY class, in Pm, flips back into Pp, its fingerprint XX (on |+ − +⟩ YZ+ZY is idle, so that at equal rates XX is the start's own correlation). The truly XX+YY has no term with an odd number of Y letters, so its odd orders are imaginary and reach YZ and ZY in Pm, the flip of Pp. This is a property of the Z-dephasing model and of its Trotter circuit, whose factors e^(−iθh) obey the same rule; amplitude damping breaks it, since its move I → Z shifts a cell without a commutator. Exact Pauli-string propagation to Krylov saturation, all four classes and X-, Y- and Z-basis starts, with the pair rule checked on every anticommuting pair of three-site strings: [`simulations/cube_old_questions_gate.py`](../simulations/cube_old_questions_gate.py) G5.
+**Why the X-axis flip.** Z dephasing is diagonal in the Pauli basis and keeps every string, and a commutator −i[h, P] with an H term adds h's Klein cell and turns the parity of the number of Y letters (real against imaginary) by y(h) + 1. A string is therefore reachable only at (cell(P) + Σⱼ nⱼ·cell(hⱼ), y(P) + Σⱼ nⱼ·(y(hⱼ) + 1)), P in the start's support: the Klein cells with the y-parity as a third bit. The f83 test started in |+ − +⟩, real, its support the products of X letters: those with an odd number of X in Pm, the cell of the letter X, the others in Pp. The three non-truly Hamiltonians carry one Y per term, so ρ(t) stays real, and the real two-site observables P₀IP₂ lie in Pp (XX, YY, ZZ) and Mm (XZ, ZX) only, every two-site string of Mp and Pm having exactly one Y. A commutator chain therefore lands in {Pp, Pm} plus the cells of the H terms it used, so the flip letter is the start's letter: Mm is the X-axis flip of the XY-type cell Mp (for the mixed XY+YZ, whose YZ term sits in Pm, Mm is also Pm plus Mp), and the YZ+ZY class, in Pm, flips back into Pp, its fingerprint XX (on |+ − +⟩ YZ+ZY is idle, so that at equal rates XX is the start's own correlation). The truly XX+YY has no term with an odd number of Y letters, so its odd orders are imaginary and reach YZ and ZY in Pm, the flip of Pp. This is a property of the Z-dephasing model and of its Trotter circuit, whose factors e^(−iθh) obey the same rule; amplitude damping breaks it, since its move I → Z shifts a cell without a commutator. Exact Pauli-string propagation to Krylov saturation, all four classes and X-, Y- and Z-basis starts, with the pair rule checked on every anticommuting pair of three-site strings: [`simulations/mirror/cube_old_questions_gate.py`](../simulations/mirror/cube_old_questions_gate.py) G5.
 
-**The kernel's split.** With every site Z-dephased the kernel of L is spanned by the projectors onto the components of the hopping graph (Theorem 2 of [the complement connection](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), its near count; for the Heisenberg class [F4](proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md) counts the same components, and F88b below reads the popcount case as span{P_n}). An H commuting with X⊗N, every truly H among them, makes the complement x ↦ x̄ map components onto components, and wherever it does the kernel splits as (p + s) on the Π²_Z = +1 side against p on the −1 side, p the complement pairs and s the self-complementary components: 2 : 2 for the N = 3 XY or Heisenberg chain, (⌊N/2⌋ + 1) : ⌈N/2⌉ whenever the components are the popcount sectors, and otherwise whatever the graph gives (XX+YY with an XXXX term at N = 4 reads 3 : 0). Checked by modular kernel ranks on twelve cases, the explicit projectors certifying the count: [`simulations/cube_old_questions_gate.py`](../simulations/cube_old_questions_gate.py) G6.
+**The kernel's split.** With every site Z-dephased the kernel of L is spanned by the projectors onto the components of the hopping graph (Theorem 2 of [the complement connection](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), its near count; for the Heisenberg class [F4](proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md) counts the same components, and F88b below reads the popcount case as span{P_n}). An H commuting with X⊗N, every truly H among them, makes the complement x ↦ x̄ map components onto components, and wherever it does the kernel splits as (p + s) on the Π²_Z = +1 side against p on the −1 side, p the complement pairs and s the self-complementary components: 2 : 2 for the N = 3 XY or Heisenberg chain, (⌊N/2⌋ + 1) : ⌈N/2⌉ whenever the components are the popcount sectors, and otherwise whatever the graph gives (XX+YY with an XXXX term at N = 4 reads 3 : 0). Checked by modular kernel ranks on twelve cases, the explicit projectors certifying the count: [`simulations/mirror/cube_old_questions_gate.py`](../simulations/mirror/cube_old_questions_gate.py) G6.
 
 **Valid for:** any N. The cells depend only on Pauli string parities (Σ bit_a, Σ bit_b), not on N or topology.
 **Verified:** N=3 chain, J=1, γ_Z=0.05 across 6 representative Hamiltonians spanning the 5 F87 class-types (Truly Heisenberg, Truly XY-only, Pi2EvenNonTruly, Pi2OddPure subgroup A, Pi2OddPure subgroup B, Mixed) + 4 Marrakesh f83 fingerprint observables. Bit-exact at machine precision (`Pi2KleinViewTests`, `Pi2KleinHardwareViewTests`, `Pi2KleinIsFinerThanPi2ClassTests`).
@@ -3756,7 +3756,7 @@ with **three α anchors** (all closed form, derived from a single Krawtchouk ide
 **Verified:** 213 configurations N = 2..7 bit-exact (max deviation 8.88e−16); multi-state Dicke extension bit-exact N = 3..8.
 **Source:** [`docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md`](proofs/PROOF_F86B_UNIVERSAL_SHAPE.md) §"F88b: popcount-coherence Π²-odd / memory closed form" (full proof + Krawtchouk lemma + verified state-level table); `compute/RCPsiSquared.Core/Symmetry/PopcountCoherencePi2Odd.cs` (closed-form predictor `Pi2OddInMemory` + Krawtchouk verifier `AlphaKrawtchouk` + Dicke superposition extension); `compute/RCPsiSquared.Diagnostics/Foundation/MemoryAxisRho.cs` (state-level d=0 axis ⊕ d=2-axis Π²-split, the diagnostic bridge primitive); `simulations/f88b_lens_ibm_framework_snapshots.py` (hardware lens script, after 2026-05-18 rename).
 
-**Companion (product-state class):** for tensor-product states |ψ⟩ = ⊗_i |basis_i⟩ where each |basis_i⟩ is an eigenstate of σ_X or σ_Y (i.e., one of |±⟩ or |±i⟩), let M be the number of Y-basis sites. The Pauli strings in supp(ρ = |ψ⟩⟨ψ|) split discretely: M=0 → 2^N Π²-even + 0 Π²-odd (Π²-classical class); M≥1 → exactly 2^(N−1) Π²-even + 2^(N−1) Π²-odd. Combinatorial proof + N=2..5 bit-exact verification: [`docs/proofs/PROOF_Y_PHASE_PI2_ODD_LENS.md`](proofs/PROOF_Y_PHASE_PI2_ODD_LENS.md), [`simulations/y_phase_pi2_odd_verify.py`](../simulations/y_phase_pi2_odd_verify.py). The pair-state companion (this entry's closed form) and the product-state companion together characterise the two main F88b-Lens probe classes. At N=3 with M≥1, the F88b-Lens reads Π²-odd/memory = 4/7 ≈ 0.571 exactly (3 Π²-even + 4 Π²-odd in memory, after subtracting III static).
+**Companion (product-state class):** for tensor-product states |ψ⟩ = ⊗_i |basis_i⟩ where each |basis_i⟩ is an eigenstate of σ_X or σ_Y (i.e., one of |±⟩ or |±i⟩), let M be the number of Y-basis sites. The Pauli strings in supp(ρ = |ψ⟩⟨ψ|) split discretely: M=0 → 2^N Π²-even + 0 Π²-odd (Π²-classical class); M≥1 → exactly 2^(N−1) Π²-even + 2^(N−1) Π²-odd. Combinatorial proof + N=2..5 bit-exact verification: [`docs/proofs/PROOF_Y_PHASE_PI2_ODD_LENS.md`](proofs/PROOF_Y_PHASE_PI2_ODD_LENS.md), [`simulations/mirror/y_phase_pi2_odd_verify.py`](../simulations/mirror/y_phase_pi2_odd_verify.py). The pair-state companion (this entry's closed form) and the product-state companion together characterise the two main F88b-Lens probe classes. At N=3 with M≥1, the F88b-Lens reads Π²-odd/memory = 4/7 ≈ 0.571 exactly (3 Π²-even + 4 Π²-odd in memory, after subtracting III static).
 
 ### F89. Topology orbit closure for spatial-sum coherence under uniform multi-bond XY (Tier 1 derived, verified 2026-05-11)
 
@@ -3827,10 +3827,10 @@ machine zero for N = 4..9 at every q (real and complex) and every Δ, because th
 **Verified:**
 
 - N=7 multi-bond at J=0.075, γ₀=0.05, tmax=30 (28 runs spanning all 14 topology classes for k=1..6): all 10 classes with ≥ 2 representatives show **0.00e+00** within-class max diff (machine-zero) across 301 sample times. Cross-class S(t) differs and exhibits non-monotone-in-k late-tail clustering. [`bond_isolate/`](../simulations/results/bond_isolate/), [`F89_TOPOLOGY_ORBIT_CLOSURE`](../experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md).
-- N=4 single-pair at J=0.075, γ₀=0.05 (all C(4,2)=6 site pairs, NN + long-range): max deviation across pairs **5.55e-17** (1 ULP of double precision). NN bonds {(0,1),(1,2),(2,3)} and long-range bonds {(0,2),(0,3),(1,3)} give bit-identical S(t). [`bond_isolate_long_range_verify.py`](../simulations/bond_isolate_long_range_verify.py).
+- N=4 single-pair at J=0.075, γ₀=0.05 (all C(4,2)=6 site pairs, NN + long-range): max deviation across pairs **5.55e-17** (1 ULP of double precision). NN bonds {(0,1),(1,2),(2,3)} and long-range bonds {(0,2),(0,3),(1,3)} give bit-identical S(t). [`bond_isolate_long_range_verify.py`](../simulations/spectral/bond_isolate_long_range_verify.py).
 - N=7 single-NN-bond at same parameters (six bonds, all 30 ordered pair comparisons): every pair shows 0.00e+00 max diff over t ∈ \[0, 30\].
 
-**Scripts:** [`bond_isolate_compare_n7.py`](../simulations/bond_isolate_compare_n7.py) (single-bond pair matrix), [`bond_isolate_long_range_verify.py`](../simulations/bond_isolate_long_range_verify.py) (long-range), [`bond_isolate_topology_classes_n7.py`](../simulations/bond_isolate_topology_classes_n7.py) (multi-bond classes). Compute tool: `compute/RCPsiSquared.Propagate` `bond-isolate --N <N> --bonds <i,j,...>` mode.
+**Scripts:** [`bond_isolate_compare_n7.py`](../simulations/bond_isolate_compare_n7.py) (single-bond pair matrix), [`bond_isolate_long_range_verify.py`](../simulations/spectral/bond_isolate_long_range_verify.py) (long-range), [`bond_isolate_topology_classes_n7.py`](../simulations/bond_isolate_topology_classes_n7.py) (multi-bond classes). Compute tool: `compute/RCPsiSquared.Propagate` `bond-isolate --N <N> --bonds <i,j,...>` mode.
 **Source:** [F89_TOPOLOGY_ORBIT_CLOSURE](../experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md), F73, F71, F86 (contrasting linear-response setup).
 
 #### F89 unified F_a AT-locked amplitude closed form (Tier-1-Derived 2026-05-15, k=3..46 cached + k≥47 via native Chebyshev pipeline)
@@ -3855,7 +3855,7 @@ The table above lists path-3..9 hand-derived anchors. Path-10..46 are cached in 
 
 Polynomial degree = floor(N_block/2) − 1. Sum F_a · N²(N−1) is rational across all paths via Newton's identities on the cyclotomic minimal polynomial: path-3 → 22/3, path-4 → 25/2, path-5 → 483/25, path-6 → 256/9 (in units of N²(N−1); see `F89UnifiedFaClosedFormClaim.SigmaSum`). AT-lock: the F_a eigenvalue is λ_n = −2γ + i·y_n exactly (overlap subspace entries have dephasing rate 2γ regardless of N).
 
-**Source:** [`F89UnifiedFaClosedFormClaim`](../compute/RCPsiSquared.Core/Symmetry/F89UnifiedFaClosedFormClaim.cs) (k=3..46 cached, `ComputePathPolynomialBig` for k≥47, `Sigma`/`SigmaSum` lifted to any k ≥ 3), [`F89PathPolynomialPipeline`](../compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs) (native Chebyshev expansion + orbit-polynomial reduction, replaces Python sympy prototype), [`F89AmplitudeLayerClaim`](../compute/RCPsiSquared.Core/Symmetry/F89AmplitudeLayerClaim.cs) (Tier 1 derived Angle A identity p_n = |S_c|²·‖Mv‖²/2, promoted 2026-05-16), `simulations/f89_path3_at_locked_amplitude_symbolic.py`, `simulations/f89_pathk_symbolic_derivation.py` (sympy prototype, retained as cross-check probe), `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Unified closed form", `docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md`.
+**Source:** [`F89UnifiedFaClosedFormClaim`](../compute/RCPsiSquared.Core/Symmetry/F89UnifiedFaClosedFormClaim.cs) (k=3..46 cached, `ComputePathPolynomialBig` for k≥47, `Sigma`/`SigmaSum` lifted to any k ≥ 3), [`F89PathPolynomialPipeline`](../compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs) (native Chebyshev expansion + orbit-polynomial reduction, replaces Python sympy prototype), [`F89AmplitudeLayerClaim`](../compute/RCPsiSquared.Core/Symmetry/F89AmplitudeLayerClaim.cs) (Tier 1 derived Angle A identity p_n = |S_c|²·‖Mv‖²/2, promoted 2026-05-16), `simulations/spectral/f89_path3_at_locked_amplitude_symbolic.py`, `simulations/f89_pathk_symbolic_derivation.py` (sympy prototype, retained as cross-check probe), `experiments/spectral/F89_TOPOLOGY_ORBIT_CLOSURE.md` § "Unified closed form", `docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md`.
 
 #### F89 D_k closed form per path k (Tier-1-Derived 2026-05-15)
 
@@ -3869,7 +3869,7 @@ Three additive contributions to E(k):
 - **k-self 2-adic term** v₂(k). Tracks 2-adic content of k itself.
 - **Deep-2-power bonus** max(0, v₂(k) − 2). Kicks in at v₂(k) ≥ 3.
 
-Equivalently, with no bonus term (2026-06-04): **D_k = 2^{max(0, ⌊(k-5)/2⌋)} · k² / 2^{min(v₂(k), 2)}.** The identity v₂(k) + max(0, v₂(k) − 2) = 2·v₂(k) − min(v₂(k), 2) folds the k-self and deep-bonus terms into one cancellation cap: the eigenvector-norm k² loses at most a factor of 4. The "deep-2-power bonus" is an artifact of pulling odd(k)² out front, not a separate 2-adic mechanism. The cap was reduced (two independent routes, 2026-06-04) to the 2-adic valuation of one leading coefficient L̃, and that "+1" is now closed: L̃ has the explicit closed form 2^{FA−2}·m²·(m²+3) (odd k) and 2^{FA−1}·(m/2)²·((m/2)²+1) (even k), whose valuation is elementary (m²+3 ≡ 4 mod 8 for odd m; (m/2)²+1's parity otherwise). Top-degree dominance (the last input, a k≥5 theorem) is itself proven for odd k and 4|k (two node-identity collapses plus a 2-adic unit argument) and reduced to a single sub-case m=2^a for k≡2 mod4. So v2(D_k) is rigorous except the two L̃ closed forms (bit-exact k=3..51) and that one m=2^a sub-case. See [`PROOF_F89_PATH_D_CLOSED_FORM`](proofs/PROOF_F89_PATH_D_CLOSED_FORM.md) §§ "Why the cap is 2^min(v₂,2)", "The leading coefficient L̃ in closed form", and "Top-degree dominance". Verified: clean form k=3..300, equivalence k=3..600 (`simulations/f89_dk_clean_form.py`), reduction chain v2=0..6 (`simulations/f89_capA_mastertable.py`, `simulations/f89_capB_chain.py`), L̃ closed forms k=3..51 (`simulations/f89_plus1_closed.py`), top-degree dominance k=5..65 both routes (`simulations/f89_edgeA_summary.py`, `simulations/f89_edgeB_final.py`).
+Equivalently, with no bonus term (2026-06-04): **D_k = 2^{max(0, ⌊(k-5)/2⌋)} · k² / 2^{min(v₂(k), 2)}.** The identity v₂(k) + max(0, v₂(k) − 2) = 2·v₂(k) − min(v₂(k), 2) folds the k-self and deep-bonus terms into one cancellation cap: the eigenvector-norm k² loses at most a factor of 4. The "deep-2-power bonus" is an artifact of pulling odd(k)² out front, not a separate 2-adic mechanism. The cap was reduced (two independent routes, 2026-06-04) to the 2-adic valuation of one leading coefficient L̃, and that "+1" is now closed: L̃ has the explicit closed form 2^{FA−2}·m²·(m²+3) (odd k) and 2^{FA−1}·(m/2)²·((m/2)²+1) (even k), whose valuation is elementary (m²+3 ≡ 4 mod 8 for odd m; (m/2)²+1's parity otherwise). Top-degree dominance (the last input, a k≥5 theorem) is itself proven for odd k and 4|k (two node-identity collapses plus a 2-adic unit argument) and reduced to a single sub-case m=2^a for k≡2 mod4. So v2(D_k) is rigorous except the two L̃ closed forms (bit-exact k=3..51) and that one m=2^a sub-case. See [`PROOF_F89_PATH_D_CLOSED_FORM`](proofs/PROOF_F89_PATH_D_CLOSED_FORM.md) §§ "Why the cap is 2^min(v₂,2)", "The leading coefficient L̃ in closed form", and "Top-degree dominance". Verified: clean form k=3..300, equivalence k=3..600 (`simulations/spectral/f89_dk_clean_form.py`), reduction chain v2=0..6 (`simulations/f89_capA_mastertable.py`, `simulations/f89_capB_chain.py`), L̃ closed forms k=3..51 (`simulations/spectral/f89_plus1_closed.py`), top-degree dominance k=5..65 both routes (`simulations/f89_edgeA_summary.py`, `simulations/f89_edgeB_final.py`).
 
 Originally fit empirically across k = 3..24 (22 data points, zero exceptions, 2026-05-13). Closed Tier-1-Derived 2026-05-15 via the Chebyshev-expansion + orbit-polynomial-reduction pipeline: the F_a eigenvector ansatz reduces |S_c(n)|² and ‖Mv(n)‖² to polynomials in c = cos(πn/(k+2)) via the Chebyshev identity sin((j+1)θ) = U_j(c)·sin θ; the orbit minimal polynomial then gives (P_k, D_k) exactly as algebraic objects. Verified bit-exact through k=46 (cached, int-typed denominator) and pipeline-extended at k = 50, 60, 75, 100, 150, 200, 300 (BigInteger; D_300 has 162 bits, 49 decimal digits). The deep-2-power bonus branch is explicitly demonstrated at k=200 (v₂=3, E=101).
 
@@ -3889,7 +3889,7 @@ located by the perfect-square factor (3q⁴+q²−1)² of disc(F_8) (the same fa
 
 **WHY diabolic (Tier 2 hypothesis).** At Delta=0 the exact N=4 character fact is the twin-scalar restriction at q_EP: H_eff (= 2iJ·I, from a 4-fold free-fermion multiplet, since DE energies are sums of SE energies) and the dephasing (= −4γ·I at the overlap-½ midpoint) both restrict to scalars on the 2D coalescing span, so L|₂D = λ_EP·I, with no off-diagonal Jordan coupling. Free-fermion additivity is the proposed explanation for the H-half, but the general protection principle remains interpretive and conditional. Under a sampled XXZ anisotropy (Delta = 0.02 to 0.5) the crossing splits into two Jordan EP2s at real q on Re λ = −4, certified on the full reflection-even block (alg 2, geo 1, each a simple zero of the pair discriminant); this measures a change of character but does not isolate integrability as its cause, since a diabolic also unfolds into EP2s under a generic perturbation. No commuting-symmetry separation supplies the Delta=0 result (site-reflection R, the overlap↔no-overlap involution, and the chiral Σ all fail to separate the two modes). See [hypotheses/DIABOLIC_BY_INTEGRABILITY.md](../hypotheses/DIABOLIC_BY_INTEGRABILITY.md).
 
-**Source:** [`F89Path3OcticEpClaim`](../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticEpClaim.cs) (Tier 1 derived, the diabolic Correction block), [`F89Path3OcticGaloisClaim`](../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticGaloisClaim.cs); live [`F89OcticCharacterWitness`](../compute/RCPsiSquared.Diagnostics/Foundation/F89OcticCharacterWitness.cs) (`inspect --root f89octic`) + the ported block [`F89Path3OcticBlock`](../compute/RCPsiSquared.Core/F89PathK/F89Path3OcticBlock.cs) (validated as a genuine sub-block of the full N=4 Liouvillian); [F89_PATH_K_GALOIS](../experiments/spectral/F89_PATH_K_GALOIS.md) § "Path-3 octic diabolic-degeneracy location"; probes `simulations/f89_jordan_definitive.py`, `f89_zz_break_gate.py`, `f89_why_diabolic_probe.py`.
+**Source:** [`F89Path3OcticEpClaim`](../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticEpClaim.cs) (Tier 1 derived, the diabolic Correction block), [`F89Path3OcticGaloisClaim`](../compute/RCPsiSquared.Core/Symmetry/F89Path3OcticGaloisClaim.cs); live [`F89OcticCharacterWitness`](../compute/RCPsiSquared.Diagnostics/Foundation/F89OcticCharacterWitness.cs) (`inspect --root f89octic`) + the ported block [`F89Path3OcticBlock`](../compute/RCPsiSquared.Core/F89PathK/F89Path3OcticBlock.cs) (validated as a genuine sub-block of the full N=4 Liouvillian); [F89_PATH_K_GALOIS](../experiments/spectral/F89_PATH_K_GALOIS.md) § "Path-3 octic diabolic-degeneracy location"; probes `simulations/spectral/f89_jordan_definitive.py`, `f89_zz_break_gate.py`, `f89_why_diabolic_probe.py`.
 
 #### F89f. Path-3..6 octic Galois groups: Gal(F_d) = S_d (Tier 1 derived)
 
@@ -4019,7 +4019,7 @@ For this state, ring, reduction and outcome, its projected integer is `8`. The T
 
 **Finite corroboration.** Sixteen small-parameter samples gave `1.32992 ± 0.006` against `4/3`; this is a floating reconstruction. Exactness comes from the integer/rational reduction above. A separate finite SU(d) continuation is useful as a counterexample to dimension-independent provenance, not as an extension of this F94 object.
 
-**Anchors:** [`PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md`](proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md), [`born_rule_tier1_derivation.py`](../simulations/born_rule_tier1_derivation.py), [`born_rule_delta_dominant_coefficient.py`](../simulations/born_rule_delta_dominant_coefficient.py), and [`born_rule_sym3_decomposition.py`](../simulations/born_rule_sym3_decomposition.py). The discovery path remains in [`ON_HOW_FOUR_THIRDS_APPEARED.md`](../reflections/ON_HOW_FOUR_THIRDS_APPEARED.md).
+**Anchors:** [`PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md`](proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md), [`born_rule_tier1_derivation.py`](../simulations/foundations/born_rule_tier1_derivation.py), [`born_rule_delta_dominant_coefficient.py`](../simulations/born_rule_delta_dominant_coefficient.py), and [`born_rule_sym3_decomposition.py`](../simulations/foundations/born_rule_sym3_decomposition.py). The discovery path remains in [`ON_HOW_FOUR_THIRDS_APPEARED.md`](../reflections/ON_HOW_FOUR_THIRDS_APPEARED.md).
 
 <a id="f95"></a>
 
@@ -4086,7 +4086,7 @@ The absolute third-order population vector is `(8,−4,−4,0)` and sums to zero
 
 **Interpretive invitation, not a result:** `−16/9=−(4/3)²` and `−8/3=−2(4/3)` are memorable numeric rhymes, not derivational inputs. They make the four-outcome table easy to see, while each coefficient keeps its own Dyson owner.
 
-**Anchors:** [`PROOF_F96_BORN_SUBDOMINANT_SLOPES.md`](proofs/PROOF_F96_BORN_SUBDOMINANT_SLOPES.md), [`born_rule_subdominant_dyson.py`](../simulations/born_rule_subdominant_dyson.py), and the chain/ring/K4 comparison in [`f94_topology_visibility_probe.py`](../simulations/f94_topology_visibility_probe.py).
+**Anchors:** [`PROOF_F96_BORN_SUBDOMINANT_SLOPES.md`](proofs/PROOF_F96_BORN_SUBDOMINANT_SLOPES.md), [`born_rule_subdominant_dyson.py`](../simulations/foundations/born_rule_subdominant_dyson.py), and the chain/ring/K4 comparison in [`f94_topology_visibility_probe.py`](../simulations/foundations/f94_topology_visibility_probe.py).
 
 <a id="f97"></a>
 
@@ -4112,7 +4112,7 @@ so the squared magnitude ranges from 1/16 at the cusp to 9/16 at the tail, while
 
 **Interpretive invitation, not a result:** the cardioid and a spiral may still share a page; the visual rhyme is precisely what makes the comparison worth exploring. The iteration law and the finite open-system path remain two different objects.
 
-**Anchors:** [`PROOF_F97_CARDIOID_HALF_FIXED_POINT.md`](proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md) and [`cardioid_parametrization_tier1.py`](../simulations/cardioid_parametrization_tier1.py). Coordinate-side context lives in [`CPSI_COMPLEX_PLANE.md`](../experiments/crossing/CPSI_COMPLEX_PLANE.md), [`BOUNDARY_NAVIGATION.md`](../experiments/crossing/BOUNDARY_NAVIGATION.md), and [`MANDELBROT_CONNECTION.md`](../experiments/crossing/MANDELBROT_CONNECTION.md).
+**Anchors:** [`PROOF_F97_CARDIOID_HALF_FIXED_POINT.md`](proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md) and [`cardioid_parametrization_tier1.py`](../simulations/crossing/cardioid_parametrization_tier1.py). Coordinate-side context lives in [`CPSI_COMPLEX_PLANE.md`](../experiments/crossing/CPSI_COMPLEX_PLANE.md), [`BOUNDARY_NAVIGATION.md`](../experiments/crossing/BOUNDARY_NAVIGATION.md), and [`MANDELBROT_CONNECTION.md`](../experiments/crossing/MANDELBROT_CONNECTION.md).
 
 <a id="f98"></a>
 ### F98. KIntermediate Dicke long-time Π²-odd asymptote = (N+2)/[4(N+1)] → 1/4 (Tier 1 derived, bit-exact N=4..16; 2026-05-17)
@@ -4625,8 +4625,8 @@ zero without going through M at all.
 non-truly pairs (YZ, ZY, XX+YZ, XX+ZY, YY+YZ, YY+ZY, YZ+ZY, YZ+ZZ, ZY+ZZ) at
 N=3, 4, 5; 15 random non-uniform-J instances + 9 asymmetric J_YZ ≠ J_ZY
 instances; pure D[Z]^⊗N dissipator. Reproduction:
-`simulations/f108_part1_pi_family_scan.py` plus
-`simulations/f108_part1_proof_algebra.py` for the 2-qubit anti-commutation
+`simulations/mirror/f108_part1_pi_family_scan.py` plus
+`simulations/mirror/f108_part1_proof_algebra.py` for the 2-qubit anti-commutation
 verification.
 
 **Siblings:**
@@ -4661,7 +4661,7 @@ verification.
   to Π_X ∘ Ad_{Y^⊗N} = (−1)^N · Π_5b(X)⁻¹, the X mirror in its other orientation
   (exact per site, gate
   [`f107_f110_route_gate.py`](../simulations/f107_f110_route_gate.py); the orientation and the
-  Lindbladian moves in [`f108_klein_transport_gate.py`](../simulations/f108_klein_transport_gate.py)). The three typed Claims are KEPT SEPARATE to preserve independent
+  Lindbladian moves in [`f108_klein_transport_gate.py`](../simulations/mirror/f108_klein_transport_gate.py)). The three typed Claims are KEPT SEPARATE to preserve independent
   integration edges but cross-reference the equivalence proof.
 - **F110 (HardCellYInversionPattern, Tier1Derived since 2026-06-10, typed 2026-05-25):**
   hard cells y_par-asymmetric with Y-inversion. Aspect A by the colouring
@@ -4833,7 +4833,7 @@ split into 36 Pure-Pure (all HARD) + 192 Pure-Mixed (all HARD) + 300 Mixed-Mixed
 
 **Empirical anchor:** F106 N = 4 k = 4 records 228:0 in all 3 diagonal cells
 (684 hard pairs total, zero off-y_par). Independent verification at
-`simulations/f111_pair_off_ypar_verify.py` covers 1584 on-y_par pair classifications (3168 with the off-y_par sub-cells)
+`simulations/mirror/f111_pair_off_ypar_verify.py` covers 1584 on-y_par pair classifications (3168 with the off-y_par sub-cells)
 across 3 dephases, all matching the rule with zero exceptions.
 
 **Promotion record (2026-06-10):** the hard-direction converse behind subclaims (a)/(c)
@@ -5625,7 +5625,7 @@ uneven Heisenberg and XX chains and a star, the habit reading differs; the therm
 
 **Source:** [Proof](proofs/PROOF_ANTILINEAR_TRIANGLE.md);
 [`simulations/antilinear_triangle.py`](../simulations/antilinear_triangle.py)
-(self-validating) + [`simulations/qudit_mirror_group_family.py`](../simulations/qudit_mirror_group_family.py)
+(self-validating) + [`simulations/mirror/qudit_mirror_group_family.py`](../simulations/mirror/qudit_mirror_group_family.py)
 (the Weyl-Heisenberg generalization, §6); typed claim `AntilinearTriangleClaim`
 (`compute/RCPsiSquared.Core/Symmetry/`, parents `MirrorGroupD4Claim`,
 `CommutatorDConjugationSign`, `LindbladBitBPiBalance`; the `ChiralMirrorTrajectoryClaim`
@@ -5661,7 +5661,7 @@ multi-Z 61440 is an instance). So k ≤ 2 is always tight (k = 1 iff a single-si
 k = 2 leaves p₃ = 0); from k = 3 on a weight-3 Z-string makes m\* = 5 and the bound slack (the example above: 120·4³ = 7680), and at
 k = 3 its absence makes the bound tight. From k = 4 on, without a weight-3 Z-string, it is OPEN; k = ℓ suffices where
 F H F = −H (the F87 converse's setting, which makes k odd) and is not needed (the flight's own H_p = X₀+X₀Z₁+0.7X₁X₂ has ℓ = 0
-and k = 2). Census: [`f120_tightness_census.py`](../simulations/f120_tightness_census.py).
+and k = 2). Census: [`f120_tightness_census.py`](../simulations/mirror/f120_tightness_census.py).
 (b) The "hard at every γ > 0" clause is certified by p_{m\*} positive at every γ > 0, not by
 the bound: a positive monomial gives it, and so do the two non-negative terms of p₅ at k = 2, while on the first witness
 the bound's own moment p₇ = 35840γ − 322560γ³ + 161280γ⁵ changes sign between γ = 0.25 and 0.4. (c) k is not f87's ℓ, which is 1 for a nonzero diagonal else the
@@ -5813,7 +5813,7 @@ the operator realization);
 (the sampled SU(3)-Heisenberg count change, the −2γ⟨Q⟩ law, the H-dependence) +
 [`simulations/su3_heisenberg_rep_theory.py`](../simulations/su3_heisenberg_rep_theory.py)
 (the SU(3)-Heisenberg 60 decoded) +
-[`simulations/qudit_product_mirror_cap.py`](../simulations/qudit_product_mirror_cap.py)
+[`simulations/mirror/qudit_product_mirror_cap.py`](../simulations/mirror/qudit_product_mirror_cap.py)
 (the cap, the operator, the wreath law) +
 [`simulations/qudit_ti_intermediate.py`](../simulations/qudit_ti_intermediate.py)
 (the translation-invariant rank, exact mod p at the three cases), all self-validating; resolves OQ-002
@@ -5876,7 +5876,7 @@ answer, and rows below the validity scale J* ~ ‖D‖/(min difference-gap) are 
 labeled rather than gated (operationally, dev(10³) ≥ 10⁻²). Gated on the four (p,3) blocks at N = 6, at
 Δ ∈ {0, ½, 1, 2}, on the locus profile (the both-profiles control for the
 flat-is-generic half sits in section (C) of the same gate):
-[`simulations/high_q_selection_gate.py`](../simulations/high_q_selection_gate.py)
+[`simulations/spectral/high_q_selection_gate.py`](../simulations/spectral/high_q_selection_gate.py)
 section (A); the note is
 [THE_SPREAD_IS_A_RESONANCE](../experiments/spectral/THE_SPREAD_IS_A_RESONANCE.md). No second
 F-number for this: it is THIS entry's Mechanism with its scope widened, not a new
@@ -5892,7 +5892,7 @@ XY chain.
 [`simulations/topology_ceiling_rep_derivation.py`](../simulations/topology_ceiling_rep_derivation.py)
 (gate-first, the all-Ω mechanism vs full-L, the `4/N` and `4/(N−1)` exactness, the `N=4`
 unification, the ring non-universality diagnostic);
-[`simulations/ring_ceiling_commutant_sweep.py`](../simulations/ring_ceiling_commutant_sweep.py)
+[`simulations/spectral/ring_ceiling_commutant_sweep.py`](../simulations/spectral/ring_ceiling_commutant_sweep.py)
 (the ring `g2 = 1`, the `(1,1)` commutant closed form to N=11, the half-filling block); typed claim
 `StructuralCeilingClaim` (parent `AbsorptionTheoremClaim`), `compute/RCPsiSquared.Core/Symmetry/`;
 the ring sweep is rendered live by `StructuralCeilingWitness` (`inspect --root ceiling`, the
@@ -5959,9 +5959,9 @@ The non-trivial content is **`λ_min = E`**: a staggered (zone-boundary, `q=π`)
 
 **Caveats / scope.** Band-edge carrier **only** (other carriers → sum `< 2`, selected by the positivity of the off-diagonals, not the carrier-independent envelope). The decoder's *location dictionary* `k=2..N` (strength channel excluded) does **not** satisfy this (sum ≠ 2, `λ_min = 0 =` the K-partner null column); the clean `2` needs the `k=1` strength column, so this is the **full transition matrix**, not the location reading. Topology: chain + even ring hold (the even ring degenerately, `E=0`); odd ring frustrates (`λ_min>0`); star breaks (hub, `‖M‖_F²=N/2`). `M` is distinct from the F1/F49 residual `M`.
 
-**Source:** [Proof](proofs/PROOF_HANDSHAKE_TRANSITION_INVARIANT.md); verifiers [`handshake_M_checksum.py`](../simulations/handshake_M_checksum.py), [`handshake_M_topology.py`](../simulations/handshake_M_topology.py), [`handshake_F124_adversarial.py`](../simulations/handshake_F124_adversarial.py); context [`hypotheses/HANDSHAKE_GEOMETRY.md`](../hypotheses/HANDSHAKE_GEOMETRY.md) (the `handshake_decoder` arc; the location dictionary is `k=2..N`). **Typed:** `BandEdgeTransitionInvariantClaim` (Tier1Derived, parents `KPartnerSelectionRuleClaim` + `ClockHandLadderClaim`) + live witness `inspect --root transition` (`compute/RCPsiSquared.Diagnostics/Foundation/BandEdgeTransitionInvariantWitness.cs`).
+**Source:** [Proof](proofs/PROOF_HANDSHAKE_TRANSITION_INVARIANT.md); verifiers [`handshake_M_checksum.py`](../simulations/dynamics/handshake_M_checksum.py), [`handshake_M_topology.py`](../simulations/dynamics/handshake_M_topology.py), [`handshake_F124_adversarial.py`](../simulations/dynamics/handshake_F124_adversarial.py); context [`hypotheses/HANDSHAKE_GEOMETRY.md`](../hypotheses/HANDSHAKE_GEOMETRY.md) (the `handshake_decoder` arc; the location dictionary is `k=2..N`). **Typed:** `BandEdgeTransitionInvariantClaim` (Tier1Derived, parents `KPartnerSelectionRuleClaim` + `ClockHandLadderClaim`) + live witness `inspect --root transition` (`compute/RCPsiSquared.Diagnostics/Foundation/BandEdgeTransitionInvariantWitness.cs`).
 
-**Resolution-limit reading** (the optics/signal facet, 2026-06-20): the same `M` read as a bond-recovery inverse problem has a defect-localization resolution limit. `λ_min = E = σ_min²(M)` is the worst-case reconstruction floor (the lower frame bound); the condition number `κ = λ_max/λ_min ~ N²` is the noise amplification; the contrast `σ_max/σ_min = √κ ~ N` is how many times harder a staggered q=π zone-boundary defect is to localize than a band-edge one (matched-filter SNR); the worst-conditioned direction is the staggered `λ_min` eigenvector (the q=π detail at the cutoff, the optician's diffraction limit); the floor vanishes as `σ_min ~ (N+1)^(−3/2)`, `E·(N+1)³ → 4π²`. One object in three trades (inverse problem / observability Gramian / optics MTF). **Typed:** `BandEdgeResolutionLimitClaim` (Tier1Derived, parent `BandEdgeTransitionInvariantClaim`) + live witness `inspect --root resolution`; gate-first verifier [`f124_inverse_problem_gate.py`](../simulations/f124_inverse_problem_gate.py). This is the FINITE conditioning of the full matrix, NOT the `DefectDecoder`'s 1.5 sign-location ambiguity (an α-rescaling artifact, gate-refuted; see the `f124_inverse_problem_resolution_seam` arc). Now de-lossed: `DefectDecoder.DecodeDeviation` reads the signed per-site purity-deviation profile and resolves the N=5 chiral pair with the correct sign (squared residual ratio ≈516 vs the α path's ≈1.5); the arc is Retired.
+**Resolution-limit reading** (the optics/signal facet, 2026-06-20): the same `M` read as a bond-recovery inverse problem has a defect-localization resolution limit. `λ_min = E = σ_min²(M)` is the worst-case reconstruction floor (the lower frame bound); the condition number `κ = λ_max/λ_min ~ N²` is the noise amplification; the contrast `σ_max/σ_min = √κ ~ N` is how many times harder a staggered q=π zone-boundary defect is to localize than a band-edge one (matched-filter SNR); the worst-conditioned direction is the staggered `λ_min` eigenvector (the q=π detail at the cutoff, the optician's diffraction limit); the floor vanishes as `σ_min ~ (N+1)^(−3/2)`, `E·(N+1)³ → 4π²`. One object in three trades (inverse problem / observability Gramian / optics MTF). **Typed:** `BandEdgeResolutionLimitClaim` (Tier1Derived, parent `BandEdgeTransitionInvariantClaim`) + live witness `inspect --root resolution`; gate-first verifier [`f124_inverse_problem_gate.py`](../simulations/dynamics/f124_inverse_problem_gate.py). This is the FINITE conditioning of the full matrix, NOT the `DefectDecoder`'s 1.5 sign-location ambiguity (an α-rescaling artifact, gate-refuted; see the `f124_inverse_problem_resolution_seam` arc). Now de-lossed: `DefectDecoder.DecodeDeviation` reads the signed per-site purity-deviation profile and resolves the N=5 chiral pair with the correct sign (squared residual ratio ≈516 vs the α path's ≈1.5); the arc is Retired.
 
 ---
 
@@ -6039,7 +6039,7 @@ on the other bi-chromatic blocks a single hopping bond makes the kernel `𝒫e^{
 first-order term being anti-Hermitian and non-zero. At uniform rates F140's recentred block on `(1, 1)` is the
 generator of `S(t) = e^{4γt}ρ(t)`, the undamped renewal sum, its frozen modes the solutions the refill never reaches and H never moves
 ([the bi-chromatic blocks](proofs/PROOF_DEPHASING_FRONT_RENEWAL.md#the-same-split-on-every-bi-chromatic-block);
-gate [`simulations/f126_bichromatic_blocks.py`](../simulations/f126_bichromatic_blocks.py), exact, with controls
+gate [`simulations/dynamics/f126_bichromatic_blocks.py`](../simulations/dynamics/f126_bichromatic_blocks.py), exact, with controls
 that fail).
 
 *The survival readings* (corollaries on the exact object, each Tier 1 candidate): the front-peak survival
@@ -6053,9 +6053,9 @@ the prefactor is `S_n(t*₀) = C(γ)·n^{−1/2}·e^{(φ/2J)n}` with **C(γ) = (
 global-maximum claim), the trichotomy of front-survival readings.
 
 **Source:** [Proof](proofs/PROOF_DEPHASING_FRONT_RENEWAL.md);
-[`simulations/cone_front_survival_asymptote.py`](../simulations/cone_front_survival_asymptote.py)
+[`simulations/dynamics/cone_front_survival_asymptote.py`](../simulations/dynamics/cone_front_survival_asymptote.py)
 (sections [1]–[10], the exact checks and every reading) and
-[`simulations/cone_walk_time_residuals.py`](../simulations/cone_walk_time_residuals.py) (the measured
+[`simulations/dynamics/cone_walk_time_residuals.py`](../simulations/dynamics/cone_walk_time_residuals.py) (the measured
 pre-asymptotic window); the measuring experiment
 [experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md](../experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md) (five
 follow-ups). **Typed:** `DephasingFrontRenewalClaim` (parents `AbsorptionTheoremClaim` + F2b;
@@ -6113,7 +6113,7 @@ T = Σ (−1)^{i+j} α_i(a) α_j(b) cot((a_i+b_j)/2) = 0 on Ca ∧ Cb ∧ {Σa+�
 same day the core identity is a READ-OFF: T has the one-bracket closed form
 T·P = ⅛[2cos s((e₁−f₁)² − 2sin²s) + sin s(Σsin 2a + Σsin 2b)]·V_a·V_b (s the half-sum, e₁/f₁
 the two cosine sums, P/V_a/V_b the Cauchy sine products), proved exactly over ℚ(i)
-([`f127_closed_form.py`](../simulations/f127_closed_form.py), 864 monomials on each side); T is a
+([`f127_closed_form.py`](../simulations/spectral/f127_closed_form.py), 864 monomials on each side); T is a
 bordered determinant of the classical Frobenius cotangent kernel, and the closed form even
 gives a sharper T-vanishing locus, e₁ = f₁ on the sheet (a bonus fact about T; F127's variety
 is unchanged; superseded in strength the same evening: F128 below lifts the e₁ = f₁ sharpening
@@ -6148,7 +6148,7 @@ re-checks all 527 items, the realness guard, and ∏p > 2H),
 for rigor, structure builders reused), and the step-by-step verifier
 [`cross_triple_orthogonality.py`](../simulations/cross_triple_orthogonality.py) (~2 min).
 The residue-collapse sub-library (2026-07-14, the structural proof's gates):
-[`f127_closed_form.py`](../simulations/f127_closed_form.py) (the §3 closed form, primary),
+[`f127_closed_form.py`](../simulations/spectral/f127_closed_form.py) (the §3 closed form, primary),
 [`f127_global_representation.py`](../simulations/f127_global_representation.py) (§3A: the
 𝔉 = −4·𝒪[T·cot s] representation, 288 cells),
 [`f127_core_identity.py`](../simulations/f127_core_identity.py),
@@ -6406,7 +6406,7 @@ hypothesis, not a broken mirror. No Pauli string is R-odd, so no entry of the
 Π-protected census witnesses R's zero cell; its ⟨X₀IZ₂⟩ zero from |+−+⟩ under Z
 dephasing and any Π²-even H is the (−,+) cell of the third mirror X^N below.
 **Proof:** [PROOF_MIRROR_ORDER_SORTING](proofs/PROOF_MIRROR_ORDER_SORTING.md).
-**Gate:** [`mirror_order_sorting.py`](../simulations/mirror_order_sorting.py)
+**Gate:** [`mirror_order_sorting.py`](../simulations/mirror/mirror_order_sorting.py)
 (T0 conjugation identity + γ-axis corollary, T1 spectral evenness by optimal
 matching, T2 both response cells, T3 the zero cell, T4 the leak with ε- and
 t-halving; PASS at N = 4, 5, 6). **Hardware:** Confirmation 24 sights the
@@ -6421,7 +6421,7 @@ Lindblad chain (linear, χ = +1; the longitudinal h axis is its σ_op = −1 sca
 X H(h) X = H(−h) exactly): all alive Pauli readouts sort by their X-parity, and
 X-odd DIAGONAL readouts are doubly-mirrored zeros (a conj∘chiral partner forces
 populations even in h); [experiments/mirror/LATTICE_H_THREAD.md](../experiments/mirror/LATTICE_H_THREAD.md)
-+ gate [`lattice_h_thread.py`](../simulations/lattice_h_thread.py); the full
++ gate [`lattice_h_thread.py`](../simulations/mirror/lattice_h_thread.py); the full
 dead-set rule those zeros opened is F132 below. **Typed:**
 `MirrorOrderSortingClaim` (2026-07-16, Tier1Derived,
 `compute/RCPsiSquared.Core/Symmetry/MirrorOrderSortingClaim.cs`): parents
@@ -6477,7 +6477,7 @@ the conserved parity Z^N: this is a law of the FREE world, and the interaction k
 is its gated discriminator.
 **Owner:** [experiments/mirror/LATTICE_DEAD_SET_RULE.md](../experiments/mirror/LATTICE_DEAD_SET_RULE.md)
 (the three-layer discovery path K/V/F and the collapse, with the derivations).
-**Gate:** [`lattice_dead_set_rule.py`](../simulations/lattice_dead_set_rule.py)
+**Gate:** [`lattice_dead_set_rule.py`](../simulations/mirror/lattice_dead_set_rule.py)
 (21 checks: ten censuses, per-layer witnesses, the mod-4 identity over all strings
 N = 2..6 three ways at once, the collapsed rule incl. the N = 6 divergence and the
 binomial anatomy, the zz boundary). **Relations:** closes the open question of
@@ -6648,10 +6648,10 @@ canonical γ/Δ = 0.05; t_opt maximizes D, not the MI); the record read at t\* d
 I = 0.768040. J > 0 breaks it all numerically fast (deficit ~J^1.4, R_δ pinned at
 1.75): pointer optimization is a pure-ZZ phenomenon; transport moves records, never copies.
 
-**Gate:** [`simulations/qd_pointer_opt.py`](../simulations/qd_pointer_opt.py) (~70 s, 22/22:
+**Gate:** [`simulations/dynamics/qd_pointer_opt.py`](../simulations/dynamics/qd_pointer_opt.py) (~70 s, 22/22:
 closed form vs RK4 ≤ 7·10⁻⁸ over four configs, the parity endpoints, the MI formula to 10⁻⁹,
 the plaquette + its anti-pointer channel, t_opt); the door and sightings
-[`simulations/qd_scout.py`](../simulations/qd_scout.py) +
+[`simulations/dynamics/qd_scout.py`](../simulations/dynamics/qd_scout.py) +
 [experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md](../experiments/dynamics/QUANTUM_DARWINISM_POINTER_DOOR.md).
 **Proof:** [PROOF_RECORD_PARITY_LAW](proofs/PROOF_RECORD_PARITY_LAW.md) (substrate:
 [PROOF_ABSORPTION_THEOREM](proofs/PROOF_ABSORPTION_THEOREM.md) §4.5; fragment side F70).
@@ -6742,7 +6742,7 @@ site-local conjugation of the dephasing shape reproduces T1, which makes this
 the sharpest case of "Π fails" and "the palindrome fails" being different
 claims. (The Π-identity break is the object F82/F84 quantify, and the
 direct-sum scope probe's T1 row,
-[`direct_sum_scope_probe.py`](../simulations/direct_sum_scope_probe.py),
+[`direct_sum_scope_probe.py`](../simulations/mirror/direct_sum_scope_probe.py),
 measures that break under co-axial T1 + Z-dephasing, not this spectrum.)
 With H ≠ 0 conserving the excitation number and jumps that keep the coherence order p − q, the complex
 spectra of this entry are those of the frame rotating with the qubits' common bare frequency, the uniform Σ Z_l term of the lab-frame H (for qubits of
@@ -6761,7 +6761,7 @@ every N and any site rates: σ⁻ρσ⁺ lowers bra and ket together, so L is
 block-triangular in the joint popcount and its spectrum is that of the diagonal
 blocks, where L acts as ρ ↦ −i(H_eff ρ − ρ H_eff†) with H_eff = H − (i/2)Σγᵢnᵢ;
 and X⊗N H_eff X⊗N = H_eff† − (i/2)Σγᵢ carries the block of popcounts (p, q) onto
-(N − q, N − p) with every eigenvalue λ sent to −λ − Σγᵢ ([`simulations/cube_old_questions_gate.py`](../simulations/cube_old_questions_gate.py)
+(N − q, N − p) with every eigenvalue λ sent to −λ − Σγᵢ ([`simulations/mirror/cube_old_questions_gate.py`](../simulations/mirror/cube_old_questions_gate.py)
 G7 gates the three steps exactly; the triangularity is also pinned in
 `compute/RCPsiSquared.Core.Tests/BlockSpectrum/T1BreakingInformationalTests.cs`). The two conditions are
 sufficient. The X⊗N step needs less: X⊗N H X⊗N = H̄ gives X⊗N H_eff X⊗N = H_eff* − (i/2)Σγᵢ, and
@@ -6796,7 +6796,7 @@ rationals, so no element reflects the spectrum there (the transverse field under
 transverse DM row below, a formal setting at zero splitting). A uniform longitudinal field gives −768 as
 written, but it is the lab frame of the field-free chain, which pairs in the entry's frame (the lab-frame paragraph below), and
 its rates pair, as above
-([`cube_moves_gate.py`](../simulations/cube_moves_gate.py) M10).
+([`cube_moves_gate.py`](../simulations/mirror/cube_moves_gate.py) M10).
 
 **Extended to a thermal bath (2026-08-05; the thermal pairing exact at the script's rational
 rate profiles (two at N=2, one at N=3, J = 1) with the Heisenberg H, measured to N=5, and derived at every N for every H
@@ -6813,7 +6813,7 @@ dissipator's one off-diagonal entry round, S_XY·D·S_XY⁻¹ = −D† − Σ�
 rates, summed over the sites); a Hamiltonian that commutes with X⊗N and Y⊗N is kept, L_H = −L_H†, so
 S_XY·L·S_XY⁻¹ = −L† − Σᵢ(γ↓ᵢ + γ↑ᵢ), which pairs the spectrum with its Jordan structure. Every Pauli term whose numbers of X, Y and Z
 letters have one parity qualifies: XYZ bonds with any couplings on any graph, XX bonds alone. Co-axial Z dephasing, a longitudinal
-field as written and DM bonds break the element ([THE_ONE_SQUARE](THE_ONE_SQUARE.md) §9, [`cube_moves_gate.py`](../simulations/cube_moves_gate.py) M9); axial DM
+field as written and DM bonds break the element ([THE_ONE_SQUARE](THE_ONE_SQUARE.md) §9, [`cube_moves_gate.py`](../simulations/mirror/cube_moves_gate.py) M9); axial DM
 bonds without fields or dephasing keep the pairing at one ratio γ↑/γ↓ on the damped sites of each hopping component, at any rates on every
 tree, and in the further cases below.
 The H = 0 face needs nothing new: the thermal
@@ -7111,7 +7111,7 @@ carries L(H) onto a reflection only where X⊗N·H·X⊗N = H, and the same tria
 uniform Z dephasing does not pair (its characteristic polynomial, exact), as the colouring page's frame
 theorem under uniform Z dephasing and the holonomy of
 [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) Theorem 2
-have it. Gate: [`cube_moves_gate.py`](../simulations/cube_moves_gate.py) M11, exact over ℚ(i) at N = 3
+have it. Gate: [`cube_moves_gate.py`](../simulations/mirror/cube_moves_gate.py) M11, exact over ℚ(i) at N = 3
 and, for the four-site rows, N = 4 (the one-site facts symbolic in the angle and the rates), with the
 two eigensolver readings named above.
 
@@ -7159,9 +7159,9 @@ Caveat, because "different objects" invites over-reading: at H ≠ 0 the
 (above), the spectrum pairs exactly when it does not change as every site's net rate flips
 sign at once.
 
-**Gate:** [`simulations/cube_old_questions_gate.py`](../simulations/cube_old_questions_gate.py) G7 for the
-cooling-only derivation; [`simulations/cube_moves_gate.py`](../simulations/cube_moves_gate.py) M9 for the element S_XY, M10 for the composition and M11 for loss and gain exchanged;
-[`simulations/pauli_weight_conjugation.py`](../simulations/pauli_weight_conjugation.py)
+**Gate:** [`simulations/mirror/cube_old_questions_gate.py`](../simulations/mirror/cube_old_questions_gate.py) G7 for the
+cooling-only derivation; [`simulations/mirror/cube_moves_gate.py`](../simulations/mirror/cube_moves_gate.py) M9 for the element S_XY, M10 for the composition and M11 for loss and gain exchanged;
+[`simulations/mirror/pauli_weight_conjugation.py`](../simulations/mirror/pauli_weight_conjugation.py)
 → the T1 and per-component sections of
 [`conjugation_proof.txt`](../simulations/results/conjugation_proof.txt); the
 thermal extension in
@@ -7245,7 +7245,7 @@ applies, H not commuting with Z⊗N. The setting is narrow: at the rates where t
 heating on site 1, the field left on in the other sector, a ZZ term, or a second neighbour conditioned on site 1
 break at the fifth sum. Site 1 is damped here, where
 [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md)'s Theorem 4 conditions on
-undephased sites. Gate: [`thermal_third_moment.py`](../simulations/thermal_third_moment.py) (the law against the
+undephased sites. Gate: [`thermal_third_moment.py`](../simulations/mirror/thermal_third_moment.py) (the law against the
 generator in exact rationals on named and drawn settings, the conditioned field's odd power sums, its characteristic
 polynomial and its four blocks with h, w and the rates as symbols, its triangularity, controls at nonzero values);
 typed: ThermalThirdMomentClaim and its child ConditionedFieldPairingClaim, live as ThermalThirdMomentWitness
@@ -7358,7 +7358,7 @@ dim ker(L + 2σ) = 0, gate stage I of `simulations/f138_palindrome_colouring.py`
 term P⊗Q of two letters is outside the class: P₃ with bonds XX + XY under Z dephasing on every
 site and no field meets both clauses and fails to pair, and the Dzyaloshinskii-Moriya chain
 XY − YX, palindromic field-free under its own alternating map, fails once X fields the clauses
-admit are added ([`f138_scope_boundaries.py`](../simulations/f138_scope_boundaries.py)). Five load-bearing
+admit are added ([`f138_scope_boundaries.py`](../simulations/mirror/f138_scope_boundaries.py)). Five load-bearing
 qualifiers, grounded in the artifact's counterexample and control rows (the
 axis-not-arrow case implicitly, via the mixed-sign fields of Stages A and F): *component*
 means connected by nonzero coupling (a J=0 gap is not an edge, 256/256 across
@@ -7461,7 +7461,7 @@ bond letter per component. In no row of the sweeps below (one bond set per row, 
 graph, at any of the magnitude tuples of Stage F) are the conditions met and the spectrum fails to pair. Outside
 the proviso, with one-letter bonds of different letters in one component, three axes can break it: field-free, 42 of the 144 such assignments on K₃ and 96 of the 864 on P₄ break, against none of the
 18 and 108 with one bond letter (F158's two ranks modulo two primes, and on K₃ the spectrum too;
-[`f138_scope_boundaries.py`](../simulations/f138_scope_boundaries.py)). The
+[`f138_scope_boundaries.py`](../simulations/mirror/f138_scope_boundaries.py)). The
 converse, palindrome ⟹ conditions, is FALSE as stated, and in the letter-field sweeps two separate things
 break it. **(a)** Fewer bond letters: at a two-letter bond such as XX+YY, which
 the statement admits and which F1 names in its own validity list, there are
@@ -7616,7 +7616,7 @@ between sites. Pairing fractions of the form 64/64 are as in F137,
 mirror-paired eigenvalues out of the full 4^N; the 18/0 and 0/18 above are
 not fractions of that kind but counts of CONFIGURATIONS that hold and fail.
 
-**Gate:** [`simulations/pauli_weight_conjugation.py`](../simulations/pauli_weight_conjugation.py)
+**Gate:** [`simulations/mirror/pauli_weight_conjugation.py`](../simulations/mirror/pauli_weight_conjugation.py)
 → [`conjugation_proof.txt`](../simulations/results/conjugation_proof.txt)
 (the mixed-axes, Ising, qualifier and per-component sections; the artifact's
 own 105/105 self-total covers its sections 1-3, which are not those four)
@@ -8042,7 +8042,7 @@ converse fails at N = 5.
 **Proved in** [PROOF_FROZEN_BAND_SO4](proofs/PROOF_FROZEN_BAND_SO4.md)
 Section 4, with the reduction it enables measured in
 [ETA_CEILING_REDUCTION](../experiments/spectral/ETA_CEILING_REDUCTION.md).
-**Verification:** [`simulations/eta_ceiling_reduction.py`](../simulations/eta_ceiling_reduction.py), block V3.
+**Verification:** [`simulations/spectral/eta_ceiling_reduction.py`](../simulations/spectral/eta_ceiling_reduction.py), block V3.
 
 ### F142. The frozen band CONTAINS one Spin(4) multiplet, and its sideways ladder needs a parity of the hopping matrix, not a symmetry of its spectrum (minted 2026-07-27)
 
@@ -8132,7 +8132,7 @@ mechanism argument for its edge, not proved, and is not used here.
 
 **Proved in** [PROOF_FROZEN_BAND_SO4](proofs/PROOF_FROZEN_BAND_SO4.md)
 Sections 2 and 3.
-**Verification:** [`simulations/eta_ceiling_reduction.py`](../simulations/eta_ceiling_reduction.py), blocks V1 and V2, the injectivity in V2(b).
+**Verification:** [`simulations/spectral/eta_ceiling_reduction.py`](../simulations/spectral/eta_ceiling_reduction.py), blocks V1 and V2, the injectivity in V2(b).
 
 <a id="f143"></a>
 ### F143. The seed rung in closed form: the frozen kernel is the chiral-odd sector, and the gap above it is one over the transform length (minted 2026-07-27)
@@ -8166,7 +8166,7 @@ rank read needs does not vanish as N grows.
 
 **Proved in** [PROOF_FROZEN_BAND_SO4](proofs/PROOF_FROZEN_BAND_SO4.md)
 Section 6.
-**Verification:** [`simulations/eta_ceiling_reduction.py`](../simulations/eta_ceiling_reduction.py), block V5 (to N = 40 under `--deep`), and `SeedRungGramClaimTests` in `compute/RCPsiSquared.Diagnostics.Tests/Foundation/` (21 checks; the exact half runs the full N = 2..40, the fences at selected N, and every inexact statement is gated on its error model rather than on a threshold).
+**Verification:** [`simulations/spectral/eta_ceiling_reduction.py`](../simulations/spectral/eta_ceiling_reduction.py), block V5 (to N = 40 under `--deep`), and `SeedRungGramClaimTests` in `compute/RCPsiSquared.Diagnostics.Tests/Foundation/` (21 checks; the exact half runs the full N = 2..40, the fences at selected N, and every inexact statement is gated on its error model rather than on a threshold).
 
 **Anticipated by** [PROOF_R90_FROZEN_DIVISOR](proofs/PROOF_R90_FROZEN_DIVISOR.md)
 Lemma 5, which landed **five days earlier** (2026-07-22, commit `55451e4`) and
@@ -8297,7 +8297,7 @@ floor of the band (F142, Lemma 2.5) and the spin ladder its ceiling.
 **Proved in** [PROOF_FROZEN_BAND_SO4](proofs/PROOF_FROZEN_BAND_SO4.md)
 Section 7 (Lemma 7.1, Proposition 7.2, Corollary 7.3).
 **Measured in** [ETA_CEILING_REDUCTION](../experiments/spectral/ETA_CEILING_REDUCTION.md), which also carries the vectors that attain the bound.
-**Verification:** [`simulations/eta_ceiling_reduction.py`](../simulations/eta_ceiling_reduction.py), blocks V10 (the grade lemma, exhaustively to N = 14, to N = 20 under `--deep`), V11 (the identity as an operator statement on LW_ℓ ∩ V₀, matrix against matrix, at machine zero, with the floor read against the measured minimum) and V12 (the bound attained, and the equality conditions holding on the whole saturating space).
+**Verification:** [`simulations/spectral/eta_ceiling_reduction.py`](../simulations/spectral/eta_ceiling_reduction.py), blocks V10 (the grade lemma, exhaustively to N = 14, to N = 20 under `--deep`), V11 (the identity as an operator statement on LW_ℓ ∩ V₀, matrix against matrix, at machine zero, with the floor read against the measured minimum) and V12 (the bound attained, and the equality conditions holding on the whole saturating space).
 
 ### F145. The seed triplet: every chiral pair carries a spin 1, and its middle is the frozen seed (minted 2026-07-27)
 
@@ -8329,7 +8329,7 @@ singlet count.
 
 **Proved in** [PROOF_SCALAR_COUNT](proofs/PROOF_SCALAR_COUNT.md) Sections 1 and 2.
 **Measured in** [WHAT_REACHES_THE_CEILING](../experiments/spectral/WHAT_REACHES_THE_CEILING.md).
-**Verification:** [`simulations/scalar_count.py`](../simulations/scalar_count.py), block W1 (every chiral pair at N = 6, 8, 9, 10, 12, 15).
+**Verification:** [`simulations/spectral/scalar_count.py`](../simulations/spectral/scalar_count.py), block W1 (every chiral pair at N = 6, 8, 9, 10, 12, 15).
 
 ---
 
@@ -8376,7 +8376,7 @@ is a number the world fixes.
 
 **Proved in** [PROOF_SCALAR_COUNT](proofs/PROOF_SCALAR_COUNT.md) Sections 3 and 4.
 **Measured in** [WHAT_REACHES_THE_CEILING](../experiments/spectral/WHAT_REACHES_THE_CEILING.md), which carries the two readings that died on the way.
-**Verification:** [`simulations/scalar_count.py`](../simulations/scalar_count.py), blocks W2 (the blocks as the two invariants, 83 of them by default and 258 under `--deep`), W3 (every product a maximizer, over the integers), W4 (the count squeezed between a product rank from below and a condition nullity from above), W5 (the relation subspaces coinciding with the classical ones), W6 (the triplet sector, and the surplus at a resonant N) and W7 (the three proved families and the minimal resonant rung).
+**Verification:** [`simulations/spectral/scalar_count.py`](../simulations/spectral/scalar_count.py), blocks W2 (the blocks as the two invariants, 83 of them by default and 258 under `--deep`), W3 (every product a maximizer, over the integers), W4 (the count squeezed between a product rank from below and a condition nullity from above), W5 (the relation subspaces coinciding with the classical ones), W6 (the triplet sector, and the surplus at a resonant N) and W7 (the three proved families and the minimal resonant rung).
 
 ---
 
@@ -9416,19 +9416,19 @@ everything F153's real-coupling qualifier already fences.
 pure-vector census still takes the compression, which is F122's Hermitian route,
 never the Liouvillian).
 **Source:** [THE_ENDPOINTS_ARE_A_DENSITY_LAW](../experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md);
-gate [`simulations/endpoint_density_gate.py`](../simulations/endpoint_density_gate.py)
+gate [`simulations/spectral/endpoint_density_gate.py`](../simulations/spectral/endpoint_density_gate.py)
 (VERDICT green 2026-08-15; spectral-norm residuals against the eigh error model
 64·eps·‖A‖/gap, breaks gated from below); the Δ = 1, N = 6
 breaking-space containment is
 [THE_MIRROR_TRANSVERSAL_CERTIFICATE](../experiments/spectral/THE_MIRROR_TRANSVERSAL_CERTIFICATE.md)
-with gate [`simulations/locus_containment_gate.py`](../simulations/locus_containment_gate.py);
+with gate [`simulations/spectral/locus_containment_gate.py`](../simulations/spectral/locus_containment_gate.py);
 the mixed-space derivation is
 [PROOF_MIXED_SPACE_REFLECTION_LAW](proofs/PROOF_MIXED_SPACE_REFLECTION_LAW.md)
 with gate
-[`simulations/mixed_space_reflection_gate.py`](../simulations/mixed_space_reflection_gate.py)
+[`simulations/spectral/mixed_space_reflection_gate.py`](../simulations/spectral/mixed_space_reflection_gate.py)
 (VERDICT green 2026-08-15); the N=11 sequel is
 [PROOF_N11_COMPRESSED_DENSITY](proofs/PROOF_N11_COMPRESSED_DENSITY.md), gated by
-[`simulations/n11_compressed_density_gate.py`](../simulations/n11_compressed_density_gate.py);
+[`simulations/spectral/n11_compressed_density_gate.py`](../simulations/spectral/n11_compressed_density_gate.py);
 the thread is the OpenArcs entry
 `compressed_density_laws`. Siblings: [F122](#f122) (the Mechanism whose compressed
 spectra this reads), [F153](#f153) (the pinned single-class case and the source-2
@@ -10497,10 +10497,10 @@ factors and Weyl's inequality, the parity of N in the statement; Theorem G the
 chain-end velocity dE_k/du = (−1)^{k+1}·a_k, F65's first-order endpoint coefficients signed, from the
 polynomial's derivative and from the eigenvectors; nine symbolic gates, no floating
 point, in
-[`simulations/cracked_ring_exact_curve_proof.py`](../simulations/cracked_ring_exact_curve_proof.py).
+[`simulations/spectral/cracked_ring_exact_curve_proof.py`](../simulations/spectral/cracked_ring_exact_curve_proof.py).
 The matching-condition derivation stays on the experiment page as the route the law
 was found by.
-**Gate:** [`simulations/cracked_bell_gate.py`](../simulations/cracked_bell_gate.py)
+**Gate:** [`simulations/dynamics/cracked_bell_gate.py`](../simulations/dynamics/cracked_bell_gate.py)
 stage E (27 of the script's 70 PASS lines at run time, exit 0): every level on the curve (one
 Newton step moves an eigenvalue by at most 1.8e-14 over 48 (N, δ) points; the
 60-digit figures on the experiment are off the gate),
@@ -10960,7 +10960,7 @@ measures that split beside the projection.
 **Replaces:** treating the classifier artifact's empty exact-rank field as the
 repository's total certification status.
 **Source:** [PROOF_N5_REAL_Q_DIABOLIC](proofs/PROOF_N5_REAL_Q_DIABOLIC.md);
-[`n5_a2_rodd_character_gate.py`](../simulations/n5_a2_rodd_character_gate.py).
+[`n5_a2_rodd_character_gate.py`](../simulations/spectral/n5_a2_rodd_character_gate.py).
 Sibling: [F163](#f163)
 does the same job at N=6 for the whole layer: the R-even
 degree-133 A₂ factor is irreducible, one real Hermitian embedding carries
@@ -11360,9 +11360,9 @@ shared x or y field).
 in MirrorWorld the object `Atmosphere` (`atmosphere N`) at one uniform site rate
 on the open XY chain; in the framework `fw.lindbladian_correlated_z_dephasing`
 and `fw.shared_field_kossakowski`. Gated by
-[`mirror_under_shared_field.py`](../simulations/mirror_under_shared_field.py)
+[`mirror_under_shared_field.py`](../simulations/mirror/mirror_under_shared_field.py)
 (integer inputs, every comparison exact, 478 claims) and
-[`shared_field_odd_moments.py`](../simulations/shared_field_odd_moments.py)
+[`shared_field_odd_moments.py`](../simulations/mirror/shared_field_odd_moments.py)
 (exact computer algebra, 53 claims).
 **Open:** whether the rates pair where none of the three rate routes reaches;
 whether a block outside the four shapes ever pairs with its image; whether the
@@ -11852,7 +11852,7 @@ derived on the page in four steps: the first move turns the twist's commutator i
 
 The second line splits the far equation into bond equations, which do not see the fields, and field equations. The bond equations admit only the colours on **every connected graph**. A bond on one axis drops out of every equation and leaves only a symmetric pair. Every other bond keeps its pair in span{m⊗m, p⊗p}; two such bonds meeting at a site at an angle neither straight nor right leave nothing; otherwise every bond asks both its ends onto its line or neither, which on a connected graph leaves at most one word and its complement, and the site equations (sums of distinct words from N = 4 on, read site by site at N ≤ 3) keep only the word with every bond's line at both ends, the colour.
 
-**Gated by** `TiltedAxesTests.Heisenberg_Bond_Equations_Admit_Exactly_The_Colours` (270 rows over GF(p)) and `The_Colour_Law_Holds_Where_Its_Last_Step_Has_Content` (integer rows whose two words reach the site equations: the six-ring right-hinged at every site, the theta graph, the five-ring with a chord and K₃,₃), `SextantTests.The_Colour_Law_And_The_Odd_Traces_Meet_On_Every_Draw` (the law against the odd centred traces read up to the dimension, both answers) and `The_Colour_Law_Decides_Heisenberg_Rows_Both_Ways`, all in `compute/MirrorWorld.Tests`. The holonomies of the proof's last section, which prove nothing of their own, are read in [`heisenberg_colour_holonomies.py`](../simulations/heisenberg_colour_holonomies.py).
+**Gated by** `TiltedAxesTests.Heisenberg_Bond_Equations_Admit_Exactly_The_Colours` (270 rows over GF(p)) and `The_Colour_Law_Holds_Where_Its_Last_Step_Has_Content` (integer rows whose two words reach the site equations: the six-ring right-hinged at every site, the theta graph, the five-ring with a chord and K₃,₃), `SextantTests.The_Colour_Law_And_The_Odd_Traces_Meet_On_Every_Draw` (the law against the odd centred traces read up to the dimension, both answers) and `The_Colour_Law_Decides_Heisenberg_Rows_Both_Ways`, all in `compute/MirrorWorld.Tests`. The holonomies of the proof's last section, which prove nothing of their own, are read in [`heisenberg_colour_holonomies.py`](../simulations/mirror/heisenberg_colour_holonomies.py).
 **Typed/live owner:** `HeisenbergColourLawClaim` (Core/Symmetry; parent PalindromeTwoEndCountClaim, with F165 adjacent rather than a parent), live as `HeisenbergColourLawWitness` at `inspect --root colourlaw`: the far kernel's dimension from the commutator in the Pauli-string basis, fields included and without the split, against the law's prediction. In MirrorWorld the sextant decides by it: `Sextant.Decide` reads F169 on every connected graph (`TiltedAxes.ColourLawProven`), an admitted colour WITNESSED and none OBSTRUCTED.
 **Adjacent.** [F138](#f138)'s paragraph "Off the letters" (the sufficient direction and the cross form, the diagonal case of the half-turn law); [F165](#f165) (the same necessity at letter axes, Theorems 1 and 3, and with one site unwatched, Theorem 5; its holonomies read as angles in the proof's last section); [F158](#f158).
 **Scope:** Heisenberg bonds, every site watched by one jump along an integer axis (integrality is used only by the measurements), a connected graph. XX + YY bonds split the same way but lack the per-bond lemma, and pair without a colour already on the chain at N = 3 (F138's turned stage E row); unwatched sites lie outside (with two, F138 (b)'s SWAP rows pair without a colour; with one, at letter axes and letter fields, F165's Theorem 5 holds the colour rule).
@@ -11878,7 +11878,7 @@ The second line splits the far equation into bond equations, which do not see th
 
 The last line holds for both pricings at every odd N, geometrically and algebraically; at large J on a generic profile the corner's frozen modes tend to span{P_k − P_{−k}}, P_k the projector on the plane wave k. The same compression gives the ring corner's slowest decaying commutant rate at the uniform point in ⟨n_XY⟩, 2(N − 1)/N at odd N and 2(N − 2)/N at even N, the values [PROOF_STRUCTURAL_CEILING](proofs/PROOF_STRUCTURAL_CEILING.md) §5 reads.
 
-**Gated by** [`simulations/ring_frozen_band.py`](../simulations/ring_frozen_band.py), 61 checks: the sector identity entry for entry (R1), the resonance lemma to N = 41 (R2), the identity as an operator statement at N = 5 and 7 and its failure at N = 4 and 6 (R3), the floor attained (R4), the corner's large-J kernel (R5), exact counts modulo primes against their floors (F140's on the locus, the traceless projectors at the uniform point), the corner to N = 21 and every rung at N = 3 and 5 (N = 7 under `--deep`) (R6), the even-N reads (R7), the exceptional single-pair profiles, F157's node law picking one member of each missed pair, and which member, read from the chain's eigenvectors (R8), the even-N identity with the staggered ladder and its unstaggered control, its floor attained, the uniform corner at even N = 4 to 20 by two exact routes, the large-J excess per orbit as a read, and the corner's split under U with the populations' sector empty at N = 4 to 14, reaching the root at the uniform point, and its exact determinant at one N = 6 profile (R9), and that sector at second order from the uniform point: its uniform kernel to N = 20, an upper bound modulo primes met by the orbit sums, the closed form of the second-order matrix against the route through a pseudo-inverse to N = 22, its nullity 0 on the periodic ring and 1 on the π-flux ring, the count in integers to N = 200, the π-flux ring's null direction as the inverse current, the reflection that makes ⟨w, W₃w⟩ vanish (F131 Theorem A on the ring's corner), its Schur-reduced fourth-order coefficient as a read, and the same second-order nullities off the locus as a read (R10), and that coefficient at fourth order: the turn {Δ, j⁻¹} = [h, [∇⁻²Δ, Λ]] to N = 24 with the inverse Laplacian dropped as the control, the same turn on the letter cube (i[φ, h] exactly the bond currents weighted by twice the integrated offset, the Jacobi form and both halves of the energy shell silent, and w, Λ and y at height 2 with the transpose sign of the current's letters and of the bond's), the turned current free of populations and of the kernel, its decoupling from the direction differences on the locus and not off it, the coefficient against the population cost to N = 20, the resonant populations against their formulas, the single-pair profile by hand against the coefficient's definition and closed form to N = 24 at both signs of γ̄ and against the smallest eigenvalue to N = 12, and, as reads, the closed form through τ, the turned current's silence in the nonresonant sectors and the coefficient's zero where τ changes sign (R11).
+**Gated by** [`simulations/spectral/ring_frozen_band.py`](../simulations/spectral/ring_frozen_band.py), 61 checks: the sector identity entry for entry (R1), the resonance lemma to N = 41 (R2), the identity as an operator statement at N = 5 and 7 and its failure at N = 4 and 6 (R3), the floor attained (R4), the corner's large-J kernel (R5), exact counts modulo primes against their floors (F140's on the locus, the traceless projectors at the uniform point), the corner to N = 21 and every rung at N = 3 and 5 (N = 7 under `--deep`) (R6), the even-N reads (R7), the exceptional single-pair profiles, F157's node law picking one member of each missed pair, and which member, read from the chain's eigenvectors (R8), the even-N identity with the staggered ladder and its unstaggered control, its floor attained, the uniform corner at even N = 4 to 20 by two exact routes, the large-J excess per orbit as a read, and the corner's split under U with the populations' sector empty at N = 4 to 14, reaching the root at the uniform point, and its exact determinant at one N = 6 profile (R9), and that sector at second order from the uniform point: its uniform kernel to N = 20, an upper bound modulo primes met by the orbit sums, the closed form of the second-order matrix against the route through a pseudo-inverse to N = 22, its nullity 0 on the periodic ring and 1 on the π-flux ring, the count in integers to N = 200, the π-flux ring's null direction as the inverse current, the reflection that makes ⟨w, W₃w⟩ vanish (F131 Theorem A on the ring's corner), its Schur-reduced fourth-order coefficient as a read, and the same second-order nullities off the locus as a read (R10), and that coefficient at fourth order: the turn {Δ, j⁻¹} = [h, [∇⁻²Δ, Λ]] to N = 24 with the inverse Laplacian dropped as the control, the same turn on the letter cube (i[φ, h] exactly the bond currents weighted by twice the integrated offset, the Jacobi form and both halves of the energy shell silent, and w, Λ and y at height 2 with the transpose sign of the current's letters and of the bond's), the turned current free of populations and of the kernel, its decoupling from the direction differences on the locus and not off it, the coefficient against the population cost to N = 20, the resonant populations against their formulas, the single-pair profile by hand against the coefficient's definition and closed form to N = 24 at both signs of γ̄ and against the smallest eigenvalue to N = 12, and, as reads, the closed form through τ, the turned current's silence in the nonresonant sectors and the coefficient's zero where τ changes sign (R11).
 **Typed/live owner:** `RingFrozenBandClaim` (Diagnostics/Foundation; parents FrozenDivisorClaim, the floor, and SpectatorIntertwinerClaim, the ladder), live as `RingFrozenBandWitness` at `inspect --root ringband`: every rung of the spin ring and of the spin ring with its wrap bond reversed at the odd N asked (3, 5 or 7, the tests pinning 3 and 5), and the corner over odd N to 9, as exact ranks modulo primes on blocks cut from a Pauli spin ring by the committed block builder, certified against the floor, and the root's algebraic multiplicity through the nullity of the square on every rung of at most 500 cells, locus and uniform point at the first coupling; the lowest-weight map is the transpose of F125's W, and the ladder step from the rung p of one spin ring to the rung p − 1 of the other is exact in integers, which is what pins it (the lowest-weight zeros at odd N survive a W with its Jordan-Wigner signs dropped, a test shows); the controls: off the locus and one grid step off the root 0 (the witness's own), N = 4 [2, 4, 2] (the gate's R7) and the single-pair excess at N = 9 (R8).
 **Adjacent.** [F144](#f144) (the chain's floor, transform length N + 1 where the ring's is N); [F140](#f140) (the corner floor, which covers both fixed-flux rings); [F143](#f143) (the chain's seed rung, whose chiral pairs the ring's opposite momenta replace); [F125](#f125) (the spectator, whose ring parity the sector identity is); [F157](#f157) (its Heisenberg blind-seat count at the seat l: a single-pair profile on (l, N − 1 − l) misses at second order exactly as many pairs of doubled momenta, one blind-mode index in each pair, the same harmonic read at l + ½; joined at the count, not at the modes, PROOF_RING_FROZEN_BAND §8); [F160](#f160) (the ring comb at the crack's end); [F131](#f131) (Theorem A, the reflection that makes ⟨w, W₃w⟩ vanish on the π-flux ring's inverse current w); [PROOF_WEIGHT1_DEGENERACY](proofs/PROOF_WEIGHT1_DEGENERACY.md) (the ring (1, 1) block in total-momentum sectors, each with one undephased site, the populations' contact of Proposition 7, and its Lemma 3, a Schur complement onto the populations through the Hermitian part of the coherences, the mirror image of Proposition 8's cost step, where the Hermitian part sits on the populations); [F168](#f168) (the twisted coupling: the same two-site letters XX + YY and XY − YX and per-site turns putting a phase on each bond, the rates reading the square of a divergence of bond currents, where in Proposition 8 the offset of the rates is itself the divergence of a bond profile; noted together, not one mechanism).
 **Scope:** odd N, uniform bonds, γ̄ ≠ 0 (at γ̄ = 0, F140's zero-mean stratum, the statement is false), generic (J, δ). Even N, the proof's Section 7: from N = 8 on, no rung above the corner carries anything of its own, the resonance of two momenta adding up to π being the staggered spin ladder's channel, which turns the identity into N·⟨v, D̂ v⟩ = ℓ(ℓ + 1)·‖v‖² minus three squares, with floor ℓ(N − 1 − ℓ)/N; so every rung carries its fixed-flux ring's corner, generically, which at the uniform point is 3N/2 − 2 (periodic) or 3N/2 − 1 (π flux) for all but finitely many J, and on the locus N/2, geometrically and algebraically, for (J, δ) off a proper algebraic subset at every even N on the periodic ring (Proposition 7: PROOF_R90_FROZEN_DIVISOR §9.1's split carries over, and the populations' sector, which unlike the chain's reaches the root at isolated couplings, read at N = 6, is lifted at second order from the uniform point, through a Cauchy matrix in sin²k), and at every even N on the π-flux ring (Proposition 8: the same second order leaves one direction, the inverse of the particle current, which the offsets at first order only turn about Z, {Δ, j⁻¹} = [h, [∇⁻²Δ, Λ]] with Λ = Σ_k cot k·P_k; its Schur-reduced fourth-order coefficient c₄, of the sign of γ̄, is the population cost of the turned current; in the resonant sectors the kernel could cancel that cost class by class, but being traceless it cannot cancel it in all classes at once, which on the single-pair profile e₀ − e_{N−1} leaves c₄ ≠ 0 at every even N ≥ 4); so the order-priced ring and the spin ring carry N/2 on every rung at every even N ≥ 8, generically. Below N = 8 even N is read: on the locus the middle rung carries 4 at N = 4 and every rung ⌊N/2⌋ at N = 6, and on the periodic ring the uniform point at N = 6 carries lowest-weight frozen modes at the rung 2. The exceptional set holds profiles at composite N, an offset on one pair (l, N − 1 − l) giving the corner ⌊N/2⌋ + (gcd(2l + 1, N) − 1)/2, read at N = 9, 15 and 21; couplings at which the corner's root turns defective, read at N = 5; and at the uniform point couplings at which a higher rung gains lowest-weight frozen modes, at N = 5 the rung 2 at J = (2/√3)·γ̄.
@@ -11904,7 +11904,7 @@ The last line holds for both pricings at every odd N, geometrically and algebrai
     odd ring, any real couplings: kept when (k even and s ∈ {0, k}) or (k odd and r ∈ {0, N − k}); J_w ≠ 0: the rest not kept at N = 3, 5, 7 (measured, uniform and couplings of both signs)
     an eigenstate of H on the configurations with one pair of a division ι full, a sum of full pairs, exists iff P_ι h_s P_ι = −G h_s G on the bonds between pairs for a staggering G of the pairs    (connected graph, nonzero couplings)
 
-**Gated by** [`simulations/grey_glass_gate.py`](../simulations/grey_glass_gate.py), G7 to G13, and [`simulations/grey_glass_ring_rooms.py`](../simulations/grey_glass_ring_rooms.py), R1 to R4, exact arithmetic; both must print ALL GREEN.
+**Gated by** [`simulations/spectral/grey_glass_gate.py`](../simulations/spectral/grey_glass_gate.py), G7 to G13, and [`simulations/spectral/grey_glass_ring_rooms.py`](../simulations/spectral/grey_glass_ring_rooms.py), R1 to R4, exact arithmetic; both must print ALL GREEN.
 **Typed/live owner:** `GreyRoomLadderImagesClaim` (Tier 1 derived, 2026-11-06; typed parents F125 `SpectatorIntertwinerClaim`, the η ladder, F153 `PinnedBlockFloorClaim`, the boundary blocks grey as wholes and the window, `ChiralKClaim`, the spectrum inversion behind the (1, 1) count, F140 `FrozenDivisorClaim`, the involution U whose odd half is the distance-2 image in (1, 1), and F170 `RingFrozenBandClaim`, Lemma 1, the flux the particle number sets on the spin ring; the spin ladder's Lemma 2.3 carries no typed Tier-1-derived claim, `SidewaysSpinLadderClaim` holding it beside a measured multiplet half at tier Candidate, adjacent and not a parent), live as `GreyRoomLadderImagesWitness` at `inspect --root greyroom [--N n] [--ring] [--bonds a,b,...]`: the committed ladders `SpectatorIntertwiner.BuildW` and the transpose of `BuildSPlus` applied to every boundary block on blocks cut by `PerBlockLiouvillianBuilder` from the Pauli chain or ring, at a uniform coupling or any dyadic profile, each image read on its plane (exact), one-to-one (rank mod p = C(N, k), exact), kept (the intertwining identity A·M = M·A entry for entry in integers; on the ring the source's wrap bond at the sign the law (−1)^(ladder steps) gives, each step turning the flux, with one more turn on the odd ring's mixed routes, which pass through a corner) or lost (the rank of the image beside its motion above C(N, k) mod p, exact), the room around it `FreeFermionFloorWitness`'s Krylov routine with the height a parameter, modulo two primes, an upper bound, certified where it meets the image; the dissipator read off the builder as −2γk on every cell, the two ladders commuting, the stagger dropped and the Heisenberg chain's ZZ term read as losses by rank, the ring's sector reduction docked through F170's witness; the tests pin the page's numbers on this road, the row k = 1 against `FreeFermionFloorWitness` on F86's own block builder, and at a profile the reflection does not keep every room of the chain certified at C(N, k). The ladders, the Hamiltonian and the blocks are built apart from the gate and from the sober twin; the room's elimination is the twin's routine at a pair of primes one of which differs. The sober twin, the count alone: `MirrorWorld.GreyRoom` (adopted the same day, the room as a GF(p) Krylov rank against the ladder theorem's C(N, k), certified where they meet; run mode `greyroom N [ring]`, 33 tests). `FreeFermionFloorWitness` holds the row k = 1, Φ applied to (0, 1), and `OneSidedSectorClosedForm` lists the one-sided sectors' ladder images among the pieces that close without the Bethe ansatz.
 **Adjacent.** [F153](#f153) (the boundary blocks pinned to their floor); [F74](#f74) (chromaticity, whose tones the grey glass page reads on every block); [F125](#f125) (the spectator map W, which is Φ); F142 (the two ladders Φ and S⁺ and the parity condition ΣhΣ = −h on the frozen band, the same move, a room carried by a ladder; the mirror-pair creator Λ† of this proof is not in F142); docs/SYMMETRY_FAMILY_INVENTORY.md Phase 3a and `BlockSpectrumOpenQuestions` (the ladder images of the one-sided sectors among the two-sided sectors' closed pieces, the same object before it was counted); [F144](#f144) and [F170](#f170) (the frozen band, the modes at −4γ̄ that do not turn; in (1, 1) of the even ring the U-even frozen modes sit beside the odd half); [F50](#f50) (the N = 4 state Λ†|0⟩ among the pair operators of the centre rung on the XXZ chain); [F157](#f157) and [F152](#f152) (the blind rooms at μ = 0); F75 (one Bell state on every mirror pair, the structure of Ψ_e and Ψ_o).
 **Scope:** XY couplings (the open Heisenberg chain's ZZ term loses U and the spin ladder, and its (1, 1) room is the ⌊N/2⌋ frozen modes at N = 3 to 8, measured, and at N = 3 to 6 certified by `GreyRoomLadderImagesWitness`, whose mod-p room meets [F140](#f140)'s floor there), equal light (with positive rates not all equal only the four single cells stay grey among the blocks), real couplings. Completeness beyond the ladder images and the mirror products is measured, not proved: the uniform chain at N = 3 to 6 and (4, 2) at N = 8, the block (N/2, 2) at k = N/2 on the even rings to N = 12.
@@ -11934,7 +11934,7 @@ The last line holds for both pricings at every odd N, geometrically and algebrai
     Re λ ≥ λ_min(D_sa), D_sa the self-adjoint part of the dissipator; a palindrome needs 0's partner −c, c = −2 Tr L/d^{2N}
     odd d (the pair or the lone jump); one-rate full-Cartan at d ≥ 3; any chain holding such a site among Z-dephased qubits:  no palindrome, for every H
 
-**Gated by** [`simulations/qudit_clock_mirror_gate.py`](../simulations/qudit_clock_mirror_gate.py), G1 to G18, 156 checks, the identities exact modulo two primes with a norm bound, the obstructions exact as nonzero residues and the counts as nullities modulo p beside known kernel vectors (the proof's §7); must print ALL GREEN.
+**Gated by** [`simulations/mirror/qudit_clock_mirror_gate.py`](../simulations/mirror/qudit_clock_mirror_gate.py), G1 to G18, 156 checks, the identities exact modulo two primes with a norm bound, the obstructions exact as nonzero residues and the counts as nullities modulo p beside known kernel vectors (the proof's §7); must print ALL GREEN.
 **Typed/live owner:** `QuditClockMirrorClaim` (parent F158), live witness `QuditClockMirrorWitness` (`inspect --root clockmirror [--d 4|6|8] [--N n]`), which reads the mirror identities exactly in ℤ[ζ_m] on every matrix unit: the hidden qubit, the pair's one-sided element with a clock-field control, its transpose mirror, the far end UΔ, the lone jump's four routes, each later route's Hamiltonian read against the other routes beside their conditions on H (on one ququart an imaginary H commuting with U is also reversed by Y, and is read so), and the reduction; every Hamiltonian checked Hermitian; the counts and the moments stay with the gate.
 **Adjacent.** F121 (the full-Cartan ceiling); [F158](#f158) (Lemmas 1 to 3 and §(e), carried here to unitary jumps; §(b) the numerical-range strip this no-go narrows, §(f5) the similarity argument at odd dimension, its d = 6 row of a qutrit beside a qubit); F119 (θ on the Weyl operators, the transpose of the proof's §2); F117 (the moment route, the second route to the odd-d no at the computed cases); Prosen's Brief Report of 2012 (its Lemma: the pair's one-sided element and the lone jump's first route); Sá, Ribeiro and Prosen's two steps (the transpose routes: the transpose keeps a dissipator whose conjugate jumps give the same one, the pair's; the second lone-jump route in the basis where H and the jump are real); [The Pairing Condition](../experiments/mirror/THE_PAIRING_CONDITION.md)'s paragraph on jumps with A†A + AA† ∝ 1 (the identity of the reduction); the Weyl channels of Chruściński and Siudzińska (2016) and Chruściński, Macchiavello and Maniscalco (2017) (the rates of the proof's §2); [F167](#f167) (the spin 3/2 as two qubits: the d = 4 pair is its J₀ channel with a dephasing of the sign of m); [F1](#f1) and [F118](#f118) (Π_Z = R·D, ρᵀ·X^⊗N, the shape of Π here).
 **Scope:** clock jumps at one rate on every site. For the pair at even d the widened condition, some invertible UΔ commuting with H, is a criterion, by F158's count carried to unitary jumps with a self-adjoint dissipator, and [H, U] = 0 is the case Δ = 1; for the lone jump the four routes are sufficient and the count only necessary, the palindrome there being the count together with one spectral equality. From d = 5 on no rewriting of the pair's dissipator has Hermitian involutive jumps, so the count there is this entry's and not F158's. The no-go holds for every Hermitian H; for full-Cartan dephasing at unequal rates it decides only where the largest total rate stays below twice the mean.

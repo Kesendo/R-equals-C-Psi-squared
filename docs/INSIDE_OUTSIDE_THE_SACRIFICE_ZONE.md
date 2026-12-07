@@ -79,7 +79,7 @@ thought experiment.
 We did not set out to confirm this; we got here by being wrong first. Trying a bolder reading, that a
 star graph (one hub, many leaves) models dissociation and its longest-lived mode would be the one most
 cut off from the shared hub, a gate-first probe *refuted* it: on the star that survivor is spread, not
-hub-decoupled ([`simulations/star_hub_decoupled_survivor.py`](../simulations/star_hub_decoupled_survivor.py)). Re-reading the chain's quiet edge as
+hub-decoupled ([`simulations/spectral/star_hub_decoupled_survivor.py`](../simulations/spectral/star_hub_decoupled_survivor.py)). Re-reading the chain's quiet edge as
 "hiding" then ran straight into something the repo had already solved, the sacrifice-that-concentrates,
 and the correction returned us here. The reading found firm ground only where the ground was already
 proven. Reporting the refuted attempt is the point: it is why the surviving claim is narrow.
@@ -109,6 +109,6 @@ proven. Reporting the refuted attempt is the point: it is why the surviving clai
 - The mechanism and its evidence: [`experiments/gamma/RESONANT_RETURN.md`](../experiments/gamma/RESONANT_RETURN.md) (the analytic formula),
   [`experiments/hardware/IBM_CONCENTRATOR.md`](../experiments/hardware/IBM_CONCENTRATOR.md) (the hardware run), [`hypotheses/PROTEIN_AS_CONCENTRATOR.md`](../hypotheses/PROTEIN_AS_CONCENTRATOR.md) and
   [`docs/WHAT_WE_FOUND.md`](WHAT_WE_FOUND.md) (concentration, not loss), [`experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md`](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md).
-- The refuted probe: [`simulations/star_hub_decoupled_survivor.py`](../simulations/star_hub_decoupled_survivor.py), and the sibling refutation it later joined, [`experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md`](../experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md) (the hub has no coherence horizon).
+- The refuted probe: [`simulations/spectral/star_hub_decoupled_survivor.py`](../simulations/spectral/star_hub_decoupled_survivor.py), and the sibling refutation it later joined, [`experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md`](../experiments/spectral/THE_HUB_KILLS_THE_HORIZON.md) (the hub has no coherence horizon).
 - Adjacent: [`docs/historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md`](historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md), and the substrate-side sibling [`reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md`](../reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md) (the same inside/outside wall, reached from the carrier vector; names the typed `TwoReadingsClaim`).
 - The proven operator both readings rest on: the Absorption Theorem `Re(λ) = −2γ·⟨n_XY⟩` ([`AbsorptionTheoremClaim.cs`](../compute/RCPsiSquared.Core/Symmetry/AbsorptionTheoremClaim.cs), Tier 1 derived).

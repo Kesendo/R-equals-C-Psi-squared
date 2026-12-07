@@ -806,7 +806,7 @@ Uniform γ = 0.05, J = 1:
 | Computation script | [`simulations/primordial_qubit_algebra.py`](../../simulations/primordial_qubit_algebra.py) |
 | Full output | [`simulations/results/primordial_qubit_algebra.txt`](../../simulations/results/primordial_qubit_algebra.txt) |
 | Hypothesis | hypotheses/PRIMORDIAL_QUBIT.md |
-| Prior computation | [`simulations/urqubit_test.py`](../../simulations/urqubit_test.py) (C²⊗C² structure) |
+| Prior computation | [`simulations/mirror/urqubit_test.py`](../../simulations/mirror/urqubit_test.py) (C²⊗C² structure) |
 
 ---
 
@@ -816,7 +816,7 @@ Uniform γ = 0.05, J = 1:
 
 The Inside-Outside probes (April 15) noted that the middle site M of an N=3 linear chain has constant Pauli weight w_M = 0.7500 across J/gamma sweeps, while w_S and w_B vary. The constant breaks at N=3 ring (cyclic Z3 symmetry, no distinguished site) and N=4 chain (no site invariant under the boundary reflection).
 
-Direct computation of the marginal Pauli distribution at each site (script: [`simulations/w_M_pauli_breakdown.py`](../../simulations/w_M_pauli_breakdown.py)) shows the mechanism: at site M, averaged over the four slowest mirror-sector modes, P(I) = P(X) = P(Y) = P(Z) = 0.2500 to machine precision. The marginal distribution at M is uniform; w_M = P(non-I) = 3/4 is then the trivial consequence.
+Direct computation of the marginal Pauli distribution at each site (script: [`simulations/mirror/w_M_pauli_breakdown.py`](../../simulations/mirror/w_M_pauli_breakdown.py)) shows the mechanism: at site M, averaged over the four slowest mirror-sector modes, P(I) = P(X) = P(Y) = P(Z) = 0.2500 to machine precision. The marginal distribution at M is uniform; w_M = P(non-I) = 3/4 is then the trivial consequence.
 
 At the boundary sites S and B the distribution is biased (weight ~0.625 on the immune Pauli {I, Z}, ~0.375 on the decaying {X, Y}, with the asymmetry between S and B set by the gamma placement). With gamma on B: S and B are slightly asymmetric. With gamma on S: perfectly symmetric (both 0.625 / 0.375). With gamma on M: S and B are heavily biased toward the decaying sector (weight 0.81 on {X, Y}), again perfectly symmetric.
 

@@ -131,7 +131,7 @@ public sealed class F5DepolarizingErrorPi2Inheritance : Claim, IZ2AxisClaim
                          "spectrum's shortfall against the bound in floats with the rounding read, and the general " +
                          "criterion (an eigenvector of ad_H in the fast span) that decides the ladder row; beside every " +
                          "non-generic row a generic chain, on which the bound is strict. Also the Pauli-channel bound " +
-                         "2 sum_l min_P gamma_P^l (--pauli). Gate: simulations/f5_depolarizing_attainment.py.");
+                         "2 sum_l min_P gamma_P^l (--pauli). Gate: simulations/mirror/f5_depolarizing_attainment.py.");
             for (int N = 2; N <= 6; N++)
             {
                 yield return new InspectableNode(

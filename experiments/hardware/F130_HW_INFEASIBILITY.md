@@ -3,7 +3,7 @@
 **Status:** Verified infeasibility (design-stage null result; no QPU spent)
 **Date:** 2026-07-15
 **Authors:** Thomas Wicht & Claude
-**Gate:** [`simulations/f130_hw_infeasibility.py`](../../simulations/f130_hw_infeasibility.py)
+**Gate:** [`simulations/hardware/f130_hw_infeasibility.py`](../../simulations/hardware/f130_hw_infeasibility.py)
 **Relation:** the law this protocol tried to fly is [F130 in the time domain](../spectral/F130_TIME_DOMAIN_DECOUPLING.md); what survives is the F129 Ramsey-fringe design in [IBM_F129_RAMSEY_FRINGE.md](IBM_F129_RAMSEY_FRINGE.md).
 
 ## What this document is about
@@ -103,7 +103,7 @@ collision pins it to zero.
 ## Reproduction
 
 ```bash
-python simulations/f130_hw_infeasibility.py   # part A: Trotter splitting; part B: the optimistic bound
+python simulations/hardware/f130_hw_infeasibility.py   # part A: Trotter splitting; part B: the optimistic bound
 ```
 
 Part A output (per step): splitting 1.06·10⁻⁶ at θ = 0.02 rising as θ³ to 4.38·10⁻³

@@ -44,7 +44,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Ptf;
 /// pair-sum corollary there is its sharp per-coherence special case.</para>
 ///
 /// <para>Verified here at N=4 (256 modes, 128 pairs) with the layer's standard builders;
-/// the Python convention check <c>simulations/f8_partner_light_sanity.py</c> reproduces
+/// the Python convention check <c>simulations/mirror/f8_partner_light_sanity.py</c> reproduces
 /// all three facts at N=3 and N=4 at the 10⁻¹⁴ floor.</para></summary>
 public class F8PartnerLightComplementarityTests
 {

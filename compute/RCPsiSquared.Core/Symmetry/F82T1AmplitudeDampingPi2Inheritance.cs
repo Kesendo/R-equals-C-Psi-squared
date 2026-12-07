@@ -91,7 +91,7 @@ public sealed class F82T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
     /// bit_b-mixed, which is exactly why they generate F82's Π²-antisymmetric
     /// (bit_b-odd) content, while the bit_a grading survives T1 exactly (the
     /// bilinear sandwich cancels the jumps' bit_a parity,
-    /// simulations/direct_sum_scope_probe.py). Classified as
+    /// simulations/mirror/direct_sum_scope_probe.py). Classified as
     /// <see cref="BitATwinClassification.BitBSpecific"/>; same structure
     /// as <see cref="F1T1AmplitudeDampingPi2Inheritance"/>.</summary>
     public Claim? BitATwin => null;

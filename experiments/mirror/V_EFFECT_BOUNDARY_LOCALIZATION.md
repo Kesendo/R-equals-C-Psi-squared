@@ -3,7 +3,7 @@
 **Status:** Computational result (Tier 1-2), N=3 and N=4 to machine precision (residual 10⁻¹⁵); the extreme-block immunity is proven in [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md). Analytical interpretation Tier 2.
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Pipeline:** `simulations/veffect_weight_immunity.py`
+**Pipeline:** `simulations/mirror/veffect_weight_immunity.py`
 **See also:** [the V-Effect palindrome](V_EFFECT_PALINDROME.md), [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md), [the bit-b parity symmetry proof](../../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md), [the primordial qubit](../../hypotheses/PRIMORDIAL_QUBIT.md)
 
 ---
@@ -28,7 +28,7 @@ So the operator-level break behind the V-Effect "14 of 36 mode-pairs break, 22 r
 
 ## Numerical results
 
-`simulations/veffect_weight_immunity.py`, N ∈ {3, 4}, γ_l = 0.1 per site, Σγ = N · 0.1.
+`simulations/mirror/veffect_weight_immunity.py`, N ∈ {3, 4}, γ_l = 0.1 per site, Σγ = N · 0.1.
 
 Five test Hamiltonians on each chain (bonds (0,1), (1,2), and at N=4 also (2,3)):
 
@@ -61,7 +61,7 @@ Five test Hamiltonians on each chain (bonds (0,1), (1,2), and at N=4 also (2,3))
 
 In both cases more than ten orders of magnitude separate "exact zero" (≤ 10⁻¹⁵) from "broken" (≥ 8). The break is structural, not perturbative.
 
-The off-diagonal blocks, the field cases, YZ and the census of the 36 two-term Hamiltonians below come from [`veffect_residual_all_blocks.py`](../../simulations/veffect_residual_all_blocks.py), which reads every block exactly.
+The off-diagonal blocks, the field cases, YZ and the census of the 36 two-term Hamiltonians below come from [`veffect_residual_all_blocks.py`](../../simulations/mirror/veffect_residual_all_blocks.py), which reads every block exactly.
 
 **The break norms are a string count.** One unit XY bond in an N-site chain gives
 
@@ -125,4 +125,4 @@ The **break magnitude** (8.0 at N=3, 11.314 ≈ 8√2 and 16.0 = 8·2 at N=4) is
 - [the bit-b parity symmetry proof](../../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md): the analytical proof [L, Π²] = 0 for any N.
 - [the primordial qubit](../../hypotheses/PRIMORDIAL_QUBIT.md): the C²⊗C² parity structure (bit_a, bit_b) that determines which Hamiltonian terms preserve which Z₂.
 - [the hierarchy of incompleteness](../../docs/HIERARCHY_OF_INCOMPLETENESS.md): the level-stack picture into which this finding embeds.
-- Simulation: `simulations/veffect_weight_immunity.py`.
+- Simulation: `simulations/mirror/veffect_weight_immunity.py`.

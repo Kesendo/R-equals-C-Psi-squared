@@ -42,7 +42,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Live at <c>inspect --root seedrung</c>. Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F143 +
 /// <c>docs/proofs/PROOF_FROZEN_BAND_SO4.md</c> §6 + <c>docs/proofs/PROOF_R90_FROZEN_DIVISOR.md</c> Lemma 5
-/// + <c>simulations/eta_ceiling_reduction.py</c> block V5.</summary>
+/// + <c>simulations/spectral/eta_ceiling_reduction.py</c> block V5.</summary>
 public sealed class SeedRungGramWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

@@ -26,7 +26,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>The discriminant of F_8 in λ has a perfect-square factor
 /// (3q⁴+q²−1)² which locates the degeneracy. Numerically verified via
-/// <c>simulations/f89_path3_ep_locator.py</c>: at q = q_EP, two octic
+/// <c>simulations/spectral/f89_path3_ep_locator.py</c>: at q = q_EP, two octic
 /// eigenvalues coalesce to machine precision (pair distance ≈ 6.79·10⁻¹⁵)
 /// at λ_EP = −4γ + 2iJ.</para>
 ///
@@ -55,10 +55,10 @@ namespace RCPsiSquared.Core.Symmetry;
 /// a Jordan block); NOT "normal". The eigenVALUE double root and
 /// λ_EP = −4γ + 2iJ stand; only the eigenVECTOR-coalescence (defective)
 /// reading failed. See <c>inspect --root epcharacter</c> (EpCharacter) and
-/// <c>simulations/f89_jordan_definitive.py</c>.</para>
+/// <c>simulations/spectral/f89_jordan_definitive.py</c>.</para>
 /// <para>Anchors: <c>simulations/f89_path3_octic_galois.py</c> (disc
-/// factorisation), <c>simulations/f89_path3_ep_locator.py</c> (numerical
-/// degeneracy location), <c>simulations/f89_jordan_definitive.py</c> +
+/// factorisation), <c>simulations/spectral/f89_path3_ep_locator.py</c> (numerical
+/// degeneracy location), <c>simulations/spectral/f89_jordan_definitive.py</c> +
 /// <c>f89_jordan_corroborate.py</c> (the diabolic-character verdict),
 /// <c>experiments/spectral/F89_PATH_K_GALOIS.md</c>
 /// § "Path-3 octic diabolic-degeneracy location", and
@@ -95,7 +95,7 @@ public sealed class F89Path3OcticEpClaim : Claim
                Tier.Tier1Derived,
                "experiments/spectral/F89_PATH_K_GALOIS.md + " +
                "simulations/f89_path3_octic_galois.py + " +
-               "simulations/f89_path3_ep_locator.py + " +
+               "simulations/spectral/f89_path3_ep_locator.py + " +
                "compute/RCPsiSquared.Core/Symmetry/F89PathKAtLockMechanismClaim.cs + " +
                "docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md")
     {

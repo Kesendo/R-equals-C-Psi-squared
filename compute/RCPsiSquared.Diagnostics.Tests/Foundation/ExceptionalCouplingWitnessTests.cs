@@ -10,7 +10,7 @@ using Xunit;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live F50 exceptional-coupling witness. Every number pinned here is in the PAULI book (H = J·Σ(XX+YY+ZZ),
-/// x = γ/J), the book of <c>simulations/f50_exceptional_couplings.py</c>; the witness reaches it on the repo's own
+/// x = γ/J), the book of <c>simulations/spectral/f50_exceptional_couplings.py</c>; the witness reaches it on the repo's own
 /// block builders and exact integer arithmetic rather than the gate's hand-built blocks and sympy, so the two meeting
 /// is two routes, not one re-run. The exact parts are compared exactly. The eigensolver counts carry the gate's 10⁻⁶
 /// window, and the window is a law only where the nullity of L + 2γ equals the count (the eigenvalue is semisimple to
@@ -274,7 +274,7 @@ public class ExceptionalCouplingWitnessTests
     /// every block (the regime exists, threshold 1/min E); the N = 4 ring reads m₁ = 1 (the K = π mode, inside at every
     /// finite γ, rising to the plane only in the limit) and m₂ = 3 (one mode of limiting height 0.845, two of limiting
     /// height exactly 1 from inside), K₄ reads 3 and 2 (its (1,1) block has three limit-1 branches and no point of E),
-    /// the star 1 and 0; p and N − p mirror each other. The gate beside it: simulations/f50_inertia_identity.py I5.</summary>
+    /// the star 1 and 0; p and N − p mirror each other. The gate beside it: simulations/spectral/f50_inertia_identity.py I5.</summary>
     [Theory]
     [InlineData(2, "chain", new[] { 0 })]
     [InlineData(3, "chain", new[] { 0, 0 })]

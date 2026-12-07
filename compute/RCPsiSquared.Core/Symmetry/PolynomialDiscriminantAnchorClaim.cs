@@ -44,11 +44,11 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         is c(d) = 4(d+2)(d−1)/(3d²) (= 4/3 at d=2, peak 3/2 at d=4, → 4/3 as d→∞), NOT d²/3 = 3.
 ///         F94's 4 is the (J/4)² spin normalization over the raw Pauli value 4 per diagram, NOT the discriminant; the a_{−1}/3 reading is a
 ///         d=2 coincidence ((J/4) = (1/2)² = 1/d² only at d=2; the dynamics is the d-independent
-///         (J/2)·SWAP). See <c>simulations/f94_qutrit_born_mirror.py</c>.</item>
+///         (J/2)·SWAP). See <c>simulations/foundations/f94_qutrit_born_mirror.py</c>.</item>
 /// </list>
 ///
 /// <para><b>Genealogy of the visible fours (the qutrit prism, 2026-06-17;
-/// <c>simulations/formula_four_classification.py</c>, gate-first).</b> The visible fours of the F-formulas
+/// <c>simulations/foundations/formula_four_classification.py</c>, gate-first).</b> The visible fours of the F-formulas
 /// classify by what they BECOME at the qutrit (d = 3) into two super-families. SPLIT (operator-counting, d-dependent): <b>family A</b> = the
 /// squared dimension d² (F23/F49 4^N = (d²)^N → 9^N; F1 4^{N−1}), <b>family B</b>
 /// = the cap base 2d (F121 (2d)^N → 6). STAY (rate/spectral, set by the generators): <b>family C</b> = the rate
@@ -57,7 +57,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// ¼ = a₃ = 1/a_{−1} = 1/d² (F56/F95/F97/F98 / <see cref="QuarterAsBilinearMaxvalClaim"/>; the qudit value 1/9
 /// is conjectural and blocked, since concurrence is d = 2 only). Gated: A (4^N → 9^N), C (4γ stays, for the
 /// equidistant full-Cartan qutrit dephaser the gate stipulates), D (4J stays). <b>F94 was the candidate family-A "smoking gun" and is REFUTED (2026-06-17,
-/// <c>simulations/f94_qutrit_born_mirror.py</c>):</b> its faithful SU(d) Born-mirror coefficient is
+/// <c>simulations/foundations/f94_qutrit_born_mirror.py</c>):</b> its faithful SU(d) Born-mirror coefficient is
 /// c(d) = 4(d+2)(d−1)/(3d²) (peak 3/2 at d=4, → 4/3 as d→∞), NOT d²/3 = 3 — F94's 4 is a setup-specific
 /// diagram count, the a_{−1}/3 reading a d=2 coincidence. The one genuinely OPEN test is family E
 /// (¼ → 1/9?), blocked until a qudit fold is defined (concurrence is d=2 only).</para>
@@ -86,7 +86,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// trunk terms coincide at 4 only at the root d=2 (this polynomial's own identity d² = 2d there, the qubit
 /// magic) and the qutrit fans them to {9, 6}; the ceiling four is a third reading that stays 4 (the dynamical
 /// rung-2 four 4γ a fourth, also Hamming-based). Verified gate-first against the full d=3
-/// Liouvillian and F121 (simulations/qudit_g2_split.py). A see-cref, not a typed edge — distinct genealogies.</para>
+/// Liouvillian and F121 (simulations/spectral/qudit_g2_split.py). A see-cref, not a typed edge — distinct genealogies.</para>
 ///
 /// <para>Anchors: <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
 /// (PolynomialFoundationClaim + QubitDimensionalAnchorClaim) +

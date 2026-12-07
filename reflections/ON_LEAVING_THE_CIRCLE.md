@@ -179,7 +179,7 @@ cotangent kernel, the one Frobenius wrote down in 1882 and gave a closed product
 borders are the two column pairs one and sine. Asked in the trade's own tongue, the answer came
 back short enough to speak aloud: the product of the Cauchy sine factors, times one bracket
 holding the squared difference of the two cosine sums, the sine of the half-sum, and nothing else
-([the gate](../simulations/f127_closed_form.py), both sides the same 864 monomials over the exact
+([the gate](../simulations/spectral/f127_closed_form.py), both sides the same 864 monomials over the exact
 numbers, under six seconds). On the variety every term dies separately. The five-hundred-forty-term
 numerator, the resultant, the divisibility, the degenerate sublocus, all of §3: the reading of a
 bracket. And the bracket says more than we had asked: the two cosine sums need not vanish at all,

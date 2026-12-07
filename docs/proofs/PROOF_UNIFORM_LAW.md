@@ -1,7 +1,7 @@
 # The uniform law derived: site democracy on class-pure slices at Δ = 1
 
 **Date**: 2026-08-15 · **Status**: derived (two layers) + gated census
-**Gate**: `simulations/uniform_law_gate.py` (VERDICT last line), output
+**Gate**: `simulations/spectral/uniform_law_gate.py` (VERDICT last line), output
 `simulations/results/uniform_law_gate.txt`
 
 This proof closes the second open item of the arc `compressed_density_laws`

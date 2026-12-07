@@ -6,7 +6,7 @@ THEOREM (found 2026-07-14, lead-b scout; proved here):
 
 equivalently: cross_form = -4 * (the totally-odd-in-each-variable part of T(x)*cot(s)),
 s = (sum a + sum b)/2, with T the F127 core function (which since this morning has its
-own closed form, simulations/f127_closed_form.py).
+own closed form, simulations/spectral/f127_closed_form.py).
 
 PROOF SHAPE: pure distributivity + a 288-fold elementary identity.  cross_form's literal
 expansion (committed cross_triple_orthogonality.cross_form: prefactor cot(mu/2) times the

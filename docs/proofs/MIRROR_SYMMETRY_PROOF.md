@@ -180,7 +180,7 @@ built of terms P⊗P with the same letter on both ends (XX, YY, ZZ and their
 sums), plus on-site fields; a bond with a term of two letters falls outside it
 (XX + XY on P₃ under Z dephasing with no field fails to pair, while the
 Dzyaloshinskii-Moriya bond above keeps its own alternating map,
-[`f138_scope_boundaries.py`](../../simulations/f138_scope_boundaries.py)).
+[`f138_scope_boundaries.py`](../../simulations/mirror/f138_scope_boundaries.py)).
 Dephasing and on-site fields then obey a single boundary law (F138 in the
 [formula registry](../ANALYTICAL_FORMULAS.md)), which is worth
 stating before its consequences because every "exception" below falls out of
@@ -375,7 +375,7 @@ because it is a different channel rather than another axis:
   excitation-conserving H the jump term σ⁻ρσ⁺ leaves the spectrum untouched (the
   triangularity is pinned in `compute/RCPsiSquared.Core.Tests/BlockSpectrum/T1BreakingInformationalTests.cs`). And
   X⊗N H_eff X⊗N = H_eff† − (i/2)Σγᵢ carries the block of popcounts (p, q) onto
-  (N − q, N − p) with every eigenvalue λ sent to −λ − Σγᵢ. [`cube_old_questions_gate.py`](../../simulations/cube_old_questions_gate.py) G7
+  (N − q, N − p) with every eigenvalue λ sent to −λ − Σγᵢ. [`cube_old_questions_gate.py`](../../simulations/mirror/cube_old_questions_gate.py) G7
   gates the three steps exactly. The two conditions are sufficient. The X⊗N step
   needs less: X⊗N H X⊗N = H̄ gives X⊗N H_eff X⊗N = H_eff* − (i/2)Σγᵢ, whose
   spectrum is again that of H_eff†, which covers DM bonds XY − YX (G7, exactly).
@@ -401,7 +401,7 @@ because it is a different channel rather than another axis:
   under conjugation, pairs about −Σᵢ(γ↓ᵢ + γ↑ᵢ)/2. Every Pauli term whose numbers of X, Y and Z
   letters have one parity qualifies, XYZ bonds with any couplings and XX bonds alone among them; co-axial Z
   dephasing, a longitudinal field as written and DM bonds break the element
-  ([THE_ONE_SQUARE](../THE_ONE_SQUARE.md) §9, [`cube_moves_gate.py`](../../simulations/cube_moves_gate.py) M9).
+  ([THE_ONE_SQUARE](../THE_ONE_SQUARE.md) §9, [`cube_moves_gate.py`](../../simulations/mirror/cube_moves_gate.py) M9).
 
   With the Heisenberg H a second, independent route meets it. At
   rational rates the Liouvillian is rational over ℚ(i), so its characteristic
@@ -452,7 +452,7 @@ because it is a different channel rather than another axis:
   summing to 2γ on each site, which the element S_XY of the thermal paragraph
   above pairs; Z dephasing gives I and Z both rate 0. At N = 3 the co-axial
   break is exact: Tr((L + c/2)³) is nonzero in exact rationals
-  ([`cube_moves_gate.py`](../../simulations/cube_moves_gate.py) M10).
+  ([`cube_moves_gate.py`](../../simulations/mirror/cube_moves_gate.py) M10).
 
 - **At Heisenberg bonds the non-uniform field profile h used throughout here breaks T1's pairing**
   in the component it acts on: 1/64 for a transverse field at N=3, and a longitudinal one at one
@@ -1117,7 +1117,7 @@ Two placement notes:
 
 ## Scripts
 
-- [`simulations/pauli_weight_conjugation.py`](../../simulations/pauli_weight_conjugation.py):
+- [`simulations/mirror/pauli_weight_conjugation.py`](../../simulations/mirror/pauli_weight_conjugation.py):
   the proof script. Regenerates the N=3,4,5 rows, the δ and non-uniform-γ
   sweeps, the dephasing-axis table, the per-term residuals, the permutation
   sweep, and the scope-boundary tables. A few numbers quoted in the prose
@@ -1128,7 +1128,7 @@ Two placement notes:
   The N=6,7,8 rows come from the C# engine, not from here.
 - [`simulations/results/conjugation_proof.txt`](../../simulations/results/conjugation_proof.txt):
   that script's full output
-- [`simulations/mirror_symmetry_deep.py`](../../simulations/mirror_symmetry_deep.py) and
+- [`simulations/dynamics/mirror_symmetry_deep.py`](../../simulations/dynamics/mirror_symmetry_deep.py) and
   [`simulations/results/mirror_symmetry.txt`](../../simulations/results/mirror_symmetry.txt):
   the *pre-proof* exploration, dated 2026-03-13, one day before Π was found.
   It surveys noise types and coupling structures at N=3,4,5, and its Test 9 is

@@ -143,7 +143,7 @@ axis. All four are recorded rather than quietly absorbed.
   nonzero ... and a diagonal carrying ±u at the crack end"*, with its helper `folded_blocks`
   (whose body is literally `e[0, 0] = u; o[0, 0] = -u`) gated symbolically in u at N = 3..9 as
   gate P9 of
-  [`cracked_ring_exact_curve_proof.py`](../../simulations/cracked_ring_exact_curve_proof.py). So
+  [`cracked_ring_exact_curve_proof.py`](../../simulations/spectral/cracked_ring_exact_curve_proof.py). So
   Lemma 1 is not a new lemma. It is one comparison line: the same fold applied to the
   anisotropic OPEN chain puts the SAME +t in both folded blocks, which is the crack's even block
   at u = +t and its odd block at u = −t. That file's simplicity clause also gives a route to

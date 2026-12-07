@@ -281,7 +281,7 @@ public static class WindowedObstructionScan
     // masks, hard on chains of N >= 2k-2 sites, where every pair has reached its window floor (the dressed
     // full count multiplies by the 2^(2k-3) Klein / y-parity constant). Each is
     // verified bit-exact against direct enumeration in WindowedHardnessCountClosedFormTests; mirror
-    // of simulations/f87_hardcount_closedform.py, f87_dlayer_count.py, f87_size_second_layer.py.
+    // of simulations/mirror/f87_hardcount_closedform.py, f87_dlayer_count.py, f87_size_second_layer.py.
 
     /// <summary>Nonzero even-popcount k-bit masks: the diagonal-cell X/Y flip-pattern space the
     /// hard-count closed forms live on. Count = 2^(k-1) - 1.</summary>
@@ -351,7 +351,7 @@ public static class WindowedObstructionScan
     /// (W ≥ k-1-d). The §7.7 overall cap 2k-3 is the d=0 face.</summary>
     public static int MaxObstructionSizeForGRestDegree(int k, int d) => 2 * k - 3 - 2 * d;
 
-    // ---- size-3 floor (the MacWilliams-kernel floor, PROOF_F103 §7 + simulations/f87_size_cells.py).
+    // ---- size-3 floor (the MacWilliams-kernel floor, PROOF_F103 §7 + simulations/mirror/f87_size_cells.py).
     // The per-SIZE shape of the obstruction splits into a closed floor (size 3, below), a monomial
     // column with an exact count in the gcd-formula layer, a repunit ceiling, and a middle (size ≥ 5)
     // whose computed gcd-formula cells without a monomial generator are not polynomials in D.
@@ -360,7 +360,7 @@ public static class WindowedObstructionScan
     /// is a triangle (size 3): c(D,3) = 3D − 1 (D ≥ 1). Size 3 ⟺ one reduced generator is a monomial
     /// x^j and the other has popcount 2 (the only popcount split for an odd size-3 weight, and its
     /// coprimality is trivial, which is why the floor closes). Sums to <see cref="TriangleHardCountBaseD0"/>
-    /// via Σ_D (3D−1)(k−1−D). Mirror of simulations/f87_size_cells.py.</summary>
+    /// via Σ_D (3D−1)(k−1−D). Mirror of simulations/mirror/f87_size_cells.py.</summary>
     public static long TriangleReducedPairCountByMaxDegree(int D)
     {
         if (D < 1 || D > 31) throw new ArgumentOutOfRangeException(nameof(D));
@@ -392,7 +392,7 @@ public static class WindowedObstructionScan
     /// At D = 4..7, the range computed, the maximal-size (2D+1) obstruction pairs are the repunit
     /// family ({R_D with R_{D-1} or x·R_{D-1}}), two pairs, the densest no-cancellation extreme
     /// (D=2,3 edge cases give 3, 4 pairs). Characterization documented in <see cref="WindowedHardnessClaim"/> +
-    /// experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6; see simulations/f87_size_cells.py.</summary>
+    /// experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md Finding 6; see simulations/mirror/f87_size_cells.py.</summary>
     public static ulong Repunit(int D)
     {
         if (D < 0 || D > 62) throw new ArgumentOutOfRangeException(nameof(D));

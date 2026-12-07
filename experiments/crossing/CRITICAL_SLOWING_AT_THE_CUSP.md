@@ -24,7 +24,7 @@ anchors April 16 + April 26, Kingston)
 [critical_slowing_state_independence.py](../../simulations/critical_slowing_state_independence.py),
 [critical_slowing_trajectory_dwell.py](../../simulations/critical_slowing_trajectory_dwell.py),
 [critical_slowing_modified_equation.py](../../simulations/critical_slowing_modified_equation.py),
-[critical_slowing_mandelbrot_overlay.py](../../simulations/critical_slowing_mandelbrot_overlay.py)
+[critical_slowing_mandelbrot_overlay.py](../../simulations/crossing/critical_slowing_mandelbrot_overlay.py)
 
 *Hardware (April 16 + April 26):*
 `ibm_quantum_tomography/run_cusp_slowing.py` (April 16, two-pair γ-invariance test) and `ibm_quantum_tomography/run_cusp_precision.py` (April 26, single-pair dense sampling), both external to this repo, in the IBM tomography directory. Plot scripts that read those runs and live here: [plot_cusp_precision.py](../../simulations/plot_cusp_precision.py), [plot_cusp_mandelbrot_hardware.py](../../simulations/plot_cusp_mandelbrot_hardware.py).

@@ -50,7 +50,7 @@ accumulated on it; TH_k is that sum for qubit k before a given pulse. The
 replay represents a circuit with its rz applied as unitaries and its pulses
 about X, and in that representation a field at k's drive phase acts on j at
 the angle TH_j − TH_k + δ, δ one constant per ordered pair
-([`simulations/drive_frame_handedness_gate.py`](../../simulations/drive_frame_handedness_gate.py):
+([`simulations/hardware/drive_frame_handedness_gate.py`](../../simulations/hardware/drive_frame_handedness_gate.py):
 IBM's rz(θ) deferred past a pulse turns the pulse's axis by −θ; 200 random
 two-qubit circuits agree with this sign exactly and 82 with the other,
 those with no angle between the frames). S is ⟨Y₀Z₂⟩ of arm A read in its

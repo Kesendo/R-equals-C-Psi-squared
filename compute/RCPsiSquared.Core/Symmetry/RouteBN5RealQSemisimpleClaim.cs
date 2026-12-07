@@ -41,7 +41,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// N=6 inventory's <c>ExactRankExecuted = 0</c> is a statement about that classifier and not about what is
 /// known.</para>
 ///
-/// <para><b>The gate beside it, and its error model.</b> <c>simulations/n5_a2_rodd_character_gate.py</c> is
+/// <para><b>The gate beside it, and its error model.</b> <c>simulations/spectral/n5_a2_rodd_character_gate.py</c> is
 /// numerical corroboration and says so. Its coupling response is σ₂ = c·(δJ/J) with the ratio flat to
 /// 1.000 18 over eight decades. The constant is direction-dependent and no parity fixes it: three
 /// PALINDROMIC directions give c = 5.8391e-2, 8.3097e-2 and 1.1004e-1, a factor 1.885 within one parity.
@@ -81,7 +81,7 @@ public sealed class RouteBN5RealQSemisimpleClaim : Claim
                "Not an all-N theorem and no metrological claim.",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F164 + docs/proofs/PROOF_N5_REAL_Q_DIABOLIC.md + " +
-               "simulations/n5_a2_rodd_character_gate.py (numerical corroboration, five steps) + " +
+               "simulations/spectral/n5_a2_rodd_character_gate.py (numerical corroboration, five steps) + " +
                "simulations/o2b_gcd_certificate.py (the exact irreducibility and layer inputs) + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/RouteBN5RealQSemisimpleWitness.cs " +
                "(RouteBN5RealQSemisimpleWitness, inspect --root n5diabolic)")

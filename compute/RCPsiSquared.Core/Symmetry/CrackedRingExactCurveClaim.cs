@@ -68,8 +68,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// statement in u is the one to port.</para>
 ///
 /// <para>Proof <c>docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md</c>, whose nine symbolic gates are
-/// <c>simulations/cracked_ring_exact_curve_proof.py</c> (exact, no floating point); gate
-/// <c>simulations/cracked_bell_gate.py</c> stage E (the curve through an eigensolver, 27 gates). Typed sibling
+/// <c>simulations/spectral/cracked_ring_exact_curve_proof.py</c> (exact, no floating point); gate
+/// <c>simulations/dynamics/cracked_bell_gate.py</c> stage E (the curve through an eigensolver, 27 gates). Typed sibling
 /// in the sober base: <c>compute/MirrorWorld/Crack.cs</c>, which meets the identity EXACTLY over the integers
 /// (Faddeev-LeVerrier against the Chebyshev recursion, and mod two primes to N = 1001) and owns the road and
 /// the departures; this claim carries the closed forms and deliberately not the elimination.</para></summary>
@@ -109,7 +109,7 @@ public sealed class CrackedRingExactCurveClaim : Claim
                "docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md (primary: the determinant, the curve, the two ends, the " +
                "join, the split's next order, the departure count, the chain-end velocity) + " +
                "experiments/dynamics/THE_CRACKED_BELL.md (the section 'The crack is exactly solvable', where the law was derived " +
-               "and gated 2026-08-31, stage E of simulations/cracked_bell_gate.py) + " +
+               "and gated 2026-08-31, stage E of simulations/dynamics/cracked_bell_gate.py) + " +
                "experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md (the transmission amplitude since 2026-07-12 and the " +
                "paragraph 'The same amplitude quantizes a ring with one deformed bond') + " +
                "experiments/spectral/THE_COMB_ON_THE_ROAD.md (the chain-end velocity as F65's comb, and F129's collisions on " +
@@ -367,7 +367,7 @@ public sealed class CrackedRingExactCurveClaim : Claim
                 summary: "compute/MirrorWorld/Crack.cs (run mode crack N [u]; 74 CrackTests): the identity over the " +
                          "integers at twelve (N, u) and mod two primes to N = 1001, the Descartes count against the law " +
                          "over N = 3..20 with the odd threshold met at the exact rational, the 0.971754 cross-dock with " +
-                         "WarbleTests, the c_m decade law. simulations/cracked_bell_gate.py stage E: the curve through " +
+                         "WarbleTests, the c_m decade law. simulations/dynamics/cracked_bell_gate.py stage E: the curve through " +
                          "an eigensolver (Newton step 1.8e-14 over 48 (N, delta) points, exactly N sign changes, the " +
                          "determinant identity to 4.1e-13, the join, the c_m law, the road past u = 1). This claim's " +
                          "own tests meet the polynomial against a Bareiss determinant over the integers and the " +

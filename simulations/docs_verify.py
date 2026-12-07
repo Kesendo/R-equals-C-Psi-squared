@@ -1872,7 +1872,7 @@ def verify_round4_artifacts_and_consumers():
         "docs/proofs/PROOF_F86A_EP_MECHANISM.md": ((), ("tracked axis crossing",)),
         "experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md": (("Only the toy 2×2 end has the stated discriminant",),
             ("the dynamics escape into self-sustained oscillation", "Hopf can push")),
-        "simulations/memory_fate_across_the_takt.py": (("linear amplitude GROWS",),
+        "simulations/spectral/memory_fate_across_the_takt.py": (("linear amplitude GROWS",),
             ("real gain-loss Hopf", "Hopf / runaway", "the Hopf, the runaway")),
         "simulations/entropy_production.py": (entropy_required, entropy_forbidden),
         "simulations/results/entropy_production.txt": (entropy_required, entropy_forbidden),
@@ -2156,7 +2156,7 @@ def verify_round4_artifacts_and_consumers():
         "experiments/mirror/PT_SYMMETRY_ANALYSIS.md": ("The full irreducible SRP class is AIII",),
         "experiments/spectral/F86_EP_THROUGH_THE_CLOCK.md": (
             "the dynamics escape into self-sustained oscillation", "Hopf can push"),
-        "simulations/memory_fate_across_the_takt.py": ("real gain-loss Hopf", "Hopf / runaway",
+        "simulations/spectral/memory_fate_across_the_takt.py": ("real gain-loss Hopf", "Hopf / runaway",
             "the Hopf, the runaway"),
         "simulations/entropy_production.py": ("maximum entropy production", "No net entropy production", "Carnot"),
         "simulations/results/entropy_production.txt": ("maximum entropy production", "No net entropy production", "Carnot"),
@@ -2514,14 +2514,14 @@ def verify_final_five_repairs():
             ("Public canonical convention", "new ChainSystem(n, canonicalQ",
              "BirthCanalProbeQLow", "BirthCanalProbeQHigh", "CarbonHamiltonianQ = 1.0"),
             ("new ChainSystem(n, 2.0 *", "const double qLo = 1.5", "const double qHi = 1000")),
-        "simulations/gamma_profile_isolation.py": (
+        "simulations/gamma/gamma_profile_isolation.py": (
             ("distinct finite-scan observables", "without using rate",
              "drift as an isolation classifier", "Q / 2.0", "rates(N, 3.0",
              "rates(N, 2000.0", "No isolation verdict"),
             ("rate(Q=1000) - rate(Q=1.5)", "-1j * Q *",
              "reveals spectral isolation", "0 = isolated/shortcut",
              "gap is the isolation itself", "isolated (shortcut)")),
-        "simulations/gamma_profile_shortcut.py": (
+        "simulations/gamma/gamma_profile_shortcut.py": (
             ("compares orthogonal projectors", "no exact equivalence", "Q / 2.0",
              "subspace_overlap", "commutator_residual", "not an iff theorem"),
             ("v(Q=1.5)", "v(Q=1000)", "-1j * Q *", "exactly when",
@@ -2540,18 +2540,18 @@ def verify_final_five_repairs():
              "test_shortcut_diagnostics_are_invariant_under_subspace_basis_rotation",
              "shortcut.subspace_overlap", "shortcut.commutator_residual"),
             ()),
-        "simulations/birth_canal_junction_nature.py": (
+        "simulations/gamma/birth_canal_junction_nature.py": (
             ("rate(Q=2000) - rate(Q=3)", "Q / 2.0", "QLO, QHI, DEV_TOL = 3.0, 2000.0",
              "public canonical convention H=(Q/2)*H_unit"),
             ("rate(Q=1000) - rate(Q=1.5)", "-1j * Q *",
              "Q*H_unit + per-site profile dephasing")),
-        "simulations/birth_canal_boundary_pathdependence.py": (
+        "simulations/gamma/birth_canal_boundary_pathdependence.py": (
             ("rate@Q=3", "Q / 2.0", "slowest(N, 2000.0", "slowest(N, 3.0"),
             ("rate@1.5", "-1j * Q *")),
-        "simulations/birth_canal_n6_mode_crossing.py": (
+        "simulations/gamma/birth_canal_n6_mode_crossing.py": (
             ("Q / 2.0", "for Q in (3.0, 2000.0)"),
             ("for Q in (1.5, 1000.0)", "-1j * Q *")),
-        "simulations/birth_canal_vacuum_block_verifier.py": (
+        "simulations/gamma/birth_canal_vacuum_block_verifier.py": (
             ("PROBE_LO, PROBE_HI = 3.0, 2000.0", "Q / 2.0", "-i(Q/2)"),
             ("PROBE_LO, PROBE_HI = 1.5, 1000.0", "-1j * Q *", "-iQh")),
         "compute/RCPsiSquared.Cli/Commands/InspectCommand.cs": (
@@ -2578,7 +2578,7 @@ def verify_final_five_repairs():
             ("common per-site profile scalar f", "not asserted to be population-visible",
              "non-CP inverse dephasing", "Q / 2.0"),
             ("Sigma-gamma (f)", "the Hopf", "SINK (all modes flow in)")),
-        "simulations/the_flow_endpoints.py": (
+        "simulations/spectral/the_flow_endpoints.py": (
             ("N+1-fold semisimple", "Q / 2.0", "no branch continuation",
              "assert ev == -2 and mult == 2", "Trotter map: 'n0(step"),
             ("lambda=0 SIMPLE", "TWO SINGULAR ENDPOINTS")),
@@ -3522,12 +3522,12 @@ if __name__ == "__main__":
     # This would require a full star simulation which we've done in qst_bridge.py
     # Reference check only
     print("\n--- REFERENCE: Echo peak C_SB = 0.598 ---")
-    print("  Verified in simulations/qst_bridge.py. Not recomputed here.")
+    print("  Verified in simulations/dynamics/qst_bridge.py. Not recomputed here.")
     print("  Cross-reference: QST_BRIDGE.md and GLOSSARY.md both cite 0.598.")
 
     # Claim: F_avg = 0.888 for star 2:1
     print("\n--- REFERENCE: F_avg = 0.888 ---")
-    print("  Verified in simulations/qst_bridge.py. Not recomputed here.")
+    print("  Verified in simulations/dynamics/qst_bridge.py. Not recomputed here.")
     print("  Would require average over random input states (expensive).")
     print("  Cross-reference: QST_BRIDGE.md, GLOSSARY.md, WEAKNESSES.md all cite 0.888.")
 

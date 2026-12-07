@@ -209,7 +209,7 @@ sides of ρ (net parity change even), and σ₋†σ₋ = (I − Z)/2 is
 parity-even. In general, any jump operator whose Pauli components share
 one n_XY parity preserves the grading; with uniform amplitude damping
 added, the off-parity-block norm of L is exactly zero
-([`simulations/direct_sum_scope_probe.py`](../../simulations/direct_sum_scope_probe.py)).
+([`simulations/mirror/direct_sum_scope_probe.py`](../../simulations/mirror/direct_sum_scope_probe.py)).
 On hardware the selection rule therefore survives T₁ + T₂ noise. What
 T₁ erodes is the Π palindrome (a damping channel has a fixed arrow of
 time; closed-form residuals in F82/F84), and what would break the rule

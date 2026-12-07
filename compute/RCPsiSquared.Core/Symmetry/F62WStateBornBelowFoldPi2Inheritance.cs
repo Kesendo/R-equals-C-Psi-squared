@@ -68,7 +68,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F62 +
-/// <c>simulations/cpsi_wn_analytical.py</c> +
+/// <c>simulations/crossing/cpsi_wn_analytical.py</c> +
 /// <c>experiments/crossing/CUSP_LENS_CONNECTION.md</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
@@ -159,7 +159,7 @@ public sealed class F62WStateBornBelowFoldPi2Inheritance : Claim, IF99AnchorBear
         : base("F62 CΨ(0)_W_N = 2(N²−4N+8)/(3N³) inherits from Pi2-Foundation: 2 = a_0; fold = a_3 = 1/4; F61 parity selection rule cited",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F62 + " +
-               "simulations/cpsi_wn_analytical.py + " +
+               "simulations/crossing/cpsi_wn_analytical.py + " +
                "experiments/crossing/CUSP_LENS_CONNECTION.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs (QuarterAsBilinearMaxval) + " +

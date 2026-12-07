@@ -2,7 +2,7 @@
 
 **Date**: 2026-07-12
 **Status**: Computationally verified (pre-registered predictions, two design reviews before running; N=7, 20, 60, 120)
-**Script**: `simulations/cone_defect_arrival.py`
+**Script**: `simulations/dynamics/cone_defect_arrival.py`
 **Question**: does a single-bond coupling defect δJ read quantitatively as a local change of walk-time, the way "Distanz ist t" would demand? And is that the same object as the PTF's per-site α_i response to the same defect?
 
 ## The two answers up front
@@ -74,7 +74,7 @@ A stronger bond advances the front, a weaker bond delays it; the ± asymmetry is
 
 ## Follow-up (2026-07-13): the two open residuals, pinned
 
-The step law above claimed first order only and left two residuals open (the P1 note, and the closing "What this means"). Both are now pinned with the same single-excitation engine; the verification is `simulations/cone_walk_time_residuals.py` (output in `simulations/results/cone_defect_arrival/walk_time_residuals.txt`). The object both items needed is the real-space propagator: one excitation released from a single site spreads as aₙ(t) = (−i)ⁿ Jₙ(2Jt), so Pₙ(t) = Jₙ(2Jt)². The light-cone edge is the Bessel caustic, and near it Jₙ(n + ξ·n^(1/3)) ≈ (2/n)^(1/3)·Ai(−2^(1/3)·ξ); the Airy maximum 0.5357 fixes the front peak at max_t Pₙ ≈ 0.46·n^(−2/3) for interior injection, and ≈ 1.8·n^(−2/3) at the chain end, where the image sum Jₙ + Jₙ₊₂ adds in phase. This is the source of the n^(−2/3) decay used to justify the relative threshold in the Setup, with one caveat: the boundary coefficient converges slowly, so the measured Pₙ·n^(2/3) still drifts (1.32 → 1.58 across sites 15 to 55) and the local log-log slope reads shallower than 2/3 in this range.
+The step law above claimed first order only and left two residuals open (the P1 note, and the closing "What this means"). Both are now pinned with the same single-excitation engine; the verification is `simulations/dynamics/cone_walk_time_residuals.py` (output in `simulations/results/cone_defect_arrival/walk_time_residuals.txt`). The object both items needed is the real-space propagator: one excitation released from a single site spreads as aₙ(t) = (−i)ⁿ Jₙ(2Jt), so Pₙ(t) = Jₙ(2Jt)². The light-cone edge is the Bessel caustic, and near it Jₙ(n + ξ·n^(1/3)) ≈ (2/n)^(1/3)·Ai(−2^(1/3)·ξ); the Airy maximum 0.5357 fixes the front peak at max_t Pₙ ≈ 0.46·n^(−2/3) for interior injection, and ≈ 1.8·n^(−2/3) at the chain end, where the image sum Jₙ + Jₙ₊₂ adds in phase. This is the source of the n^(−2/3) decay used to justify the relative threshold in the Setup, with one caveat: the boundary coefficient converges slowly, so the measured Pₙ·n^(2/3) still drifts (1.32 → 1.58 across sites 15 to 55) and the local log-log slope reads shallower than 2/3 in this range.
 
 **Item 1: the second-order residual is the relative threshold, not new dynamics.** The exact single-bond scattering gives the front delay in closed form,
 
@@ -98,7 +98,7 @@ The gap is not the caustic decaying more slowly: the coherent caustic pays the f
 
 ## Follow-up (2026-07-13, later the same day): the survival exponent, a first closure (corrected in part below)
 
-The unpinned A question is answered by deriving the front survival from the exact model; the verification is `simulations/cone_front_survival_asymptote.py` (output in `simulations/results/cone_defect_arrival/front_survival_asymptote.txt`). The derivation passed independent mathematical and physics-first referee rounds; each referee recomputed from scratch and each caught one real correction, both folded in below.
+The unpinned A question is answered by deriving the front survival from the exact model; the verification is `simulations/dynamics/cone_front_survival_asymptote.py` (output in `simulations/results/cone_defect_arrival/front_survival_asymptote.txt`). The derivation passed independent mathematical and physics-first referee rounds; each referee recomputed from scratch and each caught one real correction, both folded in below.
 
 **The exact renewal representation.** Split the generator as L = (−i[h, ·] − Γ) + Γ·diag with Γ = γ_φ = 4γ. The no-refill part propagates as e^{−Γτ}·e^{−ihτ}ρe^{+ihτ} (a uniform scalar decay riding the clean evolution), and the Dyson ladder read at the diagonal gives the exact closed equation
 
@@ -120,7 +120,7 @@ The measured 2.55–3.05 is the pre-asymptotic surface of this slow climb (4 −
 
 ## Follow-up (2026-07-13, evening): the coefficient closes, and the ceiling is not 4
 
-The two items above are answered from the same exact renewal object, and the second answer overturns the sentence the previous section pinned. Both derivations passed independent mathematical and physics-first referee rounds; both referees recomputed from scratch with their own methods (an independent Lindblad ODE reproducing the tables to the digit; an independent local-slope discriminator at γ = 0.1), and both corrections they carried are folded in. The verification sections [7] and [8] of `simulations/cone_front_survival_asymptote.py` pin the numbers.
+The two items above are answered from the same exact renewal object, and the second answer overturns the sentence the previous section pinned. Both derivations passed independent mathematical and physics-first referee rounds; both referees recomputed from scratch with their own methods (an independent Lindblad ODE reproducing the tables to the digit; an independent local-slope discriminator at γ = 0.1), and both corrections they carried are folded in. The verification sections [7] and [8] of `simulations/dynamics/cone_front_survival_asymptote.py` pin the numbers.
 
 **Item A: the n^{−1/3} coefficient in closed form.** The single-refill constant is exactly
 
@@ -140,7 +140,7 @@ with the small-γ form A_∞ = 4 − (8/3)·√(γ/J) + O(γ^{3/2}): 3.88 at γ 
 
 ## Follow-up (2026-07-13, night): the o(n) closes, and the third reading
 
-The last two open items, the prefactor of the large-deviation law and the windowed-max counterpart, are answered from the same saddle geometry; section [9] of `simulations/cone_front_survival_asymptote.py` pins the numbers. Both derivations passed independent mathematical and physics-first referee rounds again; the math referee re-derived every constant symbolically and added a third method (direct steepest-descent quadrature of the pole contribution alone), the physics referee cross-checked with a structurally independent direct Lindblad integration and the exact Haken-Strobl walk.
+The last two open items, the prefactor of the large-deviation law and the windowed-max counterpart, are answered from the same saddle geometry; section [9] of `simulations/dynamics/cone_front_survival_asymptote.py` pins the numbers. Both derivations passed independent mathematical and physics-first referee rounds again; the math referee re-derived every constant symbolically and added a third method (direct steepest-descent quadrature of the pole contribution alone), the physics referee cross-checked with a structurally independent direct Lindblad integration and the exact Haken-Strobl walk.
 
 **The prefactor.** The sub-exponential structure of the front ladder is a plain Gaussian saddle, power exactly −1/2 (no Airy degeneracy: v = 2J is a regular interior velocity of the tilted ensemble), with the constant in closed form:
 

@@ -232,8 +232,8 @@ spectrum pairs, the time dependence does not, and reversing the flux exchanges t
 ## Reproduce
 
 ```
-python simulations/cooled_ring_arrow_mirror.py            # the gates, about two minutes
-python simulations/cooled_ring_arrow_mirror.py --search   # the seeded search, about two and a half minutes
+python simulations/mirror/cooled_ring_arrow_mirror.py            # the gates, about two minutes
+python simulations/mirror/cooled_ring_arrow_mirror.py --search   # the seeded search, about two and a half minutes
 ```
 
 numpy, scipy, sympy and mpmath. Part A is exact in integers, Part B exact over ℚ(i), Part C the error law at

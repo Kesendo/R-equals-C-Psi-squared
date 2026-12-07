@@ -4,7 +4,7 @@ using MirrorWorld;
 namespace MirrorWorldTests;
 
 // From-below guard for the crack (built 2026-09-01 beside experiments/dynamics/THE_CRACKED_BELL.md section E,
-// whose gate is simulations/cracked_bell_gate.py stage E; registry F160). The pins are exact where an
+// whose gate is simulations/dynamics/cracked_bell_gate.py stage E; registry F160). The pins are exact where an
 // exact route exists (integer polynomial identities, Descartes counts, a vanishing at the band edge
 // compared with == 0) and windows around committed numbers where the object is a reading (a bisected
 // root). No eigensolver anywhere, Seed's and Divisor's genre.

@@ -15,7 +15,7 @@ polynomial of the smallest coupling has degree 12 and that no small relation app
 a weaker and sufficient reason; at N = 7 and 8 not even that is read.)
 What is proved and what is measured are separated below and should stay that way.
 **Date:** 2026-07-28
-**Verification:** [`simulations/exceptional_couplings.py`](../../simulations/exceptional_couplings.py)
+**Verification:** [`simulations/spectral/exceptional_couplings.py`](../../simulations/spectral/exceptional_couplings.py)
 (must print "exceptional couplings gate: ALL GREEN"; the run states its own check count, so no
 number is carried here to drift). Under `--rungs` that criterion covers the numbers in the
 table two ways, and deliberately by two separate checks: one fails if a block count came out

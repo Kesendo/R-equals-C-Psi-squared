@@ -45,7 +45,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (Diagnostics, <c>inspect --root leastrank</c>: for the exclusion and the localisation's refusals each chart's
 /// Gröbner run over GF(p) replayed exactly over ℚ(i) to a nonzero constant); the rank-5 point and the reading stay in simulations/kms_element_least_rank.py, which is also
 /// the exclusion's second route (sympy's Gröbner over ℚ(i)), and the localisation's second route with the classical
-/// shadow is simulations/kms_element_why_five_localised.py. The tier is the bound's; the two-site least rank is an exact
+/// shadow is simulations/mirror/kms_element_why_five_localised.py. The tier is the bound's; the two-site least rank is an exact
 /// exclusion and a numerical point.</para>
 ///
 /// <para>Parents: <see cref="PalindromeTwoEndCountClaim"/> (the existence by similarity the bound presupposes)
@@ -111,7 +111,7 @@ public sealed class MirrorLocalityBoundClaim : Claim
                 "the same baths and the hop as a symmetric rate has a transposer of Schmidt rank 2, its steady state's rank, so classically the cycle forces nothing beyond the state. " +
                 "Live: ThermalElementLeastRankWitness (inspect --root leastrank), every chart of the exclusion and of the localisation's refusals a modular trace replayed exactly; " +
                 "the rank-5 point and a second route of the exclusion in simulations/kms_element_least_rank.py, the localisation's second route " +
-                "and the classical shadow in simulations/kms_element_why_five_localised.py.");
+                "and the classical shadow in simulations/mirror/kms_element_why_five_localised.py.");
             yield return new InspectableNode(
                 "what stays open",
                 "At that rate point, the least Schmidt rank of an element that mixes the coherence orders; whether one that " +

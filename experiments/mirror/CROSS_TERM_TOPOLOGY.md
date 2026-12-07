@@ -7,7 +7,7 @@ Pythagorean breaking, Heisenberg chain ring star complete graph -->
 **Status:** Tier 2 (computed)
 **Date:** April 13, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Script:** [cross_term_topology.py](../../simulations/cross_term_topology.py)
+**Script:** [cross_term_topology.py](../../simulations/mirror/cross_term_topology.py)
 **Output:** [cross_term_topology/](../../simulations/results/cross_term_topology/)
 **Depends on:**
 - [Primordial Qubit Algebra](PRIMORDIAL_QUBIT_ALGEBRA.md) (parent; this resolves "What to compute next" item 1)
@@ -211,7 +211,7 @@ set of bonds leaves it unchanged.
 
 | Component | Location |
 |-----------|----------|
-| Script | [simulations/cross_term_topology.py](../../simulations/cross_term_topology.py) |
+| Script | [simulations/mirror/cross_term_topology.py](../../simulations/mirror/cross_term_topology.py) |
 | Log | [simulations/results/cross_term_topology/cross_term_topology.txt](../../simulations/results/cross_term_topology/cross_term_topology.txt) |
 | Data | [simulations/results/cross_term_topology/cross_term_topology.json](../../simulations/results/cross_term_topology/cross_term_topology.json) |
 | Plot | [simulations/results/cross_term_topology/cross_term_topology.png](../../simulations/results/cross_term_topology/cross_term_topology.png) |

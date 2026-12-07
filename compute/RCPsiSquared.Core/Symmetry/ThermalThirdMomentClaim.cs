@@ -31,7 +31,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Live witness: <c>compute/RCPsiSquared.Diagnostics/Foundation/ThermalThirdMomentWitness.cs</c>,
 /// <c>inspect --root thirdmoment</c>, the generator built in exact Gaussian integers on its own road beside the
-/// registry's gate <c>simulations/thermal_third_moment.py</c>. F137 itself is not typed, so this claim has no typed
+/// registry's gate <c>simulations/mirror/thermal_third_moment.py</c>. F137 itself is not typed, so this claim has no typed
 /// parent. Adjacent, not parents: <see cref="MomentTowerPumpChannelClaim"/> (the arrow term is
 /// −(3/2)·4^N·slope₂, the second rung of the pump-slope law), <see cref="CorrelatedZDephasingPriceClaim"/>
 /// (F166's third moment under correlated Z dephasing, the twin with Tr(H²·Z_k·Z_l) where this one has

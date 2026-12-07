@@ -705,7 +705,7 @@ public sealed class BlockSpectrumWitness : IInspectable
                          "are the same label on conjugate operators: (0,1) here is (p_c, p_r) = (bra, ket) = " +
                          "|1-exc⟩⟨vac| and carries +i; D10:139's −2iJ𝓛 is the conjugate |vac⟩⟨1-exc|, which " +
                          "D10:112 ALSO calls (0,1); VacuumBlockReductionClaim writes L_(1,0); and " +
-                         "simulations/birth_canal_vacuum_block_verifier.py calls it (1,0). Before reading a sign " +
+                         "simulations/gamma/birth_canal_vacuum_block_verifier.py calls it (1,0). Before reading a sign " +
                          "conflict, separate the two axes: ORIENTATION flips i, and 𝓛 = D − A versus the bare " +
                          "hopping h differs on the DEGREE DIAGONAL only. VacuumBlockReduction's −iQ·h and this " +
                          "+i·(J/2)·𝓛 agree off the diagonal; the ZZ degree term is the whole difference, not a " +

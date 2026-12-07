@@ -126,7 +126,7 @@ with it the headline "eventual absorber for ALL primitive quantum channels."
 diagonal by a contractive transfer matrix - was a plausible story, not a
 derivation, and the conclusion it argued for is wrong.)
 
-**Counterexample (gate-verified from below, `simulations/review2_A5_subsystem.py`).**
+**Counterexample (gate-verified from below, `simulations/crossing/review2_A5_subsystem.py`).**
 The depolarize-toward-σ channel
 
 ```
@@ -269,7 +269,7 @@ At n_kraus=4 its fixed points sit at CΨ≈0.14–0.20, not 0; the next table
 characterizes that sampling artifact.)
 
 The "random fixed points" sweep is an **ensemble artifact**, not evidence for
-the general claim (verifier: `simulations/review2_A5_subsystem.py`):
+the general claim (verifier: `simulations/crossing/review2_A5_subsystem.py`):
 
 | Ensemble | N_tests | Max CΨ(ρ*) | Violations (> 1/4) |
 |----------|---------|-----------|--------------------|

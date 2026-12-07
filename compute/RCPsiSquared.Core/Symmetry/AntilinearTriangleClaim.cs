@@ -61,7 +61,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// signs, and the BFS closure |⟨R, D, 𝒦⟩| = 16 with 8 antilinear members on the 16-dim
 /// Pauli coefficient space. Mirrors the blocks of
 /// <c>simulations/antilinear_triangle.py</c>; the §6 qudit generalization (the Weyl-Heisenberg
-/// lattice) is verified in <c>simulations/qudit_mirror_group_family.py</c>.</para></summary>
+/// lattice) is verified in <c>simulations/mirror/qudit_mirror_group_family.py</c>.</para></summary>
 public sealed class AntilinearTriangleClaim : Claim
 {
     private const double Tol = 1e-12;
@@ -107,7 +107,7 @@ public sealed class AntilinearTriangleClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_ANTILINEAR_TRIANGLE.md + " +
                "simulations/antilinear_triangle.py + " +
-               "simulations/qudit_mirror_group_family.py")
+               "simulations/mirror/qudit_mirror_group_family.py")
     {
         MirrorGroup = mirrorGroup ?? throw new ArgumentNullException(nameof(mirrorGroup));
         F114 = f114 ?? throw new ArgumentNullException(nameof(f114));
@@ -156,7 +156,7 @@ public sealed class AntilinearTriangleClaim : Claim
         "involutions move the labels, so the sign becomes a reflection of the Z_d × Z_d lattice; " +
         "⟨Π_d, D⟩ (F121's Z_d ≀ Z₂) is that lattice's symmetry group. The antilinear double over " +
         "general d and the d → ∞ rotation circle are the open arc. " +
-        "Verified in simulations/qudit_mirror_group_family.py.";
+        "Verified in simulations/mirror/qudit_mirror_group_family.py.";
 
     public override string DisplayName =>
         "The antilinear triangle: θ, conj, † as one Klein four-group; five proofs, one engine";

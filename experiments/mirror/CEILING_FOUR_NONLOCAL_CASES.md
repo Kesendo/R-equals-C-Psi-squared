@@ -5,8 +5,8 @@ the 2 → 0 step, the last two route after all)
 **Status:** the routing is constructively verified; the arc is closed at zero. The pair this writeup
 narrowed the ceiling to turned out local on 2026-06-10: the period-4 golden router palindromizes both
 Z-middle cases ([the golden router ceiling proof](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md), F116).
-**Scripts:** [`simulations/ceiling_6to4_verification.py`](../../simulations/ceiling_6to4_verification.py)
-(the 6 → 4 step), [`simulations/ceiling_4to2_iheavy_local.py`](../../simulations/ceiling_4to2_iheavy_local.py)
+**Scripts:** [`simulations/mirror/ceiling_6to4_verification.py`](../../simulations/mirror/ceiling_6to4_verification.py)
+(the 6 → 4 step), [`simulations/mirror/ceiling_4to2_iheavy_local.py`](../../simulations/mirror/ceiling_4to2_iheavy_local.py)
 (the 4 → 2 step), [`simulations/ceiling_golden_router.py`](../../simulations/ceiling_golden_router.py)
 (the 2 → 0 step)
 
@@ -113,7 +113,7 @@ single-site X-field, whose Liouvillian spectrum {0, −2γ, −γ ± 2i} is a cl
 genuinely site-varying, different on each site). The product Q = ⊗_i M_i then palindromizes the whole
 chain at once, because the chain is just the commuting sum of pieces each M_i handles. The construction is
 explicit, it is N-independent, and it checks to machine precision (residual ~1e-14) at N=4, 5, and 6
-([`simulations/ceiling_4to2_iheavy_local.py`](../../simulations/ceiling_4to2_iheavy_local.py)). In C# the
+([`simulations/mirror/ceiling_4to2_iheavy_local.py`](../../simulations/mirror/ceiling_4to2_iheavy_local.py)). In C# the
 `SingleSiteField` strategy carries exactly this certificate.
 
 The 0.47 floor was therefore the floor of the wrong family. It is real for the uniform map (one M repeated
@@ -323,7 +323,7 @@ far side of it, inside the named continuous-periodic family, and the arc complet
 - The 2 → 0 step (the golden router, F116): [the golden router ceiling proof](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md), anchor [`simulations/ceiling_golden_router.py`](../../simulations/ceiling_golden_router.py)
 - Mechanism + classification: [the F103 proof §7.12](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) (the single-site transverse-field lemma)
 - The certifier + the Z-middle cases (NotCertified there: a per-term coverage gap, per the golden router proof): `compute/RCPsiSquared.Diagnostics/F87/PalindromeSoftCertifier.cs` (the `SingleSiteField` strategy), `PalindromeSoftCertifierClaim.cs`, `KBodyPalindromeRouting.cs`
-- The 4 → 2 verification: [`simulations/ceiling_4to2_iheavy_local.py`](../../simulations/ceiling_4to2_iheavy_local.py)
+- The 4 → 2 verification: [`simulations/mirror/ceiling_4to2_iheavy_local.py`](../../simulations/mirror/ceiling_4to2_iheavy_local.py)
 - The per-part certifier table: [`simulations/results/ceiling_parts_certify.md`](../../simulations/results/ceiling_parts_certify.md)
 - The isolated-soft-point tilt: [`simulations/ceiling_middle_tilt.py`](../../simulations/ceiling_middle_tilt.py) (regenerator), [data](../../simulations/results/ceiling_middle_tilt.tsv), [figure](../../simulations/results/ceiling_middle_tilt.png)
 - Related: [Softness Is N-Dependent](SOFTNESS_IS_N_DEPENDENT.md)

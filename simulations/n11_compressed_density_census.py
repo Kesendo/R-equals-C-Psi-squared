@@ -1,6 +1,6 @@
 """Measured census around the N=11 compressed-density proof (docs/proofs/PROOF_N11_COMPRESSED_DENSITY.md).
 
-The exact N=11 statements live in simulations/n11_compressed_density_gate.py (SymPy) and in the C#
+The exact N=11 statements live in simulations/spectral/n11_compressed_density_gate.py (SymPy) and in the C#
 witness CompressedDensityN11Witness (exact Q(sqrt2, sqrt3), all 55 rooms). This producer holds the
 float readings the proof quotes beyond that, each with its error model:
 

@@ -14,7 +14,7 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 /// primitives, applies the F94 sym3 expansion to ρ_0 = |0+0+⟩⟨0+0+|, partial-traces
 /// to pair (0, 2), and verifies the matrix elements against F94's asserted constants.
 ///
-/// <para>Mirrors the Python script <c>simulations/born_rule_tier1_derivation.py</c>
+/// <para>Mirrors the Python script <c>simulations/foundations/born_rule_tier1_derivation.py</c>
 /// and its enumeration sibling <c>born_rule_sym3_decomposition.py</c>, but as a
 /// self-contained C# test, no external Python dependency. Every quantity on this route is
 /// dyadic (amplitudes ½, bond weights ¼, Pauli entries ±1, ±i), so each product and each partial

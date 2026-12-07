@@ -1139,7 +1139,7 @@ public class TheodoliteTests
         // transfer matrix is four times that of the sx frame at the same rate. The damping's one arrow follows the
         // carried Z axis: I -> Z in the logical frame (real), I -> X in the Hadamard frame (real), I -> -Y in the sx
         // frame, the odd letter, so the trace feeds n_Y-odd weight at the rate of the lights. Z dephasing is a height
-        // in every one of these frames and moves nothing. The same numbers as simulations/reality_window_cube_frames.py
+        // in every one of these frames and moves nothing. The same numbers as simulations/hardware/reality_window_cube_frames.py
         // up to the arrow's sign: Rotated carries J to M J M^dagger, i.e. sx J sx^dagger, the inverse of the frame the
         // flight document writes (Ad_U^dagger P Ad_U), where the carried arrow is I -> +Y.
         var damping = Theodolite.Setting.Of(1, Array.Empty<(string, long)>(), new[] { (0, Lowering, 1L) });

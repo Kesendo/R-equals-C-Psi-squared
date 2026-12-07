@@ -7,7 +7,7 @@ and two qubits per chain, its own second-order exceptional point on the real γ 
 γ_crit(N) and K(N) open.
 **Date:** 2026-05-30
 **Authors:** Thomas Wicht, Claude (Opus 4.8)
-**Script:** [`simulations/f86_ep_through_the_clock.py`](../../simulations/f86_ep_through_the_clock.py)
+**Script:** [`simulations/spectral/f86_ep_through_the_clock.py`](../../simulations/spectral/f86_ep_through_the_clock.py)
 **Builds on / points at (does not modify):** [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md)
 (the EP, Q_EP = 2/g_eff, t_peak), the [F86 hub](../../docs/proofs/PROOF_F86_QPEAK.md),
 [the Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md) (the separate gain-loss system, whose threshold at two qubits per chain is generically its own EP2 on the real γ axis), the clock
@@ -83,7 +83,7 @@ bipartite-chirality map flagged.
 ## The EP is an event: the modes coalesce, and the memory crosses over
 
 The EP is not a smooth pass-through, it is a genuine singular event. Read the 2-level around it
-([`f86_ep_through_the_clock.py`](../../simulations/f86_ep_through_the_clock.py)):
+([`f86_ep_through_the_clock.py`](../../simulations/spectral/f86_ep_through_the_clock.py)):
 
 ```
   Q/Q_EP   angle(v0,v1)   Petermann K
@@ -193,7 +193,7 @@ either.
 
 ## Anchor
 
-- Script: [`f86_ep_through_the_clock.py`](../../simulations/f86_ep_through_the_clock.py) (the 2-level
+- Script: [`f86_ep_through_the_clock.py`](../../simulations/spectral/f86_ep_through_the_clock.py) (the 2-level
   EP read through the Takt/Rotation hands; Q_EP at g_eff ∈ {4/3, 0.8} → the 1.5 / 2.5 peaks; and
   the toy 2×2's EP as an event , eigenvector coalescence, Petermann divergence, and defectiveness
   (a Jordan block) at Q_EP, a property of the 2-level reduction, not of the full block on the real

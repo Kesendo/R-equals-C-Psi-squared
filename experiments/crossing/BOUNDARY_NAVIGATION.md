@@ -406,7 +406,7 @@ the formulas printed beside the table. A committed numerical cross-check
 is [cockpit_navigation.py](../../simulations/cockpit_navigation.py)
 (its Part B Bell+ row lands the crossing at t = 0.747, see
 [cockpit_navigation.txt](../../simulations/results/cockpit_navigation.txt)),
-and [subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py)
+and [subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py)
 reproduces the C-book crossings.
 
 Repository: https://github.com/Kesendo/R-equals-C-Psi-squared

@@ -4,7 +4,7 @@ namespace MirrorWorld;
 
 // The crack: the ring's wrap bond detuned to u*J, SOLVED rather than sampled (built 2026-09-01 beside
 // experiments/dynamics/THE_CRACKED_BELL.md, its section "The crack is exactly solvable", whose gate is stage E of
-// simulations/cracked_bell_gate.py;
+// simulations/dynamics/cracked_bell_gate.py;
 // registry F160, minted the same evening as an INDEX of that section and of the sibling paragraph in
 // experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md, not as a finding of its own). Since 2026-09-02 the law
 // has a proof, docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md (the determinant by Laplace, the curve, its

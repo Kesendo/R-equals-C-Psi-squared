@@ -195,12 +195,12 @@ So the closure sums agree at every δJ: C(b, δJ) = C(N−2−b, δJ). Every coe
 - Non-uniform coupling (J_b ≠ J_{N−2−b}): reflection symmetry of L_A lost
 - Non-uniform dephasing (γ_i ≠ γ_{N−1−i}): reflection symmetry of D lost
 - Initial states that are NOT reflection-symmetric in the sense above
-- Up-to-sign initial states (even-k ψ_k + vac) combined with a Hamiltonian that has [H, R] = 0 but no (−1)^n̂ symmetry: a uniform transverse field h · Σ_i X_i anticommutes with U site-wise, and the mirror identity fails at linear order in h (residual ~7·10⁻² at N = 4, h = 0.3, ψ₂ + vac), while exactly R-invariant states survive the same field at machine precision. Probe: [`simulations/c1_mirror_scope_probe.py`](../../simulations/c1_mirror_scope_probe.py)
+- Up-to-sign initial states (even-k ψ_k + vac) combined with a Hamiltonian that has [H, R] = 0 but no (−1)^n̂ symmetry: a uniform transverse field h · Σ_i X_i anticommutes with U site-wise, and the mirror identity fails at linear order in h (residual ~7·10⁻² at N = 4, h = 0.3, ψ₂ + vac), while exactly R-invariant states survive the same field at machine precision. Probe: [`simulations/mirror/c1_mirror_scope_probe.py`](../../simulations/mirror/c1_mirror_scope_probe.py)
 
 **Verified:**
 - N = 3, 4, 5, 6, ψ_1 + vac: residual < 2·10⁻⁹ (largest 1.32·10⁻⁹ at N = 6)
 - N = 4, 5, 6, ψ_2 + vac: residual < 5·10⁻¹⁰ (largest 4.22·10⁻¹⁰ at N = 6)
-- Source: [`simulations/eq021_obc_sine_basis.py`](../../simulations/eq021_obc_sine_basis.py), [`simulations/c1_veffect_scaling_small.py`](../../simulations/c1_veffect_scaling_small.py); scope boundary: [`simulations/c1_mirror_scope_probe.py`](../../simulations/c1_mirror_scope_probe.py)
+- Source: [`simulations/eq021_obc_sine_basis.py`](../../simulations/eq021_obc_sine_basis.py), [`simulations/c1_veffect_scaling_small.py`](../../simulations/c1_veffect_scaling_small.py); scope boundary: [`simulations/mirror/c1_mirror_scope_probe.py`](../../simulations/mirror/c1_mirror_scope_probe.py)
 
 ---
 

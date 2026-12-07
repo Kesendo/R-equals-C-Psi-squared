@@ -137,7 +137,7 @@ v2.2 for the billing cushion; it duplicated A1's detuning magnitude and decided
 nothing.)
 
 **Instruments (v2.5 status):** the Givens network compiler EXISTS and is certified
-machine-zero ([`f129_givens_compiler.py`](../../simulations/f129_givens_compiler.py):
+machine-zero ([`f129_givens_compiler.py`](../../simulations/hardware/f129_givens_compiler.py):
 per-arm column permutations put each arm's differing modes contiguous, so the cat
 costs 5/3/1 CX for A0/A1/A2; branch signs tracked from the column-permutation
 parity; circuit-vs-direct Slater < 6·10⁻¹⁵, full-chain fringe = M·ΔΦ exact); the
@@ -317,7 +317,7 @@ analytic bands stand, confirmed unchanged at the 7b gate.
 ### 7a RECORDED (2026-07-15, gate [`f129_ramsey_7a_gate.py`](../../simulations/f129_ramsey_7a_gate.py), seeds pinned in the gate)
 
 Full Aer simulation of the flown construction (per-arm compiled Givens networks,
-certified machine-zero noiselessly in [`f129_givens_compiler.py`](../../simulations/f129_givens_compiler.py));
+certified machine-zero noiselessly in [`f129_givens_compiler.py`](../../simulations/hardware/f129_givens_compiler.py));
 anchored noise model p₂ = 0.3 % + T1/T2* = 200/70 µs at Heron-era durations +
 1 % readout (corrected in-estimator) + coherent site-dependent NN ZZ
 ζᵢ = 3.8 kHz ± 30 % (pinned seed); transpiled CX count 234 at M = 8 = the budget

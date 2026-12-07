@@ -7,7 +7,7 @@ namespace MirrorWorldTests;
 // T_rev = pi*N/(4*delta*J) + O(delta) -- the crack's O(delta) reflection accumulated over round trips.
 // The circulation I(t) = sum_a Im rho[a, a+1 mod N]; R(t) = I(t)/I(0), 1 launched, -1 reversed.
 // Pins computed by exact superoperator expm on the same Haken-Strobl block. Every one of them is
-// now reproduced by the committed gates simulations/cracked_bell_gate.py (stages D, D5) and
+// now reproduced by the committed gates simulations/dynamics/cracked_bell_gate.py (stages D, D5) and
 // simulations/ring_renewal_current.py (2026-09-01): N=8, m=1, delta=0.15 -- gamma=0: T_zero=20.295, T_rev=40.6861 (the refined minimiser; a dt=0.02 grid reads 40.68),
 // depth=-0.999949;
 // gamma=0.01: T_zero=19.347, depth=-0.2752; gamma=0.05: T_zero=16.477. On THIS block the clock is

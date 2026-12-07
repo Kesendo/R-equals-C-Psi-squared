@@ -213,7 +213,7 @@ No reality assumption is used: H^T = H* holds for *every* Hermitian H (real
 symmetric H is the special case H* = H). Complex Hermitian Hamiltonians,
 Dzyaloshinskii-Moriya, transverse/Y terms, magnetic flux, are fully covered.
 Checked against a random complex Hermitian H in
-[`simulations/popcount_identity_h_independence.py`](../../simulations/popcount_identity_h_independence.py):
+[`simulations/spectral/popcount_identity_h_independence.py`](../../simulations/spectral/popcount_identity_h_independence.py):
 the decisive number is that Herm(L) = (L+L†)/2 is the *same* pure Z-dephasing
 dissipator for it and for the Hückel H, difference exactly 0.
 
@@ -355,7 +355,7 @@ q). For a popcount-conserving H that commutes with X^⊗N, the F1 palindrome
 survives between each block (p, q) and its Π image (q, N − p), Π(|A⟩⟨B|) = |B⟩⟨Ā|, each pair about
 a centre of its own
 ([The Mirror under a Shared Field](../../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md), checked in
-[`mirror_under_shared_field.py`](../../simulations/mirror_under_shared_field.py)). The
+[`mirror_under_shared_field.py`](../../simulations/mirror/mirror_under_shared_field.py)). The
 Hermitian part of a local dissipator such as amplitude damping is diagonal in
 the product of its per-site eigenbases, and Re λ is the weighted mean of each product element's summed
 per-site Hermitian eigenvalues, which for σ⁻ alone are (−1 ± √2)γ_T1/2 and −γ_T1/2 twice, one of them
@@ -365,7 +365,7 @@ eigenmodes mix excitation sectors, the correction F82/F84 above. Jumps
 the Pauli Z of the frame turned 45° about y, where the theorem holds with the
 light counted in the rotated letters. Each of these cases, and the correlated
 jumps above, is checked in
-[`simulations/absorption_ladder_regimes.py`](../../simulations/absorption_ladder_regimes.py).
+[`simulations/spectral/absorption_ladder_regimes.py`](../../simulations/spectral/absorption_ladder_regimes.py).
 
 ### Extensions
 
@@ -450,7 +450,7 @@ read "4" at d=2, and they must not be interchanged. The **rung-2 four** is
 2γ·2, the second rung of the §6 ladder and the centre of the HD=(1,3) palindrome
 pair, (2γ+6γ)/2 = 4γ. It is Hamming-indexed, and it splits per site: |00⟩⟨11| is an exact N=2 eigenmode of the
 XY-chain Liouvillian at rate −2(γ₁+γ₂), residual 0.0
-([`simulations/at_rung2_per_site_split.py`](../../simulations/at_rung2_per_site_split.py)).
+([`simulations/spectral/at_rung2_per_site_split.py`](../../simulations/spectral/at_rung2_per_site_split.py)).
 t_peak = 1/(4γ₀)
 ([`TPeakLaw`](../../compute/RCPsiSquared.Core/F86/TPeakLaw.cs)) is this object. The
 **doubled rung-1 rate** reads 4γ₀ as well: where a squared modulus decays and its
@@ -462,7 +462,7 @@ rate for decaying squared moduli, the discriminant four for squared half-gaps,
 never interchangeably. The full qudit sorting of the
 fours, with the F121 cap and the F122 ceiling, belongs to those claims rather
 than to this ladder; see
-[`simulations/qudit_g2_split.py`](../../simulations/qudit_g2_split.py).
+[`simulations/spectral/qudit_g2_split.py`](../../simulations/spectral/qudit_g2_split.py).
 
 ---
 
@@ -540,7 +540,7 @@ and with nothing in it registered
 **The regime map.** Where each corollary of §4 holds, and where it stops, is a
 separate question from the identity itself, and every number §4 quotes about it
 is asserted in
-[`simulations/absorption_ladder_regimes.py`](../../simulations/absorption_ladder_regimes.py):
+[`simulations/spectral/absorption_ladder_regimes.py`](../../simulations/spectral/absorption_ladder_regimes.py):
 the N=3 ladder with multiplicities, the J-dependence of the two fractional
 rates, the two gap regimes, the palindromic band erosion at N=5, the kernel
 dimension against the {I,Z} sector size, the per-coherence residuals, and the
@@ -1122,7 +1122,7 @@ the qutrit included, none of the three keeps it
 - Proof: this document
 - Numerical verification: [Absorption Theorem Discovery](../../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 - Simulation: [`simulations/absorption_theorem_discovery.py`](../../simulations/absorption_theorem_discovery.py)
-- Regime map for Section 4: [`simulations/absorption_ladder_regimes.py`](../../simulations/absorption_ladder_regimes.py)
+- Regime map for Section 4: [`simulations/spectral/absorption_ladder_regimes.py`](../../simulations/spectral/absorption_ladder_regimes.py)
 - Palindromic sum rule: [Standing Waves](../../experiments/mirror/FACTOR_TWO_STANDING_WAVES.md)
 - Weight swap: [Light and Lens](../../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)
 - Spectral formulas: [Analytical Formulas](../ANALYTICAL_FORMULAS.md) (Formulas 3, 8, 33, D6)

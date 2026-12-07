@@ -3218,7 +3218,7 @@ own EPs at Q ≈ 30 (C at J·dt = 0.15) and Q ≈ 21 (C′), the binding margin
 at the flown Q = 10 being C′'s factor of two. Three objects, one word,
 and the flown point is clear of all three.
 
-The verification is `simulations/corner_beat_exceptional_verify.py`.
+The verification is `simulations/hardware/corner_beat_exceptional_verify.py`.
 
 **THREE DEAD LEVERS, recorded so nobody re-derives them.**
 

@@ -39,7 +39,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md</c> +
 /// <c>simulations/qutrit_partial_palindrome.py</c> +
-/// <c>simulations/qudit_product_mirror_cap.py</c>.</para></summary>
+/// <c>simulations/mirror/qudit_product_mirror_cap.py</c>.</para></summary>
 public sealed class QuditPartialPalindromeWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

@@ -4,7 +4,7 @@ using MirrorWorld;
 namespace MirrorWorldTests;
 
 // From-below guard for the letter cube (adopted 2026-10-14 from docs/THE_ONE_SQUARE.md §7; the Python gates
-// simulations/diagonal_square_gate.py S8, S9(e)). The numbers are judged by second routes: letters counted one by
+// simulations/mirror/diagonal_square_gate.py S8, S9(e)). The numbers are judged by second routes: letters counted one by
 // one, the tetrahedron's inequalities, PauliString.Multiply's phases, dense 2^N matrices built letter by letter here,
 // the letter map of R and MirrorGroup's R; where a check chains two of LetterCube's own readings it says so.
 public class LetterCubeTests

@@ -34,8 +34,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// AT-locked count = ⌊N_block/2⌋ for F_a per F89PathKAtLockMechanismClaim, plus
 /// matching F_b structure to be derived.</para>
 ///
-/// <para>Anchors: <c>simulations/f89_path4_path5_at_lock_scan.py</c> (despite name,
-/// loop covers k = 3..6 inclusive) + <c>simulations/f89_path6_at_locked_amplitude_symbolic.py</c>,
+/// <para>Anchors: <c>simulations/spectral/f89_path4_path5_at_lock_scan.py</c> (despite name,
+/// loop covers k = 3..6 inclusive) + <c>simulations/spectral/f89_path6_at_locked_amplitude_symbolic.py</c>,
 /// <c>experiments/spectral/F89_PATH_K_GALOIS.md</c> § "Computing the path-3..6 Galois groups live".</para></summary>
 public sealed class F89PathKHbMixedDegreesClaim : Claim
 {
@@ -108,8 +108,8 @@ public sealed class F89PathKHbMixedDegreesClaim : Claim
         : base("F89 path-k H_B-mixed sub-factor degrees: {8, 18, 32, 53} for paths {3, 4, 5, 6} (Tier 1 candidate; switch-statement enumeration, general-k closed form open). Each F_d is irreducible over Q(i)(q) with Galois group the full S_d (non-solvable) — Tier-1 derived, closing the prior conjecture",
                Tier.Tier1Candidate,
                "experiments/spectral/F89_PATH_K_GALOIS.md + " +
-               "simulations/f89_path4_path5_at_lock_scan.py (despite name, loop covers k=3..6 inclusive) + " +
-               "simulations/f89_path6_at_locked_amplitude_symbolic.py + " +
+               "simulations/spectral/f89_path4_path5_at_lock_scan.py (despite name, loop covers k=3..6 inclusive) + " +
+               "simulations/spectral/f89_path6_at_locked_amplitude_symbolic.py + " +
                "simulations/f89_pathk_galois.py (Gal F_d = S_d, path-4/5/6) + " +
                "compute/RCPsiSquared.Core/Symmetry/F89TopologyOrbitClosure.cs")
     {

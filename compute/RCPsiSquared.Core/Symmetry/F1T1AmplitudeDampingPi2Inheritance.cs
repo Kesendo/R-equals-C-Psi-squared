@@ -66,7 +66,7 @@ public sealed class F1T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
     /// (X and Y differ in bit_b), so the T1 dissipator is intrinsically
     /// bit_b-axis content; its bit_a-mixing is identically zero (the bilinear
     /// sandwich cancels the jumps' bit_a parity, off-block exactly 0,
-    /// simulations/direct_sum_scope_probe.py), so there is nothing on the
+    /// simulations/mirror/direct_sum_scope_probe.py), so there is nothing on the
     /// bit_a axis to quantify. See <see cref="BitATwinStatus"/>.</summary>
     public Claim? BitATwin => null;
 

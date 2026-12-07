@@ -204,7 +204,7 @@ On the diagonal, the V-Effect break observed at N=3 in the cases with XX or ZZ o
 
 ## Where the theorem stops
 
-Three limits, each computed exactly in the Pauli-string basis (unit couplings; the field at N = 3, 4, 5, the off-diagonal blocks at N = 3, 4, the one-letter terms at N = 3; [`veffect_residual_all_blocks.py`](../../simulations/veffect_residual_all_blocks.py)). The second was already read in [the V-Effect palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md), whose cross blocks w = 0↔2 and 1↔3 fire.
+Three limits, each computed exactly in the Pauli-string basis (unit couplings; the field at N = 3, 4, 5, the off-diagonal blocks at N = 3, 4, the one-letter terms at N = 3; [`veffect_residual_all_blocks.py`](../../simulations/mirror/veffect_residual_all_blocks.py)). The second was already read in [the V-Effect palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md), whose cross blocks w = 0↔2 and 1↔3 fire.
 
 1. **A single-site Z field breaks both extreme blocks.** It is an I/Z term with one Z, so it anticommutes with every all-transverse string and Lemma 2' fails: a unit field on one site gives ‖M|(w=0)‖ = ‖M|(w=N)‖ = 4√2, 8, 8√2 at N = 3, 4, 5. A single-site X field breaks nothing; it leaves M = 0 everywhere.
 2. **The off-diagonal blocks are not protected.** The theorem is about the diagonal blocks (w=0, w=0) and (w=N, w=N). A block that joins w=0 or w=N to another weight can carry the breaking: XX on bond (0,1) with XY on bond (1,2) gives ‖M‖ = 4√2 on the blocks (0,2), (2,0), (1,3) and (3,1) at N = 3, and at N = 4 it reaches (0,2) and (2,4) and their transposes with norm 8.

@@ -11,11 +11,11 @@ coprime polynomial pairs in GF(2)[x], with a convolutional cancellation on top),
 **Builds on:** [F115 / ANALYTICAL_FORMULAS.md](../../docs/ANALYTICAL_FORMULAS.md) (the windowed-hardness GF(2)[x]
 theory), [PROOF_F103 §7.7-§7.9](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md), and the lens of
 [ZERO_IS_THE_MIRROR.md](../../hypotheses/ZERO_IS_THE_MIRROR.md) (x=1 = the mirror / DC / Perron point).
-**Scripts:** [`simulations/f87_middle_distribution.py`](../../simulations/f87_middle_distribution.py),
-[`simulations/f87_oddweight_filtration.py`](../../simulations/f87_oddweight_filtration.py),
-[`simulations/f87_per_delta_saturated.py`](../../simulations/f87_per_delta_saturated.py) (the bucket-count
+**Scripts:** [`simulations/mirror/f87_middle_distribution.py`](../../simulations/mirror/f87_middle_distribution.py),
+[`simulations/mirror/f87_oddweight_filtration.py`](../../simulations/mirror/f87_oddweight_filtration.py),
+[`simulations/mirror/f87_per_delta_saturated.py`](../../simulations/mirror/f87_per_delta_saturated.py) (the bucket-count
 derivation + the per-size table),
-[`simulations/f87_size_cells.py`](../../simulations/f87_size_cells.py) (the per-size kernel: floor, monomial
+[`simulations/mirror/f87_size_cells.py`](../../simulations/mirror/f87_size_cells.py) (the per-size kernel: floor, monomial
 column, repunit ceiling, the located hard core).
 
 ---

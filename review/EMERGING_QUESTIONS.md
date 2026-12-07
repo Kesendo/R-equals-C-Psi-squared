@@ -168,7 +168,7 @@ The relative orthogonality ||{L_H, L_Dc}|| / (||L_H|| * ||L_Dc||) is topology-in
 ## EQ-012
 
 **Date:** 2026-04-13
-**Source:** Anisotropy scan during cross-term formula investigation (simulations/cross_term_anisotropy.py)
+**Source:** Anisotropy scan during cross-term formula investigation (simulations/mirror/cross_term_anisotropy.py)
 
 The cross-term formula R(N) = √((N-2)/(N×4^(N-1))) holds for all shadow-balanced couplings (both bond Paulis in {X,Y} or both Z), but breaks for shadow-crossing couplings like X_iZ_j (R(3) = 0.2041 instead of 0.1443). Is there a modified formula for shadow-crossing couplings? If so, it involves additional bond-site variance beyond N-2. The shadow-crossing case may have its own closed form, or it may depend on coupling details.
 
@@ -601,7 +601,7 @@ Triple-Dicke families lift FAR above F69's 0.32 at every N. The best triple at e
 
 ### EQ-016 sub-question closed 2026-04-27: central-triple cpsi(N) is sextic-asymptotic
 
-**Source:** [eq016_central_triple_asymptotics.py](../simulations/eq016_central_triple_asymptotics.py), [eq016_central_triple_n_infinity.py](../simulations/eq016_central_triple_n_infinity.py).
+**Source:** [eq016_central_triple_asymptotics.py](../simulations/crossing/eq016_central_triple_asymptotics.py), [eq016_central_triple_n_infinity.py](../simulations/crossing/eq016_central_triple_n_infinity.py).
 
 The central-Dicke-triple max pair-CΨ has the asymptotic form
 
@@ -1618,7 +1618,7 @@ Cross-machine consistency check: the Marrakesh XY+YX measurement at t=0.8 today 
 
 Scripts:
 - Hardware: `experiments/ibm_quantum_tomography/run_lebensader_cusp.py`, `run_iy_yi_completion.py`
-- Post-process: `simulations/t1_hardware_lebensader_postprocess.py`
+- Post-process: `simulations/hardware/t1_hardware_lebensader_postprocess.py`
 
 **Retrospective hardware verification ([t1_prediction_vs_hardware.py](../simulations/t1_prediction_vs_hardware.py)):**
 

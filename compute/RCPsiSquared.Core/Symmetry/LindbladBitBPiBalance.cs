@@ -35,7 +35,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para><b>F87 orthogonality (derived 2026-06-10)</b>: F87 (dissipator-resonance
 /// trichotomy) and F112 are orthogonal axes on the shared bit_b Z₂-grading of the
 /// Pauli group, derived in three parts (previously empirical at N=3 via
-/// `simulations/polarity_probe_f87_connection.py`): (a) scope inclusion: every F87
+/// `simulations/mirror/polarity_probe_f87_connection.py`): (a) scope inclusion: every F87
 /// input (Hermitian Pauli H + pure Z-dephasing, single-Pauli c = Z_l hence trivially
 /// bit_b-homogeneous) satisfies this Claim's hypotheses, so the F112 asymmetry is
 /// identically zero on F87's entire domain, all three trichotomy classes; (b) mechanism
@@ -280,8 +280,8 @@ public sealed class LindbladBitBPiBalance : Claim, IZ2AxisClaim
                "docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md + " +
                "docs/proofs/PROOF_F112_CROSS_DEPHASE_VIA_KLEIN_V4.md + " +
                "simulations/framework/diagnostics/polarity_coordinates.py + " +
-               "simulations/polarity_proof_verify.py + simulations/polarity_step5_stress.py + " +
-               "simulations/polarity_probe_f87_connection.py + " +
+               "simulations/mirror/polarity_proof_verify.py + simulations/mirror/polarity_step5_stress.py + " +
+               "simulations/mirror/polarity_probe_f87_connection.py + " +
                "simulations/f112_f87_orthogonality.py + " +
                "simulations/f112_universal_n_proof_verify.py")
     {

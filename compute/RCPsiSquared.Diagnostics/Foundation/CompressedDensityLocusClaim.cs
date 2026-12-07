@@ -54,7 +54,7 @@ public sealed class CompressedDensityLocusClaim : Claim
             Tier.Tier1Derived,
             "docs/ANALYTICAL_FORMULAS.md F154 + docs/proofs/PROOF_MIXED_SPACE_REFLECTION_LAW.md " +
             "+ docs/proofs/PROOF_N11_COMPRESSED_DENSITY.md + " +
-            "simulations/n11_compressed_density_gate.py + " +
+            "simulations/spectral/n11_compressed_density_gate.py + " +
             "compute/RCPsiSquared.Diagnostics/Foundation/CompressedDensityN11Witness.cs " +
             "(inspect --root compresseddensity)")
     {

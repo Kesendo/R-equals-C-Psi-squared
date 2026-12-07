@@ -371,7 +371,7 @@ interpretation and scope. Reproduce the manifest and all PNG/SVG pairs with:
 
 ```powershell
 dotnet run --project compute/RCPsiSquared.Cli -c Release -- route-b-n6-atlas --out simulations/results/route_b_a2_n6_atlas.json
-python simulations/route_b_a2_n6_atlas.py --manifest simulations/results/route_b_a2_n6_atlas.json --out-dir visualizations
+python simulations/spectral/route_b_a2_n6_atlas.py --manifest simulations/results/route_b_a2_n6_atlas.json --out-dir visualizations
 ```
 
 ## The Atmosphere: Its Price, and What It Cannot Tell Apart

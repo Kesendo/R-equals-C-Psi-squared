@@ -105,7 +105,7 @@ with its conditions (every bond nonzero and every site dephased; a zero bond
 raises it). It is checked exactly, with multiplicity N+1 and no Jordan blocks,
 for the Heisenberg and XY chains at non-uniform rates and for XXZ on the
 complete graph with random couplings and anisotropies, N = 2..4
-([`xor_verify.py`](../../simulations/xor_verify.py)). Their palindromic
+([`xor_verify.py`](../../simulations/spectral/xor_verify.py)). Their palindromic
 partners are the steady states at λ = 0: the XOR sector is the far end of the
 axis, ker(L + 2Σγ), not its centre, and the equal count of the two ends is the
 palindrome itself ([F158](../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) §(f2)).
@@ -241,7 +241,7 @@ invariant measure of "excites", not a right-eigenvector coefficient.
 
 | Script | What it computes |
 |--------|-----------------|
-| [`xor_verify.py`](../../simulations/xor_verify.py) | Exact: left and right eigenvector residuals 0.0 on chain, ring, star and complete graphs (N = 2..5); multiplicity N+1, semisimple, by GF(p) ranks on chains and the complete graph (N = 2..4); GHZ/W shares in Fractions; the field and DM controls |
+| [`xor_verify.py`](../../simulations/spectral/xor_verify.py) | Exact: left and right eigenvector residuals 0.0 on chain, ring, star and complete graphs (N = 2..5); multiplicity N+1, semisimple, by GF(p) ranks on chains and the complete graph (N = 2..4); GHZ/W shares in Fractions; the field and DM controls |
 | [`f22_operator_charge.py`](../../simulations/f22_operator_charge.py) | F22's operator-level dephasing charge |
 | xor_detector.py, xor_detector_v2.py, xor_detector_v3.py, xor_non_heisenberg_v2.py | March producers of the retired coordinate readings |
 

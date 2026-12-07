@@ -4,7 +4,7 @@
 **Status:** Tier 2 (numerical inheritance, N = 1..6) for carbon and water: the carbon split is grounded in the Tier-1 [Absorption Theorem](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md), the water reading is a Tier-3 translation. The neural network is not an inheritance: its split is [F36](../../docs/ANALYTICAL_FORMULAS.md#f36-neural-palindrome-condition-tier-1-derived-algebra)'s pairing with a closed form (Tier 1 algebra, see its section).
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Builds on:** [Absorption Theorem](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md), [Painter Alternation NMR Bridge](../../docs/carbon/PAINTER_ALTERNATION_NMR_BRIDGE.md), [The View Onto the Memory](../../reflections/THE_VIEW_ONTO_THE_MEMORY.md)
-**Verification:** [`carbon_painter_t2_sweep.py`](../../simulations/carbon_painter_t2_sweep.py), [`neural/neural_flavor_rule.py`](../../simulations/neural/neural_flavor_rule.py), [`neural/flavor_split_is_f36.py`](../../simulations/neural/flavor_split_is_f36.py)
+**Verification:** [`carbon_painter_t2_sweep.py`](../../simulations/substrates/carbon_painter_t2_sweep.py), [`neural/neural_flavor_rule.py`](../../simulations/neural/neural_flavor_rule.py), [`neural/flavor_split_is_f36.py`](../../simulations/neural/flavor_split_is_f36.py)
 
 ---
 
@@ -186,7 +186,7 @@ is reading, and gives the same answer either way.
 
 ```bash
 # Carbon ring sweep (default: ring, Y-field, N=4,5)
-python simulations/carbon_painter_t2_sweep.py
+python simulations/substrates/carbon_painter_t2_sweep.py
 
 # Neural: the split is F36's pairing, closed form, on the producer's own generator
 python simulations/neural/flavor_split_is_f36.py
@@ -194,11 +194,11 @@ python simulations/neural/neural_flavor_rule.py --gamma-e 1.0 --gamma-i 1.0 --N 
     --output simulations/results/neural_flavor_rule_equal_gamma_control.txt   # the equal-leak control
 
 # Benzene (N=6) ring
-python simulations/carbon_painter_t2_sweep.py --N 6 --gamma 1.0 --h-y 0.5 \
+python simulations/substrates/carbon_painter_t2_sweep.py --N 6 --gamma 1.0 --h-y 0.5 \
     --output simulations/results/carbon_painter_t2_sweep_n6_ring_g1.txt
 
 # Water proton wire (chain, X-field) and single hydrogen bond
-python simulations/carbon_painter_t2_sweep.py --topology chain --field-axis X \
+python simulations/substrates/carbon_painter_t2_sweep.py --topology chain --field-axis X \
     --N 2,3,4,5 --h-y 0.5 --gamma 1.0 \
     --output simulations/results/water_proton_wire_t2_flavor_sweep.txt
 

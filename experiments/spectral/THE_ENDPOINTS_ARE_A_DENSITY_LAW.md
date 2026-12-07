@@ -30,8 +30,8 @@ mirror-even and this note's theorem holds; there the compression is
 [PROOF_R90_FROZEN_DIVISOR](../../docs/proofs/PROOF_R90_FROZEN_DIVISOR.md) Lemma 5), and the lower end
 is [F140](../../docs/ANALYTICAL_FORMULAS.md#f140)'s frozen root at every coupling.
 
-Gate: `simulations/high_q_selection_gate.py`'s sibling
-[`simulations/endpoint_density_gate.py`](../../simulations/endpoint_density_gate.py),
+Gate: `simulations/spectral/high_q_selection_gate.py`'s sibling
+[`simulations/spectral/endpoint_density_gate.py`](../../simulations/spectral/endpoint_density_gate.py),
 writing `simulations/results/endpoint_density_gate.txt`, VERDICT last line, all green
 2026-08-15. Every number quoted here is from that gate or from a named committed
 predecessor. Registered 2026-08-15: the saturation law is
@@ -170,7 +170,7 @@ exist at all. Derived
 the same day, and sharpened: EVERY comp(N_l) separately is parity-block-diagonal,
 a free-fermion pair-sum selection rule on the M = 9 comb
 ([PROOF_MIXED_SPACE_REFLECTION_LAW](../../docs/proofs/PROOF_MIXED_SPACE_REFLECTION_LAW.md),
-gate `simulations/mixed_space_reflection_gate.py`); the generic contrast stays
+gate `simulations/spectral/mixed_space_reflection_gate.py`); the generic contrast stays
 free because a generic diagonal is multi-body, outside the one-body reach the
 selection rule governs.
 
@@ -185,7 +185,7 @@ Since 2026-08-15 the law is DERIVED, in two layers (an S_N orbit-sum line T_s in
 every Ω_s with the law as an integer double count, plus the chain's three enhanced
 one-magnon corner rows via the complementary cosine density pairing):
 [PROOF_UNIFORM_LAW](../../docs/proofs/PROOF_UNIFORM_LAW.md), gate
-`simulations/uniform_law_gate.py` (full-block census at N = 5..8).
+`simulations/spectral/uniform_law_gate.py` (full-block census at N = 5..8).
 
 **Where the reflection law breaks, the parity census says why.** At Δ = 1, N = 6
 every eigenspace that breaks C_l = 0 is MIXED, and every scalar one sits at the floor
@@ -352,7 +352,7 @@ the next file and reproduction command.
 
 ## The gate
 
-`simulations/endpoint_density_gate.py`, five sections. (A) the parity census and
+`simulations/spectral/endpoint_density_gate.py`, five sections. (A) the parity census and
 theorem layer (30 case rows over N = 4..8, one vacuous), scalar-side residuals
 gated per eigenspace against res ≤ 64·eps·‖A‖/gap in the spectral norm (a
 max-entry residual would depend on LAPACK's arbitrary basis inside a degenerate

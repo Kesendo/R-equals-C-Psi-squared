@@ -27,7 +27,7 @@ public class F1DepolResidualClosedFormTests
     }
 
     [Theory]
-    // Uniform γ = 0.1, mirrors simulations/f1_depol_residual_verify.py section 2 numerics
+    // Uniform γ = 0.1, mirrors simulations/mirror/f1_depol_residual_verify.py section 2 numerics
     // (machine-precision match against the Python framework's palindrome_residual at N=2..5).
     // 4^(N−1) · 0.01 · (16/9)·N.
     [InlineData(2, 0.1, 0.1422222222)]

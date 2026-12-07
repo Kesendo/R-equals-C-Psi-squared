@@ -18,7 +18,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// is the set of positive roots of the P_p ("The count at exceptional couplings").
 ///
 /// <para><b>What is recomputed, and on which road.</b> The Python gate
-/// (<c>simulations/f50_exceptional_couplings.py</c>) builds the blocks by hand and takes sympy's
+/// (<c>simulations/spectral/f50_exceptional_couplings.py</c>) builds the blocks by hand and takes sympy's
 /// determinant over ℤ[i][γ]. This witness deliberately walks the other road: the Hamiltonian is the
 /// repo's <see cref="PauliHamiltonian.Bilinear"/> in the PAULI book (H = J·Σ(XX+YY+ZZ), J = 1, so γ/J is
 /// the gate's unit; the spin book's J is four times this), the blocks are

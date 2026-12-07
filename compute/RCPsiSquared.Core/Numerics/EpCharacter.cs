@@ -50,7 +50,7 @@ namespace RCPsiSquared.Core.Numerics;
 /// max(1e-6·σ_max, 1e-7·max(‖A‖₂, 1)) reads geo = alg and so Diabolic (the XXZ certifier's resolution paragraph
 /// gives the N=7 case, Δ below about 1.5e-7).</para>
 ///
-/// <para>Port of the artifact-free machinery in <c>simulations/review_f86a_diabolic_vs_defective.py</c>
+/// <para>Port of the artifact-free machinery in <c>simulations/spectral/review_f86a_diabolic_vs_defective.py</c>
 /// and <c>simulations/review_coherence_horizon_ep.py</c>; the live lab is
 /// <c>EpCharacterWitness</c> (<c>inspect --root epcharacter</c>).</para></summary>
 public static class EpCharacter

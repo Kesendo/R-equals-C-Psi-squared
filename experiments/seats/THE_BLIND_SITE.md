@@ -209,7 +209,7 @@ The Hamiltonian is **Heisenberg**, Σ_bonds J(XX + YY + ZZ), carrying the ZZ
 degree diagonal, so h_SE = (N−1)J·Id − 2J·𝓛 and the modes are Neumann at
 modulus N. It is *not* the XY h_SE of F2b at modulus N+1, which is what
 `compute/MirrorWorld/Cone.cs` builds (`hop[a,b] = j`, nothing ever written to
-`hop[a,a]`) and what `simulations/cone_defect_arrival.py` builds; the latter
+`hop[a,a]`) and what `simulations/dynamics/cone_defect_arrival.py` builds; the latter
 also damps with a single uniform scalar and so cannot express single-site
 dephasing at all.
 
@@ -547,7 +547,7 @@ is not spent, and the block statement holds at every graph and every profile, on
 the Heisenberg book and the XY one alike, where the divisor law does not.
 
 Two conventions, neither of which moves a rate.
-[`f64_topology_scan.py`](../../simulations/f64_topology_scan.py) writes the generator
+[`f64_topology_scan.py`](../../simulations/spectral/f64_topology_scan.py) writes the generator
 as −i·H₁ − 2γ·P_j and
 [EQ-015 in EMERGING_QUESTIONS](../../review/EMERGING_QUESTIONS.md#eq-015) writes
 +i·H₁ − 2γ·P_j; as the paragraph above says, that sign does not touch Re λ, and

@@ -1314,7 +1314,7 @@ if (args.Length > 0 && args[0] == "sorting")
     var sorting = new OrderSorting(sworld, sn);
 
     Console.WriteLine("the mirror's order-sorting law (F131 Theorem A, adopted 2026-07-16)");
-    Console.WriteLine($"  source docs/proofs/PROOF_MIRROR_ORDER_SORTING.md + gate simulations/mirror_order_sorting.py; N={sn}");
+    Console.WriteLine($"  source docs/proofs/PROOF_MIRROR_ORDER_SORTING.md + gate simulations/mirror/mirror_order_sorting.py; N={sn}");
     Console.WriteLine("  a mirror does not throw information away, it sorts it: for an R-odd scan direction");
     Console.WriteLine("  (sigma_eff = -1) and an operator-R-even preparation, <O>(t) = q * <O>(-t) at every time.");
     Console.WriteLine();
@@ -2010,7 +2010,7 @@ if (args.Length > 0 && args[0] == "crack")
     var kcomb = new Cyclotomy();
     var kcrack = new Crack(kcomb, kn, kp, kq);
     Console.WriteLine($"the crack: ring N={kn}, wrap bond detuned to u*J, u = {kcrack.UNum}/{kcrack.UDen} = {kcrack.U} (u<1 weakens, the crack; u>1 strengthens, the walk-time knob; a decimal u is read to five places, so 1.000001 is the ring and 1e-6 the open chain here, p/q is exact)");
-    Console.WriteLine("  source experiments/dynamics/THE_CRACKED_BELL.md section E, registry F160; gate simulations/cracked_bell_gate.py stage E");
+    Console.WriteLine("  source experiments/dynamics/THE_CRACKED_BELL.md section E, registry F160; gate simulations/dynamics/cracked_bell_gate.py stage E");
     Console.WriteLine("  G(k) = (1-u^2) sin(Nk) cos k + [(1+u^2) cos(Nk) - 2u] sin k = sin((N+1)k) - u^2 sin((N-1)k) - 2u sin k;  E = 2J cos k");
     Console.WriteLine("  det(x I - H) = U_N(x/2) - u^2 U_{N-2}(x/2) - 2u  (Chebyshev U, x = 2 cos k): the identity met EXACTLY, integer coefficients");
     Console.WriteLine();

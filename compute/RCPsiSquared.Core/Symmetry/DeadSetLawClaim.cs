@@ -63,7 +63,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// against the collapsed rule for BOTH preps (population 15/63, coherence 35/63,
 /// first-firing k ≤ 6, relative threshold); and the zz fence (with interaction the gauge
 /// no longer flips H, O(1) rejection). Mirrors the committed gate
-/// simulations/lattice_dead_set_rule.py (21 checks, which adds N = 4..6, the N = 6
+/// simulations/mirror/lattice_dead_set_rule.py (21 checks, which adds N = 4..6, the N = 6
 /// divergence, and the binomial anatomy).</para>
 ///
 /// <para><b>Layer note:</b> cross-axis structural, deliberately NOT an
@@ -117,7 +117,7 @@ public sealed class DeadSetLawClaim : Claim
                "free-world fence. Tier1Derived (the necessity face; every ingredient owned)",
                Tier.Tier1Derived,
                "experiments/mirror/LATTICE_DEAD_SET_RULE.md (owner: the three-layer discovery + the collapse) + " +
-               "simulations/lattice_dead_set_rule.py (gate, 21 checks incl. the N = 6 divergence " +
+               "simulations/mirror/lattice_dead_set_rule.py (gate, 21 checks incl. the N = 6 divergence " +
                "2047-vs-1055 and the binomial anatomy) + " +
                "docs/ANALYTICAL_FORMULAS.md (F132, minted 2026-07-16)")
     {

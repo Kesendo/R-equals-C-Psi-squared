@@ -317,7 +317,7 @@ def check_13():
     """One Bell+ trajectory, three CPsi books, three crossing doses.
 
     f = e^(-4 gamma t); concurrence book f^2/3, purity book f(1+f^2)/6, constant
-    book f/3 (simulations/subsystem_crossing_pairs.py:18-23). The dephased Bell+
+    book f/3 (simulations/crossing/subsystem_crossing_pairs.py:18-23). The dephased Bell+
     concurrence is f, positive at every finite t, so the concurrence-book crossing
     at f = sqrt(3)/2 is not where the pair stops being entangled."""
     f, concurrence = s_bell_plus_concurrence()

@@ -253,7 +253,7 @@ The palindromic spectral structure is the reading frame: the paired
 immune/decaying sectors say where the dephased information sits. The
 full rank of the response matrix itself is generic for independent
 local rate perturbations and survives palindrome breaking
-([gamma_channel_rank_probe.py](../../simulations/gamma_channel_rank_probe.py)).
+([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
 **Analytical formula discovered.** SVD of the palindromic response matrix
 identified mode 2 (edge-hot, center-cold) as optimal direction (6-10x
@@ -311,7 +311,7 @@ crossing states are |+-+-⟩ (ring-neighbour pairs, CΨ = 0.284) and |0+0-⟩
 (diagonal pair, 0.256); |0+0+⟩ does NOT cross on the ring (best pair
 0.201, consistent with §7's gatekeeper table) but crosses on the chain
 (pair (1,2), CΨ = 0.310). Reproduction:
-[subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py);
+[subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py);
 the ring-(0,2) tables of Dynamic Entanglement are February QuTiP runs read
 with a pairwise correlation bridge, in which they reproduce under exact
 propagation; in this concurrence book that pair does not cross
@@ -351,7 +351,7 @@ allows (0.351), ring forbids (0.201), complete graph forbids (0.201). Ring =
 complete to four decimal places. Gap stabilizes with N (~0.09–0.11), suggesting
 genuine topological protection for the ring neighbours; the ring's diagonal pair
 (1,3) depends on γ and crosses for γ below 0.021
-([subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py)).
+([subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py)).
 
 **Antiferromagnet crossing.** The alternating state |+-+-⟩ crosses on a
 ring (CΨ=0.284) from zero initial entanglement. Mechanism: maximum

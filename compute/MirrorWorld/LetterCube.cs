@@ -3,7 +3,7 @@ using System.Numerics;
 namespace MirrorWorld;
 
 // The letter cube (adopted 2026-10-14 from docs/THE_ONE_SQUARE.md §7 and §8, the cube of the three one-site squares;
-// gates simulations/diagonal_square_gate.py S8 and S9, the Python primitive simulations/framework/letter_cube.py).
+// gates simulations/mirror/diagonal_square_gate.py S8 and S9, the Python primitive simulations/framework/letter_cube.py).
 //
 // Each dephasing letter P in {Z, X, Y} has its own one-site square, and a letter sits on P's anti-diagonal exactly
 // when it anticommutes with P. Give each letter one coordinate per square: I = (0,0,0), X = (1,0,1), Y = (1,1,0),

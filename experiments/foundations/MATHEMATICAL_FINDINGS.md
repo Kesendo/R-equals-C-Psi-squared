@@ -410,7 +410,7 @@ of H is not what decides: (|00⟩ + |01⟩ + |10⟩)/√3 is swap-symmetric and 
 coherence between the sectors, and under the same bond (H = XX + YY + ZZ) and
 budget its CΨ, read as concurrence × l₁/3, is 0.2294 at t = 2 with all the
 noise on one site and 0.2292 split evenly
-([delta_calc_mediator_runs.py](../../simulations/delta_calc_mediator_runs.py)).
+([delta_calc_mediator_runs.py](../../simulations/dynamics/delta_calc_mediator_runs.py)).
 
 **Important nuance:** This result rests on the parity condition above. In asymmetric
 systems (star topology, 3 qubits, J_SA ≠ J_SB) the noise distribution

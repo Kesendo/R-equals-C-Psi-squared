@@ -44,7 +44,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Tier1Derived: pure number theory, proven from [ℚ(2cos(π/m)):ℚ] = φ_euler(2m)/2 and the
 /// complete low-totient classification; the bounded SymPy minimal-polynomial cross-check through N=10 is a control in the gate-first verifier
-/// simulations/niven_rationality_root.py (7/7 gates). Two typed parents, both Tier1Derived:
+/// simulations/spectral/niven_rationality_root.py (7/7 gates). Two typed parents, both Tier1Derived:
 /// <see cref="TopologyBandEdgeClaim"/> (the IM-face band edge
 /// whose arithmetic this reads) and <see cref="F65XxChainSpectrumPi2Inheritance"/> (the RE-face rates).</para>
 ///
@@ -95,7 +95,7 @@ public sealed class NivenRationalityRootClaim : Claim
                "number-theoretic ceiling. At finite γ₀/J the relative full-L rate shift is O((γ₀/J)²), equivalently the absolute shift δα_k = O(γ₀³/J²), so no exact finite-γ₀/J full-L rationality is claimed. " +
                "Scope: the band-edge/first-order-endpoint-comb/F6-Q-edge-gain family; the (n,n)/{0,2} filling-maximality specials are a SEPARATE combinatorial root.",
                Tier.Tier1Derived,
-               "simulations/niven_rationality_root.py + " +
+               "simulations/spectral/niven_rationality_root.py + " +
                "docs/ANALYTICAL_FORMULAS.md (F65 Niven rationality + the band-edge IM-face companion) + " +
                "docs/carbon/OFF_NIVEN_AS_WAVE_BREAKING.md (the F6 face; historical V-Effect-gain label) + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/NivenRationalityRootWitness.cs (NivenRationalityRootWitness, inspect --root niven)")

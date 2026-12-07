@@ -586,7 +586,7 @@ the continuous-vs-Trotter factor of `gamma_0_marrakesh_calibration` (a different
 **Downgrade 1: at the flown partial doses the created MI is 56-96%
 classical-mixing artifact of the frozen sink construction; the artifact
 fraction is dose-dependent.** Zero-QPU check
-([`simulations/ab_classical_mixing_check.py`](../../simulations/ab_classical_mixing_check.py),
+([`simulations/hardware/ab_classical_mixing_check.py`](../../simulations/hardware/ab_classical_mixing_check.py),
 a noiseless exact density-matrix simulation of the flown circuit at all three
 doses; its φ ≡ 0
 gate reproduces Sum-MI 0, the fixed-point theorem): at the Run-3 dose the flown

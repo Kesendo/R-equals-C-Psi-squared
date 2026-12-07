@@ -20,7 +20,7 @@ If F64 generalises, it gives [the primordial-gamma constant](../../hypotheses/PR
 
 ## What was done
 
-Test script [`f64_topology_scan.py`](../../simulations/f64_topology_scan.py) performs the comparison directly in the single-excitation coherence sector:
+Test script [`f64_topology_scan.py`](../../simulations/spectral/f64_topology_scan.py) performs the comparison directly in the single-excitation coherence sector:
 
 - Build the N×N Hamiltonian H^(1) for each topology (chain, star, ring, complete, Y-tree) at N = 5 and N = 7, with uniform J = 1.
 - Build the N×N coherence Liouvillian L^(coh) = −iH^(1) − 2γ P_B, where P_B = |B⟩⟨B| is the site-B projector. Diagonalise to get the measured decay rates α_k^meas = −Re(eigenvalues).
@@ -84,9 +84,9 @@ Today's [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTA
 
 ## Scripts and data
 
-- Test script: [`f64_topology_scan.py`](../../simulations/f64_topology_scan.py)
+- Test script: [`f64_topology_scan.py`](../../simulations/spectral/f64_topology_scan.py)
 - No new data files; results reproduce from the script.
-- Existing chain-only verification: [`primordial_gamma_analytical.py`](../../simulations/primordial_gamma_analytical.py) (N=3 closed form), [`primordial_gamma_stacking_4qubit.py`](../../simulations/primordial_gamma_stacking_4qubit.py) (N=4 across 9 configs).
+- Existing chain-only verification: [`primordial_gamma_analytical.py`](../../simulations/dynamics/primordial_gamma_analytical.py) (N=3 closed form), [`primordial_gamma_stacking_4qubit.py`](../../simulations/dynamics/primordial_gamma_stacking_4qubit.py) (N=4 across 9 configs).
 
 ## References
 

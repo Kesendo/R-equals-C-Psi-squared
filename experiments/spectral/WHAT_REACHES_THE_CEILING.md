@@ -26,7 +26,7 @@ the resonance criterion in the evening, the mechanism and the proof last.
 attainment. F144 ([PROOF_FROZEN_BAND_SO4](../../docs/proofs/PROOF_FROZEN_BAND_SO4.md)
 Section 7) proves the floor 𝒦 ≥ ℓ(N − ℓ)/(N + 1) on LW_ℓ ∩ V₀. That the floor is
 ATTAINED, and by how many states, is what this note measures.
-**Reproduction:** [`simulations/scalar_count.py`](../../simulations/scalar_count.py),
+**Reproduction:** [`simulations/spectral/scalar_count.py`](../../simulations/spectral/scalar_count.py),
 67 checks in about a minute and 78 under `--deep`, which adds the rungs ℓ = 9 and
 ℓ = 10, the M = 44 prediction, AND a wider range of N in the checks W2, W3, W5 and W6.
 It carries the load-bearing numbers: the count at every rung, the blocks against the
@@ -41,7 +41,7 @@ independent audit recomputed them.
 ## The question
 
 By F144 the disagreement on a lowest-weight, turning-blind state cannot fall below
-ℓ(N − ℓ)/(N + 1). Gate check V12 of `simulations/eta_ceiling_reduction.py` says the
+ℓ(N − ℓ)/(N + 1). Gate check V12 of `simulations/spectral/eta_ceiling_reduction.py` says the
 bound is attained on every rung it reaches, and that the saturating space is exactly
 what Corollary 7.3 describes. What it also says, and what this note starts from, is
 that the DIMENSION of that space is C(⌊N/2⌋, ℓ) only up to ℓ = 3 and larger from
@@ -666,9 +666,9 @@ block structure. Both are now argued rather than asserted.
 ## 12. Reproduction
 
 Everything above is in one committed gate,
-[`simulations/scalar_count.py`](../../simulations/scalar_count.py), which rebuilds every
+[`simulations/spectral/scalar_count.py`](../../simulations/spectral/scalar_count.py), which rebuilds every
 object from the mode index up and imports nothing from the other gates, so its
-agreement with [`simulations/eta_ceiling_reduction.py`](../../simulations/eta_ceiling_reduction.py)
+agreement with [`simulations/spectral/eta_ceiling_reduction.py`](../../simulations/spectral/eta_ceiling_reduction.py)
 is evidence and not a shared bug. Its blocks map onto the sections here: W1 to
 Section 6 (the triplet), W2 to Section 2 (the blocks as the two invariants), W3 and W4
 to Section 4 (the products are maximizers, and the count squeezed from both sides), W5

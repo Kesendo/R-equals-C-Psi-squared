@@ -157,7 +157,7 @@ def main():
     print("  they are simply not evidence.")
     print()
     print("  This extends the F87↔F112 orthogonality empirical anchor from synthetic")
-    print("  (simulations/polarity_probe_f87_connection.py: 7 cases, 3 of them silent and 4")
+    print("  (simulations/mirror/polarity_probe_f87_connection.py: 7 cases, 3 of them silent and 4")
     print("  substantive, per that script's own printed conclusion)")
     print("  to 11 real-hardware-tested Hamiltonian instances across 3 datasets / 2 IBM")
     print("  backends (Marrakesh twice, Kingston once). The extension is narrower than that")

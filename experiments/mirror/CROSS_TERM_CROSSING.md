@@ -6,7 +6,7 @@ bond-site variance, R(N) = sqrt((N-1)/(N*4^(N-1))), EQ-012 -->
 **Status:** Tier 1 (proven + verified N=3-6)
 **Date:** April 14, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Script:** [cross_term_crossing.py](../../simulations/cross_term_crossing.py)
+**Script:** [cross_term_crossing.py](../../simulations/mirror/cross_term_crossing.py)
 **Output:** [cross_term_crossing/](../../simulations/results/cross_term_crossing/)
 **Proof:** [the cross-term crossing proof](../../docs/proofs/PROOF_CROSS_TERM_CROSSING.md)
 **Depends on:**
@@ -121,7 +121,7 @@ itself is asymmetric in the light.
 
 | Component | Location |
 |-----------|----------|
-| Script | [simulations/cross_term_crossing.py](../../simulations/cross_term_crossing.py) |
+| Script | [simulations/mirror/cross_term_crossing.py](../../simulations/mirror/cross_term_crossing.py) |
 | Log | [simulations/results/cross_term_crossing/cross_term_crossing.txt](../../simulations/results/cross_term_crossing/cross_term_crossing.txt) |
 | Data | [simulations/results/cross_term_crossing/cross_term_crossing.json](../../simulations/results/cross_term_crossing/cross_term_crossing.json) |
 

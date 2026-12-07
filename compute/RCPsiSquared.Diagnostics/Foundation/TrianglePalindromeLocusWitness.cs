@@ -31,7 +31,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para><b>A road of its own.</b> The proofs are a Python elimination with a stored certificate
 /// (<c>simulations/n3_palindrome_covering.py</c>, letter fields), a symbolic sympy derivation
-/// (<c>simulations/n3_planar_field_locus_gate.py</c>, planar fields) and two hand derivations with exact gates
+/// (<c>simulations/mirror/n3_planar_field_locus_gate.py</c>, planar fields) and two hand derivations with exact gates
 /// (<c>simulations/triangle_field_on_d_gate.py</c>, a planar field on d; <c>simulations/triangle_z_part_gate.py</c>,
 /// fields off the plane). This witness shares none of them: it builds the two
 /// ends of F158 itself, as the real kernels of W ↦ [H, W] on the Pauli strings whose d-letter is in {I, Z} (near)
@@ -956,7 +956,7 @@ public sealed class TrianglePalindromeLocusWitness : IInspectable
                          "simulations/results/n3_palindrome_covering.json (1,305 far leaves, 0 open) and its independent " +
                          "gate simulations/n3_palindrome_covering_gate.py; that with planar fields and none on d it pairs " +
                          "exactly in A, B, C or E is the derivation of the section 'The triangle with planar fields', " +
-                         "gate simulations/n3_planar_field_locus_gate.py; that with a planar field on d it pairs exactly in " +
+                         "gate simulations/mirror/n3_planar_field_locus_gate.py; that with a planar field on d it pairs exactly in " +
                          "A, B or D and holds a far element exactly there and in S is the hand derivation of the section " +
                          "'The triangle with a planar field on d', gate simulations/triangle_field_on_d_gate.py; that with a z part " +
                          "on d no row pairs is F158's section (f5), and that with one on u or v a row pairs exactly in B off the " +

@@ -35,8 +35,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para><b>Typed parent.</b> <see cref="AbsorptionTheoremClaim"/>: Proposition 1 is the
 /// absorption substrate (the closed dephasing of every |A⟩⟨B| coherence at rate 2γ·n_diff)
 /// evaluated on a pair page; the record radius β_j is the surviving coherence magnitude.
-/// Gates: <c>simulations/qd_pointer_opt.py</c> (22/22 vs RK4 at N = 8) and
-/// <c>simulations/qd_scout.py</c> (the door). Live: <c>inspect --root record</c>
+/// Gates: <c>simulations/dynamics/qd_pointer_opt.py</c> (22/22 vs RK4 at N = 8) and
+/// <c>simulations/dynamics/qd_scout.py</c> (the door). Live: <c>inspect --root record</c>
 /// (<c>RecordLawWitness</c>, the pair battery recomputed closed-form-vs-full-state at
 /// inspect time).</para></summary>
 public sealed class RecordParityLawClaim : Claim

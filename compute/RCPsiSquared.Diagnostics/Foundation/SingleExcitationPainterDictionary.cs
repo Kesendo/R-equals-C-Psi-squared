@@ -14,7 +14,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// trajectories on <see cref="PaintersMovement"/>'s time grid (t ∈ [0, 1/γ], 60 points), the same
 /// <see cref="PaintersMovement.FitAlpha"/>, f_i = (α_i − 1)/δJ, and the same reliability rule (|f| ≤ 10 and
 /// the guard at δJ/2 agreeing). It reaches N far past the 4^N pipeline's ceiling (N ≤ 6); its Python
-/// predecessor, which first read the painter on this block, is simulations/handshake_rk_block.py.
+/// predecessor, which first read the painter on this block, is simulations/spectral/handshake_rk_block.py.
 ///
 /// <para>Readings: the per-bond letters F[b]; the chain mirror's odd weight w(b) of each letter (the share
 /// of ‖f^b‖² that is odd under i ↦ N − 1 − i); the worst signed cosine over all sites and over the sites

@@ -334,7 +334,7 @@ general condition is F5's.
 - [Π as Time Reversal](PI_AS_TIME_REVERSAL.md): exact centred spectral pairing and the historical past/future reading
 - [Standing Wave Theory](../../docs/STANDING_WAVE_THEORY.md): gated standing-wave interpretation of the mirror
 - [Non-Heisenberg Palindrome](NON_HEISENBERG_PALINDROME.md): compatible mirrors beyond Heisenberg and their scope
-- Script: [`simulations/depolarizing_analysis.py`](../../simulations/depolarizing_analysis.py)
+- Script: [`simulations/mirror/depolarizing_analysis.py`](../../simulations/mirror/depolarizing_analysis.py)
 - Results: [`simulations/results/depolarizing_analysis.txt`](../../simulations/results/depolarizing_analysis.txt)
 
 ---

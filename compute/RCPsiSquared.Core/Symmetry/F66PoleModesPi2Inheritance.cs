@@ -47,7 +47,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Scope: verified for the uniform XY chain with B at the endpoint
 /// (N = 3..7). At the interior seats measured the α = 0 multiplicity follows
 /// F157: N + 1 at the sighted seats 1, 2 of N = 4, larger at the blind seats
-/// of N = 5 (seat 1: 20; centre: 64; exact, simulations/f63_three_turns_gate.py
+/// of N = 5 (seat 1: 20; centre: 64; exact, simulations/mirror/f63_three_turns_gate.py
 /// G4); whether N + 1 holds at every sighted interior seat is open. F66 does
 /// NOT cover ring, star, or Y-junction topologies.</para>
 ///

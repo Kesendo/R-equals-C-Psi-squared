@@ -32,7 +32,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// joins them.</para>
 ///
 /// <para>Typed home <see cref="TwoByTwoExceptionalPointClaim"/>; the Python twin is
-/// <c>simulations/two_by_two_ep_family.py</c>.</para></summary>
+/// <c>simulations/spectral/two_by_two_ep_family.py</c>.</para></summary>
 public sealed class TwoByTwoExceptionalPointWitness : IInspectable
 {
     /// <summary>One row at its point and one step off it.</summary>

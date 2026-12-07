@@ -18,8 +18,8 @@ says "odd orders", but §(a) below leans on the M ladder, which carries the even
 ([PROOF_CRACKED_RING_EXACT_CURVE](../../docs/proofs/PROOF_CRACKED_RING_EXACT_CURVE.md)), whose road
 u = J′/J on the wrap bond leaves the open chain at u = 0 and reaches the ring at u = 1. J itself
 never enters: every H below is in units of J.
-**Gate:** `python simulations/blind_seat_on_the_road.py`
-([source](../../simulations/blind_seat_on_the_road.py)), 37 checks under 32 labels in four blocks
+**Gate:** `python simulations/seats/blind_seat_on_the_road.py`
+([source](../../simulations/seats/blind_seat_on_the_road.py)), 37 checks under 32 labels in four blocks
 (A4 fires three times, C1 four), about 47 seconds measured quiet under **sympy 1.14.0**, which is
 the version the numbers below were produced with and matters because the third trap is a
 sympy-behaviour trap with two instances. sympy is not in the dependency line in `CLAUDE.md`. Run at

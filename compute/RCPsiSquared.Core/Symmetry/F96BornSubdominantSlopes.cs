@@ -59,7 +59,7 @@ public sealed class F96BornSubdominantSlopes : Claim
             Tier.Tier1Derived,
             "docs/proofs/PROOF_F96_BORN_SUBDOMINANT_SLOPES.md + " +
             "docs/ANALYTICAL_FORMULAS.md F96 + " +
-            "simulations/born_rule_subdominant_dyson.py")
+            "simulations/foundations/born_rule_subdominant_dyson.py")
     {
     }
 

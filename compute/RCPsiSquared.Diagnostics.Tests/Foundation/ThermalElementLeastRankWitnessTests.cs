@@ -53,7 +53,7 @@ public class ThermalElementLeastRankWitnessTests
     [Fact]
     public void WhereRankFourIsRefused_TheOneLitSectorsTogether_NotTheOrderZeroSectorAlone()
     {
-        // the second route for the frames without ZZ: simulations/kms_element_why_five_localised.py, part C (modulo one
+        // the second route for the frames without ZZ: simulations/mirror/kms_element_why_five_localised.py, part C (modulo one
         // prime, the minors whose entries lie in S; here the equations whose variables lie in S, replayed over ℚ(i));
         // the case with ZZ has this witness alone. d = 0 alone admits the shape, d ≥ 0 alone and d ≤ 0 alone admit it,
         // d ∈ {0, 1, −1} refuses it, the full system refuses it. The equation counts are this witness's own, pinned.

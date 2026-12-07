@@ -27,7 +27,7 @@ namespace RCPsiSquared.Core.F71;
 /// additionally be a local symmetry of L: [L, U_sup] = 0 with U = (−1)^n̂ = ∏ Z_i. XY hopping,
 /// Z-dephasing and amplitude damping all satisfy this; a uniform transverse field satisfies
 /// [H, R] = 0 but not [L, U_sup] = 0, and the mirror fails at linear order in the field
-/// (simulations/c1_mirror_scope_probe.py). Breaks for non-uniform J_b ≠ J_{N−2−b},
+/// (simulations/mirror/c1_mirror_scope_probe.py). Breaks for non-uniform J_b ≠ J_{N−2−b},
 /// non-uniform γ_i ≠ γ_{N−1−i}, asymmetric ρ₀.</para>
 /// </summary>
 public sealed class C1MirrorIdentity : Claim

@@ -107,7 +107,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F171 + <c>docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md</c>
 /// + <c>docs/THE_GREY_GLASS.md</c> (the page, the measured rooms, the open questions) +
-/// <c>simulations/grey_glass_gate.py</c> (G7 to G13) + <c>simulations/grey_glass_ring_rooms.py</c> (R1 to R4).
+/// <c>simulations/spectral/grey_glass_gate.py</c> (G7 to G13) + <c>simulations/spectral/grey_glass_ring_rooms.py</c> (R1 to R4).
 /// </para></summary>
 public sealed class GreyRoomLadderImagesClaim : Claim
 {
@@ -210,7 +210,7 @@ public sealed class GreyRoomLadderImagesClaim : Claim
             "the ladder images and the reflection's mirror products at the distance N/2 is measured, not proved.",
             Tier.Tier1Derived,
             "docs/ANALYTICAL_FORMULAS.md F171 + docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md + docs/THE_GREY_GLASS.md + " +
-            "simulations/grey_glass_gate.py + simulations/grey_glass_ring_rooms.py + " +
+            "simulations/spectral/grey_glass_gate.py + simulations/spectral/grey_glass_ring_rooms.py + " +
             "compute/RCPsiSquared.Diagnostics/Foundation/GreyRoomLadderImagesWitness.cs (inspect --root greyroom)")
     {
         Spectator = spectator ?? throw new ArgumentNullException(nameof(spectator));

@@ -38,7 +38,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// term, the QuditProductMirrorCap base (2d)^N, → 6). Those two coincide at 4 only at the root d=2 (the qubit
 /// magic, d² − 2d = 0 ⟹ d² = 2d) and split at the qutrit; the ceiling four instead STAYS 4 (a third,
 /// trunk-external reading, with the dynamical rung-2 four 4γ a fourth, also Hamming-based and d-independent).
-/// Verified gate-first against the full d=3 Liouvillian and against F121 (simulations/qudit_g2_split.py).
+/// Verified gate-first against the full d=3 Liouvillian and against F121 (simulations/spectral/qudit_g2_split.py).
 /// No typed edge: they coincide only at d=2.</para>
 ///
 /// <para>Tier1Derived: a principal-angle proof of the closed forms (PROOF_STRUCTURAL_CEILING.md §2–§4) plus

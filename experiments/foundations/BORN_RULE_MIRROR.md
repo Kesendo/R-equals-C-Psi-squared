@@ -22,9 +22,9 @@ R=CPsi2 Born rule mirror -->
 > lies just past the (0,2) crossing at t = 0.2852 in the pairwise bridge
 > C_corr = (P_AB − P_A·P_B)/(1 − P_A·P_B) times Ψ = l₁/3, the reading of
 > the February runs
-> ([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+> ([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 > Under the canonical pair-CΨ convention (Wootters concurrence · l₁/3,
-> [subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py))
+> [subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py))
 > pair (0,2) of |0+0+⟩ on the N=4 ring never crosses ¼ (see the
 > reproduction note in [Dynamic Entanglement](../crossing/DYNAMIC_ENTANGLEMENT.md)).
 > The Born-deviation content at t = 0.286 does not depend on either
@@ -36,7 +36,7 @@ R=CPsi2 Born rule mirror -->
 > deviation, shift, and the C_eff column regenerate from first
 > principles under the PAULI convention H = 1.0·Σ(XX+YY+ZZ) (committed
 > probe:
-> [born_rule_mirror_tables.py](../../simulations/born_rule_mirror_tables.py)).
+> [born_rule_mirror_tables.py](../../simulations/foundations/born_rule_mirror_tables.py)).
 > Two decodings the probe pins: the doc's J = 1.0 is the Pauli
 > coupling, which in the spin convention of the F94 proof means
 > J_spin = 4, so this document's point is Q = 80, not Q = 20 (see the
@@ -406,7 +406,7 @@ The February analysis ran on QuTiP `mesolve`. The setup:
 - dt = 0.001 for fine crossing detection
 
 The committed reproduction is
-[born_rule_mirror_tables.py](../../simulations/born_rule_mirror_tables.py)
+[born_rule_mirror_tables.py](../../simulations/foundations/born_rule_mirror_tables.py)
 (numpy/scipy, exact expm): it regenerates every table, all nine shifts,
 the dominant eigenvalue, the Ψ/C_eff decoding, and the F94 bridge.
 

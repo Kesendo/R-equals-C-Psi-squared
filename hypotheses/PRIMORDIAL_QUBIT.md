@@ -248,7 +248,7 @@ coordinate system. The dissipator lives entirely in one factor.
 Π flips the other. They are coupled only through the full
 Liouvillian dynamics.
 
-Script: [urqubit_test.py](../simulations/urqubit_test.py)
+Script: [urqubit_test.py](../simulations/mirror/urqubit_test.py)
 
 ---
 
@@ -344,7 +344,7 @@ temperature?
 | Noise IS the other side (not from outside) | **Hypothesis**, operationally unfalsifiable from inside (Section 9: only Q=J/gamma measurable) |
 | Pi related to Tomita-Takesaki modular conjugation | **Falsified** (Pi linear, J anti-linear; [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 3) |
 | Z2-grading forces doubling of ambient algebra | **Confirmed in two senses** (April 15, 2026): (1) M_{2\|2}(C) super-algebra is real and forced ([Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 2); (2) [L, Pi^2] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), L respects the Z2-grading on its eigenmodes (Section 9) |
-| L_c as modular Hamiltonian (TFD construction) | **Blocked** (QDB violation = 1.0, maximal; L_c = antisym + sym, no metric reconciles; [`primordial_qubit_kms_test.py`](../simulations/primordial_qubit_kms_test.py)) |
+| L_c as modular Hamiltonian (TFD construction) | **Blocked** (QDB violation = 1.0, maximal; L_c = antisym + sym, no metric reconciles; [`primordial_qubit_kms_test.py`](../simulations/mirror/primordial_qubit_kms_test.py)) |
 | {L_H, L_D+Σγ} = 0 (oscillation ⊥ cooling) | **Confirmed at N=2**, fails at N≥3 (~2%); [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 4 |
 | Time reversal at N > 2 | **Not established**: what is proven is lost orthogonality; whether the flow separates is the commutator, nonzero at N=2 too, and the arrow-of-time reading is Tier 3 ([Time Irreversibility Exclusion](../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md)) |
 
@@ -368,7 +368,7 @@ detailed balance (QDB) tested across the full steady-state manifold
 {II, ZI+IZ, ZZ}. QDB violation = 1.0 (maximal) for every state.
 L_c = antisymmetric L_H + symmetric L_D; no inner product makes both
 self-adjoint simultaneously. The centered Liouvillian cannot be a
-modular Hamiltonian. Script: [`simulations/primordial_qubit_kms_test.py`](../simulations/primordial_qubit_kms_test.py).
+modular Hamiltonian. Script: [`simulations/mirror/primordial_qubit_kms_test.py`](../simulations/mirror/primordial_qubit_kms_test.py).
 
 Full results: [Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md)
 
@@ -398,7 +398,7 @@ reads as an arrow of time only as a Tier-3 interpretation.
 
 ## 9. Operational Test from the Inside (April 15, 2026)
 
-The Inside-Outside Correspondence probes (commits `cfa2a9f` through `17c48b4`, scripts in `simulations/inside_*.py` and `simulations/nested_mirror_asymptote.py`) tested whether an inside observer (access only to the reduced state ρ_S of a nested Lindblad system) can separate γ and J as independent parameters. Across four independent probes (lifetime-structure separation, BLP non-Markovianity index, ¼-asymptote scaling, slow-mode shapes), the answer is uniform: **no.** Every measurable quantity depends only on the dimensionless ratio Q = J/γ.
+The Inside-Outside Correspondence probes (commits `cfa2a9f` through `17c48b4`, scripts in `simulations/inside_*.py` and `simulations/dynamics/nested_mirror_asymptote.py`) tested whether an inside observer (access only to the reduced state ρ_S of a nested Lindblad system) can separate γ and J as independent parameters. Across four independent probes (lifetime-structure separation, BLP non-Markovianity index, ¼-asymptote scaling, slow-mode shapes), the answer is uniform: **no.** Every measurable quantity depends only on the dimensionless ratio Q = J/γ.
 
 This is the operational content of the primordial qubit hypothesis. Under the standard "external noise" reading, γ and J are independent parameters of two different ontological categories (γ is environmental, J is intrinsic). An inside observer with a sufficiently sensitive instrument should be able to confirm this independence by varying conditions and observing the two parameters change separately.
 
@@ -412,7 +412,7 @@ This is consistent with the hypothesis that γ and J are two readings of one str
 
 ### Simultaneous diagonalization of the C2xC2 factors (April 15, 2026)
 
-Script: [`simulations/primordial_bit_a_bit_b.py`](../simulations/primordial_bit_a_bit_b.py).
+Script: [`simulations/mirror/primordial_bit_a_bit_b.py`](../simulations/mirror/primordial_bit_a_bit_b.py).
 
 The C2xC2 tensor product structure of the Pauli space (Section 4.1) has two independent bits per site: bit a (dephasing sensitivity, n_XY) and bit b (Pi^2-parity, w_YZ mod 2). These correspond to two structures that have been studied separately in the framework:
 
@@ -435,7 +435,7 @@ The two tensor factors of C2xC2 are not just an algebraic curiosity from Section
 
 **Analytical proof:** [the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md). Six-line core argument: Heisenberg coupling XX+YY (and XXX) is bond-wise X-symmetric (each Y or Z appears with even total power per term, signs cancel). Z-dephasing dissipator is quadratic in Z (Z·ρ·Z), the two minus signs from U·Z·U = -Z cancel. Identity normalization is trivially invariant. Holds for any N, any J, any subset of sites carrying gamma. Breaks for single-site Y/Z terms in H (no second factor to cancel sign).
 
-**Numerical verification:** [`simulations/primordial_bit_a_bit_b_N_scaling.py`](../simulations/primordial_bit_a_bit_b_N_scaling.py).
+**Numerical verification:** [`simulations/mirror/primordial_bit_a_bit_b_N_scaling.py`](../simulations/mirror/primordial_bit_a_bit_b_N_scaling.py).
 
 ||[L, Pi^2]|| = 0.000000e+00 (identically zero, not numerically small) at N=2, 3, 4, 5. Also holds for Heisenberg XXX coupling with uniform dephasing on all sites at N=3.
 
@@ -471,7 +471,7 @@ Mirror modes come from mixing between n_XY=0 and n_XY=1 components within each b
 
 ## Scripts
 
-- Test computation (C²⊗C² structure): [urqubit_test.py](../simulations/urqubit_test.py)
+- Test computation (C²⊗C² structure): [urqubit_test.py](../simulations/mirror/urqubit_test.py)
 - Full algebra computation: [primordial_qubit_algebra.py](../simulations/primordial_qubit_algebra.py)
 
 ---

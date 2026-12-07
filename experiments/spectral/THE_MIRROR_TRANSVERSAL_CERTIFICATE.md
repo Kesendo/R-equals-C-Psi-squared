@@ -20,7 +20,7 @@ interval edge precisely, so the containment cannot be improved; the slack
 the endpoint note measured is the margin the closed form leaves everywhere
 else.
 
-Gate: [`simulations/locus_containment_gate.py`](../../simulations/locus_containment_gate.py),
+Gate: [`simulations/spectral/locus_containment_gate.py`](../../simulations/spectral/locus_containment_gate.py),
 writing `simulations/results/locus_containment_gate.txt`, VERDICT last line,
 all green 2026-08-16. Every number quoted here is from that gate or a named
 committed predecessor; the breaking census is

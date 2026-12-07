@@ -9,7 +9,7 @@ echo decay palindromic rate 8gamma/3, R=CPsi2 orphaned results -->
 **Status:** Two new discoveries, one honest negative, one characterization (Tier 2)
 **Date:** March 14, 2026
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Scripts:** [`simulations/explore_orphaned_results.py`](../../simulations/explore_orphaned_results.py), [`simulations/subsystem_crossing_pairs.py`](../../simulations/subsystem_crossing_pairs.py), [`simulations/why_alternating_crosses.py`](../../simulations/why_alternating_crosses.py)
+**Scripts:** [`simulations/crossing/explore_orphaned_results.py`](../../simulations/crossing/explore_orphaned_results.py), [`simulations/crossing/subsystem_crossing_pairs.py`](../../simulations/crossing/subsystem_crossing_pairs.py), [`simulations/crossing/why_alternating_crosses.py`](../../simulations/crossing/why_alternating_crosses.py)
 **Depends on:** [Subsystem Crossing](SUBSYSTEM_CROSSING.md), [Dynamic Entanglement](DYNAMIC_ENTANGLEMENT.md), [Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
 
 ---
@@ -93,7 +93,7 @@ Entanglement §5.2, 0.2472 under exact propagation), so it is real in that
 book. In the concurrence book the ring's closest pair to ¼ is the diagonal
 (1,3), and on a fine grid its maximum falls steadily with γ, sitting at
 the first peak near t = π/4 for every γ scanned (grid 0.001, t ≤ 30,
-[subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py)):
+[subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py)):
 
 | γ | CΨ_max(13 diag) | Crosses 1/4? |
 |---|-----------------|--------------|
@@ -303,7 +303,7 @@ connection is nonlinear and state-dependent.
 
 ## Scripts and results
 
-- [`simulations/explore_orphaned_results.py`](../../simulations/explore_orphaned_results.py) - full exploration script
+- [`simulations/crossing/explore_orphaned_results.py`](../../simulations/crossing/explore_orphaned_results.py) - full exploration script
 - [`simulations/results/orphaned_results.txt`](../../simulations/results/orphaned_results.txt) - complete output
 
 ## Related files
@@ -441,9 +441,9 @@ for the pole structure that the signal processing view describes abstractly.
 
 ## Scripts and results
 
-- [`simulations/explore_orphaned_results.py`](../../simulations/explore_orphaned_results.py) - echo, the N-scaling of §2d, u variable
-- [`simulations/subsystem_crossing_pairs.py`](../../simulations/subsystem_crossing_pairs.py) - §2a-§2c on a fine grid
-- [`simulations/why_alternating_crosses.py`](../../simulations/why_alternating_crosses.py) - antiferromagnet analysis, 256-state scan
+- [`simulations/crossing/explore_orphaned_results.py`](../../simulations/crossing/explore_orphaned_results.py) - echo, the N-scaling of §2d, u variable
+- [`simulations/crossing/subsystem_crossing_pairs.py`](../../simulations/crossing/subsystem_crossing_pairs.py) - §2a-§2c on a fine grid
+- [`simulations/crossing/why_alternating_crosses.py`](../../simulations/crossing/why_alternating_crosses.py) - antiferromagnet analysis, 256-state scan
 - [`simulations/results/orphaned_results.txt`](../../simulations/results/orphaned_results.txt) - exploration output; its γ sweep (Scan 2) ran on the coarse grid §2a explains
 - [`simulations/results/why_alternating_crosses.txt`](../../simulations/results/why_alternating_crosses.txt) - selection rule output
 

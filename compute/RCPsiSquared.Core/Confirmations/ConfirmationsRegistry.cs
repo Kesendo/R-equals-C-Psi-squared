@@ -300,7 +300,7 @@ public static class ConfirmationsRegistry
                 "Part B (job d8drjbfd0j8c73f4mobg) injects dephasing via a random-Z twirl (K=16 instances; the RZ gates are virtual on IBM, so the injection is error-free) " +
                 "to scan Q_label = J/Γ. Its random-phase variance σ²=2Γdt gives coherence decay exp(−Γt), whereas the repository Lindblad jump √γ Z gives exp(−2γt). Thus γ=Γ/2 and Q_Lindblad = 2 Q_label. " +
                 "The observed bracket Q_label=1.5→2.5 is therefore Q_Lindblad=3→5. It is a population handover, and it is not a spectral event. " +
-                "In the continuous model of the flown walk (H = (J/2)Σ(XX+YY), J = 1.5 rad/μs, jump √γ Z on every site, γ = Γ/2) the one-excitation (1,1) block has exactly one EP at Q > 0: the coherence horizon Q*(3) = √2, λ* = −2γ, algebraic multiplicity 2 and geometric 1 by exact rank (simulations/the_flow_endpoints.py; CoherenceHorizonClaim, Tier1Derived; EpCharacterWitness reads it DEFECTIVE). In runner labels that is Q_label ≈ 0.71, between the flown 0.5 and 1.0, below the bracket. " +
+                "In the continuous model of the flown walk (H = (J/2)Σ(XX+YY), J = 1.5 rad/μs, jump √γ Z on every site, γ = Γ/2) the one-excitation (1,1) block has exactly one EP at Q > 0: the coherence horizon Q*(3) = √2, λ* = −2γ, algebraic multiplicity 2 and geometric 1 by exact rank (simulations/spectral/the_flow_endpoints.py; CoherenceHorizonClaim, Tier1Derived; EpCharacterWitness reads it DEFECTIVE). In runner labels that is Q_label ≈ 0.71, between the flown 0.5 and 1.0, below the bracket. " +
                 "The bracket is a probe-time crossover of the revival amplitude, and the flown circuit places it: the flown Trotter map (dt = 0.5 μs, Jdt = 0.75, the twirl replaced by its exact channel average), which is not the continuous model at the low end (Γdt = 1.5 at Q_label = 0.5), gives revival 0.372 → 0.453 across Q_label 1.5 → 2.5, crossing 0.45 inside the bracket, and its statistic n₀ > 0.45 at every larger Q sets in at Q_Lindblad = 4.94, 9.88, 14.82 when read at 3, 6, 9 μs; the continuous model shows the same drift at the k-th coherent return t_k = k·2π/(√2 J) (Q_Lindblad ≈ 5.65, 10.96, 16.34, the first just above the flown bracket). So the handover moves with the probe time while the EP stays at √2. The slowest mode of the Trotter map itself turns oscillatory at Q_label ≈ 0.359, below every flown point. The populations themselves measured no damping regime, coalescence, or Jordan structure. " +
                 "The F86a coherence-block 'real-axis EP' this entry formerly cited was retracted 2026-06-21 (genuine non-normality near Q_peak, large but finite Petermann); that retraction's 'no real-axis defective EP' was itself corrected 2026-07-07, F89 locates a real-axis defective seed on the full block (PROOF_F86A section The real-axis EP). This hardware entry depends on neither reading: it measures only the finite-time SE-walk population handover, not the (n,n+1)-block EP. " +
                 "The faster hardware envelope than the T1/T2-only simulation is consistent with accumulated circuit/gate cost; without a gate/readout/leakage error model it is not an exclusive causal identification. " +
@@ -589,7 +589,7 @@ public static class ConfirmationsRegistry
             ExperimentDoc: "experiments/hardware/IBM_CONCENTRATOR_RELOADED.md",
             FrameworkPrimitive: "site-resolved dephasing pricing (F1 palindrome center Σγ read per site, " +
                 "transport-dressed; the registered A-sign confirms the site-resolution, not the theorem magnitude, " +
-                "see description); 7a from-below gate simulations/concentrator_reloaded_7a.py; MirrorWorld Restless " +
+                "see description); 7a from-below gate simulations/hardware/concentrator_reloaded_7a.py; MirrorWorld Restless " +
                 "per-site γ + concentrator run mode (C# cross-check, N ≤ 9); run_concentrator_reloaded.py (external " +
                 "pipeline)",
             Description:
@@ -644,7 +644,7 @@ public static class ConfirmationsRegistry
             FrameworkPrimitive:
                 "F129 level-collision law (existence half at the smallest firing n; " +
                 "PROOF_F129_LEVEL_COLLISION_LAW.md); design gate simulations/f129_ramsey_fringe_design.py + " +
-                "compiler simulations/f129_givens_compiler.py + 7a gate simulations/f129_ramsey_7a_gate.py " +
+                "compiler simulations/hardware/f129_givens_compiler.py + 7a gate simulations/f129_ramsey_7a_gate.py " +
                 "(estimator + verdict = the flown code path); run_f129_ramsey_fringe.py (external pipeline)",
             Description:
                 "F129 has a hardware sighting: the exact clean-clean level collision (1,5,7)~(2,4,8) of the n = 9 " +

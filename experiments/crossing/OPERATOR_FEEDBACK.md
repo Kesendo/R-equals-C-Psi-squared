@@ -282,13 +282,13 @@ h = 0 its bridge is one of the two that never cross ¼ in the crossing taxonomy
 ([Observer-Dependent Crossing](OBSERVER_DEPENDENT_CROSSING.md)); with the field
 on, l₁ rises and it does cross (§8).
 
-Producers: [delta_calc_feedback_runs.py](../../simulations/delta_calc_feedback_runs.py)
+Producers: [delta_calc_feedback_runs.py](../../simulations/crossing/delta_calc_feedback_runs.py)
 regenerates the §4 sweep and the runs of [Simulation Evidence](SIMULATION_EVIDENCE.md) §2;
-[operator_feedback_jump_runs.py](../../simulations/operator_feedback_jump_runs.py)
+[operator_feedback_jump_runs.py](../../simulations/crossing/operator_feedback_jump_runs.py)
 checks the identities of §2 and §8 exactly, regenerates §8 against the tool's
 logged values, and compares the page's other results with their exact or
 regenerated values (the two quoted from Dynamic Entanglement excepted);
-[delta_calc_mediator_runs.py](../../simulations/delta_calc_mediator_runs.py)
+[delta_calc_mediator_runs.py](../../simulations/dynamics/delta_calc_mediator_runs.py)
 checks the parabola of the δ bullet above. Exact, here and below, means propagation by expm of the
 Liouvillian or by DOP853 at rtol 10⁻¹² (10⁻¹¹ for the GHZ runs of §8.1).
 

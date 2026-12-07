@@ -39,7 +39,7 @@ Five readings on the same screen:
                              artifact.
 
 Propagation is RK4 with the Hamming-mask Z-dephasing (the canonical N=7 PTF
-path, matching simulations/ptf_per_observable_alpha.py). Reuses framework
+path, matching simulations/dynamics/ptf_per_observable_alpha.py). Reuses framework
 primitives for ρ_0, site operators, the palindrome residual, bond_perturbation,
 and slow modes.
 

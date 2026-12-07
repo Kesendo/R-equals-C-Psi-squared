@@ -11,7 +11,7 @@ parity-block-diagonal. The tool the arc named, F129's collision machinery, is th
 right one, one weight level down: what decides is not the triple level map but
 the PAIR-sum map of the free-fermion comb, and at M = 9 that map is injective up
 to the chiral zeros. Gate:
-[`simulations/mixed_space_reflection_gate.py`](../../simulations/mixed_space_reflection_gate.py),
+[`simulations/spectral/mixed_space_reflection_gate.py`](../../simulations/spectral/mixed_space_reflection_gate.py),
 VERDICT green 2026-08-15.*
 
 ## What this is about
@@ -247,7 +247,7 @@ different Hamming distances in mode space.
 ## §6 Verification
 
 One gate,
-[`simulations/mixed_space_reflection_gate.py`](../../simulations/mixed_space_reflection_gate.py)
+[`simulations/spectral/mixed_space_reflection_gate.py`](../../simulations/spectral/mixed_space_reflection_gate.py)
 (output `simulations/results/mixed_space_reflection_gate.txt`, VERDICT last
 line), four sections. (1) The FORCED combs, exact: the pair-sum census of
 {1..M−1} bucketed over GF(p) for two primes p ≡ 1 (mod 2M) per M

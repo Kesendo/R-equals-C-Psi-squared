@@ -183,7 +183,7 @@ public sealed record PolarityCoordinatesResult(
     /// puts content into M that the anti-fraction does not describe; on the Z-drive + T1
     /// witness the measured factor is 2.000266, not 2.</para>
     ///
-    /// <para>Prior art, and it predates this property: <c>simulations/polarity_step5_stress.py</c>
+    /// <para>Prior art, and it predates this property: <c>simulations/mirror/polarity_step5_stress.py</c>
     /// line 86 has always divided by <c>norm_plus_i + norm_minus_i</c>, the same polarity
     /// content. That script is the Step-5 verification cited by
     /// <c>docs/proofs/PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md</c>.</para></summary>

@@ -5,7 +5,7 @@
 **Depends on:**
 - [Mirror Symmetry](MIRROR_SYMMETRY_PROOF.md) (Π operator, palindromic structure)
 - [Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) (Pythagorean decomposition at N=2, bond-sum rule)
-- [cross_term_formula_check.py](../../simulations/cross_term_formula_check.py) (numerical verification)
+- [cross_term_formula_check.py](../../simulations/mirror/cross_term_formula_check.py) (numerical verification)
 **Status:** Proven (all graph topologies, all shadow-balanced couplings)
 **Scope:** Any bond coupling α_i β_j with both letters in {X,Y} or both
 equal to Z (a leg on I makes the term a field, which the section
@@ -265,7 +265,7 @@ fw.Confirmations holds nothing on the cross term.
 -->
 The pieces nearest to the rest: Step 1's ε_k and the A-classification of the non-uniform extension (Z light only), the per-letter cost law of [the absorption theorem](PROOF_ABSORPTION_THEOREM.md) §2, the letter cube's centred Q_P with [the three diagonals](../THE_THREE_DIAGONALS.md)' L_D = γ·(Q_Z − N·I), and the remark in [the depolarizing palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md) that each site's four letter rates average to its rate sum, which is the centring used here. Keep this N − 2 apart from F5's depolarizing error, whose (N − 2) the ledger records as a mis-import from this formula. Adjacent: the commutator [L_H, L_Dc], the separability measure of [Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md), is Step 2′'s complement, since e_l(aP) − e_l(P) = −2·Σ_{C ≠ a} γ_{l,C}·χ_C(P) keeps the lights a move flips and loses the spectators; with the same rates at every site, that is [the letter cube](../THE_ONE_SQUARE.md#which-steps-change-the-rate)'s account of which steps change the rate.
 
-**Verified** exactly, with integer data and no tolerance, by [`f49_per_letter_cross_term_gate.py`](../../simulations/f49_per_letter_cross_term_gate.py): random terms (fields, two-site, three- and four-site strings) with random integer rates per site and letter at N = 3 and 4, the anticommutator built from the Lindblad form itself; F49, F49c, F49d, mixed bonds and the per-site crossing case as special cases; all nine two-site letter pairs under uniform depolarizing on chains and rings at N = 3 to 5; per-site depolarizing rates and a field as the controls that do not reach F49's constant; and the identity of Step 2′.
+**Verified** exactly, with integer data and no tolerance, by [`f49_per_letter_cross_term_gate.py`](../../simulations/mirror/f49_per_letter_cross_term_gate.py): random terms (fields, two-site, three- and four-site strings) with random integer rates per site and letter at N = 3 and 4, the anticommutator built from the Lindblad form itself; F49, F49c, F49d, mixed bonds and the per-site crossing case as special cases; all nine two-site letter pairs under uniform depolarizing on chains and rings at N = 3 to 5; per-site depolarizing rates and a field as the controls that do not reach F49's constant; and the identity of Step 2′.
 
 ---
 
@@ -320,7 +320,7 @@ The pieces nearest to the rest: Step 1's ε_k and the A-classification of the no
   part is 32(N² − N − 1)·γ²J²·4^(N−2). The
   Heisenberg part is the XX+YY part plus the Ising part on every graph read, and
   the orthogonality holds for all four bond types there. Not derived
-  ([`cube_old_questions_gate.py`](../../simulations/cube_old_questions_gate.py) G8, integer data compared with ==). (Depolarizing is diagonal, a Pauli channel, and is
+  ([`cube_old_questions_gate.py`](../../simulations/mirror/cube_old_questions_gate.py) G8, integer data compared with ==). (Depolarizing is diagonal, a Pauli channel, and is
   answered in the per-letter section.)
 - **Shadow-crossing couplings:** is there a modified formula for
   couplings like X_i Z_j? If so, it would involve additional bond-site
@@ -337,7 +337,7 @@ The pieces nearest to the rest: Step 1's ε_k and the A-classification of the no
 | Topology independence | [Cross-Term Topology](../../experiments/mirror/CROSS_TERM_TOPOLOGY.md) |
 | Pythagorean decomposition (N=2) | [Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) |
 | Time irreversibility exclusion | [Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md) |
-| Verification script | [simulations/cross_term_formula_check.py](../../simulations/cross_term_formula_check.py) |
+| Verification script | [simulations/mirror/cross_term_formula_check.py](../../simulations/mirror/cross_term_formula_check.py) |
 
 ---
 

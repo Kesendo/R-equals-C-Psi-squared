@@ -1,7 +1,7 @@
 # The h thread: the lattice meets F131, and two mirrors force one zero
 
 **Date:** 2026-07-16 (late evening; the thread a reviewer left behind)
-**Status:** verified from below. Gate: [`simulations/lattice_h_thread.py`](../../simulations/lattice_h_thread.py) (N = 3, all PASS, exit 0).
+**Status:** verified from below. Gate: [`simulations/mirror/lattice_h_thread.py`](../../simulations/mirror/lattice_h_thread.py) (N = 3, all PASS, exit 0).
 **Where it came from:** the empty-review round on [LATTICE_OPENING_LAW](LATTICE_OPENING_LAW.md) probed a longitudinal field h·ΣZ and found "it breaks the bridge but not the law". Chasing that one sentence produced four results. Two headwork guesses died on the way (the record keeps both): "the one-sided bridge crosses to the mirror-field world" (wrong: it leaves the world-family entirely), and two candidate odd-cell readouts that turned out to be forced zeros (which became the fourth result).
 
 ## 1. X^N is a third mirror of the order-sorting law
@@ -72,7 +72,7 @@ mixed-pencil reading X^N ρ(t); the latter's distance IS phase-dependent under a
 
 ## Files
 
-- Gate: [`simulations/lattice_h_thread.py`](../../simulations/lattice_h_thread.py)
+- Gate: [`simulations/mirror/lattice_h_thread.py`](../../simulations/mirror/lattice_h_thread.py)
   (T0 the mirror crosses the field, T1 the mixed pencil, T2 the h-robust opening,
   T3 the 63-readout sweep + the doubly-mirrored zeros).
 - The first mirror: [PROOF_MIRROR_ORDER_SORTING](../../docs/proofs/PROOF_MIRROR_ORDER_SORTING.md)

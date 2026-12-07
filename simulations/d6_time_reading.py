@@ -33,7 +33,7 @@ Conventions: H = J·Σ(XX + YY + ZZ) (Heisenberg) or J·Σ(XX + YY) (XY) on the
 open chain, Pauli-J units as in D06; Z dephasing at rate γ = 1 on every site;
 Q = J/γ. The thresholds are six-decimal values: the Heisenberg row is D06's,
 the XY row that of compute/MirrorWorld/Formulas.cs and
-simulations/absorption_ladder_regimes.py (D06 prints it to four decimals).
+simulations/spectral/absorption_ladder_regimes.py (D06 prints it to four decimals).
 
 A second bound is taken block by block, the smaller of the first two near the
 threshold (the gate prints all three). L keeps the popcounts of ket and bra, so

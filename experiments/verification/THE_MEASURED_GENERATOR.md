@@ -98,7 +98,7 @@ Besides this page and its Fig. 8 script, the word Choi appears in 32 tracked fil
 map in KMS_DETAILED_BALANCE.md, as a positivity check in
 PROOF_F112_CROSS_DEPHASE_VIA_KLEIN_V4.md, as a rank in THE_LABEL_MAP.md and CrossoverMirrorSqrtNinetyClaim, and in
 SodiumExperimentInStringsWitness with the input factor first, where the Fig. 8 script puts the output first; of those
-read, none besides D06 and its gate (named above) measures a distance between two channels (simulations/choi_jamiolkowski_test.py compares the Choi
+read, none besides D06 and its gate (named above) measures a distance between two channels (simulations/verification/choi_jamiolkowski_test.py compares the Choi
 matrices of Π and of the transpose, neither of them a channel). Watrous' semidefinite program and cvxpy: no other
 committed file imports cvxpy than D06's gate, named above.
 

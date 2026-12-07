@@ -8,7 +8,7 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for F170, the XY ring's frozen band at odd N (proof
-/// <c>docs/proofs/PROOF_RING_FROZEN_BAND.md</c>, gate <c>simulations/ring_frozen_band.py</c>): on the
+/// <c>docs/proofs/PROOF_RING_FROZEN_BAND.md</c>, gate <c>simulations/spectral/ring_frozen_band.py</c>): on the
 /// R₉₀ locus with γ̄ ≠ 0 every diagonal block (p, p), 1 ≤ p ≤ N − 1, carries the frozen root −4γ̄ exactly
 /// ⌊N/2⌋ times for generic (J, δ), and N − 1 times at the uniform point for all but finitely many J, all of
 /// it lowest weight on the bottom rung: nothing new is seeded above it. The reads below are taken at one

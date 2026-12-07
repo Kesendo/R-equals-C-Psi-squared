@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>What is DERIVED: the γ-protection mechanism (two Tier-1 results compose), the N=2 closed form, and
 /// — as of 2026-06-16 — the gap-dominance lemma itself (docs/proofs/PROOF_CHAIN_GAP_DOMINANCE.md, verifier
-/// simulations/chain_gap_dominance.py). The off-gap argument's first half was already closed: the Q-floor
+/// simulations/spectral/chain_gap_dominance.py). The off-gap argument's first half was already closed: the Q-floor
 /// below which the band edge stops being the gap IS the Coherence Horizon Q*(N), derived → 2N/π
 /// (PROOF_COHERENCE_HORIZON_SLOPE). The remaining gate — that the MAX|Im| among the exact-(−2γ) modes is E1 —
 /// is now proven: although L_H leaks n_XY=1→3 (the dephased chain is interacting), ON the exact-(−2γ)
@@ -30,7 +30,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// identity on the sector.)</para>
 ///
 /// <para>Ring sibling (2026-06-17): the cyclic analogue is docs/proofs/PROOF_RING_GAP_DOMINANCE.md (verifier
-/// simulations/ring_gap_dominance.py). The ring's floor max|Im| is 2J = J·ρ for general N, except N=4 where
+/// simulations/spectral/ring_gap_dominance.py). The ring's floor max|Im| is 2J = J·ρ for general N, except N=4 where
 /// the half-filling (2,2) {0,2} √-EP reaches 2√2·J above the band top, the mirror of this chain's N=2 {0,2}
 /// exception, which also exceeds its band top; the chain's N=3 one faces the other way and sits below E1. max|Im| = J·ρ on the floor is not either topology's: it was measured on
 /// all 38 connected labelled graphs at N=4 (the three labellings of the 4-cycle the only violations IN THAT
@@ -39,7 +39,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// closed form for ρ, and the exception. The "dihedral lock" name is historical: no reflection and no cyclic
 /// structure enters, the mechanism is Perron-Frobenius on a connected graph. The ring statement is typed into <see cref="TopologyBandEdgeClaim"/>. The ring
 /// free-fermion COMPLETENESS (that the n_XY=1 family spans the exact-(−2γ) subspace, so nothing exceeds 2J)
-/// is now gate-verified to the chain's standing (2026-06-20, simulations/ring_gap_completeness.py): the V_1
+/// is now gate-verified to the chain's standing (2026-06-20, simulations/spectral/ring_gap_completeness.py): the V_1
 /// operator-subspace dimension match (chain sanity 32/50/72; ring V_1 dim = full-L dim at N=3,5,6,7, and at
 /// N=8 by a squeeze between the 4N outer-sector modes and the sector walk) plus the
 /// n_XY=1 dihedral lock carried to N=7; the residual genuinely-all-N step is the same one the chain leaves
@@ -86,7 +86,7 @@ public sealed class ClockHandLadderClaim : Claim
                "reflections/ON_TWO_TIMES.md + " +
                "reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/ClockHandLadderWitness.cs (ClockHandLadderWitness, inspect --root clock) + " +
-               "simulations/chain_gap_dominance.py (the gap-dominance gate-first verifier)")
+               "simulations/spectral/chain_gap_dominance.py (the gap-dominance gate-first verifier)")
     {
         BandEdge = bandEdge ?? throw new ArgumentNullException(nameof(bandEdge));
         Absorption = absorption ?? throw new ArgumentNullException(nameof(absorption));

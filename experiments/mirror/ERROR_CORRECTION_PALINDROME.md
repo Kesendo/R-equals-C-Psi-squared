@@ -232,5 +232,5 @@ universal syndrome. Section 3 likewise establishes no detector.
 - Active F22 producer: [`simulations/f22_operator_charge.py`](../../simulations/f22_operator_charge.py)
 - Historical March 19 event output: [`simulations/results/error_correction_palindrome.txt`](../../simulations/results/error_correction_palindrome.txt)
 - Section 3 producer: [`simulations/ec_projected_fingerprint.py`](../../simulations/ec_projected_fingerprint.py), output [`simulations/results/ec_projected_fingerprint.txt`](../../simulations/results/ec_projected_fingerprint.txt)
-- Exact XOR-sector gate: [`simulations/xor_verify.py`](../../simulations/xor_verify.py)
+- Exact XOR-sector gate: [`simulations/spectral/xor_verify.py`](../../simulations/spectral/xor_verify.py)
 - Current F22 gate output: [`simulations/results/error_correction_palindrome_f22.txt`](../../simulations/results/error_correction_palindrome_f22.txt)

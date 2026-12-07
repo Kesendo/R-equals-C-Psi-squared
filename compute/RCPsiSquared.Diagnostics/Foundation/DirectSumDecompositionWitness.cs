@@ -25,7 +25,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (odd,odd) block of M is exactly Π·L_even·Π⁻¹ + L_odd + 2Σγ·I).</para>
 ///
 /// <para>The gate is two-sided via the two scope controls (the selective-breaking
-/// cross of <c>simulations/direct_sum_scope_probe.py</c>): adding amplitude
+/// cross of <c>simulations/mirror/direct_sum_scope_probe.py</c>): adding amplitude
 /// damping keeps the off-parity block at exactly 0 while the palindrome residual
 /// jumps to O(γ_T1) (T1 breaks the Pi mirror, not the wall; the spectral
 /// palindrome is a separate claim and survives T1 alone for the Hamiltonians F137

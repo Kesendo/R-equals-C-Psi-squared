@@ -22,7 +22,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (frozen (2,2) level crossing) / star (frozen (1,1) commutant). This witness recomputes (a) the exact
 /// commutant ceiling g2 = 4/(N−1) (cheap, no 4^N), and (b) the |Im| of the global slowest mode of the full
 /// Liouvillian at N=4,5 across Q, showing N=5 frozen at every Q and N=4 un-freezing at high Q. The C# twin
-/// of simulations/star_frozen_seam.py (which carries the N=6,7,8 dynamic confirmation).</para></summary>
+/// of simulations/spectral/star_frozen_seam.py (which carries the N=6,7,8 dynamic confirmation).</para></summary>
 public sealed class StarFrozenSeamWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -145,7 +145,7 @@ public sealed class StarFrozenSeamWitness : IInspectable
     }
 
     /// <summary>The dynamic |Im|(Q) check on the full Liouvillian: N=5 frozen at every Q, N=4 un-freezing at
-    /// high Q (N ≤ 5 only; N=6,7,8 confirmed frozen in simulations/star_frozen_seam.py).</summary>
+    /// high Q (N ≤ 5 only; N=6,7,8 confirmed frozen in simulations/spectral/star_frozen_seam.py).</summary>
     private InspectableNode TheImSweep()
     {
         var rows = new List<IInspectable>();

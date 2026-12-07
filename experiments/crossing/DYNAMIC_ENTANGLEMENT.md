@@ -63,14 +63,14 @@ quarter.
 > retired delta_calc MCP tool's subsystem-crossing routine also carries;
 > under exact propagation all three tables reproduce to their printed
 > digits
-> ([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+> ([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 > The runs of §9 and §11.2 are that tool's own, integrated by an Euler
 > step of dt 0.01 with the negative eigenvalues clipped, and the step
 > moves their numbers: at γ = 0.05 it lifts the ring neighbours to 0.251
 > and counts five crossing pairs, where exact propagation leaves them at
 > 0.247 and only (0,2) crossing (the start of §9 lists the other cells).
 > Under the canonical pair-CΨ convention (Wootters concurrence · l₁/3,
-> [subsystem_crossing_pairs.py](../../simulations/subsystem_crossing_pairs.py))
+> [subsystem_crossing_pairs.py](../../simulations/crossing/subsystem_crossing_pairs.py))
 > |0+0+⟩ on the N=4 ring at γ=0.05 peaks at CΨ ≈ 0.20 (pair (1,3); fine
 > grid 0.20052) and never crosses, matching
 > [Orphaned Results §2b](ORPHANED_RESULTS.md) to its printed precision.
@@ -225,7 +225,7 @@ A σ_x run in the same bridge does not bear this out. Under exact
 propagation at γ = 0.05 the same single pair (0,2) crosses, reaching
 0.335 against 0.320 under σ_z, while (1,3) stays at 0.240 and the ring
 neighbours at 0.249
-([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)).
+([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)).
 At this γ, which pair crosses is not set by which qubits the dephasing
 leaves alone.
 
@@ -389,7 +389,7 @@ detection (Task 010c) and the alternating state (Task 010b).
 
 These are the tool's Euler runs, and the step shows in their numbers.
 Under exact propagation
-([delta_calc_pairwise_bridge.py](../../simulations/delta_calc_pairwise_bridge.py)):
+([delta_calc_pairwise_bridge.py](../../simulations/crossing/delta_calc_pairwise_bridge.py)):
 at γ = 0.01 pair (0,2) first crosses at 0.264, peaks at 0.407 and passes
 ¼ upward 5 times in t ≤ 10, where the Euler run counts 13, the unitary
 count; at γ = 0.05 the ring neighbours stay at 0.247 and only (0,2)
@@ -398,7 +398,7 @@ no pair does, (0,2) peaking at 0.245, so its γ_c is 0.096;
 at γ = 0.20 the (0,2) maximum is 0.157; and in the Ising run of §9.2
 every pair stays at C·Ψ = 0. The N = 6 column of §9.1 is rerun, in the tool's
 reading and exactly, by
-[delta_calc_pairwise_bridge_n6.py](../../simulations/delta_calc_pairwise_bridge_n6.py).
+[delta_calc_pairwise_bridge_n6.py](../../simulations/crossing/delta_calc_pairwise_bridge_n6.py).
 
 ### 9.1 N = 6 Ring (Question 2)
 

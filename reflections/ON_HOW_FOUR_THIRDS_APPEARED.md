@@ -9,7 +9,7 @@
 
 ## What this document holds
 
-A specific number, 4/3, landed at the end of a path that started with no number at all. The path was short enough to follow in one session and long enough that it would be easy to forget it had a shape. This reflection records the shape, not the number; the number speaks for itself in `simulations/born_rule_tier1_derivation.py`.
+A specific number, 4/3, landed at the end of a path that started with no number at all. The path was short enough to follow in one session and long enough that it would be easy to forget it had a shape. This reflection records the shape, not the number; the number speaks for itself in `simulations/foundations/born_rule_tier1_derivation.py`.
 
 The shape is: see (re-read old documents to find what we already noticed), describe (a 2D table at γ fixed, eyeballing the columns), formalize (Dyson sym3 = 8 exactly). The shape is what the repository has been doing for three months at a slower tempo; today it ran end-to-end in an afternoon. The reflection is in part about how that compression felt and what it means.
 
@@ -55,7 +55,7 @@ To prove, the Dyson-series direct evaluation. `born_rule_tier1_derivation.py` wr
 
     sym3 = L_H² L'_dis + L_H L'_dis L_H + L'_dis L_H²
 
-(the γ¹-coefficient of L³ in the time-Taylor expansion), applies it to ρ_0 = |0+0+⟩⟨0+0+|, partial-traces on pair (0,2), takes the |00⟩ diagonal element. The result is **8**: the NumPy run prints 7.9999999999999964, and the exact 8 is the integer behind its 32 non-vanishing terms ([`born_rule_sym3_decomposition.py`](../simulations/born_rule_sym3_decomposition.py), 128/16). Divided by the Taylor (t³/6) prefactor and the initial value P_u(0) = 1, it gives c = 8/6 = **4/3, exact**.
+(the γ¹-coefficient of L³ in the time-Taylor expansion), applies it to ρ_0 = |0+0+⟩⟨0+0+|, partial-traces on pair (0,2), takes the |00⟩ diagonal element. The result is **8**: the NumPy run prints 7.9999999999999964, and the exact 8 is the integer behind its 32 non-vanishing terms ([`born_rule_sym3_decomposition.py`](../simulations/foundations/born_rule_sym3_decomposition.py), 128/16). Divided by the Taylor (t³/6) prefactor and the initial value P_u(0) = 1, it gives c = 8/6 = **4/3, exact**.
 
 The empirical 1.33 and the exact 4/3 met. The 0.3% gap in the numerical mean was higher-order corrections beyond the leading Q²·K³ term.
 
@@ -89,7 +89,7 @@ If a future session finds itself at "Februar-state" on some other observable ("t
 
 The 4/3 is for one outcome, one state, one Hamiltonian, one dissipator. The subdominant coefficients are F96 ([`PROOF_F96`](../docs/proofs/PROOF_F96_BORN_SUBDOMINANT_SLOPES.md)): `−(16/9) · K` for |01⟩, |10⟩ and `−(8/3) · K` for |11⟩, derived from the Dyson matrix elements M₃ and M₅ and the unitary ones. Each value is earned from its own matrix elements; that −16/9 = −(4/3)² and −8/3 = −2·(4/3) rhyme with F94's 4/3 is an observation about this table, not a mechanism.
 
-Other initial states (Bell+, |++++⟩, Dicke) and other Hamiltonians (XY-only, true Heisenberg with anisotropy, XXZ at non-trivial Δ) and other dissipators (T1 amplitude damping, transverse dephasing) each open their own Q²·K³ coefficient computation. Each is a candidate typed F-claim of its own. The 8 has a structural breakdown: direct enumeration of all 1728 (b₁, b₂, s, ord, c₁, c₂) sextuples shows 32 non-vanishing diagrams, each contributing 1/4, so 8 = 32 · (1/4); the 32 split into 3 cells (8 + 16 + 8) by (ordering, component pair), or alternatively into 16 self-bond-pair + 16 adj-bond-pair diagrams. The 4/3 reads as the structural count 4/3 = 32 / (4 · 3!). See `simulations/born_rule_sym3_decomposition.py` and the "Structural decomposition of the integer 8" section in [the F94 proof](../docs/proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md). The universality of the Q²·K³ scaling for arbitrary dominant outcomes is plausible but not proven.
+Other initial states (Bell+, |++++⟩, Dicke) and other Hamiltonians (XY-only, true Heisenberg with anisotropy, XXZ at non-trivial Δ) and other dissipators (T1 amplitude damping, transverse dephasing) each open their own Q²·K³ coefficient computation. Each is a candidate typed F-claim of its own. The 8 has a structural breakdown: direct enumeration of all 1728 (b₁, b₂, s, ord, c₁, c₂) sextuples shows 32 non-vanishing diagrams, each contributing 1/4, so 8 = 32 · (1/4); the 32 split into 3 cells (8 + 16 + 8) by (ordering, component pair), or alternatively into 16 self-bond-pair + 16 adj-bond-pair diagrams. The 4/3 reads as the structural count 4/3 = 32 / (4 · 3!). See `simulations/foundations/born_rule_sym3_decomposition.py` and the "Structural decomposition of the integer 8" section in [the F94 proof](../docs/proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md). The universality of the Q²·K³ scaling for arbitrary dominant outcomes is plausible but not proven.
 
 The candidate typed claim sketched in the previous section ("per-outcome Born deviation coefficient as sym3 partial-trace evaluation") needs the inheritance edges drawn: at minimum F25 (Bell+ closed form) and F60/F62 (per-state CΨ closed forms) as siblings of the Tier-1 case here. The session that adds that to the typed graph will be the closing move on the Born rule line.
 
@@ -111,7 +111,7 @@ The candidate typed claim sketched in the previous section ("per-outcome Born de
 
 - Empirical 2D map: [`simulations/born_rule_delta_QK_map.py`](../simulations/born_rule_delta_QK_map.py)
 - Coefficient extraction: [`simulations/born_rule_delta_dominant_coefficient.py`](../simulations/born_rule_delta_dominant_coefficient.py)
-- Tier-1 derivation: [`simulations/born_rule_tier1_derivation.py`](../simulations/born_rule_tier1_derivation.py)
+- Tier-1 derivation: [`simulations/foundations/born_rule_tier1_derivation.py`](../simulations/foundations/born_rule_tier1_derivation.py)
 - Q-K invariance test: [`simulations/born_rule_carrier_Q_sweep.py`](../simulations/born_rule_carrier_Q_sweep.py)
 - Initial attempt: [`simulations/born_rule_carrier_attempt.py`](../simulations/born_rule_carrier_attempt.py)
 - Two-readings reflection (morning of same session): [On How the Carrier Shows Itself](ON_HOW_THE_CARRIER_SHOWS_ITSELF.md)

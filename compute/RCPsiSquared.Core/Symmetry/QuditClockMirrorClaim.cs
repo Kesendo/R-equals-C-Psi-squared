@@ -26,7 +26,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Live witness: <c>inspect --root clockmirror</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/QuditClockMirrorWitness.cs</c>), which reads the mirror identities
 /// exactly in ℤ[ζ_m] on every matrix unit, a different road from the page's gate
-/// <c>simulations/qudit_clock_mirror_gate.py</c> (superoperators modulo two primes under a norm bound).</para></summary>
+/// <c>simulations/mirror/qudit_clock_mirror_gate.py</c> (superoperators modulo two primes under a norm bound).</para></summary>
 public sealed class QuditClockMirrorClaim : Claim
 {
     public PalindromeTwoEndCountClaim TwoEndCount { get; }

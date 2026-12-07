@@ -189,7 +189,7 @@ always is; three equal values at consecutive N then make the trace constant. At 
 use the word Z₀ H Z₂ H³ Z₁ (trace 4i and −4i). A second route agrees at N = 3 for all 14: the F158 end
 count at unit rates is dim ker L = 2 against dim ker(L + 2σ) = 0 for the four pairs of the first row and
 1 against 0 for the other ten. Gate:
-[`cube_old_questions_gate.py`](../../simulations/cube_old_questions_gate.py) G10.
+[`cube_old_questions_gate.py`](../../simulations/mirror/cube_old_questions_gate.py) G10.
 
 ## Open questions
 
@@ -200,5 +200,5 @@ count at unit rates is dim ker L = 2 against dim ker(L + 2σ) = 0 for the four p
 - [the V-Effect palindrome](V_EFFECT_PALINDROME.md): the original 14-of-36 result, March 2026.
 - [the V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): structural location of the break (w=1, 2 sectors at N=3).
 - [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): analytical proof of (w=0, w=N) extreme-sector immunity.
-- [`simulations/framework_archive.py`](../../simulations/framework_archive.py): the framework primitives as they stood; the live package is [`simulations/framework/`](../../simulations/framework/).
+- [`simulations/mirror/framework_archive.py`](../../simulations/mirror/framework_archive.py): the framework primitives as they stood; the live package is [`simulations/framework/`](../../simulations/framework/).
 - `simulations/veffect_36_combos_via_framework.py`: this calculation's pipeline.

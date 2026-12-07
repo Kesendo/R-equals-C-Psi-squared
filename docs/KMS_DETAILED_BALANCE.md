@@ -479,7 +479,7 @@ M_β is, up to the same sign, the antilinear K∘Γ_β∘S_XY, with K the entry-
 conjugation. Read the other way, it is the X-dephasing Π carried to a finite
 temperature by the thermal weight.
 
-Exact over ℚ(i) in [`cube_moves_gate.py`](../simulations/cube_moves_gate.py) M11:
+Exact over ℚ(i) in [`cube_moves_gate.py`](../simulations/mirror/cube_moves_gate.py) M11:
 the one-site identity with symbolic rate and q; the anticommutation of τ on a real
 triangle and on one with hoppings 1, 2 and 3i at Δ = 7⁄10; the full element on that
 triangle at γ↑ = γ↓/4 with three different rates; two ratios, a hopping pair

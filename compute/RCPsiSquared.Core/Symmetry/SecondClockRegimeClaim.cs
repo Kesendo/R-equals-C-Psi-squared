@@ -30,7 +30,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// are the (2,2) half-filling sector, the same N=3/N=4 specials the rest of the project keeps meeting.</para>
 ///
 /// <para>Tier1Derived (2026-07-19): gate-verified as a 2D regime map (15/15 across chain / disordered-chain /
-/// ring / star / complete × N=4,5,6, simulations/second_clock_regime_axis.py) and live (the N=4 frame is a
+/// ring / star / complete × N=4,5,6, simulations/spectral/second_clock_regime_axis.py) and live (the N=4 frame is a
 /// self-validating full-Liouvillian gate, inspect --root secondclock). The former cap by the weaker parent
 /// <see cref="CoherenceHorizonClaim"/> lifted when that claim's ring-seam open piece (the 2-excitation
 /// (2,2)/(N−2,N−2) doublet) was resolved and reviewed (PROOF_RING_HANDOVER_SLOPE, 2026-07-19); both parents
@@ -69,7 +69,7 @@ public sealed class SecondClockRegimeClaim : Claim
                "CEILING) are the (2,2) half-filling sector. Gate-verified 15/15 over chain/disordered/ring/star/" +
                "complete × N=4,5,6.",
                Tier.Tier1Derived,
-               "simulations/second_clock_regime_axis.py + " +
+               "simulations/spectral/second_clock_regime_axis.py + " +
                "compute/RCPsiSquared.Diagnostics/Foundation/SecondClockRegimeWitness.cs (SecondClockRegimeWitness, inspect --root secondclock)")
     {
         Horizon = horizon ?? throw new ArgumentNullException(nameof(horizon));

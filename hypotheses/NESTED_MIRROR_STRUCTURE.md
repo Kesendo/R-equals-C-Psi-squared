@@ -25,7 +25,7 @@ H_SB    = J * 0.5 * (X (x) X + Y (x) Y)        (J = 1.0)
 L_jump  = sqrt(gamma_B) * I (x) Z               (gamma_B = 0.1)
 ```
 
-Reproducer: [`simulations/qubit_in_qubit_layer_mirror.py`](../simulations/qubit_in_qubit_layer_mirror.py).
+Reproducer: [`simulations/mirror/qubit_in_qubit_layer_mirror.py`](../simulations/mirror/qubit_in_qubit_layer_mirror.py).
 
 ---
 
@@ -41,15 +41,15 @@ The reduced coherence |ρ_S_{01}|(t) is non-monotonic: it dips to 0.0493 at t=5 
 
 Five threads, all of them productive:
 
-1. **Class scaling.** The first guess was (N+1) evenly-spaced classes at -k·2γ/N. **Falsified at N=3:** 12 distinct Re(λ) values, not 4, positions Hamiltonian-determined ([`qubit_in_qubit_n3.py`](../simulations/qubit_in_qubit_n3.py)).
+1. **Class scaling.** The first guess was (N+1) evenly-spaced classes at -k·2γ/N. **Falsified at N=3:** 12 distinct Re(λ) values, not 4, positions Hamiltonian-determined ([`qubit_in_qubit_n3.py`](../simulations/spectral/qubit_in_qubit_n3.py)).
 
-2. **SWAP ±1 pattern.** Genuine, not a basis artifact, but perturbative: |⟨SWAP⟩| = 1 - (γ/J)²/2 from [H, SWAP] = 0 at the bare Hamiltonian level ([`nested_mirror_swap_check.py`](../simulations/nested_mirror_swap_check.py)).
+2. **SWAP ±1 pattern.** Genuine, not a basis artifact, but perturbative: |⟨SWAP⟩| = 1 - (γ/J)²/2 from [H, SWAP] = 0 at the bare Hamiltonian level ([`nested_mirror_swap_check.py`](../simulations/mirror/nested_mirror_swap_check.py)).
 
-3. **Coupling robustness.** Three-class structure survives any coupling with at least one off-diagonal Pauli channel (XX+YY, XXX, XX, YY, XX+ZZ). Pure ZZ breaks it ([`qubit_in_qubit_coupling_sweep.py`](../simulations/qubit_in_qubit_coupling_sweep.py)).
+3. **Coupling robustness.** Three-class structure survives any coupling with at least one off-diagonal Pauli channel (XX+YY, XXX, XX, YY, XX+ZZ). Pure ZZ breaks it ([`qubit_in_qubit_coupling_sweep.py`](../simulations/spectral/qubit_in_qubit_coupling_sweep.py)).
 
-4. **Rebound mechanism.** Mirror modes are necessary AND sufficient for the rebound. Removing them eliminates it; mirror-only initial condition reproduces it exactly ([`qubit_in_qubit_mode_projection.py`](../simulations/qubit_in_qubit_mode_projection.py)).
+4. **Rebound mechanism.** Mirror modes are necessary AND sufficient for the rebound. Removing them eliminates it; mirror-only initial condition reproduces it exactly ([`qubit_in_qubit_mode_projection.py`](../simulations/dynamics/qubit_in_qubit_mode_projection.py)).
 
-5. **Where the classes come from.** This is where the work changed character. The three classes are not a new algebraic object; they are the three quantization levels {0, 0.5, 1} of ⟨n_XY⟩_B, applied as the **Absorption Theorem** Re(λ) = -2γ_B · ⟨n_XY⟩_B at single-site dephasing ([`nested_mirror_absorption_theorem.py`](../simulations/nested_mirror_absorption_theorem.py)). At N=3 the levels refract into 12, controlled by the chain Hamiltonian's mode structure ([`nested_mirror_absorption_theorem_n3.py`](../simulations/nested_mirror_absorption_theorem_n3.py)).
+5. **Where the classes come from.** This is where the work changed character. The three classes are not a new algebraic object; they are the three quantization levels {0, 0.5, 1} of ⟨n_XY⟩_B, applied as the **Absorption Theorem** Re(λ) = -2γ_B · ⟨n_XY⟩_B at single-site dephasing ([`nested_mirror_absorption_theorem.py`](../simulations/spectral/nested_mirror_absorption_theorem.py)). At N=3 the levels refract into 12, controlled by the chain Hamiltonian's mode structure ([`nested_mirror_absorption_theorem_n3.py`](../simulations/spectral/nested_mirror_absorption_theorem_n3.py)).
 
 ---
 
@@ -57,7 +57,7 @@ Five threads, all of them productive:
 
 Two more pieces fell into place when we pulled the same thread.
 
-**J as second quantization axis.** Sweeping J at fixed γ_B shows the level structure is born from coupling: J=0 gives only {0, 1} (pure absorption); J→∞ at N=3 converges to {0, ¼, ⅜, ½, ⅝, ¾, 1} (multiples of ⅛, Hamiltonian projection weights). The ¼ in this set is **not** the CΨ = ¼ fold boundary; it is N-specific, falsified as a universal connection (see [`nested_mirror_asymptote.py`](../simulations/nested_mirror_asymptote.py), [`nested_mirror_refraction.py`](../simulations/nested_mirror_refraction.py)).
+**J as second quantization axis.** Sweeping J at fixed γ_B shows the level structure is born from coupling: J=0 gives only {0, 1} (pure absorption); J→∞ at N=3 converges to {0, ¼, ⅜, ½, ⅝, ¾, 1} (multiples of ⅛, Hamiltonian projection weights). The ¼ in this set is **not** the CΨ = ¼ fold boundary; it is N-specific, falsified as a universal connection (see [`nested_mirror_asymptote.py`](../simulations/dynamics/nested_mirror_asymptote.py), [`nested_mirror_refraction.py`](../simulations/spectral/nested_mirror_refraction.py)).
 
 **Two Z₂ symmetries together explain 3+10+3.** The Liouvillian commutes with two independent Z₂ operators, both proven for all N:
 

@@ -10,7 +10,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// <see cref="GreyRoomLadderImagesWitness"/>). Every identity is exact in integers; every image rank is an
 /// exact lower bound met from above, every loss an exact rank, and every room an upper bound modulo primes,
 /// so every comparison is exact in its stated direction. The literals are the page's (docs/THE_GREY_GLASS.md,
-/// read there by the committed gate simulations/grey_glass_gate.py, its checks G7, G8, G10, G11, G12 and G13, and
+/// read there by the committed gate simulations/spectral/grey_glass_gate.py, its checks G7, G8, G10, G11, G12 and G13, and
 /// by the sober twin GreyRoom; the odd ring's
 /// empty (2, 1) floor by PROOF_RING_GAP_DOMINANCE; the odd ring's (1, 1) by F170's N − 1 at the uniform point),
 /// asserted BESIDE the ladder theorem's closed form C(N, k), so a gate built only from the formula cannot pass

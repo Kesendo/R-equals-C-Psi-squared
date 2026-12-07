@@ -75,7 +75,7 @@ public sealed class TwoByTwoExceptionalPointClaim : Claim
             "Jordan block; the repository's settings where this 2 × 2 is exact and closed are one object written in " +
             "several books; self-orthogonality of the coalesced vector belongs to the complex-symmetric writing",
             Tier.Tier1Derived,
-            "docs/THE_DOUBLE_ROOT.md (One 2 × 2 in many settings) + simulations/two_by_two_ep_family.py")
+            "docs/THE_DOUBLE_ROOT.md (One 2 × 2 in many settings) + simulations/spectral/two_by_two_ep_family.py")
     {
     }
 

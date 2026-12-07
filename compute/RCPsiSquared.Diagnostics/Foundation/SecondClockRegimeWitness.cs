@@ -19,7 +19,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// Q=2 and Q=8, reads the high-Q fate from the commutant rep structure (<see cref="StructuralCeilingWitness"/>,
 /// exact, no Q=1000 eigenvalue-precision risk), classifies the regime, and asserts it matches the
 /// gate-verified 2D map — all three regimes (EP-horizon: chain/disordered/star; gradual: ring; ceiling:
-/// complete) are present at N=4. The C# twin of simulations/second_clock_regime_axis.py (which gates
+/// complete) are present at N=4. The C# twin of simulations/spectral/second_clock_regime_axis.py (which gates
 /// 15/15 over N=4,5,6; the N=5,6 EP/gradual confirmation needs the 1024²/4096² Liouvillian and stays in
 /// the Python verifier, while the high-Q ceiling ladder below is exact and cheap at every N).</para></summary>
 public sealed class SecondClockRegimeWitness : IInspectable

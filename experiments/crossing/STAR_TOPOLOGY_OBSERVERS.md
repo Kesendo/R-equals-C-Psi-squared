@@ -1023,7 +1023,7 @@ the window merely gets narrower.
 ## 10. Simulation Code
 
 - [`simulations/star_topology_v2.py`](../../simulations/star_topology_v2.py): 3-qubit star topology, RK4 integration
-- [`simulations/star_n_observer.py`](../../simulations/star_n_observer.py): N-qubit with asymmetric coupling
+- [`simulations/crossing/star_n_observer.py`](../../simulations/crossing/star_n_observer.py): N-qubit with asymmetric coupling
 - [`simulations/star_topology_v3.py`](../../simulations/star_topology_v3.py): N-qubit with equal coupling, J_AB support, threshold sweeps
 - [`simulations/star_topology_converged.py`](../../simulations/star_topology_converged.py): the converged re-measurement, exact propagator beside the repo's RK4
 - [`simulations/verify_star_topology.py`](../../simulations/verify_star_topology.py): eight claim checks against `star_topology_v2.py`

@@ -235,7 +235,7 @@ def test_veffect_control_runner_pins_refinement_and_transpose_outputs():
 
 
 def test_withdrawn_lens_direct_run_emits_no_decomposition():
-    output = _run("simulations/neural_framework_lens.py")
+    output = _run("simulations/substrates/neural_framework_lens.py")
     assert "withdrawn" in output.lower()
     assert "neural_translation_gate.py" in output
     for forbidden in ("if and only if", "mag-only", "gap closed", "decomposition"):

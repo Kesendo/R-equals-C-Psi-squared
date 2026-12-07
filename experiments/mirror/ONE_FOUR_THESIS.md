@@ -1,7 +1,7 @@
 # The one-four thesis: one i, two Z₄ gradings, tied at the square
 
 **Date:** 2026-07-16
-**Status:** Closed. The strong form is refuted at every N (closed form, deviation ±2^(N−1)); the factorization form is derived and exact. Gate: [one_four_thesis.py](../../simulations/one_four_thesis.py) (68 checks, N = 2..12).
+**Status:** Closed. The strong form is refuted at every N (closed form, deviation ±2^(N−1)); the factorization form is derived and exact. Gate: [one_four_thesis.py](../../simulations/mirror/one_four_thesis.py) (68 checks, N = 2..12).
 
 *Before the formulas: the question here is a suspicion of sameness. The number 4 kept
 appearing in unrelated corners of this project, in a kill sign, in a holonomy, in a
@@ -133,7 +133,7 @@ geometry, a third clock on the same i: [the third clock](../spectral/SEED_HOLONO
 
 ## Verification
 
-    python simulations/one_four_thesis.py
+    python simulations/mirror/one_four_thesis.py
 
 68 checks: Π⁴ = I and Π² = Ad(X^⊗N) (matrix, N = 3, 4); uniform Π multiplicities
 (dense eig N = 3..5, counting N = 2..12); the combinatorial left-JW degree against

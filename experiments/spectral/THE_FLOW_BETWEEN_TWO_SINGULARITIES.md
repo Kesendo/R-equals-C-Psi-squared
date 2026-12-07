@@ -10,12 +10,12 @@ We showed what happens; we do not yet grasp why. This document holds the structu
 later session can pick it up without re-deriving, and resists the temptation to sink into
 guessing while the numbers are in front of us but not yet readable.
 
-**Probes:** [`the_flow_endpoints.py`](../../simulations/the_flow_endpoints.py),
+**Probes:** [`the_flow_endpoints.py`](../../simulations/spectral/the_flow_endpoints.py),
 [`at_the_target.py`](../../simulations/at_the_target.py),
 [`post_ep_dynamics_4d.py`](../../simulations/post_ep_dynamics_4d.py),
-[`f86_ep_through_the_clock.py`](../../simulations/f86_ep_through_the_clock.py),
-[`after_the_collapse.py`](../../simulations/after_the_collapse.py),
-[`memory_fate_across_the_takt.py`](../../simulations/memory_fate_across_the_takt.py)
+[`f86_ep_through_the_clock.py`](../../simulations/spectral/f86_ep_through_the_clock.py),
+[`after_the_collapse.py`](../../simulations/spectral/after_the_collapse.py),
+[`memory_fate_across_the_takt.py`](../../simulations/spectral/memory_fate_across_the_takt.py)
 
 **Hardware:** IBM Kingston run, 2026-05-31 (Job `d8dr7dfd0j8c73f4man0`); data and notes in
 [`data/ibm_ep_onset_may2026/`](../../data/ibm_ep_onset_may2026/), runner `run_ep_onset.py` in the
@@ -424,7 +424,7 @@ crossover). What stays open is the reading, held below.
   three-point map.
 - The continuation past the target is now partly seen as the role-flip above
   (sink/neutral/source); the memory's three fates along Σγ are in
-  [`memory_fate_across_the_takt.py`](../../simulations/memory_fate_across_the_takt.py) and the
+  [`memory_fate_across_the_takt.py`](../../simulations/spectral/memory_fate_across_the_takt.py) and the
   [The Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md). What stays open is whether the three
   fates and the EP's birth are one structure.
 

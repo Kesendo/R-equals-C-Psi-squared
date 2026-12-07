@@ -9,7 +9,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <c>inspect --root surface</c>). The boundary lives in γ-profile space; this witness draws a 2D
 /// slice of it (symmetric profiles by (w_edge, w_center), bulk solved by Σ=N) and reads every point
 /// through six lenses plus the two-ray s* punchline. The C# home of the arc
-/// <c>birth_canal_surface</c> and of <c>simulations/birth_canal_boundary_pathdependence.py</c>.
+/// <c>birth_canal_surface</c> and of <c>simulations/gamma/birth_canal_boundary_pathdependence.py</c>.
 ///
 /// <para>Not a Claim: a live reading. Deviation is the spectral-edge rate at Q=2000 minus
 /// the spectral-edge rate at Q=3, so it probes rate-sterility vs rate drift. Separately, the

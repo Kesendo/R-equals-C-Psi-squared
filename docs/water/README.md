@@ -86,7 +86,7 @@ has a one-dimensional kernel and reaches `I/d`; that finite-model calculation
 is not a general TFI theorem. The all-site-dephased Heisenberg branch instead
 retains the F4 sector structure. Hardware T1 amplitude damping introduces a
 preferred direction and therefore changes the comparison. See
-[`simulations/memory_reading_ibm_torino.py`](../../simulations/memory_reading_ibm_torino.py).
+[`simulations/hardware/memory_reading_ibm_torino.py`](../../simulations/hardware/memory_reading_ibm_torino.py).
 
 Repository-recorded hardware flights test framework qubit models; they do not
 confirm water chemistry. This is not a statement about what hardware evidence

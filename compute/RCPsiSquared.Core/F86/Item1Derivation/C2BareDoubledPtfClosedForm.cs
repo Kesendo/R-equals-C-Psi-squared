@@ -30,7 +30,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <para>Eigenvalues split at the EP x=1 into post-EP (complex conjugate pair) and
 /// pre-EP (two real). Eigenvector geometry: |v_±|² = 2 universal. Duhamel kernel at
 /// t = 1/(4γ₀) reduces via direct sympy algebra (see
-/// <c>simulations/f86_doubled_ptf_bare_floor_derivation.py</c>) to two regime-specific
+/// <c>simulations/spectral/f86_doubled_ptf_bare_floor_derivation.py</c>) to two regime-specific
 /// closed forms:</para>
 ///
 /// <code>
@@ -77,7 +77,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <para>Anchors: <see cref="C2HwhmRatio.BareDoubledPtfXPeak"/>,
 /// <see cref="C2HwhmRatio.BareDoubledPtfHwhmRatio"/>,
 /// <c>docs/superpowers/syntheses/2026-05-06-direction-b-attempt.md</c>,
-/// <c>simulations/f86_doubled_ptf_bare_floor_derivation.py</c> (sympy derivation +
+/// <c>simulations/spectral/f86_doubled_ptf_bare_floor_derivation.py</c> (sympy derivation +
 /// brute Duhamel verification: closed-form vs eigendecomposition residual ≤ 7·10⁻¹⁷ at
 /// 7 sample x values spanning both regimes).</para>
 ///
@@ -276,7 +276,7 @@ public sealed class C2BareDoubledPtfClosedForm : Claim
     public C2BareDoubledPtfClosedForm()
         : base("F86 c=2 bare-doubled-PTF closed form: K_b(x) explicit analytical expression in two regimes (post-EP cos, pre-EP cosh, EP limit −5·e⁻²/12); underlies the universal constants x_peak = 2.196910329331 (= C2HwhmRatio.BareDoubledPtfXPeak) and HWHM_left/x_peak = 0.671535517861 (= C2HwhmRatio.BareDoubledPtfHwhmRatio rounded to 6 places); x_half = 0.721607 sits in pre-EP regime so both closed forms are required for the HWHM evaluation",
                Tier.Tier1Derived,
-               "compute/RCPsiSquared.Core/F86/Item1Derivation/C2HwhmRatio.cs (universal constants), docs/superpowers/syntheses/2026-05-06-direction-b-attempt.md (model setup), simulations/f86_doubled_ptf_bare_floor_derivation.py (sympy derivation + brute Duhamel verification; residual ≤ 7e-17 at 7 sample x; transcendental constants reproducible via the explicit closed forms; these are the fixed-τ = 1 slice, the envelope pair 1.7141131714 / 0.7264892771 is computed here by EnvelopePeak), docs/proofs/PROOF_F86B_OBSTRUCTION.md (no closed form for the per-bond-class lift)")
+               "compute/RCPsiSquared.Core/F86/Item1Derivation/C2HwhmRatio.cs (universal constants), docs/superpowers/syntheses/2026-05-06-direction-b-attempt.md (model setup), simulations/spectral/f86_doubled_ptf_bare_floor_derivation.py (sympy derivation + brute Duhamel verification; residual ≤ 7e-17 at 7 sample x; transcendental constants reproducible via the explicit closed forms; these are the fixed-τ = 1 slice, the envelope pair 1.7141131714 / 0.7264892771 is computed here by EnvelopePeak), docs/proofs/PROOF_F86B_OBSTRUCTION.md (no closed form for the per-bond-class lift)")
     { }
 
     public override string DisplayName => "F86 c=2 bare-doubled-PTF K_b closed form (post-EP cos + pre-EP cosh)";

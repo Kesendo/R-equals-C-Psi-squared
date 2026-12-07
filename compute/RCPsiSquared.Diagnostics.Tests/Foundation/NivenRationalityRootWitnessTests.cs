@@ -7,7 +7,7 @@ using Xunit;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live Niven-root witness recomputes the three cyclotomic faces and the N=4 first-golden hinge.
-/// Pure arithmetic; the sympy-exact minimal-polynomial proof is simulations/niven_rationality_root.py.</summary>
+/// Pure arithmetic; the sympy-exact minimal-polynomial proof is simulations/spectral/niven_rationality_root.py.</summary>
 public class NivenRationalityRootWitnessTests
 {
     [Fact]

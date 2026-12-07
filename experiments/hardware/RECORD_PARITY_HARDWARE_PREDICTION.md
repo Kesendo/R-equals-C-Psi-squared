@@ -6,7 +6,7 @@
 re-opened exactly where the bank note says it must, at the sim-gate stage.
 The sim-gate machinery is built and REHEARSED at the pinned scales: ONE
 sim-gate module (circuits, estimator, verdict, band freezing:
-`simulations/record_parity_gates.py`, PROMOTED at the round-31 fold, prior-work
+`simulations/hardware/record_parity_gates.py`, PROMOTED at the round-31 fold, prior-work
 M4: the rehearsal numbers below are its outputs and the pinned empty round on the
 frozen numbers needs a repo artifact to run against; F129's committed gate scripts
 are the precedent; it enters the repo with the next commit, BEFORE the binding
@@ -1508,7 +1508,7 @@ registry); **CODE-IDENTITY PIN, round
 29, stats M2: the runner IMPORTS the promoted sim-gate module's verdict function and
 estimator; the measured joint power and negative-control rates are properties of that
 code object, and a re-implementation would void their transfer; the promoted module
-is `simulations/record_parity_gates.py` (round 31) and the freeze commit hash binds
+is `simulations/hardware/record_parity_gates.py` (round 31) and the freeze commit hash binds
 it; a runner-VERIFY line asserts the import**)
 → fresh calibration + hard aborts → **Tom's explicit
 go** (the GO POSITION pinned, round 30, spec m8: Tom's 2026-08-04 08:12 advance go,
@@ -1586,7 +1586,7 @@ neighborhood or the m ≈ 0 Z-diagonal branch, which the accepted set states), n
   gauge baselines named; F136(iv) zeroes the S-idle dephasing the η bundle
   budgeted); prior-work M3 = the 7a/7b house architecture citations restored
   (F129/Concentrator; the re-freeze trigger is F129's verbatim); prior-work M4 =
-  the module PROMOTED (`simulations/record_parity_gates.py`, F129's
+  the module PROMOTED (`simulations/hardware/record_parity_gates.py`, F129's
   committed-gate precedent; enters the repo before the binding freeze);
   prior-work M5 = twin-submit reconciled with F129 §9 (one ANALYZED job, scope
   sentence kept; Kingston always submitted first, spec m8); minors: branch-1

@@ -158,7 +158,7 @@ does not test this recurrence theorem.
 
 ## Numerical verification
 
-`simulations/cardioid_parametrization_tier1.py` traces 1000 φ values across [0, 2π] and verifies:
+`simulations/crossing/cardioid_parametrization_tier1.py` traces 1000 φ values across [0, 2π] and verifies:
 
 - Magnitude invariance: max |z*(φ)| − min |z*(φ)| over 1000 samples is 5.55 × 10⁻¹⁷ (std ≈ 2.5 × 10⁻¹⁷).
 - Algebraic identity c(φ) = z*(1 − z*): max floating residual 1.24 × 10⁻¹⁶ over 1000 φ.
@@ -166,7 +166,7 @@ does not test this recurrence theorem.
 
 ## Anchors
 
-- Numerical + algebraic verification: [`simulations/cardioid_parametrization_tier1.py`](../../simulations/cardioid_parametrization_tier1.py)
+- Numerical + algebraic verification: [`simulations/crossing/cardioid_parametrization_tier1.py`](../../simulations/crossing/cardioid_parametrization_tier1.py)
 - F95 (companion: real-c angle): [`PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md`](PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md), [`F95 ANALYTICAL_FORMULAS entry`](../ANALYTICAL_FORMULAS.md#f95)
 - Complex-CΨ comparison/motivation only: [`experiments/crossing/CPSI_COMPLEX_PLANE.md`](../../experiments/crossing/CPSI_COMPLEX_PLANE.md) (the document supplies no map from that hardware readout to recurrence c and no test of F97)
 - Februar boundary precursor: [`experiments/crossing/BOUNDARY_NAVIGATION.md`](../../experiments/crossing/BOUNDARY_NAVIGATION.md) (real-c θ-compass)
