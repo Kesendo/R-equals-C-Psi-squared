@@ -5,7 +5,7 @@ hardware via tomography.
 The soft Hamiltonian XY+YX is XX+YY with the middle qubit turned by (X+Y)/√2,
 which keeps the Z-dephasing and leaves q0 and q2 alone, so the soft − truly
 contrast this design measures is one dynamics at two middle-qubit states, not
-the soft class (experiments/MARRAKESH_THREE_LAYERS.md, Layer 3).
+the soft class (experiments/hardware/MARRAKESH_THREE_LAYERS.md, Layer 3).
 
 This is the FIRST framework-based experimental design. All Hamiltonians,
 operators, and predicted observables are constructed via framework.py

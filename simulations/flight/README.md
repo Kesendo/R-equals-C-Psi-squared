@@ -80,7 +80,7 @@ worse than no copy, because it looks authoritative.
 ## Where the rest of the flight lives
 
 - The pre-registration, which governs everything here:
-  [`experiments/CORNER_BEAT_HARDWARE_PREDICTION.md`](../../experiments/CORNER_BEAT_HARDWARE_PREDICTION.md)
+  [`experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md`](../../experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md)
 - The committed gate the runner checks its fit against:
   [`simulations/corner_beat_gate.py`](../corner_beat_gate.py)
 - Open questions about the conventions this runner uses are now tracked by
@@ -95,7 +95,7 @@ worse than no copy, because it looks authoritative.
 A second flight lives here, written in this directory from the start rather
 than copied from the pipeline tree, so there is no source hash to drift from.
 Its pre-registration and flight record, one document, is
-[`experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md);
+[`experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md`](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md);
 it flew on 2026-10-29 (job `dbhcohht9uhs73c9vpj0`), and its raw record is in
 [`data/ibm_reality_window_october2026/`](../../data/ibm_reality_window_october2026/).
 

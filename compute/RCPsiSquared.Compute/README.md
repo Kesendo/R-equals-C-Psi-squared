@@ -198,7 +198,7 @@ All timings measured on Intel Core Ultra 9 285k (24 cores), 128 GB RAM, Windows 
 | [Standing Wave Analysis](../../experiments/STANDING_WAVE_ANALYSIS.md) | Spectral structure behind XX/YY oscillation and ZZZ static behavior |
 | [Structural Cartography](../../experiments/STRUCTURAL_CARTOGRAPHY.md) | 3D spectral manifold, rate count statistics, topology survey |
 | [Cavity Modes Formula](../../experiments/CAVITY_MODES_FORMULA.md) | Zero-noise eigenfrequencies N=2-7. Closed-form via Clebsch-Gordan. Topology comparison |
-| [IBM Cavity Spectral](../../experiments/IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Sacrifice zone protects cavity modes at 2.80x. Real IBM T2* data |
+| [IBM Cavity Spectral](../../experiments/hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Sacrifice zone protects cavity modes at 2.80x. Real IBM T2* data |
 | [Random Matrix Theory](../../experiments/RANDOM_MATRIX_THEORY.md) | Direct raw-multiset consecutive-gap ratios of 21,840 eigenvalues (N=2-7), including zero gaps and separately counted undefined 0/0; no standard-ensemble calibration for this degenerate unresolved population. The centered shifted generator has a sectorwise P symmetry after resolving Π²; its full irreducible symmetry class remains OPEN. Uses `rmt` CSV export |
 | [PTF Palindrome-Breaking Perturbations](../../experiments/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) | Full left+right eigendecomposition at N=7 (XY chain, PTF convention) for EP / channel-uniform mode geometry. Uses `ptf` binary export |
 

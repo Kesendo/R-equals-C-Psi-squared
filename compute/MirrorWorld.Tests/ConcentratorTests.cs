@@ -3,7 +3,7 @@ using MirrorWorld;
 namespace MirrorWorldTests;
 
 // From-below guard for the site-resolved rate cross-check (Program run mode "concentrator"), the
-// continuous-Lindblad comparator for experiments/IBM_CONCENTRATOR_RELOADED.md stage 7a. It pins:
+// continuous-Lindblad comparator for experiments/hardware/IBM_CONCENTRATOR_RELOADED.md stage 7a. It pins:
 //   (1) the J convention: hopping J = 2 reproduces the design's unit-Pauli XY bond XX+YY;
 //   (2) the site-resolved watching: siteGammas prices a coherence at -2 sum_l gamma_l*(bit l of i^j);
 //   (3) the central prediction: the continuous slope(MP)-slope(E) matches the design's flown -0.07325/step

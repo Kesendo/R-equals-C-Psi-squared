@@ -72,7 +72,7 @@ def test_confirmations_lookup_concentrator_site_contrast():
     assert '−0.07325' in e['predicted_value']          # the 7a dressed central prediction
     assert 'shot-only' in e['description']             # the binding-pooling instrument deviation
     assert 'concentrator_reloaded_7a.py' in e['framework_primitive']
-    assert e['experiment_doc'] == 'experiments/IBM_CONCENTRATOR_RELOADED.md'
+    assert e['experiment_doc'] == 'experiments/hardware/IBM_CONCENTRATOR_RELOADED.md'
 
 
 def test_confirmations_lookup_f84_heating_leg():
@@ -85,7 +85,7 @@ def test_confirmations_lookup_f84_heating_leg():
     assert 'the bath is COLD' in e['measured_value']
     assert 'V_σ± = 0.02491' in e['measured_value']     # run 2's first valid corrected-recipe V
     assert 'run_heating_leg.py' in e['framework_primitive']
-    assert e['experiment_doc'] == 'experiments/F81_VIOLATION_HARDWARE_BRIDGE.md'
+    assert e['experiment_doc'] == 'experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md'
 
 
 def test_confirmations_lookup_f120_moment_tower():
@@ -101,7 +101,7 @@ def test_confirmations_lookup_f120_moment_tower():
     assert 'EPOCH ARTIFACT' in e['measured_value']['corrected_same_day']
     assert 'f120_prep_split_reanalysis' in e['measured_value']['corrected_same_day']
     assert 'moment_tower' in e['framework_primitive']
-    assert e['experiment_doc'] == 'experiments/F120_MOMENT_TOWER_KINGSTON.md'
+    assert e['experiment_doc'] == 'experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md'
 
 
 def test_confirmations_lookup_f95_angle_steering():

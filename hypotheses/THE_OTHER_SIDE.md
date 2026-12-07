@@ -14,7 +14,7 @@ R=CPsi2 other side mirror -->
 >
 > The results have since been distilled into standalone documents:
 > - Proof: [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
-> - Hardware: [IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md)
+> - Hardware: [IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md)
 > - Resonator: [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md)
 > - Bridge: [Mediator as Quantum Transistor](MEDIATOR_AS_QUANTUM_TRANSISTOR.md)
 > - Zero: [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md)
@@ -2261,4 +2261,4 @@ the boundary.
 
 See: [Signal Analysis: Scaling](../experiments/SIGNAL_ANALYSIS_SCALING.md),
 [Resonant Return: Formula](../experiments/RESONANT_RETURN.md),
-[IBM Concentrator (selective DD on hardware)](../experiments/IBM_CONCENTRATOR.md)
+[IBM Concentrator (selective DD on hardware)](../experiments/hardware/IBM_CONCENTRATOR.md)

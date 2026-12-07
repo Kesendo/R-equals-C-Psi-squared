@@ -1,7 +1,7 @@
 """The record-parity single-source module (built 2026-08-04, flight called by Tom).
 
 SINGLE SOURCE for circuits, estimator, and verdict of the record-parity flight
-(experiments/RECORD_PARITY_HARDWARE_PREDICTION.md). The sim gate (the house 7a),
+(experiments/hardware/RECORD_PARITY_HARDWARE_PREDICTION.md). The sim gate (the house 7a),
 the counts-level gate (7b), and the hardware runner all import THIS module; nothing
 is reimplemented elsewhere. PROMOTED 2026-08-04 at the round-31 fold (prior-work
 M4: the pre-reg's rehearsal numbers are this module's outputs, and the pinned

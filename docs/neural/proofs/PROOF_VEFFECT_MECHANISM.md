@@ -19,7 +19,7 @@ two-reflection shape), and [docs/neural/proofs](PROOF_PALINDROME_NEURAL.md)
 supply the connectome support null and instrument checks; the
 [neural clock record](../../../experiments/NEURAL_CLOCK_TWO_HANDS.md) supplies
 the trace reading, not fixed individual rates. Hardware-flight searches,
-including [the IBM synthesis](../../../experiments/IBM_HARDWARE_SYNTHESIS.md),
+including [the IBM synthesis](../../../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md),
 and [fw.Confirmations](../../../simulations/framework/confirmations.py) return
 no neural hardware confirmation. [GLOSSARY](../../GLOSSARY.md) separates
 evidence grades; [OpenArcs](../../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)

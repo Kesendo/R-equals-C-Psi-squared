@@ -1,6 +1,6 @@
 """Net-cooling (R2 proxy) readout on EXISTING hardware data (the bridge, part 3).
 
-Zero QPU, no Lindblad fit; companion of experiments/F81_VIOLATION_HARDWARE_BRIDGE.md.
+Zero QPU, no Lindblad fit; companion of experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md.
 
 The grounded object (confirmed in f81_identity_velocity_grounding.py): the
 f81 discriminator is 2^(N-1) x the root-sum-square of the per-site

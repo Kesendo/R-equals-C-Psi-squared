@@ -250,7 +250,7 @@ spectrum but an entry-wise rearrangement identity.
 
 **Hardware:** the single-qubit consequence of the palindrome (the
 CΨ = 1/4 crossing equation) confirmed on IBM Torino at 1.9% deviation
-([IBM Run 3](../experiments/IBM_RUN3_PALINDROME.md)); the N-qubit
+([IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md)); the N-qubit
 pairing itself is algebraic + numerical, not yet a hardware readout.
 
 **Cross-domain (tested 2026-05-01, hardened 2026-06-28):** the F1 pair-sum-constant signature was tested on the periodic table of the elements, across three property scales, with a different number of rows each (five periods of first ionization energies, four of Pauling and two of Allen electronegativity; the sweep and its numbers live in [`simulations/periodic_palindrome.py`](../simulations/periodic_palindrome.py) and §3 of [Mathematical Connections](MATHEMATICAL_CONNECTIONS.md)). The current verdict is the hardened one: the pair-sum-constant statistic is satisfied exactly by any linear ramp, the original shuffle-null significance was largely a monotonic-smoothness artifact, and the sign-flip-null re-analysis finds a residual mirror-respecting signal that cannot be pinned to F1 specifically, neither validating nor refuting it ([the hardened re-analysis](carbon/PERIODIC_PALINDROME_HARDENED.md)). The hardening ran on the five ionization-energy rows and the two Allen-labelled rows; the Pauling scale of the original sweep was never put through the sign-flip null, so it carries the older shuffle-null reading and nothing stronger. The cross-domain transport from quantum F1 to atomic shell Hamiltonians remains empirical, not derived.
@@ -355,7 +355,7 @@ symmetry read at odd and at even order. Derived in
 on hardware it entered the flown F129 experiment as the budgeted
 second-order drift, sign-consistent within the blended budget
 (the registry's F129 Kingston-fringe entry, Confirmation 24, confirms
-[the standing fringe](../experiments/IBM_F129_RAMSEY_FRINGE.md),
+[the standing fringe](../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md),
 not the anti-protection sign separately). Protection is a parity
 statement, not a shield.
 

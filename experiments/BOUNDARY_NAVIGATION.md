@@ -338,7 +338,7 @@ and even an N=2 pair's successive peaks can rise. A named structured-bath
 model shows transient reversals up to CΨ = 0.3035 that return below ¼ in all
 its stored configurations.
 
-The **IBM hardware validation** ([IBM Run 3 palindrome](IBM_RUN3_PALINDROME.md))
+The **IBM hardware validation** ([IBM Run 3 palindrome](hardware/IBM_RUN3_PALINDROME.md))
 measured the actual crossing at 1.9% deviation. The θ = 0° prediction
 maps to a specific time t* = 15.01 μs for Qubit 80, confirmed at
 t* = 15.29 μs. The compass works on real hardware.
@@ -420,6 +420,6 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
 - [Crossing Taxonomy](CROSSING_TAXONOMY.md): Type A/B/C classification at the boundary
 - [Theta-Palindrome-Echo](THETA_PALINDROME_ECHO.md): θ as channel quality indicator (r = 0.87)
 - [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md): θ decreases for Bell+ under the named Z, Pauli and amplitude-damping channels; local Markovian dynamics in general can raise it
-- [IBM Run 3](IBM_RUN3_PALINDROME.md): hardware validation of the crossing at 1.9%
+- [IBM Run 3](hardware/IBM_RUN3_PALINDROME.md): hardware validation of the crossing at 1.9%
 - [Mathematical Connections](../docs/MATHEMATICAL_CONNECTIONS.md): fold catastrophe, Feigenbaum cascade
 - [γ as Signal](GAMMA_AS_SIGNAL.md): the palindromic channel that makes CΨ readable

@@ -72,7 +72,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Confidence:** high
 **Resolving documents:**
 - `simulations/framework/confirmations.py` (`cpsi_quarter_crossing_torino_feb2026`): registry authority reports measured 114.7 μs and t*/T₂* = 1.036 versus 0.950 on the same T₂* (9.1% above); qualitative, not a precision match
-- `experiments/IBM_QUANTUM_TOMOGRAPHY.md` (§ `The ¼ Crossing`): same finite Q52 record; its all-samples T₂* fit (110.1 μs) gives 1.041 against 0.949, 9.7%
+- `experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md` (§ `The ¼ Crossing`): same finite Q52 record; its all-samples T₂* fit (110.1 μs) gives 1.041 against 0.949, 9.7%
 **Rationale:** Q52 is a qualitative crossing record, not a precision match: measured t* = 114.7 μs, t*/T₂* = 1.036, 9.1% above the generalized prediction 0.950 on the same T₂* = 110.7 μs. The old 115.0-versus-114.7 comparison reused the same interpolated hardware record and was not an independent prediction.
 **Search terms used:** "IBM Torino", "Q52", "qualitative crossing", "tomography"
 
@@ -89,7 +89,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** resolved
 **Confidence:** high
 **Resolving documents:**
-- `experiments/IBM_HARDWARE_SYNTHESIS.md` (lines 143-166): hardware data comparing no DD, uniform DD, selective DD
+- `experiments/hardware/IBM_HARDWARE_SYNTHESIS.md` (lines 143-166): hardware data comparing no DD, uniform DD, selective DD
 **Rationale:** Documented hardware result. The 3.2x figure is listed under "What we have" as verified experimental data. Not an open question.
 **Search terms used:** "selective DD", "uniform DD", "3.2x", "dynamical decoupling"
 
@@ -138,7 +138,7 @@ protocol in the repository has closed those gates, so the question remains open.
 **Proposed Status:** open (Q52 late-component mechanism; a measurement offset leading, its form unranked; boundary reading closed as proposed)
 **Confidence:** high
 **Resolving documents:** none
-**Related evidence:** `experiments/FIXED_POINT_SHADOW.md` closes the boundary reading as proposed on Q52's own record (the coherence turned straight through the crossing, and the late direction lies 4.4 standard errors from the fixed point's; the late phase is static with equal ⟨X⟩ and ⟨Y⟩ offsets) and reads the March records as each qubit's detuning (Q102 in magnitude as the Ramsey fits in `data/ibm_run3_march2026/` read it, the March 12 fit also in `experiments/QUANTUM_SONAR.md`; Q80 within what its fits resolve), taken with a late window that closed before a residual of Q52's size could show; `experiments/IBM_ABSORPTION_THEOREM.md` §4 reads the same tail as a readout offset.
+**Related evidence:** `experiments/hardware/FIXED_POINT_SHADOW.md` closes the boundary reading as proposed on Q52's own record (the coherence turned straight through the crossing, and the late direction lies 4.4 standard errors from the fixed point's; the late phase is static with equal ⟨X⟩ and ⟨Y⟩ offsets) and reads the March records as each qubit's detuning (Q102 in magnitude as the Ramsey fits in `data/ibm_run3_march2026/` read it, the March 12 fit also in `experiments/QUANTUM_SONAR.md`; Q80 within what its fits resolve), taken with a late window that closed before a residual of Q52's size could show; `experiments/hardware/IBM_ABSORPTION_THEOREM.md` §4 reads the same tail as a readout offset.
 **Rationale:** A detuning cannot be the Q52 late component: its phase does not rotate, and a detuning leaves |ρ₀₁| unchanged. A measurement offset leads without being certified, and the record does not rank its two simple forms (a readout asymmetry, against which the t = 0 sample's ⟨Y⟩ stands, and a basis-pulse leak of ⟨Z⟩); the |+⟩/|−⟩ control narrows the mechanism to one of two families (a preparation-independent offset or a prepared coherence), and a readout-assignment measurement with |0⟩ and |1⟩ read in X and Y separates the readout part from the leak.
 **Search terms used:** "late-time coherence", "Q52", "detuning hypothesis"
 

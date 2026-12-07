@@ -22,7 +22,7 @@ CERTIFICATES (machine zero required):
   C1  circuit|bitstring> = sign * direct Slater state, both branches, all arms.
   C2  full chain (seed + network + M steps + inverse network) reads fringe phase
       M*dPhi + offset on the cat block, zero leakage, all arms, M = 1..8.
-Doc: experiments/IBM_F129_RAMSEY_FRINGE.md section 3; consumed by f129_ramsey_7a_gate.py."""
+Doc: experiments/hardware/IBM_F129_RAMSEY_FRINGE.md section 3; consumed by f129_ramsey_7a_gate.py."""
 
 import numpy as np
 from itertools import combinations, permutations

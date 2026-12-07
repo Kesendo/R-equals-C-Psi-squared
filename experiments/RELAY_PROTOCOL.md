@@ -126,7 +126,7 @@ equal-time and matched-dose arms, followed by a receiver-order control, are
 needed before such a causal decomposition.
 
 The baseline γ remains a model choice; γ=0.05 is the illustrative value used
-here. The later [IBM Kingston population scan](GAMMA0_IS_ALWAYS_THERE.md)
+here. The later [IBM Kingston population scan](hardware/GAMMA0_IS_ALWAYS_THERE.md)
 brackets a finite-time transfer overshoot between J=0.05 and J=0.1;
 it does not measure γ₀. It supplies no critical damping verdict and has
 no calibrated error model. It neither calibrates this gamma nor certifies a

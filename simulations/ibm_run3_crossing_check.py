@@ -1,6 +1,6 @@
 """Reproduce the IBM Run 3 (Torino q80, 2026-03-18) crossing predictions.
 
-Pins the convention question for experiments/IBM_RUN3_PALINDROME.md: both
+Pins the convention question for experiments/hardware/IBM_RUN3_PALINDROME.md: both
 locked predictions (9.47 us from the stale T2* = 11.0 us, 15.01 us from the
 same-day Ramsey T2* = 17.36 us) fall out of the STANDARD decay convention,
 |rho_01|(t) = (1/2) e^{-t/T2*} with the T1 population term included

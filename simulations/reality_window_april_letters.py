@@ -1,6 +1,6 @@
 """The 2026-04-30 Marrakesh F83 run read through the reality window, on the circuits actually flown.
 
-Reproduces section 2 of experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md:
+Reproduces section 2 of experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md:
   (a) the 36 flown circuits (retrieved from IBM, job d7pol1e7g7gs73cf7j90) implement the runner's
       first-order Trotter circuits exactly;
   (b) with ideal gates and the day's T1/T2, every reading the class forbids is near zero, while the

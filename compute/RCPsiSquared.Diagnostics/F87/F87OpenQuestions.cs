@@ -58,7 +58,7 @@ public static class F87OpenQuestions
             "offset carries Δ to −0.906 (Marrakesh [0, 1, 2], job d7ml9kc3g2mc7392k9p0) and −0.922 " +
             "(Kingston [0, 1, 2], job d7mt7jat99kc73d2uhhg). What opens it is open.",
             "Read the offset run by run beside the X^⊗3 window readings " +
-            "(experiments/X3_WINDOW_HARDWARE_PREDICTION.md, data/ibm_f83_signature_april2026/README.md), " +
+            "(experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md, data/ibm_f83_signature_april2026/README.md), " +
             "the calibrations of the day, and the runner-script difference of " +
             "regime_uniformity_kingston_uniform_quantum: on the three framework_snapshots runs on Marrakesh " +
             "the four window cells carry about half to three quarters of truly's F88b baseline.",

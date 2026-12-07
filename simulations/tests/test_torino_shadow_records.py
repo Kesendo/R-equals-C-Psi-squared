@@ -3,8 +3,8 @@
 The records: the Q52 tomography of 2026-02-09 (data/ibm_tomography_feb2026/), the March 9 shadow run on
 Q80 and Q102 with its simulator null (data/ibm_shadow_march2026/), and the Ramsey fits of March 12 and 18
 (data/ibm_run3_march2026/). Recomputed here from the raw JSON: the numbers that
-experiments/FIXED_POINT_SHADOW.md and experiments/RESIDUAL_ANALYSIS.md rest on; the two-fits ratio, the
-bi-exponential slow tail and the early rotation of experiments/IBM_ABSORPTION_THEOREM.md; the crossing
+experiments/hardware/FIXED_POINT_SHADOW.md and experiments/hardware/RESIDUAL_ANALYSIS.md rest on; the two-fits ratio, the
+bi-exponential slow tail and the early rotation of experiments/hardware/IBM_ABSORPTION_THEOREM.md; the crossing
 entry's t*, 9.1%, CPsi(0) and late purity and the absorption entry's 1.03 and 2.8% in the two Torino registry
 entries; the figure readings visualizations/README.md gives for the two crossing figures; and the lines of
 simulations/results/cockpit_validation.txt.

@@ -1,5 +1,5 @@
 # Zero-QPU audit of the A-vs-B concentrator test's created-MI observable.
-# Evidence for Downgrade 1 of experiments/CONCENTRATOR_AB_MECHANISM_TEST.md
+# Evidence for Downgrade 1 of experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md
 # (the reckoning section).
 #
 # Question: is the "created interior MI" the A-vs-B concentrator test measures a

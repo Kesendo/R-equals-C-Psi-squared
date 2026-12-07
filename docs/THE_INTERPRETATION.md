@@ -403,7 +403,7 @@ This is a single-qubit result (N=1). The multi-qubit hardware results
 since then (the palindrome trichotomy at N = 3 among them) read
 consequences of the pairing, not the eigenvalue spectrum itself.
 
-See: [IBM Run 3](../experiments/IBM_RUN3_PALINDROME.md)
+See: [IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md)
 
 ---
 
@@ -526,7 +526,7 @@ measurement on the proposed substrate.
     and palindromizer have not been established by the model's simulation. See
     [H-Bond Qubit](water/HYDROGEN_BOND_QUBIT.md).
 25. The standard logistic derivative σ(1−σ) reaches 1/4 at σ=1/2. This algebraic resemblance supplies no neural CΨ threshold or shared mechanism: sigmoid gain and the network operating point enter a neural bifurcation analysis. See [the neural translation limits](neural/ALGEBRAIC_PALINDROME_NEURAL.md#translation-roads).
-26. The concentrator on hardware: selective DD created 1.4-3.2× more Sum-MI than uniform DD on IBM Torino (one run, Tier 2, mechanism open), and a site-resolved dephasing contrast is registered on IBM Kingston (sign at ≈ 5.8σ, magnitude off its band). Neither tests the formula. See [IBM Concentrator](../experiments/IBM_CONCENTRATOR.md), [Concentrator Reloaded](../experiments/IBM_CONCENTRATOR_RELOADED.md).
+26. The concentrator on hardware: selective DD created 1.4-3.2× more Sum-MI than uniform DD on IBM Torino (one run, Tier 2, mechanism open), and a site-resolved dephasing contrast is registered on IBM Kingston (sign at ≈ 5.8σ, magnitude off its band). Neither tests the formula. See [IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md), [Concentrator Reloaded](../experiments/hardware/IBM_CONCENTRATOR_RELOADED.md).
 
 ## What Fell
 

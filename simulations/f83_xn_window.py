@@ -10,7 +10,7 @@ the Trotter circuit alike (every Trotter factor commutes with X^⊗3; the native
   (b) on the flown Marrakesh circuits (the replay of simulations/reality_window_april_letters.py, both
       schedules), the 18 readings these two classes forbid (16 by X^⊗3, two of YZ+ZY's by the parity of n_Y)
       against: ideal gates; a detuning of the
-      two end qubits, inside its bound; all nineteen letters of experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md
+      two end qubits, inside its bound; all nineteen letters of experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md
       §5, each held inside its bound (more letters than readings, so a small chi2 there decides nothing).
 
     python simulations/f83_xn_window.py  >  simulations/results/f83_xn_window.txt   (a few minutes)

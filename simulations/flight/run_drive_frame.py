@@ -1,7 +1,7 @@
 """The drive-frame flight, with the X^3 window arms riding in its Marrakesh and Kingston jobs.
 
-Pre-registrations: experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md (arms A, RO, the forest; verdicts P, V1, VF, VS) and
-experiments/X3_WINDOW_HARDWARE_PREDICTION.md (arms B, Q; verdicts PB, WB, VFB, VQ). Circuits are frozen per chip by
+Pre-registrations: experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md (arms A, RO, the forest; verdicts P, V1, VF, VS) and
+experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md (arms B, Q; verdicts PB, WB, VFB, VQ). Circuits are frozen per chip by
 drive_frame_freeze.py; the runner never re-transpiles them.
 
     python run_drive_frame.py --gate CHIP                 # offline: structure, logical identities, the zero, the turn
@@ -56,7 +56,7 @@ REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "simulations"))
 RESULTS = HERE / "results"
 OUTDIR = REPO / "simulations" / "results" / "drive_frame"
-PAGE = REPO / "experiments" / "DRIVE_FRAME_HARDWARE_PREDICTION.md"
+PAGE = REPO / "experiments" / "hardware" / "DRIVE_FRAME_HARDWARE_PREDICTION.md"
 
 ROLE = [4, 5, 6]
 SHOTS_HALF = 4096
@@ -1507,7 +1507,7 @@ def day_of(svc, be, chip):
     dc_out = REPO / "simulations" / "results" / "drive_frame" / f"{chip.name}_drift_check.txt"
     if not dc_out.exists() or chip.freeze_sha not in dc_out.read_text(encoding="utf-8").splitlines()[0]:
         fails.append("the drift check was not run on this freeze record")
-    files = [PAGE, REPO / "experiments" / "X3_WINDOW_HARDWARE_PREDICTION.md", Path(FZ.__file__), Path(__file__),
+    files = [PAGE, REPO / "experiments" / "hardware" / "X3_WINDOW_HARDWARE_PREDICTION.md", Path(FZ.__file__), Path(__file__),
              chip.qpy, chip.meta, nulls_path(chip.name), Path(rl.__file__),
              REPO / "simulations" / "results" / "drive_frame" / f"{chip.name}_drift_check.txt",
              REPO / "simulations" / "drive_frame_drift_check.py",

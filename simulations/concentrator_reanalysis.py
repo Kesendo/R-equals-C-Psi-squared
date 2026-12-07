@@ -23,7 +23,7 @@ GATE-FIRST discipline:
           uniform-row-vs-floor, floor-corrected differences and ratios.
 
 Stage 0 passed 2026-07-11 with worst deviation 0.0 over all 15 cells.
-Results are folded into experiments/IBM_CONCENTRATOR.md (the 2026-07-11
+Results are folded into experiments/hardware/IBM_CONCENTRATOR.md (the 2026-07-11
 re-analysis subsection). Deterministic under SEED; verdicts checked
 seed-stable at SEED = 20260711 and 424242. The JSON summary and run logs
 this script writes (leading-underscore siblings) are throwaway sidecars,

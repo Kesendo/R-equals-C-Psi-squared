@@ -17,7 +17,7 @@ conjugation), [the neural proof store](proofs/PROOF_PALINDROME_NEURAL.md)
 (connectome support null and matcher controls). The
 [neural clock record](../../experiments/NEURAL_CLOCK_TWO_HANDS.md) supplies
 the trace identity, not invariance of individual rates. The hardware-flight
-search, including [the IBM synthesis](../../experiments/IBM_HARDWARE_SYNTHESIS.md),
+search, including [the IBM synthesis](../../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md),
 and [fw.Confirmations](../../simulations/framework/confirmations.py) supply
 no neural hardware confirmation. [GLOSSARY](../GLOSSARY.md) distinguishes
 evidence grades; [OpenArcs](../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)

@@ -2483,7 +2483,7 @@ Q52 is a qualitative crossing record, not a precision match: measured t* = 114.7
 **Tag:** hardware-test
 **Status:** boundary reading closed as proposed; Q52 late-component mechanism open (a measurement offset leading, its form unranked)
 
-The record points to a measurement (SPAM) offset (a static late phase, equal ⟨X⟩ and ⟨Y⟩ offsets, and the same tail read as a readout offset in `experiments/IBM_ABSORPTION_THEOREM.md` §4) without certifying it or picking its form: a readout asymmetry and a basis-pulse leak of ⟨Z⟩ fit the late readings about equally, each with one first-sample tension. The March records on Q80 and Q102 closed their window before a residual of this size could show. See `experiments/FIXED_POINT_SHADOW.md`.
+The record points to a measurement (SPAM) offset (a static late phase, equal ⟨X⟩ and ⟨Y⟩ offsets, and the same tail read as a readout offset in `experiments/hardware/IBM_ABSORPTION_THEOREM.md` §4) without certifying it or picking its form: a readout asymmetry and a basis-pulse leak of ⟨Z⟩ fit the late readings about equally, each with one first-sample tension. The March records on Q80 and Q102 closed their window before a residual of this size could show. See `experiments/hardware/FIXED_POINT_SHADOW.md`.
 
 ### OQ-049
 
@@ -3511,17 +3511,17 @@ Files scanned and entry counts:
 | `experiments/ENTROPY_PRODUCTION.md` | 0 |
 | `experiments/ERROR_CORRECTION_PALINDROME.md` | 0 |
 | `experiments/FACTOR_TWO_STANDING_WAVES.md` | 0 |
-| `experiments/FIXED_POINT_SHADOW.md` | 0 |
+| `experiments/hardware/FIXED_POINT_SHADOW.md` | 0 |
 | `experiments/GAMMA_AS_SIGNAL.md` | 0 |
 | `experiments/GAMMA_CONTROL.md` | 0 |
 | `experiments/GRAVITATIONAL_INVARIANCE.md` | 0 |
 | `experiments/HYDROGEN_BOND_QUBIT.md` | 5 |
-| `experiments/IBM_ABSORPTION_THEOREM.md` | 0 |
-| `experiments/IBM_CAVITY_SPECTRAL_ANALYSIS.md` | 0 |
-| `experiments/IBM_HARDWARE_SYNTHESIS.md` | 0 |
-| `experiments/IBM_QUANTUM_TOMOGRAPHY.md` | 0 |
-| `experiments/IBM_RUN3_PALINDROME.md` | 0 |
-| `experiments/IBM_CONCENTRATOR.md` | 0 |
+| `experiments/hardware/IBM_ABSORPTION_THEOREM.md` | 0 |
+| `experiments/hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md` | 0 |
+| `experiments/hardware/IBM_HARDWARE_SYNTHESIS.md` | 0 |
+| `experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md` | 0 |
+| `experiments/hardware/IBM_RUN3_PALINDROME.md` | 0 |
+| `experiments/hardware/IBM_CONCENTRATOR.md` | 0 |
 | `experiments/INFORMATION_GEOMETRY.md` | 0 |
 | `experiments/K_DOSIMETRY.md` | 0 |
 | `experiments/LOCALIZABLE_ENTANGLEMENT_BENCHMARK.md` | 0 |
@@ -3555,7 +3555,7 @@ Files scanned and entry counts:
 | `experiments/RANDOM_MATRIX_THEORY.md` | 0 |
 | `experiments/README.md` | 0 |
 | `experiments/RELAY_PROTOCOL.md` | 0 |
-| `experiments/RESIDUAL_ANALYSIS.md` | 0 |
+| `experiments/hardware/RESIDUAL_ANALYSIS.md` | 0 |
 | `experiments/RESONANT_RETURN.md` | 0 |
 | `experiments/CONCENTRATOR_GEOMETRY.md` | 5 |
 | `experiments/CONCENTRATOR_MAPPING.md` | 0 |

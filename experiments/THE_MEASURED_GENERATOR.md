@@ -174,7 +174,7 @@ commutators are projected out; under loss and gain on each qubit, Γ↓·D[σ⁻
 
 The repository has asked for this before, in three places: two proofs name a generator extracted by process
 tomography as their open hardware step ([F82](../docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md),
-[F84](../docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md)), and the [IBM synthesis](IBM_HARDWARE_SYNTHESIS.md) records
+[F84](../docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md)), and the [IBM synthesis](hardware/IBM_HARDWARE_SYNTHESIS.md) records
 the direct measurement of the pairing as not performed. The
 [noise asymmetry adapter](../docs/outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md) was written for exactly this object;
 it had read our own parameterized fits, never a free-form fit or one made by someone else.
@@ -259,7 +259,7 @@ advance follows from the model class rather than from the data:
 - **The asymmetry scalar is a readback on a restricted fit.** On a generator whose channels are exactly dephasing,
   emission and absorption on each qubit, V equals the closed form of the fitted rates by construction
   ([the adapter](../docs/outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md), sections 5 and 6). Within the local σ± and
-  Pauli-channel family it reads the net flux Γ↓ − Γ↑, not 1/T₁ ([the hardware bridge](F81_VIOLATION_HARDWARE_BRIDGE.md));
+  Pauli-channel family it reads the net flux Γ↓ − Γ↑, not 1/T₁ ([the hardware bridge](hardware/F81_VIOLATION_HARDWARE_BRIDGE.md));
   outside it, a jump that mixes axes can register too (the adapter, section 6; the bridge's class scope, which
   exempts axes in the Y-Z plane). It can say
   more than the fitted rates only on a free fit, and only against a refit-noise null.

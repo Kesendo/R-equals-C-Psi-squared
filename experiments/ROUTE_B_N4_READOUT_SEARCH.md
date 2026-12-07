@@ -35,7 +35,7 @@ EP-specific verdict. Neither object has a `Claim` in `compute/RCPsiSquared.Core/
 metrological verdict in June, saying it "needs an input-output measurement model the
 toolkit does not carry", and records Wiersig and Rotter's "the QFI can be further
 increased by moving away from the EP".
-[`F130_HW_INFEASIBILITY`](F130_HW_INFEASIBILITY.md) is the genre precedent: a
+[`F130_HW_INFEASIBILITY`](hardware/F130_HW_INFEASIBILITY.md) is the genre precedent: a
 design-stage null result with no QPU spent.
 
 The OpenArcs registry is not silent. The arc `zeros_connecting_structure` records that

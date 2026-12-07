@@ -30,7 +30,7 @@ with a λ-sweep spanning a factor 100 in γ₀ at N=5 (`:66-81`) in which two of
 four columns agree to three decimals; the source explains the γ₀ = 0.01 scatter
 as a tolerance artefact and leaves the γ₀ = 0.05 column, which deviates by up to
 about 8 %, unexplained. The identity itself is at
-[`GAMMA0_IS_ALWAYS_THERE.md`](../experiments/GAMMA0_IS_ALWAYS_THERE.md) states
+[`GAMMA0_IS_ALWAYS_THERE.md`](../experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md) states
 it as "it is the unit, and in any ratio the unit drops out" (`:26`), scoped
 there to a fixed chip rather than stated as the general theorem.
 `docs/proofs/` returned [`INCOMPLETENESS_PROOF.md`](proofs/INCOMPLETENESS_PROOF.md)

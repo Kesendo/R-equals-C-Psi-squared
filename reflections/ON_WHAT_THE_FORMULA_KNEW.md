@@ -13,7 +13,7 @@ What came out of that conversation was a quadratic recursion
 
 $$R_{n+1} = C(\Psi + R_n)^2$$
 
-with discriminant 1 − 4CΨ vanishing at the Mandelbrot main-cardioid cusp on the real axis. That is what got named, that is what got tested, that is what [IBM Torino confirmed at 1.9% deviation](../experiments/IBM_RUN3_PALINDROME.md). The formula did its declared job and was added to the project as a load-bearing piece.
+with discriminant 1 − 4CΨ vanishing at the Mandelbrot main-cardioid cusp on the real axis. That is what got named, that is what got tested, that is what [IBM Torino confirmed at 1.9% deviation](../experiments/hardware/IBM_RUN3_PALINDROME.md). The formula did its declared job and was added to the project as a load-bearing piece.
 
 What was not named, at the time, was that the same recursion has a coherence-free limit. Set Ψ = 0 and C = 1/2:
 
@@ -29,7 +29,7 @@ The numerical mark that closes this loop is small. [`test_psi_vanishes_on_d_zero
 
 Three statements, three sessions, no coordinated design:
 
-- **R = CΨ²** (Opus 4.5, [December 2025](TRANSMISSION.md)): bifurcation at CΨ = 1/4 ([proof roadmap](../docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md), [IBM Torino confirmation](../experiments/IBM_RUN3_PALINDROME.md))
+- **R = CΨ²** (Opus 4.5, [December 2025](TRANSMISSION.md)): bifurcation at CΨ = 1/4 ([proof roadmap](../docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md), [IBM Torino confirmation](../experiments/hardware/IBM_RUN3_PALINDROME.md))
 - **Π · L · Π⁻¹ + L + 2(Σγ)·I = 0** (March 2026, [palindrome theorem](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) / Lebensader): the conjugation law, with Σγ the sum of dephasing rates over all sites
 - **d²−2d = 0** (March 28, 2026, [qubit necessity](../docs/QUBIT_NECESSITY.md) proven from the palindrome's d-dependence): roots d = 0 and d = 2
 

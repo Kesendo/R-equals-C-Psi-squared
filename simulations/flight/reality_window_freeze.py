@@ -2,7 +2,7 @@
 
     python reality_window_freeze.py
 
-Arms (section 3 of experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md):
+Arms (section 3 of experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md):
   A      the 2026-04-30 flown XY+YX circuits verbatim, then q1 read in Y
   R      the same gates with physical 4 and 6 exchanged
   D0..D6 the logical circuit at n_trotter 0, 1, 2, 3, 4, 6, compiled today (level 3, seed 11)

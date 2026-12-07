@@ -140,7 +140,7 @@ its own Klein average.
 
 *A hardware cousin of this shape (2026-07-05, a rhyme, not the same algebra):
 the heating-leg run in
-[F81 Violation: the Hardware Bridge](../../experiments/F81_VIOLATION_HARDWARE_BRIDGE.md)
+[F81 Violation: the Hardware Bridge](../../experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)
 caught a T1-leg ensemble whose per-shot frame labels (which-T1-epoch) were
 missing; the unlabeled mixture read as false temperature, exactly the
 unlabeled-frame-average-reads-as-mixedness lesson of this section. The

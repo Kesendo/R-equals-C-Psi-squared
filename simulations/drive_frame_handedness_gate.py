@@ -1,4 +1,4 @@
-"""The handedness of the virtual phase in the crosstalk letter (experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md, the opening paragraph and §2).
+"""The handedness of the virtual phase in the crosstalk letter (experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md, the opening paragraph and §2).
 
 Two constructions of one two-qubit circuit with random virtual rz angles on both qubits and sx pulses, plus a
 crosstalk kick on qubit j at the physical drive phase of qubit k's pulse:

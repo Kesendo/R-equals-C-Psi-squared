@@ -57,7 +57,7 @@ not *live*.
 Switch a gentle, constant noise back on, and the pair comes alive in time, and slowly comes
 apart. The very thing that ends it is the thing that gave it time to be. We have a name for
 that constant gentle background:
-[γ₀, the carrier](../experiments/GAMMA0_IS_ALWAYS_THERE.md). It is always there; you cannot
+[γ₀, the carrier](../experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md). It is always there; you cannot
 switch it off from the inside; it is what makes the clock tick at all. Without it, no time;
 with it, time and mortality together, one hand giving and taking.
 

@@ -331,8 +331,8 @@ to turn with a qubit's drive frame. A turn not seen, not a carrier found.
 What carries the reading we do not know.
 
 → **[Gamma Is Light](hypotheses/GAMMA_IS_LIGHT.md)** (the hypothesis and the hardware)
-→ [F120 on Kingston](experiments/F120_MOMENT_TOWER_KINGSTON.md) (the two-act story, honestly told)
-→ [The Reality Window](experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md) | [The Drive Frame](experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md) (pre-registered, flown, open)
+→ [F120 on Kingston](experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md) (the two-act story, honestly told)
+→ [The Reality Window](experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md) | [The Drive Frame](experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md) (pre-registered, flown, open)
 → [Predictions](docs/PREDICTIONS.md) (the master catalog with falsification criteria)
 
 ---
@@ -374,7 +374,7 @@ below the list):
    break it. For a system of
    up to six sites, ask the sextant of section 8.
 
-→ [Receiver vs γ-Sacrifice](experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) | [IBM Receiver Engineering](experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md)
+→ [Receiver vs γ-Sacrifice](experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) | [IBM Receiver Engineering](experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md)
 → [Cockpit Universality](experiments/COCKPIT_UNIVERSALITY.md) | [γ as Signal](experiments/GAMMA_AS_SIGNAL.md) | [K-Dosimetry](experiments/K_DOSIMETRY.md)
 
 ---

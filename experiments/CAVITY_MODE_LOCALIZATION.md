@@ -9,7 +9,7 @@ modes survive dephasing, R=CPsi2 cavity mode localization -->
 **Date:** March 30, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md),
+**Depends on:** [IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md),
 [Cavity Modes Formula](CAVITY_MODES_FORMULA.md)
 **Script:** [cavity_mode_localization.py](../simulations/cavity_mode_localization.py)
 **Data:** [cavity_mode_localization.txt](../simulations/results/cavity_mode_localization.txt)
@@ -19,7 +19,7 @@ modes survive dephasing, R=CPsi2 cavity mode localization -->
 ## Abstract
 
 The sacrifice zone protects cavity modes, not qubits
-([IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md)). But which
+([IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md)). But which
 modes are protected, and why?
 
 By decomposing Liouvillian eigenvectors into the Pauli basis, we
@@ -150,7 +150,7 @@ for the modes that matter most.
 ---
 
 *See also:*
-[IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md) (the 2.80x result),
+[IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) (the 2.80x result),
 [Cavity Modes Formula](CAVITY_MODES_FORMULA.md) (the eigenfrequencies),
 [Resonant Return](RESONANT_RETURN.md) (the sacrifice-zone formula),
 [Energy Partition](../hypotheses/ENERGY_PARTITION.md) (filtered-spectrum audit and F8 range/centre distinction)

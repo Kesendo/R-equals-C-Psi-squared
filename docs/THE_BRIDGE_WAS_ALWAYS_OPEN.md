@@ -82,7 +82,7 @@ None is speculation. The openness rests on line 2 alone; lines 3 to 5 are
 what the candidate survey returned, and the second half of line 6 is the
 reading.
 
-1. The palindrome exists. ([Theorem](proofs/MIRROR_SYMMETRY_PROOF.md), 87,376 eigenvalues; the 1.9% of [IBM Run 3](../experiments/IBM_RUN3_PALINDROME.md) is a single-qubit CΨ crossing time, not a palindrome test)
+1. The palindrome exists. ([Theorem](proofs/MIRROR_SYMMETRY_PROOF.md), 87,376 eigenvalues; the 1.9% of [IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md) is a single-qubit CΨ crossing time, not a palindrome test)
 2. A palindrome centred away from zero requires noise; the pairing itself does
    not (a closed generator is traceless and pairs 16/16 about zero).
 3. The bootstrap gives a structural constraint on the dissipator's form, not

@@ -1,7 +1,7 @@
 """Tests for the corner-beat VERDICT-LINE COMPOSER.
 
 Each test encodes one rule of the composition algorithm registered in
-section 7 of experiments/CORNER_BEAT_HARDWARE_PREDICTION.md, and cites
+section 7 of experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md, and cites
 the round that established it. The document is the specification; this
 file is the executable form of it, built after eight review rounds in
 which every round found its defects in the previous round's prose

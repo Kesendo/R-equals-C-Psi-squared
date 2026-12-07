@@ -582,12 +582,12 @@ What survives even without the philosophy:
 - A clean classification of how different metrics behave under decoherence
 - Specific, quantified conditions for when quantum correlations can [pass through a shared mediator](../experiments/STAR_TOPOLOGY_OBSERVERS.md)
 - A sharp distinction between [measurement and noise](../experiments/STAR_TOPOLOGY_OBSERVERS.md) in their effect on third-party connections
-- A [consistency check](../experiments/IBM_HARDWARE_SYNTHESIS.md) of the C_min(r) curve on 24,073 IBM calibration records: the same model generates the prediction and classifies each record, so the sharp r* threshold (a gap of 0.000014 between the classes) is the classification's resolution, not an independent hardware validation
+- A [consistency check](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md) of the C_min(r) curve on 24,073 IBM calibration records: the same model generates the prediction and classifies each record, so the sharp r* threshold (a gap of 0.000014 between the classes) is the classification's resolution, not an independent hardware validation
 - Connection to [independent research (incoherentons)](LITERATURE_REVIEW.md) via Pauli weight complementarity
 - [Energy-partition audit](../hypotheses/ENERGY_PARTITION.md): zero-root filtering stranded exact partners; the remaining frequency and decay sums are protocol diagnostics, not energies or mode populations
 - [F8 range/centre law](ANALYTICAL_FORMULAS.md#f8-range-centre): when the F1 palindromizer holds and reaches both spectral endpoints, the full decay interval divided by its centre is 2 for γ>0; it is not a signal/noise lifetime law
 - [Absorption Theorem](proofs/PROOF_ABSORPTION_THEOREM.md): Re(λ) = −2γ⟨n_XY⟩. One equation gives spectral boundaries, factor 2 and the palindromic sum rule a common reading within the number-conserving family; the spectral gap it relocates rather than derives (2γ only above a coupling threshold). Read numerically on 1,342 modes as ratio 1.000000, CV 0.0000 at the printed digits
-- [IBM Hardware](../experiments/IBM_ABSORPTION_THEOREM.md): Absorption Theorem ratio = 1.03 on IBM Q52, the consistency of two fits to one decay (the rate ladder needs N ≥ 2). A qubit-frame detuning (−5.7 kHz as the alias nearest zero), and a 2.8% static tail at the resolution limit, most likely a measurement (SPAM) offset
+- [IBM Hardware](../experiments/hardware/IBM_ABSORPTION_THEOREM.md): Absorption Theorem ratio = 1.03 on IBM Q52, the consistency of two fits to one decay (the rate ladder needs N ≥ 2). A qubit-frame detuning (−5.7 kHz as the alias nearest zero), and a 2.8% static tail at the resolution limit, most likely a measurement (SPAM) offset
 - [Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md): the sampled coupled gain-loss systems have a finite stability window whose edge is, at generic couplings, a second-order exceptional point on the real γ axis, and which closes completely at five exact couplings (both at two qubits per chain); the sampled maximum is bracketed at J_bridge/J in [1.8, 2.0], and γ_crit × J_bridge reaches 0.508 at J_bridge=100 without establishing a limiting constant
 
 These are concrete findings. They do not require accepting any
@@ -745,8 +745,8 @@ hardware at 1 and 2 μs, and 1.8× to 2.4× below it from 3 μs on. On IBM Kings
 site cost it coherence and the same dose two sites away did not, at ≈ 5.8σ in
 sign, while the magnitude missed its pre-registered band
 (`concentrator_site_contrast_kingston_july2026`).
-([IBM Concentrator](../experiments/IBM_CONCENTRATOR.md),
-[Concentrator Reloaded](../experiments/IBM_CONCENTRATOR_RELOADED.md))
+([IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md),
+[Concentrator Reloaded](../experiments/hardware/IBM_CONCENTRATOR_RELOADED.md))
 
 ### The water calculation is a model trajectory
 
@@ -841,7 +841,7 @@ and [the conditional neural proof](neural/proofs/PROOF_PALINDROME_NEURAL.md).
 everything we got wrong, do not know, or cannot prove.
 
 **For everything else:**
-[IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md) has all
+[IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md) has all
 hardware data. [Experiments index](../experiments/README.md) lists all
 86 experiment documents.
 

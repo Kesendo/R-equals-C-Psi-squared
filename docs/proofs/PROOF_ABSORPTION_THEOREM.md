@@ -500,7 +500,7 @@ free-evolution T2* baseline, with γ* fitted from the coherence envelope. The ec
 is 6.2× smaller than the free-evolution fit. Hahn-echo filtering is a
 plausible explanation, but these fits do not isolate a 1/f-noise mechanism;
 the free-evolution baseline is the like-for-like rate for this tomography. See
-[`IBM_ABSORPTION_THEOREM.md`](../../experiments/IBM_ABSORPTION_THEOREM.md).
+[`IBM_ABSORPTION_THEOREM.md`](../../experiments/hardware/IBM_ABSORPTION_THEOREM.md).
 
 The scope of that number is narrow, and worth stating so nobody reads it as
 more. At N=1 with n_XY = 1 the theorem says the coherence decays at 2γ, while γ*
@@ -521,7 +521,7 @@ that the dephasing covariances were within 2σ in run 3 (whose registered P2
 headline read INCONCLUSIVE, no run returning HOLDS), the premise
 the additivity follows from under the local-channel model; the direct rate test
 P1 was masked on the product-state singles by a coherent nearest-neighbour ZZ
-([Price Pair](../../experiments/PRICE_PAIR_HARDWARE_PREDICTION.md)). So the
+([Price Pair](../../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md)). So the
 premise has a registered reading and the rate law itself does not. The staircase
 null test on ibm_marrakesh (2026-07-26, two flights) tested the other half of
 Theorem 2, that a site where bra and ket agree adds no dephasing cost, together
@@ -532,10 +532,10 @@ consistency in the first; in the second the residual condition on the far
 spectator failed, on the same stable residual shape as in the first), so by its
 frozen truth table that claim is neither confirmed nor falsified, the spectator
 additivity holding both times
-([Staircase Null-Test](../../experiments/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md)).
+([Staircase Null-Test](../../experiments/hardware/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md)).
 A draft pre-registration for a clean reading of the rate law exists, unfrozen
 and with nothing in it registered
-([the absorption rung ladder](../../experiments/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md)).
+([the absorption rung ladder](../../experiments/hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md)).
 
 **The regime map.** Where each corollary of §4 holds, and where it stops, is a
 separate question from the identity itself, and every number §4 quotes about it

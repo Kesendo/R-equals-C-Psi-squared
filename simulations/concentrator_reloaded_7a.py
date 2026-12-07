@@ -1,7 +1,7 @@
 """
 Stage 7a of the IBM Concentrator Reloaded pre-registration.
 
-Design: experiments/IBM_CONCENTRATOR_RELOADED.md  (sections 2-6).
+Design: experiments/hardware/IBM_CONCENTRATOR_RELOADED.md  (sections 2-6).
 This script is the FROM-BELOW gate: exact density-matrix predictions WITH a
 representative Kingston device background, a counts-level Monte-Carlo projected
 SE, and the observable search (protection grading in sink DISTANCE).

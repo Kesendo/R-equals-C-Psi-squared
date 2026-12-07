@@ -46,7 +46,7 @@ namespace RCPsiSquared.Core.F86;
 /// <para><b>Illustrative γ₀ value; no hardware Q-axis calibration (2026-05-29)</b>: a basic
 /// exchange-bond J-scan on ibm_kingston (historical Confirmation locator
 /// <c>gamma0_off_the_lever_kingston_may2026</c>,
-/// <c>experiments/GAMMA0_IS_ALWAYS_THERE.md</c>) shows only that a finite-time
+/// <c>experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md</c>) shows only that a finite-time
 /// population-transfer overshoot changes between the sampled J=0.05 and J=0.1.
 /// It does not isolate a dephasing rate, certify critical damping, validate
 /// <see cref="UniversalCarrierClaim.DefaultGammaZero"/>, or anchor this F86 Q axis.

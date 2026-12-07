@@ -1,6 +1,6 @@
 """The reality window read on the letter cube, one site, frame by frame.
 
-Second route for the by-hand reading in experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md
+Second route for the by-hand reading in experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md
 section 7 (Read on the cube). One site, letters I, X, Y, Z; the real sector is span{I, X, Z}
 (n_Y even), Y the odd letter. A physical one-site generator P that acts when the compiled
 circuit has applied the gate product U is seen in the logical frame as Ad_U^dagger o P o Ad_U.

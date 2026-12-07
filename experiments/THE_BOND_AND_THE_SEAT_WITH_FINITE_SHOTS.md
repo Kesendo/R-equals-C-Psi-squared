@@ -20,7 +20,7 @@ own those distinct statements, not this finite-shot test. The
 producer, the [Route-B histogram study](ROUTE_B_N4_HISTOGRAM_FILTER.md) and
 [ReadoutFisher](../compute/RCPsiSquared.Diagnostics/Foundation/ReadoutFisher.cs)
 supplied statistical precedents for other readouts, while the inspected
-[hardware flight](IBM_RUN3_PALINDROME.md) and
+[hardware flight](hardware/IBM_RUN3_PALINDROME.md) and
 [Confirmations registry](../simulations/framework/confirmations.py) supplied
 no N=7 bond/seat finite-shot measurement. The [glossary](../docs/GLOSSARY.md)
 fixes the hopping convention and the F157 seat term; the

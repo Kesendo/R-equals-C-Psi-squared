@@ -1,7 +1,7 @@
 """A post-flight reading of where arm B's joint failures can come from: the island, and what reaches it.
 
 This is a reading without a verdict, written after the flight. None of its numbers is a pre-registered quantity of
-experiments/X3_WINDOW_HARDWARE_PREDICTION.md or experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md. It follows
+experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md or experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md. It follows
 drive_frame_colouring_reading.py, which found on both chips an excess of shots in which all three X outcomes of B's
 pooled XX circuits fail together (signs normalised to the ideal |+,-,+>: U0 = X0, U1 = -X1, U2 = X2).
 

@@ -40,7 +40,7 @@ frequency, the detunings kept in H, the lab frame keeping the decay rates and no
 trace as |t|³·sin Φ times the area with compute/MirrorWorld.Tests/SextantFluxAreaTests.cs, whose decision test reads
 three of the triangle's sets of rates, and its law for the triangle with hops of one modulus and one ZZ coefficient
 (EqualTrianglePairingClaim, live at inspect root equaltriangle), which adds the shared rate point; F137 also writes
-1/T₁ as the sum of the cooling and heating rates, after experiments/F81_VIOLATION_HARDWARE_BRIDGE.md, the source of
+1/T₁ as the sum of the cooling and heating rates, after experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md, the source of
 the temperature split, of z∞ = 1 − 2p and of the heating rate read off the rise from |0⟩ (fw.Confirmations
 f84_heating_leg_attribution_kingston_july2026), and its one-ratio carrier holding one temperature only for qubits of
 one frequency, the ratios at one temperature differing by e^(−β·δω) across a detuning. Cooling and heating at one
@@ -51,7 +51,7 @@ about a centre moved off the real axis, a change of frame; experiments/WHICH_BON
 rotating frame for bonds that do not keep the excitation number. docs/GLOSSARY.md, The T₂ → γ conversion: the home
 of the Z rate, T₂ above 2T₁ as a broken record, echo and Ramsey times against a Markovian γ;
 compute/RCPsiSquared.Core/Calibration/IbmCalibration.cs clamps coherence at min(T2, 2·T1). The heights of loss in
-compute/MirrorWorld.Tests/LetterCubeTests.cs, and section (3) of experiments/F113_T1_EXTRACTION_KINGSTON.md, which
+compute/MirrorWorld.Tests/LetterCubeTests.cs, and section (3) of experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md, which
 writes the same Z rate for hardware times. The OpenArcs registry: the_forced_and_the_met (open) asks which laws a
 perturbation dissolves, over the model's knobs, and holds nothing on rounding or measured inputs.
 docs/CAUGHT_ERRORS.md: a grid reports only genericity, and where the condition is one equation it is solved
@@ -205,7 +205,7 @@ The integers can come from a measurement: a rate from a relaxation time, a coupl
   The line below the first answer pairs the pair at every value of its five inputs. A field along Z is no input of that line: a term or a jump the line does not type is another setting, about which the line says nothing.
 
 - **Relaxation times.** A qubit relaxing toward |0⟩ with the times T₁ and T₂ enters as `loss` at rate 1/T₁ and Z light at rate (1/T₂ − 1/(2T₁))/2: loss empties |1⟩ at its rate and damps a coherence at half of it, and Z light damps a coherence at twice its rate. This conversion's home is the section "The T₂ → γ conversion" of [the glossary](../../../docs/GLOSSARY.md), which holds its limits: an echo or a Ramsey T₂ maps onto it only under white dephasing noise, and a T₂ above 2T₁, which makes the Z rate negative, is a broken record rather than a rate to type in.
-- **Temperature.** With an excited population p at rest, the qubit relaxes to the polarization z∞ = 1 − 2p, and T₁ splits into `loss` at (1 + z∞)/(2T₁) and `gain` at (1 − z∞)/(2T₁), the Z rate as above; [the F81 hardware bridge](../../../experiments/F81_VIOLATION_HARDWARE_BRIDGE.md) writes γ↓ − γ↑ = z∞/T₁ and γ↓ + γ↑ = 1/T₁, from which the split follows, and how the heating rate is measured.
+- **Temperature.** With an excited population p at rest, the qubit relaxes to the polarization z∞ = 1 − 2p, and T₁ splits into `loss` at (1 + z∞)/(2T₁) and `gain` at (1 − z∞)/(2T₁), the Z rate as above; [the F81 hardware bridge](../../../experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md) writes γ↓ − γ↑ = z∞/T₁ and γ↓ + γ↑ = 1/T₁, from which the split follows, and how the heating rate is measured.
 
 A Heisenberg pair at T₁ = 87.3 µs, T₂ = 61.0 µs, p = 1 % (z∞ = 0.98) and J/2π = 100 kHz, in inverse seconds:
 

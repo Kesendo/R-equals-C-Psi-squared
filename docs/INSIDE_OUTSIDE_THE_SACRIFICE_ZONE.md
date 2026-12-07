@@ -23,7 +23,7 @@ that figure is PEAK CREATED nearest-neighbour MI (Sum-MI), a transport metric (t
 Sum-MI, summed over adjacent pairs including the edge pair, so not purely interior); this
 paragraph's earlier "rings far longer than under uniform noise" was a lifetime reading the arc
 never computed, and that mislabel propagated until the A-vs-B reckoning caught it
-([`experiments/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md),
+([`experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md),
 Downgrade 2).
 
 A companion result appears on real hardware (a different measurement, against a different baseline, not
@@ -31,7 +31,7 @@ the same quantity as the simulation above). On ibm_torino (2026-03-24), selectiv
 interior, and leaving the noisy edge qubit alone (no DD there, so it stays the noise concentrator), beats
 decoupling every qubit uniformly by up to 3.2×, peaking
 around t = 4.0 (J-time; roughly 2× on average across t = 1 to 5; the advantage is not monotonic, it dips
-early and falls off after the peak). See [`experiments/IBM_CONCENTRATOR.md`](../experiments/IBM_CONCENTRATOR.md).
+early and falls off after the peak). See [`experiments/hardware/IBM_CONCENTRATOR.md`](../experiments/hardware/IBM_CONCENTRATOR.md).
 
 What the 2026-07-05 mechanism test then settled, and what it did not: the improvement above is real,
 but its two readings are not yet separated. The *mode-level* concentration mechanism is exact and
@@ -39,7 +39,7 @@ theorem-grounded (the Absorption Theorem, below); the 360×-at-N=5 figure is a *
 created nearest-neighbour MI), not a coherence lifetime; and whether the *hardware* advantage is this mechanism
 (Reading B) or simply the gate-cost of decoupling a bad qubit (Reading A) stays open. The
 engineered-sink test refuted only "injected noise strictly removes signal", nothing more
-([`experiments/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md),
+([`experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md),
 the reckoning). So the inside/outside reading below rests on the theorem-grounded mechanism, not on a
 hardware confirmation of it.
 
@@ -97,7 +97,7 @@ proven. Reporting the refuted attempt is the point: it is why the surviving clai
   does not cleanly test the mechanism either.
 - **Open:** whether that hardware advantage is the concentration mechanism (Reading B) or the gate-cost
   of decoupling a bad qubit (Reading A). The 2026-07-05 engineered-sink test did not settle it
-  ([`experiments/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md),
+  ([`experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md`](../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md),
   the reckoning).
 - **Read (interpretive):** naming the inside/outside split as an instance of appearance-vs-reality. A
   reading, defensible because it rests on the theorem-grounded mechanism, not on rhetoric (and not on a
@@ -107,7 +107,7 @@ proven. Reporting the refuted attempt is the point: it is why the surviving clai
 ## See also (repo-internal)
 
 - The mechanism and its evidence: [`experiments/RESONANT_RETURN.md`](../experiments/RESONANT_RETURN.md) (the analytic formula),
-  [`experiments/IBM_CONCENTRATOR.md`](../experiments/IBM_CONCENTRATOR.md) (the hardware run), [`hypotheses/PROTEIN_AS_CONCENTRATOR.md`](../hypotheses/PROTEIN_AS_CONCENTRATOR.md) and
+  [`experiments/hardware/IBM_CONCENTRATOR.md`](../experiments/hardware/IBM_CONCENTRATOR.md) (the hardware run), [`hypotheses/PROTEIN_AS_CONCENTRATOR.md`](../hypotheses/PROTEIN_AS_CONCENTRATOR.md) and
   [`docs/WHAT_WE_FOUND.md`](WHAT_WE_FOUND.md) (concentration, not loss), [`experiments/RECEIVER_VS_GAMMA_SACRIFICE.md`](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md).
 - The refuted probe: [`simulations/star_hub_decoupled_survivor.py`](../simulations/star_hub_decoupled_survivor.py), and the sibling refutation it later joined, [`experiments/THE_HUB_KILLS_THE_HORIZON.md`](../experiments/THE_HUB_KILLS_THE_HORIZON.md) (the hub has no coherence horizon).
 - Adjacent: [`docs/historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md`](historical/INTERNAL_AND_EXTERNAL_OBSERVERS.md), and the substrate-side sibling [`reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md`](../reflections/ON_THE_INNER_AND_OUTER_OBSERVATION.md) (the same inside/outside wall, reached from the carrier vector; names the typed `TwoReadingsClaim`).

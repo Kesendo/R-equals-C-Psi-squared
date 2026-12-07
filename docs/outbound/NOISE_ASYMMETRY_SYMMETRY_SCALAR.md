@@ -27,7 +27,7 @@ a matter of course.
 (the sister adapter that introduces the symmetry itself),
 [Selective Decoupling Selection Rule](SELECTIVE_DECOUPLING_SELECTION_RULE.md) and
 [State Transfer Decay Structure](STATE_TRANSFER_DECAY_STRUCTURE.md) (the other
-two sisters), [F81 Violation: the Hardware Bridge](../../experiments/F81_VIOLATION_HARDWARE_BRIDGE.md)
+two sisters), [F81 Violation: the Hardware Bridge](../../experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)
 (the measurement record this adapter hands over),
 [F82 proof](../proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md),
 [F84 proof](../proofs/PROOF_F84_AMPLITUDE_DAMPING.md) (the closed forms)
@@ -195,7 +195,7 @@ The scalar's input is a fitted generator, and fitted generators inherit their
 data's pathologies. We flew the minimal protocol on IBM ibm_kingston
 (2026-07-05, job d951mhkql68s73ca3u0g, three qubits, ≈ 1.6 QPU min,
 pre-registered with bands before the shot; full record in
-[F81 Violation: the Hardware Bridge](../../experiments/F81_VIOLATION_HARDWARE_BRIDGE.md)):
+[F81 Violation: the Hardware Bridge](../../experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)):
 
 - **Two legs in one job:** relax |111⟩ and |000⟩ over the same 0-320 µs delay
   grid. Under a weakly coupled, time-stationary (Markovian) thermal bath both

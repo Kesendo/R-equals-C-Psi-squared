@@ -96,7 +96,7 @@ if (args.Length > 0 && args[0] == "live")
 }
 
 // ---- run mode "concentrator": the site-resolved rate cross-check (IBM Concentrator Reloaded 7a) ----
-// A standalone continuous-Lindblad comparator for experiments/IBM_CONCENTRATOR_RELOADED.md stage 7a. The
+// A standalone continuous-Lindblad comparator for experiments/hardware/IBM_CONCENTRATOR_RELOADED.md stage 7a. The
 // flown design Trotterizes the isotropic Heisenberg bond exp(-i*0.05*(XX+YY+ZZ)) with a per-step Z-sink of
 // off-diagonal retention e^-0.05; here we integrate the EXACT continuous Lindblad rho-dot = -i[H,rho] +
 // sum_l gamma_l D_Zl[rho] to the SAME depth grid and read the payload coherence 2|<0..0|rho|0..0,1@payload>|
@@ -153,7 +153,7 @@ if (args.Length > 0 && args[0] == "concentrator")
     static string Sg(double v) => (v < 0 ? "-" : "+") + Math.Abs(v).ToString("0.000000");   // clean forced sign
 
     Console.WriteLine("the site-resolved rate cross-check (IBM Concentrator Reloaded 7a, continuous-Lindblad)");
-    Console.WriteLine($"  source experiments/IBM_CONCENTRATOR_RELOADED.md; N={cn}, payload |+> on site {payload}, others |0>");
+    Console.WriteLine($"  source experiments/hardware/IBM_CONCENTRATOR_RELOADED.md; N={cn}, payload |+> on site {payload}, others |0>");
     Console.WriteLine($"  H = sum_bonds (XX+YY+ZZ) [hopping J={jHop} -> unit-Pauli XY, zz=1 isotropic]; watching D_Z, gamma_sink={gSink}");
     Console.WriteLine($"  arm 0: no sink; arm E: sink on far edge site {edge}; arm MP: sink on payload site {payload}");
     Console.WriteLine($"  observable coh_a(t) = 2|rho[0, 1<<{payload}]| = |<X_{payload}>+i<Y_{payload}>|; grid (Trotter steps) = [{string.Join(",", grid)}], t = 0.05*step");
@@ -181,7 +181,7 @@ if (args.Length > 0 && args[0] == "concentrator")
         var c0x = Arm(null, 0.0); var cEx = Arm(edge, 0.0); var cMPx = Arm(payload, 0.0);
         double diffXY = SlopeLnR(cMPx, c0x, grid) - SlopeLnR(cEx, c0x, grid);
         Console.WriteLine();
-        Console.WriteLine("  cross-check vs the pre-registered design (experiments/IBM_CONCENTRATOR_RELOADED.md 7a):");
+        Console.WriteLine("  cross-check vs the pre-registered design (experiments/hardware/IBM_CONCENTRATOR_RELOADED.md 7a):");
         Console.WriteLine($"    design flown Trotter (J*dt=0.05)  slope(MP)-slope(E) = -0.073249/step (recorded -0.07325)");
         Console.WriteLine($"    this continuous Heisenberg (zz=1) slope(MP)-slope(E) = {Sg(diff)}/step");
         Console.WriteLine($"    Trotter gap (continuous - flown)  = {Sg(diff - (-0.073249))}/step  (O((J*dt)^2) ~ 0.0025 bound)");

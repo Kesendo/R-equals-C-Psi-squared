@@ -110,7 +110,7 @@ Hardware result on real Marrakesh, 4096 shots/basis:
 | ⟨X₀Z₂⟩ hard_broken | +0.195 | +0.230 | **+0.205** |
 | **Δ(soft − truly)** | -0.62 | -0.64 | **-0.72** |
 
-The difference on real hardware is slightly STRONGER than the idealised framework predicts, and the circuit is why: the hardware runs three first-order Trotter steps, and the Trotter prediction gives Δ(soft − truly) = −0.723 against the measured −0.722 ([`MARRAKESH_THREE_LAYERS`](../experiments/MARRAKESH_THREE_LAYERS.md)). T1 would attenuate the signal, not strengthen it.
+The difference on real hardware is slightly STRONGER than the idealised framework predicts, and the circuit is why: the hardware runs three first-order Trotter steps, and the Trotter prediction gives Δ(soft − truly) = −0.723 against the measured −0.722 ([`MARRAKESH_THREE_LAYERS`](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)). T1 would attenuate the signal, not strengthen it.
 
 All three values match their Trotter predictions on hardware; the two nonzero ones stand at ~13σ (hard) and ~47σ (soft). Full table in [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/README.md).
 
@@ -124,7 +124,7 @@ The 22 V-Effect-unbroken Hamiltonians at N=3 are not 22; they are 3 truly unbrok
 
 What breaks is Π's equation, and Π is written in one frame. A one-site turn that keeps the Z-dephasing mixes X with Y and leaves every Z where it is, while truly asks every string of H for an even number of Y and an even number of Z: a turn can change the first count, never the second. Three of the 19 carry no string with an odd number of Z: XY+YX, XY+ZZ and YX+ZZ, the three whose mirror in [the Klein routing of the two-term palindrome](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md) alternates between odd and even sites. With every second site turned by (X + Y)/√2 they are truly, XY+YX becoming XX+YY itself, and their mirror is Π turned. The other sixteen each carry an XZ, ZX, YZ or ZY term, and no such turn makes them truly: the size of M has a floor, set by those terms, that no such turn lowers. Their mirrors, built in the Klein routing note, are products of one-site maps too, but not Π seen from a frame of one-site turns that keep the Z-dephasing.
 
-The hardware pair was one of the three. Soft XY+YX from |+−+⟩ is truly XX+YY from |+, −i, +⟩ on every reading the run took, in the Z-dephasing model that fits it, so its ⟨X₀Z₂⟩ of −0.62 (−0.72 in the circuit) measures where the middle qubit starts against the turn, not the break ([Marrakesh Three Layers](../experiments/MARRAKESH_THREE_LAYERS.md)).
+The hardware pair was one of the three. Soft XY+YX from |+−+⟩ is truly XX+YY from |+, −i, +⟩ on every reading the run took, in the Z-dephasing model that fits it, so its ⟨X₀Z₂⟩ of −0.62 (−0.72 in the circuit) measures where the middle qubit starts against the turn, not the break ([Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)).
 
 ---
 

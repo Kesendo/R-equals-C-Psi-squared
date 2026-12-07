@@ -134,7 +134,7 @@ On the operator side the line between truly and soft is a choice of palindromize
 here a product of one-site turns that keep the Z-dephasing makes exactly three of the 19 soft pairs truly.
 [Theorem 9 of the complement connection](../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) turns
 the pairing of XY+YX real with one common angle, a second route for the first of them. One of the
-three was flown: the soft Hamiltonian of [Marrakesh Three Layers](MARRAKESH_THREE_LAYERS.md) is
+three was flown: the soft Hamiltonian of [Marrakesh Three Layers](hardware/MARRAKESH_THREE_LAYERS.md) is
 XY+YX, so in the Z-dephasing model that run compares one dynamics at two middle-qubit states. Gate:
 [`simulations/soft_frame_turn_gate.py`](../simulations/soft_frame_turn_gate.py).
 

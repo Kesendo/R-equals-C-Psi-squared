@@ -1,7 +1,7 @@
 """The corner-beat VERDICT-LINE COMPOSER.
 
 Specification: the composition algorithm registered in section 7 of
-`experiments/CORNER_BEAT_HARDWARE_PREDICTION.md` (R=CPsi-squared repo).
+`experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md` (R=CPsi-squared repo).
 This module is that algorithm in executable form, and it exists for a
 measured reason: eight consecutive review rounds found their defects
 in the previous round's PROSE repairs of these rules and none in the

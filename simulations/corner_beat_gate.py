@@ -1,6 +1,6 @@
 """The corner-beat committed gate (G1/G3/G4/G5 + G2 demos + --frozen).
 
-Companion to experiments/CORNER_BEAT_HARDWARE_PREDICTION.md (v7.2+).
+Companion to experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md (v7.2+).
 Gate v2.1: two promotion review rounds folded (hop bias channel,
 two-stage selection on the verdict metric, per-M retention statistics,
 s2 realization error, difference-quantity G4, nominal-basis G5, readout

@@ -74,7 +74,7 @@ sacrifice qubit does not compromise the chain. It enables the interior
 to operate at its optimum.
 
 Source: [Resonant Return](../experiments/RESONANT_RETURN.md),
-with a weaker test on [IBM hardware](../experiments/IBM_HARDWARE_SYNTHESIS.md):
+with a weaker test on [IBM hardware](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md):
 selective DD (dynamical decoupling: periodic pulse sequences that refocus
 unwanted noise) created 2.0x more Sum-MI than uniform DD on average and
 an MI gradient rising away from the edge qubit, in one run, the mechanism
@@ -164,7 +164,7 @@ March 28, 2026: 24,073 IBM calibration records, read through the
 crossing model, separate at a sharp r* threshold; the model both makes
 the prediction and classifies the records, so this is a consistency
 check, not a hardware confirmation.
-([IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md))
+([IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md))
 
 The bidirectional bridge that was searched for in December turned out
 to be a mirror. The mirror turned out to have palindromic symmetry.

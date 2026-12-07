@@ -153,7 +153,7 @@ measured structure: it selects a preferred axis, acts locally per qubit,
 takes phase but not energy, is Markovian, and produces exact spectral
 symmetry. On IBM hardware, T2* (= 1/(2γ)) varies across the chip and
 fluctuates over time
-([181 days of ibm_torino calibration data](IBM_HARDWARE_SYNTHESIS.md)).
+([181 days of ibm_torino calibration data](hardware/IBM_HARDWARE_SYNTHESIS.md)).
 
 **Is the spatial variation of γ readable from inside the system?**
 

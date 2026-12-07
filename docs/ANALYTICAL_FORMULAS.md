@@ -969,8 +969,8 @@ crossing frequencies and not a false-positive validation.
 **Valid for:** single qubit, amplitude damping + dephasing, T2echo basis.
 **Replaces:** repeated CΨ(t) evaluation inside this proxy only; it does not
 replace tomography or predict observed crossings per qubit.
-**Source:** [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md),
-[IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md)
+**Source:** [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md),
+[IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md)
 
 <a id="f14-k-invariance-tier-2-lindblad-scaling"></a>
 
@@ -1061,7 +1061,7 @@ model outside this run.
 **Valid for:** single qubit |+> under combined T1 + T2* decay.
 **Replaces:** F12 when T1 is finite; numerical CΨ(t)
 simulation for superconducting qubits.
-**Source:** [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md)
+**Source:** [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)
 
 ### F25. CΨ closed form, Bell+ Z-dephasing (Tier 1, proven)
 
@@ -3669,7 +3669,7 @@ The trichotomy uses F1 as its **discriminator** (M as the test object), F49 / F8
 
 **Origin (2026-04-24 to 2026-05-03).** Three earlier observations converged on the trichotomy. (1) On 2026-04-24, commit 6e262ae assigned the registry slot F77 to the unrelated "Multi-drop MM(0) saturates at 1 bit" asymptotic, so F77 was already booked when the trichotomy was being developed. (2) On 2026-04-25, commit 95386cd added [V-Effect Fine Structure](../experiments/V_EFFECT_FINE_STRUCTURE.md): the V-Effect census's 14-of-36 bond-pair Hamiltonians at N=3 were re-tested with both the strict operator equation and the eigenvalue-pairing test, splitting the 22 not-hard cases into 19 soft and 3 truly, giving the **14 hard / 19 soft / 3 truly** count over the 36 distinct unordered pairs of nine fully-lit bilinears. (3) On 2026-04-26, commits 96ed6da and 6438fef tested a separate alphabet of the 15 non-II two-site Pauli words. Its combinations with replacement give 120 entries, including 15 self-pairs, and the partition is **15/46/59 (truly/soft/hard)**, N-stable through N=3, 4, 5. The two triples are conventionally written in opposite order. The 15 truly entries are exactly the pairs with repetition from {IX, XI, XX, YY, ZZ}; the identity-only word II is not in this alphabet. ("Pair" here is a pair of Hamiltonian TERMS, not the repo's `Pair` object, which is a bare coherence |i⟩⟨j|.) (4) Commit 81caf67 (2026-04-27) derived the partition combinatorially from Pauli-pair compatibility rules (BPE membership, bit_a-partner conflicts, bond-flip / Z-align, Π-letter hierarchy), giving 36/36 agreement at N=3.
 
-The Marrakesh run (2026-04-26, ibm_marrakesh job `d7mjnjjaq2pc73a1pk4g`, observable ⟨X₀ Z₂⟩) flew one Hamiltonian per class from |+−+⟩ and measured Δ(soft − truly) = −0.722, matching the Trotter-n3 prediction of −0.723 (residual 0.001; the 0.0014 figure cited in the Confirmations registry is computed against an unrounded predicted value); see [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/). The contrast does not read the soft class: the soft Hamiltonian XY+YX is the truly XX+YY with the middle qubit turned by (X + Y)/√2, which keeps the Z-dephasing and leaves both read qubits alone, so in the Z-dephasing model that fits the run it compares one dynamics at two middle-qubit states ([Marrakesh Three Layers](../experiments/MARRAKESH_THREE_LAYERS.md), Layer 3). The classifier was extracted into a free function on 2026-04-30 (commit 23b2154) and given the filename `f77_trichotomy.py` after the function's existing internal label, even though the registry F77 slot was already occupied by MM(0). The dephase-axis extension (commit 435c4b2, 2026-05-01) generalised the classifier to X, Y, Z dephasing letters. F87 is the registry-formal entry for the trichotomy, filed retrospectively on 2026-05-03 alongside the typed `F87KnowledgeBase` cleanup that surfaced the F77/F87 naming collision.
+The Marrakesh run (2026-04-26, ibm_marrakesh job `d7mjnjjaq2pc73a1pk4g`, observable ⟨X₀ Z₂⟩) flew one Hamiltonian per class from |+−+⟩ and measured Δ(soft − truly) = −0.722, matching the Trotter-n3 prediction of −0.723 (residual 0.001; the 0.0014 figure cited in the Confirmations registry is computed against an unrounded predicted value); see [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/). The contrast does not read the soft class: the soft Hamiltonian XY+YX is the truly XX+YY with the middle qubit turned by (X + Y)/√2, which keeps the Z-dephasing and leaves both read qubits alone, so in the Z-dephasing model that fits the run it compares one dynamics at two middle-qubit states ([Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md), Layer 3). The classifier was extracted into a free function on 2026-04-30 (commit 23b2154) and given the filename `f77_trichotomy.py` after the function's existing internal label, even though the registry F77 slot was already occupied by MM(0). The dephase-axis extension (commit 435c4b2, 2026-05-01) generalised the classifier to X, Y, Z dephasing letters. F87 is the registry-formal entry for the trichotomy, filed retrospectively on 2026-05-03 alongside the typed `F87KnowledgeBase` cleanup that surfaced the F77/F87 naming collision.
 
 **Π² classifier dependence on dephase letter** (commit 435c4b2). Per `PiOperator.SquaredEigenvalue`, the Π²-class index is bit_b for Z- and Y-dephasing and bit_a for X-dephasing (Π_Y shares Π_Z's bit_a-flip convention; Π_X flips bit_b instead). The (bit_a, bit_b) parity pairs are Z = (0, 1), X = (1, 0), Y = (1, 1) in the PauliLetter convention. **F87 hardness is defined combinatorially via Pauli-pair compatibility (commit 81caf67), not via any 4-cell label.** As a structural reading, however, the F87 hardness of pairs within one Klein cell sits in the (bit_a, bit_b) parity cell matching the dissipator letter. That no Klein-homogeneous pair outside the matched cell is hard holds at every body count, since each of the other three cells is coloured ([F110 §2](proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md)); a pair whose two terms sit in the two unmatched cells other than the Mother sector can be hard (YZ + ZX under Z-dephasing, [the two-term Klein routing](../experiments/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)), while a Mother term beside either is still coloured. The (Π²_Z, Π²_X) two-axis decomposition is treated separately as F88a below; F87 itself uses only one axis (Π²_Z under Z-dephasing). Verified at N=4, k=3 across 294 Z₂³-homogeneous pairs.
 
@@ -3680,7 +3680,7 @@ The Marrakesh run (2026-04-26, ibm_marrakesh job `d7mjnjjaq2pc73a1pk4g`, observa
 **Verified:** N=3 36-enum (14 hard / 19 soft / 3 truly), its palindromic/hard line at every N ≥ 3 (F158: a period-two product mirror for the 22, odd words at the chain's end for the 14, [V-Effect fine structure](../experiments/V_EFFECT_FINE_STRUCTURE.md#longer-chains)); N=3, 4, 5 120-enum (15 truly / 46 soft / 59 hard, N-stable).
 **Replaces:** ad-hoc "is this Hamiltonian truly Heisenberg?" tests with a bit-exact 3-way classifier (and the 4-way Π²-refinement) directly from the F1 residual.
 **Hardware:** [`palindrome_trichotomy`](../simulations/framework/confirmations.py) Marrakesh 2026-04-26 (one Hamiltonian per class; it tests the predictions, not the soft class); [`f83_pi2_class_signature_marrakesh`](../simulations/framework/confirmations.py) Marrakesh 2026-04-30 (four Hamiltonians, the same reading); [`pi_protected_xiz_yzzy`](../simulations/framework/confirmations.py) Marrakesh 2026-04-26 (⟨X₀IZ₂⟩ on YZ+ZY, silent under Z dephasing by the X^⊗3 parity every Π²-even H from |+−+⟩ obeys, read at +0.134, 8.6σ, at t = 0.8).
-**Source:** [V-Effect Fine Structure](../experiments/V_EFFECT_FINE_STRUCTURE.md), [Marrakesh Three Layers](../experiments/MARRAKESH_THREE_LAYERS.md), [`reflections/ON_THE_RESIDUAL.md`](../reflections/ON_THE_RESIDUAL.md), memory entries `project_v_effect_combinatorial`, `project_hardware_finale_apr2026`, `project_f77_f87_rename`.
+**Source:** [V-Effect Fine Structure](../experiments/V_EFFECT_FINE_STRUCTURE.md), [Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md), [`reflections/ON_THE_RESIDUAL.md`](../reflections/ON_THE_RESIDUAL.md), memory entries `project_v_effect_combinatorial`, `project_hardware_finale_apr2026`, `project_f77_f87_rename`.
 
 <a id="f88a"></a>
 ### F88a. Two-axis Π² decomposition of Pauli operator space (Tier 1, structural finding 2026-05-03)
@@ -3750,7 +3750,7 @@ with **three α anchors** (all closed form, derived from a single Krawtchouk ide
 
 **Inheritance from F88a:** F88a's Π²_Z eigenvalue (−1)^Σ bit_b on the Pauli operator-level Klein decomposition is the algebraic root. F88b lifts this to ρ-space via popcount-weight invariance of L's kernel (= span{P_n} for Heisenberg + Z-dephasing) plus the Krawtchouk reflection-orthogonality lemma. F88a names the operator cells; F88b reads ρ's projection through them.
 
-**Hardware lens (the "F88b-Lens"):** the state-level Π²-odd fraction within the memory of a reduced ρ, read on hardware. Π² parity (−1)^(n_Y + n_Z) is a character of the Pauli letters (Π²_Z is conjugation by X⊗N, F1²), so a Π²-even Hamiltonian keeps each parity sector, Z dephasing keeps every string, and an X-basis product start such as |+−+⟩ holds only I and X: a Π²-even H reads exactly zero at every time and in any order of its gates. The lens therefore reads the Π² parity of H, not the F87 class, and the same rule silences ⟨X₀Z₂⟩ for every Π²-even H from |+−+⟩ (`pi_protected_xiz_yzzy`). Ten of the 36 two-term pairs at N = 3 are Π²-even, the three truly ones and seven soft ones; the rule is one-way: a Π²-odd pair can read as little as 0.003 (ideal, γ = 0.1, t = 0.8), and XY+YX itself reads 0.008 at t = 0.4. On Marrakesh 2026-04-26 framework_snapshots (job `d7mt7jbaq2pc73a24220`, qubits [0,1,2]) XX+YY (Π²-even) reads 0.030, XY+YX (Π²-odd) 0.744 and XX+XY (mixed) 0.276; on Kingston 2026-05-05 the Π²-even soft pair YZ+ZY reads 0.0046 beside the truly 0.0022, at equal rates a zero without dynamics, since YZ+ZY then leaves |+−+⟩ in place; for the soft pairs that move from it, such as XX+YZ, the zero rests on the rule above. The same Π²-evenness silences the F112 fingerprints of the soft_break and F83 Hamiltonians ([POLARITY_FINGERPRINT_TIERB_MARRAKESH](../experiments/POLARITY_FINGERPRINT_TIERB_MARRAKESH.md)). In the frame of the middle-qubit turn (X+Y)/√2 ([MARRAKESH_THREE_LAYERS](../experiments/MARRAKESH_THREE_LAYERS.md)), XY+YX from |+−+⟩ is XX+YY from |+, −i, +⟩, and the 0.744 is the Π²-odd content the middle qubit's Y phase brings (the M = 1 class of the companion below), carried to the end pair by a Π²-keeping evolution; the snapshot runner orders its Trotter terms as the soft_break runner does, bonds outside and terms inside, so in the Z-dephasing model this holds for the circuit too ([`soft_frame_turn_gate.py`](../simulations/soft_frame_turn_gate.py) G3). [The open thread on γ₀ and the information channel](../review/OPEN_THREAD_GAMMA0_INFORMATION.md) Update 2026-05-18 reads the four channels behind the numbers: the Π² parity of H, the h_y leak, T1, and the circuit's own Trotter error, which in the runner's order brings hard to 0.270 against the hardware's 0.276 at γ_Z = 0.1, 0.25 to 0.29 for γ_Z from 0 to 0.3. Gate: [`pi2_lens_and_t1_silence_gate.py`](../simulations/pi2_lens_and_t1_silence_gate.py) G1.
+**Hardware lens (the "F88b-Lens"):** the state-level Π²-odd fraction within the memory of a reduced ρ, read on hardware. Π² parity (−1)^(n_Y + n_Z) is a character of the Pauli letters (Π²_Z is conjugation by X⊗N, F1²), so a Π²-even Hamiltonian keeps each parity sector, Z dephasing keeps every string, and an X-basis product start such as |+−+⟩ holds only I and X: a Π²-even H reads exactly zero at every time and in any order of its gates. The lens therefore reads the Π² parity of H, not the F87 class, and the same rule silences ⟨X₀Z₂⟩ for every Π²-even H from |+−+⟩ (`pi_protected_xiz_yzzy`). Ten of the 36 two-term pairs at N = 3 are Π²-even, the three truly ones and seven soft ones; the rule is one-way: a Π²-odd pair can read as little as 0.003 (ideal, γ = 0.1, t = 0.8), and XY+YX itself reads 0.008 at t = 0.4. On Marrakesh 2026-04-26 framework_snapshots (job `d7mt7jbaq2pc73a24220`, qubits [0,1,2]) XX+YY (Π²-even) reads 0.030, XY+YX (Π²-odd) 0.744 and XX+XY (mixed) 0.276; on Kingston 2026-05-05 the Π²-even soft pair YZ+ZY reads 0.0046 beside the truly 0.0022, at equal rates a zero without dynamics, since YZ+ZY then leaves |+−+⟩ in place; for the soft pairs that move from it, such as XX+YZ, the zero rests on the rule above. The same Π²-evenness silences the F112 fingerprints of the soft_break and F83 Hamiltonians ([POLARITY_FINGERPRINT_TIERB_MARRAKESH](../experiments/POLARITY_FINGERPRINT_TIERB_MARRAKESH.md)). In the frame of the middle-qubit turn (X+Y)/√2 ([MARRAKESH_THREE_LAYERS](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)), XY+YX from |+−+⟩ is XX+YY from |+, −i, +⟩, and the 0.744 is the Π²-odd content the middle qubit's Y phase brings (the M = 1 class of the companion below), carried to the end pair by a Π²-keeping evolution; the snapshot runner orders its Trotter terms as the soft_break runner does, bonds outside and terms inside, so in the Z-dephasing model this holds for the circuit too ([`soft_frame_turn_gate.py`](../simulations/soft_frame_turn_gate.py) G3). [The open thread on γ₀ and the information channel](../review/OPEN_THREAD_GAMMA0_INFORMATION.md) Update 2026-05-18 reads the four channels behind the numbers: the Π² parity of H, the h_y leak, T1, and the circuit's own Trotter error, which in the runner's order brings hard to 0.270 against the hardware's 0.276 at γ_Z = 0.1, 0.25 to 0.29 for γ_Z from 0 to 0.3. Gate: [`pi2_lens_and_t1_silence_gate.py`](../simulations/pi2_lens_and_t1_silence_gate.py) G1.
 
 **Valid for:** all `(N, n_p, n_q, HD)`; structural anchors universal.
 **Verified:** 213 configurations N = 2..7 bit-exact (max deviation 8.88e−16); multi-state Dicke extension bit-exact N = 3..8.
@@ -5112,7 +5112,7 @@ at N=2, times two driven sites; the earlier notation "16" folded the two togethe
 Note the f95 protocol drives ONE qubit of the pair, so at its parameters the formula
 gives −1.04e−3, not −2.08e−3.
 There is no hardware anchor for this yet. The Kingston survey
-([F112_HARDWARE_LENS_KINGSTON](../experiments/F112_HARDWARE_LENS_KINGSTON.md))
+([F112_HARDWARE_LENS_KINGSTON](../experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md))
 reports nonzero asymmetry only on its Z-drive runs, but the single-site Z there is
 handed to the fitter as a known drive rather than fitted, so the split follows from
 the model set; and the same survey's data need a per-qubit detuning, which is itself
@@ -5130,7 +5130,7 @@ magnitude, since it publishes rel = |asymmetry| / ‖M_anti‖², never a direct
 
 **Source:** [F113 derivation + verification](../experiments/F113_BREAK_MAGNITUDE_FORMULA.md);
 parents: F112 (`LindbladBitBPiBalance`, Tier 1 derived) + the Welle 2
-hardware counterexample (`experiments/F112_HARDWARE_LENS_KINGSTON.md`);
+hardware counterexample (`experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md`);
 script: `simulations/f113_break_formula_derivation.py`.
 
 ---
@@ -5714,7 +5714,7 @@ q149: ~430 → ~285 μs at 10:02Z, so every qubit moved, the control included, b
 retired it the same day): two-level Lindblad holds within epochs, the epoch was the hidden
 variable, and the protocol is **self-arbitrating** (pump, Γ, γ↑ from one circuit set).
 Registered as `f120_moment_tower_kingston_june2026` (both registries);
-[experiments/F120_MOMENT_TOWER_KINGSTON.md](../experiments/F120_MOMENT_TOWER_KINGSTON.md)
+[experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md](../experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md)
 (incl. the Correction section);
 [`simulations/f120_prep_split_reanalysis.py`](../simulations/f120_prep_split_reanalysis.py);
 data in `data/ibm_moment_tower_june2026/`.
@@ -6372,9 +6372,9 @@ gate [`f130_time_domain_decoupling.py`](../simulations/f130_time_domain_decoupli
 
 **Hardware (2026-07-15, design stage, no QPU):** the naive beat protocol is NOT flyable
 (an everywhere-optimistic amplitude bound sits ~2 orders below the discrimination bar;
-the q⁴ smallness IS the law): [F130_HW_INFEASIBILITY.md](../experiments/F130_HW_INFEASIBILITY.md).
+the q⁴ smallness IS the law): [F130_HW_INFEASIBILITY.md](../experiments/hardware/F130_HW_INFEASIBILITY.md).
 The surviving first-order hardware face is F129's standing Ramsey fringe:
-[IBM_F129_RAMSEY_FRINGE.md](../experiments/IBM_F129_RAMSEY_FRINGE.md)
+[IBM_F129_RAMSEY_FRINGE.md](../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md)
 (pre-registration; 7a + 7b recorded 2026-07-15, flight pending calibration + go).
 
 <a id="f131"></a>
@@ -6660,7 +6660,7 @@ is the absorption substrate on a pair page); live `inspect --root record` (`Reco
 the pair battery closed-form-vs-full-state at inspect time).
 **Hardware pre-registration:** the signed angle law's IBM flight design (chain k–j–S–j′,
 the ρ̂ double ratio, the r = 2 flip) is banked at
-[experiments/RECORD_PARITY_HARDWARE_PREDICTION.md](../experiments/RECORD_PARITY_HARDWARE_PREDICTION.md)
+[experiments/hardware/RECORD_PARITY_HARDWARE_PREDICTION.md](../experiments/hardware/RECORD_PARITY_HARDWARE_PREDICTION.md)
 (not flown; the pre-reg's own banner holds its state). Open: the refcount-by-topology
 N-scaling and the (Δ, J, γ) plateau corner.
 
@@ -7146,7 +7146,7 @@ exact table on 2026-04-30 and identified (Z, I) as the dissipator's entire
 Π²-antisymmetric content; what it did not say is that the entry sits *below*
 the diagonal. And the sum/difference split is already the single-qubit Bloch
 equation dz/dt = a − b·z with a = γ↓ − γ↑ and b = γ↓ + γ↑ = 1/T₁, written out
-in [the F81 hardware bridge](../experiments/F81_VIOLATION_HARDWARE_BRIDGE.md):
+in [the F81 hardware bridge](../experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md):
 the sum is the decay rate, the difference is the affine constant. So the only
 new sentence is the join, and it is the reason F137's centre and F84's
 violation can never be the same function of the rates. Detailed balance separates
@@ -11338,7 +11338,7 @@ correlated one, under one common covariance by the block shift
 **Adjacent.** [F137](#f137)'s T1 half-shift has the same price operator from the
 other side: there X^⊗N carries K to Σ_k Γ_k − K, so K + X^⊗N K X^⊗N is a number
 and one centre survives; under Z noise X^⊗N fixes K, so the sum is 2K and nothing
-cancels the correlation. [The price-pair hardware page](../experiments/PRICE_PAIR_HARDWARE_PREDICTION.md)'s
+cancels the correlation. [The price-pair hardware page](../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md)'s
 law Γ(D) + Γ(D̄) = P + 2·Σ Cov·[same side] is the cell-sum identity on the
 coherences that flight reads, and its Confirmations entry
 `price_pair_locality_marrakesh_july2026` is the hardware reading of the same

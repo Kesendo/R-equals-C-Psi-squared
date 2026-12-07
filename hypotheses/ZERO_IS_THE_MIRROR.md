@@ -6,7 +6,7 @@
 verified for 2-qubit Heisenberg system across full Σγ sweep.
 **Depends on:** [The Other Side](THE_OTHER_SIDE.md),
 [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md),
-[IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md)
+[IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md)
 
 ---
 
@@ -87,9 +87,9 @@ Eigenvalues pair around the midpoint -Σγ.
 This is the equation we have
 [proven](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) and computed
 (87,376 eigenvalues, N=2..8, zero exceptions). On IBM hardware the
-[CΨ = ¼ crossing](../experiments/IBM_RUN3_PALINDROME.md) met its
+[CΨ = ¼ crossing](../experiments/hardware/IBM_RUN3_PALINDROME.md) met its
 prediction at 1.9%, a test of the crossing time rather than of the
-pairing; the [r* threshold](../experiments/IBM_HARDWARE_SYNTHESIS.md) is a
+pairing; the [r* threshold](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md) is a
 self-consistency classification over 24,073 calibration records, its two
 classes separated by a gap of 0.000014.
 
@@ -450,8 +450,8 @@ group Π's two factors close into. The sentence survives sharper than it was wri
 [The Other Side](THE_OTHER_SIDE.md) (the other side as Π's mirror image),
 [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md) (cavity at Σγ=0),
 [Energy Partition](ENERGY_PARTITION.md) (F8 range/centre ratio for Σγ>0; undefined at Σγ=0),
-[IBM Run 3](../experiments/IBM_RUN3_PALINDROME.md) (CΨ crossing at 1.9%),
-[IBM Hardware Synthesis](../experiments/IBM_HARDWARE_SYNTHESIS.md) (r* at 0.000014 over 24,073 records)
+[IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md) (CΨ crossing at 1.9%),
+[IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md) (r* at 0.000014 over 24,073 records)
 
 ---
 

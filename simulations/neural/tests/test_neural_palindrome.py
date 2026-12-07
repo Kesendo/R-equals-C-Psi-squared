@@ -263,7 +263,7 @@ def test_neural_surfaces_do_not_reintroduce_withdrawn_labels():
             "partner sits at -2Σγ - λ̄ by construction",
             "reflection λ → −λ* − 2σ",
         ),
-        root / "experiments/IBM_HARDWARE_SYNTHESIS.md": (
+        root / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md": (
             "W survives 2.00x longer", "This 2.00x ratio holds",
             "consistent with the V-Effect creating new correlations",
             "Predicted: 9 crossings", "**109** freq (computed)",

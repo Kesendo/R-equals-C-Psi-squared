@@ -88,7 +88,7 @@ public class ConfirmationsRegistryTests
         Assert.Contains("EPOCH ARTIFACT", entry.MeasuredValue);
         Assert.Contains("f120_prep_split_reanalysis", entry.MeasuredValue);
         Assert.Contains("MomentTowerPumpChannelClaim", entry.FrameworkPrimitive);
-        Assert.Equal("experiments/F120_MOMENT_TOWER_KINGSTON.md", entry.ExperimentDoc);
+        Assert.Equal("experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md", entry.ExperimentDoc);
         Assert.Equal(new[] { 149, 13, 9 }, entry.QubitPath);
     }
 

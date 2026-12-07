@@ -201,10 +201,10 @@ CΨ ≤ ¼ is not a constraint on quantum states but on which states have
 real fixed points in the R = CΨ² iteration.
 
 See: [Uniqueness Proof](UNIQUENESS_PROOF.md),
-[IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md),
+[IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md),
 [When Psi Matters](../../experiments/WHEN_PSI_MATTERS.md),
 [Observer-Dependent Crossing](../../experiments/OBSERVER_DEPENDENT_CROSSING.md),
-[Fixed Point Shadow](../../experiments/FIXED_POINT_SHADOW.md),
+[Fixed Point Shadow](../../experiments/hardware/FIXED_POINT_SHADOW.md),
 [Simulation Evidence](../../experiments/SIMULATION_EVIDENCE.md),
 [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py)
 
@@ -483,7 +483,7 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | Discriminant zero | CΨ = 0.2500 | [Uniqueness Proof](UNIQUENESS_PROOF.md) |
 | Crossing cubic root | b = 0.4239 | b³ + b = ½, Cardano (§6 writes the same root as x) |
 | Bell+/Z final stay-below crossing dose K_final,Z (N=2) | 0.03735 | [F-registry](../ANALYTICAL_FORMULAS.md) (t_cross · γ; 0.747 · 0.05 at γ=0.05) |
-| IBM deviation | 1.9% | [IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md) |
+| IBM deviation | 1.9% | [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md) |
 | Pauli weight correlation | r = 0.976 | [XOR Space](../../experiments/XOR_SPACE.md) |
 | Best QST fidelity | F = 0.888 | [QST Bridge](../../experiments/QST_BRIDGE.md) |
 | Relay finite unmatched-endpoint MI ratio | about +84.0% from 0.131700/0.071576; not an isolated benefit | [Relay Protocol](../../experiments/RELAY_PROTOCOL.md) |
@@ -527,7 +527,7 @@ hardware shows ~2-3× (label note in [Resonant Return](../../experiments/RESONAN
 ### Key experiments
 - [γ as Signal](../../experiments/GAMMA_AS_SIGNAL.md)
 - [γ Control](../../experiments/GAMMA_CONTROL.md)
-- [IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md)
+- [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md)
 - [Non-Heisenberg Palindrome](../../experiments/NON_HEISENBERG_PALINDROME.md)
 - [Universal Quantum Lifetime](../../experiments/UNIVERSAL_QUANTUM_LIFETIME.md)
 - [Coherence Density](../../experiments/COHERENCE_DENSITY.md)
@@ -548,7 +548,7 @@ hardware shows ~2-3× (label note in [Resonant Return](../../experiments/RESONAN
 - [Resonant Return](../../experiments/RESONANT_RETURN.md)
 
 ### Absorbed/fallen experiments (results used above)
-- [Fixed Point Shadow](../../experiments/FIXED_POINT_SHADOW.md) (the boundary reading closed on Q52's own record: the coherence kept turning through the crossing, and the late direction is not the fixed point's; its late component is a static offset with the pattern of a measurement (SPAM) offset, mechanism open; the March records establish Q102's detuning)
+- [Fixed Point Shadow](../../experiments/hardware/FIXED_POINT_SHADOW.md) (the boundary reading closed on Q52's own record: the coherence kept turning through the crossing, and the late direction is not the fixed point's; its late component is a static offset with the pattern of a measurement (SPAM) offset, mechanism open; the March records establish Q102's detuning)
 - [Simulation Evidence](../../experiments/SIMULATION_EVIDENCE.md) (CΨ > ¼ under active H)
 - [Why the Sum](../../experiments/WHY_THE_SUM.md) (sum vs product formulation)
 - [Standing Wave Two Observers](../../experiments/STANDING_WAVE_TWO_OBSERVERS.md) (two-observer metaphor)

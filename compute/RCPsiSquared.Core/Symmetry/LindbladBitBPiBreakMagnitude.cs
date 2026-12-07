@@ -80,11 +80,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// flight found the T1 landscape moving 1.2 to 1.4× within a day, in-situ against
 /// in-situ). No hardware
 /// anchor exists for it yet. The Kingston survey
-/// (<c>experiments/F112_HARDWARE_LENS_KINGSTON.md</c>) reports nonzero asymmetry only on
+/// (<c>experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md</c>) reports nonzero asymmetry only on
 /// its Z-drive runs, but the single-site Z there is supplied to the fitter as a known
 /// drive rather than fitted, so that split follows from the model set, and the same
 /// survey's own data need a per-qubit detuning its models do not carry. For a γ_T1
-/// extraction see <c>experiments/F113_T1_EXTRACTION_KINGSTON.md</c>.</para>
+/// extraction see <c>experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md</c>.</para>
 ///
 /// <para><b>Sister F112 on shared bit_b axis</b>: F112 (<see cref="LindbladBitBPiBalance"/>,
 /// Tier1Derived) closes the in-scope half of the standard Lindblad family
@@ -253,7 +253,7 @@ public sealed class LindbladBitBPiBreakMagnitude : Claim, IZ2AxisClaim
                "simulations/f113_coefficient_proof.py + " +
                "simulations/f113_lemma_c_step5_closure.py + " +
                "compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs + " +
-               "experiments/F112_HARDWARE_LENS_KINGSTON.md")
+               "experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md")
     {
         Parent = parent ?? throw new ArgumentNullException(nameof(parent));
     }

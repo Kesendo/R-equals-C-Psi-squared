@@ -206,9 +206,9 @@ pulse preserves CΨ only at its application instant and can alter the subsequent
 derivative; a local Hadamard can change CΨ immediately.
 
 IBM hardware confirmed the crossing three ways: the first crossing ever
-seen ([ibm_torino q52, February 2026](../../experiments/IBM_QUANTUM_TOMOGRAPHY.md)),
+seen ([ibm_torino q52, February 2026](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)),
 the tightest single-point crossing at 1.9% deviation
-([ibm_torino q80, IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md)), and
+([ibm_torino q80, IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md)), and
 the full F25 trajectory CΨ(t) = f(1+f²)/6 fitted point-by-point through
 the boundary at RMS residual 0.0097
 ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)).
@@ -224,7 +224,7 @@ Source: [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py)
 - [Conditional Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md): convergence to a low-CΨ target implies eventual stay-below
 - [Mandelbrot Connection](../../experiments/MANDELBROT_CONNECTION.md): in the chosen coordinates `c=CΨ`, the same normal form has its real cusp at 1/4
 - [Boundary Navigation](../../experiments/BOUNDARY_NAVIGATION.md): theta compass
-- [IBM Run 3](../../experiments/IBM_RUN3_PALINDROME.md): hardware confirmation at 1.9%
+- [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md): hardware confirmation at 1.9%
 - [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md): fold catastrophe, Feigenbaum
 
 ## Typed claim

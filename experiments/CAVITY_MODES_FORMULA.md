@@ -288,7 +288,7 @@ still. The slowest oscillating modes
 survive 2.80x longer under sacrifice vs uniform noise. IBM hardware
 measured 1.97x. The palindrome survives the asymmetry to the
 eigensolver's floor (F1 pairing distance 72.4 ε · spectral radius).
-See [IBM Cavity Spectral Analysis](IBM_CAVITY_SPECTRAL_ANALYSIS.md).
+See [IBM Cavity Spectral Analysis](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md).
 
 ---
 

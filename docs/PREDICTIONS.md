@@ -41,11 +41,11 @@ Two registry entries share this raw record. These entries are not five independe
 
 | Prediction | Predicted | Measured | Status | Source |
 |------------|-----------|----------|--------|--------|
-| C·Ψ = ¼ crossing during free decoherence | Crossing exists | t*/T₂* = 1.04 | **CONFIRMED** | [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md) |
-| Generalized crossing equation | t*/T₂* = 0.95 (at r = T₂*/T₁ = 0.50) | t*/T₂* = 1.04 (9% deviation, the same T₂* on both sides) | **Finite same-record fitted comparison; not independent confirmation** | [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md) |
-| T₂* ≠ T₂ for free induction decay | T₂* < T₂ | T₂*/T₂ = 0.37 (factor 2.7×) | **CONFIRMED** | [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md) |
+| C·Ψ = ¼ crossing during free decoherence | Crossing exists | t*/T₂* = 1.04 | **CONFIRMED** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
+| Generalized crossing equation | t*/T₂* = 0.95 (at r = T₂*/T₁ = 0.50) | t*/T₂* = 1.04 (9% deviation, the same T₂* on both sides) | **Finite same-record fitted comparison; not independent confirmation** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
+| T₂* ≠ T₂ for free induction decay | T₂* < T₂ | T₂*/T₂ = 0.37 (factor 2.7×) | **CONFIRMED** | [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) |
 | x³ + x = ½ is the r → 0 limit of crossing fraction | 0.858 (pure dephasing) | N/A (algebraic context) | **Algebraic r → 0 limit; not a hardware test** | [Universal Quantum Lifetime](../experiments/UNIVERSAL_QUANTUM_LIFETIME.md) |
-| Absorption Theorem ratio Re(λ)/(−2γ⟨n_XY⟩) | = 1 | 1.03 (3%, Q52; two fits to the same N=1 decay record) | **Same-record N=1 fit consistency; the N ≥ 2 prediction, additivity 2(γ_a + γ_b), unmeasured** | [Q52 hardware record](../experiments/IBM_ABSORPTION_THEOREM.md), [Absorption Theorem](ANALYTICAL_FORMULAS.md#at-absorption-theorem-tier-1-proven), [proof](proofs/PROOF_ABSORPTION_THEOREM.md) |
+| Absorption Theorem ratio Re(λ)/(−2γ⟨n_XY⟩) | = 1 | 1.03 (3%, Q52; two fits to the same N=1 decay record) | **Same-record N=1 fit consistency; the N ≥ 2 prediction, additivity 2(γ_a + γ_b), unmeasured** | [Q52 hardware record](../experiments/hardware/IBM_ABSORPTION_THEOREM.md), [Absorption Theorem](ANALYTICAL_FORMULAS.md#at-absorption-theorem-tier-1-proven), [proof](proofs/PROOF_ABSORPTION_THEOREM.md) |
 
 **Hardware:** ibm_torino, T₁ = 221 μs, T₂(echo) = 298 μs, T₂*(FID) = 110 μs.
 
@@ -138,15 +138,15 @@ shadow interpretation first proposed for them:
 
 | Observation | Current reading | Source |
 |-------------|-----------------|--------|
-| Late-time excess | 0 of 10,000 runs of a shot-noise null reach it (9.5 σ); the null rebuilds from its recorded description and survives decay constants of 100, 110, 120 and 130 μs | [Residual Analysis](../experiments/RESIDUAL_ANALYSIS.md) |
-| Directional consistency | 17/17 samples at t/T₂(echo) ≥ 1 in Re+/Im−; the late phase is static, and the late ⟨X⟩ and ⟨Y⟩ offsets are equal within 0.7 to 1.3 σ across the cuts, the pattern of a measurement (SPAM) offset, which a readout asymmetry and a basis-pulse leak of ⟨Z⟩ both leave and the record does not rank | [Residual Analysis](../experiments/RESIDUAL_ANALYSIS.md) |
-| Phase at the crossing | +79.4° and +89.0° either side of the 114.7 μs crossing, still turning for another 150 μs, so nothing is frozen there; the late direction, −48.4° ± 5.5°, lies 4.4 standard errors from R⁻'s −24.1° | [Fixed Point Shadow](../experiments/FIXED_POINT_SHADOW.md) |
-| Finite tail fit | slope +0.00819/T₂(echo) at the ≥ 1.5 cut (13 samples, two-sided p = 0.053); p = 0.014 to 0.033 at the ≥ 1.0, ≥ 1.25 and > 1.5 cuts; non-monotone | [Fixed Point Shadow](../experiments/FIXED_POINT_SHADOW.md) |
-| Boundary-distance correlation | r = −0.9955, with \|ρ₀₁\| reused through CΨ; algebra, not boundary evidence | [Fixed Point Shadow](../experiments/FIXED_POINT_SHADOW.md) |
-| Algebraic-root phase comparison | The phase of R⁻ and the phase of ρ₀₁ are phases of different objects; no dynamics map connects them | [Fixed Point Shadow](../experiments/FIXED_POINT_SHADOW.md) |
+| Late-time excess | 0 of 10,000 runs of a shot-noise null reach it (9.5 σ); the null rebuilds from its recorded description and survives decay constants of 100, 110, 120 and 130 μs | [Residual Analysis](../experiments/hardware/RESIDUAL_ANALYSIS.md) |
+| Directional consistency | 17/17 samples at t/T₂(echo) ≥ 1 in Re+/Im−; the late phase is static, and the late ⟨X⟩ and ⟨Y⟩ offsets are equal within 0.7 to 1.3 σ across the cuts, the pattern of a measurement (SPAM) offset, which a readout asymmetry and a basis-pulse leak of ⟨Z⟩ both leave and the record does not rank | [Residual Analysis](../experiments/hardware/RESIDUAL_ANALYSIS.md) |
+| Phase at the crossing | +79.4° and +89.0° either side of the 114.7 μs crossing, still turning for another 150 μs, so nothing is frozen there; the late direction, −48.4° ± 5.5°, lies 4.4 standard errors from R⁻'s −24.1° | [Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md) |
+| Finite tail fit | slope +0.00819/T₂(echo) at the ≥ 1.5 cut (13 samples, two-sided p = 0.053); p = 0.014 to 0.033 at the ≥ 1.0, ≥ 1.25 and > 1.5 cuts; non-monotone | [Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md) |
+| Boundary-distance correlation | r = −0.9955, with \|ρ₀₁\| reused through CΨ; algebra, not boundary evidence | [Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md) |
+| Algebraic-root phase comparison | The phase of R⁻ and the phase of ρ₀₁ are phases of different objects; no dynamics map connects them | [Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md) |
 
 **What the comparison establishes.** Before the March run,
-[Fixed Point Shadow](../experiments/FIXED_POINT_SHADOW.md) asked whether the
+[Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md) asked whether the
 shadow belongs to Q52 or to the ¼ boundary. The March run timed its late window on
 each qubit's echo time, which on Q80 and Q102 is only 1.1 to 1.2 of their own decay
 time (on Q52 it was 2.7), so its last samples still held 9% of the starting coherence,
@@ -160,7 +160,7 @@ standard errors from the fixed point's −24°; one record cannot test the quest
 cross-qubit form. That late component is a static offset. A detuning cannot be it (its
 phase does not rotate, and a detuning cannot close a magnitude excess); its equal ⟨X⟩
 and ⟨Y⟩ parts are the pattern of a measurement (SPAM) offset, and
-[Absorption Theorem on IBM Hardware](../experiments/IBM_ABSORPTION_THEOREM.md) §4 reads
+[Absorption Theorem on IBM Hardware](../experiments/hardware/IBM_ABSORPTION_THEOREM.md) §4 reads
 the same tail as a readout offset. The Q80 fits (3.5× over a fitted no-rotation
 envelope, 1.4× for a fixed-T₂ phase line) are in-sample descriptions of one record.
 Alternating |+⟩ and |−⟩ preparations would narrow the mechanism: a preparation-independent
@@ -191,7 +191,7 @@ basis-pulse leak of ⟨Z⟩ (the sign flips).
 | Eve σ_z ≈ dephasing in CΨ | CΨ = 0.058 for both at Conc = 0.80 (noiseless) | Compare Eve σ_z with pure dephasing | Distinguishable CΨ values | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
 | All four Bell states identical under Eve | R(θ_E) same for Φ+, Φ−, Ψ+, Ψ− | Repeat with all Bell states | CΨ depends on initial Bell state | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
 | Strategic Eve has stealth angle | θ_stealth ≈ 42-74° makes CΨ(Eve+noise) ≈ CΨ(noise) | Optimize θ_E against CΨ detection | No stealth angle exists | [QKD Eavesdropping Forensics](../experiments/QKD_EAVESDROPPING_FORENSICS.md) |
-| Moment-tower pump channel (F120, added 2026-06-11; **RUN same day on ibm_kingston**) | slope of ⟨H_p^j⟩ from I/d = (1/d)·Σ_l Δγ_l·t_j(l); first nonzero rung k ⟹ palindrome hard at m\* ≤ 2k+1; rung-2 witness has slope⟨H⟩ = 0 exactly next to firing slope⟨H²⟩ | Basis-state-averaged preparation, free evolution under the chip's own damping, Pauli-polynomial readout of ⟨H_p^j⟩ early-window slopes | Slopes deviate from the closed form at the device's true pump vector, or the null rung fires | **Structure CONFIRMED** (double null z = 1.47/0.04, first firing rung 2 read from hardware (the ⟨H²⟩ identity holds by construction and is not evidence), site tracking, 0.3-5.7% reproducibility); the in-situ pump ≤ Γ bound holds on all qubits (prep-conditioned, same-day correction of an initial cross-epoch misread); finding: minute-scale T1 telegraphing on q13 and q9; the protocol is self-arbitrating (pump, Γ, γ↑ from one circuit set). [Experiment](../experiments/F120_MOMENT_TOWER_KINGSTON.md), [proof + protocol](proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md), registry entry `f120_moment_tower_kingston_june2026` |
+| Moment-tower pump channel (F120, added 2026-06-11; **RUN same day on ibm_kingston**) | slope of ⟨H_p^j⟩ from I/d = (1/d)·Σ_l Δγ_l·t_j(l); first nonzero rung k ⟹ palindrome hard at m\* ≤ 2k+1; rung-2 witness has slope⟨H⟩ = 0 exactly next to firing slope⟨H²⟩ | Basis-state-averaged preparation, free evolution under the chip's own damping, Pauli-polynomial readout of ⟨H_p^j⟩ early-window slopes | Slopes deviate from the closed form at the device's true pump vector, or the null rung fires | **Structure CONFIRMED** (double null z = 1.47/0.04, first firing rung 2 read from hardware (the ⟨H²⟩ identity holds by construction and is not evidence), site tracking, 0.3-5.7% reproducibility); the in-situ pump ≤ Γ bound holds on all qubits (prep-conditioned, same-day correction of an initial cross-epoch misread); finding: minute-scale T1 telegraphing on q13 and q9; the protocol is self-arbitrating (pump, Γ, γ↑ from one circuit set). [Experiment](../experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md), [proof + protocol](proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md), registry entry `f120_moment_tower_kingston_june2026` |
 
 ---
 

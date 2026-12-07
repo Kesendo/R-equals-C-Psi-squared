@@ -234,7 +234,7 @@ with this?", this is your path.
    much.
 
 7. [Receiver vs γ-Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md) +
-   [IBM Receiver Engineering](../experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md):
+   [IBM Receiver Engineering](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md):
    The 2026 successor. Choose the receiver state (an alternating bit
    pattern, or a bonding mode from the F67 menu) instead of shaping the
    noise: 11.5× over the best noise-shaping at N = 5 in simulation. On
@@ -619,7 +619,7 @@ explains what previously required separate derivations.
    P = 0.26). The edge concentrator, whose state the chain does move, needs
    1.196 times the total exposure to reach the same threshold.
 
-6. [IBM Absorption Theorem](../experiments/IBM_ABSORPTION_THEOREM.md):
+6. [IBM Absorption Theorem](../experiments/hardware/IBM_ABSORPTION_THEOREM.md):
    The Absorption Theorem on IBM hardware, read retrospectively on a
    single Torino qubit from its fitted decay rates. Ratio = 1.03, the
    consistency of two fits to one decay (the rate ladder needs two
@@ -953,18 +953,18 @@ and their descriptions say so. Look them up; do not re-derive.
    through the purity of a free qubit, which on some days dips below ¼
    and on others does not, a pattern nobody programmed.
 
-4. [IBM Absorption Theorem](../experiments/IBM_ABSORPTION_THEOREM.md)
+4. [IBM Absorption Theorem](../experiments/hardware/IBM_ABSORPTION_THEOREM.md)
    (shared with Story 6): The cavity's governing equation read on a
    single qubit: ratio 1.03 against prediction 1, the consistency one
    qubit can give; the rate ladder it predicts needs two.
 
-5. [Marrakesh Three Layers](../experiments/MARRAKESH_THREE_LAYERS.md):
+5. [Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md):
    One Hamiltonian per class of the truly/soft/hard trichotomy (Story 7)
    flown on ibm_marrakesh and read against F87, F80 and the observables'
    zero sets. Its soft Hamiltonian is the truly one with the middle qubit
    turned, so the run tests the predictions, not the soft class.
 
-6. [F112 Hardware Lens Kingston](../experiments/F112_HARDWARE_LENS_KINGSTON.md):
+6. [F112 Hardware Lens Kingston](../experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md):
    The lens turned around, and a lesson in how a pipeline can pass every
    check and still be wrong: the fitter it ran with had its jump
    operator pointing the wrong way and its superoperator and state
@@ -973,7 +973,7 @@ and their descriptions say so. Look them up; do not re-derive.
    evaluates a theorem on hardware data. Why none of it showed: every
    check was a magnitude, and a magnitude cannot see a direction.
 
-7. [F120 on Kingston](../experiments/F120_MOMENT_TOWER_KINGSTON.md):
+7. [F120 on Kingston](../experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md):
    The newest kind of result, honestly told in two acts. A protocol
    with *not one entangling gate* in which the chip's own amplitude
    damping reads the hardness rung of a programmed Hamiltonian (the

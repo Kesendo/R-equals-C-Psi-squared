@@ -267,7 +267,7 @@ single-qubit tomography (Q52, 25 points), shadow measurements
   exponential decay makes a high correlation close to forced.
 - Q80: 61.5% crossing-time deviation against a T2* = 11 us measured six
   days earlier, and 1.9% against a same-day Ramsey T2* = 17.36 us
-  ([IBM Run 3](IBM_RUN3_PALINDROME.md)). Accuracy depends on how fresh
+  ([IBM Run 3](hardware/IBM_RUN3_PALINDROME.md)). Accuracy depends on how fresh
   the input calibration is, not on the cockpit.
 - 5-qubit sacrifice zone: Selective dynamical decoupling beats
   uniform DD by 3.2× in mutual information at t=4 Trotter steps.
@@ -328,7 +328,7 @@ a cause nor establishes θ as an optimal hardware objective.
    dephasing. The hardware residuals seen so far need no memory: Q102's phase
    turns at its own detuning, and Q52's late component is a static offset with
    the pattern of a measurement (SPAM) offset, its mechanism open until a |+⟩/|−⟩
-   control and a readout-assignment measurement ([Fixed Point Shadow](FIXED_POINT_SHADOW.md)).
+   control and a readout-assignment measurement ([Fixed Point Shadow](hardware/FIXED_POINT_SHADOW.md)).
    Colored-noise and memory-kernel tests of the dashboard itself remain open.
 
 3. **N=5 is the largest system tested.** The four rows do not establish

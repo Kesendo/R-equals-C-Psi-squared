@@ -9,7 +9,7 @@ spatial dephasing profile optimization, trivial formula beats optimizer,
 single qubit sacrifice all noise one edge, R=CPsi2 resonant return experiment -->
 
 **Status:** Analytical formula discovered. Concentrate all noise on one edge qubit, protect the rest. C#-validated vs V-shape, ε→0 ideal: 360× (N=5), 180× (N=7), 139× (N=9), 97× (N=11), 105× (N=13), 68× (N=15); at the practical floor ε=0.001: 343×, 169×, 131×, 91×, 97.5×, 63.5× (simulation; 1.4-3.2× on hardware, avg 2.0×, see IBM_CONCENTRATOR). Beats DE optimizer by 80% in 3 seconds. ENAQT literature: 2-3×. We found no prior spatial dephasing profile optimization in the ENAQT literature we surveyed (which optimizes scalar/uniform γ).
-**Label note (2026-07-05):** the 139-360× figure is **peak created summed nearest-neighbour MI** (the optimizer's figure of merit), a TRANSPORT metric, not a coherence-lifetime or "protection" number, none of which was computed here. "Protect the rest" is the design intent (mode-level, by the Absorption Theorem), not a measured lifetime; a perfect protector keeps the interior a product state and creates ZERO MI, so transport and protection pull opposite ways at the extremes. See [the Concentrator A-vs-B Mechanism Test](CONCENTRATOR_AB_MECHANISM_TEST.md), Downgrade 2.
+**Label note (2026-07-05):** the 139-360× figure is **peak created summed nearest-neighbour MI** (the optimizer's figure of merit), a TRANSPORT metric, not a coherence-lifetime or "protection" number, none of which was computed here. "Protect the rest" is the design intent (mode-level, by the Absorption Theorem), not a measured lifetime; a perfect protector keeps the interior a product state and creates ZERO MI, so transport and protection pull opposite ways at the extremes. See [the Concentrator A-vs-B Mechanism Test](hardware/CONCENTRATOR_AB_MECHANISM_TEST.md), Downgrade 2.
 **Date:** March 24, 2026 (formula discovery)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
@@ -676,7 +676,7 @@ effect, not a small-signal perturbation.
 5. ~~N=9 optimization~~ **Done (Test 8).** Formula gives 139× vs V-shape. No optimizer needed.
 6. ~~Deep N=7 optimizer~~ **Done.** DE found 100×; formula found 180× in 3 seconds.
 7. ~~Sacrifice-zone theory~~ **Done (Test 8).** Trivial rule: all noise on one edge, protect the rest.
-8. ~~IBM hardware experiment~~ **Done.** Selective DD 1.4-3.2× (avg 2.0×) on ibm_torino. See [IBM Concentrator](IBM_CONCENTRATOR.md). A/B test on uniform-T2 chain planned for April 9.
+8. ~~IBM hardware experiment~~ **Done.** Selective DD 1.4-3.2× (avg 2.0×) on ibm_torino. See [IBM Concentrator](hardware/IBM_CONCENTRATOR.md). A/B test on uniform-T2 chain planned for April 9.
 9. **Bell-state initial condition:** Formula verified with |+⟩⊗N. Needs validation with Bell(0,1).
 10. ~~Hamiltonian eigenmode projection~~ **Done (Signal Engineering Derivation).** Position sweep confirms edge is optimal. Mode 2 projection + neighbor argument.
 
@@ -688,9 +688,9 @@ effect, not a small-signal perturbation.
 - [γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits baseline, SVD mode decomposition
 - [γ Control](GAMMA_CONTROL.md): the profile-shaping predecessor (its V-shape is the opposite orientation; its March 2.24× over uniform compared arms with different Σγ, worth ~+6% at matched Σγ; the 21.5× there is combined optimization)
 - [Signal Analysis: Scaling](SIGNAL_ANALYSIS_SCALING.md): Formula scaling N=2 through N=15, quadratic growth
-- [IBM Concentrator](IBM_CONCENTRATOR.md): a DD approximation on hardware, selective over uniform DD 1.4-3.2× (avg 2.0×)
-- [Concentrator A-vs-B Mechanism Test](CONCENTRATOR_AB_MECHANISM_TEST.md): the 2026-07 reckoning (Downgrades 1-3: created-MI partly classical at partial doses; created MI = transport, not protection; no interior-lifetime figure was ever computed here)
-- [IBM Concentrator Reloaded](IBM_CONCENTRATOR_RELOADED.md): Kingston 2026-07-11 flight, A-sign ≈5.8σ = Confirmations 23 (site-resolution only, deliberately not the theorem magnitude)
+- [IBM Concentrator](hardware/IBM_CONCENTRATOR.md): a DD approximation on hardware, selective over uniform DD 1.4-3.2× (avg 2.0×)
+- [Concentrator A-vs-B Mechanism Test](hardware/CONCENTRATOR_AB_MECHANISM_TEST.md): the 2026-07 reckoning (Downgrades 1-3: created-MI partly classical at partial doses; created MI = transport, not protection; no interior-lifetime figure was ever computed here)
+- [IBM Concentrator Reloaded](hardware/IBM_CONCENTRATOR_RELOADED.md): Kingston 2026-07-11 flight, A-sign ≈5.8σ = Confirmations 23 (site-resolution only, deliberately not the theorem magnitude)
 - [Relay Protocol](RELAY_PROTOCOL.md): Mediator bridge, staged gamma relay
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md): the eigenstructure
 - [C# Propagate Engine](../compute/RCPsiSquared.Propagate/README.md): profile evaluator used for all N >= 5 results

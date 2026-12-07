@@ -1,7 +1,7 @@
 """A post-flight reading of the colouring X^⊗3 behind the X^⊗3 window page's section 5.
 
 This is a reading without a verdict, written after the flight. None of its numbers is a pre-registered quantity of
-experiments/X3_WINDOW_HARDWARE_PREDICTION.md or experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md. The pre-registered
+experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md or experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md. The pre-registered
 reading is run_drive_frame.colouring (section 5: X^⊗3 read in situ, a scale against the replay). This script asks what
 the joint distribution of the three X outcomes behind that reading looks like, and which replay reproduces it.
 

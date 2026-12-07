@@ -3069,7 +3069,7 @@ public static class OpenArcsRegistry
                 "level textbook and appears only as the altitude note (PROOF_K_PARTNERSHIP: independent " +
                 "symmetries of distinct objects), and the repo has analyzed SRP ONLY (Bernard-LeClair absent " +
                 "repo-wide, Kawabata bare mentions), so the adapter claims no placement beyond SRP. S4 BRIDGE " +
-                "DONE 2026-07-05 (zero QPU): experiments/F81_VIOLATION_HARDWARE_BRIDGE.md, three legs. " +
+                "DONE 2026-07-05 (zero QPU): experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md, three legs. " +
                 "(1) Method demo on the F113-fitted Kingston Lindbladians: violation/F82(gamma_T1_fit) = " +
                 "1.000000000000 on all four pair-runs (the TAUTOLOGY of a Z+T1-parameterized fit, made exact); " +
                 "the physics that survives is the overshoot vs INDEPENDENT calibration 1/T1 (1.14-1.47, the " +
@@ -8103,7 +8103,7 @@ public static class OpenArcsRegistry
                 "the middle rate exactly 10/3 in both, the mean over the room exactly unchanged, " +
                 "and the widths in the exact ratio 1/sqrt(3). The arc was opened to build a " +
                 "REALITY ANCHOR for that closed form on IBM hardware: a single paid run of about " +
-                "24 QPU minutes, pre-registered in experiments/CORNER_BEAT_HARDWARE_PREDICTION.md " +
+                "24 QPU minutes, pre-registered in experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md " +
                 "(3758 lines at v7.3, DRAFT v7.4 with Amendment 2). It never flew and no money " +
                 "was spent.",
             ParkedAt: "PARKED BY TOM 2026-08-19, before submission, and the reason is a number in " +

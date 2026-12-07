@@ -1,7 +1,7 @@
 # Price Pair run 4: the outer ZZ arm reads half in the ideal circuit
 
 **Object.** The conditional-Ramsey frequency difference archived by the July 2026
-[Price Pair run 4](../../experiments/PRICE_PAIR_HARDWARE_PREDICTION.md), on the
+[Price Pair run 4](../../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md), on the
 Marrakesh line [93, 94, 95]. This is a statement about its preparation and
 estimator in the no-relaxation model, not an inversion of the hardware result.
 The F89d registry is structural context; the experiment and the

@@ -15,7 +15,7 @@ with the middle qubit turned by (X+Y)/√2, which keeps the Z-dephasing and
 leaves q0 and q2 alone, so soft from |+−+⟩ is truly from |+,−i,+⟩ on every
 two-qubit Pauli: soft's predicted value (-0.623 continuous, -0.723 Trotter,
 against -0.711 measured) is truly's evolution from a turned middle state, and M is nonzero for XY+YX only because Π is written in one frame
-(experiments/MARRAKESH_THREE_LAYERS.md, Layer 3).
+(experiments/hardware/MARRAKESH_THREE_LAYERS.md, Layer 3).
 """
 from __future__ import annotations
 

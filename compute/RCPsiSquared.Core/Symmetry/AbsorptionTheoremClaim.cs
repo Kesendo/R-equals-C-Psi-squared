@@ -142,7 +142,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// order).</para>
 ///
 /// <para><b>Hardware, and what it does not reach.</b> IBM Torino Q52 single-qubit tomography
-/// (Confirmations <c>absorption_theorem_ratio_torino</c>, <c>experiments/IBM_ABSORPTION_THEOREM.md</c>)
+/// (Confirmations <c>absorption_theorem_ratio_torino</c>, <c>experiments/hardware/IBM_ABSORPTION_THEOREM.md</c>)
 /// reads excess/(2γ*) = 1.03 on the free-evolution T2* baseline. The proof's fence (§3): at N = 1
 /// with n_XY = 1, γ* is extracted from the same coherence envelope the ratio reads, so the ratio is
 /// 1 by construction up to the T1 each side subtracts (241.4 μs from the population fit in the
@@ -157,7 +157,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// INCONCLUSIVE, no run returning HOLDS), the premise the
 /// additivity follows from under the local-channel model; the direct rate test P1 was masked on the
 /// product-state singles by a coherent nearest-neighbour ZZ
-/// (<c>experiments/PRICE_PAIR_HARDWARE_PREDICTION.md</c>). So the premise has a registered reading and
+/// (<c>experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md</c>). So the premise has a registered reading and
 /// the rate law itself does not. The staircase null test (ibm_marrakesh, 2026-07-26, two flights)
 /// tested the other half of the per-site law, that a site where bra and ket agree adds no dephasing
 /// cost, together with Δ(11) = Δ(10) + Δ(01), the additivity of two spectators' relaxation
@@ -166,13 +166,13 @@ namespace RCPsiSquared.Core.Symmetry;
 /// second the residual condition on the far spectator failed, which the audit traces to a mid-batch
 /// T1 excursion), so by its frozen truth table that claim is neither confirmed
 /// nor falsified, the spectator additivity holding both times
-/// (<c>experiments/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md</c>). A draft pre-registration for a
+/// (<c>experiments/hardware/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md</c>). A draft pre-registration for a
 /// clean reading of the rate law exists, unfrozen and with nothing in it registered
-/// (<c>experiments/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md</c>).</para>
+/// (<c>experiments/hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md</c>).</para>
 ///
 /// <para>Anchors: the proof (Theorems 1 and 2, the Extensions, §4.7),
 /// <c>docs/ANALYTICAL_FORMULAS.md</c> (entry AT and the entries in <see cref="FNumberedDirectChildren"/>),
-/// <c>experiments/ABSORPTION_THEOREM_DISCOVERY.md</c>, <c>experiments/IBM_ABSORPTION_THEOREM.md</c>,
+/// <c>experiments/ABSORPTION_THEOREM_DISCOVERY.md</c>, <c>experiments/hardware/IBM_ABSORPTION_THEOREM.md</c>,
 /// <c>experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md</c> (the cell costs and the Hamming-complement sum)
 /// and <see cref="Pi2DyadicLadderClaim"/>.</para></summary>
 public sealed class AbsorptionTheoremClaim : Claim
@@ -340,7 +340,7 @@ public sealed class AbsorptionTheoremClaim : Claim
                "docs/proofs/PROOF_F1_NONUNIFORM_GAMMA.md + " +
                "docs/ANALYTICAL_FORMULAS.md (AT and the entries in FNumberedDirectChildren) + " +
                "experiments/ABSORPTION_THEOREM_DISCOVERY.md + " +
-               "experiments/IBM_ABSORPTION_THEOREM.md + " +
+               "experiments/hardware/IBM_ABSORPTION_THEOREM.md + " +
                "experiments/F89_TOPOLOGY_ORBIT_CLOSURE.md + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
@@ -384,7 +384,7 @@ public sealed class AbsorptionTheoremClaim : Claim
             yield return new InspectableNode("numerical verification",
                 summary: "1,342 active modes of the N = 2..5 Heisenberg chain (J = 1, γ₀ = 0.05), ratio mean 1.000000, CV 0.0000 to the printed digits (simulations/absorption_theorem_discovery.py); N = 5, all 1,024 modes, largest deviation 2.4·10⁻¹⁴ (simulations/path_d_bell_pair_absorption.py, experiments/COCKPIT_SCALING.md §11); per-site law on right and left eigenvectors with a complex H and non-uniform γ at N = 2, 3 gated in AbsorptionTheoremClaimTests.");
             yield return new InspectableNode("hardware reading and its fence",
-                summary: "IBM Torino Q52 single qubit: excess/(2γ*) = 1.03 on the T2* baseline (experiments/IBM_ABSORPTION_THEOREM.md). " +
+                summary: "IBM Torino Q52 single qubit: excess/(2γ*) = 1.03 on the T2* baseline (experiments/hardware/IBM_ABSORPTION_THEOREM.md). " +
                          "At N = 1 γ* comes from the same envelope, so the ratio is 1 by construction up to the T1 each side " +
                          "subtracts (241.4 μs fitted, 221.2 μs calibrated): two fits to one decay, not the ladder. Beyond one " +
                          "site the prediction is additivity, a coherence differing at sites a and b decaying at 2(γ_a + γ_b), " +
@@ -394,7 +394,7 @@ public sealed class AbsorptionTheoremClaim : Claim
                          "rate test P1 was masked by coherent nearest-neighbour ZZ. " +
                          "The staircase null test (2026-07-26, two flights, B-BLOCK-INVALID both times) tested the other half, " +
                          "agreeing sites pay nothing, and the additivity of two spectators' relaxation, not a two-site coherence. " +
-                         "Draft pre-registration, unfrozen: experiments/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md.");
+                         "Draft pre-registration, unfrozen: experiments/hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md.");
         }
     }
 

@@ -7,7 +7,7 @@ currency and asks three PRE-REGISTERED questions. Vocabulary note: mapping this
 onto PTF is a READING (the in-model strong closure-law claim was falsified,
 EQ-014); what is tested here is structure of the real data itself.
 
-Findings are written up in experiments/CLOCK_FIELD_SITE_OWNED.md; the committed
+Findings are written up in experiments/hardware/CLOCK_FIELD_SITE_OWNED.md; the committed
 output copy lives in simulations/results/clock_field/ptf_clock_field_out.txt.
 
 Tick rate used: rate = 1/T2 (a genuine additive rate; the dephasing-dominated

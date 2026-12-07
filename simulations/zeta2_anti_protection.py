@@ -15,7 +15,7 @@ static symmetry is ChiralKClaim (class BDI, K = diag((-1)^i), PROOF_K_
 PARTNERSHIP.md); Theta = T.K is its Floquet-step lift. The symmetry fixes the
 evenness and the factor 2, NOT the sign; one-sidedness of the flown b_zz2
 budget is a same-sign-regime property and stays in the instrument doc
-(experiments/IBM_F129_RAMSEY_FRINGE.md section 5).
+(experiments/hardware/IBM_F129_RAMSEY_FRINGE.md section 5).
 
 GATES (exit 0 iff all PASS):
   G0  the lift itself: C U(theta)* C^-1 = U(theta) machine-zero; the mode comb

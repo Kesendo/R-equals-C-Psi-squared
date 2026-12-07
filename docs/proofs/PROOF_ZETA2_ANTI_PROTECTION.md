@@ -15,7 +15,7 @@ are not two symmetries. They are one symmetry read at odd and at even order.
 ## 1. Setting and vocabulary
 
 The instrument is the flown F129 standing-fringe experiment
-([IBM_F129_RAMSEY_FRINGE](../../experiments/IBM_F129_RAMSEY_FRINGE.md),
+([IBM_F129_RAMSEY_FRINGE](../../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md),
 Confirmation 24). N = 8 sites, open chain; the comb index is **n = N + 1 = 9**
 (continuum mode energies cos(kπ/9), k = 1..8; the step's Floquet phases sit
 near 2θ·cos(kπ/9)). One Trotter step is the brickwork XX
@@ -183,5 +183,5 @@ with this law in the same-sign regime; no more is claimed.
 
 - This proof + the gate [`simulations/zeta2_anti_protection.py`](../../simulations/zeta2_anti_protection.py) (G0 lift, G1 cited certificate, G2 clean limit + PT2, G3 exact antisymmetry, G4 evenness, G5 Trotter-split consistency; all PASS, exit 0).
 - The static owner: [PROOF_K_PARTNERSHIP](PROOF_K_PARTNERSHIP.md) + `ChiralKClaim` (class BDI; K linear, T = conjugation, Θ = T·K the PHS line).
-- The instrument constants (b_zz2 = 0.0043 as pre-registered, of which the corrected transfer b_zz2/4 ≈ 0.0011 of §6 is the quarter, the 1.22 estimator uplift, the 2× transferred-ζ policy, one-sidedness, the 40-draw same-sign check): [IBM_F129_RAMSEY_FRINGE](../../experiments/IBM_F129_RAMSEY_FRINGE.md) §5, unchanged and normative for the flight record.
+- The instrument constants (b_zz2 = 0.0043 as pre-registered, of which the corrected transfer b_zz2/4 ≈ 0.0011 of §6 is the quarter, the 1.22 estimator uplift, the 2× transferred-ζ policy, one-sidedness, the 40-draw same-sign check): [IBM_F129_RAMSEY_FRINGE](../../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md) §5, unchanged and normative for the flight record.
 - Typed surface: deferred; when it lands it is a child of `ChiralKClaim` (the Floquet lift), not of the crosstriple family and not a MirrorWorld adoption.

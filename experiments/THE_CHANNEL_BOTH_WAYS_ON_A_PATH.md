@@ -71,14 +71,14 @@ Swept on 2026-10-13 by store. One store-sweep agent went over the markdown store
   - The Diagnostics witnesses hold nothing on reciprocity.
 - **`experiments/`, the prior flights.**
   - No flight has sent a payload from one end of a chain and then from the other.
-  - [IBM_CONCENTRATOR_RELOADED.md](IBM_CONCENTRATOR_RELOADED.md) (ibm_kingston, N = 5) names "the mirrored-end repeat" as its open follow-up (lines 398, 408), as does [CONCENTRATOR_AB_MECHANISM_TEST.md](CONCENTRATOR_AB_MECHANISM_TEST.md) (line 76).
-  - [IBM_RECEIVER_ENGINEERING_SKETCH.md](IBM_RECEIVER_ENGINEERING_SKETCH.md) read the end sites (0, 4) of a five-qubit path by tomography, the nearest instrument.
-  - The post-selecting designs ([the staircase null test](STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md), [the corner beat](CORNER_BEAT_HARDWARE_PREDICTION.md), [record parity](RECORD_PARITY_HARDWARE_PREDICTION.md)) flew invalid or not at all.
+  - [IBM_CONCENTRATOR_RELOADED.md](hardware/IBM_CONCENTRATOR_RELOADED.md) (ibm_kingston, N = 5) names "the mirrored-end repeat" as its open follow-up (lines 398, 408), as does [CONCENTRATOR_AB_MECHANISM_TEST.md](hardware/CONCENTRATOR_AB_MECHANISM_TEST.md) (line 76).
+  - [IBM_RECEIVER_ENGINEERING_SKETCH.md](hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md) read the end sites (0, 4) of a five-qubit path by tomography, the nearest instrument.
+  - The post-selecting designs ([the staircase null test](hardware/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md), [the corner beat](hardware/CORNER_BEAT_HARDWARE_PREDICTION.md), [record parity](hardware/RECORD_PARITY_HARDWARE_PREDICTION.md)) flew invalid or not at all.
   - The staircase's first flight is the direct precedent for a T1 profile that moves within one session. Its two spectators' T1 ran 160.7 → 172.3 µs and 132.9 → 115.1 µs between the batch's start and end (line 147).
-  - [PRICE_PAIR_HARDWARE_PREDICTION.md](PRICE_PAIR_HARDWARE_PREDICTION.md) run 4 measured the ZZ crosstalk the gate uses as a planning size (−3.9 kHz, ibm_marrakesh).
+  - [PRICE_PAIR_HARDWARE_PREDICTION.md](hardware/PRICE_PAIR_HARDWARE_PREDICTION.md) run 4 measured the ZZ crosstalk the gate uses as a planning size (−3.9 kHz, ibm_marrakesh).
 - **The registries.**
   - `fw.Confirmations` and `ConfirmationsRegistry.cs` hold 24 entries, none a two-direction reading.
-  - Among them is `f84_heating_leg_attribution_kingston_july2026` ([F81_VIOLATION_HARDWARE_BRIDGE.md](F81_VIOLATION_HARDWARE_BRIDGE.md)).
+  - Among them is `f84_heating_leg_attribution_kingston_july2026` ([F81_VIOLATION_HARDWARE_BRIDGE.md](hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)).
     - **What it flew:** a two-legged idle T1 protocol on ibm_kingston qubits [82, 83, 13], repeated on ibm_marrakesh [93, 94, 95], none of them on this design's line.
     - **What it found:** the up-legs flat, so the bath is cold. On the Marrakesh repeat, the in-situ γ↓ sat off the same-day calibration by +7, −28 and −22 %, and one qubit's in-situ T1 stood at 129 µs in an earlier fit and at 316 µs on the day of the valid run.
     - **How the document reads the net cooling:** v_l = d⟨Z_l⟩/dt at I/2^N equals γ↓,l − γ↑,l, and its root-sum over sites is "the RMS identity-escape velocity" (line 39).

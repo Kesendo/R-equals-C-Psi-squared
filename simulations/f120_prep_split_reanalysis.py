@@ -33,7 +33,7 @@ curves of the main analysis (q13 mixed <Z_1> at tau = 50:
 (0.9947 + (-0.6737))/2 = 0.1605, the main table's value exactly).
 
 Data: data/ibm_moment_tower_june2026/. Writeup: the Correction section of
-experiments/F120_MOMENT_TOWER_KINGSTON.md.
+experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md.
 """
 import csv
 import json

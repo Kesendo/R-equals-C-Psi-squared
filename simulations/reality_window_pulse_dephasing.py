@@ -1,5 +1,5 @@
 """The reality-window flight: the cube's incoherent candidate for the odd-Y excess, tested through the replay
-(exploratory, not pre-registered; experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md section 7, Read on the cube).
+(exploratory, not pre-registered; experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md section 7, Read on the cube).
 
 The cube says an incoherent process pays the same rate for its odd-Y arrow (a dephasing in a tilted frame
 carries X <-> Y at sin(2 theta) times its rate) and for the contrast it removes from the real sector. The real

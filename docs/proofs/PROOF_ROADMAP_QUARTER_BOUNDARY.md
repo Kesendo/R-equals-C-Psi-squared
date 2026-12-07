@@ -20,7 +20,7 @@ The central claim: the self-referential fixed-point equation
 
 $$R_{n+1} = C(\Psi + R_n)^2$$
 
-has a discriminant boundary at $C\Psi = 1/4$. That coordinate is exact for this chosen normalized quadratic normal form; a reparameterization can move its numerical label without changing the fold type. The same normal form maps to $z_{n+1}=z_n^2+c$ and hence to the real cusp of its main cardioid. IBM hardware supplied three named sightings rather than a theorem over channels: the [first recorded crossing](../../experiments/IBM_QUANTUM_TOMOGRAPHY.md) (ibm_torino q52, February 2026), the [tightest single-point crossing](../../experiments/IBM_RUN3_PALINDROME.md) at 1.9% deviation (q80, March 2026), and the F25 purity-book trajectory $C\Psi(t)=f(1+f^2)/6$ fitted through the quarter with RMS residual 0.0097 ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)).
+has a discriminant boundary at $C\Psi = 1/4$. That coordinate is exact for this chosen normalized quadratic normal form; a reparameterization can move its numerical label without changing the fold type. The same normal form maps to $z_{n+1}=z_n^2+c$ and hence to the real cusp of its main cardioid. IBM hardware supplied three named sightings rather than a theorem over channels: the [first recorded crossing](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) (ibm_torino q52, February 2026), the [tightest single-point crossing](../../experiments/hardware/IBM_RUN3_PALINDROME.md) at 1.9% deviation (q80, March 2026), and the F25 purity-book trajectory $C\Psi(t)=f(1+f^2)/6$ fitted through the quarter with RMS residual 0.0097 ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)).
 
 **The two variables, and two books.** C and Ψ are opaque scalars in the
 algebra. In the F25 purity book, `C=Tr(ρ²)` and
@@ -54,7 +54,7 @@ The proof journey works upward:
 | 6. Assumed-family uniqueness | CONDITIONAL ALGEBRA | Within `R=C_α(Ψ+R)^α`, alpha=2 alone removes the explicit Ψ factor from the fold product. This does not derive the family or its physical use. |
 | 7. Math connections | MIXED | Mandelbrot identity exact (PROVEN). Feigenbaum cascade numerically measured (resolution-limited). A named N=2 Bell+/Z sampled Bures path coefficient gives g≈3.36, with no divergence resolved on its grid; ambient density-matrix geometry remains unclassified. Holography SPECULATIVE. |
 
-Core closed: Layer 1 locates 1/4 for the stated recurrence, Layer 3 proves the palindrome in its stated scope, and Layer 7 gives the Mandelbrot change of variables for that normal form. Scoped/partial: Layer 2 is the conditional convergence implication; Layer 4 is d=2 only; Layer 5 has named exact channel formulas, false universal dynamics claims including the literal N=2 peak claim, an open N=2 main-peak question, and an open peak classification; Layer 6 is an assumed-family comparison, not a physical derivation; Layer 7 holography remains open. The IBM runs are named crossings and an F25 trajectory fit, not a hardware proof of a universal absorber. Across four machines, finite calibration windows place many qubits on both sides of 1/4 ([clock field](../../experiments/CLOCK_FIELD_SITE_OWNED.md)); that richer motion is precisely why algebra and dynamics must not share a label.
+Core closed: Layer 1 locates 1/4 for the stated recurrence, Layer 3 proves the palindrome in its stated scope, and Layer 7 gives the Mandelbrot change of variables for that normal form. Scoped/partial: Layer 2 is the conditional convergence implication; Layer 4 is d=2 only; Layer 5 has named exact channel formulas, false universal dynamics claims including the literal N=2 peak claim, an open N=2 main-peak question, and an open peak classification; Layer 6 is an assumed-family comparison, not a physical derivation; Layer 7 holography remains open. The IBM runs are named crossings and an F25 trajectory fit, not a hardware proof of a universal absorber. Across four machines, finite calibration windows place many qubits on both sides of 1/4 ([clock field](../../experiments/hardware/CLOCK_FIELD_SITE_OWNED.md)); that richer motion is precisely why algebra and dynamics must not share a label.
 
 ---
 
@@ -113,8 +113,8 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
 
 - **First crossing** (ibm_torino q52, February 9, 2026): single-qubit state
   tomography saw the product C·Ψ cross the ¼ boundary during decoherence, the
-  first time on hardware. See [the tomography record](../../experiments/IBM_QUANTUM_TOMOGRAPHY.md).
-  The separate [Q52 residual record](../../experiments/FIXED_POINT_SHADOW.md)
+  first time on hardware. See [the tomography record](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md).
+  The separate [Q52 residual record](../../experiments/hardware/FIXED_POINT_SHADOW.md)
   holds 17 directional late-time samples, 9.5 σ above a shot-noise null
   (exponential decay, binomial shot sampling, one random phase per synthetic
   run). Its positive tail slope is cut-sensitive, its boundary-distance
@@ -125,7 +125,7 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
   offset with the pattern of a measurement (SPAM) offset, mechanism open until a
   |+⟩/|−⟩ control and a readout-assignment measurement. The Q80/Q102 run established
   Q102's detuning and could not see a residual of that size.
-- **[Tightest single-point crossing](../../experiments/IBM_RUN3_PALINDROME.md)**
+- **[Tightest single-point crossing](../../experiments/hardware/IBM_RUN3_PALINDROME.md)**
   (ibm_torino q80, March 18, 2026): 1.9% deviation, the measured crossing at
   t\* = 15.29 μs vs the predicted 15.01 μs, i.e. matched to within 0.28 μs.
   Torino is a Heron r1 processor (133 qubits).
@@ -139,7 +139,7 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
   lives in [F55](../ANALYTICAL_FORMULAS.md#f55)), from
   f\*(1+f\*²) = 3/2 at f\* = 0.8612.
 
-**The boundary is a field, not a rim** ([clock field](../../experiments/CLOCK_FIELD_SITE_OWNED.md), July 2026).
+**The boundary is a field, not a rim** ([clock field](../../experiments/hardware/CLOCK_FIELD_SITE_OWNED.md), July 2026).
 Across four IBM machines (Torino, Marrakesh, Kingston, Fez), 61-87% of all
 qubits sit on both sides of the CΨ = ¼ boundary over a calibration window
 (e.g. Torino: 110 of 133). The ¼ boundary is not where a few special qubits

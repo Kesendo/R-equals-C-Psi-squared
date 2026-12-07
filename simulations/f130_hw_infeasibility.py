@@ -38,7 +38,7 @@ GENERIC arm visible at >= 5 sigma, so SNR < 2 on the optimistic bound is dead wi
 margin. The protected arm is smaller by another (q^2 * 5.9e-5/1.9e-2), i.e. invisible
 a fortiori.
 
-Doc: experiments/F130_HW_INFEASIBILITY.md. Constants: p2 = 0.3% (median Heron r2
+Doc: experiments/hardware/F130_HW_INFEASIBILITY.md. Constants: p2 = 0.3% (median Heron r2
 2q error, Confirmations 21 noise model), shots 8192.
 """
 

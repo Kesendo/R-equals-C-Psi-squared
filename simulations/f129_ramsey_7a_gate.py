@@ -33,7 +33,7 @@ hierarchical bootstrap SEs vs analytic. Plus the six named checks (run with
 --checks): branch decoherence, quasi-static vs Markovian T2*, mixture model,
 branch-mixing zero end-to-end, readout correction efficacy, leakage bias.
 
-Doc: experiments/IBM_F129_RAMSEY_FRINGE.md (the 7a RECORDED block). Seeds pinned.
+Doc: experiments/hardware/IBM_F129_RAMSEY_FRINGE.md (the 7a RECORDED block). Seeds pinned.
 """
 
 import sys

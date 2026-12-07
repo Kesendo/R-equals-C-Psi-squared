@@ -19,8 +19,8 @@ test pending)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Depends on:** [Cavity Mode Localization](CAVITY_MODE_LOCALIZATION.md),
-[IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md),
-[IBM Hardware Synthesis](IBM_HARDWARE_SYNTHESIS.md)
+[IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md),
+[IBM Hardware Synthesis](hardware/IBM_HARDWARE_SYNTHESIS.md)
 **Read on from here:** [Chain Selection Test](CHAIN_SELECTION_TEST.md), which
 takes the two chains ranked here to a head-to-head and shares this run's
 palindrome check, hence the same backward-error column
@@ -262,7 +262,7 @@ have been seen.
 **Converted:** `sacrifice_zone_mapping.py` and `chain_selection_test.py` (this
 document and [Chain Selection Test](CHAIN_SELECTION_TEST.md));
 `ibm_cavity_analysis.py`, whose 100% / 100% / 100% row in
-[IBM Cavity Spectral Analysis](IBM_CAVITY_SPECTRAL_ANALYSIS.md) was the
+[IBM Cavity Spectral Analysis](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) was the
 saturation artefact described above and now reads 67.5 / 72.4 / 57.5 ε·ρ;
 `combined_optimization.py`, whose 89% / 85% / 92% / 96% / 94% / 95% row now
 reads 60.8 / 66.9 / 78.0 / 72.0 / 62.2 / 68.0 ε·ρ, all six at the floor; and
@@ -434,6 +434,6 @@ same hardware on the same day.
 
 *See also:*
 [Cavity Mode Localization](CAVITY_MODE_LOCALIZATION.md) (r = 0.994),
-[IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md) (2.80x theoretical),
-[IBM Concentrator](IBM_CONCENTRATOR.md) (1.97x measured),
+[IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) (2.80x theoretical),
+[IBM Concentrator](hardware/IBM_CONCENTRATOR.md) (1.97x measured),
 [Resonant Return](RESONANT_RETURN.md) (the concentrator formula)

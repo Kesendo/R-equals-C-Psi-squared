@@ -1,5 +1,5 @@
 """The reality-window flight: the drive-crosstalk letter and the spectator's Stark letter fitted to the 288 odd-Y readings
-through the patched replay (exploratory, not pre-registered; stage 0 of experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md).
+through the patched replay (exploratory, not pre-registered; stage 0 of experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md).
 
 The letter: while logical qubit k is pulsed (sx/x, rotation rate `rate` about the X axis of k's circuit frame, whose
 physical drive phase is the accumulated circuit rz TH[k]), its neighbour j receives the field

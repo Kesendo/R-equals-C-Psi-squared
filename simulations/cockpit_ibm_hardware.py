@@ -394,7 +394,7 @@ out(f"  Measured crossing:  {pali['measured_crossing_us']:.2f} us (t/T2* = {pali
 out(f"  Deviation: {pali['deviation_from_prediction']*100:.1f}%")
 out(f"  Verdict: {pali['verdict']['summary']}")
 out("")
-out(f"    Read that verdict with experiments/IBM_RUN3_PALINDROME.md: the T2*")
+out(f"    Read that verdict with experiments/hardware/IBM_RUN3_PALINDROME.md: the T2*")
 out(f"    behind the prediction was six days old, and a same-day Ramsey")
 out(f"    (17.36 us) puts the same measured crossing 1.9% away. T2* is the")
 out(f"    only input that differs between the two predictions.")
@@ -459,7 +459,7 @@ out(f"""
      - So what to budget is the T2* input's error, the one input that
        differs between this prediction and the corrected one, and not a
        blanket margin. Against the measured CPsi trajectory
-       (experiments/IBM_RUN3_PALINDROME.md): stale T2* gives MAE 0.124
+       (experiments/hardware/IBM_RUN3_PALINDROME.md): stale T2* gives MAE 0.124
        and a same-day Ramsey 0.043; a T2* fitted post-hoc on those same
        eight points reaches 0.026, which is what one free parameter buys
        and not a value a run can be given in advance

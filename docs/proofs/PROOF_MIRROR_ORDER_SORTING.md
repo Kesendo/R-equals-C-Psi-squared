@@ -125,7 +125,7 @@ Theorem B pays tracking hypotheses to speak about a single pair.
   frame: local end-site physics).
 - **The same shape on the antiunitary side (a rhyme, not an identification):**
   the flown b_qs budget (quasi-static disorder pulling the A0 slope through
-  prep-basis mismatch, [IBM_F129_RAMSEY_FRINGE](../../experiments/IBM_F129_RAMSEY_FRINGE.md)
+  prep-basis mismatch, [IBM_F129_RAMSEY_FRINGE](../../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md)
   §5) is the same STRUCTURAL failure, a preparation without definite mirror
   parity opening the forbidden linear order. It lives on the Θ side with its
   own mechanism; we do not equate the two instances, we note the recurring
@@ -147,7 +147,7 @@ Hamiltonian, conjugation by it carries the Z dephasing into itself and
 fixes the start, and X₀Z₂ reverses under it (gate G3 of
 [`pi2_lens_and_t1_silence_gate.py`](../../simulations/pi2_lens_and_t1_silence_gate.py);
 for YZ+ZY
-[X3_WINDOW_HARDWARE_PREDICTION](../../experiments/X3_WINDOW_HARDWARE_PREDICTION.md)
+[X3_WINDOW_HARDWARE_PREDICTION](../../experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md)
 §1). X^⊗3 is Π²_Z, the conjugation the
 [F88b](../ANALYTICAL_FORMULAS.md#f88b) lens reads, and X^N is this law's
 third mirror in [LATTICE_H_THREAD](../../experiments/LATTICE_H_THREAD.md)
@@ -178,9 +178,9 @@ candidate future instrument, not a result. Cells of the law's other mirrors
 have been read on hardware, near zero on some runs and off it on others;
 those readings stay with their flights and registry entries, among them,
 for X^⊗3's zero cell of §5, the entry `pi_protected_xiz_yzzy` and
-[X3_WINDOW_HARDWARE_PREDICTION](../../experiments/X3_WINDOW_HARDWARE_PREDICTION.md)
+[X3_WINDOW_HARDWARE_PREDICTION](../../experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md)
 §2 and §7, and for complex conjugation as a mirror of this law
-[REALITY_WINDOW_HARDWARE_PREDICTION](../../experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md)
+[REALITY_WINDOW_HARDWARE_PREDICTION](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)
 §7.
 
 ## 7. Where the pieces live

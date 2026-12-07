@@ -1,6 +1,6 @@
 """Grounding check (from below): what IS f81_violation physically? (the bridge, part 2)
 
-Companion of experiments/F81_VIOLATION_HARDWARE_BRIDGE.md.
+Companion of experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md.
 
 Candidate object (to be CONFIRMED here, not asserted): the per-site velocity
 d<Z_l>/dt of the MAXIMALLY MIXED state. I/2^N is the fixed point of every

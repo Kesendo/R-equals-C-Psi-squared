@@ -1,7 +1,7 @@
 """A post-flight reading: the gate errors the flight's replay leaves out, and the baseline at the day's coherence.
 
 A reading without a verdict, written after the flight; none of its numbers is a pre-registered quantity of
-experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md or experiments/X3_WINDOW_HARDWARE_PREDICTION.md. The flight's replay
+experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md or experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md. The flight's replay
 (reality_window_letters.replay through run_drive_frame) carries T1 and T2 and the letters of its library, and no
 incoherent gate error: a cz is an ideal unitary. This script asks three things of that gap, read-only, printing only.
 

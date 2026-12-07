@@ -9,7 +9,7 @@
 (24,073 records, 133 qubits, 181 days)
 **Depends on:** [Concentrator Qubit Mapping](CONCENTRATOR_MAPPING.md),
 [Cavity Mode Localization](CAVITY_MODE_LOCALIZATION.md),
-[IBM Concentrator](IBM_CONCENTRATOR.md)
+[IBM Concentrator](hardware/IBM_CONCENTRATOR.md)
 
 ---
 

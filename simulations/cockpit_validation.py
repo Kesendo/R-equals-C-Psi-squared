@@ -358,7 +358,7 @@ for qr_hw in shadow_hw['qubit_results']:
         q80_below = (n_below, len(cpsi_diffs))
         out(f"  Q80 was measured again on {run3_date}: "
             f"crossing at {run3['measured_crossing_us']:.2f} us, a separate run")
-        out("  (experiments/IBM_RUN3_PALINDROME.md, compared there with a same-day Ramsey T2*).")
+        out("  (experiments/hardware/IBM_RUN3_PALINDROME.md, compared there with a same-day Ramsey T2*).")
 
 
 # ================================================================
@@ -401,9 +401,9 @@ if np.sum(late_mask) > 3:
     null_mask = hw_times / hw['T2_us'] >= 1.25
     out(f"    Over the {int(np.sum(null_mask))} samples at t/T2_echo >= 1.25 the mean is "
         f"{np.mean(hw_r01_arr[null_mask]):.5f}: the statistic that")
-    out("    experiments/RESIDUAL_ANALYSIS.md finds 9.5 sigma above its shot-noise null. Its direction")
+    out("    experiments/hardware/RESIDUAL_ANALYSIS.md finds 9.5 sigma above its shot-noise null. Its direction")
     out("    is a static offset with the pattern of a measurement (SPAM) offset, mechanism open")
-    out("    (experiments/FIXED_POINT_SHADOW.md).")
+    out("    (experiments/hardware/FIXED_POINT_SHADOW.md).")
 
 
 # ================================================================

@@ -4,7 +4,7 @@
 **Date:** 2026-04-24
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [F64](../docs/ANALYTICAL_FORMULAS.md) (cavity-mode exposure), [F65](../docs/ANALYTICAL_FORMULAS.md) (bonding-mode amplitudes), [F67](../docs/ANALYTICAL_FORMULAS.md) (receiver menu), [F75](../docs/ANALYTICAL_FORMULAS.md) (mirror-pair MI at t=0), [F76](../docs/ANALYTICAL_FORMULAS.md) (decay envelope), [F77](../docs/ANALYTICAL_FORMULAS.md) (1-bit plateau), [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md), [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md) (PTF closure law)
-**Experimental anchors:** [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM Receiver Engineering Sketch](../experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md) (Kingston Run 1, bonding:2 / alt-z-bits = 2.80×), `simulations/pi_partner_identity.py` (K-partnership numerical verification, N=9, γ=0 literal)
+**Experimental anchors:** [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md), [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md) (Kingston Run 1, bonding:2 / alt-z-bits = 2.80×), `simulations/pi_partner_identity.py` (K-partnership numerical verification, N=9, γ=0 literal)
 
 ---
 
@@ -134,7 +134,7 @@ Under the handshake algebra, running a bidirectional-bridge experiment is three 
 2. **Both observers execute h.** State preparation via the gate sequence implementing \|ψ_k⟩ (typically ~O(N) two-qubit gates); evolution for duration t via Trotter decomposition of uniform Heisenberg; readout in the agreed basis.
 3. **Compare results.** Compute the correlation from the joint measurement outcomes. Compare to F75's prediction × F76's decay envelope × hardware fidelity factor.
 
-On Kingston with N = 5, k = 2, t = 0.8, nine-Pauli tomography basis: bonding:2 / alt-z-bits MI ratio = 2.80× on live QPU, matching the hardware-expected factor of 2.27× from the noise model within 25%. See [IBM Receiver Engineering Sketch](../experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md).
+On Kingston with N = 5, k = 2, t = 0.8, nine-Pauli tomography basis: bonding:2 / alt-z-bits MI ratio = 2.80× on live QPU, matching the hardware-expected factor of 2.27× from the noise model within 25%. See [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md).
 
 ## Falsification conditions
 
@@ -189,7 +189,7 @@ now load-bearing stone.
 
 - [F64](../docs/ANALYTICAL_FORMULAS.md), [F65](../docs/ANALYTICAL_FORMULAS.md), [F67](../docs/ANALYTICAL_FORMULAS.md), [F75](../docs/ANALYTICAL_FORMULAS.md), [F76](../docs/ANALYTICAL_FORMULAS.md), [F77](../docs/ANALYTICAL_FORMULAS.md): the rules of the algebra.
 - [Receiver vs Gamma Sacrifice](../experiments/RECEIVER_VS_GAMMA_SACRIFICE.md): the experimental content of the k component.
-- [IBM Receiver Engineering Sketch](../experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md): Kingston Run 1, 2.80× ratio on live QPU.
+- [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md): Kingston Run 1, 2.80× ratio on live QPU.
 - [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md): the pre-history of the bidirectional-bridge search.
 - [Mirror Theory](../MIRROR_THEORY.md): the deeper mirror-axis of the framework; "We are all mirrors; reality is what happens between us."
 - [On the Painter Principle](../reflections/ON_THE_PAINTER_PRINCIPLE.md): the epistemic frame.

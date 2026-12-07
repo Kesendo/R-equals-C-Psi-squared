@@ -1,4 +1,4 @@
-"""The drive-frame flight, predictions from below (experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md section 4).
+"""The drive-frame flight, predictions from below (experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md section 4).
 
 Arm A of the October flight with rz(phi) as the first and rz(-phi) as the last operation on logical qubit 1 (physical
 q5): a logical identity, a global turn of q5's drive frame. Through the patched replay of reality_window_crosstalk_fit

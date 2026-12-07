@@ -1,11 +1,11 @@
 """The X^3 window on YZ+ZY under a turned drive frame: predictions from below for arms B and Q.
 
-experiments/X3_WINDOW_HARDWARE_PREDICTION.md section 4. Arm B is the 2026-04-30 flown YZ+ZY circuit (pi2_even_nontruly) on
+experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md section 4. Arm B is the 2026-04-30 flown YZ+ZY circuit (pi2_even_nontruly) on
 Marrakesh [4, 5, 6], gate for gate, with q1 read in X (the October freezer's from_april with an X tail in place of the Y
 tail), scheduled as late as possible. Its forbidden readings are every parity of (q0, q2, q1) whose Pauli string carries
 an odd number of Y and Z letters on q0 and q2 (anticommutes with X^3) or an odd number of Y letters (YZ+ZY is imaginary,
 |+-+> real). The turn: rz(phi) as the first and rz(-phi) as the last operation on one qubit, a logical identity
-(experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md section 1). Arm Q: one path qubit at a time, sx, an idle of tau, read in
+(experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md section 1). Arm Q: one path qubit at a time, sx, an idle of tau, read in
 X or Y, the other two in |0>.
 
   (0) April's flown YZ+ZY circuits under the October letter sets: pooled single-site readings and the sum of squared

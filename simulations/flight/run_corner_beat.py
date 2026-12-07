@@ -1,6 +1,6 @@
 """The corner-beat flight runner (G7 of CORNER_BEAT_HARDWARE_PREDICTION.md).
 
-Pre-registration: experiments/CORNER_BEAT_HARDWARE_PREDICTION.md (v7.3,
+Pre-registration: experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md (v7.3,
 R=CPsi-squared commits 05a3129 + 6d3b75a + 9e480a5). Committed gate:
 simulations/corner_beat_gate.py (v2.1). The physics/estimator functions
 below marked VERBATIM are copied from that gate unchanged; the G7 review
@@ -226,7 +226,7 @@ CONSTANTS_PATH = SCRIPT_DIR / "corner_beat_constants.json"
 RCPSI_REPO = Path(__file__).resolve().parents[2]
 GATE_PATH = RCPSI_REPO / "simulations/corner_beat_gate.py"
 RCPSI_COMMIT_PATHS = [
-    "experiments/CORNER_BEAT_HARDWARE_PREDICTION.md",
+    "experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md",
     "simulations/corner_beat_gate.py",
     "simulations/results/corner_beat/gate_frozen.txt",
     "simulations/results/corner_beat/gate_g2345.txt",

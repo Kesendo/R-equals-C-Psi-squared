@@ -4,7 +4,7 @@
 **Date:** 2026-05-26
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Script:** [`simulations/f113_break_formula_derivation.py`](../simulations/f113_break_formula_derivation.py)
-**Builds on:** F112 ([the F112 proof](../docs/proofs/PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md), [LindbladBitBPiBalance](../compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs)) + the structural counterexample, first noticed while fitting the Kingston f95 data ([F112 hardware lens on Kingston](F112_HARDWARE_LENS_KINGSTON.md)), whose protocol supplies the Z-drive
+**Builds on:** F112 ([the F112 proof](../docs/proofs/PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md), [LindbladBitBPiBalance](../compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs)) + the structural counterexample, first noticed while fitting the Kingston f95 data ([F112 hardware lens on Kingston](hardware/F112_HARDWARE_LENS_KINGSTON.md)), whose protocol supplies the Z-drive
 
 ## Theorem (F113)
 
@@ -115,7 +115,7 @@ This is the structural origin of F113's restriction to Z-drives.
 
 ## Implications
 
-- **Hardware fingerprinting.** Any hardware protocol that combines a single-site Z-drive (deliberate or as a Stark shift) with amplitude damping will exhibit measurable F112 asymmetry. The asymmetry magnitude directly extracts ω · (γ_pump − γ_T1) / (predictable structural factor). With ω = 0.13 on both sites, γ_T1 ≈ 0.001 per μs, γ_pump = 0, N = 2, the formula gives 16 · 0.13 · (0 − 0.001) = −2.08e-3. The f95 angle-steering protocol drives ONE qubit of its pair, so at its parameters the value is −1.04e-3. No hardware anchor exists for it yet. The [Kingston survey](F112_HARDWARE_LENS_KINGSTON.md) reports nonzero asymmetry only on its Z-drive runs, but the single-site Z there is handed to the fitter as a known drive rather than fitted, so the split follows from the model set rather than from the chip; and the same data need a per-qubit detuning, itself a single-site Z, that those models do not carry. A survey of that kind could anchor a magnitude in any case, never a direction: it publishes |asymmetry| / ‖M_anti‖², which is identical for σ⁻ and σ⁺.
+- **Hardware fingerprinting.** Any hardware protocol that combines a single-site Z-drive (deliberate or as a Stark shift) with amplitude damping will exhibit measurable F112 asymmetry. The asymmetry magnitude directly extracts ω · (γ_pump − γ_T1) / (predictable structural factor). With ω = 0.13 on both sites, γ_T1 ≈ 0.001 per μs, γ_pump = 0, N = 2, the formula gives 16 · 0.13 · (0 − 0.001) = −2.08e-3. The f95 angle-steering protocol drives ONE qubit of its pair, so at its parameters the value is −1.04e-3. No hardware anchor exists for it yet. The [Kingston survey](hardware/F112_HARDWARE_LENS_KINGSTON.md) reports nonzero asymmetry only on its Z-drive runs, but the single-site Z there is handed to the fitter as a known drive rather than fitted, so the split follows from the model set rather than from the chip; and the same data need a per-qubit detuning, itself a single-site Z, that those models do not carry. A survey of that kind could anchor a magnitude in any case, never a direction: it publishes |asymmetry| / ‖M_anti‖², which is identical for σ⁻ and σ⁺.
 - **Calibration tool, with one caveat that runs deep.** Inverted, F113 gives γ_T1,l · ω_l from the asymmetry. But the asymmetry is not an observable: it is a functional of a FITTED Liouvillian, and anyone holding a fitted L already holds γ_T1. The inversion is a consistency check on the fit, exact by construction, and it adds no calibration information the fit did not have. Could become a per-site T1-extraction protocol when the drive parameters are known.
 - **F112 typed-scope sharpening.** F112's typed Tier1Derived covers Hermitian H + bit_b-homogeneous c, giving asymmetry = 0. F112's empirical envelope was loosely "bit_b-mixed c also balances", refuted by Welle 2. F113 provides the exact closed-form for the regime where the envelope breaks; together F112 + F113 give a complete picture of the polarity-axis behavior across the standard Lindblad family.
 
@@ -144,7 +144,7 @@ Runs in under 30 seconds; produces the multivariate fit + N-scaling + per-site /
 ## Related
 
 - [the F112 proof](../docs/proofs/PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md): parent theorem, F113 lives in F112's "broken empirical envelope" regime.
-- [F112 hardware lens on Kingston](F112_HARDWARE_LENS_KINGSTON.md): hardware discovery of the counterexample; F113 now gives its closed-form magnitude.
+- [F112 hardware lens on Kingston](hardware/F112_HARDWARE_LENS_KINGSTON.md): hardware discovery of the counterexample; F113 now gives its closed-form magnitude.
 - [LindbladBitBPiBalance.cs](../compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs): F112's typed Claim; F113 informs the empirical-envelope-counterexample story documented in its inspectables.
 - [LindbladBitBPiBalanceWitness.cs](../compute/RCPsiSquared.Diagnostics/Polarity/LindbladBitBPiBalanceWitness.cs): the StandardSet's 5th witness (`Zdrive_with_T1_envelope_BROKEN`) is a specific instance of F113 at ω=0.13, γ_T1=0.001, N=2.
 - F112 (Tier1Derived Hermitian H + bit_b-homog c → asymmetry = 0) and F113 (closed-form for the bit_b-mixed-c break magnitude) together cover the standard-Lindblad-family polarity behavior completely.

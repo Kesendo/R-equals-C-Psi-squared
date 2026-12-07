@@ -1,6 +1,6 @@
 """The reality-window flight: XY+YX on N = 3, read through the odd-Y sector.
 
-Pre-registration: experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md.
+Pre-registration: experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md.
 
     python run_reality_window.py --gate                  # offline: the zero, replication, control, a full simulated
                                                          # flight through analyze(), letter power

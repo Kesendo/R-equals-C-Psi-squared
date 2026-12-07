@@ -110,7 +110,7 @@ PART B: SHADOW DATA -- Q80 + Q102 (March 9, 2026)
   Both columns cross 1/4 (hardware 18.5 us, simulator 23.9 us on its own delays); with the
   simulator's T1 not the day's, the pair is no model-vs-hardware crossing test.
   Q80 was measured again on 2026-03-18: crossing at 15.29 us, a separate run
-  (experiments/IBM_RUN3_PALINDROME.md, compared there with a same-day Ramsey T2*).
+  (experiments/hardware/IBM_RUN3_PALINDROME.md, compared there with a same-day Ramsey T2*).
 
 ======================================================================
 SCOPE OF THE AVAILABLE READINGS
@@ -134,9 +134,9 @@ FINITE Q52 LATE-TIME RECORD
     Measured mean |rho01| = 0.01828
     These finite samples establish neither a nonzero asymptote nor a Q52 mechanism.
     Over the 15 samples at t/T2_echo >= 1.25 the mean is 0.01852: the statistic that
-    experiments/RESIDUAL_ANALYSIS.md finds 9.5 sigma above its shot-noise null. Its direction
+    experiments/hardware/RESIDUAL_ANALYSIS.md finds 9.5 sigma above its shot-noise null. Its direction
     is a static offset with the pattern of a measurement (SPAM) offset, mechanism open
-    (experiments/FIXED_POINT_SHADOW.md).
+    (experiments/hardware/FIXED_POINT_SHADOW.md).
 
 ======================================================================
 VERDICT: WHAT DOES THIS DATASET TEST?

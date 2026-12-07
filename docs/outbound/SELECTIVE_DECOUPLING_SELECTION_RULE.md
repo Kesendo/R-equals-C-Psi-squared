@@ -31,8 +31,8 @@ docs/outbound arc, see [README](README.md).)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 **Related:** [Inside/Outside the Sacrifice Zone](../INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md),
 [Resonant Return](../../experiments/RESONANT_RETURN.md) (the profile formula),
-[IBM Concentrator](../../experiments/IBM_CONCENTRATOR.md) (the natural-sink hardware run),
-[Concentrator A-vs-B Mechanism Test](../../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md) (the engineered-sink mechanism test, run 2026-07-05),
+[IBM Concentrator](../../experiments/hardware/IBM_CONCENTRATOR.md) (the natural-sink hardware run),
+[Concentrator A-vs-B Mechanism Test](../../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md) (the engineered-sink mechanism test, run 2026-07-05),
 [Absorption Theorem](../proofs/PROOF_ABSORPTION_THEOREM.md) (the theorem it rests on),
 [State Transfer Decay Structure](STATE_TRANSFER_DECAY_STRUCTURE.md) (the
 sister adapter, for the QST community),
@@ -168,7 +168,7 @@ explicitly).
   qubits while leaving Q85 undecoupled produced **2.0× higher summed
   nearest-neighbour mutual information (Sum-MI over the 4 adjacent pairs) on
   average, up to 3.2× at t = 4.0 (J-time; 8 Trotter steps)**, beating uniform
-  DD at all five measured time points ([IBM Concentrator](../../experiments/IBM_CONCENTRATOR.md)).
+  DD at all five measured time points ([IBM Concentrator](../../experiments/hardware/IBM_CONCENTRATOR.md)).
   Magnitude caveat (2026-07-05 review): the uniform-DD denominator
   (Sum-MI 0.013-0.048) is comparable to the MI estimator's shot-noise bias
   floor measured through the same pipeline (+0.014-0.028 at 4000 shots), so
@@ -204,7 +204,7 @@ explicitly).
   advantage on the uniform line (the selective/uniform ratio straddled 1,
   0.73-1.32, inside a junk-plus-estimator floor). The mechanism (Reading B) is therefore NOT confirmed by
   this test; what it hands over is the honest record and the instrument
-  ([Concentrator A-vs-B Mechanism Test](../../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md),
+  ([Concentrator A-vs-B Mechanism Test](../../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md),
   the reckoning section).
 
 The natural-sink case used a qubit that was *already* the worst on the line; the
@@ -276,7 +276,7 @@ disambiguation is still open, our prediction above still
 stands as a prediction, and the honest next instrument is a
 protection-metric test with a per-shot-randomized (channel-like) sink. Full
 pre-registration, verdict rules, data, and the post-flight reckoning:
-[The Concentrator A-vs-B Mechanism Test](../../experiments/CONCENTRATOR_AB_MECHANISM_TEST.md).
+[The Concentrator A-vs-B Mechanism Test](../../experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md).
 
 ---
 

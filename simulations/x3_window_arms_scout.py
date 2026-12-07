@@ -1,4 +1,4 @@
-"""Scout for experiments/X3_WINDOW_HARDWARE_PREDICTION.md: a sign twin and a cz twirl through the letter replay.
+"""Scout for experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md: a sign twin and a cz twirl through the letter replay.
 
 YZ+ZY (or truly) on Marrakesh [4, 5, 6], compiled today against FakeMarrakesh (level 3, seed 11) and scheduled as
 late as possible: from |+,-,+> (anchor) and from |-,+,-> (twin); each compiled circuit also with a random Pauli pair

@@ -1,6 +1,6 @@
 """F129 Ramsey fringe design gate: the collision as a standing fringe on hardware.
 
-Doc: experiments/IBM_F129_RAMSEY_FRINGE.md (the pre-registration this design gate
+Doc: experiments/hardware/IBM_F129_RAMSEY_FRINGE.md (the pre-registration this design gate
 feeds; every number in its section 5 table is printed here).
 
 PROTOCOL (design under test): prepare (|tau> + |c>)/sqrt(2) as 3-magnon states in the

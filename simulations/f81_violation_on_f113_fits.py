@@ -1,6 +1,6 @@
 """f81_violation computed on the F113-fitted Kingston Lindbladians (the bridge, part 1).
 
-Zero-QPU leg of experiments/F81_VIOLATION_HARDWARE_BRIDGE.md: take the only
+Zero-QPU leg of experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md: take the only
 hardware rho(t) ever fit to a Lindbladian in this repo (f95 Kingston
 angle-steering, 2026-05-16; fit pipeline = F113), compute the F81/F82/F84
 discriminator f81_violation = ||M_anti - L_{H_odd}||_F on each fitted L,
@@ -224,7 +224,7 @@ def main():
     print("  (drive H included; H is 1-body Z, entirely Pi^2-odd, subtracted exactly via L_H_odd).")
     print()
 
-    # Documented F113 values (experiments/F113_T1_EXTRACTION_KINGSTON.md) for drift check
+    # Documented F113 values (experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md) for drift check
     doc_vals = {
         "omega=0.13 A_mid q82-q83": (0.0163, 0.00577),
         "omega=0.13 B_high q13-q14": (0.0123, 0.00615),

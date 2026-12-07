@@ -49,7 +49,7 @@ Under local noise on each qubit (damping at 1/T₁, dephasing, coherence decayin
 letters are only I, X and Y is an eigenoperator of the adjoint dissipator, at the rate Σ 1/T₂,l over its X and Y
 sites; a Z letter is excluded because damping maps Z to Z plus a multiple of I. A string with X or Y on every
 site that commutes with H (a colouring, [the palindrome as a colouring](../THE_PALINDROME_AS_A_COLOURING.md))
-therefore decays as one exponential whatever H does; [the X3 window](../X3_WINDOW_HARDWARE_PREDICTION.md) writes
+therefore decays as one exponential whatever H does; [the X3 window](../hardware/X3_WINDOW_HARDWARE_PREDICTION.md) writes
 this law for ⟨X₀X₁X₂⟩. Two such strings decay at the same rate, so their ratio is constant in time with no
 knowledge of T₁ or T₂. On the N = 3 Heisenberg chain with random T₁ and T₂ per site the ratio ⟨XXX⟩/⟨YYY⟩ holds
 to 2 · 10⁻¹³; a detuning, a drive leaking through, ZX crosstalk, correlated Z dephasing and a uniform Z field
@@ -78,7 +78,7 @@ construction has not been worked out.
 ## Test 1: our own flight, Kingston 2026-07-05
 
 No dataset on disk allows the ratio itself: wherever the whole register was read in all-X and all-Y at several
-times, ⟨Y^⊗N⟩ starts at zero. The [Kingston ab_test flight](../CONCENTRATOR_AB_MECHANISM_TEST.md) holds the law's
+times, ⟨Y^⊗N⟩ starts at zero. The [Kingston ab_test flight](../hardware/CONCENTRATOR_AB_MECHANISM_TEST.md) holds the law's
 zero form. Five qubits start in |+⟩^⊗5 under Heisenberg Trotter steps, read at steps 2 to 10, three runs on two
 chains. At odd N, X^⊗5 and Y^⊗5 anticommute and |+⟩^⊗5 is an X^⊗5 eigenstate, so ⟨Y⁵⟩ starts at zero; Y^⊗5 commutes
 with every Trotter gate and decays under local noise as one exponential (the law above), so in a circuit of the
@@ -107,8 +107,8 @@ Trotter gates with local noise between them ⟨Y⁵⟩ = 0 at every step for any
 
 For a single-qubit rotation the full-weight zero is outperformed by single-qubit reads. The repo has met per-qubit
 offsets on hardware before: residual detunings of 8 to 22 kHz in the
-[price-pair campaign](../PRICE_PAIR_HARDWARE_PREDICTION.md) on Marrakesh, a per-qubit detuning the
-[F112 Kingston lens](../F112_HARDWARE_LENS_KINGSTON.md) needs, a transverse field read as the confirmation
+[price-pair campaign](../hardware/PRICE_PAIR_HARDWARE_PREDICTION.md) on Marrakesh, a per-qubit detuning the
+[F112 Kingston lens](../hardware/F112_HARDWARE_LENS_KINGSTON.md) needs, a transverse field read as the confirmation
 `marrakesh_transverse_y_field_detection`. The cause of this rotation, an idle frequency offset or a phase the
 gates induce, is not read.
 
@@ -134,7 +134,7 @@ predicted zero: from |0⟩^⊗L every string with an odd number of X and Y lette
 breaks that symmetry can move a few-site string away from zero by an amount that does not depend on L. Such a
 symmetry is what the trade's symmetry verification measures and projects on (Bonet-Monroig et al., PRA 2018,
 arXiv:1807.10050), and the repo has read such zeros on hardware ([Marrakesh, three
-layers](../MARRAKESH_THREE_LAYERS.md): at most 0.022, 0.098 and 0.062 for its three Hamiltonians, the 0.098 a
+layers](../hardware/MARRAKESH_THREE_LAYERS.md): at most 0.022, 0.098 and 0.062 for its three Hamiltonians, the 0.098 a
 predicted zero that fired at 6.3σ, its cause not read). A predicted zero misses every error that keeps its symmetry.
 
 ## The NMR strand

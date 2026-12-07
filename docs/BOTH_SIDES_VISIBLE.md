@@ -621,7 +621,7 @@ scripts.
   [ibm_soft_break_april2026/](../data/ibm_soft_break_april2026/),
   [ibm_zn_mirror_april2026/](../data/ibm_zn_mirror_april2026/)
 - F87 hardware run writeup:
-  [MARRAKESH_THREE_LAYERS.md](../experiments/MARRAKESH_THREE_LAYERS.md)
+  [MARRAKESH_THREE_LAYERS.md](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)
 - Marrakesh 91-day history (committed):
   [ibm_marrakesh_history.csv](../data/ibm_history/results/ibm_marrakesh_history.csv)
 - Calibration snapshots (committed):
@@ -681,4 +681,4 @@ gives ICC 0.74–0.87 on all four machines; a qubit's dephasing rate is
 a stable property of its site, not day-noise. Full method, the
 two-regime chip-drift split, and the pre-registered null (no
 compensation visible at chip scale) live in
-[The Clock Field Is Site-Owned](../experiments/CLOCK_FIELD_SITE_OWNED.md).
+[The Clock Field Is Site-Owned](../experiments/hardware/CLOCK_FIELD_SITE_OWNED.md).

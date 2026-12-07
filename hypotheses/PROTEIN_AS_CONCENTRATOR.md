@@ -104,12 +104,12 @@ with the late points softest, and what exactly produces it is still
 open. A second flight in July 2026 (ibm_kingston) asked the
 site-resolved question directly and confirmed the sign of the
 edge-versus-payload contrast at about 5.8σ
-([IBM Concentrator Reloaded](../experiments/IBM_CONCENTRATOR_RELOADED.md));
+([IBM Concentrator Reloaded](../experiments/hardware/IBM_CONCENTRATOR_RELOADED.md));
 the sign is what any local-dephasing model predicts, and the magnitude
 came out off-prediction. These are the concentrator profile's first
 tests beyond simulation, on qubit chains; whether a protein does anything like it
 is the question this page asks.
-See [IBM Concentrator](../experiments/IBM_CONCENTRATOR.md).
+See [IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md).
 
 ## What Would Confirm This
 
@@ -152,5 +152,5 @@ If the spectral densities are the same: no concentrator effect.
 *See also:*
 [Resonant Return](../experiments/RESONANT_RETURN.md) (concentrator formula),
 [Hydrogen Bond Qubit](../docs/water/HYDROGEN_BOND_QUBIT.md) (J/γ regimes),
-[IBM Concentrator](../experiments/IBM_CONCENTRATOR.md) (hardware verification),
+[IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md) (hardware verification),
 [Inside and Outside the Sacrifice Zone](../docs/INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md) (the inside/outside observer reading, where "sacrifice" is the inside canvas)

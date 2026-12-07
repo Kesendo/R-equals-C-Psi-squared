@@ -94,9 +94,9 @@ equal-level triple coherences, with the q² beat intact on a detuned control**. 
 in Liouville space (a 2-excitation ket against a 1-excitation bra), and mapping w_τ to a
 PREPARABLE state and its readout, taken to its budget at design stage, shows the beat
 protocol is NOT flyable: even an everywhere-optimistic amplitude bound sits ~2 orders below
-the discrimination bar. Verdict + numbers: [F130_HW_INFEASIBILITY.md](F130_HW_INFEASIBILITY.md).
+the discrimination bar. Verdict + numbers: [F130_HW_INFEASIBILITY.md](hardware/F130_HW_INFEASIBILITY.md).
 What flies instead is F129's collision as a first-order standing Ramsey fringe:
-[IBM_F129_RAMSEY_FRINGE.md](IBM_F129_RAMSEY_FRINGE.md) (flown, standing fringe confirmed).
+[IBM_F129_RAMSEY_FRINGE.md](hardware/IBM_F129_RAMSEY_FRINGE.md) (flown, standing fringe confirmed).
 
 ## What is NOT claimed
 
@@ -107,7 +107,7 @@ What flies instead is F129's collision as a first-order standing Ramsey fringe:
   is an observation with a parity suspect; no derivation of the q⁴ coefficient is offered.
 - **Float grade.** numpy linear algebra at 605 dimensions; the exactness of F130 itself
   lives in the cited proofs and the exact C# witness (`inspect --root crosstriple`).
-- **No claim about preparability.** The Liouville-space lift is not a hardware state ([F130_HW_INFEASIBILITY](F130_HW_INFEASIBILITY.md)).
+- **No claim about preparability.** The Liouville-space lift is not a hardware state ([F130_HW_INFEASIBILITY](hardware/F130_HW_INFEASIBILITY.md)).
 
 ## Links
 

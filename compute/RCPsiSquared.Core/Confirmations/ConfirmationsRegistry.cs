@@ -23,7 +23,7 @@ public static class ConfirmationsRegistry
             MeasuredValue:
                 "truly=+0.011 soft=-0.711 hard=+0.205 (Δ_soft-truly=-0.722)",
             HardwareData: "data/ibm_soft_break_april2026/soft_break_ibm_marrakesh_20260426_001101.json",
-            ExperimentDoc: "experiments/MARRAKESH_THREE_LAYERS.md",
+            ExperimentDoc: "experiments/hardware/MARRAKESH_THREE_LAYERS.md",
             FrameworkPrimitive: "classify_pauli_pair + predict_M_spectrum_pi2_odd + propagate_with_hardware_noise",
             Description:
                 "Predicted ⟨X₀Z₂⟩ for one Pauli-pair Hamiltonian of each F87 class (truly XX+YY, soft XY+YX, hard XX+XY) from |+−+⟩ at N=3 on Heron r2. " +
@@ -71,7 +71,7 @@ public static class ConfirmationsRegistry
             PredictedValue: "4000-5500× over ENAQT in simulation N=5..13; ratio ≈ 1.4-3× hardware-realistic",
             MeasuredValue: "bonding:2 / alt-z-bits = 2.80× on Kingston N=5",
             HardwareData: "external (AIEvolution.UI/experiments/ibm_quantum_tomography)",
-            ExperimentDoc: "experiments/IBM_RECEIVER_ENGINEERING_SKETCH.md",
+            ExperimentDoc: "experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md",
             FrameworkPrimitive: "F67 bonding-mode + F71 chain-mirror symmetry",
             Description: "Receiver-engineering bonding-mode advantage measured on Kingston. " +
                 "Largest engineering lever in the framework portfolio. Confirms F67 + F71 structure on hardware."),
@@ -85,7 +85,7 @@ public static class ConfirmationsRegistry
             PredictedValue: "Chiral mirror identity from K=diag((-1)^l)",
             MeasuredValue: "site 0 <Z> mirror holds to 0.25 %; site 4 <Z> mirror breaks at 47 % and site purities at 3-19 %; Aer with the Marrakesh noise model holds to 0.04-0.11 %",
             HardwareData: "data/ibm_k_partnership_april2026/k_partnership_marrakesh_20260425_140913.json",
-            ExperimentDoc: "experiments/CHIRAL_MIRROR_HARDWARE_PREDICTION.md",
+            ExperimentDoc: "experiments/hardware/CHIRAL_MIRROR_HARDWARE_PREDICTION.md",
             FrameworkPrimitive: "K_full chiral conjugation (Symmetry/ChiralK)",
             Description: "Chiral mirror law (K H K = -H with real H, partner trajectories related by K-conjugation and complex conjugation), " +
                 "read retrospectively on the Marrakesh K-partnership data: it holds in simulation and at site 0, and breaks at site 4 on hardware. " +
@@ -103,7 +103,7 @@ public static class ConfirmationsRegistry
             ExperimentDoc: "review/EMERGING_QUESTIONS.md",
             FrameworkPrimitive: "pi_protected_observables",
             Description: "Hardware reading of ⟨X₀IZ₂⟩ on YZ+ZY (EQ-030), a string the cockpit census lists as silent. " +
-                "Under Z-dephasing its zero is the X^⊗3 parity selection rule (H, |+−+⟩ and the Z dephasing keep X^⊗3, and X₀Z₂ reverses under it), shared by every Π²-even H from that start and lifted by T1; it does not single out the soft class (simulations/pi2_lens_and_t1_silence_gate.py G3). The first reading sits 8.6σ from zero, which neither the Z model nor Z + T1 produces (in the continuous model −0.001 at the simulator rate γ_T1 = 0.01 of the run and −0.004 at the calibration-derived 0.046): the X^⊗3 window open on a circuit the Z model leaves idle (YZ+ZY annihilates the start), here through a single-site ⟨Z₂⟩ = +0.153 that ⟨X₀⟩ = 0.89 carries into the product, the shape it has for YZ+ZY on Marrakesh [4, 5, 6] (data/ibm_f83_signature_april2026/README.md) and on Kingston (experiments/X3_WINDOW_HARDWARE_PREDICTION.md); the truly XX+YY opens it on the Snapshot D runs of that day in the two-site correlation ⟨X₀Z₂⟩ instead. The experiment doc, an event log, keeps the April reading.",
+                "Under Z-dephasing its zero is the X^⊗3 parity selection rule (H, |+−+⟩ and the Z dephasing keep X^⊗3, and X₀Z₂ reverses under it), shared by every Π²-even H from that start and lifted by T1; it does not single out the soft class (simulations/pi2_lens_and_t1_silence_gate.py G3). The first reading sits 8.6σ from zero, which neither the Z model nor Z + T1 produces (in the continuous model −0.001 at the simulator rate γ_T1 = 0.01 of the run and −0.004 at the calibration-derived 0.046): the X^⊗3 window open on a circuit the Z model leaves idle (YZ+ZY annihilates the start), here through a single-site ⟨Z₂⟩ = +0.153 that ⟨X₀⟩ = 0.89 carries into the product, the shape it has for YZ+ZY on Marrakesh [4, 5, 6] (data/ibm_f83_signature_april2026/README.md) and on Kingston (experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md); the truly XX+YY opens it on the Snapshot D runs of that day in the two-site correlation ⟨X₀Z₂⟩ instead. The experiment doc, an event log, keeps the April reading.",
             QubitPath: new[] { 0, 1, 2 }),
 
         new Confirmation(
@@ -139,8 +139,8 @@ public static class ConfirmationsRegistry
             ExperimentDoc: "review/EMERGING_QUESTIONS.md",
             FrameworkPrimitive: "cockpit_panel: composes pi_protected_observables + θ-trajectory",
             Description:
-                "Lebensader (EQ-030): the cockpit census of silent strings (skeleton) beside the θ-trajectory tail (trace). Under T1 the census keeps the silence complex conjugation carries, the reality window of experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md: a purely imaginary H from a real start under real dissipators (Z dephasing, decay) holds every string with an odd number of Y at zero, so XY+YX (30 → 29) and IY+YI (37 → 37, every string with a Y, each site staying real) keep their skeleton, as do four hard pairs, " +
-                "while the silence a flip carries (X^⊗3, X^⊗3·K) dies: XZ+ZX 30 → 1 (28 of its 30 carried by X^⊗3·K), the truly XX+YY 32 → 1 from |+−+⟩ but 30 → 29 from |+, −i, +⟩ (28 of them by Z₁·K), and YZ+ZY 56 → 28: it annihilates |+−+⟩ (experiments/X3_WINDOW_HARDWARE_PREDICTION.md), so under Z dephasing at equal rates ρ(t) is the dephased start and every string with a Y or Z stays silent, while T1 moves the state off the start and leaves the 28 of conjugation. The split belongs to a Hamiltonian and its start, not to the F87 class (simulations/pi2_lens_and_t1_silence_gate.py G2); the experiment doc, an event log, keeps the April reading.",
+                "Lebensader (EQ-030): the cockpit census of silent strings (skeleton) beside the θ-trajectory tail (trace). Under T1 the census keeps the silence complex conjugation carries, the reality window of experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md: a purely imaginary H from a real start under real dissipators (Z dephasing, decay) holds every string with an odd number of Y at zero, so XY+YX (30 → 29) and IY+YI (37 → 37, every string with a Y, each site staying real) keep their skeleton, as do four hard pairs, " +
+                "while the silence a flip carries (X^⊗3, X^⊗3·K) dies: XZ+ZX 30 → 1 (28 of its 30 carried by X^⊗3·K), the truly XX+YY 32 → 1 from |+−+⟩ but 30 → 29 from |+, −i, +⟩ (28 of them by Z₁·K), and YZ+ZY 56 → 28: it annihilates |+−+⟩ (experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md), so under Z dephasing at equal rates ρ(t) is the dephased start and every string with a Y or Z stays silent, while T1 moves the state off the start and leaves the 28 of conjugation. The split belongs to a Hamiltonian and its start, not to the F87 class (simulations/pi2_lens_and_t1_silence_gate.py G2); the experiment doc, an event log, keeps the April reading.",
             QubitPath: new[] { 0, 1, 2 }),
 
         new Confirmation(
@@ -159,7 +159,7 @@ public static class ConfirmationsRegistry
                 "Log-linear fit: γ_fit = 1.795e-3 μs⁻¹, R² = 0.9977. " +
                 "T2_eff from C_block decay = 1/(2·γ_fit) = 278.5 μs vs calibrated T2_min = 480 μs (1.72× hardware speedup).",
             HardwareData: "data/ibm_block_cpsi_saturation_may2026/block_cpsi_saturation_hardware_ibm_kingston_20260508T032749Z.json",
-            ExperimentDoc: "experiments/IBM_BLOCK_CPSI_SATURATION.md",
+            ExperimentDoc: "experiments/hardware/IBM_BLOCK_CPSI_SATURATION.md",
             FrameworkPrimitive:
                 "BlockCoherenceContent.Compute + BlockCpsiClosedForm.At + IbmBlockCpsiHardwareTable (typed); " +
                 "state-level Theorem 1 + Theorem 3 trajectory of PROOF_BLOCK_CPSI_QUARTER",
@@ -192,7 +192,7 @@ public static class ConfirmationsRegistry
             ExperimentDoc: "data/ibm_f83_signature_april2026/README.md",
             FrameworkPrimitive: "classify_pauli_pair + predict_pi_decomposition (F83 anti-fraction closed form); analysis simulations/f83_gamma_z_sweep.py and simulations/f83_hy_field_check.py",
             Description:
-                "F83 four-Hamiltonian fingerprint test on path [4,5,6], one Hamiltonian per F87 Π²-class. Each is separated from the other three at 21σ or more (σ of a difference of two readings) by at least one Pauli observable; the run tells four Hamiltonians apart, not the classes: XY+YX is the truly XX+YY with the middle qubit turned by (X+Y)/√2 (experiments/MARRAKESH_THREE_LAYERS.md), and S on every site carries YZ+ZY onto −(XZ+ZX), a Π²-odd pair whose F83 anti-fraction is 1/2, both frames keeping the Z-dephasing (simulations/soft_frame_turn_gate.py G3, simulations/pi2_lens_and_t1_silence_gate.py G5). " +
+                "F83 four-Hamiltonian fingerprint test on path [4,5,6], one Hamiltonian per F87 Π²-class. Each is separated from the other three at 21σ or more (σ of a difference of two readings) by at least one Pauli observable; the run tells four Hamiltonians apart, not the classes: XY+YX is the truly XX+YY with the middle qubit turned by (X+Y)/√2 (experiments/hardware/MARRAKESH_THREE_LAYERS.md), and S on every site carries YZ+ZY onto −(XZ+ZX), a Π²-odd pair whose F83 anti-fraction is 1/2, both frames keeping the Z-dephasing (simulations/soft_frame_turn_gate.py G3, simulations/pi2_lens_and_t1_silence_gate.py G5). " +
                 "γ_Z_eff differs between the two runs (0.03 on [4,5,6] on 2026-04-30 vs 0.10 on [48,49,50] on 2026-04-26), a factor of about three not yet explained; effective dephasing absorbs coherent gate errors, idle decoherence, and crosstalk.",
             QubitPath: new[] { 4, 5, 6 }),
 
@@ -242,7 +242,7 @@ public static class ConfirmationsRegistry
                 "Two Ω values (0.13 and 0.25 rad/μs) on two qubit pairs (A_mid mid-T2 [82,83], B_high high-T2 [13,14]) in 14 minutes total billed QPU. " +
                 "All four conditions sat at |CΨ_com| ≈ 1/4 by their first sample (0.245 to 0.256, within shot noise of 1/4), where the run model predicted the crossing at 10.8 and 18.6 μs; three were read as crossings inside the first delay interval. " +
                 "The listed arg_predicted is φ₀ − Ω·t_cross at the MEASURED crossing time, so the residuals (6.8° to 15.7°) compare the read phase with the injected phase and contain no γ. " +
-                "In the Bell coherence |00⟩⟨11| the difference between the two Ω runs is 1.04 and 1.00 times the injected one, each run turning slower than its injection against the Z detuning of the chip itself, nearly the values experiments/F113_T1_EXTRACTION_KINGSTON.md reads off this data. " +
+                "In the Bell coherence |00⟩⟨11| the difference between the two Ω runs is 1.04 and 1.00 times the injected one, each run turning slower than its injection against the Z detuning of the chip itself, nearly the values experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md reads off this data. " +
                 "What the residuals carry is read in data/ibm_f95_angle_steering_may2026/README.md.",
             QubitPath: new[] { 82, 83 }),
 
@@ -261,7 +261,7 @@ public static class ConfirmationsRegistry
                 "First transfer peak at step ∝ 1/J (the H-clock frequency tracks J). " +
                 "The finite grid brackets the observed overshoot change between J=0.05 and 0.1; gate, idle, readout, and finite-time effects are not separated.",
             HardwareData: "external (AIEvolution.UI/experiments/ibm_quantum_tomography/results/q_jscan_hardware_ibm_kingston_20260529_025757.json)",
-            ExperimentDoc: "experiments/GAMMA0_IS_ALWAYS_THERE.md",
+            ExperimentDoc: "experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md",
             FrameworkPrimitive: "q_basic_jscan.py ideal-model comparator + run_q_jscan.py external finite-grid hardware scan",
             Description:
                 "Finite-grid transfer-overshoot observation under a J scan. It brackets an effective response change between J=0.05 and 0.1, but does not isolate a local Z-dephasing rate, calibrate UniversalCarrierClaim.DefaultGammaZero, certify critical damping, or anchor the F86 Q-peak. " +
@@ -339,7 +339,7 @@ public static class ConfirmationsRegistry
             HardwareData:
                 "data/ibm_moment_tower_june2026/ (moment_tower_hardware_ibm_kingston_20260611T073908Z.json, " +
                 "t1_arbiter_20260611T075540Z.json, the 06:33Z calibration snapshot)",
-            ExperimentDoc: "experiments/F120_MOMENT_TOWER_KINGSTON.md",
+            ExperimentDoc: "experiments/hardware/F120_MOMENT_TOWER_KINGSTON.md",
             FrameworkPrimitive:
                 "moment_tower + predict_pump_slope + f113_bridge_asymmetry_from_slope (framework diagnostics f120_moment_tower, " +
                 "called by the pipeline script run_moment_tower.py at startup, which lives in the external AIEvolution pipeline and not in this repository); MomentTowerPumpChannelClaim (Core/Symmetry); " +
@@ -417,7 +417,7 @@ public static class ConfirmationsRegistry
                 "t* = 114.7 μs, t*/T₂* = 1.036 (9.1% above the generalized prediction on the same T₂*); CΨ(0) = 0.885; late purity 0.740 (mean of the last five samples, 746–895 μs, still rising; not an asymptote). " +
                 "Qubit 52: T1 = 221.2 μs, T2_echo = 298.2 μs, T2*(FID) = 110.7 μs",
             HardwareData: "data/ibm_tomography_feb2026/tomography_ibm_torino_20260209_131521.json",
-            ExperimentDoc: "experiments/IBM_QUANTUM_TOMOGRAPHY.md",
+            ExperimentDoc: "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md",
             FrameworkPrimitive: "F24 closed-form CΨ(t) + the CΨ = ¼ fold (K_fold dose)",
             Description:
                 "The first CΨ = ¼ crossing ever seen on hardware, found in IBM Torino single-qubit calibration tomography " +
@@ -442,10 +442,10 @@ public static class ConfirmationsRegistry
                 "the two T1 values the sides subtract, 1.03 = [1/110.7 − 1/(2·241.4)] / [1/110.7 − 1/(2·221.2)] (population-fit " +
                 "T1 in the excess, calibration T1 in 2γ*), exactly 1 with one T1 on both sides. A 2.8% slow tail at the resolution " +
                 "limit, whose static late direction has equal X and Y parts, the pattern of a measurement (SPAM) offset " +
-                "(experiments/FIXED_POINT_SHADOW.md). (The " +
+                "(experiments/hardware/FIXED_POINT_SHADOW.md). (The " +
                 "6.37 figure quoted elsewhere used the wrong T2_echo baseline.)",
             HardwareData: "data/ibm_tomography_feb2026/tomography_ibm_torino_20260209_131521.json",
-            ExperimentDoc: "experiments/IBM_ABSORPTION_THEOREM.md",
+            ExperimentDoc: "experiments/hardware/IBM_ABSORPTION_THEOREM.md",
             FrameworkPrimitive: "Absorption Theorem Re(λ) = −2γ⟨n_XY⟩ (PROOF_ABSORPTION_THEOREM); simulations/ibm_absorption_theorem.py",
             Description:
                 "Retrospective Absorption-Theorem reading of the same 2026-02-09 Torino q52 tomography run (analysis 2026-04-04): " +
@@ -468,7 +468,7 @@ public static class ConfirmationsRegistry
                 "t* = 15.29 μs, deviation 1.9% (0.28 μs). Qubit 80: T1 = 143.1-159 μs, same-day T2* = 17.36 μs (drifted 58% in " +
                 "6 days from 11.0 μs, which is why the prediction uses the same-day Ramsey, not the stale calibration)",
             HardwareData: "data/ibm_run3_march2026/palindrome_ibm_torino_20260318_191348.json",
-            ExperimentDoc: "experiments/IBM_RUN3_PALINDROME.md",
+            ExperimentDoc: "experiments/hardware/IBM_RUN3_PALINDROME.md",
             FrameworkPrimitive: "F24 closed-form CΨ(t) + the CΨ = ¼ fold; same-day in-situ Ramsey T2*",
             Description:
                 "The tightest Torino-era CΨ = ¼ confirmation (1.9%): Run 3 on q80, 2026-03-18, with a same-day in-situ Ramsey " +
@@ -495,7 +495,7 @@ public static class ConfirmationsRegistry
                 "not a measured bare coupling; a strict physical |ζ02| < 0.5 kHz bound is unresolved " +
                 "(geometry: docs/proofs/PROOF_PRICE_PAIR_OUTER_ZZ_GEOMETRY.md)",
             HardwareData: "data/ibm_price_pair_july2026/ (four hardware JSONs + null calibration + Aer parity + ZZ sim validation)",
-            ExperimentDoc: "experiments/PRICE_PAIR_HARDWARE_PREDICTION.md",
+            ExperimentDoc: "experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md",
             FrameworkPrimitive: "F89d coherence-pattern fold and F1 spectral palindrome as pure-Z structural context: " +
                 "for Lindblad D[Z_j] coefficients γ_Z,j the pure-Z price is 2·Σγ_Z,j. The measured P = Γ(D)+Γ(D̄) " +
                 "uses total fitted transverse rates, including local T1 contributions 1/(2T1_j), so it is not an exact " +
@@ -543,7 +543,7 @@ public static class ConfirmationsRegistry
                 "velocity 0.00360 /µs), early-rate cross-check +6.9% (0.02663 ± 0.00074), a ≈7% estimator spread from " +
                 "residual mild convexity, both recorded; in-situ γ↓ vs same-day API calibration +7/−28/−22%.",
             HardwareData: "data/ibm_heating_leg_july2026/heating_leg_ibm_kingston_20260705_105648.json + heating_leg_ibm_marrakesh_20260705_132609.json (+ same-day simulator-validation JSONs and README in that directory)",
-            ExperimentDoc: "experiments/F81_VIOLATION_HARDWARE_BRIDGE.md",
+            ExperimentDoc: "experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md",
             FrameworkPrimitive: "F84 Pauli-channel cancellation + net-cooling closed form √(Σ(γ↓−γ↑)²)·2^(N−1); the identity-escape-velocity grounding (d⟨Z_l⟩/dt at ρ = I/2^N); run_heating_leg.py (external pipeline)",
             Description:
                 "The f81/F84 bridge's attribution question, answered by a pre-registered two-leg protocol in ≈ 1.6 QPU min " +
@@ -586,7 +586,7 @@ public static class ConfirmationsRegistry
                 "[−0.01235, +0.00829] (L null-consistent, as pre-declared).",
             HardwareData: "external (AIEvolution.UI/experiments/ibm_quantum_tomography): " +
                 "results/reloaded_hardware_20260711_221840.json + reloaded_analyze_20260711_221936.json",
-            ExperimentDoc: "experiments/IBM_CONCENTRATOR_RELOADED.md",
+            ExperimentDoc: "experiments/hardware/IBM_CONCENTRATOR_RELOADED.md",
             FrameworkPrimitive: "site-resolved dephasing pricing (F1 palindrome center Σγ read per site, " +
                 "transport-dressed; the registered A-sign confirms the site-resolution, not the theorem magnitude, " +
                 "see description); 7a from-below gate simulations/concentrator_reloaded_7a.py; MirrorWorld Restless " +
@@ -640,7 +640,7 @@ public static class ConfirmationsRegistry
                 "external (AIEvolution.UI/experiments/ibm_quantum_tomography): " +
                 "results_f129/f129_flight_20260715_222348.json (+ f129_submit_20260715_181658.json; recovered via " +
                 "--recover after a local power failure, job unaffected)",
-            ExperimentDoc: "experiments/IBM_F129_RAMSEY_FRINGE.md",
+            ExperimentDoc: "experiments/hardware/IBM_F129_RAMSEY_FRINGE.md",
             FrameworkPrimitive:
                 "F129 level-collision law (existence half at the smallest firing n; " +
                 "PROOF_F129_LEVEL_COLLISION_LAW.md); design gate simulations/f129_ramsey_fringe_design.py + " +

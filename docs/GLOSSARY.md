@@ -88,7 +88,7 @@ of the letters is retired. See [The CΨ Lens](THE_CPSI_LENS.md).
 
 - **θ (theta)** is a compass for the recurrence's fixed roots: θ is zero at `c=¼` and opens as the real parameter c rises above it. It is the ±angle the two fixed points swing out to once they go complex, and the same square-root form appears past the discriminant zero of a monic real quadratic z² − 2bz + c with b > 0, ¼ being the case b = ½ ([F95](proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md); for b < 0 the roots lie in the other half-plane and the angle is measured from π instead). A related quantity has been read on hardware, though not θ: the argument of the phase-bearing extension `CΨ_com`, moved on ibm_kingston by an injected Z rotation, which arrives against the chip's own detuning (`f95_angle_steering_kingston_may2026`).
 - **τ (tau)** is time measured in units of decoherence. If noise is strong (high γ), one second of real time corresponds to many units of τ. This lets us compare systems with different noise levels on the same scale.
-- **t_cross** is the moment CΨ crosses ¼: the crossing time of a smooth curve, and the quantity hardware actually measures. Q52 is a qualitative crossing record, not a precision match: measured t* = 114.7 μs, t*/T₂* = 1.036, 9.1% above the generalized prediction 0.950 on the same T₂* = 110.7 μs. See [Cockpit Universality](../experiments/COCKPIT_UNIVERSALITY.md). On q80, the deviation was 1.9% once the prediction used a same-day Ramsey T2\*, where the locked prediction against a six-day-old T2\* had been off by 61.5% ([IBM Run 3](../experiments/IBM_RUN3_PALINDROME.md)). Both read C as purity, and which C is meant moves the crossing time: see the 0.036/γ row below.
+- **t_cross** is the moment CΨ crosses ¼: the crossing time of a smooth curve, and the quantity hardware actually measures. Q52 is a qualitative crossing record, not a precision match: measured t* = 114.7 μs, t*/T₂* = 1.036, 9.1% above the generalized prediction 0.950 on the same T₂* = 110.7 μs. See [Cockpit Universality](../experiments/COCKPIT_UNIVERSALITY.md). On q80, the deviation was 1.9% once the prediction used a same-day Ramsey T2\*, where the locked prediction against a six-day-old T2\* had been off by 61.5% ([IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md)). Both read C as purity, and which C is meant moves the crossing time: see the 0.036/γ row below.
 - **δ (delta)** measures how much the actual system deviates from a simple noise prediction. If δ is large, something interesting is happening that simple noise models cannot explain.
 
 ---
@@ -302,9 +302,9 @@ result. For the full discovery story, see
 
 This section homes a conversion the repository already derived rather than
 deriving it again. The identity is
-[F113_T1_EXTRACTION_KINGSTON](../experiments/F113_T1_EXTRACTION_KINGSTON.md)'s
+[F113_T1_EXTRACTION_KINGSTON](../experiments/hardware/F113_T1_EXTRACTION_KINGSTON.md)'s
 ("a `D[Z]` channel at rate γ_z decays coherences at 2γ_z, and 1/T₂ = 2γ_z +
-1/(2T₁)"), and [IBM_CONCENTRATOR](../experiments/IBM_CONCENTRATOR.md)'s
+1/(2T₁)"), and [IBM_CONCENTRATOR](../experiments/hardware/IBM_CONCENTRATOR.md)'s
 2026-07-05 retro-note already priced the trap against the T₁-aware form on one
 qubit (Q85, ≈ 0.046 MHz where the script had fed 0.268; that script was
 repaired 2026-08-05 and now feeds the dephasing-only 0.134; two siblings on
@@ -318,16 +318,16 @@ as "F113's formula" is how a fold on 2026-08-04 mis-attributed it here.)
 
 Why it needs a home anyway: three tracked documents call a T₂ → γ form "the
 repo's convention" ([GAMMA_AS_SIGNAL](../experiments/GAMMA_AS_SIGNAL.md),
-[IBM_CONCENTRATOR](../experiments/IBM_CONCENTRATOR.md),
-[IBM_RUN3_PALINDROME](../experiments/IBM_RUN3_PALINDROME.md)), all three naming
+[IBM_CONCENTRATOR](../experiments/hardware/IBM_CONCENTRATOR.md),
+[IBM_RUN3_PALINDROME](../experiments/hardware/IBM_RUN3_PALINDROME.md)), all three naming
 γ = 1/(2T₂), which is also what the typed calibration chain implements
 (`CalibrationChain.cs`, `g = 1.0 / (2.0 * t2)`). The spread in the tree is
 therefore unlabelled drift, not rival conventions: nothing that declares itself
 disagrees. One number had crossed the boundary unconverted: the 70× of
-[F112_HARDWARE_LENS_KINGSTON](../experiments/F112_HARDWARE_LENS_KINGSTON.md),
+[F112_HARDWARE_LENS_KINGSTON](../experiments/hardware/F112_HARDWARE_LENS_KINGSTON.md),
 which divided a fitted Lindblad γ_Z by that document's own γ_eff = 1/T₂, while
 the 1.72× it imports from
-[IBM_BLOCK_CPSI_SATURATION](../experiments/IBM_BLOCK_CPSI_SATURATION.md) was
+[IBM_BLOCK_CPSI_SATURATION](../experiments/hardware/IBM_BLOCK_CPSI_SATURATION.md) was
 computed on 1/(2T₂). Two rulers, one setup. **Corrected 2026-08-05:** the denominator was **halved**,
 from 1/T₂ to 1/(2T₂), which doubles the ratio and only sharpens the point it was
 making. The ratio
@@ -579,9 +579,9 @@ One convention, shared by the pages read for this section: the Jordan-Wigner str
 Terms the flight pre-registrations use as house standard (added 2026-08-04, the
 record-parity round-31 prior-work review: five of them had no anchor outside their
 own file). Canonical carrier:
-[RECORD_PARITY_HARDWARE_PREDICTION](../experiments/RECORD_PARITY_HARDWARE_PREDICTION.md);
+[RECORD_PARITY_HARDWARE_PREDICTION](../experiments/hardware/RECORD_PARITY_HARDWARE_PREDICTION.md);
 the two-gate architecture originates in
-[IBM_F129_RAMSEY_FRINGE](../experiments/IBM_F129_RAMSEY_FRINGE.md).
+[IBM_F129_RAMSEY_FRINGE](../experiments/hardware/IBM_F129_RAMSEY_FRINGE.md).
 
 | Term | Technical definition | Plain reading |
 |------|---------------------|---------------|

@@ -12,7 +12,7 @@ NV center photonic qubit comparison, R=CPsi2 universal lifetime -->
 **Status:** Verified algebra (Tier 2); interpretation speculative (Tier 3)
 **Date:** 2026-02-09
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Depends on:** [Coherence Density](COHERENCE_DENSITY.md), [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md)
+**Depends on:** [Coherence Density](COHERENCE_DENSITY.md), [IBM Quantum Tomography](hardware/IBM_QUANTUM_TOMOGRAPHY.md)
 
 ---
 
@@ -127,7 +127,7 @@ t*(r) ≈ 0.858 + 0.012r + 0.375r² − 0.019r³ − 0.084r⁴
 
 **Important for superconducting qubits:** When using IBM calibration data, the reported
 T₂ is from Hahn echo (a refocusing pulse sequence that removes slow noise). Free induction decay (Ramsey measurement, no refocusing) gives T₂* < T₂. Use T₂* for the crossing
-prediction, not T₂. See [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md) for details.
+prediction, not T₂. See [IBM Quantum Tomography](hardware/IBM_QUANTUM_TOMOGRAPHY.md) for details.
 
 ## Experimental Verification
 

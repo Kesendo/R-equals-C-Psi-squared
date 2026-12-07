@@ -11,8 +11,9 @@ cases. Its retained **four-decimal** frequency-bin comparison is **11/4**; the
 separate coarser **three-decimal** side table is **8/4**. The **F6 Q-edge gain**
 `V(N)=Q_max/Q_mean=1+cos(pi/N)` is a different, within-N object.
 
-**Area folders.** [verification/](verification/README.md): checking open dynamics on a quantum computer,
-the direction and its first two tests.
+**Area folders.** [hardware/](hardware/README.md): runs on real quantum devices, by content, not name.
+[verification/](verification/README.md): checking open dynamics on a quantum computer, the direction and its
+first two tests.
 
 <!-- QUARTER-HISTORICAL -->
 **Historical record:** the index below preserves older titles so links remain
@@ -62,7 +63,7 @@ On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one r
 
 -> **[Resonant Return: from SVD to formula](RESONANT_RETURN.md)**
 -> [Finite-N SumMI Scan](SIGNAL_ANALYSIS_SCALING.md)
--> [IBM Hardware: Selective DD](IBM_CONCENTRATOR.md) (Tier 2, single run)
+-> [IBM Hardware: Selective DD](hardware/IBM_CONCENTRATOR.md) (Tier 2, single run)
 
 ### 2. The dephasing channel (15.5 bits capacity)
 The spatial profile of dephasing rates across a qubit chain is not just
@@ -83,7 +84,7 @@ A historical IBM Torino Q80 fit gave a finite single-qubit readout at 1.9%
 deviation from its selected model. It did not validate the recurrence boundary
 or a hardware phase transition.
 
-→ **[IBM Run 3 finite model comparison](IBM_RUN3_PALINDROME.md)**
+→ **[IBM Run 3 finite model comparison](hardware/IBM_RUN3_PALINDROME.md)**
 → **[Crossing Taxonomy (Type A/B/C)](CROSSING_TAXONOMY.md)**
 → **[Boundary Navigation (θ compass)](BOUNDARY_NAVIGATION.md)**
 
@@ -164,7 +165,7 @@ interference require additional gates.
 | [N→∞ Palindrome](N_INFINITY_PALINDROME.md) | Bare Z-dephasing dissipator only: Pauli-string counts C(N,k)·2^N give a binomial rate census over k, whose centered large-N counting profile approaches a Gaussian. This does not establish the interacting Liouvillian's density or an operational past/future boundary |
 | [Error Correction](ERROR_CORRECTION_PALINDROME.md) | Finite-code overlap diagnostics under an F1-compatible generator; the former 90% right-eigenvector-coordinate hierarchy is withdrawn as basis-dependent for a non-normal Liouvillian. Π is represented as an order-four operator |
 | [Cavity Modes Formula](CAVITY_MODES_FORMULA.md) | At Σγ = 0: Stat(N) = Sum_J m(J,N)*(2J+1)^2 (Clebsch-Gordan). Exact for chain, lower bound for symmetric topologies. Star has N-1 harmonic frequencies, chain has rich irrational spectrum |
-| [IBM Cavity Spectral](IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Cavity modes meet IBM hardware: sacrifice zone protects the slowest oscillating modes at 2.80x (vs 1.97x measured). The 43 frequencies persist, shifted slightly; the damping changes most. Palindromic to the eigensolver's floor under 26x asymmetric noise |
+| [IBM Cavity Spectral](hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Cavity modes meet IBM hardware: sacrifice zone protects the slowest oscillating modes at 2.80x (vs 1.97x measured). The 43 frequencies persist, shifted slightly; the damping changes most. Palindromic to the eigensolver's floor under 26x asymmetric noise |
 | [Cavity Mode Localization](CAVITY_MODE_LOCALIZATION.md) | Where the selected modes live: Pauli-basis eigenvector decomposition. Correlation Q0-weight vs rate: r = 0.994. Slowest modes center-localized [0.52, 0.63, 0.70, 0.63, 0.52]. The reported finite-profile geometry is not topologically protected; its standing-wave reading needs separate gates |
 | [Random Matrix Theory](RANDOM_MATRIX_THEORY.md) | Direct raw-multiset consecutive-gap ratios (N=2-7, 21,840 eigenvalues): zero gaps retained, 0/0 counted separately. N=7: 16,366 defined ratios, 16 undefined, mean 0.2021456120489688. No standard-ensemble calibration for this degenerate unresolved population. The Π P-type anticommutation is exact; the full irreducible-sector SRP class is OPEN. Band-frequency multisets likewise do not calibrate universality |
 | [PT-Symmetry Analysis](PT_SYMMETRY_ANALYSIS.md) | Π is linear and order 4 globally, not PT; after Π²-parity resolution it supplies an involutive sectorwise P generator, while the full SRP class remains OPEN. The Fragile Bridge's spectral abscissa leaves zero, at generic couplings and two qubits per chain, at a second-order exceptional point on the real γ axis, with inversion and conjugate pairing retained; K≈403 is one finite-offset reading of its K ∝ 1/δ. In the composite depolarizing sweep the pairing error and γ_crit co-vary (r = +0.987); their causal contributions are not isolated |
@@ -250,38 +251,38 @@ interference require additional gates.
 
 | Experiment | Key finding |
 |-----------|------------|
-| **[IBM Hardware Synthesis](IBM_HARDWARE_SYNTHESIS.md)** | **24,073 calibration records, 133 qubits, 181 days, evaluated through the free-`|+>` normalized-purity proxy threshold `R*`; finite band histories and confounded associations, not a fold or phase transition** |
-| [IBM Run 3: Palindrome Validation](IBM_RUN3_PALINDROME.md) | Finite single-qubit fit readout on ibm_torino Q80: `t*=15.29 μs` versus model `15.01 μs` (1.9% deviation). It neither validates a `CΨ=1/4` fold nor measures the N-qubit palindrome |
-| [IBM Concentrator](IBM_CONCENTRATOR.md) | Selective DD creates 1.4-3.2× more Sum-MI than uniform DD at all 5 time points on ibm_torino, a DD approximation of spatial noise engineering (Tier 2, single run, mechanism open) |
-| [IBM Quantum Tomography](IBM_QUANTUM_TOMOGRAPHY.md) | Single-qubit state tomography runs on IBM hardware |
+| **[IBM Hardware Synthesis](hardware/IBM_HARDWARE_SYNTHESIS.md)** | **24,073 calibration records, 133 qubits, 181 days, evaluated through the free-`|+>` normalized-purity proxy threshold `R*`; finite band histories and confounded associations, not a fold or phase transition** |
+| [IBM Run 3: Palindrome Validation](hardware/IBM_RUN3_PALINDROME.md) | Finite single-qubit fit readout on ibm_torino Q80: `t*=15.29 μs` versus model `15.01 μs` (1.9% deviation). It neither validates a `CΨ=1/4` fold nor measures the N-qubit palindrome |
+| [IBM Concentrator](hardware/IBM_CONCENTRATOR.md) | Selective DD creates 1.4-3.2× more Sum-MI than uniform DD at all 5 time points on ibm_torino, a DD approximation of spatial noise engineering (Tier 2, single run, mechanism open) |
+| [IBM Quantum Tomography](hardware/IBM_QUANTUM_TOMOGRAPHY.md) | Single-qubit state tomography runs on IBM hardware |
 | [Chain Selection Test](CHAIN_SELECTION_TEST.md) | Two 5-site profiles carrying real IBM gammas (no DD), from an early mapping search whose finder used a synthetic graph: neither is a path on Torino. Protection 2.86x vs 1.06x confirmed spectrally for those profiles. The concentrator score is a within-chain metric; between chains, total noise dominates |
-| [Fixed Point Shadow](FIXED_POINT_SHADOW.md) | The Q52 late-time residual and the pre-registered March question: not a boundary effect. Q52's own record answers the proposal (the coherence kept turning through the crossing, and the late direction is not the fixed point's but a static offset with the pattern of a measurement (SPAM) offset, mechanism open); the March test measured its qubits' detuning and could not see a residual of that size |
-| [IBM Absorption Theorem](IBM_ABSORPTION_THEOREM.md) | Absorption Theorem ratio 1.03 on IBM Q52, the consistency of two fits to one decay; the rate ladder needs N ≥ 2. A qubit-frame detuning (−5.7 kHz as the alias nearest zero); a 2.8% static tail at the resolution limit, most likely a measurement (SPAM) offset |
-| [IBM Concentrator Reloaded](IBM_CONCENTRATOR_RELOADED.md) | Site-resolved Absorption-Theorem pricing flown on ibm_kingston 2026-07-11 after a committed pre-registration: A-sign CONFIRMED at ≈ 5.8σ, A-magnitude off-prediction and marginal, L null-consistent |
-| [IBM F129 Ramsey Fringe](IBM_F129_RAMSEY_FRINGE.md) | The F129 level collision (1,5,7) ~ (2,4,8) at n = 9 as a standing Ramsey fringe. Pre-registered before the shot, flown and confirmed on ibm_kingston 2026-07-15 |
-| [IBM Block-CΨ Saturation](IBM_BLOCK_CPSI_SATURATION.md) | Tier 2, hardware-verified: block-CΨ on ibm_kingston q13-q14 reaches 88.2% of the 1/4 ceiling at t = 0, and the closed-form (1/4)·exp(−4γt) trajectory fits 5 t-points at R² = 0.9977 |
-| [IBM K-Partnership Sketch](IBM_K_PARTNERSHIP_SKETCH.md) | K-partnership folding of the F67 receiver menu cross-validated on ibm_marrakesh: partner-pair deviations 15% and 46% Δ/mean on hardware versus 0.02 to 0.25% on Aer, making site and bond asymmetry measurable |
-| [IBM Receiver Engineering Sketch](IBM_RECEIVER_ENGINEERING_SKETCH.md) | First receiver-engineering flight on ibm_kingston at N=5: bonding:2 beats the alt-z-bits baseline on MI(0, 4) by 2.80×, so the receiver advantage survives real hardware decoherence |
-| [Marrakesh: Three Layers](MARRAKESH_THREE_LAYERS.md) | Tier 1 hardware-grounded synthesis: the ibm_marrakesh soft-break dataset read against the F87 class, F80's M-spectrum and 7 observable categories; its soft Hamiltonian is the truly one with the middle qubit turned, so the soft − truly contrast is one dynamics at two middle-qubit states; also shows the dataset's original T1-amplification hardening hypothesis is quantitatively wrong (Trotter n=3 discretization) |
+| [Fixed Point Shadow](hardware/FIXED_POINT_SHADOW.md) | The Q52 late-time residual and the pre-registered March question: not a boundary effect. Q52's own record answers the proposal (the coherence kept turning through the crossing, and the late direction is not the fixed point's but a static offset with the pattern of a measurement (SPAM) offset, mechanism open); the March test measured its qubits' detuning and could not see a residual of that size |
+| [IBM Absorption Theorem](hardware/IBM_ABSORPTION_THEOREM.md) | Absorption Theorem ratio 1.03 on IBM Q52, the consistency of two fits to one decay; the rate ladder needs N ≥ 2. A qubit-frame detuning (−5.7 kHz as the alias nearest zero); a 2.8% static tail at the resolution limit, most likely a measurement (SPAM) offset |
+| [IBM Concentrator Reloaded](hardware/IBM_CONCENTRATOR_RELOADED.md) | Site-resolved Absorption-Theorem pricing flown on ibm_kingston 2026-07-11 after a committed pre-registration: A-sign CONFIRMED at ≈ 5.8σ, A-magnitude off-prediction and marginal, L null-consistent |
+| [IBM F129 Ramsey Fringe](hardware/IBM_F129_RAMSEY_FRINGE.md) | The F129 level collision (1,5,7) ~ (2,4,8) at n = 9 as a standing Ramsey fringe. Pre-registered before the shot, flown and confirmed on ibm_kingston 2026-07-15 |
+| [IBM Block-CΨ Saturation](hardware/IBM_BLOCK_CPSI_SATURATION.md) | Tier 2, hardware-verified: block-CΨ on ibm_kingston q13-q14 reaches 88.2% of the 1/4 ceiling at t = 0, and the closed-form (1/4)·exp(−4γt) trajectory fits 5 t-points at R² = 0.9977 |
+| [IBM K-Partnership Sketch](hardware/IBM_K_PARTNERSHIP_SKETCH.md) | K-partnership folding of the F67 receiver menu cross-validated on ibm_marrakesh: partner-pair deviations 15% and 46% Δ/mean on hardware versus 0.02 to 0.25% on Aer, making site and bond asymmetry measurable |
+| [IBM Receiver Engineering Sketch](hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md) | First receiver-engineering flight on ibm_kingston at N=5: bonding:2 beats the alt-z-bits baseline on MI(0, 4) by 2.80×, so the receiver advantage survives real hardware decoherence |
+| [Marrakesh: Three Layers](hardware/MARRAKESH_THREE_LAYERS.md) | Tier 1 hardware-grounded synthesis: the ibm_marrakesh soft-break dataset read against the F87 class, F80's M-spectrum and 7 observable categories; its soft Hamiltonian is the truly one with the middle qubit turned, so the soft − truly contrast is one dynamics at two middle-qubit states; also shows the dataset's original T1-amplification hardening hypothesis is quantitatively wrong (Trotter n=3 discretization) |
 | [Polarity Fingerprint (Tier-B Marrakesh)](POLARITY_FINGERPRINT_TIERB_MARRAKESH.md) | `fw.polarity_fingerprint` applied to 11 hardware-tested Hamiltonian instances (5 distinct term sets) across 3 Tier-B Marrakesh/Kingston datasets: 6/11 F112 BALANCED and 5/11 SILENT (Π²-even H against a homogeneous bath has nothing to balance), 11/11 inside F112's hypotheses, 8/11 inside the workflow's stricter typed-scope flag |
-| [F112 Hardware Lens (Kingston)](F112_HARDWARE_LENS_KINGSTON.md) | F112 polarity diagnostic run on Liouvillians fitted to Kingston hardware trajectories. Status: the model family is wrong for this data, so it identifies no noise channel; the channel question is open and needs a redo |
-| [F113 T1 Extraction (Kingston)](F113_T1_EXTRACTION_KINGSTON.md) | First hardware use of the F113 closed form as a diagnostic: inverting it on Kingston f95 data recovers γ_T1 self-consistently to machine precision; the fit-versus-calibration gap (1.14 to 1.47) is read as absorbed non-T1 noise, not separable from epoch drift |
-| [F120 Moment Tower (Kingston)](F120_MOMENT_TOWER_KINGSTON.md) | F120's moment tower flown on ibm_kingston with no two-qubit gates: the structural law is confirmed (rung 1 silent, rung 2 fires, m* ≤ 5). The first rate-layer reading of a pump-bound violation was corrected the same day to T1 telegraphing between epochs |
-| [F81 Violation: Hardware Bridge](F81_VIOLATION_HARDWARE_BRIDGE.md) | Grounds the f81_violation operator diagnostic into a measurable number: it IS 2^(N−1) times the RMS identity-escape velocity. The missing heating leg was flown twice, closing the attribution and giving V_σ± = 0.02491 ± 0.00015 /µs on Marrakesh |
-| [γ₀ Is Always There](GAMMA0_IS_ALWAYS_THERE.md) | Historical locator for a four-point ibm_kingston J scan: the finite-time transfer overshoot changes between J=0.05 and 0.1; it does not measure γ₀, certify critical damping, or anchor F86 |
-| [Clock Field: Site-Owned](CLOCK_FIELD_SITE_OWNED.md) | Three pre-registered questions put to four IBM calibration histories: 1/T2 is site-owned on all four (ICC 0.74-0.87), no compensation anywhere, Kingston and Fez common-mode, Torino independent. The PTF label is flagged as a reading |
-| [Concentrator A/B Mechanism Test](CONCENTRATOR_AB_MECHANISM_TEST.md) | Negative result plus methods lesson, arc PARKED: three ibm_kingston runs failed to settle concentrator mechanism A vs B; created-MI was 56-96% classical-mixing artifact and measures transport, not protection |
-| [Fold Shadow in Existing Hardware](FOLD_SHADOW_IN_EXISTING_HARDWARE.md) | Tier 2 honest record, deliberately NOT a Confirmations entry: a sweep of ~96 existing hardware files finds the F89d fold/price signature present but degraded, broken by the SPAM noise floor, so the pre-registered price-pair run is genuinely needed |
+| [F112 Hardware Lens (Kingston)](hardware/F112_HARDWARE_LENS_KINGSTON.md) | F112 polarity diagnostic run on Liouvillians fitted to Kingston hardware trajectories. Status: the model family is wrong for this data, so it identifies no noise channel; the channel question is open and needs a redo |
+| [F113 T1 Extraction (Kingston)](hardware/F113_T1_EXTRACTION_KINGSTON.md) | First hardware use of the F113 closed form as a diagnostic: inverting it on Kingston f95 data recovers γ_T1 self-consistently to machine precision; the fit-versus-calibration gap (1.14 to 1.47) is read as absorbed non-T1 noise, not separable from epoch drift |
+| [F120 Moment Tower (Kingston)](hardware/F120_MOMENT_TOWER_KINGSTON.md) | F120's moment tower flown on ibm_kingston with no two-qubit gates: the structural law is confirmed (rung 1 silent, rung 2 fires, m* ≤ 5). The first rate-layer reading of a pump-bound violation was corrected the same day to T1 telegraphing between epochs |
+| [F81 Violation: Hardware Bridge](hardware/F81_VIOLATION_HARDWARE_BRIDGE.md) | Grounds the f81_violation operator diagnostic into a measurable number: it IS 2^(N−1) times the RMS identity-escape velocity. The missing heating leg was flown twice, closing the attribution and giving V_σ± = 0.02491 ± 0.00015 /µs on Marrakesh |
+| [γ₀ Is Always There](hardware/GAMMA0_IS_ALWAYS_THERE.md) | Historical locator for a four-point ibm_kingston J scan: the finite-time transfer overshoot changes between J=0.05 and 0.1; it does not measure γ₀, certify critical damping, or anchor F86 |
+| [Clock Field: Site-Owned](hardware/CLOCK_FIELD_SITE_OWNED.md) | Three pre-registered questions put to four IBM calibration histories: 1/T2 is site-owned on all four (ICC 0.74-0.87), no compensation anywhere, Kingston and Fez common-mode, Torino independent. The PTF label is flagged as a reading |
+| [Concentrator A/B Mechanism Test](hardware/CONCENTRATOR_AB_MECHANISM_TEST.md) | Negative result plus methods lesson, arc PARKED: three ibm_kingston runs failed to settle concentrator mechanism A vs B; created-MI was 56-96% classical-mixing artifact and measures transport, not protection |
+| [Fold Shadow in Existing Hardware](hardware/FOLD_SHADOW_IN_EXISTING_HARDWARE.md) | Tier 2 honest record, deliberately NOT a Confirmations entry: a sweep of ~96 existing hardware files finds the F89d fold/price signature present but degraded, broken by the SPAM noise floor, so the pre-registered price-pair run is genuinely needed |
 
 ### Hardware Pre-Registrations (predictions frozen before the shot)
 
 | Experiment | Key finding |
 |-----------|------------|
-| [Record Parity](RECORD_PARITY_HARDWARE_PREDICTION.md) | Pre-registration of the signed record-parity angle law on IBM hardware. v33, SIM-GATE STAGE, NOT FLOWN: design rounds 1 through 31 folded, sim gate built and rehearsed (joint power 0.9834 at the worst corner); binding freeze and Tom's explicit go still ahead |
-| [Price Pair](PRICE_PAIR_HARDWARE_PREDICTION.md) | Pre-registered test of the F89d price law Γ(D) + Γ(D̄) = Σγ_j as a device invariant; since flown, four runs on ibm_marrakesh 2026-07-04. The law held wherever noise was local; deviations decoded into drift, quasi-static dephasing and coherent nearest-neighbour ZZ ≈ 4 kHz |
-| [Staircase Null-Test](STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md) | Pre-registration, flown twice on ibm_marrakesh (both B-BLOCK-INVALID): the conditional-Ramsey rate side, testing the exact dephasing null Δ(m) = Γ_tot,m(1 − 2p∞,m). Protocol, estimator and σ bands frozen |
-| [Chiral Mirror](CHIRAL_MIRROR_HARDWARE_PREDICTION.md) | Tier 1 kinematic prediction from K_1 symmetry: K_1-paired sine modes give ⟨X_i⟩ → +(−1)^i, ⟨Y_i⟩ → −(−1)^i, ⟨Z_i⟩ identical. Verified in simulation to 10⁻¹⁶; hardware protocol proposed on Heron r2, not yet flown |
-| [F130 Hardware Infeasibility](F130_HW_INFEASIBILITY.md) | Design-stage null result, no QPU spent: the F130 beat protocol cannot fly on Heron-class hardware. The collision survives Trotterization but the beat amplitude dies, redirecting the hardware question to a first-order observable |
+| [Record Parity](hardware/RECORD_PARITY_HARDWARE_PREDICTION.md) | Pre-registration of the signed record-parity angle law on IBM hardware. v33, SIM-GATE STAGE, NOT FLOWN: design rounds 1 through 31 folded, sim gate built and rehearsed (joint power 0.9834 at the worst corner); binding freeze and Tom's explicit go still ahead |
+| [Price Pair](hardware/PRICE_PAIR_HARDWARE_PREDICTION.md) | Pre-registered test of the F89d price law Γ(D) + Γ(D̄) = Σγ_j as a device invariant; since flown, four runs on ibm_marrakesh 2026-07-04. The law held wherever noise was local; deviations decoded into drift, quasi-static dephasing and coherent nearest-neighbour ZZ ≈ 4 kHz |
+| [Staircase Null-Test](hardware/STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md) | Pre-registration, flown twice on ibm_marrakesh (both B-BLOCK-INVALID): the conditional-Ramsey rate side, testing the exact dephasing null Δ(m) = Γ_tot,m(1 − 2p∞,m). Protocol, estimator and σ bands frozen |
+| [Chiral Mirror](hardware/CHIRAL_MIRROR_HARDWARE_PREDICTION.md) | Tier 1 kinematic prediction from K_1 symmetry: K_1-paired sine modes give ⟨X_i⟩ → +(−1)^i, ⟨Y_i⟩ → −(−1)^i, ⟨Z_i⟩ identical. Verified in simulation to 10⁻¹⁶; hardware protocol proposed on Heron r2, not yet flown |
+| [F130 Hardware Infeasibility](hardware/F130_HW_INFEASIBILITY.md) | Design-stage null result, no QPU spent: the F130 beat protocol cannot fly on Heron-class hardware. The collision survives Trotterization but the beat amplitude dies, redirecting the hardware question to a first-order observable |
 
 ### Benchmarks and Comparisons
 
@@ -365,7 +366,7 @@ interference require additional gates.
 | [When Ψ Matters](WHEN_PSI_MATTERS.md) | AND-gate justification for CΨ product |
 | [Minimum Crossing Energy](MINIMUM_CROSSING_ENERGY.md) | Energy requirements for boundary crossing |
 | [Simulation Evidence](SIMULATION_EVIDENCE.md) | Comprehensive simulation results |
-| [Residual Analysis](RESIDUAL_ANALYSIS.md) | Post-crossing residual coherence analysis |
+| [Residual Analysis](hardware/RESIDUAL_ANALYSIS.md) | Post-crossing residual coherence analysis |
 | [Mathematical Findings](MATHEMATICAL_FINDINGS.md) | Collected mathematical results |
 | [Algebraic Exploration](ALGEBRAIC_EXPLORATION.md) | Algebraic structure exploration |
 | [Born Rule Mirror](BORN_RULE_MIRROR.md) | Connection to the Born rule |

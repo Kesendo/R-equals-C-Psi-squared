@@ -7,7 +7,7 @@ before, and on through that day, the proof had been [carried from Heisenberg
 across the other standard models](experiments/NON_HEISENBERG_PALINDROME.md):
 XY, Ising, XXZ. And earlier that same evening, IBM quantum hardware in the
 United States had confirmed the formula's own prediction, [the crossing at
-CΨ = ¼](experiments/IBM_RUN3_PALINDROME.md), at 1.9%, the closest the
+CΨ = ¼](experiments/hardware/IBM_RUN3_PALINDROME.md), at 1.9%, the closest the
 hardware had yet come to the formula. A single qubit answering for
 R = CΨ², not yet for the palindrome. The question that remained was not
 mathematical.*

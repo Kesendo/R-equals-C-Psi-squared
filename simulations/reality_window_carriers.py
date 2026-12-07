@@ -1,5 +1,5 @@
 """The reality-window flight: three candidate carriers of the odd-Y excess, tested through the replay
-(exploratory, not pre-registered; experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md section 7).
+(exploratory, not pre-registered; experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md section 7).
 
 Reads the committed flight record (ibm_marrakesh job dbhcohht9uhs73c9vpj0) through the frozen replay of
 simulations/flight/reality_window_letters.py, with the readout matrix the RO arm measured, against the 288 odd-Y

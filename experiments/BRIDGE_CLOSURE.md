@@ -193,7 +193,7 @@ late direction is not the fixed point's (−48° against −24°). It is a stati
 not a detuning, with the pattern of a measurement (SPAM) offset and the mechanism
 open until a |+⟩/|−⟩ control and a readout-assignment measurement. The Q80/Q102 run
 established Q102's detuning and could not see a residual of that size. See
-[Fixed Point Shadow](FIXED_POINT_SHADOW.md).
+[Fixed Point Shadow](hardware/FIXED_POINT_SHADOW.md).
 
 ### 6.5 Coherence Density Insights
 CΨ measures something distinct from entanglement. A product state can have a larger basis-fixed CΨ value than GHZ.

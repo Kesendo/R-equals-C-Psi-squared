@@ -1133,7 +1133,7 @@ public class TheodoliteTests
     [Fact]
     public void In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y()
     {
-        // The reality window (experiments/REALITY_WINDOW_HARDWARE_PREDICTION.md §7, Read on the cube): a compiled
+        // The reality window (experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md §7, Read on the cube): a compiled
         // circuit puts its damping between gates, i.e. in a turned frame. Rotated("Y") carries the site by 1 - iX,
         // which is sqrt(2) times the quarter-turn about X (sx), the jump by M J M^dagger = 2 sx J sx^dagger, so the
         // transfer matrix is four times that of the sx frame at the same rate. The damping's one arrow follows the

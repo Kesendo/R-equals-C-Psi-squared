@@ -100,7 +100,7 @@ omitting F130's, and did not know that the census's first column is a committed 
   the five laws' arithmetic. No proof holds any of the five laws' arithmetic under a BOND
   detuning of the comb.
 - **[`experiments/`](.)**, including the null results and the prior flights.
-  [IBM_F129_RAMSEY_FRINGE](IBM_F129_RAMSEY_FRINGE.md) flew the n = 9 pair on 2026-07-15 (Confirmation
+  [IBM_F129_RAMSEY_FRINGE](hardware/IBM_F129_RAMSEY_FRINGE.md) flew the n = 9 pair on 2026-07-15 (Confirmation
   24, below) with single-qubit Z-detuning and ZZ as its perturbations: F129's levels detuned by fields,
   at the flown pair only. The nearest bond detuning of a collision object is F130's, not one of the
   five: `f130_time_domain_decoupling.py` gate G4, *"the broken comb: a defect bond (delta = 0.15) destroys
@@ -460,7 +460,7 @@ The
   (the velocity's magnitude, and the doubled angle), F75 (the sign), F123 (the Re-side sibling in the
   move), F130 (the nearest bond detuning of a collision object).
 - Hardware: Confirmation 24, `f129_standing_fringe_kingston_july2026`
-  ([IBM_F129_RAMSEY_FRINGE](IBM_F129_RAMSEY_FRINGE.md)), the n = 9 pair on the comb.
+  ([IBM_F129_RAMSEY_FRINGE](hardware/IBM_F129_RAMSEY_FRINGE.md)), the n = 9 pair on the comb.
 - Typed: `CollisionGapOddOrdersClaim` (`compute/RCPsiSquared.Core/Symmetry/`), which is the typed home of
   this page's census and recomputes it in ℤ[ζ_2n] at inspect time, and `CrackedRingExactCurveClaim`
   (same directory, node *the velocity at the chain end is F65's comb, signed*) for the road itself;

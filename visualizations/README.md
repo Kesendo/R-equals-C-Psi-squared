@@ -200,7 +200,7 @@ x³ + x = ½     where x = e^{-t*/T₂}
 Solution: x ≈ 0.4239,  t*/T₂ ≈ 0.858
 ```
 
-This is the pure dephasing limit (T₁ → ∞). For finite T₁, the generalized equation shifts the crossing; see [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md).
+This is the pure dephasing limit (T₁ → ∞). For finite T₁, the generalized equation shifts the crossing; see [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md).
 
 ### How it was computed
 
@@ -255,7 +255,7 @@ An Aer control reproduces the ideal model's arithmetic at t*/T₂=0.858. That
 checks one path through the analysis; it does not prove all hardware/model
 differences are physical rather than preparation, readout, fit, or code effects.
 
-Full experiment documentation: [IBM Quantum Tomography](../experiments/IBM_QUANTUM_TOMOGRAPHY.md)
+Full experiment documentation: [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)
 
 ---
 

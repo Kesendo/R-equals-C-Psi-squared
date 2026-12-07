@@ -2,8 +2,8 @@
 
     python drive_frame_freeze.py ibm_marrakesh | ibm_kingston | ibm_fez
 
-Pre-registrations: experiments/DRIVE_FRAME_HARDWARE_PREDICTION.md (arms A, RO, the forest; sections 3 and 6) and, on
-Marrakesh and Kingston, experiments/X3_WINDOW_HARDWARE_PREDICTION.md (arms B and Q; sections 3 and 6).
+Pre-registrations: experiments/hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md (arms A, RO, the forest; sections 3 and 6) and, on
+Marrakesh and Kingston, experiments/hardware/X3_WINDOW_HARDWARE_PREDICTION.md (arms B and Q; sections 3 and 6).
 
 The path is chosen by the rule of section 3 of the drive-frame page: the preferred path (Marrakesh [4, 5, 6], Kingston
 [43, 56, 63]) whenever its three qubits and two bonds pass the guards of section 6 (the properties' ages recorded and

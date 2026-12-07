@@ -48,7 +48,7 @@ public sealed class F87TrichotomyClassification : Claim
     public F87TrichotomyClassification()
         : base("F87 Pauli-pair trichotomy: truly / soft / hard via F1 residual",
                Tier.Tier1Derived,
-               "docs/ANALYTICAL_FORMULAS.md F87 + experiments/V_EFFECT_FINE_STRUCTURE.md + experiments/MARRAKESH_THREE_LAYERS.md")
+               "docs/ANALYTICAL_FORMULAS.md F87 + experiments/V_EFFECT_FINE_STRUCTURE.md + experiments/hardware/MARRAKESH_THREE_LAYERS.md")
     { }
 
     public override string DisplayName => "F87: Pauli-pair trichotomy (truly / soft / hard)";

@@ -89,7 +89,7 @@ second-order rates of the same blind dyads this residue is built on.
 `experiments/`, including null results and prior hardware flights, returned
 the owning preparation and physical maps, the separate N=4 readout problem
 in [Route-B virtual readout](../../experiments/ROUTE_B_N4_VIRTUAL_READOUT.md),
-and the [price-pair flight](../../experiments/PRICE_PAIR_HARDWARE_PREDICTION.md).
+and the [price-pair flight](../../experiments/hardware/PRICE_PAIR_HARDWARE_PREDICTION.md).
 Neither that sweep nor searches of both `simulations/framework/confirmations.py`
 and `compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs` returned
 a hardware confirmation of this N=7 readout. Their price-pair and F120 flights

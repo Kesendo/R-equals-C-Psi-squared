@@ -2590,7 +2590,7 @@ def verify_final_five_repairs():
             ("Q_label=1.5→2.5", "canonical Q_Lindblad=3→5",
              "populations supply no Q*, critical-damping, or EP certificate"),
             ("two hardware-confirmed handovers",)),
-        "experiments/GAMMA0_IS_ALWAYS_THERE.md": (
+        "experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md": (
             ("finite-grid transfer-overshoot bracket", "not locate a critical point",
              "does not by itself identify a single local Z-dephasing coefficient"),
             ("reading the carrier off its only lever", "threshold is γ₀, read off",
@@ -2614,18 +2614,18 @@ def verify_final_five_repairs():
             ("chosen repository model point", "not a hardware calibration",
              "finite-grid population-overshoot change"),
             ("canonical hardware operating point", "hardware dephasing rate")),
-        "experiments/CONCENTRATOR_AB_MECHANISM_TEST.md": (
+        "experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md": (
             ("illustrative default", "named hardware records do not calibrate it"),
             ("critical damping exactly", "hardware-confirmed")),
         "docs/outbound/SELECTIVE_DECOUPLING_SELECTION_RULE.md": (
             ("illustrative carrier default", "not a hardware measurement"),
             ("hardware-measured carrier rate",)),
-        "experiments/CORNER_BEAT_HARDWARE_PREDICTION.md": (
+        "experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md": (
             ("illustrative model point", "gamma_book_enforcement_boundary",
              "remaining legacy/future-ingestion schema boundary"),
             ("canonical hardware regime", "canonical hardware-anchored point",
              "gamma_book_enforced_nowhere")),
-        "experiments/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md": (
+        "experiments/hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md": (
             ("no dedicated `absorption_rung_ladder` arc exists",
              "gamma_book_enforcement_boundary", "not registered anywhere"),
             ("gamma_book_enforced_nowhere",
@@ -2703,9 +2703,9 @@ def verify_final_five_repairs():
             ("gamma_book_enforcement_boundary", "corner_beat"),
         "docs/Q_BELONGS_TO_NO_SUBSTANCE.md":
             ("gamma_book_enforcement_boundary",),
-        "experiments/CORNER_BEAT_HARDWARE_PREDICTION.md":
+        "experiments/hardware/CORNER_BEAT_HARDWARE_PREDICTION.md":
             ("gamma_book_enforcement_boundary",),
-        "experiments/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md":
+        "experiments/hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md":
             ("gamma_book_enforcement_boundary",),
         "simulations/flight/README.md":
             ("gamma_book_enforcement_boundary", "corner_beat"),
