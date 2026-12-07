@@ -24,7 +24,7 @@ verification is named as future work. Our exact laws hold for every number of si
 they can serve as such a check. This page holds the direction and its first two tests. Both
 went against the simple version of the idea, and one question is left open.
 
-## The gap, as the field states it
+## The gap, as the trade states it
 
 - Eisert et al., *Quantum certification and benchmarking* (Nat. Rev. Phys. 2020, arXiv:1910.06343): certifying
   a device through its parts rests on the assumption that no new errors arise when moving out of the regime that
@@ -132,7 +132,7 @@ e⁻⁶ ≈ 0.0025 after one step and 9 · 10⁻²⁷ after ten. A full-weight s
 sites, so as a check at the sizes where checks are needed it carries no signal. What does not shrink is a
 predicted zero: from |0⟩^⊗L every string with an odd number of X and Y letters stays zero, and an error that
 breaks that symmetry can move a few-site string away from zero by an amount that does not depend on L. Such a
-symmetry is what the field's symmetry verification measures and projects on (Bonet-Monroig et al., PRA 2018,
+symmetry is what the trade's symmetry verification measures and projects on (Bonet-Monroig et al., PRA 2018,
 arXiv:1807.10050), and the repo has read such zeros on hardware ([Marrakesh, three
 layers](../MARRAKESH_THREE_LAYERS.md): at most 0.022, 0.098 and 0.062 for its three Hamiltonians, the 0.098 a
 predicted zero that fired at 6.3σ, its cause not read). A predicted zero misses every error that keeps its symmetry.
