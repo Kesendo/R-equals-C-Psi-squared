@@ -278,8 +278,12 @@ T_0^{(X)} = Σ_j X_j ⊗ I_{rest} = 2 S_x
 
 T_0^{(Y)} = Σ_j Y_j ⊗ I_{rest} = 2 S_y
 
-These are the well-known SU(2) conserved quantities. They commute with any
-SU(2)-invariant Hamiltonian.
+These are the well-known SU(2) conserved quantities (conserved by H: they
+commute with any SU(2)-invariant Hamiltonian). Z-dephasing breaks SU(2) as
+a symmetry of L ([Degeneracy Hunt](../../experiments/spectral/DEGENERACY_HUNT.md)
+§3); these two then remain exact modes at −2γ, and with S_z conserved the
+total-spin vector follows the Bloch equations of a single spin
+([Spin Translated](../quantum/SPIN_TRANSLATED.md) §4).
 
 ### c = 1: Single-Z-dressed transverse spin
 

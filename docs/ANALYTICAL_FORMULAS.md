@@ -742,7 +742,9 @@ both the active Pauli type (X or Y) and the Z-count c. The 2N operators
 are linearly independent (disjoint Pauli string support).
 
 Special cases:
-- T_0^{(X)} = 2*S_x, T_0^{(Y)} = 2*S_y (global SU(2) generators)
+- T_0^{(X)} = 2*S_x, T_0^{(Y)} = 2*S_y (global SU(2) generators; under the dephasing, which
+  breaks SU(2) as a symmetry of L, they remain exact modes at -2*gamma:
+  [Degeneracy Hunt](../experiments/spectral/DEGENERACY_HUNT.md) §3, [Spin Translated](quantum/SPIN_TRANSLATED.md) §4)
 - T_{N-1}^{(a)} = Sum_j sigma_a^{(j)} x Z_{all others} (Jordan-Wigner-type)
 
 **Upper bound status (2026-05-17 correction):** the original proof's
