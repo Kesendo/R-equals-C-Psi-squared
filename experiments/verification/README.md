@@ -162,8 +162,11 @@ qubit, applied as one layer per step, keeps the total spin on the Bloch equation
 the deviation grows as L while the shot noise grows at most as √L ([the total spin as a
 check](THE_TOTAL_SPIN_AS_A_CHECK.md), in simulation up to six qubits). For such noise it reads the device as
 uncoupled qubits would and does not see whether the coupling was simulated right; noise that is not one uniform
-layer can bend its form. Whether a pairing read from few-site
-observables, or something else, passes it is not known.
+layer can bend its form. In simulation up to 32 sites, one-site readings of the coherence between the vacuum
+and one excitation see a uniform error of the hopping, read alone, with a deviation that keeps its size once the
+chain is longer than a reach the light sets, and a local error only within that reach ([the same
+page](THE_TOTAL_SPIN_AS_A_CHECK.md#the-coherence-of-one-excitation)); whether a
+pairing read from few-site observables passes it is not known.
 
 ## Also in this area
 

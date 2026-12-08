@@ -5,13 +5,15 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
 dynamics under the sum); those three import [`total_spin_model.py`](../../simulations/verification/total_spin_model.py).
 [`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py) (noise after each gate: the layer rule
-and whether its bend can be seen, seconds) stands alone.
+and whether its bend can be seen, seconds) and
+[`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
+excitation, about twenty seconds) stand alone.
 
 <!-- STAGE 0 SWEEP RECORD (2026-12-07 and 2026-12-08; two scouts, the pointers below read at the source)
 
@@ -53,6 +55,21 @@ OpenArcs registry: the total-spin ladder S⁻P_m on the −2γ line at residual 
 Brickwork and idle qubits, searched across docs/ and experiments/: PROOF_ZETA2_ANTI_PROTECTION and
 PROOF_MIRROR_ORDER_SORTING read a symmetry that commutes with the noiseless brickwork step, layer by layer, the
 nearest object to the layer rule and not the same one; nothing on noise placed with the gates.
+The coherence of one excitation: THE_CRACKED_BELL near :24 (the (0,1) block, phi(t) = e^(-2 gamma t) e^(-i H t)
+phi(0)), F152 (its generator), CORNER_BEAT_HARDWARE_PREDICTION near :261 (on Heisenberg the graph Laplacian),
+F153 (the blocks with no excitation on one side lie in one plane for any number-conserving H; F152's closure holds
+at every Delta, its Laplacian form at the isotropic point), the live inspect root blockspectrum,
+VacuumBlockReductionClaim (Diagnostics), the OpenArcs arc site_resolved_vacuum_block; docs/THE_GREY_GLASS.md (rooms
+at one light value; near :115 its two flights on the block and "a grey block of more than one cell with the hopping
+at work under equal light has not been flown") and docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md (the room's images
+in the blocks with more excitations); MirrorWorld greyroom 4 certifies the room of the block (1, 0) at height 1 as
+the whole block, on the XY chain its run mode builds. PROOF_BLOCK_CPSI_QUARTER Theorem 2 (the bound p0 p1 <= 1/4)
+and IBM_BLOCK_CPSI_SATURATION (the block at N = 2, no Hamiltonian, flown). IBM_CONCENTRATOR_RELOADED with
+CONCENTRATOR_OPTICS (this start and readout flown on one site, light unequal by design; uniform light shifts the real
+part only) and CHIRAL_MIRROR_HARDWARE_PREDICTION near :38 (the same coherence with e^(-2 gamma t), unflown).
+Adjacency: THE_DECODER_AND_THE_FRONT and COUPLING_DEFECT_WALK_TIME_STEP with MirrorWorld WalkTime read the same walk
+of one excitation in its populations, where the light is not one number; the overview page's "The law tried" holds
+the outside family (Suri, Saied and Venturelli; van Caspel and Gritsev). Nothing reads the coherence as a check.
 Claim graph and Diagnostics: F50WeightOneDegeneracyPi2Inheritance; SodiumChainWitness.IzTotalIsEigenoperator
 (n = 2); QuadrupolarGenerator, the exact spin-I relaxation generator.
 docs/GLOSSARY.md, docs/SYMMETRY_FAMILY_INVENTORY.md: searched for total spin and the uniform weight-one mode;
@@ -283,6 +300,70 @@ check reads as a frequency error, and a spread between the qubits, which bends t
 simulator that prints the formula passes it. Against an inaccurate simulator it is a scaling test of its rates,
 frequencies and axes; against a dishonest one, of the kind the overview page names from Liu et al., it is none.
 
+## The coherence of one excitation
+
+The transverse sum is blind to errors that commute with the total spin, under noise that keeps its form (above).
+[The grey glass](../../docs/THE_GREY_GLASS.md) says where the light passes whole while the coupling moves
+something: on a subspace the Hamiltonian keeps and the light charges with one number. Start from |+⟩ on one site
+and |0⟩ on every other. On the cube the coherence |1_j⟩⟨vac| between the excitation on site j and the vacuum is
+|1⟩⟨0| on site j beside |0⟩⟨0| on every other site, the strings X_j and Y_j dressed with I and Z: one X or Y letter
+each, height 1, one light 2γ. A bond's XX + YY carries it to the neighbour at height 1, and ZZ adds a phase. Under equal
+light every block with no excitation on one side lies in one plane for any Hamiltonian that keeps the number of excitations
+([F153](../../docs/ANALYTICAL_FORMULAS.md#f153)), so the n coherences evolve as e^(−2γt) e^(−i(H₁ − E₀)t), H₁ the
+coupling read on one excitation and E₀ the vacuum's energy, the block whose generator
+[F152](../../docs/ANALYTICAL_FORMULAS.md#f152) gives (the graph Laplacian at the isotropic point); step by step the
+same holds in the Trotter circuit, whose gates keep the number of excitations, with the light one number per step.
+Z light, T₁ and the gates keep the state on the vacuum and one excitation, so ⟨X_j⟩ and ⟨Y_j⟩ read the coherences,
+in the same two bases as the transverse sum. This start and this readout have flown: [concentrator
+reloaded](../hardware/IBM_CONCENTRATOR_RELOADED.md) read them on one site of a five-qubit chain, with programmed
+light that differs between the sites by design, for a contrast of sites and not as a check; [the chiral mirror
+prediction](../hardware/CHIRAL_MIRROR_HARDWARE_PREDICTION.md) writes the same coherence with its factor e^(−2γt).
+
+[`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) runs it on an open
+chain of isotropic Heisenberg bonds started at its end (θ = 0.25, light 0.1 per step, the loss each coherence pays,
+twenty steps, 10⁴ shots per basis; device dephasing and Z phases are given the same way, T₁ as the excitation's loss), exactly in the n + 1 dimensions of the vacuum and one excitation, which meet the full density matrix at
+n = 4 below 5 · 10⁻¹⁶. The largest deviation from the programmed run over steps, sites and the two bases, in units
+of the shot noise, noise-free, and at n = 32 the same with one common rate and one common phase per step fitted
+freely:
+
+| error | n = 4 | n = 12 | n = 32 | n = 32, rate and phase freed |
+|---|---|---|---|---|
+| the hopping 5 % strong on every bond, ZZ kept | 6.38 | 5.37 | 5.37 | 3.99 |
+| every bond 5 % strong | 9.58 | 8.44 | 8.44 | 4.35 |
+| the ZZ part 5 % strong on every bond | 10.10 | 9.54 | 9.54 | 1.71 |
+| bond (2,3) 5 % strong | 4.01 | 1.84 | 1.84 | 1.57 |
+| the middle bond 5 % strong | 3.73 | 1.35 | 0.35 | 0.29 |
+| device Z phase 0.01 per step on every site | 3.05 | 2.05 | 1.98 | 0.00 |
+| device dephasing 0.01 per step on every site | 2.83 | 1.95 | 1.92 | 0.00 |
+| device dephasing 0.005 to 0.02 per step, one draw per n | 3.84 | 2.76 | 2.18 | 0.43 |
+| T₁ 0.01 per step on every site | 1.47 | 1.01 | 0.99 | 0.00 |
+
+A common rate and a common phase commute with the motion inside the block, so noise of the kinds read here (dephasing, a Z
+phase, T₁) that is the same on every site, applied as one layer per step, goes to zero once they are freed. The hopping error is what they cannot absorb
+(3.99 at n = 32; no share was computed for the freed column); the ZZ error leaves 1.71 on this open chain started at its end. Local errors fade with their
+distance from the start, at a reach the light sets, about ten sites here: bond (2,3) keeps 1.84 from n = 6 on,
+below the level noise alone reaches, and the middle bond falls from 3.73 at n = 4 to 0.35 at n = 32. So, with the programmed rate and phase, in this one
+setting and up to n = 32, a uniform error of the hopping keeps its size once the chain is longer than the reach (5.37
+from n = 12 on), which is the overview page's criterion. For a local error the
+deviation does not shrink within the reach of a start, but the largest value over all sites gathers sites without
+signal: for bond (2,3) the share of runs with unit noise crossing the level noise alone crosses in 5 % of the runs
+falls from 54 % at n = 6 to 14 % at n = 32, as that level rises from 3.70 to 4.11. These shares assume noise
+independent from site to site, while one setting reads every site from the same shots. Dephasing that differs from
+site to site bends the coherences. X flips, over-rotations, leakage and readout errors, which take the state off
+the vacuum and one excitation, were not read here.
+
+The price: the coherences carry one excitation, and Σ_j |⟨1_j|ρ|vac⟩|² ≤ p₀p₁ ≤ 1/4, p₀ and p₁ the weights of the
+vacuum and of one excitation (Theorem 2 of [the block coherence bound](../../docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md)),
+so the signal does not grow with n as the transverse sum's does. Whether some reading at one light height both
+grows with n and sees the coupling is not known. The law of one excitation is computable at any size: the reading
+checks the couplings a simulator compiles, not the many-body dynamics they produce. The two starts need the same
+readout and complement each other: the transverse sum grows with n and is blind to errors that commute with the
+total spin, the coherence of one excitation sees a uniform error of the hopping at a size that does not shrink past its
+reach. The
+grey glass notes that a grey block of more than one cell with the hopping at work under equal light has not been
+flown; with the programmed light equal on every site, this reading would fly it, seen through the device's own
+light, which differs between the qubits.
+
 ## With the spin
 
 The sodium nucleus, spin 3/2, sits on two qubits, |00⟩ the level m = +3/2. Its quadrupolar relaxation, Redfield
@@ -395,4 +476,8 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 - Device noise of the size the overview page's Kingston counts show, a phase of 0.075 to 0.13 per step of that
   circuit and different from qubit to qubit: whether it can be seen, read above for a few draws at n = 4 and 6 with
   one Kingston step taken as one model step, is open, and so are other programmed rates and a device.
-- No hardware run with programmed light; Test 1's Kingston counts hold the transverse sum without it (above).
+- For the coherence of one excitation: starts along a chain longer than its reach, or a test restricted to the reach,
+  for local errors; errors that take the state off the vacuum and one excitation.
+- No hardware run with programmed light on the transverse sum; Test 1's Kingston counts hold it without (above).
+  The coherence of one excitation flew in concentrator reloaded with light unequal by design; with equal light it has
+  not flown.
