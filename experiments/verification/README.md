@@ -154,12 +154,21 @@ spin ½ (¹H, ¹³C, ³¹P), whose relaxation is not quadrupolar (dipolar, or ch
 
 A law whose signal does not shrink with the number of sites. The test: on a chain of L sites under local noise,
 the deviation that an error the law is meant to see produces, measured in units of the shot noise at a fixed
-number of shots, does not shrink as L grows. Full-weight strings fail it, their signal falling as
-e^(−t Σ_l 1/T₂,l); predicted zeros of few-site strings can pass it and are already in use, blind to errors that keep
-their symmetry. Whether a rate, a pairing read from few-site observables, or
-something else passes it is not known.
+number of shots, does not shrink as L grows. Full-weight strings fail it, their signal falling as e^(−t Σ_l
+1/T₂,l); predicted zeros of few-site strings can pass it and are already in use, blind to errors that keep their
+symmetry. A rate passes it for a class of errors: under Z-dephasing at one rate on every site the transverse total
+spin of an isotropic Heisenberg chain decays as one exponential at every size, the same one-qubit noise on every
+qubit, applied as one layer per step, keeps the total spin on the Bloch equations of a single spin and changes only their parameters, and from a start whose sums grow as L
+the deviation grows as L while the shot noise grows at most as √L ([the total spin as a
+check](THE_TOTAL_SPIN_AS_A_CHECK.md), in simulation up to six qubits). For such noise it reads the device as
+uncoupled qubits would and does not see whether the coupling was simulated right; noise that is not one uniform
+layer can bend its form. Whether a pairing read from few-site
+observables, or something else, passes it is not known.
 
 ## Also in this area
 
 - [The measured generator](THE_MEASURED_GENERATOR.md): our instruments read a published
   Lindblad tomography of two transmons.
+- [The total spin as a check](THE_TOTAL_SPIN_AS_A_CHECK.md): a rate whose signal, for the same noise on every
+  qubit applied as one layer per step, does not shrink with the chain, read in simulation, and the sodium nucleus, whose encoding can bend its
+  form.
