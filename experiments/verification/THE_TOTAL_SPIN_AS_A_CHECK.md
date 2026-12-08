@@ -5,7 +5,7 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -13,7 +13,9 @@ dynamics under the sum); those three import [`total_spin_model.py`](../../simula
 [`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py) (noise after each gate: the layer rule
 and whether its bend can be seen, seconds) and
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
-excitation, about twenty seconds) stand alone.
+excitation, about twenty seconds) stand alone;
+[`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py) reads the stored
+counts of concentrator reloaded's arm without a sink.
 
 <!-- STAGE 0 SWEEP RECORD (2026-12-07 and 2026-12-08; two scouts, the pointers below read at the source)
 
@@ -66,7 +68,7 @@ in the blocks with more excitations); MirrorWorld greyroom 4 certifies the room 
 the whole block, on the XY chain its run mode builds. PROOF_BLOCK_CPSI_QUARTER Theorem 2 (the bound p0 p1 <= 1/4)
 and IBM_BLOCK_CPSI_SATURATION (the block at N = 2, no Hamiltonian, flown). IBM_CONCENTRATOR_RELOADED with
 CONCENTRATOR_OPTICS (this start and readout flown on one site, light unequal by design; uniform light shifts the real
-part only) and CHIRAL_MIRROR_HARDWARE_PREDICTION near :38 (the same coherence with e^(-2 gamma t), unflown).
+part only; its hardware JSON copied from the external pipeline to data/ibm_concentrator_reloaded_july2026/) and CHIRAL_MIRROR_HARDWARE_PREDICTION near :38 (the same coherence with e^(-2 gamma t), unflown).
 Adjacency: THE_DECODER_AND_THE_FRONT and COUPLING_DEFECT_WALK_TIME_STEP with MirrorWorld WalkTime read the same walk
 of one excitation in its populations, where the light is not one number; the overview page's "The law tried" holds
 the outside family (Suri, Saied and Venturelli; van Caspel and Gritsev). Nothing reads the coherence as a check.
@@ -318,6 +320,13 @@ in the same two bases as the transverse sum. This start and this readout have fl
 reloaded](../hardware/IBM_CONCENTRATOR_RELOADED.md) read them on one site of a five-qubit chain, with programmed
 light that differs between the sites by design, for a contrast of sites and not as a check; [the chiral mirror
 prediction](../hardware/CHIRAL_MIRROR_HARDWARE_PREDICTION.md) writes the same coherence with its factor e^(−2γt).
+That flight's arm without a sink, a Heisenberg chain of five, stored every other qubit read in Z, and read again
+([`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py)) its step as run
+leaves the vacuum and one excitation. The programmed circuit allows at most one of the four other sites to be
+excited in a shot; two or more read 1 in 0.95 % of the shots at step 1 and 12.2 % at step 8, where the readout
+errors alone give 0.04 % and 0.7 %. Read with the readout corrected, their excitation reaches 0.64 by step 8,
+against 0.40 programmed and above the one half the start holds. Which process carries the state out, coherent,
+incoherent or leaked, the counts do not say.
 
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) runs it on an open
 chain of isotropic Heisenberg bonds started at its end (θ = 0.25, light 0.1 per step, the loss each coherence pays,
