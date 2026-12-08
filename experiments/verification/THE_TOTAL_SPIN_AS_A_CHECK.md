@@ -5,11 +5,13 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
-dynamics under the sum); all three import [`total_spin_model.py`](../../simulations/verification/total_spin_model.py).
+dynamics under the sum); those three import [`total_spin_model.py`](../../simulations/verification/total_spin_model.py).
+[`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py) (noise after each gate: the layer rule
+and whether its bend can be seen, seconds) stands alone.
 
 <!-- STAGE 0 SWEEP RECORD (2026-12-07 and 2026-12-08; two scouts, the pointers below read at the source)
 
@@ -48,6 +50,9 @@ names conserved excitation in its reading; absorption_theorem_ratio_torino (one 
 fits to one decay); price_pair_locality_marrakesh_july2026 measured the locality of dephasing covariances
 on a device, the covariances this page's check is blind to.
 OpenArcs registry: the total-spin ladder S⁻P_m on the −2γ line at residual exactly 0 (near :5049).
+Brickwork and idle qubits, searched across docs/ and experiments/: PROOF_ZETA2_ANTI_PROTECTION and
+PROOF_MIRROR_ORDER_SORTING read a symmetry that commutes with the noiseless brickwork step, layer by layer, the
+nearest object to the layer rule and not the same one; nothing on noise placed with the gates.
 Claim graph and Diagnostics: F50WeightOneDegeneracyPi2Inheritance; SodiumChainWitness.IzTotalIsEigenoperator
 (n = 2); QuadrupolarGenerator, the exact spin-I relaxation generator.
 docs/GLOSSARY.md, docs/SYMMETRY_FAMILY_INVENTORY.md: searched for total spin and the uniform weight-one mode;
@@ -215,10 +220,41 @@ term that commutes with every rotation (on any number of sites) plus a uniform f
 commutator maps the rotations' generators among themselves respects their commutators, every such map of the generators is that of
 a rotation, and so the Hamiltonian is a uniform field up to such a term. The form can bend where the noise differs between qubits at some point of the step, even
 when every qubit receives the same in total: the next bond gate then meets two qubits whose weight-one
-coefficients differ, and it carries aX₁ + bX₂ into two-site strings unless a = b or the gate is a swap. On a ring of four, each qubit in two
+coefficients differ, and it carries aX₁ + bX₂ into two-site strings unless a = b or the gate is a swap or the identity. On a ring of four with the gates one after another, each qubit in two
 bonds, the programmed light applied after each bond gate on that gate's two qubits at half the rate leaves 2.6 ·
-10⁻³ per step off (S_x, S_y, S_z, 1), and device dephasing at 0.01 so placed 5 · 10⁻⁵, against 10⁻¹⁵ for either as
-one layer. It bends where a coherent error is not a uniform field plus a term that commutes with every rotation
+10⁻³ per step off (S_x, S_y, S_z, 1), and device dephasing at 0.01 per qubit and step so placed (0.005 after each gate) 5 · 10⁻⁵, against 10⁻¹⁵ for either as
+one layer. For one-qubit noise placed with the gates, the form is kept when every qubit receives the same channel over the
+step and the two qubits of each bond gate receive the same composed channel, order included, from that gate to the
+end of the step
+([`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py)): walked backward through the step,
+each gate then meets two qubits whose X, Y and Z have become the same combinations with the same constant, and an
+isotropic bond commutes
+with the pair's total spin. Every case read in which it fails bends. A brickwork step on a ring of four or six, each
+qubit in one gate per layer, keeps the form to 10⁻¹⁵ with dephasing, T₁, a Z rotation or an X over-rotation after
+each gate, and with the programmed light itself after each gate at half its rate. A chain of four, whose end qubits stand
+idle in every second layer, bends (5 · 10⁻⁴ per step with dephasing at 0.01 after each gate and noiseless idle
+qubits, the end qubits receiving less over the step), and keeps the form (10⁻¹⁵) when the idle qubits receive what
+a gate gives or when the end qubits receive their missing dose in the first layer, after their gate; a ring of three with one gate per
+layer bends (6 · 10⁻⁵) unless its idle qubit receives the same. Gate noise that differs from gate to gate (factors
+0.5 to 1.5) bends the brickwork ring (3 · 10⁻⁴), and so does noise on two qubits at once (a coherent two-qubit
+rotation e^(−0.01i Z⊗Z) after each gate, 3 · 10⁻²).
+
+Where the rule holds the coupling is hidden again: walked backward, every gate meets an operator it commutes with and
+does nothing to it, so the mean of the sum is what uncoupled qubits give (on the brickwork ring of four the mean and
+the variance agree with the gates removed to 3 · 10⁻¹⁴).
+
+Whether a bend can be seen at 10⁴ shots over 60 steps depends on the start and on the draw, and is not settled here.
+Three bends were read at n = 4 and 6: dephasing at 0.05 after each gate times factors 0.5 to 1.5 on the brickwork
+ring, the chain with noiseless idle qubits at the same dephasing, and a Z phase of 0.075 to 0.13 per step differing
+between the qubits (one step of that circuit taken as one step of the model, dt = 0.05 at 2γ = 1). From |+⟩ and
+|+i⟩ on alternate sites the programmed law reads them at 6 to 104 in units of the shot noise, mostly as the shift
+of rate and frequency. From |+⟩ and |−⟩ on alternate sites (n even) every sum is zero, and so is the law's
+prediction for every error that keeps the form and adds no constant term, and for T₁ alone, whose constant term
+stays on S_z (T₁ beside an X over-rotation tilts it into the sum). Nothing is fitted there. With unit noise added at n = 4, five draws
+of the gate factors on the brickwork ring stay at the 5 % of runs that noise alone crosses; the phase spread crosses in 15 % to 100 % of the runs over five draws of the phases, in 12 % to 100 % for one
+of them over four draws of the couplings, and in 8 % to 40 % with its sign turned.
+
+It bends where a coherent error is not a uniform field plus a term that commutes with every rotation
 (the stray ZZ above), and where noise is correlated in some other ways than the covariances of
 the next paragraph: collective amplitude damping D[Σ_k σ⁻_k] at 0.01 leaves 8 · 10⁻⁴ off the span, though it keeps
 every operator symmetric under exchanging the sites, so the coupling stays hidden under it; Pauli-string jumps
@@ -346,8 +382,8 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 ## Open
 
-- Noise inside the compiled gates; how much the noise between them bends the form on a device, where it is not
-  one layer per step (above); readout assignment and preparation errors, which the programmed amplitude would read
+- Noise inside the compiled gates (the layer rule above reads noise after them); the bends of noise placed with the
+  gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
   as decoherence; a noisy readout rotation for the transverse sum; the cost on
   a device (each site read in two bases).
 - Device noise during real exchange in the sodium chain, from starts the coupling moves (the qubit chain's table
@@ -357,5 +393,6 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 - Under a shared gradient ([the sodium chain](../nmr/THE_SODIUM_CHAIN.md#a-shared-gradient), correlated quadrupolar
   relaxation of two nuclei), whether I_z,tot and I_x,tot still follow one exponential.
 - Device noise of the size the overview page's Kingston counts show, a phase of 0.075 to 0.13 per step of that
-  circuit and different from qubit to qubit, far above the uniform 0.005 simulated here.
+  circuit and different from qubit to qubit: whether it can be seen, read above for a few draws at n = 4 and 6 with
+  one Kingston step taken as one model step, is open, and so are other programmed rates and a device.
 - No hardware run with programmed light; Test 1's Kingston counts hold the transverse sum without it (above).
