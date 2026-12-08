@@ -12,8 +12,14 @@ history in Section 1 is the standard account's own record, cited from the
 primary papers and the standard histories (this repository has never worked
 on the electron and does not start here); the algebra in Section 4 is the
 repository's own Tier 1 material, the F4 mode count (Clebsch-Gordan, live at
-`inspect`), the ring-N4 Casimir lock, and the measured verdict that
-Z-dephasing does not conserve total spin, each marked with its owner;
+`inspect`), the ring-N4 Casimir lock, the measured verdict that
+Z-dephasing does not conserve total spin, and the modes the total spin
+leaves under uniform Z-dephasing (F50's weight-one modes, the total
+transverse spin among them, and the letter-count sums of the Degeneracy Palindrome's lower
+bound, through the uniform law's Lemma A1), each marked with its owner;
+the split of S² into a conserved part and a −4γ mode and the Bloch
+equations for the total spin, also in Section 4, are this entry's own
+derivation;
 Section 7 reports the sideways ladder's measured multiplet run, typed as a
 Tier 1 candidate, with its fences kept; the readings in Section 5 are readings and labeled.
 **Date:** August 9, 2026
@@ -60,9 +66,19 @@ texts, and neither word has an entry of its own; the
 substrate everywhere, defined nowhere under either name. [The
 F-registry](../ANALYTICAL_FORMULAS.md) and [docs/proofs/](../proofs/)
 returned real spin work: the F4 mode count (Tier 1), the ring-N4 Casimir
-lock (Tier 1 derived), the F145 seed triplet. The experiments returned the
+lock (Tier 1 derived), the F145 seed triplet, and F50, whose c = 0 pair
+is the total transverse spin 2S_x, 2S_y as an exact −2γ eigenmode under
+uniform Z-dephasing. The experiments returned the
 entry's spine, the [Degeneracy Hunt](../../experiments/spectral/DEGENERACY_HUNT.md)
-verdict that Z-dephasing does not conserve total spin. The open-arcs
+verdict that Z-dephasing does not conserve total spin, and in the same
+section the trace SU(2) leaves in the commutant, its orbit sums exact
+eigenvectors of the dephasing. Checked for adjacency against F50: all 2N
+of F50's operators are weight-one letter-multiset sums, the c = 0 pair being the
+total transverse spin, and the join is already written in the [Degeneracy
+Palindrome](../../experiments/spectral/DEGENERACY_PALINDROME.md)'s lower
+bound at every k, through [the uniform law](../proofs/PROOF_UNIFORM_LAW.md)'s
+Lemma A1, which the Hunt reaches through that document; the Hunt and F50
+do not cite each other directly. The open-arcs
 registry returned `sideways_spin_ladder`, a live multiplet measurement from
 August 2026. The hardware Confirmations returned two-level language only,
 never a claim about angular momentum, and [Caught
@@ -334,6 +350,55 @@ machinery runs (F4 above), and the reduction statement is about what a
 nonzero held-letter channel conserves, not about the Hamiltonian, which
 remains rotation-blind throughout.
 
+**The lost turns stay in the dynamics as modes.** Losing the symmetry
+does not remove the total-spin components that generate the turns. Under
+uniform Z-dephasing the total transverse spin, Σ_j X_j = 2S_x and Σ_j
+Y_j = 2S_y, are exact eigenmodes of the Liouvillian with the real
+eigenvalue −2γ, for the isotropic Heisenberg coupling at any bond
+strengths on any graph: the sum, not any single X_j, commutes with H,
+and each of its Pauli strings carries one X or Y letter, and each X or Y
+letter costs 2γ under the dephasing. These two are the Z-free members of
+the weight-one modes of the registry's
+[F50](../ANALYTICAL_FORMULAS.md#f50), in its proven lower bound
+([proof](../proofs/PROOF_WEIGHT1_DEGENERACY.md#the-2n-conserved-operators-explicitly));
+this entry uses only that they exist, not F50's count of them.
+Everything built from the total spin alone splits into modes of this
+kind. Such an operator is unchanged when the sites are permuted, so it
+is a combination of sums of Pauli strings with one letter content, one
+sum per letter count (n_X, n_Y, n_Z), a point of the [letter
+cube](../THE_ONE_SQUARE.md); every such sum commutes with every
+isotropic Heisenberg H, and one with w letters X or Y is an exact mode
+at −2wγ: the [Degeneracy
+Palindrome](../../experiments/spectral/DEGENERACY_PALINDROME.md#a-lower-bound-at-every-k-and-the-chains-commutant-counts)
+shows it in its lower bound at every XY-weight, through Lemma A1 of [the
+uniform law](../proofs/PROOF_UNIFORM_LAW.md), whose orbit sums span the
+same operators, and names its weight-one sums as the operators of F50's
+proof (it prints this rate beside the one in its own γ convention). The
+Degeneracy Hunt says it in its own words directly after the verdict
+quoted above: SU(2) is excluded as a symmetry of L, and "Its trace
+survives in the commutant", among the operators that commute with H. The
+square sorts the same way: S² = S_z² + (S_x² + S_y²), where S_z² is
+conserved and S_x² + S_y² − N/2, half the sum of all X_iX_j and Y_iY_j
+with i < j, is an exact mode at −4γ. So the light sorts every quantity
+built from the total spin alone by its count of X and Y letters,
+conserving the part with none, a function of S_z, and charging 2γ per X
+or Y letter. S_z is conserved because the turns about z commute with H
+and with every jump Z_k, a strong symmetry in Buča and Prosen's sense
+([KMS Detailed Balance](../KMS_DETAILED_BALANCE.md) states the two
+kinds), while the spine's flip X^⊗N turns each jump into −Z_k and so
+leaves the dissipator unchanged without commuting with the jumps, a weak
+symmetry, whose own operator X^⊗N is no conserved quantity but a mode at
+−2Nγ: the indifference to +z and −z lives in the Liouvillian, and the
+sign of ⟨S_z⟩ remains where the start put it. For the vector the modes
+give, in this entry's own derivation, the Bloch equations of a single
+spin: ⟨S⟩ follows them from every initial state, the transverse part
+decaying at 2γ and the part along z not at all, whatever the isotropic
+coupling does inside; a uniform field along z adds the precession, the
+eigenmodes then being S_x ± iS_y at the same real part. What the spin
+keeps under the held letter, in the sense of this section, is still the
+z part alone; the transverse part of ⟨S⟩ is not kept, it remains in the
+dynamics as a mode that decays at one rate.
+
 ---
 
 ## 5. The readings (labeled as readings)
@@ -392,7 +457,9 @@ unjustified constant).
 Three symbol collisions, same treatment. S is an operator where it
 carries a dot or a square and a quantum number otherwise (the ring
 proof's own rule, stated at the opening of its Section 2 and inherited
-here). J is the
+here), with one addition of this entry's: S with a component index, S_x,
+S_y, S_z, is an operator, ⟨S⟩ its expectation, and S_z set equal to a
+number names an eigenvalue on a state. J is the
 coupling knob everywhere in this house and the total-spin quantum number
 in this entry's Section 4; where both appear, the sentence says which.
 And the word "lowering" itself crosses a seam at the door: in
