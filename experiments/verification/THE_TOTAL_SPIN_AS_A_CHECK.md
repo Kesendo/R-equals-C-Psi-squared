@@ -5,13 +5,15 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁ inside the compiled gates at four to eight qubits and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
 dynamics under the sum); those three import [`total_spin_model.py`](../../simulations/verification/total_spin_model.py).
 [`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py) (noise after each gate: the layer rule
-and whether its bend can be seen, seconds) and
+and whether its bend can be seen, seconds),
+[`total_spin_compiled_gates.py`](../../simulations/verification/total_spin_compiled_gates.py) (T₁ and static
+crosstalk inside the compiled gates, about twenty seconds; Qiskit's transpiler) and
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
 excitation, about twenty seconds) stand alone;
 [`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py) reads the stored
@@ -58,7 +60,9 @@ on a device, the covariances this page's check is blind to.
 OpenArcs registry: the total-spin ladder S⁻P_m on the −2γ line at residual exactly 0 (near :5049).
 Brickwork and idle qubits, searched across docs/ and experiments/: PROOF_ZETA2_ANTI_PROTECTION and
 PROOF_MIRROR_ORDER_SORTING read a symmetry that commutes with the noiseless brickwork step, layer by layer, the
-nearest object to the layer rule and not the same one; nothing on noise placed with the gates.
+nearest object to the layer rule and not the same one; experiments/mirror/THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md
+reads where noise sits around the gates for F119's identity, and near :193 T1 alone leaking through the sx pulses of
+the native placement (1.3·10⁻⁴ and 7.1·10⁻⁵), not for a sum's form (noise inside the gates: below).
 The coherence of one excitation: THE_CRACKED_BELL near :24 (the (0,1) block, phi(t) = e^(-2 gamma t) e^(-i H t)
 phi(0)), F152 (its generator), CORNER_BEAT_HARDWARE_PREDICTION near :261 (on Heisenberg the graph Laplacian),
 F153 (the blocks with no excitation on one side lie in one plane for any number-conserving H; F152's closure holds
@@ -120,6 +124,45 @@ its appendices: symmetry decay learned for mitigation of a closed simulation, we
 arXiv:2601.05952 (v1 9 January 2026), HTML v1 read in part: total magnetization of a Heisenberg model as the target
 of a mitigated closed simulation, not a check; not cited. IUPAC Gold Book M03681 on magnetic equivalence, only
 through a search excerpt (the page refused the fetch); the body names the term and cites no source for it.
+Inside the compiled gates (2026-12-09; one scout and two review rounds, the pointers read at the source):
+docs/ANALYTICAL_FORMULAS.md F120 (T₁'s pump, D[σ⁻](I) = +Z, typed as MomentTowerPumpChannelClaim in
+compute/RCPsiSquared.Core/Symmetry) and experiments/hardware/F81_VIOLATION_HARDWARE_BRIDGE.md (the identity's
+velocity, the affine constant a = z∞/T₁) are where the constant comes from; F82 and F84 read the T₁ correction to the
+palindrome as a norm, whose Π²-antisymmetric content is the entry (Z, I) F120 names, and docs/proofs/
+PROOF_F82_T1_DISSIPATOR_CORRECTION.md near :183 reads σ⁻ in a turned frame as where a compiled circuit puts the
+damping. MirrorWorld LetterCube holds the damping as two lights and the arrow I → Z (LetterCubeTests,
+Damping_Is_A_Height_And_One_Arrow), and TheodoliteTests In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y
+the carried arrow; REALITY_WINDOW_HARDWARE_PREDICTION §7 reads on the cube the arrow carried by an
+sx as I → Y, the trace feeding the odd letter at 1/T₁, and a Z letter, one leg of a ZZ, as a Y field inside an sx
+frame; its replay (§4) spreads static ZZ through finite 36 ns sx pulses and decay through all time, where the script
+here puts each sx moment's crosstalk in one lump and damps after each timed gate. DRIVE_FRAME_HARDWARE_PREDICTION
+joins Z_N_PARTNERSHIP's bleed-through, the zn_mirror README's h_y_eff and REALITY_WINDOW §7 as one transverse letter
+in a drive frame, and records ZZ of −3.9 kHz on a chip near :172, the size used here. The framework's f82 and f84
+diagnostics compute norms, its f120_moment_tower diagnostic the pump slope at I/d; its propagate_with_hardware_noise workflow carries the damping in the logical frame,
+with no gates. README Test 1 reads, without deriving it, that damping inside the compiled gates breaks the zero of
+⟨Y⁵⟩ where dephasing keeps it. Pairs of preparations: F120's first hardware reading (an X flip, |0⟩ and |1⟩);
+experiments/mirror/Z_N_PARTNERSHIP.md with simulations/framework/workflows/zn_mirror.py and fw.Confirmations
+marrakesh_transverse_y_field_detection (a start and its Z^⊗n image, the sum of the two readings as the page's detector of what breaks Z^⊗n, which its
+model has T₁ keep, near :118; the flight in data/ibm_zn_mirror_april2026 and the Confirmation read 0.182 as a
+largest violation over Pauli strings against a clean-stack floor below 10⁻³ that names no frame, the floor this
+page's constant bears on);
+X3_WINDOW_HARDWARE_PREDICTION §3 replays such a sign twin on a compile and finds that comparing signs of single-site
+readings does not sort coherent letters from damping and readout, and leaves open near :215 what incoherent gate errors
+inside the compiled circuit do to its window's mean; RECORD_PARITY_HARDWARE_PREDICTION near :1455 reads a
+half-difference over a control qubit's two states. Decoupling has flown as X-X (CONCENTRATOR_AB_MECHANISM_TEST,
+README Test 1's decoupling arms). docs/CAUGHT_ERRORS.md: the 2026-12-09 entry on the departure from the one-excitation room records a
+ring bracket of unital noise only, which missed T₁ inside the compiled bond. OpenArcs, the glossary and the
+Diagnostics witnesses: nothing on noise inside compiled gates. PRICE_PAIR reads its ZZ by a fingerprint and then by a
+conditional Ramsey (its run 4, the −3.9 kHz DRIVE_FRAME quotes); no store reads ZZ on gated against idle bonds.
+compute/RCPsiSquared.Diagnostics/F87/F87OpenQuestions.cs holds an open offset in Δ⟨X₀Z₂⟩, read by XX+YY, which
+Z + T1 on the circuit's Trotter step moves by at most 0.014, and MARRAKESH_THREE_LAYERS near :180 names a floor from noise inside the compiled frames;
+both adjacent, neither read here. Adjacency: this page's constant is REALITY_WINDOW §7's arrow carried by the frames, read on a sum, and the
+breaking of the turn by Z^⊗n that the F82 proof's rule and F61's letter rule give for a single jump whose letters
+mix that parity. docs/proofs/PROOF_PARITY_SELECTION_RULE.md near :205 to :213 and the typed
+F61BitAParityPi2Inheritance (Core/Symmetry) say that amplitude damping keeps the n_XY grading and that on hardware
+the selection rule survives T₁ and T₂; that holds for damping between the gates, and a pointer there to this
+reading is a change of its own; the body cites both, F120, the F82 proof and the Z^⊗N partnership's pair. Whether the
+broken zero in README Test 1's null model comes from the same arrow is not read; README Test 1 points here.
 -->
 
 **What this is about.** The page on [checking open dynamics](README.md) asks for a law whose signal does not
@@ -286,14 +329,62 @@ Where the rule holds the coupling is hidden again: walked backward, every gate m
 does nothing to it, so the mean of the sum is what uncoupled qubits give (on the brickwork ring of four the mean and
 the variance agree with the gates removed to 3 · 10⁻¹⁴).
 
+Inside the compiled gates the layer rule does not reach: it walks the step backward through whole isotropic bonds,
+and inside a bond the noise meets single terms, which do not all commute with the pair's total spin. [`total_spin_compiled_gates.py`](../../simulations/verification/total_spin_compiled_gates.py)
+compiles each bond of the brickwork ring (θ = 0.25, no field) into three native rzz, one per term XX, YY and ZZ, each after
+single-qubit basis changes (Qiskit at optimization level 1; 68 ns per rzz, the fractional rzz's length on a
+transpiled schedule in RECORD_PARITY, and 32 ns per sx, assumed, where the reality window's replay uses 36 ns; rz virtual;
+600 ns per step), and reads one step, with the light keeping e^(−0.1) of each transverse letter per step, on the operators. T₁ of 200 µs after
+each timed gate gives the transverse sums a constant term, on X_tot 3.6 · 10⁻³ at n = 4, 5.4 · 10⁻³ at n = 6 and
+7.2 · 10⁻³ at n = 8 (0.90 · 10⁻³ per site and step), on Y_tot 0.79 · 10⁻³ per site and step, beside a residual of
+3 · 10⁻⁴ off (S_x, S_y, S_z, 1) at each n; pure dephasing in its place gives no constant (10⁻¹⁶), though it bends
+Y_tot (residual 5.9 · 10⁻⁴) and gives X_tot and Y_tot different factors. The constant is
+T₁'s pump D[σ⁻](I) = +Z ([F120](../../docs/ANALYTICAL_FORMULAS.md), the identity's velocity of
+[the F81 bridge](../hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)) carried by the basis changes onto a transverse
+letter (on the letter cube the damping is two lights and the arrow I → Z): in the frames of the XX and YY terms
+the arrow points onto X and, with weight cos 2θ, the XX term before it having turned the frame, onto Y, which is
+why the constant on Y_tot is about 0.88 times that on X_tot; the trace feeds it for as long as the frame holds, the cube's reading of an sx frame in [the
+reality window's §7](../hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md) and σ⁻ seen in a turned frame in [the F82
+proof](../../docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md). σ⁻ keeps conjugation by Z^⊗n (the turn by Z^⊗N of [the three
+turns](../../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md#the-three-turns)), its two letters being odd under it; in
+such a frame its letters mix even and odd, and a single jump with such a mixed pair breaks the turn (the F82
+proof's rule for other dissipators; F61's letter rule), so the trace, even under the turn, feeds the sums, which
+are odd. The grading so broken is the n_XY parity of [the parity selection
+rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md), which damping keeps between the gates. The start
+|+⟩, |−⟩ on alternate sites, whose sums the law puts at zero (below), reads the constant: 2.6 · 10⁻² in ΣX after
+twelve steps at n = 4 and 5.2 · 10⁻² at n = 8, with T₁ at 200 µs and the light as above (their size in units of
+the shot noise is not read here).
+
+Half the difference of the sums from a start and from its image under Z^⊗n (|+⟩, |+i⟩ against |−⟩, |−i⟩), the
+same circuit run twice, holds none of the constant: the two starts share the part that conjugation by Z^⊗n keeps (the even part) and have
+opposite odd parts, so by linearity half the difference is what the circuit makes of the odd part alone, and the
+constant, fed from the trace, is gone with everything else fed from the even part. What T₁ does to the odd part
+stays. With an X flip in place of Z^⊗n the same move is F120's first hardware reading, which took the pump as the
+half-sum and the decay rate as the half-difference of the slopes from the |0⟩ and |1⟩ preparations. The pair itself,
+a start and its Z^⊗n image, is that of [the Z^⊗N partnership](../mirror/Z_N_PARTNERSHIP.md). Read as a dose response, in which the device's own rate drops out (the
+rate λ fitted to steps 0, 2, …, 12 at light 0 and at 0.1 per step, and λ(0.1) − λ(0) − 0.1), T₁
+inside the gates moves λ(0.1) − λ(0) − 0.1 by −1.1 · 10⁻³ at n = 4 and 6 from the start alone and by 2 · 10⁻⁶ or less
+from half the difference.
+
+Static ZZ crosstalk acting through the step bends the law less than the same angle as one layer at the end of the
+step. In the script the crosstalk of each moment acts after that moment's gates, that of an sx moment as one lump in
+the frame of the rzz that follows. On the bonds gated in a layer it then keeps the law exactly (residual 10⁻¹⁵):
+both qubits take the same single-qubit gates, so in the programmed frame it is XX, then YY, then ZZ for 100 ns
+each, which commute with the bond's three terms, an isotropic coupling added to the bond. The residual comes
+from the ring bonds not gated in that layer. At 4 kHz (H = (2π · 4 kHz / 4) Z_aZ_b) the residual off (S_x, S_y, S_z, 1) is 1.4 to
+2.5 · 10⁻³ per step at n = 4 and 6, against 1.1 · 10⁻² for the same angle as one layer at the end of the step,
+and the dose response (from |+⟩, |+i⟩ alone, no T₁) moves by 2 · 10⁻⁵ or less against 2.0 · 10⁻⁴; at 16 kHz the residual is 5.7 · 10⁻³ to
+1.0 · 10⁻² against 4.3 · 10⁻², and the dose response moves by 7 · 10⁻⁵ at n = 4 and 6 against 3.7 · 10⁻³ at n = 4 and 2.5 · 10⁻³ at n = 6.
+
 Whether a bend can be seen at 10⁴ shots over 60 steps depends on the start and on the draw, and is not settled here.
 Three bends were read at n = 4 and 6: dephasing at 0.05 after each gate times factors 0.5 to 1.5 on the brickwork
 ring, the chain with noiseless idle qubits at the same dephasing, and a Z phase of 0.075 to 0.13 per step differing
 between the qubits (one step of that circuit taken as one step of the model, dt = 0.05 at 2γ = 1). From |+⟩ and
 |+i⟩ on alternate sites the programmed law reads them at 6 to 104 in units of the shot noise, mostly as the shift
 of rate and frequency. From |+⟩ and |−⟩ on alternate sites (n even) every sum is zero, and so is the law's
-prediction for every error that keeps the form and adds no constant term, and for T₁ alone, whose constant term
-stays on S_z (T₁ beside an X over-rotation tilts it into the sum). Nothing is fitted there. With unit noise added at n = 4, five draws
+prediction for every error that keeps the form and adds no constant term, and for T₁ alone after the gates, whose
+constant term stays on S_z (T₁ beside an X over-rotation tilts it into the sum; T₁ inside the compiled gates puts
+a constant there through the frames, above). Nothing is fitted there. With unit noise added at n = 4, five draws
 of the gate factors on the brickwork ring stay at the 5 % of runs that noise alone crosses; the phase spread crosses in 15 % to 100 % of the runs over five draws of the phases, in 12 % to 100 % for one
 of them over four draws of the couplings, and in 8 % to 40 % with its sign turned.
 
@@ -537,7 +628,10 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 ## Open
 
-- For the transverse sum, noise inside the compiled gates (the layer rule above reads noise after them); the bends of noise placed with the
+- For the transverse sum, noise inside the compiled gates other than T₁ and static crosstalk, other compilations
+  than three native rzz, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
+  durations a device serves on the day, and whether the virtual rz that prepares a start's Z^⊗n image changes the
+  coherent errors of the gates after it; the bends of noise placed with the
   gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
   as decoherence; a noisy readout rotation for the transverse sum; the cost on
   a device (each site read in two bases).

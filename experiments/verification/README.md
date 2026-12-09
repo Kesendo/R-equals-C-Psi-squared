@@ -92,7 +92,9 @@ Trotter gates with local noise between them ⟨Y⁵⟩ = 0 at every step for any
   with thermal relaxation at the T₁ and T₂ of chain [50, 51, 58, 71, 72] after every gate and idle (240 cz at step
   10) gives |⟨Y⁵⟩| below 5 · 10⁻⁷ at every step, and 10⁻¹⁶ with T₁ removed. The law above covers noise between
   the Trotter gates, not inside the compiled ones; that dephasing inside them keeps the zero while damping does
-  not is read here, not derived. A rotation rz(−0.12) on
+  not is read here, not derived (a related reading, not this one: [the total spin as a
+  check](THE_TOTAL_SPIN_AS_A_CHECK.md) finds T₁ inside compiled gates feeding a constant into the transverse sum,
+  from T₁'s pump of [F120](../../docs/ANALYTICAL_FORMULAS.md)). A rotation rz(−0.12) on
   every qubit after every step, injected into the same model, gives −0.377 at step 10, so the null can fire. This
   excludes Markovian relaxation at those durations on a generic layout, not Kingston's actual schedule, and the
   chain [109, …, 105] of runs 1 and 2 was not modelled
