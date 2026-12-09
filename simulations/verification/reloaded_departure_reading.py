@@ -19,7 +19,7 @@ Part 2, the circuit rebuilt with noise from the 'before' snapshot alone, nothing
 each CZ at the reported error r (parameter 4r/3), one-qubit depolarizing on each sx and x at the reported error
 (parameter 2r), and T1, T2 relaxation over each step on every qubit (a step taken as 24 CZ of 68 ns, the length
 the calibration gives, and 19 sx of 32 ns, the 38 sx taken two in parallel and the length assumed; T2 capped at
-2 T1). IBM's CZ error is an average gate error from randomized benchmarking of each edge in isolation; the job ran
+2 T1). The CZ error is the one the backend serves (whether IBM benchmarks it alone or in a layer is not read here); the job ran
 with the sampler's defaults, no dynamical decoupling and no twirling. Readout ideal, compared with the corrected counts: the share with two or more of
 the four other sites excited, the excitation per site, two pairs, and the phase of the payload's coherence.
 Part 3, the share with two or more at steps 1 and 8 under other noise: the CZ and sx errors halved and doubled
