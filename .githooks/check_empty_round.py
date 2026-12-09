@@ -54,7 +54,9 @@ def main() -> int:
         print(f"REMINDER (non-blocking): {added} added lines staged on claim-surface "
               f"({len(hits)} file(s), e.g. {hits[0]}).")
         print("  Has an EMPTY session attacked THIS state? Post-fix states count as new work.")
-        print("  -> skill: rcpsi-superpowers:becoming-your-own-outside")
+        print("  Did the round carry the CUBE LENS (one reader on the instruments first:")
+        print("  LetterCube, Theodolite, Sextant, cube_letters.py; the WHY before the numbers)?")
+        print("  -> skill: rcpsi-superpowers:becoming-your-own-outside (invoke it, step 3)")
     return 0
 
 
