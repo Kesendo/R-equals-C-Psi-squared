@@ -210,11 +210,23 @@ parity-even. In general, any jump operator whose Pauli components share
 one n_XY parity preserves the grading; with uniform amplitude damping
 added, the off-parity-block norm of L is exactly zero
 ([`simulations/mirror/direct_sum_scope_probe.py`](../../simulations/mirror/direct_sum_scope_probe.py)).
-On hardware the selection rule therefore survives T₁ + T₂ noise. What
+In a circuit each jump, and each static term such as a detuning or a ZZ
+coupling, acts as the gates before it carry it into the logical frame.
+Where those gates commute with Z^⊗N, as whole Trotter factors
+exp(−iθ P⊗P) do, T₁ and T₂ keep the grading as they do in the generator.
+Native gates need not: an sx pulse carries σ₋ to letters of both
+parities and a static Z to an odd letter, and the circuit can then mix
+the two sectors. The rule for a jump in such a frame is the
+[F82 proof's](PROOF_F82_T1_DISSIPATOR_CORRECTION.md), read under the
+turn by Z^⊗N (the paragraph after its four readings);
+[the total spin as a check](../../experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md)
+reads T₁'s share through its pump of the identity, and
+[the reality window's §7](../../experiments/hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)
+reads such carried letters on the letter cube for a window of its own. What
 T₁ erodes is the Π palindrome (a damping channel has a fixed arrow of
-time; closed-form residuals in F82/F84), and what would break the rule
-itself is a coherent transverse-field leak (an odd-n_XY Hamiltonian
-term). On the sector side T₁ breaks the finer U(1) excitation-number
+time; closed-form residuals in F82/F84), and what breaks the rule in the
+generator itself can only be an odd-n_XY Hamiltonian term (a coherent
+transverse-field leak) or a jump whose letters mix the parity. On the sector side T₁ breaks the finer U(1) excitation-number
 grading (σ₋ changes excitation number; see
 [PROOF_ASYMPTOTIC_SECTOR_PROJECTION](PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md)),
 of which this rule's n_XY parity is the Hamming-parity shadow that

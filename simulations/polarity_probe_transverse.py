@@ -7,7 +7,8 @@ the L-bound entry point instead.
 
 Construction: H = J*(XX+YY+ZZ chain) + h_y * sum_l Y_l at N=3. The transverse
 Y field breaks Z(x)N-mirror (zn_mirror_diagnostic detects this) and is the
-canonical hardware-relevant "leakage" signal (Marrakesh h_y_eff=0.05).
+canonical hardware-relevant "leakage" signal (h_y = 0.05 is the field the Z⊗N mirror flight
+was read as, which the strings that flight measured do not support).
 
 Predicted by the Hermitian-conjugate argument in reflections/POLARITY_COORDINATES.md:
 single-site Pauli terms still give Hermitian H, so balance should hold.

@@ -114,40 +114,17 @@ def main(json_path):
     print(f"  Max violation (over all 15 Pauli strings):  {max_viol:.6f}")
     print(f"  RMS violation (over all 15 Pauli strings):  {rms_viol:.6f}")
 
-    # Effective transverse-field estimate (linear scaling, both hypotheses)
+    # The April prediction's linear scalings do not apply to these strings
     print()
-    print("=== Effective transverse-field estimate ===\n")
-    print("Linear scalings from framework (see zn_mirror_hardware_prediction.py):")
-    print("  max_viol(h_x) ≈ 0.085 · h_x  (single-X bit_b-even, weak coupling)")
-    print("  max_viol(h_y) ≈ 3.5 · h_y    (single-Y bit_b-odd, ~40× stronger)")
-    print()
-    h_x_est = max_viol / 0.085
-    h_y_est = max_viol / 3.5
-    print(f"  Hypothesis A (purely h_x): |h_x_eff| ≈ {h_x_est:.4f}")
-    print(f"  Hypothesis B (purely h_y): |h_y_eff| ≈ {h_y_est:.4f}")
-    print()
-    print("  Which is more plausible? Y-Z-mixing structure of the worst-violating")
-    print("  Pauli strings (e.g. Y,Z and Z,Y both broken implies Y-axis rotation)")
-    print("  usually points to h_y rather than h_x.")
-    print()
-    if max_viol < 0.02:
-        print("  Verdict: max_viol < 0.02 — consistent with NO transverse-field "
-              "(or below readout-noise floor at 4096 shots).")
-    elif max_viol < 0.05:
-        print(f"  Verdict: max_viol ∈ [0.02, 0.05] — weak signal. Either small "
-              f"h_y_eff ≈ {h_y_est:.4f}, or shot-noise/readout asymmetry. "
-              f"Cross-check with more shots if budget allows.")
-    elif h_y_est < 0.5 and h_x_est > 0.5:
-        print(f"  Verdict: max_viol = {max_viol:.4f} → likely effective h_y_eff ≈ "
-              f"{h_y_est:.4f} (h_x_eff ≈ {h_x_est:.4f} would be unrealistically large).")
-        worst = rows_sorted[0][0]
-        print(f"           Worst Pauli string: {worst}.")
-    else:
-        print(f"  Verdict: max_viol = {max_viol:.4f} → significant transverse-field. "
-              f"h_x_eff ≈ {h_x_est:.4f} OR h_y_eff ≈ {h_y_est:.4f} "
-              f"(inspect worst-Pauli structure to disambiguate).")
-        worst = rows_sorted[0][0]
-        print(f"           Worst Pauli string: {worst}.")
+    print("=== Against the April prediction's model ===\n")
+    print("  Its scalings (0.085·h_x, 3.5·h_y) are maxima over all 64 strings at t = 1, the h_y")
+    print("  one on Z,I and I,Z, where this flight read 0.026 and 0.021. At t = 0.8, on the 15 measured")
+    print("  strings a static Y field in the logical frame leaves Z,Z, Y,Z, Y,Y and Z,Y")
+    print("  exactly partnered (X⊗N keeps the chain and the dephasing and turns the field),")
+    print("  and an X field lights them only at 0.002 for h_x = 0.05")
+    print("  (simulations/zn_mirror_compiled_noise.py). No field is estimated here.")
+    worst = rows_sorted[0][0]
+    print(f"  Worst Pauli string: {worst}.")
 
     # Diagnostic via the framework cockpit method (3-qubit version requires full ρ)
     print()

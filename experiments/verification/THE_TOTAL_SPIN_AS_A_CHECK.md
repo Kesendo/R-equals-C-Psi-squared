@@ -136,16 +136,20 @@ the carried arrow; REALITY_WINDOW_HARDWARE_PREDICTION §7 reads on the cube the 
 sx as I → Y, the trace feeding the odd letter at 1/T₁, and a Z letter, one leg of a ZZ, as a Y field inside an sx
 frame; its replay (§4) spreads static ZZ through finite 36 ns sx pulses and decay through all time, where the script
 here puts each sx moment's crosstalk in one lump and damps after each timed gate. DRIVE_FRAME_HARDWARE_PREDICTION
-joins Z_N_PARTNERSHIP's bleed-through, the zn_mirror README's h_y_eff and REALITY_WINDOW §7 as one transverse letter
+joins Z_N_PARTNERSHIP's bleed-through, the zn_mirror README's reading and REALITY_WINDOW §7 as one transverse letter
 in a drive frame, and records ZZ of −3.9 kHz on a chip near :172, the size used here. The framework's f82 and f84
 diagnostics compute norms, its f120_moment_tower diagnostic the pump slope at I/d; its propagate_with_hardware_noise workflow carries the damping in the logical frame,
 with no gates. README Test 1 reads, without deriving it, that damping inside the compiled gates breaks the zero of
 ⟨Y⁵⟩ where dephasing keeps it. Pairs of preparations: F120's first hardware reading (an X flip, |0⟩ and |1⟩);
 experiments/mirror/Z_N_PARTNERSHIP.md with simulations/framework/workflows/zn_mirror.py and fw.Confirmations
 marrakesh_transverse_y_field_detection (a start and its Z^⊗n image, the sum of the two readings as the page's detector of what breaks Z^⊗n, which its
-model has T₁ keep, near :118; the flight in data/ibm_zn_mirror_april2026 and the Confirmation read 0.182 as a
-largest violation over Pauli strings against a clean-stack floor below 10⁻³ that names no frame, the floor this
-page's constant bears on);
+model has T₁ keep, near :122; the flight in data/ibm_zn_mirror_april2026 and the Confirmation read 0.182 as a
+largest violation over Pauli strings against a clean-stack floor below 10⁻³; that README and the partnership page's
+hardware section read simulations/zn_mirror_compiled_noise.py, which puts T₁ in the flight's recompiled circuit at
+3 to 5 · 10⁻³ on Z,Z, pure dephasing between the gates at nothing (2.5 · 10⁻⁴ during the sx pulses), static ZZ of
+−3.9 kHz at 2 to 7 · 10⁻³ and a detuning of 10 kHz on q0 at 6 · 10⁻², and leave unread which term gives the reading;
+the script prints the circuit's 2.34 µs, 0.0135 of the shortest T₁, the kind of budget REALITY_WINDOW §7 near :643
+sets for its window);
 X3_WINDOW_HARDWARE_PREDICTION §3 replays such a sign twin on a compile and finds that comparing signs of single-site
 readings does not sort coherent letters from damping and readout, and leaves open near :215 what incoherent gate errors
 inside the compiled circuit do to its window's mean; RECORD_PARITY_HARDWARE_PREDICTION near :1455 reads a
@@ -158,10 +162,12 @@ compute/RCPsiSquared.Diagnostics/F87/F87OpenQuestions.cs holds an open offset in
 Z + T1 on the circuit's Trotter step moves by at most 0.014, and MARRAKESH_THREE_LAYERS near :180 names a floor from noise inside the compiled frames;
 both adjacent, neither read here. Adjacency: this page's constant is REALITY_WINDOW §7's arrow carried by the frames, read on a sum, and the
 breaking of the turn by Z^⊗n that the F82 proof's rule and F61's letter rule give for a single jump whose letters
-mix that parity. docs/proofs/PROOF_PARITY_SELECTION_RULE.md near :205 to :213 and the typed
-F61BitAParityPi2Inheritance (Core/Symmetry) say that amplitude damping keeps the n_XY grading and that on hardware
-the selection rule survives T₁ and T₂; that holds for damping between the gates, and a pointer there to this
-reading is a change of its own; the body cites both, F120, the F82 proof and the Z^⊗N partnership's pair. Whether the
+mix that parity. docs/proofs/PROOF_PARITY_SELECTION_RULE.md near :205 to :225 and the typed
+F61BitAParityPi2Inheritance (Core/Symmetry) say that amplitude damping keeps the n_XY grading of the generator; the
+proof adds that in a circuit the noise keeps it where the gates before it commute with Z^⊗N and that native gates
+can carry its letters across the parity, pointing to the F82 proof's rule under the turn by Z^⊗N, here and to REALITY_WINDOW §7; the typed
+claim, about the generator alone, carries no such pointer; the body cites both, F120, the F82 proof and the Z^⊗N
+partnership's pair. Whether the
 broken zero in README Test 1's null model comes from the same arrow is not read; README Test 1 points here.
 -->
 
@@ -350,7 +356,7 @@ turns](../../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md#the-three-turns)), its t
 such a frame its letters mix even and odd, and a single jump with such a mixed pair breaks the turn (the F82
 proof's rule for other dissipators; F61's letter rule), so the trace, even under the turn, feeds the sums, which
 are odd. The grading so broken is the n_XY parity of [the parity selection
-rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md), which damping keeps between the gates. The start
+rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md), which damping keeps in the generator. The start
 |+⟩, |−⟩ on alternate sites, whose sums the law puts at zero (below), reads the constant: 2.6 · 10⁻² in ΣX after
 twelve steps at n = 4 and 5.2 · 10⁻² at n = 8, with T₁ at 200 µs and the light as above (their size in units of
 the shot noise is not read here).

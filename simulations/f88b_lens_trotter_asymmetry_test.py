@@ -10,8 +10,9 @@ Trotter error is large and order-dependent; soft H = XY+YX commutes on each bond
 and in that swapped pair. Answer from the run: yes, hard at n=3 is 0.270.
 
 Test: simulate the same |+−+⟩ evolution under each of truly / soft / hard with
-different Trotter step counts (3, 5, 10, 30, 100, ∞), with the same hardware-
-calibrated baseline (γ_Z=0.1, h_y=0.05, γ_T1=0.046). Trotter is first-order
+different Trotter step counts (3, 5, 10, 30, 100, ∞), with the same baseline
+(γ_Z=0.1, h_y=0.05, γ_T1=0.046; the h_y is the field the Z⊗N mirror flight was
+read as, which the strings that flight measured do not support). Trotter is first-order
 split-operator: per step Δt = t/n_trotter, apply each H-term unitary in sequence
 then apply the continuous dissipator over Δt.
 

@@ -11,9 +11,9 @@ docs/outbound/: parked; NOISE_ASYMMETRY_SYMMETRY_SCALAR.md proposes a symmetry s
 hypotheses/, docs/GLOSSARY.md: nothing on checking a simulation; the glossary defines Colouring.
 docs/CAUGHT_ERRORS.md: the entry recording that a colouring certifies pairing while its absence proves nothing; nothing on this page's objects otherwise.
 OpenArcs registry: colouring arcs, all theory; no arc on checking a simulation or on correlated noise.
-fw.Confirmations: 24 entries, none a check of a simulation; marrakesh_transverse_y_field_detection reads a coherent single-qubit field, adjacent to Test 1's rotation.
+fw.Confirmations: 24 entries, none a check of a simulation; marrakesh_transverse_y_field_detection reads a broken Z⊗N mirror whose term it does not name, adjacent to Test 1's rotation.
 Claim graph and Diagnostics: colouring claims and witnesses are theory; CorrelatedZDephasingPriceClaim types correlated Z dephasing (MirrorWorld Atmosphere); QuadrupolarGenerator in compute/RCPsiSquared.Core/Quadrupolar is the exact spin-I relaxation generator the NMR paragraph names.
-Adjacency checked: the X3 single-string law, the colouring page's far kernel and the price pair's GHZ block are one object (full-weight strings under local noise); X3 itself notes that its colouring and the price pair do not cite each other. The Z⊗N mirror (Z_N_PARTNERSHIP.md) is blind to single-site Z detuning, which the ratio sees. Test 1's per-qubit rotation is of the kind the price pair's residual detunings, F112's Kingston reading and the Y-field confirmation met; the page cites them and does not identify the cause. The predicted zeros of Test 2 are the kind MARRAKESH_THREE_LAYERS read on hardware; cited. This page adds no join between the other results.
+Adjacency checked: the X3 single-string law, the colouring page's far kernel and the price pair's GHZ block are one object (full-weight strings under local noise); X3 itself notes that its colouring and the price pair do not cite each other. The Z⊗N mirror (Z_N_PARTNERSHIP.md) is blind to single-site Z detuning in the generator, which the ratio sees; in a compiled circuit the gates carry a detuning into terms it sees (that page's hardware section). Test 1's per-qubit rotation is of the kind the price pair's residual detunings, F112's Kingston reading and the Z⊗N mirror flight met; the page cites them and does not identify the cause. The predicted zeros of Test 2 are the kind MARRAKESH_THREE_LAYERS read on hardware; cited. This page adds no join between the other results.
 Outside: literature scouts on 2026-12-07 (abstracts and, where marked below, full texts); every outside sentence below says what the source states and where. Suri, Saied and Venturelli (arXiv:2403.00163) was found by a review round and read in full text (v2), except the end of its Appendix B; van Caspel and Gritsev (arXiv:1802.05293) was found through it and read in its abstract.
 -->
 
@@ -110,8 +110,7 @@ Trotter gates with local noise between them ⟨Y⁵⟩ = 0 at every step for any
 For a single-qubit rotation the full-weight zero is outperformed by single-qubit reads. The repo has met per-qubit
 offsets on hardware before: residual detunings of 8 to 22 kHz in the
 [price-pair campaign](../hardware/PRICE_PAIR_HARDWARE_PREDICTION.md) on Marrakesh, a per-qubit detuning the
-[F112 Kingston lens](../hardware/F112_HARDWARE_LENS_KINGSTON.md) needs, a transverse field read as the confirmation
-`marrakesh_transverse_y_field_detection`. The cause of this rotation, an idle frequency offset or a phase the
+[F112 Kingston lens](../hardware/F112_HARDWARE_LENS_KINGSTON.md) needs. The cause of this rotation, an idle frequency offset or a phase the
 gates induce, is not read.
 
 ## Test 2: a published large run, arXiv:2609.16108

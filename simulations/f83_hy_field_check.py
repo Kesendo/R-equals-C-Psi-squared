@@ -1,9 +1,10 @@
-"""F83 hardware drift: does Marrakesh's known h_y ≈ 0.05 unify the X₀Z₂ and Y-basis surprises?
+"""F83 hardware drift: would a transverse field h_y ≈ 0.05 unify the X₀Z₂ and Y-basis surprises?
 
 Background:
-  zn_mirror Hardware-Diagnostic (2026-04-29, Job d7ornigror3c73c0c6ug) found
-  Marrakesh has a transverse Y-field at the Hamiltonian level:
-    h_y_eff ≈ 0.05  (single-site Σ Y_l per qubit)
+  h_y ≈ 0.05 (single-site Σ Y_l per qubit) is the field the zn_mirror flight
+  (2026-04-29, Job d7ornigror3c73c0c6ug) was read as; the strings that flight
+  measured do not support it (the Confirmation's description). Here it is a
+  candidate, tested and rejected.
   See project memory project_zn_mirror_diagnostic and Confirmations
   entry 'marrakesh_transverse_y_field_detection'.
 
@@ -157,8 +158,8 @@ def main():
     print(f"  root-sum-square residual vs hardware (28 datapoints): {res0:.4f}")
     print()
 
-    # With zn_mirror's measured h_y_eff = 0.05
-    print("Step 2. Trotter+γ_Z=0.1 with h_y = 0.05 (zn_mirror April 29 finding):")
+    # With the zn_mirror prediction's h_y = 0.05
+    print("Step 2. Trotter+γ_Z=0.1 with h_y = 0.05 (the field the zn_mirror April 29 flight was read as):")
     print()
     pred_h05 = {cat: predict_category(terms, h_y=0.05) for cat, terms in CATEGORIES}
     res05 = total_residual(pred_h05, HW_ON_456, OBSERVABLES)
@@ -197,7 +198,7 @@ def main():
         print(f"  {h:>6.3f} {residuals[i]:>14.4f}{marker}")
     print()
     print(f"  Best h_y = {h_grid[best_idx]:.3f}, root-sum-square = {residuals[best_idx]:.4f}")
-    print(f"  zn_mirror April 29 measured: h_y_eff ≈ 0.05")
+    print(f"  zn_mirror April 29 reading: h_y ≈ 0.05 (not supported by its measured strings)")
     print()
 
     # Anchor observables

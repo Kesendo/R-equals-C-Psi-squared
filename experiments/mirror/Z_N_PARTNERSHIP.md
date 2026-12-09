@@ -1,10 +1,10 @@
 # Z⊗N-Partnership: Multi-Excitation Néel-Mirror as a Transverse-Field Diagnostic
 
-**Status:** Simulation only (Aer/numpy). Hardware sketch open. Sister-finding to K-partnership (single-excitation): different sector, different broken-by-rule.
+**Status:** Simulation (Aer/numpy); flown once, on three qubits of ibm_marrakesh (2026-04-29). Sister-finding to K-partnership (single-excitation): different sector, different broken-by-rule.
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Pipeline:** `simulations/mirror/neel_mirror_test.py`
-**See also:** [the IBM K-partnership sketch](../hardware/IBM_K_PARTNERSHIP_SKETCH.md), [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md), [gamma as signal](../gamma/GAMMA_AS_SIGNAL.md), [the CMRR break under non-uniform gamma](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md)
+**See also:** [the IBM K-partnership sketch](../hardware/IBM_K_PARTNERSHIP_SKETCH.md), [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md), [gamma as signal](../gamma/GAMMA_AS_SIGNAL.md), [the CMRR break under non-uniform gamma](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md), [the drive-frame prediction](../hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md), [the X^⊗3 window](../hardware/X3_WINDOW_HARDWARE_PREDICTION.md)
 
 ---
 
@@ -91,9 +91,9 @@ K and CMRR both read longitudinal (Z) asymmetry. Z⊗N reads transverse asymmetr
 - Off-resonant drive bleed-through
 - Single-qubit X/Y-rotation calibration error
 
-These are **calibration-side** asymmetries, distinct from the coherence-time and dephasing asymmetries that the γ-profile channels read.
+These are **calibration-side** asymmetries, distinct from the coherence-time and dephasing asymmetries that the γ-profile channels read; that holds in the generator, and in a compiled circuit the gates carry T₁, ZZ and a detuning into terms that break Z⊗N too (the hardware section below).
 
-## Hardware sketch (open)
+## Hardware sketch and its flight
 
 A minimum hardware test on IBM Heron-class:
 
@@ -103,6 +103,10 @@ A minimum hardware test on IBM Heron-class:
 - **Cost:** ~5 QPU minutes, comparable to the K-partnership run on Marrakesh.
 - **Prediction:** Z⊗N-break visible above shot-noise. Hardware ZX/ZY-crosstalk should produce |M_X(a) + M_X(b)| ≈ 10^−2 to 10^−1 (cf. simulation Test 5).
 - **Diagnostic value:** the size of |M_X(a) + M_X(b)| is a direct readout of accumulated transverse error per gate-cycle, sensitive in a way that K-partnership and γ-profile reads cannot detect.
+
+Flown on ibm_marrakesh on 2026-04-29 at N = 3 on the path [48, 49, 50], |+−+⟩ against |−+−⟩ with three Trotter steps to t = 0.8 and nine tomography bases on the two end qubits, so on the Pauli strings of those two qubits rather than on M_X: the largest violation of ⟨P⟩_b = (−1)^n_XY(P) ⟨P⟩_a over those strings is 0.182, on Z,Z ([the flight's README](../../data/ibm_zn_mirror_april2026/README.md), fw.Confirmations `marrakesh_transverse_y_field_detection`). The 0.18 predicted for a static Y field h_y = 0.05 is a maximum over all 64 strings: 0.188 on ZYZ at the flight's t = 0.8, 0.176 on Z,I and I,Z at t = 1, where the flight read 0.026 and 0.021. At t = 0.8, on the measured strings, such a field leaves Z,Z, Y,Z, Y,Y and Z,Y, the four largest readings, exactly partnered (X⊗N keeps the chain, the dephasing and both starts and turns the field), so the reading is not a static Y field in the logical frame. [The drive-frame prediction](../hardware/DRIVE_FRAME_HARDWARE_PREDICTION.md) (§2, §7) leaves a letter anchored in a drive frame unseparated on that path.
+
+The theorem above is about the generator. In a circuit each term acts as the gates before it carry it into the logical frame, and native gates need not commute with Z⊗N: an sx pulse carries σ⁻ to letters of both n_XY parities and a static Z term to an odd letter (such carried letters are read for other windows in [the total spin as a check](../verification/THE_TOTAL_SPIN_AS_A_CHECK.md) and [the reality window's §7](../hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md)). The flown circuits were not stored. Compiled again (Qiskit 2.3.0 against FakeMarrakesh, same path), each gate acting at the middle of its duration and the noise acting between gates ([`zn_mirror_compiled_noise.py`](../../simulations/zn_mirror_compiled_noise.py)), they give on Z,Z 3 to 5 · 10⁻³ from T₁ at the values the repository holds for those qubits on the flight's day; nothing from pure dephasing between the gates and 2.5 · 10⁻⁴ if it acts during the sx pulses; 2 to 7 · 10⁻³ from a static ZZ of −3.9 kHz on both bonds, the conditional shift [the price-pair runs](../hardware/PRICE_PAIR_HARDWARE_PREDICTION.md) fitted on another path of this chip in July (the low end if a cz absorbs its own bond's ZZ); and from a detuning of 10 kHz, 6 · 10⁻² on q0, 1.5 · 10⁻² on q1 and below 10⁻³ on q2, where those runs found offsets of 8 to 22 kHz. The ranges are the schedule, every gate as early or as late as it can go, and for ZZ also the cz. A readout map diagonal in Z and the same in both runs leaves Z,Z partnered. Relaxation and ZZ stay far below the 0.182; a detuning of 10 kHz on q0 gives a third of it.
 
 ## Caveats
 
@@ -115,13 +119,13 @@ A minimum hardware test on IBM Heron-class:
 
 **Establishes:**
 
-- Z⊗N is preserved by every standard ingredient of NN-Heisenberg + decoherence (T1, T2, Z-detuning), uniform or non-uniform.
+- Z⊗N is preserved by every standard ingredient of NN-Heisenberg + decoherence (T1, T2, Z-detuning) in the generator, uniform or non-uniform.
 - Z⊗N breaks first-order in the transverse-field strength.
 - Two probes (MI Z⊗N-invariant; M_X Z⊗N-anti-invariant) detect the break consistently.
 
 **Does not establish:**
 
-- Hardware visibility (no IBM run yet).
+- What breaks it on the device: which term gives the flight's 0.182 on Z,Z (above) is not read here; a static Y field in the logical frame does not.
 - A new physical phenomenon. The Z⊗N argument is a clean restatement of the trivial fact that Lindblad dynamics commute with their global symmetries; the value is in the **observability table** for hardware.
 
 ## References

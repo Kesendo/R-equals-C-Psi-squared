@@ -156,8 +156,9 @@ def lindbladian_plus_minus_plus_rho_q0q2(
     H_terms: list of (letter_a, letter_b, coeff_per_bond). The caller supplies
     the coupling explicitly per term, so this matches the F87-trichotomy convention
     (coeff=J=1.0) directly. For Heisenberg comparison, supply coeff=J/4 per XX/YY/ZZ.
-    h_y: optional transverse Y-field per site (coherent), e.g. Marrakesh-detected
-    h_y_eff = 0.05 leak (Z⊗N parity diagnostic, 2026-04-29).
+    h_y: optional transverse Y-field per site (coherent), e.g. 0.05, the field
+    the Z⊗N mirror flight (2026-04-29) was read as, which the strings that flight
+    measured do not support (Confirmation marrakesh_transverse_y_field_detection).
     gamma_t1: optional amplitude-damping rate per site, L = σ⁻ = |0⟩⟨1|.
 
     Pure unitary U = expm(-iHt) if gamma == 0 AND gamma_t1 == 0.

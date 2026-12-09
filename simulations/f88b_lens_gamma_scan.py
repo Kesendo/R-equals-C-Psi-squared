@@ -1,5 +1,6 @@
 """Parameter scan: how do (γ_Z, γ_T1) affect F88b-Lens Π²-odd/mem for the three
-F87 categories under |+−+⟩ at t=0.8 with h_y=0.05?
+F87 categories under |+−+⟩ at t=0.8 with h_y=0.05 (a model input, see the Confirmation
+marrakesh_transverse_y_field_detection)?
 
 Motivation: hard's hardware reading (0.276) sits BELOW the continuous-Lindbladian
 ideal (0.381) with the calibration-derived γ_Z=0.1, γ_T1=0.046 baseline. This scan
@@ -64,7 +65,7 @@ def lens_value(H_terms, gamma_z, gamma_t1):
 def main() -> None:
     print("F88b-Lens (γ_Z, γ_T1) parameter scan")
     print("=" * 78)
-    print(f"Setup: N=3, |+−+⟩, t={T}, h_y={H_Y} (Marrakesh 2026-04-29 detected leak)")
+    print(f"Setup: N=3, |+−+⟩, t={T}, h_y={H_Y} (the field the Z⊗N mirror flight was read as, not a measured leak)")
     print(f"Hardware targets (Marrakesh 2026-04-26):")
     print(f"  truly={HW_VALUES['truly']:.4f}  soft={HW_VALUES['soft']:.4f}  hard={HW_VALUES['hard']:.4f}")
     print()

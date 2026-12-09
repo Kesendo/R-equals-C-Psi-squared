@@ -117,12 +117,12 @@ public static class ConfirmationsRegistry
                 "h_x=0.05 → max_violation ≈ 0.004 (linear scaling 0.085·h_x); " +
                 "clean stack → max_violation < 1e-3",
             MeasuredValue:
-                "max_violation = 0.182 (worst Pauli: Z,Z), RMS = 0.087. Matches h_y=0.05 prediction exactly. h_y_eff ≈ 0.05.",
+                "max_violation = 0.182 (worst Pauli: Z,Z), RMS = 0.087.",
             HardwareData: "data/ibm_zn_mirror_april2026/zn_mirror_ibm_marrakesh_20260429_102824.json",
             ExperimentDoc: "data/ibm_zn_mirror_april2026/README.md",
             FrameworkPrimitive: "chain.zn_mirror_diagnostic + zn_mirror_state",
-            Description: "First hardware verification of the Z⊗N-Mirror diagnostic. Marrakesh shows effective transverse Y-field h_y_eff ≈ 0.05 at Hamiltonian level on path [48,49,50]. " +
-                "NOT a transverse X-field (which would give 40× smaller violation). The Y-vs-X asymmetry predicted by the framework (Y is bit_b-odd like Z-dephasing axis, mixes more strongly) is confirmed empirically.",
+            Description: "First hardware run of the Z⊗N-Mirror diagnostic, path [48,49,50]: the mirror breaks, 0.182 on Z,Z. In the model of the April prediction (continuous, logical frame) a static Y field h_y = 0.05 gives its largest violation over all 64 three-qubit strings on ZYZ (0.188) at t = 0.8, the time of the flight, and on Z,I and I,Z (0.176) at t = 1, the time of the scalings 3.5·h_y and 0.085·h_x in predicted_value, where the flight read 0.026 and 0.021. At t = 0.8, on the 15 measured strings, it gives at most 0.087 (on I,Z and Z,I) and exactly zero on Z,Z, Y,Z, Y,Y and Z,Y, the four largest readings: X⊗N keeps the chain, the dephasing and both starts and turns the field. An X field lights those four, at 0.002 for h_x = 0.05. " +
+                "So the reading is not a static Y field in the logical frame, nor an X field of that size. In the circuits compiled again, a static detuning of 10 kHz on q0 gives a third of it on Z,Z, and T1 and ZZ far less; the clean-stack prediction is a generator-level model (simulations/zn_mirror_compiled_noise.py).",
             QubitPath: new[] { 48, 49, 50 }),
 
         new Confirmation(

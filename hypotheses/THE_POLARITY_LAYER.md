@@ -25,7 +25,7 @@ docs/proofs/: PROOF_PI_FACTORS_AS_R_TIMES_D §7 (bit_a, bit_b, y_par as the char
 docs/THE_ONE_SQUARE.md: §7 the polarity cube is the letter cube read twice (bit_a = k_Z mod 2, bit_b = k_X mod 2, y_par half a sum); §8 ZZ keeps k_Z and commutes with Z dephasing; §9 σ⁻ as two transverse heights plus the arrow I to Z; §11 lists the diagonal cell of the F87 table among the things the square's diagonals are not.
 reflections/ON_THE_WAVE_RECOGNIZING_THAT_IT_IS_NOT_ALONE.md: the one-bit mirror twins are exactly the pure states on the equator.
 experiments/: ORTHOGONALITY_SELECTION_FAMILY; F89_BRANCH_LOCUS_PALINDROME and THE_FLOW_BETWEEN_TWO_SINGULARITIES (the polarity path seam).
-fw.Confirmations: marrakesh_transverse_y_field_detection (the 3.5·h_y against 0.085·h_x sensitivities are the model's; the hardware gave max violation 0.182); f83_pi2_class_signature_marrakesh (the F83 run; all four classes, truly and mixed included, sit on the Trotter+γ_Z prediction run in the circuit's Trotter order; its data/ibm_f83_signature_april2026/README.md finds truly's single-site ⟨Z⟩ below 3σ and an X^⊗3 break of 4σ on pi2_even_nontruly that calibration-scale σ⁻ does not explain).
+fw.Confirmations: marrakesh_transverse_y_field_detection (the 3.5·h_y against 0.085·h_x sensitivities are the model's, at t = 1 and as maxima over all strings; the hardware gave max violation 0.182 on Z,Z, which a static Y field in the logical frame leaves at zero); f83_pi2_class_signature_marrakesh (the F83 run; all four classes, truly and mixed included, sit on the Trotter+γ_Z prediction run in the circuit's Trotter order; its data/ibm_f83_signature_april2026/README.md finds truly's single-site ⟨Z⟩ below 3σ and an X^⊗3 break of 4σ on pi2_even_nontruly that calibration-scale σ⁻ does not explain).
 OpenArcs: zeros_connecting_structure (open); polarity_break_dephase_siblings (retired into F155).
 Typed layer: PolarityLayerOriginClaim, DissipatorAxisSelectsPolarityClaim, DissipatorResonanceLaw, YParityIndependenceAtK3 (F102).
 docs/CAUGHT_ERRORS.md: the Klein index against Π² grading entry, which names this document as the source of the conflation.
@@ -297,9 +297,10 @@ letter cube:
   k_X and k_Y and keeps k_Z, so it commutes with Z-dephasing
   ([The One Square](../docs/THE_ONE_SQUARE.md) §8).
 - **A transverse field breaks Z⊗N.** The Z⊗N-mirror diagnostic predicts a
-  violation of 3.5·h_y for a Y field against 0.085·h_x for an X field, a
-  ratio near 41 that belongs to the model; Marrakesh gave a maximal
-  violation of 0.182 (RMS 0.087), which fits h_y = 0.05 (`fw.Confirmations`,
+  violation of 3.5·h_y for a Y field against 0.085·h_x for an X field at
+  t = 1, maxima over all strings, a ratio near 41 that belongs to the model;
+  Marrakesh gave a maximal violation of 0.182 (RMS 0.087) on Z,Z, where a
+  static Y field in the logical frame gives zero (`fw.Confirmations`,
   `marrakesh_transverse_y_field_detection`).
 
 ---

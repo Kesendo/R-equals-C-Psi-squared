@@ -18,7 +18,10 @@ Setup-Spec:
 Vorhersagen:
   Z⊗N-violation auf clean Hardware ≈ 0.0 (Heisenberg + Z-Dephasing + T1 ALL preserve Z⊗N)
   Effektives h_x ≠ 0 → Z⊗N-violation ≈ 0.085 · h_x (linear scaling)
-  Effektives h_y ≠ 0 → Z⊗N-violation ≈ 3.5 · h_y (40× stärker)
+  Effektives h_y ≠ 0 → Z⊗N-violation ≈ 3.5 · h_y
+  (both maxima over all 64 strings at t = 1, the h_y one on Z,I and I,Z; this script
+  runs t = 0.8, where on the 15 strings the flight measured h_y leaves Z,Z, Y,Z,
+  Y,Y, Z,Y at zero, see simulations/zn_mirror_compiled_noise.py)
 
 Bei Marrakesh-Readout-Niveau (~0.01 für 4096 shots):
   Eine messbare Z⊗N-violation > 0.05 deutet auf signifikantes transverse-field hin.
