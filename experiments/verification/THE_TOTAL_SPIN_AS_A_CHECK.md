@@ -1,11 +1,11 @@
 # The total spin as a check
 
-**Date:** 2026-12-07 and 2026-12-08
+**Date:** 2026-12-07 to 2026-12-09
 **Authors:** Thomas Wicht, Claude (Opus 5.5)
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts; and the dynamics under the sum without device noise. No hardware run with programmed light; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -15,9 +15,11 @@ and whether its bend can be seen, seconds) and
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
 excitation, about twenty seconds) stand alone;
 [`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py) reads the stored
-counts of concentrator reloaded's arm without a sink.
+counts of concentrator reloaded's arm without a sink, and
+[`reloaded_departure_reading.py`](../../simulations/verification/reloaded_departure_reading.py) reads them against
+the day's calibration (seconds; Qiskit and Qiskit Aer).
 
-<!-- STAGE 0 SWEEP RECORD (2026-12-07 and 2026-12-08; two scouts, the pointers below read at the source)
+<!-- STAGE 0 SWEEP RECORD (2026-12-07 to 2026-12-09; three scouts, the pointers below read at the source)
 
 docs/ANALYTICAL_FORMULAS.md: F50, whose c = 0 pair is the total transverse spin 2S_x, 2S_y, an exact mode at
 −2γ under uniform Z-dephasing for the isotropic Heisenberg coupling, in its proven lower bound, linking back to
@@ -72,6 +74,28 @@ part only; its hardware JSON copied from the external pipeline to data/ibm_conce
 Adjacency: THE_DECODER_AND_THE_FRONT and COUPLING_DEFECT_WALK_TIME_STEP with MirrorWorld WalkTime read the same walk
 of one excitation in its populations, where the light is not one number; the overview page's "The law tried" holds
 the outside family (Suri, Saied and Venturelli; van Caspel and Gritsev). Nothing reads the coherence as a check.
+The departure from the vacuum and one excitation: PROOF_DEPHASING_FRONT_RENEWAL and F126 (this start is the
+renewal's seed, the coherence its coherent front through F73, the populations half those of its renewal equation;
+the flight is not read through the renewal, its light being the device's and unequal; the two joined at the seed)
+and docs/WHERE_T_GOES.md (the phase of a coherence in a grey room turns free of the light, the statement of the grey
+glass); the external reloaded runner's build_reloaded_skeleton and its transpile call (optimization level 1, no
+fractional gates, the transpiled circuit not stored); the backend calibration for 2026-07-11 as IBM serves it,
+copied to data/ibm_concentrator_reloaded_july2026/. experiments/hardware: X3_WINDOW replays its flight with the
+vendor's gate errors against readout-corrected joint outcomes, the method used here, and finds the device above
+both its replays (Kingston 0.0014 against 0.0001 for the one with local decay, T₁ and T₂ divided by seven), where here the share of two
+or more has the model's size and the places do not; REALITY_WINDOW states the mechanism, noise inside the compiled circuit's intermediate frames conjugated by
+the gates around it, for its own zero, and with X3_WINDOW names leakage at the cz as a candidate and reads it not; DRIVE_FRAME puts leakage at the
+cz and its residual swap in its turning class and read frame-blind on Kingston and Fez, at a yardstick it calls no
+bound; CORNER_BEAT_HARDWARE_PREDICTION models an out-of-sector fraction and was never flown, and reads the
+properties file's CZ error as an isolated-gate number with layered error on Heron about 1.3 to 2 times it, where
+here the error as served has the size of the departure and the doubled one does not; README Test 1 (the same five qubits six days earlier,
+another circuit, turns of one sign on every qubit differing between them), joined in the body;
+IBM_CONCENTRATOR_RELOADED's far-sink verdict is null-consistent. fw.Confirmations: ibm_ep_onset_may2026 (Kingston),
+one excitation over three sites whose marginals sum to 1.103 at 20 µs without readout or leakage correction, its
+revivals fading faster than a T₁ and T₂ model, read without a gate-error model (experiments/spectral/
+THE_FLOW_BETWEEN_TWO_SINGULARITIES.md, docs/CAUGHT_ERRORS.md near its entry on that flight). docs/CAUGHT_ERRORS.md
+held the errors that leave the room as open. Nothing in docs/GLOSSARY.md, docs/proofs/ beyond the renewal, the
+OpenArcs registry, the claim graph or the Diagnostics witnesses on number non-conservation on a device.
 Claim graph and Diagnostics: F50WeightOneDegeneracyPi2Inheritance; SodiumChainWitness.IzTotalIsEigenoperator
 (n = 2); QuadrupolarGenerator, the exact spin-I relaxation generator.
 docs/GLOSSARY.md, docs/SYMMETRY_FAMILY_INVENTORY.md: searched for total spin and the uniform weight-one mode;
@@ -307,7 +331,11 @@ frequencies and axes; against a dishonest one, of the kind the overview page nam
 The transverse sum is blind to errors that commute with the total spin, under noise that keeps its form (above).
 [The grey glass](../../docs/THE_GREY_GLASS.md) says where the light passes whole while the coupling moves
 something: on a subspace the Hamiltonian keeps and the light charges with one number. Start from |+⟩ on one site
-and |0⟩ on every other. On the cube the coherence |1_j⟩⟨vac| between the excitation on site j and the vacuum is
+and |0⟩ on every other. This start is the seed (|vac⟩ + |1_s⟩)/√2, s the start site, of [the dephasing front
+renewal](../../docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md) ([F126](../../docs/ANALYTICAL_FORMULAS.md#f126)): under
+Z light, equal on every site and alone, four times the squared modulus of each coherence |1_n⟩⟨vac| below is the renewal's
+coherent front at that site ([F73](../../docs/ANALYTICAL_FORMULAS.md#f73)), and the populations of the sites are half the ones
+its renewal equation solves, the other half of the start staying in the vacuum. On the cube the coherence |1_j⟩⟨vac| between the excitation on site j and the vacuum is
 |1⟩⟨0| on site j beside |0⟩⟨0| on every other site, the strings X_j and Y_j dressed with I and Z: one X or Y letter
 each, height 1, one light 2γ. A bond's XX + YY carries it to the neighbour at height 1, and ZZ adds a phase. Under equal
 light every block with no excitation on one side lies in one plane for any Hamiltonian that keeps the number of excitations
@@ -315,7 +343,7 @@ light every block with no excitation on one side lies in one plane for any Hamil
 coupling read on one excitation and E₀ the vacuum's energy, the block whose generator
 [F152](../../docs/ANALYTICAL_FORMULAS.md#f152) gives (the graph Laplacian at the isotropic point); step by step the
 same holds in the Trotter circuit, whose gates keep the number of excitations, with the light one number per step.
-Z light, T₁ and the gates keep the state on the vacuum and one excitation, so ⟨X_j⟩ and ⟨Y_j⟩ read the coherences,
+Z light, T₁ and the noiseless gates keep the state on the vacuum and one excitation, so ⟨X_j⟩ and ⟨Y_j⟩ read the coherences,
 in the same two bases as the transverse sum. This start and this readout have flown: [concentrator
 reloaded](../hardware/IBM_CONCENTRATOR_RELOADED.md) read them on one site of a five-qubit chain, with programmed
 light that differs between the sites by design, for a contrast of sites and not as a check; [the chiral mirror
@@ -325,8 +353,44 @@ That flight's arm without a sink, a Heisenberg chain of five, stored every other
 leaves the vacuum and one excitation. The programmed circuit allows at most one of the four other sites to be
 excited in a shot; two or more read 1 in 0.95 % of the shots at step 1 and 12.2 % at step 8, where the readout
 errors alone give 0.04 % and 0.7 %. Read with the readout corrected, their excitation reaches 0.64 by step 8,
-against 0.40 programmed and above the one half the start holds. Which process carries the state out, coherent,
-incoherent or leaked, the counts do not say.
+against 0.40 programmed and above the one half the start holds.
+
+Read against that day's calibration, the departure has the size the calibration gives the compiled step as rebuilt
+([`reloaded_departure_reading.py`](../../simulations/verification/reloaded_departure_reading.py)). The start sits on
+site 2 of the sites 0 to 4. The runner transpiled at optimization level 1, without fractional gates, and the job ran
+with the sampler's defaults, no dynamical decoupling and no twirling; rebuilt offline from it with Qiskit 2.3.0 (the
+flown circuit was not stored, the flight's version not recorded), that level compiles each of the three factors of a
+bond, rxx, ryy and rzz, on its own: six CZ gates per bond and 24 per step. The calibration IBM serves for the
+backend, last updated at 21:54 (+02:00), 22 minutes before the job, and holding the T₁ values the flight file stores,
+gives CZ errors of 0.18 to 0.20 % on the four pairs and 2 to 4 · 10⁻⁴ on the one-qubit gates. With those numbers,
+two-qubit depolarizing on each CZ at its reported error, one-qubit depolarizing on each sx, and T₁ and T₂ over each
+step (the CZ length from the calibration, the sx length assumed, two sx taken in parallel), nothing fitted, the
+circuit puts two or more of the four other sites at 0.98, 2.06, 3.28, 4.65, 7.75 and 11.02 % at steps 1, 2, 3, 4, 6
+and 8, against 0.86, 1.93, 2.80, 4.46, 7.61 and 11.75 % read with the readout corrected, the two differing most at
+step 3, where the model is higher, and at step 8, where it is lower; the calibration of 11:44 the same day gives
+10.85 % at step 8. The comparison speaks for the size of the error more than for its kind, and coherent errors were
+not run: with the gate errors halved and doubled the model gives 5.68 and 20.59 % at step 8, and at the same error
+per CZ two independent one-qubit channels give 9.53 %, the Paulis with an X or Y letter alone 11.46 % and IZ, ZI and
+ZZ alone 9.23 %, the sx noise and the relaxation kept in each (without CZ noise they give 2.30 %). The basis changes
+around a CZ change its frame, so a Z error there does not keep the number of excitations: noise inside the compiled
+circuit's intermediate frames is conjugated by the gates around it, as [the reality
+window](../hardware/REALITY_WINDOW_HARDWARE_PREDICTION.md) puts it for its own zero. After one step both sites of a
+bond are excited together far more often than independent flips allow: the readout-corrected probability is 0.48 ±
+0.05 % for the end bond (3, 4) and 0.24 ± 0.04 % for the end bond (0, 1), against 0.05 and 0.01 % for independent
+flips matched to each site's excitation, and the calibration circuit with every qubit in |0⟩ shows neither pair in
+8192 shots (it does not test readout crosstalk from an excited neighbour). The model's two-qubit errors make such
+pairs too, and the model is close to mirror symmetric: after one step sites 0 and 4 both at 0.96 %, the pair (0, 1)
+at 0.48 % and the pair (3, 4) at 0.45 %. The device is not: it holds the model's share on (3, 4) and half of it on
+(0, 1) after one step, less than the model on (0, 1) at every step; sites 1 and 3 sit below the model (site 1 at
+every step, by 23 to 37 %, site 3 from step 2 on) and sites 0 and 4 above it (site 4 at every step, site 0 from step
+2 on). The phase of ⟨X⟩ + i⟨Y⟩ on the start site is set by the ZZ energy (with no ZZ it is 0 at every step; with the
+hopping halved it is 91.7° at step 8, against 91.1° programmed), and it lags the model's: 7.0°, 13.5°, 28.9°, 49.9°
+at steps 1, 2, 4 and 8 against 11.3°, 22.4°, 43.9°, 82.5°. The model with the ZZ factor at 0.6 of its angle and the
+model with a common Z turn of −0.075 rad per step on every qubit come within 3° of it at steps 1, 2, 4 and 8; a Z
+turn on the start qubit alone, all three matched to the first steps, misses step 8 by 14°. Six days earlier, on the
+same five qubits in another circuit started from |+⟩ on every site and without decoupling, the overview page's [Test
+1](README.md#test-1-our-own-flight-kingston-2026-07-05) read turns of one sign on every qubit that differ between the
+qubits. Leakage out of a qubit's two levels, read as 1, is not separated from a flip here.
 
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) runs it on an open
 chain of isotropic Heisenberg bonds started at its end (θ = 0.25, light 0.1 per step, the loss each coherence pays,
@@ -359,7 +423,8 @@ signal: for bond (2,3) the share of runs with unit noise crossing the level nois
 falls from 54 % at n = 6 to 14 % at n = 32, as that level rises from 3.70 to 4.11. These shares assume noise
 independent from site to site, while one setting reads every site from the same shots. Dephasing that differs from
 site to site bends the coherences. X flips, over-rotations, leakage and readout errors, which take the state off
-the vacuum and one excitation, were not read here.
+the vacuum and one excitation, were not read here, nor errors inside the compiled gates, where a Z error takes it
+off as well (above).
 
 The price: the coherences carry one excitation, and Σ_j |⟨1_j|ρ|vac⟩|² ≤ p₀p₁ ≤ 1/4, p₀ and p₁ the weights of the
 vacuum and of one excitation (Theorem 2 of [the block coherence bound](../../docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md)),
@@ -472,7 +537,7 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 ## Open
 
-- Noise inside the compiled gates (the layer rule above reads noise after them); the bends of noise placed with the
+- For the transverse sum, noise inside the compiled gates (the layer rule above reads noise after them); the bends of noise placed with the
   gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
   as decoherence; a noisy readout rotation for the transverse sum; the cost on
   a device (each site read in two bases).
@@ -486,7 +551,11 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
   circuit and different from qubit to qubit: whether it can be seen, read above for a few draws at n = 4 and 6 with
   one Kingston step taken as one model step, is open, and so are other programmed rates and a device.
 - For the coherence of one excitation: starts along a chain longer than its reach, or a test restricted to the reach,
-  for local errors; errors that take the state off the vacuum and one excitation.
+  for local errors; errors that take the state off the vacuum and one excitation, in the simulation; in concentrator
+  reloaded, the kind of the gate error (which Paulis, coherent or not), what places the excitation where the
+  calibrated model does not (all four other sites), what makes the phase lag (a common Z turn, Test 1 having read
+  turns of one sign with a spread between the qubits, or a weaker effective ZZ, which would have to come through the
+  CZ and sx gates, rz being a frame change rather than a pulse), and leakage out of a qubit's two levels.
 - No hardware run with programmed light on the transverse sum; Test 1's Kingston counts hold it without (above).
   The coherence of one excitation flew in concentrator reloaded with light unequal by design; with equal light it has
   not flown.
