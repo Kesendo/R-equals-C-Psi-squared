@@ -394,9 +394,8 @@ constant per site of 1.0 · 10⁻³ on X_tot and Z_tot and 0.88 · 10⁻³ on Y_
 three sums (the three differ by 6 · 10⁻⁹), a symmetric part between X_tot and Z_tot (−2.4 · 10⁻⁴; 5 · 10⁻⁸ or less on
 the other two pairs; across the six orders below it sits, at the same size, between the sums of the first and the
 last term handed to the transpiler) and an antisymmetric part on all three pairs (up to 2.9 · 10⁻⁴); the constants per site and
-every other entry are the same at n = 4, 6 and 8, and each row leaves a residual of 3 · 10⁻⁴ off the span. The
-antisymmetric part is a small rotation of the total spin; its part between X_tot and Y_tot rotates the transverse sum
-about z by 1.3 · 10⁻⁴ rad per step; with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
+every other entry are the same at n = 4, 6 and 8, and each row leaves a residual of 3 · 10⁻⁴ off the span. No field
+stands behind the antisymmetric part: the damping's arrow makes it, as it makes every off-diagonal entry (below); with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
 0.997671 ± 2.8 · 10⁻⁴ i, so the equal diagonal is not an equal decay of every direction. Pure
 dephasing of 200 µs in its place gives no constant and no off-diagonal part, and the factor 0.998002 on X_tot and
 Z_tot against 0.997544 on Y_tot. At θ = 0.1 and 0.4 (n = 4) the factor under T₁ is again one for all three sums to the
@@ -425,7 +424,7 @@ the diagonal, gate by gate as the script prints. Each pair sum carries a two-sit
 between the two rzz that mix it (its window): the last term's sum from the first term's rzz to the middle term's, the first term's
 sum from the middle term's rzz to the last term's, and the middle term's sum from the first term's rzz to the last
 term's. The arrow takes the Z at the damped qubit off such a part and lands the rest on the one-site part of another
-sum. The middle sum's couplings come both ways at the same gates with opposite signs, a rotation: with the last sum at the
+sum. The middle sum's couplings come both ways at the same gates with opposite signs, each coupling antisymmetric: with the last sum at the
 first term's rzz and with the first sum at the two sx before the last term's rzz, each landing on a sum inside its own
 window, whose one-site part has the amplitude cos 2θ. The windows of the first and the last sum never overlap, so their
 coupling comes one way at the middle term's rzz (on both qubits) and the other way at the two sx before it (one qubit
@@ -436,9 +435,9 @@ sign on, times the amplitude of the one-site part it lands on, landing on R's su
 P's sum where it puts R there (every frame of these compiles puts its letter on +Z). So the two directions of each of
 the middle sum's couplings carry opposite signs, and the two directions of the first and the last sum's coupling the
 same sign.
-Per step, to first order and with the damping after each gate, the symmetric part has the size sin 2θ·(t_rzz + t_sx)/T₁ and the antisymmetric part
-the size sin 2θ·|t_rzz − t_sx|/T₁, and the middle sum rotates with the last by sin 4θ·t_rzz/T₁ and with the first by
-sin 4θ·t_sx/T₁ (t_rzz = 68 ns and t_sx = 32 ns here; the script checks these forms for the six orders at the three θ and four pairs
+Per step, to first order and with the damping after each gate, the first and the last sum's coupling has a symmetric part of size |sin 2θ|·(t_rzz + t_sx)/T₁ and an
+antisymmetric part of size |sin 2θ|·|t_rzz − t_sx|/T₁, and the middle sum's antisymmetric couplings have the size
+|sin 4θ|·t_rzz/T₁ with the last and |sin 4θ|·t_sx/T₁ with the first (t_rzz = 68 ns and t_sx = 32 ns here; the script checks these forms for the six orders at the three θ and four pairs
 of durations, the couplings gate by gate, and the signs the letters give at θ = 0.1, 0.25, 0.4, 1.0 and −0.25). The exact map meets the frames on all nine entries, the gap falling as 1/T₁² from 0.2 to 2 ms. At
 θ = 0.25, in the compile read here, the loss comes to 223 ns over T₁ per bond for each of X, Y and Z, so a diagonal
 entry 1 − 2 · 223 ns/T₁ per step of two layers, though the parts differ: the carried Y sits on Z for 100 ns and off
@@ -494,10 +493,10 @@ Every reading from total_spin_compiled_gates.py of T₁ or pure dephasing inside
 paragraph, pure dephasing's zero off-diagonal part among them, lumps the damping after each gate; how the frames run inside a gate depends on the pulses. For XYZ at θ = 0.25, n = 4, T₁ of 200 µs and
 light 0, with T₁ placed before each gate instead, the diagonal entry, the constants and the symmetric part stay to the
 digits given above (the three diagonal entries now differing by 3 · 10⁻⁸), the antisymmetric part between X_tot and Z_tot changes sign, and the other two pairs exchange the
-sizes of their rotations, the one about z becoming 2.9 · 10⁻⁴ rad per step. After each of 64 equal slices of every
+sizes of their antisymmetric parts, the one between X_tot and Y_tot becoming 2.9 · 10⁻⁴ per step. After each of 64 equal slices of every
 timed gate, a constant generator through each and so one model of a pulse, the diagonal entry is 0.997821, the constant per
 site 1.09 · 10⁻³ on X_tot and Z_tot, the symmetric part −3.1 · 10⁻⁴ between X_tot and Z_tot and −4.5 · 10⁻⁵ on the
-other two pairs, and the rotations about z and about x 2.4 · 10⁻⁴ rad per step each.
+other two pairs, and the antisymmetric parts between X_tot and Y_tot and between Y_tot and Z_tot 2.4 · 10⁻⁴ per step each.
 
 Static ZZ crosstalk acting through the step bends the law less than the same angle as one layer at the end of the
 step. In the script the crosstalk of each moment acts after that moment's gates, that of an sx moment as one lump in
