@@ -42,7 +42,9 @@ decade falling by sqrt 10, the next order), the exact diagonal entries with thei
 whether the frames and the exact map agree on which orders give one diagonal entry for all three sums, and the exact
 symmetric part per order; for XYZ the constants from the arrow's identity component and the off-diagonal entries
 from the arrow and from the heights beside the exact ones, and the diagonal under pure dephasing from the same
-frames (a transverse letter decays, a Z does not); and the frames of XYZ at theta 0.1 and 0.4. The damping is p =
+frames (a transverse letter decays, a Z does not); the frames of XYZ at theta 0.1 and 0.4; and the couplings of
+the pair sums against the forms the windows give (each sum two-site only between the two rzz that mix it), with their
+signs, for the six orders at three theta and four pairs of durations, and gate by gate where the arrow couples them. The damping is p =
 duration/T1 per gate, lumped after the gate, and the readings belong to that placement; beside it, for XYZ at theta
 0.25, n = 4, T1 200 us and light 0, the exact map with T1 placed before each gate and after each of 64 equal slices of
 it (a constant generator through each gate). The even part
@@ -488,6 +490,69 @@ if __name__ == '__main__':
               f"{np.cos(2 * theta):.5f}, X {const[0]/200e-6:.4e}, Z {const[2]/200e-6:.4e} at T1 200 us")
         print(f"  XYZ at theta {theta}: " + '  '.join(f"{lab}: on Z {on_z[k]*1e9:.3f}, off the identity {off_id[k]*1e9:.3f}, "
                                                    f"loss x T1 {-(H + Ar)[k, k]*1e9:.3f}" for k, lab in enumerate('XYZ')))
+
+    print("\n  The couplings of the pair sums from the frames (first order, damping after each gate, per step, times T1)"
+          " against the windows' forms; first f, middle m, last l term, A[i,j] the coefficient of the j-th sum in the image of the i-th")
+    pairs = [np.kron(P, I2) + np.kron(I2, P) for P in (X, Y, Z)]; two_site = [lab for lab, _ in STRINGS if 'I' not in lab]
+    for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
+        for theta in (0.1, 0.25, 0.4):
+            f, m, l = ('XYZ'.index(c) for c in order); U = np.eye(4, dtype=complex); k = 0; rows = []
+            for name, qs, M in compiled_bond(order, theta):
+                U = embed(M, qs) @ U; k += name == 'rzz'
+                if duration(name, qs) == 0:
+                    continue
+                w = []
+                for i in range(3):
+                    F = U @ pairs[i] @ U.conj().T; c = {lab: abs(np.vdot(S, F) / 4) ** 2 for lab, S in STRINGS}
+                    w.append(sum(c[lab] for lab in two_site) / sum(c.values()))
+                window = {f: k == 2, m: k in (1, 2), l: k == 1}
+                assert all(abs(w[i] - (np.sin(2 * theta) ** 2 if window[i] else 0.0)) < 1e-14 for i in range(3)), \
+                    "a pair sum is two-site outside the window read"
+                s, c2 = np.sin(2 * theta), np.cos(2 * theta)
+                if name == 'rzz':
+                    expect = {1: {(m, l): s * c2 / 2, (l, m): s * c2 / 2}, 2: {(f, l): s / 2}}.get(k, {})
+                else:
+                    expect = {1: {(l, f): s / 2}, 2: {(f, m): s * c2 / 2, (m, f): s * c2 / 2}}.get(k, {})
+                F = [U @ O @ U.conj().T for O in pairs]
+                for q in qs:
+                    for i in range(3):
+                        cf = {lab: np.vdot(S, F[i]) / 4 for lab, S in STRINGS}
+                        Fa = sum(v * dict(STRINGS)[lab[:q] + 'I' + lab[q + 1:]] for lab, v in cf.items() if lab[q] == 'Z')
+                        for j in range(3):
+                            if j != i:
+                                a = 0.0 if np.isscalar(Fa) else abs(np.real(np.vdot(F[j], Fa)) / 8)
+                                assert abs(a - expect.get((i, j), 0.0)) < 1e-14, "an arrow coupling at a gate other than read"
+                rows.append(f"{name}{''.join(map(str, qs))}: {w[f]:.3f} {w[m]:.3f} {w[l]:.3f}")
+            if (order, theta) == ('XYZ', THETA):
+                print(f"   two-site weight of the first, middle and last sum after each timed gate, XYZ at theta 0.25 (sin^2 2theta = "
+                      f"{np.sin(2 * theta) ** 2:.3f}): " + ', '.join(rows))
+    print("   each sum two-site, at weight sin^2 2theta, exactly between the two rzz that mix it (last: first to middle, first: "
+          "middle to last, middle: first to last); the arrow, per unit time on each damped qubit, couples the middle and last "
+          "sums both ways at the first rzz and the first and middle sums at the two sx before the last rzz, each sin 2theta cos "
+          "2theta / 2, the first into the last at the middle rzz and the last into the first at the two sx before it, each "
+          "sin 2theta / 2, and nothing else; checked gate by gate for the six orders at the three theta")
+    D2Q0, D1Q0 = D2Q, D1Q; worst = 0.0
+    for D2Q, D1Q in ((68e-9, 32e-9), (50e-9, 40e-9), (90e-9, 20e-9), (30e-9, 60e-9)):
+        for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
+            for theta in (0.1, 0.25, 0.4):
+                *_, H, Ar, _, _ = frame_first_order(order, theta)
+                A = 2 * (H + Ar); f, m, l = ('XYZ'.index(c) for c in order)
+                forms = {(f, l): 2 * np.sin(2 * theta) * D2Q, (l, f): 2 * np.sin(2 * theta) * D1Q,
+                         (m, l): np.sin(4 * theta) * D2Q, (l, m): np.sin(4 * theta) * D2Q,
+                         (f, m): np.sin(4 * theta) * D1Q, (m, f): np.sin(4 * theta) * D1Q}
+                worst = max(worst, max(abs(abs(A[i, j]) - v) / v for (i, j), v in forms.items()))
+                assert A[f, l] * A[l, f] > 0 and A[m, l] * A[l, m] < 0 and A[f, m] * A[m, f] < 0, \
+                    "the signs of the couplings are not those read from the windows"
+                if (D2Q, D1Q, order, theta) == (68e-9, 32e-9, 'XYZ', THETA):
+                    print(f"   XYZ, theta 0.25, 68/32 ns: A[f,l] {A[f,l]*1e9:+.4f} A[l,f] {A[l,f]*1e9:+.4f} ns (2 sin 2theta x 68, 32: "
+                          f"{2*np.sin(2*theta)*68:.4f}, {2*np.sin(2*theta)*32:.4f}); A[m,l] {A[m,l]*1e9:+.4f} A[l,m] {A[l,m]*1e9:+.4f} "
+                          f"(sin 4theta x 68: {np.sin(4*theta)*68:.4f}); A[f,m] {A[f,m]*1e9:+.4f} A[m,f] {A[m,f]*1e9:+.4f} "
+                          f"(sin 4theta x 32: {np.sin(4*theta)*32:.4f})")
+    D2Q, D1Q = D2Q0, D1Q0
+    print(f"   six orders, theta 0.1, 0.25, 0.4, durations rzz/sx 68/32, 50/40, 90/20, 30/60 ns: |A[f,l]| = 2 sin 2theta t_rzz, "
+          f"|A[l,f]| = 2 sin 2theta t_sx (same sign), |A[m,l]| = |A[l,m]| = sin 4theta t_rzz and |A[f,m]| = |A[m,f]| = sin 4theta t_sx "
+          f"(opposite signs); largest relative deviation {worst:.1e} ({worst / np.finfo(float).eps:.0f} roundings)")
+    assert worst < 1e-12, "the couplings are not the windows' forms"
 
     print("\n  Where the damping sits in a gate (XYZ, theta 0.25, n=4, T1 200 us, light 0): the exact map with the damping after"
           " each gate, before it, and after each of 64 equal slices of it")
