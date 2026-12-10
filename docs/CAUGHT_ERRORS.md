@@ -7109,3 +7109,26 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The sign rule.
   - The weights cos 2θ and a, on which the cube is silent.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, the couplings' signs and the sx count from the letters: a construction's choice credited to the structure, a bound written as an equality (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.** In the writer's draft, before landing:
+  - "The signs come from the letters" left out that the rule also needs every frame of the compile to put its letter on +Z. x⊗x before an rzz gives the same bond with the letter on −Z.
+  - "Each qubit needs one sx for each change along Z, first, middle, last, Z" was argued from rz keeping the letter on Z and sx changing it. That gives at least one; the equality is the transpiler's.
+  - "The middle sum's two couplings … opposite signs" read naturally as its couplings with the last and with the first sum, which share a sign. The two directions of each were meant.
+  - The sign conventions (e^(−iθ P⊗P), U·O·U†, ε(X,Y,Z) = +1) were not on the page.
+  - The two landing cases were written as two rules though both are ε(P,Q,R).
+  - In the script a new loop variable `amp` shadowed the amplitude-damping channel `amp()`, and the next block crashed.
+- **How caught.** Tom: "Lass uns die zwei kleinen Schritte umsetzen". The writer checked the absolute sign rule against the frames (180 couplings, six orders, five θ). Round 1 had a cube lens and a mathematician-auditor; both found the +Z premise and the bound independently. Round 2 was one confirming reader. The crash was caught by the run itself. Tom: "Kannst landen".
+- **Fixed.**
+  - The script checks that every frame puts its letter on +Z at 380 gate-qubit slots.
+  - The signs and the sx count on both qubits are checked at θ = 0.1, 0.25, 0.4, 1.0 and −0.25.
+  - The Clifford conditions are asserted at all five.
+  - The page says "+Z" with that finding, "at least one sx" with "these compiles have exactly that many on each qubit", "the two directions of each of the middle sum's couplings", the conventions, and one sign ε(P,Q,R).
+  - The variable is renamed `landed`.
+  - The counterfactual "on −Z the signs would turn" was not written: not computed (shape 566).
+- **Shape.** New: 573 (a rule credited to the structure while a choice of the construction carries it), 574 (an equality written where the argument gives a bound), 575 (a loop variable named like a module function the later code calls). Known: 566 (a counterfactual stated without computing it), avoided this time.
+- **Left open.**
+  - Why these compiles put every letter on +Z and meet the sx bound exactly; this is the transpiler's choice and is not read.
+  - The weights cos 2θ and a, on which the cube is silent.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
