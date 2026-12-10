@@ -44,7 +44,8 @@ symmetric part per order; for XYZ the constants from the arrow's identity compon
 from the arrow and from the heights beside the exact ones, and the diagonal under pure dephasing from the same
 frames (a transverse letter decays, a Z does not); the frames of XYZ at theta 0.1 and 0.4; and the couplings of
 the pair sums against the forms the windows give (each sum two-site only between the two rzz that mix it), with their
-signs, for the six orders at three theta and four pairs of durations, and gate by gate where the arrow couples them. The damping is p =
+signs, for the six orders at three theta and four pairs of durations, and gate by gate where the arrow couples them;
+and, from the same windows, the weights on Z and off the identity at each timed gate and the times per bond. The damping is p =
 duration/T1 per gate, lumped after the gate, and the readings belong to that placement; beside it, for XYZ at theta
 0.25, n = 4, T1 200 us and light 0, the exact map with T1 placed before each gate and after each of 64 equal slices of
 it (a constant generator through each gate). The even part
@@ -514,9 +515,15 @@ if __name__ == '__main__':
                 else:
                     expect = {1: {(l, f): s / 2}, 2: {(f, m): s * c2 / 2, (m, f): s * c2 / 2}}.get(k, {})
                 F = [U @ O @ U.conj().T for O in pairs]
+                on_letter = 'XYZ'.index(order[k] if name == 'sx' and k < 3 else order[k - 1] if name == 'rzz' else 'Z')
                 for q in qs:
                     for i in range(3):
                         cf = {lab: np.vdot(S, F[i]) / 4 for lab, S in STRINGS}
+                        nz = sum(abs(v) ** 2 for v in cf.values())
+                        zq = sum(abs(v) ** 2 for lab, v in cf.items() if lab[q] == 'Z') / nz
+                        oq = sum(abs(v) ** 2 for lab, v in cf.items() if lab[q] != 'I') / nz
+                        assert abs(oq - (0.5 + w[i] / 2)) < 1e-14 and \
+                            abs(zq - ((1 - w[i]) / 2 if i == on_letter else w[i] / 2)) < 1e-14, "the weights at the damped qubit are not as read"
                         Fa = sum(v * dict(STRINGS)[lab[:q] + 'I' + lab[q + 1:]] for lab, v in cf.items() if lab[q] == 'Z')
                         for j in range(3):
                             if j != i:
@@ -531,7 +538,7 @@ if __name__ == '__main__':
           "sums both ways at the first rzz and the first and middle sums at the two sx before the last rzz, each sin 2theta cos "
           "2theta / 2, the first into the last at the middle rzz and the last into the first at the two sx before it, each "
           "sin 2theta / 2, and nothing else; checked gate by gate for the six orders at the three theta")
-    D2Q0, D1Q0 = D2Q, D1Q; worst = 0.0
+    D2Q0, D1Q0 = D2Q, D1Q; worst = 0.0; worst_t = 0.0
     for D2Q, D1Q in ((68e-9, 32e-9), (50e-9, 40e-9), (90e-9, 20e-9), (30e-9, 60e-9)):
         for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
             for theta in (0.1, 0.25, 0.4):
@@ -541,6 +548,12 @@ if __name__ == '__main__':
                          (m, l): np.sin(4 * theta) * D2Q, (l, m): np.sin(4 * theta) * D2Q,
                          (f, m): np.sin(4 * theta) * D1Q, (m, f): np.sin(4 * theta) * D1Q}
                 worst = max(worst, max(abs(abs(A[i, j]) - v) / v for (i, j), v in forms.items()))
+                T = D2Q + D1Q; s2 = np.sin(2 * theta) ** 2
+                on_z, off_id = frame_first_order(order, theta)[:2]
+                ez = np.full(3, T * (1 + s2)); ez[m] = T; eo = np.full(3, T * (3 + s2)); eo[m] = T * (3 + 2 * s2)
+                if len([g for g in compiled_bond(order, theta) if g[0] != 'rz']) == 11:
+                    ez['XYZ'.index('Z')] += D1Q; eo += D1Q
+                worst_t = max(worst_t, np.abs(on_z - ez).max() / T, np.abs(off_id - eo).max() / T)
                 assert A[f, l] * A[l, f] > 0 and A[m, l] * A[l, m] < 0 and A[f, m] * A[m, f] < 0, \
                     "the signs of the couplings are not those read from the windows"
                 if (D2Q, D1Q, order, theta) == (68e-9, 32e-9, 'XYZ', THETA):
@@ -553,6 +566,12 @@ if __name__ == '__main__':
           f"|A[l,f]| = 2 sin 2theta t_sx (same sign), |A[m,l]| = |A[l,m]| = sin 4theta t_rzz and |A[f,m]| = |A[m,f]| = sin 4theta t_sx "
           f"(opposite signs); largest relative deviation {worst:.1e} ({worst / np.finfo(float).eps:.0f} roundings)")
     assert worst < 1e-12, "the couplings are not the windows' forms"
+    print(f"   times per bond at the damped qubits (two qubits, T = t_rzz + t_sx): the first and the last sum on Z T(1 + sin^2 2theta) "
+          f"and off the identity T(3 + sin^2 2theta), the middle sum on Z T and off the identity T(3 + 2 sin^2 2theta), the closing sx "
+          f"pair of an eleven-gate compile adding t_sx to Z's time on Z and to every sum's time off the identity; at each timed gate "
+          f"off the identity 1/2 + w/2 and on Z (1 - w)/2 for the sum whose letter is on Z, w/2 for the others (w the two-site "
+          f"weight); six orders, three theta, four pairs of durations, largest deviation {worst_t:.1e} of T")
+    assert worst_t < 1e-12, "the times are not the windows' forms"
 
     print("\n  Where the damping sits in a gate (XYZ, theta 0.25, n=4, T1 200 us, light 0): the exact map with the damping after"
           " each gate, before it, and after each of 64 equal slices of it")

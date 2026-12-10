@@ -442,8 +442,20 @@ on Z, which gives its factors from the same frames (0.998000 and 0.997540 agains
 the six orders in which the three terms can be handed to the transpiler (θ = 0.25, n = 4), the four that compile to
 nine timed gates give one diagonal entry to first order, the exact entries differing by 2 · 10⁻⁸ or less; XZY and YZX
 compile to eleven, ending on a pair of sx gates, where the carried Z sits on Z 9 ns and off the identity 23 ns longer
-than X and Y, and its entry is lower (0.997453 against 0.997613). Why the parts trade exactly in the nine-gate
-compiles is not read here.
+than X and Y, and its entry is lower (0.997453 against 0.997613). The windows give the parts. After each timed gate a
+carried sum is off the identity at the damped qubit with weight ½ + w/2, w its two-site weight (sin²2θ inside its
+window, 0 outside), and on Z with weight (1 − w)/2 if its own letter is the one on Z there and w/2 if not; in the nine-gate compiles, on each
+qubit the frame puts each term's letter on Z for one sx and one rzz, t_sx + t_rzz = 100 ns, from the sx before its rzz through
+that rzz (where a compile opens on an rzz, the first term's sx comes at the close). The first and the last sum are
+inside their windows for 100 ns per qubit, never with their own letter on Z; the middle sum for 200 ns, half of it with
+its own letter on Z. So, over the two qubits, the first and the last sum sit on Z for 100 ns + a and off the identity
+for 300 ns + a, and the middle sum on Z for 100 ns and off the identity for 300 ns + 2a, with a = 100 ns·sin²2θ: what
+the middle sum's own letter gives up on Z inside its window, against the first and the last sum, its longer window adds
+off the identity, and the heights,
+half of the two, cost 200 ns + a for each. In XZY and YZX the closing pair of sx, outside every window, puts Z, there
+the middle term's letter, on Z for 32 ns more and every sum 32 ns more off the identity, which gives the 9 ns (32 ns − a)
+and the 23 ns (a) above (the script checks these weights gate by gate, and these times for the six orders at the three
+θ and four pairs of durations, 100 ns standing for t_sx + t_rzz and 32 ns for t_sx).
 One frame at a time the heights are the
 theodolite's reading of the damping in an sx frame, its full height on the letter the frame puts on Z (TheodoliteTests,
 In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y); summed over the step, the full height for the time on Z and
@@ -741,9 +753,7 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 - For the transverse sum, noise inside the compiled gates other than T₁, pure dephasing and static crosstalk, other
   compilations than three native rzz (the six orders of the bond's terms are read for T₁ alone and at
-  n = 4, their exact maps at θ = 0.25), how the frames run inside a gate, which the pulses set, why the parts of the carried sums' time on Z and off the identity trade exactly in the nine-gate compiles
-  (in XYZ the values printed at the three θ fit X and Z on Z for 100 ns + a and off the identity for 300 ns + a, Y for
-  100 ns and 300 ns + 2a, with a = 100 ns · sin²2θ), crosstalk spread through the sx pulses (the reality window's replay runs it so), the
+  n = 4, their exact maps at θ = 0.25), how the frames run inside a gate, which the pulses set, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
   durations a device serves on the day, and whether the virtual rz that prepares a start's Z^⊗n image changes the
   coherent errors of the gates after it; the bends of noise placed with the
   gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
