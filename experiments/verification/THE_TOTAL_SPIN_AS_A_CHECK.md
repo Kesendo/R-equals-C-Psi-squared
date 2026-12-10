@@ -430,10 +430,16 @@ first term's rzz and with the first sum at the two sx before the last term's rzz
 window, whose one-site part has the amplitude cos 2θ. The windows of the first and the last sum never overlap, so their
 coupling comes one way at the middle term's rzz (on both qubits) and the other way at the two sx before it (one qubit
 each), each time landing on a sum outside its window, at amplitude one, and with the same sign: it is mostly symmetric.
+The signs come from the letters: a term P⊗P, the gate e^(−iθ P⊗P) carried as U·O·U† and ε(X,Y,Z) = +1, takes a sum
+Q⊗I + I⊗Q into cos 2θ·(Q⊗I + I⊗Q) + ε(P,Q,R)·sin 2θ·(R⊗P + P⊗R), with R the third letter, and the arrow passes that
+sign on, times the amplitude of the one-site part it lands on, landing on R's sum where the frame puts P on +Z and on
+P's sum where it puts R there (every frame of these compiles puts its letter on +Z). So the two directions of each of
+the middle sum's couplings carry opposite signs, and the two directions of the first and the last sum's coupling the
+same sign.
 Per step, to first order and with the damping after each gate, the symmetric part has the size sin 2θ·(t_rzz + t_sx)/T₁ and the antisymmetric part
 the size sin 2θ·|t_rzz − t_sx|/T₁, and the middle sum rotates with the last by sin 4θ·t_rzz/T₁ and with the first by
-sin 4θ·t_sx/T₁ (t_rzz = 68 ns and t_sx = 32 ns here; the script checks these forms and the signs as read for the six
-orders at the three θ and four pairs of durations, and the couplings gate by gate). The exact map meets the frames on all nine entries, the gap falling as 1/T₁² from 0.2 to 2 ms. At
+sin 4θ·t_sx/T₁ (t_rzz = 68 ns and t_sx = 32 ns here; the script checks these forms for the six orders at the three θ and four pairs
+of durations, the couplings gate by gate, and the signs the letters give at θ = 0.1, 0.25, 0.4, 1.0 and −0.25). The exact map meets the frames on all nine entries, the gap falling as 1/T₁² from 0.2 to 2 ms. At
 θ = 0.25, in the compile read here, the loss comes to 223 ns over T₁ per bond for each of X, Y and Z, so a diagonal
 entry 1 − 2 · 223 ns/T₁ per step of two layers, though the parts differ: the carried Y sits on Z for 100 ns and off
 the identity for 346 ns, the carried X and Z for 123 and 323 ns (at θ = 0.1 and 0.4 the sums are again equal, 204 and
@@ -442,7 +448,11 @@ on Z, which gives its factors from the same frames (0.998000 and 0.997540 agains
 the six orders in which the three terms can be handed to the transpiler (θ = 0.25, n = 4), the four that compile to
 nine timed gates give one diagonal entry to first order, the exact entries differing by 2 · 10⁻⁸ or less; XZY and YZX
 compile to eleven, ending on a pair of sx gates, where the carried Z sits on Z 9 ns and off the identity 23 ns longer
-than X and Y, and its entry is lower (0.997453 against 0.997613). The windows give the parts. After each timed gate a
+than X and Y, and its entry is lower (0.997453 against 0.997613). The count of sx is the letters': an rz never changes which letter the
+frame puts on Z and an sx always does, and the frame starts with Z on Z, holds each term's letter on Z through its rzz
+and, since the whole bond keeps each pair sum, ends with Z on Z again, so each qubit needs at least one sx for each change
+along Z, first, middle, last, Z: three when Z is the first or the last term and four when it is the middle one, as in
+XZY and YZX (these compiles have exactly that many on each qubit; the script checks it at the five θ above). The windows give the parts. After each timed gate a
 carried sum is off the identity at the damped qubit with weight ½ + w/2, w its two-site weight (sin²2θ inside its
 window, 0 outside), and on Z with weight (1 − w)/2 if its own letter is the one on Z there and w/2 if not; in the nine-gate compiles, on each
 qubit the frame puts each term's letter on Z for one sx and one rzz, t_sx + t_rzz = 100 ns, from the sx before its rzz through

@@ -45,7 +45,9 @@ from the arrow and from the heights beside the exact ones, and the diagonal unde
 frames (a transverse letter decays, a Z does not); the frames of XYZ at theta 0.1 and 0.4; and the couplings of
 the pair sums against the forms the windows give (each sum two-site only between the two rzz that mix it), with their
 signs, for the six orders at three theta and four pairs of durations, and gate by gate where the arrow couples them;
-and, from the same windows, the weights on Z and off the identity at each timed gate and the times per bond. The damping is p =
+and, from the same windows, the weights on Z and off the identity at each timed gate and the times per bond; the
+couplings' signs against the letters' rule, every frame's letter on +Z, and the sx count on each qubit against the
+letter changes on Z, at five theta. The damping is p =
 duration/T1 per gate, lumped after the gate, and the readings belong to that placement; beside it, for XYZ at theta
 0.25, n = 4, T1 200 us and light 0, the exact map with T1 placed before each gate and after each of 64 equal slices of
 it (a constant generator through each gate). The even part
@@ -572,6 +574,38 @@ if __name__ == '__main__':
           f"off the identity 1/2 + w/2 and on Z (1 - w)/2 for the sum whose letter is on Z, w/2 for the others (w the two-site "
           f"weight); six orders, three theta, four pairs of durations, largest deviation {worst_t:.1e} of T")
     assert worst_t < 1e-12, "the times are not the windows' forms"
+    eps = lambda a, b_, c: ('XYZ'.index(a) - 'XYZ'.index(b_)) * ('XYZ'.index(b_) - 'XYZ'.index(c)) * ('XYZ'.index(c) - 'XYZ'.index(a)) / 2
+    checked = 0; plus_z = 0
+    for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
+        for theta in (0.1, 0.25, 0.4, 1.0, -0.25):
+            assert same_clifford_gates(order, theta), "a compile outside the character reading"
+            U = np.eye(4, dtype=complex); W = np.eye(4, dtype=complex); k = 0
+            for name, qs, M in compiled_bond(order, theta):
+                U = embed(M, qs) @ U
+                if name == 'rzz':
+                    P = LETTERS[order[k]]; W = sla.expm(-1j * theta * np.kron(P, P)) @ W; k += 1
+                if duration(name, qs) == 0:
+                    continue
+                C = U @ W.conj().T; on = order[k] if name == 'sx' and k < 3 else order[k - 1] if name == 'rzz' else 'Z'
+                for q in qs:
+                    img = C @ embed(LETTERS[on], [q]) @ C.conj().T
+                    assert abs(np.real(np.trace(embed(Z, [q]) @ img)) / 4 - 1) < 1e-12, "a frame that puts its letter on -Z"
+                    plus_z += 1
+            *_, H, Ar, _, _ = frame_first_order(order, theta); A = 2 * (H + Ar); f, m, l = order
+            c2 = np.cos(2 * theta)
+            for i, j, z, case, landed in ((m, l, f, 1, c2), (l, m, f, 1, c2), (f, m, l, -1, c2), (m, f, l, -1, c2), (l, f, m, -1, 1.0), (f, l, m, 1, 1.0)):
+                assert np.sign(A['XYZ'.index(i), 'XYZ'.index(j)]) == np.sign(case * eps(i, j, z) * np.sin(2 * theta) * landed), \
+                    "a coupling's sign is not the letters' rule"
+                checked += 1
+            changes = sum(a != b_ for a, b_ in zip('Z' + order, order + 'Z'))
+            for q in (0, 1):
+                assert sum(1 for g in compiled_bond(order, theta) if g[0] == 'sx' and g[1] == [q]) == changes, \
+                    "an sx count that is not the number of letter changes on Z"
+    print(f"   signs: a term PP carries a one-site Q into eps(P,Q,R) sin 2theta R(x)P; the arrow passes that sign on, landing on R's sum "
+          f"where P is on +Z and on P's sum where R is, times the amplitude landed on; {checked} couplings, six "
+          f"orders at theta 0.1, 0.25, 0.4, 1.0 (cos 2theta < 0) and -0.25 (sin 2theta < 0); every frame puts its letter on +Z "
+          f"({plus_z} gate-qubit slots); sx on each qubit = letter changes along Z, first, middle, last, Z (3, or 4 when Z is the "
+          f"middle term) in every one of these compiles")
 
     print("\n  Where the damping sits in a gate (XYZ, theta 0.25, n=4, T1 200 us, light 0): the exact map with the damping after"
           " each gate, before it, and after each of 64 equal slices of it")
