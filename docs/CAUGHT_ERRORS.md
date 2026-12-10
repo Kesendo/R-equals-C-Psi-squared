@@ -7178,3 +7178,26 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The reason for the orders on the page. A reader's derivation: V₄ characters, at least one arrow for constants and off-diagonal entries, three for the diagonal's odd part.
   - The other rotat*/turn*/pair uses.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, two sodium nuclei through compiled gates: a mechanism from the smallest case, an adjacency over two routes, and a closing number from one placement (THE_TOTAL_SPIN_AS_A_CHECK, sodium_compiled_gates.py)
+
+- **What was wrong.** In the writer's draft, before landing:
+  - The mechanism sentence ("the sx windows put one bit of a nucleus on Y and leave the other on Z, so the two strings decay differently") held for the satellites' two-qubit group only. In the three- and four-qubit groups the gate ladders spread the letters onto heavier strings, and equal heights even enlarge the bend.
+  - The sweep record said the qubit chain keeps its law through compiled gates for the same reason. The chain's exact keep runs through characters and holds only for crosstalk on the gated bonds; under T₁ it leaks 3 · 10⁻⁴. The first repair still said the chain held exactly.
+  - The closing sentence gave the factor on I_z,tot as moving from 0.951 to 0.899, the serial run with every qubit decaying, and called that more than the programmed decay. The other placements give 0.933.
+  - The schedule (serial), the compile, the single draw of couplings and the linear T₁ per gate were not named; the group product's own Trotter error against the dipolar step was not printed.
+  - The gate fixed the bit weights by hand and tested only the generators against the counts of high and low bits.
+- **How caught.** Tom: "Lass uns den Befund festhalten, es ist ein klares funktioniert nicht mit dem Gerät und das ist ok". Round 1 had a cube lens and a record auditor; both found the mechanism sentence and, independently, the counting argument that decides the satellite–central groups. A confirming reader found the placement of the closing number and the repaired adjacency. Tom: "Kannst landen", after two rounds.
+- **Fixed.**
+  - The mechanism sentence is cut; the page says the flip-flop factors bend by heights and arrow alike.
+  - The counting argument is on the page and in the script: a gate on one or two qubits that commutes with I_z,tot is diagonal or, for equally weighted bits, free only on |01⟩, |10⟩ (commutant dimension 4 or 6), so it keeps the high and low counts apart, which the satellite–central groups change. The central–central group is left undecided.
+  - The adjacency is rewritten with each result's route, and the second labelling of THE_SODIUM_NUCLEUS_TWO_MIRRORS (the central transition a one-bit flip) is recorded as not read.
+  - The closing sentence gives 0.933 to 0.899 by the placement, 0.4 to 1.1 times the programmed decay of 4.9 % per step, and the bend 5.3 · 10⁻³ to 1.3 · 10⁻².
+  - The schedule, compile, draw and linear T₁ are named; the Trotter split's 1.3 · 10⁻² is printed and asserted.
+  - The script reads the weights from I_z,tot, asserts the commutant dimensions, and tests the factors against the counts (0.45 for the satellite–central groups).
+- **Shape.** New: 580 (a mechanism sentence read off the smallest case and written for all), 581 (an adjacency claiming the same condition for two results reached by different routes), 582 (a closing number from one placement written as the device's). Known: 569 (a label generalised from a coincident case), 574 (a bound written as an equality, here "swaps" for "free on").
+- **Left open.**
+  - Whether gates that each commute with I_z,tot build the central–central group.
+  - The second encoding, where the central transition is a one-bit flip.
+  - The transverse law, which the five groups do not keep one by one; whether another split of I·S keeps I_x,tot or exp(−iθ I·S) must be compiled whole.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/sodium_compiled_gates.py`.
