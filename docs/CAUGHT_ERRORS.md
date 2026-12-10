@@ -7132,3 +7132,27 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Why these compiles put every letter on +Z and meet the sx bound exactly; this is the transpiler's choice and is not read.
   - The weights cos 2θ and a, on which the cube is silent.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, "rotation" as a label for the antisymmetric part: a mechanism's word read off a matrix's form (THE_TOTAL_SPIN_AS_A_CHECK)
+
+- **What was wrong.** The landed page called the antisymmetric part of the one-step map on (X_tot, Y_tot, Z_tot, 1), with T₁ inside the compiled gates, "a small rotation of the total spin". It also said "a rotation" for the middle sum's couplings, "the middle sum rotates with the last", and "the rotations about z and about x".
+  - No field acts there: the damping's arrow makes the part.
+  - On the cube and in runs (a reader's scratch checks, not the script):
+    - it turns sign when σ⁻ becomes σ⁺;
+    - it vanishes when loss and gain are equal;
+    - it is 2·10⁻¹⁶ when T₁ acts as one layer after the step;
+    - it turns the total spin's quadratic sums by only 0.60, 0.76 and 0.83 of its angle at n = 4, 6 and 8, with a remainder that is no rotation.
+  - What holds is a first-order antisymmetric generator on the means.
+  - The first repair wrote "acts on the means as a precession would" beside the X–Y entry 1.3 · 10⁻⁴. That invited back the about-z frequency reading withdrawn the same morning, while the part's axis lies about 66° from z.
+  - "The antisymmetric part" named both the whole part and the first and last sum's part.
+- **How caught.** Tom: "Ich habe gesehen wir haben im Dokument sehr oft Rotation geschrieben, wollen wir nochmal Spin translated md dazu nehmen?" One round followed: an interpreter reading through docs/quantum/SPIN_TRANSLATED.md, and a cube lens. Both found the label wrong independently. The interpreter sorted the page's uses of rotat* and turn* into kinds and placed the map's parts by what Z light keeps (the turns about z and the flip). The cube lens ran the checks above. A confirming reader then caught the precession wording and the double use. Tom: "Kannst landen".
+- **Fixed.**
+  - "No field stands behind the antisymmetric part: the damping's arrow makes it, as it makes every off-diagonal entry".
+  - "Each coupling antisymmetric", and "the first and the last sum's coupling has a symmetric part of size … and an antisymmetric part of size …".
+  - Antisymmetric couplings and parts of size |sin 2θ|·… and |sin 4θ|·….
+  - Left as they stand: the gate-error words (Z rotation, X over-rotation) and the group words (commutes with every rotation).
+- **Shape.** New: 576 (a mechanism's word read off a matrix's form), 577 (a repair that keeps the number a withdrawn reading rested on). Known: 556 (a model's number read as physics), as the frequency reading.
+- **Left open.**
+  - The other uses the interpreter flagged. "X over-rotation" where no pulse overshoots. "A coherent two-qubit rotation" for e^(−0.01i Z⊗Z). "Turned the frame" for an rzz. "Turn" for the field's action where SPIN_TRANSLATED says precession. "Pair" for three objects.
+  - Whether the loss and gain checks go into the script.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `docs/quantum/SPIN_TRANSLATED.md`.
