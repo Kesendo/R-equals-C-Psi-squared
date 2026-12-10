@@ -43,7 +43,9 @@ whether the frames and the exact map agree on which orders give one diagonal ent
 symmetric part per order; for XYZ the constants from the arrow's identity component and the off-diagonal entries
 from the arrow and from the heights beside the exact ones, and the diagonal under pure dephasing from the same
 frames (a transverse letter decays, a Z does not); and the frames of XYZ at theta 0.1 and 0.4. The damping is p =
-duration/T1 per gate, lumped after the gate, so the second order and the times belong to this model. The even part
+duration/T1 per gate, lumped after the gate, and the readings belong to that placement; beside it, for XYZ at theta
+0.25, n = 4, T1 200 us and light 0, the exact map with T1 placed before each gate and after each of 64 equal slices of
+it (a constant generator through each gate). The even part
 of a start under Z^n (half the sum of the start and its image), n = 4, T1 200 us, light 0 and 0.1, twelve steps
 exactly, against the projected map fed by <Z_tot> alone, for named and random starts, and the map with its off-
 diagonal entries set to zero. Two arms, light 0.1 against light 0, from the maximally mixed start (n = 4): the ratio
@@ -135,9 +137,10 @@ def dephase(p):
     return [np.sqrt(1 - p) * I2, np.sqrt(p) * Z]
 
 
-def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='XYZ', theta=None):
+def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='XYZ', theta=None, place='after'):
     """One step as a list of ('U', matrix, qubits) and ('K', kraus list, qubits), in time order. T1 (or Tphi, pure
-    dephasing) acts on each qubit after each timed gate it takes; timed crosstalk acts after each moment's gates, on
+    dephasing) acts on each qubit after each timed gate it takes (place 'after'), before it ('before'), or, with place
+    an integer m, after each of m equal slices of the gate (the m-th root of its matrix); timed crosstalk acts after each moment's gates, on
     every ring bond, or only on the bonds gated in that layer ('gated') or only on the others ('idle')."""
     bond = compiled_bond(order, theta); mom = moments(bond)
     rate = 2 * np.pi * zeta * 1e-3 / 4 * 1e6
@@ -149,11 +152,15 @@ def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='
             for b in L:
                 for name, qs, M in group:
                     gq = [b[q] for q in qs]
-                    ops.append(('U', M, gq))
+                    m = place if isinstance(place, int) and d > 0 else 1
+                    G = M if m == 1 else sla.expm(sla.logm(M) / m)
+                    noise = []
                     if T1 is not None and d > 0:
-                        ops += [('K', amp(d / T1), [q]) for q in gq]
+                        noise += [('K', amp(d / m / T1), [q]) for q in gq]
                     if Tphi is not None and d > 0:
-                        ops += [('K', dephase((1 - np.exp(-d / Tphi)) / 2), [q]) for q in gq]
+                        noise += [('K', dephase((1 - np.exp(-d / m / Tphi)) / 2), [q]) for q in gq]
+                    for _ in range(m):
+                        ops += (noise if place == 'before' else []) + [('U', G, gq)] + ([] if place == 'before' else noise)
             total += d
             if zeta and timed and d > 0:
                 ops += [('U', sla.expm(-1j * rate * d * ZZ), list(e)) for e in ring
@@ -481,6 +488,15 @@ if __name__ == '__main__':
               f"{np.cos(2 * theta):.5f}, X {const[0]/200e-6:.4e}, Z {const[2]/200e-6:.4e} at T1 200 us")
         print(f"  XYZ at theta {theta}: " + '  '.join(f"{lab}: on Z {on_z[k]*1e9:.3f}, off the identity {off_id[k]*1e9:.3f}, "
                                                    f"loss x T1 {-(H + Ar)[k, k]*1e9:.3f}" for k, lab in enumerate('XYZ')))
+
+    print("\n  Where the damping sits in a gate (XYZ, theta 0.25, n=4, T1 200 us, light 0): the exact map with the damping after"
+          " each gate, before it, and after each of 64 equal slices of it")
+    for place in ('after', 'before', 64):
+        A, res = affine_map(4, step(4, 0.0, T1=200e-6, place=place)); T = A[:, :3]
+        S, K = (T + T.T) / 2, (T - T.T) / 2
+        print(f"   {str(place):6s} constant/site X {A[0,3]/4:.4e} Y {A[1,3]/4:.4e} Z {A[2,3]/4:.4e}; factors {T[0,0]:.6f} {T[1,1]:.6f} "
+              f"{T[2,2]:.6f} (spread {np.ptp(np.diag(T)):.1e}); symmetric XY {S[0,1]:+.2e} XZ {S[0,2]:+.2e} YZ {S[1,2]:+.2e}; antisymmetric XY {K[0,1]:+.2e} "
+              f"XZ {K[0,2]:+.2e} YZ {K[1,2]:+.2e}; residual {res.max():.1e}")
 
     print("\n  The even part of a start (half the sum of the start and its Z^n image), n=4, T1 200 us: sum X after 12 steps")
     rng = np.random.default_rng(7)

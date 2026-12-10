@@ -5,7 +5,7 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits, read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25), T₁ also placed before each gate and in 64 slices of it (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -181,6 +181,11 @@ compiled frames setting a factor. Adjacency: README Test 1 near :93 reads, in a 
 own cz compiles, dephasing inside the compiled gates keeping its zero, and this page reads dephasing inside its rzz
 compile giving X_tot and Y_tot different factors from the frames' timeline; both are dephasing seen through compiled
 frames, and the README's Test 1 cites this page for the constant alone.
+Where the damping sits in a gate (2026-12-10): simulations/zn_mirror_compiled_noise.py sets each gate at the middle
+of its duration with the noise through every interval, an sx as eight slices in its sx-pulse cases (the dephasing
+figures above); THE_CHANNEL_BOTH_WAYS_ON_A_PATH places its noise around whole bond gates or after each whole native
+pulse (channel_both_ways_gate.py near :288), and near :8 runs the way back with each error before its gate; this
+page's before-and-after reading sits beside that reverse and is not joined to it here.
 -->
 
 **What this is about.** The page on [checking open dynamics](README.md) asks for a law whose signal does not
@@ -391,7 +396,7 @@ the other two pairs; across the six orders below it sits, at the same size, betw
 last term handed to the transpiler) and an antisymmetric part on all three pairs (up to 2.9 · 10⁻⁴); the constants per site and
 every other entry are the same at n = 4, 6 and 8, and each row leaves a residual of 3 · 10⁻⁴ off the span. The
 antisymmetric part is a small rotation of the total spin; its part between X_tot and Y_tot rotates the transverse sum
-about z by 1.3 · 10⁻⁴ rad per step, a shift of the frequency the check reads; with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
+about z by 1.3 · 10⁻⁴ rad per step; with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
 0.997671 ± 2.8 · 10⁻⁴ i, so the equal diagonal is not an equal decay of every direction. Pure
 dephasing of 200 µs in its place gives no constant and no off-diagonal part, and the factor 0.998002 on X_tot and
 Z_tot against 0.997544 on Y_tot. At θ = 0.1 and 0.4 (n = 4) the factor under T₁ is again one for all three sums to the
@@ -451,6 +456,15 @@ alone would give 0.55514 at twelve steps. At twelve steps, T₁ of 100 µs in pl
 1.3 · 10⁻³, pure dephasing of 200 µs added by the same and of 50 µs by 5.2 · 10⁻³. These are far below the shot
 noise: from this start ΣX has a variance of 4.00 = n after twelve steps, so 10⁴ shots resolve it to 0.02, against sums of 0.05
 and 0.03, and at that budget the ratio itself is not resolved.
+
+Every reading from total_spin_compiled_gates.py of T₁ or pure dephasing inside the compiled gates before this
+paragraph, pure dephasing's zero off-diagonal part among them, lumps the damping after each gate; how the frames run inside a gate depends on the pulses. For XYZ at θ = 0.25, n = 4, T₁ of 200 µs and
+light 0, with T₁ placed before each gate instead, the diagonal entry, the constants and the symmetric part stay to the
+digits given above (the three diagonal entries now differing by 3 · 10⁻⁸), the antisymmetric part between X_tot and Z_tot changes sign, and the other two pairs exchange the
+sizes of their rotations, the one about z becoming 2.9 · 10⁻⁴ rad per step. After each of 64 equal slices of every
+timed gate, a constant generator through each and so one model of a pulse, the diagonal entry is 0.997821, the constant per
+site 1.09 · 10⁻³ on X_tot and Z_tot, the symmetric part −3.1 · 10⁻⁴ between X_tot and Z_tot and −4.5 · 10⁻⁵ on the
+other two pairs, and the rotations about z and about x 2.4 · 10⁻⁴ rad per step each.
 
 Static ZZ crosstalk acting through the step bends the law less than the same angle as one layer at the end of the
 step. In the script the crosstalk of each moment acts after that moment's gates, that of an sx moment as one lump in
@@ -716,10 +730,10 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 - For the transverse sum, noise inside the compiled gates other than T₁, pure dephasing and static crosstalk, other
   compilations than three native rzz (the six orders of the bond's terms are read for T₁ alone, at θ = 0.25 and
-  n = 4), why the parts of the carried sums' time on Z and off the identity trade exactly in the nine-gate compiles
+  n = 4), how the frames run inside a gate, which the pulses set, why the parts of the carried sums' time on Z and off the identity trade exactly in the nine-gate compiles
   (in XYZ the values printed at the three θ fit X and Z on Z for 100 ns + a and off the identity for 300 ns + a, Y for
-  100 ns and 300 ns + 2a, with a = 100 ns · sin²2θ), why only T₁'s coupling of the first and the last term's sums,
-  made in the middle term's moments, has a symmetric part, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
+  100 ns and 300 ns + 2a, with a = 100 ns · sin²2θ), why, with the damping after each gate, only T₁'s coupling of the first and the last term's sums has a
+  symmetric part, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
   durations a device serves on the day, and whether the virtual rz that prepares a start's Z^⊗n image changes the
   coherent errors of the gates after it; the bends of noise placed with the
   gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
