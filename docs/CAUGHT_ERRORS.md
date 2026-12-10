@@ -7044,3 +7044,29 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 - **Shape.** New: 560 (a prediction that came true taken as proof of its decomposition), 561 (small entries called a projection's residue without asking what generates them), 562 (an argument per layer skipping the gates inside a layer), 563 (a matrix symmetry claimed from entry positions), 564 (a part counted beside the whole containing it), 565 (a law gate's band passing a deviation from its predicted ratio). Known: 285 (a verifier credited with facts it never prints), 536 (a first-order mechanism for a reading that is not linear), 557 (a statement quoted from hosts that do not all hold it), the spent-word check, and the scope sweep on a Status line.
 - **Left open.** Why the time on Z and the time off the identity trade exactly in the nine-gate compiles. Why only the first and last term's sums couple with a symmetric part; a candidate, unprinted, puts the ratio 3.260/1.534 = 2.125 at the rzz/sx durations 68/32 ns. The cube is silent on the weights cos 2θ and a = 100 ns·sin²2θ.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, where T₁'s damping sits in a gate: a model's placement handed to the device reading, and scope sentences drawn by position (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.**
+  - The page landed in 8781a7e5 read the antisymmetric part of one step as a rotation about z of 1.3 · 10⁻⁴ rad per step, "a shift of the frequency the check reads", and the writer gave it to Tom as the device reading. The number belongs to the script's placement of the damping, lumped after each gate: placed before each gate it is 2.9 · 10⁻⁴, and spread through 64 slices of each timed gate 2.4 · 10⁻⁴ (about z and about x each).
+  - The candidate in 54a97852's open list, the ratio 3.260/1.534 = 68/32 ns of the first and last term's coupling, is that placement too. The two directions fall in different gates only because the whole gate is charged at its end.
+  - The writer also told Tom that equal durations would make that coupling purely antisymmetric. Both directions carry the same sign, so it would be purely symmetric.
+  - Repair rounds then found errors in the repairs:
+    - a scope sentence reached only backward ("these two paragraphs"), then too far ("every reading before this paragraph" took in the sweep record's other scripts);
+    - an exchange identity (before = after with the first and last term's sums exchanged) was gated over orders and θ but not over the durations or the light that break it;
+    - its tolerance counted additions and not products;
+    - a sweep sentence gave THE_CHANNEL_BOTH_WAYS_ON_A_PATH noise inside a pulse, which it never places there;
+    - an Open clause carried the before placement from XYZ, where first and last are X and Z, to every order.
+- **How caught.** Tom chose to look first at "why only the first and last term's sums have a symmetric part". The writer, reading the frames gate by gate (cube first), wrote down the per-gate rates. The writer then sliced the gates and saw the antisymmetric part of that coupling fall as 1/m. The advisor asked for the before placement, which traded the antisymmetric part exactly. Five rounds followed, each with a cube-lens reader: cube lens with record and scope; the same pair; one reader in each of rounds 3 to 5. Tom: "Kannst du so machen", "Du kannst landen".
+- **Fixed.**
+  - The frequency clause is cut.
+  - A paragraph says that every reading from total_spin_compiled_gates.py of T₁ or pure dephasing inside the compiled gates lumps the damping after each gate, the zero off-diagonal part of pure dephasing among them. It reads the before placement and 64 slices at one named point. The script's step() takes the placement, and Part 4 prints the three exact maps.
+  - The exchange identity, its gate and its helper are taken off the page and the script and kept in the task notes.
+  - The sweep record names where the neighbouring scripts place their noise without joining them. Open keeps "with the damping after each gate".
+- **Shape.** New: 566 (a counterfactual stated without computing it), 567 (a scope sentence drawn by position, not by the source of what it scopes), 568 (an error model that counts the additions and not the products), 569 (a label generalised from the one case in which two labels coincide). Known: 556 (a number from a model's placement read as physics), 441 (a test point that cannot break the claim), 557 (a statement given to a host that does not hold it).
+- **Left open.**
+  - Which placement a device's pulses give.
+  - Why the before placement is the after placement with the first and last sums exchanged. A reader's half: before(C) = S·after(C reversed)·S through §9's transposition. The other half is an identity over the compile, on which the cube is silent.
+  - Why the constant rises by 8.6 % under slicing.
+  - The two open questions of 54a97852, now read with the damping after each gate.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
