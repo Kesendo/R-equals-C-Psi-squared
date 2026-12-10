@@ -26,7 +26,34 @@ residual off (X_tot, Y_tot, Z_tot, 1), and as the dose response of part 2 from |
 the bonds gated in each layer alone and on the others alone. The crosstalk of an sx moment acts after the sx, a
 lump in the frame of the rzz that follows, not spread through the pulse.
 
-Runs in about twenty seconds. Needs Qiskit (the transpiler only)."""
+Part 4, the step whole. At light 0, the one-step map on (X_tot, Y_tot, Z_tot, 1) under T1 and under pure dephasing
+(200 us each), per site, at theta 0.1, 0.25 and 0.4 (n = 4) and at n = 4, 6, 8 (theta 0.25): the constant, the three
+diagonal entries, the symmetric and the antisymmetric off-diagonal parts, and each row's residual. T1 from the
+frames alone (n = 4, light 0), for each of the six orders in which the three terms can be handed to the transpiler
+(theta 0.25): the pair sums carried through the compiled bond and read after each timed gate on each qubit it takes,
+the time each sits on Z at that qubit and the time it is off the identity there, and the first order of the damping
+split into its heights and its arrow I -> Z. The heights cost half the time on Z plus half the time off the
+identity; with every rz a multiple of pi/2 and the same single-qubit gates on both qubits, the carried pair turns
+XX, YY, ZZ give the three pair sums three different characters, so the heights give nothing off the diagonal and the
+arrow nothing on it, both printed and asserted gate by gate (the conditions asserted for each compile; between the
+two qubits' gates of a moment damping on one qubit commutes with a gate on the other and with an rz on its own).
+Against the exact map on all nine entries, the gap falling as 1/T1^2 (T1 = 0.2, 0.63, 2 ms, the change per half
+decade falling by sqrt 10, the next order), the exact diagonal entries with their spread and the eigenvalues of the 3 x 3 part,
+whether the frames and the exact map agree on which orders give one diagonal entry for all three sums, and the exact
+symmetric part per order; for XYZ the constants from the arrow's identity component and the off-diagonal entries
+from the arrow and from the heights beside the exact ones, and the diagonal under pure dephasing from the same
+frames (a transverse letter decays, a Z does not); and the frames of XYZ at theta 0.1 and 0.4. The damping is p =
+duration/T1 per gate, lumped after the gate, so the second order and the times belong to this model. The even part
+of a start under Z^n (half the sum of the start and its image), n = 4, T1 200 us, light 0 and 0.1, twelve steps
+exactly, against the projected map fed by <Z_tot> alone, for named and random starts, and the map with its off-
+diagonal entries set to zero. Two arms, light 0.1 against light 0, from the maximally mixed start (n = 4): the ratio
+of the sums X, exact and from the map, with T1 at 100 and 200 us and with pure dephasing of 200 and 50 us added, the
+ratio from the constant on X_tot and the diagonal entry alone, and the variance of the sum X and <Z_tot> after twelve
+steps; the
+light is one layer at the end of the step, so it multiplies the X and Y rows, constants included, by exactly
+e^(-0.1), and leaves Z_tot alone.
+
+Runs in about half a minute. Needs Qiskit (the transpiler only)."""
 import numpy as np
 import scipy.linalg as sla
 from scipy.optimize import least_squares
@@ -42,10 +69,16 @@ I2 = np.eye(2, dtype=complex)
 ZZ = np.kron(Z, Z)
 
 
-def compiled_bond():
-    """The compiled bond as (name, qubits, matrix) with kron(first, second) ordering; checked against the exact bond."""
+def compiled_bond(order='XYZ', theta=None):
+    """The compiled bond as (name, qubits, matrix) with kron(first, second) ordering; checked against the exact bond.
+    order: the order in which the three terms are handed to the transpiler; theta defaults to THETA."""
+    theta = THETA if theta is None else theta
+    key = (order, theta)
+    if key in _BONDS:
+        return _BONDS[key]
     qc = QuantumCircuit(2)
-    qc.rxx(2 * THETA, 0, 1); qc.ryy(2 * THETA, 0, 1); qc.rzz(2 * THETA, 0, 1)
+    for c in order:
+        getattr(qc, 'r' + 2 * c.lower())(2 * theta, 0, 1)
     t = transpile(qc, basis_gates=['rzz', 'sx', 'rz', 'x'], optimization_level=1, seed_transpiler=1)
     ops = []
     for ins in t.data:
@@ -61,12 +94,17 @@ def compiled_bond():
         else:
             G = np.kron(M, I2) if qs[0] == 0 else np.kron(I2, M)
         U = G @ U
-    T = sla.expm(-1j * THETA * (np.kron(X, X) + np.kron(Y, Y) + ZZ))
+    T = sla.expm(-1j * theta * (np.kron(X, X) + np.kron(Y, Y) + ZZ))
     ph = np.vdot(T.reshape(-1), U.reshape(-1)); ph /= abs(ph)
     assert np.abs(U - ph * T).max() < 1e-12, "the compiled bond is not the bond"
-    names = [o[0] for o in ops if o[0] != 'rz']
-    assert names == ['sx', 'sx', 'rzz'] * 3, f"another compilation than the one read on the page: {names}"
+    if order == 'XYZ':
+        names = [o[0] for o in ops if o[0] != 'rz']
+        assert names == ['sx', 'sx', 'rzz'] * 3, f"another compilation than the one read on the page: {names}"
+    _BONDS[key] = ops
     return ops
+
+
+_BONDS = {}
 
 
 def duration(name, qs):
@@ -97,11 +135,11 @@ def dephase(p):
     return [np.sqrt(1 - p) * I2, np.sqrt(p) * Z]
 
 
-def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all'):
+def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='XYZ', theta=None):
     """One step as a list of ('U', matrix, qubits) and ('K', kraus list, qubits), in time order. T1 (or Tphi, pure
     dephasing) acts on each qubit after each timed gate it takes; timed crosstalk acts after each moment's gates, on
     every ring bond, or only on the bonds gated in that layer ('gated') or only on the others ('idle')."""
-    bond = compiled_bond(); mom = moments(bond)
+    bond = compiled_bond(order, theta); mom = moments(bond)
     rate = 2 * np.pi * zeta * 1e-3 / 4 * 1e6
     layers = [[(k, k + 1) for k in range(0, n, 2)], [(k, (k + 1) % n) for k in range(1, n, 2)]]
     ring = [(k, (k + 1) % n) for k in range(n)]
@@ -213,6 +251,133 @@ def fit_rate(S, read=np.arange(0, 13, 2.0)):
     return best.x[1]
 
 
+def affine_map(n, ops):
+    """E^dagger(X_tot), E^dagger(Y_tot), E^dagger(Z_tot) projected on (X_tot, Y_tot, Z_tot, 1): the 3 x 4 matrix of
+    coefficients and each row's residual relative to the norm of its image."""
+    B = [total(n, X), total(n, Y), total(n, Z), np.eye(2 ** n, dtype=complex)]
+    A = np.zeros((3, 4)); res = np.zeros(3)
+    for i in range(3):
+        O = Tensor(n, B[i].copy()); apply_adjoint(O, ops); M = O.matrix()
+        A[i] = [np.real(np.vdot(b, M) / np.vdot(b, b)) for b in B]
+        res[i] = np.linalg.norm(M - sum(a * b for a, b in zip(A[i], B))) / np.linalg.norm(M)
+    return A, res
+
+
+LETTERS = {'I': I2, 'X': X, 'Y': Y, 'Z': Z}
+STRINGS = [(a + b, np.kron(LETTERS[a], LETTERS[b])) for a in 'IXYZ' for b in 'IXYZ']
+P1 = np.diag([0.0, 1.0]).astype(complex)
+LOWER = np.array([[0, 0], [1, 0]], complex)
+
+
+def embed(M, qs):
+    if len(qs) == 2:
+        return M if qs == [0, 1] else M.reshape(2, 2, 2, 2).transpose(1, 0, 3, 2).reshape(4, 4)
+    return np.kron(M, I2) if qs[0] == 0 else np.kron(I2, M)
+
+
+def damping_derivative(F, q):
+    """d/dp at p = 0 of the adjoint amplitude damping on qubit q of a two-qubit operator F:
+    A -> -(P1 A + A P1)/2 + |1><0| A |0><1|, so X -> -X/2, Y -> -Y/2, Z -> I - Z."""
+    T4 = F.reshape(2, 2, 2, 2); out = np.zeros_like(T4)
+    for i in range(2):
+        for k in range(2):
+            if q == 0:
+                A = T4[:, i, :, k]
+                out[:, i, :, k] = -0.5 * (P1 @ A + A @ P1) + LOWER @ A @ LOWER.conj().T
+            else:
+                A = T4[i, :, k, :]
+                out[i, :, k, :] = -0.5 * (P1 @ A + A @ P1) + LOWER @ A @ LOWER.conj().T
+    return out.reshape(4, 4)
+
+
+def frame_first_order(order='XYZ', theta=None):
+    """The first order in 1/T1 of one compiled bond on the pair sums, read from the frames of the unitary gates alone.
+    The whole bond keeps the pair's total spin, so the gates after a point pull a pair sum back to what the gates
+    before it make of it: the frame at a gate is the prefix applied to P_a + P_b. After each timed gate, on each
+    qubit q it takes, the damping's derivative is split into its heights (diagonal on the letters at q: X and Y -1/2,
+    Z -1) and its arrow (Z at q -> I at q), and checked against damping_derivative. Returns, per bond and in seconds:
+    the time the carried P_a + P_b sits on Z at the damped qubit and the time it is off the identity there (each a
+    weight times a duration, summed over the gates and both qubits), and the 3 x 3 matrices of the heights and of the
+    arrow, entry [i, j] the first-order coefficient of the j-th pair sum in the image of the i-th (times T1); and,
+    gate by gate, the largest arrow on the diagonal and the largest height off it (per unit time); and the arrow's
+    coefficient of the identity in the image of each pair sum (times T1), which per site and step is the constant."""
+    pairs = [np.kron(P, I2) + np.kron(I2, P) for P in (X, Y, Z)]
+    expand = dict(STRINGS); height = {'I': 0.0, 'X': -0.5, 'Y': -0.5, 'Z': -1.0}
+    on_z = np.zeros(3); off_identity = np.zeros(3); H = np.zeros((3, 3)); Ar = np.zeros((3, 3)); worst = [0.0, 0.0]
+    const = np.zeros(3)
+    U = np.eye(4, dtype=complex)
+    for name, qs, M in compiled_bond(order, theta):
+        U = embed(M, qs) @ U
+        d = duration(name, qs)
+        if d == 0:
+            continue
+        F = [U @ O @ U.conj().T for O in pairs]
+        for q in qs:
+            for i in range(3):
+                c = {lab: np.vdot(S, F[i]) / 4 for lab, S in STRINGS}
+                norm = sum(abs(v) ** 2 for v in c.values())
+                on_z[i] += d * sum(abs(v) ** 2 for lab, v in c.items() if lab[q] == 'Z') / norm
+                off_identity[i] += d * sum(abs(v) ** 2 for lab, v in c.items() if lab[q] != 'I') / norm
+                Fh = sum(height[lab[q]] * v * expand[lab] for lab, v in c.items())
+                Fa = sum(v * expand[lab[:q] + 'I' + lab[q + 1:]] for lab, v in c.items() if lab[q] == 'Z')
+                assert np.abs(Fh + Fa - damping_derivative(F[i], q)).max() < 1e-14, "heights and arrow are not the derivative"
+                const[i] += d * np.real(np.trace(Fa)) / 4
+                for j in range(3):
+                    nj = np.real(np.vdot(F[j], F[j]))
+                    h, a = np.real(np.vdot(F[j], Fh)) / nj, np.real(np.vdot(F[j], Fa)) / nj
+                    H[i, j] += d * h; Ar[i, j] += d * a
+                    if i == j:
+                        worst[0] = max(worst[0], abs(a))
+                    else:
+                        worst[1] = max(worst[1], abs(h))
+    return on_z, off_identity, H, Ar, worst, const
+
+
+def same_clifford_gates(order='XYZ', theta=None):
+    """Whether every rz of the compiled bond is a multiple of pi/2 and both qubits take the same single-qubit gates
+    between the rzz (the conditions of the character reading in Part 4)."""
+    qc = QuantumCircuit(2)
+    theta = THETA if theta is None else theta
+    for c in order:
+        getattr(qc, 'r' + 2 * c.lower())(2 * theta, 0, 1)
+    t = transpile(qc, basis_gates=['rzz', 'sx', 'rz', 'x'], optimization_level=1, seed_transpiler=1)
+    seq = {0: [], 1: []}; quarter = True
+    for ins in t.data:
+        qs = [t.find_bit(q).index for q in ins.qubits]
+        if ins.operation.name == 'rz':
+            k = float(ins.operation.params[0]) / (np.pi / 2)
+            quarter = quarter and abs(k - round(k)) < 1e-12
+        if len(qs) == 1:
+            seq[qs[0]].append((ins.operation.name, tuple(round(float(x), 12) for x in ins.operation.params)))
+        else:
+            seq[0].append('rzz'); seq[1].append('rzz')
+    return quarter and seq[0] == seq[1]
+
+
+def even_part(n, rho):
+    """The part of rho that conjugation by Z^n keeps: half the sum of rho and its Z^n image."""
+    Zn = np.diag([(-1.0) ** bin(i).count('1') for i in range(2 ** n)]).astype(complex)
+    return (rho + Zn @ rho @ Zn) / 2
+
+
+def sum_x(n, ops, rho0, steps=12):
+    XT = total(n, X); R = Tensor(n, rho0.copy()); out = []
+    for st in range(steps + 1):
+        out.append(np.real(np.trace(XT @ R.matrix())))
+        if st < steps:
+            apply_forward(R, ops)
+    return np.array(out)
+
+
+def affine_sum_x(A, z0, steps=12):
+    """Sum X after each step from the projected map alone, starting from (0, 0, z0): an even part has no
+    transverse sums."""
+    v = np.array([0.0, 0.0, z0]); out = [0.0]
+    for _ in range(steps):
+        v = A[:, :3] @ v + A[:, 3]; out.append(v[0])
+    return np.array(out)
+
+
 if __name__ == '__main__':
     s2 = 1 / np.sqrt(2)
     plus, minus = np.array([s2, s2], complex), np.array([s2, -s2], complex)
@@ -256,3 +421,112 @@ if __name__ == '__main__':
             for bonds in ('gated', 'idle'):
                 m = one_step_map(n, step(n, 0.1, zeta=zeta, timed=True, bonds=bonds))
                 print(f"  n={n} zeta {zeta:4.1f} kHz, timed, only on the {bonds:5s} bonds residual: X_tot {m['X'][1]:.1e}, Y_tot {m['Y'][1]:.1e}")
+
+    print("\nPart 4. The step whole, light 0: the map on (X_tot, Y_tot, Z_tot, 1), per site, with each row's residual")
+    for theta in (0.1, 0.25, 0.4):
+        for n in ((4, 6, 8) if theta == THETA else (4,)):
+            for lab, kw in (('T1 200 us', {'T1': 200e-6}), ('Tphi 200us', {'Tphi': 200e-6})):
+                A, res = affine_map(n, step(n, 0.0, theta=theta, **kw)); T = A[:, :3]
+                S, K = (T + T.T) / 2, (T - T.T) / 2
+                print(f"  theta {theta} n={n} {lab}: constant/site X {A[0,3]/n:.3e} Y {A[1,3]/n:.3e} Z {A[2,3]/n:.3e}; "
+                      f"factors {T[0,0]:.6f} {T[1,1]:.6f} {T[2,2]:.6f}; symmetric XY {S[0,1]:+.1e} XZ {S[0,2]:+.1e} YZ {S[1,2]:+.1e}; "
+                      f"antisymmetric XY {K[0,1]:+.1e} XZ {K[0,2]:+.1e} YZ {K[1,2]:+.1e}; residual {res[0]:.1e} {res[1]:.1e} {res[2]:.1e}")
+
+    print("\n  T1 from the frames alone, per term order (n=4; times in ns per bond; first order against the exact map;"
+          " a step is two layers, each pair passing one bond in each)")
+    for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
+        shape = ''.join({'sx': 's', 'rzz': 'R', 'x': 'x'}[o[0]] for o in compiled_bond(order) if o[0] != 'rz')
+        assert same_clifford_gates(order), "a compile outside the character reading"
+        on_z, off_id, H, Ar, worst, const = frame_first_order(order)
+        loss = -np.diag(H + Ar)
+        print(f"  {order} {shape:12s} " + '  '.join(f"{lab}: on Z {on_z[k]*1e9:.3f}, off the identity {off_id[k]*1e9:.3f}, "
+                                                   f"loss x T1 {loss[k]*1e9:.3f}" for k, lab in enumerate('XYZ')))
+        # the heights cost half the time on Z plus half the time off the identity; the arrow adds nothing on the diagonal
+        assert np.abs(-np.diag(H) - (on_z + off_id) / 2).max() < 1e-21
+        print(f"      the arrow on the diagonal {np.abs(np.diag(Ar)).max():.1e} s, at any one gate {worst[0]:.1e}; "
+              f"the heights off the diagonal {np.abs(H - np.diag(np.diag(H))).max():.1e} s, at any one gate {worst[1]:.1e}")
+        # zero by the characters; what is left is the rounding of 4 x 4 products
+        assert worst[0] < 1e-14 and worst[1] < 1e-14, "the characters do not select as read"
+        gaps = []
+        for T1 in (200e-6, 200e-6 * np.sqrt(10), 2e-3):
+            A, _ = affine_map(4, step(4, 0.0, T1=T1, order=order))
+            gaps.append((A[:, :3] - (np.eye(3) + 2 * (H + Ar) / T1)) * T1 ** 2)
+        gaps = np.array(gaps)
+        d1, d2 = np.abs(gaps[0] - gaps[1]).max(), np.abs(gaps[1] - gaps[2]).max()
+        A, _ = affine_map(4, step(4, 0.0, T1=200e-6, order=order)); f = np.diag(A[:, :3])
+        ev = np.linalg.eigvals(A[:, :3])
+        print(f"      exact factors at T1 200 us {f[0]:.6f} {f[1]:.6f} {f[2]:.6f} (spread {np.ptp(f):.1e}; eigenvalues of the 3 x 3 part "
+              f"{', '.join(f'{e.real:.6f}{e.imag:+.2e}i' for e in ev)}); (exact - first order) x T1^2, all nine entries, "
+              f"largest {np.abs(gaps[-1]).max():.2e} s^2, change per half decade of T1 {d1:.1e} then {d2:.1e}, ratio {d1 / d2:.4f} (the next order, 1/T1^3, gives sqrt 10 = {np.sqrt(10):.4f})")
+        assert abs(d1 / d2 / np.sqrt(10) - 1) < 0.01, "the map does not approach the frames' first order as 1/T1^2"
+        assert (np.ptp(loss) < 1e-21) == (np.ptp(f) < 1e-6), "the frames and the exact map disagree on one factor"
+        Sym = (A[:, :3] + A[:, :3].T) / 2
+        print(f"      exact symmetric part XY {Sym[0,1]:+.1e} XZ {Sym[0,2]:+.1e} YZ {Sym[1,2]:+.1e}")
+        if order == 'XYZ':
+            print(f"      constant per site and step from the frames {const[0]/200e-6:.4e} {const[1]/200e-6:.4e} {const[2]/200e-6:.4e} "
+                  f"(Y/X {const[1]/const[0]:.5f}, cos 2theta {np.cos(2 * THETA):.5f}); exact {A[0,3]/4:.4e} {A[1,3]/4:.4e} {A[2,3]/4:.4e}")
+            for i, j in ((0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)):
+                print(f"      entry {'XYZ'[i]} <- {'XYZ'[j]}: arrow {2*Ar[i,j]/200e-6:+.3e}, heights {2*H[i,j]/200e-6:+.1e}, exact {A[i,j]:+.3e}")
+            for Tphi in (200e-6,):
+                Ad, _ = affine_map(4, step(4, 0.0, Tphi=Tphi, order=order))
+                print(f"      pure dephasing {Tphi*1e6:.0f} us: 1 - 2 x (time off the identity - time on Z)/Tphi "
+                      + ' '.join(f"{1 - 2 * (off_id[k] - on_z[k]) / Tphi:.6f}" for k in range(3))
+                      + "; exact " + ' '.join(f"{Ad[k, k]:.6f}" for k in range(3)))
+
+    for theta in (0.1, 0.4):
+        assert same_clifford_gates('XYZ', theta), "a compile outside the character reading"
+        on_z, off_id, H, Ar, worst, const = frame_first_order('XYZ', theta)
+        assert worst[0] < 1e-14 and worst[1] < 1e-14, "the characters do not select as read"
+        print(f"  XYZ at theta {theta}: constant per site from the frames, Y/X {const[1]/const[0]:.5f} against cos 2theta "
+              f"{np.cos(2 * theta):.5f}, X {const[0]/200e-6:.4e}, Z {const[2]/200e-6:.4e} at T1 200 us")
+        print(f"  XYZ at theta {theta}: " + '  '.join(f"{lab}: on Z {on_z[k]*1e9:.3f}, off the identity {off_id[k]*1e9:.3f}, "
+                                                   f"loss x T1 {-(H + Ar)[k, k]*1e9:.3f}" for k, lab in enumerate('XYZ')))
+
+    print("\n  The even part of a start (half the sum of the start and its Z^n image), n=4, T1 200 us: sum X after 12 steps")
+    rng = np.random.default_rng(7)
+    def random_qubit():
+        v = rng.normal(size=2) + 1j * rng.normal(size=2); return v / np.linalg.norm(v)
+    def random_product():
+        psi = np.array([1.0 + 0j])
+        for k in range(4):
+            psi = np.kron(psi, random_qubit())
+        return np.outer(psi, psi.conj())
+    G = rng.normal(size=(16, 16)) + 1j * rng.normal(size=(16, 16)); rho_random = G @ G.conj().T / np.trace(G @ G.conj().T)
+    zero, one = np.array([1, 0], complex), np.array([0, 1], complex)
+    starts = [('|+>,|+i>', product_start(4, plus, plus_i)), ('|+>,|->', product_start(4, plus, minus)),
+              ('maximally mixed', np.eye(16, dtype=complex) / 16), ('|0101>', product_start(4, zero, one)),
+              ('|0000>', product_start(4, zero, zero)), ('|1111>', product_start(4, one, one))]
+    starts += [(f'random product {i}', random_product()) for i in range(3)] + [('random state', rho_random)]
+    ZT4 = total(4, Z)
+    for ell in (0.0, 0.1):
+        ops = step(4, ell, T1=200e-6); A, _ = affine_map(4, ops)
+        print(f"   light {ell}:")
+        for name, rho in starts:
+            e = even_part(4, rho); z0 = np.real(np.trace(ZT4 @ e))
+            ex, af = sum_x(4, ops, e), affine_sum_x(A, z0)
+            print(f"     {name:17s} <Z_tot> {z0:+.3f}: exact {ex[12]:.6f}, from the map and <Z_tot> alone {af[12]:.6f}, "
+                  f"largest difference over the 12 steps {np.abs(ex - af).max():.1e}")
+        A0 = A.copy(); A0[:, :3] = np.diag(np.diag(A[:, :3]))
+        print(f"     |0000> from the map with its off-diagonal entries set to zero: {affine_sum_x(A0, 4.0)[12]:.6f}")
+
+    print("\n  Two arms, light 0.1 against light 0, from the maximally mixed start (n=4): the ratio of the sums X")
+    for lab, kw in (('T1 200 us', {'T1': 200e-6}), ('T1 100 us', {'T1': 100e-6}),
+                    ('T1 200 us, Tphi 200 us', {'T1': 200e-6, 'Tphi': 200e-6}), ('T1 200 us, Tphi 50 us', {'T1': 200e-6, 'Tphi': 50e-6})):
+        arms = {}
+        for ell in (0.0, 0.1):
+            ops = step(4, ell, **kw); A, _ = affine_map(4, ops)
+            arms[ell] = (sum_x(4, ops, np.eye(16, dtype=complex) / 16), affine_sum_x(A, 0.0), A[0, 3], A[0, 0])
+        print(f"   {lab:22s} constants bright/dark {arms[0.1][2]/arms[0.0][2]:.6f} (e^-0.1 = {np.exp(-0.1):.6f}); ratio at k = 4, 8, 12: "
+              + ', '.join(f"exact {arms[0.1][0][k]/arms[0.0][0][k]:.5f} map {arms[0.1][1][k]/arms[0.0][1][k]:.5f}" for k in (4, 8, 12)))
+        if lab == 'T1 200 us':
+            XT4 = total(4, X); ZT4 = total(4, Z)
+            for ell in (0.0, 0.1):
+                R = Tensor(4, np.eye(16, dtype=complex) / 16); ops = step(4, ell, **kw)
+                for _ in range(12):
+                    apply_forward(R, ops)
+                M = R.matrix(); m1 = np.real(np.trace(XT4 @ M))
+                print(f"   {'':22s} variance of sum X after 12 steps at light {ell}: {np.real(np.trace(XT4 @ XT4 @ M)) - m1 ** 2:.4f}; "
+                      f"<Z_tot> {np.real(np.trace(ZT4 @ M)):.5f}")
+        geo = lambda c, f, k: c * (1 - f ** k) / (1 - f)
+        print(f"   {'':22s} the constant on X_tot and the diagonal entry alone, no Z_tot fed back, at k = 12: "
+              f"{geo(arms[0.1][2], arms[0.1][3], 12) / geo(arms[0.0][2], arms[0.0][3], 12):.5f}")

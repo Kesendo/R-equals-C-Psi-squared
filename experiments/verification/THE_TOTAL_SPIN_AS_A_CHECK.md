@@ -1,11 +1,11 @@
 # The total spin as a check
 
-**Date:** 2026-12-07 to 2026-12-09
+**Date:** 2026-12-07 to 2026-12-10
 **Authors:** Thomas Wicht, Claude (Opus 5.5)
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁ inside the compiled gates at four to eight qubits and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits, read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -13,7 +13,7 @@ dynamics under the sum); those three import [`total_spin_model.py`](../../simula
 [`total_spin_layers.py`](../../simulations/verification/total_spin_layers.py) (noise after each gate: the layer rule
 and whether its bend can be seen, seconds),
 [`total_spin_compiled_gates.py`](../../simulations/verification/total_spin_compiled_gates.py) (T₁ and static
-crosstalk inside the compiled gates, about twenty seconds; Qiskit's transpiler) and
+crosstalk inside the compiled gates, the whole step and its frames, about half a minute; Qiskit's transpiler) and
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
 excitation, about twenty seconds) stand alone;
 [`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py) reads the stored
@@ -169,6 +169,18 @@ can carry its letters across the parity, pointing to the F82 proof's rule under 
 claim, about the generator alone, carries no such pointer; the body cites both, F120, the F82 proof and the Z^⊗N
 partnership's pair. Whether the
 broken zero in README Test 1's null model comes from the same arrow is not read; README Test 1 points here.
+The step whole and its frames (2026-12-10; one scout, the pointers read at the source): no store sums over a compiled
+gate the time a letter spends on Z at the damped qubit. One frame at a time it is MirrorWorld's: LetterCubeTests
+Damping_Is_A_Height_And_One_Arrow (heights 0, 2, 2, 4 over four on I, X, Y, Z) and TheodoliteTests
+In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y (in the sx frame the full height on Y, the letter carried onto
+Z). REALITY_WINDOW §7 near :629 takes a frame's time over T₁ as the budget of an odd letter, not as a factor;
+IBM_CONCENTRATOR_RELOADED near :119 pins a matched-depth ratio of two arms, in which a shared factor cancels, not an
+added constant. Nothing on the even part of a start feeding the sums nearly through the trace and ⟨Z_tot⟩ alone; OpenArcs, the glossary,
+fw.Confirmations, docs/CAUGHT_ERRORS.md and the Diagnostics witnesses: nothing on a letter's time on Z or on
+compiled frames setting a factor. Adjacency: README Test 1 near :93 reads, in a null model of thermal T₁ and T₂ on its
+own cz compiles, dephasing inside the compiled gates keeping its zero, and this page reads dephasing inside its rzz
+compile giving X_tot and Y_tot different factors from the frames' timeline; both are dephasing seen through compiled
+frames, and the README's Test 1 cites this page for the constant alone.
 -->
 
 **What this is about.** The page on [checking open dynamics](README.md) asks for a law whose signal does not
@@ -371,6 +383,74 @@ a start and its Z^⊗n image, is that of [the Z^⊗N partnership](../mirror/Z_N_
 rate λ fitted to steps 0, 2, …, 12 at light 0 and at 0.1 per step, and λ(0.1) − λ(0) − 0.1), T₁
 inside the gates moves λ(0.1) − λ(0) − 0.1 by −1.1 · 10⁻³ at n = 4 and 6 from the start alone and by 2 · 10⁻⁶ or less
 from half the difference.
+
+Read whole at light 0, one step with T₁ of 200 µs inside the gates is, projected on (X_tot, Y_tot, Z_tot, 1), a
+constant per site of 1.0 · 10⁻³ on X_tot and Z_tot and 0.88 · 10⁻³ on Y_tot, one diagonal entry 0.997772 for all
+three sums (the three differ by 6 · 10⁻⁹), a symmetric part between X_tot and Z_tot (−2.4 · 10⁻⁴; 5 · 10⁻⁸ or less on
+the other two pairs; across the six orders below it sits, at the same size, between the sums of the first and the
+last term handed to the transpiler) and an antisymmetric part on all three pairs (up to 2.9 · 10⁻⁴); the constants per site and
+every other entry are the same at n = 4, 6 and 8, and each row leaves a residual of 3 · 10⁻⁴ off the span. The
+antisymmetric part is a small rotation of the total spin; its part between X_tot and Y_tot rotates the transverse sum
+about z by 1.3 · 10⁻⁴ rad per step, a shift of the frequency the check reads; with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
+0.997671 ± 2.8 · 10⁻⁴ i, so the equal diagonal is not an equal decay of every direction. Pure
+dephasing of 200 µs in its place gives no constant and no off-diagonal part, and the factor 0.998002 on X_tot and
+Z_tot against 0.997544 on Y_tot. At θ = 0.1 and 0.4 (n = 4) the factor under T₁ is again one for all three sums to the
+digits printed (0.997962, 0.997488) on the diagonal, the constant on Y_tot is again about cos 2θ times that on X_tot, and the
+symmetric part grows with θ (−1.0 and −3.6 · 10⁻⁴). To first order in 1/T₁ these entries are read again in the frames.
+The whole bond keeps the pair's total spin, so the gates after a point pull a pair sum P_a + P_b back to what the
+gates before it make of it; the script carries each pair sum through the compiled bond and, after each timed gate on
+each qubit it takes, splits the damping (lumped after the gate) into the heights its two lights charge and its arrow,
+I → Z on the states and Z → I on the operators. The heights cost
+a transverse letter at the damped qubit half of what they cost a Z, so they take half the time the carried sum sits on
+Z there plus half the time it is off the identity (each a weight times a duration, summed over the gates and both
+qubits; a qubit spends 300 ns in a bond's gates in the nine-gate compiles below); beside it the reality window's §7
+takes the time in such frames over T₁ as a budget for an odd letter. In every compile read here each rz is a multiple of π/2 and
+both qubits take the same single-qubit gates (the script asserts both), so wherever both qubits have taken the same
+gates the pair turns by XX, YY and ZZ (the three turns above, on the pair) are carried onto the same three in some
+order, each commuting with every rzz, and the three pair sums keep three different characters under them, each even
+only under its own letter's turn. Between the two qubits' gates of one moment the reading still holds: damping on one
+qubit commutes with a gate on the other and, being covariant under rotations about z, with an rz on its own qubit, so it
+can be read as if both had taken the same gates. The heights
+commute with every turn and so give nothing off the diagonal. The arrow keeps the character of the turn whose letter
+at the damped qubit is Z and flips the other two, so on the operators it carries the sum whose letter the frame puts on Z onto the
+identity, the constant, and each of the other two into the other's character, and no sum onto itself: it gives the
+constants (from the frames 1.0000 · 10⁻³ per site on X_tot and Z_tot and cos 2θ times that on Y_tot, at each of the
+three θ), every off-diagonal entry (into X_tot from Z_tot −3.26 · 10⁻⁴, against −3.25 · 10⁻⁴ exact) and nothing on
+the diagonal, gate by gate as the script prints. The arrow couples the sums of the first and the last term only in
+the moments where the middle term's letter sits on Z, the moments that also give the middle sum its constant. The exact map meets the frames on all nine entries, the gap falling as 1/T₁² from 0.2 to 2 ms. At
+θ = 0.25, in the compile read here, the loss comes to 223 ns over T₁ per bond for each of X, Y and Z, so a diagonal
+entry 1 − 2 · 223 ns/T₁ per step of two layers, though the parts differ: the carried Y sits on Z for 100 ns and off
+the identity for 346 ns, the carried X and Z for 123 and 323 ns (at θ = 0.1 and 0.4 the sums are again equal, 204 and
+251 ns, and Y's time on Z is again 100 ns). Pure dephasing costs the time the carried sum is off the identity and not
+on Z, which gives its factors from the same frames (0.998000 and 0.997540 against 0.998002 and 0.997544 exact). Of
+the six orders in which the three terms can be handed to the transpiler (θ = 0.25, n = 4), the four that compile to
+nine timed gates give one diagonal entry to first order, the exact entries differing by 2 · 10⁻⁸ or less; XZY and YZX
+compile to eleven, ending on a pair of sx gates, where the carried Z sits on Z 9 ns and off the identity 23 ns longer
+than X and Y, and its entry is lower (0.997453 against 0.997613). Why the parts trade exactly in the nine-gate
+compiles is not read here, nor why only the coupling of the first and the last term's sums has a symmetric part.
+One frame at a time the heights are the
+theodolite's reading of the damping in an sx frame, its full height on the letter the frame puts on Z (TheodoliteTests,
+In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y); summed over the step, the full height for the time on Z and
+half of it for the time off the identity and not on Z set the diagonal.
+
+The constant reaches the sums from the even part of the start, and the even part feeds ΣX nearly through the trace
+and ⟨Z_tot⟩ alone, the second through the arrow's entries above. At n = 4 and over twelve steps, at light 0 or 0.1,
+the even parts of the zero-sum start, of |0101⟩, of the maximally mixed state and of |+⟩, |+i⟩ give ΣX within
+3 · 10⁻⁵ of the projected map fed with ⟨Z_tot⟩ = 0 (0.0472 at light 0, 0.0262 at light 0.1 after twelve steps); those
+of |0000⟩ and |1111⟩ (⟨Z_tot⟩ = ±4) stay within 1.2 · 10⁻⁴ of the map fed with their ⟨Z_tot⟩, and those of three
+random product states and a random state within 7 · 10⁻⁵. Without its off-diagonal entries the map would put
+|0000⟩ at 0.0473 rather than 0.0320 (light 0; the exact run gives 0.0321). The light, one layer at the end of the
+step in the script, takes each transverse letter to e^(−ℓ) and so multiplies the constant on X_tot by exactly
+e^(−ℓ); it does not charge Z_tot. From the maximally mixed start only the constant feeds ΣX at first (the pump's slope at I/d of F120, carried back
+through the gates); the constant on
+Z_tot then builds up ⟨Z_tot⟩ nearly alike in both arms, and it returns through the entry into X_tot. The ratio of two
+arms run at different light reads mostly the light, falling with the steps because the two arms' sums level off at
+different heights: ΣX at light 0.1 stands at 0.784, 0.655 and 0.555 of ΣX at light 0
+after 4, 8 and 12 steps, the map meeting the exact run to 10⁻⁵, and the constant on X_tot and the diagonal entry
+alone would give 0.55514 at twelve steps. At twelve steps, T₁ of 100 µs in place of 200 moves the ratio by
+1.3 · 10⁻³, pure dephasing of 200 µs added by the same and of 50 µs by 5.2 · 10⁻³. These are far below the shot
+noise: from this start ΣX has a variance of 4.00 = n after twelve steps, so 10⁴ shots resolve it to 0.02, against sums of 0.05
+and 0.03, and at that budget the ratio itself is not resolved.
 
 Static ZZ crosstalk acting through the step bends the law less than the same angle as one layer at the end of the
 step. In the script the crosstalk of each moment acts after that moment's gates, that of an sx moment as one lump in
@@ -634,8 +714,12 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 
 ## Open
 
-- For the transverse sum, noise inside the compiled gates other than T₁ and static crosstalk, other compilations
-  than three native rzz, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
+- For the transverse sum, noise inside the compiled gates other than T₁, pure dephasing and static crosstalk, other
+  compilations than three native rzz (the six orders of the bond's terms are read for T₁ alone, at θ = 0.25 and
+  n = 4), why the parts of the carried sums' time on Z and off the identity trade exactly in the nine-gate compiles
+  (in XYZ the values printed at the three θ fit X and Z on Z for 100 ns + a and off the identity for 300 ns + a, Y for
+  100 ns and 300 ns + 2a, with a = 100 ns · sin²2θ), why only T₁'s coupling of the first and the last term's sums,
+  made in the middle term's moments, has a symmetric part, crosstalk spread through the sx pulses (the reality window's replay runs it so), the
   durations a device serves on the day, and whether the virtual rz that prepares a start's Z^⊗n image changes the
   coherent errors of the gates after it; the bends of noise placed with the
   gates at more than six qubits, in other draws and on a device; readout assignment and preparation errors, which the programmed amplitude would read
