@@ -7201,3 +7201,24 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The second encoding, where the central transition is a one-bit flip.
   - The transverse law, which the five groups do not keep one by one; whether another split of I·S keeps I_x,tot or exp(−iθ I·S) must be compiled whole.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/sodium_compiled_gates.py`.
+
+## 2026-12-10, the other labellings of two sodium nuclei: a reason with an escaping member, a one-sided fence, and a repair's claim for all (THE_TOTAL_SPIN_AS_A_CHECK, sodium_compiled_gates.py Part 5)
+
+- **What was wrong.** In the writer's draft and its first repair, before landing:
+  - "In each of the other sixteen I_z carries the string ZZ, which T₁ decays twice as fast …, so equal T₁ bends the law." ZI + IZ − ZZ = 1 − 4|11⟩⟨11| carries ZZ and is kept exactly; it is excluded only by its levels 1, 1, 1, −3.
+  - The fence named entangled states and more qubits, while the count ran over the basis states only; on the X basis equal T₁ keeps Souza et al.'s labelling.
+  - "The counting holds for them as written": for a flipped bit an equally weighted pair is free on |00⟩, |11⟩, not on |01⟩, |10⟩; it holds after the relabelling.
+  - The map check against the two-mirrors page accepted either sign on five of seven images, which a flipped labelling also passes; the decade law for the exact map was an identity of the closed form; "1.0 to 2.0 · 10⁻² at the busy time of a step" borrowed the busy time of a compile that cannot exist in the bits a, b; "where every native gate commutes … the law holds" was left unconditional though it fails in 512 of the 576 choices; "Z letters only" in "What the encoding changes" now covered IZ + ½ZZ too.
+  - The first repair added "the levels on the X or Y basis keep the law", true for the eight linear labellings only (XX sits at twice the height of X), with a gate testing one labelling; and √(14/25) was given without its condition, a = 0 on the outer levels and T₁ toward |0⟩ (√(6/25) with a swapped).
+  - "Another way of putting the levels … does not help" reached past what was read.
+- **How caught.** Tom: "lass uns mit der zweiten Kodierung anfangen" and "würde ich so festhalten". Round 1 had a cube lens and a record auditor; both found the reason and the counting, the cube reader the fence. A confirming reader found the repair's X/Y claim and the condition on a; a second confirming reader found the reach of "does not help". The writer's own check of the projector first failed by a numpy elementwise subtraction and was repaired. Tom: "Kannst landen", after three rounds.
+- **Fixed.**
+  - The reason names the projector, solved by the three equations on the coefficients; the fence reads "other product states, entangled states or more qubits"; the counting holds "after that relabelling, a swap and an X on each flipped qubit".
+  - The X/Y sentence is cut, not narrowed; the condition on a is on the page; the busy-time numbers are cut; the opening reads "No other labelling of the levels on the basis states meets that condition either"; "In this labelling" scopes the condition; "a single Z letter each, ZI and IZ".
+  - Part 5 reads T₁ exactly at finite p on the Z strings (the kept set equal at three p, 14/25 and 6/25 as exact identities, the Kraus map against the closed form), the seven string images with their signs, the eight as swap-and-X relabellings, and the gate entries counted exactly with Part 1's labelling as a positive control.
+- **Shape.** New: 583 (a reason written for a class while one member escapes it), 584 (a fence drawn on one side of a space), 585 (a repair's added claim that holds on a subset and is written for all). Known: 572 (a universal rule with its exception later), 574 (an equality where the argument gives less).
+- **Left open.**
+  - Labellings on other product states, on entangled states or on more qubits.
+  - Whether gates and T₁ layers in a non-linear labelling could keep the span in sequence.
+  - The central–central group in Souza et al.'s labelling; the transverse law.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/sodium_compiled_gates.py`.
