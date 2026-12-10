@@ -5,7 +5,7 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it, and gain in its place (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; T₁ inside the compiled gates at two sodium nuclei (four qubits, longitudinal); the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it, and gain in its place (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; T₁ inside the compiled gates at two sodium nuclei (four qubits, longitudinal), and equal T₁, with no gate, on every labelling of their levels on the basis states of two qubits each; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -198,7 +198,8 @@ compute/RCPsiSquared.Core/Quadrupolar builds one nucleus from spin matrices (Qua
 row); its exact keep with sx in the compile, for static crosstalk on the gated bonds, comes through the turns'
 characters (each rz a quarter turn, the same single-qubit gates on both qubits), not through gates that keep the sum.
 THE_SODIUM_NUCLEUS_TWO_MIRRORS's two labellings hold a second encoding (I_z as IZ + ½ZZ, the central transition a
-one-bit flip), not read here.
+flip of b controlled by a), read here with the other 22 labellings on the basis states of two qubits; Souza et al.'s labelling is the one the
+counting is written in.
 -->
 
 **What this is about.** The page on [checking open dynamics](README.md) asks for a law whose signal does not
@@ -718,7 +719,7 @@ and three nuclei), the sum leaves the sum of each nucleus's own exponential by 0
 between rates. These runs have no device noise.
 
 **What the encoding changes.** One step of 0.05 at two nuclei, read off I_z,tot and the identity
-(longitudinal) or off I_x,tot, I_y,tot and the identity (transverse). I_z is two strings with Z letters only. Under the same noise on every qubit, T₁ changes the rate and
+(longitudinal) or off I_x,tot, I_y,tot and the identity (transverse). I_z is two strings with a single Z letter each, ZI and IZ. Under the same noise on every qubit, T₁ changes the rate and
 the constant term and flips the rate alone (residuals below 10⁻¹⁴), dephasing and a Z rotation are not seen at all, and the form bends where the qubits differ (T₁ at 0.01 and
 0.02 on the two qubits of a nucleus, residual 2 · 10⁻⁴ per step) or under an X over-rotation, which on two qubits
 is no rotation of the spin: it leaves 5 · 10⁻³ per step off the span (4.5 · 10⁻³ off the whole total spin and the identity), first order in the angle, while the
@@ -751,12 +752,23 @@ decaying too, by 1.3 · 10⁻². To first order, every qubit decaying through ev
 alone, each nucleus's own gates and the zz group, leave nothing off the span, their frames keeping every letter of
 I_z,tot on Z; the flip-flop groups bend, by heights and arrow, the central transitions' with each other most
 (1709 ns of heights and 1242 ns of arrow off the span per step, over T₁). Each group gives I_z,tot back as a whole, so
-only frames inside a group bend. Where every native gate commutes with I_z,tot and every qubit decays alike at every moment,
+only frames inside a group bend. In this labelling, where every native gate commutes with I_z,tot and every qubit decays alike at every moment,
 the law holds; that condition cannot be met for the satellite–central groups with gates on one or two qubits. Such a gate
 commutes with the weighted sum of its two bits, which has four distinct levels unless both bits are high or both low,
 so it is diagonal, and for two equally weighted bits free only on |01⟩ and |10⟩, and it keeps the high bits' count and
 the low bits' count apart; the satellite–central groups change both. For the central transitions' group, which keeps
-them, this is not decided here. On this compile T₁ also moves the step's factor on I_z,tot from 0.951 to between 0.933 and
+them, this is not decided here. No other labelling of the levels on the basis states meets that condition either. Of the 24 ways to put a nucleus's four levels on the
+basis states of its two qubits, eight make I_z a sum of single Z letters, the bits weighing 1 and ½ as here: they are this
+labelling with its bits swapped or flipped, so the counting holds for them after that relabelling, a swap and an X on each
+flipped qubit. In each of the other sixteen I_z carries the string ZZ, and T₁ equal on every qubit, with no gate at all, bends the
+law. ZZ decays twice as fast as a single Z, and on the operators its arrow lands on single Z letters; the only
+combinations with single Z letters where the two make up for each other are, by the three equations on the coefficients, multiples of ZI + IZ − ZZ, one less four times the projector on the
+all-excited state, which has three equal levels. In the bits a, b of
+[the two mirrors](../nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-one-bit-the-slow-field-reads), a the parity of Souza et al.'s two bits as in
+that page's two labellings, so 0 on the outer levels, and T₁ decaying toward |0⟩, I_z = IZ + ½ZZ and the part off the span, over the
+norm of I_z,tot, is √(14/25) · p(1 − p) for the decay probability p, and every gate on two qubits that commutes with I_z,tot is
+diagonal. Of the 576 choices for two nuclei, equal T₁ keeps exactly the 64 with both labellings among the eight. Labellings
+on other product states, on entangled states or on more qubits are not read. On this compile T₁ also moves the step's factor on I_z,tot from 0.951 to between 0.933 and
 0.899, by the placement, 0.4 to 1.1 times the programmed decay of 4.9 % per step, and bends the law by 5.3 · 10⁻³ to
 1.3 · 10⁻²: with these gates on such a device the simulated step of two nuclei is not the model's step.
 
@@ -820,7 +832,7 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
 - Device noise during real exchange in the sodium chain, from starts the coupling moves (the qubit chain's table
   has it).
 - For the sodium nuclei through compiled gates: whether gates that each commute with I_z,tot build the central
-  transitions' group (the satellite–central groups need a native gate on three qubits or more), another encoding of the spin on qubits, and the transverse law, which these five groups do not keep one by
+  transitions' group (the satellite–central groups need a native gate on three qubits or more), labellings of the levels on other product states than the basis states, on entangled states or on more qubits, and the transverse law, which these five groups do not keep one by
   one; whether another split of I·S keeps I_x,tot, or exp(−iθ I·S) must be compiled whole, is not read.
 - Whether a rate and a form read together, the qubit chain's comparison of parameters and the spin's bend of the
   form, separate the device's noise from errors of the programmed relaxation as it is compiled.

@@ -20,7 +20,12 @@ Part 4, why: to first order, factor by factor, the damping split into its height
 factor keeps I_z,tot, so after a whole factor the frame is I_z,tot again; only frames inside a factor can bend. The
 diagonal factors (rz and rzz alone) leave nothing off the span; the flip-flop groups bend, by heights and arrow.
 Against the exact map the first order is checked as a law. Part 1 also reads why the satellite-central groups cannot
-be compiled from gates on one or two qubits that each commute with I_z,tot. T1 is linear per gate (p = t/T1); 'after
+be compiled from gates on one or two qubits that each commute with I_z,tot.
+Part 5, the other labellings: of the 24 ways to put a nucleus's four levels on the basis states of its two qubits, T1
+equal on every qubit, with no gate, keeps I_z,tot exactly only where I_z of both nuclei is a sum of single Z letters (this
+labelling with its bits swapped or flipped), read exactly on the Z strings; the two-mirrors page's bits a, b bend by
+sqrt(14/25) p (1 - p) over the norm of I_z,tot (a the parity of Souza et al.'s bits, 0 on the outer levels, T1 toward |0>;
+with a's values swapped sqrt(6/25) p (1 - p)), and there every gate on two qubits that commutes with I_z,tot is diagonal. T1 is linear per gate (p = t/T1); 'after
 each gate, every qubit' runs the gates one after another, with the idle qubits decaying too.
 Runs in about two minutes.
 
@@ -294,3 +299,110 @@ if __name__ == '__main__':
     print(f"  exact residual x T1 at T1 200 us and 2 ms: {gaps[0] * 1e9:.1f} and {gaps[1] * 1e9:.1f} ns, approaching the first"
           f" order's {r1 * 1e9:.1f} ns; the gap falls by {ratio:.1f} per decade (the next order: 10)")
     assert 5 < ratio < 20, "the exact map does not approach the frames' first order"
+
+    print("\nPart 5. Other ways to put a nucleus's four levels on its two qubits, under T1 equal on every qubit and no gate")
+    from fractions import Fraction as Fr
+    M_Z = [Fr(3, 2), Fr(1, 2), Fr(-1, 2), Fr(-3, 2)]          # m on the basis states of Souza et al.'s labelling
+
+    def zcoeffs(diag, n):
+        """Exact coefficients of a diagonal operator on the Z strings (a set of qubits as bits, qubit 0 the highest)."""
+        out = {}
+        for S_ in range(1 << n):
+            c = sum(d * (-1) ** bin(x & S_).count('1') for x, d in enumerate(diag)) / (1 << n)
+            if c:
+                out[S_] = c
+        return out
+
+    def t1_exact(F, p):
+        """The adjoint damping at probability p on every qubit, exactly: each Z letter goes to (1 - p) Z + p."""
+        G = {}
+        for S_, c in F.items():
+            qs = [q for q in range(4) if S_ >> q & 1]
+            for k in range(len(qs) + 1):
+                for sub in itertools.combinations(qs, k):          # the letters that stay Z
+                    T_ = sum(1 << q for q in sub)
+                    G[T_] = G.get(T_, 0) + c * (1 - p) ** k * p ** (len(qs) - k)
+        return G
+
+    def bend_squared(F, p):
+        """Exact: the part of the map's image off {F, 1}, squared, over F squared (the Z strings are orthogonal)."""
+        G = {k: v for k, v in t1_exact(F, p).items() if k}
+        nF = sum(v * v for v in F.values()); lam = sum(G.get(k, 0) * v for k, v in F.items()) / nF
+        return (sum(v * v for v in G.values()) - lam * lam * nF) / nF
+
+    def total_spin(pi1, pi2):                                  # pi: level index (Souza) -> basis index of the labelling
+        d1, d2 = [None] * 4, [None] * 4
+        for s in range(4):
+            d1[pi1[s]], d2[pi2[s]] = M_Z[s], M_Z[s]
+        return [d1[x >> 2] + d2[x & 3] for x in range(16)]
+
+    perms = list(itertools.permutations(range(4)))
+    linear = {p for p in perms if 3 not in zcoeffs([M_Z[p.index(x)] for x in range(4)], 2)}
+    PS = [Fr(1, 1000), Fr(27, 2000), Fr(1, 3)]
+    kept_at = [{(p1, p2) for p1 in perms for p2 in perms if bend_squared(zcoeffs(total_spin(p1, p2), 4), q) == 0}
+               for q in PS]
+    assert kept_at[0] == kept_at[1] == kept_at[2], "a choice kept at one p and bent at another"
+    kept = kept_at[0]
+    print(f"  {len(linear)} of 24 labellings on the basis states make I_z a sum of single Z letters; of the 576 choices for"
+          f" two nuclei, equal T1 keeps {len(kept)} exactly (at p = 1/1000, 27/2000, 1/3), both labellings among those"
+          f" {len(linear)}; every other choice bends at each of these p")
+    assert len(linear) == 8 and set(kept) == {(a, b) for a in linear for b in linear}, "equal T1 keeps otherwise than read"
+    perm_mat = lambda p: np.array([[int(p[s] == t) for s in range(4)] for t in range(4)])
+    SW, X2 = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]), np.array([[0, 1], [1, 0]])
+    relabel = [np.linalg.matrix_power(SW, s) @ np.kron(np.linalg.matrix_power(X2, a), np.linalg.matrix_power(X2, b))
+         for s in (0, 1) for a in (0, 1) for b in (0, 1)]
+    assert all(any(np.array_equal(perm_mat(p), R) for R in relabel) for p in linear) and len(linear) == len(relabel), \
+        "a linear labelling that is not this one with its bits swapped or flipped"
+    print("  the eight are this labelling with its bits swapped or flipped (a swap and an X on a qubit, exactly), local maps"
+          " that carry gates on one or two qubits keeping I_z,tot to such gates: the counting of Part 1 holds after that"
+          " relabelling")
+    proj = zcoeffs([Fr(1)] * 3 + [Fr(-3)], 2)                  # 1 - 4 |11><11| = ZI + IZ - ZZ
+    assert proj == {2: 1, 1: 1, 3: -1} and all(bend_squared({k << 2: v for k, v in proj.items()}, q) == 0 for q in PS)
+    ab_c = lambda a, b, c: {2: Fr(a), 1: Fr(b), 3: Fr(c)}
+    hits = [(a, b, c) for a in range(-3, 4) for b in range(-3, 4) for c in range(-3, 4) if c and (a, b, c) != (0, 0, 0)
+            and bend_squared({k << 2: v for k, v in ab_c(a, b, c).items() if v}, Fr(1, 3)) == 0]
+    assert hits and all(a == b == -c for a, b, c in hits), "a kept combination with ZZ other than the projector"
+    print("  with ZZ, the only combinations a ZI + b IZ + c ZZ equal T1 keeps (integers up to 3 searched) are multiples of"
+          " ZI + IZ - ZZ, one less four times the projector on the all-excited state, whose levels 1, 1, 1, -3 are not a"
+          " spin's")
+    AB = (0, 2, 3, 1)                                          # the bits a (outer/inner) and b (sign of m), a written first
+    P1 = perm_mat(AB)
+    for src, dst, sgn in (('ZI', 'IZ', 1), ('IZ', 'ZZ', 1), ('ZZ', 'ZI', 1), ('IX', 'XI', 1), ('XX', 'IX', 1),
+                          ('XY', 'ZY', 1), ('YY', 'ZX', -1)):
+        assert np.array_equal(P1 @ mat(src) @ P1.T, sgn * mat(dst)), "not the two-mirrors page's map"
+    Fab = zcoeffs(total_spin(AB, AB), 4)
+    ab_one = zcoeffs([M_Z[AB.index(x)] for x in range(4)], 2)
+    assert ab_one == {1: 1, 3: Fr(1, 2)}, "I_z in the bits a, b is not IZ + ZZ/2"
+    AB_a = (2, 0, 1, 3)                                        # the same with a's two values swapped
+    for q in PS:
+        assert bend_squared(Fab, q) == Fr(14, 25) * q ** 2 * (1 - q) ** 2, "the bits a, b bend otherwise than read"
+        assert bend_squared(zcoeffs(total_spin(AB_a, AB_a), 4), q) == Fr(6, 25) * q ** 2 * (1 - q) ** 2
+    print("  the two-mirrors page's bits a, b (the page's seven string images checked with their signs): I_z = IZ + ZZ/2, and"
+          " equal T1 bends the law by exactly sqrt(14/25) p (1 - p), squared 14/25 p^2 (1 - p)^2 at each p above (a = 0 on the"
+          " outer levels, T1 toward |0>; with a's values swapped, sqrt(6/25) p (1 - p))")
+    P = np.kron(P1, P1); Zab = P @ IZT @ P.T
+    def pair_entries(d):
+        """Exactly, per pair of qubits: the entries a gate on the pair may carry and still commute with diag(d)."""
+        out = []
+        for qs in itertools.combinations(range(4), 2):
+            others = [q for q in range(4) if q not in qs]
+            idx = lambda loc, o: sum(((loc >> (1 - k)) & 1) << (3 - qs[k]) for k in range(2)) + \
+                sum(((o >> (1 - k)) & 1) << (3 - others[k]) for k in range(2))
+            out.append(sum(all(d[idx(i, o)] == d[idx(j, o)] for o in range(4)) for i in range(4) for j in range(4)))
+        return out
+    assert pair_entries(total_spin((0, 1, 2, 3), (0, 1, 2, 3))) == list(dims.values()), "the count misses Part 1's flip-flops"
+    dims_ab = pair_entries(total_spin(AB, AB))
+    print(f"  with the bits a, b every gate on two qubits that commutes with I_z,tot is diagonal (the entries a gate may"
+          f" carry, counted exactly: {dims_ab}), so no flip-flop group can be built from such gates")
+    assert dims_ab == [4] * 6, "a pair with off-diagonal gates that keep I_z,tot in the bits a, b"
+
+    def bend_kraus(Z, p):
+        F = Z
+        for q in range(4):
+            F = sum(emb_q(K, [q]).conj().T @ F @ emb_q(K, [q]) for K in amp(p))
+        B = np.array([Z.reshape(-1), ID.reshape(-1)]).T
+        c, *_ = np.linalg.lstsq(B, F.reshape(-1), rcond=None)
+        return np.linalg.norm(F.reshape(-1) - B @ c) / np.linalg.norm(Z)
+    q = 0.0135
+    print(f"  the Kraus map against that: {bend_kraus(Zab, q):.12f} against {np.sqrt(14 / 25) * q * (1 - q):.12f} at p = {q}")
+    assert abs(bend_kraus(Zab, q) - np.sqrt(14 / 25) * q * (1 - q)) < 1e-12, "the exact reading and the Kraus map part"
