@@ -7093,3 +7093,19 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The sign rule on the page, with a gate. Its derivation is in the task notes (three readers).
   - Why the times on Z and off the identity trade exactly. A reader derived this from the windows (loss 200 ns + a for all three sums, the eleven-gate 9 ns as 32 ns − a). It is not on the page.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, the times on Z and off the identity from the windows: a rule written for every compile (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.** In the writer's draft, before landing:
+  - "On each qubit each term's letter sits on Z for one sx and one rzz", and the totals after it, read as true of every compile. The eleven-gate compiles XZY and YZX put Z on Z once more.
+  - The eleven-gate sentence derived the 9 ns but left out that the closing sx pair adds 32 ns off the identity to every sum, which the 23 ns and the two entries need.
+  - The weights were stated "at" each timed gate rather than after it.
+  - One sentence moved its subject from a carried sum on Z to a term's letter on Z.
+- **How caught.** Tom: "Lass uns das nächste anschauen". The writer read it on the cube by hand and gated it in the script; the gates were then mutated so that they fail. Round 1 had a cube lens and a mathematician-auditor, and both rebuilt every time on the page by hand. Round 2 had one confirming reader. A second reader derived independently why exactly XZY and YZX need eleven gates: the sx per qubit count the letter changes along Z, first, middle, last, Z. Tom: "Kannst landen".
+- **Fixed.** The rule carries "in the nine-gate compiles". The eleven-gate sentence gives its whole account: 32 ns on Z for Z, 32 ns off the identity for every sum, 9 ns = 32 ns − a and 23 ns = a. "After each timed gate" and "the frame puts each term's letter on Z" are on the page. The Open item on the trade is removed.
+- **Shape.** New: 572 (a rule stated for every case, its exception given two sentences later). Known: 567 (a condition carried by position rather than in the sentence).
+- **Left open.**
+  - The reason for the compile's shape (the 9/11 split) on the page.
+  - The sign rule.
+  - The weights cos 2θ and a, on which the cube is silent.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
