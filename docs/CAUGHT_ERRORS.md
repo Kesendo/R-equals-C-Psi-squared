@@ -7018,3 +7018,29 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 - **Shape.** New: 554 (a predicted and a measured maximum compared over different sets of strings), 555 (a generator symmetry carried into a compiled circuit without carrying the frame), 556 (a small number from a model's placement read as physics where the cube forbids it), 557 (a statement quoted from two hosts when one holds it), 558 (a snapshot used while the day's values sat in the repository), 559 (a scaling factor reused at another parameter value). Known: 552 (rounding up), over-scope in restatements, corrections introducing errors of their own shape.
 - **Left open.** Which term gives the flight's 0.182; the F88b baselines B and C and the Trotter comparison recomputed without h_y; crosstalk spread through the sx pulses; why the instruments are not reached first (Tom, the same evening: the cube lens now sits in every review round).
 - **Anchor:** `data/ibm_zn_mirror_april2026/README.md`; `experiments/mirror/Z_N_PARTNERSHIP.md`; `simulations/zn_mirror_compiled_noise.py`.
+
+## 2026-12-10, the total spin's step read whole and in its frames: a lens's decomposition, off-diagonals called a projection, and a symmetry read from positions (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.** Before landing, in the writer's drafts and repairs:
+  - A cube-lens decomposition, each letter 100 ns on Z and equally spread, was taken from a correct prediction. Only the sum is equal, 223 ns per bond; the letters split it 100/346 and 123/323 ns.
+  - The one-step map's off-diagonal entries were called a reading of the projection, not a law. The damping arrow I → Z generates them and the constants, and without them |0000⟩ ends at 0.0473 instead of 0.0321.
+  - "Only the constant feeds the sums" holds at the first step alone; ⟨Z_tot⟩ is pumped and returns through the X←Z entry.
+  - The character argument skipped the damping between two gates of one moment.
+  - A repair claimed the first and last term's sums couple symmetrically and the others antisymmetrically. In fact X←Z is −3.26 and Z←X −1.53 · 10⁻⁴; only that pair has a symmetric part.
+  - A height sentence counted the time on Z twice.
+  - Six numbers on the page had no print behind them.
+  - "dwell" collided with F57.
+  - A law gate's band, 5 < d1/d2 < 20, passed a ratio of 7.9 against the predicted 10. The 7.9 was the exact map's rounding floor at 20 ms.
+  - Pointers: "the README cites this page for the constant alone" (only Test 1 does) and REALITY_WINDOW :643 for a sentence at :629. The Status line lacked pure dephasing and the orders' θ.
+- **How caught.** Tom: "Lass uns zu Schritt 2 und 3 gehen", then "Starte gerne die Leserunden für Schritt 4". The advisor, then six rounds, each with a cube-lens reader: cube lens, auditor and mathematician; cube lens, scope and physicist; cube lens, interpreter and mathematician; cube lens and referee-auditor; one reader; one confirming reader. The decomposition was caught by the writer, on computing the parts.
+- **Fixed.**
+  - The frames' first order is computed with heights and arrow apart. It meets the exact map on all nine entries as 1/T₁², gated at √10 per half decade, T₁ = 0.2, 0.63 and 2 ms.
+  - The character argument is on the page with its conditions, every rz a multiple of π/2 and the same single-qubit gates on both qubits; both are asserted, along with the per-gate zeros.
+  - The constants are read from the frames as a second route.
+  - The symmetric and antisymmetric question stands narrowed in Open.
+  - Every number is printed, including ⟨Z_tot⟩ after twelve steps.
+  - The word "dwell" is now "on Z", and the pointers and Status are repaired.
+  - The withdrawn decomposition was reported to Tom.
+- **Shape.** New: 560 (a prediction that came true taken as proof of its decomposition), 561 (small entries called a projection's residue without asking what generates them), 562 (an argument per layer skipping the gates inside a layer), 563 (a matrix symmetry claimed from entry positions), 564 (a part counted beside the whole containing it), 565 (a law gate's band passing a deviation from its predicted ratio). Known: 285 (a verifier credited with facts it never prints), 536 (a first-order mechanism for a reading that is not linear), 557 (a statement quoted from hosts that do not all hold it), the spent-word check, and the scope sweep on a Status line.
+- **Left open.** Why the time on Z and the time off the identity trade exactly in the nine-gate compiles. Why only the first and last term's sums couple with a symmetric part; a candidate, unprinted, puts the ratio 3.260/1.534 = 2.125 at the rzz/sx durations 68/32 ns. The cube is silent on the weights cos 2θ and a = 100 ns·sin²2θ.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
