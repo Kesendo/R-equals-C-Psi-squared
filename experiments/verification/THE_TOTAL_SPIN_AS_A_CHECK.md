@@ -5,7 +5,7 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it, and gain in its place (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it, and gain in its place (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; T₁ inside the compiled gates at two sodium nuclei (four qubits, longitudinal); the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -15,7 +15,9 @@ and whether its bend can be seen, seconds),
 [`total_spin_compiled_gates.py`](../../simulations/verification/total_spin_compiled_gates.py) (T₁ and static
 crosstalk inside the compiled gates, the whole step and its frames, about half a minute; Qiskit's transpiler) and
 [`one_excitation_coherence.py`](../../simulations/verification/one_excitation_coherence.py) (the coherence of one
-excitation, about twenty seconds) stand alone;
+excitation, about twenty seconds) stand alone, and
+[`sodium_compiled_gates.py`](../../simulations/verification/sodium_compiled_gates.py) (two sodium nuclei through
+compiled gates, about two minutes; Qiskit's transpiler) imports the model;
 [`reloaded_one_excitation_room.py`](../../simulations/verification/reloaded_one_excitation_room.py) reads the stored
 counts of concentrator reloaded's arm without a sink, and
 [`reloaded_departure_reading.py`](../../simulations/verification/reloaded_departure_reading.py) reads them against
@@ -186,6 +188,17 @@ of its duration with the noise through every interval, an sx as eight slices in 
 figures above); THE_CHANNEL_BOTH_WAYS_ON_A_PATH places its noise around whole bond gates or after each whole native
 pulse (channel_both_ways_gate.py near :288), and near :8 runs the way back with each error before its gate; this
 page's before-and-after reading sits beside that reverse and is not joined to it here.
+Two sodium nuclei through compiled gates (2026-12-10, searched by the writer and one reader): nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md
+holds the string classes the five groups are built of (IX the satellites, XX + YY the central transition), and
+nmr/THE_SODIUM_CHAIN.md near :56 writes the secular dipolar coupling as 22 strings, eight of them carrying √3 (the
+satellite–central groups here); nothing in experiments/nmr, the OpenArcs registry, docs/proofs, the F-registry or the
+Diagnostics compiles the coupling of two spin-3/2 nuclei into qubit gates or reads T₁ inside such a compile;
+compute/RCPsiSquared.Core/Quadrupolar builds one nucleus from spin matrices (QuadrupolarGenerator) and from strings
+(Spin32Strings), with no gates. Adjacency: the qubit chain above, under T₁ in its gates, also leaks off its span (3 · 10⁻⁴ per
+row); its exact keep with sx in the compile, for static crosstalk on the gated bonds, comes through the turns'
+characters (each rz a quarter turn, the same single-qubit gates on both qubits), not through gates that keep the sum.
+THE_SODIUM_NUCLEUS_TWO_MIRRORS's two labellings hold a second encoding (I_z as IZ + ½ZZ, the central transition a
+one-bit flip), not read here.
 -->
 
 **What this is about.** The page on [checking open dynamics](README.md) asks for a law whose signal does not
@@ -722,6 +735,31 @@ channel on it keeps the form only where it sends the rank-1 part into ranks 0 an
 in the overview page's [NMR strand](README.md#the-nmr-strand); here the encoding is what makes the difference
 visible in the step's map.
 
+**Through compiled gates.** On a device the coupling is compiled, and T₁ acts inside the gates
+([`sodium_compiled_gates.py`](../../simulations/verification/sodium_compiled_gates.py): two nuclei, the longitudinal
+step above with one draw of its couplings, T₁ = 200 µs linear per gate, 68 ns per two-qubit gate and 32 ns per sx).
+In strings I·S is 22 Pauli strings in five groups: the four ZZ strings, and four flip-flops, of the satellites (carried
+by the low bit) with each other, of a satellite with the other nucleus's central transition |01⟩ ↔ |10⟩, both ways
+(the eight strings that carry √3 in [the sodium chain](../nmr/THE_SODIUM_CHAIN.md)), and of the central transitions
+with each other. Each group commutes within itself and with I_z,tot, so a step compiled group by group, a Trotter split
+of the coupling since the groups do not all commute, keeps the longitudinal law exactly without device noise (residual
+5.5 · 10⁻¹⁵). A whole step takes 99 two-qubit gates and 321 sx with the coupling compiled as one unitary in cz, and 88
+rzz and 127 sx group by group, where the four qubits are busy for 2.7 to 5.6 µs. In that compile T₁ as one layer,
+equal on every qubit, changes only the rate and the constant (residual 5.5 · 10⁻¹⁵); at each qubit's busy time it bends
+the law by 5.3 · 10⁻³ per step, and after each gate on every qubit, the gates one after another and the idle qubits
+decaying too, by 1.3 · 10⁻². To first order, every qubit decaying through every gate, the factors made of rz and rzz
+alone, each nucleus's own gates and the zz group, leave nothing off the span, their frames keeping every letter of
+I_z,tot on Z; the flip-flop groups bend, by heights and arrow, the central transitions' with each other most
+(1709 ns of heights and 1242 ns of arrow off the span per step, over T₁). Each group gives I_z,tot back as a whole, so
+only frames inside a group bend. Where every native gate commutes with I_z,tot and every qubit decays alike at every moment,
+the law holds; that condition cannot be met for the satellite–central groups with gates on one or two qubits. Such a gate
+commutes with the weighted sum of its two bits, which has four distinct levels unless both bits are high or both low,
+so it is diagonal, and for two equally weighted bits free only on |01⟩ and |10⟩, and it keeps the high bits' count and
+the low bits' count apart; the satellite–central groups change both. For the central transitions' group, which keeps
+them, this is not decided here. On this compile T₁ also moves the step's factor on I_z,tot from 0.951 to between 0.933 and
+0.899, by the placement, 0.4 to 1.1 times the programmed decay of 4.9 % per step, and bends the law by 5.3 · 10⁻³ to
+1.3 · 10⁻²: with these gates on such a device the simulated step of two nuclei is not the model's step.
+
 **In units of the shot noise.** Longitudinal runs couple the nuclei by the secular dipolar coupling with offsets
 and splittings, all of random strength; transverse runs by isotropic Heisenberg terms of random strength, with one
 offset, ω = 2, for all nuclei; "coupling
@@ -781,6 +819,9 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
   a device (each site read in two bases).
 - Device noise during real exchange in the sodium chain, from starts the coupling moves (the qubit chain's table
   has it).
+- For the sodium nuclei through compiled gates: whether gates that each commute with I_z,tot build the central
+  transitions' group (the satellite–central groups need a native gate on three qubits or more), another encoding of the spin on qubits, and the transverse law, which these five groups do not keep one by
+  one; whether another split of I·S keeps I_x,tot, or exp(−iθ I·S) must be compiled whole, is not read.
 - Whether a rate and a form read together, the qubit chain's comparison of parameters and the spin's bend of the
   form, separate the device's noise from errors of the programmed relaxation as it is compiled.
 - Under a shared gradient ([the sodium chain](../nmr/THE_SODIUM_CHAIN.md#a-shared-gradient), correlated quadrupolar
