@@ -5,7 +5,7 @@
 **Status:** Simulation. Trotter circuits with the model's relaxation applied exactly as a channel and device noise
 on the qubits, read in units of the shot noise; and one full step of each circuit read exactly as a map on the
 operators, at four qubits and at two nuclei, which decides whether an error bends the law or only changes its
-parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
+parameters; the same with the noise after each gate, at three to six qubits, and whether its bend can be seen; T₁, and pure dephasing in its place, inside the compiled gates at four to eight qubits (lumped after each gate), read with the whole step (three angles at four qubits) and, at four qubits, its frames for six orders of the bond's terms (θ = 0.25; their couplings at three angles and four pairs of gate durations), T₁ also placed before each gate and in 64 slices of it, and gain in its place (XYZ, one step at four qubits, θ = 0.25, light 0), and static crosstalk at four and six; the coherence of one excitation, read against n up to 32 in its exact subspace and in concentrator reloaded's stored counts, those read against the day's calibration; and the dynamics under the sum without device noise. No hardware run with programmed light on the transverse sum; the overview page's Kingston counts are read again.
 **Scripts:** [`total_spin_trotter.py`](../../simulations/verification/total_spin_trotter.py) (the shot-noise
 tables, about two minutes), [`total_spin_one_step.py`](../../simulations/verification/total_spin_one_step.py) (one
 step exact, seconds), [`total_spin_dynamics.py`](../../simulations/verification/total_spin_dynamics.py) (the
@@ -396,7 +396,12 @@ the other two pairs; across the six orders below it sits, at the same size, betw
 last term handed to the transpiler) and an antisymmetric part on all three pairs (up to 2.9 · 10⁻⁴); the constants per site and
 every other entry are the same at n = 4, 6 and 8, and each row leaves a residual of 3 · 10⁻⁴ off the span. No field
 stands behind the antisymmetric part: the damping's arrow makes it, as it makes every off-diagonal entry (below); with the entries to and from Z_tot the map's eigenvalues are 0.997975 and
-0.997671 ± 2.8 · 10⁻⁴ i, so the equal diagonal is not an equal decay of every direction. Pure
+0.997671 ± 2.8 · 10⁻⁴ i, so the equal diagonal is not an equal decay of every direction. With gain at the
+same rate in place of the loss (σ⁺, the arrow reversed; XYZ, θ = 0.25, n = 4), the constants and every off-diagonal
+entry change sign and the diagonal stays: the sum of the two runs leaves at most 1.4 · 10⁻⁷ on the off-diagonal entries,
+the smallest of which is 1.3 · 10⁻⁴, and 1.5 · 10⁻⁶ on the constants summed over the four sites, against up to
+4.0 · 10⁻³, both second order in 1/T₁, and the diagonals differ by 2 · 10⁻¹¹, third order; loss and gain at half the
+rate each, as one channel, have no arrow, and leave the constants and the off-diagonal entries exactly zero (2.5 · 10⁻¹⁶ in floating point). Pure
 dephasing of 200 µs in its place gives no constant and no off-diagonal part, and the factor 0.998002 on X_tot and
 Z_tot against 0.997544 on Y_tot. At θ = 0.1 and 0.4 (n = 4) the factor under T₁ is again one for all three sums to the
 digits printed (0.997962, 0.997488) on the diagonal, the constant on Y_tot is again about cos 2θ times that on X_tot, and the
@@ -464,7 +469,13 @@ off the identity, and the heights,
 half of the two, cost 200 ns + a for each. In XZY and YZX the closing pair of sx, outside every window, puts Z, there
 the middle term's letter, on Z for 32 ns more and every sum 32 ns more off the identity, which gives the 9 ns (32 ns − a)
 and the 23 ns (a) above (the script checks these weights gate by gate, and these times for the six orders at the three
-θ and four pairs of durations, 100 ns standing for t_sx + t_rzz and 32 ns for t_sx).
+θ and four pairs of durations, 100 ns standing for t_sx + t_rzz and 32 ns for t_sx). The same windows give the
+constants. The arrow takes a sum's one-site Z onto the identity while the sum's own letter is on Z, t_sx + t_rzz per
+qubit; there the first and the last sum are outside their windows, at amplitude one, and the middle sum inside its own,
+at amplitude cos 2θ. So, to first order, the constant per site and step is 2(t_sx + t_rzz)/T₁ = 1.0000 · 10⁻³ on the first and the last
+sum and cos 2θ times that on the middle one, Y_tot in XYZ, and in XZY and YZX the closing pair of sx adds 2 t_sx/T₁ on
+Z_tot (the script checks this for the six orders at the three θ and four pairs of durations, and at θ = 1.0, where
+cos 2θ < 0, and −0.25).
 One frame at a time the heights are the
 theodolite's reading of the damping in an sx frame, its full height on the letter the frame puts on Z (TheodoliteTests,
 In_The_Quarter_Turn_Frame_The_Damping_Arrow_Lands_On_Y); summed over the step, the full height for the time on Z and
@@ -489,7 +500,7 @@ alone would give 0.55514 at twelve steps. At twelve steps, T₁ of 100 µs in pl
 noise: from this start ΣX has a variance of 4.00 = n after twelve steps, so 10⁴ shots resolve it to 0.02, against sums of 0.05
 and 0.03, and at that budget the ratio itself is not resolved.
 
-Every reading from total_spin_compiled_gates.py of T₁ or pure dephasing inside the compiled gates before this
+Every reading from total_spin_compiled_gates.py of T₁, gain or pure dephasing inside the compiled gates before this
 paragraph, pure dephasing's zero off-diagonal part among them, lumps the damping after each gate; how the frames run inside a gate depends on the pulses. For XYZ at θ = 0.25, n = 4, T₁ of 200 µs and
 light 0, with T₁ placed before each gate instead, the diagonal entry, the constants and the symmetric part stay to the
 digits given above (the three diagonal entries now differing by 3 · 10⁻⁸), the antisymmetric part between X_tot and Z_tot changes sign, and the other two pairs exchange the

@@ -47,7 +47,8 @@ the pair sums against the forms the windows give (each sum two-site only between
 signs, for the six orders at three theta and four pairs of durations, and gate by gate where the arrow couples them;
 and, from the same windows, the weights on Z and off the identity at each timed gate and the times per bond; the
 couplings' signs against the letters' rule, every frame's letter on +Z, and the sx count on each qubit against the
-letter changes on Z, at five theta. The damping is p =
+letter changes on Z, at five theta; the constants from the same windows; and loss against gain (sigma+), and
+loss and gain at half the rate each as one channel, at T1 200 us and 2 ms. The damping is p =
 duration/T1 per gate, lumped after the gate, and the readings belong to that placement; beside it, for XYZ at theta
 0.25, n = 4, T1 200 us and light 0, the exact map with T1 placed before each gate and after each of 64 equal slices of
 it (a constant generator through each gate). The even part
@@ -133,6 +134,16 @@ def amp(p):
     return [np.array([[1, 0], [0, np.sqrt(1 - p)]], complex), np.array([[0, np.sqrt(p)], [0, 0]], complex)]
 
 
+def gain(p):
+    """The mirror of amp: |0> pumped to |1> with probability p (sigma+ in place of sigma-)."""
+    return [np.array([[np.sqrt(1 - p), 0], [0, 1]], complex), np.array([[0, 0], [np.sqrt(p), 0]], complex)]
+
+
+def loss_and_gain(p):
+    """Loss and gain at equal rates p/2 as one channel, half amp(p) and half gain(p): no arrow."""
+    return [K / np.sqrt(2) for K in amp(p) + gain(p)]
+
+
 def light(ell):
     pp = (1 - np.exp(-ell)) / 2
     return [np.sqrt(1 - pp) * I2, np.sqrt(pp) * Z]
@@ -142,11 +153,12 @@ def dephase(p):
     return [np.sqrt(1 - p) * I2, np.sqrt(p) * Z]
 
 
-def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='XYZ', theta=None, place='after'):
+def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='XYZ', theta=None, place='after', Tup=None, Tmix=None):
     """One step as a list of ('U', matrix, qubits) and ('K', kraus list, qubits), in time order. T1 (or Tphi, pure
     dephasing) acts on each qubit after each timed gate it takes (place 'after'), before it ('before'), or, with place
     an integer m, after each of m equal slices of the gate (the m-th root of its matrix); timed crosstalk acts after each moment's gates, on
-    every ring bond, or only on the bonds gated in that layer ('gated') or only on the others ('idle')."""
+    every ring bond, or only on the bonds gated in that layer ('gated') or only on the others ('idle'). Tup is a gain at
+    the same places (sigma+, after the loss where both act); Tmix is loss and gain at half the rate each as one channel."""
     bond = compiled_bond(order, theta); mom = moments(bond)
     rate = 2 * np.pi * zeta * 1e-3 / 4 * 1e6
     layers = [[(k, k + 1) for k in range(0, n, 2)], [(k, (k + 1) % n) for k in range(1, n, 2)]]
@@ -162,6 +174,10 @@ def step(n, ell, T1=None, zeta=0.0, timed=False, Tphi=None, bonds='all', order='
                     noise = []
                     if T1 is not None and d > 0:
                         noise += [('K', amp(d / m / T1), [q]) for q in gq]
+                    if Tup is not None and d > 0:
+                        noise += [('K', gain(d / m / Tup), [q]) for q in gq]
+                    if Tmix is not None and d > 0:
+                        noise += [('K', loss_and_gain(d / m / Tmix), [q]) for q in gq]
                     if Tphi is not None and d > 0:
                         noise += [('K', dephase((1 - np.exp(-d / m / Tphi)) / 2), [q]) for q in gq]
                     for _ in range(m):
@@ -540,7 +556,7 @@ if __name__ == '__main__':
           "sums both ways at the first rzz and the first and middle sums at the two sx before the last rzz, each sin 2theta cos "
           "2theta / 2, the first into the last at the middle rzz and the last into the first at the two sx before it, each "
           "sin 2theta / 2, and nothing else; checked gate by gate for the six orders at the three theta")
-    D2Q0, D1Q0 = D2Q, D1Q; worst = 0.0; worst_t = 0.0
+    D2Q0, D1Q0 = D2Q, D1Q; worst = 0.0; worst_t = 0.0; worst_c = 0.0
     for D2Q, D1Q in ((68e-9, 32e-9), (50e-9, 40e-9), (90e-9, 20e-9), (30e-9, 60e-9)):
         for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
             for theta in (0.1, 0.25, 0.4):
@@ -556,6 +572,11 @@ if __name__ == '__main__':
                 if len([g for g in compiled_bond(order, theta) if g[0] != 'rz']) == 11:
                     ez['XYZ'.index('Z')] += D1Q; eo += D1Q
                 worst_t = max(worst_t, np.abs(on_z - ez).max() / T, np.abs(off_id - eo).max() / T)
+                const = frame_first_order(order, theta)[5]
+                ec = np.full(3, 2 * T); ec[m] = 2 * T * np.cos(2 * theta)
+                if len([g for g in compiled_bond(order, theta) if g[0] != 'rz']) == 11:
+                    ec['XYZ'.index('Z')] += 2 * D1Q
+                worst_c = max(worst_c, np.abs(const - ec).max() / T)
                 assert A[f, l] * A[l, f] > 0 and A[m, l] * A[l, m] < 0 and A[f, m] * A[m, f] < 0, \
                     "the signs of the couplings are not those read from the windows"
                 if (D2Q, D1Q, order, theta) == (68e-9, 32e-9, 'XYZ', THETA):
@@ -574,6 +595,10 @@ if __name__ == '__main__':
           f"off the identity 1/2 + w/2 and on Z (1 - w)/2 for the sum whose letter is on Z, w/2 for the others (w the two-site "
           f"weight); six orders, three theta, four pairs of durations, largest deviation {worst_t:.1e} of T")
     assert worst_t < 1e-12, "the times are not the windows' forms"
+    print(f"   constants per bond from the arrow on a one-site Z (two qubits, times T1): 2T for the first and the last sum, 2T cos 2theta "
+          f"for the middle sum, whose own letter is on Z only inside its window, and 2 t_sx more for Z in an eleven-gate compile; "
+          f"largest deviation {worst_c:.1e} of T")
+    assert worst_c < 1e-12, "the constants are not the windows' forms"
     eps = lambda a, b_, c: ('XYZ'.index(a) - 'XYZ'.index(b_)) * ('XYZ'.index(b_) - 'XYZ'.index(c)) * ('XYZ'.index(c) - 'XYZ'.index(a)) / 2
     checked = 0; plus_z = 0
     for order in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
@@ -597,6 +622,10 @@ if __name__ == '__main__':
                 assert np.sign(A['XYZ'.index(i), 'XYZ'.index(j)]) == np.sign(case * eps(i, j, z) * np.sin(2 * theta) * landed), \
                     "a coupling's sign is not the letters' rule"
                 checked += 1
+            const = frame_first_order(order, theta)[5]; ec = np.full(3, 2e-7); ec['XYZ'.index(m)] = 2e-7 * np.cos(2 * theta)
+            if len([g for g in compiled_bond(order, theta) if g[0] != 'rz']) == 11:
+                ec['XYZ'.index('Z')] += 2 * D1Q
+            assert np.abs(const - ec).max() < 1e-12 * 1e-7, "the constants are not the windows' forms at this theta"
             changes = sum(a != b_ for a, b_ in zip('Z' + order, order + 'Z'))
             for q in (0, 1):
                 assert sum(1 for g in compiled_bond(order, theta) if g[0] == 'sx' and g[1] == [q]) == changes, \
@@ -604,7 +633,7 @@ if __name__ == '__main__':
     print(f"   signs: a term PP carries a one-site Q into eps(P,Q,R) sin 2theta R(x)P; the arrow passes that sign on, landing on R's sum "
           f"where P is on +Z and on P's sum where R is, times the amplitude landed on; {checked} couplings, six "
           f"orders at theta 0.1, 0.25, 0.4, 1.0 (cos 2theta < 0) and -0.25 (sin 2theta < 0); every frame puts its letter on +Z "
-          f"({plus_z} gate-qubit slots); sx on each qubit = letter changes along Z, first, middle, last, Z (3, or 4 when Z is the "
+          f"({plus_z} gate-qubit slots); the constants' forms hold there too (68/32 ns); sx on each qubit = letter changes along Z, first, middle, last, Z (3, or 4 when Z is the "
           f"middle term) in every one of these compiles")
 
     print("\n  Where the damping sits in a gate (XYZ, theta 0.25, n=4, T1 200 us, light 0): the exact map with the damping after"
@@ -615,6 +644,29 @@ if __name__ == '__main__':
         print(f"   {str(place):6s} constant/site X {A[0,3]/4:.4e} Y {A[1,3]/4:.4e} Z {A[2,3]/4:.4e}; factors {T[0,0]:.6f} {T[1,1]:.6f} "
               f"{T[2,2]:.6f} (spread {np.ptp(np.diag(T)):.1e}); symmetric XY {S[0,1]:+.2e} XZ {S[0,2]:+.2e} YZ {S[1,2]:+.2e}; antisymmetric XY {K[0,1]:+.2e} "
               f"XZ {K[0,2]:+.2e} YZ {K[1,2]:+.2e}; residual {res.max():.1e}")
+
+    print("\n  Loss against gain (XYZ, theta 0.25, n=4, light 0, damping after each gate): T1 alone, the same rate as gain alone"
+          " (sigma+), and loss and gain at half the rate each as one channel")
+    res = {}
+    for Tr in (200e-6, 2e-3):
+        Al, _ = affine_map(4, step(4, 0.0, T1=Tr)); Ag, _ = affine_map(4, step(4, 0.0, Tup=Tr))
+        Am, _ = affine_map(4, step(4, 0.0, Tmix=Tr))
+        offd = lambda A: A[:, :3][~np.eye(3, dtype=bool)]
+        res[Tr] = (np.abs(offd(Ag) + offd(Al)).max(), np.abs(Ag[:, 3] + Al[:, 3]).max(), np.abs(np.diag(Ag[:, :3]) - np.diag(Al[:, :3])).max(),
+                   max(np.abs(offd(Am)).max(), np.abs(Am[:, 3]).max()), np.abs(offd(Al)).min(), np.abs(Al[:, 3]).max())
+        if Tr == 200e-6:
+            Kl, Kg = (Al[:, :3] - Al[:, :3].T) / 2, (Ag[:, :3] - Ag[:, :3].T) / 2
+            print(f"   T1 200 us: antisymmetric XY XZ YZ under loss {Kl[0,1]:+.2e} {Kl[0,2]:+.2e} {Kl[1,2]:+.2e}, under gain {Kg[0,1]:+.2e} "
+                  f"{Kg[0,2]:+.2e} {Kg[1,2]:+.2e}; constant/site X under loss {Al[0,3]/4:+.3e}, under gain {Ag[0,3]/4:+.3e}; factors "
+                  f"{Al[0,0]:.6f} and {Ag[0,0]:.6f}")
+    r1, r2 = res[200e-6], res[2e-3]
+    print(f"   loss + gain, entry by entry: off-diagonal {r1[0]:.1e} (the smallest under loss {r1[4]:.1e}), constants {r1[1]:.1e} summed over "
+          f"the four sites (under loss up to {r1[5]:.1e}); the diagonal, gain against loss {r1[2]:.1e}; falling by {r1[0]/r2[0]:.1f}, "
+          f"{r1[1]/r2[1]:.1f} and {r1[2]/r2[2]:.0f} from T1 200 us to 2 ms (second order 100, third order 1000); loss and gain as one "
+          f"channel: off-diagonal entries and constants {r1[3]:.1e}")
+    assert 95 < r1[0] / r2[0] < 105 and 95 < r1[1] / r2[1] < 105 and 950 < r1[2] / r2[2] < 1050, "gain does not turn the arrow's parts as read"
+    assert r1[3] < 1e-14, "loss and gain as one channel leave an arrow"
+    assert r1[0] < 1e-2 * r1[4] and r1[1] < 1e-2 * r1[5], "the entries do not turn sign under gain"
 
     print("\n  The even part of a start (half the sum of the start and its Z^n image), n=4, T1 200 us: sum X after 12 steps")
     rng = np.random.default_rng(7)
