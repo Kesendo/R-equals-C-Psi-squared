@@ -7156,3 +7156,25 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The other uses the interpreter flagged. "X over-rotation" where no pulse overshoots. "A coherent two-qubit rotation" for e^(−0.01i Z⊗Z). "Turned the frame" for an rzz. "Turn" for the field's action where SPIN_TRANSLATED says precession. "Pair" for three objects.
   - Whether the loss and gain checks go into the script.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `docs/quantum/SPIN_TRANSLATED.md`.
+
+## 2026-12-10, the constants from the windows and loss against gain: a composition order read as physics, and a blanket condition not widened (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.** In the writer's draft, before landing:
+  - With loss and gain at half the rate each, the script applied two channels one after the other. The page called the 3 · 10⁻⁷ left over "second order" and a gate checked it as a law. The residual flips sign with the order of the two channels and is exactly zero for the single mixed channel.
+  - The loss-against-gain numbers were constants summed over the four sites, set beside per-site constants, with n and θ unnamed.
+  - A sentence asserted that a field would not answer to the bath's direction.
+  - The constant 1.0000 · 10⁻³ was not marked first order.
+  - After repair, the page's blanket placement sentence still named only T₁ and pure dephasing. The gain and mixed-channel claims fail inside a pulse: at 64 slices the mixed channel gives 5 · 10⁻⁵ off the diagonal and the loss-plus-gain sum is first order.
+  - The sign flip itself was not gated, only its order.
+- **How caught.** Tom: "Kannst so anfangen und Prüfung für Verlust und Gewinn gleich mitnehmen". The writer read the constants on the cube and gated them. Round 1 had a cube lens and a mathematician-auditor, and both found the composition order independently. A confirming reader found the placement and the ungated flip. Tom: "Lass uns direkt landen", after two rounds, the last repair widening one sentence.
+- **Fixed.**
+  - `step` takes `Tmix`, loss and gain as one channel; its arrow-free result is gated as exactly zero.
+  - The numbers are split: off-diagonal 1.4 · 10⁻⁷ against a smallest entry of 1.3 · 10⁻⁴, and constants 1.5 · 10⁻⁶ summed over the four sites. XYZ, θ = 0.25 and n = 4 are named.
+  - The field sentence is cut, and "to first order" is added.
+  - The blanket sentence reads "T₁, gain or pure dephasing".
+  - The sign flip is asserted at first order. The order laws are tightened to 5 %, and the constants at θ = 1.0 and −0.25 are printed.
+- **Shape.** New: 578 (a residual of the model's composition order read as a physical order), 579 (a blanket condition not widened when a new kind of reading joins it). Known: 567 (a condition carried by position).
+- **Left open.**
+  - The reason for the orders on the page. A reader's derivation: V₄ characters, at least one arrow for constants and off-diagonal entries, three for the diagonal's odd part.
+  - The other rotat*/turn*/pair uses.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
