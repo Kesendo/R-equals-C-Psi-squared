@@ -7070,3 +7070,26 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Why the constant rises by 8.6 % under slicing.
   - The two open questions of 54a97852, now read with the damping after each gate.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
+
+## 2026-12-10, the windows of the pair sums: gate locations stated beyond the record, and an open item for a decided question (THE_TOTAL_SPIN_AS_A_CHECK, total_spin_compiled_gates.py Part 4)
+
+- **What was wrong.** In the writer's drafts, before landing:
+  - The page named the gate at which each coupling of the pair sums arises: the first rzz, the two sx before the last rzz, the middle rzz and the two sx before it. The script asserted only the windows and the per-step totals.
+  - The forms sat far from their placement condition.
+  - "Weight" meant a squared share and, two sentences on, the amplitude cos 2θ.
+  - "One gate" covered two sx gates.
+  - The symmetric part's form carried no sign while its sign changes with the order.
+  - "Window" was used before it was defined, and "turn" collided with the paragraph's conjugations.
+  - A repair then put "why the first and last sums share a sign" into the Open list as unknown. Two readers had already derived it from the letters' step signs.
+- **How caught.** Tom chose question 2 ("Also Frage 2 als nächstes?", "Einverstanden"). Round 1 had a cube lens and a mathematician-auditor; rounds 2 and 3 had one reader each. Every reader checked the gate attributions independently: 228 gate-and-qubit slots, no exception. The reader of round 3 derived the sign rule a third time (ε of the turning letter, landing on the turner's sum or on the third letter's) and matched it at θ = 0.1, 0.25, 0.4 and 1.0. That reader also mutated every new assert. Tom: "Kannst landen".
+- **Fixed.**
+  - The script asserts the couplings gate by gate and qubit by qubit, besides the windows and the forms.
+  - The forms sentence carries "with the damping after each gate".
+  - "Amplitude cos 2θ" and "at the same gates" are used, and the symmetric part is given as a size.
+  - "Window" is defined at first use, and "mix" replaces "turn".
+  - The Open item on the signs is removed, as are the earlier Open item and the "nor why" clause on the symmetric part.
+- **Shape.** New: 570 (an open item written for what an exact route decides), 571 (one word used for a square and for an amplitude in one paragraph). Known: 285 (a verifier credited with facts it never prints), 567 (a condition carried by position rather than in the sentence), and the spent-word check.
+- **Left open.**
+  - The sign rule on the page, with a gate. Its derivation is in the task notes (three readers).
+  - Why the times on Z and off the identity trade exactly. A reader derived this from the windows (loss 200 ns + a for all three sums, the eleven-gate 9 ns as 32 ns − a). It is not on the page.
+- **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/total_spin_compiled_gates.py`.
