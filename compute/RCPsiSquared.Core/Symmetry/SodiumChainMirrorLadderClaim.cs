@@ -73,7 +73,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Typed parents: <see cref="Spin32QuadrupolarMirrorsClaim"/>, the n = 1 case (its dark and
 /// bright centres are s_∅ and s_{1}); <see cref="PalindromeTwoEndCountClaim"/> (F158), the route of
 /// the full coupling's global break; <see cref="TwoByTwoExceptionalPointClaim"/>, for one part of the content: the
-/// one hole's 2 × 2 for each eigenvalue of K is a setting of the one closed block (<c>docs/THE_DOUBLE_ROOT.md</c>,
+/// one hole's 2 × 2 on each eigenvector of K is a setting of the one closed block (<c>docs/THE_DOUBLE_ROOT.md</c>,
 /// One 2 × 2 in many settings).</para>
 ///
 /// <para>Live witness: <c>inspect --root sodiumchain</c>
