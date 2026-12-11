@@ -391,7 +391,9 @@ if __name__ == '__main__':
         counts = sorted({moved(cells[a], cells[b]) for a, b in zip(*np.nonzero(np.abs(LH) > 1e-12)) if a != b})
         print(f"  {name:28s}: qubits moved in one entry {counts}")
         assert counts and min(counts) >= 2, "a flip-flop entry that moves a single qubit"
-    Lff = base - 1j * (np.kron(full, np.eye(16)) - np.kron(np.eye(16), full.T))
+    # the secular dipolar coupling 2d I_z I_z - d(I_x I_x + I_y I_y): base holds d I_z I_z, full the flip-flop
+    Hdip = full + d[0] * emb2(IZ1, 0) @ emb2(IZ1, 1)
+    Lff = base - 1j * (np.kron(Hdip, np.eye(16)) - np.kron(np.eye(16), Hdip.T))
     mm = lambda x: m_[x >> 2] + m_[x & 3]
     bitorder = lambda c: tuple(((c[0] >> (3 - i)) & 1) - ((c[1] >> (3 - i)) & 1) for i in range(4))
     across_total = [Lff[b, a] for a in range(256) for b in range(256)
