@@ -7362,3 +7362,78 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Other spins I, and unequal up and down rates for the one-hole block.
   - A sample in which a static coupling and the motionally narrowed relaxation coexist (the page's Open list).
 - **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `simulations/sodium_top_orders.py`; `simulations/sodium_ising_chain.py`.
+
+## 2026-12-11, the sodium chain's two factorizations live in C#: gates that read their own formulas, conditions lost in the copies, and a qualifier that governed both clauses (THE_SODIUM_CHAIN, F167, SodiumTopOrdersWitness, SodiumIsingChainWitness, CoupledSpinCells)
+
+- **What was wrong.** In the writer's code, documentation and repairs, before landing; no computed object was wrong, and every round's readers rebuilt the forms on their own routes, one of them exactly with √3 in sympy.
+  - Gates:
+    - The Ising witness's ladder gate compared its own table of heights with `TwiceCentre` and never read the generator (round 1). The top-orders witness's centre gate compared two closed forms of the rates; it was found in round 3, after its Ising twin had been repaired in round 1.
+    - "Gates, each with a control that can fail" stood over gates without one: the cell counts, the centre, the rings, the page's point. Of the controls that do stand, the rung and square controls turn red only at an input the draws exclude, and the commutator and the square identity follow from the form.
+    - The band gate compared closed-form κ_k with the band's edges without touching K.
+    - The controls showed only that the block differs from the form with the first nucleus's values, not that K ⊗ 1 stops commuting with it.
+    - The gauge factor had no test and no control.
+    - The exceptional point was read by the ranks of A and A² alone.
+    - The drawn offset, field and Z rate were free to vanish.
+  - Conditions, rounds 1 to 3:
+    - The claim's statement and Summary dropped "one offset and J₀, J₁ the same on every nucleus" and "on each block, per bit in a population letter", and named the coupling family only as "the full coupling included".
+    - The spin-½ clause written in the round-1 repair dropped "Z jumps at one rate" (round 2), then "the same on every site" (round 3): a Z rate per site adds a term that depends on the hole's site.
+    - "At any number of nuclei" stood for children that read one to six; "proved" for what the page derives.
+    - F167's Ising bullet named no labelling, conditioned on H what the relaxation does unconditionally, and left q_k undefined where K was given.
+    - M_b was described as heights on the diagonal and the shift off it, without the basis and without the −i.
+  - Records and placement:
+    - The STAGE 0 items for both sections were not kept true of the stores this change wrote.
+    - The top-orders item lacked The Double Root's roster, whose sodium row holds this block at one nucleus (κ = 2q).
+    - "The verifier's parameters" in the top-orders section named a point another script reads.
+    - "The corner cell" collided with the house's other corners.
+    - The README row's two new sentences sat after its shared gradient.
+    - The labelling, at the head of a compound sentence, governed the top orders too.
+    - The claim contrasted its route with "the verifiers' jump tables", which are the T₂ₘ.
+- **How caught.** Tom: "Ja gerne mit B anfangen".
+  - The advisor, before the first test: the blocks the witnesses read are symmetric, with equal ladder factors, and so blind to a transposed convention; the Core test therefore meets the dense generator at spins 3/2 and 2, and a mutation of the right action turns it red.
+  - Round 1 (a cube lens; code, record and repository; the scope step) found the ladder gate, the controls, the band, the gauge, the conditions, the reach, the stale records and The Double Root.
+  - Round 2 (a cube lens, a mathematician auditing gates, the scope step) found the dropped Z rate, the coupling family, "proved" and the consequences called controls.
+  - Round 3 (a cube lens, the scope step, an NMR reader with the repository lens) found the centre gate, "the same on every site", M_b's −i and the two referents.
+  - Rounds 4 and 5 found wording only, and round 4 the draws left free to vanish.
+  - Tom: "Kannst alles landen".
+- **Fixed.**
+  - Gates:
+    - The ladder gate reads the real part of L's trace over each block's cells, the centre gate the real part of the block's trace.
+    - [K ⊗ 1, B] is read: zero on the seven graphs, non-zero in each control.
+    - The gauge factor has a Core test against σ² written by hand, and a control (the top cell's differs).
+    - The exceptional point is read by the ranks 3, 2, 2 of A, A², A³ (4 off it) and by `TwoByTwoExceptionalPointClaim.IsJordanBlock` on the closed 2 × 2 an eigenvector of K carries.
+    - The band is read off K at the dipolar point; the rings carry a control without the hop; the draws are pinned non-zero.
+    - The documentation says which readings stand beside a control the drawn points tell apart, and which follow from the form.
+  - Conditions:
+    - They are carried on every surface: F167, the claim's statement, Summary and nodes, both witnesses, the README row, the CLI entry.
+    - M_b is written with its basis and its −i; the word is "derived"; each child's reach is named.
+    - The point is named as the one where `sodium_chain_mirrors.py --n3` reads the full coupling's K₁; |0…0⟩⟨1…1| is written out.
+    - The README sentences stand before the shared gradient; the labelling stands inside the Ising clause; the route is "a route apart from the verifiers' hand-written matrices".
+  - Records: the STAGE 0 items are kept true of the stores; the top-orders item names The Double Root's roster, and the section joins the 2 × 2 to it.
+  - Shared: `GaussianRationalMatrix.Rank` in Core (with a row-swap case) and `DeterministicRationals` for the two witnesses.
+- **Shape.** New:
+  - 593, a qualifier at the head of a compound sentence, read onto both clauses;
+  - 594, a sentence placed after a section's condition, read under it;
+  - 595, a matrix described by what sits on and off its diagonal, without its basis or its factor;
+  - 596, a repaired word with two referents in its section;
+  - 597, a contrast with another route written from memory of it;
+  - 598, a status word raised in a restatement;
+  - 599, an adjacency searched under the new object's feature, missing the host that gathers its kind.
+
+  Known:
+  - 85, a gate whose expectation is a theorem about the operation (the ladder and centre gates);
+  - 116, a repair that reached one copy (the ladder repaired, its twin in the sibling witness left);
+  - 120, an anti-vacuity partner that is a consequence of the check it guards (the rung and square controls);
+  - 132, a clause dropped in paraphrase (the conditions);
+  - 157 in the other direction, words the house spends (corner);
+  - 265, a sweep record falsified by the copies its own change writes;
+  - 285, a verifier credited with facts it never prints (the reach);
+  - 483, a law written out in a repair without its source's qualifier (the Z rate);
+  - 579, a blanket condition not widened when a new kind of reading joins it ("each with a control").
+- **Left open.**
+  - A row for the chain's one hole in The Double Root's roster and a typed edge from `SodiumChainMirrorLadderClaim` to `TwoByTwoExceptionalPointClaim`: the join runs one way.
+  - The three older private copies of the exact rank.
+  - A C# check of the page point's block against `SodiumChainWitness`'s 256 × 256 generator.
+  - Two leads, not decided:
+    - at the `--n3` point the order 8 block sits on its exceptional point (κ = 12 = 3J₁ on (1, 0, −1)), read by no gate;
+    - the spin-½ one-hole block at unequal loss and gain, one reader's float check.
+- **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `docs/ANALYTICAL_FORMULAS.md` (F167); `compute/RCPsiSquared.Core/Quadrupolar/CoupledSpinCells.cs`; `compute/RCPsiSquared.Diagnostics/Foundation/SodiumTopOrdersWitness.cs` and `SodiumIsingChainWitness.cs`; `compute/RCPsiSquared.Core/Symmetry/SodiumChainMirrorLadderClaim.cs`.
