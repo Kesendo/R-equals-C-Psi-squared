@@ -7227,7 +7227,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 
 - **What was wrong.** In the writer's draft and its repairs, before landing:
   - "The neighbour's relaxation turns each [doublet] into one M_b, resolved above its exceptional point … and merged below it." The eigenvalues part at the exceptional point and the lines later: one factor alone shows two maxima only from c = h/√2, its exceptional point sitting at h/2, h the difference of its two heights.
-  - The restatements were wider than the section's condition: the title "Diagonal couplings" and "when it is made of Z strings alone" in What this is about. A Z string on three bits breaks the form; at three nuclei Z₀Z₂Z₃ changes 128 entries, 96 of them two letters at once.
+  - The restatements were wider than the section's condition: the title "Diagonal couplings" and "when it is made of Z strings alone" in What this is about. A Z string on three bits breaks the form; at two nuclei Z₀Z₂Z₃ changes 128 entries, 96 of them two letters at once.
   - The abstract gave the ladder's centres as "the sums of the 2 × 2s' midpoints", without the block's constant; with the constant only the real part meets −s_B, the offsets' phase being imaginary.
   - "M_b has its exceptional point at |c_b| = |h_Z − h_I|/2" stood without h_Z ≠ h_I; at equal heights, a vanishing rate, M_b has none.
   - "A flip-flop moves two bits at once: under the central-transition spin diffusion …, the equal-splitting truncation and the full coupling, only the total coherence order is kept." The central-transition flip-flop moves four bits, and the truncation keeps more than the total order.
@@ -7273,7 +7273,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - 580, a sentence read off one case and written for three couplings;
   - 489, a gate where it cannot fail;
   - 576, a mechanism's word read off a matrix's form ("field");
-  - 365, a word the house already spends (σ±);
+  - 157 in the other direction, a letter the house already spends (σ±, the LetterCube's jump);
   - 324, a sweep's "nothing" true for the words searched and false for the object;
   - 131, a control that leaves the certified quantity invariant;
   - the second copy, the script's "field".

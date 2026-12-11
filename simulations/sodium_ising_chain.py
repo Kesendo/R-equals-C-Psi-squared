@@ -314,7 +314,7 @@ if __name__ == '__main__':
     Lz = build_exact(2, rates2, alpha2, beta2, zstrings={(0, 2, 3): Fr(5, 3)})
     two = sum(1 for t, row in Lz.items() for u in row if sum(1 for i in range(4) if u[i] != t[i]) >= 2)
     nz = differ(Lz, predicted_matrix(2, rates2, alpha2, beta2))
-    print(f"  with a Z string on three qubits (Z0 Z2 Z3) added: entries that differ {nz}, entries that change two"
+    print(f"  n = 2 with a Z string on three qubits (Z0 Z2 Z3) added: entries that differ {nz}, entries that change two"
           f" letters at once {two}")
     assert two > 0, "a Z string on three qubits that keeps the one-qubit form"
 
