@@ -1,0 +1,458 @@
+[
+ {
+  "key": "good",
+  "title": "good: every component passes",
+  "N": 3,
+  "h_text": "H = Heisenberg chain, no field",
+  "terms": [
+   [
+    1,
+    "XXI"
+   ],
+   [
+    1,
+    "YYI"
+   ],
+   [
+    1,
+    "ZZI"
+   ],
+   [
+    1,
+    "IXX"
+   ],
+   [
+    1,
+    "IYY"
+   ],
+   [
+    1,
+    "IZZ"
+   ]
+  ],
+  "hop": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "image_only": [],
+  "near_components": [
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "joined_components": [
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "good": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "near": 4,
+  "far": 4,
+  "bad_edges": [],
+  "bad_vertices": [],
+  "pairs": true,
+  "diag": [
+   2.0,
+   0.0,
+   -2.0,
+   0.0,
+   0.0,
+   -2.0,
+   0.0,
+   2.0
+  ]
+ },
+ {
+  "key": "moduli",
+  "title": "(i) the two entries differ in size",
+  "N": 2,
+  "h_text": "H = X₀ + X₀Z₁",
+  "terms": [
+   [
+    1,
+    "XI"
+   ],
+   [
+    1,
+    "XZ"
+   ]
+  ],
+  "hop": [
+   [
+    0,
+    2
+   ]
+  ],
+  "image_only": [
+   [
+    1,
+    3
+   ]
+  ],
+  "near_components": [
+   [
+    0,
+    2
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ]
+  ],
+  "joined_components": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "good": [
+   false,
+   false
+  ],
+  "near": 3,
+  "far": 0,
+  "bad_edges": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "bad_vertices": [],
+  "pairs": false,
+  "edge_entries": [
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "diag": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "key": "diagonal",
+  "title": "(ii) a vertex and its complement differ on the diagonal",
+  "N": 3,
+  "h_text": "H = Heisenberg chain + Z₀",
+  "terms": [
+   [
+    1,
+    "XXI"
+   ],
+   [
+    1,
+    "YYI"
+   ],
+   [
+    1,
+    "ZZI"
+   ],
+   [
+    1,
+    "IXX"
+   ],
+   [
+    1,
+    "IYY"
+   ],
+   [
+    1,
+    "IZZ"
+   ],
+   [
+    1,
+    "ZII"
+   ]
+  ],
+  "hop": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "image_only": [],
+  "near_components": [
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "joined_components": [
+   [
+    0
+   ],
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "good": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "near": 4,
+  "far": 0,
+  "bad_edges": [],
+  "bad_vertices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "pairs": false,
+  "diag": [
+   3.0,
+   1.0,
+   -1.0,
+   1.0,
+   -1.0,
+   -3.0,
+   -1.0,
+   1.0
+  ]
+ },
+ {
+  "key": "holonomy",
+  "title": "(iii) a loop whose ratios multiply to −1",
+  "N": 3,
+  "h_text": "H = Heisenberg chain + X₀ + Y₁",
+  "terms": [
+   [
+    1,
+    "XXI"
+   ],
+   [
+    1,
+    "YYI"
+   ],
+   [
+    1,
+    "ZZI"
+   ],
+   [
+    1,
+    "IXX"
+   ],
+   [
+    1,
+    "IYY"
+   ],
+   [
+    1,
+    "IZZ"
+   ],
+   [
+    1,
+    "XII"
+   ],
+   [
+    1,
+    "IYI"
+   ]
+  ],
+  "hop": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "image_only": [],
+  "near_components": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "joined_components": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "good": [
+   false
+  ],
+  "near": 1,
+  "far": 0,
+  "bad_edges": [],
+  "bad_vertices": [],
+  "pairs": false,
+  "loop": [
+   "000",
+   "100",
+   "010"
+  ],
+  "loop_ratios": [
+   "1",
+   "1",
+   "−1"
+  ],
+  "diag": [
+   2.0,
+   0.0,
+   -2.0,
+   0.0,
+   0.0,
+   -2.0,
+   0.0,
+   2.0
+  ]
+ }
+]

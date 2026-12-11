@@ -513,6 +513,61 @@ python simulations/flux_area_picture.py
 python simulations/seventh_trace_pictures.py
 ```
 
+## The Complement Connection: Four Small Graphs
+
+<!-- STAGE 0 SWEEP RECORD (for us, not for the reader)
+Searched before drawing: this gallery (no other figure of a hopping graph on bitstrings), every markdown file embedding an image (the complement connection page carries no other; its text, README section 8 and READING_GUIDE Story 10 step 2 each describe the picture in words), the OpenArcs registry and CAUGHT_ERRORS (the theorem's uses and repairs, no figure), the glossary (its entry on the diagonal and the anti-diagonal puts F158's far end on the anti-diagonal, the adjacency named below; nothing on the complement connection by name), fw.Confirmations (nothing), simulations/ for a script drawing it (none), MirrorWorld and the typed layer, where Theorem 2 is read exactly in text, not drawn: MirrorWorld's EndCount.ComplementConnection() with EndCountTests, the claim PalindromeComplementConnectionClaim, and its live witness ComplementConnectionWitness (the inspect root complement) on the Core's ComplementConnectionGraph. The four settings are the page's own: Theorem 2's canonical case, the row H = X₀ + X₀Z₁ pinned in EndCountTests (also F137's conditioned field, ConditionedFieldPairingClaim, named in the host page's own record), Theorem 1's Z field and its X and Y fields together, the loop being Theorem 8's walk. Adjacent: the One Square's cell square above, which draws the anti-diagonal cells on which the far end's operators X^⊗N·D live; the proof page does not cite that figure, this entry does.
+-->
+
+One figure for [the complement connection](../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) ([F165](../docs/ANALYTICAL_FORMULAS.md#f165)), the page that turns [F158](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)'s two-end count into a graph. Every site stands in Z light, at any positive rates. The spectrum is paired about −σ, σ the sum of the rates, exactly when as many independent operators never change as fade at exactly 2σ without oscillating. Here the first are counted by the components of the hopping graph of H, the second by the good components of that graph joined with its complement image.
+
+![Four small graphs on the bitstrings: the Heisenberg chain of three sites with four good rows; X₀ + X₀Z₁ on two sites with one solid edge and its dashed complement image; the chain with a Z field on site 0, every vertex ringed; the chain with X and Y fields, a yellow loop with the ratios 1, 1 and −1.](complement_connection_neon.png)
+
+### What you see
+
+The vertices are the bitstrings, in rows by their number of ones, 0 at the bottom, site 0 the left bit. Inside a row they are ordered so that flipping every bit, x ↦ x̄, is the half-turn of the drawing about its centre (the cross in the first panel). A solid line joins two bitstrings where H has an entry between them; a dashed line is the complement image of such an edge where H has none. A thick line or a double ring marks where a condition fails, and the yellow loop is a closed walk. Under each panel stand the two ends: near, the components of the hopping graph; far, the good components of the joined graph.
+
+- **Good.** The Heisenberg chain of three sites without fields. Each hop moves one excitation, so the four rows are the four components. Each is good: an edge and its complement image carry the same entry, a vertex and its complement the same diagonal entry, and no row holds a loop. Both ends count four, N + 1.
+- **(i) The two entries differ in size.** H = X₀ + X₀Z₁ on two sites. It flips the left bit only where the right bit is 0, with entry 2, so H joins 00 and 10. The complement image joins 11 and 01, where H's entry is 0. The hopping graph has three components and the joined graph two, neither good: near 3, far 0.
+- **(ii) A vertex and its complement differ on the diagonal.** The chain with a Z field on site 0. The numbers are H's diagonal entries, and at every vertex the number differs from the one at its complement (+3 at 000, +1 at 111), so no component is good: near 4, far 0.
+- **(iii) A loop whose ratios multiply to −1.** The chain with an X field on site 0 and a Y field on site 1. Along an edge x → y a solution is carried by the ratio of H's entry to the entry between the complements, d_y/d_x = H_xy/H_x̄ȳ. Around 000 → 100 → 010 → 000 the X field gives 1, the hop 1 and the Y field −1, so a number carried around the loop comes back with its sign turned. The fields join every row into one component, and it is not good: near 1, far 0. This is Theorem 1's case of X and Y fields together, and the loop is Theorem 8's walk from the empty string through one field site and back through the other.
+
+The far end's operators X^⊗N·D sit on the anti-diagonal cells, where a bitstring meets its complement: the pink line of [the cell square](#the-cell-square-and-its-eight-moves) above, one cell for each bitstring, eight of them at three sites.
+
+### How it was computed
+
+Each panel is read three ways before it is drawn, and the script stops where two disagree: on the graph, its components, and for each component the three conditions, with H's entries held as Gaussian integers and every comparison, the loop's included, made by integer multiplication; as the nullities of D ↦ [H, D] and of D ↦ [H, X^⊗N·D] on diagonal D, by exact rank over the Gaussian rationals; and from the exact characteristic polynomial p of the generator, at rate 1 on every site, against p(−x − 2σ). The first two read both counts, the third the verdict alone. Each panel must also fail exactly the condition its title names (the loop condition is read on every component whose sizes agree), and two triangles that are not drawn, whose hops include 3 + 4i, so that their ratios are not ±1 or ±i, are read the same three ways first. Leaving the loop check out of the first reading makes it disagree with the second, and the script stops. The layout and the colours are drawing choices, and so are the unit values of the couplings, fields and rates, except in panel (i): there the equal coefficients of X₀ and X₀Z₁ are what makes H's entry between 11 and 01 vanish. With nonzero coefficients of unequal size both pairs are edges, of different sizes, and the near end counts 2, the far end still 0. The same reading lives in C#, as MirrorWorld's `EndCount.ComplementConnection()`, whose tests pin the row of panel (i), and as the live witness `inspect --root complement` for bonds XX + YY + ZZ, XX + YY or ZZ with letter fields.
+
+The image above is the neon version. The proof page shows [the Okabe-Ito version](complement_connection_okabe.png), for colour-blind viewers, and [the brightness version](complement_connection_brightness.png) is grey alone, where line width and double rings carry what colour carries in the others.
+
+```
+python simulations/complement_connection_picture.py
+```
+
+## The Palindrome, Drawn Pair by Pair
+
+<!-- STAGE 0 SWEEP RECORD (for us, not for the reader)
+Searched before drawing: this gallery and every markdown file embedding an image. The root README carries no other image. The nearest figure is the Symphony's spectrum, simulations/results/symphony_reel/without_t_axis_spectrum.png, embedded in MIRROR_SYMMETRY_PROOF, PROOF_ABSORPTION_THEOREM and PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS: a five-site chain at J/γ = 1.5 from the C# Symphony export, whose CSV does not record the Hamiltonian, run by the command MIRROR_SYMMETRY_PROOF prints, which passes no Hamiltonian type, so the XY chain (the default of both the Symphony and the Cli), drawn as a cloud mirrored about −σ without its pairs joined. Not reused here, because the README speaks of the Heisenberg chain and of the pairs. Other spectra drawn about their own centre, among them: the F89 octic in the λ-plane above (one block, centre −4γ), THE_SHARED_SKELETON's overlay of chain, water and benzene centred on each system's −σ, and the dephased PXP ring of SCAR_COHERENCES_AND_THEIR_PARTNERS, shifted to its mean. The counts at the two ends, six and six, are F4's N + 1 and F158's two ends. Checked for adjacency: the Symphony figure and this one draw one object, the palindrome of a five-site chain, at two settings (an XY chain at the Symphony's operating point, the Heisenberg chain at J = 1, γ = 1/4), and the three proofs that embed the first do not point to this one; nothing else adjacent found.
+-->
+
+One figure for [§2 of the README](../README.md#2-the-palindromic-spectrum), its first image. For every eigenvalue λ of the generator there is a partner at −λ̄ − 2Σγ, Σγ the summed rates, at the same frequency.
+
+![The 1024 eigenvalues of a five-site Heisenberg chain in the complex plane, each joined by a horizontal line to its partner at the same frequency, every line centred on the dashed line Re λ = −5/4.](readme_palindrome_N5_neon.png)
+
+### What you see
+
+The eigenvalues of the generator of the open Heisenberg chain of five sites, H = J·Σ(XX + YY + ZZ) with J = 1, every site in Z light at γ = 1/4 (Z-dephasing, in the README's words), so Σγ = 5/4. Rate of fading runs to the left, from Re λ = 0 to −2Σγ = −5/2, and frequency upward. Each eigenvalue is joined by a horizontal line to its partner −λ̄ − 2Σγ, so every line is centred on the dashed line Re λ = −Σγ. On the real axis the six modes that never fade sit at the right edge, one dot for all six, and pair with six at −2Σγ: the N + 1 of [F4](../docs/proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md) at both ends, as [F158](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) requires of a palindrome.
+
+### How it was computed
+
+`simulations/readme_palindrome_picture.py` builds the generator with the framework (`ChainSystem`, `lindbladian_z_dephasing`) and checks Π·L·Π⁻¹ + L + 2Σγ·I = 0 entry by entry: J ≠ 0 and γ > 0 are multiples of 2⁻²⁰ of size at most 2¹⁰ and 2 ≤ N ≤ 6 (other inputs are refused), so every product and sum is exact in floating point, and none of the 4¹⁰ entries is nonzero. It then computes the eigenvalues and matches each to a computed partner −λ̄ − 2Σγ by the assignment that minimises the summed distance; the largest distance in it, of order 10⁻¹³, is a reading of the eigensolver, not a gate. It also counts the eigenvalues within 10⁻⁹ of 0 and of −2Σγ, six at each with the next eigenvalue 0.5 away. The eigenvalues are in `simulations/results/readme_palindrome_picture/spectrum_N5.csv`. N, J and γ are drawing choices (`--N`, `--J`, `--gamma`).
+
+The image above is the neon version. The README shows [the Okabe-Ito version](readme_palindrome_N5_okabe.png), and [the brightness version](readme_palindrome_N5_brightness.png) is grey alone.
+
+```
+python simulations/readme_palindrome_picture.py
+```
+
 ---
 
 *Back to [main repository](../README.md) | [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) | [Experiments](../experiments/)*

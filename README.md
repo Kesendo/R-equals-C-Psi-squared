@@ -181,6 +181,20 @@ topologies (for DM, the bipartite ones), non-uniform γ per qubit, Z and
 Y dephasing. It breaks for depolarizing noise, and on a chain of three or
 more sites for 14 of the 36 two-term bond combinations.
 
+![The 1024 eigenvalues of a five-site Heisenberg chain with Z-dephasing at γ = 1/4 on every site, in the complex plane; each is joined by a horizontal line to its partner at the same frequency, and every line is centred on the dashed line Re λ = −Σγ = −5/4.](visualizations/readme_palindrome_N5_okabe.png)
+
+*The five-site Heisenberg chain, H = J·Σ(XX + YY + ZZ) with J = 1,
+with Z-dephasing at γ = 1/4 on every site, so Σγ = 5/4: rate of fading to
+the left, frequency upward. Each eigenvalue λ is joined to its partner
+−λ̄ − 2Σγ: the partner −2Σγ − λ stated above, conjugated (the spectrum
+is closed under conjugation), which keeps the frequency, so every line is centred on
+Re λ = −Σγ. On the real axis the six modes that never fade sit at the
+right edge, one dot for all six, and pair with six at −2Σγ. Before
+drawing,
+[`readme_palindrome_picture.py`](simulations/readme_palindrome_picture.py)
+checks Π·L·Π⁻¹ = −L − 2Σγ entry by entry, exactly; the other palettes are
+in [the gallery](visualizations/README.md#the-palindrome-drawn-pair-by-pair).*
+
 At Σγ = 0 (no illumination): Π L Π⁻¹ = −L. Every eigenvalue pairs with
 its negative. Pure oscillation, no absorption, no irreversibility.
 Illumination does not destroy the palindrome; it shifts it. The shift
