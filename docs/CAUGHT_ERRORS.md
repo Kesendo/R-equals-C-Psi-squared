@@ -7444,7 +7444,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Gate 9, the cell route (new):
     - Its words said it compared the root's 256 × 256 generator with "the builder of the two children"; it called only `SodiumTopOrdersWitness.Build`, while the Ising child builds its main readings by its own route from Z strings (round 1, all three readers).
     - Five restatements dropped the similarity under which the entries meet (round 1), and the word for it, "rational", was loose: the diagonal map is irrational, its factor on each non-zero entry is rational (round 3).
-    - The round-3 repair then said the similarity was 1 on the Ising coupling and the truncations "whose flip-flops leave each nucleus's weight as it is", so that only the full coupling tested it. The flip-flops swap two nuclei's levels and keep the product of their weights, and on those couplings the two parts of the similarity each differ from 1 on the 256 relaxation entries and cancel, so a wrong τ would fail there too (round 4, two readers). The reviewer's reason had named the product; the repair turned it into "each" and adopted the coverage claim unchecked.
+    - The round-3 repair then said the similarity was 1 on the Ising coupling and the truncations "whose flip-flops leave each nucleus's weight as it is", so that only the full coupling tested it. The flip-flops swap two nuclei's levels and keep the product of their weights (round 4, all three readers); on those couplings the two parts of the similarity each differ from 1 on the 256 relaxation entries and cancel, and a τ mutated in one reader's Python moved the product off 1 on 256 of the Ising generator's 768 non-zero entries, so by the code's formula a wrong τ fails there too (not run in C#). The reviewer's reason had named the product; the repair turned it into "each" and adopted the coverage claim unchecked.
   - Conditions:
     - The new roster row dropped J₁ > 0 and the ring's "n ≥ 3, one coupling and one splitting"; the edge texts dropped the shared offset and rates (round 1).
     - Four short forms written in the round-1 repair dropped the coupling family a·I_zI_z + b(I₊I₋ + I₋I₊) (round 2).
@@ -7470,7 +7470,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Rounds 5 and 6 (a cube lens and the repository lens each, confirming) found nothing wrong in the object; wording, the failure path and more pins.
 - **Fixed.**
   - Gate 9 has a fifth reading, the Ising coupling as Z strings through `SodiumIsingChainWitness.Build` (α = ω, ω/2 on each nucleus's bits; β = q on them, and d, d/2, d/2, d/4 across): no entry differs, and with the coupling at d + 1 the five readings differ in 208, 272, 400, 784 and 208 entries. Every restatement names each child's builder and "after a diagonal similarity"; the witness's doc says only that the factor is rational on every non-zero entry.
-  - The roster row carries the coupling family with K and C₀, J₁ > 0, "on each eigenvector of K" and which witness reads the ranks; its ring clause is cut, the page carrying it. The short forms carry the coupling family, the splittings where they were missing, the shared offset and rates; the roster's rule names equations of motion and a larger block, and the claim's doc "or read from it".
+  - The roster row carries the coupling family with K and C₀, J₁ > 0, "on each eigenvector of K" and which witness reads the ranks; its ring clause is cut, the page carrying its own. The short forms carry the coupling family, the splittings where they were missing, the shared offset and rates; the roster's rule names equations of motion and a larger block, and the claim's doc "or read from it".
   - The sweep record names this page's own result and its copies; the roster's sentence says the chain's row came from the chain's own page.
   - Gate 8's point is at ω = 7: the 2 × 2 [[−63 − 47i, −12], [−12, −63 − 23i]] and, one step off, [[−69 − 47i, −15], [−15, −69 − 23i]], every entry pinned by hand. The new row reports a plane L does not keep as such.
   - The label reads d = −κ² at J₁ = 0; `Spin32QuadrupolarMirrorsClaim`'s registration test reads both parent edges; the older items are repaired where they stand.
@@ -7484,7 +7484,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - 116, a repair that reached one copy (the claim's "written out by its page"; three of four pins of the N5 proof);
   - 132, a clause dropped in paraphrase (the coupling family twice; "the product" become "each"; "mode by mode");
   - 265, a sweep record falsified by the copies its own change writes;
-  - 418 and 441, a step run where it is the identity and a test point that cannot break the mapping (ω);
+  - 441, a test point that cannot break the mapping (ω);
   - 579, a rule not widened when a new kind joins (the roster's "as its page writes it");
   - 593, a word at the head read onto both ("F158's");
   - 596, a word with two referents.
@@ -7496,6 +7496,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The C# check against `SodiumChainWitness`'s 256 × 256 generator: gate 9, the whole generator at the root's point, which by default is the page's.
 - **Left open.**
   - The two leads of the entry above.
+  - The chain page's ring bullet keeps "crossed mode by mode": true of each value κ_k, while the modes k and n − k cross together; adding that pairing there is a new claim no gate reads, so it is not written.
   - F167's Open list does not hold the hull half of the chain page's last Open item, nor three of the nucleus page's Open items.
   - The CLI entry for `sodiumchain` names gate 9 and not gates 5 to 8; `docs/Q_REGIME_ANCHORS.md` pins `InspectCommand.cs:441` for a comment now at :494.
 - **Anchor:** `docs/THE_DOUBLE_ROOT.md` (One 2 × 2 in many settings); `experiments/nmr/THE_SODIUM_CHAIN.md`; `docs/ANALYTICAL_FORMULAS.md` (F167); `compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs` (gate 9) and `TwoByTwoExceptionalPointWitness.cs`; `compute/RCPsiSquared.Runtime/PolarityArchitecture/SodiumChainMirrorLadderClaimRegistration.cs`.
