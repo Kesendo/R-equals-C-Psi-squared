@@ -7338,7 +7338,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - The record is repointed: `Mirror` builds the blocks under Z light; RENEWAL near :71 and :73; the glossary named.
   - The verifier:
     - the ring formula exact, through the characteristic polynomial;
-    - the float route a ratio to the Bauer–Fike bound, on five graphs and on a pair tuned toward its exceptional point (cond V from 5 to 400, the ratio at most 0.94), with a control without the hop;
+    - the float route a ratio to the Bauer–Fike bound: at most 4.1 on five graphs, under the script's bound of 2n, and at most 0.94 on a pair tuned toward its exceptional point (cond V from 5 to 400), with a control without the hop;
     - controls for an offset, J₀ and J₁ per nucleus, and splittings of both signs;
     - the truncations exact, both orders ±5 from the page's builder, and the spin-½ corner cell gated.
   - Part 5 of the Ising verifier builds 2d·I_zI_z − d(I_xI_x + I_yI_y).
@@ -7356,9 +7356,9 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - 519, a negative about an instrument written without asking it;
   - 131, a sweep along a symmetry of the model;
   - 489, a gate where it cannot fail (the literal assert, the printed ring);
-  - 157 and 365, words the house spends (hole, edge, step, light, J).
+  - 157 in the other direction, words the house spends (hole, edge, step, light, J).
 - **Left open.**
   - The block of order 3n − 2, n(2n + 1) cells, where the √3 steps act.
   - Other spins I, and unequal up and down rates for the one-hole block.
-  - A sample: sodium in G-quadruplex channels and an ordered Na₂(5'-GMP) phase are candidates, with q/d about 10³ there; not yet on the page, and the papers not yet read.
+  - A sample in which a static coupling and the motionally narrowed relaxation coexist (the page's Open list).
 - **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `simulations/sodium_top_orders.py`; `simulations/sodium_ising_chain.py`.
