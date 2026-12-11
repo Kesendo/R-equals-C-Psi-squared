@@ -7222,3 +7222,63 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Whether gates and T₁ layers in a non-linear labelling could keep the span in sequence.
   - The central–central group in Souza et al.'s labelling; the transverse law.
 - **Anchor:** `experiments/verification/THE_TOTAL_SPIN_AS_A_CHECK.md`; `simulations/verification/sodium_compiled_gates.py`.
+
+## 2026-12-10, the Ising coupling's one-bit form on the sodium chain: lines read as eigenvalues, a failure given by its second premise, and a formula under its section's hypothesis (THE_SODIUM_CHAIN, sodium_ising_chain.py)
+
+- **What was wrong.** In the writer's draft and its repairs, before landing:
+  - "The neighbour's relaxation turns each [doublet] into one M_b, resolved above its exceptional point … and merged below it." The eigenvalues part at the exceptional point and the lines later: one factor alone shows two maxima only from c = h/√2, its exceptional point sitting at h/2, h the difference of its two heights.
+  - The restatements were wider than the section's condition: the title "Diagonal couplings" and "when it is made of Z strings alone" in What this is about. A Z string on three bits breaks the form; at three nuclei Z₀Z₂Z₃ changes 128 entries, 96 of them two letters at once.
+  - The abstract gave the ladder's centres as "the sums of the 2 × 2s' midpoints", without the block's constant; with the constant only the real part meets −s_B, the offsets' phase being imaginary.
+  - "M_b has its exceptional point at |c_b| = |h_Z − h_I|/2" stood without h_Z ≠ h_I; at equal heights, a vanishing rate, M_b has none.
+  - "A flip-flop moves two bits at once: under the central-transition spin diffusion …, the equal-splitting truncation and the full coupling, only the total coherence order is kept." The central-transition flip-flop moves four bits, and the truncation keeps more than the total order.
+  - The verifier line counted "the free induction decay at a thousand" among the checks; at a thousand nuclei only F(0) = 1 can be compared, which every input passes.
+  - "Field" named the conditional shift, a σˣ in the letters I and Z read as a transverse field, and σ± named |0⟩⟨1| and |1⟩⟨0|, the pair the LetterCube spends on jumps.
+  - The first repair said why the form belongs to this labelling by the coupling alone ("the same coupling carries Z strings on three bits"). In the parent page's bits a, b the dissipator already moves a bit's order, J₂ carrying |00⟩⟨10| to |11⟩⟨01|, and the coupling carries strings on four bits as well.
+  - The free induction decay's product sat under the section's hypothesis, second-order shifts included; a term a·I_z³ moves the central line by a/4 and each satellite by 13a/4, which its common phase e^{−iω_k t} does not carry.
+  - The sweep record said "No store grades the sodium generator by the coherence order of each bit …". At one nucleus, ONE_NUCLEUS_TWO_BASES keeps the bits' orders as free turns about Z, one for each pair of jumps at equal rates, gated in `TheodoliteTests` as `Each_Pair_At_Equal_Rates_Frees_A_Turn`.
+  - The one-nucleus bullet gave the satellite pair alone, without the second bit's double-quantum pair at 6ω_Q² = 9J₁².
+  - In the script:
+    - Part 3's first control swapped a 2 × 2's diagonal (bit 2's dressing), which keeps its eigenvalues and so cannot move a spectrum.
+    - Part 5's count of "at least two qubits" was not shown able to read one.
+    - Part 2 carried a stray line and a redundant assert.
+    - At landing, the docstring and Part 3's printout still called the conditional shift a field.
+  - Wording:
+    - "near :N" pins in the visible text;
+    - the Majorana counts without their source;
+    - the NMR name not marked as from memory;
+    - the parent page's rule for lines applied to the whole quartet;
+    - the exchange not said in the cells;
+    - an "only".
+- **How caught.** Tom: "Einverstanden" and "Gerne so weiter machen" (an exact gate, a demonstration at large n, Stage 0, a page with review rounds).
+  - Round 1 had a cube lens, a record auditor with scope and citations, and an interpreter. It found the lines, the restatements, the abstract, the condition on the exceptional point, the flip-flop sentence, the gate at a thousand, the redundant assert and the two words. The mathematics held on three routes.
+  - Round 2 had a cube lens and a physics reader with record and scope. It found the labelling reason, the formula's hypothesis, the count without a positive control and the wording.
+  - Round 3, one confirming reader, found the sweep record's "nothing"; the double-quantum pair was added in the same repair.
+  - The writer found the control that no spectrum sees while building Part 3, the stray line, and the script's "field" at landing.
+  - Tom: "Kannst landen", after three rounds.
+- **Fixed.**
+  - The neighbour bullet says the lines separate past the exceptional point, by the parent page's rule for one doublet read alone, and leaves the whole quartet unread.
+  - The title is "The Ising coupling", the condition reads "Z strings on one or two bits" wherever it is restated, and Part 2 gates the three-bit string as a control.
+  - The abstract carries the block's constant: "each rung's centre is the real part of a block's constant plus its 2 × 2s' midpoints". Part 2 checks the centres exactly, 0 of 81 and 0 of 729 blocks off.
+  - The exceptional point is stated "where h_Z ≠ h_I".
+  - The flip-flop sentence reads "at least two bits", the total order kept by the full coupling. Part 5 counts the qubits each moves in one entry ([4], [2, 4], [2, 3, 4]) against [1] on the Ising generator.
+  - The free induction decay carries its own H, H_k = ω_Q,k·T₂₀ + ω_k·I_z with couplings d_jk·I_z⊗I_z. It is gated against the propagated generator on the chain and the triangle of three nuclei and the star of four, with a control without the neighbours' factors; the thousand is an evaluation.
+  - The words are "conditional shift", the repository's own, and |0⟩⟨1|, |1⟩⟨0|. The script follows them since landing, its control printed as "without the couplings between nuclei".
+  - The labelling sentence names the dissipator first, the J₂ jumps changing a bit's order, then the coupling's strings on three and four bits.
+  - The sweep record gives the one-nucleus case with its source and says that no store grades the generator of several nuclei by the bits' orders.
+  - Part 3's control drops the couplings between nuclei and misses by 2.9 and 13, against 6.5 · 10⁻¹³ and 4.7 · 10⁻¹³; the operator-level control stays in Part 2.
+- **Shape.** New: 586 (a failure given by its second broken premise, so that the first reads as kept), 587 (a closed form placed under a section's hypothesis that it was derived for only in part). Known:
+  - 333, lines for eigenvalues, an order that belongs to the observable;
+  - 132, a clause dropped in a restatement ("Z strings alone", the abstract's constant);
+  - 263, a statement checked on the generic case and written for all (the exceptional point at equal heights);
+  - 580, a sentence read off one case and written for three couplings;
+  - 489, a gate where it cannot fail;
+  - 576, a mechanism's word read off a matrix's form ("field");
+  - 365, a word the house already spends (σ±);
+  - 324, a sweep's "nothing" true for the words searched and false for the object;
+  - 131, a control that leaves the certified quantity invariant;
+  - the second copy, the script's "field".
+- **Left open.**
+  - Unequal up and down rates (a finite temperature): whether one 2 × 2 for each bit holds for the sodium nuclei, and with which exceptional points, is not computed on the page.
+  - Past the flip-flops the form ends; the top coherence orders under the full dipolar coupling are not read.
+  - PROOF_PRICE_PAIR_OUTER_ZZ_GEOMETRY's excited neighbour and the absorption-rung draft's factor for each population spectator are not joined to the one-bit factor.
+- **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `simulations/sodium_ising_chain.py`.
