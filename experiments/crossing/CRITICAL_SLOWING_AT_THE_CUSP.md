@@ -637,7 +637,7 @@ earlier, where F25 is steeper too. In the closed form the drop is 13% at
 either effect, and the stored states differ from the model from the first delay
 on: purity 0.83 and 0.85 where the calibration T1 and T2 alone leave 0.95 and
 0.94, and on pair A coherence in cells one bit apart, which a Bell state under
-this noise never holds (an l1 of 0.20 in those cells at the first delay, where
+this dephasing and damping never holds (an l1 of 0.20 in those cells at the first delay, where
 shot noise alone stays below 0.12 in 99% of draws).
 
 ### What this confirms

@@ -14,7 +14,7 @@ Reads data/ibm_cusp_slowing_april2026/cusp_slowing_ibm_kingston_20260416_212042.
    also read on the ideal F25 trajectory at the run's delays, which is what that estimator returns
    for F57's pure-dephasing model. Section 2b reads what the line can and cannot say (a common-curve
    null, end points left out, the curvature against F25's); section 2c the coherence in cells one
-   bit apart, which a Bell state under this noise never holds, against shot noise alone.
+   bit apart, which a Bell state under this dephasing and damping never holds, against shot noise alone.
 3. T1 on the Bell+ trajectory (|00> + |11>)/sqrt2, read on the letters first: amplitude damping
    at g1 = 1/T1 per site damps the X, Y letters at g1/2, which is inside T2 and so inside
    gamma = 1/(2 T2), damps the Z letter at g1, and carries the arrow I -> Z; on this state, whose
