@@ -33,6 +33,19 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Hamiltonian a conserved sign pattern holds one sector of sixteen modes where the two nuclei's jumps of the channels
 /// a ≥ 1 cancel, at J₀ = 0 an eigenspace at −6(J₁ + J₂) whatever the correlation (the verifier's).</para>
 ///
+/// <para>Where the generator factors, any n and any graph. In Souza et al.'s labelling the relaxation keeps every bit's
+/// coherence order, and with H made of Z strings on one or two bits (offsets, splittings, second-order shifts, the Ising
+/// coupling d·I_z ⊗ I_z) L on each block of fixed bit orders is a constant plus one 2 × 2 for each bit in a population letter, in its
+/// letters I and Z M_b = −diag(h_I, h_Z) − i·c_b·[[0, 1], [1, 0]] with its two heights and the conditional shift
+/// c_b = 2·Σ_a β_ab·s_a of the bits in a coherence letter. At the
+/// top coherence orders, under the couplings a_jk·I_z^j I_z^k + b_jk·(I₊^j I₋^k + I₋^j I₊^k), the full dipolar one
+/// included, and splittings q_k·ZZ_k of any value: the cell of order 3n is an eigenoperator, and with one offset ω and
+/// J₀, J₁ the same on every nucleus the 2n cells of order 3n − 1, one hole, are one 2 × 2 for each eigenvalue κ of
+/// K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), with the eigenvalues −s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright
+/// nucleus B and an exceptional point at |κ| = 3J₁ (J₁ &gt; 0). Spins ½ under XXZ couplings, one field, X and Y jumps at one
+/// rate γ and Z jumps at one rate, the same on every site, carry the same form one step from the corner cell |0…0⟩⟨1…1|,
+/// joined by +2γ.</para>
+///
 /// <para>Proved at two nuclei: K₂ = U₂ at every parameter, rates, splittings and offsets per nucleus included
 /// (only H₃ carries the two-bright cells into the one-bright ones, and there H₃x and xH₃ lie on different cells, so
 /// [H₃, x] = 0 forces H₃x = 0 = xH₃). With identical rates, one offset and an equal splitting: K₁ = U₁, both
@@ -65,7 +78,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
 /// ℚ(i), the coupling read from the spin matrices, the √3 of the full coupling carried by a diagonal
 /// similarity that makes the generator rational; a different road from the page's verifier
-/// <c>simulations/sodium_chain_mirrors.py</c>.</para></summary>
+/// <c>simulations/sodium_chain_mirrors.py</c>. Its two children do not depend on the user point and act on the cells one
+/// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices:
+/// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
+/// and <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
+/// (<c>simulations/sodium_top_orders.py</c>).</para></summary>
 public sealed class SodiumChainMirrorLadderClaim : Claim
 {
     public Spin32QuadrupolarMirrorsClaim Nucleus { get; }
@@ -96,7 +113,11 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
             "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings and identical rates the ladder holds " +
             "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
-            "global mirror, while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung",
+            "global mirror, while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung; " +
+            "Z strings on one or two bits give, in Souza et al.'s labelling and on each block of the bits' coherence orders, a " +
+            "constant plus one 2 × 2 per bit in a population letter; and under couplings a·I_zI_z + b(I₊I₋ + I₋I₊), the full dipolar one " +
+            "included, the 2n cells of order 3n − 1, one hole, are, for nuclei that share one offset and the rates J₀ and J₁, one " +
+            "2 × 2 per eigenvalue of a matrix K over the nuclei",
             Tier.Tier1Derived,
             "experiments/nmr/THE_SODIUM_CHAIN.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
@@ -110,7 +131,11 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
     public override string Summary =>
         "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image whenever H is real and commutes with ⊗ZZ_k, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
         "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m for identical rates, the full dipolar " +
-        $"coupling breaks the map at its √3 strings ({Tier.Label()}; live witness: inspect --root sodiumchain)";
+        $"coupling breaks the map at its √3 strings; under Z strings on one or two bits L is, in Souza et al.'s labelling, a constant " +
+        $"plus one 2 × 2 per bit in a population letter on each block of the bits' coherence orders; and under couplings " +
+        $"a·I_zI_z + b(I₊I₋ + I₋I₊) with one offset " +
+        $"and J₀, J₁ the same on every nucleus the cells of order 3n − 1 are one 2 × 2 per eigenvalue of K " +
+        $"({Tier.Label()}; live witness: inspect --root sodiumchain)";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -127,6 +152,19 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                 summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates, K_m pairs about −s_m; the full " +
                          "secular dipolar coupling: eight √3 strings anticommuting with Q break S, the global mirror about −σ breaks at " +
                          "J₀ = 0 with J₁, J₂ > 0 (F158), for identical rates U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+            yield return new InspectableNode("the Ising coupling: one 2 × 2 for each bit",
+                summary: "in Souza et al.'s labelling the relaxation keeps every bit's coherence order; with H of Z strings on one or two " +
+                         "bits L on each block of fixed bit orders is a constant plus one 2 × 2 per bit in a population letter, in its letters I and Z " +
+                         "M_b = −diag(h_I, h_Z) − i·c_b·[[0, 1], [1, 0]], c_b = 2·Σ_a β_ab·s_a the conditional shift of the bits in a " +
+                         "coherence letter; derived for any n and any graph, live at one to three nuclei in SodiumIsingChainWitness");
+            yield return new InspectableNode("the top coherence orders: one hole",
+                summary: "under couplings a_jk·I_zI_z + b_jk(I₊I₋ + I₋I₊), the full dipolar one included, and splittings q_k·ZZ_k: the cell " +
+                         "of order 3n is an eigenoperator; with one offset ω and J₀, J₁ the same on every nucleus the 2n cells of order " +
+                         "3n − 1 are one 2 × 2 per eigenvalue κ of K = diag(2q_k) + (3/2)diag(Σ_j a_jk) − 3(b_jk), eigenvalues " +
+                         "−s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright nucleus, an exceptional point at |κ| = 3J₁ (J₁ > 0); spins ½ " +
+                         "under XXZ couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the same on every site, carry " +
+                         "the same form one step from the corner cell |0…0⟩⟨1…1|; derived " +
+                         "for any n and any graph, live on seven graphs from two to six nuclei and three of spins ½ in SodiumTopOrdersWitness");
         }
     }
 }

@@ -277,7 +277,9 @@ public class SodiumChainWitnessTests
         Assert.DoesNotContain("NOT", Default.Summary);
         var first = Default.Children.First();
         Assert.Contains("gate", first.DisplayName);
-        Assert.Equal(9, Default.Children.Count());
+        Assert.Equal(11, Default.Children.Count());
+        Assert.IsType<SodiumIsingChainWitness>(Default.Children.ElementAt(9));
+        Assert.IsType<SodiumTopOrdersWitness>(Default.Children.Last());
     }
 
     [Fact]

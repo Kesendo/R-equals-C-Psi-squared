@@ -62,6 +62,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
+/// <para>Two children that do not depend on the user point read two of the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
+/// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, and <see cref="SodiumTopOrdersWitness"/>, "The top
+/// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½.</para>
+///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumChainWitness : IInspectable
 {
@@ -1604,8 +1608,23 @@ public sealed class SodiumChainWitness : IInspectable
                          $"{(K0BeyondU0MatchesPage is { } kq ? $"; χ(K₀)/χ(U₀) {(kq ? "=" : "≠")} x(x + 48)²((x + 36)² + 1600)" : "")}; " +
                          $"invariance L·B = B·M {Verdict(HullsInvariant, "checked on every hull", "FAILS")}.",
                 provenance: NodeProvenance.Live);
+
+            yield return IsingForm;
+            yield return TopOrders;
         }
     }
 
     public InspectablePayload Payload => InspectablePayload.Empty;
+
+    private SodiumIsingChainWitness? _isingForm;
+
+    /// <summary>The page's Ising coupling, one 2 × 2 for each bit, at one to three nuclei, built on first use (it does not
+    /// depend on the user point).</summary>
+    public SodiumIsingChainWitness IsingForm => _isingForm ??= new SodiumIsingChainWitness();
+
+    private SodiumTopOrdersWitness? _topOrders;
+
+    /// <summary>The page's top coherence orders on seven graphs from two to six nuclei, built on first use (they do not depend on the
+    /// user point).</summary>
+    public SodiumTopOrdersWitness TopOrders => _topOrders ??= new SodiumTopOrdersWitness();
 }

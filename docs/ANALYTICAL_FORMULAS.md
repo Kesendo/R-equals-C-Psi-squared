@@ -11383,7 +11383,7 @@ parents [F1](#f1) and the Absorption Theorem; grew from
 ---
 
 <a id="f167"></a>
-### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei (Tier 1: derived and gated 2026-10-17 to 2026-12-04 in [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/nmr/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
+### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei (Tier 1: derived and gated 2026-10-17 to 2026-12-11 in [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/nmr/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
 
 **Why a number, and why it says so.** This entry indexes; it does not
 discover. Everything below is stated, proven and gated on the two pages named
@@ -11629,6 +11629,16 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   for identical rates n + 1 rungs s_m = 3n(J₁ + J₂) + 3m·J₀. The Ising coupling
   qualifies, and so does the secular dipolar coupling truncated by unequal
   splittings, |ω_Q,1| ≠ |ω_Q,2|, both non-zero, at equal offsets.
+- *The Ising coupling* (any number of nuclei, any graph, in Souza et al.'s
+  labelling): the relaxation keeps every bit's coherence order, and if H is
+  made of Z strings on one or two bits (offsets, splittings, second-order
+  shifts, d·I_z ⊗ I_z), L on each block of fixed bit orders is a constant plus one 2 × 2 for
+  each bit in a population letter, in its letters I and Z
+  M_b = −diag(h_I, h_Z) − i·c_b·[[0, 1], [1, 0]] with its two heights and the
+  conditional shift c_b = 2·Σ_a β_ab·s_a that the bits in a coherence letter
+  put on it (β_ab the coefficient of Z_aZ_b, s_a = +1 on |0⟩⟨1| and −1 on |1⟩⟨0|); every eigenvalue is the
+  constant plus one eigenvalue of each 2 × 2, and the free induction decay is a
+  sum over the nuclei of products.
 - *Equal splittings:* the lemma holds, brightness moves by satellite spin
   diffusion, and for identical rates the ladder is exact on K_m, the largest L-invariant subspace
   inside the cells with m bright nuclei (dimensions exact over ℚ(i) at two
@@ -11664,6 +11674,20 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   at one random point of each and of their intersections outside q = d; under this coupling K₀ is palindromic about −s₀ at no
   length when J₁, J₂ > 0 and d ≠ 0 (proved: the identity's partner at −2s₀ could only be Q, and Q is no
   eigenvector since [H, Q] ≠ 0).
+- *The top coherence orders* (any number of nuclei, any graph, the couplings
+  a_jk·I_z^j I_z^k + b_jk·(I₊^j I₋^k + I₋^j I₊^k) and splittings q_k·ZZ_k of
+  any value, the full dipolar coupling, a = 2d and b = −d/2, included): the cell of order
+  3n, the triple quantum on every nucleus, is an eigenoperator; the 2n cells of
+  order 3n − 1 hold one hole, one nucleus in a double quantum, and with one
+  offset ω and J₀, J₁ the same on every nucleus L on them is one 2 × 2 for each
+  eigenvalue κ of K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), with the
+  eigenvalues −s_B − i(3n − 1)ω ± √(9J₁² − κ²), s_B the rung of one bright
+  nucleus, and an exceptional point at |κ| = 3J₁ (J₁ > 0). Only the satellite
+  flip-flop acts on these cells, the hole hopping; the √3 steps act one order
+  lower. Spins ½ under XXZ couplings, one field, X and Y jumps at one rate γ
+  and Z jumps at one rate γ_z, the same on every site, carry the same form one
+  step from the corner cell |0…0⟩⟨1…1|, their 2 × 2 joined by +2γ where the
+  hole's is joined by −3J₁.
 - *A shared gradient* (two nuclei, one Kossakowski matrix g·[[1, c_q], [c_q, 1]] per
   channel, equal rates, c_q real and one per coherence order q): for a real H commuting with Q,
   S·L·S⁻¹ = −L + 2·L_J₀ − {K, ·} exactly, L_J₀ the whole J₀ part,
@@ -11750,12 +11774,26 @@ the verifier's parameters and, in its tests, at six further points, the
 resonance q = d ≠ 0 where K₁ exceeds U₁ by those two modes, the steps by which
 K₂ = U₂ everywhere and that at J₁ = J₂ = 0 the dissipator is the rung on every cell, and a shared
 gradient (the price identity with an operator price, the conserved sign pattern
-and the Hamiltonian terms that break it). Gated by
+and the Hamiltonian terms that break it). Its two children take none of the
+root's options and act on the cells one at a time through Core's
+`CoupledSpinCells`: `SodiumIsingChainWitness` (the one-bit form on every cell at
+one to three nuclei, the ladder read whole off the blocks' traces, and where it
+ends) and `SodiumTopOrdersWitness` (the one-hole block on seven graphs from two to six
+nuclei, the truncations, rings, the exceptional point by exact ranks and by the
+law of `TwoByTwoExceptionalPointClaim`, and spins ½). Gated by
 [`sodium_two_mirrors.py`](../simulations/sodium_two_mirrors.py) (exact sympy,
 197 checks; the planes at I = 2 to 6 read plane by plane in
 `NumericalRangePlanesTests` of Core's tests) and [`sodium_chain_mirrors.py`](../simulations/sodium_chain_mirrors.py)
 (99 checks, 103 with `--n3`; integer and Gaussian-integer arithmetic where a
-statement is exact, two primes where it is read modulo p).
+statement is exact, two primes where it is read modulo p); the Ising coupling by
+[`sodium_ising_chain.py`](../simulations/sodium_ising_chain.py) and the top
+coherence orders by [`sodium_top_orders.py`](../simulations/sodium_top_orders.py)
+(exact in Gaussian rationals, the first at two and three nuclei, the second on
+seven graphs from two to six nuclei and three of spins ½; their float routes, the spectra from float spin
+matrices and from the chain page's own builder (the blocks of order ±5, and of
+order 8 at three nuclei), the approach to the exceptional point, the free
+induction decay against the propagated generator, and its product evaluated for
+a chain of a thousand nuclei, are in the scripts alone).
 **Scope:** the mirrors and the global-centre theorem for one spin 3/2, any
 nucleus of that spin whose relaxation is quadrupolar (²³Na is the one the pages'
 sources wrote for; ¹¹B, ³⁹K, ⁸⁷Rb and the others are the same generator with their own
@@ -11765,7 +11803,9 @@ statements beyond 3/2 for one spin I ≥ 1, and the chain for spins 3/2 with
 independent gradients (a shared one at two nuclei) and a static coupling (the local form, d·τ_c ≪ 1, with d
 the coupling and τ_c the gradient's correlation time); all in the Redfield
 picture, secular in the Larmor frequency with the splitting kept whole, at
-infinite temperature. Finite polarization, multiple compartments, exchange and
+infinite temperature; and the top coherence orders also for spins ½ under XXZ
+couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the
+same on every site. Finite polarization, multiple compartments, exchange and
 terms non-secular in the Larmor frequency are outside, except that two pools under a
 label enter at spin 3/2, through what the page reads for a spin whose densities, splitting
 and offset depend on which of the two exchanging pools it sits in, on the cells the
@@ -11800,7 +11840,10 @@ whose published fits break it from opposite sides ([Sodium in Agarose, Layer by 
 in which it holds within the printed errors ([One Nucleus, Two Bases](../experiments/nmr/ONE_NUCLEUS_TWO_BASES.md)); the bright pairs'
 exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
-K_m beyond three nuclei;
+K_m beyond three nuclei; at three nuclei whether the kernel of the √3 coupling
+carries the pairing on all of K₁ (it does on the cells of order ±8); the block
+of order 3n − 2; the top orders at other spins, and both factorizations of
+spins 3/2 at a finite temperature;
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; shared or partly correlated gradients.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.

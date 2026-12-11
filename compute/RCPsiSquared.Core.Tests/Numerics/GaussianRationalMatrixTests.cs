@@ -58,4 +58,21 @@ public class GaussianRationalMatrixTests
         Assert.True(M.AreEqual(M.Transpose(M.Transpose(a)), a));
         Assert.False(M.AreEqual(a, M.Scale(a, 2)));
     }
+
+    [Fact]
+    public void Rank_IsExactOverTheGaussianRationals()
+    {
+        Assert.Equal(3, M.Rank(M.Identity(3)));
+        Assert.Equal(0, M.Rank(M.Zero(3)));
+        // rows (1, i) and (i, −1): the second is i times the first, rank 1 over ℚ(i) though both rows are real-independent
+        Assert.Equal(1, M.Rank(G(new long[,] { { 1, 0 }, { 0, -1 } }, new long[,] { { 0, 1 }, { 1, 0 } })));
+        // a nilpotent 2 × 2: rank 1, its square rank 0
+        var n = G(new long[,] { { 0, 1 }, { 0, 0 } });
+        Assert.Equal(1, M.Rank(n));
+        Assert.Equal(0, M.Rank(M.Multiply(n, n)));
+        // a rectangular one with a zero column first: rank 2
+        Assert.Equal(2, M.Rank(G(new long[,] { { 0, 1, 2 }, { 0, 2, 5 } })));
+        // a pivot that needs a row swap
+        Assert.Equal(2, M.Rank(G(new long[,] { { 0, 1 }, { 1, 0 } })));
+    }
 }

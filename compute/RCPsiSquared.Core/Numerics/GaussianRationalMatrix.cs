@@ -95,6 +95,28 @@ public static class GaussianRationalMatrix
         return s;
     }
 
+    /// <summary>The exact rank over ℚ(i), by Gaussian elimination on a copy.</summary>
+    public static int Rank(GaussianRational[,] a)
+    {
+        var m = (GaussianRational[,])a.Clone();
+        int rows = m.GetLength(0), cols = m.GetLength(1), rank = 0;
+        for (int col = 0; col < cols && rank < rows; col++)
+        {
+            int pivot = -1;
+            for (int r = rank; r < rows; r++) if (!m[r, col].IsZero) { pivot = r; break; }
+            if (pivot < 0) continue;
+            for (int c = 0; c < cols; c++) (m[rank, c], m[pivot, c]) = (m[pivot, c], m[rank, c]);
+            for (int r = rank + 1; r < rows; r++)
+            {
+                if (m[r, col].IsZero) continue;
+                var f = m[r, col] / m[rank, col];
+                for (int c = col; c < cols; c++) m[r, c] -= f * m[rank, c];
+            }
+            rank++;
+        }
+        return rank;
+    }
+
     private static GaussianRational[,] Combine(GaussianRational[,] a, GaussianRational[,] b,
                                                Func<GaussianRational, GaussianRational, GaussianRational> f)
     {
