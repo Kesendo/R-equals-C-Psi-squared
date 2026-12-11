@@ -38,10 +38,10 @@ e^(−t Σ 1/T₂,l)) and the outside family it places beside that law (subspace
 used for rescaling or post-selection); spectral/DEGENERACY_HUNT.md §2 and §3 (letter-multiset orbit sums commute
 with every SU(2)-invariant H and are exact eigenvectors of uniform Z-dephasing; S² is not a symmetry of L);
 spectral/DEGENERACY_PALINDROME.md, "A lower bound at every k" (the same sums, one per point of the letter cube,
-through Lemma A1, the k = 1 sums named there as the Z-count operators of the weight-1 proof); nmr/THE_SODIUM_CHAIN.md near :112 (at two nuclei with identical
+through Lemma A1, the k = 1 sums named there as the Z-count operators of the weight-1 proof); nmr/THE_SODIUM_CHAIN.md near :137 (at two nuclei with identical
 rates I_z,tot is an eigenoperator of L, in the cells with no bright nucleus, where J₁ = J₂); nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md near :28 (the
 rates, at ω_Q = 0 satellites 3(J₀ + J₁), central transition 3(J₁ + J₂)), near :256 (the central transition's rate as the mean
-of the two longitudinal rates, offered as a check of the model on one sample) and near :366 to :370 (at
+of the two longitudinal rates, offered as a check of the model on one sample) and near :367 to :371 (at
 ω_Q = ω = 0 the rank-3 part grown from transverse rank 1 vanishes exactly when J₀ = J₂);
 hardware/CORNER_BEAT_HARDWARE_PREDICTION.md near :803 and :816 (total magnetization carries no beat;
 post-selection on total excitation removes leakage); dynamics/J_BLIND_RECEIVER_CLASSES.md, Class 3, and
@@ -190,7 +190,7 @@ pulse (channel_both_ways_gate.py near :288), and near :8 runs the way back with 
 page's before-and-after reading sits beside that reverse and is not joined to it here.
 Two sodium nuclei through compiled gates (2026-12-10, searched by the writer and one reader): nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md
 holds the string classes the five groups are built of (IX the satellites, XX + YY the central transition), and
-nmr/THE_SODIUM_CHAIN.md near :56 writes the secular dipolar coupling as 22 strings, eight of them carrying √3 (the
+nmr/THE_SODIUM_CHAIN.md near :58 writes the secular dipolar coupling as 22 strings, eight of them carrying √3 (the
 satellite–central groups here); nothing in experiments/nmr, the OpenArcs registry, docs/proofs, the F-registry or the
 Diagnostics compiles the coupling of two spin-3/2 nuclei into qubit gates or reads T₁ inside such a compile;
 compute/RCPsiSquared.Core/Quadrupolar builds one nucleus from spin matrices (QuadrupolarGenerator) and from strings

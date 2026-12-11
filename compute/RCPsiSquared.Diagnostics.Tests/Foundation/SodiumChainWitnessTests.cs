@@ -164,6 +164,20 @@ public class SodiumChainWitnessTests
         Assert.Equal(new[] { 24, 128, 24 }, w.EqualSharp.Select(h => h.Dimension));
         Assert.Null(w.K0BeyondU0MatchesPage);   // the page states the quotient at its own point only
         Assert.True(w.HullsInvariant);
+        Assert.True(w.CellRouteHolds);
+    }
+
+    [Fact]
+    public void CellRoute_EachChildsBuilderMeetsThisGeneratorInEveryEntry_AndTheCouplingAtDPlusOneDoesNot()
+    {
+        // the 256 × 256 generator at the Ising coupling, both truncations and the full coupling (√3 in the frame Φ), built a
+        // second way through Core's CoupledSpinCells by the top-orders child's builder, and the Ising coupling once more by the
+        // Ising child's from Z strings, compared entry by entry after the rational similarity
+        Assert.Equal(5, Default.CellRoute.Count);
+        Assert.Contains("Z strings", Default.CellRoute[4].Coupling);
+        Assert.All(Default.CellRoute, r => Assert.Equal(0, r.EntriesThatDiffer));
+        Assert.All(Default.CellRoute, r => Assert.True(r.ControlEntriesThatDiffer > 0));
+        Assert.True(Default.CellRouteHolds);
     }
 
     [Fact]
@@ -267,6 +281,7 @@ public class SodiumChainWitnessTests
         Assert.Equal(new[] { 2, 0 }, w.ResonantSharpAtJ1Zero.Skip(1).Zip(w.ResonantKernelHullAtJ1Zero.Skip(1), (k, u) => k.Dimension - u.Dimension));
         Assert.Equal(new bool?[] { true, true }, w.ResonantSharpAtJ1Zero.Skip(1).Select(h => h.Pairs));
         Assert.True(w.HullsInvariant);
+        Assert.True(w.CellRouteHolds);
     }
 
     [Fact]
@@ -275,10 +290,13 @@ public class SodiumChainWitnessTests
         Assert.Contains("holds", Default.Summary);
         Assert.DoesNotContain("FAIL", Default.Summary);
         Assert.DoesNotContain("NOT", Default.Summary);
+        Assert.DoesNotContain("DIFFERS", Default.Summary);
         var first = Default.Children.First();
         Assert.Contains("gate", first.DisplayName);
-        Assert.Equal(11, Default.Children.Count());
-        Assert.IsType<SodiumIsingChainWitness>(Default.Children.ElementAt(9));
+        Assert.Equal(12, Default.Children.Count());
+        Assert.StartsWith("the cell route", Default.Children.ElementAt(8).DisplayName);   // gate 9, before the readings
+        Assert.StartsWith("readings", Default.Children.ElementAt(9).DisplayName);
+        Assert.IsType<SodiumIsingChainWitness>(Default.Children.ElementAt(10));
         Assert.IsType<SodiumTopOrdersWitness>(Default.Children.Last());
     }
 

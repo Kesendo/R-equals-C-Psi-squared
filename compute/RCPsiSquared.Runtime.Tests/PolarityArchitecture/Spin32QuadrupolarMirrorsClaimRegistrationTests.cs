@@ -8,8 +8,9 @@ using Xunit;
 namespace RCPsiSquared.Runtime.Tests.PolarityArchitecture;
 
 /// <summary>Wiring of <see cref="Spin32QuadrupolarMirrorsClaim"/> (F167): it lands in the default
-/// registry as Tier1Derived with its typed parent PalindromeTwoEndCountClaim (F158, the second route
-/// to the global-centre theorem); its closed forms read the page's centres.</summary>
+/// registry as Tier1Derived with its typed parents PalindromeTwoEndCountClaim (F158, the second route
+/// to the global-centre theorem) and TwoByTwoExceptionalPointClaim (the bright pairs' exceptional point);
+/// its closed forms read the page's centres.</summary>
 public class Spin32QuadrupolarMirrorsClaimRegistrationTests
 {
     private static ClaimRegistry Default() => KnowledgeRegistryFactory.BuildDefault();
@@ -28,6 +29,15 @@ public class Spin32QuadrupolarMirrorsClaimRegistrationTests
         var ancestors = Default().AncestorsOf<Spin32QuadrupolarMirrorsClaim>()
             .Select(c => c.GetType()).ToHashSet();
         Assert.Contains(typeof(PalindromeTwoEndCountClaim), ancestors);
+    }
+
+    [Fact]
+    public void DirectParents_F158_AndTheOneClosedTwoByTwo()
+    {
+        var parents = Default().EdgesInto<Spin32QuadrupolarMirrorsClaim>().Select(e => e.Parent).ToHashSet();
+        Assert.Equal(2, parents.Count);
+        Assert.Contains(typeof(PalindromeTwoEndCountClaim), parents);
+        Assert.Contains(typeof(TwoByTwoExceptionalPointClaim), parents);
     }
 
     [Fact]

@@ -69,6 +69,29 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     public sealed record Model(int N, (int A, int B)[] Bonds, BigRational[] Q, BigRational[] Omega,
         (long J0, long J1, long J2)[] Rates, BigRational[] A, BigRational[] B);
 
+    /// <summary>Gate 8's point: two nuclei, q = 3 and ω = 7 on each, a = 2, b = 1, rates (6, 4, 2) and (6, 4, 5), so
+    /// K = [[9, −3], [−3, 9]] has κ = 6 on (1, 1) and κ = 12 = 3J₁ on (1, −1); ω = 7 keeps the 2 × 2's entries Gaussian
+    /// integers and is none of the other inputs or their squares.</summary>
+    public static Model ExceptionalPointModel { get; } = new(2, new[] { (0, 1) }, new BigRational[] { 3, 3 },
+        new BigRational[] { 7, 7 }, new[] { (6L, 4L, 2L), (6L, 4L, 5L) }, new BigRational[] { 2 }, new BigRational[] { 1 });
+
+    /// <summary>One step off it: J₁ = 5 on both nuclei, K unchanged, 3J₁ = 15.</summary>
+    public static Model OffExceptionalPointModel { get; } =
+        ExceptionalPointModel with { Rates = new[] { (6L, 5L, 2L), (6L, 5L, 5L) } };
+
+    /// <summary>The 2 × 2 that L carries on the plane u ⊗ ℂ² of the cells of order 3n − 1 (u over the nuclei, ℂ² the hole in
+    /// the bra and the hole in the ket of <see cref="HoleCells"/>), read off the cells of <paramref name="m"/>, and whether L
+    /// keeps that plane (and the cells of that order).</summary>
+    public static (bool Closed, Mat Pair) HolePair(Model m, BigRational[] u)
+    {
+        ArgumentNullException.ThrowIfNull(m);
+        ArgumentNullException.ThrowIfNull(u);
+        var cells = Build(m);
+        var block = cells.Restrict(HoleCells(cells), out int leak);
+        var (closed, pair) = PairOf(block, u);
+        return (closed && leak == 0, pair);
+    }
+
     /// <summary>One graph of the main gate.</summary>
     public sealed record GraphReading(string Name, int Nuclei, int BondCount, bool OneGaugeFactor, bool TopCellFactorDiffers,
         int Leak, int EntriesThatDiffer, int ControlEntriesThatDiffer, bool CommutesWithKTimesOne, bool SquareIdentity,
@@ -193,8 +216,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         PagePointCentre = Centre(page);
 
         // gate 8: the exceptional point; K = [[9, −3], [−3, 9]] has κ = 6 on (1, 1) and κ = 12 = 3J₁ on (1, −1)
-        var ep = new Model(2, new[] { (0, 1) }, new BigRational[] { 3, 3 }, new[] { new BigRational(2, 7), new BigRational(2, 7) },
-            new[] { (6L, 4L, 2L), (6L, 4L, 5L) }, new BigRational[] { 2 }, new BigRational[] { 1 });
+        var ep = ExceptionalPointModel;
         var epK = KMatrix(ep);
         EpKCharpoly = BigRationalMatrixCharpoly.Characteristic(epK);
         var epCells = Build(ep);
@@ -203,7 +225,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         var shifted = Shifted(epBlock, ep);
         var shifted2 = GM.Multiply(shifted, shifted);
         (EpRankA, EpRankASquared, EpRankACubed) = (GM.Rank(shifted), GM.Rank(shifted2), GM.Rank(GM.Multiply(shifted2, shifted)));
-        var off = ep with { Rates = new[] { (6L, 5L, 2L), (6L, 5L, 5L) } };
+        var off = OffExceptionalPointModel;
         var offCells = Build(off);
         OffEpRankA = GM.Rank(Shifted(offCells.Restrict(HoleCells(offCells), out _), off));
         var (closedAt12, pairAt12) = PairOf(epBlock, new BigRational[] { 1, -1 });

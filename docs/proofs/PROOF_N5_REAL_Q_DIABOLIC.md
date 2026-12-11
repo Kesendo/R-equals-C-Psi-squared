@@ -107,17 +107,17 @@ hardware measurement of this point exists.
 ## What this adds
 
 **Step 2 below is prior work, and saying so strengthens it.** The Hermitian anchors
-are not asserted here for the first time: `experiments/spectral/F89_PATH_K_DIABOLIC.md:145`
+are not asserted here for the first time: `experiments/spectral/F89_PATH_K_DIABOLIC.md:133`
 already reads the R-odd negative-w family as "semisimple by Hermiticity exactly as on
 the R-even side (the block is real-symmetric at Re q = 0)", and
-`docs/CAUGHT_ERRORS.md:2676-2677` states the same with the generator written out,
+`docs/CAUGHT_ERRORS.md:2679-2680` states the same with the generator written out,
 "M(q)=D/2+iqK/2 there, with D real diagonal and K real symmetric". What is new is not
 the anchors but that a single Galois orbit connects them to the physical point.
 
 What is new is one fact and its consequence: that A₂_O(−t²) is irreducible over ℚ,
 so that the 26 q-lifts of the 13 A₂_O roots form a **single** Galois orbit, and that
 this transfers semisimplicity from the Hermitian anchors to the physical point. The
-number 26 itself is not new; `docs/THE_DOUBLE_ROOT.md:337` has carried the R-odd row
+number 26 itself is not new; `docs/THE_DOUBLE_ROOT.md`, in its inventory under *The question the roster raises*, has carried the R-odd row
 as 13 roots and 26 loci since the inventory closed. Nor is the argument's shape: it
 is the N=6 conjugacy argument, applied one lift step lower down.
 
@@ -231,7 +231,7 @@ no hardware proposal.
 
 The remark that alg = 2 leans on a third input beyond the two below, namely that AT
 does not vanish at (λ₀, w₀). That one is read off the repo's own description of the
-rungs rather than a factorisation: `experiments/spectral/F89_PATH_K_DIABOLIC.md:143` gives the
+rungs rather than a factorisation: `experiments/spectral/F89_PATH_K_DIABOLIC.md:131` gives the
 R-odd AT strands as λ = r₀ + 2isq with r₀ ∈ {−2, −6}, which at real q is non-real
 unless s = 0, and at s = 0 is −2 or −6. λ₀ is real and is neither. The
 semisimplicity statement itself does not use this input at all.

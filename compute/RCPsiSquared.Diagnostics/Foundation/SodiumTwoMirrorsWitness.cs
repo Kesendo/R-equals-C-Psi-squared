@@ -3,6 +3,7 @@ using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Quadrupolar;
 using RCPsiSquared.Core.Symmetry;
+using GM = RCPsiSquared.Core.Numerics.GaussianRationalMatrix;
 using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
@@ -598,7 +599,7 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         var lambdaDia = new GaussianRational(-Spin32QuadrupolarMirrorsClaim.BrightCentre(aj0, aj1, aj2), -aw);
         var shiftedDia = Shift(lDia, lambdaDia);
         DiabolicControlSemisimple = IsScalar(Block(lDia, SatelliteIdx), out var scalarDia) && scalarDia == lambdaDia
-                                    && Rank(shiftedDia) == Dim - 2 && Rank(Mul(shiftedDia, shiftedDia)) == Dim - 2;
+                                    && GM.Rank(shiftedDia) == Dim - 2 && GM.Rank(Mul(shiftedDia, shiftedDia)) == Dim - 2;
         // the coalesced vector, read off the rank-one part N = [[a, b], [c, d]] as (b, −a): non-zero, an eigenvector of
         // the whole generator, and self-orthogonal (for two components that already puts as much on the satellites'
         // sum (1, 1) as on their mirror image, the partner (1, −1))
@@ -642,7 +643,7 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         bool Simple(Mat lx, GaussianRational lam)
         {
             var sh = Shift(lx, lam);
-            return Rank(sh) == Dim - 1 && Rank(Mul(sh, sh)) == Dim - 1;
+            return GM.Rank(sh) == Dim - 1 && GM.Rank(Mul(sh, sh)) == Dim - 1;
         }
         BelowEpTwoRates = Simple(lBelow, lamSlow) && Simple(lBelow, lamFast) && wSlow == new BigRational(4, 3);
         // the self-orthogonality control: below the point the slow eigenvector of the same pair, a column of
@@ -656,10 +657,10 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         long omAbove = ExactSqrt(4 * uq * uq - 9 * uj2 * uj2);
         AboveEpOmega = omAbove;
         BigRational dOmega = 2 * omAbove, dNom = 4 * uq;
-        AboveEpFrequenciesPulled = Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw + omAbove))) == Dim - 1
-                                   && Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw - omAbove))) == Dim - 1
-                                   && Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw + 2 * uq))) == Dim
-                                   && Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw - 2 * uq))) == Dim
+        AboveEpFrequenciesPulled = GM.Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw + omAbove))) == Dim - 1
+                                   && GM.Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw - omAbove))) == Dim - 1
+                                   && GM.Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw + 2 * uq))) == Dim
+                                   && GM.Rank(Shift(lAbove, new GaussianRational(-c2Above, -uw - 2 * uq))) == Dim
                                    && RealRateOf(lAbove, zi) is { } r45 && dOmega * dOmega + r45 * r45 == dNom * dNom
                                    && RealRateOf(lAbove, iz2) is { } r15 && dOmega * dOmega + r15 * r15 != dNom * dNom;
         // the merging in the rates a measurement reads: where each pair is a Jordan block, the nominal separation 4q meets the
@@ -685,9 +686,9 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         var shK = Shift(Generator(ej0, ej1, ej2, eq, ew, hk1, hk2).L, SatelliteEp.Lambda + new GaussianRational(0, 6 * hk1));
         var shK2 = Mul(shK, shK);
         var lamK = SatelliteEp.Lambda + new GaussianRational(0, 6 * hk1);
-        ShiftKeepsJordan = Rank(shK) == Dim - 1 && Rank(shK2) == Dim - 2 && Rank(Mul(shK2, shK)) == Dim - 2
-                           && Rank(Shift(Generator(ej0, ej1, ej2, eq - 1, ew, hk1, hk2).L, lamK)) == Dim
-                           && Rank(Shift(Generator(ej0, ej1, ej2, eq + 1, ew, hk1, hk2).L, lamK)) == Dim;
+        ShiftKeepsJordan = GM.Rank(shK) == Dim - 1 && GM.Rank(shK2) == Dim - 2 && GM.Rank(Mul(shK2, shK)) == Dim - 2
+                           && GM.Rank(Shift(Generator(ej0, ej1, ej2, eq - 1, ew, hk1, hk2).L, lamK)) == Dim
+                           && GM.Rank(Shift(Generator(ej0, ej1, ej2, eq + 1, ew, hk1, hk2).L, lamK)) == Dim;
         // the shift read off the spin matrices against its closed form diag(−3(K₁+K₂), 3(K₁−K₂), −3(K₁−K₂), 3(K₁+K₂))
         // read at (1, 0), (0, 1) and the shift point: the term is linear in (K₁, K₂), so the two unit points pin it
         bool ClosedAt(long a1, long a2)
@@ -708,7 +709,7 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
             var lc = Generator(c.J0, c.J1, c.J2, c.Q, c.Omega, c.K1, c.K2).L;
             long two = Spin32QuadrupolarMirrorsClaim.TwiceGlobalCentre(c.J0, c.J1, c.J2);
             return new ShiftCentreReading(c, Spin32QuadrupolarMirrorsClaim.HasGlobalCentreWithShift(c.J0, c.J1, c.J2, c.Q, c.Omega, c.K1, c.K2),
-                Dim - Rank(lc), Dim - Rank(Add(lc, Scale(Identity(Dim), two))),
+                Dim - GM.Rank(lc), Dim - GM.Rank(Add(lc, Scale(Identity(Dim), two))),
                 CharpolySymmetric(lc, Enumerable.Range(0, Dim).ToArray(), two));
         }).ToArray();
 
@@ -731,7 +732,7 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
             long two = Spin32QuadrupolarMirrorsClaim.TwiceGlobalCentre(c.J0, c.J1, c.J2);
             return new LockCentreReading(c,
                 Spin32QuadrupolarMirrorsClaim.HasGlobalCentreUnderLock(c.J0, c.J1, c.J2, c.Q, c.Omega, c.K1, c.K2),
-                Dim - Rank(lc), Dim - Rank(Add(lc, Scale(Identity(Dim), two))),
+                Dim - GM.Rank(lc), Dim - GM.Rank(Add(lc, Scale(Identity(Dim), two))),
                 CharpolySymmetric(lc, Enumerable.Range(0, Dim).ToArray(), two));
         }).ToArray();
 
@@ -976,9 +977,9 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         var part = Shift(Block(l, order == 1 ? SatelliteIdx : DoubleQuantumIdx), lambda);
         var a = Shift(l, lambda);
         var a2 = Mul(a, a);
-        int RankOffBy(long step) => Rank(Shift(Generator(pt.J0, pt.J1, pt.J2, pt.Q + step, pt.Omega).L, lambda));
+        int RankOffBy(long step) => GM.Rank(Shift(Generator(pt.J0, pt.J1, pt.J2, pt.Q + step, pt.Omega).L, lambda));
         return new EpReading(pt.J0, pt.J1, pt.J2, pt.Q, pt.Omega, order, lambda, !IsZero(part), IsZero(Mul(part, part)),
-            Rank(a), Rank(a2), Rank(Mul(a2, a)), RankOffBy(-1), RankOffBy(1));
+            GM.Rank(a), GM.Rank(a2), GM.Rank(Mul(a2, a)), RankOffBy(-1), RankOffBy(1));
     }
 
     /// <summary>r with L(op) = −r·op for a real r, read off the first non-zero entry of op and checked on every
@@ -1062,8 +1063,8 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
         int? near = null, far = null;
         if (j0 >= 0 && j1 >= 0 && j2 >= 0 && twoS != 0)
         {
-            near = Dim - Rank(l);
-            far = Dim - Rank(Add(l, Scale(Identity(Dim), twoS)));
+            near = Dim - GM.Rank(l);
+            far = Dim - GM.Rank(Add(l, Scale(Identity(Dim), twoS)));
         }
         bool charpoly = CharpolySymmetric(l, Enumerable.Range(0, Dim).ToArray(), twoS);
 
@@ -1335,28 +1336,6 @@ public sealed class SodiumTwoMirrorsWitness : IInspectable
                     for (int b = 0; b < Levels; b++) s[Levels * a + b, Levels * i + j] = y[a, b];
             }
         return s;
-    }
-
-    /// <summary>Exact rank over ℚ(i) by Gaussian elimination (route A).</summary>
-    private static int Rank(Mat a)
-    {
-        var m = (Mat)a.Clone();
-        int rows = m.GetLength(0), cols = m.GetLength(1), rank = 0;
-        for (int col = 0; col < cols && rank < rows; col++)
-        {
-            int piv = -1;
-            for (int r = rank; r < rows; r++) if (!m[r, col].IsZero) { piv = r; break; }
-            if (piv < 0) continue;
-            for (int c = 0; c < cols; c++) (m[rank, c], m[piv, c]) = (m[piv, c], m[rank, c]);
-            for (int r = rank + 1; r < rows; r++)
-            {
-                if (m[r, col].IsZero) continue;
-                var f = m[r, col] / m[rank, col];
-                for (int c = col; c < cols; c++) m[r, c] -= f * m[rank, c];
-            }
-            rank++;
-        }
-        return rank;
     }
 
     // ===== IInspectable =====

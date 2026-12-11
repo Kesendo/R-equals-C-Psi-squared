@@ -9,8 +9,8 @@ namespace RCPsiSquared.Runtime.Tests.PolarityArchitecture;
 
 /// <summary>Wiring of <see cref="SodiumChainMirrorLadderClaim"/> (F167, the chain): it lands in the
 /// default registry as Tier1Derived with its typed parents Spin32QuadrupolarMirrorsClaim (the n = 1
-/// case) and PalindromeTwoEndCountClaim (F158, the full coupling's break); its closed forms read the
-/// page's rungs.</summary>
+/// case), PalindromeTwoEndCountClaim (F158, the full coupling's break) and TwoByTwoExceptionalPointClaim
+/// (the one hole's 2 × 2 on each eigenvector of K); its closed forms read the page's rungs.</summary>
 public class SodiumChainMirrorLadderClaimRegistrationTests
 {
     private static ClaimRegistry Default() => KnowledgeRegistryFactory.BuildDefault();
@@ -30,6 +30,17 @@ public class SodiumChainMirrorLadderClaimRegistrationTests
             .Select(c => c.GetType()).ToHashSet();
         Assert.Contains(typeof(Spin32QuadrupolarMirrorsClaim), ancestors);
         Assert.Contains(typeof(PalindromeTwoEndCountClaim), ancestors);
+    }
+
+    [Fact]
+    public void DirectParents_TheNucleus_F158_AndTheOneClosedTwoByTwo()
+    {
+        // the 2 × 2 is also reached through the nucleus; the edge here is the chain's own, its one hole
+        var parents = Default().EdgesInto<SodiumChainMirrorLadderClaim>().Select(e => e.Parent).ToHashSet();
+        Assert.Equal(3, parents.Count);
+        Assert.Contains(typeof(Spin32QuadrupolarMirrorsClaim), parents);
+        Assert.Contains(typeof(PalindromeTwoEndCountClaim), parents);
+        Assert.Contains(typeof(TwoByTwoExceptionalPointClaim), parents);
     }
 
     [Fact]

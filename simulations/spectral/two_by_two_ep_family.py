@@ -3,12 +3,15 @@
 Every row is a 2 x 2, written as its own page writes it; where the page writes a characteristic polynomial or a
 second-order equation, the companion matrix is this script's construction, and for it the "non-zero and nilpotent"
 reading cannot fail (a companion with a double root is always one Jordan block): there the checks that can fail
-are d and the roots, and the Jordan verdict is the physical block's. For each: M = (tr M / 2)·1 + M0 with M0
-traceless. M0² = d·1 holds for every traceless 2 x 2 (Cayley-Hamilton), so the test that can fail is that d is the
+are d and the roots, and the Jordan verdict is the physical block's. Where the page writes equations of motion (the
+monotonicity block) or a larger block whose 2 x 2 it names in words (the sodium chain's hole), the 2 x 2 is this
+script's reading of it; for the chain the reading is checked against the block as the page writes it. For each:
+M = (tr M / 2)·1 + M0 with M0 traceless. M0² = d·1 holds for every traceless 2 x 2 (Cayley-Hamilton), so the test that can fail is that d is the
 row's stated value; then the page's eigenvalues are roots of the characteristic polynomial, and at the page's
 point M0 is non-zero and nilpotent: one 2 x 2 Jordan block. Plus the facts the section states about single rows
-(the edge block's part, the seed toy's self-orthogonal kernel, the F155 dimer's Liouvillian, the writing-dependence
-of self-orthogonality). Everything exact sympy; parameters symbols.
+(the edge block's part, the neural pair's two branches, the sodium chain's two branches and its block acting on u ⊗ C²
+as its row's 2 x 2, the seed toy's self-orthogonal kernel, the F155 dimer's Liouvillian, the writing-dependence of self-orthogonality).
+Everything exact sympy; parameters symbols, except where a check names its numbers (the chain's K, the dimer's g = J = 1).
 
 Run: python simulations/spectral/two_by_two_ep_family.py
 """
@@ -107,6 +110,31 @@ def main():
     row("the sodium double-quantum pair -c·1 + [[-iG, -κ1], [-κ1, iG]] (G = 2q, κ1 = 3J₁; the frequency -2iω dropped)",
         [[-cc - I * G, -kap], [-kap, -cc + I * G]], kap ** 2 - G ** 2,
         [-cc + sp.sqrt(kap ** 2 - G ** 2), -cc - sp.sqrt(kap ** 2 - G ** 2)], {G: kap})
+    C0, kh = sp.symbols("C_0 kappa_hole", real=True)
+    J1, om = sp.symbols("J_1 omega", positive=True)
+    Mh = row("the sodium chain's one hole on an eigenvector of K, (C₀ - 3J₁)·1 + [[-iκ, -3J₁], [-3J₁, iκ]] (read off "
+             "THE_SODIUM_CHAIN's block, checked below; κ an eigenvalue of K, at one nucleus κ = 2q, the pair above; the "
+             "frequency -i(3n - 1)ω dropped)",
+             [[C0 - 3 * J1 - I * kh, -3 * J1], [-3 * J1, C0 - 3 * J1 + I * kh]], 9 * J1 ** 2 - kh ** 2,
+             [C0 - 3 * J1 + sp.sqrt(9 * J1 ** 2 - kh ** 2), C0 - 3 * J1 - sp.sqrt(9 * J1 ** 2 - kh ** 2)], {kh: 3 * J1})
+    Mh0 = Mh - (Mh.trace() / 2) * sp.eye(2)
+    claim("the sodium chain's one hole meets on both branches, κ = 3J₁ and κ = -3J₁, its traceless part non-zero and "
+          "nilpotent at each; at J₁ = 0, d = -κ², so it meets only at κ = 0, where the traceless part is zero: no Jordan block",
+          all(zero(Mh0.subs(kh, s * 3 * J1) ** 2) and not zero(Mh0.subs(kh, s * 3 * J1)) for s in (1, -1))
+          and sp.expand((Mh0 * Mh0)[0, 0].subs(J1, 0) + kh ** 2) == 0 and zero(Mh0.subs({J1: 0, kh: 0})))
+    # the page's form on the 2n cells at n = 2 and its verifier's K = [[12, 6], [6, 12]]: on u ⊗ C², u an eigenvector of K
+    # with eigenvalue κ, it is the row's 2 × 2 with the frequency -5iω
+    Kp = sp.Matrix([[12, 6], [6, 12]])
+    form = ((C0 - 5 * I * om) * sp.eye(4) - 3 * J1 * sp.kronecker_product(sp.eye(2), sp.ones(2, 2))
+            - I * sp.kronecker_product(Kp, sp.diag(1, -1)))
+    okf = True
+    for kv, uv in ((18, sp.Matrix([1, 1])), (6, sp.Matrix([1, -1]))):
+        okf &= zero(Kp * uv - kv * uv)
+        pair = (C0 - 3 * J1 - 5 * I * om) * sp.eye(2) + sp.Matrix([[-I * kv, -3 * J1], [-3 * J1, I * kv]])
+        for e in (sp.Matrix([1, 0]), sp.Matrix([0, 1])):
+            okf &= zero(form * sp.kronecker_product(uv, e) - sp.kronecker_product(uv, pair * e))
+    claim("the sodium chain's form (C₀ - 5iω)·1 - 3J₁·(1 ⊗ [[1, 1], [1, 1]]) - i·K ⊗ diag(1, -1) at n = 2, K = [[12, 6], "
+          "[6, 12]]: on u ⊗ C², u = (1, 1) with κ = 18 and u = (1, -1) with κ = 6, it acts as the row's 2 × 2", okf)
 
     print("\nreductions, toys and controls")
     row("the F86 toy [[-2γ₀(2k-1), iJg], [iJg, -2γ₀(2k+1)]] (PROOF_F86A_EP_MECHANISM; Jg = J·g_eff)",

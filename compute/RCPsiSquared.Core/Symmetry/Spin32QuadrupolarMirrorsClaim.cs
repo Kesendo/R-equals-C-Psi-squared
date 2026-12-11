@@ -46,9 +46,10 @@ namespace RCPsiSquared.Core.Symmetry;
 /// on the numerical-range bound of F172's proof §4 (<see cref="QuditClockMirrorClaim"/>), the bound F5 reads for
 /// depolarizing noise, not on F158.</para>
 ///
-/// <para>Typed parent: <see cref="PalindromeTwoEndCountClaim"/> (F158), which for non-negative
+/// <para>Typed parents: <see cref="PalindromeTwoEndCountClaim"/> (F158), which for non-negative
 /// densities gives the global-centre theorem a second, independent route (the normalised jumps are
-/// Hermitian strings squaring to 1, σ = s). The coupled-nuclei ladder of
+/// Hermitian strings squaring to 1, σ = s); <see cref="TwoByTwoExceptionalPointClaim"/>, for one part of the
+/// content: the bright pairs' exceptional point is a setting of the one closed 2 × 2. The coupled-nuclei ladder of
 /// <c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, indexed by F167 as well, is typed as its child
 /// <see cref="SodiumChainMirrorLadderClaim"/>.</para>
 ///

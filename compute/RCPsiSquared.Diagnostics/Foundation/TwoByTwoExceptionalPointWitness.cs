@@ -2,6 +2,7 @@ using RCPsiSquared.Core.F86;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Symmetry;
+using GM = RCPsiSquared.Core.Numerics.GaussianRationalMatrix;
 using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
@@ -9,8 +10,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <summary>Live witness for <see cref="TwoByTwoExceptionalPointClaim"/>: the rows of
 /// <c>docs/THE_DOUBLE_ROOT.md</c>'s section "One 2 × 2 in many settings", each at a point with integer entries on its exceptional
 /// point, read exactly over ℚ(i) through the claim's own law (<see cref="TwoByTwoExceptionalPointClaim.IsJordanBlock"/>):
-/// on the point one 2 × 2 Jordan block, one step off it none (the control). The thirteen rows hold nine distinct
-/// on-point matrices (several settings meet at the same integer block), counted live. The coalesced vector is
+/// on the point one 2 × 2 Jordan block, one step off it none (the control). The fourteen settings, one or more for each
+/// row, hold ten distinct on-point matrices (several settings meet at the same integer block), counted live. The coalesced vector is
 /// self-orthogonal in the complex-symmetric rows and not in the real opposite-sign ones; that reading checks the label
 /// against the matrix's symmetry and nothing physical (a non-zero real vector has vᵀv > 0, the kernel vector (b, −a) of a
 /// symmetric nilpotent [[a, b], [b, −a]] has vᵀv = a² + b² = 0). The similarity diag(1, i) carries the ring's writing into
@@ -23,7 +24,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// monotonicity row's (the N = 3 horizon's defectiveness rests on EpCharacterWitness, not on a block read here).
 ///
 /// <para>Owners: the sodium points come from <see cref="SodiumTwoMirrorsWitness"/> (the bright centre and ω are a scalar
-/// shift and change no verdict, so only 2q = 3J is read there); the F86 toy is asked of <see cref="TwoLevelEpModel"/>,
+/// shift and change no verdict, so only 2q = 3J is read there); the sodium chain's pair is read off the cells of
+/// <see cref="SodiumTopOrdersWitness"/> at its exceptional point and one step off it, the 2 × 2 that L carries on the
+/// eigenvector (1, −1) of K (<see cref="SodiumTopOrdersWitness.HolePair"/>), the plane checked to be kept; the F86 toy is asked of <see cref="TwoLevelEpModel"/>,
 /// whose discriminant, centre and eigenvalues must equal the law's at an integer EP point and one step off; and
 /// <see cref="QEpLaw"/>'s value, set as the coupling, must put the toy's block on d = 0 and a quarter step off it not.
 /// The horizon's rows take κ_N = 4, 2 from <see cref="CoherenceHorizonClaim.CleanTwoByTwoKappa"/> and are companions
@@ -37,9 +40,10 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
 {
     /// <summary>One row at its point and one step off it.</summary>
     public sealed record RowReading(string Setting, string Writing, bool Companion, bool JordanAtPoint, bool NoneOffPoint,
-        bool? SelfOrthogonal)
+        bool? SelfOrthogonal, bool Closed = true)
     {
-        public bool Holds => JordanAtPoint && NoneOffPoint;
+        /// <summary>Closed is false when a row read off a larger block finds its 2 × 2's plane not kept by L.</summary>
+        public bool Holds => Closed && JordanAtPoint && NoneOffPoint;
     }
 
     public IReadOnlyList<RowReading> Rows { get; }
@@ -71,14 +75,14 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
     {
         var rows = new List<RowReading>();
         var onPoint = new HashSet<string>();
-        void Row(string setting, string writing, bool companion, Mat at, Mat off, bool readVector)
+        void Row(string setting, string writing, bool companion, Mat at, Mat off, bool readVector, bool closed = true)
         {
             onPoint.Add($"{at[0, 0]}|{at[0, 1]}|{at[1, 0]}|{at[1, 1]}");
             bool? self = readVector
                 ? TwoByTwoExceptionalPointClaim.BilinearSquare(TwoByTwoExceptionalPointClaim.CoalescedVector(at)).IsZero
                 : null;
             rows.Add(new RowReading(setting, writing, companion, TwoByTwoExceptionalPointClaim.IsJordanBlock(at),
-                !TwoByTwoExceptionalPointClaim.IsJordanBlock(off), self));
+                !TwoByTwoExceptionalPointClaim.IsJordanBlock(off), self, closed));
         }
         Mat Companion(int a1, int a0) => new[,] { { G(0), G(1) }, { G(-a0), G(-a1) } };
 
@@ -115,6 +119,14 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
             Bright(sat.J0, sat.J1, sat.J2, sat.Q, sat.Omega, 1), Bright(sat.J0, sat.J1, sat.J2, sat.Q + 1, sat.Omega, 1), true);
         Row($"the sodium double quanta −c₂ − 2iω + [[−2iq, −3J₁], [−3J₁, 2iq]] at the owner's point {dq} (off: q + 1)", "complex symmetric", false,
             Bright(dq.J0, dq.J1, dq.J2, dq.Q, dq.Omega, 2), Bright(dq.J0, dq.J1, dq.J2, dq.Q + 1, dq.Omega, 2), true);
+        // the sodium chain's one hole at its owner's point (SodiumTopOrdersWitness, gate 8), read off the cells: the 2 × 2 that L
+        // carries on the eigenvector (1, −1) of K = [[9, −3], [−3, 9]], κ = 12 = 3J₁, and one step off it (J₁ = 5, 3J₁ = 15)
+        var minusOne = new BigRational[] { 1, -1 };
+        var (chainKept, chainAt) = SodiumTopOrdersWitness.HolePair(SodiumTopOrdersWitness.ExceptionalPointModel, minusOne);
+        var (chainOffKept, chainOff) = SodiumTopOrdersWitness.HolePair(SodiumTopOrdersWitness.OffExceptionalPointModel, minusOne);
+        Row("the sodium chain's one hole C₀ − 3J₁ − 5iω + [[−iκ, −3J₁], [−3J₁, iκ]] on the eigenvector (1, −1) of K at two nuclei, " +
+            "read off the cells at the owner's point, κ = 3J₁ = 12 (off: J₁ = 5)", "complex symmetric", false,
+            chainAt, chainOff, true, chainKept && chainOffKept);
         Row("the neural pair −s + [[x, −h], [h, −x]] at x = h = 1, s = 2 (off: x = 2)", "real opposite sign", false,
             new[,] { { G(-1), G(-1) }, { G(1), G(-3) } }, new[,] { { G(0), G(-1) }, { G(1), G(-4) } }, true);
         // reductions, toys and controls
@@ -168,7 +180,7 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
         var nullities = new List<int>();
         for (int p = 1; p <= 4; p++)
         {
-            nullities.Add(16 - Rank(power));
+            nullities.Add(16 - GM.Rank(power));
             power = Mul(power, gen);
         }
         DimerNoJumpNullities = nullities;
@@ -242,29 +254,6 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
         return true;
     }
 
-    private static int Rank(Mat source)
-    {
-        int n = source.GetLength(0), m = source.GetLength(1);
-        var a = (GaussianRational[,])source.Clone();
-        int rank = 0;
-        for (int col = 0; col < m && rank < n; col++)
-        {
-            int pivot = -1;
-            for (int r = rank; r < n; r++)
-                if (!a[r, col].IsZero) { pivot = r; break; }
-            if (pivot < 0) continue;
-            for (int c = 0; c < m; c++) (a[rank, c], a[pivot, c]) = (a[pivot, c], a[rank, c]);
-            for (int r = 0; r < n; r++)
-            {
-                if (r == rank || a[r, col].IsZero) continue;
-                var f = a[r, col] / a[rank, col];
-                for (int c = col; c < m; c++) a[r, c] -= f * a[rank, c];
-            }
-            rank++;
-        }
-        return rank;
-    }
-
     private static string Verdict(bool ok, string yes, string no) => ok ? yes : no;
 
     public string DisplayName => "One 2 × 2 in many settings, read live";
@@ -288,6 +277,7 @@ public sealed class TwoByTwoExceptionalPointWitness : IInspectable
                 yield return new InspectableNode(
                     displayName: r.Setting,
                     summary: $"{r.Writing}{(r.Companion ? " (companion: the on-point reading cannot fail)" : "")}: " +
+                             (r.Closed ? "" : "the 2 × 2's plane NOT kept by L, so the reading below is not the block's; ") +
                              $"{Verdict(r.JordanAtPoint, "a Jordan block on its point", "NOT a Jordan block on its point")}, " +
                              $"{Verdict(r.NoneOffPoint, "none one step off", "STILL one off the point")}" +
                              (r.SelfOrthogonal is { } so ? $"; the coalesced vector {(so ? "self-orthogonal" : "not self-orthogonal")}" : ""),

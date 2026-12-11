@@ -10,7 +10,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// when non-zero, is nilpotent: one 2 × 2 Jordan block (a 2 × 2 with a double root and a non-zero traceless part is
 /// defective, the rule in <c>docs/CAUGHT_ERRORS.md</c>'s coherence-horizon entry). Near any isolated meeting of two
 /// eigenvalues a matrix reduces to such a 2 × 2 (Kato's local picture); what the settings this claim gathers share is
-/// that the 2 × 2 is exact and closed, written out by its page.
+/// that the 2 × 2 is exact and closed, written out by its page or read from it.
 ///
 /// <para>Two writings recur: real entries of opposite sign [[a, g], [−g, b]] and the complex-symmetric
 /// [[a, ig], [ig, b]], carried into each other by the similarity diag(1, i). In a complex-symmetric writing the
@@ -22,13 +22,16 @@ namespace RCPsiSquared.Core.Symmetry;
 /// generator's exceptional point), <see cref="F86.LEffMirrorAxisClaim"/> (the toy's mirror axis),
 /// <see cref="CoherenceHorizonClaim"/> (Q* = 2/√κ_N at N = 2, 3 only, where the horizon is the clean 2 × 2),
 /// <see cref="TransitionBridgeF95SiblingClaim"/> (the toy's angle), <see cref="Spin32QuadrupolarMirrorsClaim"/> (the sodium
-/// bright pairs), <see cref="SeedHolonomyClaim"/> (the seed toy) and the F50 exceptional couplings
+/// bright pairs), <see cref="SodiumChainMirrorLadderClaim"/> (the sodium chain's one hole: under couplings
+/// a·I_zI_z + b(I₊I₋ + I₋I₊) on any graph, for nuclei that share one offset and the rates J₀ and J₁, one 2 × 2 on each
+/// eigenvector of K; at one nucleus the double-quantum pair), <see cref="SeedHolonomyClaim"/> (the seed toy) and the F50 exceptional couplings
 /// (<c>ExceptionalCouplingSetClaim</c>, the (1,1) pair at N = 2). The toy's Q_EP and the horizon's Q* are critical damping
 /// of a 2 × 2 whose diagonal splitting is 4γ, the same shape; they are different modes (docs/Q_REGIME_ANCHORS.md).
 /// Related instruments outside the graph: <see cref="Resonance.EpAlgebra"/> (the toy's closed forms), the Diagnostics'
 /// <c>ExceptionalPointClock</c> and <c>EpCharacterWitness</c> (the known-defective toy), MirrorWorld's <c>FlavorSplit</c>.
-/// Where an owner hands a row's point out (TwoLevelEpModel, the sodium witness's EP points), the witness reads it there; the
-/// remaining rows are the pages' blocks written into the witness.</para>
+/// Where an owner hands a row's point out (TwoLevelEpModel, the sodium witness's EP points, the sodium chain's pair read
+/// off the cells of its top-orders witness), the witness reads it there; the remaining rows are the pages' blocks written
+/// into the witness.</para>
 ///
 /// <para>Live witness: <c>inspect --root twobytwo</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/TwoByTwoExceptionalPointWitness.cs</c>).</para></summary>
@@ -83,7 +86,8 @@ public sealed class TwoByTwoExceptionalPointClaim : Claim
 
     public override string Summary =>
         "M = −c·1 + M₀, M₀² = d·1, a Jordan block where d = 0 and M₀ ≠ 0; gathered over the horizon, F50, the ring, the " +
-        "proton, the edge block, the sodium pairs, the neural pair, the F86 toy, the seed toy and the Route-B control; beside " +
+        "proton, the edge block, the sodium pairs, the sodium chain's one hole, the neural pair, the F86 toy, the seed toy and the " +
+        "Route-B control; beside " +
         $"them F155's dimer, an exceptional point of a Hamiltonian ({Tier.Label()}; live witness: inspect --root twobytwo)";
 
     protected override IEnumerable<IInspectable> ExtraChildren

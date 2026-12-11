@@ -67,8 +67,8 @@ results, `hypotheses/`, `reflections/`), the typed layer in both halves with
 the OpenArcs registry and MirrorWorld, and this page with the glossary and
 `docs/CAUGHT_ERRORS.md`, by form (every written 2 × 2, every λ = −c ± √…,
 Jordan block, nilpotent, self-orthogonal, critical damping, PT dimer, Krein).
-They returned the rows of that section, most of them citing none of the others;
-the sodium page's paragraph on the same 2 × 2 as the nearest list; the glossary
+They returned the rows of that section (all but the sodium chain's, which came from the chain's own page), most of them citing none of the others;
+the sodium nucleus page's paragraph on the same 2 × 2 as the nearest list; the glossary
 with no entry for an exceptional point; the OpenArcs registry with no arc on
 the family; `reflections/` with no reading of it as one object.
 
@@ -304,16 +304,17 @@ about half the trace, with δ possibly imaginary, and −c is the half trace, c 
 d = 0; there M₀, non-zero, is nilpotent, one 2 × 2 Jordan block, by the rule that a 2 × 2 with a double root and a
 non-zero traceless part is defective ([Caught Errors](CAUGHT_ERRORS.md), the coherence-horizon entry). Each row's
 matrix is the one its page writes, or, where the page writes a characteristic polynomial or a second-order
-equation, that equation's companion matrix, this page's construction. A companion matrix with a double root is
+equation, that equation's companion matrix, this page's construction; where the page writes equations of motion (the monotonicity block of the pair row) or a larger block whose
+2 × 2 it names in words (the sodium chain's), the row writes the 2 × 2 and says so. A companion matrix with a double root is
 always one Jordan block, so its Jordan block proves nothing about the physics: the verdict has to come from the
 physical block, which is one Jordan block exactly when it is not scalar at the point; the rows say where that is
 shown. [`two_by_two_ep_family.py`](../simulations/spectral/two_by_two_ep_family.py) checks its transcription
 of every row exactly: d against the row's value, the page's eigenvalues as roots, the nilpotent part at the page's point (for
 a companion matrix a reading that cannot fail). The law is typed as `TwoByTwoExceptionalPointClaim`, the parent of
 `QEpLaw`, `LEffMirrorAxisClaim`, `CoherenceHorizonClaim`, `TransitionBridgeF95SiblingClaim`,
-`Spin32QuadrupolarMirrorsClaim`, `SeedHolonomyClaim` and `ExceptionalCouplingSetClaim`, most of them for one part of
+`Spin32QuadrupolarMirrorsClaim`, `SodiumChainMirrorLadderClaim`, `SeedHolonomyClaim` and `ExceptionalCouplingSetClaim`, most of them for one part of
 their content; its live witness (`inspect --root twobytwo`) reads each row exactly at a point with integer entries on its
-exceptional point and one step off, takes the sodium points from the witness that owns them, asks the F86 toy's
+exceptional point and one step off, takes the sodium points from the witnesses that own them, the chain's pair read off the cells of `SodiumTopOrdersWitness`, asks the F86 toy's
 `TwoLevelEpModel` at an integer point, and sets `QEpLaw`'s value as the coupling to land on d = 0. A
 roster, not a census.
 
@@ -326,7 +327,8 @@ roster, not a census.
 | The ring's {0, 2} block ([ring gap](proofs/PROOF_RING_GAP_DOMINANCE.md)) | [[0, B], [−B, −4γ]] | B = 2γ | "coalescing defectively", the block minus its root of rank 1 |
 | The tunnel doublet of one proton ([proton wire](water/PROTON_WIRE_CROSSING.md#the-second-axis-which-letter-the-environment-reads)) | [[0, 2J], [−2J, −2γ]], the (Z, Y) coherence block, rows the images | γ = 2J | T₂ = 2T₁ below the point, an overdamped pair above; the point is not named |
 | The N = 2 edge block ([§(d)](proofs/PROOF_EDGE_BLOCK_DEFECTIVE_UNDER_PROFILE.md#d-n--2-in-closed-form)) | [[−2γ₀, 2iJ], [2iJ, −2γ₁]] | \|γ₁ − γ₀\| = 2J | K = [[2J, 2iJ], [2iJ, −2J]], K² = 0, symbolic |
-| The sodium bright pairs ([sodium](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-bright-pairs-exceptional-point)), typed as `Spin32QuadrupolarMirrorsClaim` | −c₂ − iω + [[−2iq, 3J₂], [3J₂, 2iq]] (satellites; the double quanta with −2iω and −3J₁) | 2q = 3J₂ (3J₁) | a Jordan block by exact ranks and by N² = 0, the merged mode self-orthogonal; the page names the spin-1 single-quantum pair the same shape |
+| The sodium bright pairs ([sodium](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md#the-bright-pairs-exceptional-point)), typed as `Spin32QuadrupolarMirrorsClaim` | −c₂ − iω + [[−2iq, 3J₂], [3J₂, 2iq]] (satellites; the double quanta with −2iω and −3J₁) | 2q = 3J₂, with J₂ ≠ 0 (3J₁, with J₁ ≠ 0) | a Jordan block by exact ranks and by N² = 0, the merged mode self-orthogonal; the page names the spin-1 single-quantum pair the same shape |
+| The sodium chain's one hole ([sodium chain](../experiments/nmr/THE_SODIUM_CHAIN.md#the-top-coherence-orders-one-hole)), typed as `SodiumChainMirrorLadderClaim` | on any graph under couplings a_jk·I_z^j I_z^k + b_jk·(I₊^j I₋^k + I₋^j I₊^k) and splittings q_k·ZZ_k, for nuclei that share one offset ω and the rates J₀ and J₁, the page's block on the 2n cells of order 3n − 1, ordered by the hole's nucleus and then the hole in the bra, the hole in the ket: (C₀ − i(3n − 1)ω)·1 − 3J₁·(1 ⊗ [[1, 1], [1, 1]]) − i·K ⊗ diag(1, −1), with K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk) and C₀ as the page defines it; on each eigenvector of K, κ its eigenvalue, the 2 × 2 the page names, written here: C₀ − 3J₁ − i(3n − 1)ω + [[−iκ, −3J₁], [−3J₁, iκ]] | \|κ\| = 3J₁, with J₁ > 0 | an exceptional point, read by exact ranks at one point of two nuclei in the page's live witness (its child `SodiumTopOrdersWitness`); at one nucleus κ = 2q, the double quanta of the row above |
 | The neural pair ([flavor-resolved T₂](../experiments/substrates/FLAVOR_RESOLVED_T2_INHERITANCE.md), MirrorWorld's `FlavorSplit`) | −s·1 + [[Δ + ca, −h], [h, −Δ − ca]] | Δ + ca = ±h, with h ≠ 0 | a Jordan block at −s from the closed form, the eigenvector's weight one half |
 
 **Reductions, toys and controls.**
@@ -348,9 +350,9 @@ consistent with an EP2 and not certified.
 
 Two writings recur among the rows: real entries of opposite sign, [[a, g], [−g, b]] (the ring, the proton, the
 neural pair, the monotonicity block), and
-a complex-symmetric one, [[a, ig], [ig, b]] (the edge block, the F86 toy), to which the sodium pairs, the seed
-toy, the Route-B control and the dimer's block belong too, symmetric with an imaginary or complex diagonal. In a complex-symmetric writing the coalesced
-vector is self-orthogonal, vᵀv = 0, the signature the seed holonomy and the sodium page read and [the antilinear
+a complex-symmetric one, [[a, ig], [ig, b]] (the edge block, the F86 toy), to which the sodium pairs, the chain's one
+hole, the seed toy, the Route-B control and the dimer's block belong too, symmetric with an imaginary or complex diagonal. In a complex-symmetric writing the coalesced
+vector is self-orthogonal, vᵀv = 0, the signature the seed holonomy and the sodium nucleus page read and [the antilinear
 triangle](proofs/PROOF_ANTILINEAR_TRIANGLE.md) gathers; the similarity diag(1, i) carries the first writing into
 the second, and under it the ring's coalesced vector (1, −1), with vᵀv = 2, becomes (1, i), with vᵀv = 0. So
 self-orthogonality belongs to the bilinear form of the writing, which a complex-orthogonal change of basis (or a

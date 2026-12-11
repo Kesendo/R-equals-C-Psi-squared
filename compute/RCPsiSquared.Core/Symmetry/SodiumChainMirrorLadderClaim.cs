@@ -72,7 +72,9 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Typed parents: <see cref="Spin32QuadrupolarMirrorsClaim"/>, the n = 1 case (its dark and
 /// bright centres are s_∅ and s_{1}); <see cref="PalindromeTwoEndCountClaim"/> (F158), the route of
-/// the full coupling's global break.</para>
+/// the full coupling's global break; <see cref="TwoByTwoExceptionalPointClaim"/>, for one part of the content: the
+/// one hole's 2 × 2 for each eigenvalue of K is a setting of the one closed block (<c>docs/THE_DOUBLE_ROOT.md</c>,
+/// One 2 × 2 in many settings).</para>
 ///
 /// <para>Live witness: <c>inspect --root sodiumchain</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
@@ -82,7 +84,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices:
 /// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
 /// and <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
-/// (<c>simulations/sodium_top_orders.py</c>).</para></summary>
+/// (<c>simulations/sodium_top_orders.py</c>). The root gates both children's builders against the root's generator, entry by
+/// entry after a diagonal similarity (the root's gate 9).</para></summary>
 public sealed class SodiumChainMirrorLadderClaim : Claim
 {
     public Spin32QuadrupolarMirrorsClaim Nucleus { get; }

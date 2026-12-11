@@ -151,7 +151,7 @@ UE_INT, UO_INT = parity_columns(N, P, Q, integer_basis=True)
 
 INVENTORY = "simulations/results/route_b_a2_n5.json"
 LAM0 = -4.7919603651796410238703898211366803970127689805559
-DEFECTIVE_Q_PHYS = 2.804888          # experiments/spectral/F89_PATH_K_DIABOLIC.md:146, six digits
+DEFECTIVE_Q_PHYS = 2.804888          # experiments/spectral/F89_PATH_K_DIABOLIC.md:134, six digits
 DEFECTIVE_LAM_SEED = -4.4882
 # The error model these two thresholds are read against is STEP 4's measured coupling
 # law, sigma2 = c*(dJ/J) with c flat over eight decades, not a second model stated

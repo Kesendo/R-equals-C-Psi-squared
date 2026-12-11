@@ -1304,8 +1304,11 @@ public static class InspectCommand
             "rational stand-in c breaking it), the ladder (every bright-set block palindromic about its own rung and no neighbour, the " +
             "equal truncation moving brightness), the full coupling's global break at J₀ = 0 at √3 itself (a diagonal similarity makes " +
             "the generator rational) by F158's two kernel dimensions and by the characteristic polynomial, and as readings the exact " +
-            "dimensions of the sharp subspaces K_m and U_m; and, as two children that do not depend on the options, acting on the " +
-            "cells one at a time through Core's CoupledSpinCells, the page's sections \"The Ising coupling: one 2 × 2 for each bit\" " +
+            "dimensions of the sharp subspaces K_m and U_m; the same generator built a second way, cell by cell through Core's " +
+            "CoupledSpinCells as each child below builds it, meeting it in every entry after a diagonal similarity (the top-orders " +
+            "child's builder at the Ising coupling, both truncations and the full coupling, the Ising child's from Z strings at the " +
+            "Ising coupling); and, as two children that do not depend on the options, acting on the cells one at a time through " +
+            "CoupledSpinCells, the page's sections \"The Ising coupling: one 2 × 2 for each bit\" " +
             "(on every cell at one to three nuclei) and \"The top coherence orders: one hole\" (on seven graphs from two to six nuclei " +
             "and three of spins ½). " +
             "Optional integers --J0 --J1 --J2 --d --c (defaults 6, 4, 2, 4, 1) " +

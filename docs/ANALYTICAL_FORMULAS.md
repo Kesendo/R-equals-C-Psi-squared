@@ -11730,8 +11730,9 @@ leave open whether one statement holds them all. The numerical-range bound of
 3/2 (the bullet above), the bound [F5](#f5-depolarizing-error-tier-1-proven) reads
 for depolarizing noise; F172's entry lists F167 as adjacent for its d = 4 clock pair.
 
-**Typed/live owner:** `Spin32QuadrupolarMirrorsClaim` (Tier 1 derived, parent
-F158's `PalindromeTwoEndCountClaim`), the single nucleus only; live witness
+**Typed/live owner:** `Spin32QuadrupolarMirrorsClaim` (Tier 1 derived, parents
+`PalindromeTwoEndCountClaim` (F158) and `TwoByTwoExceptionalPointClaim`, the latter for the bright pairs'
+exceptional point), the single nucleus only; live witness
 `SodiumTwoMirrorsWitness` at `inspect --root sodium`, which takes L from the
 shared builder in `compute/RCPsiSquared.Core/Quadrupolar/` (exact over ℚ(i), a
 construction from the Pauli strings its second route) and reads from the spin
@@ -11763,8 +11764,8 @@ the rule at 3/2), and as its child `SodiumExperimentInStringsWitness` the experi
 over ℤ[ζ_n]; a thirteenth gate reads One Sodium Pool or More's coefficient count of one pool's two triple quanta,
 their ratio 4/3 for ideal pulses, one pathway each, a fourteenth its cycle PC2 as two scans, and a fifteenth,
 at points, the two maps of a spin whose surroundings depend on the pool, the label-summed state, one dark coherence's 2 × 2, at eleven points the bright order blocks' and the populations' verdicts and at four points the third map). The
-chain is typed as `SodiumChainMirrorLadderClaim` (parents the single-nucleus claim
-and F158), live as `SodiumChainWitness` at `inspect --root sodiumchain`, two
+chain is typed as `SodiumChainMirrorLadderClaim` (parents the single-nucleus claim,
+F158 and `TwoByTwoExceptionalPointClaim`, the last for the one hole's 2 × 2), live as `SodiumChainWitness` at `inspect --root sodiumchain`, two
 nuclei exactly over ℚ(i): the dictionary, the lemma for the Ising coupling and
 both truncations with the √3 strings as control, the ladder, the full coupling's
 break at J₀ = 0, and the hulls K_m and U_m at √3 itself through a diagonal
@@ -11780,7 +11781,9 @@ root's options and act on the cells one at a time through Core's
 one to three nuclei, the ladder read whole off the blocks' traces, and where it
 ends) and `SodiumTopOrdersWitness` (the one-hole block on seven graphs from two to six
 nuclei, the truncations, rings, the exceptional point by exact ranks and by the
-law of `TwoByTwoExceptionalPointClaim`, and spins ½). Gated by
+law of `TwoByTwoExceptionalPointClaim`, and spins ½); the root gates each child's builder against the root's generator,
+entry by entry after a diagonal similarity: `SodiumTopOrdersWitness`'s at the Ising coupling, both truncations and the
+full coupling, `SodiumIsingChainWitness`'s, from Z strings, at the Ising coupling. Gated by
 [`sodium_two_mirrors.py`](../simulations/sodium_two_mirrors.py) (exact sympy,
 197 checks; the planes at I = 2 to 6 read plane by plane in
 `NumericalRangePlanesTests` of Core's tests) and [`sodium_chain_mirrors.py`](../simulations/sodium_chain_mirrors.py)
@@ -11840,11 +11843,11 @@ whose published fits break it from opposite sides ([Sodium in Agarose, Layer by 
 in which it holds within the printed errors ([One Nucleus, Two Bases](../experiments/nmr/ONE_NUCLEUS_TWO_BASES.md)); the bright pairs'
 exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
-K_m beyond three nuclei; at three nuclei whether the kernel of the √3 coupling
+K_m for equal splittings beyond three nuclei, and for opposite splittings; at three nuclei whether the kernel of the √3 coupling
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
 of order 3n − 2; the top orders at other spins, and both factorizations of
 spins 3/2 at a finite temperature;
-whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; shared or partly correlated gradients.
+whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.
 **Source:** [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md);

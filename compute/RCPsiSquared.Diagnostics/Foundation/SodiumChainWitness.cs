@@ -1,7 +1,9 @@
 using System.Numerics;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Numerics;
+using RCPsiSquared.Core.Quadrupolar;
 using RCPsiSquared.Core.Symmetry;
+using GM = RCPsiSquared.Core.Numerics.GaussianRationalMatrix;
 using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
@@ -58,7 +60,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// of L but the √3 coupling carries a two-bright cell into a one-bright one (the √3 coupling does, the control, and only
 /// there), and on the two-bright cells H₃·x and x·H₃ land on disjoint cells |i⟩⟨j| (on the one-bright cells they meet, the
 /// control); with J₁ = J₂ = 0 the rates are −s_m on every m-bright cell, so every mode of K_m sits on the rung and the
-/// adjoint pairs them (with J₁ on they are not, the control). Readings, not gates:
+/// adjoint pairs them (with J₁ on they are not, the control); (9) the cell route: the generator built a second way, cell by
+/// cell through Core's <c>CoupledSpinCells</c> with each child's builder, the top-orders child's at the Ising coupling, both
+/// truncations and the full coupling, the Ising child's from Z strings at the Ising coupling, meets this one in all 65 536
+/// entries after a diagonal similarity, 3^((β_r − β_c)/2) from the physical frame into Φ (the full coupling is built there
+/// already) and then τ_u/τ_v on the cell |u⟩⟨v|, τ the product over the nuclei of 1, 3, 6, 6 on the levels |3/2⟩, |1/2⟩,
+/// |−1/2⟩, |−3/2⟩, from Φ into the cells' gauge, where I₊ has ones, its factor rational on every non-zero entry (the cell
+/// route with the coupling at d + 1 differs, the control). Readings, not gates:
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
@@ -303,6 +311,20 @@ public sealed class SodiumChainWitness : IInspectable
     public bool SharedGradientHolds => SharedPriceIdentityHolds && SqrtThreeBreaksSharedIdentity && SharedPriceIsAnOperator && SignOperatorsCommute
         && PatternConserved && HamiltonianBreaksPattern;
 
+    /// <summary>Gate 9 at one coupling: the entries of this witness's generator that differ from the cell route's after the
+    /// similarity (none), and from the cell route's with the coupling at d + 1 (the control, some).</summary>
+    public sealed record CellRouteReading(string Coupling, int EntriesThatDiffer, int ControlEntriesThatDiffer)
+    {
+        public bool Holds => EntriesThatDiffer == 0 && ControlEntriesThatDiffer > 0;
+    }
+
+    // gate 9: the cell route
+    /// <summary>The Ising coupling (rates per nucleus), the unequal and the equal truncation and the full coupling, each
+    /// read on all 65 536 entries against <see cref="SodiumTopOrdersWitness.Build"/>, the top-orders child's builder, and the
+    /// Ising coupling once more against <see cref="SodiumIsingChainWitness.Build"/>, the Ising child's, from Z strings.</summary>
+    public IReadOnlyList<CellRouteReading> CellRoute { get; }
+    public bool CellRouteHolds => CellRoute.All(r => r.Holds);
+
     private readonly Mat _rat;     // the dipolar coupling 3I_zI_z − I·I, rational part
     private readonly Mat _root;    // its √3 part, the coefficient of √3
 
@@ -436,7 +458,7 @@ public sealed class SodiumChainWitness : IInspectable
         SimilarityIsRational &= rational;
         FullSharp = Hulls(lFull, identical, Array.Empty<Mat>(), ref invariant, out var restrictionsK);
         var h3 = SimilarH3(fullRoot);
-        SqrtThreeRank = Rank(fullRoot);
+        SqrtThreeRank = GM.Rank(fullRoot);
         FullKernelHull = Hulls(lFull, identical, new[] { LeftMultiplication(h3), RightMultiplication(h3) }, ref invariant, out var restrictionsU);
         HullsInvariant = invariant;
         if ((j0, j1, j2, d) == PagePoint)
@@ -449,8 +471,8 @@ public sealed class SodiumChainWitness : IInspectable
         var e1 = ExplicitE1();
         var e2 = Columns(new[] { Strings(("IXZX", 1), ("IYZY", 1), ("ZXIX", 1), ("ZYIY", 1)) });
         var e1Top = TakeColumns(e1, 8);
-        E1Dimension = Rank(e1);
-        E2Dimension = Rank(e2);
+        E1Dimension = GM.Rank(e1);
+        E2Dimension = GM.Rank(e2);
         E1InOneBrightCells = InCells(e1, 1);
         E2InTwoBrightCells = InCells(e2, 2);
         var izTot = Add(Kron(iz, Identity(Levels)), Kron(Identity(Levels), iz));
@@ -499,7 +521,7 @@ public sealed class SodiumChainWitness : IInspectable
         // the total magnetisation: an eigenoperator of L exactly when J₁ = J₂ (the longitudinal rates 6J₁, 6J₂ meet)
         var izVec = Columns(new[] { izTot });
         var lRates = Generator(zeroH, identical);
-        IzTotalIsEigenoperator = Rank(HStack(izVec, Mul(lRates, izVec))) == 1 && hamiltonianPieces.All(p => IsZero(Mul(p, izVec)));
+        IzTotalIsEigenoperator = GM.Rank(HStack(izVec, Mul(lRates, izVec))) == 1 && hamiltonianPieces.All(p => IsZero(Mul(p, izVec)));
         IzTotalInSqrtThreeKernel = IsZero(Mul(left3, izVec)) && IsZero(Mul(right3, izVec));
 
         // ---- gate 7: the resonance q = d
@@ -526,9 +548,9 @@ public sealed class SodiumChainWitness : IInspectable
             var twoS1 = (GaussianRational)(BigRational)SodiumChainMirrorLadderClaim.TwiceRung(Nuclei, 1, j0, j1, j2);
             ResonantModesPairAboutRung = ResonantRateT + ResonantRateB == -twoS1 && ResonantRateT + ResonantRateT != -twoS1;
         }
-        ResonantModesOutsideKernel = Rank(Mul(left3, pair)) == 2;
+        ResonantModesOutsideKernel = GM.Rank(Mul(left3, pair)) == 2;
         var sPair = HStack(Columns(new[] { Mul(q, Transpose(_root)) }), Columns(new[] { Mul(q, Transpose(resB)) }));
-        SDoesNotKeepResonantPair = Rank(HStack(pair, sPair)) > Rank(pair);
+        SDoesNotKeepResonantPair = GM.Rank(HStack(pair, sPair)) > GM.Rank(pair);
         bool resonantInvariant = true;
         var (lRes, rationalRes) = Rationalised(Add(Local(iz, d, d, FullOmega, FullOmega), fullRat), fullRoot, identical);
         SimilarityIsRational &= rationalRes;
@@ -575,6 +597,81 @@ public sealed class SodiumChainWitness : IInspectable
 
         (SharedPriceIdentityHolds, SqrtThreeBreaksSharedIdentity, SharedPriceIsAnOperator, SignOperatorsCommute, PatternConserved,
          HamiltonianBreaksPattern) = ReadSharedGradient(iz);
+
+        // ---- gate 9: the cell route, the same generator built cell by cell as each child builds it
+        CellRouteReading ReadCellRoute(string coupling, Mat l, bool inPhi, long[] q, long[] omega,
+            (long J0, long J1, long J2)[] rates, BigRational aPerD, BigRational bPerD, bool secular)
+        {
+            int Differ(long dc) => CellRouteDifferences(l, inPhi, SodiumTopOrdersWitness.Build(
+                new SodiumTopOrdersWitness.Model(Nuclei, new[] { (0, 1) }, q.Select(x => new BigRational(x)).ToArray(),
+                    omega.Select(x => new BigRational(x)).ToArray(), rates, new[] { aPerD * new BigRational(dc) },
+                    new[] { bPerD * new BigRational(dc) }), secular));
+            return new CellRouteReading(coupling, Differ(d), Differ(d + 1));
+        }
+        CellRoute = new[]
+        {
+            ReadCellRoute("the Ising coupling d·I_zI_z, rates per nucleus", lIsing, false, new[] { iq1, iq2 }, new[] { iw1, iw2 },
+                perNucleus, BigRational.One, BigRational.Zero, false),
+            ReadCellRoute("the unequal truncation", lUnequal, false, new[] { uq1, uq2 }, new[] { uOmega, uOmega },
+                identical, 2, -half, true),
+            ReadCellRoute("the equal truncation, twice the secular part", lEqual, false, new[] { eq, eq }, new[] { eOmega, eOmega },
+                identical, 4, -BigRational.One, true),
+            ReadCellRoute("the full coupling d·(3I_zI_z − I·I), at √3 in the frame Φ", lFull, true, new[] { 0L, 0L },
+                new[] { FullOmega, FullOmega }, identical, 2, -half, false),
+            new CellRouteReading("the Ising coupling d·I_zI_z, rates per nucleus, as Z strings by the Ising child's builder",
+                CellRouteDifferences(lIsing, false, SodiumIsingChainWitness.Build(IsingAsZStrings(d))),
+                CellRouteDifferences(lIsing, false, SodiumIsingChainWitness.Build(IsingAsZStrings(d + 1)))),
+        };
+
+        // the Ising Hamiltonian in the bits, I_z = Z₁ + Z₂/2 on each nucleus (bits 2k and 2k + 1): ω_k·I_z,k gives α = ω_k, ω_k/2,
+        // q_k·ZZ_k gives β = q_k on the nucleus's two bits, and d·I_z ⊗ I_z gives β = d, d/2, d/2, d/4 across the nuclei
+        SodiumIsingChainWitness.ZStrings IsingAsZStrings(long coupling) => new(Nuclei,
+            new[] { new BigRational(iw1), new BigRational(iw1, 2), new BigRational(iw2), new BigRational(iw2, 2) },
+            new Dictionary<(int, int), BigRational>
+            {
+                [(0, 1)] = new BigRational(iq1), [(2, 3)] = new BigRational(iq2),
+                [(0, 2)] = new BigRational(coupling), [(0, 3)] = new BigRational(coupling, 2),
+                [(1, 2)] = new BigRational(coupling, 2), [(1, 3)] = new BigRational(coupling, 4),
+            },
+            perNucleus);
+    }
+
+    // ===== gate 9: the cell route =====
+
+    /// <summary>τ_l = σ_l·3^(b_l/2) on the levels |3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩, per nucleus: σ = (1, √3, 2√3, 6) is the gauge of
+    /// Core's <c>SpinSpace</c>, where I₊ has ones, and 3^(−b/2) this witness's frame Φ (b the number of inner levels), so τ
+    /// carries Φ into the cells' gauge.</summary>
+    private static readonly long[] Tau = { 1, 3, 6, 6 };
+
+    private static long TauOfState(int state) => Tau[state >> 2] * Tau[state & 3];
+
+    /// <summary>The entries of <paramref name="l"/> (row-major cells 16i + j, in the physical frame or, with
+    /// <paramref name="inPhi"/>, in Φ) that differ from the cell route's after the similarity into the cells' gauge,
+    /// L_cells[r, c] = L[r, c]·3^((β_r − β_c)/2)·τ(r)/τ(c), the power of three left out in Φ, τ(|u⟩⟨v|) = τ_u/τ_v; a non-zero
+    /// entry on an odd β difference outside Φ counts as differing (the similarity would not be rational there).</summary>
+    private static int CellRouteDifferences(Mat l, bool inPhi, CoupledSpinCells cells)
+    {
+        int differ = 0;
+        for (int c = 0; c < Dim; c++)
+        {
+            var image = cells.Apply(new CoupledSpinCells.Cell(c / HDim, c % HDim));
+            for (int r = 0; r < Dim; r++)
+            {
+                var actual = image.TryGetValue(new CoupledSpinCells.Cell(r / HDim, r % HDim), out var v) ? v : GaussianRational.Zero;
+                var entry = l[r, c];
+                if (entry.IsZero)
+                {
+                    if (!actual.IsZero) differ++;
+                    continue;
+                }
+                int t = Beta(r) - Beta(c);
+                if (!inPhi && (t & 1) != 0) { differ++; continue; }
+                var tau = new BigRational(TauOfState(r / HDim) * TauOfState(c % HDim), TauOfState(r % HDim) * TauOfState(c / HDim));
+                var expected = entry * (inPhi ? GaussianRational.One : PowerOfThree(t / 2)) * (GaussianRational)tau;
+                if (expected != actual) differ++;
+            }
+        }
+        return differ;
     }
 
     // ===== a shared gradient =====
@@ -775,7 +872,7 @@ public sealed class SodiumChainWitness : IInspectable
     }
 
     /// <summary>M maps the column span of E into itself: rank [E | M·E] = rank E, exactly.</summary>
-    private static bool Invariant(Mat e, Mat m) => Rank(HStack(e, Mul(m, e))) == Rank(e);
+    private static bool Invariant(Mat e, Mat m) => GM.Rank(HStack(e, Mul(m, e))) == GM.Rank(e);
 
     private static bool InCells(Mat e, int brightCount)
     {
@@ -1011,9 +1108,9 @@ public sealed class SodiumChainWitness : IInspectable
         foreach (var comp in Components(l))
         {
             var sub = Submatrix(l, comp);
-            near += comp.Length - Rank(sub);
+            near += comp.Length - GM.Rank(sub);
             for (int i = 0; i < comp.Length; i++) sub[i, i] += (GaussianRational)(BigRational)twoSigma;
-            far += comp.Length - Rank(sub);
+            far += comp.Length - GM.Rank(sub);
         }
         return (near, far);
     }
@@ -1435,28 +1532,6 @@ public sealed class SodiumChainWitness : IInspectable
         return true;
     }
 
-    /// <summary>Exact rank over ℚ(i) by Gaussian elimination.</summary>
-    private static int Rank(Mat a)
-    {
-        var m = (Mat)a.Clone();
-        int rows = m.GetLength(0), cols = m.GetLength(1), rank = 0;
-        for (int col = 0; col < cols && rank < rows; col++)
-        {
-            int piv = -1;
-            for (int r = rank; r < rows; r++) if (!m[r, col].IsZero) { piv = r; break; }
-            if (piv < 0) continue;
-            for (int c = 0; c < cols; c++) (m[rank, c], m[piv, c]) = (m[piv, c], m[rank, c]);
-            for (int r = rank + 1; r < rows; r++)
-            {
-                if (m[r, col].IsZero) continue;
-                var f = m[r, col] / m[rank, col];
-                for (int c = col; c < cols; c++) m[r, c] -= f * m[rank, c];
-            }
-            rank++;
-        }
-        return rank;
-    }
-
     // ===== IInspectable =====
 
     public string DisplayName => $"SodiumChainWitness (two nuclei; J₀={J0}, J₁={J1}, J₂={J2}, d={D}, c={C})";
@@ -1486,7 +1561,10 @@ public sealed class SodiumChainWitness : IInspectable
         $"{(ExplicitHolds && ExplicitAreTheSharpSpacesHere ? " and are K₁ and K₂ here" : "")}; at the resonance q = d " +
         $"{Verdict(ResonanceHolds, "the √3 coupling itself and ½{Z₁ + Z₃, H₃} are a pair of K₁ about −s₁ outside V, so U₁ ≠ K₁ there", "the resonance gate FAILS")}; K₂ {Verdict(TwoBrightHullIsTheKernels && TwoBrightControlsFire, "is U₂ at every parameter", "is NOT shown to be U₂")} " +
         $"and with J₁ = J₂ = 0 every K_m {Verdict(J0RatesAreTheRungOnEveryCell && J1RatesAreNotScalarOnCells, "pairs about its rung", "is NOT shown to pair")}; under a shared gradient " +
-        $"{Verdict(SharedGradientHolds, "the price becomes the operator {K, ·}, the sign pattern t is conserved without a Hamiltonian and broken by each of its terms", "the shared-gradient gate FAILS")}.";
+        $"{Verdict(SharedGradientHolds, "the price becomes the operator {K, ·}, the sign pattern t is conserved without a Hamiltonian and broken by each of its terms", "the shared-gradient gate FAILS")}; " +
+        $"built a second way, cell by cell through Core's CoupledSpinCells as each child builds it (the top-orders child at all four " +
+        $"couplings, the Ising child from Z strings at the Ising coupling), the generator " +
+        $"{Verdict(CellRouteHolds, "meets this one in every entry after a diagonal similarity, and with the coupling at d + 1 it does not", "DIFFERS from this one, or the control FAILS")}.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -1597,6 +1675,17 @@ public sealed class SodiumChainWitness : IInspectable
                          $"without a Hamiltonian the pattern t = s_ket ⊙ s_bra {Verdict(PatternConserved, "is conserved at every point", "is NOT conserved")}, " +
                          $"and offset, splitting, an Ising coupling and the central part of I_x⊗I_x {Verdict(HamiltonianBreaksPattern, "each break it", "do NOT all break it")}; " +
                          $"the price on t = (−,−,−,−) and the spectral readings over GF(p) are the verifier's.",
+                provenance: NodeProvenance.Live);
+
+            yield return new InspectableNode(
+                displayName: "the cell route: this generator rebuilt by each child's builder",
+                summary: $"Core's CoupledSpinCells, with each child's builder (the top-orders child's at the four couplings, the Ising child's " +
+                         $"from Z strings at the Ising coupling), against this witness's own generator on all " +
+                         $"65 536 entries, after the similarity 3^((β_r − β_c)/2) from the physical frame into Φ and τ_u/τ_v on |u⟩⟨v|, " +
+                         $"τ = 1, 3, 6, 6 on each nucleus's levels, from Φ into the cells' gauge, where I₊ has ones: " +
+                         string.Join("; ", CellRoute.Select(r => $"{r.Coupling}, {r.EntriesThatDiffer} entries differ " +
+                             $"({r.ControlEntriesThatDiffer} with the coupling at d + 1, the control)")) +
+                         $" ({Verdict(CellRouteHolds, "one generator", "the routes DISAGREE")}).",
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(
