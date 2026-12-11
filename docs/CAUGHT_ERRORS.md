@@ -7282,3 +7282,83 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - Past the flip-flops the form ends; the top coherence orders under the full dipolar coupling are not read.
   - PROOF_PRICE_PAIR_OUTER_ZZ_GEOMETRY's excited neighbour and the absorption-rung draft's factor for each population spectator are not joined to the one-bit factor.
 - **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `simulations/sodium_ising_chain.py`.
+
+## 2026-12-11, the sodium chain's top coherence orders: a factorization credited to commuting parts, a count's missing half, and an "although" the page answers (THE_SODIUM_CHAIN, sodium_top_orders.py)
+
+- **What was wrong.** In the writer's draft and its repairs, before landing:
+  - In the draft, before round 1:
+    - "Every Z term commutes with the cell": a Z term on one bit gives it a phase.
+    - "The central and √3 steps of the full coupling act" at order 3n − 2: the central flip-flop acts nowhere there, and first acts at 3n − 3.
+  - "So everything that depends on where the hole sits is in K, everything internal is the same 2 × 2 at every nucleus, and the two commute." K ⊗ diag(1, −1) and 1 ⊗ (the relaxation's 2 × 2) do not commute; K ⊗ 1 commutes with the block.
+  - The four:
+    - The Abstract's "at two nuclei this is why U₁ has four eigenvalues off its centre" stood without the verifier's point; at other rates the block gives eight or none.
+    - The body's "and the reason there are four" also needs U₁'s order ±4 part to sit on the centre.
+  - The hidden record said MirrorWorld's `Mirror` builds neither (1, N) nor (0, N − 1); `BuildBlock` takes any (p, q).
+  - Three reasons were half right:
+    - The two holes' opposite signs were credited to −i[H, ·] alone, while the offset enters both alike.
+    - Offsets and J₀ per nucleus were said to enter the internal part. They enter both holes alike, and only J₁ changes the 2 × 2.
+    - Why the constant does not depend on the hole's site was not argued: the hole's J₂ cancels, J₀ − J₁ does not.
+  - Round 2:
+    - "Only through that join does an exceptional point enter" stood without J₀, or the σᶻ rate, the same on every site; with J₀ per nucleus and J₁ = 0 a hopping hole has one.
+    - "Although the flip-flop carries the brightness": the block lies in U₁, whose pairing about the rung the page proves.
+    - "At other rates the count differs": the count changes only where 3J₁ crosses a κ.
+    - The top cell was fenced by conditions it does not need.
+  - Wording across the rounds:
+    - J₁ > 0 for the exceptional point, and the ring formula for n ≥ 3.
+    - The corner cell placed inside the spin-½ 2 × 2s, and |0⟩⟨0| called a letter.
+    - The spin-½ join's sign.
+    - "Light", "cube", "edge" and "step" undefined on the page or spent elsewhere; "hole" for an excitation of the empty ket; J_jk beside J₀ to J₂.
+    - Tang and Pines missing at the seam, and a line pin (:112 for :114).
+  - The verifier:
+    - The ring formula printed, not asserted.
+    - A bare 1e-9 tolerance, then a "decades" sweep that re-tested one ratio, L being homogeneous in its parameters.
+    - A sympy assert on literals.
+    - Splittings of one sign and no J₀ control.
+    - Part 3 reading the order +5 block alone while the page said U₁'s four.
+  - The Ising verifier's Part 5, landed the day before, called d·I_zI_z − d(I_xI_x + I_yI_y) the full coupling, half the dipolar Ising weight.
+- **How caught.** Tom: "Lass uns Deinen Vorschlag folgen, wo die Ising-Form endet".
+  - Stage 0 had three survey agents; the one on the typed layer and the code found Part 5's ratio.
+  - Round 1, a cube lens, a record and scope auditor and a mathematician, found the commute, the four, the record's `Mirror` claim and the half reasons.
+  - Round 2, an interpreter, the scope step and an NMR referee, found the "only through", the "although", the count rule, the definitions, the k = 0 mode and the seam.
+  - Rounds 3 and 4, confirming, found wording and gate construction only.
+  - The writer found the Z-term and 3n − 2 errors before round 1.
+  - Tom: "Kannst landen", after four rounds.
+- **Fixed.**
+  - The block is written as 1 ⊗ (one 2 × 2) − i·K ⊗ diag(1, −1) plus a constant, with K ⊗ 1 commuting with it.
+  - The opposite signs are given term by term: the hop through H·ρ and ρ·H; the splitting and the Ising shift as conditional shifts; the offset alike on both holes.
+  - The constant's independence of the site is argued: J₀ − J₁ the same on every nucleus.
+  - The count: "the κ = 6 pair and its conjugate at order −5 are the four eigenvalues off U₁'s centre … at that point", and each κ with |κ| < 3J₁ puts two off the centre at order 5 and their conjugates at order −5. The Abstract carries the point.
+  - The centre is the U₁ proposition's, the block lying in U₁ at any rates. At three nuclei the twelve cells of order ±8 are a part of U₁ within K₁ ≤ 16, palindromic about −s₁, and the full coupling's "At three nuclei U_m is not computed here" points to them.
+  - The exceptional point is stated "with J₀, or the σᶻ rate, the same on every site", and the top cell at any offsets and rates (gated).
+  - The spin-½ part:
+    - stated in jumps, with 1/T₁ = 4γ and 1/T₂ = 2γ + 2γ_z;
+    - its blocks named by what they hold;
+    - its join +2γ.
+  - Tang and Pines (J. Chem. Phys. 72, 3290, 1980) stand at the seam, cited by Warren and Pines for the relaxation.
+  - The record is repointed: `Mirror` builds the blocks under Z light; RENEWAL near :71 and :73; the glossary named.
+  - The verifier:
+    - the ring formula exact, through the characteristic polynomial;
+    - the float route a ratio to the Bauer–Fike bound, on five graphs and on a pair tuned toward its exceptional point (cond V from 5 to 400, the ratio at most 0.94), with a control without the hop;
+    - controls for an offset, J₀ and J₁ per nucleus, and splittings of both signs;
+    - the truncations exact, both orders ±5 from the page's builder, and the spin-½ corner cell gated.
+  - Part 5 of the Ising verifier builds 2d·I_zI_z − d(I_xI_x + I_yI_y).
+- **Shape.** New:
+  - 588, a factorization credited to its two parts commuting;
+  - 589, a count explained by the block that contributes, while another contributes nothing only at that point;
+  - 590, an "although" for what the page's own proposition implies;
+  - 591, what acts on a block written from the model's terms, not counted on the block;
+  - 592, a named coupling built at another ratio, unseen because no check reads the part that differs.
+
+  Known:
+  - 583, a reason for a class with an escaping member (the Z terms, the commutator's sign);
+  - 263, a statement checked on the generic case (the exceptional point at J₀ per nucleus);
+  - 132, a restatement dropping its clause (the four, the conditions);
+  - 519, a negative about an instrument written without asking it;
+  - 131, a sweep along a symmetry of the model;
+  - 489, a gate where it cannot fail (the literal assert, the printed ring);
+  - 157 and 365, words the house spends (hole, edge, step, light, J).
+- **Left open.**
+  - The block of order 3n − 2, n(2n + 1) cells, where the √3 steps act.
+  - Other spins I, and unequal up and down rates for the one-hole block.
+  - A sample: sodium in G-quadruplex channels and an ordered Na₂(5'-GMP) phase are candidates, with q/d about 10³ there; not yet on the page, and the papers not yet read.
+- **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `simulations/sodium_top_orders.py`; `simulations/sodium_ising_chain.py`.
