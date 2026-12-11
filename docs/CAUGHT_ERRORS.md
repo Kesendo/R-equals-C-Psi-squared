@@ -7365,7 +7365,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 
 ## 2026-12-11, the sodium chain's two factorizations live in C#: gates that read their own formulas, conditions lost in the copies, and a qualifier that governed both clauses (THE_SODIUM_CHAIN, F167, SodiumTopOrdersWitness, SodiumIsingChainWitness, CoupledSpinCells)
 
-- **What was wrong.** In the writer's code, documentation and repairs, before landing; no computed object was wrong, and every round's readers rebuilt the forms on their own routes, one of them exactly with √3 in sympy.
+- **What was wrong.** In the writer's code, documentation and repairs, before landing; no computed object was wrong, and in every round at least one reader reported rebuilding the forms on its own route, one of them exactly with √3 in sympy.
   - Gates:
     - The Ising witness's ladder gate compared its own table of heights with `TwiceCentre` and never read the generator (round 1). The top-orders witness's centre gate compared two closed forms of the rates; it was found in round 3, after its Ising twin had been repaired in round 1.
     - "Gates, each with a control that can fail" stood over gates without one: the cell counts, the centre, the rings, the page's point. Of the controls that do stand, the rung and square controls turn red only at an input the draws exclude, and the commutator and the square identity follow from the form.
@@ -7378,7 +7378,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - The claim's statement and Summary dropped "one offset and J₀, J₁ the same on every nucleus" and "on each block, per bit in a population letter", and named the coupling family only as "the full coupling included".
     - The spin-½ clause written in the round-1 repair dropped "Z jumps at one rate" (round 2), then "the same on every site" (round 3): a Z rate per site adds a term that depends on the hole's site.
     - "At any number of nuclei" stood for children that read one to six; "proved" for what the page derives.
-    - F167's Ising bullet named no labelling, conditioned on H what the relaxation does unconditionally, and left q_k undefined where K was given.
+    - F167's Ising bullet named no labelling and conditioned on H what the relaxation does unconditionally; its top-orders bullet left q_k undefined where K was given.
     - M_b was described as heights on the diagonal and the shift off it, without the basis and without the −i.
   - Records and placement:
     - The STAGE 0 items for both sections were not kept true of the stores this change wrote.
@@ -7387,7 +7387,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - "The corner cell" collided with the house's other corners.
     - The README row's two new sentences sat after its shared gradient.
     - The labelling, at the head of a compound sentence, governed the top orders too.
-    - The claim contrasted its route with "the verifiers' jump tables", which are the T₂ₘ.
+    - The claim contrasted its route with "the verifiers' jump tables", which hold the T₂ₘ up to the factors √3 and 1/√6.
 - **How caught.** Tom: "Ja gerne mit B anfangen".
   - The advisor, before the first test: the blocks the witnesses read are symmetric, with equal ladder factors, and so blind to a transposed convention; the Core test therefore meets the dense generator at spins 3/2 and 2, and a mutation of the right action turns it red.
   - Round 1 (a cube lens; code, record and repository; the scope step) found the ladder gate, the controls, the band, the gauge, the conditions, the reach, the stale records and The Double Root.
@@ -7404,7 +7404,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - The band is read off K at the dipolar point; the rings carry a control without the hop; the draws are pinned non-zero.
     - The documentation says which readings stand beside a control the drawn points tell apart, and which follow from the form.
   - Conditions:
-    - They are carried on every surface: F167, the claim's statement, Summary and nodes, both witnesses, the README row, the CLI entry.
+    - They are carried in F167, the claim's statement, Summary and nodes, both witnesses and the README row; the CLI entry and the parent witness's doc name the two sections by title and range.
     - M_b is written with its basis and its −i; the word is "derived"; each child's reach is named.
     - The point is named as the one where `sodium_chain_mirrors.py --n3` reads the full coupling's K₁; |0…0⟩⟨1…1| is written out.
     - The README sentences stand before the shared gradient; the labelling stands inside the Ising clause; the route is "a route apart from the verifiers' hand-written matrices".
