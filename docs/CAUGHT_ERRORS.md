@@ -7437,3 +7437,65 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - at the `--n3` point the order 8 block sits on its exceptional point (κ = 12 = 3J₁ on (1, 0, −1)), read by no gate;
     - the spin-½ one-hole block at unequal loss and gain, one reader's float check.
 - **Anchor:** `experiments/nmr/THE_SODIUM_CHAIN.md`; `docs/ANALYTICAL_FORMULAS.md` (F167); `compute/RCPsiSquared.Core/Quadrupolar/CoupledSpinCells.cs`; `compute/RCPsiSquared.Diagnostics/Foundation/SodiumTopOrdersWitness.cs` and `SodiumIsingChainWitness.cs`; `compute/RCPsiSquared.Core/Symmetry/SodiumChainMirrorLadderClaim.cs`.
+
+## 2026-12-11, the four items the C# witnesses left open: a gate credited to both children's builders, conditions lost again in the short forms, and pins the change itself moved (THE_DOUBLE_ROOT, THE_SODIUM_CHAIN, F167, SodiumChainWitness gate 9, TwoByTwoExceptionalPointWitness)
+
+- **What was wrong.** In the writer's code, documentation and repairs, before landing; no computed object was wrong. Every round had at least one reader rebuild the one hole's 2 × 2 on its own route from the spin matrices, and round 3's mathematician recomputed every formula, sign, basis order, similarity and number from the definitions and found none wrong.
+  - Gate 9, the cell route (new):
+    - Its words said it compared the root's 256 × 256 generator with "the builder of the two children"; it called only `SodiumTopOrdersWitness.Build`, while the Ising child builds its main readings by its own route from Z strings (round 1, all three readers).
+    - Five restatements dropped the similarity under which the entries meet (round 1), and the word for it, "rational", was loose: the diagonal map is irrational, its factor on each non-zero entry is rational (round 3).
+    - The round-3 repair then said the similarity was 1 on the Ising coupling and the truncations "whose flip-flops leave each nucleus's weight as it is", so that only the full coupling tested it. The flip-flops swap two nuclei's levels and keep the product of their weights, and on those couplings the two parts of the similarity each differ from 1 on the 256 relaxation entries and cancel, so a wrong τ would fail there too (round 4, two readers). The reviewer's reason had named the product; the repair turned it into "each" and adopted the coverage claim unchecked.
+  - Conditions:
+    - The new roster row dropped J₁ > 0 and the ring's "n ≥ 3, one coupling and one splitting"; the edge texts dropped the shared offset and rates (round 1).
+    - Four short forms written in the round-1 repair dropped the coupling family a·I_zI_z + b(I₊I₋ + I₋I₊) (round 2).
+    - The ring clause of the row was repaired three times: "crossed mode by mode", copied from the page, reads one exceptional point per mode while on a ring κ_k = κ_{n−k} and the modes k and n − k cross together, two Jordan blocks at one eigenvalue (round 3, checked on a ring of three by ranks); the repair put that pairing into the column of what the page records, which the page does not say (round 4); the next dropped "mode by mode" (round 5).
+  - Records:
+    - The chain page's sweep record said "nothing in experiments/" on the hopping hole, while the parent-page line the round-1 repair wrote is a copy there (round 2); its list then credited the hole to `SodiumIsingChainWitness`, which holds the Ising section (round 4).
+    - The roster's sweep sentence said the chain's row "came from that page's own sweep"; the page's round-1 review found the roster. "Now a typed parent" narrated the edit.
+    - `TwoByTwoExceptionalPointClaim`'s doc kept "written out by its page" after the roster's rule had been widened for a 2 × 2 read from a larger block (rounds 4 and 6); its registration said each child owns "one setting", while three share the F86 toy's and the nucleus owns two.
+  - Placement and pins:
+    - The inserted gate clause left "the second" of the page's Verifier line pointing at the couplings; "the sodium page" and "its sodium row" took a second referent when the roster gained the chain's row; the roster's rule ("the matrix its page writes, or a companion") did not cover a 2 × 2 read from a larger block; the nucleus page's line spent κ, which that page uses for the pair's coupling; "F158's `PalindromeTwoEndCountClaim` and `TwoByTwoExceptionalPointClaim`" read the number onto both; "(gate 9)" stood beside a child whose own gate 9 is another.
+    - Pins moved by insertions the same change made: the parent page's :384, :402 and :417 (in the chain page's sweep record) and :366 to :370 (in `THE_TOTAL_SPIN_AS_A_CHECK`) by a line the round-1 repair inserted there, the roster's :329 by a line the round-2 repair added to The Double Root's rule paragraph.
+  - Checks: a Python label said "meets only at κ = 0" over an assertion that read only the point (0, 0); a test class named a parent edge no test read; gate 8's point at ω = 1 could not tell ω from its powers, and at ω = 2 it equalled a and J₂ there; the new row's failure path would have printed a plane L does not keep as a Jordan block one step off the point.
+  - Found beside the change, older:
+    - `Spin32QuadrupolarMirrorsClaim`'s parent list named F158 alone in four places (F167, the claim's doc, the factory comment, the test doc) since its edge to `TwoByTwoExceptionalPointClaim` landed (4f3ede1f, 2026-10-22).
+    - The bright pairs' row in the roster omitted J₂ ≠ 0 (J₁ ≠ 0).
+    - F167's Open list held "shared or partly correlated gradients" against both pages' narrower items and its own Scope.
+    - Line pins: `PROOF_N5_REAL_Q_DIABOLIC` pinned `THE_DOUBLE_ROOT.md:337` for a row then at :411, `F89_PATH_K_DIABOLIC.md:145` and `:143` for text at :133 and :131, `CAUGHT_ERRORS.md:2676-2677` for text at 2679 and 2680; `n5_a2_rodd_character_gate.py` pinned `F89_PATH_K_DIABOLIC.md:146` for text at :134; `THE_TOTAL_SPIN_AS_A_CHECK` pinned the chain page's :112 and :56 for passages at :137 and :58.
+- **How caught.** Tom: "Lass uns die vier offenen Sachen noch angehen, du kannst sie entscheiden".
+  - Round 1 (a cube lens, the repository lens, the scope step) found the gate's builder, the conditions, the dropped similarity, the provenance, the referents, the stale Spin32 parents and the pins of the N5 proof.
+  - Round 2 (the same three lenses, fresh) found the sweep record, the coupling family, the roster's rule, the untested edge, the label that could not fail, the F167 Open item and the moved pins.
+  - Round 3 (a cube lens, the repository lens, a mathematician) found nothing wrong in the object, and the ring's pairs, the similarity's word, ω = 1 and the roster pins moved again.
+  - Round 4 (the three lenses of round 1, fresh) found the repaired reason and coverage, the row's credit to the page, the Ising witness in the list, κ, the bright pairs' condition, ω = 2 and the older pins.
+  - Rounds 5 and 6 (a cube lens and the repository lens each, confirming) found nothing wrong in the object; wording, the failure path and more pins.
+- **Fixed.**
+  - Gate 9 has a fifth reading, the Ising coupling as Z strings through `SodiumIsingChainWitness.Build` (α = ω, ω/2 on each nucleus's bits; β = q on them, and d, d/2, d/2, d/4 across): no entry differs, and with the coupling at d + 1 the five readings differ in 208, 272, 400, 784 and 208 entries. Every restatement names each child's builder and "after a diagonal similarity"; the witness's doc says only that the factor is rational on every non-zero entry.
+  - The roster row carries the coupling family with K and C₀, J₁ > 0, "on each eigenvector of K" and which witness reads the ranks; its ring clause is cut, the page carrying it. The short forms carry the coupling family, the splittings where they were missing, the shared offset and rates; the roster's rule names equations of motion and a larger block, and the claim's doc "or read from it".
+  - The sweep record names this page's own result and its copies; the roster's sentence says the chain's row came from the chain's own page.
+  - Gate 8's point is at ω = 7: the 2 × 2 [[−63 − 47i, −12], [−12, −63 − 23i]] and, one step off, [[−69 − 47i, −15], [−15, −69 − 23i]], every entry pinned by hand. The new row reports a plane L does not keep as such.
+  - The label reads d = −κ² at J₁ = 0; `Spin32QuadrupolarMirrorsClaim`'s registration test reads both parent edges; the older items are repaired where they stand.
+- **Shape.** New:
+  - 600, a gate credited to a family of builders while it calls one of them;
+  - 601, a statement per mode that hides a degeneracy a symmetry forces;
+  - 602, line pins into a page moved by an insertion the same change made there.
+
+  Known:
+  - 13 and 158, a provenance and a reviewer's reason taken without opening the source (the roster's "own sweep"; the coverage claim);
+  - 116, a repair that reached one copy (the claim's "written out by its page"; three of four pins of the N5 proof);
+  - 132, a clause dropped in paraphrase (the coupling family twice; "the product" become "each"; "mode by mode");
+  - 265, a sweep record falsified by the copies its own change writes;
+  - 418 and 441, a step run where it is the identity and a test point that cannot break the mapping (ω);
+  - 579, a rule not widened when a new kind joins (the roster's "as its page writes it");
+  - 593, a word at the head read onto both ("F158's");
+  - 596, a word with two referents.
+
+  The ring clause met the skill's third-repair rule and was cut.
+- **Closed from the entry above's Left open.**
+  - The row for the chain's one hole in The Double Root's roster, and the typed edge from `SodiumChainMirrorLadderClaim` to `TwoByTwoExceptionalPointClaim`; `TwoByTwoExceptionalPointWitness` reads the chain's pair off the cells (14 settings, 10 distinct on-point matrices).
+  - The three private copies of the exact rank, now `GaussianRationalMatrix.Rank`.
+  - The C# check against `SodiumChainWitness`'s 256 × 256 generator: gate 9, the whole generator at the root's point, which by default is the page's.
+- **Left open.**
+  - The two leads of the entry above.
+  - F167's Open list does not hold the hull half of the chain page's last Open item, nor three of the nucleus page's Open items.
+  - The CLI entry for `sodiumchain` names gate 9 and not gates 5 to 8; `docs/Q_REGIME_ANCHORS.md` pins `InspectCommand.cs:441` for a comment now at :494.
+- **Anchor:** `docs/THE_DOUBLE_ROOT.md` (One 2 × 2 in many settings); `experiments/nmr/THE_SODIUM_CHAIN.md`; `docs/ANALYTICAL_FORMULAS.md` (F167); `compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs` (gate 9) and `TwoByTwoExceptionalPointWitness.cs`; `compute/RCPsiSquared.Runtime/PolarityArchitecture/SodiumChainMirrorLadderClaimRegistration.cs`.
