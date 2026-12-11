@@ -41,8 +41,13 @@ Chosen by an Aer pre-scan to bracket the predicted CΨ = 1/4 crossing.
 
 - Pair A: 0.6492
 - Pair B: 0.6937
-- Ratio A/B: 0.936 (F57 predicts 1.000)
-- Spread: 6.3% despite γ varying by factor 2.55
+- Ratio A/B: 0.936 (F57's ideal Bell⁺/pure-Z pairs: 1.000; in the run's units at the tangent, with γ from the shorter T2 and these pairs' calibration T2, 1.15, and 1.25 with their calibration T1 as well)
+- Spread: 6.4% (1 − A/B) at a 2.55× ratio of the calibration γ
+- Each value is a secant through the two tomographed points around the crossing. Their shot noise, by
+  parametric bootstrap from the stored states with the pair of delays held fixed
+  ([`k_dwell_hardware_precision.py`](../../simulations/crossing/k_dwell_hardware_precision.py)), puts the
+  68% range at about 0.5–1.4 (A) and 0.4–1.4 (B), and at about 0.5–2.6 for the ratio, more than a factor
+  five: the two secants resolve neither the γ-invariance nor the prefactor.
 
 **Hardware crossing times:**
 
@@ -51,7 +56,7 @@ Chosen by an Aer pre-scan to bracket the predicted CΨ = 1/4 crossing.
 
 The earlier-than-predicted crossing is consistent with Kingston's real free-induction decay being faster than the Hahn-echo T2 reported by `backend.properties()` (the Aer pre-scan used the echo value).
 
-**Absolute prefactor:** hardware K_dwell/δ ≈ 0.67 rather than the pure-Z-dephasing Bell⁺ value 1.0801. The difference is the Kingston T1 amplitude damping adding a second decay channel, steepening the slope at the crossing.
+**Absolute prefactor:** the secants 0.649 and 0.694 and the pure-Z-dephasing Bell⁺ value 1.0801 all lie inside the secants' shot-noise ranges; in the run's units, with γ from the shorter T2, F57's own model with the calibration T2 reads 1.46 (A) and 1.26 (B) at the tangent. What T1 does to the prefactor is computed in [CRITICAL_SLOWING_AT_THE_CUSP](../../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Hardware Verification).
 
 ## Structure of the JSON
 
@@ -97,7 +102,7 @@ cd simulations
 python hardware_cpsi_cplane.py    # generates hardware_cpsi_cplane.png
 ```
 
-To reproduce the original measurement itself (costs ~7 QPU minutes on any Kingston-class Heron r2 backend, plus queue time), the run script lives in a private companion repository. The free-tier IBM Quantum account is required. Live calibration on the run day will re-pick the best T2-gradient pairs; exact qubit indices may differ. The γ-invariance of K_dwell should be preserved across re-runs.
+To reproduce the original measurement itself (costs ~7 QPU minutes on any Kingston-class Heron r2 backend, plus queue time), the run script lives in a private companion repository. The free-tier IBM Quantum account is required. Live calibration on the run day will re-pick the best T2-gradient pairs; exact qubit indices may differ.
 
 ## Integrity
 

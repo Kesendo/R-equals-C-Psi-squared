@@ -52,11 +52,11 @@ class Confirmations:
             'job_id': 'cusp_slowing_kingston_20260416',
             'observable': 'K_dwell / δ for Bell+',
             'predicted_value': 'F57: γ-independent, F25 prefactor 1.0801 for pure Z-dephasing',
-            'measured_value': 'Pair A 0.6492, Pair B 0.6937 (6.4% spread despite 2.55× γ ratio)',
+            'measured_value': 'Pair A 0.6492, Pair B 0.6937 (two-point secants; 68% shot-noise ranges about 0.5–1.4 and 0.4–1.4)',
             'hardware_data': 'data/ibm_cusp_slowing_april2026/cusp_slowing_ibm_kingston_20260416_212042.json',
             'experiment_doc': 'experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md',
             'framework_primitive': 'K_dwell formula in F57',
-            'description': 'Two Kingston Bell+ pairs at 2.55× different fitted γ give K_dwell/δ within 6.4% of each other, at an absolute prefactor 0.67 against the pure-Z prediction 1.0801. An approximate two-pair comparison: pair identity and T1 vary with γ, so this neither verifies universal γ-invariance nor isolates the cause of the prefactor gap.',
+            'description': 'Two Kingston Bell+ pairs at a 2.55× ratio of the calibration γ = 1/(2·T2_min) give K_dwell/δ = 0.649 and 0.694, each a secant through two tomographed points around the crossing. Their 68% shot-noise ranges (parametric bootstrap from the stored states, simulations/crossing/k_dwell_hardware_precision.py) are about 0.5–1.4 and 0.4–1.4, and the range of their ratio, about 0.5–2.6, more than a factor five, so the two secants resolve neither the γ-invariance nor the prefactor.',
         },
         'bonding_mode_receiver': {
             'date': '2026-04-24',

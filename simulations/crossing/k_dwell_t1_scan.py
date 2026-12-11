@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""K_dwell scaling vs T1 amplitude damping strength.
+"""K_dwell/δ against T1 amplitude damping added to a pure-dephasing rate.
 
-Hypothesis (from K-symmetry vs symmetry-breaking discussion 2026-04-25):
-- Pure Z-dephasing on Bell+ gives K_dwell/δ = 1.0801 (theoretical, K-symmetric).
-- T1 amplitude damping breaks the U(1) excitation-number symmetry. It is a
-  "second decay channel" / "second force" beyond pure dephasing.
-- Hypothesis: the additional symmetry-breaking accelerates the cusp crossing,
-  reducing K_dwell/δ below 1.0801.
-- Kingston Hardware (April 2026, data/ibm_cusp_slowing_april2026): K_dwell/δ ≈ 0.67.
-  Two pairs at different T1/T2: 0.649 (qubits 124-125) and 0.694 (qubits 14-15).
-- If the hypothesis holds, the K_dwell/δ vs (γ_T1 / γ_z) curve should pass
-  through 0.67 at the effective Kingston ratio.
+The scan holds the pure Z-dephasing rate γ_z fixed (L_D = γ_z Σ (Z ρ Z − ρ)), adds amplitude
+damping at γ_T1 on every site, and reads K_dwell/δ = γ_z · t_dwell / δ on the one-excitation Bell
+state (|01⟩ + |10⟩)/√2. Without T1 this is F57's 1.0801; T1 lowers it monotonically along
+γ_T1/γ_z, mostly because the coherence then decays at 4γ_z + γ_T1 while K is counted in γ_z alone
+(a factor 4γ_z/(4γ_z + γ_T1), 0.727 at γ_T1/γ_z = 1.5); the populations give the rest.
 
-Test: scan γ_T1 / γ_z and compute K_dwell/δ for Bell+ via direct Lindblad
-propagation. Compare to pure-Z theory (1.0801) and Kingston measurement (0.67).
+The Kingston dwell run of 2026-04-16 is not on this axis: it prepared (|00⟩ + |11⟩)/√2 and took
+its γ from T2, which already holds T1's share of the coherence decay. What T1 does on that run's
+own terms, and how much its two readings can resolve, is computed in
+simulations/crossing/k_dwell_hardware_precision.py.
 """
 import math
 import sys
@@ -49,7 +46,7 @@ def site_op(N: int, i: int, op: np.ndarray) -> np.ndarray:
     return kron_n(*ops)
 
 
-def bellplus_2q() -> np.ndarray:
+def psi_plus_2q() -> np.ndarray:
     """|Ψ+⟩ = (|01⟩ + |10⟩)/√2 as a 4×4 density matrix."""
     psi = np.zeros(4, dtype=complex)
     psi[1] = 1.0 / math.sqrt(2)  # |01⟩ at index 1
@@ -61,7 +58,7 @@ def cpsi(rho: np.ndarray) -> float:
     """CΨ = C · Ψ where C = Tr(ρ²), Ψ = l1(ρ)/(d−1).
 
     l1 is the Baumgratz l1-coherence: sum over OFF-DIAGONAL |ρ_ij| only.
-    For Bell+: l1 = |ρ_12| + |ρ_21| = 1, Ψ = 1/3, CΨ(0) = 1·1/3 = 1/3
+    For (|01⟩ + |10⟩)/√2: l1 = |ρ_12| + |ρ_21| = 1, Ψ = 1/3, CΨ(0) = 1·1/3 = 1/3
     (matches F25).
     """
     d = rho.shape[0]
@@ -103,18 +100,18 @@ def K_dwell_over_delta(gamma_z: float, gamma_t1: float,
                        delta: float = 1e-3,
                        t_max: float = 5.0,
                        n_steps: int = 50000) -> float:
-    """Compute K_dwell/δ for Bell+ under given Z and T1 dephasing rates.
+    """Compute K_dwell/δ for (|01⟩ + |10⟩)/√2 under given Z-dephasing and amplitude-damping rates.
 
     K_dwell = γ_z · t_dwell where t_dwell is the time interval during which
-    |CΨ(t) − 1/4| < δ. Returns K_dwell/δ. Uses γ_z as the time anchor (the
-    "known" rate from Kingston's T2 calibration).
+    |CΨ(t) − 1/4| < δ. Returns K_dwell/δ. Uses γ_z, the pure-dephasing rate,
+    as the time anchor.
     """
     N = 2
     Z_ops = [site_op(N, i, Z) for i in range(N)]
     sm_ops = [site_op(N, i, SIGMA_MINUS) for i in range(N)]
     sp_ops = [site_op(N, i, SIGMA_PLUS) for i in range(N)]
 
-    rho = bellplus_2q()
+    rho = psi_plus_2q()
     dt = t_max / n_steps
     times = np.empty(n_steps + 1)
     cps = np.empty(n_steps + 1)
@@ -137,12 +134,11 @@ def main() -> None:
     print("K_dwell/δ vs T1 amplitude damping strength")
     print("=" * 76)
     print()
-    print("Bell+ on 2 qubits, Z-dephasing γ_z + T1 amplitude damping γ_T1.")
-    print("Theory (pure Z, F57): K_dwell/δ = 1.0801, γ-invariant.")
-    print("Kingston (April 2026): K_dwell/δ ≈ 0.67 (mean of two pairs).")
+    print("(|01⟩ + |10⟩)/√2 on 2 qubits, Z-dephasing γ_z + T1 amplitude damping γ_T1.")
+    print("Pure Z (F57): K_dwell/δ = 1.0801, γ-invariant.")
     print()
 
-    # γ_z=1 sets the time scale; t_cross for Bell+ under pure Z is at
+    # γ_z=1 sets the time scale; t_cross for this state under pure Z is at
     # K_cross = γ·t_cross = 0.03735, so t_cross ≈ 0.037. δ = 10⁻² gives a
     # dwell window t_dwell ≈ 1.08·δ/γ = 0.0108. Use t_max ≈ 0.5 to safely
     # bracket the crossing for any T1 contribution; n_steps to resolve dwell.
@@ -151,28 +147,16 @@ def main() -> None:
     t_max = 0.5
     n_steps = 50000  # dt = 10⁻⁵, ≈ 1000 points across dwell window
 
-    ratios = [0.0, 0.1, 0.3, 0.5, 0.7, 1.0, 1.16, 1.5, 2.0, 2.18, 3.0, 5.0]
+    ratios = [0.0, 0.1, 0.3, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0, 5.0]
 
     print(f"  {'γ_T1/γ_z':>10}  {'K_dwell/δ':>12}  {'note':>30}")
     print(f"  {'-' * 10}  {'-' * 12}  {'-' * 30}")
     for ratio in ratios:
         gamma_t1 = ratio * gamma_z
         val = K_dwell_over_delta(gamma_z, gamma_t1, delta, t_max, n_steps)
-        note = ""
-        if abs(ratio - 0.0) < 1e-6:
-            note = "pure Z (theory: 1.0801)"
-        elif abs(ratio - 1.16) < 1e-3:
-            note = "Kingston Pair A (T1=259, T2=150 μs)"
-        elif abs(ratio - 2.18) < 1e-3:
-            note = "Kingston Pair B (T1=350, T2=381 μs)"
+        note = "pure Z (theory: 1.0801)" if abs(ratio) < 1e-6 else ""
         print(f"  {ratio:>10.2f}  {val:>12.4f}  {note:>30}")
     print()
-
-    print("Kingston measurements:")
-    print("  Pair A: K_dwell/δ = 0.649")
-    print("  Pair B: K_dwell/δ = 0.694")
-    print()
-    print("Compare scan above with Kingston values at the matching ratios.")
 
 
 if __name__ == "__main__":

@@ -70,7 +70,7 @@ The cusp-slowing run on ibm_kingston (2026-04-16) saved the full 4×4 density ma
 | A_mid | 124, 125 | 0.00334 | −8° → −60° over 19 μs | −2.73 | −0.0477 | 7.59 | clockwise |
 | B_high | 14, 15 | 0.00131 | +15° → +79° over 41 μs | +1.57 | +0.0274 | 4.36 | counter-clockwise |
 
-The residual Z-detuning is different in sign and magnitude for the two pairs, producing two spirals that wind in opposite directions. Both trajectories still cross |CΨ_com| = 1/4 monotonically in magnitude (same as the 1D analysis documented in the [data README](../../data/ibm_cusp_slowing_april2026/README.md)), but the angle at which each pair crosses the |c| = 1/4 circle is different.
+The residual Z-detuning is different in sign and magnitude for the two pairs, producing two spirals that wind in opposite directions. Both trajectories still cross |CΨ_com| = 1/4 once in magnitude, from above (as in the 1D analysis documented in the [data README](../../data/ibm_cusp_slowing_april2026/README.md)), but the angle at which each pair crosses the |c| = 1/4 circle is different.
 
 ### Full per-delay numbers (from the hardware JSON)
 
@@ -115,7 +115,7 @@ These are site-specific frame-rotation fingerprints. The original real-CΨ analy
 
 F57 says K_dwell = γ · t_dwell = 1.0801·δ for Bell⁺ under pure Z-dephasing. The dwell time is the duration for which |CΨ_com| stays in [1/4 − δ, 1/4 + δ].
 
-Under added Hamiltonian rotation Ω, the 2D trajectory spirals but the RADIAL velocity d|CΨ_com|/dt is unchanged; Ω affects only the angular velocity. Therefore **F57's K_dwell prediction is Ω-invariant**: even in the 2D c-plane picture, the radial dwell time is identical to the 1D case. Measured γ-invariance stays valid with or without rotation.
+Under added Hamiltonian rotation Ω, the 2D trajectory spirals but the RADIAL velocity d|CΨ_com|/dt is unchanged; Ω affects only the angular velocity. Therefore **F57's K_dwell prediction is Ω-invariant**: even in the 2D c-plane picture, the radial dwell time is identical to the 1D case. Rotation leaves the radial dwell, and with it F57's γ-invariance, as it is; the two-pair hardware secants ([CRITICAL_SLOWING_AT_THE_CUSP](CRITICAL_SLOWING_AT_THE_CUSP.md#gamma-invariance-test-f57-core-claim)) do not resolve that invariance.
 
 What changes is the **arc length** the trajectory traces through the dwell-annulus. Straight radial crossing (Ω=0) covers 2δ of arc length. Spiral crossing (Ω>0) covers more. A natural 2D generalization:
 

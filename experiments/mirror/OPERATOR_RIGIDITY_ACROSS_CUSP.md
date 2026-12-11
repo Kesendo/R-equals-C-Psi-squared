@@ -22,10 +22,10 @@
 ## What this is about
 
 The cusp at CΨ = 1/4 is the saddle-node bifurcation where the quantum
-regime gives way to the classical one. At the **state level** it produces
-critical slowing, verified on IBM Kingston hardware (April 16 / April 26):
-the Bell+ trajectory crosses CΨ = 1/4 exactly per F25 with point-by-point
-RMS 0.0097, and K_dwell = γ·t_dwell is γ-invariant within 6%.
+regime gives way to the classical one. At the **state level** the Bell+
+trajectory crosses CΨ = 1/4 per F25 on IBM Kingston hardware, point by point
+with RMS 0.0097 (April 26); the two-pair dwell secants (April 16) do not
+resolve the invariance of K_dwell = γ·t_dwell (CRITICAL_SLOWING_AT_THE_CUSP, Hardware Verification).
 
 At the **operator level**, things look different. The 120-Pauli-pair
 trichotomy 15 truly / 46 soft / 59 hard is N-stable through N=3, 4, 5
@@ -228,7 +228,7 @@ side, slice-stationarity polynomials on the other.
 
 The cusp is a **state-level** phenomenon. CΨ(t) crosses 1/4 with a
 square-root critical slowing; F25 fits hardware data point by point;
-K_dwell is γ-invariant.
+K_dwell is γ-invariant in F57's model.
 
 The cusp is **invisible at the operator level**. The 15/46/59 trichotomy
 is not a coincidence of counts: each Hamiltonian's individual fingerprint

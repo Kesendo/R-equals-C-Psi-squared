@@ -25,7 +25,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// </list>
 ///
 /// <para>Tier consistency: F57 is Tier 1 analytical (CRITICAL_SLOWING_AT_THE_CUSP),
-/// hardware-verified ibm_kingston 2026-04-16. The Pi2-Foundation anchoring is
+/// compared on ibm_kingston 2026-04-16. The Pi2-Foundation anchoring is
 /// algebraic-trivial composition. All four claims Tier1Derived (5 ≥ 5).</para>
 ///
 /// <para>Requires: <see cref="Pi2FamilyRegistration.RegisterPi2Family"/> +

@@ -276,9 +276,9 @@ shape of the approach is the instrument's, which is to say ours.
 
 The last panel anchors it to the hardware: for the ideal Bell+ state under pure Z-dephasing the dwell
 K_dwell = γ·t_dwell = 1.08·δ is γ-invariant, a fixed dose carrying it through the fold no matter how
-bright γ is. Kingston checked it across two pairs at 2.55× different γ and the two agreed to a 6.4%
-spread, with T1 and uneven noise on board and a prefactor near 0.67 rather than 1.08: an approximate
-check of the ideal law, not an exact invariant of the chip. And it ties back to the carrier: the
+bright γ is. Kingston read it on two pairs at 2.55× different calibration γ: the run's two secants,
+0.649 and 0.694, each through two tomographed points, carry 68% shot-noise ranges of about 0.5–1.4 and 0.4–1.4
+and resolve neither the γ-invariance nor the prefactor. And it ties back to the carrier: the
 ideal N = 2 Bell+ coherence never rotates on this trajectory, only the pure decay −γ₀ (4γ in the
 per-qubit convention used further down). The θ that
 goes to 0 at the cusp is the recursion's angle, not this mode's, so here the carrier is undisguised
@@ -476,7 +476,7 @@ what remains open:
 - [F99](ANALYTICAL_FORMULAS.md#f99) / CanonicalTrigAnchor: α = sin²(θ)/2, angle-to-ladder (the marks).
 - [Crossover mirror = √(NinetyDegreeMirror)](proofs/PROOF_CROSSOVER_MIRROR_SQRT_NINETY.md): the operator-axis, derived.
 - [On the Square Root of the Mirror](../reflections/ON_THE_SQUARE_ROOT_OF_THE_MIRROR.md): the S/T-gate reading.
-- [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md): the closed-form recursion K(ε) (asymptotic, with its finite-ε residuals), the Bell+/pure-Z dwell law, and the approximate two-pair Kingston check of it (the interior horizon, hardware).
+- [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md): the closed-form recursion K(ε) (asymptotic, with its finite-ε residuals), the Bell+/pure-Z dwell law, and the two-pair Kingston comparison and what it resolves (the interior horizon, hardware).
 - [CΨ in the Complex Plane](../experiments/crossing/CPSI_COMPLEX_PLANE.md): the 2D spirals, the cusp as a circle |CΨ| = ¼, the Kingston angle-steering (the interior axis in 2D, hardware).
 - [Pair Breaking at the Horizon](../hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md): the cusp ¼ as the fold where the recursion's time stops (the horizon reading, structural).
 - The live Object Manager: `compute/RCPsiSquared.Cli` `inspect` (roots `between`, `mirror`, `flow`, `horizon`, `pi2`, and `--claim`).

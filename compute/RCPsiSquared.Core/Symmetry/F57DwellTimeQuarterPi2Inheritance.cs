@@ -3,7 +3,7 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F57 closed form (Tier 1 analytical, hardware-verified ibm_kingston
+/// <summary>F57 closed form (Tier 1 analytical; compared on ibm_kingston
 /// 2026-04-16):
 ///
 /// <code>
@@ -48,11 +48,11 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Tier1Derived: F57 is Tier 1 analytical (CRITICAL_SLOWING_AT_THE_CUSP §6). The
 /// γ-invariance is exact for the ideal Bell+/pure-Z trajectory the formula models.
-/// The ibm_kingston Heron r2 comparison is approximate and two-pair: K_dwell/δ = 0.6492
-/// (pair A) and 0.6937 (pair B), agreeing to 6.4% despite a 2.55× γ difference, at an
-/// absolute prefactor 0.67 rather than 1.0801. Pair identity and T1 vary with γ (Kingston
-/// has T1 ≈ T2; F57 assumes pure Z-dephasing), so the comparison neither establishes
-/// γ-invariance beyond that model nor isolates the cause of the prefactor gap.
+/// The ibm_kingston Heron r2 comparison is two-pair: K_dwell/δ = 0.6492 (pair A) and 0.6937
+/// (pair B) at a 2.55× ratio of the calibration γ, each a secant through two tomographed
+/// points. Their 68% shot-noise ranges (about 0.5–1.4 and 0.4–1.4, and about 0.5–2.6 for their
+/// ratio; simulations/crossing/k_dwell_hardware_precision.py)
+/// are too wide for the two secants to resolve the γ-invariance or the prefactor.
 /// The Pi2-Foundation anchoring is algebraic-trivial composition.</para>
 ///
 /// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F57 +
@@ -231,7 +231,7 @@ public sealed class F57DwellTimeQuarterPi2Inheritance : Claim, IZ2AxisClaim
             yield return InspectableNode.RealScalar("WindowDoublingFactor (= a_0 = 2)", WindowDoublingFactor);
             yield return InspectableNode.RealScalar("BellPlusKDwellPrefactor (state-specific, NOT Pi2)", BellPlusKDwellPrefactor);
             yield return new InspectableNode("Hardware comparison",
-                summary: "ibm_kingston Heron r2 2026-04-16: K_dwell/δ = 0.6492 (pair A) / 0.6937 (pair B), agreeing to 6.4% despite 2.55× γ difference, at prefactor 0.67 rather than 1.0801; an approximate two-pair check, not a verification of γ-invariance (per data/ibm_cusp_slowing_april2026/)");
+                summary: "ibm_kingston Heron r2 2026-04-16: K_dwell/δ = 0.6492 (pair A) / 0.6937 (pair B), two-point secants whose 68% shot-noise ranges (about 0.5–1.4 and 0.4–1.4, and about 0.5–2.6 for their ratio) are too wide to resolve the γ-invariance or the prefactor (per data/ibm_cusp_slowing_april2026/)");
             yield return InspectableNode.RealScalar("BellPlusW2AtCrossing (= f*²/2)", BellPlusW2AtCrossing);
             yield return new InspectableNode("F58/F59 sibling readings",
                 summary: "F58 even-weight prefactor (2+4·W₂)/(1+6·W₂); F59 two-sector (4/k)·(W₀+W_k)/(W₀+3·W_k); Bell+ enters both with W₀ = 1/2 (frozen diagonal) and W₂ = f*²/2 (light face at the crossing), k = 2");

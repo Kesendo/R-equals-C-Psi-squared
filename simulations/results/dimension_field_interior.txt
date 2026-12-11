@@ -1,23 +1,23 @@
-InteriorHorizonField (recurrence coordinate near ¼, 13 rungs, |ε| 1E-010..0.01)  —  recurrence boundary c=¼: angle θ → 0 from the complex-root side (θ=11.3° at the far rung), the recurrence takes 299807 steps at the nearest two-real-root rung under the fixed stop; a relative stop makes the rescaled count approach a constant, while the Bell+/pure-Z dwell is a separate setup-specific reading.  [live]
+InteriorHorizonField (recurrence coordinate near ¼, 13 rungs, |ε| 1E-010..0.01)  —  recurrence boundary c=¼: the F95 heading (b=½) θ → 0 from the complex-root side (θ=11.3° at the far rung), the recurrence takes 299806 steps at the nearest two-real-root rung under the fixed stop; a relative stop makes the rescaled count approach a constant, while the Bell+/pure-Z dwell is a separate setup-specific reading. A structural horizon, not a gravitational one.  [live]
 ├── the marks (the contract)  —  c=¼ is the recurrence's double-root value and θ=0; c=½ is an angle anchor with θ=45°. These are scalar coordinates, not state-regime labels.  [stored]
-├── the positive-b quadratic angle (θ → 0 at the boundary)  —  θ = arctan(√(4·c−1)): 11.3° at c=0.26 down to 0° at the recurrence boundary. This labels the complex-root coordinate of that quadratic.  [stored]  [curve[14]]
+├── the F95 heading at b = ½ (θ → 0 at the double root)  —  θ = arctan(√(4·c−1)) = F95's θ(c; ½) of z²−z+c: 11.3° at c=0.26 down to 0° at the double root ¼. The angle of the recurrence's complex root pair.  [stored]  [curve[14]]
 │       11.31 ┤             █
 │             │             █
 │             │            ▃█
 │             │           ▁██
 │           0 ┤        ▁▂▄███
 │             └ c (complex-root side) 0.25 .. 0.26
-├── the recurrence at the double-root boundary (live)  —  u → u²+c run live: 299807 steps at the nearest rung under the fixed stopping rule as c → ¼⁻. Rescaled K=3; the finite-ε asymptotic gives 3.  [stored]  [curve[13]]
-│       299807 ┤█
+├── the recurrence at the double-root boundary (live)  —  u → u²+c run live: 299806 steps at the nearest rung under the fixed stopping rule as c → ¼⁻. Rescaled K=3; the finite-ε asymptotic gives 3.  [stored]  [curve[13]]
+│       299806 ┤█
 │              │█
 │              │█▇
 │              │██▅
-│          107 ┤███▇▄▂▁▁
+│          106 ┤███▇▄▂▁▁
 │              └ c (two-real-root side) 0.25 .. 0.24
-├── the slowing is ours (relative stop flattens onto ½·ln(4/k))  —  rescaled K with a relative stop tol=k·ε tends to ½·ln(4/k)=4.147 as ε → 0, reading 4.147 at the nearest rung |ε|=1E-010 and drifting to 3.4 at |ε|=1E-002, where ε is no longer small; the absolute-tol K drifts across the whole ladder (3 to 10.7). This control separates the stopping-rule contribution from the recurrence boundary.  [stored]
+├── the slowing is ours (relative stop flattens onto ½·ln(4/k))  —  rescaled K with a relative stop tol=k·ε tends to ½·ln(4/k)=4.147 as ε → 0, reading 4.147 at the nearest rung |ε|=1E-010 and drifting to 3.3 at |ε|=1E-002, where ε is no longer small; the absolute-tol K drifts across the whole ladder (3 to 10.6). This control separates the stopping-rule contribution from the recurrence boundary.  [stored]
 │   ├── K with absolute tol (drifts)  —  the rescaled iteration count under a fixed tolerance  [stored]  [curve[13]]
-│   │       10.722 ┤         ▃▆██
-│   │              │       ▄▇████
+│   │       10.676 ┤         ▃▆██
+│   │              │       ▄█████
 │   │              │     ▄███████
 │   │              │   ▄█████████
 │   │        2.998 ┤ ▄███████████
@@ -27,12 +27,12 @@ InteriorHorizonField (recurrence coordinate near ¼, 13 rungs, |ε| 1E-010..0.01
 │                 │██████████▆
 │                 │███████████▆
 │                 │████████████
-│             3.4 ┤████████████
+│             3.3 ┤████████████
 │                 └ |ε| 0 .. 0.01
-└── the named Bell+/pure-Z dwell and hardware comparison  —  K_dwell = γ·t_dwell = 1.080088·δ (F57) for the ideal Bell+/pure-Z trajectory. Saved Kingston rows report finite crossings and compare two pairs at 2.55× different fitted γ; their 6.4% agreement at prefactor 0.67 rather than 1.0801 does not isolate the cause of the gap. Neither the scalar crossing nor that association identifies a recurrence root with a Liouvillian mode.  [stored]  [curve[41]]
-        0.333 ┤█▆▄▃▁                                    
-              │█████▇▆▅▃▂                               
-              │███████████▇▆▅▄▂▁                        
-              │██████████████████▇▆▅▅▄▃▂▁▁              
-        0.119 ┤████████████████████████████▇▆▆▅▄▄▃▃▂▂▁  
+└── the named Bell+/pure-Z dwell and hardware comparison  —  K_dwell = γ·t_dwell = 1.080088·δ (F57) for the ideal Bell+/pure-Z trajectory. On IBM Kingston, f25_cusp_trajectory reproduces the F25 crossing point by point (19 delay points, RMS residual 0.0097 against the in-situ γ fit); f57_kdwell_gamma_invariance compares two pairs at a 2.55× ratio of the calibration γ: their two-point secants (0.649, 0.694) carry 68% shot-noise ranges of about 0.5–1.4 and 0.4–1.4, too wide to resolve the γ-invariance or the prefactor. Neither the scalar crossing nor that association identifies a recurrence root with a Liouvillian mode.  [stored]  [curve[41]]
+        0.333 ┤█▆▄▃▁
+              │█████▇▆▅▃▂
+              │███████████▇▆▅▄▂▁
+              │██████████████████▇▆▅▅▄▃▂▁▁
+        0.119 ┤████████████████████████████▇▆▆▅▄▄▃▃▂▂▁
               └ t 0 .. 0.299

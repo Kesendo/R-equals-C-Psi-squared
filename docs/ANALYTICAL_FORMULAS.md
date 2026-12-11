@@ -2214,12 +2214,13 @@ dwell estimate once the actual crossing derivative is known; no universal
 `γ`-invariance follows.
 **Replaces:** trajectory integration for dwell-time estimation.
 **Hardware comparison:** ibm_kingston (Heron r2), 2026-04-16. Two Bell+
-pairs with a 2.55x fitted-gamma ratio give `K_dwell/delta=0.649` and `0.694`
-(6.4% spread) and an absolute prefactor about 0.67 rather than the ideal
-pure-Z value 1.08. Because pair identity, T1 and other device properties vary
-with gamma, this is an approximate finite comparison, not verification of
-universal gamma-invariance or isolation of the discrepancy's cause. Both
-reconstructed trajectories cross `CΨ=1/4` monotonically in the sampled runs.
+pairs at a 2.55× ratio of the calibration γ = 1/(2·T2_min) give
+`K_dwell/δ = 0.649` and `0.694`, each a secant through two tomographed
+points. Their 68% shot-noise ranges (about 0.5–1.4 and 0.4–1.4, and about
+0.5–2.6 for their ratio,
+[`k_dwell_hardware_precision.py`](../simulations/crossing/k_dwell_hardware_precision.py))
+are too wide for the two secants to resolve the γ-invariance or the prefactor. Both reconstructed
+trajectories cross `CΨ=1/4` once, from above, in the sampled runs.
 **Data:** [data/ibm_cusp_slowing_april2026/](../data/ibm_cusp_slowing_april2026/README.md) (full JSON, PNG, and reanalysis scripts).
 **Related:** [CΨ in the Complex Plane](../experiments/crossing/CPSI_COMPLEX_PLANE.md) (the saved density matrices additionally reveal a 2D-spiral structure in the complex c-plane, extending the 1D real-axis picture of BOUNDARY_NAVIGATION).
 **Source:** [Critical Slowing at the Cusp](../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Section 6)

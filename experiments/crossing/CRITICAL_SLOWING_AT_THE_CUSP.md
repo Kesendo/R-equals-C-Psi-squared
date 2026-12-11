@@ -27,7 +27,7 @@ anchors April 16 + April 26, Kingston)
 [critical_slowing_mandelbrot_overlay.py](../../simulations/crossing/critical_slowing_mandelbrot_overlay.py)
 
 *Hardware (April 16 + April 26):*
-`ibm_quantum_tomography/run_cusp_slowing.py` (April 16, two-pair γ-invariance test) and `ibm_quantum_tomography/run_cusp_precision.py` (April 26, single-pair dense sampling), both external to this repo, in the IBM tomography directory. Plot scripts that read those runs and live here: [plot_cusp_precision.py](../../simulations/plot_cusp_precision.py), [plot_cusp_mandelbrot_hardware.py](../../simulations/plot_cusp_mandelbrot_hardware.py).
+`ibm_quantum_tomography/run_cusp_slowing.py` (April 16, two-pair γ-invariance test) and `ibm_quantum_tomography/run_cusp_precision.py` (April 26, single-pair dense sampling), both external to this repo, in the IBM tomography directory. Plot scripts that read those runs and live here: [plot_cusp_precision.py](../../simulations/plot_cusp_precision.py), [plot_cusp_mandelbrot_hardware.py](../../simulations/plot_cusp_mandelbrot_hardware.py). What the April-16 run resolves, and what T1 does to the dwell: [k_dwell_hardware_precision.py](../../simulations/crossing/k_dwell_hardware_precision.py).
 
 ---
 
@@ -407,11 +407,12 @@ timescale or critical slowing of the physical state.
 
 ### Hardware observation (April 16, 2026)
 
-Two Kingston Bell+ pairs with a 2.55× fitted-γ ratio gave `K_dwell/δ=0.649`
-and `0.694`, a 6.4% spread. This is an approximate two-pair hardware check
-with T1, heterogeneous noise, and a prefactor about 0.67 rather than the
-pure-Z prediction 1.0801. It does not establish exact γ-invariance beyond the
-ideal trajectory.
+Two Kingston Bell+ pairs whose calibration γ differ by 2.55× gave
+`K_dwell/δ=0.649` and `0.694`. Each value is a secant through the two
+tomographed points around `CΨ=1/4`; at 2048 shots per basis their 68%
+shot-noise ranges run from about 0.5 to 1.4 and 0.4 to 1.4, so the two
+secants resolve neither the γ-invariance nor the prefactor (numbers, and what
+T1 does, in the [hardware section](#gamma-invariance-test-f57-core-claim)).
 
 Data: [data/ibm_cusp_slowing_april2026/](../../data/ibm_cusp_slowing_april2026/README.md).
 Writeup: the 2D c-plane extension of this result is in [CΨ in the Complex Plane](CPSI_COMPLEX_PLANE.md) (the spirals visible in the saved density matrices).
@@ -472,13 +473,10 @@ thread). Both records stand as measured.
 **What this confirms (and what it doesn't):**
 - Confirms: the F25 closed form is the right *functional shape* for the hardware trajectory, point-by-point, within shot noise.
 - Confirms: γ extracted from the trajectory itself (in-situ) is the right input for the framework's predictions, not the T2-echo calibration value.
-- Does not confirm: that γ-invariance of K_dwell holds on a single pair (this run used one pair). The April-16 two-pair γ-invariance result remains the only direct test of that claim.
+- Does not confirm: that γ-invariance of K_dwell holds on a single pair (this run used one pair). The April-16 two-pair comparison is the only direct comparison; what it resolves is in the [hardware section](#gamma-invariance-test-f57-core-claim).
 - Does not confirm: the discrete iteration-count law of Sections 1-4
-  (hardware only probes the continuous F25 trajectory and, on April 16,
-  the dwell γ-invariance), nor the absolute prefactor 1.0801 (April 16
-  measured ~0.67, attributed to T1 amplitude damping steepening the
-  slope; the invariance, not the absolute value, is the hardware-tested
-  claim).
+  (hardware probes only the continuous F25 trajectory), nor the
+  absolute prefactor 1.0801 (see the [hardware section](#gamma-invariance-test-f57-core-claim)).
 
 Pipeline: `ibm_quantum_tomography/run_cusp_precision.py` (Kingston-anchored, accepts `--pair` and `--gamma-override`; lives in the external IBM tomography repo). Plot script in this repo: [`plot_cusp_precision.py`](../../simulations/plot_cusp_precision.py). Hardware JSON: `cusp_precision_ibm_kingston_20260426_115939.json` in the IBM tomography `results/` folder. Job ID: `d7mu36lqrg3c738lnda0`.
 
@@ -571,7 +569,7 @@ Two qubit pairs with contrasting T2, chosen from live Kingston calibration:
 
 ### Hardware trajectories
 
-Both Bell+ pairs cross CΨ = 1/4 monotonically from above:
+Both Bell+ pairs cross CΨ = 1/4 once, from above:
 
 **Pair A** (gamma = 0.00334/us): Crossing between t = 9.46 us (CΨ = 0.268, above) and t = 12.16 us (CΨ = 0.240, below). Interpolated t_cross = 11.2 us (Aer prediction: 12.7 us, 12% later).
 
@@ -596,26 +594,60 @@ K_dwell(delta) = gamma * 2*delta / |slope_at_crossing|, with delta = 0.04:
 
 (slope and t_dwell cells from the committed JSON's unrounded values.)
 
-**Two-pair spread: 6.4%** (1 − A/B on the JSON fit values
-0.6492/0.6937; historically quoted as 6.3%, a figure no standard
-definition of the spread reproduces exactly) despite 2.55x gamma
-difference. F57 predicts exact gamma-independence only for its pure-Z Bell+
-model; this hardware comparison contains additional channels and heterogeneity.
+**Two-pair spread: 6.4%** (1 − A/B on the JSON values 0.6492/0.6937) at a
+2.55× ratio of the calibration γ = 1/(2·T2_min). Each value is a secant
+through the two tomographed points around the crossing (A: 9.46 → 12.16 μs,
+B: 20.42 → 26.26 μs), each at 2048 shots per basis. A parametric bootstrap of
+that tomography from the stored states, with the pair of delays held fixed
+([`k_dwell_hardware_precision.py`](../../simulations/crossing/k_dwell_hardware_precision.py),
+2000 draws, linear inversion), puts the 68% range of K_dwell/δ at about 0.5–1.4
+for pair A and 0.4–1.4 for pair B, and of their
+ratio at about 0.5–2.6, more than a factor five; projecting each draw onto the
+positive states widens the upper ends to about 1.6, 1.5 and 3. The run's two
+secants resolve neither the γ-invariance nor the prefactor. What the six delays
+of each pair hold beyond the two the secants use is open: a straight line through
+them moves with its end points, and both hardware curves bend away from F25's
+shape at the calibration γ (the script's section 2b).
 
-**Absolute prefactor:** 0.67 vs F57 pure-Z-dephasing prediction 1.0801. T1
-amplitude damping is a plausible contributor to the gap, but this comparison
-does not isolate its cause. The 6.4% agreement is not a model-independent
-invariance theorem.
+**The run's γ.** The run takes γ from the shorter T2 of each pair, while the
+Bell coherence decays at the mean of the two qubits' rates; with the pairs'
+calibration T2, F57's own pure-dephasing model therefore reads 1.46 (A) and
+1.26 (B) at the tangent in the run's units, a ratio of 1.15 where the ideal is
+1, and 1.21 and 0.97, a ratio of 1.25, with the calibration T1 as well. The
+convention raises the expected value by 35% (A) and 17% (B), and T1 lowers it by
+17% and 23%.
+
+**What T1 does to the prefactor.** On the letters of the
+[letter cube](../../docs/THE_ONE_SQUARE.md) (§7–§9: a Pauli string's height is
+the rate the dissipator charges it, an arrow an entry of the generator that
+carries one letter into another), amplitude damping at γ₁ = 1/T1 damps X and Y at γ₁/2 per site, a share
+already inside T2 and so inside γ = 1/(2·T2); it damps Z at γ₁ and carries the
+arrow I → Z. On this state, whose strings sit on the two edges of the cube
+(II, ZI, IZ, ZZ, where ket and bra agree, and XX, YY, where they disagree on
+both sites), those two act only on the populations, ⟨Z_i⟩ = 1 − e and
+⟨Z₁Z₂⟩ = 1 − 2e + 2e² with e = e^(−γ₁t): the coherence keeps the T2 clock, and
+T1 enters CΨ only through the purity. With equal rates on both sites this gives
+CΨ = f·(1 + 2a² + z² + 2f²)/12, f = e^(−4γt), a = ⟨Z_i⟩, z = ⟨Z₁Z₂⟩, which the
+Lindblad generator reproduces to 3·10⁻¹⁶, and to first order
+K_dwell/δ = 1.0801/(1 + 0.187·γ₁/γ). At fixed T2, T1 lowers the prefactor: the
+draining purity steepens the curve at the crossing and brings the crossing
+earlier, where F25 is steeper too. In the closed form the drop is 13% at
+γ₁/γ = 1 and 21% at 2. This is the equal-rate law, not these pairs' prediction
+(that is the paragraph above). The secants' noise is larger than
+either effect, and the stored states differ from the model from the first delay
+on: purity 0.83 and 0.85 where the calibration T1 and T2 alone leave 0.95 and
+0.94, and on pair A coherence in cells one bit apart, which a Bell state under
+this noise never holds (an l1 of 0.20 in those cells at the first delay, where
+shot noise alone stays below 0.12 in 99% of draws).
 
 ### What this confirms
 
 1. **The reconstructed Bell+ trajectories cross `CΨ=1/4`.** In these two
-   runs they cross monotonically at times consistent with the fitted
-   calibration model. The scalar level is not thereby a universal physical
+   runs each crosses once, from above. The scalar level is not thereby a universal physical
    boundary for arbitrary states and channels.
 
-2. **The two hardware values agree within 6.4%.** This is an approximate
-   finite comparison, not an exact confirmation that `K` is a universal
+2. **The two secants differ by 6.4%, inside their shot-noise ranges.** They do
+   not resolve the γ-invariance, and it does not make `K` a universal
    absorbed dose across real-world noise profiles.
 
 3. **The stated Aer noise model is 12% too slow in these two runs.** Its use of T2_echo rather than free-evolution T2* is consistent with the sign and scale and is a plausible contributor, but this comparison does not isolate the cause.

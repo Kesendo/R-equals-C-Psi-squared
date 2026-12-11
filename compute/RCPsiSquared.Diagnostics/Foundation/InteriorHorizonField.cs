@@ -160,7 +160,7 @@ public sealed class InteriorHorizonField : IInspectable
                 displayName: "the named Bell+/pure-Z dwell and hardware comparison",
                 summary: $"K_dwell = γ·t_dwell = {InteriorHorizon.BellPlusDwellPrefactor}·δ (F57) for the ideal Bell+/pure-Z trajectory. " +
                          "On IBM Kingston, f25_cusp_trajectory reproduces the F25 crossing point by point (19 delay points, RMS residual 0.0097 against the in-situ γ fit); " +
-                         "f57_kdwell_gamma_invariance compares two pairs at 2.55× different fitted γ, their 6.4% agreement at prefactor 0.67 rather than 1.0801 not isolating the cause of the gap. " +
+                         "f57_kdwell_gamma_invariance compares two pairs at a 2.55× ratio of the calibration γ: their two-point secants (0.649, 0.694) carry 68% shot-noise ranges of about 0.5–1.4 and 0.4–1.4, too wide to resolve the γ-invariance or the prefactor. " +
                          "Neither the scalar crossing nor that association identifies a recurrence root with a Liouvillian mode.",
                 payload: new InspectablePayload.Curve("Bell+/pure-Z scalar trajectory", tGrid, trajectory, "t", "CΨ (passes ¼)"));
         }
