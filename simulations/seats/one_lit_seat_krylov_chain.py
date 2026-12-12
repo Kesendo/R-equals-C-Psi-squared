@@ -69,8 +69,10 @@ the smallest deviation of any other mode, over every R1 count):
   R3  At odd m the Krylov chain's line count at the three rates.
   R4  Crossings at isolated rates: the seat 2 of five (m = 3) at gamma = 1,
       where a one-body loss equals gamma (the pure-loss polynomial vanishes at
-      y = 1 exactly), against 0.99 and 1.01; the seat 0 of four at
-      gamma^4 + gamma^2 = 1, after a pair has broken, by component.
+      y = 1 exactly), against 0.99 and 1.01; the end seat of three (m = 3) at
+      gamma = sqrt 2, against 1.40 and 1.43, and the blocks holding its modes;
+      the seat 0 of four at gamma^4 + gamma^2 = 1, after a pair has broken, by
+      component.
   R5  The rate 0 and the kernel: the count of modes with Re(lambda) = 0 against
       4^b (m + 1), and the kernel against (m + 1) times the fillings of the
       blind modes whose frequency shift vanishes, uniform chain, gamma = 0.3.
@@ -640,6 +642,14 @@ def main():
     q = sp.Poly(sum(x * y ** (len(c) - 1 - k) for k, x in enumerate(c)), y)
     log(f"  N=5 B=2 (m=3): the pure-loss polynomial at gamma = 1 is {sp.factor(q.as_expr())}; its value at y = 1: {q.eval(1)}")
     log(f"  line count at gamma 0.99, 1, 1.01: {[line_count(5, [(k, k + 1, 1.0) for k in range(4)], 2, g) for g in (0.99, 1.0, 1.01)]}")
+    r2 = float(np.sqrt(2))
+    u3 = [(0, 1, 1.0), (1, 2, 1.0)]
+    H3 = hamiltonian(3, u3)
+    blocks = [(p, q) for p in range(4) for q in range(4)
+              if np.sum(np.abs(np.linalg.eigvals(-1j * block_L(H3, 3, 0, r2, p, q)[0] + block_L(H3, 3, 0, r2, p, q)[1]).real + r2)
+                        < TOL * r2)]
+    log(f"  N=3 B=0 (m=3, the end seat): line count at gamma 1.40, sqrt 2, 1.43:"
+        f" {[line_count(3, u3, 0, g) for g in (1.40, r2, 1.43)]}; the blocks holding them at sqrt 2: {blocks}")
     gx = float(np.sqrt((np.sqrt(5) - 1) / 2))
     comps = component_counts(4, [(k, k + 1, 1.0) for k in range(3)], 0, gx)
     split = {c: (blocks, sorted(set(hits))) for c, (blocks, hits, _, _) in sorted(comps.items()) if max(hits)}

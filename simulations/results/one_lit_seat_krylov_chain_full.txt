@@ -275,6 +275,7 @@ R3 odd m: the Krylov chain's line count at gamma 0.1, 0.3, 0.7:
 R4 crossings at isolated rates (a mode of a component with unequal spins passing the line):
   N=5 B=2 (m=3): the pure-loss polynomial at gamma = 1 is (y - 1)*(y**2 + 1)*(y**2 - y + 2); its value at y = 1: 0
   line count at gamma 0.99, 1, 1.01: [0, 192, 0]
+  N=3 B=0 (m=3, the end seat): line count at gamma 1.40, sqrt 2, 1.43: [0, 8, 0]; the blocks holding them at sqrt 2: [(1, 1), (1, 2), (2, 1), (2, 2)]
   N=4 B=0 at gamma^4 + gamma^2 = 1 (gamma = 0.786151): self-partners 2, line count 36, by component {(0.0, 0.0): (1, [4]), (0.5, 0.5): (4, [4]), (0.5, 1.5): (8, [1]), (1.5, 0.5): (8, [1])}
 
 R6 near misses at odd m: in the pinned blocks the distance of a mode from the line is |a sum of
