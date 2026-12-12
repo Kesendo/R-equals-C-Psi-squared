@@ -112,7 +112,8 @@ derived part 4^b * 2^(m/2) * (m/2+1)^2 (even m, no pair broken), at gamma 0.1, 0
   the chain 3, 4, 5, 4 at seat 1, whose Krylov chain 5, 4, 5 the typed witness counts exactly,
   at gamma 1, 2, 3:
   N=5 J=[3, 4, 5, 4] B=1: Krylov couplings [5.0, 4.0, 5.0]  chain [304, 304, 288]  Krylov [76, 76, 72]  equal
-  the chain 1, 2, 3 at its two ends, gamma 1, 2: seat 0 [20, 0], seat 3 [76, 60]
+  the chain 1, 2, 3 at its two ends, gamma 1, 2: seat 0 [20, 0], seat 3 [76, 60]; the nearest mode off the line, absolute: ['2.17e-03', '1.01e+00', '2.89e-02', '4.26e-09']
+  its pure-loss polynomial at seat 3, gamma 2: (y - 1)**2*(y**2 - 2*y + 9)
   the window over these two integer chains: 5.3e-14 on the line, 2.1e-09 the nearest other
   (where this window closes the double-precision count is not to be trusted; the typed exact counter,
   OneLitSeatKrylovChainClaimTests, pins the counts of the chain 1, 2, 3)
@@ -289,10 +290,10 @@ R6 near misses at odd m: in the pinned blocks the distance of a mode from the li
 
 R7 near misses at even m, outside the pinned blocks: seat 1 of five (m = 4, blind 1), the whole
   Krylov chain; the nearest mode off the line, |Re(lambda) + gamma|, and the chain's threshold count:
-  gamma 0.1: nearest off the line 2.921e-06, chain count 4 x 76 = 304
-  gamma 0.05: nearest off the line 9.118e-08, chain count 4 x 76 = 304
-  gamma 0.025: nearest off the line 2.849e-09, chain count 4 x 76 = 304
-  gamma 0.0125: nearest off the line 9.767e-07, chain count 4 x 82 = 328
+  gamma 0.1: the nearest mode the threshold leaves off the line 2.921e-06, chain count 4 x 76 = 304
+  gamma 0.05: the nearest mode the threshold leaves off the line 9.118e-08, chain count 4 x 76 = 304
+  gamma 0.025: the nearest mode the threshold leaves off the line 2.849e-09, chain count 4 x 76 = 304
+  gamma 0.0125: the nearest mode the threshold leaves off the line 9.767e-07, chain count 4 x 82 = 328
 
 R5 the rate 0 (F66's pole; by F1 the same at 2 gamma) and the kernel, uniform chain, gamma 0.3:
   modes with Re(lambda) = 0 against 4^b (m + 1); the kernel against (m + 1) times the fillings

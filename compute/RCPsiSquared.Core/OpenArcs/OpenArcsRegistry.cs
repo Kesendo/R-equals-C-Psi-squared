@@ -10004,7 +10004,7 @@ public static class OpenArcsRegistry
                 "odd m, whether modes reach the line only at isolated rates (the pinned blocks' near misses fall like " +
                 "γ^m at the end seats read and like γ³ at seat 2 of seven, and outside the pinned blocks at even m too, like γ⁵ at " +
                 "seat 1 of five; their law). Several lit seats, whose Krylov space is no " +
-                "longer a chain lit at one end. The count at rate 0, 4^blind·(m + 1), is derived on the page; its " +
+                "longer a chain lit at one end. The ring, where the pinned blocks are free fermions with the wrap sign. The count at rate 0, 4^blind·(m + 1), is derived on the page; its " +
                 "Lie-algebra premise is gated in the Python gate and not recomputed by the witness.",
             Status: OpenArcStatus.Open),
     };
