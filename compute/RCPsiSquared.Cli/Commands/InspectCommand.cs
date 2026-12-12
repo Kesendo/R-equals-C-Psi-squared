@@ -1313,7 +1313,11 @@ public static class InspectCommand
             "the spin-3/2 matrices (22 dipolar strings, the eight √3 ones exactly those anticommuting with Q = ZZ₁ZZ₂), recomputing at " +
             "inspect time the lemma S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂) for the Ising coupling and both truncations (the √3 strings at a " +
             "rational stand-in c breaking it), the ladder (every bright-set block palindromic about its own rung and no neighbour, the " +
-            "equal truncation moving brightness), the full coupling's global break at J₀ = 0 at √3 itself (a diagonal similarity makes " +
+            "equal truncation moving brightness), the explicit sharp spaces E₁ and E₂ built from strings and gated against every " +
+            "parameter piece of L, a shared gradient (the price identity with an operator price, the conserved sign pattern and what " +
+            "breaks it), the resonance q = d where U₁ ≠ K₁, the parameter-free steps of the proof that K₂ = U₂ (and, for the pairing " +
+            "where J₁ = J₂ = 0, that the dissipator is then the rung on every cell), " +
+            "the full coupling's global break at J₀ = 0 at √3 itself (a diagonal similarity makes " +
             "the generator rational) by F158's two kernel dimensions and by the characteristic polynomial, and as readings the exact " +
             "dimensions of the sharp subspaces K_m and U_m; the same generator built a second way, cell by cell through Core's " +
             "CoupledSpinCells as each child below builds it, meeting it in every entry after a diagonal similarity (the top-orders " +

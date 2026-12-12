@@ -111,7 +111,7 @@ The **structurally-invariant** content lives in Q = J/γ₀:
 - At F86 peak (Q=1.5): 1/γ₀ = 1.5 H-rotations
 - At Q_EP/g_eff=1 (Q=2): 1/γ₀ = 2 H-rotations
 
-**Caveat on the Propagate cockpit default**: `compute/RCPsiSquared.Propagate/Program.cs:1254` sets `J = 1.0`, which gives Q = J/γ₀ = 20; this is the *original deep-quantum baseline from before the framework Q-band structure was identified*, NOT a framework anchor. The `wave_breaking_q_anchor_scan.py` script explicitly labels Q=20 as "Deep-quantum (J=1, original default)". When this default is used, the hop phase turns through 20 H-rotations (radians) per γ₀-tick, far outside the [0.2, 2.0] framework-anchor range. Any analysis at J=1 should explicitly note it's outside the framework's Q-band structure.
+**Caveat on the Propagate cockpit default**: `RunCockpitScaling` in `compute/RCPsiSquared.Propagate/Program.cs` sets `J = 1.0`, which gives Q = J/γ₀ = 20; this is the *original deep-quantum baseline from before the framework Q-band structure was identified*, NOT a framework anchor. The `wave_breaking_q_anchor_scan.py` script explicitly labels Q=20 as "Deep-quantum (J=1, original default)". When this default is used, the hop phase turns through 20 H-rotations (radians) per γ₀-tick, far outside the [0.2, 2.0] framework-anchor range. Any analysis at J=1 should explicitly note it's outside the framework's Q-band structure.
 
 The "20" in the C# headers (`t=20` in F73, `tMax=20` in cockpit, `tMax = 1/γ₀` in InspectCommand) refers to **one γ₀-period in absolute sim-units**; that's invariant under J choice. What is NOT invariant: the H-rotation count packed into that γ₀-period, which is Q.
 
@@ -121,18 +121,17 @@ The "20" shows up explicitly in three canonical C# sites:
    > N=5, γ₀=0.05, **t=20**: closure = (1/2)·exp(−4·0.05·20) = 9.157819·10⁻³
    The verification anchors at exactly 4 dyadic-ladder dimensionless units (a_{−1} = 4 × γ₀·t = 4×1 = 4).
 
-2. **Propagate cockpit default** ([`compute/RCPsiSquared.Propagate/Program.cs:1254`](../compute/RCPsiSquared.Propagate/Program.cs)):
+2. **Propagate cockpit default** ([`compute/RCPsiSquared.Propagate/Program.cs`](../compute/RCPsiSquared.Propagate/Program.cs), `RunCockpitScaling`):
    ```csharp
    double gamma = 0.05, J = 1.0, tMax = 20.0, dt = 0.05, sample = 0.1;
    ```
    Default simulation runs for exactly one γ₀-tick.
 
-3. **InspectCommand t-max** ([`compute/RCPsiSquared.Cli/Commands/InspectCommand.cs:441`](../compute/RCPsiSquared.Cli/Commands/InspectCommand.cs)):
+3. **InspectCommand t-max** ([`compute/RCPsiSquared.Cli/Commands/InspectCommand.cs`](../compute/RCPsiSquared.Cli/Commands/InspectCommand.cs), `BuildC2CpsiRoot`):
    ```csharp
-   // t_max = 4·t_peak = 1/γ₀, t-points = 41
    double tMax = p.OptionalDouble("t-max") ?? (1.0 / block.GammaZero);
    ```
-   Inspect mode auto-scales tMax = 1/γ₀ (= 20 at γ₀=0.05).
+   Inspect mode auto-scales tMax = 1/γ₀ (= 20 at γ₀=0.05); the method's summary gives the defaults as "t_max = 4·t_peak = 1/γ₀, t-points = 41".
 
 The γ₀=0.05 convention is documented as substrate-invariant in [`UniversalCarrierClaim.cs:99`](../compute/RCPsiSquared.Core/Symmetry/UniversalCarrierClaim.cs): "ResonanceScanTests.ClassPeaks_AreGammaZeroInvariant: γ₀ ∈ {0.025, 0.05, 0.10} give the same class Q-values (to 1e-10); structural slot is substrate-invariant. IBM hardware (T2* ~ 100μs → γ = 1/(2·T2*) ~ 5·10³ Hz) different physical value, identical role." 0.05 was chosen as a convenient round number, not a physical constant.
 

@@ -11846,7 +11846,8 @@ only in the numerical-range bound, which holds for every Hermitian H; not in the
 beyond I = 6 on resonance and at every I ≥ 2 with a splitting off resonance, outside the region
 where the numerical-range bound decides (at I = 2 to 6 a segment of J₀ on 32 of the sixty planes
 with J₂/J₁ > 0, nothing on the other 28); at spin 1 with a splitting, outside the bound's
-cone, which offsets ω ≠ 0 could give a centre; the identity c₁ = mean of the
+cone, which offsets ω ≠ 0 could give a centre, and whether a weaker, block-wise mirror
+survives there; the identity c₁ = mean of the
 longitudinal rates against measured sodium relaxation beyond two agarose data sets
 whose published fits break it from opposite sides ([Sodium in Agarose, Layer by Layer](../experiments/nmr/SODIUM_IN_AGAROSE_LAYER_BY_LAYER.md),
 [One Sodium Pool or More](../experiments/nmr/SODIUM_ONE_POOL_OR_MORE.md)) and one tomographic data set
@@ -11857,7 +11858,7 @@ K_m for equal splittings beyond three nuclei, and for opposite splittings; at th
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
 of order 3n − 2; the top orders at other spins, and both factorizations of
 spins 3/2 at a finite temperature;
-whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form.
+whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.
 **Source:** [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md);

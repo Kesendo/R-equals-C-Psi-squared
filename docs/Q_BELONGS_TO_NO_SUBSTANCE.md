@@ -39,7 +39,7 @@ circular by construction. `docs/` itself returned
 [`THE_GENESIS_OF_AN_OSCILLATION.md`](THE_GENESIS_OF_AN_OSCILLATION.md) `:49`,
 a section headed "Q is the scale, exactly", and two more an earlier draft of
 this sweep missed although the same session was repairing their index entries:
-[`Q_REGIME_ANCHORS.md`](Q_REGIME_ANCHORS.md) `:98-107`, a section headed
+[`Q_REGIME_ANCHORS.md`](Q_REGIME_ANCHORS.md), a section headed
 "γ₀ as time-tick", and
 [`THE_ATMOSPHERE_AND_THE_CANCELLED_FORMULAS.md`](THE_ATMOSPHERE_AND_THE_CANCELLED_FORMULAS.md)
 `:75`, "γ₀-independent by the very definition of γ₀ being the carrier: the
@@ -48,9 +48,7 @@ uniform part cancels in any ratio". `hypotheses/` returned
 scale always cancels; only Q shows from within) and
 [`Q_AS_THE_EXCHANGE_RATE.md`](../hypotheses/Q_AS_THE_EXCHANGE_RATE.md) `:16`,
 whose primary clause is object 1 exactly ("how many H-clock ticks correspond to
-one γ₀-clock tick"); only its "equivalently" restatement in **periods** is loose,
-and its own table at `:29-37` lists the count as Q, so the looseness is in the
-word and not in the number. The same wording sits at `Q_REGIME_ANCHORS.md:107`. `reflections/` returned
+one γ₀-clock tick"). `reflections/` returned
 [`ON_HOW_GAMMA_BECAME_THE_TICK.md`](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md),
 where one tick = 1/γ₀.
 
@@ -107,7 +105,7 @@ their ratio:
 `ANALYTICAL_FORMULAS.md:2883`.) At fixed Q every eigenvalue is proportional to
 γ₀: γ₀ sets the physical time and energy scale, while the rescaled spectral
 shape and dimensionless dynamics are Q-controlled. At fixed J, changing γ₀
-also moves Q and reshapes L₁(Q). So `docs/Q_REGIME_ANCHORS.md:136` is stating a
+also moves Q and reshapes L₁(Q). So `docs/Q_REGIME_ANCHORS.md` is stating a
 property of a unit when it says γ₀ = 0.05 "was chosen as a convenient round
 number, not a physical constant".
 
@@ -392,11 +390,12 @@ not.
   orders of magnitude below it, and both are that substrate's J. Choosing
   between them is choosing the reading, not resolving an ambiguity. This is the
   substance of the opening claim.
-- **The shipped defaults read at Q = 20.** `Propagate/Program.cs:1254` and
-  `framework/chain_system.py:75` both default to J = 1.0 at γ₀ = 0.05.
-  `Q_REGIME_ANCHORS.md:113` names this the pre-Q-band baseline and not a
-  framework anchor. The illustrative repository point is J = 0.075, Q = 1.5;
-  it is not a hardware calibration.
+- **The shipped defaults read at Q = 20.** `Propagate/Program.cs` (the
+  cockpit's `RunCockpitScaling`) and `framework/chain_system.py:75` both default
+  to J = 1.0 at γ₀ = 0.05. `Q_REGIME_ANCHORS.md`'s caveat on the Propagate
+  cockpit default names this the pre-Q-band baseline and not a framework anchor.
+  The illustrative repository point is J = 0.075, Q = 1.5; it is not a hardware
+  calibration.
 
 ## Related
 
