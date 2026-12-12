@@ -1,0 +1,324 @@
+One lit seat: the light sees the seat's Krylov chain
+====================================================
+
+K1 Lanczos from e_B, exact: zero diagonal, and the length against F157
+    N=3 B=0: squared couplings ['1', '1']
+    N=3 B=1: squared couplings ['2']
+  N=3: m by seat [3, 2, 3]
+  N=4: m by seat [4, 4, 4, 4]
+    N=5 B=0: squared couplings ['1', '1', '1', '1']
+    N=5 B=1: squared couplings ['2', '1/2', '3/2']
+    N=5 B=2: squared couplings ['2', '1']
+  N=5: m by seat [5, 4, 3, 4, 5]
+  N=6: m by seat [6, 6, 6, 6, 6, 6]
+    N=7 B=0: squared couplings ['1', '1', '1', '1', '1', '1']
+    N=7 B=1: squared couplings ['2', '1/2', '3/2', '2/3', '4/3']
+    N=7 B=2: squared couplings ['2', '1', '1/2', '3/2', '1/3', '2/3']
+    N=7 B=3: squared couplings ['2', '1', '1']
+  N=7: m by seat [7, 6, 7, 4, 7, 6, 7]
+  N=8: m by seat [8, 8, 6, 8, 8, 6, 8, 8]
+  N=9: m by seat [9, 8, 9, 8, 5, 8, 9, 8, 9]
+    draw N=4: J = ['9/10', '9/10', '9/10']
+    draw N=4: J = ['3/5', '7/10', '3/2']
+    draw N=5: J = ['6/5', '3/2', '13/10', '7/5']
+    draw N=5: J = ['3/2', '1/2', '3/5', '7/10']
+    draw N=6: J = ['1', '6/5', '4/5', '6/5', '11/10']
+    draw N=6: J = ['9/10', '7/5', '3/5', '13/10', '11/10']
+  random rational couplings N = 4, 5, 6 (two draws each): diagonal zero, length = Krylov rank: yes
+
+K3 the light seen as a Lie algebra, exact: the light at every time, i*P_B(t), generates all of u(m)
+  on the Krylov space (and nothing on the blind modes, which it never touches), dimension m^2:
+  N=3: dim against m^2 by seat ['9/9', '4/4', '9/9']
+  N=4: dim against m^2 by seat ['16/16', '16/16', '16/16', '16/16']
+  N=5: dim against m^2 by seat ['25/25', '16/16', '9/9', '16/16', '25/25']
+  N=6: dim against m^2 by seat ['36/36', '36/36', '36/36', '36/36', '36/36', '36/36']
+  couplings ['7/10', '13/10', '1/2'], seat 1, Z field None: 16 against 16
+  couplings ['1', '1', '1', '1'], seat 2, Z field {0: Fraction(1, 3), 4: Fraction(1, 3)}: 9 against 9
+  couplings ['11/10', '3/2', '7/10', '7/10'], seat 3, Z field {2: Fraction(1, 5)}: 25 against 25
+
+K2 the two ladders against L at one lit seat, integer arithmetic (max |entry| of the commutator):
+  N=3 uniform couplings [1, 1], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=3 random couplings [5, 4], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=3 each unit bond alone and the light alone at each seat: max residual 0.0
+  N=3 the two ladders with each other, [Phi, S+] and [Phi, S-]: max |entry| 0
+  N=4 uniform couplings [1, 1, 1], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=4 random couplings [4, 3, 3], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=4 each unit bond alone and the light alone at each seat: max residual 0.0
+  N=4 the two ladders with each other, [Phi, S+] and [Phi, S-]: max |entry| 0
+  N=5 uniform couplings [1, 1, 1, 1], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=5 random couplings [3, 5, 1, 1], rate 3, every seat: {'phi': 0, 'splus': 0}
+  N=5 each unit bond alone and the light alone at each seat: max residual 0.0
+  N=5 the two ladders with each other, [Phi, S+] and [Phi, S-]: max |entry| 0
+  Cartan relations [Phi, Phi^dag] = p+q-N, [S+, S-] = p-q exact at N = 3, 4, 5 (the normalisation; the
+  signs and the stagger are carried by the commutators with L above): yes
+  RED N=4 seat 1, ZZ term: {'phi': 8.0, 'splus': 8.0}; Z field on site 2: {'phi': 0.0, 'splus': 4.0}
+
+R1 centre-line count of the chain against 4^b times the Krylov chain's, and the
+derived part 4^b * 2^(m/2) * (m/2+1)^2 (even m, no pair broken), at gamma 0.1, 0.3, 0.7:
+  N=3 B=0: m=3 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=3 B=1: m=2 b=1  chain [40, 40, 40]  4^b x Krylov [40, 40, 40]  equal  derived [32, 32, 32]
+  N=3 B=2: m=3 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=4 B=0: m=4 b=0  chain [76, 72, 56]  4^b x Krylov [76, 72, 56]  equal  derived [36, 36, 36]
+  N=4 B=1: m=4 b=0  chain [76, 76, 56]  4^b x Krylov [76, 76, 56]  equal  derived [36, 36, 36]
+  N=4 B=2: m=4 b=0  chain [76, 76, 56]  4^b x Krylov [76, 76, 56]  equal  derived [36, 36, 36]
+  N=4 B=3: m=4 b=0  chain [76, 72, 56]  4^b x Krylov [76, 72, 56]  equal  derived [36, 36, 36]
+  N=5 B=0: m=5 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 B=1: m=4 b=1  chain [304, 304, 304]  4^b x Krylov [304, 304, 304]  equal  derived [144, 144, 144]
+  N=5 B=2: m=3 b=2  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 B=3: m=4 b=1  chain [304, 304, 304]  4^b x Krylov [304, 304, 304]  equal  derived [144, 144, 144]
+  N=5 B=4: m=5 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=6 B=0: m=6 b=0  chain [496, 472, 198]  4^b x Krylov [496, 472, 198]  equal  derived [128, 128, 0]
+  N=6 B=1: m=6 b=0  chain [536, 536, 442]  4^b x Krylov [536, 536, 442]  equal  derived [128, 128, 128]
+  N=6 B=2: m=6 b=0  chain [536, 550, 414]  4^b x Krylov [536, 550, 414]  equal  derived [128, 128, 128]
+  N=6 B=3: m=6 b=0  chain [536, 550, 414]  4^b x Krylov [536, 550, 414]  equal  derived [128, 128, 128]
+  N=6 B=4: m=6 b=0  chain [536, 536, 442]  4^b x Krylov [536, 536, 442]  equal  derived [128, 128, 128]
+  N=6 B=5: m=6 b=0  chain [496, 472, 198]  4^b x Krylov [496, 472, 198]  equal  derived [128, 128, 0]
+  N=7 B=0: m=7 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=7 B=1: m=6 b=1  chain [2760, 3048, 2208]  4^b x Krylov [2760, 3048, 2208]  equal  derived [512, 512, 512]
+  N=7 B=2: m=7 b=0  chain [0, 0, 0]  4^b x Krylov [0, 0, 0]  equal  derived [0, 0, 0]
+  N=7 B=3: m=4 b=3  chain [4864, 4864, 4608]  4^b x Krylov [4864, 4864, 4608]  equal  derived [2304, 2304, 2304]
+  random rational couplings in [1/2, 3/2], two draws per N:
+  N=4 J=['3/2', '13/10', '3/2'] B=0: m=4 b=0  chain [76, 76, 72]  equal  derived [36, 36, 36]
+  N=4 J=['3/2', '13/10', '3/2'] B=1: m=4 b=0  chain [76, 76, 92]  equal  derived [36, 36, 36]
+  N=4 J=['3/2', '13/10', '3/2'] B=2: m=4 b=0  chain [76, 76, 92]  equal  derived [36, 36, 36]
+  N=4 J=['3/2', '13/10', '3/2'] B=3: m=4 b=0  chain [76, 76, 72]  equal  derived [36, 36, 36]
+  N=4 J=['7/10', '3/5', '1'] B=0: m=4 b=0  chain [76, 76, 20]  equal  derived [36, 36, 0]
+  N=4 J=['7/10', '3/5', '1'] B=1: m=4 b=0  chain [76, 76, 56]  equal  derived [36, 36, 36]
+  N=4 J=['7/10', '3/5', '1'] B=2: m=4 b=0  chain [76, 76, 76]  equal  derived [36, 36, 36]
+  N=4 J=['7/10', '3/5', '1'] B=3: m=4 b=0  chain [76, 76, 72]  equal  derived [36, 36, 36]
+  N=5 J=['11/10', '3/2', '7/10', '7/10'] B=0: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 J=['11/10', '3/2', '7/10', '7/10'] B=1: m=4 b=1  chain [304, 304, 304]  equal  derived [144, 144, 144]
+  N=5 J=['11/10', '3/2', '7/10', '7/10'] B=2: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 J=['11/10', '3/2', '7/10', '7/10'] B=3: m=4 b=1  chain [304, 288, 224]  equal  derived [144, 144, 144]
+  N=5 J=['11/10', '3/2', '7/10', '7/10'] B=4: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 J=['7/5', '7/5', '4/5', '1/2'] B=0: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 J=['7/5', '7/5', '4/5', '1/2'] B=1: m=4 b=1  chain [304, 304, 224]  equal  derived [144, 144, 144]
+  N=5 J=['7/5', '7/5', '4/5', '1/2'] B=2: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=5 J=['7/5', '7/5', '4/5', '1/2'] B=3: m=4 b=1  chain [288, 224, 224]  equal  derived [144, 144, 144]
+  N=5 J=['7/5', '7/5', '4/5', '1/2'] B=4: m=5 b=0  chain [0, 0, 0]  equal  derived [0, 0, 0]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=0: m=6 b=0  chain [370, 366, 168]  equal  derived [128, 128, 0]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=1: m=6 b=0  chain [700, 552, 464]  equal  derived [128, 128, 128]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=2: m=6 b=0  chain [456, 416, 128]  equal  derived [128, 128, 0]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=3: m=6 b=0  chain [552, 536, 464]  equal  derived [128, 128, 128]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=4: m=6 b=0  chain [550, 458, 532]  equal  derived [128, 128, 128]
+  N=6 J=['3/5', '1/2', '3/5', '9/10', '3/5'] B=5: m=6 b=0  chain [474, 386, 184]  equal  derived [128, 128, 0]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=0: m=6 b=0  chain [516, 496, 148]  equal  derived [128, 128, 0]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=1: m=6 b=0  chain [460, 478, 660]  equal  derived [128, 128, 128]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=2: m=6 b=0  chain [460, 460, 548]  equal  derived [128, 128, 128]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=3: m=6 b=0  chain [536, 500, 462]  equal  derived [128, 128, 128]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=4: m=6 b=0  chain [460, 478, 512]  equal  derived [128, 128, 128]
+  N=6 J=['7/10', '11/10', '11/10', '7/5', '9/10'] B=5: m=6 b=0  chain [494, 534, 134]  equal  derived [128, 128, 0]
+  the window over these counts (the uniform chains and the random draws): the largest |Re(lambda) + gamma|/max(1, gamma) counted on the line is 7.9e-14, the smallest of any other mode 2.1e-07
+  the chain 3, 4, 5, 4 at seat 1, whose Krylov chain 5, 4, 5 the typed witness counts exactly,
+  at gamma 1, 2, 3:
+  N=5 J=[3, 4, 5, 4] B=1: Krylov couplings [5.0, 4.0, 5.0]  chain [304, 304, 288]  Krylov [76, 76, 72]  equal
+  the chain 1, 2, 3 at its two ends, gamma 1, 2: seat 0 [20, 0], seat 3 [76, 60]
+  the window over these two integer chains: 5.3e-14 on the line, 2.1e-09 the nearest other
+  (where this window closes the double-precision count is not to be trusted; the typed exact counter,
+  OneLitSeatKrylovChainClaimTests, pins the counts of the chain 1, 2, 3)
+
+R2 the Krylov chains' line modes by component (j_eta, j_spin):
+   component: blocks met, line modes per block, dimension per block
+  m=2 (from N=3 B=1), couplings [1.4142], gamma 0.1: total 10
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 2.82e+00
+     (0.0, 0.0): 1, [2], [2]  equal spins
+     (0.5, 0.5): 4, [2], [2]  equal spins
+  m=2 (from N=3 B=1), couplings [1.4142], gamma 0.3: total 10
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 2.76e+00
+     (0.0, 0.0): 1, [2], [2]  equal spins
+     (0.5, 0.5): 4, [2], [2]  equal spins
+  m=2 (from N=3 B=1), couplings [1.4142], gamma 0.7: total 10
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 2.46e+00
+     (0.0, 0.0): 1, [2], [2]  equal spins
+     (0.5, 0.5): 4, [2], [2]  equal spins
+  m=4 (from N=4 B=0), couplings [1.0, 1.0, 1.0], gamma 0.1: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 1.95e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=4 B=0), couplings [1.0, 1.0, 1.0], gamma 0.3: total 72
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 7.65e-02
+     (0.0, 0.0): 1, [4], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=4 B=0), couplings [1.0, 1.0, 1.0], gamma 0.7: total 56
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 5.32e-01
+     (0.0, 0.0): 1, [4], [10]  equal spins
+     (0.5, 0.5): 4, [4], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=4 B=1), couplings [1.4142, 0.7071, 0.7071], gamma 0.1: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 2.29e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=4 B=1), couplings [1.4142, 0.7071, 0.7071], gamma 0.3: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 1.59e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=4 B=1), couplings [1.4142, 0.7071, 0.7071], gamma 0.7: total 56
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 2.65e-01
+     (0.0, 0.0): 1, [4], [10]  equal spins
+     (0.5, 0.5): 4, [4], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=5 B=1), couplings [1.4142, 0.7071, 1.2247], gamma 0.1: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 5.39e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=5 B=1), couplings [1.4142, 0.7071, 1.2247], gamma 0.3: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 5.57e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=5 B=1), couplings [1.4142, 0.7071, 1.2247], gamma 0.7: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 4.82e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=6 (from N=6 B=0), couplings [1.0, 1.0, 1.0, 1.0, 1.0], gamma 0.1: total 496
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 1.24e-03
+     (0.0, 0.0): 1, [24], [70]  equal spins
+     (0.5, 0.5): 4, [32], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=0), couplings [1.0, 1.0, 1.0, 1.0, 1.0], gamma 0.3: total 472
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 7.29e-03
+     (0.0, 0.0): 1, [16], [70]  equal spins
+     (0.5, 0.5): 4, [28], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=0), couplings [1.0, 1.0, 1.0, 1.0, 1.0], gamma 0.7: total 198
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 1.01e-01
+     (0.0, 0.0): 1, [10], [70]  equal spins
+     (0.5, 0.5): 4, [20], [140]  equal spins
+     (1.0, 1.0): 9, [12], [90]  equal spins
+  m=6 (from N=6 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 0.5774], gamma 0.1: total 536
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 5.32e-04
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [40], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 0.5774], gamma 0.3: total 536
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 9.69e-03
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [40], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 0.5774], gamma 0.7: total 442
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 1.56e-02
+     (0.0, 0.0): 1, [22], [70]  equal spins
+     (0.5, 0.5): 4, [28], [140]  equal spins
+     (1.0, 1.0): 9, [20], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=2), couplings [1.4142, 1.0, 0.7071, 0.7071, 1.0], gamma 0.1: total 536
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 3.01e-03
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [40], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=2), couplings [1.4142, 1.0, 0.7071, 0.7071, 1.0], gamma 0.3: total 550
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 9.52e-03
+     (0.0, 0.0): 1, [28], [70]  equal spins
+     (0.5, 0.5): 4, [40], [140]  equal spins
+     (1.0, 1.0): 9, [26], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=6 B=2), couplings [1.4142, 1.0, 0.7071, 0.7071, 1.0], gamma 0.7: total 414
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 7.46e-03
+     (0.0, 0.0): 1, [16], [70]  equal spins
+     (0.5, 0.5): 4, [36], [140]  equal spins
+     (1.0, 1.0): 9, [14], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=7 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 1.1547], gamma 0.1: total 690
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 8.79e-04
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [56], [140]  equal spins
+     (1.0, 1.0): 9, [34], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=7 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 1.1547], gamma 0.3: total 762
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 6.08e-03
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [56], [140]  equal spins
+     (1.0, 1.0): 9, [42], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=6 (from N=7 B=1), couplings [1.4142, 0.7071, 1.2247, 0.8165, 1.1547], gamma 0.7: total 552
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 3.32e-02
+     (0.0, 0.0): 1, [32], [70]  equal spins
+     (0.5, 0.5): 4, [44], [140]  equal spins
+     (1.0, 1.0): 9, [24], [90]  equal spins
+     (1.5, 1.5): 16, [8], [20]  equal spins
+  m=4 (from N=7 B=3), couplings [1.4142, 1.0, 1.0], gamma 0.1: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 4.36e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=7 B=3), couplings [1.4142, 1.0, 1.0], gamma 0.3: total 76
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 3.18e-01
+     (0.0, 0.0): 1, [8], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+  m=4 (from N=7 B=3), couplings [1.4142, 1.0, 1.0], gamma 0.7: total 72
+     smallest distance from a mode on the line to another eigenvalue of its component piece: 9.25e-02
+     (0.0, 0.0): 1, [4], [10]  equal spins
+     (0.5, 0.5): 4, [8], [16]  equal spins
+     (1.0, 1.0): 9, [4], [6]  equal spins
+
+R3 odd m: the Krylov chain's line count at gamma 0.1, 0.3, 0.7:
+  N=3 B=0: m=3  [0, 0, 0]
+  N=3 B=2: m=3  [0, 0, 0]
+  N=5 B=0: m=5  [0, 0, 0]
+  N=5 B=2: m=3  [0, 0, 0]
+  N=5 B=4: m=5  [0, 0, 0]
+  N=7 B=0: m=7  [0, 0, 0]
+  N=7 B=2: m=7  [0, 0, 0]
+
+R4 crossings at isolated rates (a mode of a component with unequal spins passing the line):
+  N=5 B=2 (m=3): the pure-loss polynomial at gamma = 1 is (y - 1)*(y**2 + 1)*(y**2 - y + 2); its value at y = 1: 0
+  line count at gamma 0.99, 1, 1.01: [0, 192, 0]
+  N=4 B=0 at gamma^4 + gamma^2 = 1 (gamma = 0.786151): self-partners 2, line count 36, by component {(0.0, 0.0): (1, [4]), (0.5, 0.5): (4, [4]), (0.5, 1.5): (8, [1]), (1.5, 0.5): (8, [1])}
+
+R6 near misses at odd m: in the pinned blocks the distance of a mode from the line is |a sum of
+  one-body losses - gamma|; its smallest value, one-body spectrum in 50-digit arithmetic, uniform chain:
+  N=3 B=0: at gamma 1/5, 1/10, 1/20, 1/40, 1/100: ['4.080e-03', '5.025e-04', '6.258e-05', '7.815e-06', '5.000e-07']
+  N=5 B=0: at gamma 1/5, 1/10, 1/20, 1/40, 1/100: ['2.895e-04', '8.825e-06', '2.740e-07', '8.549e-09', '8.751e-11']
+  N=7 B=0: at gamma 1/5, 1/10, 1/20, 1/40, 1/100: ['2.752e-05', '2.085e-07', '1.616e-09', '1.260e-11', '2.063e-14']
+  N=7 B=2: at gamma 1/5, 1/10, 1/20, 1/40, 1/100: ['5.515e-04', '6.401e-05', '7.859e-06', '9.780e-07', '6.251e-08']
+  N=7 B=0: the pinned miss equals the threshold 1e-9 at gamma = 0.0467; the double-precision
+  count there at gamma 0.045 and 0.0475: [40, 0]
+
+R7 near misses at even m, outside the pinned blocks: seat 1 of five (m = 4, blind 1), the whole
+  Krylov chain; the nearest mode off the line, |Re(lambda) + gamma|, and the chain's threshold count:
+  gamma 0.1: nearest off the line 2.921e-06, chain count 4 x 76 = 304
+  gamma 0.05: nearest off the line 9.118e-08, chain count 4 x 76 = 304
+  gamma 0.025: nearest off the line 2.849e-09, chain count 4 x 76 = 304
+  gamma 0.0125: nearest off the line 9.767e-07, chain count 4 x 82 = 328
+
+R5 the rate 0 (F66's pole; by F1 the same at 2 gamma) and the kernel, uniform chain, gamma 0.3:
+  modes with Re(lambda) = 0 against 4^b (m + 1); the kernel against (m + 1) times the fillings
+  of the blind modes whose frequency shift vanishes:
+  N=3 B=0: m=3 b=0  Re = 0: 4 against 4   kernel: 4 against 4 (1 fillings)
+  N=3 B=1: m=2 b=1  Re = 0: 12 against 12   kernel: 12 against 12 (4 fillings)
+  N=3 B=2: m=3 b=0  Re = 0: 4 against 4   kernel: 4 against 4 (1 fillings)
+  N=4 B=0: m=4 b=0  Re = 0: 5 against 5   kernel: 5 against 5 (1 fillings)
+  N=4 B=1: m=4 b=0  Re = 0: 5 against 5   kernel: 5 against 5 (1 fillings)
+  N=4 B=2: m=4 b=0  Re = 0: 5 against 5   kernel: 5 against 5 (1 fillings)
+  N=4 B=3: m=4 b=0  Re = 0: 5 against 5   kernel: 5 against 5 (1 fillings)
+  N=5 B=0: m=5 b=0  Re = 0: 6 against 6   kernel: 6 against 6 (1 fillings)
+  N=5 B=1: m=4 b=1  Re = 0: 20 against 20   kernel: 20 against 20 (4 fillings)
+  N=5 B=2: m=3 b=2  Re = 0: 64 against 64   kernel: 24 against 24 (6 fillings)
+  N=5 B=3: m=4 b=1  Re = 0: 20 against 20   kernel: 20 against 20 (4 fillings)
+  N=5 B=4: m=5 b=0  Re = 0: 6 against 6   kernel: 6 against 6 (1 fillings)
+  N=6 B=0: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=6 B=1: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=6 B=2: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=6 B=3: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=6 B=4: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=6 B=5: m=6 b=0  Re = 0: 7 against 7   kernel: 7 against 7 (1 fillings)
+  N=7 B=0: m=7 b=0  Re = 0: 8 against 8   kernel: 8 against 8 (1 fillings)
+  N=7 B=1: m=6 b=1  Re = 0: 28 against 28   kernel: 28 against 28 (4 fillings)
+  N=7 B=2: m=7 b=0  Re = 0: 8 against 8   kernel: 8 against 8 (1 fillings)
+  N=7 B=3: m=4 b=3  Re = 0: 320 against 320   kernel: 120 against 120 (24 fillings)
+
+READ MISMATCHES: none
+
+ALL GATES PASS

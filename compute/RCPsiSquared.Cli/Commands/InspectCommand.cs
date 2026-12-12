@@ -864,6 +864,17 @@ public static class InspectCommand
                     c.Parser.OptionalDouble("gamma") ?? 0.25,
                     c.Parser.OptionalString("bonds")?.Split(',').Select(x => double.Parse(x.Trim(), System.Globalization.CultureInfo.InvariantCulture)).ToArray()),
             RequiresN: false, HonorsOptionalN: true),
+        new("litseat", "the centre line at one lit seat (page experiments/seats/THE_CENTRE_LINE_AT_ONE_SEAT.md, typed " +
+            "OneLitSeatKrylovChainClaim), recomputed in exact arithmetic: the seat's Krylov chain by Lanczos over ℚ at every " +
+            "seat of the uniform XY chain (squared couplings, zero diagonal, length against F157's gcd law); the half-sum's " +
+            "premise, the Krylov modes that are their own partner as positive real roots of det(y − (i·h + 2γP_B)) over ℤ[i] " +
+            "by Sturm sequences at γ = 1/10, 3/10, 7/10, and the derived count 4^blind·2^(m/2)·(m/2+1)²; the two ladders " +
+            "(BuildW, BuildSPlus) against the blocks of L under light at one seat, the commutator entry by entry in " +
+            "integers, with a ZZ term as the red control; and the reduction exactly through CentreLineExactCount (both " +
+            "sides at the chain 3, 4, seat 1, against four times its Krylov chain 5; the Krylov side alone, 5, 4, 5, of " +
+            "the chain 3, 4, 5, 4, whose own blocks are past the counter). --N (3..9, default 5; the ladders up to 6)",
+            c => new OneLitSeatKrylovChainWitness(c.Parser.HasFlag("N") ? c.N : 5),
+            RequiresN: false, HonorsOptionalN: true),
         new("blockspectrum", "the joint-popcount block spectrum, live: the (N+1)² sector decomposition " +
             "(halved by X⊗N, quartered by the F1 Π orbit -- the 100->50->25 story at N=9), the F1 palindrome " +
             "{λ}={−2σ−λ} reconstructed sector-by-sector (full at N≤7), the (0,1) band-edge Absorption floor " +

@@ -9985,6 +9985,28 @@ public static class OpenArcsRegistry
                 "failed; whether a closed form exists is open), align the tiers of collapse and band, and " +
                 "review with fresh rounds.",
             Status: OpenArcStatus.Open),
+
+        new OpenArc(
+            Name: "centre_line_at_one_seat",
+            Opened: "2026-12-12",
+            Origin: "experiments/seats/THE_CENTRE_LINE_AT_ONE_SEAT.md: under Z light at one seat of the open XY chain the " +
+                "blind modes' fillings on ket and bra commute with L, so the spectrum is 4^blind copies, shifted only in " +
+                "frequency, of the spectrum of the seat's Krylov chain (the Lanczos chain, lit at its end). Below the first " +
+                "broken pair, at even Krylov dimension m, the half-sum sets of its pinned blocks, one component of F142's ladders, put " +
+                "4^blind·2^(m/2)·(m/2+1)² modes on Re λ = −γ (32 of 40 at N = 3, 144 of 304 at N = 5). Typed " +
+                "OneLitSeatKrylovChainClaim, live at inspect --root litseat. The rest of the line, read at three rates on the " +
+                "uniform chains' Krylov chains, lies in components with equal spins, where the antilinear fold holds a simple " +
+                "eigenvalue; at odd m no mode sits on the line at those rates, and modes cross it at " +
+                "isolated rates. The same copies give 4^blind·(m + 1) modes at rate 0, F66's interior multiplicities.",
+            ParkedAt: "Landed with the page on 2026-12-12; the reads are double precision at γ = 0.1, 0.3, 0.7 on the " +
+                "uniform chains N = 3 to 7 and six random draws, with exact counts at N = 3 and on the Krylov chain 5, 4, 5.",
+            NextStep: "The modes on the line in the components below the top one (their count, their staircase in γ). At " +
+                "odd m, whether modes reach the line only at isolated rates (the pinned blocks' near misses fall like " +
+                "γ^m at the end seats read and like γ³ at seat 2 of seven, and outside the pinned blocks at even m too, like γ⁵ at " +
+                "seat 1 of five; their law). Several lit seats, whose Krylov space is no " +
+                "longer a chain lit at one end. The count at rate 0, 4^blind·(m + 1), is derived on the page; its " +
+                "Lie-algebra premise is gated in the Python gate and not recomputed by the witness.",
+            Status: OpenArcStatus.Open),
     };
 
     public static IReadOnlyList<OpenArc> All => _all;

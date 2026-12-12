@@ -511,6 +511,20 @@ public class InspectRootCatalogTests
     }
 
     [Fact]
+    public void Catalog_HasLitSeatRoot_NFree_HonorsOptionalN_AndNamesItsPageAndClaim()
+    {
+        var entry = InspectCommand.Catalog.Single(e => e.Name == "litseat");
+        Assert.False(entry.RequiresN);
+        Assert.True(entry.HonorsOptionalN);
+        Assert.Contains("THE_CENTRE_LINE_AT_ONE_SEAT", entry.Description);
+        Assert.Contains("OneLitSeatKrylovChainClaim", entry.Description);
+        var ctx = new InspectRootContext(new ArgParser(new[] { "--N", "4" }), N: 4,
+            WithQSweep: false, WithMeasured: false, QGridPoints: null);
+        var root = Assert.IsType<OneLitSeatKrylovChainWitness>(entry.Factory(ctx));
+        Assert.Equal(4, root.N);
+    }
+
+    [Fact]
     public void Catalog_HasBlindSeatRoot_NFree_HonorsOptionalN()
     {
         var entry = InspectCommand.Catalog.Single(e => e.Name == "blind");

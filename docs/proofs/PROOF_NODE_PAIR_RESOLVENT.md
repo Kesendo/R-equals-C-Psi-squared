@@ -456,7 +456,7 @@ zero-frequency part, the m diagonal dyads plus `I_E`, is the parent node lemma's
 zero-frequency part of the peripheral space, not the whole peripheral space and not the raw
 dissipator kernel.
 
-That the dimension is exactly m² + 1 is exact-verified here and **derivable elsewhere**. Gate G5
+That the dimension is exactly m² + 1 is exact-verified here and **derivable elsewhere** (on the XY chain also from the one-seat reduction of [The Centre Line at One Seat](../../experiments/seats/THE_CENTRE_LINE_AT_ONE_SEAT.md), whose modes at rate 0, restricted to this block, are the m² fillings of one blind excitation on each side and the Krylov chain's one stationary state there). Gate G5
 computes the largest A-invariant subspace inside the kernel of the charged-cell projector by an
 exact rank over GF(p) at two primes with i a square root of −1, no eigensolver, finding 2, 5, 10,
 17 at N = 3, 5, 7, 9; mutation M4 moves the charged-cell set to another seat and the dimension

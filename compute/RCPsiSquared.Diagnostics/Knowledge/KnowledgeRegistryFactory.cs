@@ -504,6 +504,13 @@ public static class KnowledgeRegistryFactory
             // committed ladders BuildW and BuildSPlus on blocks cut by PerBlockLiouvillianBuilder, exact
             // intertwining identities, exact losses by rank, GF(p) upper bounds for the room).
             .RegisterGreyRoomLadderImagesClaim()
+            // The centre line at one lit seat (2026-12-12, experiments/seats/THE_CENTRE_LINE_AT_ONE_SEAT.md): the blind
+            // modes' occupations on ket and bra commute with L, so the spectrum is 4^blind copies of the seat's Krylov
+            // chain (lit at its end), and below the first broken pair, at even Krylov dimension m, the half-sum's
+            // pinned modes, one component, ride F142's ladders into
+            // (m/2+1)² blocks. Parents: SeatCutBlindnessClaim (F157) + GreyRoomLadderImagesClaim (the transport) +
+            // ChiralKClaim (the sublattice sign). Live: inspect --root litseat.
+            .RegisterOneLitSeatKrylovChainClaim()
             .RegisterF89OcticMonodromyClaim()
             // Multi-sector monodromy verdict (the sectorbraid arc, 2026-07-01): is the S_8 braid the (1,2) octic
             // carries LOCALIZED to (1,2) or SHARED across the joint-popcount sectors? N-dependent -- CONFINED to

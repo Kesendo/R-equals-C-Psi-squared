@@ -7,13 +7,14 @@ namespace RCPsiSquared.Core.Tests.Inspection;
 public class OpenArcsInspectableNodeTests
 {
     [Fact]
-    public void Registry_HasSixtySixEntries()
+    public void Registry_HasSixtySevenEntries()
     {
         // The literal was STALE BY TWO before 2026-08-23: 29d09d2 took the registry to 51 and
         // 0144649 to 52, neither updating this line, so this test was RED across two commits.
         // It only runs under a filter here, which is how it stayed unseen. If you add an arc,
         // this number moves in the SAME commit.
-        Assert.Equal(66, OpenArcsRegistry.All.Count);   // +f86b_obstruction_core_overreach
+        Assert.Equal(67, OpenArcsRegistry.All.Count);   // +centre_line_at_one_seat (2026-12-12)
+                                                        // +f86b_obstruction_core_overreach
                                                         //   (2026-11-03: the obstruction's core, separated
                                                         //   from the t-grid repair)
                                                         // +jw_qpeak_prediction_tie_break,

@@ -87,8 +87,10 @@ public enum SeatCutBook
 /// the kernel of the FULL dephased Heisenberg Liouvillian with the watching on every site, where
 /// it factorises over connected components. This claim is the opposite corner: ONE seat, and the
 /// single-excitation sector only. The two meet at F4's open question, which is which seat carries
-/// the γ; this claim closes that question in the popcount-1 sector and leaves it open above,
-/// where the Wedderburn blocks are no longer forced (<c>docs/CAUGHT_ERRORS.md</c>, 2026-08-24).</para>
+/// the γ; this claim closes that question in the popcount-1 sector and leaves it open above on the
+/// Heisenberg book, where the Wedderburn blocks are no longer forced (<c>docs/CAUGHT_ERRORS.md</c>,
+/// 2026-08-24); on the XY chain the kernel at every popcount is derived in
+/// experiments/seats/THE_CENTRE_LINE_AT_ONE_SEAT.md.</para>
 ///
 /// <para><b>Fences.</b> The IDENTIFICATION of the count with the blind subspace breaks at a seat
 /// whose own ray is H-invariant (an isolated seat, or its incident bonds detuned to zero): that ray

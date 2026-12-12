@@ -575,7 +575,18 @@ and "block-diagonal" means the kernel lives entirely in the p = q blocks. §4's 
 second object is the counterexample: drop the ZZ term and keep the same uniform open
 chain at N = 5, and the kernel runs 6, 20, 24, 20, 6 by seat against diagonal sums of
 6, 10, 16, 10, 6, that is cross-sector weight 0, 10, 8, 10, 0. The XY open chain
-carries cross-sector stationary coherence.
+carries cross-sector stationary coherence, and on the XY chain the numbers have a reason.
+There the modes that vanish at the lit seat take no part in the whole generator: their
+fillings on the two sides of a coherence never change, and the spectrum is 4^blind
+copies, moved only in frequency by the blind modes' energies, of the spectrum of the
+chain of the m = N − blind modes that reach the seat, lit at its end
+([The Centre Line at One Seat](THE_CENTRE_LINE_AT_ONE_SEAT.md)). That chain's kernel,
+m + 1 (its stationary states are functions of its particle number), comes once for each
+filling whose frequency shift vanishes: 6 at an end seat (m = 5, nothing blind),
+4·5 = 20 at seats 1 and 3 (one blind mode at zero energy, so all four fillings), 6·4 = 24
+at the centre (m = 3, two blind modes at ±1, so the four fillings with the same set on
+both sides and the two that trade both of them), the cross-sector part being the
+fillings of different sizes on the two sides.
 
 Put the ZZ term back and the same chain behaves the other way. The `sector` part
 ranks every one of the (N+1)² popcount blocks over GF(p), the cross ones included,
@@ -717,7 +728,9 @@ graph theory calls *false twins*. The table refuses it on both sides:
 What survives is the open Heisenberg chain's statement and nothing more: **which
 systems carry cross-sector stationary coherence is open, and it is not a question
 about topology alone, since the same chain with the ZZ term dropped already carries
-it.**
+it.** On the XY chain with one lit seat the reason is the blind modes: the
+cross-sector part is the fillings of different sizes on the two sides whose frequency
+shift vanishes (§5's paragraph on the XY chain).
 
 The repo holds three pieces near this and none of the joins.
 [PROOF_RING_N4_DIHEDRAL_LOCK](../../docs/proofs/PROOF_RING_N4_DIHEDRAL_LOCK.md) has a
@@ -835,6 +848,9 @@ gap either.
 - **F4's question**, still. §5 gives its shape on the chain and its first sector; the
   popcount ≥ 2 contributions are a commutant dimension with no closed form here, and
   [WEIGHT2_KERNEL](../spectral/WEIGHT2_KERNEL.md) reached the same wall from the other side.
+  On the XY chain §5's kernels are (m + 1) times the fillings of the blind modes with no
+  frequency shift, m the seat's Krylov dimension, derived in [The Centre Line at One Seat](THE_CENTRE_LINE_AT_ONE_SEAT.md);
+  with the ZZ term the question stands.
 - **Which systems carry cross-sector stationary coherence.** The false-twin reading
   is dead, and so is the chain-versus-graph framing: the XY open chain carries it, so
   whatever decides this is not the topology. One direction comes out of §2 rather
