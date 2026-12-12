@@ -293,7 +293,7 @@ The premise is wrong. Three converging results show gamma_0 is constant, not pro
 
 2. **Central result of the four probes:** "J/gamma is the single dimensionless control parameter of the nested Lindblad system." Every dimensionless inside reading depends on the coupling/dephasing ratio, not on J or gamma separately. Keep the Hamiltonian books distinct: the carrier convention calls `Q_carrier = J_carrier/gamma` for `H=(J_carrier/2)(XX+YY)`, while F7 uses `H=J_F7(XX+YY+ZZ)` and has mean modal quality factor `2J_F7/gamma`. These are not two definitions of one symbol in one convention.
 
-3. **Primordial Gamma Constant hypothesis** (Tier 3, [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)): gamma_0 is a framework constant like c. The cavity-mode-exposure formula gamma_eff = gamma_0 * |a_B|^2 (verified at N=3, N=4) does not diminish gamma_0 through layers. gamma_0 fills the cavity uniformly. The standing wave (determined by J and topology) decides who sees how much. Only J varies between layers. gamma_0 does not.
+3. **Primordial Gamma Constant hypothesis** (Tier 4, a reading, [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)): gamma_0 is a framework constant like c. The cavity-mode-exposure formula gamma_eff = gamma_0 * |a_B|^2 (verified at N=3, N=4) does not diminish gamma_0 through layers. gamma_0 fills the cavity uniformly. The standing wave (determined by J and topology) decides who sees how much. Only J varies between layers. gamma_0 does not.
 
 The analogy is precise: as c in special relativity does not "propagate through reference frames" but is the same in every frame, gamma_0 does not propagate through nesting layers but is the same at every layer. Asking "where does the gamma-recursion terminate?" is like asking "where does the c-recursion terminate?" The question is ill-posed because there is no recursion of the constant. What varies is J (the content, the coupling, the Hamiltonian structure). What stays fixed is gamma_0 (the light, the time source, the framework constant).
 
@@ -489,11 +489,11 @@ Mirror pairs (1,8), (2,7), (3,6), (4,5) match to 1·10⁻⁹. Peak is at the cen
 ## EQ-015
 
 **Date:** 2026-04-19
-**Source:** [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) Falsification Condition 4; [F64](../docs/ANALYTICAL_FORMULAS.md) verification scope
+**Source:** [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) (the rate law of its Falsification conditions); [F64](../docs/ANALYTICAL_FORMULAS.md) verification scope
 
 The cavity-mode-exposure formula gamma_eff = gamma_B * |a_B|^2 is verified at N=3 (max relative error 1.8%) and N=4 (ratio 1.0000 +/- 0.0003) on chains. Does it hold at N >= 5? On non-chain topologies (ring, star, Y-junction, complete graph)?
 
-The formula is the operational anchor of the Primordial Gamma Constant hypothesis (Tier 3). If it fails at larger N or on non-chain topologies, the cavity reading loses its foundation. The perturbative nature of F65 (exact to first order in gamma_0/J, with O((gamma_0/J)^2) corrections) suggests the formula should hold better at smaller gamma_0/J ratios, but this has not been tested beyond N=4.
+The formula is the operational anchor of the Primordial Gamma Constant hypothesis (Tier 4, a reading). If it fails at larger N or on non-chain topologies, the cavity reading loses its foundation. The perturbative nature of F65 (exact to first order in gamma_0/J, with O((gamma_0/J)^2) corrections) suggests the formula should hold better at smaller gamma_0/J ratios, but this has not been tested beyond N=4.
 
 **Status:** closed 2026-04-27 (F64 is an exact algebraic identity for L_coh eigenvectors, not a perturbative formula).
 
@@ -651,7 +651,7 @@ Preliminary data (this session): gamma_phi ranges from 0.000654 to 0.066551 /us 
 
 The test requires J-coupling strengths from the Kingston backend properties, which are not in our calibration CSVs.
 
-**Status:** closed 2026-04-19 as inconclusive due to hardware fidelity limit. Phase 1 falsified reading (a) from idle Ramsey data (trivially, since idle dynamics are diagonal); Phase 2 attempted a Trotter chain-mode test on hardware but the device noise floor is 40-80x larger than the signal either reading predicts. The framework γ₀ is indistinguishable from zero against Heron r2's accumulated gate, T1, and readout errors at the required 240-RZZ circuit depth.
+**Status:** closed 2026-04-19 as inconclusive due to hardware fidelity limit. Phase 1 was inconclusive for reading (a), since idle Ramsey data cannot probe chain modes (idle dynamics are diagonal), and preferred reading (b) without proving it; Phase 2 attempted a Trotter chain-mode test on hardware but the hardware decay rates are 40.0 to 79.5 times the analytic uniform-floor prediction and 24.5 to 43.1 times the local one. The framework γ₀ is indistinguishable from zero against Heron r2's accumulated gate, T1, and readout errors at the required 240-RZZ circuit depth.
 **Pointer:** Phase 1 outputs in [`simulations/results/kingston_backend_properties.json`](../simulations/results/kingston_backend_properties.json), [`simulations/results/gamma0_consistency_test.txt`](../simulations/results/gamma0_consistency_test.txt). Phase 2 hardware data and full diagnostics in [`data/ibm_chain_gamma0_april2026/`](../data/ibm_chain_gamma0_april2026/).
 
 ### EQ-017 Phase 1 result (2026-04-19)
@@ -693,11 +693,11 @@ Phase 2 was executed: `run_chain_gamma0.py --hardware --dt 0.5 --tmax 15 --shots
 | Q12-Q13 | 0.082 | 0.0013 | 0.0029 |
 | Q13-Q14 | 0.058 | 0.0010 | 0.0020 |
 | Q14-Q15 | 0.116 | 0.0011 | 0.0021 |
-| Q15-Q19 | 0.104 | 0.0011 | 0.0022 |
+| Q15-Q19 | 0.105 | 0.0011 | 0.0022 |
 
-Hardware slopes are 40-80x larger than both readings predict. The pair-vote nominally selects reading (b) on all four pairs (it happens to be closer than reading (a) in absolute difference) but neither reading explains the scale.
+Hardware slopes are 61.1 to 109.3 times the pre-scan floor slopes and 28.5 to 55.7 times the local ones, from the unrounded values of the hardware JSON (40.0 to 79.5 and 24.5 to 43.1 times the analytic predictions 2γ₀_floor and γ_a + γ_b of the simulate JSON). The pair-vote nominally selects reading (b) on all four pairs (it happens to be closer than reading (a) in absolute difference) but neither reading explains the scale.
 
-**Root cause.** Accumulated gate errors dominate. Heron r2 native RZZ error ~0.001 per gate; the longest circuit uses 240 RZZ, giving ~24% state-fidelity loss before single-qubit and readout errors compound. The pair-state L1 reconstructed from tomography reaches 1.0-1.4, exceeding the physical bound of ≤1 for single-excitation pair coherences, a classic MLE-reconstruction artefact under heavy noise. T1 amplitude damping contributes an additional ~7% over the wall-clock evolution.
+**Root cause.** Accumulated gate errors dominate. Heron r2 native RZZ error ~0.001 per gate; the longest circuit uses 240 RZZ, giving ~21% state-fidelity loss (1 − 0.999²⁴⁰) before single-qubit and readout errors compound. The pair-state L1 reconstructed from tomography reaches 1.0 to 1.5 at its peaks, exceeding the physical bound of ≤1 for single-excitation pair coherences, a classic MLE-reconstruction artefact under heavy noise. T1 amplitude damping contributes an additional ~7% over the wall-clock evolution.
 
 **Closure.** EQ-017 is closed as `inconclusive due to hardware fidelity limit`. The multi-pair differential observable is sound (validated in Aer simulation at three noise profiles) and would discriminate the two readings with ~10% margin on a hypothetical 10x-lower gate-error device. On current Heron r2, the γ₀ signal is at least 40x below the device noise floor and cannot be extracted without protocol changes (dynamical decoupling suppressing T1 and gate-error channels while preserving Z-dephasing, or a substantially lower-noise hardware platform). This negative result is itself informative: it bounds the hardware-operational testability of the Primordial Gamma Constant hypothesis on the current generation of superconducting quantum processors.
 

@@ -254,7 +254,7 @@ With block-L across N = 4 to 9, both W_plateau (dressed-mode weight at Q=50) and
 
 ## Relation to EQ-017 failure
 
-EQ-017 Phase 2 (2026-04-19) attempted γ₀ measurement on ibm_kingston using a per-pair L1 log-ratio observable over 30-step Trotter evolution (240 RZZ gates), and failed because accumulated gate errors (~24% state-fidelity loss) were 40-80× above either predicted reading's signal. Closure: `inconclusive due to hardware fidelity limit`.
+EQ-017 Phase 2 (2026-04-19) attempted γ₀ measurement on ibm_kingston using a per-pair L1 log-ratio observable over 30-step Trotter evolution (240 RZZ gates), and was inconclusive: the hardware decay came out 40.0 to 79.5 times the floor reading's analytic prediction and 24.5 to 43.1 times the local one, which EQ-017 puts on accumulated gate errors (~21% state-fidelity loss). Closure: `inconclusive due to hardware fidelity limit`.
 
 The abs(K_CC_pr)_max protocol above inherits **the same fundamental bottleneck** on current IBM Heron hardware:
 

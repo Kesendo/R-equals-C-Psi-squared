@@ -13,8 +13,9 @@ Companion documentation: EQ-017 in [`review/EMERGING_QUESTIONS.md`](../../review
 ## Headline result
 
 **The test is inconclusive at the Heron r2 fidelity level.** Hardware decay is
-40-50x faster than even reading (b) predicts, and ~50-80x faster than reading
-(a) predicts. Gate-error accumulation (240 native RZZ gates at ~0.001 error
+24.5 to 43.1 times faster than reading (b) predicts and 40.0 to 79.5 times
+faster than reading (a) (the analytic predictions of the simulate JSON;
+against the Aer pre-scan slopes 28.5 to 55.7 and 61.1 to 109.3 times). Gate-error accumulation (240 native RZZ gates at ~0.001 error
 each) dominates the pure-dephasing signature of both γ₀ candidates.
 
 ## What is in this directory
@@ -69,13 +70,14 @@ effective dephasing rate γ_eff = γ_i + γ_j.
 |------|----------|-----------------------------|------------------------------------|
 | Q12-Q13 | 0.0818 | 0.0013 | 0.0029 |
 | Q13-Q14 | 0.0584 | 0.0010 | 0.0020 |
-| Q14-Q15 | 0.1161 | 0.0011 | 0.0021 |
+| Q14-Q15 | 0.1160 | 0.0011 | 0.0021 |
 | Q15-Q19 | 0.1045 | 0.0011 | 0.0022 |
 
 All slopes in units of 1/μs. The pair-vote verdict nominally picks reading
 (b) on all four pairs, but only because reading (b) is marginally closer than
-reading (a) in absolute difference. Both readings are off by 40-80x from the
-hardware result.
+reading (a) in absolute difference. From the unrounded slopes of the hardware
+JSON, the hardware slopes are 61.1 to 109.3 times the floor column and 28.5 to
+55.7 times the local column.
 
 ## Why the test is inconclusive
 
@@ -83,7 +85,7 @@ Hardware decoherence is dominated by three non-Z-dephasing channels not
 captured in either reading's prediction:
 
 1. **Accumulated gate errors:** native RZZ on Heron r2 has ~0.001 per-gate
-   error. Over 240 RZZ (t = 15 μs run) that compounds to ~24% state-fidelity
+   error. Over 240 RZZ (t = 15 μs run) that compounds to ~21% state-fidelity
    loss before any single-qubit gate errors are counted.
 2. **T1 amplitude damping:** Kingston T1 ≈ 300 μs. The circuit wall-clock
    at t = 15 μs (notional) is ~23 μs (240 RZZ × 68 ns + single-qubit
@@ -96,7 +98,7 @@ evolution time at a rate ~50x smaller. Under these conditions the
 framework γ₀ contribution is statistically indistinguishable from zero
 against the device-noise floor.
 
-The L1 values at peak times reach 1.0-1.4, exceeding the physical bound
+The L1 values at peak times reach 1.0 to 1.5, exceeding the physical bound
 for single-excitation pair states (≤1). This is a classic symptom of
 tomographic reconstruction under heavy noise: the MLE projection allows
 non-physical reconstructions at these noise levels.
@@ -145,8 +147,9 @@ EQ-017 Phase 2 closed as `inconclusive due to hardware fidelity limit`.
 The test design was sound in principle: the multi-pair differential
 log-slope observable cancels Trotter oscillation exactly (verified in the
 simulate reference run) and should cleanly isolate pure Z-dephasing at
-the per-qubit rate. Heron r2's current fidelity sits 40-80x above the
-signal needed. A meaningful test of the Primordial Gamma Constant
+the per-qubit rate. Heron r2's decay rates sit 40.0 to 79.5 times
+above the analytic floor prediction and 24.5 to 43.1 times above the
+analytic local one. A meaningful test of the Primordial Gamma Constant
 hypothesis on superconducting hardware appears to require either
 dynamical-decoupling sequences tuned to suppress gate and T1 channels
 while preserving Z-dephasing, or a different hardware platform with

@@ -3543,7 +3543,7 @@ Lookup the per-block Q_peak for the chromaticity and chain length of interest fr
 **Breaks for:** non-uniform J or γ₀; c = 2 (finite-size wobble); higher-c chains require larger memory (block-L dim 15876 at c=5 N=9, dim 213444 at c=6 N=11, infeasible at 128 GB).
 **Verified (per-block, Q_SCALE):** Q_peak(c=3) = 1.6 stable across N = 5, 6, 7, 8, 9. Q_peak(c=4) = 1.8 stable across N = 7, 8, 9. Q_peak(c=5) = 1.8 at N = 9 (commit 4612468).
 **Verified (per-bond, fine-grid):** values in the per-bond table above. Endpoint and Interior trends with (c, N) shown but no closed-form identified.
-**Replaces:** ad-hoc γ₀ measurement attempts (EQ-017 closed inconclusive due to hardware fidelity limits on idle Ramsey data).
+**Replaces:** ad-hoc γ₀ measurement attempts (EQ-017 closed inconclusive: idle Ramsey data cannot probe chain modes, and its chain test on hardware was swamped by device noise).
 
 #### F86a. EP mechanism: Q_EP = 2/g_eff, t_peak = 1/(4γ₀) \[Tier 1 derived\]
 
