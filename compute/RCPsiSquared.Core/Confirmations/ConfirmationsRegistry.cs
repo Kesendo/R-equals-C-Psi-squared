@@ -71,13 +71,13 @@ public static class ConfirmationsRegistry
             Machine: "ibm_kingston",
             JobId: "multiple (see external pipeline)",
             Observable: "MI(0, N-1) for bonding:2 vs alt-z-bits",
-            PredictedValue: "4000-5500× over ENAQT in simulation N=5..13; ratio ≈ 1.4-3× hardware-realistic",
-            MeasuredValue: "bonding:2 / alt-z-bits = 2.80× on Kingston N=5",
-            HardwareData: "external (AIEvolution.UI/experiments/ibm_quantum_tomography)",
+            PredictedValue: "before the run, Aer with the Kingston T1/T2 model gave 2.27 and the PeakMI comparison under γ₀ = 0.05 gave 1.39; computed afterwards for comparison, the noiseless 3-step Trotter circuit at t = 0.8 gives 2.32 and the exact evolution at t = 0.8 gives 1.46",
+            MeasuredValue: "bonding:2 / alt-z-bits = 2.80× on Kingston N=5 (MI 0.205 for bonding:2 and 0.073 for alt-z-bits; 68% shot-noise range of the ratio 2.5–3.0)",
+            HardwareData: "data/ibm_receiver_engineering_april2026/receiver_engineering_hardware_20260424_154006.json",
             ExperimentDoc: "experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md",
-            FrameworkPrimitive: "F67 bonding-mode + F71 chain-mirror symmetry",
-            Description: "Receiver-engineering bonding-mode advantage measured on Kingston. " +
-                "Largest engineering lever in the framework portfolio. Confirms F67 + F71 structure on hardware."),
+            FrameworkPrimitive: "bonding:k receivers (single-excitation sine modes of the uniform open XX chain, F65)",
+            Description: "bonding:2 reads above alt-z-bits on the end-pair MI beyond shot noise (simulations/hardware/receiver_hardware_precision.py). " +
+                "The measured states carry parity-odd end-pair letters (lengths 0.45 for alt-z-bits and 0.36 for bonding:2) that the circuit cannot write and its T1/T2 relaxation keeps near zero; what writes them is not in the data, so the size of the ratio is not read against the 2.32 of the same circuit without noise. Both MI sit at 15–18% of the noiseless circuit, far below the positive branch of the decision matrix of the experiment doc."),
 
         new Confirmation(
             Name: "chiral_mirror_law",

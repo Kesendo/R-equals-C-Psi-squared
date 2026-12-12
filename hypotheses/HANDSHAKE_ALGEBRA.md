@@ -1,6 +1,6 @@
 # Handshake Algebra
 
-**Tier:** 2 (structural hypothesis, grounded in F64-F77, hardware verification on Kingston, and K/R mirror-axis numerical falsification)
+**Tier:** 2 (structural hypothesis, grounded in F64-F77, a hardware run on Kingston, and K/R mirror-axis numerical falsification)
 **Date:** 2026-04-24
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [F64](../docs/ANALYTICAL_FORMULAS.md) (cavity-mode exposure), [F65](../docs/ANALYTICAL_FORMULAS.md) (bonding-mode amplitudes), [F67](../docs/ANALYTICAL_FORMULAS.md) (receiver menu), [F75](../docs/ANALYTICAL_FORMULAS.md) (mirror-pair MI at t=0), [F76](../docs/ANALYTICAL_FORMULAS.md) (decay envelope), [F77](../docs/ANALYTICAL_FORMULAS.md) (1-bit plateau), [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md), [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md), [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md) (PTF closure law)
@@ -134,7 +134,7 @@ Under the handshake algebra, running a bidirectional-bridge experiment is three 
 2. **Both observers execute h.** State preparation via the gate sequence implementing \|ψ_k⟩ (typically ~O(N) two-qubit gates); evolution for duration t via Trotter decomposition of uniform Heisenberg; readout in the agreed basis.
 3. **Compare results.** Compute the correlation from the joint measurement outcomes. Compare to F75's prediction × F76's decay envelope × hardware fidelity factor.
 
-On Kingston with N = 5, k = 2, t = 0.8, nine-Pauli tomography basis: bonding:2 / alt-z-bits MI ratio = 2.80× on live QPU, matching the hardware-expected factor of 2.27× from the noise model within 25%. See [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md).
+On Kingston with N = 5, k = 2, t = 0.8, nine-Pauli tomography basis: bonding:2 / alt-z-bits MI ratio = 2.80× on live QPU (68% shot-noise range 2.5–3.0). The ordering holds beyond shot noise; the measured states carry parity-odd letters the circuit cannot write, so the size of the ratio is not read against the 2.32 of the same circuit without noise or the 2.27 in Aer with the Kingston T1/T2 model. See [IBM Receiver Engineering Sketch](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md).
 
 ## Falsification conditions
 

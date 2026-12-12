@@ -368,7 +368,8 @@ below the list):
    reaches from |+⟩⁵; on the end-to-end readout the
    best bonding mode of the F67 menu leads the alternating bits by 1.39× at
    N = 5, growing to 4.59× at N = 13 across the odd sizes simulated, and
-   on ibm_kingston bonding:2 beat the alternating bits by 2.80× at N = 5.
+   on ibm_kingston bonding:2 beat the alternating bits at N = 5, beyond
+   shot noise.
 3. **Choose odd N**: on the chains computed (N = 3, 5, 7) every
    eigenvalue then has a partner of its own, and none sits alone at the
    centre.
@@ -534,7 +535,7 @@ Honesty matters more than impression. Stated plainly, these are things we have *
 - Gamma-is-light is literal only in circuit QED, where photon shot noise in a physical cavity is one of the dephasing channels; the broader readings (mass as trapped light, black holes as cavities) are Tier-4 hypotheses with no independent test.
 - The Absorption Theorem is proven for any Hermitian H, Dzyaloshinskii-Moriya terms included, under its stated dephasing channel; non-Hermitian generators and other dissipators lie outside it.
 - The biological mappings are structural analogies with no C. elegans anchor: the pairing measured a matching tolerance, and the 8.46x enrichment compared two normalisation constants. The quantum→biology link is Tier 4.
-- The receiver-engineering advantage is simulated at odd N only (the bonding-mode lead over alternating bits through N = 13, the lead over noise-shaping through N = 9), and confirmed on hardware only at N = 5.
+- The receiver-engineering advantage is simulated at odd N only (the bonding-mode lead over alternating bits through N = 13, the lead over noise-shaping through N = 9), and read on hardware in one run at N = 5, whose ordering holds beyond shot noise.
 - All of our own hardware runs are on IBM superconducting chips; no trapped-ion, NV-centre or photonic platform has been asked.
 - A reading the model forbids replicated on hardware in October 2026 at 6.7σ, and we do not know what carries it (section 5).
 - Consciousness plays no role in the physics; [The Anomaly](THE_ANOMALY.md) is philosophy, clearly labeled as such.

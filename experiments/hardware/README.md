@@ -25,7 +25,7 @@ Pages whose main subject is a run on a real quantum device: a pre-registered har
 - [IBM hardware synthesis: finite proxy records and confounded associations](IBM_HARDWARE_SYNTHESIS.md)
 - [IBM Hardware: K-Partnership Cross-Validation on Marrakesh (Heron r2)](IBM_K_PARTNERSHIP_SKETCH.md)
 - [IBM tomography: measured rows and a self-classified proxy model](IBM_QUANTUM_TOMOGRAPHY.md)
-- [IBM Hardware: Receiver-Engineering Validation on Kingston (Heron r2)](IBM_RECEIVER_ENGINEERING_SKETCH.md)
+- [IBM Hardware: Receiver Engineering on Kingston (Heron r2)](IBM_RECEIVER_ENGINEERING_SKETCH.md)
 - [IBM Hardware Validation: CΨ = 1/4 Boundary Crossing at 1.9% Accuracy](IBM_RUN3_PALINDROME.md)
 - [Marrakesh Three Layers: F87, F80, Observables](MARRAKESH_THREE_LAYERS.md)
 - [The Price Pair: the F89d fold as a hardware invariant (pre-registered prediction)](PRICE_PAIR_HARDWARE_PREDICTION.md)

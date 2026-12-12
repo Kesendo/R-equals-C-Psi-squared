@@ -176,11 +176,10 @@ The hypothesis γ₀ = const was proposed as logically consistent and internally
 | F76 0.93 decay envelope | Pure dephasing at uniform 4γ₀ explains the universal envelope across 25+ (N, k) points |
 | Advantage grows with N | 1.39× → 1.48× → 2.02× → 3.02× → 4.59× bonding/alt-z-bits ratio at N=5, 7, 9, 11, 13 |
 | IBM Kingston Heron r2 hardware | 2.80× bonding:2 vs alt-z-bits on live QPU in ~2 QPU-minutes, no γ intervention |
-| Noise robustness direction | Advantage GROWS under Kingston gate noise (1.39× ideal, 2.27× Aer+noise model, 2.80× live) |
 
 One row needs a scope note (added 2026-08-09): the F76 envelope row is the uniform-dephasing geometry, γ₀ on every site, with 4γ₀ the mirror-pair coherence rate in α units; it supports the γ₀ = const signature, not the single-site exposure formula.
 
-Every entry is consistent with the γ₀ = const prediction. None required, or could have benefited from, γ-profile engineering. The mirror observation sharpens the conclusion: the very direction of the advantage-growth with noise is wrong for a "γ should be tuned" framework, and exactly what γ₀ = const predicts.
+Every entry is consistent with the γ₀ = const prediction. None required, or could have benefited from, γ-profile engineering.
 
 **Why this counts as confirmation.** In the Popperian sense, a hypothesis is supported when it generates specific operational predictions that survive experimental test. It is not proven (no hypothesis of this kind can be); it is supported to the degree that alternatives would have failed. Here the alternative ("γ₀ is operationally controllable per-site, noise engineering dominates") would have predicted the opposite direction of every entry above. The confirmation is indirect (we never measured γ₀; we cannot) but it is structural and multi-pointed.
 

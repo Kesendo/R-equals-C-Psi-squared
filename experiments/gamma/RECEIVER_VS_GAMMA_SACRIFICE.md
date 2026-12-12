@@ -346,7 +346,7 @@ Predicted scaling:
 
 | N | bond count | bond-block split | F71-eigenstate prediction |
 |---|---|---|---|
-| 5 | 4 | 2+2 (balanced) | optimal, confirmed (alt-z-bits 0.843 here, 2.80× hardware) |
+| 5 | 4 | 2+2 (balanced) | optimal (existing data 0.843) |
 | 6 | 5 | 3+2 (unbalanced) | **suboptimal, untested** |
 | 7 | 6 | 3+3 (balanced) | optimal (existing data 0.490 confirms among odd-N) |
 | 8 | 7 | 4+3 (unbalanced) | **suboptimal, untested** |

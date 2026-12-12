@@ -240,7 +240,8 @@ with this?", this is your path.
    noise: 11.5× over the best noise-shaping at N = 5 in simulation. On
    the end-to-end readout the bonding modes' lead over the alternating
    bits grows with N, 1.39× at N = 5 to 4.59× at N = 13, and on
-   ibm_kingston bonding:2 beat the alternating bits by 2.80× at N = 5.
+   ibm_kingston bonding:2 beat the alternating bits at N = 5, beyond shot
+   noise.
 
 **After this you know:** How to read dephasing noise as signal, how
 to optimize the channel spatially (not just uniformly), how to choose
