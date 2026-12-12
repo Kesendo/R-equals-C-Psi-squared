@@ -3,8 +3,8 @@ using RCPsiSquared.Core.Inspection;
 
 namespace RCPsiSquared.Core.Knowledge;
 
-/// <summary>Typed <see cref="Claim"/> wrapper around a hardware-confirmed framework
-/// prediction (<see cref="Confirmation"/>). Used by F-theorem knowledge bases to surface
+/// <summary>Typed <see cref="Claim"/> wrapper around a registry entry (<see cref="Confirmation"/>)
+/// whose run confirmed its prediction. Used by F-theorem knowledge bases to surface
 /// their hardware-verified predictions as <see cref="Tier.Tier2Verified"/> nodes in the
 /// inspection tree, alongside the algebraic Tier-1 claims and Tier-2 empirical witnesses.
 ///

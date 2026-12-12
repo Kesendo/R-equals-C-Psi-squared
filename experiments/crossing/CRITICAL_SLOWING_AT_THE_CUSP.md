@@ -13,8 +13,9 @@ questions.
 
 # Critical Slowing at the Mandelbrot Cusp
 
-**Status:** Verified (asymptotic analytical expansion, April 5, 2026; hardware
-anchors April 16 + April 26, Kingston)
+**Status:** Verified (asymptotic analytical expansion, April 5, 2026). On Kingston
+hardware the F25 shape holds point by point with γ fitted in situ (April 26); the two-pair dwell
+secants of April 16 resolve neither the γ-invariance nor the prefactor.
 **Prediction verified:** [Prediction 2](MANDELBROT_CONNECTION.md) (Section 6)
 **Scripts:**
 
@@ -27,7 +28,7 @@ anchors April 16 + April 26, Kingston)
 [critical_slowing_mandelbrot_overlay.py](../../simulations/crossing/critical_slowing_mandelbrot_overlay.py)
 
 *Hardware (April 16 + April 26):*
-`ibm_quantum_tomography/run_cusp_slowing.py` (April 16, two-pair γ-invariance test) and `ibm_quantum_tomography/run_cusp_precision.py` (April 26, single-pair dense sampling), both external to this repo, in the IBM tomography directory. Plot scripts that read those runs and live here: [plot_cusp_precision.py](../../simulations/plot_cusp_precision.py), [plot_cusp_mandelbrot_hardware.py](../../simulations/plot_cusp_mandelbrot_hardware.py). What the April-16 run resolves, and what T1 does to the dwell: [k_dwell_hardware_precision.py](../../simulations/crossing/k_dwell_hardware_precision.py).
+`ibm_quantum_tomography/run_cusp_slowing.py` (April 16, two-pair γ-invariance comparison) and `ibm_quantum_tomography/run_cusp_precision.py` (April 26, single-pair dense sampling), both external to this repo, in the IBM tomography directory. Plot scripts that read those runs and live here: [plot_cusp_precision.py](../../simulations/plot_cusp_precision.py), [plot_cusp_mandelbrot_hardware.py](../../simulations/plot_cusp_mandelbrot_hardware.py). What the April-16 run resolves, and what T1 does to the dwell: [k_dwell_hardware_precision.py](../../simulations/crossing/k_dwell_hardware_precision.py).
 
 ---
 
@@ -552,7 +553,7 @@ The [n-XY Parity Selection Rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.m
 
 ---
 
-## Hardware Verification: IBM Kingston (2026-04-16)
+## Hardware Comparison: IBM Kingston (2026-04-16)
 
 **Backend:** ibm_kingston (Heron r2, 156 qubits)
 **Protocol:** Bell+ state preparation (H + CX), native delay instruction, 2-qubit state tomography (9 Pauli bases, 2048 shots per basis). No DD, no error mitigation.
@@ -640,7 +641,7 @@ on: purity 0.83 and 0.85 where the calibration T1 and T2 alone leave 0.95 and
 this dephasing and damping never holds (an l1 of 0.20 in those cells at the first delay, where
 shot noise alone stays below 0.12 in 99% of draws).
 
-### What this confirms
+### What this run shows
 
 1. **The reconstructed Bell+ trajectories cross `CΨ=1/4`.** In these two
    runs each crosses once, from above. The scalar level is not thereby a universal physical

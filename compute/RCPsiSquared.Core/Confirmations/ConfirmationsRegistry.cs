@@ -1,10 +1,11 @@
 namespace RCPsiSquared.Core.Confirmations;
 
-/// <summary>Hardware-confirmed framework predictions, indexed by name.
+/// <summary>Registered hardware entries, indexed by name: each a framework prediction beside
+/// what the device measured.
 ///
 /// Mirrors <c>simulations/framework/confirmations.py</c>. Each entry binds a framework
 /// prediction to a specific IBM Quantum run with measured values, raw-data pointer, and
-/// experiment writeup. Used to look up "is this prediction hardware-confirmed?" without
+/// experiment writeup. Used to look up what a prediction met on the device without
 /// re-deriving.
 /// </summary>
 public static class ConfirmationsRegistry
@@ -679,7 +680,7 @@ public static class ConfirmationsRegistry
         _all.Where(c => c.QubitPath != null && c.QubitPath.SequenceEqual(path));
 
     /// <summary>Combined filter: by machine + by exact qubit path. Useful for
-    /// "what has been confirmed on path X of machine Y?" pre-submit lookups.</summary>
+    /// "what has been registered on path X of machine Y?" pre-submit lookups.</summary>
     public static IEnumerable<Confirmation> ByMachineAndPath(string machine, IReadOnlyList<int> path) =>
         ByPath(path).Where(c => c.Machine == machine);
 

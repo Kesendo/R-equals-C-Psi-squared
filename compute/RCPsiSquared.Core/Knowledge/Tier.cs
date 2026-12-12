@@ -16,7 +16,7 @@ namespace RCPsiSquared.Core.Knowledge;
 ///         derivation yet; promotion to Tier 1 needs the missing piece.</item>
 ///   <item><see cref="Tier2Empirical"/>: empirical pattern across (c, N) without proof.</item>
 ///   <item><see cref="Tier2Verified"/>: hardware-confirmed prediction (Marrakesh / Kingston
-///         entries in <c>ConfirmationsRegistry</c>).</item>
+///         entries in <c>ConfirmationsRegistry</c> whose run confirmed it).</item>
 ///   <item><see cref="OpenQuestion"/>: identified gap with a tractable approach.</item>
 ///   <item><see cref="Retracted"/>: claim was made, then refuted by extended-N data.</item>
 /// </list>

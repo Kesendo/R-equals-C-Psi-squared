@@ -56,7 +56,7 @@ Chosen by an Aer pre-scan to bracket the predicted CΨ = 1/4 crossing.
 
 The earlier-than-predicted crossing is consistent with Kingston's real free-induction decay being faster than the Hahn-echo T2 reported by `backend.properties()` (the Aer pre-scan used the echo value).
 
-**Absolute prefactor:** the secants 0.649 and 0.694 and the pure-Z-dephasing Bell⁺ value 1.0801 all lie inside the secants' shot-noise ranges; in the run's units, with γ from the shorter T2, F57's own model with the calibration T2 reads 1.46 (A) and 1.26 (B) at the tangent. What T1 does to the prefactor is computed in [CRITICAL_SLOWING_AT_THE_CUSP](../../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Hardware Verification).
+**Absolute prefactor:** the secants 0.649 and 0.694 and the pure-Z-dephasing Bell⁺ value 1.0801 all lie inside the secants' shot-noise ranges; in the run's units, with γ from the shorter T2, F57's own model with the calibration T2 reads 1.46 (A) and 1.26 (B) at the tangent. What T1 does to the prefactor is computed in [CRITICAL_SLOWING_AT_THE_CUSP](../../experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md) (Hardware Comparison).
 
 ## Structure of the JSON
 

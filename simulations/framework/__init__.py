@@ -11,14 +11,14 @@ Modules:
   chain_system  — ChainSystem (Section 18 cockpit, the workhorse class)
   dephased_system: DephasedSystem (any H + per-site rates + covariance: the system every instrument reads)
   receiver      — Receiver (state-bearing F71-aware wrapper)
-  confirmations — Confirmations (hardware-confirmed predictions registry)
+  confirmations — Confirmations (registered hardware entries: predictions beside measurements)
   letter_cube   — the letter cube: a string's point (k_Z, k_X, k_Y), its rate, the Hamiltonian's moves
   cube_tables   — the Theodolite's tables: per-site and per-window generator tables, the 192 one-site moves (sympy; import it explicitly, it is not re-exported)
 
 Quick start:
     import framework as fw
 
-    # Hardware-confirmed predictions (no doc reading)
+    # Registered hardware entries (no doc reading)
     fw.Confirmations.list_names()
     fw.Confirmations.lookup('palindrome_trichotomy')
 

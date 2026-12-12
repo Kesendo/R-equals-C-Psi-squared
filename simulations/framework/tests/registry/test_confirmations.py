@@ -1,4 +1,4 @@
-"""Tests for the Confirmations registry of hardware-confirmed predictions."""
+"""Tests for the Confirmations registry of hardware entries."""
 from __future__ import annotations
 
 import sys

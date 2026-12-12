@@ -1,9 +1,9 @@
-"""Hardware-confirmed framework predictions registry."""
+"""Registered hardware entries: framework predictions beside what the device measured."""
 from __future__ import annotations
 
 
 class Confirmations:
-    """Hardware-confirmed framework predictions, accessible by name.
+    """Registered hardware entries by name: a framework prediction beside what the device measured.
 
     Each entry maps a name to: date, machine, job_id, observable,
     predicted_value, measured_value, hardware_data, experiment_doc,

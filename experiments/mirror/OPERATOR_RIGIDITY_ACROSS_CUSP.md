@@ -25,7 +25,7 @@ The cusp at CΨ = 1/4 is the saddle-node bifurcation where the quantum
 regime gives way to the classical one. At the **state level** the Bell+
 trajectory crosses CΨ = 1/4 per F25 on IBM Kingston hardware, point by point
 with RMS 0.0097 (April 26); the two-pair dwell secants (April 16) do not
-resolve the invariance of K_dwell = γ·t_dwell (CRITICAL_SLOWING_AT_THE_CUSP, Hardware Verification).
+resolve the invariance of K_dwell = γ·t_dwell (CRITICAL_SLOWING_AT_THE_CUSP, Hardware Comparison).
 
 At the **operator level**, things look different. The 120-Pauli-pair
 trichotomy 15 truly / 46 soft / 59 hard is N-stable through N=3, 4, 5

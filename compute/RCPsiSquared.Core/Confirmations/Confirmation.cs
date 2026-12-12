@@ -1,6 +1,6 @@
 namespace RCPsiSquared.Core.Confirmations;
 
-/// <summary>A single hardware-confirmed framework prediction. Each entry records a
+/// <summary>A single registered hardware entry. Each entry records a
 /// specific prediction-vs-measurement comparison from an IBM Quantum (or similar) run,
 /// the framework primitive that produced the prediction, and pointers to the raw data
 /// and the experiment writeup.
@@ -10,7 +10,7 @@ namespace RCPsiSquared.Core.Confirmations;
 /// pointer makes the path unambiguous; entries without a documented path keep it
 /// null. Used by <see cref="ConfirmationsRegistry.ByPath"/> /
 /// <see cref="ConfirmationsRegistry.ByMachineAndPath"/> for "what has been
-/// confirmed on this path?" lookups before a new submission.</para>
+/// registered on this path?" lookups before a new submission.</para>
 /// </summary>
 public sealed record Confirmation(
     string Name,

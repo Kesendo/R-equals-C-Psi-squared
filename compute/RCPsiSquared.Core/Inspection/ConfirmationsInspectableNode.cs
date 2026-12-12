@@ -13,7 +13,7 @@ public static class ConfirmationsInspectableNode
         var entries = ConfirmationsRegistry.All;
         return new InspectableNode(
             displayName: "confirmations",
-            summary: $"{entries.Count} hardware-confirmed prediction(s)",
+            summary: $"{entries.Count} registered hardware entries",
             children: entries.Select(Entry).ToArray());
     }
 

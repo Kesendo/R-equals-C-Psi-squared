@@ -5,7 +5,7 @@ structural identity, with a direct pointer to the corresponding entry in
 [`docs/ANALYTICAL_FORMULAS.md`](../../docs/ANALYTICAL_FORMULAS.md). This is the
 without-guessing back-reference: from any Core file, find the math here.
 
-For hardware-confirmed predictions on top of these formulas, see
+For the registered hardware entries on top of these formulas, see
 `Confirmations/ConfirmationsRegistry.cs` (mirrors `simulations/framework/confirmations.py`).
 
 ---
@@ -247,7 +247,7 @@ For hardware-confirmed predictions on top of these formulas, see
 
 | C# | Source |
 |----|--------|
-| `ConfirmationsRegistry.All` | hardware-confirmed framework predictions, mirroring `simulations/framework/confirmations.py` |
+| `ConfirmationsRegistry.All` | registered hardware entries (framework predictions beside measurements), mirroring `simulations/framework/confirmations.py` |
 | `ConfirmationsRegistry.Lookup(name)` | by-name lookup; 24 Marrakesh/Kingston/Torino entries spanning February–July 2026 |
 
 ---
