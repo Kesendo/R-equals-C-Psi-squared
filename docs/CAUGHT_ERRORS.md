@@ -7545,3 +7545,83 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - reflections/ON_THE_LIMITS.md:104 counts "Kingston cusp" among "The hardware verifications" without naming the run.
   - CLAUDE.md and AGENTS.md still call the registry "hardware-confirmed predictions" (Tom's).
 - **Anchor:** `experiments/crossing/CRITICAL_SLOWING_AT_THE_CUSP.md` (Status; Hardware Comparison); `simulations/framework/confirmations.py`; `compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs`, `Confirmation.cs`; `compute/RCPsiSquared.Core/Knowledge/HardwareConfirmationClaim.cs`, `Tier.cs`.
+
+## 2026-12-12, the Kingston receiver run read against its own circuit: rows of different objects read as "grows with noise", a T1 mechanism, "confirmed" against the page's own decision matrix, F67 and F71 for objects they do not own, and states that carry letters the circuit cannot write (IBM_RECEIVER_ENGINEERING_SKETCH, Confirmations registry in Python and C#)
+
+- **What was wrong.**
+  - The page read 1.39× (ideal), 2.27× (Aer) and 2.80× (Kingston) as "the advantage GROWS with noise level". The 1.39 is the peak over time of MI(0, 4) under continuous dephasing at γ₀ = 0.05 (`experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md`); the other two are MI at t = 0.8 of a three-step first-order Trotter circuit. Like for like at t = 0.8: the exact evolution gives 1.46, the noiseless circuit 2.32, Aer 2.27. The step from 1.46 to 2.32 is the circuit's own (the operator norm of U_Trotter − U is 1.25), before any noise.
+  - Its mechanism, bonding:2's one delocalised excitation against alt-z-bits' "two independent T1 decay channels", had nothing under it: Aer, whose model is thermal relaxation alone, keeps 97% and 95% of the noiseless MI and the ratio near the noiseless one. The Aer table's "retention" of 55% and 91% was read against the peak-MI column, its "2 Trotter steps" are 3 in the file, and the hardware considerations put the Trotter error at "a few %" of the observable, where the noiseless circuit's alt-z-bits MI is half the exact evolution's (0.479 against 0.995).
+  - The Status line said "confirmed on hardware", where the page's decision matrix, set before the run from the Aer values, puts 0.073 and 0.205 at the edge of "Both MI < 0.2: noise-dominated" and far below its positive branch.
+  - The registry entry said "Confirms F67 + F71 structure on hardware". F67 is the k = 1 mode beside a reference qubit on an XY chain under endpoint dephasing, F71 the c₁ bond mirror; the run tests neither. Its description called the run "Largest engineering lever in the framework portfolio", and its predicted value held "4000-5500× over ENAQT in simulation" and "ratio ≈ 1.4-3× hardware-realistic".
+  - Smaller errors on the page and around it, each repaired:
+    - the title's "Validation";
+    - "What this tests": "the F67 bonding mode k=2", "N=5 through N=11", and T1/T2 said to add "multi-site dephasing on top of the uniform γ₀ = const assumption", for a circuit with no engineered dephasing;
+    - the outcome list's "Validates receiver menu as operational";
+    - Sweep 2's "Confirms F67 mode-k structure";
+    - the pre-run estimate "signal-to-noise should still be above threshold for MI(0, 4) ≥ 0.3";
+    - the Aer noise model described with "depolarising", which the pipeline does not add;
+    - "XX-only evolution" for a run that drops only the ZZ rotation;
+    - "F75 decay envelope" for F76's;
+    - F75 said to predict "the MI peak values", where it gives the MI at t = 0;
+    - S(ρ_AB) 1.670 for 1.669;
+    - OPEN_THREAD_GAMMA0_INFORMATION:148: "advantage grows with noise" with the T1 mechanism, "F67 gives the single-excitation eigenmodes" and the bonding modes "all reachable by single-qubit state preparation", where bonding:2's preparation is entangling.
+  - Beyond the page, the look back found that both hardware states carry the end pair's eight parity-odd letters, length 0.45 and 0.36. Those letters are F61's n_XY parity: the circuit keeps them at zero gate by gate, and so do dephasing, damping and depolarising between any two gates. Against them: a shot-noise 99th percentile of about 0.04, 0.004 in Aer, about 0.02 written by readout. The Marrakesh run of the next day carries them too (0.30–0.45). So the size of the 2.80 is not read against the circuit's 2.32; the ordering holds beyond shot noise (68% range of the ratio 2.53–3.04).
+- **How caught.** Tom, 2026-12-12, after the dwell alignment: "Lass uns CLAUDE.md und AGENTS.md angleichen, dann könnten wir uns die offenen Sachen anschauen. Der Rückblick bringt Klarheit." The entry above had left this registry line open. The checks: a bootstrap of the stored states; the noiseless circuit rebuilt from the pipeline's code and identified against the Aer states; the letters read on the cube. Four review rounds followed (3, 3, 2 and 1 readers).
+- **Repair.**
+  - New data and script: data/ibm_receiver_engineering_april2026/ (the hardware run, two Aer runs, the calibration of the day) and simulations/hardware/receiver_hardware_precision.py (bootstrap, like for like, the letters with a gate-by-gate covariance gate, readout, Marrakesh).
+  - The page: the Status line, the result section (like-for-like table, the letters, what the averaged states do and do not say), the Aer section, the Trotter paragraph, a new open question and the sweep record.
+  - Both registry entries, line counts unchanged.
+  - The copies:
+    - experiments/README and hardware/README;
+    - HANDSHAKE_ALGEBRA (Tier line and run paragraph);
+    - HEISENBERG_RELOADED (the row, and the Reading's exception for the receiver and K-partnership rows);
+    - PRIMORDIAL_GAMMA_CONSTANT (the noise-direction row and the sentence leaning on it removed);
+    - RECEIVER_VS_GAMMA_SACRIFICE:349;
+    - OPEN_THREAD_GAMMA0_INFORMATION:148, its F67 labels included;
+    - README (§6, design rule 2, and "What is NOT established") and READING_GUIDE;
+    - SYMMETRY_FAMILY_INVENTORY (its sweep line);
+    - ON_TWO_TIMES (link text).
+- **Closed from the entry above's Left open.**
+  - review/OPEN_THREAD_GAMMA0_INFORMATION.md:164 heads "Two hardware entries".
+  - CLAUDE.md and AGENTS.md (local, not tracked) now name the registry's entries.
+  - reflections/ON_THE_LIMITS.md:104 needs nothing: its "Kingston cusp" is the April-26 F25 run, which holds point by point.
+- **Errors born in the repair, caught by the rounds.**
+  - Round 1:
+    - "Both MI in the noise-dominated branch" in the Status line and registry, where bonding:2 reads 0.205 and the body said "at the edge".
+    - "Every gate of both circuits" for the evolution's gates.
+    - "T1 and T2 act inside the compiled gates", where damping writes nearly all of the 0.004 (a dephasing-only model writes almost none; inside bonding:2's preparation dephasing writes some).
+    - An Aer model "on every gate and idle", where no idle instruction acts.
+    - 0.996 and 0.480 rounded twice.
+    - A control that could not fail.
+    - The heaviest: the ratio of the MI that remain after the parity-odd letters are averaged away (1.42) read as "the measured 2.80 rests on letters the circuit cannot write" and as falling "below the noiseless 2.32".
+  - Round 2:
+    - That reading is a projection, not the counterfactual run. MI is nonlinear; the average adds correlation (alt-z-bits rises from 0.073 to 0.086). The letters it keeps are not the circuit's (ZZ reads +0.010 and +0.203 against −0.552 and −0.516). Its value moves with a turn that tilts Z.
+    - One reader proposed the stronger projection onto the pair's excitation-number blocks (1.55), from the noiseless circuit's number conservation. Another showed that noise between the RXX and RYY of one bond breaks that conservation, so the symmetry gate by gate is the parity alone.
+    - The docstring promised a damping control the code did not run.
+  - Round 3:
+    - The frame caveat had been given as the reason; the reason is the added correlation and the foreign even letters.
+    - "Kingston keeps 15% and 18%" read as retention.
+    - "Readout does not write them", where readout writes about 0.02.
+    - The covariance sentence had no gate.
+  - Round 4: the parity rule is F61's, and the sweep record did not name it; "at most 0.05" was a sample maximum.
+- **Shape.** New:
+  - 606, a sequence across rows that are different objects, read as a trend in one variable;
+  - 607, a verdict word written against the page's own pre-stated decision rule;
+  - 608, a projection of a measured state onto the model's symmetry, read as the model's value of a nonlinear measure;
+  - 609, the symmetry of the noiseless circuit taken for the one that the noise between its gates keeps.
+
+  Known:
+  - 2, an F-number written for an object it does not own (F67, F71);
+  - 110, a mechanism with no gate on it (the T1 channels);
+  - 156, a short form wider than the body's fence ("in the noise-dominated branch");
+  - 193, a number from a console run promised by the gate's docstring (the damping control);
+  - 370, a control that is a corollary of its own construction (two bootstraps of one state, which contain a ratio of 1 by exchangeability; kept as a demonstration that the ordering gate goes red, not as evidence).
+- **Left open.**
+  - Tom's: whether hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md keeps its Tier 2 on this run, which had no γ arm. This touches its lines 8, 10, 178 and 186 and "Every entry is consistent". The same question stands for hypotheses/README.md:22 and :36, reflections/ON_TWO_TIMES.md:66 ("operational signature confirmed"), experiments/dynamics/F64_TOPOLOGY_GENERALIZATION.md:83, and HANDSHAKE_ALGEBRA's falsification condition 4.
+  - "F67" as the house name of the bonding-mode receiver menu, where F65 holds the modes: README §6, READING_GUIDE, PRIMORDIAL_GAMMA_CONSTANT, RECEIVER_VS_GAMMA_SACRIFICE, HANDSHAKE_ALGEBRA (:6, :32, :88), reflections/ON_TWO_TIMES.md:66, experiments/README.md:274, IBM_K_PARTNERSHIP_SKETCH (:13, :103), the K-partnership data README.
+  - IBM_K_PARTNERSHIP_SKETCH reads K-partner deviations (15% and 46%) off MI values that carry the same letters. HEISENBERG_RELOADED's K-partnership row still says "K-symmetry preserved", and `chiral_mirror_law`'s description does not mention the letters.
+  - What writes the letters, on two devices; bonding:2's |11⟩ population of 0.185 from one excitation.
+  - The page's outcome list (positive: bonding:2 measurably beats) and its decision matrix disagree on this run; its planning sections keep pre-run estimates (latest calibration 04-23, fidelity ~0.78, "the peak-at-t=0.8 prediction"). RECEIVER_VS_GAMMA_SACRIFICE's open list still plans "the first hardware datapoint".
+  - ConfirmationsRegistryTests' comment calls this entry's path undocumented; the data file holds [31, 32, 33, 34, 35].
+  - The Python and C# registries differ in wording on 16 other entries.
+- **Anchor:** `experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md` (Status; Hardware result); `data/ibm_receiver_engineering_april2026/README.md`; `simulations/hardware/receiver_hardware_precision.py`; `simulations/framework/confirmations.py` and `compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs` (`bonding_mode_receiver`).
