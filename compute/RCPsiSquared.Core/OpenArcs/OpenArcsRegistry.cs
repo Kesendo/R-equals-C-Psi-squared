@@ -3872,7 +3872,7 @@ public static class OpenArcsRegistry
                 + "surfaces still assert what was withdrawn. Inventory, so nobody has to re-find it: "
                 + "review/EMERGING_QUESTIONS.md:185/218/282/312 (EQ-013's resolution generalizes BOTH "
                 + "withdrawn candidates into a universal), review/MERGE_LOG_methodology.md:200, "
-                + "hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md:154 (the gamma-zero-as-constant regress "
+                + "hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md, its Consistency section (the gamma-zero-as-constant regress "
                 + "termination rested on it: REPAIRED 2026-08-29, the termination does not need the withdrawn "
                 + "premise because a unit does not regress, and that file's own 'What remains open' already said "
                 + "so),hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md:22/63/171 (a Tier "

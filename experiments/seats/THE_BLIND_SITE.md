@@ -101,15 +101,15 @@ d_w-dimensional algebra. §6 both uses it and reports an internal inconsistency
 in it that this page's own state exhibits.
 
 **`hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md` has the word and the observation.**
-Line 133: "when the dephased site sits on a node of a Hamiltonian eigenmode,
+Its section on chains N=3..7: "when the dephased site sits on a node of a Hamiltonian eigenmode,
 that mode is **blind to dephasing**, its partners degenerate together, and the
-fine structure collapses", from an N = 5 B-position scan; line 144 adds "for
-interior B the slowest S-coherence mode can be exactly dark, |a_B|² = 0". So the
+fine structure collapses", from an N = 5 B-position scan; its section on the inside
+observer adds that the slowest S-coherence mode can be exactly dark, |a_B|² = 0. So the
 title word is borrowed, and so is the qualitative interior-B observation. What
 that scan reports is the collapse of the α-value count, and those numbers must
 be quoted with their scope: the familiar 57 at an endpoint, 7 at positions 1
 and 3, 8 at the centre are counts of distinct *first-order* values binned at
-tolerance γ₀·10⁻³, and the same line gives 110, 25 and 12 distinct eigenvalues
+tolerance γ₀·10⁻³, and the same paragraph gives 110, 25 and 12 distinct eigenvalues
 at finite γ₀ = 0.1. Either way it counts
 α-values, not a subspace dimension per seat.
 
@@ -232,11 +232,11 @@ mask = −2·Σ_{differing bits} γ_q, matching γ_k(Z_k ρ Z_k − ρ).
 
 **The sweep for §5's seat-pencil addition, 2026-08-25, run by three agents.**
 What it found is why the addition is a route and not a theorem.
-**`docs/ANALYTICAL_FORMULAS.md`**: F157 (line 7865) already says the count covers
+**`docs/ANALYTICAL_FORMULAS.md`**: F157 already says the count covers
 this block, "NOT F152's (0,1) coherence block, whose undamped modes the same
-count also counts"; F64 (line 1872) already states its L_coh form exact at every
+count also counts"; F64 already states its L_coh form exact at every
 γ_B and fences only the H-eigenvector *amplitude* reading, not the node
-criterion; F4's seat bullets (line 421) already say the general count carries "neither the
+criterion; F4's seat bullets already say the general count carries "neither the
 zero-bond fence nor a simplicity hypothesis". So the dynamical reading was
 committed before this was written and is not claimed here. **`experiments/`**:
 §5 above already carries the two-line bijection; [The Seat That
@@ -1041,8 +1041,8 @@ generalised from two measured cases.
 
 | | source |
 |---|---|
-| rate = 0 ⟺ node at the dephasing site | F64 (line 1872), `EMERGING_QUESTIONS.md:542` |
-| "blind to dephasing" as the name, and interior-B nodes | `PRIMORDIAL_GAMMA_CONSTANT.md:133, 144` |
+| rate = 0 ⟺ node at the dephasing site | F64, `EMERGING_QUESTIONS.md:542` |
+| "blind to dephasing" as the name, and interior-B nodes | `PRIMORDIAL_GAMMA_CONSTANT.md`, sections on chains N=3..7 and on the inside observer |
 | "blind subspace" as a typed term with a Meta-Theorem | `ORTHOGONALITY_SELECTION_FAMILY.md:37, 279` |
 | the two-condition DFS logic, and that (i) alone fails | `J_BLIND_RECEIVER_CLASSES.md:32-40` |
 | h_SE = (N−1)J·Id − 2J·𝓛, Neumann modes, nondegeneracy | `PROOF_UNIFORM_LAW.md` B0, gated entry-exactly |

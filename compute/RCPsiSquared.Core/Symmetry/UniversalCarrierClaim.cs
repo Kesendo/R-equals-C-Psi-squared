@@ -88,7 +88,7 @@ public sealed class UniversalCarrierClaim : Claim
                          "The impossibility from inside IS the c-analog faithfulness (c makes absolute motion unobservable; " +
                          "γ₀ makes absolute rate unobservable). Caveat: β=v/c↔Q (rapidity) is rejected in " +
                          "experiments/crossing/DECOHERENCE_RELATIVITY.md; the parallel is epistemological, not a metric. " +
-                         "Live: inspect --root symphony --tempo-ratio 20. Plain-words for non-programmers: " +
+                         "Live: inspect --root symphony --N 5 --tempo-ratio 20. Plain-words for non-programmers: " +
                          "hypotheses/GAMMA_IS_LIGHT.md ('What if you put the actual speed of light into the formula?').");
             yield return InspectableNode.RealScalar("DefaultGammaZero", DefaultGammaZero);
             yield return InspectableNode.RealScalar("DefaultSingleDisagreementCellCost (= 2·γ₀)", DefaultSingleDisagreementCellCost);
@@ -100,9 +100,9 @@ public sealed class UniversalCarrierClaim : Claim
             yield return new InspectableNode("hardware readings",
                 summary: "IBM Q52 absorption ratio 1.03, the consistency of two fits to one decay (at N = 1 γ* is read off the same envelope; AbsorptionTheoremClaim); IBM Run 3 ¼-boundary 1.9% deviation; Marrakesh Δ(soft, truly) = −0.722. γ₀ measured only via Q-ratios.");
             yield return new InspectableNode("live certification (the two-tempo Taktgeber)",
-                summary: "the carrier's inside-invisibility is checked live: inspect --root symphony --tempo-ratio 20 " +
+                summary: "the carrier's inside-invisibility is checked live: inspect --root symphony --N 5 --tempo-ratio 20 " +
                          "plays the piece at γ₀ and 20·γ₀ (Q fixed, K-grid fixed) and certifies every dimensionless " +
-                         "lens is a pure (Q,K)-observable (residual ≈ 1e-16). Exact rescaling identity, certified: " +
+                         "lens is a pure (Q,K)-observable (residual at rounding level, 1.34E-14 at N = 5). Exact rescaling identity, certified: " +
                          "the seam where a lens 'sees the carrier' is where γ₀ becomes measurable.");
             yield return new InspectableNode("the two clocks (descendant)",
                 summary: "ClockHandLadderClaim reads the carrier-blindness as γ-protection of the coherence hand: " +

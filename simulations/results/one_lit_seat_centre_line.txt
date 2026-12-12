@@ -1,0 +1,116 @@
+One lit seat on the XY chain: centre-line modes in the pinned blocks
+==================================================================
+
+Uniform chain (J = 1). m = Krylov dimension of e_B, blind = N - m,
+self = Krylov modes that are their own partner (pure loss, y > 0).
+  N=3 B=0: m=3 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=3 B=1: m=2 blind=1  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=3 B=2: m=3 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=4 B=0: m=4 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=4 B=1: m=4 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=4 B=2: m=4 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=4 B=3: m=4 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=5 B=0: m=5 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=5 B=1: m=4 blind=1  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=5 B=2: m=3 blind=2  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=5 B=3: m=4 blind=1  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=5 B=4: m=5 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=6 B=0: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 2]
+  N=6 B=1: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=6 B=2: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=6 B=3: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=6 B=4: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=6 B=5: m=6 blind=0  self at gamma 1/10, 3/10, 7/10 = [0, 0, 2]
+  N=7 B=0: m=7 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=7 B=1: m=6 blind=1  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=7 B=2: m=7 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=7 B=3: m=4 blind=3  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=7 B=4: m=7 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+  N=7 B=5: m=6 blind=1  self at gamma 1/10, 3/10, 7/10 = [0, 0, 0]
+  N=7 B=6: m=7 blind=0  self at gamma 1/10, 3/10, 7/10 = [1, 1, 1]
+
+G3 at odd N, m even exactly at the odd seats: True
+READ gamma = 7/10, m even, pairs already broken (N, B, self): [(6, 0, 2), (6, 5, 2)]
+
+RED: Z field 37/100 on site 3 of the N=5 chain, seat B=1:
+  symmetry residual nonzero: True; pure-loss polynomial not real: True
+  pinned-block centre-line read at gamma 0.1, 0.3, 0.7: [0, 0, 0] (32 each without the field)
+
+READ pinned-block centre-line counts (double precision) vs 4 * 2^(m/2) * 2^blind
+where m is even and no Krylov mode is its own partner, else 0:
+  N=3 B=0: m=3  predicted [0, 0, 0]  read [0, 0, 0]
+  N=3 B=1: m=2  predicted [16, 16, 16]  read [16, 16, 16]
+  N=3 B=2: m=3  predicted [0, 0, 0]  read [0, 0, 0]
+  N=4 B=0: m=4  predicted [16, 16, 16]  read [16, 16, 16]
+  N=4 B=1: m=4  predicted [16, 16, 16]  read [16, 16, 16]
+  N=4 B=2: m=4  predicted [16, 16, 16]  read [16, 16, 16]
+  N=4 B=3: m=4  predicted [16, 16, 16]  read [16, 16, 16]
+  N=5 B=0: m=5  predicted [0, 0, 0]  read [0, 0, 0]
+  N=5 B=1: m=4  predicted [32, 32, 32]  read [32, 32, 32]
+  N=5 B=2: m=3  predicted [0, 0, 0]  read [0, 0, 0]
+  N=5 B=3: m=4  predicted [32, 32, 32]  read [32, 32, 32]
+  N=5 B=4: m=5  predicted [0, 0, 0]  read [0, 0, 0]
+  N=6 B=0: m=6  predicted [32, 32, 0]  read [32, 32, 0]
+  N=6 B=1: m=6  predicted [32, 32, 32]  read [32, 32, 32]
+  N=6 B=2: m=6  predicted [32, 32, 32]  read [32, 32, 32]
+  N=6 B=3: m=6  predicted [32, 32, 32]  read [32, 32, 32]
+  N=6 B=4: m=6  predicted [32, 32, 32]  read [32, 32, 32]
+  N=6 B=5: m=6  predicted [32, 32, 0]  read [32, 32, 0]
+  N=7 B=0: m=7  predicted [0, 0, 0]  read [0, 0, 0]
+  N=7 B=1: m=6  predicted [64, 64, 64]  read [64, 64, 64]
+  N=7 B=2: m=7  predicted [0, 0, 0]  read [0, 0, 0]
+  N=7 B=3: m=4  predicted [128, 128, 128]  read [128, 128, 128]
+  N=7 B=4: m=7  predicted [0, 0, 0]  read [0, 0, 0]
+  N=7 B=5: m=6  predicted [64, 64, 64]  read [64, 64, 64]
+  N=7 B=6: m=7  predicted [0, 0, 0]  read [0, 0, 0]
+
+READ random rational couplings in [1/2, 3/2], two draws per N = 4, 5, 6:
+  N=4 J=['9/10', '9/10', '9/10'] B=0 m=4: predicted/read ['16/16', '16/16', '0/0']
+  N=4 J=['9/10', '9/10', '9/10'] B=1 m=4: predicted/read ['16/16', '16/16', '16/16']
+  N=4 J=['9/10', '9/10', '9/10'] B=2 m=4: predicted/read ['16/16', '16/16', '16/16']
+  N=4 J=['9/10', '9/10', '9/10'] B=3 m=4: predicted/read ['16/16', '16/16', '0/0']
+  N=4 J=['3/5', '7/10', '3/2'] B=0 m=4: predicted/read ['16/16', '16/16', '0/0']
+  N=4 J=['3/5', '7/10', '3/2'] B=1 m=4: predicted/read ['16/16', '16/16', '0/0']
+  N=4 J=['3/5', '7/10', '3/2'] B=2 m=4: predicted/read ['16/16', '16/16', '16/16']
+  N=4 J=['3/5', '7/10', '3/2'] B=3 m=4: predicted/read ['16/16', '16/16', '16/16']
+  N=5 J=['6/5', '3/2', '13/10', '7/5'] B=0 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=5 J=['6/5', '3/2', '13/10', '7/5'] B=1 m=4: predicted/read ['32/32', '32/32', '32/32']
+  N=5 J=['6/5', '3/2', '13/10', '7/5'] B=2 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=5 J=['6/5', '3/2', '13/10', '7/5'] B=3 m=4: predicted/read ['32/32', '32/32', '32/32']
+  N=5 J=['6/5', '3/2', '13/10', '7/5'] B=4 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=5 J=['3/2', '1/2', '3/5', '7/10'] B=0 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=5 J=['3/2', '1/2', '3/5', '7/10'] B=1 m=4: predicted/read ['32/32', '32/32', '32/32']
+  N=5 J=['3/2', '1/2', '3/5', '7/10'] B=2 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=5 J=['3/2', '1/2', '3/5', '7/10'] B=3 m=4: predicted/read ['32/32', '32/32', '32/32']
+  N=5 J=['3/2', '1/2', '3/5', '7/10'] B=4 m=5: predicted/read ['0/0', '0/0', '0/0']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=0 m=6: predicted/read ['32/32', '32/32', '0/0']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=1 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=2 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=3 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=4 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['1', '6/5', '4/5', '6/5', '11/10'] B=5 m=6: predicted/read ['32/32', '32/32', '0/0']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=0 m=6: predicted/read ['32/32', '0/0', '0/0']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=1 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=2 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=3 m=6: predicted/read ['32/32', '32/32', '0/0']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=4 m=6: predicted/read ['32/32', '32/32', '32/32']
+  N=6 J=['9/10', '7/5', '3/5', '13/10', '11/10'] B=5 m=6: predicted/read ['32/32', '32/32', '0/0']
+
+READ off the chain at N = 5 (bonds of strength 1), centre-line counts in the pinned
+blocks / in every block, at gamma = 0.1, 0.3, 0.7; m from the exact Krylov rank:
+  Y-junction (centre 0, short arms 1, 2, long arm 3-4) B=0: m=4  pinned/all ['0/16', '0/16', '0/16']
+  Y-junction (centre 0, short arms 1, 2, long arm 3-4) B=1: m=5  pinned/all ['0/0', '0/0', '0/0']
+  Y-junction (centre 0, short arms 1, 2, long arm 3-4) B=2: m=5  pinned/all ['0/0', '0/0', '0/0']
+  Y-junction (centre 0, short arms 1, 2, long arm 3-4) B=3: m=4  pinned/all ['16/248', '16/184', '16/184']
+  Y-junction (centre 0, short arms 1, 2, long arm 3-4) B=4: m=4  pinned/all ['0/16', '0/16', '0/16']
+  star (hub 0) B=0: m=2  pinned/all ['80/792', '80/792', '80/728']
+  star (hub 0) B=1: m=3  pinned/all ['0/0', '0/0', '0/0']
+  star (hub 0) B=2: m=3  pinned/all ['0/0', '0/0', '0/0']
+  star (hub 0) B=3: m=3  pinned/all ['0/0', '0/0', '0/0']
+  star (hub 0) B=4: m=3  pinned/all ['0/0', '0/0', '0/0']
+  Y-junction B=3, block (2,0), gamma=0.1: lambda = -0.100000+1.410674j, weight on (e1 - e2)/sqrt2 times the arm 0-3-4: 1.000000000000000
+  Y-junction B=3, block (2,0), gamma=0.1: lambda = -0.100000-1.410674j, weight on (e1 - e2)/sqrt2 times the arm 0-3-4: 1.000000000000000
+  Y-junction B=3, block (2,0), gamma=0.7: lambda = -0.700000+1.228821j, weight on (e1 - e2)/sqrt2 times the arm 0-3-4: 1.000000000000000
+  Y-junction B=3, block (2,0), gamma=0.7: lambda = -0.700000-1.228821j, weight on (e1 - e2)/sqrt2 times the arm 0-3-4: 1.000000000000000
+
+ALL GATES PASS

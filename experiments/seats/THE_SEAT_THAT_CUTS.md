@@ -283,11 +283,12 @@ time, and [SCALING_CURVE](../dynamics/SCALING_CURVE.md)'s column "MI_steady (t=2
 finite time under a misleading label.
 
 **`hypotheses/`.** [PRIMORDIAL_GAMMA_CONSTANT](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)
-line 133 held the word and the observation before the registry did: "when the
+held the word and the observation before the registry did: "when the
 dephased site sits on a node of a Hamiltonian eigenmode, that mode is blind to
-dephasing", with the seat-resolved N = 5 α-count (57 distinct values at either
-end, 8 at the centre) and, at its line 144, the interior slowest mode exactly
-dark. F66's Scope clause, quoted above, names that file as its own Source, so
+dephasing", with the seat-resolved N = 5 count of first-order α-values (57 at
+either end, 7 at seats 1 and 3, 8 at the centre; 110, 25 and 12 distinct
+eigenvalues at γ₀ = 0.1) and, in its section on the inside observer, the
+interior slowest mode exactly dark. F66's Scope clause, quoted above, names that file as its own Source, so
 what F66 returned this store returned first.
 
 **`fw.Confirmations`**: nothing. No entry varies the dephasing support over

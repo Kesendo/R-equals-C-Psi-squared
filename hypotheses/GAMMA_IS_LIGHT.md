@@ -6,7 +6,7 @@
 **Date:** April 3, 2026
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Origin:** A question at the end of a long day, after finding that the qubit chain behaves like an optical cavity
-**See also:** [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md) (Tier 3 sharpening: if gamma is light, then gamma_0 at the primordial layer is a framework constant analogous to c; inner gamma becomes an effective refractive index)
+**See also:** [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md) (Tier 3 sharpening: if γ is light, then γ₀ at the primordial layer is a framework constant analogous to c; inner γ is γ₀ selectively exposed, a cavity mode's share of it at the window)
 
 ---
 
@@ -278,7 +278,7 @@ in relativity, transposed into the dephased chain.
 The honest line stays where April drew it: this is the same algebraic role,
 not the same physical constant, and the reading lives at this document's
 tier (the Tier-3 sharpening is [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md),
-γ₀ as a framework constant analogous to c with inner γ as refractive index).
+γ₀ as a framework constant analogous to c with inner γ as γ₀ selectively exposed).
 What changed is the foundation under the reading: in April the parallel
 stood on K = γt and an incompleteness proof; today it also stands on an
 exact per-mode rate identity, a test-pinned invariance of the clock face,

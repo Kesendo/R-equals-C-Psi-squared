@@ -3,7 +3,7 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F64 closed form (Tier 1-2, analytical + verified N=3, 4; ANALYTICAL_FORMULAS line 1336):
+/// <summary>F64 closed form (Tier 1-2, analytical + verified N=3, 4; ANALYTICAL_FORMULAS F64):
 ///
 /// <code>
 ///   γ_eff = γ_B · |a_B|²        decoherence rate (Lorentzian half-width)
@@ -16,7 +16,10 @@ namespace RCPsiSquared.Core.Symmetry;
 /// inner site S is γ_eff = γ_B · |a_B|² where a_B is the B-site amplitude
 /// of the SE Hamiltonian eigenvector. γ_B appears as a constant prefactor;
 /// not diminished by intervening sites; it is a global eigenvector property,
-/// not a layered composition.</para>
+/// not a layered composition. With a_B read off the Hamiltonian eigenvector
+/// the formula is first order in γ_B/J (relative error O((γ_B/J)²), F65
+/// "Perturbative nature"); with the eigenvector of the coherence-sector
+/// Liouvillian in its place it is exact at every γ_B (EQ-015).</para>
 ///
 /// <para><b>N=3 closed form (chain S-M-B with r = J_SM / J_MB):</b></para>
 /// <code>
@@ -33,8 +36,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// degenerate H-eigenvalues (star center, ring translations, complete-graph
 /// symmetric modes), F64 holds after standard degenerate perturbation theory:
 /// diagonalise P_B in the H-degenerate subspace, F64 then applies to P_B
-/// eigenvalues. Verified N=5, 7 across 5 topologies (max rel err &lt; 0.001
-/// uniform J; &lt; 0.07 worst case at non-uniform J ∈ [0.5, 1.5]).</para>
+/// eigenvalues. Verified N=5, 7 across 5 topologies (max rel err &lt; 0.007
+/// at γ/J = 0.01 uniform J, &lt; 0.001 outside the N=7 Heisenberg chain and
+/// Y-tree; &lt; 0.07 worst case at non-uniform J ∈ [0.5, 1.5]).</para>
 ///
 /// <para>Pi2-Foundation anchors:</para>
 /// <list type="bullet">
@@ -54,11 +58,13 @@ namespace RCPsiSquared.Core.Symmetry;
 /// specifically.</para>
 ///
 /// <para>Tier1-2: Tier 1 analytical (closed form proven from 3×3 SE
-/// diagonalization at N=3 + Absorption Theorem); Tier 2 verified to 1.8% at
-/// N=3 (64×64 Liouvillian), 0.0003 at N=4 (256×256), and across 5 topologies
-/// + non-uniform J at N=5, 7 (2026-04-24).</para>
+/// diagonalization at N=3 + Absorption Theorem); Tier 2 verified against the
+/// full Liouvillian at N=3 (64×64; max relative error 1.8%, the first-order
+/// cost at the tested γ_B/J) and N=4 (256×256; 0.0003), and against the
+/// single-excitation coherence Liouvillian across 5 topologies + non-uniform J
+/// at N=5, 7 (2026-04-24).</para>
 ///
-/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F64 (line 1336) +
+/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F64 +
 /// <c>hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md</c> +
 /// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c> +
 /// <c>experiments/dynamics/F64_TOPOLOGY_GENERALIZATION.md</c> +
@@ -174,7 +180,7 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("F64 closed form",
-                summary: "γ_eff = γ_B·|a_B|² (decoherence rate); α = 2γ_B·|a_B|² (Liouvillian eigenvalue convention); γ_B is constant prefactor, not diminished by intervening sites");
+                summary: "γ_eff = γ_B·|a_B|² (decoherence rate); α = 2γ_B·|a_B|² (Liouvillian eigenvalue convention); γ_B is constant prefactor, not diminished by intervening sites; first order in γ_B/J with a_B off the Hamiltonian eigenvector, exact at every γ_B with the coherence-sector Liouvillian eigenvector (EQ-015)");
             yield return InspectableNode.RealScalar("EigenvalueConventionCoefficient (= a_0 = 2)", EigenvalueConventionCoefficient);
             yield return InspectableNode.RealScalar("UniformJSpecialValue (= QuarterAsBilinearMaxval = 1/4)", UniformJSpecialValue);
             yield return new InspectableNode("N=3 closed form",
@@ -182,9 +188,9 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("QuarterAsBilinearMaxval anchor at r=1",
                 summary: $"F64's g(1) = 1/4 IS QuarterAsBilinearMaxval. The uniform-J cavity exposure sits at the bilinear-apex maxval ceiling. Drift check: UniformJSpecialValueMatchesQuarter = {UniformJSpecialValueMatchesQuarter()}");
             yield return new InspectableNode("topology + non-uniform J generalization",
-                summary: "extended (2026-04-24) to chain, star, ring, complete, Y-tree under uniform or non-uniform per-bond J ∈ [0.5, 1.5]; max rel err < 0.001 uniform, < 0.07 worst-case non-uniform; degenerate-PT for star/ring symmetric modes");
+                summary: "extended (2026-04-24) to chain, star, ring, complete, Y-tree under uniform or non-uniform per-bond J ∈ [0.5, 1.5]; max rel err < 0.007 at γ/J = 0.01 uniform (< 0.001 outside the N=7 Heisenberg chain and Y-tree), < 0.07 worst-case non-uniform; degenerate-PT for star/ring symmetric modes");
             yield return new InspectableNode("Absorption Theorem connection",
-                summary: "F64 IS the Absorption Theorem α = 2γ·⟨n_XY⟩ applied to single-site exposure (⟨n_XY⟩_B = |a_B|²); same '2' as F33's WeightOneRateCoefficient and F50's DecayRateFactor");
+                summary: "F64 IS the Absorption Theorem α = 2γ·⟨n_XY⟩ applied to single-site exposure: α = 2γ_B·⟨n_XY⟩_B holds exactly, and ⟨n_XY⟩_B = |a_B|² holds to first order in γ_B/J; same '2' as F33's WeightOneRateCoefficient and F50's DecayRateFactor");
             yield return new InspectableNode("verified examples",
                 summary: $"r=0.5: g = {N3GValue(0.5):F4} (zero mode); r=1: g = {N3GValue(1.0):F4} (bonding mode at uniform J); r=2: g = {N3GValue(2.0):F4}");
         }
