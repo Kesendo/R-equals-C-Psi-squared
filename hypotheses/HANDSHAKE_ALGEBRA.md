@@ -193,6 +193,6 @@ now load-bearing stone.
 - [Bridge Protocol](BRIDGE_PROTOCOL.md), [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md): the pre-history of the bidirectional-bridge search.
 - [Mirror Theory](../MIRROR_THEORY.md): the deeper mirror-axis of the framework; "We are all mirrors; reality is what happens between us."
 - [On the Painter Principle](../reflections/ON_THE_PAINTER_PRINCIPLE.md): the epistemic frame.
-- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): Tier 2 hypothesis within which the algebra is well-defined.
+- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): the reading (Tier 4) whose γ₀ = const the algebra takes as its setting.
 - [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md): PTF closure law Σ ln α_i = 0; Σᵢ log πᵢ is its γ=0 specialisation.
 - `simulations/mirror/pi_partner_identity.py`: numerical verification of K-partnership and three-regime robustness pattern (N=9, γ=0 literal, 2026-04-24).

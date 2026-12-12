@@ -54,7 +54,7 @@ The pieces cluster around five physical roles:
    "The light is uniform. What varies is what stands in its way."
    Shadow = mode structure, not variation in illumination.
 
-6. **[PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)** (hypotheses/, Tier 3):
+6. **[PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)** (hypotheses/, Tier 4, a reading):
    γ₀ is a framework constant like c. Only J and topology vary.
    γ_eff = γ₀ · |a_B|² (cavity mode exposure formula, [F64](../docs/ANALYTICAL_FORMULAS.md)).
    In the cavity reading, mode exposure decides which observable responds;

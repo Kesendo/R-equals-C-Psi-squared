@@ -261,4 +261,4 @@ VERDICT
    the XY-weight superselection keeps Sigma_gamma behind a sector
    wall that none of the electromagnetic observables run here crosses.
    What gamma_0 is, this run does not decide; the reading of it as a
-   framework constant is hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md (Tier 2).
+   framework constant is hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md (Tier 4).

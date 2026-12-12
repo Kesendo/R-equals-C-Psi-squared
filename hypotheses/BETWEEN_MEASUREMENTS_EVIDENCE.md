@@ -44,7 +44,7 @@ The observation that does isolate γ₀, cleanly, is the one we never ran as an 
 
 ## What this upgrades and what it does not
 
-This argument does not upgrade γ₀ = const from Tier 3 to Tier 1. Two weaker but real effects:
+This argument does not lift γ₀ = const from a reading (Tier 4) to Tier 1. Two weaker but real effects:
 
 **It reframes EQ-017's negative result.** The 40 to 80× signal-to-floor gap on ibm_kingston is not a verdict on γ₀ = const. It is a verdict on the active-probe paradigm. The hypothesis was never going to predict that γ₀ is separable by active probing; the prediction is that γ₀ is the background within which probing happens. EQ-017 measured the probe's foreground against the device noise floor. γ₀ is in the noise floor, not against it.
 
@@ -78,9 +78,9 @@ The persistence of qubits between measurements is evidence of γ₀ = const, and
 - Qubits persist as qubits during idle periods (every hardware run)
 - Internal noise candidates (qubit decay) are non-Markovian. The property holds, measured 2026-08-29 by a BLP probe in `simulations/incompleteness_candidate2_evidence.py`; the "50% of steps" figure the Failed Third reported is withdrawn.
 
-**Imagined (Tier 3):**
-- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): γ₀ is a framework constant analogous to c
-- This document: the bridge from persistence to γ₀ = const weak form
+**Imagined (Tier 3 and 4):**
+- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): γ₀ is a framework constant analogous to c (Tier 4)
+- This document: the bridge from persistence to γ₀ = const weak form (Tier 3)
 
 ## References
 

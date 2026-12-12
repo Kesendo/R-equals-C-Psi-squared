@@ -280,7 +280,7 @@ if __name__ == "__main__":
     log("   the XY-weight superselection keeps Sigma_gamma behind a sector")
     log("   wall that none of the electromagnetic observables run here crosses.")
     log("   What gamma_0 is, this run does not decide; the reading of it as a")
-    log("   framework constant is hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md (Tier 2).")
+    log("   framework constant is hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md (Tier 4).")
 
     _outf.close()
     print(f"\nResults written to {OUT_PATH}")

@@ -78,9 +78,9 @@ F64 is therefore confirmed across **any graph topology, any uniform or per-bond 
 - **N ≥ 9 topology scan.** Not a fundamental question, but would confirm scaling on large examples.
 - **Multi-site dephasing.** F64 is a single-site statement. The multi-site generalisation is a superposition of projectors Σ_k γ_k P_k, which should still follow the same structure but has not been explicitly tested.
 
-## Why this sits in the tier-upgrade story
+## Where this sits beside the primordial-gamma reading
 
-Today's [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) upgrade Tier 3 → Tier 2 was driven by the receiver-engineering programme (F65, F67, F75, F76, Kingston Run 1). The topology extension of F64 is a different line of support for the same hypothesis: γ₀ = const predicts a graph-universal exposure formula, and the graph-universal exposure formula is what we see. The two lines are independent evidence that the framework constant reading is the right one.
+F64 takes γ_B as a free input and holds to first order on every graph scanned, so its topology extension anchors the cavity picture of [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), exposure and not attenuation, and does not test the reading that γ₀ is a framework constant, which is Tier 4.
 
 ## Scripts and data
 
@@ -91,6 +91,6 @@ Today's [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTA
 ## References
 
 - [F64](../../docs/ANALYTICAL_FORMULAS.md): the formula being tested, now updated with the topology generalisation.
-- [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): Tier 2 hypothesis that this verifies.
+- [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the reading (Tier 4) whose cavity picture this anchors.
 - [F65](../../docs/ANALYTICAL_FORMULAS.md): exact single-excitation spectrum on uniform chain (the special chain case of F64 with all a_B analytically known).
 - [the γ₀ information-channel open thread](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md) EQ-015 line: the open question this closes.

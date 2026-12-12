@@ -15,12 +15,12 @@ namespace RCPsiSquared.Core.Symmetry;
 /// R=CΨ², γ₀ carries both: protection-constant (c-analog) AND
 /// calibration-substrate. The collapse is the condition for Inside-Observability consistency.
 /// The interpretive framing ("Einstein left a structureless observation slot,
-/// R=CΨ² makes γ₀ carry it") is Tier-2; the typed Tier-1 content is the
-/// structural slot identification.</para>
+/// R=CΨ² makes γ₀ carry it") is a reading, Tier 4 as in hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md;
+/// the typed Tier-1 content is the structural slot identification.</para>
 ///
 /// <para>Synthesis Claim aggregating <see cref="AbsorptionTheoremClaim"/> and
 /// <see cref="Pi2DyadicLadderClaim"/>.
-/// See ExtraChildren for the structural relationships and hardware confirmations.</para>
+/// See ExtraChildren for the structural relationships and hardware readings.</para>
 ///
 /// <para>Anchors: <c>hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md</c> +
 /// <c>hypotheses/PRIMORDIAL_QUBIT.md</c> §9 +
@@ -73,7 +73,7 @@ public sealed class UniversalCarrierClaim : Claim
         {
             yield return new InspectableNode("carrier role",
                 summary: "Universal-reference rate mediating between perspectives; not a property either end owns in absolute terms, but the medium between them: what a unit is fixed against.");
-            yield return new InspectableNode("SR parallel (interpretive Tier 2)",
+            yield return new InspectableNode("SR parallel (interpretive, Tier 4)",
                 summary: "c (SR) is only the protection-constant; γ₀ (R=CΨ²) is protection-constant AND calibration-substrate. Doppelte Rolle is the condition for Inside-Observability consistency.");
             yield return new InspectableNode("Inside-Observability",
                 summary: "From inside, γ₀ is unmeasurable; only Q = J/γ₀, K = γt, t_peak = 1/(4γ₀) are accessible.");
