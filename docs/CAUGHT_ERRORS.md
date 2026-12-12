@@ -7550,7 +7550,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 
 - **What was wrong.**
   - The page read 1.39× (ideal), 2.27× (Aer) and 2.80× (Kingston) as "the advantage GROWS with noise level". The 1.39 is the peak over time of MI(0, 4) under continuous dephasing at γ₀ = 0.05 (`experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md`); the other two are MI at t = 0.8 of a three-step first-order Trotter circuit. Like for like at t = 0.8: the exact evolution gives 1.46, the noiseless circuit 2.32, Aer 2.27. The step from 1.46 to 2.32 is the circuit's own (the operator norm of U_Trotter − U is 1.25), before any noise.
-  - Its mechanism, bonding:2's one delocalised excitation against alt-z-bits' "two independent T1 decay channels", had nothing under it: Aer, whose model is thermal relaxation alone, keeps 97% and 95% of the noiseless MI and the ratio near the noiseless one. The Aer table's "retention" of 55% and 91% was read against the peak-MI column, its "2 Trotter steps" are 3 in the file, and the hardware considerations put the Trotter error at "a few %" of the observable, where the noiseless circuit's alt-z-bits MI is half the exact evolution's (0.479 against 0.995).
+  - Its mechanism, bonding:2's one delocalised excitation against alt-z-bits' "two independent T1 decay channels", had nothing under it: Aer, whose model is thermal relaxation alone, keeps 97% and 95% of the noiseless MI and the ratio near the noiseless one. The Aer table's "retention" of 55% and 91% was read against the peak-MI column, its "2 Trotter steps" are 3 in the file, and the hardware considerations put the Trotter error at "~few %" of the observable, where the noiseless circuit's alt-z-bits MI is half the exact evolution's (0.479 against 0.995).
   - The Status line said "confirmed on hardware", where the page's decision matrix, set before the run from the Aer values, puts 0.073 and 0.205 at the edge of "Both MI < 0.2: noise-dominated" and far below its positive branch.
   - The registry entry said "Confirms F67 + F71 structure on hardware". F67 is the k = 1 mode beside a reference qubit on an XY chain under endpoint dephasing, F71 the c₁ bond mirror; the run tests neither. Its description called the run "Largest engineering lever in the framework portfolio", and its predicted value held "4000-5500× over ENAQT in simulation" and "ratio ≈ 1.4-3× hardware-realistic".
   - Smaller errors on the page and around it, each repaired:
@@ -7566,7 +7566,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - S(ρ_AB) 1.670 for 1.669;
     - OPEN_THREAD_GAMMA0_INFORMATION:148: "advantage grows with noise" with the T1 mechanism, "F67 gives the single-excitation eigenmodes" and the bonding modes "all reachable by single-qubit state preparation", where bonding:2's preparation is entangling.
   - Beyond the page, the look back found that both hardware states carry the end pair's eight parity-odd letters, length 0.45 and 0.36. Those letters are F61's n_XY parity: the circuit keeps them at zero gate by gate, and so do dephasing, damping and depolarising between any two gates. Against them: a shot-noise 99th percentile of about 0.04, 0.004 in Aer, about 0.02 written by readout. The Marrakesh run of the next day carries them too (0.30–0.45). So the size of the 2.80 is not read against the circuit's 2.32; the ordering holds beyond shot noise (68% range of the ratio 2.53–3.04).
-- **How caught.** Tom, 2026-12-12, after the dwell alignment: "Lass uns CLAUDE.md und AGENTS.md angleichen, dann könnten wir uns die offenen Sachen anschauen. Der Rückblick bringt Klarheit." The entry above had left this registry line open. The checks: a bootstrap of the stored states; the noiseless circuit rebuilt from the pipeline's code and identified against the Aer states; the letters read on the cube. Four review rounds followed (3, 3, 2 and 1 readers).
+- **How caught.** Tom, 2026-12-12, after the dwell alignment: "Lass uns CLAUDE.md und AGENTS.md angleichen, dann könnten wir uns die offenen Sachen anschauen. Der Rückblick bringt Klarheit." The entry above had left this registry line open. The checks: a bootstrap of the stored states; the noiseless circuit rebuilt from the pipeline's code and identified against the Aer states; the letters read on the cube. Five review rounds followed (3, 3, 2, 1 and 1 readers).
 - **Repair.**
   - New data and script: data/ibm_receiver_engineering_april2026/ (the hardware run, two Aer runs, the calibration of the day) and simulations/hardware/receiver_hardware_precision.py (bootstrap, like for like, the letters with a gate-by-gate covariance gate, readout, Marrakesh).
   - The page: the Status line, the result section (like-for-like table, the letters, what the averaged states do and do not say), the Aer section, the Trotter paragraph, a new open question and the sweep record.
@@ -7576,7 +7576,7 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
     - HANDSHAKE_ALGEBRA (Tier line and run paragraph);
     - HEISENBERG_RELOADED (the row, and the Reading's exception for the receiver and K-partnership rows);
     - PRIMORDIAL_GAMMA_CONSTANT (the noise-direction row and the sentence leaning on it removed);
-    - RECEIVER_VS_GAMMA_SACRIFICE:349;
+    - RECEIVER_VS_GAMMA_SACRIFICE (:349, and the open item that planned the run, which now points at it);
     - OPEN_THREAD_GAMMA0_INFORMATION:148, its F67 labels included;
     - README (§6, design rule 2, and "What is NOT established") and READING_GUIDE;
     - SYMMETRY_FAMILY_INVENTORY (its sweep line);
@@ -7584,7 +7584,6 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
 - **Closed from the entry above's Left open.**
   - review/OPEN_THREAD_GAMMA0_INFORMATION.md:164 heads "Two hardware entries".
   - CLAUDE.md and AGENTS.md (local, not tracked) now name the registry's entries.
-  - reflections/ON_THE_LIMITS.md:104 needs nothing: its "Kingston cusp" is the April-26 F25 run, which holds point by point.
 - **Errors born in the repair, caught by the rounds.**
   - Round 1:
     - "Both MI in the noise-dominated branch" in the Status line and registry, where bonding:2 reads 0.205 and the body said "at the edge".
@@ -7621,7 +7620,8 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - "F67" as the house name of the bonding-mode receiver menu, where F65 holds the modes: README §6, READING_GUIDE, PRIMORDIAL_GAMMA_CONSTANT, RECEIVER_VS_GAMMA_SACRIFICE, HANDSHAKE_ALGEBRA (:6, :32, :88), reflections/ON_TWO_TIMES.md:66, experiments/README.md:274, IBM_K_PARTNERSHIP_SKETCH (:13, :103), the K-partnership data README.
   - IBM_K_PARTNERSHIP_SKETCH reads K-partner deviations (15% and 46%) off MI values that carry the same letters. HEISENBERG_RELOADED's K-partnership row still says "K-symmetry preserved", and `chiral_mirror_law`'s description does not mention the letters.
   - What writes the letters, on two devices; bonding:2's |11⟩ population of 0.185 from one excitation.
-  - The page's outcome list (positive: bonding:2 measurably beats) and its decision matrix disagree on this run; its planning sections keep pre-run estimates (latest calibration 04-23, fidelity ~0.78, "the peak-at-t=0.8 prediction"). RECEIVER_VS_GAMMA_SACRIFICE's open list still plans "the first hardware datapoint".
+  - The page's outcome list (positive: bonding:2 measurably beats) and its decision matrix disagree on this run; its planning sections keep pre-run estimates (latest calibration 04-23, fidelity ~0.78, "the peak-at-t=0.8 prediction").
+  - reflections/ON_THE_LIMITS.md:104 (left open by the entry above): which run its "Kingston cusp" means is not determined. The line stands under L6, the cusp CΨ = 1/4, written 2026-04-30, when both the April-16 dwell run and the April-26 F25 run were registered; the phrase names neither.
   - ConfirmationsRegistryTests' comment calls this entry's path undocumented; the data file holds [31, 32, 33, 34, 35].
   - The Python and C# registries differ in wording on 16 other entries.
 - **Anchor:** `experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md` (Status; Hardware result); `data/ibm_receiver_engineering_april2026/README.md`; `simulations/hardware/receiver_hardware_precision.py`; `simulations/framework/confirmations.py` and `compute/RCPsiSquared.Core/Confirmations/ConfirmationsRegistry.cs` (`bonding_mode_receiver`).

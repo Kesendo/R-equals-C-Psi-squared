@@ -323,6 +323,9 @@ def main() -> None:
         assert red > 0.1, (n, red)
         print(f"   {n:11s} p = 0.05 after every RXX, RYY and RZZ on every qubit: dephasing, damping, depolarising"
               f" leave the length at {max(lengths.values())!r}; damping in the H frame writes {red:.3f} (red)")
+        td = letters(gate_by_gate(psi0[n], "dephasing"))
+        print(f"      the same dephasing writes the letters across the excitation numbers:"
+              f" XX - YY {td[1, 1] - td[2, 2]:+.4f}, XY + YX {td[1, 2] + td[2, 1]:+.4f}")
     rows = {r["Qubit"]: r for r in csv.DictReader(CALIBRATION.open(encoding="utf-8"))}
     offsets, scales = {}, {}
     for tag, phys in END_QUBITS.items():
