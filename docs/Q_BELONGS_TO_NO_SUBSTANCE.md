@@ -394,8 +394,8 @@ not.
   cockpit's `RunCockpitScaling`) and `framework/chain_system.py:75` both default
   to J = 1.0 at γ₀ = 0.05. `Q_REGIME_ANCHORS.md`'s caveat on the Propagate
   cockpit default names this the pre-Q-band baseline and not a framework anchor.
-  The illustrative repository point is J = 0.075, Q = 1.5; it is not a hardware
-  calibration.
+  The illustrative repository point is J = 0.075, Q = 1.5;
+  it is not a hardware calibration.
 
 ## Related
 
