@@ -61,7 +61,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// there), and on the two-bright cells H₃·x and x·H₃ land on disjoint cells |i⟩⟨j| (on the one-bright cells they meet, the
 /// control); with J₁ = J₂ = 0 the rates are −s_m on every m-bright cell, so every mode of K_m sits on the rung and the
 /// adjoint pairs them (with J₁ on they are not, the control); (9) the cell route: the generator built a second way, cell by
-/// cell through Core's <c>CoupledSpinCells</c> with each child's builder, the top-orders child's at the Ising coupling, both
+/// cell through Core's <c>CoupledSpinCells</c> with the Ising and top-orders children's builders, the top-orders child's at the Ising coupling, both
 /// truncations and the full coupling, the Ising child's from Z strings at the Ising coupling, meets this one in all 65 536
 /// entries after a diagonal similarity, 3^((β_r − β_c)/2) from the physical frame into Φ (the full coupling is built there
 /// already) and then τ_u/τ_v on the cell |u⟩⟨v|, τ the product over the nuclei of 1, 3, 6, 6 on the levels |3/2⟩, |1/2⟩,
@@ -70,9 +70,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
-/// <para>Two children that do not depend on the user point read two of the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
-/// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, and <see cref="SodiumTopOrdersWitness"/>, "The top
-/// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½.</para>
+/// <para>Three children that do not depend on the user point read three of the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
+/// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, <see cref="SodiumTopOrdersWitness"/>, "The top
+/// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
+/// rates (the one-bit form at one to three nuclei, the hole on three graphs), and <see cref="SodiumUnequalRatesWitness"/>,
+/// "Unequal up and down rates", the mirror at one and two nuclei.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumChainWitness : IInspectable
@@ -598,7 +600,7 @@ public sealed class SodiumChainWitness : IInspectable
         (SharedPriceIdentityHolds, SqrtThreeBreaksSharedIdentity, SharedPriceIsAnOperator, SignOperatorsCommute, PatternConserved,
          HamiltonianBreaksPattern) = ReadSharedGradient(iz);
 
-        // ---- gate 9: the cell route, the same generator built cell by cell as each child builds it
+        // ---- gate 9: the cell route, the same generator built cell by cell as the Ising and top-orders children build it
         CellRouteReading ReadCellRoute(string coupling, Mat l, bool inPhi, long[] q, long[] omega,
             (long J0, long J1, long J2)[] rates, BigRational aPerD, BigRational bPerD, bool secular)
         {
@@ -1562,7 +1564,7 @@ public sealed class SodiumChainWitness : IInspectable
         $"{Verdict(ResonanceHolds, "the √3 coupling itself and ½{Z₁ + Z₃, H₃} are a pair of K₁ about −s₁ outside V, so U₁ ≠ K₁ there", "the resonance gate FAILS")}; K₂ {Verdict(TwoBrightHullIsTheKernels && TwoBrightControlsFire, "is U₂ at every parameter", "is NOT shown to be U₂")} " +
         $"and with J₁ = J₂ = 0 every K_m {Verdict(J0RatesAreTheRungOnEveryCell && J1RatesAreNotScalarOnCells, "pairs about its rung", "is NOT shown to pair")}; under a shared gradient " +
         $"{Verdict(SharedGradientHolds, "the price becomes the operator {K, ·}, the sign pattern t is conserved without a Hamiltonian and broken by each of its terms", "the shared-gradient gate FAILS")}; " +
-        $"built a second way, cell by cell through Core's CoupledSpinCells as each child builds it (the top-orders child at all four " +
+        $"built a second way, cell by cell through Core's CoupledSpinCells as the Ising and top-orders children build it (the top-orders child at all four " +
         $"couplings, the Ising child from Z strings at the Ising coupling), the generator " +
         $"{Verdict(CellRouteHolds, "meets this one in every entry after a diagonal similarity, and with the coupling at d + 1 it does not", "DIFFERS from this one, or the control FAILS")}.";
 
@@ -1678,8 +1680,8 @@ public sealed class SodiumChainWitness : IInspectable
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(
-                displayName: "the cell route: this generator rebuilt by each child's builder",
-                summary: $"Core's CoupledSpinCells, with each child's builder (the top-orders child's at the four couplings, the Ising child's " +
+                displayName: "the cell route: this generator rebuilt by the Ising and top-orders children's builders",
+                summary: $"Core's CoupledSpinCells, with the Ising and top-orders children's builders (the top-orders child's at the four couplings, the Ising child's " +
                          $"from Z strings at the Ising coupling), against this witness's own generator on all " +
                          $"65 536 entries, after the similarity 3^((β_r − β_c)/2) from the physical frame into Φ and τ_u/τ_v on |u⟩⟨v|, " +
                          $"τ = 1, 3, 6, 6 on each nucleus's levels, from Φ into the cells' gauge, where I₊ has ones: " +
@@ -1700,6 +1702,7 @@ public sealed class SodiumChainWitness : IInspectable
 
             yield return IsingForm;
             yield return TopOrders;
+            yield return UnequalRates;
         }
     }
 
@@ -1716,4 +1719,10 @@ public sealed class SodiumChainWitness : IInspectable
     /// <summary>The page's top coherence orders on seven graphs from two to six nuclei, built on first use (they do not depend on the
     /// user point).</summary>
     public SodiumTopOrdersWitness TopOrders => _topOrders ??= new SodiumTopOrdersWitness();
+
+    private SodiumUnequalRatesWitness? _unequalRates;
+
+    /// <summary>The page's mirror at unequal up and down rates, at one and two nuclei, built on first use (it does not depend on
+    /// the user point).</summary>
+    public SodiumUnequalRatesWitness UnequalRates => _unequalRates ??= new SodiumUnequalRatesWitness();
 }

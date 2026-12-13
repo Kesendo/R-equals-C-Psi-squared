@@ -11,10 +11,15 @@ namespace RCPsiSquared.Core.Quadrupolar;
 /// − 3K₂·ZI − 3K₁·IZ. Data for string instruments, and a second construction of the generator.</summary>
 public static class Spin32Strings
 {
-    public static IReadOnlyList<(string Label, BigRational Rate)> Jumps(QuadrupolarRates r) => new[]
+    /// <summary>The five string jumps and their rates; a pair whose raising and lowering jump run at different rates is no sum
+    /// of string dephasings (its two Hermitian components carry a cross term), and is refused.</summary>
+    public static IReadOnlyList<(string Label, BigRational Rate)> Jumps(QuadrupolarRates r)
     {
-        ("ZZ", 3 * r.J0 / 2), ("ZX", 3 * r.J1 / 2), ("ZY", 3 * r.J1 / 2), ("XI", 3 * r.J2 / 2), ("YI", 3 * r.J2 / 2),
-    };
+        ArgumentNullException.ThrowIfNull(r);
+        if (r.HasUnequalPair)
+            throw new NotSupportedException("a pair at unequal up and down rates is not a sum of Pauli-string dephasings.");
+        return new[] { ("ZZ", 3 * r.J0 / 2), ("ZX", 3 * r.J1 / 2), ("ZY", 3 * r.J1 / 2), ("XI", 3 * r.J2 / 2), ("YI", 3 * r.J2 / 2) };
+    }
 
     public static IReadOnlyList<(string Label, BigRational Coefficient)> Hamiltonian(SecularHamiltonian h)
     {

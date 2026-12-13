@@ -11393,7 +11393,7 @@ parents [F1](#f1) and the Absorption Theorem; grew from
 ---
 
 <a id="f167"></a>
-### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei (Tier 1: derived and gated 2026-10-17 to 2026-12-11 in [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/nmr/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
+### F167. The spin-3/2 nucleus carries two exact mirrors: its quadrupolar relaxation is Pauli-string dephasing, one map S(X) = Γ₀·Xᵀ (Γ₀ ∝ T₂₀) pairs the modes that the zero-frequency density J₀ cannot see about −3(J₁ + J₂) and the others about a centre 3J₀ further out, and the whole spectrum has one centre exactly when J₀ = 0, or ω_Q = ω = 0 and J₁·J₂ = 0; at every other spin I ≥ 1 the J₀ channel alone breaks the mirror, and coupled nuclei that keep each nucleus's outer/inner bit carry a ladder of centres, one per set of bright nuclei, which at unequal up and down rates holds for an H that is also even under the spin flip, or odd under the flip F and the transpose together, F·Hᵀ·F = −H (Tier 1: derived and gated 2026-10-17 to 2026-12-13 in [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [The Sodium Chain](../experiments/nmr/THE_SODIUM_CHAIN.md); registered 2026-10-21 as an INDEX of those two pages)
 
 **Why a number, and why it says so.** This entry indexes; it does not
 discover. Everything below is stated, proven and gated on the two pages named
@@ -11631,10 +11631,10 @@ staying in the verifier.
 **Coupled nuclei.** n nuclei, each a qubit pair, its own gradient (rates per
 nucleus), a static splitting and an offset each, coupled by a real two-body H on
 any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
-- *Lemma* (any number of nuclei, any graph): if H is real and commutes with Q,
+- *Lemma* (any number of nuclei, any graph, each pair's two jumps at one rate): if H is real and commutes with Q,
   S·L(J₀)·S⁻¹ = −L(−J₀) − 6·Σ_k(J₁,k + J₂,k), the mirror image being the chain
   with every J₀ reversed in sign.
-- *Ladder:* if H commutes with every ZZ_k, the part whose bright nuclei form the
+- *Ladder* (each pair at one rate; at rates of their own below): if H commutes with every ZZ_k, the part whose bright nuclei form the
   set B is palindromic about −s_B, s_B = 3·Σ_k(J₁,k + J₂,k) + 3·Σ_{k∈B} J₀,k;
   for identical rates n + 1 rungs s_m = 3n(J₁ + J₂) + 3m·J₀. The Ising coupling
   qualifies, and so does the secular dipolar coupling truncated by unequal
@@ -11689,8 +11689,8 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   any value, the full dipolar coupling, a = 2d and b = −d/2, included): the cell of order
   3n, the triple quantum on every nucleus, is an eigenoperator; the 2n cells of
   order 3n − 1 hold one hole, one nucleus in a double quantum, and with one
-  offset ω and J₀, J₁ the same on every nucleus L on them is one 2 × 2 for each
-  eigenvalue κ of K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), with the
+  offset ω and J₀, J₁ the same on every nucleus L on them is one 2 × 2 for each vector
+  of an eigenbasis of K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), κ its eigenvalue, with the
   eigenvalues −s_B − i(3n − 1)ω ± √(9J₁² − κ²), s_B the rung of one bright
   nucleus, and an exceptional point at |κ| = 3J₁ (J₁ > 0). Only the satellite
   flip-flop acts on these cells, the hole hopping; the √3 steps act one order
@@ -11726,6 +11726,36 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   rotation of one nucleus about the field; for a Hamiltonian commuting with it the
   spectral statements carry over (the flip-flop does not commute). Excluded: a
   cross-correlation with an imaginary part, and one that differs within an order.
+- *Unequal up and down rates* (every pair's raising jump T₂,₊q and lowering jump T₂,₋q
+  at rates r₊q and r₋q of their own, per nucleus, as a temperature makes them; any n, any
+  graph): for a real H commuting with Q, S·L·S⁻¹ = −L + 2·L_J₀ − {K, ·} exactly, K diagonal,
+  summed over the nuclei, the rate at which a level is left, 3(r₋₁ + r₋₂), 3(r₊₁ + r₋₂), 3(r₋₁ + r₊₂),
+  3(r₊₁ + r₊₂) at 3/2, 1/2, −1/2, −3/2 (one exit by each pair, so a number at equal rates).
+  Read on the bits, S is the transpose after F137's shift S_IZ: each jump of a pair has A†A + AA† = 3·1,
+  and for any H commuting with Q, S_IZ(ρ) = ρ·Q carries L onto −L′† − c, L′ with every jump replaced
+  by its adjoint (each pair's rates exchanged) and J₀ reversed, c = 3Σ_kΣ_q(r₊q + r₋q); at one
+  temperature, a pair's two rates trading places when T changes sign, L′ is the chain at −T with
+  J₀ reversed and L′† its Heisenberg picture. The spin flip F, X on every bit (m ↦ −m), brings the rates back and reverses every
+  term of H odd under the flip (the offsets, the second-order shifts), so F137's S_XY = F∘S_IZ gives
+  −L(−J₀; F·H·F)† − c: where H commutes with Q, with every ZZ_k and with F, every bright-set part
+  pairs about −s_B, λ ↦ −λ − 2s_B, s_B taken with each jump pair at the mean of its rates, the ladder at any
+  rates, and where H also keeps the coherence order every piece of one order and one
+  bright set pairs too (one common offset ω added there moves each piece's centre to −s_B − iωp, p the piece's coherence order, and at the points read,
+  with splittings and an Ising coupling, at unequal rates costs the whole parts their centre −s_B). For an H that commutes with Q and every
+  ZZ_k and is odd under the flip and the transpose together, F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives
+  −L(−J₀; H)† − c: the parts pair as well, and where H keeps the coherence order each piece keeps
+  the parent page's form λ ↦ −λ̄ − 2s_B. The relaxation still keeps every bit's
+  coherence order, and under Z strings on one or two bits the Kronecker sum holds with an arrow
+  3(r₊q − r₋q) in each population bit's 2 × 2, the square of its eigenvalues' half difference gaining −3i·c_b·(r₊q − r₋q):
+  where a conditional shift meets an arrow, that 2 × 2 loses its exceptional point, and its two
+  eigenvalues lose their mirror across the vertical line through their centre. The one-hole block keeps its form for nuclei sharing one offset, J₀ and both J₁
+  rates, the J₂ pair free: on each eigenvector of the matrix over the nuclei, κ its eigenvalue, the
+  hole's 2 × 2 has R = −3·[[r₋₁, r₊₁], [r₋₁, r₊₁]] (order bra hole, ket hole) as its dissipative part,
+  where equal rates give −3J₁·[[1, 1], [1, 1]], and the block's constant is taken at the mean of each jump pair's rates; where r₊₁ ≠ r₋₁, both
+  non-negative, no real κ is its exceptional point, which sits at κ = ±3√(r₊₁r₋₁) + (3i/2)(r₋₁ − r₊₁);
+  the top cell stays an eigenoperator at any offsets and rates, at −3·Σ_k(J₁,k + J₂,k) − 3i·Σ_k ω_k,
+  each J the mean of its pair's two rates. Spins ½ under loss and gain, the same on every site,
+  keep their block, the population of the hole's site relaxing as a two-state process.
 
 **Adjacent.** F121 is the same Hilbert space (d = 4) under another
 dissipator: its single-centre count 8 of 16 and the two-centre pairing 16 of 16
@@ -11785,13 +11815,18 @@ the verifier's parameters and, in its tests, at six further points, the
 resonance q = d ≠ 0 where K₁ exceeds U₁ by those two modes, the steps by which
 K₂ = U₂ everywhere and that at J₁ = J₂ = 0 the dissipator is the rung on every cell, and a shared
 gradient (the price identity with an operator price, the conserved sign pattern
-and the Hamiltonian terms that break it). Its two children take none of the
+and the Hamiltonian terms that break it). Its three children take none of the
 root's options and act on the cells one at a time through Core's
 `CoupledSpinCells`: `SodiumIsingChainWitness` (the one-bit form on every cell at
 one to three nuclei, the ladder read whole off the blocks' traces, and where it
 ends) and `SodiumTopOrdersWitness` (the one-hole block on seven graphs from two to six
 nuclei, the truncations, rings, the exceptional point by exact ranks and by the
-law of `TwoByTwoExceptionalPointClaim`, and spins ½); the root gates each child's builder against the root's generator,
+law of `TwoByTwoExceptionalPointClaim`, and spins ½), both also at unequal up and down
+rates (the one-bit form at one to three nuclei with the real part of each block's mean eigenvalue on its
+rung, the hole on three graphs), and
+`SodiumUnequalRatesWitness` (the map at unequal rates on every cell at one and two nuclei: the
+price, the exchanged form through S, and S_XY with the offsets reversed); the root gates the
+first two children's builders against the root's generator,
 entry by entry after a diagonal similarity: `SodiumTopOrdersWitness`'s at the Ising coupling, both truncations and the
 full coupling, `SodiumIsingChainWitness`'s, from Z strings, at the Ising coupling. Gated by
 [`sodium_two_mirrors.py`](../simulations/sodium_two_mirrors.py) (exact sympy,
@@ -11806,7 +11841,14 @@ seven graphs from two to six nuclei and three of spins ½; their float routes, t
 matrices and from the chain page's own builder (the blocks of order ±5, and of
 order 8 at three nuclei), the approach to the exceptional point, the free
 induction decay against the propagated generator, and its product evaluated for
-a chain of a thousand nuclei, are in the scripts alone).
+a chain of a thousand nuclei, are in the scripts alone); unequal up and down rates by
+[`sodium_chain_unequal_rates.py`](../simulations/sodium_chain_unequal_rates.py) (exact,
+from the spin matrices and the letters it checks against them: the price, S_IZ, the exchanged
+form through S, and S_XY, the spectra by order and bright set at one and two nuclei, the transpose
+after S_XY on an H with F·Hᵀ·F = −H, real and not, the page's
+form on pieces and whole parts with controls odd under F, the parent's form within one order
+against its sufficient condition, the factorizations with their controls, the 2 × 2 symbolically and Foss-Feig
+et al.'s Φ).
 **Scope:** the mirrors and the global-centre theorem for one spin 3/2, any
 nucleus of that spin whose relaxation is quadrupolar (²³Na is the one the pages'
 sources wrote for; ¹¹B, ³⁹K, ⁸⁷Rb and the others are the same generator with their own
@@ -11816,10 +11858,10 @@ statements beyond 3/2 for one spin I ≥ 1, and the chain for spins 3/2 with
 independent gradients (a shared one at two nuclei) and a static coupling (the local form, d·τ_c ≪ 1, with d
 the coupling and τ_c the gradient's correlation time); all in the Redfield
 picture, secular in the Larmor frequency with the splitting kept whole, at
-infinite temperature; and the top coherence orders also for spins ½ under XXZ
-couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the
-same on every site. Finite polarization, multiple compartments, exchange and
-terms non-secular in the Larmor frequency are outside, except that two pools under a
+infinite temperature, except that the chain is read at unequal up and down rates as well; and the top coherence orders also for spins ½ under XXZ
+couplings, one field, X and Y jumps at one rate (or loss and gain at unequal ones) and Z jumps at one rate, the
+same on every site. Finite polarization beyond the rates of the chain's section on
+unequal ones, multiple compartments, exchange and terms non-secular in the Larmor frequency are outside, except that two pools under a
 label enter at spin 3/2, through what the page reads for a spin whose densities, splitting
 and offset depend on which of the two exchanging pools it sits in, on the cells the
 label carries: two conditions that make a sector pair (each pool's exit rate plus its
@@ -11841,7 +11883,7 @@ coherence's 2 × 2, for identical pools the label-summed state, and, outside the
 qubit, and a chain under Z dephasing whose profile is reversed between the pools, on bonds its
 reflection keeps). The dynamic
 frequency shift is outside too, except at spin 3/2 as its Lamb-shift Hamiltonian (beyond 3/2
-only in the numerical-range bound, which holds for every Hermitian H; not in the chain). No sodium data were compared on the indexed pages.
+only in the numerical-range bound, which holds for every Hermitian H; not computed in the chain; at unequal rates a lone Z on each second bit, as the shift adds one, is read there). No sodium data were compared on the indexed pages.
 **Open:** a global centre on the planes where two population rates coincide,
 beyond I = 6 on resonance and at every I ≥ 2 with a splitting off resonance, outside the region
 where the numerical-range bound decides (at I = 2 to 6 a segment of J₀ on 32 of the sixty planes
@@ -11856,8 +11898,8 @@ exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
 K_m for equal splittings beyond three nuclei, and for opposite splittings; at three nuclei whether the kernel of the √3 coupling
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
-of order 3n − 2; the top orders at other spins, and both factorizations of
-spins 3/2 at a finite temperature;
+of order 3n − 2; the top orders at other spins; at unequal up and down rates the
+sharp subspaces, the block of order 3n − 2, a shared gradient and the free induction decay;
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.

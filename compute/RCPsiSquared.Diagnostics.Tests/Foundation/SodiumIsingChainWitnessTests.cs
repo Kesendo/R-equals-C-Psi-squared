@@ -64,6 +64,20 @@ public class SodiumIsingChainWitnessTests
         Assert.DoesNotContain("NOT", string.Join(" ", W.Children.Select(c => c.Summary)));
         Assert.DoesNotContain("OFF", string.Join(" ", W.Children.Select(c => c.Summary)));
         Assert.Contains("gate", W.Children.First().DisplayName);
-        Assert.Equal(3, W.Children.Count());
+        Assert.Equal(4, W.Children.Count());
+    }
+
+    [Fact]
+    public void UnequalRates_EachPopulationBitLeftAtItsPairsTwoRates_OnEveryCell_TheMeanEigenvalueOnItsRung()
+    {
+        Assert.Equal(new[] { 16, 256, 4096 }, W.UnequalRates.Select(r => r.Cells));
+        foreach (var r in W.UnequalRates)
+        {
+            Assert.Equal(0, r.EntriesThatDiffer);
+            Assert.True(r.ControlEntriesThatDiffer > 0, r.Label);
+            Assert.True(r.ArrowControlEntriesThatDiffer > 0, r.Label);   // the arrow is read, not assumed
+            Assert.Equal(0, r.BlocksOffTheirRung);
+        }
+        Assert.True(W.UnequalRatesHold);
     }
 }

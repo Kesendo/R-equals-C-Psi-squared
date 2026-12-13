@@ -32,7 +32,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// K ⊗ 1 commuting gives the eigenvalues c ± √(9J₁² − κ²) and fails with K taken without the hop; only the satellite flip-flop acts on the holes
 /// (ladder squares 9, at least one on every hole; the √3 steps, 12, are seen one order lower); the top cell is an
 /// eigenoperator at −3Σ(J₁ + J₂) − 3iΣω and a hole is none; and the real part of the block's trace is 2n times −s_B for
-/// one bright nucleus, read off <see cref="SodiumChainMirrorLadderClaim.TwiceCentre"/>, not the rung with none. Offsets, J₀ or J₁ per
+/// one bright nucleus, read off <see cref="SodiumChainMirrorLadderClaim.TwiceCentre(IReadOnlyList{ValueTuple{long, long, long}}, int)"/>, not the rung with none. Offsets, J₀ or J₁ per
 /// nucleus on the ring of four: the form with the first nucleus's values fails and K ⊗ 1 no longer commutes with the block,
 /// while the top cell stays an eigenoperator. The truncations: equal splittings give the full coupling's block, distinct
 /// ones the form with b = 0 and not the full block. One and two orders lower: the √3 steps act at 3n − 2, the central
@@ -46,6 +46,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// rates leaking. Stays in the verifier: the float route (the spectrum from float spin matrices against the error model of
 /// the eigensolver, the approach to the exceptional point, the blocks of order ±5, and of order 8 at three nuclei, from the
 /// page's own builder).</para>
+///
+/// <para>Unequal up and down rates (the page's section of that name), gate 10: with one offset, J₀ and both J₁ rates the same on
+/// every nucleus and the J₂ pair per nucleus and per direction the block is the form with −3J₁·(1 ⊗ [[1, 1], [1, 1]]) replaced by
+/// 1 ⊗ R, R = −3·[[r₋₁, r₊₁], [r₋₁, r₊₁]] in the order bra hole, ket hole, and C₀ with each jump pair at the mean of its rates, on
+/// the pair, the ring of three and the star of four, beside controls (r₊₁, r₋₁ or J₀ changed on one nucleus); at gate 8's point
+/// with J₁'s two rates 5 and 3 the pair on (1, −1) has d = −72i and is no Jordan block.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumTopOrdersWitness : IInspectable
@@ -65,9 +71,17 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         ("ring of six", 6, Enumerable.Range(0, 6).Select(i => (i, (i + 1) % 6)).ToArray()),
     };
 
-    /// <summary>A setting on a graph: per nucleus a splitting q_k, an offset ω_k and the rates (J₀, J₁, J₂); per bond a and b.</summary>
+    /// <summary>A setting on a graph: per nucleus a splitting q_k, an offset ω_k and the rates (J₀, J₁, J₂); per bond a and b;
+    /// for unequal up and down rates the rates of the lowering jumps T₂,₋₁ and T₂,₋₂ per nucleus, J₁ and J₂ then being those
+    /// of the raising ones.</summary>
     public sealed record Model(int N, (int A, int B)[] Bonds, BigRational[] Q, BigRational[] Omega,
-        (long J0, long J1, long J2)[] Rates, BigRational[] A, BigRational[] B);
+        (long J0, long J1, long J2)[] Rates, BigRational[] A, BigRational[] B, (long J1, long J2)[]? Lowering = null)
+    {
+        /// <summary>Nucleus k's rates, the lowering ones included where they are given.</summary>
+        public QuadrupolarRates RatesOf(int k) => Lowering is null
+            ? new QuadrupolarRates(Rates[k].J0, Rates[k].J1, Rates[k].J2)
+            : new QuadrupolarRates(Rates[k].J0, Rates[k].J1, Rates[k].J2) { J1Lowering = Lowering[k].J1, J2Lowering = Lowering[k].J2 };
+    }
 
     /// <summary>Gate 8's point: two nuclei, q = 3 and ω = 7 on each, a = 2, b = 1, rates (6, 4, 2) and (6, 4, 5), so
     /// K = [[9, −3], [−3, 9]] has κ = 6 on (1, 1) and κ = 12 = 3J₁ on (1, −1); ω = 7 keeps the 2 × 2's entries Gaussian
@@ -122,6 +136,15 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     public sealed record BandReading(int N, bool CharpolyMatches, bool TopIs9d, bool BottomAsStated)
     {
         public bool Holds => CharpolyMatches && TopIs9d && BottomAsStated;
+    }
+
+    /// <summary>One graph at unequal up and down rates: the form with R = −3·[[r₋₁, r₊₁], [r₋₁, r₊₁]] (bra hole, ket hole) and
+    /// its controls, r₊₁, r₋₁ or J₀ changed on the last nucleus.</summary>
+    public sealed record UnequalReading(string Name, int Nuclei, int Leak, int EntriesThatDiffer, bool CommutesWithKTimesOne,
+        bool TopCellEigenoperator, int RaisingControl, int LoweringControl, int J0Control)
+    {
+        public bool Holds => Leak == 0 && EntriesThatDiffer == 0 && CommutesWithKTimesOne && TopCellEigenoperator
+                             && RaisingControl > 0 && LoweringControl > 0 && J0Control > 0;
     }
 
     /// <summary>Spins ½ on a graph.</summary>
@@ -252,6 +275,36 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         var uc = BuildQubits(unequal);
         uc.Restrict(QubitHoleCells(uc), out int qubitLeak);
         UnequalXYLeak = qubitLeak;
+
+        // gate 10: unequal up and down rates. J₀ and both J₁ rates common, the J₂ pair per nucleus and per direction.
+        var upDown = new DeterministicRationals(20261213);
+        var readings = new List<UnequalReading>();
+        foreach (var name in new[] { "pair", "ring of three", "star of four" })
+        {
+            var (_, n, bonds) = GraphList.Single(g => g.Name == name);
+            var m = RandomModel(n, bonds, upDown);
+            long lower1 = m.Rates[0].J1 + upDown.Next(1, 9);
+            m = m with
+            {
+                Rates = m.Rates.Select(r => (r.J0, r.J1, upDown.Next(2, 20))).ToArray(),
+                Lowering = Enumerable.Range(0, n).Select(_ => (lower1, upDown.Next(2, 20))).ToArray(),
+            };
+            readings.Add(ReadUnequal(name, m));
+        }
+        UnequalRates = readings;
+        // the exceptional point of gate 8 with J₁'s two rates 5 and 3 (mean 4, 3·4 = 12 = κ on (1, −1))
+        var split = ExceptionalPointModel with
+        {
+            Rates = new[] { (6L, 5L, 2L), (6L, 5L, 5L) },
+            Lowering = new[] { (3L, 2L), (3L, 5L) },
+        };
+        var splitCells = Build(split);
+        var splitBlock = splitCells.Restrict(HoleCells(splitCells), out int splitLeak);
+        var (splitClosed, splitPair) = PairOf(splitBlock, new BigRational[] { 1, -1 });
+        UnequalEpBlockIsTheForm = splitLeak == 0 && GM.AreEqual(splitBlock, Predicted(split, KMatrix(split)));
+        UnequalEpPairClosed = splitClosed;
+        UnequalEpD = TwoByTwoExceptionalPointClaim.D(splitPair);
+        UnequalEpIsNoJordanBlock = !TwoByTwoExceptionalPointClaim.IsJordanBlock(splitPair);
     }
 
     // gate 1
@@ -322,8 +375,19 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     public bool FieldsAndZRatesDrawnNonZero { get; }
     public bool QubitsHold => Qubits.All(q => q.Holds) && UnequalXYLeak > 0 && FieldsAndZRatesDrawnNonZero;
 
+    // gate 10
+    public IReadOnlyList<UnequalReading> UnequalRates { get; }
+    public bool UnequalEpBlockIsTheForm { get; }
+    public bool UnequalEpPairClosed { get; }
+    public GaussianRational UnequalEpD { get; }
+    public bool UnequalEpIsNoJordanBlock { get; }
+    /// <summary>At J₁'s rates 5 and 3 the pair at κ = 12 has d = ((3(r₊ + r₋)/2)² − κ²) + 3iκ(r₋ − r₊) = −72i: no exceptional point.</summary>
+    public bool UnequalRatesHold => UnequalRates.Count == 3 && UnequalRates.All(u => u.Holds) && UnequalEpBlockIsTheForm && UnequalEpPairClosed
+                                    && UnequalEpD == new GaussianRational(0, -72) && UnequalEpIsNoJordanBlock;
+
     public bool Holds => HoleCellsAreTheBlock && TopCellAlone && OrderBelowCountsAsStated && GraphsHold && Controls.All(c => c.Holds)
-        && TruncationsHold && OrdersBelowAsStated && RingsHold && PagePointAsStated && ExceptionalPointIsAJordanBlock && QubitsHold;
+        && TruncationsHold && OrdersBelowAsStated && RingsHold && PagePointAsStated && ExceptionalPointIsAJordanBlock && QubitsHold
+        && UnequalRatesHold;
 
     // ===== the building blocks =====
 
@@ -338,7 +402,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     {
         ArgumentNullException.ThrowIfNull(m);
         var gens = Enumerable.Range(0, m.N)
-            .Select(k => OneSite(new QuadrupolarRates(m.Rates[k].J0, m.Rates[k].J1, m.Rates[k].J2), SecularHamiltonian.Of(m.Q[k], m.Omega[k])))
+            .Select(k => OneSite(m.RatesOf(k), SecularHamiltonian.Of(m.Q[k], m.Omega[k])))
             .ToArray();
         var ising = m.Bonds.Select((b, e) => CoupledSpinCells.DiagonalBond.Ising(Spin32, b.A, b.B, m.A[e])).ToArray();
         var flips = m.Bonds.Select((b, e) => new CoupledSpinCells.FlipFlop(b.A, b.B, m.B[e])).ToArray();
@@ -386,15 +450,19 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         return k;
     }
 
-    /// <summary>C₀ = −3Σ_j(J₁,j + J₂,j) + 3J₁ − 3J₀, with J₀ and J₁ read off the first nucleus.</summary>
+    /// <summary>C₀ = −3Σ_j(J₁,j + J₂,j) + 3J₁ − 3J₀, with J₀ and J₁ read off the first nucleus; at unequal rates
+    /// −(3/2)·Σ_j Σ_q (r₊q + r₋q)_j + (3/2)(r₊₁ + r₋₁) − 3J₀, each jump pair at the mean of its two rates.</summary>
     private static BigRational C0(Model m)
     {
-        long sum = m.Rates.Sum(r => r.J1 + r.J2);
-        return -3 * (BigRational)sum + 3 * (BigRational)m.Rates[0].J1 - 3 * (BigRational)m.Rates[0].J0;
+        var sum = BigRational.Zero;
+        for (int j = 0; j < m.N; j++)
+            foreach (int q in new[] { 1, -1, 2, -2 }) sum += m.RatesOf(j).ByOrder(q);
+        var r0 = m.RatesOf(0);
+        return -new BigRational(3, 2) * sum + new BigRational(3, 2) * (r0.ByOrder(1) + r0.ByOrder(-1)) - 3 * r0.J0;
     }
 
-    /// <summary>The real centre C₀ − 3J₁ of every 2 × 2.</summary>
-    private static BigRational Centre(Model m) => C0(m) - 3 * (BigRational)m.Rates[0].J1;
+    /// <summary>The real centre C₀ − 3J₁ of every 2 × 2, J₁ the mean of its pair's two rates where they differ.</summary>
+    private static BigRational Centre(Model m) => C0(m) - new BigRational(3, 2) * (m.RatesOf(0).ByOrder(1) + m.RatesOf(0).ByOrder(-1));
 
     /// <summary>A = B − c·1, c = C₀ − i(3n − 1)ω − 3J₁.</summary>
     private static Mat Shifted(Mat block, Model m)
@@ -408,7 +476,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     {
         ArgumentNullException.ThrowIfNull(m);
         int n = m.N;
-        var j1 = (BigRational)m.Rates[0].J1;
+        var r0 = m.RatesOf(0);
         var c0 = C0(m);
         var phase = -GaussianRational.I * ((3 * n - 1) * m.Omega[0]);
         var p = GM.Zero(2 * n);
@@ -419,7 +487,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
                 var v = GaussianRational.Zero;
                 if (site == site2)
                 {
-                    v += -3 * j1;
+                    v += -3 * r0.ByOrder(f2 == 0 ? -1 : 1);   // the hole in the bra is left by T₂,₋₁, the hole in the ket by T₂,₊₁
                     if (f == f2) v += c0 + phase;
                 }
                 if (f == f2 && !k[site, site2].IsZero)
@@ -450,6 +518,7 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     /// whose eigenvalues are c ± √(9J₁² − κ²).</summary>
     private static bool SquareIdentityHolds(Mat block, Model m, BigRational[,] k)
     {
+        if (m.RatesOf(0).HasUnequalPair) throw new InvalidOperationException("the square identity is the equal-rate form.");
         int n = m.N;
         var j1 = (BigRational)m.Rates[0].J1;
         var a = Shifted(block, m);
@@ -502,7 +571,8 @@ public sealed class SodiumTopOrdersWitness : IInspectable
     }
 
     private static GaussianRational TopValue(Model m) =>
-        -3 * (BigRational)m.Rates.Sum(r => r.J1 + r.J2) - 3 * GaussianRational.I * m.Omega.Aggregate(BigRational.Zero, (s, w) => s + w);
+        -new BigRational(3, 2) * Enumerable.Range(0, m.N).Aggregate(BigRational.Zero, (s, k) => s + new[] { 1, -1, 2, -2 }.Aggregate(BigRational.Zero, (t, q) => t + m.RatesOf(k).ByOrder(q)))
+        - 3 * GaussianRational.I * m.Omega.Aggregate(BigRational.Zero, (s, w) => s + w);
 
     private GraphReading ReadGraph(string name, Model m)
     {
@@ -533,6 +603,24 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         bool centreControl = 2 * reTrace != -TwiceRungTimesSize(0);
         return new GraphReading(name, m.N, m.Bonds.Length, oneFactor, topFactorDiffers, leak, differ, control, commutes, square,
             squareControl, satellite, top, holeNotEigen, centre, centreControl);
+    }
+
+    private UnequalReading ReadUnequal(string name, Model m)
+    {
+        int Differ(Model x)
+        {
+            var c = Build(x);
+            return Differing(c.Restrict(HoleCells(c), out _), Predicted(x, KMatrix(x)));   // the form with the first nucleus's values
+        }
+        var cells = Build(m);
+        var block = cells.Restrict(HoleCells(cells), out int leak);
+        var k = KMatrix(m);
+        int last = m.N - 1;
+        var raising = m with { Rates = m.Rates.Select((r, j) => j == last ? (r.J0, r.J1 + 1, r.J2) : r).ToArray() };
+        var lowering = m with { Lowering = m.Lowering!.Select((r, j) => j == last ? (r.J1 + 1, r.J2) : r).ToArray() };
+        var j0 = m with { Rates = m.Rates.Select((r, j) => j == last ? (r.J0 + 1, r.J1, r.J2) : r).ToArray() };
+        return new UnequalReading(name, m.N, leak, Differing(block, Predicted(m, k)), Commute(block, KTimesOne(k)),
+            IsEigenoperator(cells, TopCell(cells), TopValue(m)), Differ(raising), Differ(lowering), Differ(j0));
     }
 
     private ControlReading ReadControl(string label, Model m)
@@ -768,20 +856,21 @@ public sealed class SodiumTopOrdersWitness : IInspectable
         $"n spins 3/2 on a graph under couplings a·I_zI_z + b(I₊I₋ + I₋I₊), flip-flops included, exact over ℚ(i), the cells acted on one at a " +
         $"time (CoupledSpinCells over Core's T₂ₘ generator): the cells of order 3n − 1 {Verdict(HoleCellsAreTheBlock, "are the 2n holes", "are NOT the 2n holes")} (n = 2, 3, 4); " +
         $"on seven graphs from two to six nuclei, with one offset and J₀, J₁ the same on every nucleus, the block " +
-        $"{Verdict(GraphsHold, "is the page's form, one 2 × 2 per eigenvalue of K, with K ⊗ 1 commuting and (B − c)² = (9J₁² − K²) ⊗ 1", "is NOT the page's form")}; " +
+        $"{Verdict(GraphsHold, "is the page's form, one 2 × 2 per vector of an eigenbasis of K, with K ⊗ 1 commuting and (B − c)² = (9J₁² − K²) ⊗ 1", "is NOT the page's form")}; " +
         $"on the ring of four offsets, J₀ or J₁ per nucleus {Verdict(Controls.All(c => c.Holds), "break that splitting", "do NOT all break it")} and the truncations {Verdict(TruncationsHold, "act as stated", "do NOT act as stated")}; " +
         $"on the ring of three, one order lower, {Verdict(OrdersBelowAsStated, "the √3 steps act and the central flip-flop first acts one order further down", "the steps are NOT as stated")}; " +
         $"rings of three, four and six with one coupling and one splitting {Verdict(RingsHold, "κ_k = 2q + 3a − 6b·cos(2πk/n) exactly", "do NOT match")}; the page's pair {Verdict(PagePointAsStated, "K = [[12, 6], [6, 12]], centre −54", "is NOT as stated")}; " +
         $"the exceptional point {Verdict(ExceptionalPointIsAJordanBlock, "a 2 × 2 Jordan block, read by TwoByTwoExceptionalPointClaim", "is NOT a Jordan block as read")}; spins ½ " +
         $"under XXZ couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the same on every site, " +
-        $"{Verdict(QubitsHold, "carry the same form one step from the corner cell |0…0⟩⟨1…1|", "do NOT carry the same form")}.";
+        $"{Verdict(QubitsHold, "carry the same form one step from the corner cell |0…0⟩⟨1…1|", "do NOT carry the same form")}; " +
+        $"at unequal up and down rates, one offset, J₀ and both J₁ rates common, the block {Verdict(UnequalRatesHold, "is the form with R = −3[[r₋₁, r₊₁], [r₋₁, r₊₁]], and at gate 8's point with J₁'s two rates 5 and 3 no Jordan block remains (δ² = −72i)", "is NOT as stated")}.";
 
     public IEnumerable<IInspectable> Children
     {
         get
         {
             yield return new InspectableNode(
-                displayName: "the gate: one 2 × 2 per eigenvalue of K on seven graphs",
+                displayName: "the gate: one 2 × 2 per vector of an eigenbasis of K on seven graphs",
                 summary: $"the cells of order 3n − 1 {Verdict(HoleCellsAreTheBlock, "are exactly the 2n holes", "are NOT the 2n holes")} and the cell of order 3n " +
                          $"{Verdict(TopCellAlone, "is the top cell alone", "is NOT alone")} (n = 2, 3, 4); one order lower " +
                          $"{string.Join(", ", OrderBelowCounts.Select(x => $"{x.Count} cells at n = {x.N}"))} " +
@@ -840,6 +929,17 @@ public sealed class SodiumTopOrdersWitness : IInspectable
                          $"(off the point, J₁ = 5: {OffEpRankA}); the eigenvectors (1, −1) and (1, 1) of K {Verdict(EpPairsAreClosed, "carry closed 2 × 2s", "do NOT carry closed 2 × 2s")}, " +
                          $"by TwoByTwoExceptionalPointClaim.IsJordanBlock {Verdict(EpJordanAtThreeJ1, "a Jordan block at κ = 12", "NOT a Jordan block at κ = 12")} and " +
                          $"{Verdict(EpRegularAtTheOtherKappa, "none at κ = 6", "ONE at κ = 6")}.",
+                provenance: NodeProvenance.Live);
+
+            yield return new InspectableNode(
+                displayName: "unequal up and down rates",
+                summary: "one offset, J₀ and both J₁ rates the same on every nucleus, the J₂ pair per nucleus and per direction: " + string.Join("; ", UnequalRates.Select(u =>
+                             $"{u.Name} (n = {u.Nuclei}): leak {u.Leak}, entries that differ from the form with R = −3[[r₋₁, r₊₁], [r₋₁, r₊₁]] {u.EntriesThatDiffer}, " +
+                             $"K ⊗ 1 commutes {Verdict(u.CommutesWithKTimesOne, "yes", "NO")}, top cell {Verdict(u.TopCellEigenoperator, "an eigenoperator at −(3/2)ΣΣ(r₊ + r₋) − 3iΣω", "NOT an eigenoperator")}, " +
+                             $"controls on the last nucleus r₊₁ {u.RaisingControl}, r₋₁ {u.LoweringControl}, J₀ {u.J0Control} entries off")) +
+                         $". Gate 8's point with J₁'s rates 5 and 3 (mean 4, where the exceptional point was): the block {Verdict(UnequalEpBlockIsTheForm, "is the form", "is NOT the form")}, the pair on (1, −1) " +
+                         $"{Verdict(UnequalEpPairClosed, "closed", "NOT closed")}, d = {UnequalEpD} " +
+                         $"({Verdict(UnequalEpIsNoJordanBlock && UnequalEpD == new GaussianRational(0, -72), "−72i: no Jordan block, the exceptional point gone", "NOT as stated")}).",
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(

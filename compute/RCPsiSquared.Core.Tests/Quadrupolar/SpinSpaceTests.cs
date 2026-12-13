@@ -100,4 +100,19 @@ public class SpinSpaceTests
         Assert.Equal((BigRational)2, r.ByOrder(-1));
         Assert.Equal((BigRational)3, r.ByOrder(2));
     }
+
+    [Fact]
+    public void QuadrupolarRates_TheLoweringJumpsAtRatesOfTheirOwn()
+    {
+        var r = new QuadrupolarRates(1, 2, 3) { J1Lowering = 5, J2Lowering = 7 };
+        Assert.Equal((BigRational)2, r.ByOrder(1));
+        Assert.Equal((BigRational)5, r.ByOrder(-1));
+        Assert.Equal((BigRational)3, r.ByOrder(2));
+        Assert.Equal((BigRational)7, r.ByOrder(-2));
+        Assert.Equal((BigRational)1, r.ByOrder(0));
+        Assert.NotEqual(new QuadrupolarRates(1, 2, 3), r);
+        Assert.True(r.HasUnequalPair);
+        Assert.False(new QuadrupolarRates(1, 2, 3) { J1Lowering = 2 }.HasUnequalPair);
+        Assert.Throws<System.NotSupportedException>(() => Spin32Strings.Jumps(r));   // no sum of string dephasings
+    }
 }

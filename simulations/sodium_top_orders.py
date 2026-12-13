@@ -11,7 +11,7 @@ J1 the same on every nucleus (J2 free), L on these cells, ordered (site, bra hol
     (C0 - i(3n - 1) w) 1 - 3 J1 (1_n (x) [[1, 1], [1, 1]]) - i K (x) diag(1, -1),
     K = diag(2 q_k) + (3/2) diag(sum_j a_jk) - 3 (b_jk),   C0 = -3 sum_j (J1 + J2)_j + 3 J1 - 3 J0,
 
-one 2 x 2 for each eigenvalue kappa of the real symmetric K, with eigenvalues C0 - i(3n - 1) w - 3 J1 +- sqrt(9 J1^2 -
+one 2 x 2 for each vector of an eigenbasis of the real symmetric K, kappa its eigenvalue, with eigenvalues C0 - i(3n - 1) w - 3 J1 +- sqrt(9 J1^2 -
 kappa^2) and an exceptional point at |kappa| = 3 J1 (J1 > 0). K enters only through K (x) diag(1, -1), so K (x) 1
 commutes with the block, and each eigenvector of K carries its own 2 x 2 with kappa in place of K.
 
@@ -33,7 +33,7 @@ sqrt3 part): at its parameters at two nuclei the blocks of order +5 and -5 hold 
 with the real parts -54 -+ 6 sqrt3, the four the page reads off U_1's centre; and the open chain of three.
 Part 4, spins 1/2: XXZ couplings v_jk (XX + YY)/2 + Delta_jk ZZ on any graph, one field, X and Y jumps at one rate g (T1
 at infinite temperature) and Z jumps at g_z: the blocks (1, N) and (0, N - 1), one excitation in the ket or one hole in
-the bra of the corner (0, N), are one 2 x 2 per eigenvalue of K = 2 diag(sum_j Delta_jk) - (v_jk), eigenvalues
+the bra of the corner (0, N), are one 2 x 2 per vector of an eigenbasis of K = 2 diag(sum_j Delta_jk) - (v_jk), kappa its eigenvalue, eigenvalues
 -2(g + g_z)(N - 1) - 2g +- sqrt(4 g^2 - kappa^2) and the field's phase (exact); with X and Y at unequal rates the blocks
 leak (control).
 
@@ -381,7 +381,7 @@ if __name__ == '__main__':
     t_start = time.time()
     rng = np.random.default_rng(3)
 
-    print("Part 1. The cells of order 3n - 1 term by term against one 2 x 2 per eigenvalue of K, exactly")
+    print("Part 1. The cells of order 3n - 1 term by term against one 2 x 2 per vector of an eigenbasis of K, exactly")
     bad = gate_jump_matrices()
     print(f"  T_2m = sqrt3 R_m and T_20 = R_0/sqrt6 with the rational R used here: entries that differ {bad}")
     assert bad == 0, "the rational jump matrices are not the T_2m"
@@ -542,7 +542,7 @@ if __name__ == '__main__':
         out = qubit_l_cell(*corner, model)
         lam = G(-2 * (g + model['gz']) * n) + (-I_) * G(2 * model['h'] * n)
         corner_ok = list(out) == [corner] and out[corner] == lam
-        print(f"  {name:20s} N = {n}: leak {leak}, entries that differ from one 2 x 2 per eigenvalue of K {nd}; "
+        print(f"  {name:20s} N = {n}: leak {leak}, entries that differ from one 2 x 2 per vector of an eigenbasis of K {nd}; "
               f"the corner cell an eigenoperator at -2(g + g_z)N - 2ihN: {corner_ok}")
         assert leak == 0 and nd == 0 and corner_ok, name
     model['gy'] = model['gx'] + 1

@@ -30,7 +30,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// triangle of three, beside a control the drawn points tell apart (the second bit's heights without the dressing); the ladder read whole
 /// off the generator, a consequence of the identity read on its own: the real part of L's trace over each block's cells is
 /// −s_B times their number, B the nuclei with one coherent bit, −s_B read off
-/// <see cref="SodiumChainMirrorLadderClaim.TwiceCentre"/>, and not the rung of the first nucleus's other brightness, 3J₀ of
+/// <see cref="SodiumChainMirrorLadderClaim.TwiceCentre(IReadOnlyList{ValueTuple{long, long, long}}, int)"/>, and not the rung of the first nucleus's other brightness, 3J₀ of
 /// that nucleus away; a Z string on three bits makes a block's diagonal that is not a sum over its bits, while the strings on two bits
 /// do not; and where it ends, the Ising generator moving one bit in an entry while the
 /// central-transition flip-flop, the equal-splitting truncation and the full flip-flop move at least two, and the full
@@ -38,20 +38,34 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// spectrum against the dense float generator, the free induction decay against the propagated one, and its chain of a
 /// thousand.</para>
 ///
+/// <para>Unequal up and down rates (the page's section of that name): with the lowering jumps T₂,₋₁ and T₂,₋₂ at rates of their
+/// own the form holds with each population bit's |0⟩⟨0| left at 3r₋q and |1⟩⟨1| at 3r₊q, the arrow of the letters; read on every
+/// cell at one, two and three nuclei, with the real part of each block's mean eigenvalue still on −s_B, each jump pair at the mean of its two rates
+/// (<see cref="SodiumChainMirrorLadderClaim.TwiceCentre(System.Collections.Generic.IReadOnlyList{QuadrupolarRates}, int)"/>).</para>
+///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumIsingChainWitness : IInspectable
 {
     private static readonly SpinSpace Spin32 = SpinSpace.Of(3);
 
     /// <summary>A Hamiltonian of Z strings on one or two bits: α per bit (bit 2k + a is bit a of nucleus k, a = 0 the first),
-    /// β per pair of bits, rates per nucleus; optionally one longer Z string, the control.</summary>
+    /// β per pair of bits, rates per nucleus; optionally one longer Z string, the control; and, for unequal up and down rates,
+    /// the rates of the lowering jumps T₂,₋₁ and T₂,₋₂ per nucleus, J₁ and J₂ of <see cref="Rates"/> then being those of the
+    /// raising ones.</summary>
     public sealed record ZStrings(int N, BigRational[] Alpha, IReadOnlyDictionary<(int, int), BigRational> Beta,
-        (long J0, long J1, long J2)[] Rates, int[]? LongerBits = null, BigRational? LongerCoefficient = null);
+        (long J0, long J1, long J2)[] Rates, int[]? LongerBits = null, BigRational? LongerCoefficient = null,
+        (long J1, long J2)[]? Lowering = null)
+    {
+        /// <summary>Nucleus k's rates, the lowering ones included where they are given.</summary>
+        public QuadrupolarRates RatesOf(int k) => Lowering is null
+            ? new QuadrupolarRates(Rates[k].J0, Rates[k].J1, Rates[k].J2)
+            : new QuadrupolarRates(Rates[k].J0, Rates[k].J1, Rates[k].J2) { J1Lowering = Lowering[k].J1, J2Lowering = Lowering[k].J2 };
+    }
 
     /// <summary>One reading of the identity on every cell, the form and its control, and the ladder off the generator's trace:
-    /// the blocks whose trace misses their rung, and those whose trace sits on the neighbouring rung instead (the control).</summary>
+    /// the blocks whose mean eigenvalue misses their rung, and those whose mean eigenvalue sits on the neighbouring rung instead (the control).</summary>
     public sealed record IdentityReading(string Label, int N, int Cells, int EntriesThatDiffer, int ControlEntriesThatDiffer,
-        int Blocks, int BlocksOffTheirRung, int BlocksOnTheNeighbouringRung)
+        int Blocks, int BlocksOffTheirRung, int BlocksOnTheNeighbouringRung, int ArrowControlEntriesThatDiffer = 0)
     {
         public bool IdentityHolds => EntriesThatDiffer == 0 && ControlEntriesThatDiffer > 0;
         public bool LadderHolds => Blocks > 0 && BlocksOffTheirRung == 0 && BlocksOnTheNeighbouringRung == 0;
@@ -92,9 +106,24 @@ public sealed class SodiumIsingChainWitness : IInspectable
             flipFlops: new[] { new CoupledSpinCells.FlipFlop(0, 1, b) }));
         var full = FullCoupling(draw);
         (FullCouplingCrossesTotalOrders, FullCouplingMixesBitOrders) = Orders(full);
+
+        // unequal up and down rates: the raising and the lowering jump of each pair at rates of their own, per nucleus
+        var unequal = new List<IdentityReading>();
+        foreach (int n in new[] { 1, 2, 3 })
+        {
+            var s = RandomZStrings(n, draw);
+            long Other(long r) { long x = draw.Next(1, 15); return x == r ? x + 1 : x; }
+            s = s with { Lowering = s.Rates.Select(r => (Other(r.J1), Other(r.J2))).ToArray() };
+            unequal.Add(ReadIdentity($"unequal up and down rates, a Z term on every bit and every pair of bits, n = {n}", s, Build(s)));
+        }
+        UnequalRates = unequal;
     }
 
     public IReadOnlyList<IdentityReading> Identity { get; }
+
+    /// <summary>The identity and each block's mean eigenvalue on its rung at unequal up and down rates, every pair's two jumps at rates of
+    /// their own, one drawn set per number of nuclei.</summary>
+    public IReadOnlyList<IdentityReading> UnequalRates { get; }
     public bool ThreeBitStringBreaksTheForm { get; }
     public bool TwoBitStringsKeepTheForm { get; }
     public IReadOnlyList<int> IsingMoves { get; }
@@ -111,7 +140,8 @@ public sealed class SodiumIsingChainWitness : IInspectable
         IsingMoves.SequenceEqual(new[] { 1 })
         && new[] { CentralFlipFlopMoves, EqualTruncationMoves, FullFlipFlopMoves }.All(m => m.Count > 0 && m.Min() >= 2)
         && !FullCouplingCrossesTotalOrders && FullCouplingMixesBitOrders;
-    public bool Holds => IdentityHolds && LadderHolds && LongerStringControlHolds && WhereItEndsHolds;
+    public bool UnequalRatesHold => UnequalRates.Count == 3 && UnequalRates.All(r => r.IdentityHolds && r.LadderHolds && r.ArrowControlEntriesThatDiffer > 0);
+    public bool Holds => IdentityHolds && LadderHolds && LongerStringControlHolds && WhereItEndsHolds && UnequalRatesHold;
 
     // ===== the building blocks =====
 
@@ -124,7 +154,7 @@ public sealed class SodiumIsingChainWitness : IInspectable
     {
         ArgumentNullException.ThrowIfNull(s);
         var gens = Enumerable.Range(0, s.N)
-            .Select(k => new QuadrupolarGenerator(Spin32, new QuadrupolarRates(s.Rates[k].J0, s.Rates[k].J1, s.Rates[k].J2), SecularHamiltonian.None).Gauged())
+            .Select(k => new QuadrupolarGenerator(Spin32, s.RatesOf(k), SecularHamiltonian.None).Gauged())
             .ToArray();
         BigRational Beta(int a, int b) => s.Beta.TryGetValue((Math.Min(a, b), Math.Max(a, b)), out var v) ? v : BigRational.Zero;
         var siteTerms = Enumerable.Range(0, s.N).Select(k => new CoupledSpinCells.SiteTerm(k,
@@ -216,42 +246,46 @@ public sealed class SodiumIsingChainWitness : IInspectable
         return (coh, sign, val);
     }
 
-    /// <summary>The coherence letters' share of the constant and the heights (h_I, h_Z) of each bit in a population letter.</summary>
-    private static (BigRational Const, Dictionary<int, (BigRational HI, BigRational HZ)> Heights) Heights(
-        IReadOnlyList<(long J0, long J1, long J2)> rates, bool[] coh, bool dressed)
+    /// <summary>The coherence letters' share of the constant and, for each bit in a population letter, the rates at which its
+    /// populations |0⟩⟨0| and |1⟩⟨1| are left, 3r₋q and 3r₊q (the lowering and the raising jump of the pair on that bit, q = 2
+    /// on a first bit, 1 on a second), and the sign of the sandwich that carries one into the other: −1 on a second bit under a
+    /// coherent first, where the pair's Z on the first bit meets a coherence letter. At equal rates the two are 3J_q, and in the
+    /// letters the heights are 0 and 6J_q, the other way round under the dressing.</summary>
+    private static (BigRational Const, Dictionary<int, (BigRational Down, BigRational Up, int Sign)> Bits) Heights(
+        Func<int, QuadrupolarRates> ratesOf, int n, bool[] coh, bool dressed)
     {
         var c = BigRational.Zero;
-        var h = new Dictionary<int, (BigRational, BigRational)>();
-        for (int k = 0; k < rates.Count; k++)
+        var h = new Dictionary<int, (BigRational, BigRational, int)>();
+        for (int k = 0; k < n; k++)
         {
-            var (j0, j1, j2) = rates[k];
+            var r = ratesOf(k);
+            BigRational Mean(int q) => 3 * (r.ByOrder(q) + r.ByOrder(-q)) / 2;
             bool c1 = coh[2 * k], c2 = coh[2 * k + 1];
-            if (!c1 && !c2) { h[2 * k] = (0, 6 * j2); h[2 * k + 1] = (0, 6 * j1); }
-            else if (!c1) { c += 3 * j0 + 3 * j1; h[2 * k] = (0, 6 * j2); }
-            else if (!c2) { c += 3 * j0 + 3 * j2; h[2 * k + 1] = dressed ? (6 * j1, 0) : (0, 6 * j1); }
-            else c += 3 * j1 + 3 * j2;
+            if (c1 != c2) c += 3 * r.J0;
+            if (c1) c += Mean(2); else h[2 * k] = (3 * r.ByOrder(-2), 3 * r.ByOrder(2), 1);
+            if (c2) c += Mean(1); else h[2 * k + 1] = (3 * r.ByOrder(-1), 3 * r.ByOrder(1), c1 && dressed ? -1 : 1);
         }
         return (c, h);
     }
 
     /// <summary>The page's form applied to one cell, in the cells.</summary>
-    private static Dictionary<Cell, GaussianRational> Predicted(CoupledSpinCells c, ZStrings s, Cell cell, bool dressed)
+    private static Dictionary<Cell, GaussianRational> Predicted(CoupledSpinCells c, ZStrings s, Cell cell, bool dressed, bool arrow = true)
     {
         var (coh, sign, val) = Letters(c, cell);
-        var (constant, heights) = Heights(s.Rates, coh, dressed);
+        var (constant, raw) = Heights(s.RatesOf, s.N, coh, dressed);
+        var heights = arrow ? raw : raw.ToDictionary(e => e.Key, e => ((e.Value.Down + e.Value.Up) / 2, (e.Value.Down + e.Value.Up) / 2, e.Value.Sign));
         BigRational Beta(int a, int b) => s.Beta.TryGetValue((Math.Min(a, b), Math.Max(a, b)), out var v) ? v : BigRational.Zero;
         var diag = (GaussianRational)(-constant);
         for (int a = 0; a < coh.Length; a++)
             if (coh[a]) diag += -GaussianRational.I * (2 * s.Alpha[a] * sign[a]);
         var image = new Dictionary<Cell, GaussianRational>();
-        foreach (var (b, (hI, hZ)) in heights)
+        foreach (var (b, (down, up, flipSign)) in heights)
         {
             var shift = BigRational.Zero;
             for (int a = 0; a < coh.Length; a++)
                 if (coh[a]) shift += 2 * Beta(a, b) * sign[a];
-            var mid = -(hI + hZ) / 2;
-            diag += val[b] == 0 ? mid - GaussianRational.I * shift : mid + GaussianRational.I * shift;
-            var off = (hZ - hI) / 2;
+            diag += val[b] == 0 ? -down - GaussianRational.I * shift : -up + GaussianRational.I * shift;
+            var off = flipSign * (val[b] == 0 ? down : up);
             if (!off.IsZero) image[FlipBit(c, cell, b)] = off;
         }
         if (!diag.IsZero) image[cell] = diag;
@@ -274,7 +308,7 @@ public sealed class SodiumIsingChainWitness : IInspectable
     /// each block's cells (a block: the letters s₊, s₋ or a population on every bit) against −s_B times their number.</summary>
     private static IdentityReading ReadIdentity(string label, ZStrings s, CoupledSpinCells cells)
     {
-        int differ = 0, control = 0, count = 0;
+        int differ = 0, control = 0, arrowControl = 0, count = 0;
         var trace = new Dictionary<int, (BigRational Sum, int Count, int Bright)>();
         for (int ket = 0; ket < cells.StateCount; ket++)
             for (int bra = 0; bra < cells.StateCount; bra++)
@@ -283,6 +317,7 @@ public sealed class SodiumIsingChainWitness : IInspectable
                 var image = cells.Apply(cell);
                 differ += Differing(image, Predicted(cells, s, cell, dressed: true));
                 control += Differing(image, Predicted(cells, s, cell, dressed: false));
+                if (s.Lowering is not null) arrowControl += Differing(image, Predicted(cells, s, cell, dressed: true, arrow: false));
                 count++;
 
                 var (coh, sign, _) = Letters(cells, cell);
@@ -293,12 +328,13 @@ public sealed class SodiumIsingChainWitness : IInspectable
                 trace[key] = trace.TryGetValue(key, out var t) ? (t.Sum + diagonal, t.Count + 1, bright) : (diagonal, 1, bright);
             }
         int off = 0, neighbour = 0;
+        var rates = Enumerable.Range(0, s.N).Select(s.RatesOf).ToArray();
         foreach (var (sum, n, bright) in trace.Values)
         {
-            if (2 * sum != -(BigRational)SodiumChainMirrorLadderClaim.TwiceCentre(s.Rates, bright) * n) off++;
-            if (2 * sum == -(BigRational)SodiumChainMirrorLadderClaim.TwiceCentre(s.Rates, bright ^ 1) * n) neighbour++;
+            if (2 * sum != -SodiumChainMirrorLadderClaim.TwiceCentre(rates, bright) * n) off++;
+            if (2 * sum == -SodiumChainMirrorLadderClaim.TwiceCentre(rates, bright ^ 1) * n) neighbour++;
         }
-        return new IdentityReading(label, s.N, count, differ, control, trace.Count, off, neighbour);
+        return new IdentityReading(label, s.N, count, differ, control, trace.Count, off, neighbour, arrowControl);
     }
 
     /// <summary>Whether some cell's diagonal entry is not a sum over its population bits: d(x) − d(x^b) − d(x^c) + d(x^bc) ≠ 0
@@ -408,7 +444,8 @@ public sealed class SodiumIsingChainWitness : IInspectable
         $"at one, two and three nuclei with a Z term on every bit and every pair of bits, and for the physical Hamiltonian on the chain and the triangle; " +
         $"the real part of L's trace over each block {Verdict(LadderHolds, "is −s_B times its size (the first nucleus's other rung, 3J₀ of that nucleus away, missed)", "does NOT sit on −s_B")}; " +
         $"a three-bit string {Verdict(LongerStringControlHolds, "breaks the form", "does NOT break the form as read")}; flip-flops " +
-        $"{Verdict(WhereItEndsHolds, "move at least two bits, the full coupling keeping the total order and mixing the bits' orders", "do NOT end it as stated")}.";
+        $"{Verdict(WhereItEndsHolds, "move at least two bits, the full coupling keeping the total order and mixing the bits' orders", "do NOT end it as stated")}; " +
+        $"at unequal up and down rates the form {Verdict(UnequalRatesHold, "holds with each population bit's two cells left at the rates of its pair's lowering and raising jump, the real part of each block's mean eigenvalue still on −s_B", "does NOT hold as read")}.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -427,6 +464,17 @@ public sealed class SodiumIsingChainWitness : IInspectable
                              $"{r.Label}: {r.Blocks} blocks, the real part of L's trace off −s_B times the block's size on {r.BlocksOffTheirRung}, " +
                              $"on the rung of the first nucleus's other brightness instead on {r.BlocksOnTheNeighbouringRung}")) +
                          $" ({Verdict(LadderHolds, "every block centred on its rung", "a block OFF its rung")}, −s_B read off SodiumChainMirrorLadderClaim.TwiceCentre).",
+                provenance: NodeProvenance.Live);
+
+            yield return new InspectableNode(
+                displayName: "unequal up and down rates: the arrow",
+                summary: "each pair's raising and lowering jump at rates of their own, per nucleus; in the cells a population bit's |0⟩⟨0| is left at 3r₋q " +
+                         "and |1⟩⟨1| at 3r₊q (q = 2 on a first bit, 1 on a second), each into the other, with the sign −1 on a second bit under a coherent first; " +
+                         "in the letters an arrow 3(r₊q − r₋q) from the letter that costs nothing into the one that costs: " +
+                         string.Join("; ", UnequalRates.Select(r =>
+                             $"n = {r.N}: {r.Cells} cells, entries that differ {r.EntriesThatDiffer} (control without the dressing {r.ControlEntriesThatDiffer}, " +
+                             $"without the arrow {r.ArrowControlEntriesThatDiffer}), {r.Blocks} blocks, real part of the mean eigenvalue off −s_B on {r.BlocksOffTheirRung}")) +
+                         $" ({Verdict(UnequalRatesHold, "the form at the drawn rates, the real part of each block's mean eigenvalue on its rung", "NOT the form")}; −s_B with each pair at the mean of its two rates).",
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(

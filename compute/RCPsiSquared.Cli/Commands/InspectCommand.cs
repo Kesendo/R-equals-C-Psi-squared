@@ -1320,12 +1320,15 @@ public static class InspectCommand
             "the full coupling's global break at J₀ = 0 at √3 itself (a diagonal similarity makes " +
             "the generator rational) by F158's two kernel dimensions and by the characteristic polynomial, and as readings the exact " +
             "dimensions of the sharp subspaces K_m and U_m; the same generator built a second way, cell by cell through Core's " +
-            "CoupledSpinCells as each child below builds it, meeting it in every entry after a diagonal similarity (the top-orders " +
+            "CoupledSpinCells as the Ising and top-orders children below build it, meeting it in every entry after a diagonal similarity (the top-orders " +
             "child's builder at the Ising coupling, both truncations and the full coupling, the Ising child's from Z strings at the " +
-            "Ising coupling); and, as two children that do not depend on the options, acting on the cells one at a time through " +
+            "Ising coupling); and, as three children that do not depend on the options, acting on the cells one at a time through " +
             "CoupledSpinCells, the page's sections \"The Ising coupling: one 2 × 2 for each bit\" " +
             "(on every cell at one to three nuclei) and \"The top coherence orders: one hole\" (on seven graphs from two to six nuclei " +
-            "and three of spins ½). " +
+            "and three of spins ½), both also at unequal up and down rates (the one-bit form at one to three nuclei, the hole on " +
+            "three graphs), and \"Unequal up and down rates\" (the mirror on every cell at one and two nuclei: the price an operator " +
+            "of the levels' escape rates; the same map as S·L·S⁻¹ = −L_H − D(−J₀; r̃)† − c, read for Z strings, r̃ the exchanged rates; and F137's S_XY bringing the rates back with J₀ and " +
+            "the offsets reversed). " +
             "Optional integers --J0 --J1 --J2 --d --c (defaults 6, 4, 2, 4, 1) " +
             "(typed: SodiumChainMirrorLadderClaim; experiments/nmr/THE_SODIUM_CHAIN.md)",
             c => new SodiumChainWitness(

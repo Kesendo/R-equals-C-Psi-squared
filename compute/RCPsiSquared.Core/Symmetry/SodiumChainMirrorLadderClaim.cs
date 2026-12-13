@@ -1,5 +1,7 @@
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Numerics;
+using RCPsiSquared.Core.Quadrupolar;
 
 namespace RCPsiSquared.Core.Symmetry;
 
@@ -14,7 +16,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// S·L(J₀)·S⁻¹ = −L(−J₀) − 6·Σ_k(J₁,k + J₂,k), equivalently −L + 2·L_{J₀} − 6Σ_k(J₁,k + J₂,k) with
 /// L_{J₀} = −3·Σ_k J₀,k·P_k: the mirror image is the chain with its J₀ rates reversed, a negative
 /// density. The ladder: if H commutes with every ZZ_k, the part whose bright nuclei form the set B
-/// is palindromic about −s_B, s_B = 3·Σ_k(J₁,k + J₂,k) + 3·Σ_{k∈B} J₀,k (<see cref="TwiceCentre"/>),
+/// is palindromic about −s_B, s_B = 3·Σ_k(J₁,k + J₂,k) + 3·Σ_{k∈B} J₀,k (<see cref="TwiceCentre(IReadOnlyList{ValueTuple{long, long, long}}, int)"/>),
 /// for identical rates s_m = 3n(J₁ + J₂) + 3m·J₀ (<see cref="TwiceRung"/>); the Ising coupling qualifies,
 /// and so does the secular dipolar coupling truncated by unequal splittings, |ω_Q,1| ≠ |ω_Q,2|, both
 /// non-zero, at equal offsets. Equal
@@ -40,9 +42,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// c_b = 2·Σ_a β_ab·s_a of the bits in a coherence letter. At the
 /// top coherence orders, under the couplings a_jk·I_z^j I_z^k + b_jk·(I₊^j I₋^k + I₋^j I₊^k), the full dipolar one
 /// included, and splittings q_k·ZZ_k of any value: the cell of order 3n is an eigenoperator, and with one offset ω and
-/// J₀, J₁ the same on every nucleus the 2n cells of order 3n − 1, one hole, are one 2 × 2 for each eigenvalue κ of
-/// K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), with the eigenvalues −s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright
-/// nucleus B and an exceptional point at |κ| = 3J₁ (J₁ &gt; 0). Spins ½ under XXZ couplings, one field, X and Y jumps at one
+/// J₀, J₁ the same on every nucleus the 2n cells of order 3n − 1, one hole, are one 2 × 2 for each vector of an eigenbasis of
+/// K = diag(2q_k) + (3/2)·diag(Σ_j a_jk) − 3·(b_jk), κ its eigenvalue, with the eigenvalues −s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright
+/// nucleus B and an exceptional point at |κ| = 3J₁ (J₁ &gt; 0, the J₁ pair's two jumps at one rate). Spins ½ under XXZ couplings, one field, X and Y jumps at one
 /// rate γ and Z jumps at one rate, the same on every site, carry the same form one step from the corner cell |0…0⟩⟨1…1|,
 /// joined by +2γ.</para>
 ///
@@ -76,16 +78,36 @@ namespace RCPsiSquared.Core.Symmetry;
 /// one hole's 2 × 2 on each eigenvector of K is a setting of the one closed block (<c>docs/THE_DOUBLE_ROOT.md</c>,
 /// One 2 × 2 in many settings).</para>
 ///
+/// <para>Unequal up and down rates (the page's section of that name, any n, any graph): with every pair's raising and lowering
+/// jump at rates of their own, for a real H commuting with Q, S·L·S⁻¹ = −L + 2·L_{J₀} − {K, ·}, K = Σ_k
+/// <see cref="EscapeRates"/> diagonal; read on the
+/// bits S is F137's shift S_IZ followed by the transpose, S_IZ(ρ) = ρ·Q giving −L′† − c for any H commuting with Q (L′ with every jump
+/// replaced by its adjoint and J₀ reversed); the spin flip F, m ↦ −m (X on every bit),
+/// brings the rates back and reverses every term of H odd under the flip (the offsets, the second-order shifts), so F137's S_XY
+/// gives −L(−J₀; F·H·F)† − c, and where H commutes with Q, with every ZZ_k and with F every bright-set part pairs about −s_B
+/// (<see cref="TwiceCentre(IReadOnlyList{QuadrupolarRates}, int)"/>), the ladder at any rates, and where H also keeps the
+/// coherence order every piece of one order and one bright set pairs too; one common offset ω added there moves each piece's centre to −s_B − iωP, P the piece's coherence order; for an H that commutes with Q and every ZZ_k
+/// with F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives −L(−J₀; H)† − c, the parts pairing as
+/// well and, where H keeps the order, every piece in the parent's form. Both
+/// factorizations survive, each
+/// population bit's 2 × 2 with an arrow 3(r₊q − r₋q) (the one hole for nuclei sharing one offset, J₀ and both J₁ rates); where
+/// a conditional shift meets an arrow that 2 × 2 loses its exceptional point, and its two eigenvalues their mirror across the
+/// vertical line. Live in <c>SodiumUnequalRatesWitness</c> (the price form, the exchanged form through S, and
+/// S_XY with the offsets reversed, at one and two nuclei), and at unequal rates in <c>SodiumIsingChainWitness</c> and
+/// <c>SodiumTopOrdersWitness</c> (the factorizations, the latter also the hole's δ² where its exceptional point was).</para>
+///
 /// <para>Live witness: <c>inspect --root sodiumchain</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
 /// ℚ(i), the coupling read from the spin matrices, the √3 of the full coupling carried by a diagonal
 /// similarity that makes the generator rational; a different road from the page's verifier
-/// <c>simulations/sodium_chain_mirrors.py</c>. Its two children do not depend on the user point and act on the cells one
+/// <c>simulations/sodium_chain_mirrors.py</c>. Its three children do not depend on the user point and act on the cells one
 /// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices:
 /// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
 /// and <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
-/// (<c>simulations/sodium_top_orders.py</c>). The root gates both children's builders against the root's generator, entry by
-/// entry after a diagonal similarity (the root's gate 9).</para></summary>
+/// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
+/// nuclei, the hole on three graphs, no spins ½ there), and <c>SodiumUnequalRatesWitness</c>, the
+/// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>). The root gates the first two children's builders
+/// against the root's generator, entry by entry after a diagonal similarity (the root's gate 9).</para></summary>
 public sealed class SodiumChainMirrorLadderClaim : Claim
 {
     public Spin32QuadrupolarMirrorsClaim Nucleus { get; }
@@ -109,10 +131,40 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
     /// <summary>2s_m = 6n(J₁ + J₂) + 6m·J₀ for n nuclei with identical rates, m of them bright.</summary>
     public static long TwiceRung(int n, int m, long j0, long j1, long j2) => checked(6 * n * (j1 + j2) + 6 * m * j0);
 
+    /// <summary>The rate at which each level of one nucleus is left, Σ_{q = ±1, ±2} r_q·|⟨m + q|T₂q|m⟩|², in the order 3/2, 1/2,
+    /// −1/2, −3/2: 3(r₋₁ + r₋₂), 3(r₊₁ + r₋₂), 3(r₋₁ + r₊₂), 3(r₊₁ + r₊₂), r₊q and r₋q the rates of the raising and
+    /// the lowering jump. Each level has one exit by each pair, T₂,±₁ being zero on the central transition, so at equal
+    /// rates every level is left at 3(J₁ + J₂). Summed over the nuclei it is the diagonal K of the lemma at any rates,
+    /// S·L·S⁻¹ = −L + 2·L_{J₀} − {K, ·} for a real H commuting with Q (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "Unequal up and down rates").</summary>
+    public static BigRational[] EscapeRates(QuadrupolarRates r)
+    {
+        ArgumentNullException.ThrowIfNull(r);
+        BigRational R(int q) => r.ByOrder(q);
+        return new[] { 3 * (R(-1) + R(-2)), 3 * (R(1) + R(-2)), 3 * (R(-1) + R(2)), 3 * (R(1) + R(2)) };
+    }
+
+    /// <summary>2s_B at any rates, 3·Σ_k Σ_{q = 1, 2}(r₊q,k + r₋q,k) + 6·Σ_{k∈B} J₀,k, twice the distance of the centre −s_B,
+    /// each jump pair at the mean of its two rates. For an H that commutes with Q and every ZZ_k and keeps the coherence order, each
+    /// piece with bright set B (one coherence order) has, through S_IZ, the spectrum λ ↦ −λ̄ − 2s_B of its image in the chain
+    /// with every pair's two rates exchanged and J₀ kept, and pairs with itself, λ ↦ −λ − 2s_B, through S_XY and ρ ↦ ρ† when H
+    /// is even under the spin flip F; at equal
+    /// rates the value of the overload on (J₀, J₁, J₂) tuples.</summary>
+    public static BigRational TwiceCentre(IReadOnlyList<QuadrupolarRates> rates, int brightMask)
+    {
+        ArgumentNullException.ThrowIfNull(rates);
+        var s = BigRational.Zero;
+        for (int k = 0; k < rates.Count; k++)
+        {
+            foreach (int q in new[] { 1, -1, 2, -2 }) s += 3 * rates[k].ByOrder(q);
+            if ((brightMask >> k & 1) != 0) s += 6 * rates[k].J0;
+        }
+        return s;
+    }
+
     public SodiumChainMirrorLadderClaim(Spin32QuadrupolarMirrorsClaim nucleus, PalindromeTwoEndCountClaim twoEndCount)
         : base(
-            "Coupled spin-3/2 nuclei, each a qubit pair with its own quadrupolar relaxation (in the Redfield picture at infinite " +
-            "temperature, secular in the Larmor frequency with each nucleus's splitting kept whole): for a real H commuting with " +
+            "Coupled spin-3/2 nuclei, each a qubit pair with its own quadrupolar relaxation (in the Redfield picture with each pair's " +
+            "two jumps at one rate except where stated, secular in the Larmor frequency with each nucleus's splitting kept whole): for a real H commuting with " +
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
             "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings and identical rates the ladder holds " +
             "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
@@ -120,7 +172,13 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "Z strings on one or two bits give, in Souza et al.'s labelling and on each block of the bits' coherence orders, a " +
             "constant plus one 2 × 2 per bit in a population letter; and under couplings a·I_zI_z + b(I₊I₋ + I₋I₊), the full dipolar one " +
             "included, the 2n cells of order 3n − 1, one hole, are, for nuclei that share one offset and the rates J₀ and J₁, one " +
-            "2 × 2 per eigenvalue of a matrix K over the nuclei",
+            "2 × 2 per vector of an eigenbasis of a matrix K over the nuclei; at unequal up and down rates S·L·S⁻¹ = −L + 2L_J₀ − {K, ·}, K the " +
+            "levels' escape rates (H real, commuting with Q), S being F137's shift S_IZ on the bits, which carries L, for any H commuting with Q, onto −L′† − c with L′ the chain at the exchanged rates and J₀ reversed, followed by the transpose, and the spin flip brings " +
+            "the rates back, so for an H commuting with Q and every ZZ_k and even under the flip m ↦ −m or odd under the flip and the transpose together, the ladder holds at any rates, " +
+            "each jump pair at the mean of its two rates; " +
+            "both factorizations survive with an " +
+            "arrow in each population bit's 2 × 2 (the hole for nuclei that share one offset, J₀ and both J₁ rates), and where a " +
+            "conditional shift meets an arrow that 2 × 2 loses its exceptional point",
             Tier.Tier1Derived,
             "experiments/nmr/THE_SODIUM_CHAIN.md + docs/ANALYTICAL_FORMULAS.md (F167, the index entry)")
     {
@@ -132,12 +190,16 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
         "F167: the sodium chain, a ladder of mirrors one rung per set of bright nuclei";
 
     public override string Summary =>
-        "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image whenever H is real and commutes with ⊗ZZ_k, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
+        "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image whenever H is real and commutes with ⊗ZZ_k, each pair's two jumps at one rate, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
         "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m for identical rates, the full dipolar " +
         $"coupling breaks the map at its √3 strings; under Z strings on one or two bits L is, in Souza et al.'s labelling, a constant " +
         $"plus one 2 × 2 per bit in a population letter on each block of the bits' coherence orders; and under couplings " +
         $"a·I_zI_z + b(I₊I₋ + I₋I₊) with one offset " +
-        $"and J₀, J₁ the same on every nucleus the cells of order 3n − 1 are one 2 × 2 per eigenvalue of K " +
+        $"and J₀, J₁ the same on every nucleus the cells of order 3n − 1 are one 2 × 2 per vector of an eigenbasis of K; at unequal up and " +
+        $"down rates the price for a real H commuting with ⊗ZZ_k is the anticommutator {{K, ·}} with K now the levels' escape rates, F137's S_IZ " +
+        $"carries the chain, for any H commuting with ⊗ZZ_k, onto the reflection of the chain at the exchanged rates " +
+        $"with J₀ reversed, read in the Heisenberg picture, and the spin flip brings the rates back, " +
+        $"the ladder holding at any rates, each jump pair at the mean of its two rates, for an H commuting with every ZZ_k and even under the flip or odd under the flip and the transpose together " +
         $"({Tier.Label()}; live witness: inspect --root sodiumchain)";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -145,10 +207,10 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
         get
         {
             yield return new InspectableNode("the lemma",
-                summary: "H real, [H, Q] = 0: S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); the transpose reverses −i[H, ·], Q keeps it; " +
+                summary: "each pair's two jumps at one rate, H real, [H, Q] = 0: S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); the transpose reverses −i[H, ·], Q keeps it; " +
                          "a string jump P commuting with Q (ZZ_k) is kept, one anticommuting (ZX, ZY, XI, YI) is reflected at −2γ; any n, any graph");
             yield return new InspectableNode("the ladder",
-                summary: "[H, ZZ_k] = 0 for every k: P_k commutes with L, and the part with bright set B pairs about −s_B, " +
+                summary: "each pair's two jumps at one rate, [H, ZZ_k] = 0 for every k: P_k commutes with L, and the part with bright set B pairs about −s_B, " +
                          "s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; identical rates: n + 1 rungs 3J₀ apart, the parent's two at n = 1; " +
                          "the Ising coupling and the dipolar coupling truncated by unequal splittings (|ω_Q,1| ≠ |ω_Q,2|, both non-zero, equal offsets) qualify");
             yield return new InspectableNode("equal splittings and the full coupling",
@@ -163,11 +225,25 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             yield return new InspectableNode("the top coherence orders: one hole",
                 summary: "under couplings a_jk·I_zI_z + b_jk(I₊I₋ + I₋I₊), the full dipolar one included, and splittings q_k·ZZ_k: the cell " +
                          "of order 3n is an eigenoperator; with one offset ω and J₀, J₁ the same on every nucleus the 2n cells of order " +
-                         "3n − 1 are one 2 × 2 per eigenvalue κ of K = diag(2q_k) + (3/2)diag(Σ_j a_jk) − 3(b_jk), eigenvalues " +
-                         "−s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright nucleus, an exceptional point at |κ| = 3J₁ (J₁ > 0); spins ½ " +
+                         "3n − 1 are one 2 × 2 per vector of an eigenbasis of K = diag(2q_k) + (3/2)diag(Σ_j a_jk) − 3(b_jk), κ its eigenvalue, eigenvalues " +
+                         "−s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright nucleus, an exceptional point at |κ| = 3J₁ (J₁ > 0, the J₁ pair at one rate); spins ½ " +
                          "under XXZ couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the same on every site, carry " +
                          "the same form one step from the corner cell |0…0⟩⟨1…1|; derived " +
                          "for any n and any graph, live on seven graphs from two to six nuclei and three of spins ½ in SodiumTopOrdersWitness");
+            yield return new InspectableNode("unequal up and down rates",
+                summary: "every pair's raising and lowering jump at rates r₊q, r₋q of their own: for a real H commuting with Q, " +
+                         "S·L·S⁻¹ = −L + 2L_J₀ − {K, ·}, K diagonal, the rate at which each level is left (EscapeRates: 3(r₋₁ + r₋₂), 3(r₊₁ + r₋₂), " +
+                         "3(r₋₁ + r₊₂), 3(r₊₁ + r₊₂) at 3/2, 1/2, −1/2, −3/2), a number at equal rates; read on the bits S is F137's shift S_IZ " +
+                         "followed by the transpose, S_IZ(ρ) = ρ·Q giving −L′† − c for any H commuting with Q, L′ with every jump replaced by its adjoint and J₀ " +
+                         "reversed; the spin flip F, m ↦ −m, brings the rates back and reverses every term " +
+                         "of H odd under the flip, so F137's S_XY gives −L(−J₀; F·H·F)† − c, and where H commutes with Q, with every ZZ_k and with F each " +
+                         "bright-set part pairs about −s_B (TwiceCentre on the rates), each jump pair at the mean of its rates, and where H also keeps " +
+                         "the coherence order each piece of one order and one bright set pairs too, under one common offset ω about −s_B − iωP, P the piece's coherence order; for an H that commutes with Q and every ZZ_k with F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives −L(−J₀; H)† − c, the parts pairing as well and, where H keeps the order, every piece in the parent's form; the Kronecker sum survives under Z strings on one or two bits, and " +
+                         "the one hole under its couplings (R = −3[[r₋₁, r₊₁], [r₋₁, r₊₁]] in the order bra hole, ket hole, for nuclei sharing one offset, J₀ and both J₁ rates), an arrow " +
+                         "3(r₊q − r₋q) in each population bit's 2 × 2; where a conditional shift meets an arrow that 2 × 2 loses its exceptional " +
+                         "point, and its two eigenvalues their mirror across the vertical line; live: the price form, the " +
+                         "exchanged form through S, and S_XY, in SodiumUnequalRatesWitness, the factorizations in SodiumIsingChainWitness and " +
+                         "SodiumTopOrdersWitness, the latter also the hole's δ² where its exceptional point was");
         }
     }
 }

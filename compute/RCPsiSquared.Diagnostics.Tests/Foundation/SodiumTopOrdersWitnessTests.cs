@@ -7,8 +7,8 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The top coherence orders of the sodium chain (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "The top coherence
 /// orders: one hole"), live: the 2n holes under couplings with flip-flops on seven graphs, with one offset and J₀, J₁ the
-/// same on every nucleus, exactly, against the page's form (beside a control the drawn points tell apart) and its 2 × 2 per eigenvalue of
-/// K; the cell counts by enumeration.</summary>
+/// same on every nucleus, exactly, against the page's form (beside a control the drawn points tell apart) and its 2 × 2 per vector of an
+/// eigenbasis of K; the cell counts by enumeration.</summary>
 public class SodiumTopOrdersWitnessTests
 {
     private static readonly SodiumTopOrdersWitness W = new();
@@ -130,6 +130,25 @@ public class SodiumTopOrdersWitnessTests
         Assert.DoesNotContain("NOT", W.Summary);
         Assert.DoesNotContain("NOT", string.Join(" ", W.Children.Select(c => c.Summary)));
         Assert.Contains("gate", W.Children.First().DisplayName);
-        Assert.Equal(7, W.Children.Count());
+        Assert.Equal(8, W.Children.Count());
+    }
+
+    [Fact]
+    public void UnequalRates_TheFormWithTheJ1PairsTwoRates_ItsControls_AndTheExceptionalPointGone()
+    {
+        Assert.Equal(new[] { "pair", "ring of three", "star of four" }, W.UnequalRates.Select(u => u.Name));
+        foreach (var u in W.UnequalRates)
+        {
+            Assert.Equal(0, u.Leak);
+            Assert.Equal(0, u.EntriesThatDiffer);
+            Assert.True(u.CommutesWithKTimesOne, u.Name);
+            Assert.True(u.TopCellEigenoperator, u.Name);
+            Assert.True(u.RaisingControl > 0 && u.LoweringControl > 0 && u.J0Control > 0, u.Name);   // each condition read, not assumed
+        }
+        Assert.True(W.UnequalEpBlockIsTheForm);
+        Assert.True(W.UnequalEpPairClosed);
+        Assert.Equal(new GaussianRational(0, -72), W.UnequalEpD);   // 3·12·(3 − 5)·i, the real part on the old point
+        Assert.True(W.UnequalEpIsNoJordanBlock);
+        Assert.True(W.UnequalRatesHold);
     }
 }

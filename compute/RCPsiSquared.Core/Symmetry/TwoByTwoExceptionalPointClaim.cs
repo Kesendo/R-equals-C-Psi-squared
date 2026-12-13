@@ -22,8 +22,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// generator's exceptional point), <see cref="F86.LEffMirrorAxisClaim"/> (the toy's mirror axis),
 /// <see cref="CoherenceHorizonClaim"/> (Q* = 2/√κ_N at N = 2, 3 only, where the horizon is the clean 2 × 2),
 /// <see cref="TransitionBridgeF95SiblingClaim"/> (the toy's angle), <see cref="Spin32QuadrupolarMirrorsClaim"/> (the sodium
-/// bright pairs), <see cref="SodiumChainMirrorLadderClaim"/> (the sodium chain's one hole: under couplings
-/// a·I_zI_z + b(I₊I₋ + I₋I₊) on any graph, for nuclei that share one offset and the rates J₀ and J₁, one 2 × 2 on each
+/// bright pairs, the satellites' J₂ pair and the double quanta's J₁ pair each at one rate), <see cref="SodiumChainMirrorLadderClaim"/> (the sodium chain's one hole: under couplings
+/// a·I_zI_z + b(I₊I₋ + I₋I₊) on any graph, for nuclei that share one offset and the rates J₀ and J₁, the J₁ pair's raising and lowering jump at one rate, one 2 × 2 on each
 /// eigenvector of K; at one nucleus the double-quantum pair), <see cref="SeedHolonomyClaim"/> (the seed toy) and the F50 exceptional couplings
 /// (<c>ExceptionalCouplingSetClaim</c>, the (1,1) pair at N = 2). The toy's Q_EP and the horizon's Q* are critical damping
 /// of a 2 × 2 whose diagonal splitting is 4γ, the same shape; they are different modes (docs/Q_REGIME_ANCHORS.md).

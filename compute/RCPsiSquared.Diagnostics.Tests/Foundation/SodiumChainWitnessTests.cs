@@ -293,11 +293,12 @@ public class SodiumChainWitnessTests
         Assert.DoesNotContain("DIFFERS", Default.Summary);
         var first = Default.Children.First();
         Assert.Contains("gate", first.DisplayName);
-        Assert.Equal(12, Default.Children.Count());
+        Assert.Equal(13, Default.Children.Count());
         Assert.StartsWith("the cell route", Default.Children.ElementAt(8).DisplayName);   // gate 9, before the readings
         Assert.StartsWith("readings", Default.Children.ElementAt(9).DisplayName);
         Assert.IsType<SodiumIsingChainWitness>(Default.Children.ElementAt(10));
-        Assert.IsType<SodiumTopOrdersWitness>(Default.Children.Last());
+        Assert.IsType<SodiumTopOrdersWitness>(Default.Children.ElementAt(11));
+        Assert.IsType<SodiumUnequalRatesWitness>(Default.Children.Last());
     }
 
     [Fact]

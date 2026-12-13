@@ -7,7 +7,7 @@ using M = RCPsiSquared.Core.Numerics.GaussianRationalMatrix;
 
 namespace RCPsiSquared.Core.Quadrupolar;
 
-/// <summary>L = −i[H, ·] + Σ_m J_|m|·D[T₂ₘ] for one spin I, on the row-major vec of its d × d
+/// <summary>L = −i[H, ·] + Σ_m r_m·D[T₂ₘ] for one spin I, r_m = <see cref="QuadrupolarRates.ByOrder"/>(m), J_|m| where each pair's two jumps run at one rate, on the row-major vec of its d × d
 /// matrices (index d·i + j for |i⟩⟨j|, level index 0 = m = I). Views: <see cref="Gauged"/>, exact
 /// for every I in the gauge Φ(ρ) = GρG⁻¹ of <see cref="SpinSpace"/> (it keeps the spectrum, ranks,
 /// kernels and every cell, not transpose or adjoint relations); <see cref="Physical"/>, exact in the
