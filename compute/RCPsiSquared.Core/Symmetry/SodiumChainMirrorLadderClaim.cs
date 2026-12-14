@@ -102,12 +102,13 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
 /// ℚ(i), the coupling read from the spin matrices, the √3 of the full coupling carried by a diagonal
 /// similarity that makes the generator rational; a different road from the page's verifier
-/// <c>simulations/sodium_chain_mirrors.py</c>. Its three children do not depend on the user point and act on the cells one
-/// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices:
+/// <c>simulations/sodium_chain_mirrors.py</c>. Its four children do not depend on the user point and act on the cells one
+/// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices where a verifier exists:
 /// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
-/// and <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
+/// <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
 /// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
-/// nuclei, the hole on three graphs, no spins ½ there), and <c>SodiumUnequalRatesWitness</c>, the
+/// nuclei, the hole on three graphs, no spins ½ there), <c>SodiumTwoHolesWitness</c>, the block of order 3n − 2, two
+/// holes, read in C# alone, and <c>SodiumUnequalRatesWitness</c>, the
 /// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>), with its children <c>SodiumZTurnsWitness</c>
 /// and <c>SodiumSharpSubspacesWitness</c> (the turns about Z on single bits, and the sharp subspaces under the full coupling at
 /// zero splitting at two nuclei, exactly over ℚ(i)). The root gates the first two children's builders
@@ -233,7 +234,17 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "−s_B − i(3n − 1)ω ± √(9J₁² − κ²) for one bright nucleus, an exceptional point at |κ| = 3J₁ (J₁ > 0, the J₁ pair at one rate); spins ½ " +
                          "under XXZ couplings, one field, X and Y jumps at one rate and Z jumps at one rate, the same on every site, carry " +
                          "the same form one step from the corner cell |0…0⟩⟨1…1|; derived " +
-                         "for any n and any graph, live on seven graphs from two to six nuclei and three of spins ½ in SodiumTopOrdersWitness");
+                         "for any n and any graph, live on seven graphs from two to six nuclei and three of spins ½ in SodiumTopOrdersWitness; " +
+                         "one order lower, n(2n + 1) cells of two holes: with each pair of jumps at one rate and one offset the block's spectrum " +
+                         "is closed under a horizontal mirror (through X ↦ (FXF)†, F the flip), and at J₀ = 0 the block pairs about its mean under " +
+                         "the Ising coupling and the equal-splitting truncation while under the full coupling with J₁, J₂ > 0 its fifth centred " +
+                         "moment does not vanish at the points read; with each pair of jumps at one rate three pieces stay closed: the staggered " +
+                         "doublons (two holes on one nucleus and one side, signs alternating along the bonds with b ≠ 0), a 2 × 2 at " +
+                         "−s_B − i(3n − 2)ω for one nucleus B with (λ − mean)² = 9J₂² − c², c_j = 2q_j + 3Σ_l a_jl, where the bonds with b ≠ 0 " +
+                         "form a bipartite graph and c_j, J₀, J₂ and the offset agree on every nucleus; each nucleus's doublons under the " +
+                         "equal-splitting truncation, at any couplings per bond and rates per nucleus; and, with J₀, J₁ and the offset the same on every nucleus, Σ X_jl·|ket hole j⟩⟨bra hole l| " +
+                         "with X antisymmetric and commuting with K, at −s_B − i(3n − 2)ω for two nuclei B, which exists where K has a repeated eigenvalue; " +
+                         "live in SodiumTwoHolesWitness");
             yield return new InspectableNode("unequal up and down rates",
                 summary: "every pair's raising and lowering jump at rates r₊q, r₋q of their own: for a real H commuting with Q, " +
                          "S·L·S⁻¹ = −L + 2L_J₀ − {K, ·}, K diagonal, the rate at which each level is left (EscapeRates: 3(r₋₁ + r₋₂), 3(r₊₁ + r₋₂), " +

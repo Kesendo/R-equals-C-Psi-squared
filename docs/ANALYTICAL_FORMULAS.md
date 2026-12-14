@@ -11698,6 +11698,22 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   and Z jumps at one rate γ_z, the same on every site, carry the same form one
   step from the corner cell |0…0⟩⟨1…1|, their 2 × 2 joined by +2γ where the
   hole's is joined by −3J₁.
+  One order lower, on the n(2n + 1) cells of order 3n − 2 with two holes, the
+  √3 steps join a doublon (two holes on one nucleus and one side) to two holes on
+  neighbouring nuclei. With each pair of jumps at one rate and one offset the
+  block's spectrum is closed under a horizontal mirror, and at J₀ = 0 the block
+  pairs about its mean under the Ising coupling and the equal-splitting truncation,
+  while under the full coupling with J₁, J₂ > 0 its fifth centred moment does not
+  vanish at the points read. With each pair of jumps at one rate three pieces stay
+  closed: the staggered doublons
+  (signs alternating along the bonds with b ≠ 0), a 2 × 2 at −s_B − i(3n − 2)ω for one nucleus B with (λ − mean)² = 9J₂² − c²,
+  c_j = 2q_j + 3Σ_l a_jl, where the bonds with b ≠ 0 form a bipartite graph and
+  c_j, J₀, J₂ and the offset agree on every nucleus; each nucleus's doublons under
+  the equal-splitting truncation, at any couplings per bond and rates per nucleus;
+  and, with J₀, J₁ and the offset the same on every nucleus,
+  Σ X_jl·|ket hole j⟩⟨bra hole l| with X antisymmetric and commuting with K, at
+  −s_B − i(3n − 2)ω for two nuclei B, which exists where K has a repeated
+  eigenvalue.
 - *A shared gradient* (two nuclei, one Kossakowski matrix g·[[1, c_q], [c_q, 1]] per
   channel, equal rates, c_q real and one per coherence order q): for a real H commuting with Q,
   S·L·S⁻¹ = −L + 2·L_J₀ − {K, ·} exactly, L_J₀ the whole J₀ part,
@@ -11916,7 +11932,7 @@ exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
 K_m for equal splittings beyond three nuclei, and for opposite splittings; at three nuclei whether the kernel of the √3 coupling
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
-of order 3n − 2; the top orders at other spins; at unequal up and down rates the
+of order 3n − 2 beyond its three closed pieces, whether in general and why at J₀ = 0 under the full coupling its third centred moment vanishes, whether with J₁ = 0 or J₂ = 0 there it pairs, and whether it pairs at some J₀ ≠ 0; the top orders at other spins; at unequal up and down rates the
 block of order 3n − 2, a shared gradient, the free induction decay, the sharp subspaces under the equal-splitting
 truncation and, under the full coupling, at other rates, with a splitting or an offset, for nuclei that differ and at three nuclei, and whether a real H that couples the nuclei and meets neither widened condition keeps the ladder;
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.
