@@ -7,7 +7,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The sodium chain's mirror at unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "Unequal up and
+/// <summary>The sodium chain's mirror at unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, "Unequal up and
 /// down rates"), live: S·L·S⁻¹ = −L + 2L_J₀ − {K, ·} with K the levels' escape rates, the same map as the chain at the
 /// exchanged rates, −L_H − D(−J₀; r̃)† − c, F137's S_XY bringing the rates back with J₀ and the offsets reversed, and the
 /// transpose after S_XY with J₀ reversed and H kept for Z strings of odd length, on every cell at one and two nuclei, each

@@ -8,7 +8,7 @@ using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for the chain part of F167 (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>) at two
+/// <summary>The live lab for the chain part of F167 (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c> and its pages) at two
 /// nuclei: each spin 3/2 a qubit pair (|3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ = |00⟩, |01⟩, |10⟩, |11⟩),
 /// per nucleus H_k = q_k·ZZ_k + ω_k·I_z,k (q_k = ω_Q,k·√6/2, the coefficient of ZZ, as in
 /// <see cref="SodiumTwoMirrorsWitness"/>), jumps ZZ at 3J₀/2, ZX and ZY at 3J₁/2, XI and YI at
@@ -24,8 +24,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// 3^((β_r − β_c)/2), β = b(bra) − b(ket) on the cell |i⟩⟨j|, and the witness checks that every
 /// rational entry sits on an even β difference and every √3 entry on an odd one, so ΦLΦ⁻¹ is a
 /// rational matrix with the spectrum, the kernels and the invariant hulls (Φ keeps every cell) of
-/// the page's generator. Where a rational stand-in c for √3 is used (the lemma's control and a
-/// second kernel count), it is named so: the page proves both for any non-zero coefficient.</para>
+/// the chain's generator. Where a rational stand-in c for √3 is used (the lemma's control and a
+/// second kernel count), it is named so: the chain's pages prove both for any non-zero coefficient.</para>
 ///
 /// <para>The parameters are the page verifier's, in its units: d = 4 (the coupling d·I_z⊗I_z or
 /// d·(3I_zI_z − I·I)), q = (12, 20) and ω = (20, 28) for the Ising coupling, q = (12, 20) and
@@ -70,7 +70,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
-/// <para>Five children that do not depend on the user point read the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
+/// <para>Five children that do not depend on the user point read the sections of the chain's pages, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
 /// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, <see cref="SodiumTopOrdersWitness"/>, "The top
 /// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
 /// rates (the one-bit form at one to three nuclei, the hole on three graphs), <see cref="SodiumTwoHolesWitness"/>, the order
@@ -102,7 +102,7 @@ public sealed class SodiumChainWitness : IInspectable
     /// <summary>The offset of the full coupling, computed at zero splitting.</summary>
     public const long FullOmega = 20;
 
-    /// <summary>The page's identity of what K₀ holds beyond U₀ at its verifier's point (J₀, J₁, J₂) =
+    /// <summary>The chain's identity of what K₀ holds beyond U₀ at its verifier's point (J₀, J₁, J₂) =
     /// (6, 4, 2), d = 4: χ(K₀) = χ(U₀)·x(x + 48)²((x + 36)² + 1600).</summary>
     public static readonly (long J0, long J1, long J2, long D) PagePoint = (6, 4, 2, 4);
 
@@ -192,7 +192,7 @@ public sealed class SodiumChainWitness : IInspectable
     public bool HullsInvariant { get; }
 
     /// <summary>χ(K₀)/χ(U₀) = x(x + 48)²((x + 36)² + 1600) exactly, read at <see cref="PagePoint"/>
-    /// only (null elsewhere, where the page states nothing).</summary>
+    /// only (null elsewhere, where the chain's pages state nothing).</summary>
     public bool? K0BeyondU0MatchesPage { get; }
 
     // gate 5: the explicit sharp spaces E₁ ⊆ U₁ ⊆ K₁ and E₂ ⊆ U₂ ⊆ K₂ at every parameter with identical rates
@@ -1458,7 +1458,7 @@ public sealed class SodiumChainWitness : IInspectable
                          $"Ising with rates per nucleus ({J0}, {J1}, {J2}) and {SecondNucleusRates} {Verdict(LemmaIsingPerNucleus, "holds", "FAILS")}, " +
                          $"Ising with identical rates {Verdict(LemmaIsingIdentical, "holds", "FAILS")}, the unequal truncation {Verdict(LemmaUnequal, "holds", "FAILS")}, " +
                          $"the equal truncation {Verdict(LemmaEqual, "holds", "FAILS")}; control: the full coupling with its √3 strings at the rational " +
-                         $"coefficient c = {C} (a stand-in for √3; the page proves the break for any non-zero coefficient) {Verdict(SqrtThreeStringsBreakLemma, "breaks it", "does NOT break it")}.",
+                         $"coefficient c = {C} (a stand-in for √3; the chain's pages prove the break for any non-zero coefficient) {Verdict(SqrtThreeStringsBreakLemma, "breaks it", "does NOT break it")}.",
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(
@@ -1478,7 +1478,7 @@ public sealed class SodiumChainWitness : IInspectable
                          $"dim ker L = {NearKernel}, dim ker(L + 2σ) = {FarKernel}, 2σ = {TwoSigma}; at the stand-in c = {C}: {NearKernelAtC} against {FarKernelAtC}; " +
                          $"route B, χ(−x − 2σ) {(CharpolyPairsAboutSigma ? "=" : "≠")} χ(x) at √3. Control, the equal truncation at J₀ = 0: " +
                          $"{ControlNearKernel} against {ControlFarKernel}, χ {(ControlCharpolyPairs ? "palindromic" : "NOT palindromic")} " +
-                         $"({Verdict(GlobalBreakHolds, "both routes as the page states", "a route DISAGREES with the page")}).",
+                         $"({Verdict(GlobalBreakHolds, "both routes as the chain's pages state", "a route DISAGREES with the chain's pages")}).",
                 provenance: NodeProvenance.Live);
 
             yield return new InspectableNode(
@@ -1577,13 +1577,13 @@ public sealed class SodiumChainWitness : IInspectable
 
     private SodiumIsingChainWitness? _isingForm;
 
-    /// <summary>The page's Ising coupling, one 2 × 2 for each bit, at one to three nuclei, built on first use (it does not
+    /// <summary>The chain's Ising coupling, one 2 × 2 for each bit, at one to three nuclei, built on first use (it does not
     /// depend on the user point).</summary>
     public SodiumIsingChainWitness IsingForm => _isingForm ??= new SodiumIsingChainWitness();
 
     private SodiumTopOrdersWitness? _topOrders;
 
-    /// <summary>The page's top coherence orders on seven graphs from two to six nuclei, built on first use (they do not depend on the
+    /// <summary>The chain's top coherence orders on seven graphs from two to six nuclei, built on first use (they do not depend on the
     /// user point).</summary>
     public SodiumTopOrdersWitness TopOrders => _topOrders ??= new SodiumTopOrdersWitness();
 
@@ -1596,12 +1596,12 @@ public sealed class SodiumChainWitness : IInspectable
     private SodiumTurnMirrorWitness? _turnMirror;
 
     /// <summary>The whole generator at J₀ = 0 under one factor per nucleus, a turn about I_z or ZZ (the conditions in the child's own
-    /// summary and on the page), on the pair and the ring of three, built on first use (it does not depend on the user point).</summary>
+    /// summary and on its page), on the pair and the ring of three, built on first use (it does not depend on the user point).</summary>
     public SodiumTurnMirrorWitness TurnMirror => _turnMirror ??= new SodiumTurnMirrorWitness();
 
     private SodiumUnequalRatesWitness? _unequalRates;
 
-    /// <summary>The page's mirror at unequal up and down rates, at one and two nuclei, built on first use (it does not depend on
+    /// <summary>The chain's mirror at unequal up and down rates, at one and two nuclei, built on first use (it does not depend on
     /// the user point).</summary>
     public SodiumUnequalRatesWitness UnequalRates => _unequalRates ??= new SodiumUnequalRatesWitness();
 }

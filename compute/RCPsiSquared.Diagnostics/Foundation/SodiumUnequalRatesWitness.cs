@@ -10,7 +10,7 @@ using GM = RCPsiSquared.Core.Numerics.GaussianRationalMatrix;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The sodium chain's mirror at unequal up and down rates, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, section
+/// <summary>The sodium chain's mirror at unequal up and down rates, live (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, section
 /// "Unequal up and down rates"), a child of <see cref="SodiumChainWitness"/> that does not depend on its user point. Every
 /// jump T₂ₘ at a rate of its own, r₊q and r₋q for the raising and the lowering jump of the pair q = 1, 2, J₀ for T₂₀, per
 /// nucleus; H real and commuting with Q = ⊗_k ZZ_k (offsets, splittings, Ising couplings, and for the transpose after S_XY

@@ -6,7 +6,7 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The sodium chain's sharp subspaces at unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "The
+/// <summary>The sodium chain's sharp subspaces at unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, "The
 /// sharp subspaces"), live and exact over ℚ(i): the far edge F_M, the order ±4 differences, the dimensions of U_m, Û_m, K_m,
 /// K̂_m at equal rates and at two points apart with the relation spec L|U_m = −spec L†|Û_m − 2s_m, its control with offsets
 /// on, and K₀ at two temperatures.</summary>

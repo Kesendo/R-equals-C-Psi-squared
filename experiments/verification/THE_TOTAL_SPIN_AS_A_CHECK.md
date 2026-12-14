@@ -38,7 +38,7 @@ e^(−t Σ 1/T₂,l)) and the outside family it places beside that law (subspace
 used for rescaling or post-selection); spectral/DEGENERACY_HUNT.md §2 and §3 (letter-multiset orbit sums commute
 with every SU(2)-invariant H and are exact eigenvectors of uniform Z-dephasing; S² is not a symmetry of L);
 spectral/DEGENERACY_PALINDROME.md, "A lower bound at every k" (the same sums, one per point of the letter cube,
-through Lemma A1, the k = 1 sums named there as the Z-count operators of the weight-1 proof); nmr/THE_SODIUM_CHAIN.md near :138 (at two nuclei with identical
+through Lemma A1, the k = 1 sums named there as the Z-count operators of the weight-1 proof); nmr/THE_SODIUM_CHAIN_SHARP_SUBSPACES.md near :58 (at two nuclei with identical
 rates I_z,tot is an eigenoperator of L, in the cells with no bright nucleus, where J₁ = J₂); nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md near :28 (the
 rates, at ω_Q = 0 satellites 3(J₀ + J₁), central transition 3(J₁ + J₂)), near :256 (the central transition's rate as the mean
 of the two longitudinal rates, offered as a check of the model on one sample) and near :367 to :371 (at
@@ -48,7 +48,7 @@ post-selection on total excitation removes leakage); dynamics/J_BLIND_RECEIVER_C
 mirror/ORTHOGONALITY_SELECTION_FAMILY.md, instance 6 (a start in the polynomial algebra of one total-spin
 component never feels J under SU(2) Heisenberg and uniform dephasing, through Newton's identities; the glossary's
 J-blind entry); mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md, F166, "The blockwise pairing" (a coherence that
-disagrees at one site pays its own rate whatever the covariances); nmr/THE_SODIUM_CHAIN.md, "A shared gradient"
+disagrees at one site pays its own rate whatever the covariances); nmr/THE_SODIUM_CHAIN_SHARED_GRADIENT.md, "A shared gradient"
 (correlated quadrupolar relaxation of two nuclei, read for the spectrum's pairing, not for the total spin);
 hardware/ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION.md (an unflown draft, k = 1, 2, 3) and
 STAIRCASE_NULLTEST_HARDWARE_PREDICTION.md (its additivity P2 read HOLDS in two flights, both voided on the reference block, the claim neither confirmed nor falsified), the repository's rate
@@ -110,7 +110,7 @@ conservation of S_z; the glossary holds J-blind, above).
 docs/LITERATURE_REVIEW.md: searched for symmetry verification and for conserved quantities as checks; nothing as
 checks (it holds Albert and Jiang 2014 on symmetries and conserved quantities of Lindbladians).
 docs/CAUGHT_ERRORS.md: the 2026-12-08 entry on SPIN_TRANSLATED §4 (the square sorts like the sum).
-Adjacency: THE_SODIUM_CHAIN's I_z,tot and F50's c = 0 pair are one mechanism (a collective operator H keeps,
+Adjacency: THE_SODIUM_CHAIN_SHARP_SUBSPACES's I_z,tot and F50's c = 0 pair are one mechanism (a collective operator H keeps,
 charged one rate by the noise) and do not cite each other; this page cites both. The two-mirrors page's
 one-nucleus check and this page's chain check are one idea at two sizes. The covariance blindness is the shared-field page's single-disagreement blindness, adopted
 in MirrorWorld as Atmosphere (compute/MirrorWorld/Atmosphere.cs near :17), both cited; the page's blindness is
@@ -704,7 +704,7 @@ classes ZI and IZ, whose rates meet only where J₁ = J₂. I_x is turned in the
 ω_Q = 0, and XX + YY, the central transition at 3(J₁ + J₂), which meet where J₀ = J₂ (the [two mirrors
 page](../nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md)'s rates); at ω_Q = ω = 0 relaxation turns the transverse rank-1
 part into rank 3 only off that line. For n nuclei, I_z,tot follows one exponential where J₁ = J₂ and the coupling keeps it (offsets,
-splittings, the secular dipolar coupling, Ising terms), which [the sodium chain](../nmr/THE_SODIUM_CHAIN.md) holds
+splittings, the secular dipolar coupling, Ising terms), which [the sodium chain](../nmr/THE_SODIUM_CHAIN_SHARP_SUBSPACES.md) holds
 at two nuclei, as an eigenoperator among its cells with no bright nucleus; I_x,tot follows one exponential, turning at the offset, where J₀ = J₂, with no splitting, one offset
 for all nuclei and the isotropic coupling (the secular dipolar coupling, not isotropic, does not commute with
 it). Both need the same densities on every
@@ -836,7 +836,7 @@ magnetic equivalence: a scalar coupling between magnetically equivalent nuclei d
   one; whether another split of I·S keeps I_x,tot, or exp(−iθ I·S) must be compiled whole, is not read.
 - Whether a rate and a form read together, the qubit chain's comparison of parameters and the spin's bend of the
   form, separate the device's noise from errors of the programmed relaxation as it is compiled.
-- Under a shared gradient ([the sodium chain](../nmr/THE_SODIUM_CHAIN.md#a-shared-gradient), correlated quadrupolar
+- Under a shared gradient ([the sodium chain](../nmr/THE_SODIUM_CHAIN_SHARED_GRADIENT.md#a-shared-gradient), correlated quadrupolar
   relaxation of two nuclei), whether I_z,tot and I_x,tot still follow one exponential.
 - Device noise of the size the overview page's Kingston counts show, a phase of 0.075 to 0.13 per step of that
   circuit and different from qubit to qubit: whether it can be seen, read above for a few draws at n = 4 and 6 with

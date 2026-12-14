@@ -113,7 +113,7 @@ def main():
     C0, kh = sp.symbols("C_0 kappa_hole", real=True)
     J1, om = sp.symbols("J_1 omega", positive=True)
     Mh = row("the sodium chain's one hole on an eigenvector of K, (C₀ - 3J₁)·1 + [[-iκ, -3J₁], [-3J₁, iκ]] (read off "
-             "THE_SODIUM_CHAIN's block, checked below; κ an eigenvalue of K, at one nucleus κ = 2q, the pair above; the "
+             "THE_SODIUM_CHAIN_TOP_ORDERS's block, checked below; κ an eigenvalue of K, at one nucleus κ = 2q, the pair above; the "
              "frequency -i(3n - 1)ω dropped)",
              [[C0 - 3 * J1 - I * kh, -3 * J1], [-3 * J1, C0 - 3 * J1 + I * kh]], 9 * J1 ** 2 - kh ** 2,
              [C0 - 3 * J1 + sp.sqrt(9 * J1 ** 2 - kh ** 2), C0 - 3 * J1 - sp.sqrt(9 * J1 ** 2 - kh ** 2)], {kh: 3 * J1})

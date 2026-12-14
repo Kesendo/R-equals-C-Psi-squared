@@ -12,7 +12,7 @@ using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>Turns about Z on single bits widen the sodium chain's two classes at unequal rates, live
-/// (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the paragraph on turns in the section on unequal rates), a child of
+/// (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, the paragraph on turns in the section on unequal rates), a child of
 /// <see cref="SodiumUnequalRatesWitness"/>. Two spin-3/2 nuclei as four bits (|3/2⟩, |1/2⟩, |−1/2⟩, |−3/2⟩ = |00⟩, |01⟩,
 /// |10⟩, |11⟩), every jump T₂ₘ at a rate of its own per nucleus and direction, H a real sum of Pauli strings on the four bits.
 ///

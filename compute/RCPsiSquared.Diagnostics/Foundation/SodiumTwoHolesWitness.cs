@@ -13,7 +13,7 @@ using Vec = System.Collections.Generic.Dictionary<RCPsiSquared.Core.Quadrupolar.
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The sodium chain's coherence order 3n − 2, two holes, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the
+/// <summary>The sodium chain's coherence order 3n − 2, two holes, live (<c>experiments/nmr/THE_SODIUM_CHAIN_TOP_ORDERS.md</c>, the
 /// section on the top coherence orders), a child of <see cref="SodiumChainWitness"/> that does not depend on its user point.
 /// The model and the builder are <see cref="SodiumTopOrdersWitness"/>'s (n spins 3/2 on a graph, Core's T₂ₘ generator per
 /// nucleus, a·I_zI_z + b·(I₊I₋ + I₋I₊) per bond, the cells acted on one at a time by <see cref="CoupledSpinCells"/>), exact

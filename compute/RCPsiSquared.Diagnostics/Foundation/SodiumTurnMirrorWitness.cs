@@ -10,7 +10,7 @@ using Model = RCPsiSquared.Diagnostics.Foundation.SodiumTopOrdersWitness.Model;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The sodium chain's whole spectrum at J₀ = 0, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>,
+/// <summary>The sodium chain's whole spectrum at J₀ = 0, live (<c>experiments/nmr/THE_SODIUM_CHAIN_SHARP_SUBSPACES.md</c>,
 /// the section on the full secular dipolar coupling): the lemma's S with a turn about the total I_z in the place of Q,
 /// S(ρ) = U·ρᵀ, U = e^{iθ·I_z,tot} up to a phase, carries L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), for any real H that keeps the
 /// total magnetic number (the full coupling, √3 included, splittings and offsets per nucleus, couplings per bond). θ = π

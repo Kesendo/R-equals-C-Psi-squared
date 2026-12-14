@@ -5,7 +5,7 @@ n spin-3/2 nuclei in Souza et al.'s labelling (|3/2>, |1/2>, |-1/2>, |-3/2> = |0
 quadrupolar generator with every jump at a rate of its own, drawn at random (a pair may land equal; every check reads at
 least one unequal pair) or fixed where a part names them (Parts 5d and 8; Part 8 also at equal rates, as the anchor):
 sum_m r_m D[T_2m], r_+q and r_-q the rates of the raising and
-the lowering jump of the pair q = 1, 2 (equal rates r_+q = r_-q = J_q are the rest of the page), J0 for T_20, all per
+the lowering jump of the pair q = 1, 2 (equal rates r_+q = r_-q = J_q are the rest of the chain's pages), J0 for T_20, all per
 nucleus; H of Z strings on one or two bits (offsets, splittings, Ising couplings) or the equal-splitting truncation's
 satellite flip-flop, and in single parts the terms they name (an imaginary string, a three-bit Z string, an XX, strings
 with XX and YY on one nucleus, the central flip-flop, the full coupling's flip-flop, the full secular coupling, spins 1/2).
@@ -33,14 +33,14 @@ spec_{P,B} L(r~): read against the sufficient condition, no "population bit that
 unequal rates", at
 offsets and splittings per nucleus (with an Ising coupling at two nuclei), and at one common offset, where every piece of order 0
 keeps it.
-Part 5b, the page's form, lambda -> -lambda - 2 s_B on each piece: kept at any rates for an H commuting with Q and every ZZ_k,
+Part 5b, the chain's form, lambda -> -lambda - 2 s_B on each piece: kept at any rates for an H commuting with Q and every ZZ_k,
 even under the spin flip and keeping the order (here
 splittings and Ising, and at two nuclei the central flip-flop between them), and about -s_B - 2i w P under one common offset
 w (2 I_z) (exact, one and two nuclei); controls on whole bright-set parts: a lone Z on each second bit, a three-bit Z string,
 offsets per nucleus and one common offset, each odd under F and added to splittings and an Ising coupling (the common offset's
 parts pairing at equal rates), beside offsets and lone Z terms alone, whose parts pair; and for a real H all of whose terms are
 odd under F (offsets, lone Z terms, the three-bit string ZI ZZ) the transpose after S_XY, -L(-J0; H)^dagger - c, with every
-part paired, every piece keeping the parent page's form and the page's form on no piece off order 0, and for an H with
+part paired, every piece keeping the parent page's form and the chain's form on no piece off order 0, and for an H with
 F H^T F = -H that is not diagonal, one real (9 XX ZI) and one not (3 YX ZI), each on top of offsets and lone Z terms, the same
 identity and parts (control: the real diagonal one with splittings and an Ising coupling). Part 5c: a whole bright-set part needs no kept coherence
 order (an XX on one nucleus's two bits, even under F: every part closed and palindromic, the pieces not closed), and with an H

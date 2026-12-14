@@ -11,7 +11,7 @@ using Cell = RCPsiSquared.Core.Quadrupolar.CoupledSpinCells.Cell;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The top coherence orders of the sodium chain, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, section
+/// <summary>The top coherence orders of the sodium chain, live (<c>experiments/nmr/THE_SODIUM_CHAIN_TOP_ORDERS.md</c>, section
 /// "The top coherence orders: one hole"), a child of <see cref="SodiumChainWitness"/> that does not depend on its user
 /// point. n spins 3/2, each with its own quadrupolar relaxation, splitting q_k·ZZ_k and offset,
 /// coupled on a graph by a_jk·I_z^j I_z^k + b_jk·(I₊^j I₋^k + I₋^j I₊^k). The cells of order 3n − 1 are the 2n holes
@@ -45,9 +45,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (1, N) and (0, N − 1) on three graphs, the same square identity, the corner cell an eigenoperator, and X and Y at unequal
 /// rates leaking. Stays in the verifier: the float route (the spectrum from float spin matrices against the error model of
 /// the eigensolver, the approach to the exceptional point, the blocks of order ±5, and of order 8 at three nuclei, from the
-/// page's own builder).</para>
+/// chain verifier's own builder).</para>
 ///
-/// <para>Unequal up and down rates (the page's section of that name), gate 10: with one offset, J₀ and both J₁ rates the same on
+/// <para>Unequal up and down rates (the section of that name on its own page), gate 10: with one offset, J₀ and both J₁ rates the same on
 /// every nucleus and the J₂ pair per nucleus and per direction the block is the form with −3J₁·(1 ⊗ [[1, 1], [1, 1]]) replaced by
 /// 1 ⊗ R, R = −3·[[r₋₁, r₊₁], [r₋₁, r₊₁]] in the order bra hole, ket hole, and C₀ with each jump pair at the mean of its rates, on
 /// the pair, the ring of three and the star of four, beside controls (r₊₁, r₋₁ or J₀ changed on one nucleus); at gate 8's point

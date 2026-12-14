@@ -5,7 +5,7 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The sodium chain's coherence order 3n − 2, two holes (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the top
+/// <summary>The sodium chain's coherence order 3n − 2, two holes (<c>experiments/nmr/THE_SODIUM_CHAIN_TOP_ORDERS.md</c>, the top
 /// coherence orders), live and exact over ℚ(i): the kinds, the whole block's horizontal mirror and its odd moments at J₀ = 0, the
 /// staggered doublons and their graph condition, the doublons on their nucleus under the truncation, and the antisymmetric
 /// mixed operator at −s₂.</summary>

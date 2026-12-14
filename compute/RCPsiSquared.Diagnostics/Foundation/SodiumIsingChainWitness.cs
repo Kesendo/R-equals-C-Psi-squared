@@ -9,7 +9,7 @@ using Cell = RCPsiSquared.Core.Quadrupolar.CoupledSpinCells.Cell;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The Ising coupling of the sodium chain, one 2 × 2 for each bit, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>,
+/// <summary>The Ising coupling of the sodium chain, one 2 × 2 for each bit, live (<c>experiments/nmr/THE_SODIUM_CHAIN_ISING.md</c>,
 /// section "The Ising coupling: one 2 × 2 for each bit"), a child of <see cref="SodiumChainWitness"/> that does not depend on
 /// its user point. n spins 3/2 in Souza et al.'s labelling, each a pair of bits (level l = 2b₁ + b₂, b₁ the first bit),
 /// each with its own quadrupolar relaxation, which keeps every bit's coherence order, under a Hamiltonian of Z strings on one
@@ -38,7 +38,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// spectrum against the dense float generator, the free induction decay against the propagated one, and its chain of a
 /// thousand.</para>
 ///
-/// <para>Unequal up and down rates (the page's section of that name): with the lowering jumps T₂,₋₁ and T₂,₋₂ at rates of their
+/// <para>Unequal up and down rates (the section of that name on its own page): with the lowering jumps T₂,₋₁ and T₂,₋₂ at rates of their
 /// own the form holds with each population bit's |0⟩⟨0| left at 3r₋q and |1⟩⟨1| at 3r₊q, the arrow of the letters; read on every
 /// cell at one, two and three nuclei, with the real part of each block's mean eigenvalue still on −s_B, each jump pair at the mean of its two rates
 /// (<see cref="SodiumChainMirrorLadderClaim.TwiceCentre(System.Collections.Generic.IReadOnlyList{QuadrupolarRates}, int)"/>).</para>

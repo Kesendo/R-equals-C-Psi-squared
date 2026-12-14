@@ -12,7 +12,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// two-body Hamiltonian on any graph. Q = ⊗_k ZZ_k, S(ρ) = Q·ρᵀ; P_k the projector on the cells
 /// bright for nucleus k.
 ///
-/// <para>What the page proves, for any n and any graph. The lemma: if H is real and [H, Q] = 0,
+/// <para>What the pages prove, for any n and any graph. The lemma: if H is real and [H, Q] = 0,
 /// S·L(J₀)·S⁻¹ = −L(−J₀) − 6·Σ_k(J₁,k + J₂,k), equivalently −L + 2·L_{J₀} − 6Σ_k(J₁,k + J₂,k) with
 /// L_{J₀} = −3·Σ_k J₀,k·P_k: the mirror image is the chain with its J₀ rates reversed, a negative
 /// density. The ladder: if H commutes with every ZZ_k, the part whose bright nuclei form the set B
@@ -62,7 +62,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// part commutes with the rest of H, and it and ½{Z₁ + Z₃, H₃} are eigenoperators of L at −s₁ ± 3J₂, outside the kernel,
 /// a pair about the rung that S does not carry; K₁ still pairs about −s₁ wherever it exceeds U₁ by exactly that pair, and where J₁ = J₂ = 0 every K_m pairs about −s_m at every length and for any coupling (the dissipator is then the number −s_m on
 /// the m-bright cells, every mode on the rung, and conjugation alone pairs −s_m ± iω); over GF(p) the gap is two on every other stratum of the plane read. Its other components of codimension one (J₁ = 0, J₂ = 0, 2q = d,
-/// 2q = 3d, 28(q − d)² = 25d²) are a reading over GF(p), evidence, not proved. What the page reads modulo two
+/// 2q = 3d, 28(q − d)² = 25d²) are a reading over GF(p), evidence, not proved. What the pages read modulo two
 /// primes, not proved: the dimensions of K_m (at most 24, 128, 24 at two nuclei for the equal
 /// truncation, 64, 140, 84, 16 at three) and, for the full coupling, of K₀ (10) and U₀ (5); float
 /// spectra of the U_m are a further reading. The live witness reads the two-nucleus dimensions
@@ -82,7 +82,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// one hole's 2 × 2 on each eigenvector of K is a setting of the one closed block (<c>docs/THE_DOUBLE_ROOT.md</c>,
 /// One 2 × 2 in many settings).</para>
 ///
-/// <para>Unequal up and down rates (the page's section of that name, any n, any graph): with every pair's raising and lowering
+/// <para>Unequal up and down rates (the section of that name on its own page, any n, any graph): with every pair's raising and lowering
 /// jump at rates of their own, for a real H commuting with Q, S·L·S⁻¹ = −L + 2·L_{J₀} − {K, ·}, K = Σ_k
 /// <see cref="EscapeRates"/> diagonal; read on the
 /// bits S is F137's shift S_IZ followed by the transpose, S_IZ(ρ) = ρ·Q giving −L′† − c for any H commuting with Q (L′ with every jump
@@ -146,7 +146,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
     /// −1/2, −3/2: 3(r₋₁ + r₋₂), 3(r₊₁ + r₋₂), 3(r₋₁ + r₊₂), 3(r₊₁ + r₊₂), r₊q and r₋q the rates of the raising and
     /// the lowering jump. Each level has one exit by each pair, T₂,±₁ being zero on the central transition, so at equal
     /// rates every level is left at 3(J₁ + J₂). Summed over the nuclei it is the diagonal K of the lemma at any rates,
-    /// S·L·S⁻¹ = −L + 2·L_{J₀} − {K, ·} for a real H commuting with Q (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "Unequal up and down rates").</summary>
+    /// S·L·S⁻¹ = −L + 2·L_{J₀} − {K, ·} for a real H commuting with Q (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, "Unequal up and down rates").</summary>
     public static BigRational[] EscapeRates(QuadrupolarRates r)
     {
         ArgumentNullException.ThrowIfNull(r);

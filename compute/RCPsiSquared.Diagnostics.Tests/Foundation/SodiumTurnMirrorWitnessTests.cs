@@ -5,7 +5,7 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The readings of <see cref="SodiumTurnMirrorWitness"/> (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the full secular dipolar
+/// <summary>The readings of <see cref="SodiumTurnMirrorWitness"/> (<c>experiments/nmr/THE_SODIUM_CHAIN_SHARP_SUBSPACES.md</c>, the full secular dipolar
 /// coupling): every identity reading as expected, and the moments of its two pairs and of the control.</summary>
 public class SodiumTurnMirrorWitnessTests
 {

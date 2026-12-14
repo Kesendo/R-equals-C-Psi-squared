@@ -11,7 +11,7 @@ using Mat = RCPsiSquared.Core.Numerics.GaussianRational[,];
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The sodium chain's sharp subspaces at unequal up and down rates, live (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>,
+/// <summary>The sodium chain's sharp subspaces at unequal up and down rates, live (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>,
 /// the paragraph "The sharp subspaces" of the section on unequal rates), a child of <see cref="SodiumUnequalRatesWitness"/>.
 /// Two spin-3/2 nuclei, every jump T₂ₘ at a rate of its own, H = 4·(3I_zI_z − I·I) (the full secular dipolar coupling,
 /// 8·I_z⊗I_z − 2·(I₊⊗I₋ + I₋⊗I₊)) at zero splitting, with an offset 4w·I_z per nucleus where named. H₃, the √3 strings,

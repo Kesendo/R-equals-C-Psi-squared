@@ -1419,7 +1419,7 @@ public class TheodoliteTests
         Assert.Equal(49, silent);
     }
 
-    // The sodium chain at unequal up and down rates (experiments/nmr/THE_SODIUM_CHAIN.md, the section on unequal rates,
+    // The sodium chain at unequal up and down rates (experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md, the section on unequal rates,
     // the paragraph after its verifier), the lines it quotes: the slice `theodolite read` takes, J₀ = 0, the J₁ pair at
     // one rate as the strings ZX and ZY, the J₂ pair as loss and gain on the first bit at 15 and 6. Under a splitting a
     // reflection onto −L† − c in S_XY's sandwich, X-type on both sides of every bit, one turn per bit free; under an

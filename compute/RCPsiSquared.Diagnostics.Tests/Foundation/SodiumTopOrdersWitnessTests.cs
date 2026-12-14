@@ -5,7 +5,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The top coherence orders of the sodium chain (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "The top coherence
+/// <summary>The top coherence orders of the sodium chain (<c>experiments/nmr/THE_SODIUM_CHAIN_TOP_ORDERS.md</c>, "The top coherence
 /// orders: one hole"), live: the 2n holes under couplings with flip-flops on seven graphs, with one offset and J₀, J₁ the
 /// same on every nucleus, exactly, against the page's form (beside a control the drawn points tell apart) and its 2 × 2 per vector of an
 /// eigenbasis of K; the cell counts by enumeration.</summary>

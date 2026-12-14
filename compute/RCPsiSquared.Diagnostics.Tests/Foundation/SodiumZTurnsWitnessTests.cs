@@ -6,7 +6,7 @@ using Xunit.Abstractions;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>Turns about Z on single bits widen the sodium chain's two classes at unequal rates
-/// (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>), live and exact over ℚ(i): the letter signs, the phases a turn puts on the
+/// (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>), live and exact over ℚ(i): the letter signs, the phases a turn puts on the
 /// jumps, and each member with the elements that serve it and its parts, beside the controls.</summary>
 public class SodiumZTurnsWitnessTests
 {

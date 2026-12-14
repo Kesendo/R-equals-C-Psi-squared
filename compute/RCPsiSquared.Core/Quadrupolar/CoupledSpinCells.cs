@@ -22,7 +22,7 @@ namespace RCPsiSquared.Core.Quadrupolar;
 /// transition of a spin 3/2 is l = 2), and with splittings q_k given it is secular: an element is kept only where
 /// it conserves Σ_k q_k·m_k², the energy of the splittings (q/3)(3I_z² − I(I + 1)).</para>
 ///
-/// <para>Built for the sodium chain's top coherence orders (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>), where a
+/// <para>Built for the sodium chain's top coherence orders (<c>experiments/nmr/THE_SODIUM_CHAIN_TOP_ORDERS.md</c>), where a
 /// block of a few cells is read out of a generator of dimension 16^n; tested against the dense two-site generator
 /// composed from <see cref="GeneratorComposition.KroneckerSum"/> and <see cref="QuadrupolarGenerator.CommutatorPart"/>
 /// on every cell (<c>CoupledSpinCellsTests</c>).</para></summary>

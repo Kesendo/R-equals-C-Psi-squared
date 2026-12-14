@@ -1323,7 +1323,7 @@ public static class InspectCommand
             "CoupledSpinCells as the Ising and top-orders children below build it, meeting it in every entry after a diagonal similarity (the top-orders " +
             "child's builder at the Ising coupling, both truncations and the full coupling, the Ising child's from Z strings at the " +
             "Ising coupling); and, as three children that do not depend on the options, acting on the cells one at a time through " +
-            "CoupledSpinCells, the page's sections \"The Ising coupling: one 2 × 2 for each bit\" " +
+            "CoupledSpinCells, the sections of the chain's pages \"The Ising coupling: one 2 × 2 for each bit\" " +
             "(on every cell at one to three nuclei) and \"The top coherence orders: one hole\" (on seven graphs from two to six nuclei " +
             "and three of spins ½), both also at unequal up and down rates (the one-bit form at one to three nuclei, the hole on " +
             "three graphs), and \"Unequal up and down rates\" (the mirror on every cell at one and two nuclei: the price an operator " +

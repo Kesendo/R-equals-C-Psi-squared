@@ -8,7 +8,7 @@ namespace RCPsiSquared.Core.Quadrupolar;
 /// pages write R₂f = J₀ + J₁; <see cref="FromLiterature"/> divides by 3. Signs are not checked: the
 /// witnesses' controls use negative densities.
 ///
-/// <para>Unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "Unequal up and down rates"): with
+/// <para>Unequal up and down rates (<c>experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md</c>, "Unequal up and down rates"): with
 /// <see cref="J1Lowering"/> or <see cref="J2Lowering"/> set, J₁ and J₂ are the rates of the raising jumps T₂,₊₁ and
 /// T₂,₊₂ and the two set values those of the lowering jumps T₂,₋₁ and T₂,₋₂; unset, a pair runs at one rate.</para></summary>
 public sealed record QuadrupolarRates(BigRational J0, BigRational J1, BigRational J2)

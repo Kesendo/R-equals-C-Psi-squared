@@ -4,7 +4,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The Ising coupling of the sodium chain (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, "The Ising coupling: one
+/// <summary>The Ising coupling of the sodium chain (<c>experiments/nmr/THE_SODIUM_CHAIN_ISING.md</c>, "The Ising coupling: one
 /// 2 × 2 for each bit"), live: in Souza et al.'s labelling the generator under Z strings on one or two bits is a constant
 /// plus one 2 × 2 per bit in a population letter, on every cell, exactly, beside a control the drawn points tell apart, and the real part
 /// of its trace over every block sits on the block's rung.</summary>

@@ -89,7 +89,7 @@ the end count's colourings and certifying far element, CircleColour and the colo
 theodolite's reading holds no number; Theodolite.EveryN's rateFree reads each channel at rate 1; ParseSettingLine drops
 a zero one-site rate (a zero-rate string Setting drops). docs/proofs/MIRROR_SYMMETRY_PROOF.md (each term anticommuting
 with Pi separately) and PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, the proof of Theorem 3, step (e) (a string that
-commutes with H commutes with each term separately): the reading term by term. experiments/nmr/THE_SODIUM_CHAIN.md: L linear in its parameters and spaces invariant under each piece alone, a
+commutes with H commutes with each term separately): the reading term by term. experiments/nmr/THE_SODIUM_CHAIN_SHARP_SUBSPACES.md: L linear in its parameters and spaces invariant under each piece alone, a
 closed algebraic set. experiments/mirror/WHICH_BONDS_PAIR_UNDER_COOLING.md: p_k homogeneous of degree k in couplings and
 rates. docs/ANALYTICAL_FORMULAS.md: F138's palindrome as a polynomial identity, F116's router failing term by term on
 its locus, F158's rate blindness inside the open orthant. OpenArcs: the_forced_and_the_met (forced by a symmetry or a
