@@ -70,11 +70,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
-/// <para>Four children that do not depend on the user point read the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
+/// <para>Five children that do not depend on the user point read the page's sections, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
 /// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, <see cref="SodiumTopOrdersWitness"/>, "The top
 /// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
 /// rates (the one-bit form at one to three nuclei, the hole on three graphs), <see cref="SodiumTwoHolesWitness"/>, the order
-/// 3n − 2 of the same section, two holes, and <see cref="SodiumUnequalRatesWitness"/>,
+/// 3n − 2 of the same section, two holes, <see cref="SodiumTurnMirrorWitness"/>, the full coupling's mirror at J₀ = 0
+/// with J₁ or J₂ zero on every nucleus, and <see cref="SodiumUnequalRatesWitness"/>,
 /// "Unequal up and down rates", the mirror at one and two nuclei.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
@@ -1567,6 +1568,7 @@ public sealed class SodiumChainWitness : IInspectable
             yield return IsingForm;
             yield return TopOrders;
             yield return TwoHoles;
+            yield return TurnMirror;
             yield return UnequalRates;
         }
     }
@@ -1590,6 +1592,12 @@ public sealed class SodiumChainWitness : IInspectable
     /// <summary>The order 3n − 2, two holes, on graphs from two to six nuclei, built on first use (it does not depend on the user
     /// point).</summary>
     public SodiumTwoHolesWitness TwoHoles => _twoHoles ??= new SodiumTwoHolesWitness();
+
+    private SodiumTurnMirrorWitness? _turnMirror;
+
+    /// <summary>The whole generator at J₀ = 0 with J₁ or J₂ zero on every nucleus, reflected by a turn about the total I_z, on the pair and the
+    /// ring of three, built on first use (it does not depend on the user point).</summary>
+    public SodiumTurnMirrorWitness TurnMirror => _turnMirror ??= new SodiumTurnMirrorWitness();
 
     private SodiumUnequalRatesWitness? _unequalRates;
 

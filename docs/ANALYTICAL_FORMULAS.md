@@ -11659,7 +11659,12 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   a satellite of one nucleus against the central transition of the other,
   exactly the strings H₃ that anticommute with Q; they break S, and, computed at
   zero splitting, at J₀ = 0 with J₁, J₂ > 0 the global mirror about −σ, the only
-  candidate centre, breaks exactly at every length (F158). The
+  candidate centre, breaks exactly at every length (F158); where, at J₀ = 0, J₁ = 0
+  on every nucleus or J₂ = 0 on every nucleus, it holds again, at any splittings and
+  offsets per nucleus and each pair's two jumps at one rate, for any real coupling
+  that keeps the total magnetic number: S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} (θ = π,
+  ⊗IZ up to a phase, at J₂ = 0; θ = π/2 at J₁ = 0)
+  carries L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), no θ reversing both jump families. The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
   any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
@@ -11704,7 +11709,7 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   block's spectrum is closed under a horizontal mirror, and at J₀ = 0 the block
   pairs about its mean under the Ising coupling and the equal-splitting truncation,
   while under the full coupling with J₁, J₂ > 0 its fifth centred moment does not
-  vanish at the points read. With each pair of jumps at one rate three pieces stay
+  vanish at the points read (with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus it pairs, by the turn above). With each pair of jumps at one rate three pieces stay
   closed: the staggered doublons
   (signs alternating along the bonds with b ≠ 0), a 2 × 2 at −s_B − i(3n − 2)ω for one nucleus B with (λ − mean)² = 9J₂² − c²,
   c_j = 2q_j + 3Σ_l a_jl, where the bonds with b ≠ 0 form a bipartite graph and
@@ -11932,7 +11937,7 @@ exceptional point against a measurement (the coupling read off a transverse
 signal in time against half the 4/5 longitudinal rate);
 K_m for equal splittings beyond three nuclei, and for opposite splittings; at three nuclei whether the kernel of the √3 coupling
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
-of order 3n − 2 beyond its three closed pieces, whether in general and why at J₀ = 0 under the full coupling its third centred moment vanishes, whether with J₁ = 0 or J₂ = 0 there it pairs, and whether it pairs at some J₀ ≠ 0; the top orders at other spins; at unequal up and down rates the
+of order 3n − 2 beyond its three closed pieces, whether in general and why at J₀ = 0 under the full coupling with J₁, J₂ > 0 its third centred moment vanishes, and whether it pairs at some J₀ ≠ 0; the top orders at other spins; at unequal up and down rates the
 block of order 3n − 2, a shared gradient, the free induction decay, the sharp subspaces under the equal-splitting
 truncation and, under the full coupling, at other rates, with a splitting or an offset, for nuclei that differ and at three nuclei, and whether a real H that couples the nuclei and meets neither widened condition keeps the ladder;
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.

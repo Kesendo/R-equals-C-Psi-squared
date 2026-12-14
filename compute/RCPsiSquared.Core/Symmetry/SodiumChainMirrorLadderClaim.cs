@@ -24,7 +24,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// inside the cells with m bright nuclei (identical rates, each pair's two jumps at one rate), is palindromic about −s_m. The full
 /// secular dipolar coupling: its eight √3 strings anticommute with Q and break S; at J₀ = 0,
 /// J₁, J₂ > 0 the global mirror about −σ breaks (F158: the far span is Q alone and Q does not
-/// commute with H, for any non-zero coefficient of the √3 strings); with each pair's two jumps at one rate, U_m, the largest
+/// commute with H, for any non-zero coefficient of the √3 strings), and at J₀ = 0 with J₁ = 0 on every nucleus or J₂ = 0 on every
+/// nucleus, each pair at one rate, a turn about the total I_z in the place of Q brings it back for any real H keeping the
+/// total magnetic number; with each pair's two jumps at one rate, U_m, the largest
 /// L-invariant subspace inside V = {x : H₃x = 0 = xH₃} and the m-bright cells, is palindromic about −s_m for any
 /// real H₃ anticommuting with Q, and K₀ is not palindromic about −s₀ when J₁, J₂ > 0 and the coupling is on (the identity has no partner). Under a gradient
 /// shared with one real correlation c_q per coherence order (two nuclei, equal rates, a real H commuting with Q) the price
@@ -102,13 +104,15 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
 /// ℚ(i), the coupling read from the spin matrices, the √3 of the full coupling carried by a diagonal
 /// similarity that makes the generator rational; a different road from the page's verifier
-/// <c>simulations/sodium_chain_mirrors.py</c>. Its four children do not depend on the user point and act on the cells one
+/// <c>simulations/sodium_chain_mirrors.py</c>. Its five children do not depend on the user point and act on the cells one
 /// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices where a verifier exists:
 /// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
 /// <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
 /// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
 /// nuclei, the hole on three graphs, no spins ½ there), <c>SodiumTwoHolesWitness</c>, the block of order 3n − 2, two
-/// holes, read in C# alone, and <c>SodiumUnequalRatesWitness</c>, the
+/// holes, read in C# alone, <c>SodiumTurnMirrorWitness</c>, the whole generator at J₀ = 0 with J₁ = 0 on every nucleus or J₂ = 0 on every
+/// nucleus, and
+/// <c>SodiumUnequalRatesWitness</c>, the
 /// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>), with its children <c>SodiumZTurnsWitness</c>
 /// and <c>SodiumSharpSubspacesWitness</c> (the turns about Z on single bits, and the sharp subspaces under the full coupling at
 /// zero splitting at two nuclei, exactly over ℚ(i)). The root gates the first two children's builders
@@ -173,7 +177,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
             "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings and identical rates the ladder holds " +
             "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
-            "global mirror, while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung; " +
+            "global mirror (with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus a turn about the total I_z brings it back), while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung; " +
             "Z strings on one or two bits give, in Souza et al.'s labelling and on each block of the bits' coherence orders, a " +
             "constant plus one 2 × 2 per bit in a population letter; and under couplings a·I_zI_z + b(I₊I₋ + I₋I₊), the full dipolar one " +
             "included, the 2n cells of order 3n − 1, one hole, are, for nuclei that share one offset and the rates J₀ and J₁, one " +
@@ -221,7 +225,9 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             yield return new InspectableNode("equal splittings and the full coupling",
                 summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates with each pair's two jumps at one rate, K_m pairs about −s_m; the full " +
                          "secular dipolar coupling: eight √3 strings anticommuting with Q break S, the global mirror about −σ breaks at " +
-                         "J₀ = 0 with J₁, J₂ > 0 (F158); for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+                         "J₀ = 0 with J₁, J₂ > 0 (F158), and holds again at J₀ = 0 where J₁ = 0 on every nucleus or J₂ = 0 on every nucleus, each pair at one rate, by S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} " +
+                         "(θ = π, ⊗IZ up to a phase, at J₂ = 0; θ = π/2 at J₁ = 0) carrying L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), for any real H keeping the total magnetic " +
+                         "number, live in SodiumTurnMirrorWitness; for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
             yield return new InspectableNode("the Ising coupling: one 2 × 2 for each bit",
                 summary: "in Souza et al.'s labelling the relaxation keeps every bit's coherence order; with H of Z strings on one or two " +
                          "bits L on each block of fixed bit orders is a constant plus one 2 × 2 per bit in a population letter, in its letters I and Z " +
@@ -238,7 +244,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "one order lower, n(2n + 1) cells of two holes: with each pair of jumps at one rate and one offset the block's spectrum " +
                          "is closed under a horizontal mirror (through X ↦ (FXF)†, F the flip), and at J₀ = 0 the block pairs about its mean under " +
                          "the Ising coupling and the equal-splitting truncation while under the full coupling with J₁, J₂ > 0 its fifth centred " +
-                         "moment does not vanish at the points read; with each pair of jumps at one rate three pieces stay closed: the staggered " +
+                         "moment does not vanish at the points read and with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus it pairs, by the turn about the total I_z; with each pair of jumps at one rate three pieces stay closed: the staggered " +
                          "doublons (two holes on one nucleus and one side, signs alternating along the bonds with b ≠ 0), a 2 × 2 at " +
                          "−s_B − i(3n − 2)ω for one nucleus B with (λ − mean)² = 9J₂² − c², c_j = 2q_j + 3Σ_l a_jl, where the bonds with b ≠ 0 " +
                          "form a bipartite graph and c_j, J₀, J₂ and the offset agree on every nucleus; each nucleus's doublons under the " +
