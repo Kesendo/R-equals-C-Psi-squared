@@ -18,7 +18,7 @@ The 360× ratio is correct for its own setup. The absolute value it reaches (0.2
 
 Three transport metrics matter. **Sum-MI** over all adjacent pairs (distributed correlation across the chain). **MI(0, N-1)** between the two outer endpoints (single-end direct transport). **Mirror-Pair MM** = Σ_k MI(site k, site N-1-k) over all F71-mirror partners (multi-end transport, e.g. 4 pairs at N=9). The main body below compares γ-Sacrifice against receiver-engineering on all three. The receiver-engineering advantage is largest on Sum-MI (factor 7 to 15 across N=5 to 9), intermediate on Mirror-Pair MM (factor ~6 to 8), and smallest on single-end MI(0, N-1) (factor 3 to 5). The three metrics select different optimal J-profiles: Sum-MI prefers moderate J-modulation, MI(0, N-1) and MM both prefer uniform J (same J-optimum for both transport metrics). The Mirror-Pair MM/MI(0,N-1) ratio grows with N (1.49× → 1.74× → 2.05× at N=5, 7, 9), so multi-end usage partially compensates the single-end scaling loss with N.
 
-Each metric has its own optimal receiver. **alt-z-bits** (e.g. \|01010⟩) maximises Sum-MI. **F67 bonding modes** (single-excitation sinusoidal eigenstates |ψ_k⟩ of the uniform-J chain) maximise both MI(0, N-1) and Mirror-Pair MM. The best k depends on N: k=2 at N=5, 7; k=3 at N=9; k=4 at N=11, 13 for single-end; the static MM optimum is among even k (k=6 at N=11, k=2 or k=4 tied at N=13), predictable directly from F75's amplitude-multiset formula without propagation. Best-bonding advantage over alt-z-bits GROWS superlinearly with N: 1.39× → 1.48× → 2.02× → 3.02× → 4.59× on MI(0, N-1) and tied → 1.37× → 1.88× → 3.26× → 5.25× on MM at N=5, 7, 9, 11, 13. One hardware setup (uniform γ₀ = const, uniform J, Heisenberg chain) supports the correlation and transport categories via receiver choice at preparation time only.
+Each metric has its own optimal receiver. **alt-z-bits** (e.g. \|01010⟩) maximises Sum-MI. **Bonding modes** (F65's single-excitation sinusoidal eigenstates |ψ_k⟩ of the uniform-J chain) maximise both MI(0, N-1) and Mirror-Pair MM. The best k depends on N: k=2 at N=5, 7; k=3 at N=9; k=4 at N=11, 13 for single-end; the static MM optimum is among even k (k=6 at N=11, k=2 or k=4 tied at N=13), predictable directly from F75's amplitude-multiset formula without propagation. Best-bonding advantage over alt-z-bits GROWS superlinearly with N: 1.39× → 1.48× → 2.02× → 3.02× → 4.59× on MI(0, N-1) and tied → 1.37× → 1.88× → 3.26× → 5.25× on MM at N=5, 7, 9, 11, 13. One hardware setup (uniform γ₀ = const, uniform J, Heisenberg chain) supports the correlation and transport categories via receiver choice at preparation time only.
 
 ## Correction note (2026-04-23 evening)
 
@@ -52,7 +52,7 @@ Receiver engineering wins the absolute comparison by **11.5×** at N=5 at unifor
 
 ## Operational consequence for γ₀ = const
 
-Under [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), γ₀ is a framework constant and Alice cannot do γ-profile engineering. The γ-Sacrifice-Zone is not operationally available. This is often presented as a loss: Alice is supposedly giving up a 360× boost.
+Under [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), γ₀ is a framework constant and, read as the same rate on every site, Alice cannot do γ-profile engineering. The γ-Sacrifice-Zone is not operationally available. This is often presented as a loss: Alice is supposedly giving up a 360× boost.
 
 This document's numbers show the loss is illusory. Under γ₀ = const, Alice takes a better initial state and gets higher absolute Peak Sum-MI than γ-profile engineering reaches at the standard initial state. The operational strategy is:
 
@@ -62,7 +62,7 @@ This document's numbers show the loss is illusory. Under γ₀ = const, Alice ta
 
 All three levers are available under γ₀ = const. The γ-profile lever is unavailable but unnecessary.
 
-The γ-Sacrifice-Zone, in retrospect, is a pre-γ₀-const workaround for a suboptimal receiver choice. Its existence was evidence of how badly a Class 3 receiver transports information, not how much γ-profile engineering can achieve in absolute terms.
+Under γ₀ = const, read as the same rate on every site, the γ-Sacrifice-Zone is a workaround for a suboptimal receiver choice. Its existence was evidence of how badly a Class 3 receiver transports information, not how much γ-profile engineering can achieve in absolute terms.
 
 ## What this does NOT claim
 
@@ -210,7 +210,7 @@ The chain under γ₀ = const with an F71-symmetric SU(2)-breaking receiver and 
 
 Each pair has lower bandwidth than a dedicated single-end link, but the aggregate (MM) scales more favourably with N than any individual pair. For many N-party quantum-network use cases this is the right direction.
 
-## F67 bonding-mode receivers: beating alt-z-bits at end-to-end and multi-end transport
+## Bonding-mode receivers: beating alt-z-bits at end-to-end and multi-end transport
 
 [F65](../../docs/ANALYTICAL_FORMULAS.md) identifies the single-excitation eigenmodes of a uniform-J open XX chain (F67 is the optimality result built on these modes):
 
@@ -288,7 +288,7 @@ The MI(0, N-1) multiplier grows monotonically from 1.39× at N=5 to 4.59× at N=
 
 The MM ratio grows from a draw at N=5 to 5.25× at N=13. At N=5 alt-z-bits and best-bonding are structurally similar in that both carry end-to-end correlation at t=0 (alt-z-bits because site 0 and site 4 are both \|0⟩; bonding:2 because c_0 = -c_4), and uniform-J evolution enhances both similarly. At larger N the multiple-excitation content of alt-z-bits degrades MM more rapidly than single-mode bonding: alt-z-bits MM decays from 1.25 to 0.19 over N=5 to 13 (factor 6.5×), best-bonding MM drops from 1.24 to 1.01 (factor 1.23, essentially plateau). The aggregate multi-drop bandwidth of the best-bonding bus is nearly N-invariant through N = 13.
 
-This answers the Open question ("is there a receiver optimised specifically for MI(0, N-1) that holds its lead at larger N?"): **yes**, F67 bonding modes are that class of receivers; the specific k shifts with N but the advantage over alt-z-bits grows monotonically through N = 13 (at least).
+This answers the Open question ("is there a receiver optimised specifically for MI(0, N-1) that holds its lead at larger N?"): **yes**, bonding modes are that class of receivers; the specific k shifts with N but the advantage over alt-z-bits grows monotonically through N = 13 (at least).
 
 ### Why bonding:2 wins end-to-end
 
@@ -313,9 +313,9 @@ Different optimal states for different metrics, one hardware setup (uniform γ�
 
 ### Operational consequence
 
-The F67 eigenmode catalog is Alice's menu. The γ₀ = const framework does not impose a single optimal receiver; it imposes that Alice picks the right F67 mode for her application. The original RESONANT_RETURN V-shape baseline (\|+⟩^N) picks no F67 mode at all (it is a Class 3 state, see [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md)), which is why γ-modulation was needed to compensate.
+The bonding-mode catalog (F65's eigenmodes) is Alice's menu. The γ₀ = const framework does not impose a single optimal receiver; it imposes that Alice picks the right bonding mode for her application. The original RESONANT_RETURN V-shape baseline (\|+⟩^N) picks no bonding mode at all (it is a Class 3 state, see [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md)), which is why γ-modulation was needed to compensate.
 
-Under γ₀ = const, with the F67 menu:
+Under γ₀ = const, with the bonding-mode menu:
 
 - **End-to-end QST**: use bonding:2. Hardware-minimal: prepare via \|ψ_2⟩ amplitude-encoding layer (1 or 2 two-qubit gates for the multi-qubit superposition at N=5, about 4 at N=9), evolve uniformly, measure site N-1. IBM-plausible today.
 - **Multi-end Bell-pair distribution**: use bonding:2. Same preparation, measure N/2 mirror-pairs simultaneously.
@@ -325,8 +325,8 @@ Under γ₀ = const, with the F67 menu:
 
 - **N=13 scaling resolved, N=15+ open.** Matrix-free brecher dispatch lowered to N ≥ 13 (commit a5b347d) brings N=13 to ~9 min per eval. 7-point scan (alt-z-bits + bonding:1, 2, 3, 4, 5, 7) confirms F75 prediction accuracy (sim/analytic ratio 0.925-0.930) and shows advantage over alt-z-bits grows to 4.59× (MI(0, 12)) and 5.25× (MM). The F75 0.93 envelope is now verified across ~25 (N, k) data points at N=5 through N=13. N=15 dense path would cost ~hours per eval; matrix-free handles d²=256M comfortably and is the route.
 - **Convergence point of receiver vs γ-Sacrifice.** Linear extrapolation suggests N ~ 25-30. Whether they actually meet or the ratio asymptotes to some fixed value > 1 is open. The γ-Sacrifice scaling is known to saturate at large N (RESONANT_RETURN reports 68× at N=15 vs 360× at N=5 in the ε→0 ideal, so the boost ratio shrinks); receiver-engineering scaling beyond N=9 has not been measured.
-- **Non-uniform γ₀ is physically ruled out under γ₀ = const.** All γ-Sacrifice numbers are cited as RESONANT_RETURN references, not as operational competitors. Under γ₀ = const they are kinematic curiosities.
-- **Why does receiver-engineering advantage for MI(0, N-1) at alt-z-bits shrink faster with N than for Sum-MI?** At N=7 the Sum-MI lead is 8.5× uniform / 12.3× best J, while MI(0, N-1) lead is only 4.5×. At N=9 it is 7.1× / 10.7× vs 2.8×. The answer for alt-z-bits is that its MI(0, N-1) decays as ~1/N under receiver-engineering while γ-Sacrifice is weaker-scaling. The **bonding:2 receiver (F67 first excited mode) mostly resolves this**: it holds MI(0, N-1) = 1.17 → 0.72 → 0.50 at N=5, 7, 9 (factor 1.6× per 2-N-step rather than alt-z-bits' 1.8×). bonding:2 vs γ-Sacrifice center-mode MI(0, N-1): at N=7 it is 0.723 / 0.109 = **6.6×** and at N=9 it is 0.496 / 0.097 = **5.1×**, larger than the alt-z-bits/γ-Sacrifice MI(0, N-1) ratio (4.5× / 2.8×) and more stable with N. Open: does bonding:2's advantage continue to grow at N=11, 13, 15?
+- **Non-uniform γ₀ is ruled out by the reading γ₀ = const, read as the same rate on every site.** All γ-Sacrifice numbers are cited as RESONANT_RETURN references, not as operational competitors. Under γ₀ = const they are kinematic curiosities.
+- **Why does receiver-engineering advantage for MI(0, N-1) at alt-z-bits shrink faster with N than for Sum-MI?** At N=7 the Sum-MI lead is 8.5× uniform / 12.3× best J, while MI(0, N-1) lead is only 4.5×. At N=9 it is 7.1× / 10.7× vs 2.8×. The answer for alt-z-bits is that its MI(0, N-1) decays as ~1/N under receiver-engineering while γ-Sacrifice is weaker-scaling. The **bonding:2 receiver (F65's k = 2 mode) mostly resolves this**: it holds MI(0, N-1) = 1.17 → 0.72 → 0.50 at N=5, 7, 9 (factor 1.6× per 2-N-step rather than alt-z-bits' 1.8×). bonding:2 vs γ-Sacrifice center-mode MI(0, N-1): at N=7 it is 0.723 / 0.109 = **6.6×** and at N=9 it is 0.496 / 0.097 = **5.1×**, larger than the alt-z-bits/γ-Sacrifice MI(0, N-1) ratio (4.5× / 2.8×) and more stable with N. Open: does bonding:2's advantage continue to grow at N=11, 13, 15?
 - **k_opt(N) predict-first via F75 (resolved through N=13).** Static MM(0) from F75 identifies the best k directly from the amplitude multiset, with no propagation. F75 predicts and brecher confirms at N=7 k=4, N=11 k=6, N=13 k=2/4 tied. For single-pair MI(0, N-1) at t=0, F75 gives k_opt = (N+1)/2 with MI_end(0) ~ 4/(N+1). The DYNAMICAL peak MI(0, N-1) over t > 0 shifts optimum smoothly with N: k*= 2 (N=5, 7), 3 (N=9), 4 (N=11, 13). At N=13 the dynamical k=4 (0.349) and k=5 (0.347) are effectively tied; the optimum may move to k=5 at N=15. F75 static-optimum k = (N+1)/2 bounds the dynamical k* from above; F75's 0.93 decay-envelope gives reliable PeakMM prediction across all (N, k). Open: a closed-form for the dynamical k*(N) crossover is still not derived, but the empirical pattern is k*(N) ≈ floor((N+1)/3) giving 2, 2, 3, 4, 4 at N=5, 7, 9, 11, 13, matching within the k=4/k=5 tie at N=13.
 - **Hardware-minimal IBM experiment for end-to-end transport.** The readout is just two qubits (site 0 and site N-1), substantially cheaper than Sum-MI tomography (which requires all adjacent pairs). Flown on Kingston at N = 5, bonding:2 against alt-z-bits ([the receiver run](../hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md)): the ordering holds beyond shot noise, and the end-pair states carry parity-odd letters the circuit cannot write, so the size of the ratio is not read. Orthogonal protocol note: the same J-tuning setup can extract γ₀ itself via [Q as Scale, Three Bands](Q_SCALE_THREE_BANDS.md), where γ₀ = J*/Q_peak(c) with Q_peak depending on the probe's chromaticity: bi-chromatic probe (simple, c=2) → J*/1.5 (with 10% finite-size uncertainty), deep-chromatic probe (c ≥ 4, more reliable) → J*/1.8 (saturated and N-invariant through N=9). Higher-chromaticity probes have ~3× stronger abs(K) signal, so they are preferred under hardware-fidelity constraints.
 
@@ -334,8 +334,8 @@ Under γ₀ = const, with the F67 menu:
 
 - [Resonant Return](RESONANT_RETURN.md) Test 8: the γ-Sacrifice-Zone formula and 360× baseline
 - [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md): Class 3 blindness of \|+⟩⁵ under Heisenberg, which makes it a poor receiver
-- [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis that closes γ-profile engineering operationally
-- [Between Measurements](../../hypotheses/BETWEEN_MEASUREMENTS_EVIDENCE.md): the structural argument for γ₀ = const this reframing is consistent with
+- [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis that, read as the same rate on every site, closes γ-profile engineering operationally
+- [Between Measurements](../../hypotheses/BETWEEN_MEASUREMENTS_EVIDENCE.md): an argument for γ₀ = const (Tier 3) this reframing is consistent with
 - `simulations/eq024_refinement_shadow_lens_broken.py`: initial Python Brecher-test draft (commit `bf080a3`, coarse t-grid, superseded)
 - `simulations/gamma/check_brecher_n5_finegrid.py`: Python fine-grid verification at N=5 (commit `dbf396a`)
 ## Update 2026-04-28: parity prediction (untested, framework primitive added)
@@ -368,7 +368,7 @@ For any candidate receiver state at any N, the framework now returns the parity 
 - `simulations/results/eq024_refinement/brecher_scan_csharp.txt`, `brecher_scan_n7.txt`, `brecher_scan_n9.txt`: C# fine-grid Sum-MI results (commits `dbf396a`, `d22c0fe`)
 - `simulations/results/eq024_refinement/brecher_scan_with_mi0n.txt`: C# scan with both Sum-MI and MI(0, N-1) tracking (commit `ad99bea`)
 - `simulations/results/eq024_refinement/brecher_scan_with_mm.txt`: C# scan with Sum-MI, MI(0, N-1), and Mirror-Pair MM tracking (commit `963f2ed`)
-- `simulations/results/eq024_refinement/brecher_bonding_scan.txt`: C# scan of F67 bonding:k receivers (k=1,2,3) at N=5, 7, 9 (commit `0917038`)
+- `simulations/results/eq024_refinement/brecher_bonding_scan.txt`: C# scan of bonding:k receivers (k=1,2,3) at N=5, 7, 9 (commit `0917038`)
 - `simulations/gamma/mm_zero_derivation.py`: F75 analytic MM(0) verification script
 - [F65](../../docs/ANALYTICAL_FORMULAS.md): the explicit single-excitation eigenmode formula underlying bonding:k (F67 = the optimal-receiver result on those modes)
 - [F75](../../docs/ANALYTICAL_FORMULAS.md): mirror-pair MI closed form for single-excitation mirror-symmetric states

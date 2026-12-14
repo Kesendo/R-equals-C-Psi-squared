@@ -49,7 +49,7 @@ public sealed class UniversalCarrierClaim : Claim
     public UniversalCarrierClaim(
         AbsorptionTheoremClaim absorption,
         Pi2DyadicLadderClaim ladder)
-        : base("γ₀ as Universal Carrier: protection-constant and calibration-substrate carried in a single role (the SR-c analog plus what the inside can read only via ratios)",
+        : base("γ₀ as Universal Carrier: protection-constant and calibration-substrate carried in a single role (the SR-c analogy is a reading, Tier 4; the inside reads only dimensionless numbers)",
                Tier.Tier1Derived,
                "compute/RCPsiSquared.Core/Symmetry/AbsorptionTheoremClaim.cs + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs + " +
@@ -65,7 +65,7 @@ public sealed class UniversalCarrierClaim : Claim
         $"γ₀ Universal Carrier (protection-constant + calibration-substrate; default γ₀ = {DefaultGammaZero})";
 
     public override string Summary =>
-        $"γ₀ as Universal Carrier; both protection-constant (like c) and calibration-substrate; default γ₀ = {DefaultGammaZero}; only Q = J/γ₀ and K = γt internally measurable ({Tier.Label()})";
+        $"γ₀ as Universal Carrier; both protection-constant (the c analogy a reading, Tier 4) and calibration-substrate; default γ₀ = {DefaultGammaZero}; only dimensionless numbers such as Q = J/γ₀ and K = γt internally measurable ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -74,9 +74,9 @@ public sealed class UniversalCarrierClaim : Claim
             yield return new InspectableNode("carrier role",
                 summary: "Universal-reference rate mediating between perspectives; not a property either end owns in absolute terms, but the medium between them: what a unit is fixed against.");
             yield return new InspectableNode("SR parallel (interpretive, Tier 4)",
-                summary: "c (SR) is only the protection-constant; γ₀ (R=CΨ²) is protection-constant AND calibration-substrate. Doppelte Rolle is the condition for Inside-Observability consistency.");
+                summary: "c (SR) is only the protection-constant; γ₀ (R=CΨ²) is protection-constant AND calibration-substrate. The double role is the condition for Inside-Observability consistency.");
             yield return new InspectableNode("Inside-Observability",
-                summary: "From inside, γ₀ is unmeasurable; only Q = J/γ₀, K = γt, t_peak = 1/(4γ₀) are accessible.");
+                summary: "From inside, γ₀ is unmeasurable; only dimensionless numbers are accessible, Q = J/γ₀, K = γt and t_peak in units of 1/γ₀ (γ₀·t_peak = 1/4).");
             yield return new InspectableNode("the speed-of-light question (c belongs here, not in C)",
                 summary: "Bringing the physical speed of light to R=CΨ² lands in this carrier slot (γ₀), not in C. " +
                          "C is a reciprocal scale on Reality: the fixed point of R=C(Ψ+R)² at Ψ=0 is R*=1/C, so C=1/2 gives " +

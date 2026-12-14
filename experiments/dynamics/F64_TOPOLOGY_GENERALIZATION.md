@@ -16,7 +16,7 @@
 
 where a_B is the B-site amplitude of the N-site single-excitation Hamiltonian eigenvector ψ_k. Before 2026-04-24 this was verified at N=3 and N=4 on uniform-J chains only. [EQ-015](../../review/EMERGING_QUESTIONS.md#eq-015) flagged the obvious open question: does the formula generalise to non-chain topologies, and to larger N?
 
-If F64 generalises, it gives [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) a graph-independent structural anchor: on any topology, γ₀ never gets diminished by intervening sites; it only gets exposed by the local amplitude. If F64 breaks, we have a sharp falsification target and a new question about which topology features matter.
+If F64 generalises, it gives the cavity picture of [the primordial-gamma reading](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) a graph-independent structural anchor: on any topology, the dephasing rate never gets diminished by intervening sites; it only gets exposed by the local amplitude. If F64 breaks, we have a sharp falsification target and a new question about which topology features matter.
 
 ## What was done
 
@@ -60,9 +60,9 @@ This is an instance of standard degenerate perturbation theory. It was not neede
 
 ## Implications
 
-1. **F64 is a graph-universal statement.** It does not depend on chain topology; it depends only on the single-excitation H^(1) having a well-defined eigenbasis (which it always does, up to degenerate-subspace freedom). PRIMORDIAL_GAMMA_CONSTANT's piece 6 has a graph-independent structural anchor at N=5 and N=7.
+1. **F64 is a graph-universal statement.** It does not depend on chain topology; it depends only on the single-excitation H^(1) having a well-defined eigenbasis (which it always does, up to degenerate-subspace freedom). The cavity picture of PRIMORDIAL_GAMMA_CONSTANT has a graph-independent structural anchor at N=5 and N=7; the constancy of the rate is not what F64 tests.
 
-2. **γ₀ is never diminished by intervening sites on any graph.** The naive reading "γ passes through N-1 layers, each attenuating" is wrong for chains (see F64's "multiplicative stacking fails"), and equally wrong for star, ring, complete, Y-tree. What looks like attenuation is selective mode exposure: uniform γ, varying local amplitudes.
+2. **The dephasing rate is never diminished by intervening sites on any graph.** The naive reading "γ passes through N-1 layers, each attenuating" is wrong for chains (see F64's "multiplicative stacking fails"), and equally wrong for star, ring, complete, Y-tree. What looks like attenuation is selective mode exposure: one rate at B, varying local amplitudes.
 
 3. **Degeneracy is a feature, not a bug.** Star, ring, and complete graph have degenerate H^(1) eigenvalues by symmetry. In these subspaces the "right" eigenbasis is picked out by the physical perturbation, not by the orbital algebra. The framework's first-order response always selects the eigenbasis aligned with the noise, not with the unperturbed Hamiltonian. This is consistent with the general receiver-engineering picture: the receiver (here, the local projector P_B) imposes its own preferred basis on the eigenstructure.
 
@@ -70,7 +70,7 @@ This is an instance of standard degenerate perturbation theory. It was not neede
 
 After the uniform-J topology scan above, the same test was extended to non-uniform J per bond (random J values in [0.5, 1.5]) on all five topologies at N=5 and N=7, three trials per N. In 58 of the 60 (N, topology, Hamiltonian, trial) configurations the worst-site relative error remained below 0.02; the remaining two (star + Heisenberg at N=7, trial 2, at 0.068, and complete + Heisenberg at N=7, trial 3, at 0.027) stay well inside the first-order PT envelope. The elevated error in those configurations is consistent with expected second-order PT corrections of magnitude ~(γ · δJ)/J² that grow when δJ is non-zero.
 
-F64 is therefore confirmed across **any graph topology, any uniform or per-bond J assignment**, XX+YY or Heisenberg single-excitation H, any dephased site B, at first-order PT tolerance. The structural backstop for [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) is now complete at γ/J = 0.01 on the tested (N, topology) grid.
+F64 is therefore confirmed across **any graph topology, any uniform or per-bond J assignment**, XX+YY or Heisenberg single-excitation H, any dephased site B, at first-order PT tolerance. The cavity picture of [the primordial-gamma reading](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md) stands on it at γ/J = 0.01 on the tested (N, topology) grid; F64 takes γ_B as an input and does not test the constancy.
 
 ## What remains open
 
@@ -90,7 +90,7 @@ F64 takes γ_B as a free input and holds to first order on every graph scanned, 
 
 ## References
 
-- [F64](../../docs/ANALYTICAL_FORMULAS.md): the formula being tested, now updated with the topology generalisation.
+- [F64](../../docs/ANALYTICAL_FORMULAS.md): the formula being tested, with the topology generalisation.
 - [the primordial-gamma constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the reading (Tier 4) whose cavity picture this anchors.
 - [F65](../../docs/ANALYTICAL_FORMULAS.md): exact single-excitation spectrum on uniform chain (the special chain case of F64 with all a_B analytically known).
 - [the γ₀ information-channel open thread](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md) EQ-015 line: the open question this closes.

@@ -366,7 +366,7 @@ below the list):
    alternating bit pattern under uniform noise reaches **11.5×** the
    summed mutual information that the sacrifice-zone noise profile
    reaches from |+⟩⁵; on the end-to-end readout the
-   best bonding mode of the F67 menu leads the alternating bits by 1.39× at
+   best mode of the bonding-mode menu leads the alternating bits by 1.39× at
    N = 5, growing to 4.59× at N = 13 across the odd sizes simulated, and
    on ibm_kingston bonding:2 beat the alternating bits at N = 5, beyond
    shot noise.

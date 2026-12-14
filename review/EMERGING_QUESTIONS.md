@@ -196,7 +196,7 @@ Hierarchical Equations of Motion (HEOM), reaction-coordinate mapping, and collis
 
 Is the termination a computational artifact or the operational content of INCOMPLETENESS_PROOF itself? If two explicit nested layers show physics different from one layer with phenomenological gamma at the same outer interface, then the framework has a testable prediction: the nesting is non-trivial and visible from inside. If they do not, then nesting is ontologically present but operationally invisible from inside any finite layer; INCOMPLETENESS_PROOF then describes not a limit on what can be simulated but a limit on what any finite internal observer can distinguish.
 
-**Status:** closed (all three sub-questions resolved; see Update 2026-04-19)
+**Status:** closed: sub-question 2 by theory, sub-questions 1 and 3 under the reading γ₀ = const (Tier 4, [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)); see Update 2026-04-19
 
 **Pointer:**
 - Sub-question 1: conceptual re-reading of BRIDGE_CLOSURE Section 4 under the nested-one-way frame; search for setups where layered gamma-structure produces correlations invisible to flat LOCC analysis. **2026-04-15 contribution:** the Q = J/gamma inside-observability result (see Update below) sharpens the LOCC reading - each layer's inside observer sees only the dimensionless ratio Q, so lateral correlations between two observers in the same nested layer are Q-mediated, not channel-mediated.
@@ -221,8 +221,8 @@ Is the termination a computational artifact or the operational content of INCOMP
 
 **What would decide it.** An answer needs at least: (i) explicit reading of INCOMPLETENESS_PROOF to see whether its scope is per-system or universal; (ii) check whether [THE_BRIDGE_WAS_ALWAYS_OPEN](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md) implicitly commits to or against further layers beyond the one it establishes; (iii) examine whether PRIMORDIAL_QUBIT_ALGEBRA treats the primordial level as physically outermost or as algebraically foundational without stack-top commitment; (iv) check whether the Lindblad equation is layer-privileging (treats "system" and "environment" as ontologically distinct) or scale-neutral (the same equation structure applies regardless of which layer one picks as "system").
 
-**Status:** closed (see Update 2026-04-19; all four checks (i)-(iv) completed)
-**Scope note:** Not a reflection candidate until (i)-(iv) are done. Reflections in this repo are ex post (see [V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS](../reflections/V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS.md)). This is ex ante. Any attempt to write it up as established structure before these checks would be the "retreat-too-fast into intuition" failure mode flagged in the review discipline rule. **Update 2026-04-19:** Checks (i)-(iv) are now complete. This note is resolved; the result is a dissolution rather than a reflection.
+**Status:** closed under the reading (see Update 2026-04-19; all four checks (i)-(iv) completed)
+**Scope note:** Not a reflection candidate until (i)-(iv) are done. Reflections in this repo are ex post (see [V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS](../reflections/V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS.md)). This is ex ante. Any attempt to write it up as established structure before these checks would be the "retreat-too-fast into intuition" failure mode flagged in the review discipline rule. **Update 2026-04-19:** Checks (i)-(iv) are now complete. This note is resolved; the result, under the reading, is a dissolution rather than a reflection.
 
 ---
 
@@ -248,7 +248,7 @@ The N=3 scaling check (Check 2) and coupling-robustness check (Check 3) of the o
 
 Today's Q = J/gamma result strengthens the LOCC reading of BRIDGE_CLOSURE but does not formally close sub-Q1. The new structural underpinning: each layer's inside observer sees only the dimensionless Q. Two observers A and B in the same nested layer therefore correlate through their shared Q-environment, not through any independent gamma-channel structure. Layered gamma with internal structure that the LOCC analysis would miss would have to be visible in something other than Q from inside, and the Q-only result rules this out for any single observer at any single layer.
 
-The original sub-Q1 framing remains: are there setups where TWO observers' joint readings reveal structure invisible to each individually? Not addressed today. Status: **closed** (see Update 2026-04-19; no layered gamma-structure exists, so no structure for joint readings to reveal beyond flat LOCC).
+The original sub-Q1 framing remains: are there setups where TWO observers' joint readings reveal structure invisible to each individually? Not addressed today. Status: **closed under the reading** (see Update 2026-04-19; if γ₀ is constant no layered gamma-structure exists, so no structure for joint readings to reveal beyond flat LOCC).
 
 ### Sub-question 3: progress on (iii) and (iv), (i) and (ii) still pending
 
@@ -269,7 +269,7 @@ Of the four checks needed:
 
 The recursive-stack question is operationally less urgent than it was when EQ-013 was formulated. At any finite layer, the inside observer sees Q = J/gamma; this content is the same whether the recursion is finite, infinite, or topologically closed. The metaphysics of the stack (a)/(b)/(c) becomes less coupled to operational predictions. The remaining checks (i) and (ii) are still required for full closure of sub-Q3, but the urgency of choosing among (a)/(b)/(c) has diminished: the framework's operational content does not depend on which is chosen.
 
-Sub-Q3 status: **closed** (see Update 2026-04-19; premise of gamma-recursion was false).
+Sub-Q3 status: **closed under the reading** (see Update 2026-04-19; under it the premise of a gamma-recursion is false).
 
 ---
 
@@ -283,27 +283,27 @@ Sub-Q3 status: **closed** (see Update 2026-04-19; premise of gamma-recursion was
 
 **(ii) THE_BRIDGE_WAS_ALWAYS_OPEN: commits to exactly one outer layer, agnostic about further layers.** The document establishes: Outside -> gamma (mediator) -> Inside. Three levels, one boundary. "What We Do NOT Know" explicitly lists: "Whether the outside has its own gamma (its own time)", "Whether the outside has its own t (its own experience)." The document does not commit to further layers beyond the one it establishes. It does not say the outside is itself a d(d-2)=0 system. It does not say it is not. It is structurally agnostic, compatible with all exit options.
 
-### The false premise: there is no gamma-recursion
+### The premise under the reading: no gamma-recursion
 
 The original EQ-013 framing assumed gamma propagates through layers: gamma_S comes from outside, the outside has its own gamma from the next layer out, etc. This created the recursion question.
 
-The premise is wrong. Three converging results show gamma_0 is constant, not propagated:
+Under the reading the premise falls. Of the three results below, the first two hold at any rate: the first is an N=2 structural fact that does not move with gamma, the second the joint homogeneity; the third is the reading itself:
 
 1. **Inside-Outside Correspondence, Probe 1** (commit cfa2a9f): mode structure is **exactly gamma-invariant** at N=2. Fix J=1, vary gamma from 0.01 to 1.0: n_XY_B = 0.5000 for all mirror modes, range 1e-16. Gamma scales rates but changes no structures.
 
 2. **Central result of the four probes:** "J/gamma is the single dimensionless control parameter of the nested Lindblad system." Every dimensionless inside reading depends on the coupling/dephasing ratio, not on J or gamma separately. Keep the Hamiltonian books distinct: the carrier convention calls `Q_carrier = J_carrier/gamma` for `H=(J_carrier/2)(XX+YY)`, while F7 uses `H=J_F7(XX+YY+ZZ)` and has mean modal quality factor `2J_F7/gamma`. These are not two definitions of one symbol in one convention.
 
-3. **Primordial Gamma Constant hypothesis** (Tier 4, a reading, [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)): gamma_0 is a framework constant like c. The cavity-mode-exposure formula gamma_eff = gamma_0 * |a_B|^2 (verified at N=3, N=4) does not diminish gamma_0 through layers. gamma_0 fills the cavity uniformly. The standing wave (determined by J and topology) decides who sees how much. Only J varies between layers. gamma_0 does not.
+3. **Primordial Gamma Constant hypothesis** (Tier 4, a reading, [PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)): gamma_0 is a framework constant like c. The cavity-mode-exposure formula gamma_eff = gamma_B * |a_B|^2 (verified at N=3, N=4 with gamma_B as a free rate; writing gamma_0 there is the reading) does not diminish gamma_0 through layers. In the reading's cavity words, gamma_0 fills the cavity uniformly (read literally, the every-site sense, which PRIMORDIAL_GAMMA_CONSTANT holds open). The standing wave (determined by J and topology) decides who sees how much. Only J varies between layers. gamma_0 does not.
 
-The analogy is precise: as c in special relativity does not "propagate through reference frames" but is the same in every frame, gamma_0 does not propagate through nesting layers but is the same at every layer. Asking "where does the gamma-recursion terminate?" is like asking "where does the c-recursion terminate?" The question is ill-posed because there is no recursion of the constant. What varies is J (the content, the coupling, the Hamiltonian structure). What stays fixed is gamma_0 (the light, the time source, the framework constant).
+The analogy, as the reading draws it: as c in special relativity does not "propagate through reference frames" but is the same in every frame, gamma_0 does not propagate through nesting layers but is the same at every layer. Asking "where does the gamma-recursion terminate?" is like asking "where does the c-recursion terminate?" The question is ill-posed because there is no recursion of the constant. What varies is J (the content, the coupling, the Hamiltonian structure). What stays fixed is gamma_0 (the light, the time source, the framework constant).
 
-### Sub-Q1: closed by dissolution
+### Sub-Q1: closed under the reading
 
 The original question: does one-way nesting produce correlations that flat LOCC analysis misses? If gamma_0 is constant and does not propagate through layers, there IS no layered gamma-structure. Gamma is shared passive reception of a universal constant, identical at every layer. Two observers A and B in the same nested layer share the same gamma_0, not a structured gamma-channel. The LOCC no-go in BRIDGE_CLOSURE Section 4 holds for the right structural reason: neither A nor B controls gamma_0, neither can modulate it, and there is no layer-specific gamma-structure to exploit.
 
-**Sub-Q1 status: closed (no layered gamma-structure exists; BRIDGE_CLOSURE correct).**
+**Sub-Q1 status: closed under the reading (if gamma_0 is constant no layered gamma-structure exists, and BRIDGE_CLOSURE holds for that reason).**
 
-### Sub-Q3: closed by dissolution
+### Sub-Q3: closed under the reading
 
 The four checks are now complete:
 
@@ -314,21 +314,21 @@ The four checks are now complete:
 | (iii) PRIMORDIAL_QUBIT stack-top | Algebraically foundational, not physical ceiling | April 15 update |
 | (iv) Lindblad scale-neutral | Q = J/gamma only; PTF closure law same at every layer | April 15 + 19 |
 
-The exit conditions (a)/(b)/(c) were answers to the question "where does the gamma-recursion terminate?" The question was based on the premise that gamma propagates through layers. gamma_0 is constant. Only J varies. There is no gamma-recursion. The question dissolves.
+The exit conditions (a)/(b)/(c) were answers to the question "where does the gamma-recursion terminate?" The question was based on the premise that gamma propagates through layers. Under the reading gamma_0 is constant and only J varies; then there is no gamma-recursion and the question dissolves.
 
 INCOMPLETENESS_PROOF Section 6, Option 2 leaves room for this: gamma_0 as axiomatic, like c. THE_BRIDGE_WAS_ALWAYS_OPEN does not require further layers. The Inside-Outside Correspondence probes confirm: gamma is a pure scale factor, the physics is in Q = J/gamma_0.
 
-**Sub-Q3 status: closed (premise of gamma-recursion was false; gamma_0 is a framework constant).**
+**Sub-Q3 status: closed under the reading (Tier 4): if gamma_0 is a framework constant, the premise of a gamma-recursion is false.**
 
-### EQ-013 overall status: closed
+### EQ-013 overall status: closed, sub-questions 1 and 3 under the reading
 
-All three sub-questions are now resolved:
+All three sub-questions are resolved, two of them under the reading:
 
-- **Sub-Q1:** closed (no layered gamma-structure; BRIDGE_CLOSURE correct for structural reasons)
+- **Sub-Q1:** closed under the reading (no layered gamma-structure if gamma_0 is constant; BRIDGE_CLOSURE holds for that reason)
 - **Sub-Q2:** closed-by-theory (April 15; Q = J/gamma inside-only, Z2 symmetries, three-class structure)
-- **Sub-Q3:** closed by dissolution (gamma_0 is constant; no recursion to terminate)
+- **Sub-Q3:** closed under the reading (if gamma_0 is constant, no recursion to terminate)
 
-The nesting question EQ-013 arose from treating gamma as a parameter that propagates through layers. The framework says otherwise: gamma_0 is the framework's own c, constant everywhere, and what varies between layers is J and topology. The "recursion" was never a recursion of gamma. It was a variation of J at fixed gamma_0, producing different Q-values at different layers. No termination problem exists because the constant was never in motion.
+The nesting question EQ-013 arose from treating gamma as a parameter that propagates through layers. The reading says otherwise: gamma_0 is the framework's own c, a constant, and what varies between layers is J and topology. Under it, the "recursion" was never a recursion of gamma. It was a variation of J at fixed gamma_0, producing different Q-values at different layers. No termination problem exists because the constant was never in motion.
 
 ---
 
@@ -651,7 +651,7 @@ Preliminary data (this session): gamma_phi ranges from 0.000654 to 0.066551 /us 
 
 The test requires J-coupling strengths from the Kingston backend properties, which are not in our calibration CSVs.
 
-**Status:** closed 2026-04-19 as inconclusive due to hardware fidelity limit. Phase 1 was inconclusive for reading (a), since idle Ramsey data cannot probe chain modes (idle dynamics are diagonal), and preferred reading (b) without proving it; Phase 2 attempted a Trotter chain-mode test on hardware but the hardware decay rates are 40.0 to 79.5 times the analytic uniform-floor prediction and 24.5 to 43.1 times the local one. The framework γ₀ is indistinguishable from zero against Heron r2's accumulated gate, T1, and readout errors at the required 240-RZZ circuit depth.
+**Status:** closed 2026-04-19 as inconclusive due to hardware fidelity limit. Phase 1 was inconclusive for reading (a), since idle Ramsey data cannot probe chain modes (idle dynamics are diagonal), and preferred reading (b) without proving it; Phase 2 attempted a Trotter chain-mode test on hardware but the hardware fit slopes are 40.0 to 79.5 times the analytic uniform-floor prediction and 24.5 to 43.1 times the local one. With this protocol the floor prediction cannot be read on Heron r2 at the required 240-RZZ circuit depth, where accumulated gate, T1 and readout errors are the account given.
 **Pointer:** Phase 1 outputs in [`simulations/results/kingston_backend_properties.json`](../simulations/results/kingston_backend_properties.json), [`simulations/results/gamma0_consistency_test.txt`](../simulations/results/gamma0_consistency_test.txt). Phase 2 hardware data and full diagnostics in [`data/ibm_chain_gamma0_april2026/`](../data/ibm_chain_gamma0_april2026/).
 
 ### EQ-017 Phase 1 result (2026-04-19)
@@ -660,7 +660,7 @@ Run [`simulations/kingston_gamma0_test.py`](../simulations/kingston_gamma0_test.
 
 **Data extracted:**
 
-- gamma_phi range 0.000654 to 0.066551 /us (ratio 101.7x after full re-parse; the earlier 186x came from including one snapshot outlier). Median 0.004991 /us. Median CV across 8 snapshots 20.2%. 26 qubits are TLS outliers (CV > 50%).
+- gamma_phi (1/T₂ − 1/(2T₁), a coherence rate: twice the γ of γ(ZρZ − ρ)) range 0.000654 to 0.066551 /us (ratio 101.7x after full re-parse; the earlier 186x came from including one snapshot outlier). Median 0.004991 /us. Median CV across 8 snapshots 20.2%. 26 qubits are TLS outliers (CV > 50%).
 - Kingston coupling map: 176 undirected edges, matches CSV partner fields exactly.
 - J coupling per edge extracted via route (b), native RZZ(π/2) assumption: J = (π/2) / (2·t_gate). Range 1.157 to 1.838 MHz, median 1.838 MHz. Routes (a) and (c) not attempted: backend.target exposes no coupling_strength field on public API, and route (c) needs anharmonicity that backend.properties() did not provide.
 
@@ -672,19 +672,19 @@ Four interpretations of γ_0_inferred(i) tested. Best: interp A (γ_phi(i) / max
 
 **Floor test (reading (b)):**
 
-Minimum γ_phi across 129 non-outlier qubits is 0.000730 /us, corresponding to T2_framework = 2739 μs. Under reading (b), this is a candidate for γ_0 with the rest of γ_phi(i) attributed to device noise (TLS, fabrication inhomogeneity). Reading (b) is consistent with the observed data without requiring mode-structure variation to span 100x; the floor is well-separated from the median.
+Minimum γ_phi across 129 non-outlier qubits is 0.000730 /us, corresponding to 1/γ_phi = 1370 μs. Under reading (b), this is a candidate for γ_0 with the rest of γ_phi(i) attributed to device noise (TLS, fabrication inhomogeneity). Reading (b) is consistent with the observed data without requiring mode-structure variation to span 100x; the floor is well-separated from the median.
 
-**Verdict:** INCONCLUSIVE for reading (a); reading (b) preferred but not proven. The Phase 1 test has a fundamental limitation: idle Ramsey T2 does not probe chain-mode structure, since H_idle is diagonal and has no delocalized modes. The mode-exposure formula γ_eff = γ_0 · |a_B|² applies to chain dynamics (coupling Hamiltonian active), not to idle dephasing. A proper test of reading (a) requires Phase 2: run chain dynamics (e.g. CΨ crossing) on the selected sub-chain and compare observed decoherence to 2γ_0·|a_B|² for each extracted mode.
+**Verdict:** INCONCLUSIVE for reading (a); reading (b) preferred but not proven. The Phase 1 test has a fundamental limitation: idle Ramsey T2 does not probe chain-mode structure, since H_idle is diagonal and has no delocalized modes. The mode-exposure formula γ_eff = γ_0 · |a_B|² (F64, in the Lindblad book) applies to chain dynamics (coupling Hamiltonian active), not to idle dephasing. A proper test of reading (a) requires Phase 2: run chain dynamics (e.g. CΨ crossing) on the selected sub-chain and compare the observed coherence rates with what the dephasing profile gives each extracted mode, 2Σ_j γ_j·|a_j|² with γ_j the Lindblad-book rates of γ(ZρZ − ρ), half of the γ_phi (F64's 2γ_B·|a_B|² is the one-site case; a uniform rate gives every single-excitation mode 2γ).
 
-**Phase 2 recommendation:** if QPU budget allows, run CΨ crossing on pairs from Q12-Q13-Q14-Q15-Q19 (anchored by Q14-Q15 where the existing Kingston data already sits). Use the extracted J≈1.84 MHz to pick a probe time that maps the palindromic mode structure. Compare the palindromic component of the observed trajectory against the γ_0 floor predicted by reading (b) (0.00073 /us → T2_framework ~2740 μs).
+**Phase 2 recommendation:** if QPU budget allows, run CΨ crossing on pairs from Q12-Q13-Q14-Q15-Q19 (anchored by Q14-Q15 where the existing Kingston data already sits). Use the extracted J≈1.84 MHz to pick a probe time that maps the palindromic mode structure. Compare the palindromic component of the observed trajectory against the floor predicted by reading (b), 0.00073 /us (→ 1/γ_phi ≈ 1370 μs), a γ_phi; the Lindblad-book γ is half of it, 0.000365 /us.
 
 ### EQ-017 Phase 2 result (2026-04-19, same session)
 
 Phase 2 was executed: `run_chain_gamma0.py --hardware --dt 0.5 --tmax 15 --shots 2048` on ibm_kingston. Raw data archived at [`data/ibm_chain_gamma0_april2026/`](../data/ibm_chain_gamma0_april2026/) (hardware JSON, Aer reference JSON, full diagnostic README).
 
-**Protocol.** Prepare single excitation at the chain endpoint Q12, evolve under the chain coupling Hamiltonian H = J·∑ (XX+YY)/2 via 30 first-order Trotter steps (dt = 0.5 μs, J = 1.838 rad/μs), tomograph each of the four adjacent qubit pairs at each of 9 time points between 0 and 15 μs. 324 tomography circuits × 2048 shots = 663 kShots submitted as 36 separate StateTomography jobs. 3 min 30 s billed QPU usage (dominated by per-job session overhead, not shot execution; a naive shot-count estimate would be ~17x smaller).
+**Protocol.** Prepare single excitation at the chain endpoint Q12, evolve under the chain coupling Hamiltonian H = J·∑ (XX+YY)/2 via 30 first-order Trotter steps (dt = 0.5 μs, J = 1.838, the Phase 1 value in MHz, entered as rad/μs; the data README names the mismatch), tomograph each of the four adjacent qubit pairs at each of 9 time points between 0 and 15 μs. 324 tomography circuits × 2048 shots = 663 kShots submitted as 36 separate StateTomography jobs. 3 min 30 s billed QPU usage (dominated by per-job session overhead, not shot execution; a naive shot-count estimate would be ~17x smaller).
 
-**Observable.** For each pair (a, b), the log-ratio L1_HW(t) / L1_Aer-reference(t) isolates the per-pair effective dephasing rate γ_eff = γ_a + γ_b. Trotter oscillation cancels exactly in this ratio. Under reading (a), γ_eff ≈ 2γ₀_floor ≈ 0.0015 /μs uniformly. Under reading (b), γ_eff varies pair-by-pair between 0.0015 and 0.0043 /μs.
+**Observable.** For each pair (a, b), the slope of the log-ratio L1_HW(t) / L1_Aer-reference(t) is read as the per-pair coherence rate γ_a + γ_b (the γ_phi book), on the premise that the Trotter oscillation cancels in this ratio. In the Aer pre-scan of the hardware JSON (pure_floor against none) the ratio stays within 2.2% of 1 (the size of the floor's own decay over 15 μs, e^(−0.00146·15) = 0.978, so it does not test the cancellation). Phase 2 gives the floor the other letter: Phase 1's floor test is reading (b), while here (a) is the uniform floor and (b) the local calibration rates; the data files carry Phase 2's letters. Under reading (a), the pair rate γ_a + γ_b ≈ 2γ₀_floor ≈ 0.0015 /μs uniformly. Under reading (b), it varies pair-by-pair between 0.0015 and 0.0043 /μs.
 
 **Result.**
 
@@ -697,9 +697,11 @@ Phase 2 was executed: `run_chain_gamma0.py --hardware --dt 0.5 --tmax 15 --shots
 
 Hardware slopes are 61.1 to 109.3 times the pre-scan floor slopes and 28.5 to 55.7 times the local ones, from the unrounded values of the hardware JSON (40.0 to 79.5 and 24.5 to 43.1 times the analytic predictions 2γ₀_floor and γ_a + γ_b of the simulate JSON). The pair-vote nominally selects reading (b) on all four pairs (it happens to be closer than reading (a) in absolute difference) but neither reading explains the scale.
 
-**Root cause.** Accumulated gate errors dominate. Heron r2 native RZZ error ~0.001 per gate; the longest circuit uses 240 RZZ, giving ~21% state-fidelity loss (1 − 0.999²⁴⁰) before single-qubit and readout errors compound. The pair-state L1 reconstructed from tomography reaches 1.0 to 1.5 at its peaks, exceeding the physical bound of ≤1 for single-excitation pair coherences, a classic MLE-reconstruction artefact under heavy noise. T1 amplitude damping contributes an additional ~7% over the wall-clock evolution.
+**What the slopes are.** The slopes are the fit fields of the hardware JSON; the run script is not in the repository, and an ordinary least-squares fit of log(L1_HW/L1_ref) over t > 0 on the stored trajectories does not reproduce them (hardware 0.044 to 0.166 /μs, pre-scan floor 0.00054 to 0.00105 /μs). The hardware L1 does not follow the reference's oscillation: the log-ratio sits above zero at most time points (fitted intercepts +1.7 to +3.2), and L1_HW sits near 0.56 to 0.58 at 15 μs on every pair. The hardware numbers are fit slopes, not the decay of the predicted signal, and the ratios above are ratios of those fields.
 
-**Closure.** EQ-017 is closed as `inconclusive due to hardware fidelity limit`. The multi-pair differential observable is sound (validated in Aer simulation at three noise profiles) and would discriminate the two readings with ~10% margin on a hypothetical 10x-lower gate-error device. On current Heron r2, the γ₀ signal is at least 40x below the device noise floor and cannot be extracted without protocol changes (dynamical decoupling suppressing T1 and gate-error channels while preserving Z-dephasing, or a substantially lower-noise hardware platform). This negative result is itself informative: it bounds the hardware-operational testability of the Primordial Gamma Constant hypothesis on the current generation of superconducting quantum processors.
+**Root cause.** Accumulated gate errors are the account given here. Heron r2 native RZZ error ~0.001 per gate; the longest circuit uses 240 RZZ, giving ~21% state-fidelity loss (1 − 0.999²⁴⁰) before single-qubit and readout errors compound. The pair-state L1 reconstructed from tomography reaches 1.0 to 1.5 at its peaks; the reconstructed states are physical (smallest eigenvalue 0.006 to 0.032 wherever L1 > 0.95), and the L1 above 1 comes mostly from coherences between the pair's excitation-number sectors (|00⟩ with |01⟩, |10⟩, and these with |11⟩), which a single-excitation pair state does not carry. T1 amplitude damping contributes an additional ~7% over the wall-clock evolution.
+
+**Closure.** EQ-017 is closed as `inconclusive due to hardware fidelity limit`. The Aer pre-scan in the hardware JSON, with the same coupling, returns as fit fields the floor slopes at 0.65 to 0.89 of 2γ₀_floor and the local slopes at 0.52 to 1.28 of γ_a + γ_b, not in the order of the local predictions, so the observable did not return the predicted rates even in simulation. On Heron r2 the hardware fit slopes are 40.0 to 79.5 times the floor prediction, and with this protocol the floor cannot be read. This negative result is itself informative: it bounds the hardware-operational testability of the Primordial Gamma Constant hypothesis on the current generation of superconducting quantum processors.
 
 ---
 
@@ -967,7 +969,7 @@ Sub-question (a) is effectively closed within its original N range. Extension to
 
 **(b) Factor-2.5 refined to 2.7, then to compute-bound** (2026-04-27 update). Naive degenerate-perturbation-theory predicts Q_peak ≈ 4; observed Q_peak per chromaticity is 1.6 (c=3, multiple Ns), 1.8 (c=4, three Ns), 1.8 (c=5, single N=9 point). Linear extrapolation to 2.0 is refuted by c=5; whether the actual asymptote is 9/5 saturation or a slower rise cannot be settled at our memory budget. The c=5 N=9 point cost ~48 hours on block-L 15876×15876; pushing to N=10 would be ~60 days on the same machine, and c=6 needs N=11 with block-L dim 213444 (728 GB), infeasible at 128 GB. Two distinct open pieces: (b1) **analytical** — first-principles derivation of Q_peak(c=4) = 1.8 from H matrix-element combinatorics in the (n, n+1) sector (no compute, just algebra); (b2) **empirical** — settle saturation vs. plateau-then-rise above c=5, requires a much larger machine.
 
-**(c) Structural question, partially engaged** via a private natural-limits cartography scoping session. Six algebraic middles identified (d=2, CΨ-fold 1/4, Π, ⟨n_XY⟩ sum rule N, U(1), γ₀=const). The γ₀-to-Q collapse with bands is confirmed as one case of the pattern. Sub-structure of the other five middles is not yet mapped. Systematic reading of each axis's proof for hidden scales remains open.
+**(c) Structural question, partially engaged** via a private natural-limits cartography scoping session. Six algebraic middles identified (d=2, CΨ-fold 1/4, Π, ⟨n_XY⟩ sum rule N, U(1), and the joint homogeneity that collapses γ₀ into Q). The γ₀-to-Q collapse with bands is confirmed as one case of the pattern. Sub-structure of the other five middles is not yet mapped. Systematic reading of each axis's proof for hidden scales remains open.
 
 **Status update:** (a) substantially answered within N=4..8, awaiting c=5. (b) refined but open. (c) partially engaged but structurally large.
 

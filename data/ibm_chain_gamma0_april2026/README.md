@@ -3,27 +3,30 @@
 Hardware data for the Phase 2 chain-mode γ₀ consistency test on IBM Kingston
 (Heron r2), attempting to discriminate between the two readings of EQ-017:
 
-- **Reading (a):** per-qubit γ_phi is γ₀_floor modulated by mode-exposure; the
-  framework γ₀ is a constant.
-- **Reading (b):** per-qubit γ_phi = γ₀ + device noise (TLS, fabrication,
-  gate errors); the observed variation is device-specific, not mode-structural.
+- **Reading (a):** a uniform floor, 2γ₀_floor on every pair.
+- **Reading (b):** the local calibration rates, γ_a + γ_b pair by pair.
+
+These are Phase 2's letters; EQ-017's Phase 1 gives the floor the other
+letter (its floor test is reading (b)).
 
 Companion documentation: EQ-017 in [`review/EMERGING_QUESTIONS.md`](../../review/EMERGING_QUESTIONS.md) (Phase 1 analysis and Phase 2 closure); hypothesis at [`hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md`](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md).
 
 ## Headline result
 
-**The test is inconclusive at the Heron r2 fidelity level.** Hardware decay is
-24.5 to 43.1 times faster than reading (b) predicts and 40.0 to 79.5 times
-faster than reading (a) (the analytic predictions of the simulate JSON;
-against the Aer pre-scan slopes 28.5 to 55.7 and 61.1 to 109.3 times). Gate-error accumulation (240 native RZZ gates at ~0.001 error
-each) dominates the pure-dephasing signature of both γ₀ candidates.
+**The test is inconclusive at the Heron r2 fidelity level.** The hardware fit
+slopes are 24.5 to 43.1 times what reading (b) predicts and 40.0 to 79.5 times
+what reading (a) predicts (the analytic predictions of the simulate JSON;
+against the Aer pre-scan slopes 28.5 to 55.7 and 61.1 to 109.3 times); these
+are fit slopes that a refit of the stored trajectories does not reproduce (see
+"Slope comparison"). The account given is gate-error accumulation (240 native
+RZZ gates at ~0.001 error each).
 
 ## What is in this directory
 
 | File | Description |
 |------|-------------|
 | `chain_gamma0_hardware_20260419_110200.json` | Hardware run: 9 time points × 4 pairs × 9 Pauli bases = 324 circuits. Includes Aer pre-scan predictions for both readings, per-pair HW trajectories, slope fits, and verdict table. |
-| `chain_gamma0_simulate_20260419_104408.json` | Aer density-matrix reference run at identical parameters with three noise profiles (none, pure_floor at γ₀_floor, pure_local at per-qubit γ_phi). Used to validate the test protocol before hardware submission. |
+| `chain_gamma0_simulate_20260419_104408.json` | Aer density-matrix reference run with three noise profiles (none, pure_floor at γ₀_floor, pure_local at per-qubit γ_phi), at dt 0.25 μs, t_max 30 μs and 8192 shots (the hardware run: 0.5 μs, 15 μs, 2048). Run before hardware submission. |
 
 ## Experiment summary
 
@@ -31,7 +34,7 @@ each) dominates the pure-dephasing signature of both γ₀ candidates.
 - **Date:** 2026-04-19, 11:02 UTC
 - **Protocol:** Prepare single excitation at chain endpoint, evolve under H = J·∑ (XX+YY)/2 via first-order Trotter, tomograph four adjacent pairs at each time point.
 - **Chain:** Q12-Q13-Q14-Q15-Q19 (same 5-qubit sub-chain as Phase 1, anchors Q14/Q15 carried over from the commit 20ef49e CΨ=1/4 crossing run)
-- **Trotter:** J = 1.838 MHz (extracted from RZZ gate duration assuming native angle pi/2; stored as `J_rad_per_us` in the JSON, but the value 1.838 is frequency in MHz = cycles/us, not angular frequency in rad/us which would be 11.55), dt = 0.5 us, t_max = 15 us => 30 Trotter steps, 240 native RZZ gates at longest evolution. The unit mismatch does not affect the test: eigenvector amplitudes |a_B|^2 are J-independent for uniform coupling, and the Aer reference uses the same J value so the ratio-based observable cancels any scale error.
+- **Trotter:** J = 1.838 MHz (extracted from RZZ gate duration assuming native angle pi/2; stored as `J_rad_per_us` in the JSON, but the value 1.838 is frequency in MHz = cycles/us, not angular frequency in rad/us which would be 11.55), dt = 0.5 us, t_max = 15 us => 30 Trotter steps, 240 native RZZ gates at longest evolution. The unit mismatch does not affect the test: eigenvector amplitudes |a_B|^2 are J-independent for uniform coupling, and the Aer reference uses the same J value, so both sides of the ratio run at one coupling.
 - **Tomography:** Full 9-Pauli-basis 2-qubit state tomography on each of four pairs (Q12-Q13, Q13-Q14, Q14-Q15, Q15-Q19) at each of 9 time points
 - **Shots:** 2048 per circuit
 - **Total circuits:** 324 (9 × 4 × 9) submitted as 36 separate qiskit-experiments StateTomography jobs (one per pair × time point)
@@ -51,18 +54,19 @@ The billed usage was ~17x higher than a naive shot-count estimate (663 kShots ×
 | 3 | Q15 | 323 | 297 | 0.00182 |
 | 4 | Q19 | 315 | 248 | 0.00245 |
 
-Phase-1 γ₀_floor candidate: 0.00073 /μs (min non-outlier γ_phi across all 155 Kingston qubits).
+Phase-1 γ₀_floor candidate: 0.00073 /μs (min γ_phi over the 129 non-outlier qubits of the 155 Kingston qubits).
 
 ## Observable and slope fit
 
 For each adjacent pair (a, b), the differential observable is the log-ratio of
 hardware L1(t) to the Aer noise-free Trotter reference L1_ref(t):
 
-    log( L1_HW(t) / L1_ref(t) )  ≈  − γ_eff · t  +  const
+    log( L1_HW(t) / L1_ref(t) )  ≈  − (γ_i + γ_j) · t  +  const
 
-Under first-order Trotter, the unitary oscillation factors cancel exactly in
-this ratio (same circuit on both sides), and the slope isolates the per-pair
-effective dephasing rate γ_eff = γ_i + γ_j.
+The slope is read as the per-pair coherence rate γ_i + γ_j (γ_phi book),
+on the premise that the unitary oscillation factors cancel in this ratio. In
+the Aer pre-scan of the hardware JSON (pure_floor against none) the ratio
+stays within 2.2% of 1 (the size of the floor's own decay over 15 μs, e^(−0.00146·15) = 0.978, so it does not test the cancellation).
 
 ## Slope comparison
 
@@ -79,10 +83,18 @@ reading (a) in absolute difference. From the unrounded slopes of the hardware
 JSON, the hardware slopes are 61.1 to 109.3 times the floor column and 28.5 to
 55.7 times the local column.
 
+The slopes are the fit fields of the hardware JSON. The run script is not in
+this repository, and an ordinary least-squares fit of log(L1_HW/L1_ref) over
+t > 0 on the stored trajectories does not reproduce them (hardware 0.044 to
+0.166 /μs, pre-scan floor 0.00054 to 0.00105 /μs). The hardware L1 does not
+follow the reference's oscillation: the log-ratio sits above zero at most time
+points (fitted intercepts +1.7 to +3.2), and L1_HW sits near 0.56 to 0.58 at
+15 μs on every pair. The hardware numbers are fit slopes, not the decay of the
+predicted signal, and every ratio in this README is a ratio of those fields.
+
 ## Why the test is inconclusive
 
-Hardware decoherence is dominated by three non-Z-dephasing channels not
-captured in either reading's prediction:
+Three channels outside either reading's prediction are named:
 
 1. **Accumulated gate errors:** native RZZ on Heron r2 has ~0.001 per-gate
    error. Over 240 RZZ (t = 15 μs run) that compounds to ~21% state-fidelity
@@ -93,15 +105,14 @@ captured in either reading's prediction:
 3. **Readout error:** Heron r2 readout assignment error varies from 1% to
    14% per qubit. Two-qubit tomography compounds this per basis setting.
 
-All three scale with circuit depth, while the γ₀ signal scales with
-evolution time at a rate ~50x smaller. Under these conditions the
-framework γ₀ contribution is statistically indistinguishable from zero
-against the device-noise floor.
+The floor prediction is 2γ₀_floor = 0.00146 /μs, 40.0 to 79.5 times below the
+hardware fit slopes. With this protocol it cannot be read on this device.
 
-The L1 values at peak times reach 1.0 to 1.5, exceeding the physical bound
-for single-excitation pair states (≤1). This is a classic symptom of
-tomographic reconstruction under heavy noise: the MLE projection allows
-non-physical reconstructions at these noise levels.
+The L1 values at peak times reach 1.0 to 1.5. The reconstructed states are
+physical (smallest eigenvalue 0.006 to 0.032 wherever L1 > 0.95); the L1
+above 1 comes mostly from coherences between the pair's excitation-number
+sectors (|00⟩ with |01⟩, |10⟩, and these with |11⟩), which a
+single-excitation pair state does not carry.
 
 ## Structure of the JSON
 
@@ -144,16 +155,13 @@ observables (concurrence, negativity, fidelity against specific targets).
 ## Closure
 
 EQ-017 Phase 2 closed as `inconclusive due to hardware fidelity limit`.
-The test design was sound in principle: the multi-pair differential
-log-slope observable cancels Trotter oscillation exactly (verified in the
-simulate reference run) and should cleanly isolate pure Z-dephasing at
-the per-qubit rate. Heron r2's decay rates sit 40.0 to 79.5 times
+In the Aer pre-scan of the hardware JSON the ratio stays within 2.2% of 1
+(pure_floor against none); the hardware L1 does not follow the reference's
+oscillation. The same pre-scan returns the floor slopes at 0.65 to 0.89 of 2γ₀_floor and the
+local slopes at 0.52 to 1.28 of γ_a + γ_b, not in the order of the local
+predictions. Heron r2's fit slopes sit 40.0 to 79.5 times
 above the analytic floor prediction and 24.5 to 43.1 times above the
-analytic local one. A meaningful test of the Primordial Gamma Constant
-hypothesis on superconducting hardware appears to require either
-dynamical-decoupling sequences tuned to suppress gate and T1 channels
-while preserving Z-dephasing, or a different hardware platform with
-lower gate-error floor.
+analytic local one.
 
 ## Re-analysis
 

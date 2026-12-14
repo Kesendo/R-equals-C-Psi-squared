@@ -3,7 +3,7 @@
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude
 **Status:** Proven (algebraic, Tier 1) + numerically verified at N=9
-**Generated formula:** spectral mirror α_k = α_{N+1-k} (F65, "Properties"), receiver-menu folding (F67, [Handshake Algebra](../../hypotheses/HANDSHAKE_ALGEBRA.md))
+**Generated formula:** spectral mirror α_k = α_{N+1-k} (F65, "Properties"), receiver-menu folding ([Handshake Algebra](../../hypotheses/HANDSHAKE_ALGEBRA.md))
 **Numerical verification:** [`simulations/mirror/pi_partner_identity.py`](../../simulations/mirror/pi_partner_identity.py) (2026-04-24)
 
 ---
@@ -12,7 +12,7 @@
 
 The chain has a second mirror, hidden in its bipartite sublattice. The gauge K = diag((−1)^ℓ), alternating site signs, anticommutes with every nearest-neighbor hopping term, KHK = −H, so the lattice itself reflects the spectrum: mirror-partner single-excitation modes satisfy K ψ_k ∝ ψ_{N+1−k} with E_{N+1−k} = −E_k. Under real dynamics (real H plus Z-dephasing) the partnership lifts from spectrum to trajectory, ρ_{N+1−k}(t) = (K ρ_k(t) K)*, so partner modes agree pointwise in every observable built from populations and coherence magnitudes: (ρ_{N+1−k})_{ℓℓ} = (ρ_k)_{ℓℓ} and |(ρ_{N+1−k})_{ℓm}| = |(ρ_k)_{ℓm}|.
 
-K is a distinct symmetry from the spatial reflection R: R fixes each mode up to a sign, K swaps partners. Together they give the handshake algebra two independent axes, R choosing which sites to measure and K folding which modes are equivalent, which is exactly why the receiver menu collapses from N to ⌈N/2⌉ entries without losing information (F67). The spectral shadow of the anticommutation is the bonding-mode pairing α_k = α_{N+1−k} (F65); its eigenvector/PTF companion is the K₁ chiral mirror trajectory law (ChiralMirrorTrajectoryClaim), the site-wise purity identity that survived the closure-law retraction.
+K is a distinct symmetry from the spatial reflection R: R fixes each mode up to a sign, K swaps partners. Together they give the handshake algebra two independent axes, R choosing which sites to measure and K folding which modes are equivalent, which is exactly why the receiver menu collapses from N to ⌈N/2⌉ entries without losing information. The spectral shadow of the anticommutation is the bonding-mode pairing α_k = α_{N+1−k} (F65); its eigenvector/PTF companion is the K₁ chiral mirror trajectory law (ChiralMirrorTrajectoryClaim), the site-wise purity identity that survived the closure-law retraction.
 
 ## Statement
 

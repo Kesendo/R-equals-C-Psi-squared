@@ -54,7 +54,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// MM(t)/MM(0) sits at 0.93 ± 0.006 across 25+ tested (N, k) combinations.
 /// The 0.93 is NOT a hidden constant; it is the direct consequence of
 /// γ₀·t = 0.005 at the first sample. Different γ₀·t gives different envelope
-/// values (γ₀·t = 0.0025 → 0.965, γ₀·t = 0.01 → 0.868). The "0.93" is the
+/// values (at (N, k) = (5, 2): γ₀·t = 0.0025 → 0.964, γ₀·t = 0.01 → 0.888). The "0.93" is the
 /// γ₀ signature for this specific operating point.</para>
 ///
 /// <para>Tier1Derived: F76 is Tier 1 proven algebraic + weak-mixing argument
@@ -127,7 +127,7 @@ public sealed class F76TDecayMirrorPairMiPi2Inheritance : Claim, IZ2AxisClaim
 
     /// <summary>The MM(t)/MM(0) envelope ratio at given γ₀·t for a bonding-mode
     /// initial state. At γ₀·t = 0.005 this is the "0.93" envelope; at
-    /// γ₀·t = 0.0025 → 0.965; γ₀·t = 0.01 → 0.868. Not a hidden constant,
+    /// (N, k) = (5, 2), γ₀·t = 0.0025 → 0.964 and γ₀·t = 0.01 → 0.888. Not a hidden constant,
     /// just the γ₀-signature for the operating point.</summary>
     public double EnvelopeRatioForBondingMode(int N, int k, double gammaZero, double t)
     {
@@ -176,14 +176,14 @@ public sealed class F76TDecayMirrorPairMiPi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("F71→F75→{F76, F77} 3-leaf inheritance",
                 summary: "F71 mirror symmetry justifies F75; F75 is t=0 value; F76 (this) is t-decay; F77 is large-N asymptotic via Taylor at p→0");
             yield return new InspectableNode("0.93 envelope explanation",
-                summary: "at γ₀·t = 0.005, λ = 0.9802, ratio ≈ 0.93 ± 0.006 for 25+ (N, k) tested. The 0.93 IS the γ₀-signature, not a hidden constant; γ₀·t = 0.0025 → 0.965, γ₀·t = 0.01 → 0.868");
+                summary: "at γ₀·t = 0.005, λ = 0.9802, ratio ≈ 0.93 ± 0.006 for 25+ (N, k) tested. The 0.93 IS the γ₀-signature, not a hidden constant; at (N, k) = (5, 2), γ₀·t = 0.0025 → 0.964, γ₀·t = 0.01 → 0.888");
             // Sample values
             yield return new InspectableNode(
                 "F76 envelope at standard operating point",
-                summary: $"γ₀=0.05, t=0.1, N=5, k=2: ratio = {EnvelopeRatioForBondingMode(5, 2, 0.05, 0.1):G6} (expected ~0.937)");
+                summary: $"γ₀=0.05, t=0.1, N=5, k=2: ratio = {EnvelopeRatioForBondingMode(5, 2, 0.05, 0.1):G6} (expected ~0.936)");
             yield return new InspectableNode(
                 "F76 envelope at half γ₀",
-                summary: $"γ₀=0.025, t=0.1, N=5, k=2: ratio = {EnvelopeRatioForBondingMode(5, 2, 0.025, 0.1):G6} (expected ~0.965)");
+                summary: $"γ₀=0.025, t=0.1, N=5, k=2: ratio = {EnvelopeRatioForBondingMode(5, 2, 0.025, 0.1):G6} (expected ~0.964)");
             yield return new InspectableNode(
                 "F76 ↔ F75 t=0 recovery",
                 summary: $"At p=0.25, t=0: F76 = F75 within 1e-12 (drift check: {RecoversF75AtZero(0.25)})");

@@ -103,7 +103,7 @@ public sealed class ChiralKClaim : Claim
             yield return new InspectableNode("F143 uses this involution",
                 summary: "K acts on the modes as k ↦ M − k, M = N + 1, which is F143's R (the reflection needs only KhK = −h and non-degeneracy, so bond disorder does not break it; uniform hopping is what F143's CLOSED FORM needs). F143's seed-rung Gram matrix G = (1/M)(𝟏𝟏ᵀ + (I + R)/2) has kernel exactly the R-odd sector, dimension ⌊N/2⌋, with gap 1/M above it. Carried here: the involution. spec(G) as a mode-side object is carried by SeedRungGramClaim (since 2026-08-14, inspect --root seedrung), which takes this claim as a typed parent and certifies the whole spectrum in integers off 2M·G = 2·𝟏𝟏ᵀ + I + R; its two numbers were typed before that one block over on the site side, where at M = N + 1 the same matrix appears as B Bᵀ, ⌊N/2⌋ as FrozenDivisorClaim.FrozenMultiplicity and M as MirrorWorld's Divisor.ClockModulus (both adopted as numbers, not read off a matrix). The MODE reading is XY-only, and the site-index chirality that carries to the Heisenberg chain is the site reversal l ↦ N + 1 − l (the same map on both chains; M is N on the Heisenberg one, so M − l is NOT it), not this K.");
             yield return new InspectableNode("partner-identity application",
-                summary: "F65/F67 receiver-engineering uses spectrum inversion to fold the receiver menu (F67 HANDSHAKE_ALGEBRA); without K-partnership the partner identity wouldn't close");
+                summary: "Receiver engineering on F65's bonding modes uses spectrum inversion to fold the bonding-mode receiver menu (HANDSHAKE_ALGEBRA); without K-partnership the partner identity wouldn't close");
         }
     }
 }

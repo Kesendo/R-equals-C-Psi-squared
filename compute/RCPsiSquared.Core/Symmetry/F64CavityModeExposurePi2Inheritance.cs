@@ -6,8 +6,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <summary>F64 closed form (Tier 1-2, analytical + verified N=3, 4; ANALYTICAL_FORMULAS F64):
 ///
 /// <code>
-///   γ_eff = γ_B · |a_B|²        decoherence rate (Lorentzian half-width)
-///   α     = 2 · γ_B · |a_B|²     Liouvillian eigenvalue convention (α = −Re(λ))
+///   γ_eff = γ_B · |a_B|²        effective dephasing rate (the γ of γ(ZρZ − ρ))
+///   α     = 2 · γ_B · |a_B|²     Liouvillian eigenvalue convention (α = −Re(λ)), the
+///                                  coherence's decay rate and its line's half-width
 /// </code>
 ///
 /// <para>F64 is the Absorption Theorem applied to single-site Z-dephasing on
@@ -96,9 +97,9 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
     /// QuarterAsBilinearMaxval primitive (= a_3 = 1/4 = (1/2)²).</summary>
     public double UniformJSpecialValue => Ladder.Term(3);
 
-    /// <summary>Lorentzian half-width γ_eff = γ_B · |a_B|² (decoherence rate
-    /// in the ρ-evolution convention).</summary>
-    public double LorentzianHalfWidth(double gammaB, double aBSquared)
+    /// <summary>Effective dephasing rate γ_eff = γ_B · |a_B|², the mode's rate in the
+    /// Lindblad book γ(ZρZ − ρ); its coherence decays at α = 2γ_eff.</summary>
+    public double EffectiveDephasingRate(double gammaB, double aBSquared)
     {
         if (gammaB < 0) throw new ArgumentOutOfRangeException(nameof(gammaB), gammaB, "γ_B must be ≥ 0.");
         if (aBSquared < 0 || aBSquared > 1)
@@ -107,10 +108,11 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
     }
 
     /// <summary>Liouvillian eigenvalue convention α = 2·γ_B·|a_B|² (decay constant
-    /// for the L-eigenvalue λ = −α). Twice the Lorentzian half-width.</summary>
+    /// for the L-eigenvalue λ = −α), the coherence's decay rate and the half-width
+    /// of its Lorentzian line. Twice the effective dephasing rate.</summary>
     public double LiouvillianDecayConstant(double gammaB, double aBSquared)
     {
-        return EigenvalueConventionCoefficient * LorentzianHalfWidth(gammaB, aBSquared);
+        return EigenvalueConventionCoefficient * EffectiveDephasingRate(gammaB, aBSquared);
     }
 
     /// <summary>N=3 g(r) closed form for r = J_SM/J_MB on chain S-M-B:
@@ -180,7 +182,7 @@ public sealed class F64CavityModeExposurePi2Inheritance : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("F64 closed form",
-                summary: "γ_eff = γ_B·|a_B|² (decoherence rate); α = 2γ_B·|a_B|² (Liouvillian eigenvalue convention); γ_B is constant prefactor, not diminished by intervening sites; first order in γ_B/J with a_B off the Hamiltonian eigenvector, exact at every γ_B with the coherence-sector Liouvillian eigenvector (EQ-015)");
+                summary: "γ_eff = γ_B·|a_B|² (effective dephasing rate, Lindblad book); α = 2γ_B·|a_B|² (Liouvillian eigenvalue convention); γ_B is constant prefactor, not diminished by intervening sites; first order in γ_B/J with a_B off the Hamiltonian eigenvector, exact at every γ_B with the coherence-sector Liouvillian eigenvector (EQ-015)");
             yield return InspectableNode.RealScalar("EigenvalueConventionCoefficient (= a_0 = 2)", EigenvalueConventionCoefficient);
             yield return InspectableNode.RealScalar("UniformJSpecialValue (= QuarterAsBilinearMaxval = 1/4)", UniformJSpecialValue);
             yield return new InspectableNode("N=3 closed form",

@@ -2031,7 +2031,7 @@ Complex[] BuildInitialStatePsi(string spec, int n)
 
     if (spec.StartsWith("bonding:"))
     {
-        // F67 single-excitation sinusoidal mode (uniform-J free-particle eigenstate):
+        // F65 single-excitation sinusoidal mode (uniform-J free-particle eigenstate):
         //   |psi_k> = sqrt(2/(N+1)) * sum_{j=0..N-1} sin(pi*k*(j+1)/(N+1)) |1_j>
         // where |1_j> has bit j set (site 0 = MSB of index).
         // Mirror-symmetric for any k (sin-profile under j <-> N-1-j).

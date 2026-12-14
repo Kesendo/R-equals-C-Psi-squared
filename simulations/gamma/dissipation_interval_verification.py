@@ -2,31 +2,30 @@
 Dissipation Interval Verification
 ==================================
 
-Numerical verification of the three claims added to
-hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md on 2026-04-16 in the section
-"The dissipation interval [0, 2*gamma_0]":
+Numerical verification of the section "The dissipation interval
+[0, 2*gamma_0]" of hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md:
 
   Claim 1: For single-site dephasing at rate gamma_0, every palindromic
            partner pair of positive dissipation rates satisfies
            alpha_a + alpha_b = 2*gamma_0. The spectrum lives in
            [0, 2*gamma_0] symmetric around gamma_0.
 
-  Claim 2: The eigenvector formula gamma_eff = gamma_0 * |a_B|^2 with
-           |a_B|^2 in [0, 1] produces rates in [0, gamma_0], the
-           lower half of the interval.
+  Claim 2: The eigenvector formula alpha = 2*gamma_0*|a_B|^2 (in the
+           Lindblad book gamma_eff = gamma_0*|a_B|^2, half of it), first
+           order in gamma_0/J, beside the exact rates of the same modes.
 
-  Claim 3: Single-site sigma_x observable has nonzero residue only for
-           modes in the lower half [0, gamma_0]. The palindromic partners
-           in [gamma_0, 2*gamma_0] are algebraically present but hidden
-           behind XY-weight superselection.
-
-  Bonus: A mixed-weight observable (sigma_x(0) + sigma_x(0)*sigma_x(1))
-         reaches modes in both halves.
+  Reading 3: Which rates a sigma_x observable sees, at each of the three
+           sites and for the mixed-weight observable
+           sigma_x(0) + sigma_x(0)*sigma_x(1), counted by distinct
+           eigenvalue (spectral projectors, not eigenvectors). At the two
+           ends sigma_x is linear in the Jordan-Wigner fermions and sees
+           only the one-body eigenvalues; the middle site and the mixed
+           observable reach the upper half. A gate checks the ends against
+           the one-body set and requires the middle site to leave it.
 
 System: N=3 chain S-M-B with XX+YY coupling, Z-dephasing on site B only.
 
-Date: 2026-04-16
-Authors: Tom and Claude (chat)
+Authors: Tom and Claude
 """
 
 import numpy as np
@@ -157,12 +156,12 @@ else:
 
 
 # ============================================================
-# Claim 2: Eigenvector formula gamma_eff = gamma_0 * |a_B|^2
-# Maps to lower half [0, gamma_0]
+# Claim 2: Eigenvector formula alpha = 2*gamma_0*|a_B|^2 (gamma_eff = gamma_0*|a_B|^2
+# in the Lindblad book), first order in gamma_0/J
 # ============================================================
 print()
 print("=" * 78)
-print("Claim 2: Eigenvector formula maps to lower half [0, gamma_0]")
+print("Claim 2: Eigenvector formula alpha = 2*gamma_0*|a_B|^2 against the exact rates")
 print("=" * 78)
 print()
 
@@ -187,113 +186,129 @@ print(f"  |a_B|^2 per mode: {a_B_sq}")
 print(f"  Sum over modes: {a_B_sq.sum():.6f}  (should be 1, completeness)")
 print()
 
-gamma_eff_predicted = gamma_0 * a_B_sq
-print(f"  gamma_eff = gamma_0 * |a_B|^2:")
-for k, (e, ab2, ge) in enumerate(zip(eps, a_B_sq, gamma_eff_predicted)):
-    print(f"    mode {k}: epsilon={e:>8.4f}, |a_B|^2={ab2:.6f}, gamma_eff={ge:.6f}")
+# The formula in the alpha book (alpha = -Re(lambda)): alpha = 2*gamma_0*|a_B|^2,
+# the coherence's decay rate; gamma_0*|a_B|^2 is the same rate in the Lindblad
+# book gamma(Z rho Z - rho), half of it.
+alpha_predicted = 2 * gamma_0 * a_B_sq
+print(f"  alpha = 2*gamma_0 * |a_B|^2 (first order in gamma_0/J):")
+for k, (e, ab2, ap) in enumerate(zip(eps, a_B_sq, alpha_predicted)):
+    print(f"    mode {k}: epsilon={e:>8.4f}, |a_B|^2={ab2:.6f}, alpha={ap:.6f}")
 
 print()
-print(f"  All gamma_eff values lie in [0, {gamma_0}] = [0, gamma_0]: ", end="")
-print(all(0 <= g <= gamma_0 + 1e-12 for g in gamma_eff_predicted))
+print(f"  All first-order alpha values lie in [0, {gamma_0}] = [0, gamma_0]: ", end="")
+print(all(0 <= a <= gamma_0 + 1e-12 for a in alpha_predicted))
 print()
-print("  Cross-check: do these gamma_eff values appear in the full spectrum?")
-for k, ge in enumerate(gamma_eff_predicted):
-    diffs = np.abs(np.array(unique_alphas) - ge)
-    j = int(np.argmin(diffs))
-    print(f"    mode {k}: gamma_eff={ge:.6f} -> closest alpha={unique_alphas[j]:.8f}, "
-          f"err={diffs[j]:.2e}")
+# The exact rates of these modes: the coherences |1-excitation><0| evolve under
+# -i H_1 - 2 gamma_0 |B><B| (the light charges the excitation at B), matched to
+# the first-order modes by frequency, Im(lambda) = -epsilon.
+M_coh = -1j * H_single.astype(complex) - 2 * gamma_0 * np.diag([1, 0, 0]).astype(complex)
+lam_coh = np.linalg.eigvals(M_coh)
+print("  Cross-check against the exact rates of the same modes:")
+for k, (e, ap) in enumerate(zip(eps, alpha_predicted)):
+    j = int(np.argmin(np.abs(lam_coh.imag + e)))
+    exact = -lam_coh[j].real
+    on_spectrum = np.min(np.abs(np.array(unique_alphas) - exact))
+    print(f"    mode {k}: first order {ap:.6f}, exact {exact:.8f}, "
+          f"relative shift {(exact - ap) / ap:+.2e}, in the full spectrum to {on_spectrum:.1e}")
 
 
 # ============================================================
-# Claim 3: Single-site sigma_x sees only modes in lower half
+# Reading 3: which rates a sigma_x observable sees, site by site
 # ============================================================
 print()
 print("=" * 78)
-print("Claim 3: Single-site sigma_x is blind to modes in upper half")
+print("Reading 3: which rates sigma_x sees, at each site")
 print("=" * 78)
 print()
-print("Compute residue c_k = (vec(A) . r_k) (l_k . vec(A * rho_0))")
-print("for each eigenmode k, where A is the observable and rho_0 the initial state.")
+print("Quantity: C(t) = Tr(A e^{Lt}(A rho_0)), rho_0 = |+><+|_S (x) |0><0|_M (x) |0><0|_B.")
+print("Its weight on an eigenvalue lambda is |vec(A)^+ P_lambda vec(A rho_0)|, with")
+print("P_lambda the spectral projector of the eigenvalue (summed over its eigenvectors,")
+print("so the weight does not depend on the basis chosen inside a degenerate eigenspace).")
 print()
 
-# Initial state: a coherent superposition on S
-# Use rho_0 = |+><+|_S tensor |0><0|_M tensor |0><0|_B
+# Initial state: |+> on S, |0> on M and B
 plus = np.array([1, 1], dtype=complex) / np.sqrt(2)
 zero = np.array([1, 0], dtype=complex)
-rho_S = np.outer(plus, plus.conj())
-rho_M = np.outer(zero, zero.conj())
-rho_B = np.outer(zero, zero.conj())
-rho_0 = kron(rho_S, rho_M, rho_B)
-vec_rho_0 = rho_0.flatten(order='F')
+rho_0 = kron(np.outer(plus, plus.conj()), np.outer(zero, zero.conj()),
+             np.outer(zero, zero.conj()))
+
+# Group the 64 eigenvalues into distinct (complex) eigenvalues. An eigensolver
+# has no exact route; the grouping tolerance sits far above its error
+# (eps * ||L|| ~ 1e-15 here) and far below the smallest gap between distinct
+# eigenvalues, which is printed so that the separation can be read.
+CLUSTER_TOL = 1e-8
+clusters = []
+for k in range(len(eigenvalues)):
+    for c in clusters:
+        if abs(eigenvalues[c[0]] - eigenvalues[k]) < CLUSTER_TOL:
+            c.append(k)
+            break
+    else:
+        clusters.append([k])
+centres = np.array([eigenvalues[c].mean() for c in clusters])
+gaps = [abs(centres[i] - centres[j]) for i in range(len(centres))
+        for j in range(i + 1, len(centres))]
+print(f"  Distinct eigenvalues: {len(clusters)} (smallest gap between them "
+      f"{min(gaps):.2e}, grouping tolerance {CLUSTER_TOL:.0e})")
 
 
-def compute_residues(observable):
-    """Returns array of |c_k| for each eigenmode."""
-    A_rho = observable @ rho_0
+def eigenvalue_weights(observable):
+    """(eigenvalue, weight) for every distinct eigenvalue the observable sees."""
     vec_A = observable.flatten(order='F')
-    vec_A_rho = A_rho.flatten(order='F')
-    # c_k = (vec(A^T) . r_k)(l_k . vec(A*rho_0))
-    # but for our observables A = A^T (Hermitian, real entries), so vec(A^T) = vec(A)
-    # Note: standard inner product in vec form
-    coefs_obs = R.T.conj().T  # right eigenvectors are columns of R, so r_k = R[:,k]
-    cs = np.zeros(R.shape[1], dtype=complex)
-    for k in range(R.shape[1]):
-        r_k = R[:, k]
-        l_k = L_left[k, :]
-        cs[k] = (vec_A.conj() @ r_k) * (l_k @ vec_A_rho)
-    return np.abs(cs)
+    vec_A_rho = (observable @ rho_0).flatten(order='F')
+    out = []
+    for c, lam in zip(clusters, centres):
+        P_vec = R[:, c] @ (L_left[c, :] @ vec_A_rho)
+        out.append((lam, abs(vec_A.conj() @ P_vec)))
+    return out
 
 
-# Observable 1: sigma_x on site S (index 0). Standard dipole-like observable.
-A_sigma_x_S = site_op(X, 0, N)
-res_x_S = compute_residues(A_sigma_x_S)
+# One-body rates: in the Heisenberg picture the operators linear in the
+# Jordan-Wigner fermions (counted from either end) form a space the XX+YY
+# hopping keeps and Z_B = 1 - 2 n_B maps into itself, with generator
+# -i H_1 - 2 gamma_0 |B><B| on the three single-site modes. sigma_x at an end
+# is linear in these fermions, so it can see only these three eigenvalues
+# and their conjugates.
+H_1 = np.array([[0, J_SM, 0], [J_SM, 0, J_MB], [0, J_MB, 0]], dtype=complex)
+M_1 = -1j * H_1 - 2 * gamma_0 * np.diag([0, 0, 1]).astype(complex)
+one_body = np.linalg.eigvals(M_1)
+one_body = np.concatenate([one_body, one_body.conj()])
+print(f"  One-body eigenvalues (and conjugates): rates "
+      f"{np.sort(np.unique(np.round(-one_body.real, 6)))}")
 
-# Observable 2: sigma_x on site B (index 2). Same XY-weight class.
-A_sigma_x_B = site_op(X, 2, N)
-res_x_B = compute_residues(A_sigma_x_B)
+VISIBLE = 1e-10
+observables = [
+    ("sigma_x on S (an end)", site_op(X, 0, N), True),
+    ("sigma_x on M (the middle)", site_op(X, 1, N), False),
+    ("sigma_x on B (an end)", site_op(X, 2, N), True),
+    ("mixed: sigma_x(S) + sigma_x(S)*sigma_x(M)", site_op(X, 0, N) + site_op(X, 0, N) @ site_op(X, 1, N), False),
+]
+results = {}
+for name, A, linear in observables:
+    seen = [(lam, wgt) for lam, wgt in eigenvalue_weights(A) if wgt > VISIBLE]
+    rates = np.array([-lam.real for lam, _ in seen])
+    outside = [lam for lam, _ in seen
+               if np.min(np.abs(one_body - lam)) > CLUSTER_TOL]
+    results[name] = (seen, outside)
+    print()
+    print(f"  {name}: sees {len(seen)} distinct eigenvalues, rates in "
+          f"[{rates.min():.6f}, {rates.max():.6f}]")
+    for r in np.unique(np.round(rates, 6)):
+        w_r = sum(wgt for lam, wgt in seen if abs(-lam.real - r) < 1e-6)
+        side = "above gamma_0" if r > gamma_0 + 1e-9 else "at or below gamma_0"
+        print(f"    rate {r:.6f}  weight {w_r:.6f}  ({side})")
+    print(f"    eigenvalues outside the one-body set: {len(outside)}")
 
-# Observable 3: mixed-weight A = sigma_x(0) + sigma_x(0)*sigma_x(1)
-A_mixed = site_op(X, 0, N) + site_op(X, 0, N) @ site_op(X, 1, N)
-res_mixed = compute_residues(A_mixed)
-
-
-def report_visibility(name, residues, threshold):
-    """Categorize modes as visible or hidden, and locate them on the interval."""
-    print(f"\n  Observable: {name}")
-    print(f"  (visibility threshold: |c_k| > {threshold:.0e})")
-    n_visible = 0
-    n_hidden = 0
-    visible_alphas = []
-    hidden_alphas = []
-    for k in range(len(residues)):
-        a_k = alphas[k]
-        if residues[k] > threshold:
-            n_visible += 1
-            visible_alphas.append(a_k)
-        else:
-            n_hidden += 1
-            hidden_alphas.append(a_k)
-    visible_alphas = np.array(visible_alphas)
-    hidden_alphas = np.array(hidden_alphas)
-    print(f"    Visible modes:  {n_visible:3d}, alpha range "
-          f"[{visible_alphas.min():.6f}, {visible_alphas.max():.6f}]" if n_visible else
-          f"    Visible modes:  {n_visible:3d}")
-    if n_visible:
-        n_lower = int(np.sum(visible_alphas < gamma_0 - 1e-9))
-        n_axis = int(np.sum(np.abs(visible_alphas - gamma_0) < 1e-9))
-        n_upper = int(np.sum(visible_alphas > gamma_0 + 1e-9))
-        print(f"      lower half [0, gamma_0):     {n_lower}")
-        print(f"      on axis    (alpha = gamma_0): {n_axis}")
-        print(f"      upper half (gamma_0, 2gamma]: {n_upper}")
-    print(f"    Hidden  modes:  {n_hidden:3d}")
-    return n_visible, visible_alphas
-
-
+# Gate: the ends see only one-body eigenvalues; the middle site, read through
+# the same check, leaves the set (its string Z_S makes sigma_x(M) nonlinear in
+# the fermions), so the check is able to fail.
+ends_ok = all(len(results[n][1]) == 0 for n, _, lin in observables if lin)
+middle_leaves = len(results["sigma_x on M (the middle)"][1]) > 0
 print()
-print("-" * 78)
-report_visibility("sigma_x on S (single-site, XY-weight 1)", res_x_S, 1e-10)
-report_visibility("sigma_x on B (single-site, XY-weight 1)", res_x_B, 1e-10)
-report_visibility("mixed: sigma_x(0) + sigma_x(0)*sigma_x(1)", res_mixed, 1e-10)
+print(f"  Ends inside the one-body set: {ends_ok}")
+print(f"  Middle site leaves the one-body set: {middle_leaves}")
+assert ends_ok, "sigma_x at an end saw an eigenvalue outside the one-body set"
+assert middle_leaves, "the one-body check did not separate the middle site"
 
 
 # ============================================================
@@ -314,31 +329,17 @@ print(f"  Symmetric around: {(min(unique_alphas)+max(unique_alphas))/2:.6f}")
 print(f"  Max pairing error: {max(pair_errors):.2e}")
 print(f"  Verdict: " + ("CONFIRMED" if max(pair_errors) < 1e-9 else "see above"))
 print()
-print(f"Claim 2 (gamma_eff = gamma_0 * |a_B|^2 in lower half):")
-print(f"  Predicted gamma_eff values: {gamma_eff_predicted}")
+print(f"Claim 2 (alpha = 2*gamma_0 * |a_B|^2, first order, in the lower half):")
+print(f"  First-order alpha values: {alpha_predicted}")
 print(f"  All in [0, gamma_0]: " +
-      str(all(0 <= g <= gamma_0 + 1e-12 for g in gamma_eff_predicted)))
+      str(all(0 <= a <= gamma_0 + 1e-12 for a in alpha_predicted)))
 print()
-print(f"Claim 3 (single-site sigma_x blind to upper half):")
-n_vis_S, alphas_S = (np.sum(res_x_S > 1e-10),
-                    alphas[res_x_S > 1e-10])
-n_in_lower_S = int(np.sum(alphas_S <= gamma_0 + 1e-9))
-n_in_upper_S = int(np.sum(alphas_S > gamma_0 + 1e-9))
-print(f"  sigma_x on S: {n_vis_S} visible modes, "
-      f"{n_in_lower_S} in lower half, {n_in_upper_S} in upper half")
-n_vis_M, alphas_M = (np.sum(res_mixed > 1e-10),
-                    alphas[res_mixed > 1e-10])
-n_in_lower_M = int(np.sum(alphas_M <= gamma_0 + 1e-9))
-n_in_upper_M = int(np.sum(alphas_M > gamma_0 + 1e-9))
-print(f"  mixed-weight: {n_vis_M} visible modes, "
-      f"{n_in_lower_M} in lower half, {n_in_upper_M} in upper half")
-print()
-if n_in_upper_S == 0 and n_in_upper_M > 0:
-    print("  Verdict: CONFIRMED. Single-site observables blind to upper half;")
-    print("  mixed-weight observable reaches both halves. Superselection lies")
-    print("  in the observable, not in the system.")
-elif n_in_upper_S == 0:
-    print("  Verdict: Single-site blind to upper half. Mixed-weight reach unclear.")
-else:
-    print(f"  Verdict: Single-site reaches {n_in_upper_S} upper-half modes.")
-    print("  This contradicts the XY-weight superselection claim - investigate.")
+print("Reading 3 (which rates sigma_x sees):")
+for name, _, _ in observables:
+    seen, outside = results[name]
+    top = max(-lam.real for lam, _ in seen)
+    print(f"  {name}: {len(seen)} distinct eigenvalues, top rate {top:.6f}, "
+          f"{len(outside)} outside the one-body set")
+print("  The ends see only the one-body rates, the top one at the cap mode's graze")
+print("  just above gamma_0; the middle site and the mixed observable reach the")
+print("  upper half.")

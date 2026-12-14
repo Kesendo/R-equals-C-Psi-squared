@@ -8,7 +8,8 @@ Question A from chat 2026-04-16: what happens to the dissipation interval
 The single-site case (commit 89b4482) confirmed:
   - Spectrum palindromically paired with mirror at gamma_0
   - Interval [0, 2*gamma_0] symmetric
-  - Eigenvector formula gamma_eff = gamma_0 * |a_B|^2 in lower half
+  - Eigenvector formula alpha = 2*gamma_0*|a_B|^2 (gamma_eff = gamma_0*|a_B|^2
+    in the Lindblad book), first order
 
 For multi-site: MIRROR_SYMMETRY_PROOF says the spectrum is palindromic
 around Sigma_gamma (sum of per-site dephasing rates). Three sub-probes:
@@ -20,8 +21,9 @@ around Sigma_gamma (sum of per-site dephasing rates). Three sub-probes:
      Verify mirror at (gamma_S + gamma_B), check whether pairing remains exact.
 
   C. Eigenvector formula generalisation: does
-        gamma_eff(mode m) = Sigma_i gamma_i * |a_i^(m)|^2
-     hold for the slowest single-excitation mode in multi-site systems?
+        alpha(mode m) = 2 * Sigma_i gamma_i * |a_i^(m)|^2
+     (gamma_eff = alpha/2 in the Lindblad book) hold, to first order, for the
+     single-excitation modes in multi-site systems?
 
 Date: 2026-04-16
 Authors: Tom and Claude (chat)
@@ -155,7 +157,8 @@ for k_sites_label, sites in [("1 site (B)", [2]),
 # Now the eigenvector formula prediction for symmetric case
 print("  Eigenvector formula prediction (symmetric multi-site):")
 print("    For uniform gamma_i = gamma_0 on all sites in set B:")
-print("    gamma_eff(mode m) = gamma_0 * Sum_{i in B} |a_i^(m)|^2")
+print("    alpha(mode m) = 2 * gamma_0 * Sum_{i in B} |a_i^(m)|^2   (alpha = -Re(lambda);")
+print("    gamma_eff = alpha/2 is the same rate in the Lindblad book)")
 print()
 
 H_single = single_excitation_H(N)
@@ -172,10 +175,10 @@ for k_sites_label, sites in [("1 site (B=site2)", [2]),
     print(f"    {k_sites_label}:")
     for m in range(N):
         a_sq_sum = sum(vecs[s, m]**2 for s in sites)
-        gamma_eff_pred = gamma_0 * a_sq_sum
+        alpha_pred = 2 * gamma_0 * a_sq_sum
         print(f"      mode {m} (eps={eps[m]:+.4f}): "
               f"Sum|a_i|^2 = {a_sq_sum:.6f}, "
-              f"gamma_eff_pred = {gamma_eff_pred:.6f}")
+              f"alpha_pred = {alpha_pred:.6f}")
     print()
 
 
@@ -217,37 +220,43 @@ for label, gamma_dict in asym_configs:
 # Probe C: eigenvector formula generalisation
 # ============================================================
 print("=" * 78)
-print("Probe C: does gamma_eff(m) = Sum_i gamma_i * |a_i^(m)|^2 hold?")
+print("Probe C: does alpha(m) = 2 * Sum_i gamma_i * |a_i^(m)|^2 hold (first order)?")
 print("=" * 78)
 print()
-print("For each asymmetric config, predict gamma_eff for the slowest")
-print("single-excitation mode and compare to the smallest dissipation rate.")
+print("For each asymmetric config, predict alpha for each single-excitation")
+print("mode and compare to the exact rate of the same mode: the coherences")
+print("|1-excitation><0| evolve under -i H_1 - 2 diag(gamma_i), matched to the")
+print("first-order mode by frequency, Im(lambda) = -epsilon.")
 print()
 
-print(f"  {'Configuration':<45} {'mode':>5} {'pred':>10} {'measured':>10} {'err':>9}")
-print("  " + "-" * 82)
+print(f"  {'Configuration':<45} {'mode':>5} {'pred':>10} {'exact':>10} {'rel err':>9} {'in L':>8}")
+print("  " + "-" * 92)
 
+C_rel_errors = []
 for info, gamma_dict in B_results:
     sites = list(gamma_dict.keys())
+    M_coh = -1j * H_single.astype(complex) - 2 * np.diag(
+        [gamma_dict.get(s, 0.0) for s in range(N)]).astype(complex)
+    lam_coh = np.linalg.eigvals(M_coh)
     for m in range(N):
-        gamma_eff_pred = sum(gamma_dict[s] * vecs[s, m]**2 for s in sites)
-        # find closest measured alpha
-        diffs = np.abs(np.array(info['alphas']) - gamma_eff_pred)
-        j = int(np.argmin(diffs))
-        measured = info['alphas'][j]
-        err = abs(measured - gamma_eff_pred)
+        alpha_pred = 2 * sum(gamma_dict[s] * vecs[s, m]**2 for s in sites)
+        j = int(np.argmin(np.abs(lam_coh.imag + eps[m])))
+        exact = -lam_coh[j].real
+        rel = abs(exact - alpha_pred) / exact
+        in_L = np.min(np.abs(np.array(info['alphas']) - exact))
+        C_rel_errors.append(rel)
         print(f"  {info['label']:<45} {m:>5} "
-              f"{gamma_eff_pred:>10.6f} {measured:>10.6f} {err:>9.2e}")
+              f"{alpha_pred:>10.6f} {exact:>10.6f} {rel:>9.2e} {in_L:>8.1e}")
     print()
 
 # Also do this for the symmetric case to confirm degeneracy expectation
-print("  Symmetric case (all gamma_i = gamma_0): gamma_eff_pred should be")
+print("  Symmetric case (all gamma_i = gamma_0): alpha_pred should be")
 print("  same for all modes (because Sum_i |a_i|^2 = 1 over all sites).")
 print()
 sites_all = [0, 1, 2]
 for m in range(N):
-    s = sum(gamma_0 * vecs[s_, m]**2 for s_ in sites_all)
-    print(f"    mode {m}: gamma_eff_pred = {s:.6f}  (== gamma_0 = {gamma_0})")
+    s = 2 * sum(gamma_0 * vecs[s_, m]**2 for s_ in sites_all)
+    print(f"    mode {m}: alpha_pred = {s:.6f}  (== 2*gamma_0 = {2*gamma_0})")
 print()
 print("  Confirms: when dephasing covers all sites uniformly, mode discrimination")
 print("  via the eigenvector formula vanishes. This is the C. elegans / many-window")
@@ -280,19 +289,19 @@ for info, _ in B_results:
           f"({'OK' if pair_ok else 'FAIL'})")
 
 print()
-print("Probe C (eigenvector formula gamma_eff = Sum gamma_i |a_i|^2):")
-print("  Holds when ALL configurations produced (predicted, measured) pairs")
-print("  with err < 1e-6. See table above.")
+print("Probe C (eigenvector formula alpha = 2 Sum gamma_i |a_i|^2, first order):")
+print(f"  Largest relative error against the exact single-excitation rates: "
+      f"{max(C_rel_errors):.2e} (first order in gamma/J, so O((gamma/J)^2) expected).")
 
 print()
 print("Key qualitative findings:")
 print("  1. The mirror axis Sigma_gamma is verified across all configurations")
 print("     (single, symmetric multi-site, asymmetric multi-site).")
 print("  2. The interval [0, 2*Sigma_gamma] holds.")
-print("  3. The eigenvector formula generalises: gamma_eff = Sum_i gamma_i |a_i|^2")
-print("     when gamma_i are unequal across the dephasing sites.")
+print(f"  3. The eigenvector formula alpha = 2 Sum_i gamma_i |a_i|^2 holds to first")
+print(f"     order with unequal gamma_i (largest relative error {max(C_rel_errors):.1e}).")
 print("  4. When all gamma_i are EQUAL across all sites, the formula collapses")
-print("     to gamma_eff = gamma_0 for every mode (no discrimination).")
+print("     to alpha = 2*gamma_0 for every single-excitation mode (no discrimination).")
 print("     This is the algebraic root of the multi-window problem from")
 print("     C. elegans calcium imaging: uniform dephasing destroys mode")
 print("     discrimination, making gamma_0 unextractable from rate variation.")

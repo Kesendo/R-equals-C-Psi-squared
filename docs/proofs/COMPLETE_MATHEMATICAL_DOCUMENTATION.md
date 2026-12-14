@@ -440,7 +440,7 @@ See: [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md),
 [Scaling Curve](../../experiments/dynamics/SCALING_CURVE.md),
 [Optimal QST Encoding](../../experiments/dynamics/OPTIMAL_QST_ENCODING.md),
 [Receiver vs γ-Sacrifice](../../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md);
-main README Section 6 (engineering consequences; the F67 receiver menu is Rule 2 there).
+main README Section 6 (engineering consequences; the bonding-mode receiver menu is Rule 2 there).
 
 ---
 

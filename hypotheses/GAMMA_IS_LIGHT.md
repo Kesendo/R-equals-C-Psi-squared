@@ -275,15 +275,13 @@ still sum to one mountain. Different proper times, one conversion constant,
 agreement carried by structure: that is the role c plays between observers
 in relativity, transposed into the dephased chain.
 
-The honest line stays where April drew it: this is the same algebraic role,
-not the same physical constant, and the reading lives at this document's
-tier (and so does its sharpening, [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md),
+The honest line: this is the same algebraic role, not the same physical
+constant, and the reading lives at this document's tier (and so does its
+sharpening, [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md),
 γ₀ as a framework constant analogous to c with inner γ as γ₀ selectively exposed).
-What changed is the foundation under the reading: in April the parallel
-stood on K = γt and an incompleteness proof; today it also stands on an
-exact per-mode rate identity, a test-pinned invariance of the clock face,
-and a derived pairwise symmetry of the painters. The parallel did not move.
-The ground under it turned to stone.
+The parallel stands on K = γt and an incompleteness proof, and on an exact
+per-mode rate identity, a test-pinned invariance of the clock face, and a
+derived pairwise symmetry of the painters.
 
 
 ---

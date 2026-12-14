@@ -10,7 +10,7 @@
 
 ## What this run tests
 
-Five F67 bonding-mode receivers on the same N=5 hardware path, in one job-set. The K-partnership theorem ([the K-partnership proof](../../docs/proofs/PROOF_K_PARTNERSHIP.md)) says that for bipartite NN-hopping H with real hopping in the single-excitation sector, bonding:k and bonding:(N+1-k) produce pointwise-identical mirror-pair |·|²-observables. F67's receiver menu of N entries folds to ⌈N/2⌉ classes:
+Five bonding-mode receivers (F65's modes) on the same N=5 hardware path, in one job-set. The K-partnership theorem ([the K-partnership proof](../../docs/proofs/PROOF_K_PARTNERSHIP.md)) says that for bipartite NN-hopping H with real hopping in the single-excitation sector, bonding:k and bonding:(N+1-k) produce pointwise-identical mirror-pair |·|²-observables. The bonding-mode receiver menu of N entries folds to ⌈N/2⌉ classes:
 
 - (bonding:1, bonding:5), (bonding:2, bonding:4), bonding:3 (self-partner) for N=5.
 
@@ -100,5 +100,5 @@ Result file: `data/ibm_k_partnership_april2026/k_partnership_marrakesh_20260425_
 - [`docs/proofs/PROOF_K_PARTNERSHIP.md`](../../docs/proofs/PROOF_K_PARTNERSHIP.md): the formal theorem with four robustness tests.
 - [Noise is not the enemy](../gamma/GAMMA_AS_SIGNAL.md): γ-profile as readable channel via spatial-sum modes.
 - [CMRR break under non-uniform γ₀](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md): non-uniform γ_l breaks the (vac, S_1)-coherence selection rule, modal-selective.
-- [F65](../../docs/ANALYTICAL_FORMULAS.md), [F67](../../docs/ANALYTICAL_FORMULAS.md): bonding-mode amplitudes and receiver menu.
+- [F65](../../docs/ANALYTICAL_FORMULAS.md): bonding-mode amplitudes, the modes of the receiver menu.
 - External pipeline: `D:\Entwicklung\Projekte\.NET Projekte\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography\`.

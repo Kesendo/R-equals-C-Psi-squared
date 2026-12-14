@@ -32,9 +32,9 @@ public class F64CavityModeExposurePi2InheritanceTests
     [InlineData(0.05, 0.5, 0.025)]
     [InlineData(1.0, 0.25, 0.25)]
     [InlineData(0.1, 0.0, 0.0)]    // zero amplitude → no decoherence
-    public void LorentzianHalfWidth_EqualsGammaTimesABSquared(double gammaB, double aBSquared, double expected)
+    public void EffectiveDephasingRate_EqualsGammaTimesABSquared(double gammaB, double aBSquared, double expected)
     {
-        Assert.Equal(expected, BuildClaim().LorentzianHalfWidth(gammaB, aBSquared), precision: 14);
+        Assert.Equal(expected, BuildClaim().EffectiveDephasingRate(gammaB, aBSquared), precision: 14);
     }
 
     [Theory]
@@ -94,17 +94,17 @@ public class F64CavityModeExposurePi2InheritanceTests
     }
 
     [Fact]
-    public void LorentzianHalfWidth_NegativeGamma_Throws()
+    public void EffectiveDephasingRate_NegativeGamma_Throws()
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().LorentzianHalfWidth(-0.05, 0.5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().EffectiveDephasingRate(-0.05, 0.5));
     }
 
     [Fact]
-    public void LorentzianHalfWidth_OutOfRangeAmplitude_Throws()
+    public void EffectiveDephasingRate_OutOfRangeAmplitude_Throws()
     {
         // |a_B|² ∈ [0, 1] (probability).
-        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().LorentzianHalfWidth(0.05, -0.1));
-        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().LorentzianHalfWidth(0.05, 1.5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().EffectiveDephasingRate(0.05, -0.1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BuildClaim().EffectiveDephasingRate(0.05, 1.5));
     }
 
     [Fact]

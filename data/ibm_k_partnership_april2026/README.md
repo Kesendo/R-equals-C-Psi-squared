@@ -14,7 +14,7 @@ Raw data from a five-receiver K-partnership cross-validation on IBM Marrakesh
 
 - **Backend:** ibm_marrakesh (Heron r2). Kingston was down at run time.
 - **Date:** 2026-04-25, 14:09 UTC
-- **Protocol:** uniform J=1, t=0.8, 3 Trotter steps, **XX+YY hopping only** (no ZZ; the K-symmetric subset of XXZ for the single-excitation sector). Five F67 bonding-mode receivers (k = 1..5). 9 Pauli bases × 8192 shots, 2-qubit state tomography on (qubit 48, qubit 58).
+- **Protocol:** uniform J=1, t=0.8, 3 Trotter steps, **XX+YY hopping only** (no ZZ; the K-symmetric subset of XXZ for the single-excitation sector). Five bonding-mode receivers (F65's modes, k = 1..5). 9 Pauli bases × 8192 shots, 2-qubit state tomography on (qubit 48, qubit 58).
 - **Path:** [48, 49, 50, 51, 58], top-rated 5-qubit linear path on Marrakesh by `rank_paths` (score 185.3).
 - **Wall-clock:** ~5 minutes QPU + queue.
 - **Calibration:** `ClaudeTasks/IBM_R2_calibration_ibm_marrakesh/ibm_marrakesh_calibrations_2026-04-25T11_28_00Z.csv`

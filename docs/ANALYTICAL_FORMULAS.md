@@ -2498,13 +2498,13 @@ bit_b-homogeneous c) uses Π² = +1 on the dissipator, hence no Π +i / −i con
 
 For an N-qubit chain with XX+YY coupling and Z-dephasing only on the outermost site B at rate γ_B, the effective dephasing rate of the slowest eigenmode contributing to inner-site S coherence is:
 
-    γ_eff = γ_B · |a_B|²        (decoherence rate, Lorentzian half-width)
+    γ_eff = γ_B · |a_B|²        (effective dephasing rate, the γ of the Lindblad term γ(ZρZ − ρ))
 
 equivalently in Liouvillian-eigenvalue units:
 
-    α = 2γ_B · |a_B|²           (Liouvillian decay constant, α = -Re(λ))
+    α = 2γ_B · |a_B|²           (Liouvillian decay constant, α = -Re(λ), the coherence's decay rate)
 
-where a_B is the B-site amplitude of the single-excitation Hamiltonian eigenvector. The factor of 2 between the two forms is the standard QM convention: ρ_{ij}(t) ∝ exp(-γ_eff·t) corresponds to a Liouvillian eigenvalue λ = -2γ_eff. Both express the same content; choose the convention that fits the surrounding context. This is the Absorption Theorem (F1/AT) applied to the single-excitation sector: α = 2γ_B · ⟨n_XY⟩_B. The identity α = 2γ_B · ⟨n_XY⟩_B holds to machine precision ([`factor_two_clarification.py`](../simulations/spectral/factor_two_clarification.py)); the second step ⟨n_XY⟩_B = |a_B|² with a_B read off the *Hamiltonian* eigenvector is first-order in γ_B/J (see F65, "Perturbative nature": the relative full-Liouvillian rate shift is O((γ_B/J)²), equivalently the absolute shift is O(γ_B³/J²)). The exact form at any γ_B replaces the H-eigenvector by the eigenvector of the coherence-sector Liouvillian itself: −Re(λ_k) = 2γ_B·|v_k(B)|² with v_k the L_coh eigenvector, mode by mode, max relative error 6.2·10⁻¹³ across chain, ring, star (hub and leaf), Y-junction, and K₅ at the swept γ_B = 0.01 (the identity itself is algebraic in γ_B) ([EQ-015 closure](../review/EMERGING_QUESTIONS.md#eq-015)). Two objects share the name a_B; the perturbative one is the H-eigenvector reading.
+where a_B is the B-site amplitude of the single-excitation Hamiltonian eigenvector. The factor of 2 between the two forms is the two books of the rate: under γ(ZρZ − ρ) a fully exposed coherence decays as exp(−2γ·t), so γ_eff is the mode's rate in the Lindblad book (the glossary's γ = 1/(2T₂)) and its coherence decays as ρ_{ij}(t) ∝ exp(−α·t), λ = −2γ_eff; α, the mode's 1/T₂, is also the half-width of the mode's Lorentzian line. Both express the same content; choose the convention that fits the surrounding context. This is the Absorption Theorem (F1/AT) applied to the single-excitation sector: α = 2γ_B · ⟨n_XY⟩_B. The identity α = 2γ_B · ⟨n_XY⟩_B holds to machine precision ([`factor_two_clarification.py`](../simulations/spectral/factor_two_clarification.py)); the second step ⟨n_XY⟩_B = |a_B|² with a_B read off the *Hamiltonian* eigenvector is first-order in γ_B/J (see F65, "Perturbative nature": the relative full-Liouvillian rate shift is O((γ_B/J)²), equivalently the absolute shift is O(γ_B³/J²)). The exact form at any γ_B replaces the H-eigenvector by the eigenvector of the coherence-sector Liouvillian itself: −Re(λ_k) = 2γ_B·|v_k(B)|² with v_k the L_coh eigenvector, mode by mode, max relative error 6.2·10⁻¹³ across chain, ring, star (hub and leaf), Y-junction, and K₅ at the swept γ_B = 0.01 (the identity itself is algebraic in γ_B) ([EQ-015 closure](../review/EMERGING_QUESTIONS.md#eq-015)). Two objects share the name a_B; the perturbative one is the H-eigenvector reading.
 
 γ_B appears as a constant prefactor. It is not diminished by intervening sites.
 
@@ -3039,7 +3039,7 @@ Agreement to within 0.5% across all tested (N, k). Difference between "pure-deph
 
 **Why Heisenberg mixing is negligible.** At t = 0+, the commutator \[H, ρ_0\] = \[H^(1), |ψ_k⟩⟨ψ_k|\] is off-diagonal in the ψ_k mode basis (the diagonal part is the unitary phase that doesn't affect MM). The off-diagonal mixing couples ψ_k to same-parity partners ψ_l via V_{lk} = (16J/(N+1)) sin(πk/(N+1)) sin(πl/(N+1)). Under mixing for small t, ψ_k "leaks" amplitude symmetrically into all ψ_l. Because MM depends only on diagonal pair populations (and specific pair coherences that dephase), and bonding modes with the same mirror-symmetry (k and N+1-k, etc.) have identical pair populations, the leakage does NOT change pair populations to first order; it only redistributes the mode occupation. Hence first-order Heisenberg-mixing has no effect on MM. Second-order (rate V²t²) is small because V/γ₀ ~ 10 but γ₀·t ~ 0.005 at the C# first-sample, making Heisenberg relative contribution (V·t)²/(4γ₀·t) ~ (V²·t)/(4γ₀) which is (16/7²) · 0.005 = 0.002 at N=7. Hence the mixing correction is ≲ 0.5% throughout the tested regime.
 
-**Implication: the 0.93 envelope is the γ₀ signature, not a hidden constant.** The value 0.93 is a direct consequence of the choice γ₀·t = 0.005 at the first measurement. If γ₀ changes (at fixed t grid), the envelope changes: at (N, k) = (5, 2), γ₀ = 0.025 gives ratio 0.964; γ₀ = 0.10 gives ratio 0.888 *(companion values recomputed 2026-07-04 from the closed form in the same correction pass as the table above; the earlier prose said ≈ 0.965 / ≈ 0.868)*.
+**Implication: the 0.93 envelope is the γ₀ signature, not a hidden constant.** The value 0.93 is a direct consequence of the choice γ₀·t = 0.005 at the first measurement. If γ₀ changes (at fixed t grid), the envelope changes: at (N, k) = (5, 2), γ₀ = 0.025 gives ratio 0.964; γ₀ = 0.10 gives ratio 0.888.
 
 **Valid for:** bonding:k initial states on uniform-J open Heisenberg chains with uniform Z-dephasing, short γ₀·t such that V²t²/γ₀t is small. Breaks for ratios γ₀/J comparable to 1 (outside the weak-dephasing regime) or t such that γ₀·t ≳ 1 (full decoherence).
 **Verified:** Against the full Lindblad single-excitation-sector simulation for N = 5..13, k = 1..5. Sim/analytic ratio within 0.5%.
@@ -3537,13 +3537,13 @@ The c=3 Endpoint Q_peak reads 2.584 and 2.583 at N=7 and 8; the c=3 Interior val
 
     γ₀ ≈ J* / Q_peak(c, N, bond_class)
 
-Lookup the per-block Q_peak for the chromaticity and chain length of interest from the empirical table above (per-block: 1.6 for c=3, 1.8 for c≥4 within Q_SCALE convention). This converts the "γ₀ is a framework constant" hypothesis ([Primordial Gamma as Framework Constant](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)) into a c-specific shape prediction, testable on any hardware that can resolve the peak. The c=4 and c=5 blocks are the strongest probes: abs(K_CC_pr)_peak is roughly 3× the c=2 signal, and the per-block Q_peak is stable at ~1.8.
+Lookup the per-block Q_peak for the chromaticity and chain length of interest from the empirical table above (per-block: 1.6 for c=3, 1.8 for c≥4 within Q_SCALE convention). This reads a uniform rate's value from a c-specific shape prediction, testable on any hardware that can resolve the peak; the peak sits at one Q for every uniform rate, so it does not test the reading that γ₀ is a framework constant ([Primordial Gamma as Framework Constant](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)). The c=4 and c=5 blocks are the strongest probes: abs(K_CC_pr)_peak is roughly 3× the c=2 signal, and the per-block Q_peak is stable at ~1.8.
 
 **Valid for:** XY or Heisenberg chain, uniform J and γ₀, blocks with c ≥ 3, any N where the block fits in memory.
 **Breaks for:** non-uniform J or γ₀; c = 2 (finite-size wobble); higher-c chains require larger memory (block-L dim 15876 at c=5 N=9, dim 213444 at c=6 N=11, infeasible at 128 GB).
 **Verified (per-block, Q_SCALE):** Q_peak(c=3) = 1.6 stable across N = 5, 6, 7, 8, 9. Q_peak(c=4) = 1.8 stable across N = 7, 8, 9. Q_peak(c=5) = 1.8 at N = 9 (commit 4612468).
 **Verified (per-bond, fine-grid):** values in the per-bond table above. Endpoint and Interior trends with (c, N) shown but no closed-form identified.
-**Replaces:** ad-hoc γ₀ measurement attempts (EQ-017 closed inconclusive: idle Ramsey data cannot probe chain modes, and its chain test on hardware was swamped by device noise).
+**Replaces:** ad-hoc γ₀ measurement attempts (EQ-017 closed inconclusive: idle Ramsey data cannot probe chain modes, and its chain test on hardware read neither prediction).
 
 #### F86a. EP mechanism: Q_EP = 2/g_eff, t_peak = 1/(4γ₀) \[Tier 1 derived\]
 

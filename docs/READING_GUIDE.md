@@ -236,7 +236,7 @@ with this?", this is your path.
 7. [Receiver vs γ-Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) +
    [IBM Receiver Engineering](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md):
    The 2026 successor. Choose the receiver state (an alternating bit
-   pattern, or a bonding mode from the F67 menu) instead of shaping the
+   pattern, or a bonding mode (F65)) instead of shaping the
    noise: 11.5× over the best noise-shaping at N = 5 in simulation. On
    the end-to-end readout the bonding modes' lead over the alternating
    bits grows with N, 1.39× at N = 5 to 4.59× at N = 13, and on
