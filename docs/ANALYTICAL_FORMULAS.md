@@ -11650,7 +11650,7 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   constant plus one eigenvalue of each 2 × 2, and the free induction decay is a
   sum over the nuclei of products.
 - *Equal splittings:* the lemma holds, brightness moves by satellite spin
-  diffusion, and for identical rates the ladder is exact on K_m, the largest L-invariant subspace
+  diffusion, and for identical rates, each pair's two jumps at one rate, the ladder is exact on K_m, the largest L-invariant subspace
   inside the cells with m bright nuclei (dimensions exact over ℚ(i) at two
   nuclei at the verifier's parameters, upper bounds from GF(p) ranks at two primes
   at three); at J₀ = 0 the whole spectrum is
@@ -11662,10 +11662,10 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   candidate centre, breaks exactly at every length (F158). The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
-  any graph); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
+  any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
   offsets per nucleus included (proved: only H₃ carries the two-bright cells
   into the one-bright ones, and there H₃x and xH₃ lie on different cells, so
-  [H₃, x] = 0 forces both to vanish); with identical rates, one offset and an
+  [H₃, x] = 0 forces both to vanish); with identical rates, each pair's two jumps at one rate, one offset and an
   equal splitting, U₁ = K₁ at every parameter off a proper algebraic set, both
   spaces written down (proved; E₂ = (Z₁ + Z₃)·(X₂X₄ + Y₂Y₄), E₁ the order ±5
   block and four order ±4 differences). The set contains d = 0, and on the
@@ -11681,7 +11681,7 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   codimension one, read over GF(p) as evidence, not proved
   ([`sodium_chain_exceptional_set.py`](../simulations/sodium_chain_exceptional_set.py)),
   are J₁ = 0, J₂ = 0, 2q = d, 2q = 3d and 28(q − d)² = 25d², with U_m = K_m read
-  at one random point of each and of their intersections outside q = d; under this coupling K₀ is palindromic about −s₀ at no
+  at one random point of each and of their intersections outside q = d; under this coupling, each pair's two jumps at one rate, K₀ is palindromic about −s₀ at no
   length when J₁, J₂ > 0 and d ≠ 0 (proved: the identity's partner at −2s₀ could only be Q, and Q is no
   eigenvector since [H, Q] ≠ 0).
 - *The top coherence orders* (any number of nuclei, any graph, the couplings
@@ -11741,10 +11741,22 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   pairs about −s_B, λ ↦ −λ − 2s_B, s_B taken with each jump pair at the mean of its rates, the ladder at any
   rates, and where H also keeps the coherence order every piece of one order and one
   bright set pairs too (one common offset ω added there moves each piece's centre to −s_B − iωp, p the piece's coherence order, and at the points read,
-  with splittings and an Ising coupling, at unequal rates costs the whole parts their centre −s_B). For an H that commutes with Q and every
+  with splittings and an Ising coupling, at unequal rates costs the whole parts their centre −s_B, the pairing of their frequencies, while under Z strings on one or two bits their real parts keep it). For an H that commutes with Q and every
   ZZ_k and is odd under the flip and the transpose together, F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives
   −L(−J₀; H)† − c: the parts pair as well, and where H keeps the coherence order each piece keeps
-  the parent page's form λ ↦ −λ̄ − 2s_B. The relaxation still keeps every bit's
+  the parent page's form λ ↦ −λ̄ − 2s_B. Turns Θ about Z on single bits multiply every jump by a phase and
+  widen both classes, to Θ·F·H·F·Θ† = H and Θ†·F·Hᵀ·F·Θ = −H, F137's two conditions for spins ½ (on a Pauli
+  string with n_Y letters Y and n_Z letters Z, F acts by (−1)^(n_Y + n_Z) and F after the transpose by
+  (−1)^(n_Z), F118's 𝓕 and 𝓕D). Under the full coupling, whose √3 strings H₃ break [H, Q] = 0, S_XY says
+  nothing about K_m; where the rest of H is even under F it carries U_m onto Û_m, the largest subspace of the
+  operators x with H₃x = 0 = xH₃ and the m-bright cells that L† keeps, spec L|U_m = −spec L†|Û_m − 2s_m (one J₀
+  on every nucleus). The flip restricted to one total magnetic number M, F_M, lies on the letter cube's far
+  edge (every bit in a coherence letter), where the dissipator is −s₀ at any rates; for an H that keeps M and is
+  even under F it is an eigenoperator of L and of L† at −s₀, the shape of F22's X^⊗N·P_k. At two nuclei,
+  identical, under the full coupling at zero splitting and offset, at the two points read with every pair's rates apart, K₀ is the
+  seven F_M and K₁ the one-hole block and its adjoint with E₁'s four differences of order ±4; at a temperature,
+  r₊₂/r₋₂ = (r₊₁/r₋₁)², the thermal state joins K₀ with eigenvalue 0, and K₀ does not pair (read at two
+  temperatures). The relaxation still keeps every bit's
   coherence order, and under Z strings on one or two bits the Kronecker sum holds with an arrow
   3(r₊q − r₋q) in each population bit's 2 × 2, the square of its eigenvalues' half difference gaining −3i·c_b·(r₊q − r₋q):
   where a conditional shift meets an arrow, that 2 × 2 loses its exceptional point, and its two
@@ -11825,7 +11837,8 @@ law of `TwoByTwoExceptionalPointClaim`, and spins ½), both also at unequal up a
 rates (the one-bit form at one to three nuclei with the real part of each block's mean eigenvalue on its
 rung, the hole on three graphs), and
 `SodiumUnequalRatesWitness` (the map at unequal rates on every cell at one and two nuclei: the
-price, the exchanged form through S, and S_XY with the offsets reversed); the root gates the
+price, the exchanged form through S, S_XY with the offsets reversed, and the transpose after S_XY
+with H kept for Z strings of odd length); the root gates the
 first two children's builders against the root's generator,
 entry by entry after a diagonal similarity: `SodiumTopOrdersWitness`'s at the Ising coupling, both truncations and the
 full coupling, `SodiumIsingChainWitness`'s, from Z strings, at the Ising coupling. Gated by
@@ -11845,7 +11858,7 @@ a chain of a thousand nuclei, are in the scripts alone); unequal up and down rat
 [`sodium_chain_unequal_rates.py`](../simulations/sodium_chain_unequal_rates.py) (exact,
 from the spin matrices and the letters it checks against them: the price, S_IZ, the exchanged
 form through S, and S_XY, the spectra by order and bright set at one and two nuclei, the transpose
-after S_XY on an H with F·Hᵀ·F = −H, real and not, the page's
+after S_XY on an H with F·Hᵀ·F = −H, real and not, the turns about Z, the F_M, the order ±4 differences and the thermal state, and modulo two primes U_m against Û_m and the dimensions, the page's
 form on pieces and whole parts with controls odd under F, the parent's form within one order
 against its sufficient condition, the factorizations with their controls, the 2 × 2 symbolically and Foss-Feig
 et al.'s Φ).
@@ -11899,7 +11912,8 @@ signal in time against half the 4/5 longitudinal rate);
 K_m for equal splittings beyond three nuclei, and for opposite splittings; at three nuclei whether the kernel of the √3 coupling
 carries the pairing on all of K₁ (it does on the cells of order ±8); the block
 of order 3n − 2; the top orders at other spins; at unequal up and down rates the
-sharp subspaces, the block of order 3n − 2, a shared gradient and the free induction decay;
+block of order 3n − 2, a shared gradient, the free induction decay, the sharp subspaces under the equal-splitting
+truncation and, under the full coupling, at other rates, with a splitting or an offset, for nuclei that differ and at three nuclei, and whether a real H that couples the nuclei and meets neither widened condition keeps the ladder;
 whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.

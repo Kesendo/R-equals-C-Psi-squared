@@ -3,11 +3,12 @@ exchanged rates.
 
 n spin-3/2 nuclei in Souza et al.'s labelling (|3/2>, |1/2>, |-1/2>, |-3/2> = |00>, |01>, |10>, |11>) relax by the
 quadrupolar generator with every jump at a rate of its own, drawn at random (a pair may land equal; every check reads at
-least one unequal pair): sum_m r_m D[T_2m], r_+q and r_-q the rates of the raising and
+least one unequal pair) or fixed where a part names them (Parts 5d and 8; Part 8 also at equal rates, as the anchor):
+sum_m r_m D[T_2m], r_+q and r_-q the rates of the raising and
 the lowering jump of the pair q = 1, 2 (equal rates r_+q = r_-q = J_q are the rest of the page), J0 for T_20, all per
 nucleus; H of Z strings on one or two bits (offsets, splittings, Ising couplings) or the equal-splitting truncation's
-satellite flip-flop, and in single parts the terms they name (an imaginary string, a three-bit Z string, an XX, the central
-flip-flop, the full coupling's flip-flop, spins 1/2).
+satellite flip-flop, and in single parts the terms they name (an imaginary string, a three-bit Z string, an XX, strings
+with XX and YY on one nucleus, the central flip-flop, the full coupling's flip-flop, the full secular coupling, spins 1/2).
 
 Part 1, the letters (exact, sympy, from the spin matrices): T_2,+-1 = -+sqrt3 Z (x) s+-, T_2,+-2 = sqrt3 s+- (x) 1,
 T_20 = (3/sqrt6) ZZ, with s+ = |0><1|, s- = |1><0| on one bit; K = sum r_m T_2m^dag T_2m, each ladder's
@@ -40,10 +41,18 @@ offsets per nucleus and one common offset, each odd under F and added to splitti
 parts pairing at equal rates), beside offsets and lone Z terms alone, whose parts pair; and for a real H all of whose terms are
 odd under F (offsets, lone Z terms, the three-bit string ZI ZZ) the transpose after S_XY, -L(-J0; H)^dagger - c, with every
 part paired, every piece keeping the parent page's form and the page's form on no piece off order 0, and for an H with
-F H^T F = -H that is not real (3 YX ZI on top of offsets and lone Z terms) the same identity and parts (control: the real one
-with splittings and an Ising coupling). Part 5c: a whole bright-set part needs no kept coherence
+F H^T F = -H that is not diagonal, one real (9 XX ZI) and one not (3 YX ZI), each on top of offsets and lone Z terms, the same
+identity and parts (control: the real diagonal one with splittings and an Ising coupling). Part 5c: a whole bright-set part needs no kept coherence
 order (an XX on one nucleus's two bits, even under F: every part closed and palindromic, the pieces not closed), and with an H
 that is not real (3 YX ZI on top, even under F) every part still palindromic.
+Part 5d, turns about Z on single bits (exact): on every string of four letters F P F = (-1)^(nY + nZ) P and
+F P^T F = (-1)^nZ P; a turn about Z on either bit of a nucleus multiplies each of its five jumps by a phase (exact, a
+quarter turn and the turn by (3 + 4i)/5); at two nuclei with every pair's two rates apart, 13 ZZII + 9 XXZI + 6 ZIZI pairs
+part by part through a turn by pi (Z) on bit 0 or on bit 1 after S_XY (not without one), 5 ZIII + 9 XXZZ + 3 ZIZZ through the
+transpose after it, and 3 (XXZI - YYZI) + 5 (XXII + YYII) + 2 ZIII through the transpose after quarter turns of opposite
+sense on bits 0 and 1, which no turn by pi serves; controls: 5 ZIII added to the first, 2 ZZII to the second, where no turn
+by pi serves and parts miss -s_B; and 3 ZZII + 5 (2 IIZI + IIIZ), nuclei uncoupled, each in a class of its own, which pairs
+though no turn by pi serves either element, and misses with the Ising coupling added.
 Part 6, the factorizations (exact): (a) Z strings: every block of fixed bit letters is invariant and a constant plus one
 2 x 2 per bit in a population letter, its heights 3(r_+q + r_-q), its arrow 3(r_+q - r_-q) from the letter that costs
 nothing into the one that costs, its conditional shift symmetric; one to three nuclei, control the central flip-flop; (b) one hole:
@@ -61,8 +70,21 @@ point moved to kappa = +-3 sqrt(r_+1 r_-1) + (3i/2)(r_-1 - r_+1) and, where it w
 two rates, delta^2 = -9i rbar (r_+1 - r_-1) exactly; and Foss-Feig,
 Hazzard, Bollinger and Rey's factor Phi at two flip rates (arXiv:1209.5795 v2, the line before its Eq. 9; Eq. 10 in
 Phys. Rev. A 87, 042101) is the (I, I) entry of the propagator of one spin-1/2 bit's 2 x 2 with the arrow, from their own generator (its Taylor coefficients to t^6, exactly).
+Part 8, the sharp subspaces (two nuclei, the full coupling at zero splitting from sodium_chain_mirrors.py's dictionary):
+H3, the sqrt3 strings, even under F and anticommuting with Q, so S_XY keeps V (H3 x = 0 = x H3) and every bright set and,
+L being L_r on V, carries U_m onto Uhat_m, the largest subspace of V and the m-bright cells that L^dagger keeps,
+spec L|U_m = -spec L^dagger|Uhat_m - 2 s_m (over two primes); exactly, with rates per nucleus and direction, the seven F_M
+(the flip restricted to one total magnetic number M, on the far edge) eigenoperators of L and of L^dagger at -s0, five of
+them in V; at equal rates and at two points with every pair's two rates apart, identical nuclei: the eight cells of order +-5
+closed and in V and the order +4 differences TQ sat - sat TQ and their order -4 adjoints invariant and in V with trace
+-2 s1 (exact), and every piece of L keeping them, each jump on both nuclei at once, so at any rates, the dimensions of U_m, Uhat_m, K_m and Khat_m over two primes, the
+identity in Khat_0 and (at equal rates only) in K_0, and at the two points apart L + s0 vanishing on K_0, so that the
+lower bounds meet the dimensions; the F_M at an offset, under L and under L^dagger at conjugate values; the order -4
+differences, the adjoints of the +4 ones; at two temperatures, r_+2/r_-2 = (r_+1/r_-1)^2, the thermal state in the kernel of L, K_0 the seven F_M and it,
+not palindromic; control: offsets on, odd under F, the relation failing on U_1 over both primes at unequal rates and
+holding at equal ones.
 
-  python simulations/sodium_chain_unequal_rates.py        (about half a minute)
+  python simulations/sodium_chain_unequal_rates.py        (under a minute)
 """
 import itertools, random, sys
 import numpy as np
@@ -511,6 +533,10 @@ def part4_5():
             ident, pm, _, _, _ = read_odd(Hyx)
             check(f"n = 2, an H with F H^T F = -H that is not real (offsets, lone Z terms, 3 YX ZI): the transpose after S_XY gives -L(-J0; H)^dagger - c ({ident}), {pm} of {len(parts)} parts miss -s_B",
                   ident and pm == 0)
+            Hxx = Ho + 9 * np.kron(np.kron(Xp_, Xp_), np.kron(np.diag([1., -1.]), np.eye(2)))   # real, not diagonal, one Z letter
+            ident, pm, _, _, _ = read_odd(Hxx)
+            check(f"n = 2, a real H with F H^T F = -H that is not diagonal (offsets, lone Z terms, 9 XX ZI): the transpose after S_XY gives -L(-J0; H)^dagger - c ({ident}), {pm} of {len(parts)} parts miss -s_B",
+                  ident and pm == 0)
             Hmix = Hodd + sum((3 + 4 * k) * site(U0, k, n) for k in range(n)) + 2 * site(IZ2, 0, n) @ site(IZ2, 1, n)
             ident, pm, pl, tot, _ = read_odd(Hmix)
             check(f"n = 2, control, terms of both kinds (the same with splittings and an Ising coupling): the identity {ident}, {pm} of {len(parts)} parts miss -s_B, {pl} of {tot} pieces lose the parent's form",
@@ -815,8 +841,285 @@ def part7():
           all(sp.simplify(lhs.coeff(tt, k) - rhs.coeff(tt, k)) == 0 for k in range(order)))
 
 
+def part5d():
+    print("Part 5d. Turns about Z on single bits widen both classes")
+    n = 2; d = 16
+    P1 = {'I': np.eye(2), 'X': np.array([[0, 1], [1, 0.]]), 'Y': np.array([[0, -1j], [1j, 0]]), 'Z': np.diag([1., -1.])}
+    def ps(word):
+        out = np.eye(1)
+        for ch in word: out = np.kron(out, P1[ch])
+        return out
+    # on the letters: F P F = (-1)^(nY + nZ) P and F P^T F = (-1)^nZ P for every Pauli string on four bits
+    F4 = ps('XXXX'); ok_f = ok_t = True
+    for w in itertools.product('IXYZ', repeat=4):
+        w = ''.join(w); P = ps(w); nY, nZ = w.count('Y'), w.count('Z')
+        ok_f &= np.array_equal(F4 @ P @ F4, (-1) ** (nY + nZ) * P)
+        ok_t &= np.array_equal(F4 @ P.T @ F4, (-1) ** nZ * P)
+    check("on all 256 strings of four letters, F P F = (-1)^(nY + nZ) P and F P^T F = (-1)^nZ P", ok_f and ok_t)
+    # a turn about Z on a bit multiplies every jump by a phase: diag(1, z) on the bit, |z| = 1, z = i and z = (3 + 4i)/5,
+    # read exactly: B = phase A as matrices, the phase of modulus 1
+    ok_ph = True
+    for z in (sp.I, (3 + 4 * sp.I) / 5):
+        for b in range(2):
+            g = sp.diag(1, z)
+            Ub = sp.kronecker_product(g if b == 0 else sp.eye(2), g if b == 1 else sp.eye(2))
+            for q in (1, -1, 2, -2):
+                A = sp.Matrix(U[q].astype(int)); B = sp.simplify(Ub * A * Ub.H)
+                i0 = next(k for k in range(16) if A[k] != 0)
+                ph = sp.simplify(B[i0] / A[i0])
+                ok_ph &= sp.simplify(B - ph * A) == sp.zeros(4, 4) and sp.simplify(ph * sp.conjugate(ph)) == 1
+            ok_ph &= sp.simplify(Ub * sp.Matrix(U0.astype(int)) * Ub.H - sp.Matrix(U0.astype(int))) == sp.zeros(4, 4)
+    check("a turn about Z on either bit of a nucleus multiplies each of its five jumps by a phase of modulus 1 (exact, at z = i and z = (3 + 4i)/5)", ok_ph)
+    rates = [{0: 4, 1: 6, -1: 2, 2: 10, -2: 4}, {0: 2, 1: 2, -1: 8, 2: 6, -2: 12}]
+    cc = 3 * sum(rates[k][q] for k in range(n) for q in (1, -1, 2, -2))
+    Q4 = ps('ZZZZ'); SXY = np.kron(ps('XXXX'), ps('YYYY').T)
+    Tm = np.zeros((d * d, d * d))
+    for a in range(d):
+        for b in range(d): Tm[b * d + a, a * d + b] = 1
+    halves = {'no turn': 'IIII', 'the turn by pi on bit 0': 'ZIII', 'on bit 1': 'IZII', 'on bits 0 and 1': 'ZZII'}
+    parts = {}
+    for (P, B), cells in order_and_bright(n).items(): parts.setdefault(B, []).extend(cells)
+    def read(H, transposed):
+        assert all(np.array_equal(H @ M, M @ H) for M in (Q4, ps('ZZII'), ps('IIZZ')))
+        Lx = comm(H) + dissipator(n, rates); tx = comm(H) + dissipator(n, rates, j0sign=-1)
+        ok = {}
+        for name, w in halves.items():
+            V = ps(w); E = np.kron(V, V) @ SXY
+            if transposed: E = Tm @ E
+            ok[name] = exact_zero(E @ Lx @ np.linalg.inv(E) + tx.conj().T + cc * np.eye(d * d))
+        miss = 0
+        for B, cells in parts.items():
+            cells = sorted(cells)
+            two_s = sp.Rational(cc) + 6 * sum(sp.Rational(rates[k][0]) for k in B)
+            pexpr = sp.Poly(charpoly(Lx[np.ix_(cells, cells)]), x).as_expr()
+            miss += sp.expand(pexpr.subs(x, -x - two_s) * (-1) ** len(cells) - pexpr) != 0
+        return ok, miss
+    He = 13 * ps('ZZII') + 9 * ps('XXZI') + 6 * ps('ZIZI')
+    ok, miss = read(He, False)
+    check(f"13 ZZII + 9 XXZI + 6 ZIZI, every pair's two rates apart: the turn by pi on bit 0 or on bit 1, composed with S_XY, "
+          f"gives -L(-J0; H)^dagger - c ({[k for k, v in ok.items() if v]}), {miss} of {len(parts)} bright-set parts miss -s_B",
+          ok == {'no turn': False, 'the turn by pi on bit 0': True, 'on bit 1': True, 'on bits 0 and 1': False} and miss == 0)
+    ok, miss = read(He + 5 * ps('ZIII'), False)
+    check(f"control, with 5 ZIII added to the first: no turn by pi serves ({sum(ok.values())} of 4), {miss} of {len(parts)} parts miss -s_B",
+          not any(ok.values()) and miss > 0)
+    Ho = 5 * ps('ZIII') + 9 * ps('XXZZ') + 3 * ps('ZIZZ')
+    ok, miss = read(Ho, True)
+    check(f"5 ZIII + 9 XXZZ + 3 ZIZZ: the transpose after the turn by pi on bit 0 or on bit 1 composed with S_XY gives "
+          f"-L(-J0; H)^dagger - c ({[k for k, v in ok.items() if v]}), {miss} of {len(parts)} bright-set parts miss -s_B",
+          ok == {'no turn': False, 'the turn by pi on bit 0': True, 'on bit 1': True, 'on bits 0 and 1': False} and miss == 0)
+    Hq = 3 * (ps('XXZI') - ps('YYZI')) + 5 * (ps('XXII') + ps('YYII')) + 2 * ps('ZIII')
+    assert np.array_equal(Hq.imag, np.zeros((d, d)))
+    Hq = Hq.real
+    Uq = np.kron(np.kron(np.diag([1, 1j]), np.diag([1, -1j])), np.eye(4))     # quarter turns of opposite sense on bits 0, 1
+    Lq = comm(Hq) + dissipator(n, rates); tq = comm(Hq) + dissipator(n, rates, j0sign=-1)
+    Eq = Tm @ np.kron(Uq, Uq.conj()) @ SXY
+    ident_q = exact_zero(Eq @ Lq @ np.linalg.inv(Eq) + tq.conj().T + cc * np.eye(d * d))
+    ok_pi, miss_q = read(Hq, True)
+    ok_pi_plain, _ = read(Hq, False)
+    check(f"3 (XXZI - YYZI) + 5 (XXII + YYII) + 2 ZIII: the transpose after quarter turns of opposite sense on bits 0 and 1 composed "
+          f"with S_XY gives -L(-J0; H)^dagger - c ({ident_q}), no turn by pi serves either element ({sum(ok_pi.values()) + sum(ok_pi_plain.values())} of 8), "
+          f"{miss_q} of {len(parts)} parts miss -s_B",
+          ident_q and not any(ok_pi.values()) and not any(ok_pi_plain.values()) and miss_q == 0)
+    Hu = 3 * ps('ZZII') + 5 * (2 * ps('IIZI') + ps('IIIZ'))                       # a splitting on one nucleus, an offset on the other
+    Iz1 = 2 * ps('ZIII') + ps('IZII'); Iz2 = 2 * ps('IIZI') + ps('IIIZ')
+    ok_u, miss_u = read(Hu, False); ok_ut, _ = read(Hu, True)
+    _, miss_c = read(Hu + 2 * Iz1 @ Iz2, False)
+    check(f"3 ZZII + 5 (2 IIZI + IIIZ), the nuclei uncoupled: no turn by pi serves either element ({sum(ok_u.values()) + sum(ok_ut.values())} of 8), "
+          f"yet {miss_u} of {len(parts)} parts miss -s_B, each nucleus pairing in a class of its own; with the Ising coupling (2 I_z)(2 I_z) "
+          f"added, {miss_c} of {len(parts)} miss",
+          not any(ok_u.values()) and not any(ok_ut.values()) and miss_u == 0 and miss_c == len(parts))
+    ok, miss = read(Ho + 2 * ps('ZZII'), True)
+    check(f"control, with 2 ZZII added to the second: no turn by pi serves ({sum(ok.values())} of 4), {miss} of {len(parts)} parts miss -s_B",
+          not any(ok.values()) and miss > 0)
+
+
+def part8():
+    print("Part 8. The sharp subspaces under the full coupling at zero splitting, two nuclei: U_m against Uhat_m, the far edge and the order +-4 differences")
+    import sodium_chain_mirrors as scm
+    keep = scm.check; scm.check = lambda name, ok: None      # the dictionary's own gates are that verifier's
+    rational, root = scm.gate_dictionary(); scm.check = keep
+    n, nq, dim = 2, 4, 16
+    H3 = np.real(sum(c * scm.string(scm.place(nq, 0, w)) for w, c in root.items()))
+    Hr = np.real(sum(c * scm.string(scm.place(nq, 0, w)) for w, c in rational.items()))
+    Fm = scm.string('XXXX'); Qm = scm.string('ZZZZ')
+    check("H3, the sqrt3 strings, is even under F and anticommutes with Q; the rational part is even under F and commutes with Q (exact)",
+          np.array_equal(Fm @ H3 @ Fm, H3) and np.array_equal(Qm @ H3 @ Qm, -H3)
+          and np.array_equal(Fm @ Hr @ Fm, Hr) and np.array_equal(Qm @ Hr @ Qm, Hr))
+    W = sum(scm.bright(n))
+    twom = [3, 1, -1, -3]
+    lv = list(itertools.product(range(4), repeat=n))
+    M2 = np.array([sum(twom[x] for x in s_) for s_ in lv])                       # twice the total magnetic number
+    FM = {mm: np.diag((M2 == mm).astype(float)) @ Fm for mm in sorted(set(M2))}   # the flip restricted to one total M
+    def pieces(w):
+        Lrat = scm.lindbladian(n, rational, (0, 0, 0), q=(0,), w=(w,))[0]
+        Lroot = scm.lindbladian(n, {}, (0, 0, 0), q=(0,), w=(w,), root=root, r3=1.0)[0] - scm.lindbladian(n, {}, (0, 0, 0), q=(0,), w=(w,))[0]
+        return Lrat, Lroot
+    Lrat0, Lroot0 = pieces(0)
+    # the far edge, exactly, with every rate per nucleus and direction: L(F_M) = L^dagger(F_M) = -s0 F_M; in V for M = 0, +-2, +-3
+    rr = [{0: 6, 1: 6, -1: 2, 2: 4, -2: 2}, {0: 2, 1: 2, -1: 8, 2: 10, -2: 4}]
+    D = dissipator(n, rr); s0 = sp.Rational(3, 2) * sum(r[q] for r in rr for q in (1, -1, 2, -2))
+    ok_l = ok_la = True; inV = {}
+    for mm, P in FM.items():
+        v = P.reshape(-1)
+        ok_l &= np.array_equal((Lrat0 + D) @ v, -float(s0) * v) and not np.any(Lroot0 @ v)
+        ok_la &= np.array_equal((Lrat0 + D).conj().T @ v, -float(s0) * v) and not np.any(Lroot0.conj().T @ v)
+        inV[mm // 2] = not np.any(H3 @ P) and not np.any(P @ H3)
+    check(f"rates per nucleus and direction: each F_M is an eigenoperator of L and of L^dagger at -s0 = {-s0} (exact, the rational and sqrt3 parts apart); "
+          f"in V: {[k for k, x in inV.items() if x]}",
+          ok_l and ok_la and sorted(k for k, x in inV.items() if x) == [-3, -2, 0, 2, 3])
+    Lrat5, Lroot5 = pieces(5)                                                       # offset 5 in the builder: 20 on I_z
+    ok_w = True
+    for mm, P in FM.items():
+        v_ = P.reshape(-1); lam = -float(s0) - 2j * (mm / 2) * 20
+        ok_w &= (np.array_equal((Lrat5 + D) @ v_, lam * v_) and not np.any(Lroot5 @ v_)
+                 and np.array_equal((Lrat5 + D).conj().T @ v_, np.conj(lam) * v_) and not np.any(Lroot5.conj().T @ v_))
+    check("with the offset 20 on I_z: L(F_M) = (-s0 - 2iM 20) F_M and L^dagger(F_M) = (-s0 + 2iM 20) F_M for every M (exact)", ok_w)
+    def hull(Lp, start, p):
+        C, _ = scm.rref_mod(start, p)
+        while True:
+            Cn, _ = scm.rref_mod(np.vstack([C, C @ Lp % p]) % p, p)
+            if Cn.shape[0] == C.shape[0]:
+                return scm.null_mod(C, p, dim * dim)
+            C = Cn
+    TQ = np.zeros((4, 4)); TQ[0, 3] = 1; su = np.zeros((4, 4)); su[0, 1] = 1; sl = np.zeros((4, 4)); sl[2, 3] = 1
+    diffs = np.column_stack([(np.kron(TQ, sat) - np.kron(sat, TQ)).reshape(-1) for sat in (su, sl)])   # order +4, E1's differences
+    diffs_m = np.column_stack([(np.kron(TQ, sat) - np.kron(sat, TQ)).T.reshape(-1) for sat in (su, sl)])  # their adjoints, order -4
+    # the order +-4 differences at any rates for identical nuclei: L is linear in the rates, so it is enough that every piece
+    # keeps their span, each jump taken on both nuclei at once (exact: the differences have disjoint supports)
+    def coeffs(Bm, y):
+        return np.array([(Bm[:, j].conj() @ y) / (Bm[:, j].conj() @ Bm[:, j]) for j in range(Bm.shape[1])])
+    def keeps(P_, Bm):
+        y = P_ @ Bm; c_ = np.column_stack([coeffs(Bm, y[:, j]) for j in range(Bm.shape[1])])
+        return np.array_equal(Bm @ c_, y), complex(np.trace(c_))
+    zero5 = {0: 0, 1: 0, -1: 0, 2: 0, -2: 0}
+    unit_pieces = {f"the jump pair's rate {q}" if q else "J0": dissipator(n, [{**zero5, q: 2}, {**zero5, q: 2}]) / 2
+                   for q in (0, 1, -1, 2, -2)}
+    unit_pieces["the coupling's rational part"] = scm.lindbladian(n, rational, (0, 0, 0), q=(0,), w=(0,))[0]
+    unit_pieces["its sqrt3 part"] = scm.lindbladian(n, {}, (0, 0, 0), q=(0,), w=(0,), root=root, r3=1.0)[0]
+    unit_pieces["one common offset"] = scm.lindbladian(n, {}, (0, 0, 0), q=(0,), w=(1,))[0]
+    unit_pieces["an equal splitting"] = scm.lindbladian(n, {}, (0, 0, 0), q=(1,), w=(0,))[0]
+    piece_ok = True; traces = {}
+    for name_, P_ in unit_pieces.items():
+        ok_p, tr_p = keeps(P_, diffs); ok_m, _ = keeps(P_, diffs_m)
+        piece_ok &= ok_p and ok_m; traces[name_] = tr_p
+    rate_tr = [traces[k] for k in unit_pieces if k.startswith("the jump pair") or k == "J0"]
+    tr_rat, tr_root = traces["the coupling's rational part"], traces["its sqrt3 part"]
+    check(f"identical nuclei, every piece of L keeps the order +4 differences and their order -4 adjoints ({piece_ok}), so at any rates; "
+          f"the traces per unit rate {[t.real for t in rate_tr]} (each -6 = -3n, J0's -6), the coupling's {tr_rat} "
+          f"and {tr_root}, an equal splitting's {traces['an equal splitting']}: at zero offset the 2 x 2's trace is -2 s1 at any rates and splitting",
+          piece_ok and all(t == -6 for t in rate_tr) and tr_rat == 0 and tr_root == 0 and traces["an equal splitting"] == 0)
+    def read(rates, w):
+        Lrat, Lroot = pieces(w); D = dissipator(n, rates)
+        s = lambda mm: sp.Rational(3, 2) * n * sum(rates[0][q] for q in (1, -1, 2, -2)) + 3 * mm * rates[0][0]
+        L = Lrat + D
+        # the order +4 differences: invariant, in V, their 2 x 2's trace -2 s1 (exact: integer entries)
+        Mx = np.linalg.lstsq(diffs, L @ diffs, rcond=None)[0]
+        diff_ok = (np.array_equal(diffs @ np.round(Mx.real) + 1j * diffs @ np.round(Mx.imag), L @ diffs) and not np.any(Lroot @ diffs)
+                   and not np.any(np.kron(H3, np.eye(dim)) @ diffs) and not np.any(np.kron(np.eye(dim), H3.T) @ diffs))
+        diff_tr = complex(np.trace(np.round(Mx.real) + 1j * np.round(Mx.imag)))
+        # the cells of order +-5 (the one-hole block): closed under L and in V, every cell alone (exact)
+        order = np.array([(M2[a_] - M2[b_]) // 2 for a_ in range(dim) for b_ in range(dim)])
+        five = np.where(np.abs(order) == 5)[0]; rest = np.setdiff1d(np.arange(dim * dim), five)
+        five_ok = (len(five) == 8 and not np.any(L[np.ix_(rest, five)]) and not np.any(Lroot[np.ix_(rest, five)])
+                   and not np.any(np.kron(H3, np.eye(dim))[:, five]) and not np.any(np.kron(np.eye(dim), H3.T)[:, five]))
+        Mm = np.linalg.lstsq(diffs_m, L @ diffs_m, rcond=None)[0]
+        minus_ok = (np.array_equal(diffs_m @ np.round(Mm.real) + 1j * diffs_m @ np.round(Mm.imag), L @ diffs_m) and not np.any(Lroot @ diffs_m)
+                    and not np.any(np.kron(H3, np.eye(dim)) @ diffs_m) and not np.any(np.kron(np.eye(dim), H3.T) @ diffs_m)
+                    and complex(np.trace(np.round(Mm.real) + 1j * np.round(Mm.imag))) == diff_tr.conjugate())
+        diff_ok = diff_ok and five_ok and minus_ok
+        s0_here = sp.Rational(3, 2) * n * sum(rates[0][q] for q in (1, -1, 2, -2))
+        fm_ok = w != 0 or all(np.array_equal(L @ P.reshape(-1), -float(s0_here) * P.reshape(-1)) and not np.any(Lroot @ P.reshape(-1))
+                              for P in FM.values())
+        out = {}
+        for p in scm.PRIMES:
+            r3p = next(y for y in range(p) if y * y % p == 3)
+            Lp = (scm.to_mod(Lrat + D, p) + r3p * scm.to_mod(Lroot, p)) % p
+            La = (scm.to_mod((Lrat + D).conj().T, p) + r3p * scm.to_mod(Lroot.conj().T, p)) % p
+            H3p = scm.to_mod(H3, p)
+            V = [np.kron(H3p, np.eye(dim, dtype=np.int64)) % p, np.kron(np.eye(dim, dtype=np.int64), H3p.T) % p]
+            row = []
+            for mm in range(n + 1):
+                E, O = np.where(W == mm)[0], np.where(W != mm)[0]
+                c2 = int(2 * s(mm)) % p
+                start = np.vstack([np.eye(dim * dim, dtype=np.int64)[O]] + V) % p
+                BU, BUa = hull(Lp, start, p), hull(La, start, p)
+                BK, BKa = scm.sharp_subspace(Lp, E, O, p), scm.sharp_subspace(La, E, O, p)
+                r = {'U': BU.shape[1], 'Ua': BUa.shape[1], 'K': BK.shape[1], 'Ka': BKa.shape[1]}
+                if BU.shape[1]:
+                    M = scm.restricted(Lp, E, BU[E], p); Ma = scm.restricted(La, E, BUa[E], p) if BUa.shape[1] else None
+                    k = M.shape[0]; Ik = np.eye(k, dtype=np.int64)
+                    r['cross'] = Ma is not None and Ma.shape[0] == k and all(
+                        scm.det_mod(y * Ik - M, p) == scm.det_mod(((-y - c2) % p) * Ik - Ma, p) * (1 if k % 2 == 0 else p - 1) % p
+                        for y in range(1, k + 2))
+                if mm == 0 and BK.shape[1]:
+                    MK = scm.restricted(Lp, E, BK, p)
+                    r['Kscalar'] = not np.any((MK + int(s(0)) * np.eye(MK.shape[0], dtype=np.int64)) % p)
+                    one = np.eye(dim, dtype=np.int64).reshape(-1)[E]
+                    def holds(B):
+                        return scm.rref_mod(B.T.copy(), p)[0].shape[0] == scm.rref_mod(np.vstack([B.T, one[None, :]]), p)[0].shape[0]
+                    r['oneK'], r['oneKa'] = holds(BK), holds(BKa)
+                row.append(r)
+            out[p] = row
+        return out, diff_ok, diff_tr, 2 * s(1), fm_ok
+    same2 = lambda r: [dict(r), dict(r)]
+    pts = {'equal rates (J0, J1, J2) = (6, 4, 2)': same2({0: 6, 1: 4, -1: 4, 2: 2, -2: 2}),
+           '(J0; r+1, r-1, r+2, r-2) = (6; 6, 2, 4, 2)': same2({0: 6, 1: 6, -1: 2, 2: 4, -2: 2}),
+           '(J0; r+1, r-1, r+2, r-2) = (4; 2, 8, 10, 4)': same2({0: 4, 1: 2, -1: 8, 2: 10, -2: 4})}
+    for name, rates in pts.items():
+        res, diff_ok, diff_tr, two_s1, fm_ok = read(rates, 0)
+        a, b = res[scm.PRIMES[0]], res[scm.PRIMES[1]]
+        dims = lambda key: tuple(x[key] for x in a)
+        equal = name.startswith('equal')
+        want_u = (5, 12, 1) if equal else (5, 12, 0)
+        want_k = (10, 12, 1) if equal else (7, 12, 0)
+        want_ka = (10, 12, 1) if equal else (8, 12, 0)
+        check(f"{name}: dim U_m = {dims('U')}, dim Uhat_m = {dims('Ua')}, dim K_m = {dims('K')}, dim Khat_m = {dims('Ka')} over both primes "
+              f"(upper bounds; the primes agree: {a == b})",
+              a == b and dims('U') == want_u and dims('Ua') == want_u and dims('K') == want_k and dims('Ka') == want_ka)
+        check(f"{name}: spec L|U_m = -spec L^dagger|Uhat_m - 2 s_m on every m with U_m not empty", all(x['cross'] for x in a if x['U']))
+        check(f"{name}: the eight cells of order +-5 closed under L and in V, and the order +4 differences TQ sat - sat TQ and their adjoints at order -4 invariant and in V ({diff_ok}), their 2 x 2's trace {diff_tr} = -2 s1 = {-two_s1}",
+              diff_ok and diff_tr == -float(two_s1))
+        check(f"{name}: the identity in K_0 {a[0]['oneK']}, in Khat_0 {a[0]['oneKa']}", a[0]['oneKa'] and a[0]['oneK'] == equal)
+        if not equal:
+            check(f"{name}: the seven F_M eigenoperators at -s0 here ({fm_ok}) and L + s0 vanishing on K_0 ({a[0]['Kscalar']}): the seven F_M, the five of them in V and the eight with the identity "
+                  f"are lower bounds that meet the dimensions read: K_0 = span F_M, U_0 = the five, Khat_0 = span(F_M, 1); the eight modes of "
+                  f"order +-5 and the four differences give U_1 = K_1 = 12", a[0]['Kscalar'] and fm_ok)
+    res, _, _, _, _ = read(pts['(J0; r+1, r-1, r+2, r-2) = (6; 6, 2, 4, 2)'], 5)
+    fails = [not res[p][1]['cross'] for p in scm.PRIMES]
+    check(f"control, offsets on (odd under F): the relation fails on U_1 (dimension {res[scm.PRIMES[0]][1]['U']}) over both primes: {all(fails)}",
+          all(fails))
+    res_eq, _, _, _, _ = read(pts['equal rates (J0, J1, J2) = (6, 4, 2)'], 5)
+    holds_eq = [all(x['cross'] for x in res_eq[p] if x['U']) for p in scm.PRIMES]
+    check(f"twin of the control, offsets on at equal rates: the relation holds on every m over both primes: {all(holds_eq)} "
+          f"(the failure needs the offset and unequal rates together)", all(holds_eq))
+    # at a temperature, r_+q / r_-q = t^q: the thermal state pi_m ~ t^m, diagonal and balanced by every pair, lies in K_0 at 0
+    for t in (2, 3):
+        rates = {0: 6, 1: 2 * t, -1: 2, 2: 2 * t * t, -2: 2}
+        rr2 = same2(rates)
+        Lrat, Lroot = pieces(0); D = dissipator(n, rr2)
+        w1 = np.array([t ** 3, t ** 2, t, 1], dtype=float)                       # pi at m = 3/2, 1/2, -1/2, -3/2, times t^(3/2)
+        pi = np.diag(np.kron(w1, w1)).reshape(-1)
+        kernel = not np.any((Lrat + D) @ pi) and not np.any(Lroot @ pi)
+        s0_t = sp.Rational(3, 2) * n * sum(rates[q] for q in (1, -1, 2, -2))
+        fm_t = all(np.array_equal((Lrat + D) @ P.reshape(-1), -float(s0_t) * P.reshape(-1)) and not np.any(Lroot @ P.reshape(-1))
+                   for P in FM.values())
+        dims, pal = [], []
+        for p in scm.PRIMES:
+            r3p = next(y for y in range(p) if y * y % p == 3)
+            Lp = (scm.to_mod(Lrat + D, p) + r3p * scm.to_mod(Lroot, p)) % p
+            E, O = np.where(W == 0)[0], np.where(W != 0)[0]
+            BK = scm.sharp_subspace(Lp, E, O, p)
+            dims.append(BK.shape[1])
+            s0 = int(sp.Rational(3, 2) * n * sum(rates[q] for q in (1, -1, 2, -2)))
+            pal.append(scm.palindromic_mod(scm.restricted(Lp, E, BK, p), 2 * s0 % p, p))
+        check(f"a temperature, (J0; r+1, r-1, r+2, r-2) = (6; {2 * t}, 2, {2 * t * t}, 2): the thermal state is diagonal and L carries it to 0 "
+              f"(exact: {kernel}), so with the seven F_M, eigenoperators at -s0 here ({fm_t}), it bounds dim K_0 from below by 8; dim K_0 = {dims} over both primes, "
+              f"so K_0 = span(F_M, the thermal state), and it is palindromic about -s0: {pal}",
+              kernel and fm_t and dims == [8, 8] and pal == [False, False])
+
+
 if __name__ == "__main__":
-    part1(); part2_3(); part4_5(); part6(); part6c(); part7()
+    part1(); part2_3(); part4_5(); part5d(); part6(); part6c(); part7(); part8()
     print()
     print("ALL CHECKS PASSED" if not FAILS else f"FAILED: {FAILS}")
     sys.exit(1 if FAILS else 0)

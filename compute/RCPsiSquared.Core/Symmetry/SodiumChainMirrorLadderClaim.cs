@@ -21,12 +21,12 @@ namespace RCPsiSquared.Core.Symmetry;
 /// and so does the secular dipolar coupling truncated by unequal splittings, |ω_Q,1| ≠ |ω_Q,2|, both
 /// non-zero, at equal offsets. Equal
 /// splittings: the coupling keeps Q but moves brightness, and K_m, the largest L-invariant subspace
-/// inside the cells with m bright nuclei (identical rates), is palindromic about −s_m. The full
+/// inside the cells with m bright nuclei (identical rates, each pair's two jumps at one rate), is palindromic about −s_m. The full
 /// secular dipolar coupling: its eight √3 strings anticommute with Q and break S; at J₀ = 0,
 /// J₁, J₂ > 0 the global mirror about −σ breaks (F158: the far span is Q alone and Q does not
-/// commute with H, for any non-zero coefficient of the √3 strings); U_m, the largest L-invariant
-/// subspace inside V = {x : H₃x = 0 = xH₃} and the m-bright cells, is palindromic about −s_m for any
-/// real H₃ anticommuting with Q; K₀ is not palindromic about −s₀ when J₁, J₂ > 0 and the coupling is on (the identity has no partner). Under a gradient
+/// commute with H, for any non-zero coefficient of the √3 strings); with each pair's two jumps at one rate, U_m, the largest
+/// L-invariant subspace inside V = {x : H₃x = 0 = xH₃} and the m-bright cells, is palindromic about −s_m for any
+/// real H₃ anticommuting with Q, and K₀ is not palindromic about −s₀ when J₁, J₂ > 0 and the coupling is on (the identity has no partner). Under a gradient
 /// shared with one real correlation c_q per coherence order (two nuclei, equal rates, a real H commuting with Q) the price
 /// becomes the operator {K, ·},
 /// K = g₁(4 + 2c₁(ZXZX + ZYZY)) + g₂(4 + 2c₂(XIXI + YIYI)) with g_q = 3J_q/2; with the
@@ -50,7 +50,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Proved at two nuclei: K₂ = U₂ at every parameter, rates, splittings and offsets per nucleus included
 /// (only H₃ carries the two-bright cells into the one-bright ones, and there H₃x and xH₃ lie on different cells, so
-/// [H₃, x] = 0 forces H₃x = 0 = xH₃). With identical rates, one offset and an equal splitting: K₁ = U₁, both
+/// [H₃, x] = 0 forces H₃x = 0 = xH₃). With identical rates, each pair's two jumps at one rate, one offset and an equal splitting: K₁ = U₁, both
 /// spaces written down (E₂ = (Z₁ + Z₃)·(X₂X₄ + Y₂Y₄), E₁ the order ±5 block and four
 /// exchange-antisymmetric order ±4 operators), at every parameter off a proper algebraic set, since
 /// E_m lies in U_m at every parameter and one exact point has dim K_m = dim E_m; the set contains
@@ -88,12 +88,14 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<see cref="TwiceCentre(IReadOnlyList{QuadrupolarRates}, int)"/>), the ladder at any rates, and where H also keeps the
 /// coherence order every piece of one order and one bright set pairs too; one common offset ω added there moves each piece's centre to −s_B − iωP, P the piece's coherence order; for an H that commutes with Q and every ZZ_k
 /// with F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives −L(−J₀; H)† − c, the parts pairing as
-/// well and, where H keeps the order, every piece in the parent's form. Both
+/// well and, where H keeps the order, every piece in the parent's form; turns Θ about Z on single bits widen both classes,
+/// to Θ·F·H·F·Θ† = H and Θ†·F·Hᵀ·F·Θ = −H. Both
 /// factorizations survive, each
 /// population bit's 2 × 2 with an arrow 3(r₊q − r₋q) (the one hole for nuclei sharing one offset, J₀ and both J₁ rates); where
 /// a conditional shift meets an arrow that 2 × 2 loses its exceptional point, and its two eigenvalues their mirror across the
-/// vertical line. Live in <c>SodiumUnequalRatesWitness</c> (the price form, the exchanged form through S, and
-/// S_XY with the offsets reversed, at one and two nuclei), and at unequal rates in <c>SodiumIsingChainWitness</c> and
+/// vertical line. Live in <c>SodiumUnequalRatesWitness</c> (the price form, the exchanged form through S,
+/// S_XY with the offsets reversed, and the transpose after S_XY with H kept for Z strings of odd length, at one and two
+/// nuclei), and at unequal rates in <c>SodiumIsingChainWitness</c> and
 /// <c>SodiumTopOrdersWitness</c> (the factorizations, the latter also the hole's δ² where its exceptional point was).</para>
 ///
 /// <para>Live witness: <c>inspect --root sodiumchain</c>
@@ -191,7 +193,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
 
     public override string Summary =>
         "S(ρ) = (⊗ZZ_k)·ρᵀ maps the chain onto its J₀-reversed image whenever H is real and commutes with ⊗ZZ_k, each pair's two jumps at one rate, S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ(J₁ + J₂); brightness-keeping " +
-        "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m for identical rates, the full dipolar " +
+        "couplings give one centre −s_B per bright set, the equal-splitting flip-flop leaves it on K_m for identical rates with each pair's two jumps at one rate, the full dipolar " +
         $"coupling breaks the map at its √3 strings; under Z strings on one or two bits L is, in Souza et al.'s labelling, a constant " +
         $"plus one 2 × 2 per bit in a population letter on each block of the bits' coherence orders; and under couplings " +
         $"a·I_zI_z + b(I₊I₋ + I₋I₊) with one offset " +
@@ -214,9 +216,9 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; identical rates: n + 1 rungs 3J₀ apart, the parent's two at n = 1; " +
                          "the Ising coupling and the dipolar coupling truncated by unequal splittings (|ω_Q,1| ≠ |ω_Q,2|, both non-zero, equal offsets) qualify");
             yield return new InspectableNode("equal splittings and the full coupling",
-                summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates, K_m pairs about −s_m; the full " +
+                summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates with each pair's two jumps at one rate, K_m pairs about −s_m; the full " +
                          "secular dipolar coupling: eight √3 strings anticommuting with Q break S, the global mirror about −σ breaks at " +
-                         "J₀ = 0 with J₁, J₂ > 0 (F158), for identical rates U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+                         "J₀ = 0 with J₁, J₂ > 0 (F158); for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
             yield return new InspectableNode("the Ising coupling: one 2 × 2 for each bit",
                 summary: "in Souza et al.'s labelling the relaxation keeps every bit's coherence order; with H of Z strings on one or two " +
                          "bits L on each block of fixed bit orders is a constant plus one 2 × 2 per bit in a population letter, in its letters I and Z " +
@@ -238,11 +240,11 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "reversed; the spin flip F, m ↦ −m, brings the rates back and reverses every term " +
                          "of H odd under the flip, so F137's S_XY gives −L(−J₀; F·H·F)† − c, and where H commutes with Q, with every ZZ_k and with F each " +
                          "bright-set part pairs about −s_B (TwiceCentre on the rates), each jump pair at the mean of its rates, and where H also keeps " +
-                         "the coherence order each piece of one order and one bright set pairs too, under one common offset ω about −s_B − iωP, P the piece's coherence order; for an H that commutes with Q and every ZZ_k with F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives −L(−J₀; H)† − c, the parts pairing as well and, where H keeps the order, every piece in the parent's form; the Kronecker sum survives under Z strings on one or two bits, and " +
+                         "the coherence order each piece of one order and one bright set pairs too, under one common offset ω about −s_B − iωP, P the piece's coherence order; for an H that commutes with Q and every ZZ_k with F·Hᵀ·F = −H, a real H odd under F among them, the transpose after S_XY gives −L(−J₀; H)† − c, the parts pairing as well and, where H keeps the order, every piece in the parent's form; turns Θ about Z on single bits widen both classes, to Θ·F·H·F·Θ† = H and Θ†·F·Hᵀ·F·Θ = −H; the Kronecker sum survives under Z strings on one or two bits, and " +
                          "the one hole under its couplings (R = −3[[r₋₁, r₊₁], [r₋₁, r₊₁]] in the order bra hole, ket hole, for nuclei sharing one offset, J₀ and both J₁ rates), an arrow " +
                          "3(r₊q − r₋q) in each population bit's 2 × 2; where a conditional shift meets an arrow that 2 × 2 loses its exceptional " +
                          "point, and its two eigenvalues their mirror across the vertical line; live: the price form, the " +
-                         "exchanged form through S, and S_XY, in SodiumUnequalRatesWitness, the factorizations in SodiumIsingChainWitness and " +
+                         "exchanged form through S, S_XY and, for Z strings of odd length, the transpose after S_XY, in SodiumUnequalRatesWitness, the factorizations in SodiumIsingChainWitness and " +
                          "SodiumTopOrdersWitness, the latter also the hole's δ² where its exceptional point was");
         }
     }
