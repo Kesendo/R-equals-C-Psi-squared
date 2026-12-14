@@ -17,8 +17,8 @@ Companion documentation: EQ-017 in [`review/EMERGING_QUESTIONS.md`](../../review
 slopes are 24.5 to 43.1 times what reading (b) predicts and 40.0 to 79.5 times
 what reading (a) predicts (the analytic predictions of the simulate JSON;
 against the Aer pre-scan slopes 28.5 to 55.7 and 61.1 to 109.3 times); these
-are fit slopes that a refit of the stored trajectories does not reproduce (see
-"Slope comparison"). The account given is gate-error accumulation (240 native
+are fit slopes of a log-ratio the hardware does not follow (see "Slope
+comparison"). The account given is gate-error accumulation (240 native
 RZZ gates at ~0.001 error each).
 
 ## What is in this directory
@@ -83,14 +83,16 @@ reading (a) in absolute difference. From the unrounded slopes of the hardware
 JSON, the hardware slopes are 61.1 to 109.3 times the floor column and 28.5 to
 55.7 times the local column.
 
-The slopes are the fit fields of the hardware JSON. The run script is not in
-this repository, and an ordinary least-squares fit of log(L1_HW/L1_ref) over
-t > 0 on the stored trajectories does not reproduce them (hardware 0.044 to
-0.166 /μs, pre-scan floor 0.00054 to 0.00105 /μs). The hardware L1 does not
-follow the reference's oscillation: the log-ratio sits above zero at most time
-points (fitted intercepts +1.7 to +3.2), and L1_HW sits near 0.56 to 0.58 at
-15 μs on every pair. The hardware numbers are fit slopes, not the decay of the
-predicted signal, and every ratio in this README is a ratio of those fields.
+The slopes are weighted least-squares fits of log(L1_HW/L1_ref) over t > 0,
+weights L1_ref, points below L1 = 10⁻³ dropped, the reference being the Aer
+pre-scan's noise-free run (`fit_log_slope` in the run script, which lives
+outside this repository, beside the other IBM runners in
+AIEvolution.UI/experiments/ibm_quantum_tomography/run_chain_gamma0.py); that
+fit reproduces the stored fields exactly. The hardware L1 does not follow the
+reference's oscillation: the log-ratio sits above zero at most time points
+(fitted intercepts +0.87 to +1.36), and L1_HW sits near 0.56 to 0.58 at 15 μs
+on every pair. The hardware numbers are fit slopes, not the decay of the
+predicted signal, and every ratio in this README is a ratio of those slopes.
 
 ## Why the test is inconclusive
 
@@ -157,9 +159,13 @@ observables (concurrence, negativity, fidelity against specific targets).
 EQ-017 Phase 2 closed as `inconclusive due to hardware fidelity limit`.
 In the Aer pre-scan of the hardware JSON the ratio stays within 2.2% of 1
 (pure_floor against none); the hardware L1 does not follow the reference's
-oscillation. The same pre-scan returns the floor slopes at 0.65 to 0.89 of 2γ₀_floor and the
-local slopes at 0.52 to 1.28 of γ_a + γ_b, not in the order of the local
-predictions. Heron r2's fit slopes sit 40.0 to 79.5 times
+oscillation. 2γ₀_floor and γ_a + γ_b are the pair's coherence rates without hopping; the
+chain's own prediction under the same rates is the Aer pre-scan, which a
+single-excitation Trotter model with those rates reproduces to 4·10⁻⁹
+([`eq017_prescan_trotter_model.py`](../../simulations/gamma/eq017_prescan_trotter_model.py)). Its floor slopes
+are 0.65 to 0.89 of 2γ₀_floor and its local slopes 0.52 to 1.28 of γ_a + γ_b,
+not in their order, because the hopping carries undephased population into the
+pair coherence. Heron r2's fit slopes sit 40.0 to 79.5 times
 above the analytic floor prediction and 24.5 to 43.1 times above the
 analytic local one.
 

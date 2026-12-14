@@ -1,0 +1,6 @@
+pair       model floor       stored   /2g0  model local       stored  /(ga+gb)  hw/floor  hw/local
+Q12-Q13      0.0013021    0.0013021  0.892    0.0028676    0.0028676     1.215      62.8      28.5
+Q13-Q14      0.0009561    0.0009561  0.655    0.0019742    0.0019742     1.277      61.1      29.6
+Q14-Q15      0.0010617    0.0010617  0.727    0.0020849    0.0020849     0.775     109.3      55.7
+Q15-Q19      0.0010535    0.0010535  0.722    0.0022362    0.0022362     0.524      99.2      46.7
+largest relative deviation of the model from the stored pre-scan slopes: 3.8e-09
