@@ -1419,6 +1419,90 @@ public class TheodoliteTests
         Assert.Equal(49, silent);
     }
 
+    // The sodium chain at unequal up and down rates (experiments/nmr/THE_SODIUM_CHAIN.md, the section on unequal rates,
+    // the paragraph after its verifier), the lines it quotes: the slice `theodolite read` takes, J₀ = 0, the J₁ pair at
+    // one rate as the strings ZX and ZY, the J₂ pair as loss and gain on the first bit at 15 and 6. Under a splitting a
+    // reflection onto −L† − c in S_XY's sandwich, X-type on both sides of every bit, one turn per bit free; under an
+    // offset the same in the transposed sandwich; under both, no reflection. Beside them, under the splitting and under
+    // the offset, the Π-reflection −L − c with the weight x₀/y₀ = −5/2 = −r₊₂/r₋₂ on the first bit. Every reading is
+    // checked densely as an element.
+    static Theodolite.Setting SodiumSlice(int n, params (string, long)[] h) => SodiumSlice(n, 15, 6, h);
+
+    static Theodolite.Setting SodiumSlice(int n, long loss, long gain, params (string, long)[] h)
+    {
+        var jumps = new List<(int, Gauss[,], long)> { (0, Lowering, loss), (0, Raising, gain) };
+        var strings = new List<(string, long)> { ("ZX", 3), ("ZY", 3) };
+        if (n == 4)
+        {
+            jumps.Add((2, Lowering, loss));
+            jumps.Add((2, Raising, gain));
+            strings = new List<(string, long)> { ("ZXII", 3), ("ZYII", 3), ("IIZX", 3), ("IIZY", 3) };
+        }
+        return Theodolite.Setting.Of(n, h, jumps, strings);
+    }
+
+    static bool AntiOnBothSides(Theodolite.Reading r, params int[] sites)
+        => sites.All(l => r.Kinds[l] == (Theodolite.Kind.AntiDiagonal, Theodolite.Kind.AntiDiagonal));
+
+    [Fact]
+    public void The_Sodium_Chain_At_Unequal_Rates_The_Lines_The_Page_Quotes()
+    {
+        var splitting = SodiumSlice(2, ("ZZ", 2));
+        var offset = SodiumSlice(2, ("ZI", 6), ("IZ", 3));
+        var both = SodiumSlice(2, ("ZZ", 2), ("ZI", 6), ("IZ", 3));
+
+        // the splitting: S_XY's sandwich, plain (the line's own read asks the plain branch first), X-type everywhere,
+        // x_l = −y_l, one turn per bit free; and the offset: the same in the transposed sandwich, the plain one silent
+        Assert.Null(Theodolite.Read(offset, Theodolite.Relation.Reflection, branch: false));
+        foreach (var (s, transposed) in new[] { (splitting, false), (offset, true) })
+        {
+            var r = Theodolite.Read(s, Theodolite.Relation.Reflection);
+            Assert.NotNull(r);
+            Assert.Equal(transposed, r!.Transposed);
+            Assert.True(AntiOnBothSides(r, 0, 1));
+            Assert.Equal(2, r.System.Free.Count);
+            Assert.True(Admits(r, ("x0", 1), ("y0", -1), ("x1", 1), ("y1", -1)));
+            Assert.True(Admits(r, ("x0", 3), ("y0", -3), ("x1", 1), ("y1", -1)));
+            Assert.True(Admits(r, ("x0", 1), ("y0", -1), ("x1", 3), ("y1", -3)));
+            Assert.False(Admits(r, ("x0", 1), ("y0", 1)));
+            Assert.False(Admits(r, ("x1", 1), ("y1", 1)));
+            Assert.True(Certified(s, Theodolite.Relation.Reflection, r));
+        }
+
+        // both: no reflection in any way
+        foreach (var rel in new[] { Theodolite.Relation.Reflection, Theodolite.Relation.Pi })
+            foreach (var (_, read) in Ways) Assert.Null(read(both, rel));
+
+        // the Π-reflection beside them, its weight on the first bit x₀/y₀ = −r₊₂/r₋₂ (loss over gain), not its inverse:
+        // −15/6 at the page's rates and −8/3 at a second pair
+        foreach (var (loss, gain) in new[] { (15L, 6L), (8L, 3L) })
+            foreach (var s in new[] { SodiumSlice(2, loss, gain, ("ZZ", 2)), SodiumSlice(2, loss, gain, ("ZI", 6), ("IZ", 3)) })
+            {
+                var pi = Theodolite.Read(s, Theodolite.Relation.Pi);
+                Assert.NotNull(pi);
+                Assert.True(AntiOnBothSides(pi!, 0));
+                long g = System.Numerics.BigInteger.GreatestCommonDivisor(loss, gain) is var d ? (long)d : 1;
+                Assert.True(Admits(pi!, ("x0", loss / g), ("y0", -gain / g)));
+                Assert.False(Admits(pi!, ("x0", gain / g), ("y0", -loss / g)));
+                Assert.True(Certified(s, Theodolite.Relation.Pi, pi!));
+            }
+
+        // two nuclei: 13 ZZII + 9 XXZI + 6 ZIZI reads a reflection with the first nucleus's turns fixed up to a sign;
+        // with 5 ZIII added, no reflection in any way
+        var two = SodiumSlice(4, ("ZZII", 13), ("XXZI", 9), ("ZIZI", 6));
+        var r4 = Theodolite.Read(two, Theodolite.Relation.Reflection);
+        Assert.NotNull(r4);
+        Assert.True(Certified(two, Theodolite.Relation.Reflection, r4!));
+        Assert.All(r4!.System.Free, f => Assert.Contains(f, new[] { "x2", "y2", "x3", "y3" }));
+        Assert.True(Admits(r4, ("x0", 1), ("y0", -1), ("x1", -1), ("y1", 1)));     // one joint sign for the four turns
+        Assert.True(Admits(r4, ("x0", -1), ("y0", 1), ("x1", 1), ("y1", -1)));
+        Assert.False(Admits(r4, ("y0", 1), ("y1", 1)));
+        Assert.False(Admits(r4, ("y1", 2)));
+        var control = SodiumSlice(4, ("ZZII", 13), ("XXZI", 9), ("ZIZI", 6), ("ZIII", 5));
+        foreach (var rel in new[] { Theodolite.Relation.Reflection, Theodolite.Relation.Pi })
+            foreach (var (_, read) in Ways) Assert.Null(read(control, rel));
+    }
+
     // The page's turn about the field, read off the letters: on site 1 the jumps ZX and ZY flip the populations with
     // g_ZX + g_ZY and the coherences with g_ZX - g_ZY, and a turn diag(1, x)·rho·diag(1, y) gives them the factors
     // (xy)^±1 and (x/y)^±1. So xy = 1 always, and x = y unless g_ZX = g_ZY, where the coherence entry vanishes and the
