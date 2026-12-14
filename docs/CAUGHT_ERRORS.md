@@ -8129,3 +8129,14 @@ Found while writing the plain-words entry of experiments/hardware/REALITY_WINDOW
   - F64CavityModeExposurePi2Inheritance divides g(r) by EigenvalueConventionCoefficient (the eigenvalue convention's 2) where the 2 in 1/(2(r²+1)) is the eigenvector's.
   - Runtime tests not run: they build against Diagnostics files another session was editing.
 - **Anchor.** hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md, review/EMERGING_QUESTIONS.md (EQ-013, EQ-017), data/ibm_chain_gamma0_april2026/README.md, docs/ANALYTICAL_FORMULAS.md (F64, F76, F86), simulations/gamma/dissipation_interval_verification.py, simulations/mirror/multi_site_dissipation_scaling.py, `F64CavityModeExposurePi2Inheritance`, `F76TDecayMirrorPairMiPi2Inheritance`, `UniversalCarrierClaim`.
+
+## 2026-12-14, the sodium chain's theodolite lines pinned in a test: two assertions that could not fail, turns pinned in part, and a sentence that read wider than its nucleus (no new shape)
+
+- **What was wrong.** All in the test and the page sentence before landing.
+  - Two assertions on the branch, `Transposed` false after a read that asked the plain branch and true after one that asked the transposed branch, restated the argument and could not fail; the line's own read, which asks the plain branch first, was not the one pinned.
+  - The offset's turns were not pinned at all and the two nuclei's only on y₁; a turn of ±i on the other three would have passed. The weight −r₊₂/r₋₂ was pinned at one rate pair, the page's.
+  - The new sentence on the Π-reflection followed the two-nucleus clause and read as covering it, where no Π-reflection reads.
+- **How caught.** Tom asked to pin the readings the page quotes from a hand run. One round: a cube lens (every reading derived on the letters and checked by an enumeration of all site-local sandwiches of its own) and the scope step (the settings against the command lines' grammar, the counts 1308 and 49, the copies); no reading on the page was wrong.
+- **Fixed.** The test asks the line's own read and pins the branch it returns; x_l = −y_l on both bits under the splitting and the offset, with a refused tuple each; the two nuclei's four turns with one joint sign; the weight at 15/6 and at 8/3, the inverse refused; "On one nucleus" before the Π-reflection. This closes the previous entries' Left open "pinned in no test".
+- **Shape.** Known: 207, a gate that is a tautology of its own definition (the branch asserted after being asked for); 113 by analogy, a pin narrower than its sentence (one rate pair, one turn).
+- **Anchor:** `compute/MirrorWorld.Tests/TheodoliteTests.cs` (`The_Sodium_Chain_At_Unequal_Rates_The_Lines_The_Page_Quotes`); `experiments/nmr/THE_SODIUM_CHAIN.md` (the section "Unequal up and down rates", its last paragraph).
