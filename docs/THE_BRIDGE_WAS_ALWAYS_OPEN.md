@@ -376,7 +376,10 @@ of the generator's spectrum. See `docs/CAUGHT_ERRORS.md`, 2026-08-29.
 - Whether the outside is conscious or aware
 - Why it interacts with the inside
 - Whether our γ is the outside's γ or something translated
-- Whether a microscopic environment has memory the Markovian model hides
+- Whether a microscopic environment has memory the Markovian model hides;
+  on hardware, whether the BLP non-Markovianity index during long idle
+  intervals differs from the index during active gate sequences (nothing
+  here has measured either window)
 - Whether the mediator (noise/time) is the only channel
 
 We know six properties of how it interacts WITH US. We know

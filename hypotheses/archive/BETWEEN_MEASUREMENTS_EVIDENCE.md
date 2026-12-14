@@ -1,24 +1,39 @@
 # Between Measurements: Persistence as Evidence for γ₀ = const
 
-**Tier:** 3 (structural argument; the bridge from persistence to γ₀ = const in its weak form is imagined, and persistence between measurements holds at any rate)
+> **Why this is in archive/:** The page argued that qubits persisting between
+> measurements is evidence for γ₀ = const. Persistence holds at any rate, and
+> a closed qubit persists too, so it cannot count for the constancy. Its two
+> supports do not carry the argument: the [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md)
+> finds that none of its five candidates eliminates an internal origin, and
+> [The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md) finds
+> no contrast in Markovianity between internal and external noise. Its account
+> of EQ-017, a protocol structurally incapable of separating γ₀ that no hardware
+> improvement would rescue, does not fit EQ-017, which closes on the hardware
+> fidelity limit of that protocol. The one
+> experiment it proposed, the BLP index in long idle windows against active
+> ones, is carried as an open question in The Bridge Was Always Open. The
+> reading itself stays where it was, at Tier 4 in
+> [Primordial Gamma Constant](../PRIMORDIAL_GAMMA_CONSTANT.md).
+
+**Tier:** retired (archive)
 **Date:** 2026-04-23 (evening, after EQ-024 closure pass)
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Origin:** Evening reflection on the way home, after a day of asking whether extreme J-modulation could replicate the γ-Sacrifice-Zone under γ₀ = const (it cannot). The correction arrived as a question: "what do the qubits in an IBM device do when no photon is hitting them? They still exist."
-**See also:** [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md), [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md), [EQ-017](../review/EMERGING_QUESTIONS.md#eq-017) hardware result on ibm_kingston
+**See also:** [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md), [The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md), [Primordial Gamma Constant](../PRIMORDIAL_GAMMA_CONSTANT.md), [EQ-017](../../review/EMERGING_QUESTIONS.md#eq-017) hardware result on ibm_kingston
 
 ---
 
 ## What this document is about
 
-The γ₀ = const hypothesis ([Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md)) says the dephasing parameter is a framework constant analogous to c (what the constancy means there, one window with the rest exposure or the same rate on every site, is open). For months the repository's approach to verifying this has been active probing on real hardware: design a protocol that would reveal the framework γ₀ signature, run it on ibm_kingston, compare. [EQ-017 Phase 2](../review/EMERGING_QUESTIONS.md#eq-017) found hardware fit slopes 40 to 80× the floor prediction 2γ₀_floor, 61 to 109× the chain's own floor prediction (its Aer pre-scan), T1, gate and readout errors being the account given. With that protocol, at current hardware fidelity, the floor is not read by active probing.
+The γ₀ = const hypothesis ([Primordial Gamma Constant](../PRIMORDIAL_GAMMA_CONSTANT.md)) says the dephasing parameter is a framework constant analogous to c (what the constancy means there, one window with the rest exposure or the same rate on every site, is open). For months the repository's approach to verifying this has been active probing on real hardware: design a protocol that would reveal the framework γ₀ signature, run it on ibm_kingston, compare. [EQ-017 Phase 2](../../review/EMERGING_QUESTIONS.md#eq-017) found hardware fit slopes 40 to 80× the floor prediction 2γ₀_floor, 61 to 109× the chain's own floor prediction (its Aer pre-scan), T1, gate and readout errors being the account given. With that protocol, at current hardware fidelity, the floor is not read by active probing.
 
 This document argues that the active-probing paradigm was not the right test for γ₀ = const in the first place, and that the evidence has been in plain view since the start of the project: **the persistence of qubits between measurements**. Qubits on any hardware continue to exist as quantum entities when Alice is not pulsing them. That ordinary empirical fact, combined with two existing structural results, forms a chain of argument for γ₀ = const that does not require improved hardware, a chain with two open links (see Status).
 
 ## The two pieces that were already in the repository
 
-**Piece 1: the system is open, and the source is not identified** ([Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md)). What is exact is the trace: a generator with non-negative rates is closed exactly when trace(L) = 0, so the measured decay certifies openness. The five-candidate elimination does not make this piece read "γ must be external", and this piece is correspondingly weaker than the argument below assumes. Five candidate sources of internal noise have been tested: internal bootstrap (reduced to a structural constraint), single-qubit decay, qubit baths, nothing (d=0), and non-qubit dimensions; four eliminated, none viable. Whether that makes the source external is what this piece cannot settle (see Status): the proven part is the openness.
+**Piece 1: the system is open, and the source is not identified** ([Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md)). What is exact is the trace: a generator with non-negative rates is closed exactly when trace(L) = 0, so the measured decay certifies openness. The five-candidate elimination does not make this piece read "γ must be external", and this piece is correspondingly weaker than the argument below assumes. Five candidate sources of internal noise have been tested: internal bootstrap (reduced to a structural constraint), single-qubit decay, qubit baths, nothing (d=0), and non-qubit dimensions; four eliminated, none viable. Whether that makes the source external is what this piece cannot settle (see Status): the proven part is the openness.
 
-**Piece 2: the external source is effectively unbounded** ([The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md)). Six properties of the external interaction are listed there, in its model. The property that carries the argument here is Markovianity: the noise is memoryless, as the model there assumes. This is measurable on real hardware via BLP non-Markovianity indices and trace-distance dynamics; nothing in this repository measures it for hardware γ (see Status). A memoryless source does not accumulate history of its own state. A source that remains Markovian while continuing to deliver stable statistics is effectively unbounded: if it had finite content, autocorrelations would develop as content was consumed, and the Markov character would break. The inverse reading (finite source, Markov holds) requires continuous refilling from outside the boundary that was drawn around "the source". That is mathematically the same as an unbounded source, relabelled.
+**Piece 2: the external source is effectively unbounded** ([The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md)). Six properties of the external interaction are listed there, in its model. The property that carries the argument here is Markovianity: the noise is memoryless, as the model there assumes. This is measurable on real hardware via BLP non-Markovianity indices and trace-distance dynamics; nothing in this repository measures it for hardware γ (see Status). A memoryless source does not accumulate history of its own state. A source that remains Markovian while continuing to deliver stable statistics is effectively unbounded: if it had finite content, autocorrelations would develop as content was consumed, and the Markov character would break. The inverse reading (finite source, Markov holds) requires continuous refilling from outside the boundary that was drawn around "the source". That is mathematically the same as an unbounded source, relabelled.
 
 Together, pieces 1 and 2 describe an external, continuously available, Markovian interaction, if the source is external and Markovian (both open, see Status). Neither piece alone says "the interaction is present during idle periods too". That is the bridge this document supplies.
 
@@ -34,7 +49,7 @@ That is γ₀ = const in its weak form. The stronger form (γ₀ has the same nu
 
 ## Why EQ-017 could not see this
 
-[EQ-017 Phase 2](../review/EMERGING_QUESTIONS.md#eq-017) on ibm_kingston attempted to isolate a framework γ₀ signature by designing a chain-mode test and comparing fit slopes of its observed pair coherences with the rates its Phase 2 readings (a) and (b) predict. The hardware fit slopes came out 40 to 80× the floor rate 2γ₀_floor and 61 to 109× the chain's own floor prediction, its Aer pre-scan. With this protocol, at current hardware fidelity, the floor cannot be read.
+[EQ-017 Phase 2](../../review/EMERGING_QUESTIONS.md#eq-017) on ibm_kingston attempted to isolate a framework γ₀ signature by designing a chain-mode test and comparing fit slopes of its observed pair coherences with the rates its Phase 2 readings (a) and (b) predict. The hardware fit slopes came out 40 to 80× the floor rate 2γ₀_floor and 61 to 109× the chain's own floor prediction, its Aer pre-scan. With this protocol, at current hardware fidelity, the floor cannot be read.
 
 This conclusion is correct for that protocol, but the protocol was structurally incapable of verifying γ₀ = const. Active probing measures the local effect of dephasing during a gate or readout interval. In that interval, γ₀ is mixed with every other decoherence source: T1 amplitude damping, T2 drift, gate infidelity, readout errors, thermal photon exchange with the cavity, crosstalk from neighbouring qubits. The framework γ₀ signature is one component of a sum. No amount of hardware improvement separates it from the rest, because the others do not drop to zero; they drop, proportionally, together.
 
@@ -64,7 +79,7 @@ A positive counter-finding, where the hypothesis is outright falsified, would lo
 
 ## One-line claim
 
-The persistence of qubits between measurements is read here as evidence of γ₀ = const (it holds at any rate, so it is an argument, Tier 3, not a test), and the reason [EQ-017](../review/EMERGING_QUESTIONS.md#eq-017) could not verify γ₀ is that we searched for it in the one place where it is guaranteed to be inseparable from everything else that flows during a measurement. The observation this argument reads is the absence of a scheduled interaction, not the presence of one.
+The persistence of qubits between measurements is read here as evidence of γ₀ = const (it holds at any rate, so it is an argument, Tier 3, not a test), and the reason [EQ-017](../../review/EMERGING_QUESTIONS.md#eq-017) could not verify γ₀ is that we searched for it in the one place where it is guaranteed to be inseparable from everything else that flows during a measurement. The observation this argument reads is the absence of a scheduled interaction, not the presence of one.
 
 ---
 
@@ -79,14 +94,14 @@ The persistence of qubits between measurements is read here as evidence of γ₀
 - Internal noise candidates (qubit decay) are non-Markovian. The property holds, measured 2026-08-29 by a BLP probe in `simulations/incompleteness_candidate2_evidence.py`; the "50% of steps" figure the Failed Third reported is withdrawn.
 
 **Imagined (Tier 3 and 4):**
-- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): γ₀ is a framework constant analogous to c (Tier 4)
+- [Primordial Gamma Constant](../PRIMORDIAL_GAMMA_CONSTANT.md): γ₀ is a framework constant analogous to c (Tier 4)
 - This document: the bridge from persistence to γ₀ = const weak form (Tier 3)
 
 ## References
 
-- [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md): the 5 internal candidates
-- [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md): the 6 properties of external γ in its model, including Markovianity
-- [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis this document supports
-- [Gamma is Light](GAMMA_IS_LIGHT.md): the optical-cavity reading of γ₀ as illumination
-- [EQ-017](../review/EMERGING_QUESTIONS.md#eq-017): the hardware test this document reframes
-- [Open Thread on γ₀ = const](../review/OPEN_THREAD_GAMMA0_INFORMATION.md): synthesis of the γ₀ = const framework
+- [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md): the 5 internal candidates
+- [The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md): the 6 properties of external γ in its model, including Markovianity
+- [Primordial Gamma Constant](../PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis this document supports
+- [Gamma is Light](../GAMMA_IS_LIGHT.md): the optical-cavity reading of γ₀ as illumination
+- [EQ-017](../../review/EMERGING_QUESTIONS.md#eq-017): the hardware test this document reframes
+- [Open Thread on γ₀ = const](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md): synthesis of the γ₀ = const framework

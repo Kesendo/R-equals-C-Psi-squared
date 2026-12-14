@@ -4,7 +4,7 @@
 **Date:** 2026-04-23
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Source:** C# brecher scans at N=5, 7, 9 (commits `dbf396a`, `d22c0fe`) compared to [Resonant Return](RESONANT_RETURN.md) Test 8. The initial Python draft (commit `bf080a3`, `eq024_refinement_shadow_lens_broken.py`) used a coarse t-grid that systematically missed early peaks and has been superseded; see Correction note below.
-**See also:** [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md), [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md), [Between Measurements](../../hypotheses/BETWEEN_MEASUREMENTS_EVIDENCE.md)
+**See also:** [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md), [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)
 
 ---
 
@@ -335,7 +335,6 @@ Under γ₀ = const, with the bonding-mode menu:
 - [Resonant Return](RESONANT_RETURN.md) Test 8: the γ-Sacrifice-Zone formula and 360× baseline
 - [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md): Class 3 blindness of \|+⟩⁵ under Heisenberg, which makes it a poor receiver
 - [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis that, read as the same rate on every site, closes γ-profile engineering operationally
-- [Between Measurements](../../hypotheses/BETWEEN_MEASUREMENTS_EVIDENCE.md): an argument for γ₀ = const (Tier 3) this reframing is consistent with
 - `simulations/eq024_refinement_shadow_lens_broken.py`: initial Python Brecher-test draft (commit `bf080a3`, coarse t-grid, superseded)
 - `simulations/gamma/check_brecher_n5_finegrid.py`: Python fine-grid verification at N=5 (commit `dbf396a`)
 ## Update 2026-04-28: parity prediction (untested, framework primitive added)
