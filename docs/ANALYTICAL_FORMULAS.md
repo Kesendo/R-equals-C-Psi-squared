@@ -11838,7 +11838,12 @@ rates (the one-bit form at one to three nuclei with the real part of each block'
 rung, the hole on three graphs), and
 `SodiumUnequalRatesWitness` (the map at unequal rates on every cell at one and two nuclei: the
 price, the exchanged form through S, S_XY with the offsets reversed, and the transpose after S_XY
-with H kept for Z strings of odd length); the root gates the
+with H kept for Z strings of odd length), with its children `SodiumZTurnsWitness` (the turns about Z: F's
+signs on every string of four letters, a turn's phases on the jumps, and the members and controls with their
+parts) and `SodiumSharpSubspacesWitness` (the sharp subspaces at two nuclei under the full coupling at zero
+splitting, exactly over ℚ(i): the F_M, and, for identical nuclei, the order ±4 differences and, at zero offset, the
+dimensions of U_m, Û_m, K_m and K̂_m with spec L|U_m = −spec L†|Û_m − 2s_m at equal rates and at two points
+apart, its control under an offset, and K₀ at two temperatures); the root gates the
 first two children's builders against the root's generator,
 entry by entry after a diagonal similarity: `SodiumTopOrdersWitness`'s at the Ising coupling, both truncations and the
 full coupling, `SodiumIsingChainWitness`'s, from Z strings, at the Ising coupling. Gated by

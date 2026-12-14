@@ -925,7 +925,7 @@ def part5d():
     ok_u, miss_u = read(Hu, False); ok_ut, _ = read(Hu, True)
     _, miss_c = read(Hu + 2 * Iz1 @ Iz2, False)
     check(f"3 ZZII + 5 (2 IIZI + IIIZ), the nuclei uncoupled: no turn by pi serves either element ({sum(ok_u.values()) + sum(ok_ut.values())} of 8), "
-          f"yet {miss_u} of {len(parts)} parts miss -s_B, each nucleus pairing in a class of its own; with the Ising coupling (2 I_z)(2 I_z) "
+          f"yet {miss_u} of {len(parts)} parts miss -s_B, each nucleus pairing in a class of its own; with the Ising coupling 2 (2 I_z)(2 I_z) "
           f"added, {miss_c} of {len(parts)} miss",
           not any(ok_u.values()) and not any(ok_ut.values()) and miss_u == 0 and miss_c == len(parts))
     ok, miss = read(Ho + 2 * ps('ZZII'), True)

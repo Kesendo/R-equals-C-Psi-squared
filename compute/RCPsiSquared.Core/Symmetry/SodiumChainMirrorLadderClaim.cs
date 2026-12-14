@@ -95,7 +95,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// a conditional shift meets an arrow that 2 × 2 loses its exceptional point, and its two eigenvalues their mirror across the
 /// vertical line. Live in <c>SodiumUnequalRatesWitness</c> (the price form, the exchanged form through S,
 /// S_XY with the offsets reversed, and the transpose after S_XY with H kept for Z strings of odd length, at one and two
-/// nuclei), and at unequal rates in <c>SodiumIsingChainWitness</c> and
+/// nuclei), the turns about Z in its child <c>SodiumZTurnsWitness</c>, and at unequal rates in <c>SodiumIsingChainWitness</c> and
 /// <c>SodiumTopOrdersWitness</c> (the factorizations, the latter also the hole's δ² where its exceptional point was).</para>
 ///
 /// <para>Live witness: <c>inspect --root sodiumchain</c>
@@ -108,7 +108,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// and <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
 /// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
 /// nuclei, the hole on three graphs, no spins ½ there), and <c>SodiumUnequalRatesWitness</c>, the
-/// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>). The root gates the first two children's builders
+/// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>), with its children <c>SodiumZTurnsWitness</c>
+/// and <c>SodiumSharpSubspacesWitness</c> (the turns about Z on single bits, and the sharp subspaces under the full coupling at
+/// zero splitting at two nuclei, exactly over ℚ(i)). The root gates the first two children's builders
 /// against the root's generator, entry by entry after a diagonal similarity (the root's gate 9).</para></summary>
 public sealed class SodiumChainMirrorLadderClaim : Claim
 {
@@ -244,7 +246,7 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "the one hole under its couplings (R = −3[[r₋₁, r₊₁], [r₋₁, r₊₁]] in the order bra hole, ket hole, for nuclei sharing one offset, J₀ and both J₁ rates), an arrow " +
                          "3(r₊q − r₋q) in each population bit's 2 × 2; where a conditional shift meets an arrow that 2 × 2 loses its exceptional " +
                          "point, and its two eigenvalues their mirror across the vertical line; live: the price form, the " +
-                         "exchanged form through S, S_XY and, for Z strings of odd length, the transpose after S_XY, in SodiumUnequalRatesWitness, the factorizations in SodiumIsingChainWitness and " +
+                         "exchanged form through S, S_XY and, for Z strings of odd length, the transpose after S_XY, in SodiumUnequalRatesWitness, the turns about Z in its child SodiumZTurnsWitness, the factorizations in SodiumIsingChainWitness and " +
                          "SodiumTopOrdersWitness, the latter also the hole's δ² where its exceptional point was");
         }
     }

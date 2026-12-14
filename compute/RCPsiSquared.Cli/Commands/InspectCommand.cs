@@ -1328,7 +1328,8 @@ public static class InspectCommand
             "and three of spins ½), both also at unequal up and down rates (the one-bit form at one to three nuclei, the hole on " +
             "three graphs), and \"Unequal up and down rates\" (the mirror on every cell at one and two nuclei: the price an operator " +
             "of the levels' escape rates; the same map as S·L·S⁻¹ = −L_H − D(−J₀; r̃)† − c, read for Z strings, r̃ the exchanged rates; F137's S_XY bringing the rates back with J₀ and " +
-            "the offsets reversed; and the transpose after S_XY with J₀ reversed and H kept, for Z strings of odd length). " +
+            "the offsets reversed; and the transpose after S_XY with J₀ reversed and H kept, for Z strings of odd length; with two children, " +
+            "the turns about Z on single bits and the sharp subspaces under the full coupling at zero splitting at two nuclei, exactly over ℚ(i)). " +
             "Optional integers --J0 --J1 --J2 --d --c (defaults 6, 4, 2, 4, 1) " +
             "(typed: SodiumChainMirrorLadderClaim; experiments/nmr/THE_SODIUM_CHAIN.md)",
             c => new SodiumChainWitness(

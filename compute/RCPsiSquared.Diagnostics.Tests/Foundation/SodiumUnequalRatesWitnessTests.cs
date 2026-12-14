@@ -84,6 +84,10 @@ public class SodiumUnequalRatesWitnessTests
         Assert.True(W.Holds);
         Assert.DoesNotContain("NOT", W.Summary);
         Assert.DoesNotContain("NOT", string.Join(" ", W.Children.Select(c => c.Summary)));
-        Assert.Equal(4, W.Children.Count());
+        Assert.Equal(6, W.Children.Count());
+        Assert.IsType<SodiumZTurnsWitness>(W.Children.ElementAt(4));
+        Assert.IsType<SodiumSharpSubspacesWitness>(W.Children.ElementAt(5));
+        Assert.True(W.Turns.Holds);
+        Assert.True(W.SharpSubspaces.Holds);
     }
 }

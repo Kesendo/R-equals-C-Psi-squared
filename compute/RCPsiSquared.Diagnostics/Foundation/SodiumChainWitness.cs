@@ -1155,99 +1155,13 @@ public sealed class SodiumChainWitness : IInspectable
         return readings;
     }
 
-    private static BigInteger CommonScale(IEnumerable<Mat> ms)
-    {
-        BigInteger scale = BigInteger.One;
-        foreach (var mm in ms) scale = BigRational.Lcm(scale, DenominatorLcm(mm));
-        return scale;
-    }
+    private static BigInteger CommonScale(IEnumerable<Mat> ms) => ExactBlocks.CommonScale(ms);
 
     /// <summary>det(x − scale·M) for the direct sum of the blocks <paramref name="ms"/>.</summary>
-    private static GaussianInteger[] Chi(IEnumerable<Mat> ms, BigInteger scale)
-    {
-        var chi = new[] { GaussianInteger.One };
-        foreach (var mm in ms) chi = GaussianPolynomial.Multiply(chi, ScaledCharpoly(mm, scale));
-        return chi;
-    }
+    private static GaussianInteger[] Chi(IEnumerable<Mat> ms, BigInteger scale) => ExactBlocks.Chi(ms, scale);
 
-    private static (int Dim, Mat? Restriction, bool Invariant) Hull(Mat l, int[] comp, Func<int, bool> inside, Mat[] annihilators)
-    {
-        int s = comp.Length;
-        var lc = Submatrix(l, comp);
-        var basis = new List<GaussianRational[]>();
-        var pivots = new List<int>();
-        var queue = new Queue<GaussianRational[]>();
-
-        void Offer(GaussianRational[] row)
-        {
-            var v = (GaussianRational[])row.Clone();
-            for (int t = 0; t < basis.Count; t++)
-            {
-                var f = v[pivots[t]];
-                if (f.IsZero) continue;
-                for (int col = 0; col < s; col++)
-                    if (!basis[t][col].IsZero) v[col] -= f * basis[t][col];
-            }
-            int piv = Array.FindIndex(v, z => !z.IsZero);
-            if (piv < 0) return;
-            var inv = GaussianRational.One / v[piv];
-            for (int col = 0; col < s; col++) v[col] *= inv;
-            foreach (var b in basis)                              // keep the basis fully reduced
-            {
-                var f = b[piv];
-                if (f.IsZero) continue;
-                for (int col = 0; col < s; col++)
-                    if (!v[col].IsZero) b[col] -= f * v[col];
-            }
-            basis.Add(v);
-            pivots.Add(piv);
-            queue.Enqueue(v);
-        }
-
-        for (int p = 0; p < s; p++)
-            if (!inside(comp[p]))
-            {
-                var e = ZeroRow(s);
-                e[p] = GaussianRational.One;
-                Offer(e);
-            }
-        foreach (var x in annihilators)
-            for (int g = 0; g < Dim; g++)
-            {
-                var row = ZeroRow(s);
-                bool any = false;
-                for (int p = 0; p < s; p++)
-                    if (!x[g, comp[p]].IsZero) { row[p] = x[g, comp[p]]; any = true; }
-                if (any) Offer(row);
-            }
-        while (queue.Count > 0)
-        {
-            var v = queue.Dequeue();
-            var w = ZeroRow(s);
-            for (int i = 0; i < s; i++)
-            {
-                if (v[i].IsZero) continue;
-                for (int j = 0; j < s; j++)
-                    if (!lc[i, j].IsZero) w[j] += v[i] * lc[i, j];
-            }
-            Offer(w);
-        }
-
-        var free = Enumerable.Range(0, s).Where(c => !pivots.Contains(c)).ToArray();
-        int k = free.Length;
-        if (k == 0) return (0, null, true);
-        var basisMat = Zero(s, k);
-        for (int f = 0; f < k; f++)
-        {
-            basisMat[free[f], f] = GaussianRational.One;
-            for (int t = 0; t < basis.Count; t++) basisMat[pivots[t], f] = -basis[t][free[f]];
-        }
-        var lb = Mul(lc, basisMat);
-        var restriction = Zero(k, k);
-        for (int a = 0; a < k; a++)
-            for (int b = 0; b < k; b++) restriction[a, b] = lb[free[a], b];  // the basis is the identity on the free rows
-        return (k, restriction, Equal(lb, Mul(basisMat, restriction)));
-    }
+    private static (int Dim, Mat? Restriction, bool Invariant) Hull(Mat l, int[] comp, Func<int, bool> inside, Mat[] annihilators) =>
+        ExactBlocks.Hull(l, comp, inside, annihilators);
 
     private static bool PageQuotientMatches(GaussianInteger[] chiK, GaussianInteger[] chiU, BigInteger scale)
     {
@@ -1266,73 +1180,22 @@ public sealed class SodiumChainWitness : IInspectable
 
     /// <summary>χ of the principal submatrix on <paramref name="idx"/>, scaled to Gaussian integers by
     /// the lcm of its denominators (returned): the product over the connected components inside it.</summary>
-    private static GaussianInteger[] BlockCharpoly(Mat l, int[] idx, out BigInteger scale)
-    {
-        var sub = Submatrix(l, idx);
-        scale = DenominatorLcm(sub);
-        var chi = new[] { GaussianInteger.One };
-        foreach (var comp in Components(sub))
-            chi = GaussianPolynomial.Multiply(chi, ScaledCharpoly(Submatrix(sub, comp), scale));
-        return chi;
-    }
+    private static GaussianInteger[] BlockCharpoly(Mat l, int[] idx, out BigInteger scale) => ExactBlocks.BlockCharpoly(l, idx, out scale);
 
-    private static BigInteger DenominatorLcm(Mat m)
-    {
-        BigInteger c = BigInteger.One;
-        foreach (var z in m) c = BigRational.Lcm(BigRational.Lcm(c, z.Re.Denominator), z.Im.Denominator);
-        return c;
-    }
+    private static BigInteger DenominatorLcm(Mat m) => ExactBlocks.DenominatorLcm(m);
 
     /// <summary>det(x − scale·M) over ℤ[i] (Berkowitz, division free).</summary>
-    private static GaussianInteger[] ScaledCharpoly(Mat m, BigInteger scale)
-    {
-        int n = m.GetLength(0);
-        var g = new GaussianInteger[n, n];
-        for (int a = 0; a < n; a++)
-            for (int b = 0; b < n; b++)
-            {
-                var re = m[a, b].Re * scale;
-                var im = m[a, b].Im * scale;
-                if (!re.IsInteger || !im.IsInteger) throw new InvalidOperationException("scale does not clear the denominators");
-                g[a, b] = new GaussianInteger(re.Numerator, im.Numerator);
-            }
-        return GaussianPolynomial.Trim(GaussianMatrixCharpoly.Characteristic(g));
-    }
+    private static GaussianInteger[] ScaledCharpoly(Mat m, BigInteger scale) => ExactBlocks.ScaledCharpoly(m, scale);
 
     /// <summary>χ(−x − shift) = (−1)^deg·χ(x) identically: the spectrum is symmetric about −shift/2.</summary>
-    private static bool IsPalindromic(GaussianInteger[] chi, BigInteger shift)
-    {
-        chi = GaussianPolynomial.Trim(chi);
-        var mirrored = GaussianPolynomial.Trim(GaussianPolynomial.ComposeLinear(chi, -GaussianInteger.One, new GaussianInteger(-shift, BigInteger.Zero)));
-        if (mirrored.Length != chi.Length) return false;
-        bool odd = (chi.Length - 1) % 2 == 1;
-        for (int i = 0; i < chi.Length; i++)
-            if (!mirrored[i].Equals(odd ? -chi[i] : chi[i])) return false;
-        return true;
-    }
+    private static bool IsPalindromic(GaussianInteger[] chi, BigInteger shift) => ExactBlocks.IsPalindromic(chi, shift);
 
     // ===== components =====
 
     /// <summary>The connected components of the union of the nonzero patterns (as undirected graphs).</summary>
-    private static List<int[]> Components(params Mat[] ms)
-    {
-        int n = ms[0].GetLength(0);
-        var parent = Enumerable.Range(0, n).ToArray();
-        int Find(int a) { while (parent[a] != a) a = parent[a] = parent[parent[a]]; return a; }
-        foreach (var m in ms)
-            for (int a = 0; a < n; a++)
-                for (int b = 0; b < n; b++)
-                    if (a != b && !m[a, b].IsZero) parent[Find(a)] = Find(b);
-        return Enumerable.Range(0, n).GroupBy(Find).Select(g => g.ToArray()).ToList();
-    }
+    private static List<int[]> Components(params Mat[] ms) => ExactBlocks.Components(ms);
 
-    private static Mat Submatrix(Mat l, int[] idx)
-    {
-        var r = Zero(idx.Length);
-        for (int a = 0; a < idx.Length; a++)
-            for (int b = 0; b < idx.Length; b++) r[a, b] = l[idx[a], idx[b]];
-        return r;
-    }
+    private static Mat Submatrix(Mat l, int[] idx) => ExactBlocks.Submatrix(l, idx);
 
     // ===== strings =====
 

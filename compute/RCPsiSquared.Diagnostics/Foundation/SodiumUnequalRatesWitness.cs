@@ -34,10 +34,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// (<c>simulations/sodium_chain_unequal_rates.py</c>, from the spin matrices and the letters it checks against them), which
 /// also reads S_IZ, under a real H and one that is not, the transpose after S_XY on its parts and, for a real diagonal H, its
 /// pieces, with two members that are not diagonal, one real (XX⊗ZI) and one not (YX⊗ZI), beside a control with terms of both
-/// kinds, turns about Z on single bits, the sharp subspaces under the full coupling, the spectra by coherence order and bright set, the page's form on pieces and
+/// kinds, the spectra by coherence order and bright set, the page's form on pieces and
 /// whole parts with controls odd under the flip, the parent page's form within one order against its sufficient condition, no
 /// shifted population bit with an arrow, the equal-splitting truncation's flip-flop under the price form, and the 2 × 2 symbolically. The factorizations at unequal
-/// rates are read in <see cref="SodiumIsingChainWitness"/> and <see cref="SodiumTopOrdersWitness"/>.</para>
+/// rates are read in <see cref="SodiumIsingChainWitness"/> and <see cref="SodiumTopOrdersWitness"/>; the turns about Z on
+/// single bits in the child <see cref="SodiumZTurnsWitness"/>, the sharp subspaces under the full coupling in the child
+/// <see cref="SodiumSharpSubspacesWitness"/>.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumUnequalRatesWitness : IInspectable
@@ -108,6 +110,15 @@ public sealed class SodiumUnequalRatesWitness : IInspectable
     public bool ReversedHolds => Readings.Count == 2 && Readings.All(x => x.ReversedHolds);
     public bool Holds => PriceHolds && ReversedHolds && FlipHolds && TransposedFlipHolds && GaugedIsPhysical &&
                          EscapeRatesReadOffTheGenerator && EscapeRatesDiffer;
+
+    private SodiumZTurnsWitness? _turns;
+    private SodiumSharpSubspacesWitness? _sharp;
+
+    /// <summary>Turns about Z on single bits widen both classes (built on first use).</summary>
+    public SodiumZTurnsWitness Turns => _turns ??= new SodiumZTurnsWitness();
+
+    /// <summary>The sharp subspaces under the full coupling (built on first use).</summary>
+    public SodiumSharpSubspacesWitness SharpSubspaces => _sharp ??= new SodiumSharpSubspacesWitness();
 
     // ===== the building blocks =====
 
@@ -406,6 +417,9 @@ public sealed class SodiumUnequalRatesWitness : IInspectable
                          $" ({Verdict(TransposedFlipHolds, "exact", "NOT exact")}); the parts pairing about −s_B and, for the real diagonal member, every piece in the parent page's form are the verifier's, " +
                          "as are two members that are not diagonal, one real (XX⊗ZI) and one not (YX⊗ZI).",
                 provenance: NodeProvenance.Live);
+
+            yield return Turns;
+            yield return SharpSubspaces;
         }
     }
 
