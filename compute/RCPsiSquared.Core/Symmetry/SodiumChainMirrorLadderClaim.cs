@@ -23,10 +23,12 @@ namespace RCPsiSquared.Core.Symmetry;
 /// splittings: the coupling keeps Q but moves brightness, and K_m, the largest L-invariant subspace
 /// inside the cells with m bright nuclei (identical rates, each pair's two jumps at one rate), is palindromic about −s_m. The full
 /// secular dipolar coupling: its eight √3 strings anticommute with Q and break S; at J₀ = 0,
-/// J₁, J₂ > 0 the global mirror about −σ breaks (F158: the far span is Q alone and Q does not
+/// J₁, J₂ > 0 on every nucleus the global mirror about −σ breaks (F158: the far span is Q alone and Q does not
 /// commute with H, for any non-zero coefficient of the √3 strings), and at J₀ = 0 with J₁ = 0 on every nucleus or J₂ = 0 on every
 /// nucleus, each pair at one rate, a turn about the total I_z in the place of Q brings it back for any real H keeping the
-/// total magnetic number; with each pair's two jumps at one rate, U_m, the largest
+/// total magnetic number; at J₀ = 0 under a·I_zI_z + b·(I₊I₋ + I₋I₊), each pair at one rate, a product of one factor per nucleus, e^{iθ_k·I_z,k} (π where J₁ is
+/// on, ±π/2 where J₂ is, one angle per component of the flip-flop graph) or ZZ_k on a nucleus no flip-flop touches, does wherever
+/// every component of two or more nuclei of the flip-flop graph has J₁ off throughout or J₂ off throughout; with each pair's two jumps at one rate, U_m, the largest
 /// L-invariant subspace inside V = {x : H₃x = 0 = xH₃} and the m-bright cells, is palindromic about −s_m for any
 /// real H₃ anticommuting with Q, and K₀ is not palindromic about −s₀ when J₁, J₂ > 0 and the coupling is on (the identity has no partner). Under a gradient
 /// shared with one real correlation c_q per coherence order (two nuclei, equal rates, a real H commuting with Q) the price
@@ -110,8 +112,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
 /// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
 /// nuclei, the hole on three graphs, no spins ½ there), <c>SodiumTwoHolesWitness</c>, the block of order 3n − 2, two
-/// holes, read in C# alone, <c>SodiumTurnMirrorWitness</c>, the whole generator at J₀ = 0 with J₁ = 0 on every nucleus or J₂ = 0 on every
-/// nucleus, and
+/// holes, read in C# alone, <c>SodiumTurnMirrorWitness</c>, the whole generator at J₀ = 0 under one factor per nucleus, a turn about I_z or
+/// ZZ, and
 /// <c>SodiumUnequalRatesWitness</c>, the
 /// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>), with its children <c>SodiumZTurnsWitness</c>
 /// and <c>SodiumSharpSubspacesWitness</c> (the turns about Z on single bits, and the sharp subspaces under the full coupling at
@@ -176,8 +178,8 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             "two jumps at one rate except where stated, secular in the Larmor frequency with each nucleus's splitting kept whole): for a real H commuting with " +
             "Q = ⊗ZZ_k, S(ρ) = Q·ρᵀ gives S·L(J₀)·S⁻¹ = −L(−J₀) − 6Σ_k(J₁,k + J₂,k); if H commutes with every ZZ_k, the part " +
             "with bright set B pairs about −s_B, s_B = 3Σ_k(J₁,k + J₂,k) + 3Σ_{k∈B} J₀,k; with equal splittings and identical rates the ladder holds " +
-            "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0, the " +
-            "global mirror (with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus a turn about the total I_z brings it back), while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung; " +
+            "on the sharp subspaces K_m; the full secular dipolar coupling breaks S at its √3 strings and, at J₀ = 0 with J₁, J₂ > 0 on every nucleus, the " +
+            "global mirror, which at J₀ = 0, each pair at one rate, comes back by a turn about the total I_z with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus and, under a·I_zI_z + b·(I₊I₋ + I₋I₊), by one factor per nucleus (a turn, or ZZ on a nucleus no flip-flop touches) wherever every component of two or more nuclei of the flip-flop graph has J₁ off throughout or J₂ off throughout; while the invariant part of the √3 coupling's two-sided kernel inside each rung's cells pairs about that rung; " +
             "Z strings on one or two bits give, in Souza et al.'s labelling and on each block of the bits' coherence orders, a " +
             "constant plus one 2 × 2 per bit in a population letter; and under couplings a·I_zI_z + b(I₊I₋ + I₋I₊), the full dipolar one " +
             "included, the 2n cells of order 3n − 1, one hole, are, for nuclei that share one offset and the rates J₀ and J₁, one " +
@@ -225,9 +227,10 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
             yield return new InspectableNode("equal splittings and the full coupling",
                 summary: "equal splittings: the satellite flip-flop keeps Q, moves m by 0 or ±2, and, for identical rates with each pair's two jumps at one rate, K_m pairs about −s_m; the full " +
                          "secular dipolar coupling: eight √3 strings anticommuting with Q break S, the global mirror about −σ breaks at " +
-                         "J₀ = 0 with J₁, J₂ > 0 (F158), and holds again at J₀ = 0 where J₁ = 0 on every nucleus or J₂ = 0 on every nucleus, each pair at one rate, by S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} " +
+                         "J₀ = 0 with J₁, J₂ > 0 on every nucleus (F158), and holds again at J₀ = 0 where J₁ = 0 on every nucleus or J₂ = 0 on every nucleus, each pair at one rate, by S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} " +
                          "(θ = π, ⊗IZ up to a phase, at J₂ = 0; θ = π/2 at J₁ = 0) carrying L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), for any real H keeping the total magnetic " +
-                         "number, live in SodiumTurnMirrorWitness; for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+                         "number; and at J₀ = 0 under a·I_zI_z + b·(I₊I₋ + I₋I₊), each pair at one rate, by U = ∏_k U_k, U_k = e^{iθ_k·I_z,k} (π where J₁ is on, ±π/2 where J₂ is, one angle per component) or ZZ_k on a nucleus no flip-flop touches, wherever every component of two or more nuclei of the flip-flop graph has J₁ off throughout or J₂ off throughout " +
+                         "(on the pair with J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, Tr(L − μ)⁷ ≠ 0 about the mean at the point read, so no element pairs that spectrum), live in SodiumTurnMirrorWitness; for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
             yield return new InspectableNode("the Ising coupling: one 2 × 2 for each bit",
                 summary: "in Souza et al.'s labelling the relaxation keeps every bit's coherence order; with H of Z strings on one or two " +
                          "bits L on each block of fixed bit orders is a constant plus one 2 × 2 per bit in a population letter, in its letters I and Z " +

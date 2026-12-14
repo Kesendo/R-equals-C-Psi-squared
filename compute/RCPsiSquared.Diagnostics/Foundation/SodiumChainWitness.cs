@@ -75,7 +75,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
 /// rates (the one-bit form at one to three nuclei, the hole on three graphs), <see cref="SodiumTwoHolesWitness"/>, the order
 /// 3n − 2 of the same section, two holes, <see cref="SodiumTurnMirrorWitness"/>, the full coupling's mirror at J₀ = 0
-/// with J₁ or J₂ zero on every nucleus, and <see cref="SodiumUnequalRatesWitness"/>,
+/// under one factor per nucleus, a turn about I_z or ZZ, and <see cref="SodiumUnequalRatesWitness"/>,
 /// "Unequal up and down rates", the mirror at one and two nuclei.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
@@ -1595,8 +1595,8 @@ public sealed class SodiumChainWitness : IInspectable
 
     private SodiumTurnMirrorWitness? _turnMirror;
 
-    /// <summary>The whole generator at J₀ = 0 with J₁ or J₂ zero on every nucleus, reflected by a turn about the total I_z, on the pair and the
-    /// ring of three, built on first use (it does not depend on the user point).</summary>
+    /// <summary>The whole generator at J₀ = 0 under one factor per nucleus, a turn about I_z or ZZ (the conditions in the child's own
+    /// summary and on the page), on the pair and the ring of three, built on first use (it does not depend on the user point).</summary>
     public SodiumTurnMirrorWitness TurnMirror => _turnMirror ??= new SodiumTurnMirrorWitness();
 
     private SodiumUnequalRatesWitness? _unequalRates;

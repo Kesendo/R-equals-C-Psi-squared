@@ -5,9 +5,8 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The sodium chain at J₀ = 0 with J₁ = 0 on every nucleus or J₂ = 0 on every nucleus (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the full secular
-/// dipolar coupling): the lemma's S with a turn about the total I_z in the place of Q carries L onto −L − 2s on every cell,
-/// exactly over ℚ(i), with the other turn, both rates on, the two rates off on different nuclei, J₀ on and Q under the full coupling as controls.</summary>
+/// <summary>The readings of <see cref="SodiumTurnMirrorWitness"/> (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the full secular dipolar
+/// coupling): every identity reading as expected, and the moments of its two pairs and of the control.</summary>
 public class SodiumTurnMirrorWitnessTests
 {
     private static readonly SodiumTurnMirrorWitness W = new();
@@ -20,8 +19,19 @@ public class SodiumTurnMirrorWitnessTests
     {
         foreach (var r in W.Readings) _out.WriteLine($"{r.Label}, {r.Turn}: holds {r.Holds}, expected {r.Expected}, cells {r.Cells}");
         Assert.All(W.Readings, r => Assert.True(r.AsStated));
-        Assert.Equal(4, W.Readings.Count(r => r.Holds));
-        Assert.Contains(W.Readings, r => r.Holds && r.Cells == 4096);
+        Assert.Equal(10, W.Readings.Count(r => r.Holds));
+        Assert.Contains(W.Readings, r => r.Holds && r.Cells == 4096 && r.Turn.StartsWith("per nucleus"));
         Assert.True(W.Holds);
+    }
+
+    [Fact]
+    public void AFlipFlopJoiningTheTwoKinds_BreaksThePairing_AtTheSeventhMoment()
+    {
+        foreach (var x in new[] { W.Joined, W.BothOnJoined, W.Apart }) _out.WriteLine($"{x.Label}: p3 = {x.P3}, p5 = {x.P5}, p7 = {x.P7}");
+        Assert.True(W.Joined.P3.IsZero && W.Joined.P5.IsZero);
+        Assert.False(W.Joined.P7.IsZero);
+        Assert.True(W.BothOnJoined.P3.IsZero && W.BothOnJoined.P5.IsZero);
+        Assert.False(W.BothOnJoined.P7.IsZero);
+        Assert.True(W.Apart.P3.IsZero && W.Apart.P5.IsZero && W.Apart.P7.IsZero);
     }
 }

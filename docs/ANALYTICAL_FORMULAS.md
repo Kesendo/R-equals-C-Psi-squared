@@ -11658,13 +11658,20 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
 - *The full secular dipolar coupling* keeps eight strings with coefficient √3,
   a satellite of one nucleus against the central transition of the other,
   exactly the strings H₃ that anticommute with Q; they break S, and, computed at
-  zero splitting, at J₀ = 0 with J₁, J₂ > 0 the global mirror about −σ, the only
+  zero splitting, at J₀ = 0 with J₁, J₂ > 0 on every nucleus the global mirror about −σ, the only
   candidate centre, breaks exactly at every length (F158); where, at J₀ = 0, J₁ = 0
   on every nucleus or J₂ = 0 on every nucleus, it holds again, at any splittings and
   offsets per nucleus and each pair's two jumps at one rate, for any real coupling
   that keeps the total magnetic number: S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} (θ = π,
   ⊗IZ up to a phase, at J₂ = 0; θ = π/2 at J₁ = 0)
-  carries L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), no θ reversing both jump families. The
+  carries L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), no θ reversing both jump families;
+  at J₀ = 0 under a·I_zI_z + b·(I₊I₋ + I₋I₊) per bond, each pair at one rate, the same S with U = ∏_k U_k
+  carries L onto −L − 2s wherever every component of two or more nuclei of the graph
+  of bonds with b ≠ 0 has J₁ off on all its nuclei or J₂ off on all of them: U_k =
+  e^{iθ_k·I_z,k} with θ_k = π where J₁ is on and ±π/2 where J₂ is, one angle on each
+  component, or ZZ_k on a nucleus no such bond touches; at J₀ = 0 with J₂ alone on one
+  nucleus of a pair and J₁ alone on the other, b ≠ 0, Tr(L − μ)⁷ ≠ 0 about the mean μ = −s at the point
+  read, so no element pairs that spectrum. The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
   any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
@@ -11940,7 +11947,7 @@ carries the pairing on all of K₁ (it does on the cells of order ±8); the bloc
 of order 3n − 2 beyond its three closed pieces, whether in general and why at J₀ = 0 under the full coupling with J₁, J₂ > 0 its third centred moment vanishes, and whether it pairs at some J₀ ≠ 0; the top orders at other spins; at unequal up and down rates the
 block of order 3n − 2, a shared gradient, the free induction decay, the sharp subspaces under the equal-splitting
 truncation and, under the full coupling, at other rates, with a splitting or an offset, for nuclei that differ and at three nuclei, and whether a real H that couples the nuclei and meets neither widened condition keeps the ladder;
-whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium. Each item stands in full in the Open list of one of the two pages.
+whether U₁ = K₁ off the plane q = d (two nuclei; read on the components and their intersections, not proved), and on that plane where in codimension two K₁ exceeds U₁ by more than the resonant pair besides J₁ = J₂ = 0, and whether K₁ pairs about −s₁ there; whether K₃ = U₃; under a shared gradient, the spectrum with a splitting or with a coupling outside the algebra of the Γ_a⊗Γ_a, beyond the absence of a centre, three or more nuclei, and further relaxation channels; a sample in which a static coupling between sodium nuclei and their motionally narrowed relaxation coexist, and for the full coupling a cubic site in a solid with a relaxation of this form; whether one statement holds the invariant hulls inside a kernel (K_m and U_m, F157, the undamped space, F89's AT lock); the d > 2 question of [Qubit Necessity](QUBIT_NECESSITY.md) §8a; the pool label beyond its own exchange; the third map's one stratum and its reach beyond sodium; at J₀ = 0 where a component of two or more nuclei of the graph of bonds with b ≠ 0 holds a nucleus with J₁ on and one with J₂ on, the same nucleus included, elements other than the product form above (turns about each I_z,k, or ZZ_k), read only at one point on each of two pairs. Each item stands in full in the Open list of one of the two pages.
 **Replaces:** diagonalising the 16 × 16 generator to find its centres: c₁ and
 c₂ are read off the densities.
 **Source:** [The Sodium Nucleus: Two Mirrors](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md);
