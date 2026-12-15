@@ -28,6 +28,18 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// diagonal term κ₂ = 0 and κ₄ = 7838208·J₂,1·J₁,0²; a splitting on nucleus 1 alone keeps κ₂ = 0, one on nucleus 0 alone, or J₂ on
 /// both nuclei with no diagonal term, makes it non-zero.</para>
 ///
+/// <para>C = 7838208 as a count of walks, read on the words themselves (a route apart from the generator: Pauli letters
+/// at 3/2 their rate, XI and YI for J₂ on nucleus 0, ZX and ZY for J₁ on nucleus 1, and the flip-flop F, exact in the gauge
+/// σ = (1, √3, 2√3, 6) on each nucleus with every jump letter scaled by √3, which makes every entry rational and multiplies
+/// each term by 27): in the plain letters, Σ over the 13440 words of one J₂, two J₁ and four flip-flops, each on the ket or
+/// the bra, of (−i)^#ket flip-flops·i^#bra flip-flops·Tr(ket word)·Tr(bra word) is (8/27)·C; exactly 336 = 7·12·4 words are
+/// not zero, exactly those whose ket and bra words each carry a flip-flop between the two J₁ jumps and the other on either
+/// side of the J₂ jump, with an even number of Y letters, and every one contributes the same, (48√3)² (27 times that in the
+/// scaled letters); the ket trace of J₂ F J₁ F J₁ (XI, ZX, ZX) is 8 level paths of one value, and on every side word of the
+/// two forms the paths are 8, of one value ±6√3 (±54 in the scaled letters) where the Y letters are even, the trace zero where they are odd; and C needs the satellite part
+/// of the flip-flop on both nuclei and the part central on nucleus 0, satellite on nucleus 1, either alone giving zero, and the
+/// first with the roles of the nuclei exchanged in the second giving zero too.</para>
+///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumMomentWordsWitness : IInspectable
 {
@@ -112,13 +124,17 @@ public sealed class SodiumMomentWordsWitness : IInspectable
             list.Add(new Reading("pair, J₂ on nucleus 1 alone, a splitting on nucleus 1 alone: the b² part κ₂ of p₇", q1.C2, GaussianRational.Zero));
         }
         ChainReadings = list;
+        WordReadings = ReadWords();
     }
 
     public IReadOnlyList<Reading> StringReadings { get; }
 
     public IReadOnlyList<Reading> ChainReadings { get; }
 
-    public bool Holds => StringReadings.All(r => r.Holds) && ChainReadings.All(r => r.Holds)
+    /// <summary>C = 7838208 read on the words of seven terms: the sum, the count of words, their one value, the level paths, the parts of the flip-flop.</summary>
+    public IReadOnlyList<Reading> WordReadings { get; }
+
+    public bool Holds => StringReadings.All(r => r.Holds) && ChainReadings.All(r => r.Holds) && WordReadings.All(r => r.Holds)
                          && StringReadings.Any(r => !r.Read.IsZero) && StringReadings.Any(r => r.Read.IsZero);
 
     /// <summary>q, offsets, a, b drawn, every rate on.</summary>
@@ -228,6 +244,202 @@ public sealed class SodiumMomentWordsWitness : IInspectable
         return new Reading(label, exact, formula);
     }
 
+    // ===== C as a count of walks =====
+
+    /// <summary>A sparse 16 × 16 matrix on the pair's levels, state 4·l₀ + l₁ (l = 3/2 − m), in the gauge σ = (1, √3, 2√3, 6).</summary>
+    private sealed record Sparse((int R, int C, GaussianRational V)[] E)
+    {
+        public GaussianRational[] Apply(GaussianRational[] v)
+        {
+            var o = new GaussianRational[16];
+            for (int i = 0; i < 16; i++) o[i] = GaussianRational.Zero;
+            foreach (var (r, c, x) in E) if (!v[c].IsZero) o[r] += x * v[c];
+            return o;
+        }
+    }
+
+    /// <summary>One nucleus's 4 × 4 operator (entries (r, c, v)) on nucleus 0 or 1 of the pair.</summary>
+    private static Sparse OnNucleus(int k, (int R, int C, GaussianRational V)[] a) =>
+        new(a.SelectMany(e => Enumerable.Range(0, 4).Select(o => k == 0 ? (4 * e.R + o, 4 * e.C + o, e.V) : (4 * o + e.R, 4 * o + e.C, e.V))).ToArray());
+
+    /// <summary>The flip-flop I₊⊗I₋ + I₋⊗I₊ in the gauge (I₊ → 1, 1, 1 above the diagonal; I₋ → 3, 4, 3 below), the transitions
+    /// of each nucleus kept by kind: on a level pair (l − 1, l) the central one is l = 2, the satellites l = 1, 3.</summary>
+    private static Sparse FlipFlop(Func<bool, bool, bool> keep)
+    {
+        var lower = new GaussianRational[] { 0, 3, 4, 3 };
+        var e = new List<(int, int, GaussianRational)>();
+        for (int l0 = 1; l0 < 4; l0++)
+            for (int l1 = 1; l1 < 4; l1++)
+            {
+                if (!keep(l0 == 2, l1 == 2)) continue;
+                // I₊ on nucleus 0 (l0 → l0 − 1), I₋ on nucleus 1 (l1 − 1 → l1), and the reverse
+                e.Add((4 * (l0 - 1) + l1, 4 * l0 + (l1 - 1), lower[l1]));
+                e.Add((4 * l0 + (l1 - 1), 4 * (l0 - 1) + l1, lower[l0]));
+            }
+        return new(e.ToArray());
+    }
+
+    private static readonly GaussianRational I = GaussianRational.I;
+
+    /// <summary>The jump letters scaled by √3 in the gauge: XI and YI flip the first bit of nucleus 0 (l ↔ l + 2), ZX and ZY the
+    /// second bit of nucleus 1 (l ↔ l + 1 on the satellites) with the sign of its first.</summary>
+    private static readonly Dictionary<string, Sparse> Jumps = new()
+    {
+        ["XI"] = OnNucleus(0, new (int, int, GaussianRational)[] { (0, 2, new BigRational(1, 2)), (2, 0, 6), (1, 3, new BigRational(1, 2)), (3, 1, 6) }),
+        ["YI"] = OnNucleus(0, new (int, int, GaussianRational)[] { (0, 2, -I / 2), (2, 0, 6 * I), (1, 3, -I / 2), (3, 1, 6 * I) }),
+        ["ZX"] = OnNucleus(1, new (int, int, GaussianRational)[] { (0, 1, 1), (1, 0, 3), (2, 3, -1), (3, 2, -3) }),
+        ["ZY"] = OnNucleus(1, new (int, int, GaussianRational)[] { (0, 1, -I), (1, 0, 3 * I), (2, 3, I), (3, 2, -3 * I) }),
+    };
+
+    /// <summary>Tr of the product of the letters, the first letter applied first.</summary>
+    private static GaussianRational WordTrace(IReadOnlyList<Sparse> letters)
+    {
+        var t = GaussianRational.Zero;
+        for (int s = 0; s < 16; s++)
+        {
+            var v = new GaussianRational[16];
+            for (int i = 0; i < 16; i++) v[i] = i == s ? GaussianRational.One : GaussianRational.Zero;
+            foreach (var m in letters) v = m.Apply(v);
+            t += v[s];
+        }
+        return t;
+    }
+
+    /// <summary>The words of seven terms: one J₂ letter, two J₁ letters (on both sides), four flip-flops each on the ket ('K') or
+    /// the bra ('B'), in every order; each word with its term (−i)^#K·i^#B·Tr(ket word)·Tr(bra word).</summary>
+    private static List<(string[] Word, GaussianRational Term)> Words(Sparse f)
+    {
+        var memo = new Dictionary<string, GaussianRational>();
+        GaussianRational Tr(IEnumerable<string> side)
+        {
+            var key = string.Join(",", side);
+            if (!memo.TryGetValue(key, out var v))
+                memo[key] = v = WordTrace(side.Select(x => x == "F" ? f : Jumps[x]).ToList());
+            return v;
+        }
+        var outList = new List<(string[], GaussianRational)>();
+        var types = new List<string>();
+        void Types(string acc, int fs, int js, int ks)
+        {
+            if (acc.Length == 7) { types.Add(acc); return; }
+            if (fs > 0) Types(acc + "F", fs - 1, js, ks);
+            if (js > 0) Types(acc + "J", fs, js - 1, ks);
+            if (ks > 0) Types(acc + "j", fs, js, ks - 1);
+        }
+        Types("", 4, 1, 2);
+        foreach (var t in types)
+            for (int sides = 0; sides < 16; sides++)
+                foreach (var a in new[] { "XI", "YI" })
+                    foreach (var b1 in new[] { "ZX", "ZY" })
+                        foreach (var b2 in new[] { "ZX", "ZY" })
+                        {
+                            var word = new string[7];
+                            int fi = 0, ji = 0;
+                            for (int i = 0; i < 7; i++)
+                                word[i] = t[i] switch
+                                {
+                                    'F' => ((sides >> fi++) & 1) == 0 ? "K" : "B",
+                                    'J' => a,
+                                    _ => ji++ == 0 ? b1 : b2,
+                                };
+                            var ket = word.Where(x => x != "B").Select(x => x == "K" ? "F" : x);
+                            var bra = word.Where(x => x != "K").Select(x => x == "B" ? "F" : x).Reverse();
+                            int onKet = word.Count(x => x == "K"), onBra = word.Count(x => x == "B");
+                            var phase = Power(-I, onKet) * Power(I, onBra);
+                            outList.Add((word, phase * Tr(ket) * Tr(bra)));
+                        }
+        return outList;
+    }
+
+    private static GaussianRational Power(GaussianRational x, int k)
+    {
+        var r = GaussianRational.One;
+        for (int i = 0; i < k; i++) r *= x;
+        return r;
+    }
+
+    /// <summary>The rule: on each side one flip-flop between the two J₁ letters and the other between a J₁ letter and the J₂
+    /// letter (cyclically), with an even number of Y letters among the jumps.</summary>
+    private static bool ByTheRule(string[] w)
+    {
+        var jumps = w.Where(x => x != "K" && x != "B").ToArray();
+        if (jumps.Count(x => x.Contains('Y')) % 2 != 0) return false;
+        int start = Array.FindIndex(w, x => x == "XI" || x == "YI");
+        var rot = w.Skip(start).Concat(w.Take(start)).ToArray();     // J₂ first: J₂, gap 1, J₁, gap 2, J₁, gap 3
+        foreach (var side in new[] { "K", "B" })
+        {
+            int gap = 0; var count = new int[4];
+            foreach (var x in rot.Skip(1))
+            {
+                if (x == "ZX" || x == "ZY") gap++;
+                else if (x == side) count[gap + 1]++;
+            }
+            if (!(count[2] == 1 && count[1] + count[3] == 1)) return false;
+        }
+        return true;
+    }
+
+    private static List<Reading> ReadWords()
+    {
+        var r = new List<Reading>();
+        var full = FlipFlop((c0, c1) => true);
+        var words = Words(full);
+        var sum = words.Aggregate(GaussianRational.Zero, (acc, w) => acc + w.Term);
+        r.Add(new Reading("the words of seven terms: the sum of their terms over 8 (the letters scaled by √3, 27 times each plain term, which carries the rates (3/2)³) against 7838208", sum / 8, (BigRational)7838208));
+        var nonZero = words.Where(w => !w.Term.IsZero).ToList();
+        r.Add(new Reading("the words of seven terms that are not zero, against 7·12·4 = 336", nonZero.Count, (BigRational)336));
+        r.Add(new Reading("the words not zero that the rule does not name, and the words the rule names that are zero",
+            nonZero.Count(w => !ByTheRule(w.Word)) + words.Count(w => w.Term.IsZero && ByTheRule(w.Word)), GaussianRational.Zero));
+        r.Add(new Reading("the words not zero whose term differs from 27·(48√3)² = 186624", nonZero.Count(w => w.Term != (BigRational)186624), GaussianRational.Zero));
+        // the level paths of the ket word J₂ F J₁ F J₁ (XI, ZX, ZX)
+        var letters = new[] { Jumps["XI"], full, Jumps["ZX"], full, Jumps["ZX"] };
+        var paths = new List<GaussianRational>();
+        void Walk(int start, int at, int step, GaussianRational v)
+        {
+            if (step == letters.Length) { if (at == start) paths.Add(v); return; }
+            foreach (var (row, col, x) in letters[step].E) if (col == at) Walk(start, row, step + 1, v * x);
+        }
+        for (int s = 0; s < 16; s++) Walk(s, s, 0, GaussianRational.One);
+        var nz = paths.Where(p => !p.IsZero).ToList();
+        r.Add(new Reading("the ket word J₂ F J₁ F J₁ (XI, ZX, ZX): closed level paths, against 8", nz.Count, (BigRational)8));
+        r.Add(new Reading("the same: paths whose value differs from 6√3·(√3)³ = 54 (the scaled letters)", nz.Count(p => p != (BigRational)54), GaussianRational.Zero));
+        r.Add(new Reading("the same: the ket trace against 8·54 = 432 = 48√3·(√3)³", WordTrace(letters), (BigRational)432));
+        // every side word of the two forms J₂ F J₁ F J₁ and J₂ J₁ F J₁ F, each choice of letters: 8 paths of one value
+        // ±54 and trace ±432 where the Y letters are even, trace 0 where they are odd
+        int off = 0;
+        foreach (var form in new[] { new[] { "J", "F", "j", "F", "j" }, new[] { "J", "j", "F", "j", "F" } })
+            foreach (var a in new[] { "XI", "YI" })
+                foreach (var b1 in new[] { "ZX", "ZY" })
+                    foreach (var b2 in new[] { "ZX", "ZY" })
+                    {
+                        int ji = 0;
+                        var side = form.Select(x => x == "F" ? full : x == "J" ? Jumps[a] : Jumps[ji++ == 0 ? b1 : b2]).ToArray();
+                        bool even = new[] { a, b1, b2 }.Count(x => x.Contains('Y')) % 2 == 0;
+                        var tr = WordTrace(side);
+                        var ps = new List<GaussianRational>();
+                        void W(int start, int at, int step, GaussianRational v)
+                        {
+                            if (step == side.Length) { if (at == start) ps.Add(v); return; }
+                            foreach (var (row, col, x) in side[step].E) if (col == at) W(start, row, step + 1, v * x);
+                        }
+                        for (int st = 0; st < 16; st++) W(st, st, 0, GaussianRational.One);
+                        var nzp = ps.Where(x => !x.IsZero).ToList();
+                        bool ok = even
+                            ? (tr == (BigRational)432 || tr == (BigRational)(-432)) && nzp.Count == 8 && nzp.All(x => x == nzp[0]) && (nzp[0] == (BigRational)54 || nzp[0] == (BigRational)(-54))
+                            : tr.IsZero && nzp.Count == 8;
+                        if (!ok) off++;
+                    }
+        r.Add(new Reading("the 16 side words of the two forms, each choice of letters: those with even Y letters not of trace ±432 with 8 paths of one value ±54, and those with odd Y letters not of trace 0 over 8 paths", off, GaussianRational.Zero));
+        // the parts of the flip-flop: (central on nucleus 0, central on nucleus 1)
+        GaussianRational C(Func<bool, bool, bool> keep) => Words(FlipFlop(keep)).Aggregate(GaussianRational.Zero, (acc, w) => acc + w.Term) / 8;
+        r.Add(new Reading("the flip-flop's satellite part on both nuclei with its part central on nucleus 0, satellite on nucleus 1: C against 7838208",
+            C((c0, c1) => !c1), (BigRational)7838208));
+        r.Add(new Reading("the satellite part alone: C", C((c0, c1) => !c0 && !c1), GaussianRational.Zero));
+        r.Add(new Reading("the part central on nucleus 0, satellite on nucleus 1, alone: C", C((c0, c1) => c0 && !c1), GaussianRational.Zero));
+        r.Add(new Reading("the satellite part with the part satellite on nucleus 0, central on nucleus 1: C", C((c0, c1) => !c0), GaussianRational.Zero));
+        return r;
+    }
+
     // ===== IInspectable =====
 
     public string DisplayName => "SodiumMomentWordsWitness (the odd centred moments as sums over closed walks)";
@@ -236,8 +448,9 @@ public sealed class SodiumMomentWordsWitness : IInspectable
 
     public string Summary =>
         $"the third moment for Pauli-string jumps {Verdict(StringReadings.All(r => r.Holds), "is 6M·[triples + Σ h_α²·γ(P_α)] on every setting read", "is NOT as stated")}; " +
-        $"the sodium pair {Verdict(ChainReadings.All(r => r.Holds), "reads as the closed walks say", "does NOT read as stated")}: " +
-        string.Join("; ", StringReadings.Concat(ChainReadings).Select(r => $"{r.Label}: {r.Read}{(r.Expected is { } e ? $" (expected {e})" : " (expected not zero)")}{Verdict(r.Holds, "", " NOT AS STATED")}")) + ".";
+        $"the sodium pair {Verdict(ChainReadings.All(r => r.Holds), "reads as the closed walks say", "does NOT read as stated")}; " +
+        $"C = 7838208 {Verdict(WordReadings.All(r => r.Holds), "is the count of walks as stated", "is NOT the count as stated")}: " +
+        string.Join("; ", StringReadings.Concat(ChainReadings).Concat(WordReadings).Select(r => $"{r.Label}: {r.Read}{(r.Expected is { } e ? $" (expected {e})" : " (expected not zero)")}{Verdict(r.Holds, "", " NOT AS STATED")}")) + ".";
 
     public IEnumerable<IInspectable> Children => Array.Empty<IInspectable>();
 

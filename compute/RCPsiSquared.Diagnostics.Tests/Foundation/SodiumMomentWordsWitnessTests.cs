@@ -7,7 +7,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The readings of <see cref="SodiumMomentWordsWitness"/> (<c>experiments/nmr/THE_SODIUM_CHAIN.md</c>, the odd
 /// moments): the third moment for Pauli-string jumps against its closed form, and the sodium pair's p₃, p₅ and p₇ against
-/// the closed walks.</summary>
+/// the closed walks, and C = 7838208 read on the words of seven terms.</summary>
 public class SodiumMomentWordsWitnessTests
 {
     private static readonly SodiumMomentWordsWitness W = new();
@@ -30,5 +30,14 @@ public class SodiumMomentWordsWitnessTests
         foreach (var r in W.ChainReadings) _out.WriteLine($"{r.Label}: {r.Read} vs {(r.Expected?.ToString() ?? "not zero")}");
         Assert.All(W.ChainReadings, r => Assert.True(r.Holds, r.Label));
         Assert.True(W.Holds);
+    }
+
+    [Fact]
+    public void TheConstant_IsACountOfWalks()
+    {
+        foreach (var r in W.WordReadings) _out.WriteLine($"{r.Label}: {r.Read} vs {(r.Expected?.ToString() ?? "not zero")}");
+        Assert.All(W.WordReadings, r => Assert.True(r.Holds, r.Label));
+        Assert.Contains(W.WordReadings, r => r.Read.IsZero);
+        Assert.Contains(W.WordReadings, r => !r.Read.IsZero);
     }
 }

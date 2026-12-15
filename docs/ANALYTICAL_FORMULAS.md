@@ -11682,7 +11682,8 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   of ZZ_k, for couplings whose
   strings act on two nuclei; at J₀ = 0 on a pair under a·I_zI_z + b·(I₊I₋ + I₋I₊) with
   J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, p₃ = p₅ = 0 and
-  p₇ = 7838208·b⁴·J₂·J₁² (live in SodiumMomentWordsWitness). The
+  p₇ = 7838208·b⁴·J₂·J₁², 7838208 = 7·12·4·(3/2)³·(48√3)², a sum over 336 words
+  of seven terms, all of one value (live in SodiumMomentWordsWitness). The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
   any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
