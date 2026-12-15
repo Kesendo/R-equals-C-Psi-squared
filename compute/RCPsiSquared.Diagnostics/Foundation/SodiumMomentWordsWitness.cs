@@ -26,7 +26,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// p₃ = p₅ = 0. At J₀ = 0, p₇ = κ₂·b² + κ₄·b⁴ exactly (even in b, zero at b = 0, no b⁶), both parts read from p₇ at b and 2b
 /// and checked at 3b in every setting, at one drawn point of the rates with J₁ on both nuclei: with J₂ on nucleus 1 alone and no
 /// diagonal term κ₂ = 0 and κ₄ = 7838208·J₂,1·J₁,0²; a splitting on nucleus 1 alone keeps κ₂ = 0, one on nucleus 0 alone, or J₂ on
-/// both nuclei with no diagonal term, makes it non-zero.</para>
+/// both nuclei with no diagonal term, makes it non-zero. Read beside the page's derivation of the partners: an offset on nucleus 0 alone or an
+/// Ising term alone makes κ₂ non-zero, an offset on nucleus 1 alone keeps it zero; with both rates on both nuclei and every
+/// diagonal term on, κ₄ = 7838208·(J₂,1·J₁,0² + J₂,0·J₁,1²); with every rate of nucleus 0 zero p₃ = p₅ = p₇ = 0; and every side
+/// word of J₂ and two J₁ jumps on nucleus 1 with one, two or three flip-flops, 816 of them, has zero trace, beside the control of
+/// J₂ on nucleus 1 and both J₁ on nucleus 0, where 40 side words of two flip-flops are not zero.</para>
 ///
 /// <para>C = 7838208 as a count of walks, read on the words themselves (a route apart from the generator: Pauli letters
 /// at 3/2 their rate, XI and YI for J₂ on nucleus 0, ZX and ZY for J₁ on nucleus 1, and the flip-flop F, exact in the gauge
@@ -122,6 +126,24 @@ public sealed class SodiumMomentWordsWitness : IInspectable
             var q1 = BParts(oneJ2 with { Q = new[] { BigRational.Zero, m.Q[1] } });
             list.Add(new Reading("pair, J₂ on nucleus 1 alone, a splitting on nucleus 1 alone: p₇ at 3b against κ₂, κ₄ (difference)", q1.Miss, GaussianRational.Zero));
             list.Add(new Reading("pair, J₂ on nucleus 1 alone, a splitting on nucleus 1 alone: the b² part κ₂ of p₇", q1.C2, GaussianRational.Zero));
+            // the partners: offsets on either nucleus and the Ising term for κ₂, κ₄ with every diagonal term on, one nucleus without rates
+            var w0 = BParts(oneJ2 with { Omega = new[] { m.Omega[0], BigRational.Zero } });
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an offset on nucleus 0 alone: p₇ at 3b against κ₂, κ₄ (difference)", w0.Miss, GaussianRational.Zero));
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an offset on nucleus 0 alone: the b² part κ₂ of p₇ (not zero)", w0.C2, null));
+            var w1 = BParts(oneJ2 with { Omega = new[] { BigRational.Zero, m.Omega[1] } });
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an offset on nucleus 1 alone: p₇ at 3b against κ₂, κ₄ (difference)", w1.Miss, GaussianRational.Zero));
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an offset on nucleus 1 alone: the b² part κ₂ of p₇", w1.C2, GaussianRational.Zero));
+            var ising = BParts(oneJ2 with { A = m.A });
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an Ising term alone: p₇ at 3b against κ₂, κ₄ (difference)", ising.Miss, GaussianRational.Zero));
+            list.Add(new Reading("pair, J₂ on nucleus 1 alone, an Ising term alone: the b² part κ₂ of p₇ (not zero)", ising.C2, null));
+            var all = BParts(m with { Rates = new[] { (0L, j10, j20), (0L, j11, j21) } });
+            list.Add(new Reading("pair, both rates on both nuclei, splittings, Ising term and offsets on: p₇ at 3b against κ₂, κ₄ (difference)", all.Miss, GaussianRational.Zero));
+            list.Add(new Reading("the same: the b⁴ part κ₄ of p₇ against 7838208·(J₂,1·J₁,0² + J₂,0·J₁,1²), free of the diagonal terms",
+                all.C4, (BigRational)7838208 * (j21 * j10 * j10 + j20 * j11 * j11)));
+            var onlyOne = SodiumTurnMirrorWitness.ReadMoments("", m with { Rates = new[] { (0L, 0L, 0L), (0L, j11, j21) } });
+            list.Add(new Reading("pair, every rate of nucleus 0 zero (J₁ and J₂ on nucleus 1), splittings, Ising term and offsets on: p₃", onlyOne.P3, GaussianRational.Zero));
+            list.Add(new Reading("the same: p₅", onlyOne.P5, GaussianRational.Zero));
+            list.Add(new Reading("the same: p₇", onlyOne.P7, GaussianRational.Zero));
         }
         ChainReadings = list;
         WordReadings = ReadWords();
@@ -351,6 +373,17 @@ public sealed class SodiumMomentWordsWitness : IInspectable
         return outList;
     }
 
+    /// <summary>The distinct orders of the letters of a string.</summary>
+    private static IEnumerable<string> Orders(string letters)
+    {
+        if (letters.Length <= 1) { yield return letters; yield break; }
+        foreach (var c in letters.Distinct())
+        {
+            int i = letters.IndexOf(c);
+            foreach (var rest in Orders(letters.Remove(i, 1))) yield return c + rest;
+        }
+    }
+
     private static GaussianRational Power(GaussianRational x, int k)
     {
         var r = GaussianRational.One;
@@ -429,6 +462,39 @@ public sealed class SodiumMomentWordsWitness : IInspectable
                             : tr.IsZero && nzp.Count == 8;
                         if (!ok) off++;
                     }
+        // the side words of J₂ and both J₁ jumps on nucleus 1, one to three flip-flops, every order and letter choice
+        var xiV = OnNucleus(1, new (int, int, GaussianRational)[] { (0, 2, new BigRational(1, 2)), (2, 0, 6), (1, 3, new BigRational(1, 2)), (3, 1, 6) });
+        var yiV = OnNucleus(1, new (int, int, GaussianRational)[] { (0, 2, -I / 2), (2, 0, 6 * I), (1, 3, -I / 2), (3, 1, 6 * I) });
+        int sameNucleus = 0, sameNucleusWords = 0;
+        for (int nF = 1; nF <= 3; nF++)
+        {
+            foreach (var order in Orders("Jjj" + new string('F', nF)))
+                foreach (var a in new[] { xiV, yiV })
+                    foreach (var b1 in new[] { "ZX", "ZY" })
+                        foreach (var b2 in new[] { "ZX", "ZY" })
+                        {
+                            int ji = 0;
+                            var side = order.Select(ch => ch == 'F' ? full : ch == 'J' ? a : Jumps[ji++ == 0 ? b1 : b2]).ToArray();
+                            sameNucleusWords++;
+                            if (!WordTrace(side).IsZero) sameNucleus++;
+                        }
+        }
+        r.Add(new Reading("the side words of the J₂ jump and both J₁ jumps on nucleus 1 with one, two or three flip-flops, every order and letter choice, against 8·(12 + 30 + 60) = 816", sameNucleusWords, (BigRational)816));
+        // the control: the same letters of J₂ on nucleus 1 with both J₁ jumps on nucleus 0, two flip-flops (the first case's side words, nuclei exchanged)
+        var zxU = OnNucleus(0, new (int, int, GaussianRational)[] { (0, 1, 1), (1, 0, 3), (2, 3, -1), (3, 2, -3) });
+        var zyU = OnNucleus(0, new (int, int, GaussianRational)[] { (0, 1, -I), (1, 0, 3 * I), (2, 3, I), (3, 2, -3 * I) });
+        int control = 0;
+        foreach (var order in Orders("JjjFF"))
+            foreach (var a in new[] { xiV, yiV })
+                foreach (var b1 in new[] { zxU, zyU })
+                    foreach (var b2 in new[] { zxU, zyU })
+                    {
+                        int ji = 0;
+                        var side = order.Select(ch => ch == 'F' ? full : ch == 'J' ? a : (ji++ == 0 ? b1 : b2)).ToArray();
+                        if (!WordTrace(side).IsZero) control++;
+                    }
+        r.Add(new Reading("the control: J₂ on nucleus 1 with both J₁ jumps on nucleus 0 and two flip-flops, side words not zero, against 40 (5 rotations of 2 forms, 4 letter choices)", control, (BigRational)40));
+        r.Add(new Reading($"the {sameNucleusWords} side words of the J₂ jump and both J₁ jumps on nucleus 1 with one, two or three flip-flops, every order and letter choice: traces not zero", sameNucleus, GaussianRational.Zero));
         r.Add(new Reading("the 16 side words of the two forms, each choice of letters: those with even Y letters not of trace ±432 with 8 paths of one value ±54, and those with odd Y letters not of trace 0 over 8 paths", off, GaussianRational.Zero));
         // the parts of the flip-flop: (central on nucleus 0, central on nucleus 1)
         GaussianRational C(Func<bool, bool, bool> keep) => Words(FlipFlop(keep)).Aggregate(GaussianRational.Zero, (acc, w) => acc + w.Term) / 8;
