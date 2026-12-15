@@ -25,6 +25,22 @@ public sealed class OddHalfOfTheTraceClaim : Claim
     {
     }
 
+    /// <summary>Where this theorem gives a sign the registry holds by another route: the first odd order of both.</summary>
+    public string CasesAtTheFirstOddOrder =>
+        "F117 (WindowedConverseAllGammaClaim): Z dephasing on every site with a lit chiral, its non-negativity at the first odd " +
+        "order (its classes, selection rule and strict positivity are its own); the sodium chain (SodiumChainMirrorLadderClaim, " +
+        "SodiumMomentDistanceWitness): p_{4d+3} at least zero, its jump part Pauli-string dephasing. No typed edge joins them: " +
+        "both were derived on routes of their own, and a parent edge would say they rest on this theorem.";
+
+    protected override IEnumerable<IInspectable> ExtraChildren
+    {
+        get
+        {
+            yield return new InspectableNode("cases at the first odd order (no typed edge)", summary: CasesAtTheFirstOddOrder);
+            yield return new InspectableNode("live witness (inspect --root oddhalf)", summary: "OddHalfOfTheTraceWitness");
+        }
+    }
+
     public override string DisplayName =>
         "F174: the odd half of the trace is not negative at t ≥ 0 where Σγ J†J ∝ 1 and the jump part is self-adjoint and traceless";
 
