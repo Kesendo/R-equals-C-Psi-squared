@@ -70,7 +70,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
-/// <para>Six children that do not depend on the user point read the sections of the chain's pages, the chain's generators acting on the cells one at a time through Core's <c>CoupledSpinCells</c> (the moment child also builds generators of Pauli-string jumps in the string basis): <see cref="SodiumIsingChainWitness"/>, "The
+/// <para>Six children that do not depend on the user point read the sections of the chain's pages, the chain's generators acting on the cells one at a time through Core's <c>CoupledSpinCells</c> (the moment child also builds generators of Pauli-string jumps in the string basis, and its own child the generator at three nuclei modulo a prime): <see cref="SodiumIsingChainWitness"/>, "The
 /// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, <see cref="SodiumTopOrdersWitness"/>, "The top
 /// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
 /// rates (the one-bit form at one to three nuclei, the hole on three graphs), <see cref="SodiumTwoHolesWitness"/>, the order
@@ -1603,8 +1603,8 @@ public sealed class SodiumChainWitness : IInspectable
 
     private SodiumMomentWordsWitness? _momentWords;
 
-    /// <summary>The odd centred moments as sums over closed walks: the third moment for Pauli-string jumps, and p₃, p₅, p₇ of the
-    /// sodium pair, built on first use (it does not depend on the user point).</summary>
+    /// <summary>The odd centred moments as sums over closed walks: the third moment for Pauli-string jumps, p₃, p₅, p₇ of the
+    /// sodium pair, and in its child the first odd moment at three nuclei, built on first use (it does not depend on the user point).</summary>
     public SodiumMomentWordsWitness MomentWords => _momentWords ??= new SodiumMomentWordsWitness();
 
     private SodiumUnequalRatesWitness? _unequalRates;

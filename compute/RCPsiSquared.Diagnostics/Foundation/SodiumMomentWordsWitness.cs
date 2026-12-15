@@ -51,6 +51,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// of the flip-flop on both nuclei and the part central on nucleus 0, satellite on nucleus 1, either alone giving zero, and the
 /// first with the roles of the nuclei exchanged in the second giving zero too.</para>
 ///
+/// <para>At three nuclei, the first odd moment set by the distance between a J₂ and a J₁ nucleus: the child
+/// <see cref="SodiumMomentDistanceWitness"/>.</para>
+///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
 public sealed class SodiumMomentWordsWitness : IInspectable
 {
@@ -607,7 +610,12 @@ public sealed class SodiumMomentWordsWitness : IInspectable
         $"C = 7838208 {Verdict(WordReadings.All(r => r.Holds), "is the count of walks as stated", "is NOT the count as stated")}: " +
         string.Join("; ", StringReadings.Concat(ChainReadings).Concat(WordReadings).Select(r => $"{r.Label}: {r.Read}{(r.Expected is { } e ? $" (expected {e})" : " (expected not zero)")}{Verdict(r.Holds, "", " NOT AS STATED")}")) + ".";
 
-    public IEnumerable<IInspectable> Children => Array.Empty<IInspectable>();
+    private SodiumMomentDistanceWitness? _distance;
+
+    /// <summary>The first odd moment at three nuclei, set by the distance between a J₂ and a J₁ nucleus.</summary>
+    public SodiumMomentDistanceWitness Distance => _distance ??= new SodiumMomentDistanceWitness();
+
+    public IEnumerable<IInspectable> Children => new IInspectable[] { Distance };
 
     public InspectablePayload Payload => InspectablePayload.Empty;
 }

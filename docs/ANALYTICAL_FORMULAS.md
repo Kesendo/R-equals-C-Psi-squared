@@ -11683,7 +11683,15 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   strings act on two nuclei; at J₀ = 0 on a pair under a·I_zI_z + b·(I₊I₋ + I₋I₊) with
   J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, p₃ = p₅ = 0 and
   p₇ = 7838208·b⁴·J₂·J₁², 7838208 = 7·12·4·(3/2)³·(48√3)², a sum over 336 words
-  of seven terms, all of one value (live in SodiumMomentWordsWitness). The
+  of seven terms, all of one value (live in SodiumMomentWordsWitness); at J₀ = 0
+  under that coupling on any graph, every nucleus carrying the J₁ jumps alone, the
+  J₂ jumps alone or none, every odd p_k below p_{4d+3} vanishes, d the smallest
+  length of a path from a J₂ nucleus to a J₁ nucleus over the bonds with b ≠ 0,
+  and p_{4d+3} is never negative at positive rates, and positive where a single
+  shortest path joins some pair at that distance; at three nuclei p₁₁ =
+  12209121239040·b₀₁⁴·b₁₂⁴·J₂·J₁² on the chain with J₂ on nucleus 0, J₁ on nucleus 2
+  and no rate on nucleus 1 (the three-nuclei readings live in SodiumMomentDistanceWitness,
+  modulo a prime at one point, 12209121239040 exactly as a count of walks). The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
   any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and
