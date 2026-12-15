@@ -70,12 +70,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// the exact dimensions of K_m (equal truncation) and of K_m and U_m (full coupling at √3, at zero splitting and at
 /// q = d, there also at J₁ = 0 and at J₁ = J₂ = 0) by Krylov stabilisation, and whether each is palindromic about −s_m.</para>
 ///
-/// <para>Five children that do not depend on the user point read the sections of the chain's pages, acting on the cells one at a time through Core's <c>CoupledSpinCells</c>: <see cref="SodiumIsingChainWitness"/>, "The
+/// <para>Six children that do not depend on the user point read the sections of the chain's pages, the chain's generators acting on the cells one at a time through Core's <c>CoupledSpinCells</c> (the moment child also builds generators of Pauli-string jumps in the string basis): <see cref="SodiumIsingChainWitness"/>, "The
 /// Ising coupling: one 2 × 2 for each bit", at one to three nuclei, <see cref="SodiumTopOrdersWitness"/>, "The top
 /// coherence orders: one hole", on seven graphs from two to six nuclei and three of spins ½, both also at unequal up and down
 /// rates (the one-bit form at one to three nuclei, the hole on three graphs), <see cref="SodiumTwoHolesWitness"/>, the order
 /// 3n − 2 of the same section, two holes, <see cref="SodiumTurnMirrorWitness"/>, the full coupling's mirror at J₀ = 0
-/// under one factor per nucleus, a turn about I_z or ZZ, and <see cref="SodiumUnequalRatesWitness"/>,
+/// under one factor per nucleus, a turn about I_z or ZZ, <see cref="SodiumMomentWordsWitness"/>, the odd centred moments as
+/// sums over closed walks (the hub's section on them), and <see cref="SodiumUnequalRatesWitness"/>,
 /// "Unequal up and down rates", the mirror at one and two nuclei.</para>
 ///
 /// <para>Typed home <see cref="SodiumChainMirrorLadderClaim"/>.</para></summary>
@@ -1569,6 +1570,7 @@ public sealed class SodiumChainWitness : IInspectable
             yield return TopOrders;
             yield return TwoHoles;
             yield return TurnMirror;
+            yield return MomentWords;
             yield return UnequalRates;
         }
     }
@@ -1598,6 +1600,12 @@ public sealed class SodiumChainWitness : IInspectable
     /// <summary>The whole generator at J₀ = 0 under one factor per nucleus, a turn about I_z or ZZ (the conditions in the child's own
     /// summary and on its page), on the pair and the ring of three, built on first use (it does not depend on the user point).</summary>
     public SodiumTurnMirrorWitness TurnMirror => _turnMirror ??= new SodiumTurnMirrorWitness();
+
+    private SodiumMomentWordsWitness? _momentWords;
+
+    /// <summary>The odd centred moments as sums over closed walks: the third moment for Pauli-string jumps, and p₃, p₅, p₇ of the
+    /// sodium pair, built on first use (it does not depend on the user point).</summary>
+    public SodiumMomentWordsWitness MomentWords => _momentWords ??= new SodiumMomentWordsWitness();
 
     private SodiumUnequalRatesWitness? _unequalRates;
 

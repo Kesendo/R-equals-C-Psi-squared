@@ -106,14 +106,14 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/SodiumChainWitness.cs</c>), two nuclei, exact over
 /// ℚ(i), the coupling read from the spin matrices, the √3 of the full coupling carried by a diagonal
 /// similarity that makes the generator rational; a different road from the page's verifier
-/// <c>simulations/sodium_chain_mirrors.py</c>. Its five children do not depend on the user point and act on the cells one
-/// at a time through Core's <c>CoupledSpinCells</c>, a route apart from the verifiers' hand-written matrices where a verifier exists:
+/// <c>simulations/sodium_chain_mirrors.py</c>. Its six children do not depend on the user point and act on the cells one
+/// at a time through Core's <c>CoupledSpinCells</c> (the moment child also on Pauli strings in the string basis), a route apart from the verifiers' hand-written matrices where a verifier exists:
 /// <c>SodiumIsingChainWitness</c>, the one-bit form on every cell at one to three nuclei (<c>simulations/sodium_ising_chain.py</c>),
 /// <c>SodiumTopOrdersWitness</c>, the one-hole block on seven graphs from two to six nuclei and the spins ½ on three
 /// (<c>simulations/sodium_top_orders.py</c>), both also at unequal up and down rates (the one-bit form at one to three
 /// nuclei, the hole on three graphs, no spins ½ there), <c>SodiumTwoHolesWitness</c>, the block of order 3n − 2, two
 /// holes, read in C# alone, <c>SodiumTurnMirrorWitness</c>, the whole generator at J₀ = 0 under one factor per nucleus, a turn about I_z or
-/// ZZ, and
+/// ZZ, <c>SodiumMomentWordsWitness</c>, the odd centred moments as sums over closed walks, and
 /// <c>SodiumUnequalRatesWitness</c>, the
 /// mirror at unequal rates (<c>simulations/sodium_chain_unequal_rates.py</c>), with its children <c>SodiumZTurnsWitness</c>
 /// and <c>SodiumSharpSubspacesWitness</c> (the turns about Z on single bits, and the sharp subspaces under the full coupling at
@@ -230,7 +230,8 @@ public sealed class SodiumChainMirrorLadderClaim : Claim
                          "J₀ = 0 with J₁, J₂ > 0 on every nucleus (F158), and holds again at J₀ = 0 where J₁ = 0 on every nucleus or J₂ = 0 on every nucleus, each pair at one rate, by S(ρ) = U·ρᵀ with U = e^{iθ·I_z,tot} " +
                          "(θ = π, ⊗IZ up to a phase, at J₂ = 0; θ = π/2 at J₁ = 0) carrying L onto −L − 2s, s = 3Σ_k(J₁,k + J₂,k), for any real H keeping the total magnetic " +
                          "number; and at J₀ = 0 under a·I_zI_z + b·(I₊I₋ + I₋I₊), each pair at one rate, by U = ∏_k U_k, U_k = e^{iθ_k·I_z,k} (π where J₁ is on, ±π/2 where J₂ is, one angle per component) or ZZ_k on a nucleus no flip-flop touches, wherever every component of two or more nuclei of the flip-flop graph has J₁ off throughout or J₂ off throughout " +
-                         "(on the pair with J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, Tr(L − μ)⁷ ≠ 0 about the mean at the point read, so no element pairs that spectrum), live in SodiumTurnMirrorWitness; for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
+                         "(on the pair with J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, Tr(L − μ)⁷ ≠ 0 about the mean at the point read, so no element pairs that spectrum there), live in SodiumTurnMirrorWitness; " +
+                         "the odd centred moments are sums over closed walks, with each pair of jumps at one rate p₃ = 9·16ⁿ·Σ_k J₀,k·q_k² (q_k the coefficient of ZZ_k) for couplings whose strings act on two nuclei and, at J₀ = 0 on that pair, p₃ = p₅ = 0 and p₇ = 7838208·b⁴·J₂·J₁² ≠ 0, so that spectrum is palindromic about no centre at any point of the case, live in SodiumMomentWordsWitness; for identical rates with each pair's two jumps at one rate, U_m inside the √3 coupling's two-sided kernel and the m-bright cells pairs about −s_m, and K₀ does not pair about −s₀ when J₁, J₂ > 0 and the coupling is on");
             yield return new InspectableNode("the Ising coupling: one 2 × 2 for each bit",
                 summary: "in Souza et al.'s labelling the relaxation keeps every bit's coherence order; with H of Z strings on one or two " +
                          "bits L on each block of fixed bit orders is a constant plus one 2 × 2 per bit in a population letter, in its letters I and Z " +

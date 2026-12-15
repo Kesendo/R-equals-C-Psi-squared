@@ -11671,7 +11671,18 @@ any graph; Q = ⊗_k ZZ_k and S(ρ) = Q·ρᵀ.
   e^{iθ_k·I_z,k} with θ_k = π where J₁ is on and ±π/2 where J₂ is, one angle on each
   component, or ZZ_k on a nucleus no such bond touches; at J₀ = 0 with J₂ alone on one
   nucleus of a pair and J₁ alone on the other, b ≠ 0, Tr(L − μ)⁷ ≠ 0 about the mean μ = −s at the point
-  read, so no element pairs that spectrum. The
+  read, so no element pairs that spectrum, and the count of walks below carries this to
+  every point of that case. The odd centred moments p_k = Tr(L − μ)^k, μ the mean, are
+  sums over closed walks: for Hermitian Pauli-string jumps P_j at rates γ_j on N qubits
+  and H = Σ_α h_α·P_α, p₃ = 6·4^N·[Σ γ_i·γ_j·γ_l + Σ_α h_α²·γ(P_α)], the first sum over
+  unordered triples of distinct jump strings with P_i·P_j·P_l ∝ 1 (jumps on one string
+  merged), γ(P) the summed rate
+  of the jumps equal to P; on the chain, each pair of jumps at one rate,
+  p₃ = 9·16ⁿ·Σ_k J₀,k·q_k², q_k the coefficient
+  of ZZ_k, for couplings whose
+  strings act on two nuclei; at J₀ = 0 on a pair under a·I_zI_z + b·(I₊I₋ + I₋I₊) with
+  J₂ alone on one nucleus, J₁ alone on the other and b ≠ 0, p₃ = p₅ = 0 and
+  p₇ = 7838208·b⁴·J₂·J₁² (live in SodiumMomentWordsWitness). The
   largest L-invariant subspace U_m inside the operators x with H₃x = 0 = xH₃ and
   the m-bright cells is palindromic about −s_m (proved, any number of nuclei,
   any graph, each pair's two jumps at one rate); at two nuclei U₂ = K₂ at every parameter, rates, splittings and

@@ -205,7 +205,7 @@ public sealed class SodiumTurnMirrorWitness : IInspectable
     }
 
     /// <summary>p₃, p₅, p₇ of the whole generator about its mean, exactly; A = L − μ is applied sparsely.</summary>
-    private static Moments ReadMoments(string label, Model m)
+    internal static Moments ReadMoments(string label, Model m)
     {
         var c = SodiumTopOrdersWitness.Build(m);
         var cells = new List<Cell>();
