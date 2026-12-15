@@ -35,6 +35,13 @@ public class SodiumMomentDistanceWitnessTests
     }
 
     [Fact]
+    public void TheSideWords_ReadFourNuclei()
+    {
+        foreach (var r in W.SideWordReadings) _out.WriteLine($"{r.Label}: {r.Read} vs {r.Expected}");
+        Assert.All(W.SideWordReadings, r => Assert.True(r.Holds, r.Label));
+    }
+
+    [Fact]
     public void IsAChildOfTheMomentWords()
     {
         Assert.Equal(typeof(SodiumMomentDistanceWitness), typeof(SodiumMomentWordsWitness).GetProperty(nameof(SodiumMomentWordsWitness.Distance))!.PropertyType);

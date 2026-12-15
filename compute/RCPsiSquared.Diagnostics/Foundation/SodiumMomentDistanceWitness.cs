@@ -30,6 +30,17 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// walks, split 5360, 3640, 3640, 2480 by the weights (24, 24), (24, 34), (34, 24), (34, 34); C₃ = 12209121239040, against
 /// the generator's p₁₁.</para>
 ///
+/// <para>The side words, exact through four primes p ≡ 1 (mod 12) below 2³¹ (three for the Chinese remainder theorem, the
+/// fourth agreeing), a route that presupposes the class of walks and so reads coefficients, not zeros: the sum over pairs of
+/// side words on the 4ⁿ states, H the flip-flop part alone, the ket and bra steps within each gap interleaved in C(a + b, a)
+/// ways. It gives C and C₃ again, the chain of four's C₄ = 75274023749802393600 (d = 3, p₁₅ at unit values) and, on the ring
+/// of four with J₂ on nucleus 0 and J₁ on nucleus 2, p₁₁ = A(s⁴ + t⁴) + D(s³t + st³) + B·s²t² in the two paths s = b₀₁b₁₂,
+/// t = b₀₃b₃₂, read at (1, 0), (±1, 1) and checked at (2, 1): A = 16·C₃, (A, D, B) = 5255331840·(37171, 265050, 546842),
+/// and the discriminant of A·z² + D·z + (B − 2A) in z = s/t + t/s, −1687500·5255331840², negative, a corollary of the
+/// rows before it. C and C₃ stand against other routes (the generator, the count); C₄ and the ring's coefficients against
+/// the numbers of the Python twin, the same route at other primes. The sign (−1) for each Y letter is carried, and the
+/// readings do not test it: the side words with an odd number of Y letters sum to zero.</para>
+///
 /// <para>Typed home <see cref="RCPsiSquared.Core.Symmetry.SodiumChainMirrorLadderClaim"/>; a child of
 /// <see cref="SodiumMomentWordsWitness"/>.</para></summary>
 public sealed class SodiumMomentDistanceWitness : IInspectable
@@ -55,7 +66,10 @@ public sealed class SodiumMomentDistanceWitness : IInspectable
 
     public IReadOnlyList<ExactReading> CountReadings { get; }
 
-    public bool Holds => GeneratorReadings.All(r => r.Holds) && CountReadings.All(r => r.Holds);
+    /// <summary>The side words: the pair and the chain of three against C and C₃, the chain of four's C₄ and the ring of four's quartic.</summary>
+    public IReadOnlyList<ExactReading> SideWordReadings { get; }
+
+    public bool Holds => GeneratorReadings.All(r => r.Holds) && CountReadings.All(r => r.Holds) && SideWordReadings.All(r => r.Holds);
 
     private readonly long _i, _s3, _half;
 
@@ -70,6 +84,7 @@ public sealed class SodiumMomentDistanceWitness : IInspectable
             throw new InvalidOperationException("the roots of unity modulo p are not √3 and i");
         CountReadings = ReadCount();
         GeneratorReadings = ReadGenerator();
+        SideWordReadings = ReadSideWords();
     }
 
     // ===== arithmetic modulo p =====
@@ -400,6 +415,221 @@ public sealed class SodiumMomentDistanceWitness : IInspectable
         }
     }
 
+    // ===== the side words: four nuclei =====
+
+    /// <summary>The sum over pairs of side words modulo one prime, on the 4ⁿ states: one J₂ jump on nucleus u, two J₁ jumps on
+    /// nucleus v, 2d flip-flop steps on each side, H the flip-flop part alone, unit rates; the ket word is the transpose of
+    /// the bra word up to (−1) for each Y letter, and the ket and bra steps within one gap between jumps interleave in
+    /// C(a + b, a) ways. The route presupposes the class of walks, so it reads coefficients, not zeros.</summary>
+    private sealed class SideWords
+    {
+        private readonly ulong _p;
+        private readonly long _i, _s3, _half;
+        private readonly int _n, _dim;
+
+        public SideWords(long p, int n)
+        {
+            _p = (ulong)p; _n = n; _dim = 1 << (2 * n);
+            long z = TwelfthRoot(p);
+            _i = Pow(z, 3, p); _s3 = (z + Pow(z, 11, p)) % p; _half = Pow(2, p - 2, p);
+            if (M(_s3, _s3) != 3 || M(_i, _i) != p - 1) throw new InvalidOperationException("no √3 or i modulo p");
+        }
+
+        private long M(long a, long b) => (long)((ulong)a * (ulong)b % _p);
+        private long P => (long)_p;
+
+        private int Level(int s, int k) => (s >> (2 * (_n - 1 - k))) & 3;
+        private int WithLevel(int s, int k, int l) => (s & ~(3 << (2 * (_n - 1 - k)))) | (l << (2 * (_n - 1 - k)));
+        private long Up(int l) => l switch { 1 => _s3, 2 => 2, 3 => _s3, _ => 0 };
+
+        /// <summary>The flip-flop part of H as sparse rows: row t, (column s, value).</summary>
+        private List<(int C, long V)>[] FlipFlops((int J, int K, long B)[] bonds)
+        {
+            var rows = Enumerable.Range(0, _dim).Select(_ => new List<(int, long)>()).ToArray();
+            for (int st = 0; st < _dim; st++)
+                foreach (var (j, k, b) in bonds)
+                {
+                    long bb = ((b % P) + P) % P;
+                    int lj = Level(st, j), lk = Level(st, k);
+                    if (lj >= 1 && lk <= 2) rows[WithLevel(WithLevel(st, j, lj - 1), k, lk + 1)].Add((st, M(bb, M(Up(lj), Up(lk + 1)))));
+                    if (lk >= 1 && lj <= 2) rows[WithLevel(WithLevel(st, k, lk - 1), j, lj + 1)].Add((st, M(bb, M(Up(lk), Up(lj + 1)))));
+                }
+            return rows;
+        }
+
+        /// <summary>A jump letter on nucleus k as a monomial matrix: row t has its one entry at column Src[t], value Val[t].</summary>
+        private (int[] Src, long[] Val) Letter(string s, int k)
+        {
+            var src = new int[_dim]; var val = new long[_dim];
+            for (int st = 0; st < _dim; st++)
+            {
+                int l = Level(st, k), b1 = l >> 1, b2 = l & 1;
+                int to; long v;
+                switch (s)
+                {
+                    case "XI": to = l ^ 2; v = 1; break;
+                    case "YI": to = l ^ 2; v = b1 == 0 ? _i : P - _i; break;
+                    case "ZX": to = l ^ 1; v = b1 == 0 ? 1 : P - 1; break;
+                    default: { to = l ^ 1; long y = b2 == 0 ? _i : P - _i; v = b1 == 0 ? y : (P - y) % P; break; }
+                }
+                int t = WithLevel(st, k, to);
+                src[t] = st; val[t] = v;
+            }
+            return (src, val);
+        }
+
+        private long[,] Times(List<(int C, long V)>[] h, long[,] x)
+        {
+            var y = new long[_dim, _dim];
+            Parallel.For(0, _dim, r =>
+            {
+                foreach (var (c, v) in h[r])
+                    for (int j = 0; j < _dim; j++) y[r, j] = (long)(((ulong)y[r, j] + (ulong)v * (ulong)x[c, j]) % _p);
+            });
+            return y;
+        }
+
+        private long[,] Apply((int[] Src, long[] Val) q, long[,] x)
+        {
+            var y = new long[_dim, _dim];
+            for (int r = 0; r < _dim; r++) for (int j = 0; j < _dim; j++) y[r, j] = M(q.Val[r], x[q.Src[r], j]);
+            return y;
+        }
+
+        /// <summary>Σ over the walks of 3 + 4d terms, J₂ on u, J₁ on v, at unit rates and the given bonds.</summary>
+        public long Sum((int J, int K, long B)[] bonds, int u, int v, int d)
+        {
+            var h = FlipFlops(bonds);
+            var pw = new List<long[,]> { Identity() };
+            for (int e = 1; e <= 2 * d; e++) pw.Add(Times(h, pw[e - 1]));
+            var j2 = new[] { ("XI", Letter("XI", u)), ("YI", Letter("YI", u)) };
+            var j1 = new[] { ("ZX", Letter("ZX", v)), ("ZY", Letter("ZY", v)) };
+            // T(P1, P2, P3; a1, a2, c) = Tr(P3·H^a2·P2·H^a1·P1·H^c), Y = H^a1·P1·H^c built once per (P1, a1, c)
+            var comps = new List<int[]>();
+            for (int a0 = 0; a0 <= 2 * d; a0++) for (int a1 = 0; a0 + a1 <= 2 * d; a1++) for (int a2 = 0; a0 + a1 + a2 <= 2 * d; a2++)
+                comps.Add(new[] { a0, a1, a2, 2 * d - a0 - a1 - a2 });
+            var w = new long[comps.Count, comps.Count];
+            for (int x = 0; x < comps.Count; x++) for (int yy = 0; yy < comps.Count; yy++)
+            {
+                BigInteger c = 1;
+                for (int g = 0; g < 4; g++) c *= Binomial(comps[x][g] + comps[yy][g], comps[x][g]);
+                w[x, yy] = (long)(c % (BigInteger)_p);
+            }
+            var yCache = new Dictionary<(string, int, int), long[,]>();
+            long[,] Y((string Name, (int[] Src, long[] Val) Q) p1, int a1, int c)
+            {
+                if (!yCache.TryGetValue((p1.Name, a1, c), out var y))
+                {
+                    y = Apply(p1.Q, pw[c]);
+                    for (int e = 0; e < a1; e++) y = Times(h, y);
+                    yCache[(p1.Name, a1, c)] = y;
+                }
+                return y;
+            }
+            long total = 0;
+            for (int pos = 0; pos < 3; pos++)
+                foreach (var l2 in j2) foreach (var la in j1) foreach (var lb in j1)
+                {
+                    var seq = new (string, (int[], long[]))[3];
+                    var rest = new[] { la, lb }; int ri = 0;
+                    for (int s = 0; s < 3; s++) seq[s] = s == pos ? l2 : rest[ri++];
+                    int nY = seq.Count(q => q.Item1.Contains('Y'));
+                    var ket = new long[comps.Count];
+                    for (int x = 0; x < comps.Count; x++)
+                    {
+                        var cp = comps[x];
+                        var y = Y(seq[0], cp[1], cp[0] + cp[3]);
+                        var (s2, v2) = seq[1].Item2; var (s3, v3) = seq[2].Item2; var ha2 = pw[cp[2]];
+                        // Tr(P3·H^a2·P2·Y) = Σ_i v3[i]·Σ_j H^a2[s3[i], j]·v2[j]·Y[s2[j], i]
+                        ulong tr = 0;
+                        for (int i = 0; i < _dim; i++)
+                        {
+                            ulong inner = 0;
+                            for (int j = 0; j < _dim; j++)
+                                inner = (inner + (ulong)M(ha2[s3[i], j], v2[j]) * (ulong)y[s2[j], i] % _p) % _p;
+                            tr = (tr + (ulong)v3[i] * inner % _p) % _p;
+                        }
+                        ket[x] = (long)tr;
+                    }
+                    for (int x = 0; x < comps.Count; x++)
+                    {
+                        if (ket[x] == 0) continue;
+                        for (int yy = 0; yy < comps.Count; yy++)
+                        {
+                            if (ket[yy] == 0) continue;
+                            long t = M(M(w[x, yy], ket[x]), ket[yy]);
+                            total = (total + (nY % 2 == 0 ? t : P - t)) % P;
+                        }
+                    }
+                }
+            // the flip-flop phases (−i)^(2d)·i^(2d) = 1; the rates (3/2)³
+            long r = M(3, _half);
+            return M(total, M(r, M(r, r)));
+        }
+
+        private long[,] Identity()
+        {
+            var e = new long[_dim, _dim];
+            for (int i = 0; i < _dim; i++) e[i, i] = 1;
+            return e;
+        }
+
+        private static BigInteger Binomial(int a, int b)
+        {
+            BigInteger c = 1;
+            for (int k = 1; k <= b; k++) c = c * (a - b + k) / k;
+            return c;
+        }
+    }
+
+    /// <summary>An integer read through the Chinese remainder theorem over three primes, accepted where a fourth agrees
+    /// (otherwise a value no reading can equal).</summary>
+    private static BigInteger ByPrimes(Func<long, long> read)
+    {
+        var primes = new List<long>();
+        for (long x = (1L << 31) - 1; primes.Count < 4; x--)
+        {
+            if (x % 12 != 1) continue;
+            bool prime = true;
+            for (long q = 2; q * q <= x; q++) if (x % q == 0) { prime = false; break; }
+            if (prime) primes.Add(x);
+        }
+        var vals = primes.Select(read).ToArray();
+        BigInteger value = 0, m = 1;
+        for (int k = 0; k < 3; k++)
+        {
+            BigInteger t = ((vals[k] - value) % primes[k] + primes[k]) % primes[k] * BigInteger.ModPow(m % primes[k], primes[k] - 2, primes[k]) % primes[k];
+            value += m * t; m *= primes[k];
+        }
+        if (value > m / 2) value -= m;
+        return ((value % primes[3]) + primes[3]) % primes[3] == vals[3] ? value : BigInteger.MinusOne * BigInteger.Pow(10, 40);
+    }
+
+    private static List<ExactReading> ReadSideWords()
+    {
+        var r = new List<ExactReading>();
+        BigInteger Read(int n, (int, int, long)[] bonds, int u, int v, int d) => ByPrimes(p => new SideWords(p, n).Sum(bonds, u, v, d));
+        r.Add(new ExactReading("the side words, the pair: C", Read(2, new[] { (0, 1, 1L) }, 0, 1, 1), C));
+        r.Add(new ExactReading("the side words, the chain of three: C₃, against the count", Read(3, new[] { (0, 1, 1L), (1, 2, 1L) }, 0, 2, 2), C3));
+        r.Add(new ExactReading("the side words, the chain of four, d = 3: C₄",
+            Read(4, new[] { (0, 1, 1L), (1, 2, 1L), (2, 3, 1L) }, 0, 3, 3), BigInteger.Parse("75274023749802393600")));
+        // the ring of four, J₂ on nucleus 0, J₁ on nucleus 2: p₁₁ = A(s⁴ + t⁴) + D(s³t + st³) + B s²t², s = b₀₁b₁₂, t = b₀₃b₃₂
+        BigInteger Ring(long s, long t) => Read(4, new[] { (0, 1, s), (1, 2, 1L), (2, 3, 1L), (3, 0, t) }, 0, 2, 2);
+        BigInteger r11 = Ring(1, 1), rm11 = Ring(-1, 1), r10 = Ring(1, 0), r21 = Ring(2, 1);
+        BigInteger a = r10, b2 = r11 + rm11 - 4 * a, d4 = r11 - rm11;
+        BigInteger unit = 5255331840;
+        r.Add(new ExactReading("the ring of four, one path cut (s = 1, t = 0): A against 16·C₃", a, 16 * C3));
+        r.Add(new ExactReading("the ring of four: 2B from s = ±1, t = 1, against 2·5255331840·546842", b2, 2 * unit * 546842));
+        r.Add(new ExactReading("the ring of four: 4D from s = ±1, t = 1, against 4·5255331840·265050", d4, 4 * unit * 265050));
+        r.Add(new ExactReading("the ring of four: 2B mod 2 and 4D mod 4 (zero: the coefficients are integers)", b2 % 2 + d4 % 4, 0));
+        r.Add(new ExactReading("the ring of four at s = 2, t = 1 against 17A + 10D + 4B", r21, 17 * a + 10 * (d4 / 4) + 4 * (b2 / 2)));
+        // in z = s/t + t/s, p₁₁ = s²t²·(A·z² + D·z + B − 2A): no real root, so p₁₁ > 0 wherever st ≠ 0 (and A > 0 on the axes)
+        BigInteger dd = d4 / 4, bb = b2 / 2;
+        r.Add(new ExactReading("the read quadratic A·z² + D·z + (B − 2A) in z = s/t + t/s: its discriminant over 5255331840² (negative: no real root)",
+            (dd * dd - 4 * a * (bb - 2 * a)) / (unit * unit), -1687500));
+        return r;
+    }
+
     // ===== IInspectable =====
 
     public string DisplayName => "SodiumMomentDistanceWitness (the first odd moment at three nuclei, set by the distance between a J₂ and a J₁ nucleus)";
@@ -410,7 +640,7 @@ public sealed class SodiumMomentDistanceWitness : IInspectable
         $"the generator modulo p = {Prime} {Verdict(GeneratorReadings.All(g => g.Holds), "reads as the walks say", "does NOT read as stated")}; " +
         $"C₃ {Verdict(CountReadings.All(g => g.Holds), "is the count as stated", "is NOT the count as stated")}: " +
         string.Join("; ", GeneratorReadings.Select(g => $"{g.Label}: {g.Read}{(g.Expected is { } e ? $" (expected {e})" : " (expected not zero)")}{Verdict(g.Holds, "", " NOT AS STATED")}")
-            .Concat(CountReadings.Select(g => $"{g.Label}: {g.Read} (expected {g.Expected}){Verdict(g.Holds, "", " NOT AS STATED")}"))) + ".";
+            .Concat(CountReadings.Concat(SideWordReadings).Select(g => $"{g.Label}: {g.Read} (expected {g.Expected}){Verdict(g.Holds, "", " NOT AS STATED")}"))) + ".";
 
     public IEnumerable<IInspectable> Children => Array.Empty<IInspectable>();
 
