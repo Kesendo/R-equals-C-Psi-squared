@@ -30,7 +30,14 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// Ising term alone makes κ₂ non-zero, an offset on nucleus 1 alone keeps it zero; with both rates on both nuclei and every
 /// diagonal term on, κ₄ = 7838208·(J₂,1·J₁,0² + J₂,0·J₁,1²); with every rate of nucleus 0 zero p₃ = p₅ = p₇ = 0; and every side
 /// word of J₂ and two J₁ jumps on nucleus 1 with one, two or three flip-flops, 816 of them, has zero trace, beside the control of
-/// J₂ on nucleus 1 and both J₁ on nucleus 0, where 40 side words of two flip-flops are not zero.</para>
+/// J₂ on nucleus 1 and both J₁ on nucleus 0, where 40 side words of two flip-flops are not zero. Of the 816, those
+/// with one or three flip-flops vanish since the flip-flops alone touch nucleus 0 and an odd number cannot close it. The steps
+/// of the page's derivation for the 240 with two, read: in either direction of the two flip-flops none is non-zero on the 160
+/// whose flip-flops do not interleave the J₁ jumps; with the flip-flop written as 2(I_x⊗I_x + I_y⊗I_y), at each α = x, y apart,
+/// no part at nucleus 1 with the central transition, or the satellite, at both flip-flops is non-zero, and on the 80 that
+/// interleave the part central at the first flip-flop of the word and satellite at the second is non-zero on exactly the 40
+/// with equal J₁ letters under XI or unequal ones under YI, the part satellite first its negative. Beyond the derivation, as a
+/// control: of the 80 that interleave, a direction is non-zero on exactly the 40 with an odd number of YI and ZX letters.</para>
 ///
 /// <para>C = 7838208 as a count of walks, read on the words themselves (a route apart from the generator: Pauli letters
 /// at 3/2 their rate, XI and YI for J₂ on nucleus 0, ZX and ZY for J₁ on nucleus 1, and the flip-flop F, exact in the gauge
@@ -301,6 +308,35 @@ public sealed class SodiumMomentWordsWitness : IInspectable
         return new(e.ToArray());
     }
 
+    /// <summary>One direction of the flip-flop, every transition kept: I₊ on nucleus 0 and I₋ on nucleus 1 (raise0), or the reverse.</summary>
+    private static Sparse FlipFlopDirected(bool raise0)
+    {
+        var lower = new GaussianRational[] { 0, 3, 4, 3 };
+        var e = new List<(int, int, GaussianRational)>();
+        for (int l0 = 1; l0 < 4; l0++)
+            for (int l1 = 1; l1 < 4; l1++)
+                e.Add(raise0 ? (4 * (l0 - 1) + l1, 4 * l0 + (l1 - 1), lower[l1]) : (4 * l0 + (l1 - 1), 4 * (l0 - 1) + l1, lower[l0]));
+        return new(e.ToArray());
+    }
+
+    /// <summary>I₊⊗I₊ + I₋⊗I₋ in the gauge, with the transitions kept as in <see cref="FlipFlop"/>: with the flip-flop F it gives
+    /// F + this = 4·I_x⊗I_x and F − this = 4·I_y⊗I_y.</summary>
+    private static Sparse FlipFlopSame(Func<bool, bool, bool> keep)
+    {
+        var lower = new GaussianRational[] { 0, 3, 4, 3 };
+        var e = new List<(int, int, GaussianRational)>();
+        for (int l0 = 1; l0 < 4; l0++)
+            for (int l1 = 1; l1 < 4; l1++)
+            {
+                if (!keep(l0 == 2, l1 == 2)) continue;
+                e.Add((4 * (l0 - 1) + (l1 - 1), 4 * l0 + l1, GaussianRational.One));
+                e.Add((4 * l0 + l1, 4 * (l0 - 1) + (l1 - 1), lower[l0] * lower[l1]));
+            }
+        return new(e.ToArray());
+    }
+
+    private static Sparse Plus(Sparse a, Sparse b, int sign) => new(a.E.Concat(b.E.Select(e => (e.R, e.C, sign * e.V))).ToArray());
+
     private static readonly GaussianRational I = GaussianRational.I;
 
     /// <summary>The jump letters scaled by √3 in the gauge: XI and YI flip the first bit of nucleus 0 (l ↔ l + 2), ZX and ZY the
@@ -495,6 +531,59 @@ public sealed class SodiumMomentWordsWitness : IInspectable
                     }
         r.Add(new Reading("the control: J₂ on nucleus 1 with both J₁ jumps on nucleus 0 and two flip-flops, side words not zero, against 40 (5 rotations of 2 forms, 4 letter choices)", control, (BigRational)40));
         r.Add(new Reading($"the {sameNucleusWords} side words of the J₂ jump and both J₁ jumps on nucleus 1 with one, two or three flip-flops, every order and letter choice: traces not zero", sameNucleus, GaussianRational.Zero));
+        // why the two-flip-flop side words vanish: each direction of the flip-flops, and their parts at nucleus 1, central or satellite there
+        var cen1 = FlipFlop((c0, c1) => c1);
+        var sat1 = FlipFlop((c0, c1) => !c1);
+        var up = FlipFlopDirected(true);
+        var down = FlipFlopDirected(false);
+        // one α at a time: 4·I_α⊗I_α with the central (c) or satellite (s) transition of nucleus 1
+        var alphaC = new[] { Plus(cen1, FlipFlopSame((c0, c1) => c1), 1), Plus(cen1, FlipFlopSame((c0, c1) => c1), -1) };
+        var alphaS = new[] { Plus(sat1, FlipFlopSame((c0, c1) => !c1), 1), Plus(sat1, FlipFlopSame((c0, c1) => !c1), -1) };
+        int sameKind = 0, csOff = 0, cs = 0, scOpposite = 0, pathsOff = 0, pathsOn = 0, evenOn = 0, alphaOpposite = 0, alphaRuleOff = 0, twoWords = 0;
+        foreach (var order in Orders("JjjFF"))
+            foreach (var a in new[] { "XI", "YI" })
+                foreach (var b1 in new[] { "ZX", "ZY" })
+                    foreach (var b2 in new[] { "ZX", "ZY" })
+                    {
+                        twoWords++;
+                        int f1 = order.IndexOf('F'), f2 = order.LastIndexOf('F'), j1 = order.IndexOf('j'), j2 = order.LastIndexOf('j');
+                        bool interleaved = (f1 < j1 && j1 < f2) != (f1 < j2 && j2 < f2);
+                        bool rule = a == "XI" ? b1 == b2 : b1 != b2;
+                        Sparse[] Side(Sparse first, Sparse second)
+                        {
+                            int ji = 0, fi = 0;
+                            return order.Select(ch => ch == 'F' ? (fi++ == 0 ? first : second) : ch == 'J' ? (a == "XI" ? xiV : yiV) : Jumps[ji++ == 0 ? b1 : b2]).ToArray();
+                        }
+                        for (int al = 0; al < 2; al++)
+                        {
+                            if (!WordTrace(Side(alphaC[al], alphaC[al])).IsZero || !WordTrace(Side(alphaS[al], alphaS[al])).IsZero) sameKind++;
+                            if (interleaved && WordTrace(Side(alphaC[al], alphaS[al])).IsZero == rule) alphaRuleOff++;
+                        }
+                        var partCS = WordTrace(Side(cen1, sat1));
+                        if (!partCS.IsZero) cs++;
+                        if (partCS.IsZero == (rule && interleaved)) csOff++;
+                        if (rule && interleaved && WordTrace(Side(sat1, cen1)) == -partCS) scOpposite++;
+                        bool anyDirected = !WordTrace(Side(up, down)).IsZero || !WordTrace(Side(down, up)).IsZero;
+                        if (!interleaved && anyDirected) pathsOff++;
+                        if (interleaved && anyDirected && !rule) pathsOn++;
+                        if (interleaved && anyDirected && rule) evenOn++;
+                        if (interleaved && rule)
+                            for (int al = 0; al < 2; al++)
+                            {
+                                var cFirst = WordTrace(Side(alphaC[al], alphaS[al]));
+                                if (!cFirst.IsZero && WordTrace(Side(alphaS[al], alphaC[al])) == -cFirst) alphaOpposite++;
+                            }
+                    }
+        r.Add(new Reading("the two-flip-flop side words of the J₂ jump and both J₁ jumps on nucleus 1, against 30 orders · 8 letter choices = 240", twoWords, (BigRational)240));
+        r.Add(new Reading("of them, at each α = x, y apart, those whose part with the central transition of nucleus 1 at both flip-flops, or the satellite at both, is not zero (one central part must undo the J₂ letter's first bit)", sameKind, GaussianRational.Zero));
+        r.Add(new Reading("those whose part of the whole flip-flop (summed over α) central at the first flip-flop, satellite at the second, is not zero, against 2 J₂ letters · 2 J₁ letter pairs · 10 interleaved orders = 40", cs, (BigRational)40));
+        r.Add(new Reading("those where that part of the whole flip-flop is not zero and the rule (XI with equal J₁ letters, YI with unequal ones, the flip-flops interleaving the J₁ jumps) fails, or the reverse", csOff, GaussianRational.Zero));
+        r.Add(new Reading("of these 40, those whose part of the whole flip-flop satellite first, central second, is minus it, against 40", scOpposite, (BigRational)40));
+        r.Add(new Reading("the 160 words with the flip-flops not interleaving the J₁ jumps (20 orders · 8 letter choices) with a direction of the two flip-flops not zero, against 0", pathsOff, GaussianRational.Zero));
+        r.Add(new Reading("the control: the 80 words with the flip-flops interleaving them, those with an odd number of YI and ZX letters and a direction not zero, against the 40 with an odd number of YI and ZX letters (2 · 2 · 10)", pathsOn, (BigRational)40));
+        r.Add(new Reading("the 40 interleaving words with an even number of YI and ZX letters with a direction not zero, against 0", evenOn, GaussianRational.Zero));
+        r.Add(new Reading("the 80 interleaving words at each α apart where the part central first is not zero against the letters (equal J₁ letters under XI, unequal under YI), or zero with them", alphaRuleOff, GaussianRational.Zero));
+        r.Add(new Reading("on these 40, at each α = x, y apart, the part central at nucleus 1 at the first flip-flop not zero and the part satellite first its negative, against 2 · 40 = 80", alphaOpposite, (BigRational)80));
         r.Add(new Reading("the 16 side words of the two forms, each choice of letters: those with even Y letters not of trace ±432 with 8 paths of one value ±54, and those with odd Y letters not of trace 0 over 8 paths", off, GaussianRational.Zero));
         // the parts of the flip-flop: (central on nucleus 0, central on nucleus 1)
         GaussianRational C(Func<bool, bool, bool> keep) => Words(FlipFlop(keep)).Aggregate(GaussianRational.Zero, (acc, w) => acc + w.Term) / 8;
