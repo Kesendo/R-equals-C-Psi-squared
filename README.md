@@ -65,7 +65,7 @@ the quarter, hardware, what carries the palindrome), each with a reading order
 readings
 
 → **[Analytical Formulas](docs/ANALYTICAL_FORMULAS.md)**: the F-registry,
-F1 through F173, each formula with its proof, scope, and verification
+F1 through F174, each formula with its proof, scope, and verification
 
 → **[The One Square](docs/THE_ONE_SQUARE.md)**: the letter cube, on which
 every Pauli string is a point, dephasing a height and a bond a step;

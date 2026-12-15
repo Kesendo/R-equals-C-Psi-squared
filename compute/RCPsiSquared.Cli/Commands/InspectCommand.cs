@@ -1176,6 +1176,12 @@ public static class InspectCommand
             "(d=1/3/5) live from H and reproduces the exact CRT coefficients (typed: WindowedConverseAllGammaClaim)",
             c => new PascalGramPositivityWitness(),
             RequiresN: false),
+        new("oddhalf", "F174, the odd half of the trace, live: for H Hermitian and a jump part with Σγ J†J ∝ 1, self-adjoint and " +
+            "traceless (positive rates), Tr e^{t(L−μ)} − Tr e^{−t(L−μ)} ≥ 0 at every t ≥ 0, so the first odd centred power sum that is " +
+            "not zero is positive. Reads its order and sign exactly over ℚ(i) on two qubits: Pauli strings (k = 3, 5, 7, 9), traceless " +
+            "Hermitian involutions (k = 3, 5, 7) and loss with gain on one qubit, positive; each premise broken alone, and loss with " +
+            "gain on two qubits, negative (typed: OddHalfOfTheTraceClaim)",
+            _ => new OddHalfOfTheTraceWitness(), RequiresN: false),
         new("directsum", "the direct-sum decomposition live: L = L_even ⊕ L_odd by n_XY parity (off-parity block " +
             "exactly 0, sectors 2^(2N−1) each), Π sector map checked column-complete (odd N exchanges, even N " +
             "preserves), sector-restricted palindrome machine-zero, plus the selective-breaking cross as controls " +

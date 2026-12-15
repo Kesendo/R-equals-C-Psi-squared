@@ -5501,6 +5501,10 @@ alone); the γ⁵ witness IIXY+ZXZY happens to be single because its t₅ = 0 to
 (K3 2064384, flux 589824, multi-Z 61440), d = 5 (IIXY+ZXZY, 86507520), the cascade's
 forced zeros, the slice inversion, and the selection rule on all five representatives.
 
+**Beside it.** That the first odd power sum is not negative is the first odd order of [F174](#f174), which holds at
+every t ≥ 0 for any Hermitian H and every jump part with Σγ J†J a multiple of 1, self-adjoint and traceless, Z dephasing
+among them, needing no lit chiral; the classes, their selection rule and the strict positivity are this entry's own.
+
 **Source:** [Proof §5](proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md);
 [`simulations/f87_pascal_gram_positivity.py`](../simulations/f87_pascal_gram_positivity.py)
 (self-validating, 5 blocks); typed claim `WindowedConverseAllGammaClaim`
@@ -12261,6 +12265,38 @@ every site; the ring of three at large J and the sums over disjoint bonds take a
 GF(2); and an end count per ring size for cells of one string per flip set, such as XY + ZZ, by valuations and the 2-adic
 valuation of N; and on the torus a balance over L·M placements per template by one over T₁·T₂ folded cells.
 **Source:** [PROOF_SIGNED_MASK_BALANCE](proofs/PROOF_SIGNED_MASK_BALANCE.md).
+
+<a id="f174"></a>
+### F174. The odd half of the trace: for H Hermitian and a jump part 𝒥 = Σγ J·J† with Σγ J†J a multiple of 1, 𝒥 self-adjoint and Tr 𝒥 = 0, Tr e^{t(L−μ)} − Tr e^{−t(L−μ)} ≥ 0 at every t ≥ 0, so the first odd centred power sum of the spectrum that is not zero is positive (Tier 1: derived 2026-12-15 in [PROOF_ODD_HALF_OF_THE_TRACE](proofs/PROOF_ODD_HALF_OF_THE_TRACE.md); registered as an INDEX of that proof)
+
+**Why a number.** This entry indexes; the statement, its proof and its readings are in the proof named below. It
+holds as its case at the first odd order the sign of two positivities the registry held apart, [F117](#f117-pascal-gram-positivity-every-class-at-the-first-asymmetric-moment-is-a-sum-of-squares-tier-1-derived-closes-the-windowed-converse-with-no-residual)'s
+under Z dephasing on every site with a lit chiral, and the sodium chain's p_{4d+3} at least zero ([F167](#f167)'s
+pages); their strict positivity and classes stay their own.
+
+**The setting.** L(ρ) = −i[H, ρ] + Σ_j γ_j (J_j ρ J_j† − ½{J_j†J_j, ρ}), H Hermitian, γ_j > 0, and on the jump part
+𝒥 = Σ_j γ_j J_j(·)J_j†: (i) Σ_j γ_j J_j†J_j = σ·1, (ii) 𝒥 self-adjoint in the Hilbert-Schmidt product, (iii)
+Tr 𝒥 = Σ_j γ_j |Tr J_j|² = 0. In the class: Pauli strings other than the identity, every traceless Hermitian
+involution, traceless unitary jumps with their adjoints at equal summed rates (F172's clock pair), and other lists
+meeting the three (loss and gain on one qubit at one rate). μ = Tr L / dim, p_k = Tr(L − μ)^k.
+
+**The statement.**
+
+    L − μ = −i[H, ·] + 𝒥    (exactly)
+    g(t) = Tr e^{t(L−μ)} − Tr e^{−t(L−μ)} = Σ_λ 2·sinh(t(λ − μ)) = 2·Σ_{m odd} S_m(t) ≥ 0,  t ≥ 0
+    S_m(t) = Σ_{j₁…j_m} γ_{j₁}⋯γ_{j_m} ∫_{0<t₁<…<t_m<t} |Tr(e^{−iH(t−t_m)} J_{j_m} ⋯ J_{j_1} e^{−iHt₁})|²
+    ⟹ the first odd p_k that is not zero is > 0
+
+The proof is the Dyson series in 𝒥: the trace of ρ ↦ XρX† is |Tr X|², and by (ii) the backward trace is the complex
+conjugate of the forward trace of −i[H, ·] − 𝒥, whose history with m jumps carries (−1)^m. Each premise broken alone can
+turn the first odd moment negative (a Hermitian jump with J² not a multiple of 1; a unitary jump without its adjoint;
+diag(1, 1, 1, −1) with its trace), and so do F137 under cooling and F166 under correlated Z dephasing, outside
+the class. The forward trace is e^{σt}·d² times the entanglement fidelity of the channel e^{tL}; the backward
+half is a formal continuation.
+**Replaces:** a sign argument per setting at the first odd order (a Pascal-Gram assembly with a cascade, a transport
+count) by one statement, and gives the odd half of the trace at every t ≥ 0.
+**Source:** [PROOF_ODD_HALF_OF_THE_TRACE](proofs/PROOF_ODD_HALF_OF_THE_TRACE.md); live `inspect --root oddhalf`
+(`OddHalfOfTheTraceWitness`, typed as `OddHalfOfTheTraceClaim`).
 
 ---
 
