@@ -194,6 +194,41 @@ public class SeventhMomentDegreeFourWitnessTests
 
     private const string FiveSiteValue = "-3605790720";
 
+    /// <summary>Theorem 4 (b): a Z field on every site leaves the part of degree four of every row, speaking and silent,
+    /// on N = 3 and 4, and moves the whole trace on some.</summary>
+    [Fact]
+    public void ZFields_LeaveDegreeFour()
+    {
+        Assert.True(W.FieldReadings.Count >= 9, $"{W.FieldReadings.Count}");
+        Assert.All(W.FieldReadings, x => Assert.True(x.KeepsDegreeFour, $"{x.Row.Label}: {x.Lit.DegreeFour} against {x.Bare.DegreeFour}"));
+        Assert.Contains(W.FieldReadings, x => x.MovesTrace && !x.Bare.DegreeFour.IsZero);
+    }
+
+    /// <summary>Theorem 4 (c): on the triangle without ZZ the part cubic in the arrows is
+    /// 128·(−114688)·Re(loop)·(h₀ + h₁ + h₂)·D₀D₁D₂, written out here for the first row (flux 0, hoppings 1, 2, 1, so
+    /// Re = 2; fields summing to 4; arrows (1, 1, 1)), and nothing even in the arrows, nothing of degree five or seven.</summary>
+    [Fact]
+    public void ZFields_CubicPart_IsTheorem4()
+    {
+        Assert.All(W.CubicReadings, x => Assert.True(x.Holds, $"{x.Label}: {string.Join(", ", x.Coefficients)} against {x.Predicted}"));
+        Assert.Equal((BigInteger)128 * -114688 * 2 * 4, W.CubicReadings[0].Coefficients[3]);
+        Assert.Contains(W.CubicReadings, x => x.Predicted is BigInteger p && p.IsZero);      // an arrow zero: the δ₀δ₁δ₂ shape
+        Assert.True(W.FieldsHold, W.Summary);
+    }
+
+    /// <summary>The form can fail: with ZZ on one bond further words enter and the cubic part misses the no-ZZ
+    /// prediction (the claim refuses ZZ, the reading carries no prediction there).</summary>
+    [Fact]
+    public void ZFields_CubicPart_CanFail()
+    {
+        var withZZ = new[] { new B(0, 1, 1, 0, 1), new B(1, 2, 2, 0, 0), new B(2, 0, 1, 0, 0) };
+        Assert.Throws<System.ArgumentException>(() => SeventhMomentDegreeFourClaim.FieldCubicCoefficient(withZZ, new long[] { 2, -1, 3 }));
+        var noZZ = new[] { new B(0, 1, 1, 0, 0), new B(1, 2, 2, 0, 0), new B(2, 0, 1, 0, 0) };
+        var read = SeventhMomentDegreeFourWitness.ReadCubic("with ZZ 1 on (0, 1)", withZZ, new long[] { 2, -1, 3 }, new long[] { 1, 1, 1 });
+        Assert.Null(read.Predicted);
+        Assert.NotEqual(SeventhMomentDegreeFourClaim.FieldCubicCoefficient(noZZ, new long[] { 2, -1, 3 }), read.Coefficients[3]);
+    }
+
     [Fact]
     public void BadInput_Throws()
     {

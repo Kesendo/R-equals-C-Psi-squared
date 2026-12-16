@@ -7095,10 +7095,14 @@ seventh trace is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], 
 |t| and one Δ, where b = 0, it leaves one ratio, two equal rate points and equal total rates, and the ninth
 trace on equal total rates, 36864·Im·(|t|² + 7Δ²)·S·V(δ) with S the common s_l, removes the last. So on that
 triangle the spectrum pairs at a flux other than 0 and π exactly at one ratio γ↑/γ↓ on every damped site
-(cooling or heating alone included) or two sites with the same rate point, both carriers above. Gate:
+(cooling or heating alone included) or two sites with the same rate point, both carriers above. With fields along Z
+added (Theorem 4 of [the seventh trace at fourth order](proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md)) the three maps above carry the fields along, so every odd centred trace stays odd in the
+arrows, and the fifth, by a count of the letters, stays linear in them, and the part of degree four does not change, on any graph; on the triangle
+without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree three in
+the rates, beside parts of odd degree and a changed part of degree two. Gate:
 [`simulations/seventh_moment_degree_four.py`](../simulations/seventh_moment_degree_four.py). Typed: SeventhMomentDegreeFourClaim, live at
 `inspect --root seventhfour` (the part of degree four as the words with four rate letters at N = 3 and 4, the whole
-trace against the closed forms together), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
+trace against the closed forms together, and Theorem 4's field readings), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
 verdict from the rates against the odd traces and the characteristic polynomial).
 
 Dephasing in the XY plane beside the damping keeps the exchange criterion, and on a bipartite graph at

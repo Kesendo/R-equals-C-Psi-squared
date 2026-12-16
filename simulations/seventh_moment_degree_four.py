@@ -3,7 +3,7 @@ and the ninth on equal heights (docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIA
 comparison exact; traces modulo primes p = 1 mod 4 joined by the Chinese remainder theorem.
 
 Setting as in F137 and the transport formula's proof: hopping bonds with ZZ, loss gd_l and gain gu_l per site, no
-fields, no dephasing, s_l = (gd_l + gu_l)/2, omega_ab = gd_a*gu_b - gd_b*gu_a, Im = Im(t01*t12*t20), the loop of the
+fields (except in (Z)), no dephasing, s_l = (gd_l + gu_l)/2, omega_ab = gd_a*gu_b - gd_b*gu_a, Im = Im(t01*t12*t20), the loop of the
 triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
 
   (F) the part of Tr((L + c/2)^7) of fourth degree in the rates, fitted exactly over all 126 monomials of the gate's
@@ -28,6 +28,11 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
   (E) on the triangle with equal |t| = r and one Delta, on equal heights gd_l + gu_l = 2S with arrows
       d_l = (gd_l - gu_l)/2: Tr((L + c/2)^9) = 36864*Im*(r^2 + 7*Delta^2)*S*V(d), and with two equal rate points the
       seventh and ninth traces are zero (the site-permutation carrier)
+  (Z) with Z fields h_l*Z_l (Theorem 4, section 7): F137's three maps as identities of generators with the fields;
+      the parts of degree four and six of the seventh trace unchanged by the fields; no part even in the arrows
+      at the fifth, seventh and ninth traces, the fifth linear in them; on the triangle without ZZ the seventh's
+      part cubic in the arrows is -114688*Re(t01*t12*t20)*(h0 + h1 + h2)*d0*d1*d2, its 224 walk orders counted;
+      at flux pi/2 and Delta = 0 the traces equal at F and -F; with ZZ off that form (control, 28672 by site)
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -116,7 +121,7 @@ def rate_parts(n, hop, zz, gd, gu, m):
 
 # ---- the closed forms, constants held by name --------------------------------------------------------------
 
-C = dict(r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
+C = dict(field3=114688, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
 
 
 def gauss_t(hop, a, b):
@@ -134,6 +139,62 @@ def gmul(x, y):
 def loop_im(hop):
     """Im(t01*t12*t20), exactly."""
     return gmul(gmul(gauss_t(hop, 0, 1), gauss_t(hop, 1, 2)), gauss_t(hop, 2, 0))[1]
+
+
+def loop_re(hop):
+    """Re(t01*t12*t20), exactly."""
+    return gmul(gmul(gauss_t(hop, 0, 1), gauss_t(hop, 1, 2)), gauss_t(hop, 2, 0))[0]
+
+
+def field_trace(n, H, gd, gu, m):
+    """Tr((L + c/2)^m) for any H with Gaussian-integer entries (here with Z fields)."""
+    s = [x + y for x, y in zip(gd, gu)]
+    a = [x - y for x, y in zip(gd, gu)]
+    return Fraction(trace_power(g.generator(n, H, s, a), m), 2 ** m)
+
+
+def with_fields(n, hop, zz, h):
+    H = g.hamiltonian(n, hop, zz)
+    for l, x in enumerate(h):
+        H = H + x * g.site(g.Z, l, n)
+    return H
+
+
+def maps_with_fields(n, hop, zz, h, s, a):
+    """F137's three maps as identities of generators with Z fields F carried along: (Hb, F; s, a) goes to
+    (conj Hb, F; -s, a), (conj Hb, -F; s, -a) and (-conj Hb, -F; s, a), Hb the bonds (s and a as in g.generator)."""
+    dim = 1 << n
+    zn, xn = np.eye(1, dtype=complex), np.eye(1, dtype=complex)
+    for _ in range(n):
+        zn, xn = np.kron(zn, g.Z), np.kron(xn, g.X)
+    Hb = g.hamiltonian(n, hop, zz)
+    F = sum(x * g.site(g.Z, l, n) for l, x in enumerate(h))
+    I = np.eye(dim)
+    M = g.generator(n, Hb + F, s, a)
+    neg_s, neg_a = [-x for x in s], [-x for x in a]
+    K = g.sup(zn, I)
+    first = np.array_equal((K @ M @ K).T, g.generator(n, Hb.conj() + F, neg_s, a))
+    Xs = g.sup(xn, xn)
+    second = np.array_equal(Xs @ M @ Xs, g.generator(n, Hb.conj() - F, s, neg_a))
+    T = np.zeros((dim * dim, dim * dim))
+    for i in range(dim):
+        for j in range(dim):
+            T[j * dim + i, i * dim + j] = 1
+    third = np.array_equal(T @ M @ T, g.generator(n, -Hb.conj() - F, s, a))
+    return first and second and third
+
+
+def all_rate_degrees(n, H, gd, gu, m):
+    """Tr((L + c/2)^m) split by degree 0 .. m in the rates (with fields the odd degrees appear too)."""
+    vals = [field_trace(n, H, [l * x for x in gd], [l * x for x in gu], m) for l in range(1, m + 2)]
+    return T.solve([[l ** d for d in range(m + 1)] for l in range(1, m + 2)], vals)
+
+
+def arrow_degrees(n, H, S, D, m):
+    """Tr((L + c/2)^m) at heights S and arrows x*D, split by the degree in x (0 .. m)."""
+    xs = list(range(-(m // 2) - 1, m - m // 2))
+    vals = [field_trace(n, H, [s + x * d for s, d in zip(S, D)], [s - x * d for s, d in zip(S, D)], m) for x in xs]
+    return T.solve([[Fraction(x) ** d for d in range(m + 1)] for x in xs], vals)
 
 
 def t2(hop, a, b):
@@ -551,6 +612,82 @@ def main():
     check("(E) control: equal triangles with two equal rate points (the site-permutation carrier) have seventh and ninth "
           "traces zero", ok)
 
+    # (Z) with Z fields: the part of fourth degree keeps no field; odd traces carry an odd number of arrows; the
+    # seventh's cubic part in the arrows on the triangle without ZZ is -114688*Re(loop)*(h0 + h1 + h2)*d0*d1*d2
+    zrnd = random.Random(seed + 1)
+    rows_z = []
+    deg4_same, odd_arrows, fifth_linear, field_word, deg2_moves = True, True, True, True, False
+    check("(Z) F137's three maps stay identities of generators with Z fields: (conj Hb, F; -s, d), (conj Hb, -F; s, -d), "
+          "(-conj Hb, -F; s, d), on the unequal triangle with ZZ and fields (2, -1, 3)",
+          maps_with_fields(3, tris[0][1], tris[0][2], [2, -1, 3], [5, 3, 4], [1, -3, 2]))
+    graphs4 = [(3, unit, {})] + [(3, hp, zz) for _, hp, zz in tris] + \
+        [(4, {(0, 1): 1 + 0j, (1, 2): 2 + 1j, (2, 0): 1j, (2, 3): 1 + 0j}, {(0, 1): 1, (2, 3): 2})]
+    for n, hp, zz in graphs4:
+        h = [zrnd.randint(-3, 3) or 1 for _ in range(n)]
+        gd = [zrnd.randint(1, 5) for _ in range(n)]
+        gu = [zrnd.randint(0, 4) for _ in range(n)]
+        bare = all_rate_degrees(n, g.hamiltonian(n, hp, zz), gd, gu, 7)
+        lit = all_rate_degrees(n, with_fields(n, hp, zz, h), gd, gu, 7)
+        deg4_same &= bare[4] == lit[4] and bare[6] == lit[6] and lit != bare
+        deg2_moves |= bare[2] != lit[2]
+    check("(Z) with Z fields at random integers, on the four triangles and on the triangle with a pendant site (N = 4): "
+          "the parts of degree four and six of the seventh trace are those without fields, the trace itself moves, and the "
+          "part of degree two moves on some row", deg4_same and deg2_moves)
+    free = [{(0, 1): 1 + 0j, (1, 2): 1 + 0j, (2, 0): 1 + 0j},
+            {(0, 1): 2 + 1j, (1, 2): 1 - 1j, (2, 0): 3 + 0j},
+            {(0, 1): 1 + 0j, (1, 2): 2 + 0j, (2, 0): 1 + 2j}]
+    for hp in free:
+        for D in ([1, 1, 1], [2, -1, 3], [1, 2, 0]):
+            h = [zrnd.randint(-3, 3) for _ in range(3)]
+            S = [zrnd.randint(1, 4) for _ in range(3)]
+            H = with_fields(3, hp, {}, h)
+            p7 = arrow_degrees(3, H, S, D, 7)
+            p5 = arrow_degrees(3, H, S, D, 5)
+            p9 = arrow_degrees(3, H, S, D, 9)
+            odd_arrows &= all(p[k] == 0 for p in (p5, p7, p9) for k in range(0, len(p), 2))
+            fifth_linear &= p5[3] == 0 and p5[5] == 0
+            want = -C["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2]
+            field_word &= p7[3] == want and p7[5] == p7[7] == 0
+            rows_z.append((hp, h, D, p7[3]))
+    for _, hp, zz in tris:
+        H = with_fields(3, hp, zz, [2, -1, 3])
+        for m, p in ((5, arrow_degrees(3, H, [3, 2, 4], [1, -2, 1], 5)), (7, arrow_degrees(3, H, [3, 2, 4], [1, -2, 1], 7))):
+            odd_arrows &= all(p[k] == 0 for k in range(0, m + 1, 2))
+            if m == 5:
+                fifth_linear &= p[3] == 0 and p[5] == 0 and p[1] != 0
+    check("(Z) with Z fields the fifth, seventh and ninth traces have no part even in the arrows (three triangles "
+          "without ZZ, three arrow patterns each; the fifth and seventh also on the three triangles with ZZ)", odd_arrows)
+    check("(Z) with Z fields the fifth trace stays linear in the arrows", fifth_linear)
+    check("(Z) without ZZ the part of the seventh trace cubic in the arrows is -114688*Re(t01*t12*t20)*(h0 + h1 + h2)"
+          "*d0*d1*d2 and nothing of degree five or seven in them (nine rows, a pattern with an arrow zero among them)",
+          field_word and any(r[3] != 0 for r in rows_z))
+    # the constant by the walks: three clocks C -> I (hop out) -> Z (arrow) -> C (hop in), the field at site a while
+    # it holds C; every walk weighs -2^3 * 2 * 2^3 = -128 per h*d0*d1*d2, two starting letters, two directions
+    def inside(seq, x, lo, hi):
+        i, j, k = seq.index(lo), seq.index(hi), seq.index(x)
+        return 0 < (k - i) % 7 < (j - i) % 7
+    orders = sum(1 for q in itertools.permutations(["H1", "H2", "H3", "Aa", "Ab", "Ac", "F"])
+                 if inside(q, "Aa", "H1", "H3") and inside(q, "Ab", "H2", "H1") and inside(q, "Ac", "H3", "H2")
+                 and inside(q, "F", "H3", "H1"))
+    check("(Z) the constant by the walks: 224 = 7*32 orders of the seven steps, times two letters, two directions "
+          "and -128, is -114688", orders == 224 and orders * 2 * 2 * -128 == -C["field3"], f"{orders}")
+    hp, zz = {(0, 1): 1 + 0j, (1, 2): 1 + 0j, (2, 0): 1 + 0j}, {(0, 1): 1}
+    zz_sites = [arrow_degrees(3, with_fields(3, hp, zz, h), [1, 1, 1], [1, 1, 1], 7)[3]
+                for h in ([1, 0, 0], [0, 1, 0], [0, 0, 1])]
+    check("(Z) control: with ZZ 1 on (0, 1), t = 1 on every bond, arrows (1, 1, 1) the cubic part is 28672 with the "
+          "field h = 1 on site 0 or 1 and -28672 on site 2, not that form (ZZ letters lower the count too)",
+          zz_sites == [28672, 28672, -28672] and zz_sites[0] != -C["field3"] * loop_re(hp), f"{zz_sites}")
+    # at flux pi/2 and Delta = 0 the conjugation and the turns about Z give spec L(H + F) = spec L(H - F) at any rates
+    hq = {(0, 1): 1 + 0j, (1, 2): 2 + 0j, (2, 0): 1j}
+    gd, gu = [3, 1, 4], [0, 2, 1]
+    same = all(field_trace(3, with_fields(3, hq, {}, [3, -2, 5]), gd, gu, m) ==
+               field_trace(3, with_fields(3, hq, {}, [-3, 2, -5]), gd, gu, m) for m in (5, 7))
+    moved = field_trace(3, with_fields(3, hq, {(0, 1): 1}, [3, -2, 5]), gd, gu, 7) != \
+        field_trace(3, with_fields(3, hq, {(0, 1): 1}, [-3, 2, -5]), gd, gu, 7)
+    check("(Z) at flux pi/2 and Delta = 0 the fifth and seventh traces at F and at -F are equal at three unequal ratios "
+          "(the factor Re(loop) of Theorem 4 (c) is not alone in vanishing there); with ZZ 1 on (0, 1) they differ",
+          same and moved)
+
     # (V) every constant moved by one is noticed
     unnoticed = []
     for key in C:
@@ -560,7 +697,8 @@ def main():
             any(meas != triangle_sum_form(n, hop, gd, gu, moved) for n, hop, gd, gu, meas in rows_k) or \
             any(meas != (line_form(hop, zz, x, e, m, moved) if kind == "line" else vertical_form(hop, zz, x, e, moved))
                 for kind, hop, zz, x, e, m, meas in rows_g) or \
-            any(ninth != ninth_equal_heights(hop, r2, delta, S, arrows, moved) for hop, r2, delta, S, arrows, ninth in rows_e)
+            any(ninth != ninth_equal_heights(hop, r2, delta, S, arrows, moved) for hop, r2, delta, S, arrows, ninth in rows_e) or \
+            any(c3 != -moved["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2] for hp, h, D, c3 in rows_z)
         if not hit:
             unnoticed.append(key)
     check(f"(V) each of the {len(C)} constants, moved by one, misses a row", not unnoticed,

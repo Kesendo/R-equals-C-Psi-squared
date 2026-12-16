@@ -6,11 +6,13 @@ using Bond = RCPsiSquared.Core.Symmetry.FluxAreaFifthMomentClaim.Bond;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The seventh centred moment of the generator under cooling and heating at fourth order in the rates, a sum
-/// over the triangles of the hopping graph (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorems 1
-/// and 2; <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four).
+/// over the triangles of the hopping graph (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorems 1,
+/// 2 and 4; <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four). Theorem 4 adds
+/// Z fields: the part of degree four does not change, and on the triangle without ZZ the seventh trace gains a part
+/// cubic in the arrows (<see cref="FieldCubicCoefficient"/>).
 ///
 /// <para>The setting of <see cref="FluxAreaFifthMomentClaim"/>: N qubits, H = Σ_bonds J(X_aX_b + Y_aY_b) +
-/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields, no dephasing,
+/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields (except Theorem 4, <see cref="FieldCubicCoefficient"/>), no dephasing,
 /// c = Σ_l (γ↓_l + γ↑_l), t_ab = J + iD the amplitude of the hop a → b, s_l = (γ↓_l + γ↑_l)/2 the height of site l,
 /// ω_ab = γ↓_a·γ↑_b − γ↓_b·γ↑_a. The part of Tr((L + c/2)⁷) of degree four in the rates is</para>
 ///
@@ -84,6 +86,21 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
     public static BigInteger SeventhCentredTrace(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> cool, IReadOnlyList<long> heat) =>
         TransportSeventhMomentClaim.SeventhDegreeTwo(n, bonds, cool, heat) + SeventhDegreeFour(n, bonds, cool, heat);
 
+    /// <summary>Theorem 4 (c) of the proof: on the triangle without ZZ, with Z fields h_l·Z_l added, the part of
+    /// Tr((2L + c)⁷) cubic in the arrows δ_l = (γ↓_l − γ↑_l)/2 is this coefficient times δ₀δ₁δ₂, namely
+    /// 128·(−114688)·Re(t₀₁·t₁₂·t₂₀)·(h₀ + h₁ + h₂), independent of the heights; 114688 = 7·2¹⁴, counted on the walks
+    /// (224 orders of three hops, three arrows and the field, two starting letters, two directions, each −128).</summary>
+    public static BigInteger FieldCubicCoefficient(IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (fields is null) throw new ArgumentNullException(nameof(fields));
+        if (fields.Count != 3) throw new ArgumentException($"{fields.Count} fields for the triangle's 3 sites", nameof(fields));
+        if (bonds.Any(b => b.Delta != 0)) throw new ArgumentException("Theorem 4 (c) is read without ZZ", nameof(bonds));
+        var t = FluxAreaFifthMomentClaim.HopAmplitudes(3, bonds);
+        var re = (t[0, 1] * t[1, 2] * t[2, 0]).Re;
+        return 128 * (BigInteger)(-114688) * re * ((BigInteger)fields[0] + fields[1] + fields[2]);
+    }
+
     internal static void CheckRates(int n, IReadOnlyList<long> cool, IReadOnlyList<long> heat)
     {
         if (cool is null) throw new ArgumentNullException(nameof(cool));
@@ -97,7 +114,7 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                "Tr((L + c/2)⁷) of degree four in the rates is Σ_triangles 4^N·Im(loop)·Σ_cyc ω_{l,l+1}·(630·|s|² − 420·(s_l² + s_{l+1}²) − 210·s_{l+2}²), " +
                "13440·Im·Σ_cyc ω_{l,l+1}·(s_l² + s_{l+1}² + 2·s_{l+2}²) on the triangle; with the part of degree two the whole seventh trace",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorems 1 and 2); docs/ANALYTICAL_FORMULAS.md (F137)")
+               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorems 1, 2 and 4); docs/ANALYTICAL_FORMULAS.md (F137)")
     {
         Fifth = fifth ?? throw new ArgumentNullException(nameof(fifth));
         DegreeTwo = degreeTwo ?? throw new ArgumentNullException(nameof(degreeTwo));
@@ -132,11 +149,18 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "on γ↓ = e it is e·[3360·Im·V(γ↑) + 10752·⟨γ↑, b⟩]; the shear δ → δ + ν·s takes a line to one arrow, the form of a temperature " +
                          "gradient as polynomials (the sheared rates need not be a bath's), and does not keep the ninth trace: " +
                          "F137's 430080 is 13440·γ⁴·V(n̄) on the unit triangle, the transport proof's 322560 is the line form at ⟨γ↓, b⟩ = 0");
+            yield return new InspectableNode("with Z fields (Theorem 4)",
+                summary: "F137's three maps carry the fields along ((H̄, F; −s, δ), (H̄, −F; s, −δ), (−H̄, −F; s, δ)), so a word with k arrows, e " +
+                         "heights, a XX + YY letters, b DM letters, z ZZ and f fields has e + b, k + b + f and a + z + f even, and k ≡ m: odd traces " +
+                         "stay odd in the arrows, the fifth linear in them; a hop letter moves the letters at both its sites between {I, Z} and {X, Y}, nothing else does, so closed " +
+                         "walks meet every site with an even number of hop letters, which keeps every field out of the parts of degree four and six; " +
+                         "on the triangle without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree " +
+                         "three in the rates; the fields also add parts of odd degree and change the part of degree two");
             yield return new InspectableNode("what this does not say",
                 summary: "why the walk classes sum so simply; the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
-                         "closed forms (a Z field on one site left the part of degree four at the sum over the triangles where it was read; whether always, " +
-                         "and why, is not shown). " +
+                         "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree); with ZZ and a field the part " +
+                         "cubic in the arrows has words that need no loop, not read. " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");
         }
     }
