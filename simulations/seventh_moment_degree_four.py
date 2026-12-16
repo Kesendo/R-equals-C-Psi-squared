@@ -33,14 +33,18 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       at the fifth, seventh and ninth traces, the fifth linear in them; on the triangle without ZZ the seventh's
       part cubic in the arrows is -114688*Re(t01*t12*t20)*(h0 + h1 + h2)*d0*d1*d2, its 224 walk orders counted;
       at flux pi/2 and Delta = 0 the traces equal at F and -F; with ZZ off that form (control, 28672 by site)
-      the frame: a uniform field 2i*kappa*d on each coherence block d = p - q, the blocks' sixth moments' part
+      the frame: a uniform field 2i*kappa*d on each coherence order d = p - q, the orders' sixth moments' part
       cubic in the arrows (10752, 768, 0 times Re(loop)*d0*d1*d2) at any fields, the first order in kappa against
       the measured seventh trace, and the split 7/8 : 1/8 of a one-site field's cubic part over d = +-1, +-2
+  (Z5) Theorem 5, ZZ and fields: the class-walk sum (walks on the classes I, Z, C, letters as Gaussian integers,
+      no generator) against the generator on a bond, three triangles and four graphs of four sites; the bond's,
+      the ZZ star's and the triangle's closed forms
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
 """
 import itertools
+import math
 import random
 import sys
 from fractions import Fraction
@@ -127,6 +131,118 @@ def gaussian_trace_power(M, m):
     return a
 
 
+def class_walk_sum(N, hops, zz, h, d):
+    """Theorem 5: the part of Tr((L + c/2)^7) cubic in the arrows, with Z fields, as a sum over walks of seven steps on
+    the classes I, Z, C of the sites (three arrows, one field, three lowering letters of the bonds); no generator is
+    built. A coherence letter is a Gaussian integer (X <-> 1, Y <-> i): the field at l multiplies it by 2i*h_l, a ZZ
+    letter C_a Z_b -> C_a I_b by 2i*Delta_ab, a hop C_a Z_b -> I_a C_b by -2i*t_ab (the letter moves to b); an arrow
+    takes I_k to Z_k with weight 2*d_k. A closed walk gives its arrow weights times 2*Re(z) per cycle of the letters'
+    permutation, z the product of the cycle's multipliers. Returns the integer."""
+    def mul(x, y):
+        return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def gint(z):
+        z = complex(z)
+        assert z.real == int(z.real) and z.imag == int(z.imag)
+        return int(z.real), int(z.imag)
+    steps = [("A", k) for k in range(N)] + [("F", l, gint(2j * h[l])) for l in range(N) if h[l]]
+    for (a, b), D in zz.items():
+        if D:
+            steps += [("Z", a, b, gint(2j * D)), ("Z", b, a, gint(2j * D))]
+    for (a, b), t in hops.items():
+        if t:
+            steps += [("H", a, b, gint(-2j * complex(t))), ("H", b, a, gint(-2j * complex(t).conjugate()))]
+    total = 0
+    for start in itertools.product("IZC", repeat=N):
+        ids = {}
+        st = []
+        for site, cl in enumerate(start):
+            if cl == "C":
+                ids[site] = len(ids)
+                st.append(ids[site])
+            else:
+                st.append(cl)
+        st = tuple(st)
+
+        def walk(state, mult, w, na, nf, nb):
+            nonlocal total
+            if na + nf + nb == 7:
+                if na != 3 or nf != 1 or nb != 3:
+                    return
+                perm = {}
+                for x, y in zip(state, st):
+                    if isinstance(x, int) != isinstance(y, int) or (not isinstance(x, int) and x != y):
+                        return
+                    if isinstance(y, int):
+                        perm[y] = x
+                seen, val = set(), w
+                for q0 in perm:
+                    if q0 in seen:
+                        continue
+                    z, q = (1, 0), q0
+                    while q not in seen:
+                        seen.add(q)
+                        z = mul(z, mult[q])
+                        q = perm[q]
+                    val *= 2 * z[0]
+                total += val
+                return
+            for e in steps:
+                if e[0] == "A" and na < 3 and state[e[1]] == "I":
+                    s2 = list(state); s2[e[1]] = "Z"
+                    walk(tuple(s2), mult, w * 2 * d[e[1]], na + 1, nf, nb)
+                elif e[0] == "F" and nf < 1 and isinstance(state[e[1]], int):
+                    m2 = dict(mult); q = state[e[1]]; m2[q] = mul(m2[q], e[2])
+                    walk(state, m2, w, na, nf + 1, nb)
+                elif e[0] in "ZH" and nb < 3 and isinstance(state[e[1]], int) and state[e[2]] == "Z":
+                    a, b = e[1], e[2]
+                    m2 = dict(mult); q = state[a]; m2[q] = mul(m2[q], e[3])
+                    s2 = list(state)
+                    if e[0] == "Z":
+                        s2[b] = "I"
+                    else:
+                        s2[b], s2[a] = q, "I"
+                    walk(tuple(s2), m2, w, na, nf, nb + 1)
+        walk(st, {q: (1, 0) for q in ids.values()}, 1, 0, 0, 0)
+    return total
+
+
+def bond_form(t2, D, ha, hb, da, db, c=None):
+    """Theorem 5 (ii): one bond, no spectators."""
+    k = (c or C)["bond"]
+    return k * D * (D * D * (ha * db ** 3 + hb * da ** 3) + t2 * da * db * (ha * (da + 2 * db) + hb * (db + 2 * da)))
+
+
+def triangle_form(hops, zz, h, d, c=None):
+    """Theorem 5 (iv): the triangle at N = 3, every bond with a hop and a ZZ."""
+    c = c or C
+    E = {frozenset(e): (complex(t), zz.get(e, zz.get((e[1], e[0]), 0))) for e, t in hops.items()}
+    for e, D in zz.items():
+        E.setdefault(frozenset(e), (0j, D))
+    def t2(a, b):
+        t = E.get(frozenset((a, b)), (0j, 0))[0]
+        return int(round((t * t.conjugate()).real))
+    def Dz(a, b):
+        return E.get(frozenset((a, b)), (0j, 0))[1]
+    def tt(a, b):
+        if (a, b) in hops:
+            return complex(hops[(a, b)])
+        if (b, a) in hops:
+            return complex(hops[(b, a)]).conjugate()
+        return 0j
+    re_loop = int(round((tt(0, 1) * tt(1, 2) * tt(2, 0)).real))
+    total = -c["field3"] * re_loop * sum(h) * d[0] * d[1] * d[2]
+    for a, b in ((0, 1), (1, 2), (0, 2)):
+        total += 4 * bond_form(t2(a, b), Dz(a, b), h[a], h[b], d[a], d[b], c)
+    for l in range(3):
+        a, b = [x for x in range(3) if x != l]
+        la, lb, ab = Dz(l, a), Dz(l, b), Dz(a, b)
+        total += c["cross"] * h[l] * (d[l] * d[a] * d[b] * (t2(l, a) * (c["tri2"] * ab + c["tri3"] * lb) + t2(l, b) * (c["tri3"] * la + c["tri2"] * ab))
+                                      + (t2(a, b) + c["tri5"] * la * lb) * d[a] * d[b] * (la * d[a] + lb * d[b])
+                                      + ab * ab * (la * d[a] ** 3 + lb * d[b] ** 3))
+    return total
+
+
 def centred_trace(n, hop, zz, gd, gu, m, scale=1):
     """Tr((L + c/2)^m) at integer gd, gu (and integer hops, ZZ); scale multiplies H and the rates (Tr scales by
     scale^m), so a rational point is reached through integers."""
@@ -146,7 +262,7 @@ def rate_parts(n, hop, zz, gd, gu, m):
 
 # ---- the closed forms, constants held by name --------------------------------------------------------------
 
-C = dict(field3=114688, frame1=10752, frame2=768, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
+C = dict(field3=114688, frame1=10752, frame2=768, bond=3584, cross=21504, tri2=2, tri3=3, tri5=5, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
 
 
 def gauss_t(hop, a, b):
@@ -686,7 +802,7 @@ def main():
     check("(Z) without ZZ the part of the seventh trace cubic in the arrows is -114688*Re(t01*t12*t20)*(h0 + h1 + h2)"
           "*d0*d1*d2 and nothing of degree five or seven in them (nine rows, a pattern with an arrow zero among them)",
           field_word and any(r[3] != 0 for r in rows_z))
-    # the constant by the walks: three clocks C -> I (hop out) -> Z (arrow) -> C (hop in), the field at site a while
+    # the constant by the walks: three rounds C -> I (hop out) -> Z (arrow) -> C (hop in), the field at site a while
     # it holds C; every walk weighs -2^3 * 2 * 2^3 = -128 per h*d0*d1*d2, two starting letters, two directions
     def inside(seq, x, lo, hi):
         i, j, k = seq.index(lo), seq.index(hi), seq.index(x)
@@ -714,10 +830,10 @@ def main():
           same and moved)
 
     # the frame: a uniform field commutes with L and is 2i*kappa*d on the coherence order d = p - q; a profile has
-    # trace 2i*d*dim*mean(h) on block d and ZZ trace zero, so the frame mean(h) = 0 is the one with every centroid real
+    # trace 2i*d*dim*mean(h) on order d and ZZ trace zero, so the frame mean(h) = 0 is the one with every centroid real
     nq = [bin(i).count("1") for i in range(8)]
     dv = np.array([nq[i] - nq[j] for i in range(8) for j in range(8)])
-    blocks = {dd: np.where(dv == dd)[0] for dd in range(-3, 4)}
+    orders = {dd: np.where(dv == dd)[0] for dd in range(-3, 4)}
 
     def gen(hp, zz, h, gd, gu):
         return g.generator(3, with_fields(3, hp, zz, h), [u + v for u, v in zip(gd, gu)], [u - v for u, v in zip(gd, gu)])
@@ -727,23 +843,25 @@ def main():
     uni = gen(hq, {(0, 1): 2, (1, 2): -1}, [1, 1, 1], [3, 1, 4], [1, 2, 0]) - base      # 2 * (field superoperator)
     prof = gen(hq, {(0, 1): 2, (1, 2): -1}, [3, -1, 7], [3, 1, 4], [1, 2, 0]) - base
     zzop = gen(hq, {(0, 1): 2, (1, 2): -1}, [0, 0, 0], [3, 1, 4], [1, 2, 0]) - gen(hq, {}, [0, 0, 0], [3, 1, 4], [1, 2, 0])
-    traces_ok = all(np.array_equal(uni[np.ix_(ix, ix)], 2 * 2j * dd * np.eye(len(ix))) for dd, ix in blocks.items())
-    traces_ok &= all(np.trace(prof[np.ix_(ix, ix)]) == 2 * 2j * dd * len(ix) * Fraction(3 - 1 + 7, 3) for dd, ix in blocks.items())
-    traces_ok &= all(np.trace(zzop[np.ix_(ix, ix)]) == 0 for ix in blocks.values()) and zzop.any()
-    check("(Z) the frame: a uniform Z field is 2i*kappa*d on every coherence block d = p - q, a profile of fields has "
-          "trace 2i*d*dim*mean(h) there, and ZZ trace zero", traces_ok)
+    traces_ok = all(np.array_equal(uni[np.ix_(ix, ix)], 2 * 2j * dd * np.eye(len(ix))) for dd, ix in orders.items())
+    traces_ok &= all(np.trace(prof[np.ix_(ix, ix)]) == 2 * 2j * dd * len(ix) * Fraction(3 - 1 + 7, 3) for dd, ix in orders.items())
+    traces_ok &= all(np.trace(zzop[np.ix_(ix, ix)]) == 0 for ix in orders.values()) and zzop.any()
+    pq10 = [i * 8 + j for i in range(8) for j in range(8) if nq[i] == 1 and nq[j] == 0]
+    traces_ok &= np.trace(zzop[np.ix_(pq10, pq10)]) != 0      # not on each joint-popcount block (p, q), here (1, 0)
+    check("(Z) the frame: a uniform Z field is 2i*kappa*d on every coherence order d = p - q, a profile of fields has "
+          "trace 2i*d*dim*mean(h) there, and ZZ trace zero there though not on the block (p, q) = (1, 0)", traces_ok)
 
-    def block_cubic(hp, h, S, D, m, part):
+    def order_cubic(hp, h, S, D, m, part):
         """The part cubic in the arrows of Tr(L_d^m) (part 1: Im, 0: Re) for d = -3..3, as Fractions."""
         xs = list(range(-(m // 2) - 1, m - m // 2))
-        rows = {dd: [] for dd in blocks}
+        rows = {dd: [] for dd in orders}
         for x in xs:
             M = gen(hp, {}, h, [s_ + x * d_ for s_, d_ in zip(S, D)], [s_ - x * d_ for s_, d_ in zip(S, D)])
             off = M.copy()
-            for ix in blocks.values():
+            for ix in orders.values():
                 off[np.ix_(ix, ix)] = 0
             assert not off.any()
-            for dd, ix in blocks.items():
+            for dd, ix in orders.items():
                 rows[dd].append(Fraction(gaussian_trace_power(M[np.ix_(ix, ix)], m)[part], 2 ** m))
         return {dd: T.solve([[Fraction(x) ** k for k in range(m + 1)] for x in xs], rows[dd])[3] for dd in rows}
 
@@ -753,15 +871,15 @@ def main():
         for h, S, D in (([0, 0, 0], [9, 10, 11], [1, -2, 1]), ([3, -5, 2], [9, 10, 11], [1, -2, 1]),
                         ([1, 2, 4], [9, 10, 11], [2, -1, 3]), ([1, 1, 1], [4, 2, 7], [1, -2, 1]),
                         ([3, -5, 2], [9, 10, 11], [1, 2, 0])):
-            im6 = block_cubic(hp, h, S, D, 6, 1)
+            im6 = order_cubic(hp, h, S, D, 6, 1)
             r = re * D[0] * D[1] * D[2]
             frame_seen.append((im6, r))
             frame_ok &= all(im6[dd] == (C["frame1"] if abs(dd) == 1 else C["frame2"] if abs(dd) == 2 else 0) * r * (1 if dd > 0 else -1)
                             for dd in im6)
-        whole = [gaussian_trace_power(gen(hp, {}, [k, k, k], [9, 10, 11], [8, 12, 10])[np.ix_(blocks[1], blocks[1])], 6)[1]
+        whole = [gaussian_trace_power(gen(hp, {}, [k, k, k], [9, 10, 11], [8, 12, 10])[np.ix_(orders[1], orders[1])], 6)[1]
                  for k in (0, 1)]
         frame_ok &= whole[0] != whole[1]
-        im6 = block_cubic(hp, [0, 0, 0], [9, 10, 11], [1, -2, 1], 6, 1)
+        im6 = order_cubic(hp, [0, 0, 0], [9, 10, 11], [1, -2, 1], 6, 1)
         for kap in (1, 2):
             measured = arrow_degrees(3, with_fields(3, hp, {}, [kap, kap, kap]), [9, 10, 11], [1, -2, 1], 7)[3]
             frame_ok &= measured == -28 * kap * (im6[1] + 2 * im6[2] + 3 * im6[3]) and measured != 0
@@ -772,12 +890,85 @@ def main():
           "moves with a uniform field; -28*kappa times its weighted sum is the measured seventh trace's cubic part at "
           "kappa = 1, 2; at fields of mean zero that part is zero", frame_ok and len(frame_seen) == 10)
     hp = free[1]
-    seven = block_cubic(hp, [1, 0, 0], [9, 10, 11], [1, -2, 1], 7, 0)
+    seven = order_cubic(hp, [1, 0, 0], [9, 10, 11], [1, -2, 1], 7, 0)
     total = -C["field3"] * loop_re(hp) * (1 * -2 * 1)
     check("(Z) the frame: with a field on site 0 the seventh trace's part cubic in the arrows lies 7/8 on d = +-1, "
           "1/8 on d = +-2 and none on d = 0 or +-3, the split 28 : 4 of the walk orders",
           seven[1] + seven[-1] == Fraction(7, 8) * total and seven[2] + seven[-2] == Fraction(1, 8) * total
           and seven[0] == seven[3] == seven[-3] == 0 and total != 0, f"{ {k: str(v) for k, v in seven.items()} }")
+
+    # (Z5) Theorem 5: ZZ and fields, the class-walk sum against the generator, and its closed forms
+    zr = random.Random(seed + 2)
+
+    def gi():
+        return complex(zr.randint(-2, 2), zr.randint(-2, 2))
+    walks_ok, rows_t5 = True, []
+    settings = [(2, {(0, 1): 1 + 0j}, {(0, 1): 1}, [1, 0], [1, 2])]
+    for _ in range(3):
+        settings.append((3, {(0, 1): gi() or 1, (1, 2): gi() or 1, (2, 0): gi() or 1}, {(0, 1): zr.randint(-2, 2) or 1,
+                         (1, 2): zr.randint(-2, 2) or 1, (0, 2): zr.randint(-2, 2) or 1}, [zr.randint(-3, 3) for _ in range(3)],
+                         [zr.randint(-2, 2) or 1 for _ in range(3)]))
+    for E in ([(0, 1), (1, 2), (2, 0), (2, 3)], [(0, 1), (1, 2), (2, 3), (3, 0)], [(0, 1), (0, 2), (0, 3)],
+              [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]):
+        settings.append((4, {e: gi() or 1 for e in E}, {e: zr.randint(-2, 2) or 1 for e in E}, [zr.randint(-3, 3) for _ in range(4)],
+                         [zr.randint(-2, 2) or 1 for _ in range(4)]))
+    for n, hp, zz, h, D in settings:
+        w = class_walk_sum(n, hp, zz, h, D)
+        gen7 = arrow_degrees(n, with_fields(n, hp, zz, h), [3, 5, 4, 6][:n], D, 7)[3]
+        walks_ok &= w == gen7
+        if n == 3:
+            rows_t5.append((hp, zz, h, D, gen7))
+    check("(Z5) Theorem 5: the class-walk sum (no generator) equals the generator's part of the seventh trace cubic in "
+          "the arrows, at unequal heights, on a bond, three random triangles with a hop and a nonzero ZZ on every bond and "
+          "fields on the sites, and at N = 4 on a triangle with a pendant site, a ring, a star and the complete graph",
+          walks_ok and any(r[4] != 0 for r in rows_t5))
+    tri_ok = all(triangle_form(hp, zz, h, D) == v for hp, zz, h, D, v in rows_t5)
+    for _ in range(100):
+        hp = {(0, 1): gi(), (1, 2): gi(), (2, 0): gi()}
+        zz = {(0, 1): zr.randint(-3, 3), (1, 2): zr.randint(-3, 3), (0, 2): zr.randint(-3, 3)}
+        h, D = [zr.randint(-3, 3) for _ in range(3)], [zr.randint(-3, 3) for _ in range(3)]
+        w = class_walk_sum(3, hp, zz, h, D)
+        rows_t5.append((hp, zz, h, D, w))
+        tri_ok &= triangle_form(hp, zz, h, D) == w
+    check("(Z5) Theorem 5 (iv): the triangle's closed form (the loop term, four times the bond terms and the cross terms "
+          "in 21504) is the generator's value on the three triangles and the walks' on a hundred random ones", tri_ok)
+    bond_ok = True
+    for _ in range(4):
+        t, D = gi(), zr.randint(-3, 3) or 1
+        h2, d2 = [zr.randint(-3, 3) for _ in range(2)], [zr.randint(-2, 2) or 1 for _ in range(2)]
+        t2v = int(round((t * t.conjugate()).real))
+        bond_ok &= class_walk_sum(2, {(0, 1): t}, {(0, 1): D}, h2, d2) == bond_form(t2v, D, h2[0], h2[1], d2[0], d2[1])
+        bond_ok &= class_walk_sum(3, {(0, 1): t}, {(0, 1): D}, h2 + [zr.randint(-3, 3)], d2 + [1]) == \
+            4 * bond_form(t2v, D, h2[0], h2[1], d2[0], d2[1])
+    t_b, D_b, h_b, d_b = 2 - 1j, 2, [3, -1], [1, 2]
+    bond_ok &= arrow_degrees(2, with_fields(2, {(0, 1): t_b}, {(0, 1): D_b}, h_b), [4, 7], d_b, 7)[3] == \
+        bond_form(5, D_b, h_b[0], h_b[1], d_b[0], d_b[1]) != 0
+    for hop in ({}, {(0, 1): 2 - 1j}):
+        third = arrow_degrees(2, with_fields(2, hop, {(0, 1): 2}, [3, -1]), [3, 4], [1, 2], 3)[1]
+        bond_ok &= third == -96 * 2 * (3 * 2 + -1 * 1)
+    gen_bond = arrow_degrees(2, with_fields(2, {}, {(0, 1): 2}, [1, -1]), [3, 5], [1, 2], 7)[3]
+    check("(Z5) Theorem 5 (ii): one bond is 3584*Delta*[Delta^2*(h_a*d_b^3 + h_b*d_a^3) + |t|^2*d_a*d_b*(h_a*(d_a + "
+          "2*d_b) + h_b*(d_b + 2*d_a))], against the walks and four times that with one site beside it, and against the "
+          "generator at a complex hop and unequal heights; the third trace's -96*Delta*(h_a*d_b + h_b*d_a) from the "
+          "generator at Delta = 2, with and without a hop; in the frame of mean field zero, Ising alone at Delta = 2, "
+          "h = (1, -1), arrows (1, 2): 3584*Delta^3*(8 - 1) from the generator", bond_ok and gen_bond == 3584 * 8 * 7,
+          f"{gen_bond}")
+    star = {(0, 1): 1, (0, 2): 2, (0, 3): 3}
+    star_ok = True
+    for D in ([0, 1, 1, 0], [0, 2, -1, 1], [1, 1, 1, 1]):
+        want = 0
+        for nk in itertools.product(range(4), repeat=3):
+            if sum(nk) != 3:
+                continue
+            inter = math.factorial(7) // math.prod(math.factorial(2 * k) for k in nk)
+            term = inter * 2 ** sum(1 for k in nk if k) * 256 * 4 ** sum(1 for k in nk if not k)
+            for k, (leaf, dz) in zip(nk, ((1, 1), (2, 2), (3, 3))):
+                term *= (dz * D[leaf]) ** k
+            want += term
+        star_ok &= arrow_degrees(4, with_fields(4, {}, star, [1, 0, 0, 0]), [3] * 4, D, 7)[3] == want and want != 0
+    check("(Z5) Theorem 5 (iii): a star of ZZ bonds 1, 2, 3 from site 0 with the field there, no hops: the generator's "
+          "cubic part is the interleaving count 7!/prod (2 n_k)! * 2^(partners reached) * 256 * 4^(sites untouched), "
+          "the (1, 1, 1) term included", star_ok)
 
     # (V) every constant moved by one is noticed
     unnoticed = []
@@ -790,7 +981,8 @@ def main():
                 for kind, hop, zz, x, e, m, meas in rows_g) or \
             any(ninth != ninth_equal_heights(hop, r2, delta, S, arrows, moved) for hop, r2, delta, S, arrows, ninth in rows_e) or \
             any(c3 != -moved["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2] for hp, h, D, c3 in rows_z) or \
-            any(v[1] != moved["frame1"] * r or v[2] != moved["frame2"] * r for v, r in frame_seen)
+            any(v[1] != moved["frame1"] * r or v[2] != moved["frame2"] * r for v, r in frame_seen) or \
+            any(triangle_form(hp, zz, h, D, moved) != v for hp, zz, h, D, v in rows_t5)
         if not hit:
             unnoticed.append(key)
     check(f"(V) each of the {len(C)} constants, moved by one, misses a row", not unnoticed,

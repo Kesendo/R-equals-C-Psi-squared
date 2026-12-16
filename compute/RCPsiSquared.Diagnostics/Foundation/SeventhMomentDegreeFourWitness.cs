@@ -31,7 +31,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// gate's), and on two triangles without ZZ the part of
 /// Tr((2L + c)⁷) cubic in the arrows, read off eight rate points γ↓ = S + x·D, γ↑ = S − x·D by exact interpolation in
 /// x, is <see cref="SeventhMomentDegreeFourClaim.FieldCubicCoefficient"/>·D₀D₁D₂ with no part even in x and none of
-/// degree five or seven (<see cref="CubicReadings"/>).</para></summary>
+/// degree five or seven (<see cref="CubicReadings"/>).</para>
+///
+/// <para>Theorem 5, ZZ and fields: on a bond and on two triangles with ZZ the generator's part cubic in the arrows against
+/// <see cref="SeventhMomentDegreeFourClaim.ClassWalkCubic"/>, the sum over walks on the classes I, Z and C of the sites,
+/// no generator (<see cref="WalkReadings"/>); and the frame of Theorem 4 (c): the part cubic in the arrows of
+/// Im Tr((2L + c)⁶) on each coherence order d against the frame's constants (<see cref="FrameReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
 {
     public sealed record Row(string Label, int N, IReadOnlyList<B> Bonds, IReadOnlyList<long> Cool, IReadOnlyList<long> Heat,
@@ -110,14 +115,25 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
 
     /// <summary>The coefficients c₀..c₇ of Tr((2L + c)⁷) as a polynomial in x at γ↓ = S + x·D, γ↑ = S − x·D, with fields.</summary>
     public sealed record CubicReading(string Label, IReadOnlyList<B> Bonds, IReadOnlyList<long> Fields, IReadOnlyList<long> D,
-        IReadOnlyList<BigInteger> Coefficients, BigInteger? Predicted)
+        IReadOnlyList<BigInteger> Coefficients, BigInteger? Predicted, BigInteger Walks)
     {
-        /// <summary>No prediction (null) where a bond carries ZZ, which Theorem 4 (c) does not read.</summary>
-        public bool Holds => Predicted is BigInteger p && Coefficients[3] == p && Enumerable.Range(0, 8).All(k => k == 1 || k == 3 || Coefficients[k].IsZero);
+        /// <summary>The cubic coefficient is Theorem 5's sum over the walks on the classes (no generator), and, where no
+        /// bond carries ZZ, Theorem 4 (c)'s closed form (null otherwise); nothing even in x, nothing of degree five or seven.</summary>
+        public bool Holds => (Predicted is not BigInteger p || Coefficients[3] == p) && Coefficients[3] == Walks
+            && Enumerable.Range(0, 8).All(k => k == 1 || k == 3 || Coefficients[k].IsZero);
+    }
+
+    /// <summary>The frame of Theorem 4 (c): the part cubic in the arrows of Im Tr((2L + c)⁶) on each coherence order
+    /// d = p − q (the union of the joint-popcount blocks with p − q = d), against 64·<see cref="SeventhMomentDegreeFourClaim.FrameSixthConstant"/>·Re(loop)·D₀D₁D₂.</summary>
+    public sealed record FrameReading(string Label, IReadOnlyDictionary<int, BigInteger> ImCubic, IReadOnlyDictionary<int, BigInteger> Predicted)
+    {
+        public bool Holds => ImCubic.All(kv => kv.Value == Predicted[kv.Key]);
     }
 
     public IReadOnlyList<FieldReading> FieldReadings { get; }
     public IReadOnlyList<CubicReading> CubicReadings { get; }
+    public IReadOnlyList<CubicReading> WalkReadings { get; }
+    public IReadOnlyList<FrameReading> FrameReadings { get; }
 
     public SeventhMomentDegreeFourWitness()
     {
@@ -131,7 +147,61 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
             ReadCubic("hoppings 2 + i, 1 − i, 3, fields (1, 0, 2), arrows (2, −1, 1)", complexLoop, new long[] { 1, 0, 2 }, new long[] { 2, -1, 1 }),
             ReadCubic("hoppings 2 + i, 1 − i, 3, fields (1, 0, 2), arrows (1, 2, 0): one arrow zero", complexLoop, new long[] { 1, 0, 2 }, new long[] { 1, 2, 0 }),
         };
+        var withZZ = new[] { new B(0, 1, 2, 1, 2), new B(1, 2, 1, -1, -1), new B(2, 0, 3, 0, 1) };
+        var ising = new[] { new B(0, 1, 0, 0, 1), new B(1, 2, 0, 0, 2), new B(2, 0, 0, 0, -1) };
+        WalkReadings = new[]
+        {
+            ReadCubic("one bond, hop 2 + i, ZZ 3, fields (2, −1), arrows (1, 2)", new[] { new B(0, 1, 2, 1, 3) }, new long[] { 2, -1 }, new long[] { 1, 2 }),
+            ReadCubic("a triangle with hops 2 + i, 1 − i, 3, ZZ 2, −1, 1, fields (2, −1, 3), arrows (1, −2, 1)", withZZ, new long[] { 2, -1, 3 }, new long[] { 1, -2, 1 }),
+            ReadCubic("Ising alone, ZZ 1, 2, −1, fields (1, −1, 0) (mean zero), arrows (1, 2, −1)", ising, new long[] { 1, -1, 0 }, new long[] { 1, 2, -1 }),
+        };
+        FrameReadings = new[]
+        {
+            ReadFrame("the frame on hoppings 2 + i, 1 − i, 3, no fields, arrows (1, −2, 1)", complexLoop, new long[] { 0, 0, 0 }, new long[] { 1, -2, 1 }),
+            ReadFrame("the frame on hoppings 2 + i, 1 − i, 3, a uniform field 1, arrows (1, −2, 1)", complexLoop, new long[] { 1, 1, 1 }, new long[] { 1, -2, 1 }),
+            ReadFrame("the frame on hoppings 1, 2, 1, fields (3, −5, 2), arrows (2, −1, 3)", zero, new long[] { 3, -5, 2 }, new long[] { 2, -1, 3 }),
+        };
     }
+
+    /// <summary>The frame read off the generator: Tr((2L + c)⁶) on each coherence order d = p − q at γ↓ = S + x·D, γ↑ = S − x·D for
+    /// x = −3..3, its imaginary part interpolated to the coefficient of x³.</summary>
+    public static FrameReading ReadFrame(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d)
+    {
+        int n = fields.Count, dd = 1 << n;
+        var terms = FieldTerms(n, bonds, fields);
+        var heights = d.Select(x => 3 * Math.Abs(x) + 1).ToArray();
+        var xs = Enumerable.Range(-3, 7).ToArray();
+        var orders = Enumerable.Range(-n, 2 * n + 1).ToDictionary(s => s, s => Enumerable.Range(0, dd * dd)
+            .Where(col => BitOperations.PopCount((uint)(col % dd)) - BitOperations.PopCount((uint)(col / dd)) == s).ToArray());
+        var im = orders.Keys.ToDictionary(s => s, _ => new BigInteger[xs.Length]);
+        for (int k = 0; k < xs.Length; k++)
+        {
+            int x = xs[k];
+            var m = ExactThermalGenerator.Build(terms, Enumerable.Range(0, n).Select(l => heights[l] + x * d[l]).ToArray(),
+                Enumerable.Range(0, n).Select(l => heights[l] - x * d[l]).ToArray());
+            foreach (var (s, ix) in orders)
+            {
+                var sub = new GaussianInteger[ix.Length, ix.Length];
+                for (int a = 0; a < ix.Length; a++)
+                    for (int b = 0; b < ix.Length; b++) sub[a, b] = m[ix[a], ix[b]];
+                var sq = ExactThermalGenerator.Multiply(sub, sub);
+                var cube = ExactThermalGenerator.Multiply(sq, sub);
+                im[s][k] = ExactThermalGenerator.TraceOfProduct(cube, cube).Im;
+            }
+        }
+        var t = FluxAreaFifthMomentClaim.HopAmplitudes(n, bonds);
+        var re = (t[0, 1] * t[1, 2] * t[2, 0]).Re;
+        return new FrameReading(label, im.ToDictionary(kv => kv.Key, kv => Interpolate(xs, kv.Value)[3]),
+            orders.Keys.ToDictionary(s => s, s => 64 * SeventhMomentDegreeFourClaim.FrameSixthConstant(s) * re * d[0] * d[1] * d[2]));
+    }
+
+    private static T[] FieldTerms(int n, IReadOnlyList<B> bonds, IReadOnlyList<long> fields) =>
+        FluxAreaFifthMomentClaim.Terms(n, bonds).Concat(Enumerable.Range(0, n).Where(l => fields[l] != 0).Select(l =>
+        {
+            var s = new string('I', n).ToCharArray();
+            s[l] = 'Z';
+            return new T(new string(s), fields[l]);
+        })).ToArray();
 
     /// <summary>The row with h_l·Z_l added, h_l = (l + 1) on even l and −(l + 1) on odd l. The fields go in as
     /// <see cref="Row.Extra"/>, so the row is typed a control (outside the class of Theorems 1 and 2); the field reading
@@ -152,27 +222,24 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     public static CubicReading ReadCubic(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d)
     {
         if (bonds is null) throw new ArgumentNullException(nameof(bonds));
-        if (fields is null || fields.Count != 3) throw new ArgumentException("three fields, one per site", nameof(fields));
-        if (d is null || d.Count != 3) throw new ArgumentException("three arrows, one per site", nameof(d));
-        var terms = FluxAreaFifthMomentClaim.Terms(3, bonds).Concat(Enumerable.Range(0, 3).Where(l => fields[l] != 0).Select(l =>
-        {
-            var s = "III".ToCharArray();
-            s[l] = 'Z';
-            return new T(new string(s), fields[l]);
-        })).ToArray();
+        if (fields is null || fields.Count < 2 || fields.Count > 3) throw new ArgumentException("two or three fields, one per site", nameof(fields));
+        int n = fields.Count;
+        if (d is null || d.Count != n) throw new ArgumentException("one arrow per site", nameof(d));
+        var terms = FieldTerms(n, bonds, fields);
         var heights = d.Select(x => 4 * Math.Abs(x) + 1).ToArray();
         var xs = Enumerable.Range(-4, 8).ToArray();
         var values = xs.Select(x =>
         {
-            var cool = Enumerable.Range(0, 3).Select(l => heights[l] + x * d[l]).ToArray();
-            var heat = Enumerable.Range(0, 3).Select(l => heights[l] - x * d[l]).ToArray();
+            var cool = Enumerable.Range(0, n).Select(l => heights[l] + x * d[l]).ToArray();
+            var heat = Enumerable.Range(0, n).Select(l => heights[l] - x * d[l]).ToArray();
             return ExactThermalGenerator.OddPowerSums(ExactThermalGenerator.Build(terms, cool, heat), 7)[7];
         }).ToArray();
         var coefficients = Interpolate(xs, values);
-        BigInteger? predicted = bonds.All(b => b.Delta == 0)
+        BigInteger? predicted = n == 3 && bonds.All(b => b.Delta == 0)
             ? SeventhMomentDegreeFourClaim.FieldCubicCoefficient(bonds, fields) * d[0] * d[1] * d[2]
             : null;
-        return new CubicReading(label, bonds, fields, d, coefficients, predicted);
+        return new CubicReading(label, bonds, fields, d, coefficients, predicted,
+            SeventhMomentDegreeFourClaim.ClassWalkCubic(n, bonds, fields, d));
     }
 
     /// <summary>The coefficients of the polynomial of degree below xs.Length through the points, exactly; a coefficient
@@ -252,7 +319,9 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// <summary>Theorem 4: every field reading keeps its part of degree four, some move the trace, and every cubic reading
     /// holds, at least one of them not zero.</summary>
     public bool FieldsHold => FieldReadings.All(x => x.KeepsDegreeFour) && FieldReadings.Any(x => x.MovesTrace)
-        && CubicReadings.All(x => x.Holds) && CubicReadings.Any(x => x.Predicted is BigInteger p && !p.IsZero);
+        && CubicReadings.All(x => x.Holds) && CubicReadings.Any(x => x.Predicted is BigInteger p && !p.IsZero)
+        && WalkReadings.All(x => x.Holds) && WalkReadings.All(x => !x.Walks.IsZero)
+        && FrameReadings.All(x => x.Holds) && FrameReadings.Any(x => x.ImCubic.Values.Any(v => !v.IsZero));
     public int Speaking => Readings.Count(x => !x.Row.IsControl && !x.Law.IsZero);
     public int Silent => Readings.Count(x => !x.Row.IsControl && x.Law.IsZero);
     public int Controls => Readings.Count(x => x.Row.IsControl);
@@ -267,7 +336,9 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"among them, graphs with one, two and four triangles) and on {Silent} silent ones, the whole trace equals the closed forms of degree two and " +
         $"four together, and the whole trace misses them on {Controls} controls outside the class {(NotVacuous ? "(not vacuous)" : "(VACUOUS)")}; " +
         $"with Z fields on every site the part of degree four {(FieldReadings.All(x => x.KeepsDegreeFour) ? "stays" : "MOVES")} on all {FieldReadings.Count} " +
-        $"rows, and the part cubic in the arrows {(CubicReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 4's on {CubicReadings.Count} readings (two triangles without ZZ).";
+        $"rows, and the part cubic in the arrows {(CubicReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 4's on {CubicReadings.Count} readings (two triangles without ZZ); " +
+        $"with ZZ the generator's cubic part {(WalkReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 5's sum over the walks on {WalkReadings.Count} readings, " +
+        $"and the coherence orders' sixth moments {(FrameReadings.All(x => x.Holds) ? "are" : "are NOT")} the frame's on {FrameReadings.Count}.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -292,6 +363,18 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     displayName: x.Label,
                     summary: $"coefficients in x: {string.Join(", ", x.Coefficients)}; the cubic one against Theorem 4's {x.Predicted}: " +
                              (x.Holds ? "equal, nothing even in x, nothing of degree five or seven" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in WalkReadings)
+                yield return new InspectableNode(
+                    displayName: x.Label,
+                    summary: $"the generator's cubic coefficient {x.Coefficients[3]} against Theorem 5's walks {x.Walks}: " +
+                             (x.Holds ? "equal, nothing even in x, nothing of degree five or seven" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in FrameReadings)
+                yield return new InspectableNode(
+                    displayName: x.Label,
+                    summary: $"cubic part of Im Tr((2L + c)⁶) by coherence order: {string.Join(", ", x.ImCubic.OrderBy(kv => kv.Key).Select(kv => $"d = {kv.Key}: {kv.Value}"))}; " +
+                             (x.Holds ? "the frame's constants" : "NOT the frame's constants") + ".",
                     provenance: NodeProvenance.Live);
         }
     }

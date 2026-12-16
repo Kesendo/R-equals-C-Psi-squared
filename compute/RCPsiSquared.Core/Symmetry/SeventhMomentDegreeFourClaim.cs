@@ -1,13 +1,14 @@
 using System.Numerics;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Numerics;
 using Bond = RCPsiSquared.Core.Symmetry.FluxAreaFifthMomentClaim.Bond;
 
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The seventh centred moment of the generator under cooling and heating at fourth order in the rates, a sum
 /// over the triangles of the hopping graph (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorems 1,
-/// 2 and 4; <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four). Theorem 4 adds
+/// 2, 4 and 5; <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four). Theorem 4 adds
 /// Z fields: the part of degree four does not change, and on the triangle without ZZ the seventh trace gains a part
 /// cubic in the arrows (<see cref="FieldCubicCoefficient"/>).
 ///
@@ -101,6 +102,112 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
         return 128 * (BigInteger)(-114688) * re * ((BigInteger)fields[0] + fields[1] + fields[2]);
     }
 
+    /// <summary>Theorem 5 of the proof: with Z fields h_l and ZZ on any graph of these bonds, the part of Tr((2L + c)⁷)
+    /// cubic in the arrows δ_l = (γ↓_l − γ↑_l)/2, at the given arrows (128 times the proof's Tr((L + c/2)⁷)), as a sum over
+    /// walks of seven steps on the classes I, Z and C of the sites: three arrows, one field, three lowering letters of the
+    /// bonds. No generator is built. A coherence letter is a Gaussian integer (X ↔ 1, Y ↔ i): the field at l multiplies it
+    /// by 2i·h_l, a ZZ letter C_aZ_b → C_aI_b by 2i·Δ_ab, a hop C_aZ_b → I_aC_b by −2i·t_ab, the letter moving to b; an
+    /// arrow takes I_k to Z_k with weight 2δ_k. A walk back to its classes gives its arrow weights times 2·Re(z) per cycle of
+    /// the letters' permutation, z the product of the cycle's multipliers.</summary>
+    public static BigInteger ClassWalkCubic(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> arrows)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (fields is null) throw new ArgumentNullException(nameof(fields));
+        if (arrows is null) throw new ArgumentNullException(nameof(arrows));
+        if (n < 1 || n > 7) throw new ArgumentOutOfRangeException(nameof(n), n, "1..7 sites");
+        if (fields.Count != n || arrows.Count != n) throw new ArgumentException($"{n} fields and {n} arrows expected");
+        var t = FluxAreaFifthMomentClaim.HopAmplitudes(n, bonds);
+        var delta = new BigInteger[n, n];
+        foreach (var b in bonds)
+        {
+            delta[b.A, b.B] += b.Delta;
+            delta[b.B, b.A] += b.Delta;
+        }
+        var twoI = new GaussianInteger(0, 2);
+        var minusTwoI = new GaussianInteger(0, -2);
+        // steps: kind 0 an arrow at A, 1 the field at A, 2 a ZZ letter (the letter at A, Z at B), 3 a hop A → B
+        var steps = new List<(int Kind, int A, int B, GaussianInteger M)>();
+        for (int k = 0; k < n; k++) steps.Add((0, k, -1, GaussianInteger.Zero));
+        for (int l = 0; l < n; l++) if (fields[l] != 0) steps.Add((1, l, -1, twoI * new GaussianInteger(fields[l], 0)));
+        for (int a = 0; a < n; a++)
+            for (int b = 0; b < n; b++)
+            {
+                if (a == b) continue;
+                if (!delta[a, b].IsZero) steps.Add((2, a, b, twoI * new GaussianInteger(delta[a, b], 0)));
+                if (t[a, b] != GaussianInteger.Zero) steps.Add((3, a, b, minusTwoI * t[a, b]));
+            }
+        const int I = -1, Zc = -2;
+        var total = BigInteger.Zero;
+        int configs = 1;
+        for (int k = 0; k < n; k++) configs *= 3;
+        for (int code = 0; code < configs; code++)
+        {
+            var start = new int[n];
+            int letters = 0, c = code;
+            for (int s = 0; s < n; s++, c /= 3) start[s] = (c % 3) switch { 0 => I, 1 => Zc, _ => letters++ };
+            var mult = Enumerable.Repeat(GaussianInteger.One, letters).ToArray();
+            Walk((int[])start.Clone(), mult, BigInteger.One, 0, 0, 0);
+
+            void Walk(int[] state, GaussianInteger[] m, BigInteger w, int na, int nf, int nb)
+            {
+                if (na + nf + nb == 7)
+                {
+                    if (na != 3 || nf != 1 || nb != 3) return;
+                    var perm = new int[letters];
+                    for (int s = 0; s < n; s++)
+                    {
+                        if ((state[s] >= 0) != (start[s] >= 0)) return;
+                        if (start[s] < 0) { if (state[s] != start[s]) return; }
+                        else perm[start[s]] = state[s];
+                    }
+                    var seen = new bool[letters];
+                    var value = w;
+                    for (int q0 = 0; q0 < letters; q0++)
+                    {
+                        if (seen[q0]) continue;
+                        var z = GaussianInteger.One;
+                        for (int q = q0; !seen[q]; q = perm[q]) { seen[q] = true; z *= m[q]; }
+                        value *= 2 * z.Re;
+                    }
+                    total += value;
+                    return;
+                }
+                foreach (var e in steps)
+                {
+                    if (e.Kind == 0 && na < 3 && state[e.A] == I)
+                    {
+                        var s2 = (int[])state.Clone(); s2[e.A] = Zc;
+                        Walk(s2, m, w * 2 * arrows[e.A], na + 1, nf, nb);
+                    }
+                    else if (e.Kind == 1 && nf < 1 && state[e.A] >= 0)
+                    {
+                        var m2 = (GaussianInteger[])m.Clone(); m2[state[e.A]] *= e.M;
+                        Walk(state, m2, w, na, nf + 1, nb);
+                    }
+                    else if (e.Kind >= 2 && nb < 3 && state[e.A] >= 0 && state[e.B] == Zc)
+                    {
+                        var m2 = (GaussianInteger[])m.Clone(); m2[state[e.A]] *= e.M;
+                        var s2 = (int[])state.Clone();
+                        if (e.Kind == 2) s2[e.B] = I;
+                        else { s2[e.B] = state[e.A]; s2[e.A] = I; }
+                        Walk(s2, m2, w, na, nf, nb + 1);
+                    }
+                }
+            }
+        }
+        return 128 * total;
+    }
+
+    /// <summary>Theorem 5 (ii): one bond (a, b) with nothing else, the part of Tr((L + c/2)⁷) cubic in the arrows,
+    /// 3584·Δ·[Δ²·(h_a·δ_b³ + h_b·δ_a³) + |t|²·δ_aδ_b·(h_a·(δ_a + 2δ_b) + h_b·(δ_b + 2δ_a))].</summary>
+    public static BigInteger BondCubic(BigInteger tSquared, BigInteger delta, BigInteger ha, BigInteger hb, BigInteger da, BigInteger db) =>
+        3584 * delta * (delta * delta * (ha * db * db * db + hb * da * da * da) + tSquared * da * db * (ha * (da + 2 * db) + hb * (db + 2 * da)));
+
+    /// <summary>The frame of Theorem 4 (c): without ZZ, the part of Im Tr(L_d⁶) cubic in the arrows on the
+    /// coherence order d = p − q is Re(t₀₁t₁₂t₂₀)·δ₀δ₁δ₂ times this constant (10752, 768 and 0 at d = 1, 2, 3, opposite at
+    /// −d), L_d the centred generator L + c/2 on that order, at every profile of fields.</summary>
+    public static BigInteger FrameSixthConstant(int d) => d switch { 1 => 10752, -1 => -10752, 2 => 768, -2 => -768, _ => 0 };
+
     internal static void CheckRates(int n, IReadOnlyList<long> cool, IReadOnlyList<long> heat)
     {
         if (cool is null) throw new ArgumentNullException(nameof(cool));
@@ -114,7 +221,7 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                "Tr((L + c/2)⁷) of degree four in the rates is Σ_triangles 4^N·Im(loop)·Σ_cyc ω_{l,l+1}·(630·|s|² − 420·(s_l² + s_{l+1}²) − 210·s_{l+2}²), " +
                "13440·Im·Σ_cyc ω_{l,l+1}·(s_l² + s_{l+1}² + 2·s_{l+2}²) on the triangle; with the part of degree two the whole seventh trace",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorems 1, 2 and 4); docs/ANALYTICAL_FORMULAS.md (F137)")
+               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorems 1, 2, 4 and 5); docs/ANALYTICAL_FORMULAS.md (F137)")
     {
         Fifth = fifth ?? throw new ArgumentNullException(nameof(fifth));
         DegreeTwo = degreeTwo ?? throw new ArgumentNullException(nameof(degreeTwo));
@@ -157,11 +264,17 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "on the triangle without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree " +
                          "three in the rates, seeing only the mean field, so zero in the rotating frame of mean field zero (a uniform field is 2iκd on the " +
                          "coherence order d); the fields also add parts of odd degree and change the part of degree two");
+            yield return new InspectableNode("with ZZ and fields (Theorem 5)",
+                summary: "the part of the seventh trace cubic in the arrows is a sum over walks of seven steps on the classes I, Z and C of the sites " +
+                         "(three arrows, one field, three lowering letters of the bonds), a coherence letter a complex number that the field, a ZZ letter " +
+                         "and a hop multiply by 2ih, 2iΔ and −2it, 2·Re per cycle of the letters (ClassWalkCubic, no generator); one bond gives " +
+                         "3584·Δ·[Δ²·(h_a·δ_b³ + h_b·δ_a³) + |t|²·δ_aδ_b·(h_a·(δ_a + 2δ_b) + h_b·(δ_b + 2δ_a))] (BondCubic), and with ZZ the " +
+                         "fields enter one by one, not through their mean alone");
             yield return new InspectableNode("what this does not say",
                 summary: "why the walk classes sum so simply; the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
-                         "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree); with ZZ and a field the part " +
-                         "cubic in the arrows has words that need no loop, not read. " +
+                         "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree); closed forms of the part " +
+                         "cubic in the arrows past the triangle, which the walks of Theorem 5 give on any graph. " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");
         }
     }

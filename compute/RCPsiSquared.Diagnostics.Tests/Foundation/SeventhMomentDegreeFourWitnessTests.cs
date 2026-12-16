@@ -229,6 +229,71 @@ public class SeventhMomentDegreeFourWitnessTests
         Assert.NotEqual(SeventhMomentDegreeFourClaim.FieldCubicCoefficient(noZZ, new long[] { 2, -1, 3 }), read.Coefficients[3]);
     }
 
+    /// <summary>Theorem 5: with ZZ the generator's part cubic in the arrows is the sum over the walks on the classes, on a
+    /// bond, a triangle with hops, ZZ and fields, and Ising alone in the frame of mean field zero (not zero there).</summary>
+    [Fact]
+    public void ZZ_CubicPart_IsTheWalkSum()
+    {
+        Assert.All(W.WalkReadings, x => Assert.True(x.Holds, $"{x.Label}: {x.Coefficients[3]} against {x.Walks}"));
+        Assert.All(W.WalkReadings, x => Assert.False(x.Walks.IsZero, x.Label));
+        Assert.All(W.CubicReadings, x => Assert.Equal(x.Coefficients[3], x.Walks));
+    }
+
+    /// <summary>Theorem 5 (ii): one bond, written out here, against the walks at N = 2 and, four times, with a site
+    /// beside it; in the frame of mean field zero, Ising alone, 3584·Δ³·h_a·(δ_b³ − δ_a³), times 128.</summary>
+    [Fact]
+    public void Bond_IsTheorem5ii()
+    {
+        foreach (var (j, dm, dz, ha, hb, da, db) in new[] { (2L, 1L, 3L, 2L, -1L, 1L, 2L), (1L, -2L, -1L, 0L, 3L, 2L, -1L), (0L, 0L, 2L, 1L, -1L, 1L, 2L) })
+        {
+            var bond = new[] { new B(0, 1, j, dm, dz) };
+            var t2 = (BigInteger)(j * j + dm * dm);
+            BigInteger want = 3584 * dz * (dz * dz * (ha * db * db * db + hb * da * da * da) + t2 * da * db * (ha * (da + 2 * db) + hb * (db + 2 * da)));
+            Assert.Equal(want, SeventhMomentDegreeFourClaim.BondCubic(t2, dz, ha, hb, da, db));
+            Assert.Equal(128 * want, SeventhMomentDegreeFourClaim.ClassWalkCubic(2, bond, new[] { ha, hb }, new[] { da, db }));
+            Assert.Equal(4 * 128 * want, SeventhMomentDegreeFourClaim.ClassWalkCubic(3, bond, new[] { ha, hb, 5L }, new[] { da, db, 1L }));
+        }
+        Assert.Equal((BigInteger)128 * 3584 * 8 * (8 - 1), SeventhMomentDegreeFourClaim.ClassWalkCubic(2, new[] { new B(0, 1, 0, 0, 2) }, new[] { 1L, -1L }, new[] { 1L, 2L }));
+    }
+
+    /// <summary>Theorem 5 (iii): a star of ZZ bonds 1, 2, 3 from site 0 with the field there, no hops, the interleaving count
+    /// written out here, Σ 7!/Π(2n_k)!·2^(partners reached)·256·4^(sites untouched)·Π(Δ_k·δ_k)^(n_k), against the walks.</summary>
+    [Fact]
+    public void Star_IsTheInterleavingCount()
+    {
+        var star = new[] { new B(0, 1, 0, 0, 1), new B(0, 2, 0, 0, 2), new B(0, 3, 0, 0, 3) };
+        long[] dz = { 1, 2, 3 };
+        foreach (var d in new[] { new long[] { 0, 1, 1, 0 }, new long[] { 0, 2, -1, 1 }, new long[] { 1, 1, 1, 1 } })
+        {
+            BigInteger want = 0;
+            for (int a = 0; a <= 3; a++)
+                for (int b = 0; a + b <= 3; b++)
+                {
+                    int c = 3 - a - b;
+                    int[] nk = { a, b, c };
+                    BigInteger term = 5040 / nk.Aggregate(1, (acc, k) => acc * Fact(2 * k));
+                    term *= BigInteger.Pow(2, nk.Count(k => k > 0)) * 256 * BigInteger.Pow(4, nk.Count(k => k == 0));
+                    for (int k = 0; k < 3; k++) term *= BigInteger.Pow(dz[k] * d[k + 1], nk[k]);
+                    want += term;
+                }
+            Assert.NotEqual(BigInteger.Zero, want);
+            Assert.Equal(128 * want, SeventhMomentDegreeFourClaim.ClassWalkCubic(4, star, new long[] { 1, 0, 0, 0 }, d));
+        }
+        static int Fact(int k) => k <= 1 ? 1 : k * Fact(k - 1);
+    }
+
+    /// <summary>The frame of Theorem 4 (c): the part cubic in the arrows of Im Tr((2L + c)⁶) on the coherence orders d = ±1, ±2 is
+    /// 64·(10752, 768)·Re(loop)·D₀D₁D₂ (opposite at −d) and zero elsewhere, without fields, with a uniform field and with
+    /// fields of mean zero.</summary>
+    [Fact]
+    public void Frame_SectorMoments()
+    {
+        Assert.All(W.FrameReadings, x => Assert.True(x.Holds, $"{x.Label}: {string.Join(", ", x.ImCubic.Select(kv => $"{kv.Key}: {kv.Value} vs {x.Predicted[kv.Key]}"))}"));
+        Assert.Equal((BigInteger)64 * 10752 * 9 * -2, W.FrameReadings[0].ImCubic[1]);
+        Assert.Equal(W.FrameReadings[0].ImCubic[1], W.FrameReadings[1].ImCubic[1]);   // a uniform field does not reach it
+        Assert.True(W.FieldsHold, W.Summary);
+    }
+
     [Fact]
     public void BadInput_Throws()
     {
