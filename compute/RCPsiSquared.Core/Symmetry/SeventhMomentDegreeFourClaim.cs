@@ -155,7 +155,8 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "stay odd in the arrows, the fifth linear in them; a hop letter moves the letters at both its sites between {I, Z} and {X, Y}, nothing else does, so closed " +
                          "walks meet every site with an even number of hop letters, which keeps every field out of the parts of degree four and six; " +
                          "on the triangle without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree " +
-                         "three in the rates; the fields also add parts of odd degree and change the part of degree two");
+                         "three in the rates, seeing only the mean field, so zero in the rotating frame of mean field zero (a uniform field is 2iκd on the " +
+                         "coherence order d); the fields also add parts of odd degree and change the part of degree two");
             yield return new InspectableNode("what this does not say",
                 summary: "why the walk classes sum so simply; the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +

@@ -33,6 +33,9 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       at the fifth, seventh and ninth traces, the fifth linear in them; on the triangle without ZZ the seventh's
       part cubic in the arrows is -114688*Re(t01*t12*t20)*(h0 + h1 + h2)*d0*d1*d2, its 224 walk orders counted;
       at flux pi/2 and Delta = 0 the traces equal at F and -F; with ZZ off that form (control, 28672 by site)
+      the frame: a uniform field 2i*kappa*d on each coherence block d = p - q, the blocks' sixth moments' part
+      cubic in the arrows (10752, 768, 0 times Re(loop)*d0*d1*d2) at any fields, the first order in kappa against
+      the measured seventh trace, and the split 7/8 : 1/8 of a one-site field's cubic part over d = +-1, +-2
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -102,6 +105,28 @@ def trace_power(M, m):
     return a
 
 
+def gaussian_trace_power(M, m):
+    """Tr(M^m) of a Gaussian-integer matrix whose trace may be complex: (re, im) by the CRT over 24 and over 30
+    primes, read through both square roots of -1 (M and its conjugate)."""
+    assert np.array_equal(M.real, np.round(M.real)) and np.array_equal(M.imag, np.round(M.imag))
+
+    def crt(k):
+        out = []
+        for part in (0, 1):
+            x, mod = 0, 1
+            for p in PR[:k]:
+                i = T.sqrt_minus_one(p)
+                r1, r2 = _trace_mod(M, m, p), _trace_mod(M.conj(), m, p)
+                r = (r1 + r2) * pow(2, -1, p) % p if part == 0 else (r1 - r2) * pow(2 * i, -1, p) % p
+                x += mod * ((r - x) * pow(mod, -1, p) % p)
+                mod *= p
+            out.append(x - mod if x > mod // 2 else x)
+        return tuple(out)
+    a = crt(24)
+    assert a == crt(30)
+    return a
+
+
 def centred_trace(n, hop, zz, gd, gu, m, scale=1):
     """Tr((L + c/2)^m) at integer gd, gu (and integer hops, ZZ); scale multiplies H and the rates (Tr scales by
     scale^m), so a rational point is reached through integers."""
@@ -121,7 +146,7 @@ def rate_parts(n, hop, zz, gd, gu, m):
 
 # ---- the closed forms, constants held by name --------------------------------------------------------------
 
-C = dict(field3=114688, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
+C = dict(field3=114688, frame1=10752, frame2=768, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
 
 
 def gauss_t(hop, a, b):
@@ -688,6 +713,72 @@ def main():
           "(the factor Re(loop) of Theorem 4 (c) is not alone in vanishing there); with ZZ 1 on (0, 1) they differ",
           same and moved)
 
+    # the frame: a uniform field commutes with L and is 2i*kappa*d on the coherence order d = p - q; a profile has
+    # trace 2i*d*dim*mean(h) on block d and ZZ trace zero, so the frame mean(h) = 0 is the one with every centroid real
+    nq = [bin(i).count("1") for i in range(8)]
+    dv = np.array([nq[i] - nq[j] for i in range(8) for j in range(8)])
+    blocks = {dd: np.where(dv == dd)[0] for dd in range(-3, 4)}
+
+    def gen(hp, zz, h, gd, gu):
+        return g.generator(3, with_fields(3, hp, zz, h), [u + v for u, v in zip(gd, gu)], [u - v for u, v in zip(gd, gu)])
+
+    hq = {(0, 1): 2 + 1j, (1, 2): 1 - 1j, (2, 0): 3 + 0j}
+    base = gen(hq, {(0, 1): 2, (1, 2): -1}, [0, 0, 0], [3, 1, 4], [1, 2, 0])
+    uni = gen(hq, {(0, 1): 2, (1, 2): -1}, [1, 1, 1], [3, 1, 4], [1, 2, 0]) - base      # 2 * (field superoperator)
+    prof = gen(hq, {(0, 1): 2, (1, 2): -1}, [3, -1, 7], [3, 1, 4], [1, 2, 0]) - base
+    zzop = gen(hq, {(0, 1): 2, (1, 2): -1}, [0, 0, 0], [3, 1, 4], [1, 2, 0]) - gen(hq, {}, [0, 0, 0], [3, 1, 4], [1, 2, 0])
+    traces_ok = all(np.array_equal(uni[np.ix_(ix, ix)], 2 * 2j * dd * np.eye(len(ix))) for dd, ix in blocks.items())
+    traces_ok &= all(np.trace(prof[np.ix_(ix, ix)]) == 2 * 2j * dd * len(ix) * Fraction(3 - 1 + 7, 3) for dd, ix in blocks.items())
+    traces_ok &= all(np.trace(zzop[np.ix_(ix, ix)]) == 0 for ix in blocks.values()) and zzop.any()
+    check("(Z) the frame: a uniform Z field is 2i*kappa*d on every coherence block d = p - q, a profile of fields has "
+          "trace 2i*d*dim*mean(h) there, and ZZ trace zero", traces_ok)
+
+    def block_cubic(hp, h, S, D, m, part):
+        """The part cubic in the arrows of Tr(L_d^m) (part 1: Im, 0: Re) for d = -3..3, as Fractions."""
+        xs = list(range(-(m // 2) - 1, m - m // 2))
+        rows = {dd: [] for dd in blocks}
+        for x in xs:
+            M = gen(hp, {}, h, [s_ + x * d_ for s_, d_ in zip(S, D)], [s_ - x * d_ for s_, d_ in zip(S, D)])
+            off = M.copy()
+            for ix in blocks.values():
+                off[np.ix_(ix, ix)] = 0
+            assert not off.any()
+            for dd, ix in blocks.items():
+                rows[dd].append(Fraction(gaussian_trace_power(M[np.ix_(ix, ix)], m)[part], 2 ** m))
+        return {dd: T.solve([[Fraction(x) ** k for k in range(m + 1)] for x in xs], rows[dd])[3] for dd in rows}
+
+    frame_ok, frame_seen = True, []
+    for hp in free[1:]:
+        re = loop_re(hp)
+        for h, S, D in (([0, 0, 0], [9, 10, 11], [1, -2, 1]), ([3, -5, 2], [9, 10, 11], [1, -2, 1]),
+                        ([1, 2, 4], [9, 10, 11], [2, -1, 3]), ([1, 1, 1], [4, 2, 7], [1, -2, 1]),
+                        ([3, -5, 2], [9, 10, 11], [1, 2, 0])):
+            im6 = block_cubic(hp, h, S, D, 6, 1)
+            r = re * D[0] * D[1] * D[2]
+            frame_seen.append((im6, r))
+            frame_ok &= all(im6[dd] == (C["frame1"] if abs(dd) == 1 else C["frame2"] if abs(dd) == 2 else 0) * r * (1 if dd > 0 else -1)
+                            for dd in im6)
+        whole = [gaussian_trace_power(gen(hp, {}, [k, k, k], [9, 10, 11], [8, 12, 10])[np.ix_(blocks[1], blocks[1])], 6)[1]
+                 for k in (0, 1)]
+        frame_ok &= whole[0] != whole[1]
+        im6 = block_cubic(hp, [0, 0, 0], [9, 10, 11], [1, -2, 1], 6, 1)
+        for kap in (1, 2):
+            measured = arrow_degrees(3, with_fields(3, hp, {}, [kap, kap, kap]), [9, 10, 11], [1, -2, 1], 7)[3]
+            frame_ok &= measured == -28 * kap * (im6[1] + 2 * im6[2] + 3 * im6[3]) and measured != 0
+        frame_ok &= arrow_degrees(3, with_fields(3, hp, {}, [3, -5, 2]), [9, 10, 11], [1, -2, 1], 7)[3] == 0
+    check("(Z) the frame: on two complex triangles without ZZ the part cubic in the arrows of Im Tr(L_d^6) is "
+          "Re(loop)*d0*d1*d2 times 10752, 768, 0 at d = 1, 2, 3 (opposite at -d) at fields of mean zero, one and none, "
+          "along three arrow directions (one with an arrow zero) and two sets of heights, while the whole Im Tr(L_1^6) "
+          "moves with a uniform field; -28*kappa times its weighted sum is the measured seventh trace's cubic part at "
+          "kappa = 1, 2; at fields of mean zero that part is zero", frame_ok and len(frame_seen) == 10)
+    hp = free[1]
+    seven = block_cubic(hp, [1, 0, 0], [9, 10, 11], [1, -2, 1], 7, 0)
+    total = -C["field3"] * loop_re(hp) * (1 * -2 * 1)
+    check("(Z) the frame: with a field on site 0 the seventh trace's part cubic in the arrows lies 7/8 on d = +-1, "
+          "1/8 on d = +-2 and none on d = 0 or +-3, the split 28 : 4 of the walk orders",
+          seven[1] + seven[-1] == Fraction(7, 8) * total and seven[2] + seven[-2] == Fraction(1, 8) * total
+          and seven[0] == seven[3] == seven[-3] == 0 and total != 0, f"{ {k: str(v) for k, v in seven.items()} }")
+
     # (V) every constant moved by one is noticed
     unnoticed = []
     for key in C:
@@ -698,7 +789,8 @@ def main():
             any(meas != (line_form(hop, zz, x, e, m, moved) if kind == "line" else vertical_form(hop, zz, x, e, moved))
                 for kind, hop, zz, x, e, m, meas in rows_g) or \
             any(ninth != ninth_equal_heights(hop, r2, delta, S, arrows, moved) for hop, r2, delta, S, arrows, ninth in rows_e) or \
-            any(c3 != -moved["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2] for hp, h, D, c3 in rows_z)
+            any(c3 != -moved["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2] for hp, h, D, c3 in rows_z) or \
+            any(v[1] != moved["frame1"] * r or v[2] != moved["frame2"] * r for v, r in frame_seen)
         if not hit:
             unnoticed.append(key)
     check(f"(V) each of the {len(C)} constants, moved by one, misses a row", not unnoticed,
