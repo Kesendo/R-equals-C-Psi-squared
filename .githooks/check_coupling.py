@@ -85,8 +85,11 @@ if hits:
       "coupling (the m=0 signature, or honest novelty; read and decide):\n")
     for f, refs, words, cpk in hits:
         w(f"    {f}: {refs} refs in {words} words ({cpk:.1f}/1000w)\n")
-    w("  A claim-bearing doc RECORDS its sweep: which stores it went "
-      "to and what each returned, 'nothing' included (CLAUDE.md Stage-0 gate). "
+    w("  A claim-bearing doc RECORDS its sweep as a pointer list, not a "
+      "protocol (CLAUDE.md Stage-0 gate): each hit as a repo-root path plus "
+      "at most half a sentence on why it bears here; the adjacency result, "
+      "'nothing adjacent' included; one line naming every store searched "
+      "without a hit, 'nothing' included. "
       "The OpenArcs registry is one of the stores. In a doc written for "
       "readers the record is an HTML comment <!-- STAGE 0 SWEEP RECORD ... --> "
       "under the opening, never prose in the entry layer.\n\n")
