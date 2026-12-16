@@ -17,6 +17,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// Hermitian involution diag(1, 1, 1, −1) with its trace (iii); and loss on one qubit with gain on another, (i) and (ii).
 /// One more reading: p_k does not change under H ↦ −H for the Pauli-string setting whose first odd moment is at k = 5.
 ///
+/// <para>Without the premises (the proof's §2 and §3): under cooling and heating, Tr 𝒥 = 0, p₃ splits by the number of jumps
+/// as Tr L_K³ + 3·Tr(L_K²𝒥) + 3·Tr(L_K𝒥²) + Tr 𝒥³, L_K the generator without its jump term, built from H′ = H − iK′/2,
+/// K′ = K − Tr K/d. <see cref="Splits"/> reads the four terms exactly and gates them: the term without a jump equal to
+/// 3d·Tr(H²K′) − (d/4)·Tr K′³ and to F137's arrow term −3·2^(N−1)·Σ_l (γ↓_l − γ↑_l)·Tr(Z_l H²), the one-jump term equal
+/// to F137's field term 12·4^(N−1)·Σ_l s_l·(h_{X,l}² + h_{Y,l}²), the terms with two and three jumps zero, and their sum p₃;
+/// in the first setting p₃ is negative and carried by the history without a jump alone.</para>
+///
 /// <para>The settings are the first found, in a seeded search, of each class and order; the witness reads them, and the
 /// proof covers every H. Typed home <see cref="OddHalfOfTheTraceClaim"/>.</para></summary>
 public sealed class OddHalfOfTheTraceWitness : IInspectable
@@ -35,7 +42,19 @@ public sealed class OddHalfOfTheTraceWitness : IInspectable
     /// <summary>p_k at H and at −H for one Pauli-string setting (k the first odd order that is not zero).</summary>
     public (BigRational AtH, BigRational AtMinusH) Reversal { get; }
 
-    public bool Holds => Readings.All(r => r.Holds) && Reversal.AtH == Reversal.AtMinusH && !Reversal.AtH.IsZero;
+    /// <summary>p₃ under cooling and heating, split by the number of jumps, beside the closed forms it is gated against.</summary>
+    public sealed record Split(string Label, BigRational P3, BigRational NoJump, BigRational OneJump, BigRational TwoJumps,
+        BigRational ThreeJumps, BigRational ClosedNoJump, BigRational Arrow, BigRational Field)
+    {
+        public bool Holds => NoJump == ClosedNoJump && NoJump == Arrow && OneJump == Field && TwoJumps.IsZero
+                             && ThreeJumps.IsZero && P3 == NoJump + OneJump + TwoJumps + ThreeJumps;
+    }
+
+    public IReadOnlyList<Split> Splits { get; }
+
+    public bool Holds => Readings.All(r => r.Holds) && Reversal.AtH == Reversal.AtMinusH && !Reversal.AtH.IsZero
+                         && Splits.All(x => x.Holds) && Splits[0].P3.Sign < 0 && Splits[0].P3 == Splits[0].NoJump
+                         && Splits.Any(x => !x.Field.IsZero);
 
     private const int Dim = 4, Ops = 16;
 
@@ -81,6 +100,89 @@ public sealed class OddHalfOfTheTraceWitness : IInspectable
         var at = FirstOdd(Generator(hs, js));
         var atMinus = Moment(Generator(hs.Select(t => (t.Item1, -t.Item2)).ToArray(), js), at.K);
         Reversal = (at.Value, atMinus);
+
+        Splits = new[]
+        {
+            ReadSplit("cooling at rate 2 and heating at rate 1 on qubit 1: H = ZI + ZZ + XX + YY",
+                new[] { ("ZI", 1), ("ZZ", 1), ("XX", 1), ("YY", 1) }, new BigRational[] { 0, 2 }, new BigRational[] { 0, 1 }),
+            ReadSplit("cooling alone at rate 1 on qubit 0, cooling at rate 3 and heating at rate 2 on qubit 1: H = 2·XI − IY + ZI + 2·ZZ + XZ − YX",
+                new[] { ("XI", 2), ("IY", -1), ("ZI", 1), ("ZZ", 2), ("XZ", 1), ("YX", -1) }, new BigRational[] { 1, 3 }, new BigRational[] { 0, 2 }),
+        };
+    }
+
+    /// <summary>The four terms of p₃ by the number of jumps, for cooling at rates <paramref name="down"/> and heating at rates
+    /// <paramref name="up"/> on the two qubits (σ⁻ = |0⟩⟨1|, the excited state |1⟩), beside the closed forms.</summary>
+    private static Split ReadSplit(string label, (string, int)[] h, BigRational[] down, BigRational[] up)
+    {
+        var lower = Zeros(2, 2); lower[0, 1] = 1;
+        var raise = Zeros(2, 2); raise[1, 0] = 1;
+        GaussianRational[,] At(GaussianRational[,] m, int l) => l == 0 ? Kron(m, Op("I")) : Kron(Op("I"), m);
+        var jumps = new List<(GaussianRational[,] J, BigRational S, BigRational G)>();
+        for (int l = 0; l < 2; l++)
+        {
+            if (!down[l].IsZero) jumps.Add((At(lower, l), BigRational.One, down[l]));
+            if (!up[l].IsZero) jumps.Add((At(raise, l), BigRational.One, up[l]));
+        }
+        var js = jumps.ToArray();
+        var M = Centred(Generator(h, js));
+        var J = JumpPart(js);
+        if (!TraceOf(J, Ops).IsZero) throw new InvalidOperationException("the split below needs Tr 𝒥 = 0");
+        var LK = Plus(M, J, -1);                                       // L − μ = L_K + 𝒥 with c = 0
+        var LK2 = Mul(LK, LK);
+        BigRational t0 = Trace(Mul(LK2, LK)), t1 = 3 * Trace(Mul(LK2, J)), t2 = 3 * Trace(Mul(Mul(LK, J), J)), t3 = Trace(Mul(Mul(J, J), J));
+        var p3 = Trace(Mul(Mul(M, M), M));
+
+        var H = Zeros(Dim, Dim);
+        foreach (var (str, c) in h) H = Plus(H, Op(str), c);
+        var K = Zeros(Dim, Dim);
+        foreach (var (j, sc, g) in js) K = PlusScaled(K, Mul(Dagger(j), j), g / sc);
+        var kMean = TraceOf(K, Dim) / Dim;
+        var Kp = (GaussianRational[,])K.Clone();
+        for (int i = 0; i < Dim; i++) Kp[i, i] = Kp[i, i] - kMean;
+        var H2 = Mul(H, H);
+        var closed = 3 * Dim * TraceOf(Mul(H2, Kp), Dim) - (BigRational)Dim / 4 * TraceOf(Mul(Mul(Kp, Kp), Kp), Dim);
+        BigRational arrow = BigRational.Zero, field = BigRational.Zero;
+        var zs = new[] { "ZI", "IZ" }; var xs = new[] { "XI", "IX" }; var ys = new[] { "YI", "IY" };
+        for (int l = 0; l < 2; l++)
+        {
+            arrow += -3 * 2 * (down[l] - up[l]) * TraceOf(Mul(Op(zs[l]), H2), Dim);
+            BigRational hx = h.Where(t => t.Item1 == xs[l]).Sum(t => t.Item2), hy = h.Where(t => t.Item1 == ys[l]).Sum(t => t.Item2);
+            field += 12 * 4 * (down[l] + up[l]) / 2 * (hx * hx + hy * hy);
+        }
+        return new Split(label, p3, t0, t1, t2, t3, closed, arrow, field);
+    }
+
+    private static GaussianRational[,] JumpPart((GaussianRational[,] J, BigRational S, BigRational G)[] jumps)
+    {
+        var m = Zeros(Ops, Ops);
+        foreach (var (j, s, g) in jumps)
+        {
+            var jc = Zeros(Dim, Dim);
+            for (int a = 0; a < Dim; a++) for (int b = 0; b < Dim; b++) jc[a, b] = Conj(j[a, b]);
+            m = PlusScaled(m, Kron(j, jc), g / s);
+        }
+        return m;
+    }
+
+    private static GaussianRational[,] Dagger(GaussianRational[,] a)
+    {
+        int n = a.GetLength(0); var t = Zeros(n, n);
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) t[j, i] = Conj(a[i, j]);
+        return t;
+    }
+
+    private static GaussianRational[,] PlusScaled(GaussianRational[,] a, GaussianRational[,] b, BigRational c)
+    {
+        int n = a.GetLength(0); var m = Zeros(n, n);
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) m[i, j] = a[i, j] + (GaussianRational)c * b[i, j];
+        return m;
+    }
+
+    private static BigRational TraceOf(GaussianRational[,] a, int n)
+    {
+        var t = GaussianRational.Zero; for (int i = 0; i < n; i++) t += a[i, i];
+        if (!t.Im.IsZero) throw new InvalidOperationException("a trace that should be real came out not real");
+        return t.Re;
     }
 
     // ===== matrices over ℚ(i) =====
@@ -231,7 +333,9 @@ public sealed class OddHalfOfTheTraceWitness : IInspectable
     public string Summary =>
         $"{(Holds ? "every reading as the theorem and its counter-classes say" : "NOT as stated")}: " +
         string.Join("; ", Readings.Select(r => $"{r.Label}: p_{r.K} = {r.Value} (expected order {r.ExpectedK}, sign {(r.ExpectedSign > 0 ? "+" : "−")}){(r.Holds ? "" : " NOT AS STATED")}")) +
-        $"; p_k at H and at −H: {Reversal.AtH}, {Reversal.AtMinusH}.";
+        $"; p_k at H and at −H: {Reversal.AtH}, {Reversal.AtMinusH}" +
+        "; p₃ under cooling and heating by the number of jumps (0, 1, 2, 3 jumps; F137's arrow and field terms): " +
+        string.Join("; ", Splits.Select(x => $"{x.Label}: p₃ = {x.P3} = {x.NoJump} + {x.OneJump} + {x.TwoJumps} + {x.ThreeJumps}, arrow {x.Arrow}, field {x.Field}{(x.Holds ? "" : " NOT AS STATED")}")) + ".";
 
     public IEnumerable<IInspectable> Children => Array.Empty<IInspectable>();
 

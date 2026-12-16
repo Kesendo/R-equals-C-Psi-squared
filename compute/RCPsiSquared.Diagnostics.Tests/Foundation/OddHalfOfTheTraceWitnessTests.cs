@@ -34,4 +34,20 @@ public class OddHalfOfTheTraceWitnessTests
         Assert.False(W.Reversal.AtH.IsZero);
         Assert.True(W.Holds);
     }
+
+    [Fact]
+    public void P3UnderCoolingAndHeating_SplitsByJumpNumber_TheArrowTermIsTheHistoryWithoutAJump()
+    {
+        foreach (var x in W.Splits)
+            _out.WriteLine($"{x.Label}: p3 = {x.P3} = {x.NoJump} + {x.OneJump} + {x.TwoJumps} + {x.ThreeJumps}; closed {x.ClosedNoJump}, arrow {x.Arrow}, field {x.Field}");
+        Assert.All(W.Splits, x => Assert.True(x.Holds, x.Label));
+        // the first setting: p3 = -48, all of it in the history without a jump
+        var first = W.Splits[0];
+        Assert.Equal(-48, (int)first.P3.Numerator);
+        Assert.True(first.P3.Denominator.IsOne);
+        Assert.Equal(first.P3, first.NoJump);
+        // the second setting reads both closed forms away from zero, cooling alone on one qubit included
+        Assert.False(W.Splits[1].Field.IsZero);
+        Assert.False(W.Splits[1].Arrow.IsZero);
+    }
 }

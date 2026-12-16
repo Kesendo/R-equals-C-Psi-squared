@@ -10,7 +10,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// Tr e^{t(L−μ)} − Tr e^{−t(L−μ)} = 2·Σ_{m odd} S_m(t) ≥ 0 at every t ≥ 0, S_m the part of the forward trace with m jumps,
 /// a sum of squared moduli of traces (the Dyson series; the backward trace is the complex conjugate of the forward trace of
 /// L₀ − 𝒥, which carries (−1)^m). So the first odd centred power sum that is not zero is positive. Each premise broken
-/// alone can turn it negative.
+/// alone can turn it negative. Without the premises the histories with an odd number of jumps still never take the odd half
+/// below zero; under cooling and heating F137's third-moment arrow term is the contribution of the history without a jump
+/// (the proof's §2 and §3; the witness's Splits read §3's split of p₃).
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_ODD_HALF_OF_THE_TRACE.md</c>; live in <see cref="OddHalfOfTheTraceWitness"/>
 /// (<c>inspect --root oddhalf</c>). The sign in F117 (<see cref="RCPsiSquared.Diagnostics.F87.WindowedConverseAllGammaClaim"/>)
