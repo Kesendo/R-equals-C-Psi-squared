@@ -133,7 +133,7 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "gradient as polynomials (the sheared rates need not be a bath's), and does not keep the ninth trace: " +
                          "F137's 430080 is 13440·γ⁴·V(n̄) on the unit triangle, the transport proof's 322560 is the line form at ⟨γ↓, b⟩ = 0");
             yield return new InspectableNode("what this does not say",
-                summary: "why the walk classes sum so simply, and why the words with three arrows cancel (the fit shows it); the touch rule as a " +
+                summary: "why the walk classes sum so simply; the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field on one site left the part of degree four at the sum over the triangles where it was read; whether always, " +
                          "and why, is not shown). " +
