@@ -12291,7 +12291,9 @@ The proof is the Dyson series in 𝒥: the trace of ρ ↦ XρX† is |Tr X|², 
 conjugate of the forward trace of −i[H, ·] − 𝒥, whose history with m jumps carries (−1)^m. Each premise broken alone can
 turn the first odd moment negative (a Hermitian jump with J² not a multiple of 1; a unitary jump without its adjoint;
 diag(1, 1, 1, −1) with its trace), and so do F137 under cooling and F166 under correlated Z dephasing, outside
-the class. The forward trace is e^{σt}·d² times the entanglement fidelity of the channel e^{tL}; the backward
+the class. Without the premises the histories with an odd number of jumps still never take g below zero, only the
+even ones can, and under cooling and heating the arrow term of F137's third moment is the contribution of the history without a jump
+(the proof, §2 and §3). The forward trace is e^{σt}·d² times the entanglement fidelity of the channel e^{tL}; the backward
 half is a formal continuation.
 **Replaces:** a sign argument per setting at the first odd order (a Pascal-Gram assembly with a cascade, a transport
 count) by one statement, and gives the odd half of the trace at every t ≥ 0.

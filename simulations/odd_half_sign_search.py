@@ -17,9 +17,14 @@ Rows (premises of F174: (i) sum_j g_j J_j^dag J_j a multiple of 1, (ii) the jump
   traced           diag(1, 1, 1, -1) at rate 1, with H = 0 and with random H          (breaks (iii))
   lossgain2        loss on qubit 0 and gain on qubit 1                                (breaks (i) and (ii))
 
+The last line (no_jump_split) splits p_3 by the number of jumps, exact in rationals, under cooling and heating on
+random sites of two and three qubits (premises (i) and (ii) broken, (iii) kept): the term without a jump against the
+closed form 3d Tr(H^2 K') - (d/4) Tr K'^3 and F137's arrow term, the one-jump term against F137's field term, the
+terms with two and three jumps against zero (§2 and §3 of the proof).
+
 Each row prints how many settings have an odd p_k that is not zero up to its order (the settings that test the sign);
 the gate asks no negative in the class, at least 20 such settings in every row of the class, and a negative in every
-row outside it.
+row outside it, the split as said, and at least one negative p_3 among the cooled settings.
 
 Run: python simulations/odd_half_sign_search.py [--full]   (default: seconds; --full: the larger samples, under a minute)
 """
@@ -214,9 +219,93 @@ def main():
     k, v = first_odd(generator(2, [], [(cz, 1, 1)]), 3)
     D = 16
     print(f'traced     at H = 0: p3 = {v} / (F*D)^3 with F = 2, D = 16, = {v / (2 * D) ** 3} (expected -15/2)')
+    split = no_jump_split(random.Random(SEED + 1), 200 if full else 60)
     ok = (all(n == 0 and t >= 20 for n, t in inside) and all(n > 0 for n, _ in outside)
-          and v * 2 == -15 * (2 * D) ** 3)
+          and v * 2 == -15 * (2 * D) ** 3 and split)
     print('\nas F174 says' if ok else '\nNOT as F174 says')
+
+
+def trace(a):
+    return (sum(a[0][i, i] for i in range(a[0].shape[0])), sum(a[1][i, i] for i in range(a[1].shape[0])))
+
+
+def scal(a, c):
+    return (c * a[0], c * a[1])
+
+
+def no_jump_split(R, trials):
+    """The third power sum split by the number of jumps, exact. With c = Tr(jump part)/dim zero (premise (iii)),
+    L - mu = Le + J, Le the no-jump part rho -> -i(H' rho - rho H'^dag), H' = H - i K'/2, K' = K - Tr K/d, and J the
+    jump part, so p3 = Tr Le^3 + 3 Tr(Le^2 J) + 3 Tr(Le J^2) + Tr J^3, the m-th term carried by the histories with m
+    jumps. Checks, for cooling and heating on random sites: the no-jump term equals 3d Tr(H^2 K') - (d/4) Tr K'^3 (Tr H = 0) and F137's arrow term -3*2^(N-1)*sum_l (gd_l - gu_l)*Tr(Z_l H^2), the one-jump term is F137's
+    field term 12*4^(N-1)*sum_l s_l*(hX_l^2 + hY_l^2), and the terms with two and three jumps vanish."""
+    from fractions import Fraction as Fr
+    ok, neg_thermal, neg_m0 = True, 0, 0
+    for trial in range(trials):
+        n = R.choice([2, 3]); d = 2 ** n; S = strings(n)
+        H = randH(R, S, 4)
+        sites = R.sample(range(n), R.randint(1, n))
+        if R.random() < 0.5:                           # a pair of strings whose product is Z_l, which Tr(Z_l H^2) sees
+            l = R.choice(sites)
+            P = [R.choice('IZ') if k == l else R.choice('IXYZ') for k in range(n)]
+            Q = P.copy(); Q[l] = 'Z' if P[l] == 'I' else 'I'
+            H = H + [(''.join(P), R.choice([-2, -1, 1, 2])), (''.join(Q), R.choice([-2, -1, 1, 2]))]
+            H = [(st, c) for st, c in H if set(st) != {'I'}]
+        gd = {l: R.randint(1, 3) for l in sites}; gu = {l: R.randint(0, 3) for l in sites}
+        lo, ra = np.array([[0, 1], [0, 0]], dtype=object), np.array([[0, 0], [1, 0]], dtype=object)
+
+        def at(m, l):
+            out = np.eye(1, dtype=object)
+            for k in range(n):
+                out = np.kron(out, m if k == l else np.eye(2, dtype=object))
+            return (out, np.zeros((d, d), dtype=object))
+        jumps = [(at(lo, l), 1, gd[l]) for l in sites] + [(at(ra, l), 1, gu[l]) for l in sites if gu[l]]
+        F = 2; D = d * d
+        Hm = zero(d)
+        for st, c in H:
+            Hm = add(Hm, op(st), (c, 0))
+        Id = eye(d)
+        Jr, Ji = np.zeros((D, D), dtype=object), np.zeros((D, D), dtype=object)
+        FK = zero(d)                                   # F*K
+        for J, s, g in jumps:
+            f = F // s * g
+            Kj = kron(J, conj(J)); Jr, Ji = Jr + f * Kj[0], Ji + f * Kj[1]
+            FK = add(FK, mul(dag(J), J), (f, 0))
+        FJ = (Jr, Ji)                                  # F * jump part
+        L = generator(n, H, jumps)                     # F * L
+        tr = trace(L)[0]; trJ = trace(FJ)[0]
+        assert trJ == 0                                # premise (iii) for these jumps
+        M = (D * L[0] - tr * np.eye(D, dtype=object), D * L[1])     # F*D*(L - mu)
+        DJ = scal(FJ, D)                               # F*D*J
+        Le = add(M, DJ, (-1, 0))                       # F*D*Le
+        Le2 = mul(Le, Le)
+        t0 = trace(mul(Le2, Le)); t1 = trace(mul(Le2, DJ)); t2 = trace(mul(mul(Le, DJ), DJ)); t3 = trace(mul(mul(DJ, DJ), DJ))
+        m = [t0[0], 3 * t1[0], 3 * t2[0], t3[0]]
+        assert all(x[1] == 0 for x in (t0, t1, t2, t3)), 'a power sum came out not real'
+        scale = Fr((F * D) ** 3)
+        p3 = sum(m)
+        assert p3 == trace(mul(mul(M, M), M))[0]
+        # the no-jump term in closed form, exact rationals
+        trK = trace(FK)[0]
+        Kp = (np.array([[Fr(FK[0][i, j]) / F - (Fr(trK, F * d) if i == j else 0) for j in range(d)] for i in range(d)], dtype=object),
+              np.array([[Fr(FK[1][i, j]) / F for j in range(d)] for i in range(d)], dtype=object))
+        H2 = mul(Hm, Hm)
+        closed0 = 3 * d * trace(mul(H2, Kp))[0] - Fr(d, 4) * trace(mul(mul(Kp, Kp), Kp))[0]
+        arrow = -3 * 2 ** (n - 1) * sum((gd[l] - gu[l]) * trace(mul(op(''.join('Z' if k == l else 'I' for k in range(n))), H2))[0] for l in sites)
+        coef = dict()
+        for st, c in H:
+            coef[st] = coef.get(st, 0) + c
+        def h(letter, l):
+            return coef.get(''.join(letter if k == l else 'I' for k in range(n)), 0)
+        field = 12 * 4 ** (n - 1) * sum(Fr(gd[l] + gu[l], 2) * (h('X', l) ** 2 + h('Y', l) ** 2) for l in sites)
+        good = (Fr(m[0]) / scale == closed0 == arrow and Fr(m[1]) / scale == field and m[2] == 0 and m[3] == 0)
+        ok &= good
+        if p3 < 0:
+            neg_thermal += 1
+            neg_m0 += m[0] < 0
+    print(f'no-jump split  {trials} cooling-and-heating settings on 2 and 3 qubits: p3 split by jump number exact as said in {"all" if ok else "NOT all"}; '
+          f'p3 negative in {neg_thermal}, each with its no-jump term negative: {neg_m0 == neg_thermal}')
+    return ok and neg_thermal > 0 and neg_m0 == neg_thermal
 
 
 if __name__ == '__main__':
