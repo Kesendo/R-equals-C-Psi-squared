@@ -294,6 +294,80 @@ public class SeventhMomentDegreeFourWitnessTests
         Assert.True(W.FieldsHold, W.Summary);
     }
 
+    /// <summary>Theorem 5 (v): on graphs of two to five sites the closed form by the bonds the walks touch is the walks' value,
+    /// and the generator's on the three walk readings; each of its six terms is not zero on some reading.</summary>
+    [Fact]
+    public void AnyGraph_IsTheWalkSum()
+    {
+        Assert.All(W.GraphReadings, x => Assert.True(x.Holds, $"{x.Label}: form {x.Form}, walks {x.Walks}, generator {x.Generator}"));
+        Assert.True(W.GraphReadings.Count(x => x.Generator is not null) >= 3);
+        var terms = new (string Name, System.Func<SeventhMomentDegreeFourClaim.CubicTerms, BigInteger> Of)[]
+        {
+            ("bonds", p => p.Bonds), ("two bonds at a site", p => p.TwoBonds), ("triangles", p => p.Triangles),
+            ("three ZZ bonds at a site", p => p.ThreeAtASite), ("three ZZ bonds end to end", p => p.EndToEnd), ("clusters with no site in common", p => p.Disjoint),
+        };
+        foreach (var (name, of) in terms)
+        {
+            var x = W.GraphReadings.FirstOrDefault(r => !of(r.Terms).IsZero);
+            Assert.True(x is not null, $"no reading where {name} is not zero");
+        }
+        Assert.True(W.FieldsHold, W.Summary);
+    }
+
+    /// <summary>The values the proof's gate reads off the generator (its part of Tr((L + c/2)⁷) cubic in the arrows) on three ZZ
+    /// bonds end to end, three ZZ bonds at a site, two bonds with no site in common, a ring of four and, at N = 5, a bond with no
+    /// site in common with two ZZ bonds at a site, against the closed form.</summary>
+    [Fact]
+    public void AnyGraph_IsTheGatesGeneratorValue()
+    {
+        var want = new (string Prefix, long Value)[]
+        {
+            ("three ZZ bonds end to end", -14536704), ("three ZZ bonds at site 0", 359088128), ("two bonds with no site in common", -6737920),
+            ("a ring of four", -59609088), ("a bond with no site in common", -155975680),
+        };
+        foreach (var (prefix, value) in want)
+        {
+            var x = Assert.Single(W.GraphReadings, r => r.Label.StartsWith(prefix));
+            Assert.Equal(128 * (BigInteger)value, x.Form);
+        }
+    }
+
+    /// <summary>Random graphs of four sites with hops on two in three and ZZ: the closed form is the walks' value.</summary>
+    [Fact]
+    public void AnyGraph_RandomGraphs()
+    {
+        var rng = new System.Random(20261217);
+        int nonzero = 0;
+        for (int trial = 0; trial < 12; trial++)
+        {
+            var bonds = new System.Collections.Generic.List<B>();
+            for (int a = 0; a < 4; a++)
+                for (int b = a + 1; b < 4; b++)
+                    if (rng.NextDouble() < 0.6)
+                        bonds.Add(trial % 3 == 0
+                            ? new B(a, b, 0, 0, rng.Next(-2, 3))
+                            : new B(a, b, rng.Next(-2, 3), rng.Next(-2, 3), rng.Next(-2, 3)));
+            var h = Enumerable.Range(0, 4).Select(_ => (long)rng.Next(-3, 4)).ToArray();
+            var d = Enumerable.Range(0, 4).Select(_ => (long)(rng.Next(-2, 3) is var v && v != 0 ? v : 1)).ToArray();
+            var walks = SeventhMomentDegreeFourClaim.ClassWalkCubic(4, bonds, h, d);
+            Assert.Equal(walks, SeventhMomentDegreeFourClaim.AnyGraphCubic(4, bonds, h, d));
+            if (!walks.IsZero) nonzero++;
+        }
+        Assert.True(nonzero >= 6, $"{nonzero} of 12 not zero");
+    }
+
+    /// <summary>The fourth trace's part quadratic in the arrows, read off the generator with fields on a bond, on two ZZ bonds at a
+    /// site and on a triangle, is 16 times −128·|t|²·δ_aδ_b − 64·Δ²·(δ_a² + δ_b²) per bond, times 4^(N−2), and −768·Δ_luΔ_lv·δ_uδ_v per
+    /// two ZZ bonds at a site, times 4^(N−3), with nothing odd in the arrows.</summary>
+    [Fact]
+    public void FourthTrace_IsTheClosedForm()
+    {
+        Assert.All(W.FourthReadings, x => Assert.True(x.Holds, $"{x.Label}: {string.Join(", ", x.Coefficients)} against {x.Predicted}"));
+        Assert.Equal(16 * (-128 * (BigInteger)5 * 1 * 2 - 64 * (BigInteger)9 * (1 + 4)), W.FourthReadings[0].Predicted);
+        Assert.Equal(16 * (4 * (-64 * (BigInteger)4 * (1 + 4) - 64 * (BigInteger)9 * (1 + 1)) - 768 * (BigInteger)2 * -3 * 2 * -1),
+            W.FourthReadings[1].Predicted);
+    }
+
     [Fact]
     public void BadInput_Throws()
     {

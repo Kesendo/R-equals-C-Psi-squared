@@ -7101,10 +7101,12 @@ arrows, and the fifth, by a count of the letters, stays linear in them, and the 
 without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree three in
 the rates, beside parts of odd degree and a changed part of degree two; with ZZ, on any graph, the part cubic in the arrows
 is a sum over walks on the classes of the sites, I, Z and a coherence letter X or Y (that proof's Theorem 5), and on the
-triangle the fields then enter it one by one, not through their mean alone. Gate:
+triangle the fields then enter it one by one, not through their mean alone; on any graph its closed form sums the walks
+by the bonds they touch: a bond, two bonds at a site, a triangle, three ZZ bonds at a site or end to end, and 35 times a
+piece of the third trace times a piece of the fourth on clusters with no site in common. Gate:
 [`simulations/seventh_moment_degree_four.py`](../simulations/seventh_moment_degree_four.py). Typed: SeventhMomentDegreeFourClaim, live at
 `inspect --root seventhfour` (the part of degree four as the words with four rate letters at N = 3 and 4, the whole
-trace against the closed forms together, Theorem 4's field readings and Theorem 5's walks), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
+trace against the closed forms together, Theorem 4's field readings, Theorem 5's walks and its closed form on any graph), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
 verdict from the rates against the odd traces and the characteristic polynomial).
 
 Dephasing in the XY plane beside the damping keeps the exchange criterion, and on a bipartite graph at

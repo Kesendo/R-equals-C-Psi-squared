@@ -38,7 +38,10 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       the measured seventh trace, and the split 7/8 : 1/8 of a one-site field's cubic part over d = +-1, +-2
   (Z5) Theorem 5, ZZ and fields: the class-walk sum (walks on the classes I, Z, C, letters as Gaussian integers,
       no generator) against the generator on a bond, three triangles and four graphs of four sites; the bond's,
-      the ZZ star's and the triangle's closed forms
+      the ZZ star's and the triangle's closed forms; the form on any graph by the support of the walks (bonds, two
+      bonds at a site, triangles, three ZZ bonds at a site or end to end, and 35 times a third-trace piece times a
+      fourth-trace piece on clusters with no site in common) against the generator and the walks, and its pieces, the fourth
+      trace's part quadratic in the arrows and the third's linear in them, from the generator
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -243,6 +246,106 @@ def triangle_form(hops, zz, h, d, c=None):
     return total
 
 
+class Bonds:
+    """A graph of hops t_ab (Gaussian integers) and ZZ Delta_ab (integers) on N sites, read both ways round."""
+    def __init__(self, N, hops, zz):
+        self.N, self.t, self.D = N, {}, {}
+        for (a, b), v in hops.items():
+            v = complex(v)
+            if v:
+                self.t[(a, b)], self.t[(b, a)] = v, v.conjugate()
+        for (a, b), v in zz.items():
+            if v:
+                self.D[(a, b)] = self.D[(b, a)] = v
+        self.adj = {l: set() for l in range(N)}
+        for a, b in list(self.t) + list(self.D):
+            self.adj[a].add(b)
+        self.bonds = sorted({tuple(sorted(e)) for e in list(self.t) + list(self.D)})
+
+    def t2(self, a, b):
+        v = self.t.get((a, b), 0j)
+        return int(round((v * v.conjugate()).real))
+
+    def tt(self, a, b):
+        return self.t.get((a, b), 0j)
+
+    def d(self, a, b):
+        return self.D.get((a, b), 0)
+
+
+def two_bonds_form(gr, h, d, l, a, b, c=None):
+    """Theorem 5 (v): the walks on the two bonds (l, a) and (l, b) at the site l and on nothing else, at N = 3; the
+    cross terms of (iv) grouped by the two bonds they need."""
+    c = c or C
+    t2, D = gr.t2, gr.d
+    at_l = h[l] * (c["tri3"] * (t2(l, a) * D(l, b) + t2(l, b) * D(l, a)) * d[l] * d[a] * d[b]
+                   + c["tri5"] * D(l, a) * D(l, b) * d[a] * d[b] * (D(l, a) * d[a] + D(l, b) * d[b]))
+
+    def at_leaf(x, y):
+        return h[x] * (c["tri2"] * t2(x, l) * D(l, y) * d[x] * d[l] * d[y] + t2(l, y) * D(x, l) * d[l] ** 2 * d[y]
+                       + D(l, y) ** 2 * D(x, l) * d[l] ** 3)
+    return c["cross"] * (at_l + at_leaf(a, b) + at_leaf(b, a))
+
+
+def third_piece(gr, h, d, a, b, c=None):
+    """The third trace's part linear in the arrows on the bond (a, b) alone, at N = 2: a field, a ZZ letter, an arrow."""
+    return -(c or C)["third"] * gr.d(a, b) * (h[a] * d[b] + h[b] * d[a])
+
+
+def fourth_bond(gr, d, a, b, c=None):
+    """The fourth trace's part quadratic in the arrows on the bond (a, b) alone, at N = 2 (no field enters it)."""
+    c = c or C
+    return -c["hop4"] * gr.t2(a, b) * d[a] * d[b] - c["zz4"] * gr.d(a, b) ** 2 * (d[a] ** 2 + d[b] ** 2)
+
+
+def fourth_two(gr, d, l, u, v, c=None):
+    """The fourth trace's part quadratic in the arrows that needs both ZZ bonds (l, u) and (l, v) at l, beyond fourth_bond
+    on each, at N = 3."""
+    return -(c or C)["two4"] * gr.d(l, u) * gr.d(l, v) * d[u] * d[v]
+
+
+def fourth_form(gr, d, c=None):
+    """The fourth trace's part quadratic in the arrows on any graph, at any fields."""
+    N = gr.N
+    total = sum(4 ** (N - 2) * fourth_bond(gr, d, a, b, c) for a, b in gr.bonds)
+    for l in range(N):
+        for u, v in itertools.combinations(sorted(gr.adj[l]), 2):
+            total += 4 ** (N - 3) * fourth_two(gr, d, l, u, v, c)
+    return total
+
+
+def any_graph_form(gr, h, d, c=None, parts=False):
+    """Theorem 5 (v): the part of Tr((L + c/2)^7) cubic in the arrows on any graph, by the support of its walks."""
+    c = c or C
+    N = gr.N
+    out = dict(bond=0, two=0, loop=0, three=0, ends=0, disjoint=0)
+    for a, b in gr.bonds:
+        out["bond"] += 4 ** (N - 2) * bond_form(gr.t2(a, b), gr.d(a, b), h[a], h[b], d[a], d[b], c)
+    for l in range(N):
+        for a, b in itertools.combinations(sorted(gr.adj[l]), 2):
+            out["two"] += 4 ** (N - 3) * two_bonds_form(gr, h, d, l, a, b, c)
+    for a, b, x in itertools.combinations(range(N), 3):
+        loop = gr.tt(a, b) * gr.tt(b, x) * gr.tt(x, a)
+        out["loop"] -= 4 ** (N - 3) * c["field3"] * int(round(loop.real)) * (h[a] + h[b] + h[x]) * d[a] * d[b] * d[x]
+    for l in range(N):
+        for u, v, w in itertools.combinations(sorted(gr.adj[l]), 3):
+            out["three"] += 4 ** (N - 4) * c["star3"] * h[l] * gr.d(l, u) * gr.d(l, v) * gr.d(l, w) * d[u] * d[v] * d[w]
+    for l, k, m, j in itertools.permutations(range(N), 4):
+        if l < j and k in gr.adj[l] and m in gr.adj[k] and j in gr.adj[m]:
+            out["ends"] += 4 ** (N - 4) * c["zzends"] * c["cross"] * gr.d(l, k) * gr.d(k, m) * gr.d(m, j) * \
+                (h[l] * d[k] ** 2 * d[j] + h[j] * d[m] ** 2 * d[l])
+    fourth = [((a, b), fourth_bond(gr, d, a, b, c)) for a, b in gr.bonds]
+    for l in range(N):
+        for u, v in itertools.combinations(sorted(gr.adj[l]), 2):
+            fourth.append(((l, u, v), fourth_two(gr, d, l, u, v, c)))
+    for a, b in gr.bonds:
+        x = third_piece(gr, h, d, a, b, c)
+        for S, y in fourth:
+            if not set(S) & {a, b}:
+                out["disjoint"] += c["joint"] * x * y * 4 ** (N - 2 - len(S))
+    return out if parts else sum(out.values())
+
+
 def centred_trace(n, hop, zz, gd, gu, m, scale=1):
     """Tr((L + c/2)^m) at integer gd, gu (and integer hops, ZZ); scale multiplies H and the rates (Tr scales by
     scale^m), so a rational point is reached through integers."""
@@ -262,7 +365,8 @@ def rate_parts(n, hop, zz, gd, gu, m):
 
 # ---- the closed forms, constants held by name --------------------------------------------------------------
 
-C = dict(field3=114688, frame1=10752, frame2=768, bond=3584, cross=21504, tri2=2, tri3=3, tri5=5, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7)
+C = dict(field3=114688, frame1=10752, frame2=768, bond=3584, cross=21504, tri2=2, tri3=3, tri5=5, r4=13440, own=1, opp=2, prod=630, kown=420, kopp=210, line4=3360, line2=10752, e9=36864, e9zz=7,
+         star3=1290240, zzends=20, joint=35, third=96, hop4=128, zz4=64, two4=768)
 
 
 def gauss_t(hop, a, b):
@@ -902,7 +1006,7 @@ def main():
 
     def gi():
         return complex(zr.randint(-2, 2), zr.randint(-2, 2))
-    walks_ok, rows_t5 = True, []
+    walks_ok, rows_t5, rows_v = True, [], []
     settings = [(2, {(0, 1): 1 + 0j}, {(0, 1): 1}, [1, 0], [1, 2])]
     for _ in range(3):
         settings.append((3, {(0, 1): gi() or 1, (1, 2): gi() or 1, (2, 0): gi() or 1}, {(0, 1): zr.randint(-2, 2) or 1,
@@ -916,6 +1020,7 @@ def main():
         w = class_walk_sum(n, hp, zz, h, D)
         gen7 = arrow_degrees(n, with_fields(n, hp, zz, h), [3, 5, 4, 6][:n], D, 7)[3]
         walks_ok &= w == gen7
+        rows_v.append(("generator", Bonds(n, hp, zz), h, D, gen7))
         if n == 3:
             rows_t5.append((hp, zz, h, D, gen7))
     check("(Z5) Theorem 5: the class-walk sum (no generator) equals the generator's part of the seventh trace cubic in "
@@ -943,9 +1048,11 @@ def main():
     t_b, D_b, h_b, d_b = 2 - 1j, 2, [3, -1], [1, 2]
     bond_ok &= arrow_degrees(2, with_fields(2, {(0, 1): t_b}, {(0, 1): D_b}, h_b), [4, 7], d_b, 7)[3] == \
         bond_form(5, D_b, h_b[0], h_b[1], d_b[0], d_b[1]) != 0
+    rows_q3 = []
     for hop in ({}, {(0, 1): 2 - 1j}):
         third = arrow_degrees(2, with_fields(2, hop, {(0, 1): 2}, [3, -1]), [3, 4], [1, 2], 3)[1]
-        bond_ok &= third == -96 * 2 * (3 * 2 + -1 * 1)
+        bond_ok &= third == -C["third"] * 2 * (3 * 2 + -1 * 1)
+        rows_q3.append((Bonds(2, hop, {(0, 1): 2}), [3, -1], [1, 2], third))
     gen_bond = arrow_degrees(2, with_fields(2, {}, {(0, 1): 2}, [1, -1]), [3, 5], [1, 2], 7)[3]
     check("(Z5) Theorem 5 (ii): one bond is 3584*Delta*[Delta^2*(h_a*d_b^3 + h_b*d_a^3) + |t|^2*d_a*d_b*(h_a*(d_a + "
           "2*d_b) + h_b*(d_b + 2*d_a))], against the walks and four times that with one site beside it, and against the "
@@ -970,6 +1077,85 @@ def main():
           "cubic part is the interleaving count 7!/prod (2 n_k)! * 2^(partners reached) * 256 * 4^(sites untouched), "
           "the (1, 1, 1) term included", star_ok)
 
+    # (Z5) Theorem 5 (v): any graph, by the bonds the walks touch; its random rows drawn from a seed of their own
+    vr = random.Random(seed + 3)
+
+    def vgi():
+        return complex(vr.randint(-2, 2), vr.randint(-2, 2))
+    gen_ok = all(any_graph_form(gr, h, D) == v for _, gr, h, D, v in rows_v)
+    rows_v += [("walks", Bonds(3, hp, zz), h, D, w) for hp, zz, h, D, w in rows_t5[3:]]
+    gen_ok &= all(any_graph_form(gr, h, D) == v for _, gr, h, D, v in rows_v)
+    named = [("three ZZ bonds end to end", 4, {}, {(0, 1): 2, (1, 2): -1, (2, 3): 3}, [2, -1, 1, 3], [1, 2, -1, 2]),
+             ("three ZZ bonds at a site", 4, {}, {(0, 1): 2, (0, 2): -1, (0, 3): 3}, [2, -1, 1, 3], [1, 2, -1, 2]),
+             ("two bonds with no site in common", 4, {(2, 3): 1 + 2j}, {(0, 1): 2, (2, 3): -1}, [2, -1, 1, 3], [1, 2, -1, 2]),
+             ("a ring of four", 4, {(0, 1): 1 - 1j, (1, 2): 2, (2, 3): 1j, (3, 0): -1 + 1j},
+              {(0, 1): 1, (1, 2): -2, (2, 3): 1, (3, 0): 2}, [1, -2, 3, 1], [2, 1, -1, 1]),
+             ("a bond with no site in common with two ZZ bonds at a site", 5, {(0, 1): 1 + 1j}, {(0, 1): 2, (2, 3): -1, (2, 4): 3},
+              [2, -1, 1, 0, 3], [1, 2, -1, 2, 1])]
+    named_seen = []
+    for name, n, hp, zz, h, D in named:
+        gen7 = arrow_degrees(n, with_fields(n, hp, zz, h), [3, 5, 4, 6, 2][:n], D, 7)[3]
+        gr = Bonds(n, hp, zz)
+        gen_ok &= gen7 == any_graph_form(gr, h, D) == class_walk_sum(n, hp, zz, h, D) != 0
+        rows_v.append(("generator", gr, h, D, gen7))
+        named_seen.append(f"{name} {gen7}")
+    check("(Z5) Theorem 5 (v): the form on any graph (bonds, two bonds at a site, triangles, three ZZ bonds at a site, "
+          "three ZZ bonds end to end, and 35 times a third-trace piece times a fourth-trace piece on clusters with no site "
+          "in common) is the generator's value on the bond, the three triangles and the four graphs of four sites above, on "
+          "three ZZ bonds end to end, three ZZ bonds at a site, two bonds with no site in common and a ring of four, and at "
+          "N = 5 on a bond with no site in common with two ZZ bonds at a site, and the walks' value on the hundred triangles",
+          gen_ok, "; ".join(named_seen))
+    walk_ok, counts, hopped = True, [], 0
+    for n, trials in ((4, 30), (5, 5)):
+        for i in range(trials):
+            E = [e for e in itertools.combinations(range(n), 2) if vr.random() < 0.55]
+            hp = {e: vgi() for e in E} if i % 3 else {}
+            hopped += any(v != 0 for v in hp.values())
+            zz = {e: vr.randint(-2, 2) for e in E}
+            h = [vr.randint(-3, 3) for _ in range(n)]
+            D = [vr.randint(-2, 2) or 1 for _ in range(n)]
+            w = class_walk_sum(n, hp, zz, h, D)
+            walk_ok &= any_graph_form(Bonds(n, hp, zz), h, D) == w
+            rows_v.append(("walks", Bonds(n, hp, zz), h, D, w))
+            counts.append(w != 0)
+    six = (6, {(0, 1): 1 + 1j, (2, 3): 2, (4, 5): 1 - 2j}, {(0, 1): 2, (2, 3): -1, (4, 5): 3}, [2, -1, 1, 0, 3, -2],
+           [1, 2, -1, 2, 1, -1])
+    w6 = class_walk_sum(*six)
+    walk_ok &= any_graph_form(Bonds(*six[:3]), six[3], six[4]) == w6 != 0
+    rows_v.append(("walks", Bonds(*six[:3]), six[3], six[4], w6))
+    seen = {k: sum(1 for _, gr, h, D, _v in rows_v if any_graph_form(gr, h, D, parts=True)[k]) for k in
+            ("bond", "two", "loop", "three", "ends", "disjoint")}
+    check("(Z5) Theorem 5 (v): the form is the walks' value on 30 random graphs of four sites and 5 of five, twenty or "
+          "more of them with a hop, and on three bonds with no site in common at N = 6; each of its six terms is not zero "
+          "on some row", walk_ok and all(seen.values()) and hopped >= 20,
+          f"{hopped} with a hop; {sum(counts)} of {len(counts)} random rows not zero; rows by term {seen}")
+    rows_q4 = []
+    for n, hp, zz, h, S, D in ((2, {(0, 1): 1 + 2j}, {}, [2, -1], [2, 3], [1, -2]), (2, {(0, 1): 3}, {}, [0, 0], [1, 4], [2, 1]),
+                               (2, {}, {(0, 1): 2}, [1, 3], [3, 1], [1, 2]), (2, {}, {(0, 1): -3}, [0, 0], [2, 2], [2, -1]),
+                               (2, {(0, 1): 2 - 1j}, {(0, 1): 3}, [-2, 1], [3, 2], [1, 3]),
+                               (2, {(0, 1): 2 - 1j}, {(0, 1): 3}, [0, 0], [3, 2], [1, 3]),
+                               (3, {}, {(0, 1): 2, (0, 2): -3}, [0, 0, 0], [3, 4, 5], [1, 2, -1]),
+                               (3, {}, {(1, 0): 1, (1, 2): 2}, [2, -1, 3], [3, 4, 5], [2, -1, 3]),
+                               (4, {(0, 1): 1j, (1, 2): 2, (2, 3): 1 - 1j, (0, 2): 1}, {(0, 1): 1, (1, 2): -2, (0, 2): 2, (1, 3): 1},
+                                [1, -2, 3, 1], [3, 4, 5, 2], [1, 2, -1, 2]),
+                               (4, {e: c4 for e, c4 in zip(itertools.combinations(range(4), 2), (1, 1j, 2, 1 - 1j, -1, 2 + 1j))},
+                                {e: z4 for e, z4 in zip(itertools.combinations(range(4), 2), (2, -1, 1, 3, -2, 1))},
+                                [2, 1, -3, 1], [3, 4, 5, 2], [2, -1, 1, 1])):
+        q4 = arrow_degrees(n, with_fields(n, hp, zz, h), S, D, 4)[2]
+        rows_q4.append((Bonds(n, hp, zz), D, q4))
+    fourth_ok = all(fourth_form(gr, D) == q4 != 0 for gr, D, q4 in rows_q4)
+    for hop, zz, h, D in (({}, {(0, 1): 3}, [1, 2], [2, -1]), ({(0, 1): 1j}, {(0, 1): -2}, [-1, 3], [1, 1]),
+                          ({(0, 1): 1 + 1j}, {(0, 1): 1}, [2, 3], [-1, 2])):
+        third = arrow_degrees(2, with_fields(2, hop, zz, h), [2, 3], D, 3)[1]
+        rows_q3.append((Bonds(2, hop, zz), h, D, third))
+    third_ok = all(third_piece(gr, h, D, 0, 1) == v != 0 for gr, h, D, v in rows_q3)
+    check("(Z5) Theorem 5 (v), its pieces from the generator: the fourth trace's part quadratic in the arrows is "
+          "-128*|t|^2*d_a*d_b - 64*Delta^2*(d_a^2 + d_b^2) on a bond (hop alone, ZZ alone, both) and -768*Delta_lu*"
+          "Delta_lv*d_u*d_v more on two ZZ bonds at l, each at fields zero and not zero, and on two graphs of four sites "
+          "with fields it is the sum over bonds and two ZZ bonds at a site; the third trace's part linear in the arrows on a "
+          "bond is -96*Delta*(h_a*d_b + h_b*d_a) at four points, one of them with and without a hop", fourth_ok and third_ok,
+          f"fourth {[q for _, _, q in rows_q4]}")
+
     # (V) every constant moved by one is noticed
     unnoticed = []
     for key in C:
@@ -982,7 +1168,10 @@ def main():
             any(ninth != ninth_equal_heights(hop, r2, delta, S, arrows, moved) for hop, r2, delta, S, arrows, ninth in rows_e) or \
             any(c3 != -moved["field3"] * loop_re(hp) * sum(h) * D[0] * D[1] * D[2] for hp, h, D, c3 in rows_z) or \
             any(v[1] != moved["frame1"] * r or v[2] != moved["frame2"] * r for v, r in frame_seen) or \
-            any(triangle_form(hp, zz, h, D, moved) != v for hp, zz, h, D, v in rows_t5)
+            any(triangle_form(hp, zz, h, D, moved) != v for hp, zz, h, D, v in rows_t5) or \
+            any(any_graph_form(gr, h, D, moved) != v for _, gr, h, D, v in rows_v) or \
+            any(fourth_form(gr, D, moved) != q4 for gr, D, q4 in rows_q4) or \
+            any(third_piece(gr, h, D, 0, 1, moved) != v for gr, h, D, v in rows_q3)
         if not hit:
             unnoticed.append(key)
     check(f"(V) each of the {len(C)} constants, moved by one, misses a row", not unnoticed,

@@ -35,7 +35,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para>Theorem 5, ZZ and fields: on a bond and on two triangles with ZZ the generator's part cubic in the arrows against
 /// <see cref="SeventhMomentDegreeFourClaim.ClassWalkCubic"/>, the sum over walks on the classes I, Z and C of the sites,
-/// no generator (<see cref="WalkReadings"/>); and the frame of Theorem 4 (c): the part cubic in the arrows of
+/// no generator (<see cref="WalkReadings"/>); on graphs of two to five sites the closed form by the bonds the walks touch,
+/// <see cref="SeventhMomentDegreeFourClaim.AnyGraphCubic"/>, against the walks and, on the walk readings, against the generator
+/// (<see cref="GraphReadings"/>), with its fourth-trace piece, the part of Tr((2L + c)⁴) quadratic in the arrows, read off the
+/// generator (<see cref="FourthReadings"/>); and the frame of Theorem 4 (c): the part cubic in the arrows of
 /// Im Tr((2L + c)⁶) on each coherence order d against the frame's constants (<see cref="FrameReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
 {
@@ -135,6 +138,56 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     public IReadOnlyList<CubicReading> WalkReadings { get; }
     public IReadOnlyList<FrameReading> FrameReadings { get; }
 
+    /// <summary>Theorem 5 (v): the closed form on a graph against the walks on the classes, and against the generator where
+    /// one was read.</summary>
+    public sealed record GraphReading(string Label, int N, IReadOnlyList<B> Bonds, IReadOnlyList<long> Fields, IReadOnlyList<long> D,
+        SeventhMomentDegreeFourClaim.CubicTerms Terms, BigInteger Walks, BigInteger? Generator)
+    {
+        public BigInteger Form => 128 * Terms.Total;
+        public bool Holds => Form == Walks && (Generator is not BigInteger g || g == Form);
+    }
+
+    public IReadOnlyList<GraphReading> GraphReadings { get; }
+
+    /// <summary>Theorem 5 (v), its fourth-trace piece: the coefficients c₀..c₄ of Tr((2L + c)⁴) as a polynomial in x at
+    /// γ↓ = S + x·D, γ↑ = S − x·D, with fields, against 16·<see cref="SeventhMomentDegreeFourClaim.FourthArrowQuadratic"/>.</summary>
+    public sealed record FourthReading(string Label, IReadOnlyList<B> Bonds, IReadOnlyList<long> Fields, IReadOnlyList<long> D,
+        IReadOnlyList<BigInteger> Coefficients, BigInteger Predicted)
+    {
+        public bool Holds => Coefficients[2] == Predicted && Coefficients[1].IsZero && Coefficients[3].IsZero;
+    }
+
+    public IReadOnlyList<FourthReading> FourthReadings { get; }
+
+    /// <summary>The fourth trace read off the generator at x = −2..2, S_l = 2·|D_l| + 1, interpolated exactly.</summary>
+    public static FourthReading ReadFourth(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (fields is null || fields.Count < 2 || fields.Count > 3) throw new ArgumentException("two or three fields, one per site", nameof(fields));
+        int n = fields.Count;
+        if (d is null || d.Count != n) throw new ArgumentException("one arrow per site", nameof(d));
+        var terms = FieldTerms(n, bonds, fields);
+        var heights = d.Select(x => 2 * Math.Abs(x) + 1).ToArray();
+        var xs = Enumerable.Range(-2, 5).ToArray();
+        var values = xs.Select(x =>
+        {
+            var cool = Enumerable.Range(0, n).Select(l => heights[l] + x * d[l]).ToArray();
+            var heat = Enumerable.Range(0, n).Select(l => heights[l] - x * d[l]).ToArray();
+            var m = ExactThermalGenerator.Build(terms, cool, heat);
+            var m2 = ExactThermalGenerator.Multiply(m, m);
+            var tr = ExactThermalGenerator.TraceOfProduct(m2, m2);
+            if (!tr.Im.IsZero) throw new InvalidOperationException("Tr((2L + c)⁴) not real");
+            return tr.Re;
+        }).ToArray();
+        return new FourthReading(label, bonds, fields, d, Interpolate(xs, values),
+            16 * SeventhMomentDegreeFourClaim.FourthArrowQuadratic(n, bonds, d));
+    }
+
+    public static GraphReading ReadGraph(string label, int n, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d,
+        BigInteger? generator = null) =>
+        new(label, n, bonds, fields, d, SeventhMomentDegreeFourClaim.AnyGraphCubicTerms(n, bonds, fields, d),
+            SeventhMomentDegreeFourClaim.ClassWalkCubic(n, bonds, fields, d), generator);
+
     public SeventhMomentDegreeFourWitness()
     {
         Readings = Rows.Select(Read).ToArray();
@@ -154,6 +207,33 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
             ReadCubic("one bond, hop 2 + i, ZZ 3, fields (2, −1), arrows (1, 2)", new[] { new B(0, 1, 2, 1, 3) }, new long[] { 2, -1 }, new long[] { 1, 2 }),
             ReadCubic("a triangle with hops 2 + i, 1 − i, 3, ZZ 2, −1, 1, fields (2, −1, 3), arrows (1, −2, 1)", withZZ, new long[] { 2, -1, 3 }, new long[] { 1, -2, 1 }),
             ReadCubic("Ising alone, ZZ 1, 2, −1, fields (1, −1, 0) (mean zero), arrows (1, 2, −1)", ising, new long[] { 1, -1, 0 }, new long[] { 1, 2, -1 }),
+        };
+        GraphReadings = WalkReadings.Select(x => ReadGraph("the closed form on " + x.Label, x.Fields.Count, x.Bonds, x.Fields, x.D, x.Coefficients[3]))
+            .Concat(new[]
+            {
+                ReadGraph("three ZZ bonds end to end, (0, 1), (1, 2), (2, 3), ZZ 2, −1, 3, fields (2, −1, 1, 3), arrows (1, 2, −1, 2)", 4,
+                    new[] { new B(0, 1, 0, 0, 2), new B(1, 2, 0, 0, -1), new B(2, 3, 0, 0, 3) }, new long[] { 2, -1, 1, 3 }, new long[] { 1, 2, -1, 2 }),
+                ReadGraph("three ZZ bonds at site 0, ZZ 2, −1, 3, fields (2, −1, 1, 3), arrows (1, 2, −1, 2)", 4,
+                    new[] { new B(0, 1, 0, 0, 2), new B(0, 2, 0, 0, -1), new B(0, 3, 0, 0, 3) }, new long[] { 2, -1, 1, 3 }, new long[] { 1, 2, -1, 2 }),
+                ReadGraph("two bonds with no site in common, ZZ 2 on (0, 1), hop 1 + 2i and ZZ −1 on (2, 3)", 4,
+                    new[] { new B(0, 1, 0, 0, 2), new B(2, 3, 1, 2, -1) }, new long[] { 2, -1, 1, 3 }, new long[] { 1, 2, -1, 2 }),
+                ReadGraph("a ring of four, hops 1 − i, 2, i, −1 + i, ZZ 1, −2, 1, 2", 4,
+                    new[] { new B(0, 1, 1, -1, 1), new B(1, 2, 2, 0, -2), new B(2, 3, 0, 1, 1), new B(3, 0, -1, 1, 2) },
+                    new long[] { 1, -2, 3, 1 }, new long[] { 2, 1, -1, 1 }),
+                ReadGraph("a triangle with a pendant site, hops and ZZ on every bond", 4,
+                    new[] { new B(0, 1, 1, 1, 2), new B(1, 2, 2, -1, -1), new B(2, 0, 0, 1, 1), new B(2, 3, 1, 0, 3) },
+                    new long[] { 1, 2, -1, 2 }, new long[] { 2, -1, 1, 1 }),
+                ReadGraph("a bond with no site in common with two ZZ bonds at site 2", 5,
+                    new[] { new B(0, 1, 1, 1, 2), new B(2, 3, 0, 0, -1), new B(2, 4, 0, 0, 3) },
+                    new long[] { 2, -1, 1, 0, 3 }, new long[] { 1, 2, -1, 2, 1 }),
+            }).ToArray();
+        FourthReadings = new[]
+        {
+            ReadFourth("the fourth trace on one bond, hop 2 + i, ZZ 3, fields (2, −1), arrows (1, 2)", new[] { new B(0, 1, 2, 1, 3) }, new long[] { 2, -1 }, new long[] { 1, 2 }),
+            ReadFourth("the fourth trace on two ZZ bonds at site 0, ZZ 2, −3, fields (1, 2, −1), arrows (1, 2, −1)",
+                new[] { new B(0, 1, 0, 0, 2), new B(0, 2, 0, 0, -3) }, new long[] { 1, 2, -1 }, new long[] { 1, 2, -1 }),
+            ReadFourth("the fourth trace on a triangle with hops 2 + i, 1 − i, 3, ZZ 2, −1, 1, fields (2, −1, 3), arrows (1, −2, 1)",
+                withZZ, new long[] { 2, -1, 3 }, new long[] { 1, -2, 1 }),
         };
         FrameReadings = new[]
         {
@@ -321,6 +401,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     public bool FieldsHold => FieldReadings.All(x => x.KeepsDegreeFour) && FieldReadings.Any(x => x.MovesTrace)
         && CubicReadings.All(x => x.Holds) && CubicReadings.Any(x => x.Predicted is BigInteger p && !p.IsZero)
         && WalkReadings.All(x => x.Holds) && WalkReadings.All(x => !x.Walks.IsZero)
+        && GraphReadings.All(x => x.Holds) && GraphReadings.All(x => !x.Walks.IsZero)
+        && FourthReadings.All(x => x.Holds) && FourthReadings.All(x => !x.Predicted.IsZero)
         && FrameReadings.All(x => x.Holds) && FrameReadings.Any(x => x.ImCubic.Values.Any(v => !v.IsZero));
     public int Speaking => Readings.Count(x => !x.Row.IsControl && !x.Law.IsZero);
     public int Silent => Readings.Count(x => !x.Row.IsControl && x.Law.IsZero);
@@ -338,6 +420,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"with Z fields on every site the part of degree four {(FieldReadings.All(x => x.KeepsDegreeFour) ? "stays" : "MOVES")} on all {FieldReadings.Count} " +
         $"rows, and the part cubic in the arrows {(CubicReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 4's on {CubicReadings.Count} readings (two triangles without ZZ); " +
         $"with ZZ the generator's cubic part {(WalkReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 5's sum over the walks on {WalkReadings.Count} readings, " +
+        $"the closed form on any graph {(GraphReadings.All(x => x.Holds) ? "is" : "is NOT")} the walks' value on {GraphReadings.Count} graphs of two to five sites, " +
+        $"its fourth-trace piece {(FourthReadings.All(x => x.Holds) ? "is" : "is NOT")} the generator's on {FourthReadings.Count} readings, " +
         $"and the coherence orders' sixth moments {(FrameReadings.All(x => x.Holds) ? "are" : "are NOT")} the frame's on {FrameReadings.Count}.";
 
     public IEnumerable<IInspectable> Children
@@ -369,6 +453,20 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     displayName: x.Label,
                     summary: $"the generator's cubic coefficient {x.Coefficients[3]} against Theorem 5's walks {x.Walks}: " +
                              (x.Holds ? "equal, nothing even in x, nothing of degree five or seven" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in GraphReadings)
+                yield return new InspectableNode(
+                    displayName: x.Label,
+                    summary: $"in Tr((2L + c)⁷) the closed form {x.Form} (bonds {128 * x.Terms.Bonds}, two bonds at a site {128 * x.Terms.TwoBonds}, " +
+                             $"triangles {128 * x.Terms.Triangles}, three ZZ bonds at a site {128 * x.Terms.ThreeAtASite}, three ZZ bonds end to end {128 * x.Terms.EndToEnd}, " +
+                             $"clusters with no site in common {128 * x.Terms.Disjoint}) against the walks {x.Walks}" + (x.Generator is BigInteger g ? $" and the generator {g}" : "") + ": " +
+                             (x.Holds ? "equal" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in FourthReadings)
+                yield return new InspectableNode(
+                    displayName: x.Label,
+                    summary: $"coefficients in x of Tr((2L + c)⁴): {string.Join(", ", x.Coefficients)}; the quadratic one against 16 times the closed form, {x.Predicted}: " +
+                             (x.Holds ? "equal, nothing odd in x" : "DIFFERENT") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)
                 yield return new InspectableNode(

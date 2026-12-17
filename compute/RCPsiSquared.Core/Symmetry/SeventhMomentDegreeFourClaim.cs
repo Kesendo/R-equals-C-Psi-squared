@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// cubic in the arrows (<see cref="FieldCubicCoefficient"/>).
 ///
 /// <para>The setting of <see cref="FluxAreaFifthMomentClaim"/>: N qubits, H = Σ_bonds J(X_aX_b + Y_aY_b) +
-/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields (except Theorem 4, <see cref="FieldCubicCoefficient"/>), no dephasing,
+/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields (except Theorems 4 and 5, <see cref="FieldCubicCoefficient"/>, <see cref="ClassWalkCubic"/>, <see cref="AnyGraphCubic"/>), no dephasing,
 /// c = Σ_l (γ↓_l + γ↑_l), t_ab = J + iD the amplitude of the hop a → b, s_l = (γ↓_l + γ↑_l)/2 the height of site l,
 /// ω_ab = γ↓_a·γ↑_b − γ↓_b·γ↑_a. The part of Tr((L + c/2)⁷) of degree four in the rates is</para>
 ///
@@ -42,7 +42,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// 7·Σ over the five necklaces of Tr(A·B^g₁·A·B^g₂·A·B^g₃), with 2L + c = A + B, A the generator at zero rates and B the
 /// part linear in the rates, in exact Gaussian integers at N = 3 and 4, beside the proof's gate
 /// <c>simulations/seventh_moment_degree_four.py</c> (traces modulo primes, the degrees split by scaling the rates, a
-/// fit over all 126 monomials, a walk sum, N up to 5). Parents: <see cref="FluxAreaFifthMomentClaim"/> (μ₅, the
+/// fit over all 126 monomials, a walk sum, N up to 5 for Theorem 1 and up to 6 for Theorem 5). Parents: <see cref="FluxAreaFifthMomentClaim"/> (μ₅, the
 /// product's other factor) and <see cref="TransportSeventhMomentClaim"/> (the part of degree two and the flow b).</para></summary>
 public sealed class SeventhMomentDegreeFourClaim : Claim
 {
@@ -203,6 +203,142 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
     public static BigInteger BondCubic(BigInteger tSquared, BigInteger delta, BigInteger ha, BigInteger hb, BigInteger da, BigInteger db) =>
         3584 * delta * (delta * delta * (ha * db * db * db + hb * da * da * da) + tSquared * da * db * (ha * (da + 2 * db) + hb * (db + 2 * da)));
 
+    /// <summary>The six terms of <see cref="AnyGraphCubic"/>, by the bonds the walks touch, each in the proof's
+    /// Tr((L + c/2)⁷).</summary>
+    public readonly record struct CubicTerms(BigInteger Bonds, BigInteger TwoBonds, BigInteger Triangles, BigInteger ThreeAtASite,
+        BigInteger EndToEnd, BigInteger Disjoint)
+    {
+        public BigInteger Total => Bonds + TwoBonds + Triangles + ThreeAtASite + EndToEnd + Disjoint;
+    }
+
+    /// <summary>Theorem 5 (v): the part of Tr((2L + c)⁷) cubic in the arrows on any graph of these bonds with Z fields (128
+    /// times the proof's Tr((L + c/2)⁷)), as a closed form by the bonds its walks touch; no walk is summed.</summary>
+    public static BigInteger AnyGraphCubic(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> arrows) =>
+        128 * AnyGraphCubicTerms(n, bonds, fields, arrows).Total;
+
+    /// <summary>Theorem 5 (v) term by term: Σ_bonds 4^(N−2)·B_ab (<see cref="BondCubic"/>); Σ_{two bonds at l} 4^(N−3)·U_l(a, b),
+    /// (iv)'s cross terms grouped by the two bonds they need; −114688·4^(N−3)·Re(t_ab·t_bc·t_ca)·(h_a + h_b + h_c)·δ_aδ_bδ_c on each
+    /// triangle; 1290240·4^(N−4)·h_l·Δ_luΔ_lvΔ_lw·δ_uδ_vδ_w on three ZZ bonds at l; 20·21504·4^(N−4)·Δ_luΔ_uvΔ_vw·(h_l·δ_u²·δ_w +
+    /// h_w·δ_v²·δ_l) on three ZZ bonds end to end, (l, u), (u, v), (v, w), counted once; and 35·q₃(a, b) times 4^(N−4)·q₄ of a second
+    /// bond or 4^(N−5)·q₄ of two ZZ bonds at a site, with no site in common with (a, b), q₃(a, b) = −96·Δ_ab·(h_a·δ_b + h_b·δ_a) the
+    /// third trace's piece and q₄ the fourth trace's (<see cref="FourthBond"/>, <see cref="FourthTwoBonds"/>).</summary>
+    public static CubicTerms AnyGraphCubicTerms(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> arrows)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (fields is null) throw new ArgumentNullException(nameof(fields));
+        if (arrows is null) throw new ArgumentNullException(nameof(arrows));
+        if (n < 1 || n > 30) throw new ArgumentOutOfRangeException(nameof(n), n, "1..30 sites");
+        if (fields.Count != n || arrows.Count != n) throw new ArgumentException($"{n} fields and {n} arrows expected");
+        var t = FluxAreaFifthMomentClaim.HopAmplitudes(n, bonds);
+        var dz = new BigInteger[n, n];
+        foreach (var b in bonds)
+        {
+            dz[b.A, b.B] += b.Delta;
+            dz[b.B, b.A] += b.Delta;
+        }
+        BigInteger T2(int a, int b) => t[a, b].Re * t[a, b].Re + t[a, b].Im * t[a, b].Im;
+        bool Linked(int a, int b) => a != b && (t[a, b] != GaussianInteger.Zero || !dz[a, b].IsZero);
+        BigInteger P4(int k) => BigInteger.Pow(4, k);
+        BigInteger H(int l) => fields[l];
+        BigInteger D(int l) => arrows[l];
+        var at = Enumerable.Range(0, n).Select(l => Enumerable.Range(0, n).Where(x => Linked(l, x)).ToArray()).ToArray();
+        var edges = new List<(int A, int B)>();
+        for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) if (Linked(a, b)) edges.Add((a, b));
+
+        BigInteger bondsPart = 0, two = 0, triangles = 0, three = 0, lines = 0, apart = 0;
+        foreach (var (a, b) in edges)
+            bondsPart += P4(n - 2) * BondCubic(T2(a, b), dz[a, b], H(a), H(b), D(a), D(b));
+        for (int l = 0; l < n; l++)
+            for (int i = 0; i < at[l].Length; i++)
+                for (int j = i + 1; j < at[l].Length; j++)
+                {
+                    int a = at[l][i], b = at[l][j];
+                    var atL = H(l) * (3 * (T2(l, a) * dz[l, b] + T2(l, b) * dz[l, a]) * D(l) * D(a) * D(b)
+                                      + 5 * dz[l, a] * dz[l, b] * D(a) * D(b) * (dz[l, a] * D(a) + dz[l, b] * D(b)));
+                    BigInteger AtLeaf(int x, int y) => H(x) * (2 * T2(x, l) * dz[l, y] * D(x) * D(l) * D(y)
+                        + T2(l, y) * dz[x, l] * D(l) * D(l) * D(y) + dz[l, y] * dz[l, y] * dz[x, l] * D(l) * D(l) * D(l));
+                    two += P4(n - 3) * 21504 * (atL + AtLeaf(a, b) + AtLeaf(b, a));
+                }
+        for (int a = 0; a < n; a++)
+            for (int b = a + 1; b < n; b++)
+                for (int c = b + 1; c < n; c++)
+                {
+                    var re = (t[a, b] * t[b, c] * t[c, a]).Re;
+                    triangles -= P4(n - 3) * 114688 * re * (H(a) + H(b) + H(c)) * D(a) * D(b) * D(c);
+                }
+        for (int l = 0; l < n; l++)
+            for (int i = 0; i < at[l].Length; i++)
+                for (int j = i + 1; j < at[l].Length; j++)
+                    for (int k = j + 1; k < at[l].Length; k++)
+                    {
+                        int u = at[l][i], v = at[l][j], w = at[l][k];
+                        three += P4(n - 4) * 1290240 * H(l) * dz[l, u] * dz[l, v] * dz[l, w] * D(u) * D(v) * D(w);
+                    }
+        for (int l = 0; l < n; l++)
+            foreach (var k in at[l])
+                foreach (var m in at[k])
+                    foreach (var j in at[m])
+                    {
+                        if (m == l || j == l || j == k || l > j) continue;
+                        lines += P4(n - 4) * 20 * 21504 * dz[l, k] * dz[k, m] * dz[m, j]
+                                 * (H(l) * D(k) * D(k) * D(j) + H(j) * D(m) * D(m) * D(l));
+                    }
+        var fourth = new List<(int[] Sites, BigInteger Value)>();
+        foreach (var (a, b) in edges) fourth.Add((new[] { a, b }, FourthBond(T2(a, b), dz[a, b], D(a), D(b))));
+        for (int l = 0; l < n; l++)
+            for (int i = 0; i < at[l].Length; i++)
+                for (int j = i + 1; j < at[l].Length; j++)
+                {
+                    int u = at[l][i], v = at[l][j];
+                    fourth.Add((new[] { l, u, v }, FourthTwoBonds(dz[l, u], dz[l, v], D(u), D(v))));
+                }
+        foreach (var (a, b) in edges)
+        {
+            var q3 = -96 * dz[a, b] * (H(a) * D(b) + H(b) * D(a));
+            foreach (var (sites, q4) in fourth)
+                if (!sites.Contains(a) && !sites.Contains(b))
+                    apart += 35 * q3 * q4 * P4(n - 2 - sites.Length);
+        }
+        return new CubicTerms(bondsPart, two, triangles, three, lines, apart);
+    }
+
+    /// <summary>Theorem 5 (v): the part of Tr((L + c/2)⁴) quadratic in the arrows on the bond (a, b) alone, at N = 2,
+    /// −128·|t|²·δ_aδ_b − 64·Δ²·(δ_a² + δ_b²); no field enters it.</summary>
+    public static BigInteger FourthBond(BigInteger tSquared, BigInteger delta, BigInteger da, BigInteger db) =>
+        -128 * tSquared * da * db - 64 * delta * delta * (da * da + db * db);
+
+    /// <summary>The part of Tr((L + c/2)⁴) quadratic in the arrows that needs both ZZ bonds (l, u) and (l, v) at l, beyond <see cref="FourthBond"/> on each:
+    /// −768·Δ_luΔ_lv·δ_uδ_v, at N = 3.</summary>
+    public static BigInteger FourthTwoBonds(BigInteger deltaLu, BigInteger deltaLv, BigInteger du, BigInteger dv) =>
+        -768 * deltaLu * deltaLv * du * dv;
+
+    /// <summary>Theorem 5 (v): the part of Tr((L + c/2)⁴) quadratic in the arrows on any graph of these bonds, at any Z fields,
+    /// Σ_bonds 4^(N−2)·<see cref="FourthBond"/> + Σ_{two ZZ bonds at l} 4^(N−3)·<see cref="FourthTwoBonds"/>.</summary>
+    public static BigInteger FourthArrowQuadratic(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> arrows)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (arrows is null) throw new ArgumentNullException(nameof(arrows));
+        if (n < 1 || n > 30) throw new ArgumentOutOfRangeException(nameof(n), n, "1..30 sites");
+        if (arrows.Count != n) throw new ArgumentException($"{n} arrows expected", nameof(arrows));
+        var t = FluxAreaFifthMomentClaim.HopAmplitudes(n, bonds);
+        var dz = new BigInteger[n, n];
+        foreach (var b in bonds)
+        {
+            dz[b.A, b.B] += b.Delta;
+            dz[b.B, b.A] += b.Delta;
+        }
+        BigInteger total = 0;
+        for (int a = 0; a < n; a++)
+            for (int b = a + 1; b < n; b++)
+                total += BigInteger.Pow(4, n - 2) * FourthBond(t[a, b].Re * t[a, b].Re + t[a, b].Im * t[a, b].Im, dz[a, b], arrows[a], arrows[b]);
+        for (int l = 0; l < n; l++)
+            for (int u = 0; u < n; u++)
+                for (int v = u + 1; v < n; v++)
+                    if (u != l && v != l)
+                        total += BigInteger.Pow(4, n - 3) * FourthTwoBonds(dz[l, u], dz[l, v], arrows[u], arrows[v]);
+        return total;
+    }
+
     /// <summary>The frame of Theorem 4 (c): without ZZ, the part of Im Tr(L_d⁶) cubic in the arrows on the
     /// coherence order d = p − q is Re(t₀₁t₁₂t₂₀)·δ₀δ₁δ₂ times this constant (10752, 768 and 0 at d = 1, 2, 3, opposite at
     /// −d), L_d the centred generator L + c/2 on that order, at every profile of fields.</summary>
@@ -269,12 +405,14 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "(three arrows, one field, three lowering letters of the bonds), a coherence letter a complex number that the field, a ZZ letter " +
                          "and a hop multiply by 2ih, 2iΔ and −2it, 2·Re per cycle of the letters (ClassWalkCubic, no generator); one bond gives " +
                          "3584·Δ·[Δ²·(h_a·δ_b³ + h_b·δ_a³) + |t|²·δ_aδ_b·(h_a·(δ_a + 2δ_b) + h_b·(δ_b + 2δ_a))] (BondCubic), and with ZZ the " +
-                         "fields enter one by one, not through their mean alone");
+                         "fields enter one by one, not through their mean alone; on any graph it is closed by the bonds the walks touch, a bond, two " +
+                         "bonds at a site, a triangle, three ZZ bonds at a site (1290240) or end to end (20·21504), and 35 times the third trace's piece " +
+                         "−96·Δ·(h_a·δ_b + h_b·δ_a) times the fourth trace's part quadratic in the arrows (−128·|t|²·δ_aδ_b − 64·Δ²·(δ_a² + δ_b²) " +
+                         "on a bond, −768·Δ_luΔ_lv·δ_uδ_v more on two ZZ bonds at l) on clusters with no site in common (AnyGraphCubic)");
             yield return new InspectableNode("what this does not say",
                 summary: "why the walk classes sum so simply; the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
-                         "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree); closed forms of the part " +
-                         "cubic in the arrows past the triangle, which the walks of Theorem 5 give on any graph. " +
+                         "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");
         }
     }
