@@ -39,7 +39,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <see cref="SeventhMomentDegreeFourClaim.AnyGraphCubic"/>, against the walks and, on the walk readings, against the generator
 /// (<see cref="GraphReadings"/>), with its fourth-trace piece, the part of Tr((2L + c)⁴) quadratic in the arrows, read off the
 /// generator (<see cref="FourthReadings"/>); and the frame of Theorem 4 (c): the part cubic in the arrows of
-/// Im Tr((2L + c)⁶) on each coherence order d against the frame's constants (<see cref="FrameReadings"/>).</para></summary>
+/// Im Tr((2L + c)⁶) on each coherence order d against the frame's constants (<see cref="FrameReadings"/>).</para>
+///
+/// <para>Theorem 5 (vi), without hops: the Kronecker sum's traces of every power to nine against the generator
+/// (<see cref="KroneckerReadings"/>); its part of top degree in the arrows, T(7, 3) and T(4, 2), against (v)'s form and the
+/// fourth trace's form on graphs of three to six sites and against the generator where read (<see cref="TopReadings"/>); and
+/// for m = 3..11 the Kronecker trace split by degree in the arrows, the top one T(m, k) (<see cref="PowerReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
 {
     public sealed record Row(string Label, int N, IReadOnlyList<B> Bonds, IReadOnlyList<long> Cool, IReadOnlyList<long> Heat,
@@ -159,6 +164,76 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
 
     public IReadOnlyList<FourthReading> FourthReadings { get; }
 
+    /// <summary>Theorem 5 (vi): without hops, Tr((2L + c)^m) for m = 1..9 by the Kronecker sum
+    /// (<see cref="SeventhMomentDegreeFourClaim.HopFreeTrace"/>, no generator) against the generator's.</summary>
+    public sealed record KroneckerReading(string Label, IReadOnlyList<B> Bonds, IReadOnlyList<long> Fields, IReadOnlyList<long> Cool,
+        IReadOnlyList<long> Heat, IReadOnlyList<BigInteger> Generator, IReadOnlyList<BigInteger> Kronecker)
+    {
+        public bool Holds => Generator.SequenceEqual(Kronecker);
+    }
+
+    /// <summary>Theorem 5 (vi): the part of top degree k in the arrows without hops, T(7, 3) and T(4, 2)
+    /// (<see cref="SeventhMomentDegreeFourClaim.HopFreeArrowTop"/>), against (v)'s form and the fourth trace's form, and against
+    /// the generator's coefficients in Tr((2L + c)⁷) and Tr((2L + c)⁴) where one was read.</summary>
+    public sealed record TopReading(string Label, int N, IReadOnlyList<B> Bonds, IReadOnlyList<long> Fields, IReadOnlyList<long> D,
+        BigInteger Top7, SeventhMomentDegreeFourClaim.CubicTerms Terms, BigInteger Top4, BigInteger Fourth,
+        BigInteger? Generator7, BigInteger? Generator4)
+    {
+        public bool Holds => Top7 == Terms.Total && Top4 == Fourth
+            && (Generator7 is not BigInteger g7 || g7 == 128 * Top7) && (Generator4 is not BigInteger g4 || g4 == 16 * Top4);
+    }
+
+    /// <summary>Theorem 5 (vi): for one power m, the coefficients in x of the Kronecker trace at γ↓ = S + x·D, γ↑ = S − x·D,
+    /// none above k = ⌊m/2⌋, the top one 2^m·T(m, k), zero at m ≡ 1, 2 mod 4.</summary>
+    public sealed record PowerReading(int M, IReadOnlyList<BigInteger> Coefficients, BigInteger Top)
+    {
+        public int K => M / 2;
+        public bool Holds => Coefficients.Skip(K + 1).All(c => c.IsZero) && Coefficients[K] == BigInteger.Pow(2, M) * Top
+            && (M % 4 is 0 or 3 || Coefficients[K].IsZero);
+    }
+
+    public IReadOnlyList<KroneckerReading> KroneckerReadings { get; }
+    public IReadOnlyList<TopReading> TopReadings { get; }
+    public IReadOnlyList<PowerReading> PowerReadings { get; }
+
+    public static KroneckerReading ReadKronecker(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields,
+        IReadOnlyList<long> cool, IReadOnlyList<long> heat)
+    {
+        int n = fields.Count;
+        var m = ExactThermalGenerator.Build(FieldTerms(n, bonds, fields), cool, heat);
+        var gen = new List<BigInteger>();
+        var p = m;
+        for (int k = 1; k <= 9; k++)
+        {
+            if (k > 1) p = ExactThermalGenerator.Multiply(p, m);
+            var tr = ExactThermalGenerator.Trace(p);
+            if (!tr.Im.IsZero) throw new InvalidOperationException("Tr((2L + c)^m) not real");
+            gen.Add(tr.Re);
+        }
+        var kron = Enumerable.Range(1, 9).Select(k => SeventhMomentDegreeFourClaim.HopFreeTrace(n, bonds, fields, cool, heat, k)).ToArray();
+        return new KroneckerReading(label, bonds, fields, cool, heat, gen, kron);
+    }
+
+    public static TopReading ReadTop(string label, int n, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d,
+        BigInteger? generator7 = null, BigInteger? generator4 = null) =>
+        new(label, n, bonds, fields, d,
+            SeventhMomentDegreeFourClaim.HopFreeArrowTop(n, bonds, fields, d, 7),
+            SeventhMomentDegreeFourClaim.AnyGraphCubicTerms(n, bonds, fields, d),
+            SeventhMomentDegreeFourClaim.HopFreeArrowTop(n, bonds, fields, d, 4),
+            SeventhMomentDegreeFourClaim.FourthArrowQuadratic(n, bonds, d), generator7, generator4);
+
+    /// <summary>The Kronecker trace of power m at γ↓ = S + x·D, γ↑ = S − x·D, S_l = (⌊m/2⌋ + 2)·|D_l| + 1 so every rate is
+    /// nonnegative, for m + 1 values of x, interpolated exactly.</summary>
+    public static PowerReading ReadPower(int n, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d, int m)
+    {
+        var xs = Enumerable.Range(-(m / 2) - 1, m + 1).ToArray();
+        var heights = d.Select(x => (m / 2 + 2) * Math.Abs(x) + 1).ToArray();
+        var values = xs.Select(x => SeventhMomentDegreeFourClaim.HopFreeTrace(n, bonds, fields,
+            Enumerable.Range(0, n).Select(l => heights[l] + x * d[l]).ToArray(),
+            Enumerable.Range(0, n).Select(l => heights[l] - x * d[l]).ToArray(), m)).ToArray();
+        return new PowerReading(m, Interpolate(xs, values), SeventhMomentDegreeFourClaim.HopFreeArrowTop(n, bonds, fields, d, m));
+    }
+
     /// <summary>The fourth trace read off the generator at x = −2..2, S_l = 2·|D_l| + 1, interpolated exactly.</summary>
     public static FourthReading ReadFourth(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> d)
     {
@@ -235,6 +310,35 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
             ReadFourth("the fourth trace on a triangle with hops 2 + i, 1 − i, 3, ZZ 2, −1, 1, fields (2, −1, 3), arrows (1, −2, 1)",
                 withZZ, new long[] { 2, -1, 3 }, new long[] { 1, -2, 1 }),
         };
+        var path = new[] { new B(0, 1, 0, 0, 2), new B(1, 2, 0, 0, -3) };
+        KroneckerReadings = new[]
+        {
+            ReadKronecker("Ising alone, ZZ 1, 2, −1, fields (1, −1, 0), cooling (3, 1, 2), heating (1, 2, 0)", ising,
+                new long[] { 1, -1, 0 }, new long[] { 3, 1, 2 }, new long[] { 1, 2, 0 }),
+            ReadKronecker("two ZZ bonds at site 1, ZZ 2, −3, fields (2, 1, −1), cooling (2, 0, 3), heating (1, 3, 1)", path,
+                new long[] { 2, 1, -1 }, new long[] { 2, 0, 3 }, new long[] { 1, 3, 1 }),
+            ReadKronecker("one ZZ bond 3, fields (2, −1), cooling (2, 1), heating (0, 3)", new[] { new B(0, 1, 0, 0, 3) },
+                new long[] { 2, -1 }, new long[] { 2, 1 }, new long[] { 0, 3 }),
+        };
+        var isingWalk = WalkReadings[2];
+        var twoAtZero = FourthReadings[1];
+        TopReadings = new[]
+        {
+            ReadTop("Ising alone, ZZ 1, 2, −1, fields (1, −1, 0), arrows (1, 2, −1)", 3, ising, isingWalk.Fields, isingWalk.D,
+                generator7: isingWalk.Coefficients[3]),
+            ReadTop("two ZZ bonds at site 0, ZZ 2, −3, fields (1, 2, −1), arrows (1, 2, −1)", 3, twoAtZero.Bonds, twoAtZero.Fields, twoAtZero.D,
+                generator4: twoAtZero.Coefficients[2]),
+            ReadTop("three ZZ bonds end to end, ZZ 2, −1, 3, fields (2, −1, 1, 3), arrows (1, 2, −1, 2)", 4,
+                new[] { new B(0, 1, 0, 0, 2), new B(1, 2, 0, 0, -1), new B(2, 3, 0, 0, 3) }, new long[] { 2, -1, 1, 3 }, new long[] { 1, 2, -1, 2 }),
+            ReadTop("three ZZ bonds at site 0, ZZ 2, −1, 3, fields (2, −1, 1, 3), arrows (1, 2, −1, 2)", 4,
+                new[] { new B(0, 1, 0, 0, 2), new B(0, 2, 0, 0, -1), new B(0, 3, 0, 0, 3) }, new long[] { 2, -1, 1, 3 }, new long[] { 1, 2, -1, 2 }),
+            ReadTop("a ZZ bond with no site in common with two ZZ bonds at site 2", 5,
+                new[] { new B(0, 1, 0, 0, 2), new B(2, 3, 0, 0, -1), new B(2, 4, 0, 0, 3) }, new long[] { 2, -1, 1, 0, 3 }, new long[] { 1, 2, -1, 2, 1 }),
+            ReadTop("a ring of six with ZZ 1, −2, 3, 1, −1, 2", 6,
+                Enumerable.Range(0, 6).Select(l => new B(l, (l + 1) % 6, 0, 0, new long[] { 1, -2, 3, 1, -1, 2 }[l])).ToArray(),
+                new long[] { 2, -1, 0, 1, 3, -2 }, new long[] { 1, -1, 2, 1, -2, 1 }),
+        };
+        PowerReadings = Enumerable.Range(3, 9).Select(m => ReadPower(3, ising, new long[] { 1, -1, 2 }, new long[] { 1, 2, -1 }, m)).ToArray();
         FrameReadings = new[]
         {
             ReadFrame("the frame on hoppings 2 + i, 1 − i, 3, no fields, arrows (1, −2, 1)", complexLoop, new long[] { 0, 0, 0 }, new long[] { 1, -2, 1 }),
@@ -403,7 +507,13 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         && WalkReadings.All(x => x.Holds) && WalkReadings.All(x => !x.Walks.IsZero)
         && GraphReadings.All(x => x.Holds) && GraphReadings.All(x => !x.Walks.IsZero)
         && FourthReadings.All(x => x.Holds) && FourthReadings.All(x => !x.Predicted.IsZero)
-        && FrameReadings.All(x => x.Holds) && FrameReadings.Any(x => x.ImCubic.Values.Any(v => !v.IsZero));
+        && FrameReadings.All(x => x.Holds) && FrameReadings.Any(x => x.ImCubic.Values.Any(v => !v.IsZero))
+        && KroneckerReadings.All(x => x.Holds) && KroneckerReadings.Any(x => !x.Kronecker[6].IsZero)
+        && TopReadings.All(x => x.Holds) && TopReadings.Any(x => x.Generator7 is BigInteger g && !g.IsZero)
+        && TopReadings.Any(x => x.Generator4 is BigInteger g4 && !g4.IsZero)
+        && TopReadings.Any(x => !x.Terms.ThreeAtASite.IsZero) && TopReadings.Any(x => !x.Terms.EndToEnd.IsZero)
+        && TopReadings.Any(x => !x.Terms.Disjoint.IsZero)
+        && PowerReadings.All(x => x.Holds) && PowerReadings.Where(x => x.M % 4 is 0 or 3).All(x => !x.Top.IsZero);
     public int Speaking => Readings.Count(x => !x.Row.IsControl && !x.Law.IsZero);
     public int Silent => Readings.Count(x => !x.Row.IsControl && x.Law.IsZero);
     public int Controls => Readings.Count(x => x.Row.IsControl);
@@ -422,7 +532,10 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"with ZZ the generator's cubic part {(WalkReadings.All(x => x.Holds) ? "is" : "is NOT")} Theorem 5's sum over the walks on {WalkReadings.Count} readings, " +
         $"the closed form on any graph {(GraphReadings.All(x => x.Holds) ? "is" : "is NOT")} the walks' value on {GraphReadings.Count} graphs of two to five sites, " +
         $"its fourth-trace piece {(FourthReadings.All(x => x.Holds) ? "is" : "is NOT")} the generator's on {FourthReadings.Count} readings, " +
-        $"and the coherence orders' sixth moments {(FrameReadings.All(x => x.Holds) ? "are" : "are NOT")} the frame's on {FrameReadings.Count}.";
+        $"the coherence orders' sixth moments {(FrameReadings.All(x => x.Holds) ? "are" : "are NOT")} the frame's on {FrameReadings.Count}; " +
+        $"without hops the Kronecker sum's traces m = 1..9 {(KroneckerReadings.All(x => x.Holds) ? "are" : "are NOT")} the generator's on {KroneckerReadings.Count} graphs, " +
+        $"its part of top degree in the arrows {(TopReadings.All(x => x.Holds) ? "is" : "is NOT")} the form's on {TopReadings.Count} graphs of three to six sites, " +
+        $"and on {PowerReadings.Count} powers m = 3..11 the top part {(PowerReadings.All(x => x.Holds) ? "is" : "is NOT")} T(m, k), zero at m ≡ 1, 2 mod 4.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -467,6 +580,26 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     displayName: x.Label,
                     summary: $"coefficients in x of Tr((2L + c)⁴): {string.Join(", ", x.Coefficients)}; the quadratic one against 16 times the closed form, {x.Predicted}: " +
                              (x.Holds ? "equal, nothing odd in x" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in KroneckerReadings)
+                yield return new InspectableNode(
+                    displayName: "the Kronecker sum on " + x.Label,
+                    summary: $"Tr((2L + c)^m), m = 1..9, by the Kronecker sum: {string.Join(", ", x.Kronecker)}; " +
+                             (x.Holds ? "the generator's, every one" : "NOT the generator's") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in TopReadings)
+                yield return new InspectableNode(
+                    displayName: "the top part without hops on " + x.Label,
+                    summary: $"in Tr((2L + c)⁷) T(7, 3) gives {128 * x.Top7} against the form's {128 * x.Terms.Total}" +
+                             (x.Generator7 is BigInteger g7 ? $" and the generator's {g7}" : "") +
+                             $"; in Tr((2L + c)⁴) T(4, 2) gives {16 * x.Top4} against the form's {16 * x.Fourth}" +
+                             (x.Generator4 is BigInteger g4 ? $" and the generator's {g4}" : "") + ": " + (x.Holds ? "equal" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in PowerReadings)
+                yield return new InspectableNode(
+                    displayName: $"the Kronecker trace of power {x.M} by degree in the arrows",
+                    summary: $"coefficients in x: {string.Join(", ", x.Coefficients)}; degree {x.K} against 2^{x.M}·T({x.M}, {x.K}) = {BigInteger.Pow(2, x.M) * x.Top}: " +
+                             (x.Holds ? "equal, nothing above it" : "DIFFERENT") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)
                 yield return new InspectableNode(

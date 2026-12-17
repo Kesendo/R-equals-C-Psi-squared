@@ -41,7 +41,11 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       the ZZ star's and the triangle's closed forms; the form on any graph by the support of the walks (bonds, two
       bonds at a site, triangles, three ZZ bonds at a site or end to end, and 35 times a third-trace piece times a
       fourth-trace piece on clusters with no site in common) against the generator and the walks, and its pieces, the fourth
-      trace's part quadratic in the arrows and the third's linear in them, from the generator
+      trace's part quadratic in the arrows and the third's linear in them, from the generator; (vi) without hops the
+      Kronecker sum on the span of the products with given coherence sites and signs, entry by entry and as the traces
+      m = 1..9 against the generator, the generator's traces unchanged when one height changes sign, its part of top degree in the arrows T(m, k)
+      for m = 3..11 and against (v), the fourth trace's form and the third's pieces; Theorem 4's third map with Delta,
+      and (v)'s loop the only term even in Delta
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -344,6 +348,144 @@ def any_graph_form(gr, h, d, c=None, parts=False):
             if not set(S) & {a, b}:
                 out["disjoint"] += c["joint"] * x * y * 4 ** (N - 2 - len(S))
     return out if parts else sum(out.values())
+
+
+def _gmul(x, y):
+    return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def hop_free_traces(N, zz, h, s, d, m, mut=None):
+    """Theorem 5 (vi): Tr((L + c/2)^j), j = 0..m, on a graph without hops, by the Kronecker sum. On the span of the
+    products with |0><1| (xi_a = +1) or |1><0| (xi_a = -1) at the coherence sites a and I or Z elsewhere, L + c/2 is
+    -2i*sum h_a*xi_a plus, on each other site b, Lambda_b = [[s_b, -i*chi_b], [2*d_b - i*chi_b, -s_b]] on (I_b, Z_b),
+    columns the images, chi_b = 2*sum_a Delta_ab*xi_a; the traces of a sum of commuting terms on separate sites
+    combine binomially. Gaussian integers as pairs; s, d the heights and arrows (integers). mut: a deliberate error for
+    the controls ('csign', 'arrow', 'chalf', 'cflip'; 'transpose', Lambda_b transposed, which no trace can see)."""
+    D = {}
+    for (a, b), v in zz.items():
+        D[(a, b)] = D[(b, a)] = v
+    total = [(0, 0)] * (m + 1)
+    for assign in itertools.product(("P", 1, -1), repeat=N):
+        coh = [a for a in range(N) if assign[a] != "P"]
+        kap = (0, -2 * sum(h[a] * assign[a] for a in coh))
+        seq = [(1, 0)]
+        for _ in range(m):
+            seq.append(_gmul(seq[-1], kap))
+        for b in range(N):
+            if assign[b] != "P":
+                continue
+            c = (1 if mut == "chalf" else 2) * sum(D.get((a, b), 0) * assign[a] for a in coh)
+            c = -c if mut == "cflip" else c
+            w = d[b] if mut == "arrow" else 2 * d[b]
+            Mb = [[(s[b], 0), (0, c if mut == "csign" else -c)], [(w, -c), (-s[b], 0)]]
+            if mut == "transpose":
+                Mb = [[Mb[0][0], Mb[1][0]], [Mb[0][1], Mb[1][1]]]
+            tr, P = [(2, 0)], [[(1, 0), (0, 0)], [(0, 0), (1, 0)]]
+            for _ in range(m):
+                P = [[tuple(x + y for x, y in zip(_gmul(P[i][0], Mb[0][j]), _gmul(P[i][1], Mb[1][j]))) for j in range(2)]
+                     for i in range(2)]
+                tr.append((P[0][0][0] + P[1][1][0], P[0][0][1] + P[1][1][1]))
+            seq = [(sum(math.comb(j, i) * (seq[i][0] * tr[j - i][0] - seq[i][1] * tr[j - i][1]) for i in range(j + 1)),
+                    sum(math.comb(j, i) * (seq[i][0] * tr[j - i][1] + seq[i][1] * tr[j - i][0]) for i in range(j + 1)))
+                   for j in range(m + 1)]
+        total = [(x[0] + y[0], x[1] + y[1]) for x, y in zip(total, seq)]
+    return total
+
+
+def hop_free_arrow_parts(N, zz, h, s, d, m):
+    """Tr((L + c/2)^m) without hops at heights s and arrows x*d, split by the degree in x, through hop_free_traces."""
+    xs = list(range(-(m // 2) - 1, m - m // 2))
+    vals = []
+    for x in xs:
+        v = hop_free_traces(N, zz, h, s, [x * y for y in d], m)[m]
+        assert v[1] == 0
+        vals.append(Fraction(v[0]))
+    return T.solve([[Fraction(x) ** k for k in range(m + 1)] for x in xs], vals)
+
+
+def _compositions(r, sites):
+    if not sites:
+        if r == 0:
+            yield {}
+        return
+    for k in range(r + 1):
+        for tail in _compositions(r - k, sites[1:]):
+            yield {sites[0]: k, **tail}
+
+
+def hop_free_top(N, zz, h, d, m, mut=None):
+    """Theorem 5 (vi): the part of Tr((L + c/2)^m) of degree k = floor(m/2) in the arrows without hops,
+    T(m, k) = m!*(-2i)^(m-k)*2^(N+k)*sum_C E_xi[(sum_{a in C} h_a xi_a)^(m-2k) * sum_n prod_{b not in C} d_b^n_b *
+    (sum_{a in C} Delta_ab xi_a)^n_b/(2n_b)!], m - 2k fields (0 or 1), C the coherence sites, the rounds n_b >= 0
+    with sum k; zero when m - k is odd. (Inside, r is k and n is m - 2k.)"""
+    r = m // 2
+    n = m - 2 * r
+    D = {}
+    for (a, b), v in zz.items():
+        D[(a, b)] = D[(b, a)] = v
+    acc = Fraction(0)
+    for size in range(N + 1):
+        for S in itertools.combinations(range(N), size):
+            pop = [b for b in range(N) if b not in S]
+            inner = Fraction(0)
+            for sg in itertools.product((1, -1), repeat=size):
+                sgn = dict(zip(S, sg))
+                f = sum(h[a] * sgn[a] for a in S) ** n
+                if f == 0:
+                    continue
+                cs = {b: sum(D.get((a, b), 0) * sgn[a] for a in S) for b in pop}
+                for k in _compositions(r, pop):
+                    term = Fraction(f)
+                    for b, kb in k.items():
+                        if kb:
+                            term *= Fraction((d[b] * cs[b]) ** kb, 1 if mut == "nofact" else math.factorial(2 * kb))
+                    inner += term
+            acc += inner / 2 ** size
+    if (r + n) % 2:
+        assert acc == 0
+        return Fraction(0)
+    return math.factorial(m) * 2 ** (N + 2 * r + n) * (-1) ** ((r + n) // 2) * acc
+
+
+def hop_free_cells(N, zz, h, s, d, mut=None):
+    """Entry by entry: the generator 2L + c on the span of the products with given coherence sites and signs is
+    2*(-2i*sum h_a*xi_a + sum_b Lambda_b) in that basis and keeps the span. Returns (holds, number of spans read).
+    mut='transpose' puts Lambda_b transposed in the prediction (the arrow from Z to I), which every trace accepts."""
+    gen = g.generator(N, with_fields(N, {}, zz, h), [2 * x for x in s], [2 * x for x in d])
+    D = {}
+    for (a, b), v in zz.items():
+        D[(a, b)] = D[(b, a)] = v
+    one = {"P0": np.eye(2), "P1": np.diag([1.0, -1.0]), 1: np.array([[0, 1], [0, 0]]), -1: np.array([[0, 0], [1, 0]])}
+    read = 0
+    for assign in itertools.product(("P", 1, -1), repeat=N):
+        coh = [a for a in range(N) if assign[a] != "P"]
+        pop = [b for b in range(N) if assign[b] == "P"]
+        basis = []
+        for bits in itertools.product((0, 1), repeat=len(pop)):
+            lab = dict(zip(pop, bits))
+            op = np.eye(1)
+            for q in range(N):
+                op = np.kron(op, one[f"P{lab[q]}"] if q in lab else one[assign[q]])
+            basis.append(op.astype(complex))
+        k = len(basis)
+        got = np.zeros((k, k), dtype=complex)
+        for j, B in enumerate(basis):
+            img = (gen @ B.reshape(-1)).reshape(B.shape)
+            coef = [np.vdot(Bi, img) / 2 ** len(pop) for Bi in basis]
+            if not np.array_equal(img, sum(cf * Bi for cf, Bi in zip(coef, basis))):
+                return False, read
+            got[:, j] = coef
+        want = 2 * (-2j * sum(h[a] * assign[a] for a in coh)) * np.eye(k, dtype=complex)
+        for i, b in enumerate(pop):
+            c = 2 * sum(D.get((a, b), 0) * assign[a] for a in coh)
+            Mb = np.array([[s[b], -1j * c], [2 * d[b] - 1j * c, -s[b]]])
+            if mut == "transpose":
+                Mb = Mb.T
+            want = want + 2 * np.kron(np.kron(np.eye(2 ** i), Mb), np.eye(2 ** (len(pop) - i - 1)))
+        if not np.array_equal(got, want):
+            return False, read
+        read += 1
+    return True, read
 
 
 def centred_trace(n, hop, zz, gd, gu, m, scale=1):
@@ -1155,6 +1297,146 @@ def main():
           "with fields it is the sum over bonds and two ZZ bonds at a site; the third trace's part linear in the arrows on a "
           "bond is -96*Delta*(h_a*d_b + h_b*d_a) at four points, one of them with and without a hop", fourth_ok and third_ok,
           f"fourth {[q for _, _, q in rows_q4]}")
+
+    # (Z5) Theorem 5 (vi): without hops, the Kronecker sum; its random rows drawn from a seed of their own
+    kr = random.Random(seed + 4)
+
+    def hop_free_graph(n, p):
+        return {e: kr.choice([-3, -2, -1, 1, 2, 3]) for e in itertools.combinations(range(n), 2) if kr.random() < p}
+    cells_ok, cells_read = True, 0
+    for n in (2, 3, 4):
+        for _ in range(2):
+            zz = hop_free_graph(n, 0.9)
+            h, S, D = ([kr.randint(-3, 3) for _ in range(n)] for _ in range(3))
+            ok_, read_ = hop_free_cells(n, zz, h, S, D)
+            cells_ok &= ok_
+            cells_read += read_
+    traces_ok, traces_read = True, 0
+    for n, count in ((2, 4), (3, 4), (4, 3)):
+        for _ in range(count):
+            zz = hop_free_graph(n, 0.8)
+            h, S, D = ([kr.randint(-3, 3) for _ in range(n)] for _ in range(3))
+            H = with_fields(n, {}, zz, h)
+            kt = hop_free_traces(n, zz, h, S, D, 9)
+            for m in range(1, 10):
+                traces_ok &= kt[m][1] == 0 and Fraction(kt[m][0]) == field_trace(n, H, [x + y for x, y in zip(S, D)],
+                                                                                [x - y for x, y in zip(S, D)], m)
+                traces_read += 1
+    zz5 = hop_free_graph(5, 0.7)
+    h5, S5, D5 = ([kr.randint(-2, 2) for _ in range(5)] for _ in range(3))
+    t5 = field_trace(5, with_fields(5, {}, zz5, h5), [x + y for x, y in zip(S5, D5)], [x - y for x, y in zip(S5, D5)], 7)
+    traces_ok &= hop_free_traces(5, zz5, h5, S5, D5, 7)[7] == (int(t5), 0) and t5.denominator == 1
+    zc, hc, Sc, Dc = {(0, 1): 2, (1, 2): -1, (0, 2): 3}, [1, -2, 2], [1, 2, -1], [2, -1, 3]
+    tc = field_trace(3, with_fields(3, {}, zc, hc), [x + y for x, y in zip(Sc, Dc)], [x - y for x, y in zip(Sc, Dc)], 7)
+    missed = {mt: hop_free_traces(3, zc, hc, Sc, Dc, 7, mt)[7] != (int(tc), 0) for mt in ("csign", "arrow", "chalf", "cflip")}
+    relabelled = hop_free_traces(3, zc, [-x for x in hc], Sc, Dc, 7, "cflip")[7] == (int(tc), 0)
+    transposed = hop_free_traces(3, zc, hc, Sc, Dc, 9, "transpose") == hop_free_traces(3, zc, hc, Sc, Dc, 9) and \
+        not hop_free_cells(3, zc, hc, Sc, Dc, "transpose")[0]
+    check("(Z5) Theorem 5 (vi): without hops, on the span of the products with given coherence sites and signs, 2L + c is "
+          "2*(-2i*sum h_a*xi_a + sum_b Lambda_b) entry by entry and keeps the span, at N = 2, 3, 4, and on a triangle Lambda_b "
+          "transposed, which meets every trace m = 1..9, misses; Tr((L + c/2)^m) by this Kronecker sum is the generator's for m = 1..9 at "
+          "N = 2, 3, 4 and m = 7 at N = 5; on a triangle at m = 7 chi_b's sign in one entry, d for 2d, chi_b without its 2 and "
+          "chi_b's sign everywhere (Delta -> -Delta) each miss, and chi_b's sign everywhere with the fields reversed meets "
+          "(the relabelling xi -> -xi)",
+          cells_ok and traces_ok and all(missed.values()) and relabelled and transposed,
+          f"{cells_read} spans, {traces_read + 1} traces")
+    even_ok, even_rows = True, 0
+    for n in (2, 3, 4):
+        zz = hop_free_graph(n, 0.8)
+        h, S, D = ([kr.randint(-3, 3) for _ in range(n)] for _ in range(3))
+        S = [x or 1 for x in S]
+        H = with_fields(n, {}, zz, h)
+
+        def gen_traces(heights):
+            return [field_trace(n, H, [x + y for x, y in zip(heights, D)], [x - y for x, y in zip(heights, D)], m)
+                    for m in range(1, 10)]
+        base_t = gen_traces(S)
+        for l in range(n):
+            even_ok &= gen_traces([-x if q == l else x for q, x in enumerate(S)]) == base_t
+            even_rows += 1
+    hop3 = {(0, 1): 1 + 2j, (1, 2): 2 - 1j, (0, 2): 1 + 1j}
+    H5 = with_fields(3, hop3, {(0, 1): 2}, [1, 0, -1])
+    S5, D5h = [2, 3, 1], [1, -1, 2]
+    S5f = [-2, 3, 1]
+    hop_moves = field_trace(3, H5, [x + y for x, y in zip(S5, D5h)], [x - y for x, y in zip(S5, D5h)], 5) != \
+        field_trace(3, H5, [x + y for x, y in zip(S5f, D5h)], [x - y for x, y in zip(S5f, D5h)], 5)
+    check("(Z5) Theorem 5 (vi): without hops the generator's traces m = 1..9 are unchanged when one site's height changes "
+          "sign, at one rate point on one graph at each of N = 2, 3, 4 (Theorem A's part s_l*d_j zero there); on a triangle "
+          "with hops the fifth trace changes",
+          even_ok and hop_moves, f"{even_rows} heights turned")
+    top_ok, nonzero_tops = True, {}
+    for n in (3, 4):
+        for _ in range(2):
+            zz = hop_free_graph(n, 0.7)
+            h, S, D = ([kr.randint(-3, 3) for _ in range(n)] for _ in range(3))
+            for m in range(3, 12):
+                parts = hop_free_arrow_parts(n, zz, h, S, D, m)
+                r = m // 2
+                top_ok &= all(x == 0 for x in parts[r + 1:]) and parts[r] == hop_free_top(n, zz, h, D, m)
+                top_ok &= parts[r] == 0 if m % 4 in (1, 2) else True
+                nonzero_tops[m] = nonzero_tops.get(m, 0) + (parts[r] != 0)
+    top_ok &= all(nonzero_tops[m] for m in nonzero_tops if m % 4 in (0, 3))
+    check("(Z5) Theorem 5 (vi): for m = 3..11, without hops, the Kronecker trace has no part above degree floor(m/2) in the "
+          "arrows, its part of that degree is T(m, k), and it is zero at m = 1, 2 mod 4", top_ok, f"tops not zero, by m: {nonzero_tops}")
+    form_ok, seen_vi = True, dict(bond=0, two=0, three=0, ends=0, disjoint=0)
+    hop_free_rows = [(4, {(0, 1): 2, (0, 2): -1, (0, 3): 3}, [2, -1, 1, 3], [1, 2, -1, 2]),
+                     (4, {(0, 1): 2, (1, 2): -1, (2, 3): 3}, [2, -1, 1, 3], [1, 2, -1, 2]),
+                     (5, {(0, 1): 2, (2, 3): -1, (2, 4): 3}, [2, -1, 1, 0, 3], [1, 2, -1, 2, 1])]
+    for n in (3, 4, 5, 6):
+        for _ in range(6 if n < 6 else 3):
+            hop_free_rows.append((n, hop_free_graph(n, 0.6), [kr.randint(-3, 3) for _ in range(n)], [kr.randint(-3, 3) for _ in range(n)]))
+    for n, zz, h, D in hop_free_rows:
+        gr = Bonds(n, {}, zz)
+        T7, T4, T3 = hop_free_top(n, zz, h, D, 7), hop_free_top(n, zz, h, D, 4), hop_free_top(n, zz, h, D, 3)
+        form_ok &= T7 == any_graph_form(gr, h, D) and T4 == fourth_form(gr, D) and \
+            T3 == sum(4 ** (n - 2) * third_piece(gr, h, D, a, b) for a, b in gr.bonds)
+        for k, v in any_graph_form(gr, h, D, parts=True).items():
+            if k in seen_vi:
+                seen_vi[k] += v != 0
+        rows_v.append(("Kronecker", gr, h, D, T7))
+        rows_q4.append((gr, D, T4))
+    nofact = hop_free_top(4, {(0, 1): 2, (1, 2): -1, (2, 3): 3, (0, 2): 1}, [1, -1, 2, 0], [1, 2, -1, 3], 7, "nofact")
+    form_ok &= nofact != any_graph_form(Bonds(4, {}, {(0, 1): 2, (1, 2): -1, (2, 3): 3, (0, 2): 1}), [1, -1, 2, 0], [1, 2, -1, 3])
+    check("(Z5) Theorem 5 (vi): T(7, 3), T(4, 2) and T(3, 1) are (v)'s form, the fourth trace's form and the third trace's "
+          "pieces without hops, on three ZZ bonds at a site, three end to end, a bond with no site in common with two ZZ bonds "
+          "at a site, and twenty-one random graphs of three to six sites, each of (v)'s five terms without hops not zero on "
+          "some row; without its 1/(2n)! T(7, 3) misses", form_ok and all(seen_vi.values()), f"rows by term {seen_vi}")
+    # Delta: Theorem 4's third map, and the loop the only term of (v) even in Delta
+    map_ok, map_rows = True, 0
+    for n in (3, 4):
+        for _ in range(3):
+            hp = {e: complex(kr.randint(-2, 2), kr.randint(-2, 2)) for e in itertools.combinations(range(n), 2) if kr.random() < 0.5}
+            zz = hop_free_graph(n, 0.6)
+            h, S, D = ([kr.randint(-2, 2) for _ in range(n)] for _ in range(3))
+            gd, gu = [x + y for x, y in zip(S, D)], [x - y for x, y in zip(S, D)]
+            for m in (5, 7):
+                map_ok &= field_trace(n, with_fields(n, hp, zz, h), gd, gu, m) == field_trace(
+                    n, with_fields(n, {e: -t.conjugate() for e, t in hp.items()}, {e: -v for e, v in zz.items()}, [-x for x in h]), gd, gu, m)
+                map_rows += 1
+    hp3, zz3, h3, D3, S3 = {(0, 1): 1 + 2j, (1, 2): 2 - 1j, (0, 2): 1 + 1j}, {(0, 1): 2, (1, 2): -1, (0, 2): 3}, [1, -2, 2], [2, -1, 3], [1, 2, -1]
+    gd3, gu3 = [x + y for x, y in zip(S3, D3)], [x - y for x, y in zip(S3, D3)]
+    base = field_trace(3, with_fields(3, hp3, zz3, h3), gd3, gu3, 7)
+    wrong = [field_trace(3, with_fields(3, hp, zz, hh), gd3, gu3, 7) != base for hp, zz, hh in (
+        (hp3, {e: -v for e, v in zz3.items()}, h3), ({e: -t.conjugate() for e, t in hp3.items()}, zz3, [-x for x in h3]),
+        ({e: t.conjugate() for e, t in hp3.items()}, {e: -v for e, v in zz3.items()}, [-x for x in h3]))]
+    parity_ok, loops = True, 0
+    pendant = (4, {(0, 1): 1 + 1j, (1, 2): 2 - 1j, (0, 2): 1j, (2, 3): 1}, {(0, 1): 2, (1, 2): -1, (0, 2): 1, (2, 3): 3},
+               [1, -1, 2, 1], [2, 1, -1, 1], [3, 1, 2, 2])
+    for n, hp_, zz_, h_, D_, S_ in ((3, hp3, zz3, h3, D3, S3), pendant):
+        cubic = {sgn: arrow_degrees(n, with_fields(n, hp_, {e: sgn * v for e, v in zz_.items()}, h_), S_, D_, 7)[3] for sgn in (1, -1)}
+        pf = any_graph_form(Bonds(n, hp_, zz_), h_, D_, parts=True)
+        parity_ok &= pf["loop"] != 0 and (cubic[1] + cubic[-1]) / 2 == pf["loop"] and (cubic[1] - cubic[-1]) / 2 == sum(
+            v for k, v in pf.items() if k != "loop")
+    for _, gr, h, D, _v in rows_v:
+        flipped = Bonds(gr.N, {e: t for e, t in gr.t.items() if e[0] < e[1]}, {e: -v for e, v in gr.D.items() if e[0] < e[1]})
+        p1, p2 = any_graph_form(gr, h, D, parts=True), any_graph_form(flipped, h, D, parts=True)
+        parity_ok &= all(p2[k] == (p1[k] if k == "loop" else -p1[k]) for k in p1)
+        loops += p1["loop"] != 0
+    check("(Z5) Theorem 5 and Theorem 4's third map: the traces at (t, Delta, h) and (-conj t, -Delta, -h) are equal at the "
+          "fifth and seventh, and (t, -Delta, h), (-conj t, Delta, -h), (conj t, -Delta, -h) miss; (v)'s loop is even in "
+          "Delta and its other terms odd, on every row of (v) (the form's own monomials), and on a triangle and on a triangle "
+          "with a pendant site, with hops, ZZ and fields, the even part in Delta of the generator's cubic part is the loop", map_ok and all(wrong) and parity_ok and loops >= 10,
+          f"{map_rows} traces, {loops} rows with a loop")
 
     # (V) every constant moved by one is noticed
     unnoticed = []

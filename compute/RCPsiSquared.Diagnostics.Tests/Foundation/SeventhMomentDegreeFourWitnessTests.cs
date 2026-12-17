@@ -368,6 +368,100 @@ public class SeventhMomentDegreeFourWitnessTests
             W.FourthReadings[1].Predicted);
     }
 
+    /// <summary>Theorem 5 (vi): without hops the Kronecker sum gives Tr((2L + c)^m) for m = 1..9 exactly as the generator does,
+    /// the seventh not zero on some reading.</summary>
+    [Fact]
+    public void HopFree_KroneckerSum_IsTheGenerator()
+    {
+        Assert.All(W.KroneckerReadings, x => Assert.True(x.Holds,
+            $"{x.Label}: generator {string.Join(", ", x.Generator)}, Kronecker {string.Join(", ", x.Kronecker)}"));
+        Assert.Contains(W.KroneckerReadings, x => !x.Kronecker[6].IsZero);
+    }
+
+    /// <summary>Theorem 5 (vi): T(7, 3) and T(4, 2) are (v)'s form and the fourth trace's form without hops, and the generator's
+    /// where read; three ZZ bonds at a site, end to end and clusters with no site in common each not zero on some row.</summary>
+    [Fact]
+    public void HopFree_TopPart_IsTheFormAndTheGenerator()
+    {
+        Assert.All(W.TopReadings, x => Assert.True(x.Holds,
+            $"{x.Label}: T(7,3) {x.Top7}, form {x.Terms.Total}, gen {x.Generator7}; T(4,2) {x.Top4}, form {x.Fourth}, gen {x.Generator4}"));
+        Assert.Contains(W.TopReadings, x => x.Generator7 is BigInteger g && !g.IsZero);
+        Assert.Contains(W.TopReadings, x => x.Generator4 is BigInteger g && !g.IsZero);
+        Assert.Contains(W.TopReadings, x => !x.Terms.ThreeAtASite.IsZero);
+        Assert.Contains(W.TopReadings, x => !x.Terms.EndToEnd.IsZero);
+        Assert.Contains(W.TopReadings, x => !x.Terms.Disjoint.IsZero);
+    }
+
+    /// <summary>Theorem 5 (vi): the constants of (v) without hops as Taylor coefficients, one term alone at a time: three ZZ bonds
+    /// at a site, the part odd in each of the three partners' arrows (the mean over their eight sign patterns, each weighted by
+    /// its signs), 1290240·h·ΔΔΔ·δδδ at N = 4; one bond, 3584·Δ³·h_a·δ_b³ at N = 2; the fourth trace on one bond, −64·Δ²·δ_b².</summary>
+    [Fact]
+    public void HopFree_TopPart_GivesTheConstants()
+    {
+        var star = new[] { new B(0, 1, 0, 0, 2), new B(0, 2, 0, 0, -1), new B(0, 3, 0, 0, 3) };
+        BigInteger odd = 0;
+        foreach (var e in new[] { 1, -1 }.SelectMany(e1 => new[] { 1, -1 }.SelectMany(e2 => new[] { 1, -1 }.Select(e3 => (e1, e2, e3)))))
+            odd += e.e1 * e.e2 * e.e3 * SeventhMomentDegreeFourClaim.HopFreeArrowTop(4, star, new long[] { 1, 0, 0, 0 },
+                new long[] { 0, e.e1 * 1, e.e2 * 2, e.e3 * -1 }, 7);
+        Assert.Equal(8 * 1290240 * (BigInteger)1 * 2 * -1 * 3 * 1 * 2 * -1, odd);
+        var bond = new[] { new B(0, 1, 0, 0, 3) };
+        Assert.Equal(3584 * (BigInteger)27 * 2 * 8,
+            SeventhMomentDegreeFourClaim.HopFreeArrowTop(2, bond, new long[] { 2, 0 }, new long[] { 0, 2 }, 7));
+        Assert.Equal(-64 * (BigInteger)9 * 4,
+            SeventhMomentDegreeFourClaim.HopFreeArrowTop(2, bond, new long[] { 0, 0 }, new long[] { 0, 2 }, 4));
+    }
+
+    /// <summary>Theorem 5 (vi): for m = 3..11 the Kronecker trace has no part above degree ⌊m/2⌋ in the arrows, the top one is
+    /// T(m, k), zero at m ≡ 1, 2 mod 4 and not zero at m ≡ 0, 3.</summary>
+    [Fact]
+    public void HopFree_EveryPower_HasTheTopPart()
+    {
+        Assert.All(W.PowerReadings, x => Assert.True(x.Holds, $"m = {x.M}: {string.Join(", ", x.Coefficients)} against {x.Top}"));
+        Assert.All(W.PowerReadings.Where(x => x.M % 4 is 0 or 3), x => Assert.False(x.Top.IsZero, $"m = {x.M}"));
+        Assert.All(W.PowerReadings.Where(x => x.M % 4 is 1 or 2), x => Assert.True(x.Coefficients[x.K].IsZero, $"m = {x.M}"));
+    }
+
+    /// <summary>ZZ reversed alone (Δ → −Δ) gives a Kronecker trace that misses the generator's: with fields it is no symmetry. ZZ and
+    /// fields reversed together meet it, but that is the relabelling ξ ↦ −ξ of the sum, true of the Kronecker sum by itself; the
+    /// third map on the generator, with hops, is the proof's gate's.</summary>
+    [Fact]
+    public void HopFree_DeltaReversed_MissesUnlessTheFieldsTurnToo()
+    {
+        var x = W.KroneckerReadings[0];
+        var flipped = x.Bonds.Select(b => b with { Delta = -b.Delta }).ToArray();
+        Assert.NotEqual(x.Generator[6], SeventhMomentDegreeFourClaim.HopFreeTrace(3, flipped, x.Fields, x.Cool, x.Heat, 7));
+        Assert.Equal(x.Generator[6], SeventhMomentDegreeFourClaim.HopFreeTrace(3, flipped, x.Fields.Select(h => -h).ToArray(), x.Cool, x.Heat, 7));
+    }
+
+    /// <summary>Theorem 5 (v)'s form, its own monomials: on every graph reading, with every Δ reversed, the loop term stays and every
+    /// other term changes sign (three ZZ letters, one or none); the loop not zero on some reading. The generator's side is the
+    /// proof's gate's.</summary>
+    [Fact]
+    public void AnyGraph_TheLoopIsTheOnlyTermEvenInDelta()
+    {
+        foreach (var x in W.GraphReadings)
+        {
+            var flipped = x.Bonds.Select(b => b with { Delta = -b.Delta }).ToArray();
+            var t = SeventhMomentDegreeFourClaim.AnyGraphCubicTerms(x.N, flipped, x.Fields, x.D);
+            Assert.Equal(x.Terms.Triangles, t.Triangles);
+            Assert.Equal(-x.Terms.Bonds, t.Bonds);
+            Assert.Equal(-x.Terms.TwoBonds, t.TwoBonds);
+            Assert.Equal(-x.Terms.ThreeAtASite, t.ThreeAtASite);
+            Assert.Equal(-x.Terms.EndToEnd, t.EndToEnd);
+            Assert.Equal(-x.Terms.Disjoint, t.Disjoint);
+        }
+        Assert.Contains(W.GraphReadings, x => !x.Terms.Triangles.IsZero);
+    }
+
+    [Fact]
+    public void HopFree_RefusesAHop()
+    {
+        Assert.Throws<System.ArgumentException>(() => SeventhMomentDegreeFourClaim.HopFreeTrace(2, new[] { new B(0, 1, 1, 0, 2) },
+            new long[] { 1, 0 }, new long[] { 1, 1 }, new long[] { 0, 0 }, 7));
+        Assert.Throws<System.ArgumentException>(() => SeventhMomentDegreeFourClaim.HopFreeArrowTop(2, new[] { new B(0, 1, 0, 1, 2) },
+            new long[] { 1, 0 }, new long[] { 1, 1 }, 7));
+    }
+
     [Fact]
     public void BadInput_Throws()
     {

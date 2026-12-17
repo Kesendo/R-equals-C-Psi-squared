@@ -7103,10 +7103,13 @@ the rates, beside parts of odd degree and a changed part of degree two; with ZZ,
 is a sum over walks on the classes of the sites, I, Z and a coherence letter X or Y (that proof's Theorem 5), and on the
 triangle the fields then enter it one by one, not through their mean alone; on any graph its closed form sums the walks
 by the bonds they touch: a bond, two bonds at a site, a triangle, three ZZ bonds at a site or end to end, and 35 times a
-piece of the third trace times a piece of the fourth on clusters with no site in common. Gate:
+piece of the third trace times a piece of the fourth on clusters with no site in common; without hops every centred trace
+is closed by the Kronecker sum of [the sodium pages](../experiments/nmr/THE_SODIUM_CHAIN_ISING.md#the-ising-coupling-one-2--2-for-each-bit)
+with the arrow of [their unequal rates](../experiments/nmr/THE_SODIUM_CHAIN_UNEQUAL_RATES.md#unequal-up-and-down-rates), one 2 × 2 for
+each site in a population letter, a second route to that form without hops. Gate:
 [`simulations/seventh_moment_degree_four.py`](../simulations/seventh_moment_degree_four.py). Typed: SeventhMomentDegreeFourClaim, live at
 `inspect --root seventhfour` (the part of degree four as the words with four rate letters at N = 3 and 4, the whole
-trace against the closed forms together, Theorem 4's field readings, Theorem 5's walks and its closed form on any graph), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
+trace against the closed forms together, Theorem 4's field readings, Theorem 5's walks, its closed form on any graph and, without hops, the Kronecker sum), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
 verdict from the rates against the odd traces and the characteristic polynomial).
 
 Dephasing in the XY plane beside the damping keeps the exchange criterion, and on a bipartite graph at

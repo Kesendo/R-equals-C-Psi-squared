@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// cubic in the arrows (<see cref="FieldCubicCoefficient"/>).
 ///
 /// <para>The setting of <see cref="FluxAreaFifthMomentClaim"/>: N qubits, H = Σ_bonds J(X_aX_b + Y_aY_b) +
-/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields (except Theorems 4 and 5, <see cref="FieldCubicCoefficient"/>, <see cref="ClassWalkCubic"/>, <see cref="AnyGraphCubic"/>), no dephasing,
+/// D(X_aY_b − Y_aX_b) + Δ·Z_aZ_b, cooling σ⁻ at γ↓_l and heating σ⁺ at γ↑_l on site l, no fields (except Theorems 4 and 5, <see cref="FieldCubicCoefficient"/>, <see cref="ClassWalkCubic"/>, <see cref="AnyGraphCubic"/>, <see cref="HopFreeTrace"/>), no dephasing,
 /// c = Σ_l (γ↓_l + γ↑_l), t_ab = J + iD the amplitude of the hop a → b, s_l = (γ↓_l + γ↑_l)/2 the height of site l,
 /// ω_ab = γ↓_a·γ↑_b − γ↓_b·γ↑_a. The part of Tr((L + c/2)⁷) of degree four in the rates is</para>
 ///
@@ -339,6 +339,154 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
         return total;
     }
 
+    /// <summary>Theorem 5 (vi): on a graph without hops, Tr((2L + c)^m) = 2^m·Tr((L + c/2)^m) by the Kronecker sum, no generator.
+    /// On the span of the products with |0⟩⟨1| (ξ_a = +1) or |1⟩⟨0| (ξ_a = −1) at the sites a of a set 𝒞 and I or Z at every
+    /// other site, 2L + c is −4i·Σ_{a∈𝒞} h_a·ξ_a plus, on each other site b, 2Λ_b = [[γ↓_b + γ↑_b, −2i·χ_b], [2(γ↓_b − γ↑_b) − 2i·χ_b,
+    /// −(γ↓_b + γ↑_b)]] on its letters I and Z (columns the images), χ_b = 2·Σ_{a∈𝒞} Δ_ab·ξ_a; commuting terms on separate
+    /// sites, so the traces of the powers combine binomially. Throws on a bond with a hop.</summary>
+    public static BigInteger HopFreeTrace(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> cool,
+        IReadOnlyList<long> heat, int m)
+    {
+        var dz = HopFreeCouplings(n, bonds, fields);
+        CheckRates(n, cool, heat);
+        if (m < 0 || m > 40) throw new ArgumentOutOfRangeException(nameof(m), m, "0..40");
+        var binom = new BigInteger[m + 1, m + 1];
+        for (int j = 0; j <= m; j++)
+        {
+            binom[j, 0] = binom[j, j] = 1;
+            for (int i = 1; i < j; i++) binom[j, i] = binom[j - 1, i - 1] + binom[j - 1, i];
+        }
+        var total = GaussianInteger.Zero;
+        foreach (var code in Assignments(n))
+        {
+            BigInteger phase = 0;
+            for (int a = 0; a < n; a++) if (code[a] != 0) phase += fields[a] * code[a];
+            var kappa = new GaussianInteger(0, -4 * phase);
+            var seq = new GaussianInteger[m + 1];
+            seq[0] = GaussianInteger.One;
+            for (int j = 1; j <= m; j++) seq[j] = seq[j - 1] * kappa;
+            for (int b = 0; b < n; b++)
+            {
+                if (code[b] != 0) continue;
+                BigInteger shift = 0;
+                for (int a = 0; a < n; a++) if (code[a] != 0) shift += dz[a, b] * code[a];
+                var off = new GaussianInteger(0, -4 * shift);
+                var s = new GaussianInteger(cool[b] + heat[b], 0);
+                var arrow = new GaussianInteger(2 * (cool[b] - heat[b]), 0);
+                var mb = new[,] { { s, off }, { arrow + off, -s } };
+                var tr = new GaussianInteger[m + 1];
+                var p = new[,] { { GaussianInteger.One, GaussianInteger.Zero }, { GaussianInteger.Zero, GaussianInteger.One } };
+                tr[0] = 2;
+                for (int j = 1; j <= m; j++)
+                {
+                    p = new[,]
+                    {
+                        { p[0, 0] * mb[0, 0] + p[0, 1] * mb[1, 0], p[0, 0] * mb[0, 1] + p[0, 1] * mb[1, 1] },
+                        { p[1, 0] * mb[0, 0] + p[1, 1] * mb[1, 0], p[1, 0] * mb[0, 1] + p[1, 1] * mb[1, 1] },
+                    };
+                    tr[j] = p[0, 0] + p[1, 1];
+                }
+                var next = new GaussianInteger[m + 1];
+                for (int j = 0; j <= m; j++)
+                {
+                    var x = GaussianInteger.Zero;
+                    for (int i = 0; i <= j; i++) x += new GaussianInteger(binom[j, i], 0) * seq[i] * tr[j - i];
+                    next[j] = x;
+                }
+                seq = next;
+            }
+            total += seq[m];
+        }
+        if (!total.Im.IsZero) throw new InvalidOperationException("Tr((2L + c)^m) not real");
+        return total.Re;
+    }
+
+    /// <summary>Theorem 5 (vi): T(m, k), the part of Tr((L + c/2)^m) of degree k = ⌊m/2⌋ in the arrows on a graph without hops,
+    /// m!·(−2i)^(m−k)·2^(N+k)·Σ_𝒞 E_ξ[(Σ_{a∈𝒞} h_a·ξ_a)^(m−2k)·Σ_n Π_{b∉𝒞} δ_b^(n_b)·(Σ_{a∈𝒞} Δ_ab·ξ_a)^(n_b)/(2n_b)!], m − 2k fields
+    /// (0 or 1), E_ξ the mean over the signs, the rounds n_b ≥ 0 with Σ n_b = k; zero when m − k is odd (m ≡ 1, 2 mod 4).
+    /// In the code r is k and nf is m − 2k. At m = 7 it is
+    /// <see cref="AnyGraphCubicTerms"/>' total without hops, at m = 4 <see cref="FourthArrowQuadratic"/>. Throws on a bond with a hop.</summary>
+    public static BigInteger HopFreeArrowTop(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields, IReadOnlyList<long> arrows, int m)
+    {
+        var dz = HopFreeCouplings(n, bonds, fields);
+        if (arrows is null) throw new ArgumentNullException(nameof(arrows));
+        if (arrows.Count != n) throw new ArgumentException($"{n} arrows expected", nameof(arrows));
+        if (m < 1 || m > 40) throw new ArgumentOutOfRangeException(nameof(m), m, "1..40");
+        int r = m / 2, nf = m - 2 * r;
+        if ((r + nf) % 2 == 1) return BigInteger.Zero;
+        var fact = new BigInteger[m + 1];
+        fact[0] = 1;
+        for (int j = 1; j <= m; j++) fact[j] = fact[j - 1] * j;
+        BigInteger sum = 0;
+        foreach (var code in Assignments(n))
+        {
+            BigInteger f = 1;
+            if (nf == 1)
+            {
+                f = 0;
+                for (int a = 0; a < n; a++) if (code[a] != 0) f += fields[a] * code[a];
+                if (f.IsZero) continue;
+            }
+            var pop = Enumerable.Range(0, n).Where(b => code[b] == 0).ToArray();
+            var x = pop.Select(b =>
+            {
+                BigInteger c = 0;
+                for (int a = 0; a < n; a++) if (code[a] != 0) c += dz[a, b] * code[a];
+                return arrows[b] * c;
+            }).ToArray();
+            // Σ over the rounds n_b with Σ n_b = r of Π x_b^(n_b) · m!/Π (2n_b)!
+            BigInteger Walk(int i, int left, BigInteger prod, BigInteger den)
+            {
+                if (i == pop.Length) return left == 0 ? prod * (fact[m] / den) : BigInteger.Zero;
+                BigInteger acc = 0, pw = 1;
+                for (int k = 0; k <= left; k++)
+                {
+                    acc += Walk(i + 1, left - k, prod * pw, den * fact[2 * k]);
+                    pw *= x[i];
+                }
+                return acc;
+            }
+            sum += BigInteger.Pow(2, pop.Length) * f * Walk(0, r, 1, 1);
+        }
+        var sign = ((r + nf) / 2) % 2 == 0 ? 1 : -1;
+        return sign * BigInteger.Pow(4, (r + nf) / 2) * BigInteger.Pow(2, r) * sum;
+    }
+
+    /// <summary>Each site in a population letter (0) or a coherence letter with its sign (+1, −1): the 3^N sets of cells.</summary>
+    private static IEnumerable<int[]> Assignments(int n)
+    {
+        var code = new int[n];
+        long count = 1;
+        for (int l = 0; l < n; l++) count *= 3;
+        for (long k = 0; k < count; k++)
+        {
+            long x = k;
+            for (int l = 0; l < n; l++)
+            {
+                code[l] = (int)(x % 3) switch { 0 => 0, 1 => 1, _ => -1 };
+                x /= 3;
+            }
+            yield return code;
+        }
+    }
+
+    private static BigInteger[,] HopFreeCouplings(int n, IReadOnlyList<Bond> bonds, IReadOnlyList<long> fields)
+    {
+        if (bonds is null) throw new ArgumentNullException(nameof(bonds));
+        if (fields is null) throw new ArgumentNullException(nameof(fields));
+        if (n < 1 || n > 12) throw new ArgumentOutOfRangeException(nameof(n), n, "1..12 sites (3^N sets of cells)");
+        if (fields.Count != n) throw new ArgumentException($"{n} fields expected", nameof(fields));
+        if (bonds.Any(b => b.J != 0 || b.D != 0))
+            throw new ArgumentException("the Kronecker sum needs a graph without hops: a hop moves a coherence letter between sites", nameof(bonds));
+        var dz = new BigInteger[n, n];
+        foreach (var b in bonds)
+        {
+            dz[b.A, b.B] += b.Delta;
+            dz[b.B, b.A] += b.Delta;
+        }
+        return dz;
+    }
+
     /// <summary>The frame of Theorem 4 (c): without ZZ, the part of Im Tr(L_d⁶) cubic in the arrows on the
     /// coherence order d = p − q is Re(t₀₁t₁₂t₂₀)·δ₀δ₁δ₂ times this constant (10752, 768 and 0 at d = 1, 2, 3, opposite at
     /// −d), L_d the centred generator L + c/2 on that order, at every profile of fields.</summary>
@@ -408,9 +556,14 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "fields enter one by one, not through their mean alone; on any graph it is closed by the bonds the walks touch, a bond, two " +
                          "bonds at a site, a triangle, three ZZ bonds at a site (1290240) or end to end (20·21504), and 35 times the third trace's piece " +
                          "−96·Δ·(h_a·δ_b + h_b·δ_a) times the fourth trace's part quadratic in the arrows (−128·|t|²·δ_aδ_b − 64·Δ²·(δ_a² + δ_b²) " +
-                         "on a bond, −768·Δ_luΔ_lv·δ_uδ_v more on two ZZ bonds at l) on clusters with no site in common (AnyGraphCubic)");
+                         "on a bond, −768·Δ_luΔ_lv·δ_uδ_v more on two ZZ bonds at l) on clusters with no site in common (AnyGraphCubic); " +
+                         "every term but the loop is odd in Δ (three ZZ letters, one or none by the walk rule; the third map, (H, F) to (−H̄, −F), " +
+                         "gives it too); without hops every site keeps its coherence order, and once the coherence sites and their signs are fixed the " +
+                         "generator is a constant plus one 2 × 2 Λ_b for each other site, the sodium pages' Kronecker sum, so every centred trace is " +
+                         "closed (HopFreeTrace), even in each height, and its part of top degree k = ⌊m/2⌋ in the arrows is T(m, k), zero at " +
+                         "m ≡ 1, 2 mod 4 (HopFreeArrowTop); at m = 7 that is the form without hops, each constant read off one Taylor coefficient of a product of cosh's");
             yield return new InspectableNode("what this does not say",
-                summary: "why the walk classes sum so simply; the touch rule as a " +
+                summary: "why Theorem 1's walk classes sum so simply (Theorem 5's without hops are coefficients of a product, its (vi)); the touch rule as a " +
                          "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");

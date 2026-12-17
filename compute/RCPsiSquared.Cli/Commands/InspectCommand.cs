@@ -1253,7 +1253,8 @@ public static class InspectCommand
             "Gaussian integers, against the sum over the triangles; graphs with one, two and four triangles, the recorded 430080 and 322560, the " +
             "whole seventh trace against the closed forms of degree two and four together, and controls outside the class; with Z fields the " +
             "part cubic in the arrows (Theorem 4) and the frame, and with ZZ that part against the walks on the classes and the closed form on " +
-            "any graph, with the fourth trace's piece " +
+            "any graph, with the fourth trace's piece, and without hops the Kronecker sum's traces against the generator and its part of " +
+            "top degree in the arrows against the closed form " +
             "(typed: SeventhMomentDegreeFourClaim)",
             c => new SeventhMomentDegreeFourWitness(),
             RequiresN: false),
