@@ -44,7 +44,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>Theorem 5 (vi), without hops: the Kronecker sum's traces of every power to nine against the generator
 /// (<see cref="KroneckerReadings"/>); its part of top degree in the arrows, T(7, 3) and T(4, 2), against (v)'s form and the
 /// fourth trace's form on graphs of three to six sites and against the generator where read (<see cref="TopReadings"/>); and
-/// for m = 3..11 the Kronecker trace split by degree in the arrows, the top one T(m, k) (<see cref="PowerReadings"/>).</para></summary>
+/// for m = 3..11 the Kronecker trace split by degree in the arrows, the top one T(m, k) (<see cref="PowerReadings"/>).</para>
+///
+/// <para>The touch rule at one site of the time circle (the proof's §3): the height's part in s² and a bond's two hops on the
+/// ket and on the bra, read from the one-site maps on the letters and integrated over the placements, against
+/// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> at four positions of the loop's hops (each count a polynomial of
+/// degree at most three in the position)
+/// (<see cref="TouchReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
 {
     public sealed record Row(string Label, int N, IReadOnlyList<B> Bonds, IReadOnlyList<long> Cool, IReadOnlyList<long> Heat,
@@ -196,6 +202,178 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     public IReadOnlyList<TopReading> TopReadings { get; }
     public IReadOnlyList<PowerReading> PowerReadings { get; }
 
+    /// <summary>The touch rule at one site (the proof's §3) on the time circle of its §2 at τ = 1: one site's maps on its
+    /// Pauli letters, read from the operators (left and right multiplication by σ⁻ = |0⟩⟨1| and σ⁺, the rate part from the
+    /// dissipator itself), the loop's two hops at the positions 0 and W, and the rate part's own maps (the height's part in s², at
+    /// a site that jumps with the jump) or a bond's two hops (with the jump where the site jumps) at uniform positions,
+    /// integrated exactly over the placements; against
+    /// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/>.</summary>
+    public sealed record TouchReading(string Label, int KetHops, int BraHops, BigRational W, BigRational Height, BigRational Ket,
+        BigRational Bra, (BigRational Height, BigRational Ket, BigRational Bra) Claimed)
+    {
+        public bool Holds => Height == Claimed.Height && Ket == Claimed.Ket && Bra == Claimed.Bra;
+    }
+
+    public IReadOnlyList<TouchReading> TouchReadings { get; }
+
+    private static GaussianRational[,] Two(GaussianRational a, GaussianRational b, GaussianRational c, GaussianRational d)
+        => new[,] { { a, b }, { c, d } };
+
+    private static readonly GaussianRational[][,] Paulis =
+    {
+        Two(1, 0, 0, 1), Two(0, 1, 1, 0), Two(0, -GaussianRational.I, GaussianRational.I, 0), Two(1, 0, 0, -1),
+    };
+
+    /// <summary>A one-site map as a 4 × 4 matrix on the letters I, X, Y, Z: entry (i, j) is Tr(P_i·f(P_j))/2.</summary>
+    private static GaussianRational[,] OnLetters(Func<GaussianRational[,], GaussianRational[,]> f)
+    {
+        var m = new GaussianRational[4, 4];
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++)
+            {
+                var p = GaussianRationalMatrix.Multiply(Paulis[i], f(Paulis[j]));
+                m[i, j] = (p[0, 0] + p[1, 1]) * new GaussianRational(new BigRational(1, 2), BigRational.Zero);
+            }
+        return m;
+    }
+
+    private static GaussianRational TraceOf(IEnumerable<GaussianRational[,]> inTimeOrder)
+    {
+        var m = GaussianRationalMatrix.Identity(4);
+        foreach (var op in inTimeOrder)
+            m = GaussianRationalMatrix.Multiply(op, m);
+        return m[0, 0] + m[1, 1] + m[2, 2] + m[3, 3];
+    }
+
+    /// <summary>One site on the circle of length 1: the loop's maps at 0 and w (or none), the maps <paramref name="free"/> at
+    /// independent uniform positions and nothing between them (the rate part enters only as such maps, Duhamel); the integral
+    /// over the positions of Tr of the time-ordered product, exact: each free map on one of the arcs, in an order there,
+    /// volume (arc)^k/k! for k maps on an arc.</summary>
+    private static BigRational Placements(GaussianRational[,]? atZero, GaussianRational[,]? atW,
+        IReadOnlyList<GaussianRational[,]> free, BigRational w)
+    {
+        int k = free.Count;
+        var arcs = atZero is null || atW is null ? new[] { BigRational.One } : new[] { w, 1 - w };
+        GaussianRational total = GaussianRational.Zero;
+        var assign = new int[k];
+        void Assign(int i)
+        {
+            if (i == k)
+            {
+                var onArc = Enumerable.Range(0, arcs.Length).Select(a => Enumerable.Range(0, k).Where(j => assign[j] == a).ToArray()).ToArray();
+                foreach (var orders in Orders(onArc, 0))
+                {
+                    var vol = BigRational.One;
+                    for (int a = 0; a < arcs.Length; a++)
+                    {
+                        var len = BigRational.One;
+                        for (int m = 0; m < orders[a].Length; m++) len *= arcs[a];
+                        BigInteger fact = 1;
+                        for (int m = 2; m <= orders[a].Length; m++) fact *= m;
+                        vol *= len / new BigRational(fact);
+                    }
+                    var seq = new List<GaussianRational[,]>();
+                    if (atZero is not null) seq.Add(atZero);
+                    seq.AddRange(orders[0].Select(j => free[j]));
+                    if (atW is not null)
+                    {
+                        seq.Add(atW);
+                        seq.AddRange(orders[1].Select(j => free[j]));
+                    }
+                    total += TraceOf(seq) * new GaussianRational(vol, BigRational.Zero);
+                }
+                return;
+            }
+            for (int a = 0; a < arcs.Length; a++) { assign[i] = a; Assign(i + 1); }
+        }
+        Assign(0);
+        if (!total.Im.IsZero) throw new InvalidOperationException("a one-site touch integral has an imaginary part");
+        return total.Re;
+    }
+
+    private static IEnumerable<int[][]> Orders(int[][] onArc, int a)
+    {
+        if (a == onArc.Length) { yield return new int[onArc.Length][]; yield break; }
+        foreach (var perm in Permutations(onArc[a]))
+            foreach (var rest in Orders(onArc, a + 1))
+            {
+                var all = (int[][])rest.Clone();
+                all[a] = perm;
+                yield return all;
+            }
+    }
+
+    private static IEnumerable<int[]> Permutations(int[] items)
+    {
+        if (items.Length <= 1) { yield return items; yield break; }
+        for (int i = 0; i < items.Length; i++)
+        {
+            var rest = items.Where((_, j) => j != i).ToArray();
+            foreach (var p in Permutations(rest))
+                yield return new[] { items[i] }.Concat(p).ToArray();
+        }
+    }
+
+    /// <summary>One site's rate part read off the dissipator: loss <paramref name="cool"/> and gain <paramref name="heat"/>
+    /// on the letters, plus their share of c/2.</summary>
+    public static GaussianRational[,] SiteRates(long cool, long heat)
+    {
+        var loss = Two(0, 1, 0, 0);
+        var gain = Two(0, 0, 1, 0);
+        GaussianRational[,] M(GaussianRational[,] a, GaussianRational[,] b) => GaussianRationalMatrix.Multiply(a, b);
+        var half = new GaussianRational(new BigRational(1, 2), BigRational.Zero);
+        return OnLetters(q =>
+        {
+            var down = GaussianRationalMatrix.Subtract(M(M(loss, q), gain), GaussianRationalMatrix.Scale(
+                GaussianRationalMatrix.Add(M(M(gain, loss), q), M(q, M(gain, loss))), half));
+            var up = GaussianRationalMatrix.Subtract(M(M(gain, q), loss), GaussianRationalMatrix.Scale(
+                GaussianRationalMatrix.Add(M(M(loss, gain), q), M(q, M(loss, gain))), half));
+            return GaussianRationalMatrix.Add(GaussianRationalMatrix.Add(GaussianRationalMatrix.Scale(down, new GaussianRational(new BigRational(cool), BigRational.Zero)),
+                GaussianRationalMatrix.Scale(up, new GaussianRational(new BigRational(heat), BigRational.Zero))), GaussianRationalMatrix.Scale(q, new GaussianRational(new BigRational(cool + heat, 2), BigRational.Zero)));
+        });
+    }
+
+    /// <summary>Reads the touch rule at one site: the loop's maps <paramref name="atZero"/> and <paramref name="atW"/> (both
+    /// null for a site without the loop's hops), loss <paramref name="cool"/> and gain <paramref name="heat"/> (5 and 1 or 2 and 7 below). The height's part in s² is the rate part's
+    /// own maps at second order (at third where the site jumps, its leading term one jump), over 2! or 3!, over s²; a bond's
+    /// two hops on the ket and on the bra are their integral times the far site's ½ (its trace, 2 of 4, computed); each
+    /// against the leading term.</summary>
+    public static TouchReading ReadTouch(string label, GaussianRational[,]? atZero, GaussianRational[,]? atW, int ketHops, int braHops,
+        BigRational w, long cool = 5, long heat = 1)
+    {
+        var loss = Two(0, 1, 0, 0);
+        var gain = Two(0, 0, 1, 0);
+        GaussianRational[,] Left(GaussianRational[,] a) => OnLetters(q => GaussianRationalMatrix.Multiply(a, q));
+        GaussianRational[,] Right(GaussianRational[,] a) => OnLetters(q => GaussianRationalMatrix.Multiply(q, a));
+        var g = SiteRates(cool, heat);
+        var s = new BigRational(cool + heat, 2);
+        var s2 = s * s;
+        var jump = ketHops == 1 && braHops == 1 ? new[] { g } : Array.Empty<GaussianRational[,]>();
+        var lead = Placements(atZero, atW, jump, w);
+        int order = jump.Length + 2;
+        BigInteger fact = order == 3 ? 6 : 2;
+        // the far site q: the bond's two hops on one side of it, both orders, against its 4 without hops
+        var far = (TraceOf(new[] { Left(gain), Left(loss) }).Re + TraceOf(new[] { Left(loss), Left(gain) }).Re) / 2 / new BigRational(4);
+        return new TouchReading(label, ketHops, braHops, w,
+            Placements(atZero, atW, Enumerable.Repeat(g, order).ToArray(), w) / new BigRational(fact) / lead / s2,
+            far * Placements(atZero, atW, jump.Concat(new[] { Left(loss), Left(gain) }).ToArray(), w) / lead,
+            far * Placements(atZero, atW, jump.Concat(new[] { Right(loss), Right(gain) }).ToArray(), w) / lead,
+            SeventhMomentDegreeFourClaim.TouchAtOneSite(ketHops, braHops, w));
+    }
+
+    /// <summary>The loop's two maps at a site: <paramref name="zeroOnKet"/> and <paramref name="wOnKet"/> say on which side
+    /// each hop acts; the site is the source of one bond (σ⁻) and the target of the other (σ⁺); <paramref name="sourceFirst"/>
+    /// puts σ⁻ at 0.</summary>
+    public static (GaussianRational[,] AtZero, GaussianRational[,] AtW) LoopMaps(bool zeroOnKet, bool wOnKet, bool sourceFirst)
+    {
+        var loss = Two(0, 1, 0, 0);
+        var gain = Two(0, 0, 1, 0);
+        GaussianRational[,] Side(bool onKet, GaussianRational[,] a) => onKet
+            ? OnLetters(q => GaussianRationalMatrix.Multiply(a, q))
+            : OnLetters(q => GaussianRationalMatrix.Multiply(q, a));
+        return sourceFirst ? (Side(zeroOnKet, loss), Side(wOnKet, gain)) : (Side(zeroOnKet, gain), Side(wOnKet, loss));
+    }
+
     public static KroneckerReading ReadKronecker(string label, IReadOnlyList<B> bonds, IReadOnlyList<long> fields,
         IReadOnlyList<long> cool, IReadOnlyList<long> heat)
     {
@@ -339,6 +517,24 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                 new long[] { 2, -1, 0, 1, 3, -2 }, new long[] { 1, -1, 2, 1, -2, 1 }),
         };
         PowerReadings = Enumerable.Range(3, 9).Select(m => ReadPower(3, ising, new long[] { 1, -1, 2 }, new long[] { 1, 2, -1 }, m)).ToArray();
+        var touch = new List<TouchReading>();
+        foreach (var (cool, heat) in new[] { (5L, 1L), (2L, 7L) })
+        foreach (var w in new[] { new BigRational(1, 3), new BigRational(2, 7), new BigRational(5, 11), new BigRational(3, 4) })
+        {
+            touch.Add(ReadTouch($"no hop of the loop, w = {w}, loss {cool}, gain {heat}", null, null, 0, 0, w, cool, heat));
+            foreach (var (name, z, wk, src, kh, bh) in new[]
+            {
+                ("both on the ket, σ⁻ at 0", true, true, true, 2, 0), ("both on the ket, σ⁺ at 0", true, true, false, 2, 0),
+                ("both on the bra, σ⁻ at 0", false, false, true, 0, 2), ("both on the bra, σ⁺ at 0", false, false, false, 0, 2),
+                ("σ⁻ on the ket at 0, σ⁺ on the bra", true, false, true, 1, 1), ("σ⁻ on the bra at 0, σ⁺ on the ket", false, true, true, 1, 1),
+                ("σ⁺ on the ket at 0, σ⁻ on the bra", true, false, false, 1, 1), ("σ⁺ on the bra at 0, σ⁻ on the ket", false, true, false, 1, 1),
+            })
+            {
+                var (m0, mw) = LoopMaps(z, wk, src);
+                touch.Add(ReadTouch($"the loop's hops {name}, w = {w}, loss {cool}, gain {heat}", m0, mw, kh, bh, w, cool, heat));
+            }
+        }
+        TouchReadings = touch;
         FrameReadings = new[]
         {
             ReadFrame("the frame on hoppings 2 + i, 1 − i, 3, no fields, arrows (1, −2, 1)", complexLoop, new long[] { 0, 0, 0 }, new long[] { 1, -2, 1 }),
@@ -513,7 +709,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         && TopReadings.Any(x => x.Generator4 is BigInteger g4 && !g4.IsZero)
         && TopReadings.Any(x => !x.Terms.ThreeAtASite.IsZero) && TopReadings.Any(x => !x.Terms.EndToEnd.IsZero)
         && TopReadings.Any(x => !x.Terms.Disjoint.IsZero)
-        && PowerReadings.All(x => x.Holds) && PowerReadings.Where(x => x.M % 4 is 0 or 3).All(x => !x.Top.IsZero);
+        && PowerReadings.All(x => x.Holds) && PowerReadings.Where(x => x.M % 4 is 0 or 3).All(x => !x.Top.IsZero)
+        && TouchReadings.All(x => x.Holds) && TouchReadings.Any(x => x.KetHops == 2 && x.Height != new BigRational(1, 4));
     public int Speaking => Readings.Count(x => !x.Row.IsControl && !x.Law.IsZero);
     public int Silent => Readings.Count(x => !x.Row.IsControl && x.Law.IsZero);
     public int Controls => Readings.Count(x => x.Row.IsControl);
@@ -535,7 +732,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"the coherence orders' sixth moments {(FrameReadings.All(x => x.Holds) ? "are" : "are NOT")} the frame's on {FrameReadings.Count}; " +
         $"without hops the Kronecker sum's traces m = 1..9 {(KroneckerReadings.All(x => x.Holds) ? "are" : "are NOT")} the generator's on {KroneckerReadings.Count} graphs, " +
         $"its part of top degree in the arrows {(TopReadings.All(x => x.Holds) ? "is" : "is NOT")} the form's on {TopReadings.Count} graphs of three to six sites, " +
-        $"and on {PowerReadings.Count} powers m = 3..11 the top part {(PowerReadings.All(x => x.Holds) ? "is" : "is NOT")} T(m, k), zero at m ≡ 1, 2 mod 4.";
+        $"and on {PowerReadings.Count} powers m = 3..11 the top part {(PowerReadings.All(x => x.Holds) ? "is" : "is NOT")} T(m, k), zero at m ≡ 1, 2 mod 4; " +
+        $"at one site of the time circle the touch rule's counts {(TouchReadings.All(x => x.Holds) ? "are" : "are NOT")} the claim's on {TouchReadings.Count} readings.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -600,6 +798,12 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     displayName: $"the Kronecker trace of power {x.M} by degree in the arrows",
                     summary: $"coefficients in x: {string.Join(", ", x.Coefficients)}; degree {x.K} against 2^{x.M}·T({x.M}, {x.K}) = {BigInteger.Pow(2, x.M) * x.Top}: " +
                              (x.Holds ? "equal, nothing above it" : "DIFFERENT") + ".",
+                    provenance: NodeProvenance.Live);
+            foreach (var x in TouchReadings)
+                yield return new InspectableNode(
+                    displayName: "the touch rule at one site, " + x.Label,
+                    summary: $"against the leading term, the height's part in s² {x.Height}, the bond's two hops on the ket {x.Ket} and on the bra {x.Bra}; " +
+                             (x.Holds ? "the claim's" : "NOT the claim's") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)
                 yield return new InspectableNode(

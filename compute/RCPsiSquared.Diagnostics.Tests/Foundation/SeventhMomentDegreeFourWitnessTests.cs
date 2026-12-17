@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Symmetry;
 using RCPsiSquared.Diagnostics.Foundation;
 using Xunit;
@@ -366,6 +367,46 @@ public class SeventhMomentDegreeFourWitnessTests
         Assert.Equal(16 * (-128 * (BigInteger)5 * 1 * 2 - 64 * (BigInteger)9 * (1 + 4)), W.FourthReadings[0].Predicted);
         Assert.Equal(16 * (4 * (-64 * (BigInteger)4 * (1 + 4) - 64 * (BigInteger)9 * (1 + 1)) - 768 * (BigInteger)2 * -3 * 2 * -1),
             W.FourthReadings[1].Predicted);
+    }
+
+    /// <summary>The touch rule at one site of the time circle (the proof's §3): the height's part in s² and a bond's two hops,
+    /// read from the one-site maps (the rate part from the dissipator itself), against the claim at every reading.</summary>
+    [Fact]
+    public void TouchRule_OneSite_IsTheClaim()
+    {
+        Assert.All(W.TouchReadings, x => Assert.True(x.Holds,
+            $"{x.Label}: height {x.Height}, ket {x.Ket}, bra {x.Bra} against {x.Claimed}"));
+        Assert.Equal(72, W.TouchReadings.Count);
+        Assert.Contains(W.TouchReadings, x => x.KetHops == 2 && x.Height != new BigRational(1, 4));
+        Assert.Contains(W.TouchReadings, x => x.KetHops == 1 && x.BraHops == 1);
+    }
+
+    /// <summary>The claim's counts by hand at w = 1/3 (stretches 1/3 and 2/3): the changed side a quarter of 1/9 + 4/9, the
+    /// other side ¼; at a site that jumps the height (1/27 + 8/27)/6 = 1/18 and 1/6 on each side.</summary>
+    [Fact]
+    public void TouchRule_ByHand_AtOneThird_AndTheRatePartIsTheLetters()
+    {
+        var third = new BigRational(1, 3);
+        var onKet = SeventhMomentDegreeFourClaim.TouchAtOneSite(2, 0, third);
+        Assert.Equal((new BigRational(5, 36), new BigRational(5, 36), new BigRational(1, 4)), onKet);
+        var onBra = SeventhMomentDegreeFourClaim.TouchAtOneSite(0, 2, third);
+        Assert.Equal((new BigRational(5, 36), new BigRational(1, 4), new BigRational(5, 36)), onBra);
+        var jumps = SeventhMomentDegreeFourClaim.TouchAtOneSite(1, 1, third);
+        Assert.Equal((new BigRational(1, 18), new BigRational(1, 6), new BigRational(1, 6)), jumps);
+        Assert.Throws<ArgumentException>(() => SeventhMomentDegreeFourClaim.TouchAtOneSite(1, 0, third));
+        // the rate part, read off the dissipator, is s·diag(1, 0, 0, −1) + 2δ·|Z⟩⟨I| on I, X, Y, Z
+        foreach (var (cool, heat) in new[] { (5L, 1L), (2L, 3L) })
+        {
+            var g = SeventhMomentDegreeFourWitness.SiteRates(cool, heat);
+            var s = new BigRational(cool + heat, 2);
+            var d = new BigRational(cool - heat, 2);
+            for (int i = 0; i < 4; i++)
+                for (int j = 0; j < 4; j++)
+                {
+                    BigRational want = (i, j) switch { (0, 0) => s, (3, 3) => -s, (3, 0) => 2 * d, _ => BigRational.Zero };
+                    Assert.Equal(new GaussianRational(want, BigRational.Zero), g[i, j]);
+                }
+        }
     }
 
     /// <summary>Theorem 5 (vi): without hops the Kronecker sum gives Tr((2L + c)^m) for m = 1..9 exactly as the generator does,

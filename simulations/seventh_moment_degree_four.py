@@ -46,6 +46,12 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       m = 1..9 against the generator, the generator's traces unchanged when one height changes sign, its part of top degree in the arrows T(m, k)
       for m = 3..11 and against (v), the fourth trace's form and the third's pieces; Theorem 4's third map with Delta,
       and (v)'s loop the only term even in Delta
+  (O) the time circle (sections 2 and 3): the hops at their positions on a circle of length 1, the rate part kept
+      whole on the arcs, each term a product over the sites of the one-site maps read from the dissipator; one site's
+      powers of its rate part Lambda; the triangle's sixteen circle terms against Theorem 1 and the generator; the sites that jump (an
+      odd number of hops on the bra) and their groups kappa*omega*(own, own, opp); the averages over the positions and
+      r4 and opp/own from them; the touch rule at one site, and five hops against Theorem B's closed form, the bond
+      counting minus the height's count and 3
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -773,6 +779,533 @@ def form_coefficients(hop):
 
 # ---- main ---------------------------------------------------------------------------------------------------
 
+# ---- (O) the time circle: the hops at their positions, the rate part kept whole on the arcs --------------------------
+
+CIRC_PAULI = [np.eye(2, dtype=complex), np.array([[0, 1], [1, 0]], dtype=complex),
+              np.array([[0, -1j], [1j, 0]], dtype=complex), np.diag([1, -1]).astype(complex)]
+CIRC_LOSS = np.array([[0, 1], [0, 0]], dtype=complex)   # |0><1|, the excited state |1> has Z = -1
+CIRC_GAIN = CIRC_LOSS.T.copy()
+
+
+def circ_superop(f):
+    """a one-site map as a 4 x 4 matrix on the Pauli letters I, X, Y, Z."""
+    return np.array([[np.trace(CIRC_PAULI[i] @ f(CIRC_PAULI[j])) / 2 for j in range(4)] for i in range(4)])
+
+
+def circ_left(A):
+    return circ_superop(lambda Q: A @ Q)
+
+
+def circ_right(A):
+    return circ_superop(lambda Q: Q @ A)
+
+
+def circ_site_rates(gd, gu):
+    """loss gd and gain gu on one site plus their share (gd + gu)/2 of c/2, from the dissipator itself."""
+    anti = lambda A, Q: A @ Q + Q @ A
+    return circ_superop(lambda Q: gd * (CIRC_LOSS @ Q @ CIRC_GAIN - anti(CIRC_GAIN @ CIRC_LOSS, Q) / 2)
+                        + gu * (CIRC_GAIN @ Q @ CIRC_LOSS - anti(CIRC_LOSS @ CIRC_GAIN, Q) / 2) + (gd + gu) / 2 * Q)
+
+
+# the height and the arrow, read off the dissipator: loss = gain = 1 is s = 1, delta = 0; loss 1, gain 0 is s = delta = 1/2
+CIRC_HM = circ_site_rates(1, 1)
+CIRC_AM = 2 * circ_site_rates(1, 0) - CIRC_HM
+
+
+def circ_hop_parts(a, b):
+    """the coefficient of t_ab in -i*ad_H, H containing 2*t_ab*sigma+_b*sigma-_a: from the left on both sites with -2i,
+    from the right on both with +2i."""
+    return [(-2j, {a: circ_left(CIRC_LOSS), b: circ_left(CIRC_GAIN)}), (2j, {a: circ_right(CIRC_LOSS), b: circ_right(CIRC_GAIN)})]
+
+
+def circ_fr(z):
+    return (Fraction(z.real), Fraction(z.imag))
+
+
+def circ_gmul(x, y):
+    return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def circ_gadd(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def circ_powers(deg):
+    """G^k = sum_j s^(k-j) delta^j P[k][j], G = s*H + delta*A."""
+    P = {0: {0: np.eye(4, dtype=complex)}}
+    for k in range(1, deg + 1):
+        P[k] = {}
+        for j, M in P[k - 1].items():
+            P[k][j] = P[k].get(j, 0) + CIRC_HM @ M
+            P[k][j + 1] = P[k].get(j + 1, 0) + CIRC_AM @ M
+        P[k] = {j: M for j, M in P[k].items() if np.any(M != 0)}
+    return P
+
+
+def circ_integrate(arc_factors, n):
+    """integral over the gap simplex of n gaps (sum 1) of prod (sum_{a in gapset} g_a)^power: Dirichlet,
+    prod k_i! / (sum k + n - 1)!."""
+    poly = {tuple([0] * n): Fraction(1)}
+    for gapset, pw in arc_factors:
+        for _ in range(pw):
+            new = {}
+            for e, c in poly.items():
+                for a in gapset:
+                    e2 = e[:a] + (e[a] + 1,) + e[a + 1:]
+                    new[e2] = new.get(e2, 0) + c
+            poly = new
+    return sum((c * Fraction(math.prod(math.factorial(k) for k in e), math.factorial(sum(e) + n - 1))
+                for e, c in poly.items()), Fraction(0))
+
+
+def circle(N, deg, inserts, record=None):
+    """The coefficient of prod t_ab over the inserted hops in Tr e^{L + c/2}, part of degree deg in the rates, as
+    {monomial: (re, im)}, a monomial the exponents of (s_0..s_{N-1}, delta_0..delta_{N-1}). One hop at 0, the others in
+    every cyclic order; each term (a side per hop, an order) is recorded as record(sides, order, value)."""
+    P = circ_powers(deg)
+    n = len(inserts)
+    parts = [circ_hop_parts(a, b) for a, b in inserts]
+    total = {}
+    for rest in itertools.permutations(range(1, n)):
+        order = (0,) + rest
+        pos = {k: i for i, k in enumerate(order)}
+        for sides in itertools.product(range(2), repeat=n):
+            coef = (Fraction(1), Fraction(0))
+            ops = []
+            for k in range(n):
+                c, o = parts[k][sides[k]]
+                coef = circ_gmul(coef, circ_fr(complex(c)))
+                ops.append(o)
+            acc = [((0,) * (2 * N), [], (Fraction(1), Fraction(0)))]
+            for l in range(N):
+                t = sorted((pos[k], k) for k in range(n) if l in ops[k])
+                seq = [ops[k][l] for _, k in t]
+                if not t:
+                    arcs = [frozenset(range(n))]
+                else:
+                    arcs = []
+                    for i in range(len(t)):
+                        p, q = t[i][0], t[(i + 1) % len(t)][0]
+                        arcs.append(frozenset(range(p, q)) if q > p else frozenset(list(range(p, n)) + list(range(0, q))))
+                terms = []
+                r = len(arcs)
+                for ks in itertools.product(range(deg + 1), repeat=r):
+                    if sum(ks) > deg:
+                        continue
+                    for pick in itertools.product(*[list(P[k].items()) for k in ks]):
+                        M = np.eye(4, dtype=complex)
+                        jt = 0
+                        for i in range(r):
+                            j, Gk = pick[i]
+                            jt += j
+                            M = Gk @ seq[i] @ M if seq else Gk @ M
+                        tr = np.trace(M)
+                        if tr == 0:
+                            continue
+                        e = [0] * (2 * N)
+                        e[l], e[N + l] = sum(ks) - jt, jt
+                        w = Fraction(1, math.prod(math.factorial(k) for k in ks))
+                        terms.append((tuple(e), ks, (w * Fraction(tr.real), w * Fraction(tr.imag))))
+                new = []
+                for m0, af, v0 in acc:
+                    for m1, ks, v1 in terms:
+                        if sum(m0) + sum(m1) <= deg:
+                            new.append((tuple(a + b for a, b in zip(m0, m1)), af + [(arcs[i], ks[i]) for i in range(r) if ks[i]],
+                                        circ_gmul(v0, v1)))
+                acc = new
+            val = {}
+            for mm, af, v in acc:
+                if sum(mm) == deg:
+                    w = circ_integrate(af, n)
+                    val[mm] = circ_gadd(val.get(mm, (Fraction(0), Fraction(0))), (w * v[0], w * v[1]))
+            val = {k: circ_gmul(coef, v) for k, v in val.items() if v != (0, 0)}
+            if record is not None:
+                record(sides, order, val)
+            for k, v in val.items():
+                total[k] = circ_gadd(total.get(k, (Fraction(0), Fraction(0))), v)
+    return {k: v for k, v in total.items() if v != (0, 0)}
+
+
+def circ_eval(val, N, s, d):
+    """a circle polynomial at heights s and arrows d (Fractions), as (re, im)."""
+    out = (Fraction(0), Fraction(0))
+    for mm, v in val.items():
+        x = math.prod((s[i] ** mm[i] * d[i] ** mm[N + i] for i in range(N)), start=Fraction(1))
+        out = circ_gadd(out, (x * v[0], x * v[1]))
+    return out
+
+
+def circ_odd(N, inserts, sides):
+    """the sites with an odd number of hops on the bra (acting from the right)."""
+    return tuple(l for l in range(N) if sum(sides[k] for k in range(len(inserts)) if l in inserts[k]) % 2)
+
+
+def circ_omega_poly(N, a, b, weights, scale):
+    """scale * omega_ab * sum_m weights[m] * s_m^2 as {monomial: Fraction}, omega_ab = 2*(delta_a*s_b - s_a*delta_b)."""
+    out = {}
+    for m, wm in weights.items():
+        for (x, y, sg) in ((a, b, 1), (b, a, -1)):     # 2*delta_x*s_y*sg
+            e = [0] * (2 * N)
+            e[N + x] += 1
+            e[y] += 1
+            e[m] += 2
+            out[tuple(e)] = out.get(tuple(e), 0) + 2 * sg * wm * scale
+    return {k: v for k, v in out.items() if v != 0}
+
+
+def circ_free(at0, atw, free_ops, w):
+    """One site on the circle of length 1: the loop's maps at 0 and w (or none), the maps free_ops at independent uniform
+    positions, nothing between (the rate part enters only as such maps, Duhamel); the integral over the positions of Tr of
+    the time-ordered product, exact: each free map on one of the arcs, in an order there, volume arc^k/k! per arc."""
+    k = len(free_ops)
+    arcs = [w, 1 - w] if at0 is not None else [Fraction(1)]
+    tot = Fraction(0)
+    for assign in itertools.product(range(len(arcs)), repeat=k):
+        groups = [[i for i in range(k) if assign[i] == a] for a in range(len(arcs))]
+        for perms in itertools.product(*[list(itertools.permutations(g_)) for g_ in groups]):
+            vol = math.prod((arcs[a] ** len(perms[a]) / math.factorial(len(perms[a])) for a in range(len(arcs))), start=Fraction(1))
+            seq = ([at0] if at0 is not None else []) + [free_ops[i] for i in perms[0]]
+            if at0 is not None:
+                seq += [atw] + [free_ops[i] for i in perms[1]]
+            M = np.eye(4, dtype=complex)
+            for O in seq:
+                M = O @ M
+            tr = np.trace(M)
+            if tr.imag != 0:
+                raise ValueError("a one-site integral with an imaginary part")
+            tot += vol * Fraction(tr.real)
+    return tot
+
+
+def circle_rows(seed):
+    """(O): the time circle of section 2 and the touch rule of section 3."""
+    rr = random.Random(seed + 5)
+    loop = [(0, 1), (1, 2), (2, 0)]
+    anti = [(1, 0), (2, 1), (0, 2)]
+    f7 = math.factorial(7)
+
+    # one site: the height and the arrow read off the dissipator are the letters' diag(1, 0, 0, -1) and 2|Z><I|, and G^k
+    site_ok = np.array_equal(CIRC_HM, np.diag([1, 0, 0, -1]).astype(complex))
+    arrow = np.zeros((4, 4), dtype=complex)
+    arrow[3, 0] = 2
+    site_ok &= np.array_equal(CIRC_AM, arrow)
+    for _ in range(4):
+        gd, gu = rr.randint(0, 9), rr.randint(0, 9)
+        sv, dv = Fraction(gd + gu, 2), Fraction(gd - gu, 2)
+        Gm = circ_site_rates(gd, gu)
+        site_ok &= np.array_equal(Gm, (float(sv) * np.diag([1, 0, 0, -1]) + float(dv) * arrow).astype(complex))
+        Pk = np.eye(4)
+        for k in range(1, 10):
+            Pk = Gm @ Pk
+            ref = (float(sv) ** (k - 1) * Gm) if k % 2 else float(sv) ** k * np.diag([1, 0, 0, 1])
+            site_ok &= np.array_equal(Pk, ref.astype(complex))
+    check("(O) one site: the dissipator of loss and gain plus its share of c/2 is s*diag(1, 0, 0, -1) + 2*delta*|Z><I| on the "
+          "letters I, X, Y, Z (the circle's height and arrow are read off it), and its powers Lambda^k = s^k on I, Z for even k, "
+          "s^(k-1)*Lambda for odd k (k = 1..9), so e^{x*Lambda} = cosh(xs) + (sinh(xs)/s)*Lambda on the populations and 1 on "
+          "the coherences", site_ok)
+
+    # the triangle: 16 circle terms for the loop (and 16 for its reverse), against Theorem 1 and the generator
+    groups, cubic_zero, even_ok, n_terms, per_group, term_vals = {}, True, True, 0, {}, {}
+
+    def rec(sides, order, val):
+        nonlocal cubic_zero, even_ok, n_terms
+        n_terms += 1
+        odd = circ_odd(3, loop, sides)
+        per_group[odd] = per_group.get(odd, 0) + 1
+        term_vals.setdefault(odd, []).append(val)
+        g_ = groups.setdefault(odd, {})
+        for k, v in val.items():
+            g_[k] = circ_gadd(g_.get(k, (Fraction(0), Fraction(0))), v)
+            if k[3] + k[4] + k[5] == 3:
+                cubic_zero &= v == (0, 0)
+            for l in range(3):     # the arrow at l comes with an even power of s_l
+                if k[3 + l] == 1 and k[l] % 2 == 1:
+                    even_ok &= v == (0, 0)
+    c_loop = circle(3, 4, loop, record=rec)
+    c_anti = circle(3, 4, anti)
+    r4 = {}
+    for l in range(3):
+        a, b, c = l, (l + 1) % 3, (l + 2) % 3
+        for k, v in circ_omega_poly(3, a, b, {a: C["own"], b: C["own"], c: C["opp"]}, Fraction(C["r4"])).items():
+            r4[k] = r4.get(k, 0) + v
+    thm1 = all(circ_gmul((Fraction(0), Fraction(2)), circ_gmul((Fraction(f7), Fraction(0)), v)) == (r4.get(k, 0), 0)
+               for k, v in c_loop.items()) and set(c_loop) == set(r4)
+    anti_ok = c_anti == {k: (-v[0], -v[1]) for k, v in c_loop.items()}
+    gen_ok, gen_rows = True, 0
+    for hop in ({(0, 1): 1 + 0j, (1, 2): 1 + 0j, (2, 0): 1j}, {(0, 1): 2 + 1j, (1, 2): 1 - 1j, (2, 0): 3 + 0j}):
+        L = (Fraction(1), Fraction(0))
+        for e in loop:
+            L = circ_gmul(L, tuple(gauss_t(hop, *e)))
+        Lbar = (L[0], -L[1])
+        for _ in range(2):
+            while True:     # loss and gain apart at each site and the three rate points not on one line
+                gd = [rr.randint(0, 6) for _ in range(3)]
+                gu = [rr.randint(0, 6) for _ in range(3)]
+                if all(x != y for x, y in zip(gd, gu)) and (gd[1] - gd[0]) * (gu[2] - gu[0]) != (gd[2] - gd[0]) * (gu[1] - gu[0]):
+                    break
+            s_ = [Fraction(x + y, 2) for x, y in zip(gd, gu)]
+            d_ = [Fraction(x - y, 2) for x, y in zip(gd, gu)]
+            v = circ_gadd(circ_gmul(circ_eval(c_loop, 3, s_, d_), L), circ_gmul(circ_eval(c_anti, 3, s_, d_), Lbar))
+            meas = rate_parts(3, hop, {}, gd, gu, 7)[4]
+            gen_ok &= v[1] == 0 and f7 * v[0] == meas
+            gen_rows += meas != 0
+    check("(O) the triangle on the circle, 16 terms (a side for each hop, two cyclic orders): 2i*7! times the loop's "
+          "coefficient is Theorem 1's form with the gate's r4, own and opp, the reversed loop's is minus it, and with the "
+          "loop and its conjugate it is the generator's part of fourth degree on two triangles",
+          thm1 and anti_ok and gen_ok and gen_rows >= 3 and n_terms == 16, f"{gen_rows} rows not zero")
+
+    # grouped by the sites with an odd number of hops on the bra: kappa * omega * (own, own, opp)
+    grp_ok, kappas = True, set()
+    for odd, val in groups.items():
+        val = {k: v for k, v in val.items() if v != (0, 0)}
+        if len(odd) != 2:
+            grp_ok &= not val
+            continue
+        a = [l for l in range(3) if l in odd and (l + 1) % 3 in odd][0]
+        b, c = (a + 1) % 3, (a + 2) % 3
+        form = circ_omega_poly(3, a, b, {a: C["own"], b: C["own"], c: C["opp"]}, Fraction(1))
+        ratios = {circ_gmul(v, (Fraction(1) / form[k], Fraction(0))) if k in form else None for k, v in val.items()}
+        grp_ok &= set(val) == set(form) and len(ratios) == 1
+        kappas |= ratios
+    (kap,) = kappas if len(kappas) == 1 else (None,)
+    kap_ok = kap is not None and circ_gmul((Fraction(0), Fraction(2 * f7)), kap) == (Fraction(C["r4"]), 0)
+    check("(O) grouped by the sites with an odd number of hops on the bra (none or two): the terms with the two at l, l+1 "
+          "add up to kappa*omega_{l,l+1}*(s_l^2 + s_{l+1}^2 + 2*s_{l+2}^2), one kappa for the three pairs, 2i*7!*kappa = r4, "
+          "the group with none is zero; in every term the arrow at a site comes with an even power of that site's height, "
+          "and the part cubic in the arrows is zero term by term",
+          grp_ok and kap_ok and cubic_zero and even_ok, f"kappa = {kap}")
+
+    # the averages over the positions, and the constants from the circle's own counts
+    moments = set()
+    for n_pts in (3, 5):
+        e3 = e2 = e1 = Fraction(0)
+        for rest in itertools.permutations(range(1, n_pts)):
+            order = (0,) + rest
+            lo, hi = sorted((order.index(0), order.index(1)))
+            w = frozenset(range(lo, hi))
+            v = frozenset(range(n_pts)) - w
+            e3 += circ_integrate([(w, 3)], n_pts) + circ_integrate([(v, 3)], n_pts)
+            e2 += circ_integrate([(w, 2)], n_pts) + circ_integrate([(v, 2)], n_pts)
+            e1 += circ_integrate([(w, 1), (v, 1)], n_pts)
+        moments.add((e3, e2, e1))
+    (e3, e2, e1), = moments if len(moments) == 1 else ((None, None, None),)
+    mom_ok = (e3, e2, e1) == (Fraction(1, 2), Fraction(2, 3), Fraction(1, 6))
+    pair_terms = {per_group[o] for o in per_group if len(o) == 2}
+    hop_mod = {abs(complex(math.prod((circ_hop_parts(0, 1)[x][0], circ_hop_parts(1, 2)[y][0], circ_hop_parts(2, 0)[z][0]))))
+               for x, y, z in itertools.product(range(2), repeat=3)}
+    area = circ_integrate([], 3)
+    keep = Fraction(np.trace(circ_left(CIRC_GAIN) @ circ_left(CIRC_LOSS)).real)
+    per_term, per_opp = set(), set()
+    for odd, vals in term_vals.items():
+        if len(odd) == 2:
+            a = [l for l in range(3) if l in odd and (l + 1) % 3 in odd][0]
+            for m, bucket in ((a, per_term), ((a + 2) % 3, per_opp)):      # s_l^2 at the site that jumps, s_{l+2}^2 at the third corner
+                e = [0] * 6
+                e[3 + a] += 1
+                e[(a + 1) % 3] += 1
+                e[m] += 2
+                bucket |= {v.get(tuple(e), (Fraction(0), Fraction(0))) for v in vals}
+    one = 8 * area * keep * (e3 / 6) if e3 is not None else None
+    one_opp = 8 * area * keep * (e2 / 4) if e2 is not None else None
+    const_ok = mom_ok and pair_terms == {4} and hop_mod == {8.0} and len(per_term) == 1 and len(per_opp) == 1 and \
+        next(iter(per_term)) == (Fraction(0), -one) and next(iter(per_opp)) == (Fraction(0), -one_opp) and keep == 2 and \
+        C["r4"] == f7 * 4 * one and Fraction(C["opp"], C["own"]) == next(iter(per_opp))[1] / next(iter(per_term))[1]
+    check("(O) the arc between two of the circle's positions, either side: x^3 + y^3 averages 1/2, x^2 + y^2 2/3, xy 1/6, "
+          "for two of three positions and two of five; each of the four terms of a pair of sites that jump carries the same "
+          "value on delta_l*s_{l+1}*s_l^2, -2i/3, in modulus the product of |2i|^3 = 8, the volume 1/2 of two ordered positions, the third "
+          "corner's leading 2 (its trace) and the average (x^3 + y^3)/6 = 1/12, and r4 = 7! times four of them (the reversed loop's "
+          "2i*Im and omega's 2 cancelling); on delta_l*s_{l+1}*s_{l+2}^2 each carries -4i/3, the third corner's average "
+          "(x^2 + y^2)/4 = 1/6 in place of 1/12, and opp/own is the ratio of the two read off the terms", const_ok,
+          f"averages {e3}, {e2}, {e1}; per term {per_term}, {per_opp}")
+
+    # the touch rule on one site: the height's s^2 part from the rate part's own maps, a bond's two hops, the far site's 1/2
+    Lm_, Lp_ = circ_left(CIRC_LOSS), circ_left(CIRC_GAIN)
+    Rm_, Rp_ = circ_right(CIRC_LOSS), circ_right(CIRC_GAIN)
+    words = [("none", None, None, None), ("both on the ket, sigma- first", Lm_, Lp_, "ket"),
+             ("both on the ket, sigma+ first", Lp_, Lm_, "ket"), ("both on the bra", Rm_, Rp_, "bra"),
+             ("both on the bra, sigma+ first", Rp_, Rm_, "bra"),
+             ("sigma- on the ket, sigma+ on the bra", Lm_, Rp_, "jump"), ("sigma- on the bra, sigma+ on the ket", Rm_, Lp_, "jump"),
+             ("sigma+ on the ket first, sigma- on the bra", Lp_, Rm_, "jump"), ("sigma+ on the bra first, sigma- on the ket", Rp_, Lm_, "jump")]
+    # the far site q: the bond's two hops on one side of it, both orders, against its 4 without hops
+    far_orders = {Fraction(np.trace(Lp_ @ Lm_).real) / 4, Fraction(np.trace(Lm_ @ Lp_).real) / 4}
+    far = next(iter(far_orders)) if len(far_orders) == 1 else None
+    one_ok, jump_seen, leads = far == Fraction(1, 2), 0, {}
+    for (gd, gu), w in itertools.product(((5, 1), (2, 7)), (Fraction(1, 3), Fraction(2, 7), Fraction(5, 11), Fraction(3, 4))):
+        sv = Fraction(gd + gu, 2)                       # s = 3, delta = 2 and s = 9/2, delta = -5/2
+        Gm = circ_site_rates(gd, gu)
+        for name, a0, aw, kind in words:
+            jump = [Gm] if kind == "jump" else []     # a site that jumps: its leading term is one jump
+            lead = circ_free(a0, aw, jump, w)
+            leads.setdefault((gd, gu, name), set()).add(lead)
+            if lead == 0:
+                one_ok = False
+                continue
+            n_rate = len(jump) + 2
+            height = circ_free(a0, aw, [Gm] * n_rate, w) / math.factorial(n_rate) / lead / sv ** 2
+            ket = far * circ_free(a0, aw, jump + [Lm_, Lp_], w) / lead
+            bra = far * circ_free(a0, aw, jump + [Rm_, Rp_], w) / lead
+            changed = (w ** 2 + (1 - w) ** 2) / 4
+            if kind is None:
+                one_ok &= height == ket == bra == Fraction(1, 4)
+            elif kind == "ket":
+                one_ok &= height == ket == changed and bra == Fraction(1, 4)
+            elif kind == "bra":
+                one_ok &= height == bra == changed and ket == Fraction(1, 4)
+            else:
+                one_ok &= height == (w ** 3 + (1 - w) ** 3) / 6 and ket == bra == Fraction(1, 6) and lead != 0
+                jump_seen += 1
+    check("(O) the touch rule on one site, at four positions x of the loop's second hop (each count a polynomial of degree "
+          "at most three in x), at loss 5 and gain 1 and at loss 2 and gain 7: the height's part in s^2 (the rate part's own maps at second order, at "
+          "third with a jump) and the bond's two hops on the ket and on the bra (times the far site's 1/2, its trace 2 of 4, "
+          "computed), each against the leading term: no hop of the loop, 1/4 each; both on the ket (either order) or both on "
+          "the bra, the height and the changed side (x^2 + (1-x)^2)/4 and the other side 1/4; one on each side, the site "
+          "jumps: the height (x^3 + (1-x)^3)/6 and 1/6 on each side at every x; all eight placements of the loop's two "
+          "hops; the leading term the same at every position, at a site that jumps the rate of its jump, and the far "
+          "site's 1/2 in each order", one_ok and jump_seen == 32 and all(len(v) == 1 for v in leads.values()) and
+          all(next(iter(leads[(gd, gu, nm)])) in (gd, gu) for (gd, gu, nm) in leads if "on the ket" in nm and "on the bra" in nm))
+
+    # five hops: the loop and a bond (0, 3) walked there and back on four sites, part of degree two; Theorem B; h + 3
+    q_hop = [(0, 3), (3, 0)]
+    b_groups = {}
+
+    def rec5(sides, order, val):
+        g_ = b_groups.setdefault(circ_odd(4, loop + q_hop, sides), {})
+        for k, v in val.items():
+            g_[k] = circ_gadd(g_.get(k, (Fraction(0), Fraction(0))), v)
+    c5_loop = circle(4, 2, loop + q_hop, record=rec5)
+    c5_anti = circle(4, 2, anti + q_hop)
+    anti5_ok = c5_anti == {k: (-v[0], -v[1]) for k, v in c5_loop.items()}
+    hop4 = {(0, 1): 1 + 0j, (1, 2): 1 + 0j, (2, 0): 1j, (0, 3): 1 + 0j}
+    hop3 = {k: v for k, v in hop4.items() if k != (0, 3)}
+    L = (Fraction(1), Fraction(0))      # the unit triangle's loop t01*t12*t20
+    for e_ in loop:
+        L = circ_gmul(L, tuple(gauss_t(hop4, *e_)))
+    tb_ok, tb_rows = True, 0
+    for _ in range(6):
+        while True:     # loss and gain apart at every site, and Theorem B's part not zero there
+            gd_ = [rr.randint(1, 6) for _ in range(4)]
+            gu_ = [g_ - rr.choice((-3, -2, -1, 1, 2)) for g_ in gd_]
+            gu_ = [abs(x) for x in gu_]
+            gu_ = [x if x != y else x + 1 for x, y in zip(gu_, gd_)]
+            sg, ag = [x + y for x, y in zip(gd_, gu_)], [x - y for x, y in zip(gd_, gu_)]
+            part = T.closed_form(4, hop4, {}, sg, ag) - T.closed_form(4, hop3, {}, sg, ag)
+            if part != 0:
+                break
+        s_ = [Fraction(x + y, 2) for x, y in zip(gd_, gu_)]
+        d_ = [Fraction(x - y, 2) for x, y in zip(gd_, gu_)]
+        v = circ_gadd(circ_gmul(circ_eval(c5_loop, 4, s_, d_), L), circ_gmul(circ_eval(c5_anti, 4, s_, d_), (L[0], -L[1])))
+        tb_ok &= v[1] == 0 and 2 ** 7 * f7 * v[0] == part and all(x != y for x, y in zip(gd_, gu_))
+        tb_rows += part != 0
+    # the unit: kappa of Theorem 1's form on four sites, 2i*7!*kappa = r4*4^(N-3); a height h_m is coef(d_a s_b s_m^2)/(2 kappa)
+    h_groups = {}
+
+    def rec4(sides, order, val):
+        g_ = h_groups.setdefault(circ_odd(4, loop, sides), {})
+        for k, v in val.items():
+            g_[k] = circ_gadd(g_.get(k, (Fraction(0), Fraction(0))), v)
+    circle(4, 4, loop, record=rec4)
+    kap4 = Fraction(-C["r4"] * 4, 2 * f7)         # kappa = -i*r4*4^(N-3)/(2*7!), its imaginary part
+
+    def per_unit(val, e):
+        v = val.get(tuple(e), (Fraction(0), Fraction(0)))
+        return v[1] / (2 * kap4) if v[0] == 0 else None
+
+    # every group has the shape of its pair's omega: the bond's c*omega_ab, the heights' kappa*omega_ab*sum_m h_m*s_m^2
+    def omega2(a, b, scale):
+        out = {}
+        for (x, y, sg) in ((a, b, 1), (b, a, -1)):
+            e = [0] * 8
+            e[4 + x] += 1
+            e[y] += 1
+            out[tuple(e)] = out.get(tuple(e), 0) + 2 * sg * scale
+        return out
+
+    shape_ok = True
+    for odd, g_ in b_groups.items():
+        g_ = {k: v for k, v in g_.items() if v != (0, 0)}
+        if not g_:
+            continue
+        if len(odd) != 2 or any(v[0] != 0 for v in g_.values()):
+            shape_ok = False
+            continue
+        a, b = odd
+        c = next(iter(g_.values()))[1] / omega2(a, b, 1).get(next(iter(g_)), 1)
+        shape_ok &= g_ == {k: (Fraction(0), v) for k, v in omega2(a, b, c).items()}
+    for odd, g_ in h_groups.items():
+        g_ = {k: v for k, v in g_.items() if v != (0, 0)}
+        if not g_:
+            continue
+        if len(odd) != 2:
+            shape_ok = False
+            continue
+        a = [l for l in odd if (l + 1) % 3 in odd][0]
+        b, c3 = (a + 1) % 3, (a + 2) % 3
+        weights = {a: C["own"], b: C["own"], c3: C["opp"], 3: C["own"] + C["opp"]}
+        form = {}
+        for m, wm in weights.items():
+            for (x, y, sg) in ((a, b, 1), (b, a, -1)):
+                e = [0] * 8
+                e[4 + x] += 1
+                e[y] += 1
+                e[m] += 2
+                form[tuple(e)] = form.get(tuple(e), 0) + 2 * sg * wm * kap4
+        shape_ok &= g_ == {k: (Fraction(0), v) for k, v in form.items()}
+    rule_ok, seen = True, []
+    for odd in ((0, 1), (1, 2), (0, 2)):
+        a = [l for l in odd if (l + 1) % 3 in odd][0]
+        b = (a + 1) % 3
+        h = {}
+        for m in range(4):
+            e = [0] * 8
+            e[4 + a] += 1
+            e[b] += 1
+            e[m] += 2
+            h[m] = per_unit(h_groups[odd], e)
+        e_b = [0] * 8
+        e_b[4 + a] += 1
+        e_b[b] += 1
+        bond = per_unit(b_groups[odd], e_b)
+        bond = bond / 4 if bond is not None else None      # per |2t|^2 = 4|t|^2
+        rule_ok &= bond is not None and None not in (h[0], h[3]) and bond == -(h[0] + h[3])
+        seen.append((odd, h[0], h[3], bond))
+    rule_ok &= [x[1] for x in seen] == [1, 2, 1] and all(x[2] == 3 for x in seen) and [x[3] for x in seen] == [-4, -5, -4]
+    # a bond with no end on the triangle: the loop and (3, 4) walked there and back on five sites, -(3 + 3) per |2t|^2
+    off_groups = {}
+
+    def rec_off(sides, order, val):
+        g_ = off_groups.setdefault(circ_odd(5, loop + [(3, 4), (4, 3)], sides), {})
+        for k, v in val.items():
+            g_[k] = circ_gadd(g_.get(k, (Fraction(0), Fraction(0))), v)
+    circle(5, 2, loop + [(3, 4), (4, 3)], record=rec_off)
+    kap5 = Fraction(-C["r4"] * 16, 2 * f7)       # kappa at N = 5, its imaginary part
+    off_ok = True
+    for odd in ((0, 1), (1, 2), (0, 2)):
+        a = [l for l in odd if (l + 1) % 3 in odd][0]
+        e = [0] * 10
+        e[5 + a] += 1
+        e[(a + 1) % 3] += 1
+        v = off_groups.get(odd, {}).get(tuple(e), (Fraction(0), Fraction(0)))
+        off_ok &= v[0] == 0 and v[1] / (2 * kap5) / 4 == -6
+    off_ok &= all(not any(v != (0, 0) for v in g_.values()) for o, g_ in off_groups.items() if o not in ((0, 1), (1, 2), (0, 2)))
+    borrowed = {}
+    for k in (1, 2):
+        e = [0] * 8
+        e[4 + k] += 1
+        e[3] += 1
+        val = per_unit(b_groups.get(tuple(sorted((k, 3))), {}), e)
+        borrowed[k] = val / 4 if val is not None else None
+    others = [o for o, g_ in b_groups.items() if any(v != (0, 0) for v in g_.values()) and o not in ((0, 1), (1, 2), (0, 2), (1, 3), (2, 3))]
+    check("(O) five hops on the circle, the loop and the bond (0, 3) walked there and back on four sites: with the reversed "
+          "loop it is the |t_03|^2 part of Theorem B's closed form (2^7 * 7! times it, six random rate points with loss and "
+          "gain apart at every site and that part not zero); grouped by the sites with an odd number of hops on the bra, each group of the bond is "
+          "c*omega of its pair and each group of the heights kappa*omega*(own, own, opp, own + opp) exactly, and in Theorem 1's unit read from r4: the height's count at site 0 is 1, 2, 1 for the "
+          "pairs (0,1), (1,2), (2,0) and at site 3 it is 3 (site 3's state changed by nothing, like a side the loop leaves alone), the bond minus their sum, -4, -5, -4 per |2t|^2, and the groups with site 3 "
+          "odd Theorem B's borrowed triangle, -3 on omega_13 and +3 on omega_23, nothing else; the reversed loop's polynomial "
+          "exactly minus the loop's; a bond (3, 4) with no end on the triangle, on five sites, -(3 + 3) = -6",
+          tb_ok and tb_rows == 6 and anti5_ok and shape_ok and rule_ok and borrowed == {1: -3, 2: 3} and not others and off_ok,
+          f"(pair, count at 0, count at 3, bond): {[(o, str(x), str(y), str(z)) for o, x, y, z in seen]}, borrowed {borrowed}")
+
+
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     rnd = random.Random(seed)
@@ -1437,6 +1970,8 @@ def main():
           "Delta and its other terms odd, on every row of (v) (the form's own monomials), and on a triangle and on a triangle "
           "with a pendant site, with hops, ZZ and fields, the even part in Delta of the generator's cubic part is the loop", map_ok and all(wrong) and parity_ok and loops >= 10,
           f"{map_rows} traces, {loops} rows with a loop")
+
+    circle_rows(seed)
 
     # (V) every constant moved by one is noticed
     unnoticed = []

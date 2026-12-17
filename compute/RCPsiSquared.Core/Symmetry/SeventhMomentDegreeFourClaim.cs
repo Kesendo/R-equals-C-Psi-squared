@@ -33,7 +33,10 @@ namespace RCPsiSquared.Core.Symmetry;
 /// not the ninth, so not the spectrum.</para>
 ///
 /// <para>Derived in the proof: at this order only the words whose three hops go once round a triangle survive, so the part is Im of the loop
-/// times one polynomial in the rates, the same for every triangle, evaluated by an exact fit; as closed walks on the
+/// times one polynomial in the rates, the same for every triangle, evaluated by an exact fit and by hand on a time circle with
+/// the hops on it (each site a two-state process on the arc where its ket and bra agree, the weights 1 and 2 in the ratio of two averages over the hops' positions,
+/// the touch rule derived there for the heights and the hopping bonds hanging at the triangle, <see cref="TouchAtOneSite"/>, and read
+/// for ZZ and on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
 /// Pauli letters (one arrow I → Z, three hops, the heights summed as h₃) the sites off a triangle add one constant to
 /// every height, and over their letters that leaves the product of the fifth and second traces, nothing connected.</para>
 ///
@@ -42,7 +45,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// 7·Σ over the five necklaces of Tr(A·B^g₁·A·B^g₂·A·B^g₃), with 2L + c = A + B, A the generator at zero rates and B the
 /// part linear in the rates, in exact Gaussian integers at N = 3 and 4, beside the proof's gate
 /// <c>simulations/seventh_moment_degree_four.py</c> (traces modulo primes, the degrees split by scaling the rates, a
-/// fit over all 126 monomials, a walk sum, N up to 5 for Theorem 1 and up to 6 for Theorem 5). Parents: <see cref="FluxAreaFifthMomentClaim"/> (μ₅, the
+/// fit over all 126 monomials, a walk sum, the time circle of its row (O), N up to 5 for Theorem 1 and up to 6 for Theorem 5); the
+/// witness also reads the touch rule at one site (TouchReadings). Parents: <see cref="FluxAreaFifthMomentClaim"/> (μ₅, the
 /// product's other factor) and <see cref="TransportSeventhMomentClaim"/> (the part of degree two and the flow b).</para></summary>
 public sealed class SeventhMomentDegreeFourClaim : Claim
 {
@@ -339,6 +343,32 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
         return total;
     }
 
+    /// <summary>The touch rule at one site (the proof's §3), on the time circle of its §2 at τ = 1: the
+    /// loop's two hops at the site stand at the positions 0 and <paramref name="w"/>, <paramref name="ketHops"/> of them on
+    /// the ket and <paramref name="braHops"/> on the bra. Returned, each against the site's leading term: the height's part in
+    /// s², and a hopping bond walked there and back to a site off the triangle with its two hops on the ket or on the bra, the
+    /// far site's ½ included (its trace 2 of 4). With no hop of the loop all three are ¼. With both on one side the height
+    /// and the bond on that side are (w² + (1 − w)²)/4, a quarter of the squared lengths of the two stretches, and the other
+    /// side gives ¼. With one on each side the site jumps: the height is (w³ + (1 − w)³)/6 (Λ³ = s²·Λ, on average 1/12),
+    /// and each side of the bond 1/6 at every w, the jump standing uniformly on the circle as the second change of each
+    /// side. Times 12, the unit of Theorem 1's form: the heights count 1, 2 and 3 on average at a site that jumps, the third
+    /// corner and a site off the triangle, a side of the bond on average 2 where the loop changes the state and 3 where it
+    /// leaves it alone, so a hopping bond hanging at a site counts minus the sum of the height there and 3. Where the site
+    /// jumps, its leading term is the rate of the jump it needs, taken here as not zero.</summary>
+    public static (BigRational Height, BigRational Ket, BigRational Bra) TouchAtOneSite(int ketHops, int braHops, BigRational w)
+    {
+        var quarter = new BigRational(1, 4);
+        var changed = (w * w + (1 - w) * (1 - w)) * quarter;
+        return (ketHops, braHops) switch
+        {
+            (0, 0) => (quarter, quarter, quarter),
+            (2, 0) => (changed, changed, quarter),
+            (0, 2) => (changed, quarter, changed),
+            (1, 1) => ((w * w * w + (1 - w) * (1 - w) * (1 - w)) / 6, new BigRational(1, 6), new BigRational(1, 6)),
+            _ => throw new ArgumentException("the loop puts two hops at a site of the triangle, both on the ket, both on the bra or one on each, and none at a site off it"),
+        };
+    }
+
     /// <summary>Theorem 5 (vi): on a graph without hops, Tr((2L + c)^m) = 2^m·Tr((L + c/2)^m) by the Kronecker sum, no generator.
     /// On the span of the products with |0⟩⟨1| (ξ_a = +1) or |1⟩⟨0| (ξ_a = −1) at the sites a of a set 𝒞 and I or Z at every
     /// other site, 2L + c is −4i·Σ_{a∈𝒞} h_a·ξ_a plus, on each other site b, 2Λ_b = [[γ↓_b + γ↑_b, −2i·χ_b], [2(γ↓_b − γ↑_b) − 2i·χ_b,
@@ -527,14 +557,20 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
             yield return new InspectableNode("the derivation",
                 summary: "only the loop: a turn about Z per site commutes with loss and gain, so at three factors of H the part is Im(loop) times one " +
                          "polynomial in the rates, the same for every triangle (the flux-even products drop by F137's loss and gain exchanged), " +
-                         "evaluated by an exact fit; as walks on the Pauli letters (the arrow I → Z once, three hops, the heights h₃ of the visited " +
+                         "evaluated by an exact fit and by hand on a time circle with the hops on it (each site a two-state process on the arc where its ket and bra agree, the two " +
+                         "that jump read ω's area, the weights 1 and 2 in the ratio of two averages over the hops' positions); as walks on the Pauli letters (the arrow I → Z once, three hops, the heights h₃ of the visited " +
                          "strings) the other sites add one constant w to every height, h₃(x + w) = h₃ + 6w·h₂ + 15w²·h₁ + 20w³, and over their " +
                          "letters only 21·(s_q²/2)·Tr₅ is left, the product, nothing connected");
             yield return new InspectableNode("the product and the touch rule",
                 summary: "κ₇ = μ₇ − 21·μ₅·μ₂ with μ₂'s rate part |s|²/2 and μ₅ = 60·Im·Σω: the connected part is −26880·4^(N−3)·Im·Σ_cyc ω_{l,l+1}·(s_l² + " +
                          "s_{l+1}² + ½·s_{l+2}²); read beside Theorem B a squared height counts like minus the squared amplitude of a bond at that site " +
                          "(|2t|² or (2Δ)²), once at a pair's two sites and half at the opposite corner, except the pair's own edge, ZZ on the triangle's " +
-                         "edges and, past the triangle, the borrowed triangles and the rings of four and five; a reading of two closed forms, not derived");
+                         "edges and, past the triangle, the borrowed triangles and the rings of four and five; on the time circle a hop changes a site's state " +
+                         "on the ket or on the bra and a jump both, the bond's two hops fall inside one stretch between the changes the loop's hops and the jumps make, " +
+                         "so the rule is derived for the heights and " +
+                         "the hopping bonds hanging at the triangle (a side the loop leaves alone counts 3, one it changes 2 on average, the heights 1, 2, 3 on average: the bond minus the height's count and 3 per a², " +
+                         "against the height's count per s², the product 3 and −6; TouchAtOneSite at one site, the averages and the bonds' totals in the gate's row (O)); for ZZ and on the " +
+                         "triangle's edges, the pair's own edge outside it, read");
             yield return new InspectableNode("a line of rate points",
                 summary: "on the triangle, on γ↑ = e + m·γ↓ the whole Tr((L + c/2)⁷) is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], b the flow of β; " +
                          "on γ↓ = e it is e·[3360·Im·V(γ↑) + 10752·⟨γ↑, b⟩]; the shear δ → δ + ν·s takes a line to one arrow, the form of a temperature " +
@@ -563,8 +599,8 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "closed (HopFreeTrace), even in each height, and its part of top degree k = ⌊m/2⌋ in the arrows is T(m, k), zero at " +
                          "m ≡ 1, 2 mod 4 (HopFreeArrowTop); at m = 7 that is the form without hops, each constant read off one Taylor coefficient of a product of cosh's");
             yield return new InspectableNode("what this does not say",
-                summary: "why Theorem 1's walk classes sum so simply (Theorem 5's without hops are coefficients of a product, its (vi)); the touch rule as a " +
-                         "derivation; with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
+                summary: "the touch rule on the triangle's edges, where the bond's hop is one of the loop's own, and for ZZ; " +
+                         "with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");
         }
