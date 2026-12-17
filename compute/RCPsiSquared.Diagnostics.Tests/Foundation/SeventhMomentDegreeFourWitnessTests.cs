@@ -369,20 +369,20 @@ public class SeventhMomentDegreeFourWitnessTests
             W.FourthReadings[1].Predicted);
     }
 
-    /// <summary>The touch rule at one site of the time circle (the proof's §3): the height's part in s² and a bond's two hops,
+    /// <summary>The touch rule at one site of the time circle (the proof's §3): the height's part in s², a hopping bond's two hops and a hanging ZZ's two terms,
     /// read from the one-site maps (the rate part from the dissipator itself), against the claim at every reading.</summary>
     [Fact]
     public void TouchRule_OneSite_IsTheClaim()
     {
         Assert.All(W.TouchReadings, x => Assert.True(x.Holds,
-            $"{x.Label}: height {x.Height}, ket {x.Ket}, bra {x.Bra} against {x.Claimed}"));
+            $"{x.Label}: height {x.Height}, ket {x.Ket}, bra {x.Bra} against {x.Claimed}; ZZ {x.ZzKet}, {x.ZzBra} (mixed {x.ZzMixed}) against {x.ClaimedZz}"));
         Assert.Equal(72, W.TouchReadings.Count);
         Assert.Contains(W.TouchReadings, x => x.KetHops == 2 && x.Height != new BigRational(1, 4));
         Assert.Contains(W.TouchReadings, x => x.KetHops == 1 && x.BraHops == 1);
     }
 
     /// <summary>The claim's counts by hand at w = 1/3 (stretches 1/3 and 2/3): the changed side a quarter of 1/9 + 4/9, the
-    /// other side ¼; at a site that jumps the height (1/27 + 8/27)/6 = 1/18 and 1/6 on each side.</summary>
+    /// other side ¼; at a site that jumps the height (1/27 + 8/27)/6 = 1/18 and 1/6 on each side; a hanging ZZ an eighth of (∮z)².</summary>
     [Fact]
     public void TouchRule_ByHand_AtOneThird_AndTheRatePartIsTheLetters()
     {
@@ -394,6 +394,10 @@ public class SeventhMomentDegreeFourWitnessTests
         var jumps = SeventhMomentDegreeFourClaim.TouchAtOneSite(1, 1, third);
         Assert.Equal((new BigRational(1, 18), new BigRational(1, 6), new BigRational(1, 6)), jumps);
         Assert.Throws<ArgumentException>(() => SeventhMomentDegreeFourClaim.TouchAtOneSite(1, 0, third));
+        // a hanging ZZ: (∮z)²/8, the changed side (1/3 − 2/3)²/8 = 1/72 = 5/36 − 1/8, a side left alone 1/8, a site that jumps 1/24
+        Assert.Equal((new BigRational(1, 72), new BigRational(1, 8)), SeventhMomentDegreeFourClaim.ZzAtOneSite(2, 0, third));
+        Assert.Equal((new BigRational(1, 8), new BigRational(1, 8)), SeventhMomentDegreeFourClaim.ZzAtOneSite(0, 0, third));
+        Assert.Equal((new BigRational(1, 24), new BigRational(1, 24)), SeventhMomentDegreeFourClaim.ZzAtOneSite(1, 1, third));
         // the rate part, read off the dissipator, is s·diag(1, 0, 0, −1) + 2δ·|Z⟩⟨I| on I, X, Y, Z
         foreach (var (cool, heat) in new[] { (5L, 1L), (2L, 3L) })
         {

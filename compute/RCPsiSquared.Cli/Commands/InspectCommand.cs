@@ -1254,8 +1254,8 @@ public static class InspectCommand
             "whole seventh trace against the closed forms of degree two and four together, and controls outside the class; with Z fields the " +
             "part cubic in the arrows (Theorem 4) and the frame, and with ZZ that part against the walks on the classes and the closed form on " +
             "any graph, with the fourth trace's piece, and without hops the Kronecker sum's traces against the generator and its part of " +
-            "top degree in the arrows against the closed form; and the touch rule at one site of the time circle, the height and a bond's " +
-            "two hops read from the one-site maps against the claim " +
+            "top degree in the arrows against the closed form; and the touch rule at one site of the time circle, the height, a hopping bond's " +
+            "two hops and a hanging ZZ's two terms read from the one-site maps against the claim " +
             "(typed: SeventhMomentDegreeFourClaim)",
             c => new SeventhMomentDegreeFourWitness(),
             RequiresN: false),

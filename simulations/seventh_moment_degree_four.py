@@ -50,8 +50,9 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       whole on the arcs, each term a product over the sites of the one-site maps read from the dissipator; one site's
       powers of its rate part Lambda; the triangle's sixteen circle terms against Theorem 1 and the generator; the sites that jump (an
       odd number of hops on the bra) and their groups kappa*omega*(own, own, opp); the averages over the positions and
-      r4 and opp/own from them; the touch rule at one site, and five hops against Theorem B's closed form, the bond
-      counting minus the height's count and 3
+      r4 and opp/own from them; the touch rule at one site for a hopping bond and a hanging ZZ, and five hops and a ZZ
+      taken twice against Theorem B's closed form, the hopping bond counting minus the height's count and 3, a hanging ZZ
+      minus the height's count, one with no end on the triangle -3, and two different ZZ bonds not both on the edges nothing
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -818,6 +819,15 @@ def circ_hop_parts(a, b):
     return [(-2j, {a: circ_left(CIRC_LOSS), b: circ_left(CIRC_GAIN)}), (2j, {a: circ_right(CIRC_LOSS), b: circ_right(CIRC_GAIN)})]
 
 
+CIRC_Z = np.diag([1, -1]).astype(complex)
+
+
+def circ_zz_parts(a, b):
+    """the coefficient of Delta_ab in -i*ad_H, H containing Delta_ab*Z_a*Z_b: from the left on both sites with -i, from
+    the right on both with +i; it changes no state."""
+    return [(-1j, {a: circ_left(CIRC_Z), b: circ_left(CIRC_Z)}), (1j, {a: circ_right(CIRC_Z), b: circ_right(CIRC_Z)})]
+
+
 def circ_fr(z):
     return (Fraction(z.real), Fraction(z.imag))
 
@@ -861,10 +871,11 @@ def circ_integrate(arc_factors, n):
 def circle(N, deg, inserts, record=None):
     """The coefficient of prod t_ab over the inserted hops in Tr e^{L + c/2}, part of degree deg in the rates, as
     {monomial: (re, im)}, a monomial the exponents of (s_0..s_{N-1}, delta_0..delta_{N-1}). One hop at 0, the others in
-    every cyclic order; each term (a side per hop, an order) is recorded as record(sides, order, value)."""
+    every cyclic order; each term (a side per hop, an order) is recorded as record(sides, order, value). An insert
+    ("zz", a, b) is a ZZ term, the coefficient of Delta_ab; the same term inserted twice is counted twice here."""
     P = circ_powers(deg)
     n = len(inserts)
-    parts = [circ_hop_parts(a, b) for a, b in inserts]
+    parts = [circ_zz_parts(x[1], x[2]) if x[0] == "zz" else circ_hop_parts(*x) for x in inserts]
     total = {}
     for rest in itertools.permutations(range(1, n)):
         order = (0,) + rest
@@ -936,8 +947,8 @@ def circ_eval(val, N, s, d):
 
 
 def circ_odd(N, inserts, sides):
-    """the sites with an odd number of hops on the bra (acting from the right)."""
-    return tuple(l for l in range(N) if sum(sides[k] for k in range(len(inserts)) if l in inserts[k]) % 2)
+    """the sites with an odd number of hops on the bra (acting from the right); a ZZ term changes no state."""
+    return tuple(l for l in range(N) if sum(sides[k] for k in range(len(inserts)) if l in inserts[k] and inserts[k][0] != "zz") % 2)
 
 
 def circ_omega_poly(N, a, b, weights, scale):
@@ -1130,6 +1141,11 @@ def circle_rows(seed):
     far_orders = {Fraction(np.trace(Lp_ @ Lm_).real) / 4, Fraction(np.trace(Lm_ @ Lp_).real) / 4}
     far = next(iter(far_orders)) if len(far_orders) == 1 else None
     one_ok, jump_seen, leads = far == Fraction(1, 2), 0, {}
+    # a ZZ bond hanging at the site: at q its two terms on one side give z^2 = 1, 4 of 4, on different sides z(ket)*z(bra), 0
+    Lz_, Rz_ = circ_left(CIRC_Z), circ_right(CIRC_Z)
+    far_zz = {Fraction(np.trace(Lz_ @ Lz_).real) / 4, Fraction(np.trace(Rz_ @ Rz_).real) / 4}
+    far_zz_mixed = {Fraction(np.trace(Lz_ @ Rz_).real) / 4, Fraction(np.trace(Rz_ @ Lz_).real) / 4}
+    zz_ok, zz_count = far_zz == {1} and far_zz_mixed == {0}, 0
     for (gd, gu), w in itertools.product(((5, 1), (2, 7)), (Fraction(1, 3), Fraction(2, 7), Fraction(5, 11), Fraction(3, 4))):
         sv = Fraction(gd + gu, 2)                       # s = 3, delta = 2 and s = 9/2, delta = -5/2
         Gm = circ_site_rates(gd, gu)
@@ -1154,6 +1170,18 @@ def circle_rows(seed):
             else:
                 one_ok &= height == (w ** 3 + (1 - w) ** 3) / 6 and ket == bra == Fraction(1, 6) and lead != 0
                 jump_seen += 1
+            # the ZZ pair on one side: (-i*Delta)^2 = (i*Delta)^2 = -a^2/4, the two ordered positions half of circ_free's
+            # independent ones, q's 1
+            zz_k = Fraction(1, 4) * Fraction(1, 2) * circ_free(a0, aw, jump + [Lz_, Lz_], w) / lead
+            zz_b = Fraction(1, 4) * Fraction(1, 2) * circ_free(a0, aw, jump + [Rz_, Rz_], w) / lead
+            alone, moved = Fraction(1, 8), (2 * w - 1) ** 2 / 8
+            want = {None: (alone, alone), "ket": (moved, alone), "bra": (alone, moved)}.get(kind, (Fraction(1, 24), Fraction(1, 24)))
+            zz_ok &= (zz_k, zz_b) == want and zz_k == ket - Fraction(1, 8) and zz_b == bra - Fraction(1, 8)
+            if kind != "jump":
+                zz_ok &= zz_k + zz_b == height
+            if kind in (None, "jump"):    # a single Z there adds to zero (over the states, or over the jump's position)
+                zz_ok &= circ_free(a0, aw, jump + [Lz_], w) == 0 and circ_free(a0, aw, jump + [Rz_], w) == 0
+            zz_count += 1
     check("(O) the touch rule on one site, at four positions x of the loop's second hop (each count a polynomial of degree "
           "at most three in x), at loss 5 and gain 1 and at loss 2 and gain 7: the height's part in s^2 (the rate part's own maps at second order, at "
           "third with a jump) and the bond's two hops on the ket and on the bra (times the far site's 1/2, its trace 2 of 4, "
@@ -1163,6 +1191,12 @@ def circle_rows(seed):
           "hops; the leading term the same at every position, at a site that jumps the rate of its jump, and the far "
           "site's 1/2 in each order", one_ok and jump_seen == 32 and all(len(v) == 1 for v in leads.values()) and
           all(next(iter(leads[(gd, gu, nm)])) in (gd, gu) for (gd, gu, nm) in leads if "on the ket" in nm and "on the bra" in nm))
+    check("(O) the touch rule for a ZZ bond hanging at the site, at the same placements, positions and rates: at q its two "
+          "terms on one side give 1 (z^2, 4 of 4, computed) and on different sides 0 (z(ket)*z(bra) over q's cells); on one side "
+          "the pair carries -a^2/4 and at the site the integral of z*z over its two ordered positions, so against the "
+          "leading term (int z)^2/8: 1/8 on a side the loop leaves alone, (2x - 1)^2/8 on one it changes at 0 and x, 1/24 on "
+          "each side where the site jumps; on every side the hopping bond's fraction less 1/8, and where the site returns or has "
+          "no hop the two sides together the height; a single Z, on either side, zero at a site with no hop or one that jumps", zz_ok and zz_count == 72)
 
     # five hops: the loop and a bond (0, 3) walked there and back on four sites, part of degree two; Theorem B; h + 3
     q_hop = [(0, 3), (3, 0)]
@@ -1304,6 +1338,71 @@ def circle_rows(seed):
           "exactly minus the loop's; a bond (3, 4) with no end on the triangle, on five sites, -(3 + 3) = -6",
           tb_ok and tb_rows == 6 and anti5_ok and shape_ok and rule_ok and borrowed == {1: -3, 2: 3} and not others and off_ok,
           f"(pair, count at 0, count at 3, bond): {[(o, str(x), str(y), str(z)) for o, x, y, z in seen]}, borrowed {borrowed}")
+
+    # a ZZ bond hanging at the triangle, (0, 3) on four sites, and one with no end on it, (3, 4) on five: the term taken
+    # twice (counted once, the circle counts its two orders), part of degree two, against Theorem B; -h and -3 per a^2
+    zz_rows, zz_counts = True, []
+    for N_, bond_, kap_ in ((4, (0, 3), kap4), (5, (3, 4), kap5)):
+        z_ins = [("zz",) + bond_, ("zz",) + bond_]
+        z_groups = {}
+
+        def rec_zz(sides, order, val, N_=N_, z_ins=z_ins, z_groups=z_groups):
+            g_ = z_groups.setdefault(circ_odd(N_, loop + z_ins, sides), {})
+            for k, v in val.items():
+                g_[k] = circ_gadd(g_.get(k, (Fraction(0), Fraction(0))), (v[0] / 2, v[1] / 2))
+        z_loop = {k: (v[0] / 2, v[1] / 2) for k, v in circle(N_, 2, loop + z_ins, record=rec_zz).items()}
+        z_anti = {k: (v[0] / 2, v[1] / 2) for k, v in circle(N_, 2, anti + z_ins).items()}
+        zz_rows &= bool(z_loop) and z_anti == {k: (-v[0], -v[1]) for k, v in z_loop.items()}
+        for _ in range(6):
+            while True:     # loss and gain apart at every site, and Theorem B's part not zero there
+                gd_ = [rr.randint(1, 6) for _ in range(N_)]
+                gu_ = [rr.randint(0, 6) for _ in range(N_)]
+                if any(x == y for x, y in zip(gd_, gu_)):
+                    continue
+                sg, ag = [x + y for x, y in zip(gd_, gu_)], [x - y for x, y in zip(gd_, gu_)]
+                part = T.closed_form(N_, hop3, {bond_: 1}, sg, ag) - T.closed_form(N_, hop3, {}, sg, ag)
+                if part != 0:
+                    break
+            s_ = [Fraction(x + y, 2) for x, y in zip(gd_, gu_)]
+            d_ = [Fraction(x - y, 2) for x, y in zip(gd_, gu_)]
+            v = circ_gadd(circ_gmul(circ_eval(z_loop, N_, s_, d_), L), circ_gmul(circ_eval(z_anti, N_, s_, d_), (L[0], -L[1])))
+            zz_rows &= v[1] == 0 and 2 ** 7 * f7 * v[0] == part
+        # every group exactly c * omega of its pair, the three pairs only, and c in Theorem 1's unit per a^2 = (2 Delta)^2
+        cs = []
+        for odd, g_ in z_groups.items():
+            g_ = {k: v for k, v in g_.items() if v != (0, 0)}
+            if not g_:
+                continue
+            if odd not in ((0, 1), (1, 2), (0, 2)) or any(v[0] != 0 for v in g_.values()):
+                zz_rows = False
+                continue
+            a_ = [l for l in odd if (l + 1) % 3 in odd][0]
+            b_ = (a_ + 1) % 3
+            ea, eb = [0] * (2 * N_), [0] * (2 * N_)
+            ea[N_ + a_] += 1
+            ea[b_] += 1
+            eb[N_ + b_] += 1
+            eb[a_] += 1
+            c_ = g_.get(tuple(ea), (0, 0))[1]
+            zz_rows &= g_ == {tuple(ea): (Fraction(0), c_), tuple(eb): (Fraction(0), -c_)}
+            cs.append((odd, c_ / (2 * kap_) / 4))
+        zz_counts.append((bond_, sorted(cs)))
+    # two different ZZ bonds, not both on the edges: sharing their far end, a single Z at two sites of the triangle, one of
+    # which jumps; otherwise a single Z at an end off the triangle that the other does not touch
+    pairs = [(4, (0, 3), (1, 3)), (4, (0, 3), (2, 3)), (4, (0, 3), (0, 1)), (5, (0, 3), (0, 4)), (5, (0, 3), (3, 4))]
+    cross = [circle(N_, 2, lp + [("zz",) + b1, ("zz",) + b2]) for N_, b1, b2 in pairs for lp in (loop, anti)]
+    zz_rows &= all(c_ == {} for c_ in cross) and len(cross) == 10
+    # minus the height's count at site 0 that the five hops read, and minus 3 at a site off the triangle
+    h0 = {o: -x for o, x, _, _ in seen}
+    zz_rows &= zz_counts == [((0, 3), sorted(h0.items())), ((3, 4), [((0, 1), -3), ((0, 2), -3), ((1, 2), -3)])]
+    check("(O) a ZZ bond on the circle, the term taken twice: (0, 3) hanging at site 0 on four sites and (3, 4) with no end "
+          "on the triangle on five; with the reversed loop (its polynomial exactly minus the loop's) it is the Delta^2 part of "
+          "Theorem B's closed form (2^7 * 7! times it, six rate points each, loss and gain apart and that part not zero); "
+          "grouped by the sites with an odd number of hops on the bra, only the triangle's three pairs, each group exactly "
+          "c*omega of its pair, and in Theorem 1's unit per a^2 = (2 Delta)^2 minus the height's count at site 0, -1, -2, -1 "
+          "for (0, 1), (1, 2), (2, 0), against the hopping bond's -4, -5, -4 above, and -3 with no end on the triangle; no "
+          "borrowed triangle; two different ZZ bonds not both on the edges, (0, 3) with (1, 3), (2, 3), (0, 1), (0, 4) and (3, 4), "
+          "nothing", zz_rows, f"{zz_counts}")
 
 
 def main():

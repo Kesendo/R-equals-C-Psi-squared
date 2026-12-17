@@ -46,9 +46,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// fourth trace's form on graphs of three to six sites and against the generator where read (<see cref="TopReadings"/>); and
 /// for m = 3..11 the Kronecker trace split by degree in the arrows, the top one T(m, k) (<see cref="PowerReadings"/>).</para>
 ///
-/// <para>The touch rule at one site of the time circle (the proof's §3): the height's part in s² and a bond's two hops on the
-/// ket and on the bra, read from the one-site maps on the letters and integrated over the placements, against
-/// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> at four positions of the loop's hops (each count a polynomial of
+/// <para>The touch rule at one site of the time circle (the proof's §3): the height's part in s², a hopping bond's two hops
+/// and a hanging ZZ's two terms on the ket and on the bra, read from the one-site maps on the letters and integrated over the
+/// placements, against <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> and
+/// <see cref="SeventhMomentDegreeFourClaim.ZzAtOneSite"/> at four positions of the loop's hops (each count a polynomial of
 /// degree at most three in the position)
 /// (<see cref="TouchReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
@@ -205,13 +206,16 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// <summary>The touch rule at one site (the proof's §3) on the time circle of its §2 at τ = 1: one site's maps on its
     /// Pauli letters, read from the operators (left and right multiplication by σ⁻ = |0⟩⟨1| and σ⁺, the rate part from the
     /// dissipator itself), the loop's two hops at the positions 0 and W, and the rate part's own maps (the height's part in s², at
-    /// a site that jumps with the jump) or a bond's two hops (with the jump where the site jumps) at uniform positions,
-    /// integrated exactly over the placements; against
-    /// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/>.</summary>
+    /// a site that jumps with the jump), a hopping bond's two hops or a hanging ZZ's two terms on one side (with the jump where
+    /// the site jumps) at uniform positions, integrated exactly over the placements; against
+    /// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> and <see cref="SeventhMomentDegreeFourClaim.ZzAtOneSite"/>, the
+    /// far site's ZZ terms on different sides nothing.</summary>
     public sealed record TouchReading(string Label, int KetHops, int BraHops, BigRational W, BigRational Height, BigRational Ket,
-        BigRational Bra, (BigRational Height, BigRational Ket, BigRational Bra) Claimed)
+        BigRational Bra, (BigRational Height, BigRational Ket, BigRational Bra) Claimed, BigRational ZzKet, BigRational ZzBra,
+        BigRational ZzMixed, (BigRational Ket, BigRational Bra) ClaimedZz)
     {
-        public bool Holds => Height == Claimed.Height && Ket == Claimed.Ket && Bra == Claimed.Bra;
+        public bool Holds => Height == Claimed.Height && Ket == Claimed.Ket && Bra == Claimed.Bra
+                             && ZzKet == ClaimedZz.Ket && ZzBra == ClaimedZz.Bra && ZzMixed.IsZero;
     }
 
     public IReadOnlyList<TouchReading> TouchReadings { get; }
@@ -336,8 +340,9 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// <summary>Reads the touch rule at one site: the loop's maps <paramref name="atZero"/> and <paramref name="atW"/> (both
     /// null for a site without the loop's hops), loss <paramref name="cool"/> and gain <paramref name="heat"/> (5 and 1 or 2 and 7 below). The height's part in s² is the rate part's
     /// own maps at second order (at third where the site jumps, its leading term one jump), over 2! or 3!, over s²; a bond's
-    /// two hops on the ket and on the bra are their integral times the far site's ½ (its trace, 2 of 4, computed); each
-    /// against the leading term.</summary>
+    /// two hops on the ket and on the bra are their integral times the far site's ½ (its trace, 2 of 4, computed); a hanging
+    /// ZZ's two terms on one side their integral over the two ordered positions times a quarter and the far site's 1 (z², 4 of
+    /// 4, computed; on different sides it gives nothing, also computed); each against the leading term.</summary>
     public static TouchReading ReadTouch(string label, GaussianRational[,]? atZero, GaussianRational[,]? atW, int ketHops, int braHops,
         BigRational w, long cool = 5, long heat = 1)
     {
@@ -354,11 +359,21 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         BigInteger fact = order == 3 ? 6 : 2;
         // the far site q: the bond's two hops on one side of it, both orders, against its 4 without hops
         var far = (TraceOf(new[] { Left(gain), Left(loss) }).Re + TraceOf(new[] { Left(loss), Left(gain) }).Re) / 2 / new BigRational(4);
+        // a ZZ bond hanging here: at q its two terms on one side (z² over q's cells) and on different sides (z of the ket's state times z of the bra's);
+        // on one side −a²/4 = (∓iΔ)² per a² = (2Δ)², and the two ordered positions half of the independent ones
+        var z = Two(1, 0, 0, -1);
+        var farZz = TraceOf(new[] { Left(z), Left(z) }).Re / new BigRational(4);
+        var farZzMixed = TraceOf(new[] { Left(z), Right(z) }).Re / new BigRational(4);
+        var zzScale = new BigRational(1, 8) * farZz;
         return new TouchReading(label, ketHops, braHops, w,
             Placements(atZero, atW, Enumerable.Repeat(g, order).ToArray(), w) / new BigRational(fact) / lead / s2,
             far * Placements(atZero, atW, jump.Concat(new[] { Left(loss), Left(gain) }).ToArray(), w) / lead,
             far * Placements(atZero, atW, jump.Concat(new[] { Right(loss), Right(gain) }).ToArray(), w) / lead,
-            SeventhMomentDegreeFourClaim.TouchAtOneSite(ketHops, braHops, w));
+            SeventhMomentDegreeFourClaim.TouchAtOneSite(ketHops, braHops, w),
+            zzScale * Placements(atZero, atW, jump.Concat(new[] { Left(z), Left(z) }).ToArray(), w) / lead,
+            zzScale * Placements(atZero, atW, jump.Concat(new[] { Right(z), Right(z) }).ToArray(), w) / lead,
+            farZzMixed,
+            SeventhMomentDegreeFourClaim.ZzAtOneSite(ketHops, braHops, w));
     }
 
     /// <summary>The loop's two maps at a site: <paramref name="zeroOnKet"/> and <paramref name="wOnKet"/> say on which side
@@ -733,7 +748,7 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"without hops the Kronecker sum's traces m = 1..9 {(KroneckerReadings.All(x => x.Holds) ? "are" : "are NOT")} the generator's on {KroneckerReadings.Count} graphs, " +
         $"its part of top degree in the arrows {(TopReadings.All(x => x.Holds) ? "is" : "is NOT")} the form's on {TopReadings.Count} graphs of three to six sites, " +
         $"and on {PowerReadings.Count} powers m = 3..11 the top part {(PowerReadings.All(x => x.Holds) ? "is" : "is NOT")} T(m, k), zero at m ≡ 1, 2 mod 4; " +
-        $"at one site of the time circle the touch rule's counts {(TouchReadings.All(x => x.Holds) ? "are" : "are NOT")} the claim's on {TouchReadings.Count} readings.";
+        $"at one site of the time circle the touch rule's counts, the height's, a hopping bond's and a hanging ZZ's, {(TouchReadings.All(x => x.Holds) ? "are" : "are NOT")} the claim's on {TouchReadings.Count} readings.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -802,7 +817,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
             foreach (var x in TouchReadings)
                 yield return new InspectableNode(
                     displayName: "the touch rule at one site, " + x.Label,
-                    summary: $"against the leading term, the height's part in s² {x.Height}, the bond's two hops on the ket {x.Ket} and on the bra {x.Bra}; " +
+                    summary: $"against the leading term, the height's part in s² {x.Height}, the bond's two hops on the ket {x.Ket} and on the bra {x.Bra}, " +
+                             $"a hanging ZZ's two terms on the ket {x.ZzKet} and on the bra {x.ZzBra} per a² (at the far site on different sides {x.ZzMixed}); " +
                              (x.Holds ? "the claim's" : "NOT the claim's") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)

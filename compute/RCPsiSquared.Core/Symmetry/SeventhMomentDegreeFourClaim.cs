@@ -35,8 +35,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Derived in the proof: at this order only the words whose three hops go once round a triangle survive, so the part is Im of the loop
 /// times one polynomial in the rates, the same for every triangle, evaluated by an exact fit and by hand on a time circle with
 /// the hops on it (each site a two-state process on the arc where its ket and bra agree, the weights 1 and 2 in the ratio of two averages over the hops' positions,
-/// the touch rule derived there for the heights and the hopping bonds hanging at the triangle, <see cref="TouchAtOneSite"/>, and read
-/// for ZZ and on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
+/// the touch rule derived there for the heights and the bonds hanging at the triangle, hopping or ZZ, <see cref="TouchAtOneSite"/> and
+/// <see cref="ZzAtOneSite"/>, and read on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
 /// Pauli letters (one arrow I → Z, three hops, the heights summed as h₃) the sites off a triangle add one constant to
 /// every height, and over their letters that leaves the product of the fifth and second traces, nothing connected.</para>
 ///
@@ -369,6 +369,30 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
         };
     }
 
+    /// <summary>A ZZ bond Δ·Z_m·Z_q hanging at the site, at the same place on the time circle as <see cref="TouchAtOneSite"/>:
+    /// its two terms on the ket and on the bra, each against the site's leading term and per a² = (2Δ)². A ZZ term changes no
+    /// state and reads on its side the sign z = ±1 of each state it meets (on the cells); at q, whose states nothing changes,
+    /// the two terms on different sides give z of q's ket state times z of its bra state, nothing over q's four cells, and on one side z² = 1, 4 of 4. On that
+    /// side they carry (∓iΔ)² = −a²/4 and at the site the integral of z·z over their two ordered positions, ½·(∮z)², so
+    /// (∮z)²/8: ⅛ on a side the loop leaves alone, (2w − 1)²/8 on one it changes at 0 and w, and 1/24 on each side where the
+    /// site jumps (the jump uniform on the circle as the second change, (2u − 1)² averaging ⅓). With at most two stretches on a
+    /// side, adding to 1, 2·(ℓ₁² + ℓ₂²) − (ℓ₁ − ℓ₂)² = 1, so each side is <see cref="TouchAtOneSite"/>'s less ⅛: times 12 a ZZ bond
+    /// hanging at a site counts minus the height there (on average where the site jumps), where the hopping bond counts minus
+    /// the height and 3, and where the site returns to its population its two sides together are the height at every w.</summary>
+    public static (BigRational Ket, BigRational Bra) ZzAtOneSite(int ketHops, int braHops, BigRational w)
+    {
+        var eighth = new BigRational(1, 8);
+        var moved = (2 * w - 1) * (2 * w - 1) / 8;
+        return (ketHops, braHops) switch
+        {
+            (0, 0) => (eighth, eighth),
+            (2, 0) => (moved, eighth),
+            (0, 2) => (eighth, moved),
+            (1, 1) => (new BigRational(1, 24), new BigRational(1, 24)),
+            _ => throw new ArgumentException("the loop puts two hops at a site of the triangle, both on the ket, both on the bra or one on each, and none at a site off it"),
+        };
+    }
+
     /// <summary>Theorem 5 (vi): on a graph without hops, Tr((2L + c)^m) = 2^m·Tr((L + c/2)^m) by the Kronecker sum, no generator.
     /// On the span of the products with |0⟩⟨1| (ξ_a = +1) or |1⟩⟨0| (ξ_a = −1) at the sites a of a set 𝒞 and I or Z at every
     /// other site, 2L + c is −4i·Σ_{a∈𝒞} h_a·ξ_a plus, on each other site b, 2Λ_b = [[γ↓_b + γ↑_b, −2i·χ_b], [2(γ↓_b − γ↑_b) − 2i·χ_b,
@@ -569,8 +593,11 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "on the ket or on the bra and a jump both, the bond's two hops fall inside one stretch between the changes the loop's hops and the jumps make, " +
                          "so the rule is derived for the heights and " +
                          "the hopping bonds hanging at the triangle (a side the loop leaves alone counts 3, one it changes 2 on average, the heights 1, 2, 3 on average: the bond minus the height's count and 3 per a², " +
-                         "against the height's count per s², the product 3 and −6; TouchAtOneSite at one site, the averages and the bonds' totals in the gate's row (O)); for ZZ and on the " +
-                         "triangle's edges, the pair's own edge outside it, read");
+                         "against the height's count per s², the product 3 and −6; TouchAtOneSite at one site, the averages and the bonds' totals in the gate's row (O)); " +
+                         "a ZZ term changes no state and reads on its side the sign z of each state; at the far site its two terms on different sides add to zero, so they sit on one side and give (∮z)²/8 of −a² there, " +
+                         "a hopping bond's fraction less ⅛ on every side (3/2 in the unit; one stretch or two, adding to 1), minus the height's count per a² against the product's −3 (ZzAtOneSite), " +
+                         "and two different ZZ bonds, not both on the edges, leave a single Z at a site off the triangle or one that jumps, where in the part with ω it adds to zero: derived too; " +
+                         "on the triangle's edges, the pair's own edge and a ZZ on an edge, outside the rule, read");
             yield return new InspectableNode("a line of rate points",
                 summary: "on the triangle, on γ↑ = e + m·γ↓ the whole Tr((L + c/2)⁷) is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], b the flow of β; " +
                          "on γ↓ = e it is e·[3360·Im·V(γ↑) + 10752·⟨γ↑, b⟩]; the shear δ → δ + ν·s takes a line to one arrow, the form of a temperature " +
@@ -599,7 +626,7 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "closed (HopFreeTrace), even in each height, and its part of top degree k = ⌊m/2⌋ in the arrows is T(m, k), zero at " +
                          "m ≡ 1, 2 mod 4 (HopFreeArrowTop); at m = 7 that is the form without hops, each constant read off one Taylor coefficient of a product of cosh's");
             yield return new InspectableNode("what this does not say",
-                summary: "the touch rule on the triangle's edges, where the bond's hop is one of the loop's own, and for ZZ; " +
+                summary: "the touch rule on the triangle's edges, where the bond's hop is one of the loop's own or, for a ZZ, its other end, too, is a site the loop changes; " +
                          "with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");
