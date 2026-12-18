@@ -31,7 +31,7 @@ Composing with the committed one-sided X^N bridge (the Lattice reading L(t)[i,j]
 
 ## Verification (the adopted pins)
 
-Adopted into MirrorWorld as `GammaFold` (`compute/MirrorWorld/GammaFold.cs`, run mode `gammafold N`; MirrorWorld's adoption-time suite had 240 tests, including `GammaFoldTests`; current count in the MirrorWorld README):
+Adopted into MirrorWorld as `GammaFold` (`compute/MirrorWorld/GammaFold.cs`, run mode `gammafold N`; MirrorWorld's adoption-time suite had 240 tests, including `GammaFoldTests`; current count in [MirrorWorld.Tests](../../compute/MirrorWorld.Tests/README.md)):
 
 - the generator identity per cell at machine zero (2.2e−16) for a non-uniform site profile, ZZ on or off;
 - the fixed-σ formal affine identities exactly (involution, translation step 2σ), and the order-two physical profile/rule composite separately;

@@ -4,9 +4,9 @@
 
 <!-- STAGE 0 SWEEP RECORD
 Stores searched for a page that tells how to use the sieve and the stitch, and what they returned.
-compute/MirrorWorld/README.md: the Sieve.cs row (the readers, the verdicts, the ring laws with their conditions, the
-families and their counts) and the Stitch.cs row (Theorem 2 as a binomial system, the local no, the window, the free
-chain), the test inventory, the Run block (sieve 3 6 Z and sieve cells 9 XXX:1,XYX:1 Z), and Start here, which linked three pages before
+compute/MirrorWorld/objects/INSTRUMENTS.md: the Sieve section (the readers, the verdicts, the ring laws with their conditions, the
+families and their counts) and the Stitch section (Theorem 2 as a binomial system, the local no, the window, the free
+chain). compute/MirrorWorld.Tests/README.md: the test inventory. compute/MirrorWorld/README.md: the two lines, the Run block (sieve 3 6 Z and sieve cells 9 XXX:1,XYX:1 Z), and Start here, which linked three pages before
 this one. compute/MirrorWorld/Sieve.cs: the head comment (the verdicts, the order, what holds past the N read), Run (the
 order the readers are asked, the ring law computed before the letters, the refusal of a cell whose smallest chain and
 ring pass maxN), Through (the letter at each N, the verdict, BrokenFrom with its reader past maxN, the ring law checked
@@ -62,10 +62,10 @@ near one cannot be right; the end count's hardening; its typed twin; the sieve's
 crash on a word, the free chain's moduli in 64 bits; the theodolite's open traverse: a period read past the twelve sites
 a setting holds; this page: verdicts defined wider than the code, a reader called second that is asked first). Adjacency: SignedMaskBalanceClaim's Theorem D and Corollary E2
 beside Stitch.RingLaw, the same laws implemented twice and never held against each other; PlanarHoppingWitness beside
-the sieve's Theorem 8 law; the three Marrakesh cells beside the first census. Copies to keep in step: the README's two
-rows, Start here and Run block, the RunModes lines, SEXTANT.md (every N, and its record's sentence on the sieve), THEODOLITE.md
+the sieve's Theorem 8 law; the three Marrakesh cells beside the first census. Copies to keep in step: the Sieve and Stitch sections of objects/INSTRUMENTS.md, the README's two
+lines, Start here and Run block, the RunModes lines, SEXTANT.md (every N, and its record's sentence on the sieve), THEODOLITE.md
 (its record, Every N), ENDCOUNT.md (Other doors, What it cannot do), the experiment page, experiments/README.md's row,
-the record of PROOF_SIGNED_MASK_BALANCE.md (the sieve's first yes), and CLAUDE.md, which is local.
+and the record of PROOF_SIGNED_MASK_BALANCE.md (the sieve's first yes).
 The outputs below are real runs, made on 2026-12-01.
 -->
 
@@ -213,4 +213,4 @@ The integers can come from measurements, converted as on [the sextant's page](SE
 
 ## Where it comes from
 
-The objects in full: the Sieve.cs and Stitch.cs rows of the [MirrorWorld README](../README.md) and the head comments of `compute/MirrorWorld/Sieve.cs` and `compute/MirrorWorld/Stitch.cs`. How they were built, the censuses and the residues: [The Sieve and the Stitch](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md). The theorems: [the complement connection](../../../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) (Theorem 2, the stitch; Theorems 8, 9 and 10, ring laws), [the signed balance of the flip masks](../../../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md) (F173 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f173): Theorem D and Corollaries E2 and A′, ring laws; Corollary E1, under its own conditions the free chain's case of a character ratio), and the end count's [F158](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) on [its page](ENDCOUNT.md); the theodolite's every-N reading on [its page](THEODOLITE.md#every-n). Its tests: `compute/MirrorWorld.Tests/SieveTests.cs`, `StitchTests.cs`, and `RunModesTests.cs` for the two doors. The stitch here is MirrorWorld's reader; the second clock's stitch in the main repository's typed layer is another object. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.
+The objects in full: the [Sieve](../objects/INSTRUMENTS.md#sieve) and [Stitch](../objects/INSTRUMENTS.md#stitch) sections of the instrument objects and the head comments of `compute/MirrorWorld/Sieve.cs` and `compute/MirrorWorld/Stitch.cs`. How they were built, the censuses and the residues: [The Sieve and the Stitch](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md). The theorems: [the complement connection](../../../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) (Theorem 2, the stitch; Theorems 8, 9 and 10, ring laws), [the signed balance of the flip masks](../../../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md) (F173 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f173): Theorem D and Corollaries E2 and A′, ring laws; Corollary E1, under its own conditions the free chain's case of a character ratio), and the end count's [F158](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) on [its page](ENDCOUNT.md); the theodolite's every-N reading on [its page](THEODOLITE.md#every-n). Its tests: `compute/MirrorWorld.Tests/SieveTests.cs`, `StitchTests.cs`, and `RunModesTests.cs` for the two doors. The stitch here is MirrorWorld's reader; the second clock's stitch in the main repository's typed layer is another object. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.

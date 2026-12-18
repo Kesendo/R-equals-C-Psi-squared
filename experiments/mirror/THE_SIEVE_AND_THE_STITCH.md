@@ -28,7 +28,7 @@ Take a chain of qubits, or a ring, and let every qubit stand in light: the repos
 <!-- STAGE 0 SWEEP RECORD (for us, not for the reader: hidden on GitHub, read by every session, agent and hook)
 
 What the repo already held (sweep, 2026-11-20). The instruments themselves: compute/MirrorWorld/Sieve.cs and
-Stitch.cs with their header comments, the README rows of both, the run modes in Program.cs (sieve, sieve cells),
+Stitch.cs with their header comments, their sections in compute/MirrorWorld/objects/INSTRUMENTS.md, the run modes in Program.cs (sieve, sieve cells),
 SieveTests.cs and StitchTests.cs. The pages they read: PROOF_PALINDROME_COMPLEMENT_CONNECTION (Theorem 2, the base of
 the stitch; Theorem 8, the absent edges, live as PalindromeComplementConnectionClaim.PlanarHoppingPalindrome with PlanarHoppingWitness at the inspect root planarhopping, and read by the sieve as a ring law on a
 uniform cell), PROOF_SIGNED_MASK_BALANCE (F173: Theorem D, Corollary E2 and Corollary A′ adopted as
@@ -53,7 +53,7 @@ meet. The word "the stitch" is taken elsewhere for another object: SecondClockRe
 SecondClockRegimeClaimRegistration in Runtime, BlockSpectrumWitness, the
 secondclock root's description in Cli's InspectCommand, and FOLD_SHADOW_IN_EXISTING_HARDWARE's cross-run stitch (reused in
 ABSORPTION_RUNG_LADDER_HARDWARE_PREDICTION);
-MirrorWorld's README calls its stitch a working name, and neither word is in check_spent_words. docs/CAUGHT_ERRORS.md:
+MirrorWorld's Stitch section (compute/MirrorWorld/objects/INSTRUMENTS.md) calls its stitch a working name, and neither word is in check_spent_words. docs/CAUGHT_ERRORS.md:
 entries on F173's sweep naming the stitch, one on Sieve.Count and negative rates (fixed in the code: a negative rate is
 refused), and one on the golden window's certificate said to hold on any topology (the router exists on the ring only
 at 4 | N). experiments/: no other page on the instruments; experiments/mirror/SYMMETRY_CENSUS.md is another census

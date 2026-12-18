@@ -7461,7 +7461,7 @@ every site watched at rates 1 to 3, axes and fields built from directions with e
 at least one axis off the letters, a third axis drawn in the plane of two in a third of the draws; 2000
 draws at N = 3 on the chain and ring, 2000 at N = 4 on the chain, ring, star and K₄, 600 at N = 5 on the
 chain and ring) the colours agree with the exact decision of
-[MirrorWorld's sextant](../compute/MirrorWorld/README.md) (an element, or an odd centred trace not zero
+[MirrorWorld's sextant](../compute/MirrorWorld/objects/INSTRUMENTS.md#sextant) (an element, or an odd centred trace not zero
 modulo a prime) on every one, while the clauses read with directions miss on 752, 672 admitted that do
 not pair and 80 forbidden that do (run mode `sextant tilted N TRIALS SEED` with those TRIALS at seed 1;
 `SextantTests.Off_The_Letters_The_Cube_Rule_Reads_F138s_Classes` pins a fixed-seed draw and these rows,

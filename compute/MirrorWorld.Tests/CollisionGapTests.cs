@@ -599,7 +599,7 @@ public class CollisionGapTests
     // stays green; what it can catch is a corrupted SECOND setting. So the property that actually
     // matters is asserted directly here as well: the second zeta has exact multiplicative order 2n,
     // walked power by power rather than taken from RootOfOrder's own test. The agreement over all 2558
-    // pairs is kept beside it as a MEASUREMENT of this census, which is what the README cites.
+    // pairs is kept beside it as a MEASUREMENT of this census, which is what compute/MirrorWorld.Tests/README.md cites.
     [Fact]
     public void TheSecondSettingIsARealSecondFieldAndTheTwoNeverDisagreeHere()
     {

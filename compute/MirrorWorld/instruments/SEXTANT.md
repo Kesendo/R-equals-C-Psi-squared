@@ -3,11 +3,10 @@
 **The question it answers.** You give it a setting: a Hamiltonian in Pauli strings, jumps on single sites and jump strings on several, integer coefficients and rates, one to six sites. It answers whether the spectrum of the setting's Lindblad generator L pairs, that is, whether its eigenvalues, counted with multiplicity, are unchanged under λ ↦ −λ − c, and it names the reader, one of the eight tests below, that decided. A pairing can only be centred at the mean eigenvalue, −c/2 = Tr L / 4^N, so the setting fixes c. Below the answer, a line can name sectors whose spectra pair each about a centre of its own, and below a yes another can name inputs at every value of which it still holds, read for one element.
 
 <!-- STAGE 0 SWEEP RECORD
-Stores searched for a page that tells how to use the sextant, and what they returned. compute/MirrorWorld/README.md:
-the Sextant row of the table (about 11,000 characters, the object's full account) and the Run block, which lists
-sextant decide with two examples; no page of its own. CLAUDE.md: the Sextant paragraph of the MirrorWorld section,
-the source of the reader order below, checked line by line against Sextant.Decide in compute/MirrorWorld/Sextant.cs
-and its header comment. compute/MirrorWorld.Tests/SextantTests.cs: the setting that ends SymmetricModP (the "unseen"
+Stores searched for a page that tells how to use the sextant, and what they returned. compute/MirrorWorld/objects/INSTRUMENTS.md:
+the Sextant section (about 12,000 characters, the object's full account). compute/MirrorWorld/README.md: the Sextant line and the Run block, which lists
+sextant decide with two examples. compute/MirrorWorld/Sextant.cs: Sextant.Decide and its header comment, against
+which the reader order below is checked line by line. compute/MirrorWorld.Tests/SextantTests.cs: the setting that ends SymmetricModP (the "unseen"
 chain, written here as one line). compute/MirrorWorld.Tests/TheodoliteTests.cs, the sodium block: the nucleus enters
 the theodolite through Theodolite.Setting.Of with jump strings and the end count through Sieve.Count of that
 setting; one nucleus's map S is read by Theodolite.Read on the setting without the ZZ jump, the two-nucleus chain
@@ -272,4 +271,4 @@ What the rounding can move depends on the jumps and on H.
 
 ## Where it comes from
 
-The object in full: the Sextant row of the [MirrorWorld README](../README.md), and the header of `compute/MirrorWorld/Sextant.cs`, which names every reader it calls. The moves it searches: [the one square, §9](../../../docs/THE_ONE_SQUARE.md#9-the-moves-and-the-two-questions). Its tests: `compute/MirrorWorld.Tests/SextantTests.cs`. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.
+The object in full: [its section of the instrument objects](../objects/INSTRUMENTS.md#sextant), and the header of `compute/MirrorWorld/Sextant.cs`, which names every reader it calls. The moves it searches: [the one square, §9](../../../docs/THE_ONE_SQUARE.md#9-the-moves-and-the-two-questions). Its tests: `compute/MirrorWorld.Tests/SextantTests.cs`. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.

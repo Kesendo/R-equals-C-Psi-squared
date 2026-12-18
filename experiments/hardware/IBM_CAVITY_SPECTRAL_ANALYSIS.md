@@ -273,7 +273,7 @@ Every figure in these three paragraphs is emitted by
 file as the tables above. Read them there rather than reconstructing the
 harness: the array-order counts are sampled (200 permutations at each of the
 RNG seeds 0, 12345 and 7) and the paired test quotes RNG seed 0. "Seed" here
-is numpy's, not the repo's [Seed](../../compute/MirrorWorld/README.md) object.
+is numpy's, not the repo's [Seed](../../compute/MirrorWorld/objects/MIRRORS.md#seed) object.
 
 What is NOT true, and an earlier version of this page claimed it, is that the
 difference between the columns is bookkeeping noise that a larger sample would

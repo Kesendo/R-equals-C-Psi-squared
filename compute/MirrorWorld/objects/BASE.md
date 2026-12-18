@@ -1,0 +1,21 @@
+# MirrorWorld objects: the base
+
+The full account of each object of this group whose account is longer than a line of the README's table, in the words it had as a row of that table. The index, one line per object, is [What is here](../README.md#what-is-here); each object's own head comment sits in its `.cs` file.
+
+## ModP
+
+[`ModP.cs`](../ModP.cs)
+
+the world's **exact arithmetic**, in one place: `Mod`, `AddMod`, `MulMod`, `ModPow`, `ModInverse`, `SqrtMinusOne`, `IsPrime`, `PrimeFactors`, `RootOfOrder`, `Rank`, `SparseRank` (the same elimination on rows given as column maps, for the end count's Pauli-string columns), `CyclotomicPrime`. Seven objects walk past the wall by refusing floating point (Seed, LevelCollision, BlindSeat, Divisor, Crack, CollisionGap, EndCount) and this is the arithmetic all seven are written in. `CyclotomicPrime(order, above)` (2026-09-08) is: the first prime ≡ 1 mod `order` above a floor usable by the bounded x<500 root search, which is the field a comb is read in since 2cos(mπ/n) = ζ^m + ζ^−m. It was private inside `LevelCollision` until `CollisionGap` needed the same search, and moving it rather than copying it is the whole point of this file. ONE prime list, `{998244353, 1004535809}` (EndCount's upper bounds and lift read ten, these two first, as plain integer ranks), and the choice is forced rather than preferred: both are 1 mod 4, so −1 is a square at each and Divisor's GAUSSIAN ranks can share the list with the plain integer ranks; a list headed by 2³¹−1, which is 3 mod 4, cannot do that at both of its primes, and a shared list is exactly one that must serve at both. The int-before-widening trap is guarded here, in one place, together with a refusal of a non-positive modulus and of a ragged row set. Not a GameObject: it states no physics, prints nothing and appears in no Own or Inherited bucket, the shape `Formulas` and `Topology` already have here. Gated by `ModPTests`, every gate against a route independent of the one it judges
+
+## Binomials
+
+[`Binomials.cs`](../Binomials.cs)
+
+the theodolite's **binomial machinery**, like `ModP` no GameObject: equations ∏ u^e = Num/Den with integer exponents and Gaussian-integer constants (`GaussBig`), kept as equations and never as numbers; `Solve` decides a system by Euclid on the exponent columns (unimodular row operations, the constants carried multiplicatively and cancelled by their Gaussian common divisor), consistent exactly when every emptied row reads Num = Den; `RationalSolution` gives a point only where no irrational root is needed (`SquareRoot`, exact or absent).
+
+## Formulas
+
+[`Formulas.cs`](../Formulas.cs)
+
+the adopted F-registry closed forms (112 members over 65 distinct F/D ids, plus the two helpers `OmegaMem` and `Qstar`, so 114 public members; F161's five integer faces are the newest, 2026-09-08), each verbatim and tier-tagged. The ids are NOT contiguous: 33 of F1..F71 are absent, so this file is a chosen subset of the registry and not a prefix of it. Count them by scanning every `public` line for an `F<n>_`/`D<n>_` identifier; a regex keyed on the return type misses the four tuple-returning members (F3, F7, F8, F63) and undercounts by ten members and four ids (102/61 against the 112/65 above; it read 98/60 against 102/63 on 2026-08-24, when the gap was four and three)

@@ -12,7 +12,7 @@ compute/MirrorWorld/LetterCube.cs: the head comment (coordinates, heights, steps
 words, what stays outside, the words fenced) and every member; Own lists coordinates, height, step, arrow and moves,
 not a state's words. compute/MirrorWorld/Program.cs: the run mode lettercube (N from 1 to 8, 4 when left out, the
 refusal, anything after N ignored, the steps read on min(N, 4) sites, the heights and arrows printed as the real
-part of 4T over four). RunModes.cs: its help line. compute/MirrorWorld/README.md: the LetterCube.cs row, the Run block
+part of 4T over four). RunModes.cs: its help line. compute/MirrorWorld/objects/INSTRUMENTS.md: the LetterCube section. compute/MirrorWorld/README.md: the LetterCube line, the Run block
 line, Start here. compute/MirrorWorld.Tests: LetterCubeTests (29 tests, 41 cases: the letters' points, the strings
 filling the even points of the tetrahedron as sets at N = 1 to 6, the centre counted at N = 2, 4, 6 and 8, the heights
 against the dense dissipator, the half-turns over every rate triple from 0 to 3, R against a table of letters and
@@ -59,10 +59,10 @@ term fits).
 Adjacency: the end count's two ends under light along Z on every site sit on the cube's two edges, joined in §8's
 subsection on the two ends and in neither object's code; PauliMode's Klein cells, (n_Y, n_Z) mod 2, are a function of
 the point, and neither names the other; Hardness.Cube and the Carrier are docked in the tests; LetterCube cites the character of
-MirrorGroup.AdZ, and MirrorGroup cites LetterCube for the closure. Copies to keep in step: the README's LetterCube.cs row, its Sextant.cs row, Run block and Start
+MirrorGroup.AdZ, and MirrorGroup cites LetterCube for the closure. Copies to keep in step: the LetterCube and Sextant sections of objects/INSTRUMENTS.md, the README's lines for both, its Run block and Start
 here, the help line, the comments of LetterCube.cs on non-Pauli jumps and on the uniform moves, LetterCubeTests' comment on the
 closure, docs/THE_ONE_SQUARE.md (its Status line, §9's paragraph on where the answers already stood, and §12, on the
-uniform moves), SEXTANT.md (reader 3) and CLAUDE.md, which is local.
+uniform moves) and SEXTANT.md (reader 3).
 The outputs below are real runs, made on 2026-12-02.
 -->
 

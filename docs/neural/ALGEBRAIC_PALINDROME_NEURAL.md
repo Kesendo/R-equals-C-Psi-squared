@@ -27,7 +27,7 @@ normalisation hazards. The executable sources inspected are
 [canonical gate](../../simulations/neural/neural_translation_gate.py) and
 [tests](../../simulations/neural/tests/test_neural_palindrome.py), the
 [MirrorWorld owner](../../compute/MirrorWorld/NeuralPalindrome.cs) and
-[README](../../compute/MirrorWorld/README.md), and the
+[full account](../../compute/MirrorWorld/objects/MIRRORS.md#neuralpalindrome), and the
 [C. elegans controls](../../simulations/neural/celegans_pairing_controls.py)
 with their [stored output](../../simulations/results/celegans_pairing_controls.txt).
 The [V-effect page](V_EFFECT_NEURAL.md) and current

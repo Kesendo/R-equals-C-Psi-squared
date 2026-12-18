@@ -48,7 +48,7 @@ public class LatticeTests
     // the whole question -- making the contraction order-canonical under the complement, or
     // contracting the turned world against the complemented index directly -- is an engine change
     // to Restless.Rhs and a PREDICTION, not a measurement. It is recorded in
-    // compute/MirrorWorld/README.md so it does not live only in a test file.
+    // compute/MirrorWorld/objects/RUNNING.md (the Lattice section) so it does not live only in a test file.
     const double BridgeBound = 32.0 * Eps;
 
     // every bridge of the V4 is exact at every probed tick, and the four vertices are four

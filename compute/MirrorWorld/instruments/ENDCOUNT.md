@@ -3,9 +3,9 @@
 **The question it answers.** You give it a setting written as for [the sextant](SEXTANT.md), every jump a Pauli string: a Hamiltonian in Pauli strings with integer coefficients, one-site jumps X, Y or Z and jump strings on several sites, each at a positive rate. It answers whether the spectrum of the setting's Lindblad generator L pairs, its eigenvalues counted with multiplicity unchanged under λ ↦ −λ − c, where c = 2σ is twice the sum of the rates; the centre −σ is the mean eigenvalue, Tr L / 4^N. Instead of searching for an element, it counts the spectrum's two ends: the near end, the eigenvectors of L at 0, and the far end, its eigenvectors at −c itself (a mode that oscillates on the line Re λ = −c is not one of them). By [F158](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) the spectrum pairs exactly when the two ends have the same dimension, and the far end then holds an invertible operator W that commutes with H and anticommutes with every jump, so that ρ ↦ W·ρ carries L to −L† − c; the spectrum of L is closed under conjugation, so this pairs λ with −λ − c. Neither end changes with the rates while every rate is positive, only the place −c of the far one, so the count reads H and which jumps act, and no rate. Where one of its exact readings applies (the table below), the answer is exact; elsewhere it compares ranks of the commutator with H taken modulo primes, and says so.
 
 <!-- STAGE 0 SWEEP RECORD
-Stores searched for a page that tells how to use the end count, and what they returned. compute/MirrorWorld/README.md:
-the EndCount row (the object's full account: its run modes, the readers past the verdict, the families swept) and the
-Run block, which lists endcount sweep, endcount 12 and endcount read; its Start here paragraph links this page.
+Stores searched for a page that tells how to use the end count, and what they returned. compute/MirrorWorld/objects/INSTRUMENTS.md:
+the EndCount section (the object's full account: its run modes, the readers past the verdict, the families swept).
+compute/MirrorWorld/README.md: the EndCount line and the Run block, which lists endcount sweep, endcount 12 and endcount read; its Start here paragraph links this page.
 compute/MirrorWorld/EndCount.cs: the head comment (Lemma 1 on Pauli strings, the dark and lit spans as GF(2) solution
 sets, every matrix entry plus or minus one coefficient of H, the counts as upper bounds and the single strings as
 exact lower bounds, the colouring, the odd word of F158 section (f5) ported from fw.odd_word_obstruction with one jump
@@ -24,7 +24,7 @@ default word budget, and takes only exact readings; Sieve.Count in Sieve.cs and 
 compute/MirrorWorld.Tests/EndCountTests.cs: the three-site Heisenberg family of 4,032 rows with no rank reading, and
 other families read exactly row by row (ZZ and XY bonds at three sites, one undephased site at N = 3 and 4, every site
 dephased against the complement connection, hopping bonds under Z up to N = 6), where the sweeps of the whole family
-at N = 4 and of parts of it at N = 5 that the README and CLAUDE.md name are the run mode's and not committed; the
+at N = 4 and of parts of it at N = 5 that the EndCount section of compute/MirrorWorld/objects/INSTRUMENTS.md names are the run mode's and not committed; the
 canonical chain to N = 10, 32 sites under X and Z light on every site, a span of exactly 2^16 accepted and of 2^17
 refused, F138's 78 rows as 72 by element and 6 by count, the router chains read by count, the readings with the
 lifted kernels on bounds as ReadLifted receives them, class S of the proof for one dephased seat, whose far vector's
@@ -96,9 +96,9 @@ For the bounds: Lemma 3's inequality is a check in simulations/f138_rank_criteri
 compute/ and simulations/ a minimum of the far and near counts is taken by this object and by the live witness
 twoendstrings alone, the witness reading its upper bounds at two primes and its readings in this object's order, with
 Lemma 3 in the same two places; twoend ranks L at two primes, and f158_end_count.py names an element whatever the far
-dimension, the verdict one only where neither a colouring nor, at a bound above 1, the count comes first. Copies of the primes the verdict's hardening (78e4b8f7) touched, beside the README's EndCount row and two
+dimension, the verdict one only where neither a colouring nor, at a bound above 1, the count comes first. Copies of the primes the verdict's hardening (78e4b8f7) touched, beside the EndCount section of objects/INSTRUMENTS.md and two
 sentences of F158's proof:
-ModP.cs's head comment and the README's ModP row (one prime list, which EndCount's ten extend), and the gates of
+ModP.cs's head comment and the ModP section of objects/BASE.md (one prime list, which EndCount's ten extend), and the gates of
 docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, which hold the local system's two primes against the end
 count's counts. The ten are derived once more, by the same rule, as LiftPrimes in the twin twoendstrings
 (PalindromeStringSpanWitness), whose tests pin the list.
@@ -249,4 +249,4 @@ Ratios among the coefficients of H count, as on the sextant's page under "Equal 
 
 ## Where it comes from
 
-The object in full: the EndCount row of the [MirrorWorld README](../README.md), and the head comment of `compute/MirrorWorld/EndCount.cs`. The theorem: [the two-end count](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) (F158 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f158)), and its string face, [the palindrome as a colouring](../../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md). Its tests: `compute/MirrorWorld.Tests/EndCountTests.cs`. In the main repository's typed layer, `dotnet run --project compute/RCPsiSquared.Cli -- inspect --root twoend` ranks L itself on its 4^N columns up to N = 4, and `inspect --root twoendstrings` counts on the string spans as here, for its own families of bonds, its upper bounds read at two primes and its kernels lifted as here. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.
+The object in full: [its section of the instrument objects](../objects/INSTRUMENTS.md#endcount), and the head comment of `compute/MirrorWorld/EndCount.cs`. The theorem: [the two-end count](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md) (F158 in [the registry](../../../docs/ANALYTICAL_FORMULAS.md#f158)), and its string face, [the palindrome as a colouring](../../../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md). Its tests: `compute/MirrorWorld.Tests/EndCountTests.cs`. In the main repository's typed layer, `dotnet run --project compute/RCPsiSquared.Cli -- inspect --root twoend` ranks L itself on its 4^N columns up to N = 4, and `inspect --root twoendstrings` counts on the string spans as here, for its own families of bonds, its upper bounds read at two primes and its kernels lifted as here. Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.

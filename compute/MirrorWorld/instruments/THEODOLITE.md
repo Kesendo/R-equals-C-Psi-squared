@@ -4,7 +4,8 @@
 
 <!-- STAGE 0 SWEEP RECORD
 Stores searched for a page that tells how to use the theodolite, and what they returned.
-compute/MirrorWorld/README.md: the Theodolite row of the table (the object's full account) and the Run block, which
+compute/MirrorWorld/objects/INSTRUMENTS.md: the Theodolite section (the object's full account). compute/MirrorWorld/README.md:
+the Theodolite line and the Run block, which
 lists theodolite 3 and theodolite read 3 XX:1,YY:1,ZZ:1 1,1,1 Z. compute/MirrorWorld/Theodolite.cs: the head comment
 (what it reads, Relabelled, Sectors, what is deliberately outside, the words fenced at the door), the comments on
 Read, ReadRotated, ReadSectors, ReadBetween, ReadRelabelled, EveryN and the closed traverse, and the comment on
@@ -278,4 +279,4 @@ The integers can come from measurements, converted as on [the sextant's page](SE
 
 ## Where it comes from
 
-The object in full: the Theodolite row of the [MirrorWorld README](../README.md), and the head comment of `compute/MirrorWorld/Theodolite.cs`, which names what it reads, what it leaves outside and the words it fences; the equations' solver, `compute/MirrorWorld/Binomials.cs`. The instrument in words, its Python twin and what it found: [The Cube, Site by Site](../../../experiments/mirror/THE_CUBE_SITE_BY_SITE.md#the-instrument). Its tests: `compute/MirrorWorld.Tests/TheodoliteTests.cs`. The sextant, which asks it as one of its readers: [its page](SEXTANT.md). Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.
+The object in full: [its section of the instrument objects](../objects/INSTRUMENTS.md#theodolite), and the head comment of `compute/MirrorWorld/Theodolite.cs`, which names what it reads, what it leaves outside and the words it fences; the equations' solver, `compute/MirrorWorld/Binomials.cs`. The instrument in words, its Python twin and what it found: [The Cube, Site by Site](../../../experiments/mirror/THE_CUBE_SITE_BY_SITE.md#the-instrument). Its tests: `compute/MirrorWorld.Tests/TheodoliteTests.cs`. The sextant, which asks it as one of its readers: [its page](SEXTANT.md). Every run mode with one line: `dotnet run --project compute/MirrorWorld -- help`.

@@ -9267,8 +9267,8 @@ public static class OpenArcsRegistry
                 "mentions before it had an owner. " +
                 "A SECOND GAP sits inside the world, not at its door. The README says every adopted " +
                 "number is pinned from below, and a whole-word grep of the Formulas.cs members against " +
-                "MirrorWorld.Tests finds 18 of the 106 members (the README's own recipe; a declaration " +
-                "regex reports 102 and the README documents that as the undercount) with no test " +
+                "MirrorWorld.Tests finds 18 of the 106 members (the recipe of the Formulas section in compute/MirrorWorld/objects/BASE.md; a declaration " +
+                "regex reports 102 and that section documents it as the undercount) with no test " +
                 "reference, 6 of them referenced by no other MirrorWorld source either (F25_CPsi, " +
                 "F26_CPsi, F27_KZ, F72_PurityDD, F72_PurityCC, F76_PairEntropy), of " +
                 "which F72_PurityDD and F72_PurityCC (both through F72_SitePurity) and F76_PairEntropy " +
