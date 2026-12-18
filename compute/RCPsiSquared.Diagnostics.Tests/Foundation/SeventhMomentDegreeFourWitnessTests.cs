@@ -8,8 +8,8 @@ using B = RCPsiSquared.Core.Symmetry.FluxAreaFifthMomentClaim.Bond;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The live witness of <see cref="SeventhMomentDegreeFourClaim"/> (Theorems 1 and 2 of
-/// PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE, F137): the part of degree four in the rates of Tr((2L + c)⁷), read from
+/// <summary>The live witness of <see cref="SeventhMomentDegreeFourClaim"/> (Theorem 1 of
+/// PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE, Theorem 2 of PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING, F137): the part of degree four in the rates of Tr((2L + c)⁷), read from
 /// the generator in exact Gaussian integers as the words with four rate letters, against the sum over the triangles.
 /// Every comparison is exact.</summary>
 public class SeventhMomentDegreeFourWitnessTests

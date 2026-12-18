@@ -7,8 +7,8 @@ using T = RCPsiSquared.Core.Symmetry.ThermalThirdMomentClaim.Term;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live lab for <see cref="SeventhMomentDegreeFourClaim"/> (Theorems 1 and 2 of
-/// <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>; F137): the part of degree four in the rates of
+/// <summary>The live lab for <see cref="SeventhMomentDegreeFourClaim"/> (Theorem 1 of
+/// <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorem 2 of <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md</c>; F137): the part of degree four in the rates of
 /// Tr((2L + c)⁷), read from the generator in exact Gaussian integers (<see cref="ExactThermalGenerator"/>) against the
 /// claim's sum over the triangles, and the whole trace against the two closed forms together.
 ///

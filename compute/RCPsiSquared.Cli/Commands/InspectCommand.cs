@@ -1249,7 +1249,7 @@ public static class InspectCommand
             c => new TransportSeventhMomentWitness(),
             RequiresN: false),
         new("seventhfour", "the thermal seventh moment at fourth order in the rates live (F137, PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE " +
-            "Theorems 1, 2, 4 and 5): the part of degree four of Tr((2L + c)⁷) as the words with four rate letters, seven times five necklaces, in exact " +
+            "and the pages beside it, Theorems 1, 2, 4 and 5): the part of degree four of Tr((2L + c)⁷) as the words with four rate letters, seven times five necklaces, in exact " +
             "Gaussian integers, against the sum over the triangles; graphs with one, two and four triangles, the recorded 430080 and 322560, the " +
             "whole seventh trace against the closed forms of degree two and four together, and controls outside the class; with Z fields the " +
             "part cubic in the arrows (Theorem 4) and the frame, and with ZZ that part against the walks on the classes and the closed form on " +
@@ -1259,7 +1259,7 @@ public static class InspectCommand
             "(typed: SeventhMomentDegreeFourClaim)",
             c => new SeventhMomentDegreeFourWitness(),
             RequiresN: false),
-        new("equaltriangle", "flux reversal on the equal triangle live (F137, PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE Theorem 3): the verdict " +
+        new("equaltriangle", "flux reversal on the equal triangle live (F137, PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING Theorem 3): the verdict " +
             "read from the rates alone (one ratio, two equal rate points, or broken at the fifth, seventh or ninth trace) against the generator's " +
             "odd traces and its characteristic polynomial, on two triangles with one |t| and one Δ (typed: EqualTrianglePairingClaim)",
             c => new EqualTrianglePairingWitness(),

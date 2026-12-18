@@ -7,8 +7,10 @@ using Bond = RCPsiSquared.Core.Symmetry.FluxAreaFifthMomentClaim.Bond;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>The seventh centred moment of the generator under cooling and heating at fourth order in the rates, a sum
-/// over the triangles of the hopping graph (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorems 1,
-/// 2, 4 and 5; <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four). Theorem 4 adds
+/// over the triangles of the hopping graph (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorem 1,
+/// with Theorem 2 on <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md</c>
+/// and Theorems 4 and 5 on <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_FIELDS.md</c>;
+/// <c>docs/ANALYTICAL_FORMULAS.md</c>, F137, the paragraph that closes the part of degree four). Theorem 4 adds
 /// Z fields: the part of degree four does not change, and on the triangle without ZZ the seventh trace gains a part
 /// cubic in the arrows (<see cref="FieldCubicCoefficient"/>).
 ///
@@ -595,7 +597,7 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                "Tr((L + c/2)⁷) of degree four in the rates is Σ_triangles 4^N·Im(loop)·Σ_cyc ω_{l,l+1}·(630·|s|² − 420·(s_l² + s_{l+1}²) − 210·s_{l+2}²), " +
                "13440·Im·Σ_cyc ω_{l,l+1}·(s_l² + s_{l+1}² + 2·s_{l+2}²) on the triangle; with the part of degree two the whole seventh trace",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorems 1, 2, 4 and 5); docs/ANALYTICAL_FORMULAS.md (F137)")
+               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorem 1), docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md (Theorem 2), docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_FIELDS.md (Theorems 4 and 5); docs/ANALYTICAL_FORMULAS.md (F137)")
     {
         Fifth = fifth ?? throw new ArgumentNullException(nameof(fifth));
         DegreeTwo = degreeTwo ?? throw new ArgumentNullException(nameof(degreeTwo));

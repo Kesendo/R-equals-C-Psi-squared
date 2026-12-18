@@ -307,7 +307,7 @@ not be odd in Δ); for those bonds the
 triangle pairs exactly when two rates agree, which is exactly when a reflection keeps the profile. In another class,
 under cooling and heating with bonds that conserve the excitation number, the triangle with equal hopping moduli
 and one Δ pairs at a flux other than 0 and π exactly at one ratio (cooling or heating alone included) or two equal
-rate points: F137's carriers pair those, and the fifth, seventh and ninth traces rule out everything else ([the seventh trace at fourth order](../../docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md)).
+rate points: F137's carriers pair those, and the fifth, seventh and ninth traces rule out everything else ([the seventh trace at fourth order](../../docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md#5-theorem-3-the-equal-triangle)).
 
 The bonds with a mixed letter lose their end terms on a ring too: on the ring of four the fifth sum is the same
 expression with S summed round the ring and without the two end terms (at one point modulo a prime; on the

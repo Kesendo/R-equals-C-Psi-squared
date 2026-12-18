@@ -7,7 +7,7 @@ using Bond = RCPsiSquared.Core.Symmetry.FluxAreaFifthMomentClaim.Bond;
 namespace RCPsiSquared.Core.Symmetry;
 
 /// <summary>Flux reversal on the equal triangle under cooling and heating
-/// (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>, Theorem 3; <c>docs/ANALYTICAL_FORMULAS.md</c>,
+/// (<c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md</c>, Theorem 3; <c>docs/ANALYTICAL_FORMULAS.md</c>,
 /// F137, its open question on flux reversal, answered on this triangle).
 ///
 /// <para>Three sites, every pair joined by a hopping bond with one |t| = r and one ZZ coupling Δ, cooling γ↓_l and
@@ -113,7 +113,7 @@ public sealed class EqualTrianglePairingClaim : Claim
                "exactly at one ratio γ↑/γ↓ on every damped site or two equal rate points, F137's carriers; elsewhere the fifth, the seventh or, on " +
                "equal heights, the ninth centred trace 36864·Im·(r² + 7Δ²)·S·V(δ) is not zero",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md (Theorem 3); docs/ANALYTICAL_FORMULAS.md (F137)")
+               "docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md (Theorem 3); docs/ANALYTICAL_FORMULAS.md (F137)")
     {
         Fifth = fifth ?? throw new ArgumentNullException(nameof(fifth));
         Seventh = seventh ?? throw new ArgumentNullException(nameof(seventh));

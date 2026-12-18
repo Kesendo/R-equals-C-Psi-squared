@@ -1,4 +1,4 @@
-"""Evidence, not a gate (docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md, the general triangle). Search the
+"""Evidence, not a gate (docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md, the general triangle). Search the
 triangle's rate space for a paired spectrum that no ratio carries: minimise
 f = sum_i min_j |lam_i + lam_j + c|^2 / c^2 (the spectrum against its mirror about -c/2), divided by the spread of the
 ratios g^2 = sum_{l<k} (log r_l - log r_k)^2, r = gu/gd. Near one ratio f ~ g^2, so f/g^2 stays finite there; a

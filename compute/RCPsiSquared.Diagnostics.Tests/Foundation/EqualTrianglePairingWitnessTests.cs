@@ -9,7 +9,7 @@ using V = RCPsiSquared.Core.Symmetry.EqualTrianglePairingClaim.Verdict;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live witness of <see cref="EqualTrianglePairingClaim"/> (Theorem 3 of
-/// PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE, F137): the verdict from the rates alone against the generator's odd
+/// PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING, F137): the verdict from the rates alone against the generator's odd
 /// traces and its characteristic polynomial. Every comparison is exact.</summary>
 public class EqualTrianglePairingWitnessTests
 {

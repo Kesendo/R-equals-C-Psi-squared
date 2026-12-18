@@ -8,7 +8,7 @@ using V = RCPsiSquared.Core.Symmetry.EqualTrianglePairingClaim.Verdict;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for <see cref="EqualTrianglePairingClaim"/> (Theorem 3 of
-/// <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md</c>; F137's open question on flux reversal, on this
+/// <c>docs/proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md</c>; F137's open question on flux reversal, on this
 /// triangle): the verdict the claim reads from the rates alone, against the generator in exact Gaussian integers
 /// (<see cref="ExactThermalGenerator"/>).
 ///

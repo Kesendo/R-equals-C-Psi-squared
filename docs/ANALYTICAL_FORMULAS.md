@@ -7091,12 +7091,12 @@ of the transport formula's proof) the seventh trace is closed on every graph of 
 the connected part of degree four carries the squared height s_m² of a triangle's site with the weight Theorem B
 gives the squared amplitude of a bond at that site, |2t|² or (2Δ)², with the sign turned (a pair's own edge, ZZ
 on the triangle's edges, the borrowed triangles and the rings excepted). Expanded in the hops on a time circle with the rates kept whole, where a hop changes a site's state on the ket or on the bra and a jump changes both, the triangle's part of degree four is evaluated by hand, and the reading of the heights against the bonds is derived for the heights and for the bonds hanging at the triangle, hopping or ZZ (§2 and §3 of [the seventh trace at fourth order](proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md)), and on the triangle's edges, where that reading's count by touches does not apply (the hopping edges through the corner j still fit its numbers), the circle's two sides, with the loop alone the direct hop and the detour of the transport formula's proof, give that proof's counts there sorted by the sides ([the triangle's edges on the circle's two sides](proofs/PROOF_TOUCH_RULE_EDGES.md)); a bond hanging from a site that nothing else touches enters by its letters at the triangle alone, each Pauli term with the squared amplitude twice its coefficient squared times the number of X and Y its letter there anticommutes with ([why a bond counts by its letter](proofs/PROOF_TOUCH_RULE_LETTERS.md)). On the triangle, on a line of rate points γ↑ = e + m·γ↓, the whole
-seventh trace is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], b_l = Σ_k β_lk the flow of that proof's β; on the triangle with equal
+seventh trace is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], b_l = Σ_k β_lk the flow of Theorem B's β; on the triangle with equal
 |t| and one Δ, where b = 0, it leaves one ratio, two equal rate points and equal total rates, and the ninth
 trace on equal total rates, 36864·Im·(|t|² + 7Δ²)·S·V(δ) with S the common s_l, removes the last. So on that
 triangle the spectrum pairs at a flux other than 0 and π exactly at one ratio γ↑/γ↓ on every damped site
-(cooling or heating alone included) or two sites with the same rate point, both carriers above. With fields along Z
-added (Theorem 4 of [the seventh trace at fourth order](proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md)) the three maps above carry the fields along, so every odd centred trace stays odd in the
+(cooling or heating alone included) or two sites with the same rate point, both carriers above; the line and the equal triangle are on [the pairing on the triangle](proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_PAIRING.md). With fields along Z
+added (Theorem 4 of [the seventh trace at fourth order](proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_FIELDS.md)) the three maps above carry the fields along, so every odd centred trace stays odd in the
 arrows, and the fifth, by a count of the letters, stays linear in them, and the part of degree four does not change, on any graph; on the triangle
 without ZZ the part of the seventh trace cubic in the arrows is −114688·Re(t₀₁t₁₂t₂₀)·(h₀ + h₁ + h₂)·δ₀δ₁δ₂, of degree three in
 the rates, beside parts of odd degree and a changed part of degree two; with ZZ, on any graph, the part cubic in the arrows
@@ -7350,7 +7350,7 @@ gain in closed form (WHICH_BONDS_PAIR_UNDER_COOLING's seventh on the open chain 
 the anisotropy); TransportSeventhMomentClaim and its witness type the paragraph. Checked for adjacency there: cooling alone, where the part of degree two is zero on any graph, the
 part of degree four against WHICH_BONDS' triangle, and the open question on flux reversal.
 **Swept for the seventh trace at fourth order in the rates:** recorded in
-proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md under its opening; no store held the part of degree four, the
+proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE.md under its opening, and for that proof's §7 under the opening of proofs/PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE_FIELDS.md; no store held the part of degree four, the
 walk sum with complete homogeneous heights, the ninth trace on equal heights or an answer to the open question on
 any family; SeventhMomentDegreeFourClaim and EqualTrianglePairingClaim with their witnesses type the paragraph.
 -->
