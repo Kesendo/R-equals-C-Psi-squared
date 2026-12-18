@@ -379,6 +379,35 @@ public class SeventhMomentDegreeFourWitnessTests
         Assert.Equal(72, W.TouchReadings.Count);
         Assert.Contains(W.TouchReadings, x => x.KetHops == 2 && x.Height != new BigRational(1, 4));
         Assert.Contains(W.TouchReadings, x => x.KetHops == 1 && x.BraHops == 1);
+        Assert.Contains(W.TouchReadings, x => x.KetHops == 2 && x.Letters['Z'].Ket != x.Letters['X'].Ket);
+    }
+
+    /// <summary>The letter rule at one site by hand, at w = 1/3 (docs/proofs/PROOF_TOUCH_RULE_LETTERS.md): on the side the loop
+    /// changes, ½(1/9 + 4/9) + ε·2/9, so X and Y 5/18, Z 1/18, I ½; where the site jumps 1/3 + ε/6; a side left alone ½. A
+    /// hopping bond's side is (X + Y)/4 and a ZZ bond's Z/4 of these, and X and Y less Z give I's ½ everywhere.</summary>
+    [Fact]
+    public void LetterRule_ByHand_AtOneThird_AndTheBondsAsLetters()
+    {
+        var third = new BigRational(1, 3);
+        var half = new BigRational(1, 2);
+        Assert.Equal((new BigRational(5, 18), half), SeventhMomentDegreeFourClaim.LetterAtOneSite('X', 2, 0, third));
+        Assert.Equal((new BigRational(1, 18), half), SeventhMomentDegreeFourClaim.LetterAtOneSite('Z', 2, 0, third));
+        Assert.Equal((half, half), SeventhMomentDegreeFourClaim.LetterAtOneSite('I', 2, 0, third));
+        Assert.Equal((new BigRational(1, 6), new BigRational(1, 6)), SeventhMomentDegreeFourClaim.LetterAtOneSite('Z', 1, 1, third));
+        Assert.Throws<ArgumentException>(() => SeventhMomentDegreeFourClaim.LetterAtOneSite('Q', 2, 0, third));
+        foreach (var (kh, bh) in new[] { (0, 0), (2, 0), (0, 2), (1, 1) })
+            foreach (var w in new[] { third, new BigRational(2, 7), new BigRational(3, 4) })
+            {
+                var x = SeventhMomentDegreeFourClaim.LetterAtOneSite('X', kh, bh, w);
+                var y = SeventhMomentDegreeFourClaim.LetterAtOneSite('Y', kh, bh, w);
+                var z = SeventhMomentDegreeFourClaim.LetterAtOneSite('Z', kh, bh, w);
+                var i = SeventhMomentDegreeFourClaim.LetterAtOneSite('I', kh, bh, w);
+                var hop = SeventhMomentDegreeFourClaim.TouchAtOneSite(kh, bh, w);
+                var zz = SeventhMomentDegreeFourClaim.ZzAtOneSite(kh, bh, w);
+                Assert.Equal((hop.Ket, hop.Bra), ((x.Ket + y.Ket) / 4, (x.Bra + y.Bra) / 4));
+                Assert.Equal(zz, (z.Ket / 4, z.Bra / 4));
+                Assert.Equal(i, (x.Ket + y.Ket - z.Ket, x.Bra + y.Bra - z.Bra));
+            }
     }
 
     /// <summary>The claim's counts by hand at w = 1/3 (stretches 1/3 and 2/3): the changed side a quarter of 1/9 + 4/9, the

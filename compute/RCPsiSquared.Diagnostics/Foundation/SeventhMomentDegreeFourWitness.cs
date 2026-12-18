@@ -212,10 +212,14 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// far site's ZZ terms on different sides nothing.</summary>
     public sealed record TouchReading(string Label, int KetHops, int BraHops, BigRational W, BigRational Height, BigRational Ket,
         BigRational Bra, (BigRational Height, BigRational Ket, BigRational Bra) Claimed, BigRational ZzKet, BigRational ZzBra,
-        BigRational ZzMixed, (BigRational Ket, BigRational Bra) ClaimedZz)
+        BigRational ZzMixed, (BigRational Ket, BigRational Bra) ClaimedZz,
+        IReadOnlyDictionary<char, (BigRational Ket, BigRational Bra)> Letters, IReadOnlyList<BigRational> LetterCross)
     {
+        public bool LettersHold => "IXYZ".All(l => Letters[l] == SeventhMomentDegreeFourClaim.LetterAtOneSite(l, KetHops, BraHops, W))
+                                   && LetterCross.All(c => c.IsZero);
+
         public bool Holds => Height == Claimed.Height && Ket == Claimed.Ket && Bra == Claimed.Bra
-                             && ZzKet == ClaimedZz.Ket && ZzBra == ClaimedZz.Bra && ZzMixed.IsZero;
+                             && ZzKet == ClaimedZz.Ket && ZzBra == ClaimedZz.Bra && ZzMixed.IsZero && LettersHold;
     }
 
     public IReadOnlyList<TouchReading> TouchReadings { get; }
@@ -342,7 +346,10 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// own maps at second order (at third where the site jumps, its leading term one jump), over 2! or 3!, over s²; a bond's
     /// two hops on the ket and on the bra are their integral times the far site's ½ (its trace, 2 of 4, computed); a hanging
     /// ZZ's two terms on one side their integral over the two ordered positions times a quarter and the far site's 1 (z², 4 of
-    /// 4, computed; on different sides it gives nothing, also computed); each against the leading term.</summary>
+    /// 4, computed; on different sides it gives nothing, also computed); a Pauli term's two insertions of each letter I, X, Y,
+    /// Z on the ket and on the bra, over the two ordered positions (½ of the independent ones) times the far site's 1, against
+    /// <see cref="SeventhMomentDegreeFourClaim.LetterAtOneSite"/>, and on each side X with Y, X with Z and Y with Z, both
+    /// orders, nothing; each against the leading term.</summary>
     public static TouchReading ReadTouch(string label, GaussianRational[,]? atZero, GaussianRational[,]? atW, int ketHops, int braHops,
         BigRational w, long cool = 5, long heat = 1)
     {
@@ -365,6 +372,23 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         var farZz = TraceOf(new[] { Left(z), Left(z) }).Re / new BigRational(4);
         var farZzMixed = TraceOf(new[] { Left(z), Right(z) }).Re / new BigRational(4);
         var zzScale = new BigRational(1, 8) * farZz;
+        // a Pauli term's letter at the site: its two insertions on one side, the far site's Tr(Q·Q)·Tr(I)/4 = 1 (computed with Q = X)
+        var x = Two(0, 1, 1, 0);
+        var farLetter = TraceOf(new[] { Left(x), Left(x) }).Re / new BigRational(4);
+        var half = new BigRational(1, 2);
+        var letters = new Dictionary<char, (BigRational Ket, BigRational Bra)>();
+        for (int i = 0; i < 4; i++)
+        {
+            var p = Paulis[i];
+            letters["IXYZ"[i]] = (half * farLetter * Placements(atZero, atW, jump.Concat(new[] { Left(p), Left(p) }).ToArray(), w) / lead,
+                                  half * farLetter * Placements(atZero, atW, jump.Concat(new[] { Right(p), Right(p) }).ToArray(), w) / lead);
+        }
+        var cross = new List<BigRational>();
+        foreach (var (a, b) in new[] { (1, 2), (1, 3), (2, 3) })
+        {
+            cross.Add(Placements(atZero, atW, jump.Concat(new[] { Left(Paulis[a]), Left(Paulis[b]) }).ToArray(), w));
+            cross.Add(Placements(atZero, atW, jump.Concat(new[] { Right(Paulis[a]), Right(Paulis[b]) }).ToArray(), w));
+        }
         return new TouchReading(label, ketHops, braHops, w,
             Placements(atZero, atW, Enumerable.Repeat(g, order).ToArray(), w) / new BigRational(fact) / lead / s2,
             far * Placements(atZero, atW, jump.Concat(new[] { Left(loss), Left(gain) }).ToArray(), w) / lead,
@@ -373,7 +397,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
             zzScale * Placements(atZero, atW, jump.Concat(new[] { Left(z), Left(z) }).ToArray(), w) / lead,
             zzScale * Placements(atZero, atW, jump.Concat(new[] { Right(z), Right(z) }).ToArray(), w) / lead,
             farZzMixed,
-            SeventhMomentDegreeFourClaim.ZzAtOneSite(ketHops, braHops, w));
+            SeventhMomentDegreeFourClaim.ZzAtOneSite(ketHops, braHops, w),
+            letters, cross);
     }
 
     /// <summary>The loop's two maps at a site: <paramref name="zeroOnKet"/> and <paramref name="wOnKet"/> say on which side
@@ -748,7 +773,7 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
         $"without hops the Kronecker sum's traces m = 1..9 {(KroneckerReadings.All(x => x.Holds) ? "are" : "are NOT")} the generator's on {KroneckerReadings.Count} graphs, " +
         $"its part of top degree in the arrows {(TopReadings.All(x => x.Holds) ? "is" : "is NOT")} the form's on {TopReadings.Count} graphs of three to six sites, " +
         $"and on {PowerReadings.Count} powers m = 3..11 the top part {(PowerReadings.All(x => x.Holds) ? "is" : "is NOT")} T(m, k), zero at m ≡ 1, 2 mod 4; " +
-        $"at one site of the time circle the touch rule's counts, the height's, a hopping bond's and a hanging ZZ's, {(TouchReadings.All(x => x.Holds) ? "are" : "are NOT")} the claim's on {TouchReadings.Count} readings.";
+        $"at one site of the time circle the touch rule's counts, the height's, a hopping bond's, a hanging ZZ's and a Pauli term's by its letter, {(TouchReadings.All(x => x.Holds) ? "are" : "are NOT")} the claim's on {TouchReadings.Count} readings.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -819,6 +844,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     displayName: "the touch rule at one site, " + x.Label,
                     summary: $"against the leading term, the height's part in s² {x.Height}, the bond's two hops on the ket {x.Ket} and on the bra {x.Bra}, " +
                              $"a hanging ZZ's two terms on the ket {x.ZzKet} and on the bra {x.ZzBra} per a² (at the far site on different sides {x.ZzMixed}); " +
+                             $"a Pauli term's letter, ket/bra per g², I {x.Letters['I'].Ket}/{x.Letters['I'].Bra}, X {x.Letters['X'].Ket}/{x.Letters['X'].Bra}, " +
+                             $"Y {x.Letters['Y'].Ket}/{x.Letters['Y'].Bra}, Z {x.Letters['Z'].Ket}/{x.Letters['Z'].Bra}, two different letters {(x.LetterCross.All(c => c.IsZero) ? "nothing" : "NOT nothing")}; " +
                              (x.Holds ? "the claim's" : "NOT the claim's") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)

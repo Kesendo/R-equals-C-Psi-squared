@@ -393,6 +393,39 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
         };
     }
 
+    /// <summary>A Pauli term g·P_m·Q_q hanging at the site, its letter <paramref name="letter"/> (I, X, Y or Z) at the site, at
+    /// the same place on the time circle as <see cref="TouchAtOneSite"/> (docs/proofs/PROOF_TOUCH_RULE_LETTERS.md), in the part
+    /// with a height and an arrow at two different sites: its two insertions on the ket and on the bra over their two ordered
+    /// positions, each against the site's leading term, per g² with the insertions' factor −g² left out, the far site's
+    /// Tr(Q·Q)·Tr(I)/4 = 1 included (whatever Q). The two insertions pass each change of the site's state with
+    /// ε(P) = ½(χ_X(P) + χ_Y(P)), the eigenvalue of 𝓗 on the letter (1, 0, 0, −1), since 𝓗 = ½(Ad_X + Ad_Y) and
+    /// P·σ^±·P = ε(P)·σ^± + ½(χ_X − χ_Y)·σ^∓, the remainder giving a side with two raises or two lowerings, trace zero. So
+    /// ½ on a side the loop leaves alone, ½(w² + (1 − w)²) + ε·w(1 − w) on one it changes at 0 and w, and 1/3 + ε/6 on each
+    /// side where the site jumps (the jump uniform on the circle as the side's second change). A hopping bond's side is
+    /// (X + Y)/4 and a ZZ bond's Z/4 of these per its squared amplitude, <see cref="TouchAtOneSite"/>'s and
+    /// <see cref="ZzAtOneSite"/>'s values, and the letters X and Y less Z give the letter I's ½ at every w.</summary>
+    public static (BigRational Ket, BigRational Bra) LetterAtOneSite(char letter, int ketHops, int braHops, BigRational w)
+    {
+        int eps = letter switch
+        {
+            'I' => 1,
+            'X' or 'Y' => 0,
+            'Z' => -1,
+            _ => throw new ArgumentException("a letter is I, X, Y or Z"),
+        };
+        var half = new BigRational(1, 2);
+        var moved = half * (w * w + (1 - w) * (1 - w)) + eps * w * (1 - w);
+        var jumped = new BigRational(1, 3) + new BigRational(eps, 6);
+        return (ketHops, braHops) switch
+        {
+            (0, 0) => (half, half),
+            (2, 0) => (moved, half),
+            (0, 2) => (half, moved),
+            (1, 1) => (jumped, jumped),
+            _ => throw new ArgumentException("the loop puts two hops at a site of the triangle, both on the ket, both on the bra or one on each, and none at a site off it"),
+        };
+    }
+
     /// <summary>Theorem 5 (vi): on a graph without hops, Tr((2L + c)^m) = 2^m·Tr((L + c/2)^m) by the Kronecker sum, no generator.
     /// On the span of the products with |0⟩⟨1| (ξ_a = +1) or |1⟩⟨0| (ξ_a = −1) at the sites a of a set 𝒞 and I or Z at every
     /// other site, 2L + c is −4i·Σ_{a∈𝒞} h_a·ξ_a plus, on each other site b, 2Λ_b = [[γ↓_b + γ↑_b, −2i·χ_b], [2(γ↓_b − γ↑_b) − 2i·χ_b,
