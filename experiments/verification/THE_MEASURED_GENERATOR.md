@@ -125,7 +125,7 @@ entry makes the evolved matrices non-Hermitian and the probabilities complex.
 
 The pairing distance of the real parts (a scout; the four pointers read): F5's row on Pauli channels holds the
 floor as its rate shortfall, 2·Σ_l min_P γ_P^l, attained at H = 0; F173's paragraph on amplitude damping
-(PROOF_SIGNED_MASK_BALANCE.md) the far edge's miss Σ_l κ_l/2 at H = 0 with the one-site rates; F137 the one-site
+(PROOF_SIGNED_MASK_BALANCE_BREAK_SIZE.md) the far edge's miss Σ_l κ_l/2 at H = 0 with the one-site rates; F137 the one-site
 thermal dissipator, triangular in the Pauli basis, its net rate moving no eigenvalue; the sextant's page the one-site
 eigenvalues and (3/2)·a²·b. A saturation at T₂ ≤ T₁ is stated nowhere (searched by T₂ ≤ T₁ and its spellings,
 saturat, crossover, min( beside the damping). The OpenArcs arc bit_exact_vocabulary measured a slope that is Nγ/2
@@ -453,7 +453,7 @@ and their reflection about the centre Tr L/16:
   matchings meets the floor from above. F5's bound, loss and gain read as X and Y light at a/4 each (their difference moves no eigenvalue, [F137](../../docs/ANALYTICAL_FORMULAS.md#f137)),
   makes it Σ_l min(a_l/2, 2b_l), with a_l = Γ↓_l + Γ↑_l = 1/T₁,l, b_l the Z-light rate and 1/T₂,l = a_l/2 + 2b_l. Where T₂ ≤ T₁ on every
   qubit this is Σ_l 1/(2T₁,l), the far edge's miss Σ_l κ_l/2 of
-  [F173's paragraph on amplitude damping](../../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md), and more dephasing does not
+  [F173's paragraph on amplitude damping](../../docs/proofs/PROOF_SIGNED_MASK_BALANCE_BREAK_SIZE.md), and more dephasing does not
   move it. The restricted fit has T₂ ≤ T₁ on both qubits; its dissipators give 0.02700 /µs, with its
   Hamiltonian dropped or only the diagonal of Eq. (33) kept, and the off-diagonal part of Eq. (33) adds 0.00004.
   For every Hermitian H it is at least 0.02700, the fit's Z light exceeding √(a² + δ²)/4 (the section on the

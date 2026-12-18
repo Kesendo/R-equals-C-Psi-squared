@@ -6,7 +6,7 @@ namespace MirrorWorld;
 // F105/F106 stability, F107/F109 purity, F110/F111 cell rules, F115 the GF(2)[x] valuation theory
 // of PROOF_F103_F87_Z2_CUBED_REFINEMENT.md section 7.7, F117 the Pascal-Gram converse of
 // PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md section 5; the window floor, F173's Theorem B of
-// PROOF_SIGNED_MASK_BALANCE.md, adopted 2026-11-22).
+// PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md, adopted 2026-11-22).
 //
 // F87 classifies a windowed Pauli pair by how the palindrome closes: truly (the operator identity
 // holds, M = 0), soft (only the spectrum still pairs about -sigma), hard (even the spectrum

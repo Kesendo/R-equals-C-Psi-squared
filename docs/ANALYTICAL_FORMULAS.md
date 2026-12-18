@@ -12275,7 +12275,7 @@ every site; the ring of three at large J and the sums over disjoint bonds take a
 **Replaces:** an end count or a spectrum per N to locate where a two-template cell stops pairing, by one gcd over
 GF(2); and an end count per ring size for cells of one string per flip set, such as XY + ZZ, by valuations and the 2-adic
 valuation of N; and on the torus a balance over L·M placements per template by one over T₁·T₂ folded cells.
-**Source:** [PROOF_SIGNED_MASK_BALANCE](proofs/PROOF_SIGNED_MASK_BALANCE.md).
+**Source:** [PROOF_SIGNED_MASK_BALANCE](proofs/PROOF_SIGNED_MASK_BALANCE.md), with its pages [on the open chain and the ring](proofs/PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md), [the character connection](proofs/PROOF_SIGNED_MASK_BALANCE_CHARACTERS.md), [on the torus and the open patch](proofs/PROOF_SIGNED_MASK_BALANCE_TORUS_AND_PATCH.md) and [the size of the break](proofs/PROOF_SIGNED_MASK_BALANCE_BREAK_SIZE.md).
 
 <a id="f174"></a>
 ### F174. The odd half of the trace: for H Hermitian and a jump part 𝒥 = Σγ J·J† with Σγ J†J a multiple of 1, 𝒥 self-adjoint and Tr 𝒥 = 0, Tr e^{t(L−μ)} − Tr e^{−t(L−μ)} ≥ 0 at every t ≥ 0, so the first odd centred power sum of the spectrum that is not zero is positive (Tier 1: derived 2026-12-15 in [PROOF_ODD_HALF_OF_THE_TRACE](proofs/PROOF_ODD_HALF_OF_THE_TRACE.md); registered as an INDEX of that proof)

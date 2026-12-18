@@ -3511,7 +3511,7 @@ public static class OpenArcsRegistry
                 "without the condition, the registry states its count as the homogeneous half, and the " +
                 "certifier's y-parity gate is conservative: a mismatched pair it does not certify hard is hard " +
                 "exactly when the valuations differ, at every N >= 2k-2. " +
-                "(2) THE WINDOW FLOOR. Settled by F173 (docs/proofs/PROOF_SIGNED_MASK_BALANCE.md, Theorem B): every " +
+                "(2) THE WINDOW FLOOR. Settled by F173 (docs/proofs/PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md, Theorem B): every " +
                 "relation among the placements of two templates is a multiple r*(q2, q1), q_i = m_i / gcd(m1, m2), so " +
                 "a valuation-different pair is soft exactly below N* = max(w1 + deg q2, w2 + deg q1) and hard from " +
                 "N* on, w_i the template widths; IXZX+XIZX: g = 1+x, q1 = x+x^2, q2 = 1+x+x^2, N* = 6, as " +
@@ -3524,7 +3524,7 @@ public static class OpenArcsRegistry
             Status: OpenArcStatus.Retired,
             RetiredReason: "RESOLVED 2026-11-11. Gap (1) by Theorem 2 of the complement connection (the Cayley graph " +
                 "of the window masks, bipartite exactly when no odd subset XORs to zero); gap (2) by F173, " +
-                "docs/proofs/PROOF_SIGNED_MASK_BALANCE.md Theorem B, the window floor N* = max(w1 + deg q2, w2 + deg q1) " +
+                "docs/proofs/PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md Theorem B, the window floor N* = max(w1 + deg q2, w2 + deg q1) " +
                 "of a two-template pair, exact both ways; typed as SignedMaskBalanceClaim, gated against Theorem 2 on the " +
                 "bitstrings by its live witness SignedMaskBalanceWitness (inspect --root signedbalance; IXZX+XIZX at N = 5, 6, 7; " +
                 "the diagonal-cell pairs at k = 3, 4 at N* - 1 and N*)."),

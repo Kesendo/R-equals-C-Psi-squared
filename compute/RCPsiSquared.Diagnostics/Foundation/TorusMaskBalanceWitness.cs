@@ -5,7 +5,7 @@ using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
-/// <summary>The live battery for Theorems F and G of F173 (<c>docs/proofs/PROOF_SIGNED_MASK_BALANCE.md</c>, typed
+/// <summary>The live battery for Theorems F and G of F173 (<c>docs/proofs/PROOF_SIGNED_MASK_BALANCE_TORUS_AND_PATCH.md</c>, typed
 /// <see cref="SignedMaskBalanceClaim.TorusBreaks"/> and <see cref="SignedMaskBalanceClaim.TorusBreaksByDifferences"/>):
 /// templates placed at every translate of the L × M torus, one string per flip set, Z dephasing on every site, read on the
 /// 2-part T₁ × T₂ of the translations (the second form, a rearrangement of the first, computed beside it and no second

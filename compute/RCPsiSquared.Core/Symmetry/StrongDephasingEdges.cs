@@ -4,7 +4,7 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>The lemma of F173's Theorem H (<c>docs/proofs/PROOF_SIGNED_MASK_BALANCE.md</c>): L = −i[J·H, ·] +
+/// <summary>The lemma of F173's Theorem H (<c>docs/proofs/PROOF_SIGNED_MASK_BALANCE_BREAK_SIZE.md</c>): L = −i[J·H, ·] +
 /// Σ_l γ_l (Z_l·Z_l − ·) at second order in J on its two edges. On the populations |a⟩⟨a| the 2^N eigenvalues near 0
 /// are −J²·spec(𝓛) + O(J³), and on the far cells |a⟩⟨ā| the 2^N near −2σ are −2σ + J²·spec(𝓜) + O(J³), with γ(m) the
 /// sum of the rates over the bits of m and

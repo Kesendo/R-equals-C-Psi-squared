@@ -154,7 +154,7 @@ square flat, or the odd parity the flat one, fails it.
 `KBodyPalindromeRouting`, the experiments index, [the sieve and the stitch](THE_SIEVE_AND_THE_STITCH.md)
 with MirrorWorld's `SieveTests`, which pins the crossing as a Mixed chain cell, and the ledger, and nowhere
 in the glossary, the OpenArcs registry or `fw.Confirmations`; F173's registry entry and
-[its proof](../../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md) read its flip set, the proof also its ratio ρ, naming
+[its proof](../../docs/proofs/PROOF_SIGNED_MASK_BALANCE.md) read its flip set, the proof also its ratio ρ (on [its page on the character connection](../../docs/proofs/PROOF_SIGNED_MASK_BALANCE_CHARACTERS.md)), naming
 this note.
 Several pages cite this note on the N-dependence of the verdict, among them
 [the palindrome classifier](THE_PALINDROME_CLASSIFIER.md), the two-term routing note and the golden-router

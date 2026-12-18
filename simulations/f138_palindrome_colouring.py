@@ -659,7 +659,7 @@ def stage_g():
     # (iii) a and b are perpendicular, so G is one letter pattern turned: the phase gate R = diag(1, e^(i theta)),
     # e^(i theta) = (r + i)/s with s = sqrt(1 + r^2), turns X to (r X + Y)/s = a/s and Y to (-X + r Y)/s = -b/s.
     # The pattern is X at p with bit 1 of p clear and Y where it is set, X^N Z^phi with phi(p) = C(p, 2) mod 2,
-    # the colouring of the template XIY (PROOF_SIGNED_MASK_BALANCE's binomial colouring).
+    # the colouring of the template XIY (PROOF_SIGNED_MASK_BALANCE_TORUS_AND_PATCH's binomial colouring).
     turned_ok = True
     for n, c, r in ((3, 1, (1 + sp.sqrt(5)) / 2), (4, 1, (1 + sp.sqrt(5)) / 2), (5, 1, (1 + sp.sqrt(5)) / 2),
                     (4, 2, 1 + sp.sqrt(2))):

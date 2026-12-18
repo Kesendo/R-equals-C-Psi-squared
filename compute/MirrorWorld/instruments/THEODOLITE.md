@@ -56,7 +56,7 @@ ConditionedFieldPairingClaim, a pairing conditioned on a watched bit, outside th
 nothing. docs/ANALYTICAL_FORMULAS.md: F137's record names ReadSectors, F137 itself holds S_XY (light along aX + bY
 only where ab = 0), F167 names the theodolite's echo reading. docs/proofs: PROOF_PALINDROME_COMPLEMENT_CONNECTION
 names its closed-traverse moduli, and its Theorem 4 is the sectors way's; PROOF_RING_FROZEN_BAND names its per-site
-turns about Z; PROOF_SIGNED_MASK_BALANCE and PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE name it;
+turns about Z; the records of PROOF_SIGNED_MASK_BALANCE and the pages beside it and PROOF_SEVENTH_TRACE_DEGREE_FOUR_TRIANGLE name it;
 PROOF_CEILING_GOLDEN_ROUTER, the soft set on rings in section 8: for t1 XZX + t2 XZY + t3 YZX under Z dephasing at
 positive rates, the golden window (1, 1, 1) pairs on the ring exactly at 4 | N. Adjacent and not taken up here:
 EndCount.SectorConnection reads the same Theorem 4 as ReadSectors and neither cites the other; the copy U = Sigma

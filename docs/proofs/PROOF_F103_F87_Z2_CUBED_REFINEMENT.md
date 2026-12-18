@@ -659,7 +659,7 @@ its parity is s(1)·(a(1) + b(1)). An odd cycle therefore needs a(1) ≠ b(1), i
 p₂/g still divisible by (1 + x), i.e. **different (1 + x)-adic valuations** v(p₁) ≠ v(p₂), and then
 exists exactly when the windows have room for s = 1, max(deg a, deg b) ≤ W − 1: from
 N = k + max(deg a, deg b) on, the window floor that F173's Theorem B gives exactly
-([the signed mask balance](PROOF_SIGNED_MASK_BALANCE.md)). That is the non-bipartite criterion of §7.5 in
+([the signed mask balance](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-two-templates-on-the-open-chain)). That is the non-bipartite criterion of §7.5 in
 one line of polynomial algebra; when v(p₁) = v(p₂) every relation is even, so the pair is soft at every
 length.
 
@@ -744,7 +744,7 @@ The code's free distance (minimum weight at any parity) is a constant 4 for the 
 what the palindrome reads is the parity-restricted floor, the minimum ODD weight, which grows as 2k − 3.
 That distinction is the point: standard coding optimizes free distance, the mirror optimizes the
 odd-weight floor. With signs of both kinds and any number t of templates on the open chain, the relations form such a
-code of rate (t − 1)/t, and [PROOF_SIGNED_MASK_BALANCE](PROOF_SIGNED_MASK_BALANCE.md) reads the palindrome off its
+code of rate (t − 1)/t, and [PROOF_SIGNED_MASK_BALANCE](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-any-number-of-templates-on-the-open-chain) reads the palindrome off its
 minimal encoder for degrees shifted by the template widths (Theorem B′).
 
 **The honest ledger.** This is mostly a faithful relabeling that supplies the correct vocabulary, plus
@@ -820,7 +820,7 @@ letter-independent. Tested across k = 3 (N = 4), k = 4 (N = 6, 7), k = 5 (N = 8)
 sites where every pair has reached its window floor, with letter-realization controls, the answer, after a
 correction the algebra/geometry reading below forced, is: **on such chains only the (1 + x)-valuation
 reaches the spectrum cleanly; the obstruction size and the rest of the factorization do not.** On shorter
-chains the verdict also needs the window floor of [the signed mask balance](PROOF_SIGNED_MASK_BALANCE.md),
+chains the verdict also needs the window floor of [the signed mask balance](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-two-templates-on-the-open-chain),
 k + max(deg p₁/g, deg p₂/g): a pair is hard there exactly when its valuations differ and the chain reaches its
 floor, so the degrees of the reduced masks, and with them the shared-factor degree d, reach the verdict.
 
