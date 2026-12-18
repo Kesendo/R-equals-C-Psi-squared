@@ -52,7 +52,14 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       odd number of hops on the bra) and their groups kappa*omega*(own, own, opp); the averages over the positions and
       r4 and opp/own from them; the touch rule at one site for a hopping bond and a hanging ZZ, and five hops and a ZZ
       taken twice against Theorem B's closed form, the hopping bond counting minus the height's count and 3, a hanging ZZ
-      minus the height's count, one with no end on the triangle -3, and two different ZZ bonds not both on the edges nothing
+      minus the height's count, one with no end on the triangle -3, and two different ZZ bonds not both on the edges nothing;
+      the triangle's edges (docs/proofs/PROOF_TOUCH_RULE_EDGES.md): the terms whose odd sites are a pair (l, k) split by
+      the circle's two sides, each side's hops a walk between l and k with closed walks beside it (with the loop alone
+      the transport proof's direct hop and its detour), against the triangle's terms of its sections 5 and 6 class by
+      class with the constant from Theorem B, a ZZ pair by the sides of its two terms, a hopping bond by the hops per
+      side; the transport proof's 1/3 as a factor per end failing exactly where both
+      ends of a ZZ lie on a side's walk; the hops' fractions additive in the touches except the edge l-k with one hop
+      against four, whose terms with the bond's opposite hop alone are the transport proof's word phi_2
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -1405,6 +1412,241 @@ def circle_rows(seed):
           "nothing", zz_rows, f"{zz_counts}")
 
 
+def circle_edge_rows(seed):
+    """(O) the triangle's edges on the circle (docs/proofs/PROOF_TOUCH_RULE_EDGES.md): for a pair (l, k) the terms whose
+    odd sites are l and k are a ket trace times a bra trace (the transport proof's section 2), each side's hops a walk
+    between l and k with closed walks beside it, with the loop alone the direct hop on one side and the detour over j on
+    the other; split by the sides, the bonds on the edges count as its sections 5 and 6 give."""
+    rr = random.Random(seed + 11)
+    loop = [(0, 1), (1, 2), (2, 0)]
+    anti = [(1, 0), (2, 1), (0, 2)]
+    unit = {(0, 1): 1 + 0j, (1, 2): 1 + 0j, (2, 0): 1j}
+    L = (Fraction(1), Fraction(0))
+    for e_ in loop:
+        L = circ_gmul(L, tuple(gauss_t(unit, *e_)))
+    P1, P2 = Fraction(1, 6), Fraction(1, 30)      # the y-integrals of P = xy and P^2 at tau = 1
+
+    def mono(N, a, b):
+        e = [0] * (2 * N)
+        e[a] += 1
+        e[N + b] += 1
+        return tuple(e)
+
+    def rates(N):
+        while True:
+            gd = [rr.randint(1, 6) for _ in range(N)]
+            gu = [rr.randint(0, 6) for _ in range(N)]
+            if all(x != y for x, y in zip(gd, gu)):
+                return gd, gu
+
+    def split(N, ins, classify, ident):
+        """the circle's terms by the pair (l, k) of their odd sites and a class; stray = a term with other odd sites
+        that carries s_l*delta_k or s_k*delta_l of a pair of the triangle."""
+        got, stray = {}, [0]
+
+        def rec(sides, order, val):
+            odd = set(circ_odd(N, ins, sides))
+            for (l, k) in loop:
+                keys = (mono(N, l, k), mono(N, k, l))
+                if odd != {l, k}:
+                    stray[0] += any(val.get(kk, (0, 0)) != (0, 0) for kk in keys)
+                    continue
+                acc = got.setdefault(((l, k), classify(sides, (l, k))), {})
+                for kk, v in val.items():
+                    acc[kk] = circ_gadd(acc.get(kk, (Fraction(0), Fraction(0))), (v[0] / ident, v[1] / ident))
+        tot = {k: (v[0] / ident, v[1] / ident) for k, v in circle(N, 2, ins, record=rec).items()}
+        return got, tot, stray[0]
+
+    def holds(N, got, classes, want_of):
+        ok = True
+        for (l, k) in loop:
+            for cls in classes:
+                acc = got.get(((l, k), cls), {})
+                w = want_of((l, k), cls)
+                ok &= acc.get(mono(N, l, k), (0, 0)) == w and acc.get(mono(N, k, l), (0, 0)) == (-w[0], -w[1])
+                ok &= all(v == (0, 0) for kk, v in acc.items() if kk not in (mono(N, l, k), mono(N, k, l)))
+        return ok
+
+    def end_to_end(N, tot, tot_anti, cf, deg):
+        ok = True
+        for _ in range(2):
+            gd, gu = rates(N)
+            sg, ag = [x + y for x, y in zip(gd, gu)], [x - y for x, y in zip(gd, gu)]
+            f = [cf(r, sg, ag) for r in range(deg + 1)]
+            part = (f[2] - 2 * f[1] + f[0]) / 2 if deg == 2 else (f[3] - 3 * f[2] + 3 * f[1] - f[0]) / 6
+            s_ = [Fraction(x + y, 2) for x, y in zip(gd, gu)]
+            d_ = [Fraction(x - y, 2) for x, y in zip(gd, gu)]
+            v = circ_gadd(circ_gmul(circ_eval(tot, N, s_, d_), L), circ_gmul(circ_eval(tot_anti, N, s_, d_), (L[0], -L[1])))
+            ok &= v[1] == 0 and 2 ** 7 * math.factorial(7) * v[0] == part
+        return ok
+
+    def labels(bond, lk):
+        l, k = lk
+        j = 3 - l - k
+        lab = {l: "l", k: "k", j: "j"}
+        return frozenset(lab.get(x, "o") for x in bond)
+
+    def zz_pred(cls, e1, e2):
+        """the y-integral of F_22 (detour), F_12 (direct) and -F_11*F_21 (mixed) of the transport proof's section 6."""
+        lk, lj, jk = frozenset("lk"), frozenset("lj"), frozenset("jk")
+        edges, same = {lk, lj, jk}, e1 == e2
+        if cls == "detour":
+            V = {frozenset([lj]): Fraction(1, 3), frozenset([jk]): Fraction(1, 3), frozenset([lk]): Fraction(1, 3) - 4 * P1 / 3 + 8 * P2 / 3,
+                 frozenset([lj, jk]): 4 * P2, frozenset([lj, lk]): -2 * P1 / 3 + 4 * P2 / 3, frozenset([jk, lk]): -2 * P1 / 3 + 4 * P2 / 3}
+            if e1 in edges and e2 in edges:
+                return V[frozenset([e1, e2])] / (2 if same else 1)
+            if not same:
+                return Fraction(0)
+            return Fraction(1, 6) if e1 & frozenset("lkj") else Fraction(1, 2)   # one end on the detour's walk, or none
+        if cls == "direct":
+            if same:
+                return (1 - 4 * P1) / 2 if e1 == lk else Fraction(1, 6) if ("l" in e1 or "k" in e1) else Fraction(1, 2)
+            return 2 * P1 - Fraction(1, 3) if {e1, e2} in ({lj, jk}, {frozenset("lo"), frozenset("ko")}) else Fraction(0)
+        if same:
+            return 2 * P1 - Fraction(1, 3) - 8 * P2 + 4 * P1 / 3 if e1 == lk else Fraction(0)
+        return -(1 - 4 * P1) / 3 if lk in (e1, e2) and ({e1, e2} - {lk}) <= {lj, jk} else Fraction(0)
+
+    # ZZ: two ZZ insertions, classes by their sides relative to the direct hop l-k
+    zz_ok, n_zz, control_ok = True, 0, True
+    zz_cases = [(3, b1, b2) for b1, b2 in itertools.combinations_with_replacement([(0, 1), (1, 2), (2, 0)], 2)]
+    zz_cases += [(4, (2, 3), (2, 3)), (4, (0, 3), (0, 3)), (4, (0, 3), (1, 3)), (4, (0, 1), (0, 3)), (5, (3, 4), (3, 4))]
+    for N, b1, b2 in zz_cases:
+        ins = loop + [("zz",) + b1, ("zz",) + b2]
+
+        def zz_class(sides, lk):
+            r = sides[loop.index(lk)]
+            zs = (sides[3], sides[4])
+            return "detour" if zs == (1 - r, 1 - r) else "direct" if zs == (r, r) else "mixed"
+        got, tot, stray = split(N, ins, zz_class, 2 if b1 == b2 else 1)
+        tot_anti = {k: (v[0] / (2 if b1 == b2 else 1), v[1] / (2 if b1 == b2 else 1))
+                    for k, v in circle(N, 2, anti + [("zz",) + b1, ("zz",) + b2]).items()}
+        zz_ok &= stray == 0 and tot_anti == {k: (-v[0], -v[1]) for k, v in tot.items()}
+        zz_ok &= holds(N, got, ("detour", "direct", "mixed"),
+                       lambda lk, cls: (Fraction(0), -Fraction(4 ** N, 2) * zz_pred(cls, labels(b1, lk), labels(b2, lk))))
+
+        def cf_zz(r, sg, ag, N=N, b1=b1, b2=b2):
+            return T.closed_form(N, unit, {b1: r} if r else {}, sg, ag)
+        if b1 == b2:
+            zz_ok &= end_to_end(N, tot, tot_anti, cf_zz, 2)
+        else:
+            for _ in range(2):
+                gd, gu = rates(N)
+                sg, ag = [x + y for x, y in zip(gd, gu)], [x - y for x, y in zip(gd, gu)]
+                part = (T.closed_form(N, unit, {b1: 1, b2: 1}, sg, ag) - T.closed_form(N, unit, {b1: 1}, sg, ag)
+                        - T.closed_form(N, unit, {b2: 1}, sg, ag) + T.closed_form(N, unit, {}, sg, ag))
+                s_ = [Fraction(x + y, 2) for x, y in zip(gd, gu)]
+                d_ = [Fraction(x - y, 2) for x, y in zip(gd, gu)]
+                v = circ_gadd(circ_gmul(circ_eval(tot, N, s_, d_), L), circ_gmul(circ_eval(tot_anti, N, s_, d_), (L[0], -L[1])))
+                zz_ok &= v[1] == 0 and 2 ** 7 * math.factorial(7) * v[0] == part
+        n_zz += 1
+        # control: the transport proof's 1/3 taken as a factor per end (1 off the side's walk, 1/3 on it, ends independent)
+        if b1 == b2:
+            for (l, k) in loop:
+                j = 3 - l - k
+                for cls, path in (("detour", {l, j, k}), ("direct", {l, k})):
+                    per_end = Fraction(1, 2) * math.prod(Fraction(1, 3) if x in path else Fraction(1) for x in b1)
+                    read = got.get(((l, k), cls), {}).get(mono(N, l, k), (0, 0))
+                    match = read == (Fraction(0), -Fraction(4 ** N, 2) * per_end)
+                    control_ok &= match != (set(b1) <= path)     # fails exactly where both ends are on the side's path
+    check("(O) the triangle's edges, ZZ: for a pair (l, k) the terms whose odd sites are l and k, sorted by the sides of "
+          "their two ZZ against the side of the loop's hop l-k (by parity the two hops over j stand on the other: the "
+          "transport proof's direct hop and detour), both on the detour's, both on the direct hop's, one on each, are "
+          "at s_l*delta_k exactly -i*4^N/2 (Theorem B's 336*15*4^N/7! per Im(loop), the loop and its reverse "
+          "giving 2i*Im) times the y-integrals of its F_22, F_12 and -F_11*F_21, at s_k*delta_l exactly minus, nothing else "
+          "in a class and nothing of these monomials with other odd sites; all six pairs of the three edges on three "
+          "sites, (2,3)^2, (0,3)^2, (0,3)(1,3), (0,1)(0,3) on four and (3,4)^2 on five, for all three pairs; each against "
+          "Theorem B's closed form at random rates (for (0,3)(1,3) and (0,1)(0,3) both are zero)", zz_ok,
+          f"{n_zz} pairs of bonds")
+    check("(O) the triangle's edges, control: the transport proof's 1/3 (the average of zeta^2 over a hop's point) taken as a factor "
+          "per end, a ZZ taken twice counting on each side 1/2 times 1 for an end off that side's walk and 1/3 for an end "
+          "on it, fails exactly on the sides where both ends of the bond are on the walk (the three edges on the detour's "
+          "side, l-k on the direct hop's) and holds on the others", control_ok)
+
+    # hops: the loop and a bond walked there and back, classes by the number of hops on each side
+    frac = {"1|4": {"off": Fraction(1, 8), "lk1": Fraction(1, 12), "j1": Fraction(1, 12), "edge_j": Fraction(1, 24), "edge_lk": Fraction(1, 40)},
+            "2|3": {"off": Fraction(1, 8), "lk1": Fraction(1, 12), "j1": Fraction(1, 8), "edge_j": Fraction(1, 12), "edge_lk": Fraction(1, 24)}}
+
+    def position(bond, lk):
+        lab = labels(bond, lk)
+        if lab == frozenset("lk"):
+            return "edge_lk"
+        if "o" not in lab:
+            return "edge_j"
+        return "lk1" if lab & frozenset("lk") else "j1" if "j" in lab else "off"
+    hop_ok, read = True, {}
+    for N, bond in ((3, (0, 1)), (3, (1, 2)), (3, (2, 0)), (4, (0, 3)), (5, (3, 4))):
+        ins = loop + [bond, bond[::-1]]
+        ident = 2 if bond in loop else 1
+        got, tot, stray = split(N, ins, lambda sides, lk: {1: "1|4", 4: "1|4", 2: "2|3", 3: "2|3"}.get(sum(sides), "0|5"), ident)
+        tot_anti = {k: (v[0] / ident, v[1] / ident) for k, v in circle(N, 2, anti + [bond, bond[::-1]]).items()}
+        hop_ok &= stray == 0 and tot_anti == {k: (-v[0], -v[1]) for k, v in tot.items()}
+        for (l, k) in loop:
+            for cls in ("1|4", "2|3"):
+                v = got.get(((l, k), cls), {}).get(mono(N, l, k), (0, 0))
+                read.setdefault((cls, position(bond, (l, k))), set()).add(Fraction(v[1]) / (-4 * 4 ** N))
+        hop_ok &= holds(N, got, ("1|4", "2|3", "0|5"),
+                        lambda lk, cls: (Fraction(0), -4 * 4 ** N * frac[cls][position(bond, lk)] if cls in frac else Fraction(0)))
+        key = bond if bond in unit else None
+
+        def cf_hop(r, sg, ag, N=N, bond=bond, key=key):
+            h = dict(unit)
+            if key:
+                h[key] = h[key] * r
+            else:
+                h[bond] = complex(r)
+            h = {k: v for k, v in h.items() if v != 0}
+            return T.closed_form(N, h, {}, sg, ag)
+        hop_ok &= end_to_end(N, tot, tot_anti, cf_hop, 3 if key else 2)
+    check("(O) the triangle's edges, hops: the loop with a bond walked there and back, the terms whose odd sites are a "
+          "pair (l, k) split by the hops on each side, one against four (the transport proof's g_1 against g_4) and two "
+          "against three (g_2 against g_3), are at s_l*delta_k exactly -4i*4^N (Theorem B's 336*120*4^N/7! per Im(loop) "
+          "and |t|^2, times 2i*Im) times its section 5's fractions, an edge through j 1/24 and 1/12, the edge l-k 1/40 and "
+          "1/24, at s_k*delta_l exactly minus, nothing else in a class, nothing of these monomials from terms whose odd sites "
+          "are another pair (all five hops on one side among them, with no odd site); the three "
+          "edges for all three pairs, (0, 3) on four sites at 1/12 and 1/12 at l or k, 1/12 and 1/8 at j, and (3, 4) on five "
+          "at 1/8 and 1/8; each against "
+          "Theorem B's closed form, its part of degree three (edge) or two (hanging) in a scale of the bond", hop_ok)
+    # side by side: the fractions read are additive in the touches, off less one decrement per end, except l-k one against four
+    one = {key: next(iter(v)) for key, v in read.items() if len(v) == 1}
+    add_ok = len(one) == len(read) == 10
+    if add_ok:
+        dec = lambda c, pos: one[(c, "off")] - one[(c, pos)]
+        additive = {(c, "edge_j"): one[(c, "off")] - dec(c, "lk1") - dec(c, "j1") for c in ("1|4", "2|3")}
+        additive.update({(c, "edge_lk"): one[(c, "off")] - 2 * dec(c, "lk1") for c in ("1|4", "2|3")})
+        add_ok = all(one[key] == additive[key] for key in additive if key != ("1|4", "edge_lk"))
+        add_ok &= one[("1|4", "edge_lk")] != additive[("1|4", "edge_lk")]
+        add_ok &= 120 * (one[("1|4", "edge_lk")] - additive[("1|4", "edge_lk")]) == -2
+    check("(O) the triangle's edges, hops side by side: the fractions read on the circle (a bond off the triangle on five "
+          "sites, hanging at l or k and at j on four, the edges on three, each the same for all three pairs) are additive in "
+          "the touches, the bond off the triangle less, in each class, the decrement read for each end (at l or k, at j), "
+          "for the edges through j in both classes and "
+          "for the edge l-k with two hops against three; with one hop against four the edge l-k reads 1/40 against the "
+          "additive 1/24, which is all of Theorem B's two less (120 times the difference is -2)", add_ok, f"{sorted(one.items())}")
+    # the edge l-k with one hop against four: the terms whose lone hop is the bond's opposite one are the word phi_2
+    phi_ok, phi_read = True, []
+    for (l, k) in loop:
+        ins = loop + [(l, k), (k, l)]
+        parts = {"opposite": (Fraction(0), Fraction(0)), "other": (Fraction(0), Fraction(0))}
+
+        def rec_phi(sides, order, val, ins=ins, l=l, k=k, parts=parts):
+            if set(circ_odd(3, ins, sides)) != {l, k} or sum(sides) not in (1, 4):
+                return
+            lone_side = 1 if sum(sides) == 1 else 0
+            lone = [i for i in range(5) if sides[i] == lone_side][0]
+            v = val.get(mono(3, l, k), (0, 0))
+            key = "opposite" if lone == 4 else "other"
+            parts[key] = circ_gadd(parts[key], (Fraction(v[0]) / 2, Fraction(v[1]) / 2))
+        circle(3, 2, ins, record=rec_phi)
+        fr = {key: v[1] / (-4 * 4 ** 3) for key, v in parts.items()}
+        phi_read.append(fr)
+        phi_ok &= all(v[0] == 0 for v in parts.values())
+        phi_ok &= fr == {"opposite": -Fraction(1, 30), "other": Fraction(7, 120)}
+    check("(O) the triangle's edges, the word phi_2: on the edge l-k with one hop against four, the terms whose lone hop "
+          "is the bond's, opposite in direction to the loop's (the other side then walks l -> k -> j -> l -> k), read "
+          "-1/30 = -(1/2)*int(phi_2), the others (1/2)*int(phi_1) = 7/120, for all three edges as the pair's own", phi_ok,
+          f"{phi_read[0]}")
+
+
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     rnd = random.Random(seed)
@@ -2071,6 +2313,7 @@ def main():
           f"{map_rows} traces, {loops} rows with a loop")
 
     circle_rows(seed)
+    circle_edge_rows(seed)
 
     # (V) every constant moved by one is noticed
     unnoticed = []

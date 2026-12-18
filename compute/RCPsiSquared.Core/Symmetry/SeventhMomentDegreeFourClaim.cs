@@ -37,7 +37,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// the hops on it (each site a two-state process on the arc where its ket and bra agree, the weights 1 and 2 in the ratio of two averages over the hops' positions,
 /// the touch rule derived there for the heights and the bonds hanging at the triangle, hopping or ZZ, <see cref="TouchAtOneSite"/> and
 /// <see cref="ZzAtOneSite"/>, and through each Pauli term's letter, <see cref="LetterAtOneSite"/> (docs/proofs/PROOF_TOUCH_RULE_LETTERS.md),
-/// and read on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
+/// and, on the triangle's edges, where the touch rule's count does not apply, the bonds' counts read by the circle's two sides,
+/// ket and bra, against §5 and §6 of the transport formula's proof (docs/proofs/PROOF_TRANSPORT_FORMULA_LOSS_AND_GAIN.md),
+/// read on docs/proofs/PROOF_TOUCH_RULE_EDGES.md); as closed walks on the
 /// Pauli letters (one arrow I → Z, three hops, the heights summed as h₃) the sites off a triangle add one constant to
 /// every height, and over their letters that leaves the product of the fifth and second traces, nothing connected.</para>
 ///
@@ -631,7 +633,9 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "a ZZ term changes no state and reads on its side the sign z of each state; at the far site its two terms on different sides add to zero, so they sit on one side and give (∮z)²/8 of −a² there, " +
                          "a hopping bond's fraction less ⅛ on every side (3/2 in the unit; one stretch or two, adding to 1), minus the height's count per a² against the product's −3 (ZzAtOneSite), " +
                          "and two different ZZ bonds, not both on the edges, leave a single Z at a site off the triangle or one that jumps, where in the part with ω it adds to zero: derived too; " +
-                         "on the triangle's edges, the pair's own edge and a ZZ on an edge, outside the rule, read; " +
+                         "the terms of the part s_l·δ_k, l ≠ k, their jumps split into σ^± parts, are a ket trace times a bra trace, each side's hops a walk between l and k " +
+                         "with closed walks beside it, with the loop alone the transport proof's direct hop and its detour; on the triangle's edges, where the touch rule's " +
+                         "count does not apply, sorted by the sides they give the triangle's counts of the transport proof's §5 and §6, hopping and ZZ (PROOF_TOUCH_RULE_EDGES); " +
                          "the hanging bonds of both kinds through their Pauli terms' letters at the site (LetterAtOneSite, PROOF_TOUCH_RULE_LETTERS): a letter's two insertions pass a change of the site's state with ε = ½(χ_X + χ_Y), " +
                          "so a term's squared amplitude is twice its coefficient squared times k_X + k_Y of its letter");
             yield return new InspectableNode("a line of rate points",
@@ -662,7 +666,12 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "closed (HopFreeTrace), even in each height, and its part of top degree k = ⌊m/2⌋ in the arrows is T(m, k), zero at " +
                          "m ≡ 1, 2 mod 4 (HopFreeArrowTop); at m = 7 that is the form without hops, each constant read off one Taylor coefficient of a product of cosh's");
             yield return new InspectableNode("what this does not say",
-                summary: "the touch rule on the triangle's edges, where the bond's hop is one of the loop's own or, for a ZZ, its other end, too, is a site the loop changes; " +
+                summary: "on the triangle's edges, with the terms sorted by the circle's two sides (PROOF_TOUCH_RULE_EDGES §6): why on the edge l–k, " +
+                         "with one hop on one side and four on the other, the terms other than the transport proof's word with φ₂ give +2 in " +
+                         "Theorem B's weights above what the touches add to, beside that word's −4; Theorem B's quadratic form in the Δ on the " +
+                         "edges read in words, its values being the transport proof's; why the hopping fractions, sorted by the hops on each side, " +
+                         "add by the touches on an edge through j with one hop against four and on the edge l–k with two against three; and the " +
+                         "letters there; " +
                          "with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");

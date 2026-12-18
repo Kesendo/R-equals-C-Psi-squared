@@ -64,7 +64,7 @@ When the two insertions of P stand in different stretches, a change σ^± betwee
 - The bond has one site on the triangle and the other off it, and no term outside the bond touches that site.
 - The part bilinear in a height and an arrow at two different sites, where the touch rule's ω stand. The other monomials of second degree (two heights, two arrows, or a height and an arrow at one site) are not read here; in them the arrow's diagonal part or a second jump can reach m, and the circle terms with two arrows at m are not linear in (k_X + k_Y); in each term's whole part without q's rates the gate finds them absent.
 - The part in which q holds no rate. Where a term changes the state at both m and q (P and Q both X or Y), the part with q's rate is not zero (the gate finds it for X_m·X_q); it is not read here.
-- On the triangle's edges both sites of a term are sites the loop changes, and the lemma does not apply there (§9 of the seventh trace's proof).
+- On the triangle's edges both sites of a term are sites the loop changes, and the lemma does not apply there; a hopping bond and a ZZ there are read by the circle's two sides ([the triangle's edges](PROOF_TOUCH_RULE_EDGES.md)).
 
 ## 4. What is gated
 
@@ -79,6 +79,6 @@ On the C# side `SeventhMomentDegreeFourClaim.LetterAtOneSite` holds (2)'s values
 
 ## 5. Open
 
-- **The triangle's edges.** There a term's two sites are both sites the loop changes, so the characters act at both ends; not worked out.
+- **The triangle's edges.** There a term's two sites are both sites the loop changes, so the characters act at both ends; not worked out on the letters (the counts of a hopping bond and a ZZ there: [the triangle's edges](PROOF_TOUCH_RULE_EDGES.md)).
 - **The part in which q holds a rate**, for terms that change the state at both ends.
 - **The other monomials of second degree** for terms outside the bonds of §1: absent in the cases the gate reads, without an argument here.
