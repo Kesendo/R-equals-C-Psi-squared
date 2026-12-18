@@ -72,6 +72,14 @@ public static class MklDirect
         byte* trans, int* n, int* nrhs, Complex* a, int* lda,
         int* ipiv, Complex* b, int* ldb, int* info);
 
+    // zgemm: C = alpha·op(A)·op(B) + beta·C (LP64, column-major).
+    [DllImport("libopenblas", CallingConvention = CallingConvention.Cdecl,
+        EntryPoint = "zgemm_", ExactSpelling = true)]
+    private static extern unsafe void zgemm_openblas(
+        byte* transa, byte* transb, int* m, int* n, int* k,
+        Complex* alpha, Complex* a, int* lda, Complex* b, int* ldb,
+        Complex* beta, Complex* c, int* ldc);
+
     // ========== OpenBLAS threading control ==========
     // Both LP64 and ILP64 builds need their own thread config.
 
@@ -218,6 +226,33 @@ public static class MklDirect
     }
 
     // ========== Public API ==========
+
+    /// <summary>
+    /// C = A·B for square column-major n × n Complex[] arrays through OpenBLAS zgemm (LP64), so
+    /// that products above MathNet's marshalling ceiling stay on managed arrays. A managed array
+    /// holds at most about 2³¹ entries, so n stays within LP64's n² ≤ int.MaxValue by itself.
+    /// A and B are left unchanged.
+    /// </summary>
+    public static unsafe Complex[] MultiplySquareRaw(Complex[] a, Complex[] b, int n)
+    {
+        if (a is null) throw new ArgumentNullException(nameof(a));
+        if (b is null) throw new ArgumentNullException(nameof(b));
+        long len = (long)n * n;
+        if (n <= 0 || a.LongLength != len || b.LongLength != len)
+            throw new ArgumentException($"A and B must both hold n·n = {len} entries for n = {n}.");
+        EnsureThreadsConfigured();
+        var c = new Complex[len];
+        byte trans = (byte)'N';
+        Complex alpha = Complex.One, beta = Complex.Zero;
+        int ld = n;
+        fixed (Complex* pA = a)
+        fixed (Complex* pB = b)
+        fixed (Complex* pC = c)
+        {
+            zgemm_openblas(&trans, &trans, &n, &n, &n, &alpha, pA, &ld, pB, &ld, &beta, pC, &ld);
+        }
+        return c;
+    }
 
     /// <summary>
     /// Eigenvalues WITH eigenvectors from column-major Complex[] array.

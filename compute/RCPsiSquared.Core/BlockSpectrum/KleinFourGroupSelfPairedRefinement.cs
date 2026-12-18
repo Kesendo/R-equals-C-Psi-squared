@@ -28,6 +28,10 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// use the K splitting. For our computational
 /// path, K on the self-paired sector is a repo-specific gain.</para>
 ///
+/// <para><b>Beside the chiral split.</b> On this sector X⊗N is Π², and Π itself anticommutes with
+/// L + Σγ there when H is real symmetric and commutes with X⊗N: <see cref="PiChiralCentreSector"/> splits each χ_X⊗N half
+/// into Π-eigenspaces ω and −ω and solves it as one product of half that size.</para>
+///
 /// <para><b>Klein orbits on (N/2, N/2).</b> Each Liouville-space basis index (i, j) with
 /// <c>popcount(i) = popcount(j) = N/2</c> sits in a K-orbit of size 1, 2, or 4 depending on
 /// stabiliser. At N=10 specifically, popcount-5 bit strings on 10 bits cannot be

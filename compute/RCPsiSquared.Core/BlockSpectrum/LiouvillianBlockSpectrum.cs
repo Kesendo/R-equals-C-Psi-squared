@@ -103,8 +103,10 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// X^⊗N only in a diagonal frame, such as an XY − YX bond on a chain (the frame theorem of
 /// <c>experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md</c>), pairs exactly as well but fails the
 /// check and is solved sector by sector. <see cref="SectorPairing"/> chooses the rule: the
-/// Π-orbit pairing (the default), the X⊗N copy alone, under which a sector and its Π-image
-/// are solved separately so that a palindrome check on the output stays a check, or none.
+/// Π-orbit pairing (the default), the same with the Π-fixed centre solved through Π's chiral
+/// split inside it (<see cref="PiChiralCentreSector"/>), the X⊗N copy alone, under which a sector
+/// and its Π-image are solved separately so that a palindrome check on the output stays a check,
+/// or none.
 /// F108 Part 1's Π_5bilinear runs the same sector orbits in the opposite direction
 /// (Π_5bilinear = Π_Z ∘ Ad_{Y^⊗N}); the popcount-conserving members of its family,
 /// combinations of (XX+YY) and ZZ, commute with X^⊗N, so it adds nothing at this layer.</para>
@@ -156,7 +158,7 @@ public sealed class LiouvillianBlockSpectrum : Claim
     }
 
     /// <summary>How <c>ComputeSpectrumPerBlock</c> derives sector spectra from one another.
-    /// Both pairings are used only when H commutes exactly with X^⊗N
+    /// Every pairing is used only when H commutes exactly with X^⊗N
     /// (<see cref="CommutesWithXN"/>); otherwise every sector is solved, whatever is
     /// requested.</summary>
     public enum SectorPairing
@@ -174,6 +176,17 @@ public sealed class LiouvillianBlockSpectrum : Claim
         XNCopy = 1,
         /// <summary>Every sector solved.</summary>
         None = 2,
+        /// <summary>As <see cref="PiOrbit"/>, and at even N the Π-fixed (N/2, N/2) sector solved
+        /// through the chiral split of Π inside it (<see cref="PiChiralCentreSector"/>): two
+        /// eigensolves of a quarter of its size. Used only when H is also real symmetric
+        /// (<see cref="PiChiralCentreSector.Applies"/>); otherwise the centre is solved directly.
+        /// Where the route is used, the centre comes out in exact pairs −Σγ ± √μ, so a palindrome
+        /// check on the output passes by construction on every sector, the centre included. Eigenvalues at or near −Σγ
+        /// lose about half their digits on this route (its class summary), so a centre kernel is not
+        /// read from it. The <see cref="EigenPath"/> argument does not reach the centre on this
+        /// route, which chooses its own path by size. <see cref="F71MirrorBlockRefinement"/> reads
+        /// this value as <see cref="PiOrbit"/>.</summary>
+        PiOrbitChiralCentre = 3,
     }
 
     /// <summary>Largest square Complex block (size n × n with n² ≤ 134 217 728) whose total
@@ -322,7 +335,9 @@ public sealed class LiouvillianBlockSpectrum : Claim
     /// <summary>Overload choosing the sector pairing. <see cref="SectorPairing.XNCopy"/> keeps
     /// a palindrome check on the output a check, at about twice the eigensolves of the default,
     /// exactly twice at odd N;
-    /// <see cref="SectorPairing.None"/> solves every sector.</summary>
+    /// <see cref="SectorPairing.None"/> solves every sector;
+    /// <see cref="SectorPairing.PiOrbitChiralCentre"/> solves the Π-fixed centre through Π's chiral
+    /// split.</summary>
     public static Complex[] ComputeSpectrumPerBlock(
         ComplexMatrix H, IReadOnlyList<double> gammaPerSite, int N, SectorPairing pairing) =>
         ComputeSpectrumPerBlock(H, gammaPerSite, N, EigenPath.Auto, PauliLetter.Z, pairing);
@@ -477,6 +492,12 @@ public sealed class LiouvillianBlockSpectrum : Claim
             : Math.Max(1, Environment.ProcessorCount / 4);
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
 
+        // The Π-fixed centre through Π's chiral split (PiChiralCentreSector), when requested and
+        // exact for this H; the check scans the 4^N entries of H a few times, negligible beside
+        // the eigensolves.
+        bool chiralCentre = pairing == SectorPairing.PiOrbitChiralCentre
+            && PiChiralCentreSector.Applies(H, N);
+
         // Phase 2: parallel eig on primary sectors only.
         var primaryEigs = new ConcurrentDictionary<int, Complex[]>();
         Parallel.ForEach(
@@ -488,6 +509,11 @@ public sealed class LiouvillianBlockSpectrum : Claim
                 if (size == 0)
                 {
                     primaryEigs[sIdx] = Array.Empty<Complex>();
+                    return;
+                }
+                if (chiralCentre && sector.PCol == N / 2 && sector.PRow == N / 2)
+                {
+                    primaryEigs[sIdx] = PiChiralCentreSector.ComputeSpectrum(H, gammaPerSite, N);
                     return;
                 }
                 var flatIndices = new int[size];
@@ -696,7 +722,7 @@ public sealed class LiouvillianBlockSpectrum : Claim
             throw new ArgumentOutOfRangeException(nameof(pairing), pairing, "undefined SectorPairing");
         if (pairing != SectorPairing.None && CommutesWithXN(H, N))
         {
-            if (pairing == SectorPairing.PiOrbit)
+            if (pairing is SectorPairing.PiOrbit or SectorPairing.PiOrbitChiralCentre)
                 return F1PalindromeOrbitPairing.PartitionByPiOrbit(
                     N, sectors, s => (s.PCol, s.PRow), s => s.Size);
             var (xnPrimaries, xnFollowers) = XGlobalChargeConjugationPairing.PartitionByXNPairing(
