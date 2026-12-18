@@ -46,11 +46,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// fourth trace's form on graphs of three to six sites and against the generator where read (<see cref="TopReadings"/>); and
 /// for m = 3..11 the Kronecker trace split by degree in the arrows, the top one T(m, k) (<see cref="PowerReadings"/>).</para>
 ///
-/// <para>The touch rule at one site of the time circle (the proof's §3): the height's part in s², a hopping bond's two hops
-/// and a hanging ZZ's two terms on the ket and on the bra, read from the one-site maps on the letters and integrated over the
-/// placements, against <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> and
-/// <see cref="SeventhMomentDegreeFourClaim.ZzAtOneSite"/> at four positions of the loop's hops (each count a polynomial of
-/// degree at most three in the position)
+/// <para>The touch rule at one site of the time circle (the proof's §3): the height's part in s², a hopping bond's two hops,
+/// a hanging ZZ's two terms and a Pauli term's two insertions of each letter on the ket and on the bra, read from the one-site
+/// maps on the letters and integrated over the placements, against <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/>,
+/// <see cref="SeventhMomentDegreeFourClaim.ZzAtOneSite"/> and <see cref="SeventhMomentDegreeFourClaim.LetterAtOneSite"/> at four
+/// positions of the loop's hops (each count a polynomial of degree at most three in the position)
 /// (<see cref="TouchReadings"/>).</para></summary>
 public sealed class SeventhMomentDegreeFourWitness : IInspectable
 {
@@ -209,7 +209,8 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
     /// a site that jumps with the jump), a hopping bond's two hops or a hanging ZZ's two terms on one side (with the jump where
     /// the site jumps) at uniform positions, integrated exactly over the placements; against
     /// <see cref="SeventhMomentDegreeFourClaim.TouchAtOneSite"/> and <see cref="SeventhMomentDegreeFourClaim.ZzAtOneSite"/>, the
-    /// far site's ZZ terms on different sides nothing.</summary>
+    /// far site's ZZ terms on different sides nothing; each letter's two insertions against
+    /// <see cref="SeventhMomentDegreeFourClaim.LetterAtOneSite"/>, two different letters among X, Y and Z on one side nothing.</summary>
     public sealed record TouchReading(string Label, int KetHops, int BraHops, BigRational W, BigRational Height, BigRational Ket,
         BigRational Bra, (BigRational Height, BigRational Ket, BigRational Bra) Claimed, BigRational ZzKet, BigRational ZzBra,
         BigRational ZzMixed, (BigRational Ket, BigRational Bra) ClaimedZz,
@@ -845,7 +846,7 @@ public sealed class SeventhMomentDegreeFourWitness : IInspectable
                     summary: $"against the leading term, the height's part in s² {x.Height}, the bond's two hops on the ket {x.Ket} and on the bra {x.Bra}, " +
                              $"a hanging ZZ's two terms on the ket {x.ZzKet} and on the bra {x.ZzBra} per a² (at the far site on different sides {x.ZzMixed}); " +
                              $"a Pauli term's letter, ket/bra per g², I {x.Letters['I'].Ket}/{x.Letters['I'].Bra}, X {x.Letters['X'].Ket}/{x.Letters['X'].Bra}, " +
-                             $"Y {x.Letters['Y'].Ket}/{x.Letters['Y'].Bra}, Z {x.Letters['Z'].Ket}/{x.Letters['Z'].Bra}, two different letters {(x.LetterCross.All(c => c.IsZero) ? "nothing" : "NOT nothing")}; " +
+                             $"Y {x.Letters['Y'].Ket}/{x.Letters['Y'].Bra}, Z {x.Letters['Z'].Ket}/{x.Letters['Z'].Bra}, two different letters among X, Y and Z {(x.LetterCross.All(c => c.IsZero) ? "nothing" : "NOT nothing")}; " +
                              (x.Holds ? "the claim's" : "NOT the claim's") + ".",
                     provenance: NodeProvenance.Live);
             foreach (var x in FrameReadings)

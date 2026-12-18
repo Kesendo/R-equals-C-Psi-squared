@@ -36,7 +36,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// times one polynomial in the rates, the same for every triangle, evaluated by an exact fit and by hand on a time circle with
 /// the hops on it (each site a two-state process on the arc where its ket and bra agree, the weights 1 and 2 in the ratio of two averages over the hops' positions,
 /// the touch rule derived there for the heights and the bonds hanging at the triangle, hopping or ZZ, <see cref="TouchAtOneSite"/> and
-/// <see cref="ZzAtOneSite"/>, and read on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
+/// <see cref="ZzAtOneSite"/>, and through each Pauli term's letter, <see cref="LetterAtOneSite"/> (docs/proofs/PROOF_TOUCH_RULE_LETTERS.md),
+/// and read on the triangle's edges, with the exceptions the proof's §3 lists); as closed walks on the
 /// Pauli letters (one arrow I → Z, three hops, the heights summed as h₃) the sites off a triangle add one constant to
 /// every height, and over their letters that leaves the product of the fifth and second traces, nothing connected.</para>
 ///
@@ -630,7 +631,9 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "a ZZ term changes no state and reads on its side the sign z of each state; at the far site its two terms on different sides add to zero, so they sit on one side and give (∮z)²/8 of −a² there, " +
                          "a hopping bond's fraction less ⅛ on every side (3/2 in the unit; one stretch or two, adding to 1), minus the height's count per a² against the product's −3 (ZzAtOneSite), " +
                          "and two different ZZ bonds, not both on the edges, leave a single Z at a site off the triangle or one that jumps, where in the part with ω it adds to zero: derived too; " +
-                         "on the triangle's edges, the pair's own edge and a ZZ on an edge, outside the rule, read");
+                         "on the triangle's edges, the pair's own edge and a ZZ on an edge, outside the rule, read; " +
+                         "the hanging bonds of both kinds through their Pauli terms' letters at the site (LetterAtOneSite, PROOF_TOUCH_RULE_LETTERS): a letter's two insertions pass a change of the site's state with ε = ½(χ_X + χ_Y), " +
+                         "so a term's squared amplitude is twice its coefficient squared times k_X + k_Y of its letter");
             yield return new InspectableNode("a line of rate points",
                 summary: "on the triangle, on γ↑ = e + m·γ↓ the whole Tr((L + c/2)⁷) is −e·[3360·Im·(1 + m)²·V(γ↓) + 10752·⟨γ↓, b⟩], b the flow of β; " +
                          "on γ↓ = e it is e·[3360·Im·V(γ↑) + 10752·⟨γ↑, b⟩]; the shear δ → δ + ν·s takes a line to one arrow, the form of a temperature " +
