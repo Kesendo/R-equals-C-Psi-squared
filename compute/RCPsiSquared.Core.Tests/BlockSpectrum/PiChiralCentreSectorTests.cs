@@ -30,8 +30,8 @@ public class PiChiralCentreSectorTests
     private readonly ITestOutputHelper _out;
     public PiChiralCentreSectorTests(ITestOutputHelper output) => _out = output;
 
-    private static readonly double[] BondJ = { 0.83, 1.17, 0.94, 1.31, 0.72, 1.06, 0.88 };
-    private static readonly double[] Gammas = { 0.21, 0.07, 0.29, 0.13, 0.18, 0.11, 0.26, 0.09 };
+    private static readonly double[] BondJ = { 0.83, 1.17, 0.94, 1.31, 0.72, 1.06, 0.88, 1.12, 0.79 };
+    private static readonly double[] Gammas = { 0.21, 0.07, 0.29, 0.13, 0.18, 0.11, 0.26, 0.09, 0.16, 0.23 };
     private const double Delta = 0.7;
 
     /// <summary>XXZ chain Σ_b (J_b/4)(XX + YY + Δ·ZZ) with the per-bond couplings above: real,
@@ -338,7 +338,179 @@ public class PiChiralCentreSectorTests
         AssertWithinSquaringLaw(chiral, direct, SquaringLaw(H, gammas, N, direct), "N=8");
     }
 
-    private static readonly ComplexMatrix X2 = Matrix<Complex>.Build.DenseOfArray(new Complex[,] { { 0, 1 }, { 1, 0 } });
+    /// <summary>N = 10: the centre (63 504 rows, about 64 GB as a dense block) through the chiral
+    /// route, two products of m = 15 876 on the managed-array branch. No direct eigensolve is
+    /// affordable as a reference, so the power sums Σ(λ + Σγ)² and Σ(λ + Σγ)⁴ meet it against the
+    /// traces of (L + Σγ)² and (L + Σγ)⁴, read exactly from the sparse rows of the block, built here
+    /// without Π and without squaring. Gate: 1e3·n·ε relative, the eigensolver's backward error
+    /// summed over the n eigenvalues. The shift-invert Arnoldi of this assembly
+    /// (<see cref="SparseShiftInvertArnoldi"/>) is not used: on this block its BiCGStab inner solves
+    /// saturate at their iteration limit and the outer iteration does not converge.</summary>
+    [Fact]
+    [Trait("Category", "SLOW_N10")]
+    public void SLOW_N10_ChiralCentre_AgainstPowerSums()
+    {
+        const int N = 10;
+        var H = Xxz(N);
+        var gammas = Rates(N);
+        double sumGamma = gammas.Sum();
+
+        // The centre block of L as CSR, built here from H and the rates (BuildBlockZ's conventions).
+        var sw = Stopwatch.StartNew();
+        var (rowPtr, colIdx, values) = CentreCsr(H, gammas, N);
+        int n = rowPtr.Length - 1;
+        _out.WriteLine($"N=10 centre CSR: {n} rows, {values.Length} entries, {sw.Elapsed.TotalSeconds:F0} s");
+
+        // The chiral route: two products and eigensolves of m = 15 876.
+        sw.Restart();
+        var chiral = PiChiralCentreSector.ComputeSpectrum(H, gammas, N);
+        _out.WriteLine($"N=10 centre: {chiral.Length} eigenvalues through the chiral route in {sw.Elapsed.TotalMinutes:F1} min");
+        string dump = Path.Combine(Path.GetTempPath(), "pi_chiral_centre_N10.csv");
+        File.WriteAllLines(dump, chiral.Select(z => FormattableString.Invariant($"{z.Real:R},{z.Imaginary:R}")));
+        _out.WriteLine($"  eigenvalues written to {dump}");
+        Assert.Equal(63_504, chiral.Length);
+
+        // Power sums against exact traces of (L + Σγ)^2 and (L + Σγ)^4.
+        var shifted = values.ToArray();
+        for (int k = 0; k < n; k++)
+            for (int p = rowPtr[k]; p < rowPtr[k + 1]; p++)
+                if (colIdx[p] == k) shifted[p] += sumGamma;
+        var (sqPtr, sqIdx, sqVal) = SparseSquare(rowPtr, colIdx, shifted, n);
+        Complex tr2 = 0, tr4 = 0;
+        for (int k = 0; k < n; k++)
+        {
+            for (int p = sqPtr[k]; p < sqPtr[k + 1]; p++)
+            {
+                if (sqIdx[p] == k) tr2 += sqVal[p];
+                tr4 += sqVal[p] * Lookup(sqPtr, sqIdx, sqVal, sqIdx[p], k);
+            }
+        }
+        var lc = chiral.Select(z => z + sumGamma).ToArray();
+        Complex p2 = lc.Aggregate(Complex.Zero, (s, z) => s + z * z);
+        Complex p4 = lc.Aggregate(Complex.Zero, (s, z) => s + z * z * z * z);
+        double rel2 = (p2 - tr2).Magnitude / lc.Sum(z => z.Magnitude * z.Magnitude);
+        double rel4 = (p4 - tr4).Magnitude / lc.Sum(z => Math.Pow(z.Magnitude, 4));
+        double gate = 1e3 * n * Eps;
+        _out.WriteLine($"  Σλ_c² = {p2}, tr(L_c²) = {tr2}, relative {rel2:G3}");
+        _out.WriteLine($"  Σλ_c⁴ = {p4}, tr(L_c⁴) = {tr4}, relative {rel4:G3}; gate {gate:G3}");
+        Assert.True(rel2 <= gate, $"second power sum off by {rel2:G3} relative");
+        Assert.True(rel4 <= gate, $"fourth power sum off by {rel4:G3} relative");
+    }
+
+    /// <summary>The machinery of the N = 10 check, run at N = 6 where the direct eigensolve exists:
+    /// the CSR block equals <see cref="PerBlockLiouvillianBuilder.BuildBlockZ"/>'s entry for entry
+    /// (within the rounding of the diagonal's summation order, 4·N·ε·Σγ), and the direct power sums
+    /// meet the traces within 1e3·n·ε. Here, where it converges at a shift among the slow modes,
+    /// shift-invert Arnoldi on the CSR block also lands on direct eigenvalues within 1e-6.</summary>
+    [Fact]
+    public void SecondRoutes_AtN6_AgreeWithTheDirectCentre()
+    {
+        const int N = 6;
+        var H = Xxz(N);
+        var gammas = Rates(N);
+        double sumGamma = gammas.Sum();
+        var (rowPtr, colIdx, values) = CentreCsr(H, gammas, N);
+        int n = rowPtr.Length - 1;
+        var dense = PerBlockLiouvillianBuilder.BuildBlockZ(H, gammas, CentreFlatIndices(N));
+        double entryGate = 4.0 * N * Eps * sumGamma;
+        var fromCsr = Matrix<Complex>.Build.Dense(n, n);
+        for (int k = 0; k < n; k++)
+            for (int p = rowPtr[k]; p < rowPtr[k + 1]; p++) fromCsr[k, colIdx[p]] = values[p];
+        double entryDev = (fromCsr - dense).Enumerate().Max(z => z.Magnitude);
+        Assert.True(entryDev <= entryGate, $"CSR deviates from BuildBlockZ by {entryDev:G3}");
+
+        var direct = dense.Evd().EigenValues.ToArray();
+        foreach (var sigma in new[] { new Complex(-0.3, 0.2) })
+        {
+            var result = SparseShiftInvertArnoldi.Run(n, rowPtr, colIdx, values, sigma, numEig: 6, numIter: 120,
+                randomSeed: 1, innerTolerance: 1e-10, innerMaxIter: 4000, preconditioner: PreconditionerKind.Jacobi);
+            foreach (var e in result.Eigenvalues)
+            {
+                double dist = direct.Min(z => (z - e).Magnitude);
+                _out.WriteLine($"σ={sigma}: Arnoldi λ = {e}, nearest direct at {dist:G3}");
+                Assert.True(dist <= 1e-6, $"Arnoldi eigenvalue {e} off the direct spectrum by {dist:G3}");
+            }
+        }
+
+        var shifted = values.ToArray();
+        for (int k = 0; k < n; k++)
+            for (int p = rowPtr[k]; p < rowPtr[k + 1]; p++)
+                if (colIdx[p] == k) shifted[p] += sumGamma;
+        var (sqPtr, sqIdx, sqVal) = SparseSquare(rowPtr, colIdx, shifted, n);
+        Complex tr2 = 0, tr4 = 0;
+        for (int k = 0; k < n; k++)
+            for (int p = sqPtr[k]; p < sqPtr[k + 1]; p++)
+            {
+                if (sqIdx[p] == k) tr2 += sqVal[p];
+                tr4 += sqVal[p] * Lookup(sqPtr, sqIdx, sqVal, sqIdx[p], k);
+            }
+        var lc = direct.Select(z => z + sumGamma).ToArray();
+        double rel2 = (lc.Aggregate(Complex.Zero, (s, z) => s + z * z) - tr2).Magnitude / lc.Sum(z => z.Magnitude * z.Magnitude);
+        double rel4 = (lc.Aggregate(Complex.Zero, (s, z) => s + z * z * z * z) - tr4).Magnitude / lc.Sum(z => Math.Pow(z.Magnitude, 4));
+        _out.WriteLine($"N=6 power sums against traces: relative {rel2:G3} and {rel4:G3}, gate {1e3 * n * Eps:G3}");
+        Assert.True(rel2 <= 1e3 * n * Eps && rel4 <= 1e3 * n * Eps, $"power sums off: {rel2:G3}, {rel4:G3}");
+    }
+
+    /// <summary>The centre block of L (not shifted) as CSR with sorted columns, flat = row·d + col,
+    /// site l on bit N − 1 − l, as in <see cref="PerBlockLiouvillianBuilder.BuildBlockZ"/>.</summary>
+    private static (int[] RowPtr, int[] ColIdx, Complex[] Values) CentreCsr(ComplexMatrix H, double[] gammas, int N)
+    {
+        int d = 1 << N;
+        var states = Enumerable.Range(0, d).Where(x => BitOperations.PopCount((uint)x) == N / 2).ToArray();
+        int m0 = states.Length, n = m0 * m0;
+        var rowPtr = new int[n + 1];
+        var colIdx = new List<int>();
+        var vals = new List<Complex>();
+        for (int a = 0; a < m0; a++)
+            for (int b = 0; b < m0; b++)
+            {
+                int r = states[a], c = states[b];
+                var row = new SortedDictionary<int, Complex>();
+                double diss = 0;
+                int diff = r ^ c;
+                for (int l = 0; l < N; l++)
+                    if (((diff >> (N - 1 - l)) & 1) != 0) diss += -2.0 * gammas[l];
+                row[a * m0 + b] = diss;
+                for (int a2 = 0; a2 < m0; a2++)
+                {
+                    var h = H[r, states[a2]];
+                    if (h != Complex.Zero) row[a2 * m0 + b] = row.GetValueOrDefault(a2 * m0 + b) + new Complex(0, -1) * h;
+                }
+                for (int b2 = 0; b2 < m0; b2++)
+                {
+                    var h = H[states[b2], c];
+                    if (h != Complex.Zero) row[a * m0 + b2] = row.GetValueOrDefault(a * m0 + b2) + new Complex(0, 1) * h;
+                }
+                foreach (var (j, v) in row) { colIdx.Add(j); vals.Add(v); }
+                rowPtr[a * m0 + b + 1] = colIdx.Count;
+            }
+        return (rowPtr, colIdx.ToArray(), vals.ToArray());
+    }
+
+    private static (int[] RowPtr, int[] ColIdx, Complex[] Values) SparseSquare(int[] rowPtr, int[] colIdx, Complex[] values, int n)
+    {
+        var ptr = new int[n + 1];
+        var idx = new List<int>();
+        var val = new List<Complex>();
+        for (int k = 0; k < n; k++)
+        {
+            var row = new SortedDictionary<int, Complex>();
+            for (int p = rowPtr[k]; p < rowPtr[k + 1]; p++)
+                for (int q = rowPtr[colIdx[p]]; q < rowPtr[colIdx[p] + 1]; q++)
+                    row[colIdx[q]] = row.GetValueOrDefault(colIdx[q]) + values[p] * values[q];
+            foreach (var (j, v) in row) { idx.Add(j); val.Add(v); }
+            ptr[k + 1] = idx.Count;
+        }
+        return (ptr, idx.ToArray(), val.ToArray());
+    }
+
+    private static Complex Lookup(int[] rowPtr, int[] colIdx, Complex[] values, int row, int col)
+    {
+        int at = Array.BinarySearch(colIdx, rowPtr[row], rowPtr[row + 1] - rowPtr[row], col);
+        return at >= 0 ? values[at] : Complex.Zero;
+    }
+
+    private static readonly ComplexMatrix X2 =Matrix<Complex>.Build.DenseOfArray(new Complex[,] { { 0, 1 }, { 1, 0 } });
     private static readonly ComplexMatrix Y2 = Matrix<Complex>.Build.DenseOfArray(new Complex[,] { { 0, -Complex.ImaginaryOne }, { Complex.ImaginaryOne, 0 } });
     private static readonly ComplexMatrix Z2 = Matrix<Complex>.Build.DenseOfArray(new Complex[,] { { 1, 0 }, { 0, -1 } });
 
