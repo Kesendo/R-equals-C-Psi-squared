@@ -1,0 +1,7 @@
+N=10: 1048576 eigenvalues with multiplicity (4^N = 1048576)
+  k=1: sum lambda^k = -3.0562398801e+06-6.5313088271e-11j, tr L^k = -3.0562398801e+06+0.0000000000e+00j, |diff| 4.70e-10, relative 1.54e-16 (0.4 eps*sum|lambda|^k)
+  k=2: sum lambda^k = -2.4865952823e+07+1.2259988580e-09j, tr L^k = -2.4865952823e+07+0.0000000000e+00j, |diff| 3.92e-09, relative 1.58e-16 (0.4 eps*sum|lambda|^k)
+  k=3: sum lambda^k = 2.6935411658e+08-3.5259290598e-08j, tr L^k = 2.6935411658e+08+0.0000000000e+00j, |diff| 3.53e-08, relative 1.31e-16 (0.4 eps*sum|lambda|^k)
+  k=4: sum lambda^k = 1.4617518188e+09-1.2846430764e-07j, tr L^k = 1.4617518188e+09+0.0000000000e+00j, |diff| 3.82e-06, relative 2.61e-15 (4.5 eps*sum|lambda|^k)
+  block (9,9), 100 rows, dense against the components that meet it: 5.1e-14; labels exchanged (the control): 5.2e+00
+  block (9,8), 450 rows, dense against the components that meet it: 1.0e-13; labels exchanged (the control): 4.7e+00

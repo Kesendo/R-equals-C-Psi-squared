@@ -18,7 +18,9 @@ namespace RCPsiSquared.Cli.Commands;
 /// Z₂), and reports timing + a representative slice of the spectrum.</para>
 ///
 /// <para>Usage: <c>rcpsi block-spectrum --N 6 [--gamma 0.5] [--J 1.0] [--refine f71|none]
-/// [--verify | --no-verify] [--top K]</c>.</para>
+/// [--verify | --no-verify] [--top K]</c>, or <c>rcpsi block-spectrum --N 10 --refine spin4
+/// [--J 1.0 | --J-list ...] [--gamma 0.5 | --gamma-list ...] [--out file.csv] [--memory-gb G]</c> for the XY chain one
+/// component of its two SU(2)s at a time (<see cref="RunSpin4"/>).</para>
 ///
 /// <para>The <c>--verify</c> flag additionally diagonalises the full L directly and asserts
 /// that the per-block spectrum matches as a multiset to within 1e-9. Default is no-verify
@@ -41,7 +43,9 @@ public static class BlockSpectrumCommand
         int N = p.RequireInt("N");
         double? gammaScalar = p.OptionalDouble("gamma");
         string? gammaListStr = p.OptionalString("gamma-list");
-        double J = p.OptionalDouble("J") ?? 1.0;
+        double? jOption = p.OptionalDouble("J");
+        bool jExplicit = jOption.HasValue;
+        double J = jOption ?? 1.0;
         string refineKind = p.OptionalString("refine") ?? "none";
         bool verify = p.HasFlag("verify");
         bool noVerify = p.HasFlag("no-verify");
@@ -56,8 +60,8 @@ public static class BlockSpectrumCommand
 
         if (N < 1 || N > 12)
             throw new ArgumentOutOfRangeException(nameof(N), N, "Supported N range: 1..12.");
-        if (refineKind != "none" && refineKind != "f71")
-            throw new ArgumentException($"unknown --refine value: {refineKind}; expected 'none' or 'f71'.");
+        if (refineKind != "none" && refineKind != "f71" && refineKind != "spin4")
+            throw new ArgumentException($"unknown --refine value: {refineKind}; expected 'none', 'f71' or 'spin4'.");
         if (topK < 0)
             throw new ArgumentException($"--top must be >= 0; got {topK}.");
 
@@ -82,6 +86,12 @@ public static class BlockSpectrumCommand
             gammaDescriptor = $"uniform {gamma:G6}";
         }
         double sumGamma = gammaPerSite.Sum();
+        if (refineKind == "spin4")
+        {
+            if (verify) throw new ArgumentException("--verify is not available with --refine spin4.");
+            return RunSpin4(N, J, jExplicit, p.OptionalString("J-list"), gammaPerSite, gammaDescriptor, p.OptionalString("out"),
+                p.OptionalDouble("memory-gb"));
+        }
         double f71AsymNorm = InhomogeneousGammaF71BreakingWitness.F71AsymmetryNorm(gammaPerSite);
 
         Console.WriteLine($"# block-spectrum: N={N}, J={J:G6}, gamma={gammaDescriptor}, refine={refineKind}, verify={verify}, top={topK}");
@@ -213,6 +223,76 @@ public static class BlockSpectrumCommand
         }
 
         return 0;
+    }
+
+    /// <summary><c>--refine spin4</c>: the spectrum one component of the XY chain's two SU(2)s at a
+    /// time (<see cref="XyChainSpin4Spectrum"/>), with the uniform <c>--J</c> or per-bond
+    /// <c>--J-list</c> (H = Σ_b (J_b/2)(XX + YY), N − 1 values), N ≥ 2. Prints one line per solved
+    /// component and a table of all of them; <c>--out</c> writes every component's eigenvalues as CSV
+    /// (two_j_eta, two_j_spin, dimension, multiplicity, from_fold, re, im; one row per eigenvalue,
+    /// without its multiplicity); <c>--memory-gb</c> sets the budget for the dense matrices held at
+    /// once (default seven tenths of physical memory). The palindrome is read only inside the
+    /// components with j_η = j_spin, which are solved and fold onto themselves (none at odd N); it
+    /// reads the basis gauges and not L itself, and on the other components it holds by construction,
+    /// their partner read off the fold. <c>--J</c> and <c>--J-list</c> exclude each other;
+    /// <c>--top</c> is ignored here, and <c>--J-list</c>, <c>--out</c> and <c>--memory-gb</c> are read
+    /// only here.</summary>
+    private static int RunSpin4(int N, double J, bool jExplicit, string? jList, double[] gammaPerSite, string gammaDescriptor,
+        string? outPath, double? memoryGb)
+    {
+        if (N < 2) throw new ArgumentException("--refine spin4 needs N ≥ 2 (a chain with at least one bond).");
+        if (jList is not null && jExplicit)
+            throw new ArgumentException("--J and --J-list are mutually exclusive.");
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        double[] bondJ = jList is null
+            ? Enumerable.Repeat(J, N - 1).ToArray()
+            : jList.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => double.Parse(s.Trim(), inv)).ToArray();
+        if (bondJ.Length != N - 1)
+            throw new ArgumentException($"--J-list has {bondJ.Length} entries, expected N − 1 = {N - 1}.");
+        var H = PauliHamiltonian.XYChain(N, bondJ).ToMatrix();
+        if (!XyChainSpin4Spectrum.TryReadHops(H, N, out var hops))
+            throw new InvalidOperationException("the XY chain was not read as one; this is a bug.");
+        Console.WriteLine($"# block-spectrum --refine spin4: N={N}, J={(jList is null ? J.ToString("G6", inv) : "[" + jList + "]")}, gamma={gammaDescriptor}");
+        var labels = XyChainSpin4Spectrum.Components(N);
+        Console.WriteLine($"# components: {labels.Count}, largest {labels.Max(c => c.Dimension)} rows " +
+                          $"(largest joint-popcount sector {JointPopcountSectors.MaxSectorSize(N)})");
+        var sw = Stopwatch.StartNew();
+        Action<string> log = line => Console.WriteLine($"#   {line} (at {sw.Elapsed.TotalMinutes:F1} min)");
+        var components = memoryGb is double gb
+            ? XyChainSpin4Spectrum.ComputeComponents(hops, gammaPerSite, (long)(gb * 1e9), log)
+            : XyChainSpin4Spectrum.ComputeComponents(hops, gammaPerSite, log);
+        sw.Stop();
+        long total = components.Sum(c => (long)c.Eigenvalues.Length * c.Multiplicity);
+        Console.WriteLine($"# computed {total} eigenvalues (4^N = {1L << (2 * N)}) in {sw.Elapsed.TotalSeconds:F1} s");
+        double sumGamma = gammaPerSite.Sum();
+        var selfFolded = components.Where(c => c.TwoJEta == c.TwoJSpin).ToList();
+        if (selfFolded.Count == 0)
+            Console.WriteLine("# palindrome inside a component: none to read (no component with j_eta = j_spin at odd N)");
+        else
+        {
+            double palindromeDev = 0;
+            foreach (var c in selfFolded)
+            {
+                MultisetPalindromeOk(c.Eigenvalues, sumGamma, tol: double.PositiveInfinity, out double dev);
+                palindromeDev = Math.Max(palindromeDev, dev);
+            }
+            Console.WriteLine($"# palindrome inside the {selfFolded.Count} components with j_eta = j_spin (λ → −2Σγ − λ̄): " +
+                              $"max |Δλ| = {palindromeDev:E3}; a reading of the basis gauges, not of L itself (a wrong hop sign keeps it)");
+        }
+        Console.WriteLine("#   2j_eta  2j_spin  dimension  multiplicity  from_fold");
+        foreach (var c in components.OrderByDescending(c => c.Dimension))
+            Console.WriteLine($"#   {c.TwoJEta,6}  {c.TwoJSpin,7}  {c.Dimension,9}  {c.Multiplicity,12}  {c.FromFold}");
+        if (outPath is not null)
+        {
+            using var w = new StreamWriter(outPath);
+            w.WriteLine("two_j_eta,two_j_spin,dimension,multiplicity,from_fold,re,im");
+            foreach (var c in components)
+                foreach (var z in c.Eigenvalues)
+                    w.WriteLine(string.Join(",", c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity,
+                        c.FromFold ? 1 : 0, z.Real.ToString("R", inv), z.Imaginary.ToString("R", inv)));
+            Console.WriteLine($"# wrote {outPath}");
+        }
+        return total == 1L << (2 * N) ? 0 : 4;
     }
 
     /// <summary>Per-block eig with per-sector wall-time accumulation. Uses the

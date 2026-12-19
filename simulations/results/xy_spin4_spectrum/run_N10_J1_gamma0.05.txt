@@ -1,0 +1,64 @@
+# MKL: active, MaxDegreeOfParallelism = 24
+# block-spectrum --refine spin4: N=10, J=1, gamma=uniform 0.05
+# components: 36, largest 13860 rows (largest joint-popcount sector 63504)
+#   component (2/2, 4/2): 5940 rows in 217.1 s (basis 0.1 s, matrix 0.1 s, the rest the eigensolve) (at 3.6 min)
+#   component (0/2, 0/2): 5544 rows in 174.5 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 6.5 min)
+#   component (3/2, 3/2): 7392 rows in 400.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 6.7 min)
+#   component (1/2, 5/2): 2970 rows in 30.9 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.2 min)
+#   component (4/2, 4/2): 2100 rows in 11.5 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.4 min)
+#   component (3/2, 5/2): 1728 rows in 5.6 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (2/2, 6/2): 945 rows in 0.9 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (0/2, 6/2): 770 rows in 0.5 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (1/2, 7/2): 320 rows in 0.1 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (5/2, 5/2): 252 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (4/2, 6/2): 210 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (3/2, 7/2): 120 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (0/2, 8/2): 54 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (2/2, 8/2): 45 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (1/2, 9/2): 10 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (0/2, 10/2): 1 rows in 0.0 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.5 min)
+#   component (0/2, 4/2): 4125 rows in 72.6 s (basis 0.0 s, matrix 0.0 s, the rest the eigensolve) (at 7.7 min)
+#   component (0/2, 2/2): 8910 rows in 616.8 s (basis 0.2 s, matrix 0.0 s, the rest the eigensolve) (at 10.3 min)
+#   component (1/2, 3/2): 10560 rows in 853.4 s (basis 0.0 s, matrix 0.1 s, the rest the eigensolve) (at 14.2 min)
+#   component (1/2, 1/2): 13860 rows in 1439.4 s (basis 0.0 s, matrix 0.1 s, the rest the eigensolve) (at 24.0 min)
+#   component (2/2, 2/2): 13860 rows in 1439.8 s (basis 0.0 s, matrix 0.1 s, the rest the eigensolve) (at 24.0 min)
+# computed 1048576 eigenvalues (4^N = 1048576) in 1439.8 s
+# palindrome inside the 6 components with j_eta = j_spin (λ → −2Σγ − λ̄): max |Δλ| = 3.100E-013; a reading of the basis gauges, not of L itself (a wrong hop sign keeps it)
+#   2j_eta  2j_spin  dimension  multiplicity  from_fold
+#        1        1      13860             4  False
+#        2        2      13860             9  False
+#        1        3      10560             8  False
+#        3        1      10560             8  True
+#        0        2       8910             3  False
+#        2        0       8910             3  True
+#        3        3       7392            16  False
+#        2        4       5940            15  False
+#        4        2       5940            15  True
+#        0        0       5544             1  False
+#        0        4       4125             5  False
+#        4        0       4125             5  True
+#        1        5       2970            12  False
+#        5        1       2970            12  True
+#        4        4       2100            25  False
+#        3        5       1728            24  False
+#        5        3       1728            24  True
+#        2        6        945            21  False
+#        6        2        945            21  True
+#        0        6        770             7  False
+#        6        0        770             7  True
+#        1        7        320            16  False
+#        7        1        320            16  True
+#        5        5        252            36  False
+#        4        6        210            35  False
+#        6        4        210            35  True
+#        3        7        120            32  False
+#        7        3        120            32  True
+#        0        8         54             9  False
+#        8        0         54             9  True
+#        2        8         45            27  False
+#        8        2         45            27  True
+#        1        9         10            20  False
+#        9        1         10            20  True
+#        0       10          1            11  False
+#       10        0          1            11  True
+# wrote D:/Entwicklung/Projekte Privat/R-equals-C-Psi-squared/simulations/results/xy_spin4_spectrum/spectrum_N10_J1_gamma0.05.csv

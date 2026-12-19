@@ -1,0 +1,29 @@
+N=10: 1048576 eigenvalues with multiplicity (4^N = 1048576)
+  k=1: sum lambda^k = -5.2428800000e+05-5.7980287238e-12j, tr L^k = -5.2428800000e+05+0.0000000000e+00j, |diff| 5.80e-12, relative 1.11e-17 (0.0 eps*sum|lambda|^k)
+  k=2: sum lambda^k = -9.1488256000e+06-6.4915184339e-11j, tr L^k = -9.1488256000e+06+0.0000000000e+00j, |diff| 1.12e-08, relative 1.22e-15 (5.2 eps*sum|lambda|^k)
+  k=3: sum lambda^k = 1.3985382400e+07+2.7121132007e-09j, tr L^k = 1.3985382400e+07+0.0000000000e+00j, |diff| 1.15e-08, relative 8.22e-16 (1.1 eps*sum|lambda|^k)
+  k=4: sum lambda^k = 2.2642085069e+08+6.5119820647e-10j, tr L^k = 2.2642085069e+08+0.0000000000e+00j, |diff| 3.87e-07, relative 1.71e-15 (7.1 eps*sum|lambda|^k)
+  block (9,9), 100 rows, dense against the components that meet it: 2.2e-14; labels exchanged (the control): 8.2e-01
+  block (9,8), 450 rows, dense against the components that meet it: 4.4e-14; labels exchanged (the control): 8.0e-01
+sector (5,5): 63504 eigenvalues from the components with integer spins (C(10,5)^2 = 63504)
+  Ritz 0.000000: nearest 0.000000000-0.000000000i in component (2j_eta, 2j_spin) = (10, 0), distance 0.00e+00
+  Ritz -0.200000: nearest -0.200000000-0.000000000i in component (2j_eta, 2j_spin) = (8, 2), distance 5.55e-17
+  Ritz -0.200000: nearest -0.200000000-0.000000000i in component (2j_eta, 2j_spin) = (8, 2), distance 5.55e-17
+  Ritz -0.287688-0.000001j: nearest -0.287683148+0.000000000i in component (2j_eta, 2j_spin) = (6, 0), distance 4.95e-06
+  Ritz -0.181723: nearest -0.181722519-0.000000000i in component (2j_eta, 2j_spin) = (8, 0), distance 4.81e-07
+  Ritz -0.181782: nearest -0.181782214-0.000000000i in component (2j_eta, 2j_spin) = (8, 0), distance 2.14e-07
+  Ritz -0.181797: nearest -0.181796757-0.000000000i in component (2j_eta, 2j_spin) = (8, 0), distance 2.43e-07
+  Ritz -0.181802: nearest -0.181801810+0.000000000i in component (2j_eta, 2j_spin) = (8, 0), distance 1.90e-07
+  Ritz -0.286576+0.069437j: nearest -0.286575944+0.069437467i in component (2j_eta, 2j_spin) = (6, 0), distance 4.70e-07
+  Ritz -0.286576-0.069437j: nearest -0.286575944-0.069437467i in component (2j_eta, 2j_spin) = (6, 0), distance 4.70e-07
+  Ritz -0.290573+0.067426j: nearest -0.290572620+0.067426148i in component (2j_eta, 2j_spin) = (6, 0), distance 4.08e-07
+  Ritz -0.290573-0.067426j: nearest -0.290572620-0.067426148i in component (2j_eta, 2j_spin) = (6, 0), distance 4.08e-07
+  Ritz -0.162803+0.237879j: nearest -0.162802617+0.237879115i in component (2j_eta, 2j_spin) = (8, 0), distance 4.00e-07
+  Ritz -0.162803-0.237879j: nearest -0.162802617-0.237879115i in component (2j_eta, 2j_spin) = (8, 0), distance 4.00e-07
+  Ritz -0.322187+0.070162j: nearest -0.322187377+0.070162075i in component (2j_eta, 2j_spin) = (6, 2), distance 3.85e-07
+  Ritz -0.322187-0.070162j: nearest -0.322187377-0.070162075i in component (2j_eta, 2j_spin) = (6, 2), distance 3.85e-07
+  eigenvalues of (5,5) with Re in (-0.1830, -0.1805) and |Im| < 0.01:
+    -0.181801810192 +2.0e-17i  component (2j_eta, 2j_spin) = (8, 0)
+    -0.181796756553 -3.4e-17i  component (2j_eta, 2j_spin) = (8, 0)
+    -0.181782214322 -5.2e-17i  component (2j_eta, 2j_spin) = (8, 0)
+    -0.181722519326 -1.4e-16i  component (2j_eta, 2j_spin) = (8, 0)

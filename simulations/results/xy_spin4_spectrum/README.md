@@ -1,0 +1,40 @@
+# The XY chain's whole spectrum, one component of its two SU(2)s at a time
+
+<!-- STAGE 0 SWEEP RECORD (2026-12-19).
+docs/ANALYTICAL_FORMULAS.md: F142 (the two commuting SU(2)s, the fold R∘Φ∘R = S⁺), F125 (Φ = W, the spectator), F140 (the frozen root −4γ̄), F171 (the grey rooms, the ladder images of the one-sided blocks), F119 (ρ ↦ ρ†, which keeps both labels).
+docs/proofs/: PROOF_FROZEN_BAND_SO4 (Lemmas 2.1 to 2.3, the ladders' conditions; Proposition 3.2, the ⌊N/2⌋ copies of (N/2 − 1, 1) as a floor; §5 and §8, the equality for all but finitely many couplings), PROOF_CODIM1_BY_ADDITIVITY (Theorem B, §6, the Schur split by Φ), PROOF_F1_GENERAL_TOPOLOGY (the per-block path and its N = 9 run).
+experiments/: spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md (the components, their dimension formula, one spectrum per component, the fold), spectral/N10_BLOCK_SPECTRUM_PUSH.md (the N = 10 frontier, its Ritz values, §1 the one-sided closed form), spectral/XY_FROZEN_BAND.md (the band's reach).
+docs/THE_ONE_SQUARE.md §10 (the doubled site: the lit pair a spin one half of the spin ladder, the dark pair one of the η ladder). docs/SYMMETRY_FAMILY_INVENTORY.md (the two intertwiners, the N = 10 section). docs/GLOSSARY.md (the spectator map W, the η ladder Φ).
+docs/CAUGHT_ERRORS.md: 2026-11-01 (the N = 10 frontier on two pages), the entry on the old inventory page that read the four +− values near −0.182 as fourfold where a fresh run gave four.
+Typed layer: Core/Symmetry/SidewaysSpinLadderClaim.cs, SpectatorIntertwinerClaim.cs; Core/BlockSpectrum/Prosen/OneSidedSectorClosedForm.cs, BlockSpectrumOpenQuestions.cs; Diagnostics GreyRoomLadderImagesClaim; Diagnostics/Foundation/SidewaysSpinLadderSparse.cs (ladder applies, no component solver); Core/BlockSpectrum/LiouvillianBlockSpectrum.cs, PiChiralCentreSector.cs, BlockSolveParallelism.cs.
+OpenArcs: sideways_spin_ladder (the fold pairs on the line). Outside: Medvedyeva, Essler and Prosen (2016) in docs/LITERATURE_REVIEW.md, the dephased XX chain as an imaginary-U Hubbard model.
+Adjacency: the centre-line page states that a component has one spectrum in all its blocks; F171, the one-sided closed form and the push page's §1 carry single blocks through the ladders, and no path solved the whole spectrum component by component before XyChainSpin4Spectrum. At uniform hops and rates the single-height components (2j_η + 2j_spin = N) are the one-sided closed form's sums −2γk − i·Σ ε (a reader's check on the N = 10 run). PROOF_FROZEN_BAND_SO4's band and the N = 10 run below meet at −4γ.
+Searched without a hit: fw.Confirmations. -->
+
+**What this is.** The Liouvillian of the open XY chain under Z dephasing keeps the components (j_η, j_spin) of two commuting SU(2) ladders, and a component has one spectrum in every block it meets ([the centre-line page](../../../experiments/spectral/THE_CENTRE_LINE_ACROSS_THE_LIGHT.md), the section on the two ladders). [`XyChainSpin4Spectrum`](../../../compute/RCPsiSquared.Core/BlockSpectrum/XyChainSpin4Spectrum.cs) solves each component with j_η ≤ j_spin once, in its highest-weight block, from a basis built set by set over the lit sites, and reads the others off the fold. The largest matrix is then 13 860 rows at N = 10 and 47 190 at N = 11, against the largest joint-popcount sectors of 63 504 and 213 444.
+
+**How it is run.**
+
+```
+dotnet run --project compute/RCPsiSquared.Cli -c Release -- block-spectrum --N 10 --refine spin4 --J 1 --gamma 0.05 --out spectrum.csv
+python simulations/spectral/xy_spin4_checks.py spectrum.csv --N 10 --J-list 1,1,1,1,1,1,1,1,1 --gamma-list 0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05 --sector55
+```
+
+H = Σ_b (J_b/2)(X_b X_{b+1} + Y_b Y_{b+1}), rates γ_l. The CSV holds one row per eigenvalue of each component, without its multiplicity (columns two_j_eta, two_j_spin, dimension, multiplicity, from_fold, re, im). The logs' "MKL: active" line is MathNet's provider; the eigensolve is zgeev through `MklDirect`, which resolves to OpenBLAS on the dev machine.
+
+## N = 10, uniform: J = 1, γ = 0.05
+
+The setting of [the N = 10 block-spectrum push](../../../experiments/spectral/N10_BLOCK_SPECTRUM_PUSH.md). All 1 048 576 eigenvalues in 1 440 s on the dev machine (Intel Core Ultra 9 285K, 128 GB; 2026-12-19, [`run_N10_J1_gamma0.05.txt`](run_N10_J1_gamma0.05.txt)); a second run gave the same file byte for byte. The data are [`spectrum_N10_J1_gamma0.05.csv`](spectrum_N10_J1_gamma0.05.csv), the readings [`checks_N10_J1_gamma0.05.txt`](checks_N10_J1_gamma0.05.txt).
+
+- **Second route.** The power sums Σ mult·λᵏ against Σ_b tr(L_bᵏ) over the 121 joint-popcount blocks, built sparse with no eigensolver: relative 1e-17 to 2e-15 at k = 1 to 4. The power sums do not see which way round the labels sit, a component and its fold partner exchanged leaving them unchanged; that is read on the two blocks next to the corner, (9, 9) and (9, 8) in (ket, bra) popcounts, solved densely: 2.2e-14 and 4.4e-14 against the components that meet them, 0.82 and 0.80 with every label pair exchanged.
+- **Inside a component.** The six components with j_η = j_spin fold onto themselves and are solved in full; inside each the spectrum is its own mirror image λ ↦ −2σ − λ̄ to 3.1e-13 (the log's line). This reads the basis gauges, not L itself: a wrong hop sign keeps it. The fold-read components hold the mirror by construction.
+- **The sector (5, 5)**, the union of the components with integer spins, each once (63 504 eigenvalues). Fifteen of the push page's sixteen Ritz values of section 3 sit on an eigenvalue to their six printed decimals; the sixteenth, −0.287688 − 0.000001i, lies 4.95e-6 from −0.287683148. The four near −0.1818 are four distinct eigenvalues, each once in (5, 5), −0.181722519, −0.181782214, −0.181796757 and −0.181801810, all in the component (j_η, j_spin) = (4, 0).
+- **The frozen root.** −4γ = −0.2 occurs 135 times in the whole spectrum, all within 7.22e-16, the next eigenvalue 0.018 away: five of the 45 eigenvalues of the component (4, 1), whose multiplicity in the whole spectrum is 9·3 = 27 (the CSV's multiplicity column), and of no other, so five times in each of the 27 blocks that component meets, (5, 5) among them. [PROOF_FROZEN_BAND_SO4](../../../docs/proofs/PROOF_FROZEN_BAND_SO4.md) proves ⌊N/2⌋ = 5 copies of the irrep (N/2 − 1, 1), whose dimension is that 3(N − 1) = 27, as a floor at every J ≠ 0 under uniform rates (Proposition 3.2) and as the whole band for all but finitely many couplings; that nothing else sits at −4γ is what this run measures, so J/γ = 20 is not one of the exceptional couplings at N = 10. The push page's ++ sub-block printed −0.200000 twice.
+
+## N = 10, a profile
+
+The run that first set the route against an independent second route: hops J_b = 1.1086, 1.9983, 2.2436, 0.8689, 1.1550, 3.0277, 0.9690, 1.1115, 3.0760 and rates γ_l = 0.3298, 0.2160, 0.2801, 0.3483, 0.1739, 0.1121, 0.4046, 0.3517, 0.2806, 0.4175 (the exact values, as passed, in [`run_N10_profile_params.txt`](run_N10_profile_params.txt)), neither of them mirror-symmetric. 1 388 s ([`run_N10_profile.txt`](run_N10_profile.txt)), its eigenvalues the same byte for byte as a first run's; the power sums meet the block traces to relative 1e-16 to 3e-15, the two corner blocks meet their components to 5.1e-14 and 1.0e-13, 5.2 and 4.7 with the labels exchanged ([`checks_N10_profile.txt`](checks_N10_profile.txt)); the six self-folded components are their own mirror images to 8.0e-13 (the log's line). Its eigenvalue file is not kept; the two lists rerun it.
+
+## Timing
+
+Basis and matrix of a component take under a second. The solves dominate, six at a time on four OpenBLAS threads each. In the uniform run the two 13 860-row components took 24 minutes each, the 10 560-row one 14, the 5 940-row one 3.6. A lone 3 920-row solve on four threads, a Heisenberg block at N = 8, takes 16.5 s ([the thread measurements](../block_solve_parallelism/README.md)), and n³ scaling from it predicts 12, 5.4 and 1.0 minutes, so the concurrent solves took 2.0 to 3.8 times as long as the scaling of a lone one. Not measured: fewer concurrent solves on more threads each at these sizes.
