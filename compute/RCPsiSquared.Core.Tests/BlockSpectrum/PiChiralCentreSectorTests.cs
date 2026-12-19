@@ -115,6 +115,7 @@ public class PiChiralCentreSectorTests
     }
 
     [Theory]
+    [InlineData(2)]
     [InlineData(4)]
     [InlineData(6)]
     public void ComputeSpectrum_GenericXxz_MatchesDirectCentreEigensolve(int N)
@@ -127,18 +128,6 @@ public class PiChiralCentreSectorTests
             SquaringLaw(H, gammas, N, direct), $"N={N}");
     }
 
-    /// <summary>The managed-array route that N = 10 needs (m above MathNet's ceiling), forced at small N.</summary>
-    [Theory]
-    [InlineData(4)]
-    [InlineData(6)]
-    public void ComputeSpectrum_RawProductRoute_MatchesDirectCentreEigensolve(int N)
-    {
-        var H = Xxz(N);
-        var gammas = Rates(N);
-        var direct = DirectCentre(H, gammas, N);
-        AssertWithinSquaringLaw(PiChiralCentreSector.ComputeSpectrum(H, gammas, N, forceRawProduct: true), direct,
-            SquaringLaw(H, gammas, N, direct), $"raw N={N}");
-    }
 
     /// <summary>L_c couples E_ω only to E_{−ω}: the blocks are the whole of it. The chiral matrix
     /// [[0, A], [B, 0]] built from them, solved without squaring, has the centre spectrum shifted by Σγ.</summary>
@@ -203,13 +192,19 @@ public class PiChiralCentreSectorTests
     /// sector. The route squares, so these two return as ±√μ₀, μ₀ the eigensolver's residue at an
     /// exact zero of A·B, of order ε·‖A‖·‖B‖ times an O(1) prefactor that varies with the rounding of
     /// the input (the condition number of μ₀ is 1 here, checked in a prototype). Gated as a law, not a
-    /// number: over three decades of J, while √(ε·‖A‖_F·‖B‖_F) itself moves by more than two decades,
-    /// the ratio of the pair's deviation to it stays below 1 and within one decade of itself, the
-    /// square root of the prefactor's spread. A deviation that followed another law (ε·S, or one
-    /// fixed size) would move the ratio by two decades and fail. The other 34 eigenvalues are gated by
-    /// the squaring law away from the centre.</summary>
-    [Fact]
-    public void ComputeSpectrum_UniformXy_CentrePairFollowsTheSquareRootLaw()
+    /// number: over three decades of J, while √(ε·‖A‖_F·‖B‖_F) itself moves by more than two decades
+    /// (a factor 170; S the norm of the blocks without the reflection, on both routes), the ratio of
+    /// the pair's deviation to it stays below 1 and within a factor 30 of itself. The factor is the
+    /// spread of the prefactor under the square root: over thirteen values of J from 0.1 to 100 the
+    /// ratio stayed in [0.016, 0.27] on both routes, a factor 17, and a numpy copy with J moved by a
+    /// few ulps reached 26, so the gate has little margin. A deviation that followed another law
+    /// (ε·S, or one fixed size) would move the ratio by the factor 170 and fail. The uniform chain is reflection-symmetric, so
+    /// both routes are run. The other 34 eigenvalues are gated by the squaring law away from the
+    /// centre.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ComputeSpectrum_UniformXy_CentrePairFollowsTheSquareRootLaw(bool reflection)
     {
         const int N = 4;
         var gammas = Enumerable.Repeat(0.5, N).ToArray();
@@ -218,7 +213,9 @@ public class PiChiralCentreSectorTests
         foreach (double J in new[] { 0.1, 1.0, 10.0, 100.0 })
         {
             var H = PauliHamiltonian.XYChain(N, J).ToMatrix();
-            var chiral = PiChiralCentreSector.ComputeSpectrum(H, gammas, N).OrderBy(z => (z - centre).Magnitude).ToArray();
+            Assert.True(PiChiralCentreSector.ReflectionApplies(H, gammas, N));
+            var chiral = PiChiralCentreSector.ComputeSpectrum(H, gammas, N, allowReflection: reflection)
+                .OrderBy(z => (z - centre).Magnitude).ToArray();
             var direct = DirectCentre(H, gammas, N).OrderBy(z => (z - centre).Magnitude).ToArray();
 
             // The direct solver's pair at the centre is separated from the rest by many orders.
@@ -235,7 +232,7 @@ public class PiChiralCentreSectorTests
             AssertWithinSquaringLaw(chiral.Skip(2).ToArray(), rest, SquaringLaw(H, gammas, N, rest), $"uniform XY J={J}, rest");
         }
         Assert.All(ratios, r => Assert.True(r <= 1.0, $"ratio {r:G3} above the square-root law"));
-        Assert.True(ratios.Max() <= 10.0 * ratios.Min(), $"ratios {string.Join(", ", ratios.Select(r => r.ToString("G3")))} are not one law across J");
+        Assert.True(ratios.Max() <= 30.0 * ratios.Min(), $"ratios {string.Join(", ", ratios.Select(r => r.ToString("G3")))} are not one law across J");
     }
 
     /// <summary>zgemm on column-major arrays against MathNet's product, on non-symmetric,
@@ -319,6 +316,126 @@ public class PiChiralCentreSectorTests
         Assert.False(PiChiralCentreSector.Applies(skew, 4));
     }
 
+    // ----------------------------------------------------------------------
+    // The chain reflection F71 beside Π
+    // ----------------------------------------------------------------------
+
+    /// <summary>XXZ chain with reflection-symmetric couplings (bond b and bond N − 2 − b equal),
+    /// otherwise as <see cref="Xxz"/>, made exactly reflection-symmetric by averaging with its bit
+    /// reversal. <see cref="PauliHamiltonian.ToMatrix"/> sums the bond terms in list order, so the
+    /// entries at (i, j) and (Ri, Rj) hold the same numbers summed in another order and can differ in
+    /// the last bit (they do at N = 10 with these couplings, where the exact check refused them);
+    /// (H[i, j] + H[Ri, Rj])/2 is the same number at both places, a change of at most one rounding.</summary>
+    private static ComplexMatrix XxzMirrored(int N)
+    {
+        var terms = new List<PauliTerm>();
+        for (int b = 0; b < N - 1; b++)
+        {
+            Complex c = BondJ[Math.Min(b, N - 2 - b)] / 4.0;
+            terms.Add(PauliTerm.TwoSite(N, b, PauliLetter.X, b + 1, PauliLetter.X, c));
+            terms.Add(PauliTerm.TwoSite(N, b, PauliLetter.Y, b + 1, PauliLetter.Y, c));
+            terms.Add(PauliTerm.TwoSite(N, b, PauliLetter.Z, b + 1, PauliLetter.Z, c * Delta));
+        }
+        var H = new PauliHamiltonian(N, terms).ToMatrix();
+        int d = 1 << N;
+        int Rev(int x) { int y = 0; for (int l = 0; l < N; l++) y |= ((x >> l) & 1) << (N - 1 - l); return y; }
+        return Matrix<Complex>.Build.Dense(d, d, (i, j) => (H[i, j] + H[Rev(i), Rev(j)]) / 2.0);
+    }
+
+    private static double[] MirroredRates(int N) => Enumerable.Range(0, N).Select(l => Gammas[Math.Min(l, N - 1 - l)]).ToArray();
+
+    [Fact]
+    public void ReflectionApplies_OnlyForMirroredCouplingsAndRates()
+    {
+        Assert.True(PiChiralCentreSector.ReflectionApplies(XxzMirrored(6), MirroredRates(6), 6));
+        Assert.False(PiChiralCentreSector.ReflectionApplies(Xxz(6), MirroredRates(6), 6));
+        Assert.False(PiChiralCentreSector.ReflectionApplies(XxzMirrored(6), Rates(6), 6));
+    }
+
+    /// <summary>The orbits of ⟨Π, F71⟩ on the centre: eight members or four; a four-member orbit is
+    /// fixed by F71 or by F71·Π² only (Build throws on any other stabiliser); and the partner
+    /// characters (ω, s) and (−ω, s) are carried by the same orbits.</summary>
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    [InlineData(6)]
+    [InlineData(8)]
+    public void LayoutWithReflection_OrbitsOfFourOrEight_PartnersEqual(int N)
+    {
+        var layout = PiChiralCentreSector.CentreLayout.Build(N, withReflection: true);
+        var sizes = layout.OrbitOf.GroupBy(o => o).Select(g => g.Count()).ToArray();
+        Assert.All(sizes, s => Assert.Contains(s, new[] { 4, 8 }));
+        Assert.All(Enumerable.Range(0, layout.OrbitCount), o =>
+            Assert.Equal(sizes[o] == 4 ? 2 : 1, layout.StabiliserOrder(o)));
+        int covered = 0;
+        foreach (int s in new[] { 1, -1 })
+            foreach (var w in new[] { Complex.One, Complex.ImaginaryOne, -Complex.One, -Complex.ImaginaryOne })
+            {
+                int dim = Enumerable.Range(0, layout.OrbitCount).Count(o => layout.Supports(o, w, s));
+                int partner = Enumerable.Range(0, layout.OrbitCount).Count(o => layout.Supports(o, -w, s));
+                Assert.Equal(dim, partner);
+                covered += dim;
+            }
+        Assert.Equal(layout.M0 * layout.M0, covered);
+        _out.WriteLine($"N={N}: {layout.OrbitCount} orbits, {sizes.Count(s => s == 4)} of them with four members");
+    }
+
+    /// <summary>Mirrored couplings and rates: the route takes the reflection (counted), and its
+    /// spectrum meets the direct centre and the route without the reflection under the squaring law.</summary>
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    [InlineData(6)]
+    public void ComputeSpectrum_WithReflection_MatchesDirectAndPiOnly(int N)
+    {
+        var H = XxzMirrored(N);
+        var gammas = MirroredRates(N);
+        var direct = DirectCentre(H, gammas, N);
+        var law = SquaringLaw(H, gammas, N, direct);
+        long before = PiChiralCentreSector.ReflectionSolveCount;
+        var withF71 = PiChiralCentreSector.ComputeSpectrum(H, gammas, N);
+        Assert.True(PiChiralCentreSector.ReflectionSolveCount > before, "the reflection was not used");
+        var piOnly = PiChiralCentreSector.ComputeSpectrum(H, gammas, N, allowReflection: false);
+        AssertWithinSquaringLaw(withF71, direct, law, $"F71 N={N}");
+        AssertWithinSquaringLaw(withF71, piOnly, law, $"F71 against Π only N={N}");
+    }
+
+    /// <summary>Generic couplings: the reflection does not apply and is not used.</summary>
+    [Fact]
+    public void ComputeSpectrum_GenericCouplings_DoNotUseTheReflection()
+    {
+        long before = PiChiralCentreSector.ReflectionSolveCount;
+        PiChiralCentreSector.ComputeSpectrum(Xxz(4), Rates(4), 4);
+        Assert.Equal(before, PiChiralCentreSector.ReflectionSolveCount);
+    }
+
+    /// <summary>Timing at N = 8 with the reflection: the route with F71, the route with Π only, and
+    /// the direct centre eigensolve, under the squaring law.</summary>
+    [Fact]
+    [Trait("Category", "SLOW_N8")]
+    public void SLOW_N8_ReflectionRoute_TimedAgainstPiOnlyAndDirect()
+    {
+        const int N = 8;
+        var H = XxzMirrored(N);
+        var gammas = MirroredRates(N);
+        Assert.True(PiChiralCentreSector.ReflectionApplies(H, gammas, N));
+        long before = PiChiralCentreSector.ReflectionSolveCount;
+        var sw = Stopwatch.StartNew();
+        var withF71 = PiChiralCentreSector.ComputeSpectrum(H, gammas, N);
+        double tF71 = sw.Elapsed.TotalSeconds;
+        Assert.True(PiChiralCentreSector.ReflectionSolveCount > before, "the reflection was not used");
+        sw.Restart();
+        var piOnly = PiChiralCentreSector.ComputeSpectrum(H, gammas, N, allowReflection: false);
+        double tPi = sw.Elapsed.TotalSeconds;
+        sw.Restart();
+        var direct = DirectCentre(H, gammas, N);
+        double tDirect = sw.Elapsed.TotalSeconds;
+        _out.WriteLine($"N=8 centre: with F71 {tF71:F1} s, Π only {tPi:F1} s, direct {tDirect:F1} s");
+        var law = SquaringLaw(H, gammas, N, direct);
+        AssertWithinSquaringLaw(withF71, direct, law, "N=8 F71");
+        AssertWithinSquaringLaw(piOnly, direct, law, "N=8 Π only");
+    }
+
     /// <summary>Timing at N = 8 (centre 4 900 rows): the chiral route against the direct centre
     /// eigensolve, same multiset under the squaring law.</summary>
     [Fact]
@@ -339,20 +456,24 @@ public class PiChiralCentreSectorTests
     }
 
     /// <summary>N = 10: the centre (63 504 rows, about 64 GB as a dense block) through the chiral
-    /// route, two products of m = 15 876 on the managed-array branch. No direct eigensolve is
-    /// affordable as a reference, so the power sums Σ(λ + Σγ)² and Σ(λ + Σγ)⁴ meet it against the
-    /// traces of (L + Σγ)² and (L + Σγ)⁴, read exactly from the sparse rows of the block, built here
-    /// without Π and without squaring. Gate: 1e3·n·ε relative, the eigensolver's backward error
-    /// summed over the n eigenvalues. The shift-invert Arnoldi of this assembly
+    /// route: with generic couplings two products of m = 15 876, with
+    /// mirrored couplings and rates four products of about 7 900 through the chain reflection. No
+    /// direct eigensolve is affordable as a reference, so the power sums Σ(λ + Σγ)² and Σ(λ + Σγ)⁴
+    /// meet it against the traces of (L + Σγ)² and (L + Σγ)⁴, read exactly from the sparse rows of the
+    /// block, built here without Π and without squaring. Gate: 1e3·n·ε relative, the eigensolver's
+    /// backward error summed over the n eigenvalues. The shift-invert Arnoldi of this assembly
     /// (<see cref="SparseShiftInvertArnoldi"/>) is not used: on this block its BiCGStab inner solves
     /// saturate at their iteration limit and the outer iteration does not converge.</summary>
-    [Fact]
+    [Theory]
     [Trait("Category", "SLOW_N10")]
-    public void SLOW_N10_ChiralCentre_AgainstPowerSums()
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SLOW_N10_ChiralCentre_AgainstPowerSums(bool mirrored)
     {
         const int N = 10;
-        var H = Xxz(N);
-        var gammas = Rates(N);
+        var H = mirrored ? XxzMirrored(N) : Xxz(N);
+        var gammas = mirrored ? MirroredRates(N) : Rates(N);
+        Assert.Equal(mirrored, PiChiralCentreSector.ReflectionApplies(H, gammas, N));
         double sumGamma = gammas.Sum();
 
         // The centre block of L as CSR, built here from H and the rates (BuildBlockZ's conventions).
@@ -361,11 +482,11 @@ public class PiChiralCentreSectorTests
         int n = rowPtr.Length - 1;
         _out.WriteLine($"N=10 centre CSR: {n} rows, {values.Length} entries, {sw.Elapsed.TotalSeconds:F0} s");
 
-        // The chiral route: two products and eigensolves of m = 15 876.
+        // The chiral route: two products of m = 15 876, or four of about 7 900 with the reflection.
         sw.Restart();
         var chiral = PiChiralCentreSector.ComputeSpectrum(H, gammas, N);
         _out.WriteLine($"N=10 centre: {chiral.Length} eigenvalues through the chiral route in {sw.Elapsed.TotalMinutes:F1} min");
-        string dump = Path.Combine(Path.GetTempPath(), "pi_chiral_centre_N10.csv");
+        string dump = Path.Combine(Path.GetTempPath(), mirrored ? "pi_chiral_centre_N10_mirrored.csv" : "pi_chiral_centre_N10.csv");
         File.WriteAllLines(dump, chiral.Select(z => FormattableString.Invariant($"{z.Real:R},{z.Imaginary:R}")));
         _out.WriteLine($"  eigenvalues written to {dump}");
         Assert.Equal(63_504, chiral.Length);

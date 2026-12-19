@@ -178,7 +178,8 @@ public sealed class LiouvillianBlockSpectrum : Claim
         None = 2,
         /// <summary>As <see cref="PiOrbit"/>, and at even N the Π-fixed (N/2, N/2) sector solved
         /// through the chiral split of Π inside it (<see cref="PiChiralCentreSector"/>): two
-        /// eigensolves of a quarter of its size. Used only when H is also real symmetric
+        /// eigenvalue-only solves of a quarter of its size, or four of about an eighth when the chain
+        /// reflection also commutes with L (<see cref="PiChiralCentreSector.ReflectionApplies"/>). Used only when H is also real symmetric
         /// (<see cref="PiChiralCentreSector.Applies"/>); otherwise the centre is solved directly.
         /// Where the route is used, the centre comes out in exact pairs −Σγ ± √μ, so a palindrome
         /// check on the output passes by construction on every sector, the centre included. Eigenvalues at or near −Σγ

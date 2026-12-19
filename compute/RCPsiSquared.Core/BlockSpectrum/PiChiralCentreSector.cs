@@ -36,29 +36,33 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// <para><b>Cost.</b> Two dense m × m eigensolves and two m × m products instead of one dense
 /// eigensolve of size 4m: eigensolve flops about a thirty-second, and each matrix a sixteenth of the
 /// direct block; A, B and A·B are alive together, so the peak is about three sixteenths (some 12 GB
-/// against 64 GB at N = 10). At N = 8 (m = 1 225) one run of
-/// <c>PiChiralCentreSectorTests.SLOW_N8_ChiralRouteAgainstDirectCentre_TimedAndEqual</c> was about
-/// thirty times faster than the direct centre eigensolve, the ratio the flop count gives. At N = 10,
-/// m = 15 876 is past MathNet's marshalling ceiling, so the product goes through
-/// <see cref="MklDirect.MultiplySquareRaw"/> (OpenBLAS zgemm) and its eigensolve through
-/// <see cref="MklDirect.EigenvaluesOnlyRaw"/> (MklDirect's zgeev chain), both on managed arrays. That
-/// branch is tested only at small N, forced; at m = 15 876 it has not been run.</para>
+/// against 64 GB at N = 10). Every product goes through <see cref="MklDirect.MultiplySquareRaw"/>
+/// (OpenBLAS zgemm) and its eigensolve through <see cref="MklDirect.EigenvaluesOnlyRaw"/> (zgeev
+/// without eigenvectors), on managed arrays at every size: MathNet's <c>Evd()</c> would also compute
+/// the eigenvectors, and its marshalling stops at m = 11 585. The timed runs are the SLOW_N8 and
+/// SLOW_N10 tests of <c>PiChiralCentreSectorTests</c>.</para>
 ///
 /// <para><b>Precision near the centre.</b> The route squares. An eigenvalue at distance δ from the
 /// centre −Σγ comes from μ = δ²; an absolute error η in μ becomes about η/(2δ) in the eigenvalue
 /// when δ ≫ √η, and an eigenvalue exactly at −Σγ returns as a pair ±O(√η). Here η is of order
 /// ε·‖A‖·‖B‖ times the condition number of μ in the non-normal product A·B. On the uniform XY chain
 /// at N = 4, whose centre sector holds two eigenvalues exactly at −Σγ, the deviation of that pair
-/// divided by √(ε·‖A‖_F·‖B‖_F) stays below 1 and within one decade of itself over three decades of
-/// J, the spread of the eigensolver's rounding prefactor under the square root (gated in the
-/// tests). Do not read the centre kernel, dim ker(L + Σγ), from this path.</para>
+/// divided by √(ε·‖A‖_F·‖B‖_F) (the norm of the blocks without the reflection, on both routes) stays
+/// below 1 and within a factor 30 of itself over three decades of J, with and without the chain
+/// reflection, where the denominator moves by a factor 170 (gated in the tests). The factor is the
+/// spread of the eigensolver's rounding prefactor under the square root: 17 measured over thirteen
+/// values of J, 26 in a numpy copy with J moved by a few ulps, so the gate has little margin. Do not read the centre kernel, dim ker(L + Σγ), from this path.</para>
 ///
-/// <para><b>Beside the Klein split.</b> <see cref="KleinFourGroupSelfPairedRefinement"/> splits the
+/// <para><b>With the chain reflection.</b> <see cref="KleinFourGroupSelfPairedRefinement"/> splits the
 /// same sector by the chain reflection F71 and by X^⊗N, which is Π² here: its χ_X⊗N = + half is the
-/// ω = ±1 pair, its − half the ω = ±i pair. F71 commutes with Π (Π acts alike on every site), so
-/// for reflection-symmetric couplings and rates the two splits compose, to four products of about
-/// an eighth of the sector each (the F71 halves are not equal; inside each, E_ω and E_{−ω} are);
-/// that composition is not built here.</para>
+/// ω = ±1 pair, its − half the ω = ±i pair. F71 permutes the sites and Π acts alike on every site,
+/// so they commute, and when F71 also commutes with L (<see cref="ReflectionApplies"/>: rates a
+/// palindrome, H unchanged by the bit reversal) the route uses the group ⟨Π, F71⟩ of order eight:
+/// characters (ω, s), s = ±1 the F71 parity, L_c joining (ω, s) to (−ω, s) only. Its orbits on the
+/// centre have eight members or four, the four-member ones fixed by F71 or by F71·Π² (F71·Π and
+/// F71·Π³ would force r = r̄), and on those two elements the partner characters agree, so the paired
+/// spaces stay equal in dimension. The centre then takes four products of about an eighth of the
+/// sector each instead of two of a quarter: about a quarter of the eigensolve flops again.</para>
 ///
 /// <para><b>Scope.</b> Z-dephasing on every site, H popcount-conserving, real symmetric and
 /// commuting with X^⊗N (<see cref="Applies"/>), N even. For Hermitian H, real and X^⊗N-commuting on
@@ -93,42 +97,78 @@ public static class PiChiralCentreSector
     /// N − 1 − l. The eigenvalues come in pairs −Σγ ± √μ, so a palindrome check on them passes by
     /// construction.</summary>
     public static Complex[] ComputeSpectrum(ComplexMatrix H, IReadOnlyList<double> gammaPerSite, int N) =>
-        ComputeSpectrum(H, gammaPerSite, N, forceRawProduct: false);
+        ComputeSpectrum(H, gammaPerSite, N, allowReflection: true);
 
     /// <summary>Number of centre solves since the process started: a test hook, read only by the
     /// tests of this route to see whether the wired pairing takes it.</summary>
     internal static long CentreSolveCount => Interlocked.Read(ref _centreSolveCount);
     private static long _centreSolveCount;
 
-    /// <summary><paramref name="forceRawProduct"/> sends the product and its eigensolve through the
-    /// managed-array route (MklDirect's zgemm and zgeev chain) at every size, so the tests reach the
-    /// branch that N = 10 needs.</summary>
+    /// <summary><paramref name="allowReflection"/> false keeps the route to Π alone even where the
+    /// chain reflection applies, so the tests can set the two routes side by side.</summary>
     internal static Complex[] ComputeSpectrum(
-        ComplexMatrix H, IReadOnlyList<double> gammaPerSite, int N, bool forceRawProduct)
+        ComplexMatrix H, IReadOnlyList<double> gammaPerSite, int N, bool allowReflection)
     {
         Validate(H, gammaPerSite, N);
         Interlocked.Increment(ref _centreSolveCount);
         MathNetSetup.EnsureInitialized();
 
-        var layout = CentreLayout.Build(N);
-        int m = layout.OrbitCount;
+        bool reflect = allowReflection && ReflectionApplies(H, gammaPerSite, N);
+        if (reflect) Interlocked.Increment(ref _reflectionSolveCount);
+        var layout = CentreLayout.Build(N, reflect);
         double sumGamma = gammaPerSite.Sum();
         var rows = BuildRepresentativeRows(H, gammaPerSite, N, layout, sumGamma);
 
-        var spectrum = new Complex[4 * m];
+        var spectrum = new Complex[layout.M0 * layout.M0];
         int write = 0;
-        foreach (var omega in new[] { Complex.One, Complex.ImaginaryOne })
-        {
-            var (a, b) = BuildChiralBlocksColumnMajor(rows, layout, omega);
-            var mu = EigenvaluesOfProduct(a, b, m, forceRawProduct);
-            foreach (var value in mu)
+        foreach (int s in reflect ? new[] { 1, -1 } : new[] { 1 })
+            foreach (var omega in new[] { Complex.One, Complex.ImaginaryOne })
             {
-                var root = Complex.Sqrt(value);
-                spectrum[write++] = new Complex(root.Real - sumGamma, root.Imaginary);
-                spectrum[write++] = new Complex(-root.Real - sumGamma, -root.Imaginary);
+                var (a, b, m) = BuildChiralBlocksColumnMajor(rows, layout, omega, s);
+                if (m == 0) continue;
+                var mu = EigenvaluesOfProduct(a, b, m);
+                foreach (var value in mu)
+                {
+                    var root = Complex.Sqrt(value);
+                    spectrum[write++] = new Complex(root.Real - sumGamma, root.Imaginary);
+                    spectrum[write++] = new Complex(-root.Real - sumGamma, -root.Imaginary);
+                }
             }
-        }
+        if (write != spectrum.Length)
+            throw new InvalidOperationException($"The character spaces covered {write} of {spectrum.Length} centre eigenvalues.");
         return spectrum;
+    }
+
+    /// <summary>Number of centre solves that also used the chain reflection: a test hook.</summary>
+    internal static long ReflectionSolveCount => Interlocked.Read(ref _reflectionSolveCount);
+    private static long _reflectionSolveCount;
+
+    /// <summary>True when the chain reflection F71, l ↦ N − 1 − l on both sides of |r⟩⟨c|, commutes
+    /// with L exactly: the rates are a palindrome, γ_l == γ_{N−1−l}, and H is unchanged by the bit
+    /// reversal, H[R i, R j] == H[i, j] entry by entry. The check is exact, and a mirrored chain
+    /// assembled by summing its bond terms in list order can miss it by the last bit, the same numbers
+    /// summed in another order at (R i, R j) (seen at N = 10); averaging H with its bit reversal makes
+    /// the symmetry exact at a change of one rounding, and otherwise the route runs without F71.</summary>
+    public static bool ReflectionApplies(ComplexMatrix H, IReadOnlyList<double> gammaPerSite, int N)
+    {
+        if (H is null) throw new ArgumentNullException(nameof(H));
+        if (gammaPerSite is null) throw new ArgumentNullException(nameof(gammaPerSite));
+        if (gammaPerSite.Count != N) return false;
+        for (int l = 0; l < N; l++)
+            if (gammaPerSite[l] != gammaPerSite[N - 1 - l]) return false;
+        int d = 1 << N;
+        if (H.RowCount != d || H.ColumnCount != d) return false;
+        for (int i = 0; i < d; i++)
+            for (int j = 0; j < d; j++)
+                if (H[Reverse(i, N), Reverse(j, N)] != H[i, j]) return false;
+        return true;
+    }
+
+    private static int Reverse(int x, int N)
+    {
+        int y = 0;
+        for (int l = 0; l < N; l++) y |= ((x >> l) & 1) << (N - 1 - l);
+        return y;
     }
 
     /// <summary>The blocks A (E_{−ω} → E_ω) and B (E_ω → E_{−ω}) of L_c = L + Σγ on the centre, as
@@ -139,10 +179,9 @@ public static class PiChiralCentreSector
         if (omega != Complex.One && omega != Complex.ImaginaryOne)
             throw new ArgumentException("ω must be 1 or i (the pairs are ω ↔ −ω).", nameof(omega));
         Validate(H, gammaPerSite, N);
-        var layout = CentreLayout.Build(N);
+        var layout = CentreLayout.Build(N, withReflection: false);
         var rows = BuildRepresentativeRows(H, gammaPerSite, N, layout, gammaPerSite.Sum());
-        var (a, b) = BuildChiralBlocksColumnMajor(rows, layout, omega);
-        int m = layout.OrbitCount;
+        var (a, b, m) = BuildChiralBlocksColumnMajor(rows, layout, omega, 1);
         return (Matrix<Complex>.Build.Dense(m, m, a), Matrix<Complex>.Build.Dense(m, m, b));
     }
 
@@ -165,7 +204,9 @@ public static class PiChiralCentreSector
                 nameof(H));
     }
 
-    /// <summary>The centre basis and the orbits of Π on it.</summary>
+    /// <summary>The centre basis and the orbits on it of Π, or of the group ⟨Π, F71⟩ when the chain
+    /// reflection is used. Each centre index k is g·k_O for the representative k_O of its orbit O and
+    /// g = Π^a·F71^b, recorded as (<see cref="PowerOf"/>, <see cref="ReflectOf"/>).</summary>
     internal sealed class CentreLayout
     {
         /// <summary>Hilbert indices of popcount N/2, ascending; centre index k = pos(r)·M0 + pos(c).</summary>
@@ -175,18 +216,27 @@ public static class PiChiralCentreSector
         public int M0 => States.Length;
         /// <summary>Orbit number of each centre index.</summary>
         public int[] OrbitOf { get; }
-        /// <summary>s with k = Π^s(representative of its orbit).</summary>
+        /// <summary>a with k = Π^a·F71^b(representative of its orbit).</summary>
         public int[] PowerOf { get; }
+        /// <summary>b with k = Π^a·F71^b(representative of its orbit); always 0 without the reflection.</summary>
+        public int[] ReflectOf { get; }
         /// <summary>Representative centre index of each orbit.</summary>
         public int[] Representative { get; }
+        /// <summary>Per orbit, the Π-power t of the element F71·Π^t that fixes its representative, or −1.
+        /// Only t = 0 and t = 2 occur: F71·Π and F71·Π³ fixing |r⟩⟨c| would force r = r̄.</summary>
+        public int[] StabiliserPower { get; }
         public int OrbitCount => Representative.Length;
 
-        private CentreLayout(int[] states, int[] position, int[] orbitOf, int[] powerOf, int[] representative)
+        private CentreLayout(int[] states, int[] position, int[] orbitOf, int[] powerOf, int[] reflectOf,
+            int[] representative, int[] stabiliserPower)
         {
-            States = states; Position = position; OrbitOf = orbitOf; PowerOf = powerOf; Representative = representative;
+            States = states; Position = position; OrbitOf = orbitOf; PowerOf = powerOf; ReflectOf = reflectOf;
+            Representative = representative; StabiliserPower = stabiliserPower;
         }
 
-        public static CentreLayout Build(int N)
+        public static CentreLayout Build(int N) => Build(N, withReflection: false);
+
+        public static CentreLayout Build(int N, bool withReflection)
         {
             int d = 1 << N;
             int mask = d - 1;
@@ -202,30 +252,58 @@ public static class PiChiralCentreSector
                 int r = states[k / m0], c = states[k % m0];
                 return position[c] * m0 + position[r ^ mask];      // |r⟩⟨c| ↦ |c⟩⟨r̄|
             }
+            int F71(int k)
+            {
+                int r = states[k / m0], c = states[k % m0];
+                return position[Reverse(r, N)] * m0 + position[Reverse(c, N)];   // |r⟩⟨c| ↦ |Rr⟩⟨Rc|
+            }
+            int Apply(int k, int a, int b)
+            {
+                if (b == 1) k = F71(k);
+                for (int t = 0; t < a; t++) k = Pi(k);
+                return k;
+            }
 
             var orbitOf = Enumerable.Repeat(-1, n).ToArray();
             var powerOf = new int[n];
+            var reflectOf = new int[n];
             var reps = new List<int>(n / 4);
+            var stab = new List<int>(n / 4);
+            int bMax = withReflection ? 1 : 0;
             for (int k = 0; k < n; k++)
             {
                 if (orbitOf[k] >= 0) continue;
                 int o = reps.Count;
                 reps.Add(k);
-                int cur = k;
-                for (int t = 0; t < 4; t++)
-                {
-                    if (orbitOf[cur] >= 0)
-                        throw new InvalidOperationException(
-                            $"Π orbit of centre index {k} closed after {t} steps; every orbit on the centre has four members.");
-                    orbitOf[cur] = o;
-                    powerOf[cur] = t;
-                    cur = Pi(cur);
-                }
-                if (cur != k)
-                    throw new InvalidOperationException($"Π⁴ does not fix centre index {k}.");
+                int stabiliser = -1;
+                for (int b = 0; b <= bMax; b++)
+                    for (int a = 0; a < 4; a++)
+                    {
+                        int j = Apply(k, a, b);
+                        if (orbitOf[j] < 0) { orbitOf[j] = o; powerOf[j] = a; reflectOf[j] = b; }
+                        else if (orbitOf[j] != o)
+                            throw new InvalidOperationException($"Orbit of centre index {k} meets orbit {orbitOf[j]}.");
+                        else if (j == k && (a, b) != (0, 0))
+                        {
+                            if (b == 0)
+                                throw new InvalidOperationException($"Π^{a} fixes centre index {k}; Π has no fixed point on the centre.");
+                            if (a % 2 == 1)
+                                throw new InvalidOperationException($"F71·Π^{a} fixes centre index {k}, which would force r = r̄.");
+                            stabiliser = a;
+                        }
+                    }
+                stab.Add(stabiliser);
             }
-            return new CentreLayout(states, position, orbitOf, powerOf, reps.ToArray());
+            return new CentreLayout(states, position, orbitOf, powerOf, reflectOf, reps.ToArray(), stab.ToArray());
         }
+
+        /// <summary>Whether orbit <paramref name="o"/> carries a vector of the character
+        /// χ(Π^a·F71^b) = ω^a·s^b: χ must be 1 on the orbit's stabiliser.</summary>
+        public bool Supports(int o, Complex omega, int s) =>
+            StabiliserPower[o] < 0 || s * ExactPower(omega, StabiliserPower[o]) == Complex.One;
+
+        /// <summary>Stabiliser order of orbit <paramref name="o"/>: 2 when F71·Π^t fixes its representative, else 1.</summary>
+        public int StabiliserOrder(int o) => StabiliserPower[o] < 0 ? 1 : 2;
     }
 
     /// <summary>Row of L_c = L + Σγ at each orbit representative, as (centre index, value) pairs.</summary>
@@ -282,33 +360,59 @@ public static class PiChiralCentreSector
         return rows;
     }
 
-    /// <summary>A and B as column-major m × m arrays (MathNet's dense storage, LAPACK's order).</summary>
-    private static (Complex[] A, Complex[] B) BuildChiralBlocksColumnMajor(
-        List<(int J, Complex Value)>[] rows, CentreLayout layout, Complex omega)
+    /// <summary>A (E_{(−ω, s)} → E_{(ω, s)}) and B (E_{(ω, s)} → E_{(−ω, s)}) as column-major m × m
+    /// arrays (MathNet's dense storage, LAPACK's order), m the dimension of E_{(ω, s)}.
+    ///
+    /// <para>With v_χ(O) = Σ_g χ(g)*·g·e_k normalised (g over the group, k the representative) and
+    /// L_c·g = ψ(g)·g·L_c, ψ(Π) = −1, ψ(F71) = 1, the entry between orbits O and O′ is
+    /// √(|S_O′|/|S_O|)·Σ_u χ′(u)*·L_c[k, u·k′] over the row of k, χ′ the column character and S the
+    /// stabilisers. The factor in front is left out below, so the blocks returned are these
+    /// projections rescaled by a diagonal D on each side, which A·B does not see. Without the
+    /// reflection every |S| is 1 and A[O, O′] = Σ_u (−ω)^(−u)·L_c[k, Π^u k′]. On a stabiliser F71·Π^t (t even) χ = (ω, s) and χψ = (−ω, s) agree, so an orbit carries both
+    /// partner characters or neither, and the two spaces have equal dimension.</para></summary>
+    private static (Complex[] A, Complex[] B, int M) BuildChiralBlocksColumnMajor(
+        List<(int J, Complex Value)>[] rows, CentreLayout layout, Complex omega, int s)
     {
-        int m = layout.OrbitCount;
+        int orbits = layout.OrbitCount;
+        var plus = new int[orbits];
+        var minus = new int[orbits];
+        int mPlus = 0, mMinus = 0;
+        for (int o = 0; o < orbits; o++)
+        {
+            plus[o] = layout.Supports(o, omega, s) ? mPlus++ : -1;
+            minus[o] = layout.Supports(o, -omega, s) ? mMinus++ : -1;
+            if ((plus[o] >= 0) != (minus[o] >= 0))
+                throw new InvalidOperationException($"Orbit {o} carries only one of the partner characters (ω, s), (−ω, s).");
+        }
+        if (mPlus != mMinus)
+            throw new InvalidOperationException($"E_(ω,s) and E_(−ω,s) have dimensions {mPlus} and {mMinus}; they must agree.");
+        int m = mPlus;
         var a = new Complex[(long)m * m];
         var b = new Complex[(long)m * m];
-        // A uses (−ω)^(−s), B uses ω^(−s); for ω ∈ {1, i} these are exact.
-        var phaseA = new Complex[4];
-        var phaseB = new Complex[4];
-        for (int s = 0; s < 4; s++)
+
+        // χ′(u)* for u = Π^a·F71^b: A's columns carry (−ω, s), B's columns (ω, s). Exact for ω ∈ {1, i}.
+        Complex Conj(Complex w, int power, int reflect) =>
+            ExactPower(w, -power) * (reflect == 1 && s == -1 ? -1 : 1);
+
+        // The stabiliser factor √(|S_O′|/|S_O|) of the orthonormal projection is left out: it is
+        // d(O′)/d(O) with d = √|S|, so leaving it out turns A into D·A·D⁻¹ and B into D·B·D⁻¹ (D
+        // diagonal on each side) and A·B into a similar matrix, the same eigenvalues in exact
+        // arithmetic. The spectrum cannot tell the two apart (a projection test on the blocks could),
+        // so the code does not carry the factor.
+        for (int o = 0; o < orbits; o++)
         {
-            phaseA[s] = ExactPower(-omega, -s);
-            phaseB[s] = ExactPower(omega, -s);
-        }
-        for (int o = 0; o < m; o++)
-        {
+            if (plus[o] < 0 && minus[o] < 0) continue;
             foreach (var (j, value) in rows[o])
             {
                 int oj = layout.OrbitOf[j];
-                int s = layout.PowerOf[j];
-                long at = (long)oj * m + o;                       // column oj, row o
-                a[at] += phaseA[s] * value;
-                b[at] += phaseB[s] * value;
+                int pa = layout.PowerOf[j], pb = layout.ReflectOf[j];
+                if (plus[o] >= 0 && minus[oj] >= 0)
+                    a[(long)minus[oj] * m + plus[o]] += Conj(-omega, pa, pb) * value;   // row o, column oj
+                if (minus[o] >= 0 && plus[oj] >= 0)
+                    b[(long)plus[oj] * m + minus[o]] += Conj(omega, pa, pb) * value;
             }
         }
-        return (a, b);
+        return (a, b, m);
     }
 
     /// <summary>u^e for u ∈ {1, i, −1, −i} and integer e, exactly (no pow rounding).</summary>
@@ -330,16 +434,11 @@ public static class PiChiralCentreSector
         };
     }
 
-    /// <summary>Eigenvalues of A·B: MathNet up to the LP64 marshalling ceiling, MklDirect's zgemm and zgeev chain on the
-    /// managed arrays above it.</summary>
-    private static Complex[] EigenvaluesOfProduct(Complex[] a, Complex[] b, int m, bool forceRaw)
+    /// <summary>Eigenvalues of A·B, eigenvalues only: OpenBLAS zgemm and MklDirect's zgeev chain on the
+    /// managed column-major arrays, at every size (LP64 holds for m ≤ 46 340, past any centre a
+    /// managed array can hold).</summary>
+    private static Complex[] EigenvaluesOfProduct(Complex[] a, Complex[] b, int m)
     {
-        if (!forceRaw && m <= LiouvillianBlockSpectrum.Lp64ComplexCeiling)
-        {
-            var A = Matrix<Complex>.Build.Dense(m, m, a);
-            var B = Matrix<Complex>.Build.Dense(m, m, b);
-            return (A * B).Evd().EigenValues.ToArray();
-        }
         var product = MklDirect.MultiplySquareRaw(a, b, m);
         return MklDirect.EigenvaluesOnlyRaw(product, m);
     }
