@@ -385,10 +385,10 @@ public sealed class F71MirrorBlockRefinement : Claim
         var (primarySectorIndices, followerToPrimary) =
             LiouvillianBlockSpectrum.PartitionSectors(H, N, baseDecomp.SectorRanges, pairing);
 
-        // BLAS-oversubscription strategy (c): outer DOP ≈ ProcessorCount/4. See
-        // LiouvillianBlockSpectrum.ComputeSpectrum for rationale.
-        int outerDop = Math.Max(1, Environment.ProcessorCount / 4);
+        // The cores are shared out as in LiouvillianBlockSpectrum (BlockSolveParallelism).
+        int outerDop = BlockSolveParallelism.Outer;
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
+        using var solveThreads = BlockSolveParallelism.LeaseSolveThreads(outerDop);
 
         // Phase 2: parallel eig on primary sectors only. Stores (evenEigs, oddEigs) per
         // primary sector. Followers reuse these arrays via copy in Phase 3.

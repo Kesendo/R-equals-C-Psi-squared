@@ -223,9 +223,8 @@ public static class BlockSpectrumCommand
     /// Memory is O(blockSize²) at any instant — never O(4^N · 4^N).
     ///
     /// <para>H1: per-sector tasks run in <see cref="Parallel.ForEach"/>; per-task wall-time
-    /// captured via a <see cref="ConcurrentBag{T}"/>. Outer DOP capped at ProcessorCount/4 to
-    /// leave headroom for MKL inside the largest sectors' Evd (BLAS-oversubscription
-    /// strategy (c)).</para>
+    /// captured via a <see cref="ConcurrentBag{T}"/>. The cores are shared out as on the Core
+    /// path (<see cref="BlockSolveParallelism"/>).</para>
     ///
     /// <para>H3: F71 union-block rotation B' = R^T · unionBlock · R is computed in-place via
     /// <see cref="F71MirrorBlockRefinement.RotateUnionBlockF71InPlace"/> (entry-by-entry from
@@ -261,11 +260,10 @@ public static class BlockSpectrumCommand
         // Per-task timing collector (thread-safe).
         var timingBag = new ConcurrentBag<(int Size, double Ms)>();
 
-        // BLAS-oversubscription strategy (c): cap outer DOP at ProcessorCount/4. Empirically
-        // good on a 24-core box: the few largest sectors keep MKL parallelism while many
-        // small sectors run concurrently. Outer DOP × MKL threads ≈ ProcessorCount.
-        int outerDop = Math.Max(1, Environment.ProcessorCount / 4);
+        // The cores are shared out as on the Core path (BlockSolveParallelism).
+        int outerDop = BlockSolveParallelism.Outer;
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
+        using var solveThreads = BlockSolveParallelism.LeaseSolveThreads(outerDop);
 
         if (refineF71)
         {

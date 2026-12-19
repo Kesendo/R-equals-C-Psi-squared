@@ -195,8 +195,9 @@ public sealed class LiouvillianSectorSweep : Claim
                     includedPrimaries.Add(pIdx);
 
             var primaryEigs = new ConcurrentDictionary<int, Complex[]>();
-            int outerDop = Math.Max(1, Environment.ProcessorCount / 4);
+            int outerDop = BlockSolveParallelism.Outer;
             var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
+            using var solveThreads = BlockSolveParallelism.LeaseSolveThreads(outerDop);
             Parallel.ForEach(includedPrimaries, po, sIdx =>
             {
                 var sector = decomp.SectorRanges[sIdx];

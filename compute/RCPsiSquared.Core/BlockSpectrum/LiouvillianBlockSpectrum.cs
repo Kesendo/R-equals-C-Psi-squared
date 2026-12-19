@@ -265,14 +265,11 @@ public sealed class LiouvillianBlockSpectrum : Claim
             cum += decomp.SectorRanges[i].Size;
         }
 
-        // BLAS-oversubscription strategy (c): cap outer parallelism at ~ProcessorCount/4 to
-        // leave headroom for the LAPACK's own threads on the larger eigensolves. Tuned on a
-        // 24-core machine when the blocks went through MKL's Evd; they now go through
-        // EigenvaluesOnly, which on this machine resolves to OpenBLAS (set to ProcessorCount
-        // threads per call), and the balance has not been re-tuned for it. Larger outer DOP
-        // oversubscribes (outer × LAPACK threads); smaller leaves cores idle.
-        int outerDop = Math.Max(1, Environment.ProcessorCount / 4);
+        // The cores are shared out (BlockSolveParallelism): Outer sectors at once, with OpenBLAS
+        // on ProcessorCount / Outer threads while the lease is held.
+        int outerDop = BlockSolveParallelism.Outer;
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
+        using var solveThreads = BlockSolveParallelism.LeaseSolveThreads(outerDop);
 
         Parallel.ForEach(
             Enumerable.Range(0, sectorCount), po,
@@ -485,19 +482,22 @@ public sealed class LiouvillianBlockSpectrum : Claim
         var (primarySectorIndices, followerToPrimary) =
             PartitionSectors(H, N, decomp.SectorRanges, pairing);
 
-        // BLAS-oversubscription strategy (c): outer DOP ≈ ProcessorCount/4 leaves room for the
-        // LAPACK's own threads inside the largest sectors' eigensolves (tuned on MKL's Evd, not
-        // re-tuned for OpenBLAS). See ComputeSpectrum for the rationale.
+        // The cores are shared out (BlockSolveParallelism): Outer sectors at once, with OpenBLAS
+        // on ProcessorCount / Outer threads while the lease is held. EigenPath.MathNet solves
+        // through MKL's Evd, which the lease does not reach.
         //
-        // EigenPath.MklDirectNative serialises (DOP=1) because each block holds its whole
-        // NativeMemory buffer while LAPACK runs: N = 9's four largest blocks hold about 4 GB
-        // each, and at N = 10, whose central block holds about 64 GB and the next ones about
-        // 45 GB, three at once would pass 128 GB. Under EigenPath.Auto the outer DOP stays
-        // ProcessorCount/4 for every block, those routed to MklDirect included.
+        // EigenPath.MklDirectNative serialises (DOP=1, and its lease asks for every thread)
+        // because each block holds its whole NativeMemory buffer while LAPACK runs: N = 9's four
+        // largest blocks hold about 4 GB each, and at N = 10, whose central block holds about
+        // 64 GB and the next ones about 45 GB, three at once would pass 128 GB. Under
+        // EigenPath.Auto the outer DOP stays Outer for every block, those routed to MklDirect
+        // included, and those run on ProcessorCount / Outer threads as well, a split not timed at
+        // their size.
         int outerDop = path == EigenPath.MklDirectNative
             ? 1
-            : Math.Max(1, Environment.ProcessorCount / 4);
+            : BlockSolveParallelism.Outer;
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
+        using var solveThreads = BlockSolveParallelism.LeaseSolveThreads(outerDop);
 
         // The Π-fixed centre through Π's chiral split (PiChiralCentreSector), when requested and
         // exact for this H; the check scans the 4^N entries of H a few times, negligible beside
@@ -594,7 +594,7 @@ public sealed class LiouvillianBlockSpectrum : Claim
             var block = PerBlockLiouvillianBuilder.BuildBlockZ(H, gammaPerSite, flatIndices);
             if (path == EigenPath.MathNet)
             {
-                // MathNet's Evd(), eigenvectors included: kept for the parity witness only.
+                // MathNet's Evd(), eigenvectors included: kept for the tests that compare the routes.
                 var mathNetEigs = block.Evd().EigenValues;
                 var arr = new Complex[size];
                 for (int i = 0; i < size; i++) arr[i] = mathNetEigs[i];
@@ -628,8 +628,11 @@ public sealed class LiouvillianBlockSpectrum : Claim
     /// <para>MklDirect's zgeev chain tries MathNet's MKL library first, which does not export
     /// zgeev_, so on this machine the call resolves to OpenBLAS: the switch from <c>Evd()</c>
     /// changed the library and dropped the eigenvectors at once. One timed run
-    /// (<c>BlockSpectrumEigenvaluesOnlyTests.SLOW_N8_EigenvaluesOnlyAgainstEvd_Timed</c>): the
-    /// whole N = 8 per-block spectrum in 74 s this way against 111 s through <c>Evd()</c>.</para></summary>
+    /// (<c>BlockSpectrumEigenvaluesOnlyTests.SLOW_N8_EigenvaluesOnlyAgainstEvd_Timed</c>), with the
+    /// cores shared out by <see cref="BlockSolveParallelism"/>: the whole N = 8 per-block spectrum of
+    /// a Heisenberg chain under the Π-orbit pairing in 39 s this way against 113 s through
+    /// <c>Evd()</c>, whose MKL threads the split does not set (2026-12-19; the output line is in
+    /// <c>simulations/results/block_solve_parallelism/README.md</c>).</para></summary>
     public static Complex[] EigenvaluesOnly(ComplexMatrix block)
     {
         if (block is null) throw new ArgumentNullException(nameof(block));

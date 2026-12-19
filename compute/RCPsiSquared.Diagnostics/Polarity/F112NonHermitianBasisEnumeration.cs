@@ -137,9 +137,9 @@ public static class F112NonHermitianBasisEnumeration
         var pi = PiOperator.BuildFull(N, PauliLetter.Z);
 
         // Pre-compute L_α,-i for every Pauli string α. Parallelized at FULL DOP
-        // (Environment.ProcessorCount). The standard codebase convention
-        // (LiouvillianBlockSpectrum.ComputeSpectrum) caps outer to ProcessorCount/4 to
-        // leave cores for MKL's internal threading on inner BLAS calls. Welle
+        // (Environment.ProcessorCount). The block path's convention
+        // (LiouvillianBlockSpectrum.ComputeSpectrum, BlockSolveParallelism) caps outer to
+        // ProcessorCount/4 and shares the cores with the LAPACK library's own threads. Welle
         // 10b benchmarks at N=5 showed outerDop=6 saturated at 6.1 cores
         // (steady 611%) for 161.8 min of cache build, indicating MKL was NOT
         // adding meaningful inner parallelism on these 1024x1024 ZGEMM calls.
@@ -169,9 +169,9 @@ public static class F112NonHermitianBasisEnumeration
         // over the outer index is the only remaining lever.
         //
         // Why full DOP (not ProcessorCount/4): the inner work is a managed memory-bound
-        // loop, NOT MKL-multithreaded BLAS. The codebase's ProcessorCount/4 throttle
-        // (LiouvillianBlockSpectrum.ComputeSpectrum) applies only when inner work dispatches to
-        // multi-threaded MKL; oversubscription is not a concern for managed loops.
+        // loop, NOT multithreaded BLAS. The block path's ProcessorCount/4 throttle
+        // (BlockSolveParallelism) applies only when inner work dispatches to multi-threaded
+        // LAPACK; oversubscription is not a concern for managed loops.
         //
         // Why chunked Partitioner: the per-outer-index workload is decreasing-triangular
         // (a=0 → stringCount pair-evals, a=stringCount-1 → 1). Default range partitioning

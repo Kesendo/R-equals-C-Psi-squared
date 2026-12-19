@@ -16,6 +16,7 @@ public static class MklDirect
     private enum ZgeevBackend { Unknown, MathNet, MklRt, OpenBlas }
     private static ZgeevBackend _resolvedBackend = ZgeevBackend.Unknown;
     private static bool _threadsConfigured;
+    private static readonly object ThreadsGate = new();
 
     // --- MathNet wrapper (computes eigenvectors, needs 3x memory) ---
     [DllImport("libMathNetNumericsMKL", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -102,6 +103,11 @@ public static class MklDirect
     /// </summary>
     public static void ConfigureThreads(int numThreads, Action<string>? log = null)
     {
+        lock (ThreadsGate) ConfigureThreadsLocked(numThreads, log);
+    }
+
+    private static void ConfigureThreadsLocked(int numThreads, Action<string>? log)
+    {
         // LP64 (libopenblas) - used by N<=7 eigendecomposition
         try
         {
@@ -125,21 +131,39 @@ public static class MklDirect
         {
             log?.Invoke($"OpenBLAS ILP64 thread config skipped ({ex.GetType().Name})");
         }
+
+        // An explicit setting stands: the lazy default below must not overwrite it on the first
+        // LAPACK call.
+        Volatile.Write(ref _threadsConfigured, true);
     }
 
-    /// <summary>Lazily configure OpenBLAS to use all logical processors, once, on the first
-    /// zgeev dispatch. When <see cref="MklDirect"/> was lifted out of RCPsiSquared.Compute
-    /// (whose startup called <see cref="ConfigureThreads"/> explicitly) into Core, callers
-    /// like C2FullBlockSigmaAnatomy had no equivalent startup hook, leaving the direct-LAPACK
-    /// path at OpenBLAS's default thread count. This makes the path self-sufficient. No-op for
-    /// the MKL backends (their threading is governed separately) and harmless if libopenblas
-    /// is absent. Note: this only accelerates the BLAS-3 phases of zgeev (Hessenberg reduction,
-    /// eigenvector back-transform); the QR/Schur iteration is sequential by nature.</summary>
+    /// <summary>Lazily set OpenBLAS to all logical processors, once: on the first zgeev, zgemm or
+    /// LU factorisation through this class or the first <see cref="CurrentThreads"/>, unless
+    /// <see cref="ConfigureThreads"/> came first. Callers in Core have no startup hook, so this
+    /// keeps the direct-LAPACK path off OpenBLAS's own default. The check and the setting share
+    /// one lock with <see cref="ConfigureThreads"/>, so a first call on one thread cannot
+    /// overwrite a count another thread set meanwhile. No-op for the MKL backends (their
+    /// threading is governed separately) and harmless if libopenblas is absent. The threads
+    /// serve zgeev's BLAS calls; how much they buy is measured in
+    /// <see cref="BlockSpectrum.BlockSolveParallelism"/>.</summary>
     private static void EnsureThreadsConfigured()
     {
-        if (_threadsConfigured) return;
-        ConfigureThreads(Environment.ProcessorCount);
-        _threadsConfigured = true;
+        if (Volatile.Read(ref _threadsConfigured)) return;
+        lock (ThreadsGate)
+        {
+            if (_threadsConfigured) return;
+            ConfigureThreadsLocked(Environment.ProcessorCount, null);
+        }
+    }
+
+    /// <summary>The thread count of the LP64 OpenBLAS build, with the lazy default applied first
+    /// (<see cref="ConfigureThreads"/> keeps both builds equal); null when libopenblas is
+    /// absent.</summary>
+    internal static int? CurrentThreads()
+    {
+        EnsureThreadsConfigured();
+        try { return openblas_get_num_threads_lp64(); }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException) { return null; }
     }
 
     // ========== ILP64 backend (int64 parameters, for n > 46340) ==========

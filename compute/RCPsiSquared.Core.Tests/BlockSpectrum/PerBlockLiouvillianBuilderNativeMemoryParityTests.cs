@@ -25,7 +25,11 @@ namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 /// new native-buffer build path), <see cref="LiouvillianBlockSpectrum.EigenPath"/> (the
 /// dispatch enum), <see cref="LiouvillianBlockSpectrum.Lp64ComplexCeiling"/> (the threshold).
 /// Reference for the bridge motivation: 2026-05-18 memory entry
-/// <c>reference_lp64_2gb_ceiling_bypass.md</c>.</para></summary>
+/// <c>reference_lp64_2gb_ceiling_bypass.md</c>.</para>
+///
+/// <para>The class runs in the "OpenBLAS thread count" collection, alone: its exact test needs
+/// one thread count for both paths, and the count is one number for the whole process.</para></summary>
+[Collection("OpenBLAS thread count")]
 public class PerBlockLiouvillianBuilderNativeMemoryParityTests
 {
     /// <summary>BuildBlockZ (MathNet) vs BuildBlockZIntoNativeMemory must produce bit-exact
@@ -101,7 +105,10 @@ public class PerBlockLiouvillianBuilderNativeMemoryParityTests
     /// computes eigenvectors, is a different route and meets both under the multiset test below.
     /// The exactness also assumes the LAPACK's result does not depend on the buffer's alignment
     /// (the native buffer is 16-byte aligned, the pinned managed array 8-byte) nor on the
-    /// concurrent load (Auto runs several blocks at once, the native path one).</summary>
+    /// concurrent load (Auto runs several blocks at once, the native path one). It needs one
+    /// OpenBLAS thread count for both, since a thread count is a summation order: the two paths
+    /// ask for different counts (<see cref="BlockSolveParallelism.LeaseSolveThreads"/>), so one
+    /// lease is held around both and its count holds for each.</summary>
     [Theory]
     [InlineData(3)]
     [InlineData(4)]
@@ -111,10 +118,14 @@ public class PerBlockLiouvillianBuilderNativeMemoryParityTests
         var H = PauliHamiltonian.XYChain(N, J: 1.0).ToMatrix();
         var gammaPerSite = Enumerable.Repeat(0.5, N).ToArray();
 
-        var eigsAuto = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
-            H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.Auto);
-        var eigsNative = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
-            H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.MklDirectNative);
+        Complex[] eigsAuto, eigsNative;
+        using (BlockSolveParallelism.LeaseSolveThreads(BlockSolveParallelism.Outer))
+        {
+            eigsAuto = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
+                H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.Auto);
+            eigsNative = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
+                H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.MklDirectNative);
+        }
 
         Assert.Equal(eigsNative.Length, eigsAuto.Length);
         for (int i = 0; i < eigsNative.Length; i++)

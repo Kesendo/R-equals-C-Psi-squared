@@ -1,0 +1,26 @@
+# parallel=1 config=OpenBLAS 0.3.31 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64 cores=24
+kind,N,pairing,outer,threads,actual,rep,wall_s,cpu_s,dev_over_law
+grid,8,PiOrbitChiralCentre,6,24,24,0,55.423,822.641,0
+grid,8,PiOrbitChiralCentre,1,8,8,0,34.322,130.984,0.000117
+grid,8,PiOrbitChiralCentre,2,8,8,0,32.566,130.203,0.000117
+grid,8,PiOrbitChiralCentre,3,8,8,0,31.925,131.406,0.000117
+grid,8,PiOrbitChiralCentre,4,4,4,0,30.790,89.969,0.000137
+grid,8,PiOrbitChiralCentre,6,4,4,0,27.599,104.203,0.000137
+grid,8,PiOrbitChiralCentre,8,2,2,0,25.927,99.672,0.000139
+grid,8,PiOrbitChiralCentre,12,2,2,0,25.944,99.359,0.000139
+grid,8,PiOrbitChiralCentre,6,1,1,0,51.038,64.641,0.000159
+grid,8,PiOrbitChiralCentre,12,1,1,0,35.497,72.188,0.000159
+grid,8,PiOrbitChiralCentre,24,1,1,0,35.686,72.281,0.000159
+grid,8,PiOrbitChiralCentre,6,24,24,0,48.160,694.719,0
+grid,8,PiOrbit,6,24,24,0,74.417,1347.359,0
+grid,8,PiOrbit,1,8,8,0,59.075,257.922,0.000212
+grid,8,PiOrbit,2,8,8,0,41.835,369.953,0.000212
+grid,8,PiOrbit,3,8,8,0,41.819,383.656,0.000212
+grid,8,PiOrbit,4,4,4,0,37.265,222.625,0.000137
+grid,8,PiOrbit,6,4,4,0,37.941,244.922,0.000137
+grid,8,PiOrbit,8,2,2,0,48.456,194.469,0.000113
+grid,8,PiOrbit,12,2,2,0,47.799,191.906,0.000113
+grid,8,PiOrbit,6,1,1,0,67.476,133.391,0.00015
+grid,8,PiOrbit,12,1,1,0,68.283,142.484,0.00015
+grid,8,PiOrbit,24,1,1,0,68.521,142.391,0.00015
+grid,8,PiOrbit,6,24,24,0,71.945,1273.422,0

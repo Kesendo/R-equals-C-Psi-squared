@@ -1,0 +1,5 @@
+# parallel=1 config=OpenBLAS 0.3.31 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64 cores=24
+kind,N,pc,pr,n,threads,actual,rep,wall_s,cpu_s
+single,9,3,3,7056,4,4,0,85.478,267.078
+single,9,3,3,7056,8,8,0,78.377,425.516
+single,9,3,3,7056,24,24,0,94.833,1220.438
