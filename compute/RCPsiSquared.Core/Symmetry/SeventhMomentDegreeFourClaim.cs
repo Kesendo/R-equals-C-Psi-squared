@@ -41,7 +41,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <see cref="ZzAtOneSite"/>, and through each Pauli term's letter, <see cref="LetterAtOneSite"/> (docs/proofs/PROOF_TOUCH_RULE_LETTERS.md),
 /// and, on the triangle's edges, where the touch rule's count does not apply, the bonds' counts read by the circle's two sides,
 /// ket and bra, against §5 and §6 of the transport formula's proof (docs/proofs/PROOF_TRANSPORT_FORMULA_LOSS_AND_GAIN.md),
-/// read on docs/proofs/PROOF_TOUCH_RULE_EDGES.md); as closed walks on the
+/// read on docs/proofs/PROOF_TOUCH_RULE_EDGES.md, its hopping bonds typed in <see cref="TouchRuleEdges"/> and live at
+/// <c>inspect --root touchedges</c>); as closed walks on the
 /// Pauli letters (one arrow I → Z, three hops, the heights summed as h₃) the sites off a triangle add one constant to
 /// every height, and over their letters that leaves the product of the fifth and second traces, nothing connected.</para>
 ///
@@ -637,7 +638,8 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "and two different ZZ bonds, not both on the edges, leave a single Z at a site off the triangle or one that jumps, where in the part with ω it adds to zero: derived too; " +
                          "the terms of the part s_l·δ_k, l ≠ k, their jumps split into σ^± parts, are a ket trace times a bra trace, each side's hops a walk between l and k " +
                          "with closed walks beside it, with the loop alone the transport proof's direct hop and its detour; on the triangle's edges, where the touch rule's " +
-                         "count does not apply, sorted by the sides they give the triangle's counts of the transport proof's §5 and §6, hopping and ZZ (PROOF_TOUCH_RULE_EDGES); " +
+                         "count does not apply, sorted by the sides they give the triangle's counts of the transport proof's §5 and §6, hopping and ZZ (PROOF_TOUCH_RULE_EDGES; " +
+                         "the hopping bonds' classes, the +2 and the −4 typed in TouchRuleEdges, live at inspect --root touchedges); " +
                          "the hanging bonds of both kinds through their Pauli terms' letters at the site (LetterAtOneSite, PROOF_TOUCH_RULE_LETTERS): a letter's two insertions pass a change of the site's state with ε = ½(χ_X + χ_Y), " +
                          "so a term's squared amplitude is twice its coefficient squared times k_X + k_Y of its letter");
             yield return new InspectableNode("a line of rate points",

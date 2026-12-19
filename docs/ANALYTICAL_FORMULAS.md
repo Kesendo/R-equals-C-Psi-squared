@@ -7110,7 +7110,7 @@ each site in a population letter, a second route to that form without hops. Gate
 [`simulations/seventh_moment_degree_four.py`](../simulations/seventh_moment_degree_four.py). Typed: SeventhMomentDegreeFourClaim, live at
 `inspect --root seventhfour` (the part of degree four as the words with four rate letters at N = 3 and 4, the whole
 trace against the closed forms together, Theorem 4's field readings, Theorem 5's walks, its closed form on any graph and, without hops, the Kronecker sum; the touch rule at one site of the time circle), and EqualTrianglePairingClaim, live at `inspect --root equaltriangle` (the
-verdict from the rates against the odd traces and the characteristic polynomial).
+verdict from the rates against the odd traces and the characteristic polynomial), and beside them TouchRuleEdges, live at `inspect --root touchedges` (the hopping bonds on and beside the triangle sorted by the hops on each side of the circle, each word read with the operators and the couplings and, where an end stands on the walk, by counting the orders, the joint terms and the edge l–k's +2 and −4).
 
 Dephasing in the XY plane beside the damping keeps the exchange criterion, and on a bipartite graph at
 Δ = 0 it keeps complex conjugation with the sublattice sign at any axes: the spin flip mirrors each axis

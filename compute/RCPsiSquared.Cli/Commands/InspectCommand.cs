@@ -1264,6 +1264,18 @@ public static class InspectCommand
             "odd traces and its characteristic polynomial, on two triangles with one |t| and one Δ (typed: EqualTrianglePairingClaim)",
             c => new EqualTrianglePairingWitness(),
             RequiresN: false),
+        new("touchedges", "the hopping bonds on and beside the triangle, sorted by the hops on each side of the time circle, live " +
+            "(F137, PROOF_TOUCH_RULE_EDGES §2): each word read with the long side's g_n from the transport proof's operators and " +
+            "couplings on five sites and, where an end stands on the walk, by counting the orders round the circle with the page's " +
+            "rule per end and halving (elsewhere the base 1/8), the routes meeting as polynomials in y; entered: κ, the class's " +
+            "share of the column, the minus of the word with φ₂, the base 1/8; against the transport proof's fractions and Theorem B's weights 30, 20, " +
+            "25, 15, 8; φ₁/2 and φ₂/2 at every y on the edge l–k; the two ends' joint terms, halved back to the touch count where a " +
+            "hop stands twice on its side (on the edge l–k with two hops against three after the integral over y); in the terms of " +
+            "the detour with the bond nothing halved and +2 from the joint term, and −4 from the word with φ₂, halved; variants of " +
+            "the rule that miss: without its halving, without its factor per end, halving wherever a hop stands twice in the whole " +
+            "term, read on the edge l–k (typed: TouchRuleEdges beside SeventhMomentDegreeFourClaim)",
+            c => new TouchRuleEdgesWitness(),
+            RequiresN: false),
         new("conditionedfield", "the conditioned field live (F137): h(X₀ + X₀Z₁) + w·Z₁, site 0 cooled and heated, site 1 cooled " +
             "alone; triangularity on the five integer pieces, the block identities and the converse proven on a 5⁵ grid, the odd coefficients and odd " +
             "sums vanishing on s₀ = γ↓₁, the y¹³ coefficient the law off it, four controls breaking at the fifth (typed: ConditionedFieldPairingClaim)",
