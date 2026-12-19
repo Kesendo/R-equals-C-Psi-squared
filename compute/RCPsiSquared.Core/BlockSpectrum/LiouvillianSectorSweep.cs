@@ -15,7 +15,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// <see cref="PerBlockLiouvillianBuilder.BuildBlockZ"/> (per-sector L construction in the
 /// computational basis) + <see cref="XGlobalChargeConjugationPairing"/> (X⊗N pairing to
 /// halve eigendecomposition work, exact for the XY chain this sweep builds, which commutes
-/// with X⊗N) + dense MathNet <c>Evd</c>, as
+/// with X⊗N) + dense eigenvalues-only zgeev (<see cref="LiouvillianBlockSpectrum.EigenvaluesOnly"/>), as
 /// <see cref="LiouvillianBlockSpectrum.ComputeSpectrumPerBlock"/> does with
 /// <see cref="LiouvillianBlockSpectrum.SectorPairing.XNCopy"/>, but skips any sector
 /// whose dimension exceeds <see cref="SectorDimCap"/>.
@@ -182,7 +182,7 @@ public sealed class LiouvillianSectorSweep : Claim
         }
         else
         {
-            // Capped path: enumerate primaries that fit, Evd each, collect via X⊗N follower
+            // Capped path: enumerate primaries that fit, solve each, collect via X⊗N follower
             // copies for sectors that also fit. Sectors above the cap are dropped entirely.
             var perm = decomp.Permutation;
             var (primarySectorIndices, followerToPrimary) =
@@ -205,7 +205,7 @@ public sealed class LiouvillianSectorSweep : Claim
                 var flatIndices = new int[size];
                 for (int k = 0; k < size; k++) flatIndices[k] = perm[sector.Offset + k];
                 var block = PerBlockLiouvillianBuilder.BuildBlockZ(H, gammaPerSite, flatIndices);
-                var blockEigs = block.Evd().EigenValues;
+                var blockEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(block);
                 var arr = new Complex[size];
                 for (int i = 0; i < size; i++) arr[i] = blockEigs[i];
                 primaryEigs[sIdx] = arr;

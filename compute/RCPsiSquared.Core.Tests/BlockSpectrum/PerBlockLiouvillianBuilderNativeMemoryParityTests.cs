@@ -17,8 +17,9 @@ namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 /// <c>F1GeneralTopologyN8…</c>, and, through the bridge, <c>F1GeneralTopologyN9…</c>).
 /// It's the cross-route witness for the bridge itself: forcing every block
 /// through MklDirect on N=3, 5 must produce the same eigenvalues (as a multiset) and the same
-/// per-cell native buffer (vs MathNet's column-major storage) the production-default Auto path
-/// produces for those same blocks under the MathNet branch.</para>
+/// per-cell native buffer (vs MathNet's column-major storage) as MathNet's Evd on those same
+/// blocks; and the production-default Auto path, which below the ceiling makes the same
+/// eigenvalues-only zgeev call on the managed block, the same eigenvalues element by element.</para>
 ///
 /// <para>Anchors: <see cref="PerBlockLiouvillianBuilder.BuildBlockZIntoNativeMemory"/> (the
 /// new native-buffer build path), <see cref="LiouvillianBlockSpectrum.EigenPath"/> (the
@@ -91,37 +92,40 @@ public class PerBlockLiouvillianBuilderNativeMemoryParityTests
         Assert.True(totalCellsCompared > 0, "expected at least one populated sector at N=3");
     }
 
-    /// <summary>Auto-dispatch must equal forced MathNet at small N where both routes pick the
-    /// MathNet branch (block sizes well below <see cref="LiouvillianBlockSpectrum.Lp64ComplexCeiling"/>).
-    /// This is the "no regression" witness: production code paths that don't trip the ceiling
-    /// keep their pre-bridge behaviour exactly.</summary>
+    /// <summary>Auto-dispatch must equal the forced native path element by element at small N.
+    /// Below <see cref="LiouvillianBlockSpectrum.Lp64ComplexCeiling"/> Auto solves the managed
+    /// block with zgeev without eigenvectors (<see cref="LiouvillianBlockSpectrum.EigenvaluesOnly"/>),
+    /// the same call MklDirectNative makes on its native copy, and the two copies are bit-identical
+    /// (the per-cell test above). Same call, same bits in: the spectra are equal element by element,
+    /// on a LAPACK build that returns the same bits for the same input. MathNet's Evd, which also
+    /// computes eigenvectors, is a different route and meets both under the multiset test below.
+    /// The exactness also assumes the LAPACK's result does not depend on the buffer's alignment
+    /// (the native buffer is 16-byte aligned, the pinned managed array 8-byte) nor on the
+    /// concurrent load (Auto runs several blocks at once, the native path one).</summary>
     [Theory]
     [InlineData(3)]
     [InlineData(4)]
     [InlineData(5)]
-    public void ComputeSpectrumPerBlock_Auto_MatchesMathNet_AtSmallN(int N)
+    public void ComputeSpectrumPerBlock_Auto_MatchesMklDirectNative_AtSmallN(int N)
     {
         var H = PauliHamiltonian.XYChain(N, J: 1.0).ToMatrix();
         var gammaPerSite = Enumerable.Repeat(0.5, N).ToArray();
 
         var eigsAuto = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
             H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.Auto);
-        var eigsMathNet = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
-            H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.MathNet);
+        var eigsNative = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(
+            H, gammaPerSite, N, LiouvillianBlockSpectrum.EigenPath.MklDirectNative);
 
-        Assert.Equal(eigsMathNet.Length, eigsAuto.Length);
-        // At Auto vs MathNet small-N, both branches hit the same MathNet code path at the
-        // same outer parallelism, so the spectra are equal element by element, on a LAPACK
-        // build that returns the same bits for the same input.
-        for (int i = 0; i < eigsMathNet.Length; i++)
-            Assert.Equal(eigsMathNet[i], eigsAuto[i]);
+        Assert.Equal(eigsNative.Length, eigsAuto.Length);
+        for (int i = 0; i < eigsNative.Length; i++)
+            Assert.Equal(eigsNative[i], eigsAuto[i]);
     }
 
     /// <summary>The cross-route witness. Force every block through MklDirect +
-    /// NativeMemory at N=3, 4, 5 where the MathNet path is the production default, then
-    /// compare the resulting spectra. The two routes use independent LAPACK invocations
-    /// (MathNet's z_eigen wrapper vs MklDirect's zgeev_ direct P/Invoke); the multiset of
-    /// eigenvalues must agree to MKL's per-block Evd noise floor.
+    /// NativeMemory at N=3, 4, 5 and compare with MathNet's Evd on the same blocks. The two
+    /// routes use independent LAPACK invocations (MathNet's z_eigen wrapper on MKL vs
+    /// MklDirect's zgeev_ direct P/Invoke, OpenBLAS here); the multiset of eigenvalues must
+    /// agree to the eigensolvers' rounding level.
     ///
     /// <para>1e-9 tolerance matches the existing <c>LiouvillianBlockSpectrumTests</c> envelope
     /// for full-L vs per-block comparisons. The actual N=3, 5 observed residual is typically

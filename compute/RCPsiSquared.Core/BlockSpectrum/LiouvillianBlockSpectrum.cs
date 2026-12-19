@@ -136,19 +136,21 @@ public sealed class LiouvillianBlockSpectrum : Claim
 
     /// <summary>Per-block eigensolver selection knob for
     /// <see cref="ComputeSpectrumPerBlock(ComplexMatrix, IReadOnlyList{double}, int, EigenPath)"/>.
-    /// The default <see cref="Auto"/> picks <see cref="MathNet"/> for blocks below
-    /// <see cref="Lp64ComplexCeiling"/> and <see cref="MklDirectNative"/> above; the explicit
-    /// overrides exist only for the parity-witness test
-    /// <c>PerBlockLiouvillianBuilderNativeMemoryParityTests</c> which forces both paths on the
-    /// same small block to demonstrate their agreement.</summary>
+    /// The default <see cref="Auto"/> solves blocks up to <see cref="Lp64ComplexCeiling"/> on managed
+    /// arrays through <see cref="EigenvaluesOnly"/> and takes <see cref="MklDirectNative"/> above;
+    /// the explicit overrides exist for tests: the parity witness
+    /// <c>PerBlockLiouvillianBuilderNativeMemoryParityTests</c>, which forces the paths on the
+    /// same small blocks to show their agreement, and <c>BlockSpectrumEigenvaluesOnlyTests</c>,
+    /// which sets MathNet's <c>Evd()</c> beside Auto.</summary>
     public enum EigenPath
     {
-        /// <summary>Auto-select by block size: MathNet for size ≤ <see cref="Lp64ComplexCeiling"/>,
-        /// MklDirect + NativeMemory + ILP64-aware LAPACK above. The production default.</summary>
+        /// <summary>Auto-select by block size: eigenvalues only on managed arrays for size ≤
+        /// <see cref="Lp64ComplexCeiling"/> (<see cref="EigenvaluesOnly"/>), MklDirect + NativeMemory +
+        /// ILP64-aware LAPACK above. The production default.</summary>
         Auto = 0,
-        /// <summary>Force the MathNet <c>Matrix&lt;Complex&gt;.Evd()</c> path on every block.
-        /// Will throw inside MathNet's marshaller for blocks &gt; <see cref="Lp64ComplexCeiling"/>.
-        /// Test-only.</summary>
+        /// <summary>Force the MathNet <c>Matrix&lt;Complex&gt;.Evd()</c> path on every block, which also
+        /// computes the eigenvectors. Will throw inside MathNet's marshaller for blocks &gt;
+        /// <see cref="Lp64ComplexCeiling"/>. Test-only.</summary>
         MathNet = 1,
         /// <summary>Force the <see cref="MklDirect.EigenvaluesOnlyNative"/> path on every block.
         /// Allocates and frees a native column-major Complex buffer per block. Test-only; the
@@ -195,7 +197,9 @@ public sealed class LiouvillianBlockSpectrum : Claim
     /// enforced by MathNet's <c>MklLinearAlgebraProvider.EigenDecomp</c>. n = 11 585 gives
     /// n² × 16 ≈ 2.147 GB (just inside the marshaller's <c>int.MaxValue</c> byte limit when the
     /// fixed-pinned <c>Complex[]</c> is rounded into a single P/Invoke array). Blocks at or
-    /// below this size are routed through MathNet's well-tested managed wrapper; blocks above
+    /// below this size are solved on a managed array through <see cref="EigenvaluesOnly"/>,
+    /// which pins the array and passes no marshaller, so for that route the size is only where
+    /// the switch to native memory sits; blocks above
     /// are routed through <see cref="MklDirect.EigenvaluesOnlyNative"/> on a
     /// <see cref="NativeMemory.AllocZeroed(nuint)"/>-backed buffer, which also auto-selects
     /// ILP64 when n &gt; 46 340 (n² &gt; <c>int.MaxValue</c>; first reached at N = 10, whose
@@ -221,8 +225,8 @@ public sealed class LiouvillianBlockSpectrum : Claim
     ///
     /// <para>For each <see cref="JointPopcountSectorBuilder.SectorRange"/> (p_c, p_r, offset, size):
     /// extract the size×size sub-block from L at the permuted (row, col) indices given by
-    /// <see cref="JointPopcountSectorBuilder.Decomposition.Permutation"/>; run MathNet's
-    /// <c>Matrix&lt;Complex&gt;.Evd()</c>; append its <c>EigenValues</c> to the result.</para>
+    /// <see cref="JointPopcountSectorBuilder.Decomposition.Permutation"/>; take its eigenvalues
+    /// (<see cref="EigenvaluesOnly"/>); append them to the result.</para>
     ///
     /// <para>Block extraction is done index-by-index rather than via a full permutation of L,
     /// which avoids materialising the permuted 4^N × 4^N matrix.</para></summary>
@@ -262,10 +266,11 @@ public sealed class LiouvillianBlockSpectrum : Claim
         }
 
         // BLAS-oversubscription strategy (c): cap outer parallelism at ~ProcessorCount/4 to
-        // leave headroom for MKL's internal threading on the larger Evd calls. Empirically
-        // good balance on 24-core; the few largest sectors keep their MKL parallelism while
-        // many small sectors run concurrently. Larger outer DOP would oversubscribe (outer ×
-        // MKL threads = ProcessorCount × ProcessorCount); smaller would leave cores idle.
+        // leave headroom for the LAPACK's own threads on the larger eigensolves. Tuned on a
+        // 24-core machine when the blocks went through MKL's Evd; they now go through
+        // EigenvaluesOnly, which on this machine resolves to OpenBLAS (set to ProcessorCount
+        // threads per call), and the balance has not been re-tuned for it. Larger outer DOP
+        // oversubscribes (outer × LAPACK threads); smaller leaves cores idle.
         int outerDop = Math.Max(1, Environment.ProcessorCount / 4);
         var po = new ParallelOptions { MaxDegreeOfParallelism = outerDop };
 
@@ -286,7 +291,7 @@ public sealed class LiouvillianBlockSpectrum : Claim
                         block[r, c] = L[rowFlat, colFlat];
                     }
                 }
-                var blockEigs = block.Evd().EigenValues;
+                var blockEigs = EigenvaluesOnly(block);
                 int write = writeOffsets[sIdx];
                 for (int i = 0; i < size; i++)
                     spectrum[write + i] = blockEigs[i];
@@ -305,8 +310,8 @@ public sealed class LiouvillianBlockSpectrum : Claim
     /// .NET 2 GB array-size limit at N=7+).
     ///
     /// <para>Eigensolver selection is automatic by block size: blocks at or below
-    /// <see cref="Lp64ComplexCeiling"/> (11 585² ≈ 2 GB Complex matrix) go through MathNet's
-    /// well-tested managed wrapper; blocks above the ceiling route through
+    /// <see cref="Lp64ComplexCeiling"/> (11 585² ≈ 2 GB Complex matrix) are solved on a managed
+    /// array through <see cref="EigenvaluesOnly"/>; blocks above the ceiling route through
     /// <see cref="MklDirect.EigenvaluesOnlyNative"/> on a
     /// <see cref="NativeMemory.AllocZeroed(nuint)"/>-backed column-major buffer. The bridge
     /// unlocks N ≥ 9 where the largest joint-popcount sector exceeds the LP64 marshaller's
@@ -480,8 +485,9 @@ public sealed class LiouvillianBlockSpectrum : Claim
         var (primarySectorIndices, followerToPrimary) =
             PartitionSectors(H, N, decomp.SectorRanges, pairing);
 
-        // BLAS-oversubscription strategy (c): outer DOP ≈ ProcessorCount/4 leaves room for
-        // MKL inside the largest sectors' Evd. See ComputeSpectrum for the rationale.
+        // BLAS-oversubscription strategy (c): outer DOP ≈ ProcessorCount/4 leaves room for the
+        // LAPACK's own threads inside the largest sectors' eigensolves (tuned on MKL's Evd, not
+        // re-tuned for OpenBLAS). See ComputeSpectrum for the rationale.
         //
         // EigenPath.MklDirectNative serialises (DOP=1) because each block holds its whole
         // NativeMemory buffer while LAPACK runs: N = 9's four largest blocks hold about 4 GB
@@ -558,10 +564,10 @@ public sealed class LiouvillianBlockSpectrum : Claim
         return spectrum;
     }
 
-    /// <summary>Per-block eigensolver dispatch. <see cref="EigenPath.Auto"/> picks MathNet for
-    /// blocks at or below <see cref="Lp64ComplexCeiling"/> (well-tested wrapper, MKL multi-
-    /// threaded BLAS-3) and MklDirect + NativeMemory + ILP64-aware for blocks above (bypasses
-    /// the LP64 2 GB marshaller cap). Explicit overrides serve the parity-witness test only.
+    /// <summary>Per-block eigensolver dispatch. <see cref="EigenPath.Auto"/> solves blocks at or
+    /// below <see cref="Lp64ComplexCeiling"/> with <see cref="EigenvaluesOnly"/> on a managed
+    /// array and blocks above with MklDirect + NativeMemory + ILP64-aware LAPACK (the native
+    /// buffer for blocks past the LP64 2 GB array limit). Explicit overrides serve the tests.
     ///
     /// <para>The MklDirect path allocates a single native column-major Complex buffer per
     /// block, calls <see cref="MklDirect.EigenvaluesOnlyNative"/> which automatically routes
@@ -576,22 +582,25 @@ public sealed class LiouvillianBlockSpectrum : Claim
         {
             EigenPath.MathNet => false,
             EigenPath.MklDirectNative => true,
-            // Auto: route by block size against the LP64 ceiling. The decisive cutoff comes
-            // from the LP64 MathNet MklLinearAlgebraProvider.EigenDecomp marshaller cap; any
-            // block of size > 11 585 would throw "Array size exceeds addressing limitations"
-            // out of MngdNativeArrayMarshaler.ConvertSpaceToNative if routed via MathNet.
+            // Auto: route by block size against the LP64 ceiling. The cutoff comes from MathNet's
+            // marshalling of a managed block (any block of size > 11 585 threw "Array size exceeds
+            // addressing limitations" out of MngdNativeArrayMarshaler.ConvertSpaceToNative); above
+            // it the block is built in native memory.
             _ => size > Lp64ComplexCeiling,
         };
 
         if (!useNative)
         {
-            // MathNet path: identical to the pre-bridge behaviour, exercised at every block
-            // size up through N=8 in the SLOW_N8 dogfood. Bit-exact lineage preserved.
             var block = PerBlockLiouvillianBuilder.BuildBlockZ(H, gammaPerSite, flatIndices);
-            var blockEigs = block.Evd().EigenValues;
-            var arr = new Complex[size];
-            for (int i = 0; i < size; i++) arr[i] = blockEigs[i];
-            return arr;
+            if (path == EigenPath.MathNet)
+            {
+                // MathNet's Evd(), eigenvectors included: kept for the parity witness only.
+                var mathNetEigs = block.Evd().EigenValues;
+                var arr = new Complex[size];
+                for (int i = 0; i < size; i++) arr[i] = mathNetEigs[i];
+                return arr;
+            }
+            return EigenvaluesOnly(block);
         }
 
         // MklDirect + NativeMemory + ILP64-aware path: the bridge that unlocks N ≥ 9.
@@ -609,6 +618,26 @@ public sealed class LiouvillianBlockSpectrum : Claim
         {
             NativeMemory.Free((void*)ptr);
         }
+    }
+
+    /// <summary>Eigenvalues of a dense block without its eigenvectors: zgeev with jobvl = jobvr = 'N'
+    /// through <see cref="MklDirect.EigenvaluesOnlyRaw"/>, on a column-major copy of the block
+    /// (zgeev overwrites its input). MathNet's <c>Evd()</c> also computes the eigenvectors, which
+    /// no caller of the block path reads. LP64: the block must fit a managed array, n ≤ 46 340.
+    ///
+    /// <para>MklDirect's zgeev chain tries MathNet's MKL library first, which does not export
+    /// zgeev_, so on this machine the call resolves to OpenBLAS: the switch from <c>Evd()</c>
+    /// changed the library and dropped the eigenvectors at once. One timed run
+    /// (<c>BlockSpectrumEigenvaluesOnlyTests.SLOW_N8_EigenvaluesOnlyAgainstEvd_Timed</c>): the
+    /// whole N = 8 per-block spectrum in 74 s this way against 111 s through <c>Evd()</c>.</para></summary>
+    public static Complex[] EigenvaluesOnly(ComplexMatrix block)
+    {
+        if (block is null) throw new ArgumentNullException(nameof(block));
+        if (block.RowCount != block.ColumnCount)
+            throw new ArgumentException($"block must be square, got {block.RowCount}×{block.ColumnCount}.", nameof(block));
+        int n = block.RowCount;
+        if (n == 0) return Array.Empty<Complex>();
+        return MklDirect.EigenvaluesOnlyRaw(block.ToColumnMajorArray(), n);
     }
 
     public override string DisplayName =>

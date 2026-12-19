@@ -219,7 +219,7 @@ public sealed class F71MirrorBlockRefinement : Claim
             // (liouvilleDim × sub.Size) slice of refined.BasisChange starting at column sub.Offset.
             var qSub = refined.BasisChange.SubMatrix(0, liouvilleDim, sub.Offset, sub.Size);
             var block = qSub.Transpose() * L * qSub;
-            var blockEigs = block.Evd().EigenValues;
+            var blockEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(block);
             for (int i = 0; i < sub.Size; i++)
                 spectrum[write++] = blockEigs[i];
         }
@@ -433,14 +433,14 @@ public sealed class F71MirrorBlockRefinement : Claim
                 if (evenSize > 0)
                 {
                     var evenBlock = rotated.SubMatrix(0, evenSize, 0, evenSize);
-                    var evenEigs = evenBlock.Evd().EigenValues;
+                    var evenEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(evenBlock);
                     evenArr = new Complex[evenSize];
                     for (int i = 0; i < evenSize; i++) evenArr[i] = evenEigs[i];
                 }
                 if (oddSize > 0)
                 {
                     var oddBlock = rotated.SubMatrix(evenSize, oddSize, evenSize, oddSize);
-                    var oddEigs = oddBlock.Evd().EigenValues;
+                    var oddEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(oddBlock);
                     oddArr = new Complex[oddSize];
                     for (int i = 0; i < oddSize; i++) oddArr[i] = oddEigs[i];
                 }

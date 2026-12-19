@@ -313,7 +313,7 @@ public static class BlockSpectrumCommand
                     if (evenSize > 0)
                     {
                         var evenBlock = rotated.SubMatrix(0, evenSize, 0, evenSize);
-                        var evenEigs = evenBlock.Evd().EigenValues;
+                        var evenEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(evenBlock);
                         evenArr = new Complex[evenSize];
                         for (int i = 0; i < evenSize; i++) evenArr[i] = evenEigs[i];
                         timingBag.Add((evenSize, perBlock.Elapsed.TotalMilliseconds));
@@ -322,7 +322,7 @@ public static class BlockSpectrumCommand
                     if (oddSize > 0)
                     {
                         var oddBlock = rotated.SubMatrix(evenSize, oddSize, evenSize, oddSize);
-                        var oddEigs = oddBlock.Evd().EigenValues;
+                        var oddEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(oddBlock);
                         oddArr = new Complex[oddSize];
                         for (int i = 0; i < oddSize; i++) oddArr[i] = oddEigs[i];
                         timingBag.Add((oddSize, perBlock.Elapsed.TotalMilliseconds));
@@ -360,7 +360,7 @@ public static class BlockSpectrumCommand
                     var flatIndices = new int[size];
                     for (int k = 0; k < size; k++) flatIndices[k] = baseDecomp.Permutation[sector.Offset + k];
                     var block = PerBlockLiouvillianBuilder.BuildBlockZ(H, gammaPerSite, flatIndices);
-                    var blockEigs = block.Evd().EigenValues;
+                    var blockEigs = LiouvillianBlockSpectrum.EigenvaluesOnly(block);
                     perBlock.Stop();
                     var arr = new Complex[size];
                     for (int i = 0; i < size; i++) arr[i] = blockEigs[i];

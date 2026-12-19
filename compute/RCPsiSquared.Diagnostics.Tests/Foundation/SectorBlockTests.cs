@@ -55,8 +55,8 @@ public class SectorBlockTests
 }
 
 /// <summary>Small eigenvalue helpers for the block-spectrum tests: MathNet dense EVD to a
-/// flat <see cref="Complex"/>[] (works for the non-Hermitian Liouvillian, mirroring the
-/// trusted <c>block.Evd().EigenValues</c> path in <c>LiouvillianSectorSweep</c>), plus a
+/// flat <see cref="Complex"/>[] (works for the non-Hermitian Liouvillian; an independent route
+/// beside the eigenvalues-only zgeev that <c>LiouvillianSectorSweep</c> now uses), plus a
 /// greedy nearest-neighbour-with-removal multiset comparison robust to near-degeneracy.</summary>
 internal static class EigCommon
 {
