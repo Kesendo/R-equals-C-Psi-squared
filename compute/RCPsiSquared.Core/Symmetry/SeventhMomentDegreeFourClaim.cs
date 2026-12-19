@@ -668,12 +668,9 @@ public sealed class SeventhMomentDegreeFourClaim : Claim
                          "closed (HopFreeTrace), even in each height, and its part of top degree k = ⌊m/2⌋ in the arrows is T(m, k), zero at " +
                          "m ≡ 1, 2 mod 4 (HopFreeArrowTop); at m = 7 that is the form without hops, each constant read off one Taylor coefficient of a product of cosh's");
             yield return new InspectableNode("what this does not say",
-                summary: "on the triangle's edges, with the terms sorted by the circle's two sides (PROOF_TOUCH_RULE_EDGES §6): why on the edge l–k, " +
-                         "with one hop on one side and four on the other, the terms other than the transport proof's word with φ₂ give +2 in " +
-                         "Theorem B's weights above what the touches add to, beside that word's −4; Theorem B's quadratic form in the Δ on the " +
-                         "edges read in words, its values being the transport proof's; why the hopping fractions, sorted by the hops on each side, " +
-                         "add by the touches on an edge through j with one hop against four and on the edge l–k with two against three; and the " +
-                         "letters there; " +
+                summary: "on the triangle's edges, with the terms sorted by the circle's two sides (PROOF_TOUCH_RULE_EDGES §6): Theorem B's " +
+                         "quadratic form in the Δ on the " +
+                         "edges read in words, its values being the transport proof's; and the letters there; " +
                          "with a field, dephasing or a bond that does not conserve the excitation number the whole seventh trace is not the two " +
                          "closed forms (a Z field leaves the parts of degree four and six, Theorem 4 (b), and adds parts of odd degree). " +
                          "Whether the spectrum pairs is the equal triangle's claim (EqualTrianglePairingClaim) and open on every other triangle");

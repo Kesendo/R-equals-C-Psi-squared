@@ -60,6 +60,8 @@ triangle 0 -> 1 -> 2 -> 0 with t_ab the hop a -> b.
       side; the transport proof's 1/3 as a factor per end failing exactly where both
       ends of a ZZ lie on a side's walk; the hops' fractions additive in the touches except the edge l-k with one hop
       against four, whose terms with the bond's opposite hop alone are the transport proof's word phi_2
+      and whose other terms exceed the touch count by the joint term of the two ends' signs, read with the
+      amplitude's operators and the ends' arcs
   (V) each integer constant above, moved by one, is noticed by a row
 
 Run: python simulations/seventh_moment_degree_four.py [seed]
@@ -1647,6 +1649,202 @@ def circle_edge_rows(seed):
           f"{phi_read[0]}")
 
 
+def plus_two_rows():
+    """(O) the edge l-k's +2 (docs/proofs/PROOF_TOUCH_RULE_EDGES.md section 2): the transport proof's amplitude at order
+    four read with its operators, the two ends' arcs integrated exactly, and the joint term of their signs."""
+    # polynomials in two variables as {(i, j): Fraction}
+    def padd(a, b):
+        out = dict(a)
+        for kk, vv in b.items():
+            out[kk] = out.get(kk, Fraction(0)) + vv
+        return {kk: vv for kk, vv in out.items() if vv != 0}
+
+    def pscale(a, c):
+        return {kk: vv * c for kk, vv in a.items() if vv * c != 0}
+
+    def pmul(a, b):
+        out = {}
+        for (i1, j1), c1 in a.items():
+            for (i2, j2), c2 in b.items():
+                kk = (i1 + i2, j1 + j2)
+                out[kk] = out.get(kk, Fraction(0)) + c1 * c2
+        return {kk: vv for kk, vv in out.items() if vv != 0}
+
+    def peval(a, xv, yv):
+        return sum((c * xv ** i * yv ** j for (i, j), c in a.items()), Fraction(0))
+
+    X1, Y1, ONE = {(1, 0): Fraction(1)}, {(0, 1): Fraction(1)}, {(0, 0): Fraction(1)}
+
+    def ppow(a, n):
+        out = ONE
+        for _ in range(n):
+            out = pmul(out, a)
+        return out
+    phi1 = padd(pscale(padd(ppow(X1, 4), ppow(Y1, 4)), Fraction(1, 6)),
+                pscale(padd(pmul(ppow(X1, 3), Y1), pmul(X1, ppow(Y1, 3))), Fraction(1, 2)))
+    phi2 = padd(padd(pscale(padd(ppow(X1, 4), ppow(Y1, 4)), Fraction(1, 12)),
+                     pscale(padd(pmul(ppow(X1, 3), Y1), pmul(X1, ppow(Y1, 3))), Fraction(1, 6))),
+                pscale(pmul(ppow(X1, 2), ppow(Y1, 2)), Fraction(1, 2)))
+
+    # (1) the operators: three sites, l = 0, k = 1, j = 2, a site's state 1 = excited, the hop a -> b lowers a, raises b
+    n3 = 3
+    i2 = np.eye(2, dtype=np.int64)
+    sp_ = np.array([[0, 0], [1, 0]], dtype=np.int64)
+    sm_ = sp_.T.copy()
+
+    def site(op, i):
+        m = np.array([[1]], dtype=np.int64)
+        for s_ in range(n3):
+            m = np.kron(m, op if s_ == i else i2)
+        return m
+
+    def hop(a, b):
+        return site(sp_, b) @ site(sm_, a)
+    l, k, j = 0, 1, 2
+
+    def amplitude(hops):
+        """the coefficient of the product of the hops in sum_(p+q=4) Tr(s+_l H^p s-_k H^q) x^p y^q/(p! q!)."""
+        out = {}
+        for pp in range(len(hops) + 1):
+            tot = 0
+            for perm in itertools.permutations(range(len(hops))):
+                m = site(sp_, l)
+                for i in perm[:pp]:
+                    m = m @ hops[i]
+                m = m @ site(sm_, k)
+                for i in perm[pp:]:
+                    m = m @ hops[i]
+                tot += int(np.trace(m))
+            if tot:
+                out[(pp, len(hops) - pp)] = Fraction(tot, math.factorial(pp) * math.factorial(len(hops) - pp))
+        return out
+    op_ok = amplitude([hop(l, j), hop(j, k), hop(l, k), hop(k, l)]) == phi1                # kappa/2 = 1 at N = 3
+    op_ok &= amplitude([hop(l, k), hop(l, k), hop(k, j), hop(j, l)]) == pscale(phi2, 2)    # two equal hops: each word twice
+
+    # (2) the arcs: E over u, v of l0 * ly, integrated exactly region by region at rational y
+    def integ_u(poly_uv, lo, hi):
+        """integrate a polynomial in (u, v) over u from lo to hi, each a Fraction or the string 'v'; a polynomial in v."""
+        out = {}
+        for (iu, iv), c in poly_uv.items():
+            for bound, sgn in ((hi, 1), (lo, -1)):
+                c2 = sgn * c / (iu + 1)
+                if bound == "v":
+                    kk = (0, iv + iu + 1)
+                    out[kk] = out.get(kk, Fraction(0)) + c2
+                else:
+                    kk = (0, iv)
+                    out[kk] = out.get(kk, Fraction(0)) + c2 * Fraction(bound) ** (iu + 1)
+        return out
+
+    def integ_v(poly_v, lo, hi):
+        return sum((c * (Fraction(hi) ** (iv + 1) - Fraction(lo) ** (iv + 1)) / (iv + 1) for (_, iv), c in poly_v.items()),
+                   Fraction(0))
+
+    U, V = {(1, 0): Fraction(1)}, {(0, 1): Fraction(1)}
+
+    def arcs(yv):
+        total = Fraction(0)
+        for vin in "AB":                  # A: v in (0, y); B: v in (y, 1)
+            for uin in "AB":
+                for order in (("u<v", "v<u") if uin == vin else ("-",)):
+                    lo_v, hi_v = (0, yv) if vin == "A" else (yv, 1)
+                    lo_u, hi_u = (0, yv) if uin == "A" else (yv, 1)
+                    u_lt_v = order == "u<v" if order != "-" else (uin == "A" and vin == "B")
+                    l0 = padd(ONE, pscale(V, -1)) if u_lt_v else V
+                    fwd = padd(V, {(0, 0): -Fraction(yv)} if vin == "B" else {(0, 0): 1 - Fraction(yv)})
+                    u_on_y = (uin == "B" and u_lt_v) if vin == "B" else (uin == "B" or u_lt_v)
+                    ly = padd(ONE, pscale(fwd, -1)) if u_on_y else fwd
+                    integrand = pmul(l0, ly)
+                    if order == "u<v":
+                        inner = integ_u(integrand, lo_u, "v")
+                    elif order == "v<u":
+                        inner = integ_u(integrand, "v", hi_u)
+                    else:
+                        inner = integ_u(integrand, lo_u, hi_u)
+                    total += integ_v(inner, lo_v, hi_v)
+        return total
+    ys = [Fraction(1, 7), Fraction(1, 3), Fraction(1, 2), Fraction(5, 6), Fraction(2, 9)]
+    arc_ok = all(arcs(yv) == peval(phi1, 1 - yv, yv) == ((1 + 2 * yv) * (1 - yv) ** 3 + (3 - 2 * yv) * yv ** 3) / 6
+                 for yv in ys)
+
+    # (3) the joint term of the signs: <theta_l theta_k> = 4 phi_1 - 1/3 = (x - y)^2 (1 + 2xy)/3, its integral 2/15, the +2
+    joint = padd(pscale(phi1, 4), {(0, 0): -Fraction(1, 3)})
+    xmy = padd(X1, pscale(Y1, -1))
+    form = pscale(pmul(pmul(xmy, xmy), padd(ONE, pscale(pmul(X1, Y1), 2))), Fraction(1, 3))
+    joint_ok = all(peval(joint, 1 - yv, yv) == peval(form, 1 - yv, yv) for yv in ys + [Fraction(0), Fraction(1)])
+    integral = sum((c * Fraction(math.factorial(i) * math.factorial(jj), math.factorial(i + jj + 1))
+                    for (i, jj), c in joint.items()), Fraction(0))        # int_0^1 x^i y^j dy, x = 1 - y
+    joint_ok &= integral == Fraction(2, 15) and integral / 8 * 120 == 2
+    # controls: the mean of phi_1 over y is not the 1/9 of two independent ends; the additive 1/12 only at y = 1/2
+    def pint(a):
+        return sum((c * Fraction(math.factorial(i) * math.factorial(jj), math.factorial(i + jj + 1))
+                    for (i, jj), c in a.items()), Fraction(0))
+    ctrl = pint(phi1) == Fraction(7, 60)
+    ctrl &= [yv for yv in ys if peval(phi1, 1 - yv, yv) == Fraction(1, 12)] == [Fraction(1, 2)]
+    ctrl &= pint(joint) - Fraction(1, 9) == Fraction(1, 45)      # what the shared hops add to two independent ends
+
+    # (4) counting the orders of the labelled hops and the two marks on the circle, a word of q hops on the arc y and p
+    # on the arc x weighing x^p y^q/(p! q!): each end alternates with chance 1/3, and both with phi_1 here, 1/6 on an
+    # edge through j (one hop against four) and (x^3 + y^3)/3 on the edge l-k with two hops against three
+    def orders(hops, ends):
+        n = len(hops)
+        res = {e: {} for e in ends}
+        for perm in itertools.permutations(range(n)):
+            for q in range(n + 1):
+                seq = [(l, +1)] + [h for i in perm[:q] for h in ((hops[i][0], -1), (hops[i][1], +1))] + [(k, -1)] \
+                      + [h for i in perm[q:] for h in ((hops[i][0], -1), (hops[i][1], +1))]
+                ev = {}
+                for s_, sg in seq:
+                    ev.setdefault(s_, []).append(sg)
+                alt = {s_: all(e[i] != e[(i + 1) % len(e)] for i in range(len(e))) for s_, e in ev.items()}
+                w = Fraction(1, math.factorial(q) * math.factorial(n - q))
+                for e in ends:
+                    if all(alt[s_] for s_ in e):
+                        res[e][(n - q, q)] = res[e].get((n - q, q), Fraction(0)) + w
+        return res
+    def at_every_y(a, b):
+        return all(peval(a, 1 - yv, yv) == peval(b, 1 - yv, yv) for yv in ys + [Fraction(0), Fraction(1), Fraction(3, 11)])
+    third = {(0, 0): Fraction(1, 3)}
+    cube = pscale(padd(ppow(X1, 3), ppow(Y1, 3)), Fraction(1, 3))
+    cases = [([(l, j), (j, k), (l, k), (k, l)], (l, k), phi1, 1, form),                       # l-k, one against four
+             ([(l, j), (j, k), (l, j), (j, l)], (l, j), {(0, 0): Fraction(1, 6)}, 2, third),    # l-j: l->j twice
+             ([(l, j), (j, k), (j, k), (k, j)], (j, k), {(0, 0): Fraction(1, 6)}, 2, third),    # j-k: j->k twice
+             ([(l, k), (l, k), (k, l)], (l, k), cube, 2, pmul(xmy, xmy))]                        # l-k, two against three
+    ord_ok = True
+    for hops_, (e1, e2), both, twice, jt in cases:
+        r = orders(hops_, [(e1,), (e2,), (e1, e2)])
+        ord_ok &= at_every_y(r[(e1,)], third) and at_every_y(r[(e2,)], third) and at_every_y(r[(e1, e2)], both)
+        jterm = padd(pscale(r[(e1, e2)], 4), {(0, 0): -Fraction(1, 3)})
+        ord_ok &= at_every_y(jterm, jt)
+        if twice == 1:       # control: the two ends of the edge l-k are not independent
+            ctrl &= not at_every_y(r[(e1, e2)], pmul(r[(e1,)], r[(e2,)]))
+        # the value per the bond off the triangle's 1/8: (1 - 1/3 - 1/3 + joint)/(times the hop stands twice); the touch
+        # count 1/3 at every y where the hop stands twice on its side and the joint term is 1/3, after the integral where
+        # it is (x - y)^2, and short of the joint term itself where nothing stands twice
+        val = pscale(padd(third, jterm), Fraction(1, twice))
+        if twice == 2 and jt is third:
+            ord_ok &= at_every_y(val, third)
+        elif twice == 2:
+            ord_ok &= pint(val) == Fraction(1, 3) and not at_every_y(val, third)
+        else:
+            ord_ok &= pint(val) - Fraction(1, 3) == Fraction(2, 15)
+    check("(O) the triangle's edges, the +2 on the edge l-k: the transport proof's amplitude at order four, read with its "
+          "operators on three sites, gives the detour with the bond l-k walked there and back as kappa/2 * phi_1 and the "
+          "word with the direct hop twice as kappa/2 * phi_2 (each of its words counted twice), at every y; the mean over "
+          "the bond's two hops of the product of the two ends' arcs (each the length between its mark and the back hop, "
+          "away from the forward hop), integrated exactly region by region at five rational y, is phi_1 and "
+          "[(1 + 2y)x^3 + (1 + 2x)y^3]/6; the joint term of the two ends' signs, 4 phi_1 - 1/3, is (x - y)^2 (1 + 2xy)/3 "
+          "with integral 2/15, which times the off bond's 1/8 is 2 in 120ths, of it 1/9 what two independent ends give and "
+          "1/45 the shared hops; counting the orders of the hops on the circle, each end alternates with chance 1/3 and "
+          "both with phi_1 here, 1/6 on the edges through j (one hop against four) and (x^3 + y^3)/3 on the edge l-k with "
+          "two against three, joint terms (x - y)^2 (1 + 2xy)/3, 1/3 and (x - y)^2, the halving for the hop that stands "
+          "twice giving back the touch count at every y and after the integral, and nothing halving here; controls: the "
+          "two ends of the edge l-k are not independent (their joint chance is not the product of theirs), and the "
+          "additive 1/12 is phi_1 only at y = 1/2",
+          op_ok and arc_ok and joint_ok and ctrl and ord_ok,
+          f"operators {op_ok}, arcs {arc_ok}, joint {joint_ok}, controls {ctrl}, orders {ord_ok}")
+
+
 def main():
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     rnd = random.Random(seed)
@@ -2314,6 +2512,7 @@ def main():
 
     circle_rows(seed)
     circle_edge_rows(seed)
+    plus_two_rows()
 
     # (V) every constant moved by one is noticed
     unnoticed = []
