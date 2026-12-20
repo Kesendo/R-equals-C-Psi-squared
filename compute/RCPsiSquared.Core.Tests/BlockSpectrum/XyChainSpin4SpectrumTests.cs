@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 using RCPsiSquared.Core.BlockSpectrum;
+using RCPsiSquared.Core.BlockSpectrum.Prosen;
 using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Pauli;
 using RCPsiSquared.Core.Tests.TestHelpers;
@@ -13,9 +14,12 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 
 /// <summary>The XY chain's spectrum one component of its two SU(2)s at a time
-/// (<see cref="XyChainSpin4Spectrum"/>) against the per-block eigensolve of the same L. Generic
-/// inputs: per-bond hops and per-site rates that are not uniform and not mirror-symmetric, so no
-/// symmetry beyond the two ladders can make it pass.
+/// (<see cref="XyChainSpin4Spectrum"/>) against the per-block eigensolve of the same L, and, up to
+/// N = 12, its single-height components (2j_η + 2j_spin = N), which hold the one-sided blocks,
+/// against free fermions (<see cref="SingleHeightComponents_AreFreeFermions"/>). The per-block
+/// comparisons take generic inputs, per-bond hops and per-site rates that are not uniform and not
+/// mirror-symmetric, so no symmetry beyond the two ladders can make them pass, except where a test
+/// names mirror-symmetric or uniform ones.
 ///
 /// <para><b>Tolerances.</b> Both routes solve matrices that an orthogonal change of basis carries
 /// into each other, so they differ by the eigensolver's rounding: about ε·‖L‖ times the condition
@@ -25,7 +29,8 @@ namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 /// <see cref="SpectralLaw_HoldsAcrossFourDecadesOfTheCoupling"/> reads the same law with the hops
 /// scaled by Q = 0.01 to 100. The basis checks split by unit: orthonormality is dimensionless and gates at 100·ε; the
 /// invariance residual and the assembled matrix against Cᵀ·L·C carry the units of L and gate at
-/// 100·ε·S.</para></summary>
+/// 100·ε·S. The free-fermion gates scale by the matrices they solve instead (S_k, in their summary),
+/// since S needs every block.</para></summary>
 public class XyChainSpin4SpectrumTests
 {
     private const double Eps = 2.220446049250313e-16;
@@ -64,6 +69,15 @@ public class XyChainSpin4SpectrumTests
     {
         double law = 100.0 * Eps * scale;
         Assert.Equal(expected.Count, actual.Count);
+        double worst = GreedyWorst(actual, expected);
+        _out.WriteLine($"{context}: deviation {worst:G3}, law {law:G3} ({worst / law:P1} of it)");
+        Assert.True(worst < law, $"[{context}] greedy nearest-neighbour deviation {worst:G3} ≥ law {law:G3}");
+        return worst;
+    }
+
+    /// <summary>The worst distance of the greedy nearest-neighbour matching, two lists of one length.</summary>
+    private static double GreedyWorst(IReadOnlyList<Complex> actual, IReadOnlyList<Complex> expected)
+    {
         double worst = 0;
         var taken = new bool[expected.Count];
         foreach (var x in actual)
@@ -74,8 +88,6 @@ public class XyChainSpin4SpectrumTests
             taken[best] = true;
             worst = Math.Max(worst, dist);
         }
-        _out.WriteLine($"{context}: deviation {worst:G3}, law {law:G3} ({worst / law:P1} of it)");
-        Assert.True(worst < law, $"[{context}] greedy nearest-neighbour deviation {worst:G3} ≥ law {law:G3}");
         return worst;
     }
 
@@ -473,6 +485,242 @@ public class XyChainSpin4SpectrumTests
             Assert.Equal(r.Route, c.Route);
             Assert.True(r.Eigenvalues.SequenceEqual(c.Eigenvalues), $"({c.TwoJEta}/2, {c.TwoJSpin}/2): the callback saw other eigenvalues");
         }
+    }
+
+    // ------------------------------------------------------------------ the single-height components
+
+    /// <summary>The two arms of the single-height gate: uniform hops and rates (J = 0.9 on every bond,
+    /// γ = 0.13 on every site), where the typed closed form applies, or the class's generic ones.</summary>
+    private static (double[] Hops, double[] Rates) Arm(int N, bool uniform) => uniform
+        ? (Enumerable.Repeat(0.9, N - 1).ToArray(), Enumerable.Repeat(0.13, N).ToArray())
+        : (Hops(N), Rates(N));
+
+    /// <summary>The eigenvalues of the single-particle matrix m = −i·T − 2·diag(γ), T the hops on the
+    /// open chain.</summary>
+    private static Complex[] SingleParticleEigenvalues(double[] hops, double[] gammas)
+    {
+        int N = gammas.Length;
+        var m = new Complex[N * N];
+        for (int l = 0; l < N; l++) m[l * N + l] = -2.0 * gammas[l];
+        for (int b = 0; b < N - 1; b++) m[b * N + b + 1] = m[(b + 1) * N + b] = new Complex(0, -hops[b]);
+        return MklDirect.EigenvaluesOnlyRaw(m, N);
+    }
+
+    /// <summary>The sums of μ over the k-element index sets, one per set.</summary>
+    private static Complex[] SubsetSums(Complex[] mu, int k)
+    {
+        var sums = new List<Complex>();
+        for (int mask = 0; mask < 1 << mu.Length; mask++)
+        {
+            if (BitOperations.PopCount((uint)mask) != k) continue;
+            Complex s = Complex.Zero;
+            for (int i = 0; i < mu.Length; i++) if (((mask >> i) & 1) != 0) s += mu[i];
+            sums.Add(s);
+        }
+        return sums.ToArray();
+    }
+
+    /// <summary>The directed Hausdorff distance, max over x of the distance from x to the nearest y: a
+    /// lower bound on the worst distance of every one-to-one matching of the two lists.</summary>
+    private static double DirectedHausdorff(IReadOnlyList<Complex> actual, IReadOnlyList<Complex> expected) =>
+        actual.Max(x => expected.Min(y => (x - y).Magnitude));
+
+    private static unsafe Complex[] RealEigenvalues(double[] a, int n)
+    {
+        if (n == 0) return Array.Empty<Complex>();
+        var copy = (double[])a.Clone();
+        fixed (double* p = copy) return MklDirect.RealEigenvaluesOnlyNative((IntPtr)p, n);
+    }
+
+    /// <summary>A component's eigenvalues straight from its matrix, on the route ComputeComponents
+    /// takes by default (the reflected halves where hops and rates are mirror-symmetric and F151's
+    /// gauge commutes with the reflection, else the real form): the same fill and the same eigensolver,
+    /// without the rest of the spectrum. Beside them the Frobenius norm of what was solved.</summary>
+    private static (Complex[] Values, XyChainSpin4Spectrum.Route Route, double Norm) SolveOnItsRoute(
+        int N, int twoJEta, int twoJSpin, int dimension, double[] hops, double[] gammas)
+    {
+        if (XyChainSpin4Spectrum.IsMirrorSymmetric(hops, gammas) && XyChainSpin4Spectrum.GaugeCommutesWithReflection(N, twoJEta))
+        {
+            var (plus, np, minus, nm) = XyChainSpin4Spectrum.ReflectedHalvesColumnMajor(N, twoJEta, twoJSpin, hops, gammas);
+            return (RealEigenvalues(plus, np).Concat(RealEigenvalues(minus, nm)).ToArray(),
+                XyChainSpin4Spectrum.Route.RealReflected, Math.Sqrt(plus.Sum(x => x * x) + minus.Sum(x => x * x)));
+        }
+        var real = XyChainSpin4Spectrum.RealComponentMatrixColumnMajor(N, twoJEta, twoJSpin, hops, gammas);
+        return (RealEigenvalues(real, dimension), XyChainSpin4Spectrum.Route.Real, Math.Sqrt(real.Sum(x => x * x)));
+    }
+
+    /// <summary>Every single-height component at N solved on its route, beside what free fermions
+    /// give for it (the closed form on the uniform arm, the subset sums of m's eigenvalues on the
+    /// generic one) and the scale S_k of its law (<see cref="SingleHeightComponents_AreFreeFermions"/>).</summary>
+    private static List<(int K, int TwoJEta, Complex[] Values, XyChainSpin4Spectrum.Route Route, Complex[] Expected, double Scale)>
+        ReadSingleHeight(int N, double[] hops, double[] gammas, bool uniform)
+    {
+        var mu = SingleParticleEigenvalues(hops, gammas);
+        double mNorm = Math.Sqrt(4 * gammas.Sum(g => g * g) + 2 * hops.Sum(t => t * t));
+        var solved = new Dictionary<int, (int TwoJEta, Complex[] Values, XyChainSpin4Spectrum.Route Route, double Norm)>();
+        foreach (var c in XyChainSpin4Spectrum.Components(N).Where(c => c.TwoJEta + c.TwoJSpin == N))
+        {
+            var (values, route, norm) = SolveOnItsRoute(N, c.TwoJEta, c.TwoJSpin, c.Dimension, hops, gammas);
+            solved[c.TwoJSpin] = (c.TwoJEta, values, route, norm);
+        }
+        return solved.OrderByDescending(e => e.Key).Select(e =>
+        {
+            int k = e.Key;
+            var expected = uniform ? OneSidedSectorClosedForm.Build(N, k, hops[0], gammas[0]).Eigenvalues : SubsetSums(mu, k);
+            double scale = Math.Max(e.Value.Norm, solved[N - k].Norm) + N * mNorm;
+            return (k, e.Value.TwoJEta, e.Value.Values, e.Value.Route, expected, scale);
+        }).ToList();
+    }
+
+    private static long Choose(int n, int k)
+    {
+        long c = 1;
+        for (int i = 0; i < k; i++) c = c * (n - i) / (i + 1);
+        return c;
+    }
+
+    /// <summary>The single-height components (2j_η + 2j_spin = N) against free fermions, up to N
+    /// where the whole spectrum is out of the per-block route's reach.
+    ///
+    /// <para><b>Why they are free fermions.</b> Such a component, k = 2j_spin, meets the one-sided
+    /// block of the cells |x⟩⟨0|, x with k particles, in its whole dimension. Every such cell lights
+    /// exactly the k occupied sites of x, |1⟩⟨0| on each, the top spin weight k lit sites can carry, and
+    /// leaves the other N − k empty on both sides, the bottom η weight; so the block lies in the one
+    /// component ((N − k)/2, k/2), whose dimension C(N, k) it has. The component has one spectrum in
+    /// every block it meets, the solved highest-weight block included (class summary of
+    /// <see cref="XyChainSpin4Spectrum"/>): the ladders commute with L at any rates
+    /// (docs/proofs/PROOF_FROZEN_BAND_SO4.md, Lemmas 2.1 to 2.3) and carry the one-sided block one to
+    /// one into every block (p, q) whose window holds k (docs/proofs/PROOF_GREY_GLASS_LADDER_IMAGES.md
+    /// §3, a step that does not use the rates), and under equal light the images are F171's grey rooms
+    /// (GreyRoomLadderImagesClaim, in Diagnostics). On the cells |x⟩⟨0|, −i[H, ·] is −iH on the ket alone, since H kills the empty
+    /// bra, and the rate is −2·Σγ_l over the occupied sites of x, a single-particle potential. As
+    /// fermions, Jordan-Wigner hops between neighbours of an open chain carrying no sign, the block is
+    /// the operator that m = −i·T − 2·diag(γ), T the hops, induces on k particles, and its eigenvalues
+    /// are the sums of m's eigenvalues μ over the k-element index sets, with algebraic multiplicity
+    /// (triangularize m; no diagonalizability is needed): at uniform hops and rates the typed closed form
+    /// <see cref="OneSidedSectorClosedForm"/>, the subset sums of the rapidities −2γ − i·2J·cos(πq/(N + 1)),
+    /// q = 1..N; at k = 2 and every rate profile docs/proofs/PROOF_R90_FROZEN_DIVISOR.md §9.2, which
+    /// writes m recentred by the mean rate; at every k the same two facts. The k = 2 component under
+    /// equal light carries the frozen band at −4γ, the sums of the chiral pairs μ and −4γ − μ
+    /// (PROOF_FROZEN_BAND_SO4, the band in the component (N/2 − 1, 1)). At generic rates and 1 ≤ k ≤ N − 1 the component is not
+    /// of one price: the rate moves with the cell.</para>
+    ///
+    /// <para><b>The arms and the control.</b> The uniform inputs are mirror-symmetric, take the reflected
+    /// halves where F151's gauge commutes with the reflection and the real form where it does not, and
+    /// are compared with the closed form; the generic ones take the real form and are compared with the
+    /// subset sums. Uniform inputs cannot show a rate on the wrong site, so the control sits on the
+    /// generic arm: the subset sums built with the rate profile reversed against the hops, the mistake
+    /// the convention site l on bit N − 1 − l invites, must lie more than a thousand laws away
+    /// (directed Hausdorff distance, a lower bound on any matching) at every 1 ≤ k ≤ N − 1; at k = 0 and
+    /// k = N both sides are one number, 0 and −2σ. Where the whole spectrum is cheap (N ≤ 7) the
+    /// components also come through ComputeComponents, which reads the route choice and the fold (those
+    /// with k &lt; N/2 are read off their partners as −2σ − λ); beyond, the route asserted is this test's
+    /// own reading of that choice.</para>
+    ///
+    /// <para><b>What it does not read.</b> In the highest-weight block, ket full and bra with N − k
+    /// particles, every lit set of these components carries one configuration and one highest-weight
+    /// vector on each factor (asserted), so the S⁻S⁺ eigenvectors the other components are built from
+    /// never enter. With one column per lit set the ladders' ±1 gauge is a diagonal similarity, and so
+    /// are the signs of the hops and of i on the open chain, so the eigenvalues see none of them. The
+    /// gate reads the rates, the hops up to their signs, F151's parity up to a flip on every set at once
+    /// (wrong on some sets, it flips their rows of the real form, which is no similarity; wrong on all,
+    /// as counting the sites from 1 would make it, it is the other real gauge and harmless), the
+    /// reflection, the fold and the eigensolver.</para>
+    ///
+    /// <para><b>The law.</b> 100·ε·S_k per component, S_k = max(‖M_k‖_F, ‖M_(N−k)‖_F) + N·‖m‖_F: the
+    /// Frobenius norm of the matrix solved for the component or for its fold partner, whichever is
+    /// larger, since through ComputeComponents half of them come from the partner, and N·‖m‖_F for the
+    /// single-particle eigenvalues summed on the other side; the class's S needs every joint-popcount
+    /// block. The eigenvalue's condition number is 1 on the uniform arm, where the rate −2γk is one
+    /// number on the component and its matrix is normal, and is left to the factor 100 on the generic
+    /// arm, as in the class's law; <see cref="SingleHeightLaw_HoldsAcrossFourDecadesOfTheCoupling"/>
+    /// reads it.</para></summary>
+    [Theory]
+    [InlineData(6)]
+    [InlineData(7)]
+    [InlineData(11)]
+    [InlineData(12)]
+    public void SingleHeightComponents_AreFreeFermions(int N)
+    {
+        var labels = XyChainSpin4Spectrum.Components(N).Where(c => c.TwoJEta + c.TwoJSpin == N).ToList();
+        Assert.Equal(N + 1, labels.Count);
+        foreach (var c in labels)
+        {
+            int k = c.TwoJSpin;
+            Assert.Equal(Choose(N, k), (long)c.Dimension);
+            Assert.Equal((N - k + 1) * (k + 1), c.Multiplicity);
+            var layout = XyChainSpin4Spectrum.ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin);
+            Assert.Equal(Choose(N, k), (long)layout.Sets.Length);
+            Assert.All(layout.Sets, s => Assert.True(s.Spin.Configs.Length == 1 && s.Spin.Count == 1
+                && s.Eta.Configs.Length == 1 && s.Eta.Count == 1, $"N={N} k={k}: a lit set with more than one configuration"));
+        }
+        foreach (bool uniform in new[] { true, false })
+        {
+            var (hops, gammas) = Arm(N, uniform);
+            string arm = uniform ? "uniform" : "generic";
+            XyChainSpin4Spectrum.Route RouteOf(int solvedTwoJEta) =>
+                uniform && XyChainSpin4Spectrum.GaugeCommutesWithReflection(N, solvedTwoJEta)
+                    ? XyChainSpin4Spectrum.Route.RealReflected : XyChainSpin4Spectrum.Route.Real;
+            var components = ReadSingleHeight(N, hops, gammas, uniform);
+            foreach (var c in components)
+            {
+                Assert.Equal(RouteOf(c.TwoJEta), c.Route);
+                AssertSpectraAgree(c.Values, c.Expected, c.Scale, $"N={N} {arm} k={c.K} {c.Route}");
+            }
+            if (uniform) Assert.Contains(components, c => c.Route == XyChainSpin4Spectrum.Route.RealReflected);
+            if (N <= 7)
+            {
+                var byK = components.ToDictionary(c => c.K);
+                var whole = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, log: null)
+                    .Where(c => c.TwoJEta + c.TwoJSpin == N).ToList();
+                Assert.Equal(N + 1, whole.Count);
+                Assert.Contains(whole, c => c.FromFold);
+                foreach (var c in whole)
+                {
+                    Assert.Equal(RouteOf(c.FromFold ? c.TwoJSpin : c.TwoJEta), c.Route);
+                    AssertSpectraAgree(c.Eigenvalues, byK[c.TwoJSpin].Expected, byK[c.TwoJSpin].Scale,
+                        $"N={N} {arm} k={c.TwoJSpin} through ComputeComponents{(c.FromFold ? ", from the fold" : "")}");
+                }
+            }
+            if (!uniform)
+            {
+                var reversed = SingleParticleEigenvalues(hops, gammas.Reverse().ToArray());
+                double weakest = components.Where(c => c.K >= 1 && c.K <= N - 1)
+                    .Min(c => DirectedHausdorff(c.Values, SubsetSums(reversed, c.K)) / (100.0 * Eps * c.Scale));
+                _out.WriteLine($"N={N} control, the rates reversed against the hops: at every 1 ≤ k ≤ N − 1 at least {weakest:G3} laws away");
+                Assert.True(weakest > 1000, $"N={N}: the control lies only {weakest:G3} laws away");
+            }
+        }
+    }
+
+    /// <summary>The single-height gate's law read over four decades of the coupling, as
+    /// <see cref="SpectralLaw_HoldsAcrossFourDecadesOfTheCoupling"/> reads the class's: hops scaled by
+    /// Q = 0.01 to 100 at fixed rates, N = 8, every single-height component on its route against free
+    /// fermions. The rates set the floor of S_k, so it moves by a factor of about 250 while Q moves by
+    /// 10⁴ (printed). The deviation stays inside 100·ε·S_k at every Q, and the worst ratio to ε·S_k stays
+    /// within a factor 30 of itself, the allowance taken over from there; a deviation of fixed size
+    /// would move the ratio by about the factor S_k moves. The ratio's spread is printed.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SingleHeightLaw_HoldsAcrossFourDecadesOfTheCoupling(bool uniform)
+    {
+        const int N = 8;
+        var ratios = new List<double>();
+        var scales = new List<double>();
+        foreach (double Q in new[] { 0.01, 0.1, 1.0, 10.0, 100.0 })
+        {
+            var (hops0, gammas) = Arm(N, uniform);
+            var hops = hops0.Select(t => Q * t).ToArray();
+            var components = ReadSingleHeight(N, hops, gammas, uniform);
+            ratios.Add(components.Max(c => AssertSpectraAgree(c.Values, c.Expected, c.Scale,
+                $"N={N} {(uniform ? "uniform" : "generic")} Q={Q} k={c.K}") / (Eps * c.Scale)));
+            scales.Add(components.Max(c => c.Scale));
+        }
+        _out.WriteLine($"largest S_k: {string.Join(", ", scales.Select(s => s.ToString("G3")))}; it moves by {scales.Max() / scales.Min():G3}");
+        _out.WriteLine($"worst ratios to ε·S_k: {string.Join(", ", ratios.Select(r => r.ToString("G3")))}; spread {ratios.Max() / ratios.Min():G3}");
+        Assert.True(ratios.Min() > 0, "a deviation of exactly zero carries no law");
+        Assert.True(ratios.Max() <= 30 * ratios.Min(), $"the ratio to ε·S_k spreads by {ratios.Max() / ratios.Min():G3} > 30");
     }
 
     [Fact]
