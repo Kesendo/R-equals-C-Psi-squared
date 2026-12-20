@@ -42,7 +42,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// lit sets differing at one bond, and its entries are accumulated set by set from the hops of the
 /// basis vectors' configurations. On the complex route the dense component matrix goes to zgeev
 /// without eigenvectors (<see cref="MklDirect.EigenvaluesOnlyNative"/>, ILP64 above 46 340 rows); the
-/// real routes below use dgeev.</para>
+/// real routes below use dgeev, and the complex half zgeev again.</para>
 ///
 /// <para><b>The real form (F151).</b> On a coherence block the staggered sign 𝒟 = (−1)^(σ(a) + σ(b)),
 /// σ the sum of the occupied site indices, gives 𝒟·L·𝒟 = conj L for real nearest-neighbour hopping
@@ -68,8 +68,13 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// assembled straight from the raw hop blocks of the sets that own adapted columns, the full component
 /// never formed. F151's gauge commutes with R exactly when (p + q)(N − 1) is even, p + q = N + 2j_η in
 /// the highest-weight block: always at odd N, and at even N for 2j_η even. There the two halves are
-/// real and are solved apart; where it anticommutes this gauge does not make the halves real (it carries
-/// one onto the conjugate of the other), and the component takes the real form whole.</para>
+/// real and are solved apart, one after the other. Where it anticommutes, F151 closes the pair, the
+/// spectrum of one R-sector being the conjugate of the other's. Inside a component: the sum of a lit
+/// set's site indices and that of its mirror have opposite parities, so no lit set is palindromic and
+/// the halves have n/2 rows each; 𝒟, (−1) to that sum on every set (G², G the real form's gauge),
+/// gives 𝒟·L·𝒟 = conj L and anticommutes with R, so it carries the R = +1 half onto the R = −1 half
+/// with the conjugate: L₋ = s·conj(L₊)·s, s the sign of each pair's first set. The R = +1 half is then
+/// solved complex and without the gauge, and the other half's spectrum is its conjugate.</para>
 ///
 /// <para><b>The fold.</b> Complementing the bra, followed by complex conjugation, carries the
 /// component (j_η, j_spin) onto (j_spin, j_η) and L + σ onto −(L + σ), σ = Σγ (F142; the centre-line
@@ -83,8 +88,10 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 ///
 /// <para><b>Cost.</b> The largest component has 1 344 rows at N = 8, 13 860 at N = 10, 47 190 at
 /// N = 11 and 169 884 at N = 12, against the largest joint-popcount sectors 4 900, 63 504, 213 444 and
-/// 853 776; on mirror-symmetric inputs at odd N every component is solved as two real halves. A solve
-/// holds 16·n² bytes on the complex route, 8·n² on the real one and 8·(n₊² + n₋²) on the reflected one.
+/// 853 776; on mirror-symmetric inputs every component is solved as two real halves at odd N, and at
+/// even N those with 2j_η odd as one complex half and the others as two real halves. A solve
+/// holds 16·n² bytes on the complex route, 8·n² on the real one, 8·max(n₊², n₋²) on the reflected one and
+/// 16·(n/2)² on the complex half.
 /// Solves run largest first, Outer of them at a time with the cores shared out as on the block path
 /// (<see cref="BlockSolveParallelism"/>), and no more at once than fit a memory budget: by default seven
 /// tenths of the physical memory the runtime reports, which does not see what other processes hold. A
@@ -101,10 +108,11 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 public static class XyChainSpin4Spectrum
 {
     /// <summary>How a component is solved: on its complex matrix D − i·A; on the real matrix F151's
-    /// gauge makes of it (class summary, half the memory, the real eigensolver); or on the two real
+    /// gauge makes of it (class summary, half the memory, the real eigensolver); on the two real
     /// halves the site reflection splits it into, where hops and rates are mirror-symmetric and the
-    /// gauge commutes with the reflection.</summary>
-    public enum Route { Complex, Real, RealReflected }
+    /// gauge commutes with the reflection; or, where they are mirror-symmetric and the gauge
+    /// anticommutes with it, on one complex half, the other half's spectrum being its conjugate.</summary>
+    public enum Route { Complex, Real, RealReflected, ComplexHalf }
 
     /// <summary>One component of the two SU(2)s: twice its two spins, its dimension (rows of the
     /// matrix solved), its multiplicity in the whole spectrum, its eigenvalues, whether they were
@@ -114,9 +122,10 @@ public static class XyChainSpin4Spectrum
 
     /// <summary>Options of <see cref="ComputeComponents(IReadOnlyList{double}, IReadOnlyList{double}, Options)"/>:
     /// the memory budget (default seven tenths of physical memory), a route forced on every component
-    /// (default: the reflected halves where they apply, else the real form; a forced reflected route
-    /// also takes the real form where F151's gauge anticommutes with the reflection, and is refused
-    /// with an <see cref="ArgumentException"/> on inputs that are not mirror-symmetric), a log line per solve, and a
+    /// (default: on mirror-symmetric inputs the reflection's routes, else the real form; a forced
+    /// reflected route, RealReflected or ComplexHalf, takes the real halves where F151's gauge commutes
+    /// with the reflection and the complex half where it anticommutes, and is refused with an
+    /// <see cref="ArgumentException"/> on inputs that are not mirror-symmetric), a log line per solve, and a
     /// callback on every finished component and on its fold partner, called on the solving thread as
     /// soon as the solve ends, so a long run can keep what it has.</summary>
     public sealed record Options(long? MemoryBudgetBytes = null, Route? ForceRoute = null,
@@ -196,8 +205,8 @@ public static class XyChainSpin4Spectrum
         MathNetSetup.EnsureInitialized();
         double sigma = gammaPerSite.Sum();
         bool mirror = IsMirrorSymmetric(hops, gammaPerSite);
-        if (options.ForceRoute == Route.RealReflected && !mirror)
-            throw new ArgumentException("the reflected route needs mirror-symmetric hops and rates, compared with ==.", nameof(options));
+        if ((options.ForceRoute is Route.RealReflected or Route.ComplexHalf) && !mirror)
+            throw new ArgumentException("the reflected routes need mirror-symmetric hops and rates, compared with ==.", nameof(options));
         var labels = Components(N);
         var byLabel = labels.ToDictionary(c => (c.TwoJEta, c.TwoJSpin));
         var toSolve = labels.Where(c => !useFold || c.TwoJEta <= c.TwoJSpin).ToList();
@@ -207,16 +216,18 @@ public static class XyChainSpin4Spectrum
         Parallel.ForEach(toSolve, c =>
         {
             var route = options.ForceRoute ?? (mirror ? Route.RealReflected : Route.Real);
-            // where F151's gauge anticommutes with the reflection the halves are complex conjugates of
-            // each other, not real: such a component takes the real form without the split
-            if (route == Route.RealReflected && !GaugeCommutesWithReflection(N, c.TwoJEta)) route = Route.Real;
-            var layout = ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin, reflected: route == Route.RealReflected);
+            // the reflection's two routes: the real halves where F151's gauge commutes with it, and
+            // where it anticommutes one complex half, the halves' spectra being each other's conjugates
+            if (route is Route.RealReflected or Route.ComplexHalf)
+                route = GaugeCommutesWithReflection(N, c.TwoJEta) ? Route.RealReflected : Route.ComplexHalf;
+            var layout = ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin, reflected: route is Route.RealReflected or Route.ComplexHalf);
             long n = layout.Dimension;
             long bytes = route switch
             {
                 Route.Complex => 16L * n * n,
                 Route.Real => 8L * n * n,
-                _ => 8L * ((long)layout.NPlus * layout.NPlus + (long)layout.NMinus * layout.NMinus),
+                Route.RealReflected => 8L * Math.Max((long)layout.NPlus * layout.NPlus, (long)layout.NMinus * layout.NMinus),
+                _ => 16L * layout.NPlus * layout.NPlus,
             };
             plans[(c.TwoJEta, c.TwoJSpin)] = (route, layout, bytes);
         });
@@ -249,7 +260,12 @@ public static class XyChainSpin4Spectrum
                     try { values = Solve(plan.Route, plan.Layout, hops, gammaPerSite, out fillSeconds); }
                     finally { budget.Release(plan.Bytes); }
                     solved[(c.TwoJEta, c.TwoJSpin)] = (values, plan.Route);
-                    string halves = plan.Route == Route.RealReflected ? $" ({plan.Layout.NPlus} + {plan.Layout.NMinus})" : "";
+                    string halves = plan.Route switch
+                    {
+                        Route.RealReflected => $" ({plan.Layout.NPlus} + {plan.Layout.NMinus})",
+                        Route.ComplexHalf => $" ({plan.Layout.NPlus}, the other half its conjugate)",
+                        _ => "",
+                    };
                     options.Log?.Invoke($"component ({c.TwoJEta}/2, {c.TwoJSpin}/2): {c.Dimension} rows, {plan.Route}{halves}, " +
                                         $"in {sw.Elapsed.TotalSeconds:F1} s (matrix {fillSeconds:F1} s, the rest the eigensolve)");
                     if (options.OnComponent is { } emit)
@@ -387,23 +403,44 @@ public static class XyChainSpin4Spectrum
                 }
                 finally { NativeMemory.Free(ptr); }
             }
+            case Route.RealReflected:
+            {
+                // the halves one after the other, so the solve holds the larger alone
+                int np = layout.NPlus, nm = layout.NMinus;
+                var all = new Complex[np + nm];
+                for (int half = 0; half < 2; half++)
+                {
+                    int nh = half == 0 ? np : nm;
+                    var m = (double*)NativeMemory.AllocZeroed((nuint)Math.Max(8L, (long)nh * nh * 8L));
+                    try
+                    {
+                        var fill = Stopwatch.StartNew();
+                        FillReflected(layout, hops, gammas, half == 0 ? m : null, half == 0 ? null : m);
+                        fillSeconds += fill.Elapsed.TotalSeconds;
+                        MklDirect.RealEigenvaluesOnlyNative((IntPtr)m, nh).CopyTo(all, half == 0 ? 0 : np);
+                    }
+                    finally { NativeMemory.Free(m); }
+                }
+                return all;
+            }
             default:
             {
-                int np = layout.NPlus, nm = layout.NMinus;
-                var plus = (double*)NativeMemory.AllocZeroed((nuint)Math.Max(8L, (long)np * np * 8L));
-                var minus = (double*)NativeMemory.AllocZeroed((nuint)Math.Max(8L, (long)nm * nm * 8L));
+                int nh = layout.NPlus;
+                var plus = (Complex*)NativeMemory.AllocZeroed((nuint)Math.Max(16L, (long)nh * nh * 16L));
                 try
                 {
-                    FillReflected(layout, hops, gammas, plus, minus);
+                    FillComplexHalves(layout, hops, gammas, plus, null);
                     fillSeconds = sw.Elapsed.TotalSeconds;
-                    var a = MklDirect.RealEigenvaluesOnlyNative((IntPtr)plus, np);
-                    var b = MklDirect.RealEigenvaluesOnlyNative((IntPtr)minus, nm);
-                    var all = new Complex[a.Length + b.Length];
-                    a.CopyTo(all, 0);
-                    b.CopyTo(all, a.Length);
+                    var half = MklDirect.EigenvaluesOnlyNative((IntPtr)plus, nh);
+                    var all = new Complex[2 * half.Length];
+                    for (int i = 0; i < half.Length; i++)
+                    {
+                        all[i] = half[i];
+                        all[half.Length + i] = Complex.Conjugate(half[i]);
+                    }
                     return all;
                 }
-                finally { NativeMemory.Free(plus); NativeMemory.Free(minus); }
+                finally { NativeMemory.Free(plus); }
             }
         }
     }
@@ -433,6 +470,21 @@ public static class XyChainSpin4Spectrum
         var minus = new double[(long)layout.NMinus * layout.NMinus];
         fixed (double* pp = plus, pm = minus) FillReflected(layout, hops, gammas, pp, pm);
         return (plus, layout.NPlus, minus, layout.NMinus);
+    }
+
+    /// <summary>Both complex halves of the component under the site reflection, column-major, on managed
+    /// arrays: for the tests. Needs mirror-symmetric hops and rates and F151's anticommuting case.</summary>
+    internal static unsafe (Complex[] Plus, Complex[] Minus, int Rows) ComplexHalvesColumnMajor(
+        int N, int twoJEta, int twoJSpin, IReadOnlyList<double> hops, IReadOnlyList<double> gammas)
+    {
+        Validate(hops, gammas);
+        if (!IsMirrorSymmetric(hops, gammas) || GaugeCommutesWithReflection(N, twoJEta))
+            throw new ArgumentException("the complex halves need mirror-symmetric hops and rates and F151's anticommuting case.");
+        var layout = ComponentLayout.Build(N, twoJEta, twoJSpin, reflected: true);
+        var plus = new Complex[(long)layout.NPlus * layout.NPlus];
+        var minus = new Complex[(long)layout.NMinus * layout.NMinus];
+        fixed (Complex* pp = plus, pm = minus) FillComplexHalves(layout, hops, gammas, pp, pm);
+        return (plus, minus, layout.NPlus);
     }
 
     /// <summary>The component matrix D − i·A, column-major, on a managed array: for the tests.</summary>
@@ -692,7 +744,8 @@ public static class XyChainSpin4Spectrum
     /// for a pair, its second set's basis being the image of its first's, and the eigenvectors of the
     /// reflection on each factor for a palindromic set, L commuting with the reflection gives
     /// L_±[(T, x), (S, y)] = A[(T, x), (S, y)] ± A[(RT, x), (S, y)] between pairs, a factor √2 or 1/√2
-    /// where one side is palindromic, and the gauge sign of the row's set on every hop term.</summary>
+    /// where one side is palindromic, and the gauge sign of the row's set on every hop term. Either
+    /// target may be null, and its half is then not written.</summary>
     private static unsafe void FillReflected(ComponentLayout layout, IReadOnlyList<double> hops, IReadOnlyList<double> gammas,
         double* plus, double* minus)
     {
@@ -712,6 +765,7 @@ public static class XyChainSpin4Spectrum
             {
                 int sign = half == 0 ? 1 : -1;
                 double* m = half == 0 ? plus : minus;
+                if (m == null) continue;
                 long nh = half == 0 ? np : nm;
                 if (set.Kind == SetKind.Rep)
                 {
@@ -788,6 +842,54 @@ public static class XyChainSpin4Spectrum
                                 }
                             }
                         }
+                }
+            }
+        });
+    }
+
+    /// <summary>The two halves of the component under the site reflection where F151's gauge
+    /// anticommutes with it, complex and without the gauge: L_± = D − i·A_± in the pair basis
+    /// e_±(S, y) = (c(S, y) ± c(RS, y))/√2, A_±[(T, x), (S, y)] = A[(T, x), (S, y)] ± A[(RT, x), (S, y)]
+    /// (as in <see cref="FillReflected"/>, whose summary derives it). No lit set is palindromic there; one meeting the layout is a construction error.
+    /// Either target may be null, and its half is then not written.</summary>
+    private static unsafe void FillComplexHalves(ComponentLayout layout, IReadOnlyList<double> hops, IReadOnlyList<double> gammas,
+        Complex* plus, Complex* minus)
+    {
+        int N = layout.N;
+        long nh = layout.NPlus;
+        if (layout.NMinus != nh) throw new InvalidOperationException("the complex halves need halves of one size.");
+        var t = hops.ToArray();
+        var g = gammas.ToArray();
+        Parallel.For(0, layout.Sets.Length, s =>
+        {
+            var set = layout.Sets[s];
+            if (set.Kind == SetKind.Partner) return;
+            if (set.Kind == SetKind.Fixed)
+                throw new InvalidOperationException("a palindromic lit set where F151's gauge anticommutes with the reflection.");
+            int cols = set.Spin.Count * set.Eta.Count;
+            double diagonal = -2.0 * Rate(set, g, N);
+            var blocks = RawBlocks(layout, set, t);
+            for (int half = 0; half < 2; half++)
+            {
+                var m = half == 0 ? plus : minus;
+                if (m == null) continue;
+                int sign = half == 0 ? 1 : -1;
+                int off = half == 0 ? set.OffPlus : set.OffMinus;
+                for (int y = 0; y < cols; y++) ((double*)(m + (off + y) * nh + off + y))[0] += diagonal;
+                foreach (var (ti, block) in blocks)
+                {
+                    var T = layout.Sets[ti];
+                    if (T.Kind == SetKind.Fixed)
+                        throw new InvalidOperationException("a palindromic lit set where F151's gauge anticommutes with the reflection.");
+                    var T0 = T.Kind == SetKind.Rep ? T : layout.Sets[T.Mirror];
+                    double f = T.Kind == SetKind.Rep ? 1.0 : sign;
+                    int offT = half == 0 ? T0.OffPlus : T0.OffMinus;
+                    int colsT = T.Spin.Count * T.Eta.Count;
+                    for (int y = 0; y < cols; y++)
+                    {
+                        var column = (double*)(m + (off + y) * nh + offT);
+                        for (int x = 0; x < colsT; x++) column[2 * x + 1] -= f * block[x * cols + y];
+                    }
                 }
             }
         });

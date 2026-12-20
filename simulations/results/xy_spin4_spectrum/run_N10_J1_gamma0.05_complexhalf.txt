@@ -1,0 +1,64 @@
+# MKL: active, MaxDegreeOfParallelism = 24
+# block-spectrum --refine spin4: N=10, J=1, gamma=uniform 0.05
+# components: 36, largest 13860 rows (largest joint-popcount sector 63504)
+#   component (2/2, 4/2): 5940 rows, RealReflected (3000 + 2940), in 36.8 s (matrix 0.1 s, the rest the eigensolve) (at 0.6 min)
+#   component (0/2, 0/2): 5544 rows, RealReflected (2672 + 2872), in 26.4 s (matrix 0.1 s, the rest the eigensolve) (at 1.1 min)
+#   component (3/2, 3/2): 7392 rows, ComplexHalf (3696, the other half its conjugate), in 66.3 s (matrix 0.1 s, the rest the eigensolve) (at 1.1 min)
+#   component (1/2, 5/2): 2970 rows, ComplexHalf (1485, the other half its conjugate), in 5.3 s (matrix 0.0 s, the rest the eigensolve) (at 1.1 min)
+#   component (3/2, 5/2): 1728 rows, ComplexHalf (864, the other half its conjugate), in 1.4 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (4/2, 4/2): 2100 rows, RealReflected (1040 + 1060), in 1.5 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (2/2, 6/2): 945 rows, RealReflected (465 + 480), in 0.3 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (0/2, 6/2): 770 rows, RealReflected (400 + 370), in 0.2 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (1/2, 7/2): 320 rows, ComplexHalf (160, the other half its conjugate), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (5/2, 5/2): 252 rows, ComplexHalf (126, the other half its conjugate), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (4/2, 6/2): 210 rows, RealReflected (110 + 100), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (3/2, 7/2): 120 rows, ComplexHalf (60, the other half its conjugate), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (0/2, 8/2): 54 rows, RealReflected (24 + 30), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (2/2, 8/2): 45 rows, RealReflected (25 + 20), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (1/2, 9/2): 10 rows, ComplexHalf (5, the other half its conjugate), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (0/2, 10/2): 1 rows, RealReflected (1 + 0), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 1.2 min)
+#   component (0/2, 4/2): 4125 rows, RealReflected (2025 + 2100), in 9.1 s (matrix 0.0 s, the rest the eigensolve) (at 1.3 min)
+#   component (0/2, 2/2): 8910 rows, RealReflected (4530 + 4380), in 84.9 s (matrix 0.2 s, the rest the eigensolve) (at 1.4 min)
+#   component (1/2, 3/2): 10560 rows, ComplexHalf (5280, the other half its conjugate), in 116.9 s (matrix 0.1 s, the rest the eigensolve) (at 2.0 min)
+#   component (2/2, 2/2): 13860 rows, RealReflected (6880 + 6980), in 174.1 s (matrix 0.2 s, the rest the eigensolve) (at 2.9 min)
+#   component (1/2, 1/2): 13860 rows, ComplexHalf (6930, the other half its conjugate), in 197.3 s (matrix 0.1 s, the rest the eigensolve) (at 3.3 min)
+# computed 1048576 eigenvalues (4^N = 1048576) in 197.5 s
+# palindrome inside the 6 components with j_eta = j_spin (λ → −2Σγ − λ̄): max |Δλ| = 4.018E-013; a reading of the basis gauges, not of L itself (a wrong hop sign keeps it)
+#   2j_eta  2j_spin  dimension  multiplicity  from_fold  route
+#        1        1      13860             4      False  ComplexHalf
+#        2        2      13860             9      False  RealReflected
+#        1        3      10560             8      False  ComplexHalf
+#        3        1      10560             8       True  ComplexHalf
+#        0        2       8910             3      False  RealReflected
+#        2        0       8910             3       True  RealReflected
+#        3        3       7392            16      False  ComplexHalf
+#        2        4       5940            15      False  RealReflected
+#        4        2       5940            15       True  RealReflected
+#        0        0       5544             1      False  RealReflected
+#        0        4       4125             5      False  RealReflected
+#        4        0       4125             5       True  RealReflected
+#        1        5       2970            12      False  ComplexHalf
+#        5        1       2970            12       True  ComplexHalf
+#        4        4       2100            25      False  RealReflected
+#        3        5       1728            24      False  ComplexHalf
+#        5        3       1728            24       True  ComplexHalf
+#        2        6        945            21      False  RealReflected
+#        6        2        945            21       True  RealReflected
+#        0        6        770             7      False  RealReflected
+#        6        0        770             7       True  RealReflected
+#        1        7        320            16      False  ComplexHalf
+#        7        1        320            16       True  ComplexHalf
+#        5        5        252            36      False  ComplexHalf
+#        4        6        210            35      False  RealReflected
+#        6        4        210            35       True  RealReflected
+#        3        7        120            32      False  ComplexHalf
+#        7        3        120            32       True  ComplexHalf
+#        0        8         54             9      False  RealReflected
+#        8        0         54             9       True  RealReflected
+#        2        8         45            27      False  RealReflected
+#        8        2         45            27       True  RealReflected
+#        1        9         10            20      False  ComplexHalf
+#        9        1         10            20       True  ComplexHalf
+#        0       10          1            11      False  RealReflected
+#       10        0          1            11       True  RealReflected
+# wrote C:\Users\zapma\AppData\Local\Temp\claude\s\180029044259\scratchpad\half_N10_uniform.csv

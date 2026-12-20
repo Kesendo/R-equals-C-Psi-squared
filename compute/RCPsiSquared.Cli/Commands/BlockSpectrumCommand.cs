@@ -233,10 +233,10 @@ public static class BlockSpectrumCommand
     /// (two_j_eta, two_j_spin, dimension, multiplicity, from_fold, re, im; one row per eigenvalue,
     /// without its multiplicity); <c>--memory-gb</c> sets the budget for the dense matrices held at
     /// once (default seven tenths of physical memory); <c>--spin4-route complex|real|reflected</c> forces
-    /// one route on every component (default: the reflected real halves where hops and rates are
-    /// mirror-symmetric and F151's gauge commutes with the reflection, else the real form; a forced
-    /// reflected route also takes the real form where the gauge anticommutes, and is refused on inputs
-    /// that are not mirror-symmetric). The CSV is written to <c>file.csv.partial</c> component by
+    /// the route (default: where hops and rates are mirror-symmetric, the reflected
+    /// real halves where F151's gauge commutes with the reflection and one complex half, the other its
+    /// conjugate, where it anticommutes, else the real form; <c>reflected</c> forces that same choice
+    /// and is refused on inputs that are not mirror-symmetric). The CSV is written to <c>file.csv.partial</c> component by
     /// component as each finishes and takes its name only when the run has ended, so a run that fails
     /// leaves an existing file untouched and a run cut short keeps what it solved; a partial file left by
     /// an earlier run is refused, not overwritten. The row order follows the solves; lines end in LF. The palindrome is read only inside the
