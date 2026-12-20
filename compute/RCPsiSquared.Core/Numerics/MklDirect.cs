@@ -176,6 +176,67 @@ public static class MklDirect
         Complex* vl, long* ldvl, Complex* vr, long* ldvr,
         Complex* work, long* lwork, double* rwork, long* info);
 
+    // ========== Real nonsymmetric eigenvalues: dgeev, OpenBLAS LP64 and ILP64 ==========
+
+    [DllImport("libopenblas", CallingConvention = CallingConvention.Cdecl,
+        EntryPoint = "dgeev_", ExactSpelling = true)]
+    private static extern unsafe void dgeev_openblas(
+        byte* jobvl, byte* jobvr, int* n, double* a, int* lda, double* wr, double* wi,
+        double* vl, int* ldvl, double* vr, int* ldvr, double* work, int* lwork, int* info);
+
+    [DllImport("libopenblas64", CallingConvention = CallingConvention.Cdecl,
+        EntryPoint = "dgeev_", ExactSpelling = true)]
+    private static extern unsafe void dgeev_openblas64(
+        byte* jobvl, byte* jobvr, long* n, double* a, long* lda, double* wr, double* wi,
+        double* vl, long* ldvl, double* vr, long* ldvr, double* work, long* lwork, long* info);
+
+    /// <summary>Eigenvalues ONLY of a real n × n matrix in native memory, column-major: dgeev with
+    /// jobvl = jobvr = 'N' through OpenBLAS only (no MKL chain as for zgeev), the LP64 build up to <see cref="Ilp64Threshold"/> rows and
+    /// the ILP64 build above (or always, with <paramref name="forceIlp64"/>, for the tests). The matrix
+    /// is destroyed. Complex eigenvalues come in conjugate pairs, as dgeev returns them.</summary>
+    public static unsafe Complex[] RealEigenvaluesOnlyNative(IntPtr matrixPtr, int n, bool forceIlp64 = false)
+    {
+        if (n < 0) throw new ArgumentOutOfRangeException(nameof(n), n, "n must be non-negative.");
+        if (n == 0) return Array.Empty<Complex>();
+        EnsureThreadsConfigured();
+        var wr = new double[n];
+        var wi = new double[n];
+        var pA = (double*)matrixPtr;
+        byte jobN = (byte)'N';
+        double dummy = 0, query = 0;
+        if (forceIlp64 || n > Ilp64Threshold)
+        {
+            long n64 = n, one = 1, lwork = -1, info = 0;
+            fixed (double* pWr = wr, pWi = wi)
+            {
+                dgeev_openblas64(&jobN, &jobN, &n64, pA, &n64, pWr, pWi, &dummy, &one, &dummy, &one, &query, &lwork, &info);
+                if (info != 0) throw new InvalidOperationException($"dgeev ILP64 workspace query failed: info={info}");
+                lwork = Math.Max((long)query, 4L * n);
+                var work = new double[lwork];
+                fixed (double* pWork = work)
+                    dgeev_openblas64(&jobN, &jobN, &n64, pA, &n64, pWr, pWi, &dummy, &one, &dummy, &one, pWork, &lwork, &info);
+                if (info != 0) throw new InvalidOperationException($"dgeev ILP64 failed: info={info}");
+            }
+        }
+        else
+        {
+            int n32 = n, one = 1, lwork = -1, info = 0;
+            fixed (double* pWr = wr, pWi = wi)
+            {
+                dgeev_openblas(&jobN, &jobN, &n32, pA, &n32, pWr, pWi, &dummy, &one, &dummy, &one, &query, &lwork, &info);
+                if (info != 0) throw new InvalidOperationException($"dgeev LP64 workspace query failed: info={info}");
+                lwork = Math.Max((int)query, 4 * n);
+                var work = new double[lwork];
+                fixed (double* pWork = work)
+                    dgeev_openblas(&jobN, &jobN, &n32, pA, &n32, pWr, pWi, &dummy, &one, &dummy, &one, pWork, &lwork, &info);
+                if (info != 0) throw new InvalidOperationException($"dgeev LP64 failed: info={info}");
+            }
+        }
+        var values = new Complex[n];
+        for (int i = 0; i < n; i++) values[i] = new Complex(wr[i], wi[i]);
+        return values;
+    }
+
     // ========== LP64 dispatch (unchanged from before) ==========
 
     private static unsafe void CallZgeev(

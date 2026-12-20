@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using MathNet.Numerics.LinearAlgebra;
@@ -39,8 +40,36 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// of the lit set S, and A real, the restriction of H⊗1 − 1⊗Hᵀ. Every hop moves the light: it
 /// carries a lit site to a dark neighbour or creates or removes two adjacent lit sites, so A joins
 /// lit sets differing at one bond, and its entries are accumulated set by set from the hops of the
-/// basis vectors' configurations. The dense component matrix goes to zgeev without eigenvectors
-/// (<see cref="MklDirect.EigenvaluesOnlyNative"/>, ILP64 above 46 340 rows).</para>
+/// basis vectors' configurations. On the complex route the dense component matrix goes to zgeev
+/// without eigenvectors (<see cref="MklDirect.EigenvaluesOnlyNative"/>, ILP64 above 46 340 rows); the
+/// real routes below use dgeev.</para>
+///
+/// <para><b>The real form (F151).</b> On a coherence block the staggered sign 𝒟 = (−1)^(σ(a) + σ(b)),
+/// σ the sum of the occupied site indices, gives 𝒟·L·𝒟 = conj L for real nearest-neighbour hopping
+/// (docs/ANALYTICAL_FORMULAS.md F151, stated and live at uniform hopping and γ = 1). Its argument
+/// carries to every hop and rate profile: a hop moves σ on one side by ±1 whatever its amplitude, and
+/// a sign diagonal leaves the real diagonal of rates alone; the profile runs measure that wider scope.
+/// On a component's basis 𝒟 is one sign per lit set, (−1) to the sum of its lit site indices, since a
+/// dark site is occupied on both sides or on neither. Every hop flips the parity of that sum (a moved
+/// light changes it by ±1, a pair created or removed at bond b by ±(2b + 1)), so A joins only sets of
+/// opposite parity, and with G the diagonal of i on the odd sets and 1 on the even ones, G·(D − i·A)·G⁻¹
+/// is real: the odd sets' rows are multiplied by i and their columns by −i, so an entry −i·A becomes +A
+/// where the row's set is odd and −A where the column's is. The real matrix goes to dgeev
+/// (<see cref="MklDirect.RealEigenvaluesOnlyNative"/>), with half the memory of the complex one.</para>
+///
+/// <para><b>The reflection inside a component.</b> Where hops and rates read the same from both ends
+/// (compared with ==), the site reflection R commutes with L and with both ladders up to a sign fixed
+/// by the block, so it keeps every component. Its lit sets fall into mirror pairs and palindromic sets.
+/// The basis of a pair's second set is taken as the reflection's image of its first's: the first
+/// set's gauged coefficients carried over to the configurations of both factors read in reverse site
+/// order, so that R, which also carries the Jordan-Wigner gauge's signs, swaps the pair's columns; on
+/// a palindromic set R acts on each factor separately (M = Cᵀ·P·C with C a factor's gauged
+/// coefficients and P the reversal of its configurations) and is diagonalized there. The two halves are
+/// assembled straight from the raw hop blocks of the sets that own adapted columns, the full component
+/// never formed. F151's gauge commutes with R exactly when (p + q)(N − 1) is even, p + q = N + 2j_η in
+/// the highest-weight block: always at odd N, and at even N for 2j_η even. There the two halves are
+/// real and are solved apart; where it anticommutes this gauge does not make the halves real (it carries
+/// one onto the conjugate of the other), and the component takes the real form whole.</para>
 ///
 /// <para><b>The fold.</b> Complementing the bra, followed by complex conjugation, carries the
 /// component (j_η, j_spin) onto (j_spin, j_η) and L + σ onto −(L + σ), σ = Σγ (F142; the centre-line
@@ -54,12 +83,14 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 ///
 /// <para><b>Cost.</b> The largest component has 1 344 rows at N = 8, 13 860 at N = 10, 47 190 at
 /// N = 11 and 169 884 at N = 12, against the largest joint-popcount sectors 4 900, 63 504, 213 444 and
-/// 853 776. Components are solved largest first, Outer of them at a time with the cores shared out as
-/// on the block path (<see cref="BlockSolveParallelism"/>), and no more at once than their dense
-/// matrices fit a memory budget: by default seven tenths of the physical memory the runtime reports,
-/// which does not see what other processes hold. A component larger than the whole budget is refused
-/// before anything is solved, so N = 12 (462 GB for its largest component) does not start on a
-/// 128 GB machine.</para>
+/// 853 776; on mirror-symmetric inputs at odd N every component is solved as two real halves. A solve
+/// holds 16·n² bytes on the complex route, 8·n² on the real one and 8·(n₊² + n₋²) on the reflected one.
+/// Solves run largest first, Outer of them at a time with the cores shared out as on the block path
+/// (<see cref="BlockSolveParallelism"/>), and no more at once than fit a memory budget: by default seven
+/// tenths of the physical memory the runtime reports, which does not see what other processes hold. A
+/// solve larger than the whole budget is refused before anything is solved. A callback
+/// (<see cref="Options.OnComponent"/>) receives each component as soon as its solve ends, so a long run
+/// cut short keeps what it has.</para>
 ///
 /// <para><b>Scope.</b> H = Σ_b t_b·(|x′⟩⟨x| for every x whose sites b, b + 1 differ, x′ with them
 /// swapped): an open chain with real nearest-neighbour hopping of any profile, zeros included, no
@@ -69,11 +100,27 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// N − 1 − l, L(ρ) = −i[H, ρ] + Σ_l γ_l (Z_l ρ Z_l − ρ).</para></summary>
 public static class XyChainSpin4Spectrum
 {
+    /// <summary>How a component is solved: on its complex matrix D − i·A; on the real matrix F151's
+    /// gauge makes of it (class summary, half the memory, the real eigensolver); or on the two real
+    /// halves the site reflection splits it into, where hops and rates are mirror-symmetric and the
+    /// gauge commutes with the reflection.</summary>
+    public enum Route { Complex, Real, RealReflected }
+
     /// <summary>One component of the two SU(2)s: twice its two spins, its dimension (rows of the
-    /// matrix solved), its multiplicity in the whole spectrum, its eigenvalues, and whether they were
-    /// read off its fold partner rather than solved.</summary>
+    /// matrix solved), its multiplicity in the whole spectrum, its eigenvalues, whether they were
+    /// read off its fold partner rather than solved, and the route that solved them.</summary>
     public sealed record Component(int TwoJEta, int TwoJSpin, int Dimension, int Multiplicity,
-        Complex[] Eigenvalues, bool FromFold);
+        Complex[] Eigenvalues, bool FromFold, Route Route);
+
+    /// <summary>Options of <see cref="ComputeComponents(IReadOnlyList{double}, IReadOnlyList{double}, Options)"/>:
+    /// the memory budget (default seven tenths of physical memory), a route forced on every component
+    /// (default: the reflected halves where they apply, else the real form; a forced reflected route
+    /// also takes the real form where F151's gauge anticommutes with the reflection, and is refused
+    /// with an <see cref="ArgumentException"/> on inputs that are not mirror-symmetric), a log line per solve, and a
+    /// callback on every finished component and on its fold partner, called on the solving thread as
+    /// soon as the solve ends, so a long run can keep what it has.</summary>
+    public sealed record Options(long? MemoryBudgetBytes = null, Route? ForceRoute = null,
+        Action<string>? Log = null, Action<Component>? OnComponent = null);
 
     /// <summary>Reads the hop amplitudes t_b of an open XY chain from H, exactly: every entry
     /// between x and x with the differing sites b, b + 1 swapped equals t_b (real, the same for every
@@ -122,74 +169,137 @@ public static class XyChainSpin4Spectrum
     /// off the fold; N = gammaPerSite.Count, hops.Count = N − 1.</summary>
     public static IReadOnlyList<Component> ComputeComponents(IReadOnlyList<double> hops,
         IReadOnlyList<double> gammaPerSite, Action<string>? log = null) =>
-        ComputeComponents(hops, gammaPerSite, useFold: true, DefaultMemoryBudgetBytes(), log);
+        ComputeComponents(hops, gammaPerSite, useFold: true, new Options(Log: log));
 
-    /// <summary>As above with an explicit budget for the dense component matrices held at once
-    /// (16·n² bytes each); throws <see cref="InvalidOperationException"/> before solving anything
-    /// when one component alone exceeds it.</summary>
+    /// <summary>As above with an explicit budget for the dense matrices held at once; throws
+    /// <see cref="InvalidOperationException"/> before solving anything when one solve alone exceeds it.</summary>
     public static IReadOnlyList<Component> ComputeComponents(IReadOnlyList<double> hops,
         IReadOnlyList<double> gammaPerSite, long memoryBudgetBytes, Action<string>? log = null) =>
-        ComputeComponents(hops, gammaPerSite, useFold: true, memoryBudgetBytes, log);
+        ComputeComponents(hops, gammaPerSite, useFold: true, new Options(MemoryBudgetBytes: memoryBudgetBytes, Log: log));
+
+    /// <summary>As above with every option (<see cref="Options"/>).</summary>
+    public static IReadOnlyList<Component> ComputeComponents(IReadOnlyList<double> hops,
+        IReadOnlyList<double> gammaPerSite, Options options) =>
+        ComputeComponents(hops, gammaPerSite, useFold: true, options);
 
     /// <summary><paramref name="useFold"/> false solves every component, so the tests can set the
     /// fold beside the solve.</summary>
     internal static IReadOnlyList<Component> ComputeComponents(IReadOnlyList<double> hops,
-        IReadOnlyList<double> gammaPerSite, bool useFold, long memoryBudgetBytes, Action<string>? log)
+        IReadOnlyList<double> gammaPerSite, bool useFold, long memoryBudgetBytes, Action<string>? log) =>
+        ComputeComponents(hops, gammaPerSite, useFold, new Options(MemoryBudgetBytes: memoryBudgetBytes, Log: log));
+
+    internal static IReadOnlyList<Component> ComputeComponents(IReadOnlyList<double> hops,
+        IReadOnlyList<double> gammaPerSite, bool useFold, Options options)
     {
+        if (options is null) throw new ArgumentNullException(nameof(options));
         int N = Validate(hops, gammaPerSite);
         MathNetSetup.EnsureInitialized();
         double sigma = gammaPerSite.Sum();
+        bool mirror = IsMirrorSymmetric(hops, gammaPerSite);
+        if (options.ForceRoute == Route.RealReflected && !mirror)
+            throw new ArgumentException("the reflected route needs mirror-symmetric hops and rates, compared with ==.", nameof(options));
         var labels = Components(N);
-        var toSolve = labels.Where(c => !useFold || c.TwoJEta <= c.TwoJSpin)
-            .OrderByDescending(c => c.Dimension).ToList();
-        long largestBytes = (long)toSolve[0].Dimension * toSolve[0].Dimension * 16L;
-        if (largestBytes > memoryBudgetBytes)
-            throw new InvalidOperationException(
-                $"the largest component at N = {N} has {toSolve[0].Dimension} rows, {largestBytes:N0} bytes dense, " +
-                $"more than the memory budget of {memoryBudgetBytes:N0} bytes.");
+        var byLabel = labels.ToDictionary(c => (c.TwoJEta, c.TwoJSpin));
+        var toSolve = labels.Where(c => !useFold || c.TwoJEta <= c.TwoJSpin).ToList();
 
-        var solved = new ConcurrentDictionary<(int, int), Complex[]>();
-        var budget = new ByteBudget(memoryBudgetBytes);
+        // A plan per solve: the route, the basis, and the bytes its dense matrices hold.
+        var plans = new ConcurrentDictionary<(int, int), (Route Route, ComponentLayout Layout, long Bytes)>();
+        Parallel.ForEach(toSolve, c =>
+        {
+            var route = options.ForceRoute ?? (mirror ? Route.RealReflected : Route.Real);
+            // where F151's gauge anticommutes with the reflection the halves are complex conjugates of
+            // each other, not real: such a component takes the real form without the split
+            if (route == Route.RealReflected && !GaugeCommutesWithReflection(N, c.TwoJEta)) route = Route.Real;
+            var layout = ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin, reflected: route == Route.RealReflected);
+            long n = layout.Dimension;
+            long bytes = route switch
+            {
+                Route.Complex => 16L * n * n,
+                Route.Real => 8L * n * n,
+                _ => 8L * ((long)layout.NPlus * layout.NPlus + (long)layout.NMinus * layout.NMinus),
+            };
+            plans[(c.TwoJEta, c.TwoJSpin)] = (route, layout, bytes);
+        });
+        long budgetBytes = options.MemoryBudgetBytes ?? DefaultMemoryBudgetBytes();
+        var order = toSolve.OrderByDescending(c => plans[(c.TwoJEta, c.TwoJSpin)].Bytes).ToList();
+        var first = order[0];
+        long largestBytes = plans[(first.TwoJEta, first.TwoJSpin)].Bytes;
+        if (largestBytes > budgetBytes)
+            throw new InvalidOperationException(
+                $"the largest solve at N = {N}, the component ({first.TwoJEta}/2, {first.TwoJSpin}/2) of {first.Dimension} rows " +
+                $"on the route {plans[(first.TwoJEta, first.TwoJSpin)].Route}, holds {largestBytes:N0} bytes, more than the memory budget of {budgetBytes:N0} bytes.");
+
+        var solved = new ConcurrentDictionary<(int, int), (Complex[] Values, Route Route)>();
+        var budget = new ByteBudget(budgetBytes);
         _lastBudget = budget;
         int outer = BlockSolveParallelism.Outer;
         var po = new ParallelOptions { MaxDegreeOfParallelism = outer };
         using (BlockSolveParallelism.LeaseSolveThreads(outer))
         {
             Parallel.ForEach(
-                System.Collections.Concurrent.Partitioner.Create(toSolve, EnumerablePartitionerOptions.NoBuffering),
+                Partitioner.Create(order, EnumerablePartitionerOptions.NoBuffering),
                 po,
                 c =>
                 {
-                    long bytes = (long)c.Dimension * c.Dimension * 16L;
-                    budget.Acquire(bytes);
-                    try
+                    var plan = plans[(c.TwoJEta, c.TwoJSpin)];
+                    budget.Acquire(plan.Bytes);
+                    Complex[] values;
+                    double fillSeconds;
+                    var sw = Stopwatch.StartNew();
+                    try { values = Solve(plan.Route, plan.Layout, hops, gammaPerSite, out fillSeconds); }
+                    finally { budget.Release(plan.Bytes); }
+                    solved[(c.TwoJEta, c.TwoJSpin)] = (values, plan.Route);
+                    string halves = plan.Route == Route.RealReflected ? $" ({plan.Layout.NPlus} + {plan.Layout.NMinus})" : "";
+                    options.Log?.Invoke($"component ({c.TwoJEta}/2, {c.TwoJSpin}/2): {c.Dimension} rows, {plan.Route}{halves}, " +
+                                        $"in {sw.Elapsed.TotalSeconds:F1} s (matrix {fillSeconds:F1} s, the rest the eigensolve)");
+                    if (options.OnComponent is { } emit)
                     {
-                        var sw = System.Diagnostics.Stopwatch.StartNew();
-                        var layout = ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin);
-                        double basisSeconds = sw.Elapsed.TotalSeconds;
-                        solved[(c.TwoJEta, c.TwoJSpin)] = Solve(layout, hops, gammaPerSite, out double fillSeconds);
-                        log?.Invoke($"component ({c.TwoJEta}/2, {c.TwoJSpin}/2): {c.Dimension} rows in {sw.Elapsed.TotalSeconds:F1} s " +
-                                    $"(basis {basisSeconds:F1} s, matrix {fillSeconds:F1} s, the rest the eigensolve)");
+                        emit(new Component(c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity, values, FromFold: false, plan.Route));
+                        if (useFold && c.TwoJEta < c.TwoJSpin)
+                        {
+                            var partner = byLabel[(c.TwoJSpin, c.TwoJEta)];
+                            emit(new Component(partner.TwoJEta, partner.TwoJSpin, partner.Dimension, partner.Multiplicity,
+                                Fold(values, sigma), FromFold: true, plan.Route));
+                        }
                     }
-                    finally { budget.Release(bytes); }
                 });
         }
 
         var result = new List<Component>(labels.Count);
         foreach (var c in labels)
         {
-            if (solved.TryGetValue((c.TwoJEta, c.TwoJSpin), out var ev))
-                result.Add(new Component(c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity, ev, FromFold: false));
+            if (solved.TryGetValue((c.TwoJEta, c.TwoJSpin), out var own))
+                result.Add(new Component(c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity, own.Values, FromFold: false, own.Route));
             else
             {
                 var partner = solved[(c.TwoJSpin, c.TwoJEta)];
-                var folded = new Complex[partner.Length];
-                for (int i = 0; i < partner.Length; i++) folded[i] = -2.0 * sigma - partner[i];
-                result.Add(new Component(c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity, folded, FromFold: true));
+                result.Add(new Component(c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity, Fold(partner.Values, sigma), FromFold: true, partner.Route));
             }
         }
         return result;
     }
+
+    private static Complex[] Fold(Complex[] values, double sigma)
+    {
+        var folded = new Complex[values.Length];
+        for (int i = 0; i < values.Length; i++) folded[i] = -2.0 * sigma - values[i];
+        return folded;
+    }
+
+    /// <summary>True when hops and rates read the same from both ends, entry by entry with ==: the site
+    /// reflection l ↦ N − 1 − l then commutes with L.</summary>
+    internal static bool IsMirrorSymmetric(IReadOnlyList<double> hops, IReadOnlyList<double> gammas)
+    {
+        int N = gammas.Count;
+        for (int b = 0; b < N - 1; b++) if (hops[b] != hops[N - 2 - b]) return false;
+        for (int l = 0; l < N; l++) if (gammas[l] != gammas[N - 1 - l]) return false;
+        return true;
+    }
+
+    /// <summary>F151's criterion read on a component's highest-weight block, ket and bra popcounts
+    /// summing to N + 2j_η: the gauge commutes with the site reflection iff (N + 2j_η)(N − 1) is even
+    /// (always at odd N).</summary>
+    internal static bool GaugeCommutesWithReflection(int N, int twoJEta) => ((N + twoJEta) * (N - 1)) % 2 == 0;
 
     /// <summary>The whole spectrum: every component's eigenvalues, each repeated its multiplicity.</summary>
     public static Complex[] Expand(IReadOnlyList<Component> components)
@@ -246,22 +356,83 @@ public static class XyChainSpin4Spectrum
 
     // ------------------------------------------------------------------ the solve
 
-    private static unsafe Complex[] Solve(ComponentLayout layout, IReadOnlyList<double> hops, IReadOnlyList<double> gammas,
-        out double buildSeconds)
+    private static unsafe Complex[] Solve(Route route, ComponentLayout layout, IReadOnlyList<double> hops,
+        IReadOnlyList<double> gammas, out double fillSeconds)
     {
-        buildSeconds = 0;
+        fillSeconds = 0;
         int n = layout.Dimension;
         if (n == 0) return Array.Empty<Complex>();
-        nuint bytes = (nuint)((long)n * n * 16L);
-        var ptr = (Complex*)NativeMemory.AllocZeroed(bytes);
-        try
+        var sw = Stopwatch.StartNew();
+        switch (route)
         {
-            var sw = System.Diagnostics.Stopwatch.StartNew();
-            Fill(layout, hops, gammas, ptr);
-            buildSeconds = sw.Elapsed.TotalSeconds;
-            return MklDirect.EigenvaluesOnlyNative((IntPtr)ptr, n);
+            case Route.Complex:
+            {
+                var ptr = (Complex*)NativeMemory.AllocZeroed((nuint)((long)n * n * 16L));
+                try
+                {
+                    Fill(layout, hops, gammas, ptr);
+                    fillSeconds = sw.Elapsed.TotalSeconds;
+                    return MklDirect.EigenvaluesOnlyNative((IntPtr)ptr, n);
+                }
+                finally { NativeMemory.Free(ptr); }
+            }
+            case Route.Real:
+            {
+                var ptr = (double*)NativeMemory.AllocZeroed((nuint)((long)n * n * 8L));
+                try
+                {
+                    FillReal(layout, hops, gammas, ptr);
+                    fillSeconds = sw.Elapsed.TotalSeconds;
+                    return MklDirect.RealEigenvaluesOnlyNative((IntPtr)ptr, n);
+                }
+                finally { NativeMemory.Free(ptr); }
+            }
+            default:
+            {
+                int np = layout.NPlus, nm = layout.NMinus;
+                var plus = (double*)NativeMemory.AllocZeroed((nuint)Math.Max(8L, (long)np * np * 8L));
+                var minus = (double*)NativeMemory.AllocZeroed((nuint)Math.Max(8L, (long)nm * nm * 8L));
+                try
+                {
+                    FillReflected(layout, hops, gammas, plus, minus);
+                    fillSeconds = sw.Elapsed.TotalSeconds;
+                    var a = MklDirect.RealEigenvaluesOnlyNative((IntPtr)plus, np);
+                    var b = MklDirect.RealEigenvaluesOnlyNative((IntPtr)minus, nm);
+                    var all = new Complex[a.Length + b.Length];
+                    a.CopyTo(all, 0);
+                    b.CopyTo(all, a.Length);
+                    return all;
+                }
+                finally { NativeMemory.Free(plus); NativeMemory.Free(minus); }
+            }
         }
-        finally { NativeMemory.Free(ptr); }
+    }
+
+    /// <summary>The real matrix F151's gauge makes of the component, column-major, on a managed array:
+    /// for the tests.</summary>
+    internal static unsafe double[] RealComponentMatrixColumnMajor(int N, int twoJEta, int twoJSpin,
+        IReadOnlyList<double> hops, IReadOnlyList<double> gammas)
+    {
+        Validate(hops, gammas);
+        var layout = ComponentLayout.Build(N, twoJEta, twoJSpin);
+        var m = new double[(long)layout.Dimension * layout.Dimension];
+        fixed (double* p = m) FillReal(layout, hops, gammas, p);
+        return m;
+    }
+
+    /// <summary>The two real halves the site reflection splits the component into, column-major, on
+    /// managed arrays: for the tests. Needs mirror-symmetric hops and rates and F151's commuting case.</summary>
+    internal static unsafe (double[] Plus, int NPlus, double[] Minus, int NMinus) ReflectedHalvesColumnMajor(
+        int N, int twoJEta, int twoJSpin, IReadOnlyList<double> hops, IReadOnlyList<double> gammas)
+    {
+        Validate(hops, gammas);
+        if (!IsMirrorSymmetric(hops, gammas) || !GaugeCommutesWithReflection(N, twoJEta))
+            throw new ArgumentException("the reflected halves need mirror-symmetric hops and rates and F151's commuting case.");
+        var layout = ComponentLayout.Build(N, twoJEta, twoJSpin, reflected: true);
+        var plus = new double[(long)layout.NPlus * layout.NPlus];
+        var minus = new double[(long)layout.NMinus * layout.NMinus];
+        fixed (double* pp = plus, pm = minus) FillReflected(layout, hops, gammas, pp, pm);
+        return (plus, layout.NPlus, minus, layout.NMinus);
     }
 
     /// <summary>The component matrix D − i·A, column-major, on a managed array: for the tests.</summary>
@@ -366,6 +537,269 @@ public static class XyChainSpin4Spectrum
         }
     }
 
+    private static double Rate(LitSet set, double[] g, int N)
+    {
+        double rate = 0;
+        for (int l = 0; l < N; l++) if (((set.Mask >> (N - 1 - l)) & 1) != 0) rate += g[l];
+        return rate;
+    }
+
+    /// <summary>The component matrix in F151's gauge, G·(D − i·A)·G⁻¹ with G = i on the lit sets whose
+    /// lit site indices sum to an odd number (class summary). Every hop flips the parity of that sum, so
+    /// an entry −i·A becomes +A when its row belongs to an odd set and −A when its column does, and the
+    /// matrix is real. The same accumulation as <see cref="Fill"/>, sign for sign, so
+    /// each entry is ± the imaginary part Fill writes, bit for bit.</summary>
+    private static unsafe void FillReal(ComponentLayout layout, IReadOnlyList<double> hops, IReadOnlyList<double> gammas, double* target)
+    {
+        int N = layout.N;
+        long n = layout.Dimension;
+        var t = hops.ToArray();
+        var g = gammas.ToArray();
+        Parallel.For(0, layout.Sets.Length, s =>
+        {
+            var set = layout.Sets[s];
+            int ns = set.Spin.Count, ne = set.Eta.Count, cols = ns * ne;
+            double rate = Rate(set, g, N);
+            for (int y = 0; y < cols; y++)
+            {
+                long col = set.Offset + y;
+                target[col * n + col] = -2.0 * rate;
+            }
+            var source = new double[cols];
+            var dest = new double[layout.MaxColumnsPerSet];
+            for (int i1 = 0; i1 < set.Spin.Configs.Length; i1++)
+                for (int i2 = 0; i2 < set.Eta.Configs.Length; i2++)
+                {
+                    for (int u = 0; u < ns; u++)
+                    {
+                        double gsu = set.Gs[i1 * ns + u];
+                        for (int v = 0; v < ne; v++) source[u * ne + v] = gsu * set.Ge[i2 * ne + v];
+                    }
+                    var (a, b) = set.State(i1, i2);
+                    for (int bond = 0; bond < N - 1; bond++)
+                    {
+                        if (t[bond] == 0.0) continue;
+                        int pair = (1 << (N - 1 - bond)) | (1 << (N - 2 - bond));
+                        if (HopAllowed(a, pair)) AccumulateReal(layout, a ^ pair, b, t[bond], source, cols, set.Offset, dest, target, n);
+                        if (HopAllowed(b, pair)) AccumulateReal(layout, a, b ^ pair, -t[bond], source, cols, set.Offset, dest, target, n);
+                    }
+                }
+        });
+    }
+
+    private static unsafe void AccumulateReal(ComponentLayout layout, int a, int b, double amp, double[] source,
+        int sourceCols, int sourceOffset, double[] dest, double* target, long n)
+    {
+        int s2 = layout.SetOfMask[a ^ b];
+        if (s2 < 0) return;
+        var set2 = layout.Sets[s2];
+        int i1 = set2.Spin.RankOf[set2.PackLit(a)], i2 = set2.Eta.RankOf[set2.PackDark(a)];
+        int ns = set2.Spin.Count, ne = set2.Eta.Count, cols2 = ns * ne;
+        for (int u = 0; u < ns; u++)
+        {
+            double gsu = set2.Gs[i1 * ns + u];
+            for (int v = 0; v < ne; v++) dest[u * ne + v] = gsu * set2.Ge[i2 * ne + v];
+        }
+        double sign = set2.Parity != 0 ? 1.0 : -1.0;
+        for (int y = 0; y < sourceCols; y++)
+        {
+            double coef = amp * source[y];
+            if (coef == 0.0) continue;
+            double* column = target + (sourceOffset + y) * n + set2.Offset;
+            if (sign > 0) for (int x = 0; x < cols2; x++) column[x] += coef * dest[x];
+            else for (int x = 0; x < cols2; x++) column[x] -= coef * dest[x];
+        }
+    }
+
+    /// <summary>The raw block A[(T, x), (S, y)] of H⊗1 − 1⊗Hᵀ between the columns of the source set
+    /// and each lit set T one hop away, row-major [x·cols(S) + y], in the bases the layout carries.</summary>
+    private static Dictionary<int, double[]> RawBlocks(ComponentLayout layout, LitSet set, double[] t)
+    {
+        int N = layout.N, ns = set.Spin.Count, ne = set.Eta.Count, cols = ns * ne;
+        var blocks = new Dictionary<int, double[]>();
+        var source = new double[cols];
+        var dest = new double[layout.MaxColumnsPerSet];
+        for (int i1 = 0; i1 < set.Spin.Configs.Length; i1++)
+            for (int i2 = 0; i2 < set.Eta.Configs.Length; i2++)
+            {
+                for (int u = 0; u < ns; u++)
+                {
+                    double gsu = set.Gs[i1 * ns + u];
+                    for (int v = 0; v < ne; v++) source[u * ne + v] = gsu * set.Ge[i2 * ne + v];
+                }
+                var (a, b) = set.State(i1, i2);
+                for (int bond = 0; bond < N - 1; bond++)
+                {
+                    if (t[bond] == 0.0) continue;
+                    int pair = (1 << (N - 1 - bond)) | (1 << (N - 2 - bond));
+                    if (HopAllowed(a, pair)) AccumulateRaw(layout, a ^ pair, b, t[bond], source, cols, dest, blocks);
+                    if (HopAllowed(b, pair)) AccumulateRaw(layout, a, b ^ pair, -t[bond], source, cols, dest, blocks);
+                }
+            }
+        return blocks;
+    }
+
+    private static void AccumulateRaw(ComponentLayout layout, int a, int b, double amp, double[] source, int sourceCols,
+        double[] dest, Dictionary<int, double[]> blocks)
+    {
+        int s2 = layout.SetOfMask[a ^ b];
+        if (s2 < 0) return;
+        var set2 = layout.Sets[s2];
+        int i1 = set2.Spin.RankOf[set2.PackLit(a)], i2 = set2.Eta.RankOf[set2.PackDark(a)];
+        int ns = set2.Spin.Count, ne = set2.Eta.Count, cols2 = ns * ne;
+        for (int u = 0; u < ns; u++)
+        {
+            double gsu = set2.Gs[i1 * ns + u];
+            for (int v = 0; v < ne; v++) dest[u * ne + v] = gsu * set2.Ge[i2 * ne + v];
+        }
+        if (!blocks.TryGetValue(s2, out var block)) blocks[s2] = block = new double[cols2 * sourceCols];
+        for (int x = 0; x < cols2; x++)
+        {
+            double dx = amp * dest[x];
+            if (dx == 0.0) continue;
+            int row = x * sourceCols;
+            for (int y = 0; y < sourceCols; y++) block[row + y] += dx * source[y];
+        }
+    }
+
+    /// <summary>The coordinates of a vector over a palindromic set's raw columns on that set's
+    /// reflection-adapted columns of one sign: Σ_{u,v} Us[u, i]·Ue[v, j]·a[u·ne + v] for each (i, j) of
+    /// the sign, returned against its index within the half.</summary>
+    private static void ProjectOntoFixed(LitSet T, Func<int, double> a, int sign, Action<int, double> add)
+    {
+        int ns = T.Spin.Count, ne = T.Eta.Count;
+        var tmp = new double[ns * ne]; // tmp[i·ne + v] = Σ_u Us[u, i]·a[u·ne + v]
+        for (int u = 0; u < ns; u++)
+            for (int v = 0; v < ne; v++)
+            {
+                double av = a(u * ne + v);
+                if (av == 0.0) continue;
+                for (int i = 0; i < ns; i++) tmp[i * ne + v] += T.Us[u * ns + i] * av;
+            }
+        for (int i = 0; i < ns; i++)
+            for (int j = 0; j < ne; j++)
+            {
+                if (T.SigmaS[i] * T.SigmaE[j] != sign) continue;
+                double value = 0;
+                for (int v = 0; v < ne; v++) value += tmp[i * ne + v] * T.Ue[v * ne + j];
+                add(T.AdaptedIndex[i * ne + j], value);
+            }
+    }
+
+    /// <summary>The two halves of the component under the site reflection, in F151's gauge, written
+    /// straight from the raw blocks of the sets that own adapted columns (a pair's first set and every
+    /// palindromic set); the full component matrix is never formed. With e_±(S, y) = (c(S, y) ± c(RS, y))/√2
+    /// for a pair, its second set's basis being the image of its first's, and the eigenvectors of the
+    /// reflection on each factor for a palindromic set, L commuting with the reflection gives
+    /// L_±[(T, x), (S, y)] = A[(T, x), (S, y)] ± A[(RT, x), (S, y)] between pairs, a factor √2 or 1/√2
+    /// where one side is palindromic, and the gauge sign of the row's set on every hop term.</summary>
+    private static unsafe void FillReflected(ComponentLayout layout, IReadOnlyList<double> hops, IReadOnlyList<double> gammas,
+        double* plus, double* minus)
+    {
+        int N = layout.N;
+        long np = layout.NPlus, nm = layout.NMinus;
+        var t = hops.ToArray();
+        var g = gammas.ToArray();
+        double sqrt2 = Math.Sqrt(2.0), invSqrt2 = 1.0 / Math.Sqrt(2.0);
+        Parallel.For(0, layout.Sets.Length, s =>
+        {
+            var set = layout.Sets[s];
+            if (set.Kind == SetKind.Partner) return;
+            int ns = set.Spin.Count, ne = set.Eta.Count, cols = ns * ne;
+            double diagonal = -2.0 * Rate(set, g, N);
+            var blocks = RawBlocks(layout, set, t);
+            for (int half = 0; half < 2; half++)
+            {
+                int sign = half == 0 ? 1 : -1;
+                double* m = half == 0 ? plus : minus;
+                long nh = half == 0 ? np : nm;
+                if (set.Kind == SetKind.Rep)
+                {
+                    int off = half == 0 ? set.OffPlus : set.OffMinus;
+                    for (int y = 0; y < cols; y++) m[(off + y) * nh + off + y] += diagonal;
+                    foreach (var (ti, block) in blocks)
+                    {
+                        var T = layout.Sets[ti];
+                        double gauge = T.Parity != 0 ? 1.0 : -1.0;
+                        int colsT = T.Spin.Count * T.Eta.Count;
+                        if (T.Kind != SetKind.Fixed)
+                        {
+                            var T0 = T.Kind == SetKind.Rep ? T : layout.Sets[T.Mirror];
+                            double f = (T.Kind == SetKind.Rep ? 1.0 : sign) * gauge;
+                            int offT = half == 0 ? T0.OffPlus : T0.OffMinus;
+                            for (int y = 0; y < cols; y++)
+                            {
+                                double* column = m + (off + y) * nh + offT;
+                                for (int x = 0; x < colsT; x++) column[x] += f * block[x * cols + y];
+                            }
+                        }
+                        else
+                        {
+                            int offT = half == 0 ? T.OffPlus : T.OffMinus;
+                            for (int y = 0; y < cols; y++)
+                            {
+                                double* column = m + (off + y) * nh + offT;
+                                int yy = y;
+                                ProjectOntoFixed(T, x => block[x * cols + yy], sign, (row, value) => column[row] += sqrt2 * gauge * value);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    int offS = half == 0 ? set.OffPlus : set.OffMinus;
+                    for (int i = 0; i < ns; i++)
+                        for (int j = 0; j < ne; j++)
+                        {
+                            if (set.SigmaS[i] * set.SigmaE[j] != sign) continue;
+                            long col = offS + set.AdaptedIndex[i * ne + j];
+                            m[col * nh + col] += diagonal;
+                            foreach (var (ti, block) in blocks)
+                            {
+                                var T = layout.Sets[ti];
+                                double gauge = T.Parity != 0 ? 1.0 : -1.0;
+                                int colsT = T.Spin.Count * T.Eta.Count;
+                                // b[x] = Σ_{u,v} block[x, (u, v)]·Us[u, i]·Ue[v, j], the source's adapted column
+                                var bvec = new double[colsT];
+                                for (int x = 0; x < colsT; x++)
+                                {
+                                    double acc = 0;
+                                    int row = x * cols;
+                                    for (int u = 0; u < ns; u++)
+                                    {
+                                        double us = set.Us[u * ns + i];
+                                        if (us == 0.0) continue;
+                                        for (int v = 0; v < ne; v++) acc += block[row + u * ne + v] * us * set.Ue[v * ne + j];
+                                    }
+                                    bvec[x] = acc;
+                                }
+                                double* column = m + col * nh;
+                                if (T.Kind != SetKind.Fixed)
+                                {
+                                    var T0 = T.Kind == SetKind.Rep ? T : layout.Sets[T.Mirror];
+                                    double f = (T.Kind == SetKind.Rep ? 1.0 : sign) * gauge * invSqrt2;
+                                    int offT = half == 0 ? T0.OffPlus : T0.OffMinus;
+                                    for (int x = 0; x < colsT; x++) column[offT + x] += f * bvec[x];
+                                }
+                                else
+                                {
+                                    int offT = half == 0 ? T.OffPlus : T.OffMinus;
+                                    ProjectOntoFixed(T, x => bvec[x], sign, (row, value) => column[offT + row] += gauge * value);
+                                }
+                            }
+                        }
+                }
+            }
+        });
+    }
+
+    private static int ReverseBits(int x, int n)
+    {
+        int r = 0;
+        for (int i = 0; i < n; i++) if (((x >> i) & 1) != 0) r |= 1 << (n - 1 - i);
+        return r;
+    }
+
     private static bool HopAllowed(int x, int pair)
     {
         int bits = x & pair;
@@ -458,8 +892,14 @@ public static class XyChainSpin4Spectrum
         }
     }
 
+    internal enum SetKind { Rep, Partner, Fixed }
+
     /// <summary>One lit set S of a component: its spin factor (on the lit sites, in increasing site
-    /// order) and η factor (on the dark sites), each gauged by S, and the first column it owns.</summary>
+    /// order) and η factor (on the dark sites), each gauged by S, and the first column it owns. On the
+    /// reflected route also its place under the site reflection: the first set of a mirror pair (Rep),
+    /// the second, whose basis is the image of its mirror's (Partner), or a palindromic set (Fixed),
+    /// which carries the reflection's eigenvectors on each factor and its columns' places in the two
+    /// halves.</summary>
     internal sealed class LitSet
     {
         public int Mask;          // site l on bit N − 1 − l
@@ -468,6 +908,13 @@ public static class XyChainSpin4Spectrum
         public HighestWeight Spin = null!, Eta = null!;
         public double[] Gs = Array.Empty<double>(), Ge = Array.Empty<double>();
         public int Offset;
+        public int Parity;        // the sum of the lit site indices mod 2: F151's gauge on this set
+        public SetKind Kind;
+        public int Mirror = -1;   // the mirror set's index, on the reflected route
+        public int OffPlus, OffMinus;
+        public double[] Us = Array.Empty<double>(), Ue = Array.Empty<double>(); // Fixed: row-major eigenvectors
+        public int[] SigmaS = Array.Empty<int>(), SigmaE = Array.Empty<int>();
+        public int[] AdaptedIndex = Array.Empty<int>(); // Fixed: (i, j) ↦ its index within its half
 
         public int PackLit(int a) => Pack(a, LitBits);
         public int PackDark(int a) => Pack(a, DarkBits);
@@ -497,11 +944,12 @@ public static class XyChainSpin4Spectrum
 
     internal sealed class ComponentLayout
     {
-        public int N, TwoJEta, TwoJSpin, KetPopcount, BraPopcount, Dimension, MaxColumnsPerSet;
+        public int N, TwoJEta, TwoJSpin, KetPopcount, BraPopcount, Dimension, MaxColumnsPerSet, NPlus, NMinus;
+        public bool Reflected;
         public LitSet[] Sets = Array.Empty<LitSet>();
         public int[] SetOfMask = Array.Empty<int>();
 
-        public static ComponentLayout Build(int N, int twoJEta, int twoJSpin)
+        public static ComponentLayout Build(int N, int twoJEta, int twoJSpin, bool reflected = false)
         {
             if (((twoJEta + twoJSpin - N) & 1) != 0 || twoJEta + twoJSpin > N || twoJEta < 0 || twoJSpin < 0)
                 throw new ArgumentException($"no component (2j_η, 2j_spin) = ({twoJEta}, {twoJSpin}) at N = {N}.");
@@ -550,6 +998,7 @@ public static class XyChainSpin4Spectrum
                         }
                         for (int c = 0; c < eta.Count; c++) set.Ge[r * eta.Count + c] = sign * eta.Vectors[r * eta.Count + c];
                     }
+                    foreach (int lb in set.LitBits) set.Parity ^= (N - 1 - lb) & 1;
                     layout.SetOfMask[mask] = sets.Count;
                     sets.Add(set);
                     offset += spin.Count * eta.Count;
@@ -558,7 +1007,102 @@ public static class XyChainSpin4Spectrum
             }
             layout.Sets = sets.ToArray();
             layout.Dimension = offset;
+            if (reflected) layout.Reflect();
             return layout;
+        }
+
+        /// <summary>The reflected route's layout: each lit set's mirror, a pair's second basis made the
+        /// image of its first (the configurations read in reverse site order on both factors), the
+        /// reflection diagonalized on each factor of a palindromic set, and every owning set's place in
+        /// the two halves.</summary>
+        private void Reflect()
+        {
+            Reflected = true;
+            foreach (var set in Sets)
+            {
+                int mirrorMask = ReverseBits(set.Mask, N);
+                int mi = SetOfMask[mirrorMask];
+                if (mi < 0) throw new InvalidOperationException("the mirror of a lit set lies outside the component.");
+                set.Mirror = mi;
+                set.Kind = mirrorMask == set.Mask ? SetKind.Fixed : mirrorMask > set.Mask ? SetKind.Rep : SetKind.Partner;
+            }
+            foreach (var set in Sets.Where(x => x.Kind == SetKind.Partner))
+            {
+                var first = Sets[set.Mirror];
+                int k = set.LitBits.Length, ns = set.Spin.Count, ne = set.Eta.Count;
+                var gs = new double[set.Gs.Length];
+                for (int r = 0; r < set.Spin.Configs.Length; r++)
+                {
+                    int pre = set.Spin.RankOf[ReverseBits(set.Spin.Configs[r], k)];
+                    for (int u = 0; u < ns; u++) gs[r * ns + u] = first.Gs[pre * ns + u];
+                }
+                var ge = new double[set.Ge.Length];
+                for (int r = 0; r < set.Eta.Configs.Length; r++)
+                {
+                    int pre = set.Eta.RankOf[ReverseBits(set.Eta.Configs[r], N - k)];
+                    for (int v = 0; v < ne; v++) ge[r * ne + v] = first.Ge[pre * ne + v];
+                }
+                set.Gs = gs;
+                set.Ge = ge;
+            }
+            int plus = 0, minus = 0;
+            foreach (var set in Sets)
+            {
+                int ns = set.Spin.Count, ne = set.Eta.Count;
+                if (set.Kind == SetKind.Partner) continue;
+                set.OffPlus = plus;
+                set.OffMinus = minus;
+                if (set.Kind == SetKind.Rep) { plus += ns * ne; minus += ns * ne; continue; }
+                (set.Us, set.SigmaS) = ReflectionEigenbasis(set.Gs, set.Spin, ns, set.LitBits.Length);
+                (set.Ue, set.SigmaE) = ReflectionEigenbasis(set.Ge, set.Eta, ne, set.DarkBits.Length);
+                set.AdaptedIndex = new int[ns * ne];
+                int p0 = 0, m0 = 0;
+                for (int i = 0; i < ns; i++)
+                    for (int j = 0; j < ne; j++)
+                        set.AdaptedIndex[i * ne + j] = set.SigmaS[i] * set.SigmaE[j] > 0 ? p0++ : m0++;
+                plus += p0;
+                minus += m0;
+            }
+            NPlus = plus;
+            NMinus = minus;
+        }
+
+        /// <summary>The reflection on one factor of a palindromic set, M = Gᵀ·P·G with P reading the
+        /// configurations in reverse order, and its orthonormal eigenvectors with their signs ±1.</summary>
+        private static (double[] Vectors, int[] Signs) ReflectionEigenbasis(double[] g, HighestWeight hw, int count, int bits)
+        {
+            int rows = hw.Configs.Length;
+            var m = new double[count, count];
+            for (int r = 0; r < rows; r++)
+            {
+                int rr = hw.RankOf[ReverseBits(hw.Configs[r], bits)];
+                for (int a = 0; a < count; a++)
+                {
+                    double ga = g[rr * count + a];
+                    if (ga == 0.0) continue;
+                    for (int b = 0; b < count; b++) m[a, b] += ga * g[r * count + b];
+                }
+            }
+            for (int a = 0; a < count; a++)
+                for (int b = a + 1; b < count; b++)
+                {
+                    double avg = 0.5 * (m[a, b] + m[b, a]);
+                    m[a, b] = m[b, a] = avg;
+                }
+            var evd = Matrix<double>.Build.DenseOfArray(m).Evd(Symmetricity.Symmetric);
+            var vectors = new double[count * count];
+            var signs = new int[count];
+            for (int c = 0; c < count; c++)
+            {
+                double lambda = evd.EigenValues[c].Real;
+                // an orthogonal involution: ±1 to the eigensolver's rounding (about 1e-15 here); the
+                // threshold only tells a wrong construction from that rounding
+                if (Math.Abs(Math.Abs(lambda) - 1.0) > 1e-8)
+                    throw new InvalidOperationException($"the reflection on a factor has the eigenvalue {lambda}, not ±1.");
+                signs[c] = lambda > 0 ? 1 : -1;
+                for (int r = 0; r < count; r++) vectors[r * count + c] = evd.EigenVectors[r, c];
+            }
+            return (vectors, signs);
         }
     }
 

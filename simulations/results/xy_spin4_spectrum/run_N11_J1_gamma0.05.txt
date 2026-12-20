@@ -1,0 +1,70 @@
+# MKL: active, MaxDegreeOfParallelism = 24
+# block-spectrum --refine spin4: N=11, J=1, gamma=uniform 0.05
+# components: 42, largest 47190 rows (largest joint-popcount sector 213444)
+#   component (3/2, 4/2): 17160 rows, RealReflected (8600 + 8560), in 635.4 s (matrix 0.1 s, the rest the eigensolve) (at 10.6 min)
+#   component (2/2, 5/2): 11583 rows, RealReflected (5814 + 5769), in 162.4 s (matrix 0.1 s, the rest the eigensolve) (at 13.3 min)
+#   component (0/2, 5/2): 7865 rows, RealReflected (3955 + 3910), in 66.3 s (matrix 0.0 s, the rest the eigensolve) (at 14.4 min)
+#   component (1/2, 6/2): 5005 rows, RealReflected (2510 + 2495), in 25.3 s (matrix 0.0 s, the rest the eigensolve) (at 14.8 min)
+#   component (4/2, 5/2): 4290 rows, RealReflected (2150 + 2140), in 10.1 s (matrix 0.0 s, the rest the eigensolve) (at 15.0 min)
+#   component (3/2, 6/2): 3003 rows, RealReflected (1504 + 1499), in 2.5 s (matrix 0.0 s, the rest the eigensolve) (at 15.0 min)
+#   component (2/2, 7/2): 1430 rows, RealReflected (720 + 710), in 0.3 s (matrix 0.0 s, the rest the eigensolve) (at 15.0 min)
+#   component (0/2, 7/2): 1144 rows, RealReflected (584 + 560), in 0.2 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (5/2, 6/2): 462 rows, RealReflected (236 + 226), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (1/2, 8/2): 429 rows, RealReflected (215 + 214), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (4/2, 7/2): 330 rows, RealReflected (170 + 160), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (3/2, 8/2): 165 rows, RealReflected (85 + 80), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (0/2, 9/2): 65 rows, RealReflected (35 + 30), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (2/2, 9/2): 55 rows, RealReflected (30 + 25), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (1/2, 10/2): 11 rows, RealReflected (6 + 5), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (0/2, 11/2): 1 rows, RealReflected (1 + 0), in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 15.1 min)
+#   component (0/2, 3/2): 23595 rows, RealReflected (11835 + 11760), in 1353.5 s (matrix 0.4 s, the rest the eigensolve) (at 22.6 min)
+#   component (1/2, 4/2): 23595 rows, RealReflected (11805 + 11790), in 1443.9 s (matrix 0.3 s, the rest the eigensolve) (at 24.1 min)
+#   component (0/2, 1/2): 28314 rows, RealReflected (14182 + 14132), in 2011.3 s (matrix 0.6 s, the rest the eigensolve) (at 33.5 min)
+#   component (2/2, 3/2): 37752 rows, RealReflected (18896 + 18856), in 3152.8 s (matrix 0.5 s, the rest the eigensolve) (at 52.6 min)
+#   component (1/2, 2/2): 47190 rows, RealReflected (23620 + 23570), in 4789.2 s (matrix 0.7 s, the rest the eigensolve) (at 79.8 min)
+# computed 4194304 eigenvalues (4^N = 4194304) in 4789.6 s
+# palindrome inside a component: none to read (no component with j_eta = j_spin at odd N)
+#   2j_eta  2j_spin  dimension  multiplicity  from_fold  route
+#        1        2      47190             6      False  RealReflected
+#        2        1      47190             6       True  RealReflected
+#        2        3      37752            12      False  RealReflected
+#        3        2      37752            12       True  RealReflected
+#        0        1      28314             2      False  RealReflected
+#        1        0      28314             2       True  RealReflected
+#        0        3      23595             4      False  RealReflected
+#        1        4      23595            10      False  RealReflected
+#        3        0      23595             4       True  RealReflected
+#        4        1      23595            10       True  RealReflected
+#        3        4      17160            20      False  RealReflected
+#        4        3      17160            20       True  RealReflected
+#        2        5      11583            18      False  RealReflected
+#        5        2      11583            18       True  RealReflected
+#        0        5       7865             6      False  RealReflected
+#        5        0       7865             6       True  RealReflected
+#        1        6       5005            14      False  RealReflected
+#        6        1       5005            14       True  RealReflected
+#        4        5       4290            30      False  RealReflected
+#        5        4       4290            30       True  RealReflected
+#        3        6       3003            28      False  RealReflected
+#        6        3       3003            28       True  RealReflected
+#        2        7       1430            24      False  RealReflected
+#        7        2       1430            24       True  RealReflected
+#        0        7       1144             8      False  RealReflected
+#        7        0       1144             8       True  RealReflected
+#        5        6        462            42      False  RealReflected
+#        6        5        462            42       True  RealReflected
+#        1        8        429            18      False  RealReflected
+#        8        1        429            18       True  RealReflected
+#        4        7        330            40      False  RealReflected
+#        7        4        330            40       True  RealReflected
+#        3        8        165            36      False  RealReflected
+#        8        3        165            36       True  RealReflected
+#        0        9         65            10      False  RealReflected
+#        9        0         65            10       True  RealReflected
+#        2        9         55            30      False  RealReflected
+#        9        2         55            30       True  RealReflected
+#        1       10         11            22      False  RealReflected
+#       10        1         11            22       True  RealReflected
+#        0       11          1            12      False  RealReflected
+#       11        0          1            12       True  RealReflected
+# wrote D:/Entwicklung/Projekte Privat/R-equals-C-Psi-squared/simulations/results/xy_spin4_spectrum/spectrum_N11_J1_gamma0.05.csv

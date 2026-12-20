@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 using RCPsiSquared.Core.BlockSpectrum;
+using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Pauli;
 using RCPsiSquared.Core.Tests.TestHelpers;
 using Xunit;
@@ -182,18 +183,23 @@ public class XyChainSpin4SpectrumTests
     /// Q from 0.01 to 100 at fixed rates, so the structure of L changes and S moves by more than two
     /// decades. The deviation stays inside 100·ε·S at every Q, and its ratio to ε·S stays within a
     /// factor 30 of itself. The 30 is an allowance, not a calibration: the ratio's own spread over these
-    /// five points was 1.9 on 2026-12-19, and nothing else measures how far zgeev's rounding prefactor
-    /// wanders for this matrix family. A deviation of fixed size, or one following another law, would
-    /// move the ratio by about the factor S moves, 231 here.</summary>
-    [Fact]
-    public void SpectralLaw_HoldsAcrossFourDecadesOfTheCoupling()
+    /// five points is printed (1.9 on the complex route on 2026-12-19; 1.5 on the real and 1.6 on the
+    /// reflected route on 2026-12-20), and nothing else measures
+    /// how far the eigensolvers' rounding prefactor wanders for this matrix family. A deviation of fixed
+    /// size, or one following another law, would move the ratio by about the factor S moves, 231 here.
+    /// The generic inputs take the real route (dgeev against the per-block zgeev), the mirror-symmetric
+    /// ones the reflected halves.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SpectralLaw_HoldsAcrossFourDecadesOfTheCoupling(bool mirror)
     {
         const int N = 5;
-        var gammas = Rates(N);
+        var gammas = mirror ? MirrorRates(N) : Rates(N);
         var ratios = new List<double>();
         foreach (double Q in new[] { 0.01, 0.1, 1.0, 10.0, 100.0 })
         {
-            var bondJ = Hops(N).Select(j => Q * j).ToArray();
+            var bondJ = (mirror ? MirrorHops(N) : Hops(N)).Select(j => Q * j).ToArray();
             var H = PauliHamiltonian.XYChain(N, bondJ).ToMatrix();
             double scale = LargestBlockNorm(H, gammas, N);
             double dev = AssertSpectraAgree(XyChainSpin4Spectrum.ComputeSpectrum(H, gammas, N),
@@ -205,9 +211,10 @@ public class XyChainSpin4SpectrumTests
         Assert.True(ratios.Max() <= 30 * ratios.Min(), $"the ratio to ε·S spreads by {ratios.Max() / ratios.Min():G3} > 30");
     }
 
-    /// <summary>A budget that holds only the largest matrix: no solves hold more than it at once, the
+    /// <summary>A budget that holds only the largest matrix (real, 8·n² bytes, the generic hops taking
+    /// the real route): no solves hold more than it at once, the
     /// others wait while the largest runs, and the result is the same bit for bit (the same matrices
-    /// through zgeev on the same thread count; only the order of the solves differs); a budget one byte below the
+    /// through dgeev on the same thread count; only the order of the solves differs); a budget one byte below the
     /// largest matrix is refused before any solve. N = 8, so that the largest solve lasts long enough
     /// for the next to find it running.</summary>
     [SkippableFact]
@@ -217,7 +224,7 @@ public class XyChainSpin4SpectrumTests
         const int N = 8;
         var hops = Hops(N); var gammas = Rates(N);
         long largest = (long)XyChainSpin4Spectrum.Components(N).Max(c => c.Dimension);
-        long budget = largest * largest * 16L;
+        long budget = largest * largest * 8L;
         int solves = 0;
         var tight = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, budget, log: _ => Interlocked.Increment(ref solves));
         var (peak, waits) = XyChainSpin4Spectrum.LastBudgetUse;
@@ -230,6 +237,7 @@ public class XyChainSpin4SpectrumTests
         {
             var other = roomy[(c.TwoJEta, c.TwoJSpin)].Eigenvalues;
             Assert.Equal(other.Length, c.Eigenvalues.Length);
+            Assert.Equal(XyChainSpin4Spectrum.Route.Real, c.Route);
             for (int i = 0; i < other.Length; i++)
                 Assert.True(c.Eigenvalues[i] == other[i],
                     $"budget ({c.TwoJEta}/2, {c.TwoJSpin}/2): eigenvalue {i} differs, {c.Eigenvalues[i]} against {other[i]}");
@@ -293,6 +301,178 @@ public class XyChainSpin4SpectrumTests
         Assert.False(XyChainSpin4Spectrum.TryReadHops(siteDependent, N, out _));
         Assert.Throws<ArgumentException>(() =>
             XyChainSpin4Spectrum.ComputeSpectrum(With(PauliTerm.TwoSite(N, 1, PauliLetter.Z, 2, PauliLetter.Z, 0.3)), Rates(N), N));
+    }
+
+    /// <summary>Mirror-symmetric hops and rates: the coupling and the rate of a site read the same from
+    /// both ends, so the site reflection commutes with L and the reflected route applies.</summary>
+    private static double[] MirrorHops(int N) => Enumerable.Range(0, N - 1).Select(b => BondJ[Math.Min(b, N - 2 - b)]).ToArray();
+    private static double[] MirrorRates(int N) => Enumerable.Range(0, N).Select(l => Gammas[Math.Min(l, N - 1 - l)]).ToArray();
+
+    /// <summary>The real eigensolver against itself on the other integer width and against zgeev on
+    /// the same matrix taken complex: three routes to one spectrum, at the eigensolver's law.</summary>
+    [Fact]
+    public unsafe void RealEigenvalues_Ilp64AndLp64AndComplexAgree()
+    {
+        const int n = 80;
+        var rng = new Random(20261220);
+        var m = new double[n * n];
+        for (int i = 0; i < m.Length; i++) m[i] = rng.NextDouble() * 2 - 1;
+        double fro = Math.Sqrt(m.Sum(x => x * x));
+        Complex[] Lp64() { var c = (double[])m.Clone(); fixed (double* p = c) return MklDirect.RealEigenvaluesOnlyNative((IntPtr)p, n); }
+        Complex[] Ilp64() { var c = (double[])m.Clone(); fixed (double* p = c) return MklDirect.RealEigenvaluesOnlyNative((IntPtr)p, n, forceIlp64: true); }
+        var z = m.Select(x => new Complex(x, 0)).ToArray();
+        var complex = MklDirect.EigenvaluesOnlyRaw(z, n);
+        var lp = Lp64();
+        AssertSpectraAgree(lp, Ilp64(), fro, "LP64 against ILP64");
+        AssertSpectraAgree(lp, complex, fro, "dgeev against zgeev");
+    }
+
+    /// <summary>The real form is the complex component matrix in F151's gauge, entry by entry and bit
+    /// for bit: the diagonal equal, an off-diagonal entry minus the complex one's imaginary part where
+    /// its row's lit set is odd and plus it where even, the complex entry's real part 0.0. Both are the
+    /// same accumulation, sign for sign, so the comparison is exact.</summary>
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void RealForm_IsTheGaugedComplexMatrix_BitForBit(int N)
+    {
+        var hops = Hops(N); var gammas = Rates(N);
+        int checkedEntries = 0;
+        foreach (var c in XyChainSpin4Spectrum.Components(N))
+        {
+            var layout = XyChainSpin4Spectrum.ComponentLayout.Build(N, c.TwoJEta, c.TwoJSpin);
+            int n = layout.Dimension;
+            var rowOdd = new bool[n];
+            foreach (var set in layout.Sets)
+                for (int y = 0; y < set.Spin.Count * set.Eta.Count; y++) rowOdd[set.Offset + y] = set.Parity != 0;
+            var complex = XyChainSpin4Spectrum.ComponentMatrixColumnMajor(N, c.TwoJEta, c.TwoJSpin, hops, gammas);
+            var real = XyChainSpin4Spectrum.RealComponentMatrixColumnMajor(N, c.TwoJEta, c.TwoJSpin, hops, gammas);
+            for (int col = 0; col < n; col++)
+                for (int row = 0; row < n; row++)
+                {
+                    var z = complex[(long)col * n + row];
+                    double r = real[(long)col * n + row];
+                    if (row == col)
+                        Assert.True(r == z.Real && z.Imaginary == 0.0, $"N={N} ({c.TwoJEta}/2, {c.TwoJSpin}/2) diagonal {row}: {r} against {z}");
+                    else
+                    {
+                        Assert.True(z.Real == 0.0, $"N={N} ({c.TwoJEta}/2, {c.TwoJSpin}/2) [{row},{col}]: real part {z.Real}");
+                        double expected = rowOdd[row] ? -z.Imaginary : z.Imaginary;
+                        Assert.True(r == expected, $"N={N} ({c.TwoJEta}/2, {c.TwoJSpin}/2) [{row},{col}]: {r} against {expected}");
+                        if (z.Imaginary != 0.0)
+                        {
+                            Assert.True(rowOdd[row] != rowOdd[col], $"N={N}: a hop joins two lit sets of one parity at [{row},{col}]");
+                            checkedEntries++;
+                        }
+                    }
+                }
+        }
+        _out.WriteLine($"N={N}: {checkedEntries} hop entries compared exactly");
+        Assert.True(checkedEntries > 0);
+    }
+
+    /// <summary>The reflected halves split the real component: their sizes add up to it, and their
+    /// spectra together are its spectrum, at the eigensolver's law; where F151's gauge anticommutes with
+    /// the reflection (even N, 2j_η odd) the route is refused.</summary>
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    [InlineData(7)]
+    public unsafe void ReflectedHalves_SplitTheRealComponent(int N)
+    {
+        var hops = MirrorHops(N); var gammas = MirrorRates(N);
+        double scale = LargestBlockNorm(PauliHamiltonian.XYChain(N, hops).ToMatrix(), gammas, N);
+        int split = 0;
+        foreach (var c in XyChainSpin4Spectrum.Components(N))
+        {
+            if (!XyChainSpin4Spectrum.GaugeCommutesWithReflection(N, c.TwoJEta))
+            {
+                Assert.True(N % 2 == 0 && c.TwoJEta % 2 == 1);
+                Assert.Throws<ArgumentException>(() => XyChainSpin4Spectrum.ReflectedHalvesColumnMajor(N, c.TwoJEta, c.TwoJSpin, hops, gammas));
+                continue;
+            }
+            var (plus, np, minus, nm) = XyChainSpin4Spectrum.ReflectedHalvesColumnMajor(N, c.TwoJEta, c.TwoJSpin, hops, gammas);
+            Assert.Equal(c.Dimension, np + nm);
+            var real = XyChainSpin4Spectrum.RealComponentMatrixColumnMajor(N, c.TwoJEta, c.TwoJSpin, hops, gammas);
+            Complex[] Solve(double[] a, int n) { var copy = (double[])a.Clone(); fixed (double* p = copy) return MklDirect.RealEigenvaluesOnlyNative((IntPtr)p, n); }
+            var halves = Solve(plus, np).Concat(Solve(minus, nm)).ToArray();
+            AssertSpectraAgree(halves, Solve(real, c.Dimension), scale, $"N={N} ({c.TwoJEta}/2, {c.TwoJSpin}/2) halves {np} + {nm}");
+            // the halves are an orthogonal change of basis of the real component, block by block, so
+            // their squared Frobenius norms add up to its own, to the rounding of the entries (relative
+            // ε per entry); the spectrum alone would not see the √2 and 1/√2 factors dropped together
+            double halvesNorm = plus.Sum(x => x * x) + minus.Sum(x => x * x), realNorm = real.Sum(x => x * x);
+            Assert.True(Math.Abs(halvesNorm - realNorm) <= 100 * Eps * realNorm,
+                $"N={N} ({c.TwoJEta}/2, {c.TwoJSpin}/2): ‖L₊‖² + ‖L₋‖² = {halvesNorm:R} against ‖L‖² = {realNorm:R}");
+            if (np > 0 && nm > 0) split++;
+        }
+        Assert.True(split > 0, "no component was split in two");
+    }
+
+    /// <summary>Which route each component takes: generic hops and rates the real form everywhere;
+    /// mirror-symmetric ones the reflected halves wherever F151's gauge commutes with the reflection
+    /// (every component at odd N, the ones with 2j_η even at even N), else the real form. Forcing the
+    /// reflected route on generic inputs is refused.</summary>
+    [Theory]
+    [InlineData(6)]
+    [InlineData(7)]
+    public void Routes_FollowTheMirrorAndF151(int N)
+    {
+        var generic = XyChainSpin4Spectrum.ComputeComponents(Hops(N), Rates(N), log: null);
+        Assert.All(generic, c => Assert.Equal(XyChainSpin4Spectrum.Route.Real, c.Route));
+        var mirrored = XyChainSpin4Spectrum.ComputeComponents(MirrorHops(N), MirrorRates(N), log: null);
+        foreach (var c in mirrored)
+        {
+            // F151's rule written out, not read off the predicate: the gauge commutes with the
+            // reflection at odd N, and at even N where 2j_η of the solved component is even
+            int solvedEta = c.FromFold ? c.TwoJSpin : c.TwoJEta;
+            var expected = N % 2 == 1 || solvedEta % 2 == 0
+                ? XyChainSpin4Spectrum.Route.RealReflected : XyChainSpin4Spectrum.Route.Real;
+            Assert.Equal(expected, c.Route);
+            Assert.Equal(expected == XyChainSpin4Spectrum.Route.RealReflected, XyChainSpin4Spectrum.GaugeCommutesWithReflection(N, solvedEta));
+        }
+        if (N % 2 == 1) Assert.All(mirrored, c => Assert.Equal(XyChainSpin4Spectrum.Route.RealReflected, c.Route));
+        Assert.Throws<ArgumentException>(() => XyChainSpin4Spectrum.ComputeComponents(Hops(N), Rates(N),
+            new XyChainSpin4Spectrum.Options(ForceRoute: XyChainSpin4Spectrum.Route.RealReflected)));
+    }
+
+    /// <summary>Every route against the per-block spectrum, on mirror-symmetric inputs where the
+    /// reflected route is the default.</summary>
+    [Theory]
+    [InlineData(3, XyChainSpin4Spectrum.Route.Complex)]
+    [InlineData(5, XyChainSpin4Spectrum.Route.Real)]
+    [InlineData(5, XyChainSpin4Spectrum.Route.RealReflected)]
+    [InlineData(6, XyChainSpin4Spectrum.Route.RealReflected)]
+    [InlineData(7, XyChainSpin4Spectrum.Route.RealReflected)]
+    public void EveryRoute_MatchesThePerBlockSpectrum(int N, XyChainSpin4Spectrum.Route route)
+    {
+        var hops = MirrorHops(N); var gammas = MirrorRates(N);
+        var H = PauliHamiltonian.XYChain(N, hops).ToMatrix();
+        var components = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, new XyChainSpin4Spectrum.Options(ForceRoute: route));
+        AssertSpectraAgree(XyChainSpin4Spectrum.Expand(components), LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(H, gammas, N),
+            LargestBlockNorm(H, gammas, N), $"N={N} {route}");
+    }
+
+    /// <summary>The callback sees every component once, the solved ones and the ones read off the
+    /// fold, with all 4^N eigenvalues among them: what a run cut short has written is a part of the
+    /// whole and nothing twice.</summary>
+    [Fact]
+    public void OnComponent_SeesEveryComponentOnce()
+    {
+        const int N = 7;
+        var seen = new System.Collections.Concurrent.ConcurrentBag<XyChainSpin4Spectrum.Component>();
+        var result = XyChainSpin4Spectrum.ComputeComponents(MirrorHops(N), MirrorRates(N),
+            new XyChainSpin4Spectrum.Options(OnComponent: seen.Add));
+        Assert.Equal(result.Count, seen.Count);
+        Assert.Equal(result.Select(c => (c.TwoJEta, c.TwoJSpin)).OrderBy(t => t), seen.Select(c => (c.TwoJEta, c.TwoJSpin)).OrderBy(t => t));
+        Assert.Equal(1L << (2 * N), seen.Sum(c => (long)c.Eigenvalues.Length * c.Multiplicity));
+        var byLabel = result.ToDictionary(c => (c.TwoJEta, c.TwoJSpin));
+        foreach (var c in seen)
+        {
+            var r = byLabel[(c.TwoJEta, c.TwoJSpin)];
+            Assert.Equal(r.FromFold, c.FromFold);
+            Assert.Equal(r.Route, c.Route);
+            Assert.True(r.Eigenvalues.SequenceEqual(c.Eigenvalues), $"({c.TwoJEta}/2, {c.TwoJSpin}/2): the callback saw other eigenvalues");
+        }
     }
 
     [Fact]

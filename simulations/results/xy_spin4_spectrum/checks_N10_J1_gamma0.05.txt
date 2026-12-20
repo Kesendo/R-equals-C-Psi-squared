@@ -3,8 +3,9 @@ N=10: 1048576 eigenvalues with multiplicity (4^N = 1048576)
   k=2: sum lambda^k = -9.1488256000e+06-6.4915184339e-11j, tr L^k = -9.1488256000e+06+0.0000000000e+00j, |diff| 1.12e-08, relative 1.22e-15 (5.2 eps*sum|lambda|^k)
   k=3: sum lambda^k = 1.3985382400e+07+2.7121132007e-09j, tr L^k = 1.3985382400e+07+0.0000000000e+00j, |diff| 1.15e-08, relative 8.22e-16 (1.1 eps*sum|lambda|^k)
   k=4: sum lambda^k = 2.2642085069e+08+6.5119820647e-10j, tr L^k = 2.2642085069e+08+0.0000000000e+00j, |diff| 3.87e-07, relative 1.71e-15 (7.1 eps*sum|lambda|^k)
-  block (9,9), 100 rows, dense against the components that meet it: 2.2e-14; labels exchanged (the control): 8.2e-01
-  block (9,8), 450 rows, dense against the components that meet it: 4.4e-14; labels exchanged (the control): 8.0e-01
+  block (9,9), 100 rows, dense against the components that meet it: 2.6e-14; labels exchanged (the control): 8.2e-01
+  block (9,8), 450 rows, dense against the components that meet it: 6.7e-14; labels exchanged (the control): 8.0e-01
+  eigenvalues within 1e-9 of -0.2: 135 with multiplicity, all within 7.22e-16; by component (2j_eta, 2j_spin): rows {(8, 2): 5}; the nearest other eigenvalue 0.0182 away
 sector (5,5): 63504 eigenvalues from the components with integer spins (C(10,5)^2 = 63504)
   Ritz 0.000000: nearest 0.000000000-0.000000000i in component (2j_eta, 2j_spin) = (10, 0), distance 0.00e+00
   Ritz -0.200000: nearest -0.200000000-0.000000000i in component (2j_eta, 2j_spin) = (8, 2), distance 5.55e-17

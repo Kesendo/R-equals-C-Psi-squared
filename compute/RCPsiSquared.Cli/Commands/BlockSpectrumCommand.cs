@@ -19,7 +19,8 @@ namespace RCPsiSquared.Cli.Commands;
 ///
 /// <para>Usage: <c>rcpsi block-spectrum --N 6 [--gamma 0.5] [--J 1.0] [--refine f71|none]
 /// [--verify | --no-verify] [--top K]</c>, or <c>rcpsi block-spectrum --N 10 --refine spin4
-/// [--J 1.0 | --J-list ...] [--gamma 0.5 | --gamma-list ...] [--out file.csv] [--memory-gb G]</c> for the XY chain one
+/// [--J 1.0 | --J-list ...] [--gamma 0.5 | --gamma-list ...] [--out file.csv] [--memory-gb G]
+/// [--spin4-route complex|real|reflected]</c> for the XY chain one
 /// component of its two SU(2)s at a time (<see cref="RunSpin4"/>).</para>
 ///
 /// <para>The <c>--verify</c> flag additionally diagonalises the full L directly and asserts
@@ -90,7 +91,7 @@ public static class BlockSpectrumCommand
         {
             if (verify) throw new ArgumentException("--verify is not available with --refine spin4.");
             return RunSpin4(N, J, jExplicit, p.OptionalString("J-list"), gammaPerSite, gammaDescriptor, p.OptionalString("out"),
-                p.OptionalDouble("memory-gb"));
+                p.OptionalDouble("memory-gb"), p.OptionalString("spin4-route"));
         }
         double f71AsymNorm = InhomogeneousGammaF71BreakingWitness.F71AsymmetryNorm(gammaPerSite);
 
@@ -231,15 +232,30 @@ public static class BlockSpectrumCommand
     /// component and a table of all of them; <c>--out</c> writes every component's eigenvalues as CSV
     /// (two_j_eta, two_j_spin, dimension, multiplicity, from_fold, re, im; one row per eigenvalue,
     /// without its multiplicity); <c>--memory-gb</c> sets the budget for the dense matrices held at
-    /// once (default seven tenths of physical memory). The palindrome is read only inside the
+    /// once (default seven tenths of physical memory); <c>--spin4-route complex|real|reflected</c> forces
+    /// one route on every component (default: the reflected real halves where hops and rates are
+    /// mirror-symmetric and F151's gauge commutes with the reflection, else the real form; a forced
+    /// reflected route also takes the real form where the gauge anticommutes, and is refused on inputs
+    /// that are not mirror-symmetric). The CSV is written to <c>file.csv.partial</c> component by
+    /// component as each finishes and takes its name only when the run has ended, so a run that fails
+    /// leaves an existing file untouched and a run cut short keeps what it solved; a partial file left by
+    /// an earlier run is refused, not overwritten. The row order follows the solves; lines end in LF. The palindrome is read only inside the
     /// components with j_η = j_spin, which are solved and fold onto themselves (none at odd N); it
     /// reads the basis gauges and not L itself, and on the other components it holds by construction,
     /// their partner read off the fold. <c>--J</c> and <c>--J-list</c> exclude each other;
-    /// <c>--top</c> is ignored here, and <c>--J-list</c>, <c>--out</c> and <c>--memory-gb</c> are read
-    /// only here.</summary>
+    /// <c>--top</c> is ignored here, and <c>--J-list</c>, <c>--out</c>, <c>--memory-gb</c> and
+    /// <c>--spin4-route</c> are read only here.</summary>
     private static int RunSpin4(int N, double J, bool jExplicit, string? jList, double[] gammaPerSite, string gammaDescriptor,
-        string? outPath, double? memoryGb)
+        string? outPath, double? memoryGb, string? routeName)
     {
+        XyChainSpin4Spectrum.Route? route = routeName switch
+        {
+            null => null,
+            "complex" => XyChainSpin4Spectrum.Route.Complex,
+            "real" => XyChainSpin4Spectrum.Route.Real,
+            "reflected" => XyChainSpin4Spectrum.Route.RealReflected,
+            _ => throw new ArgumentException($"unknown --spin4-route {routeName}; expected complex, real or reflected."),
+        };
         if (N < 2) throw new ArgumentException("--refine spin4 needs N ≥ 2 (a chain with at least one bond).");
         if (jList is not null && jExplicit)
             throw new ArgumentException("--J and --J-list are mutually exclusive.");
@@ -258,9 +274,51 @@ public static class BlockSpectrumCommand
                           $"(largest joint-popcount sector {JointPopcountSectors.MaxSectorSize(N)})");
         var sw = Stopwatch.StartNew();
         Action<string> log = line => Console.WriteLine($"#   {line} (at {sw.Elapsed.TotalMinutes:F1} min)");
-        var components = memoryGb is double gb
-            ? XyChainSpin4Spectrum.ComputeComponents(hops, gammaPerSite, (long)(gb * 1e9), log)
-            : XyChainSpin4Spectrum.ComputeComponents(hops, gammaPerSite, log);
+        // The rows go to outPath + ".partial" as each component finishes, and the file takes the name
+        // outPath only once the run has ended: a run that fails leaves an existing outPath as it was, a
+        // run cut short leaves the partial file with every finished component (a component is complete
+        // where its rows number its dimension), and a partial file left by an earlier run is refused
+        // rather than overwritten. The partial file is opened before the solves, so an unwritable path
+        // fails at once, and removed again when the run fails before any component was written.
+        StreamWriter? writer = null;
+        string? partialPath = outPath is null ? null : outPath + ".partial";
+        int written = 0;
+        if (partialPath is not null)
+        {
+            if (File.Exists(partialPath))
+                throw new IOException($"{partialPath} exists, left by an earlier run: rename or remove it first.");
+            writer = new StreamWriter(partialPath) { NewLine = "\n" };
+            writer.WriteLine("two_j_eta,two_j_spin,dimension,multiplicity,from_fold,re,im");
+            writer.Flush();
+        }
+        var gate = new object();
+        Action<XyChainSpin4Spectrum.Component>? onComponent = writer is null ? null : c =>
+        {
+            lock (gate)
+            {
+                var sb = new System.Text.StringBuilder();
+                foreach (var z in c.Eigenvalues)
+                    sb.Append(string.Join(",", c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity,
+                        c.FromFold ? 1 : 0, z.Real.ToString("R", inv), z.Imaginary.ToString("R", inv))).Append('\n');
+                writer.Write(sb.ToString());
+                writer.Flush();
+                written++;
+            }
+        };
+        IReadOnlyList<XyChainSpin4Spectrum.Component> components;
+        bool finished = false;
+        try
+        {
+            components = XyChainSpin4Spectrum.ComputeComponents(hops, gammaPerSite, new XyChainSpin4Spectrum.Options(
+                MemoryBudgetBytes: memoryGb is double gb ? (long)(gb * 1e9) : null, ForceRoute: route, Log: log, OnComponent: onComponent));
+            finished = true;
+        }
+        finally
+        {
+            writer?.Dispose();
+            if (partialPath is not null && !finished && written == 0) File.Delete(partialPath);
+        }
+        if (outPath is not null) File.Move(partialPath!, outPath, overwrite: true);
         sw.Stop();
         long total = components.Sum(c => (long)c.Eigenvalues.Length * c.Multiplicity);
         Console.WriteLine($"# computed {total} eigenvalues (4^N = {1L << (2 * N)}) in {sw.Elapsed.TotalSeconds:F1} s");
@@ -279,19 +337,10 @@ public static class BlockSpectrumCommand
             Console.WriteLine($"# palindrome inside the {selfFolded.Count} components with j_eta = j_spin (λ → −2Σγ − λ̄): " +
                               $"max |Δλ| = {palindromeDev:E3}; a reading of the basis gauges, not of L itself (a wrong hop sign keeps it)");
         }
-        Console.WriteLine("#   2j_eta  2j_spin  dimension  multiplicity  from_fold");
+        Console.WriteLine("#   2j_eta  2j_spin  dimension  multiplicity  from_fold  route");
         foreach (var c in components.OrderByDescending(c => c.Dimension))
-            Console.WriteLine($"#   {c.TwoJEta,6}  {c.TwoJSpin,7}  {c.Dimension,9}  {c.Multiplicity,12}  {c.FromFold}");
-        if (outPath is not null)
-        {
-            using var w = new StreamWriter(outPath);
-            w.WriteLine("two_j_eta,two_j_spin,dimension,multiplicity,from_fold,re,im");
-            foreach (var c in components)
-                foreach (var z in c.Eigenvalues)
-                    w.WriteLine(string.Join(",", c.TwoJEta, c.TwoJSpin, c.Dimension, c.Multiplicity,
-                        c.FromFold ? 1 : 0, z.Real.ToString("R", inv), z.Imaginary.ToString("R", inv)));
-            Console.WriteLine($"# wrote {outPath}");
-        }
+            Console.WriteLine($"#   {c.TwoJEta,6}  {c.TwoJSpin,7}  {c.Dimension,9}  {c.Multiplicity,12}  {c.FromFold,9}  {c.Route}");
+        if (outPath is not null) Console.WriteLine($"# wrote {outPath}");
         return total == 1L << (2 * N) ? 0 : 4;
     }
 

@@ -1,0 +1,8 @@
+N=10: 1048576 eigenvalues with multiplicity (4^N = 1048576)
+  k=1: sum lambda^k = -3.0562398801e+06-9.0594198809e-14j, tr L^k = -3.0562398801e+06+0.0000000000e+00j, |diff| 2.33e-09, relative 7.62e-16 (1.7 eps*sum|lambda|^k)
+  k=2: sum lambda^k = -2.4865952823e+07+7.5637274222e-12j, tr L^k = -2.4865952823e+07+0.0000000000e+00j, |diff| 7.56e-12, relative 3.04e-19 (0.0 eps*sum|lambda|^k)
+  k=3: sum lambda^k = 2.6935411658e+08+2.0790480448e-10j, tr L^k = 2.6935411658e+08+0.0000000000e+00j, |diff| 4.17e-07, relative 1.55e-15 (5.0 eps*sum|lambda|^k)
+  k=4: sum lambda^k = 1.4617518188e+09+6.5671201810e-10j, tr L^k = 1.4617518188e+09+0.0000000000e+00j, |diff| 4.77e-06, relative 3.26e-15 (5.6 eps*sum|lambda|^k)
+  block (9,9), 100 rows, dense against the components that meet it: 7.2e-14; labels exchanged (the control): 5.7e+00
+  block (9,8), 450 rows, dense against the components that meet it: 9.8e-14; labels exchanged (the control): 4.7e+00
+  against cs_spin4_N10_profile_final.csv: 36 components, dimension and multiplicity columns and row counts equal; joining distance 1e-09: clusters out of balance 0; the widest balanced cluster 1.8e-12 across (component (2, 2)); the nearest two clusters more than 1e-07 apart; window held; control (each component against the other file's fold partner): 146832 out of balance

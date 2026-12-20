@@ -1,0 +1,8 @@
+N=11: 4194304 eigenvalues with multiplicity (4^N = 4194304)
+  k=1: sum lambda^k = -2.3068672000e+06+8.6042284408e-13j, tr L^k = -2.3068672000e+06+0.0000000000e+00j, |diff| 8.60e-13, relative 3.73e-19 (0.0 eps*sum|lambda|^k)
+  k=2: sum lambda^k = -4.0558919680e+07+1.4217516053e-12j, tr L^k = -4.0558919680e+07+0.0000000000e+00j, |diff| 2.83e-07, relative 6.98e-15 (29.5 eps*sum|lambda|^k)
+  k=3: sum lambda^k = 6.8317872128e+07+6.8734795633e-11j, tr L^k = 6.8317872128e+07+0.0000000000e+00j, |diff| 4.62e-07, relative 6.76e-15 (9.8 eps*sum|lambda|^k)
+  k=4: sum lambda^k = 1.1179646779e+09+3.2063983413e-11j, tr L^k = 1.1179646779e+09+0.0000000000e+00j, |diff| 7.15e-06, relative 6.40e-15 (26.4 eps*sum|lambda|^k)
+  block (10,10), 121 rows, dense against the components that meet it: 2.1e-14; labels exchanged (the control): 1.1e+00
+  block (10,9), 605 rows, dense against the components that meet it: 5.5e-14; labels exchanged (the control): 9.0e-01
+  eigenvalues within 1e-9 of -0.2: 150 with multiplicity, all within 6.11e-16; by component (2j_eta, 2j_spin): rows {(9, 2): 5}; the nearest other eigenvalue 0.0167 away

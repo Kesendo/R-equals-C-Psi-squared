@@ -1,0 +1,64 @@
+# MKL: active, MaxDegreeOfParallelism = 24
+# block-spectrum --refine spin4: N=10, J=[1.1085684866460792,1.9982668698562762,2.243596058296058,0.868853620092667,1.1550226029858943,3.0277064551048873,0.9690093827700725,1.1114574785583153,3.0759882879002607], gamma=[0.329848, 0.216047, 0.280126, 0.348279, 0.173889, 0.112086, 0.404618, 0.351662, 0.280572, 0.417531]
+# components: 36, largest 13860 rows (largest joint-popcount sector 63504)
+#   component (2/2, 4/2): 5940 rows, Real, in 84.8 s (matrix 0.1 s, the rest the eigensolve) (at 1.4 min)
+#   component (0/2, 0/2): 5544 rows, Real, in 69.4 s (matrix 0.0 s, the rest the eigensolve) (at 2.6 min)
+#   component (3/2, 3/2): 7392 rows, Real, in 167.9 s (matrix 0.1 s, the rest the eigensolve) (at 2.8 min)
+#   component (1/2, 5/2): 2970 rows, Real, in 11.9 s (matrix 0.0 s, the rest the eigensolve) (at 3.0 min)
+#   component (4/2, 4/2): 2100 rows, Real, in 3.1 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (0/2, 4/2): 4125 rows, Real, in 29.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (2/2, 6/2): 945 rows, Real, in 0.3 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (0/2, 6/2): 770 rows, Real, in 0.2 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (1/2, 7/2): 320 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (5/2, 5/2): 252 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (4/2, 6/2): 210 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (3/2, 7/2): 120 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (0/2, 8/2): 54 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (2/2, 8/2): 45 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (1/2, 9/2): 10 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (0/2, 10/2): 1 rows, Real, in 0.0 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (3/2, 5/2): 1728 rows, Real, in 1.5 s (matrix 0.0 s, the rest the eigensolve) (at 3.1 min)
+#   component (0/2, 2/2): 8910 rows, Real, in 244.4 s (matrix 0.1 s, the rest the eigensolve) (at 4.1 min)
+#   component (1/2, 3/2): 10560 rows, Real, in 334.5 s (matrix 0.1 s, the rest the eigensolve) (at 5.6 min)
+#   component (1/2, 1/2): 13860 rows, Real, in 511.3 s (matrix 0.1 s, the rest the eigensolve) (at 8.5 min)
+#   component (2/2, 2/2): 13860 rows, Real, in 512.7 s (matrix 0.1 s, the rest the eigensolve) (at 8.5 min)
+# computed 1048576 eigenvalues (4^N = 1048576) in 512.8 s
+# palindrome inside the 6 components with j_eta = j_spin (λ → −2Σγ − λ̄): max |Δλ| = 6.325E-013; a reading of the basis gauges, not of L itself (a wrong hop sign keeps it)
+#   2j_eta  2j_spin  dimension  multiplicity  from_fold  route
+#        1        1      13860             4      False  Real
+#        2        2      13860             9      False  Real
+#        1        3      10560             8      False  Real
+#        3        1      10560             8       True  Real
+#        0        2       8910             3      False  Real
+#        2        0       8910             3       True  Real
+#        3        3       7392            16      False  Real
+#        2        4       5940            15      False  Real
+#        4        2       5940            15       True  Real
+#        0        0       5544             1      False  Real
+#        0        4       4125             5      False  Real
+#        4        0       4125             5       True  Real
+#        1        5       2970            12      False  Real
+#        5        1       2970            12       True  Real
+#        4        4       2100            25      False  Real
+#        3        5       1728            24      False  Real
+#        5        3       1728            24       True  Real
+#        2        6        945            21      False  Real
+#        6        2        945            21       True  Real
+#        0        6        770             7      False  Real
+#        6        0        770             7       True  Real
+#        1        7        320            16      False  Real
+#        7        1        320            16       True  Real
+#        5        5        252            36      False  Real
+#        4        6        210            35      False  Real
+#        6        4        210            35       True  Real
+#        3        7        120            32      False  Real
+#        7        3        120            32       True  Real
+#        0        8         54             9      False  Real
+#        8        0         54             9       True  Real
+#        2        8         45            27      False  Real
+#        8        2         45            27       True  Real
+#        1        9         10            20      False  Real
+#        9        1         10            20       True  Real
+#        0       10          1            11      False  Real
+#       10        0          1            11       True  Real
+# wrote C:/Users/zapma/AppData/Local/Temp/claude/s/180029044259/scratchpad/hyb_N10_profile.csv
