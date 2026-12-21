@@ -7,3 +7,4 @@ What one dephased site cannot see (F157): the blind seat and the cut.
 - [The Centre Line at One Seat: the light sees only the seat's Krylov chain](THE_CENTRE_LINE_AT_ONE_SEAT.md)
 - [The Motion and the Missing Phase: one lit seat leaves a motion untouched and fades a phase that no small page can see](THE_MOTION_AND_THE_MISSING_PHASE.md)
 - [The Seat That Cuts: a dephased site is blind to exactly what the two blocks it leaves behind have in common](THE_SEAT_THAT_CUTS.md)
+- [The Spacings at One Lit Seat: equal light, patterns of light, and light on one seat](THE_SPACINGS_AT_ONE_LIT_SEAT.md)

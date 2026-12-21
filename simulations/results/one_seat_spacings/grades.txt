@@ -1,0 +1,29 @@
+share = (reading - uncorrelated reference)/(chaotic reference - uncorrelated reference); 0 uncorrelated, 1 chaotic
+references: per piece, 2 draws (1 at N = 10, chaotic capped at 3000 rows), same cuts; transposition-symmetric chaotic
+N9_uniform_g0.5            0.661/+0.045  refs 0.669/+0.017 and 0.717/-0.160  share |z| -0.17, cos -0.16
+N9_profile_g0.5            0.716/-0.157  refs 0.666/+0.013 and 0.720/-0.179  share |z| +0.92, cos +0.89
+N9_mirrormatched_g0.5      0.715/-0.102  refs 0.664/+0.022 and 0.721/-0.167  share |z| +0.89, cos +0.66
+N9_site0x2_g0.5            0.710/-0.116  refs 0.666/+0.011 and 0.722/-0.174  share |z| +0.78, cos +0.68
+N9_site3x2_g0.5            0.717/-0.160  refs 0.664/+0.026 and 0.720/-0.178  share |z| +0.95, cos +0.91
+N9_site4x2_g0.5            0.714/-0.122  refs 0.666/+0.021 and 0.725/-0.158  share |z| +0.83, cos +0.80
+N10_uniform_g0.5           0.669/+0.023  refs 0.664/+0.015 and 0.722/-0.171  share |z| +0.08, cos -0.04
+N10_profile_g0.5           0.719/-0.167  refs 0.669/+0.015 and 0.723/-0.173  share |z| +0.92, cos +0.97
+N10_mirrormatched_g0.5     0.717/-0.153  refs 0.665/+0.011 and 0.721/-0.176  share |z| +0.93, cos +0.88
+N10_site0x2_g0.5           0.714/-0.137  refs 0.665/+0.015 and 0.724/-0.180  share |z| +0.84, cos +0.78
+N10_site3x2_g0.5           0.719/-0.165  refs 0.666/+0.019 and 0.722/-0.181  share |z| +0.94, cos +0.92
+N10_uniform_g0.666667      0.671/+0.026  refs 0.665/+0.013 and 0.721/-0.170  share |z| +0.10, cos -0.08
+N10_profile_g0.666667      0.717/-0.150  refs 0.665/+0.017 and 0.721/-0.166  share |z| +0.93, cos +0.91
+N8_only0_g1                0.677/+0.056  refs 0.666/+0.018 and 0.721/-0.137  share |z| +0.19, cos -0.25
+N8_only3_g1                0.705/-0.076  refs 0.670/+0.028 and 0.718/-0.153  share |z| +0.73, cos +0.57
+N9_only0_g1                0.683/+0.029  refs 0.664/+0.015 and 0.722/-0.187  share |z| +0.33, cos -0.07
+N9_only2_g1                0.705/-0.060  refs 0.663/+0.015 and 0.719/-0.184  share |z| +0.75, cos +0.38
+N10_only0_g1               0.682/+0.017  refs 0.667/+0.017 and 0.725/-0.171  share |z| +0.26, cos +0.00
+N10_only4_g1               0.716/-0.137  refs 0.664/+0.021 and 0.720/-0.170  share |z| +0.93, cos +0.83
+N10_only4_g0.7             0.702/-0.068  refs 0.665/+0.014 and 0.723/-0.164  share |z| +0.63, cos +0.46
+N10_mid19krylov_g1         0.711/-0.111  refs 0.665/+0.009 and 0.721/-0.176  share |z| +0.82, cos +0.65
+N10_wperm1_g1              0.680/+0.020  refs 0.664/+0.011 and 0.719/-0.160  share |z| +0.30, cos -0.05
+N10_wperm10_g1             0.693/+0.002  refs 0.666/+0.007 and 0.719/-0.168  share |z| +0.51, cos +0.03
+N10_wperm119_g1            0.711/-0.076  refs 0.666/-0.001 and 0.722/-0.171  share |z| +0.81, cos +0.44
+N9_vfirst1_g1              0.683/+0.029  refs 0.664/+0.015 and 0.722/-0.187  share |z| +0.33, cos -0.07
+N9_vfirst1.414_g1          0.707/-0.062  refs 0.663/+0.014 and 0.725/-0.180  share |z| +0.71, cos +0.39
+N9_vfirst1.6_g1            0.712/-0.103  refs 0.663/+0.011 and 0.719/-0.174  share |z| +0.87, cos +0.61

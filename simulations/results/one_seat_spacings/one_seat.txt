@@ -1,0 +1,24 @@
+N8_only0_g0.5              bulk 0.669/+0.107 (n=1999)    aspect  17.4 coinciding     0  95% over 9 pieces: |z| [0.651, 0.680] cos [+0.089, +0.126]
+N8_only0_g1                bulk 0.677/+0.056 (n=2058)    aspect   7.0 coinciding     0  95% over 9 pieces: |z| [0.664, 0.690] cos [+0.015, +0.077]
+N8_only0_g2                bulk 0.647/+0.126 (n=2069)    aspect   3.1 coinciding     0  95% over 9 pieces: |z| [0.623, 0.668] cos [+0.059, +0.178]
+N8_only0_g4                bulk 0.566/+0.241 (n=2045)    aspect   1.5 coinciding     0  95% over 9 pieces: |z| [0.524, 0.609] cos [+0.190, +0.287]
+N8_only0_g8                bulk 0.491/+0.268 (n=2038)    aspect   0.7 coinciding     0  95% over 9 pieces: |z| [0.433, 0.548] cos [+0.217, +0.325]
+N8_only3_g0.5              bulk 0.674/+0.063 (n=1971)    aspect  26.4 coinciding     0  95% over 9 pieces: |z| [0.666, 0.679] cos [+0.039, +0.091]
+N8_only3_g1                bulk 0.705/-0.076 (n=2029)    aspect  10.2 coinciding     0  95% over 9 pieces: |z| [0.695, 0.713] cos [-0.098, -0.036]
+N8_only3_g2                bulk 0.667/+0.079 (n=2029)    aspect   3.0 coinciding     0  95% over 9 pieces: |z| [0.650, 0.677] cos [+0.022, +0.133]
+N8_only3_g4                bulk 0.638/+0.133 (n=2069)    aspect   1.4 coinciding     0  95% over 9 pieces: |z| [0.620, 0.653] cos [+0.095, +0.158]
+N8_only3_g8                bulk 0.590/+0.252 (n=2054)    aspect   0.7 coinciding     0  95% over 9 pieces: |z| [0.564, 0.616] cos [+0.211, +0.294]
+N9_only0_g1                bulk 0.683/+0.029 (n=7728)    aspect   7.7 coinciding     0  95% over 9 pieces: |z| [0.672, 0.694] cos [+0.006, +0.054]
+                           single-height components (free fermions) 0.652/+0.133 (n=100)
+N9_only2_g1                bulk 0.705/-0.060 (n=7707)    aspect   8.6 coinciding     0  95% over 9 pieces: |z| [0.696, 0.709] cos [-0.099, +0.009]
+                           single-height components (free fermions) 0.630/+0.135 (n=100)
+N9_only4_g1                bulk 0.661/+0.051 (n=4822)    aspect   8.5 coinciding  2818  95% over 17 pieces: |z| [0.655, 0.667] cos [+0.025, +0.071]
+                           reflected halves apart 0.661/+0.050 (n=4768), joined 0.671/-0.016 (n=4768)
+N10_only0_g1               bulk 0.682/+0.017 (n=28464)   aspect   8.4 coinciding     0  95% over 14 pieces: |z| [0.676, 0.688] cos [+0.002, +0.031]
+                           single-height components (free fermions) 0.671/+0.107 (n=216)
+N10_only4_g1               bulk 0.716/-0.137 (n=28319)   aspect  11.7 coinciding     2  95% over 14 pieces: |z| [0.713, 0.719] cos [-0.147, -0.118]
+                           single-height components (free fermions) 0.655/+0.496 (n=269)
+N10_only4_g0.7             bulk 0.702/-0.068 (n=28261)   aspect  19.4 coinciding     0  95% over 14 pieces: |z| [0.696, 0.706] cos [-0.078, -0.050]
+                           single-height components (free fermions) 0.743/+0.140 (n=215)
+N10_mid19krylov_g1         bulk 0.711/-0.111 (n=28319)   aspect  10.7 coinciding     0  95% over 14 pieces: |z| [0.704, 0.717] cos [-0.124, -0.091]
+                           single-height components (free fermions) 0.689/-0.028 (n=215)

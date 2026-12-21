@@ -1,0 +1,2525 @@
+===== theodolite read 5 XX:1,YY:1 1,0,0,0,0 Z
+5 XX:1,YY:1 1,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3 = -1
+      y3 = -1
+      x4 = 1
+      y4 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = 1
+      y4 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = -1
+      y4 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 5 XX:1,YY:1 0,1,0,0,0 Z
+5 XX:1,YY:1 0,1,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3 = -1
+      y3 = -1
+      x4 = 1
+      y4 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = 1
+      y4 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = -1
+      y4 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 5 XX:1,YY:1 0,0,1,0,0 Z
+5 XX:1,YY:1 0,0,1,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+  the Pi-reflection -L - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3 = -1
+      y3 = -1
+      x4 = 1
+      y4 = -1
+  the Pi-reflection -L - c: silent sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the reflection -L^dagger - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = 1
+      y4 = -1
+  the reflection -L^dagger - c: silent sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the copy L, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 diag(1, y0)
+    site 1: A_1 diag(1, x1), B_1 diag(1, y1)
+    site 2: A_2 diag(1, x2), B_2 diag(1, y2)
+    site 3: A_3 diag(1, x3), B_3 diag(1, y3)
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3 = 1
+      y3 = 1
+      x4 = -1
+      y4 = -1
+  the copy L: silent sectors
+===== theodolite read 6 XX:1,YY:1 1,0,0,0,0,0 Z
+6 XX:1,YY:1 1,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5 = 1
+      y5 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = 1
+      y5 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = -1
+      y5 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 6 XX:1,YY:1 0,1,0,0,0,0 Z
+6 XX:1,YY:1 0,1,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5 = 1
+      y5 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = 1
+      y5 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = -1
+      y5 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 6 XX:1,YY:1 0,0,1,0,0,0 Z
+6 XX:1,YY:1 0,0,1,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5 = 1
+      y5 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = 1
+      y5 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5 = -1
+      y5 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 8 XX:1,YY:1 1,0,0,0,0,0,0,0 Z
+8 XX:1,YY:1 1,0,0,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6 = -1
+      y6 = -1
+      x7 = 1
+      y7 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6 = 1
+      y6 = 1
+      x7 = 1
+      y7 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6 = 1
+      y6 = 1
+      x7 = -1
+      y7 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 8 XX:1,YY:1 0,0,0,1,0,0,0,0 Z
+8 XX:1,YY:1 0,0,0,1,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6 = -1
+      y6 = -1
+      x7 = 1
+      y7 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6 = 1
+      y6 = 1
+      x7 = 1
+      y7 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6 = 1
+      y6 = 1
+      x7 = -1
+      y7 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 9 XX:1,YY:1 1,0,0,0,0,0,0,0,0 Z
+9 XX:1,YY:1 1,0,0,0,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7 = -1
+      y7 = -1
+      x8 = 1
+      y8 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = 1
+      y8 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = -1
+      y8 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 9 XX:1,YY:1 0,0,1,0,0,0,0,0,0 Z
+9 XX:1,YY:1 0,0,1,0,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7 = -1
+      y7 = -1
+      x8 = 1
+      y8 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = 1
+      y8 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = -1
+      y8 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 9 XX:1,YY:1 0,0,0,0,1,0,0,0,0 Z
+9 XX:1,YY:1 0,0,0,0,1,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+  the Pi-reflection -L - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [8, 7, 6, 5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7 = -1
+      y7 = -1
+      x8 = 1
+      y8 = -1
+  the Pi-reflection -L - c: silent sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the reflection -L^dagger - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [8, 7, 6, 5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = 1
+      y8 = -1
+  the reflection -L^dagger - c: silent sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the copy L, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [8, 7, 6, 5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 diag(1, y0)
+    site 1: A_1 diag(1, x1), B_1 diag(1, y1)
+    site 2: A_2 diag(1, x2), B_2 diag(1, y2)
+    site 3: A_3 diag(1, x3), B_3 diag(1, y3)
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+    site 6: A_6 diag(1, x6), B_6 diag(1, y6)
+    site 7: A_7 diag(1, x7), B_7 diag(1, y7)
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 diag(1, y8)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7 = 1
+      y7 = 1
+      x8 = -1
+      y8 = -1
+  the copy L: silent sectors
+===== theodolite read 10 XX:1,YY:1 1,0,0,0,0,0,0,0,0,0 Z
+10 XX:1,YY:1 1,0,0,0,0,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+      x8·x9^-1 = -1
+      y8·y9^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+      x8 = -1
+      y8 = -1
+      x9 = 1
+      y9 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8·x9^-1 = 1
+      y8·y9^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8 = 1
+      y8 = 1
+      x9 = 1
+      y9 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+    site 9: A_9 [[0, x9], [1, 0]], B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8·x9^-1 = 1
+      y8·y9^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8 = 1
+      y8 = 1
+      x9 = -1
+      y9 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 10 XX:1,YY:1 0,0,0,0,1,0,0,0,0,0 Z
+10 XX:1,YY:1 0,0,0,0,1,0,0,0,0,0 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+      x8·x9^-1 = -1
+      y8·y9^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+      x5·x6^-1 = -1
+      y5·y6^-1 = -1
+      x6·x7^-1 = -1
+      y6·y7^-1 = -1
+      x7·x8^-1 = -1
+      y7·y8^-1 = -1
+      x8 = -1
+      y8 = -1
+      x9 = 1
+      y9 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8·x9^-1 = 1
+      y8·y9^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+    site 6: A_6 diag(1, x6), B_6 [[0, y6], [1, 0]]
+    site 7: A_7 diag(1, x7), B_7 [[0, y7], [1, 0]]
+    site 8: A_8 diag(1, x8), B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8 = 1
+      y8 = 1
+      x9 = 1
+      y9 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+    site 9: A_9 [[0, x9], [1, 0]], B_9 [[0, y9], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8·x9^-1 = 1
+      y8·y9^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+    site 6: A_6 [[0, x6], [1, 0]], B_6 [[0, y6], [1, 0]]
+    site 7: A_7 [[0, x7], [1, 0]], B_7 [[0, y7], [1, 0]]
+    site 8: A_8 [[0, x8], [1, 0]], B_8 [[0, y8], [1, 0]]
+    site 9: A_9 diag(1, x9), B_9 diag(1, y9)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+      x5·x6^-1 = 1
+      y5·y6^-1 = 1
+      x6·x7^-1 = 1
+      y6·y7^-1 = 1
+      x7·x8^-1 = 1
+      y7·y8^-1 = 1
+      x8 = 1
+      y8 = 1
+      x9 = -1
+      y9 = -1
+  the copy L: silent relabelled, sectors
+===== theodolite read 6 XX:1,YY:1 1,1,1,1,1,1 Z
+6 XX:1,YY:1 1,1,1,1,1,1 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5·y5 = -1
+      y5 = -1
+  the Pi-reflection -L - c: silent sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = -1
+      y5 = -1
+  the reflection -L^dagger - c: silent sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 diag(1, y0)
+    site 1: A_1 diag(1, x1), B_1 diag(1, y1)
+    site 2: A_2 diag(1, x2), B_2 diag(1, y2)
+    site 3: A_3 diag(1, x3), B_3 diag(1, y3)
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = 1
+      y5 = -1
+  the copy L: silent sectors
+===== theodolite read 6 XX:1,YY:1 1,2,3,3,2,1 Z
+6 XX:1,YY:1 1,2,3,3,2,1 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5·y5 = -1
+      y5 = -1
+  the Pi-reflection -L - c: silent sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = -1
+      y5 = -1
+  the reflection -L^dagger - c: silent sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, relabelled:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, after the sites are relabelled l -> [5, 4, 3, 2, 1, 0]
+    site 0: A_0 diag(1, x0), B_0 diag(1, y0)
+    site 1: A_1 diag(1, x1), B_1 diag(1, y1)
+    site 2: A_2 diag(1, x2), B_2 diag(1, y2)
+    site 3: A_3 diag(1, x3), B_3 diag(1, y3)
+    site 4: A_4 diag(1, x4), B_4 diag(1, y4)
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = 1
+      y5 = -1
+  the copy L: silent sectors
+===== theodolite read 6 XX:1,YY:1 2,3,1,1,2,2 Z
+6 XX:1,YY:1 2,3,1,1,2,2 Z
+  the Pi-reflection -L - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4·x5^-1 = -1
+      y4·y5^-1 = -1
+  the Pi-reflection -L - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = -1
+      y0·y1^-1 = -1
+      x1·x2^-1 = -1
+      y1·y2^-1 = -1
+      x2·x3^-1 = -1
+      y2·y3^-1 = -1
+      x3·x4^-1 = -1
+      y3·y4^-1 = -1
+      x4 = -1
+      y4 = -1
+      x5·y5 = -1
+      y5 = -1
+  the Pi-reflection -L - c: silent relabelled, sectors
+  the reflection -L^dagger - c, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the reflection -L^dagger - c, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 diag(1, x0), B_0 [[0, y0], [1, 0]]
+    site 1: A_1 diag(1, x1), B_1 [[0, y1], [1, 0]]
+    site 2: A_2 diag(1, x2), B_2 [[0, y2], [1, 0]]
+    site 3: A_3 diag(1, x3), B_3 [[0, y3], [1, 0]]
+    site 4: A_4 diag(1, x4), B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = -1
+      y5 = -1
+  the reflection -L^dagger - c: silent relabelled, sectors
+  the copy L, site-local:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 [[0, x5], [1, 0]], B_5 [[0, y5], [1, 0]]
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4·x5^-1 = 1
+      y4·y5^-1 = 1
+  the copy L, turned frame:
+    rho -> A·rho·B with A = ⊗A_l, B = ⊗B_l, in the frame where site l's axis ZZZZZX (letter l of the word) is Z
+    site 0: A_0 [[0, x0], [1, 0]], B_0 [[0, y0], [1, 0]]
+    site 1: A_1 [[0, x1], [1, 0]], B_1 [[0, y1], [1, 0]]
+    site 2: A_2 [[0, x2], [1, 0]], B_2 [[0, y2], [1, 0]]
+    site 3: A_3 [[0, x3], [1, 0]], B_3 [[0, y3], [1, 0]]
+    site 4: A_4 [[0, x4], [1, 0]], B_4 [[0, y4], [1, 0]]
+    site 5: A_5 diag(1, x5), B_5 diag(1, y5)
+      x0·x1^-1 = 1
+      y0·y1^-1 = 1
+      x1·x2^-1 = 1
+      y1·y2^-1 = 1
+      x2·x3^-1 = 1
+      y2·y3^-1 = 1
+      x3·x4^-1 = 1
+      y3·y4^-1 = 1
+      x4 = 1
+      y4 = 1
+      x5·y5 = 1
+      y5 = -1
+  the copy L: silent relabelled, sectors
+===== endcount read 6 XX:1,YY:1 1,0,0,0,0,0 Z
+6 XX:1,YY:1 1,0,0,0,0,0 Z
+  jump ZIIIII (c = 2): 2048 dark strings, 2048 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 2, 2 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== endcount read 6 XX:1,YY:1 0,1,0,0,0,0 Z
+6 XX:1,YY:1 0,1,0,0,0,0 Z
+  jump IZIIII (c = 2): 2048 dark strings, 2048 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 2, 2 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== endcount read 6 XX:1,YY:1 0,0,1,0,0,0 Z
+6 XX:1,YY:1 0,0,1,0,0,0 Z
+  jump IIZIII (c = 2): 2048 dark strings, 2048 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 2, 2 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== endcount read 5 XX:1,YY:1 1,0,0,0,0 Z
+5 XX:1,YY:1 1,0,0,0,0 Z
+  jump ZIIII (c = 2): 512 dark strings, 512 lit strings
+  near 6, far 6 (upper bounds; exact lower bounds 2, 2 from single strings, 6, 6 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXX, YYYYY
+===== endcount read 5 XX:1,YY:1 0,1,0,0,0 Z
+5 XX:1,YY:1 0,1,0,0,0 Z
+  jump IZIII (c = 2): 512 dark strings, 512 lit strings
+  near 20, far 20 (upper bounds; exact lower bounds 2, 2 from single strings, 20, 20 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXX, YYYYY
+===== endcount read 5 XX:1,YY:1 0,0,1,0,0 Z
+5 XX:1,YY:1 0,0,1,0,0 Z
+  jump IIZII (c = 2): 512 dark strings, 512 lit strings
+  near 24, far 24 (upper bounds; exact lower bounds 2, 2 from single strings, 24, 24 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXX, YYYYY
+===== endcount read 6 XX:1,YY:1 1,1,1,1,1,1 Z
+6 XX:1,YY:1 1,1,1,1,1,1 Z
+  jumps ZIIIII, IZIIII, IIZIII, IIIZII, IIIIZI, IIIIIZ (c = 12): 64 dark strings, 64 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 7, 7 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== endcount read 6 XX:1,YY:1 1,2,3,3,2,1 Z
+6 XX:1,YY:1 1,2,3,3,2,1 Z
+  jumps ZIIIII, IZIIII, IIZIII, IIIZII, IIIIZI, IIIIIZ (c = 24): 64 dark strings, 64 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 7, 7 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== endcount read 6 XX:1,YY:1 2,3,1,1,2,2 Z
+6 XX:1,YY:1 2,3,1,1,2,2 Z
+  jumps ZIIIII, IZIIII, IIZIII, IIIZII, IIIIZI, IIIIIZ (c = 22): 64 dark strings, 64 lit strings
+  near 7, far 7 (upper bounds; exact lower bounds 2, 2 from single strings, 7, 7 with the lifted kernels); PalindromeByColour (exact)
+  colourings: XXXXXX, YYYYYY
+===== blind 8 (the XY book: count, closed form, match)
+  ZZ off  count [0 0 2 0 0 2 0 0]
+          law   [0 0 2 0 0 2 0 0]  match: True
+===== blind 9 (the XY book: count, closed form, match)
+  ZZ off  count [0 1 0 1 4 1 0 1 0]
+          law   [0 1 0 1 4 1 0 1 0]  match: True
+===== blind 10 (the XY book: count, closed form, match)
+  ZZ off  count [0 0 0 0 0 0 0 0 0 0]
+          law   [0 0 0 0 0 0 0 0 0 0]  match: True
+===== the theodolite's readings compared block by block, the setting line left out
+N = 5, light on seats (0, 1): read alike: True
+N = 6, light on seats (0, 1, 2): read alike: True
+N = 8, light on seats (0, 3): read alike: True
+N = 9, light on seats (0, 2): read alike: True
+N = 10, light on seats (0, 4): read alike: True
+N = 9, the middle seat 4: relabelled blocks ['the Pi-reflection -L - c, relabelled:', 'the copy L, relabelled:', 'the reflection -L^dagger - c, relabelled:']; seat 0 has ['the Pi-reflection -L - c: silent relabelled, sectors', 'the copy L: silent relabelled, sectors', 'the reflection -L^dagger - c: silent relabelled, sectors']
+equal light and the mirror profile 1,2,3,3,2,1 read alike: True
+the profile 2,3,1,1,2,2 against equal light: the blocks equal light reads and it does not: ['the Pi-reflection -L - c, relabelled:', 'the copy L, relabelled:', 'the reflection -L^dagger - c, relabelled:']; every block it reads, read alike under equal light: True

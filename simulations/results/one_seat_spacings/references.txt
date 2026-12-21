@@ -1,0 +1,13 @@
+N10_uniform_g0.5           bulk 0.669/+0.023 (n=28381)   aspect   4.9 coinciding    55  95% over 22 pieces: |z| [0.664, 0.673] cos [+0.011, +0.040]
+                           reflected halves apart 0.669/+0.017 (n=15366), joined 0.670/+0.017 (n=15366)
+                           single-height components (free fermions) 0.582/-0.200 (n=45)
+                           matched references (transpose): Poisson 0.664/+0.015 (n=28381), chaotic 0.722/-0.171 (n=20628)
+N10_profile_g0.5           bulk 0.719/-0.167 (n=28357)   aspect   4.4 coinciding     0  95% over 14 pieces: |z| [0.715, 0.721] cos [-0.178, -0.149]
+                           single-height components (free fermions) 0.602/+0.151 (n=215)
+                           matched references (transpose): Poisson 0.669/+0.015 (n=28357), chaotic 0.723/-0.173 (n=12701)
+N10_profile_g0.5           bulk 0.719/-0.167 (n=28357)   aspect   4.4 coinciding     0  95% over 14 pieces: |z| [0.715, 0.721] cos [-0.178, -0.149]
+                           single-height components (free fermions) 0.602/+0.151 (n=215)
+                           matched references (ginibre): Poisson 0.666/+0.011 (n=28357), chaotic 0.737/-0.225 (n=12677)
+N9_site4x2_g0.5            bulk 0.714/-0.122 (n=7639)    aspect   4.2 coinciding     6  95% over 18 pieces: |z| [0.708, 0.719] cos [-0.140, -0.093]
+                           reflected halves apart 0.714/-0.122 (n=7639), joined 0.671/-0.066 (n=7639)
+                           matched references (transpose): Poisson 0.666/+0.021 (n=15278), chaotic 0.725/-0.158 (n=15228)

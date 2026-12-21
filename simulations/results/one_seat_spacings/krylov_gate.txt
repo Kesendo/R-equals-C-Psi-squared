@@ -1,0 +1,3 @@
+N8_only3_g1 vs N8_krylov3_g1: clusters out of balance 0, largest cluster-mean difference 1.8e-13, largest cluster 16; control N8_only3_g1 vs N8_only0_g1: out of balance 12277
+  single eigenvalues matched one to one instead: largest distance 1.0e-04 (near-coalescing clusters)
+N9_only2_g1 vs N9_krylov2_g1: clusters out of balance 0, largest cluster-mean difference 1.3e-13, largest cluster 1; control N9_only2_g1 vs N9_only0_g1: out of balance 31725

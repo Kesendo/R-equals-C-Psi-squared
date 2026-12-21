@@ -1,0 +1,54 @@
+N9_endpert0.05s1_g1        bulk 0.683/+0.033 (n=7728)    aspect   7.8 coinciding     0  95% over 9 pieces: |z| [0.670, 0.692] cos [+0.012, +0.056]
+                           single-height components (free fermions) 0.607/+0.182 (n=100)
+                           first coupling 1.001
+N9_endpert0.05s2_g1        bulk 0.678/+0.031 (n=7728)    aspect   7.5 coinciding     0  95% over 9 pieces: |z| [0.667, 0.686] cos [+0.006, +0.066]
+                           single-height components (free fermions) 0.648/+0.052 (n=100)
+                           first coupling 0.976
+N9_endpert0.1s1_g1         bulk 0.687/+0.028 (n=7730)    aspect   8.0 coinciding     0  95% over 9 pieces: |z| [0.677, 0.696] cos [+0.006, +0.060]
+                           single-height components (free fermions) 0.606/+0.219 (n=100)
+                           first coupling 1.002
+N9_endpert0.1s2_g1         bulk 0.675/+0.037 (n=7730)    aspect   7.4 coinciding     0  95% over 9 pieces: |z| [0.664, 0.683] cos [+0.024, +0.048]
+                           single-height components (free fermions) 0.643/+0.109 (n=100)
+                           first coupling 0.952
+N9_endpert0.2s1_g1         bulk 0.698/-0.005 (n=7719)    aspect   8.1 coinciding     0  95% over 9 pieces: |z| [0.685, 0.706] cos [-0.042, +0.062]
+                           single-height components (free fermions) 0.581/+0.184 (n=100)
+                           first coupling 1.005
+N9_endpert0.2s2_g1         bulk 0.675/+0.041 (n=7731)    aspect   7.1 coinciding     0  95% over 9 pieces: |z| [0.663, 0.683] cos [+0.026, +0.051]
+                           single-height components (free fermions) 0.547/+0.244 (n=100)
+                           first coupling 0.905
+N9_endrand1_g1             bulk 0.667/+0.100 (n=7718)    aspect   8.3 coinciding     0  95% over 9 pieces: |z| [0.655, 0.674] cos [+0.072, +0.136]
+                           single-height components (free fermions) 0.570/-0.044 (n=100)
+                           first coupling 1.012
+N9_endrand2_g1             bulk 0.623/+0.177 (n=7714)    aspect   6.3 coinciding     0  95% over 9 pieces: |z| [0.605, 0.634] cos [+0.138, +0.222]
+                           single-height components (free fermions) 0.551/+0.111 (n=100)
+                           first coupling 0.762
+N8_vfirst0.6_g1            bulk 0.600/+0.198 (n=2052)    aspect   6.2 coinciding     0  95% over 9 pieces: |z| [0.562, 0.637] cos [+0.151, +0.254]
+N8_vfirst0.8_g1            bulk 0.646/+0.104 (n=2040)    aspect   6.6 coinciding     0  95% over 9 pieces: |z| [0.630, 0.662] cos [+0.073, +0.141]
+N8_vfirst0.9_g1            bulk 0.669/+0.081 (n=2045)    aspect   6.8 coinciding     0  95% over 9 pieces: |z| [0.660, 0.680] cos [+0.051, +0.098]
+N8_vfirst0.95_g1           bulk 0.660/+0.083 (n=2055)    aspect   6.9 coinciding     0  95% over 9 pieces: |z| [0.650, 0.673] cos [+0.043, +0.114]
+N8_vfirst1_g1              bulk 0.677/+0.056 (n=2058)    aspect   7.0 coinciding     0  95% over 9 pieces: |z| [0.664, 0.690] cos [+0.015, +0.077]
+N8_vfirst1.05_g1           bulk 0.681/+0.041 (n=2057)    aspect   7.1 coinciding     0  95% over 9 pieces: |z| [0.669, 0.694] cos [+0.009, +0.063]
+N8_vfirst1.1_g1            bulk 0.681/+0.034 (n=2056)    aspect   7.2 coinciding     0  95% over 9 pieces: |z| [0.665, 0.698] cos [-0.003, +0.062]
+N8_vfirst1.2_g1            bulk 0.690/+0.008 (n=2050)    aspect   7.6 coinciding     0  95% over 9 pieces: |z| [0.680, 0.706] cos [-0.028, +0.037]
+N8_vfirst1.414_g1          bulk 0.706/-0.037 (n=2013)    aspect   9.1 coinciding     0  95% over 9 pieces: |z| [0.696, 0.716] cos [-0.082, +0.018]
+N8_vfirst1.6_g1            bulk 0.710/-0.054 (n=2006)    aspect  12.3 coinciding     0  95% over 9 pieces: |z| [0.701, 0.717] cos [-0.106, +0.003]
+N9_vfirst0.6_g1            bulk 0.611/+0.219 (n=7687)    aspect   6.8 coinciding     0  95% over 9 pieces: |z| [0.587, 0.636] cos [+0.183, +0.251]
+                           single-height components (free fermions) 0.550/+0.066 (n=100)
+N9_vfirst0.8_g1            bulk 0.666/+0.104 (n=7723)    aspect   7.2 coinciding     0  95% over 9 pieces: |z| [0.647, 0.677] cos [+0.084, +0.129]
+                           single-height components (free fermions) 0.589/+0.102 (n=100)
+N9_vfirst0.9_g1            bulk 0.659/+0.077 (n=7723)    aspect   7.4 coinciding     0  95% over 9 pieces: |z| [0.646, 0.668] cos [+0.061, +0.088]
+                           single-height components (free fermions) 0.616/+0.088 (n=100)
+N9_vfirst0.95_g1           bulk 0.672/+0.051 (n=7725)    aspect   7.6 coinciding     0  95% over 9 pieces: |z| [0.662, 0.682] cos [+0.032, +0.068]
+                           single-height components (free fermions) 0.632/+0.102 (n=100)
+N9_vfirst1_g1              bulk 0.683/+0.029 (n=7728)    aspect   7.7 coinciding     0  95% over 9 pieces: |z| [0.672, 0.694] cos [+0.006, +0.054]
+                           single-height components (free fermions) 0.652/+0.133 (n=100)
+N9_vfirst1.05_g1           bulk 0.684/+0.021 (n=7722)    aspect   7.8 coinciding     0  95% over 9 pieces: |z| [0.675, 0.690] cos [+0.000, +0.043]
+                           single-height components (free fermions) 0.658/+0.108 (n=100)
+N9_vfirst1.1_g1            bulk 0.683/+0.017 (n=7723)    aspect   7.9 coinciding     0  95% over 9 pieces: |z| [0.673, 0.690] cos [-0.009, +0.041]
+                           single-height components (free fermions) 0.666/+0.089 (n=100)
+N9_vfirst1.2_g1            bulk 0.683/+0.006 (n=7722)    aspect   8.2 coinciding     0  95% over 9 pieces: |z| [0.676, 0.691] cos [-0.012, +0.018]
+                           single-height components (free fermions) 0.694/+0.126 (n=100)
+N9_vfirst1.414_g1          bulk 0.707/-0.062 (n=7723)    aspect   9.7 coinciding     0  95% over 9 pieces: |z| [0.696, 0.712] cos [-0.082, -0.024]
+                           single-height components (free fermions) 0.683/+0.008 (n=100)
+N9_vfirst1.6_g1            bulk 0.712/-0.103 (n=7723)    aspect  12.5 coinciding     0  95% over 9 pieces: |z| [0.704, 0.718] cos [-0.125, -0.061]
+                           single-height components (free fermions) 0.681/+0.159 (n=100)
