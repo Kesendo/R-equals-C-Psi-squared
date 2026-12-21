@@ -8801,7 +8801,7 @@ the two**, and do not "repair" one against the other: the same written label (0,
 operators in two tracked files, which is a label collision and not an error in either.
 
 **Why it is a Laplacian, in one line.** On the single-excitation sector the Heisenberg Hamiltonian gives
-E_ferro·Id − H₁ = 2·[(Σ_b J_b)·δ_{jj'} − (JA)_{jj'}] = 2·𝓛: the ZZ term supplies the degree diagonal that
+E_ferro·Id − H₁ = 2·[(Σ_{b∋j} J_b)·δ_{jj'} − (A_J)_{jj'}] = 2·𝓛_J: the ZZ term supplies the degree diagonal that
 turns the adjacency matrix into the Laplacian, and the dissipator contributes −2γ_j to the j-th column.
 Nothing in that derivation is the chain's, so the identity is graph-general from the start; only the
 Neumann eigenvector form and the cosine dispersion that follow from it are the open path's.
@@ -8873,12 +8873,12 @@ typed member, its members being the dispersion itself; `VacuumBlockReductionClai
 with an XY H, hence no degree term. `AbsorptionTheoremClaim` is neither half: it is the per-channel rate
 law the witness reads back on this block (`PerModeAbsorptionResidual`). Those two are a pairing and not
 an inventory of prior owners: the last paragraph names a third, PROOF_R90_FROZEN_DIVISOR Lemma 5, which
-derives the same N×N matrix independently.
+diagonalizes the open Heisenberg chain's one-magnon Hamiltonian with unit couplings, there called h.
 
 **What was already owned, and what is new here.** D10 Step 3 derives the Laplacian on the open chain and
 F2 carries the ZZ-supplies-the-degree sentence, both at uniform γ; `VacuumBlockReductionClaim` carries the
-γ PROFILE but with the bare XY hopping and no degree term; PROOF_R90_FROZEN_DIVISOR Lemma 5 derives the
-same N×N matrix independently, citing neither. What is new is the one operator that carries both halves at
+γ PROFILE but with the bare XY hopping and no degree term; PROOF_R90_FROZEN_DIVISOR Lemma 5 diagonalizes the
+open Heisenberg chain's one-magnon Hamiltonian with unit couplings, there called h, on the Neumann cosine basis that D10 Step 5 also gives. What is new is the one operator that carries both halves at
 once, on any graph, plus the fence that the identity is graph-general while the dispersion is not. No proof
 document yet; the derivation lives in D10 Step 3 and in the arc `site_resolved_vacuum_block`, which this
 entry closes the naming half of. Sibling [F2b](#f2b) for the XY chain, whose adjacency form is what remains

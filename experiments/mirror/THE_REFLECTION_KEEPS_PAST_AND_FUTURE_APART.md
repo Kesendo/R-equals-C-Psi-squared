@@ -139,8 +139,8 @@ and |+++⟩ at N = 3) and the 2026-06-22 entry on the Tier B proof review, batch
 1, whose item B2 records the same anticommutator read as the criterion for time
 reversal; neither says why a state the Hamiltonian moves carries no cross term.
 The **OpenArcs registry** returned nothing on the cross-term question; for the
-corner it holds `site_resolved_vacuum_block`, which records that D10 and the
-frozen-divisor proof's Lemma 5 derive the same N × N matrix, and
+corner it holds `site_resolved_vacuum_block`, which identifies F140's corner
+block as the (1,1) density block, distinct from the one-magnon Hamiltonian; and
 `compressed_density_laws`, which holds T_s. **`fw.Confirmations`** returned
 nothing. In the typed layer, `F71MirrorBlockRefinement` (Tier 1) holds the
 split of every joint-popcount block into F71-even and F71-odd parts that §1 uses,

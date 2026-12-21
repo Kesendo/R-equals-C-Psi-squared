@@ -5387,9 +5387,8 @@ public static class OpenArcsRegistry
                 "is W1Dispersion's own AnchorPath. Also still open: " +
                 "CONCENTRATOR_GEOMETRY:180 keeps the verdict 'psi_opt has no known closed form', which item (2) " +
                 "above contradicts; it needs the same repair as OPEN_QUESTIONS_INDEX:1646, and neither should be " +
-                "touched before the amplitude claim has a committed witness. D10 Step 3 and " +
-                "PROOF_R90_FROZEN_DIVISOR Lemma 5 derive the same N x N matrix independently and cite neither " +
-                "each other nor a common source; GLOSSARY and READING_GUIDE have no entry for this block at all, " +
+                "touched before the amplitude claim has a committed witness. " +
+                "GLOSSARY and READING_GUIDE have no entry for this block at all, " +
                 "while SYMMETRY_FAMILY_INVENTORY's N = 10 section, at uniform rates, routes the XY chain's block " +
                 "to F2b and the Heisenberg chain's to D10 and F2; and OPEN_QUESTIONS_INDEX:1646 " +
                 "reads as if any single-particle model were ruled out for this block when what was falsified was " +

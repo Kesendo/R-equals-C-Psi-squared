@@ -181,6 +181,19 @@ The Dirichlet family sin(πkj/N) is NOT the eigenbasis here: it belongs to
 the boundary condition that forces the amplitude to vanish beyond the ends,
 which an open chain does not impose.
 
+On the open chain, the one-magnon Hamiltonian H₁ of Step 3 is J·h, with h
+the Heisenberg single-excitation matrix of
+[PROOF_R90_FROZEN_DIVISOR](../PROOF_R90_FROZEN_DIVISOR.md) (its Section 1,
+where H₁ names the full N-qubit operator instead), so h = (N−1)·Id − 2𝓛.
+That proof's Lemma 5 diagonalizes h on the basis v_k of this step, by its
+own route, checking the rows of h directly: its u_k(a) ∝ cos((2a−1)kπ/(2N))
+is v_k with the same k, and its eigenvalues 4cos(kπ/N) + N − 5 are
+(N−1) − 2λ_k, with the λ_k of Step 4. It calls the basis DCT-II, and its
+modulus N, the denominator in v_k, the Heisenberg chain's boundary clock.
+[PROOF_UNIFORM_LAW](../PROOF_UNIFORM_LAW.md) B0 states the identity for
+H₁ itself, H₁ = (N−1)·J·Id − 2J·𝓛 (B0 writes L for 𝓛), and its gate
+compares the two sides entry-exactly at J = 1, N = 5 to 8.
+
 ### Step 6: Scope, and the rest of the XY-weight-1 sector
 
 The Pauli w=1 sector of the Definitions is much larger than this block: it
