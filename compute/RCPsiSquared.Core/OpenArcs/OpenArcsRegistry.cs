@@ -5389,8 +5389,9 @@ public static class OpenArcsRegistry
                 "above contradicts; it needs the same repair as OPEN_QUESTIONS_INDEX:1646, and neither should be " +
                 "touched before the amplitude claim has a committed witness. D10 Step 3 and " +
                 "PROOF_R90_FROZEN_DIVISOR Lemma 5 derive the same N x N matrix independently and cite neither " +
-                "each other nor a common source; GLOSSARY, READING_GUIDE and SYMMETRY_FAMILY_INVENTORY have no " +
-                "entry for this block at all, so nothing routes a reader to D10; and OPEN_QUESTIONS_INDEX:1646 " +
+                "each other nor a common source; GLOSSARY and READING_GUIDE have no entry for this block at all, " +
+                "while SYMMETRY_FAMILY_INVENTORY's N = 10 section, at uniform rates, routes the XY chain's block " +
+                "to F2b and the Heisenberg chain's to D10 and F2; and OPEN_QUESTIONS_INDEX:1646 " +
                 "reads as if any single-particle model were ruled out for this block when what was falsified was " +
                 "one particular single-particle model, the adjacency one. HAZARD, and the reason this arc " +
                 "exists: the same object has been derived from below three times in this repository by people " +
