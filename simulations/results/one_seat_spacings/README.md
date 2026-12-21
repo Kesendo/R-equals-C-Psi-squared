@@ -5,7 +5,7 @@ The tables of [The Spacings at One Lit Seat](../../../experiments/seats/THE_SPAC
 
 | file | what |
 |---|---|
-| `patterns.txt` | equal light, the random and the mirror-symmetric profile, one site at twice the rate; N = 9, 10; Q = 2, 1.5 and 20 |
+| `patterns.txt` | equal light, the random and the reflection-symmetric profile, one site at twice the rate; N = 9, 10; Q = 2, 1.5 and 20 |
 | `grades.txt` | the share s of every graded run, against references drawn for that run |
 | `references.txt` | three runs in four readings beside their references: uncorrelated, transposition-symmetric, and Ginibre's for one of them |
 | `middle_site_series.txt` | N = 9, the middle site's rate from 1.001 to 2 times the rest, the reflection kept |
