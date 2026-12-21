@@ -4409,28 +4409,28 @@ public static class OpenArcsRegistry
                 "from. But its h is the XY HOPPING matrix: that claim's Hamiltonian is XY, so it has no degree " +
                 "term. D10 has the degree term and no gamma profile; VacuumBlockReduction has the gamma profile " +
                 "and no degree term. Neither carries both, and the composite is what was measured here at " +
-                "residual 0. Related open ends the typed survey names: no F-number states the OPERATOR identity " +
-                "(F2 and F7 cover the block's frequencies and Q-factors, not M itself), and " +
+                "residual 0. Related: F2 and F7 cover the block's frequencies and Q-factors and F152 states M " +
+                "itself; the open end the typed survey names is that " +
                 "OneSidedSectorClosedForm's closed form (lambda_k = -2*gamma - 2iJ*cos(pi k/(N+1))) is " +
                 "uniform-gamma and chain-XY only, so the SPECTRUM of the non-normal site-resolved operator has no " +
-                "closed form anywhere. (2) IT GIVES psi_opt A CLOSED FORM. " +
-                "experiments/dynamics/CONCENTRATOR_GEOMETRY.md:180 records H_eff = -J*adjacency - i*diag(gamma) as " +
-                "FALSIFIED at cosine similarity 0.925 and concludes 'psi_opt has no known closed form' (carried " +
-                "into review/OPEN_QUESTIONS_INDEX.md:1646). Reproduced here, and mind the scales, which the NextStep's item (3) spells out: at ITS OWN hopping amplitude 1 the adjacency form gives 0.9249 and " +
+                "closed form anywhere. (2) IT MATCHES THE TWO psi_opt ROWS " +
+                "below BY THE MAGNITUDES OF ITS SLOWEST EIGENVECTOR, at J_pauli = 1: M has a closed form, its eigenvector is solved for. experiments/dynamics/CONCENTRATOR_GEOMETRY.md's " +
+                "'Closed-form verdict' records H_eff = -J*adjacency - i*diag(gamma) as FALSIFIED at cosine " +
+                "similarity 0.925. Reproduced here, and mind the scales, which the NextStep's item (3) spells out: at ITS OWN hopping amplitude 1 the adjacency form gives 0.9249 and " +
                 "the Laplacian form gives 1.0000. The falsified hypothesis was one term short and the missing " +
                 "term is the ZZ degree. The slowest eigenvector of M reproduces the IBM row " +
                 "[0.099, 0.239, 0.428, 0.572, 0.651] and the N=7 lens-survey row on the F9 " +
                 "edge-concentrator PROFILE (F9 is the gamma formula, not the eigenvector row) " +
-                "[0.118, 0.332, 0.481, 0.535, 0.482, 0.334, 0.119] to six places (N=5) and seven " +
-                "(N=7), the N=7 one to every printed digit. Quote no more places than that: the " +
+                "[0.118, 0.332, 0.481, 0.535, 0.482, 0.334, 0.119] at magnitude overlaps 0.999996 (N=5) and 0.9999998 " +
+                "(N=7), the N=7 row reproduced to every printed digit. Quote no more digits than that: the " +
                 "eighth digit of the N=5 cosine moves with how many places the gamma profile is " +
                 "carried to. The N=5 one is NOT to every " +
                 "printed digit (three of five last places differ, max componentwise 2.3e-3), and exact " +
                 "agreement is not even well posed there: the tabulated psi_opt sits in a doubly " +
                 "degenerate eigenvalue whose digits are solver-dependent (see concentrator_amplitude_signs). " +
-                "The match is also J-DEPENDENT, holding at the concentrator's own J_pauli = 1 and falling " +
-                "to 0.84 by J = 2, so it is not a coupling-free statement. " +
-                "WHAT Complex.Abs DISCARDS DEPENDS ON THE PROFILE, and it differs between the two rows. At N=5 on the IBM profile it is a PHASE, not a sign: site 0 sits near quadrature (-96 degrees at witness J=1, -88 at J=4, phase fixed on the largest component) while the rest are within 20 degrees of real. At N=7 on the symmetric F9 profile the eigenvector DOES alternate (measured phases 172.6, -1.8, 179.4, 0, -179.7, 0.5, -179.4 degrees, i.e. sign flips to within 2 percent of the norm), which is what arc concentrator_amplitude_signs records at its own entry: there the modulus throws away a sign and the row is a silhouette. (3) IT WOULD MAKE THE LENS WELL " +
+                "The rows are lens readings at the concentrator's own J_pauli = 1, so the match is a statement at " +
+                "that coupling: at another coupling M has to be compared with the lens read there, which is not measured here. " +
+                "WHAT Complex.Abs DISCARDS DEPENDS ON THE PROFILE, and it differs between the two rows. At N=5 on the IBM profile it is a PHASE, not a sign: site 0 sits near quadrature (-96 degrees at witness J=1, -88 at J=4, phase fixed on the largest component) while the rest are within 20 degrees of real. At N=7 on the F9 profile [0.29, 0.01 x6] (gamma_base 0.05, epsilon 0.01, as in simulations/dynamics/lens_sign_check.py) M's slowest eigenvector DOES alternate (measured phases in D10's orientation at J_pauli = 1, the witness orientation flipping every sign: 172.6, -1.8, 179.4, 0, -179.7, 0.5, -179.4 degrees, i.e. sign flips to within 2 percent of the norm; on the survey row's own epsilon = 0.001 the same holds to 2.4 percent), and so does the lens eigenvector that arc concentrator_amplitude_signs records at its own entry: there the modulus throws away a sign and the row is a silhouette. (3) IT WOULD MAKE THE LENS'S AMPLITUDE WELL " +
                 "POSED and break its N-wall: no 4^N eigendecomposition, no SE filter, no first-match tie-break in " +
                 "a degenerate eigenspace (see concentrator_amplitude_signs), and the slow mode is separated by " +
                 "0.057 at the IBM profile. At uniform gamma all N modes share Re = -2*gamma exactly, so there is " +
@@ -4442,9 +4442,9 @@ public static class OpenArcsRegistry
                 "forbidden; what the lens reads is the (1,1) block's slowest non-kernel mode, measured here at " +
                 "-0.317904, and the dominant singular vector of ITS eigenmatrix is psi_opt at overlap 1.000000 " +
                 "and M's slowest eigenvector at 0.999996. So M hands over the AMPLITUDE and not the rate; the " +
-                "rate is near 2*Re(lambda_M) = -0.3328, shifted to -0.3179 by the population term of (a). A " +
-                "closed form for psi_opt does not by itself make the lens well posed.",
-            NextStep: "RESUMPTION POINT (heading written 2026-08-02; APPENDED TO THROUGH 2026-08-22 without moving, so read the dated items below rather than this line). WHERE TO START AS OF 2026-08-22: class B, which now has both an instrument (the two block builders take a profile) and a law to point at (see WHAT CLASS B SHOULD POINT AT). Class A is owner-blocked on one site and cannot be advanced by a worker. The psi_opt IBM-profile overlap gate named further down is a SEPARATE thread, not the resumption point. FOUR THINGS ARE DONE and are not to be " +
+                "rate is near 2*Re(lambda_M) = -0.3328, shifted to -0.3179 by the population term of (a). M's " +
+                "N x N eigenproblem does not by itself make the lens well posed.",
+            NextStep: "RESUMPTION POINT (heading written 2026-08-02; APPENDED TO THROUGH 2026-08-22 without moving, so read the dated items below rather than this line). WHERE TO START AS OF 2026-08-22: class B, which now has both an instrument (the two block builders take a profile) and a law to point at (see WHAT CLASS B SHOULD POINT AT). Class A is owner-blocked on one site and cannot be advanced by a worker. The psi_opt overlap gate named further down is a SEPARATE thread, not the resumption point. FOUR THINGS ARE DONE and are not to be " +
                 "redone: the D10 Step-1 edit; the whole prose rename off the w=1 mislabel, both halves, " +
                 "landed in 26 files (commit f0a9160); the PROOF_CHAIN_GAP_DOMINANCE section-4 redo " +
                 "with its fence in fourteen sites and its promoted gate (commit cadaa98); and, landed " +
@@ -4549,18 +4549,24 @@ public static class OpenArcsRegistry
                 "this +i*(J/2)*Laplacian AGREE off the diagonal and the ZZ degree diagonal is the whole " +
                 "difference. Orientation is the other axis. Both must be named or the warning manufactures " +
                 "the confusion it is trying to prevent. " +
-                "STILL NOT UNBLOCKED, and the reason is sharper than before. The OPERATOR is now " +
-                "witnessed, but CONCENTRATOR_GEOMETRY:180 and OPEN_QUESTIONS_INDEX:1646 ('psi_opt has no " +
-                "known closed form') rest on a different number: the overlap at the IBM Torino profile " +
+                "THE AMPLITUDE CLAIM IS STILL UNGATED. The OPERATOR is witnessed, but the amplitude " +
+                "agreement is a different number: the overlap at the IBM Torino profile " +
                 "[2.336, 0.099, 0.050, 0.072, 0.051], where the adjacency form gives 0.9249 at its own hopping " +
                 "amplitude 1 and the Laplacian form 1.0000 at witness J = 4 (the two live on DIFFERENT " +
                 "scales IF you rebuild the adjacency form separately; item (3) below says not to, and at the " +
                 "witness's own J = 4 both legs are read off ONE generator, 0.924928 without the degree " +
                 "term and 0.999996 with it). The witness renders the open chain at a deep-edge profile, so it " +
-                "does NOT reproduce that comparison, and nothing committed does. THE NEXT MOVE is " +
-                "therefore that gate: the IBM-profile overlap between the slowest eigenvector of M and " +
-                "the recorded psi_opt row, as a witness node or a test, and only then the two prose " +
-                "repairs, citing it. " +
+                "does NOT reproduce that comparison, and nothing committed does: simulations/heff_lens_closed_form.py " +
+                "computes only the adjacency leg, and the lens checks (simulations/framework/tests/workflows/test_lens.py, " +
+                "the Compute lens mode's validation, and simulations/dynamics/lens_sign_check.py, whose own 'M' is the " +
+                "Hermitian part of a block of a left eigenvector of the full Liouvillian and not this operator) read the FULL Liouvillian. The " +
+                "two prose repairs this arc was holding back landed on 2026-08-13 (commit 923944b) without " +
+                "that gate: CONCENTRATOR_GEOMETRY's 'Closed-form verdict' gives M and its overlaps and names " +
+                "this arc as where they live, and OPEN_QUESTIONS_INDEX's OQ-179 is narrowed to 'the rate, " +
+                "not the amplitude'. Both state the N = 5 and N = 7 overlaps, so both rest on this arc's " +
+                "uncommitted measurement, and THE NEXT MOVE is still that gate, for the overlaps they state: the magnitudes " +
+                "of M's slowest eigenvector against the printed IBM N = 5 row and the printed N = 7 lens-survey row, whose F9 profile is " +
+                "[0.344, 0.001 x6] (gamma_base 0.05, epsilon 0.001, edge at site 0), both at J_pauli = 1, and CONCENTRATOR_GEOMETRY's (1,1) singular-vector agreements, read as magnitudes, as a witness node or a test. When it lands, the 'not yet gated' notes in CONCENTRATOR_GEOMETRY's 'Closed-form verdict' and in OPEN_QUESTIONS_INDEX's stale-table row and OQ-179 come out. " +
                 "AND BUILD IT ON THE RIGHT SIDE OF THE FACTOR 4, or it will fail against its own target " +
                 "numbers. Every recorded value in this arc (the slowest eigenvalue -0.166384 - 0.238470i, " +
                 "the 1.0000 Laplacian overlap, the 0.057 separation) is in " +
@@ -4584,7 +4590,7 @@ public static class OpenArcsRegistry
                 "BandEdgeSectorSiteOrder before it touches the site-ordered psi_opt row. The IBM profile " +
                 "is strongly asymmetric, so this is not cosmetic: unpermuted the overlap reads 0.531 at " +
                 "J=1 and 0.587 at J=4. The J=4 separation, for the record, is 0.0574, which is the " +
-                "recorded 0.057; at J=1 it is 0.019. " +
+                "recorded 0.057; at J=1 it is 0.019. The N = 7 leg takes the same factor of 4: its overlap is 0.9999998 at witness J = 4 and 0.843 at witness J = 1. " +
                 "(3) THE ADJACENCY LEG IS NOT ON THAT AXIS AT ALL, and this paragraph named only two " +
                 "conventions on its first pass while opening with a warning against naming only one. " +
                 "The falsified hypothesis is H_eff = -J*adjacency - i*diag(gamma), and its 0.9249 is at " +
@@ -4592,9 +4598,9 @@ public static class OpenArcsRegistry
                 "THE CLEAN WAY TO BUILD THE ADJACENCY LEG IS NOT TO REBUILD IT. Take the witness " +
                 "generator at the SAME J = 4 and drop the ZZ degree diagonal, keeping both factors: " +
                 "M_adj = -i*(J/2)*A - 2*diag(gamma) gives 0.924928, against the recorded 0.9249. " +
-                "EVERY SIX-DIGIT NUMBER IN THIS ENTRY IS ON THE ROUNDED PROFILE printed by " +
+                "EVERY SIX-DIGIT IBM NUMBER IN THIS ENTRY NOT MARKED AS ON THE EXACT PROFILE IS ON THE ROUNDED PROFILE printed by " +
                 "CONCENTRATOR_GEOMETRY, [2.336, 0.099, 0.050, 0.072, 0.051]; the recorded targets came " +
-                "from the exact 1/(2*T2) profile (simulations/boundary_straddling_sweep.py), which " +
+                "from the exact 1/(2*T2) profile rescaled to a minimum of 0.05 (simulations/boundary_straddling_sweep.py), which " +
                 "gives 0.924935 and -0.166525 + 0.238470i instead. THE OVERLAP IS SAFE EITHER WAY, both " +
                 "round to 0.9249. THE EIGENVALUE IS NOT: the record is -0.167, and only the " +
                 "EXACT-profile -0.166525 rounds to it, while the rounded-profile -0.166384 rounds to " +
@@ -4630,13 +4636,13 @@ public static class OpenArcsRegistry
                 "to forbid, with 2 in place of 4. (0.9249 IS a Pauli-J=1 number in this entry's own " +
                 "bookkeeping, since witness J = 4 is Pauli J = 1; an earlier draft closed this item by " +
                 "denying that, a leftover from the version that held the two forms on different scales.) " +
-                "When the repairs are made, note that the closed form is for M and NOT " +
-                "for its spectrum: M is non-normal, diag(gamma) " +
-                "and the Laplacian do not commute, so psi_opt is still diagonalized for and not read " +
-                "off. Then the two genuinely open " +
+                "The closed form is for M and NOT, " +
+                "in general, for its eigenvectors: diag(gamma) " +
+                "and the Laplacian do not commute unless gamma is uniform, so M's slowest eigenvector is diagonalized for and not read " +
+                "off, and CONCENTRATOR_GEOMETRY's first fence draws the same conclusion. The two genuinely open " +
                 "questions are named in (a): whether the population term explains the rate shift in " +
-                "closed form, and whether the amplitude agreement is a theorem or a coincidence at this " +
-                "one profile. " +
+                "closed form, and whether the amplitude agreement is a theorem or a coincidence at the " +
+                "profiles measured. " +
                 "The D10 first move, for the record, was small: exactly ONE " +
                 "sentence of D10 changed, the close of Step 1. " +
                 "Z_l|0><j|Z_l = z_l(0)*z_l(j)*|0><j| and only site j flips, so the dissipator eigenvalue " +
@@ -4654,8 +4660,8 @@ public static class OpenArcsRegistry
                 "(the trailing digits follow that profile's rounding, so quote the identity and not the number). " +
                 "It is a bookkeeping term and not a coupling. Two things stay open on top of it: whether the " +
                 "population term explains the shift from 2*Re(lambda_M) to the lens rate in closed form, and " +
-                "whether the amplitude agreement is a theorem rather than a numerical coincidence at this " +
-                "profile. Also note the tensor ORDER: I(x)M + conj(M)(x)I is the one that holds; the other " +
+                "whether the amplitude agreement is a theorem rather than a numerical coincidence at the " +
+                "profiles measured. Also note the tensor ORDER: I(x)M + conj(M)(x)I is the one that holds; the other " +
                 "order is off by 4.0 on the off-population entries, so do not paraphrase it. " +
                 "(b) DONE 2026-08-02, see the five settled items at the top of this NextStep. The engine " +
                 "already built this: PerBlockLiouvillianBuilder.BuildBlockZ on the (0,1) flat " +
@@ -5385,14 +5391,9 @@ public static class OpenArcsRegistry
                 "-2gamma as a whole and that F2 describes them. Finally ANALYTICAL_SPECTRUM:1 still TITLES " +
                 "itself 'Analytical w=1 Spectrum' although its body now says the sector has no spectrum, and it " +
                 "is W1Dispersion's own AnchorPath. Also still open: " +
-                "CONCENTRATOR_GEOMETRY:180 keeps the verdict 'psi_opt has no known closed form', which item (2) " +
-                "above contradicts; it needs the same repair as OPEN_QUESTIONS_INDEX:1646, and neither should be " +
-                "touched before the amplitude claim has a committed witness. " +
                 "GLOSSARY and READING_GUIDE have no entry for this block at all, " +
                 "while SYMMETRY_FAMILY_INVENTORY's N = 10 section, at uniform rates, routes the XY chain's block " +
-                "to F2b and the Heisenberg chain's to D10 and F2; and OPEN_QUESTIONS_INDEX:1646 " +
-                "reads as if any single-particle model were ruled out for this block when what was falsified was " +
-                "one particular single-particle model, the adjacency one. HAZARD, and the reason this arc " +
+                "to F2b and the Heisenberg chain's to D10 and F2. HAZARD, and the reason this arc " +
                 "exists: the same object has been derived from below three times in this repository by people " +
                 "who did not know of the other two. Search by the PRIMITIVE (the |0><j| coherence, the popcount " +
                 "block, the one-magnon Hamiltonian), never by the result's name. And note the trap the typed " +

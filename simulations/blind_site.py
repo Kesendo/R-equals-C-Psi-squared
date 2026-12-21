@@ -5,7 +5,8 @@ content <n_XY> (the AT entry of docs/ANALYTICAL_FORMULAS.md) and an F135/F136 re
 class, and neither is this.
 
 WHICH OBJECT.  Two, and the arc `site_resolved_vacuum_block` says to name them
-apart every time (OpenArcsRegistry.cs:4846-4849).  The PROPAGATION runs on rho in
+apart every time (the trap that closes its NextStep, in
+OpenArcsRegistry.cs).  The PROPAGATION runs on rho in
 the (1,1) joint-popcount block, the N x N Haken-Strobl density block.  The
 COUNTING runs on h_SE, the N-dimensional single-excitation Hamiltonian, and the
 blind dimension reported here is a dimension of that Hilbert space, i.e. a count

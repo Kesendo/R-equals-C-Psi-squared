@@ -153,7 +153,7 @@ to say so out loud.
 **The OpenArcs registry.** `the_gate_that_does_not_gate` (line 7896) owns the
 question and records at lines 7963-7970 the site-by-site response profile at
 N = 11 and the conclusion that the mediator's node structure "is measurably
-inert". §7 says how that stands. `site_resolved_vacuum_block` (lines 4842-4850)
+inert". §7 says how that stands. `site_resolved_vacuum_block` (the trap that closes its NextStep)
 settles the labels below and warns of "the trap inside the trap".
 
 **`docs/GLOSSARY.md`: nothing.** One occurrence of "standing wave", line 190,

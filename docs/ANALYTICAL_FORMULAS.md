@@ -8819,7 +8819,7 @@ case to the open arc `site_resolved_vacuum_block`; this entry is what that arc w
 
 **What it does NOT give, and this is the whole point of the profile case.** Under a profile diag(γ) and 𝓛
 no longer commute, so M is NOT normal: the eigenvalues are not −2γ_j − 2iJ·μ_m, there is no closed form for
-the spectrum anywhere in the repo, and ψ_opt is still diagonalized for rather than read off. The identity
+the spectrum anywhere in the repo, and M's slowest eigenvector is still diagonalized for rather than read off. The identity
 hands over the OPERATOR, in N×N instead of 4^N; it does not hand over its spectrum. Two further traps
 recorded because both were walked into: a γ profile does not always open the real-part line (at N = 2 the
 width is 2√(d² − c²/4) with d = |γ₁ − γ₀| the plain difference and c the total coupling, so the modes

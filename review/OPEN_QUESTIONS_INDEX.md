@@ -40,7 +40,7 @@ For refreshed neural entries, read the per-entry status and disposition.
 |---|---|---|
 | Gravity interpretation of γ | `docs/PREDICTIONS.md` §5 | RETIRED: a γ-variation relabel, not gravity (`hypotheses/archive/GAMMA_TO_GRAVITY.md`) |
 | Self-similar hierarchy advantage | `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`, `SCALING_CURVE.md` | FALSIFIED 2026-05-19: uniform chains win |
-| Single closed-form ψ_opt for the lens | `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` | Many-body effect; no single-particle closed form (cosine 0.925, not exact) |
+| Single closed-form ψ_opt for the lens | `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` | The adjacency H_eff was falsified (cosine 0.925). In D10's convention it is the XY chain's (0,1) block up to a factor −2i, and the Heisenberg chain's block adds the ZZ degree diagonal: M = −2iJ·Laplacian − 2·diag(γ). At J = 1 the magnitudes of M's slowest eigenvector match the page's N = 5 and N = 7 ψ_opt rows, by an N×N eigenproblem and not a formula. The rate stays open (OQ-179); whether the match holds beyond those rows is open and its overlaps are not yet gated (arc `site_resolved_vacuum_block`) |
 | Bridge-protocol signaling at J=0 | `hypotheses/BRIDGE_PROTOCOL.md` §6 | No-signaling holds exactly; crossing times are consequences of preparation, not signals |
 | δ requires H≠0 | `docs/THE_GENESIS_OF_AN_OSCILLATION.md` | REFUTED: the oscillation is J-driven, born at Q=0+, no threshold |
 | Only operator feedback preserves δ (OQ-038) | `experiments/crossing/OPERATOR_FEEDBACK.md` §3 | FALSE PREMISE: the tool's δ is the purity minus a fixed half-rate curve; the default scalar law runs Bell+ at that rate and gives δ = 0 at h = 0 in exact propagation, while the operator law at κ = 0.5 only starts there. The slow-mode mechanism was never computed (`docs/CAUGHT_ERRORS.md`, 2026-09-06) |
@@ -1687,11 +1687,11 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-179
 
-**Question:** **The rate, not the amplitude.** ψ_opt's magnitude profile comes out of an N×N eigenproblem rather than a 4^N one: the slowest eigenvector of the site-resolved block operator M = −2iJ·Laplacian − 2·diag(γ), which is entry-wise the (0,1) block of the full Liouvillian (machine zero, no leak) and agrees with the N=5 and N=7 rows to six and seven places. What remains open is the rate: M's slowest eigenvalue is the SE-inaccessible Slow 2, not ψ_opt's Slow 1, so what selects Slow 1's amplitude out of that N×N object is unanswered (arc `concentrator_amplitude_signs`). Note also that the agreement is with the magnitude profile, not the state: the eigenvector alternates in sign. The earlier adjacency form's cosine 0.925 stands as a correct falsification of a form that was one degree term short.
+**Question:** **The rate, not the amplitude.** At J = 1, ψ_opt's N=5 and N=7 magnitude rows are matched by an N×N eigenproblem: the magnitudes of the slowest eigenvector of the site-resolved block operator M = −2iJ·Laplacian − 2·diag(γ), which is entry-wise the (0,1) block of the full Liouvillian (machine zero, no leak), agree with those rows at overlaps 0.999996 and 0.9999998 (not yet gated, arc `site_resolved_vacuum_block`). What remains open is the rate: M's slowest eigenvalue is the SE-inaccessible Slow 2, not ψ_opt's Slow 1, so what selects Slow 1's amplitude out of that N×N object is unanswered (arc `concentrator_amplitude_signs`). The earlier adjacency form's cosine 0.925 stands as a correct falsification of a form that was one degree term short.
 
 **Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`, "Open questions"
 **Section:** Open questions
-**Date:** April 9-10, 2026; narrowed 2026-08-13
+**Date:** April 9-10, 2026; narrowed 2026-08-13, scoped 2026-12-21
 **Tag:** numerical-verification
 **Status:** unclassified
 

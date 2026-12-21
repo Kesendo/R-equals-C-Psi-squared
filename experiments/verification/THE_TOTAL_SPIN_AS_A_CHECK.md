@@ -59,7 +59,7 @@ fw.Confirmations: no entry uses a collective quantity of known rate as a check; 
 names conserved excitation in its reading; absorption_theorem_ratio_torino (one site, the consistency of two
 fits to one decay); price_pair_locality_marrakesh_july2026 measured the locality of dephasing covariances
 on a device, the covariances this page's check is blind to.
-OpenArcs registry: the total-spin ladder S⁻P_m on the −2γ line at residual exactly 0 (near :5049).
+OpenArcs registry: the total-spin ladder S⁻P_m on the −2γ line at residual exactly 0 (arc `site_resolved_vacuum_block`, its NextStep, written `S^-P_m` there).
 Brickwork and idle qubits, searched across docs/ and experiments/: PROOF_ZETA2_ANTI_PROTECTION and
 PROOF_MIRROR_ORDER_SORTING read a symmetry that commutes with the noiseless brickwork step, layer by layer, the
 nearest object to the layer rule and not the same one; experiments/mirror/THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md

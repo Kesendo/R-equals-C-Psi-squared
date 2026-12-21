@@ -2,7 +2,7 @@
 the EP set has codimension one.
 
 WHAT THIS SETTLES. The FIRST item of the (b2) inventory in the arc `site_resolved_vacuum_block`
-(compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs:4118) says, verbatim, "'no defective EP
+(compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, its NextStep's (b2)) says, verbatim, "'no defective EP
 can live on an edge block' is no longer forbidden a priori ... Settle it before fencing, do not
 assume either way." Settled in the positive: the EP exists, at real positive rates, at the
 canonical base rate gamma_0 = 0.05, and at the sizes where the lemma that forbids it is used.
