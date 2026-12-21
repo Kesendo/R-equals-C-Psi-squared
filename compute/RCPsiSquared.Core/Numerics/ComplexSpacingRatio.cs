@@ -10,6 +10,8 @@ namespace RCPsiSquared.Core.Numerics;
 /// where NN/NNN are its nearest and next-nearest neighbours. ⟨|z|⟩ and ⟨cos arg z⟩ classify the
 /// spectrum: an uncorrelated 2D-Poisson cloud reads ⟨|z|⟩≈0.658, ⟨cos⟩≈0; a
 /// GinUE spectrum (dissipative quantum chaos) reads ⟨|z|⟩≈0.738, ⟨cos⟩≈−0.241 (level repulsion).
+/// In the bulk, a generator with transposition symmetry, Lᵀ = L, has its own chaotic class (AI†), read
+/// against <see cref="TransposeSymmetricReference"/> rather than GinUE.
 /// The reference ensembles are produced by the same diagnostic (no hardcoded comparison values).
 /// Agreement with the Poisson reference does not prove integrability or classify the measured Liouvillian.
 ///
@@ -119,6 +121,19 @@ public static class ComplexSpacingRatio
         return pts;
     }
 
+    /// <summary>A transposition-symmetric spectrum: eigenvalues of M = A + Aᵀ, A an n×n complex Gaussian
+    /// matrix, so M = Mᵀ (class AI†, Hamazaki, Kawabata, Kura and Ueda, Phys. Rev. Research 2, 023286 (2020),
+    /// whose transposition-symmetric classes have their own level statistics, apart from GinUE).</summary>
+    private static List<Complex> TransposeSymmetricCloud(int n, int seed)
+    {
+        var r = new Random(seed);
+        var a = Matrix<Complex>.Build.Dense(n, n, (_, _) => new Complex(Gauss(r), Gauss(r)));
+        var vals = (a + a.Transpose()).Evd().EigenValues;
+        var pts = new List<Complex>(n);
+        for (int i = 0; i < n; i++) pts.Add(vals[i]);
+        return pts;
+    }
+
     /// <summary>The uncorrelated 2D-Poisson reference: ⟨|z|⟩, ⟨cos⟩ of a random point cloud, computed
     /// live (never hardcoded). This benchmark does not prove integrability.</summary>
     public static (double meanAbs, double meanCos) PoissonDiskReference(int count, int seed)
@@ -133,6 +148,28 @@ public static class ComplexSpacingRatio
         var (a, c, _) = Of(GinueCloud(n, seed));
         return (a, c);
     }
+
+    /// <summary>The transposition-symmetric chaos reference (class AI†): ⟨|z|⟩, ⟨cos⟩ of the spectrum of a
+    /// complex symmetric Gaussian matrix, computed live. It is the bulk comparison for a generator that is
+    /// complex symmetric: the Liouvillian of a real symmetric H under real symmetric jumps (Z dephasing)
+    /// satisfies Lᵀ = L in the computational basis, and every block cut out of it by a real orthogonal
+    /// change of basis (popcount sectors, ladder components, reflection halves) keeps the symmetry; a gauge
+    /// that is not orthogonal, such as F151's real form, keeps the spectrum but not the matrix's symmetry.
+    /// The reference carries the transposition symmetry alone. A Lindblad block often carries more, a
+    /// spectrum closed under λ ↦ λ̄ (ρ ↦ ρ†, F119, on the blocks it keeps; on the XY chain F151's gauge, on
+    /// every block) and on self-folded pieces under λ ↦ −2σ − λ̄, and these act
+    /// near the real axis and the centre line: read such a spectrum on one copy away from them (Im λ > 0,
+    /// one side of the line) before setting it beside this reference.
+    /// Hamazaki, Nakagawa, Haga and Ueda (arXiv:2206.02984) compare a dephasing chain with this class.</summary>
+    public static (double meanAbs, double meanCos) TransposeSymmetricReference(int n, int seed)
+    {
+        var (a, c, _) = Of(TransposeSymmetricCloud(n, seed));
+        return (a, c);
+    }
+
+    /// <summary>The per-point z's of one finite-size transposition-symmetric (AI†) draw, for pooling a
+    /// finite-size-matched reference at the measurement's per-spectrum size.</summary>
+    public static IReadOnlyList<Complex> TransposeSymmetricZValues(int n, int seed) => ZValues(TransposeSymmetricCloud(n, seed));
 
     /// <summary>The per-point z's of one finite-size 2D-Poisson draw, for pooling a finite-size-matched
     /// reference at the measurement's per-spectrum size.</summary>
