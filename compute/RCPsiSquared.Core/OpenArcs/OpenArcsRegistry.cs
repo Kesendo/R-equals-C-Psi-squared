@@ -1537,11 +1537,11 @@ public static class OpenArcsRegistry
                 "repo holds two deformations of the crossing that keep the Hamiltonian integrable, and neither keeps the crossing: the " +
                 "end-bond profiles of PROOF_ROUTE_B_N4_SELF_FOLD (H free-fermion, still quadratic) and the uniform XXZ anisotropy " +
                 "(H Bethe-integrable) both split it into two defective EP2s at real q on Re lambda = -4. Both also leave the " +
-                "setting in which the Lindbladian is known to be integrable, the uniform XX chain with dephasing through the imaginary-U " +
+                "setting in which the Lindbladian is known to be integrable, the uniform XX chain with dephasing, integrable through the imaginary-U " +
                 "Hubbard map (a ZZ term breaks the map; the Bethe solution assumes uniform hopping and rates), so neither " +
                 "discriminates that reading either. A discriminating control would have to keep " +
                 "the twin-scalar premises themselves (the degenerate multiplet and the overlap-1/2 midpoint) or that Lindbladian " +
-                "integrability; none in the repo does. " +
+                "integrability; none in the repo is known to. " +
                 "Route B's exact N=5 F_18/F_17 discriminant layers and complete root/locus isolation " +
                 "are landed, and the N=5 A2 layer is complete root by root: 58/58 q loci are semisimple, with " +
                 "24 imaginary-q loci directly Hermitian-certified and the complete 26-member R-odd orbit certified by F164. " +
