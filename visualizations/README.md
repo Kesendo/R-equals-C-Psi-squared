@@ -445,7 +445,7 @@ python simulations/nacl_layers.py
 
 ## The One Square: the Cells, the Letter Cube, the Tetrahedron
 
-Three figures for [The One Square](../docs/THE_ONE_SQUARE.md), which reads the diagonals of the repository as the two lines of a square and, on Pauli strings, as a cube. All three are for Z-dephasing at one rate γ on every site.
+Three figures, an animation and a film for [The One Square](../docs/THE_ONE_SQUARE.md), which reads the diagonals of the repository as the two lines of a square and, on Pauli strings, as a cube. The light is Z-dephasing at one rate γ on every site; only the letter cube has light along all three letters, each at its own rate.
 
 ### The cell square and its eight moves
 
@@ -469,13 +469,49 @@ On N sites a string sits at (k_Z, k_X, k_Y) = (n_X + n_Y, n_Y + n_Z, n_X + n_Z),
 
 In the animation a disc's area is the share of Z₁ at its lattice point and the ring is the centroid. [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL) runs the same walk interactively: any start string on 3 to 6 sites, bonds of the XYZ family, fields along X and Z and γ from 0 to 0.5, computed in the browser.
 
+### The walk, filmed in water
+
+<!-- STAGE 0 SWEEP RECORD (for us, not for the reader)
+The walk and its budget:
+- docs/THE_ONE_SQUARE.md §7 (lattice points, the rate 2γ·k_Z), §8 (the bond's step, the budget, the picture), and its §9, where "the water" is docs/water/'s hydrogen bond and not this film's absorber.
+- docs/proofs/PROOF_ABSORPTION_THEOREM.md: light and lens, and Z₁ at N = 3 keeping its 1/N share.
+- reflections/ON_THE_ONE_SQUARE.md: this walk in words.
+- docs/CAUGHT_ERRORS.md, 2026-11-14: the budget without its start, and 1/N claimed at γ = 0 as well.
+- docs/GLOSSARY.md: the letter cube; light and lens; "dark", a spent word.
+- compute/MirrorWorld/LetterCube.cs: the cube without time.
+What remains of Z₁:
+- docs/proofs/PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md: the theorem the quarter is an instance of; experiments/dynamics/SECTOR_PROJECTION_FORMULA.md: its conserved half; compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, arc the_gate_that_does_not_gate, cites it for light at every site.
+- docs/ANALYTICAL_FORMULAS.md F4 with compute/RCPsiSquared.Core/Symmetry/F4KernelDimensionByComponentsClaim.cs; docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md; experiments/spectral/SLOW_MODE_R_PARITY.md: the N + 1 conserved operators.
+- compute/RCPsiSquared.Diagnostics/DZero/DZeroDecomposition.cs and simulations/framework/diagnostics/d_zero.py: the projection of any ρ on the kernel.
+- hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md: what survives once the Hamiltonian is on.
+Absorption as a picture:
+- experiments/dynamics/BEER_LAMBERT_BREAKDOWN.md: whether each site's share of the loss follows its share of the light; here the light is equal and the depth is a string's height.
+Adjacent: the absorption theorem's Z₁ line is an instance of the sector projection, which that page cites further down and not there; §8's "what remains is the conserved part" is another, linked there now. The Letter Cube artifact runs this walk live.
+Searched without a hit: nothing; every store holds a piece of it, fw.Confirmations in the ideal sector target of ibm_ep_onset_may2026.
+-->
+
+[![Balls at the lattice points of the tetrahedron, drawn upside down, at t = 2: a large one and a small one on the upper edge, four dimmer ones half way down, two dimmer still on the lower edge; on the right the mean depth, what is left of the squared norm, and four bars for Z₁ to Z₄.](one_square_tetrahedron_film_neon.png)](one_square_tetrahedron_film_neon.mp4)
+
+[The film](one_square_tetrahedron_film_neon.mp4) runs 39 seconds; the picture is its frame at t = 2.
+
+It is the walk of the figure above, drawn as balls in water and upside down: the quiet edge k_Z = 0 lies at the top, and the depth is k_Z, the number of X and Y letters. Those are the letters the light of the dephasing charges for: a squared coefficient fades at the rate 4γ·k_Z. The water shows this rate and stays the same from the first frame to the last. One unit deeper a ball is half as bright, and a string held there would keep half as much of its squared coefficient after 3.5 time units. The lamp over the water is the renderer's and not the light of the dephasing: where that light takes most, the balls are dimmest.
+
+A ball's volume is the sum of the squared coefficients at its lattice point, over their total at t = 0. With ρ(t) the operator that starts as Z₁, all volumes together are ‖ρ(t)‖²/‖ρ(0)‖²; the discs of the animation are shares of what is left at each moment. The bonds carry volume from ball to ball, down, up and sideways at one depth, and keep the total, so a ball can shrink without anything being lost. Only the dephasing takes volume away. The curves on the right follow it: the total is exp(−4γ × the shaded area) (§8).
+
+At the start there is one ball, Z₁, on the top edge, where the dephasing takes nothing. Each step of a Heisenberg bond changes one of the three coordinates by two (§8), so all three keep their parity, and of the 35 lattice points the walk reaches eight, at the depths 0, 2 and 4 and never at 1 or 3.
+
+At the end the other balls have shrunk below the lattice dots, and the one left, with a quarter of the volume, is where the walk began. It is no longer Z₁. Its lattice point holds four strings, Z₁ to Z₄, and only the bars on the right tell them apart. The bonds and the dephasing conserve the total magnetisation, so the four coefficients add up to 1 throughout; and because there is light on every site and the Heisenberg bonds connect them all, everything of Z₁ but its conserved part fades ([the sector projection](../docs/proofs/PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md), proved for density matrices and carried to Z₁ by linearity). What remains is ¼(Z₁ + Z₂ + Z₃ + Z₄), and four times (¼)² is a quarter. The quarter is that of four sites: on N of them the mean of all Z remains, and 1/N of the volume. The film stops at t = 20, with 0.251 left.
+
 ### How it was computed
 
 The cell images, the letter corners and the pair sums are integer arithmetic, and the scripts check §2's table and §7's pairings exactly before drawing. The walk is a dense propagation of the 256 × 256 generator in steps of 0.01; the script checks the two edges, R's flip and X₁Y₂'s start on the plane exactly, and prints the centroids' distances from the plane and the budget's deviation. The camera, the colours, the dot sizes, the choice of N, J, γ and the time spans are drawing choices.
 
+The film computes the walk a second time, string by string on the 64 strings the letters let Z₁ reach, and the two routes agree to rounding; the quarter is computed in fractions. The dimming is done by the renderer, Blender's Cycles, along the way from its lamp down to a ball and back to the camera. The script checks it before filming, on flat discs at all 35 lattice points, from three angles of the camera's swing and at three densities, the film's among them: the readings follow the calculated brightness to within 10⁻⁵, the rounding of the renderer's single precision, and without water the discs read the same at every depth, to the last bit. The balls' places and sizes are read back from Blender as each frame is rendered. The orientation, the camera, the lamp, the density of the water, by which one unit of depth halves the light, the hues, the size of the first ball, that the balls cast no shadows and that the water begins one unit above the top edge, which dims all balls alike, are drawing choices. The lines and lattice dots glow by themselves and light nothing; the water dims them only on the way up, so they dim less with depth than the balls. The highlights of the balls at the top are clipped in the film's 8 bits. The script needs Blender (written with 4.5) and takes about five minutes on one graphics card.
+
 ```
 python simulations/one_square_cells_and_cube.py
 python simulations/one_square_tetrahedron.py
+python simulations/one_square_tetrahedron_film.py
 ```
 
 ## Loss and Gain: Flux Times Area, and the Seventh Trace

@@ -207,7 +207,7 @@ In the string basis the Hermitian part of L is −2γ·diag(k_Z), exactly, with 
 
   d/dt ln‖ρ(t)‖² = −4γ·⟨k_Z⟩(t),  ln(‖ρ(t)‖²/‖ρ(0)‖²) = −4γ ∫₀ᵗ ⟨k_Z⟩(s) ds,
 
-with ‖·‖ the Hilbert-Schmidt norm and ⟨k_Z⟩ the centroid's height. Everything the operator loses it loses while its centroid stands above the population edge. Under a Heisenberg chain the centroid of Z₁ rises off that edge into the interior, where the operator grows in weight w, and returns to the edge as t → ∞, because the part off the edge decays and the kernel lies on it; what remains is the conserved part.
+with ‖·‖ the Hilbert-Schmidt norm and ⟨k_Z⟩ the centroid's height. Everything the operator loses it loses while its centroid stands above the population edge. Under a Heisenberg chain the centroid of Z₁ rises off that edge into the interior, where the operator grows in weight w, and returns to the edge as t → ∞, because the part off the edge decays and the kernel lies on it; what remains is the conserved part ([the sector projection](proofs/PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md)).
 
 ### The two ends as two edges
 
@@ -221,7 +221,7 @@ The Pauli strings of N = 4 sites at their lattice points, k_Z upward, the coordi
 
 ![The same tetrahedron turning once over t from 0 to 20: a disc at each lattice point whose area is the share of Z₁ there, and a ring with a trail for the centroid](../visualizations/one_square_tetrahedron_neon.gif)
 
-In the animation the area of a disc is the share of the operator at its lattice point, the sum of the squared coefficients of the strings there divided by the whole, and the ring with its trail is the centroid. The operator itself spreads to both sides of the plane k_X = k_Y, in mirrored pairs of equal share; that is why its centroid stays on the plane.
+In the animation the area of a disc is the share of the operator at its lattice point, the sum of the squared coefficients of the strings there divided by the whole, and the ring with its trail is the centroid. The operator itself spreads to both sides of the plane k_X = k_Y, in mirrored pairs of equal share; that is why its centroid stays on the plane. The gallery has the same walk as [a film](../visualizations/README.md#the-walk-filmed-in-water), upside down and as balls in an absorbing medium; a ball's volume is counted against the start, so the loss shows, which the shares divide out.
 
 The walk can be taken by hand in [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL): any start string on 3 to 6 sites, bonds of the XYZ family, fields along X and Z and γ from 0 to 0.5, computed in the browser from the generator in the string basis, a route independent of the script that draws these figures; resting the pointer on a lattice point lists the largest of the strings there that carry the operator, up to six, with their coefficients.
 
