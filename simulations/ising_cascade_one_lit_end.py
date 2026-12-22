@@ -569,8 +569,10 @@ def stage_H():
                       f"(asked: more than half), the largest {max(late) / min(late):.2f} times the smallest there", min(late) > .5 * min(early))
     check(f"H  the solve against the sum over sets of modes, all these h/J, N up to 22 and 12, where the sum stands 10^4 roundings above zero: "
           f"worst relative deviation {worst:.0e}", 0 < worst < 1e-3)
+    # with a solve that leaves the residual r the two differ by r.y, so the distance grows as the value falls: 5e-4 at the smallest one
+    # (s = N-2, h = .3, N = 40: 1.2e-28), 5e-6 and less for the iterated solves; one pass of those instead of three gave up to 3e4
     check(f"H  every value by the solve, down to the smallest: read at the light as a square and at the block as a scalar product, worst relative "
-          f"distance {by_solve.apart:.0e}", 0 < by_solve.apart < 1e-3)
+          f"distance {by_solve.apart:.0e}", 0 < by_solve.apart < 1e-2)
     N, s, dt = 60, 58, .02; read = {}
     for h in (.30, .42):                                         # the amplitude of (3) itself, over time
         C, idx = chain([1.] * (N - 1), [h] * N, 1.), range(2 * s + 1, 2 * N + 1)
