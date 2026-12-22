@@ -51,6 +51,7 @@ The mirror symmetry of the Liouvillian: the palindrome, Π, colourings, the lett
 - [The palindrome without a carrier of its own](THE_PALINDROME_WITHOUT_A_CARRIER.md)
 - [The Reflection Keeps Past and Future Apart](THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md)
 - [The Sieve and the Stitch](THE_SIEVE_AND_THE_STITCH.md)
+- [The Threshold on the Cascade: Three Modes Whose Frequencies Must Cancel](THE_THRESHOLD_ON_THE_CASCADE.md)
 - [Two-Term Palindrome: the Klein Routing of the Hidden Symmetry Q](TWO_TERM_PALINDROME_KLEIN_ROUTING.md)
 - [V-Effect Boundary Localization: Where the Palindrome Can Break](V_EFFECT_BOUNDARY_LOCALIZATION.md)
 - [V-Effect Fine Structure: Hard vs Soft Breaks via Framework](V_EFFECT_FINE_STRUCTURE.md)

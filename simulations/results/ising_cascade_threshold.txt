@@ -1,0 +1,72 @@
+== Stage A
+PASS  A1 M - (J-h)^2 and (J+h)^2 - M as sums of squares with the last weight J h +- (a^2 - J^2): 738 exact identities, 0 failures
+PASS  A2 the first column of (M - e^2)^-1 in closed form, e in the gap and above the band: 700 exact, 0 not; with another last weight 700 of them break
+PASS  A3 of the two sums nearest to the band, 2nh in the gap and 2J - 2nh above it, the one in the gap has the smaller cosh theta for J > (2n+1) h, both the same at J = (2n+1) h (42 of 42; the difference as in step 6 in 42); x + 1/x = 2 at J = (2n+1) h for n = 1..49
+== Stage B
+PASS  B1 37395 sums of 2n frequencies, n = 1, 2, 3, h up to 0.99 of the threshold, end field at both edges of its window and at J: the smallest distance to a frequency of the chain is 2.01 times J - (2n+1) h (2 in the proof)
+PASS  B2 the two sizes of step 6 over their bounds, largest: T 0.116, S 0.069
+      the leak over the bound of Theorem 1, n = 1, 2, N up to 8: at most 1.3e-04; far below, so this does not test the constant
+PASS  B3 at the largest sum in the gap, 4nh, the chain of 300 sites falls by the x of Theorem 1 from place to place, n = 1, 2, 3 at .3, .6, .9 of the threshold: worst relative distance 1e-14
+      n = 1, h = 0.167, a = J, N = 7: one minus leak/(gamma x its slope at gamma = 0), gamma = .02 .04 .5 20: 1.7e-05 7.0e-05 1.1e-02 9.1e-01
+      n = 1, h = 0.300, a = J, N = 7: one minus leak/(gamma x its slope at gamma = 0), gamma = .02 .04 .5 20: 1.2e-04 4.9e-04 6.9e-02 9.8e-01
+      n = 2, h = 0.100, a = J, N = 7: one minus leak/(gamma x its slope at gamma = 0), gamma = .02 .04 .5 20: 6.9e-06 2.7e-05 4.3e-03 7.9e-01
+      n = 2, h = 0.180, a = J, N = 7: one minus leak/(gamma x its slope at gamma = 0), gamma = .02 .04 .5 20: 3.3e-05 1.3e-04 2.0e-02 9.3e-01
+PASS  B4 stronger light stays below the slope at gamma = 0, n = 1, 2, both edges of the window and J: at gamma = .5 and 20 by at least 4.1e-03 of it, and the shortfall starts as gamma^2, from .02 to .04 by factors 4.00 to 4.01
+== Stage C
+PASS  C1 the solve goes to the double sum as gamma^2, h/J = .1, .2, .3, .33, N = 4, 6, 8, 10: the distance at gamma = .01 is at most 9e-05, at .02 it is 3.999 to 4.000 times that
+      h/J = 0.1: x^2 = 0.0109; the leak at weak light over x^(2(s+1)), local powers of N between (50, 100, 200, 400): -2.53 -2.94 -3.00
+      h/J = 0.2: x^2 = 0.0578; the leak at weak light over x^(2(s+1)), local powers of N between (50, 100, 200, 400): -3.15 -3.08 -3.04
+      h/J = 0.3: x^2 = 0.2742; the leak at weak light over x^(2(s+1)), local powers of N between (50, 100, 200, 400): -3.33 -3.16 -3.08
+      h/J = 0.33: x^2 = 0.6698; the leak at weak light over x^(2(s+1)), local powers of N between (50, 100, 200, 400): -4.13 -3.55 -3.27
+PASS  C2 what x leaves over is a power of N that goes to -3: at h/J = .2, .3, .33 the distance from -3 halves with every doubling of N, by factors 1.97 2.00; 2.03 2.02; 2.05 2.05; at .1 it is 0.003 at the longest pair
+PASS  C3 with c h^2 in place of 3 h^2 in x no power is left, the local one, less the -3, doubles with N: h/J = 0.2, c = 2: 4 11 26; h/J = 0.2, c = 4: -11 -18 -33; h/J = 0.3, c = 2: 23 50 104; h/J = 0.3, c = 4: -44 -85 -167; last factors 1.99 to 2.01
+== Stage D1
+PASS  D1 s = N-2, h/J = 0.42, gamma = 0.1: without light 4.2856e-03 (another length and end: 5e-14 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 35.72%, 20.95%, 12.64%; it falls from range to range, and in each range there are lengths on both sides
+PASS  D1 s = N-2, h/J = 0.42, gamma = 0.5: without light 4.2856e-03 (another length and end: 5e-14 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 5.51%, 3.08%, 1.46%; it falls from range to range, and in each range there are lengths on both sides
+PASS  D1 s = N-2, h/J = 0.42, gamma = 2.0: without light 4.2856e-03 (another length and end: 5e-14 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 20.65%, 12.48%, 9.33%; it falls from range to range, and in each range there are lengths on both sides
+== Stage D2
+      h/J = 0.3, n = 4: without light 3.06855e-04; lit, N = 10, s = 5: 3.04956e-04, 6e-03 from it
+      h/J = 0.3, n = 6: without light 3.29973e-04; lit, N = 14, s = 7: 3.29961e-04, 4e-05 from it
+      h/J = 0.3, n = 8: without light 3.30410e-04; lit, N = 18, s = 9: 3.30410e-04, 7e-08 from it
+PASS  D2 inside, the same n on both, h/J = 0.3: with s and n from 4 to 8 the distance falls at every step by more than a hundred times: 6e-03 4e-05 7e-08; without light at n = 29: 3.304e-04
+      h/J = 0.6, n = 4: without light 6.61995e-01; lit, N = 10, s = 5: 6.61987e-01, 1e-05 from it
+      h/J = 0.6, n = 6: without light 6.87191e-01; lit, N = 14, s = 7: 6.87191e-01, 4e-09 from it
+      h/J = 0.6, n = 8: without light 6.90438e-01; lit, N = 18, s = 9: 6.90438e-01, 6e-13 from it
+PASS  D2 inside, the same n on both, h/J = 0.6: with s and n from 4 to 8 the distance falls at every step by more than a hundred times: 1e-05 4e-09 6e-13; without light at n = 29: 6.909e-01
+      h/J = 0.8, n = 4: without light 1.52416e+00; lit, N = 10, s = 5: 1.52416e+00, 1e-06 from it
+      h/J = 0.8, n = 6: without light 1.66978e+00; lit, N = 14, s = 7: 1.66978e+00, 2e-09 from it
+      h/J = 0.8, n = 8: without light 1.72400e+00; lit, N = 18, s = 9: 1.72400e+00, 2e-13 from it
+PASS  D2 inside, the same n on both, h/J = 0.8: with s and n from 4 to 8 the distance falls at every step by more than a hundred times: 1e-06 2e-09 2e-13; without light at n = 29: 1.760e+00
+== Stage D3
+PASS  D3 s = N-2, h/J = 0.34, gamma = 0.5: without light 1.3612e-08 (another length and end: 3e-06 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 226.39%, 64.72%, 50.94%; it falls from range to range, and in each range there are lengths on both sides
+PASS  D3 s = N-2, h/J = 0.35, gamma = 0.5: without light 1.7213e-06 (another length and end: 8e-10 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 54.58%, 27.14%, 15.89%; it falls from range to range, and in each range there are lengths on both sides
+PASS  D3 s = N-2, h/J = 0.6, gamma = 0.5: without light 1.8097e-01 (another length and end: 7e-07 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 0.65%, 0.30%, 0.09%; it falls from range to range, and in each range there are lengths on both sides
+PASS  D3 s = N-2, h/J = 0.8, gamma = 0.5: without light 4.9526e-01 (another length and end: 5e-06 off); the largest distance of the lit chain from it over every N from 22 to 38, 44 to 76, 84 to 116: 0.34%, 0.08%, 0.04%; it falls from range to range, and in each range there are lengths on both sides
+== Stage D4
+PASS  D4 without light, n = 1, h/J = .3, .32, .33 | .335, .34: -2.7e-16 8.2e-16 2.6e-14 | 7.21e-12 1.36e-08: below 1/3 all are smaller than a hundredth of the first value above it
+PASS  D4 h > J, n = 1, h/J = 2.0, below 3: lit, N = 6, 10, 14, 18, 22: 2.4e-02 2.4e-02 2.3e-02 2.3e-02 2.4e-02; it does not fall by more than a factor 5 at every step
+PASS  D4 h > J, n = 1, h/J = 2.5, below 3: lit, N = 6, 10, 14, 18, 22: 1.3e-04 2.9e-04 5.7e-04 6.9e-04 5.6e-04; it does not fall by more than a factor 5 at every step
+PASS  D4 h > J, n = 1, h/J = 3.1, above 3: lit, N = 6, 10, 14, 18, 22: 2.2e-06 4.1e-09 2.8e-11 3.7e-13 7.3e-15; it falls by more than a factor 5 at every step
+PASS  D4 h > J, n = 1, h/J = 3.5, above 3: lit, N = 6, 10, 14, 18, 22: 3.5e-07 8.2e-11 3.5e-14 2.3e-17 2.0e-20; it falls by more than a factor 5 at every step
+PASS  D4 h > J, n = 2, h/J = 3.5, below 5: lit, N = 6, 8, 10, 12: 7.4e-06 4.6e-06 4.5e-06 4.5e-06; it does not fall by more than a factor 5 at every step
+PASS  D4 h > J, n = 2, h/J = 5.5, above 5: lit, N = 6, 8, 10, 12: 2.9e-08 4.2e-11 6.6e-14 1.2e-16; it falls by more than a factor 5 at every step
+== Stage E
+PASS  E1 the frequency in the gap against 2a sqrt((J^2-h^2-a^2)/(J^2-a^2)), N = 60, 12 settings: worst relative distance 2e-14; in 12 of them all others lie in the band
+PASS  E1 the same formula above the window, a^2 > J(J+h), 9 settings: a pair above the band, worst relative distance 2e-15; in 9 of them all others lie in the band
+PASS  E3 72864 sums of three frequencies under the conditions of Theorem 2, N = 3 to 20: none smaller than 1.004 g, none larger than 0.995 Q
+PASS  E2 h/J = 0.15: at a/J = 0.3038 the lowest frequency of the chain of 60 sites is 4h, relative distance 6e-16
+PASS  E2 h/J = 0.15, a/J = 0.2: the leak at N = 6, 10, .., 30: 8.5e-01 1.9e+00 2.3e+00 2.5e+00 1.5e+00 1.3e+00 1.5e+00; at N = 30 it is still 1.8 times what it is at N = 6
+PASS  E2 h/J = 0.15, a/J = 0.26: the leak at N = 6, 10, .., 30: 1.3e-01 3.3e-01 9.0e-02 1.7e-01 4.3e-01 1.6e-01 4.1e-01; at N = 30 it is still 3.3 times what it is at N = 6
+PASS  E2 h/J = 0.15, a/J = 0.34: the leak at N = 6, 10, .., 30: 2.0e-04 4.2e-07 1.4e-09 6.2e-12 3.0e-14 1.6e-16 8.9e-19; it falls at every step, and faster than the bound of Theorem 2, which it stays under (largest ratio 8e-08)
+PASS  E2 h/J = 0.15, a/J = 0.4: the leak at N = 6, 10, .., 30: 1.8e-05 2.7e-09 6.3e-13 1.7e-16 5.4e-20 1.8e-23 6.1e-27; it falls at every step, and faster than the bound of Theorem 2, which it stays under (largest ratio 6e-08)
+== Stage F
+PASS  F h/J = 0.2: at a/J = 0.4100 the lowest frequency of the chain of 60 sites is 4h, relative distance 2e-15
+PASS  F h/J = 0.2, a/J = 0.31: the leak at N = 6, 10, .., 30: 4.6e-01 1.1e+00 5.7e-01 3.9e-01 4.9e-01 6.6e-01 6.7e-01; at N = 30 it is still 1.5 times what it is at N = 6
+PASS  F h/J = 0.2, a/J = 0.37: the leak at N = 6, 10, .., 30: 1.6e-02 2.1e-02 2.9e-02 6.1e-02 8.0e-02 1.0e-01 1.1e-01; at N = 30 it is still 6.7 times what it is at N = 6
+PASS  F h/J = 0.2, a/J = 0.45: the leak at N = 6, 10, .., 30: 2.6e-04 9.8e-07 6.3e-09 5.1e-11 4.6e-13 4.5e-15 4.6e-17; it falls at every step, and faster than the bound of Theorem 2, which it stays under (largest ratio 1e-07)
+PASS  F h/J = 0.2, a/J = 0.51: the leak at N = 6, 10, .., 30: 3.9e-05 1.8e-08 1.3e-11 1.2e-14 1.1e-17 1.1e-20 1.2e-23; it falls at every step, and faster than the bound of Theorem 2, which it stays under (largest ratio 1e-07)
+== Stage G
+PASS  G1 without light and at a = J the block at the first site (it belongs to X_0..X_n) and the block at the last (to Z_s) have the same E^T A^k E for every k, n = 1, 2, 3, in whole numbers: 12 of 12; at a = J + 1: 0
+PASS  G2 g = 0.6: the integral 0.1810 (another length and cut: 8e-08 off) times the share 0.8704 of the zero mode is 0.1575, printed there as 0.16
+
+ALL PASS

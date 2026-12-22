@@ -14,7 +14,8 @@ Stages (each can be run alone: python simulations/ising_cascade_one_lit_end.py A
   F  the pairing distance of the whole spectrum at N = 5 (a reading)
   G  larger epsilon, N = 5..8, by Arnoldi from W (a reading)
   H  the frequency count at s = N-2 (up to N = 40) and N-3 (up to N = 18): thresholds h/J = 1/3 and 1/5,
-     by a solve in which nothing cancels and by the sum over modes; the amplitude over time
+     by a solve in which nothing cancels and by the sum over modes; the amplitude over time.
+     Its table stands in experiments/mirror/THE_THRESHOLD_ON_THE_CASCADE.md
   I  the whole spectrum of L as the sums over an even number of chain modes, N = 2..4, light along Y and along Z
 PASS lines are checks, indented lines are readings. Without an argument all stages run, four at a time,
 and the output goes to simulations/results/ising_cascade_one_lit_end.txt (two to three minutes)

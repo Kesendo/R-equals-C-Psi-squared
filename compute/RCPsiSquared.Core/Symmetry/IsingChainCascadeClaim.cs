@@ -46,7 +46,9 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Live: <c>IsingChainCascadeWitness</c> (Diagnostics), <c>inspect --root isingcascade</c>. The page's gate,
 /// <c>simulations/ising_cascade_one_lit_end.py</c>, also reads what is measured and not claimed here: how the shift goes
-/// with the distance from the light and with the length, and the pairing distance of the whole spectrum.</para></summary>
+/// with the distance from the light and with the length, and the pairing distance of the whole spectrum. That the second-order shift over w_s
+/// goes to zero as the light moves away from a field at a fixed distance from the last site is proved, for equal couplings and under conditions on h/J and a, in <c>experiments/mirror/THE_THRESHOLD_ON_THE_CASCADE.md</c>
+/// (gate <c>simulations/ising_cascade_threshold.py</c>) and not typed here.</para></summary>
 public sealed class IsingChainCascadeClaim : Claim
 {
     public PalindromeTwoEndCountClaim TwoEndCount { get; }
@@ -147,7 +149,10 @@ public sealed class IsingChainCascadeClaim : Claim
             yield return new InspectableNode("measured, not claimed here",
                 summary: "how δ goes with the distance from the light and with the length, at equal couplings; stronger fields; how far the whole " +
                          "spectrum is from pairing. Proved on the page and not typed here: for which sites the sign of the field cannot matter. " +
-                         "experiments/mirror/THE_CASCADE_ON_THE_ISING_CHAIN.md, gate simulations/ising_cascade_one_lit_end.py");
+                         "experiments/mirror/THE_CASCADE_ON_THE_ISING_CHAIN.md, gate simulations/ising_cascade_one_lit_end.py. Proved, for equal " +
+                         "couplings, on a page of its own and not typed here: under conditions on h/J and a, the coefficient of ε² over w_s goes to zero as the light moves away from a field at a " +
+                         "fixed distance from the last site, " +
+                         "experiments/mirror/THE_THRESHOLD_ON_THE_CASCADE.md, gate simulations/ising_cascade_threshold.py");
             yield return new InspectableNode("live witness",
                 summary: "IsingChainCascadeWitness, inspect --root isingcascade, in integers and fractions: W up to 64 sites on strings; " +
                          "the hopping matrix read off the commutators and its null vector; the one-particle form on all 4^N strings; both " +
