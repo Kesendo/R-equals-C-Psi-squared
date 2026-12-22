@@ -1392,7 +1392,11 @@ public class EndCountTests
     // The grammar's clique walk is bounded. On the Heisenberg chain of five under Z light on sites 0 and 4, with the fields
     // 3·X on site 1 and 7·Y on site 3, the lit span holds 256 strings and the far end nothing, so the sum stage finds
     // no clique with a kernel and would walk every maximal one; the search stops at MaxGrammarNodes, and the grammar
-    // returns nothing and says it did not finish. The verdict decides the row before the grammar, by the count.
+    // returns nothing and says it did not finish. The verdict decides the row before the grammar, by the count. The
+    // other side of the budget: a row of the colouring page's five-site sweep at ZZ bonds (the ring at weight 100, the
+    // fields 30, 22, 41, 17, 13 one per site, X light on sites 0, 1 and 3, the fields Z on site 0 and Y on site 3), 128
+    // lit strings, whose sum stage walks every maximal clique before the sector that builds its element is asked, and
+    // which a budget of 200,000 nodes leaves unfinished; at MaxGrammarNodes it finishes, conditioned.
     [Fact]
     public void The_Grammar_Stops_At_Its_Node_Budget()
     {
@@ -1403,6 +1407,12 @@ public class EndCountTests
         Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
         Assert.Null(e.GrammarElement());
         Assert.True(e.GrammarUnfinished);
+
+        var ring = Letters(5, Ring(5), "ZZ", new long[] { 30, 22, 41, 17, 13 }, "XX.X.", "Z..Y.");
+        Assert.Equal(128, ring.LitStrings().Count);
+        Assert.Equal("conditioned", ring.GrammarElement()?.Kind);
+        Assert.False(ring.GrammarUnfinished);
+        Assert.Equal("conditioned", ring.Explanation());
     }
 
     // A sector whose merged coefficients pass MaxCoefficient is not read, and the verdict does not throw. The ZZ chain of
