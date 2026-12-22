@@ -467,7 +467,7 @@ On N sites a string sits at (k_Z, k_X, k_Y) = (n_X + n_Y, n_Y + n_Z, n_X + n_Z),
 
 ![The same tetrahedron turning once over t from 0 to 20: a disc at each lattice point whose area is the share of Z₁ there, and a ring with a trail for the centroid.](one_square_tetrahedron_neon.gif)
 
-In the animation a disc's area is the share of Z₁ at its lattice point and the ring is the centroid. [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL) runs the same walk interactively: any start string on 3 to 6 sites, bonds of the XYZ family, fields along X and Z and γ from 0 to 0.5, computed in the browser.
+In the animation a disc's area is the share of Z₁ at its lattice point and the ring is the centroid. [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL) runs the same walk interactively: any start string on 3 to 6 sites, bonds of the XYZ family, fields along X and Z and γ from 0 to 0.5, computed in the browser; the bonds can be steered there while time runs.
 
 ### The walk, filmed in water
 

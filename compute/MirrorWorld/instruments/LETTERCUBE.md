@@ -76,7 +76,7 @@ lettercube N: N from 1 to 8
 
 and anything after N is ignored.
 
-Input of one's own goes elsewhere. A start string walked in time under a chain of one's own: [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL) in the browser, any start string on 3 to 6 sites, bonds J_x·XX + J_y·YY + J_z·ZZ, fields along X and Z and light along Z at a rate from 0 to 0.5, each the same on every bond or site, outside MirrorWorld ([One Square, The picture](../../../docs/THE_ONE_SQUARE.md#the-picture)). The cube's moves asked of a setting of one's own: `sextant decide` ([the sextant's page](SEXTANT.md)). A string, a term, a jump or a state of one's own: from code ([below](#from-code)).
+Input of one's own goes elsewhere. A start string walked in time under a chain of one's own: [The Letter Cube](https://claude.ai/artifact/HZuKEPuP1uTSbXC62rKDXL) in the browser, any start string on 3 to 6 sites, bonds J_x·XX + J_y·YY + J_z·ZZ, fields along X and Z and light along Z at a rate from 0 to 0.5, each the same on every bond or site unless the bonds are steered one by one while time runs, outside MirrorWorld ([One Square, The picture](../../../docs/THE_ONE_SQUARE.md#the-picture)). The cube's moves asked of a setting of one's own: `sextant decide` ([the sextant's page](SEXTANT.md)). A string, a term, a jump or a state of one's own: from code ([below](#from-code)).
 
 ## What comes out
 
