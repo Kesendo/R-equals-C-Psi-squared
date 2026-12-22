@@ -4393,7 +4393,7 @@ public static class OpenArcsRegistry
                 + "before reconciling anything here. Verified " +
                 "entry-wise against the full Liouvillian at machine zero on chain, star, ring and complete " +
                 "graphs. THAT PART IS COMMITTED: simulations/d10_block_closure_verify.py gates the closure and " +
-                "the profile form, and D10's verification section names it. Everything else below was " +
+                "the profile form, and D10's verification section names it. So are the psi_opt overlaps of (2), M's slowest eigenvalue and the (1,1) rate and agreements of (3): simulations/dynamics/psi_opt_block_gate.py. Everything else below was " +
                 "reproduced locally and is NOT committed; under cockpit rule 5 the load-bearing pieces want a " +
                 "C# witness, and naming which is the first piece of work here. Three things follow. " +
                 "(1) IT IS THE MISSING HALF BETWEEN TWO OWNERS, not a new object. The markdown survey said no " +
@@ -4444,7 +4444,7 @@ public static class OpenArcsRegistry
                 "and M's slowest eigenvector at 0.999996. So M hands over the AMPLITUDE and not the rate; the " +
                 "rate is near 2*Re(lambda_M) = -0.3328, shifted to -0.3179 by the population term of (a). M's " +
                 "N x N eigenproblem does not by itself make the lens well posed.",
-            NextStep: "RESUMPTION POINT (heading written 2026-08-02; APPENDED TO THROUGH 2026-08-22 without moving, so read the dated items below rather than this line). WHERE TO START AS OF 2026-08-22: class B, which now has both an instrument (the two block builders take a profile) and a law to point at (see WHAT CLASS B SHOULD POINT AT). Class A is owner-blocked on one site and cannot be advanced by a worker. The psi_opt overlap gate named further down is a SEPARATE thread, not the resumption point. FOUR THINGS ARE DONE and are not to be " +
+            NextStep: "RESUMPTION POINT (heading written 2026-08-02; APPENDED TO THROUGH 2026-08-22 without moving, so read the dated items below rather than this line). WHERE TO START AS OF 2026-08-22: class B, which now has both an instrument (the two block builders take a profile) and a law to point at (see WHAT CLASS B SHOULD POINT AT). Class A is owner-blocked on one site and cannot be advanced by a worker. The C# witness of the psi_opt overlaps named further down is a SEPARATE thread, not the resumption point. FOUR THINGS ARE DONE and are not to be " +
                 "redone: the D10 Step-1 edit; the whole prose rename off the w=1 mislabel, both halves, " +
                 "landed in 26 files (commit f0a9160); the PROOF_CHAIN_GAP_DOMINANCE section-4 redo " +
                 "with its fence in fourteen sites and its promoted gate (commit cadaa98); and, landed " +
@@ -4549,25 +4549,14 @@ public static class OpenArcsRegistry
                 "this +i*(J/2)*Laplacian AGREE off the diagonal and the ZZ degree diagonal is the whole " +
                 "difference. Orientation is the other axis. Both must be named or the warning manufactures " +
                 "the confusion it is trying to prevent. " +
-                "THE AMPLITUDE CLAIM IS STILL UNGATED. The OPERATOR is witnessed, but the amplitude " +
-                "agreement is a different number: the overlap at the IBM Torino profile " +
-                "[2.336, 0.099, 0.050, 0.072, 0.051], where the adjacency form gives 0.9249 at its own hopping " +
-                "amplitude 1 and the Laplacian form 1.0000 at witness J = 4 (the two live on DIFFERENT " +
-                "scales IF you rebuild the adjacency form separately; item (3) below says not to, and at the " +
-                "witness's own J = 4 both legs are read off ONE generator, 0.924928 without the degree " +
-                "term and 0.999996 with it). The witness renders the open chain at a deep-edge profile, so it " +
-                "does NOT reproduce that comparison, and nothing committed does: simulations/heff_lens_closed_form.py " +
-                "computes only the adjacency leg, and the lens checks (simulations/framework/tests/workflows/test_lens.py, " +
-                "the Compute lens mode's validation, and simulations/dynamics/lens_sign_check.py, whose own 'M' is the " +
-                "Hermitian part of a block of a left eigenvector of the full Liouvillian and not this operator) read the FULL Liouvillian. The " +
-                "two prose repairs this arc was holding back landed on 2026-08-13 (commit 923944b) without " +
-                "that gate: CONCENTRATOR_GEOMETRY's 'Closed-form verdict' gives M and its overlaps and names " +
-                "this arc as where they live, and OPEN_QUESTIONS_INDEX's OQ-179 is narrowed to 'the rate, " +
-                "not the amplitude'. Both state the N = 5 and N = 7 overlaps, so both rest on this arc's " +
-                "uncommitted measurement, and THE NEXT MOVE is still that gate, for the overlaps they state: the magnitudes " +
-                "of M's slowest eigenvector against the printed IBM N = 5 row and the printed N = 7 lens-survey row, whose F9 profile is " +
-                "[0.344, 0.001 x6] (gamma_base 0.05, epsilon 0.001, edge at site 0), both at J_pauli = 1, and CONCENTRATOR_GEOMETRY's (1,1) singular-vector agreements, read as magnitudes, as a witness node or a test. When it lands, the 'not yet gated' notes in CONCENTRATOR_GEOMETRY's 'Closed-form verdict' and in OPEN_QUESTIONS_INDEX's stale-table row and OQ-179 come out. " +
-                "AND BUILD IT ON THE RIGHT SIDE OF THE FACTOR 4, or it will fail against its own target " +
+                "THE AMPLITUDE CLAIM IS GATED IN PYTHON: simulations/dynamics/psi_opt_block_gate.py computes the " +
+                "magnitudes of M's slowest eigenvector against the printed IBM N = 5 row and the printed N = 7 survey row, " +
+                "whose F9 profile is [0.344, 0.001 x6] (gamma_base 0.05, epsilon 0.001, edge at site 0), both at J_pauli = 1, " +
+                "and CONCENTRATOR_GEOMETRY's (1,1) singular-vector agreements at N = 5, read as magnitudes; it refuses the form without the " +
+                "degree term (0.924928 at N = 5), a quarter of J, and the reversed profile. It builds the blocks alone, and its (1,1) mode " +
+                "returns the C# lens survey's stored rate and psi_opt on the survey's own two profiles (its N = 5 one is less rounded). simulations/dynamics/lens_sign_check.py's 'M' is a different object, the Hermitian part of a left-eigenvector block. A C# WITNESS OF THE SAME OVERLAPS IS " +
+                "NOT BUILT: BlockSpectrumWitness renders the open chain at a deep-edge profile. " +
+                "BUILD THAT ONE ON THE RIGHT SIDE OF THE FACTOR 4, or it will fail against its own target " +
                 "numbers. Every recorded value in this arc (the slowest eigenvalue -0.166384 - 0.238470i, " +
                 "the 1.0000 Laplacian overlap, the 0.057 separation) is in " +
                 "the PAULI normalisation H = J*sum(XX+YY+ZZ) at J = 1. The witness's convention is " +
