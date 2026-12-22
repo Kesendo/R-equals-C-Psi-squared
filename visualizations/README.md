@@ -492,7 +492,7 @@ Searched without a hit: nothing; every store holds a piece of it, fw.Confirmatio
 
 [![Balls at the lattice points of the tetrahedron, drawn upside down, at t = 2: a large one and a small one on the upper edge, four dimmer ones half way down, two dimmer still on the lower edge; on the right the mean depth, what is left of the squared norm, and four bars for Z₁ to Z₄.](one_square_tetrahedron_film_neon.png)](one_square_tetrahedron_film_neon.mp4)
 
-[The film](one_square_tetrahedron_film_neon.mp4) runs 39 seconds; the picture is its frame at t = 2.
+[The film](one_square_tetrahedron_film_neon.mp4) runs 39 seconds; the picture is its frame at t = 2. GitHub shows no player for it: "View raw" on its page downloads it, 4 MB.
 
 It is the walk of the figure above, drawn as balls in water and upside down: the quiet edge k_Z = 0 lies at the top, and the depth is k_Z, the number of X and Y letters. Those are the letters the light of the dephasing charges for: a squared coefficient fades at the rate 4γ·k_Z. The water shows this rate and stays the same from the first frame to the last. One unit deeper a ball is half as bright, and a string held there would keep half as much of its squared coefficient after 3.5 time units. The lamp over the water is the renderer's and not the light of the dephasing: where that light takes most, the balls are dimmest.
 
