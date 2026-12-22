@@ -982,6 +982,11 @@ public static class KnowledgeRegistryFactory
             // integer axis; the palindrome holds exactly when a colour perpendicular to every axis carries every
             // field, proven on every connected graph. Parent: F158 (F165 adjacent, a second route).
             .RegisterHeisenbergColourLawClaim()
+            // The cascade on the Ising chain (Tier 1 derived, 2026-12-22, experiments/mirror/THE_CASCADE_ON_THE_ISING_CHAIN.md):
+            // with light along Y on the first site alone, F158's far element at every length, the spectrum as sums over an
+            // even number of a hopping chain's modes; with every bond and transverse field on, Z fields before the last site
+            // break it. Parent: F158.
+            .RegisterIsingChainCascadeClaim()
             // F160, the cracked ring is exactly solvable (Tier 1 derived, 2026-09-02; the law derived and gated
             // 2026-08-31 in experiments/dynamics/THE_CRACKED_BELL.md): one bond of the XY ring detuned to u*J has
             // det(x I - H) = U_N(x/2) - u^2 U_{N-2}(x/2) - 2u, so the whole single-excitation spectrum is the

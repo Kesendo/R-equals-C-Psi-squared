@@ -1074,6 +1074,16 @@ public static class InspectCommand
             "every site, a ring under one axis, K4, the theta graph and K3,3",
             c => new HeisenbergColourLawWitness(),
             RequiresN: false),
+        new("isingcascade", "THE CASCADE ON THE ISING CHAIN (experiments/mirror/THE_CASCADE_ON_THE_ISING_CHAIN.md, claim " +
+            "IsingChainCascadeClaim): a transverse-field Ising chain with a Z field on its last site and light along Y on its first " +
+            "alone is a palindrome at every length, carried by a sum of up to N + 1 strings; with every bond and transverse field on, a Z " +
+            "field on any site before the last breaks it. Live, in integers and fractions: the element against the commutator up to " +
+            "64 sites, the hopping matrix read off the commutators and its null vector, L on every even product (all 4^N strings) " +
+            "acting on each factor as that matrix with the light added, both ends with and without the breaking field and under two other lights, " +
+            "and how far one weak such field moves that sum's eigenvalue, the second-order coefficient as one fraction from two " +
+            "linear systems, the page's integral beside it in floats. Args: --N (2..5, default 4), the length for the ends and the shift, and the largest for the even products",
+            c => new IsingChainCascadeWitness(c.Parser.HasFlag("N") ? c.N : 4),
+            RequiresN: false, HonorsOptionalN: true),
         new("complement", "THE COMPLEMENT CONNECTION (proof PROOF_PALINDROME_COMPLEMENT_CONNECTION.md, claim " +
             "PalindromeComplementConnectionClaim): with one single-site Pauli jump on every site, turned to Z, " +
             "the near count of F158 is the number of components of H's hopping graph over bitstrings and the far " +

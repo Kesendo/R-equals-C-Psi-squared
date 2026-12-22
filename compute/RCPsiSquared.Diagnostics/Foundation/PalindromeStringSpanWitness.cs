@@ -631,7 +631,7 @@ public sealed class PalindromeStringSpanWitness : IInspectable
 
     /// <summary>The rank over GF(p) of sparse vectors, each pivoted on its smallest surviving index
     /// against the pivot vectors found so far.</summary>
-    private static int SparseRank(IReadOnlyList<Dictionary<int, long>> vectors, long p)
+    internal static int SparseRank(IReadOnlyList<Dictionary<int, long>> vectors, long p)
     {
         var pivots = new Dictionary<int, (int[] Idx, long[] Val)>();
         var work = new SortedDictionary<int, long>();

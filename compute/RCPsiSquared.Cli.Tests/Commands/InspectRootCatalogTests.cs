@@ -525,6 +525,21 @@ public class InspectRootCatalogTests
     }
 
     [Fact]
+    public void Catalog_HasIsingCascadeRoot_NFree_HonorsOptionalN_AndNamesItsPageAndClaim()
+    {
+        var entry = InspectCommand.Catalog.Single(e => e.Name == "isingcascade");
+        Assert.False(entry.RequiresN);
+        Assert.True(entry.HonorsOptionalN);
+        Assert.Contains("THE_CASCADE_ON_THE_ISING_CHAIN", entry.Description);
+        Assert.Contains("IsingChainCascadeClaim", entry.Description);
+        foreach (var (args, n) in new[] { (new[] { "--N", "3" }, 3), (Array.Empty<string>(), 4) })
+        {
+            var ctx = new InspectRootContext(new ArgParser(args), N: 3, WithQSweep: false, WithMeasured: false, QGridPoints: null);
+            Assert.Equal(n, Assert.IsType<IsingChainCascadeWitness>(entry.Factory(ctx)).N);
+        }
+    }
+
+    [Fact]
     public void Catalog_HasBlindSeatRoot_NFree_HonorsOptionalN()
     {
         var entry = InspectCommand.Catalog.Single(e => e.Name == "blind");
