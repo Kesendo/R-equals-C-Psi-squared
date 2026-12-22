@@ -10,6 +10,29 @@ if (args.Length > 0 && args[0] == "help")
     return;
 }
 
+// ---- run mode "pixel": every possible answer to the three lights, and the one-seat page that gives it, if one does ----
+if (args.Length > 0 && args[0] == "pixel")
+{
+    var pw = new World();
+    bool[] noYes = { false, true };
+    static string Said(bool? r) => r is null ? "half" : r.Value ? "yes" : "no";
+    Console.WriteLine("Pixel: which one-seat pages (2 x 2 matrices) give each of three lights a clear answer, the light taking all of the");
+    Console.WriteLine("page (yes) or nothing (no)? Every answer asked for, with its colour as glass: a red lamp along x, a green one along y,");
+    Console.WriteLine("a blue one along z; a light that takes nothing passes, and the colour is what passes, all three together being white.");
+    Console.WriteLine("  light along x     y     z       as glass  the page that answers so");
+    foreach (bool x in noYes)
+        foreach (bool y in noYes)
+            foreach (bool z in noYes)
+                Console.WriteLine($"              {Said(x),-4}  {Said(y),-4}  {Said(z),-4}    {Pixel.Glass(x, y, z),-8}  {Pixel.Ask(pw, x, y, z)?.Shows.ToString() ?? "none"}");
+    var one = Pixel.All(pw)[0];
+    Console.WriteLine("The four are the letters I, X, Y and Z as matrices, a slash between the rows; X, Y and Z are the lights' own axes.");
+    Console.WriteLine($"A pixel's own: {string.Join(", ", one.Own)}; inherited from the frame: {string.Join(", ", one.Inherited)}");
+    Console.WriteLine("No pixels: the four cells, pages with a single entry, asked the same; the lights along x and y take half of each:");
+    foreach (var cell in Pixel.Cells)
+        Console.WriteLine($"              {Said(Pixel.Reaches("x", cell)),-4}  {Said(Pixel.Reaches("y", cell)),-4}  {Said(Pixel.Reaches("z", cell)),-4}    {cell}");
+    return;
+}
+
 // ---- run mode "neural": the conditional F36/F37 matrix identity ----
 if (args.Length > 0 && args[0] == "neural")
 {

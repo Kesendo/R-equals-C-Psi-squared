@@ -39,6 +39,7 @@ public static class RunModes
         new(Instruments, "endcount f138", "M0 M1 M2 [OUT.csv] [chain | complete]", "EndCount on F138's three-site grid at three field magnitudes, CSV and tally"),
         new(Instruments, "carrier", "", "Carrier: the census's far elements, their heights, turns and sheets"),
 
+        new(Objects, "pixel", "", "Pixel: the one-seat pages that give each of the three lights a clear answer"),
         new(Objects, "mirror", "[N]", "Mirror: the fold lattice, legs exact, orbits, the price; N > 8 past the wall"),
         new(Objects, "group", "[N]", "MirrorGroup, AntilinearTriangle: the D4 of signed permutations, its double"),
         new(Objects, "klein", "[N]", "ParameterKlein: the V4 on each parameter axis, shared diagonal blocks"),
