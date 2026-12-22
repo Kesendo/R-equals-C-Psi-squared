@@ -2251,8 +2251,9 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
                 var reading = e.Verdict();
                 var word = reading == EndCount.Reading.BrokenByWord ? e.Word() : null;
                 string element = "";
-                // on a rank-read break, the three-jump words are asked too: an exact certificate the one-jump budget misses
-                var word3 = reading == EndCount.Reading.BrokenByRank ? e.Word(maxJumps: 3) : null;
+                // on a rank-read break or an undecided row, the three-jump words are asked too: an exact certificate the
+                // one-jump budget misses
+                var word3 = reading is EndCount.Reading.BrokenByRank or EndCount.Reading.Undecided ? e.Word(maxJumps: 3) : null;
                 // the symmetry columns are written up to N = 4; the explanation above enumerates the symmetries
                 // of the palindromic rows at any N the sweep takes (EndCount.Symmetries stops at N = 8)
                 string symCount = "", symMoving = "";
@@ -2269,7 +2270,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
                     element = string.Join(" ", fe.Element.Select(t => $"{(t.Coefficient > 0 ? "+" : "")}{t.Coefficient}{t.Letters}"));
                 lines[fc] = $"{sn},{stopo},{deph},{field},{e.DarkStrings().Count},{e.LitStrings().Count},{up.Near},{up.Far},{lo.Near},{lo.Far},{reading},{word?.Word ?? ""},{word?.TraceRe ?? 0},{word?.TraceIm ?? 0},{element},{word3?.Word ?? ""},{symCount},{symMoving},{explained}";
                 rowKeys.Add(reading.ToString());
-                if (word3 is not null) rowKeys.Add("  of which by 3-jump word");
+                if (word3 is not null) rowKeys.Add($"  of the {reading} rows, by 3-jump word");
                 keys[fc] = rowKeys;
             });
             for (int fc = 0; fc < fields; fc++)
@@ -2355,7 +2356,7 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
 // commutator with H on a span of Pauli strings, dark (commuting with every jump) or lit (anticommuting),
 // ranked over GF(p); a colouring certifies the palindrome, an odd word certifies its absence, the kernels
 // lifted from GF(p) and checked exactly decide most of the rest, the grammar's element some of what they leave, and
-// the ranks only what is left.
+// the ranks only what is left, as evidence, or not at all where they read the far bound above the near one.
 if (args.Length > 0 && args[0] == "endcount")
 {
     int en = args.Length > 1 ? int.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 10;
@@ -2495,14 +2496,15 @@ List<string[]>? FileLines(string path)
     return (new EndCount(world, n, h.Select(t => (t.Term.ToString(n), t.Coefficient)).ToList(), letters), c);
 }
 // The end count's two ends as the endcount demo and endcount read print them: the upper bounds, the exact lower bounds
-// from single strings and with the lifted kernels, and the reading with whether it is exact.
+// from single strings and with the lifted kernels, and the reading with whether it is exact, a rank reading, or one where
+// the ranks decide nothing.
 string EndCountLine(EndCount e, EndCount.Reading r)
 {
     var up = e.UpperCounts();
     var lo = e.LowerCounts();
     var li = e.LiftedLowerCounts();
     return $"near {up.Near}, far {up.Far} (upper bounds; exact lower bounds {lo.Near}, {lo.Far} from single strings, {li.Near}, {li.Far} with the lifted kernels); {r}"
-         + (EndCount.IsExact(r) ? " (exact)" : " (a rank reading)");
+         + (EndCount.IsExact(r) ? " (exact)" : r == EndCount.Reading.Undecided ? " (the ranks decide nothing)" : " (a rank reading)");
 }
 string Strings(int k, string kind) => $"{k} {kind} string{(k == 1 ? "" : "s")}";
 (int N, List<(PauliString Term, long Coefficient)> H, List<(int Site, string Kind, long Rate)> Jumps, List<(PauliString Jump, long Rate)> Strings) ParseSettingLine(string[] p, string defaultJump)
@@ -2948,7 +2950,7 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
     if (scLines is null) return;
     Console.WriteLine($"=== the sieve on cells of one's own, N up to {scMaxN} ===");
     Console.WriteLine("  letters per N from the smallest: E theodolite, S/s stitch (with / without a reading at its window), F free chain, C the stitch's no,");
-    Console.WriteLine("  P/B the end count exactly (p/b by its ranks); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'");
+    Console.WriteLine("  P/B the end count exactly (p/b by its ranks, u where they decide nothing); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'");
     Console.WriteLine("  says every N is decided: below its guard by the letters, from it on by the law; light along X or Y is turned to Z");
     Console.WriteLine("  for the stitch's readers");
     foreach (var p in scLines)
@@ -2969,7 +2971,7 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
                 + (pass.BrokenFrom is int bf ? $", broken for every N from {bf}" : "")
                 + (pass.Traverse is not null ? ", theodolite" : "")
                 + (pass.Free is { } fr ? $", free from {fr.From}" + (fr.Moduli.Count > 0 ? $" off {string.Join(",", fr.Moduli)} | N" : "") : "")
-                + (pass.Law is { } lw ? $", {lw.Text}" + (pass.DecidedByLaw ? ", every N decided" : ", not every N decided (a letter below the guard is unread or a rank)") : "");
+                + (pass.Law is { } lw ? $", {lw.Text}" + (pass.DecidedByLaw ? ", every N decided" : ", not every N decided (a letter below the guard is unread, a rank reading or undecided)") : "");
             Console.WriteLine($"  {name} ({jumps})");
             if (templates.Any(q => q[0].Length > 1 && (q[0][0] == 'I' || q[0][^1] == 'I')))
                 Console.WriteLine("    (a template padded with I at an end is read without the padding: on the chain its end placements differ from the padded template's; the ring is the same)");
@@ -3013,7 +3015,7 @@ if (args.Length > 0 && args[0] == "sieve")
     Console.WriteLine("  then the theodolite's every-N reading, the stitch's yes where it leaves lengths, and the end count (F158) only on the rest, at fixed N.");
     Console.WriteLine("  Letters per N: E read by the theodolite, S/s by the stitch (with / without a reading at its window), F by the free chain,");
     Console.WriteLine("  C broken by the stitch's no (a condition of Theorem 2 fails), P/B palindromic/broken by the end count");
-    Console.WriteLine("  exactly (p/b by its ranks).");
+    Console.WriteLine("  exactly (p/b by its ranks, u where they decide nothing).");
     var sw = System.Diagnostics.Stopwatch.StartNew();
     var family = svFamily switch
     {
@@ -3042,7 +3044,7 @@ if (args.Length > 0 && args[0] == "sieve")
             Console.WriteLine($"    decided only at the N read (read with broken letters, or broken), no law and no every-N no: {open.Count}");
         foreach (var e in open)
             Console.WriteLine($"    {(pick(e).Verdict == Sieve.Verdict.Read ? "Read-open" : "Brok-open"),-8} {e.Name,-14} N from {pick(e).From}: {pick(e).Letters}");
-        foreach (var e in entries.Where(e => pick(e).Verdict is Sieve.Verdict.Residue or Sieve.Verdict.Mixed or Sieve.Verdict.Law))
+        foreach (var e in entries.Where(e => pick(e).Verdict is Sieve.Verdict.Residue or Sieve.Verdict.Mixed or Sieve.Verdict.Law or Sieve.Verdict.Undecided))
             Console.WriteLine($"    {pick(e).Verdict,-8} {e.Name,-14} N from {pick(e).From}: {pick(e).Letters}"
                 + (pick(e).BrokenFrom is int bf ? $"  broken from N = {bf} on" : "")
                 + (pick(e).Verdict == Sieve.Verdict.Law ? $"  ({pick(e).Law!.Text})" : ""));

@@ -9,8 +9,8 @@ families and their counts) and the Stitch section (Theorem 2 as a binomial syste
 chain). compute/MirrorWorld.Tests/README.md: the test inventory. compute/MirrorWorld/README.md: the two lines, the Run block (sieve 3 6 Z and sieve cells 9 XXX:1,XYX:1 Z), and Start here, which linked three pages before
 this one. compute/MirrorWorld/Sieve.cs: the head comment (the verdicts, the order, what holds past the N read), Run (the
 order the readers are asked, the ring law computed before the letters, the refusal of a cell whose smallest chain and
-ring pass maxN), Through (the letter at each N, the verdict, BrokenFrom with its reader past maxN, the ring law checked
-against every exact letter from its guard on, DecidedByLaw), TurnedToZ, Count (Pauli letters, a negative rate refused), the three
+ring pass maxN), Through (the letter at each N by LetterOf, the verdict by Classify and WithLaw, BrokenFrom with its reader
+past maxN, the ring law checked against every exact letter from its guard on, DecidedByLaw by DecidedBelowGuard), TurnedToZ, Count (Pauli letters, a negative rate refused), the three
 families. compute/MirrorWorld/Stitch.cs: the head comment (Theorem 2 read as a binomial system on one-site and two-site
 phases, the no on the way, every N by locality, the first reading W = X^N S^N times CZ on every ring bond), EveryN,
 Decide and At, LocalHolonomy (conditions (i) and (iii) on runs of up to MaxHolonomySites 12 sites, silent past span 9
@@ -66,7 +66,7 @@ the sieve's Theorem 8 law; the three Marrakesh cells beside the first census. Co
 lines, Start here and Run block, the RunModes lines, SEXTANT.md (every N, and its record's sentence on the sieve), THEODOLITE.md
 (its record, Every N), ENDCOUNT.md (Other doors, What it cannot do), the experiment page, experiments/README.md's row,
 and the record of PROOF_SIGNED_MASK_BALANCE_CHARACTERS.md (the sieve's first yes).
-The outputs below are real runs, made on 2026-12-01.
+The outputs below are real runs, made on 2026-12-01; the first was run again on 2026-12-22.
 -->
 
 ## What goes in
@@ -97,7 +97,7 @@ A title line naming MAXN, four lines of legend, then for each cell its name with
 ```
 === the sieve on cells of one's own, N up to 6 ===
   letters per N from the smallest: E theodolite, S/s stitch (with / without a reading at its window), F free chain, C the stitch's no,
-  P/B the end count exactly (p/b by its ranks); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'
+  P/B the end count exactly (p/b by its ranks, u where they decide nothing); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'
   says every N is decided: below its guard by the letters, from it on by the law; light along X or Y is turned to Z
   for the stitch's readers
   XZ:1,ZY:1 (Z)
@@ -118,20 +118,22 @@ A title line naming MAXN, four lines of legend, then for each cell its name with
 | C | the stitch's no: a condition of Theorem 2 fails, at this length or on a run of sites that this chain or ring contains | exactly; with "broken for every N from", from there on |
 | P, B | the end count, palindromic or broken by one of its exact readings | at this length |
 | p, b | the end count's readings from ranks taken modulo primes | at this length, as evidence at most ([its page](ENDCOUNT.md#what-comes-out), readings 7 and 8) |
+| u | the end count's ranks read the far end's upper bound above the near end's | nothing at this length ([its page](ENDCOUNT.md#what-comes-out), reading 9) |
 
-E, S and F count as covered; among the other letters s, P and p count as palindromic and B, b and C as broken.
+E, S and F count as covered; among the other letters s, P and p count as palindromic, B, b and C as broken, and u as neither.
 
-- **What follows the letters.** `broken for every N from` a length: every length from that one on is broken exactly, at the lengths read by a letter B or C, past them by the stitch's no or, up to ten sites, by Theorem 2 checked on every bitstring of that length; on a Mixed or a Residue line the cell pairs at no length from there on, which can lie past the lengths read. `theodolite`: the theodolite's every-N reading exists for the cell; on the ring it can cover only some lengths, and which ones past the lengths read is not printed. `free from n`, with `off d | N` on the ring: the free chain from n sites on, on the ring except where d divides N; on the chain n is max(2·span, 3·span − 3), or the span where there is no field and every template is as wide as the cell with a flipping letter at each end, and on the ring 3·span − 1, three at least. On the ring, the text of a ring law where one exists, in its theorem's notation (f the sites a template flips, written as a polynomial over GF(2); v₂(N) the exponent of 2 in N), its guard given, and for some laws its rule (where the text gives none, as for Corollary E2, the rule is the theorem's, and the code evaluates Corollary E2's up to N = 63), then `every N decided` where every length is decided, below the guard by exact letters and from the guard on by the law (the guard among the lengths read or one past them), and `not every N decided` where a length below the guard lies past MAXN or carries a rank letter.
+- **What follows the letters.** `broken for every N from` a length: every length from that one on is broken exactly, at the lengths read by a letter B or C, past them by the stitch's no or, up to ten sites, by Theorem 2 checked on every bitstring of that length; on a Mixed, a Residue or an Undecided line the cell pairs at no length from there on, which can lie past the lengths read. `theodolite`: the theodolite's every-N reading exists for the cell; on the ring it can cover only some lengths, and which ones past the lengths read is not printed. `free from n`, with `off d | N` on the ring: the free chain from n sites on, on the ring except where d divides N; on the chain n is max(2·span, 3·span − 3), or the span where there is no field and every template is as wide as the cell with a flipping letter at each end, and on the ring 3·span − 1, three at least. On the ring, the text of a ring law where one exists, in its theorem's notation (f the sites a template flips, written as a polynomial over GF(2); v₂(N) the exponent of 2 in N), its guard given, and for some laws its rule (where the text gives none, as for Corollary E2, the rule is the theorem's, and the code evaluates Corollary E2's up to N = 63), then `every N decided` where every length is decided, below the guard by exact letters and from the guard on by the law (the guard among the lengths read or one past them), and `not every N decided` where a length below the guard lies past MAXN or carries a rank letter or a u.
 
 The verdicts, each about the lengths read:
 
 - **Read**: a reader covers some length and every uncovered length is broken; or the free chain's tail holds: its reading holds from some length on with no modulus, and every length below that one lies among the lengths read and is P or s. Read says what the readers did, not that the cell pairs at every length: XY's ring below is Read, its odd rings broken.
 - **Broken**: no length covered, and every length broken.
 - **Mixed**: the uncovered lengths palindromic at some lengths and broken at others.
+- **Undecided**: some uncovered length carries a u, and the cell is not Mixed.
 - **Residue**: some length uncovered, every uncovered length palindromic, and the free chain's tail not holding: an element carries the palindrome at those lengths (at a p, as evidence only) that no reader reads for every length.
-- **Law**: on the ring, a cell that would be Mixed or a Residue, with no "broken for every N from", whose every length is decided, below the law's guard by exact letters and from it on by the law.
+- **Law**: on the ring, a cell that would be Mixed, a Residue or Undecided, with no "broken for every N from", whose every length is decided, below the law's guard by exact letters and from it on by the law.
 
-A family run prints, after a title and a legend, for each geometry how many cells took each verdict, how many broken cells are broken for every N and how many mixed ones past their last pairing, then three lists, and at the end the number of cells and the time: each read ring cell with broken letters whose every length a law decides (`Read+law`); each cell read with broken letters, or broken, that no law decides at every length and that carries no "broken for every N from" (`Read-open`, `Brok-open`); each Mixed, Residue and Law cell. The families' commands are under [How to run them](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md#how-to-run-them) on the experiment page, and their counts under [What the censuses hold](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md#what-the-censuses-hold).
+A family run prints, after a title and a legend, for each geometry how many cells took each verdict, how many broken cells are broken for every N and how many mixed ones past their last pairing, then three lists, and at the end the number of cells and the time: each read ring cell with broken letters whose every length a law decides (`Read+law`); each cell read with broken letters, or broken, that no law decides at every length and that carries no "broken for every N from" (`Read-open`, `Brok-open`); each Mixed, Residue, Law and Undecided cell. The families' commands are under [How to run them](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md#how-to-run-them) on the experiment page, and their counts under [What the censuses hold](../../../experiments/mirror/THE_SIEVE_AND_THE_STITCH.md#what-the-censuses-hold).
 
 ## One call
 
@@ -177,7 +179,7 @@ X·(X + Y)·X up to N = 9 (`sieve cells 9 XXX:1,XYX:1 Z`): on the chain the stit
 | 3 | the stitch at its window, `Stitch.EveryN` | where the theodolite does not cover every length (on the ring, where its closed traverse misses some ring), under light along one letter; the window is 3·span sites on the ring and 2·(3·span − 2), four at least, on the chain, and it and one site more must fit in 16 sites, so spans up to 3 on the chain and 5 on the ring | a yes or a no for every length from the window on (S, C), and below it at each length (s, S, C) | Theorem 2 read as a binomial system on a product of one-site and two-site phases; past the window the equations no longer change, which is checked at the window and one site further |
 | 4 | the free chain, `Stitch.FreeEveryN` | where the theodolite does not cover every length and the window gives no yes for every length; one flip shape, spans up to 7 | a yes from its first length on, on the ring except at the lengths a listed modulus divides (F) | no edge vanishing, conditions (i) and (ii), and every square of two flips closing exactly; F173's [Corollary E1](../../../docs/proofs/PROOF_SIGNED_MASK_BALANCE_CHARACTERS.md#theorem-e-the-character-connection) proves a case of it, a character ratio under E1's own conditions |
 | 5 | the ring laws, `Stitch.RingLaw` | on the ring, under light along one letter | a law in N from its guard on, printed with its theorem; every exact letter from the guard on is checked against it, and a disagreement stops the run | F173's [Theorem D](../../../docs/proofs/PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-d-any-number-of-templates-on-the-ring), Corollary E2 and Corollary A′, and Theorems [8](../../../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#theorem-8-hopping-with-phases-and-planar-fields-real-up-to-a-turn-about-z), [9](../../../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#theorem-9-a-pairing-beside-the-hop-the-ring-reads-the-hops-phase-alone) and [10](../../../docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#theorem-10-a-pairing-bond-under-a-control-of-its-outer-neighbours) of the complement connection; each law's conditions are its theorem's, and its guard is the code's, at times later than the theorem's |
-| 6 | [the end count](ENDCOUNT.md) (F158) | at each length no reader above answered | P or B by an exact reading, p or b from its ranks | its page |
+| 6 | [the end count](ENDCOUNT.md) (F158) | at each length no reader above answered | P or B by an exact reading, p or b from its ranks, u where they decide nothing | its page |
 
 Theorem 2's three conditions are its page's, x̄ being x with every bit flipped: (i) |H_xy| = |H_x̄ȳ| on every edge (x ≠ y with H_xy ≠ 0); (ii) H_xx = H_x̄x̄ on every bitstring; (iii) the ratios H_xy / H_x̄ȳ round every loop multiplying to 1. Light along one letter other than Z on every site is turned to Z for the stitch's readers by a rotation of the letters that leaves the spectrum as it is (`Sieve.TurnedToZ`); the theodolite and the end count read the cell as given. Under several letters on every site the stitch's readers are silent, and only the theodolite and the end count are asked.
 
@@ -185,7 +187,7 @@ What a yes is worth. A yes for many lengths, E, S or F, holds at every length it
 
 ## From code
 
-`Sieve.Run(name, cell, maxN)` returns an `Entry` with a `Pass` for the chain and one for the ring (the letters, the verdict, `BrokenFrom`, the free chain, the law, `DecidedByLaw`), and refuses a cell whose smallest chain and ring pass maxN; `stitch: false` leaves the stitch's readers out. `Stitch.EveryN(cell, ring)`, `Stitch.Decide(cell, n, ring)`, `Stitch.LocalHolonomy(cell)`, `Stitch.FreeEveryN(cell, ring)` and `Stitch.RingLaw(cell)` ask the stitch's readers one by one, under light along Z only; `Sieve.TurnedToZ(cell)` gives the turned cell. `Sieve.BondFamily`, `FieldFamily` and `WindowFamily` build the families. A cell in code may carry rates other than 1; the end count refuses a negative rate where it is asked, and a cell left with no jump, every rate 0.
+`Sieve.Run(name, cell, maxN)` returns an `Entry` with a `Pass` for the chain and one for the ring (the letters, the verdict, `BrokenFrom`, the free chain, the law, `DecidedByLaw`), and refuses a cell whose smallest chain and ring pass maxN; `stitch: false` leaves the stitch's readers out. `Stitch.EveryN(cell, ring)`, `Stitch.Decide(cell, n, ring)`, `Stitch.LocalHolonomy(cell)`, `Stitch.FreeEveryN(cell, ring)` and `Stitch.RingLaw(cell)` ask the stitch's readers one by one, under light along Z only; `Sieve.TurnedToZ(cell)` gives the turned cell. `Sieve.LetterOf`, `Classify`, `DecidedBelowGuard` and `WithLaw` give the letter at one length, the verdict over the letters, a law's reach below its guard and the verdict a law turns into Law, as functions of what they read. `Sieve.BondFamily`, `FieldFamily` and `WindowFamily` build the families. A cell in code may carry rates other than 1; the end count refuses a negative rate where it is asked, and a cell left with no jump, every rate 0.
 
 ## What it cannot do
 
@@ -194,7 +196,7 @@ What a yes is worth. A yes for many lengths, E, S or F, holds at every length it
 - **A cycle round the whole ring.** It is not local: neither the local no nor the window sees it, and the ring laws read some of those cases.
 - **Chain laws.** F173's Theorems B and B′ and Corollaries E3 and E3′, and the chain clauses of Theorems 8, 9 and 10, are not asked.
 - **Past its sizes.** N up to 10, the chain from three sites; the theodolite's settings hold twelve sites, so on the open chain it tries periods up to 4 and at most 13 − span, on the ring at most (13 − span)/2; the stitch's window and one site more within 16 sites; the local no on runs of up to 12 sites, spans up to 9 and coefficient sums up to 20000; the free chain up to span 7 and squares of up to 16 bits. Past a size the reader is silent, and the end count still answers at each length.
-- **Proof from ranks.** p and b are evidence at most; the verdicts count them, while "broken for every N from", the free chain's tail, "every N decided" and the check of a law leave them out.
+- **Proof from ranks.** p and b are evidence at most, and u is none; the verdicts count p and b, and a u makes the cell Undecided unless it is Mixed or becomes Law under the condition above, while "broken for every N from", the free chain's tail, "every N decided" and the check of a law leave all three out. The first census holds no u (pinned in `SieveTests`), and no cell of the sieve is known that reaches one.
 - **An element, or c.** It prints neither; the end count's door prints an element where one of its readings has one.
 
 ## Inputs from measurements
@@ -208,7 +210,7 @@ The integers can come from measurements, converted as on [the sextant's page](SE
   Actual value was 281474976710657.
   ```
 
-- **Large coefficients.** The local no reads its ratios modulo a prime and is silent where the coefficients' absolute sum passes 20000; the window's equations still read conditions (i) and (ii) exactly where the window fits. A rank letter of the end count can come from large coefficients ([its page](ENDCOUNT.md#inputs-from-measurements), under "Large coefficients").
+- **Large coefficients.** The local no reads its ratios modulo a prime and is silent where the coefficients' absolute sum passes 20000; the window's equations still read conditions (i) and (ii) exactly where the window fits. A rank letter or a u of the end count can come from large coefficients ([its page](ENDCOUNT.md#inputs-from-measurements), under "Large coefficients").
 - **Rates and ratios.** Every jump acts at rate 1. An answer about the pairing holds at any positive rates of the same jump letters, a rate of its own on each site included, since the dimensions of the spectrum's two ends do not change with the rates while they are positive, only the place −c of the far one ([§(f3) of F158's proof](../../../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)); the theodolite's maps are read at the rates given, all equal here. Ratios among the coefficients count, as on the sextant's page under "Equal inputs".
 
 ## Where it comes from

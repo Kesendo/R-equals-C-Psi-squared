@@ -165,8 +165,8 @@ public class HardnessTests
     // off (the theodolite still reads first, and a pair that breaks has no every-N reading). Each of the fourteen
     // pairs at k = 4 is placed as two diagonal-cell templates (X on the mask, Z elsewhere, the first X turned to Y so
     // that #(Y+Z) is odd), and so are XZX + YXZZ and XZX + YZZX of widths 3 and 4; each is read exactly on every chain from four
-    // sites to its floor, palindromic below the floor and broken at it. An equal-valuation pair is broken on no
-    // chain read.
+    // sites to its floor, palindromic below the floor and broken at it. An equal-valuation pair is broken, or
+    // undecided, on no chain read.
     [Fact]
     public void The_Window_Floor_Meets_The_End_Count_At_K4()
     {
@@ -186,7 +186,7 @@ public class HardnessTests
             Assert.Equal(new string('P', f - 4) + "B", Sieve.Run(t1 + "+" + t2, Cell(t1, t2), f, stitch: false).Chain.Letters);
         }
         string never = Sieve.Run("never", Cell(Template(0b0011, 4), Template(0b1001, 4)), 6, stitch: false).Chain.Letters;
-        Assert.DoesNotContain(never, c => c is 'B' or 'b');
+        Assert.DoesNotContain(never, c => c is 'B' or 'b' or 'u');
     }
 
     // the unordered pairs of distinct nonzero even-popcount k-bit masks, the Mixed diagonal-cell X/Y patterns

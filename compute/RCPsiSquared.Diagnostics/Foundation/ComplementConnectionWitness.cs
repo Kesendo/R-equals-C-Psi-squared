@@ -44,7 +44,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// far = Σ_{σ,τ} hom(H_τ, H̄_σ), each hom the good components of the pair graph, walked the same way as the
 /// flat sections, with the cross-sector terms (σ ≠ τ) printed apart, since they are what the undephased
 /// sites add. Where an undephased site keeps no letter (a Heisenberg or XX + YY bond touches it, or a ZZ
-/// bond and an X or Y field) the blocks over the dephased bits are matrices and no graph reads the row; the string route decides it,
+/// bond and an X or Y field) the blocks over the dephased bits are matrices and no graph reads the row; the string route decides it, or reads Undecided,
 /// and under Heisenberg bonds with exactly one undephased site Theorem 5's rule is printed beside it: the
 /// palindrome holds exactly when some letter is no dephased site's axis and every field, the undephased
 /// site's included, lies along it.</para>
@@ -116,7 +116,7 @@ public sealed class ComplementConnectionWitness : IInspectable
     public int Undephased => _deph.Count(c => c == '.');
 
     /// <summary>True when a graph reads the row: every site dephased (Theorem 2) or every undephased site
-    /// keeping a letter (Theorem 4). Otherwise the string route decides it.</summary>
+    /// keeping a letter (Theorem 4). Otherwise the string route decides it, or reads Undecided.</summary>
     public bool GraphReads => Enumerable.Range(0, _n).All(s => _deph[s] != '.' || _kept[s] is not null);
 
     public string Name => "complement";
@@ -130,11 +130,13 @@ public sealed class ComplementConnectionWitness : IInspectable
         get
         {
             var r = Read();
+            bool undecided = !GraphReads && Strings().Verdict == PalindromeStringSpanWitness.Decision.Undecided;
             string counts = r.Near is { } near && r.Far is { } far
                 ? string.Format(CultureInfo.InvariantCulture, "near {0}, far {1} on the graph", near, far)
+                : undecided ? "no graph reads this row, and the string route's ranks decide nothing"
                 : "no graph reads this row, the string route decides";
             return string.Format(CultureInfo.InvariantCulture, "{0}: {1}; {2}{3}",
-                counts, r.Palindrome ? "palindrome" : "broken", r.TheoremClass,
+                counts, undecided ? "undecided" : r.Palindrome ? "palindrome" : "broken", r.TheoremClass,
                 r.Predicted is { } p ? $" predicts {(p ? "palindrome" : "broken")}" : "");
         }
     }
@@ -146,7 +148,7 @@ public sealed class ComplementConnectionWitness : IInspectable
     /// components of the union graph, which has UnionComponents components. Sectors is the number of
     /// sectors of the kept letters (1 with every site dephased), CrossNear and CrossFar the part of the two
     /// counts from pairs of distinct sectors. Palindrome is the graph's verdict where it reads the row and
-    /// the string route's otherwise; Exact says whether that verdict is exact. Predicted is the closed rule
+    /// the string route's otherwise (false where the string route reads Undecided, which Summary and the nodes printing the string route's reading name); Exact says whether that verdict is exact. Predicted is the closed rule
     /// of Theorem 1, 3 or 5 where one applies.</summary>
     public sealed record Reading(
         int? Near, int? Far, int? UnionComponents, int Sectors, int CrossNear, int CrossFar,
@@ -314,7 +316,7 @@ public sealed class ComplementConnectionWitness : IInspectable
                     summary: "An undephased site here keeps no letter: the terms touching it use two letters or more " +
                              "there (" + (_bonds == "Z" ? "its field leaves the bond's Z" : "the bond itself carries two or more") +
                              "), so H does not split into sectors of its bit, and its blocks over the dephased bits are " +
-                             "matrices that do not commute. The string route decides the row." +
+                             "matrices that do not commute. The string route decides the row, or reads Undecided where its ranks read the far bound above the near one." +
                              (r.Predicted is null
                                  ? " No theorem gives a rule here (the matrix-valued case, open)."
                                  : " Theorem 5 reaches it by other means, and its rule is printed beside the reading."));
@@ -345,13 +347,16 @@ public sealed class ComplementConnectionWitness : IInspectable
                         r.Sectors, _n - Undephased, r.Sectors * r.Sectors, r.Near, r.Far, r.CrossNear, r.CrossFar,
                         r.Palindrome ? "the two sums agree, the palindrome holds" : "the two sums differ, broken"));
 
+            // where no graph reads the row, the string route's ranks can decide nothing (Undecided), which is no break
+            bool undecided = !GraphReads && Strings().Verdict == PalindromeStringSpanWitness.Decision.Undecided;
             if (r.Predicted is { } predicted)
                 yield return new InspectableNode("the theorem's rule, beside the reading",
                     summary: string.Format(CultureInfo.InvariantCulture,
                         "{0}: the rule predicts {1}, the {2} reads {3}{4}. {5}{6}",
                         r.TheoremClass, predicted ? "a palindrome" : "a break", GraphReads ? "graph" : "string route",
-                        r.Palindrome ? "a palindrome" : "a break", r.Exact ? "" : " (a rank reading, not exact)",
-                        predicted == r.Palindrome ? "They meet." : "THEY DO NOT MEET, READ IT.",
+                        undecided ? "nothing (its ranks read the far bound above the near one)" : r.Palindrome ? "a palindrome" : "a break",
+                        r.Exact || undecided ? "" : " (a rank reading, not exact)",
+                        undecided ? "Nothing to meet." : predicted == r.Palindrome ? "They meet." : "THEY DO NOT MEET, READ IT.",
                         Undephased == 0 && _bonds == "XYZ" && _deph.Distinct().Count() > 1
                             ? r.Near == 1
                                 ? " Under mixed axes Lemma A puts the near count at 1, and it is 1."
@@ -390,7 +395,8 @@ public sealed class ComplementConnectionWitness : IInspectable
                 "twoendstrings counts the two ends as commutators on spans of Pauli strings and reads near {0}, far {1}, " +
                 "{2}, {3}; this row's verdict is that one.{4}",
                 s.NearUpper, s.FarUpper, s.Verdict,
-                PalindromeStringSpanWitness.IsExact(s.Verdict) ? "an exact reading" : "a rank reading",
+                PalindromeStringSpanWitness.IsExact(s.Verdict) ? "an exact reading"
+                    : s.Verdict == PalindromeStringSpanWitness.Decision.Undecided ? "the ranks deciding nothing" : "a rank reading",
                 s.Colourings.Count > 0 ? $" Its colourings: {string.Join(", ", s.Colourings)}." : " No colouring.");
         bool meet = s.NearUpper == near && s.FarUpper == far
                     && PalindromeStringSpanWitness.IsPalindrome(s.Verdict) == r.Palindrome;

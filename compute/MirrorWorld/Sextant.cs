@@ -58,7 +58,7 @@ using static MirrorWorld.LetterCube;
 // settings whose element is neither in the uniform closure, nor, in a setting without jump strings, a colour of the
 // candidates read off the sites, nor a sandwich of monomial factors, site-local, relabelled, in a frame carrying one
 // axis per site onto Z or conditioned on unwatched bits, and settings of Pauli letters and jump strings whose end count
-// stays a rank reading.
+// stays a rank reading or Undecided.
 //
 // Deliberately outside: spectra (the verdicts are exact identities of the generator, no eigensolver), site
 // permutations in the closure search (EndCount.SymmetryElement holds the half-turn composed with one, the theodolite
@@ -74,7 +74,7 @@ public sealed class Sextant : GameObject
     // F158's hypothesis on the jumps: every one a Pauli letter or a jump string at a positive rate. A zero rate removes
     // its jump (F158 section (a), EndCount's header), so an unwatched site is read with fewer jumps, its letter
     // conserved or not. There the end count decides the palindrome about -sigma, and its exact readings are the
-    // sextant's exact answers; a rank reading is not taken. The jumps go to EndCount as strings, the one-site jumps in
+    // sextant's exact answers; a rank reading, or an undecided one, is not taken. The jumps go to EndCount as strings, the one-site jumps in
     // the order of s.Jumps and then the jump strings in the order of s.StringJumps.
     static Decision? EndCountReading(Setting s)
     {

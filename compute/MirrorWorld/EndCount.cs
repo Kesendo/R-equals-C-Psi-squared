@@ -59,8 +59,8 @@ namespace MirrorWorld;
 // bounds, at the near end also through a far vector's square that is not a multiple of the identity (NearWithSquares),
 // and the elements that certify (CertifyingFarElement); after them the grammar of anticommuting sums builds an element
 // of the far end and checks it exactly (GrammarElement; in the verdict with the lift on and on up to ten sites), which
-// reaches rows whose spans the lift does not; only where none of these exact readings applies do the ranks decide, and
-// then the verdict says so.
+// reaches rows whose spans the lift does not; only where none of these exact readings applies do the ranks decide, as
+// evidence, or decide nothing where they read the far end's upper bound above the near end's, and the verdict says which.
 //
 // An element found elsewhere can certify as well: CheckElement asks whether a real combination of
 // strings is lit, commutes with H and squares to a nonzero multiple of the identity, all in exact
@@ -1744,10 +1744,12 @@ public sealed class EndCount : GameObject
         BrokenByWord,         // exact: an odd word with a nonzero trace
         BrokenByCount,        // exact: the far end's upper bound is below the near end's lower bound
         PalindromeByRank,     // the two upper bounds agree (a rank reading, not a certificate)
-        BrokenByRank,         // the two upper bounds differ (a rank reading, not a certificate)
+        BrokenByRank,         // the far upper bound below the near one (a rank reading, not a certificate)
         PalindromeByElement,  // exact: a far kernel vector, lifted to the integers, certifies
         PalindromeByCount,    // exact: the far end's lower bound with the lifted kernel meets the near end's upper bound
         PalindromeByGrammar,  // exact: the grammar's element (GrammarElement), lit, commuting with H and invertible
+        Undecided,            // the far upper bound above the near one, which Lemma 3 rules out for the true dimensions:
+                              // every prime of the budget read the far end too large, and the ranks decide nothing
     }
 
     public static bool IsPalindrome(Reading r) =>
@@ -1989,8 +1991,9 @@ public sealed class EndCount : GameObject
     /// instead). The readings with the lifted kernels are ReadLifted's: a lifted far vector that certifies is an
     /// invertible element whatever the bounds read, and the count holds the far end's lifted lower bound against the
     /// near end's upper bound, since
-    /// Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read, a far bound above
-    /// the near one being an error of the primes and no evidence that the ends agree. The grammar's element
+    /// Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read: equal, PalindromeByRank; the far
+    /// bound below the near one, BrokenByRank; the far bound above it, an error of the primes that Lemma 3 rules out
+    /// for the true dimensions, Undecided, the ranks deciding nothing. The grammar's element
     /// (GrammarElement, PalindromeByGrammar) is asked after the lifted readings at the verdict's budget, at N ≤ 10: it reads
     /// none of the verdict's bounds and what it returns is checked exactly, so its yes holds at every budget, and asking
     /// it after the lifted readings leaves every row they decide
@@ -2018,7 +2021,7 @@ public sealed class EndCount : GameObject
         // the grammar's element, built and checked exactly, where every reading above leaves the row to the ranks
         if (lift && N <= 10 && GrammarElement() is not null) return Reading.PalindromeByGrammar;
         var (upNear, upFar) = UpperCounts(budget);
-        return upNear == upFar ? Reading.PalindromeByRank : Reading.BrokenByRank;
+        return upNear == upFar ? Reading.PalindromeByRank : upFar < upNear ? Reading.BrokenByRank : Reading.Undecided;
 
         // the readings by count and by element at a budget of primes, or null where they decide nothing;
         // at the early stage the element at a bound above 1 waits for the full budget

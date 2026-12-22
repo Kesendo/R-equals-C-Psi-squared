@@ -199,6 +199,8 @@ public class EndCountTests
         Assert.True(EndCount.IsExact(EndCount.Reading.BrokenByCount));
         Assert.False(EndCount.IsExact(EndCount.Reading.PalindromeByRank));
         Assert.False(EndCount.IsExact(EndCount.Reading.BrokenByRank));
+        Assert.False(EndCount.IsExact(EndCount.Reading.Undecided));
+        Assert.False(EndCount.IsPalindrome(EndCount.Reading.Undecided));
     }
 
     // ---- the lifted kernels ----
@@ -363,10 +365,10 @@ public class EndCountTests
     // and H = x·XX + 2·ZX + b·YX - ZZ, at x = 938286716 and b = 349843161, whose squares sum to p1·p2, and at
     // x = 28056402581369 and b = 14623609228814, whose squares sum to p1·p2·p3, the far end reads two vectors at each of
     // those primes over the near end's one, where the counts are (1, 1): the smaller bound is 1 and the lone lifted far
-    // vector certifies; with the lift off the ranks read BrokenByRank, wrong here. Beside a free third site the counts
+    // vector certifies; with the lift off the ranks read Undecided, the far bound above the near one. Beside a free third site the counts
     // are (4, 4) and two primes read (4, 8): the far end's lifted kernel meets the near bound, and the count decides.
-    // With p1·p2·XY added the setting breaks, (1, 0), and two primes still read (1, 2): the ranks read BrokenByRank,
-    // right there, where a far bound lowered to the near one would read PalindromeByRank. The exact counts are those of
+    // With p1·p2·XY added the setting breaks, (1, 0), and two primes still read (1, 2): the ranks read Undecided there
+    // too, the same bounds on a row that breaks as on the rows that pair. The exact counts are those of
     // end_count, as above; the next prime reads each setting as its count.
     [Fact]
     public void Where_The_Primes_Read_The_Far_End_Larger_Lemma_3_Holds_It_At_The_Near_Bound()
@@ -381,7 +383,7 @@ public class EndCountTests
             var e = new EndCount(W, 2, Pair(x, b), new[] { "ZI" });
             foreach (long p in primes) Assert.Equal((1, 2), e.NullitiesAt(p));
             Assert.Equal((1, 2), e.UpperCounts(primes: budget));
-            Assert.Equal(EndCount.Reading.BrokenByRank, e.Verdict(lift: false, primes: budget));
+            Assert.Equal(EndCount.Reading.Undecided, e.Verdict(lift: false, primes: budget));
             Assert.Equal(EndCount.Reading.PalindromeByElement, e.Verdict(primes: budget));
             Assert.True(e.FarElement(primes: budget)!.Value.Check.Certifies);
             Assert.Equal((1, 1), e.NullitiesAt(EndCount.LiftPrimes[budget]));
@@ -394,9 +396,53 @@ public class EndCountTests
         var broken = new EndCount(W, 2, Pair(938286716, 349843161).Append(("XY", both)).ToList(), new[] { "ZI" });
         Assert.Equal((1, 2), broken.UpperCounts(primes: 2));
         Assert.Equal((1, 0), broken.LiftedLowerCounts());
-        Assert.Equal(EndCount.Reading.BrokenByRank, broken.Verdict(primes: 2));
+        Assert.Equal(EndCount.Reading.Undecided, broken.Verdict(primes: 2));
         Assert.Equal((1, 0), broken.NullitiesAt(EndCount.LiftPrimes[2]));
         Assert.Equal(EndCount.Reading.BrokenByCount, broken.Verdict());
+    }
+
+    // Where the ranks leave a row with the far upper bound above the near one, they decide nothing. Four blocks of two
+    // sites side by side, each the pair x·XX + 2·ZX + b·YX − ZZ under Z light on its first site, x and b chosen so that
+    // every one of the ten primes misreads some block: the five primes ≡ 1 mod 4 divide x² + b² of a block, where it
+    // reads (1, 2), and the five ≡ 3 mod 4 divide x and b of a block, where it reads (4, 4). Each block pairs, read
+    // exactly by its element, so the row pairs; its spans hold 4096 strings, past the lift, and the grammar's product
+    // passes MaxCoefficient. At every prime the far end reads at least 2, and at the primes ≡ 1 mod 4 the near end reads
+    // 1, so the upper bounds are (1, 2) at two primes and at ten: a far bound above the near one, which Lemma 3 rules out
+    // for the true dimensions. Three copies of the pair at two primes read (1, 20) and pair as well.
+    [Fact]
+    public void A_Far_Bound_Above_The_Near_One_Is_Undecided()
+    {
+        var blocks = new (long X, long B)[]
+        {
+            (936639376333872676, 349228945210507071), (839821704561761452, 536372186171319173),
+            (25882477147352, 18023300096245), (996491560696688977, 1992983121393377954),
+        };
+        List<(string, long)> Pair(long x, long b, string pre, string post) => new()
+            { (pre + "XX" + post, x), (pre + "ZX" + post, 2), (pre + "YX" + post, b), (pre + "ZZ" + post, -1) };
+        var h = new List<(string, long)>();
+        var jumps = new List<string>();
+        for (int k = 0; k < blocks.Length; k++)
+        {
+            string pre = new('I', 2 * k), post = new('I', 2 * (blocks.Length - 1 - k));
+            Assert.Equal(EndCount.Reading.PalindromeByElement, new EndCount(W, 2, Pair(blocks[k].X, blocks[k].B, "", ""), new[] { "ZI" }).Verdict());
+            h.AddRange(Pair(blocks[k].X, blocks[k].B, pre, post));
+            jumps.Add(pre + "ZI" + post);
+        }
+        foreach (long p in EndCount.LiftPrimes)
+            Assert.True(blocks.Any(bl => ((BigInteger)bl.X * bl.X + (BigInteger)bl.B * bl.B) % p == 0), $"{p} misreads no block");
+        var row = new EndCount(W, 8, h, jumps);
+        Assert.Equal((1, 2), row.UpperCounts(primes: 2));
+        Assert.Equal((1, 2), row.UpperCounts());
+        Assert.Null(row.GrammarElement());
+        Assert.False(row.GrammarUnfinished);
+        Assert.Equal(EndCount.Reading.Undecided, row.Verdict());
+
+        const long x = 938286716, b = 349843161;
+        var three = new EndCount(W, 6, Enumerable.Range(0, 3).SelectMany(k => Pair(x, b, new string('I', 2 * k), new string('I', 4 - 2 * k))).ToList(),
+            Enumerable.Range(0, 3).Select(k => new string('I', 2 * k) + "ZI" + new string('I', 4 - 2 * k)).ToList());
+        Assert.Equal((1, 20), three.UpperCounts(primes: 2));
+        Assert.Equal(EndCount.Reading.Undecided, three.Verdict(primes: 2));
+        Assert.Equal(EndCount.Reading.PalindromeByRank, three.Verdict());
     }
 
     // ReadLifted on bounds as it receives them, every row consistent with F158: an upper bound at least the lower one,

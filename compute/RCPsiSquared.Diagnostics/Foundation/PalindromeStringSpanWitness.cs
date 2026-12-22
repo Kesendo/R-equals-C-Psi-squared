@@ -48,8 +48,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// multiples, and elsewhere after it; and the far end's lower bound with the lifted kernel, meeting the
 /// near end's upper bound, certifies it, the near end lying between the two (Lemma 3 below, the rank above). Only
 /// where none of these readings applies do the two ranks decide, comparing the two upper bounds as
-/// read: a rank reading is evidence at most, and none where the far bound lies above the near one,
-/// which Lemma 3 rules out for the rational counts. The verdict says which reading decided
+/// read: a rank reading is evidence at most, and where the far bound lies above the near one, which Lemma 3
+/// rules out for the rational counts, the verdict is Undecided. The verdict says which reading decided
 /// (<see cref="Decide"/>).
 /// The word traces are taken in the Pauli algebra over the Gaussian integers, Tr(H^k A) for
 /// k ≤ <see cref="MaxWordPower"/>; a traceless budget decides nothing.</para>
@@ -91,7 +91,7 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     private readonly int _liftPrimes;
 
     /// <param name="liftKernels">false leaves the lifted kernels out, so only the single-string bounds
-    /// and the ranks decide past the colouring and the word; the default lifts.</param>
+    /// and the ranks decide past the colouring and the word, or decide nothing (Undecided); the default lifts.</param>
     /// <param name="bonds">the letters every bond carries: XYZ (Heisenberg, the default), XY or ZZ.</param>
     /// <param name="liftPrimes">how many of <see cref="LiftPrimes"/>, in order, a lift may read, 1 to 10; 0, the
     /// default, takes all ten. A smaller budget reads the lift as fewer primes would.</param>
@@ -199,7 +199,7 @@ public sealed class PalindromeStringSpanWitness : IInspectable
             return string.Format(CultureInfo.InvariantCulture,
                 "near {0}, far {1} (upper bounds; exact lower bounds {2}, {3}); {4}, {5}",
                 r.NearUpper, r.FarUpper, r.NearLower, r.FarLower, r.Verdict,
-                IsExact(r.Verdict) ? "an exact reading" : "a rank reading");
+                IsExact(r.Verdict) ? "an exact reading" : r.Verdict == Decision.Undecided ? "the ranks deciding nothing" : "a rank reading");
         }
     }
 
@@ -211,10 +211,12 @@ public sealed class PalindromeStringSpanWitness : IInspectable
         BrokenByWord,         // exact: a word with one jump letter has a nonzero trace
         BrokenByCount,        // exact: the far upper bound is below a near lower bound
         PalindromeByRank,     // no exact reading applies, and the two upper bounds agree
-        BrokenByRank,         // no exact reading applies, and the two upper bounds differ
+        BrokenByRank,         // no exact reading applies, and the far upper bound is below the near one
         PalindromeByElement,  // exact: a lifted far kernel vector squares to a nonzero multiple of 1
         PalindromeByCount,    // exact: the far end's lower bound with the lifted kernel meets the near end's upper
                               // bound, and Lemma 3 puts the far end under the near one
+        Undecided,            // no exact reading applies, and the far upper bound is above the near one, which Lemma 3
+                              // rules out for the rational counts: the primes misread, and the ranks decide nothing
     }
 
     public static bool IsExact(Decision d) =>
@@ -260,9 +262,9 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                 $"an upper bound fell below a lower one (near {nearUp} < {nearLo} or far {farUp} < {farLo})");
 
         var (word, trace) = farLo > 0 ? (null, GaussianInteger.Zero) : OddWord();
-        bool undecided = LeftToTheLift(farLo, word is not null, farUp, nearLo);
-        var nearKernel = undecided && _lift ? LiftedKernel(dark, dc) : new List<Dictionary<PauliMask, long>>();
-        var farKernel = undecided && _lift ? LiftedKernel(lit, lc) : new List<Dictionary<PauliMask, long>>();
+        bool leftToTheLift = LeftToTheLift(farLo, word is not null, farUp, nearLo);
+        var nearKernel = leftToTheLift && _lift ? LiftedKernel(dark, dc) : new List<Dictionary<PauliMask, long>>();
+        var farKernel = leftToTheLift && _lift ? LiftedKernel(lit, lc) : new List<Dictionary<PauliMask, long>>();
         int nearLift = Math.Max(nearLo, nearKernel.Count), farLift = Math.Max(farLo, farKernel.Count);
         var farSquares = farKernel.Select(Square).ToList();
         nearLift = NearWithSquares(nearLift, farSquares.Any(LeavesTheIdentity));
@@ -286,7 +288,8 @@ public sealed class PalindromeStringSpanWitness : IInspectable
     /// the far element at any other bound, and the two ranks only where none of these applies. Where the
     /// smaller bound is 1, Lemma 3, the far end under the near one, makes the far end the multiples of the
     /// one lifted vector; the count asks the far end's lower bound with the lifted kernel to meet the NEAR
-    /// end's upper bound (far >= farLift = nearUp >= near >= far); the ranks compare the two bounds as read.
+    /// end's upper bound (far >= farLift = nearUp >= near >= far); the ranks compare the two bounds as read,
+    /// Undecided where the far bound is the larger.
     /// nearLift and farLift are the exact lower bounds with the lifted kernels counted in (the single-string
     /// ones where nothing was lifted), nearLift at least 2 where a lifted far vector's square is not a
     /// multiple of 1, and farCertifies says that some lifted far vector squares to a nonzero multiple of 1,
@@ -302,7 +305,8 @@ public sealed class PalindromeStringSpanWitness : IInspectable
         : farLift == nearUp ? Decision.PalindromeByCount   // far >= farLift = nearUp >= near >= far
         : farCertifies ? Decision.PalindromeByElement
         : nearUp == farUp ? Decision.PalindromeByRank
-        : Decision.BrokenByRank;
+        : farUp < nearUp ? Decision.BrokenByRank
+        : Decision.Undecided;
 
     /// <summary>The near end's lower bound with the lifted far vectors' squares counted in: a far vector's square
     /// that is not a multiple of 1 lies in the near space beside 1, so the near end holds at least 2.</summary>
@@ -736,7 +740,8 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                     Decision.PalindromeByElement => "a lifted far vector squares to a nonzero multiple of 1, an exact invertible element.",
                     Decision.PalindromeByCount => "the far end's lower bound with the lifted, exactly checked kernel vectors meets the near end's upper bound, and Lemma 3 puts the far end under the near one, exact.",
                     Decision.PalindromeByRank => "no exact reading applies, and the two upper bounds agree: modular evidence.",
-                    Decision.BrokenByRank => "no exact reading applies, and the two upper bounds differ: modular evidence where the far bound is the smaller, none where it is the larger, which Lemma 3 rules out for the rational counts.",
+                    Decision.BrokenByRank => "no exact reading applies, and the far upper bound is below the near one: modular evidence.",
+                    Decision.Undecided => "no exact reading applies, and the far upper bound is above the near one, which Lemma 3 rules out for the rational counts: the primes misread, and the ranks decide nothing.",
                     _ => throw new InvalidOperationException($"unnamed decision {r.Verdict}"),
                 }));
 
@@ -772,7 +777,7 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                 summary: "Rows no exact reading decides: lifting can fall short (an entry past the reconstruction " +
                          "bound of the primes combined, a lifted vector that fails the exact check, a coefficient too large " +
                          $"to hold, a span past {MaxLiftColumns} strings), and both primes of the upper bounds can read a bound too " +
-                         "large; there the verdict is a rank reading, and exhibiting an element is a separate " +
+                         "large; there the verdict is a rank reading, or Undecided, and exhibiting an element is a separate " +
                          "construction, done for the census in simulations/anticommuting_sum_census.py and in " +
                          "compute/MirrorWorld/EndCount.cs, whose verdict reads the element its grammar builds " +
                          "(GrammarElement, PalindromeByGrammar) on some rows this witness leaves to the ranks, among them " +

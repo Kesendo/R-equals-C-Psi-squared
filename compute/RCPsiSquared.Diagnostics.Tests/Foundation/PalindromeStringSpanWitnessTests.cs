@@ -310,7 +310,8 @@ public class PalindromeStringSpanWitnessTests
     // which this witness takes no coefficients to build (the first, third and fourth are the bounds of
     // MirrorWorld's constructed settings, EndCountTests,
     // Where_The_Primes_Read_The_Far_End_Larger_Lemma_3_Holds_It_At_The_Near_Bound): the element and the count
-    // decide before the ranks, and the ranks read the bounds as read. The next four hold what the code reads:
+    // decide before the ranks, and the ranks read the bounds as read, the fourth Undecided, its far bound above the
+    // near one. The next four hold what the code reads:
     // the count fires where the far end's lifted bound meets the near end's upper bound, the near lift short of
     // it, and not where the far end meets only its own bound; a certifying far vector at a bound above 1
     // decides after the count, which keeps every row it meets. Every row is consistent with F158: a certifying
@@ -322,7 +323,7 @@ public class PalindromeStringSpanWitnessTests
     [InlineData(1,     2,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the far end read larger
     [InlineData(2,     1,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the near end read larger
     [InlineData(4,     8,    0,    false, 4,       4,      true,     D.PalindromeByCount)]    // beside a free site
-    [InlineData(1,     2,    0,    false, 1,       0,      false,    D.BrokenByRank)]         // broken, far read larger
+    [InlineData(1,     2,    0,    false, 1,       0,      false,    D.Undecided)]            // broken, far read larger: no evidence
     [InlineData(3,     3,    0,    false, 2,       3,      false,    D.PalindromeByCount)]    // the near lift short
     [InlineData(3,     2,    0,    false, 2,       2,      false,    D.BrokenByRank)]         // far end meets only its own bound
     [InlineData(2,     2,    0,    false, 1,       1,      true,     D.PalindromeByElement)]  // the element at a bound above 1
@@ -356,6 +357,8 @@ public class PalindromeStringSpanWitnessTests
         Assert.True(PalindromeStringSpanWitness.IsExact(D.BrokenByCount));
         Assert.False(PalindromeStringSpanWitness.IsExact(D.PalindromeByRank));
         Assert.False(PalindromeStringSpanWitness.IsExact(D.BrokenByRank));
+        Assert.False(PalindromeStringSpanWitness.IsExact(D.Undecided));
+        Assert.False(PalindromeStringSpanWitness.IsPalindrome(D.Undecided));
         Assert.True(PalindromeStringSpanWitness.IsExact(D.PalindromeByElement));
         Assert.True(PalindromeStringSpanWitness.IsExact(D.PalindromeByCount));
         Assert.Contains("a rank reading", new PalindromeStringSpanWitness(3, ".X.", "YZY", liftKernels: false).Summary, StringComparison.Ordinal);

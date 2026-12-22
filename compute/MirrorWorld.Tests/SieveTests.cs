@@ -10,6 +10,53 @@ namespace MirrorWorldTests;
 // twin, paired by a far element that is no product.
 public class SieveTests
 {
+    // A geometry's verdict as a function of its letters and of whether the free chain's tail holds. u, the end count's
+    // Undecided (its ranks read the far bound above the near one), counts neither as palindromic nor as broken: a cell
+    // with a u is Undecided unless it is Mixed already, palindromic at some length and broken at another. The first census
+    // holds no u (its pinned test below), and no cell of the sieve is known that reaches one, so the rule is held on letters.
+    [Theory]
+    [InlineData("PPPP", false, Sieve.Verdict.Residue)]
+    [InlineData("BBBB", false, Sieve.Verdict.Broken)]
+    [InlineData("EEEE", false, Sieve.Verdict.Read)]
+    [InlineData("EBEB", false, Sieve.Verdict.Read)]
+    [InlineData("PPBB", false, Sieve.Verdict.Mixed)]
+    [InlineData("sFFF", true, Sieve.Verdict.Read)]
+    [InlineData("PuBB", false, Sieve.Verdict.Mixed)]
+    [InlineData("PPuP", false, Sieve.Verdict.Undecided)]
+    [InlineData("BBuB", false, Sieve.Verdict.Undecided)]
+    [InlineData("EuEE", false, Sieve.Verdict.Undecided)]
+    [InlineData("uuuu", false, Sieve.Verdict.Undecided)]
+    public void The_Verdict_Reads_The_Letters(string letters, bool freeTail, Sieve.Verdict verdict) =>
+        Assert.Equal(verdict, Sieve.Classify(letters, freeTail));
+
+    // The end count's reading at one length as the sieve's letter: exact readings P and B, the rank readings p and b, and
+    // u for Undecided, which the verdict above counts neither way. A ring law decides every length only where every
+    // letter below its guard is exact, so a u below the guard leaves it undecided as p and b do, while a u from the guard
+    // on is the law's to decide; an Undecided cell the law decides, with no "broken for every N from", becomes Law, as a Mixed
+    // or a Residue does.
+    [Fact]
+    public void An_Undecided_Length_Is_A_u_And_A_Law_Decides_It_Only_From_Its_Guard_On()
+    {
+        var expected = new Dictionary<EndCount.Reading, char>
+        {
+            [EndCount.Reading.PalindromeByColour] = 'P', [EndCount.Reading.BrokenByWord] = 'B',
+            [EndCount.Reading.BrokenByCount] = 'B', [EndCount.Reading.PalindromeByRank] = 'p',
+            [EndCount.Reading.BrokenByRank] = 'b', [EndCount.Reading.PalindromeByElement] = 'P',
+            [EndCount.Reading.PalindromeByCount] = 'P', [EndCount.Reading.PalindromeByGrammar] = 'P',
+            [EndCount.Reading.Undecided] = 'u',
+        };
+        Assert.Equal(Enum.GetValues<EndCount.Reading>().OrderBy(r => r), expected.Keys.OrderBy(r => r));
+        Assert.All(expected, kv => Assert.Equal(kv.Value, Sieve.LetterOf(kv.Key)));
+        Assert.False(Sieve.DecidedBelowGuard("PuPP", from: 3, guard: 5, maxN: 6));
+        Assert.True(Sieve.DecidedBelowGuard("PPuP", from: 3, guard: 5, maxN: 6));
+        Assert.False(Sieve.DecidedBelowGuard("PbPP", from: 3, guard: 5, maxN: 6));
+        Assert.Equal(Sieve.Verdict.Law, Sieve.WithLaw(Sieve.Verdict.Undecided, hasBrokenFrom: false, decidedByLaw: true));
+        Assert.Equal(Sieve.Verdict.Law, Sieve.WithLaw(Sieve.Verdict.Mixed, hasBrokenFrom: false, decidedByLaw: true));
+        Assert.Equal(Sieve.Verdict.Undecided, Sieve.WithLaw(Sieve.Verdict.Undecided, hasBrokenFrom: false, decidedByLaw: false));
+        Assert.Equal(Sieve.Verdict.Mixed, Sieve.WithLaw(Sieve.Verdict.Mixed, hasBrokenFrom: true, decidedByLaw: true));
+        Assert.Equal(Sieve.Verdict.Read, Sieve.WithLaw(Sieve.Verdict.Read, hasBrokenFrom: false, decidedByLaw: true));
+    }
+
     static readonly Gauss[,] Zm = LetterMatrix('Z');
 
     // the first census, N up to 6, the theodolite alone (about ten seconds), shared by the tests that read it
@@ -773,7 +820,7 @@ public class SieveTests
             new[] { ('X', 1L) }))!.Fields.Select(f => (f.Letter, f.Coefficient)));
         // two field cells where a dropped field sign would give a wrong every-N answer each way: the turned stitch
         // agrees at every N read with the end count asked on the cell as it is (stitch: false never turns)
-        static string Yes(string letters) => new(letters.Select(ch => ch is 'B' or 'b' or 'C' ? 'n' : 'y').ToArray());
+        static string Yes(string letters) => new(letters.Select(ch => ch is 'B' or 'b' or 'C' ? 'n' : ch == 'u' ? 'u' : 'y').ToArray());
         foreach (var (y, z, broken) in new[] { (1L, 1L, true), (-1L, 1L, false) })
         {
             var cell = Fielded('X', y, z);
@@ -791,7 +838,7 @@ public class SieveTests
         Assert.Equal("BBBB", Sieve.Run("XZ+ZY", xl, 6, stitch: false).Ring.Letters);
         // the answers agree at every N read; the letters may differ in who answered, since the theodolite reads the cell
         // as it is and not turned: ten cells it reads only under Z, where the sieve answers through the stitch on the turned cell
-        static string Pal(string letters) => new(letters.Select(ch => ch is 'B' or 'b' or 'C' ? 'n' : 'y').ToArray());
+        static string Pal(string letters) => new(letters.Select(ch => ch is 'B' or 'b' or 'C' ? 'n' : ch == 'u' ? 'u' : 'y').ToArray());
         var whoDiffers = new List<string>();
         foreach (char light in "XY")
             foreach (var (name, cell) in Sieve.BondFamily(2, light.ToString()))
@@ -865,8 +912,8 @@ public class SieveTests
         Assert.Equal(149, c.Count(e => e.Chain.Verdict == Sieve.Verdict.Read));
         Assert.Equal(268, c.Count(e => e.Chain.Verdict == Sieve.Verdict.Broken));
         Assert.Equal(0, c.Count(e => e.Chain.Verdict is Sieve.Verdict.Residue or Sieve.Verdict.Mixed));
-        // every verdict the end count gave was exact, none a rank reading
-        Assert.All(c, e => Assert.DoesNotContain(e.Chain.Letters + e.Ring.Letters, ch => ch is 'p' or 'b'));
+        // every verdict the end count gave was exact, none a rank reading and none undecided
+        Assert.All(c, e => Assert.DoesNotContain(e.Chain.Letters + e.Ring.Letters, ch => ch is 'p' or 'b' or 'u'));
     }
 
     [Fact]

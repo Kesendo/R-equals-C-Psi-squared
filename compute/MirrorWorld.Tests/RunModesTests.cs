@@ -185,7 +185,8 @@ public class RunModesTests
     // three sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2 at one magnitude,
     // its lifted far element W; the ZZ chain of six with fields Y, X, Z on sites 0 to 2 and X light on site 0, whose
     // spans the lift does not reach, the grammar's element W, and a row on six sites whose grammar element squares to no
-    // multiple of the identity, certified by its rank. A word on the eleventh of twelve jumps names that jump, not the second followed by a
+    // multiple of the identity, certified by its rank; four blocks of two sites whose far bound the primes read above the
+    // near one, which the ranks decide nothing about (EndCountTests). A word on the eleventh of twelve jumps names that jump, not the second followed by a
     // digit; a jump string at rate zero is no jump (with it the pair would read the word on XX); no Hamiltonian under Z
     // light on four sites has sixteen colourings, eight printed. Where the sextant answers through the end count it
     // names the same reading, here the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at
@@ -210,6 +211,8 @@ public class RunModesTests
             RunProgram("endcount", "read", "6", "ZZ:10,YIIIII:3,IXIIII:3,IIZIII:3", "1,0,0,0,0,0", "X").Out);
         Assert.EndsWith("; PalindromeByGrammar (exact)\n  grammar element (product): W = -2XYIIII - XYZIII + 3YYIIII + YYZIII, invertible by full rank modulo a prime\n",
             RunProgram("endcount", "read", "6", "XXIIII:3,XXZIII:1,YXIIII:2,YXZIII:1,ZXIIII:2,ZZIIII:-1", "1,0,0,0,0,0", "Z").Out);
+        Assert.EndsWith("  near 1, far 2 (upper bounds; exact lower bounds 1, 0 from single strings, 1, 0 with the lifted kernels); Undecided (the ranks decide nothing)\n",
+            RunProgram("endcount", "read", "8", "XXIIIIII:936639376333872676,ZXIIIIII:2,YXIIIIII:349228945210507071,ZZIIIIII:-1,IIXXIIII:839821704561761452,IIZXIIII:2,IIYXIIII:536372186171319173,IIZZIIII:-1,IIIIXXII:25882477147352,IIIIZXII:2,IIIIYXII:18023300096245,IIIIZZII:-1,IIIIIIXX:996491560696688977,IIIIIIZX:2,IIIIIIYX:1992983121393377954,IIIIIIZZ:-1", "1,0,1,0,1,0,1,0", "Z").Out);
         Assert.EndsWith("  odd word: Tr(H·IZ) = -20\n", RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1,IZ:-5", "1,1", "Z").Out);
         Assert.EndsWith("  odd word: Tr(H·IIIIIX) = -320\n",
             RunProgram("endcount", "read", "6", "XX:1,YY:1,ZZ:1,IIIIIX:-5", "1/1,1/1,1/1,1/1,1/1,1/1", "X+Z").Out);

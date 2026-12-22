@@ -18,7 +18,9 @@ using static MirrorWorld.LetterCube;
 //             an element the every-N reading does not see (no product of its site factors, or a relabelling, a
 //             turned frame or a longer period, which it leaves out);
 //   Mixed     the uncovered N read are palindromic at some N and broken at others;
-//   Law       on the ring, a cell that would be Mixed (with no tail the stitch's no decides) or a Residue whose every N from the guard on is decided by a ring law
+//   Undecided some uncovered N read is undecided (u: the end count's ranks read its far bound above the near one and
+//             decide nothing), and the cell is not Mixed;
+//   Law       on the ring, a cell that would be Mixed, a Residue or Undecided, with no tail the stitch's no decides, whose every N from the guard on is decided by a ring law
 //             (Stitch.RingLaw: F173's Theorem D, one string per flip set; F173's Corollary E2, one flip shape with a
 //             character ratio; F173's Corollary A′, one sign per flip set where every flip set has two sites and a lone excitation hops across each,
 //             or a flip shape is solid; Theorems 8, 9 and 10 of the complement connection, the hopping ring, the pairing
@@ -31,7 +33,8 @@ using static MirrorWorld.LetterCube;
 //             uncovered N read, such as XY (BEBE), is then decided past them too, its odd rings broken.
 // The yes side holds for every N it covers, a BrokenFrom for every N from it on (from the pass's first N for a Broken
 // with BrokenEveryN), and a ring law for every N from its guard on, every N from the first being decided where
-// DecidedByLaw says so; the rest holds at the N read (p and b only as the end count's rank readings, evidence at most)
+// DecidedByLaw says so; the rest holds at the N read (p and b only as the end count's rank readings, evidence at most,
+// and u not at all)
 // and says nothing past them. A silence is not
 // a no: the residue is where it isn't, and an element understood there is a reader the sieve can gain. The order is the
 // fast no first: the stitch's local no (Stitch.LocalHolonomy, a local check, no solve) is asked before the theodolite's
@@ -60,10 +63,11 @@ public sealed class Sieve : GameObject
     // left: what the sieve itself produces.
     public override IReadOnlyList<string> Own => new[] { "sieve", "residue" };
 
-    public enum Verdict { Read, Broken, Residue, Mixed, Law }
+    public enum Verdict { Read, Broken, Residue, Mixed, Law, Undecided }
 
     // One cell through the sieve on one geometry: the every-N reading (null when silent), and per N read a letter:
-    // E covered by the reading (no end count asked), P/B palindromic/broken by the end count exactly, p/b by its ranks.
+    // E covered by the reading (no end count asked), P/B palindromic/broken by the end count exactly, p/b by its ranks,
+    // u where its ranks decide nothing (the far bound above the near one), counted neither palindromic nor broken.
     // S: the stitch reads this N, where the theodolite was silent, and its solve at the window reads every N from the
     // window on; s: the stitch's yes at that one N, with no reading at the window (it counts like the end count's P);
     // C: broken by the stitch's no (a condition of Theorem 2 fails), exact, no end count asked. BrokenFrom: the smallest
@@ -124,6 +128,37 @@ public sealed class Sieve : GameObject
         return new Entry(name, cell, chain, ring);
     }
 
+    // The end count's reading at one length as a letter: P or B exactly, p or b by its ranks, u where they decide nothing.
+    public static char LetterOf(EndCount.Reading v) =>
+        v == EndCount.Reading.Undecided ? 'u'
+        : EndCount.IsPalindrome(v) ? (EndCount.IsExact(v) ? 'P' : 'p') : (EndCount.IsExact(v) ? 'B' : 'b');
+
+    // A ring law decides every length where its guard lies within the lengths read or one past them and every letter
+    // below the guard is exact (no p, b or u).
+    public static bool DecidedBelowGuard(string letters, int from, int guard, int maxN) =>
+        guard <= maxN + 1 && Enumerable.Range(from, Math.Max(0, guard - from)).All(n => letters[n - from] is not ('p' or 'b' or 'u'));
+
+    // A Mixed, a Residue or an Undecided cell that a ring law decides at every length, with no "broken for every N from" of
+    // the stitch's no, is Law.
+    public static Verdict WithLaw(Verdict verdict, bool hasBrokenFrom, bool decidedByLaw) =>
+        verdict is Verdict.Mixed or Verdict.Residue or Verdict.Undecided && !hasBrokenFrom && decidedByLaw ? Verdict.Law : verdict;
+
+    // A geometry's verdict from its letters alone and whether the free chain's tail holds (the rules at the head): E, S
+    // and F count as covered, s, P and p as palindromic, B, b and C as broken, and u as neither, so a u makes the cell
+    // Undecided unless it is Mixed (or the free chain's tail holds, which Through never finds beside a u: the tail needs
+    // P or s below its start, and every length from it on reads E, S, s or F).
+    public static Verdict Classify(string letters, bool freeTail)
+    {
+        bool anyCovered = letters.Contains('E') || letters.Contains('S') || letters.Contains('F');
+        bool anyPal = letters.Any(c => c is 'P' or 'p' or 's'), anyBroken = letters.Any(c => c is 'B' or 'b' or 'C');
+        return freeTail && !anyBroken ? Verdict.Read
+            : anyPal && anyBroken ? Verdict.Mixed
+            : letters.Contains('u') ? Verdict.Undecided
+            : anyPal ? Verdict.Residue
+            : anyCovered ? Verdict.Read
+            : Verdict.Broken;
+    }
+
     static Pass Through(Theodolite.Traverse? t, Stitch.Reach? st, Stitch.Free? free, int from, int maxN, Func<int, bool> covered,
         Func<int, Theodolite.Setting> build, Stitch.RingLawReading? law)
     {
@@ -138,19 +173,13 @@ public sealed class Sieve : GameObject
             if (free is not null && free.Reads(n)) { letters.Append('F'); continue; }
             if (st is not null && st.Breaks(n)) { letters.Append('C'); continue; }
             var v = Count(build(n)).Verdict();
-            letters.Append(EndCount.IsPalindrome(v) ? (EndCount.IsExact(v) ? 'P' : 'p') : (EndCount.IsExact(v) ? 'B' : 'b'));
+            letters.Append(LetterOf(v));
         }
         string s = letters.ToString();
-        bool anyCovered = s.Contains('E') || s.Contains('S') || s.Contains('F');
-        bool anyPal = s.Any(c => c is 'P' or 'p' or 's'), anyBroken = s.Any(c => c is 'B' or 'b' or 'C');
         // the free chain covers every N from its From on: the N below it, each read and each P or s, make the cell read
         bool freeTail = free is { Moduli.Count: 0 } && free.From <= maxN + 1
             && Enumerable.Range(from, Math.Max(0, free.From - from)).All(n => n > maxN || s[n - from] is 'P' or 's');
-        Verdict verdict = freeTail && !anyBroken ? Verdict.Read
-            : anyPal && anyBroken ? Verdict.Mixed
-            : anyPal ? Verdict.Residue
-            : anyCovered ? Verdict.Read
-            : Verdict.Broken;
+        Verdict verdict = Classify(s, freeTail);
         // broken for every N: from the stitch's threshold on by its no, below it at each N by a letter read here (B or C)
         // or, past maxN, by the stitch's own fixed-N no or Theorem 2 read whole at that N (EndCount.ComplementConnection,
         // exact both ways, up to ten sites)
@@ -163,8 +192,8 @@ public sealed class Sieve : GameObject
             while (n0 > from && Broken(n0 - 1)) n0--;
             brokenFrom = n0;
         }
-        // a ring law checked against every exact letter from its guard on; where it decides a cell left Mixed or a
-        // Residue that the stitch's no has not decided already (every N below the guard read exactly, none past maxN
+        // a ring law checked against every exact letter from its guard on; where it decides a cell left Mixed, a
+        // Residue or Undecided that the stitch's no has not decided already (every N below the guard read exactly, none past maxN
         // unread), the cell is decided for every N
         bool decidedByLaw = false;
         if (law is not null)
@@ -176,10 +205,8 @@ public sealed class Sieve : GameObject
                 if (exact is bool e && e != law.Pairs(n))
                     throw new InvalidOperationException($"N = {n}: the ring law ({law.Text}) and the letter {ch} disagree");
             }
-            decidedByLaw = law.Guard <= maxN + 1
-                && Enumerable.Range(from, Math.Max(0, law.Guard - from)).All(n => s[n - from] is not ('p' or 'b'));
-            if (verdict is Verdict.Mixed or Verdict.Residue && brokenFrom is null && decidedByLaw)
-                verdict = Verdict.Law;
+            decidedByLaw = DecidedBelowGuard(s, from, law.Guard, maxN);
+            verdict = WithLaw(verdict, brokenFrom is not null, decidedByLaw);
         }
         return new Pass(t, from, s, verdict, brokenFrom, free, law, decidedByLaw);
     }

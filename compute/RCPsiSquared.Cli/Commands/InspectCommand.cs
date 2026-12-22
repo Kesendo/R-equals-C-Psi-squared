@@ -1052,8 +1052,9 @@ public static class InspectCommand
             "out, and so does a far upper bound below a near lower bound; the kernels lifted from GF(p) and " +
             "checked exactly raise the lower bounds (a far vector's square that is not a multiple of 1 counting at " +
             "the near end), certify the palindrome where a lifted far vector squares to a nonzero multiple of 1, " +
-            "and certify it where the far end's lower bound with them meets the near end's upper bound; the ranks decide " +
-            "only where no exact reading applies, the verdict saying which. At N <= 4 and XYZ bonds the dense " +
+            "and certify it where the far end's lower bound with them meets the near end's upper bound; where no exact " +
+            "reading applies the ranks give evidence, or, where they read the far bound above the near one, nothing " +
+            "(Undecided), the verdict saying which. At N <= 4 and XYZ bonds the dense " +
             "witness twoend is read beside it. " +
             "Args: --N (2..12, default 3), --deph Z.Z, --field X.X, --topology chain|ring|complete, --bonds " +
             "XYZ|XY|ZZ (default XYZ); a span past 2^16 strings (many undephased sites) is refused at inspect time",
