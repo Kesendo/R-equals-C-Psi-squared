@@ -40,6 +40,7 @@ The mirror symmetry of the Liouvillian: the palindrome, Π, colourings, the lett
 - [Scar Coherences and Their Partners: Dephased PXP against a Published Spectrum](SCAR_COHERENCES_AND_THEIR_PARTNERS.md)
 - [Softness Is N-Dependent: a Finite-Size Crossing in the Palindrome Verdict](SOFTNESS_IS_N_DEPENDENT.md)
 - [Symmetry Census: How Many Exits Does This System Have?](SYMMETRY_CENSUS.md)
+- [The Cascade on the Ising Chain: a Palindrome Held from the Lit End](THE_CASCADE_ON_THE_ISING_CHAIN.md)
 - [The cat under a turned field: the first odd power of its self-encounter](THE_CAT_UNDER_A_TURNED_FIELD.md)
 - [The channel both ways on a path: what a flight could test (a design record, not flown)](THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md)
 - [The Cube, Site by Site](THE_CUBE_SITE_BY_SITE.md)
