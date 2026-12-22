@@ -32,7 +32,7 @@ The lens method has been tested across 69 configurations (chain N=2-7, ring N=2-
 
 1. **SE fraction stays high.** The slow mode's SE content is >0.98 for N=3-6, independent of topology and gamma profile. The lens extraction is essentially exact.
 2. **The accessibility boundary is exact.** Zero violations in 69/69 configurations: all 60 configs with a distinct second slow mode have it SE-inaccessible (Frobenius ratio machine-zero); the 9 small-N configs extract no distinct second mode. This is proven analytically by the [n_XY Parity Selection Rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md).
-3. **The psi_opt shape depends on the dephasing gradient.** Extreme single-qubit concentration produces symmetric shapes (non-concentrator qubits are equivalent). A gradient of dephasing rates (as in real hardware) produces asymmetric, potentially monotonic shapes. The shape is always extractable from one matrix diagonalization.
+3. **The psi_opt shape depends on how the bright end's rate compares with J.** On a chain, a bright end weak against J leaves the nearly symmetric standing wave of the whole chain (the surveyed edge profiles at N = 4 to 7). One clearly stronger than J, over a nearly dark rest, gives a monotonic quarter wave (the IBM profile). Other light patterns and topologies have other shapes (the survey below). The shape is always extractable from one matrix diagonalization.
 
 ---
 
@@ -83,12 +83,12 @@ All 60 configurations with a distinct second slow mode have it SE-inaccessible (
 
 ### psi_opt shape depends on symmetry, not just concentration
 
-- **F9-style edge concentrator** (one qubit gets all the dephasing, rest equal): psi_opt is symmetric around the chain center. Example N=7: [0.118, 0.332, 0.481, 0.535, 0.482, 0.334, 0.119].
+- **F9-style edge concentrator** (one qubit gets all the dephasing, rest equal), on a chain of N = 4 to 7 at the surveyed rates, below J: psi_opt's magnitudes are nearly symmetric around the chain center. Example N=7: [0.118, 0.332, 0.481, 0.535, 0.482, 0.334, 0.119].
 - **Gradient profiles** (dephasing rates vary across qubits): psi_opt can be monotonic. Example IBM T2 N=5: [0.099, 0.239, 0.428, 0.572, 0.651].
 - **Star topology:** psi_opt concentrates on the hub (0.89-0.91 for the hub, 0.18-0.22 for leaves).
 - **Ring topology:** psi_opt shows pair structures reflecting the periodic boundary.
 
-The shape is always dictated by the slow mode's left eigenvector structure, not by any closed-form formula. The effective Hamiltonian approximation (H_eff = −J·adjacency − i·diag(γ)) gives only 92.5% cosine similarity (see closed-form verdict below).
+The shape is always dictated by the slow mode's left eigenvector structure, not by any closed-form formula at finite rates; two limits of it are known waves ([why the lens reads a mode of M](#why-the-lens-reads-a-mode-of-m)). The effective Hamiltonian approximation (H_eff = −J·adjacency − i·diag(γ)) gives only 92.5% cosine similarity (see closed-form verdict below).
 
 **These are magnitudes, and for the symmetric profiles the mode is not.** Recomputed from below
 ([`simulations/dynamics/lens_sign_check.py`](../../simulations/dynamics/lens_sign_check.py)), the F9 eigenvector is real to within 2% of its norm and its components ALTERNATE in sign. The N=7 row printed just above is the case in point: the recomputation returns |v| = [0.118, 0.332, 0.481, 0.535, 0.482, 0.334, 0.119], the tabulated numbers to every printed digit, from v = [−0.117, +0.332, −0.481, +0.535, −0.482, +0.334, −0.119], a momentum-π standing wave. The symmetric bell shape is |v|, and |v| is very nearly orthogonal to v: the fidelity |⟨|v|, v⟩|² is 0.0002 at N=7, 0.0000 at N=6 and 0.0022 at N=5, and stays between 0.0018 and 0.0022 across every (γ_base, ε) pair tried. So a reader who builds a state from the F9 row does not build the lens mode; they build its silhouette. The gradient row is the opposite case and is why this went unnoticed: on the IBM Torino profile the components share a sign, |v| reproduces v to a fidelity of 0.974, and the only component that disagrees is site 0, whose tabulated 0.099 is almost entirely imaginary (its real part is 0.001).
@@ -156,7 +156,7 @@ Scripts: `simulations/ibm_april_predictions.py` (infrastructure), `simulations/s
 | 4 | W2_sites_34 | 1.000 | 1.018 | 1.056 | +13.6% |
 | 5 | W5_full | 0.400 | 0.896 | 0.932 | reference |
 
-The lens state psi_opt = [0.099, 0.239, 0.428, 0.572, 0.651] is monotonically increasing from the concentrator end (site 0) to the quiet end (site 4). It is a magnitude profile: the eigenvector behind it is [0.001, 0.223, 0.424, 0.571, 0.651] in its real part with a small imaginary tail, so site 0's 0.099 is imaginary content and the real profile starts at essentially zero. This monotonic gradient is specific to the IBM T2 dephasing gradient and does not appear under symmetric concentrator profiles (see the survey results above).
+The lens state psi_opt = [0.099, 0.239, 0.428, 0.572, 0.651] is monotonically increasing from the concentrator end (site 0) to the quiet end (site 4). It is a magnitude profile: the eigenvector behind it is [0.001, 0.223, 0.424, 0.571, 0.651] in its real part with a small imaginary tail, so site 0's 0.099 is imaginary content and the real profile starts at essentially zero. This monotonic gradient does not need the unequal T2 of the other qubits: the profile [3, 0.001, 0.001, 0.001, 0.001] gives [0.076, 0.235, 0.429, 0.574, 0.652]. With such equal dark sites at N = 5 it takes a bright end above about 1.35 J; the surveyed edge profiles stay below J.
 
 ### Why slow-band weight is the wrong metric (IBM Torino chain)
 
@@ -189,7 +189,17 @@ and it is not an effective model at all: entry-wise it IS the (0,1) coherence bl
 
 Four fences. This buys an **N×N eigenproblem in place of a 4^N one**, which is not the same as a formula: M is non-Hermitian with a non-uniform γ diagonal, and a genuine closed form appears only at uniform γ, where M = −2iJ·Laplacian − 2γ·I has the Laplacian's cosine modes; but there all N eigenvalues share Re = −2γ, so there is no slowest one and the selection has no content. What was compared is the **magnitude profile**: as this document already records above, on the F9 profile the lens eigenvector is real to about 2% of its norm and **alternates in sign**, so |v| is nearly orthogonal to v (|⟨|v|, v⟩|² = 0.0002 at N=7) and the tabulated row is its silhouette. The degree term is **Heisenberg-specific**: an XY chain has no ZZ and hence no degree diagonal, and its block closes on an adjacency form instead, +2iJ·adjacency − 2·diag(γ), which in D10's orientation is −2i times the falsified H_eff: up to that factor, that hypothesis was the XY chain's block. And while the operator identity is algebraic and holds at every J, the overlaps are measured at the rows' own coupling J = 1, where the lens read them; at another coupling M has to be compared with the lens read there.
 
-Script: `simulations/heff_lens_closed_form.py`. Data: `simulations/results/heff_lens/`. The operator identity is gated by the closure gate above; the N=5/N=7 overlaps, and the (1,1) agreements, by [`psi_opt_block_gate.py`](../../simulations/dynamics/psi_opt_block_gate.py); whether the match is a law is open in the arc `site_resolved_vacuum_block` ([OpenArcsRegistry](../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)); the block itself is live at `inspect --root blockspectrum`.
+Script: `simulations/heff_lens_closed_form.py`. Data: `simulations/results/heff_lens/`. The operator identity is gated by the closure gate above; the N=5/N=7 overlaps, and the (1,1) agreements, by [`psi_opt_block_gate.py`](../../simulations/dynamics/psi_opt_block_gate.py); when the match has to hold is the next section; the arc is `site_resolved_vacuum_block` ([OpenArcsRegistry](../../compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs)); the block itself is live at `inspect --root blockspectrum`.
+
+### Why the lens reads a mode of M
+
+The lens looks at the (1,1) block and M is the (0,1) block, so the match needs a reason. [PROOF_LENS_FOLLOWS_M](../../docs/proofs/PROOF_LENS_FOLLOWS_M.md) proves three limits in which the lens vector, the dominant singular vector of the slowest mode, has the magnitudes of a mode of M. Two of them are the rows above.
+
+- **The coupling is strong against all the light.** The slowest mode becomes a mixture of the chain's own standing waves. The mixing can be strong; the waves are orthogonal, so the strongest singular vector is still one of them. This is the N = 7 row: its limit wave has magnitudes 0.119, 0.333, 0.482, 0.535, 0.482, 0.333, 0.119. It needs one slowest mode, and equal light has many.
+- **One end is bright and the rest nearly dark.** The bright end shuts the excitation out, and the lens reads a quarter wave on the dark rest, sin(πl/(2N − 1)) at site l. This is the IBM row: at N = 5 the wave is 0, 0.228, 0.429, 0.577, 0.657, and without site 0 the overlap with the row is 0.9999. The gradient toward the quiet end is the shape of that wave.
+- **The end is brighter still.** Once the leak out of the bright site, (4J²/h)·N/(N − 1) at rate h, is slower than every decay on the rest, the slowest mode is that leak and the lens reads the bright site itself. No row on this page is there. Past that point the slowest rate still falls as 1/h, but it is the rate of what sits on the bright site; the wave on the rest has reached a floor set by the rest's own light.
+
+Away from the limits the match can fail: under equal light at J = γ no mode of M overlaps the lens vector by more than 0.72 at N = 5. On the IBM profile some mode of M matches at every coupling read from J = 0.1 to 5, to 0.9998 or better, but not always the slowest one. Gate: [`lens_follows_m_gate.py`](../../simulations/dynamics/lens_follows_m_gate.py).
 
 ---
 
@@ -203,7 +213,7 @@ The lens method emerged after three failed optimization approaches (slow-band we
 
 ## Open questions
 
-1. **The rate, not the amplitude.** At J = 1, ψ_opt's N=5 and N=7 magnitude rows are matched by the magnitudes of the slowest eigenvector of the N×N block operator M (see the closed-form verdict above; the adjacency form's 0.925 stands as the falsification it was, one degree term short). But M's slowest eigenvalue is Slow 2, the SE-inaccessible mode, not ψ_opt's Slow 1 rate. What picks Slow 1's amplitude out of that N×N object, and whether the extraction is well posed given the degeneracy the sign check ran into, is open (arc `concentrator_amplitude_signs`).
+1. **The rate, not the amplitude.** At J = 1, ψ_opt's N=5 and N=7 magnitude rows are matched by the magnitudes of the slowest eigenvector of the N×N block operator M (see the closed-form verdict above; the adjacency form's 0.925 stands as the falsification it was, one degree term short). But M's slowest eigenvalue is Slow 2, the SE-inaccessible mode, not ψ_opt's Slow 1 rate. [PROOF_LENS_FOLLOWS_M](../../docs/proofs/PROOF_LENS_FOLLOWS_M.md) proves the match in three limits; what fixes the rate at J = 1, how far from the limits the match reaches, and whether the extraction is well posed given the degeneracy the sign check ran into, are open (arcs `site_resolved_vacuum_block`, `concentrator_amplitude_signs`).
 
 2. **The odd-n_XY modes.** The [parity selection rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) proves they are inaccessible to SE states, but not what they look like or whether multi-excitation ansätze can reach them. Whether such a state would also have high initial concurrence is open.
 

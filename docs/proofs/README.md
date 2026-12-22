@@ -155,6 +155,7 @@ synthesized.
 | {L_H, L_D+Σγ} = 0 at N=2 | exact (24/24 entries) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
 | Cross term at N=3 | 1/√48 ≈ 14% of its two legs, γ-independent (1.8% of ‖L_c²‖ at γ = 0.05) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
 | Weight-1 degeneracy d_real(1) | ≥ 2N proven (any connected graph); = 2N verified (chain N = 2..7), except K₃ at N = 3 and finitely many γ/J | [Weight-1 Degeneracy](PROOF_WEIGHT1_DEGENERACY.md) |
+| Lens vector has the magnitudes of a mode of M | proven in three limits: J → ∞ (one slowest mode, one largest weight), one non-cutting site's rate → ∞, a bright end on a dark path | [Lens Follows M](PROOF_LENS_FOLLOWS_M.md) |
 | Direct-sum sector dimension | 2^(2N−1) each (equal halves) | [Direct-Sum](DIRECT_SUM_DECOMPOSITION.md) |
 | Odd N: Π exchanges sectors | V_even ↔ V_odd | [Direct-Sum](DIRECT_SUM_DECOMPOSITION.md) |
 | Crossing cubic root | x ≈ 0.4239 (x³+x=½) | [Roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md) |

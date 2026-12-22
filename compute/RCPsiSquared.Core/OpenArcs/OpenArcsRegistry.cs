@@ -3564,7 +3564,7 @@ public static class OpenArcsRegistry
                 "N=5: numpy gives SE ratio 1.0000 and fidelity 0.9741, scipy gives 0.0351 and 0.2806, same " +
                 "recipe, same threshold, same matrix. The F9 rows happen to agree across solvers (0.0022 both " +
                 "ways) but that is luck, not well-posedness. LensAnalysis.cs runs the same first-match rule at the " +
-                "same 0.01 SE threshold, so every surveyed row inherits it. Until a representative is PICKED (the " +
+                "same 0.01 SE threshold, so every surveyed row inherits it. A second source sits inside the (1,1) block itself: where its slowest mode is a complex pair (the IBM profile at J_pauli between about 1.43 and 2.01) the two members have different lens vectors (docs/proofs/PROOF_LENS_FOLLOWS_M.md). Until a representative is PICKED (the " +
                 "SE-maximising one is the obvious candidate, and simulations/dynamics/lens_sign_check.py now prints the " +
                 "multiplicity so the ambiguity is visible), any AUC comparison is comparing arbitrary basis " +
                 "vectors. THEN, once that is settled: time-evolve BOTH states on a symmetric F9 profile at N=5 " +
@@ -4429,7 +4429,7 @@ public static class OpenArcsRegistry
                 "agreement is not even well posed there: the tabulated psi_opt sits in a doubly " +
                 "degenerate eigenvalue whose digits are solver-dependent (see concentrator_amplitude_signs). " +
                 "The rows are lens readings at the concentrator's own J_pauli = 1, so the match is a statement at " +
-                "that coupling: at another coupling M has to be compared with the lens read there, which is not measured here. " +
+                "that coupling: at another coupling M has to be compared with the lens read there, as PROOF_LENS_FOLLOWS_M does for the IBM row, where the partner is not always M's slowest mode. " +
                 "WHAT Complex.Abs DISCARDS DEPENDS ON THE PROFILE, and it differs between the two rows. At N=5 on the IBM profile it is a PHASE, not a sign: site 0 sits near quadrature (-96 degrees at witness J=1, -88 at J=4, phase fixed on the largest component) while the rest are within 20 degrees of real. At N=7 on the F9 profile [0.29, 0.01 x6] (gamma_base 0.05, epsilon 0.01, as in simulations/dynamics/lens_sign_check.py) M's slowest eigenvector DOES alternate (measured phases in D10's orientation at J_pauli = 1, the witness orientation flipping every sign: 172.6, -1.8, 179.4, 0, -179.7, 0.5, -179.4 degrees, i.e. sign flips to within 2 percent of the norm; on the survey row's own epsilon = 0.001 the same holds to 2.4 percent), and so does the lens eigenvector that arc concentrator_amplitude_signs records at its own entry: there the modulus throws away a sign and the row is a silhouette. (3) IT WOULD MAKE THE LENS'S AMPLITUDE WELL " +
                 "POSED and break its N-wall: no 4^N eigendecomposition, no SE filter, no first-match tie-break in " +
                 "a degenerate eigenspace (see concentrator_amplitude_signs), and the slow mode is separated by " +
@@ -4630,8 +4630,8 @@ public static class OpenArcsRegistry
                 "and the Laplacian do not commute unless gamma is uniform, so M's slowest eigenvector is diagonalized for and not read " +
                 "off, and CONCENTRATOR_GEOMETRY's first fence draws the same conclusion. The two genuinely open " +
                 "questions are named in (a): whether the population term explains the rate shift in " +
-                "closed form, and whether the amplitude agreement is a theorem or a coincidence at the " +
-                "profiles measured. " +
+                "closed form, and how far from its three limits the amplitude agreement reaches: docs/proofs/PROOF_LENS_FOLLOWS_M.md " +
+                "proves it in the limits of strong coupling, of one very bright site, and of a bright end on a dark chain; the F9 row is the first, the IBM row the last. " +
                 "The D10 first move, for the record, was small: exactly ONE " +
                 "sentence of D10 changed, the close of Step 1. " +
                 "Z_l|0><j|Z_l = z_l(0)*z_l(j)*|0><j| and only site j flips, so the dissipator eigenvalue " +
@@ -4649,8 +4649,8 @@ public static class OpenArcsRegistry
                 "(the trailing digits follow that profile's rounding, so quote the identity and not the number). " +
                 "It is a bookkeeping term and not a coupling. Two things stay open on top of it: whether the " +
                 "population term explains the shift from 2*Re(lambda_M) to the lens rate in closed form, and " +
-                "whether the amplitude agreement is a theorem rather than a numerical coincidence at the " +
-                "profiles measured. Also note the tensor ORDER: I(x)M + conj(M)(x)I is the one that holds; the other " +
+                "how far from the three limits of PROOF_LENS_FOLLOWS_M the amplitude agreement reaches " +
+                "(under equal light at J = gamma it fails at N = 5). Also note the tensor ORDER: I(x)M + conj(M)(x)I is the one that holds; the other " +
                 "order is off by 4.0 on the off-population entries, so do not paraphrase it. " +
                 "(b) DONE 2026-08-02, see the five settled items at the top of this NextStep. The engine " +
                 "already built this: PerBlockLiouvillianBuilder.BuildBlockZ on the (0,1) flat " +
