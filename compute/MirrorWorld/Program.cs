@@ -2172,7 +2172,8 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "f138")
 // a graph, by default the Heisenberg family of the main repo's twoend / twoendstrings witnesses (bonds 10
 // on XX, YY, ZZ, fields 3), otherwise the bond letters and magnitudes the options name: per row the counts, both bounds, the reading, the firing word and, on a row
 // read PalindromeByElement, the far element read (CertifyingFarElement). near_lo and far_lo are the single-string lower bounds
-// only; a row read exactly by lifted vectors (PalindromeByCount) can show them below the upper bounds.
+// only; a row read exactly by lifted vectors (PalindromeByCount) or by the grammar's element (PalindromeByGrammar) can
+// show them below the upper bounds.
 // Rows are written as they are read. With
 // "dephased" only the patterns that dephase every site are read (3^N of the 4^N - 1), whose spans have
 // 2^N strings; a site left undephased doubles a span, which is where the cost sits past N = 4.
@@ -2288,8 +2289,9 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "sweep")
 // ---- run mode "endcount read N BONDS RATES [JUMP [STRINGS]]" or @FILE: a setting of one's own ----
 // The setting line, read by EndCountOfLine as carrier reads it (Pauli jumps, Z by default, nonnegative rates, a jump at
 // rate zero no jump). Per line: the jumps as strings with c = 2·sigma, the sizes of the two spans, the two ends' bounds
-// and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for three of the
-// readings, their certificate: the colourings, the odd word with its trace, or a far element with its square. Everything
+// and the reading, by Verdict with its default word budget, the one the sextant's decision asks; then, for four of the
+// readings, their certificate: the colourings, the odd word with its trace, a far element with its square, or the
+// grammar's element with its kind and its square, or that its matrix has full rank modulo a prime. Everything
 // is read before anything is printed, so a refused line prints nothing on the output stream; a span past the cap and a
 // coefficient past the integer ceiling, 2^62 after the terms on one string are summed, are refused like a malformed
 // line, on the error stream with the exit code 2, and any other InvalidOperationException, the sign of a broken
@@ -2328,6 +2330,12 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
                     var (element, check) = count.CertifyingFarElement()!.Value;
                     lines.Add($"  far element: W = {Sextant.SumOfStrings(element)}, W·W = {check.SquareScalar}·I");
                     break;
+                case EndCount.Reading.PalindromeByGrammar:
+                    var (kind, built) = count.GrammarElement()!.Value;
+                    var square = count.CheckElement(built).SquareScalar;
+                    lines.Add($"  grammar element ({kind}): W = {Sextant.SumOfStrings(built)}, "
+                              + (square.IsZero ? "invertible by full rank modulo a prime" : $"W·W = {square}·I"));
+                    break;
             }
             foreach (var line in lines) Console.WriteLine(line);
         }
@@ -2346,7 +2354,8 @@ if (args.Length > 1 && args[0] == "endcount" && args[1] == "read")
 // witness `inspect --root twoend`, which ranks L on 4^N columns and stops at N = 4). Here each end is the
 // commutator with H on a span of Pauli strings, dark (commuting with every jump) or lit (anticommuting),
 // ranked over GF(p); a colouring certifies the palindrome, an odd word certifies its absence, the kernels
-// lifted from GF(p) and checked exactly decide most of the rest, and the ranks only what is left.
+// lifted from GF(p) and checked exactly decide most of the rest, the grammar's element some of what they leave, and
+// the ranks only what is left.
 if (args.Length > 0 && args[0] == "endcount")
 {
     int en = args.Length > 1 ? int.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 10;

@@ -57,8 +57,10 @@ namespace MirrorWorld;
 // sufficient, the traces of all words fixing a finite-dimensional *-representation up to unitary
 // equivalence; a finite budget decides only when it fires. The lifted kernels (LiftedKernel) add exact lower
 // bounds, at the near end also through a far vector's square that is not a multiple of the identity (NearWithSquares),
-// and the elements that certify (CertifyingFarElement); only where none of these exact readings applies do the ranks
-// decide, and then the verdict says so.
+// and the elements that certify (CertifyingFarElement); after them the grammar of anticommuting sums builds an element
+// of the far end and checks it exactly (GrammarElement; in the verdict with the lift on and on up to ten sites), which
+// reaches rows whose spans the lift does not; only where none of these exact readings applies do the ranks decide, and
+// then the verdict says so.
 //
 // An element found elsewhere can certify as well: CheckElement asks whether a real combination of
 // strings is lit, commutes with H and squares to a nonzero multiple of the identity, all in exact
@@ -83,9 +85,9 @@ namespace MirrorWorld;
 // break on the same H = Z_0 through the odd power sums of M (F117), a trace on another matrix; how
 // the two traces relate is not worked out here.
 //
-// Deliberately outside: the frame theorem of the colouring page (which frame a given H needs), the
-// anticommuting-sum grammar and its census, the similarity L ~ -L - 2 sigma of F158 section (f8), and
-// the router's two-sided local W. The count decides the multiset; it does not build a palindromizer.
+// Deliberately outside: the frame theorem of the colouring page (which frame a given H needs), the census of the
+// anticommuting-sum grammar (the grammar itself is in, as GrammarElement), the similarity L ~ -L - 2 sigma of F158
+// section (f8), and the router's two-sided local W. The count decides the multiset; it does not build a palindromizer.
 //
 // Words, fenced at the door. An END here is an end of the SPECTRUM, the eigenvalues 0 and
 // -2 sigma, not the two ends of Crack's road (the combs) nor the two ends of SpookyAction's chain.
@@ -108,7 +110,8 @@ public sealed class EndCount : GameObject
     /// coefficient of H, so on H it keeps a negated coefficient inside long. It also bounds the integers of what the
     /// count builds: a lifted kernel vector at either end, taken coprime, past it is not kept, which can leave a row
     /// whose H lies far below the bound to the ranks, and an element of the grammar or a symmetry's U past it is not
-    /// kept either, which changes what Explanation reads and not the reading.</summary>
+    /// kept either: a symmetry's U past it changes what Explanation reads and not the reading, while a grammar element
+    /// past it can leave to the ranks a row the verdict would read by the grammar.</summary>
     public const long MaxCoefficient = 1L << 62;
 
     public int N { get; }
@@ -1364,7 +1367,8 @@ public sealed class EndCount : GameObject
     /// <summary>An element of the far space built by the grammar of experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md
     /// ("What a sum is"), ported from simulations/anticommuting_sum_census.py, with its kind:
     ///   "sum"          the lifted kernel of the commutator with H on a maximal set of pairwise
-    ///                  anticommuting lit strings (such a combination squares to its length times 1);
+    ///                  anticommuting lit strings (such a combination squares to the sum of its squared
+    ///                  coefficients times 1);
     ///   "product"      H splits into components on disjoint sites, and the element is the tensor
     ///                  product of one element per component;
     ///   "conditioned"  an undephased site u where every term of H carries I or one letter P: P_u
@@ -1372,25 +1376,70 @@ public sealed class EndCount : GameObject
     ///                  the letter replaced by s, and the element is the sum over s of (1 + s·P_u)/2
     ///                  times an element of that sector, recursively.
     /// The kinds are tried in that order (product, sum, conditioned), as the census tries them. The
-    /// element is checked, not trusted: every string lit, [H, G] = 0 exactly, and G invertible, its
-    /// matrix of full rank modulo a prime p = 1 mod 4 with i sent to a square root of −1, which forces
-    /// det G ≠ 0 (Invertible). The check guards the construction and is not expected to fire: sums,
-    /// products and sector sums of invertible elements are invertible by construction. Null when the
-    /// grammar finds nothing; on a broken row it can find nothing, since an invertible element of the
-    /// far space is a palindrome. The sum stage is skipped on a lit span past MaxGrammarStrings, and
-    /// Invertible needs N ≤ 10; Explanation reports those rows unfinished.</summary>
+    /// element is checked, not trusted: every string lit and [H, G] = 0, both exactly, and a failure of
+    /// either throws, since it would be an error of the construction. G is invertible by construction
+    /// (a sum squares to a positive multiple of 1, and products and sector sums of invertible elements
+    /// are invertible), and that is checked as well, independently of the construction: by G·G where that is a nonzero multiple of 1 (CheckElement), and otherwise by its matrix of
+    /// full rank modulo a prime p = 1 mod 4 with i sent to a square root of −1, which forces det G ≠ 0
+    /// (Invertible, N ≤ 10). Where neither holds the element is not returned: a rank lost at both of
+    /// ModP's primes says that they divide det G, not that the construction failed. Null when the grammar builds nothing, or the
+    /// first element it builds is not certified, the later stages then not asked; on a broken row it can find nothing, since an invertible element of the far space is a
+    /// palindrome. The sum stage is skipped on a lit span past MaxGrammarStrings, an element past
+    /// MaxCoefficient is not kept, a sector whose merged coefficients pass it is not read, and the clique
+    /// search stops at MaxGrammarNodes, summed over the components and sectors (GrammarUnfinished). The
+    /// verdict reads the element (PalindromeByGrammar) with the lift on and at N ≤ 10, where every reading
+    /// before it leaves the row to the ranks.</summary>
     public (string Kind, IReadOnlyList<(string Letters, long Coefficient)> Element)? GrammarElement()
+        => GrammarElement(new GrammarBudget());
+
+    /// <summary>The most nodes of the grammar's clique search, one Bron–Kerbosch call each, spent on one row, summed over
+    /// its components and its sectors. A sum stage that finds no clique with a kernel walks every maximal clique of the
+    /// lit span, and the sectors repeat that site by site, which runs for tens of seconds on five sites (256 lit
+    /// strings) and grows with each sector level; past the budget the grammar stops and returns nothing
+    /// (GrammarUnfinished), and the verdict goes on to the ranks. On a broken row no clique can have a kernel, an
+    /// invertible far element being a palindrome, so there the walk runs to its end or to the budget before the
+    /// ranks read the row. The size lets the conditioned rows the colouring page reads at five sites finish (ZZ
+    /// bonds at weight 100, fields 30, 22, 41, 17, 13, two sites undephased: 128 lit strings, whose sum stage walks
+    /// every maximal clique before the sectors are asked), and stops the walk over the 256 lit strings of the tests'
+    /// five-site Heisenberg row. On a span whose walk passes the budget the sectors are never asked, so an element of
+    /// the conditioned kind is not reached there. The budget counts the walk's nodes only: building the sectors'
+    /// spans and Invertible's dense ranks come on top of it.</summary>
+    public const long MaxGrammarNodes = 2_000_000;
+
+    sealed class GrammarBudget { public long Left = MaxGrammarNodes; }
+
+    /// <summary>True where GrammarElement returned nothing because its clique search spent MaxGrammarNodes before it
+    /// found an element (a node runs only while the budget holds one for it): a silence of the budget, not of the
+    /// grammar.</summary>
+    public bool GrammarUnfinished { get { GrammarElement(); return grammarUnfinished; } }
+    bool grammarUnfinished;
+
+    (string Kind, IReadOnlyList<(string Letters, long Coefficient)> Element)? GrammarElement(GrammarBudget budget)
     {
         if (grammar.HasValue) return grammar.Value.Found;
-        var found = Grammar();
-        if (found is { } f && !(CheckElement(f.Element) is { AllLit: true, CommutesWithH: true } && Invertible(f.Element)))
-            throw new InvalidOperationException($"the grammar built a {f.Kind} that fails its check");
+        var found = Grammar(budget);
+        if (budget.Left < 0)
+        {
+            grammarUnfinished = true;
+            grammar = (null, true);
+            return null;
+        }
+        if (found is { } f)
+        {
+            var check = CheckElement(f.Element);
+            if (!(check.AllLit && check.CommutesWithH))
+                throw new InvalidOperationException($"the grammar built a {f.Kind} that fails its check");
+            // certified exactly where the square is a nonzero multiple of 1; otherwise by full rank at a prime, and
+            // where the rank falls at both, or N passes Invertible's bound, nothing is certified and the grammar is
+            // silent: a rank lost modulo p says that p divides the determinant, not that the construction failed
+            if (check.SquareScalar.IsZero && (N > 10 || !Invertible(f.Element))) found = null;
+        }
         grammar = (found, true);
         return found;
     }
     ((string Kind, IReadOnlyList<(string Letters, long Coefficient)> Element)? Found, bool Done)? grammar;
 
-    (string Kind, IReadOnlyList<(string Letters, long Coefficient)> Element)? Grammar()
+    (string Kind, IReadOnlyList<(string Letters, long Coefficient)> Element)? Grammar(GrammarBudget budget)
     {
         // components of H and the jumps on the sites (a site nothing touches is its own component; a jump
         // on several sites joins them, so that no jump is split between two components)
@@ -1411,7 +1460,7 @@ public sealed class EndCount : GameObject
                 var sub = SubRow(c);
                 IReadOnlyList<(string Letters, long Coefficient)> partElement;
                 if (sub is null) partElement = new[] { (new string('I', c.Length), 1L) };
-                else if (sub.GrammarElement() is { } part) partElement = part.Element;
+                else if (sub.GrammarElement(budget) is { } part) partElement = part.Element;
                 else return null;
                 var next = new Dictionary<PauliString, BigInteger>();
                 foreach (var (p0, c0) in product)
@@ -1428,7 +1477,8 @@ public sealed class EndCount : GameObject
 
         // a maximal set of pairwise anticommuting lit strings whose kernel is not zero
         var litStrings = LitStrings();
-        if (litStrings.Count <= MaxGrammarStrings && CliqueSum(litStrings) is { } sum) return ("sum", sum);
+        if (litStrings.Count <= MaxGrammarStrings && CliqueSum(litStrings, budget) is { } sum) return ("sum", sum);
+        if (budget.Left < 0) return null;
 
         // a sector split over a letter an undephased site keeps
         for (int u = 0; u < N; u++)
@@ -1441,9 +1491,10 @@ public sealed class EndCount : GameObject
                 foreach (int s in new[] { 1, -1 })
                 {
                     var sector = Sector(u, letter, s);
-                    if (sector?.GrammarElement() is not { } part) break;
+                    if (sector?.GrammarElement(budget) is not { } part) break;
                     parts.Add(part.Element);
                 }
+                if (budget.Left < 0) return null;
                 if (parts.Count < 2) continue;
                 // 2·G = sum_s (1 + s·P_u) ⊗ G_s
                 var el = new Dictionary<PauliString, BigInteger>();
@@ -1469,7 +1520,7 @@ public sealed class EndCount : GameObject
 
     // the kernel on the first maximal anticommuting clique (Bron–Kerbosch with pivot, in the span's
     // order) that has one, lifted and exactly checked
-    IReadOnlyList<(string Letters, long Coefficient)>? CliqueSum(IReadOnlyList<PauliString> span)
+    IReadOnlyList<(string Letters, long Coefficient)>? CliqueSum(IReadOnlyList<PauliString> span, GrammarBudget budget)
     {
         int n = span.Count;
         var adj = new ulong[n][];
@@ -1482,7 +1533,9 @@ public sealed class EndCount : GameObject
         var r = new List<int>();
         void Bk(ulong[] pSet, ulong[] xSet)
         {
-            if (result is not null) return;
+            // a node runs only while the budget holds one for it, so a spent budget never ran the node that would have
+            // found the element
+            if (result is not null || --budget.Left < 0) return;
             bool pEmpty = pSet.All(w => w == 0), xEmpty = xSet.All(w => w == 0);
             if (pEmpty && xEmpty)
             {
@@ -1532,7 +1585,9 @@ public sealed class EndCount : GameObject
         return jumps.Count == 0 ? null : new EndCount(world, sites.Length, h, jumps);
     }
 
-    // the sector P_u = s: the site u removed, P_u replaced by s in every term
+    // the sector P_u = s: the site u removed, P_u replaced by s in every term, or null on a single site, or where a term
+    // on u and one without it merge into a coefficient past MaxCoefficient (the sector is then not read, and the grammar
+    // finds nothing there)
     EndCount? Sector(int u, char letter, int s)
     {
         if (N == 1) return null;
@@ -1541,6 +1596,9 @@ public sealed class EndCount : GameObject
         var h = terms.Select(t => (Restrict(t.S), Touches(t.S, u) ? s * t.C : t.C))
                      .Where(t => t.Item1.Any(c => c != 'I')).ToList();
         var jumps = jumpStrings.Select(Restrict).ToList();
+        var merged = new Dictionary<string, BigInteger>();
+        foreach (var (letters, c) in h) merged[letters] = (merged.TryGetValue(letters, out var old) ? old : 0) + c;
+        if (merged.Values.Any(c => BigInteger.Abs(c) > MaxCoefficient)) return null;
         return new EndCount(world, N - 1, h, jumps);
     }
 
@@ -1608,10 +1666,11 @@ public sealed class EndCount : GameObject
     /// H), "symmetry" (the far element of a site symmetry, SymmetryElement), "clifford" (a Clifford
     /// element of the far space that neither of those is, CliffordSymmetry), the grammar's kind
     /// ("sum", "product" or "conditioned", GrammarElement) for an element outside the Clifford group,
-    /// "unfinished" when the Clifford search ran out of its budget before either answer, when N > 10,
-    /// or when the lit span exceeds MaxGrammarStrings so the sum stage is skipped (so nothing past the
-    /// site symmetry is claimed), or null when the palindrome holds by the counts
-    /// with none of these behind it. The
+    /// "unfinished" when the Clifford search ran out of its budget before either answer or when N > 10,
+    /// and, where the grammar returns nothing, when it ran out of MaxGrammarNodes (GrammarUnfinished) or the
+    /// lit span exceeds MaxGrammarStrings so the sum stage is skipped (so nothing past the site symmetry is
+    /// claimed), or null when none of these holds: no element is then named, though a grammar element can exist
+    /// that GrammarElement does not return (its summary says where). The
     /// kinds nest, each checked after the ones before it: a colouring is a Clifford element fixing
     /// every term, a site symmetry's element a Clifford one a site permutation and a rotation induce.
     /// N ≤ 8, the bound of Symmetries().</summary>
@@ -1624,7 +1683,7 @@ public sealed class EndCount : GameObject
         if (!exhausted) return "unfinished";
         if (N > 10) return "unfinished";
         if (GrammarElement() is { } g) return g.Kind;
-        return LitStrings().Count > MaxGrammarStrings ? "unfinished" : null;
+        return GrammarUnfinished || LitStrings().Count > MaxGrammarStrings ? "unfinished" : null;
     }
 
     static bool PairwiseAnticommuting(IReadOnlyList<(string Letters, long Coefficient)> element)
@@ -1688,13 +1747,15 @@ public sealed class EndCount : GameObject
         BrokenByRank,         // the two upper bounds differ (a rank reading, not a certificate)
         PalindromeByElement,  // exact: a far kernel vector, lifted to the integers, certifies
         PalindromeByCount,    // exact: the far end's lower bound with the lifted kernel meets the near end's upper bound
+        PalindromeByGrammar,  // exact: the grammar's element (GrammarElement), lit, commuting with H and invertible
     }
 
     public static bool IsPalindrome(Reading r) =>
-        r is Reading.PalindromeByColour or Reading.PalindromeByRank or Reading.PalindromeByElement or Reading.PalindromeByCount;
+        r is Reading.PalindromeByColour or Reading.PalindromeByRank or Reading.PalindromeByElement or Reading.PalindromeByCount
+            or Reading.PalindromeByGrammar;
     public static bool IsExact(Reading r) =>
         r is Reading.PalindromeByColour or Reading.BrokenByWord or Reading.BrokenByCount or Reading.PalindromeByElement
-            or Reading.PalindromeByCount;
+            or Reading.PalindromeByCount or Reading.PalindromeByGrammar;
 
     // ---- the kernels, lifted from GF(p) ----
 
@@ -1908,7 +1969,7 @@ public sealed class EndCount : GameObject
     }
 
     /// <summary>The readings by count and by element from one budget's upper bounds and the exact lower bounds with the
-    /// lifted kernels (LiftedLowerCounts), or null where they leave the row to the ranks, in this order: the far end's
+    /// lifted kernels (LiftedLowerCounts), or null where they decide nothing, in this order: the far end's
     /// upper bound below the near end's lower bound (BrokenByCount); a certifying lifted far vector where the smaller of
     /// the two upper bounds is 1 (PalindromeByElement); the far end's lifted lower bound meeting the near end's upper
     /// bound (PalindromeByCount: far >= liftFar = upNear >= near, and Lemma 3 puts far under near); a certifying lifted
@@ -1922,17 +1983,22 @@ public sealed class EndCount : GameObject
         : certifies ? Reading.PalindromeByElement
         : null;
 
-    /// <summary>The exact readings first (colouring, odd word, counts, the lifted kernels), the ranks
-    /// only where none applies. With a colouring no word is read: F158 makes every odd word traceless
+    /// <summary>The exact readings first (colouring, odd word, counts, the lifted kernels, the grammar's
+    /// element), the ranks only where none applies. With a colouring no word is read: F158 makes every odd word traceless
     /// then, so the budget would be spent to learn nothing (the tests hold the two against each other
     /// instead). The readings with the lifted kernels are ReadLifted's: a lifted far vector that certifies is an
     /// invertible element whatever the bounds read, and the count holds the far end's lifted lower bound against the
     /// near end's upper bound, since
     /// Lemma 3 puts dim W_ under dim N_; the ranks compare the two bounds as read, a far bound above
-    /// the near one being an error of the primes and no evidence that the ends agree. lift = false skips the lifted
-    /// kernels, leaving the single-string bounds. primes is the budget of the upper bounds, as in UpperCounts, and
+    /// the near one being an error of the primes and no evidence that the ends agree. The grammar's element
+    /// (GrammarElement, PalindromeByGrammar) is asked after the lifted readings at the verdict's budget, at N ≤ 10: it reads
+    /// none of the verdict's bounds and what it returns is checked exactly, so its yes holds at every budget, and asking
+    /// it after the lifted readings leaves every row they decide
+    /// at that budget as they read it (with a smaller explicit budget it can name a row the full budget names by count
+    /// or by element); where it returns nothing, its node budget spent included, the ranks read the row. lift = false skips the lifted kernels and the grammar, leaving the single-string bounds. primes
+    /// is the budget of the upper bounds, as in UpperCounts, and
     /// leaves the lift's own primes alone. An explicit budget is read as given; by default ModP's two primes are
-    /// read first and all of LiftPrimes only where the two leave the row to the ranks or would read the element at a
+    /// read first and all of LiftPrimes only where the two decide nothing exactly or would read the element at a
     /// bound above 1, which gives the full budget's reading, since a larger budget can only lower the bounds: a break
     /// by count at two primes is one at the full budget; so is the element where the smaller bound is 1, which stays
     /// 1, both ends holding a vector; and so is the count, which met the near bound with the far end's lifted count,
@@ -1949,10 +2015,12 @@ public sealed class EndCount : GameObject
         if (primes == 0 && Exact(ModP.Primes.Length, early: true) is { } early) return early;
         int budget = primes == 0 ? LiftPrimes.Length : primes;
         if (Exact(budget, early: false) is { } exact) return exact;
+        // the grammar's element, built and checked exactly, where every reading above leaves the row to the ranks
+        if (lift && N <= 10 && GrammarElement() is not null) return Reading.PalindromeByGrammar;
         var (upNear, upFar) = UpperCounts(budget);
         return upNear == upFar ? Reading.PalindromeByRank : Reading.BrokenByRank;
 
-        // the readings by count and by element at a budget of primes, or null where they leave the row to the ranks;
+        // the readings by count and by element at a budget of primes, or null where they decide nothing;
         // at the early stage the element at a bound above 1 waits for the full budget
         Reading? Exact(int b, bool early)
         {

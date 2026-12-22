@@ -178,7 +178,8 @@ public class PalindromeStringSpanWitnessTests
 
     // A row of this witness's families that is left to the ranks: no colouring, no word up to H^4 and no single-string count
     // decides it, and its spans hold 2048 strings, past what the lift takes, so nothing is lifted and the
-    // node on the lifted kernels says so.
+    // node on the lifted kernels says so. MirrorWorld's EndCount reads this row exactly by its grammar's
+    // element (PalindromeByGrammar), a step this witness does not take.
     [Fact]
     public void A_Row_Past_The_Lift_Is_Left_To_The_Ranks()
     {

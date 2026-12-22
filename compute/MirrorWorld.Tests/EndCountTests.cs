@@ -1279,8 +1279,9 @@ public class EndCountTests
     // holds 52 single sums and 10 conditioned elements, K3 18 conditioned ones
     // (simulations/results/anticommuting_sum_census.txt; the kinds agree row for row with
     // anticommuting_sum_certificates.json, read once when the grammar was ported). GrammarElement
-    // checks what it builds (lit, commuting with H, invertible) and throws otherwise, so every row
-    // here is also a check of the construction; on every broken row it finds nothing, the census's
+    // checks what it builds (lit, commuting with H, invertible) and throws where it is not lit or does
+    // not commute with H, so every row here is also a check of those two properties of the construction (an element
+    // whose invertibility neither its square nor a rank at ModP's primes shows is dropped, not thrown); on every broken row it finds nothing, the census's
     // control, since an invertible element of the far space would be a palindrome.
     // The bond with an isolated site is the census's product row: H splits into the bond and the lone
     // site, and every element beyond the colouring is a tensor product, 52 at ZZ and 104 at XX + YY.
@@ -1313,6 +1314,165 @@ public class EndCountTests
         if (sums > 0) expected["sum"] = sums;
         if (products > 0) expected["product"] = products;
         Assert.Equal(expected, kinds);
+    }
+
+    // The grammar's sum where the primes divide its square. On two sites with Z light on site 0 and
+    // H = x·XX + 2·ZX + b·YX − ZZ, x² + b² = p1·p2 (the pair of the test on the primes reading the far end larger),
+    // the clique sum is lit, commutes with H and squares to a nonzero multiple of 1, exactly; that multiple is
+    // divisible by both of ModP's primes, so the determinant is zero modulo each and Invertible, which ranks the
+    // matrix at those two primes, cannot see the full rank. The exact square certifies where the ranks cannot.
+    [Fact]
+    public void The_Grammar_Certifies_A_Sum_Whose_Square_The_Primes_Divide()
+    {
+        var e = new EndCount(W, 2, new List<(string, long)> { ("XX", 938286716), ("ZX", 2), ("YX", 349843161), ("ZZ", -1) }, new[] { "ZI" });
+        var g = e.GrammarElement();
+        Assert.NotNull(g);
+        Assert.Equal("sum", g!.Value.Kind);
+        var check = e.CheckElement(g.Value.Element);
+        Assert.True(check.Certifies);
+        Assert.All(ModP.Primes, p => Assert.True((check.SquareScalar % p).IsZero, $"{check.SquareScalar} mod {p}"));
+        Assert.False(e.Invertible(g.Value.Element));
+    }
+
+    // That pair copied onto two and onto three blocks of two sites, Z light on the first site of each. H splits into
+    // the blocks, so the grammar's element is the product of the blocks' sums, −b·XY + x·YY each (coprime x and b,
+    // nothing to divide out). On two blocks its largest coefficient is x² = 880381961422064656, below MaxCoefficient
+    // = 2^62; on three it would be x³, past it, so the grammar returns nothing, and the row, which no reading before
+    // the grammar decides, is left to the ranks, which read it pairing at the full budget.
+    [Fact]
+    public void A_Product_Past_The_Coefficient_Bound_Leaves_The_Row_To_The_Ranks()
+    {
+        const long x = 938286716, b = 349843161;
+        EndCount Blocks(int k)
+        {
+            var h = new List<(string, long)>();
+            var jumps = new List<string>();
+            for (int j = 0; j < k; j++)
+            {
+                string pre = new('I', 2 * j), post = new('I', 2 * (k - 1 - j));
+                foreach (var (s, c) in new[] { ("XX", x), ("ZX", 2L), ("YX", b), ("ZZ", -1L) }) h.Add((pre + s + post, c));
+                jumps.Add(pre + "ZI" + post);
+            }
+            return new EndCount(W, 2 * k, h, jumps);
+        }
+        var two = Blocks(2).GrammarElement();
+        Assert.Equal("product", two!.Value.Kind);
+        Assert.Equal(x * x, two.Value.Element.Max(t => Math.Abs(t.Coefficient)));
+        Assert.True((BigInteger)x * x * x > EndCount.MaxCoefficient);
+        var three = Blocks(3);
+        Assert.Null(three.GrammarElement());
+        Assert.Equal(EndCount.Reading.PalindromeByRank, three.Verdict());
+    }
+
+    // A conditioned element neither its square nor the primes certify. Site 2 is undephased and carries only Z, so H splits into the
+    // sectors Z_2 = ±1: in the sector +1 the pair above (x² + b² = p1·p2), in the sector −1 the pair at x = 2, b = 1.
+    // Each sector's sum is certified by its square, p1·p2 and 5, but the conditioned element G = Π₊ ⊗ G₊ + Π₋ ⊗ G₋
+    // squares to Π₊·p1·p2 + Π₋·5, not a multiple of 1, and its determinant, a product of powers of the two sectors'
+    // squares, is divisible by both of ModP's primes, so Invertible cannot see that G is invertible and the grammar
+    // returns nothing. The row pairs, by the count, and Explanation names no element.
+    [Fact]
+    public void A_Conditioned_Element_Neither_Its_Square_Nor_The_Primes_Certify_Is_Not_Returned()
+    {
+        const long x = 938286716, b = 349843161, x2 = 2, b2 = 1;
+        long a = (x + x2) / 2, d = (x - x2) / 2, c = (b + b2) / 2, f = (b - b2) / 2;
+        var e = new EndCount(W, 3, new List<(string, long)>
+            { ("XXI", a), ("XXZ", d), ("YXI", c), ("YXZ", f), ("ZXI", 2), ("ZZI", -1) }, new[] { "ZII" });
+        Assert.Null(e.GrammarElement());
+        Assert.False(e.GrammarUnfinished);
+        Assert.Equal(EndCount.Reading.PalindromeByCount, e.Verdict());
+        Assert.Null(e.Explanation());
+        // 2G = (G₊ + G₋) ⊗ I + (G₊ − G₋) ⊗ Z on site 2, G± = −b±·XY + x±·YY
+        var g = new List<(string, long)> { ("XYI", -(b + b2)), ("YYI", x + x2), ("XYZ", -(b - b2)), ("YYZ", x - x2) };
+        var check = e.CheckElement(g);
+        Assert.True(check is { AllLit: true, CommutesWithH: true });
+        Assert.True(check.SquareScalar.IsZero);
+        Assert.False(e.Invertible(g));
+    }
+
+    // The grammar's clique walk is bounded. On the Heisenberg chain of five under Z light on sites 0 and 4, with the fields
+    // 3·X on site 1 and 7·Y on site 3, the lit span holds 256 strings and the far end nothing, so the sum stage finds
+    // no clique with a kernel and would walk every maximal one; the search stops at MaxGrammarNodes, and the grammar
+    // returns nothing and says it did not finish. The verdict decides the row before the grammar, by the count.
+    [Fact]
+    public void The_Grammar_Stops_At_Its_Node_Budget()
+    {
+        var h = Enumerable.Range(0, 4).SelectMany(i => "XYZ".Select(p => (Two(5, i, i + 1, p), 10L)))
+            .Concat(new[] { (One(5, 1, 'X'), 3L), (One(5, 3, 'Y'), 7L) }).ToList();
+        var e = new EndCount(W, 5, h, new[] { One(5, 0, 'Z'), One(5, 4, 'Z') });
+        Assert.Equal(256, e.LitStrings().Count);
+        Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
+        Assert.Null(e.GrammarElement());
+        Assert.True(e.GrammarUnfinished);
+    }
+
+    // A sector whose merged coefficients pass MaxCoefficient is not read, and the verdict does not throw. The ZZ chain of
+    // six at bonds 2^61 + 1 with the fields Y, X, Z of 3 on sites 0 to 2, a Z field of 2^61 + 1 on site 3 and X light on
+    // site 0: in the sector Z_2 = +1 the bond from site 2 to site 3 becomes a field on site 3 and joins the one already
+    // there, 2^62 + 2, past the ceiling. No reading before the grammar decides the row, and the ranks read it.
+    [Fact]
+    public void A_Sector_Past_The_Coefficient_Bound_Is_Not_Read()
+    {
+        long big = (1L << 61) + 1;
+        var h = Enumerable.Range(0, 5).Select(i => (Two(6, i, i + 1, 'Z'), big))
+            .Concat(new[] { (One(6, 0, 'Y'), 3L), (One(6, 1, 'X'), 3L), (One(6, 2, 'Z'), 3L), (One(6, 3, 'Z'), big) }).ToList();
+        var e = new EndCount(W, 6, h, new[] { One(6, 0, 'X') });
+        Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict(lift: false));
+        Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict());
+    }
+
+    // The verdict reads the grammar's element where every reading before it leaves the row to the ranks. The ZZ chain on
+    // six sites at bonds 10 with fields Y, X, Z of 3 on sites 0, 1, 2 and X light on site 0 (the rank row the twin
+    // PalindromeStringSpanWitness pins): its spans hold 2048 strings, past MaxLiftColumns, so nothing is lifted, both
+    // upper bounds read 40, and the ranks would read PalindromeByRank. The grammar builds a conditioned element,
+    // 100·ZIIIII + 9·YXZIII + 30·YZIIII, three pairwise anticommuting lit strings squaring to 10981 = 100² + 9² + 30².
+    // A second route holds it against the 64 × 64 matrices built from the 2 × 2 Pauli matrices
+    // (PauliStringTests.Dense), not through PauliString's algebra: W·W = 10981·1, [H, W] = 0 and {W, A} = 0 there,
+    // exactly (every entry a small integer, exact in a double), and the first coefficient moved by one breaks [H, W] = 0.
+    // With the lift switched off the grammar is not asked, and the ranks read the row.
+    [Fact]
+    public void The_Verdict_Reads_The_Grammar_Element_Where_The_Ranks_Would()
+    {
+        var h = Enumerable.Range(0, 5).Select(i => (Two(6, i, i + 1, 'Z'), 10L))
+            .Concat(new[] { (One(6, 0, 'Y'), 3L), (One(6, 1, 'X'), 3L), (One(6, 2, 'Z'), 3L) }).ToList();
+        string jump = One(6, 0, 'X');
+        var e = new EndCount(W, 6, h, new[] { jump });
+        Assert.Equal((40, 40), e.UpperCounts());
+        Assert.Equal((16, 0), e.LiftedLowerCounts());
+        Assert.Equal(EndCount.Reading.PalindromeByGrammar, e.Verdict());
+        Assert.Equal(EndCount.Reading.PalindromeByRank, e.Verdict(lift: false));
+        var g = e.GrammarElement()!.Value;
+        Assert.Equal("conditioned", g.Kind);
+        Assert.Equal(new[] { ("YXZIII", 9L), ("YZIIII", 30L), ("ZIIIII", 100L) }, g.Element.OrderBy(t => t.Letters).ToArray());
+        Assert.Equal(new BigInteger(10981), e.CheckElement(g.Element).SquareScalar);
+        Assert.True(EndCount.IsExact(EndCount.Reading.PalindromeByGrammar));
+        Assert.True(EndCount.IsPalindrome(EndCount.Reading.PalindromeByGrammar));
+
+        // the second route, on dense matrices
+        System.Numerics.Complex[,] Sum(IEnumerable<(string Letters, long C)> terms)
+        {
+            var m = new System.Numerics.Complex[64, 64];
+            foreach (var (letters, c) in terms)
+            {
+                var p = PauliStringTests.Dense(letters);
+                for (int i = 0; i < 64; i++) for (int j = 0; j < 64; j++) m[i, j] += c * p[i, j];
+            }
+            return m;
+        }
+        bool Equal(System.Numerics.Complex[,] a, System.Numerics.Complex[,] b, int sign, System.Numerics.Complex[,]? rhs = null)
+        {
+            for (int i = 0; i < 64; i++) for (int j = 0; j < 64; j++)
+                if (a[i, j] + sign * b[i, j] != (rhs is null ? 0 : rhs[i, j])) return false;
+            return true;
+        }
+        var wd = Sum(g.Element.Select(t => (t.Letters, t.Coefficient)));
+        var hd = Sum(h);
+        var ad = PauliStringTests.Dense(jump);
+        var ww = PauliStringTests.Mul(wd, wd);
+        Assert.True(Equal(ww, new System.Numerics.Complex[64, 64], 0, Sum(new[] { ("IIIIII", 10981L) })));
+        Assert.True(Equal(PauliStringTests.Mul(hd, wd), PauliStringTests.Mul(wd, hd), -1));
+        Assert.True(Equal(PauliStringTests.Mul(wd, ad), PauliStringTests.Mul(ad, wd), 1));
+        var moved = Sum(g.Element.Select((t, k) => (t.Letters, k == 0 ? t.Coefficient + 1 : t.Coefficient)));
+        Assert.False(Equal(PauliStringTests.Mul(hd, moved), PauliStringTests.Mul(moved, hd), -1));
     }
 
     // Invertible against matrices whose determinant is known: 1 + Z is singular (eigenvalues 2 and 0),

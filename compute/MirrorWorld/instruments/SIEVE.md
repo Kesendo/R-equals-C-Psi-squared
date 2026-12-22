@@ -117,7 +117,7 @@ A title line naming MAXN, four lines of legend, then for each cell its name with
 | F | the free chain, the stitch's reader for a cell whose flipping terms all flip translates of one set of sites | from its first length on, on the ring where no listed modulus divides N |
 | C | the stitch's no: a condition of Theorem 2 fails, at this length or on a run of sites that this chain or ring contains | exactly; with "broken for every N from", from there on |
 | P, B | the end count, palindromic or broken by one of its exact readings | at this length |
-| p, b | the end count's readings from ranks taken modulo primes | at this length, as evidence at most ([its page](ENDCOUNT.md#what-comes-out), readings 6 and 7) |
+| p, b | the end count's readings from ranks taken modulo primes | at this length, as evidence at most ([its page](ENDCOUNT.md#what-comes-out), readings 7 and 8) |
 
 E, S and F count as covered; among the other letters s, P and p count as palindromic and B, b and C as broken.
 

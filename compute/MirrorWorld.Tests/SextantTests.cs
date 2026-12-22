@@ -812,7 +812,7 @@ public class SextantTests
         Assert.Throws<ArgumentException>(() => new Sextant.Setting(2, new[] { (PauliString.Parse("XXX"), 1L) }, new[] { (0, X, 1L) }));
     }
 
-    // The end count's line speaks in words and names its reading after them, for each of the five exact readings the
+    // The end count's line speaks in words and names its reading after them, for each of the six exact readings the
     // sextant prints (the element in its form for a far end of one dimension; its other form, for a far end the bounds
     // leave larger, none of these settings reaches), compared as whole strings: the X + Y + Z pair of instruments/SEXTANT.md (fewer eigenvectors at
     // -c than at 0), ZZ + IX with Z watched on site 0 and X on site 1, the X listed first and an idle X on site 0 before
@@ -823,7 +823,10 @@ public class SextantTests
     // second printed with signs and magnitudes) and -3XY - 2X with site 0 unwatched (the far end counted exactly at the
     // near end's upper bound;
     // with Z on site 0 counted as well, as a list that kept the idle jump would hand it to EndCount, the same H reads
-    // BrokenByCount instead).
+    // BrokenByCount instead), and the ZZ chain of six with fields Y, X, Z on sites 0 to 2 and X light on site 0, whose spans
+    // the lift does not reach and whose element the grammar builds (EndCountTests holds it on dense matrices), and a row
+    // on six sites whose grammar element squares to no multiple of the identity and is certified by its rank: in the
+    // sectors of site 2 it is −3·XY + 4·YY and −XY + 2·YY, squaring to 25 and 5.
     [Fact]
     public void The_End_Count_Speaks_In_Words_And_Names_Its_Reading()
     {
@@ -855,6 +858,14 @@ public class SextantTests
             (Sextant.Setting.Chain(2, new[] { ("XY", -3L), ("X", -2L) }, new[] { (0, Z, 0L), (1, Z, 3L) }),
              Sextant.Palindrome.Witnessed,
              "F158, the end count: L has at least as many independent eigenvectors at -c, found and checked exactly, as an upper bound on their number at 0, and never more at -c than at 0 (F158's Lemma 3), so the two numbers are equal and by F158 the eigenspace at -c contains an invertible operator W, which commutes with H and anticommutes with every jump at a nonzero rate, and rho -> W·rho carries L to -L^dagger - c (PalindromeByCount; c = 6" + Outside),
+            (Sextant.Setting.Chain(6, new[] { ("ZZ", 10L), ("YIIIII", 3L), ("IXIIII", 3L), ("IIZIII", 3L) },
+                 new[] { (0, X, 1L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: the operator W = 100ZIIIII + 9YXZIII + 30YZIIII, built by the anticommuting-sum grammar (a conditioned element) and checked exactly, commutes with H, anticommutes with every jump at a nonzero rate and is invertible (W·W = 10981·I), so rho -> W·rho carries L to -L^dagger - c (PalindromeByGrammar; c = 2" + Outside),
+            (Sextant.Setting.Chain(6, new[] { ("XXIIII", 3L), ("XXZIII", 1L), ("YXIIII", 2L), ("YXZIII", 1L), ("ZXIIII", 2L), ("ZZIIII", -1L) },
+                 new[] { (0, Z, 1L) }),
+             Sextant.Palindrome.Witnessed,
+             "F158, the end count: the operator W = -2XYIIII - XYZIII + 3YYIIII + YYZIII, built by the anticommuting-sum grammar (a product element) and checked exactly, commutes with H, anticommutes with every jump at a nonzero rate and is invertible (its matrix of full rank modulo a prime), so rho -> W·rho carries L to -L^dagger - c (PalindromeByGrammar; c = 2" + Outside),
         };
         foreach (var (setting, kind, detail) in cases)
         {

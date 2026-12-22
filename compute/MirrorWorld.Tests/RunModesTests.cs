@@ -179,11 +179,13 @@ public class RunModesTests
     }
 
     // endcount read, the end count's door. Per line the jumps as strings with c, the sizes of the two spans, the two
-    // ends' bounds and the reading, then for three readings their certificate: the Heisenberg chain of three under Z
+    // ends' bounds and the reading, then for four readings their certificate: the Heisenberg chain of three under Z
     // light, near = far = 4 (F158 (f2): N + 1) with the colourings XXX and YYY; a field along Z, broken by the odd word
     // on ZI, and on site 1 alone, by the word on IZ; the pair under X, Y and Z light, no lit string at all; the path of
     // three sites with Z light in the middle, equal bonds and the fields X on site 0 and Y on site 2 at one magnitude,
-    // its lifted far element W. A word on the eleventh of twelve jumps names that jump, not the second followed by a
+    // its lifted far element W; the ZZ chain of six with fields Y, X, Z on sites 0 to 2 and X light on site 0, whose
+    // spans the lift does not reach, the grammar's element W, and a row on six sites whose grammar element squares to no
+    // multiple of the identity, certified by its rank. A word on the eleventh of twelve jumps names that jump, not the second followed by a
     // digit; a jump string at rate zero is no jump (with it the pair would read the word on XX); no Hamiltonian under Z
     // light on four sites has sixteen colourings, eight printed. Where the sextant answers through the end count it
     // names the same reading, here the colouring IZ with site 0 unwatched. A jump kind other than a Pauli letter, at
@@ -204,6 +206,10 @@ public class RunModesTests
             RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1", "1/1/1,1/1/1", "X+Y+Z").Out);
         Assert.EndsWith("PalindromeByElement (exact)\n  far element: W = IXI + YXX + YYX + IYI + XYY - ZYZ - ZXZ + XXY, W·W = 8·I\n",
             RunProgram("endcount", "read", "3", "XX:1,YY:1,ZZ:1,XII:1,IIY:1", "0,1,0", "Z").Out);
+        Assert.EndsWith("; PalindromeByGrammar (exact)\n  grammar element (conditioned): W = 100ZIIIII + 9YXZIII + 30YZIIII, W·W = 10981·I\n",
+            RunProgram("endcount", "read", "6", "ZZ:10,YIIIII:3,IXIIII:3,IIZIII:3", "1,0,0,0,0,0", "X").Out);
+        Assert.EndsWith("; PalindromeByGrammar (exact)\n  grammar element (product): W = -2XYIIII - XYZIII + 3YYIIII + YYZIII, invertible by full rank modulo a prime\n",
+            RunProgram("endcount", "read", "6", "XXIIII:3,XXZIII:1,YXIIII:2,YXZIII:1,ZXIIII:2,ZZIIII:-1", "1,0,0,0,0,0", "Z").Out);
         Assert.EndsWith("  odd word: Tr(H·IZ) = -20\n", RunProgram("endcount", "read", "2", "XX:1,YY:1,ZZ:1,IZ:-5", "1,1", "Z").Out);
         Assert.EndsWith("  odd word: Tr(H·IIIIIX) = -320\n",
             RunProgram("endcount", "read", "6", "XX:1,YY:1,ZZ:1,IIIIIX:-5", "1/1,1/1,1/1,1/1,1/1,1/1", "X+Z").Out);

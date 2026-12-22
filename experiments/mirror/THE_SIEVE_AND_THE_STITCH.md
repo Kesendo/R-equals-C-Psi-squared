@@ -124,7 +124,7 @@ the smallest ring the cell fits on:
 | F | the free chain | from its first length on (on the ring, where no listed modulus divides N) |
 | C | the stitch's no: a condition of Theorem 2 fails | exact; with "broken for every N from" it holds from there on |
 | P / B | F158's count, palindromic / broken, exact | at this length |
-| p / b | F158's count by its ranks: none of its exact readings applied | at this length, as evidence at most ([the end count's page](../../compute/MirrorWorld/instruments/ENDCOUNT.md#what-comes-out), readings 6 and 7) |
+| p / b | F158's count by its ranks: none of its exact readings applied | at this length, as evidence at most ([the end count's page](../../compute/MirrorWorld/instruments/ENDCOUNT.md#what-comes-out), readings 7 and 8) |
 
 E, S and F count as covered. Among the uncovered letters s, P and p count as palindromic, and B, b and C as broken.
 The suffix ", theodolite" says that the Theodolite's reading exists for the cell, "free from n" gives the free chain's

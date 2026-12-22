@@ -774,7 +774,9 @@ public sealed class PalindromeStringSpanWitness : IInspectable
                          $"to hold, a span past {MaxLiftColumns} strings), and both primes of the upper bounds can read a bound too " +
                          "large; there the verdict is a rank reading, and exhibiting an element is a separate " +
                          "construction, done for the census in simulations/anticommuting_sum_census.py and in " +
-                         "compute/MirrorWorld/EndCount.cs's CheckElement. A lifted far vector whose square is not a " +
+                         "compute/MirrorWorld/EndCount.cs, whose verdict reads the element its grammar builds " +
+                         "(GrammarElement, PalindromeByGrammar) on some rows this witness leaves to the ranks, among them " +
+                         "the ZZ chain of six with fields Y, X, Z on sites 0 to 2 and X light on site 0 that this witness's tests pin. A lifted far vector whose square is not a " +
                          "multiple of 1 is not thereby singular, and an invertible combination of lifted vectors is " +
                          "not looked for: the element read is a lifted vector squaring to a nonzero multiple of 1. " +
                          "Nor jumps that are not Pauli " +
