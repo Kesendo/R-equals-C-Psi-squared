@@ -91,5 +91,5 @@ Homogeneity says what any answer has to respect, as [ON_HOW_GAMMA_BECAME_THE_TIC
 - [OPERATOR_PAIR_FLOW_ATLAS](../experiments/spectral/OPERATOR_PAIR_FLOW_ATLAS.md), [THE_SODIUM_NUCLEUS_TWO_MIRRORS](../experiments/nmr/THE_SODIUM_NUCLEUS_TWO_MIRRORS.md) and [OPEN_THREAD_GAMMA0_INFORMATION](../review/OPEN_THREAD_GAMMA0_INFORMATION.md): the poles of a read's transform, a line that does not mark its exceptional point, and the resolvent as a transfer-function-like object.
 - [THE_ONE_SQUARE](THE_ONE_SQUARE.md) and [THE_GREY_GLASS](THE_GREY_GLASS.md): the letter cube, the budget along a run, the kernel on the diagonal and the grey room.
 - [ON_WHOSE_TIME_THE_CLOCK_KEEPS](../reflections/ON_WHOSE_TIME_THE_CLOCK_KEEPS.md), [ON_HOW_GAMMA_BECAME_THE_TICK](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md): the readings of γ₀ as the tick, of t as derived from it, and of the two clocks.
-- [ON_THE_LONGEST_NIGHT](../reflections/ON_THE_LONGEST_NIGHT.md): the limit that leaves e^{0·t}, told as a story of two posts in one lake.
+- [ON_THE_LONGEST_NIGHT](../reflections/ON_THE_LONGEST_NIGHT.md): the limit that leaves e^{0·t} and the read that is e^{0·t} from the start, told as a story of two posts in one lake.
 - `compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs`, arcs `mirrorworld_owns_no_time` and `noise_origin_after_candidate_two`.
