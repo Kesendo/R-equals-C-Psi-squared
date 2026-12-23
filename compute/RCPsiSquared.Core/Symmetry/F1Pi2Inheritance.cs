@@ -12,9 +12,9 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>The "+L" and "−L" form a Z₂ inversion in the Liouvillian operator algebra;
 /// applying Π once gives <c>−L − 2σ·I</c>, applying it twice closes back to <c>+L</c>.
-/// That two-step closure is the F1 palindrome reading: Π is involutive on the
-/// algebra modulo the constant shift <c>2σ·I</c>, where the "2" is the qubit
-/// dimension.</para>
+/// That two-step closure is the F1 palindrome reading: one step turns the sign of L
+/// up to the constant shift <c>2σ·I</c>, where the "2" is the qubit dimension, and
+/// the second step undoes the first. Π itself has order four (F38).</para>
 ///
 /// <para><b>Z₄ memory-loop reading</b>: F1 is Layer 1 of the Pi2I4MemoryLoop ladder
 /// (per <see cref="Pi2I4MemoryLoopClaim"/>'s own docstring). The "−1" in "−L" is
