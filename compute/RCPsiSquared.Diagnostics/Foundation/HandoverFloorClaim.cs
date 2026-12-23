@@ -148,7 +148,7 @@ public sealed class HandoverFloorClaim : Claim
                          "fits just above 1, fixed-1/N just below, bracketing it; no finite-N crossing); no clean closed form (phi a " +
                          "1.6e-3 N=4-only accident in the gamma->0 regime). The " +
                          "band edge stays at 2*gamma for ALL Delta - model-independent, since |vac><magnon| is an eigenoperator of " +
-                         "[H,.] (the ZZ shifts only Im); F50's 2N count breaks for Delta!=1 but the FLOOR persists.");
+                         "[H,.] (the ZZ shifts only Im); F50's 2N count need not hold at Delta!=1 but the FLOOR does.");
             yield return new InspectableNode("cross-topology: the ring Delta-axis humps, it does NOT descend like the chain",
                 summary: "RING Delta*(N) RESOLVED 2026-06-14 (simulations/ring_xxz_delta_star_descent.py, " +
                          "self-validating; same gamma->0 reduction, one wrap bond added): the periodic ring is " +

@@ -2288,7 +2288,11 @@ public static class OpenArcsRegistry
                 "a low-N threshold and not to this arc. Gate: simulations/mixed02_block_threshold.py; write-up: " +
                 "PROOF_CHAIN_GAP_DOMINANCE section 4. OTHER known N=3 specials, scattered, NOT " +
                 "yet collected: Q*(N) closed form clean only at N=2,3 (the clean 2x2 EP, lambda^2+4g*lambda+cJ^2); star N=3 = " +
-                "the path P_3 (so 'star-3' is really a chain); and others to be gathered. SIBLING N=4 (2,2) HALF-FILLING " +
+                "the path P_3 (so 'star-3' is really a chain); F33's rate ladder; F69's irreducible sextic (the GHZ+W slice); the 14 of 36 " +
+                "two-term bonds whose palindrome holds at N=2 and breaks from N=3 on (hypotheses/THE_BOOT_SCRIPT.md); the 12 distinct rates of " +
+                "hypotheses/NESTED_MIRROR_STRUCTURE.md; w_M = 3/4 on the chain (experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md); the " +
+                "triangle's two operators beyond F50's 2N (docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md says why there); and others to be gathered. " +
+                "SIBLING N=4 (2,2) HALF-FILLING " +
                 "specials (from the second-clock regime map, SecondClockRegimeClaim / second_clock_regime_axis.py): the 4/N " +
                 "ceiling ladder hits 1 exactly at N=4, vacating the sub-floor region to the (2,2) two-excitation sector, where " +
                 "K_4 = 2-2/sqrt(3) (a structural ceiling, complete-4) and ring-4 = 1 co-occupies the floor (GRADUAL, the only " +
@@ -2446,7 +2450,7 @@ public static class OpenArcsRegistry
                 "mode's light content <n_XY> crossing 1 = the Absorption-Theorem band-edge floor 2*gamma. (1) THE FLOOR is exact and " +
                 "model-independent: the bright single-magnon band-edge coherence sits at rate = 2*gamma (<n_XY> = 1) for ALL " +
                 "Delta, because |vac><magnon| is an eigenoperator of [H_XXZ,.] (lambda = -2g + i*E_k; the ZZ shifts only the " +
-                "frequency E_k, not Re) - so F50's 2N COUNT breaks for Delta!=1 but the FLOOR persists, and the Absorption " +
+                "frequency E_k, not Re) - so F50's 2N COUNT need not hold at Delta!=1 but the FLOOR does, and the Absorption " +
                 "Theorem rate/2g == Sum_k k*w_k holds bit-exact in XXZ for both modes. (2) at Delta* the slowest mode's light content " +
                 "= 1.00000 (the Lebensader rate crosses the floor), reproducing Delta*(4)=1.618 (near phi at Q=20), Delta*(5)=1.525. (3) it is " +
                 "a LEVEL CROSSING, NOT an EP: the frozen Lebensader (|Im|~1e-15) meets the oscillating band edge (|Im|~9), two " +
@@ -5045,7 +5049,7 @@ public static class OpenArcsRegistry
                 "distance-1 content: the four blocks, plus, measured here and not previously noted in this " +
                 "corner, the total-spin ladder S^-P_m, which commutes with H and is built from distance-1 " +
                 "coherences alone, so L(S^-P_m) = -2*gamma*S^-P_m at residual EXACTLY 0 (gamma = 0.05 and 0.9, " +
-                "N = 3,4,5). On the chain the line holds 6N-4 eigenvalues: 4N from the blocks, 2(N-2) from the " +
+                "N = 3,4,5). On the chain, from N = 3 on and at the couplings sampled, the line holds 6N-4 eigenvalues: 4N from the blocks, 2(N-2) from the " +
                 "ladder, and the oscillating ones are the blocks' 4(N-1) alone. MIXED content averaging to 1: " +
                 "the repo's {0,2}-coherence, histogram {0: 1/2, 2: 1/2} at N=2,3 (from N=4 the split tilts toward 2 and " +
                 "the coalescer leaves the line by its excess light, resolved 2026-09-05 in the arc " +
@@ -5056,12 +5060,14 @@ public static class OpenArcsRegistry
                 "interpretive round (Pauli convention H = J*sum(XX+YY+ZZ); to reach the J/2 convention halve " +
                 "J and recompute, do NOT halve the frequency, because gamma does not scale with J: " +
                 "sqrt((2*sqrt2*J)^2-(2g)^2)/2 = 1.413329 but the J/2-convention value is 1.410674, which is " +
-                "the value PROOF_CHAIN_GAP_DOMINANCE section 4 carries to five places as 1.41067): the mixed modes appear only " +
+                "the value PROOF_CHAIN_GAP_DOMINANCE section 4 carries to five places as 1.41067): on the chain, off the exceptional " +
+                "set of the real modes below, the mixed modes appear only " +
                 "while the {0,2} two-level block CLOSES, which " +
                 "needs the (1,1) sector's coherences to be n_diff = 2 throughout. Heisenberg has them at N=2 " +
                 "only, 2 modes at |Im| = 3.998750 = sqrt((4J)^2 - (2*gamma)^2); XY has them at N=2 AND N=3, " +
-                "the N=3 pair being 4 modes at 2.826659 = sqrt((2*sqrt(2)*J)^2 - (2*gamma)^2); neither model " +
-                "has any at N >= 4. So the ZZ term costs exactly one rung: what the XY chain shows at N=3, " +
+                "the N=3 pair being 4 modes at 2.826659 = sqrt((2*sqrt(2)*J)^2 - (2*gamma)^2); neither chain " +
+                "has any at N >= 4 (the ring of four does, at gamma = 0.05: 8 for Heisenberg at the N=2 frequency, and 10 for XY, " +
+                "8 at that frequency and 2 at 5.65597). So the ZZ term costs exactly one rung: what the XY chain shows at N=3, " +
                 "Heisenberg shows at N=2, for the reason PROOF_CHAIN_GAP_DOMINANCE section 4 already gives. " +
                 "THAT PROOF FILES IT WRONG and it is the same word-error this arc is about: it calls its own " +
                 "case 'one more entry in the chain's list of N = 3 accidents' and parks it in the " +
@@ -9733,8 +9739,7 @@ public static class OpenArcsRegistry
                 "Theorem 1 requires, and the (0,1) band edge's exact -2*gamma is attributed to F50 " +
                 "when, AT UNIFORM gamma, it follows from Theorem 1 given that H conserves " +
                 "excitation number and the block is therefore L-invariant (F50 supplies the " +
-                "multiplicity at that value, and its own entry records a gap in the upper-bound " +
-                "proof; PROOF_STRUCTURAL_CEILING.md already derives that edge without needing " +
+                "multiplicity at that value; PROOF_STRUCTURAL_CEILING.md already derives that edge without needing " +
                 "number conservation as the premise, reading it as an ad_H-eigenblock inside the " +
                 "(0,1) sector where every coherence has hamming 1). Both sit in the whole sector at " +
                 "Re = -2*gamma class that the 2026-08-20 ledger entry parked in " +

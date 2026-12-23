@@ -122,15 +122,15 @@ The [lens exit](../dynamics/CONCENTRATOR_GEOMETRY.md) is the approach to the w=1
 |---------------|-------------------|---------------|-----------|
 | \|0⟩⊗N | 1 | (0,0) | Trivially at attractor |
 | \|1⟩⊗N | 1 | (5,5) | Trivially at attractor |
-| Neel \|01010⟩ | 1 | (w,w) diagonal only | Single-sector, at attractor |
-| W_N | 1 | (1,1) | Lens exit (SE sector) |
+| Neel \|01010⟩ | 1 | (2,2) | Single sector, relaxes to its w = 2 attractor |
+| W_N | 1 | (1,1) | SE sector, at rate 4γ |
 | GHZ | 4 | (0,0), (0,5), (5,0), (5,5) | Cusp exit (multi-sector) |
 | Bell+(2,3)\|0⟩ | 4 | (0,0), (0,2), (2,0), (2,2) | Cusp exit |
 | \|+⟩⊗N | 36 | All | Populates every sector |
 
-Product states and W states are already "pre-sorted" into a single sector and reach their attractor without drama. Multi-sector states (GHZ, Bell+, |+⟩⊗N) exhibit cusp-like dynamics as coherences between sectors decay at rates proportional to the sector separation.
+Basis states and W states are already "pre-sorted" into a single sector and reach their attractor without drama. Multi-sector states (GHZ, Bell+, |+⟩⊗N) exhibit cusp-like dynamics as coherences between sectors w and w′ decay at 2γ·|w − w′| or faster.
 
-The off-diagonal sectors (w ≠ w') carry the coherences between excitation sectors. These always decay, and the Absorption Theorem sets the scale: a coherence at Hamming distance m decays at 2γm, so the sector's SLOWEST rate is 2γ·|w − w'|. Adjacent sectors (|w − w'| = 1) are the slowest, floored at 2γ = 0.200 for uniform γ = 0.1 at N=5; the fully separated sector (|w − w'| = N) is a single coherence at distance N and sits at 2γN = 1.000. Only the two end sectors (0,1) and (N−1,N) are flat at their floor. The interior ones spread above it: measured at N=5, γ = 0.1, the (1,2) sector runs 0.200 to 0.600 and (2,3) runs 0.200 to 1.000.
+The off-diagonal sectors (w ≠ w') carry the coherences between excitation sectors. These always decay, and the Absorption Theorem sets the scale: a coherence at Hamming distance m decays at 2γm, so the sector's SLOWEST rate is 2γ·|w − w'|. Adjacent sectors (|w − w'| = 1) are the slowest, floored at 2γ = 0.200 for uniform γ = 0.1 at N=5; the fully separated sector (|w − w'| = N) is a single coherence at distance N and sits at 2γN = 1.000. Among adjacent sectors, only the two at the ends, (0,1) and (N−1,N), are flat at their floor. The interior ones spread above it: measured at N=5, γ = 0.1, the (1,2) sector runs 0.200 to 0.600 and (2,3) runs 0.200 to 1.000.
 
 ---
 
@@ -156,9 +156,9 @@ The off-diagonal sectors (w ≠ w') carry the coherences between excitation sect
 
 **Universal across connected topologies: exactly N+1 = 6 stationary states.** The four surveyed above are all connected, and the number of exits does not depend on which connected topology it is. It does depend on connectivity, which this census does not vary: by F4's component factorisation Π_c (|c| + 1), a disconnected N = 5 graph has 12 stationary states when it splits 2 + 3 and 32 when it has no bonds at all, against the 6 tabulated above ([F4 kernel dimension by components](../../docs/proofs/PROOF_F4_KERNEL_DIMENSION_BY_COMPONENTS.md); those two are formula values, not measurements of this survey).
 
-**Topology-dependent: the degeneracy structure.** Higher symmetry (complete graph has S_N permutation group) produces higher degeneracies and fewer distinct eigenvalues. This means the transient dynamics (approach to equilibrium) depends strongly on topology, even though the set of attractors is the same across connected topologies.
+**Topology-dependent: the degeneracy structure.** The transient dynamics (approach to equilibrium) depends strongly on topology, even though the set of attractors is the same across connected topologies.
 
-The chain has the fewest degeneracies (488 distinct out of 1024) and the richest transient structure. The complete graph is maximally degenerate (100 distinct, max degeneracy 54) and has the simplest transient.
+Of the four, the chain has the fewest degeneracies (488 distinct out of 1024) and the richest transient structure. The complete graph is the most degenerate (100 distinct, max degeneracy 54) and has the simplest transient.
 
 ---
 

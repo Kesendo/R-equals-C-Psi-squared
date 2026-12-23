@@ -10,7 +10,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///   K_death / K_fold ~ 62          ratio to CΨ = 1/4 crossing dose
 ///                                  (K_fold = 0.03735 from F25; 2.3 was K_death
 ///                                   itself, i.e. K_fold taken as 1)
-///   Immortal modes = N + 1         zero-absorption-rate modes (pure {I, Z} content)
+///   Immortal modes = N + 1         zero-absorption-rate modes on a connected graph (pure {I, Z} content)
 /// </code>
 ///
 /// <para>F55 is the structural absorption-dose result for a Heisenberg chain
@@ -32,8 +32,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// value where the 2γ regime exists, not a value at every Q.</para>
 ///
 /// <para>The N+1 immortal modes have ⟨n_XY⟩ = 0 (purely {I, Z} Pauli content,
-/// invisible to the Z-dephasing dissipator). Complete absorption is therefore
-/// impossible while the F1 palindrome holds: the cavity always retains light.</para>
+/// invisible to the Z-dephasing dissipator) and commute with H. Complete absorption
+/// is impossible: the Liouvillian always has a kernel. What the cavity retains is lens
+/// content, never light.</para>
 ///
 /// <para>Pi2-Foundation anchor:</para>
 /// <list type="bullet">
@@ -97,8 +98,8 @@ public sealed class F55UniversalAbsorptionDosePi2Inheritance : Claim, IZ2AxisCla
     /// from F25's closed form. Pinned in Symphony's chain-collapse lens too.</summary>
     public const double KFold = 0.03735;
 
-    /// <summary>Number of immortal (zero-absorption-rate) modes: N + 1. These
-    /// are the purely-{I, Z} Pauli operators that commute with Z-dephasing.</summary>
+    /// <summary>Number of immortal (zero-absorption-rate) modes on a connected graph:
+    /// N + 1, the purely-{I, Z} operators that commute with H.</summary>
     public int ImmortalModeCount(int N)
     {
         if (N < 1) throw new ArgumentOutOfRangeException(nameof(N), N, "F55 requires N ≥ 1.");
@@ -147,20 +148,20 @@ public sealed class F55UniversalAbsorptionDosePi2Inheritance : Claim, IZ2AxisCla
         "F55 absorption dose K_death as Pi2-Foundation a_0 + F50 inheritance (where the 2γ regime exists)";
 
     public override string Summary =>
-        $"K_death = ln(10) ≈ {KDeath:F4} (99% absorption) where rate_min = 2γ, i.e. above the D6 coupling threshold Q*_gap(N); immortal modes = N+1; cavity always retains light ({Tier.Label()})";
+        $"K_death = ln(10) ≈ {KDeath:F4} (99% absorption) where rate_min = 2γ, i.e. above the D6 coupling threshold Q*_gap(N); immortal modes = N+1 on a connected graph; the Liouvillian always has a kernel ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
         get
         {
             yield return new InspectableNode("F55 closed form",
-                summary: $"K_death = ln(10) ≈ {KDeath:F6}; absorption time t = ln(10)/γ; derivation: 99% absorption ⇒ e^{{-rate_min·t}} = 0.01 ⇒ rate_min·t = ln(100); F50: rate_min = 2γ ⇒ γ·t = ln(10)");
+                summary: $"K_death = ln(10) ≈ {KDeath:F6}; absorption time t = ln(10)/γ; derivation: 99% absorption ⇒ e^{{-rate_min·t}} = 0.01 ⇒ rate_min·t = ln(100); rate_min = 2γ above the D6 coupling threshold Q*_gap(N) ⇒ γ·t = ln(10)");
             yield return InspectableNode.RealScalar("RateMinCoefficient (= a_0 = 2 via F50)", RateMinCoefficient);
             yield return InspectableNode.RealScalar("KDeath (= ln(10))", KDeath);
             yield return new InspectableNode("F50 inheritance",
                 summary: $"F55's rate_min sits at F50's weight-1 eigenvalue position (existence; minimality is D6, above Q*_gap(N)); F50.DecayRateFactor (= {F50.DecayRateFactor}) is the same '2' as F55's RateMinCoefficient");
             yield return new InspectableNode("immortal modes",
-                summary: "N+1 modes have rate = 0 (purely {I, Z} Pauli content, invisible to Z-dephasing); complete absorption impossible while F1 palindrome holds; the cavity always retains light");
+                summary: "on a connected graph N+1 modes have rate = 0 (purely {I, Z} Pauli content, invisible to Z-dephasing, and commuting with H); complete absorption is impossible, since the Liouvillian always has a kernel");
             yield return new InspectableNode("verified at γ=0.05",
                 summary: $"AbsorptionTime(0.05) = {AbsorptionTime(0.05):G6}; rate_min·t = {RateMinCoefficient * 0.05 * AbsorptionTime(0.05):G6} (= ln(100) = {Math.Log(100):G6})");
             yield return new InspectableNode("topology universality (where the 2γ regime exists)",

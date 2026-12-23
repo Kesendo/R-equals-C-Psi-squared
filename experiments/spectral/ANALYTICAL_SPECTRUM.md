@@ -156,8 +156,8 @@ The (0,1) block carries N-1 nonzero frequencies. The full Liouvillian has
 up to 4^N eigenvalues distributed across sectors w=0, w=1, ..., w=N.
 This formula covers only that one block, which sits inside w=1.
 
-- **w=0 sector:** All {I,Z} operators. Stationary (rate=0, freq=0).
-  Not oscillating.
+- **w=0 sector:** the {I,Z} operators. Those that commute with H are stationary
+  (rate=0, freq=0), a space of N+1 dimensions out of 2^N.
 - **Coherences at Hamming distance 2, 3, ...:** higher decay rates (4γ, 6γ, ...).
   Their frequencies are determined by multi-magnon excitations, which
   are NOT simple cosine bands for the Heisenberg model (magnon-magnon

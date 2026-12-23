@@ -13,11 +13,10 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 ///         F50's formula.</item>
 /// </list>
 ///
-/// <para>Tier consistency: F50 is Tier 1 proven (lower + upper bound via SWAP
-/// invariance, triangle inequality, and adjacent-transposition generation of
-/// S_N); numerically verified N=2..7 in
-/// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c>. Topology-universal for
-/// isotropic Heisenberg (chain, star, ring, complete, tree).</para>
+/// <para>Tier consistency: F50 is Tier 1 derived, at least 2N by the SWAP-invariant
+/// sums (<c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c>) and at most 2N by
+/// <c>docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md</c>, on every connected graph with equal
+/// isotropic Heisenberg bonds but the triangle, which has 8.</para>
 ///
 /// <para>Requires: <see cref="Pi2DyadicLadderRegistration.RegisterPi2DyadicLadder"/>.</para></summary>
 public static class F50WeightOneDegeneracyPi2InheritanceRegistration

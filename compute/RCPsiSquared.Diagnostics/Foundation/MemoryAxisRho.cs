@@ -8,9 +8,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The trio's reading of an arbitrary density matrix ρ. Decomposes ρ first
 /// along the polynomial's two solutions (d=0 axis = static, d=2 axis = dynamic) via
-/// <see cref="DZeroDecomposition"/>, then within the dynamic part along the Π²-axis
-/// (Π²-even = residual non-static, Π²-odd = M_anti-related, where dynamics generators
-/// live) via <see cref="Pi2Projection.Split"/>. The result answers the natural question
+/// <see cref="DZeroDecomposition"/>, then within the dynamic part by the sign
+/// Π² gives each Pauli word (for Z dephasing even or odd in the number of its Y and Z
+/// letters) via <see cref="Pi2Projection.Split"/>. The result answers the natural question
 /// the trio raises on a state: "how much of this state is static (sitting on the d=0
 /// axis), how much is memory (on the d=2 axis), and where on the memory axis does it
 /// sit?"
@@ -21,13 +21,15 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>Limit cases:
 /// <list type="bullet">
 ///   <item>ρ = I/d (maximally mixed): entirely static; <c>StaticFraction = 1</c>.</item>
-///   <item>ρ in a single sector P_n: entirely static (kernel of L); <c>StaticFraction = 1</c>.</item>
-///   <item>Pure |0…0⟩ (computational basis vacuum): mixture of static (sector P_0)
-///         + memory (off-diagonal content); both fractions positive.</item>
+///   <item>ρ = P_n/C(N, n), one sector evenly filled: entirely static (kernel of L); <c>StaticFraction = 1</c>.</item>
+///   <item>Pure |0…0⟩ (computational basis vacuum): the projector of its own
+///         one-dimensional sector P_0, so entirely static.</item>
+///   <item>Polarity state such as |+−+⟩: static (its weight in each sector) + memory
+///         (everything else it holds); both fractions positive.</item>
 /// </list></para>
 ///
 /// <para>Companion to <see cref="MemoryAxisChain"/>: the Chain version walks the trio
-/// at the operator level (Π eigenspaces, F80 spectrum); this Rho version walks the trio
+/// at the operator level (Π and Π² eigenspaces, F80 spectrum); this Rho version walks the trio
 /// at the state level. Same trio, two views.</para>
 /// </summary>
 public sealed record MemoryAxisRhoResult(
@@ -54,17 +56,18 @@ public sealed record MemoryAxisRhoResult(
     public double MemoryFraction =>
         TotalNormSquared > 0 ? MemoryNormSquared / TotalNormSquared : 0;
 
-    /// <summary>Within the memory part (ρ_d2), the Π²-odd fraction. This is the
-    /// M_anti-related content where the unitary commutator of any Π²-odd Hamiltonian
-    /// component lives (F81). 1.0 means all dynamics is from Π²-odd sources; 0 means
-    /// the dynamic content is purely Π²-even (richer F80-out-of-scope cluster).</summary>
+    /// <summary>Within the memory part (ρ_d2), the Π²-odd fraction: the share of its norm²
+    /// in Pauli words whose sign Π² turns (for Z dephasing, words with an odd number of Y
+    /// and Z letters). 1.0 means the memory part holds only such words, 0 means none. It
+    /// reads the state, not the Hamiltonian: F81's M_anti, the commutator of H's Π²-odd
+    /// part, acts on operators and is not a part of ρ.</summary>
     public double Pi2OddFractionWithinMemory =>
         MemoryNormSquared > 0 ? MemoryPi2OddNormSquared / MemoryNormSquared : 0;
 }
 
 /// <summary>Decompose ρ into the trio's three structural components: static (d=0 axis),
-/// memory Π²-even (d=2 axis, Π²-fixed), memory Π²-odd (d=2 axis, Π²-anti-fixed,
-/// M_anti-related). All decompositions use existing primitives: DZeroDecomposition for
+/// memory Π²-even (d=2 axis, Π²-fixed), memory Π²-odd (d=2 axis, its sign
+/// turned by Π²). All decompositions use existing primitives: DZeroDecomposition for
 /// the static/memory split, Pi2Projection.Split for the Π²-axis split, so the result
 /// is the trio's framing applied to existing infrastructure, not new physics.</summary>
 public static class MemoryAxisRho

@@ -1,14 +1,16 @@
 """
-Verification of the complete proof: dim(ker([H,·]|_{w=1})) = 2N
-================================================================
-Five independent checks for the triangle inequality / SWAP-invariance argument
-in docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, Step 5.
+The weight-1 kernel of the chain against the sums T_c: dim(ker([H,·]|_{w=1})) = 2N
+==================================================================================
+Reads the operators of XY-weight 1 that commute with the Heisenberg chain from singular
+values, N = 2 to 7, and compares them with the 2N sums of
+docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, Steps 2 to 4. That nothing else commutes on any
+connected graph with equal bonds but the triangle is docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md.
 
-V1: Each individual SWAP fixes each kernel vector
-V2: Triangle inequality saturation for kernel vectors (and non-saturation for non-kernel)
-V3: No additional SWAP-invariant vectors beyond the 2N kernel vectors
-V4: Orbit transitivity under nearest-neighbor SWAPs
-V5: Analytical T_c basis spans the same subspace as numerical eigenvectors
+V1: The kernel has dimension 2N, and each individual SWAP fixes each kernel vector
+V2: The vectors that every SWAP fixes are 2N in number
+V3: Orbit transitivity under nearest-neighbor SWAPs
+V4: The T_c span the kernel, and for N = 2 to 6 the Liouvillian's stored eigenvectors
+    at -2γ, which have no part at another weight
 
 Output: simulations/results/verify_proof_weight1.txt
 """
@@ -191,12 +193,19 @@ def load_eigvec_csv(N, w1_labels, label_to_idx):
     n_eig = len(data)
     n_w1 = len(w1_labels)
     eig_vecs = np.zeros((n_eig, n_w1), dtype=complex)
+    elsewhere = 0.0  # the largest coefficient at a weight other than 1
     for ei, pauli_dict in data.items():
         for label, coeff in pauli_dict.items():
             if label in label_to_idx:
                 eig_vecs[ei, label_to_idx[label]] = coeff
+            else:
+                elsewhere = max(elsewhere, abs(coeff))
 
-    return eig_vecs
+    return eig_vecs, elsewhere
+
+
+def rank_of(rows):
+    return int(np.sum(np.linalg.svd(rows, compute_uv=False) > TOL))
 
 
 # ─────────────────────────────────────────────
@@ -210,7 +219,7 @@ def log(msg=""):
 
 
 log("=" * 70)
-log("VERIFICATION OF PROOF: dim(ker([H,·]|_{w=1})) = 2N")
+log("THE WEIGHT-1 KERNEL OF THE CHAIN: dim(ker([H,·]|_{w=1})) = 2N")
 log("=" * 70)
 log()
 
@@ -236,7 +245,8 @@ for N in range(2, 8):
 
     # ─── V1: Each SWAP fixes each kernel vector ───
     log(f"\n  V1: Each SWAP_{'{i,i+1}'} fixes each kernel vector")
-    v1_pass = True
+    log(f"    Kernel dim: {n_ker} (expected {2*N})")
+    v1_pass = n_ker == 2 * N
     max_diff = 0.0
     for ki in range(n_ker):
         v = kernel_vectors[ki]
@@ -255,51 +265,8 @@ for N in range(2, 8):
     log(f"    Max ||SWAP(v)-v||: {max_diff:.2e}")
     log(f"    V1: [{status}]")
 
-    # ─── V2: Triangle inequality saturation ───
-    log(f"\n  V2: Triangle inequality saturation")
-    v2_pass = True
-
-    for ki in range(n_ker):
-        v = kernel_vectors[ki]
-        sum_swap_v = np.zeros(n_w1, dtype=complex)
-        sum_norms = 0.0
-        for si in range(n_bonds):
-            sv = swaps[si] @ v
-            sum_swap_v += sv
-            sum_norms += np.linalg.norm(sv)
-        lhs = np.linalg.norm(sum_swap_v)
-        rhs = sum_norms
-        gap = abs(lhs - rhs)
-        if gap > TOL:
-            v2_pass = False
-            log(f"    FAIL: kernel #{ki}: lhs={lhs:.10f}, rhs={rhs:.10f}, gap={gap:.2e}")
-
-    # Non-kernel vector check (should have strict inequality)
-    # Pick a random w=1 vector orthogonal to the kernel
-    rand_v = np.random.randn(n_w1) + 1j * np.random.randn(n_w1)
-    # Project out kernel
-    for ki in range(n_ker):
-        rand_v -= np.dot(np.conj(kernel_vectors[ki]), rand_v) * kernel_vectors[ki]
-    rand_v /= np.linalg.norm(rand_v)
-
-    sum_swap_rand = np.zeros(n_w1, dtype=complex)
-    sum_norms_rand = 0.0
-    for si in range(n_bonds):
-        sv = swaps[si] @ rand_v
-        sum_swap_rand += sv
-        sum_norms_rand += np.linalg.norm(sv)
-    lhs_rand = np.linalg.norm(sum_swap_rand)
-    gap_rand = sum_norms_rand - lhs_rand
-    strict = gap_rand > 0.01  # should be strictly less
-
-    status = "PASS" if v2_pass else "FAIL"
-    if not v2_pass:
-        overall_pass = False
-    log(f"    Kernel vectors: all saturate triangle inequality [{status}]")
-    log(f"    Non-kernel vector: gap = {gap_rand:.4f} {'(strict inequality ✓)' if strict else '(WARNING: near equality)'}")
-
-    # ─── V3: No additional SWAP-invariant vectors ───
-    log(f"\n  V3: No additional SWAP-invariant vectors")
+    # ─── V2: The vectors that every SWAP fixes ───
+    log(f"\n  V2: The vectors that every SWAP fixes")
 
     # Stack (I - SWAP_i) for all bonds → tall matrix, compute kernel
     stacked = np.zeros((n_bonds * n_w1, n_w1), dtype=complex)
@@ -310,18 +277,18 @@ for N in range(2, 8):
     rank_stacked = np.sum(S_stacked > TOL)
     dim_invariant = n_w1 - rank_stacked
 
-    v3_pass = dim_invariant == 2 * N
-    if not v3_pass:
+    v2_pass = dim_invariant == 2 * N
+    if not v2_pass:
         overall_pass = False
 
-    status = "PASS" if v3_pass else "FAIL"
+    status = "PASS" if v2_pass else "FAIL"
     log(f"    Stacked (I-SWAP) matrix: {n_bonds * n_w1} × {n_w1}")
     log(f"    Rank: {rank_stacked}, invariant subspace dim: {dim_invariant} (expected {2*N})")
-    log(f"    V3: [{status}]")
+    log(f"    V2: [{status}]")
 
-    # ─── V4: Orbit transitivity ───
-    log(f"\n  V4: Orbit transitivity under nearest-neighbor SWAPs")
-    v4_pass = True
+    # ─── V3: Orbit transitivity ───
+    log(f"\n  V3: Orbit transitivity under nearest-neighbor SWAPs")
+    v3_pass = True
 
     for typ in ['X', 'Y']:
         for c in range(N):
@@ -347,46 +314,35 @@ for N in range(2, 8):
 
             reachable = len(visited)
             if reachable != orbit_size:
-                v4_pass = False
+                v3_pass = False
                 log(f"    FAIL: typ={typ}, c={c}: reachable {reachable}/{orbit_size}")
 
-    if not v4_pass:
+    if not v3_pass:
         overall_pass = False
-    status = "PASS" if v4_pass else "FAIL"
+    status = "PASS" if v3_pass else "FAIL"
     log(f"    All (type, Z-count) orbits transitive: [{status}]")
 
-    # ─── V5: T_c basis matches eigenvector subspace ───
-    log(f"\n  V5: Analytical T_c basis vs numerical eigenvectors")
+    # ─── V4: the T_c span the kernel and the eigenvector subspace ───
+    log(f"\n  V4: Analytical T_c basis vs the kernel and the numerical eigenvectors")
 
     tc_basis = build_tc_basis(N, w1_labels, label_to_idx)
-    eig_vecs = load_eigvec_csv(N, w1_labels, label_to_idx)
+    ranks = [rank_of(tc_basis), rank_of(np.vstack([tc_basis, kernel_vectors.conj()]))]
+    log(f"    rank(T_c) = {ranks[0]}, rank(T_c ∪ kernel) = {ranks[1]} (expected {2*N} each)")
 
-    if eig_vecs is not None:
-        combined = np.vstack([tc_basis, eig_vecs])
-        _, S_comb, _ = np.linalg.svd(combined, full_matrices=False)
-        rank_combined = np.sum(S_comb > TOL)
-
-        v5_pass = rank_combined == 2 * N
-        if not v5_pass:
-            overall_pass = False
-
-        status = "PASS" if v5_pass else "FAIL"
-        log(f"    rank(T_c ∪ eigvecs) = {rank_combined} (expected {2*N}) [{status}]")
-
-        # Also check T_c vectors are in the commutator kernel
-        tc_in_kernel = True
-        for ti in range(len(tc_basis)):
-            proj = kernel_vectors @ tc_basis[ti]
-            proj_norm = np.linalg.norm(proj)
-            tc_norm = np.linalg.norm(tc_basis[ti])
-            if abs(proj_norm - tc_norm) > TOL:
-                tc_in_kernel = False
-                log(f"    WARNING: T_c #{ti} not fully in kernel: proj={proj_norm:.6f}, norm={tc_norm:.6f}")
-        log(f"    All T_c vectors in commutator kernel: {'✓' if tc_in_kernel else '✗'}")
+    elsewhere = 0.0
+    stored = load_eigvec_csv(N, w1_labels, label_to_idx)
+    if stored is not None:
+        eig_vecs, elsewhere = stored
+        ranks += [rank_of(eig_vecs), rank_of(np.vstack([tc_basis, eig_vecs]))]
+        log(f"    rank(eigvecs) = {ranks[2]}, rank(T_c ∪ eigvecs) = {ranks[3]} (expected {2*N} each)")
+        log(f"    Largest eigenvector coefficient off weight 1: {elsewhere:.2e}")
     else:
-        log(f"    No CSV data for N={N} (skipped)")
-        if N <= 6:
-            overall_pass = False
+        log(f"    No eigenvectors stored for N={N}")
+
+    v4_pass = all(r == 2 * N for r in ranks) and elsewhere < TOL and (stored is not None or N == 7)
+    if not v4_pass:
+        overall_pass = False
+    log(f"    V4: [{'PASS' if v4_pass else 'FAIL'}]")
 
     log()
 
@@ -399,19 +355,17 @@ log("OVERALL RESULT")
 log("=" * 70)
 log(f"  All verifications passed: {'✓ YES' if overall_pass else '✗ NO'}")
 log()
-log("  V1 (SWAP fixpoint):              every SWAP fixes every kernel vector")
-log("  V2 (triangle saturation):        equality holds for kernel, strict for non-kernel")
-log("  V3 (no extra invariants):        SWAP-invariant subspace = 2N exactly")
-log("  V4 (orbit transitivity):         all (type, Z-count) orbits transitive")
-log("  V5 (T_c = eigenvector subspace): analytical and numerical bases match")
-log()
 if overall_pass:
-    log("  The proof in docs/proofs/PROOF_WEIGHT1_DEGENERACY.md is FULLY VERIFIED.")
+    log("  V1 (SWAP fixpoint):      the kernel has dimension 2N, every SWAP fixes all of it")
+    log("  V2 (SWAP invariants):    2N vectors are fixed by every SWAP")
+    log("  V3 (orbit transitivity): all (type, Z-count) orbits transitive")
+    log("  V4 (the T_c):            they span the kernel and the stored eigenvectors at -2γ")
 else:
-    log("  WARNING: Some checks failed. The proof needs review.")
+    log("  At least one check failed, see the lines marked FAIL.")
 
 # Save
 out_path = RESULTS_DIR / "verify_proof_weight1.txt"
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(output_lines))
 print(f"\n>>> Results saved to: {out_path}")
+sys.exit(0 if overall_pass else 1)

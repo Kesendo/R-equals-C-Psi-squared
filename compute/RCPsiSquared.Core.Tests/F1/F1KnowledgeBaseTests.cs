@@ -185,8 +185,8 @@ public class F1KnowledgeBaseTests
         // it as a top-level property; its tier is Tier 1 derived (promoted 2026-05-19
         // after DEGENERACY_PALINDROME Result 2 was identified as the closure of the
         // connected-case upper bound); the anchor mentions the proof file, the
-        // DEGENERACY_PALINDROME closure source, PROOF_WEIGHT1_DEGENERACY corroborating
-        // appendix, and the F1 SLOW_N8 metric data files where the four kernel-dim
+        // DEGENERACY_PALINDROME closure source, PROOF_WEIGHT1_DEGENERACY's corroborating
+        // counts, and the F1 SLOW_N8 metric data files where the four kernel-dim
         // numbers live.
         var kb = new F1KnowledgeBase(N: 5);
         Assert.Equal(Tier.Tier1Derived, kb.KernelDimensionByComponents.Tier);

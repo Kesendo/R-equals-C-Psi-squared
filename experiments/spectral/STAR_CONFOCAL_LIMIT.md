@@ -177,7 +177,7 @@ What the dictionary does carry for the star is the weight-sector-as-transverse-p
 
 4. **Non-uniform γ.** The saturation breaks under the site-dependence sampled here, with the hub the most expensive site. The size of the deviation as a function of the γ profile is unstudied, and it is the quantity a hardware realisation would actually see. Whether *any* non-uniform profile can still attain J·N/2 is open.
 
-5. **Connection to the K₃ weight-1 anomaly** (PROOF_WEIGHT1_DEGENERACY appendix 2026-05-17). K₃ = ring = star at N=3 also shows a +2 SWAP-invariant excess at weight-1 (S₃ standard 2-dim irrep). Whether that shares a source with the N=3 coincidence here is unexamined.
+5. **Connection to [the triangle's two extra operators](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md#the-triangles-two-extra-operators).** K₃, the ring at N=3, also shows an excess of 2 at weight 1, two operators that turn their sign under every SWAP; the star at N=3 is the chain and has none. Whether that shares a source with the N=3 coincidence here is unexamined.
 
 ---
 

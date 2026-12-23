@@ -43,8 +43,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         <see cref="StaticFraction"/>, and indirectly any multi-state superposition
 ///         that matches a pair state's {w_n} (W states, Bonding-Bell-Pair, Dicke
 ///         superposition all inherit static-side via this).</item>
-///   <item><b>X⊗N-eigenbasis decomposition</b> (orthogonal-symmetry root,
-///         shared with F50 max-spin Dicke endpoint ladder rungs):
+///   <item><b>X⊗N-eigenbasis decomposition</b> (orthogonal-symmetry root):
 ///         <see cref="Pi2OddTotalDickeSuperposition"/>, <see cref="Pi2OddInMemoryDickeSuperposition"/>,
 ///         <see cref="IsDickeKIntermediate"/>. Closed-form α_total = (1−γ²)/2 with
 ///         γ = ⟨ψ|X⊗N|ψ⟩; three anchors 0 / 3/8 / 1/2 follow from γ ∈ {0, 1/2, 1}
@@ -211,9 +210,7 @@ public static class PopcountCoherencePi2Odd
     /// <summary>Total Π²-odd-of-ρ for Dicke superposition (|D_n⟩ + |D_{n+1}⟩)/√2:
     /// α_total = (1 − γ²)/2 where γ = ⟨ψ|X⊗N|ψ⟩. Three anchors 0 / 3/8 / 1/2
     /// follow from γ ∈ {1, 1/2, 0} respectively. Full proof and structural
-    /// derivation: <c>docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md</c> §Statement 2.
-    /// Same orthogonal-symmetry mechanism as F50's max-spin Dicke endpoint ladder
-    /// rungs ([PROOF_WEIGHT1_DEGENERACY § max-spin closed-form]).</summary>
+    /// derivation: <c>docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md</c> §Statement 2.</summary>
     public static double Pi2OddTotalDickeSuperposition(int N, int n) =>
         DickeAnchorExtensions.Classify(N, n).AlphaTotal();
 

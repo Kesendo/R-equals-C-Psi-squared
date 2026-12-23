@@ -32,8 +32,8 @@ Q = J/γ = 20, the deep-quantum regime). For each Δ we take the slowest nonstat
 Liouvillian mode and read its decay rate, its oscillation |Im λ|, and its n_XY composition
 (weight by the number of X/Y Pauli letters). Regime by the robust test: the **Lebensader**
 is I/Z-dominated (n_XY=0 outweighs the single-magnon n_XY=1); Im=0 alone is not enough,
-because at the SU(2) point the degenerate band-edge ±ω pair yields a real (Im=0)
-combination that is still n_XY=1.
+because operators of weight n_XY=1 that commute with H stand still at rate 2γ as well
+([which ones](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md#what-breaks-the-result-and-what-the-anisotropic-chain-keeps)).
 
 ```
 N=5  (2γ = 0.1)
@@ -130,7 +130,7 @@ carotenoid dark / triplet-pair side lives on the Lebensader end, and the V-Effec
     interior/Lebensader light content ⟨n_XY⟩ crossing 1 = the Absorption-Theorem band-edge floor 2γ.
     Verified [`simulations/xxz_handover_unification.py`](../../simulations/xxz_handover_unification.py):
     the band edge sits at *exactly* 2γ for all Δ (|vac⟩⟨magnon| is an eigenoperator of [H,·]; the ZZ
-    shifts only Im, so F50's 2N *count* breaks for Δ≠1 but the *floor* persists).
+    shifts only Im, so F50's 2N *count* need not hold at Δ≠1 but the *floor* does).
   - **The N=6+ walk:** done via dead-centre sector reduction
     ([`simulations/xxz_delta_star.py`](../../simulations/xxz_delta_star.py), validated bit-exact vs the
     full L): Δ*(6)=1.381, Δ*(7)=1.325.

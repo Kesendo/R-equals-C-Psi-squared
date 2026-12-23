@@ -59,7 +59,7 @@ The sweep, by store. `docs/ANALYTICAL_FORMULAS.md`: F154 owns the saturation
 law; its containment covers the Δ = 1, N = 6 breaking spaces too (measured,
 with slack), and what its entry fences is the DERIVATION status, a theorem
 only on the all-scalar territory; F4 owns the Clebsch–Gordan stationary-mode
-count and F50's max-spin sub-clause the Dicke transitions, the same arithmetic
+count and F50's split by total spin the Dicke transitions, the same arithmetic
 in other objects; no entry states either zero here. `docs/proofs/`:
 [PROOF_MIXED_SPACE_REFLECTION_LAW](../../docs/proofs/PROOF_MIXED_SPACE_REFLECTION_LAW.md)
 is the Δ = 0 sibling, the same question answered by a free-fermion pair-sum

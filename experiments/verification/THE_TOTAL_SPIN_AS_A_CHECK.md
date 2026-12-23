@@ -26,7 +26,7 @@ the day's calibration (seconds; Qiskit and Qiskit Aer).
 <!-- STAGE 0 SWEEP RECORD (2026-12-07 to 2026-12-09; three scouts, the pointers below read at the source)
 
 docs/ANALYTICAL_FORMULAS.md: F50, whose c = 0 pair is the total transverse spin 2S_x, 2S_y, an exact mode at
-−2γ under uniform Z-dephasing for the isotropic Heisenberg coupling, in its proven lower bound, linking back to
+−2γ under uniform Z-dephasing for the isotropic Heisenberg coupling, linking back to
 SPIN_TRANSLATED §4 and the Degeneracy Hunt §3; searched for a collective quantity of known rate used as a check
 of a simulation: none found.
 docs/proofs/: PROOF_WEIGHT1_DEGENERACY.md, "The 2N conserved operators, explicitly"; PROOF_UNIFORM_LAW.md,

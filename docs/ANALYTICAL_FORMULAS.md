@@ -713,7 +713,8 @@ The theorem holds exactly in both cases, including for non-integer <n_XY>.
 Topology-dependence starts already at N=3, not at N >= 4: on the triangle the
 2.4607 level is absent and even the pure-rung multiplicities differ from the
 chain's (4, 16, 16, 4 vs 4, 14, 14, 4, both at every coupling sampled; the
-triangle's rise to 4, 20, 20, 4 at γ/J = √3), which bears on F50's K_3 anomaly. Only
+triangle's rise to 4, 20, 20, 4 at γ/J = √3); the two more on each inner rung are the triangle's extra operators,
+[F50](#f50)'s one exception, and their mirror images. Only
 the rung POSITIONS 2*gamma*n are topology-free; see F3's caveat for where even
 the band edges erode.
 
@@ -726,20 +727,21 @@ perfectly orthogonal at N=3 in that limit.
 **Source:** [Signal Processing View](../experiments/spectral/SIGNAL_PROCESSING_VIEW.md)
 
 <a id="f50"></a>
-### F50. Weight-1 degeneracy / conserved operator count (Tier 1 lower bound proven; Tier 2 verified chain N=2-7 with K_3 N=3 anomaly)
+### F50. Weight-1 degeneracy / conserved operator count (Tier 1)
 
-    d_real(Re = -2*gamma) = 2N    (chain at all tested N + most connected graphs, off E)
-    d_real(Re = -2*gamma) = 8     for N=3 K_3 (triangle) instead of 2N=6, off E (12 at γ/J = √3)  [2026-05-17 finding]
+    d_real(Re = -2*gamma) = 2N    (every connected graph with equal Heisenberg bonds but the triangle, off E)
+    d_real(Re = -2*gamma) = 8     (the triangle, N = 3 with all three bonds, off E; 12 at γ/J = √3)
 
-Lower bound `d_real >= 2N` is rigorously proven via the SWAP-invariant
-construction: there are 2N kernel operators
+Off E these modes are the operators of XY-weight 1 that commute with H.
+2N of them can be written down:
 
     T_c^{(a)} = Sum_j Sum_{S subset complement(j), |S|=c} sigma_a^{(j)} x Z_S x I_rest
 
 for a in {X, Y} and c = 0, 1, ..., N-1. Each T_c^{(a)} commutes with H
 because the Heisenberg Hamiltonian is a sum of SWAPs, and SWAP preserves
 both the active Pauli type (X or Y) and the Z-count c. The 2N operators
-are linearly independent (disjoint Pauli string support).
+are linearly independent (disjoint Pauli string support), so the count is
+at least 2N on every graph, for bonds of any strength.
 
 Special cases:
 - T_0^{(X)} = 2*S_x, T_0^{(Y)} = 2*S_y (global SU(2) generators; under the dephasing, which
@@ -747,33 +749,25 @@ Special cases:
   [Degeneracy Hunt](../experiments/spectral/DEGENERACY_HUNT.md) §3, [Spin Translated](quantum/SPIN_TRANSLATED.md) §4)
 - T_{N-1}^{(a)} = Sum_j sigma_a^{(j)} x Z_{all others} (Jordan-Wigner-type)
 
-**Upper bound status (2026-05-17 correction):** the original proof's
-Step 5 derivation conflated matrix-commutator `[SWAP_b, v]` with
-conjugation action `SWAP_b · v · SWAP_b^dagger - v`. These are NOT
-equivalent: `[H, v] = 0` with `H = J Sum_b (2 SWAP_b - I)` reduces to
-`Sum_b [SWAP_b, v] = 0` (matrix-commutator sum), not to
-`Sum_b (SWAP_b · v · SWAP_b^dagger - v) = 0`. The triangle-inequality
-argument requires the latter form; the proof's chain of equivalences
-has a gap. The empirical claim `= 2N` is verified for chain N=2..7 and
-for ring/star/complete at N >= 4, but **N=3 K_3 (= ring = triangle =
-complete on 3 vertices) gives 2N+2 = 8** purely-real Liouvillian
-eigenvalues at -2gamma, not 6.
+**Nothing else commutes.** On a connected graph with equal bonds an operator of
+weight 1 that commutes with H is a combination of these 2N; the triangle is the one
+exception, with two more ([the proof](proofs/PROOF_WEIGHT1_UPPER_BOUND.md), gate
+[`f50_weight1_upper_bound.py`](../simulations/spectral/f50_weight1_upper_bound.py)).
+With unequal bonds a connected graph in which some two sites are not joined holds
+2N + 4(z − 1), z the number of independent zero modes of the Laplacian weighted with the
+strengths ([F152](#f152)): 2N on every tree, and wherever all strengths have one sign. A
+complete graph can hold more: with strength 2 on the four sides of a square and 1 on its two
+diagonals 12 operators commute instead of 8, and on the triangle three nonzero strengths
+a, b, c leave 8 if they are equal, 12 if ab + bc + ca = 0, and 6 otherwise. Which strengths
+add operators on the complete graphs from N = 4 on is open.
 
-**The 2 K_3 anomaly extras** are weight-1 operators that commute with
-H_K_3 globally but not with each individual bond's commutator. They
-correspond to the 2-dim standard irrep of S_3 acting on the c=1 weight-1
-sector (mixed X-and-Y combinations with complex phases like
-omega = e^{2*pi*i/3}). Adding any external bond to the triangle (paw,
-bowtie, book at N=4..5) breaks the K_3-specific S_3 symmetry and
-restores the F50 count `= 2N`.
-
-**Empirical sweep summary (2026-05-17):**
-- Chain N=2..5: count = 2N (matches F50) ✓
-- Ring C_n at n >= 4: count = 2N ✓
-- Star K_{1,n-1} at n >= 3: count = 2N ✓
-- Complete K_n at n >= 4: count = 2N ✓
-- Paw / bowtie / book at N=4, 5 (graphs containing triangles): count = 2N ✓
-- **N=3 K_3 = triangle: count = 2N+2 = 8 (anomaly)** ✗
+**The triangle's two extra operators** are the antisymmetrised words of X, Z, I and of
+Y, Z, I, each a copy of the sign representation of S_3. They commute with the sum of the
+three bonds and with none of the three: an operator A that turns its sign under every
+SWAP has [S, A] = 2*S*A with S the sum of the three SWAPs, and S is zero on the two
+spin-1/2 doublets, the only states such an A acts on. Such a word needs its letters all
+different, and weight 1 offers three, so at most three sites; on two, S is a single SWAP and
+nowhere zero.
 
 **Where these 2N sit in the line's full content (2026-08-02).** The line Re = −2γ carries more than
 the purely real modes counted here: on the chain it holds 6N−4 eigenvalues, of which 4(N−1) oscillate
@@ -783,50 +777,47 @@ the line by the pinning criterion [F153](#f153); the remaining 2(N−2) are the 
 which commutes with H and is built from distance-1 coherences only, so it sits at −2γ for the same
 reason the blocks do (residual exactly 0.0, gated at N = 3, 4, 5 and γ = 0.05 and 0.9). The 2N is then 4 + 2(N−2): one zero
 mode from each of the four blocks ([F2](#f2): the block is N-dimensional with one zero mode and N−1
-oscillating ones), plus the ladder. Scope, narrower than the count above: chain only (the ring at N=4
-puts extra oscillating modes on the same line, a statement the source document makes and no gate covers), Δ = 1 only, uniform γ load-bearing, N ≥ 3, and at the couplings sampled: E fences only the real
+oscillating ones), plus the ladder. Scope, narrower than the count above: chain only (at N=4 and γ < 2J the ring
+puts 20 oscillating modes on the line where the chain puts 12), Δ = 1 only, uniform γ load-bearing, N ≥ 3, and at the couplings sampled: E fences only the real
 modes, at its points real modes of the diagonal blocks join the line and the 6N−4 rises (to 16 at
 N=3), and that it holds at every other coupling is measured, not proved. At N=2
 the line holds 10 rather than 8 for γ ≤ 2J, because the (1,1) block mixes a population with a distance-2 coherence
 and leaves a pair on it: for γ < 2J a complex pair at the midpoint, at γ = 2J the double root (F50's
 exceptional point at N=2), above it split off the line. Gate
 [`simulations/veffect_finesse_law.py`](../simulations/veffect_finesse_law.py), which pins the 6N−4 and the
-4(N−1) at N = 3, 4, 5 and the ladder's exact-zero residual; the 2N, the 4 + 2(N−2) split and the N=2
-exception are read off those, not separately gated. The 6N−4 = 2N + 4(N−1) split itself is older and
-independently verified at N = 3..7 in [DEGENERACY_PALINDROME](../experiments/spectral/DEGENERACY_PALINDROME.md),
-which reaches it through the shell BIN rather than the rate line and attributes the N=2 anomaly to a
-different cause; the two readings agree on every number and have never been reconciled on the mechanism.
+4(N−1) at N = 3, 4, 5, the ring's 20 and the ladder's exact-zero residual; the 4 + 2(N−2) split is read
+off those, not separately gated. [DEGENERACY_PALINDROME](../experiments/spectral/DEGENERACY_PALINDROME.md)
+reads the 6N−4 = 2N + 4(N−1) split on the same line at N = 3..7.
 
-**Valid for:** chain at any N + most connected graphs at N >= 4, off E (below).
-**Empirically violated for:** N=3 K_3 (= ring = triangle on 3 vertices) only, among graphs.
-**Breaks for:** anisotropic XXZ (Delta != 1), where ZZ term mixes X/Y types
-(Δ = −1 on a bipartite graph excepted, by the sublattice rotation). There the open chain keeps a weight-1 commutant mode in each block (p, p+1)
-and its transpose where (1 − Δ²)·U_{|N−1−2p|−1}(Δ) = 0 or p = (N−1)/2, the real
-part of a Jordan-Wigner string turned into the phase q = e^{iθ}, Δ = cos θ
-(derived); that nothing else commutes is read through N = 8. For θ irrational
-in π, and for |Δ| > 1, that is the middle block alone, 2 modes at odd N and none
+**Valid for:** every connected graph with equal isotropic Heisenberg bonds but the triangle, off E (below).
+**Breaks for:** anisotropic XXZ (Delta != 1), where a bond is 2·SWAP − 1 + (Δ − 1)·ZZ and the 2N sums do not commute with the ZZ part.
+The count is still 2N, among other cases, at Δ = −1 on a connected bipartite graph, by the sublattice rotation, and at Δ = 0 on the odd chain, where every block below qualifies.
+At Δ ≠ 1 the open chain with equal bonds keeps one weight-1 commutant mode in each block (p, p+1)
+and its transpose where (1 − Δ²)·U_{|N−1−2p|−1}(Δ) = 0 or p = (N−1)/2, half the
+sum of two Jordan-Wigner strings whose sign is turned into q and into q⁻¹, q + q⁻¹ = 2Δ,
+and nothing else of weight 1 (proved). For Δ = cos θ with θ/π irrational,
+and for |Δ| > 1, that is the middle block alone, 2 modes at odd N and none
 at even N ([PROOF_WEIGHT1_DEGENERACY](proofs/PROOF_WEIGHT1_DEGENERACY.md#what-breaks-the-result-and-what-the-anisotropic-chain-keeps)).
-Second, for every H, at a finite exceptional set E(N, G) of ratios γ/J: there a diagonal joint-popcount block (p,p)
+Second, at a finite exceptional set E(N, G) of ratios γ/J: there a diagonal joint-popcount block (p,p)
 has an eigenvalue exactly −2γ, a real mode mixing XY-weight 0 with weight ≥ 2, and the count exceeds
 2N; the converse "real λ = −2γ ⟹ weight-1 commutant" holds off E only. On the chain the smallest
 point of E is 1/Q*_gap(N) wherever the 2γ regime exists, a consequence of the theorem with Theorems A and D of the
-plane-crossing section: every complex and every defective mode lies on or below the line, so a gap below 2γ is always
+plane-crossing section: every complex and every defective mode has Re λ ≤ −2γ, so a gap below 2γ is always
 a real mode of a diagonal block, which leaves the half-plane only at a point of E; every block (p, p) carries exactly C(N, p) − c_p − m_p points counted with multiplicity, c_p the components of the exclusion graph and m_p the Krein debt, the block's non-stationary modes inside the half-plane at the Hamiltonian end (the Schur complement onto
-the populations with the inertia identity n(γ) = #{r_j(γ) < 1}, Theorem D), so no mode returns below the plane on any graph and the 2γ regime exists iff every debt is zero; on the chain the debt is zero and the count C(N, p) − 1: exactly through N = 5 (the exact root counts, the regime and its threshold proved there), N − 1 at p = 1 for every N (proved), in float through N = 6 by the crossings
+the populations with the inertia identity n(γ) = #{r_j(γ) < 1}, Theorem D), so no mode returns to Re λ > −2γ on any graph and the 2γ regime exists iff every debt is zero; on the chain the debt is zero and the count C(N, p) − 1: exactly through N = 5 (the exact root counts, the regime and its threshold proved there), N − 1 at p = 1 for every N (proved), in float through N = 6 by the crossings
 and through N = 16 at the Hamiltonian end from the compression W_p = Σ_l n_l ∘ n_l of the eigenstate populations, whose second eigenvalue stays below p − ½ (open for every N; equivalently the golden-rule graph on the eigenstates has algebraic connectivity above ½; in the full space the floor is a theorem, h ≥ 4/3 for every traceless SU(2)-invariant operator by isotropy, the sector projector P_p paying the difference, and the same matrix is the Δ-axis handover's R = 4W_p − 4p·I, so Δ* is μ₂(W_p) = p − ½ moved along Δ; W_p is one reduced matrix per N dressed per sector by Clebsch-Gordan factors, its spin-shell sums carry the exact heights 0, 2, …, 2·min(p, N − p), so T_{2p}, the orbit sum over the cells of Hamming 2p, is in its kernel for p ≤ N/2 at every N with a simple sector spectrum, and at half filling W_p is mirrored μ ↔ N/2 − μ with the open statement the second-smallest eigenvalue above ½, read 0.59 to 0.64 at N = 4 to 12, [the sector's spin structure](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing)); at the Zeno end, as γ → ∞, the populations relax instead under the ferromagnet Σ_b|t_b|²/(γ_i + γ_j)·(1 − SWAP_b) for every anisotropy, whose gap in every block of a tree is the site Laplacian's λ₁, so that every filling holds it, and on a chain the ZZ term picks the filling at the next order, the half filling on the uniform XXZ chain at Δ ≠ 0, the central pair at odd N (Theorem E, [the Zeno end](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-zeno-end), live at `inspect --root zeno`); the debts (m₁, m₂, m₃) of the Heisenberg graphs are (1, 3, 1) on the N = 4 ring, (1, 0, 1) on the star and (3, 2, 3) on K₄ (the XY star's at N = 4 are zero); on the uniform XY chain m_p = 0 is proved at every N by [F141](#f141), [F143](#f143) and [F144](#f144), so there #E_p = C(N, p) − 1 at every p ([the count as a plane crossing](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-as-a-plane-crossing)) (D6; [the count at exceptional couplings](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-count-at-exceptional-couplings); typed as `ExceptionalCouplingSetClaim`, live at `inspect --root exceptional` for N ≤ 4, where the block polynomials are recovered exactly over ℤ[i] and the pinned minimal polynomials are certified by exact division).
-**Caveat:** This universality (with the K_3 N=3 exception noted) is UNIQUE
-to k=0 and k=1. For k >= 2, d_real(k) is topology-dependent
-(chain smallest, complete largest) above a universal lower bound for isotropic exchange and uniform dephasing: every graph and
+**Caveat:** Between connected graphs with equal bonds, off E, d_real(k) does not differ at k = 0 and 1
+and at their mirror images k = N and N - 1 (the triangle apart). For 2 <= k <= N - 2,
+d_real(k) is topology-dependent above a universal lower bound for isotropic exchange and uniform dephasing: every graph and
 every bond weight give d_real(k) >= (k+1)(N-k+1), the symmetrised Pauli multisets
 (DEGENERACY_PALINDROME). See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
-**Resolution (2026-05-17 evening):** the K_3 N=3 "weight-1 anomaly" is not a special algebraic phenomenon. It is the **small-N manifestation of a universal "central-weight excess in high-symmetry topologies" pattern**: every connected graph with non-trivial automorphism beyond chain has centralizer excess at the central weights `w ∈ {floor(N/2), ceil(N/2)}`, palindromic by F1 Π-conjugation. K_N has the largest excess; ring, star, K_N − e all have smaller-but-non-zero central excess. F50 specifically tracks weight-1, which coincides with the central weight only at N=3. For N ≥ 4 the central weight is ≥ 2, so F50's weight-1 count remains 2N for all tested topologies (chain, ring, star, K_N, paw, bowtie, book, K_4 − e). Empirical magnitudes: K_3 N=3 (+2 at w=1 / w=2), K_4 N=4 (+23 at w=2, self-palindromic), K_5 N=5 (+40 at w=2 / w=3). [`experiments/spectral/WEIGHT2_KERNEL.md`](../experiments/spectral/WEIGHT2_KERNEL.md) (April 2026) had documented the topology dependence at weight-2 for N=4..6 weeks ago; we now understand the K_3 N=3 case as the SAME phenomenon at N=3 (where central weight = 1 = F50's tracked weight). What remains open: a closed-form formula for the excess in terms of (G, N, w), and a representation-theoretic micro-structural identification of the central-weight extras beyond the empirical magnitudes. See [the Weight-1 Degeneracy proof § Appendix Resolution](proofs/PROOF_WEIGHT1_DEGENERACY.md) for the full sweep table and the matrix-commutator-framework derivation.
-**Partial closed-form (2026-05-17 late evening):** the central-weight excess decomposes by spin-isotypic sector as `central-w-excess(K_N) = Σ_{S < N/2} single_block(S, central_w) + multi_block_diff`. The **max-spin block** (S = N/2, dim N+1, 1 SU(2)-copy) contributes the universal palindromic pattern `(2, 4, 4, ..., 4, 2)` with sum `4N`, identical for all K_N and contributing equally to every weight: max-spin alone does NOT create central excess. The **sub-max spin blocks** concentrate their pure-weight content at central weights only, with a parity selection rule (K_6 S=2 contributes only at even w=2,4; K_6 S=0 vanishes entirely). The K_3 N=3 +2 excess is entirely a single-block phenomenon (S=1/2 block adds 2 at w=1, multi-block matches chain). The K_4 N=4 +23 excess decomposes as +27 single-block (mostly S=1 block adding 26 at w=2) minus −4 multi-block diff. A full closed-form for `single_block(S, w)` as `f(m_S, 2S+1, N, w)` is the remaining piece. See [`simulations/spectral/f50_spin_isotypic_decomposition.py`](../simulations/spectral/f50_spin_isotypic_decomposition.py) and [the Weight-1 Degeneracy proof § Spin-isotypic decomposition](proofs/PROOF_WEIGHT1_DEGENERACY.md) for the full per-(S, w) table at K_3..K_6.
-**Max-spin closed-form (2026-05-17 late evening, Tier 1 derived):** the max-spin contribution to single-block has a complete identification as **Dicke endpoint ladder rungs**: `single_block(S=N/2, w) = 2 if w ∈ {0, N}, else 4`. Explicit basis: w=0 → {|D_0⟩⟨D_0|, |D_N⟩⟨D_N|} (diagonal endpoint projectors with closed-form `|D_0⟩⟨D_0| = (1/2^N) Π_i (I + Z_i)` and `|D_N⟩⟨D_N| = (1/2^N) Π_i (I - Z_i)`); w=N → {|D_0⟩⟨D_N| ± h.c.} (full-ladder jump); 1 ≤ w ≤ N-1 → {|D_0⟩⟨D_w| ± h.c., |D_{N-w}⟩⟨D_N| ± h.c.} (two endpoint-anchored rungs). Total 4N pure-weight ops + (N-1)² multi-weight = (N+1)² operators in M(N+1). The multi-weight (N-1)² ops correspond to **middle-Dicke transitions** |D_k⟩⟨D_l| for k, l ∈ {1, ..., N-1} which intrinsically mix Pauli weights. Verified bit-exact N=2..5. Confirms structural reason for central-weight excess: max-spin is weight-uniform (no central bias), so excess MUST come from sub-max sectors. See [`simulations/spectral/f50_max_spin_closed_form.py`](../simulations/spectral/f50_max_spin_closed_form.py).
+**The other weights.** The operators of one XY-weight w that commute with H, counted on every connected graph with three to six sites and equal bonds (by rank modulo a prime): the weights 0 and N hold N + 1 and, from N = 4 on, the weights 1 and N − 1 hold 2N on each of them, the least any graph can have, (w + 1)(N − w + 1). The graph shows at the weights from 2 to N − 2. There K_N holds the most (36 at N = 4; 54 at N = 5; 133, 140, 133 at N = 6; no law, at N = 8 and w = 3 it holds 304 and K_{6,1,1} 324), the chain is no floor (at N = 4 it holds 13 and the paw 10; at N = 6 and w = 2 it holds 19 and 42 of the 111 other graphs hold fewer), and what a graph holds beyond the chain need not stand at the centre (the ring at N = 6: 33 against 19 at w = 2 and w = 4, 16 against 16 at w = 3). At N = 3 no weight lies from 2 to N − 2, and K_3's extras stand at w = 1 and w = 2, two at each. Open: a closed form in (G, N, w). [The other weights](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-other-weights); gate [`f50_per_weight_breakdown.py`](../simulations/spectral/f50_per_weight_breakdown.py).
+**The split by total spin.** On the complete graph K_N the levels of H are the total spins S, and an operator that commutes with H is a sum of parts, one inside each level. Counted are the operators of one weight inside a single level. The top, S = N/2, holds 4 operators at every weight from 1 to N − 1 and 2 at w = 0 and w = N: |D_0⟩⟨D_w|, |D_{N−w}⟩⟨D_N| and their adjoints, |D_k⟩ the symmetric state with k ones. That is 4N of the (N + 1)² operators |D_k⟩⟨D_l|; the (N − 1)² with k and l from 1 to N − 1 mix weights. It is the same on every connected graph with equal bonds. Just below, on K_N again, S = N/2 − 1 holds 2(N² − 3N + 1) at w = 2, as many at w = N − 2 and none elsewhere, for N ≥ 5 (proved); at N = 4 the two weights are one and hold 26, at N = 3 it is 2 at w = 1 and 2 at w = 2. Open: the levels from S = N/2 − 2 down, and the operators that have one weight only as a sum over several. [The split by total spin](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-split-by-total-spin), with the table for K_3 to K_6; gates [`f50_max_spin_closed_form.py`](../simulations/spectral/f50_max_spin_closed_form.py) and [`f50_spin_isotypic_decomposition.py`](../simulations/spectral/f50_spin_isotypic_decomposition.py).
 **The centre rung.** The rung k is the line −2kγ, and at even N the centre block (N/2, N/2) sits at the centre of the palindrome, −Nγ. At N ≡ 0 mod 4 it has cells on that rung, so the argument that fences E above does not reach it; at N ≡ 2 mod 4 it has none and reaches −Nγ only at finitely many couplings. For a real, number-conserving H that commutes with X^⊗N (XXZ on any bonds) the block splits under that flip, and at all but finitely many γ it holds −Nγ at most as often as the shifted dephasing D + N compressed onto H's commutant has nullity. At N = 4 the X^⊗N-even half meets that count for its own commutant on every such graph, exactly at all but finitely many γ and as a lower bound at every γ; on the chain at Δ = 1 these are T₂, the orbit sum over the block's Hamming-2 cells, and a weight-mixing partner, the mode by which d_real(2) = 14 exceeds the commutant count 13. On the N = 8 Heisenberg chain the bound is 2 and is met, the second mode a polynomial in γ of degree 267 modulo two primes (at least 267 over ℚ), with two more modes at each of eight real couplings found in floating point, crossings. Wherever H's restrictions to the X-even and the X-odd states of popcount N/2 share no eigenvalue, that is where the Sylvester operator 𝒮(U) = h_𝓔·U − U·h_𝓞 between those two restrictions is invertible, the X^⊗N-odd half reaches −Nγ exactly at γ = 1/|ω| for the real nonzero eigenvalues ω of the Green's matrix 𝒢 = t·𝒮⁻¹·(D + N), t the transposition (at N = 4 the proposition's 3 × 3 Green's matrix, which reads γ = 1/(4|ω|)): on the N = 4 chain at Δ = 1 once, at γ = J with order two; on the N = 8 chain at Δ = 1 at 48 couplings, each an exceptional point. Wherever 𝒮 is invertible, a signature count forces at least C(N, N/2)/2 − 𝔰₀ real nonzero eigenvalues of 𝒢, multiplicity counted, 𝔰₀ the signature of the dephasing's pair form on the root subspace of 𝒢 at 0. At N ≡ 2 mod 4 that form is invertible and 𝔰₀ = 0, so at N = 6 the X-odd half reaches −6γ at least ten times, counted with multiplicity (at least five distinct couplings when the eigenvalues are simple), on every such H with 𝒮 invertible; where 𝒮 is singular the bound has no hold. On the N = 8 chain at Δ = 1, 𝔰₀ = 1 forces 34 of the 48. Open: why the degree is 267, why 𝔰₀ = 1 at N = 8, and what keeps the other 14 on the axis. [The centre rung](proofs/PROOF_WEIGHT1_DEGENERACY.md#the-centre-rung-at-n--4); gates [`f50_centre_rung_green.py`](../simulations/spectral/f50_centre_rung_green.py) and [`f50_centre_mode_degree.py`](../simulations/spectral/f50_centre_mode_degree.py).
 **Replaces:** eigenvector analysis at the first grid position;
-numerical counting of purely-real eigenvalues (modulo the K_3 N=3 case, off E).
-**Source:** [Weight-1 Degeneracy Proof](proofs/PROOF_WEIGHT1_DEGENERACY.md)
-(with 2026-05-17 K_3 N=3 anomaly + proof Step-5 gap appendix).
+numerical counting of purely-real eigenvalues (off E).
+**Source:** [Weight-1 Degeneracy Proof](proofs/PROOF_WEIGHT1_DEGENERACY.md),
+[Nothing Else Commutes](proofs/PROOF_WEIGHT1_UPPER_BOUND.md)
 
 ---
 
@@ -2122,7 +2113,7 @@ cross-references.*
 
     K_death = ln(10) = 2.303    (dose for 99% absorption)
     K_death / K_final,Z ~ 62    (ratio to Bell+/Z final stay-below crossing dose)
-    Immortal modes = N + 1      (zero absorption rate, all N)
+    Immortal modes = N + 1      (zero absorption rate, all N, on a connected graph)
 
 K_final,Z is the Bell+/Z final stay-below crossing dose K = gamma*t, read off the F25
 closed form for CPsi(t): f*(1 + f*^2) = 3/2 gives CPsi = 1/4 exactly, at
@@ -2147,7 +2138,7 @@ D6's time N·ln(4)/(2γ) is the same reading at the fraction 4^(−N) in place o
 N-dependent coupling threshold Q*_gap(N). Below it the slowest mortal mode is
 Zeno-suppressed and the dose is correspondingly larger.
 
-N+1 modes have exactly zero absorption rate. They are invisible to the
+On a connected graph N+1 modes have exactly zero absorption rate. They are invisible to the
 light (pure {I,Z} content), but invisibility alone does not select them:
 all 2^N such strings are, and what cuts the kernel to N+1 is commuting
 with H as well. Complete absorption is impossible: the Liouvillian always
@@ -9242,7 +9233,7 @@ the entry-wise certificate that replaces the eigensolver, and the location of F1
 these 4N, and its flatness is why F152's real part is −2γ before any Laplacian is mentioned. What the
 criterion delivers on that one rung is counted in [F50](#f50).
 
-**The same index split appears once more, in a different space.** [F50](#f50)'s max-spin closed form
+**The same index split appears once more, in a different space.** [F50](#f50)'s split by total spin
 divides the (N+1)² Dicke transitions |D_k⟩⟨D_l| into 4N endpoint-anchored pure-weight operators and
 (N−1)² middle ones that mix Pauli weights, which is the identical partition of [0, N]² by "at least one
 index pinned to an endpoint". Whether that is more than the same combinatorics counted twice is not

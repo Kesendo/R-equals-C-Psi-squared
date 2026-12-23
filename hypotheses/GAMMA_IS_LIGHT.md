@@ -434,7 +434,7 @@ We owe honesty to anyone who reads this.
 - The qubit chain passes 4 of 6 Fabry-Perot cavity checks, a quantitative analogy (optical analysis)
 - K = gamma times t is invariant for a crossing the Hamiltonian cannot touch (F14)
 - The degeneracy profile is palindromic (whether it shapes the quantum-Fisher speed is open; for the Hamiltonian-dead |+⟩^⊗N it does not)
-- d_real(1) ≥ 2N on any connected graph (SWAP construction), = 2N on the chain at N = 2-7; the triangle K₃ at N = 3 gives 8 (F50)
+- d_real(1) = 2N on every connected graph with equal Heisenberg bonds, off finitely many γ/J; the triangle is the one exception and gives 8 (F50)
 
 **Observed or read (Tier 2-3):**
 - Gamma plays the structural role of light in the cavity

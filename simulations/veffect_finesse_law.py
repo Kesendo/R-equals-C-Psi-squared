@@ -251,7 +251,7 @@ if __name__ == "__main__":
           f"Laplacian spectra): worst Q {worst:.4f} <= {ceiling:.0f}")
     # The shell is a ROUNDING (assign_grid rounds -Re/2gamma to the nearest integer), and a
     # rounding is not a decay class. On the exact line Re = -2*gamma the count agrees with the
-    # (0,1) block at every N from 3 up; the dump's richer shell counts at N=3 and N=4 are other
+    # (0,1) block at N = 3, 4 and 5; the dump's richer shell counts at N=3 and N=4 are other
     # decay classes rounded into bin k=1. N=2 is the one real overlap: there the (1,1) block
     # mixes a population (Re 0) with a distance-2 coherence (Re -4*gamma) and leaves the pair
     # at the midpoint -2*gamma. Two gammas, so a coincidence at one of them cannot pass.
@@ -259,7 +259,7 @@ if __name__ == "__main__":
     # is not the rate line. Three separate things are asserted here, because an earlier version
     # of this check asserted only the oscillating count and so could pass while the statement
     # about the line as a whole was false:
-    #   (1) the line's TOTAL content on the chain is 6N-4, not 4N: the four distance-1 blocks
+    #   (1) the line's TOTAL content on the chain is 6N-4 at N = 3, 4, 5 and these gammas, not 4N: the four distance-1 blocks
     #       contribute 4N, and the remaining 2(N-2) are the total-spin ladder S^- P_m, which
     #       commutes with H and is built from distance-1 coherences only;
     #   (2) its OSCILLATING content is the (0,1) block's, 4(N-1) modes with N-1 frequencies;

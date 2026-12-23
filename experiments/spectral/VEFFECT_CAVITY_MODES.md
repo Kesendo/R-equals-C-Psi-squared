@@ -210,8 +210,8 @@ collects has a real part that is no multiple of 2γ at all, and how much it
 collects depends on γ: at γ = 0.05 it is 14 modes at N=3 and 15 at N=4, at
 γ = 0.137 it is 25 at N=4.
 
-The line carries more than the four blocks, though nothing else that oscillates.
-On the chain it holds 6N−4 eigenvalues, the extra 2(N−2) being the total-spin
+From N = 3 on and at the couplings sampled, the line carries more than the four blocks,
+though nothing else that oscillates: on the chain it holds 6N−4 eigenvalues, the extra 2(N−2) being the total-spin
 ladder S⁻P_m, which commutes with H and is built entirely from distance-1
 coherences, so it sits at −2γ for the same reason the blocks do (residual exactly
 0, at γ = 0.05 and γ = 0.9). The full composition of that line, including how a

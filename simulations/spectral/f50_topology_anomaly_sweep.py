@@ -1,37 +1,23 @@
 #!/usr/bin/env python3
-"""F50 topology sweep: which (graph, N) combinations satisfy d_real(-2γ) = 2N?
+"""F50 topology sweep: d_real(-2γ) read from the Liouvillian's spectrum on 14 connected graphs
 
-Background (2026-05-17): the F50 typed claim asserts
-`d_real(Re = -2γ) = 2N for any connected graph` based on the
-[`PROOF_WEIGHT1_DEGENERACY`](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md)
-SWAP-invariant construction. This script does the empirical sweep that
-surfaced the K_3 N=3 anomaly (2N+2 = 8 instead of 2N = 6).
+d_real(Re = -2γ) = 2N holds on every connected graph with equal Heisenberg bonds but the
+triangle, which has 2N + 2 = 8, at every γ/J off a finite exceptional set
+(docs/proofs/PROOF_WEIGHT1_DEGENERACY.md; that nothing else commutes:
+docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md).
 
 Builds the Heisenberg + Z-dephasing Liouvillian at J = γ = 1 for each
 (graph, N), eigendecomposes, counts pure-real eigenvalues at Re = -2γ.
 
-Resolution (2026-05-17 evening, also in PROOF_WEIGHT1_DEGENERACY § Appendix):
-the K_3 N=3 weight-1 anomaly is the small-N manifestation of a UNIVERSAL
-"central-weight excess in high-symmetry topologies" pattern. Every connected
-graph beyond chain (ring, star, K_n, paw, bowtie, etc.) shows centralizer
-excess at the central weights `w ∈ {floor(N/2), ceil(N/2)}`, palindromic by
-F1 Π-conjugation. K_N has the largest excess; ring, star, K_n − e have
-smaller-but-non-zero excess. F50 specifically tracks weight-1, which equals
-the central weight only at N=3.
+The 2 K_3 N=3 extras are weight-1 operators commuting with H_K_3 (the three
+bond commutators sum to zero) but NOT with H_chain alone. They are the
+antisymmetrised words of X, Z, I and of Y, Z, I, two copies of the sign
+representation of S_3 = Aut(K_3) in the weight-1 c=1 Pauli-string sector
+(counted in `f50_irrep_decomposition_probe.py`). Such a word needs
+its letters all different, and weight 1 offers three, so no larger graph has one.
 
-  Central-weight excess (vs chain): K_3 N=3 (+2 at w=1, w=2),
-    K_4 N=4 (+23 at w=2 self-palindromic), K_5 N=5 (+40 at w=2, w=3).
-  Weight-1 universality (F50): holds for all tested topologies at N ≥ 4;
-    only K_3 N=3 violates because its central weight = 1 = the F50-tracked weight.
-
-The 2 K_3 N=3 extras are weight-1 operators commuting with H_K_3 (matrix-
-commutator sum cancellation across the three bonds) but NOT with H_chain
-alone. They are in the 2-dim standard irrep of S_3 = Aut(K_3) acting on
-the weight-1 c=1 Pauli-string sector. Adding any external bond breaks the
-S_3 symmetry and removes the extras.
-
-For the per-weight breakdown across topologies (which surfaces the resolution),
-run `python simulations/spectral/f50_per_weight_breakdown.py` (separate script).
+The other weights, on every connected graph with 3 to 6 sites:
+`python simulations/spectral/f50_per_weight_breakdown.py`.
 """
 from __future__ import annotations
 
@@ -98,6 +84,7 @@ def sweep_section(title, graphs, N, expected_2N):
         L = liouvillian(H, 1.0, N)
         cnt = count_pure_real_at(L)
         diff = cnt - expected_2N
+        assert diff == (2 if name.startswith("K_3 ") else 0), (name, N, cnt)
         mark = "OK" if diff == 0 else f"+{diff}"
         print(f"  {name:>30} {len(bonds):>6} {cnt:>6} {mark:>6}")
     print()
@@ -135,9 +122,8 @@ def main():
     print("=" * 70)
     print("Summary")
     print("=" * 70)
-    print("  Anomaly: N = 3 K_3 only (count = 8 vs expected 2N = 6).")
-    print("  All other tested (graph, N) combinations: count = 2N.")
-    print("  See PROOF_WEIGHT1_DEGENERACY § Appendix for the structural reading.")
+    print("  K_3 at N = 3: count 8, 2N = 6. Every other graph here: count 2N.")
+    print("  The two extra operators: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, 'The triangle's two extra operators'.")
 
 
 if __name__ == "__main__":

@@ -295,6 +295,17 @@ for topo_name, bond_fn, expected, n_range in [
                 log(f"    #{ki}: XX={counts['XX']} XY={counts['XY']} YX={counts['YX']} YY={counts['YY']}  "
                     f"sym_pairs={sym_count//2} anti_pairs={anti_count//2}")
 
+            off = {ki: 0.0 for ki in range(dim_ker)}
+            for ki in range(dim_ker):
+                for i, label in enumerate(w2_basis):
+                    if type_class(label) == 'XY':
+                        a, b = active_positions(label)
+                        twin = list(label)
+                        twin[a], twin[b] = 'Y', 'X'
+                        off[ki] = max(off[ki], abs(kernel[ki][i] - kernel[ki][label_to_idx[''.join(twin)]]))
+            assert max(off.values()) < TOL, off
+            log(f"    all {dim_ker} vectors: c_XY = c_YX for every Z-dressing")
+
     log()
 
 # ─────────────────────────────────────────────

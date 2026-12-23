@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""F50 Q4: efficient n_XY=1 commutant sweep, bypassing dense Liouvillian.
+"""F50 on larger graphs: the n_XY=1 commutant from a sparse commutator, bypassing the dense Liouvillian.
 
 The F50 formula `d_real(-2γ) = 2N + δ_G(N)` counts operators A with
   [H_G, A] = 0  AND  n_XY(A) = 1
@@ -11,29 +11,27 @@ n_XY ≥ 2, also sit at -2γ (docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "The coun
 exceptional couplings"). This script counts the commutant, which is coupling-free,
 so it reads d_real off E.
 
-The n_XY=1 subspace has dimension 2N · 2^(N-1):
+The n_XY=1 subspace has dimension 2N · 2^(N-1) = N · 2^N:
   - choose one of 2N (site, letter) positions for the X or Y
   - choose Z-or-I for each of the remaining N-1 sites
 The commutator [H_Heisenberg, ·] maps this subspace into the n_XY ∈ {1, 3} sub-
-space (Heisenberg ZZ bond can convert Z·I or I·Z into Y·X or X·Y, raising n_XY
-by 2). We build the matrix of [H_G, ·] restricted to n_XY=1 (output basis is the
+space (the XX and YY parts of a bond turn Z·I or I·Z into Y·X and X·Y, raising
+n_XY by 2). We build the matrix of [H_G, ·] restricted to n_XY=1 (output basis is the
 union n_XY ∈ {1, 3} subspace), then rank → kernel dim → δ_G(N).
 
-  N | n_XY=1 dim | output basis bound
-  --|------------|--------------------
-  3 |         12 |                  ~50
-  5 |         80 |                ~700
-  7 |        448 |               ~5000
-  8 |       2048 |              ~17000
- 10 |      10240 |              ~110000
+  N | n_XY = 1 | n_XY = 1 or 3
+  --|----------|--------------
+  3 |       24 |            32
+  5 |      160 |           480
+  7 |      896 |          5376
+  8 |     2048 |         16384
+ 10 |    10240 |        133120
 
-For Petersen N=10 the matrix is ~10240 × 110000 ≈ 1 G floats ≈ 8 GB, manageable
-on a 32 GB machine via SciPy sparse; this script uses dense numpy for clarity at
-the cost of memory. Fall back to N ≤ 8 if Petersen exceeds available RAM.
+The rank is read from the Gram matrix of the rows, 10240 x 10240 for the Petersen graph.
 
-Open per PROOF_WEIGHT1_DEGENERACY.md Q4 (2026-05-17 evening):
-"Is K_3 N=3 the ONLY weight-1 anomaly, or are there other small-graph cases?"
-"Petersen graph at N=10, hypercube Q_3 at N=8 UNTESTED per the doc."
+That the count is 2N on every connected graph with equal bonds but the triangle is proved in
+docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md; its gate counts up to six sites, and this script reads
+three graphs beyond, the cube, K_{4,4} and Petersen, by a route of its own.
 """
 from __future__ import annotations
 
@@ -251,8 +249,8 @@ def k33():
     return [(i, j) for i in range(3) for j in range(3, 6)]
 
 
-def mobius_kantor_M8():
-    """Cayley graph of Z_8 with generators ±1, ±3: edge-transitive, Aut size 96."""
+def k44():
+    """K_{4,4} as the Cayley graph of Z_8 with generators ±1, ±3: 8 vertices, 16 edges."""
     edges = set()
     for i in range(8):
         for d in [1, 3]:
@@ -271,14 +269,14 @@ GRAPH_SUITE = [
     ("chain N=6", 6, 12, lambda: chain(6)),
     ("K_{3,3} (bipartite, Aut 72)", 6, 12, lambda: k33()),
     ("Q_3 cube (N=8, edge-transitive, Aut 48)", 8, 16, lambda: q3_cube()),
-    ("Möbius-Kantor M_8 (N=8, edge-transitive, Aut 96)", 8, 16, lambda: mobius_kantor_M8()),
+    ("K_{4,4} (N=8, edge-transitive, Aut 1152)", 8, 16, lambda: k44()),
     ("Petersen (N=10, vertex+edge transitive, Aut 120)", 10, 20, lambda: petersen()),
 ]
 
 
 def main():
     print("=" * 80)
-    print("F50 Q4: n_XY=1 commutant sweep: answers 'is K_3 N=3 the only anomaly?'")
+    print("F50: the n_XY=1 commutant, graph by graph")
     print("=" * 80)
     print()
     print(f"  {'graph':<54} {'edges':>5} {'2N':>4} {'dim':>5} {'δ':>5}")
@@ -300,13 +298,10 @@ def main():
     print("Interpretation")
     print("=" * 80)
     print("  δ = (n_XY=1 commutant dim) − 2N")
-    print("  δ = 0: F50 universal formula d_real(-2γ) = 2N holds (off the exceptional set E)")
-    print("  δ > 0: NEW anomaly beyond K_3 N=3")
-    print()
-    print("  Per PROOF_WEIGHT1_DEGENERACY.md Q4: Petersen + Q_3 cube + K_{3,3} are")
-    print("  the high-symmetry untested cases. If all show δ = 0, K_3 N=3 remains")
-    print("  the unique anomaly: the small-N face of the universal central-weight")
-    print("  excess pattern at the N=3-only coincidence (central weight = 1).")
+    print("  δ = 0: d_real(-2γ) = 2N (off the exceptional set E)")
+    print("  K_3 has δ = 2, the antisymmetrised words of X, Z, I and of Y, Z, I; on every other")
+    print("  connected graph with equal bonds δ = 0 (docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md).")
+    print("  Every connected graph with 3 to 6 sites: f50_per_weight_breakdown.py.")
 
 
 if __name__ == "__main__":

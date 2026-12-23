@@ -113,8 +113,8 @@ Lemma 2.5 makes, on the XY chain, the composition §2 below makes on the
 Heisenberg chain: its seeds commute with h and have zero diagonal, and §7 of the
 frozen-divisor proof makes them the whole corner frozen space; F143 reads the
 same ⌊N/2⌋ as the chiral-odd kernel. [PROOF_WEIGHT1_DEGENERACY](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md)
-shows on the weight-1 rung that an eigenoperator with a purely real eigenvalue
-commutes with H, and its K₃ row finds two extra such modes at weight 1 and two at
+shows on the weight-1 rung, off finitely many γ/J, that an eigenoperator with a purely real
+eigenvalue commutes with H, and on the triangle it finds two more such modes at weight 1 and two at
 weight 2.
 
 In **`experiments/`**, null results included, [BORN_RULE_SHADOW](../foundations/BORN_RULE_SHADOW.md)
@@ -281,7 +281,7 @@ frozen corner modes of the uniform point are shared by L and L†, J-independent
 and semisimple, ⌊N/2⌋ of the real modes at 4γ that DEGENERACY_PALINDROME counts.
 At N = 3, Ω₂ is spanned by X₁. This is the Heisenberg face of the composition
 that PROOF_FROZEN_BAND_SO4's Lemma 2.5 makes on the XY chain, where chiral pairs
-of mode projectors play Ω₂'s part. On the d_real side, for N ≥ 5, the corner rows with
+of mode projectors play Ω₂'s part. On the d_real side, at N = 5 to 9, the corner rows with
 their (N−1,N−1) partners carry the chain's excess of the weight-2 commutant c_2 (the
 operators of pure XY-weight 2 that commute with H) over the bound 3(N − 1)
 ([DEGENERACY_PALINDROME](../spectral/DEGENERACY_PALINDROME.md#a-lower-bound-at-every-k-and-the-chains-commutant-counts)).
@@ -343,9 +343,8 @@ or its palindromic image, for every Δ. On the triangle the ZZ term takes the
 value −1 on every state with one or two excitations, so Δ drops out of these
 blocks, and q₃ is p₃ at Δ² = 1. The reflection-odd parts gain the edge modes the
 chain's parts lack: one at −4γ in the (1,1) and (2,2) parts, one at −2γ in the
-(1,2) and (2,1) parts, two at each rate, the count by which F50,
-PROOF_WEIGHT1_DEGENERACY's K₃ row and DEGENERACY_PALINDROME's ring exceed the
-chain. The 2.4607 level that F33 finds absent on the triangle is the one the
+(1,2) and (2,1) parts, two at each rate, the count by which the triangle exceeds the
+chain in F50, in PROOF_WEIGHT1_DEGENERACY and in DEGENERACY_PALINDROME's table by parity (6 and 8 at N = 3). The 2.4607 level that F33 finds absent on the triangle is the one the
 chain keeps in its reflection-odd parts. So on the triangle every mixed part is
 cut along a seam once |J| > γ/√3, for every Δ, and no state carries a cross term;
 all eight parts read at the 10⁻¹⁵ level at J = 1, γ = 0.05. F49's ratio here is

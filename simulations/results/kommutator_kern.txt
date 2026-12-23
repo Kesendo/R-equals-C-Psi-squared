@@ -29,7 +29,7 @@ N=2: d=4, w=1 sector dim=8, expected kernel dim=4
     #2: 8 nonzero Pauli strings, active positions=[0, 1], types=['X', 'Y']
     #3: 8 nonzero Pauli strings, active positions=[0, 1], types=['X', 'Y']
 
-  CSV comparison: rank(kernel ∪ eigvec) = 4 (expect 4) ✓ same subspace
+  CSV comparison: rank(eigvec) = 4, rank(kernel ∪ eigvec) = 4 (expect 4 each), off weight 1: 0e+00 ✓ same subspace
 
 ======================================================================
 N=3: d=8, w=1 sector dim=24, expected kernel dim=6
@@ -64,7 +64,7 @@ N=3: d=8, w=1 sector dim=24, expected kernel dim=6
     #4: 24 nonzero Pauli strings, active positions=[0, 1, 2], types=['X', 'Y']
     #5: 24 nonzero Pauli strings, active positions=[0, 1, 2], types=['X', 'Y']
 
-  CSV comparison: rank(kernel ∪ eigvec) = 6 (expect 6) ✓ same subspace
+  CSV comparison: rank(eigvec) = 6, rank(kernel ∪ eigvec) = 6 (expect 6 each), off weight 1: 0e+00 ✓ same subspace
 
 ======================================================================
 N=4: d=16, w=1 sector dim=64, expected kernel dim=8
@@ -105,7 +105,7 @@ N=4: d=16, w=1 sector dim=64, expected kernel dim=8
     #6: 60 nonzero Pauli strings, active positions=[0, 1, 2, 3], types=['X', 'Y']
     #7: 64 nonzero Pauli strings, active positions=[0, 1, 2, 3], types=['X', 'Y']
 
-  CSV comparison: rank(kernel ∪ eigvec) = 8 (expect 8) ✓ same subspace
+  CSV comparison: rank(eigvec) = 8, rank(kernel ∪ eigvec) = 8 (expect 8 each), off weight 1: 0e+00 ✓ same subspace
 
 ======================================================================
 N=5: d=32, w=1 sector dim=160, expected kernel dim=10
@@ -152,7 +152,7 @@ N=5: d=32, w=1 sector dim=160, expected kernel dim=10
     #8: 155 nonzero Pauli strings, active positions=[0, 1, 2, 3, 4], types=['X', 'Y']
     #9: 160 nonzero Pauli strings, active positions=[0, 1, 2, 3, 4], types=['X', 'Y']
 
-  CSV comparison: rank(kernel ∪ eigvec) = 10 (expect 10) ✓ same subspace
+  CSV comparison: rank(eigvec) = 10, rank(kernel ∪ eigvec) = 10 (expect 10 each), off weight 1: 0e+00 ✓ same subspace
 
 ======================================================================
 N=6: d=64, w=1 sector dim=384, expected kernel dim=12
@@ -205,7 +205,7 @@ N=6: d=64, w=1 sector dim=384, expected kernel dim=12
     #10: 378 nonzero Pauli strings, active positions=[0, 1, 2, 3, 4, 5], types=['X', 'Y']
     #11: 378 nonzero Pauli strings, active positions=[0, 1, 2, 3, 4, 5], types=['X', 'Y']
 
-  CSV comparison: rank(kernel ∪ eigvec) = 12 (expect 12) ✓ same subspace
+  CSV comparison: rank(eigvec) = 12, rank(kernel ∪ eigvec) = 12 (expect 12 each), off weight 1: 0e+00 ✓ same subspace
 
 ======================================================================
 N=7: d=128, w=1 sector dim=896, expected kernel dim=14
@@ -441,7 +441,7 @@ N=5: 10 kernel vectors
 ======================================================================
 SUMMARY
 ======================================================================
-  dim(ker([H,·]|_{w=1})) = 2N confirmed: ✓ ALL N
+  dim(ker([H,·]|_{w=1})) = 2N and the checks above: ✓ ALL N
 
   Results by N:
     N=2: kernel dim = 4, expected = 4

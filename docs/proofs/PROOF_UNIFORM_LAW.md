@@ -13,7 +13,7 @@ where "every Ω_s" carries one census-shaped fence stated up front: the derived
 layers cover the invariant line in every Ω_s (layer A, any N) and the enhanced
 rows the chain adds (layer B, any N); that these exhaust the Ω_s inventory,
 and that no degenerate eigenspace at ω ≠ 0 meets a class purely, is gated at
-N = 5..8, not derived.
+N = 5..8, not derived, but for the inventory at s = 1 (B4).
 
 stated and gated in
 [THE_ENDPOINTS_ARE_A_DENSITY_LAW.md](../../experiments/spectral/THE_ENDPOINTS_ARE_A_DENSITY_LAW.md)
@@ -62,18 +62,19 @@ The sweep
 `docs/ANALYTICAL_FORMULAS.md`: F122 owns the compression mechanism (high-Q
 degenerate PT) whose ω = 0 eigenspaces are this proof's stage; F154 owns the
 size-class range s_min = |p−q|, s_max = min(p+q, 2N−p−q), which reappears here
-as a dimension count; F50's max-spin entry holds the Dicke transitions
+as a dimension count; F50's split by total spin holds the Dicke transitions
 |D_k⟩⟨D_l|, the S = N/2 member of this proof's intertwiner family (F153's
 cross-reference paragraph records the F153/F50 splits as measured but unjoined,
 "nothing measured joins them"); F140 carries the X^N bridge as an involution
 with fixed cells, not as the operator this proof uses. `docs/proofs/`:
 [PROOF_WEIGHT1_DEGENERACY.md](PROOF_WEIGHT1_DEGENERACY.md) Step 4 owns the
 sibling construction (S_N orbit sums on weight-1 Pauli strings, invariance ⇒
-commutant membership) together with a warning this proof must respect: the
-*naive class-sum conjecture* about weight-sector centralizers was falsified at
-K₄ N = 4; the object below is a different one (orbit sums inside ker(ad_H) of
+commutant membership). A warning this proof must respect stands in
+[`f50_irrep_decomposition_probe.py`](../../simulations/spectral/f50_irrep_decomposition_probe.py):
+the *naive class-sum conjecture* about weight-sector centralizers fails at
+K₃ and at K₄; the object below is a different one (orbit sums inside ker(ad_H) of
 a coherence block, not centralizer generators of a weight sector), and the
-falsification does not touch it.
+failure does not touch it.
 [D10_W1_DISPERSION.md](derivations/D10_W1_DISPERSION.md) owns the one-magnon
 cosine eigenvectors (Neumann standing waves) this proof's chain layer builds
 on; the complementary density pairing below is not stated there.
@@ -180,7 +181,7 @@ N = 6 and on the three corner blocks at N = 8): generically the law IS
 Lemma A1 + A2. The equality Ω_s = span{T_s} on non-corner blocks is a
 census fact at N = 5..8, not a theorem; it is the analogue of the
 no-accidental-degeneracy assumptions the repo's other census-backed proofs
-carry.
+carry. At s = 1 it is a theorem (B4).
 
 ## Layer B: the uniform open chain's three enhanced rows
 
@@ -274,7 +275,10 @@ every N_l, so it carries B1 verbatim. ∎
 **B4 (that these are all).** Gated census at N = 5..8: no other row has
 dimension above 1, and no degenerate ad_H eigenspace at ω ≠ 0 meets any class
 purely. Both statements are measured, not derived, and are the proof's
-frontier in N.
+frontier in N, with one part of the first derived: at s = 1, the blocks
+(p, p + 1), an operator of class 1 that commutes with H is a multiple of T_1 at every N,
+on every connected graph with equal bonds but the triangle
+([PROOF_WEIGHT1_UPPER_BOUND](PROOF_WEIGHT1_UPPER_BOUND.md)).
 
 ## What is ours and what was owned
 

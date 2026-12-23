@@ -224,7 +224,7 @@ coeffs = np.polyfit(ns, np.log(real_fracs), 1)
 r_squared = 1 - np.sum((np.log(real_fracs) - np.polyval(coeffs, ns))**2) / \
                 np.sum((np.log(real_fracs) - np.mean(np.log(real_fracs)))**2)
 
-print(f"\n  Exponential fit: frac ~ exp({coeffs[0]:.3f} · N)")
+print(f"\n  Exponential fit: frac ~ {np.exp(coeffs[1]):.2f} · exp({coeffs[0]:.3f} · N)")
 print(f"  R² = {r_squared:.4f}")
 print()
 
@@ -450,7 +450,8 @@ print(f"  Match with expected values:               {'✓' if match_expected els
 print()
 print("  NEW RESULTS:")
 print("  - Total degeneracy (all Im) also palindromic at every N")
-print("  - d_total(k=1) = 6N - 4 for N >= 3")
+print("  - d_total(k=1) = 6N - 4 for N = 3 to 7, at the coupling of these files")
 print("  - All eigenvalues at Re=0 and Re=-Nγ are purely real")
 print("  - Off-grid eigenvalues 100% Π-symmetric around -Nγ/2")
-print("  - Even-N center spike explained by grid coincidence of spectral midpoint")
+centre = [int(np.sum(np.abs(eigenvalues[n].real + n * GAMMA / 2) < TOL)) for n in (3, 5, 7)]
+print(f"  - At even N the crowded line Re = -Nγ/2 is a grid line; eigenvalues on it at N = 3, 5, 7 in these files: {centre}")

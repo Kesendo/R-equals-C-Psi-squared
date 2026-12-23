@@ -28,6 +28,7 @@ TOPOLOGY: Chain
     #3: XX=6 XY=6 YX=6 YY=6  sym_pairs=6 anti_pairs=0
     #4: XX=6 XY=6 YX=6 YY=6  sym_pairs=6 anti_pairs=0
     #5: XX=6 XY=6 YX=6 YY=6  sym_pairs=6 anti_pairs=0
+    all 6 vectors: c_XY = c_YX for every Z-dressing
 
   N=4: w=2 sector dim = 96, bonds = 3
   Kernel dim: 13 ✗ MISMATCH (expected 14)
@@ -60,6 +61,7 @@ TOPOLOGY: Chain
     #5: XX=24 XY=24 YX=24 YY=24  sym_pairs=24 anti_pairs=0
     #6: XX=20 XY=24 YX=24 YY=24  sym_pairs=24 anti_pairs=0
     #7: XX=20 XY=24 YX=24 YY=24  sym_pairs=24 anti_pairs=0
+    all 13 vectors: c_XY = c_YX for every Z-dressing
 
   N=5: w=2 sector dim = 320, bonds = 4
   Kernel dim: 14 ✓ (expected 14)
@@ -93,6 +95,7 @@ TOPOLOGY: Chain
     #5: XX=75 XY=80 YX=80 YY=80  sym_pairs=80 anti_pairs=0
     #6: XX=75 XY=80 YX=80 YY=80  sym_pairs=80 anti_pairs=0
     #7: XX=75 XY=80 YX=80 YY=80  sym_pairs=80 anti_pairs=0
+    all 14 vectors: c_XY = c_YX for every Z-dressing
 
   N=6: w=2 sector dim = 960, bonds = 5
   Kernel dim: 19 ✓ (expected 19)
@@ -131,6 +134,7 @@ TOPOLOGY: Chain
     #5: XX=240 XY=240 YX=240 YY=240  sym_pairs=240 anti_pairs=0
     #6: XX=234 XY=240 YX=240 YY=240  sym_pairs=240 anti_pairs=0
     #7: XX=234 XY=240 YX=240 YY=240  sym_pairs=240 anti_pairs=0
+    all 19 vectors: c_XY = c_YX for every Z-dressing
 
 ===========================================================================
 TOPOLOGY: Star

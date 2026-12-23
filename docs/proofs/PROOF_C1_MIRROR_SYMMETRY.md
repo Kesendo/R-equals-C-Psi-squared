@@ -212,7 +212,7 @@ For a general non-uniform J the bond-mirror **breaks gracefully, not hard**. Wri
 
 ## Relation to other results
 
-- **F1 (Palindrome):** The Π operator is a different symmetry (Pauli conjugation, not spatial reflection). F71 uses spatial R, not Π. Both are involutions that commute with the uniform-chain Liouvillian, but they act differently: Π maps XY-weight w to N−w, R maps site i to site N−1−i.
+- **F1 (Palindrome):** The Π operator is a different symmetry (a map of the Pauli letters at every site, not a spatial reflection). F71 uses spatial R, not Π. R is an involution and commutes with the uniform-chain Liouvillian L. Π has order four, Π² being conjugation by X^⊗N, and it does not commute with L but reverses it: Π·L·Π⁻¹ = −L − 2Nγ₀·I. They act on different things too: Π maps XY-weight w to N−w, R maps site i to site N−1−i.
 - **F70 (ΔN selection rule):** F70 restricts WHICH sectors contribute to c₁. F71 restricts the SPATIAL structure of c₁ across bonds. Complementary, not overlapping.
 - **EQ-019 (bond-position dependence):** F71 halves the independent components of the c₁ bond profile: only ⌈(N−1)/2⌉ values are independent instead of N−1.
 - **F100 (non-uniform-J generalisation):** extends F71 from uniform to palindromic J; non-uniform J breaks the bond-mirror gracefully, with the deviation odd in the F71-anti-palindromic component of J.

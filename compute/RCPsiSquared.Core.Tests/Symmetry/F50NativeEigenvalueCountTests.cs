@@ -15,9 +15,11 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 /// <para>Builds L via <c>ChainSystem.BuildLiouvillian()</c>, eigendecomposes,
 /// counts eigenvalues whose real part is within tolerance of −2γ AND whose
 /// imaginary part is within tolerance of 0, and verifies the count matches
-/// <c>F50.TotalDegeneracy(N) = 2N</c>. Tested at the canonical J = γ = 1
-/// parameters for N = 2..5, the regime where the docstring claims "verified
-/// N=2..7" via the same eigendecomposition.</para>
+/// <c>F50.TotalDegeneracy(N) = 2N</c>. Tested at J = γ = 1 for N = 2..5.</para>
+///
+/// <para>The WeightOneCommutant tests count the operators themselves, by a rank modulo a prime, on every
+/// connected graph with two to five sites and equal bonds: 2N, and 8 on the triangle
+/// (docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md).</para>
 ///
 /// <para>The count 2N holds at every γ/J outside a finite exceptional set,
 /// where a diagonal joint-popcount block (p, p) puts real modes that are not
@@ -70,10 +72,7 @@ public class F50NativeEigenvalueCountTests
     [InlineData(5, 10)]
     public void NativeSpectrum_Matches_F50_TotalDegeneracy(int N, int expected2N)
     {
-        // Direct check against the integer constant 2N for N = 2..5.
-        // Cross-validates F50.TotalDegeneracy against the SWAP-invariant
-        // construction in the docstring (lower bound proven; upper bound
-        // measured; numerical here confirms both at canonical J = γ = 1).
+        // Direct check against the integer constant 2N for N = 2..5 at J = γ = 1.
         int actual = CountPureRealEigenvaluesAt(N, -2.0 * Gamma);
         Assert.Equal(expected2N, actual);
     }
@@ -110,48 +109,35 @@ public class F50NativeEigenvalueCountTests
     }
 
     // ────────────────────────────────────────────────────────────────────
-    // K_3 N=3 anomaly (2026-05-17 finding)
+    // The triangle
     // ────────────────────────────────────────────────────────────────────
     //
-    // F50's "topology universality" claim (any connected graph → count = 2N)
-    // is empirically violated at N=3 K_3 (= ring = triangle = complete on 3
-    // vertices): the count is 8, not 6. The 2 extras are weight-1 operators
-    // that commute with H_K_3 globally (the three bond commutators cancel
-    // pairwise) but NOT with H_chain alone. They correspond to the 2-dim
-    // standard irreducible representation of S_3 = Aut(K_3) acting on the
-    // weight-1 c=1 sector. Adding any external bond to K_3 (paw, bowtie, book)
-    // breaks the S_3 symmetry and restores the count to 2N.
-    //
-    // The original proof's Step 5 derivation conflates matrix-commutator
-    // [SWAP_b, v] with conjugation action SWAP_b·v·SWAP_b^dagger − v; these
-    // are not equivalent, and the proof's triangle-inequality argument
-    // applies only to the conjugation form. See PROOF_WEIGHT1_DEGENERACY §
-    // Appendix (2026-05-17) for the full structural reading.
+    // On a connected graph with equal bonds the count is 2N but on the triangle
+    // (N = 3, all three bonds), where it is 8. The two extra operators have
+    // weight 1 and commute with the sum of the three bonds and with none of the
+    // three: the antisymmetrised words of X, Z, I and of Y, Z, I, two copies of
+    // the sign representation of S_3 (PROOF_WEIGHT1_DEGENERACY, "The triangle's
+    // two extra operators").
 
     [Fact]
     public void NativeSpectrum_K3N3_Anomaly_Has8PureRealAtMinusTwoGamma()
     {
-        // K_3 N=3 (= ring at N=3 = triangle = complete on 3 vertices) has
-        // 8 pure-real Liouvillian eigenvalues at Re = -2γ, NOT the 2N = 6
-        // that F50 predicts. The 2 extras are S_3-standard-rep operators
-        // that exist because K_3 has full S_3 symmetry.
+        // The ring at N = 3 is the triangle: 8 pure-real Liouvillian
+        // eigenvalues at Re = -2γ, two more than 2N = 6.
         var L = new ChainSystem(N: 3, J: J, GammaZero: Gamma,
                                 HType: HamiltonianType.Heisenberg,
                                 Topology: TopologyKind.Ring).BuildLiouvillian();
         int count = L.Evd().EigenValues.Count(lam =>
             Math.Abs(lam.Real - (-2.0 * Gamma)) < Tol &&
             Math.Abs(lam.Imaginary) < Tol);
-        Assert.Equal(8, count);  // 2N + 2 = 6 + 2; F50 predicts only 6 here
+        Assert.Equal(8, count);
     }
 
     [Fact]
     public void NativeSpectrum_K3N3_AllExtrasAreInKerOfHCommutator()
     {
-        // The 2 K_3-extras commute with H_K3 globally (||[H_K3, A]|| ≤ 1e-12),
-        // which means F50's "lower bound dim(ker) ≥ 2N" is satisfied (it's
-        // actually dim ≥ 2N + 2 here) but the "upper bound = 2N" is empirically
-        // violated. This test confirms the extras are real H-commutants, not
-        // numerical noise.
+        // All 8 modes commute with H (||[H, A]|| < 1e-10), so the two beyond
+        // 2N are operators that commute with H, not modes that mix weights.
         var H = BuildHeisenbergRingN3();
         var L = BuildLiouvillianN3FromH(H);
         var evd = L.Evd();
@@ -173,17 +159,15 @@ public class F50NativeEigenvalueCountTests
             double norm = Hv.L2Norm();
             if (norm < 1e-10) countInKer++;
         }
-        // All 8 should be in ker[H_K3, ·], not just the 6 F50-predicted ones.
         Assert.Equal(8, countInKer);
     }
 
     [Fact]
     public void NativeSpectrum_LowerBoundAt2N_HoldsForAllTestedTopologies()
     {
-        // F50's lower bound `dim(ker) ≥ 2N` holds for every connected graph
-        // tested. The K_3 N=3 case exceeds the lower bound (8 > 6) but never
-        // falls below it. This test verifies the lower bound on 3 topologies
-        // at N = 3 (chain, ring/K_3, star at N=3 = chain by relabeling).
+        // The 2N sums commute with H on every graph, so the count is at least
+        // 2N; read at N = 3 on chain, ring (the triangle) and star (the chain
+        // relabelled).
         var topologies = new[]
         {
             (Label: "Chain N=3", Topo: TopologyKind.Chain, ExpectedAtLeast: 6),
@@ -201,6 +185,121 @@ public class F50NativeEigenvalueCountTests
             Assert.True(count >= t.ExpectedAtLeast,
                 $"{t.Label}: F50 lower bound 2N = {t.ExpectedAtLeast} violated; got {count}");
         }
+    }
+
+    // ────────────────────────────────────────────────────────────────────
+    // Nothing else commutes: the operators of XY-weight 1, counted by a rank modulo a prime
+    // ────────────────────────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData(2, 1)]
+    [InlineData(3, 4)]
+    [InlineData(4, 38)]
+    [InlineData(5, 728)]
+    public void WeightOneCommutant_EqualBonds_IsTwoN_OnEveryConnectedGraph_ButTheTriangle(int N, int connectedGraphs)
+    {
+        var f50 = BuildClaim();
+        int graphs = 0;
+        int pairs = N * (N - 1) / 2;
+        for (int mask = 0; mask < 1 << pairs; mask++)
+        {
+            var strength = Enumerable.Range(0, pairs).Select(b => (long)((mask >> b) & 1)).ToArray();
+            if (!IsConnected(N, strength)) continue;
+            graphs++;
+            bool triangle = N == 3 && mask == 0b111;
+            int expected = triangle
+                ? F50WeightOneDegeneracyPi2Inheritance.K3TripleN3ActualCount
+                : f50.TotalDegeneracy(N);
+            int found = WeightOneCommutant(N, strength);
+            Assert.True(found == expected, $"N={N}, bonds [{string.Join(",", strength)}]: {found}, expected {expected}");
+        }
+        Assert.Equal(connectedGraphs, graphs);
+    }
+
+    [Theory]
+    // pairs (0,1) (0,2) (0,3) (1,2) (1,3) (2,3); the square is 0-1-3-2
+    [InlineData(new long[] { 2, 2, 1, 1, 2, 2 }, 12)]   // the diagonals weaker than the sides
+    [InlineData(new long[] { 2, 2, 2, 2, 2, 2 }, 8)]
+    [InlineData(new long[] { 3, 2, 1, 1, 2, 2 }, 8)]
+    [InlineData(new long[] { 1, 2, 0, 0, 3, 5 }, 8)]    // the ring, one sign
+    [InlineData(new long[] { 3, 3, 0, 0, 3, -2 }, 8)]   // both signs
+    [InlineData(new long[] { 3, 3, 0, 0, 3, -1 }, 12)]  // both signs, and the inverse strengths add up to 0
+    [InlineData(new long[] { 3, 0, 0, -1, 0, 2 }, 8)]   // the chain, both signs
+    [InlineData(new long[] { 3, -2, 5, 0, 0, 0 }, 8)]   // the star, both signs
+    public void WeightOneCommutant_UnequalBonds(long[] strength, int expected)
+    {
+        // Where every two sites are joined, strengths of one sign can hold more; on the ring only strengths of both signs, on a tree none.
+        Assert.Equal(expected, WeightOneCommutant(4, strength));
+    }
+
+    private const long Prime = 1_000_000_007;
+
+    private static IEnumerable<(int A, int B)> Pairs(int N) =>
+        from a in Enumerable.Range(0, N) from b in Enumerable.Range(a + 1, N - a - 1) select (a, b);
+
+    private static bool IsConnected(int N, long[] strength)
+    {
+        int reached = 1;
+        for (int step = 0; step < N; step++)
+            foreach (var ((a, b), s) in Pairs(N).Zip(strength))
+                if (s != 0 && ((reached >> a) & 1) != ((reached >> b) & 1)) reached |= 1 << a | 1 << b;
+        return reached == (1 << N) - 1;
+    }
+
+    /// <summary>Dimension of the operators of XY-weight 1 that commute with Σ_b J_b·SWAP_b. The part W that
+    /// turns one 0 into a 1 splits by the number of ones and is a number per cell |x + j⟩⟨x|; the part that
+    /// turns a 1 into a 0 is its adjoint and counts once more. The rank is taken modulo a prime, which can only
+    /// overcount the operators, and the 2N sums T_c are there on every graph, so a count of 2N is exact.</summary>
+    private static int WeightOneCommutant(int N, long[] strength)
+    {
+        var bonds = Pairs(N).Zip(strength).Where(b => b.Second != 0).ToArray();
+        int total = 0;
+        for (int p = 0; p < N; p++)
+        {
+            var cells = (from x in Enumerable.Range(0, 1 << N)
+                         where BitOperations.PopCount((uint)x) == p
+                         from j in Enumerable.Range(0, N)
+                         where ((x >> j) & 1) == 0
+                         select (To: x | 1 << j, From: x)).ToArray();
+            var rows = new Dictionary<(int To, int From), long[]>();
+            void Add(int to, int from, int cell, long value)
+            {
+                if (!rows.TryGetValue((to, from), out var row)) rows[(to, from)] = row = new long[cells.Length];
+                row[cell] = ((row[cell] + value) % Prime + Prime) % Prime;
+            }
+            for (int cell = 0; cell < cells.Length; cell++)
+                foreach (var ((a, b), s) in bonds)
+                {
+                    Add(Swap(cells[cell].To, a, b), cells[cell].From, cell, s);
+                    Add(cells[cell].To, Swap(cells[cell].From, a, b), cell, -s);
+                }
+            total += cells.Length - RankModPrime(rows.Values.ToList(), cells.Length);
+        }
+        return 2 * total;
+    }
+
+    private static int Swap(int x, int a, int b) =>
+        ((x >> a) & 1) == ((x >> b) & 1) ? x : x ^ (1 << a) ^ (1 << b);
+
+    private static int RankModPrime(List<long[]> rows, int columns)
+    {
+        int rank = 0;
+        for (int col = 0; col < columns && rank < rows.Count; col++)
+        {
+            int pivot = rows.FindIndex(rank, r => r[col] != 0);
+            if (pivot < 0) continue;
+            (rows[rank], rows[pivot]) = (rows[pivot], rows[rank]);
+            long inverse = (long)BigInteger.ModPow(rows[rank][col], Prime - 2, Prime);
+            for (int r = rank + 1; r < rows.Count; r++)
+            {
+                if (rows[r][col] == 0) continue;
+                long factor = rows[r][col] * inverse % Prime;
+                for (int k = col; k < columns; k++)
+                    rows[r][k] = ((rows[r][k] - factor * rows[rank][k]) % Prime + Prime) % Prime;
+            }
+            rank++;
+        }
+        return rank;
     }
 
     private static ComplexMatrix BuildHeisenbergRingN3() =>

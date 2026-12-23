@@ -2,11 +2,11 @@
 """F50 sub-max sign-rep antisymmetric Pauli orbit verifier.
 
 Canonical statement: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md
-§Partial closed-form for sub-max via antisymmetric Pauli orbits.
+"The split by total spin", words of different letters.
 
-Checks that for each distinct-letter weight-w multiset on N sites, the totally
-antisymmetric Pauli tensor over the orbit is supported entirely in the
-corresponding sub-max block (K_3 S=1/2, K_4 S=0, K_6 S=0 vanishing).
+Checks that for each distinct-letter weight-w multiset on three and four sites,
+the totally antisymmetric Pauli tensor over the orbit is supported entirely in the
+corresponding sub-max block (K_3 S=1/2, K_4 S=0).
 """
 from __future__ import annotations
 
@@ -156,17 +156,11 @@ def main():
             A = antisym_pauli_op(N, ms)
             leak = np.linalg.norm(A - P_sub @ A @ P_sub)
             print(f"    antisym({''.join(ms)}): ||A − P·A·P|| = {leak:.2e} {'✓' if leak < 1e-10 else '✗'}")
+            assert np.linalg.norm(A) > 1 and leak < 1e-10, (N, w, ms, leak)
     print()
 
-    print("(3) K_6 S=0 vanishing prediction:")
-    N = 6
-    print(f"  At N={N}: distinct-letter count at every weight = 0")
-    print(f"  Empirical K_6 S=0 pure-weight pattern = (0, 0, 0, 0, 0, 0, 0)")
-    print(f"  ✓ Sign-rep antisym structurally predicts the vanishing")
-    print()
-
-    print("(4) Pattern HOLDS for small (N, S): K_3 S=1/2, K_4 S=0, K_6 S=0")
-    print("    Pattern FAILS for K_4 S=1, K_5, K_6 S=1/S=2 (non-sign-rep contributions)")
+    print("(3) What the other lower blocks hold, of K_4 at S=1 and of K_5 and K_6, is of other types:")
+    print("    f50_spin_isotypic_decomposition.py counts it.")
 
 
 if __name__ == "__main__":

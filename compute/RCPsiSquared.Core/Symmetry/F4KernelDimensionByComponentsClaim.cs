@@ -63,9 +63,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>ker L_H(G) = ker L_H(G_1) ⊗ ker L_H(G_2)</c> (standard Lyapunov/Sylvester
 /// kernel result). Together: <c>dim ker L_H(G) = Π_c (|c|+1)</c>. The 4 N=8 anchors
 /// remain bit-exact corroboration of the now-closed derivation (kernel dim is an
-/// integer, no rounding tolerance). The per-weight ker breakdown in
-/// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> Appendix (2026-05-17) corroborates
-/// the boundary upper-bound across chain / ring / star / K_n at N=3..5.</para>
+/// integer, no rounding tolerance). The exact counts in
+/// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> ("The other weights") corroborate the
+/// boundary upper-bound: N + 1 at weight 0 on every connected graph with three to six sites.</para>
 ///
 /// <para><b>What this claim is NOT.</b> It is not F4 itself (the Clebsch-Gordan
 /// closed form for Stat(N) = Σ_J m(J)·(2J+1)² which counts ALL stationary modes,
@@ -79,7 +79,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>experiments/spectral/DEGENERACY_PALINDROME.md</c> (Result 2: <c>d_real(0) = N+1</c>, proven via magnetization conservation; this is the connected-case upper-bound closure) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F4StationaryModeCountPi2Inheritance.cs</c> (parent F4 Clebsch-Gordan) +
 /// <c>compute/RCPsiSquared.Core/F1/F1GeneralTopologyVerifiedClaim.cs</c> (sister Tier 2 verification record / data record) +
-/// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> (Appendix 2026-05-17: per-weight ker breakdown corroborates the boundary upper-bound across chain/ring/star/K_n at N=3..5) +
+/// <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> (The other weights: N + 1 at weight 0 on every connected graph with three to six sites) +
 /// the four <c>simulations/results/f1_n8_n9_metrics/&lt;topology&gt;_N8.json</c> data files.</para>
 ///
 /// <para><b>Sister sharpenings from the same 2026-05-18 / 2026-05-19 N=8 + Python anchor sweep.</b> Three companion
@@ -165,7 +165,7 @@ public sealed class F4KernelDimensionByComponentsClaim : Claim
                "experiments/spectral/DEGENERACY_PALINDROME.md (Result 2: d_real(0) = N+1, proven via magnetization conservation) + " +
                "compute/RCPsiSquared.Core/Symmetry/F4StationaryModeCountPi2Inheritance.cs (parent F4 Clebsch-Gordan) + " +
                "compute/RCPsiSquared.Core/F1/F1GeneralTopologyVerifiedClaim.cs (sister Tier 2 verification record / data record) + " +
-               "docs/proofs/PROOF_WEIGHT1_DEGENERACY.md (Appendix 2026-05-17: per-weight ker breakdown corroborates the boundary upper-bound) + " +
+               "docs/proofs/PROOF_WEIGHT1_DEGENERACY.md (The other weights: N + 1 at weight 0 on every connected graph with three to six sites) + " +
                "simulations/results/f1_n8_n9_metrics/{chain,ring,star,k4_plus_disjoint_4chain}_N8.json")
     { }
 

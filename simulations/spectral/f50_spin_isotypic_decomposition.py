@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """F50 spin-isotypic decomposition of the per-weight ker for K_N.
 
-Canonical statement: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md
-§Spin-isotypic decomposition (partial closed-form for central-weight excess).
+Canonical statement: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "The split by total spin".
 
 Computes the per-spin × per-weight pure-weight ker dimension for K_N (N=3..6),
 splitting into single-block (operators supported in one spin sector) and
 multi-block (block-diagonal across multiple spin sectors) contributions. The
-max-spin baseline (2, 4, ..., 4, 2) is universal; sub-max sectors concentrate
-their mass at central weights and drive the K_N central-weight excess over chain.
+max-spin block holds (2, 4, ..., 4, 2) on every connected graph with equal bonds.
+The run stops where a count differs from that section; N = 6 takes most of the time.
 """
 from __future__ import annotations
 
@@ -107,6 +106,16 @@ def total_block_diagonal_per_weight(N, target_w, projs, tol=1e-7):
     return n_w - np.linalg.matrix_rank(big_T, tol=tol)
 
 
+# inside each level of K_N, from the lowest total spin to the highest, w = 0 .. N
+INSIDE = {3: [(0, 2, 2, 0), (2, 4, 4, 2)],
+          4: [(0, 0, 1, 0, 0), (0, 0, 26, 0, 0), (2, 4, 4, 4, 2)],
+          5: [(0, 0, 8, 8, 0, 0), (0, 0, 22, 22, 0, 0), (2, 4, 4, 4, 4, 2)],
+          6: [(0, 0, 0, 0, 0, 0, 0), (0, 0, 30, 124, 30, 0, 0), (0, 0, 38, 0, 38, 0, 0), (2, 4, 4, 4, 4, 4, 2)]}
+
+# across several levels, w = 2 .. N - 2
+ACROSS = {3: (), 4: (5,), 5: (20, 20), 6: (61, 12, 61)}
+
+
 def main():
     print("=" * 78)
     print("F50 spin-isotypic decomposition for K_N (single + multi-block)")
@@ -122,8 +131,9 @@ def main():
         print(header)
         print("  " + "-" * (len(header) - 2))
         sb_per_w = {w: 0 for w in range(N + 1)}
-        for lam, (P, dim) in projs.items():
+        for expected, (lam, (P, dim)) in zip(INSIDE[N], projs.items()):
             rows = [single_block_per_weight(N, w, P) for w in range(N + 1)]
+            assert tuple(rows) == expected, (N, lam, rows)
             for w, r in enumerate(rows):
                 sb_per_w[w] += r
             cols = " ".join(f"{r:>5}" for r in rows)
@@ -135,6 +145,7 @@ def main():
         mb = [totals[w] - sb_per_w[w] for w in range(N + 1)]
         mb_cols = " ".join(f"{m:>5}" for m in mb)
         print(f"  {'multi':>6} {'-':>4} {mb_cols} {sum(mb):>6}")
+        assert tuple(mb[2:N - 1]) == ACROSS[N], (N, mb)
         print()
 
 

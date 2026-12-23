@@ -3,7 +3,7 @@ Topology dependence of the Liouvillian degeneracy structure
 ============================================================
 Compares d_real(k) and d_total(k) across Chain, Star, Ring, Complete
 topologies for N=3..6 to determine whether the inner degeneracy
-structure (k >= 2) depends on the graph.
+structure (2 <= k <= N - 2) depends on the graph.
 
 Output: simulations/results/topology_degeneracy_comparison.txt
 """
@@ -93,7 +93,7 @@ for N in range(3, 7):
             log(f"  *** BUG: d_real(1) = {d_real[1]} < {2*N} (proof guarantees >= 2N) ***")
             verification_pass = False
         elif d_real[1] > 2 * N:
-            log(f"  NOTE: d_real(1) = {d_real[1]} > {2*N} (extra modes from multi-weight mixing)")
+            log(f"  NOTE: d_real(1) = {d_real[1]} > {2*N}")
         if not is_palindrome_real:
             log(f"  *** BUG: d_real not palindromic ***")
             verification_pass = False
@@ -178,7 +178,8 @@ for N in range(3, 7):
 
     if not same_real:
         any_difference_real = True
-        log(f"  N={N}: d_real DIFFERS across topologies")
+        differ = [k for k in range(N + 1) if len({d[k] for d in d_reals.values()}) > 1]
+        log(f"  N={N}: d_real DIFFERS across topologies at k = {', '.join(map(str, differ))}")
         for t, d in d_reals.items():
             log(f"    {t:10s}: {d}")
     else:
@@ -190,9 +191,7 @@ for N in range(3, 7):
 log()
 
 if any_difference_real:
-    log("RESULT A: d_real(k) is TOPOLOGY-DEPENDENT for k >= 2.")
-    log("The SWAP-invariance proof covers only k=0 and k=1.")
-    log("Inner degeneracy structure depends on the bond graph.")
+    log("RESULT A: d_real(k) is TOPOLOGY-DEPENDENT at the positions k listed above.")
 else:
     log("RESULT B: d_real(k) is TOPOLOGY-INDEPENDENT for all k tested.")
     log("Strong evidence for a universal formula d_real(k, N).")

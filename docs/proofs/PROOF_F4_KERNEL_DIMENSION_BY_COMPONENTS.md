@@ -41,9 +41,9 @@ The first three rows verify the connected-component specialisation (kernel dim =
 
 The Heisenberg bond Hamiltonian on bond (i, j) is
 
-    H_(i,j) = J · (X_i X_j + Y_i Y_j + Z_i Z_j) = 2J · (S_i · S_j)  −  (J/2) · I.
+    H_(i,j) = J · (X_i X_j + Y_i Y_j + Z_i Z_j) = 4J · (S_i · S_j) = J · (2·SWAP_(i,j) − I).
 
-All three terms preserve the joint Z-popcount w(σ) := #{i : σ_i ↑} on any computational-basis state, hence the global popcount
+Exchanging two sites preserves the joint Z-popcount w(σ) := #{i : σ_i ↑} on any computational-basis state, hence the global popcount
 
     Ŵ := Σ_l (I − Z_l) / 2
 
@@ -79,7 +79,7 @@ What Sections 1-2 establish constructively is the lower bound
 
     dim ker L_H(G) ≥ Π_c (|c| + 1),
 
-via the popcount-projector basis on each component plus tensor-product factorisation of kernels under the tensor-sum decomposition of L_H. The matching upper bound `dim ker L_H(G_c) ≤ |c| + 1` for any single connected component is closed by [The Palindrome Inside the Palindrome](../../experiments/spectral/DEGENERACY_PALINDROME.md) Result 2 (magnetization conservation), which proves that the only operators satisfying both `[H, Q] = 0` (Hamiltonian conservation) and `D(Q) = 0` (annihilated by the Z-dephasing dissipator) are the N+1 diagonal functions of total S_z: the identity operator and the N projectors onto magnetization sectors with total S_z = m for m ∈ {−|c|/2, ..., +|c|/2}. Equivalently in our basis these are exactly the |c|+1 popcount projectors P_n constructed in Section 1. There is no further independent kernel element to exhaust, so the lower bound saturates and `dim ker L_H(G_c) = |c| + 1` exactly. Combined with Section 2's tensor-sum kernel factorisation across disjoint components, this gives the full equality `dim ker L_H(G) = Π_c (|c| + 1)`, completing the Tier 1 derived chain.
+via the popcount-projector basis on each component plus tensor-product factorisation of kernels under the tensor-sum decomposition of L_H. The matching upper bound `dim ker L_H(G_c) ≤ |c| + 1` for any single connected component is closed by [The Palindrome Inside the Palindrome](../../experiments/spectral/DEGENERACY_PALINDROME.md) Result 2 (magnetization conservation), which proves that the only operators satisfying both `[H, Q] = 0` (Hamiltonian conservation) and `D(Q) = 0` (annihilated by the Z-dephasing dissipator) are the diagonal functions of total S_z, spanned by the |c|+1 projectors onto the magnetization sectors with total S_z = m for m ∈ {−|c|/2, ..., +|c|/2}. In our basis these are the popcount projectors P_n constructed in Section 1. There is no further independent kernel element to exhaust, so the lower bound saturates and `dim ker L_H(G_c) = |c| + 1` exactly. Combined with Section 2's tensor-sum kernel factorisation across disjoint components, this gives the full equality `dim ker L_H(G) = Π_c (|c| + 1)`, completing the Tier 1 derived chain.
 
 The connected-case upper bound was already proved (April 2026) inside DEGENERACY_PALINDROME's Result 2 derivation; the contribution of this proof file is the tensor-sum factorisation across multiple components (the new content surfaced by the four 2026-05-18 N=8 anchors with `K_4 + disjoint 4-chain`).
 
@@ -95,7 +95,7 @@ The Clebsch-Gordan route is the natural one given F4's existing structure (Σ_J 
 - Typed claim: [F4KernelDimensionByComponentsClaim](../../compute/RCPsiSquared.Core/Symmetry/F4KernelDimensionByComponentsClaim.cs) (Tier 1 derived 2026-05-19; `Predict(componentSizes)` returns Π(|c|+1))
 - Child claim, the opposite corner: [the span and node-lemma proof](PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md) and its `SeatCutBlindnessClaim` (F157) take ONE dephased seat instead of every site, in the single-excitation sector, and answer there the question this claim's registry bullet leaves open, which is which seat carries the γ: the kernel is `1 + dim commutant(H|_W)` with W the seat's Krylov complement. That proof also closes the narrower question the F4 seat sub-bullets end on, whether a zero-free open chain can make the component mechanism undercount; it cannot.
 - Data anchors: `simulations/results/f1_n8_n9_metrics/{chain,ring,star,k4_plus_disjoint_4chain}_N8.json` (`KernelDimension` field of each)
-- Corroborating per-weight ker breakdown: [the weight-1 degeneracy proof](PROOF_WEIGHT1_DEGENERACY.md) § Appendix 2026-05-17 (per-weight ker(w) decomposition across topologies; the w=0 row pins the kernel-projector count to N+1 for every connected graph tested at N=3..5, corroborating the boundary upper-bound used here)
+- The same question at every XY-weight: [the other weights](PROOF_WEIGHT1_DEGENERACY.md#the-other-weights) (the operators of each weight that commute with H, counted on every connected graph with three to six sites and equal bonds; the row w = 0 is N + 1 on each)
 - Related: [the general-topology extension](PROOF_F1_GENERAL_TOPOLOGY.md) (the (B, D2) parameterisation of the F1 residual norm under the same disconnected / weighted graph extensions used by this proof's Section 2)
 
 ## The kernel, drawn live

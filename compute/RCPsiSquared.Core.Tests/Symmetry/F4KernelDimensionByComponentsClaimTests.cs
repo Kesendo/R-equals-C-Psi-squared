@@ -41,9 +41,9 @@ public class F4KernelDimensionByComponentsClaimTests
     [Fact]
     public void Anchor_NamesProofWeight1Degeneracy()
     {
-        // PROOF_WEIGHT1_DEGENERACY.md Appendix 2026-05-17 provides the per-weight
-        // ker breakdown that corroborates the boundary upper-bound across
-        // chain/ring/star/K_n at N=3..5.
+        // PROOF_WEIGHT1_DEGENERACY.md, "The other weights", counts N + 1 operators of
+        // weight 0 on every connected graph with three to six sites, which corroborates
+        // the boundary upper-bound.
         Assert.Contains("PROOF_WEIGHT1_DEGENERACY", BuildClaim().Anchor);
     }
 

@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""F50 max-spin closed-form verification: Dicke endpoint ladder rungs.
+"""F50, the two highest levels in closed form: S = N/2 and S = N/2 - 1.
 
-Canonical statement and proof: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md
-§Spin-isotypic decomposition / max-spin closed-form.
+Canonical statement and proof: docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "The split by total spin".
 
-Checks that the conjectured Dicke endpoint basis spans the empirically-extracted
-pure-weight-w sym-supported subspace for N = 2..5 across all w. Two routes:
-(1) brute SVD nullspace of (I - P_sym⊗P_sym) on weight-w Pauli ops; (2) the
-proposed closed-form basis {|D_0⟩⟨D_w| ± h.c., |D_{N-w}⟩⟨D_N| ± h.c.}.
+(1) The two endpoint projectors |D_0⟩⟨D_0| and |D_N⟩⟨D_N| as sums over the {I, Z} words.
+(2) The top: the operators of one weight inside the symmetric space are spanned by
+|D_0⟩⟨D_w|, |D_{N-w}⟩⟨D_N| and their adjoints. Two routes for N = 2..5: the SVD nullspace of
+(I - P_sym x P_sym) on the weight-w Pauli words, and that basis.
+(3) Just below, on the complete graph K_N: 2(N^2 - 3N + 1) operators of weight 2 and as many of
+weight N - 2 for N >= 5, nothing else; counted by rank modulo a prime for N = 3..8. At N = 3 the two
+weights are 1 and 2 with 2 each, at N = 4 they are one, with 26: 20 of these families and 6 more.
 """
 from __future__ import annotations
 
 import sys
 import numpy as np
 from itertools import product, combinations
+
+from f50_per_weight_breakdown import rank_mod
 
 if sys.platform == "win32":
     try:
@@ -122,15 +126,45 @@ def verify_endpoint_projector_formulas(N):
     return diff_1, diff_2
 
 
+def just_below_the_top(N):
+    """Operators of each weight inside the level S = N/2 - 1 of K_N.
+
+    With p ones the states of the level are psi_f(x) = sum of f over the sites in x, sum f = 0. So an
+    operator between p and q ones is an N x N matrix M with zero row and column sums, read as
+    A(x, y) = sum of M over x times y; it has weight w when A is zero on every cell at another distance."""
+    ones = {p: [sum(1 << s for s in c) for c in combinations(range(N), p)] for p in range(1, N)}
+    for p, states in ones.items():
+        # psi_f belongs to the level: the sum of all swaps multiplies it by N(N - 3)/2
+        for s in range(N - 1):
+            f = [int(i == s) - int(i == s + 1) for i in range(N)]
+            psi = {x: sum(f[i] for i in range(N) if x >> i & 1) for x in states}
+            for x in states:
+                moved = sum(psi[x if (x >> a & 1) == (x >> b & 1) else x ^ (1 << a) ^ (1 << b)]
+                            for a, b in combinations(range(N), 2))
+                assert 2 * moved == N * (N - 3) * psi[x], (N, p, s, x)
+    sums = [[int(i == r) for i in range(N) for _ in range(N)] for r in range(N)]
+    sums += [[int(j == c) for _ in range(N) for j in range(N)] for c in range(N)]
+    counts = [0] * (N + 1)
+    for p, q in product(ones, repeat=2):
+        cells = [(bin(x ^ y).count("1"), [(x >> i & 1) * (y >> j & 1) for i in range(N) for j in range(N)])
+                 for x in ones[p] for y in ones[q]]
+        for w in {d for d, _ in cells}:
+            rows = {tuple(row) for d, row in cells if d != w}
+            counts[w] += N * N - rank_mod(np.array(sums + sorted(rows), dtype=np.int64))
+    return counts
+
+
 def main():
     print("=" * 78)
     print("F50 max-spin closed-form verification (Dicke endpoint ladder rungs)")
     print("=" * 78)
     print()
 
+    all_pass = True
     print("(1) Endpoint projector formulas |D_0⟩⟨D_0|, |D_N⟩⟨D_N|:")
     for N in [2, 3, 4, 5]:
         d1, d2 = verify_endpoint_projector_formulas(N)
+        all_pass &= d1 < 1e-10 and d2 < 1e-10
         marker1 = "✓" if d1 < 1e-10 else "✗"
         marker2 = "✓" if d2 < 1e-10 else "✗"
         print(f"  N={N}: ||Π(I+Z)/2^N − |D_0⟩⟨D_0|||  = {d1:.2e} {marker1}")
@@ -140,7 +174,6 @@ def main():
     print("(2) Full max-spin pure-weight basis = endpoint ladder rungs:")
     print(f"  {'N':>3} {'w':>3} {'empirical':>9} {'closed-form':>11} {'spans match?':>13}")
     print("  " + "-" * 50)
-    all_pass = True
     for N in [2, 3, 4, 5]:
         P_sym = sym_projector(N)
         for w in range(N + 1):
@@ -159,9 +192,19 @@ def main():
             print(f"  {N:>3} {w:>3} {r_emp:>9} {r_cf:>11} {marker:>13}")
     print()
     print(f"  ALL CHECKS PASS: {all_pass}")
+    assert all_pass
     print()
 
-    print("(3) Summary: max-spin block of M(N+1) decomposes as")
+    print("(3) K_N, the level S = N/2 - 1, operators of weight 0 .. N:")
+    for N in range(3, 9):
+        found = just_below_the_top(N)
+        expected = {3: [0, 2, 2, 0], 4: [0, 0, 26, 0, 0]}.get(
+            N, [2 * (N * N - 3 * N + 1) if w in (2, N - 2) else 0 for w in range(N + 1)])
+        assert found == expected, (N, found)
+        print(f"  N={N}: {found}")
+    print()
+
+    print("Summary: max-spin block of M(N+1) decomposes as")
     print("  - pure-weight ops (4N total): 2 at edges (w=0, N), 4 at each interior weight")
     print("  - multi-weight ops ((N-1)² total): middle Dicke transitions |D_k⟩⟨D_l|, k,l ∈ {1,...,N-1}")
     print("  - Total: (N+1)² operators in M(N+1)")

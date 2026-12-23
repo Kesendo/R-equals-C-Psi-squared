@@ -196,7 +196,7 @@ This (+8, −4, −4, 0) signature characterizes the "canonical symmetric" confi
 
 - **K_4 (full graph at N=4) gives the same signature, exactly**: F94 is blind to the diagonal bonds (0,2) and (1,3): the swaps 0↔2 and 1↔3 are symmetries of the ring and of the uniform dissipator, and |0+0+⟩ is invariant under both, so ρ(t) commutes with both swaps at all times and the two extra Heisenberg bonds, each a swap plus a constant, act on it trivially. The whole state is the same on both graphs, which [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) §2b meets in the concurrence book (on ring and complete graph alike, the best pair (1,3) peaks at CΨ = 0.201). This blindness is the diagnostic's robustness: F94 reads (+8, −4, −4, 0) for ring or K_4 equivalently.
 - **Chain gives (+5, −4, −1, 0)**: the chain breaks the 0 ↔ 2 reflection that ring and K_4 share, and the |10⟩ outcome moves from −4 to −1. The K_4 vs chain difference is +3 at |00⟩, 0 at |01⟩, −3 at |10⟩, 0 at |11⟩, a topology-asymmetry signature.
-- **Asymmetric initial states** (|++00⟩, |10+0⟩): F94 shifts in antisymmetric patterns between bit-flip-paired outcomes. The K_4 vs ring shift becomes visible: |++00⟩ pair (0,2) gives (0, −3, +3, 0) K_4 − Ring difference, |10+0⟩ pair (0,1) gives (−1, 0, +1, 0).
+- **Two initial states that at least one of those swaps moves** (|++00⟩, |10+0⟩) show the diagonal bonds: K_4 minus ring is an equal and opposite shift at two of the four outcomes, (0, −3, +3, 0) for |++00⟩ on pair (0,2) and (−1, 0, +1, 0) for |10+0⟩ on pair (0,1).
 
 This makes F94 a **(state, pair)-symmetry signature tool**:
 

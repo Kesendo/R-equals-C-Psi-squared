@@ -6,8 +6,8 @@ using RCPsiSquared.Core.Symmetry;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The exceptional couplings of F50 (<c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c>, "The count at
-/// exceptional couplings"): the count d_real(Re = −2γ) = 2N (+ δ_G, the weight-1 commutant's dimension) holds at
-/// every ratio γ/J outside a FINITE set E(N, G), and is exceeded on it. Live witness:
+/// exceptional couplings"): d_real(Re = −2γ) is the dimension of the weight-1 commutant, 2N on every connected
+/// graph with equal Heisenberg bonds but the triangle (8), at every ratio γ/J outside a FINITE set E(N, G), and more on it. Live witness:
 /// <see cref="ExceptionalCouplingWitness"/> (<c>inspect --root exceptional</c>, N ≤ 4), which recovers every block
 /// polynomial exactly over ℤ[i], counts and isolates its positive roots by Sturm's theorem, certifies the pinned
 /// minimal polynomials by exact division, measures the count at −2γ generically and at every point of E with the
@@ -24,10 +24,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para><b>Scope and fences.</b> Of H only Hermiticity and U(1) are used, so the localisation and the
 /// finiteness hold verbatim for XXZ and XY, where off E the count is that model's weight-1 commutant. E fences
-/// REAL eigenvalues only; totals that include oscillating modes (F33's 14 over the −2γ and −4γ rungs together at
+/// REAL eigenvalues only; totals that include oscillating modes (F33's 14 on each of the rungs −2γ and −4γ at
 /// N = 3) are measured off E, not covered. The argument sorts the blocks by parity at every rung, and at k = 1 both kinds close;
-/// at a rung k ≥ 2 the blocks of p − q ≡ k (mod 2) that hold cells at distance k are not fenced (their real modes
-/// are a question about H's commutant, the weight-k commutant and DEGENERACY_PALINDROME's weight-mixing modes on the chain), while the
+/// at a rung k ≥ 2 a block whose smallest or largest distance is k still forces pure weight k, and the blocks with cells
+/// at distance k and on both sides of it are not fenced (at all but finitely many couplings their real modes are a question about H's commutant, the weight-k commutant and DEGENERACY_PALINDROME's weight-mixing modes), while the
 /// blocks of p − q ≢ k whose distances straddle k reach the rung only on a finite set E_k by the same leading coefficient
 /// (THE_ONE_SQUARE §9, gate cube_moves_gate.py M7). The F1 palindrome carries the exceptions to the mirror rung N − 1,
 /// E_{N−k} = E_k.</para>
@@ -75,8 +75,8 @@ public sealed class ExceptionalCouplingSetClaim : Claim
                "leading coefficient Π(2 − 2·Hamming) ≠ 0 because a diagonal block holds only even distances. Off E, " +
                "every eigenvector and generalized eigenvector at a real −2γ is a weight-1 commutant mode (Absorption: " +
                "⟨n_XY⟩ = 1; odd p−q forces pure weight 1 and a left eigenvector; even p≠q is impossible), so " +
-               "d_real(Re = −2γ) is the weight-1 commutant's dimension, 2N on every tested connected graph and 2N+2 on " +
-               "K₃. On E the count is exceeded by modes mixing XY-weight 0 with weight ≥ 2. Only Hermiticity and U(1) " +
+               "d_real(Re = −2γ) is the weight-1 commutant's dimension, 2N on every connected graph with equal Heisenberg bonds but " +
+               "the triangle K₃, which has 2N+2. On E the count is exceeded by modes mixing XY-weight 0 with weight ≥ 2. Only Hermiticity and U(1) " +
                "of H are used (XXZ, XY verbatim). FENCES: real eigenvalues only; rung k = 1 only (at k = 2 the leading " +
                "coefficient vanishes); the F1 mirror carries E to the rung N−1. PROVED beside it (the count as a plane " +
                "crossing): every block (p,p) of a connected graph holds at most C(N,p) − 1 points (the Schur complement onto " +
@@ -103,13 +103,13 @@ public sealed class ExceptionalCouplingSetClaim : Claim
     }
 
     public override string DisplayName =>
-        "F50 at exceptional couplings: the count 2N holds off a finite set E(N, G) of γ/J";
+        "F50 at exceptional couplings: the count is the weight-1 commutant's off a finite set E(N, G) of γ/J";
 
     public override string Summary =>
         "a real eigenvalue −2γ needs ⟨n_XY⟩ = 1 (Absorption); odd blocks force pure weight 1, even off-diagonal " +
         "blocks are impossible, and the diagonal blocks (p,p) hold −2γ only at the finitely many positive roots of " +
         "det(B_pp + 2γ), leading coefficient Π(2 − 2·Hamming) ≠ 0; off E the count is the weight-1 commutant's " +
-        "(2N; K₃: 2N+2), on E it is exceeded; min E(chain) = 1/Q*_gap(N) measured at N = 2..5 and a consequence wherever the 2γ regime exists; live at " +
+        "(with equal Heisenberg bonds 2N on a connected graph; K₃: 2N+2), on E it is exceeded; min E(chain) = 1/Q*_gap(N) measured at N = 2..5 and a consequence wherever the 2γ regime exists; live at " +
         $"inspect --root exceptional ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -147,7 +147,7 @@ public sealed class ExceptionalCouplingSetClaim : Claim
                          "N = 2 the coherence horizon's point of CoherenceHorizonClaim); totals with oscillating modes only " +
                          "measured off E; Pauli J throughout");
             yield return new InspectableNode("fences",
-                summary: "real eigenvalues only; rung k = 1 only (at a rung k ≥ 2 the blocks of p − q ≡ k mod 2 with cells at distance k are not fenced, their real modes being a question about H's commutant, " +
+                summary: "real eigenvalues only; rung k = 1 only (at a rung k ≥ 2 the blocks with cells at distance k and on both sides of it are not fenced, their real modes being, at all but finitely many couplings, a question about H's commutant, " +
                          "while the blocks of p − q ≢ k whose distances straddle k reach the rung only on a finite E_k, THE_ONE_SQUARE §9); uniform γ; the F1 " +
                          "mirror carries E to rung N−1; XXZ and XY verbatim with their own commutant off E");
             yield return Absorption;   // typed parent edge

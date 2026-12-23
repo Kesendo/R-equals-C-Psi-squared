@@ -11,7 +11,7 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The exceptional couplings of F50, live (<c>inspect --root exceptional</c>). The count
-/// d_real(Re = −2γ) = 2N of <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> holds at every ratio γ/J
+/// d_real(Re = −2γ) = 2N of a connected graph with equal Heisenberg bonds (2N + 2 on K₃) of <c>docs/proofs/PROOF_WEIGHT1_DEGENERACY.md</c> holds at every ratio γ/J
 /// outside a finite set E(N, G): by the Absorption Theorem a real eigenvalue −2γ needs ⟨n_XY⟩ = 1, which
 /// only the diagonal joint-popcount blocks (p, p) can reach without pure weight 1, and in them
 /// P_p(γ) = det(B_pp(γ) + 2γ·I) is a polynomial with leading coefficient Π(2 − 2·Hamming) ≠ 0. E(N, G)

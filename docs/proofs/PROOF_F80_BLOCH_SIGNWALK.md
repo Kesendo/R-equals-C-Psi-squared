@@ -216,7 +216,7 @@ After Step 4, we have established that all 4 Π²-odd Pauli pairs give the same 
 
     Spec(M) = {±2i · E : E ∈ Spec_{many-body}(H)}    (multi-set equality)
 
-with multiplicity mult_M(2i·λ) = mult_H(λ) · 2^N. M's distinct eigenvalues equal 2i times H's distinct many-body eigenvalues, no kernel. The 2^N factor comes from the bra-side dimension of operator space. H is taken as the chain Hamiltonian with bond coupling c and no dissipator (γ-independent by Master Lemma). Hence:
+with multiplicity mult_M(2i·λ) = mult_H(λ) · 2^N. M's distinct eigenvalues equal 2i times H's distinct many-body eigenvalues, no kernel. The 2^N factor is the dimension of the side of operator space on which M is the identity. H is taken as the chain Hamiltonian with bond coupling c and no dissipator (γ-independent by Master Lemma). Hence:
 
     cluster value of M = 2 · |H many-body eigenvalue|
 
@@ -302,7 +302,7 @@ What F80 reveals is the **explicit spectral shape** of this mirror-defect for ch
 
     **‖M‖²_F = 4 · ‖H‖²_F · 2^N**   (Frobenius norm exactly proportional to H's)
 
-So, for the (X,Y) and (Y,X) bond pairs, M is **literally equal** to -2i · (H ⊗ I_bra), where I_bra is the identity on the bra-factor of operator space (dim 2^N); the pairs (X,Z) and (Z,X) instead give M = +2i·(I_ket⊗Hᵀ) (Step 5 proof, sign s = −1). The mirror-defect has the **same spectrum** as the Hamiltonian (×2i) and the **same Frobenius norm** (×4·2^N) because it *is* H ⊗ I_bra up to the -2i scalar.
+So, for the (X,Y) and (Y,X) bond pairs, M is **literally equal** to -2i · (H ⊗ I_bra), where I_bra is the identity on the bra-factor of operator space (dim 2^N); the pairs (X,Z) and (Z,X) instead give M = +2i·(I_ket⊗Hᵀ) (Step 5 proof, sign s = −1). The mirror-defect has the **same spectrum** as the Hamiltonian (×2i) and the **same Frobenius norm** (×4·2^N) because it *is* H on one side of the operator space and the identity on the other, up to the scalar ∓2i.
 
 The equality is literal, not merely unitary-equivalent: [`f80_step5_recon.py`](../../simulations/f80_step5_recon.py) verifies at N=3,4,5 that in the σ_(a,b) basis M's off-diagonal norm is at machine zero (~10⁻¹³) and every diagonal entry is −2i·E_a. There is no scrambling; the eigenvectors of M are exactly the H-eigen-operators σ_(a,b).
 
@@ -310,7 +310,7 @@ This is structurally remarkable:
 
 - The defect's **magnitude** is exactly calibrated by ‖H‖ (Frobenius norm relation).
 - The defect's **spectrum** exactly reproduces H's spectrum (with 2i factor and 2^N multiplicity).
-- The bra-side carries no spectral information; it is a passive "echo chamber" that multiplies multiplicities by 2^N.
+- One side carries no spectral information, the bra side for (X,Y) and (Y,X), the ket side for (X,Z) and (Z,X); it is a passive "echo chamber" that multiplies multiplicities by 2^N.
 - The eigenvectors of M are exactly the H-eigen-operators σ_(a,b) = |E_a⟩⟨E_b|.
 
 **Translation between layers:**
@@ -322,9 +322,9 @@ This is structurally remarkable:
 | Operator (F80) | M = Π·L_H·Π⁻¹ + L_H = -2i·H⊗I or +2i·I⊗Hᵀ (non-truly chain Π²-odd; which one is the Step 5 sign s) | M residual ∝ H |
 | Spinor (Majorana 1937) | ψ = ψ^c, particle = antiparticle | Self-conjugate fermion field |
 
-All three are different abstraction levels of the same phenomenon: an **involutive symmetry (Π or C) that picks out a self-conjugate subspace, with the residual being a structured deviation from perfect self-conjugacy**.
+The four rows are different abstraction levels of the same phenomenon: a **symmetry (Π or C) that picks out a self-conjugate subspace, with the residual being a structured deviation from perfect self-conjugacy**. C is an involution; Π has order four, and only within a sector of Π², and up to a phase, is it one too.
 
-For truly H, the deviation is zero (perfect mirror, ground state of the palindrome). For non-truly H, the deviation is a specific operator that **carries the algebraic structure of H itself**, propagated to operator space via the bra-side identity.
+For truly H, the deviation is zero (perfect mirror, ground state of the palindrome). For non-truly H, the deviation is a specific operator that **carries the algebraic structure of H itself**, propagated to operator space via the identity on the bra or the ket side.
 
 **The discovery is**: the mirror-defect, when it exists, is calibrated by H. The Hamiltonian provides its own "yardstick" for the gap between the two mirror sectors. **H is the distance.**
 

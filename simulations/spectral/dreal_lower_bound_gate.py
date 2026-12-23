@@ -22,6 +22,9 @@ G2b (exact) chain, N = 5..8: the multiset operators together with the exact rati
 G2c (exact) N = 4: c_2 = 13 on the chain and 23 on the ring by ranks over Q, one below the stored d_real(2) = 14 and 24.
 G4 (measured) chain N = 8, block (4,4): two real eigenvalues on the center line against a weight-4 commutant of one there.
 G5 (measured reading) ring, star, complete at N = 4..6: modular c_k equals the stored d_real except the ring at N = 4, k = 2.
+G6 (measured) the graph K_{2,4} at N = 6, two sites joined to each of the four others: d_real(3) = 68 at gamma/J = 0.3 and
+   1.37 against a weight-3 commutant of 60 (modulo two primes), two weight-mixing real modes in each of the blocks (2,3),
+   (3,2), (3,4) and (4,3) and none in any other.
 G3 (reading) the stored d_real rows (chain N = 2..7 from DEGENERACY_PALINDROME; ring, star, complete N = 4..6 read from
    simulations/results/topology_degeneracy_comparison.txt) sit at or above the bound in every entry.
 Output: simulations/results/dreal_lower_bound_gate.txt. Run from the repo root: python simulations/spectral/dreal_lower_bound_gate.py"""
@@ -252,6 +255,28 @@ for kind, byN in rows5.items():
 say(f"G5 modular c_k against the stored d_real on ring, star, complete, N = 4..6: differences (kind, N, k, c_k, d_real) = {mismatch}")
 check("G5 the modular commutant counts equal the stored d_real everywhere except the ring at N = 4, k = 2 (23 against 24)",
       mismatch == [("ring", 4, 2, 23, 24)])
+
+# ---------------------------------------------------------------- G6: K_{2,4}, weight-mixing real modes beside the center block (measured)
+N, k = 6, 3; H24 = heisenberg(N, [(a, b) for a in (0, 1) for b in range(2, 6)], [1] * 8)
+Hr24 = np.round(H24.real).astype(np.int64); sector = [[i for i in range(2 ** N) if bin(i).count("1") == p] for p in range(N + 1)]
+real6 = {0.3: {}, 1.37: {}}; comm6 = {p: {} for p in PRIMES}; worst_on = 0.0; next_off = float("inf")
+for pa, A in enumerate(sector):
+    for pb, B in enumerate(sector):
+        M, cols = block_matrix(N, Hr24, pa, pb, k)
+        for p in PRIMES: comm6[p][pa, pb] = len(cols) - rank_mod(M.copy(), p) if cols else 0
+        ad = np.kron(H24[np.ix_(A, A)], np.eye(len(B))) - np.kron(np.eye(len(A)), H24[np.ix_(B, B)].T)
+        ham = np.diag([float(bin(a ^ b).count("1")) for a in A for b in B])
+        for g in real6:
+            dist = np.sort(np.abs(np.linalg.eigvals(-1j * ad - 2 * g * ham) + 2 * g * k))
+            on = real6[g][pa, pb] = int(np.sum(dist < 1e-12))
+            if on: worst_on = max(worst_on, dist[on - 1])
+            if on < len(dist): next_off = min(next_off, dist[on])
+extra = [{b: n - comm6[p][b] for b, n in real6[g].items() if n != comm6[p][b]} for g in real6 for p in PRIMES]
+check("G6 K_{2,4}, N = 6, k = 3: d_real 68 against a commutant of 60, two weight-mixing real modes in each of the blocks (2,3), (3,2), "
+      "(3,4), (4,3) (on the line within 1e-12, the next at least 1e-4 away; float, measured)",
+      all(sum(v.values()) == 68 for v in real6.values()) and all(sum(v.values()) == 60 for v in comm6.values())
+      and all(e == {(2, 3): 2, (3, 2): 2, (3, 4): 2, (4, 3): 2} for e in extra) and next_off > 1e-4,
+      f"d_real {[sum(v.values()) for v in real6.values()]}, commutant {[sum(v.values()) for v in comm6.values()]}, farthest on the line {worst_on:.1e}, nearest off it {next_off:.1e}")
 
 # ---------------------------------------------------------------- G3
 stored = {"chain": {2: [3, 4, 3], 3: [4, 6, 6, 4], 4: [5, 8, 14, 8, 5], 5: [6, 10, 14, 14, 10, 6],

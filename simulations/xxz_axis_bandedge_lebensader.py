@@ -89,8 +89,8 @@ def slowest_mode(N, Delta, basis_mats, basis_nxy, gamma=GAMMA):
 
 def is_lebensader(by):
     """The robust regime test: the Lebensader is I/Z-dominated (n_XY=0 outweighs the
-    single-magnon n_XY=1). Im=0 alone is unreliable: at the SU(2) point the degenerate
-    band-edge +/-omega pair yields a real (Im=0) combination that is still n_XY=1."""
+    single-magnon n_XY=1). Im=0 alone is unreliable: operators of weight n_XY=1 that
+    commute with H stand still at rate 2*gamma as well (docs/proofs/PROOF_WEIGHT1_DEGENERACY.md)."""
     return by.get(0, 0.0) > by.get(1, 0.0)
 
 

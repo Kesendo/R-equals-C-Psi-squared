@@ -359,7 +359,7 @@ strengths on any graph: the sum, not any single X_j, commutes with H,
 and each of its Pauli strings carries one X or Y letter, and each X or Y
 letter costs 2γ under the dephasing. These two are the Z-free members of
 the weight-one modes of the registry's
-[F50](../ANALYTICAL_FORMULAS.md#f50), in its proven lower bound
+[F50](../ANALYTICAL_FORMULAS.md#f50)
 ([proof](../proofs/PROOF_WEIGHT1_DEGENERACY.md#the-2n-conserved-operators-explicitly));
 this entry uses only that they exist, not F50's count of them.
 Everything built from the total spin alone splits into modes of this

@@ -393,7 +393,7 @@ neural justifications without classifying unrelated entries.
 **Date:** April 3, 2026
 **Tag:** untagged
 **Status:** partially answered
-**Disposition:** On the open chain a closed-form weight-1 commutant mode sits in every block (p, p+1) where (1 − Δ²)·U_{|N−1−2p|−1}(Δ) = 0 or p = (N−1)/2, so off the finite exceptional set d_real(Re = −2γ) = 2 at odd N and 0 at even N for generic Δ; that there are no others is read through N = 8 and not derived (`docs/proofs/PROOF_WEIGHT1_DEGENERACY.md`, What breaks the result, and what the anisotropic chain keeps). Other graphs stay open.
+**Disposition:** On the open chain with equal bonds one closed-form weight-1 commutant mode sits in every block (p, p+1) and its transpose where (1 − Δ²)·U_{|N−1−2p|−1}(Δ) = 0 or p = (N−1)/2, and nothing else of weight 1 commutes (proved), so off the finite exceptional set d_real(Re = −2γ) = 2 at odd N and 0 at even N for every Δ that is not the cosine of a rational multiple of π (`docs/proofs/PROOF_WEIGHT1_DEGENERACY.md`, What breaks the result, and what the anisotropic chain keeps; the ring is decided there too, and Δ = −1 on the connected bipartite graphs). The rest is not worked out there.
 
 ### OQ-089
 
@@ -1466,7 +1466,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-086
 
-**Question:** **Higher grid positions: topology-dependent (resolved).** The d_real(2) sequence differs between topologies (Chain=14, Star=16, Complete=36 at N=4). The weight-2 kernel vectors transform under mixed (non-trivial) S_N representations -- the triangle inequality argument from Step 5 does not apply. A universal formula for d_real(k≥2) does not exist; any formula must incorporate the graph's bond structure. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
+**Question:** **Higher grid positions: topology-dependent (resolved).** The d_real(2) sequence differs between topologies (Chain=14, Star=16, Complete=36 at N=4). The weight-2 kernel can hold more than the SWAP-invariant sums, and does on the chain from N = 4 on: an operator can commute with the sum of the bonds and not with each. A universal formula for d_real(k) at 2 ≤ k ≤ N − 2 does not exist; any formula must incorporate the graph's bond structure. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
 
 **Source:** `docs/proofs/PROOF_WEIGHT1_DEGENERACY.md` (line 334)
 **Section:** Open questions
@@ -1476,7 +1476,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-087
 
-**Question:** **Topology dependence: confirmed (resolved).** d_real(k) depends on the graph structure for k ≥ 2. Tested on Chain, Star, Ring, Complete for N = 3, ..., 6. Only k = 0 (N+1) and k = 1 (2N) are universal.
+**Question:** **Topology dependence: confirmed (resolved).** d_real(k) depends on the graph structure for 2 ≤ k ≤ N − 2. Tested on Chain, Star, Ring, Complete for N = 3, ..., 6. On connected graphs with equal bonds, off finitely many γ/J, k = 0 and N (N+1) and k = 1 and N − 1 (2N, the triangle's 8 apart) do not show the graph.
 
 **Source:** `docs/proofs/PROOF_WEIGHT1_DEGENERACY.md` (line 342)
 **Section:** Open questions
@@ -2193,7 +2193,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-121
 
-**Question:** ~~**Analytical derivation of d_real(1) = 2N.**~~ **RESOLVED.** The 2N modes are the Z-count operators T_c^{(a)}, proven via SWAP invariance. See [Proof](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md).
+**Question:** ~~**Analytical derivation of d_real(1) = 2N.**~~ **RESOLVED.** The 2N modes are the Z-count operators T_c^{(a)}, which commute with every SWAP ([proof](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md)); on a connected graph with equal bonds but the triangle nothing else of weight 1 commutes with H ([proof](../docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md)).
 
 **Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 390)
 **Section:** Open questions
@@ -3299,13 +3299,13 @@ The record points to a measurement (SPAM) offset (a static late phase, equal ⟨
 
 ### OQ-122
 
-**Question:** **Closed form for inner positions: topology-dependent (partially resolved).** d_real(2) differs between topologies (Chain=14, Star=16, Complete=36 at N=4). No universal formula exists for k ≥ 2. The weight-2 kernel vectors transform under mixed S_N representations, not the trivial representation as at k=1. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
+**Question:** **Closed form for inner positions: topology-dependent (partially resolved).** d_real(2) differs between topologies (Chain=14, Star=16, Complete=36 at N=4). No universal formula exists for 2 ≤ k ≤ N − 2. The weight-2 kernel can hold more than the SWAP-invariant sums, and does on the chain from N = 4 on. See [Weight-2 Kernel](../experiments/spectral/WEIGHT2_KERNEL.md).
 
 **Source:** `experiments/spectral/DEGENERACY_PALINDROME.md` (line 394)
 **Section:** Open questions
 **Date:** April 3, 2026
 **Tag:** closed-form
-**Status:** resolved (see `review/MERGE_LOG_closed-form.md` -- no universal closed form for k ≥ 2, structural reason: weight-2 kernel vectors transform under mixed S_N representations; full analysis in WEIGHT2_KERNEL.md)
+**Status:** resolved (see `review/MERGE_LOG_closed-form.md` -- no universal closed form; the weights it holds for, the reason and the full analysis in `experiments/spectral/WEIGHT2_KERNEL.md`)
 
 ### OQ-139
 

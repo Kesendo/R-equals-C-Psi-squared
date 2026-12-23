@@ -13,10 +13,10 @@ N = 3
               d_total= [4, 14, 14, 4]  palindrome=✓
   ring      : d_real = [4, 8, 8, 4]  palindrome=✓
               d_total= [4, 16, 16, 4]  palindrome=✓
-  NOTE: d_real(1) = 8 > 6 (extra modes from multi-weight mixing)
+  NOTE: d_real(1) = 8 > 6
   complete  : d_real = [4, 8, 8, 4]  palindrome=✓
               d_total= [4, 16, 16, 4]  palindrome=✓
-  NOTE: d_real(1) = 8 > 6 (extra modes from multi-weight mixing)
+  NOTE: d_real(1) = 8 > 6
 
   d_real comparison (N=3):
   Topology    k=0  k=1  k=2  k=3
@@ -140,30 +140,28 @@ SUMMARY
 
 d_real(k) comparison across all N:
 
-  N=3: d_real DIFFERS across topologies
+  N=3: d_real DIFFERS across topologies at k = 1, 2
     chain     : [4, 6, 6, 4]
     star      : [4, 6, 6, 4]
     ring      : [4, 8, 8, 4]
     complete  : [4, 8, 8, 4]
-  N=4: d_real DIFFERS across topologies
+  N=4: d_real DIFFERS across topologies at k = 2
     chain     : [5, 8, 14, 8, 5]
     star      : [5, 8, 16, 8, 5]
     ring      : [5, 8, 24, 8, 5]
     complete  : [5, 8, 36, 8, 5]
-  N=5: d_real DIFFERS across topologies
+  N=5: d_real DIFFERS across topologies at k = 2, 3
     chain     : [6, 10, 14, 14, 10, 6]
     star      : [6, 10, 30, 30, 10, 6]
     ring      : [6, 10, 22, 22, 10, 6]
     complete  : [6, 10, 54, 54, 10, 6]
-  N=6: d_real DIFFERS across topologies
+  N=6: d_real DIFFERS across topologies at k = 2, 3, 4
     chain     : [7, 12, 19, 16, 19, 12, 7]
     star      : [7, 12, 68, 32, 68, 12, 7]
     ring      : [7, 12, 33, 16, 33, 12, 7]
     complete  : [7, 12, 133, 140, 133, 12, 7]
 
-RESULT A: d_real(k) is TOPOLOGY-DEPENDENT for k >= 2.
-The SWAP-invariance proof covers only k=0 and k=1.
-Inner degeneracy structure depends on the bond graph.
+RESULT A: d_real(k) is TOPOLOGY-DEPENDENT at the positions k listed above.
 
 d_total topology-dependent: YES
 Verification (k=0, k=1, palindrome): PASS

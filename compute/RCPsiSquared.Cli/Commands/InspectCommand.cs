@@ -732,7 +732,7 @@ public static class InspectCommand
             RequiresN: false, HonorsOptionalN: true),
         new("exceptional", "F50 AT EXCEPTIONAL COUPLINGS (proof PROOF_WEIGHT1_DEGENERACY.md, claim " +
             "ExceptionalCouplingSetClaim): the count d_real(Re = −2γ) = the weight-1 commutant's dimension (2N on " +
-            "every tested connected graph, 2N+2 on K₃) holds at every γ/J outside the finite set E(N, G) of positive " +
+            "every connected graph with equal Heisenberg bonds but the triangle K₃, which has 2N+2) holds at every γ/J outside the finite set E(N, G) of positive " +
             "roots of det(B_pp + 2γ) on the diagonal joint-popcount blocks. The witness recovers every block " +
             "polynomial EXACTLY over ℤ[i] (dim+1 Berkowitz determinants on the repo's own blocks, integer " +
             "interpolation), checks the builder's dissipator diagonal against the cell's Hamming count exactly (the " +

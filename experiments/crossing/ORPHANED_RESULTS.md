@@ -282,14 +282,14 @@ system's Bohr frequencies. The fitted envelope is not assigned to the middle
 palindromic rate. Calling the response a standing wave would additionally
 require spatial eigenvector or current evidence not recorded here.
 
-### Ring = Complete is a symmetry result (connects to: PROOF_WEIGHT1_DEGENERACY)
+### Ring = Complete is a symmetry result (connects to: PROOF_F94_BORN_DOMINANT_FOUR_THIRDS)
 
 Ring and complete graph give identical dynamics for |0+0+⟩, exactly. The
 complete graph's extra bonds are the diagonals, 2·SWAP − 1 each, and the ring
 dynamics keeps |0+0+⟩'s symmetry under swapping qubits 0↔2 and 1↔3, so they
 never act (§2b). For asymmetric initial states they do act:
-[PROOF_WEIGHT1_DEGENERACY](../../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md) finds
-K₄ and the ring apart for |++00⟩ and |10+0⟩.
+[PROOF_F94_BORN_DOMINANT_FOUR_THIRDS](../../docs/proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md)
+finds K₄ and the ring apart for |++00⟩ and |10+0⟩.
 
 ### The Mandelbrot-Palindrome gap is real (honest, connects to: WEAKNESSES_OPEN_QUESTIONS)
 

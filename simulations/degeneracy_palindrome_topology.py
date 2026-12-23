@@ -10,11 +10,12 @@ changes. This feeds those spectra through the same machinery.
 Gate-first questions (an assert that CAN fire is the find):
   G1. Palindrome d(k)=d(N-k): must hold for EVERY topology (Pi is topology-independent). A failure
       would mean a data/model problem, not physics.
-  G2. d_real(0) = N+1 universal? (the N+1 magnetization-sector conserved quantities; U(1) holds for
-      any Heisenberg graph -> expected universal.)
-  G3. d_real(1) = 2N universal? (the document's SWAP-invariance proof; SWAP-invariance is exact only
-      on the complete graph -> this is the one most likely to BREAK off-chain. If it breaks, the 2N
-      is chain/graph-specific, a real finding for Open Question 2.)
+  G2. d_real(0) = N+1 universal? (the projectors on the N+1 magnetization sectors commute with H on
+      every Heisenberg graph, by U(1); at weight 0 nothing else does where the graph is connected: F4.)
+  G3. d_real(1) = 2N universal? (at least 2N on every graph, since the sums T_c commute with every
+      SWAP; equal, off finitely many gamma/J, on every connected graph with equal bonds but the
+      triangle, which is ring and complete graph at N = 3 and has 8:
+      docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md.)
   Then: compare the inner d_real(k>=2) sequences across topologies (the document says these are
   topology-dependent; here is the systematic table).
 
@@ -68,7 +69,7 @@ print("REFERENCE GATE PASS: the machinery reproduces the chain document.\n")
 print("=" * 92)
 print("TOPOLOGY SWEEP: d_real(k) and the gates G1 (palindrome), G2 (N+1), G3 (2N)")
 print("=" * 92)
-g1_all, g2_all, g3_all = True, True, True
+g1_all, g2_all, g3_off = True, True, []
 inner = {t: {} for t in TOPOS}
 for N in range(3, 7):
     print(f"\n  N={N}:")
@@ -82,7 +83,8 @@ for N in range(3, 7):
         d1_ok = dr[1] == 2 * N
         g1_all &= pal
         g2_all &= d0_ok
-        g3_all &= d1_ok
+        if not d1_ok:
+            g3_off.append(f"{topo} N={N}: {dr[1]}")
         inner[topo][N] = dr
         flags = f"pal={'Y' if pal else 'N'} d0={dr[0]}{'=N+1' if d0_ok else '!=N+1'} " \
                 f"d1={dr[1]}{'=2N' if d1_ok else '!=2N'}"
@@ -91,7 +93,9 @@ for N in range(3, 7):
 print("\n" + "-" * 92)
 print(f"  G1 palindrome d(k)=d(N-k), all topologies:  {'HOLDS' if g1_all else 'BROKEN'}")
 print(f"  G2 d_real(0) = N+1, all topologies:         {'HOLDS' if g2_all else 'BROKEN'}")
-print(f"  G3 d_real(1) = 2N,  all topologies:         {'HOLDS' if g3_all else 'BROKEN (chain/graph-specific!)'}")
+g3_all = g3_off == ["ring N=3: 8", "complete N=3: 8"]  # the triangle, under both its names, and nothing else
+print(f"  G3 d_real(1) = 2N, the triangle 8:          {'HOLDS' if g3_all else 'BROKEN, not 2N at ' + ', '.join(g3_off)}")
+assert g1_all and g2_all and g3_all
 
 # ---- inner-position table (Open Question 2: topology-dependent inner degeneracies) ----
 print("\n" + "=" * 92)

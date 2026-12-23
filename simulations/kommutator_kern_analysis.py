@@ -194,19 +194,22 @@ def compare_subspaces(kernel_vectors, w1_basis, csv_data, N):
 
     # Convert CSV eigenvectors to w1-basis coefficient vectors
     eig_vecs = np.zeros((n_eig, n_w1), dtype=complex)
+    elsewhere = 0.0  # the largest coefficient at a weight other than 1
     for ei, pauli_dict in csv_data.items():
         for label, coeff in pauli_dict.items():
             if label in label_to_idx:
                 eig_vecs[ei, label_to_idx[label]] = coeff
+            else:
+                elsewhere = max(elsewhere, abs(coeff))
 
-    # Compute overlap matrix: kernel_vecs (n_ker × n_w1) vs eig_vecs (n_eig × n_w1)
-    # Both should span the same n_ker-dimensional subspace
-    # Check via rank of combined matrix
-    combined = np.vstack([kernel_vectors, eig_vecs])
-    _, S_comb, _ = np.linalg.svd(combined, full_matrices=False)
-    rank_combined = np.sum(S_comb > TOL)
+    # The rank of both sets together does not move when an eigenvector is missing,
+    # so the rank of the eigenvectors alone counts too. Vh holds the conjugated kernel.
+    ranks = [int(np.sum(np.linalg.svd(rows, compute_uv=False) > TOL))
+             for rows in (eig_vecs, np.vstack([kernel_vectors.conj(), eig_vecs]))]
+    same = ranks == [n_ker, n_ker] and elsewhere < TOL
 
-    return rank_combined, f"rank(kernel ∪ eigvec) = {rank_combined} (expect {n_ker})"
+    return same, (f"rank(eigvec) = {ranks[0]}, rank(kernel ∪ eigvec) = {ranks[1]} (expect {n_ker} each), "
+                  f"off weight 1: {elsewhere:.0e}")
 
 
 # ─────────────────────────────────────────────
@@ -259,6 +262,7 @@ for N in range(2, 8):
     for ki in range(dim_ker):
         v_op = reconstruct_operator(kernel_vectors[ki], w1_basis)
         frob = verify_commutator_zero(H, v_op)
+        all_pass &= bool(frob < TOL)
         status_v = "PASS" if frob < TOL else f"FAIL ({frob:.2e})"
         log(f"    Kernel vector #{ki}: ||[H,v]||_F = {frob:.2e} [{status_v}]")
     log()
@@ -293,11 +297,12 @@ for N in range(2, 8):
     # Compare with eigenvector CSVs
     csv_data = load_eigvec_csv(N)
     if csv_data is not None:
-        rank_combined, msg = compare_subspaces(kernel_vectors, w1_basis, csv_data, N)
-        match = rank_combined == dim_ker if rank_combined is not None else False
+        match, msg = compare_subspaces(kernel_vectors, w1_basis, csv_data, N)
+        all_pass &= match
         status_csv = "✓ same subspace" if match else "✗ DIFFERENT"
         log(f"  CSV comparison: {msg} {status_csv}")
     else:
+        all_pass &= N == 7  # the eigenvectors are stored for N = 2 to 6
         log(f"  CSV comparison: no CSV file for N={N}")
     log()
 
@@ -333,8 +338,10 @@ for N in range(2, 8):
     sx_proj = kernel_vectors @ sx_coeffs
     sy_proj = kernel_vectors @ sy_coeffs
 
-    sx_in_ker = np.linalg.norm(sx_proj) > TOL
-    sy_in_ker = np.linalg.norm(sy_proj) > TOL
+    # An operator lies in the kernel when its projection is as long as itself
+    sx_in_ker = abs(np.linalg.norm(sx_proj) - np.linalg.norm(sx_coeffs)) < TOL
+    sy_in_ker = abs(np.linalg.norm(sy_proj) - np.linalg.norm(sy_coeffs)) < TOL
+    all_pass &= bool(sx_in_ker and sy_in_ker)
 
     log(f"  N={N}: S_x in kernel: {'✓' if sx_in_ker else '✗'} "
         f"(||proj||={np.linalg.norm(sx_proj):.6f})  "
@@ -433,7 +440,7 @@ for N in range(2, 6):  # detailed for small N
 log("=" * 70)
 log("SUMMARY")
 log("=" * 70)
-log(f"  dim(ker([H,·]|_{{w=1}})) = 2N confirmed: {'✓ ALL N' if all_pass else '✗ FAILED'}")
+log(f"  dim(ker([H,·]|_{{w=1}})) = 2N and the checks above: {'✓ ALL N' if all_pass else '✗ FAILED'}")
 log()
 log("  Results by N:")
 for N in range(2, 8):
@@ -446,3 +453,4 @@ out_path = RESULTS_DIR / "kommutator_kern.txt"
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(output_lines))
 print(f"\n>>> Results saved to: {out_path}")
+sys.exit(0 if all_pass else 1)

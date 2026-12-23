@@ -8,7 +8,7 @@ HandoverFloorClaim). Both = the interior/Lebensader dressed mode's light content
   (1) THE FLOOR is exact and model-independent: the bright band-edge single-magnon coherence
       |vac><magnon| sits at rate = 2*gamma (<n_XY> = 1) for ALL Delta - it is an
       eigenoperator of [H_XXZ, .] (lambda = -2g + i*E_k; the ZZ shifts only the frequency E_k,
-      not Re). So even though F50's 2N-degeneracy COUNT breaks for Delta!=1, the floor persists.
+      not Re). So even though F50's 2N-degeneracy COUNT need not hold at Delta!=1, the floor does.
   (2) Delta* = where the Lebensader rate crosses that floor: at Delta*, the slowest mode's
       <n_XY> = 1 exactly (the Lebensader rate = 2*gamma). Same condition as the Q-handover.
   (3) It is a LEVEL CROSSING (the ring family), not an EP: at Delta* the frozen Lebensader

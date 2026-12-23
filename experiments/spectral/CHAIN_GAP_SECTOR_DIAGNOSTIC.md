@@ -67,7 +67,7 @@ The Pauli-basis weight distribution of the slow mode is sharply peaked at `n_XY 
 | 5 | **95.59%** | 4.41% | 0.00% |
 | 6 | **96.97%** | 3.03% | 0.00% |
 
-The slow mode is **93-97% pure I/Z Pauli strings** (operators diagonal in the computational basis, the "dark" / n_XY=0 sector that F50 pins at the kernel = Re=0). The remaining 3-7% is **n_XY=2** (two X/Y operators, typically an XX or YY pair: a single magnon excitation). The n_XY=4 weight is below 10⁻⁴ at all N.
+The slow mode is **93-97% pure I/Z Pauli strings** (operators diagonal in the computational basis, the "dark" sector n_XY = 0, which the dephasing does not touch). The remaining 3-7% is **n_XY=2** (two X/Y operators, typically an XX or YY pair: a single magnon excitation). The n_XY=4 weight is below 10⁻⁴ at all N.
 
 This explains everything: `⟨n_XY⟩_slow = 0·w_0 + 2·w_2 + 4·w_4 + ... ≈ 2·w_2` since w_4 vanishes. The empirical amplitude is `w_2 ≈ 0.275·Q²/N²` (so that `⟨n_XY⟩ ≈ 2·w_2 = 0.55·Q²/N²` matches the table above). The `Q²/N²` scaling is the perturbation-theoretic order of magnitude (mixing amplitude `~ J·k_min/2γ ~ Q/N`, squared); at Q → 0 the 0.275 becomes N²(1 − cos(π/N))/16, half of the closed value above, and its drift with Q is what a further calculation would need to derive in closed form.
 

@@ -8,18 +8,18 @@ using Xunit.Abstractions;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The weight-1 commutant of the open XXZ chain H = Σ_b (X_bX_{b+1} + Y_bY_{b+1} + Δ·Z_bZ_{b+1}),
-/// block by block. Every weight-1 Pauli string (one X or Y letter, I or Z elsewhere) lives in a block (p, p+1) or
-/// its transpose, on the cells |a⟩⟨b| with b = a plus one occupied site, and by the theorem of
+/// block by block. The weight-1 Pauli strings (one X or Y letter, I or Z elsewhere) span the cells |a⟩⟨b| in which a
+/// and b differ at one site, each in a block (p, p+1) or its transpose, and by the theorem of
 /// docs/proofs/PROOF_WEIGHT1_DEGENERACY.md ("The count at exceptional couplings") the real modes at Re λ = −2γ
 /// under uniform Z dephasing are, off a finite set of γ/J, exactly this commutant.
 ///
-/// <para>The closed form. With Δ = cos θ, put on the cell that adds site l the coefficient T_|m|(Δ) = cos(m·θ), m the
-/// number of occupied minus the number of empty sites left of l: v_p = Σ_l cos(θ·Σ_{k&lt;l}(2n̂_k − 1))·σ_l restricted
-/// to the block, the real part of Σ_l q^(Σ_{k&lt;l}(2n̂_k − 1))·σ_l with q = e^{iθ}, a Jordan-Wigner string whose
-/// sign has been turned into a phase (q = i at Δ = 0, q = 1 at Δ = 1). Its residual
+/// <para>The closed form. Put on the cell that adds site l the coefficient T_|m_l|(Δ), m_l = Σ_{k&lt;l}(2n̂_k − 1) the
+/// number of occupied minus the number of empty sites left of l: v_p = Σ_l T_|m_l|(Δ)·σ_l restricted to the block, half
+/// the sum of Σ_l q^(m_l)·σ_l and Σ_l q^(−m_l)·σ_l with q + q⁻¹ = 2Δ, Jordan-Wigner strings whose sign has been turned
+/// into a factor (q = e^{iθ} for Δ = cos θ, so i at Δ = 0 and 1 at Δ = 1). Its residual
 /// [H, v_p] is (integer)·(1 − Δ²)·U_{|z_p|−1}(Δ) on the cells adding the LAST site and zero elsewhere, with
 /// z_p = N − 1 − 2p the Z sum of the other N − 1 sites; so v_p commutes with H exactly when z_p = 0 (the middle
-/// block at odd N), Δ = ±1, or, for |Δ| ≤ 1, sin(z_p·θ) = 0; for |Δ| > 1 the factor is sinh φ·sinh(|z_p|·φ),
+/// block at odd N), Δ = ±1, or, for |Δ| ≤ 1, sin(z_p·θ) = 0; for |Δ| > 1 the factor is ±sinh φ·sinh(|z_p|·φ),
 /// |Δ| = cosh φ, and only the middle block qualifies.</para>
 ///
 /// <para>Two exact routes, meeting. (1) The closed form's residual, in integers: Δ = a/c, H scaled by c, v scaled by
@@ -28,7 +28,11 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// rank modulo a prime, which can only overcount the rational kernel (an upper bound). The count reads exactly
 /// 1 where the law holds and 0 elsewhere, so the two bounds close. Inputs: Δ ∈ {0, ±1/2, 3/10, 4/5, ±1, 2, 7/3},
 /// including the root-of-unity points that open extra blocks (Δ = 0: every block at odd N; Δ = ±1/2: 3 | z_p),
-/// irrational θ (Niven) and |Δ| > 1, which open only the middle block.</para></summary>
+/// θ/π irrational (Niven) and |Δ| > 1, which open only the middle block.</para>
+///
+/// <para>That the closed form is the only mode is proved on the same page from Lemma 2 of
+/// docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md, and so is the ring: from N = 4 on its blocks with 1 ≤ p ≤ N − 2 hold nothing
+/// at Δ ≠ ±1. The ring test counts them, and the two outer blocks, by route (2).</para></summary>
 public class XxzWeightOneCommutantGateTests
 {
     private readonly ITestOutputHelper _out;
@@ -38,16 +42,17 @@ public class XxzWeightOneCommutantGateTests
 
     private static int Pop(int x) => BitOperations.PopCount((uint)x);
 
-    /// <summary>c·H|s⟩ for H = Σ_b (XX + YY) + (a/c)·ZZ on the open chain: hop amplitude 2c, diagonal a·Σ z_i z_j.</summary>
-    private static List<(int State, BigInteger Coeff)> ScaledH(int n, int a, int c, int s)
+    /// <summary>c·H|s⟩ for H = Σ_b (XX + YY) + (a/c)·ZZ on the open chain, or on the ring: hop amplitude 2c, diagonal a·Σ z_i z_j.</summary>
+    private static List<(int State, BigInteger Coeff)> ScaledH(int n, int a, int c, int s, bool ring = false)
     {
         var res = new List<(int, BigInteger)>();
         BigInteger diag = 0;
-        for (int i = 0; i + 1 < n; i++)
+        for (int i = 0; i < (ring ? n : n - 1); i++)
         {
-            int bi = (s >> i) & 1, bj = (s >> (i + 1)) & 1;
+            int j = (i + 1) % n;
+            int bi = (s >> i) & 1, bj = (s >> j) & 1;
             diag += bi == bj ? a : -a;
-            if (bi != bj) res.Add((s ^ (1 << i) ^ (1 << (i + 1)), 2 * c));
+            if (bi != bj) res.Add((s ^ (1 << i) ^ (1 << j), 2 * c));
         }
         res.Add((s, diag));
         return res;
@@ -146,31 +151,62 @@ public class XxzWeightOneCommutantGateTests
         var counts = new int[n];
         for (int p = 0; p < n; p++)
         {
-            var cells = Cells(n, p).ToList();
-            var rowIndex = new Dictionary<(int, int), int>();
-            var vectors = new List<Dictionary<int, long>>();
-            foreach (var (ket, bra, _) in cells)
-            {
-                var v = new Dictionary<int, long>();
-                void Add(int k, int b, BigInteger x)
-                {
-                    long xm = (long)(((x % Prime) + Prime) % Prime);
-                    if (xm == 0) return;
-                    if (!rowIndex.TryGetValue((k, b), out int r)) rowIndex[(k, b)] = r = rowIndex.Count;
-                    v.TryGetValue(r, out long y);
-                    long z = (y + xm) % Prime;
-                    if (z == 0) v.Remove(r); else v[r] = z;
-                }
-                foreach (var (k2, h) in ScaledH(n, a, c, ket)) Add(k2, bra, h);
-                foreach (var (b2, h) in ScaledH(n, a, c, bra)) Add(ket, b2, -h);
-                vectors.Add(v);
-            }
-            counts[p] = cells.Count - RankModPrime(vectors);
+            counts[p] = CommutantDimension(n, a, c, p);
             int expected = PredictedFactor(n, a, c, p).IsZero ? 1 : 0;
             Assert.True(counts[p] == expected,
                 $"N={n} Δ={a}/{c} block ({p},{p + 1}): weight-1 commutant {counts[p]}, law predicts {expected}");
         }
         _out.WriteLine($"N={n} Δ={a}/{c}: per block (p,p+1) = [{string.Join(", ", counts)}]");
+    }
+
+    public static IEnumerable<object[]> RingGrid() => Grid().Where(row => (int)row[0] is >= 4 and <= 7);
+
+    /// <summary>The ring from N = 4 on. 1 ≤ p ≤ N − 2: one mode at Δ = 1 and, on an even ring, at Δ = −1, none at any other Δ.
+    /// The two outer blocks: one mode for every k with cos(2πk/N) = Δ.</summary>
+    [Theory]
+    [MemberData(nameof(RingGrid))]
+    public void RingWeightOneCommutant_BlocksBetween_HoldNothing_OffDeltaPlusMinusOne(int n, int a, int c)
+    {
+        int between = a == c || (a == -c && n % 2 == 0) ? 1 : 0;
+        int outer = (a, c) switch
+        {
+            (1, 1) => 1,                          // k = 0
+            (-1, 1) => n % 2 == 0 ? 1 : 0,        // k = N/2
+            (0, _) => n % 4 == 0 ? 2 : 0,         // k = N/4, 3N/4
+            (1, 2) => n % 6 == 0 ? 2 : 0,         // k = N/6, 5N/6
+            (-1, 2) => n % 3 == 0 ? 2 : 0,        // k = N/3, 2N/3
+            _ => 0,                               // no other rational cosine of a rational angle (Niven)
+        };
+        for (int p = 0; p < n; p++)
+        {
+            int found = CommutantDimension(n, a, c, p, ring: true), expected = p == 0 || p == n - 1 ? outer : between;
+            Assert.True(found == expected, $"ring N={n} Δ={a}/{c} block ({p},{p + 1}): {found}, expected {expected}");
+        }
+    }
+
+    /// <summary>dim ker(ad_H) on the weight-1 cells of the block (p, p+1): their number minus a rank modulo a prime.</summary>
+    private static int CommutantDimension(int n, int a, int c, int p, bool ring = false)
+    {
+        var cells = Cells(n, p).ToList();
+        var rowIndex = new Dictionary<(int, int), int>();
+        var vectors = new List<Dictionary<int, long>>();
+        foreach (var (ket, bra, _) in cells)
+        {
+            var v = new Dictionary<int, long>();
+            void Add(int k, int b, BigInteger x)
+            {
+                long xm = (long)(((x % Prime) + Prime) % Prime);
+                if (xm == 0) return;
+                if (!rowIndex.TryGetValue((k, b), out int r)) rowIndex[(k, b)] = r = rowIndex.Count;
+                v.TryGetValue(r, out long y);
+                long z = (y + xm) % Prime;
+                if (z == 0) v.Remove(r); else v[r] = z;
+            }
+            foreach (var (k2, h) in ScaledH(n, a, c, ket, ring)) Add(k2, bra, h);
+            foreach (var (b2, h) in ScaledH(n, a, c, bra, ring)) Add(ket, b2, -h);
+            vectors.Add(v);
+        }
+        return cells.Count - RankModPrime(vectors);
     }
 
     private static int RankModPrime(List<Dictionary<int, long>> vectors)

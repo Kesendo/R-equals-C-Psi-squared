@@ -1,35 +1,28 @@
 #!/usr/bin/env python3
 """F94 topology visibility probe: when does F94 see K_4 vs ring vs chain?
 
-Investigates the question: F50's central-weight excess sees K_4's extra
-bonds (over ring) as a +23 weight-2 ker excess at N=4. F94's sym3 matrix
+Investigates the question: F50's per-weight count sees K_4's extra bonds
+over the ring at N=4, 36 commuting operators of weight 2 against 23. F94's sym3 matrix
 element on |0+0+⟩ pair (0,2) is a different observable on the same algebra.
 Does F94 see the same K_4 vs ring topology dependence?
 
 Findings (2026-05-17):
 
-  (1) For F94's canonical lens (|0+0+⟩, pair (0,2)), K_4 and Ring give
-      sym3 matrix elements agreeing in this finite 1e-9 comparison. That
-      numerical agreement does not establish exact equality and does not
-      identify a cancellation mechanism for the two extra K_4 bonds.
+  (1) For F94's canonical lens (|0+0+⟩, pair (0,2)), K_4 and ring give the same
+      sym3 matrix elements, and exactly so: K_4's two extra bonds are a constant
+      plus the swaps 0<->2 and 1<->3, both symmetries of the ring and of the state,
+      so the whole state evolves alike (docs/proofs/PROOF_F94_BORN_DOMINANT_FOUR_THIRDS.md,
+      "Diagnostic application"). The run reads it to 1e-9.
 
-  (2) Ring |10> slope -16/9, while chain |10> slope -4/3. This refutes
-      topology universality. Ring and K_4 agree only for the named lens;
-      that agreement does not extend to the chain or to arbitrary states.
+  (2) Ring |10> slope -16/9, while chain |10> slope -4/3: the slope depends on
+      the graph.
 
-  (3) For asymmetric initial states (|++00⟩, |10+0⟩): F94's sym3 IS
-      sensitive to K_4 vs ring. The K_4 - Ring difference is an
-      antisymmetric integer shift between outcomes that differ by one bit
-      flip. Magnitudes are small (1-3) — much smaller than F50's +23
-      central-weight excess at K_4 N=4 weight-2.
+  (3) Two states that at least one of those swaps moves, |++00⟩ on pair (0,2) and |10+0⟩ on
+      pair (0,1), tell K_4 from the ring: two of the four outcomes shift by equal
+      and opposite integers, 3 at |01⟩ and |10⟩ for the first, 1 at |00⟩ and |10⟩
+      for the second.
 
-Conclusion: F94/F96 (Dyson series at fixed initial state) and F50 (operator
-algebra independent of initial state) are complementary lenses on
-Heisenberg + Z-deph topology dependence. F94 sees observable-specific
-integer shifts when the state breaks the relevant symmetry; F50 sees the
-full centralizer dimension which integrates over all initial-state choices.
-The K_4-vs-ring topology contains structure visible at both levels with
-different magnitude relationships.
+F50's count at weight 2 depends on no state and tells the same two graphs apart by 13.
 """
 from __future__ import annotations
 
@@ -161,6 +154,7 @@ def main():
     print("=" * 78)
     print()
 
+    shifts = {}
     for s_name, (state, pair) in test_states.items():
         print(f"--- {s_name} ---")
         print(f"  {'topology':>10} {'sym3@|00⟩':>10} {'sym3@|01⟩':>10} {'sym3@|10⟩':>10} {'sym3@|11⟩':>10}")
@@ -169,7 +163,7 @@ def main():
             vals = sym3_matrix_elements(4, bonds, state, pair)
             rows[t_name] = vals
             print(f"  {t_name:>10} " + " ".join(f"{v:>10.4f}" for v in vals))
-        diff_RvK = [rows["K_4"][i] - rows["Ring"][i] for i in range(4)]
+        diff_RvK = shifts[s_name] = [rows["K_4"][i] - rows["Ring"][i] for i in range(4)]
         visible = any(abs(d) > comparison_tolerance for d in diff_RvK)
         if visible:
             print(f"  → K_4 vs Ring DIFFERENCE: {diff_RvK}  ★ topology visible")
@@ -198,7 +192,8 @@ def main():
         "Named-lens finite 1e-9 comparison: "
         f"max |K_4 - Ring| = {max_abs_difference:.3e}"
     )
-    print("This does not establish exact equality and does not identify a cancellation mechanism.")
+    assert max_abs_difference < comparison_tolerance
+    print("Exactly zero, by symmetry: K_4's extra bonds are swaps that fix the ring and this state.")
     print()
     print("F96 topology control for the named lens (raw M3/(3 U2)):")
     for topology_name in ("Chain", "Ring", "K_4"):
@@ -209,11 +204,11 @@ def main():
         print(f"  {topology_name:>5}: |10> slope = {slope_10:+.9f}")
     print("  Chain -4/3 versus ring -16/9 is the explicit topology counterexample.")
     print()
-    print("Asymmetric initial states (|++00⟩, |10+0⟩) break the symmetry, and K_4's")
-    print("extra bonds become visible as ANTISYMMETRIC INTEGER SHIFTS between outcomes")
-    print("that differ by one bit flip. Magnitudes are small (1-3), much smaller than")
-    print("F50's +23 central-weight excess at K_4 N=4 weight-2 — different lenses on")
-    print("the same underlying topology dependence.")
+    for s_name, expected in (("|++00⟩ pair=(0,2) [state asym]", (0, -3, 3, 0)), ("|10+0⟩ pair=(0,1) [fully asym]", (-1, 0, 1, 0))):
+        assert max(abs(a - b) for a, b in zip(shifts[s_name], expected)) < comparison_tolerance, (s_name, shifts[s_name])
+    print("At least one of the swaps moves |++00⟩ and |10+0⟩, and K_4's extra bonds show there: two of")
+    print("the four outcomes shift by equal and opposite integers, 3 and 1. F50 counts 36 commuting")
+    print("operators of weight 2 on K_4 and 23 on the ring, another lens on the same two graphs.")
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ PASS G2c N = 4: c_2 = 13 on the chain and 23 on the ring exactly (ranks over Q),
 PASS G4 chain N = 8, block (4,4): two eigenvalues on the center line (within 1e-12 of -8 gamma, the next at least 1e-4 away; float, measured) against a weight-4 commutant of one there (modulo p): one weight-mixing real mode  [on line 2, gap 1.22e-03, commutant 1]
 G5 modular c_k against the stored d_real on ring, star, complete, N = 4..6: differences (kind, N, k, c_k, d_real) = [('ring', 4, 2, 23, 24)]
 PASS G5 the modular commutant counts equal the stored d_real everywhere except the ring at N = 4, k = 2 (23 against 24)
+PASS G6 K_{2,4}, N = 6, k = 3: d_real 68 against a commutant of 60, two weight-mixing real modes in each of the blocks (2,3), (3,2), (3,4), (4,3) (on the line within 1e-12, the next at least 1e-4 away; float, measured)  [d_real [68, 68], commutant [60, 60], farthest on the line 6.9e-14, nearest off it 2.9e-03]
 G3 rows read from the topology comparison: {'ring': {4: [5, 8, 24, 8, 5], 5: [6, 10, 22, 22, 10, 6], 6: [7, 12, 33, 16, 33, 12, 7]}, 'star': {4: [5, 8, 16, 8, 5], 5: [6, 10, 30, 30, 10, 6], 6: [7, 12, 68, 32, 68, 12, 7]}, 'complete': {4: [5, 8, 36, 8, 5], 5: [6, 10, 54, 54, 10, 6], 6: [7, 12, 133, 140, 133, 12, 7]}}
 PASS G3 every stored d_real entry (chain N = 2..7 as in DEGENERACY_PALINDROME, ring/star/complete N = 4..6 from the topology comparison) sits at or above (k+1)(N-k+1)  [63 entries meet it]
 

@@ -6,7 +6,8 @@ is even a null result ([3,6,14,14,19,22] matches nothing). The question: do the 
 ceiling did (chain none, complete 4/N, star 4/(N-1))?
 
 d_real(2) = # purely-real Liouvillian eigenvalues at grid k=2 (Re = -2*gamma_q): the weight-2
-[H,A]=0 commutant modes. Read straight from the rmt CSVs. Picks up ring/star/complete N=7 the moment
+[H,A]=0 commutant modes, and at N=4 on chain and ring one mode more, which mixes weights. Read
+straight from the rmt CSVs. Picks up ring/star/complete N=7 the moment
 the background export lands (4 points instead of 3 -> a fit can be VERIFIED, not just interpolated).
 
 Run:  python simulations/dreal2_closed_form_hunt.py

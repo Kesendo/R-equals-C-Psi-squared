@@ -79,11 +79,11 @@ attractor, a physical interval, or a trajectory law.
 
 8. [Weight-1 Degeneracy](PROOF_WEIGHT1_DEGENERACY.md) -
    The Liouvillian has 2N purely-real eigenvalues at the first
-   non-zero grid position. The lower bound is proven via SWAP invariance
-   on any connected graph; equality is verified on the chain N = 2..7 and
-   the tested graphs, except K₃ at N = 3 (2N + 2) and a finite set of
-   exceptional couplings γ/J where the count is exceeded.
-   The T_c^{(a)} operators are Z-count-dressed transverse spin.
+   non-zero grid position, on every connected graph with equal Heisenberg
+   bonds but the triangle (2N + 2), except at a finite set of couplings γ/J
+   where the count is exceeded. The 2N operators T_c^{(a)} are
+   Z-count-dressed transverse spin; that nothing else commutes with H there
+   is [a proof of its own](PROOF_WEIGHT1_UPPER_BOUND.md).
 
 **The full journey:**
 
@@ -154,7 +154,7 @@ synthesized.
 | Internal noise candidates eliminated | 0; the survey constrains forms but does not determine origin | [Incompleteness](INCOMPLETENESS_PROOF.md) |
 | {L_H, L_D+Σγ} = 0 at N=2 | exact (24/24 entries) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
 | Cross term at N=3 | 1/√48 ≈ 14% of its two legs, γ-independent (1.8% of ‖L_c²‖ at γ = 0.05) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
-| Weight-1 degeneracy d_real(1) | ≥ 2N proven (any connected graph); = 2N verified (chain N = 2..7), except K₃ at N = 3 and finitely many γ/J | [Weight-1 Degeneracy](PROOF_WEIGHT1_DEGENERACY.md) |
+| Weight-1 degeneracy d_real(1) | = 2N on every connected graph with equal Heisenberg bonds, except the triangle (8) and finitely many γ/J | [Weight-1 Degeneracy](PROOF_WEIGHT1_DEGENERACY.md), [Nothing Else Commutes](PROOF_WEIGHT1_UPPER_BOUND.md) |
 | Lens vector has the magnitudes of a mode of M | proven in three limits: J → ∞ (one slowest mode, one largest weight), one non-cutting site's rate → ∞, a bright end on a dark path | [Lens Follows M](PROOF_LENS_FOLLOWS_M.md) |
 | Direct-sum sector dimension | 2^(2N−1) each (equal halves) | [Direct-Sum](DIRECT_SUM_DECOMPOSITION.md) |
 | Odd N: Π exchanges sectors | V_even ↔ V_odd | [Direct-Sum](DIRECT_SUM_DECOMPOSITION.md) |
@@ -169,7 +169,7 @@ path from the core theorem to the master reference. Since this spine
 was last woven, additional proofs have accumulated that extend or
 sharpen specific results. They are not redundant with the spine (each
 closes a distinct question), but they are not load-bearing for a first
-read-through. The catalog below lists every such proof with a tight
+read-through. The catalog below lists part of them, each with a tight
 abstract and its upstream dependencies.
 
 ### Structural symmetries (extend Mirror Symmetry, Direct-Sum, Weight-1)
@@ -201,8 +201,8 @@ abstract and its upstream dependencies.
 
 ### How the catalog relates to the Reading Order
 
-Six of the eleven catalog proofs extend Reading Order results directly:
-the Parity Selection Rule sharpens the Weight-1 Degeneracy bound into an
+Six of the catalog proofs extend Reading Order results directly:
+the Parity Selection Rule sharpens the Weight-1 Degeneracy count into an
 exact accessibility statement; Bit-b Parity doubles the symmetry group
 the Direct-Sum decomposition works with; the three Cross-Term Formulas
 provide closed-form values for the N=3 cross term first reported in
@@ -211,7 +211,7 @@ spectral backbone that several recent experiments ([V-Effect Cavity Modes](../..
 [IBM Absorption Theorem](../../experiments/hardware/IBM_ABSORPTION_THEOREM.md),
 [Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md)) rely on.
 
-The remaining five (ΔN Selection, c₁ Mirror, Asymptotic Sector
+Five more (ΔN Selection, c₁ Mirror, Asymptotic Sector
 Projection, Chromaticity, K-Partnership) are independent side theorems
 closing specific questions that arose during the experimental program.
 They do not rely on the spine and the spine does not rely on them. The
