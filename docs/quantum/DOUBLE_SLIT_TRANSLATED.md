@@ -277,7 +277,9 @@ being kept. Mark the route on a partner particle and the fringes do not
 vanish from the world; they move from the screen marginal into the
 correlations between screen and marker, where a conjugate-basis sorting
 of the marker finds them again, fringes in one subensemble, anti-fringes
-in the other, summing flat. The delayed choice chooses the sorting, not
+in the other, summing flat. For one qubit and the qubits it meets,
+[The outside, written down](../proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md) writes
+the move out. The delayed choice chooses the sorting, not
 the past: no screen hit is ever moved, and the total pattern never
 changes. What the videos file under rewriting history is bookkeeping
 conditioned on a record that was kept instead of spent.

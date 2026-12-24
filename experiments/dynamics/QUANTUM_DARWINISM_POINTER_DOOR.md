@@ -21,7 +21,7 @@ Zurek's Quantum Darwinism asks when a system's state becomes *objective*: how ma
 
 5. **Transport is not broadcast.** With J > 0 (chain and tree) the plateau never forms: m_δ ≥ 4 always, R_δ ≤ 1.75. Hopping moves the record; it never copies it (no-cloning made concrete). Objectivity needs fan-out geometry, not transport. The repo already holds the moving-record physics exactly (F126 renewal: ballistic schedule, amplitude pays; coherent window L* ≈ Q/2 in the ½-convention; our XX+YY convention doubles the speed to 4J).
 
-6. **γ is the garbage collector.** Dephasing on the environment only (γ_E = 0.05): R → 0 by t = 8 although S is untouched. Uniform canonical γ = 0.05: R = 0 from t = 4. Dephasing on S only is mild: the outside watching adds no in-world record of its own (a Markovian bath keeps none), and the records the bonds write persist under it.
+6. **γ is the garbage collector.** Dephasing on the environment only (γ_E = 0.05): R → 0 by t = 8 although S is untouched. Uniform canonical γ = 0.05: R = 0 from t = 4. Dephasing on S only is mild: it adds no in-world record of its own (what is kept outside is another matter: [The outside, written down](../../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)), and the records the bonds write persist under it.
 
 7. **The Heisenberg trap, re-walked.** J = Δ makes |+⟩^⊗N an exact fixed point; the first hopping-dominant attempt used J = Δ = 1 and nothing evolved. XXZ needs J ≠ Δ here.
 

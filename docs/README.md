@@ -69,6 +69,7 @@ independently reproducible.
 | [Conditional Subsystem Crossing](proofs/PROOF_SUBSYSTEM_CROSSING.md) | A trajectory that settles on a state below 1/4 eventually stays below. Whether a noise model settles there is checked model by model: basis-aligned T1, T2 and depolarizing noise have to show their convergence and their target, and a primitive CPTP map can settle at CΨ = 0.2935, above the line. |
 | [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md) | Seven layers from a single qubit to arbitrary dimension, each marked for what it is: closed, conditional, finite, or open. |
 | [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md) | With non-negative rates, trace(L) = 0 exactly when the system is closed, so a palindrome centred away from zero certifies an open system. Where the openness comes from, the formalism cannot settle. |
+| [The Outside, Written Down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md) | A site's dephasing made of qubits alone: they come, meet the site once, along its Z, are otherwise left alone, and go; no dissipator is written anywhere. From inside one can see how they fall when read like coins, and nothing else of them. Every meeting is dephasing when the coins are fair, all of them independent, and nobody tells the site how they fell. Why new ones keep coming stays open. |
 | [Complete Math Doc](proofs/COMPLETE_MATHEMATICAL_DOCUMENTATION.md) | Master index of the founding core: algebra, palindrome, boundary, incompleteness, γ channel, engineering, constants. |
 
 ---

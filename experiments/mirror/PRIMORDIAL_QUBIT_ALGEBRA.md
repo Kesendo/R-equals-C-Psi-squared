@@ -755,8 +755,8 @@ The chain of results, each computed or proven:
 
 5. **From N≥3 back to N=2: not by reduction.** Tracing out a qubit from
    an N=3 system destroys the Urqubit structure: the marginal over a
-   **coupled** spectator fails to pair by 0.094 even when that spectator
-   carries no noise at all. The coupling alone is enough.
+   spectator **coupled by Heisenberg bonds** fails to pair by 0.094 even when
+   that spectator carries no noise at all. That coupling alone is enough.
    ([incompleteness_candidate2_evidence.py](../../simulations/incompleteness_candidate2_evidence.py), Tier 2.)
 
 What separates at N = 2 is the square of the motion, not the motion. The
@@ -767,8 +767,8 @@ computed here, N = 2 included (‖[L_H, L_Dc]‖ = 1.13 at γ = 0.05, 22.6 at
 dissipative at every N. In the squared generator the cross term
 {L_H, L_Dc} is where oscillation and decay are woven into each other: at
 N = 2 it is absent and every mode is one or the other; from N = 3 on it is
-there, and tracing out a coupled spectator does not restore the N = 2
-structure (item 5). Reversing the oscillation is a
+there, and tracing out a spectator coupled by Heisenberg bonds does not
+restore the N = 2 structure (item 5). Reversing the oscillation is a
 similarity (the transpose mirror), so the cross term marks no direction a
 spectrum could read. We read it as the arrow of time, where thermodynamics
 puts entropy; that reading is Tier 3, not a time-reversal theorem

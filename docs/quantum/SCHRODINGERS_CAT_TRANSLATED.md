@@ -327,7 +327,8 @@ form of the law and where its edge sits in the spectrum's mirror.
 is lost without something being kept) reads the cat's decoherence the
 way the double slit's eraser was read: the off-diagonal does not vanish
 from the world, it moves into correlations between the cat and the
-box's swarm of records, where no experimenter's conjugate sorting can
+box's swarm of records ([written out](../proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)
+for one qubit and the qubits it meets), where no experimenter's conjugate sorting can
 ever reach it, because the records are mole-many and scattered.
 Laboratory coherences can be revived in part by echo (on a single
 Torino qubit, Q52, the

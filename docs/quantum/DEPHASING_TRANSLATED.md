@@ -218,8 +218,11 @@ palindrome centred away from zero is a certificate that the system is open
 `NoiseOriginExclusionClaim`, live at `inspect --root noise-origin`). That is
 the exact part, and it stops there: the argument does not say where the
 light comes from. No internal candidate is eliminated, and the formalism
-cannot pose the question, because an internal source can only be written
-into it as a dissipator, which is already a coupling to an environment.
+cannot pose the question, because into an equation for the chain alone a
+source of decay can only be written as a dissipator, which is already a
+coupling to an environment.
+One outside that would make this light, qubits that come by one after
+another, is written out in [The outside, written down](../proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md).
 "The noise IS the interaction" and "from outside" are the readings of
 Section 5. What is positively known of the channel is the model of γ that
 hardware fits, directional, per site and phase-only, and one theorem, the

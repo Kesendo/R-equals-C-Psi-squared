@@ -604,6 +604,32 @@ The image above is the neon version. The README shows [the Okabe-Ito version](re
 python simulations/readme_palindrome_picture.py
 ```
 
+## The Outside, Written Down
+
+<!-- STAGE 0 SWEEP RECORD (for us, not for the reader)
+Searched before drawing: this gallery and every markdown file embedding an image. No other image draws a ball with the places behind its mean. Nothing adjacent found.
+-->
+
+One figure for [The outside, written down](../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md): the ball of one site, seen from above, after zero to four meetings with a light, where a light is one more qubit.
+
+![Three strips of five circles. Top, each time a new light: the dots on the rim spread to both sides, and their mean moves inwards. Middle, one light that stays: two dots, and the mean passes through the centre and out the other side. Bottom, the same light with the site turned over halfway: the two dots run back to the start.](outside_written_down_neon.png)
+
+### What you see
+
+A circle is the rim of the ball at half height, where the site is pure. The yellow dots are the places where the site stands when the lights are read along Z, the bigger the likelier. The line from the centre ends at their mean, and the mean is the state of the site alone. The number below is what this mean has lost of its squared length, 1 at the start.
+
+A light turns the site by 30°, to the left or to the right, and says which of the two when it is read along its Z. In the top strip every meeting is with a new light: the dots spread, and the mean moves inwards, 0, 25, 44, 58, 68 percent missing. In the middle strip one light stays and repeats its turn: two dots, and the mean runs through the centre and out on the other side, 0, 25, 75, 100, 75 percent. In the bottom strip it is that light again, with the site turned over after the second meeting: the two dots run back together, 0, 25, 75, 25, 0 percent. The turn itself is undone in the drawing.
+
+### How it was computed
+
+`simulations/outside_written_down_picture.py` writes the site and its lights out as one vector, in exact arithmetic (sympy, 2θ = π/6, every light starting in |+⟩), and requires three things before it draws: that the site is on the rim for every reading of the lights, that the dots and their weights are the turns by ±30° added up, and that the mean stands at (√3/2)^k, at cos(k·30°), and in the third strip at home again. The angle, the four meetings and the colours are drawing choices.
+
+The image above is the neon version. The proof page shows [the Okabe-Ito version](outside_written_down_okabe.png), and [the brightness version](outside_written_down_brightness.png) is grey alone.
+
+```
+python simulations/outside_written_down_picture.py
+```
+
 ---
 
 *Back to [main repository](../README.md) | [Mandelbrot Connection](../experiments/crossing/MANDELBROT_CONNECTION.md) | [Experiments](../experiments/)*

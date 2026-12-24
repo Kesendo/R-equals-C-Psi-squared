@@ -40,7 +40,7 @@ with it every decay rate, comes from the DISSIPATOR.
 A palindrome centred away from zero certifies an open system. Of the five
 candidates for an internal origin (bootstrap, qubit decay, qubit bath,
 nothing, other dimensions) none is eliminated outright: the bootstrap is a
-structural constraint, two have no evidence behind them, and two only say
+structural constraint, two have no evidence against them, and two only say
 what cannot exist. Nothing inside the Lindblad formalism can decide it.
 **Source:** [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md)
 

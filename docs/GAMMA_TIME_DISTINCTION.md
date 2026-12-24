@@ -300,9 +300,11 @@ The [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md) certifies
 that a generator with a nonzero dissipative part is open. It does not
 say what is outside: a source of decay written as a Lindblad dissipator
 already assumes an environment, and one written unitarily is closed and
-carries no decay, so inside the formalism the origin question cannot be
-settled. That γ comes from an outside is a reading; whether any part of it could come
-from within stays open. Nothing on this page depends on the answer.
+as a whole carries no decay, so inside the formalism the origin question
+cannot be settled. One outside that would give this γ is written out
+in [The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md). That γ
+comes from an outside is a reading; whether any part of it could come from
+within stays open. Nothing on this page depends on the answer.
 
 ---
 

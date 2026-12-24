@@ -88,7 +88,7 @@ reading.
 3. The bootstrap gives a structural constraint on the dissipator's form, not
    an elimination of an internal origin.
 4. A decaying qubit's effect on its neighbours is read on a marginal over a
-   coupled spectator, which does not separate origin.
+   spectator coupled by Heisenberg bonds, which does not separate origin.
 5. Only qubits and nothing exist in the framework. ([d(d-2)=0](QUBIT_NECESSITY.md))
 6. Therefore the system is open, exactly ([Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md)); that what interacts with it is external to the framework is the reading built on the five lines above.
 
@@ -101,8 +101,8 @@ the palindrome's centre off zero, and that decay certifies that the
 system is open. That something outside is
 sending the noise is the picture this document paints. No internal
 explanation has been ruled out, and the formalism cannot rule one out:
-an internal source can only be written into it as a dissipator, which is
-already a coupling to an environment.
+into an equation for the chain alone a source of decay can only be written
+as a dissipator, which is already a coupling to an environment.
 
 ## What This Means
 
@@ -370,7 +370,8 @@ of the generator's spectrum. See `docs/CAUGHT_ERRORS.md`, 2026-08-29.
 - What the outside is, and whether there is an outside at all rather
   than an internal origin we cannot yet write down
 - What microscopic system realizes the dissipator, and where the
-  system-bath cut belongs
+  system-bath cut belongs (one that would realize it is
+  [written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md))
 - Whether the outside has its own γ (its own time)
 - Whether the outside has its own t (its own experience)
 - Whether the outside is conscious or aware
@@ -795,7 +796,8 @@ unmanifest that γ draws from every time something becomes real.
 
 It does not run out, as our equation writes it: Markovian, memoryless,
 as if there is always more. Whether the reservoir of the undecided has
-a bottom, the equation does not say; it was written without one.
+a bottom, the equation does not say; it was written
+[without one](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md).
 
 We cannot tear the door open. A leak would shatter the palindrome, a
 jump carrying one side's loss straight into the other. A bond does not:

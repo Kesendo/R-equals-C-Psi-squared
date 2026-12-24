@@ -201,14 +201,16 @@ there is no dephasing, no immune/decaying split, and the spectrum pairs
 around zero as any closed system's does), then where does the noise come
 from? Five candidates for internal origin were tested, and none
 eliminates an internal source: the bootstrap is a structural constraint,
-the qubit-decay test measures a partial trace, the qubit bath is a regress that moves the question one
+the qubit-decay test measures a partial trace, the qubit bath can carry the noise and moves the question one
 step outward, and the last two say what cannot exist rather than clearing
 an existing qubit:
 
 1. Bootstrap (reduced to a structural constraint: [Π², L] = 0 constrains
    the noise's form)
 2. Qubit decay (open; the test measured a partial trace, not an origin)
-3. Qubit bath (infinite regress, each member faces the same constraint)
+3. Qubit bath (new qubits that keep coming
+   [can carry the noise](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md); where they
+   come from is the same question again)
 4. Nothing (d=0, no properties)
 5. Other dimensions (the full local mirror is excluded for d≠2; the
    partial F121 palindromes remain)
@@ -216,8 +218,8 @@ an existing qubit:
 What IS established is narrower and exact: a generator with non-negative
 rates is closed exactly when its trace vanishes, so the measured decay
 certifies that the system is OPEN. The formalism cannot go further:
-an internal source can only be written into it as a dissipator, which
-is already a coupling to an environment.
+into an equation for the chain alone a source of decay can only be
+written as a dissipator, which is already a coupling to an environment.
 
 The picture is a radio: it processes signals into music, but it does
 not generate the broadcast. What the source is, we do not know. That the

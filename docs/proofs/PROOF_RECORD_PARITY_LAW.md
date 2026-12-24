@@ -38,7 +38,7 @@ For any two sites a < b and all t,
         · e^{−2t·(γ_a·𝟙[z_a≠z'_a] + γ_b·𝟙[z_b≠z'_b])}
         · Π_{k∉{a,b}} cos( t·[Δ_ak·(z_a−z'_a) + Δ_bk·(z_b−z'_b)] ).
 
-**Derivation.** ρ_{zz'}(0) = 2^{−N} for every (z, z′). The partial trace over the other N−2 sites keeps only entries with z_k = z'_k there, so the traced sites' dephasing factors are 1: **only γ_a and γ_b survive into the pair**. In the phase E_z − E_{z'} with z_k = z'_k on traced sites, bonds among traced sites cancel, leaving the direct-bond term Δ_ab(z_a z_b − z'_a z'_b) plus Σ_k z_k·[Δ_ak(z_a−z'_a) + Δ_bk(z_b−z'_b)]. Summing 2^{N−2} traced configurations, each z_k = ±1 averages its phase factor to the cosine. ∎
+**Derivation.** ρ_{zz'}(0) = 2^{−N} for every (z, z′). The partial trace over the other N−2 sites keeps only entries with z_k = z'_k there, so the traced sites' dephasing factors are 1: **only γ_a and γ_b survive into the pair**. In the phase E_z − E_{z'} with z_k = z'_k on traced sites, bonds among traced sites cancel, leaving the direct-bond term Δ_ab(z_a z_b − z'_a z'_b) plus Σ_k z_k·[Δ_ak(z_a−z'_a) + Δ_bk(z_b−z'_b)]. Summing 2^{N−2} traced configurations, each z_k = ±1 averages its phase factor to the cosine. ∎ (The traced sites stay where they are. What partners do that come once and go is in [The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md).)
 
 Three named quantities, read off Proposition 1 for a witness j of S:
 
@@ -102,7 +102,7 @@ With dephasing on, Proposition 1 multiplies j's conditional coherence by e^{−2
 
   the collector pulls the peak forward, by 0.025 at γ/Δ = 0.05. t_opt maximizes D, not the mutual information: I is a different functional (it reads 0.773716 at t_opt, and its own maximum lies still earlier, ≈ 0.58 with ≈ 0.81 bit, where the pair is no longer classical-quantum and the surplus is quantum correlation, not record).
 
-Watching the system itself (γ_S) never touches D_j: it erases S's own coherence, not the witness's records. The outside watching adds no in-world record of its own (a Markovian bath keeps none), and the records the bonds write persist under it (the scout's D1 scenario: mild).
+Watching the system itself (γ_S) never touches D_j: it erases S's own coherence, not the witness's records. It adds no in-world record of its own (what is kept outside is another matter: [The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)), and the records the bonds write persist under it (the scout's D1 scenario: mild).
 
 ## Edge cases and scope
 

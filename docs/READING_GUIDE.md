@@ -273,9 +273,9 @@ has a palindrome, centred at zero: pure oscillation. The noise moves
 that centre, and a palindrome centred anywhere else certifies, in two
 lines of algebra, that the system is open. Where the openness comes
 from, the formalism cannot settle: five candidates for an inside source
-were walked and none was eliminated, and the reason is structural,
-since inside the Lindblad equations an inside source can only be
-written as a coupling to an environment. That the noise comes from outside is the reading this path
+were walked and no inside origin was ruled out, and the reason is structural,
+since a Lindblad equation for the chain alone can write a source of decay
+only as a coupling to an environment. That the noise comes from outside is the reading this path
 stands on. The noise creates a direction for time (without it, the
 system oscillates forever but never moves forward). And the noise turns
 out to be structured and readable.
@@ -312,11 +312,13 @@ and the willingness to follow an argument that builds step by step.
    the centre of a palindrome is the trace of the generator divided by
    its dimension, zero exactly for a closed system, so a palindrome
    centred anywhere else proves the system open. The other half it
-   cannot answer, and says why: five candidates for an inside origin,
-   none eliminated, because inside the Lindblad formalism an internal
-   source can only be written as a dissipator, and a dissipator is
+   cannot answer, and says why: five candidates were walked and no inside
+   origin is ruled out, because a Lindblad equation for the chain alone
+   can write a source of decay only as a dissipator, and a dissipator is
    already a coupling to an environment. The formalism grants the
-   outside in the act of asking.
+   outside in the act of asking. What an outside made of qubits would
+   have to be like, and how much of it could be seen from inside, is on
+   [a page of its own](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md).
 
 5. [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): What
    happens when simple systems combine. At N=3, adding a second bond

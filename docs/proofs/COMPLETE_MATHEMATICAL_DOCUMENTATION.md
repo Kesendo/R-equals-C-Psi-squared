@@ -212,13 +212,16 @@ See: [Uniqueness Proof](UNIQUENESS_PROOF.md),
 
 ## 4. The Incompleteness Proof (Tier 1 trace identity; Tier 2 on origin)
 
-Five candidates for the origin of dephasing noise, NONE of which eliminates an internal source: (1) is a structural constraint, (2) and (3) lost their evidence on 2026-08-29, and (4) and (5) say what cannot exist rather than clearing an existing qubit:
+Five candidates for the origin of dephasing noise, NONE of which eliminates an internal source: (1) is a structural constraint, there is no evidence against (2), (3) can carry the noise given a supply of new qubits, and (4) and (5) say what cannot exist rather than clearing an existing qubit:
 
 1. Internal (reduced to a structural constraint: [Π², L] = 0 constrains
    the noise's form)
-2. Qubit decay (**OPEN since 2026-08-29**: the test scored a marginal over a
-   coupled spectator, which fails equally without any noise)
-3. Qubit bath (regress, each member faces bootstrap prohibition)
+2. Qubit decay (**OPEN**: the test scored a marginal over a spectator
+   coupled by Heisenberg bonds, which fails equally without any noise)
+3. Qubit bath ([can carry the noise](PROOF_OUTSIDE_WRITTEN_DOWN.md) while new
+   qubits keep coming that each meet a site once, along Z, are otherwise left
+   alone, and fall like fair and independent coins when read along Z; why they
+   should keep coming is the question one step out)
 4. Nothing (d=0, no properties)
 5. Other dimensions (d(d-2)=0 excludes)
 

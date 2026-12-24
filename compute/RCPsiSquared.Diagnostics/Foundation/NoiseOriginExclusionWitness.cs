@@ -16,12 +16,14 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>This is the LIGHT reading: Candidate 5 (the framework's own algebra, d²−2d = 0 ⟹ d∈{0,2},
 /// d=1 and d≥3 excluded) is RECOMPUTED live; Candidate 1 (the [Π², L] = 0 sector decoupling, a
 /// constraint not an elimination) is carried by the already-typed F63; and Candidates 2-4 (single-
-/// qubit decay, now OPEN, the many-qubit bath's infinite regress, and d=0's
-/// property-lessness) are surfaced from the proof, their heavier process-tomography compute
-/// deliberately deferred (see the proof + <c>simulations/failed_third.py</c>). Nothing is claimed as
+/// qubit decay, now OPEN, the many-qubit bath, which carries the noise and leaves its supply open,
+/// and d=0's property-lessness) are surfaced from the proof. Candidate 2's heavier process-tomography
+/// compute is deliberately deferred (see the proof + <c>simulations/failed_third.py</c>); Candidate 3's
+/// exact gate is <c>simulations/foundations/the_outside_written_down.py</c>. Nothing is claimed as
 /// recomputed that is not.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/INCOMPLETENESS_PROOF.md</c> +
+/// <c>docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md</c> (candidate 3) +
 /// <c>simulations/bootstrap_test.py</c> + <c>simulations/failed_third.py</c>.</para></summary>
 public sealed class NoiseOriginExclusionWitness : IInspectable
 {
@@ -46,7 +48,7 @@ public sealed class NoiseOriginExclusionWitness : IInspectable
     /// <summary>The dimensions the framework's algebra allows: the roots of d²−2d, i.e. {0, 2}.</summary>
     public IReadOnlyList<int> AllowedDimensions { get; }
 
-    /// <summary>One of the five internal noise-origin candidates the proof rules out. <see cref="Recomputed"/>
+    /// <summary>One of the five candidates for an internal origin that the proof walks. <see cref="Recomputed"/>
     /// is true only for the candidate this light witness computes live (Candidate 5).</summary>
     public sealed record Candidate(int Index, string Name, string Verdict, bool Recomputed);
 
@@ -72,9 +74,9 @@ public sealed class NoiseOriginExclusionWitness : IInspectable
                 Recomputed: false),
             new Candidate(2, "single-qubit decay",
                 "OPEN since 2026-08-29, previously ELIMINATED. Its test scores the two-qubit MARGINAL over a " +
-                "spectator that is still coupled, and that marginal fails to pair for reasons unrelated to origin: " +
+                "spectator still coupled by Heisenberg bonds, and that marginal fails to pair for reasons unrelated to origin: " +
                 "residual 0.094 with NO noise anywhere, 0.177 with EXTERNAL dephasing, 0.116-0.149 with the " +
-                "internal mechanisms, and 2.2e-16 only when the spectator is fully decoupled. The published 0/16 " +
+                "internal mechanisms, and 2.2e-16 when the spectator is fully decoupled. The published 0/16 " +
                 "came from a seeded centre search that an exactly palindromic spectrum also fails, on a spectrum " +
                 "shifted by a double division by d. Two further readings, gamma_eff = 0 and a non-Markovian " +
                 "signature, were guard else-branches. The decay does cost the neighbours purity, " +
@@ -82,11 +84,11 @@ public sealed class NoiseOriginExclusionWitness : IInspectable
                 "centre in every mechanism. See simulations/incompleteness_candidate2_evidence.py (29 gates).",
                 Recomputed: false),
             new Candidate(3, "many-qubit bath",
-                "HALF STANDING. The half that inherited candidate 2 (N instances of an eliminated source) falls " +
-                "with it. The regress survives on its own: a bath that is to be the ORIGIN needs a reason for its " +
-                "own dynamics, and both ways of giving it one move the question outward rather than answering it, " +
-                "as a Lindblad dissipator (an environment assumed) or as a closed system (traceless, palindrome " +
-                "at zero, no decay).",
+                "HALF STANDING. The mechanism stands: qubits that come one after another, meet a site once, along Z, and are " +
+                "otherwise left alone give the dephasing step exactly, with no dissipator written anywhere, if read " +
+                "along Z they fall like fair coins, all of them independent; everything together stays closed, and only the site read " +
+                "alone fades (docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md). The origin does not: that such qubits " +
+                "keep coming is put in by hand, so the question moves one step outward instead of being answered.",
                 Recomputed: false),
             new Candidate(4, "nothing (d=0)",
                 "ELIMINATED by definition: d=0 has no Hilbert space, no operators, no dynamics, no properties; " +
@@ -113,8 +115,8 @@ public sealed class NoiseOriginExclusionWitness : IInspectable
             return $"the minimum-memory polynomial d²−2d = 0 allows exactly d ∈ {allowed} (d=0 nothing, d=2 qubit); " +
                    $"d=1 and d≥3 are excluded, and that half is live arithmetic. The noise-origin elimination built " +
                    $"on top of it is NOT: of the five internal candidates, {eliminated} are eliminated and both of " +
-                   $"those definitionally, {open} is open, one is a structural constraint and one keeps only its " +
-                   $"regress, so 'the noise is external' does not follow. What does follow, exactly, is that a " +
+                   $"those definitionally, {open} is open, one is a structural constraint and one gives the " +
+                   $"mechanism and leaves its supply open, so 'the noise is external' does not follow. What does follow, exactly, is that a " +
                    $"completely positive generator is closed iff its trace vanishes, so an open system is " +
                    $"exactly one with an eigenvalue off the imaginary axis; where the spectrum pairs, its " +
                    $"centre trace(L)/dim makes that readable without the generator in hand. " +
@@ -147,15 +149,16 @@ public sealed class NoiseOriginExclusionWitness : IInspectable
             // The conclusion: OPEN by the trace, and the origin question left open.
             yield return new InspectableNode(
                 displayName: "conclusion: an OPEN system, and an origin the formalism cannot ask about",
-                summary: "the elimination does not reach OUTSIDE: (1) is a constraint, (2) and (3) have no evidence, " +
+                summary: "the elimination does not reach OUTSIDE: (1) is a constraint, against (2) there is no " +
+                         "evidence, (3) can carry the noise, " +
                          "and (4) and (5) say what cannot EXIST rather than clearing an existing qubit. What is exact " +
                          "is the trace: the commutator part contributes nothing and each jump costs " +
                          "r(|tr F|^2 - d*tr(F^dag F)) <= 0, so a generator with all rates non-negative is closed exactly " +
                          "when its trace vanishes, i.e. the system is open exactly when some eigenvalue lies off the " +
                          "imaginary axis. Where the spectrum pairs, its centre trace(L)/dim makes that readable " +
                          "without the generator in hand. Between OPEN and EXTERNAL sits the reason the gap does not " +
-                         "close: an internal source can only be written here as a Lindblad dissipator, which already " +
-                         "is a coupling to an environment (INCOMPLETENESS_PROOF.md section 3).",
+                         "close: in a Lindblad equation for the chain alone a source of decay can only be written as a " +
+                         "dissipator, which already is a coupling to an environment (INCOMPLETENESS_PROOF.md section 3).",
                 provenance: NodeProvenance.Live);
         }
     }

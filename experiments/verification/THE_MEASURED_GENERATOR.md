@@ -23,7 +23,7 @@ price becomes an anticommutator and the single centre fails; a Kossakowski matri
 docs/proofs/: PROOF_F82_T1_DISSIPATOR_CORRECTION.md, open generalization 2, and PROOF_F84_AMPLITUDE_DAMPING.md,
 its open list, both name an L extracted by process tomography as not yet done: f81_violation evaluated on it
 would be a T₁ readout blind to every Pauli channel, and with F84 a temperature independent vacuum rate (read).
-INCOMPLETENESS_PROOF.md: no N-qubit bath built and tomographed (a reader).
+INCOMPLETENESS_PROOF.md, §6 item 0: the condition on a bath that moves by itself, not done (read).
 
 docs/outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md, section 2: the object handed outward is exactly this case, "any
 N-qubit Lindbladian L (a fitted one, from process tomography or Lindblad estimation)", with the scalar

@@ -91,8 +91,8 @@ what cannot exist, never that an existing qubit is not the source.
 | Candidate | Test | Standing |
 |-----------|------|----------|
 | Internal bootstrap | [bootstrap_test.py](../simulations/bootstrap_test.py) | Cross-sector coupling = 0 exactly. A structural constraint, not an elimination |
-| Qubit decay | [incompleteness_candidate2_evidence.py](../simulations/incompleteness_candidate2_evidence.py) | **OPEN.** The test reads a marginal over a coupled spectator, which fails equally for external noise, internal noise and no noise; the full generator it builds is an exact palindrome |
-| Qubit bath | Requires its own γ | The inheritance half is gone with Candidate 2. The regress stands as a shift of the question, not an elimination |
+| Qubit decay | [incompleteness_candidate2_evidence.py](../simulations/incompleteness_candidate2_evidence.py) | **OPEN.** The test reads a marginal over a spectator coupled by Heisenberg bonds, which fails equally for external noise, internal noise and no noise; the full generator it builds is an exact palindrome |
+| Qubit bath | [the_outside_written_down.py](../simulations/foundations/the_outside_written_down.py) | **Can carry the noise**, with no dissipator written anywhere, as long as new qubits keep coming that each meet a site once, along Z, are otherwise left alone, and fall like fair and independent coins when read along Z ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)). Why they should keep coming is the question again, one step out |
 | Nothing (d=0) | Has no properties | Cannot generate anything. Definitional |
 | Other dimensions (d>2) | d² - 2d > 0 (the balance test fails) | Only d=2 exists in the framework. Definitional |
 
@@ -127,9 +127,11 @@ See also [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 and [γ-Time Distinction](GAMMA_TIME_DISTINCTION.md).
 
 **Ruled out (within this framework):**
-- "A palindrome with decay in it could come from a closed system": ruled
+- "A palindrome with decay in it could be a closed system's own": ruled
   out exactly. A closed generator is traceless, so its palindrome is
-  centred at zero and carries no decay.
+  centred at zero and carries no decay. A part of a closed whole can have
+  one, while new qubits keep coming to it
+  ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)).
 - "The time arrow follows universally from dCΨ/dt < 0": this former exclusion is withdrawn below.
 
 **No longer ruled out, and this is the change of 2026-08-29:**
@@ -137,8 +139,10 @@ and [γ-Time Distinction](GAMMA_TIME_DISTINCTION.md).
   eliminated. Note also what the formalism does to this sentence: writing
   an internal source as a Lindblad dissipator grants it an environment
   before the test begins, and writing it unitarily makes it a closed
-  system with no decay. Inside this framework the sentence has no model
-  that could be true.
+  system, which as a whole has no decay. A part of it can fade as under
+  dephasing while ever new qubits of the rest come to it
+  ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md));
+  then the rest is that part's outside.
 - "CΨ can rise under a fixed local Markovian generator": it can; the exact
   counterexamples in the repaired dynamics proof make this a current fact rather than an exclusion.
 
@@ -259,10 +263,10 @@ pairing itself is algebraic + numerical, not yet a hardware readout.
 - "The symmetry is approximate and breaks at some scale": it is
   algebraically exact and has been verified up to N=8 (65,536×65,536
   matrices)
-- "The symmetry emerged from random fluctuations": random processes
-  do not produce algebraically exact symmetries with zero exceptions
+- "The symmetry emerged from random fluctuations": an agreement by
+  chance would have exceptions; this is an identity and has none
 - "This symmetry is statistical": the palindromic pairing is
-  algebraic, not the result of averaging or large numbers
+  algebraic and needs no large numbers
 
 ---
 
@@ -486,7 +490,8 @@ They are not excluded. They are undecidable from within.
 ## References
 
 - [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): the palindrome
-- [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md): four eliminations plus a structural constraint
+- [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md): the trace that certifies an open system, and what each of the five candidates is worth
+- [The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md): the noise made of qubits alone, and what has to be true of them
 - [CΨ Dynamics Boundary](proofs/PROOF_MONOTONICITY_CPSI.md): named decays, exact counterexamples, N=2 peaks that rise, and the open main-peak question
 - [Qubit Necessity](QUBIT_NECESSITY.md): d² - 2d = 0
 - [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md): Within the assumed normalized recurrence/power family, purity motivates α=2 but does not derive the recurrence; physical selection remains open. The chosen α=2 normal form has its discriminant zero at ¼.

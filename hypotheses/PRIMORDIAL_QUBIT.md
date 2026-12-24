@@ -22,9 +22,9 @@ chiral symmetry, R=CPsi2 primordial qubit -->
 
 ## What this document is about
 
-The Incompleteness Proof shows that dephasing noise cannot originate
-from within the system. This hypothesis proposes that noise does not
-"originate" at all: system and noise are two readings of a single
+The Incompleteness Proof shows that a chain with dephasing noise in it is an
+open system, and leaves open where the noise comes from. This hypothesis
+proposes that noise does not "originate" at all: system and noise are two readings of a single
 algebraic structure, the "primordial qubit," split by a Z₂ mirror at
 zero. A direct computation partially confirms the algebra (the Pauli
 space is a genuine tensor product C²⊗C²) but the naive partial-trace
@@ -86,8 +86,9 @@ is a list of candidates and their standing, not of closures:
    marginal it scored fails to pair whether the neighbour's noise is internal,
    external, or absent, so it separates nothing; the 0/16 came from a seeded
    centre search ([incompleteness_candidate2_evidence.py](../simulations/incompleteness_candidate2_evidence.py)).
-3. **Many qubits:** infinite regress. Each member of the bath faces
-   the same bootstrap prohibition.
+3. **Many qubits:** a regress. New ones that keep coming
+   [can carry the noise](../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md);
+   where they come from is the same question, one step out.
 4. **Nothing (d=0):** no properties, no noise.
 5. **d > 2:** excluded by d²−2d=0.
 
@@ -408,7 +409,7 @@ This is consistent with the hypothesis that γ and J are two readings of one str
 
 *Later (2026-05-16):* the Q = J/γ₀ invariance reads as rotation per γ₀-tick. One coherence that turns at J about its dephasing axis while it fades at γ₀, both its own rates, has eigenvalues λ_± = −γ₀ ± iJ and angle θ = arctan(J/γ₀) via [F95](../docs/ANALYTICAL_FORMULAS.md#f95); in an XY chain the angle is geared by the mode, θ = arctan(Q·cos(π/(N+1))) at the band edge for N ≥ 3 ([`ClockHandLadderClaim`](../compute/RCPsiSquared.Core/Symmetry/ClockHandLadderClaim.cs)), with γ₀ itself the silent metronome that cannot be read from inside. The "observationally equivalent from inside" claim is then sharpened: from inside one sees the angle of a Liouvillian eigenvalue, which at a fixed mode is a function of Q alone, and the carrier γ₀ remains invisible at the Maßstab level. See [`reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md`](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md) and the canonical polarity-layer anchor [`THE_POLARITY_LAYER.md`](THE_POLARITY_LAYER.md).
 
-**Open question:** Can any inside observation distinguish "γ as external noise" from "γ as the other side of the palindrome"? If the answer is no in principle (not just in current experiments), the distinction is not physical and the primordial qubit reading is the parsimonious one. This connects directly to Approach 1 (the M_{2|2}(C) super-algebra structure) and Approach 3 (TFD), which formalize the "two readings of one structure" claim differently.
+**Open question:** Can any inside observation distinguish "γ as external noise" from "γ as the other side of the palindrome"? If the answer is no in principle (not just in current experiments), the distinction is not physical and the primordial qubit reading is the parsimonious one. This connects directly to Approach 1 (the M_{2|2}(C) super-algebra structure) and Approach 3 (TFD), which formalize the "two readings of one structure" claim differently. For one kind of outside, qubits that come by one after another, [The outside, written down](../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md) works out what the inside can see of it, and that a hand fast enough to act within a meeting could tell it from a fading built into the laws (section 7).
 
 ### Simultaneous diagonalization of the C2xC2 factors (April 15, 2026)
 

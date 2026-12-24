@@ -1,9 +1,9 @@
 # The Noise Origin: the Trace Proves Open, and the Formalism Cannot Ask Further
 
 **Status:** Tier 1 for §1 and §3's trace identity, two lines of exact algebra that hold for any Lindblad generator in any dimension. Tier 2 for everything about ORIGIN: no internal candidate is eliminated (§2), and §3 gives the reason the formalism cannot settle it. Typed as [`NoiseOriginExclusionClaim`](../../compute/RCPsiSquared.Core/Symmetry/NoiseOriginExclusionClaim.cs), live witness `inspect --root noise-origin`.
-**Date:** 2026-03-21, last refreshed 2026-08-29 (the change history lives in git)
+**Date:** 2026-03-21, last refreshed 2026-12-24 (the change history lives in git)
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Statement:** A palindromic Liouvillian spectrum is centred at trace(L)/dim. That centre is zero exactly when the generator is unitary, so a measured palindrome centred anywhere else certifies that the system is open. Where the openness comes from is not settled here and cannot be settled inside the Lindblad formalism, in which an internal source can only be written as a dissipator, and a dissipator is a coupling to an environment.
+**Statement:** A palindromic Liouvillian spectrum is centred at trace(L)/dim. That centre is zero exactly when the generator is unitary, so a measured palindrome centred anywhere else certifies that the system is open. Where the openness comes from is not settled here and cannot be settled by a Lindblad equation for the chain alone, in which a source of decay can only be written as a dissipator, and a dissipator is a coupling to an environment.
 **Reference claim:** [`PolynomialFoundationClaim` + `QubitDimensionalAnchorClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs) (Tier 1 derived; the d²−2d=0 polynomial selects d=2 as the qubit dimension, with d=1 algebraically excluded). The ontology bounds §2's candidate survey; it plays no part in §1 or §3.
 **Depends on:** [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md), F137's centre identity ([formula registry](../ANALYTICAL_FORMULAS.md)), [incompleteness_candidate2_evidence.py](../../simulations/incompleteness_candidate2_evidence.py) (29 gates), [bootstrap_test.py](../../simulations/bootstrap_test.py), [QUBIT_NECESSITY.md](../QUBIT_NECESSITY.md).
 **Scope:** §1 and §3's identity hold for any Lindblad generator, in any dimension. The candidate survey of §2 is specific to the d(d−2)=0 ontology and, by §5, is not exhaustive even there.
@@ -28,9 +28,9 @@ of algebra, no candidate list, no simulation, and it holds in any dimension.
 
 Where the openness comes from is the harder question, and this document does
 not answer it. §2 walks the five sources the d(d−2)=0 ontology allows and
-finds none of them eliminated. §3 says why that is not a gap a better
-experiment would fill: inside the Lindblad formalism an internal source can
-only be written as a dissipator, and a dissipator is a coupling to an
+does not rule an internal origin out. §3 says why that is not a gap a better
+experiment would fill: a Lindblad equation for the chain alone can write a
+source of decay only as a dissipator, and a dissipator is a coupling to an
 environment, so the formalism grants the outside in the act of posing the
 question. That is the incompleteness named here. It belongs to the formalism,
 not to the polynomial in this file's name.
@@ -77,9 +77,10 @@ Where that comes from is the question below.
 Five candidates for the origin of dephasing noise within the d(d-2)=0
 framework, and what each is worth. **None of the five eliminates an internal
 origin.** Candidate 1 is a structural constraint on the dissipator's form.
-Candidates 2 and 3 have no evidence behind them. Candidates 4 and 5 are
-sound and definitional: they say what cannot EXIST, never that an existing
-qubit is not the source. §5 adds that the five do not exhaust the space in
+Against Candidate 2 there is no evidence. Candidate 3 can carry the noise,
+given a supply of new qubits that nothing here explains.
+Candidates 4 and 5 are sound and definitional: they say what cannot EXIST,
+never that an existing qubit is not the source. §5 adds that the five do not exhaust the space in
 any case.
 
 ### Candidate 1: Internal origin (self-generated noise)
@@ -158,8 +159,8 @@ internal mechanisms give 0.116, 0.125 and 0.149 (the damping jump built as
 |1⟩⟨0|, which takes Q3 out of |0⟩), and detuning, a field of 10 on Q3, comes near, 0.0004;
 the one row that pairs, at 2.2e-16, has Q3 fully decoupled. Same verdict for external noise, internal noise, and no noise.
 
-**Why no experiment of this shape can decide it.** The "internal" source is
-modelled as a **Lindblad jump**, and a Lindblad dissipator is a coupling to
+**Why no experiment of this shape can decide it.** The "internal" source of
+decay is modelled as a **Lindblad jump**, and a Lindblad dissipator is a coupling to
 an external Markovian bath. The model grants the externality it was built to
 test, which is why the generator's trace is negative and why a palindrome
 exists at −0.05 at all. §3 takes this up: it is not a flaw in this
@@ -192,35 +193,40 @@ centres, the BLP probe, the guard, and the seeded search. It re-measures
 left as they were run.
 
 **Conclusion:** not eliminated. The experiment measures a partial trace over
-a coupled spectator, its "internal" source is an external bath by
-construction, and the full generator it builds is an exact palindrome.
+a spectator coupled by Heisenberg bonds, its "internal" source of decay is an
+external bath by construction, and the full generator it builds is an exact palindrome.
 
 ### Candidate 3: Many qubits (thermodynamic bath)
 
 If one qubit cannot do it, what about many? A thermal bath is the
 standard physics explanation for noise: the system sits in a large
-environment of particles, and the environment shakes it. But within
-a framework where everything is made of qubits, a bath is just a
-collection of qubits, and each one faces the same prohibition.
+environment of particles, and the environment shakes it. Within a
+framework where everything is made of qubits, that environment is a
+collection of qubits.
 
-**Argument:** a bath of qubits that is to be the ORIGIN of the noise needs a
-reason for its own dynamics. Modelled as a Lindblad dissipator it has already
-been given an environment; modelled unitarily it is a closed system whose
-generator is traceless, so by §1 its palindrome sits at zero and carries no
-decay. Either way the question moves outward a step instead of being
-answered. That is the regress, and it is all this candidate has.
+**What many qubits can do.** They can make this noise, with no dissipator
+written anywhere: qubits that come one after another, meet a site once and go
+([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)). Everything
+together is closed and loses nothing. The site read alone fades, meeting by
+meeting, exactly as under Z-dephasing. With XY, XXZ or Heisenberg bonds in
+between, the eigenvalues of one round (the bonds for a short time, then one new
+qubit at every site) pair as well, and as the rounds shrink this becomes the
+palindrome of L. So a whole without decay (§1) and a part with it are no
+contradiction, and many finite sources do compose into a palindromic channel.
 
-What it does not have is inheritance from Candidate 2, which eliminates
-nothing. No N-qubit bath has been built and tomographed, and whether many
-finite sources can compose into a palindromic channel is untested.
+**What they do not answer.** The same page says what has to be put in by
+hand, in short: new qubits keep coming, each meets its site once, along Z, and
+read along Z they fall like fair coins, all of them independent. Why there should be such a
+supply is this document's question, asked one step further out. That is the
+regress, and as an ORIGIN it is all this candidate has.
 
 **Note:** none of this touches a bath as a mathematical DESCRIPTION of noise.
 Lindblad theory works as a description, and §3 turns exactly on the fact that
 it works as a description while saying nothing about origin.
 
-**Conclusion:** not eliminated. The regress shows the ontology cannot close
-the question from inside, which is weaker than an elimination and is the same
-shape as §3's argument.
+**Conclusion:** not eliminated. As a mechanism, qubits are enough. As an
+origin, the candidate moves the question to the supply, which is weaker than
+an elimination and is the same shape as §3's argument.
 
 ### Candidate 4: Nothing (d=0)
 
@@ -303,22 +309,31 @@ pairing there is no centre to speak of. The chain that holds unconditionally
 is the one about trace(L), not the one about the centre.
 
 **What is not proven, and why nothing here could prove it.** The word above
-is **open**, which is weaker than **external**. Every model of an internal
-source in this document, and in `bootstrap_test.py` beside it, is written as
-a **Lindblad dissipator**, and a Lindblad dissipator is a coupling to an
-external Markovian bath: writing one down assumes the environment rather than
-testing for it. The one alternative the formalism offers, an internal source
-modelled unitarily, is a closed system, whose generator is traceless, whose
-palindrome therefore sits at zero and carries no decay. The formalism leaves
-no third option, so **inside it the origin question cannot be posed, let
-alone settled.** γ enters a Lindblad generator as an input parameter, and
-there is no slot in the formalism from which it could be derived.
+is **open**, which is weaker than **external**. In a Lindblad equation for the
+chain alone, a source of decay can only be written as a **dissipator**, as
+Candidate 2's experiment and `bootstrap_test.py` write it, and a Lindblad
+dissipator is a coupling to an external Markovian bath: writing one down
+assumes the environment rather than testing for it. The one alternative the
+formalism offers, the source written out unitarily as well, makes the whole a
+closed system, whose generator is traceless, whose palindrome therefore sits
+at zero, and which as a whole carries no decay. The formalism leaves no third
+option, so **inside it the origin question cannot be posed, let alone
+settled.** γ enters a Lindblad generator as an input parameter, and there is
+no slot in the formalism from which it could be derived.
 
 That is the incompleteness. The framework describes all dynamics once noise
 is given, and it cannot express a candidate origin without already granting
 an outside. A proof of externality will not come from inside this formalism.
-What one would need is a microscopic system-plus-bath derivation of L, and
-this repository has never performed one.
+
+The way around it is that alternative, read in part: write the outside down as
+well, and look only at the sites. For the simplest outside, qubits that come
+one after another and go, that is done
+([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)). There the fading
+is derived, and so is the exact condition on the outside, in short: read along
+Z, those qubits fall like fair coins, all of them independent. How far one of
+them turns a site and along which axis, how often one comes, and that they keep
+coming are put in by hand. The question where the noise comes from has moved one step out, to that
+supply, and is open there.
 
 ### No time corollary
 
@@ -397,7 +412,11 @@ concrete work, the other three are stances on what to do with a boundary.
    bath, evolve unitarily, trace out, and see what has to be true of the bath
    for the reduced generator to be the dephasing one. That is the one route
    that escapes §3's circle, because it never writes a dissipator down as an
-   assumption. It has never been done here.
+   assumption. For qubits that come one after another it is done, with the
+   condition on them and the size such an outside needs
+   ([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)). Not done
+   here: the condition on a bath that moves by itself, as a real one does,
+   and any reason why the supply should not run out.
 
 1. **The framework is incomplete.** d(d-2)=0 is not the full equation.
    A more complete theory, perhaps involving d values other than 0
@@ -457,6 +476,8 @@ Each step is independently verifiable:
 5. Read [Qubit Necessity](../QUBIT_NECESSITY.md): only d=0 or d=2, and note
    §8a, §8d and §10, which keep non-dephasing dissipators open at d > 2. That
    is a neighbouring question, not §5's; §5's axis has no source here.
+6. Run `python` [`simulations/foundations/the_outside_written_down.py`](../../simulations/foundations/the_outside_written_down.py):
+   the noise made of qubits alone (§2, Candidate 3), in exact fractions.
 
 `simulations/failed_third.py` still runs and still prints its March verdict.
 Read §2, Candidate 2, "Reading `failed_third.py`" before believing any of its

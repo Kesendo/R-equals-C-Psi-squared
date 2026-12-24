@@ -3783,7 +3783,7 @@ public static class OpenArcsRegistry
             Origin: "INCOMPLETENESS_PROOF's five-candidate elimination stopped holding. Candidate 1 had already "
                 + "been downgraded to a structural constraint (CAUGHT_ERRORS A9, 2026-06-22). On 2026-08-29 "
                 + "Candidates 2 and 3 lost their evidence: the Candidate-2 experiment scores the two-qubit MARGINAL "
-                + "of a three-qubit system over a spectator that is still coupled, and that marginal fails to pair "
+                + "of a three-qubit system over a spectator still coupled by Heisenberg bonds, and that marginal fails to pair "
                 + "at 0.094 with NO NOISE AT ALL, 0.177 with EXTERNAL dephasing and 0.116-0.149 with the internal "
                 + "mechanisms, so it returns the same verdict whatever the origin; two further readings of the same "
                 + "script (gamma_eff = 0, and a non-Markovian signature) were guard else-branches; and the "
@@ -3797,12 +3797,12 @@ public static class OpenArcsRegistry
                 + "equality only for F proportional to I, which dissipates nothing. So centre = 0 iff the "
                 + "dissipator vanishes iff the system is closed, and a palindrome centred anywhere else certifies "
                 + "a NON-UNITARY generator. That word is OPEN, not EXTERNAL, and the gap between them is the arc. "
-                + "The reason the gap did not close is not a missing measurement: every internal source in the "
-                + "proof, and in bootstrap_test.py beside it, is written as a LINDBLAD DISSIPATOR, which is a "
+                + "The reason the gap did not close is not a missing measurement: every internal source of decay in the "
+                + "proof, and in bootstrap_test.py beside it, was written as a LINDBLAD DISSIPATOR, which is a "
                 + "coupling to an external Markovian bath, so the modelling step grants the outside before the "
                 + "experiment starts; and the only alternative inside the formalism, a unitary internal source, is "
-                + "a closed system whose generator is traceless and whose palindrome therefore sits at zero with no "
-                + "decay. Inside this framework the question cannot be posed. NOT DONE, deliberately: no attempt "
+                + "a closed system whose generator is traceless, whose palindrome therefore sits at zero, and which "
+                + "as a whole has no decay. Inside this framework the question cannot be posed. NOT DONE, deliberately: no attempt "
                 + "was made to rescue the elimination by building a better Candidate-2 experiment, because the "
                 + "circularity above says a better one of that shape does not exist.",
             NextStep: "WORKED 2026-08-29, and what it produced is smaller and elsewhere than intended. "
@@ -3857,9 +3857,7 @@ public static class OpenArcsRegistry
                 + "STILL OPEN AND NOT WRITTEN ANYWHERE: the framework-level successor question, where Q comes "
                 + "from. substrate_q_provenance has asked it per-substrate since 2026-08-22 and was never read as "
                 + "the successor; that framing lived only on the dropped page, so decide where it belongs rather "
-                + "than re-deriving it. ALSO STILL OPEN, one real defect this work's sweep found and did not fix: "
-                + "GAMMA_IS_LIGHT's 'Observed (Tier 2-3)' bullet carries the photon-shot-noise device mechanism "
-                + "without the qualifier the same file's prose carries three times. Note "
+                + "than re-deriving it. Note "
                 + "for whoever resumes: a microscopic system-plus-bath derivation (item 2 below) returns a bath and "
                 + "a rate IN THAT BATH'S UNITS, so it moves the question one level down rather than closing it; "
                 + "that is an argument for doing it for what it does settle, not for expecting it to settle this. "
@@ -3869,9 +3867,14 @@ public static class OpenArcsRegistry
                 + "itself); Sigma-gamma and gamma_avg are one scalar in two normalizations, Sigma = N*avg, the q/Q "
                 + "shape with N as the silent factor; and the inventory OMITTED Sigma-gamma, which is the scalar the "
                 + "palindrome actually runs on. Three alleged tensions between the gamma documents were all "
-                + "refuted, two of them already reconciled by Q_BELONGS_TO_NO_SUBSTANCE. One real defect remains "
-                + "unfixed: GAMMA_IS_LIGHT's 'Observed (Tier 2-3)' bullet carries the device mechanism without the "
-                + "qualifier the same file's prose carries three times. THEN the sweep below. "
+                + "refuted, two of them already reconciled by Q_BELONGS_TO_NO_SUBSTANCE. OPEN, Tom's call: the paper "
+                + "behind the photon shot noise says less than GAMMA_IS_LIGHT and its neighbours take from it "
+                + "(read 2026-12-24 in arXiv 1206.1265v1): Sears et al. dephase the qubit with photons let into the "
+                + "cavity on purpose, at the calculated rate, explain with thermal photons how the dephasing grows "
+                + "with the temperature, and for what is left in the cold only suggest photons. 'The dominant one', "
+                + "or 'literally light', stands uncorrected in GAMMA_IS_LIGHT (twice), READING_GUIDE, "
+                + "DEPHASING_TRANSLATED, DOUBLE_SLIT_TRANSLATED, PAIR_BREAKING_AT_THE_HORIZON, EXCLUSIONS (three "
+                + "times), LIGHT_DOSE_RESPONSE and ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT. THEN the sweep below. "
                 + "ZERO FIRST, and it is a sweep rather than a question: the withdrawal reached the "
                 + "proof, EXCLUSIONS, the typed layer and nine downstream documents, and roughly thirty more "
                 + "surfaces still assert what was withdrawn. Inventory, so nobody has to re-find it: "
@@ -3882,12 +3885,15 @@ public static class OpenArcsRegistry
                 + "premise because the value of a unit does not regress, the joint homogeneity; where the rate comes "
                 + "from stays open),hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md:22/63/171 (a Tier "
                 + "column reading 1), experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md:154-156, "
-                + "reflections/ON_THE_SENDING_END.md:38, hypotheses/RESONANT_RETURN.md:313/327, "
-                + "hypotheses/GRAVITY_FROM_WAVE_DEATH.md:147, plus README index rows and two abstracts. "
+                + "hypotheses/RESONANT_RETURN.md:313/327, "
+                + "hypotheses/GRAVITY_FROM_WAVE_DEATH.md:147, plus README index rows and two abstracts. Found "
+                + "beside these 2026-12-24: reflections/ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT.md, first "
+                + "paragraph, experiments/gamma/LIGHT_DOSE_RESPONSE.md, three places, and "
+                + "hypotheses/NESTED_MIRROR_STRUCTURE.md, 'The original question'. "
                 + "ALREADY DONE, do not redo: hypotheses/GAMMA_IS_LIGHT.md, whose first 'thing we know for certain' asserted the elimination as proven and is repaired, and simulations/two_qubits_no_noise.py. "
                 + "SEPARATELY, the palindrome-iff-gamma-positive biconditional, which is simply false and "
-                + "which ZERO_IS_THE_MIRROR.md has contradicted since March: it survives in "
-                + "TIME_IRREVERSIBILITY_EXCLUSION.md:68 and THE_BRIDGE_WAS_ALWAYS_OPEN.md:71/338/562. "
+                + "which ZERO_IS_THE_MIRROR.md has contradicted since March: TIME_IRREVERSIBILITY_EXCLUSION.md "
+                + "and THE_BRIDGE_WAS_ALWAYS_OPEN.md, which carried it, no longer do. "
                 + "simulations/two_qubits_no_noise.py is repaired and now MEASURES it, 16/16 at the clean "
                 + "spectrum's own centre of zero, so the sweep has a committed number to cite. Line numbers "
                 + "are from 2026-08-29 and age; cite by content. THEN the three below. "
@@ -3895,12 +3901,28 @@ public static class OpenArcsRegistry
                 + "Tier 2 page whose exact content is one trace identity, and the five-candidate structure it is "
                 + "still built around is the part that failed; a rewrite around the identity may be shorter and "
                 + "truer than the repair currently in place. Tom's call, since the 'noise is external' reading runs "
-                + "through the hypotheses layer. (2) The one route that could actually settle it: a microscopic "
-                + "system-plus-bath derivation of L, which the registry already notes has NEVER been performed "
-                + "here (see gamma_is_the_sender_not_the_watching, 'the outside was never a traced-out bath; it is "
-                + "the residue of INCOMPLETENESS_PROOF's five-way elimination', a sentence that arc now carries in the past tense because the residue is gone). Purify, evolve unitarily, trace "
-                + "out, and see what has to be true of the bath for the reduced generator to be the dephasing one. "
-                + "That is a real question with a real answer and nobody here has asked it. (3) The A9 half that "
+                + "through the hypotheses layer. To the same call belongs the sentence 'a dissipator is a coupling to "
+                + "an environment', which says more than the formalism does: the same dissipator also describes a "
+                + "fading that is built into the laws, with no environment at all (PROOF_OUTSIDE_WRITTEN_DOWN.md "
+                + "section 7), so writing one down leaves the outside open rather than granting it. In one form or another it stands in "
+                + "INCOMPLETENESS_PROOF (its Statement, its opening, Candidate 2 and section 3), READING_GUIDE (twice), "
+                + "ITS_ALL_WAVES (twice), THE_BRIDGE_WAS_ALWAYS_OPEN, DEPHASING_TRANSLATED, GAMMA_IS_LIGHT, "
+                + "GAMMA_TIME_DISTINCTION, EXCLUSIONS, NoiseOriginExclusionClaim, its witness, "
+                + "incompleteness_candidate2_evidence.py with its results file, and in this arc's own ParkedAt. And 'the noise is not "
+                + "random' (READING_GUIDE twice, DEPHASING_TRANSLATED) stands beside a page on which every light has to fall as a "
+                + "fair coin; what can be read from inside is the pattern of the rates. (2) ANSWERED 2026-12-24 for the simplest outside, a microscopic "
+                + "system-plus-bath derivation of the dephasing step from qubits that come one after another and go: "
+                + "docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md. Purify, evolve unitarily, trace out, and what has to be "
+                + "true of the bath is exact, in short: read along Z its qubits fall like fair coins, all of them independent, "
+                + "and an outside that keeps this up exactly for k meetings has at least k/2 qubits, k if they "
+                + "start in one pure state. It answers HOW and not WHY, "
+                + "as the note above expected: that such qubits keep coming is put in by hand, so the origin stands "
+                + "open one step out. Not done: a bath that moves by itself, as a real one does. A LEAD, by hand and on "
+                + "400 random draws, not landed: let meeting j be exp(-i theta_j Z B_j), B_j the outside's part of it carried "
+                + "back to the start, B_j^2 = 1, |cos 2 theta_j| < 1. For every set S of meetings let the product of its B_j, in their order, act on "
+                + "the outside's first state. The rule holds for whatever is done to the site exactly when these 2^k vectors "
+                + "are orthogonal (Tr(omega B_S^dag B_S') = 0 for a mixed state omega), however the outside moves in between; the "
+                + "coins of that page and its size are two readings of this. (3) The A9 half that "
                 + "was never applied: the five cases are not exhaustive, an internal d=2 source through a "
                 + "non-dephasing, measurement or classical-field coupling sits inside the ontology and outside the "
                 + "enumeration. CAUGHT_ERRORS has cited QUBIT_NECESSITY sections 8a, 8d and 10 as the authority "
@@ -7332,18 +7354,20 @@ public static class OpenArcsRegistry
                 "Q4 ANSWERED 2026-08-08: the eye was never on the outside; it lived only in the PAIRING of " +
                 "an inner viewer with an outer one, and every theorem survives its departure. A NARROW " +
                 "NEGATIVE RESULT anchors it: no repo statement gives the outside an eye in a LOAD-BEARING " +
-                "role. The register does touch the outside in prose ('the outside watching' at " +
+                "role. The register did touch the outside in prose then ('the outside watching' at " +
                 "PROOF_RECORD_PARITY_LAW:105 itself, 'the environment reads' at " +
-                "SUPERPOSITION_TRANSLATED:146, DEPHASING_TRANSLATED:216), but those are ornament on " +
+                "SUPERPOSITION_TRANSLATED:146), but those were ornament on " +
                 "gamma, exactly the ~481 this entry inventories; every AFFIRMATIVE characterization is " +
-                "source or boundary. The strongest is a SOURCE table, " +
-                "THE_BRIDGE_WAS_ALWAYS_OPEN:293-300, six measured properties of gamma with the column " +
+                "source or boundary. The strongest was a SOURCE table in THE_BRIDGE_WAS_ALWAYS_OPEN as it " +
+                "then stood, six properties of gamma with the column " +
                 "titled 'What it says about the source' (directional, selective, has topography, targets " +
-                "relationships, effectively infinite, not chaotic), and 'a Markovian bath keeps none' " +
-                "(PROOF_RECORD_PARITY_LAW:105) is an emitter property: the source keeps no record. No " +
-                "microscopic system-plus-bath derivation of L was ever performed here " +
+                "relationships, effectively infinite, not chaotic), and memorylessness is an emitter " +
+                "property: what was sent does not come back (what is kept outside is another matter, " +
+                "docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md section 5). No " +
+                "microscopic system-plus-bath derivation of L had been performed here by then " +
+                "(the first is that page, 2026-12-24: qubits that come and go) " +
                 "(RESONANT_RETURN:162 NAMES the Born-Markov assumptions, Tier 5; the parked outbound " +
-                "noise-asymmetry doc uses weak-coupling theory; INCOMPLETENESS_PROOF:378's tracing-out is " +
+                "noise-asymmetry doc uses weak-coupling theory; INCOMPLETENESS_PROOF's tracing-out is " +
                 "a refutation, not a derivation), so the outside was never a " +
                 "traced-out bath; it was the residue of INCOMPLETENESS_PROOF's five-way elimination. " +
                 "AND THAT RESIDUE IS GONE SINCE 2026-08-29: the elimination does not hold (see the arc " +
@@ -9917,7 +9941,7 @@ public static class OpenArcsRegistry
                 "object: docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md (scope line, sections 1, 3, 4, the " +
                 "closing, about twelve places), docs/proofs/PROOF_CROSS_TERM_FORMULA.md (line 29 and the closing, " +
                 "'Frobenius angle'; and the abstract's 'the dynamics splits cleanly' at N = 2, true of L_c^2 only, " +
-                "the flow's commutator being nonzero), docs/proofs/INCOMPLETENESS_PROOF.md (line 422), the Proven row of the closing " +
+                "the flow's commutator being nonzero), docs/proofs/INCOMPLETENESS_PROOF.md (the end of section 6), the Proven row of the closing " +
                 "table in docs/WEAKNESSES_OPEN_QUESTIONS.md, the time-exclusion root description in " +
                 "RCPsiSquared.Cli InspectCommand.cs, the typed " +
                 "TimeIrreversibilityExclusionClaim (doc comment, summary, the caveat node), " +

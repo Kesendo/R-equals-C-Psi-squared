@@ -36,8 +36,8 @@ away from zero reads that trace straight off the spectrum, so the decay is a
 certificate that something is arriving. What is NOT established is that the
 something arrives from OUTSIDE. The Incompleteness Proof's five-candidate elimination
 does not hold, and its own §3 says why nothing inside the Lindblad formalism
-could settle it: an internal source can only be written there as a
-dissipator, and a dissipator already is a coupling to an environment. So the
+could settle it: into an equation for the chain alone a source of decay can
+only be written as a dissipator, and a dissipator already is a coupling to an environment. So the
 door that cannot knock on itself is still the picture this document is built
 on, and it is now a picture rather than a theorem.
 

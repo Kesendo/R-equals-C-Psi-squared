@@ -81,8 +81,9 @@ This step read: every candidate for the origin of γ within the d(d-2)=0
 framework is eliminated. It does not hold. Candidate 1 was downgraded to a
 structural constraint in June 2026, and on 2026-08-29 the two candidates that
 carried the elimination lost their evidence: single-qubit decay was scored on
-a marginal over a coupled spectator, which fails equally for external noise,
-internal noise and no noise at all, and the many-qubit bath inherited from it.
+a marginal over a spectator coupled by Heisenberg bonds, which fails equally
+for external noise, internal noise and no noise at all, and the many-qubit
+bath inherited from it.
 The two that remain say what cannot exist, not that an existing qubit is not
 the source.
 
@@ -173,7 +174,9 @@ this step, stronger.
   exactly, each pair multiplying to the same number (at t = 5 a negative one; the distances
   above allow that too), with dephasing on the two and without; the Heisenberg bonds fail from these two starts as well.
   With the Ising bonds the third qubit only multiplies the eight coherences of
-  qubit 2 by cos 2t, and every pair holds one of them.
+  qubit 2 by cos 2t, and every pair holds one of them. One qubit that stays
+  gives them back; [new ones at every step](PROOF_OUTSIDE_WRITTEN_DOWN.md),
+  each bonded only for a short time, are Z-dephasing itself.
 - **Non-Markovian: withdrawn as stated, true as measured elsewhere.** The
   "50% of time steps" counted increases of a matrix element the preparation
   leaves empty, and its companion "max deviation 0.000000" was a constant. A
