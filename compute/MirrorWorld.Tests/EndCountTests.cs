@@ -2561,4 +2561,144 @@ public class EndCountTests
                 }
             }
     }
+
+    // ---- two pairs beside one dephased seat (docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md) ----
+
+    // Sites 1, 2 are one pair and 3, 4 the other; site 0 and every site from 5 on stand outside. The parts of H, each at
+    // strength one: every outside site to all four alike, the bond inside each pair, the four bonds across, the fields
+    // (u on both sites of the first pair, v on both sites of the second), every bond among the outside sites. H is a
+    // real combination of the parts, so an operator that commutes with each of them commutes with H at every strength.
+    static List<List<(string, long)>> PairParts(int n, (long X, long Y) u, (long X, long Y) v)
+    {
+        List<(string, long)> Bonds(params (int I, int J)[] at) => at.SelectMany(b => "XYZ".Select(c => (Two(n, b.I, b.J, c), 1L))).ToList();
+        var outside = Enumerable.Range(0, n).Where(l => l is 0 or > 4).ToList();
+        var parts = outside.Select(g => Bonds((g, 1), (g, 2), (g, 3), (g, 4))).ToList();
+        parts.Add(Bonds((1, 2)));
+        parts.Add(Bonds((3, 4)));
+        parts.Add(Bonds((1, 3), (1, 4), (2, 3), (2, 4)));
+        parts.Add(new[] { (S: 1, F: u), (S: 2, F: u), (S: 3, F: v), (S: 4, F: v) }
+            .SelectMany(x => new[] { (One(n, x.S, 'X'), x.F.X), (One(n, x.S, 'Y'), x.F.Y) }).Where(x => x.Item2 != 0).ToList());
+        parts.AddRange(from g in outside from k in outside where g < k select Bonds((g, k)));
+        return parts;
+    }
+
+    // The element, 64 times it at unit directions: with both pairs in their triplets the exchange of the pairs after the
+    // half turn of every spin about k, with one pair in its triplet the half turn about that pair's field, with both in
+    // their singlets the half turn about k. scale evens out the lengths of integer directions (|k|^n over |u|^n = |v|^n).
+    static List<(string, long)> PairsElement(int n, (long X, long Y) u, (long X, long Y) v, (long X, long Y) k, long scale = 1)
+    {
+        Dictionary<PauliString, (long, long)> Sum(long one, long dot, int i, int j)
+        {
+            var o = "XYZ".ToDictionary(c => PauliString.Parse(Two(n, i, j, c)), _ => (dot, 0L));
+            o[PauliString.Identity] = (one, 0);
+            return o;
+        }
+        Dictionary<PauliString, (long, long)> Turn((long X, long Y) a, long factor)
+        {
+            var o = new Dictionary<PauliString, (long, long)> { [PauliString.Identity] = (factor, 0) };
+            for (int l = 0; l < n; l++)
+                o = Times(o, new[] { ('X', a.X), ('Y', a.Y) }.Where(t => t.Item2 != 0)
+                    .ToDictionary(t => PauliString.Parse(One(n, l, t.Item1)), t => (t.Item2, 0L)));
+            return o;
+        }
+        var (p, q, p2, q2) = (Sum(3, 1, 1, 2), Sum(1, -1, 1, 2), Sum(3, 1, 3, 4), Sum(1, -1, 3, 4));      // 4 times the projectors
+        var exchange = Times(Sum(1, 1, 1, 3), Sum(1, 1, 2, 4));                                           // 4 SWAP13 SWAP24
+        var w = new Dictionary<PauliString, (long Re, long Im)>();
+        foreach (var part in new[] { Times(Times(Times(p, p2), exchange), Turn(k, 1)), Times(Times(p, q2), Turn(u, 4 * scale)),
+                                     Times(Times(q, p2), Turn(v, 4 * scale)), Times(Times(q, q2), Turn(k, 4)) })
+            foreach (var (s, x) in part) { var old = w.GetValueOrDefault(s); w[s] = (old.Re + x.Item1, old.Im + x.Item2); }
+        Assert.All(w.Values, c => Assert.Equal(0, c.Im));                                                  // Hermitian
+        return w.Where(kv => kv.Value.Re != 0).Select(kv => (kv.Key.ToString(n), kv.Value.Re)).ToList();
+    }
+
+    // X on one pair and Y on the other at five and at six sites, and at five sites the directions x and (-7, 24)/25 with
+    // the bisector (3, 4)/5; light on every outside site. The square is 1 times (64 |k|^n)^2. On letters at odd n, where
+    // |k|^n is irrational, no scale evens the lengths out: the two parts with k are |k|^n times too large beside the others,
+    // and the rank says that the element is invertible.
+    [Theory]
+    [InlineData(5, 1, 0, 0, 1, 1, 1, 1, "0")]
+    [InlineData(6, 1, 0, 0, 1, 1, 1, 8, "262144")]
+    [InlineData(5, 25, 0, -7, 24, 15, 20, 1, "390625000000000000")]
+    public void Two_Pairs_Beside_A_Dephased_Seat_Share_One_Element_At_Every_Strength(int n, long ux, long uy, long vx, long vy, long kx, long ky, long scale, string square)
+    {
+        var parts = PairParts(n, (ux, uy), (vx, vy));
+        var jumps = Enumerable.Range(0, n).Where(l => l is 0 or > 4).Select(l => One(n, l, 'Z')).ToList();
+        var w = PairsElement(n, (ux, uy), (vx, vy), (kx, ky), scale);
+        foreach (var part in parts)
+        {
+            var check = new EndCount(W, n, part, jumps).CheckElement(w);
+            Assert.True(check.AllLit && check.CommutesWithH);
+            Assert.Equal(BigInteger.Parse(square), check.SquareScalar);
+        }
+        Assert.True(new EndCount(W, n, parts[0], jumps).Invertible(w));
+
+        // through the same door: one bond to the seat alone, one bond across alone, the field on one pair alone, and an
+        // element with the two fields' half turns exchanged, or with the wrong bisector
+        bool Commutes(List<(string, long)> h, List<(string, long)> e) => new EndCount(W, n, h, jumps).CheckElement(e).CommutesWithH;
+        Assert.False(Commutes("XYZ".Select(c => (Two(n, 0, 1, c), 1L)).ToList(), w));
+        Assert.False(Commutes("XYZ".Select(c => (Two(n, 1, 3, c), 1L)).ToList(), w));
+        var fields = parts.Single(p => p.All(t => t.Item1.Count(c => c != 'I') == 1));
+        Assert.False(Commutes(fields.Where(t => t.Item1[1] != 'I' || t.Item1[2] != 'I').ToList(), w));
+        Assert.False(Commutes(fields, PairsElement(n, (vx, vy), (ux, uy), (kx, ky), scale)));
+        Assert.False(Commutes(fields, PairsElement(n, (ux, uy), (vx, vy), (-ky, kx), scale)));
+    }
+
+    // The page's rows at five sites: the seat joined to the four with strength c, the bonds inside the pairs a and b, the
+    // four bonds across q, X of size h on the first pair and Y of size g on the second; seat1 and across13 replace one bond.
+    static (int I, int J, long S)[] PairBonds(long c, long a, long b, long q, long? seat1 = null, long? across13 = null) => new[]
+    {
+        (0, 1, seat1 ?? c), (0, 2, c), (0, 3, c), (0, 4, c), (1, 2, a), (3, 4, b),
+        (1, 3, across13 ?? q), (1, 4, q), (2, 3, q), (2, 4, q),
+    };
+
+    static EndCount PairRow((int I, int J, long S)[] bonds, long h, long g) => new(W, 5,
+        bonds.Where(t => t.S != 0).SelectMany(t => "XYZ".Select(l => (Two(5, t.I, t.J, l), t.S))).Concat(new[]
+            { (One(5, 1, 'X'), h), (One(5, 2, 'X'), h), (One(5, 3, 'Y'), g), (One(5, 4, 'Y'), g) }).ToList(), new[] { "ZIIII" });
+
+    // Unequal bonds inside the pairs, the second time every bond at one strength and the one between 3 and 4 missing: the
+    // count reads five at each end, one for each of the three cases with a triplet and two where both pairs are in their
+    // singlets (1 and Z on the seat at the near end, X and Y at the far one). No Pauli string colours the row, and its
+    // symmetries are the swaps inside the pairs, none of which turns Z over. Equal bonds inside: the exchange of the pairs
+    // with the half turn about x + y is a site symmetry, and the two cases with one triplet are one, four in place of two.
+    // The seat is blind for three of the four other directions of one excitation, no coupling being negative.
+    [Theory]
+    [InlineData(3, 1, 2, 5, 7)]
+    [InlineData(1, 1, 0, 1, 1)]
+    public void Two_Pairs_Keep_A_Palindrome_That_Neither_A_Colouring_Nor_A_Site_Symmetry_Carries(long c, long a, long b, long q, long h)
+    {
+        var bonds = PairBonds(c, a, b, q);
+        var e = PairRow(bonds, h, h);
+        Assert.Equal(EndCount.Reading.PalindromeByCount, e.Verdict());
+        Assert.Equal((5, 5), e.UpperCounts());
+        Assert.Equal((5, 5), e.LiftedLowerCounts());
+        Assert.Empty(e.Colourings());
+        Assert.Null(e.SymmetryElement());
+        Assert.Equal(new[] { "01234", "01243", "02134", "02143" }, e.Symmetries().Select(s => string.Concat(s.Perm)).OrderBy(s => s));
+        Assert.All(e.Symmetries(), s => Assert.Equal((2, 1), (s.Rotation[2], s.Sign[2])));
+        Assert.Equal(3, new BlindSeat(W, 5, bonds).Blind(0));
+
+        var alike = PairRow(PairBonds(c, a, a, q), h, h);
+        Assert.Equal((7, 7), alike.UpperCounts());
+        var (g, _) = alike.SymmetryElement()!.Value;
+        Assert.Equal(new[] { 0, 3, 4, 1, 2 }, g.Perm);
+        Assert.Equal((1L, 1L, 0L), EndCount.HalfTurnAxis(g.Rotation, g.Sign));
+    }
+
+    // Three rows, each one change outside the setting and broken by the count, exactly: fields of two sizes, one of the four
+    // bonds across changed, one of the four bonds to the seat changed.
+    [Fact]
+    public void Two_Pairs_Break_One_Change_Outside_The_Setting()
+    {
+        foreach (var (e, near, far) in new[]
+                 {
+                     (PairRow(PairBonds(3, 1, 2, 5), 7, 8), 5, 4),
+                     (PairRow(PairBonds(3, 1, 2, 5, across13: 6), 7, 7), 1, 0),
+                     (PairRow(PairBonds(3, 1, 2, 5, seat1: 4), 7, 7), 2, 1),
+                 })
+        {
+            Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
+            Assert.Equal((near, far), e.UpperCounts());
+            Assert.Equal((near, far), e.LiftedLowerCounts());
+        }
+    }
 }

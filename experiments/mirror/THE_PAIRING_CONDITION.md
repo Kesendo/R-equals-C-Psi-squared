@@ -549,8 +549,8 @@ bounds the monomial family; the answer was leaning on its wall.
 
 ## What the exceptions were
 
-F138's exceptions at equal field magnitudes are the rows where **U is allowed to
-use the graph**. On P₃ with the two end magnitudes equal, U = SWAP₀₂·Z⊗³ works
+The exceptions at equal field magnitudes in F138's sweeps are the rows where
+**U is allowed to use the graph**. On P₃ with the two end magnitudes equal, U = SWAP₀₂·Z⊗³ works
 because the site reversal and the global z-rotation each flip the field
 h(X₀ − X₂) and the two flips cancel; neither leg commutes with H alone. That the
 exceptions track the graph's automorphisms is measurable on the row: breaking the

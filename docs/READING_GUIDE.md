@@ -1081,7 +1081,9 @@ read those first.
    blind (F157): an excitation placed on it, moved by the bonds, cannot
    reach every direction of the one-excitation space. At four and seven
    sites the page builds palindromes carried by neither of those two
-   forms. And where a setting's only operators of the two kinds are,
+   forms, and [a page beside it](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md)
+   does so on two pairs of sites at every number of sites from five on.
+   And where a setting's only operators of the two kinds are,
    up to multiples, the identity and one carrier, a mirror built site by
    site exists only where the carrier is a product of one-site operators,
    up to a permutation of the sites that fixes the dephased one; the

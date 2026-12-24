@@ -472,6 +472,7 @@ public class TrianglePalindromeLocusWitnessTests
             "the triangle with planar fields", "the triangle with a planar field on d",
             "the triangle with fields off the plane",
             "blind dephased seats, and palindromes beyond colourings and site symmetries",
+            "two pairs beside the seat, at every N >= 5",
         };
         var mine = claim.Children.Select(c => c.DisplayName).ToHashSet();
         var connection = registry.Get<PalindromeComplementConnectionClaim>();

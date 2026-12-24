@@ -6,7 +6,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <summary>The palindrome with the jump on one seat alone
 /// (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT.md</c>): the Heisenberg triangle at N = 3, with letter fields, with
 /// planar fields and with fields off the plane, and at N = 4 and N = 7 palindromes with neither a colouring nor a site symmetry fixing the dephased
-/// seat. Theorem numbers
+/// seat; and, on a page of their own (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md</c>), palindromes that
+/// neither carries, on two pairs beside the seat at every N ≥ 5. Theorem numbers
 /// are those of the complement connection (<see cref="PalindromeComplementConnectionClaim"/>), which reads every
 /// site dephased and then undephased sites under its own hypotheses.
 ///
@@ -75,7 +76,17 @@ namespace RCPsiSquared.Core.Symmetry;
 /// couplings across the pairs balanced) tuned to the vacuum's energy, and on a double singlet with the fields equal within the pairs
 /// X_0 or Y_0 times the projector onto the two pairs' singlets is a far element, also with the fields off one line, the first condition
 /// failing there (by hand; <c>simulations/blind_seat_double_singlet_gate.py</c>). E pairs at a seat that is not blind through an element of no definite height, which this does not
-/// reach.</para></summary>
+/// reach.</para>
+///
+/// <para><b>Two pairs beside the dephased seat, at every N ≥ 5.</b> Every bond is a Heisenberg bond. Sites 1, 2 and 3, 4 are two pairs,
+/// every other site, the dephased one among them, is joined to the four alike and carries no field, the four bonds across are equal, and a field of one size stands along a
+/// direction n on both sites of the first pair and along m on both of the second, n and m perpendicular to z. With P, P′ the triplet projectors
+/// of the pairs, Q, Q′ the singlet ones, R_u = (u·σ)^⊗N and k the unit vector perpendicular to z whose half-turn exchanges n and m,
+/// W = P·P′·SWAP_(12↔34)·R_k + P·Q′·R_n + Q·P′·R_m + Q·Q′·R_k is a Hermitian unitary that commutes with H and anticommutes with Z on
+/// every site outside the pairs, at every real strength, the bonds inside the pairs included: H meets a pair only through its total
+/// spin, so a singlet feels neither field nor neighbours and the bond inside a pair is a number. With a nonzero field, n and m not on
+/// one line, unequal bonds inside the pairs and the dephased seat joined to them, neither a colouring nor a site symmetry carries it;
+/// the seat is blind through the swap inside a pair (by hand; exact in integers in <c>EndCountTests</c> of MirrorWorld.Tests).</para></summary>
 public sealed class OneDephasedSeatClaim : Claim
 {
     /// <summary>F158, whose Lemma 1's second corollary puts both ends on spans of Pauli strings and whose Lemma 3 with its
@@ -124,7 +135,9 @@ public sealed class OneDephasedSeatClaim : Claim
                "construction, a dephased centre joined to two scalene weighted triangles with different weight sets, " +
                "equivalent as spin representations carrying their Hamiltonians, " +
                "pairs with neither a colouring nor any site symmetry and with no rank drop of the Laplacian; at N = 5, for a, h nonzero, the N = 4 carrier survives no attachment of a fifth spin by " +
-               "isotropic bonds as a product W4 x Q. That every palindrome there without a colouring needs a blind " +
+               "isotropic bonds as a product W4 x Q; at every N >= 5 two pairs of sites beside d give rows that pair with neither " +
+               "a colouring nor a site symmetry carrying them (by hand, with an exact test). That with one dephased seat, " +
+               "Heisenberg bonds and letter fields every palindrome without a colouring needs a blind " +
                "dephased seat is a conjecture. In the widened N = 4 family (the pair seen from 0 and 3 through its " +
                "difference only, the family's fields, J03 = 0, h, g and the two difference couplings nonzero) a far element even under the pair's swap with " +
                "a nonzero singlet block exists exactly where the pair carries a mode that vanishes at 0 and at 3. " +
@@ -139,6 +152,7 @@ public sealed class OneDephasedSeatClaim : Claim
                "to z, at a seat that is not blind none of even height exists, from the bonds and the jump alone.",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_ONE_DEPHASED_SEAT.md + " +
+               "docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md (two pairs beside the seat, at every N >= 5) + " +
                "docs/ANALYTICAL_FORMULAS.md (F165, the index entry; F157, the blind seat) + " +
                "docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md (Theorem 6's far equations) + " +
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (F158, Lemma 1's second corollary, Lemma 3 and section (f5)) + " +
@@ -156,8 +170,8 @@ public sealed class OneDephasedSeatClaim : Claim
         "the triangle's loci exact at N = 3 on connected rows (letter fields: colourings, the swap class, the reciprocal class on e2 = 0; " +
         "planar fields with none on d: one locus more; with a planar field on d: the line of that field, the swap class " +
         "on its axis and a family with d at the end of a path; off the plane only the swap class, never with a z part " +
-        "on d), the dephased seat blind on (s - t)e2 = 0; at N = 4 and N = 7 " +
-        $"palindromes with neither a colouring nor a site symmetry fixing the dephased seat ({Tier.Label()}); that under " +
+        "on d), the dephased seat blind on (s - t)e2 = 0; at N = 4, at N = 7 and, on two pairs beside the seat, at every N >= 5 " +
+        $"palindromes carried by neither a colouring nor a site symmetry fixing the dephased seat ({Tier.Label()}); that under " +
         "Heisenberg bonds with letter fields a palindrome without a colouring needs its dephased seat blind is a " +
         "conjecture";
 
@@ -265,6 +279,24 @@ public sealed class OneDephasedSeatClaim : Claim
                          "--N 4 --bonds 0-1:1,0-2:2,0-3:-1,1-2:3,2-3:1 --fields '1:3,4;2:5,0'; E pairs at a seat that is not " +
                          "blind through an element of no definite height).");
 
+            yield return new InspectableNode("two pairs beside the seat, at every N >= 5",
+                summary: "Sites 1, 2 and 3, 4 are two pairs; G is every other site, d = 0 among them. H = H_G + sum over g in G of " +
+                         "c_g s_g.(S12 + S34) + J12 s1.s2 + J34 s3.s4 + q S12.S34 + h(n.S12 + m.S34), H_G any Heisenberg bonds in G, " +
+                         "S12 = s1 + s2, S34 = s3 + s4, n and m unit vectors perpendicular to z, jumps Z on sites of G. H meets each pair " +
+                         "only through its total spin, so it conserves whether a pair is a triplet or a singlet, the singlet feels " +
+                         "neither field nor neighbours, and the bond inside a pair is a number, 1 or -3 times its strength. In each of " +
+                         "the four cases a half-turn of every spin about an axis perpendicular to z keeps H and reverses every Z_g: " +
+                         "about k, which exchanges n and m, together with the exchange of the pairs, on two triplets; about n or m " +
+                         "where one pair is a triplet; about any such axis on two singlets. Put together with the projectors P, P' onto the " +
+                         "triplets and Q, Q' onto the singlets, W = P P' SWAP R_k + P Q' R_n + Q P' R_m + Q Q' R_k is Hermitian with " +
+                         "W^2 = 1, and no strength stands in it. With h != 0, n and m not on one line, J12 != J34 and d joined to the " +
+                         "pairs, no invertible product of one-site operators, alone or followed by a site permutation, commutes with H and " +
+                         "anticommutes with Z_d; the swaps inside the pairs keep H and turn nothing over; five sites joined each to each at one strength " +
+                         "but for the bond (3, 4) are such a row. Every seat of G is blind " +
+                         "(F157) through those swaps. Exact in integers: Two_Pairs_* in compute/MirrorWorld.Tests/EndCountTests.cs " +
+                         "(N = 5 and 6 with X and Y, N = 5 with X and a direction between the letters; each part of H alone; controls that fail). Proof: " +
+                         "docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md.");
+
             yield return new InspectableNode("the carriers' locality",
                 summary: "Where a row pairs through one far element W, for Pauli jumps, a mirror that factorises over " +
                          "the sites, alone or followed by a site permutation, sends the identity to W, so it exists only " +
@@ -287,7 +319,8 @@ public sealed class OneDephasedSeatClaim : Claim
                          "a counterexample is a row outside B off the plane that pairs, a row of it that does not, or, with a " +
                          "field on d and s = t, a far element outside B off the plane and the singlet row, or a singlet row " +
                          "without one. The N = 4 proposition falls to a real row of the family with a, g != 0 that " +
-                         "does not pair; the conjecture to a palindrome under Heisenberg bonds with letter fields and one " +
+                         "does not pair; the two pairs to a row of their setting that does not pair, or to a product of one-site " +
+                         "operators, alone or followed by a site permutation, that carries one where the conditions named in the node on the two pairs hold; the conjecture to a palindrome under Heisenberg bonds with letter fields and one " +
                          "dephased seat, without a colouring, whose dephased seat is not blind. The carriers' locality needs " +
                          "Pauli jumps and a row that pairs through one far element; the sheet and blindness, at most one " +
                          "coupling zero, nonzero fields on u and v perpendicular to z, neither parallel nor antiparallel, and " +
@@ -306,8 +339,9 @@ public sealed class OneDephasedSeatClaim : Claim
                          "failing to commute with H; " +
                          "the widened N = 4 rule (h, g, b0, b3 nonzero) falls to a far element even " +
                          "under the pair's swap with a nonzero singlet block at b3 != -b0. " +
-                         "Other bonds at N = 3, a " +
-                         "carrier at N = 5 that entangles the fifth spin and every N beyond are open (the proof's Open list).");
+                         "Other bonds at N = 3, whether the N = 4 family with a fifth spin attached can pair with neither a colouring nor " +
+                         "a site symmetry carrying it, and " +
+                         "every N beyond, outside the rows named here, are open (the proof's Open list).");
         }
     }
 }
