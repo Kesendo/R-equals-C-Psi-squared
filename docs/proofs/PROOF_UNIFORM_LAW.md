@@ -30,7 +30,7 @@ ad_H eigenspaces and diagonal indicator operators.
 A chain of spins carries a quantum coherence: one object with two faces, two
 arrangements of the spins read from opposite sides of the same state
 ([Superposition Translated](../quantum/SUPERPOSITION_TRANSLATED.md)). At some
-sites the two faces agree, at others they disagree, and the outside light,
+sites the two faces agree, at others they disagree, and the light,
 the dephasing every site stands in, touches the coherence exactly at its
 disagreeing sites ([Dephasing Translated](../quantum/DEPHASING_TRANSLATED.md)).
 This proof is about how a collective pattern distributes those points of

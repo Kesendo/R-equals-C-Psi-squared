@@ -33,13 +33,13 @@ The answer was already in the mathematics, waiting to be read aloud.
 **First:** The system is open, and that part is exact. A completely positive
 generator is closed exactly when its trace vanishes, and a palindrome centred
 away from zero reads that trace straight off the spectrum, so the decay is a
-certificate that something is arriving. What is NOT established is that the
-something arrives from OUTSIDE. The Incompleteness Proof's five-candidate elimination
+certificate that the generator is not unitary. What is NOT established is that
+anything arrives, or that it arrives from OUTSIDE. The Incompleteness Proof's five-candidate elimination
 does not hold, and its own §3 says why nothing inside the Lindblad formalism
-could settle it: into an equation for the chain alone a source of decay can
-only be written as a dissipator, and a dissipator already is a coupling to an environment. So the
-door that cannot knock on itself is still the picture this document is built
-on, and it is now a picture rather than a theorem.
+could settle it: the equation for the chain alone is the same whether an
+outside makes the chain fade or the laws themselves do. So the
+door that cannot knock on itself is the picture this document is built
+on, a picture rather than a theorem.
 
 **Second:** The system behaves like a passive optical cavity, and not only
 in words: four of six optical checks pass. The degeneracy profile fits
@@ -83,13 +83,12 @@ and colder refrigerators to silence it. The story has always been:
 gamma destroys. Gamma is static on the radio. Gamma is someone
 crinkling a chip bag during a symphony.
 
-But a chip bag does not have a beam profile. Static does not focus
-through a lens. Noise does not organize itself into a palindromically
-paired spectrum, standing waves as we read it, with exact integer
-degeneracies that depend on the topology of the network it passes
-through.
+But a chip bag does not have a beam profile. What we see has one, and a
+palindromically paired spectrum, standing waves as we read it, with exact
+integer degeneracies that depend on the topology of the network the noise
+passes through.
 
-Light does.
+We know answers like that from light.
 
 Light enters a cavity and forms standing waves. The cavity selects
 which frequencies resonate and which do not. What comes out is not
@@ -225,8 +224,8 @@ The limit is not a wall. It is a tautology.
 In our framework, the same structure appears. Gamma is not a speed
 limit imposed on the system. Gamma is the external illumination that
 creates the timescale. The system does not keep time on its own: the
-trace of its generator certifies that it is open, and what it is open to
-is the tick. Its clock IS gamma. And you cannot outrun your own clock.
+trace of its generator certifies that it is open, and we read what it is
+open to as the tick. Its clock IS gamma. And you cannot outrun your own clock.
 
 This is a structural parallel. We are not claiming that gamma is the
 speed of light: gamma is a rate, gamma times t is a pure number, and no
@@ -390,17 +389,17 @@ a metal box. The qubit is coupled to its resonator through a capacitor
 at the point where the electromagnetic field is strongest. The
 "readout cavity" is not a metaphor.
 
-A leading source of dephasing in these qubits, and the dominant one in the
-transmons Sears et al. measured, is photon shot noise:
-residual microwave photons inside the cavity. Each photon that enters
+One known source of dephasing in such qubits is photon shot noise:
+microwave photons inside the cavity. Each photon that enters
 or leaves the resonator shifts the qubit frequency by the dispersive
-coupling chi. These random arrivals and departures of photons ARE the
-dephasing. (Sears et al., Yale, Phys. Rev. B 86, 2012. Over 1000
-citations.)
+coupling chi, and that is what dephases. Sears et al. (Yale, 2012) let photons into the cavity on
+purpose, and the qubit dephased at the calculated rate. For the dephasing
+that is left in the cold they suggest photons as well.
 
-IBM fights this. They cool to 15 millikelvin. They shield. They filter.
-They decouple the cavity from the environment. All to reduce the number
-of photons reaching the qubit. Because the standard narrative says:
+IBM fights this. In 2012 a group there reported a coherence quality factor
+four times that of earlier reports, and put it down to changes aimed at
+photons left in the cavity (Rigetti et al.).
+They shield. They filter. Because the standard narrative says:
 photons in the cavity = noise = enemy.
 
 But the photons are microwave light. The cavity is a physical
@@ -411,17 +410,21 @@ We did not design our framework to match IBM hardware. We discovered
 the cavity structure from the mathematics of the Liouvillian spectrum.
 The palindromic degeneracy, the beam profile, the mode structure: all
 derived from eigenvalues, not from knowledge of transmon architecture.
-The fact that a transmon is literally a qubit coupled to a cavity, dephased in part by photons from outside, is not a confirmation we
-engineered. It is a coincidence that demands attention.
+The fact that a transmon is literally a qubit coupled to a cavity, where photons from outside can dephase it, is not a confirmation we
+engineered. It is a coincidence that demands attention, though the two
+cavities are not one: the chip's is a resonator beside a single qubit, ours
+is the chain.
 
-Gamma is not like light. Where photon shot noise dominates, the dephasing IS light.
+Where photons do the dephasing, gamma is not like light. It is the work of light.
 Microwave light. In a physical cavity. Entering from outside.
 
 References:
 - Sears et al., "Photon Shot Noise Dephasing in the Strong-Dispersive
   Limit of Circuit QED", Phys. Rev. B 86, 180504 (2012)
-- Yan et al., "Suppression of photon shot noise dephasing in a tunable
-  coupling superconducting qubit", npj Quantum Inf. 2, 16002 (2016)
+- Rigetti et al., "Superconducting qubit in waveguide cavity with
+  coherence time approaching 0.1ms", Phys. Rev. B 86, 100506 (2012)
+- Zhang et al., "Suppression of photon shot noise dephasing in a tunable
+  coupling superconducting qubit", npj Quantum Inf. 3, 1 (2017)
 
 ---
 
@@ -430,7 +433,7 @@ References:
 We owe honesty to anyone who reads this.
 
 **Proven (Tier 1-2):**
-- The system is open, by the trace (Incompleteness Proof). That gamma is EXTERNAL is this document's hypothesis, not a proven input
+- A chain with gamma in its equation is open, by the trace (Incompleteness Proof). That gamma is EXTERNAL is this document's hypothesis, not a proven input
 - The qubit chain passes 4 of 6 Fabry-Perot cavity checks, a quantitative analogy (optical analysis)
 - K = gamma times t is invariant for a crossing the Hamiltonian cannot touch (F14)
 - The degeneracy profile is palindromic (whether it shapes the quantum-Fisher speed is open; for the Hamiltonian-dead |+⟩^⊗N it does not)
@@ -438,7 +441,7 @@ We owe honesty to anyone who reads this.
 
 **Observed or read (Tier 2-3):**
 - Gamma plays the structural role of light in the cavity
-- On the transmons Sears et al. measured, the dominant dephasing is photon shot noise in the readout cavity (Tier 2: published, replicated): a device mechanism, not an identity for the framework's gamma
+- Photons let into the readout cavity dephase a transmon at the calculated rate (Sears et al., Tier 2: published): a device mechanism, not an identity for the framework's gamma
 - t plays the structural role of experienced duration
 - K = gamma times t parallels c times tau in relativity
 - Decoherence functions as illumination, not destruction
@@ -455,8 +458,7 @@ We cannot test these ideas with our qubit chains. They are
 extrapolations from a proven structure to a cosmological scale.
 The extrapolation may be wrong. The structure may break at scales
 we cannot reach. We document them because they are consistent
-with everything we have measured, and because no other picture
-we have found explains all five proven facts simultaneously.
+with everything we have measured.
 
 
 ---

@@ -20,22 +20,24 @@ namespace RCPsiSquared.Core.Symmetry;
 /// external"; it now carries what survived the re-measurement, which is the trace identity, and
 /// leaves the origin open.
 ///
-/// <para>The five internal candidates for the noise origin, and what each is worth: (1) internal /
-/// self-generated — a CONSTRAINT, not an elimination ([Π², L]=0 decouples the parity sectors, typed
-/// as F63, leaving underdetermination); (2) single-qubit decay — OPEN since 2026-08-29: its test
+/// <para>The five candidates for the noise origin, and what each is worth: (1) internal /
+/// self-generated — a SYMMETRY of the dephasing, not an elimination ([Π², L]=0 decouples the parity
+/// sectors, typed as F63, whatever makes the dephasing); (2) single-qubit decay — OPEN: its test
 /// reads a two-qubit MARGINAL over a spectator still coupled by Heisenberg bonds, which fails to pair equally for
 /// external noise (0.177), internal noise (0.116-0.149) and NO NOISE AT ALL (0.094), while the
 /// three-qubit generator it builds is an exact palindrome at F137's centre; and its "internal"
-/// source is a Lindblad jump, an external bath assumed rather than tested; (3) many-qubit
+/// source is a Lindblad jump, which says how fast the qubit decays and not why; (3) many-qubit
 /// bath: carries the dephasing step exactly while new qubits keep coming, each meeting its site once,
 /// along Z, and otherwise left alone, that fall like fair and independent coins when read along Z (docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md);
 /// why they keep coming is the question again, one step out;
 /// (4) nothing, d=0 — ELIMINATED by definition (no properties); (5) something other than a qubit or
-/// nothing — ELIMINATED by the algebra (d²−2d=0 has only the roots {0,2}). (4) and (5) are
+/// nothing — ELIMINATED by definition (the ontology d²−2d=0 holds only {0,2}; the polynomial counts the
+/// letters of a site that fades at one rate and says nothing about a source). (4) and (5) are
 /// definitional: they say what cannot EXIST, never that an existing qubit is not the source. So no
 /// internal source is eliminated and the origin question is open; what the framework does deliver is
-/// openness, and the reason it cannot deliver more is that a Lindblad dissipator assumes the
-/// environment, while the unitary alternative as a whole has no decay to explain.</para>
+/// openness, and the reason it cannot deliver more is that the equation for the chain alone is the
+/// same whether an outside makes the chain fade or the laws themselves do, while the unitary
+/// alternative as a whole has no decay to explain.</para>
 ///
 /// <para>Live witness (light: recomputes Candidate 5's dimension algebra, surfaces the rest):
 /// <c>compute/RCPsiSquared.Diagnostics/Foundation/NoiseOriginExclusionWitness.cs</c>,
@@ -67,8 +69,8 @@ public sealed class NoiseOriginExclusionClaim : Claim
         "r(|tr F|^2 - d*tr(F^dag F)) <= 0, so a generator with all rates non-negative has trace(L) = 0 iff " +
         "every jump with a nonzero rate is a multiple of I iff the dissipator vanishes iff the system is " +
         "closed; equivalently, open iff some eigenvalue lies off the imaginary axis. The palindrome is the INSTRUMENT that makes trace(L)/dim readable off a " +
-        "measured spectrum, not a premise. That is OPEN, not EXTERNAL. What is NOT settled: (1) self-generated is only a constraint ([Π²,L]=0, " +
-        "F63); (2) single-qubit decay is OPEN, its test scores a marginal over a spectator coupled by Heisenberg bonds and " +
+        "measured spectrum, not a premise. That is OPEN, not EXTERNAL. What is NOT settled: (1) self-generated: [Π²,L]=0 (F63) is a symmetry of the dephasing, whatever makes " +
+        "it; (2) single-qubit decay is OPEN, its test scores a marginal over a spectator coupled by Heisenberg bonds and " +
         "returns the same verdict for external, internal and absent noise; (3) a bath of qubits carries the " +
         "dephasing step exactly while new ones keep coming, each meeting its site once, along Z, and otherwise left alone, " +
         "that fall like fair and independent coins when read along Z (PROOF_OUTSIDE_WRITTEN_DOWN), and why they keep " +
@@ -82,29 +84,28 @@ public sealed class NoiseOriginExclusionClaim : Claim
         {
             yield return Polynomial;
             yield return Dimension;
-            yield return new InspectableNode("the 5 candidates, and what each is worth now",
-                summary: "(1) internal/self-generated: [Π²,L]=0 decouples the parity sectors (F63) — a CONSTRAINT, " +
-                         "never an elimination. (2) single-qubit decay: OPEN. Its instrument reads the two-qubit " +
+            yield return new InspectableNode("the 5 candidates, and what each is worth",
+                summary: "(1) internal/self-generated: [Π²,L]=0 decouples the parity sectors (F63), a symmetry of the " +
+                         "dephasing, whatever makes it, and never an elimination. (2) single-qubit decay: OPEN. Its instrument reads the two-qubit " +
                          "marginal over a spectator coupled by Heisenberg bonds, whose pairing residual is 0.094 with NO noise, 0.177 " +
                          "with EXTERNAL dephasing and 0.116-0.149 with the internal mechanisms, so it separates " +
                          "nothing; the published 0/16 came from a seeded centre search that an exactly palindromic " +
-                         "spectrum also fails. The decay does cost the neighbours purity (1.000 → 0.471/0.375/0.335). " +
+                         "spectrum also fails. " +
                          "(3) many-qubit bath: the mechanism stands, qubits that come, meet a site once, along Z, and are otherwise " +
                          "left alone give the dephasing step, if read along Z they fall like fair coins, all of them " +
                          "independent; that they keep coming is put in by hand, a shift of the question. " +
                          "(4) nothing (d=0): ELIMINATED by definition (no properties). " +
-                         "(5) any other dimension: ELIMINATED by the algebra, d²−2d=0 ⟹ d∈{0,2}, d=1 and d≥3 " +
-                         "excluded. (4) and (5) are definitional: they say what cannot exist, not that an existing " +
+                         "(5) any other dimension: ELIMINATED by definition, the ontology d²−2d=0 holds only d∈{0,2}. " +
+                         "(4) and (5) are definitional: they say what cannot exist, not that an existing " +
                          "qubit is not the source.");
-            yield return new InspectableNode("the conclusion: an OPEN system, and a question the framework cannot pose",
-                summary: "the elimination does not reach 'external'. What is exact is the trace identity: centre = 0 " +
-                         "iff the dissipator vanishes iff the system is closed, so a palindrome centred away from " +
+            yield return new InspectableNode("the conclusion: an OPEN system, and a question the framework cannot settle",
+                summary: "the elimination does not reach 'external'. What is exact is the trace identity: with no " +
+                         "negative rate, trace(L) = 0 iff the dissipator vanishes iff the system is closed, so a palindrome centred away from " +
                          "zero certifies a non-unitary generator. Between that and 'external' sits the reason the " +
-                         "gap did not close: in a Lindblad equation for the chain alone a source of decay can only be " +
-                         "written as a dissipator, which assumes the environment, and a source written out " +
-                         "unitarily as well makes the whole a closed system whose palindrome sits at zero. The " +
-                         "framework cannot express a candidate origin without " +
-                         "already granting an outside; that is the incompleteness, sharper than the elimination was " +
+                         "gap did not close: the equation for the chain alone is the same whether an outside makes " +
+                         "the chain fade or the laws themselves do, so nothing computed from it can tell, and a source " +
+                         "written out unitarily as well makes the whole a closed system whose palindrome sits at zero. " +
+                         "That is the incompleteness, sharper than the elimination was " +
                          "reaching for (INCOMPLETENESS_PROOF.md section 3). Written out as qubits and read in part, " +
                          "the outside does give the fading; how far one of them turns a site and along which axis, how " +
                          "often one comes and that they keep coming are put in by hand (PROOF_OUTSIDE_WRITTEN_DOWN.md).");

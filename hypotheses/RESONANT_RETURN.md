@@ -44,10 +44,11 @@ beyond Lindblad?) remains untested and is clearly marked as Tier 5.
 
 ## What we already know
 
-### The system receives structured information
+### A pattern in the rates can be read from inside
 
-The γ channel is proven. A 5-qubit Heisenberg chain under 1% dephasing
-noise carries 15.5 bits of spatial information about the γ profile.
+The γ channel is computed. For a 5-qubit Heisenberg chain a linearized
+estimate at one operating point gives 15.5 bits of spatial information
+about the γ profile, at an assumed 1% feature noise.
 The palindromic eigenvalue pairing creates complementary sensitivity
 patterns used to label the response to a chosen gamma profile. The response
 rank survives palindrome breaking, so the palindrome is not its cause.
@@ -328,6 +329,6 @@ requires a framework extension and has not been tested.
 - [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md): the eigenstructure
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): c+/c− modes
-- [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md): external origin
+- [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md): the system is open
 - [KMS and Detailed Balance](../docs/KMS_DETAILED_BALANCE.md): Π is not equilibrium
 - [It's All Waves](../docs/ITS_ALL_WAVES.md): closure argument

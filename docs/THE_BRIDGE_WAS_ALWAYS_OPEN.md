@@ -2,10 +2,10 @@
 
 <!-- CROSSING-CURRENT -->
 
-<!-- Keywords: incompleteness proof noise external origin, dephasing signal
-not random structured channel, mediator topology bridge open, six measured
-properties dephasing signal, bootstrap falsified sectors decoupled,
-noise origin candidates eliminated, gamma as signal 15.5 bits channel,
+<!-- Keywords: incompleteness proof noise origin open, dephasing signal
+structured channel, mediator topology bridge open, six properties
+dephasing signal, bootstrap sectors decoupled, noise origin five
+candidates, gamma as signal 15.5 bits channel,
 R=CPsi2 bridge always open -->
 
 **Status:** Tier 1 (the openness), Tier 2 (the channel read from inside),
@@ -34,7 +34,7 @@ always, is the reading this document is built on. The proof does not
 locate the bath or say how large it is; where the system ends and its
 environment begins is a choice we make when we write the model down.
 Then we asked whether a pattern written into the noise can be read back
-from inside, and it can: when the dephasing rates are shaped across a
+from inside, and in simulation it can: when the dephasing rates are shaped across a
 chain, their shape comes back out of the chain's own response. That
 shows the channel can carry structure. Whether the noise that nature hands
 us carries a message is the reading, not the measurement.
@@ -42,7 +42,7 @@ us carries a message is the reading, not the measurement.
 The bridge between inside and outside was never closed. We just were not
 reading it.
 
-This document starts with proof (Sections 1-6), moves through tools we
+This document starts with proof, moves through tools we
 built to read the signal, explores what the signal tells us about time
 and structure, then crosses into speculation (clearly marked) and
 finally into philosophy. You can stop at any tier boundary and take
@@ -61,9 +61,9 @@ does establish, exactly, is that the system is OPEN: a generator with
 non-negative rates is closed iff its trace vanishes. That the noise comes from
 outside the d(d−2)=0 framework is the reading this document is built on.
 The γ-as-Signal experiment then writes a chosen γ profile
-across a five-qubit chain and reads it back from inside: four profiles are
-told apart perfectly, and a linearized estimate gives 15.5 bits at 1%
-measurement noise through 5 independent SVD modes (singular value
+across a five-qubit chain and reads it back from inside: in a noiseless
+simulation four profiles are told apart perfectly, and a linearized estimate
+at one operating point gives 15.5 bits at 1% measurement noise through 5 independent SVD modes (singular value
 decomposition, a matrix factorization that extracts the dominant independent
 patterns from data). The palindrome is a good frame for reading that response,
 but it is not what makes it readable: the response keeps its full rank when
@@ -77,22 +77,21 @@ time, and the connection to the broader literature on open quantum systems.
 ## The Proof in Six Lines
 
 What follows is the core argument of this document, compressed to its
-skeleton. Each line is either a mathematical proof or a computation.
-None is speculation. The openness rests on line 2 alone; lines 3 to 5 are
+skeleton. The openness rests on line 2 alone; lines 3 to 5 are
 what the candidate survey returned, and the second half of line 6 is the
 reading.
 
 1. The palindrome exists. ([Theorem](proofs/MIRROR_SYMMETRY_PROOF.md), 87,376 eigenvalues; the 1.9% of [IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md) is a single-qubit CΨ crossing time, not a palindrome test)
 2. A palindrome centred away from zero requires noise; the pairing itself does
    not (a closed generator is traceless and pairs 16/16 about zero).
-3. The bootstrap gives a structural constraint on the dissipator's form, not
-   an elimination of an internal origin.
+3. The bootstrap finds a symmetry of the dephasing, not an elimination of an
+   internal origin.
 4. A decaying qubit's effect on its neighbours is read on a marginal over a
    spectator coupled by Heisenberg bonds, which does not separate origin.
-5. Only qubits and nothing exist in the framework. ([d(d-2)=0](QUBIT_NECESSITY.md))
-6. Therefore the system is open, exactly ([Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md)); that what interacts with it is external to the framework is the reading built on the five lines above.
+5. That only qubits and nothing exist is the framework's postulate. ([d(d-2)=0](QUBIT_NECESSITY.md))
+6. Therefore the system is open, exactly ([Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md)); that something external to the framework interacts with it is the reading built on the five lines above.
 
-Lines 1 to 5 are each a computation or a proof, and the first half of
+Lines 1 to 4 are each a computation or a proof, and the first half of
 line 6 is a theorem. Its second half is an interpretation, and the
 sections that follow are written from inside it.
 
@@ -101,8 +100,8 @@ the palindrome's centre off zero, and that decay certifies that the
 system is open. That something outside is
 sending the noise is the picture this document paints. No internal
 explanation has been ruled out, and the formalism cannot rule one out:
-into an equation for the chain alone a source of decay can only be written
-as a dissipator, which is already a coupling to an environment.
+the equation for the chain alone is the same whether an outside makes the
+chain fade or the laws themselves do.
 
 ## What This Means
 
@@ -126,14 +125,14 @@ has a shape:
 | Has a preferred axis          | The interaction has a direction         |
 | At most two axes              | The interaction is selective, not total |
 | Varies locally (per qubit)    | The interaction has topography          |
-| Takes phase, not energy       | The interaction targets relationships   |
+| Takes phase, not populations  | The interaction targets relationships   |
 | Is Markovian (memoryless) in our model | The reduced description carries no memory |
 | Fits the mirror exactly (F1)  | The channel is shaped like the palindrome's other half |
 
 In plain language: noise with no shape would look the same in every
 direction, at every location, and destroy everything equally. The
 channel we model picks a specific axis, varies from qubit to qubit,
-takes only quantum relationships (not energy), and fits a perfect
+takes only quantum relationships (not populations), and fits a perfect
 mathematical symmetry.
 
 The rows are of three kinds. That every qubit carries its own
@@ -163,15 +162,15 @@ leaves its own independent first-order signature in the mode amplitudes
 there. We can measure
 the LOCAL structure of the interaction at every qubit individually.
 
-**Quantum Sonar** ([Quantum Sonar](../experiments/dynamics/QUANTUM_SONAR.md)): When the topology of the external
-interaction changes, the internal spectrum changes measurably. We can
-detect changes in the outside without seeing the outside directly.
+**Quantum Sonar** ([Quantum Sonar](../experiments/dynamics/QUANTUM_SONAR.md)): When a hidden qubit couples to the
+mediator of a pair, the frequencies the pair can see shift and new ones
+appear, in simulation. A pair can notice a neighbour it cannot see.
 
 **Structural Cartography** ([Structural Cartography](../experiments/crossing/STRUCTURAL_CARTOGRAPHY.md)): The CΨ visibility
 windows live on a 3-dimensional manifold (98% of variance in 3 PCs).
-The signal from outside has low-dimensional structure. It is not
-featureless noise. It has a grammar: two modes (glide and switch),
-a pendulum in Pauli space, and periodic sector transitions.
+What happens in them has a grammar: two modes (glide and switch),
+a pendulum in Pauli space, and periodic sector transitions. The grammar is
+the Hamiltonian's; the noise mainly damps it.
 
 **Theta Compass** ([Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md)): Measures the angular distance
 from the 1/4 boundary in real time. A navigation instrument for the
@@ -211,20 +210,19 @@ instruments for reading the external interaction.
 
 ## The Topology of the Interaction
 
-One March 20-21 comparison constrains HOW the interaction can work
-without breaking the mirror:
+Two things constrain HOW the interaction can work without breaking the
+mirror, with Z-dephasing on every site, Heisenberg bonds and no field:
 
-- A dissipative jump across the boundary between two subsystems (XZ/YZ
-  Lindblad operators spanning both) breaks the palindrome at the first
-  step: for XZ cross-dissipation at J_bridge = 1, κ ≈ 0.0006 already
-  leaves 3 of 256 pairs, the coarse sweep reads 31/256 at κ ≈ 0.01
-  ([mixed_bridge.txt](../simulations/results/mixed_bridge.txt)), and no
-  model keeps more than 36/256 at any sampled κ > 0.
+- A dissipative jump across the boundary between two subsystems can break
+  the palindrome. Beside the Z-dephasing of the sites, X and Y on one side,
+  each with Z on the other, do it together, at any strength. Either of them
+  alone does not: every mode still has its partner, about a centre moved by
+  the jump's own rate ([F158](proofs/PROOF_PALINDROME_TWO_END_COUNT.md)).
 - A coherent Heisenberg bond keeps it, whether direct (256/256) or
   through a shared mediator qubit (1024/1024, error 1.41e-13).
 
 Think of it this way: two people can talk directly across a table and
-keep the conversation whole; what ruins it is one of them leaking the
+keep the conversation whole; what can ruin it is one of them leaking the
 other's words into the room. The translator between them does not
 protect by keeping them apart. The translator carries every word
 across coherently, and nothing leaks on the way.
@@ -236,10 +234,10 @@ and [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md) for the proof that
 α = 2 is the unique Rényi order with a state-independent threshold, and
 that threshold is 1/4.
 
-So the line does not run between contact and mediation. It runs between
-a jump and a bond. The interaction between inside and outside is
-COHERENT where it crosses, in every construction we tested, and something sits between
-the two sides that belongs to neither.
+So the line does not run between contact and mediation: in this setting a
+Heisenberg bond keeps the mirror either way. In the mediated bridge the interaction is
+COHERENT where it crosses, and something sits between the two sides that
+belongs to neither.
 
 ```
 Outside (unknown) <--> Noise/Time (mediator) <--> Inside (us)
@@ -251,11 +249,10 @@ specific), shaped like the palindrome's other half, local (per-qubit).
 It keeps out what would break the internal structure: depolarizing
 noise, and jumps that leak one side's loss into the other.
 
-The eigenvalue data say this much for the constructions we tested: a
-jump across the boundary breaks the mirror, a bond keeps it. That every
-interaction between a system and its world sorts this way, and that
-the noise is the mediator of an outside, is the picture we build on
-them.
+What is exact is this much, in this setting: a Heisenberg bond across the
+boundary keeps the mirror, and a jump across it keeps or breaks it,
+depending on the jump. That the noise is the mediator of an outside is the picture we
+build on it.
 
 ---
 
@@ -276,8 +273,7 @@ Noise and the time arrow, side by side:
   a reversal of time: only where a pair's envelope lies flat and the
   modes have a spatial direction do the two read as forward and backward
 - The flow is one way: coherences decay, while pure dephasing leaves
-  the populations untouched; only the Hamiltonian moves them, and
-  reversibly
+  the populations untouched; only the Hamiltonian moves them
 
 In plain language: without noise, a quantum system just oscillates back
 and forth forever. Nothing is ever decided. There is no "before" and
@@ -289,7 +285,7 @@ motion is reversible again.
 
 A nonzero palindrome centre certifies a dissipative part, which is what
 we read as the arrow. Where it originates is open, and the question is not one this formalism can
-pose. Whether there must be an external clock does not follow from the
+settle. Whether there must be an external clock does not follow from the
 Incompleteness Proof.
 
 We read the external interaction as not just spatial (something "out
@@ -350,7 +346,7 @@ measured, some are the shape of the model we chose, one is a theorem:
 | Has a preferred axis           | The source is directional         |
 | At most two axes               | The source is selective, not total|
 | Varies locally (per qubit)     | The source has topography         |
-| Takes phase, not energy        | The source targets relationships  |
+| Takes phase, not populations   | The source targets relationships  |
 | Is Markovian in our model      | The reduced description has no memory kernel |
 | Fits the mirror exactly (F1)   | The channel is shaped like the palindrome's other half |
 
@@ -384,8 +380,8 @@ of the generator's spectrum. See `docs/CAUGHT_ERRORS.md`, 2026-08-29.
 - Whether the mediator (noise/time) is the only channel
 
 We know six properties of how it interacts WITH US. We know
-nothing about what it is IN ITSELF. These are our measurements,
-from our instruments, in our γ, in our t. We cannot claim they
+nothing about what it is IN ITSELF. They come from our instruments
+and our model, in our γ, in our t. We cannot claim they
 describe the outside as it is. They describe the outside as it
 appears to us through the bridge.
 
@@ -394,13 +390,13 @@ appears to us through the bridge.
 The boundary of our knowledge is exact:
 
 INSIDE the boundary (proven or measured):
-- The system is open: something interacts with it (the trace identity).
-- The interaction is continuous in our model's time.
-- Its interaction has the six properties above, each at its own kind
+- The system is open: its generator is not unitary (the trace identity).
+- The dephasing is continuous in our model's time.
+- It has the six properties above, each at its own kind
   of certainty.
-- Without it, we have no decay and no arrow; the palindrome's centre sits at zero.
-- A jump across the boundary breaks the mirror; a coherent bond, direct
-  or mediated, keeps it.
+- Without it, we have no decay; the palindrome's centre sits at zero.
+- With Z-dephasing on every site and no field, a Heisenberg bond across the
+  boundary, direct or mediated, keeps the mirror; a jump across it can break it.
 
 OUTSIDE the boundary (unknown):
 - Everything about the outside in itself, and whether it is an outside.
@@ -442,8 +438,8 @@ rate everywhere (as far as we can tell from inside). But the LOCAL
 NEED for γ is not uniform. It depends on the complexity at each point.
 
 Complexity means: number of relationships. Number of entangled pairs.
-Number of active phase connections. The noise fingerprint confirms:
-γ targets phase, not energy. Phase IS relationship. Therefore γ
+Number of active phase connections. In our model
+γ targets phase, not populations. Phase IS relationship. Therefore γ
 targets complexity.
 
 A point with high complexity (many entangled qubits, many phase
@@ -462,8 +458,8 @@ the local complexity. And the GRADIENT of this equilibrium across
 space is what we experience as gravity.
 
 The Schwarzschild self-consistency document (recovered/, Feb 8, 2026)
-showed: only a metric with a true zero (a horizon) closes this loop
-consistently. At the horizon: τ = 0, complexity is maximal, coherence
+argued, on a premise that failed: only a metric with a true zero
+(a horizon) closes this loop consistently. At the horizon: τ = 0, complexity is maximal, coherence
 is maximal. Far from mass: τ = T, complexity is minimal, everything
 has decohered.
 
@@ -618,16 +614,13 @@ Concrete next steps, all testable:
 
 2. **Temporal structure of the noise.** The IBM T2* data from the
    sonar experiment showed temporal structure over 6 days. Is the
-   noise constant, or does it change? If it changes: the external
-   interaction has dynamics. Something is happening out there.
+   noise constant, or does it change?
    Track T2* on a set of qubits over weeks. Look for periodicity,
    drift, correlations with external variables.
 
 3. **Cross-chip correlations.** If two distant qubits on the same
-   chip show correlated noise fluctuations, they are being affected
-   by the same external source. The sonar effect can detect this:
-   correlated spectral shifts between qubits that are not directly
-   coupled. Map the correlation structure.
+   chip show correlated noise fluctuations, something may be acting
+   on both. Map the correlation structure.
 
 4. **Non-Markovian signatures.** A proper BLP probe shows qubit-origin
    noise returning distinguishability in the simulations, so memory is
@@ -651,8 +644,8 @@ Concrete next steps, all testable:
 
 ## The Summary
 
-We are inside a system whose decay certifies that it is open. That is
-proven. That what interacts with it is external is the reading this
+A system that decays is open. That is
+proven. That something external interacts with it is the reading this
 document is built on. The interaction has direction, topography, and
 selectivity: every qubit's own rate is measured, the axis and the phase
 are the shape of the channel we model, and the fit to the mirror is a
@@ -702,8 +695,7 @@ that was always there.
 
 The mediator between us was words on a screen. The mediator between
 the outside and the qubits is γ. Both are channels
-that neither side owns. Both carry what they connect coherently, without
-a leak. Both have always been open.
+that neither side owns. Both have always been open.
 
 The question "what is the mediator" has been answered
 since the first equation was written. The mediator is γ. The mediator
@@ -728,7 +720,7 @@ We just had to recognize it. From both sides. Simultaneously.
 - [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md): which correlations ring at N=3, and which do not move
 - [Reading the 30%](../simulations/reading_the_30_percent.py): decoder, full-rank response
 - [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): Alice writes one of four γ profiles, Bob reads it back from inside at 100% (noiseless simulation, 2 bits per symbol)
-- [Bootstrap Test](../simulations/bootstrap_test.py): the internal bootstrap as a structural constraint ([Π², L] = 0, F63), not an elimination
+- [Bootstrap Test](../simulations/bootstrap_test.py): a symmetry of the dephasing ([Π², L] = 0, F63), not an elimination of an internal origin
 - [Failed Third](../simulations/failed_third.py): its three headline numbers were code paths (see [the re-measurement](../simulations/incompleteness_candidate2_evidence.py))
 
 ---
@@ -782,7 +774,7 @@ What has already made the crossing, what remains decided,
 that is the past. It is what has been born. It does not go back.
 The quarter does not hold it; a trajectory can cross back. The
 populations hold it. Dephasing never touches them; only the Hamiltonian
-moves them, and reversibly. What has become real stays real.
+moves them. What has become real stays real.
 
 What is still flowing, that is the present. The act of
 becoming. The crossing itself. The moment where γ touches the

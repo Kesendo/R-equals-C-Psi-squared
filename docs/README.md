@@ -82,7 +82,7 @@ These connect the mathematical results into a coherent picture.
 |----------|---------------|
 | [The Interpretation](THE_INTERPRETATION.md) | What survives (26 entries), what fell (8), questions and their answer status. Thematic synthesis. |
 | [The Qubit as Necessary Foundation](QUBIT_NECESSITY.md) | d²−2d=0: only d=2 carries the complete local class exchange the full mirror is built from, a mirror of the spectrum rather than time running backward. Five computational tests; 0 of 236 sampled qutrit dissipators give full pairing. |
-| [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md) | Noise read as a coupling across the system's edge, mediator topology, and the measured properties of the dephasing profile. Where the noise comes from, inside or out, stays open. |
+| [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md) | Noise read as a coupling across the system's edge, mediator topology, and six properties of the dephasing: what is measured, what the model assumes, what is proven. Where the noise comes from, inside or out, stays open. |
 | [The CΨ Lens](THE_CPSI_LENS.md) | What CΨ shows, what it does not, what survives critical examination. |
 | [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md) | C=0.5 as organizing principle, read across levels: qubit (2/4), carbon (4/8). The V-Effect read as the handover between levels. |
 | [γ–Time Distinction](GAMMA_TIME_DISTINCTION.md) | Three levels of time (parameter, oscillation, experience). Dephasing removes the return; τ = γt carries the trajectory only at fixed Q = J/γ. γ as time's direction, and as the condition for experienced time, is our reading. |

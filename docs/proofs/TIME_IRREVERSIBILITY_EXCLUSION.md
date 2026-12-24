@@ -77,20 +77,16 @@ buys is the nonzero centre, and that is what carries the decay.
 
 ### Step 2: The system is open, and the origin of γ is not settled
 
-This step read: every candidate for the origin of γ within the d(d-2)=0
-framework is eliminated. It does not hold. Candidate 1 was downgraded to a
-structural constraint in June 2026, and on 2026-08-29 the two candidates that
-carried the elimination lost their evidence: single-qubit decay was scored on
-a marginal over a spectator coupled by Heisenberg bonds, which fails equally
-for external noise, internal noise and no noise at all, and the many-qubit
-bath inherited from it.
-The two that remain say what cannot exist, not that an existing qubit is not
-the source.
+No candidate for the origin of γ within the d(d-2)=0 framework rules out a
+source inside. The bootstrap finds a symmetry of the dephasing. Single-qubit
+decay was scored on a marginal over a spectator coupled by Heisenberg bonds,
+which fails equally for external noise, internal noise and no noise at all. A
+bath of qubits can carry the noise and moves the question one step out. The
+other two say what cannot exist, not that an existing qubit is not the source.
 
-What survives, exactly, is weaker and is enough for Step 5's neighbours but
-not for an origin claim: the palindrome centre is trace(L)/dim, the commutator
-part of any generator is traceless, and every nontrivial jump drives the trace
-strictly negative, so a spectrum pairing away from zero has a **non-unitary**
+What is exact is weaker than a claim about the origin: the palindrome centre
+is trace(L)/dim, the commutator part of any generator is traceless, and where no rate is negative every
+nontrivial jump drives the trace strictly negative, so a spectrum pairing away from zero has a **non-unitary**
 generator. Open, not external.
 
 **Source:** [Incompleteness Proof](INCOMPLETENESS_PROOF.md), Section 2 and

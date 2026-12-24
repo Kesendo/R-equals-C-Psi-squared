@@ -6,11 +6,12 @@ The dispute is NOT whether [Pi^2,L]=0 (everyone agrees it does). It is whether t
 TRUE algebraic identity ENTAILS the physical conclusion "noise must be external."
 
 Refute-first plan: show [Pi^2,L]=0 is
-  (1) ORIGIN-agnostic: it holds for the STANDARD EXTERNAL-noise L we always use, so it
-      is satisfied by external origin and cannot rule out internal origin; and
+  (1) ORIGIN-agnostic: it holds for the standard Z-dephasing L we always use, wherever
+      its noise comes from, so it cannot rule out internal origin; and
   (2) AXIS-agnostic: it holds equally for X-, Y-, and Z-dephasing, so it does not even
-      single out the noise axis -> underdetermination, not impossibility.
-Both => it is a SYMMETRY/FORM constraint on L, carrying no origin information. Non-sequitur.
+      single out the noise axis -> underdetermination, not impossibility; and
+  (3) no demand on noise: amplitude damping breaks it wherever cooling and heating differ.
+All three => it is a SYMMETRY of L, carrying no origin information. Non-sequitur.
 
 Uses the framework's CANONICAL Pi (symmetry.build_pi_full), not a hand-rolled one.
 """
@@ -52,6 +53,16 @@ def vec_dephasing(letter, gamma, N):
         D += gamma * (np.kron(Pl.T, Pl) - np.kron(I, I))   # gamma (P rho P - rho)
     return D
 
+def vec_damping(down, up, N):
+    d = 2**N; I = np.eye(d)
+    D = np.zeros((d*d, d*d), complex)
+    lower = (X + 1j * Y) / 2                              # |0><1|
+    for l in range(N):
+        for rate, F in ((down, lower), (up, lower.conj().T)):
+            Fl = op_at(F, l, N); K = Fl.conj().T @ Fl
+            D += rate * (np.kron(Fl.conj(), Fl) - (np.kron(I, K) + np.kron(K.T, I)) / 2)
+    return D
+
 N = 3
 gamma = 0.05
 H = heisenberg_H(N)
@@ -80,18 +91,25 @@ for letter in ['Z', 'X', 'Y']:
     results[letter] = (np.linalg.norm(comm), diss_diag, immune)
     print(f"  {letter}-dephasing: ||[Pi^2, L]|| = {np.linalg.norm(comm):.2e}   "
           f"dissipator Pauli-diagonal: {diss_diag}   immune strings: {immune}/{4**N}")
+damping = {}
+for label, down, up in (("cooling only", gamma, 0.0), ("cooling = heating", gamma, gamma)):
+    Lp = to_pauli(adH + vec_damping(down, up, N))
+    damping[label] = np.linalg.norm(Pi2 @ Lp - Lp @ Pi2)
+    print(f"  damping, {label}: ||[Pi^2, L]|| = {damping[label]:.2e}")
 
 print("\n" + "=" * 70)
 print("THE NON-SEQUITUR, demonstrated from below")
 print("=" * 70)
-print("(1) ORIGIN-agnostic: [Pi^2,L]=0 holds for the STANDARD EXTERNAL Z-dephasing L")
-print("    (the L we always use, noise admittedly external). A property satisfied by")
-print("    external-origin noise cannot, by itself, forbid internal origin.")
+print("(1) ORIGIN-agnostic: [Pi^2,L]=0 holds for the standard Z-dephasing L we always")
+print("    use, wherever its noise comes from. A property that holds either way cannot,")
+print("    by itself, forbid internal origin.")
 print(f"(2) AXIS-agnostic: it holds for Z AND X AND Y dephasing "
       f"(all ||[Pi^2,L]||={results['Z'][0]:.1e}/{results['X'][0]:.1e}/{results['Y'][0]:.1e}).")
 print("    Parity does not even fix the noise AXIS, let alone its origin.")
-print("MECHANISM: every dephasing dissipator is DIAGONAL in the Pauli basis, and Pi^2 is")
+print("MECHANISM: each of these three dissipators is DIAGONAL in the Pauli basis, and Pi^2 is")
 print("    a sign on each Pauli string -> two diagonal operators commute trivially.")
+print(f"(3) NO DEMAND ON NOISE: amplitude damping breaks it (||[Pi^2,L]||={damping['cooling only']:.1e}),")
+print(f"    unless heating equals cooling ({damping['cooling = heating']:.1e}).")
 print("    So [Pi^2,L]=0 is a STATEMENT ABOUT L's FORM (parity block-structure), not")
 print("    about where the noise comes from. The origin conclusion is unentailed.")
 

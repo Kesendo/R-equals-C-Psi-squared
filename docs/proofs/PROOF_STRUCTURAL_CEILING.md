@@ -13,7 +13,7 @@
 
 ## What this is about
 
-A small quantum network, a handful of spins wired together, stands in light. The light arrives from outside, takes hold of the system's coherences, and makes its internal rhythms fade. Different patterns of coherence fade at different speeds, and the one that lingers longest is the system's memory, the last rhythm still ringing after the others have gone quiet.
+A small quantum network, a handful of spins wired together, stands in light. The light takes hold of the system's coherences and makes its internal rhythms fade. Different patterns of coherence fade at different speeds, and the one that lingers longest is the system's memory, the last rhythm still ringing after the others have gone quiet.
 
 On a plain chain the longest-ringing pattern is a single gentle wave, the most spread-out way one excitation can sit along the line. It rings at a fixed pace that the arriving light cannot hurry: the chain keeps its clock, and the memory is that clock.
 

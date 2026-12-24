@@ -28,7 +28,7 @@ the question: there is no selection rule, because there were never three
 behaviours. The families of patterns in question are those where one of the
 two spin arrangements the pattern connects has exactly half of its sites
 excited, and on them flat is what a generic setting of the dial produces,
-exactly and regardless of how the light, the outside dephasing that gives
+exactly and regardless of how the light, the dephasing that gives
 every pattern its decay rate
 ([Dephasing Translated](../../docs/quantum/DEPHASING_TRANSLATED.md)), falls
 across the sites: the pattern's half-filled face is carried by a wave that

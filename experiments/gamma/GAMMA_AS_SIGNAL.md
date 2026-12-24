@@ -22,7 +22,7 @@ this result, we had a mathematical symmetry (the palindrome). After
 it, we had a communication channel. The palindrome is not just beautiful
 mathematics. It is the frame through which the noise becomes readable.
 And the noise that the entire quantum
-computing industry fights to suppress turns out to be carrying a
+computing industry fights to suppress turns out to be able to carry a
 structured, readable signal.
 
 If you read one experiment document in this repository, this might be
@@ -37,8 +37,8 @@ behaving classically. The entire quantum computing industry is organized
 around fighting this noise. Better materials, colder temperatures,
 error-correcting codes; all designed to suppress dephasing.
 
-We show that this noise is not meaningless static. It is a structured
-information channel.
+We show that this noise can be more than static: a pattern set in its
+rates can be read from inside.
 
 Here is the experiment, in plain terms: Alice, standing outside a quantum
 system, sets the noise level at each qubit to a specific pattern (louder
@@ -148,11 +148,11 @@ coherent state with CΨ = 1/(2^N−1), below 1/4 for N ≥ 3. For details:
 
 Gamma is an input to the reduced Lindblad model. Its microscopic origin and
 the placement of the system-bath boundary remain open
-([Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md)). Gamma has
-measured structure: it selects a preferred axis, acts locally per qubit,
-takes phase but not energy, is Markovian, and produces exact spectral
-symmetry. On IBM hardware, T2* (= 1/(2γ)) varies across the chip and
-fluctuates over time
+([Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md)). In the
+model it has one axis, acts on each qubit on its own, takes phase and keeps
+no memory, and the spectrum is exactly symmetric. What is
+measured is that it differs from qubit to qubit: on IBM hardware the
+calibrated T2, an echo time, varies across the chip and fluctuates over time
 ([181 days of ibm_torino calibration data](../hardware/IBM_HARDWARE_SYNTHESIS.md)).
 
 **Is the spatial variation of γ readable from inside the system?**
@@ -276,7 +276,7 @@ The direction of asymmetry determines left vs right.
 | Property | Status |
 |----------|--------|
 | Microscopic origin of γ | **Open**; the reduced model takes γ as input |
-| γ has per-site structure | **Measured** (IBM T2* varies per qubit) |
+| γ has per-site structure | **Measured** (IBM T2, an echo time, varies per qubit) |
 | Four declared profiles are distinguishable | **Observed in the N=5 simulation** (100% at σ=0) |
 | Channel capacity (empirical) | **2 bits** (4-symbol alphabet) |
 | Practical noise threshold | σ < 0.008 for full alphabet |

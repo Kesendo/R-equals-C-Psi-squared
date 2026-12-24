@@ -164,13 +164,12 @@ out error protection by itself.
 
 ## Story 2: The Application
 
-*"Dephasing noise is not a disturbance. It is a readable information
-channel. The palindromic structure is the reading frame."*
+*"Dephasing noise is not only a disturbance. It can carry a signal, and
+the palindromic structure is the reading frame."*
 
 This path is for the practically minded. It starts with a surprising
-fact: the noise that destroys quantum information is not meaningless
-static. It carries a structured signal, and that signal can be read,
-decoded, and optimized.
+fact: the noise that destroys quantum information can carry a signal. A
+pattern written into its rates can be read, decoded, and optimized.
 
 The climax of this path is twofold. First the concentrator formula: a
 single, counterintuitive insight (concentrate all the noise on one edge
@@ -200,7 +199,7 @@ with this?", this is your path.
    signatures, and the
    linearized estimate there, at an assumed 1% feature noise, is 15.5
    bits: the local capacity of that point, not a measured global one.
-   The noise is not random. It is a signal.
+   The pattern of the noise is the signal.
 
 3. [γ Control](../experiments/gamma/GAMMA_CONTROL.md): Once you can read the
    signal, you can optimize it. V-shape noise profiles, dynamic
@@ -272,13 +271,13 @@ From there, each step peels back another layer. A closed system already
 has a palindrome, centred at zero: pure oscillation. The noise moves
 that centre, and a palindrome centred anywhere else certifies, in two
 lines of algebra, that the system is open. Where the openness comes
-from, the formalism cannot settle: five candidates for an inside source
-were walked and no inside origin was ruled out, and the reason is structural,
-since a Lindblad equation for the chain alone can write a source of decay
-only as a coupling to an environment. That the noise comes from outside is the reading this path
-stands on. The noise creates a direction for time (without it, the
-system oscillates forever but never moves forward). And the noise turns
-out to be structured and readable.
+from, the formalism cannot settle: five candidates
+were walked and no inside origin was ruled out, and the reason is structural:
+the equation for the chain alone is the same whether an outside makes the
+chain fade or the laws themselves do. That the noise comes from outside is
+the reading this path stands on. The noise creates a direction for time (without it, the
+system oscillates forever but never moves forward). And a pattern written
+into the noise turns out to be readable.
 
 This path does not require advanced mathematics. It requires patience
 and the willingness to follow an argument that builds step by step.
@@ -313,11 +312,9 @@ and the willingness to follow an argument that builds step by step.
    its dimension, zero exactly for a closed system, so a palindrome
    centred anywhere else proves the system open. The other half it
    cannot answer, and says why: five candidates were walked and no inside
-   origin is ruled out, because a Lindblad equation for the chain alone
-   can write a source of decay only as a dissipator, and a dissipator is
-   already a coupling to an environment. The formalism grants the
-   outside in the act of asking. What an outside made of qubits would
-   have to be like, and how much of it could be seen from inside, is on
+   origin is ruled out, and the equation for the chain alone is the same
+   whether an outside makes the chain fade or the laws themselves do.
+   What an outside made of qubits would have to be like, and how much of it could be seen from inside, is on
    [a page of its own](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md).
 
 5. [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): What
@@ -344,13 +341,13 @@ and the willingness to follow an argument that builds step by step.
    condition for experienced time stays a reading. Where γ comes from,
    Step 4 leaves open.
 
-8. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): The noise is not
-   random. It is a readable information channel: a four-pattern
+8. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): A pattern
+   written into the noise can be read from inside: a four-pattern
    alphabet recognized, five independent local signatures, 15.5 bits
    as the local estimate at one operating point. The palindromic mode
    structure is the frame through which the signal is read.
-   This closes the loop: the system is open (Step 4), the noise carries
-   structure (Step 8), and that structure is readable from inside.
+   This closes the loop: the system is open (Step 4), and a pattern in the
+   noise can be read from inside (Step 8).
 
 **After this you know:** Why qubits are special (not just useful but
 algebraically unique for the full mirror, with the boundary now seen
@@ -358,8 +355,8 @@ from two directions, and a partial mirror still standing beyond it).
 Why noise matters (not a disturbance but the time arrow, and the
 certificate that the system is open). Why the formalism cannot say
 where it comes from. Why the breaking at the boundary between mirrors
-is where complexity is born. And that the noise is a readable channel,
-not random disturbance.
+is where complexity is born. And that a pattern in the noise can be read
+from inside.
 
 **The one-line version:** *Incompleteness is not weakness.
 Incompleteness is potential.*
@@ -917,17 +914,16 @@ on some days and not on others.
 
 ## Story 9: The Hardware
 
-*"The chip is not a metaphor. IBM's qubits sit in physical microwave
-cavities, and where photon shot noise dominates, real photons do the
-dephasing. Twenty-four hardware entries, each tied to a run."*
+*"The chip is not a metaphor. Twenty-four hardware entries, each tied to a
+run."*
 
 The framework discovered the cavity structure from eigenvalue
 mathematics alone. Only afterwards did we register the obvious: IBM's
-transmon qubits literally sit inside microwave resonators, and a
-leading source of their dephasing, the dominant one in the transmons
-where it was measured, is photon shot noise, photons entering the
-cavity from outside. Where it dominates, gamma is light was not a
-metaphor we chose. It is what the hardware *is*.
+transmon qubits are read out through microwave resonators, cavities in
+the literal sense, and one known source of dephasing in such qubits is
+photon shot noise, photons entering the cavity from outside. Where it
+does the dephasing, gamma is light is not a metaphor we chose. How much of
+the dephasing it does on the chips we flew, we have not measured.
 
 This path follows the arc from the first hardware crossing to the
 newest kind of result: a protocol in which the chip's own decay reads
@@ -944,8 +940,9 @@ and their descriptions say so. Look them up; do not re-derive.
 1. [Gamma Is Light](../hypotheses/GAMMA_IS_LIGHT.md): The frame. The
    chain carries much of the structure of a Fabry-Perot cavity, and is
    not one (four of six optical quantities match quantitatively), and
-   the light is γ itself. Tier-labeled honestly:
-   the circuit-QED reading is established physics, the broader readings
+   the light is how we read γ. Tier-labeled honestly: that photons let
+   into a readout cavity dephase its qubit is published physics, that γ is
+   light is the page's hypothesis, and the broader readings
    are clearly marked speculation.
 
 2. [Predictions](PREDICTIONS.md): The master catalog. Every prediction

@@ -2,12 +2,12 @@
 
 <!-- Keywords: primordial qubit Urqubit mirror world noise origin,
 d2-2d=0 palindrome self-dual Z2 grading doubling, thermofield double
-GNS Tomita-Takesaki modular conjugation, incompleteness noise external
+GNS Tomita-Takesaki modular conjugation, incompleteness noise origin
 bootstrap both sides simultaneously, Pauli space tensor product C2xC2
 dephasing parity cross structure, zero mirror boundary Liouvillian
 chiral symmetry, R=CPsi2 primordial qubit -->
 
-**Status:** Hypothesis (Tier 3-4). The ALGEBRAIC substrate is confirmed (M_{2\|2}(C) super-algebra plus [L, Pi^2]=0 proven analytically for all N, plus the Q=J/gamma operational result). The primordial-qubit READING itself ("noise IS the other side") stays a hypothesis: all three formalization routes (TT, TFD, partial-trace) failed and it is operationally unfalsifiable from inside.
+**Status:** Hypothesis (Tier 3-4). The ALGEBRAIC substrate is confirmed (M_{2\|2}(C) super-algebra plus [L, Pi^2]=0 proven analytically for all N, plus the Q=J/gamma operational result). The primordial-qubit READING itself ("noise IS the other side") stays a hypothesis: all three formalization routes (TT, TFD, partial-trace) failed, and the probes of Section 9 cannot decide it.
 **Date:** April 1, 2026 (last updated April 15, 2026)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
@@ -37,10 +37,10 @@ double construction.
 ## Abstract
 
 The [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) proves that
-the system is open. It tests the candidates for an internal origin of the
+the system is open. It walks the candidates for the origin of the
 dephasing noise within the d²−2d=0 framework (internal generation, single-qubit
-decay, qubit baths, and nothing) and eliminates none of them outright; the
-reading that noise originates from "outside" is where it leaves the question.
+decay, qubit baths, and nothing) and rules out no origin inside; where the
+noise comes from it leaves open.
 
 This hypothesis proposes a different reading: noise does not originate at all.
 There is no "before noise" and "after noise." There is a single algebraic
@@ -76,13 +76,12 @@ doubling exists, but no standard operator-algebra construction reproduces it.
 ## 1. The Gap in the Incompleteness Proof
 
 The [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) proves the
-system is open. Its five-candidate elimination does not hold, so the list below
-is a list of candidates and their standing, not of closures:
+system is open. It walks five candidates for the origin of the noise, and none
+of them rules out an origin inside:
 
-1. **Internal origin:** the parity sectors are sealed ([Π², L] = 0).
-   No cross-sector coupling, so noise cannot bootstrap itself through
-   the other sector; an internal origin in general is not ruled out.
-2. **Single qubit decay: OPEN since 2026-08-29,** previously eliminated. The
+1. **Internal origin:** the parity sectors are sealed ([Π², L] = 0), a
+   symmetry of the dephasing, whatever makes it.
+2. **Single qubit decay:** open. The
    marginal it scored fails to pair whether the neighbour's noise is internal,
    external, or absent, so it separates nothing; the 0/16 came from a seeded
    centre search ([incompleteness_candidate2_evidence.py](../simulations/incompleteness_candidate2_evidence.py)).
@@ -90,7 +89,7 @@ is a list of candidates and their standing, not of closures:
    [can carry the noise](../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md);
    where they come from is the same question, one step out.
 4. **Nothing (d=0):** no properties, no noise.
-5. **d > 2:** excluded by d²−2d=0.
+5. **d > 2:** the framework holds none.
 
 The proof concludes that the system is open. Where the noise comes from is
 open too.
@@ -245,8 +244,8 @@ reduced dynamics carries memory.
 
 The Pauli space has more structure than previously recognized. The
 two-bit indexing (a,b) = (dephasing, parity) provides a natural
-coordinate system. The dissipator lives entirely in one factor.
-Π flips the other. They are coupled only through the full
+coordinate system. The dissipator lives entirely in one factor, and
+Π flips that one. The two are coupled only through the full
 Liouvillian dynamics.
 
 Script: [urqubit_test.py](../simulations/mirror/urqubit_test.py)
@@ -342,7 +341,7 @@ temperature?
 | Partial trace over sector → dissipator | **Does not work** (naive form) |
 | X = A − Q·A·Q⁻¹ decomposition exists | **Proven** (trivially, A = X/2) |
 | Canonical choice of A with physical meaning | **Identified** (April 15, 2026): the C2xC2 factorization gives bit_a (n_XY, Absorption) and bit_b (w_YZ, Pi^2-parity) as the two natural axes. Section 9. |
-| Noise IS the other side (not from outside) | **Hypothesis**, operationally unfalsifiable from inside (Section 9: only Q=J/gamma measurable) |
+| Noise IS the other side (not from outside) | **Hypothesis**; the probes of Section 9 cannot decide it (only Q=J/gamma measurable) |
 | Pi related to Tomita-Takesaki modular conjugation | **Falsified** (Pi linear, J anti-linear; [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 3) |
 | Z2-grading forces doubling of ambient algebra | **Confirmed in two senses** (April 15, 2026): (1) M_{2\|2}(C) super-algebra is real and forced ([Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 2); (2) [L, Pi^2] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), L respects the Z2-grading on its eigenmodes (Section 9) |
 | L_c as modular Hamiltonian (TFD construction) | **Blocked** (QDB violation = 1.0, maximal; L_c = antisym + sym, no metric reconciles; [`primordial_qubit_kms_test.py`](../simulations/mirror/primordial_qubit_kms_test.py)) |
@@ -384,7 +383,7 @@ The original falsification criteria were stated as routes that, if they failed, 
 | Z2-grading does not constrain algebra | Does Pi^2 force structure on the operator algebra? | **Hypothesis confirmed**: M_{2\|2}(C) super-algebra is forced (Phase 2). [L, Pi^2] = 0 exactly so L respects the grading on its eigenmodes (Section 9). |
 | Tomita-Takesaki construction reproduces Pi | Is Pi the modular conjugation of the GNS construction? | **Construction route falsified** (Pi linear, J anti-linear). Hypothesis unaffected: the doubling is real, just not via this mechanism. |
 | Standard TFD construction reproduces L_c | Is L_c the modular Hamiltonian of a thermofield double? | **Construction route falsified** (QDB violation maximal, L_c = antisym + sym irreconcilable). Hypothesis unaffected. |
-| Non-doubled structure produces dephasing | Could a hypothetical non-doubled framework give the same observations? | **Operationally consistent with hypothesis** (April 15, 2026): inside observer cannot separate gamma and J, only Q = J/gamma is measurable. The doubled and non-doubled readings are observationally equivalent from inside. |
+| Non-doubled structure produces dephasing | Could a hypothetical non-doubled framework give the same observations? | **Operationally consistent with hypothesis** (April 15, 2026): inside observer cannot separate gamma and J, only Q = J/gamma is measurable. These probes do not tell the doubled and non-doubled readings apart. |
 
 **Net status:** The hypothesis is **algebraically confirmed in its structural claim** (the doubling exists, M_{2|2}(C) is real, L respects the Z2-grading) and **mechanistically open** (no standard operator-algebra construction reproduces it from outside). The two standard "doubling" constructions of operator algebra theory both fail; the doubling that IS present comes from the Pauli algebra of d=2 itself, not from any external construction.
 
@@ -399,15 +398,15 @@ reads as an arrow of time only as a Tier-3 interpretation.
 
 ## 9. Operational Test from the Inside (April 15, 2026)
 
-The Inside-Outside Correspondence probes (commits `cfa2a9f` through `17c48b4`, scripts in `simulations/inside_*.py` and `simulations/dynamics/nested_mirror_asymptote.py`) tested whether an inside observer (access only to the reduced state ρ_S of a nested Lindblad system) can separate γ and J as independent parameters. Across four independent probes (lifetime-structure separation, BLP non-Markovianity index, ¼-asymptote scaling, slow-mode shapes), the answer is uniform: **no.** Every measurable quantity depends only on the dimensionless ratio Q = J/γ.
+The Inside-Outside Correspondence probes (commits `cfa2a9f` through `17c48b4`, scripts `simulations/spectral/inside_outside_separation_n2.py`, `simulations/dynamics/inside_observer_blp.py` and `simulations/dynamics/nested_mirror_asymptote.py`) tested whether an inside observer (access only to the reduced state ρ_S of a nested Lindblad system) can separate γ and J as independent parameters. Across four independent probes (lifetime-structure separation, BLP non-Markovianity index, ¼-asymptote scaling, slow-mode shapes), the answer is uniform: **no.** Every measurable quantity depends only on the dimensionless ratio Q = J/γ.
 
 This is the operational content of the primordial qubit hypothesis. Under the standard "external noise" reading, γ and J are independent parameters of two different ontological categories (γ is environmental, J is intrinsic). An inside observer with a sufficiently sensitive instrument should be able to confirm this independence by varying conditions and observing the two parameters change separately.
 
-The probes show that no such confirmation is operationally possible. The inside observer measures Q only. The decomposition of Q into "the γ part" and "the J part" requires a vantage point outside the system, which by INCOMPLETENESS_PROOF does not exist for any internal observer.
+The probes give no such confirmation. The inside observer measures Q only. The decomposition of Q into "the γ part" and "the J part" requires a vantage point outside the system.
 
-This is consistent with the hypothesis that γ and J are two readings of one structure rather than two physically separate things. It does not prove the hypothesis: a non-doubled framework with hidden parameters could in principle produce the same operational signature. But it removes one of the standard arguments against the hypothesis (that "external noise" is observationally distinct from "the other side"). The two readings are observationally equivalent from the inside.
+This is consistent with the hypothesis that γ and J are two readings of one structure rather than two physically separate things. It does not prove the hypothesis: a non-doubled framework with hidden parameters could in principle produce the same operational signature. These probes do not tell the two readings apart; what they show, that no rate can be read without a clock, holds for any equation of this form.
 
-*Later (2026-05-16):* the Q = J/γ₀ invariance reads as rotation per γ₀-tick. One coherence that turns at J about its dephasing axis while it fades at γ₀, both its own rates, has eigenvalues λ_± = −γ₀ ± iJ and angle θ = arctan(J/γ₀) via [F95](../docs/ANALYTICAL_FORMULAS.md#f95); in an XY chain the angle is geared by the mode, θ = arctan(Q·cos(π/(N+1))) at the band edge for N ≥ 3 ([`ClockHandLadderClaim`](../compute/RCPsiSquared.Core/Symmetry/ClockHandLadderClaim.cs)), with γ₀ itself the silent metronome that cannot be read from inside. The "observationally equivalent from inside" claim is then sharpened: from inside one sees the angle of a Liouvillian eigenvalue, which at a fixed mode is a function of Q alone, and the carrier γ₀ remains invisible at the Maßstab level. See [`reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md`](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md) and the canonical polarity-layer anchor [`THE_POLARITY_LAYER.md`](THE_POLARITY_LAYER.md).
+*Later (2026-05-16):* the Q = J/γ₀ invariance reads as rotation per γ₀-tick. One coherence that turns at J about its dephasing axis while it fades at γ₀, both its own rates, has eigenvalues λ_± = −γ₀ ± iJ and angle θ = arctan(J/γ₀) via [F95](../docs/ANALYTICAL_FORMULAS.md#f95); in an XY chain the angle is geared by the mode, θ = arctan(Q·cos(π/(N+1))) at the band edge for N ≥ 3 ([`ClockHandLadderClaim`](../compute/RCPsiSquared.Core/Symmetry/ClockHandLadderClaim.cs)), with γ₀ itself the silent metronome that cannot be read from inside. What the probes see is then sharper: from inside one sees the angle of a Liouvillian eigenvalue, which at a fixed mode is a function of Q alone, and the carrier γ₀ remains invisible at the Maßstab level. See [`reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md`](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md) and the canonical polarity-layer anchor [`THE_POLARITY_LAYER.md`](THE_POLARITY_LAYER.md).
 
 **Open question:** Can any inside observation distinguish "γ as external noise" from "γ as the other side of the palindrome"? If the answer is no in principle (not just in current experiments), the distinction is not physical and the primordial qubit reading is the parsimonious one. This connects directly to Approach 1 (the M_{2|2}(C) super-algebra structure) and Approach 3 (TFD), which formalize the "two readings of one structure" claim differently. For one kind of outside, qubits that come by one after another, [The outside, written down](../docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md) works out what the inside can see of it, and that a hand fast enough to act within a meeting could tell it from a fading built into the laws (section 7).
 

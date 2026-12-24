@@ -6,17 +6,17 @@ particular, the algebraic quarter does not by itself exclude recrossing,
 generator-dependent rises, or alternative physical interpretations.
 
 <!-- Keywords: d squared minus 2d equals zero qubit necessity, CΨ quarter boundary
-fold scope, noise external origin incompleteness proof, palindromic symmetry
+fold scope, noise origin incompleteness proof, palindromic symmetry
 algebraically exact, chosen recurrence fold, named trajectory crossing,
-time origin external Lindblad, R=CPsi2 logical exclusions -->
+time arrow Lindblad dissipator, R=CPsi2 logical exclusions -->
 
 **Status:** Derived from proven results; each exclusion cites its proof
 and carries its own grade (Tier-1 algebra in Exclusions 1, 4, 5, and in the invariance half of 6,
 whose second half inherits 3's scope;
-2 is now weaker than conditional, see its own Basis paragraph; state-class-scoped in 3;
+2 exact for the openness, open for the origin; state-class-scoped in 3;
 structural in 7; the closing γ-chain is graded link by link where it
 stands).
-**Date:** March 25, 2026, last refreshed 2026-07-16 (the change history lives in git)
+**Date:** March 25, 2026, last refreshed 2026-12-24 (the change history lives in git)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 
@@ -81,40 +81,36 @@ cited here is preserved).
 
 ## Exclusion 2: A palindrome centred away from zero certifies an open system
 
-**Basis, and it no longer carries this exclusion.** Five internal candidates
-for the origin of dephasing noise (γ) were examined. Candidate 1 was
-downgraded to "a structural constraint, not yet an elimination" in June 2026,
-which left the argument resting on Candidates 2 and 3; on 2026-08-29 both of
-those lost their evidence. The two that remain are definitional: they say
-what cannot exist, never that an existing qubit is not the source.
+**Basis:** the trace of the generator, below. Where the noise comes from is
+not excluded with it. Five candidates for the origin of dephasing noise (γ)
+were examined, and none of them rules out an origin inside. The last two are
+definitional: they say what cannot exist, never that an existing qubit is not
+the source.
 
 | Candidate | Test | Standing |
 |-----------|------|----------|
-| Internal bootstrap | [bootstrap_test.py](../simulations/bootstrap_test.py) | Cross-sector coupling = 0 exactly. A structural constraint, not an elimination |
+| Internal bootstrap | [bootstrap_test.py](../simulations/bootstrap_test.py) | Cross-sector coupling = 0 exactly. A symmetry of dephasing along X, Y or Z, whatever makes it, not an elimination |
 | Qubit decay | [incompleteness_candidate2_evidence.py](../simulations/incompleteness_candidate2_evidence.py) | **OPEN.** The test reads a marginal over a spectator coupled by Heisenberg bonds, which fails equally for external noise, internal noise and no noise; the full generator it builds is an exact palindrome |
 | Qubit bath | [the_outside_written_down.py](../simulations/foundations/the_outside_written_down.py) | **Can carry the noise**, with no dissipator written anywhere, as long as new qubits keep coming that each meet a site once, along Z, are otherwise left alone, and fall like fair and independent coins when read along Z ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)). Why they should keep coming is the question again, one step out |
 | Nothing (d=0) | Has no properties | Cannot generate anything. Definitional |
-| Other dimensions (d>2) | d² - 2d > 0 (the balance test fails) | Only d=2 exists in the framework. Definitional |
+| Other dimensions (d>2) | The framework holds only d = 0 and d = 2 | Definitional |
 
-**What is exact, in place of the elimination:** the palindrome centre is
-trace(L)/dim; the commutator part of any generator is traceless; and every
+**What is exact:** the palindrome centre is trace(L)/dim; the commutator part
+of any generator is traceless; and where no rate is negative, every
 nontrivial jump drives the trace strictly negative. So a spectrum pairing
 about zero is unitarity, and a spectrum pairing anywhere else has a generator
 that is not unitary. That says the system is OPEN. It does not say where the
-opening leads, and the step from open to external is exactly what the five
-candidates were supposed to supply.
+opening leads, and none of the five candidates supplies the step from open to
+external.
 
 **Proof:** [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md),
-Section 2. It was conditional on the d ∈ {0, 2} ontology and is now weaker
-than conditional: the elimination it offered does not hold, and its §5
-records that the five cases were never exhaustive in the first place.
+Section 3; the candidates are its Section 2, and Section 5 says that the five
+are not all there could be.
 
-**Corollary:** γ provides the time arrow (without γ: unitary oscillation,
+**As we read it,** γ provides the time arrow (without γ: unitary oscillation,
 no irreversibility, no before/after); the formal parameter t exists
 trivially without γ, which is why this exclusion is about the arrow,
-not about t. The conditional that used to follow, "if γ cannot originate
-internally then the time arrow cannot either", still holds as a
-conditional; what has gone is its antecedent. At Σγ=0, the spectrum pairs
+not about t. At Σγ=0, the spectrum pairs
 about zero. That generator fact does not create or remove the algebraic fold:
 the algebraic fold exists for the chosen recurrence whether or not a named
 trajectory visits it. The rates, Hamiltonian, and preparation control whether
@@ -122,7 +118,7 @@ a named trajectory reaches or crosses the quarter. The reported
 Σγ_crit/J≈0.25–0.50% is only a finite trajectory threshold for the measured
 N=2–5 `|+⟩^N` grid; GHZ begins on a different side in its named reading. Those
 numbers live in
-[Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md)).
+[Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md).
 See also [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 and [γ-Time Distinction](GAMMA_TIME_DISTINCTION.md).
 
@@ -134,12 +130,13 @@ and [γ-Time Distinction](GAMMA_TIME_DISTINCTION.md).
   ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md)).
 - "The time arrow follows universally from dCΨ/dt < 0": this former exclusion is withdrawn below.
 
-**No longer ruled out, and this is the change of 2026-08-29:**
-- "The system created its own γ." The internal candidates are not
-  eliminated. Note also what the formalism does to this sentence: writing
-  an internal source as a Lindblad dissipator grants it an environment
-  before the test begins, and writing it unitarily makes it a closed
-  system, which as a whole has no decay. A part of it can fade as under
+**Not ruled out:**
+- "The system created its own γ." No origin inside is excluded, and the
+  formalism cannot settle it: the
+  equation for the chain alone is the same whether an outside makes the
+  chain fade or the laws themselves do, and writing the source out
+  unitarily as well makes the whole a closed system, which as a whole
+  has no decay. A part of it can fade as under
   dephasing while ever new qubits of the rest come to it
   ([The outside, written down](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md));
   then the rest is that part's outside.
@@ -399,9 +396,8 @@ The exclusions leave a narrow picture:
    d = 2 and local dephasing is present. It is a mathematical
    consequence, not a physical event.
 
-3. The time arrow needs γ, and γ makes the generator non-unitary. Whether γ
-   comes from outside the framework does NOT follow (Exclusion 2). The system
-   cannot explain its own irreversibility.
+3. The time arrow, as we read it, needs γ, and γ makes the generator
+   non-unitary. Where γ comes from does NOT follow (Exclusion 2).
 
 4. Named CΨ trajectories can cross the quarter downward, upward, repeatedly,
    or not at all. A crossing is a scalar event, not a conversion certificate.
@@ -415,13 +411,12 @@ The exclusions leave a narrow picture:
 ## What the exclusions imply together
 
 Individually, each exclusion removes one possibility. Together, they
-form a chain that constrains what γ can be, each link graded below:
+lead up to a reading of what γ is, each step graded below:
 
 1. γ makes the generator non-unitary, exactly (Exclusion 2: the trace
-   identity). That γ must be EXTERNAL is the link this chain used to
-   open with and no longer has: the internal candidates are open as of
-   2026-08-29, so every downstream link below inherits "open system"
-   where it used to inherit "external source".
+   identity). That γ is EXTERNAL does not follow, since no origin inside
+   is ruled out, so every link below inherits "open system" and
+   not "external source".
 2. The qubit chain carries a good deal of passive-cavity structure without
    being a cavity: four of six standard checks pass quantitatively,
    R² = 0.998 for the beam profile, Gouy marginal at R² = 0.81. Two fail.
@@ -431,29 +426,31 @@ form a chain that constrains what γ can be, each link graded below:
    propagation would need. The source's own verdict is "and it is not a
    cavity"
    ([Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md))
-3. Therefore γ is whatever enters the cavity from outside
+3. Reading the chain as a cavity, we read γ as what enters it from outside
 4. In optics, what enters a passive cavity from outside is light
-5. On IBM transmon hardware, the physical carrier behind γ IS light:
-   microwave photons in the qubit's readout resonator cause the
-   dephasing through photon shot noise (Sears et al., Phys. Rev. B 86,
-   180504, 2012); γ itself is the rate this light imprints
+5. For a transmon read through a microwave cavity, one physical carrier
+   of a γ is known, and it IS light: photons let into the cavity dephase
+   the qubit at the calculated rate (Sears et al., Phys. Rev. B 86,
+   180504, 2012); γ itself is the rate this light imprints. That cavity is
+   a resonator beside one qubit, not the chain of steps 2 to 4
 
 Step 1 is proven. Step 2 passes four of six checks, and one of the two
 failures is the propagation step, which is what steps 3 and 4 lean on: they
 read γ as what enters a cavity from outside, and the cavity reading is
-weakest exactly at the traffic between shells. Step 3 is deductive within
-that reading, and inherits its weakness. Step 4 is the physical
+weakest exactly at the traffic between shells. Step 3 is our choice and not a
+deduction: the equation holds a rate, and in optics a cavity's own rate says
+how fast light leaves it. Step 4 is the physical
 identification, the analogy's content rather than a derivation. Step 5 is
-independent experimental confirmation on a different platform than our
-theoretical framework.
+measured, for light let in on purpose: it shows that light can play this
+part, not that it does so wherever a qubit fades.
 
 This does not prove "γ is light" as a universal statement, and it does not
 show that the mathematics forces γ to be external. What it shows is that the
-system γ enters matches an optical cavity on four of six checks, failing the
-one that would carry the propagation picture; and that on the one hardware
-platform where we can check, the external input is literally photons. On other platforms (ion traps, neutral atoms), γ has a
-different physical origin, but the algebraic role (external input
-to a cavity) is the same.
+chain matches an optical cavity on four of six checks, failing the
+one that would carry the propagation picture; and that on one kind of
+hardware photons are known to make a γ. What makes a γ on
+other platforms (ion traps, neutral atoms) is not looked at here; its place
+in the equation is the same, a rate that is put in.
 
 See [What If Gamma Is Light?](../hypotheses/GAMMA_IS_LIGHT.md) for the
 full discussion, including speculative extensions (Tier 4) that go
@@ -463,8 +460,9 @@ beyond what the exclusions support.
 
 ## What We Cannot Exclude
 
-- What the external source of γ is *in general* (on IBM hardware it is
-  photon shot noise; on other platforms it may be different)
+- What the source of γ is, and whether it lies outside at all (for
+  transmons read through a cavity, photon shot noise is one known
+  contribution)
 - Whether the palindromic mirror (Π side) has any form of experience
 - Whether our framework is embedded in a larger structure
 - Whether non-Markovian revivals have deeper significance: they ARE
@@ -483,7 +481,7 @@ beyond what the exclusions support.
   even meaningful from inside, see [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md))
 
 These are open questions at the boundary of the framework's reach.
-They are not excluded. They are undecidable from within.
+They are not excluded, and nothing here settles them.
 
 ---
 

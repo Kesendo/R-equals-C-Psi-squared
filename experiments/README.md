@@ -75,12 +75,11 @@ On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one r
 -> [Finite-N SumMI Scan](dynamics/SIGNAL_ANALYSIS_SCALING.md)
 -> [IBM Hardware: Selective DD](hardware/IBM_CONCENTRATOR.md) (Tier 2, single run)
 
-### 2. The dephasing channel (15.5 bits capacity)
-The spatial profile of dephasing rates across a qubit chain is not just
-noise. It is a readable information channel with 15.5 bits of theoretical
-capacity at 1% measurement noise. An external agent encoding information
-in the γ profile can be decoded from internal quantum observables with
-100% accuracy.
+### 2. The dephasing channel (15.5 bits, a local estimate)
+The spatial profile of dephasing rates across a qubit chain can carry a
+signal: in a noiseless simulation, four patterns set in the rates were read back from
+internal quantum observables without an error. The 15.5 bits are a local
+estimate at one operating point and 1% measurement noise.
 
 → **[Dephasing Noise as Information Channel (γ as Signal)](gamma/GAMMA_AS_SIGNAL.md)**
 → **[Practical γ Control (the two-lever noise law)](gamma/GAMMA_CONTROL.md)**
@@ -117,7 +116,7 @@ interference require additional gates.
 
 | Experiment | Key finding |
 |-----------|------------|
-| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: γ profiles are 100% classifiable, 15.5 bits capacity, 5 independent SVD channels, 21.5× optimization |
+| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: four γ profiles read back without an error in a noiseless simulation, 15.5 bits as a local estimate, 5 independent SVD channels, 21.5× optimization |
 | [γ Control](gamma/GAMMA_CONTROL.md) | Two-lever noise law: within a shape less Σγ wins; at fixed Σγ concentration at the centre wins (+46%, the V-shape only +6%; the March +124% was a Σγ confound); AC modulation falsified; the March decoder's resolution figure did not survive its control |
 | [Relay Protocol](dynamics/RELAY_PROTOCOL.md) | Finite N=11 comparison: about +84.0% from stored values at unmatched time/dose; nominal 0.78/stage executes as 0.75/stage, not an isolated scheduling benefit |
 | [Scaling Curve](dynamics/SCALING_CURVE.md) | MI vs chain length (N=3 to N=11), hierarchy falsification, push vs pull principle |
@@ -396,7 +395,7 @@ interference require additional gates.
 | [Degeneracy Palindrome](spectral/DEGENERACY_PALINDROME.md) | Palindromic degeneracy structure of Liouvillian eigenvalues |
 | [Weight-2 Kernel](spectral/WEIGHT2_KERNEL.md) | Topology-dependent commutator kernel at weight 2 |
 | [Bures Degeneracy](crossing/BURES_DEGENERACY.md) | Null result for \|+⟩^⊗N: its QFI speed is the closed form ½√(N·4γ²g²/(1−g²)), monotone and independent of J and of the degeneracy profile; for random states the Hamiltonian moves the speed is the Hamiltonian part, and the more degenerate chain is not faster than the star; open in the on-grid/off-grid form |
-| [Optical Cavity Analysis](dynamics/OPTICAL_CAVITY_ANALYSIS.md) | Qubit chain as Fabry-Perot: 4/5 optical checks pass |
+| [Optical Cavity Analysis](dynamics/OPTICAL_CAVITY_ANALYSIS.md) | Qubit chain as Fabry-Perot: 4 of 6 optical checks pass |
 | [V-Effect Cavity Modes](spectral/VEFFECT_CAVITY_MODES.md) | Finite N=2..5 frequency-census comparison. Each cold-target frequency has a reusable warm-target frequency within the stated strict `< 0.1` tolerance; this is one-sided numerical coverage, not eigenvector identity, mode survival, or a causal account of complexity. |
 | [Born Rule Shadow](foundations/BORN_RULE_SHADOW.md) | Born rule is a shadow, not a photograph: zero past/future interference in P(i) along the Σγ cut; at N = 2 the purity splits cleanly too, and for \|++⟩ the fading future sets when the CΨ fold comes (the Born rule assumed, not derived) |
 | [The Reflection Keeps Past and Future Apart](mirror/THE_REFLECTION_KEEPS_PAST_AND_FUTURE_APART.md) | Why \|+0+⟩ carries no past/future purity cross term at N = 3 although the Hamiltonian moves it: in the chain's reflection-even sector one side of the Σγ cut holds only modes shared by L and L† once (4 − Δ²)J² > γ² (J > γ/√3 for Heisenberg); above it, on the Heisenberg chain, the reflection-odd sector carries every cross term, while the XY chain (once J > γ√(3/8)) and the triangle (once J > γ/√3) clear every state. Adds the W-fidelity law under uniform Z-dephasing for SU(2)-invariant H (the operator is PROOF_UNIFORM_LAW's T₂, Lemma A1) |

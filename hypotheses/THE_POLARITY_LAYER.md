@@ -383,7 +383,7 @@ This document does not replace any prior hypothesis; it connects them:
 - [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md) establishes the
   cavity reading. We extend: the cavity is self-coupling through Π
   (channel-and-cavity, not channel-or-cavity).
-- [Gamma Is Light](GAMMA_IS_LIGHT.md) establishes γ as light. We
+- [Gamma Is Light](GAMMA_IS_LIGHT.md) reads γ as light. We
   extend: light enters at the +0/−0 polarity layer; the qubit is the
   cavity's window onto this layer.
 

@@ -154,7 +154,7 @@ synthesized.
 | IBM hardware deviation | 1.9% | [Roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md) |
 | General primitive CPTP crossing | FALSE (Case C counterexample, entangled fixed point CΨ=0.2935; the old 300-map sweep was a sampling artifact) | [Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md) |
 | Conditional stay-below implication | `ρ(t)→ρ*`, `CΨ(ρ*)<1/4` ⇒ eventually below | [Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md) |
-| Internal noise candidates eliminated | 0; the survey constrains forms but does not determine origin | [Incompleteness](INCOMPLETENESS_PROOF.md) |
+| Origins of the noise inside the system ruled out | 0; none of the five candidates walked determines an origin | [Incompleteness](INCOMPLETENESS_PROOF.md) |
 | Outside that meets a site k times, each time with some loss, and keeps the dephasing rule exactly, whatever is done to the site in between | d·r ≥ 2^k, d its dimensions, r the rank of its first state: at least k/2 qubits, k if they start in one pure state | [The Outside, Written Down](PROOF_OUTSIDE_WRITTEN_DOWN.md) |
 | {L_H, L_D+Σγ} = 0 at N=2 | exact (24/24 entries) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
 | Cross term at N=3 | 1/√48 ≈ 14% of its two legs, γ-independent (1.8% of ‖L_c²‖ at γ = 0.05) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |

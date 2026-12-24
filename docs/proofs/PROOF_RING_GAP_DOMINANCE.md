@@ -14,7 +14,7 @@
 
 ## What this is about
 
-A ring of spins, a loop closed on itself with no ends, stands in light. Light arrives from outside and wears its rhythms away. Different patterns of coherence fade at different speeds, and the one that lingers longest is the ring's memory, the last note still sounding after the others have gone quiet. What this document is about is the pitch of that note: how high it can be, and what decides it.
+A ring of spins, a loop closed on itself with no ends, stands in light, and the light wears its rhythms away. Different patterns of coherence fade at different speeds, and the one that lingers longest is the ring's memory, the last note still sounding after the others have gone quiet. What this document is about is the pitch of that note: how high it can be, and what decides it.
 
 The answer turns out to be the same one a plain line gives, and the same one almost any network of the same kind gives: the highest surviving pitch is set by a single number read off the shape of the network, in units of the coupling, and how strongly the light arrives does not enter. It is tempting to credit the loop's evenness, since a ring can be turned around and nothing changes, and the smoothest pattern it can hold, a single wave spread evenly all the way around, is both the one that evenness would single out and the one that rings highest. But networks with no evenness at all obey the same rule, so the evenness is not what does it. On a loop it fixes the number at exactly two; that is all it buys.
 

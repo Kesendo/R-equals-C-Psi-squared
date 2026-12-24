@@ -102,11 +102,13 @@ Two dephasing rates:
 | Definition | γ (μs⁻¹) | 2γ (μs⁻¹) | Meaning |
 |-----------|----------|-----------|---------|
 | γ_echo = (1/T₂(echo) − 1/(2T₁))/2 | 0.000546 | 0.001092 | Markovian only (slow noise refocused) |
-| γ* = (1/T₂* − 1/(2T₁))/2 | 0.003385 | 0.006771 | All dephasing (including 1/f noise) |
+| γ* = (1/T₂* − 1/(2T₁))/2 | 0.003385 | 0.006771 | All dephasing (slow noise included) |
 
 γ*/γ_echo = 6.2. The free-evolution dephasing is 6× stronger than the
-echo-refocused dephasing. The difference is low-frequency noise (1/f
-flux noise on IBM hardware).
+echo-refocused dephasing of that day's calibration, and 2.4× that of the day
+before ([the calibrations](../../data/ibm_history/ibm_torino_history.csv)).
+Dephasing slow enough for the echo to refocus would explain a smaller rate
+under the echo; these fits do not test it.
 
 **Source:** `data/ibm_tomography_feb2026/tomography_ibm_torino_20260209_131521.json`
 

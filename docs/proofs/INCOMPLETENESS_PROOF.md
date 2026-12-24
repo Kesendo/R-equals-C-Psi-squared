@@ -1,9 +1,9 @@
 # The Noise Origin: the Trace Proves Open, and the Formalism Cannot Ask Further
 
-**Status:** Tier 1 for §1 and §3's trace identity, two lines of exact algebra that hold for any Lindblad generator in any dimension. Tier 2 for everything about ORIGIN: no internal candidate is eliminated (§2), and §3 gives the reason the formalism cannot settle it. Typed as [`NoiseOriginExclusionClaim`](../../compute/RCPsiSquared.Core/Symmetry/NoiseOriginExclusionClaim.cs), live witness `inspect --root noise-origin`.
+**Status:** Tier 1 for §1 and §3's trace identity, two lines of exact algebra that hold for any Lindblad generator in any dimension. Tier 2 for everything about ORIGIN: no internal origin is ruled out (§2), and §3 gives the reason the formalism cannot settle it. Typed as [`NoiseOriginExclusionClaim`](../../compute/RCPsiSquared.Core/Symmetry/NoiseOriginExclusionClaim.cs), live witness `inspect --root noise-origin`.
 **Date:** 2026-03-21, last refreshed 2026-12-24 (the change history lives in git)
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Statement:** A palindromic Liouvillian spectrum is centred at trace(L)/dim. That centre is zero exactly when the generator is unitary, so a measured palindrome centred anywhere else certifies that the system is open. Where the openness comes from is not settled here and cannot be settled by a Lindblad equation for the chain alone, in which a source of decay can only be written as a dissipator, and a dissipator is a coupling to an environment.
+**Statement:** A palindromic Liouvillian spectrum is centred at trace(L)/dim. That centre is zero exactly when the generator is unitary, so a measured palindrome centred anywhere else certifies that it is not: the system is open, in that sense and no other. Where the openness comes from is not settled here and cannot be settled by a Lindblad equation for the chain alone: a dissipator says what fades and how fast, not from where, and the equation is the same whether an outside makes the chain fade or the laws themselves do.
 **Reference claim:** [`PolynomialFoundationClaim` + `QubitDimensionalAnchorClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs) (Tier 1 derived; the d²−2d=0 polynomial selects d=2 as the qubit dimension, with d=1 algebraically excluded). The ontology bounds §2's candidate survey; it plays no part in §1 or §3.
 **Depends on:** [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md), F137's centre identity ([formula registry](../ANALYTICAL_FORMULAS.md)), [incompleteness_candidate2_evidence.py](../../simulations/incompleteness_candidate2_evidence.py) (29 gates), [bootstrap_test.py](../../simulations/bootstrap_test.py), [QUBIT_NECESSITY.md](../QUBIT_NECESSITY.md).
 **Scope:** §1 and §3's identity hold for any Lindblad generator, in any dimension. The candidate survey of §2 is specific to the d(d−2)=0 ontology and, by §5, is not exhaustive even there.
@@ -25,15 +25,15 @@ that trace, and any dissipator that dissipates anything drives it strictly
 negative. So the centre is zero exactly for a closed system, and a measured
 palindrome centred anywhere else certifies that the system is open. Two lines
 of algebra, no candidate list, no simulation, and it holds in any dimension.
+*Open* means here that the generator is not unitary, and nothing more.
 
 Where the openness comes from is the harder question, and this document does
-not answer it. §2 walks the five sources the d(d−2)=0 ontology allows and
-does not rule an internal origin out. §3 says why that is not a gap a better
-experiment would fill: a Lindblad equation for the chain alone can write a
-source of decay only as a dissipator, and a dissipator is a coupling to an
-environment, so the formalism grants the outside in the act of posing the
-question. That is the incompleteness named here. It belongs to the formalism,
-not to the polynomial in this file's name.
+not answer it. §2 walks five candidates and does not rule an internal origin
+out. §3 says why that is not a gap a better
+simulation would fill: a Lindblad equation for the chain alone says what fades
+and how fast, not from where, and it is the same equation whether an outside
+makes the chain fade or the laws themselves do. That is the incompleteness
+named here. It belongs to the formalism, not to the polynomial d(d−2)=0.
 
 ---
 
@@ -67,8 +67,8 @@ contributes nothing to that trace and every jump that dissipates anything
 makes it strictly negative (§3). A palindrome centred away from zero is
 therefore a palindrome with decay in it.
 
-Noise exists, in the one sense a spectrum can testify to: the system is open.
-Where that comes from is the question below.
+Such a spectrum testifies to noise: the system is open. Where that comes from
+is the question below.
 
 ---
 
@@ -76,7 +76,7 @@ Where that comes from is the question below.
 
 Five candidates for the origin of dephasing noise within the d(d-2)=0
 framework, and what each is worth. **None of the five eliminates an internal
-origin.** Candidate 1 is a structural constraint on the dissipator's form.
+origin.** Candidate 1 finds a symmetry of the dephasing.
 Against Candidate 2 there is no evidence. Candidate 3 can carry the noise,
 given a supply of new qubits that nothing here explains.
 Candidates 4 and 5 are sound and definitional: they say what cannot EXIST,
@@ -88,7 +88,7 @@ any case.
 **Test:** Bootstrap test, 4 independent tests on sectors, parity, and
 dissipator structure.
 
-**Result (a structural constraint, not yet an elimination).** The parity
+**Result (a symmetry, not an elimination).** Under Z-dephasing the parity
 sectors (Π² eigenspaces) are exactly decoupled: [Π², L] = 0, the even and
 odd w_YZ-parity sectors (Π² acts as (−1)^{w_YZ} on each Pauli string, F63)
 do not mix, and the dissipator is block-diagonal in the parity grading.
@@ -100,29 +100,27 @@ do not mix, and the dissipator is block-diagonal in the parity grading.
 **What this does and does not establish.** [Π², L] = 0 is a statement about the
 *form* of L (it respects the mirror parity; the identity is F63 in the
 [formula registry](../ANALYTICAL_FORMULAS.md)), not about where the noise comes
-from. It is satisfied by the ordinary EXTERNAL Z-dephasing generator we always
-use, so it cannot, by itself, rule out an internal origin. It is also
-*axis-agnostic*: it holds equally for X-, Y-, and Z-dephasing; every dephasing
-dissipator is diagonal in the Pauli basis and Π² is a sign on each Pauli
-string, so the two commute trivially (verified from below in
+from. The ordinary Z-dephasing generator we always use satisfies it wherever
+its noise comes from, so it cannot rule out an internal origin. It holds
+equally for X-, Y-, and Z-dephasing: each of the three dissipators is diagonal
+in the Pauli basis and Π² is a sign on each Pauli string, so the two commute
+trivially (verified from below in
 [review2_A9_incompleteness.py](../../simulations/review2_A9_incompleteness.py):
-‖[Π², L]‖ ≈ 1e-16 for all three axes). So the bootstrap result is
-*underdetermination*, not impossibility: parity constrains the dissipator's
-form to a multi-parameter family but does not forbid a self-generated source.
-No other candidate below repairs this. Candidates 2 and 3 were built to,
-and neither does.
+‖[Π², L]‖ ≈ 1e-16 for all three axes). And it is no demand on noise: amplitude
+damping breaks it wherever cooling and heating differ
+([F84](PROOF_F84_AMPLITUDE_DAMPING.md)), while the spectrum of a Heisenberg
+chain without fields pairs under it all the same ([F137](../ANALYTICAL_FORMULAS.md)). So the
+bootstrap result says nothing about a source.
 
 **Source:** [bootstrap_test.py](../../simulations/bootstrap_test.py), [bootstrap_test.txt](../../simulations/results/bootstrap_test.txt); structural verifier [review2_A9_incompleteness.py](../../simulations/review2_A9_incompleteness.py)
 
-**Conclusion:** a structural *constraint* (any noise must respect the parity
-grading), not an elimination. The [Π², L] = 0 identity is origin- and
-axis-agnostic, and nothing below supplies the elimination it does not give.
+**Conclusion:** a symmetry of the dephasing, whatever makes it, and not an
+elimination. Nothing below supplies the elimination it does not give.
 
 ### Candidate 2: Single qubit decay (the failed third)
 
-If the system as a whole cannot generate its own noise, maybe one piece
-of it can. What if one qubit is unstable and its decay creates noise for
-the others? This is the most intuitive candidate: a broken part shaking
+Maybe one piece of the system makes the noise. What if one qubit is
+unstable and its decay creates noise for the others? This is the most intuitive candidate: a broken part shaking
 the whole machine. We tested it with four different kinds of instability.
 
 **Test:** Three-qubit system where one qubit (Q3) decays through four
@@ -160,11 +158,10 @@ internal mechanisms give 0.116, 0.125 and 0.149 (the damping jump built as
 the one row that pairs, at 2.2e-16, has Q3 fully decoupled. Same verdict for external noise, internal noise, and no noise.
 
 **Why no experiment of this shape can decide it.** The "internal" source of
-decay is modelled as a **Lindblad jump**, and a Lindblad dissipator is a coupling to
-an external Markovian bath. The model grants the externality it was built to
-test, which is why the generator's trace is negative and why a palindrome
-exists at −0.05 at all. §3 takes this up: it is not a flaw in this
-experiment but a property of the formalism.
+decay is modelled as a **Lindblad jump** on Q3, and a jump says how fast Q3
+decays, not why. Whether something outside makes it decay or its own laws do,
+the generator is the same, and so is everything computed from it. §3 takes
+this up: it is not a flaw in this experiment but a property of the formalism.
 
 **Reading `failed_third.py`.** The script is still in the repository and
 still prints its March verdict, so three of its outputs need a warning. Its
@@ -193,12 +190,13 @@ centres, the BLP probe, the guard, and the seeded search. It re-measures
 left as they were run.
 
 **Conclusion:** not eliminated. The experiment measures a partial trace over
-a spectator coupled by Heisenberg bonds, its "internal" source of decay is an
-external bath by construction, and the full generator it builds is an exact palindrome.
+a spectator coupled by Heisenberg bonds, its "internal" source of decay is a
+jump that does not say where the decay comes from, and the full generator it
+builds is an exact palindrome.
 
 ### Candidate 3: Many qubits (thermodynamic bath)
 
-If one qubit cannot do it, what about many? A thermal bath is the
+And many qubits? A thermal bath is the
 standard physics explanation for noise: the system sits in a large
 environment of particles, and the environment shakes it. Within a
 framework where everything is made of qubits, that environment is a
@@ -239,16 +237,15 @@ including noise.
 ### Candidate 5: Something other than qubits or nothing
 
 **Argument:** d(d-2)=0 has exactly two solutions: d=0 (nothing) and
-d=2 (qubit). The palindromic mirror symmetry condition requires that
-Pi maps XY-weight k to N-k with balanced splitting. This requires the
-d immune (diagonal) operators to balance the d²−d decaying ones,
-d = d²−d. This holds only when
-d²−2d=0. No other dimension satisfies the condition. Within the
-framework, no entity with d>2 or non-integer d exists.
+d=2 (qubit). Within the framework, no entity with d>2 or non-integer d
+exists. That is the ontology's postulate. The polynomial itself is a count
+at the site that fades: where all coherences of a site fade at one rate, the
+d immune (diagonal) operators balance the d²−d decaying ones only for
+d = d²−d. It says nothing about what makes the site fade.
 
-**Source:** [QUBIT_NECESSITY.md](../QUBIT_NECESSITY.md) (the counting argument); the typed [`PolynomialFoundationClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs) records the d=2 selection from d²−2d=0 with d=1 algebraically excluded; closes any "d=anything-else" loophole that would have been needed for a non-qubit noise source within the framework. The same polynomial is the c=0 case of F95's finite-positive-b quadratic angle formula θ(c; b) ([formula registry](../ANALYTICAL_FORMULAS.md), F95), which tracks what happens when it is perturbed off the degenerate axis.
+**Source:** [QUBIT_NECESSITY.md](../QUBIT_NECESSITY.md) (the counting argument); the typed [`PolynomialFoundationClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs) records the d=2 selection from d²−2d=0 with d=1 algebraically excluded. The same polynomial is the c=0 case of F95's finite-positive-b quadratic angle formula θ(c; b) ([formula registry](../ANALYTICAL_FORMULAS.md), F95), which tracks what happens when it is perturbed off the degenerate axis.
 
-**Conclusion:** Eliminated by the framework's own algebra.
+**Conclusion:** Eliminated by definition: the framework holds no such thing.
 
 ---
 
@@ -309,21 +306,24 @@ pairing there is no centre to speak of. The chain that holds unconditionally
 is the one about trace(L), not the one about the centre.
 
 **What is not proven, and why nothing here could prove it.** The word above
-is **open**, which is weaker than **external**. In a Lindblad equation for the
+is **open**, which is weaker than **external**: it says that the generator is
+not unitary, not that anything stands outside. In a Lindblad equation for the
 chain alone, a source of decay can only be written as a **dissipator**, as
-Candidate 2's experiment and `bootstrap_test.py` write it, and a Lindblad
-dissipator is a coupling to an external Markovian bath: writing one down
-assumes the environment rather than testing for it. The one alternative the
-formalism offers, the source written out unitarily as well, makes the whole a
-closed system, whose generator is traceless, whose palindrome therefore sits
-at zero, and which as a whole carries no decay. The formalism leaves no third
-option, so **inside it the origin question cannot be posed, let alone
-settled.** γ enters a Lindblad generator as an input parameter, and there is
-no slot in the formalism from which it could be derived.
+Candidate 2's experiment and `bootstrap_test.py` write it, and a dissipator
+says what fades and how fast, not from where. The same one describes a chain
+that something outside makes fade and a fading that is built into the laws,
+with no outside at all ([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md),
+section 7). Nothing computed from the equation can tell the two apart, so
+**inside it the origin question cannot be settled.** γ enters a Lindblad
+generator as an input parameter, and there is no slot in the formalism from
+which it could be derived. The alternative, writing the source out
+unitarily as well, makes the whole a closed system, whose
+generator is traceless, whose palindrome therefore sits at zero, and which as
+a whole carries no decay.
 
-That is the incompleteness. The framework describes all dynamics once noise
-is given, and it cannot express a candidate origin without already granting
-an outside. A proof of externality will not come from inside this formalism.
+That is the incompleteness. The framework describes the dynamics once the noise
+is given, and it does not say where the noise comes from. A proof of
+externality will not come from inside this formalism.
 
 The way around it is that alternative, read in part: write the outside down as
 well, and look only at the sites. For the simplest outside, qubits that come
@@ -354,7 +354,7 @@ The following analogy is not part of the proof. It is context for readers
 who know Gödel's incompleteness theorem and may recognize the pattern.
 If you do not know Gödel, skip this section: the proof stands without it.
 
-**Goedel (1931):** Any consistent formal system powerful enough to
+**Gödel (1931):** Any consistent formal system powerful enough to
 express arithmetic contains true statements it cannot prove. The system
 is complete for its domain but cannot prove its own consistency.
 
@@ -367,12 +367,12 @@ The structural parallel: both results identify a boundary of
 self-reference. A system that is powerful enough to describe everything
 inside itself is not powerful enough to explain why it exists.
 
-This is a STRUCTURAL analogy, not a mathematical equivalence. Goedel's proof
+This is a STRUCTURAL analogy, not a mathematical equivalence. Gödel's proof
 is a theorem in mathematical logic. What sits here is an exact algebraic
-identity (§3) plus an observation about what the Lindblad formalism can and
-cannot express. The parallel is illustrative, not rigorous; if anything the
-resemblance is closer than it was, since the obstruction §3 names is about
-what the formalism can state rather than about what happens to be true.
+identity (§3) plus an observation about what a Lindblad equation can and
+cannot settle. The parallel is illustrative, not rigorous. It is closest
+where the obstruction §3 names is about what can be settled inside the
+formalism rather than about what happens to be true.
 
 ---
 
@@ -394,8 +394,9 @@ what the formalism can state rather than about what happens to be true.
   different dimension: [QUBIT_NECESSITY.md](../QUBIT_NECESSITY.md) §8a, §8d and
   §10 leave non-dephasing dissipators open **at d > 2**, and the words
   *measurement* and *classical field* do not occur there at all. The
-  non-exhaustiveness stands on its own and is not carried by that citation. A
-  five-case argument that is not exhaustive could not have concluded by
+  non-exhaustiveness stands on its own and is not carried by that citation.
+  Nor is a fading built into the laws, with no source at all (§3), one of the
+  five. A five-case argument that is not exhaustive could not have concluded by
   elimination even if every case held.
 - This DOES prove that a palindrome centred away from zero has a generator
   that is not unitary, exactly and in one line on the trace (§3).
@@ -404,17 +405,18 @@ what the formalism can state rather than about what happens to be true.
 
 ## 6. Open Directions
 
-§3 says the origin question cannot be posed inside this formalism. It does
+§3 says the origin question cannot be settled inside this formalism. It does
 not say the question is unanswerable. Four directions remain: the first is
 concrete work, the other three are stances on what to do with a boundary.
 
 0. **Derive L microscopically.** Purify, couple the system to an explicit
    bath, evolve unitarily, trace out, and see what has to be true of the bath
-   for the reduced generator to be the dephasing one. That is the one route
-   that escapes §3's circle, because it never writes a dissipator down as an
-   assumption. For qubits that come one after another it is done, with the
+   for the reduced generator to be the dephasing one. That goes around §3,
+   because it writes the outside down instead of a dissipator. For qubits that come one after another it is done, with the
    condition on them and the size such an outside needs
-   ([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)). Not done
+   ([The outside, written down](PROOF_OUTSIDE_WRITTEN_DOWN.md)), and a hand
+   fast enough to act within one meeting could tell it from a fading built
+   into the laws (section 7 there). Not done
    here: the condition on a bath that moves by itself, as a real one does,
    and any reason why the supply should not run out.
 
@@ -435,8 +437,8 @@ concrete work, the other three are stances on what to do with a boundary.
    question" path.
 
 This document does not choose between the last three. What it establishes is
-narrower than any of them: the system is open, and the formalism cannot say
-more.
+narrower than any of them: a palindrome centred away from zero means an open
+system, and where the noise comes from the formalism cannot say.
 
 A further direction emerged from the algebraic analysis of the Urqubit
 (April 1, 2026), for Heisenberg bonds under uniform Z-dephasing: the cross

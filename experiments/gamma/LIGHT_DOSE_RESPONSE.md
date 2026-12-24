@@ -7,8 +7,8 @@
 **Data:** `simulations/results/light_dose_response/`
 **Supersedes:** [Gamma as binding parameter](GAMMA_AS_BINDING.md) (V1, correct numbers, wrong framing)
 **Depends on:**
-- [EXCLUSIONS](../../docs/EXCLUSIONS.md) (Exclusion 2: gamma is external, four internal candidates eliminated, the bootstrap reduced to a structural constraint)
-- [Optical Cavity Analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) (chain is a passive optical cavity, 4/5 tests)
+- [EXCLUSIONS](../../docs/EXCLUSIONS.md) (Exclusion 2: the system is open, by the trace of its generator)
+- [Optical Cavity Analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) (passive-cavity structure, 4 of 6 checks)
 - [Absorption Theorem](../../docs/proofs/PROOF_ABSORPTION_THEOREM.md) (per-mode rate formula)
 - [Symmetry Census](../mirror/SYMMETRY_CENSUS.md) (sector enumeration)
 
@@ -18,9 +18,9 @@
 
 ## Context
 
-γ is external ([EXCLUSIONS](../../docs/EXCLUSIONS.md) Exclusion 2). On IBM hardware, γ is literally light: microwave photons in a physical resonator cause dephasing through photon shot noise (Sears et al., Phys. Rev. B 86, 180504, 2012). The qubit chain carries passive-cavity structure without being one (4 of 6 cavity checks, R² = 0.998 for the beam profile; the propagation check fails, the dominant coupling being a shell to itself).
+We read γ as light that falls on the chain from outside ([Gamma Is Light](../../hypotheses/GAMMA_IS_LIGHT.md), Tier 4). For a transmon read through a microwave cavity one such light is known: photons in the cavity dephase the qubit through photon shot noise (Sears et al., Phys. Rev. B 86, 180504, 2012). The qubit chain carries passive-cavity structure without being one (4 of 6 cavity checks, R² = 0.998 for the beam profile; the propagation check fails, the dominant coupling being a shell to itself).
 
-V1 ([Gamma as binding parameter](GAMMA_AS_BINDING.md)) measured per-sector rates and found 134% deviation from linear scaling. V1's numbers were correct but its framing (γ as neutral "binding parameter") ignored the established status of γ as light. V2 reframes: γ is light, the table is a light-dose response curve, and the question is what mechanism produces the nonlinearity.
+V1 ([Gamma as binding parameter](GAMMA_AS_BINDING.md)) measured per-sector rates and found 134% deviation from linear scaling. V1's numbers were correct but its framing (γ as neutral "binding parameter") left the reading of γ as light aside. V2 reframes: read γ as light, and the table is a light-dose response curve; the question is what mechanism produces the nonlinearity.
 
 ---
 
@@ -100,8 +100,8 @@ V1's measurement (134% deviation from linearity) was quantitatively correct. V2 
 - `simulations/results/light_dose_response/light_dose_results.json` (raw data)
 - `simulations/results/light_dose_response/light_dose_response.png` (plots)
 - [Gamma as binding parameter](GAMMA_AS_BINDING.md) (V1: first measurement, wrong framing)
-- [EXCLUSIONS](../../docs/EXCLUSIONS.md) (gamma is external, Exclusion 2)
-- [Optical Cavity Analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) (chain is cavity, 4/5 tests)
+- [EXCLUSIONS](../../docs/EXCLUSIONS.md) (Exclusion 2: an open system, by the trace)
+- [Optical Cavity Analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) (passive-cavity structure, 4 of 6 checks)
 
 ---
 

@@ -8,8 +8,8 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The light live witness for INCOMPLETENESS_PROOF's noise-origin 5-candidate elimination.
 /// The recomputed core is Candidate 5, the dimension algebra: d²−2d = 0 has roots exactly {0, 2}
-/// (two-sided — 0 and 2 ARE roots AND d=1, d≥3 are NOT), so nothing other than a qubit or nothing
-/// can carry the mirror condition; the other candidates are typed/surfaced, not recomputed.</summary>
+/// (two-sided — 0 and 2 ARE roots AND d=1, d≥3 are NOT), the only dimensions the ontology holds;
+/// the other candidates are typed/surfaced, not recomputed.</summary>
 public class NoiseOriginExclusionWitnessTests
 {
     [Fact]
@@ -51,9 +51,8 @@ public class NoiseOriginExclusionWitnessTests
     {
         var labels = ((IInspectable)new NoiseOriginExclusionWitness()).Children.Select(c => c.DisplayName).ToList();
         Assert.Contains(labels, l => l.Contains("dimension algebra") && l.Contains("Candidate 5"));
-        // The conclusion node says OPEN, not OUTSIDE, since 2026-08-29: the five-candidate
-        // elimination lost the two candidates that carried it, and what survives is the trace
-        // identity. See docs/proofs/INCOMPLETENESS_PROOF.md section 3.
+        // The conclusion node says OPEN, not OUTSIDE: none of the five candidates rules out an origin
+        // inside, and what holds is the trace identity. See docs/proofs/INCOMPLETENESS_PROOF.md section 3.
         Assert.Contains(labels, l => l.Contains("conclusion") && l.Contains("OPEN"));
         Assert.DoesNotContain(labels, l => l.Contains("OUTSIDE"));
     }

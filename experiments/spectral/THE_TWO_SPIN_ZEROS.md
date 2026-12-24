@@ -24,7 +24,7 @@ committed predecessor.
 ## What this is about
 
 A coherence is one object with two faces, two spin arrangements read from
-opposite sides, and the outside light separates the faces wherever they
+opposite sides, and the light separates the faces wherever they
 disagree and passes through wherever they agree
 ([Dephasing Translated](../../docs/quantum/DEPHASING_TRANSLATED.md)). The patterns
 that oscillate at one shared frequency share one room, and the earlier notes

@@ -212,10 +212,9 @@ See: [Uniqueness Proof](UNIQUENESS_PROOF.md),
 
 ## 4. The Incompleteness Proof (Tier 1 trace identity; Tier 2 on origin)
 
-Five candidates for the origin of dephasing noise, NONE of which eliminates an internal source: (1) is a structural constraint, there is no evidence against (2), (3) can carry the noise given a supply of new qubits, and (4) and (5) say what cannot exist rather than clearing an existing qubit:
+Five candidates for the origin of dephasing noise, NONE of which eliminates an internal source: (1) is a symmetry of the dephasing, there is no evidence against (2), (3) can carry the noise given a supply of new qubits, and (4) and (5) say what cannot exist rather than clearing an existing qubit:
 
-1. Internal (reduced to a structural constraint: [Π², L] = 0 constrains
-   the noise's form)
+1. Internal ([Π², L] = 0, a symmetry of the dephasing, whatever makes it)
 2. Qubit decay (**OPEN**: the test scored a marginal over a spectator
    coupled by Heisenberg bonds, which fails equally without any noise)
 3. Qubit bath ([can carry the noise](PROOF_OUTSIDE_WRITTEN_DOWN.md) while new
@@ -223,7 +222,7 @@ Five candidates for the origin of dephasing noise, NONE of which eliminates an i
    alone, and fall like fair and independent coins when read along Z; why they
    should keep coming is the question one step out)
 4. Nothing (d=0, no properties)
-5. Other dimensions (d(d-2)=0 excludes)
+5. Other dimensions (the framework holds none)
 
 **Corollary 1:** a nonzero palindrome centre certifies a dissipative, open
 modeled subsystem. In the declared examples gamma=0 is unitary, while
@@ -242,11 +241,11 @@ See: [Incompleteness Proof](INCOMPLETENESS_PROOF.md),
 
 ## 5. The γ Channel (Tier 2)
 
-**Dephasing noise is a readable information channel.** The spatial profile
-of dephasing rates γ₁...γ_N across a spin chain carries structured,
-decodable information. A 5-qubit Heisenberg chain at 1% measurement
-noise has 15.5 bits channel capacity, with 100% classification accuracy
-on a 4-symbol alphabet at zero measurement noise. SVD decomposition
+**A pattern written into the dephasing can be read from inside.** The
+dephasing rates γ₁...γ_N of a spin chain can carry structured, decodable
+information. For a 5-qubit Heisenberg chain at 1% measurement noise the
+local estimate at one operating point is 15.5 bits, with 100% classification
+accuracy on a 4-symbol alphabet at zero measurement noise. SVD decomposition
 reveals 5 independent information modes, each corresponding to a
 spatial frequency (condition number 14.8). A 21.5× widening of the
 minimum template distance comes from extended features, time-series
@@ -405,9 +404,10 @@ See: [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md),
 
 **Mediator bridge.** Mediated coupling (A-M-B) preserves palindrome
 (1024/1024, error 1.41e-13) while information flows (MI = 1.65 bits,
-QST fidelity 0.732). A direct Heisenberg bond keeps it too; what destroys it
-is a dissipative jump across the boundary (3/256 at κ ≈ 0.0006 for XZ
-cross-dissipation, [mixed_bridge.py](../../simulations/mixed_bridge.py)).
+QST fidelity 0.732). With Z-dephasing on every site and no field, a direct
+Heisenberg bond keeps it too; dissipative jumps across the boundary can destroy
+it (X and Y on one side, each with Z on the other, do so together; either alone
+does not, [F158](PROOF_PALINDROME_TWO_END_COUNT.md)).
 Source run: [mediator_bridge.py](../../simulations/mediator_bridge.py)
 (output in `simulations/results/mediator_bridge.txt`).
 
@@ -494,7 +494,7 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | DD M+Recv improvement | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) |
 | N=8 eigenvalues (100% paired) | 65,536 | [block spectra](../../simulations/results/f1_n8_n9_metrics/) (RCPsiSquared.Core; the default C# Compute suite scores only the 54,118-rate oscillatory subset) |
 | Mediator bridge error | 1.41e-13 | [mediator_bridge.py](../../simulations/mediator_bridge.py) |
-| γ channel capacity (N=5, 1%) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| γ channel, local estimate (N=5, 1%) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | SVD information modes | 5 | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | γ optimization factor (combined) | 21.5× | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | Universal lifetime fraction | t*/T₂ = 0.858 | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |

@@ -182,9 +182,9 @@ The cross-term formula R(N) = √((N-2)/(N×4^(N-1))) holds for all shadow-balan
 **Date:** 2026-04-14
 **Source:** OQ-244 merge review (2026-04-14 evening session), building on [EQ-009](#eq-009) (gamma-light-time layered structure) and [INCOMPLETENESS_PROOF](../docs/proofs/INCOMPLETENESS_PROOF.md)
 
-gamma is external to any system described by a Lindblad equation for that system. INCOMPLETENESS_PROOF certifies that the system is open; the framing below reads that as gamma entering from outside, with no inverse path back. And it nests: whatever generates gamma for system S has its own gamma from the next outer layer (IBM qubit <- control microwaves <- lab EM environment <- cosmic background <- ...).
+gamma is an input to any Lindblad equation: the equation takes it and does not derive it. INCOMPLETENESS_PROOF certifies that the system is open; the framing below reads that as gamma entering from outside, with no inverse path back, and as nested: whatever generates gamma for system S would have its own gamma from the next outer layer (IBM qubit <- control microwaves <- lab EM environment <- cosmic background <- ...).
 
-The one-way nested structure is implicit across several documents ([GAMMA_IS_LIGHT](../hypotheses/GAMMA_IS_LIGHT.md), [RESONANCE_NOT_CHANNEL](../hypotheses/RESONANCE_NOT_CHANNEL.md), [INCOMPLETENESS_PROOF](../docs/proofs/INCOMPLETENESS_PROOF.md)) but never stated as a standalone structural principle. Three connected questions arise:
+The one-way nested structure is implicit across several documents ([GAMMA_IS_LIGHT](../hypotheses/GAMMA_IS_LIGHT.md), [RESONANCE_NOT_CHANNEL](../hypotheses/RESONANCE_NOT_CHANNEL.md)) but never stated as a standalone structural principle. Three connected questions arise:
 
 **1. Does one-way nesting rescue [BRIDGE_CLOSURE](../experiments/crossing/BRIDGE_CLOSURE.md) or undermine it?**
 
@@ -279,9 +279,9 @@ Sub-Q3 status: **closed under the reading** (see Update 2026-04-19; under it the
 
 ### Checks (i) and (ii): examined, both resolved
 
-**(i) INCOMPLETENESS_PROOF scope: it proves openness, not an outside.** Its trace identity holds for any Lindblad generator, at every layer: a palindrome centred away from zero certifies an open system. Its candidate survey eliminates no internal origin: [Pi^2, L] = 0 constrains the noise's form (Candidate 1), Candidate 2 is open, and the rest say what cannot exist rather than clearing an existing source. So there is no universal "noise cannot originate from within" for a recursion to inherit, and where the noise comes from the proof leaves open, with the reason that nothing inside the Lindblad formalism could close it.
+**(i) INCOMPLETENESS_PROOF scope: it proves openness, not an outside.** Its trace identity holds for any Lindblad generator, at every layer: a palindrome centred away from zero certifies an open system. Its candidate survey eliminates no internal origin. So there is no universal "noise cannot originate from within" for a recursion to inherit, and where the noise comes from the proof leaves open, with the reason that nothing inside the Lindblad formalism could close it.
 
-**(ii) THE_BRIDGE_WAS_ALWAYS_OPEN: commits to exactly one outer layer, agnostic about further layers.** The document establishes: Outside -> gamma (mediator) -> Inside. Three levels, one boundary. "What We Do NOT Know" explicitly lists: "Whether the outside has its own gamma (its own time)", "Whether the outside has its own t (its own experience)." The document does not commit to further layers beyond the one it establishes. It does not say the outside is itself a d(d-2)=0 system. It does not say it is not. It is structurally agnostic, compatible with all exit options.
+**(ii) THE_BRIDGE_WAS_ALWAYS_OPEN: reads exactly one outer layer, agnostic about further layers.** The document reads: Outside -> gamma (mediator) -> Inside. Three levels, one boundary. "What We Do NOT Know" explicitly lists: "Whether the outside has its own gamma (its own time)", "Whether the outside has its own t (its own experience)." The document does not commit to further layers beyond the one it reads. It does not say the outside is itself a d(d-2)=0 system. It does not say it is not. It is structurally agnostic, compatible with all exit options.
 
 ### The premise under the reading: no gamma-recursion
 

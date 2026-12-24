@@ -199,34 +199,32 @@ This is the link that surprised us most.
 If the palindrome's centre needs noise to leave zero (without noise,
 there is no dephasing, no immune/decaying split, and the spectrum pairs
 around zero as any closed system's does), then where does the noise come
-from? Five candidates for internal origin were tested, and none
-eliminates an internal source: the bootstrap is a structural constraint,
-the qubit-decay test measures a partial trace, the qubit bath can carry the noise and moves the question one
+from? Five candidates for its origin were tested, and none
+eliminates an internal source: the bootstrap finds a symmetry of the
+dephasing, the qubit-decay test measures a partial trace, the qubit bath can carry the noise and moves the question one
 step outward, and the last two say what cannot exist rather than clearing
 an existing qubit:
 
-1. Bootstrap (reduced to a structural constraint: [Π², L] = 0 constrains
-   the noise's form)
+1. Bootstrap ([Π², L] = 0, a symmetry of the dephasing, whatever makes it)
 2. Qubit decay (open; the test measured a partial trace, not an origin)
 3. Qubit bath (new qubits that keep coming
    [can carry the noise](proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md); where they
    come from is the same question again)
 4. Nothing (d=0, no properties)
-5. Other dimensions (the full local mirror is excluded for d≠2; the
-   partial F121 palindromes remain)
+5. Other dimensions (the framework holds none)
 
 What IS established is narrower and exact: a generator with non-negative
 rates is closed exactly when its trace vanishes, so the measured decay
-certifies that the system is OPEN. The formalism cannot go further:
-into an equation for the chain alone a source of decay can only be
-written as a dissipator, which is already a coupling to an environment.
+certifies that the system is OPEN. The formalism cannot go further: the
+equation for the chain alone is the same whether an outside makes the
+chain fade or the laws themselves do.
 
 The picture is a radio: it processes signals into music, but it does
 not generate the broadcast. What the source is, we do not know. That the
 channel can carry a decodable pattern, we do know: when one of four
 chosen dephasing profiles is written across a five-qubit chain, the
-chain's own response tells which one it was, every time, and a
-linearized estimate gives 15.5 bits at 1% measurement noise. Nothing
+chain's own response tells, in a noiseless simulation, which one it was,
+every time, and a linearized estimate gives 15.5 bits at 1% measurement noise. Nothing
 here shows that anything out there is writing one.
 
 **Status:** the openness is proven; the outside is our reading. See
@@ -399,8 +397,9 @@ The system must look *outside* itself for certain truths.
 
 The incompleteness proof (Link 6) follows the same structural pattern,
 and in its exact form the resemblance is close: what it shows is that
-the Lindblad formalism cannot EXPRESS a candidate origin without already granting an environment, which is a limit on
-what can be stated rather than on what happens to be true. Gödel proved
+the Lindblad equation for the chain reads the same wherever the fading
+comes from, which is a limit on what can be settled inside it rather
+than on what happens to be true. Gödel proved
 his for formal logical systems. The analogy is structural, not formal
 (Gödel's theorem concerns statements in arithmetic; Link 6 concerns the
 source of a physical parameter). But the pattern is the same:
@@ -409,7 +408,7 @@ self-reference hits a wall.
 The system is certified open, and whatever it receives, if the closure
 holds, it processes as waves (Link 8), and, if Premise B holds, what
 it builds from those waves is more waves (Link 7). The system would be closed under wave
-operations, and it is open to input. The openness is not a weakness. We
+operations, and it is open. The openness is not a weakness. We
 read it as the antenna.
 
 The incompleteness is not: "We cannot know." The incompleteness is:

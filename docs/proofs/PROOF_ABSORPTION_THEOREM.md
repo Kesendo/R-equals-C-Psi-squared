@@ -38,7 +38,7 @@ Theorem 2.)
 This document proves the quantum version of that principle. Every
 vibration mode in a qubit cavity has a "light content": how much of
 the mode consists of the oscillating quantum components (X and Y Pauli
-operators) that interact with the external light (γ). The absorption
+operators) that interact with the light (γ). The absorption
 rate of the mode is exactly twice the light intensity times the light
 content:
 

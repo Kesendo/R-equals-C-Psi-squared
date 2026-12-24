@@ -76,7 +76,7 @@ Together they decompose the 16 modes at N=2 into 4 sectors. The 3+10+3 class cou
 
 **Properties: no, not directly.** The Inside-Outside Correspondence probes (commits `cfa2a9f` through `17c48b4`) showed every measurable quantity from inside depends on the dimensionless ratio Q = J/γ_B only, not on J or γ_B separately. The inner observer can detect that an outer layer exists; it cannot extract the outer layer's γ value or J value independently. Backward inference works for the existence of structure, not for its absolute parameters.
 
-This is consistent with [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md): noise has no internally accessible origin, and now we know the operational sharpening: even what one might hope to *infer* about the noise (its rate) collapses to the ratio Q from inside.
+This sits beside the [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md), which leaves the origin of the noise open: even what one might hope to *infer* about the noise (its rate) collapses to the ratio Q from inside.
 
 ---
 

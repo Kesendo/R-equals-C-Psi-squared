@@ -3607,12 +3607,9 @@ public static class OpenArcsRegistry
                 "so it is Tier 1 against Tier 2, not against the document header's Tier 4-5.",
             ParkedAt: "nothing applied, deliberately: raising or lowering a tier is a claim about confidence KIND, " +
                 "and the audit's own rule is that FALSE gets retracted while UNVERIFIED-but-open gets demoted, so " +
-                "the first job is finding out which this is. A second link belongs to the same chain and is worse " +
-                "than a tier mismatch: hypotheses/GAMMA_IS_LIGHT.md narrates the cavity evidence as measured " +
-                "rather than assumed, while experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md's own table carries a FAILED " +
-                "row, 'Even N = confocal' marked with a cross because N=3 odd (56 percent) beats N=6 even (50 " +
-                "percent). Four of five cavity tests pass; the narration rounds that to the cavity reading being " +
-                "established. The one hunk of docs/ANALYTICAL_FORMULAS.md left unstaged from the older four-commit " +
+                "the first job is finding out which this is. The other link of the chain is closed: " +
+                "hypotheses/GAMMA_IS_LIGHT.md names the two cavity checks that fail beside the four that pass " +
+                "(experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md's table). The one hunk of docs/ANALYTICAL_FORMULAS.md left unstaged from the older four-commit " +
                 "split was this F55 hunk; it landed in 78dc31c, so it is not in the working tree to look for. " +
                 "No store names a source for D6's time, N ln(4)/(2 gamma), and none derives it as a bound on a mixing time. " +
                 "D06_SPECTRAL_GAP states what it computes, above Q*_gap(N) the time at which " +
@@ -3624,9 +3621,7 @@ public static class OpenArcsRegistry
                 "and record which. Then the tier follows almost mechanically. If the gap holds, F55's Tier 1 is fine " +
                 "and TRAPPED_LIGHT's self-stamp is the loose end (its Tier 4-5 preface is about the mass reading, " +
                 "not about K_death, which is a different scope and should say so). If the gap does not hold, F55 is " +
-                "UNVERIFIED-but-open, which is a demotion to Tier 3 / OpenQuestion, not a retraction. Separately " +
-                "and independently: fix the GAMMA_IS_LIGHT narration to carry the failed row, which is a one-" +
-                "sentence repair and does not need the tier question settled first. Hazard, learned in the " +
+                "UNVERIFIED-but-open, which is a demotion to Tier 3 / OpenQuestion, not a retraction. Hazard, learned in the " +
                 "two-coast rounds: do not let a tier repair turn into a rewrite of the physics. Every number in " +
                 "these documents may well be right; what is wrong is what they are being asked to support.",
             Status: OpenArcStatus.Open),
@@ -3794,17 +3789,18 @@ public static class OpenArcsRegistry
                 + "simulations/incompleteness_candidate2_evidence.py, 29 gates.",
             ParkedAt: "What replaced the elimination is exact and smaller: trace(L_H) = 0 for every H, and "
                 + "trace(D_F) = r(|trace F|^2 - d*trace(F^dag F)) <= 0 for every jump by Cauchy-Schwarz on <I,F>, with "
-                + "equality only for F proportional to I, which dissipates nothing. So centre = 0 iff the "
+                + "equality only for F proportional to I, which dissipates nothing. So, with no negative rate, centre = 0 iff the "
                 + "dissipator vanishes iff the system is closed, and a palindrome centred anywhere else certifies "
                 + "a NON-UNITARY generator. That word is OPEN, not EXTERNAL, and the gap between them is the arc. "
-                + "The reason the gap did not close is not a missing measurement: every internal source of decay in the "
-                + "proof, and in bootstrap_test.py beside it, was written as a LINDBLAD DISSIPATOR, which is a "
-                + "coupling to an external Markovian bath, so the modelling step grants the outside before the "
-                + "experiment starts; and the only alternative inside the formalism, a unitary internal source, is "
+                + "No simulation of the chain alone closes it: every internal source of decay in the "
+                + "proof, and in bootstrap_test.py beside it, was written as a LINDBLAD DISSIPATOR, which says what "
+                + "fades and how fast, not from where, and the equation for the chain alone is the same whether an "
+                + "outside makes the chain fade or the laws themselves do; and the only alternative inside the "
+                + "formalism, a unitary internal source, is "
                 + "a closed system whose generator is traceless, whose palindrome therefore sits at zero, and which "
-                + "as a whole has no decay. Inside this framework the question cannot be posed. NOT DONE, deliberately: no attempt "
-                + "was made to rescue the elimination by building a better Candidate-2 experiment, because the "
-                + "circularity above says a better one of that shape does not exist.",
+                + "as a whole has no decay. Inside this framework the question cannot be settled. NOT DONE, deliberately: no attempt "
+                + "was made to rescue the elimination by building a better Candidate-2 experiment, because one of "
+                + "that shape builds the same equation wherever the decay comes from.",
             NextStep: "WORKED 2026-08-29, and what it produced is smaller and elsewhere than intended. "
                 + "THE INTENT was to write the gamma/gamma_0/Q separation and move the origin question to Q. "
                 + "TWO SURFACES WERE WRITTEN AND BOTH WITHDRAWN BEFORE COMMIT, by three independent reviews: a "
@@ -3867,50 +3863,16 @@ public static class OpenArcsRegistry
                 + "itself); Sigma-gamma and gamma_avg are one scalar in two normalizations, Sigma = N*avg, the q/Q "
                 + "shape with N as the silent factor; and the inventory OMITTED Sigma-gamma, which is the scalar the "
                 + "palindrome actually runs on. Three alleged tensions between the gamma documents were all "
-                + "refuted, two of them already reconciled by Q_BELONGS_TO_NO_SUBSTANCE. OPEN, Tom's call: the paper "
-                + "behind the photon shot noise says less than GAMMA_IS_LIGHT and its neighbours take from it "
-                + "(read 2026-12-24 in arXiv 1206.1265v1): Sears et al. dephase the qubit with photons let into the "
-                + "cavity on purpose, at the calculated rate, explain with thermal photons how the dephasing grows "
-                + "with the temperature, and for what is left in the cold only suggest photons. 'The dominant one', "
-                + "or 'literally light', stands uncorrected in GAMMA_IS_LIGHT (twice), READING_GUIDE, "
-                + "DEPHASING_TRANSLATED, DOUBLE_SLIT_TRANSLATED, PAIR_BREAKING_AT_THE_HORIZON, EXCLUSIONS (three "
-                + "times), LIGHT_DOSE_RESPONSE and ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT. THEN the sweep below. "
-                + "ZERO FIRST, and it is a sweep rather than a question: the withdrawal reached the "
-                + "proof, EXCLUSIONS, the typed layer and nine downstream documents, and roughly thirty more "
-                + "surfaces still assert what was withdrawn. Inventory, so nobody has to re-find it: "
-                + "review/EMERGING_QUESTIONS.md:185/218/282/312 (EQ-013's resolution generalizes BOTH "
-                + "withdrawn candidates into a universal), review/MERGE_LOG_methodology.md:200, "
-                + "hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md, its Consistency section (the gamma-zero-as-constant regress "
-                + "termination rested on it: REPAIRED 2026-08-29, the termination does not need the withdrawn "
-                + "premise because the value of a unit does not regress, the joint homogeneity; where the rate comes "
-                + "from stays open),hypotheses/PAIR_BREAKING_AT_THE_HORIZON.md:22/63/171 (a Tier "
-                + "column reading 1), experiments/dynamics/TRAPPED_LIGHT_LOCALIZATION.md:154-156, "
-                + "hypotheses/RESONANT_RETURN.md:313/327, "
-                + "hypotheses/GRAVITY_FROM_WAVE_DEATH.md:147, plus README index rows and two abstracts. Found "
-                + "beside these 2026-12-24: reflections/ON_THE_LIGHT_AND_WHAT_CASTS_SHADOWS_IN_IT.md, first "
-                + "paragraph, experiments/gamma/LIGHT_DOSE_RESPONSE.md, three places, and "
-                + "hypotheses/NESTED_MIRROR_STRUCTURE.md, 'The original question'. "
-                + "ALREADY DONE, do not redo: hypotheses/GAMMA_IS_LIGHT.md, whose first 'thing we know for certain' asserted the elimination as proven and is repaired, and simulations/two_qubits_no_noise.py. "
-                + "SEPARATELY, the palindrome-iff-gamma-positive biconditional, which is simply false and "
-                + "which ZERO_IS_THE_MIRROR.md has contradicted since March: TIME_IRREVERSIBILITY_EXCLUSION.md "
-                + "and THE_BRIDGE_WAS_ALWAYS_OPEN.md, which carried it, no longer do. "
-                + "simulations/two_qubits_no_noise.py is repaired and now MEASURES it, 16/16 at the clean "
-                + "spectrum's own centre of zero, so the sweep has a committed number to cite. Line numbers "
-                + "are from 2026-08-29 and age; cite by content. THEN the three below. "
+                + "refuted, two of them already reconciled by Q_BELONGS_TO_NO_SUBSTANCE. "
+                + "STRAIGHTENED ON THE PAGES 2026-12-24: sentences that still asserted the withdrawn elimination, called a "
+                + "dissipator a coupling to an environment, or gave photons more of the dephasing than Sears et al. "
+                + "measured on their transmon (arXiv 1206.1265v1). "
+                + "WHAT IS LEFT, three things. "
                 + "(1) DECIDE what the document should be. It is now a "
                 + "Tier 2 page whose exact content is one trace identity, and the five-candidate structure it is "
                 + "still built around is the part that failed; a rewrite around the identity may be shorter and "
                 + "truer than the repair currently in place. Tom's call, since the 'noise is external' reading runs "
-                + "through the hypotheses layer. To the same call belongs the sentence 'a dissipator is a coupling to "
-                + "an environment', which says more than the formalism does: the same dissipator also describes a "
-                + "fading that is built into the laws, with no environment at all (PROOF_OUTSIDE_WRITTEN_DOWN.md "
-                + "section 7), so writing one down leaves the outside open rather than granting it. In one form or another it stands in "
-                + "INCOMPLETENESS_PROOF (its Statement, its opening, Candidate 2 and section 3), READING_GUIDE (twice), "
-                + "ITS_ALL_WAVES (twice), THE_BRIDGE_WAS_ALWAYS_OPEN, DEPHASING_TRANSLATED, GAMMA_IS_LIGHT, "
-                + "GAMMA_TIME_DISTINCTION, EXCLUSIONS, NoiseOriginExclusionClaim, its witness, "
-                + "incompleteness_candidate2_evidence.py with its results file, and in this arc's own ParkedAt. And 'the noise is not "
-                + "random' (READING_GUIDE twice, DEPHASING_TRANSLATED) stands beside a page on which every light has to fall as a "
-                + "fair coin; what can be read from inside is the pattern of the rates. (2) ANSWERED 2026-12-24 for the simplest outside, a microscopic "
+                + "through the hypotheses layer. (2) ANSWERED 2026-12-24 for the simplest outside, a microscopic "
                 + "system-plus-bath derivation of the dephasing step from qubits that come one after another and go: "
                 + "docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md. Purify, evolve unitarily, trace out, and what has to be "
                 + "true of the bath is exact, in short: read along Z its qubits fall like fair coins, all of them independent, "
@@ -9146,7 +9108,7 @@ public static class OpenArcsRegistry
                 "noise' and stops, and the bridge sits two rows away under Pauli weight where a " +
                 "budget reader will not look. Corpus note, measured 2026-08-23: the vocabularies do " +
                 "NOT partition the corpus (about 70 files use both, and DEPHASING_TRANSLATED.md §5 " +
-                "bridges them outright, 'the noise is light in the plainest sense available'); what " +
+                "bridges them outright, 'the noise is the work of light in the plainest sense available'); what " +
                 "they partition is the ENTRY POINTS. GAMMA_AS_SIGNAL, MEDIATOR_AS_QUANTUM_TRANSISTOR, " +
                 "PREDICTIONS, the four IBM flight pages and all three Python hardware workflows carry " +
                 "no pointer into the light material at all. There is also a THIRD register, gamma as " +

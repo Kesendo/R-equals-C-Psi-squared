@@ -1,6 +1,6 @@
 # Dephasing Translated: The Sending, Not the Noise
 
-<!-- Keywords: noise translation dephasing, decoherence not random disturbance,
+<!-- Keywords: noise translation dephasing, decoherence structured disturbance,
 held letter dephasing basis, held letter routing, absorption theorem light content,
 gamma the sending itemized bill, the watching register retired, Shannon channel
 native stance, noise is signal antenna, palindrome center total dephasing,
@@ -57,8 +57,8 @@ and with it the series' founding debt is paid.
 
 ## 1. What the algebra actually says
 
-The channel in question is local dephasing: each site l of the chain couples
-to its environment through one Pauli letter, with strength γ_l. In Lindblad
+The channel in question is local dephasing: each site l of the chain is
+dephased in one Pauli letter, with strength γ_l. In Lindblad
 form, D_Z(ρ) = ZρZ − ρ per site. That is the entire "noise" of this
 repository, the thing the palindrome theorem is proven under.
 
@@ -133,7 +133,7 @@ budget of the computation someone intended to run. T₂ is real, and the price
 
 Carry the label from Shannon's mountain to this one and one component
 travels wrong: **structurelessness**. "Noise" imports, stance-free, that the
-disturbance is random, that it carries nothing, for anyone. On this mountain
+disturbance has no shape, that it carries nothing, for anyone. On this mountain
 that component fails five separate ways, each measured or proven at its own
 tier:
 
@@ -217,17 +217,16 @@ palindrome centred away from zero is a certificate that the system is open
 ([The Bridge Was Always Open](../THE_BRIDGE_WAS_ALWAYS_OPEN.md), typed as
 `NoiseOriginExclusionClaim`, live at `inspect --root noise-origin`). That is
 the exact part, and it stops there: the argument does not say where the
-light comes from. No internal candidate is eliminated, and the formalism
-cannot pose the question, because into an equation for the chain alone a
-source of decay can only be written as a dissipator, which is already a
-coupling to an environment.
+light comes from. No origin inside is ruled out, and the formalism
+cannot settle the question, because the equation for the chain alone is the
+same whether an outside makes the chain fade or the laws themselves do.
 One outside that would make this light, qubits that come by one after
 another, is written out in [The outside, written down](../proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md).
 "The noise IS the interaction" and "from outside" are the readings of
-Section 5. What is positively known of the channel is the model of γ that
-hardware fits, directional, per site and phase-only, and one theorem, the
-exact symmetry; memorylessness is the Lindblad premise, not a measurement.
-A century of reading it as random disturbance is the label's silence, not
+Section 5. Measured, on the chips we flew, is that every qubit has a rate of
+its own; the exact symmetry is a theorem; that the channel has one axis, takes
+phase and keeps no memory is the model we chose.
+A century of reading it as shapeless disturbance is the label's silence, not
 the channel's.
 
 **The walk in the light is the wave, caught and released.** The
@@ -250,7 +249,7 @@ Typed as F126 ([the renewal proof](../proofs/PROOF_DEPHASING_FRONT_RENEWAL.md)),
 recomputed live at `inspect --root renewal`; the walk-time step it grew from
 runs in MirrorWorld as `walk N`.
 
-**The hardware anchor.** On real devices the sending is measured, not
+**The hardware anchor.** On real devices the rate is measured, not
 postulated: γ = 1/(2·T₂), the repo's calibration chain (the γ rows of the
 [glossary](../GLOSSARY.md)), with the honest note that the code convention
 γ₀ = 0.05 is a convenient round number playing the same role as the
@@ -266,11 +265,11 @@ observable, the way an absolute tempo would.
 
 **The light** ([Gamma Is Light](../../hypotheses/GAMMA_IS_LIGHT.md), Tier 4):
 γ is illumination entering the cavity from outside; a mode's lifetime is set
-by how much of itself it exposes to the light. On transmons the reading turns
-literal and published (Tier 2): photon shot noise is a leading dephasing
-channel, the dominant one in the devices Sears et al. measured (PRB 86,
-2012), light in a physical microwave cavity. At that stance the two labels collapse into each other:
-the noise is light in the plainest sense available.
+by how much of itself it exposes to the light. For a transmon read through a
+physical microwave cavity the reading can turn literal, and that is published
+(Tier 2): photons let into the cavity dephase the qubit at the calculated rate
+(Sears et al., PRB 86, 2012). At that stance the two labels collapse into each other:
+the noise is the work of light in the plainest sense available.
 
 **The sending** ([On Who Watches Whom](../../reflections/ON_WHO_WATCHES_WHOM.md),
 [On the Sending End](../../reflections/ON_THE_SENDING_END.md)):
@@ -338,8 +337,8 @@ hardware or fights the channel; both steer it. Nobody steers static.
 
 ## The right label
 
-The sending. γ is not an eye on the chain but a source at the other end of
-it: light arriving, unconditional, unasked, at every site at once. What
+The sending. Read so, γ is not an eye on the chain but a source at the other
+end of it: light arriving, unconditional, unasked, at every site at once. What
 arrives separates the two faces of a coherence wherever they disagree and
 passes through wherever they agree, and the exact form of that is one held
 letter: the dephasing holds Z, prices −2γ per site of disagreement in Z,

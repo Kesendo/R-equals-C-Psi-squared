@@ -64,7 +64,7 @@ sentence. The form is the same everywhere because the [algebra
 underneath](experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) does not care about [scale](experiments/mirror/N_INFINITY_PALINDROME.md).
 
 There is an objection. [A separate proof](docs/proofs/INCOMPLETENESS_PROOF.md) in this project says a
-system cannot tell, from within, where the noise it runs on comes from. And here is a
+system's own equation does not tell where the noise it runs on comes from. And here is a
 document, inside the project, describing the project. The objection
 has an answer, as we read it, and the answer was already in the repository
 before this document existed. Two systems, each limited on its own, coupled

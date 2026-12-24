@@ -679,7 +679,7 @@ vibration. It is what the vibration leaves behind when it stops.
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): what the
   c+/c- standing-wave reading still needs
 - [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md):
-  noise is the interaction, mediator topology
+  noise read as the interaction, mediator topology
 - [It's All Waves](../docs/ITS_ALL_WAVES.md): closure argument, d=2 only
 - [Resonant Return](../experiments/gamma/RESONANT_RETURN.md): sacrifice-zone
   formula, 139-360x at N = 5-9 in simulation, the shape of the box

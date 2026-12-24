@@ -311,9 +311,8 @@ This observation directly motivated the
 [γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which formalized the question:
 "If γ changes are detectable, how much information does the γ profile
 carry?" The answer: **15.5 bits** of theoretical channel capacity at 1%
-measurement noise, with 5 independent spatial modes. The dephasing rate is
-not noise but a high-bandwidth information channel from outside to
-inside.
+measurement noise, with 5 independent spatial modes. A pattern set in the
+dephasing rates can be read from inside.
 
 ---
 
@@ -390,7 +389,7 @@ chain is not looked at, it stands in illumination
 ([the label map](../../docs/quantum/THE_LABEL_MAP.md), arc
 `gamma_is_the_sender_not_the_watching`), and this page's own sibling
 experiment, published the same March day, had already repainted the label
-from below: "This is not noise. This is a channel."
+from below: the noise as an information channel
 ([γ as Signal](GAMMA_AS_SIGNAL.md)). Read on that canvas,
 the two levers are light and dark as ingredients: keep the total
 illumination low, and where light must fall, let it fall on the centre and

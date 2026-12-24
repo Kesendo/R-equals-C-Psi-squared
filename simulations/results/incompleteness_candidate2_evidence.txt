@@ -122,9 +122,9 @@ WHAT THIS ESTABLISHES ABOUT CANDIDATE 2
   exact palindrome at the centre F137 predicts, in every mechanism tested.
 
   There is also a reason no experiment of this shape could have answered it:
-  the "internal" source is modelled as a Lindblad jump, and a Lindblad
-  dissipator IS a coupling to an external Markovian bath. The model assumes
-  the externality it was meant to test.
+  the "internal" source is modelled as a Lindblad jump, and a jump says how
+  fast the third qubit decays, not why. The generator is the same whether
+  something outside makes it decay or its own laws do.
 
 WHAT STANDS IN ITS PLACE
   The trace identity of Section 6, which is exact and needs no candidates: a

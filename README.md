@@ -118,7 +118,7 @@ The quantum version:
 The absorption rate of any eigenmode equals twice the dephasing rate (γ)
 times the mode's mean light content (⟨n_XY⟩): how many X and Y Pauli
 letters the mode carries on average, from 0 to N, the oscillating quantum
-components that interact with the external illumination. The letters
+components that interact with the illumination. The letters
 that do not oscillate ({I, Z}, the "lens") are invisible to the dephasing;
 the letters that oscillate ({X, Y}, the "light") absorb and fade. The
 Hamiltonian mixes the letters, so what survives forever is a mode with no
@@ -150,7 +150,7 @@ Z-dephasing at rate γ per site:
 
 ```
     qubit ── qubit ── qubit ── ...       Heisenberg coupling J
-       γ        γ        γ               Z-dephasing (illumination from outside)
+       γ        γ        γ               Z-dephasing (the illumination)
 ```
 
 The conjugation operator Π acts per site on Pauli indices and satisfies
@@ -293,17 +293,21 @@ family of approaches sharing the carrier 4γ.
 
 ---
 
-## 5. Gamma is light, and the qubit sits in a cavity
+## 5. Gamma as light, and a qubit read through a cavity
 
-IBM's transmon qubits sit inside physical microwave resonators, and one
-of their known dephasing channels is photon shot noise: photons
-entering the cavity from outside. We did not know this when we built the framework. We
+IBM's transmon qubits are read out through physical microwave
+resonators, and one known dephasing channel of such qubits is photon
+shot noise: photons entering the resonator from outside. We did not
+know this when we built the framework. We
 discovered the cavity structure from eigenvalue mathematics alone. The
-fact that the hardware is literally a qubit inside a cavity being
-dephased, in part, by photons is not a confirmation we designed. It is, as we read it, what the
-mathematics was describing all along.
+fact that the hardware is literally a qubit coupled to a cavity, where
+photons can do the dephasing, is not a confirmation we designed. It is, as we read it, what the
+mathematics was describing all along, though not in the same place: there
+the cavity is the whole chain, on the chip it is a resonator beside each
+qubit. How much of the dephasing is the work of photons on the chips we
+flew, we have not measured.
 
-The live record is the **Confirmations registry**: twenty-four hardware
+What we did measure is in the **Confirmations registry**: twenty-four hardware
 entries, each with its run, predicted versus measured values, and a
 pointer to its data, most of it archived in `data/`. Not every entry is
 a confirmation: some record a miss, an observation or a reading that

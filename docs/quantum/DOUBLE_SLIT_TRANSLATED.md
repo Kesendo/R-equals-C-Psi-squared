@@ -291,9 +291,9 @@ conditioned on a record that was kept instead of spent.
 **What arrives at the slit is literally light.** Feynman's gedanken
 detector is a lamp. This repository's Tier 4 reading
 ([Gamma Is Light](../../hypotheses/GAMMA_IS_LIGHT.md)) says γ is
-illumination entering from outside, and on IBM transmons the reading turns
-literal and published: a dominant dephasing channel there is photon shot
-noise, light in a physical microwave cavity (Sears et al., PRB 86, 2012, via
+illumination entering from outside, and for a transmon read through a physical
+microwave cavity the reading can turn literal, and that is published: photons
+let into the cavity dephase the qubit (Sears et al., PRB 86, 2012, via
 [Dephasing Translated](DEPHASING_TRANSLATED.md) §5). At the double slit
 the collapse of labels runs the other way around, and lands in the same
 place: the thing you would shine on the electron to see its route is the
