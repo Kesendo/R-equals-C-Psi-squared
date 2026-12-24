@@ -41,7 +41,7 @@ SECTION 2 -- what the neighbours actually lose
   C    thermal bath           1.000000   0.374586     0.500000     0.110308
   D    X+Y dephasing          1.000000   0.334815     0.500000     0.017248
   [PASS] 3a  A, C, D lose more than half their purity   drops: A=0.528891, C=0.625414, D=0.665185
-  [PASS] 3b  B is a near-identity channel               drop = 0.003007, so it can carry no weight either way
+  [PASS] 3b  B leaves the purity nearly untouched       drop = 0.003007, so it can carry no weight either way
 
 SECTION 3 -- leg 3's instrument: a forced centre, searched
 ------------------------------------------------------------------------------

@@ -6,8 +6,10 @@ Full single-qubit state tomography from IBM Torino (ibm_torino),
 measured on February 9, 2026. Contains complete density matrices
 (real and imaginary parts) at 25 time points for Qubit 52.
 
-This data was used for the CΨ = 1/4 crossing validation (1.9% deviation)
-and for the dual-perspective analysis in [Both Sides Visible](../../docs/BOTH_SIDES_VISIBLE.md).
+This data carries the CΨ = 1/4 crossing of
+[IBM Quantum Tomography](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)
+(t* = 114.7 us, 9.7% above the generalized prediction) and the two halves
+of one density matrix in [Both Sides Visible](../../docs/BOTH_SIDES_VISIBLE.md).
 
 ## Files
 
@@ -22,8 +24,9 @@ and for the dual-perspective analysis in [Both Sides Visible](../../docs/BOTH_SI
 |-----------|-------|
 | Backend | ibm_torino (Heron r1, 133 qubits) |
 | Qubit | 52 |
-| T1 | 221.2 us |
-| T2 | 298.2 us |
+| T1 (calibration) | 221.2 us |
+| T2 (calibration, Hahn echo) | 298.2 us |
+| T2* (free decay, fitted on this record) | 110.1 us |
 | Shots | 8192 per circuit |
 | Delay points | 25 (0 to 894.7 us) |
 | Tomography | 3 measurement bases (X, Y, Z) |
@@ -48,9 +51,9 @@ and for the dual-perspective analysis in [Both Sides Visible](../../docs/BOTH_SI
 }
 ```
 
-Each density matrix is 2x2 complex. The diagonal elements are populations
-(our side). The off-diagonal elements are coherences (the Pi side).
-Both are measured simultaneously in the same experiment.
+Each density matrix is 2x2 complex. The diagonal elements are the
+populations, read from the Z circuit of that delay. The off-diagonal
+elements are the coherences, read from its X and Y circuits.
 
 ## How this data was collected
 
@@ -64,12 +67,14 @@ Standard single-qubit state tomography on IBM Quantum Platform:
 No API keys or credentials are needed to read this data.
 To collect new data, an IBM Quantum account is required.
 
-## Dual-perspective analysis
+## The two halves
 
-Applying the Pi conjugation operator to each measured density matrix
-reveals that the Pi-side CΨ remains above 1/4 for approximately 6x
-longer than our-side CΨ. See [Both Sides Visible](../../docs/BOTH_SIDES_VISIBLE.md)
-for the full analysis.
+The mirror operator Pi exchanges populations and coherences. On this
+record the coherences fade with T2* = 110 us, while the populations keep
+their sum and relax with T1 = 241 us (fitted). What Pi makes of a density
+matrix is in general no density matrix, so it has no CΨ of its own
+([F35](../../docs/ANALYTICAL_FORMULAS.md#f35)).
+See [Both Sides Visible](../../docs/BOTH_SIDES_VISIBLE.md).
 
 ## Source
 

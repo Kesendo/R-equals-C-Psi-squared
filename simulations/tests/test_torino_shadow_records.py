@@ -6,8 +6,15 @@ Q80 and Q102 with its simulator null (data/ibm_shadow_march2026/), and the Ramse
 experiments/hardware/FIXED_POINT_SHADOW.md and experiments/hardware/RESIDUAL_ANALYSIS.md rest on; the two-fits ratio, the
 bi-exponential slow tail and the early rotation of experiments/hardware/IBM_ABSORPTION_THEOREM.md; the crossing
 entry's t*, 9.1%, CPsi(0) and late purity and the absorption entry's 1.03 and 2.8% in the two Torino registry
-entries; the figure readings visualizations/README.md gives for the two crossing figures; and the lines of
-simulations/results/cockpit_validation.txt.
+entries; the figure readings visualizations/README.md gives for the two crossing figures; the lines of
+simulations/results/cockpit_validation.txt; the table of docs/BOTH_SIDES_VISIBLE.md with F35, the image of
+one qubit under the mirror, whose identities are checked in exact arithmetic; that page's diaries and counts
+against the calibration history (data/ibm_history/ibm_torino_history.csv), with that file's README; the three-model table of
+experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md, which scores the normalized purity, with F24's two comparisons;
+the counts that page and experiments/hardware/IBM_HARDWARE_SYNTHESIS.md take from the same history, with the
+latter's Run 3 table, how the crossing is read off those eight samples, and its tables of the chain run of March 24
+(data/ibm_sacrifice_zone_march2026/), the shot noise of those tables, and what a perfect start does to the 1.9%;
+and what hypotheses/RESONANCE_NOT_CHANNEL.md says of the impedance and of the chain run.
 
 How a value is compared, and why:
   * An exact identity is compared exactly: the stored axis delay_over_T2 = t/T2_echo, Psi = 2|rho01| and
@@ -18,7 +25,7 @@ How a value is compared, and why:
   * A Monte Carlo value is compared with its own standard error: the cited value must lie within four
     standard errors of the estimate, plus half a unit of the cited value's last digit.
 
-No producer is imported. The cockpit producer runs in a subprocess with its output redirected to a
+No producer is imported; the framework is, for its letter rule of the mirror alone. The cockpit producer runs in a subprocess with its output redirected to a
 scratch file; that output must equal the committed results file, line endings normalized (Python writes
 the platform's, git checks out the configured ones).
 
@@ -27,8 +34,10 @@ Run with explicit paths only (python -m pytest simulations/tests/test_torino_sha
 from __future__ import annotations
 
 import copy
+import csv
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -37,9 +46,15 @@ import numpy as np
 import pytest
 import sympy as sp
 from scipy import stats
+from scipy.integrate import quad
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, curve_fit, least_squares, minimize, minimize_scalar
 
 ROOT = Path(os.environ.get("RCPSI_REPO_ROOT") or Path(__file__).resolve().parents[2])
+sys.path.insert(0, str(ROOT / "simulations"))
+from framework.pauli import PAULI_LABELS  # noqa: E402
+from framework.symmetry import pi_action  # noqa: E402
+
 Q52_JSON = "data/ibm_tomography_feb2026/tomography_ibm_torino_20260209_131521.json"
 FIXTURE_JSON = "data/ibm_tomography_feb2026/simulator_test_20260209_125106.json"
 MARCH_JSON = "data/ibm_shadow_march2026/shadow_hardware_combined_20260309_181852.json"
@@ -47,6 +62,9 @@ MARCH_SIM_JSON = "data/ibm_shadow_march2026/shadow_simulate_20260309_181709.json
 RAMSEY_MAR12 = "data/ibm_run3_march2026/ramsey_march12_20260312.json"
 RAMSEY_MAR18 = "data/ibm_run3_march2026/ramsey_sameday_20260318.json"
 RUN3_JSON = "data/ibm_run3_march2026/palindrome_ibm_torino_20260318_191348.json"
+HISTORY_CSV = "data/ibm_history/ibm_torino_history.csv"
+CHAIN_RUN = "data/ibm_sacrifice_zone_march2026/sacrifice_zone_hw_{}.json"
+R_STAR = 0.21275477982200533  # the threshold of test_truth_gates.py
 SHOT_SIGMA = 1.0 / (2.0 * np.sqrt(8192))  # shot noise of one component of rho01 near zero
 Q52_LATE_MEAN = 0.0185  # the 15-sample late mean at t/T2_echo >= 1.25, as the pages quote it
 
@@ -513,9 +531,14 @@ def test_q52_crossing_compares_one_t2star_on_both_sides(q52):
         rows[label] = (f"{T2s / q52.T1:.3f}", f"{predicted:.3f}", f"{t_star / T2s:.3f}", f"{100 * (t_star / T2s / predicted - 1):.1f}")
     assert rows["registry"] == ("0.500", "0.950", "1.036", "9.1")
     assert rows["all samples"] == ("0.498", "0.949", "1.041", "9.7")
-    # r = 0.456 would need T2* = 100.9 us, a different T2* than the measured ratio uses
-    assert f"{0.456 * q52.T1:.1f}" == "100.9"
-    assert f"{generalized_crossing(0.456 * q52.T1, q52.T1):.3f}" == "0.936"
+    # the summary panel of the older figure takes the same T2* over the relaxation time fitted to the populations
+    fitted_T1 = 1 / curve_fit(lambda tt, req, d, a: req + d * np.exp(-a * tt), q52.t, q52.Z,
+                              p0=[0.7, -0.7, 1 / q52.T1], maxfev=5000)[0][2]
+    predicted = generalized_crossing(fit_all, fitted_T1)
+    panel = (f"{fit_all / fitted_T1:.3f}", f"{predicted:.3f}", f"{100 * (t_star / fit_all / predicted - 1):.1f}")
+    assert panel == ("0.456", "0.936", "11.3")
+    page = " ".join((ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8").split())
+    assert f"uses the fitted T\u2081 = {fitted_T1:.0f} \u03bcs (r = {panel[0]}, {panel[1]}, a miss of {panel[2]}%)" in page
 
 
 def test_q52_slow_tail_registry_crossing_numbers_and_figure_readings(q52):
@@ -769,7 +792,868 @@ def test_cockpit_producer_reproduces_its_committed_output(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == ["cockpit_validation.txt"]
 
 
+# ------------------------------------------------------------------------- one qubit in the mirror (F35)
+LETTERS = {"I": sp.eye(2), "X": sp.Matrix([[0, 1], [1, 0]]), "Y": sp.Matrix([[0, -sp.I], [sp.I, 0]]), "Z": sp.diag(1, -1)}
+BLOCH = sp.symbols("x y z", real=True)
+
+
+def mirror_image(rho, rule):
+    """rho read letter by letter, every letter sent where the rule sends it: ((bit_a, bit_b), phase)."""
+    image = sp.zeros(2)
+    for letter, matrix in LETTERS.items():
+        target, phase = rule(letter)
+        image += (matrix * rho).trace() / 2 * sp.nsimplify(phase) * LETTERS[PAULI_LABELS[target]]
+    return image.expand()
+
+
+def bloch_state():
+    x, y, z = BLOCH
+    return (LETTERS["I"] + x * LETTERS["X"] + y * LETTERS["Y"] + z * LETTERS["Z"]) / 2
+
+
+def f35_lines(rule) -> dict[str, bool]:
+    """The lines of F35 as the entry prints them, and whether each holds in x, y and z for this letter rule."""
+    x, y, z = BLOCH
+    rho = bloch_state()
+    m = mirror_image(rho, rule)
+    letters = (x * LETTERS["I"] + LETTERS["X"] + sp.I * y * LETTERS["Z"] + sp.I * z * LETTERS["Y"]) / 2
+    residuals = {
+        "M = Pi(rho) = rho^T * X": m - rho.T * LETTERS["X"],
+        "= (x*I + X + i*y*Z + i*z*Y)/2": m - letters,
+        "M_01 = rho_00, M_10 = rho_11": sp.Matrix([m[0, 1] - rho[0, 0], m[1, 0] - rho[1, 1]]),
+        "|M_01| + |M_10| = 1": sp.Matrix([m[0, 1] + m[1, 0] - 1]),  # both are populations, so neither is negative
+        "M_00 = rho_10, M_11 = rho_01": sp.Matrix([m[0, 0] - rho[1, 0], m[1, 1] - rho[0, 1]]),
+        "Tr M = x": sp.Matrix([m.trace() - x]),
+        "Tr M^2 = 1 - C + x^2, C = Tr rho^2": sp.Matrix([(m * m).trace() - (1 - (rho * rho).trace() + x ** 2)]),
+    }
+    return {name: all(sp.expand(entry) == 0 for entry in residual) for name, residual in residuals.items()}
+
+
+def f35_failures(rule) -> list[str]:
+    return [name for name, holds in f35_lines(rule).items() if not holds]
+
+
+def registry_entry(number: int) -> str:
+    text = (ROOT / "docs/ANALYTICAL_FORMULAS.md").read_text(encoding="utf-8")
+    return " ".join(text.split(f'<a id="f{number}"></a>')[1].split("\n---")[0].split("\n### ")[1].split())
+
+
+def free_qubit(t, T1, T2, excited=0.5, coherence=0.5):
+    """(2C - 1, CPsi) of a free qubit that relaxes to a cold |0>: the model of the tomography page, of F24 and of R*."""
+    z, psi = 1.0 - 2.0 * excited * np.exp(-t / T1), 2.0 * coherence * np.exp(-t / T2)
+    purity = (1.0 + z * z + psi * psi) / 2.0
+    return 2.0 * purity - 1.0, purity * psi
+
+
+def quarter(t, values) -> float:
+    """First passage of 1/4 from above on a sampled curve, linear between the samples."""
+    i = next(i for i in range(1, len(t)) if values[i - 1] >= 0.25 > values[i])
+    return t[i - 1] + (values[i - 1] - 0.25) / (values[i - 1] - values[i]) * (t[i] - t[i - 1])
+
+
+def climb(t, values) -> float:
+    """First passage of 1/4 from below on a sampled curve, linear between the samples."""
+    i = next(i for i in range(1, len(t)) if values[i - 1] < 0.25 <= values[i])
+    return t[i - 1] + (0.25 - values[i - 1]) / (values[i] - values[i - 1]) * (t[i] - t[i - 1])
+
+
+def other_readings(t, values) -> tuple[float, float]:
+    """The first passage of 1/4 from above on a cubic spline through all samples, and on a line in the logarithm."""
+    i, spline = next(i for i in range(1, len(t)) if values[i - 1] >= 0.25 > values[i]), CubicSpline(t, values)
+    share = np.log(values[i - 1] / 0.25) / np.log(values[i - 1] / values[i])
+    return brentq(lambda s: spline(s) - 0.25, t[i - 1], t[i]), t[i - 1] + share * (t[i] - t[i - 1])
+
+
+def passages(record: dict, T1: float, T2: float) -> tuple[float, float, float]:
+    """(first measured CPsi, passage of 1/4 from the first state as measured, that of the perfect curve scaled to the first CPsi)."""
+    first, rho = record["analysis"][0]["cpsi_measured"], record["raw_tomography"][0]
+    start = rho["density_matrix_real"][1][1], np.hypot(rho["density_matrix_real"][0][1], rho["density_matrix_imag"][0][1])
+    fine = np.arange(0.0, 300.0, 0.002)
+    return (first, quarter(fine, free_qubit(fine, T1, T2, *start)[1]), quarter(fine, first * free_qubit(fine, T1, T2)[1]))
+
+
+def table_mismatches(page: str, record) -> tuple[int, list]:
+    """(rows of the page's table, those whose digits are not the record's at that delay)."""
+    rows = re.findall(r"^\| (\d+) \| (0\.\d{3}) / (0\.\d{3}) \| (0\.\d{3}) \| (0\.\d{3}) \|$", page, re.M)
+    measured = {}
+    for raw, derived in zip(record.record["raw_tomography"], record.record["analysis"]):
+        diagonal = raw["density_matrix_real"]
+        values = (diagonal[0][0], diagonal[1][1], derived["psi_measured"], derived["cpsi_measured"])
+        measured[f"{raw['delay_us']:.0f}"] = tuple(f"{v:.3f}" for v in values)
+    return len(rows), [row for row in rows if row[1:] != measured.get(row[0])]
+
+
+def history_sides() -> dict[int, str]:
+    """One letter per day and qubit: X where that day's r = T2/(2 T1) lies below R*, a dot where it does not."""
+    sides: dict[int, str] = {}
+    with open(ROOT / HISTORY_CSV, encoding="utf-8", newline="") as handle:
+        for row in sorted(csv.DictReader(handle), key=lambda r: r["date"]):
+            below = float(row["T2_us"]) / (2.0 * float(row["T1_us"])) < R_STAR
+            sides[int(row["qubit"])] = sides.get(int(row["qubit"]), "") + ("X" if below else ".")
+    return sides
+
+
+def diary_mismatches(page: str, sides: dict[int, str]) -> tuple[int, list]:
+    """(weeks printed in the page's two diaries, those that are not the history's or not each other's complement)."""
+    week = r"^([X.]+)\s+week (\d+)"
+    ours = re.findall(week, page.split("Our side:")[1].split("```")[0], re.M)
+    theirs = re.findall(week, page.split("The other side (exact complement):")[1].split("```")[0], re.M)
+    rows = [(98, number, left, right) for (left, number), (right, _) in zip(ours, theirs, strict=True)]
+    rows += [(72, *row) for row in re.findall(r"^week (\d+):\s+([X.]+)\s*\|\s*([X.]+)", page, re.M)]
+    return len(rows), [(qubit, int(number)) for qubit, number, left, right in rows
+                       if left != sides[qubit][7 * (int(number) - 1):7 * int(number)]
+                       or right != left.translate(str.maketrans("X.", ".X"))]
+
+
+def side_changes(days: str) -> int:
+    return sum(a != b for a, b in zip(days, days[1:]))
+
+
+def history_columns() -> dict[str, np.ndarray]:
+    with open(ROOT / HISTORY_CSV, encoding="utf-8", newline="") as handle:
+        rows = sorted(csv.DictReader(handle), key=lambda r: r["date"])
+    columns = {name: np.array([float(row[name]) for row in rows]) for name in ("qubit", "T1_us", "T2_us", "cpsi_min")}
+    return {**columns, "below": np.array([row["crosses_quarter"] == "True" for row in rows])}
+
+
+def crossers_beside_the_others(history: dict, groups: list) -> list[str]:
+    """The mean T2 and T1 of the qubits that cross on most days, beside those of all other qubits."""
+    others = groups[1] + groups[2]
+    T2, T1 = ([np.mean([history[name][history["qubit"] == q].mean() for q in group]) for group in (groups[0], others)] for name in ("T2_us", "T1_us"))
+    return [f"T2 is low, a mean of {T2[0]:.0f} us against {T2[1]:.0f} for the other {len(others)} qubits; T1 is much like theirs, "
+            f"{T1[0]:.0f} us against {T1[1]:.0f}."]
+
+
+def repeated_days() -> tuple[int, list[str]]:
+    """(days of the history, those on which every qubit has the T1 and T2 of the day before)."""
+    values: dict[str, dict] = {}
+    with open(ROOT / HISTORY_CSV, encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            values.setdefault(row["date"], {})[row["qubit"]] = (row["T1_us"], row["T2_us"])
+    days = sorted(values)
+    return len(days), [day for before, day in zip(days, days[1:]) if values[before] == values[day]]
+
+
+def pair_information(counts: dict, a: int, b: int) -> float:
+    """Mutual information in bits of two of the chain's qubits in one basis; qubit 0 is the last letter of the key."""
+    joint = np.zeros((2, 2))
+    for key, shots in counts.items():
+        joint[int(key[-1 - a]), int(key[-1 - b])] += shots
+    joint /= joint.sum()
+    apart = np.outer(joint.sum(1), joint.sum(0))
+    return float((joint[joint > 0] * np.log2(joint[joint > 0] / apart[joint > 0])).sum())
+
+
+def chain_run(name: str) -> tuple[np.ndarray, np.ndarray, set]:
+    """(stored neighbour MI, largest MI over the nine bases of every pair, shots per circuit), one row per time."""
+    run = load(CHAIN_RUN.format(name))
+    neighbours = np.array([[row[f"({k},{k + 1})"] for k in range(4)] for row in run["results"]["pair_mi"]])
+    counts, times = run["raw_counts"], len(neighbours)
+    every = np.array([[max(pair_information(c, a, b) for c in counts[9 * i:9 * i + 9]) for a, b in PAIRS] for i in range(times)])
+    assert len(counts) == 9 * times
+    return neighbours, every, {sum(c.values()) for c in counts}
+
+
+PAIRS = [(a, b) for a in range(5) for b in range(a + 1, 5)]
+WORDS = np.array([[1 - 2 * (word >> qubit & 1) for qubit in range(5)] for word in range(32)])  # qubit 0 is the last letter of a key
+LETTER = np.array([[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]])
+
+
+def shares(name: str) -> np.ndarray:
+    """Share of every outcome, [time, setting, word]; the setting is (letter of the even qubits, letter of the odd ones)."""
+    counts = np.zeros((45, 32))
+    for circuit, row in zip(load(CHAIN_RUN.format(name))["raw_counts"], counts):
+        for key, shots in circuit.items():
+            row[int(key, 2)] += shots
+    return (counts / counts.sum(1, keepdims=True)).reshape(5, 9, 32)
+
+
+def rebuilt_information(share: np.ndarray) -> np.ndarray:
+    """Mutual information in bits of the four neighbour pairs, from two-qubit states rebuilt out of the nine settings."""
+    def entropy(rho):
+        weight = np.clip(np.linalg.eigvalsh(rho), 1e-15, None)
+        weight = weight / weight.sum(-1, keepdims=True)
+        return -(weight * np.log2(weight)).sum(-1)
+    shape, one, pairs = share.shape[:-2], np.eye(2), []
+    single = np.einsum("...sw,wq->...sq", share, WORDS).reshape(shape + (3, 3, 5))
+    even, odd = single.mean(-2), single.mean(-3)
+    for k in range(4):
+        both = np.einsum("...sw,w->...s", share, WORDS[:, k] * WORDS[:, k + 1]).reshape(shape + (3, 3))
+        left, right, both = (even, odd, both) if k % 2 == 0 else (odd, even, np.swapaxes(both, -1, -2))
+        a, b = (np.einsum("...i,iab->...ab", v, LETTER) for v in (left[..., k], right[..., k + 1]))
+        rho = (np.eye(4) + sum(m.reshape(shape + (4, 4)) for m in (
+            np.einsum("...ab,cd->...acbd", a, one), np.einsum("ab,...cd->...acbd", one, b),
+            np.einsum("...ij,iab,jcd->...acbd", both, LETTER, LETTER)))) / 4.0
+        pairs.append(np.maximum(0.0, entropy((one + a) / 2) + entropy((one + b) / 2) - entropy(rho)))
+    return np.stack(pairs, -1)
+
+
+def edge_over_inside(information: np.ndarray) -> np.ndarray:
+    """Mean fitted rate of the pairs (0,1) and (3,4) over that of (1,2) and (2,3), A exp(-gamma t) by least squares, no offset."""
+    rate = np.arange(-1.0, 4.0, 0.001)
+    curve = np.exp(-rate[:, None] * np.arange(1.0, 6.0))
+    gain = np.einsum("...tp,gt->...pg", information, curve) ** 2 / (curve ** 2).sum(1)  # what the best amplitude explains at each rate
+    best = rate[gain.argmax(-1)]
+    return (best[..., 0] + best[..., 3]) / (best[..., 1] + best[..., 2])
+
+
+def larger_steps(qubit: int) -> tuple[int, int]:
+    """(changes of side at which ln T1 moved further than ln T2, all changes of side) of one qubit."""
+    history = history_columns()
+    T1, T2 = (np.log(history[name][history["qubit"] == qubit]) for name in ("T1_us", "T2_us"))
+    changes = np.flatnonzero(np.diff((T2 - T1 < np.log(2 * R_STAR)).astype(int)))
+    return int((np.abs(np.diff(T1)) > np.abs(np.diff(T2)))[changes].sum()), len(changes)
+
+
+def lowest_purity(T1, T2):
+    """The first minimum of 2C - 1 on every record's curve, by bisection of its slope."""
+    early, late = np.zeros_like(T1), np.maximum(T1, T2)
+
+    def falling(t):
+        return (1.0 - np.exp(-t / T1)) * np.exp(-t / T1) / T1 < np.exp(-2.0 * t / T2) / T2
+
+    while falling(late).any():
+        late = np.where(falling(late), 1.3 * late, late)
+    for _ in range(80):
+        middle = (early + late) / 2.0
+        down = falling(middle)
+        early, late = np.where(down, middle, early), np.where(down, late, middle)
+    return free_qubit(late, T1, T2)[0]
+
+
+def band_mismatches(page: str, r, below) -> tuple[int, list]:
+    """(rows of the synthesis page's table over r, those whose two counts are not the history's)."""
+    rows = re.findall(r"^\| (?:(\d\.\d+) - (\d\.\d+)|above (\d\.\d+)) \| ([\d,]+) \| ([\d,]+) \|", page, re.M)
+    wrong = []
+    for start, end, above, dips, others in rows:
+        band = (r >= float(start or above)) & (r < float(end or "inf"))
+        if (f"{(band & below).sum():,}", f"{(band & ~below).sum():,}") != (dips, others):
+            wrong.append(start or above)
+    return len(rows), wrong
+
+
+def test_f35_the_image_of_one_qubit(q52):
+    entry = registry_entry(35)
+    for line, holds in f35_lines(pi_action).items():
+        assert holds and line in entry, line
+    x, y, z = BLOCH
+    # trace 1 needs x = 1, and a qubit state with x = 1 is |+>, which is its own image
+    plus = (LETTERS["I"] + LETTERS["X"]) / 2
+    assert mirror_image(plus, pi_action) == plus
+    # with coherences the number reads their direction: |+i> starts at 0, |+> at 1
+    turned = [mirror_image((LETTERS["I"] + LETTERS[letter]) / 2, pi_action) for letter in "XY"]
+    assert [(m * m).trace() for m in turned] == [1, 0]
+    # without coherences the image's number is 2 rho_00 rho_11, and it is 1/4 at |z| = 1/sqrt(2)
+    rho = bloch_state().subs({x: 0, y: 0})
+    bare = mirror_image(rho, pi_action)
+    number = sp.expand((bare * bare).trace() * (bare[0, 1] + bare[1, 0]))
+    assert sp.expand(number - 2 * rho[0, 0] * rho[1, 1]) == 0
+    assert set(sp.solve(number - sp.Rational(1, 4), z)) == {1 / sp.sqrt(2), -1 / sp.sqrt(2)}
+    # from z = 0 towards z_inf the exponential gets there at the time F35 prints
+    T1, z_inf = sp.symbols("T1 z_inf", positive=True)
+    passage = T1 * sp.log(z_inf / (z_inf - 1 / sp.sqrt(2)))
+    assert sp.simplify(z_inf * (1 - sp.exp(-passage / T1)) - 1 / sp.sqrt(2)) == 0
+    assert sp.radsimp(sp.exp(passage.subs(z_inf, 1) / T1)) == 2 + sp.sqrt(2)
+    # the record's readings, as F35 prints them
+    (z_end, relaxation, _), covariance = curve_fit(
+        lambda t, end, T, start: end + (start - end) * np.exp(-t / T), q52.t, q52.Z, p0=[0.7, 240.0, 0.0])
+    end_error, relaxation_error = np.sqrt(np.diag(covariance))[:2]
+    free_decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), q52.t, q52.a, p0=[0.5, 100.0])[0][1]
+    for printed in (f"z climbs to {q52.Z[-1]:.3f} at the last sample, {q52.t[-1]:.0f} \u03bcs",
+                    f"= {z_end:.3f} \u00b1 {end_error:.3f} with T\u2081 = {relaxation:.0f} \u00b1 {relaxation_error:.0f} \u03bcs",
+                    f"\u00bc at {float(q52.record['crossing_us']):.1f} \u03bcs with T\u2082* = {free_decay:.1f} \u03bcs",
+                    f"T\u2081\u00b7ln(2 + \u221a2) = {float(sp.log(2 + sp.sqrt(2))):.3f}\u00b7T\u2081",
+                    "t = T1 * ln( |z_inf| / (|z_inf| - 1/sqrt(2)) ), never if |z_inf| <= 1/sqrt(2)."):
+        assert printed in entry, printed
+    # the fit does not decide whether z passes 1/sqrt(2)
+    assert abs(z_end - 2 ** -0.5) < end_error
+
+
+def test_both_sides_visible_prints_the_record(q52):
+    page = (ROOT / "docs/BOTH_SIDES_VISIBLE.md").read_text(encoding="utf-8")
+    assert table_mismatches(page, q52) == (11, [])
+    prose = " ".join(page.split())
+    # what is left of the coherences: below a tenth of the start from the named delay on, and not one delay before it
+    psi = 2.0 * q52.a
+    first = int(np.flatnonzero(psi >= psi[0] / 10)[-1]) + 1
+    assert f"From {q52.t[first]:.0f} \u03bcs on, less than a tenth of them is left." in prose
+    # the calibration of that day says no dip, the measured state dips
+    r = q52.T2e / (2.0 * q52.T1)
+    normalized = [2.0 * derived["C_measured"] - 1.0 for derived in q52.record["analysis"]]
+    low = int(np.argmin(normalized))
+    assert r > R_STAR and normalized[low] < 0.25
+    assert f"gives a . (r = {r:.2f})" in prose and f"does dip, to {normalized[low]:.2f} at {q52.t[low]:.0f} \u03bcs." in prose
+
+
+def test_both_sides_visible_counts_the_history():
+    page = (ROOT / "docs/BOTH_SIDES_VISIBLE.md").read_text(encoding="utf-8")
+    sides = history_sides()
+    assert diary_mismatches(page, sides) == (52, [])
+    share = {qubit: days.count("X") / len(days) for qubit, days in sides.items()}
+    changing = [qubit for qubit in share if 0.05 < share[qubit] < 0.95]
+    nearest = sorted(changing, key=lambda qubit: abs(share[qubit] - 0.5))[:5]
+    listed = re.findall(r"^\| Q(\d+) \| (\d+\.\d)% \|", page, re.M)
+    assert {(int(q), printed) for q, printed in listed} == {(q, f"{100 * share[q]:.1f}") for q in nearest}
+    days = len(sides[98])
+    prose = " ".join(page.split())
+    # what moves r across R* on the two qubits of the diaries: the larger step of ln r is T1's on most of the changes
+    steps = [larger_steps(qubit) for qubit in (98, 72)]
+    assert steps == [(41, 53), (53, 58)] and "on the two qubits below mostly those of T1" in prose
+    # n X days and m others in random order change sides 2nm/(n + m) times on average; every one of the sixteen stays below that
+    by_chance = {q: 2 * sides[q].count("X") * sides[q].count(".") / days for q in changing}
+    most = max(changing, key=lambda q: side_changes(sides[q]))
+    assert all(side_changes(sides[q]) < by_chance[q] for q in changing)
+    assert "All sixteen change sides less often than the same days in random order would" in prose and len(changing) == 16
+    for printed in (f"This is {sum(map(len, sides.values())):,} calibration records from {len(sides)} qubits",
+                    f"{len(changing)} qubits on IBM Torino have an X on between 5% and 95% of the days. The five nearest to half and half:",
+                    f'The first part says: "{len(changing)} qubits on IBM Torino have an X on between 5% and 95% of the days. ...',
+                    f"Q{most}, which does it most often, {side_changes(sides[most])} times against about {by_chance[most]:.0f}.",
+                    f"the same number of X days, {sides[98].count('X')} and {sides[105].count('X')} of {days}, "
+                    f"but Q98 changed sides {side_changes(sides[98])} times and Q105 only {side_changes(sides[105])}."):
+        assert printed in prose, printed
+
+
+def model_table_mismatches(page: str, record) -> tuple[int, list]:
+    """(rows of the three-model table, those whose printed error is not the one of 2C - 1 for the printed times)."""
+    rows = re.findall(r"^\| (\d)\. [^|]*\| ([\d.]+) \u03bcs[^|]*\| ([\d.]+) \u03bcs[^|]*\| ([^|]*) \| (0\.\d{3}) \|", page, re.M)
+    start = record.record["raw_tomography"][0]["density_matrix_real"][1][1], record.a[0]
+    measured = np.array([2.0 * derived["C_measured"] - 1.0 for derived in record.record["analysis"]])
+    wrong = []
+    for number, T1, T2, initial, printed in rows:
+        model = free_qubit(record.t, float(T1), float(T2), *(start if "Measured" in initial else ()))[0]
+        if f"{np.abs(model - measured).mean():.3f}" != printed:
+            wrong.append(int(number))
+    return len(rows), wrong
+
+
+def test_the_three_models_are_scored_on_the_normalized_purity(q52):
+    page = (ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8")
+    assert model_table_mismatches(page, q52) == (3, [])
+    analysis = q52.record["analysis"]
+    product = np.array([derived["cpsi_measured"] for derived in analysis])
+    purity = np.array([2.0 * derived["C_measured"] - 1.0 for derived in analysis])
+    start = q52.record["raw_tomography"][0]["density_matrix_real"][1][1], q52.a[0]
+    fine = np.arange(0.0, 900.0, 0.01)
+    fit_purity, fit_product = free_qubit(fine, 598.5, 161.6, *start)
+    error = {name: np.abs(free_qubit(q52.t, *model)[1] - product).mean() for name, model in
+             {"calibration": (q52.T1, q52.T2e), "dephasing": (np.inf, q52.T2e), "fit": (598.5, 161.6, *start)}.items()}
+    lowest = free_qubit(fine, q52.T1, q52.T2e)[0].min()
+    crossing, near = float(q52.record["crossing_us"]), int(np.argmin(np.abs(q52.t - quarter(fine, fit_purity))))
+    prose = " ".join(page.split())
+    # how far Psi strays from its own exponential, and where most
+    amplitude, decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), q52.t, 2.0 * q52.a, p0=[1.0, 100.0])[0]
+    bend = 2.0 * q52.a - amplitude * np.exp(-q52.t / decay)
+    off = int(np.argmax(np.abs(bend)))
+    for printed in (f"2C(0) \u2212 1 = {purity[0]:.4f}",
+                    f"minimum of 2C \u2212 1 it predicts is {lowest:.3f}, nowhere near the observed {purity.min():.3f}",
+                    f"crosses 2C \u2212 1 = 0.25 at t = {quarter(fine, fit_purity):.0f} \u03bcs, where the nearest data point, "
+                    f"at {q52.t[near]:.0f} \u03bcs, shows 2C \u2212 1 = {purity[near]:.4f}",
+                    f"{quarter(fine, fit_purity):.0f} \u03bcs against {quarter(q52.t, purity):.0f}",
+                    f"passes 1/4 at {quarter(fine, fit_purity):.0f} \u03bcs, the record's at {quarter(q52.t, purity):.0f}",
+                    f"passes 1/4 at {quarter(fine, fit_product):.0f} \u03bcs, the record's at {crossing:.1f}",
+                    f"on the way back up the two are {climb(fine, fit_purity):.0f} and {climb(q52.t, purity):.0f} \u03bcs",
+                    f"climbs back over 0.25 at {climb(q52.t, purity):.0f} \u03bcs, the fitted curve at {climb(fine, fit_purity):.0f}.",
+                    f"at {q52.t[off]:.0f} \u03bcs \u03a8 lies {bend[off]:.2f} above the fitted one",
+                    f"its curve passes \u00bc at {quarter(fine, fit_product):.0f} \u03bcs, the record at {crossing:.1f}",
+                    f"(MAE = {error['calibration']:.3f})", f"(MAE = {error['dephasing']:.3f}, same echo T\u2082)",
+                    f"(its C\u00b7\u03a8 has MAE = {error['fit']:.3f})"):
+        assert printed in prose, printed
+    # F24 carries the same comparison: the equation with the free decay time, and the fit that was made for the purity
+    free_decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), q52.t, q52.a, p0=[0.5, 100.0])[0][1]
+    equation = free_decay * generalized_crossing(free_decay, q52.T1)
+    assert f"{quarter(fine, free_qubit(fine, q52.T1, free_decay)[1]):.1f}" == f"{equation:.1f}"
+    entry = registry_entry(24)
+    level, _, _ = curve_fit(lambda t, a, b, T: a + b * np.exp(-t / T), q52.t, q52.Z, p0=[0.7, -0.7, 200.0])[0]
+    for printed in (f"with T\u2082* = {free_decay:.1f} \u03bcs, fitted to the same {len(q52.t)} points, and the calibration's "
+                    f"T\u2081 = {q52.T1:.1f} \u03bcs",
+                    f"puts the crossing at {equation:.1f} \u03bcs; the record, read with a cubic spline, crosses at {crossing:.1f}, "
+                    f"{100 * (crossing / equation - 1):.1f}% later",
+                    f"Neither record relaxes to |0\u27e9 as the equation has it: \u27e8Z\u27e9 levels off near {level:.2f} and ",
+                    f"{quarter(fine, fit_purity):.0f} \u03bcs against {quarter(q52.t, purity):.0f}",
+                    f"the way back up, {climb(fine, fit_purity):.0f} \u03bcs against {climb(q52.t, purity):.0f}",
+                    f"crossing of C\u03a8 at {quarter(fine, fit_product):.0f} \u03bcs"):
+        assert printed in entry, printed
+
+
+def test_the_fit_of_the_third_model_and_what_makes_the_purity_dip(q52):
+    prose = " ".join((ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8").split())
+    start = q52.record["raw_tomography"][0]["density_matrix_real"][1][1], q52.a[0]
+    purity = np.array([2.0 * derived["C_measured"] - 1.0 for derived in q52.record["analysis"]])
+    # least squares is what the printed pair minimizes; the smallest mean absolute error lies at another pair
+    fit = least_squares(lambda p: free_qubit(q52.t, 100 * p[0], 100 * p[1], *start)[0] - purity, [4.0, 1.5]).x * 100
+    assert [f"{value:.1f}" for value in fit] == ["598.5", "161.6"] and "by least squares over all 25 tomography points" in prose
+    absolute = [np.abs(free_qubit(q52.t, *pair, *start)[0] - purity).mean() for pair in (fit, (583.4, 159.9))]
+    assert absolute[1] < absolute[0]
+    # on which side of R* the qubit lands with which pair of times
+    free_decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), q52.t, q52.a, p0=[0.5, 100.0])[0][1]
+    floor, relaxation, _ = curve_fit(lambda t, end, T, first: end + (first - end) * np.exp(-t / T), q52.t, q52.Z,
+                                     p0=[0.7, 240.0, 0.0])[0]
+    ratio = [T2 / (2.0 * T1) for T1, T2 in ((q52.T1, q52.T2e), (q52.T1, free_decay), fit)]
+    assert ratio[0] > R_STAR and ratio[1] > R_STAR > ratio[2]
+    # the population's floor is what takes the purity below 1/4
+    fine = np.arange(1.0, 900.0, 0.1)
+    lowest = [((end * (1 - np.exp(-fine / relaxation))) ** 2 + np.exp(-2 * fine / free_decay)).min() for end in (floor, 1.0)]
+    assert lowest[0] < 0.25 < lowest[1]
+    for printed in (f"gives r = {ratio[0]:.3f} on that day", f"the same T\u2081 gives {ratio[1]:.3f}, still above R\\*",
+                    f"falls below it with {ratio[2]:.3f}", f"stops at \u27e8Z\u27e9 = {floor:.3f} instead of 1",
+                    f"with that floor T\u2081 = {relaxation:.0f} and T\u2082* = {free_decay:.0f} \u03bcs give a minimum of "
+                    f"{lowest[0]:.2f}, without it {lowest[1]:.2f}"):
+        assert printed in prose, printed
+
+
+def test_the_shape_of_the_decay_and_the_late_samples(q52):
+    prose = " ".join((ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8").split())
+    free_decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), q52.t, q52.a, p0=[0.5, 100.0])[0][1]
+    bent, spread = curve_fit(lambda t, a, T, n: a * np.exp(-(t / T) ** n), q52.t, q52.a, p0=[0.47, 110.0, 1.2])
+    assert (f"T\u2082* {bent[1]:.0f} \u03bcs instead of {free_decay:.0f} with the exponent left free ({bent[2]:.2f} \u00b1 "
+            f"{np.sqrt(spread[2, 2]):.2f})") in prose
+    roadmap = " ".join((ROOT / "docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md").read_text(encoding="utf-8").split())
+    assert f"holds {q52.late.sum()} directional late-time samples, the last {(q52.x >= 1.25).sum()} of them 9.5 \u03c3 above a shot-noise null" in roadmap
+
+
+def test_run_3_beside_the_equation_and_on_the_synthesis_page():
+    run, ramsey = load(RUN3_JSON), load(RAMSEY_MAR18)["results"][0]
+    assert (run["qubit"]["qubit"], ramsey["qubit"], len(run["analysis"])) == (80, 80, 8)
+    free_decay, T1 = ramsey["T2star_us"], run["calibration_day_of"]["T1_us"]
+    delay = np.array([row["delay_us"] for row in run["analysis"]])
+    product = np.array([row["cpsi_measured"] for row in run["analysis"]])
+    predicted = free_decay * generalized_crossing(free_decay, T1)
+    # the crossing lies in a gap of 6.6 us, so the rule by which the gap is read moves it
+    crossing, (spline, logarithmic) = quarter(delay, product), other_readings(delay, product)
+    miss, late, early = (100 * (time / predicted - 1) for time in (crossing, spline, logarithmic))
+    before, after = delay[delay < crossing].max(), delay[delay > crossing].min()
+    # shot noise of the straight-line reading: the two samples' Bloch components, 8192 shots each
+    def noise_of_product(i):
+        rho = np.array(run["raw_tomography"][i]["density_matrix_real"]) + 1j * np.array(run["raw_tomography"][i]["density_matrix_imag"])
+        point = np.array([2.0 * rho[0, 1].real, -2.0 * rho[0, 1].imag, (rho[0, 0] - rho[1, 1]).real])
+        form = lambda v: 0.5 * (1.0 + v @ v) * np.hypot(v[0], v[1])
+        assert round(form(point), 6) == product[i]
+        slopes = [(form(point + step) - form(point - step)) / 2e-6 for step in 1e-6 * np.eye(3)]
+        return np.sqrt(sum(s * s * max(0.0, 1.0 - v * v) / run["shots"] for s, v in zip(slopes, point)))
+    gap = int(np.flatnonzero(delay == before)[0])
+    high, low = product[gap], product[gap + 1]
+    jitter = (after - before) / (high - low) ** 2 * np.hypot((0.25 - low) * noise_of_product(gap), (high - 0.25) * noise_of_product(gap + 1))
+    in_step = np.log(1.15 * free_decay * generalized_crossing(1.15 * free_decay, T1) / predicted) / np.log(1.15)
+    assert run["shots"] == 8192 and abs(in_step - 1.0) < 0.02 and np.isnan(ramsey["analysis"]["T2star"]["stderr"])
+    alike = quarter(delay, free_qubit(delay, T1, free_decay)[1])  # the equation's own curve, sampled and read like the record
+    synthesis = (ROOT / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md").read_text(encoding="utf-8")
+    own = (ROOT / "experiments/hardware/IBM_RUN3_PALINDROME.md").read_text(encoding="utf-8")
+    for text, printed in (
+            (registry_entry(24), f"T\u2082* = {free_decay:.2f} \u03bcs and T\u2081 = {T1:.1f} \u03bcs the equation puts the crossing at "
+             f"{predicted:.2f} \u03bcs. A straight line between the samples at {before} and {after} \u03bcs puts the record's crossing at "
+             f"{crossing:.2f}, {miss:.1f}% later; other ways of reading that gap put it between {logarithmic:.1f} and {spline:.1f}, "
+             f"from {-early:.1f}% early to {late:.1f}% late, and the equation's own curve read on the same straight line crosses at {alike:.1f}."),
+            (synthesis, f"straight line between the samples at {before} and {after} us; a cubic spline, the rule of Run 1, reads "
+             f"{spline:.1f} us ({late:.1f}% late), a log-linear line {logarithmic:.1f} us ({-early:.1f}% early). The equation's own curve, "
+             f"read on the same straight line, crosses at {alike:.1f} us."),
+            (own, f"read with a cubic spline, by which this run comes out {late:.1f}% late."),
+            (own, f"{crossing:.2f} \u03bcs is the straight line between the samples at {before} and {after} \u03bcs. A cubic spline through the "
+             f"eight points, the rule of the February run, gives {spline:.1f} \u03bcs ({late:.1f}% late), a log-linear line "
+             f"{logarithmic:.1f} \u03bcs ({-early:.1f}% early). The equation's own curve, sampled at the same delays and read with "
+             f"the same straight line, crosses at {alike:.1f} \u03bcs, so read alike the record is {100 * (1 - crossing / alike):.1f}% early. Shot noise alone moves the straight-line reading by about "
+             f"{100 * jitter / predicted:.0f}%, and the prediction moves in step with T2*, whose Ramsey fit came without an error bar.")):
+        assert printed in " ".join(text.split()), printed
+    # the February run's stored crossing is the spline's
+    february = load(Q52_JSON)
+    stored = other_readings(np.array([row["delay_us"] for row in february["analysis"]]),
+                            np.array([row["cpsi_measured"] for row in february["analysis"]]))[0]
+    assert abs(stored - february["crossing_us"]) < 1e-3
+    # the prediction starts from a perfect |+>, the records do not
+    record = Q52(february)
+    february_decay = curve_fit(lambda t, a, T: a * np.exp(-t / T), record.t, record.a, p0=[0.5, 100.0])[0][1]
+    first, carried, scaled = passages(run, T1, free_decay)
+    first_52, carried_52, _ = passages(february, record.T1, february_decay)
+    begun = np.array(run["raw_tomography"][0]["density_matrix_real"])[1, 1], np.abs(run["analysis"][0]["psi_measured"]) / 2.0
+    on_the_line = [100 * (crossing / quarter(delay, curve) - 1) for curve in
+                   (first * free_qubit(delay, T1, free_decay)[1], free_qubit(delay, T1, free_decay, *begun)[1])]
+    line_52 = quarter(record.t, [row["cpsi_measured"] for row in february["analysis"]])
+    behind, behind_scaled, behind_52, straight_52 = (100 * (seen / told - 1) for seen, told in (
+        (crossing, carried), (crossing, scaled), (february["crossing_us"], carried_52), (line_52, carried_52)))
+    tomography = (ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8")
+    roadmap = (ROOT / "docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md").read_text(encoding="utf-8")
+    locked = run["prediction"]["t_star_us"]
+    for text, printed in (
+            (own, f"For the start as measured the same equation gives {carried:.1f} \u03bcs, and the record is {behind:.0f}% late."),
+            (own, f"{miss:.1f}% after the time the equation gives for a perfect |+\u27e9 with the same-day T2*, {behind:.0f}% after its time "
+             "for the start as measured"),
+            (own, f"with the same-day measurement it is {miss:.1f}% for a perfect |+\u27e9 and {behind:.0f}% for the start as measured."),
+            (own, f"the locked one, {locked:.2f} \u03bcs, was missed by {100 * (crossing / locked - 1):.1f}%."),
+            (own, f"the record starts at {first:.3f}. The predicted columns of the table below are scaled to that start, and the one for "
+             f"the same-day T2* passes \u00bc at {scaled:.1f} \u03bcs. The first state as measured, carried forward with the same two times, "
+             f"passes it at {carried:.1f} \u03bcs. Against these the record is {behind_scaled:.0f}% and {behind:.0f}% late, or "
+             f"{on_the_line[0]:.0f}% and {on_the_line[1]:.0f}% with the curves read on the same line."),
+            (synthesis, f"from the first state as measured, with C\u03a8 = {first:.3f}, the same equation crosses at {carried:.1f} us, "
+             f"and the record is {behind:.0f}% late."),
+            (registry_entry(24), f"the records start at C\u03a8 = {first_52:.3f} and {first:.3f}; from the first states as measured it crosses at "
+             f"{carried_52:.1f} and {carried:.1f} \u03bcs, and the records, both read on a straight line, are {straight_52:.1f}% and {behind:.1f}% late."),
+            (tomography, f"from the first state as measured the same equation crosses at {carried_52:.1f} \u03bcs "
+             f"({carried_52 / february_decay:.3f}), and the record is {behind_52:.1f}% late."),
+            (tomography, f"started from the states as measured, it leaves the two records, both read on a straight line, {straight_52:.1f}% and "
+             f"{behind:.1f}% late."),
+            (roadmap, f"one reading of a {after - before:.1f} \u03bcs gap between two samples and to a perfect |+\u27e9 at the start; "
+             f"from the start as measured the record is {behind:.0f}% late.")):
+        assert printed in " ".join(text.split()), printed
+    column = first * free_qubit(delay, T1, free_decay)[1]
+    assert re.findall(r"^\| (\d+\.\d+) \| \d\.\d\d \| (0\.\d{3}) \| (0\.\d{3}) \| 0\.\d{3} \|$", own, re.M) == [
+        (f"{t:g}" if t % 1 else f"{t:.1f}", f"{seen:.3f}", f"{told:.3f}") for t, seen, told in zip(delay, product, column)]
+    printed = {cells[0]: cells[1:] for cells in (re.split(r"\s*\|\s*", line.strip("| ")) for line in synthesis.splitlines()
+                                                 if re.match(r"\| \d+\.\d+ \| \d\.\d\d \| 0\.\d{3} \|", line))}
+    for row in run["analysis"]:
+        delay_cell = f"{row['delay_us']:g}" if row["delay_us"] % 1 else f"{row['delay_us']:.1f}"
+        assert printed.pop(delay_cell) == [f"{row['delay_us'] / free_decay:.2f}", f"{row['C_measured']:.3f}", f"{row['psi_measured']:.3f}",
+                                           f"{row['cpsi_measured']:.3f}", f"{row['cpsi_measured'] - 0.25:+.3f}"]
+    assert printed == {}
+
+
+def test_what_makes_run_3_late():
+    run, sameday, march12 = load(RUN3_JSON), load(RAMSEY_MAR18)["results"], load(RAMSEY_MAR12)["results"]
+    own = " ".join((ROOT / "experiments/hardware/IBM_RUN3_PALINDROME.md").read_text(encoding="utf-8").split())
+    rho = np.array([np.array(row["density_matrix_real"]) + 1j * np.array(row["density_matrix_imag"]) for row in run["raw_tomography"]])
+    t = np.array([row["delay_us"] for row in run["raw_tomography"]])
+    height, coherence = (rho[:, 0, 0] - rho[:, 1, 1]).real, 2.0 * np.abs(rho[:, 0, 1])
+    product_of = lambda z, a: (1.0 + z ** 2 + a ** 2) / 2.0 * a
+    product, (T1, echo) = product_of(height, coherence), (run["calibration_day_of"][name] for name in ("T1_us", "T2_us"))
+    free_decay = sameday[0]["T2star_us"]
+    # the table's curves start perfect and are scaled to the first sample; in it an echo time does no worse than Ramsey's
+    error = lambda T2: np.abs(product[0] * free_qubit(t, T1, T2)[1] - product).mean()
+    for label, T2 in (("T2* = 17.4 \u03bcs (same-day Ramsey)", free_decay), ("T2* = 20.2 \u03bcs (fitted from C\u03a8 data)", 20.2),
+                      ("T2* = 11.0 \u03bcs (stale, March 12)", march12[0]["T2star_us"]),
+                      ("T2echo = 27 \u03bcs (IBM calibration)", run["qubit"]["T2echo_us"])):
+        assert f"| {label} | {error(T2):.3f} |" in own, label
+    assert f"the echo calibration of the day itself, {echo:.1f} \u03bcs, gives {error(echo):.3f}." in own and error(echo) < error(free_decay)
+    # the coherence alone has the Ramsey time; the populations run ahead of T1
+    fit, spread = curve_fit(lambda s, a, T: a * np.exp(-s / T), t, coherence, p0=[1.0, 17.0])
+    alone = f"{fit[1]:.1f} \u00b1 {np.sqrt(spread[1, 1]):.1f} \u03bcs"
+    assert abs(fit[1] - free_decay) < np.sqrt(spread[1, 1]) < abs(fit[1] - echo) / 4
+    carried, k = 1.0 + (height[0] - 1.0) * np.exp(-t / T1), int(np.flatnonzero(t == 19.8)[0])
+    # the straight-line crossing with model and measured halves combined: nearly all of the delay comes with the populations
+    fading = coherence[0] * np.exp(-t / free_decay)
+    both, of_height, of_coherence = (quarter(t, product_of(*halves)) for halves in ((carried, fading), (height, fading), (carried, coherence)))
+    assert t[k - 1] < of_height < t[k] and of_height - both > 4 * (of_coherence - both) > 0
+    level, _, time = curve_fit(lambda s, a, b, T: a + b * np.exp(-s / T), t, height, p0=[0.5, -0.5, 16.0])[0]
+    assert f"{level:.2f}. Two runs do not validate the model outside themselves." in registry_entry(24)
+    # the echo values printed beside March 12 stand in the files of March 9
+    echoes = {row["verdict"]["qubit"]: row["verdict"]["T2_us"] for row in load(MARCH_JSON)["qubit_results"]}
+    for qubit, row in zip((80, 102), march12):
+        assert f"| Q{qubit} | Mar 12 | {row['T2star_us']:.1f} \u03bcs | {echoes[qubit]:.0f} \u03bcs | {row['T2echo_over_T2star']:.2f} |" in own
+        assert round(echoes[qubit]) == row["T2_echo_us"]
+    early, late = (np.array([(row["T2star_us"], 1e6 * row["analysis"]["T2star"]["stderr"]) for row in rows]) for rows in (march12, sameday))
+    rise = late[:, 0] - early[:, 0]
+    share = 100 * rise / early[:, 0]
+    assert round(2 * rise[0] / early[0, 1]) == 3 and round(rise[1] / np.hypot(early[1, 1], late[1, 1])) == 5
+    locked = load("data/ibm_run3_march2026/palindrome_predictions.json")["qubit"]
+    stale = locked["T2star_us"]
+    assert {f"{stale * generalized_crossing(stale, T):.2f}" for T in (locked["T1_us"], T1)} == {"9.47"}
+    begun, ramsey = (load(name)["timestamp"].replace("-", "").replace(":", "").replace("T", "_")[9:15] for name in (RUN3_JSON, RAMSEY_MAR18))
+    seconds = [3600 * int(s[:2]) + 60 * int(s[2:4]) + int(s[4:]) for s in (begun, ramsey)]
+    assert (seconds[1] - seconds[0]) // 60 == 5
+    history = history_columns()
+    r = (history["T2_us"] / (2.0 * history["T1_us"]))[history["qubit"] == 80]
+    assert r.max() < R_STAR
+    for printed in (f"|\u03c1\u2080\u2081| alone fits T2* = {alone}, the Ramsey value and neither echo value.",
+                    f"alone it fits {alone}, against {free_decay:.1f} from Ramsey and {echo:.1f} from that day's echo.",
+                    f"\u27e8Z\u27e9 reads {height[k]:.2f} at {t[k]} \u03bcs, where T1 = {T1:.1f} \u03bcs carries the first sample to {carried[k]:.2f}.",
+                    f"with the \u27e8Z\u27e9 as measured and the equation's coherence from the measured start, the straight line between the "
+                    f"same two delays reads {of_height:.2f} \u03bcs. Fitted alone, \u27e8Z\u27e9 levels off at {level:.2f} with a time of "
+                    f"{time:.0f} \u03bcs, where the equation lets it relax to |0\u27e9.",
+                    "The two echo values beside March 12 are IBM's calibration as the files of March 9 carry it.",
+                    f"| March 12 | {early[0, 0]:.1f} \u00b1 {early[0, 1]:.1f} \u03bcs | baseline |",
+                    f"this change alone is about one and a half times its error. On Q102, measured in the same two runs, T2* rose by {share[1]:.0f}%, "
+                    "five times its error.",
+                    f"T2* fluctuates {share[0]:.0f}% (Q80) and {share[1]:.0f}% (Q102) over 6 days.",
+                    f"T1 (calibration): {locked['T1_us']:.1f} \u03bcs T2* (Ramsey, March 12): {stale:.1f} \u03bcs \u2190 6 days old "
+                    f"r = T2*/T1 = {stale / locked['T1_us']:.3f}",
+                    f"With the calibration of the day itself, T1 = {T1:.1f} \u03bcs, it stays 9.47 \u03bcs.",
+                    "(stamped five minutes after the crossing run)",
+                    f"on each of {len(r)} days of calibration data its echo T2/(2T1) lies between {r.min():.2f} and {r.max():.2f}, "
+                    f"below the R* = {R_STAR:.4f}"):
+        assert printed in own, printed
+
+
+def test_the_impedance_of_the_resonator_page(q52):
+    flip, size, bare = np.diag([1.0, -1.0]), [], []
+    for row in q52.record["raw_tomography"]:
+        rho = np.array(row["density_matrix_real"]) + 1j * np.array(row["density_matrix_imag"])
+        bare.append(np.linalg.norm(flip @ rho @ flip - rho))
+        size.append(bare[-1] / np.linalg.norm(rho))
+    size, bare = np.array(size), np.array(bare)
+    turn = int(np.flatnonzero(np.diff(size) > 0)[0])
+    late = 100 * size[turn + 1:].max() / size[0]
+    page = " ".join((ROOT / "hypotheses/RESONANCE_NOT_CHANNEL.md").read_text(encoding="utf-8").split())
+    assert f"falls until {q52.t[turn]:.0f} \u03bcs and stays below {np.ceil(late):.0f}% of its start after that" in page
+    # the fastest fall between two neighbouring samples is the step that contains the crossing, the next fastest is the first
+    width, product = np.diff(q52.t), [row["cpsi_measured"] for row in q52.record["analysis"]]
+    fall = -np.diff(size) / width
+    fastest, runner_up = np.argsort(-fall)[:2]
+    assert product[fastest] > 0.25 > product[fastest + 1] and runner_up == 0
+    # shot noise of a step: the two samples' Bloch components, 8192 shots each
+    def spread(i):
+        point = np.array([q52.X[i], q52.Y[i], q52.Z[i]])
+        form = lambda v: 2.0 * np.hypot(v[0], v[1]) / np.sqrt(1.0 + v @ v)
+        slopes = [(form(point + step) - form(point - step)) / 2e-6 for step in 1e-6 * np.eye(3)]
+        return np.sqrt(sum((s * s) * (1.0 - v * v) / 8192 for s, v in zip(slopes, point)))
+    noise = np.hypot(*(np.hypot(spread(i), spread(i + 1)) / width[i] for i in (fastest, runner_up)))
+    assert (f"from {q52.t[fastest]:.0f} to {q52.t[fastest + 1]:.0f} \u03bcs ({fall[fastest]:.4f} per \u03bcs, while C\u03a8 goes from "
+            f"{product[fastest]:.3f} to {product[fastest + 1]:.3f}). The next fastest is the very first step with {fall[runner_up]:.4f}, "
+            f"a lead of about {(fall[fastest] - fall[runner_up]) / noise:.1f} times its shot noise, "
+            f"on a grid with steps of {width[0]:.0f} \u03bcs.") in page
+    undivided = -np.diff(bare) / width
+    assert int(np.argmax(undivided)) == 0 and (f"Without the division by ||\u03c1|| the first step is the steepest, {undivided[0]:.4f} "
+                                               f"against {undivided[fastest]:.4f} per \u03bcs.") in page
+    # pure dephasing in exact arithmetic, f the coherence that is left: one qubit from |+>, and a Bell pair
+    f, z, one = sp.symbols("f", positive=True), sp.diag(1, -1), sp.eye(2)
+    qubit, pair = sp.Matrix([[1, f], [f, 1]]) / 2, sp.Matrix([[1, 0, 0, f], [0, 0, 0, 0], [0, 0, 0, 0], [f, 0, 0, 1]]) / 2
+    norm = lambda m: sp.sqrt(sum(entry ** 2 for entry in m))
+    passed = []
+    for rho, flips, form in ((qubit, [z], 2 * f), (pair, [sp.kronecker_product(z, one), sp.kronecker_product(one, z)], 4 * f)):
+        impedance = sum(norm(s * rho * s - rho) for s in flips) / norm(rho)
+        assert sp.simplify(impedance - form / sp.sqrt(1 + f ** 2)) == 0
+        speed = f * sp.diff(form / sp.sqrt(1 + f ** 2), f)  # f itself falls at a rate proportional to f
+        assert sp.solve(sp.diff(speed, f), f) == [sp.sqrt(2) / 2] and speed.subs(f, sp.sqrt(2) / 2) > speed.subs(f, 1)
+        size_of = sum(abs(entry) for entry in rho) - 1
+        passed.append((rho * rho).trace() * size_of / (rho.rows - 1))
+    qubit_at, pair_at = (float(value.subs(f, sp.sqrt(2) / 2)) for value in passed)
+    assert (f"the pair's impedance is 4f/\u221a(1+f\u00b2), and that of a single qubit prepared in |+\u27e9 half of it. Under pure dephasing "
+            f"both fall fastest at f = 1/\u221a2: the pair at C\u03a8 = {pair_at:.2f}, the single qubit at {qubit_at:.2f}.") in page
+    other = " ".join((ROOT / "experiments/crossing/TEMPORAL_SACRIFICE.md").read_text(encoding="utf-8").split())
+    assert f"for one qubit under pure dephasing the closed form puts the extremum at C\u03a8 = {qubit_at:.2f}" in other
+    # that page prints central differences, each over two steps
+    middle, near = np.abs((size[2:] - size[:-2]) / (q52.t[2:] - q52.t[:-2])), int(np.argmin(np.abs(np.array(product) - 0.25)))
+    assert middle[near - 1] == middle[near - 2:near + 1].max()
+    assert f"(a central difference, over two steps) is {middle[near - 1]:.4f} at the sample closest" in other
+
+
+def test_the_chain_run_on_the_synthesis_page():
+    names = {"Selective DD": "selective_dd_20260324_191523", "Uniform DD": "uniform_dd_20260324_191614",
+             "No DD": "no_dd_20260324_191713"}
+    runs = {name: chain_run(file) for name, file in names.items()}
+    assert all(shots == {4000} for _, _, shots in runs.values())
+    page = (ROOT / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md").read_text(encoding="utf-8").replace("*", "")
+    text = " ".join(page.split())
+    near_by_time = {name: run[0] for name, run in runs.items()}
+    near = {name: run[0].mean(0) for name, run in runs.items()}
+    total = {name: mean.sum() for name, mean in near.items()}
+    for name, mean in near.items():
+        assert f"| {name} | " + " | ".join(f"{v:.4f}" for v in mean) + f" | {mean[3] / mean[0]:.2f}x |" in text, name
+        assert f"| {name} | {total[name]:.4f} | {total[name] / total['Uniform DD']:.2f}x |" in text, name
+    selective, uniform, bare = (runs[name] for name in names)
+    assert int(np.argmax(near["Selective DD"])) in (1, 2) and int(np.argmax(near["Uniform DD"])) in (1, 2)
+    assert np.sign(np.diff(near["No DD"])).tolist() == [-1, 1, -1]
+    against_none = []
+    for label, apart in (("Nearest-neighbor (4 pairs)", (1,)), ("Next-nearest (3 pairs)", (2,)), ("Long-range (3 pairs)", (3, 4))):
+        columns = [i for i, (a, b) in enumerate(PAIRS) if b - a in apart]
+        left, right = (run[1][:, columns].mean() for run in (selective, uniform))
+        assert f"| {label} | {left:.5f} | {right:.5f} | {left / right:.2f}x |" in text, label
+        against_none.append(f"{left / bare[1][:, columns].mean():.2f}x")
+    assert f"against no DD the three rows below read {against_none[0]}, {against_none[1]} and {against_none[2]}." in text
+    pair, touching = PAIRS.index((2, 4)), PAIRS.index((3, 4))
+    gain = [selective[1][:, i].mean() / uniform[1][:, i].mean() for i in (pair, touching)]
+    steps = [f"{v:.1f}" for v in selective[1][:, pair] / uniform[1][:, pair]]
+    ratio, every = selective[0] / uniform[0], selective[1].sum(1)
+    # two independent qubits: one basis gives chi^2 with one degree of freedom over 2 * shots * ln 2, the reading is the largest of nine
+    unit = 1.0 / (2.0 * 4000 * np.log(2.0))
+    alone = unit * quad(lambda x: 1.0 - stats.chi2.cdf(x, 1) ** 9, 0.0, np.inf)[0]
+    five = unit * np.quantile(np.random.default_rng(20260324).chisquare(1, size=(100_000, 5, 9)).max(2).mean(1), 0.95)
+    quiet = [PAIRS[i] for i in np.flatnonzero(uniform[1].mean(0) < five)]
+    assert quiet == [(1, 3), (2, 4)] and "| 1.95x | 0/4 |" in text and "| 2.01x | 2/3 |" in text and "| 1.47x | 0/3 |" in text
+    for printed in (f"shows {gain[0]:.2f}x enhancement under selective DD (its neighbour (3,4) shows {gain[1]:.2f}x)",
+                    f"The ratio grows unevenly, {', '.join(steps[:-1])} and {steps[-1]} from t = 1 to t = 5, mostly because the uniform "
+                    f"value under it falls, from {uniform[1][0, pair]:.4f} to {uniform[1][-1, pair]:.4f}, into the noise.",
+                    f"Two independent qubits would read {alone:.4f} here on average, and their mean over the five times stays below "
+                    f"{five:.4f} in 95 of 100 cases; under uniform DD the pairs (1,3) and (2,4) lie below that.",
+                    f"they fall from {every[0]:.3f} at t = 1 to {every[-1]:.3f} at t = 5 under selective DD",
+                    f"grows from {ratio[0].min():.1f}-{ratio[0].max():.1f}x at t = 1 to {ratio[-1].min():.1f}-{ratio[-1].max():.1f}x at t = 5.",
+                    f"under selective DD ({total['Selective DD'] / total['No DD']:.2f}x that of no DD)"):
+        assert printed in text, printed
+    # the times are those of the Trotter circuit, J = 1 and steps of 0.5; no file gives the circuits' duration on the device
+    settings = load("data/ibm_sacrifice_zone_march2026/sacrifice_zone_hardware_20260324_191713.json")
+    steps_of, plan = settings["parameters"]["trotter_steps"], settings["configurations"]["selective_dd"]["time_points"]
+    assert settings["parameters"]["J_coupling"] == 1.0 and [n * settings["parameters"]["dt"] for n in steps_of] == plan == [1.0, 2.0, 3.0, 4.0, 5.0]
+    def every_entry(node):
+        inside = node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ()
+        for key, value in inside:
+            yield str(key), value
+            yield from every_entry(value)
+    files = sorted((ROOT / "data/ibm_sacrifice_zone_march2026").glob("*.json"))
+    assert len(files) == 4
+    for file in files:
+        entries = list(every_entry(json.loads(file.read_text(encoding="utf-8"))))
+        assert {key for key, _ in entries if re.search("time|dur|delay|sched|gate|_us$|_ns$|_dt$", key, re.I)} == {"time_points"}
+        assert all(value == plan for key, value in entries if key == "time_points")
+    assert f"after {steps_of[0]}, {steps_of[1]}, {steps_of[2]}, {steps_of[3]} and {steps_of[4]} Trotter steps, t = 1 to 5 in units of 1/J" in text
+    # which pair leads without DD: the page of the wave picture shows t = 1, 3 and 5 and names the other two
+    leads = [PAIRS[[0, 4, 7, 9][int(k)]] for k in bare[0].argmax(1)]
+    assert leads == [(0, 1), (0, 1), (2, 3), (3, 4), (2, 3)] and int(selective[0][0].argmax()) == 3
+    # the uniform value falls by more than the selective one rises
+    assert uniform[1][0, pair] / uniform[1][-1, pair] > selective[1][-1, pair] / selective[1][0, pair]
+    other = " ".join((ROOT / "experiments/crossing/TEMPORAL_SACRIFICE.md").read_text(encoding="utf-8").split())
+    assert f"({bare[0][3, 3]:.4f} against {bare[0][3, 0]:.4f} on (0,1)), (3,4)." in other and "come from 4000 shots per circuit" in other
+    # shot noise: the same estimator on redrawn counts, and on counts of five independent qubits with the measured single-qubit shares
+    rng, noise, alone_each, alone_sum = np.random.default_rng(20260324), {}, [], []
+    for name, file in names.items():
+        share = shares(file)
+        value = rebuilt_information(share)
+        assert np.abs(value - near_by_time[name]).max() < 1e-12
+        again = rebuilt_information(rng.multinomial(4000, share, size=(1000, 5, 9)) / 4000.0)
+        if name == "Selective DD":
+            fitted, redrawn = edge_over_inside(value[None])[0], edge_over_inside(again)
+        noise[name] = (again.mean(1)[:, 3] / again.mean(1)[:, 0]).std()
+        up = (share @ (1 + WORDS) / 2)[:, :, None, :]
+        lone = rebuilt_information(rng.multinomial(4000, np.where(WORDS > 0, up, 1 - up).prod(-1), size=(1000, 5, 9)) / 4000.0).mean((0, 1))
+        alone_each += [f"{v:.3f}" for v in lone]
+        alone_sum.append(f"{lone.sum():.3f}")
+        if name == "No DD":
+            first_two = np.argsort(-value, axis=1)[:, :2]
+            lead = [(value[t, a] - value[t, b]) / (again[:, t, a] - again[:, t, b]).std() for t, (a, b) in enumerate(first_two)]
+            shift = lambda v: (v[..., 4, 2] - v[..., 4, 0]) - (v[..., 0, 2] - v[..., 0, 0])
+            assert tuple(first_two[3]) == (3, 0) and max(lead) < 1.7 and round(shift(value) / shift(again).std()) == 3
+    assert {f"{v:.1f}" for v in noise.values()} == {"0.1", "0.2"} and set(alone_each) == {"0.002", "0.003"} and set(alone_sum) == {"0.009", "0.010"}
+    assert f"{fitted:.2f}" == "1.91" and f"fits, is **\u2248{fitted:.2f}x**." in (
+        ROOT / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md").read_text(encoding="utf-8")
+    batches = redrawn.reshape(10, 100)
+    for cited, decimals, estimate in ((0.9, 1, np.quantile(batches, 0.16, 1)), (3.4, 1, np.quantile(batches, 0.84, 1)), (0.2, 1, (batches < 1).mean(1))):
+        assert_mc(float(estimate.mean()), sem(estimate), cited, decimals, "edge over interior")
+    fall = [run[0].sum(1) for run in (selective, uniform)]
+    assert fall[1][0] / fall[1][-1] > fall[0][0] / fall[0][-1] > 1
+    above = (near["Selective DD"][3] / near["Selective DD"][0] - 1.0) / noise["Selective DD"]
+    assert 1.0 < above < 1.6
+    # the rule of the nine settings, which the rebuilt values above have to meet: first letter on the even qubits, second on the odd
+    letters = [[setting // 3 if qubit % 2 == 0 else setting % 3 for qubit in range(5)] for setting in range(9)]
+    kinds = {(a, b): {(row[a], row[b]) for row in letters} for a, b in PAIRS}
+    alike = [(a, b) for a, b in PAIRS if kinds[a, b] == {(0, 0), (1, 1), (2, 2)}]
+    assert alike == [(0, 2), (0, 4), (1, 3), (2, 4)] and all(len(kinds[p]) == 9 for p in PAIRS if p not in alike)
+    for printed in ("each of these ratios carries a shot noise of 0.1 to 0.2, so the 1.26 lies little more than one noise width above 1",
+                    "Two independent qubits would read 0.002 to 0.003 in this table, and the four pairs together 0.009 to 0.010.",
+                    "the pairs (0,2), (1,3), (2,4) and (0,4) were measured in XX, YY and ZZ alone, three times each, the other six in all nine settings.",
+                    "the ratio falls between 0.9 and 3.4 in two thirds of the cases and below 1 in one of five.",
+                    f"Both totals fall; the uniform one falls faster, from {fall[1][0]:.4f} to {fall[1][-1]:.4f}, close to the 0.009 to 0.010 of "
+                    "independent qubits."):
+        assert printed in text, printed
+    resonator = " ".join((ROOT / "hypotheses/RESONANCE_NOT_CHANNEL.md").read_text(encoding="utf-8").split())
+    assert ("at t=4 the far pair 3,4 leads the sacrifice edge by a hair). None of these leads is much larger than its shot noise; the shift "
+            "from (0,1) to (2,3) between the first and the last time is about three times its own.") in resonator
+
+
+def test_the_pages_count_the_calibration_history():
+    history = history_columns()
+    T1, T2, below = history["T1_us"], history["T2_us"], history["below"]
+    r = T2 / (2.0 * T1)
+    assert np.array_equal(below, r < R_STAR)
+    threshold = re.search(r"True if r < R\\\* = (0\.\d+) ", (ROOT / "data/ibm_history/README.md").read_text(encoding="utf-8")).group(1)
+    assert threshold == f"{R_STAR:.{len(threshold) - 2}f}" and np.array_equal(below, r < float(threshold))
+    tomography = " ".join((ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8").split())
+    share, mean = {}, {}
+    for qubit in np.unique(history["qubit"]):
+        own = history["qubit"] == qubit
+        share[int(qubit)], mean[int(qubit)] = below[own].mean(), r[own].mean()
+    often, sometimes, never = (sorted(mean[q] for q in share if test(share[q])) for test in
+                               (lambda s: s > 0.5, lambda s: 0 < s <= 0.5, lambda s: s == 0))
+    assert [q for q in share if share[q] == 1] == [15, 80]
+    # the file's search for the minimum ran to the end of its window on a part of the records with T2 > 2 T1
+    column, minimum = history["cpsi_min"], lowest_purity(T1, T2)
+    ended = column >= 1.0
+    assert np.abs(column - minimum)[~ended].max() < 2e-4 and (T2 > 2.0 * T1)[ended].all()
+    assert (np.abs(column - 1.0)[ended] < 5e-5).all()
+    # T2 > 2 T1 leads out of the ball: with a = e^(-t/T1), e^(-2t/T2) falls slower than a, and where it is 2a
+    # the normalized purity (1 - a)^2 + e^(-2t/T2) is 1 + a^2
+    a = sp.symbols("a", positive=True)
+    assert sp.expand((1 - a) ** 2 + 2 * a) == 1 + a ** 2
+    for printed in (f"mean = {r.mean():.3f}, median = {np.median(r):.3f}, std = {r.std():.3f}",
+                    f"Proxy-below rows (r < R*): {below.sum():,} / {len(r):,} ({100 * below.mean():.1f}%)",
+                    f"{len(often)} frequent proxy-below histories", f"{len(sometimes)} occasional proxy-below histories",
+                    f"{len(never)} histories with no proxy-below row",
+                    f"(mean r between {often[0]:.2f} and {often[-1]:.2f})",
+                    f"have a mean r between {sometimes[0]:.2f} and {sometimes[-1]:.2f}", f"with a mean r from {never[0]:.2f} up",
+                    f"on all but {ended.sum()} of the {len(r):,} records. Those {ended.sum()} have T\u2082 > 2T\u2081, "
+                    f"as {(T2 > 2.0 * T1).sum()} records do"):
+        assert printed in tomography, printed
+    synthesis = (ROOT / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md").read_text(encoding="utf-8")
+    assert band_mismatches(synthesis, r, below) == (10, [])
+    spread = {int(q): r[history["qubit"] == q].std() / mean[int(q)] for q in np.unique(history["qubit"])}
+    sound = [q for q in share if not (r[history["qubit"] == q] > 1).any()]
+    shown, over_chip = [spread[q] for q in (80, 15, 88, 52)], sorted(spread[q] for q in sound)
+    always, none = (sum(s == end for s in share.values()) for end in (1, 0))
+    mostly_below, mostly_above = sum(s >= 0.95 for s in share.values()), sum(s <= 0.05 for s in share.values())
+    groups = [[q for q in share if test(share[q])] for test in (lambda s: s > 0.5, lambda s: 0 < s <= 0.5, lambda s: s == 0)]
+    ratios = [np.mean([T1[history["qubit"] == q].mean() / T2[history["qubit"] == q].mean() for q in group]) for group in groups]
+    rows_of_4 = [line for line in synthesis.replace("*", "").splitlines() if line.startswith(("| Permanent (", "| Occasional (", "| Never ("))]
+    assert [line.split("|")[5].strip() for line in rows_of_4] == [f"{v:.2f}" for v in ratios]
+    assert [line.split("|")[2].strip() for line in rows_of_4] == [str(len(group)) for group in groups]
+    text = " ".join(synthesis.split())
+    for printed in (f"is {min(shown):.2f}-{max(shown):.2f} for these four; over the {len(sound)} qubits without a record above r = 1 "
+                    f"it runs from {over_chip[0]:.2f} to {over_chip[-1]:.2f}, with a median of {np.median(over_chip):.2f}",
+                    f"{always} qubits cross on every day, {none} on none, and the other {len(share) - always - none} do both at least once",
+                    f"The mean of r runs from {min(mean[q] for q in sound):.2f} to {max(mean[q] for q in sound):.2f} over the same qubits",
+                    f"{mostly_below} of the {len(share)} qubits are below it and {mostly_above} above it on at least 95% of the days, "
+                    f"and {len(share) - mostly_below - mostly_above} lie between",
+                    *(f"{what}" for what in crossers_beside_the_others(history, groups)),
+                    f"The {(r > 1).sum()} records with r above 1 ", f"(median CV {np.median(over_chip):.2f})",
+                    f"dephasing fraction is above {100 * (1 - R_STAR):.1f}% by definition", f"(above {100 * (1 - R_STAR):.1f}% by definition when they cross)",
+                    f"{(r < 1.5 * R_STAR).sum() / below.sum():.1f} to {(r < 2.5 * R_STAR).sum() / below.sum():.1f} times as many",
+                    *(f"| {factor * R_STAR:.3f} | {(r < factor * R_STAR).sum():,} ({100 * (r < factor * R_STAR).mean():.1f}%) |"
+                      for factor in (1.0, 1.5, 2.0, 2.5))):
+        assert printed in text, printed
+    own = r[history["qubit"] == 105]
+    quiet = len(own) - 1 - int(np.flatnonzero(own < R_STAR)[-1])
+    assert (f"mean is {own[:90].mean():.3f} over the first 90 days and {own[90:].mean():.3f} over the rest, and on the last {quiet} days "
+            f"it does not cross at all") in text
+    # the archive's own page: days without a new value, and the two columns whose names say CPsi and t*
+    archive = " ".join((ROOT / "data/ibm_history/README.md").read_text(encoding="utf-8").split())
+    assert f"On {ended.sum()} records with T2 > 2 \u00d7 T1 the search for it ended at the end of its time window" in archive
+    days, stale = repeated_days()
+    assert f"- **{days}** days in a row (August 2025 - February 2026), {len(stale)} of them repeating the day before" in synthesis
+    sides = history_sides()
+    assert (f"On {len(stale)} of the {days} days (the first is {stale[0]}) the file repeats the T1 and T2 of the day before for all "
+            f"{len(sides)} qubits.") in archive
+    assert f"(Q72 {side_changes(sides[72])} times)" in archive and side_changes(sides[21]) == 3 and "(Q21 three times)" in archive
+    with open(ROOT / HISTORY_CSV, encoding="utf-8", newline="") as handle:
+        rows = [[float(row[name]) for name in ("t_star_us", "T1_us", "T2_us")] for row in csv.DictReader(handle) if row["t_star_us"]]
+    first, *times = np.array(rows).T
+    assert len(first) == below.sum() and np.abs(free_qubit(first, *times)[0] - 0.25).max() < 2e-3
+    between = (r >= R_STAR) & (r < 0.2128)
+    assert between.sum() == 2 and "The two records of the row r = 0.210-0.2128 that do not cross" in " ".join(synthesis.split())
+    roadmap = " ".join((ROOT / "docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md").read_text(encoding="utf-8").split())
+    assert f"(e.g. Torino: {sum(0 < s < 1 for s in share.values())} of {len(share)})" in roadmap
+
+
 # ------------------------------------------------------------------------------------ mutation controls
+def test_mutations_break_the_mirror_gates(q52):
+    # the inverse mirror keeps the same corners and swaps the two entries in each pair; the sums and traces cannot see that
+    def inverse(letter):
+        target, phase = pi_action(letter)
+        return target, np.conj(phase)
+
+    assert f35_failures(inverse) == ["M = Pi(rho) = rho^T * X", "= (x*I + X + i*y*Z + i*z*Y)/2",
+                                     "M_01 = rho_00, M_10 = rho_11", "M_00 = rho_10, M_11 = rho_01"]
+    # the mirror for X dephasing puts z, not x, into the trace
+    assert "Tr M = x" in f35_failures(lambda letter: pi_action(letter, "X"))
+    # one wrong digit in one row of the table is that row
+    page = (ROOT / "docs/BOTH_SIDES_VISIBLE.md").read_text(encoding="utf-8")
+    row = "| 895 | 0.855 / 0.145 | 0.049 | 0.037 |"
+    assert page.count(row) == 1
+    count, wrong = table_mismatches(page.replace(row, row.replace("0.049", "0.048")), q52)
+    assert count == 11 and [w[0] for w in wrong] == ["895"]
+    # one turned letter in either diary is that week
+    sides = history_sides()
+    for old, new, where in (("XXX.XXX  week 8 ", "XXXXXXX  week 8 ", (98, 8)),
+                            ("...X...  week 8 ", ".......  week 8 ", (98, 8)),
+                            ("week 22: ..X..X. | XX.XX.X", "week 22: ..X..X. | XX.XX..", (72, 22))):
+        assert page.count(old) == 1
+        assert diary_mismatches(page.replace(old, new), sides) == (52, [where])
+    # a miscounted band of the synthesis page is that band
+    history = history_columns()
+    synthesis = (ROOT / "experiments/hardware/IBM_HARDWARE_SYNTHESIS.md").read_text(encoding="utf-8")
+    assert synthesis.count("| 839 |") == 1
+    assert band_mismatches(synthesis.replace("| 839 |", "| 1,000 |"), history["T2_us"] / (2.0 * history["T1_us"]),
+                           history["below"]) == (10, ["0.150"])
+    # held against CPsi instead of the normalized purity, all three rows of the model table fail
+    page = (ROOT / "experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md").read_text(encoding="utf-8")
+    record = copy.deepcopy(q52.record)
+    for derived in record["analysis"]:
+        derived["C_measured"] = (1.0 + derived["cpsi_measured"]) / 2.0
+    assert model_table_mismatches(page, Q52(record)) == (3, [1, 2, 3])
+
+
 def test_mutations_break_the_gates(q52, march):
     # a late sample turned by 90 degrees breaks the 17/17 direction
     record = copy.deepcopy(q52.record)

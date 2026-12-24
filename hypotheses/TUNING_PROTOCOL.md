@@ -45,8 +45,8 @@ which could not have been anticipated from the previous one:
   different readouts and different evolution books of the same state,
   and each crossed the quarter at its own time, or not at all. We read
   them as different observers seeing different realities, and the
-  framework becomes relational. The Torino calibration run of February 9
-  already holds the first ¼ crossing on hardware, found there in April.
+  framework becomes relational. The state tomography on Torino of February 9
+  already holds the first ¼ crossing on hardware.
 
 <!-- CROSSING-CURRENT -->
 

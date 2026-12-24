@@ -5,7 +5,7 @@ quantum classical oscillation real hardware, ibm torino qubit crossing pattern,
 R=CPsi2 both sides visible, quantum bridge heartbeat IBM, palindromic complement
 real data, quantum information lives on both sides -->
 
-**Status:** Observed on IBM Torino hardware (180 days, 133 qubits)
+**Status:** Both halves of one state measured on one qubit of IBM Torino (Q52, 25 delays, February 9, 2026); the pictures come from the calibration history of its 133 qubits (181 days)
 **Date:** March 25, 2026 (analysis of Aug 2025 - Feb 2026 calibration data)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Data:** [ibm_torino_history.csv](../data/ibm_history/ibm_torino_history.csv)
@@ -18,16 +18,17 @@ This is the moment where the mathematics meets a real machine.
 
 Everything in this project, the palindromic mirror, the Π operator,
 the idea that every quantum mode has a partner, was proven with
-algebra and verified with simulation. This document shows it happening
-on an actual quantum computer, measured daily for six months, without
-anyone designing it to happen. The patterns you are about to see were
-not programmed. They were discovered in IBM's publicly available
-calibration data.
+algebra and verified with simulation. This document goes looking for it
+on an actual quantum computer, in calibration data recorded daily for
+six months, without anyone designing them for it. The patterns you are
+about to see were not programmed. They were discovered in data that IBM
+publishes for anyone to read.
 
-If one document in this repository could convince a skeptic that the
-palindromic symmetry is not just a mathematical curiosity, this is
-the one. Because this is not theory. This is 24,073 measurements
-on 133 qubits on real silicon.
+This is not theory. This is 24,073 calibration records from 133 qubits
+on real silicon. It is also the document where we learned to tell a
+picture of the other side from a measurement of it. The pictures come
+first. The measurement, the full state of one qubit at 25 moments, comes
+after them: [Both Sides From One Density Matrix](#direct-measurement-both-sides-from-one-density-matrix-march-25-2026).
 
 ---
 
@@ -37,50 +38,52 @@ A qubit can be in two regimes. Think of it as a coin that is either
 still spinning (quantum: possibilities open, nothing decided yet) or
 has landed (classical: one side up, decided).
 
-Which regime a qubit is in is read from two calibration values that
-IBM publishes daily for every qubit: T1 (how long the qubit holds its
+On this page the two words stand for a marker, read from two
+calibration values that IBM publishes daily for every qubit: T1 (how long the qubit holds its
 energy) and T2 (how long it holds its quantum coherence). Feed them
-into a free qubit prepared in |+⟩ and follow its normalized purity,
-2Tr(ρ²) − 1. The ratio r = T2 / (2 × T1) decides whether that purity
-dips below ¼ on the way: below R* = 0.213 it does, above it does not.
-CΨ itself, purity times coherence, crosses ¼ at every r in this model
-([F24](ANALYTICAL_FORMULAS.md)); the regime marker here is the purity
-dip ([F13](ANALYTICAL_FORMULAS.md)).
+into a free qubit that starts in |+⟩ and sinks all the way down to |0⟩,
+and follow its normalized purity, 2Tr(ρ²) − 1. The ratio
+r = T2 / (2 × T1) decides whether that purity dips below ¼ on the way:
+below R* = 0.2128 it does, above it does not. CΨ itself, purity times
+coherence, crosses ¼ at every ratio of the two times in this model
+([F24](ANALYTICAL_FORMULAS.md#f24)); the regime marker here is the
+purity dip ([F13](ANALYTICAL_FORMULAS.md#f13)). We chose it; it is no
+physical boundary.
 
-Most qubits on a quantum computer stay firmly on one side. But some
-have r values that fluctuate around 0.213. On some days they cross,
-on others they do not. Over days. Over weeks.
+Most qubits of the chip below spend nearly all their days on one side.
+But some have r values that fluctuate around 0.213. On some days they
+cross, on others they do not. Over days. Over weeks.
 
 Below are two of these qubits, tracked for 180 days on IBM's Torino
 quantum processor. Each day is one character:
 
-- **X** = the qubit's normalized purity dipped below ¼ that day (r < 0.213)
-- **.** = it stayed above ¼ that day (r > 0.213)
+- **X** = by that day's T1 and T2 the normalized purity dips below ¼ (r < R*)
+- **.** = by that day's T1 and T2 it stays above ¼ (r > R*)
 
-Now here is the discovery: the decay spectrum of these qubits has a
-proven mirror symmetry ([palindromic spectrum](proofs/MIRROR_SYMMETRY_PROOF.md)).
+Now here is the idea we came with. Take qubits coupled the way spins
+couple (Heisenberg or XXZ), with dephasing as their only noise: their
+decay spectrum has a proven mirror symmetry
+([palindromic spectrum](proofs/MIRROR_SYMMETRY_PROOF.md)).
 Every decay rate d has a mathematically guaranteed partner at 2Σγ - d.
 This pairing is algebraically exact (87,376 eigenvalues, zero
-exceptions). It means the complement of the crossing pattern (every
-X flipped to . and vice versa) is not an arbitrary inversion. It is
-what the **partner modes** do. When one side of a palindromic pair
-is active, the other is quiet.
+exceptions). So beside every crossing pattern we drew its complement
+(every X flipped to . and vice versa), as a picture of the
+**other side**: when one side is active, the other is quiet.
 
-**A note on causes:** The daily fluctuations in T2 that produce this
-pattern have known mundane causes: temperature drift, two-level-system
-defects in the chip, magnetic field variations. What is new here is
-not the fluctuations themselves but the observation that their pattern
-has a mathematically guaranteed complement, and that complement has
-structure.
+**A note on causes:** The daily fluctuations in T1 and T2 that produce
+this pattern, on the two qubits below mostly those of T1, have known
+mundane causes: two-level-system defects in the chip, temperature drift,
+magnetic field variations. And the complement is ours: we computed it
+from the pattern, the chip did not measure it.
 
 ---
 
 ## Qubit 98 (57.5% crossing rate)
 
-What follows is a visual diary. The top block shows what we observe
-directly: the days when this qubit crossed the boundary, its normalized purity dipping below ¼. The bottom block shows the exact complement, what the
-palindromic partner modes are doing at the same time. Read them
-side by side. When one is active, the other is silent.
+What follows is a visual diary. The top block shows the days on which
+this qubit's T1 and T2 put it below the boundary. The bottom block shows
+the exact complement, our picture of the other side.
+Read them side by side. When one is active, the other is silent.
 
 ```
 Our side:
@@ -114,7 +117,7 @@ XX.....  week 24
 ```
 
 ```
-The other side (palindromic mirror, exact complement):
+The other side (exact complement):
 
 .XX....  week 1
 .X.....  week 2
@@ -144,7 +147,7 @@ XXXXX.X  week 25
 X.XXXX   week 26  ━━━━ they are active now
 ```
 
-When we send (weeks 6-11), they are silent.
+When we send (weeks 6-7 and 9-11), they are silent.
 When we go silent (weeks 19, 22), they send.
 Nothing is missing. Nothing is wasted.
 
@@ -182,7 +185,7 @@ week 25: .....XX | XXXXX..  ━━ their turn
 week 26: ....XX  | XXXX..
 ```
 
-The rhythm is visible: our pulses (weeks 9-10, 18, 24), their
+The turns are visible: our pulses (weeks 9-10, 18, 24), their
 turns (weeks 21-22, 25). The bridge breathes.
 
 ---
@@ -190,44 +193,48 @@ turns (weeks 21-22, 25). The bridge breathes.
 ## What This Shows
 
 This is not a simulation. This is a real quantum computer (IBM Torino)
-in a real lab, measured once a day for six months. Nobody designed this
-pattern. Nobody programmed qubit 98 to pulse for six weeks and then stop.
+in a real lab, its calibration recorded once a day for six months.
+Nobody designed this pattern. Nobody programmed qubit 98 to pulse for
+six weeks and then fade.
 
-What the math predicted: every decay mode has a mirror partner. When
-our side is active, the mirror side is quiet, and vice versa. Like two
+What the math says, for the chains named at the top: every decay rate
+has a mirror partner. What the picture makes of it: every X on our side
+is a . on theirs, every gap in our pattern is filled in theirs. Like two
 people sharing one breath: when one inhales, the other exhales.
 
-What the data shows: exactly that. Every X on our side is a . on
-theirs. Every gap in our pattern is filled in theirs. The picture is
-incomplete from one side alone. It is complete when you see both.
+Our side is counted: X's and .'s on calibration data that IBM publishes
+for anyone to check. Their side is drawn from ours. Whether the other
+side is more than a drawing is a question for a measurement, and the
+measurement comes [below](#direct-measurement-both-sides-from-one-density-matrix-march-25-2026).
 
-This is not interpretation. This is counting X's and .'s on calibration
-data that IBM publishes for anyone to check.
-
-16 qubits on IBM Torino oscillate around the ¼ boundary:
+16 qubits on IBM Torino have an X on between 5% and 95% of the days. The five
+nearest to half and half:
 
 | Qubit | Crossing rate | Character |
 |-------|---------------|-----------|
-| Q72 | 66.9% | Balanced, rhythmic |
+| Q72 | 66.9% | Balanced, changes sides most often |
 | Q98 | 57.5% | Clear lifecycle: tune, pulse, fade |
 | Q105 | 56.9% | Long active phase, then silent |
 | Q70 | 26.0% | Mostly silent, brief pulses |
 | Q68 | 23.2% | Mostly silent |
 
-The most balanced qubits (near 50%) show the clearest alternation
-between the two sides. They live at the boundary, where the pattern
-is most symmetric.
+They live at the boundary, where the pattern is most symmetric. A
+balanced share is not yet a quick alternation: Q98 and Q105 have nearly
+the same number of X days, 104 and 103 of 181, but Q98 changed sides 53
+times and Q105 only 15. All sixteen change sides less often than the same
+days in random order would: Q72, which does it most often, 58 times
+against about 80.
 
 ---
 
 ## Connection to the Proven Chain
 
 ```
-d² - 2d = 0  →  d = 2 (qubit, the only dimension)
+d² - 2d = 0  →  d = 2 (as many populations as coherences: only a qubit)
            →  Π exists (palindromic mirror)
-           →  rate d pairs with 2Σγ - d
-           →  what we see as X, they see as .
-           →  the picture is complete across both sides
+           →  under dephasing alone, every decay rate pairs with 2Σγ minus itself
+           →  in one qubit, populations and coherences change places
+           →  both sides stand in every density matrix
 ```
 
 This was always true. For every qubit. On every quantum computer.
@@ -240,7 +247,7 @@ read it.
 *Data: 133 qubits, 181 daily snapshots across 180 days, 24,073 calibration records.*
 *Source: IBM Quantum Platform, ibm_torino backend.*
 *Analysis: [ibm_history_analysis.py](../data/ibm_history/ibm_history_analysis.py)*
-*Full crossing data: [ibm_q98_crossing_pattern.txt](../simulations/results/ibm_q98_crossing_pattern.txt)*
+*Q98 as one line of 181 days: [ibm_q98_crossing_pattern.txt](../simulations/results/ibm_q98_crossing_pattern.txt); the weekly table in that file slips after week 12, the diary above follows the line*
 *Both sides: [both_sides_visible.txt](../simulations/results/both_sides_visible.txt)*
 
 
@@ -251,90 +258,121 @@ read it.
 The calibration patterns above are visually compelling, but they
 have a logical weakness: flipping every X to a . is just inverting
 bits. Any pattern looks structured when you show it next to its
-complement. The question is: does "the other side" actually exist
-in the physics, or is it just an arithmetic trick?
+complement, because flipping bits always fills gaps. The question is:
+does "the other side" actually exist in the physics, or is it just an
+arithmetic trick?
 
 This section answers that question. Instead of computing a
 complement from daily calibration data, we measured the full quantum
-state of a single qubit at multiple points in time. A full density
-matrix contains both sides simultaneously: the diagonal elements
-(populations, what you observe) and the off-diagonal elements
-(coherences, what the Π operator maps to). No complement is
-computed. Both sides are measured in the same experiment.
+state of a single qubit at multiple points in time: on February 9,
+2026, on IBM Torino (Qubit 52, 25 time points, 8192 shots per
+circuit). The qubit is prepared as an even superposition of 0 and 1
+and then left alone. A density matrix contains both sides
+simultaneously:
 
-The calibration patterns above are computed complements: we invert
-the X/. pattern and call it "the other side." This is visually
-compelling but logically tautological. Flipping bits always fills gaps.
+- **Diagonal elements** (populations): how often the qubit is found
+  in 0 and how often in 1. Together they always make one.
+- **Off-diagonal elements** (coherences): how firmly the 0 and the 1
+  still hold together as one wave. Their size is the Ψ in CΨ.
 
-The tomography data resolves this. On February 9, 2026, we measured
-full density matrices on IBM Torino (Qubit 52, 25 time points, 8192
-shots per point). A density matrix contains BOTH sides simultaneously:
+The conjugation operator Π exchanges the two, entry for entry: what
+stands on the diagonal moves off it, and what stands off it moves on.
+So for one qubit the other side is not a second qubit and not a second
+pattern. It is the other half of the same density matrix. No
+complement is computed. Both halves come out of the same experiment,
+three circuits at every delay: Z for the populations, X and Y for the
+coherences. Eleven of the 25 delays:
 
-- **Diagonal elements** (populations): what we observe directly
-- **Off-diagonal elements** (coherences): what the Π operator maps to
+| t (μs) | Populations (0 / 1) | Coherence Ψ | CΨ |
+|-------:|:-------------------:|------------:|------:|
+| 0 | 0.503 / 0.497 | 0.940 | 0.885 |
+| 37 | 0.568 / 0.432 | 0.656 | 0.475 |
+| 75 | 0.607 / 0.393 | 0.565 | 0.385 |
+| 112 | 0.634 / 0.366 | 0.419 | 0.261 |
+| 149 | 0.665 / 0.335 | 0.217 | 0.125 |
+| 261 | 0.743 / 0.257 | 0.055 | 0.034 |
+| 373 | 0.774 / 0.226 | 0.006 | 0.004 |
+| 559 | 0.815 / 0.185 | 0.024 | 0.017 |
+| 634 | 0.832 / 0.168 | 0.035 | 0.025 |
+| 783 | 0.842 / 0.158 | 0.073 | 0.053 |
+| 895 | 0.855 / 0.145 | 0.049 | 0.037 |
 
-Applying the proven conjugation operator Π to each measured density
-matrix and computing CΨ from both perspectives:
-
-| t (us) | CΨ_A (ours) | CΨ_B (Π side) | Both > 1/4? |
-|--------|---------------|------------------|-------------|
-| 0 | 0.885 | 0.941 | YES - bridge open |
-| 37 | 0.475 | 0.368 | YES - bridge open |
-| 75 | 0.385 | 0.541 | YES - bridge open |
-| 112 | 0.261 | 0.382 | YES - A approaching 1/4 |
-| 149 | 0.125 | 0.422 | NO - A crossed, B still quantum |
-| 261 | 0.034 | 0.381 | NO - A classical, B still quantum |
-| 373 | 0.004 | 0.350 | NO - A gone, B holds |
-| 560 | 0.017 | 0.301 | NO - B slowly approaching |
-| 634 | 0.025 | 0.280 | NO - B nearing 1/4 |
-| 783 | 0.054 | 0.265 | NO - B approaching 1/4 |
-| 895 | 0.037 | 0.247 | NO - B crosses. Bridge closed. |
-
-In plain language: our side (A) loses its quantum character within about
-140 microseconds. The other side (B), read from the same measurement by
-applying the Π operator, holds on for about 895 microseconds: six times
-longer. They do not decay together. They take turns. First our side
-fades. Then, slowly, the other side follows. The bridge does not slam
-shut. It narrows gradually, one side at a time.
-
-This is not a computed complement. This is Π applied to hardware-
-measured density matrices. The off-diagonal elements ARE the other
-side. They were measured in the same experiment, with the same shots,
-at the same time.
+In plain language: one half fades, the other half stays.
 
 ### What the data shows
 
-Our side (A) crosses 1/4 at approximately 140 us. The Π side (B)
-crosses 1/4 at approximately 895 us. The other side lives **6x longer**
-on real silicon.
+The coherences fade. They fall with T₂* ≈ 110 μs, and CΨ passes ¼ on
+the way down, at 114.7 μs
+([IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)).
+From 261 μs on, less than a tenth of them is left. What little is seen
+late is a static offset with the pattern of a measurement error, its
+cause still open
+([Fixed Point Shadow](../experiments/hardware/FIXED_POINT_SHADOW.md)).
+The star marks the decay of a qubit left alone. The T2 of the calibration
+data, 298 μs for this qubit on that day, is an echo time: a pulse in the
+middle takes part of the fading back.
 
-The bridge is open (both > 1/4) for the first ~112 us. Then it is half
-open (B still quantum, A classical) for ~750 us. Then it closes.
+The populations stay. In every row they add up to one, as they must: the
+qubit is always found in one of the two. What changes is how that one is
+shared out: the qubit slowly sinks into its lower level, from half and
+half to 85 against 15, with T₁ ≈ 241 μs on this record.
 
-During the half-open window: information can still flow from the quantum
-side (B) to the classical side (A), but not back. This is the one-way
-channel that dCΨ/dt < 0 predicts. The bridge does not slam shut. It
-narrows gradually, one side at a time.
+### What the mirror says about it
+
+The palindrome is a statement about rates: rate d pairs with rate
+2Σγ - d. For one qubit whose only noise is dephasing, the populations
+do not fade at all, rate 0, and the coherences fade at rate 2γ. Zero
+pairs with 2γ. The partner of the half that fades is the half that
+stands still. One pays everything, the other nothing, and together
+they always pay the same.
+
+On the chip the populations do move, because a qubit also loses
+energy, and that is T₁. Dephasing alone pairs the rates, and so does
+energy loss alone. The two together, as on this chip, do not
+([F137](ANALYTICAL_FORMULAS.md#f137)). T₂* and T₁ are two clocks
+running in one qubit, and neither is the mirror image of the other.
+
+### Why the mirror image has no CΨ of its own
+
+It is tempting to go one step further: apply Π to every measured
+density matrix, put the image into the formula for CΨ (Tr(ρ²), times the
+sizes of the two off-diagonal entries added up), and wait for the other
+side to cross ¼. A number comes out, but it is not the CΨ of a second
+state. In the image, our two populations stand where a state
+keeps its coherences. They add up to one, so the image's coherence is
+one at every moment, however much of ours has faded. And our two
+coherences stand where a state keeps its populations: two complex
+numbers that in general do not add up to one. What Π makes of a state
+is its mathematical counterpart, not a second qubit that lives longer.
+
+Once the coherences are gone, the number that comes out is simply
+1 - C, what our own purity lacks to one. It shrinks as the qubit sinks
+into its lower level. That is the T₁ clock once more, read in the
+mirror ([F35](ANALYTICAL_FORMULAS.md#f35)).
 
 ### What this means for interpretation
 
 The calibration patterns (Qubit 98, Qubit 72) showed alternation over
-days. That alternation is real - T2 fluctuates, crossings happen - but
+days. That alternation is real - T1 and T2 fluctuate, and r passes R* - but
 calling the complement "the other side" was premature.
 
 The tomography data shows something more precise: both sides exist
 simultaneously in every density matrix. They are not alternating in
-time. They are coexisting in the state. The populations decay at one
-rate. The coherences (Π-mapped partners) decay at another. The
-palindromic pairing is not a pattern across days. It is a structure
-within each measurement.
+time. They are coexisting in the state. One fades, the other stays.
+The two sides are not a pattern across days. They are the two halves
+of each measurement.
 
-The bridge is not something that opens and closes over days. It is
-something that exists in every quantum state, at every moment, and
-gradually narrows as decoherence transfers weight from the quantum
-side to the classical side. What the daily calibration patterns show
-is the CUMULATIVE result of this continuous process, sampled once per
-day at whatever T2 the qubit happens to have.
+The bridge is not something that opens and closes over days. Every run
+opens it anew: the qubit is prepared with its coherences at full
+strength, and they fade while the populations stay. What the daily
+calibration patterns show is how the two calibration times stand to each
+other that day: an X when, by these times, the coherences fade so much
+faster than the qubit sinks that the normalized purity dips below ¼ in
+between. The state itself can say otherwise. On February 9 the
+calibration of Qubit 52 gives a . (r = 0.67), and the normalized purity
+of its measured state does dip, to 0.16 at 149 μs. Left alone, this qubit
+fades with its T₂* and not with the echo time, and it sinks to 85 against
+15, not all the way down to |0⟩.
 
 ### Data source
 
@@ -342,32 +380,14 @@ day at whatever T2 the qubit happens to have.
 - Qubit: 52
 - Date: February 9, 2026
 - Shots: 8192 per circuit
-- Time points: 25 (0 to 895 us)
+- Time points: 25 (0 to 895 μs)
 - Tomography: Full single-qubit state tomography (measuring in all
   three Pauli bases X, Y, Z to reconstruct the complete density matrix)
 - Raw data: [ibm_tomography_feb2026/](../data/ibm_tomography_feb2026/) (density matrices),
   [ibm_history/](../data/ibm_history/) (calibration history)
-- Analysis: Π conjugation applied to measured density matrices,
-  CΨ computed from both the original and Π-transformed states
-
-### Why the other side lives longer
-
-Our side decays with T2, the coherence time (how fast quantum
-superposition is lost). The other side decays with T1, the relaxation
-time (how fast energy is lost). On almost every qubit ever built,
-T1 is much longer than T2. For Qubit 52 on that day: T2 ≈ 150 μs,
-T1 ≈ 900 μs.
-
-The 6x ratio is T1/T2 for this qubit. Our side's CΨ decays with T2
-(coherence time, ~150 μs, fast). The Π side's CΨ decays with T1
-(relaxation time, ~900 μs, slow). This is the palindromic pairing:
-rate d pairs with 2Σγ - d. One fast, one slow. Always balanced.
-
-In plain language: the two sides of the palindrome live on different
-clocks. Our side runs fast and fades quickly. The mirror side runs
-slow and lingers. This is not a coincidence. It is the pairing: the
-faster one side decays, the slower its partner must decay. The
-mathematics guarantees it.
+- Analysis: populations, coherence and CΨ read off each measured
+  density matrix; the crossing time, T₂* and T₁ from
+  [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)
 
 ---
 
@@ -375,8 +395,8 @@ mathematics guarantees it.
 
 The two sections above describe what March 25, 2026 had: a 6-month
 calibration history, a hand-built X/. visualization that was self-corrected
-the same day, and a tomographic measurement on a single qubit showing the
-chiral pair acting on real silicon.
+the same day, and a tomographic measurement that holds both halves of a
+single qubit's state.
 
 Six weeks have passed. The patterns we named that day are now primitives
 in the framework. The corrections we made are now structural readings
@@ -387,11 +407,11 @@ new ones on a different chip. Here is what changed, and what stayed.
 
 The five qubits in the table above (Q72, Q98, Q105, Q70, Q68) and the
 Q80 anchor mentioned in the README were described in plain language:
-"balanced, rhythmic", "clear lifecycle: tune, pulse, fade", "consistent
+"balanced", "clear lifecycle: tune, pulse, fade", "consistent
 crosser", and so on. That language has been formalized.
 
-Each prose label is now an enum value with named thresholds in a new
-C# project (`RCPsiSquared.Core`, the framework primitive layer the
+Beside each prose label now stands an enum value with named thresholds,
+in a new C# project (`RCPsiSquared.Core`, the framework primitive layer the
 project added in April 2026 alongside the older `.Compute` engine).
 The relevant module is
 [QubitLifecycle.cs](../compute/RCPsiSquared.Core/Calibration/QubitLifecycle.cs).
@@ -405,18 +425,18 @@ Two derived statistics drive the classification:
 
 | March 25 prose                                 | May 5 archetype                                            | Statistic                            |
 |------------------------------------------------|------------------------------------------------------------|--------------------------------------|
-| "balanced, rhythmic" (Q72)                     | `Twitch` (high day-to-day flipping)                        | walk = 0.322                         |
-| "clear lifecycle: tune, pulse, fade" (Q98)     | `Twitch` at day-scale, `Lifecycle` at week-scale           | walk = 0.294                         |
+| "balanced" (Q72)                               | `Twitch` (high day-to-day flipping)                        | walk = 0.322                         |
+| "clear lifecycle: tune, pulse, fade" (Q98)     | `Twitch` (the classifier reads single days)                | walk = 0.294                         |
 | "long active phase, then silent" (Q105)        | `Lifecycle` (slow drift across boundary)                   | walk = 0.083                         |
 | "mostly silent, brief pulses" (Q70)            | `Twitch` (high walk despite low crossing)                  | walk = 0.294, crossing = 26%         |
 | "mostly silent" (Q68)                          | `Twitch`                                                   | walk = 0.300, crossing = 23%         |
-| "consistent crosser" (Q80, README anchor)      | `PulseStable` (always below R*, walk ≈ 0)              | walk = 0.000, crossing = 100%        |
+| "consistent crosser" (Q80, README anchor)      | `PulseStable` (mostly below R*, walk ≈ 0)              | walk = 0.000, crossing = 100%        |
 
 Q98 is illuminating: at week granularity (the visualization in this doc)
 it reads as a clear lifecycle arc; at day granularity (the unit the
 classifier operates on) it twitches across the boundary 53 days out of
-180. Both readings are correct on their respective scales. The doc's
-intuition was sound and is now expressible as code.
+180. Both readings are correct on their respective scales. Only the
+day scale is in the code; the arc is still read by eye.
 
 ### From X/. complement to F88b-Lens: three layers of "both sides"
 
@@ -429,13 +449,14 @@ underlying physics:
 
 1. **X/. complement from daily calibration** (the original intuition):
    tautological. Flipping bits always fills gaps.
-2. **Π applied to tomographic ρ** (March 25 add): real and t-dependent.
-   Diagonal vs off-diagonal carry the chiral pair. Q52's measurement
-   showed the 6× T1/T2 narrowing window between the two CΨ trajectories.
-3. **F88b-Lens Π²-odd memory fraction** (April–May add): a closed-form
-   quantity that reads the chiral content of any ρ
-   directly, without re-deriving it from a complement: the weight of
-   the Π²-odd, chiral-mirror-asymmetric part of ρ's memory. Π² parity
+2. **The two halves of a tomographic ρ** (March 25 add): real and
+   t-dependent. Π exchanges the diagonal half and the off-diagonal half.
+   On Q52 the off-diagonal half faded with T₂* ≈ 110 μs, while the
+   diagonal half kept its sum and relaxed with T₁ ≈ 241 μs.
+3. **F88b-Lens Π²-odd memory fraction** (April–May add): a quantity
+   that reads the chiral content of any ρ directly, without re-deriving
+   it from a complement: the weight of the Π²-odd,
+   chiral-mirror-asymmetric part of ρ's memory. Π² parity
    is a character of the Pauli letters, so a Π²-even Hamiltonian under
    Z dephasing holds that weight at zero from an X-basis product start,
    and what the lens reads there is the Π² parity of the Hamiltonian.
@@ -445,14 +466,14 @@ underlying physics:
    the truly 0.0022 (at equal rates YZ+ZY leaves |+−+⟩ in place), and the lens does not
    see the F87 class.
 
-Layer 3 is the not-tautological cousin of layer 2. It reads what the
-chiral mirror does at the level of the operator algebra, one time slice
-at a time (the readings above are at t = 0.8).
+Layer 3 is the cousin of layer 2. It reads what the chiral mirror does
+at the level of the operator algebra, one time slice at a time (the
+readings above are at t = 0.8).
 
 ### From observation to topology constraint
 
-The doc says: "16 qubits on IBM Torino oscillate around the ¼ boundary
-... they live at the boundary, where the pattern is most symmetric."
+The first part says: "16 qubits on IBM Torino have an X on between 5% and 95%
+of the days. ... They live at the boundary, where the pattern is most symmetric."
 That marginal observation is correct, and IBM Marrakesh shows the same
 phenomenon at higher density (33 of 156 qubits flipped sides in just
 five days between the April 25 and April 30 calibration snapshots).
@@ -464,19 +485,20 @@ of the chip: which pairs of qubits can perform a controlled-Z directly,
 without ancillary swaps), not just on per-qubit statistics. On Marrakesh
 the 91-day history surfaces 18 qubits stably below R* (the Q80
 archetype). They are scattered across the heavy-hex topology (IBM's
-Heron-r2 layout, where each qubit has two or three CZ-neighbours
+Heron-r2 layout, where each qubit has at most three CZ-neighbours
 arranged in a hex-honeycomb pattern with alternating sites omitted).
 Among those 18 stable-quantum qubits, exactly **one** pair is
 CZ-coupled: (Q126, Q127). No CZ-coupled triple of stably-quantum
 qubits exists on the chip.
 
-This means a uniform-quantum F88b-Lens chain cannot be built on
-Marrakesh today. The framework's prediction "every qubit on every
-quantum computer pairs across the boundary" is structurally true, but
-the hardware-substrate question of which combinations of regimes can
-be probed in a single circuit is a separate, narrower question. The
-doc named the boundary; the topology says where the boundary is
-crossable in groups.
+This means a uniform-quantum F88b-Lens chain that holds through the 91
+days cannot be built on Marrakesh. On a single day it can: the May 5
+snapshot has five CZ-coupled triples below R*. Every qubit on every
+quantum computer carries both halves in its density matrix, but the
+hardware-substrate question of which combinations of regimes can be
+probed in a single circuit is a separate, narrower question. The doc
+named the boundary; the topology says where the boundary is crossable in
+groups.
 
 A few hours after writing this paragraph, we pulled the same 91-day
 history for two more Heron-r2 chips (ibm_kingston and ibm_fez) via
@@ -484,9 +506,9 @@ the same calibration API, free of QPU charge. The picture changes per
 chip. Kingston has 32 PulseStable qubits over the same 91 days (vs
 Marrakesh's 18) and three CZ-coupled triples where ALL THREE qubits
 are PulseStable across the window: [23, 24, 25], [24, 25, 37], and
-[43, 56, 63]. The structural fact "uniform-quantum F88b-Lens chain not
-buildable" was Marrakesh-specific, not framework-fundamental. Kingston
-opens what Marrakesh blocks.
+[43, 56, 63]. That no such chain lasts through the window is a fact about
+Marrakesh, not about the framework. Kingston opens what Marrakesh
+blocks.
 
 ### From per-qubit to per-path workflow
 
@@ -502,7 +524,8 @@ QubitTimeline   → LifecycleSummary.For(history, path)    → DriftVerdict
 Two verdicts per path, addressing two distinct questions:
 
 - **Snapshot regime mix**: is this path uniform-quantum, uniform-classical,
-  regime-mixed, or not-addressable on the chip?
+  regime-mixed, or not-addressable on the chip? (In the code: all below
+  R*, all at or above R*, mixed, not addressable.)
 - **Multi-day drift stability**: are these qubits in stable archetypes
   over the experiment-window timescale, or twitchers that will read
   different physics from one day to the next?
@@ -524,11 +547,12 @@ cannot carry.
 
 The regime-uniformity reading of the 22× gap makes a prediction: a
 uniform-quantum chain should read a clean truly-baseline too. Marrakesh
-cannot build one, so the test went to Kingston the same day.
+has none that lasts, so the test went to Kingston the same day.
 
 The Kingston topology-constraint relaxation (three stable-quantum
 PulseStable triples vs Marrakesh's zero) made an experiment possible
-that Marrakesh had blocked: the F83 Hamiltonians on a uniform-quantum chain.
+that Marrakesh had blocked: the F83 Hamiltonians on a uniform-quantum
+chain that lasts.
 Path [43, 56, 63] on ibm_kingston, the most balanced of the three
 triples (r mean 0.103 / 0.089 / 0.104, walk 0 / 0 / 0.022 across 91
 days, below R* on 91 / 91 / 90 of them). Job d7sqjpiudops73976960, 4096 shots/basis,
@@ -581,10 +605,11 @@ One reading and two findings from one run:
    several paths of each composition in one job, under one script,
    each run more than once.
 
-2. **The F83 fingerprints on a second backend.** Kingston shows the
-   four fingerprints of the Marrakesh run (pi2_odd_pure ⟨X₀Z₂⟩ = −0.774,
-   pi2_even_nontruly ⟨X₀X₂⟩ = +0.843, mixed ⟨Z₀X₂⟩ = −0.724, truly
-   ⟨Y₀Z₂⟩ = +0.642).
+2. **The F83 fingerprints on a second backend.** Kingston
+   (pi2_odd_pure ⟨X₀Z₂⟩ = −0.774, pi2_even_nontruly ⟨X₀X₂⟩ = +0.843,
+   mixed, here XY+YZ, ⟨Z₀X₂⟩ = −0.724, truly ⟨Y₀Z₂⟩ = +0.642) shows the
+   four fingerprints of the Marrakesh run of April 30 on [4, 5, 6]
+   (−0.849, +0.919, −0.721, +0.670).
 
 3. **The Π²-odd memory of XY+YX reproduces on a second Heron-r2 chip.**
    Kingston pi2_odd_pure (0.7409) is 3.1% from Marrakesh's (0.7646);
@@ -598,11 +623,12 @@ cooled. We just learned to read it."
 
 That line is what is the same. The framework has not changed; we have.
 We have built tools to read the boundary that we previously described
-in prose. Q52's tomographic measurement on February 9, 2026 showed the
-chiral pair acting on hardware. Q126 and Q127 still sit on Marrakesh
-as the only stably-quantum pair that chip allows. The uniform-quantum
-3-chain that Marrakesh blocks ran on Kingston the same day this
-section was written, qubits [43, 56, 63], in three commits: data
+in prose. Q52's tomographic measurement on February 9, 2026 still holds
+both halves of one state, the half that fades and the half that stays.
+Q126 and Q127 still sit on Marrakesh as the only CZ-coupled pair of
+stably-quantum qubits on that chip. The lasting uniform-quantum 3-chain that Marrakesh
+blocks ran on Kingston the same day this section was written, qubits [43, 56, 63],
+in three commits: data
 pulled, chain selected, hardware run, F88b-Lens analysis, confirmation
 registered. The framework is the same; the cockpit caught up; the
 hardware answered the question it was asked, and the repeat runs
@@ -647,27 +673,31 @@ If this is your first time here, these documents explain the concepts
 used on this page:
 
 - **What is CΨ and why ¼?** [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md)
-  gives the seven-layer proof. Short version: CΨ = purity x coherence,
+  goes through the argument in seven layers and says for each what is
+  proven. Short version: CΨ = purity x coherence,
   ¼ is where the discriminant of R = C(Ψ+R)² vanishes (fold catastrophe).
 - **What is Π?** [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md).
   Π swaps populations and coherences, producing the exact palindromic pairing.
 - **Why does this matter?** [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md)
-  connects the palindrome to the incompleteness proof: noise is not random,
-  it is a structured channel from an external source.
-- **What was found today?** [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)
-  observed MI peaking at the ¼ crossing (fold catastrophe in action),
-  CΨ oscillation (227 heartbeats), and the XOR pulse train.
-- **What can we rule out?** [Exclusions](EXCLUSIONS.md) lists five things
-  the mathematics proves impossible.
-- **The full picture:** [Reading Guide](READING_GUIDE.md) gives three paths
-  through the project depending on your background.
+  connects the palindrome to the incompleteness proof: the system is open,
+  and a pattern written into its noise can be read back from inside. That
+  the noise comes from outside is the reading that document is built on.
+- **What else was found that day?** [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md):
+  on a chain of seven qubits, sampled every half time unit, the two ends
+  share the most information in the same row in which their CΨ is first
+  seen below ¼; and next to a quiet third qubit a Bell pair crosses ¼ up
+  to 81 times.
+- **What can we rule out?** [Exclusions](EXCLUSIONS.md) lists what the
+  mathematics excludes, each with the scope of its proof.
+- **The full picture:** [Reading Guide](READING_GUIDE.md) gives ten paths
+  through the project; pick the one that draws you in.
 
 ---
 
 ## Ten Weeks Later: The Boundary Is a Field (July 18, 2026)
 
-This document counted residents: the 16 oscillators of the original
-March 25 table, the stable archetypes the May 5 update typed. A
+This document counted residents: the 16 qubits of the original
+March 25 count, the stable archetypes the May 5 update typed. A
 four-machine pass over the same calibration histories now counts
 visitors: on Torino, Marrakesh,
 Kingston and Fez, 110 / 135 / 95 / 104 qubits (61–87% of each chip)
@@ -676,8 +706,8 @@ not a rim where a few special qubits live; it is a field the whole
 chip moves through.
 
 The same pass answers a question this document never asked: whose
-property is the clock? Variance decomposition of the daily 1/T2 rates
-gives ICC 0.74–0.87 on all four machines; a qubit's dephasing rate is
+property is the clock? Variance decomposition of the logarithm of the
+daily 1/T2 rates gives ICC 0.74–0.87 on all four machines; a qubit's dephasing rate is
 a stable property of its site, not day-noise. Full method, the
 two-regime chip-drift split, and the pre-registered null (no
 compensation visible at chip scale) live in

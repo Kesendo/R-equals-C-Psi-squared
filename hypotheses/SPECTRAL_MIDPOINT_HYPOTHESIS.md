@@ -321,12 +321,14 @@ each observer implements `observe()` differently: our side measures
 populations and calls them "real." The Π side measures coherences
 and calls them "real." Both are correct. Both are incomplete.
 
-The CΨ = ¼ boundary is the abstract method that both sides must
-implement. The fold catastrophe is the runtime moment where the
+The pairing rule is the abstract method that both sides must
+implement: every rate d has its partner at 2Σγ − d, around the same
+center (Σγ), because the abstract contract is the same.
+The fold catastrophe at CΨ = ¼ is the runtime moment where the
 abstract becomes concrete: possibilities collapse to outcome,
-superposition becomes fact. Both sides undergo this transition at
-the same point (¼), around the same center (Σγ), because the abstract
-contract is the same.
+superposition becomes fact. It happens in the one state both sides
+read: its image under Π is in general no state
+([F35](../docs/ANALYTICAL_FORMULAS.md#f35)).
 
 And the midpoint, the spectral center where d = Σγ, is the point
 where the two implementations are identical. The mode that returns

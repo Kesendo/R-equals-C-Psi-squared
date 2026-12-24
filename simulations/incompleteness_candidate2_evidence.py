@@ -254,7 +254,7 @@ for o in "ABCD":
 gate("3a  A, C, D lose more than half their purity",
      all(traj[o][0][0] - traj[o][0][-1] > 0.5 for o in "ACD"),
      "drops: " + ", ".join("%s=%.6f" % (o, traj[o][0][0] - traj[o][0][-1]) for o in "ACD"))
-gate("3b  B is a near-identity channel",
+gate("3b  B leaves the purity nearly untouched",
      traj["B"][0][0] - traj["B"][0][-1] < 0.01,
      "drop = %.6f, so it can carry no weight either way"
      % (traj["B"][0][0] - traj["B"][0][-1]))

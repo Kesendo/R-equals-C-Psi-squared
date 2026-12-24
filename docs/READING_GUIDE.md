@@ -897,10 +897,11 @@ from: R = CΨ² is the recursion whose discriminant draws the boundary.
 
 7. [Both Sides Visible](BOTH_SIDES_VISIBLE.md): The quarter on real
    silicon. 180 days of IBM Torino calibration data, 133 qubits, more
-   than 24,000 measurements, each day's T1 and T2 fed into a free qubit
+   than 24,000 records, each day's T1 and T2 fed into a free qubit
    prepared in |+⟩ to see whether its normalized purity dips below ¼:
    qubits crossing and re-crossing, nobody having programmed any of it.
-   If one document could convince a skeptic, this is the one.
+   And one qubit measured whole at 25 moments: its coherences fade, its
+   populations stay.
 
 **After this you know:** ¼ is not a tuning knob. It is the discriminant
 of a self-referential quadratic, the cusp of the Mandelbrot cardioid,

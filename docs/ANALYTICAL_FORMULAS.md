@@ -449,6 +449,7 @@ pair level. The three sweeps are separate runs, not a cross product.
 **Source:** [Absorption Theorem Proof](proofs/PROOF_ABSORPTION_THEOREM.md),
 [Absorption Theorem Discovery](../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md)
 
+<a id="f3"></a>
 ### F3. Decay rate bounds (Tier 1, corollary of Absorption Theorem)
 
     min rate = 2*gamma       (w=1 modes, pure sector)
@@ -949,9 +950,14 @@ Platform-independent. Bell states: ~10x entanglement penalty.
 **Replaces:** CΨ(t) trajectory simulation for crossing time.
 **Source:** [Universal Quantum Lifetime](../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md)
 
+<a id="f13"></a>
 ### F13. r* threshold (Tier 2-3, calibration-model proxy)
 
     r* = T2 / (2*T1) = 0.2128
+
+The proxy is the normalized purity 2Tr(ρ²) − 1 of a free qubit that starts in |+⟩
+and relaxes to a cold |0⟩: below r* it dips below ¼, above r* it does not. CΨ
+itself crosses ¼ at every ratio of the two times ([F24](#f24)).
 
 Within the same-equation, self-classifying calibration-model proxy, this
 threshold partitions the model output: 2,417 / 24,073 proxy-below rows, and
@@ -960,7 +966,7 @@ performed for these calibration rows. The classifications are not observed
 crossing frequencies and not a false-positive validation.
 
 **Valid for:** single qubit, amplitude damping + dephasing, T2echo basis.
-**Replaces:** repeated CΨ(t) evaluation inside this proxy only; it does not
+**Replaces:** repeated evaluation of that curve inside this proxy only; it does not
 replace tomography or predict observed crossings per qubit.
 **Source:** [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md),
 [IBM Hardware Synthesis](../experiments/hardware/IBM_HARDWARE_SYNTHESIS.md)
@@ -1026,7 +1032,8 @@ Angular distance from CΨ = 1/4 boundary. θ = 0 at crossing.
 **Replaces:** nothing directly, but provides geometric intuition.
 **Source:** [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md)
 
-### F24. Generalized crossing equation (Tier 1, algebraic; one-run fitted comparison)
+<a id="f24"></a>
+### F24. Generalized crossing equation (Tier 1, algebraic; compared with two runs)
 
     C   = 1 - b^r + b^{2r}/2 + b^2/2
     Psi = b
@@ -1035,23 +1042,33 @@ Angular distance from CΨ = 1/4 boundary. θ = 0 at crossing.
     b = e^{-t/T2*},   r = T2*/T1
 
 Extends F12 (pure dephasing, r -> 0) to finite T1.
-Polynomial approximation (max error < 0.001):
+Polynomial approximation (max error < 0.001 for 0 <= r <= 1):
 
     t*(r)/T2* ~ 0.858 + 0.012*r + 0.375*r^2 - 0.019*r^3 - 0.084*r^4
 
 | r = T2*/T1 | t*/T2* | Regime           |
 |------------|--------|------------------|
 | r -> 0     | 0.858  | Pure dephasing   |
-| r = 0.5    | 0.950  | T1 = 2*T2        |
-| r = 1      | 1.141  | T1 = T2          |
+| r = 0.5    | 0.950  | T₁ = 2·T₂*       |
+| r = 1      | 1.141  | T₁ = T₂*         |
 
-One-run fitted comparison: IBM Torino qubit 52 Model 3 fits T₁ and T₂ freely
-across the same 25 tomography points (MAE = 0.053). Its fitted curve crosses
-1/4; 1/4 was not a fit target. This is a descriptive feature of the
-same fitted record, not independent validation, and it does not validate the
-model outside this run.
+Compared with two runs on IBM Torino. Qubit 52: with T₂* = 110.1 μs, fitted to the same 25
+points, and the calibration's T₁ = 221.2 μs the equation puts the crossing at 104.5 μs; the
+record, read with a cubic spline, crosses at 114.7, 9.7% later. A free fit of T₁ and T₂ to the normalized purity
+2C − 1 of the same 25 tomography points (Model 3, MAE = 0.053) meets the first ¼
+passage of that purity, 113 μs against 111 and without 1/4 as a fit target, misses
+the way back up, 405 μs against 296, and puts the crossing of CΨ at 133 μs. Qubit 80 ([Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md)): with
+the same-day T₂* = 17.36 μs and T₁ = 143.1 μs the equation puts the crossing at
+15.01 μs. A straight line between the samples at 13.2 and 19.8 μs puts the record's
+crossing at 15.29, 1.9% later; other ways of reading that gap put it between 14.9 and
+16.1, from 0.6% early to 7.2% late, and the equation's own curve read on the same straight
+line crosses at 15.4. Both comparisons start the equation from a perfect
+|+⟩, while the records start at CΨ = 0.885 and 0.877; from the first states as measured it
+crosses at 96.7 and 13.9 μs, and the records, both read on a straight line, are 18.9% and
+9.9% late. Neither record relaxes to |0⟩ as the equation has it: ⟨Z⟩ levels off near 0.71
+and 0.52. Two runs do not validate the model outside themselves.
 
-**Valid for:** single qubit |+> under combined T1 + T2* decay.
+**Valid for:** single qubit |+> under exponential T2* decay with T1 relaxation to |0>.
 **Replaces:** F12 when T1 is finite; numerical CΨ(t)
 simulation for superconducting qubits.
 **Source:** [IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md)
@@ -1494,18 +1511,47 @@ and 2 decaying choices (X, Y) per site. This fixes d = 2 algebraically.
 **Replaces:** dimensional search for palindrome-compatible systems.
 **Source:** [Qubit Necessity](QUBIT_NECESSITY.md)
 
-### F35. Dual-perspective lifetime ratio (Tier 2, hardware-validated)
+<a id="f35"></a>
+### F35. One qubit in the mirror: the image's coherence is the trace of the original (Tier 1, algebraic; read on one hardware record)
 
-    t_cross(Pi side) / t_cross(direct) ~ T1 / T2
+    rho = (I + x*X + y*Y + z*Z)/2,    M = Pi(rho) = rho^T * X = (x*I + X + i*y*Z + i*z*Y)/2
 
-IBM Torino qubit 52: CΨ_A crosses 1/4 at ~140 us, CΨ_B (Π
-perspective) at ~895 us. Factor ~6x. The palindromic partner
-decays at the T1 rate, not T2.
+    off the diagonal:   M_01 = rho_00,  M_10 = rho_11    -->    |M_01| + |M_10| = 1
+    on the diagonal:    M_00 = rho_10,  M_11 = rho_01    -->    Tr M = x
+    Tr M^2 = 1 - C + x^2,    C = Tr rho^2
 
-**Valid for:** single qubit under T1 + T2 decay, both CΨ
-perspectives computed from the same density matrix.
-**Replaces:** dual-perspective CΨ simulation.
-**Source:** [Both Sides Visible](BOTH_SIDES_VISIBLE.md)
+Π puts the two populations of a qubit where a state keeps its coherences,
+and its two coherences where a state keeps its populations. The image's ℓ₁
+coherence is 1 for every state at every time, and its trace is x, so the one
+state whose image is a state is |+⟩, its own image. The CΨ formula evaluated
+on the image returns Tr M²: a number, but not the CΨ of a second state. While
+coherences are left it also reads their direction (for |+i⟩ it starts at 0).
+Once they are gone it is 1 − C = 2ρ₀₀ρ₁₁, and it passes ¼ where |z| passes 1/√2.
+
+Dephasing never moves z; relaxation does. From z = 0 towards z∞ it gets there at
+
+    t = T1 * ln( |z_inf| / (|z_inf| - 1/sqrt(2)) ),    never if |z_inf| <= 1/sqrt(2).
+
+For a cold ground state, z∞ = 1, that is T₁·ln(2 + √2) = 1.228·T₁. So where the
+coherences are gone by then, the two passages of ¼, that of CΨ and that of the
+image's number, read two clocks of one qubit, T₂* and T₁. They are not a pair of
+the palindrome, whose rates on one dephased qubit are 0 and 2γ.
+
+**Read on hardware:** IBM Torino qubit 52, 25 tomographies: CΨ passes ¼ at
+114.7 μs with T₂* = 110.1 μs, and z climbs to 0.710 at the last sample, 895 μs.
+The fit, z∞ = 0.710 ± 0.006 with T₁ = 241 ± 8 μs, does not decide whether z
+passes 1/√2 = 0.707 at all.
+
+**Valid for:** one qubit, any state; Π the Z-dephasing mirror of [F1](#f1); the
+time t for an exponential approach of z to z∞.
+**Replaces:** applying Π to a one-qubit state and evaluating CΨ on the image.
+**Source:** [Both Sides Visible](BOTH_SIDES_VISIBLE.md),
+[IBM Quantum Tomography](../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md);
+Π as the transpose followed by X, at one site and at N:
+[Π = R∘D, §1](proofs/PROOF_PI_FACTORS_AS_R_TIMES_D.md);
+that the image of a state is in general no state, at any number of qubits:
+[On the Wave Recognizing That It Is Not Alone](../reflections/ON_THE_WAVE_RECOGNIZING_THAT_IT_IS_NOT_ALONE.md).
+Gate: [`test_torino_shadow_records.py`](../simulations/tests/test_torino_shadow_records.py).
 
 ---
 

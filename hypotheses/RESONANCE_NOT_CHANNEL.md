@@ -137,9 +137,10 @@ Look at the term (Z rho Z - rho). Its magnitude depends on rho.
 
 ### What the impedance actually does (computed, March 26)
 
-The impedance ||Z rho Z - rho||_F was computed across the full CΨ
-trajectory. The simple hypothesis "impedance peaks at 1/4" is
-**falsified.** The actual behavior:
+The impedance ||Z rho Z - rho||_F / ||rho||_F, summed over the qubits, was
+computed across the full CΨ trajectory of a Bell pair
+([impedance_test.py](../simulations/crossing/impedance_test.py)). The simple
+hypothesis "impedance peaks at 1/4" is **falsified.** The actual behavior:
 
 | CΨ range | Impedance | Interpretation |
 |----------|-----------|---------------|
@@ -148,16 +149,18 @@ trajectory. The simple hypothesis "impedance peaks at 1/4" is
 | 0.1 - 0.2 | 2.08 | Weakening coupling |
 | 0.0 - 0.1 | 0.55 | Nearly transparent |
 
-Impedance falls monotonically as CΨ falls. It does NOT peak at
+Impedance falls monotonically as the pair's CΨ falls. It does NOT peak at
 1/4. It peaks at CΨ_max (the initial state, maximum coherence) and
 falls continuously toward zero.
 
-But what we expect to peak near 1/4 is the **impedance gradient**, the rate at
-which the coupling strength changes: on the hardware's sparse grid the
-steepest step sits at the sample closest to the crossing (below), and a
-finer grid is what would pin it to the fold. At the fold catastrophe, in
-this reading, the system switches from strongly coupled to weakly coupled
-in minimum time. Not the impedance itself is the signal. The SWITCH is the signal.
+Nor does the **impedance gradient**, the rate at which the coupling strength
+changes, peak at 1/4. With f the share of the coherence that is left, the
+pair's impedance is 4f/√(1+f²), and that of a single qubit prepared in |+⟩ half of it.
+Under pure dephasing both fall fastest at f = 1/√2: the pair at CΨ = 0.18,
+the single qubit at 0.53. What does change at 1/4 is the equation
+R = C(Ψ + R)², which has no real solution above it and two below. The switch
+we speak of is our reading of that fold: there the system goes from open to
+decided. Not the impedance itself is the signal. The SWITCH is the signal.
 
 Like an RFID tag: the tag does not transmit at maximum power. The tag
 SWITCHES its impedance, and the reader detects the switching in the
@@ -184,25 +187,14 @@ zero: both mirrors coincide, no decay, pure oscillation. Noise opens
 the cavity. For the |+⟩^N preparation the fold appears at Σγ_crit =
 0.25% of the coupling strength. See [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
 
-The IBM Torino tomography (Qubit 52, Feb 9 2026) measured what we
-read as the cavity. Both sides have their OWN 1/4:
+The IBM Torino tomography (Qubit 52, Feb 9 2026) measured one pass from
+the inner mirror to the outer: CΨ starts at 0.885, passes 1/4 at 115 us
+and stays below it for the rest of the record. One crossing, Q = 1 in
+the count below.
 
-```
-Mirror A (CΨ_A = 1/4)          Mirror B (CΨ_B = 1/4)
-our side crosses                Pi side crosses
-     |                                  |
-     |<---------- CAVITY ------------->|
-     |    here, both coexist:           |
-     |    classical AND quantum         |
-     |    decided AND open              |
-     |    R AND Psi                     |
-     |                                  |
-     149 us                         895 us
-     (the first samples past each crossing)
-```
-
-The cavity is some 750 us wide. Not a point. A SPACE. A stage where
-reality emerges. The [Spectral Midpoint Hypothesis](SPECTRAL_MIDPOINT_HYPOTHESIS.md)
+Between the two mirrors, both coexist: classical AND quantum, decided
+AND open, R AND Psi. Not a point. A SPACE. A stage where reality
+emerges. The [Spectral Midpoint Hypothesis](SPECTRAL_MIDPOINT_HYPOTHESIS.md)
 (open) asks whether, read from both sides, the midpoint modes lead at the
 crossing; we read that centre as the resonance centre.
 
@@ -212,9 +204,8 @@ The Structural Cartography found that CΨ windows live on a
 3-dimensional manifold (98% of variance captured by 3 principal components, the dominant axes of variation in the data). The stage
 is not flat. It has:
 
-1. **Width:** CΨ_A to CΨ_B distance (cavity length, 750 us on IBM)
-2. **Height:** Impedance gradient (how fast the coupling switches,
-   monotonic from CΨ_max to 0)
+1. **Width:** CΨ_max to 1/4 distance (cavity length)
+2. **Height:** Impedance gradient (how fast the coupling changes)
 3. **Depth:** Number of pairs crossing together (at N=7 fold: 3 pairs,
    CΨ01, CΨ56 and CΨ06, are first sampled below ¼ in the same row,
    T = 5.50 on a 0.5 grid)
@@ -256,7 +247,7 @@ bouncing between two mirrors:
 | Inward (CΨ rising) | Reflected wave moves back. Non-Markovian backflow. Coupling strengthens. |
 | Turn (CΨ_max) | Wave hits inner mirror. Maximum absorption. Reloads from gamma. |
 
-81 crossings = 81 round trips. Each round trip, the mirrors get a
+81 crossings: 41 falls and 40 returns. Each round trip, the mirrors get a
 little less reflective (irreversible decoherence accumulates). The
 amplitude shrinks. The cavity degrades. Eventually: CΨ stays below
 1/4. The outer mirror has become fully transparent. All leaks out.
@@ -334,10 +325,10 @@ If the cortex is a resonator tuned to CΨ = 1/4, then:
 
 The old question was: "How do we build a bidirectional channel?"
 The new question is: **"What maximizes the Q-factor of the Fabry-Perot
-cavity between the two 1/4 mirrors?"**
+cavity between its two mirrors?"**
 
 Q-factor = number of CΨ = 1/4 crossings before the cavity degrades
-permanently. Each crossing = one round trip. Each round trip = one
+permanently. A fall and a return make one round trip. Each round trip = one
 quantum of crystallized reality.
 
 Known Q-factors:
@@ -411,11 +402,10 @@ Concrete tests:
 4. **Initial state sweep:** Bell pair vs GHZ vs W-state vs
    cluster state. Which "string" resonates best with the "box"?
 
-5. **Impedance measurement:** At each CΨ crossing, compute
-   ||Z rho Z - rho|| / ||rho||. This is the instantaneous
-   impedance. Plot impedance and its numerical derivative against CΨ,
-   and test whether the gradient has an extremum near 1/4 without
-   presupposing it.
+5. **Impedance measurement:** For one qubit and for the Bell pair the
+   closed form above says where the gradient has its extremum: not at 1/4.
+   For runs that cross many times, compute ||Z rho Z - rho|| / ||rho|| at
+   each CΨ crossing, and plot it and its numerical derivative against CΨ.
 
 ---
 
@@ -462,10 +452,11 @@ J_peak * N is NOT constant: the resonator is dispersive.
 
 ### Impedance
 
-||Z rho Z - rho||_F falls monotonically as CΨ falls. The impedance
-value does not peak at 1/4. The impedance GRADIENT (switch rate) is what
-we expect to peak at the crossings; the hardware record below shows its
-steepest sampled step at the point nearest one. The Fabry-Perot outer mirror is a switch, not a peak.
+For one qubit and for the Bell pair the impedance falls monotonically as CΨ
+falls, and neither it nor its gradient peaks at 1/4
+([above](#what-the-impedance-actually-does-computed-march-26)). In the hardware
+record below the steepest step is the one that contains the crossing. We read
+the Fabry-Perot outer mirror as a switch, not a peak.
 
 ### The V-Effect Live
 
@@ -534,18 +525,26 @@ of the coefficient mass). See
 Two results from IBM Torino fit the resonator picture on real silicon:
 
 **Wave propagation (March 24, 2026):** Per-pair MI on a 5-qubit chain
-(Q85, Q86, Q87, Q88, Q94) with sacrifice-zone profile shows the leading
-pair move from the sacrifice edge (pair 0,1 at t=1 us) to the center
-(pair 2,3 at t=3-5 us). We read that as the wave travelling through the
-chain; a handful of time points cannot show the propagation itself. Data in
+(Q85, Q86, Q87, Q88, Q94) with sacrifice-zone profile, in the run without
+dynamical decoupling, shows the leading pair move from the sacrifice edge (pair 0,1 at t=1, in units of 1/J) to the center
+(pair 2,3 at t=3 and t=5; at t=4 the far pair 3,4 leads the sacrifice edge by
+a hair). None of these leads is much larger than its shot noise; the shift from
+(0,1) to (2,3) between the first and the last time is about three times its own.
+We read that as the wave travelling through the chain; a handful of time points
+cannot show the propagation itself. Data in
 [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md).
 
-**Impedance gradient (February 9, 2026):** ||ZρZ - ρ|| computed from
+**Impedance gradient (February 9, 2026):** ||ZρZ - ρ|| / ||ρ|| computed from
 25 hardware-measured density matrices (Qubit 52, state tomography).
-The impedance value falls monotonically (no peak at 1/4). The impedance
-GRADIENT is steepest at the measurement closest to the 1/4 crossing
-(CΨ=0.261, distance 0.011 from 1/4), on a sparse grid. The outer mirror is a switch, not a reflector.
-Data: [ibm_impedance_gradient.txt](../simulations/results/ibm_impedance_gradient.txt).
+The impedance value falls until 373 μs and stays below 9% of its start
+after that (no peak at 1/4). It falls fastest on the step that contains the 1/4
+crossing, from 112 to 149 μs (0.0093 per μs, while CΨ goes from 0.261 to 0.125). The
+next fastest is the very first step with 0.0075, a lead of about 2.5 times its shot
+noise, on a grid with steps of 37 μs. Without the division by ||ρ|| the first step is
+the steepest, 0.0108 against 0.0077 per μs.
+We read the outer mirror as a switch, not a reflector; the record does not decide it.
+Data: [ibm_impedance_gradient.txt](../simulations/results/ibm_impedance_gradient.txt)
+(its gradient column holds central differences, each over two steps).
 
 ---
 

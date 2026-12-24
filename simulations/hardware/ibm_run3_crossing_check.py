@@ -1,8 +1,8 @@
 """Reproduce the IBM Run 3 (Torino q80, 2026-03-18) crossing predictions.
 
 Pins the convention question for experiments/hardware/IBM_RUN3_PALINDROME.md: both
-locked predictions (9.47 us from the stale T2* = 11.0 us, 15.01 us from the
-same-day Ramsey T2* = 17.36 us) fall out of the STANDARD decay convention,
+predictions (9.47 us from the stale T2* = 11.0 us, locked before the run, and
+15.01 us from the same-day Ramsey T2* = 17.36 us, computed after it) fall out of the STANDARD decay convention,
 |rho_01|(t) = (1/2) e^{-t/T2*} with the T1 population term included
 (repo rate convention gamma = 1/(2 T2*), coherence e^{-2 gamma t}).
 
@@ -58,6 +58,6 @@ if __name__ == "__main__":
     print("\nCounterfactual pi convention (gamma = 1/(pi T2*)): "
           "t* = %.2f us, measured 15.29 us -- refuted." % t_pi)
     print("\nMeasured (8-point tomography): t* = 15.29 us; "
-          "same-day prediction deviation 1.9%.")
+          "1.9% after the same-day prediction, which starts from a perfect |+>.")
     print("\nAll doc predictions reproduce: %s" % ok)
     assert ok

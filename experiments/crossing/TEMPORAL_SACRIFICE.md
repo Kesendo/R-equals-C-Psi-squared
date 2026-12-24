@@ -457,17 +457,19 @@ Script: `dotnet run -c Release -- wave 7 0.344,0.001,0.001,0.001,0.001,0.001,0.0
 
 The sacrifice-zone experiment on IBM Torino (chain [Q85,Q86,Q87,Q88,Q94],
 no DD, 5 time points) supplies five coarse hardware samples. The selected
-per-pair MI values below come from 8192 shots per circuit:
+per-pair MI values below come from 4000 shots per circuit; t counts in units of 1/J
+(2, 6 and 10 Trotter steps):
 
 ```
          Pair:  (0,1)   (1,2)   (2,3)   (3,4)
-t=1.0 us       .027    .019    .011    .017     edge dominant
-t=3.0 us       .006    .010    .015    .006     center dominant
-t=5.0 us       .007    .006    .016    .009     center holds
+t=1            .027    .019    .011    .017     edge dominant
+t=3            .006    .010    .015    .006     center dominant
+t=5            .007    .006    .016    .009     center holds
 ```
 
-At t=1 pair (0,1) is largest among the four displayed values; at t=3-5 pair
-(2,3) is largest. With only five times, this ordering does not establish a
+At t=1 pair (0,1) is largest among the four displayed values; at t=3 and t=5
+pair (2,3) is largest. At t=2 and t=4, not displayed, the largest are (0,1) and,
+by a hair (0.0097 against 0.0094 on (0,1)), (3,4). With only five times, this ordering does not establish a
 continuous propagation direction or the same mechanism as the simulation.
 
 This data was collected for the DD comparison experiment. The changing
@@ -479,12 +481,12 @@ Data: [sacrifice_zone_hw_no_dd](../../data/ibm_sacrifice_zone_march2026/sacrific
 
 ### Finite hardware side record: impedance differences (February 9, 2026)
 
-The impedance ||ZρZ - ρ|| was computed from 25 hardware-measured
+The impedance ||ZρZ - ρ|| / ||ρ|| was computed from 25 hardware-measured
 density matrices (IBM Torino, Qubit 52, state tomography, 8192 shots).
 
 The displayed impedance values increase with CΨ; along the displayed
 decaying-time trajectory they fall with time. The largest displayed
-finite-difference magnitude is 0.0076 at the sample closest to the ¼
+finite-difference magnitude (a central difference, over two steps) is 0.0076 at the sample closest to the ¼
 crossing on this sparse grid:
 
 ```
@@ -494,7 +496,9 @@ t=149.1 us  CΨ=0.125   |d_imp/dt|=0.0071
 ```
 
 These sparse samples do not locate a continuous extremum exactly at ¼
-and do not establish fold causality. Reading the outer mirror of the
+and do not establish fold causality; for one qubit under pure dephasing the
+closed form puts the extremum at CΨ = 0.53
+([Resonance, Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md#what-the-impedance-actually-does-computed-march-26)). Reading the outer mirror of the
 Fabry-Perot cavity as a switch remains an interpretive invitation, not a
 result.
 

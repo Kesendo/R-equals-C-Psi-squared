@@ -20,7 +20,7 @@ The central claim: the self-referential fixed-point equation
 
 $$R_{n+1} = C(\Psi + R_n)^2$$
 
-has a discriminant boundary at $C\Psi = 1/4$. That coordinate is exact for this chosen normalized quadratic normal form; a reparameterization can move its numerical label without changing the fold type. The same normal form maps to $z_{n+1}=z_n^2+c$ and hence to the real cusp of its main cardioid. IBM hardware supplied three named sightings rather than a theorem over channels: the [first recorded crossing](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) (ibm_torino q52, February 2026), the [tightest single-point crossing](../../experiments/hardware/IBM_RUN3_PALINDROME.md) at 1.9% deviation (q80, March 2026), and the F25 purity-book trajectory $C\Psi(t)=f(1+f^2)/6$ fitted through the quarter with RMS residual 0.0097 ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)).
+has a discriminant boundary at $C\Psi = 1/4$. That coordinate is exact for this chosen normalized quadratic normal form; a reparameterization can move its numerical label without changing the fold type. The same normal form maps to $z_{n+1}=z_n^2+c$ and hence to the real cusp of its main cardioid. IBM hardware supplied three named sightings rather than a theorem over channels: the [first recorded crossing](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md) (ibm_torino q52, February 2026), the [crossing with a same-day T₂*](../../experiments/hardware/IBM_RUN3_PALINDROME.md), 1.9% after the equation's time for a perfect |+⟩ and 10% for the start as measured (q80, March 2026), and the F25 purity-book trajectory $C\Psi(t)=f(1+f^2)/6$ fitted through the quarter with RMS residual 0.0097 ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)).
 
 **The two variables, and two books.** C and Ψ are opaque scalars in the
 algebra. In the F25 purity book, `C=Tr(ρ²)` and
@@ -115,7 +115,7 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
   tomography saw the product C·Ψ cross the ¼ boundary during decoherence, the
   first time on hardware. See [the tomography record](../../experiments/hardware/IBM_QUANTUM_TOMOGRAPHY.md).
   The separate [Q52 residual record](../../experiments/hardware/FIXED_POINT_SHADOW.md)
-  holds 17 directional late-time samples, 9.5 σ above a shot-noise null
+  holds 17 directional late-time samples, the last 15 of them 9.5 σ above a shot-noise null
   (exponential decay, binomial shot sampling, one random phase per synthetic
   run). Its positive tail slope is cut-sensitive, its boundary-distance
   correlation reuses |ρ₀₁| through CΨ, and the algebraic fixed-point phase is
@@ -129,8 +129,8 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
   (ibm_torino q80, March 18, 2026): 1.9% deviation, the measured crossing at
   t\* = 15.29 μs vs the predicted 15.01 μs, i.e. matched to within 0.28 μs.
   Torino is a Heron r1 processor (133 qubits).
-  The 1.9% is within expected hardware systematics (T1/T2 calibration
-  drift, readout assignment error, crosstalk).
+  The 1.9% belongs to one reading of a 6.6 μs gap between two samples and to a
+  perfect |+⟩ at the start; from the start as measured the record is 10% late.
 - **The full trajectory** ([ibm_kingston, April 2026](../../data/ibm_cusp_precision_april2026/README.md)):
   the F25 closed form CΨ(t) = f(1+f²)/6, f = e^(−4γt), fitted point-by-point
   through the boundary with γ the only free parameter, RMS residual 0.0097.
@@ -141,9 +141,12 @@ valid for a monic quadratic $z^2 - 2bz + c = 0$ with finite $b>0$ in the discrim
 
 **The boundary is a field, not a rim** ([clock field](../../experiments/hardware/CLOCK_FIELD_SITE_OWNED.md), July 2026).
 Across four IBM machines (Torino, Marrakesh, Kingston, Fez), 61-87% of all
-qubits sit on both sides of the CΨ = ¼ boundary over a calibration window
-(e.g. Torino: 110 of 133). The ¼ boundary is not where a few special qubits
-live; it is a field the whole chip moves through.
+qubits sit on both sides of the calibration proxy's ¼ boundary over a window
+(e.g. Torino: 110 of 133). The quantity is the normalized purity 2C − 1 of a
+free |+⟩, which dips below ¼ when T₂/(2T₁) < R\*
+([F13](../ANALYTICAL_FORMULAS.md#f13)); CΨ itself crosses ¼ at every ratio. This
+boundary is not where a few special qubits live; it is a field the whole chip
+moves through.
 
 **The first Lindbladian spectrum (Bell+, two qubits; the layer's dynamics benchmark, one system ahead of its algebra).** The superoperator spectrum for Bell+ under Heisenberg coupling with local σ_z dephasing (γ = 0.1, J = 1) shows:
 

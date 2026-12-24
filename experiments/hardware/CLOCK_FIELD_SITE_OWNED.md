@@ -163,8 +163,8 @@ calibration measurement floor or at sub-chip scale.
 | Fez | 156 | 116 | **104** | 0.140 | 0.727 |
 
 The boundary counted here is the calibration proxy's: r crossing r*, the free-|+⟩ normalized purity dipping below ¼.
-[BOTH_SIDES_VISIBLE.md](../../docs/BOTH_SIDES_VISIBLE.md) tracked 16
-Torino qubits that oscillate frequently around the ¼ boundary, and its
+[BOTH_SIDES_VISIBLE.md](../../docs/BOTH_SIDES_VISIBLE.md) counts 16
+Torino qubits that are below it on between 5% and 95% of the days, and its
 May 5 update counted the stable archetypes. This is the complementary,
 weaker criterion applied to everything: how many qubits touch both
 sides at all. The answer: most of every chip. 61–87% of qubits sit on
@@ -173,7 +173,7 @@ rim where a few special qubits live; it is a field the whole chip
 moves through, machine by machine, at telegraph rates of 6–19% per day
 (median).
 
-The two strictnesses are two layers of one picture: the 16 oscillators
+The two strictnesses are two layers of one picture: those 16
 are the qubits that LIVE at the boundary; the 95–135 both-siders are
 the qubits that VISIT it. The boundary is dense in visits even where it
 is sparse in residents.

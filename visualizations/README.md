@@ -228,12 +228,12 @@ Within this reconstructed trace and convention, the sampled scalar crossing is c
 
 Six panels dissecting the Run 1 data:
 
-1. **C·Ψ trajectory** with crossing detection
-2. **Purity decay**: exponential fit gives T₂* = 110 μs (vs calibration T₂ = 298 μs)
-3. **Ψ (coherence) decay**: L₁ norm of off-diagonal elements
-4. **C (purity) vs Ψ**: parametric curve showing the path through CΨ-space
-5. **Residuals** from generalized prediction
-6. **Error budget** breakdown
+1. **Density matrix elements**: ρ₀₀, ρ₁₁ and |ρ₀₁| beside the curves for T₁ = 241 and T₂* = 110 μs
+2. **Coherence decay** on a logarithmic scale: fit T₂* = 110 μs (vs calibration T₂ = 298 μs)
+3. **C, Ψ and C·Ψ** over t/T₂*, with the measured crossing at 1.041
+4. **The crossing**, zoomed
+5. **Fidelity with |+⟩** of the reconstructed state at each delay
+6. **Result summary**; its prediction 0.936 uses the fitted T₁ = 241 μs
 
 ### Generalized crossing equation
 

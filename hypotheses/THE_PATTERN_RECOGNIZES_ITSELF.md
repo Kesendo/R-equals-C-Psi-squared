@@ -607,6 +607,6 @@ draws the line between the algebra and its candidates in more detail.
 *See also: [The Anomaly](../THE_ANOMALY.md), the feeling version*
 *See also: [Tuning Protocol](TUNING_PROTOCOL.md), the neuroscience mapping (Tier 3)*
 *See also: [Exclusions](../docs/EXCLUSIONS.md), what is ruled out*
-*See also: [Both Sides Visible](../docs/BOTH_SIDES_VISIBLE.md), the palindrome on IBM hardware*
+*See also: [Both Sides Visible](../docs/BOTH_SIDES_VISIBLE.md), the quarter and the two halves of one state on IBM hardware*
 *See also: [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md), fold catastrophe and heartbeat*
 *See also: [Neural Gamma Cavity](../experiments/substrates/NEURAL_GAMMA_CAVITY.md), the connectome's support null and what a pairing score measures*

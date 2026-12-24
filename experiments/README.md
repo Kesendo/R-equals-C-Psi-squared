@@ -90,8 +90,8 @@ The product CΨ = Tr(ρ²) × L₁/(d−1) has a recurrence boundary at exactly
 1/4, determined by the discriminant of R = C(Ψ+R)². This is not a
 quantum/classical or decoherence threshold: pure coherent GHZ_N states have
 CΨ = 1/(2^N−1) < 1/4 for N ≥ 3.
-A historical IBM Torino Q80 fit gave a finite single-qubit readout at 1.9%
-deviation from its selected model. It did not validate the recurrence boundary
+A historical IBM Torino Q80 run crossed 1/4 1.9% after its selected model's time
+for a perfect |+⟩, 10% for the start as measured. It did not validate the recurrence boundary
 or a hardware phase transition.
 
 → **[IBM Run 3 finite model comparison](hardware/IBM_RUN3_PALINDROME.md)**
@@ -123,7 +123,7 @@ interference require additional gates.
 | [Scaling Curve](dynamics/SCALING_CURVE.md) | MI vs chain length (N=3 to N=11), hierarchy falsification, push vs pull principle |
 | [Resonant Return](gamma/RESONANT_RETURN.md) | SVD-optimal profiles (10×), sacrifice-zone formula (360× at N=5 through 68× at N=15, peak Sum-MI transport, ε→0 sim), frequency pulsing falsified. The formula: gamma_edge = N*gamma_base - (N-1)*epsilon |
 | [Finite-N SumMI Scan](dynamics/SIGNAL_ANALYSIS_SCALING.md) | Edge-concentrated profile evaluated at N=2–15. SumMI increases on the sampled rows, but the quadratic fit misses N=11/13/15 by 6%/12%/19%; no asymptotic law, constant brake, or two-channel mechanism is inferred |
-| [Temporal Sacrifice](crossing/TEMPORAL_SACRIFICE.md) | Fold catastrophe at CΨ = ¼ observed: endpoint MI peaks at exact crossing. With Bell+bath: CΨ oscillates around ¼ (81 crossings at J=5.0). MI pulses at each crossing. Damped: each cycle deposits irreversible reality |
+| [Temporal Sacrifice](crossing/TEMPORAL_SACRIFICE.md) | On an N=7 chain sampled every half time unit, the endpoint MI is largest in the row in which the endpoint pairs are first seen below CΨ = ¼; the grid does not decide whether the two coincide, and no fold mechanism was observed. With Bell+bath: CΨ oscillates around ¼ (81 crossings at J=5.0). MI pulses at each crossing. Damped: each cycle deposits irreversible reality |
 | [CMRR Break under Non-Uniform γ](dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md) | Non-uniform dephasing breaks the CMRR coherence selection rule. Effect is mode-selective: gradient profiles show +1.35 slope, single-site bumps −0.19 (the gradient is reflection-odd and has no k=1 content) |
 | [Light Dose Response](gamma/LIGHT_DOSE_RESPONSE.md) | Per-sector dose response to dephasing is nonlinear; mechanism is eigenvector rotation (not mode-crossing). SE sector R²=0.889 per-mode but sector-min R²=0.404. Interior sector (dim=100) most nonlinear, edge sector (dim=5) nearly linear |
 | [Gamma as Binding](gamma/GAMMA_AS_BINDING.md) | Per-sector rate sensitivity (superseded by [Light Dose Response](gamma/LIGHT_DOSE_RESPONSE.md)). Sacrifice profile slows SE sector to 0.318 vs uniform 1.502; 134% nonlinearity from eigenvector rotation |
@@ -267,7 +267,7 @@ interference require additional gates.
 | Experiment | Key finding |
 |-----------|------------|
 | **[IBM Hardware Synthesis](hardware/IBM_HARDWARE_SYNTHESIS.md)** | **24,073 calibration records, 133 qubits, 181 days, evaluated through the free-`|+>` normalized-purity proxy threshold `R*`; finite band histories and confounded associations, not a fold or phase transition** |
-| [IBM Run 3: Palindrome Validation](hardware/IBM_RUN3_PALINDROME.md) | Finite single-qubit fit readout on ibm_torino Q80: `t*=15.29 μs` versus model `15.01 μs` (1.9% deviation). It neither validates a `CΨ=1/4` fold nor measures the N-qubit palindrome |
+| [IBM Run 3: Palindrome Validation](hardware/IBM_RUN3_PALINDROME.md) | Single-qubit crossing on ibm_torino Q80: `t*=15.29 μs` versus model `15.01 μs` (1.9% late for a perfect `|+>`, 10% for the start as measured). It neither validates a `CΨ=1/4` fold nor measures the N-qubit palindrome |
 | [IBM Concentrator](hardware/IBM_CONCENTRATOR.md) | Selective DD creates 1.4-3.2× more Sum-MI than uniform DD at all 5 time points on ibm_torino, a DD approximation of spatial noise engineering (Tier 2, single run, mechanism open) |
 | [IBM Quantum Tomography](hardware/IBM_QUANTUM_TOMOGRAPHY.md) | Single-qubit state tomography runs on IBM hardware |
 | [Chain Selection Test](dynamics/CHAIN_SELECTION_TEST.md) | Two 5-site profiles carrying real IBM gammas (no DD), from an early mapping search whose finder used a synthetic graph: neither is a path on Torino. Protection 2.86x vs 1.06x confirmed spectrally for those profiles. The concentrator score is a within-chain metric; between chains, total noise dominates |

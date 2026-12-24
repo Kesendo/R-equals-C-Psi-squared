@@ -131,29 +131,32 @@ Q3's decay create effective palindromic dephasing on Q1-Q2?
 
 **Result:** Q3's instability *does* damage Q1-Q2, and substantially: the
 pair's purity falls from 1.000000 to 0.471109 (amplitude damping),
-0.374586 (thermal bath) and 0.334815 (X+Y dephasing) over the run, and
+0.374586 (thermal bath) and 0.334815 (X+Y dephasing) by t = 20 at J = 1 and rate 0.1
+(with a stable Q3 it swings between 0.51 and 1), and
 the Bell coherence it was prepared in, |00⟩⟨11|, falls from 0.500000 to
-0.143612, 0.110308 and 0.017248. Only detuning leaves it nearly untouched
-(0.996993), which makes that fourth mechanism a near-identity channel that
+0.143612, 0.110308 and 0.017248. Only detuning leaves the purity near one
+(0.996993 there, never below 0.91): the pair then evolves almost unitarily, and this fourth mechanism
 can carry no weight either way.
 
 **What the three-qubit system does.** Scored at its own forced centre, the
 full generator is an **exact palindrome in every mechanism**: amplitude
 damping at −0.050000000, the thermal bath at −0.075000000, X+Y dephasing at
-−0.200000000, with relative power-sum residuals of 1.7e-17, 2.4e-17 and
+−0.200000000, with relative residuals of the first 20 power sums of 1.7e-17, 2.4e-17 and
 1.8e-16 by a route that uses no eigensolver. Those are the centres
 [F137](../ANALYTICAL_FORMULAS.md) predicts, −Σγ/2 for T1 and −Σ(γ↓+γ↑)/2 for
 a thermal bath. The instrument is not vacuous: amplitude damping's spectrum,
 whose centre is −0.050000000, scores 0.200 when it is offered −0.1 instead.
 
 **What the two-qubit marginal does, and why it decides nothing about origin.**
-A marginal over a spectator that is still coupled fails to pair for reasons
-unrelated to where the noise comes from. Through one pipeline, minimising
-over the centre in every row: a system with **no noise at all** gives 0.094;
-**external** dephasing on Q1-Q2 with Q3 coupled gives 0.177, worse than any
-internal mechanism; the internal mechanisms give 0.116, 0.125 and 0.149; and
-the marginal pairs, at 2.2e-16, only when Q3 is fully decoupled. Same verdict
-for external noise, internal noise, and no noise.
+A marginal over a spectator still coupled by Heisenberg bonds fails to pair for
+reasons unrelated to where the noise comes from. Through one pipeline, with Q3
+starting in |0⟩, read at t = 5 and minimising over the centre in every row (the number is
+the worst distance in the matching with the smallest total distance): a
+system with **no noise at all** gives 0.094; **external** dephasing on Q1-Q2 with
+Q3 coupled gives 0.177; the
+internal mechanisms give 0.116, 0.125 and 0.149 (the damping jump built as
+|1⟩⟨0|, which takes Q3 out of |0⟩), and detuning, a field of 10 on Q3, comes near, 0.0004;
+the one row that pairs, at 2.2e-16, has Q3 fully decoupled. Same verdict for external noise, internal noise, and no noise.
 
 **Why no experiment of this shape can decide it.** The "internal" source is
 modelled as a **Lindblad jump**, and a Lindblad dissipator is a coupling to
@@ -416,17 +419,18 @@ This document does not choose between the last three. What it establishes is
 narrower than any of them: the system is open, and the formalism cannot say
 more.
 
-A fourth direction emerged from the algebraic analysis of the Urqubit
-(April 1, 2026): the cross term {L_H, L_D + Σγ·I} vanishes exactly at
-N=2 and is nonzero at N > 2. This means oscillation (Hamiltonian) and
-cooling (dissipator) are Frobenius-orthogonal only for the single bond.
-At N > 2, they are woven together, and that weaving is not undone by
-reduction: the marginal over a coupled spectator fails to pair whether the
-noise is external, internal, or absent (§2, Candidate 2). Reading this loss
-of orthogonality as an arrow-of-time exclusion is a Tier-3 interpretation,
-not a time-reversal theorem: the dynamical
-separability criterion is the commutator [L_H, L_Dc], nonzero at every
-N. See
+A further direction emerged from the algebraic analysis of the Urqubit
+(April 1, 2026), for Heisenberg bonds under uniform Z-dephasing: the cross
+term {L_H, L_D + Σγ·I} vanishes exactly at N=2 and is nonzero at N > 2. This
+means the square of the centred generator splits into oscillation (Hamiltonian)
+squared plus cooling (dissipator) squared only for the single bond; at N > 2 the
+two are woven together. Tracing back down to two qubits does not return the
+single bond: its map pairs, and the marginal over a spectator coupled by
+Heisenberg bonds does not, whether the noise is external, internal, or absent
+(§2, Candidate 2). Reading the loss of the splitting as an arrow-of-time
+exclusion is a Tier-3 interpretation, not a time-reversal theorem: the dynamical
+separability criterion is the commutator [L_H, L_Dc], nonzero for Heisenberg
+bonds at every tested N, N=2 included. See
 [Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md) and
 [Primordial Qubit Algebra](../../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md).
 

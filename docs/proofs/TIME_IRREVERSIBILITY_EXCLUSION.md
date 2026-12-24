@@ -18,7 +18,7 @@ bond-asymmetry term proportional to (γ_i−γ_j)² can already break this ortho
 **Does NOT establish:** that time reversal is *literally* excluded. The DYNAMICAL separability
 obstruction (whether the flow e^{(L_H+L_Dc)t} factors into oscillation × cooling) is the
 **commutator** [L_H, L_Dc] (BCH: e^{A+B}=e^A e^B iff [A,B]=0). For the Heisenberg witness it is
-nonzero at every tested N, including N=2 (‖[L_H,L_Dc]‖≈22.6 there); commuting Hamiltonians are
+nonzero at every tested N, including N=2 (‖[L_H,L_Dc]‖ = 16√2 ≈ 22.6 there at J = γ = 1); commuting Hamiltonians are
 exceptions (for example H=Z₁Z₂ gives zero). The vanishing of the *anti*-commutator at N=2 is a
 Frobenius-orthogonality fact, not a separability/reversibility criterion, so the "arrow of time"
 reading below is an interpretive identification, not a time-reversal theorem.
@@ -27,11 +27,13 @@ reading below is an interpretive identification, not a time-reversal theorem.
 
 ## What this document is about
 
-At N=2 qubits with uniform local Z-dephasing and a nonzero shadow-balanced bond Hamiltonian, the oscillatory and dissipative parts of the dynamics are
-perfectly orthogonal **in the Frobenius inner product**: the anti-commutator
-{L_H, L_D+Σγ·I} vanishes exactly, and L_c² splits as L_H² + (L_D+Σγ)² with zero
-cross term. At N > 2, this orthogonality breaks, the cross term is nonzero, with a
-fixed geometric magnitude R(N) independent of the common γ and topology. That is the rigorous,
+At N=2 qubits with uniform local Z-dephasing and a nonzero shadow-balanced bond Hamiltonian, the oscillatory and dissipative parts of the dynamics
+**anticommute**: {L_H, L_D+Σγ·I} vanishes exactly, and L_c² splits as
+L_H² + (L_D+Σγ)² with zero cross term. This is what the page means by orthogonal, also where
+it says Frobenius orthogonality. (The plain Frobenius inner product of the two parts is zero
+at every N; it is not what changes.)
+At N > 2 the anti-commutator is nonzero, with a
+fixed normalized magnitude R(N) independent of the common γ and topology. That is the rigorous,
 self-contained content of this document.
 
 We READ this N-dependent loss as the algebraic root of an arrow of time (the cross term
@@ -114,7 +116,7 @@ Consequence: the Pythagorean decomposition
 
     L_c² = L_H² + (L_D + Σγ·I)²
 
-holds exactly. The square of the time evolution decomposes into
+holds exactly. The square of the centered generator decomposes into
 oscillation squared plus cooling squared with zero cross term.
 
 **Source:** [primordial_qubit_algebra.py](../../simulations/primordial_qubit_algebra.py),
@@ -129,13 +131,14 @@ because the sum is even and N is odd. At even N ≥ 4, the condition fails
 for entries where spectator sites contribute w_XY that shifts the sum
 away from N.
 
-| N | Cross term / \|\|L_c²\|\| at γ = 0.05 | w_XY sums | Entries with sum = N |
+| N | Cross term / \|\|L_c²\|\|, chain, J = 1, γ = 0.05 | w_XY sums | Entries with sum = N |
 |---|----------------------|-----------|---------------------|
 | 2 | **0.00%** (exact) | {2} | 24/24 (100%) |
 | 3 | **1.83%** | {2, 4} | 0/192 (0%) |
 | 4 | **2.07%** | {2, 4, 6} | 576/1152 (50%) |
 
-The share of ||L_c²|| drifts with γ; the relative orthogonality does not. At N=3 it
+The share of ||L_c²|| drifts with γ and with the topology; the normalized size of the
+anti-commutator does not. At N=3 it is
 ||{L_H, L_Dc}|| / (||L_H||·||L_Dc||) = 1/√48, following the general
 formula R(N) = √((N-2)/(N·4^(N-1))) proven in
 [Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md). The constant
@@ -145,32 +148,41 @@ only on N.
 **Source:** [Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md),
 [primordial_qubit_algebra.py](../../simulations/primordial_qubit_algebra.py) Step 10.
 
-### Step 5: Reduction to N=2 is impossible (Tier 2)
+### Step 5: Reduction to N=2 loses the palindrome (Tier 2, Heisenberg coupling)
 
-Tracing out one qubit from an N=3 system produces effective dynamics on
+Tracing out one qubit from an N=3 Heisenberg system produces effective dynamics on
 the remaining N=2 subsystem, and that reduced dynamics does not carry the
 palindromic structure. The claim survives the 2026-08-29 re-measurement; its
 three bullets did not, and the corrected reading is both narrower and, for
 this step, stronger.
 
 - **Non-palindromic: holds, and now with a control.** The reduced channel's
-  rate spectrum fails to pair about any centre by 0.116, 0.125 and 0.149 for
-  the three internal mechanisms; a control whose induced channel is exactly
+  spectrum fails to pair about any centre: matched to their mirror images with the
+  smallest total distance, the worst pair stays 0.116, 0.125 and 0.149 apart for
+  damping, bath and X+Y dephasing (detuning, the fourth mechanism, 0.0004); a control whose induced channel is exactly
   the palindromic reference pairs at 2.2e-16 through the same pipeline. The
   number 0/16 that used to stand here is withdrawn: it came from a seeded
   centre search that an exactly palindromic spectrum also fails.
 - **And the obstruction is the coupling, not the noise.** The same reduction
-  gives 0.094 with **no noise at all** and 0.177 with **external** dephasing.
-  So what destroys the structure is tracing out a spectator that is still
-  coupled, which is exactly what this step needs and is a cleaner statement
-  than the original: reduction fails for any N=3 system whose third qubit is
-  coupled, whatever the noise is doing.
+  (Heisenberg bonds on all three pairs, the third qubit starting in |0⟩,
+  t = 5) gives 0.094 with **no noise at all** and 0.177 with **external**
+  dephasing. So what destroys the structure is tracing out a spectator that
+  is still coupled by Heisenberg bonds, whatever the noise is doing. Not every
+  coupling does it: with the Ising bonds Z₁Z₂ + Z₂Z₃ and the third qubit
+  fully mixed or in |+⟩, the eigenvalues of the reduced map on qubits 1 and 2 pair
+  exactly, each pair multiplying to the same number (at t = 5 a negative one; the distances
+  above allow that too), with dephasing on the two and without; the Heisenberg bonds fail from these two starts as well.
+  With the Ising bonds the third qubit only multiplies the eight coherences of
+  qubit 2 by cos 2t, and every pair holds one of them.
 - **Non-Markovian: withdrawn as stated, true as measured elsewhere.** The
   "50% of time steps" counted increases of a matrix element the preparation
   leaves empty, and its companion "max deviation 0.000000" was a constant. A
-  proper BLP probe does show distinguishability returning, by 8.5, 2.7, 7.5
-  and 3.8 in the four mechanisms, so the property holds; it was simply not
-  what that line measured.
+  proper BLP probe does show distinguishability returning: between the starts Φ⁺
+  and Φ⁻, the third qubit in |0⟩, the rises of the
+  trace distance, summed on 400 points up to t = 20, come to 8.5 for damping, 7.5
+  for the bath, 3.8 for X+Y dephasing and 2.7 for detuning, so the property holds; it
+  was simply not what that line measured. With no noise at all they come to 12.6: what returns
+  comes through the coupling, and each mechanism lowers it.
 - **Non-structured (no Pythagorean decomposition):** this bullet belongs to
   `primordial_qubit_algebra.py`, not to the source cited below, and is
   unaffected.
@@ -194,13 +206,14 @@ The arrow-of-time reading goes: time reversal of a system at N > 2 would require
     at N=2, Step 3; fails at N > 2, Step 4).
 
 (b) OR: reducing the system to N=2 and performing the reversal there,
-    but reduction destroys the palindromic structure (Step 5).
+    but reduction over a spectator coupled by Heisenberg bonds destroys the
+    palindromic structure (Step 5).
 
 The Frobenius orthogonality and the clean reduced structure are both special at
 N=2. Reading their loss as an arrow of time is Tier-3 interpretation only. The
 anti-commutator is not a separability criterion: factorization of
 `e^{(L_H+L_Dc)t}` is governed by `[L_H,L_Dc]`, and
-`‖[L_H,L_Dc]‖≈22.6≠0` already at N=2 for the Heisenberg witness (while commuting-H exceptions exist). Thus the rigorous conclusion remains the
+`‖[L_H,L_Dc]‖≈22.6≠0` already at N=2 for the Heisenberg witness at J = γ = 1 (while commuting-H exceptions exist). Thus the rigorous conclusion remains the
 loss of the Frobenius-Pythagorean split at N>2, with no literal reversal verdict.
 
 ---
@@ -246,26 +259,27 @@ Frobenius-orthogonal, not a switch that turns reversibility off at N>2.)
 
 ## 5. The Urqubit
 
-N=2 is the only system size where:
+At N=2 the mirror falls on modes of L_D, the Pauli strings: w_XY = N/2 = 1 is an integer, and 8 of 16
+sit exactly at the boundary where L_D + Σγ = 0. Every even N has such
+strings (96 of 256 at N=4). N=2 is the only system size where:
 
-1. The mirror falls on modes (w_XY = N/2 = 1 is integer; 8 of 16
-   modes sit exactly at the boundary where L_D + Σγ = 0)
-2. Every L_H transition satisfies w_XY(a) + w_XY(b) = N
-3. {L_H, L_D + Σγ} = 0 (oscillation ⊥ cooling)
-4. L_c² = L_H² + (L_D + Σγ)² (exact Pythagorean decomposition)
-5. The bond IS the system (no spectator qubits)
+1. Every L_H transition satisfies w_XY(a) + w_XY(b) = N
+2. {L_H, L_D + Σγ} = 0 (oscillation ⊥ cooling)
+3. L_c² = L_H² + (L_D + Σγ)² (exact Pythagorean decomposition)
+4. The bond IS the system (no spectator qubits)
 
-All five properties follow from one fact: at N=2, the single
+All four follow from one fact: at N=2, the single
 Heisenberg bond spans both sites. No qubit is a spectator. The bond
-and the system are identical. This is why d(d-2)=0 selects d=2
-([Qubit Necessity](../QUBIT_NECESSITY.md)): the palindromic mirror
-requires the bond to be the system, and the system to be a single bond.
+and the system are identical. The palindromic mirror itself needs none of
+this: it holds at every N, and the d in d(d−2)=0
+([Qubit Necessity](../QUBIT_NECESSITY.md)) counts the levels of one site,
+not the sites.
 
-At N=3, the first spectator appears. The spectator bends the right
-angle between oscillation and cooling by R(3) = 1/√48 ≈ 14% (from the
+At N=3, the first spectator appears. The anti-commutator of oscillation and
+cooling is no longer zero: its normalized size is R(3) = 1/√48 ≈ 14% (from the
 general formula R(N) = √((N-2)/(N·4^(N-1))),
 [proof](PROOF_CROSS_TERM_FORMULA.md)). The Pythagorean
-decomposition breaks by ~2%. The mirror falls between modes (w_XY =
+decomposition breaks by 1.83% of ‖L_c²‖ on the chain at J = 1, γ = 0.05. The mirror falls between modes (w_XY =
 1.5, no mode sits there). We read this as the onset of an arrow of time
 (Tier-3 interpretation, §3 caveat), the *Frobenius* orthogonality is lost;
 the Heisenberg witness does not factor (its commutator is nonzero at all tested N), while commuting-H exceptions remain outside that reading.
@@ -278,12 +292,13 @@ Each step is independently reproducible:
 
 1. Read [Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md): the palindrome
    is centred at Σγ, away from zero only when γ > 0.
-2. Read [Incompleteness Proof](INCOMPLETENESS_PROOF.md): γ from outside.
+2. Read [Incompleteness Proof](INCOMPLETENESS_PROOF.md): the system is open;
+   where γ comes from is not settled.
 3. Run `python` [`simulations/primordial_qubit_algebra.py`](../../simulations/primordial_qubit_algebra.py): Step 9 shows
    {L_H, L_Dc} = 0 at N=2, Step 10 shows ≠ 0 at N=3,4.
 4. Run `python` [`simulations/incompleteness_candidate2_evidence.py`](../../simulations/incompleteness_candidate2_evidence.py):
-   the marginal over a coupled spectator does not pair, and does not pair for
-   external noise, internal noise, or no noise alike. `failed_third.py`'s 0/16
+   the marginal over a spectator coupled by Heisenberg bonds does not pair,
+   for external noise, internal noise, or no noise alike. `failed_third.py`'s 0/16
    is not the evidence for this and is withdrawn.
 5. Accept or reject the conclusion.
 
@@ -301,22 +316,24 @@ For any finite time, formal computational inversion is mathematically defined:
     ρ(0) = e^{-Lt} ρ(t)
 
 The backward evolution amplifies every mode by e^{d_k t}, where
-d_k = -Re(λ_k) is the decay rate. The fastest mode (d_max = 2(N-1)γ)
-determines the precision requirement:
+d_k = -Re(λ_k) is the decay rate. The fastest mode (d_max = 2Nγ, the
+palindromic partner of the modes that never fade) determines the
+precision requirement:
 
     t_max = p · ln(10) / d_max
 
-where p is the number of available decimal digits of precision.
+where p is the number of available decimal digits of precision (16 for
+64-bit, 34 for 128-bit below).
 
 ### The information window (computed, N=2-6, γ=0.05, J=1)
 
-| N | d_max | 64-bit (t_max) | 128-bit | t_steady (info gone) |
+| N | d_max | 64-bit (t_max) | 128-bit | t_steady (e⁻⁵ left) |
 |---|-------|---------------|---------|---------------------|
 | 2 | 0.20 | 184 J⁻¹ | 391 J⁻¹ | 50 J⁻¹ |
 | 3 | 0.30 | 123 J⁻¹ | 261 J⁻¹ | 50 J⁻¹ |
 | 4 | 0.40 | 92 J⁻¹ | 196 J⁻¹ | 50 J⁻¹ |
 | 5 | 0.50 | 74 J⁻¹ | 157 J⁻¹ | 50 J⁻¹ |
-| 6 | 0.60 | 61 J⁻¹ | 131 J⁻¹ | 50 J⁻¹ |
+| 6 | 0.60 | 61 J⁻¹ | 130 J⁻¹ | 50 J⁻¹ |
 
 t_max: how far back you can compute at the given precision.
 t_steady = 5/d_min: an operational near-steady-state timescale, not a finite
@@ -327,27 +344,32 @@ time at which the matrix exponential ceases to be invertible.
 | System | d_max | 64-bit window | 128-bit window |
 |--------|-------|--------------|----------------|
 | N=10 qubits, γ=10⁹ s⁻¹ | 2×10¹⁰ s⁻¹ | 2 ns | 4 ns |
-| Macroscopic (N~10²³) | 2×10³² s⁻¹ | 10⁻³¹ s | 10⁻³¹ s |
+| Macroscopic (N~10²³), same γ | 2×10³² s⁻¹ | 2×10⁻³¹ s | 4×10⁻³¹ s |
 
-For a macroscopic system, even with 10¹⁰⁰ digits of precision,
-the computable window is ~10⁶⁸ seconds for the fastest mode.
-The slow modes survive longer: d_min = 2γ gives a window of
-~10⁻⁸ s (the T₂ coherence time) per digit of precision.
+For a macroscopic system, reaching back a single second in the fastest
+mode takes about 10³² digits of precision.
+The slow modes survive longer: a mode that fades at 2γ has a window of
+ln(10)/(2γ) ≈ 10⁻⁹ s per digit of precision, 2.3 times the coherence
+time T₂ = 1/(2γ). In a system of this size there are slower ones still:
+2γ is the slowest rate only above a ratio J/γ that grows with N
+([F3](../ANALYTICAL_FORMULAS.md#f3)).
 
 ### The palindrome as forgetting schedule
 
 The palindromic pairing d ↔ 2Σγ - d determines which information
 is lost first and which survives longest:
 
-- Fast modes (d near 2(N-1)γ): information lost first. These are the
+- Fast modes (d near 2Nγ): information lost first. These are the
   high-w_XY modes, the most "quantum" coherences.
 - Slow modes (d near 2γ): information lost last. These are the
   low-w_XY modes, near the classical sector.
 - The palindromic partner of a fast-dying mode is a slow-surviving
-  mode. The two carry complementary information.
+  mode: 2Nγ pairs with 0, a mode that never fades, and 2(N-1)γ with
+  2γ. The two carry complementary information.
 
-The ratio of survival times: t_slow/t_fast = (N-1). At N=4:
-the slowest mode's information lives 3× longer than the fastest.
+The ratio of survival times among the modes that fade, with 2γ the
+slowest rate as in the table above: t_slow/t_fast = 2Nγ/2γ = N. At N=4:
+the slowest mode's information lives 4× longer than the fastest.
 
 ### What this means
 

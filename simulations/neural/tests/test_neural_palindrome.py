@@ -475,7 +475,7 @@ def test_crossing_value_uses_the_time_interpolation_fraction():
      ("external drive P", "sampled leading-angle category change", "threshold = 2 deg",
       "sampled grid", "no mode tracking"),
      ("thermal window", "CROWN SWITCH", "no neural crown switch on that axis"), "2nd rate"),
-    ("energy_partition.py",
+    ("mirror/energy_partition.py",
      ("matching excludes zero roots", "full multiset pairs", "frequency weight"),
      ("palindrome partially breaks", "CΨ = ¼ predicted", "self-cleaning"), "Efreq_tot"),
     ("thermal_emergence.py",

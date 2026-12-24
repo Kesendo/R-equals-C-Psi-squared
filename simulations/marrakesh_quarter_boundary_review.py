@@ -4,7 +4,7 @@ window that brackets the soft_break (2026-04-26) and zn_mirror (2026-04-29)
 runs.
 
 The 6-month Torino history (`docs/BOTH_SIDES_VISIBLE.md`) found 16 of 133
-Eagle-r3 qubits changing sides of a model-derived R* line on the daily
+Heron-r1 qubits changing sides of a model-derived R* line on the daily
 calibration cadence. The same finite tally is made for Marrakesh over five days:
 
 - Which qubits sit below R* on each calibration
