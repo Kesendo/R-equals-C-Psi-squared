@@ -174,6 +174,49 @@ public class EndCountTests
         Assert.Equal(EndCount.Reading.BrokenByCount, e.Verdict());
     }
 
+    // A word of one jump letter reads one coefficient of H^k off two halves. Judged on dense matrices, where
+    // H^k is multiplied out: over drawn rows the word named is the first, power by power and jump by jump, whose dense
+    // trace is not zero, with that trace, and there is no word where every one of them vanishes. Bonds and fields of
+    // all three letters, so that the halves carry phases; the words found reach every power up to 5.
+    [Fact]
+    public void The_One_Letter_Words_Are_The_First_Dense_Traces_That_Do_Not_Vanish()
+    {
+        var rng = new Random(20261224);
+        const int max = 5;
+        var found = new int[max + 2];
+        for (int t = 0; t < 900; t++)
+        {
+            int n = 2 + t % 2;
+            string Letters() => new(Enumerable.Range(0, n).Select(_ => "IXYZ"[rng.Next(4)]).ToArray());
+            var h = Enumerable.Range(0, 2 + rng.Next(5)).Select(_ => (Letters(), (long)rng.Next(1, 6) * (rng.Next(2) * 2 - 1))).ToList();
+            var jumps = Enumerable.Range(0, 1 + rng.Next(2)).Select(_ => Letters()).ToList();
+            int d = 1 << n;
+            var H = new Complex[d, d];
+            foreach (var (s, c) in h)
+            {
+                var m = PauliStringTests.Dense(s);
+                for (int i = 0; i < d; i++) for (int j = 0; j < d; j++) H[i, j] += c * m[i, j];
+            }
+            (string Word, Complex Trace)? first = null;
+            var power = PauliStringTests.Dense(new string('I', n));
+            for (int k = 0; k <= max && first is null; k++)
+            {
+                for (int i = 0; i < jumps.Count && first is null; i++)
+                {
+                    var m = PauliStringTests.Mul(power, PauliStringTests.Dense(jumps[i]));
+                    var trace = Enumerable.Range(0, d).Aggregate(Complex.Zero, (a, x) => a + m[x, x]);
+                    if (trace != Complex.Zero) { first = (k > 0 ? $"H^{k}·A{i}" : $"A{i}", trace); found[k]++; }
+                }
+                power = PauliStringTests.Mul(power, H);
+            }
+            var w = new EndCount(W, n, h, jumps).Word(maxPower: max);
+            Assert.Equal(first?.Word, w?.Word);
+            if (first is null) { found[max + 1]++; continue; }
+            Assert.Equal(first.Value.Trace, new Complex((double)w!.TraceRe, (double)w.TraceIm));
+        }
+        Assert.True(found.All(c => c > 0), "powers 0 to 5, then none: " + string.Join(", ", found));
+    }
+
     [Fact]
     public void A_Rank_Reading_Is_Labelled_As_One()
     {
@@ -332,6 +375,60 @@ public class EndCountTests
         Assert.Equal(EndCount.Reading.PalindromeByElement, equalScaled.Verdict());
         Assert.Equal(8, equalScaled.FarElement()!.Value.Element.Count);
         Assert.Equal(equalScaled.FarElement()!.Value.Element, equalScaled.CertifyingFarElement()!.Value.Element);
+    }
+
+    // The far vector of two sites with Z light on site 0 and H = x·XX + 2·ZX + b·YX - ZZ is x·YY - b·XY, for x and b
+    // without a common factor: [XX, XY] and [YX, YY] are the same string and cancel, and every other pair commutes. Lifted
+    // letter by letter: where a prime of the list divides x, so that the coefficient is zero there and at no other prime
+    // (alone, that prime reads XY, which does not commute with H and is not kept); at the largest coefficient a vector
+    // may hold; and at two near it, whose ratio takes five primes, so that the grammar, which lifts a clique's kernel at
+    // all ten, still finds the sum. The first prime alone reaches numbers up to √(p/2) = 22 341.
+    [Fact]
+    public void A_Far_Vector_Is_Lifted_Through_A_Prime_That_Divides_It_And_Up_To_The_Largest_Coefficient()
+    {
+        static EndCount Pair(long x, long b) => new(W, 2, new List<(string, long)> { ("XX", x), ("ZX", 2), ("YX", b), ("ZZ", -1) }, new[] { "ZI" });
+        static void Holds(long x, long b, IReadOnlyList<(string Letters, long Coefficient)> v)      // up to the vector's overall sign
+        {
+            int sign = Math.Sign(v.Single(t => t.Letters == "YY").Coefficient);
+            Assert.Equal(new[] { ("XY", -b), ("YY", x) }, v.OrderBy(t => t.Letters).Select(t => (t.Letters, sign * t.Coefficient)));
+        }
+        const long top = EndCount.MaxCoefficient;
+        foreach (var (x, b, primes) in new[] { (EndCount.LiftPrimes[0], 1L, 3), (EndCount.LiftPrimes[1], 1L, 3), (top, 1L, 5), (top - 1, top - 3, 5), (20000L, 1L, 1) })
+        {
+            Holds(x, b, Assert.Single(Pair(x, b).LiftedKernel(far: true)));
+            Holds(x, b, Assert.Single(Pair(x, b).LiftedKernel(far: true, primes)));
+        }
+        Assert.Empty(Pair(EndCount.LiftPrimes[0], 1).LiftedKernel(far: true, 1));
+        Assert.Empty(Pair(top - 1, top - 3).LiftedKernel(far: true, 4));
+        var sum = Pair(top - 1, top - 3).GrammarElement();
+        Assert.Equal("sum", sum?.Kind);
+        Holds(top - 1, top - 3, sum!.Value.Element);
+    }
+
+    // The strings the commutator reaches are looked up by their letters packed into one number, so they must stay apart
+    // wherever their sites lie, up to the 32 a string holds. The Heisenberg chain of three stands on the first or on the
+    // last three of N sites, and X and Z light together pin every other site, to I on the dark strings and to Y on the
+    // lit ones; H does not act there, so the spans, the counts and the verdict are those of the three sites alone.
+    [Fact]
+    public void Three_Sites_Among_Many_Read_As_They_Do_Alone()
+    {
+        foreach (var (light, span, counts, verdict) in new[]
+                 {
+                     ("ZZZ", 8, (4, 4), EndCount.Reading.PalindromeByColour), ("Z..", 32, (4, 4), EndCount.Reading.PalindromeByColour),
+                     ("XYZ", 8, (1, 0), EndCount.Reading.BrokenByCount),
+                 })
+            foreach (int n in new[] { 3, 16, 17, 18, 32 })
+                foreach (int first in new[] { 0, n - 3 }.Distinct())
+                {
+                    var h = Chain(3).SelectMany(e => "XYZ".Select(p => (Two(n, first + e.Item1, first + e.Item2, p), 1L))).ToList();
+                    var jumps = Enumerable.Range(0, n).SelectMany(l => l < first || l >= first + 3 ? new[] { One(n, l, 'X'), One(n, l, 'Z') }
+                        : light[l - first] == '.' ? Array.Empty<string>() : new[] { One(n, l, light[l - first]) }).ToList();
+                    var e = new EndCount(W, n, h, jumps);
+                    Assert.Equal((span, span), (e.DarkStrings().Count, e.LitStrings().Count));
+                    Assert.Equal(counts, e.UpperCounts());
+                    Assert.Equal(counts, e.LiftedLowerCounts());
+                    Assert.Equal(verdict, e.Verdict());
+                }
     }
 
     // Every prime of a budget can read a bound too large at once. On the same path, fields whose squares differ by the

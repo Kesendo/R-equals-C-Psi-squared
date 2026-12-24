@@ -3,7 +3,7 @@ using MirrorWorld;
 
 namespace MirrorWorldTests;
 
-// From-below guard for ModP, the world's one exact-arithmetic primitive, which Seed, LevelCollision,
+// From-below guard for ModP, the world's exact arithmetic, which Seed, LevelCollision,
 // BlindSeat, Divisor, Crack and CollisionGap are all written in.
 //
 // Every gate judges ModP against a route independent OF IT: System.Numerics.BigInteger for the modular

@@ -69,6 +69,7 @@ One line per object. Where an object's account is longer than a line, it sits on
 | `Block.cs` | Grading B, the (N+1)² joint-popcount blocks C(N,p)·C(N,q) |  |  |
 | `PauliString.cs` | the world's **exact string algebra**: a Pauli string as two bit masks (up to 32 sites), the product with its phase i^k and the commutation test, both read off popcounts. Machinery like `ModP`, not a GameObject; judged against dense matrices built letter by letter. |  |  |
 | `ModP.cs` | the world's **exact arithmetic**, in one place |  | [BASE.md](objects/BASE.md#modp) |
+| `SparseTable.cs` | the **elimination** the end count runs on: a sparse integer matrix laid out once, its rank and the relations among its rows modulo as many primes as asked, in machine words of its own. Machinery like `ModP`, not a GameObject |  | [BASE.md](objects/BASE.md#sparsetable) |
 | `Binomials.cs` | the theodolite's **binomial machinery**, like `ModP` no GameObject: equations ∏ u^e = Num/Den kept as equations and never as numbers |  | [BASE.md](objects/BASE.md#binomials) |
 | `Topology.cs` | the geometry: chain / ring / star / complete bond generators |  |  |
 | `Formulas.cs` | the adopted F-registry closed forms, each verbatim and tier-tagged | (default) | [BASE.md](objects/BASE.md#formulas) |
@@ -138,7 +139,7 @@ One line per object. Where an object's account is longer than a line, it sits on
 
 ### The tests
 
-`../MirrorWorld.Tests/*.cs`: 1348 from-below tests, listed in [MirrorWorld.Tests/README.md](../MirrorWorld.Tests/README.md).
+`../MirrorWorld.Tests/*.cs`: 1357 from-below tests, listed in [MirrorWorld.Tests/README.md](../MirrorWorld.Tests/README.md).
 
 ## The closed-form base (the stopping line 2026-06-28; coverage closed 2026-07-04)
 
@@ -329,7 +330,7 @@ dotnet run --project compute/MirrorWorld -- endcount read 3 XX:1,YY:1,ZZ:1 1,1,1
 dotnet run --project compute/MirrorWorld -- sieve 3 6 Z                                  # the sieve: every bond cell of 1 to 3 terms through the stitch's local no and the every-N readers, the end count only on the rest; chain and ring verdicts, the Mixed, Residue, Law, Undecided and Read+law cells listed
 dotnet run --project compute/MirrorWorld -- sieve cells 9 XXX:1,XYX:1 Z                  # one cell of one's own on chain and ring: a verdict, a letter per N and the readers that reach past the N read (its page instruments/SIEVE.md)
 dotnet run --project compute/MirrorWorld -- carrier 3 XXI:3,YYI:3,ZZI:3,XIX:6,YIY:6,ZIZ:6,IXX:-2,IYY:-2,IZZ:-2,IXI:1,IIY:1 1,0,0 Z   # the end count's bounds and, where near = far = 1, the carrier string by string with its points, turns and sheets
-dotnet test compute/MirrorWorld.Tests                     # the 1348-test from-below guard
+dotnet test compute/MirrorWorld.Tests                     # the 1357-test from-below guard
 ```
 
 ## How to continue (future us)

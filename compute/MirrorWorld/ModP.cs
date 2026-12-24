@@ -7,7 +7,8 @@ namespace MirrorWorld;
 /// Divisor's multiplicity, BlindSeat's blind count, LevelCollision's cyclotomic levels, Crack's
 /// characteristic-polynomial identity, CollisionGap's comb readings and EndCount's two ends are all EXACT
 /// ranks and residues over GF(p) at two primes (EndCount's at ten, these two first), with no eigensolver
-/// anywhere. This is the arithmetic all seven of them are written in.
+/// anywhere. This is the arithmetic all seven of them are written in; only the elimination behind
+/// EndCount's two ends and their lift stands apart, in SparseTable, in machine words of its own.
 ///
 /// ONE PRIME LIST, and the choice is forced rather than preferred: both primes are 1 mod 4, so -1
 /// is a square at each, and the GAUSSIAN ranks (Divisor works over Z[i], embedding i as a square
@@ -17,10 +18,11 @@ namespace MirrorWorld;
 ///
 /// The trap this file exists to guard in one place: a reduction such as (a % p + p) evaluated in
 /// int before it is widened, which for p near 2^30 wraps silently and returns a plausible wrong
-/// residue. Everything below but Word takes and returns long, reduces before it multiplies, refuses a
-/// non-positive modulus and a ragged row set rather than returning a plausible number for them,
-/// and multiplies through UInt128, which the list's own primes never need (both are below 2^30, so
-/// a reduced product fits a long) but which is a contract of the primitive and is read where it
+/// residue. Everything below but Word and the lifting at the end, which is in BigInteger, takes and
+/// returns long, reduces before it multiplies, refuses a non-positive modulus and a ragged row set
+/// rather than returning a plausible number for them, and multiplies through UInt128 (SparseRank only
+/// past the primes SparseTable takes in words), which the list's own primes never need (both are below
+/// 2^30, so a reduced product fits a long) but which is a contract of the primitive and is read where it
 /// bites, at a modulus near 2^61 where a long product wraps.
 ///
 /// ModPTests judges each method against a route independent of it: BigInteger for the modular
@@ -246,55 +248,31 @@ public static class ModP
     public static int Rank(IReadOnlyList<long[]> rows) => Primes.Max(p => Rank(rows, p));
 
     /// <summary>The rank over GF(p) of SPARSE rows, each a map column -> entry (absent = zero;
-    /// entries of either sign and unreduced). The same elimination as Rank, pivoting each incoming row
-    /// on its smallest surviving column against the pivot rows found so far, so the work follows the
-    /// nonzeros rather than the column count. It exists for ranks whose columns are indexed by
-    /// something sparse, such as the Pauli strings a commutator can reach, where a dense row would be
-    /// mostly zeros; SparseRank and Rank agree wherever both apply (ModPTests reads them against each
+    /// entries of either sign and unreduced). It exists for ranks whose columns are indexed by
+    /// something sparse, such as Pauli strings, where a dense row would be
+    /// mostly zeros. The rows are laid out once as a SparseTable and taken apart one after the other, each on
+    /// its first surviving column against the pivot rows found so far; SparseRank and Rank, two eliminations
+    /// written apart, agree wherever both apply (ModPTests reads them against each
     /// other on dense matrices, and against a rank known by construction).</summary>
-    public static int SparseRank(IReadOnlyList<IReadOnlyDictionary<int, long>> rows, long p)
+    public static int SparseRank(IReadOnlyList<IReadOnlyDictionary<int, long>> rows, long p) => SparseRank(SparseTable.Of(rows), p);
+
+    /// <summary>The same rank of a table already laid out: in 32-bit words up to SparseTable.MaxWordPrime, and through
+    /// MulMod past it.</summary>
+    public static int SparseRank(SparseTable rows, long p)
     {
         if (p <= 1) throw new ArgumentOutOfRangeException(nameof(p), p, "a field modulus exceeds one");
         if (!IsPrime(p))
             throw new ArgumentException("the field modulus must be prime", nameof(p));
-
-        var pivots = new Dictionary<int, (int[] Cols, long[] Vals)>();
-        var work = new SortedDictionary<int, long>();
-        foreach (var row in rows)
-        {
-            work.Clear();
-            foreach (var (c, v) in row)
-            {
-                long r = Mod(v, p);
-                if (r != 0) work[c] = r;
-            }
-            while (work.Count > 0)
-            {
-                int c = work.Keys.First();
-                long v = work[c];
-                if (!pivots.TryGetValue(c, out var piv))
-                {
-                    long inv = ModInverse(v, p);
-                    var cols = new int[work.Count];
-                    var vals = new long[work.Count];
-                    int i = 0;
-                    foreach (var (cc, vv) in work) { cols[i] = cc; vals[i] = MulMod(vv, inv, p); i++; }
-                    pivots[c] = (cols, vals);
-                    break;
-                }
-                for (int j = 0; j < piv.Cols.Length; j++)
-                {
-                    int cc = piv.Cols[j];
-                    long nv = Mod((work.TryGetValue(cc, out long old) ? old : 0) - MulMod(v, piv.Vals[j], p), p);
-                    if (nv == 0) work.Remove(cc); else work[cc] = nv;
-                }
-            }
-        }
-        return pivots.Count;
+        return p <= SparseTable.MaxWordPrime ? rows.Rank(p) : rows.WideRank(p);
     }
 
     /// <summary>SparseRank as the maximum over the two primes: the same one-sided reading as Rank.</summary>
-    public static int SparseRank(IReadOnlyList<IReadOnlyDictionary<int, long>> rows) => Primes.Max(p => SparseRank(rows, p));
+    public static int SparseRank(IReadOnlyList<IReadOnlyDictionary<int, long>> rows)
+    {
+        var table = SparseTable.Of(rows);
+        return Primes.Max(p => SparseRank(table, p));
+    }
+
     // ---- lifting from residues to the rationals ----
 
     /// <summary>The residue mod m·p that is a mod m and b mod p, for m coprime to the prime p, a in
@@ -312,9 +290,12 @@ public static class ModP
     /// <summary>The fraction n/d with |n|, d ≤ ⌊√(m/2)⌋ and n ≡ d·x mod m (Wang's bound, under which such a
     /// fraction is unique), by the extended Euclidean algorithm; null when none exists. d is positive.</summary>
     public static (System.Numerics.BigInteger Num, System.Numerics.BigInteger Den)? RationalReconstruct(
-        System.Numerics.BigInteger x, System.Numerics.BigInteger m)
+        System.Numerics.BigInteger x, System.Numerics.BigInteger m) => RationalReconstruct(x, m, ISqrt(m / 2));
+
+    /// <summary>The same with the bound ⌊√(m/2)⌋ handed in, for many residues at one modulus.</summary>
+    public static (System.Numerics.BigInteger Num, System.Numerics.BigInteger Den)? RationalReconstruct(
+        System.Numerics.BigInteger x, System.Numerics.BigInteger m, System.Numerics.BigInteger bound)
     {
-        var bound = ISqrt(m / 2);
         System.Numerics.BigInteger r0 = m, r1 = ((x % m) + m) % m, t0 = 0, t1 = 1;
         while (r1 > bound)
         {

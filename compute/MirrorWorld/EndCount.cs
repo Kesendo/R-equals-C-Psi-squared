@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace MirrorWorld;
 
@@ -26,7 +27,7 @@ namespace MirrorWorld;
 // columns. And the commutator is integer: for a term T of H and a string P that anticommute,
 // [T, P]/2i is plus or minus the single string T·P, and for a fixed P distinct terms give distinct
 // strings, so every entry of the matrix is plus or minus ONE coefficient of H, never a sum. The
-// rank is taken over GF(p), sparse (ModP.SparseRank), at the primes of LiftPrimes, up to ten.
+// rank is taken over GF(p), sparse (SparseTable), at the primes of LiftPrimes, up to ten.
 //
 // That answers the premise the arc mirrorworld_what_is_missing set before any adoption: read through
 // Block (Grading B), the count could only run where F1 already forces the two ends equal, since Block
@@ -230,24 +231,39 @@ public sealed class EndCount : GameObject
     // ---- the two counts ----
 
     // The commutator on a span, column by column: the column of P holds (ad_H P)/2i, one entry
-    // +h_T or -h_T per term T anticommuting with P, at the row of the string T·P.
-    List<IReadOnlyDictionary<int, long>> Columns(IReadOnlyList<PauliString> span)
+    // +h_T or -h_T per term T anticommuting with P, at the row of the string T·P. Laid out as a table whose
+    // rows are those columns, one per string of the span, in the span's order. An array holds Array.MaxLength
+    // places, some 2·10^9, and a commutator that fills more is refused.
+    SparseTable Columns(IReadOnlyList<PauliString> span)
     {
-        var rowOf = new Dictionary<PauliString, int>();
-        var cols = new List<IReadOnlyDictionary<int, long>>(span.Count);
-        foreach (var p in span)
+        var start = new int[span.Count + 1];
+        for (int j = 0; j < span.Count; j++)
         {
-            var col = new Dictionary<int, long>();
+            int held = 0;
+            foreach (var (t, _) in terms)
+                if (!PauliString.Commute(t, span[j])) held++;
+            if (held > Array.MaxLength - start[j])
+                throw new InvalidOperationException($"the commutator fills more than {Array.MaxLength} places on a span of {span.Count} strings");
+            start[j + 1] = start[j] + held;
+        }
+        var row = new int[start[^1]];
+        var entry = new long[start[^1]];
+        // the strings T·P numbered as they come, looked up in a list of all 4^N strings where that is short beside the work
+        int rows = 0;
+        int[]? listed = 2 * N <= 24 && 1L << 2 * N <= 16L * row.Length ? new int[1 << 2 * N] : null;
+        var found = new Dictionary<ulong, int>();
+        for (int j = 0, k = 0; j < span.Count; j++)
             foreach (var (t, h) in terms)
             {
-                if (PauliString.Commute(t, p)) continue;
-                var (prod, k) = PauliString.Multiply(t, p);
-                if (!rowOf.TryGetValue(prod, out int row)) { row = rowOf.Count; rowOf[prod] = row; }
-                col[row] = k == 1 ? h : -h;          // [T,P] = 2 i^k T·P, k odd; divided by 2i: i^(k-1) = +1 or -1
+                if (PauliString.Commute(t, span[j])) continue;
+                var (prod, phase) = PauliString.Multiply(t, span[j]);
+                ulong key = prod.X | prod.Z << N;
+                ref int number = ref listed is not null ? ref listed[key] : ref CollectionsMarshal.GetValueRefOrAddDefault(found, key, out _);
+                if (number == 0) number = ++rows;
+                row[k] = number - 1;
+                entry[k++] = phase == 1 ? h : -h;      // [T,P] = 2 i^phase T·P, phase odd; divided by 2i: i^(phase-1) = +1 or -1
             }
-            cols.Add(col);
-        }
-        return cols;
+        return new SparseTable(rows, start, row, entry);
     }
 
     /// <summary>The nullity of the commutator on the dark (near) and lit (far) spans at one prime:
@@ -275,12 +291,12 @@ public sealed class EndCount : GameObject
         int Smallest(bool far, int floor)
         {
             var span = far ? LitStrings() : DarkStrings();
-            List<IReadOnlyDictionary<int, long>>? cols = null;
+            SparseTable? table = null;
             int best = span.Count;
             for (int i = 0; i < budget && best > floor; i++)
             {
                 if (!nullity.TryGetValue((far, i), out int k))
-                    nullity[(far, i)] = k = span.Count - ModP.SparseRank(cols ??= Columns(span), LiftPrimes[i]);
+                    nullity[(far, i)] = k = span.Count - (table ??= Columns(span)).Rank(LiftPrimes[i]);
                 best = Math.Min(best, k);
             }
             return best;
@@ -326,6 +342,23 @@ public sealed class EndCount : GameObject
         return (re, im);
     }
 
+    // the coefficient of the string s in the product a·b, the product not written out: each string of a meets the one
+    // string of b that completes it to s
+    static (BigInteger Re, BigInteger Im) Coefficient(Dictionary<PauliString, (BigInteger Re, BigInteger Im)> a,
+        Dictionary<PauliString, (BigInteger Re, BigInteger Im)> b, PauliString s)
+    {
+        BigInteger re = 0, im = 0;
+        foreach (var (u, (ar, ai)) in a)
+        {
+            var v = new PauliString(u.X ^ s.X, u.Z ^ s.Z);
+            if (!b.TryGetValue(v, out var y)) continue;
+            var (r, i) = TimesIPower(ar * y.Re - ai * y.Im, ar * y.Im + ai * y.Re, PauliString.Multiply(u, v).PhasePower);
+            re += r;
+            im += i;
+        }
+        return (re, im);
+    }
+
     /// <summary>The shortest word with an odd number of jump letters whose trace is nonzero, or null
     /// (no conclusion). The words and their order are fw.odd_word_obstruction's: Tr(H^k A_i) for
     /// k &lt;= maxPower, then with maxJumps = 3 the words H^a A_i H^b A_j H^c A_k with a + b + c &lt;=
@@ -338,7 +371,12 @@ public sealed class EndCount : GameObject
         var one = new Dictionary<PauliString, (BigInteger, BigInteger)> { [PauliString.Identity] = (1, 0) };
         var h = terms.ToDictionary(t => t.S, t => ((BigInteger)t.C, BigInteger.Zero));
         var powers = new List<Dictionary<PauliString, (BigInteger Re, BigInteger Im)>> { one };
-        for (int k = 0; k < maxPower; k++) powers.Add(Mul(powers[^1], h));
+        // H^k, written out when a word first asks for it
+        Dictionary<PauliString, (BigInteger Re, BigInteger Im)> Power(int k)
+        {
+            while (powers.Count <= k) powers.Add(Mul(powers[^1], h));
+            return powers[k];
+        }
 
         int m = jumpStrings.Length;
         var words = new List<(int Total, int Jumps, string Name, int[] Hp, int[] Js)>();
@@ -360,24 +398,31 @@ public sealed class EndCount : GameObject
                     }
 
         BigInteger dim = BigInteger.One << N;
-        // the partial products H^a A_t0 and H^a A_t0 H^b A_t1 recur across words, so each is built once
+        // the partial products H^a A_t0 H^b and H^a A_t0 H^b A_t1 H^c recur across words, so each is built once
         var memo = new Dictionary<string, Dictionary<PauliString, (BigInteger Re, BigInteger Im)>>();
         Dictionary<PauliString, (BigInteger Re, BigInteger Im)> TimesJump(Dictionary<PauliString, (BigInteger Re, BigInteger Im)> x, int t)
             => Mul(x, new Dictionary<PauliString, (BigInteger, BigInteger)> { [jumpStrings[t]] = (1, 0) });
         foreach (var w in words.OrderBy(w => w.Total).ThenBy(w => w.Jumps))
         {
             // prefix = everything before the last jump letter; Tr(prefix · A) = 2^N · prefix[A],
-            // since A·A = I with phase +1 and no other string times A is the identity.
-            var prefix = powers[w.Hp[0]];
-            string key = $"{w.Hp[0]}";
-            for (int j = 0; j < w.Js.Length - 1; j++)
+            // since A·A = I with phase +1 and no other string times A is the identity. With one jump letter
+            // the prefix is H^k, and its one coefficient is read off two halves, H^k not multiplied out for it.
+            (BigInteger Re, BigInteger Im) coef;
+            if (w.Js.Length == 1) coef = Coefficient(Power(w.Total / 2), Power((w.Total + 1) / 2), jumpStrings[w.Js[0]]);
+            else
             {
-                key += $"|{w.Js[j]}|{w.Hp[j + 1]}";
-                if (!memo.TryGetValue(key, out var next))
-                    memo[key] = next = Mul(TimesJump(prefix, w.Js[j]), powers[w.Hp[j + 1]]);
-                prefix = next;
+                var prefix = Power(w.Hp[0]);
+                string key = $"{w.Hp[0]}";
+                for (int j = 0; j < w.Js.Length - 1; j++)
+                {
+                    key += $"|{w.Js[j]}|{w.Hp[j + 1]}";
+                    if (!memo.TryGetValue(key, out var next))
+                        memo[key] = next = Mul(TimesJump(prefix, w.Js[j]), Power(w.Hp[j + 1]));
+                    prefix = next;
+                }
+                prefix.TryGetValue(jumpStrings[w.Js[^1]], out coef);      // (0, 0) where the string is absent
             }
-            if (prefix.TryGetValue(jumpStrings[w.Js[^1]], out var coef) && !(coef.Re.IsZero && coef.Im.IsZero))
+            if (!(coef.Re.IsZero && coef.Im.IsZero))
                 return new OddWord(w.Name, coef.Re * dim, coef.Im * dim);
         }
         return null;
@@ -1394,14 +1439,14 @@ public sealed class EndCount : GameObject
 
     /// <summary>The most nodes of the grammar's clique search, one Bron–Kerbosch call each, spent on one row, summed over
     /// its components and its sectors. A sum stage that finds no clique with a kernel walks every maximal clique of the
-    /// lit span, and the sectors repeat that site by site, which runs for tens of seconds on five sites (256 lit
-    /// strings) and grows with each sector level; past the budget the grammar stops and returns nothing
-    /// (GrammarUnfinished), and the verdict goes on to the ranks. On a broken row no clique can have a kernel, an
-    /// invertible far element being a palindrome, so there the walk runs to its end or to the budget before the
-    /// ranks read the row. The size lets the conditioned rows the colouring page reads at five sites finish (ZZ
-    /// bonds at weight 100, fields 30, 22, 41, 17, 13, two sites undephased: 128 lit strings, whose sum stage walks
-    /// every maximal clique before the sectors are asked), and stops the walk over the 256 lit strings of the tests'
-    /// five-site Heisenberg row. On a span whose walk passes the budget the sectors are never asked, so an element of
+    /// lit span, seven and a half million nodes on the 256 lit strings of the tests' five-site Heisenberg row, and the
+    /// sectors repeat that site by site, more with each sector level; past the budget the grammar
+    /// stops and returns nothing (GrammarUnfinished), and the verdict goes on to the ranks. On a broken row no clique
+    /// can have a kernel, an invertible far element being a palindrome, so there the walk runs to its end or to the
+    /// budget before the ranks read the row. The size lets the conditioned rows the colouring page reads at five
+    /// sites finish (ZZ bonds at weight 100, fields 30, 22, 41, 17, 13, two sites undephased: 128 lit strings, whose
+    /// sum stage walks every maximal clique before the sectors are asked), and stops the walk over those 256. On a
+    /// span whose walk passes the budget the sectors are never asked, so an element of
     /// the conditioned kind is not reached there. The budget counts the walk's nodes only: building the sectors'
     /// spans and Invertible's dense ranks come on top of it.</summary>
     public const long MaxGrammarNodes = 2_000_000;
@@ -1531,41 +1576,46 @@ public sealed class EndCount : GameObject
                 if (i != j && !PauliString.Commute(span[i], span[j])) adj[i][j >> 6] |= 1UL << (j & 63);
         List<(string, long)>? result = null;
         var r = new List<int>();
-        void Bk(ulong[] pSet, ulong[] xSet)
+        ulong[] Meet(ulong[] set, int v)
+        {
+            var o = new ulong[words];
+            for (int w = 0; w < words; w++) o[w] = set[w] & adj[v][w];
+            return o;
+        }
+        // one node, on its own copies of P and X
+        void Bk(ulong[] p, ulong[] x)
         {
             // a node runs only while the budget holds one for it, so a spent budget never ran the node that would have
             // found the element
             if (result is not null || --budget.Left < 0) return;
-            bool pEmpty = pSet.All(w => w == 0), xEmpty = xSet.All(w => w == 0);
-            if (pEmpty && xEmpty)
+            // pivot: the vertex of P ∪ X with the most neighbours in P, the first of them in the span's order
+            int pivot = -1, best = -1;
+            for (int w = 0; w < words; w++)
+                for (ulong left = p[w] | x[w]; left != 0; left &= left - 1)
+                {
+                    int v = (w << 6) + BitOperations.TrailingZeroCount(left);
+                    int deg = 0;
+                    for (int k = 0; k < words; k++) deg += BitOperations.PopCount(adj[v][k] & p[k]);
+                    if (deg > best) { best = deg; pivot = v; }
+                }
+            if (pivot < 0)          // P and X both empty: a maximal clique
             {
                 var clique = r.Select(k => span[k]).ToList();
                 var kernel = LiftKernelOf(clique, LiftPrimes.Length);
                 if (kernel.Count > 0) result = kernel[0];
                 return;
             }
-            // pivot: the vertex of P ∪ X with the most neighbours in P
-            int pivot = -1, best = -1;
-            for (int v = 0; v < n; v++)
-            {
-                if (((pSet[v >> 6] | xSet[v >> 6]) >> (v & 63) & 1) == 0) continue;
-                int deg = 0;
-                for (int w = 0; w < words; w++) deg += System.Numerics.BitOperations.PopCount(adj[v][w] & pSet[w]);
-                if (deg > best) { best = deg; pivot = v; }
-            }
-            var pp = (ulong[])pSet.Clone();
-            var xx = (ulong[])xSet.Clone();
-            for (int v = 0; v < n; v++)
-            {
-                if ((pp[v >> 6] >> (v & 63) & 1) == 0) continue;
-                if ((adj[pivot][v >> 6] >> (v & 63) & 1) != 0) continue;
-                r.Add(v);
-                Bk(pp.Select((w, k) => w & adj[v][k]).ToArray(), xx.Select((w, k) => w & adj[v][k]).ToArray());
-                r.RemoveAt(r.Count - 1);
-                if (result is not null) return;
-                pp[v >> 6] &= ~(1UL << (v & 63));
-                xx[v >> 6] |= 1UL << (v & 63);
-            }
+            for (int w = 0; w < words; w++)
+                for (ulong left = p[w] & ~adj[pivot][w]; left != 0; left &= left - 1)
+                {
+                    int v = (w << 6) + BitOperations.TrailingZeroCount(left);
+                    r.Add(v);
+                    Bk(Meet(p, v), Meet(x, v));
+                    r.RemoveAt(r.Count - 1);
+                    if (result is not null) return;
+                    p[w] &= ~(1UL << v);
+                    x[w] |= 1UL << v;
+                }
         }
         var all = new ulong[words];
         for (int v = 0; v < n; v++) all[v >> 6] |= 1UL << (v & 63);
@@ -1761,7 +1811,7 @@ public sealed class EndCount : GameObject
 
     // ---- the kernels, lifted from GF(p) ----
 
-    /// <summary>The largest span whose kernel is lifted; the elimination is dense.</summary>
+    /// <summary>The largest span whose kernel is lifted.</summary>
     public const int MaxLiftColumns = 1024;
 
     readonly Dictionary<bool, List<List<(string Letters, long Coefficient)>>> lifted = new();
@@ -1811,45 +1861,10 @@ public sealed class EndCount : GameObject
         var kept = new List<List<(string, long)>>();
         int s = span.Count;
         if (s == 0 || s > MaxLiftColumns) return kept;
-        var cols = Columns(span);
-        int rows = cols.Max(c => c.Count == 0 ? 0 : c.Keys.Max() + 1);
-
-        // the reduced-echelon kernel basis at one prime: pivot columns and, per free column, its vector
-        (List<int> Pivots, Dictionary<int, long[]> Basis) Echelon(long p)
-        {
-            var m = new long[rows][];
-            for (int r = 0; r < rows; r++) m[r] = new long[s];
-            for (int j = 0; j < s; j++)
-                foreach (var (r, x) in cols[j]) m[r][j] = ModP.Mod(x, p);
-            var pivots = new List<int>();
-            int rank = 0;
-            for (int c = 0; c < s && rank < rows; c++)
-            {
-                int piv = -1;
-                for (int r = rank; r < rows; r++) if (m[r][c] != 0) { piv = r; break; }
-                if (piv < 0) continue;
-                (m[rank], m[piv]) = (m[piv], m[rank]);
-                long inv = ModP.ModInverse(m[rank][c], p);
-                for (int j = c; j < s; j++) m[rank][j] = ModP.MulMod(m[rank][j], inv, p);
-                for (int r = 0; r < rows; r++)
-                {
-                    if (r == rank || m[r][c] == 0) continue;
-                    long f = m[r][c];
-                    for (int j = c; j < s; j++) m[r][j] = ModP.Mod(m[r][j] - ModP.MulMod(f, m[rank][j], p), p);
-                }
-                pivots.Add(c);
-                rank++;
-            }
-            var basis = new Dictionary<int, long[]>();
-            foreach (int fc in Enumerable.Range(0, s).Except(pivots))
-            {
-                var v = new long[s];
-                v[fc] = 1;
-                for (int i = 0; i < rank; i++) v[pivots[i]] = ModP.Mod(-m[i][fc], p);
-                basis[fc] = v;
-            }
-            return (pivots, basis);
-        }
+        // per prime the reduced-echelon kernel basis: the pivot columns are the strings whose commutator with H is
+        // independent of the ones before it, and each other string is a free column with its vector, the relation that
+        // gives its commutator from those
+        var table = Columns(span);
 
         // the anchor: the prime whose profile the others must share. A rank mod p never exceeds the
         // rational rank on any prefix of the columns, so a bad prime's pivots sit at or after the
@@ -1862,15 +1877,15 @@ public sealed class EndCount : GameObject
         Dictionary<int, BigInteger[]> residues = null!;
         BigInteger modulus = 0;
         SortedSet<int> open = null!;
-        void Anchor(long p, (List<int> Pivots, Dictionary<int, long[]> Basis) e)
+        void Anchor(long p, (List<int> Independent, Dictionary<int, long[]> Relations) e)
         {
             kept.Clear();
-            profile = e.Pivots;
-            residues = e.Basis.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => (BigInteger)x).ToArray());
+            profile = e.Independent;
+            residues = e.Relations.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => (BigInteger)x).ToArray());
             modulus = p;
-            open = new SortedSet<int>(e.Basis.Keys);
+            open = new SortedSet<int>(e.Relations.Keys);
         }
-        Anchor(LiftPrimes[0], Echelon(LiftPrimes[0]));
+        Anchor(LiftPrimes[0], table.Relations(LiftPrimes[0]));
         int next = 1;
         while (true)
         {
@@ -1878,16 +1893,17 @@ public sealed class EndCount : GameObject
                 if (TryLift(residues[fc], modulus) is { } vec) { kept.Add(vec); open.Remove(fc); }
             if (open.Count == 0 || next >= budget) break;
             long p = LiftPrimes[next++];
-            var e = Echelon(p);
-            if (e.Pivots.Count > profile.Count || (e.Pivots.Count == profile.Count && Earlier(e.Pivots, profile)))
+            var e = table.Relations(p);
+            if (e.Independent.Count > profile.Count || (e.Independent.Count == profile.Count && Earlier(e.Independent, profile)))
             {
                 Anchor(p, e);
                 continue;
             }
-            if (!e.Pivots.SequenceEqual(profile)) continue;
+            if (!e.Independent.SequenceEqual(profile)) continue;
             foreach (int fc in open)
                 for (int j = 0; j < s; j++)
-                    residues[fc][j] = ModP.Crt(residues[fc][j], modulus, e.Basis[fc][j], p);
+                    if (!residues[fc][j].IsZero || e.Relations[fc][j] != 0)      // zero at every prime so far stays zero
+                        residues[fc][j] = ModP.Crt(residues[fc][j], modulus, e.Relations[fc][j], p);
             modulus *= p;
         }
         return kept;
@@ -1901,19 +1917,22 @@ public sealed class EndCount : GameObject
 
         List<(string, long)>? TryLift(BigInteger[] v, BigInteger mod)
         {
-            var fracs = new (BigInteger Num, BigInteger Den)[s];
-            for (int j = 0; j < s; j++)
+            // a residue zero is the fraction 0/1 and adds nothing below
+            var at = Enumerable.Range(0, s).Where(j => !v[j].IsZero).ToArray();
+            var fracs = new (BigInteger Num, BigInteger Den)[at.Length];
+            var bound = ModP.ISqrt(mod / 2);
+            for (int i = 0; i < at.Length; i++)
             {
-                if (ModP.RationalReconstruct(v[j], mod) is not { } q) return null;
-                fracs[j] = q;
+                if (ModP.RationalReconstruct(v[at[i]], mod, bound) is not { } q) return null;
+                fracs[i] = q;
             }
             BigInteger lcm = fracs.Aggregate(BigInteger.One, (a, f) => a / BigInteger.GreatestCommonDivisor(a, f.Den) * f.Den);
             var ints = fracs.Select(f => f.Num * (lcm / f.Den)).ToArray();
             BigInteger g = ints.Aggregate(BigInteger.Zero, (a, x) => BigInteger.GreatestCommonDivisor(a, x));
             if (ints.Any(x => BigInteger.Abs(x / g) > MaxCoefficient)) return null;
             var vec = new List<(string, long)>();
-            for (int j = 0; j < s; j++)
-                if (!ints[j].IsZero) vec.Add((span[j].ToString(N), (long)(ints[j] / g)));
+            for (int i = 0; i < at.Length; i++)
+                if (!ints[i].IsZero) vec.Add((span[at[i]].ToString(N), (long)(ints[i] / g)));
             return CommutesWithH(vec) ? vec : null;
         }
     }
