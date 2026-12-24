@@ -133,6 +133,42 @@ public sealed class Sieve : GameObject
         return new Entry(name, cell, chain, ring);
     }
 
+    // Every cell of a family through Run, on every core at once, the entries in the family's order. Two cells read at the
+    // same time share only what no reader writes: the jump matrices and the offsets a family lays into several cells, and
+    // the constant tables. All the rest, the normalised cell, its equations, the stitch's tables, the settings, the end
+    // counts and what each of these remembers, Run builds for its one cell. A cell Run throws on, such as one past maxN or
+    // one where a reading meets a no at one N, throws here too, and then no entry comes back.
+    public static IReadOnlyList<Entry> RunAll(IEnumerable<(string Name, Theodolite.Cell Cell)> family, int maxN, bool stitch = true)
+        => OnEveryCore(family.ToList(), c => Run(c.Name, c.Cell, maxN, stitch)).ToList();
+
+    // f of every item, the answers in the items' order, each handed on as soon as it and all before it are there. The items
+    // go out in that order, one at a time to the next free core, since a few cells take far longer than the rest; f runs on
+    // several items at once, so whatever it writes must be its own. Nothing is read before the first answer is asked for,
+    // and a second enumeration reads all anew. Where f throws, the first in the items' order is thrown when its turn comes,
+    // as itself, as a plain loop throws it; from then on, or once the caller stops asking, no further item goes out, and
+    // those under way are waited for.
+    public static IEnumerable<TAnswer> OnEveryCore<TItem, TAnswer>(IReadOnlyList<TItem> items, Func<TItem, TAnswer> f)
+    {
+        var answers = items.Select(_ => new TaskCompletionSource<TAnswer>()).ToArray();
+        int handed = 0;
+        void Work()
+        {
+            for (int i; (i = Interlocked.Increment(ref handed) - 1) < answers.Length;)
+                try { answers[i].SetResult(f(items[i])); }
+                catch (Exception ex) { answers[i].SetException(ex); }
+        }
+        var cores = Enumerable.Range(0, Environment.ProcessorCount).Select(_ => Task.Run(Work)).ToArray();
+        try
+        {
+            foreach (var answer in answers) yield return answer.Task.GetAwaiter().GetResult();
+        }
+        finally
+        {
+            Interlocked.Exchange(ref handed, answers.Length);
+            Task.WaitAll(cores);
+        }
+    }
+
     // The end count's reading at one length as a letter: P or B exactly, p or b by its ranks, u where they decide nothing.
     public static char LetterOf(EndCount.Reading v) =>
         v == EndCount.Reading.Undecided ? 'u'

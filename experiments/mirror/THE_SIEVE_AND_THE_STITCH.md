@@ -7,9 +7,10 @@ F173, MirrorWorld instrument, how to run the sieve -->
 **Status:** two instruments of [MirrorWorld](../../compute/MirrorWorld/README.md), `Sieve.cs` and `Stitch.cs`, built
 2026-11-10 (the stitch's free chain 2026-11-11), pinned from below in `compute/MirrorWorld.Tests/SieveTests.cs` and
 `StitchTests.cs`. The family runs quoted here were made on 2026-11-20 with the commands shown beside them and again on
-2026-12-24, with the same counts; the times are those the runs of the second day print. The read ring cells a law
-decides are printed by the family runs, and which of the rest have no law comes from calling `Stitch.RingLaw` on each
-listed cell in code, on 2026-11-20. The first census's counts and several letter lines are also pinned in the tests.
+2026-12-24, with the same counts; the times are those the runs of the second day print, the cells of a family read on
+all 24 cores of the processor at once. The read ring cells a law decides are printed by the family runs, and which of
+the rest have no law comes from calling `Stitch.RingLaw` on each listed cell in code, on 2026-11-20. The first census's
+counts and several letter lines are also pinned in the tests.
 
 ## What this is about
 
@@ -86,9 +87,9 @@ The grammar: `sieve [terms 1..9] [maxN 3..10] [jumps] [bonds | fields | windows]
 
 | What | Command | Time on 2026-12-24 |
 |------|---------|--------------------|
-| the first census: every cell of one to three bond terms, signs ±, Z light, N up to 6 | `dotnet run --project compute/MirrorWorld -c Release -- sieve 3 6 Z` | 1.4 s |
-| the window family: cells of one or two three-site templates with letters at both ends | `... -- sieve 2 6 Z windows` | 4.7 s |
-| the field family: bond cells of one or two terms with every uniform field from X, Y, Z | `... -- sieve 2 6 Z fields` | 1.7 s |
+| the first census: every cell of one to three bond terms, signs ±, Z light, N up to 6 | `dotnet run --project compute/MirrorWorld -c Release -- sieve 3 6 Z` | 0.2 s |
+| the window family: cells of one or two three-site templates with letters at both ends | `... -- sieve 2 6 Z windows` | 0.8 s |
+| the field family: bond cells of one or two terms with every uniform field from X, Y, Z | `... -- sieve 2 6 Z fields` | 0.2 s |
 | one cell of one's own | `... -- sieve cells 9 XXX:1,XYX:1 Z` | seconds |
 | a list of cells, one per line (a line starting with `#` is skipped) | `... -- sieve cells 9 @cells.txt` | |
 
@@ -236,16 +237,16 @@ five images under Y light); the sieve reads them through the stitch on the turne
 is a residue on the chain or the ring. XZ + ZY under X light, which is ZX − XY under Z, reads `CCCCCCC` on chain and ring up to N = 9
 (`sieve cells 9 XZ:1,ZY:1 X`), broken for every N from 3.
 
-**Wider families** (Z light, N up to 6). Bond cells of one to four terms (`sieve 4 6 Z`, 1425 cells, 2.2 s): chain Read
+**Wider families** (Z light, N up to 6). Bond cells of one to four terms (`sieve 4 6 Z`, 1425 cells, 0.3 s): chain Read
 273, Broken 1152; ring Read 289, Broken 1016, Mixed 120, every mixed cell broken for every N past its last pairing.
-One to five terms (`sieve 5 6 Z`, 3441 cells, 2.9 s): chain Read 361, Broken 3080; ring Read 385, Broken 2808, Mixed
+One to five terms (`sieve 5 6 Z`, 3441 cells, 0.3 s): chain Read 361, Broken 3080; ring Read 385, Broken 2808, Mixed
 248, likewise. Bond cells of one to three terms with every uniform field pattern (`sieve 3 6 Z fields`, 11259 cells,
-3.4 s): chain Read 461, Broken 10798; ring Read 473, Broken 10754, Mixed 32, likewise. Every broken cell of these
+0.5 s): chain Read 461, Broken 10798; ring Read 473, Broken 10754, Mixed 32, likewise. Every broken cell of these
 three is broken for every N, no residue occurs, and every read ring cell with broken letters is decided at every N
 by a ring law (25 and 33 in the four- and five-term bond families, 13 in the field family); among them, by Theorem 8,
 XX + YY ± (XY − YX) with or without ZZ, the twist at D = J, pairing exactly where 4 divides N. Nothing in these three
 families, as in the first census, stays decided at the lengths examined alone. Cells of one to
-three of the 36 three-site templates (`sieve 3 6 Z windows`, 29856 cells, 44 s): chain Read 7285, Broken 7707,
+three of the 36 three-site templates (`sieve 3 6 Z windows`, 29856 cells, 5 s): chain Read 7285, Broken 7707,
 Mixed 14864, every mixed cell broken for every N past its last pairing; ring Read 7217, Broken 20631, Mixed 1916,
 Law 92, no residue, every mixed cell broken for every N past its last pairing; a ring law decides every N of all 340
 read cells with broken letters, XIX ± XIY − YIY and XIX ± YIX − YIY among them by Theorem 9 two sites apart (pairing

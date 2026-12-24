@@ -59,7 +59,8 @@ public class SieveTests
 
     static readonly Gauss[,] Zm = LetterMatrix('Z');
 
-    // the first census, N up to 6, the theodolite alone, shared by the tests that read it
+    // the first census, N up to 6, the theodolite alone, shared by the tests that read it; read cell by cell, since
+    // Sieve.RunAll is held against it below
     static readonly Lazy<List<Sieve.Entry>> Census = new(() =>
         Sieve.BondFamily(3, "Z").Select(c => Sieve.Run(c.Name, c.Cell, 6, stitch: false)).ToList());
 
@@ -1005,6 +1006,87 @@ public class SieveTests
             }
         }
         Assert.True(pi > 0 && reflection > 0, $"by the Pi-reflection {pi}, by the reflection alone {reflection}");
+    }
+
+    // A family read on every core at once answers, cell for cell and in the family's order, what Run answers on each cell
+    // alone: the first census with the stitch and without it, every fifth cell of the window family of up to two templates,
+    // and the bond cells of up to two terms under X light, each pass held by its verdict, its letters, its law, its free
+    // chain and its traverse. An entry lost, doubled or at another cell's place turns this red. Two cells writing into one
+    // object would turn it red only now and then: that no two do is read off the code and said at Sieve.RunAll.
+    [Fact]
+    public void A_Family_Read_On_Every_Core_Answers_As_Each_Cell_Does_Alone()
+    {
+        static string Text(Sieve.Pass p) => $"{p.Verdict} {p.From} {p.Letters} {p.BrokenFrom} {p.DecidedByLaw} {p.Law?.Guard} {p.Law?.Text}"
+            + (p.Free is { } f ? $" free {f.Ring} {f.From} {string.Join(",", f.Moduli)}" : "")
+            + (p.Traverse is { } t ? "\n" + string.Join("\n", t.Lines()) : "");
+        void Same(IReadOnlyList<Sieve.Entry> alone, IReadOnlyList<Sieve.Entry> together)
+        {
+            Assert.Equal(alone.Count, together.Count);
+            foreach (var (a, b) in alone.Zip(together))
+                Assert.True(a.Name == b.Name && (Text(a.Chain), Text(a.Ring)) == (Text(b.Chain), Text(b.Ring)), a.Name);
+        }
+        var family = Sieve.BondFamily(3, "Z").Concat(Sieve.WindowFamily(2, "Z").Where((_, i) => i % 5 == 0)).Concat(Sieve.BondFamily(2, "X")).ToList();
+        var entries = Sieve.RunAll(family, 6);
+        Same(family.Select(c => Sieve.Run(c.Name, c.Cell, 6)).ToList(), entries);
+        Assert.All(family.Zip(entries), q => Assert.Same(q.First.Cell, q.Second.Cell));
+        Assert.Equal(new[] { Sieve.Verdict.Read, Sieve.Verdict.Broken, Sieve.Verdict.Mixed, Sieve.Verdict.Law },
+            entries.Select(e => e.Ring.Verdict).Distinct().OrderBy(v => v));
+        Same(Census.Value, Sieve.RunAll(Sieve.BondFamily(3, "Z"), 6, stitch: false));
+    }
+
+    // Where several cells throw, the first in the family's order is thrown, whichever threw first in time, and as itself,
+    // not wrapped, as a plain loop throws it. Item 6 throws first, once item 7 is under way, then item 5, then item 7; the
+    // waits end by themselves where too few cores are free to hold all three. In a family, the first of two cells too wide.
+    [Fact]
+    public void The_First_Cell_That_Throws_Is_The_One_Thrown()
+    {
+        using ManualResetEventSlim seven = new(), six = new(), five = new();
+        var wait = TimeSpan.FromSeconds(5);
+        int Answer(int i)
+        {
+            if (i == 5) { six.Wait(2 * wait); Thread.Sleep(50); five.Set(); }
+            if (i == 6) { seven.Wait(wait); six.Set(); }
+            if (i == 7) { seven.Set(); five.Wait(3 * wait); Thread.Sleep(50); }
+            return i is 5 or 6 or 7 ? throw new InvalidOperationException($"item {i}") : i;
+        }
+        Assert.Equal("item 5", Assert.Throws<InvalidOperationException>(() => Sieve.OnEveryCore(Enumerable.Range(0, 40).ToList(), Answer).ToList()).Message);
+        Assert.Equal(new[] { 0, 1, 2, 3, 4 }, Sieve.OnEveryCore(new[] { 0, 1, 2, 3, 4 }, Answer));
+
+        var family = Sieve.BondFamily(3, "Z").ToList();
+        family.Insert(40, ("five", Cell('Z', ("XXXXX", 1))));
+        family.Insert(41, ("four", Cell('Z', ("XXXX", 1))));
+        Assert.Contains("smallest chain and ring have 5 sites", Assert.Throws<ArgumentException>(() => Sieve.RunAll(family, 3)).Message);
+    }
+
+    // The answers arrive one by one, so a long list of cells prints as it is read: the last item ends only once the caller
+    // holds the first (a wait of five seconds would end it without). And a throw ends the reading, as does a caller that
+    // stops asking: of 100000 items not all are asked, and none is still under way when the caller goes on.
+    [Fact]
+    public void Answers_Arrive_In_Turn_And_A_Throw_Or_The_Caller_Ends_The_Reading()
+    {
+        using ManualResetEventSlim first = new();
+        foreach (bool inTime in Sieve.OnEveryCore(Enumerable.Range(0, 100).ToList(), i => i < 99 || first.Wait(TimeSpan.FromSeconds(5))))
+        {
+            first.Set();
+            Assert.True(inTime);
+        }
+
+        foreach (bool throws in new[] { true, false })
+        {
+            int asked = 0, underWay = 0;
+            int Answer(int i)
+            {
+                Interlocked.Increment(ref asked);
+                Interlocked.Increment(ref underWay);
+                try { Thread.Sleep(1); return i > 0 || !throws ? i : throw new InvalidOperationException("item 0"); }
+                finally { Interlocked.Decrement(ref underWay); }
+            }
+            var answers = Sieve.OnEveryCore(Enumerable.Range(0, 100000).ToList(), Answer);
+            if (throws) Assert.Throws<InvalidOperationException>(() => answers.First());
+            else Assert.Equal(0, answers.First());
+            Assert.Equal(0, underWay);
+            Assert.True(asked < 100000, $"{asked} asked");
+        }
     }
 
     // What the sieve skipped, asked anyway at N = 3 and 4: every cell the reading certifies is palindromic there by the

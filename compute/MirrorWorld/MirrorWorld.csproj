@@ -5,6 +5,11 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- One heap per core, all of them from the start. Sieve.RunAll reads cells on every core, each throwing many small
+         objects away, and a single heap is cleaned by one core while the others wait. The other run modes lose a little
+         by it, and some of them more where heaps are added only as they are needed (the default beside the first line). -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
   </PropertyGroup>
 
 </Project>

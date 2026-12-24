@@ -387,6 +387,27 @@ public class RunModesTests
         }
     }
 
+    // A list's lines are read on every core at once and printed in the list's order, each as it is printed when asked
+    // alone; the lines refused, here three between the others, go to the error stream in that order too.
+    [Fact]
+    public void A_List_Of_Cells_Is_Printed_In_Its_Order_Each_Line_As_It_Reads_Alone()
+    {
+        var lines = new[] { "XXX:1,XYX:1 Z first", "XIIIIX:1 Z", "XX:1,YY:1,ZZ:1 Z", "QX:1 Z", "XZ:1,ZY:1 Z", "XX:1.5 Z", "IXZX:1,YY:2 Z padded", "XY:1 X last" };
+        var alone = lines.Select(l => RunProgram(new[] { "sieve", "cells", "5" }.Concat(l.Split(' ')).ToArray())).ToList();
+        string head = alone[1].Out;                                                    // a refused line alone prints the title and the legend only
+        Assert.Equal(new[] { 0, 2, 0, 2, 0, 2, 0, 0 }, alone.Select(a => a.Exit));
+        Assert.All(alone, a => Assert.StartsWith(head, a.Out));
+        string file = Path.Combine(Path.GetTempPath(), $"sieve-cells-{Guid.NewGuid():N}.txt");
+        try
+        {
+            File.WriteAllLines(file, lines);
+            var listed = RunProgram("sieve", "cells", "5", "@" + file);
+            Assert.Equal((2, head + string.Concat(alone.Select(a => a.Out[head.Length..])), string.Concat(alone.Select(a => a.Err))),
+                (listed.Exit, listed.Out, listed.Err));
+        }
+        finally { File.Delete(file); }
+    }
+
     // The letter cube's door reads N from 1 to 8, and 4 without one. Its step lines list every step the placed terms of
     // four families make on a chain of min(N, 4) sites, the line naming that length (pinned at N = 1, 3 and 8): on one
     // site no two-site term fits, and the three bond families say so where they would list nothing, while the field

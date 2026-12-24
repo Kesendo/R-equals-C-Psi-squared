@@ -2976,9 +2976,9 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
     Console.WriteLine("  P/B the end count exactly (p/b by its ranks, u where they decide nothing); a ring law (F173's or the complement connection's), where one exists, is named, and 'every N decided'");
     Console.WriteLine("  says every N is decided: below its guard by the letters, from it on by the law; light along X or Y is turned to Z");
     Console.WriteLine("  for the stitch's readers");
-    foreach (var p in scLines)
+    // one line read: what it prints, or why it is refused
+    (List<string> Printed, string? Refusal) ReadCell(string[] p)
     {
-        string text = string.Join(" ", p);
         try
         {
             var templates = p[0].Split(',').Select(t => t.Split(':')).ToList();
@@ -2995,24 +2995,32 @@ if (args.Length > 1 && args[0] == "sieve" && args[1] == "cells")
                 + (pass.Traverse is not null ? ", theodolite" : "")
                 + (pass.Free is { } fr ? $", free from {fr.From}" + (fr.Moduli.Count > 0 ? $" off {string.Join(",", fr.Moduli)} | N" : "") : "")
                 + (pass.Law is { } lw ? $", {lw.Text}" + (pass.DecidedByLaw ? ", every N decided" : ", not every N decided (a letter below the guard is unread, a rank reading or undecided)") : "");
-            Console.WriteLine($"  {name} ({jumps})");
+            var printed = new List<string> { $"  {name} ({jumps})" };
             if (templates.Any(q => q[0].Length > 1 && (q[0][0] == 'I' || q[0][^1] == 'I')))
-                Console.WriteLine("    (a template padded with I at an end is read without the padding: on the chain its end placements differ from the padded template's; the ring is the same)");
-            Console.WriteLine($"    chain {Describe(e.Chain)}");
-            Console.WriteLine($"    ring  {Describe(e.Ring)}");
+                printed.Add("    (a template padded with I at an end is read without the padding: on the chain its end placements differ from the padded template's; the ring is the same)");
+            printed.Add($"    chain {Describe(e.Chain)}");
+            printed.Add($"    ring  {Describe(e.Ring)}");
+            return (printed, null);
         }
         catch (Exception ex) when (ex is ArgumentException or FormatException or IndexOutOfRangeException)
         {
-            Console.Error.WriteLine($"{text}: {ex.Message}");
-            Environment.ExitCode = 2;
+            return (new List<string>(), ex.Message);
         }
+    }
+    // the lines are read on every core, and each is printed in the list's order as soon as it and those before it are read
+    foreach (var (p, (printed, refusal)) in scLines.Zip(Sieve.OnEveryCore(scLines, ReadCell)))
+    {
+        foreach (string line in printed) Console.WriteLine(line);
+        if (refusal is null) continue;
+        Console.Error.WriteLine($"{string.Join(" ", p)}: {refusal}");
+        Environment.ExitCode = 2;
     }
     return;
 }
 
 // the sieve: sieve [maxTerms] [maxN] [jumps] [bonds | fields | windows], every cell of a family (by default every bond
 // cell of one to maxTerms of the nine two-letter terms, signs ±) through the stitch's local no first, the theodolite's every-N
-// reading, the stitch's yes and the end count only on the rest, on the chain and on the ring
+// reading, the stitch's yes and the end count only on the rest, on the chain and on the ring, the cells read on every core
 if (args.Length > 0 && args[0] == "sieve")
 {
     int svTerms = 3, svMaxN = 6;
@@ -3046,7 +3054,7 @@ if (args.Length > 0 && args[0] == "sieve")
         "windows" => Sieve.WindowFamily(svTerms, svJumps),
         _ => Sieve.BondFamily(svTerms, svJumps),
     };
-    var entries = family.Select(c => Sieve.Run(c.Name, c.Cell, svMaxN)).ToList();
+    var entries = Sieve.RunAll(family, svMaxN);
     foreach (var (geo, pick) in new (string, Func<Sieve.Entry, Sieve.Pass>)[] { ("chain", e => e.Chain), ("ring", e => e.Ring) })
     {
         Console.WriteLine($"  {geo}: " + string.Join(", ", Enum.GetValues<Sieve.Verdict>().Select(v => $"{v} {entries.Count(e => pick(e).Verdict == v)}")));
