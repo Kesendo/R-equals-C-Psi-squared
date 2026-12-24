@@ -27,8 +27,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// external noise (0.177), internal noise (0.116-0.149) and NO NOISE AT ALL (0.094), while the
 /// three-qubit generator it builds is an exact palindrome at F137's centre; and its "internal"
 /// source is a Lindblad jump, an external bath assumed rather than tested; (3) many-qubit
-/// bath: carries the dephasing step exactly while new qubits keep coming, each meeting its site along Z
-/// and otherwise left alone, that fall like fair and independent coins when read along Z (docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md);
+/// bath: carries the dephasing step exactly while new qubits keep coming, each meeting its site once,
+/// along Z, and otherwise left alone, that fall like fair and independent coins when read along Z (docs/proofs/PROOF_OUTSIDE_WRITTEN_DOWN.md);
 /// why they keep coming is the question again, one step out;
 /// (4) nothing, d=0 — ELIMINATED by definition (no properties); (5) something other than a qubit or
 /// nothing — ELIMINATED by the algebra (d²−2d=0 has only the roots {0,2}). (4) and (5) are
@@ -70,7 +70,7 @@ public sealed class NoiseOriginExclusionClaim : Claim
         "measured spectrum, not a premise. That is OPEN, not EXTERNAL. What is NOT settled: (1) self-generated is only a constraint ([Π²,L]=0, " +
         "F63); (2) single-qubit decay is OPEN, its test scores a marginal over a spectator coupled by Heisenberg bonds and " +
         "returns the same verdict for external, internal and absent noise; (3) a bath of qubits carries the " +
-        "dephasing step exactly while new ones keep coming, each meeting its site along Z and otherwise left alone, " +
+        "dephasing step exactly while new ones keep coming, each meeting its site once, along Z, and otherwise left alone, " +
         "that fall like fair and independent coins when read along Z (PROOF_OUTSIDE_WRITTEN_DOWN), and why they keep " +
         "coming is the question one step out; (4) nothing (d=0) and (5) any other " +
         "dimension are eliminated, but definitionally, saying what cannot exist rather than clearing an " +
