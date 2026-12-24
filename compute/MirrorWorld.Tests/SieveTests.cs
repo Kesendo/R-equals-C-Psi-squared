@@ -59,7 +59,7 @@ public class SieveTests
 
     static readonly Gauss[,] Zm = LetterMatrix('Z');
 
-    // the first census, N up to 6, the theodolite alone (about ten seconds), shared by the tests that read it
+    // the first census, N up to 6, the theodolite alone, shared by the tests that read it
     static readonly Lazy<List<Sieve.Entry>> Census = new(() =>
         Sieve.BondFamily(3, "Z").Select(c => Sieve.Run(c.Name, c.Cell, 6, stitch: false)).ToList());
 
@@ -982,6 +982,29 @@ public class SieveTests
                     }
                 }
         Assert.Equal(128, agree);
+    }
+
+    // The readings of one cell share one object of equations, its rows kept apart by relation and branch and serving chain
+    // and ring alike. What the sieve reads must be what the relations give when each is asked alone, the Pi-reflection
+    // -L - c first: every seventh cell of the field family of up to two terms, on some of which only the reflection
+    // -L^dagger - c reads.
+    [Fact]
+    public void What_The_Sieve_Reads_Does_Not_Depend_On_What_It_Asked_Before()
+    {
+        static string Text(Theodolite.Traverse? t) => t is null ? "silent" : string.Join("\n", t.Lines());
+        int pi = 0, reflection = 0;
+        foreach (var (name, cell) in Sieve.FieldFamily(2, "Z").Where((_, i) => i % 7 == 0))
+        {
+            var e = Sieve.Run(name, cell, 3);
+            foreach (bool closed in new[] { false, true })
+            {
+                var alone = Theodolite.EveryN(cell, Theodolite.Relation.Pi, closed: closed);
+                if (alone is not null) pi++;
+                else if ((alone = Theodolite.EveryN(cell, Theodolite.Relation.Reflection, closed: closed)) is not null) reflection++;
+                Assert.True(Text(alone) == Text((closed ? e.Ring : e.Chain).Traverse), $"{name}, {(closed ? "ring" : "chain")}");
+            }
+        }
+        Assert.True(pi > 0 && reflection > 0, $"by the Pi-reflection {pi}, by the reflection alone {reflection}");
     }
 
     // What the sieve skipped, asked anyway at N = 3 and 4: every cell the reading certifies is palindromic there by the

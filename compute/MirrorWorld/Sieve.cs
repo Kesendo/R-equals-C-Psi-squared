@@ -105,20 +105,25 @@ public sealed class Sieve : GameObject
         // theodolite and the end count reading the cell as it is
         var z = stitch ? TurnedToZ(norm) ?? norm : norm;
         // the fast no first: the stitch's local no (no solve); where it decides every N of a geometry the theodolite is
-        // not asked there. Then the theodolite (milliseconds), and the stitch's yes (a solve at its window) only where
-        // the theodolite leaves N uncovered.
-        var (holChain, holRing) = stitch ? Stitch.LocalHolonomy(z) : (null, null);
+        // not asked there. Then the theodolite, and the stitch's yes (a solve at its window) only where the theodolite
+        // leaves N uncovered.
+        var no = stitch ? Stitch.LocalHolonomy(z) : (null, null);
+        var (holChain, holRing) = no;
         bool chainDecided = holChain is int hc && hc <= chainFrom;
         bool ringDecided = holRing is int hr && hr <= ringFrom;
         Theodolite.Traverse? open = null, closed = null;
-        foreach (var rel in Pairing)
+        if (!chainDecided || !ringDecided)
         {
-            if (!chainDecided) open ??= Theodolite.EveryN(norm, rel);
-            if (!ringDecided) closed ??= Theodolite.EveryN(norm, rel, closed: true);
+            var equations = new Theodolite.CellEquations(norm);              // one object for up to four readings
+            foreach (var rel in Pairing)
+            {
+                if (!chainDecided) open ??= Theodolite.EveryN(equations, rel);
+                if (!ringDecided) closed ??= Theodolite.EveryN(equations, rel, closed: true);
+            }
         }
         bool ringCovered = closed?.Closures?.Any(c => c.Modulus == 1) == true;
-        Stitch.Reach? sChain = stitch && open is null ? Stitch.EveryN(z, ring: false) : null;
-        Stitch.Reach? sRing = stitch && !ringCovered ? Stitch.EveryN(z, ring: true) : null;
+        Stitch.Reach? sChain = stitch && open is null ? Stitch.EveryN(z, ring: false, no) : null;
+        Stitch.Reach? sRing = stitch && !ringCovered ? Stitch.EveryN(z, ring: true, no) : null;
         // the free chain, where the theodolite and the stitch's every-N yes leave N uncovered
         Stitch.Free? fChain = stitch && open is null && sChain?.Bulk is null ? Stitch.FreeEveryN(z, ring: false) : null;
         Stitch.Free? fRing = stitch && !ringCovered && sRing?.Bulk is null ? Stitch.FreeEveryN(z, ring: true) : null;

@@ -35,7 +35,7 @@ using System.Numerics;
 // N = 2·(3·span − 2) on every end type (each offset from each end) and the bulk occur and no region meets both ends: one
 // solve reads every longer chain. Both are
 // checked where they are used: the equation set at the window and one site further must agree, or the reading throws.
-// The diagonal check reads a whole string's diagonal, not a window, and is N-independent all the same: H_xx = H_x̄x̄ for
+// The diagonal check reads the diagonal strings, no window's equations, and is N-independent all the same: H_xx = H_x̄x̄ for
 // every x says that the odd-weight diagonal part of H vanishes (the characters (−1)^(z·x) being independent), and past
 // the window that is a statement about the cell's own coefficients.
 // The N below the window are read one by one, exactly, and say nothing past themselves.
@@ -76,8 +76,8 @@ public sealed class Stitch : GameObject
         public bool BulkBreaks => BreaksFrom is not null;
     }
 
-    /// <summary>The most sites the every-N reading enumerates (2^MaxSites basis states at the window and one past it):
-    /// the chain reads spans up to 3, the ring up to 5.</summary>
+    /// <summary>The most sites the every-N reading is taken at (its window and one site past it): the chain reads spans up
+    /// to 3, the ring up to 5.</summary>
     public const int MaxSites = 16;
 
     /// <summary>The most sites of a local region the holonomy walks (2^MaxHolonomySites configurations per region).</summary>
@@ -92,7 +92,10 @@ public sealed class Stitch : GameObject
 
     // The cell on every N at once; null when the cell's jumps are not Z on every site. When the window and one site more
     // pass MaxSites only the local no is read (no yes, no fixed-N answers).
-    public static Reach? EveryN(Theodolite.Cell cell, bool ring)
+    public static Reach? EveryN(Theodolite.Cell cell, bool ring) => EveryN(cell, ring, LocalHolonomy(cell));
+
+    // The same with the cell's local no already read (LocalHolonomy): the sieve asks it first and for both geometries.
+    internal static Reach? EveryN(Theodolite.Cell cell, bool ring, (int? Chain, int? Ring) holonomy)
     {
         var norm = cell.Normalized();
         if (!ZOnly(norm)) return null;
@@ -100,7 +103,6 @@ public sealed class Stitch : GameObject
         int from = ring ? norm.SmallestRing : Math.Max(2, norm.Span);
         // the fast no first: a bad local cycle that holds from the window on decides every N from there, so the window's
         // solves are not needed and only the N below the no's threshold are read one by one
-        var holonomy = LocalHolonomy(norm);
         int? local = ring ? holonomy.Ring : holonomy.Chain;
         if (window + 1 > MaxSites)
             return new Reach(ring, window, null, Array.Empty<int>(), local, Array.Empty<int>());
@@ -174,7 +176,7 @@ public sealed class Stitch : GameObject
     // index, so two N with the same local equations give the same set.
     static EquationSet Equations(Theodolite.Cell cell, int n, bool ring)
     {
-        if (n > 24) throw new ArgumentOutOfRangeException(nameof(n), n, "the stitch enumerates 2^n basis states; at most 24 sites");
+        if (n > 24) throw new ArgumentOutOfRangeException(nameof(n), n, "the stitch reads at most 24 sites");
         int span = cell.Span;
         if (ring && n < cell.SmallestRing) throw new ArgumentOutOfRangeException(nameof(n), n, $"a ring of this cell has at least {cell.SmallestRing} sites");
         var byMask = ByMask(cell, n, ring);
@@ -191,18 +193,23 @@ public sealed class Stitch : GameObject
 
         var eqs = new Dictionary<string, Binomial>();
         var diff = new int[names.Count];
+        // condition (ii) at every x at once: H_xx - H_x̄x̄ is twice the odd-weight part of the diagonal, and the characters
+        // (−1)^(z·x) are independent, so it vanishes exactly when no diagonal string of odd weight keeps a coefficient
+        if (byMask.TryGetValue(0, out var diagonal) && !EvenDiagonal(diagonal.Select(t => (t.Z, t.C)))) return new EquationSet(true, new(), new());
         foreach (var mask in byMask.Keys)
         {
+            if (mask == 0) continue;
             var flipped = Enumerable.Range(0, n).Where(l => ((mask >> l) & 1) == 1).ToArray();
             var changed = flipped.SelectMany(l => touching[l]).Distinct().ToArray();
-            for (ulong x = 0; x <= all; x++)
+            // the bits an edge reads: its flip set's and those of the pairs it changes, which hold every site within span − 1
+            // of a flipped one and so every letter of its terms, never past 3·span − 2 sites. The other bits enter no
+            // equation and stay 0, and each equation is met first at the smallest x that carries it, so the list is, in its
+            // order and in the edge each one names, that of a walk over all 2^n
+            ulong read = mask;
+            foreach (var (pa, pb, _) in changed) read |= 1UL << pa | 1UL << pb;
+            foreach (ulong x in Configurations(read))
             {
                 ulong y = x ^ mask;
-                if (mask == 0)
-                {
-                    if (Element(x, 0) != Element(all ^ x, 0)) return new EquationSet(true, new(), new());
-                    continue;
-                }
                 if (y < x) continue;                                     // each edge once: with equal moduli (★) at (y, x) is the same equation
                 var hxy = Element(y, mask);                              // <x|H|y>
                 var hbar = Element(all ^ y, mask);                       // <x̄|H|ȳ>
@@ -223,6 +230,21 @@ public sealed class Stitch : GameObject
         }
         return new EquationSet(false, eqs.Values.ToList(), eqs.Keys.ToHashSet());
     }
+
+    // the configurations of these bits, every other bit 0, ascending
+    static IEnumerable<ulong> Configurations(ulong bits)
+    {
+        ulong v = 0;
+        do
+        {
+            yield return v;
+            v = unchecked(v - bits) & bits;                              // from 0 below zero: meant to wrap
+        } while (v != 0);
+    }
+
+    // no diagonal string (its Z letters, its coefficient) of odd weight keeps a coefficient, equal strings collected
+    static bool EvenDiagonal(IEnumerable<(ulong Z, long C)> strings)
+        => !strings.Where(t => (BitOperations.PopCount(t.Z) & 1) == 1).GroupBy(t => t.Z).Any(g => g.Sum(t => t.C) != 0);
 
     // the cell's terms on n sites (ring or chain), grouped by flip set
     static Dictionary<ulong, List<(ulong X, ulong Z, long C)>> ByMask(Theodolite.Cell cell, int n, bool ring)
@@ -293,61 +315,95 @@ public sealed class Stitch : GameObject
         int span = norm.Span, cap = MaxHolonomySites, len = 2 * cap + 4 * span;
         if (len > 63) return (null, null);
         if (!SmallEntries(norm)) return (null, null);
-        var byFlip = Placed(norm, len).Where(t => t.X != 0).GroupBy(t => t.X).ToDictionary(g => g.Key, g => g.ToList());
         ulong all = (1UL << len) - 1;
-        long p = ModP.Primes[0], iota = ModP.SqrtMinusOne(p);
+        const long p = ModP.WordPrime;
+        long iota = ModP.SqrtMinusOne(p);
+        ulong Reduce(long re, long im) => (ulong)ModP.Mod(re + ModP.Mod(im, p) * iota, p);
+        var inverses = new Dictionary<long, ulong>();
 
-        long Reduce((long Re, long Im) g) => ModP.AddMod(ModP.Mod(g.Re, p), ModP.MulMod(ModP.Mod(g.Im, p), iota, p), p);
-
-        // (broken, the largest extent of a flip set read) for the region of r sites from lo
-        (bool Bad, int Extent) Region(int lo, int r)
+        // r(v, F) = a / b at every configuration of the bits from the lowest to the highest its terms read, one word each,
+        // a·b̄ over the common norm: 0 where both entries vanish (no edge), Broken where their moduli differ (condition (i),
+        // zero against nonzero included)
+        const ulong Broken = ulong.MaxValue;
+        (int Low, ulong[] Ratios) Read(ulong f, List<(ulong X, ulong Z, long C, ulong Window)> terms)
         {
-            ulong rm = ((1UL << r) - 1) << lo;
-            var edges = byFlip.Where(kv => (kv.Key & ~rm) == 0 && kv.Value.All(t => (t.Window & ~rm) == 0)).ToList();
-            int extent = edges.Count == 0 ? 0
-                : edges.Max(kv => 64 - BitOperations.LeadingZeroCount(kv.Key) - BitOperations.TrailingZeroCount(kv.Key));
+            ulong read = terms.Aggregate(0UL, (bits, t) => bits | t.Z);
+            int low = read == 0 ? 0 : BitOperations.TrailingZeroCount(read);
+            var ratios = new ulong[1 << (64 - BitOperations.LeadingZeroCount(read >> low))];
+            for (int y = 0; y < ratios.Length; y++)
+            {
+                ulong v = (ulong)y << low;
+                var a = Entry(terms, v ^ f);                             // <v|H|v⊕F>
+                var b = Entry(terms, all ^ v ^ f);                       // <v̄|H|v̄⊕F>
+                long na = a.Re * a.Re + a.Im * a.Im, nb = b.Re * b.Re + b.Im * b.Im;
+                if (na != nb) { ratios[y] = Broken; continue; }
+                if (na == 0) continue;
+                if (!inverses.TryGetValue(na, out ulong inverse)) inverses[na] = inverse = (ulong)ModP.ModInverse(na, p);
+                ratios[y] = ModP.Word(ModP.Word(Reduce(a.Re, a.Im), Reduce(b.Re, -b.Im)), inverse);
+            }
+            return (low, ratios);
+        }
+        var flips = Placed(norm, len).Where(t => t.X != 0).GroupBy(t => t.X)
+            .Select(g => (F: g.Key, Window: g.Aggregate(0UL, (bits, t) => bits | t.Window), Table: new Lazy<(int Low, ulong[] Ratios)>(() => Read(g.Key, g.ToList()))))
+            .ToList();
+
+        // the flip sets read on the region of r sites from lo
+        List<(ulong F, ulong Window, Lazy<(int Low, ulong[] Ratios)> Table)> Inside(int lo, int r)
+        {
+            ulong outside = ~(((1UL << r) - 1) << lo);
+            return flips.Where(e => (e.Window & outside) == 0).ToList();
+        }
+
+        // whether that region breaks; every configuration of it is a vertex, so a Broken ratio of a flip set inside is met
+        var potential = new ulong[1 << cap];                             // d(v), 0 where v is not reached yet
+        var queue = new int[1 << cap];
+        bool Bad(int lo, int r)
+        {
+            var edges = Inside(lo, r).Select(e => (Flip: (int)(e.F >> lo), Shift: Math.Max(e.Table.Value.Low - lo, 0), e.Table.Value.Ratios)).ToArray();
+            if (edges.Any(e => Array.IndexOf(e.Ratios, Broken) >= 0)) return true;
             int size = 1 << r;
-            var num = new long[size];
-            var den = new long[size];
-            var seen = new bool[size];
-            var queue = new Queue<int>();
+            Array.Clear(potential, 0, size);
             for (int root = 0; root < size; root++)
             {
-                if (seen[root]) continue;
-                seen[root] = true; num[root] = 1; den[root] = 1;
-                queue.Enqueue(root);
-                while (queue.Count > 0)
+                if (potential[root] != 0) continue;
+                potential[root] = 1;
+                int head = 0, tail = 0;
+                queue[tail++] = root;
+                while (head < tail)
                 {
-                    int cu = queue.Dequeue();
-                    ulong v = (ulong)cu << lo;
-                    foreach (var (f, terms) in edges)
+                    int v = queue[head++];
+                    foreach (var (flip, shift, ratios) in edges)
                     {
-                        var a = Entry(terms, v ^ f);                     // <v|H|v⊕F>
-                        var b = Entry(terms, all ^ v ^ f);               // <v̄|H|v̄⊕F>
-                        if (a == (0, 0) && b == (0, 0)) continue;
-                        long na = a.Re * a.Re + a.Im * a.Im, nb = b.Re * b.Re + b.Im * b.Im;
-                        if (na != nb) return (true, extent);             // condition (i), zero against nonzero included
-                        long ra = Reduce(a), rb = Reduce(b);
-                        int cw = (int)((v ^ f) >> lo);
-                        long nw = ModP.MulMod(num[cu], ra, p), dw = ModP.MulMod(den[cu], rb, p);
-                        if (!seen[cw]) { seen[cw] = true; num[cw] = nw; den[cw] = dw; queue.Enqueue(cw); }
-                        else if (ModP.MulMod(num[cw], dw, p) != ModP.MulMod(nw, den[cw], p)) return (true, extent);
+                        ulong ratio = ratios[(v >> shift) & (ratios.Length - 1)];
+                        if (ratio == 0) continue;
+                        ulong d = ModP.Word(potential[v], ratio);
+                        int w = v ^ flip;
+                        if (potential[w] == 0) { potential[w] = d; queue[tail++] = w; }
+                        else if (potential[w] != d) return true;
                     }
                 }
             }
-            return (false, extent);
+            return false;
         }
 
-        int? chain = null, ring = null;
-        for (int r = 1; r <= cap && ring is null; r++)
+        // the first r, from the given one on, at which a kind of region breaks. A region is a subgraph of every larger one of
+        // its kind, so where the largest does not break none does, and that is asked before the walks grow long.
+        int? First(int from, Func<int, bool> bad)
         {
-            if (chain is null && (Region(0, r).Bad || Region(len - r, r).Bad)) chain = r;
-            var bulk = Region((len - r) / 2, r);
-            if (!bulk.Bad) continue;
-            chain ??= r;
-            ring = Math.Max(norm.SmallestRing, Math.Max(r, span + bulk.Extent - 1));
+            for (int r = from; r <= cap; r++)
+            {
+                if (r == Math.Max(from, cap / 2) && !bad(cap)) return null;
+                if (bad(r)) return r;
+            }
+            return null;
         }
-        return (chain, ring);
+
+        // a flip set all of whose terms lie in a region of the bulk carries the same terms at an end, so the ends' region of
+        // r sites holds the bulk's as a subgraph: the bulk breaks no earlier than the ends, and the chain's threshold is theirs
+        if (First(1, r => Bad(0, r) || Bad(len - r, r)) is not int end) return (null, null);
+        if (First(end, r => Bad((len - r) / 2, r)) is not int bulk) return (end, null);
+        int extent = Inside((len - bulk) / 2, bulk).Max(e => 64 - BitOperations.LeadingZeroCount(e.F) - BitOperations.TrailingZeroCount(e.F));
+        return (end, Math.Max(norm.SmallestRing, Math.Max(bulk, span + extent - 1)));
     }
 
     // each entry sums at most one placement of each template and field, so |Re|, |Im| ≤ s and its norm ≤ 2s² < p
@@ -438,8 +494,7 @@ public sealed class Stitch : GameObject
         ulong f = Shape(byFlip.Keys.First());
         if (byFlip.Keys.Any(m => Shape(m) != f)) return null;
         // condition (ii): H_xx = H_x̄x̄ for every x, the odd-weight diagonal strings cancelling
-        if (placed.Where(t => t.X == 0).GroupBy(t => t.Z).Any(g => g.Sum(t => t.C) != 0 && BitOperations.PopCount(g.Key) % 2 == 1))
-            return null;
+        if (!EvenDiagonal(placed.Where(t => t.X == 0).Select(t => (t.Z, t.C)))) return null;
         ulong all = (1UL << len) - 1;
         int Lo(ulong m) => BitOperations.TrailingZeroCount(m);
         int Hi(ulong m) => 63 - BitOperations.LeadingZeroCount(m);
@@ -450,16 +505,6 @@ public sealed class Stitch : GameObject
         var reads = byFlip.ToDictionary(kv => kv.Key, kv => kv.Value.Aggregate(0UL, (acc, t) => acc | t.Z));
         bool chainOk = true, ringOk = true;
         void Fail(ulong m) { chainOk = false; if (Bulk(m)) ringOk = false; }
-        IEnumerable<ulong> Configurations(ulong bits)
-        {
-            var sites = Enumerable.Range(0, len).Where(l => ((bits >> l) & 1) == 1).ToArray();
-            for (long cfg = 0; cfg < 1L << sites.Length; cfg++)
-            {
-                ulong v = 0;
-                for (int i = 0; i < sites.Length; i++) if (((cfg >> i) & 1) == 1) v |= 1UL << sites[i];
-                yield return v;
-            }
-        }
         foreach (var (mask, terms) in byFlip)
             foreach (var col in Configurations(reach[mask]))
             {

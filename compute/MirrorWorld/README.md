@@ -138,7 +138,7 @@ One line per object. Where an object's account is longer than a line, it sits on
 
 ### The tests
 
-`../MirrorWorld.Tests/*.cs`: 1336 from-below tests, listed in [MirrorWorld.Tests/README.md](../MirrorWorld.Tests/README.md).
+`../MirrorWorld.Tests/*.cs`: 1344 from-below tests, listed in [MirrorWorld.Tests/README.md](../MirrorWorld.Tests/README.md).
 
 ## The closed-form base (the stopping line 2026-06-28; coverage closed 2026-07-04)
 
@@ -329,7 +329,7 @@ dotnet run --project compute/MirrorWorld -- endcount read 3 XX:1,YY:1,ZZ:1 1,1,1
 dotnet run --project compute/MirrorWorld -- sieve 3 6 Z                                  # the sieve: every bond cell of 1 to 3 terms through the stitch's local no and the every-N readers, the end count only on the rest; chain and ring verdicts, the Mixed, Residue, Law, Undecided and Read+law cells listed
 dotnet run --project compute/MirrorWorld -- sieve cells 9 XXX:1,XYX:1 Z                  # one cell of one's own on chain and ring: a verdict, a letter per N and the readers that reach past the N read (its page instruments/SIEVE.md)
 dotnet run --project compute/MirrorWorld -- carrier 3 XXI:3,YYI:3,ZZI:3,XIX:6,YIY:6,ZIZ:6,IXX:-2,IYY:-2,IZZ:-2,IXI:1,IIY:1 1,0,0 Z   # the end count's bounds and, where near = far = 1, the carrier string by string with its points, turns and sheets
-dotnet test compute/MirrorWorld.Tests                     # the 1336-test from-below guard
+dotnet test compute/MirrorWorld.Tests                     # the 1344-test from-below guard
 ```
 
 ## How to continue (future us)

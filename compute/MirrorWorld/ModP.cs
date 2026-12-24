@@ -17,7 +17,7 @@ namespace MirrorWorld;
 ///
 /// The trap this file exists to guard in one place: a reduction such as (a % p + p) evaluated in
 /// int before it is widened, which for p near 2^30 wraps silently and returns a plausible wrong
-/// residue. Everything below takes and returns long, reduces before it multiplies, refuses a
+/// residue. Everything below but Word takes and returns long, reduces before it multiplies, refuses a
 /// non-positive modulus and a ragged row set rather than returning a plausible number for them,
 /// and multiplies through UInt128, which the list's own primes never need (both are below 2^30, so
 /// a reduced product fits a long) but which is a contract of the primitive and is read where it
@@ -36,7 +36,15 @@ public static class ModP
 {
     /// <summary>The two primes, both 1 mod 4 (so SqrtMinusOne exists at each) and both below 2^31,
     /// so a reduced product stays inside long even before the UInt128 route.</summary>
-    public static readonly long[] Primes = { 998244353L, 1004535809L };
+    public static readonly long[] Primes = { WordPrime, 1004535809L };
+
+    /// <summary>The first of the two as a constant, for loops that work in one 64-bit word: it is below 2^30, so the
+    /// product of two residues fits the word (Word), and a division by a constant compiles to a multiplication.</summary>
+    public const long WordPrime = 998244353L;
+
+    /// <summary>a*b mod WordPrime for two residues in [0, WordPrime), in one 64-bit word: the product is below 2^60.
+    /// It reduces nothing beforehand, the caller keeps the residues reduced; MulMod reduces first and takes any positive modulus.</summary>
+    public static ulong Word(ulong a, ulong b) => a * b % (ulong)WordPrime;
 
     /// <summary>x reduced into [0, p), for either sign and for x far outside the range.</summary>
     public static long Mod(long x, long p)

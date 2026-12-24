@@ -187,8 +187,8 @@ public sealed class Theodolite : GameObject
         // Relabelled and the sector settings are settings again, built against four times the ceiling. So a setting
         // inside the ceiling is read in every frame below 2^6·2^54 = 2^60, and a turned setting whose next turn would
         // pass four times the ceiling is refused where that turn is built, inside the reader. The solver (Binomials)
-        // holds the constants in BigInteger; its exponents come from the kinds and the sites, not from the inputs. A
-        // cell holds its own ceiling (Cell.MaxInputSum); the stitch's arithmetic is not covered here.
+        // takes a constant of any size, in BigInteger or modulo a prime; its exponents come from the kinds and the sites,
+        // not from the inputs. A cell holds its own ceiling (Cell.MaxInputSum); the stitch's arithmetic is not covered here.
         public const long MaxInputSum = 1L << 52;
 
         // the bound a setting carried from another one is built against: Rotated's factor four
@@ -629,43 +629,46 @@ public sealed class Theodolite : GameObject
     static List<Binomial>? SupportEquations(Gauss[,] hFrom, Gauss[,] h, Relation rel, bool transposed, IReadOnlyList<Kind> kinds,
         IReadOnlyList<string> turns, bool left, string origin)
     {
-        int k = kinds.Count, d = 1 << k;
+        int k = kinds.Count;
+        return SupportRows(hFrom, h, rel, transposed, Flips(kinds), left)?.Select(row =>
+        {
+            var exps = new Dictionary<string, int>();
+            for (int p = 0; p < k; p++)
+                if (Exponent(row.Top, row.Bottom, k, p) is var e && e != 0) exps[turns[p]] = e;
+            return new Binomial(exps, row.Num, row.Den, origin);
+        }).ToList();
+    }
+
+    // the anti-diagonal kinds as a word, the first site the most significant bit
+    static int Flips(IReadOnlyList<Kind> kinds) => kinds.Aggregate(0, (w, k) => 2 * w + (k == Kind.AntiDiagonal ? 1 : 0));
+
+    // the exponent of the p-th of k turns in a row that reads one basis state's monomial over another's
+    static int Exponent(int top, int bottom, int k, int p) => ((top >> (k - 1 - p)) & 1) - ((bottom >> (k - 1 - p)) & 1);
+
+    // The support equation without names, on the bits of the basis states. With the anti-diagonal sites as the word
+    // `flips`, pi(i) = i ^ flips, and pi(i) is also the exponents of m_i, one bit per turn: diag(1, x) carries its turn
+    // where the bit of i is 1, [[0, x], [1, 0]] where it is 0. So a row's exponents are the bits of Top less those of Bottom.
+    static List<(int Top, int Bottom, GaussBig Num, GaussBig Den)>? SupportRows(Gauss[,] hFrom, Gauss[,] h, Relation rel, bool transposed,
+        int flips, bool left)
+    {
+        int d = h.GetLength(0);
         int sign = (rel == Relation.Pi && !transposed) || (rel != Relation.Pi && transposed) ? -1 : 1;
         var ht = transposed ? Transpose(hFrom) : hFrom;
-        int Bit(int i, int p) => (i >> (k - 1 - p)) & 1;
-        int Image(int i)
-        {
-            int o = i;
-            for (int p = 0; p < k; p++)
-                if (kinds[p] == Kind.AntiDiagonal) o ^= 1 << (k - 1 - p);
-            return o;
-        }
-        int[] Exponent(int i)
-        {
-            var e = new int[k];
-            for (int p = 0; p < k; p++)
-                e[p] = (kinds[p] == Kind.Diagonal) == (Bit(i, p) == 1) ? 1 : 0;
-            return e;
-        }
-        var outs = new List<Binomial>();
+        var outs = new List<(int, int, GaussBig, GaussBig)>();
         for (int i = 0; i < d; i++)
             for (int j = 0; j < d; j++)
             {
-                var conj = ht[Image(i), Image(j)];
+                var conj = ht[i ^ flips, j ^ flips];
                 var rhs = sign * h[i, j];
                 if (conj.IsZero && rhs.IsZero) continue;
                 if (conj.IsZero || rhs.IsZero) return null;
-                var top = left ? Exponent(i) : Exponent(Image(j));
-                var bottom = left ? Exponent(j) : Exponent(Image(i));
-                var exps = new Dictionary<string, int>();
-                for (int p = 0; p < k; p++)
-                    if (top[p] != bottom[p]) exps[turns[p]] = top[p] - bottom[p];
-                if (exps.Count == 0)
+                if (i == j)                                                     // no turn left: the entries must agree
                 {
                     if (conj == rhs) continue;
                     return null;
                 }
-                outs.Add(new Binomial(exps, GaussBig.Of(rhs), GaussBig.Of(conj), origin));
+                var (top, bottom) = left ? (i ^ flips, j ^ flips) : (j, i);
+                outs.Add((top, bottom, GaussBig.Of(rhs), GaussBig.Of(conj)));
             }
         return outs;
     }
@@ -1390,68 +1393,140 @@ public sealed class Theodolite : GameObject
         }
     }
 
-    static List<Binomial>? ChainEquations(Cell cell, Relation rel, bool transposed, IReadOnlyList<(Kind A, Kind B)> kinds,
-        int length, IReadOnlyList<Gauss[,]> pieces)
+    // The equations of a repeated cell, read once and laid along its chains. Every site carries the same table and every
+    // window the same terms, so for one relation and branch a site's equations depend on its kinds alone, and a support's
+    // on its shape (its sites counted from the first), the side and the kinds on it. Where the kinds repeat with a period
+    // p, site l = b·p + c carries the turns of class c and, where the turns step, b steps: P_c·r^b on the left and
+    // Q_c·s^b on the right. A row holds its exponents in the order P_0, Q_0, ..., P_(p-1), Q_(p-1), then r, s. One object,
+    // built with the rates or free of them, serves every relation and both branches, open and closed.
+    internal sealed class CellEquations
     {
-        var s = cell.Chain(length);
-        var eqs = new List<Binomial>();
-        for (int l = 0; l < length; l++)
+        readonly Cell cell;
+        readonly List<(Gauss[,], Gauss[,])> pieces;
+        readonly Dictionary<(Relation, bool, (Kind, Kind)), List<(int X, int Y, Binomials.Constant Constant)>?> sites = new();
+        readonly Dictionary<string, Support> shapes = new();
+        readonly Dictionary<int, List<(int First, Support Shape)>> chains = new();
+
+        sealed record Support(int[] Offsets, Gauss[,] H)
         {
-            var b = SiteEquations(pieces.Select(q => (q, q)).ToList(), rel, kinds[l].A, kinds[l].B, transposed, X(l), Y(l), $"site {l}");
-            if (b is null) return null;
-            eqs.AddRange(b);
+            public Dictionary<(Relation, bool, bool, int), List<(int Top, int Bottom, Binomials.Constant Constant)>?> Read { get; } = new();
         }
-        foreach (var sup in Supports(s))
+
+        public CellEquations(Cell cell, bool rateFree = false)
         {
-            var h = HamiltonianOn(s, sup);
-            var a = SupportEquations(h, h, rel, transposed, sup.Select(q => kinds[q].A).ToList(), sup.Select(X).ToList(), true,
-                $"support {{{string.Join(", ", sup)}}}, left");
-            var b = SupportEquations(h, h, rel, transposed, sup.Select(q => kinds[q].B).ToList(), sup.Select(Y).ToList(), false,
-                $"support {{{string.Join(", ", sup)}}}, right");
-            if (a is null || b is null) return null;
-            eqs.AddRange(a);
-            eqs.AddRange(b);
+            this.cell = cell.Normalized();
+            pieces = Pieces(this.cell.Fields, this.cell.Jumps, rateFree).Select(q => (q, q)).ToList();
         }
-        return eqs;
+
+        public int Span => cell.Span;
+        public int SmallestRing => cell.SmallestRing;
+
+        // the kinds a site allows: its equations have no entry without a nonzero solution and none past two monomials
+        public List<(Kind, Kind)> Allowed(Relation rel, bool transposed)
+            => KindPairs.Where(k => Site(rel, transposed, k) is not null).ToList();
+
+        List<(int X, int Y, Binomials.Constant Constant)>? Site(Relation rel, bool transposed, (Kind A, Kind B) kinds)
+        {
+            if (sites.TryGetValue((rel, transposed, kinds), out var rows)) return rows;
+            try
+            {
+                rows = SiteEquations(pieces, rel, kinds.A, kinds.B, transposed, "x", "y", "site")?.Select(b =>
+                    (b.Exponents.GetValueOrDefault("x"), b.Exponents.GetValueOrDefault("y"), new Binomials.Constant(b.Num, b.Den))).ToList();
+            }
+            catch (SilentException) { }
+            return sites[(rel, transposed, kinds)] = rows;
+        }
+
+        // the supports of the chain of this length, in the order a setting's supports are read
+        List<(int First, Support Shape)> Supported(int length)
+        {
+            if (chains.TryGetValue(length, out var laid)) return laid;
+            var chain = cell.Chain(length);
+            return chains[length] = Supports(chain).Select(sup =>
+            {
+                var offsets = sup.Select(q => q - sup[0]).ToArray();
+                string key = string.Join(",", offsets);
+                if (!shapes.TryGetValue(key, out var shape)) shapes[key] = shape = new Support(offsets, HamiltonianOn(chain, sup));
+                return (sup[0], shape);
+            }).ToList();
+        }
+
+        List<(int Top, int Bottom, Binomials.Constant Constant)>? Side(Support shape, Relation rel, bool transposed, bool left, int flips)
+        {
+            if (shape.Read.TryGetValue((rel, transposed, left, flips), out var rows)) return rows;
+            return shape.Read[(rel, transposed, left, flips)] = SupportRows(shape.H, shape.H, rel, transposed, flips, left)?
+                .Select(r => (r.Top, r.Bottom, new Binomials.Constant(r.Num, r.Den))).ToList();
+        }
+
+        // The rows of the chain of `length` sites whose kinds, each one the site allows, repeat with the pattern: the sites
+        // first, then the supports, left before right; null where a support has an entry without a nonzero solution.
+        // more: further unknowns after the steps, which no row of the chain holds.
+        public IEnumerable<Binomials.Row>? Lay(Relation rel, bool transposed, IReadOnlyList<(Kind A, Kind B)> pattern, int length, bool steps,
+            int more = 0)
+        {
+            int p = pattern.Count, unknowns = 2 * p + (steps ? 2 : 0) + more;
+            var supports = Supported(length);
+            var read = new List<(int Top, int Bottom, Binomials.Constant Constant)>[2 * supports.Count];
+            for (int i = 0; i < supports.Count; i++)
+            {
+                var (first, shape) = supports[i];
+                int flipsA = 0, flipsB = 0;
+                foreach (int o in shape.Offsets)
+                {
+                    var (a, b) = pattern[(first + o) % p];
+                    flipsA = 2 * flipsA + (a == Kind.AntiDiagonal ? 1 : 0);
+                    flipsB = 2 * flipsB + (b == Kind.AntiDiagonal ? 1 : 0);
+                }
+                if (Side(shape, rel, transposed, true, flipsA) is not { } onLeft || Side(shape, rel, transposed, false, flipsB) is not { } onRight)
+                    return null;
+                (read[2 * i], read[2 * i + 1]) = (onLeft, onRight);
+            }
+            return Rows();
+
+            IEnumerable<Binomials.Row> Rows()
+            {
+                for (int l = 0; l < length; l++)
+                    foreach (var (x, y, constant) in Site(rel, transposed, pattern[l % p])!)
+                    {
+                        var e = new int[unknowns];
+                        Put(e, l, 0, x);
+                        Put(e, l, 1, y);
+                        yield return new Binomials.Row(e, constant);
+                    }
+                for (int i = 0; i < read.Length; i++)
+                {
+                    var (first, shape) = supports[i / 2];
+                    int k = shape.Offsets.Length;
+                    foreach (var (top, bottom, constant) in read[i])
+                    {
+                        var e = new int[unknowns];
+                        for (int q = 0; q < k; q++) Put(e, first + shape.Offsets[q], i % 2, Exponent(top, bottom, k, q));
+                        yield return new Binomials.Row(e, constant);
+                    }
+                }
+            }
+
+            void Put(int[] e, int site, int side, int exponent)
+            {
+                e[2 * (site % p) + side] += exponent;
+                if (steps) e[2 * p + side] += exponent * (site / p);
+            }
+        }
     }
-
-    // rewrite the binomials in new unknowns: each old unknown is a monomial in the new ones
-    static List<Binomial> Substitute(IEnumerable<Binomial> eqs, Func<string, IReadOnlyDictionary<string, int>> rule)
-    {
-        var outs = new List<Binomial>();
-        foreach (var b in eqs)
-        {
-            var e = new Dictionary<string, int>();
-            foreach (var (u, k) in b.Exponents)
-                foreach (var (v, m) in rule(u))
-                    e[v] = (e.TryGetValue(v, out int old) ? old : 0) + k * m;
-            outs.Add(b with { Exponents = e.Where(kv => kv.Value != 0).ToDictionary(kv => kv.Key, kv => kv.Value) });
-        }
-        return outs;
-    }
-
-    static Binomial Pin(string u, int k, string origin) => new(new Dictionary<string, int> { [u] = k }, GaussBig.One, GaussBig.One, origin);
-
-    static Binomial Relate(string a, int ka, string b, int kb, string origin)
-        => new(new Dictionary<string, int> { [a] = ka, [b] = kb }, GaussBig.One, GaussBig.One, origin);
 
     // The relations a turn about Z by z (|z| = 1) imposes on the steps: Ad_u, u = diag(1, z), leaves a diagonal left
     // factor of a plain sandwich and an anti-diagonal one of a transposed sandwich unchanged, and multiplies the others'
     // turns by z^-2 (plain, either side) or z^2 (transposed, left) and z^-2 (transposed, right).
-    static List<Binomial> TurnRelations(bool transposed, (Kind A, Kind B) k)
+    // The two rows stand over X0, Y0, r, s, z.
+    static Binomials.Row[] TurnRelations(bool transposed, (Kind A, Kind B) k)
     {
-        var rel = new List<Binomial>();
-        if (!transposed)
+        int left = !transposed ? (k.A == Kind.Diagonal ? 0 : 2) : k.A == Kind.Diagonal ? -2 : 0;
+        int right = !transposed ? (k.B == Kind.Diagonal ? 0 : 2) : k.B == Kind.Diagonal ? 2 : 0;
+        return new Binomials.Row[]
         {
-            rel.Add(k.A == Kind.Diagonal ? Pin("r", 1, "turn") : Relate("r", 1, "z", 2, "turn"));
-            rel.Add(k.B == Kind.Diagonal ? Pin("s", 1, "turn") : Relate("s", 1, "z", 2, "turn"));
-        }
-        else
-        {
-            rel.Add(k.A == Kind.Diagonal ? Relate("r", 1, "z", -2, "turn") : Pin("r", 1, "turn"));
-            rel.Add(k.B == Kind.Diagonal ? Relate("s", 1, "z", 2, "turn") : Pin("s", 1, "turn"));
-        }
-        return rel;
+            new(new[] { 0, 0, 1, 0, left }, Binomials.Constant.One),
+            new(new[] { 0, 0, 0, 1, right }, Binomials.Constant.One),
+        };
     }
 
     // A chain built from one repeated cell, read from the letters for every length (open chains), or null when the
@@ -1461,91 +1536,52 @@ public sealed class Theodolite : GameObject
     // maxPeriod and at most 13 - Span, a setting holding twelve sites; the uniform, turned and stepped readings take a chain of
     // Span + 1 sites, so a cell of twelve sites or more can be refused there.
     public static Traverse? EveryN(Cell cell, Relation rel, bool rateFree = false, int maxPeriod = 4, bool? branch = null,
-        bool closed = false)
+        bool closed = false) => EveryN(new CellEquations(cell, rateFree), rel, maxPeriod, branch, closed);
+
+    // The same from a cell's equations, which several readings of one cell share (the sieve asks up to four).
+    internal static Traverse? EveryN(CellEquations cell, Relation rel, int maxPeriod = 4, bool? branch = null, bool closed = false)
     {
         var branches = Branches(branch);
-        cell = cell.Normalized();
         int span = cell.Span;
-        var pieces = Pieces(cell.Fields, cell.Jumps, rateFree);
-        var allowed = new Dictionary<bool, List<(Kind, Kind)>>();
-        foreach (bool transposed in branches)
-        {
-            allowed[transposed] = new List<(Kind, Kind)>();
-            foreach (var kp in KindPairs)
-            {
-                try
-                {
-                    if (SiteEquations(pieces.Select(q => (q, q)).ToList(), rel, kp.Item1, kp.Item2, transposed, "u", "v", "site") is not null)
-                        allowed[transposed].Add(kp);
-                }
-                catch (SilentException) { }
-            }
-        }
-        if (closed) return ClosedTraverse(cell, rel, branches, allowed, pieces, Math.Min(maxPeriod, (13 - span) / 2));
+        var allowed = branches.ToDictionary(transposed => transposed, transposed => cell.Allowed(rel, transposed));
+        if (closed) return ClosedTraverse(cell, rel, branches, allowed, Math.Min(maxPeriod, (13 - span) / 2));
         int length = span + 1;
-        var geo = new List<(bool Tr, (Kind A, Kind B) K, List<Binomial> Eqs)>();
-        IReadOnlyDictionary<string, int> Geometric(string u)
-        {
-            int l = int.Parse(u[1..]);
-            var (root, step) = u[0] == 'x' ? ("X0", "r") : ("Y0", "s");
-            return l == 0 ? new Dictionary<string, int> { [root] = 1 } : new Dictionary<string, int> { [root] = 1, [step] = l };
-        }
+        var geo = new List<(bool Tr, (Kind A, Kind B)[] K)>();
         foreach (bool transposed in branches)
             foreach (var kp in allowed[transposed])
-            {
-                if (Gauge(rel, transposed, new[] { kp })) continue;
-                try
-                {
-                    var eqs = ChainEquations(cell, rel, transposed, Enumerable.Repeat(kp, length).ToList(), length, pieces);
-                    if (eqs is not null) geo.Add((transposed, kp, Substitute(eqs, Geometric)));
-                }
-                catch (SilentException) { }
-            }
-        var steps = new[] { "X0", "Y0", "r", "s" };
-        IReadOnlyDictionary<string, int> NoStep(string u) => u is "r" or "s"
-            ? new Dictionary<string, int>()
-            : new Dictionary<string, int> { [u] = 1 };
-        foreach (var (tr, kp, g) in geo)
+                if (!Gauge(rel, transposed, new[] { kp }) && cell.Lay(rel, transposed, new[] { kp }, length, steps: true) is not null)
+                    geo.Add((transposed, new[] { kp }));
+        foreach (var (tr, kp) in geo)
         {
             // uniform: the steps are 1, so the system is read in the turns alone
-            var red = Binomials.Solve(Substitute(g, NoStep), new[] { "X0", "Y0" });
-            if (red is not null) return new Traverse(Shape.Uniform, 1, tr, new[] { kp }, red, null);
+            var red = Binomials.Solve(cell.Lay(rel, tr, kp, length, steps: false)!, new[] { "X0", "Y0" });
+            if (red is not null) return new Traverse(Shape.Uniform, 1, tr, kp, red, null);
         }
         Traverse? stepped = null;
-        foreach (var (tr, kp, g) in geo)
+        foreach (var (tr, kp) in geo)
         {
-            var red = Binomials.Solve(g, steps);
+            var red = Binomials.Solve(cell.Lay(rel, tr, kp, length, steps: true)!, new[] { "X0", "Y0", "r", "s" });
             if (red is null) continue;
-            var turned = Binomials.Solve(g.Concat(TurnRelations(tr, kp)), new[] { "X0", "Y0", "r", "s", "z" });
+            var turned = Binomials.Solve(cell.Lay(rel, tr, kp, length, steps: true, more: 1)!.Concat(TurnRelations(tr, kp[0])),
+                new[] { "X0", "Y0", "r", "s", "z" });
             if (turned is not null)
             {
                 var alone = turned.Alone("z");
                 if (alone is null || alone.Value.Num.Norm == alone.Value.Den.Norm)
-                    return new Traverse(Shape.Turned, 1, tr, new[] { kp }, turned, alone);
+                    return new Traverse(Shape.Turned, 1, tr, kp, turned, alone);
             }
-            stepped ??= new Traverse(Shape.Stepped, 1, tr, new[] { kp }, red, null);
+            stepped ??= new Traverse(Shape.Stepped, 1, tr, kp, red, null);
         }
         for (int p = 2; p <= Math.Min(maxPeriod, 13 - span); p++)
         {
             int len = p + span - 1;
             var classes = Enumerable.Range(0, p).SelectMany(c => new[] { $"P{c}", $"Q{c}" }).ToList();
-            IReadOnlyDictionary<string, int> Periodic(string u)
-            {
-                int l = int.Parse(u[1..]);
-                return new Dictionary<string, int> { [$"{(u[0] == 'x' ? 'P' : 'Q')}{l % p}"] = 1 };
-            }
             foreach (bool transposed in branches)
                 foreach (var pattern in Patterns(allowed[transposed], p))
                 {
                     if (Gauge(rel, transposed, pattern)) continue;
-                    try
-                    {
-                        var eqs = ChainEquations(cell, rel, transposed, Enumerable.Range(0, len).Select(l => pattern[l % p]).ToList(), len, pieces);
-                        if (eqs is null) continue;
-                        var red = Binomials.Solve(Substitute(eqs, Periodic), classes);
-                        if (red is not null) return new Traverse(Shape.Periodic, p, transposed, pattern, red, null);
-                    }
-                    catch (SilentException) { }
+                    if (cell.Lay(rel, transposed, pattern, len, steps: false) is not { } eqs) continue;
+                    if (Binomials.Solve(eqs, classes) is { } red) return new Traverse(Shape.Periodic, p, transposed, pattern, red, null);
                 }
         }
         return stepped;
@@ -1577,35 +1613,19 @@ public sealed class Theodolite : GameObject
     // repeating) or of a period past the ones read (the chain of 2p + Span - 1 sites must fit the twelve a setting
     // holds, so p stops at (13 - Span)/2), and Read on the ring itself decides it, up to the twelve sites a setting
     // holds.
-    static Traverse? ClosedTraverse(Cell cell, Relation rel, bool[] branches, Dictionary<bool, List<(Kind, Kind)>> allowed,
-        IReadOnlyList<Gauss[,]> pieces, int maxPeriod)
+    static Traverse? ClosedTraverse(CellEquations cell, Relation rel, bool[] branches, Dictionary<bool, List<(Kind, Kind)>> allowed, int maxPeriod)
     {
-        int span = cell.Span;
         var found = new List<Closure>();
         for (int p = 1; p <= maxPeriod; p++)
         {
-            int len = 2 * p + span - 1;
+            int len = 2 * p + cell.Span - 1;
             var unknowns = Enumerable.Range(0, p).SelectMany(c => new[] { $"P{c}", $"Q{c}" }).Concat(new[] { "r", "s" }).ToList();
-            IReadOnlyDictionary<string, int> Round(string u)
-            {
-                int l = int.Parse(u[1..]);
-                var (cls, step) = u[0] == 'x' ? ($"P{l % p}", "r") : ($"Q{l % p}", "s");
-                return l / p == 0 ? new Dictionary<string, int> { [cls] = 1 } : new Dictionary<string, int> { [cls] = 1, [step] = l / p };
-            }
             foreach (bool transposed in branches)
                 foreach (var pattern in Patterns(allowed[transposed], p))
                 {
                     if (Gauge(rel, transposed, pattern)) continue;
-                    List<Binomial> g;
-                    try
-                    {
-                        var eqs = ChainEquations(cell, rel, transposed, Enumerable.Range(0, len).Select(l => pattern[l % p]).ToList(), len, pieces);
-                        if (eqs is null) continue;
-                        g = Substitute(eqs, Round);
-                    }
-                    catch (SilentException) { continue; }
-                    var red = Binomials.Solve(g, unknowns);
-                    if (red is null) continue;
+                    if (cell.Lay(rel, transposed, pattern, len, steps: true) is not { } g) continue;
+                    if (Binomials.Solve(g, unknowns) is not { } red) continue;
                     if (Rounds(red, g, unknowns) is { } k) found.Add(new Closure(p * k, p, transposed, pattern, red));
                 }
         }
@@ -1618,7 +1638,7 @@ public sealed class Theodolite : GameObject
     }
 
     // the fewest periods k round the ring with r^k = s^k = 1 consistent (a power of two), or null when no k is
-    static int? Rounds(Binomials.Reduced red, List<Binomial> g, List<string> unknowns)
+    static int? Rounds(Binomials.Reduced red, IEnumerable<Binomials.Row> g, List<string> unknowns)
     {
         int ir = unknowns.Count - 2, js = unknowns.Count - 1;
         var steps = Enumerable.Range(0, red.Exponents.Count).Where(i => red.Pivots[i] >= ir).Select(i => red.Exponents[i]).ToList();
@@ -1631,8 +1651,15 @@ public sealed class Theodolite : GameObject
         int bound = 2;
         for (long v = Math.Abs(index); v % 2 == 0; v /= 2) bound++;
         for (int a = 0, k = 1; a <= bound; a++, k *= 2)
-            if (Binomials.Solve(g.Append(Pin("r", k, "closure")).Append(Pin("s", k, "closure")), unknowns) is not null) return k;
+            if (Binomials.Solve(g.Append(Power(ir, k)).Append(Power(js, k)), unknowns) is not null) return k;
         return null;
+
+        Binomials.Row Power(int step, int k)                                    // step^k = 1
+        {
+            var e = new int[unknowns.Count];
+            e[step] = k;
+            return new Binomials.Row(e, Binomials.Constant.One);
+        }
     }
 
     static IEnumerable<IReadOnlyList<(Kind, Kind)>> Patterns(IReadOnlyList<(Kind, Kind)> options, int p)

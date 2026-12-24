@@ -151,6 +151,105 @@ public class StitchTests
             }
     }
 
+    // The local no against an exact walk of its own (RunBreaks): the terms laid out template by template, every entry a
+    // product of letter-matrix entries, the potential an exact Gaussian fraction where the reader carries it modulo a
+    // prime. On the bond cells, every sixtieth window cell and ten cells with their mirror images, over the runs of up to
+    // six sites, or up to the reader's thresholds where those are longer (a run has at most twelve): the chain's threshold
+    // is the first r at which the run at the left or at the right end breaks, and the bulk's run breaks no earlier. The ring
+    // has a threshold exactly where the bulk's run breaks, and that run breaks on the ring itself too, the windows laid
+    // round it, at the threshold and the next two lengths; one ring below the threshold it may close, a window reaching the
+    // run the long way round. Among the cells are ones where one end alone breaks first. The ten cells' thresholds are
+    // written down, since a reader that says nothing past six sites would pass the walk, and so would one that says it too
+    // late on the ring; the last of them flips two sites at most in a window of three, which brings the ring's down to four.
+    [Fact]
+    public void The_Local_No_Is_An_Exact_Walk_Over_The_Runs()
+    {
+        static (string, long)[] Of(Theodolite.Cell cell) => cell.Fields.Select(f => (f.Letter.ToString(), f.Coefficient))
+            .Concat(cell.Windows.Select(w => (w.Letters, w.Coefficient))).ToArray();
+        var written = new ((string, long)[] Terms, (int?, int?) Breaks)[]
+        {
+            (new[] { ("YZX", -1L), ("XZX", -1), ("XXZ", 1) }, (3, 5)), (new[] { ("XIYZ", -1L), ("YIIX", -1), ("ZIXY", -1) }, (4, 7)),
+            (new[] { ("ZIX", 1L), ("XZZ", 1), ("ZIX", 1) }, (5, 5)), (new[] { ("ZIZY", -1L), ("XXYX", 1), ("YIIY", 1) }, (6, 7)),
+            (new[] { ("ZXIYY", 1L), ("XIIXX", -1), ("YYIZY", -1) }, (7, 9)), (new[] { ("ZZIYZ", 1L), ("XZZIZ", -1), ("YIIXY", -1) }, (8, 9)),
+            (new[] { ("YIYYX", -1L), ("ZIIIX", 1) }, (9, 9)), (new[] { ("YYIIYZ", 1L), ("YXIXIX", 1) }, (11, 11)),
+            (new[] { ("XXIYIIX", 1L), ("XIIZIXZ", 1) }, (12, 13)), (new[] { ("XIZ", 1L), ("XXZ", 1), ("XYZ", 1) }, (4, 4)),
+        };
+        static (string, long)[] Mirrored((string, long)[] terms) => terms.Select(t => (new string(t.Item1.Reverse().ToArray()), t.Item2)).ToArray();
+        foreach (var (terms, breaks) in written)
+        {
+            Assert.Equal(breaks, Stitch.LocalHolonomy(Templates(terms)));
+            Assert.Equal(breaks, Stitch.LocalHolonomy(Templates(Mirrored(terms))));
+        }
+        var cells = Sieve.BondFamily(3, "Z").Concat(Sieve.WindowFamily(3, "Z").Where((_, i) => i % 60 == 0)).Select(c => Of(c.Cell))
+            .Concat(written.Select(c => c.Terms)).Concat(written.Select(c => Mirrored(c.Terms)));
+        int left = 0, right = 0, broken = 0, closes = 0;
+        foreach (var terms in cells)
+        {
+            string name = string.Join(" ", terms.Select(t => $"{t.Item2}·{t.Item1}"));
+            var (chain, ring) = Stitch.LocalHolonomy(Templates(terms));
+            int span = terms.Max(t => t.Item1.Length), upTo = Math.Max(6, Math.Min(Stitch.MaxHolonomySites, Math.Max(chain ?? 0, ring ?? 0)));
+            int? First(Func<int, int> at) => Enumerable.Range(1, upTo).Cast<int?>()
+                .FirstOrDefault(r => RunBreaks(terms, r!.Value + 2 * (span - 1), ring: false, at(r.Value), r.Value));
+            int? l = First(r => 0), rr = First(r => 2 * (span - 1)), bulk = First(r => span - 1);
+            int? end = l is int a && !(rr <= a) ? a : rr;
+            Assert.True(chain == end, $"{name}: the reader's chain threshold {chain}, the walk's {end}");
+            Assert.True(bulk is null || end <= bulk, $"{name}: the bulk breaks at {bulk}, the ends at {end}");
+            if (l != rr) { if (l == end) left++; else right++; }
+            Assert.True((bulk is null) == (ring is null), $"{name}: the bulk's run breaks at {bulk}, the reader's ring threshold is {ring}");
+            if (bulk is not int b) continue;
+            for (int n = ring!.Value; n <= ring + 2; n++)
+                Assert.True(RunBreaks(terms, n, ring: true, 0, b), $"{name}: the bulk's run closes on the ring of {n} sites, the reader's threshold is {ring}");
+            broken++;
+            if (ring > Math.Max(Math.Max(3, span), b) && !RunBreaks(terms, ring.Value - 1, ring: true, 0, b)) closes++;
+        }
+        Assert.True(left > 0 && right > 0 && broken > 300 && closes > 0, $"left {left}, right {right}, broken {broken}, closes {closes}");
+    }
+
+    // Whether the run of r sites from lo breaks on a chain or a ring of n: its vertices the configurations v of the run, the
+    // other bits 0, an edge v - v^F for every flip set F all of whose terms lie in the run, d_(v^F)/d_v = <v|H|v^F>/<v̄|H|v̄^F>
+    static bool RunBreaks((string Letters, long C)[] terms, int n, bool ring, int lo, int r)
+    {
+        var placed = new List<(int Flip, int[] Sites, string Letters, long C)>();
+        foreach (var (letters, c) in terms)
+            for (int s = 0; s < (ring ? n : n - letters.Length + 1); s++)
+            {
+                var sites = Enumerable.Range(0, letters.Length).Select(i => (s + i) % n).ToArray();
+                placed.Add((sites.Where((_, i) => letters[i] is 'X' or 'Y').Sum(site => 1 << site), sites, letters, c));
+            }
+        int all = (1 << n) - 1;
+        var edges = placed.Where(p => p.Flip != 0).GroupBy(p => p.Flip).Where(g => g.All(p => p.Sites.All(site => site >= lo && site < lo + r))).ToList();
+        static GaussBig Entry(IEnumerable<(int Flip, int[] Sites, string Letters, long C)> on, int row, int col)
+        {
+            var sum = GaussBig.Of(0);
+            foreach (var t in on)
+            {
+                var amp = GaussBig.Of(t.C);
+                for (int i = 0; i < t.Sites.Length; i++)
+                    amp *= GaussBig.Of(LetterMatrix(t.Letters[i])[(row >> t.Sites[i]) & 1, (col >> t.Sites[i]) & 1]);
+                sum += amp;
+            }
+            return sum;
+        }
+        var d = new Dictionary<int, (GaussBig Num, GaussBig Den)>();
+        for (int k = 0; k < 1 << r; k++)
+        {
+            if (!d.TryAdd(k << lo, (GaussBig.One, GaussBig.One))) continue;
+            var queue = new Queue<int>(new[] { k << lo });
+            while (queue.TryDequeue(out int v))
+                foreach (var g in edges)
+                {
+                    int w = v ^ g.Key;
+                    var (a, b) = (Entry(g, v, w), Entry(g, all ^ v, all ^ w));
+                    if (a.Norm != b.Norm) return true;
+                    if (a.IsZero) continue;
+                    var (num, den) = (d[v].Num * a, d[v].Den * b);
+                    if (d.TryAdd(w, (num, den))) queue.Enqueue(w);
+                    else if (num * d[w].Den != d[w].Num * den) return true;
+                }
+        }
+        return false;
+    }
+
     // The free chain on its first residue: X·(X ± Y)·X has one flip shape {0, 1, 2} and an edge that never vanishes, the
     // middle bit read at the middle of the flip set, so every square closes, and with both templates of width three and a
     // flipping letter at each end every flip set carries the translated strings at the ends as well: the chain pairs at

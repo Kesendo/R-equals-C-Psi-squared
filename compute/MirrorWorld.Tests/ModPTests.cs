@@ -67,6 +67,18 @@ public class ModPTests
         }
     }
 
+    // Word is the same product at the list's first prime in one 64-bit word, for residues already reduced: the lowest, the
+    // middle one, the top ones and twenty drawn between them, every pair, against BigInteger.
+    [Fact]
+    public void Word_MatchesBigInteger_OnReducedResidues()
+    {
+        ulong p = (ulong)ModP.WordPrime;
+        var rng = new Random(1);
+        var residues = new ulong[] { 0, 1, 2, p / 2, p - 2, p - 1 }.Concat(Enumerable.Range(0, 20).Select(_ => (ulong)rng.NextInt64((long)p))).ToArray();
+        foreach (ulong a in residues)
+            foreach (ulong b in residues) Assert.Equal((ulong)(new BigInteger(a) * b % p), ModP.Word(a, b));
+    }
+
     // The list's primes are below 2^30, so a reduced product fits a long and the UInt128 route is never
     // needed by anything the world runs today. It is a contract of the primitive rather than a property
     // of the current callers, and F161/F162 are meant to be written in it, so it is read where it bites:

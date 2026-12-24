@@ -15,6 +15,10 @@ using System.Numerics;
 // free unknowns set to anything nonzero. The answer is the reduced system itself, the equations its unknowns satisfy:
 // x^2 = 3, not a square root of 3.
 //
+// A system is asked twice. First with every constant modulo a prime, in 64-bit words (Refuted): a no there is a no, a
+// yes there says nothing. What it lets pass goes to the elimination with the constants in BigInteger, which decides and
+// gives the answer. The exponents are ints in both: past an int the first gives up and the second throws.
+//
 // Deliberately outside: the numbers (a radical, a principal root, a representative: the Python twin reads those; only
 // RationalSolution gives one, where no root is needed), any ordering or positivity, and Groebner bases (a binomial
 // system never needs one).
@@ -137,12 +141,46 @@ public static class Binomials
         }
     }
 
+    // An equation without names: its exponents in the order of a system's unknowns, and its constant. One constant object
+    // serves every row it is laid into, so its residues and its lowest terms are worked out once.
+    internal readonly record struct Row(int[] Exponents, Constant Constant);
+
+    // A binomial's constant, both parts nonzero.
+    internal sealed class Constant
+    {
+        static readonly long Iota = ModP.SqrtMinusOne(ModP.WordPrime);
+        // shared by every thread, so its lowest terms are set here and never worked out on demand
+        public static readonly Constant One = new(GaussBig.One, GaussBig.One) { lowest = (GaussBig.One, GaussBig.One) };
+
+        readonly GaussBig num, den;
+        (GaussBig Num, GaussBig Den)? lowest;
+
+        public Constant(GaussBig num, GaussBig den)
+        {
+            (this.num, this.den) = (num, den);
+            (NumWord, DenWord) = (Residue(num), Residue(den));
+        }
+
+        // the two parts modulo ModP.WordPrime, one 64-bit word each
+        public ulong NumWord { get; }
+        public ulong DenWord { get; }
+
+        // in lowest terms, one spelling per ratio (Canonical)
+        public (GaussBig Num, GaussBig Den) Lowest => lowest ??= Canonical(num, den);
+
+        static ulong Residue(GaussBig g)
+        {
+            const long p = ModP.WordPrime;
+            return (ulong)ModP.Mod((long)(g.Re % p) + ModP.Mod((long)(g.Im % p), p) * Iota % p, p);
+        }
+    }
+
     // The reduced system, or null when the equations have no solution in nonzero complex numbers.
     public static Reduced? Solve(IEnumerable<Binomial> equations, IReadOnlyList<string> unknowns)
     {
         var index = new Dictionary<string, int>();
         for (int j = 0; j < unknowns.Count; j++) index[unknowns[j]] = j;
-        var rows = new List<(int[] E, GaussBig Num, GaussBig Den)>();
+        var rows = new List<Row>();
         foreach (var b in equations)
         {
             if (b.Num.IsZero || b.Den.IsZero)
@@ -154,9 +192,76 @@ public static class Binomials
                     throw new ArgumentException($"'{u}' in {b} is not among the unknowns", nameof(equations));
                 e[j] += k;
             }
-            var (cn, cd) = Canonical(b.Num, b.Den);
-            rows.Add((e, cn, cd));
+            rows.Add(new Row(e, new Constant(b.Num, b.Den)));
         }
+        return Solve(rows, unknowns);
+    }
+
+    // The same from rows without names, which may be laid as they are asked for: the fast no walks them as far as its first
+    // contradiction, and only where it finds none are they walked a second time.
+    internal static Reduced? Solve(IEnumerable<Row> equations, IReadOnlyList<string> unknowns)
+        => Refuted(equations, unknowns.Count) ? null : Eliminate(equations, unknowns);
+
+    // The fast no. Each row in turn is reduced by the pivot rows kept so far (Euclid where a pivot does not divide it), its
+    // constant carried as a pair of residues modulo p = ModP.WordPrime, i read as a square root of -1 there. That is a
+    // ring map, so a product of constants that is 1 is 1 modulo p, and an emptied row whose constant is not 1 modulo p has
+    // one that is not 1: the equations have no solution, exactly. The converse may fail, and a row with a part 0 modulo p is
+    // passed over, so a system not refused here is not thereby solvable: the elimination decides it.
+    static bool Refuted(IEnumerable<Row> equations, int unknowns)
+    {
+        const int Few = 16;
+        bool few = unknowns <= Few;                                             // then everything lies on the stack
+        Span<int> table = few ? stackalloc int[Few * Few] : default;
+        var rows = few ? null : new int[unknowns][];                            // else a pivot row is made when it is kept
+        Span<int> e = few ? stackalloc int[Few] : new int[unknowns];
+        Span<ulong> nums = few ? stackalloc ulong[Few] : new ulong[unknowns];
+        Span<ulong> dens = few ? stackalloc ulong[Few] : new ulong[unknowns];
+        nums.Clear();                                                           // 0 where no pivot row is kept yet
+        foreach (var (exponents, constant) in equations)
+        {
+            ulong n = constant.NumWord, d = constant.DenWord;
+            if (n == 0 || d == 0) continue;                                     // a part is 0 modulo p: the row is passed over
+            exponents.CopyTo(e);
+            bool kept = false;
+            for (int col = 0; col < unknowns && !kept; col++)
+            {
+                if (e[col] == 0) continue;
+                Span<int> pivot = few ? table.Slice(col * Few, Few) : (rows![col] ??= new int[unknowns]);
+                if (nums[col] == 0)
+                {
+                    e[..unknowns].CopyTo(pivot);
+                    (nums[col], dens[col], kept) = (n, d, true);
+                    continue;
+                }
+                while (true)
+                {
+                    int q = e[col] / pivot[col];
+                    for (int j = col; j < unknowns; j++)
+                    {
+                        long v = e[j] - (long)q * pivot[j];
+                        if (Math.Abs(v) > int.MaxValue) return false;           // past an int: given up here
+                        e[j] = (int)v;
+                    }
+                    var (pn, pd) = q > 0 ? (dens[col], nums[col]) : (nums[col], dens[col]);
+                    for (int k = Math.Abs(q); k > 0; k >>= 1)
+                    {
+                        if ((k & 1) == 1) (n, d) = (ModP.Word(n, pn), ModP.Word(d, pd));
+                        (pn, pd) = (ModP.Word(pn, pn), ModP.Word(pd, pd));
+                    }
+                    if (e[col] == 0) break;
+                    for (int j = col; j < unknowns; j++) (e[j], pivot[j]) = (pivot[j], e[j]);
+                    (n, d, nums[col], dens[col]) = (nums[col], dens[col], n, d);
+                }
+            }
+            if (!kept && n != d) return true;
+        }
+        return false;
+    }
+
+    // Euclid on the exponent columns, the constants exact
+    static Reduced? Eliminate(IEnumerable<Row> equations, IReadOnlyList<string> unknowns)
+    {
+        var rows = equations.Select(b => (E: b.Exponents, b.Constant.Lowest.Num, b.Constant.Lowest.Den)).ToList();
         int r = 0;
         var pivots = new List<int>();
         for (int col = 0; col < unknowns.Count; col++)
@@ -194,18 +299,19 @@ public static class Binomials
             if (rows[i].E[pivots[i]] < 0)
             {
                 var (fn, fd) = Canonical(rows[i].Den, rows[i].Num);
-                rows[i] = (rows[i].E.Select(v => -v).ToArray(), fn, fd);
+                rows[i] = (rows[i].E.Select(v => checked(-v)).ToArray(), fn, fd);
             }
         return new Reduced(unknowns, rows.Take(r).Select(t => t.E).ToList(),
             rows.Take(r).Select(t => (t.Num, t.Den)).ToList(), pivots);
     }
 
-    // row_i - q·row_r: the exponents subtract, the constant is divided by the pivot row's constant to the power q
+    // row_i - q·row_r: the exponents subtract (one past an int throws, never wraps), the constant is divided by the pivot
+    // row's constant to the power q
     static (int[] E, GaussBig Num, GaussBig Den) Subtract((int[] E, GaussBig Num, GaussBig Den) i,
         (int[] E, GaussBig Num, GaussBig Den) p, int q)
     {
         var e = new int[i.E.Length];
-        for (int j = 0; j < e.Length; j++) e[j] = i.E[j] - q * p.E[j];
+        for (int j = 0; j < e.Length; j++) e[j] = checked((int)(i.E[j] - (long)q * p.E[j]));
         var (num, den) = q >= 0
             ? (i.Num * p.Den.Pow(q), i.Den * p.Num.Pow(q))
             : (i.Num * p.Num.Pow(-q), i.Den * p.Den.Pow(-q));
@@ -216,6 +322,7 @@ public static class Binomials
     // Num and Den divided by their common divisor, so the constants stay small through a long elimination
     static (GaussBig, GaussBig) Lowest(GaussBig num, GaussBig den)
     {
+        if (num.Norm.IsOne || den.Norm.IsOne) return (num, den);            // only units divide a unit
         var g = GaussBig.Gcd(num, den);
         return g.Norm == 1 ? (num, den) : (GaussBig.ExactQuotient(num, g), GaussBig.ExactQuotient(den, g));
     }

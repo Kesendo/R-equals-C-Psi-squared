@@ -809,6 +809,76 @@ public class TheodoliteTests
         }
     }
 
+    // The open reading's own element, built densely on the chain from its turns, x_l = X0·r^l (r = 1 where the shape is
+    // uniform) or P_(l mod p) where it is periodic, at a rational point of its system, carries the full generator as the
+    // relation says, on the chains from the cell's span to three sites, to four where the shape is periodic: the cells of
+    // the rings' list in both branches, the twisted bond's copies and a DM bond beside a hop two sites apart, the four
+    // golden readings named below passed over, whose systems ask for an irrational root. A turned reading is built from its
+    // turns alone: its angle z may ask for a root where they do not (z² = i beside r = i). How many of each shape are built
+    // is written down, so that a reading gone silent is seen.
+    // Where the turns step, the same element with the steps dropped fails. The twisted bond's transposed copy has diagonal
+    // factors on both sides, the left turning by r and the right the other way, s = 1/r: a reader that took one side's
+    // equations for the other's would miss it. The DM bond beside the hop reads transposed alone, a sign per site that the
+    // hop does not see: two supports of one size, each with its own terms.
+    [Fact]
+    public void An_Every_N_Reading_Built_On_Its_Chains_Carries_The_Generator()
+    {
+        int[] bond = { 0, 1 };
+        var twisted = Cell(new[] { (Zm, 1L) }, ("XX", bond, 3), ("YY", bond, 3), ("XY", bond, 4), ("YX", bond, -4));
+        var shapes = new SortedDictionary<Theodolite.Shape, int>();
+        var passedOver = new List<string>();
+        var apart = Cell(new[] { (Zm, 1L) }, ("XY", bond, 1), ("YX", bond, -1), ("XIX", new[] { 0, 1, 2 }, 1), ("YIY", new[] { 0, 1, 2 }, 1));
+        foreach (var (name, cell, rel, _, _) in Rings().Append(("twisted 3 + 4i, a copy", twisted, Theodolite.Relation.Copy, bond, bond))
+                     .Append(("DM and a hop two sites apart", apart, Theodolite.Relation.Pi, bond, bond)))
+            foreach (bool branch in new[] { false, true })
+            {
+                if (Theodolite.EveryN(cell, rel, branch: branch) is not { } t) continue;
+                string where = $"{name}, {(branch ? "transposed" : "plain")}, {t.Shape}";
+                if (Binomials.RationalSolution(OnTheTurns(t)) is not { } sol) { passedOver.Add(where); continue; }
+                shapes[t.Shape] = shapes.GetValueOrDefault(t.Shape) + 1;
+                for (int n = cell.Normalized().Span; n <= (t.Shape == Theodolite.Shape.Periodic ? 4 : 3); n++)
+                    Assert.True(Carries(t, sol, cell, rel, n, stepped: true), $"{where}, N = {n}");
+                if (t.Shape is Theodolite.Shape.Turned or Theodolite.Shape.Stepped)
+                    Assert.False(Carries(t, sol, cell, rel, 3, stepped: false), where);
+            }
+        Assert.Equal("Uniform 6, Turned 9, Periodic 3, Stepped 1", string.Join(", ", shapes.Select(s => $"{s.Key} {s.Value}")));
+        Assert.Equal(new[]
+        {
+            "the golden bond, plain, Periodic", "the golden bond, transposed, Uniform", "the golden window, plain, Periodic",
+            "the golden window, transposed, Periodic",
+        }, passedOver);
+        var copy = Theodolite.EveryN(twisted, Theodolite.Relation.Copy, branch: true)!;
+        Assert.Equal((Theodolite.Shape.Turned, (Theodolite.Kind.Diagonal, Theodolite.Kind.Diagonal)), (copy.Shape, copy.Kinds[0]));
+        Assert.True(Binomials.Implies(copy.System, B("r·s", 1)));
+        Assert.False(Binomials.Implies(copy.System, B("r·s^-1", 1)));
+        Assert.NotNull(Theodolite.EveryN(apart, Theodolite.Relation.Pi, branch: true));
+        Assert.Null(Theodolite.EveryN(apart, Theodolite.Relation.Pi, branch: false));
+
+        static bool Carries(Theodolite.Traverse t, IReadOnlyDictionary<string, (GaussBig Num, GaussBig Den)> sol, Theodolite.Cell cell,
+            Theodolite.Relation rel, int n, bool stepped)
+        {
+            (GaussBig, GaussBig) Turn(string cls, string first, string step, int l)
+            {
+                if (t.Shape == Theodolite.Shape.Periodic) return sol[$"{cls}{l % t.Period}"];
+                var (num, den) = sol[first];
+                for (int b = 0; stepped && t.Shape != Theodolite.Shape.Uniform && b < l; b++) { num *= sol[step].Num; den *= sol[step].Den; }
+                return (num, den);
+            }
+            return Reflects(cell.Chain(n), rel, t.Transposed, Enumerable.Range(0, n).Select(l => t.Kinds[l % t.Period]).ToList(),
+                Enumerable.Range(0, n).Select(l => Turn("P", "X0", "r", l)).ToList(), Enumerable.Range(0, n).Select(l => Turn("Q", "Y0", "s", l)).ToList());
+        }
+    }
+
+    // the equations of an every-N reading on its turns alone: of a turned reading's rows those without its angle z, taken
+    // with z eliminated first, so that they hold every relation among the turns
+    static Binomials.Reduced OnTheTurns(Theodolite.Traverse t)
+    {
+        if (t.Shape != Theodolite.Shape.Turned) return t.System;
+        var turns = t.System.Unknowns.Where(u => u != "z").ToList();
+        var angleFirst = Binomials.Solve(Pinned(t.System), turns.Prepend("z").ToList())!;
+        return Binomials.Solve(Pinned(angleFirst).Where(b => !b.Exponents.ContainsKey("z")), turns)!;
+    }
+
     static bool RouteReflects(Theodolite.Cell cell, Theodolite.Relation rel, Theodolite.Closure c, int n, bool stepped)
     {
         int k = n / c.Period;
