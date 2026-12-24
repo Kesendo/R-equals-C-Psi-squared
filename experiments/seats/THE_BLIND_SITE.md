@@ -295,6 +295,9 @@ and ANTI with no phase relation between them, so it cannot interfere. By
 linearity MIX = ½(SYM + ANTI) exactly; the run checks that rather than assuming
 it, and gets 6.3e-16.
 
+The same morning in plain words, told on a rope: [On Five Pages That Never
+Met](../../reflections/ON_FIVE_PAGES_THAT_NEVER_MET.md).
+
 ## 2. At γ = 0 the middle seat is exactly empty, or exactly twice as full
 
 Site 5 occupancy, γ = 0:

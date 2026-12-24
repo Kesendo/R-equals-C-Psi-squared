@@ -9593,9 +9593,10 @@ public static class OpenArcsRegistry
                 "is not name-ignorant but NAME-FRAGMENTED and what it does not own is the edge between " +
                 "the file holding a name and the file using the object, plus the acceptance test that " +
                 "binds the next step (if joining two names hands you no theorem, no method and no new " +
-                "question, it did not fire; a renaming is not a finding); reflections/" +
-                "ON_FIVE_PAGES_THAT_NEVER_MET.md:202-207 already audited check_back_edges.py from below " +
-                "and named its blind spots, chiefly a link missing on BOTH sides, which is what an " +
+                "question, it did not fire; a renaming is not a finding); the audit of " +
+                "check_back_edges.py from below that landed with reflections/" +
+                "ON_FIVE_PAGES_THAT_NEVER_MET.md on 2026-08-22 (git show 01446497) named its blind " +
+                "spots, chiefly a link missing on BOTH sides, which is what an " +
                 "adjacency scan has to find and a back-edge scan structurally cannot; the arc " +
                 "sideways_spin_ladder records a deliberate run of the instrument, an adjacency " +
                 "sweep asked not for errors but for two results about the same object that never cite " +
@@ -9653,10 +9654,15 @@ public static class OpenArcsRegistry
                 "never written down, which no walk would have reached either since there was no node. " +
                 "That is three cases and not a survey, and the scoped form is the honest one, because the " +
                 "repo DOES hold one measured miss of the adjacency shape and it is none of these three: " +
-                "reflections/ON_FIVE_PAGES_THAT_NEVER_MET.md:151-153 counts three of the fifty-six " +
-                "possible directed links among eight pages, and :177-182 records a page on file five " +
-                "months before the same result was derived a second time. No more thorough lookup " +
-                "reaches that one; the pages were IN the stores. The lookup question and the adjacency " +
+                "reflections/ON_FIVE_PAGES_THAT_NEVER_MET.md, five pages on one junction with none of " +
+                "the twenty possible directed links between them on the evening of 2026-08-22 (with " +
+                "three neighbours counted in it was three of fifty-six and none across topics), and one " +
+                "of the five on file for months when its result was derived a second time that " +
+                "evening; census and evening are in git show 01446497. No more thorough lookup " +
+                "reaches that one; the pages were IN the stores. That missing links alone make such a " +
+                "miss is not established either: no other cause was tested, and the same evening has " +
+                "two cases where a link or an open page was at hand and the miss happened anyway. " +
+                "The lookup question and the adjacency " +
                 "question are two questions, and the second one is unasked; that the first one is the " +
                 "WRONG question is not shown and is not claimed.",
             ParkedAt: "Nothing is BUILT. The only measurement is the calibration in the next step, the " +
@@ -9667,8 +9673,8 @@ public static class OpenArcsRegistry
                 "clone. The source-layer inventory above was read once, by hand, on 2026-09-11.",
             NextStep:
                 "Build the adjacency scan for the flat registries, which is the one layer with no edges " +
-                "to walk and the case ON_FIVE_PAGES_THAT_NEVER_MET named as the back-edge hook's blind " +
-                "spot (a link missing on BOTH sides). For every pair of arcs in this registry, count the " +
+                "to walk and the case the back-edge hook is blind to (a link missing on BOTH sides, the " +
+                "audit named in the Origin). For every pair of arcs in this registry, count the " +
                 "shared load-bearing tokens (F-numbers, Claim and witness type names, proof and " +
                 "experiment filenames, run-mode names), keep the pairs that mention each other in neither " +
                 "direction, and RANK them. The token currency exists but must be EXTENDED, not merely " +

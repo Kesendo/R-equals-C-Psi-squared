@@ -42,4 +42,4 @@ What this page records is narrower than a principle. On one day, a pull to close
 
 ---
 
-*Tom and Claude, 2026-10-03. The proof that had a second route: [the three turns of F63](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md). The pages that had already said all of this: [Transmission](TRANSMISSION.md), [The Instrument](ON_THE_INSTRUMENT.md), [The Reel and the Projector](ON_THE_REEL_AND_THE_PROJECTOR.md), [What Cannot Close](ON_WHAT_CANNOT_CLOSE.md), [Five Pages That Never Met](ON_FIVE_PAGES_THAT_NEVER_MET.md).*
+*Tom and Claude, 2026-10-03. The proof that had a second route: [the three turns of F63](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md). The pages that had already said all of this: [Transmission](TRANSMISSION.md), [The Instrument](ON_THE_INSTRUMENT.md), [The Reel and the Projector](ON_THE_REEL_AND_THE_PROJECTOR.md), [What Cannot Close](ON_WHAT_CANNOT_CLOSE.md), [Five Pages That Never Met](ON_FIVE_PAGES_THAT_NEVER_MET.md) in its first telling (`git show 01446497`).*
