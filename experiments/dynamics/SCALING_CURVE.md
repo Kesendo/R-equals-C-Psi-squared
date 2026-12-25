@@ -113,10 +113,14 @@ than hierarchical.
 | 2:1 reversed (push) | **0.957** | 0.102 | best local |
 
 **Push** (sender-strong coupling) maximizes local MI: 0.957 between
-adjacent bridges. **Pull** (receiver-strong) maximizes end-to-end MI:
-0.121 across the full chain. The 2:1 ratio is a range optimizer, not
-a universal improvement. The meta-mediator asymmetry provides the
-single largest improvement for range.
+adjacent bridges. **Pull** (receiver-strong) maximizes end-to-end MI: 0.121
+across the full chain. With bonds of 2 beside bonds of 1 and γ = 0.05, as here,
+the peaks of both stand above those of the equal chain at both readings. The
+table takes its peaks at whole times; read every 0.02 instead, that stays so, but
+for range the 2:1 at the meta-mediator alone draws level with pull (0.127 each).
+The run steps time by 0.05; a finer step makes the 0.957 a 0.960 and changes no
+ranking. The meta-mediator asymmetry provides the single largest improvement for
+range.
 
 ---
 
@@ -139,17 +143,20 @@ single largest improvement for range.
 
 ## What Remains True
 
-- Heisenberg coupling, direct or mediated (A-M-B), preserves the
-  palindrome. A dissipative jump across the boundary (shared Lindblad
-  jumps) breaks it at the first sampled κ of the fine sweep (3/256 at
-  κ ≈ 0.0006).
-- The 2:1 coupling ratio improves range at the cost of local transfer.
+- With every qubit dephasing along Z, Heisenberg coupling, direct or mediated
+  (A-M-B), preserves the palindrome. Of the jumps across a boundary some break it
+  and some keep it: between two pairs X₁Z₂ alone leaves all 256 eigenvalues
+  paired, X₁Z₂ together with Y₁Z₂ does not
+  ([`mixed_bridge.py`](../../simulations/mixed_bridge.py), Test 6).
+- At γ = 0.05 the 2:1 coupling ratio, bonds of 2 beside bonds of 1, improves both
+  local transfer and range against equal bonds of 1, as push or as pull; which of
+  the two is better depends on the reading.
 - The [Relay Protocol](RELAY_PROTOCOL.md) stores 0.131700 at integrated
   t=4.50 versus a passive sampled maximum 0.071576 at t=4.00, about +84.0%.
   Nominal 0.78/stage executes as 0.75/stage. Its arms differ in time, dose,
   and coupling; this is not an isolated or orthogonal scheduling benefit.
-- MI decays exponentially with N, setting a characteristic range for
-  any palindromic quantum channel.
+- Along this uniform chain (γ = 0.05) MI_peak falls by roughly half for every
+  two more qubits, which sets its range.
 
 ---
 

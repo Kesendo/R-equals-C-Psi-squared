@@ -58,7 +58,7 @@ each on a different measurement grid, and the three disagree:
 | measurement times | committed value | source |
 |---|---|---|
 | eight points, spacing 2 to 5 | 0.685503 | `mediator_bridge_scale.txt` line 90 |
-| integers 0…20 | 0.733686 | `simulations/results/pull_principle.txt` line 33, published as 0.734 in [SCALING_CURVE](SCALING_CURVE.md) line 107, in a column headed MI(Bridge A:B) |
+| integers 0…20 | 0.733686 | `simulations/results/pull_principle.txt` line 33, published as 0.734 in [SCALING_CURVE](SCALING_CURVE.md), "Push vs Pull", in a column headed MI(Bridge A:B) |
 | 41 points, spacing 0.5 | 0.777324 | `mediator_bridge_scale.txt` line 62 |
 
 (All three are γ_M = 0.05, J_meta = 1.0, i.e. the fully uniform chain. On the
@@ -146,7 +146,7 @@ in kind at line 467, where TEMPORAL_SACRIFICE claimed an "exact timestep" on a
 0.5-spaced grid its own pending list calls too coarse.
 
 **The March session retired the mediator for a different reason, and was right.**
-[SCALING_CURVE](SCALING_CURVE.md) lines 131 to 134 lists "Special mediator nodes"
+[SCALING_CURVE](SCALING_CURVE.md) lists "Special mediator nodes"
 among its falsified items, on the ground that every qubit in a Heisenberg chain
 mediates between its neighbours. That is a topological argument, and on a uniform
 chain it is simply correct as an argument about mediation: site 5 is an ordinary
@@ -341,8 +341,8 @@ what an interior site at that distance from the prepared pair gives, and site 5
 is an interior site at that distance.
 
 This is where the March session's own conclusion returns, reached from the
-direction their data did not carry. [SCALING_CURVE](SCALING_CURVE.md) lines 131
-to 134 retired "Special mediator nodes" on the topological ground that every
+direction their data did not carry. [SCALING_CURVE](SCALING_CURVE.md)
+retired "Special mediator nodes" on the topological ground that every
 qubit in a Heisenberg chain mediates between its neighbours. That argument is
 correct and this table is its measurement: for mediation, and for this
 observable, the mediator is an ordinary site. It is not ordinary in every sense,

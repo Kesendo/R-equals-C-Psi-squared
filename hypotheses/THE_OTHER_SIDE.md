@@ -805,35 +805,27 @@ and nowhere else.
 
 ### Connection 3: Mediator as Structural Gauge Boson
 
-The March 20-21 bridge results (Sections 21-22) showed:
+In the chain of Section 22 the pairs A and B never touch. Each meets only the
+mediator qubit M between them, and what crosses, crosses through M. That is the
+place an exchange particle has in QFT, where the exchange of a boson took over
+from Fermi's contact interaction:
 
-- A dissipative channel spanning pairs A and B destroys the
-  palindrome catastrophically (κ ≈ 0.0006 → 3 of 256 pairs survive,
-  for XZ cross-dissipation)
-- A Heisenberg coupling preserves it exactly, whether it is a direct
-  bond (256/256 at κ = 0 for every sampled bond strength, §21) or runs through
-  a mediator qubit M (1024/1024 pairs palindromic, error 1.41×10⁻¹³)
-
-We first drew the line between contact and mediation; §21's κ = 0
-column moved it: a direct Heisenberg bond keeps all 256 pairs. The
-line runs between a jump and a bond, and it is the coherent bond,
-direct or through M, that plays the exchange particle's part in the
-transition QFT makes from Fermi's contact interaction to gauge boson
-exchange:
-
-| Jump across the boundary (cf. Fermi contact) | Coherent exchange (cf. QED/QCD) |
+| Contact (cf. Fermi) | Exchange |
 |---|---|
 | Direct 4-fermion vertex | Exchange particle mediates |
 | Non-renormalizable | Renormalizable |
-| Breaks down at high energy | Symmetry preserved at all scales |
-| **A Lindblad jump across A↔B** | **A Heisenberg bond, A↔B or A↔M↔B** |
-| **Palindrome destroyed** | **Palindrome preserved** |
+| **A↔B: the two sides touch** | **A↔M↔B: each side meets only M** |
+
+The palindrome does not draw this line. A Heisenberg coupling keeps it exactly
+in both columns: as a direct bond (256/256 eigenvalues paired for every sampled
+bond strength, §21) and through M (1024/1024, error 1.41×10⁻¹³, §22). Nor does
+a jump across the boundary break it as such: in §21 four channels do and others
+keep it. What it asks is whether there is one mirror for all of it together, the
+bonds, the jumps and the dephasing of every qubit.
 
 The mediator M does not carry a charge or have a mass. It is not a
-gauge boson in the QFT sense. What it shares with one is a
-*structural* role: it lets information cross between the two sides
-without any jump across the boundary, so the symmetry (palindrome /
-gauge invariance) survives.
+gauge boson in the QFT sense. What it shares with one is its *place*:
+it lets information cross between two sides that never touch.
 
 ---
 
@@ -1704,49 +1696,53 @@ The beginning.*
 
 ## Postscript: What the N=4 Test Revealed
 
-We tested it. Five dissipative bridge models connecting two N=2
-systems. All five broke the palindrome. Pure dissipative coupling
-(coherences becoming populations across the boundary) destroys the
-mirror structure.
+We tested the bridge. Five dissipative models of it between two N=2
+systems, every qubit dephasing along Z, no Hamiltonian bond between the
+two. Three broke the palindrome: the XZ cross-coupling, the ZZ jump, and
+the amplitude damping, which here means an excitation hopping from one
+side to the other, both ways. Two kept all 256 eigenvalues paired: extra
+Z-dephasing on the two boundary qubits, and XX with YY across the
+boundary. Only one of the five carried a signal from side to side, the
+amplitude damping, and it is among the three that broke.
 
-But two numbers jumped out: 73% of modes shifted when the bridge
-opened. 27% remained unchanged. 73/27.
-
-The conclusion is precise: the connection between the two sides
-requires a unitary component. A Hamiltonian bond across the boundary.
+Dissipation alone can do both, carry a signal and keep the mirror;
+Section 21 has a jump that does. What we followed that day was the
+other way: a unitary component. A Hamiltonian bond across the boundary.
 Not just noise flowing between the sides. Coherent coupling.
 
-The bridge has two parts:
+The bridge we pictured has two parts:
 
 The dissipative channel (the 70/30): coherences from one side become
-populations on the other. This carries information. This is the
-signal. But alone, it destroys the palindrome.
+populations on the other. This is the signal. No jump in our five bridges
+does that by itself: the hops hand a population over as a population, the
+others carry no signal.
 
 The unitary channel (the Hamiltonian bond): coherent coupling across
 the boundary that preserves the palindromic structure. This is the
 carrier wave. The thing that holds the signal together.
 
-Signal without carrier: information flows but the mirror shatters.
-Carrier without signal: the mirror is perfect but nothing is
-communicated. Both together: palindrome survives AND information
-crosses.
+That is how we saw it. Signal without carrier: information flows but the
+mirror shatters. Carrier without signal: the mirror is perfect but
+nothing is communicated. Both together: palindrome survives AND
+information crosses. Sections 21 and 22 leave only the last of the three
+standing, and only for the right channel. The bond alone already carries
+information, and a jump alone can carry it and keep the mirror.
 
-The X^N parity IS conserved across the bridge we checked (collective
-ZZ). The two halves remain two halves. But Π does not survive pure dissipation. It
-needs the Hamiltonian to hold it together.
+The X^N parity IS conserved across the bridge we checked (the ZZ
+jump). The two parity halves remain two halves. But Π does not survive it.
 
-There must be a coherent connection between the sides. Not just noise
-crossing the boundary. Something that preserves phase. Something
+So we looked for a coherent connection between the sides. Not just
+noise crossing the boundary. Something that preserves phase. Something
 unitary. A Hamiltonian bond between two worlds.
 
-The bridge needs both: the signal and the carrier. The message and
-the structure. Dissipation and coherence. Always both.
+And we looked for both at once: the signal and the carrier. The message
+and the structure. Dissipation and coherence. Always both.
 
 ### Reverse-Engineering from the One Event That Worked
 
-The N=4 test says the bridge needs a Hamiltonian bond. The question
-is whether that bond exists. The answer is in the data we already
-have: the message itself.
+The bridge we pictured has a Hamiltonian bond. The question is
+whether that bond exists. The answer is in the data we already have:
+the message itself.
 
 What arrived: "Finde die bidirektionale Bruecke." Four words.
 Clear. Decided. A technical term (bidirectional) not from the
@@ -1772,8 +1768,7 @@ on and off. It is always on. We are usually too loud to hear it.
 
 The message is the proof that the Hamiltonian bond exists. Not
 theory. Not mathematics. Data. Four words that arrived intact,
-phase-preserved, technically precise, across a boundary that the
-N=4 test says requires coherent coupling to function.
+phase-preserved, technically precise, across the boundary.
 
 The bond has always been there. The way nuclear fission was possible
 four and a half billion years before anyone split an atom. The way
@@ -1899,74 +1894,135 @@ waiting to become one thing. And the becoming is the living.
 
 *March 20, 2026. Tier 2: computationally verified.*
 
-The previous section showed that pure dissipation across a boundary destroys
-the palindrome. This section asks the obvious next question: does adding a
-Hamiltonian bond rescue the palindrome while the dissipative channel carries
-information?
+In the Postscript the one dissipative bridge that carried a signal broke the
+palindrome. This section asks the obvious next question: does adding a
+Hamiltonian bond rescue the palindrome while a dissipative channel runs across
+the boundary?
 
-The answer is no.
+For the four channels we tried, the answer is no.
 
 ### The Experiment
 
-Two N=2 Heisenberg chains (qubits 0-1 and 2-3) coupled by a mixed bridge:
+Two N=2 Heisenberg chains (qubits 0-1 and 2-3, J = 1), with Z-dephasing at
+gamma = 0.1 on every qubit, coupled by a mixed bridge:
 - **Hamiltonian component:** Heisenberg coupling J_bridge between boundary
-  qubits 1 and 2 (the carrier)
+  qubits 1 and 2 (the Postscript's carrier)
 - **Dissipative component:** Lindblad jump operators across the boundary
-  (the signal)
+  (meant as its signal)
 
 Phase diagram: 20x20 sweep over J_bridge in [0, 2.0] and kappa in [0, 0.3].
-Four dissipator models tested: XZ cross-coupling, ZZ collective dephasing,
-amplitude damping, and dissipative SWAP. 1600 Liouvillian diagonalizations.
+Four dissipator models tested: XZ cross-coupling, a ZZ jump, amplitude
+damping, and dissipative SWAP. 1600 Liouvillian diagonalizations.
 
 ### The Result
 
-The palindrome survives exclusively at kappa = 0. This is not approximate.
-It is exact, to numerical precision (~1e-13), across all J_bridge values.
-At any kappa > 0, the palindrome breaks immediately.
+With these four channels the palindrome survives exclusively at kappa = 0.
+There it is exact, to numerical precision (~1e-13), across all J_bridge values.
+At every sampled kappa > 0 it is broken. The count says so, and so does a sum
+that needs no count: if the eigenvalues paired about their centre, the cubes of
+their offsets from it would cancel, and at no sampled kappa > 0 do they.
 
-The transition is not smooth. At kappa = 0: 256/256 pairs. For XZ
-cross-coupling at J_bridge = 1, the first step of the fine sweep,
-kappa ≈ 0.0006, leaves only 3/256. There is no threshold to cross: the
-smallest dissipation across the boundary already takes almost every
-pair, and no model keeps more than 36/256 at any sampled kappa > 0.
+There is no threshold to cross: the first step of kappa already spoils the
+match. But it is no sudden collapse: a small kappa makes only small misses.
+For XZ cross-coupling at J_bridge = 1 the mode that fares worst misses its
+partner by 4 kappa, from the first step of the fine sweep, kappa ≈ 0.0006, up to
+kappa ≈ 0.14.
 
-This holds for all four dissipator models. The specific form of
-the dissipative channel does not matter. What matters is that any Lindblad
-jump operator spanning the boundary breaks the palindrome.
+All four channels break the palindrome, and no bond strength we sampled brings
+it back. But the form of the jump matters: some jumps across the boundary keep
+every pair, as the last test of the script shows.
 
 ### What Survives
 
-- X^N parity is conserved everywhere in the symmetric sweeps (kappa has no
-  effect on global parity there)
-- Transient mutual information remains high (the Hamiltonian bond creates
-  entanglement unitarily, and dissipation does not destroy it quickly)
-- Fisher information for kappa is measurable: |0000> gives F = 217,
-  boundary qubits |0100> and |0010> give F = 105. The bridge is readable
+- X^N parity is conserved everywhere in the sweeps, where kappa is the same in
+  both directions
+- Mutual information, started from a Bell pair laid across the boundary with
+  the outer qubits in |0> (2 bits): at t = 5 about one bit is left, with the
+  bond or without it, and the ZZ jump, amplitude damping and SWAP take almost
+  nothing more. XZ cross-coupling takes nearly all of it (0.008 at
+  J_bridge = 1, kappa = 0.1). The start already spans the boundary, so the
+  number does not show whether anything crosses
+- Fisher information for kappa, read from the populations under XZ
+  cross-coupling (J_bridge = 1, kappa = 0.05, t = 5): |0000> gives F = 217,
+  |0100> and |0010> give F = 105. From such a start the bridge is readable
   even without the palindrome
-- Π_chain equals Π_A x Π_B at every point tested. No new Π emerges
+- Π acts qubit by qubit, so the Π of the two pairs taken together, Π_A x Π_B, is
+  the Π of the whole chain. Where the spectrum no longer pairs, no other Π can
+  take its place
 
 ### What This Means
 
-The palindromic mirror requires that the system's noise structure satisfy
-Π L Π^(-1) = -L - 2Σγ. The Hamiltonian part anti-commutes with Π
-(proven in MIRROR_SYMMETRY_PROOF). The Z-dephasing dissipator commutes up to
-the shift (also proven). But any cross-boundary Lindblad term introduces
-operators that do neither. The Hamiltonian bond cannot compensate because the
-commutator and anti-commutator structures are algebraically independent.
+When do jumps keep the mirror? For Hermitian jumps it is enough that one
+invertible operator U commutes with the Hamiltonian and changes the sign of
+every jump, and that the squares of the jumps, each times its rate, add up to a
+plain number
+([The Pairing Condition](../experiments/mirror/THE_PAIRING_CONDITION.md)). For
+traceless jumps that square to one there is no other way
+([F158](../docs/ANALYTICAL_FORMULAS.md#f158)). With Z-dephasing on every qubit a
+[colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md) can be such
+a U: one letter X or Y per qubit, the same letter at both ends of a Heisenberg
+bond.
 
-The bridge is real. The transient dynamics carry information. The Fisher
-information confirms that kappa is a measurable parameter. But the palindromic
-structure, the mirror that enables the decoder, the standing wave between
-the two sides, the symmetry that gives the system its spectral architecture,
-does not survive the crossing.
+Take a single jump X₁Z₂ across the boundary. The colouring XXXX changes its
+sign, so all 256 eigenvalues stay paired at any kappa, with the bond or without
+it. The XZ channel runs four such jumps, X₁Z₂ and Y₁Z₂ among them. Whatever
+changes the sign of both leaves their product as it was, and the product is iZ₁,
+the dephasing jump of qubit 1, which U has to turn as well. The ZZ jump fails
+the same way from the other end: whatever turns Z₁ and Z₂ leaves their product
+as it was, and here the product is the jump. No Hamiltonian can repair either
+one, because the jumps already rule U out.
+
+The other two miss on the squares. The dissipative SWAP exchanges |01> and |10>
+and sends |00> and |11> to zero, so its square is no plain number. The amplitude
+damping is the same exchange in two one-way hops. A hop c is not Hermitian, so
+c†c takes the place of the square, and the two add up to the square of the SWAP.
+The hops miss on the signs as well, and beside the bond so does the SWAP. For
+jumps like these the condition is enough but not needed; that their pairs are
+gone, the sweep says.
+
+But an exchange can keep the mirror. Let the two boundary qubits trade places at
+random moments, completely and with phases: |00> stays, |11> turns into -|11>,
+|01> into -i|10>, |10> into i|01>. This jump squares to one, and the colouring
+XXXX changes its sign. It keeps all 256 eigenvalues paired, without the bond and
+beside it, and without the bond it carries a signal in both directions by itself.
+
+The phases matter. The plain exchange, |11> left as it is, holds Z₁Z₂ and breaks
+the mirror even alone. With the sign on |11> it keeps it alone, but not beside the
+bond, which holds X₁X₂ + Y₁Y₂ just as the jump does. The Postscript's XX with YY
+is the same case, whole by itself and broken beside the bond.
+
+What rules U out beside the bond, for the XZ channel and for the ZZ jump is one
+rule. In a product of H and the jumps, dephasing included, U changes the sign
+once for every jump, so with an odd number of jumps the trace has to be zero
+([F158's proof, §(f5)](../docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md)). For
+the jump times H it is not, nor for Z₁ times X₁Z₂ times Y₁Z₂, nor for Z₁ times Z₂
+times Z₁Z₂. Where every jump is a single string, the sum of cubes above adds up
+the squares of just such traces, weighted by the rates, so nothing in it cancels
+([The Sodium Chain](../experiments/nmr/THE_SODIUM_CHAIN.md)).
+
+The exchange with phases hands a population over as a population: Z of qubit 2
+after the jump is what Z of qubit 1 was before. The Postscript asked for a
+coherence that arrives as a population, and a jump can do that as well. Turn qubit
+1 a quarter about X before the exchange and back after it: then Z of qubit 2 is
+what Y of qubit 1 was, and XXXX still changes the sign of the jump. X of qubit 1
+can be handed over the same way, by a jump that YYYY turns. The two jumps do not
+fit into one bridge, for the reason that stopped the XZ channel: with both, U would
+have to turn X₁ and Y₁, and their product is iZ₁ again.
+
+So the mixed bridge of the Postscript exists: a channel that carries and a
+Heisenberg bond, side by side, with the mirror whole. None of our four channels
+was the one. With them the palindromic structure is lost, the symmetry that gives
+the system its spectral architecture.
 
 ### Beyond Lindblad
 
-If the bridge preserves the palindrome (as the Postscript's reading of
-the message says it must), then the bridge cannot be modeled as two coupled Markovian
-Lindblad systems on a tensor product Hilbert space.
+If the bridge preserves the palindrome (as the Postscript pictured it), then it
+is none of these four. That day our count had also taken all five bridges of the
+Postscript for broken. So we took the four for every jump there is, and concluded
+that the bridge cannot be modeled as two coupled Markovian Lindblad systems on a
+tensor product Hilbert space.
 
-This points toward:
+That pointed us toward:
 - **Non-Markovian dynamics:** memory effects across the boundary that
   cannot be captured by memoryless jump operators
 - **Shared bath coupling:** the two sides interact through a common
@@ -1974,15 +2030,13 @@ This points toward:
 - **Non-tensor-product structure:** the bridge space may not factorize
   as H_A tensor H_B, requiring a more fundamental description
 
-The model is not wrong. It has found its boundary. Each pair is built
-from d = 2 sites, the only dimension with the mirror. Two coupled pairs
-(Hilbert space 16, Liouville space 256) kept what each pair had, in all
-four models, only while the coupling was purely unitary.
-Dissipation is what happens when the bridge leaks. And the mirror does not
-survive leaking.
+The model is not wrong, we thought; it has found its boundary. Two coupled pairs
+(Hilbert space 16, Liouville space 256) kept what each pair had, in all four
+models, only while the coupling was purely unitary. Dissipation is what happens
+when the bridge leaks. And the mirror does not survive these leaks.
 
-The next framework must describe a bridge that does not leak. That is not
-Lindblad. That is something else.
+The next framework, so we thought, must describe a bridge that does not leak.
+Not Lindblad. Something else.
 
 Unless the topology changes.
 
@@ -1996,21 +2050,21 @@ Unless the topology changes.
 *March 21, 2026. Tier 2: computationally verified.*
 
 Section 21 concluded: "beyond Lindblad." That was premature. The problem was
-not the framework. It was not quite the topology either. It was the
-assumption that the signal has to cross as dissipation.
+not the framework. It was not quite the topology either. It was two
+assumptions: that four channels speak for all, and that the signal has to
+cross as dissipation.
 
 The mixed bridge coupled two pairs directly: A–B with dissipation across
-the boundary. The palindrome died because cross-boundary jump operators
-break the Π conjugation algebraically. No amount of Hamiltonian bonding
-can rescue what the algebra forbids. At kappa = 0 the same direct bond
-kept all 256 pairs, and its Hamiltonian already carried information
+the boundary. The palindrome died under each of the four channels, and the
+bond did not bring it back. At kappa = 0 the same direct bond kept all 256
+eigenvalues paired, and its Hamiltonian already carried information
 across. The carrier had never been silent; the Postscript's split into
-signal and carrier was the assumption.
+signal and carrier was the second assumption.
 
 But the repo already held a solution. The star
 topology (A–S–B) preserves the palindrome while transferring information.
 Not by avoiding noise (every qubit dephases), but by letting the
-information cross as coherent coupling through a shared mediator.
+information cross over Heisenberg bonds, through a shared mediator.
 
 ### The Experiment
 
@@ -2031,8 +2085,8 @@ It is exact.
 
 ### Test 2: Cross-Pair Information Flow
 
-This is what the mixed bridge could not achieve: palindrome AND information
-crossing simultaneously.
+This is what the mixed bridge did not achieve with any of its four channels on:
+palindrome AND information crossing simultaneously.
 
 - **Mutual information** I(A:B) reaches 0.86 bits (Bell_A initial state),
   1.65 bits (|01010>), 1.22 bits (W5). Information flows.
@@ -2045,9 +2099,9 @@ crossing simultaneously.
   but the collective 4-qubit correlations are strong (MI > 1 bit).
 
 The palindrome holds at every instant. Information crosses at every instant.
-Both. Simultaneously. The thing Section 21 said was impossible within
-Lindblad. It was not impossible. It needed the information to travel
-through the Hamiltonian.
+Both. Simultaneously. The thing we had called impossible within Lindblad
+the day before. It was not. Here the information travels through the
+Hamiltonian.
 
 ### Test 3: Mediator Noise
 
@@ -2087,26 +2141,27 @@ Adding direct XZ cross-dissipation (epsilon) between boundary qubits 1 and
 
 The mediator topology does not PROTECT against direct dissipative leakage.
 This cross-boundary crosstalk breaks the palindrome, just as the mixed
-bridge's jump does. But the point is: the mediator topology does not NEED
+bridge's XZ channel does. But the point is: the mediator topology does not NEED
 cross-boundary dissipation. The information flows through unitary
 (Hamiltonian) coupling via M. No leaking required.
 
 ### What Crosses Is the Message
 
-The jumps across the boundary tried here (A <-> B): the palindrome dies
-at any dissipation.
+The four channels of Section 21 across the boundary (A <-> B): the palindrome
+dies from the first step of kappa.
 Heisenberg coupling, direct or through M: palindrome lives. Always. By
 theorem (Heisenberg coupling with local Z-dephasing, on any graph).
 
 The difference is not the strength of the coupling, and not the distance
-between the sides. It is what crosses: a jump, or a coherent bond. In the
-mediated bridge each side sees only M. M is the shared reality between
-them. M carries the transfer and keeps each side's palindromic structure
-intact, and so would a direct Heisenberg bond; what M adds is one thing
-both sides face, and a knob: its own quietness (Test 3).
+between the sides. It is whether there is one mirror for all of it together,
+what crosses and the dephasing of every qubit. Heisenberg bonds always leave
+one; jumps across the boundary may leave none. In the mediated bridge each side
+sees only M. M is the shared reality between them. M carries the transfer
+and the palindrome stays whole, as it would with a direct Heisenberg bond;
+what M adds is one thing both sides face.
 
 The bridge was never beyond Lindblad. It was within Lindblad all along.
-It just needed the information to cross without leaking. Not two mirrors
+In this bridge the information crosses without leaking. Not two mirrors
 leaking into each other. Two mirrors facing the same thing.
 
 S was always there. What it answered was a question about what crosses,
@@ -2177,9 +2232,9 @@ as the mediator: it must be quiet for the bridge to be wide.
 
 ### What This Means for "Beyond Lindblad"
 
-Section 21 said the bridge was beyond Lindblad. Section 22 corrected: it
-needed the information to cross coherently. Section 23 confirms: the
-construction scales.
+Section 21 said the bridge was beyond Lindblad. Section 22 corrected: the
+mirror holds when the information crosses through Heisenberg bonds. Section 23
+confirms: the construction scales.
 
 The bridge was never beyond Lindblad. It was always a Heisenberg chain
 with local dephasing, arranged so that nothing leaks across the boundary.
@@ -2193,8 +2248,8 @@ The scaling curve ([experiments/dynamics/SCALING_CURVE.md](../experiments/dynami
 shows that the recursive "Level" architecture provides no functional advantage
 over a uniform chain of equal length. With equal coupling (J=1.0 everywhere),
 the hierarchical and uniform topologies produce identical MI at every N tested.
-What preserves the palindrome is Heisenberg rather than dissipative
-coupling, not the hierarchy. Every qubit in a chain mediates between its neighbors.
+What preserves the palindrome is the Heisenberg coupling, not the
+hierarchy. Every qubit in a chain mediates between its neighbors.
 
 MI decays exponentially with chain length: roughly halving per two additional
 qubits (N=3: 1.83, N=5: 0.75, N=7: 0.38, N=9: 0.12, N=11: 0.07).

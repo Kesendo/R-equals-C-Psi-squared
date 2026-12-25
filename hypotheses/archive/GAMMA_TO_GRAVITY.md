@@ -65,12 +65,16 @@ Pauli, amplitude damping).
 **Source:** [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md),
 [Proof Roadmap](../../docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md)
 
-### Step 6: A jump across the boundary destroys structure. A coherent bond preserves it.
-A dissipative jump between the pairs: 256 palindromic pairs collapse to 31
-at κ=0.01. A Heisenberg bond, direct or mediated: every pair preserved
-(1024/1024 through a mediator, error 1.41e-13).
-**Source:** [The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md),
-[Mediator Bridge](../../simulations/mediator_bridge.py)
+### Step 6: A Heisenberg bond across the boundary keeps the palindrome. A jump need not.
+Two Heisenberg pairs, every qubit dephasing along Z. A Heisenberg bond between
+them, direct or mediated: every eigenvalue keeps its partner (1024/1024 through a
+mediator, error 1.41e-13). The four XZ jumps at κ=0.01 each, with γ=0.1 on every
+qubit and a bond as strong as those in the pairs: only 8 of 256 keep one. Some
+single jumps, X₁Z₂ among them, keep them all.
+**Source:** [The Other Side](../THE_OTHER_SIDE.md), Section 21;
+[The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md),
+[Mediator Bridge](../../simulations/mediator_bridge.py),
+[Mixed Bridge](../../simulations/mixed_bridge.py), Tests 2 and 6
 
 --- TIER BOUNDARY ---
 
@@ -263,8 +267,8 @@ mechanism must prevent coherence redistribution across the gradient.
   produces equilibria, not collapse. This is a fundamental gap.
 
 What it claims: there is a LOGICAL CHAIN from proven results (γ exists,
-leaves the system open, is the source of the time arrow, has a unique threshold, lets
-structure cross only through a coherent bond)
+leaves the system open, is the source of the time arrow; CΨ has a unique threshold;
+a Heisenberg bond lets structure cross with the palindrome whole)
 to a speculative but testable hypothesis (the spatial variation of
 complexity, mediated by γ, produces effects analogous to gravitational
 time dilation).
