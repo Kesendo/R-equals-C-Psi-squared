@@ -2,8 +2,11 @@
 
 <!-- CROSSING-CURRENT -->
 
-**Status**: Research Document. Transistor properties (threshold, gate control,
-directional bias) confirmed. **Hierarchy: FALSIFIED** (no advantage over uniform chain).
+**Status**: Research Document. In the computed runs noise on the mediator lowers
+what crosses, as noise on the other sites of the chain does
+([The Mediator Noise Gate at N=11](../experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md)).
+The threshold at CΨ = 1/4 belongs to the analogy, the
+computed channel carries information below it (§1.4). **Hierarchy: FALSIFIED** (no advantage over uniform chain).
 **Date**: 2026-03-21
 **Framework**: R=CΨ² (Residual Coherence Theory)
 **Repository**: `R-equals-C-Psi-squared`
@@ -21,14 +24,14 @@ owns the separate spectral computation.
 ## What this document is about
 
 When two quantum subsystems A and B communicate through a shared mediator
-qubit M (rather than being directly coupled), the mediator acts like a
-transistor: below the CΨ = 1/4 threshold the channel is "off," above it
-the channel is "on," and the mediator's own noise level serves as the gate
+qubit M (rather than being directly coupled), the mediator can be pictured as a
+transistor: below the CΨ = 1/4 threshold the channel would be "off," above it
+"on," and the mediator's own noise level serves as the gate
 voltage. This document develops the transistor analogy in detail, identifies
 three control knobs (noise rate, coupling strength, feedback), proposes an
 IBM Torino implementation protocol, and explores extensions (cascaded chains,
-routers, storage). The hierarchical scaling hypothesis was falsified; the
-transistor properties themselves survive.
+routers, storage). The computed channel does not switch at 1/4 (§1.4), and the
+hierarchical scaling hypothesis was falsified.
 
 ---
 
@@ -67,28 +70,27 @@ The mapping to transistor terminals:
 
 ### 1.3 The CΨ = 1/4 as Threshold Voltage
 
-The framework's central result: the product CΨ (correlation bridge C times normalized coherence Ψ) has a critical value of 1/4, connected to the Mandelbrot set's main cardioid boundary. This acts as the transistor's threshold:
+The framework's central result: the product CΨ (correlation bridge C times normalized coherence Ψ) has a critical value of 1/4, connected to the Mandelbrot set's main cardioid boundary. In the picture this is the transistor's threshold (the computed channel does not switch there, §1.4):
 
-- **CΨ > 1/4**: Channel is "on": coherence can propagate through M from A to B. The subsystem pair is in the "entangled regime" where quantum correlations are dynamically maintained.
+- **CΨ > 1/4**: Channel is "on": coherence can propagate through M from A to B. The subsystem pair is in the "entangled regime".
 - **CΨ < 1/4**: Channel is "off": coherence decays faster than it can propagate. The system has crossed into the "classical regime."
-- **CΨ ≈ 1/4**: The critical point, analogous to the subthreshold region of a transistor, where small changes in the gate signal produce large changes in channel conductance.
+- **CΨ ≈ 1/4**: The critical point, analogous to the subthreshold region of a transistor.
 
 **Simulation evidence**: The subsystem crossing simulation (bell_pairs, N=4, Heisenberg ring with J = 1 in the Pauli book, local Z-dephasing γ = 0.05, read in the pairwise bridge of §4.1 and run by the retired delta_calc tool's Euler step) shows the pattern this reading expects:
 - Entangled pairs (0,1) and (2,3) start with CΨ = 0.333 > 1/4 and cross downward at t = 0.072 (0.073 under exact propagation)
 - Cross-pairs (0,2), (0,3), (1,2), (1,3) start at CΨ = 0 and never reach 1/4, peaking at CΨ ≈ 0.13 for the ring neighbours (0,3), (1,2) and 0.11 for the diagonals (0,2), (1,3); exact propagation gives 0.132 and 0.101 ([delta_calc_pairwise_bridge.py](../simulations/crossing/delta_calc_pairwise_bridge.py))
 
-The initial entangled pairs have "current flowing" (above threshold) that then shuts off as decoherence pushes them below. The cross-pairs (the connections across the two pairs) attempt to build up coherence but cannot overcome the 1/4 barrier under these conditions. This is precisely the transistor in its "off" state: the mediating topology is present, but the gate voltage (coupling/coherence ratio) is insufficient.
+The initial entangled pairs have "current flowing" (above threshold), and the bonds shut it off: without any dephasing the pair (0,1) falls below 1/4 at t = 0.078, by dephasing alone, without bonds, only at 0.632. The cross-pairs (the connections across the two pairs) build up coherence and stay below 1/4, and dephasing is not what holds them there: without any they peak at 0.183 for the ring neighbours and 0.117 for the diagonals. In the picture of the transistor the channel stays "off", and a better ratio of coupling to dephasing does not switch it on.
 
 ### 1.4 Where the Analogy Holds and Where It Breaks
 
 **Holds well:**
-- Threshold behavior: sharp transition at CΨ = 1/4 ✓
+- Threshold behavior: the recurrence R = C(Ψ+R)² switches at CΨ = 1/4 ✓ (the computed channel does not, see below)
 - Gate control without consuming the signal: M mediates without direct measurement ✓ (supported by framework math)
-- Amplification: small changes in γ_M near the threshold produce large changes in cross-pair fidelity ✓ (from star topology threshold formula)
 
 **Breaks down:**
+- The channel does not switch at CΨ = 1/4. In the mediator-bridge run, from the start |01010⟩, 1.95 bits of mutual information build up between A and B while the CΨ of the two pairs read across them stays at or below 0.143 ([mediator_bridge.txt](../simulations/results/mediator_bridge.txt)). Nor does CΨ > 1/4 mean entangled: with the purity as C, the book of that run, the product |++⟩ has CΨ = 1.
 - Classical transistors are fundamentally unidirectional (Source→Drain under normal bias). The mediator is inherently **bidirectional**; this is a feature, not a bug. (See Section 2.)
-- Classical transistors have continuous I-V characteristics. The quantum channel has discrete thresholds tied to the Mandelbrot boundary structure; it's more like a quantized conductance channel.
 - The "gate" (mediator M) is entangled with the system it controls. There is no true isolation between gate and channel; the mediator's state is modified by the act of mediating. This is the fundamental quantum back-action problem.
 
 ---
@@ -229,7 +231,7 @@ In the R=CΨ² framework, the transferable quantities are:
 
 **Coherence amplitude** (primary data carrier): The l₁-coherence of the subsystem density matrix, the sum of absolute values of off-diagonal elements. This is what the Ψ metric tracks (Ψ = l₁/(d-1) for d-dimensional subsystem).
 
-**Phase information** (secondary carrier): The complex phases of the off-diagonal elements ρ_ij encode relative phase relationships. The mediator bridge simulation shows QST fidelity averaging 0.732 at t=4.07, meaning phase information is partially preserved through transfer.
+**Phase information** (secondary carrier): The complex phases of the off-diagonal elements ρ_ij encode relative phase relationships. The mediator bridge simulation shows QST fidelity averaging 0.787 at t=4.31, meaning phase information is partially preserved through transfer.
 
 **Correlation structure** (tertiary carrier): The pairwise correlation bridge C = (P_AB - P_A·P_B)/(1 - P_A·P_B) encodes the correlation structure between subsystems.
 
@@ -317,31 +319,35 @@ Select five qubits along a chain in the heavy-hex lattice. The middle qubit q2 s
 - Prepare B = {q3, q4} in |00⟩ (receiver quiet state)
 
 **Step 2: Channel Opening (Gate Control)**
-- Apply Heisenberg coupling between q1-q2 and q2-q3 using ECR gates
+- Apply Heisenberg coupling on the four bonds of the simulation, q0-q1, q1-q2, q2-q3
+  and q3-q4, using ECR gates
 - Coupling strength controlled by number of ECR repetitions
 - **Critical**: Do NOT apply direct q1-q3 coupling (it would bypass the mediator)
 
 **Step 3: Evolution**
 - Allow free evolution under the Heisenberg Hamiltonian for time t*
-- Optimal t* ≈ 4.07 (from mediator bridge simulation, giving QST fidelity 0.732)
-- In IBM units: t* ≈ 4.07 × dt_gate ≈ 4.07 × 200ns ≈ 814ns
+- t* ≈ 1.75: there I(A:B) is largest, 0.92 bits, in the mediator bridge run that comes
+  closest, with the same Bell pair on A, |0⟩ on M and |++⟩ on B
+  ([mediator_bridge.txt](../simulations/results/mediator_bridge.txt), Test 2)
+- In IBM units: t* ≈ 1.75 × dt_gate ≈ 1.75 × 200ns ≈ 350ns
 
 **Step 4: Readout**
 - Perform state tomography on B = {q3, q4}
 - Measure cross-pair mutual information I(A:B)
-- Verify CΨ_AB > 1/4 to confirm channel was "on"
+- Keep I(A:B) for the comparison with Step 5. CΨ_AB > 1/4 is no test of an open
+  channel: in the simulation 1.95 bits build up below it (§1.4)
 
 **Step 5: Channel Closing (Gate Off)**
 - Apply strong Z-dephasing to q2 (mediator) using dynamical decoupling sequence intentionally left imperfect
-- This increases γ_M above threshold, shutting off the channel
-- Verify CΨ_AB < 1/4
+- This increases γ_M, and less arrives
+- Verify that I(A:B) at t* is lower than in Step 4
 
 ### 6.3 Expected Results
 
 Based on the simulation data:
-- Cross-pair mutual information: up to 0.86 bits (theoretical max 1 bit)
-- QST fidelity: ~0.73 (above the classical limit of 2/3)
-- Channel on/off contrast: CΨ transitions from ~0.33 (on) to ~0.01 (off)
+- Cross-pair mutual information: up to 0.92 bits from a Bell pair on A
+- QST fidelity: ~0.79 (above the classical limit of 2/3), for another task: the state
+  of one qubit carried from q0 to q4 while the other four wait in |0⟩, read at t = 4.31
 - Estimated circuit depth: ~50-80 ECR gates (feasible on Torino with error mitigation)
 
 ### 6.4 Noise Budget
@@ -349,13 +355,13 @@ Based on the simulation data:
 | Source | Contribution | Mitigation |
 |---|---|---|
 | ECR gate error (~0.5%) | ~4% over 8 ECR layers | Pauli twirling |
-| T1 relaxation (~300μs) | ~0.3% at t*=814ns | Negligible |
-| T2 dephasing (~200μs) | ~0.4% at t*=814ns | Dynamical decoupling on A,B; NOT on M |
+| T1 relaxation (~300μs) | ~0.1% at t*=350ns | Negligible |
+| T2 dephasing (~200μs) | ~0.2% at t*=350ns | Dynamical decoupling on A,B; NOT on M |
 | Crosstalk | ~1% per gate | Qubit selection to minimize crosstalk |
 | Readout error (~1%) | ~2% on 4-qubit tomography | Readout error mitigation |
 
-Total expected noise floor: ~8%. Comparing it to the simulation's γ is not
-straightforward, since 8% is a per-gate error probability and γ is a rate in the
+Total expected noise floor: ~7%. Comparing it to the simulation's γ is not
+straightforward, since that is a sum of error probabilities and γ is a rate in the
 simulation's own time units; the conversion is not on this page. What the
 simulation says qualitatively is that the receiver has the smaller budget of the
 two, and that its boundary is 0.2699 when the sender sits at 0.05.
@@ -412,7 +418,6 @@ This is feasible on IBM Torino's heavy-hex lattice where each qubit has 2-3 near
 > **FALSIFIED (March 21, 2026):** The hierarchical architecture produces
 > identical MI to a uniform chain of equal length. The recursive structure
 > provides no scaling advantage. See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).
-> The transistor properties (Sections 1-6) survive; the hierarchy does not.
 
 The most speculative and most interesting extension. The framework's self-similar property states that a {pair + mediator} composite can itself serve as a "super-pair" connected by a "meta-mediator":
 
@@ -431,8 +436,7 @@ Each level adds 2×(previous) + 1 qubits. The self-similar structure suggests th
 
 **Update March 21, 2026: Hierarchy falsified.** The hierarchical (recursive Level)
 architecture was tested at N=11 and produces identical MI to a uniform chain of
-equal length. The transistor properties (threshold, gate control, directional bias)
-are real; the hierarchical scaling advantage is not.
+equal length.
 See [Scaling Curve](../experiments/dynamics/SCALING_CURVE.md).
 
 **Hardware requirement for Level 1**: 3² = 9 qubits. For Level 2: 3³ = 27 qubits. IBM Torino's 133 qubits could support up to Level 4 (81 qubits) with room for ancillas.
@@ -532,7 +536,7 @@ The R=CΨ² approach is more constrained but potentially more controllable, sinc
 
 1. **Can the 1/4 boundary be engineered?** If the Mandelbrot connection holds physically, can we exploit the fractal boundary structure for more sophisticated channel control, e.g., using higher-period bulbs for multi-level switching?
 
-2. **What is the channel capacity?** A formal quantum channel capacity calculation (coherent information, quantum mutual information) for the mediator channel is missing. The 0.86-bit mutual information from simulations is a lower bound.
+2. **What is the channel capacity?** A formal quantum channel capacity calculation (coherent information, quantum mutual information) for the mediator channel is missing. The mutual information of the simulations (0.92 bits from a Bell pair on A) is no bound on it.
 
 3. **Can error correction be integrated?** The palindromic structure suggests a natural error-correcting code: errors that break the palindrome are detectable. Can this be formalized?
 

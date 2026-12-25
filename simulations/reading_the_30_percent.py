@@ -2,8 +2,11 @@
 """
 Reading the 30%: Decoding the Noise as Information
 ====================================================
-Test 1: Steady state signatures (gamma profile encoded in rho_ss)
-Test 3: Palindromic decoder (response matrix R)
+Test 1: Steady state signatures (no gamma profile is encoded there)
+Test 3: Palindromic decoder (do the amplitudes of the modes read the rates?
+        Taken block by block nearly every mode stands alone and does, for small
+        changes; an eigensolver not told the blocks mixes modes that share an
+        eigenvalue, and those do not; observables do, see channel_capacity.py)
 Test 4: Optimal receiver state
 Test 2: Transient signatures (time-resolved antenna components)
 Test 5: Real IBM hardware T2* as signal
@@ -88,20 +91,6 @@ def xy_weight(idx):
     return sum(1 for i in idx if i in (1, 2))
 
 
-def steady_state(L, d):
-    """Compute steady state of Lindbladian (null eigenvector)."""
-    evals, R = np.linalg.eig(L)
-    # Find eigenvalue closest to 0
-    k = np.argmin(np.abs(evals))
-    rho_vec = R[:, k]
-    rho = rho_vec.reshape(d, d)
-    # Normalize
-    rho = rho / np.trace(rho)
-    # Make Hermitian
-    rho = (rho + rho.conj().T) / 2
-    return rho
-
-
 def partial_trace(rho, N, sites_to_trace):
     d = 2 ** N; n_keep = N - len(sites_to_trace)
     d_keep = 2 ** n_keep
@@ -166,99 +155,31 @@ def make_profiles_N3():
 # TEST 1: STEADY STATE SIGNATURES
 # ============================================================
 def run_test_1(N=3):
+    """With dephasing on every site of a connected Heisenberg chain the steady
+    states are the mixtures of the N + 1 magnetisation-sector projectors P_m,
+    whatever the rates. Checked for every profile, from both sides: L has
+    N + 1 zero eigenvalues, and every P_m is one of its steady states."""
     log("=" * 70)
     log(f"TEST 1: STEADY STATE SIGNATURES (N={N})")
     log("=" * 70)
     log()
 
-    bonds = [(i, i+1) for i in range(N-1)]
-    H = build_H_heisenberg(N, bonds)
-    d = 2 ** N
-    profiles = make_profiles_N3()
-    all_idx, pmats, d_val = build_pauli_basis(N)
-
-    # 1. Compute steady states for each profile
-    ss_data = {}
-    log(f"{'Profile':>12}  {'Sg':>6}  "
-        f"{'<Z0>':>7}  {'<Z1>':>7}  {'<Z2>':>7}  "
-        f"{'<Z0Z1>':>8}  {'<Z1Z2>':>8}  {'<Z0Z2>':>8}")
-    log("-" * 75)
-
-    for name, gammas in sorted(profiles.items()):
-        Sg = sum(gammas)
+    H = build_H_heisenberg(N, [(i, i+1) for i in range(N-1)])
+    ones = np.array([bin(x).count('1') for x in range(2 ** N)])
+    projectors = [np.diag((ones == m).astype(complex)).flatten() for m in range(N + 1)]
+    log(f"{'Profile':>12}  {'rates':>26}  {'zero eigenvalues':>16}  {'largest ||L P_m||':>17}")
+    log("-" * 77)
+    for name, gammas in sorted(make_profiles_N3().items()):
         L = build_L(H, gammas, N)
-        rho_ss = steady_state(L, d)
-
-        # Local Z expectations
-        z_exp = [np.real(np.trace(site_op(sz, k, N) @ rho_ss)) for k in range(N)]
-
-        # ZZ correlations
-        zz_01 = np.real(np.trace(site_op(sz, 0, N) @ site_op(sz, 1, N) @ rho_ss))
-        zz_12 = np.real(np.trace(site_op(sz, 1, N) @ site_op(sz, 2, N) @ rho_ss))
-        zz_02 = np.real(np.trace(site_op(sz, 0, N) @ site_op(sz, 2, N) @ rho_ss))
-
-        ss_data[name] = {
-            'gammas': gammas, 'rho': rho_ss,
-            'z_exp': z_exp, 'zz': [zz_01, zz_12, zz_02]
-        }
-
-        log(f"{name:>12}  {Sg:>6.3f}  "
-            f"{z_exp[0]:>7.4f}  {z_exp[1]:>7.4f}  {z_exp[2]:>7.4f}  "
-            f"{zz_01:>8.5f}  {zz_12:>8.5f}  {zz_02:>8.5f}")
-
+        zeros = int(np.sum(np.abs(np.linalg.eigvals(L)) < 1e-9))
+        left = max(np.linalg.norm(L @ P) for P in projectors)
+        log(f"{name:>12}  {', '.join(f'{g:.4f}' for g in gammas):>26}  {zeros:>16}  {left:>17.1e}")
+        if zeros != N + 1 or left > 1e-12:
+            raise RuntimeError("the steady states are not the sector projectors")
     log()
-
-    # 2. Does the steady state encode gamma?
-    log("--- Do local observables encode gamma? ---")
-    log()
-    log("For Heisenberg + Z-dephasing, the steady state is the maximally")
-    log("mixed state (rho = I/d) regardless of gamma. Check:")
-    log()
-
-    for name in ['uniform', 'gradient', 'one_hot']:
-        rho_ss = ss_data[name]['rho']
-        diff_from_maxmixed = np.max(np.abs(rho_ss - np.eye(d) / d))
-        log(f"  {name}: ||rho_ss - I/d|| = {diff_from_maxmixed:.2e}")
-
-    log()
-
-    # 3. Pairwise distinguishability of steady states
-    log("--- Pairwise distinguishability ---")
-    names = sorted(profiles.keys())
-    n_distinguishable = 0
-    n_total_pairs = 0
-    for i in range(len(names)):
-        for j in range(i+1, len(names)):
-            diff = np.linalg.norm(ss_data[names[i]]['rho'] - ss_data[names[j]]['rho'])
-            n_total_pairs += 1
-            if diff > 1e-8:
-                n_distinguishable += 1
-
-    log(f"Distinguishable pairs: {n_distinguishable}/{n_total_pairs}")
-    if n_distinguishable == 0:
-        log("ALL steady states are identical (maximally mixed).")
-        log("The steady state carries ZERO information about gamma.")
-        log("This is a known property of Heisenberg + Z-dephasing:")
-        log("the identity is always a steady state, and for uniform")
-        log("coupling it is the unique one.")
-    log()
-
-    # 4. What about non-ZZ correlations?
-    log("--- Non-diagonal Pauli correlations in steady state ---")
-    for name in ['uniform', 'gradient', 'one_hot']:
-        rho_ss = ss_data[name]['rho']
-        max_nondiag = 0
-        for a, idx in enumerate(all_idx):
-            if xy_weight(idx) > 0:
-                val = abs(np.trace(pmats[a] @ rho_ss) / d_val)
-                if val > max_nondiag:
-                    max_nondiag = val
-        log(f"  {name}: max |<P>| for P with XY-weight > 0: {max_nondiag:.2e}")
-
-    log()
-    log("CONCLUSION: For Heisenberg + Z-dephasing, the steady state is")
-    log("maximally mixed and carries no gamma information. The information")
-    log("is entirely in the TRANSIENT dynamics (decay rates and mode amplitudes).")
+    log(f"The same {N + 1} projectors for every profile: what the state keeps in the end is")
+    log("the weight the start had in each magnetisation sector, and nothing of the")
+    log("rates. They can be read only while the state still moves.")
     log()
 
 
@@ -266,6 +187,28 @@ def run_test_1(N=3):
 # TEST 3: THE PALINDROMIC DECODER
 # ============================================================
 def run_test_3(N=4):
+    """Do the amplitudes of the palindromic modes read the per-site rates?
+
+    The amplitudes are the coefficients c_k of rho0 = sum_k c_k R_k in the
+    eigenvectors R_k of L. Modes that share an eigenvalue own a space together,
+    and how it is split into single modes is the eigensolver's choice: their
+    amplitudes are tried as they come, by size, pair by pair.
+
+    A mode that stands alone at its eigenvalue has a piece of the start of its
+    own, c_k R_k, whatever length and phase R_k is given. It is read along the
+    same mode at equal rates (by that mode's left eigenvector): one complex
+    number per lone mode, phase included. The mode at equal rates is taken at
+    length 1; the condition numbers below belong to that unit.
+
+    The number of ones on either side of rho = sum rho_ab |a><b| never changes,
+    whatever the rates, so L falls into (N+1)^2 blocks, and most modes that share
+    an eigenvalue share it with a mode of another block. So the same reading is
+    done once more block by block, with every mode that stands alone in its own
+    block and is reached by the start: the block modes below.
+
+    All three are asked how they answer a smaller and smaller change of one rate,
+    and then for three profiles.
+    """
     log("=" * 70)
     log(f"TEST 3: THE PALINDROMIC DECODER (N={N})")
     log("=" * 70)
@@ -276,31 +219,41 @@ def run_test_3(N=4):
     d = 2 ** N
     d2 = d * d
 
-    # Reference gamma
-    g0 = 0.05
-    gammas_ref = [g0] * N
-    Sg_ref = sum(gammas_ref)
-    L_ref = build_L(H, gammas_ref, N)
-    evals_ref, R_ref = np.linalg.eig(L_ref)
-
-    # Verify palindrome
-    err, n_p, n_t = palindrome_err(evals_ref, Sg_ref)
-    log(f"Reference (uniform gamma={g0}): palindrome {n_p}/{n_t}, err={err:.2e}")
-    log()
-
     # Initial state: Bell on sites 0-1, rest |0>
     psi0 = np.zeros(d, dtype=complex)
     psi0[0] = 1.0 / np.sqrt(2)  # |0000>
     idx_11 = (1 << (N-1)) + (1 << (N-2))  # sites 0,1 = |1>
     psi0[idx_11] = 1.0 / np.sqrt(2)
-    rho0 = np.outer(psi0, psi0.conj())
-    rho0_vec = rho0.flatten()
+    rho0_vec = np.outer(psi0, psi0.conj()).flatten()
 
-    # Mode amplitudes: c_k = (R^-1 @ rho0_vec)_k
-    R_inv_ref = np.linalg.inv(R_ref)
-    coeffs_ref = R_inv_ref @ rho0_vec
+    def modes(gammas, order=None):
+        """Eigenvalues, modes, left modes, amplitudes; `order` renumbers the basis states first."""
+        L, v = build_L(H, gammas, N), rho0_vec
+        if order is not None:
+            L, v = L[np.ix_(order, order)], v[order]
+        evals, R = np.linalg.eig(L)
+        left = np.linalg.inv(R)
+        return evals, R, left, left @ v
 
-    # Build palindromic pairs
+    # Reference gamma
+    g0 = 0.05
+    gammas_ref = np.full(N, g0)
+    Sg_ref = sum(gammas_ref)
+    evals_ref, R_ref, left_ref, _ = modes(gammas_ref)
+
+    # Verify palindrome
+    err, n_p, n_t = palindrome_err(evals_ref, Sg_ref)
+    log(f"Reference (uniform gamma={g0}): palindrome {n_p}/{n_t}, err={err:.2e}")
+    distinct = len(set(zip(np.round(evals_ref.real, 6) + 0.0,
+                           np.round(evals_ref.imag, 6) + 0.0)))
+    nearest = np.array([np.sort(np.abs(evals_ref - e))[1] for e in evals_ref])
+    lone = np.nonzero(nearest > 1e-6)[0]
+    log(f"Distinct eigenvalues: {distinct} of {d2}")
+    log(f"Modes standing alone at theirs: {len(lone)}; sharing one: {d2 - len(lone)}")
+    log(f"Nearest neighbour of a lone mode: {nearest[lone].min():.1e} or more; of a sharing one: "
+        f"{np.delete(nearest, lone).max():.0e} or less")
+
+    # Build palindromic pairs; a mode at the centre is its own partner only when no other is left
     pairs = []
     used = set()
     for k in range(d2):
@@ -308,125 +261,159 @@ def run_test_3(N=4):
         target = -(evals_ref[k] + 2 * Sg_ref)
         dists = np.abs(evals_ref - target)
         for u in used: dists[u] = 1e30
+        own, dists[k] = dists[k], 1e30
         j = np.argmin(dists)
-        if dists[j] < 1e-6 and j != k:
+        if dists[j] < 1e-6:
             pairs.append((k, j))
             used.add(k); used.add(j)
-        elif dists[j] < 1e-6 and j == k:
+        elif own < 1e-6:
             pairs.append((k, k))
             used.add(k)
-
-    log(f"Palindromic pairs found: {len(pairs)}")
+    shared = [(k, j) for k, j in pairs if not (k in lone and j in lone)]
+    log(f"Palindromic pairs: {len(pairs)}, of lone modes {len(pairs) - len(shared)}, "
+        f"of modes that share {len(shared)}")
     log()
 
-    # Response matrix: R(pair_idx, site) = d(amplitude)/d(gamma_site)
-    log("--- Palindromic Response Matrix ---")
+    def by_size(gammas, order=None):
+        """|c| summed over each pair of sharing modes, every mode found by the closest eigenvalue."""
+        evals, _, _, c = modes(gammas, order)
+        size = lambda k: abs(c[np.argmin(np.abs(evals - evals_ref[k]))])
+        return np.array([size(k) + (size(j) if j != k else 0) for k, j in shared])
+
+    def pieces(cells, ref, gammas, order):
+        """The piece of the start in the lone modes of one part of L, read along those modes at equal rates."""
+        alone, R0, left0 = ref
+        cells = cells if order is None else cells[np.argsort(np.argsort(order)[cells])]
+        L = build_L(H, gammas, N)[np.ix_(cells, cells)]
+        _, R = np.linalg.eig(L)
+        left = np.linalg.inv(R)
+        c = left @ rho0_vec[cells]
+        back = np.argsort(cells)
+        R, left = R[back], left[:, back]
+        there, here = left0[alone] @ R, (left @ R0[:, alone]).T
+        share = np.abs(there * here)
+        m = np.argmax(share, axis=1)
+        piece = there[np.arange(len(alone)), m] * c[m]
+        if share.shape[1] > 1:      # a mode that has gone over into two alike has no successor to be read along
+            piece[np.sort(share, axis=1)[:, -2] > 0.5 * share.max(axis=1)] = np.nan
+        return piece
+
+    def lone_pieces(gammas, order=None):
+        return pieces(np.arange(d2), (lone, R_ref, left_ref), gammas, order)
+
+    # The blocks: ones in the row and ones in the column of rho
+    ones = np.array([bin(a).count('1') for a in range(d)])
+    row_ones, col_ones = np.repeat(ones, d), np.tile(ones, d)
+    parts, in_blocks, reached = [], 0, 0
+    L_ref = build_L(H, gammas_ref, N)
+    for p, q in iprod(range(N + 1), repeat=2):
+        cells = np.nonzero((row_ones == p) & (col_ones == q))[0]
+        rest = np.delete(np.arange(d2), cells)
+        assert not L_ref[np.ix_(rest, cells)].any(), "L leaves the block"
+        e, R = np.linalg.eig(L_ref[np.ix_(cells, cells)])
+        gap = np.array([np.sort(np.abs(e - x))[1] if len(e) > 1 else np.inf for x in e])
+        alone = np.nonzero(gap > 1e-6)[0]
+        in_blocks += len(alone)
+        if np.abs(rho0_vec[cells]).max() > 0:
+            parts.append((cells, (alone, R, np.linalg.inv(R))))
+            reached += len(cells)
+    fed_alone = sum(len(ref[0]) for _, ref in parts)
+
+    def block_pieces(gammas, order=None):
+        return np.concatenate([pieces(cells, ref, gammas, order) for cells, ref in parts])
+
+    weight = np.abs(R_ref[:, lone]) ** 2
+    home = sorted({(int(row_ones[i]), int(col_ones[i])) for i in np.nonzero(weight.sum(axis=1) > 1e-20)[0]})
+    log(f"Block by block (ones on either side of rho), modes standing alone in their own: {in_blocks} of {d2}")
+    log(f"The start lies in {len(parts)} blocks, which hold {reached} modes; alone in their own: {fed_alone}")
+    log(f"The {len(lone)} that stand alone in the whole spectrum lie in the block{'s' if len(home) > 1 else ''} "
+        + ", ".join(f"({p}, {q})" for p, q in home))
     log()
 
-    dg = 1e-4
-    n_pairs = len(pairs)
-    response = np.zeros((n_pairs, N))
-
-    for site in range(N):
-        gammas_pert = list(gammas_ref)
-        gammas_pert[site] += dg
-        L_pert = build_L(H, gammas_pert, N)
-        evals_pert, R_pert = np.linalg.eig(L_pert)
-        R_inv_pert = np.linalg.inv(R_pert)
-        coeffs_pert = R_inv_pert @ rho0_vec
-
-        # Match pairs by eigenvalue proximity
-        for pi, (k, j) in enumerate(pairs):
-            # Find corresponding modes in perturbed system
-            amp_ref = abs(coeffs_ref[k]) + (abs(coeffs_ref[j]) if j != k else 0)
-
-            # Match by closest eigenvalue
-            dk = np.argmin(np.abs(evals_pert - evals_ref[k]))
-            amp_pert = abs(coeffs_pert[dk])
-            if j != k:
-                dj = np.argmin(np.abs(evals_pert - evals_ref[j]))
-                amp_pert += abs(coeffs_pert[dj])
-
-            response[pi, site] = (amp_pert - amp_ref) / dg
-
-    # SVD of response matrix
-    U, sv, Vt = np.linalg.svd(response, full_matrices=False)
-    n_indep = int(np.sum(sv > 1e-6 * sv[0]))
-
-    log(f"Response matrix shape: {n_pairs} pairs x {N} sites")
-    log(f"SVD singular values: {', '.join(f'{s:.4f}' for s in sv[:min(N+2, len(sv))])}")
-    log(f"Independent noise directions: {n_indep}/{N}")
+    log("--- Same rates, same state, basis states renumbered ---")
+    log()
+    log(f"  {'':>14}  {'lone modes':>12}  {'block modes':>12}  {'sharing, by size':>16}")
+    rng = np.random.default_rng(1)
+    size_ref, pieces_ref, block_ref = by_size(gammas_ref), lone_pieces(gammas_ref), block_pieces(gammas_ref)
+    moved = 0.0
+    for trial in range(3):
+        order = rng.permutation(d2)
+        one = np.linalg.norm(lone_pieces(gammas_ref, order) - pieces_ref)
+        by_block = np.linalg.norm(block_pieces(gammas_ref, order) - block_ref)
+        two = np.linalg.norm(by_size(gammas_ref, order) - size_ref)
+        moved = max(moved, two)
+        log(f"  {'renumbering ' + str(trial + 1):>14}  {one:>12.1e}  {by_block:>12.1e}  {two:>16.1e}")
+    log(f"  {'their length':>14}  {np.linalg.norm(pieces_ref):>12.1e}  {np.linalg.norm(block_ref):>12.1e}  {np.linalg.norm(size_ref):>16.1e}")
     log()
 
-    if n_indep == N:
-        log("FULL RANK: All per-site gammas are readable from mode amplitudes.")
-    else:
-        log(f"RANK DEFICIENT: Only {n_indep}/{N} gamma parameters visible.")
-        log("The null direction of V^T tells us which gamma combination is invisible.")
-        if n_indep < N:
-            null_dir = Vt[-1, :]
-            log(f"Invisible direction: {null_dir}")
-
+    # Response matrix: column = site, change of the reading / change of that rate
+    log("--- Response of the reading to one rate, against the step ---")
     log()
+    real = lambda z: np.concatenate([z.real, z.imag])
+    readings = {'sharing, by size': by_size, 'lone modes': lambda g: real(lone_pieces(g)),
+                'block modes': lambda g: real(block_pieces(g))}
 
-    # Loudest modes: which pairs are most sensitive?
-    log("--- Loudest palindromic modes ---")
-    log(f"{'Pair':>5}  {'Rate_k':>10}  {'|Coeff|':>10}  "
-        f"{'Sensitivity':>12}  {'Best site':>10}")
-    log("-" * 55)
+    def response(read, step):
+        base = read(gammas_ref)
+        return np.column_stack([(read(gammas_ref + step * np.eye(N)[q]) - base) / step for q in range(N)])
 
-    pair_sensitivity = np.linalg.norm(response, axis=1)
-    order = np.argsort(-pair_sensitivity)
-    for rank in range(min(15, n_pairs)):
-        pi = order[rank]
-        k, j = pairs[pi]
-        amp = abs(coeffs_ref[k]) + (abs(coeffs_ref[j]) if j != k else 0)
-        best_site = np.argmax(np.abs(response[pi, :]))
-        log(f"{pi:>5}  {-evals_ref[k].real:>10.6f}  {amp:>10.6f}  "
-            f"{pair_sensitivity[pi]:>12.6f}  {best_site:>10}")
+    responses, settles, condition = {}, {}, {}
+    for name, read in readings.items():
+        log(f"  {name}")
+        log(f"  {'step':>8}  {'singular values':<44}  largest x step")
+        first = []
+        for step in (1e-3, 1e-4, 1e-5, 1e-6):
+            responses[name] = response(read, step)
+            sv = np.linalg.svd(responses[name], compute_uv=False)
+            first.append(sv[0])
+            log(f"  {step:>8.0e}  {', '.join(f'{s:.4f}' for s in sv):<44}  {sv[0] * step:.1e}")
+        settles[name], condition[name] = max(first) < 2 * min(first), sv[0] / sv[-1]
+        if settles[name]:
+            log(f"  They settle: the reading has a derivative, condition number {condition[name]:.1f} (each mode at length 1).")
+        else:
+            log("  NOT A DERIVATIVE: they grow as the step falls. The reading jumps by the")
+            log("  same amount however small the change of the rate.")
+        log()
 
+    # Turning the chain end to end and flipping every bit leaves L at equal rates, and the start's piece in the lone modes' block
+    fed = np.abs(pieces_ref) > 1e-9
+    log(f"  Of the {len(lone)} lone modes the start feeds {fed.sum()} at equal rates and leaves {(~fed).sum()} empty.")
+    for name, rows in ((f"the {fed.sum()} fed", fed), (f"the {(~fed).sum()} empty", ~fed)):
+        J = responses['lone modes'][np.concatenate([rows, rows])]
+        even = np.linalg.norm(J + J[:, ::-1]) / 2
+        odd = np.linalg.norm(J - J[:, ::-1]) / 2
+        log(f"  {name + ':':<14}  answer to the rates' sums end to end {even:.4f}, to their differences {odd:.4f}")
     log()
 
     # Test decoder on known profiles
-    log("--- Decoder test: recover gamma from mode amplitudes ---")
+    log("--- Decoder test: recover the change of the rates from the reading ---")
     log()
-
     test_profiles = {
         'gradient': [0.03, 0.05, 0.07, 0.05],
         'one_hot':  [0.05, 0.05, 0.05, 0.15],
         'shifted':  [0.06, 0.06, 0.06, 0.06],
     }
-
-    for name, gammas_test in test_profiles.items():
-        L_test = build_L(H, gammas_test, N)
-        evals_test, R_test = np.linalg.eig(L_test)
-        R_inv_test = np.linalg.inv(R_test)
-        coeffs_test = R_inv_test @ rho0_vec
-
-        # Compute amplitude differences from reference
-        amp_diff = np.zeros(n_pairs)
-        for pi, (k, j) in enumerate(pairs):
-            amp_ref = abs(coeffs_ref[k]) + (abs(coeffs_ref[j]) if j != k else 0)
-            dk = np.argmin(np.abs(evals_test - evals_ref[k]))
-            amp_test = abs(coeffs_test[dk])
-            if j != k:
-                dj = np.argmin(np.abs(evals_test - evals_ref[j]))
-                amp_test += abs(coeffs_test[dj])
-            amp_diff[pi] = amp_test - amp_ref
-
-        # Pseudo-inverse decode
-        R_pinv = np.linalg.pinv(response)
-        delta_gamma_decoded = R_pinv @ amp_diff
-        delta_gamma_true = np.array(gammas_test) - np.array(gammas_ref)
-
-        log(f"  {name}: gamma = {gammas_test}")
-        log(f"    True  delta_gamma: {delta_gamma_true}")
-        log(f"    Decoded delta_gamma: {np.round(delta_gamma_decoded, 5)}")
-        residual = np.linalg.norm(delta_gamma_decoded - delta_gamma_true)
-        log(f"    Reconstruction error: {residual:.4e}")
-        log()
-
-    return response, pairs, evals_ref, coeffs_ref
+    sizes = (1.0, 0.1, 0.01)
+    off = {name: {} for name in readings}
+    log(f"  how far off, in % of the change{'':<8}" + "".join(f"{'all of it' if s == 1 else f'x {s:g}':>12}" for s in sizes))
+    for profile, gammas in test_profiles.items():
+        change = np.array(gammas) - gammas_ref
+        log(f"  {profile}: change {np.round(change, 5)}")
+        for name, read in readings.items():
+            decode = np.linalg.pinv(responses[name])
+            base = read(gammas_ref)
+            off[name][profile] = [np.linalg.norm(decode @ (read(gammas_ref + s * change) - base) - s * change)
+                                  / np.linalg.norm(s * change) for s in sizes]
+            log(f"    from the {name:<30}" + "".join(f"{'split':>12}" if np.isnan(x) else f"{100 * x:>11.1f}%" for x in off[name][profile]))
+    log("  split: under a change that large a followed mode goes over into two, in equal parts, and neither is it.")
+    log()
+    within = {name: [sum(row[i] < 0.1 for row in rows.values()) for i in range(len(sizes))] for name, rows in off.items()}
+    for name, counts in within.items():
+        log(f"  Within 10% from the {name}: {', '.join(str(c) for c in counts)} of {len(test_profiles)}")
+    log()
+    return {'alone': len(lone), 'sharing': d2 - len(lone), 'moved': moved, 'settles': settles, 'sites': N,
+            'reached': reached, 'fed_alone': fed_alone, 'blocks': len(parts),
+            'condition': condition, 'within': within, 'profiles': len(test_profiles)}
 
 
 # ============================================================
@@ -464,10 +451,10 @@ def run_test_4(N=3):
     test_states = {}
     # |100>
     test_states['|100>'] = kron_list([dn, up, up])
-    # Bell(0,1) x |0>
+    # |0> x Bell(1,2)
     bell = np.zeros(d, dtype=complex)
     bell[0] = 1/np.sqrt(2); bell[3] = 1/np.sqrt(2)  # |000> + |011>
-    test_states['Bell(01)|0>'] = bell
+    test_states['|0>Bell(12)'] = bell
     # GHZ
     ghz = np.zeros(d, dtype=complex)
     ghz[0] = 1/np.sqrt(2); ghz[d-1] = 1/np.sqrt(2)
@@ -578,7 +565,7 @@ def run_test_2(N=3):
     all_idx, pmats, d_val = build_pauli_basis(N)
     num = 4 ** N
 
-    # Bell initial state
+    # Initial state |0> x Bell(1,2)
     psi0 = np.zeros(d, dtype=complex)
     psi0[0] = 1/np.sqrt(2); psi0[3] = 1/np.sqrt(2)
     rho0 = np.outer(psi0, psi0.conj())
@@ -591,8 +578,7 @@ def run_test_2(N=3):
         'one_hot':  [0.001, 0.001, 0.1],
     }
 
-    gamma_avg = 0.05
-    times = np.linspace(0, 50/gamma_avg, 200)
+    times = [0, 1, 2, 5, 10, 20, 50, 100, 200]
 
     # 1. Pairwise distinguishability over time
     log("--- Pairwise distinguishability vs time ---")
@@ -609,9 +595,7 @@ def run_test_2(N=3):
     # Precompute Ls
     Ls = {name: build_L(H, gammas, N) for name, gammas in profiles.items()}
 
-    for ti in range(0, len(times), 20):
-        t = times[ti]
-        vals = []
+    for t in times:
         rhos = {}
         for name, L in Ls.items():
             rhos[name] = (expm(L * t) @ rho0_vec).reshape(d, d)
@@ -670,13 +654,17 @@ def run_test_2(N=3):
     log("Do frequencies change with gamma profile?")
     log()
 
+    found = {}
     for name, gammas in profiles.items():
         L = build_L(H, gammas, N)
         evals = np.linalg.eigvals(L)
-        freqs = sorted(set(round(abs(f), 4) for f in evals.imag if abs(f) > 0.01))
-        log(f"  {name}: {len(freqs)} distinct frequencies: {freqs[:6]}")
+        found[name] = sorted(set(round(float(abs(f)), 4) for f in evals.imag if abs(f) > 0.01))
+        log(f"  {name}: {len(found[name])} distinct frequencies: {found[name][:6]}")
 
+    shift = max(abs(a - b) for f in found.values() for a, b in zip(f, found['uniform']))
+    log(f"Largest shift against the uniform profile: {shift:.4f}")
     log()
+    return shift
 
 
 # ============================================================
@@ -809,11 +797,9 @@ def run_test_5(N=3):
     log(f"Spectral change: ||Mar12 - Mar18|| = {diff_temporal:.6f}")
     log()
 
-    if diff_temporal > 1e-4:
-        log("RESULT: The T2* drift over 6 days produces a measurable spectral")
-        log("change. The 'message' changes over time. The noise has temporal structure.")
-    else:
-        log("RESULT: The spectral change from T2* drift is too small to measure.")
+    log("Both T2* rose between the two dates. That is one change of two qubits;")
+    log("two dates cannot tell a drift from a jump or a rhythm. The spectral change")
+    log("above is that of the profile's shape, the mean rate being set to 0.05 on both.")
     log()
 
     # What does the noise "say"? Asymmetry analysis
@@ -846,7 +832,7 @@ if __name__ == "__main__":
     log()
 
     t3 = time.time()
-    R_matrix, pairs, evals_ref, coeffs_ref = run_test_3()
+    decoder = run_test_3()
     log(f"[Test 3 completed in {time.time() - t3:.1f}s]")
     log()
 
@@ -856,7 +842,7 @@ if __name__ == "__main__":
     log()
 
     t2 = time.time()
-    run_test_2()
+    freq_shift = run_test_2()
     log(f"[Test 2 completed in {time.time() - t2:.1f}s]")
     log()
 
@@ -873,30 +859,36 @@ if __name__ == "__main__":
     log("=" * 70)
     log()
     log("Test 1: Steady State")
-    log("  For Heisenberg + Z-dephasing, the steady state is maximally mixed")
-    log("  regardless of gamma. The steady state carries ZERO noise information.")
-    log("  All information is in the transient dynamics.")
+    log("  For Heisenberg + Z-dephasing on every site, the steady state keeps the")
+    log("  weights of the magnetisation sectors and nothing of the rates.")
     log()
     log("Test 3: Palindromic Decoder")
-    log("  The response matrix R connects mode amplitudes to per-site gamma.")
-    log("  SVD rank determines how many gamma parameters are readable.")
-    log("  Pseudo-inverse decoding can reconstruct the gamma profile.")
+    log(f"  At equal rates {decoder['sharing']} of the {decoder['alone'] + decoder['sharing']} modes share an eigenvalue. Their amplitudes")
+    log(f"  {'settle' if decoder['settles']['sharing, by size'] else 'jump'} under a small change of a rate, and renumbering the basis states")
+    log(f"  changes them by up to {decoder['moved']:.1f}: they belong to the split the solver picked.")
+    log(f"  Taken block by block, {decoder['fed_alone']} of the {decoder['reached']} modes in the start's blocks stand alone. Read with their")
+    log(f"  phase they answer all {decoder['sites']} rates (condition number {decoder['condition']['block modes']:.1f}, each mode at length 1), for small")
+    log(f"  changes; so do the {decoder['alone']} that stand alone in the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test")
+    log("  profiles, taken whole, at a tenth and at a hundredth, the block modes")
+    log(f"  give back {', '.join(str(n) for n in decoder['within']['block modes'])} to within 10%, the {decoder['alone']} alone "
+        f"{', '.join(str(n) for n in decoder['within']['lone modes'])}, the sharing ones {', '.join(str(n) for n in decoder['within']['sharing, by size'])}.")
+    log("  Observables answer without any modes: see channel_capacity.py and GAMMA_AS_SIGNAL.md.")
     log()
     log("Test 4: Optimal Receiver")
     log("  Different initial states have different sensitivities to gamma.")
     log("  The best receiver maximizes distinguishability at finite time.")
     log()
     log("Test 2: Transient Signatures")
-    log("  Profiles become distinguishable within a few decay times.")
+    log("  The profiles are told apart while the state still moves; at t = 200 the")
+    log("  states they lead to agree to six decimals.")
     log("  Specific Pauli observables serve as antenna components.")
-    log("  Oscillation frequencies are gamma-independent (as predicted).")
+    log(f"  Oscillation frequencies shift by at most {freq_shift:.4f} between the profiles.")
     log()
     log("Test 5: IBM Hardware")
-    log("  Real T2* values produce valid palindromic spectra.")
-    log("  T2* drift (58% over 6 days) creates measurable spectral changes.")
-    log("  The noise has temporal structure: the 'message' evolves.")
+    log("  The spectra pair at these T2* values, as in this model they do at any set of rates.")
+    log("  The T2* of both qubits rose between two dates six days apart.")
     log()
 
     log(f"Total runtime: {time.time() - t0:.1f}s")
-    log(f"Results: {OUT_PATH}")
+    log("Results: simulations/results/reading_the_30_percent.txt")
     _outf.close()

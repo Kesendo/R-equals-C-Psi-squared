@@ -23,7 +23,7 @@ Readings of time evolution: clocks, walk times, standing waves, concentrators, r
 - [N=5 and the Goldilocks Question: A Finite Census](N5_OPTIMAL_CAVITY_SIZE.md)
 - [Naked Bell-pair vs Chain-protected Benchmark](NAKED_VS_CHAIN_BENCHMARK.md)
 - [The Qubit Chain as an Optical Cavity](OPTICAL_CAVITY_ANALYSIS.md)
-- [Optimal QST Encoding: Standard Encoding Is Already Nearly Optimal (Negative Result)](OPTIMAL_QST_ENCODING.md)
+- [Optimal QST Encoding: The Waiting Qubits and the Bonds Have to Be Chosen Together](OPTIMAL_QST_ENCODING.md)
 - [Quantum State Transfer Bridge: Connecting the Palindrome to 20 Years of QST Research](QST_BRIDGE.md)
 - [Quantum Darwinism in our chain: the pointer door](QUANTUM_DARWINISM_POINTER_DOOR.md)
 - [Quantum Sonar: Passive Detection of Hidden Observers Through Spectral Shifts](QUANTUM_SONAR.md)

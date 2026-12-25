@@ -323,9 +323,8 @@ that nothing at run time compares against a gap; the third documents a measured
 separation in its doc comment, so its threshold is justified even though no code
 reads it. None of the three can express this page's question, because `ChainSystem`
 builds the Liouvillian with a **uniform** γ₀ and cannot place dephasing on a single
-seat. Two `simulations/` helpers, `reading_the_30_percent.py` and `mixed_bridge.py`,
-take the single argmin|λ| eigenvector as the steady state, which is wrong whenever
-the kernel is degenerate.
+seat. One `simulations/` helper, `mixed_bridge.py`, takes the single argmin|λ|
+eigenvector as the steady state, which is wrong whenever the kernel is degenerate.
 -->
 
 ## 1. The steady state says nothing
@@ -341,10 +340,9 @@ steady state is the maximally mixed single-excitation state to machine precision
 worst |ρ_∞ − I/N| = 2.901·10⁻¹⁶. One-dimensionality is certified profile by profile
 with the GF(p) rank of §3, exact at 1 because the identity is always in the kernel,
 before the float solver is allowed to pick a single
-direction; without that step this section would be doing what two `simulations/`
-helpers, `reading_the_30_percent.py` and `mixed_bridge.py`, do: take the single
-argmin|λ| eigenvector as the steady state, which is wrong whenever the kernel is
-degenerate. The repo's three stationary-manifold codes (`StationaryModes.cs`,
+direction; without that step this section would be doing what one `simulations/`
+helper, `mixed_bridge.py`, does: take the single argmin|λ| eigenvector as the steady
+state, which is wrong whenever the kernel is degenerate. The repo's three stationary-manifold codes (`StationaryModes.cs`,
 `d_zero.py`, `StationaryManifold.cs`) are faulted for a different thing, a bare
 tolerance.
 

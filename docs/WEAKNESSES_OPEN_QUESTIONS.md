@@ -94,7 +94,8 @@ The one-parameter family z -> z² + c has a fold at c = ¼, where its two
 real fixed points merge. That is a generic mathematical mechanism, not
 something specific to quantum mechanics. Within the repository's stated
 product-power/Renyi family, alpha = 2 is singled out by the combination
-of the quadratic Mandelbrot form and a state-independent ¼ threshold.
+of the quadratic Mandelbrot form and a threshold, ¼, that does not depend on
+the state when it is read in the product CΨ.
 Why that construction should be physically privileged remains open.
 
 *In plain language:* the fold itself is standard mathematics. The
@@ -328,8 +329,8 @@ philosophical. We try never to confuse these categories.
 | Category | Examples |
 |---|---|
 | **Proven** (algebra + proof) | ¼ boundary, Mandelbrot equivalence, palindromic symmetry (Π operator), topology-independence, Pauli weight complementarity, Frobenius orthogonality of oscillation and cooling blocks at N=2 and its exact loss for N>2 under uniform local Z-dephasing and a nonzero shadow-balanced bond Hamiltonian, uniform-rate Absorption Theorem Re(λ) = −2γ⟨n_XY⟩ (site-weighted form for profiles) |
-| **Verified** (simulation, reproducible) | 87,376 eigenvalues paired (one spectrum per size, N = 2 to 8), QST star 2:1 (a three-site chain with 2:1 bonds) beats the uniform chains of three to five qubits, XOR space filter, ε→0 sacrifice-zone gains 68-360× versus the corresponding V-shape baselines on the stated peak-created-Sum-MI metric, cockpit first-3-PC coverage 91.9-99.0% over 8-9 standardized features in eight `center_bell` configurations for N=5-11 |
-| **Hardware-confirmed** | CΨ crossings: Q52 qualitative (9.1% timing offset), Q80 within 1.9%; the concentrator's site-resolved dephasing contrast on Kingston (sign only); T2* drift 58% in 6 days |
+| **Verified** (simulation, reproducible) | 87,376 eigenvalues paired (one spectrum per size, N = 2 to 8), QST star at γ = 0.05: 0.886 with 2:1 bonds and the others waiting in \|0⟩, above the uniform chains of three to five qubits with bonds of 1 prepared the same way, and 0.958 with equal bonds and a waiting singlet, XOR space filter, ε→0 sacrifice-zone gains 68-360× versus the corresponding V-shape baselines on the stated peak-created-Sum-MI metric, cockpit first-3-PC coverage 91.9-99.0% over 8-9 standardized features in eight `center_bell` configurations for N=5-11 |
+| **Hardware-confirmed** | CΨ crossings: Q52 qualitative (9.1% timing offset), Q80 within 1.9%; the concentrator's site-resolved dephasing contrast on Kingston (sign only); T2* of one qubit (Q80) read 58% higher six days later |
 | **Argued** (plausible, not proven) | Measurement = crossing ¼, Mandelbrot boundary as route catalog |
 | **Unverified** (could not reproduce) | t_coh ~ N scaling |
 | **Refuted** | 33:1 coherence ratio |

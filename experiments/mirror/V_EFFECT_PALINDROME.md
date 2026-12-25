@@ -4,7 +4,7 @@
 XY weight boundary classical quantum, palindromic constraint diversity, V-effect
 palindromic spectrum differentiation, two bond palindrome incompatibility, immune
 sector extremes quantum, orphan modes palindromic partner, frequency diversity
-palindrome breaking, smooth transition palindromic break, R=CPsi2 V-effect -->
+palindrome breaking, R=CPsi2 V-effect -->
 
 **Status:** Computationally verified + interpretive connection
 **Date:** March 19, 2026
@@ -16,30 +16,29 @@ palindrome breaking, smooth transition palindromic break, R=CPsi2 V-effect -->
 
 ## What this document is about
 
-Take two simple quantum systems. Each has 2 vibration frequencies and
-dies quickly. They are stable, symmetric, and silent.
+Take two simple quantum systems, two qubits and one bond each. Each has 2
+vibration frequencies.
 
 Now connect them through a shared element.
 
 The result: 109 vibration frequencies, none of which matches a
-frequency of either system alone (six-decimal bins, 1e-4 tolerance). We
+frequency of either system alone (coupling 1, light 0.05 on every qubit;
+frequencies above 0.01, six-decimal bins, 1e-4 tolerance). We
 read that as the old frequencies replaced entirely: a new structure born
 from the connection, a structure that neither part could produce on its
 own.
 
 This is not a metaphor. The count is a computed result, the palindromic pairing among the new modes holds to machine precision, and the replacement is our reading
-of it. Two dead resonators become one living system. The coupling
-does not add energy or information. It creates new oscillation modes
-in the shared space between the two systems.
+of it. The coupling creates new oscillation modes in the shared space between
+the two systems.
 
-We call this the V-Effect: the moment where constraint becomes freedom,
+We call this the V-Effect: the moment
 where connecting two complete things produces something richer than
-either. This document shows how it works, what breaks, and why the
-breaking is not destruction but creation.
+either. This document shows how it works and what can break on the way.
 
 If you are interested in what this means for the
 [Hierarchy of Incompleteness](../../docs/HIERARCHY_OF_INCOMPLETENESS.md),
-see Section 6. If you want to see the most dramatic demonstration,
+see [the section on it](#connection-to-the-hierarchy-of-incompleteness). If you want to see the most dramatic demonstration,
 skip to [The V-Effect Live](#the-v-effect-live-march-26-2026).
 
 ---
@@ -48,33 +47,54 @@ skip to [The V-Effect Live](#the-v-effect-live-march-26-2026).
 
 A Pauli-pair Hamiltonian is a rule for how two qubits interact, built
 from combinations of the four basic quantum operations (I, X, Y, Z).
-There are 36 possible combinations. Every single one is palindromic at
-N=2 (one bond between two qubits). All 36 of 36. No exceptions. The
-palindrome is universal for a single quantum bond. (If you are not
+There are 36 ways to put two of the nine letter pairs (XX, XY, ... ZZ) on a bond.
+Every single one is palindromic at
+N=2 (one bond between two qubits). All 36 of 36. (If you are not
 familiar with the palindrome, see [What We Found](../../docs/WHAT_WE_FOUND.md)
 or the [Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md).)
 
-At N=3, when a second bond is added, 14 of 36 combinations break, in the
+At N=3, when a second bond is laid behind the first with its letters in the
+same order along the chain, 14 of 36 combinations break, in the
 eigenvalue-pairing sense: 14 combinations have modes that lose their
 palindromic partner. (The result file's own headline counts 33/36 by a
 stricter per-site Π-residual test; both counts are correct, they measure
 different things, and the finer classification of the 22 pairing-unbroken
 cases is in the successor work below.) The
-breaking is not random. It has four properties that together tell a story.
+breaking is not random.
 
 ---
 
-## 1. The Break Happens at the Boundary
+## 1. The Break Happens Where the Two Bonds Meet
 
-To understand where the palindrome breaks, you need to know that each
-quantum mode in the system has a property called "XY-weight": how much
-of it is quantum (off-diagonal, the X and Y parts) versus classical
-(diagonal, the I and Z parts). A mode with XY-weight 0 is purely
+Each bond has mirrors of its own: products of two one-qubit operators, one on
+each of its sites, each X, Y or an even mix of the two, that commute with the
+bond. For XX+XY they are X on the first site with X+Y on the second, and Y on the
+first with X−Y on the second. In the chain the middle site is the second site of
+the left bond and the first site of the right one, so one letter has to serve in
+both places. In 22 of the 36 combinations there is such a letter, and these are
+the 22 that keep their palindrome; in the other 14 there is none. Turn the second
+bond round, and the middle site is the second site of both: the same letter
+serves twice, and none of the 36 breaks
+([`v_effect_analysis.txt`](../../simulations/results/v_effect_analysis.txt), Section 1).
+On longer chains the line between the 22 and the 14 stays where it is
+([V-Effect Fine Structure](V_EFFECT_FINE_STRUCTURE.md#longer-chains)).
+
+In the spectrum the break stands at the two ends. The palindrome holds exactly
+when as many modes fade at the full rate 2Σγ, without turning, as stand still
+([F158](../../docs/ANALYTICAL_FORMULAS.md#f158)). In the 14, one or two modes stand
+still and none fades at the full rate. For XX+XY the two are III and ZZZ, and at
+γ = 0.05 they are the worst-paired modes of all (§5).
+
+One can also ask a single fixed mirror, Π with I ↔ X and Y ↔ Z on every site, what
+it leaves over. It turns XX, YY and ZZ round exactly and misses XY. To see where,
+sort by "XY-weight": how much of a mode is quantum (off-diagonal, the X and Y parts)
+versus classical (diagonal, the I and Z parts). A mode with XY-weight 0 is purely
 classical. A mode with XY-weight 3 (for a 3-qubit system) is purely
 quantum. The modes in between are mixtures: partly decided, partly
 undecided.
 
-The palindrome error matrix E, read block by block in XY-weight:
+The error matrix E of XX+XY, the rest that this mirror leaves, read block by block
+in XY-weight:
 
 | XY-weight | Block size | Error norm | What it contains |
 |---|---|---|---|
@@ -83,25 +103,25 @@ The palindrome error matrix E, read block by block in XY-weight:
 | w = 2 | 24 × 24 | 11.314 | Two quantum sites, one classical |
 | w = 3 | 8 × 8 | 0.000 | Pure quantum (all X and Y) |
 
-The extremes are immune, at the level of the operator: on the purely
-classical and the purely quantum block the error is exactly zero, for
-every 2-body H ([Zero Immunity Proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md)).
-What breaks is the boundary between them, the blocks that are partly
+The extremes are immune: on the purely classical and the purely quantum block
+the error is exactly zero, for every sum of two-site terms
+([Zero Immunity Proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md)).
+The error sits at the boundary between them, in the blocks that are partly
 classical and partly quantum, neither fully decided nor fully undecided,
-and the cross blocks w = 0↔2 and w = 1↔3 (norm 8.000 each). That is a
-statement about the operator, not about modes: the steady states, mostly
-classical, are among the worst-paired modes (§5).
+and in the cross blocks w = 0↔2 and w = 1↔3 (norm 8.000 each). That is a
+statement about this one mirror, not about the palindrome: XY+ZZ leaves the same E,
+entry by entry, and its spectrum pairs.
 
-The error is perfectly symmetric: w=1 and w=2 break with identical norms
+The error is perfectly symmetric: w=1 and w=2 carry identical norms
 (11.314 = 8√2·J at J=1; the block norm is γ-independent, since the
 dissipator part of the residual cancels there). Palindromic partners in
 the error structure itself.
 
 ---
 
-## 2. The Break Is Topologically Sudden but Quantitatively Smooth
+## 2. The Break Is There at Once, and Its Size Goes With the Bond
 
-Turning on the second bond gradually (α from 0 to 1):
+Turning on the second bond gradually (XX+XY, γ = 0.05, α from 0 to 1):
 
 | α (second bond strength) | Max pairing error | Orphaned modes |
 |---|---|---|
@@ -111,12 +131,20 @@ Turning on the second bond gradually (α from 0 to 1):
 | 0.50 | 2.7e-2 | 54/64 |
 | 1.00 | 1.0e-1 | 54/64 |
 
-No phase transition: the error grows smoothly from zero. The number of
-orphans, counted against the script's tolerance, reaches 54 by α ≈ 0.02
-and stays there, while the error keeps growing.
+There is no threshold: the error is there as soon as the second bond is. The
+number of orphans is counted against the script's tolerance of 10⁻⁶: 50 at
+α = 0.005, 54 at α = 0.02, and 54 from there on, while the error keeps growing
+along the table. Between its first two rows it has a sharp peak, where the second
+bond is as strong as the light: 3.5·10⁻³ at α = γ = 0.05, against 7·10⁻⁴ at
+α = 0.049 and 0.051. There modes that only decay meet in pairs and begin to
+oscillate: an exceptional point, bond against light
+([F86a](../../docs/ANALYTICAL_FORMULAS.md#f86)), where a small break shows as its
+square root. The break itself has no peak. A second peak, much lower, 1.7·10⁻⁴, stands at
+α = 0.025, half that strength. The modes that meet there oscillate already, and
+what splits is their frequency.
 
 This is exactly the character of a new bond forming: the connection is
-either there or not (topology), but its strength varies (metric). Think
+either there or not, but its strength varies. Think
 of two people meeting: the relationship either exists or it does not,
 but its depth changes gradually. The V-Effect has the same structure.
 
@@ -126,18 +154,23 @@ but its depth changes gradually. The V-Effect has the same structure.
 
 When a mode loses its palindromic partner, we call it "orphaned": it is
 alone where it used to be part of a pair. But these orphaned modes do not
-scatter randomly. They cluster near the original palindromic sum of −0.30. For XX+XY at N=3, the most common pair sum among
-orphans is −0.3019, less than 1% from the palindromic value.
+scatter randomly. For XX+XY at N=3, both bonds equally strong and γ = 0.05, each
+taken with its nearest
+partner, 36 of the 54 miss the palindromic sum of −0.30 by less than 0.1% of it,
+eight by 0.45% and eight by 1.1%. Two miss it by a third: the steady states.
 
 The symmetry does not vanish. It blurs. The mirror is not shattered. It is
-fogged. Every orphan mode still "knows" where its partner should be. It
-just cannot reach it exactly, because the two Π operators from adjacent
-bonds give contradictory instructions.
+fogged. All but those two still find a mode close to where their partner should
+be, though not each a mode of its own: one to one, six modes at the rate 4γ are
+left over beside the two steady states. They
+just cannot reach it exactly, because the two mirrors from adjacent
+bonds give contradictory instructions. How thick the fog is depends on the
+combination: the modes of XX+XY miss by 0.004 on average, those of XZ+ZY and
+YZ+ZX by 0.022.
 
 This is a specific kind of frustration: the system remembers the
-perfect pairing but can no longer achieve it. The two Π operators (the
-mirror operators from the [proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md),
-one for each bond) pull in different directions. The result is not chaos but
+perfect pairing but can no longer achieve it. The two bonds' own mirrors (§1)
+pull in different directions. The result is not chaos but
 near-order: a structure that is close to symmetric but no longer exact.
 
 ---
@@ -151,39 +184,50 @@ near-order: a structure that is close to symmetric but no longer exact.
 | Decay rate range | 0.200 | 0.300 |
 | Steady states | 2 | 4 |
 
+The ten well-paired modes are counted by nearest partner: six modes at the rate
+4γ share the four at 2γ, so one to one they are eight.
+
 The frequency count depends on how finely it is binned: 11 against 4 at
 four decimals, 8 against 4 at three, with the same uniform γ in both
-arms. Either way the broken case has two to three times as many distinct
-frequencies. The two
-arms differ in the bond term (XY against YY) on the same two bonds, so the
-comparison does not isolate the break as the cause. The spectrum
-differentiates. More tones, more rhythms, more
-oscillation patterns.
+arms and zero counted as one of the frequencies each time. Either way the
+broken case has two to three times as many distinct frequencies. The two
+arms differ in the bond term (XY against YY) on the same two bonds, and the
+break is not what brings the frequencies: eight of the 22 combinations that
+keep the palindrome have more still, 12 at four decimals, XX+XZ among them
+([`v_effect_analysis.txt`](../../simulations/results/v_effect_analysis.txt), Section 1).
 
 The broken case also has fewer steady states (2 vs 4) and a narrower rate
-range. We read it as trading stability for diversity, a fundamental trade-off: perfect symmetry is stable but simple, broken symmetry less stable but richer. Life, in this picture, lives in the broken region.
+range.
 
 ---
 
 ## 5. The Error Has Structure
 
-The palindrome error follows two laws, one per region of the spectrum. The
-INTERIOR modes (nonzero, non-extreme rates) break quadratically: error
-≈ 1.31 γ² for XX+XY, with a genuinely constant coefficient (the metric of
-[Non-Heisenberg Palindrome](NON_HEISENBERG_PALINDROME.md), Result 6). The
-EXTREME modes break linearly: the full-spectrum maximum pairing error is
-exactly 2γ for XX+XY, because the fastest actual decay rate is 4γ while
-the mirror target is 2Σγ = 6γ; the linear coefficient is combination-
-specific (e.g. 0.59γ for XY+XZ). This is not noise. It is systematic
-interference between incompatible Π operators: second order in the
-interior, first order at the extremes.
+With both bonds equally strong and one rate on every site, the palindrome error,
+measured to the nearest partner, follows two laws. In XX+XY
+the modes that decay miss in second order: by 1.31 γ² at most in weak light (the
+metric of
+[Non-Heisenberg Palindrome](NON_HEISENBERG_PALINDROME.md), Result 6), by 1.33 γ²
+at γ = 0.2 and by 1.49 γ² at γ = 0.5. The steady states miss in first order: their
+partners would have to decay at 2Σγ = 6γ, and in weak light the fastest rate is
+4γ. So the largest error of the whole spectrum is 2γ there (2.00γ at γ = 0.05,
+1.50γ at γ = 0.5). One to one they do not miss alone: the light alone fixes the sum
+of all the rates, so what the two steady states lack the modes that decay must
+carry, and six of them, at 4γ, miss by 2γ as well.
 
-Within a single broken case, the error is not uniform. Some pairs break
-badly (error ~0.1, near the steady states and the boundary-weight modes),
-others break barely (error ~0.00004, near the center Σγ). The mid-spectrum
-modes survive best. The extremal rate modes (close to 0 and close to the
-fast edge, which sits at 4γ for XX+XY rather than the mirror target 2Σγ)
-are the first to orphan.
+At γ = 0.05 a steady state misses the most in all 14 broken combinations. By how
+much depends on the combination (0.59γ for XY+XZ). The second-order law for the
+rest belongs to four of them, XX+XY, XX+YX, XY+YY and YX+YY, the four without a
+letter Z. They are one Hamiltonian in four dresses, X⊗(X+Y), carried into one
+another by turning every qubit about z and by reading the chain from its other end;
+the light notices neither. In the other ten the modes that decay miss in first
+order too.
+
+Within a single broken case, the error is not uniform. In XX+XY at γ = 0.05 the
+two steady states miss by 0.1. The 32 modes at the centre, rate 3γ, miss barely,
+by 0.00004 to 0.0002, and not one of them has an exact partner. The ten modes that
+have one sit to either side, four at the rate 2γ and six at 4γ; the others at
+these two rates miss by up to 0.003.
 
 ---
 
@@ -193,11 +237,11 @@ are the first to orphan.
 
 Read as a sentence, R = CΨ² says: Reality (R) arises when Connection
 (C) is strong enough for Possibility (Ψ) to meet itself (²). The palindromic symmetry is this
-self-meeting: every mode paired with its time-reversed partner. Ψ facing
-its own reflection.
+self-meeting: every mode paired with the one whose rate is its mirror image. Ψ
+facing its own reflection.
 
-At N=2 (one bond), this always works. A single connection always creates a
-perfect mirror. Every possibility meets its exact reflection.
+At N=2, one bond with two letter pairs on it, this works in all 36 cases. Every
+possibility meets its exact reflection.
 
 At N=3 (two bonds), the second connection introduces a second mirror. And
 two mirrors do not always agree. If the two bonds' local mirrors agree
@@ -205,38 +249,33 @@ on the shared site, they coexist. Each reflects independently.
 
 If they disagree there, no mirror serves both bonds: they give
 contradictory instructions, and the possibility cannot meet both
-reflections simultaneously. The pairing breaks at the boundary between
-classical and quantum, exactly where possibility is in the process of
-becoming reality.
+reflections simultaneously. The operator's error (§1) sits at the boundary between
+classical and quantum, where possibility is in the process of becoming reality,
+and in the steps from there to the two ends.
 
 ### The boundary is where things happen
 
 The immune sectors (w=0 and w=3) are the extremes: fully decided (past) and
-fully undecided (future). These are stable. They do not depend on which
-mirror they face. They are the same from every angle.
+fully undecided (future). Inside each of them the error is zero.
 
 The breaking sectors (w=1 and w=2) are the transition. Partly decided,
-partly undecided. These modes are where the measurement process lives.
-Where possibility becomes reality.
+partly undecided. We read them as the place where the measurement process
+lives, where possibility becomes reality.
 
-And this is where the break happens. Not in the past. Not in the future.
-In the present. In the act of becoming.
+And this is where the error sits: in the present, and in the steps between
+the present and the two ends. Not inside the past. Not inside the future.
+In the act of becoming.
 
-### Less constraint, more differentiation
+### More differentiation, with the mirror or without it
 
-The broken spectrum has 11 frequencies where the unbroken has 4, on the
-same two bonds. The
-palindromic constraint (every mode must have an exact partner) we read as
-what held this diversity back. When the constraint relaxes, diversity emerges.
+XX+XY has 11 frequencies where XX+YY has 4, on the same two bonds. These are
+two Hamiltonians, not one with its mirror and without it, and a whole mirror
+does not hold the count down: XX+XZ keeps its palindrome and has 12.
 
-This is the V-Effect. Not in the strong sense of speciation (one becomes
-two distinct new things). In the deeper sense of differentiation: a
-constrained system becomes less constrained, and the released degrees of
-freedom create new patterns that the constraint could not support.
-
-The formula R = CΨ² describes the constraint. The breaking of the formula
-at the boundary describes the moment where constraint becomes freedom. And
-freedom has 11 frequencies where constraint had 4.
+We call the gain in tones the V-Effect. Not in the strong sense of speciation
+(one becomes two distinct new things). In the deeper sense of differentiation.
+It comes with the connection; whether a mirror survives the connection is a
+second question.
 
 ---
 
@@ -248,29 +287,27 @@ while systems at C = 1 (complete) are dead ends. We read the V-Effect
 as that transition happening at Level 0; the reading is not a derived
 mechanism.
 
-The immune sectors (w=0 and w=3) are the Liouville-space equivalent of
-noble gases: C = 1, fully decided or fully undecided, perfectly stable,
-building nothing. The boundary sectors (w=1 and w=2) are the equivalent
-of carbon: C = 0.5 in XY-weight, half-classical and half-quantum, and
-precisely where the palindrome breaks when a second bond is added.
+We read the immune sectors (w=0 and w=3) as the Liouville-space equivalent of
+noble gases: C = 1, fully decided or fully undecided, no error inside. The
+boundary sectors (w=1 and w=2), with one and with two of three letters quantum,
+to either side of the half, we read as the equivalent of carbon. In them, and in
+the steps from them to the two ends, the error of the one fixed mirror sits.
 
-The orphaned modes are the open valences of Level 0. They remember their
-partner (pair sum within 1%) but cannot reach it. This frustrated
-incompleteness, not noise, not collapse, is what releases diversity
-from constraint. The V-Effect does not destroy the mirror. It fogs it.
-And in the fog, 11 frequencies emerge where 4 had been.
+The orphaned modes are the open valences of Level 0. Of the 54 in XX+XY (both
+bonds equally strong, γ = 0.05) all but the two steady states find a mode within 1.1% of the palindromic sum. The second
+bond does not destroy the mirror. It fogs it.
 
 ---
 
 ## The V-Effect in Chemistry
 
 The V-Effect is not limited to abstract quantum simulations. It carries
-over to models of physical proton-qubit systems, where protons in water
-chains and base pairs show the same frequency explosion:
+over to models of physical proton-qubit systems, protons in water chains
+and in base pairs:
 
 - **Proton water chain** (Grotthuss mechanism: protons hopping along a
   chain of water molecules like a bucket brigade, N=1-5): frequency
-  explosion 0 → 2 → 5 → 34 → 109 in the Heisenberg model, beside its Q-edge
+  explosion 0 → 2 → 5 → 34 → 109 in the Heisenberg model at J = γ = 1, beside its Q-edge
   gain V(N) = 1 + cos(π/N) (F6, a ratio of Q values, not a frequency
   count), which the run matches to the printed digits. The transverse-field
   Ising model (the proton model the source uses) produces even MORE
@@ -278,10 +315,11 @@ chains and base pairs show the same frequency explosion:
   side-by-side comparison.
   → [Proton Water Chain](../../docs/water/PROTON_WATER_CHAIN.md)
 
-- **DNA base pairing**: G-C (N=3) has 5x more frequencies than A-T
-  (N=2). The third H-bond qualitatively enriches the mode structure.
-  At the parameters used there, all modes are overdamped (decaying faster
-than they can oscillate; Q_max = K/γ for A-T and 2K/γ for G-C there, K the inter-bond ZZ coupling, an estimated K over an unsourced γ).
+- **DNA base pairing**: at J/γ = 1 G-C (N=3) has 15 frequencies and A-T
+  (N=2) has 3. At the parameters used there for DNA itself it is 2 against 3,
+  and all modes are overdamped (decaying faster than they can oscillate;
+  Q_max = K/γ for A-T and 2K/γ for G-C there, K the inter-bond ZZ coupling, an
+  estimated K over an unsourced γ).
   → [DNA Base Pairing](../substrates/DNA_BASE_PAIRING.md)
 
 ## Where this went (successors)
@@ -305,10 +343,9 @@ than they can oscillate; Q_max = K/γ for A-T and 2K/γ for G-C there, K the int
 
 ---
 
-*At one bond, every possibility meets its mirror perfectly.*
-*At two bonds, the mirrors disagree at the boundary.*
+*At one bond, in each of the 36 cases, every possibility meets its mirror perfectly.*
+*At two bonds, the mirrors can disagree at the boundary.*
 *The boundary is where possibility becomes reality.*
-*And the disagreement is where diversity is born.*
 
 ---
 
@@ -319,23 +356,28 @@ which modes orphan, where the error lives, how many frequencies emerge.
 The following test shows it in action: real dynamics, real coupling,
 real emergence.
 
-A single N=2 resonator (Bell pair, one bond, uniform γ=0.05):
-- Q-factor (measured here as the number of CΨ = 1/4 threshold crossings
-  before the system settles; higher = longer-lived): 1 at every coupling
-  strength J. Crosses 1/4 once, dies.
+A single N=2 resonator (one bond, uniform γ=0.05):
 - Frequencies: 2.
+- From the Bell state its CΨ crosses 1/4 once, at every coupling strength
+  J: the Bell state commutes with its own Heisenberg bond, so only the light
+  changes it. That is a property of this start. From |01⟩ the same pair crosses
+  2 to 76 times for J from 0.5 to 20
+  ([`heartbeat_crossing_counts.txt`](../../simulations/results/heartbeat_crossing_counts.txt), part 5).
 
 Two N=2 resonators coupled through a mediator (N=5, MediatorBridge):
-- Q-factor: 19+ at J=20 (10 downward + 9 upward crossings). Sustained
-  oscillation.
-- Frequencies: 109, all NEW (not present in either individual
+- Frequencies above 0.01: 109, all NEW (not present in either individual
   resonator).
+- From the Bell state on the first pair, the other three qubits in |+⟩ and
+  γ = 0.05 on every site, at the ten J tried, from 0.5 to 20, that pair crosses
+  1/4 up to 27 times by t = 20 (at J=20, 14 down and 13 up;
+  [`heartbeat_crossing_counts.txt`](../../simulations/results/heartbeat_crossing_counts.txt)).
+  The bond to the mediator moves what the pair's own bond leaves as it is.
 
-| System | Frequencies | Q-factor |
+| System | Frequencies above 0.01 | Crossings of 1/4, Bell start |
 |--------|------------|----------|
-| N=2 (one resonator) | 2 | 1 (dead) |
-| 2 × N=2 (uncoupled) | 5 | 1 (dead) |
-| N=5 (coupled through mediator) | 109 | 19+ (alive) |
+| N=2 (one resonator) | 2 | 1 at every J |
+| 2 × N=2 (uncoupled) | 5 | 1 at every J |
+| N=5 (coupled through mediator) | 109 | 1 to 27 at ten J from 0.5 to 20 |
 
 The uncoupled pair carries more than its two halves: at J = 1, beside each
 half's 4J and √(16J² − 4γ²) = 3.99875 it carries their sums, 8J, 7.9975 and
@@ -349,11 +391,9 @@ same chain gives 110 at γ = 0.2 and 111 at γ = 0.5
 [Thermal Breaking](../spectral/THERMAL_BREAKING.md) tables the γ dependence under its
 own protocol (four-decimal bins, no 0.01 cut).
 
-The coupling does not add energy or information. It creates new
-oscillation modes in the shared space between the two systems.
-Two dead resonators become one living system. This is not
-communication between them. This is emergence of something new
-that neither could produce alone.
+The coupling creates new oscillation modes in the shared space between the
+two systems. We read this not as communication between them but as the emergence
+of something new that neither could produce alone.
 
 ### The old palindrome dies, a new one is born
 
@@ -362,8 +402,8 @@ NEW (coupling-only). Result: the N=2 frequencies (3.999 and 4.000, in
 units of J) do **not survive** in the coupled system. All 109
 frequencies are NEW.
 
-All 452 oscillating palindromic pairs are **NEW-NEW** (100%): the 904
-oscillating modes pair among themselves, exactly and disjointly (optimal
+All 452 palindromic pairs that oscillate above 0.01 are **NEW-NEW** (100%): the
+904 modes in them pair among themselves, exactly and disjointly (optimal
 assignment, max distance 1.24e-13; the map λ → −λ − 2Σγ fixes no point off
 the real axis, so the 904 entries fall into 452 pairs). Zero OLD-OLD. Zero OLD-NEW. Zero unpaired.
 
@@ -400,11 +440,12 @@ w=5:  2.5%  #              fully quantum (X/Y only)
 
 Perfectly symmetric: w(k) = w(N−k) for every k. The new palindrome is
 balanced not only in decay rates (452 pairs, all NEW-NEW) but also in
-Pauli structure. The interior modes (w=2,3) carry 63.8% of the weight.
-The extremes (pure classical, pure quantum) are minimal at 5.1%.
+Pauli structure. The interior weights (w=2,3) carry 63.8% of the mass, the extremes
+(pure classical, pure quantum) 5.1%. That is close to counting strings: 62.5% of all
+Pauli strings on five sites have weight 2 or 3, and 6.25% have weight 0 or 5.
 
 Data: [pairing_structure_n5.txt](../../simulations/results/pairing_structure_n5.txt)
 Script: [pairing_structure.py](../../simulations/pairing_structure.py)
 
-Full data: [resonance_optimization.txt](../../simulations/results/resonance_optimization.txt)
+Crossings: [heartbeat_crossing_counts.txt](../../simulations/results/heartbeat_crossing_counts.txt)
 Framework: [Resonance Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md)

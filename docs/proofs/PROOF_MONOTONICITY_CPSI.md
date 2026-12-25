@@ -626,18 +626,18 @@ interesting named trajectories, not evidence for an exclusive mechanism.
 
 **Script:** [non_markovian_revival.py](../../simulations/non_markovian_revival.py)
 
-A named structured-bath model (2 system qubits + 1 bath qubit in |+⟩) produced sampled subsystem-CΨ
-revivals above 1/4 after an earlier downward crossing:
+A named structured-bath model (2 system qubits + 1 bath qubit in |+⟩) produced subsystem-CΨ
+revivals above 1/4 after an earlier downward crossing, counted here on samples 0.02 apart up to t = 80:
 
 | J_SB | γ_B | Max Revival | Crossings ↑ | Sustained |
 |------|-----|-------------|-------------|-----------|
-| 5.0 | 0.01 | 0.3001 | 97 | 0.5 |
-| 5.0 | 0.05 | 0.3009 | 17 | 0.3 |
-| 5.0 | 0.50 | **0.3035** | 3 | 0.1 |
-| 2.0 | 0.01 | 0.2731 | 37 | 1.4 |
-| 0.5 | 0.01 | 0.2566 | 11 | 5.0 |
+| 5.0 | 0.01 | **0.5278** | 97 | 0.5 |
+| 5.0 | 0.05 | 0.5142 | 17 | 0.3 |
+| 5.0 | 0.50 | 0.3859 | 3 | 0.1 |
+| 2.0 | 0.01 | 0.4939 | 37 | 1.4 |
+| 0.5 | 0.01 | 0.4719 | 11 | 5.0 |
 
-Largest value in this finite table: **CΨ = 0.3035**. It is one model catalogue, not a general statement
+Largest value in this finite table: **CΨ = 0.5278**. It is one model catalogue, not a general statement
 about non-Markovian dynamics or eventual behavior.
 
 ### An exact upward crossing under a fixed local semigroup

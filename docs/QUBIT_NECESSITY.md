@@ -186,8 +186,10 @@ it does not classify all mirrors in every dimension.
 that the XZ+YZ and ZX+ZY mirrors are local continuous per-site rotations, not
 Bell-state-entangled operators. Of the 36 two-term combinations, 14 lose both
 the operator equation and spectral pairing at every N ≥ 3 (F158
-places each failure in an odd word at the chain's end; a shared-site
-collision mechanism is not proven). This V-Effect census belongs to qubit composition and says nothing against F121's
+places each failure in an odd word at the chain's end). They are the ones in
+which no letter at the site two bonds share can serve the mirrors of both
+([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), Section 1).
+This V-Effect census belongs to qubit composition and says nothing against F121's
 partial higher-dimensional palindrome.
 
 ---
@@ -288,14 +290,14 @@ attainment theorem.
 Within the qubit examples studied here, three pieces organize the observed
 spectra:
 
-1. **Bond multiplication:** More qubits, more bonds. N = 2 is universal
-   (36/36). N ≥ 3 introduces selective breaking (22/36 survive).
+1. **Bond multiplication:** More qubits, more bonds. At N = 2 all 36 two-term
+   couplings keep the palindrome. N ≥ 3 introduces selective breaking (22/36 survive).
    Interference between per-bond mirrors creates structure.
 
 2. **Multi-qubit breaking:** the mirrors found in this 36-case qubit family
    are local, while 14 couplings lose the palindrome at every N≥3
-   (F158). The census does not prove the proposed shared-site collision
-   mechanism.
+   (F158): those in which no letter at the site two bonds share can serve
+   the mirrors of both.
 
 3. **Orbit organization:** Palindromic eigenvalue pairs organize
    Liouville space. A physical standing-wave or state-protection claim needs

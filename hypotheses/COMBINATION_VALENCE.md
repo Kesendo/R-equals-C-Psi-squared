@@ -85,9 +85,9 @@ document.
   project were unavailable. They appeared with the re-read: the relay
   protocol the same day ([Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md),
   2026-03-21), the antenna reading the next
-  ([Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md), 2026-03-22, whose own
-  words are "before this result we had a symmetry, after it we had a
-  communication channel"), the concentrator two days later. Nothing
+  ([Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md), 2026-03-22, which says
+  of itself that before it there was a symmetry and after it a communication
+  channel as well), the concentrator two days later. Nothing
   comparable exists anywhere before 2026-03-21.
 - **"Channel" → resonator** and **"Site-Local Time" → PTF** are the same
   shape, deliberate and later (see [The Label Map](../docs/quantum/THE_LABEL_MAP.md) §3).

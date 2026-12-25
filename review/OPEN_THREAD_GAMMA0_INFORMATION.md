@@ -12,7 +12,7 @@
 ## The question
 
 If γ₀ is a framework constant (one value, always on, like c; whether also the same rate on every site is open in PRIMORDIAL_GAMMA_CONSTANT),
-and γ is an information channel ([GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits, 100 % accuracy),
+and γ is an information channel ([GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate),
 does that mean information flows constantly?
 
 ## Thirteen puzzle pieces already in the repo
@@ -187,9 +187,10 @@ If γ₀ is constant and uniform, the implications cluster in four groups.
 - What [GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md) actually
   measured was not "information in γ" but "information in the cavity's
   response to γ".
-- The response matrix has full rank because the Hamiltonian's eigenmodes
-  interact with γ₀ in a mode-specific way ([absorption theorem](../docs/proofs/PROOF_ABSORPTION_THEOREM.md):
-  Re(λ) = −2γ₀·⟨n_XY⟩), not because γ itself varies.
+- The response matrix, observables against site rates, has full rank at the
+  one operating point computed, and keeps it when the palindrome is broken.
+  The rates of single modes would not do at equal γ₀: turning the chain end to
+  end leaves the spectrum as it is, so a site and its mirror seat move it alike.
 - The cavity's internal structure IS a light/lens duality: X/Y Pauli
   factors are "light" (coupled to γ₀), I/Z factors are "lens" (immune).
   Each mode has a fixed light content ⟨n_XY⟩ set by J and topology.

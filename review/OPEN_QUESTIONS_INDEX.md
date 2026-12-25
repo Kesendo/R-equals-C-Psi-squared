@@ -33,6 +33,7 @@ For refreshed neural entries, read the per-entry status and disposition.
 | F69 central-Dicke-triple asymptote | `docs/ANALYTICAL_FORMULAS.md` (F69) | The N→∞ limit cpsi_∞ ≈ 0.4312363 is a sextic root (no elementary closed form); finite-N approaches it as ~1.08/N. Was already derived in the WIP scripts; the doc said "asymptotic form unknown" (stale). Near-misses a/b≈3/4, x≈9/34 (the 3rd "pretty constant" trap after s*=0.709 and the ring lock). Resolved 2026-06-04: `simulations/crossing/eq016_central_triple_n_infinity.py`, `eq016_central_triple_bf_confirm.py` |
 | Why operator feedback works | OQ-037, 050 | The rate law has a closed form: on Bell+ under σ_z jumps and an H commuting with σ_x⊗σ_x, x = ⟨σ_x⊗σ_x⟩ obeys x/(1 − κx) = x(0)/(1 − κx(0))·e^(−4γ₀t), and the same at every N on permutation-invariant states under isotropic Heisenberg bonds and a uniform x field. On two qubits O_int sits at the far end of the palindrome (F158's far kernel, rate 2Σγ), not in a slow mode; the feedback lowers the rate in front of it. `experiments/crossing/OPERATOR_FEEDBACK.md` §2. Closed 2026-10-10 |
 | Partial palindrome at d>2 (OQ-002) | OQ-002 | The dissipator's partial pairing = symmetric overlap of c_k = d^N·C(N,k)·(d−1)^k under k↔N−k; ceiling Σ d^N·C(N,k)·(d−1)^min(k,N−k), full iff d=2, 54/81 at d=3,N=2. F121, `docs/proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md`. Full interacting spectrum still open. |
+| Why exactly these 14 of the 36 two-term combinations break at N = 3 | OQ-012, 294, 303 | The letter at the site two bonds share: in the 22 that keep their palindrome one letter there can serve the mirrors of both bonds, in the 14 none can; that is also the second condition OQ-303 asks for. `experiments/mirror/V_EFFECT_PALINDROME.md` §1; at every N by F158 |
 
 ### Stale / retired / falsified
 
@@ -54,8 +55,7 @@ The inventory includes section headers, data rows, answer fragments, and scope q
 
 ### Open questions and neural dispositions
 
-The real frontier, e.g.: partial palindrome at d>2 (OQ-002), hidden symmetry Q for parity-breaking
-H (OQ-303), an operational measure beyond rank fraction (OQ-015), the natural variable u (OQ-057), and the
+The real frontier, e.g.: partial palindrome at d>2 (OQ-002), an operational measure beyond rank fraction (OQ-015), the natural variable u (OQ-057), and the
 neural gates OQ-064, 065, 066, 068 and 069. OQ-067, 070 and 071 have retired
 premises; OQ-321 is superseded by OQ-068. Open biological-instance gates do
 not imply positive biological evidence, and frequency-bin scaling awaits a
@@ -1993,9 +1993,9 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-016
 
-**Question:** **Operational value: PARTIALLY ANSWERED (2026-03-24).** The palindromic response matrix SVD led to the sacrifice-zone formula (139-360× improvement in information transfer via spatial dephasing optimization). The palindrome does not improve transfer fidelity directly, but its spectral structure reveals which spatial noise profiles are optimal. Remaining: error correction protocols, decoherence-free subspace engineering, steady-state properties.
+**Question:** **Operational value: PARTIALLY ANSWERED (2026-03-24).** The palindrome itself has brought no engineering gain so far. It does not improve transfer fidelity, and the concentrator formula (139-360× the peak created Sum-MI of a V-shaped profile in simulation) was found by reading observables. Remaining: error correction protocols, decoherence-free subspace engineering, steady-state properties.
 
-**Source:** `docs/THE_INTERPRETATION.md` (line 551)
+**Source:** `docs/THE_INTERPRETATION.md` (item 4)
 **Section:** Open Questions
 **Date:** March 20, 2026 (updated March 24, 2026)
 **Tag:** math-proof
@@ -2286,7 +2286,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-275
 
-**Question:** **What is the channel capacity?** A formal quantum channel capacity calculation (coherent information, quantum mutual information) for the mediator channel is missing. The 0.86-bit mutual information from simulations is a lower bound.
+**Question:** **What is the channel capacity?** A formal quantum channel capacity calculation (coherent information, quantum mutual information) for the mediator channel is missing. The mutual information of the simulations (0.92 bits from a Bell pair on A) is no bound on it.
 
 **Source:** `hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md` (line 497)
 **Section:** 10. Open Questions and Future Directions

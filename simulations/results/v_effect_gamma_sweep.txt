@@ -8,7 +8,7 @@ upper edge-gamma boundary (10.0), while the largest sampled heartbeat lies at
 the lower bath-gamma boundary (0.001, contrast 0.1x; the old 0x display rounded
 that value to zero). Neither boundary locates an optimum. No irreversibility,
 mode-creation, or complexity mechanism follows from these rows; optimization
-remains open.
+remains open. The last lines below say that too little gamma leaves no fold: less light brings the crossings later, it does not take them away.
 
 <!-- VEFFECT-HISTORICAL -->
 === HISTORICAL CAPTURE (numeric body retained) ===

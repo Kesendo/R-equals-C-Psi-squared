@@ -3,7 +3,7 @@
 <!-- Keywords: IBM Torino hardware test of a DD approximation of the concentrator profile,
 selective dynamic decoupling beats uniform DD, spatial dephasing profile hardware test,
 Q85 natural concentrator qubit T2=5us, Sum-MI selective vs uniform 1.4x-3.2x,
-palindrome-derived noise engineering quantum hardware, R=CPsi2 IBM experiment -->
+spatial noise engineering quantum hardware, R=CPsi2 IBM experiment -->
 
 **Status:** Hardware, Tier 2: the selective > uniform Sum-MI ORDERING holds at
 all 5 time points, now with error bars (2026-07-11 re-analysis in Results:
@@ -367,12 +367,12 @@ table places this work in the landscape rather than ranking it; no direct
 "exceeds" comparison is claimed (wording corrected 2026-07-05; the ratio-size
 caveat in the Results section applies here too).
 
-### Connection to the Palindromic Formula
+### Connection to the Formula
 
-The discovery path was: palindromic eigenstructure -> SVD response matrix
--> numerical optimizer -> analytical formula -> hardware test. The formula
-(gamma_edge = N*gamma_base - (N-1)*epsilon) was derived from the palindromic
-sensitivity structure and predicts 360x improvement at N=5 in simulation.
+The discovery path was: SVD of a response matrix, observables against site
+rates -> numerical optimizer -> analytical formula -> hardware test. The
+formula (gamma_edge = N*gamma_base - (N-1)*epsilon) creates 360x the peak
+Sum-MI of a V-shaped profile at N=5 in simulation.
 
 The hardware experiment does NOT test the formula directly, and (2026-07-05
 review) does not confirm its mechanism either. It sets up the qualitative
@@ -588,7 +588,7 @@ Script: [`simulations/ibm_formula_test.py`](../../simulations/ibm_formula_test.p
 
 - [Resonant Return (formula + optimization)](../gamma/RESONANT_RETURN.md)
 - [IBM Run 3 (1.9% CΨ validation)](IBM_RUN3_PALINDROME.md)
-- [gamma as Signal](../gamma/GAMMA_AS_SIGNAL.md): 15.5 bits channel capacity
-- [gamma Control](../gamma/GAMMA_CONTROL.md): the two-lever noise law; centre concentration +46%, V-shape +6% at matched Σγ (the 21.5× belongs to the combined bridge optimization)
+- [gamma as Signal](../gamma/GAMMA_AS_SIGNAL.md): 15.5 bits, a local estimate at one operating point
+- [gamma Control](../gamma/GAMMA_CONTROL.md): the two-lever noise law; at Σγ = 0.13, all of it on the centre +46%, [.01, .03, .05, .03, .01] +6% (the 21.5× belongs to the combined bridge optimization)
 - [Inside and Outside the Sacrifice Zone](../../docs/INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md): this hardware run read from both sides of the γ-boundary (sacrifice vs concentration)
 - Raw data: [data/ibm_sacrifice_zone_march2026/](../../data/ibm_sacrifice_zone_march2026/)

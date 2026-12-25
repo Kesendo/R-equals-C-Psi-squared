@@ -224,7 +224,8 @@ not generate the broadcast. What the source is, we do not know. That the
 channel can carry a decodable pattern, we do know: when one of four
 chosen dephasing profiles is written across a five-qubit chain, the
 chain's own response tells, in a noiseless simulation, which one it was,
-every time, and a linearized estimate gives 15.5 bits at 1% measurement noise. Nothing
+every time, and a linearized estimate gives 15.5 bits, for rate changes of
+0.02 per site at 1% measurement noise. Nothing
 here shows that anything out there is writing one.
 
 **Status:** the openness is proven; the outside is our reading. See
@@ -237,21 +238,22 @@ This is where it gets remarkable. The V-Effect shows what happens when a
 second bond enters a three-qubit chain.
 
 Every one of the 36 Pauli-pair bond types keeps its palindrome at N=2.
-At N=3, with a second bond:
+At N=3, with a second bond that repeats the first along the chain:
 
 - 14 of the 36 combinations break their palindrome (14 hard, 19 soft,
   3 truly unbroken, the F87 trichotomy)
-- 54 of 64 modes lose their partner in the broken case (partner
-  instructions from the two bonds conflict)
-- the broken arm (XX+XY) rings at 11 distinct frequencies against 4 in
+- in one of the 14, XX+XY at γ = 0.05, 54 of 64 modes lose their partner
+  (the two bonds ask for different letters at the site they share)
+- the broken arm (XX+XY) shows 11 distinct frequencies against 4 in
   the unbroken arm (XX+YY), counted at four decimals; at three decimals
-  it is 8 against 4
-- 2 steady states against 4
+  it is 8 against 4; zero is one of them each time
+- 2 steady states against 4 in the same two arms
 
 The Lindblad equation is the same. The Pauli operators are the same.
 The noise is the same, one uniform γ in both arms. What differs is the
-bond term, XY against YY on the same two bonds, so breaking and
-richness arrive together; the census does not say which carries which.
+bond term, XY against YY on the same two bonds, so in these two arms breaking
+and richness arrive together. Richness does not need the break: eight of the 22
+combinations that keep their palindrome have more frequencies than XX+XY.
 We read the new complexity (more frequencies, frustration, broken
 symmetries) as a reorganization of the existing wave modes. The census
 counts frequency values; it does not follow individual modes across the
@@ -259,7 +261,8 @@ change, here or at N=5 below.
 
 In plain language: take two simple systems, each with 2 frequencies.
 Side by side and uncoupled they carry 5: the same two in each, and their
-sums. Connect them through a mediator qubit and you get 109, none of which
+sums (a sixth, the difference of the two, lies below the count's cut of 0.01).
+Connect them through a mediator qubit and you get 109, none of which
 matches a frequency of the uncoupled pair. No new equation was added, just
 a connection.
 
@@ -268,12 +271,16 @@ reorganization is all there is remains the reading. See
 [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md),
 [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md).
 
-**Dynamic confirmation (March 26, 2026):** Two N=2 resonators (each
-Q=1, 2 frequencies, no sustained oscillation: Q counts crossings of ¼,
-and each crosses once) coupled through a mediator qubit produce an N=5
-system with Q=19 and 109 frequencies, none of which matches the N=2
-values (six-decimal bins, 1e-4 tolerance). The same Lindblad equation,
-the same Pauli operators, the same γ on every site; the system is larger
+**A second comparison, at N=5 (March 26, 2026):** Here the bond term stays
+and the size changes. Two N=2 resonators
+(2 frequencies each, zero not counted) coupled through a mediator qubit produce an N=5
+system with 109 frequencies, none of which matches the N=2
+values (six-decimal bins, 1e-4 tolerance). A Bell pair alone crosses ¼
+once at every coupling, because its own bond leaves it as it is; as the
+first pair of the five, the other three in |+⟩ and γ = 0.05 on every site,
+it crosses 27 times by t = 20 at J = 20. The
+Lindblad equation is the same, the Pauli operators are the same, and so is
+the γ on every site; the system is larger
 and its preparation is its own, so the comparison is between two
 systems, not one system before and after. All 452 oscillating
 palindromic pairs (the 904 oscillating entries, paired by the
@@ -342,9 +349,9 @@ where those conditions make them so.
 6 proves the system open. That the noise comes from outside is our
 reading, and what would generate it lies outside the framework's scope.
 
-**It does not derive emergence.** Link 7 shows that one added bond can
-bring enormous structural complexity. 11 frequencies against 4 is not
-nothing. The V-Effect is real and consequential. That the complexity is
+**It does not derive emergence.** Link 7 shows how much hangs on the form of
+one bond term: 11 frequencies against 4, zero
+counted in both, is not nothing. The V-Effect is real and consequential. That the complexity is
 made of the same ingredients, reorganized, is how we read it.
 
 **It does not claim to be surprising.** The mainstream physics reading
@@ -419,13 +426,13 @@ The incompleteness is not: "We cannot know." The incompleteness is:
 ## References
 
 - [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): Π exists, spectrum palindromic
-- [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md): CΨ = ¼ is the only bifurcation
+- [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md): CΨ = ¼ is the only fold of the recurrence we assume
 - [Incompleteness Proof](proofs/INCOMPLETENESS_PROOF.md): the trace identity certifies an open system; the noise's origin stays open
 - [Qubit Necessity](QUBIT_NECESSITY.md): d²−2d=0, only d=2 carries the full local mirror
 - [Qudit Partial Palindrome](proofs/PROOF_QUDIT_PARTIAL_PALINDROME.md): what remains above d=2 (F121)
 - [Standing Wave Theory](STANDING_WAVE_THEORY.md): when a palindromic pair is a standing wave
 - [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): what a second bond breaks, and what it brings
 - [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md): levels build on levels
-- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): a written γ profile read back from inside (15.5 bits, linearized N=5 model)
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): which of four written γ profiles it was, told from inside (15.5 bits is a linearized N=5 estimate)
 - [Complete Mathematical Documentation](proofs/COMPLETE_MATHEMATICAL_DOCUMENTATION.md): the Tafelwerk
 - [Energy Partition](../hypotheses/ENERGY_PARTITION.md): where the oscillation lives in the Heisenberg chains, and why the filtered list strands the zero modes' partners

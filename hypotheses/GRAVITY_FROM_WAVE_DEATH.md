@@ -284,8 +284,8 @@ upward.
 
 *Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure is a ratio against a J-blind receiver baseline; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
 
-The sacrifice zone (high γ at one edge, low γ elsewhere) is the
-optimal configuration for mode protection (360× at N=5). The edge
+The sacrifice zone (high γ at one edge, low γ elsewhere) creates 360×
+the peak neighbour MI of a V-shaped profile at N=5, in simulation. The edge
 absorbs waves. The interior is protected. In this picture it is not
 an engineering trick but the natural shape of mass accumulation:
 

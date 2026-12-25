@@ -80,7 +80,7 @@ material mechanism.
 
 The direct outcome is therefore narrow: the repository has no support here for
 identifying the periodic deviations with the V-Effect's XY-weight boundary
-break. Other explanatory candidates remain open and require their own sources
+residual. Other explanatory candidates remain open and require their own sources
 and producers.
 
 ## Anchor

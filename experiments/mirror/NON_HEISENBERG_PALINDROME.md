@@ -57,7 +57,7 @@ map, which every bipartite graph carries, whatever its edges' orientation and si
 map is a product of site maps and every bond joins the two colours); on an odd cycle
 that map does not exist. Of the
 36 two-term Pauli-bond combinations, 22 are palindromic and 14 break structurally
-(Result 4; the break is the shadow-crossing case, e.g. XZ+XY). Two families of
+(Result 4). Two families of
 conjugation operators exist (P1 and P4),
 plus non-uniform alternating operators for XY/YX terms. All 36 possible
 two-term Pauli combinations are resolved: 22 are palindromic (17 via a
@@ -255,21 +255,23 @@ closed-form M, and `simulations/crossover_pair_local_pi.py` for the verification
 
 ---
 
-## Result 6: Breaking Scales as γ²
+## Result 6: How the Break Grows with the Light
 
 For the 14 broken combinations, the palindrome error is systematic, not
-numerical noise:
+numerical noise. The program reads it over the modes that decay and leaves the
+steady states out. For XX+XY, the pair its γ sweep was run for:
 
     err(XX+XY) = 1.31 × γ²
 
 The coefficient is constant to 3 significant figures for γ = 0.001 to
 0.1 (the leading-order regime); by γ = 0.5 it drifts to ~1.49, so 1.31
 is the small-γ expansion coefficient, not a global constant
-(`non_heisenberg_deep.txt` carries both regimes). This is a
-second-order interference effect between incompatible
-Π operators. The breaking also grows with N (tested N=3 through N=6;
-most broken pairs grow monotonically, the worst pair YZ+ZX is
-non-monotonic at N=4).
+(`non_heisenberg_deep.txt` carries both regimes). Second order is not the rule:
+the decaying modes miss like this in the four combinations without a letter Z
+and in first order in the other ten, and the steady states miss in first order
+in all 14 ([the V-Effect palindrome](V_EFFECT_PALINDROME.md), Section 2). The
+breaking also grows with N. Of the five broken pairs the program follows from
+N=3 to N=6, three grow at every step, and YZ+ZX and XZ+ZY dip at N=4 first.
 
 ---
 
@@ -378,5 +380,5 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
 - [V-Effect](V_EFFECT_PALINDROME.md): what happens when the palindrome breaks
 - [XOR Space](../spectral/XOR_SPACE.md): where information lives in the palindromic mode structure
 - Main README Section 6: engineering consequences, with each Hamiltonian's compatibility scope
-- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): the palindromic decoder works on any standard hardware
+- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): small changes of the site rates leave independent marks in a chain's observables, at one tested point, in simulation
 - [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md): nonzero dissipative centre certifies an open modeled subsystem

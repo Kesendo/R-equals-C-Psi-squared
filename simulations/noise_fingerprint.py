@@ -722,22 +722,24 @@ def run_test_5(N=3, gamma_base=0.05):
     ref_gamma = [0.05] * N
     ref_axes = [(sz, ref_gamma)]
     L_ref = build_L_comp(H, None, N, deph_axes=ref_axes)
-    evals_ref = np.sort(np.linalg.eigvals(L_ref))
+    # Rates only: sorted complex eigenvalues swap places where rates tie, and a
+    # swap divided by the step is no derivative.
+    evals_ref = np.sort(np.linalg.eigvals(L_ref).real)
 
     # Perturbation: change gamma at one site
-    log("Sensitivity to per-site gamma perturbation:")
+    log("Sensitivity of the decay rates to per-site gamma perturbation:")
     delta = 1e-5
     for site in range(N):
         gammas_pert = list(ref_gamma)
         gammas_pert[site] += delta
         L_pert = build_L_comp(H, None, N, deph_axes=[(sz, gammas_pert)])
-        evals_pert = np.sort(np.linalg.eigvals(L_pert))
+        evals_pert = np.sort(np.linalg.eigvals(L_pert).real)
         # Derivative: how many eigenvalues change?
         deriv = np.abs(evals_pert - evals_ref) / delta
         n_affected = int(np.sum(deriv > 1e-3))
         max_deriv = np.max(deriv)
-        log(f"  Site {site}: {n_affected}/{d**2} eigenvalues affected, "
-            f"max d(lam)/d(gamma) = {max_deriv:.4f}")
+        log(f"  Site {site}: {n_affected}/{d**2} rates affected, "
+            f"max d(rate)/d(gamma) = {max_deriv:.4f}")
 
     log()
 
@@ -789,23 +791,23 @@ def run_test_5(N=3, gamma_base=0.05):
     log()
 
     # Step 4: Fisher information
-    log("Step 4: Fisher information d(spectrum)/d(gamma)")
+    log("Step 4: Fisher information d(rates)/d(gamma), one gamma for all sites")
     log()
 
     g0 = 0.05
     L0 = build_L_comp(H, None, N, deph_axes=[(sz, [g0]*N)])
-    evals0 = np.sort(np.linalg.eigvals(L0))
+    evals0 = np.sort(np.linalg.eigvals(L0).real)
 
     dg = 1e-6
     L1 = build_L_comp(H, None, N, deph_axes=[(sz, [g0+dg]*N)])
-    evals1 = np.sort(np.linalg.eigvals(L1))
+    evals1 = np.sort(np.linalg.eigvals(L1).real)
 
     derivs = (evals1 - evals0) / dg
     # Fisher info ~ sum of (d lam_k / d gamma)^2
     fisher = np.sum(np.abs(derivs) ** 2)
     log(f"Fisher information F(gamma) at gamma={g0}: {fisher:.4f}")
-    log(f"Mean |d lam/d gamma|: {np.mean(np.abs(derivs)):.4f}")
-    log(f"Max  |d lam/d gamma|: {np.max(np.abs(derivs)):.4f}")
+    log(f"Mean |d rate/d gamma|: {np.mean(np.abs(derivs)):.4f}")
+    log(f"Max  |d rate/d gamma|: {np.max(np.abs(derivs)):.4f}")
     log()
 
     # Non-uniform gamma: how many independent parameters?
@@ -830,13 +832,11 @@ def run_test_5(N=3, gamma_base=0.05):
     log(f"Singular values: {', '.join(f'{s:.4f}' for s in svs)}")
     log()
 
-    if n_indep == N:
-        log(f"RESULT: All {N} per-site gammas independently affect the spectrum.")
-        log("The palindromic spectrum fully encodes the noise topography.")
-    else:
-        log(f"RESULT: Only {n_indep}/{N} gamma parameters are spectrally visible.")
-        log("Some noise information is lost in the translation to eigenvalues.")
+    log(f"RESULT: around equal rates the decay rates answer {n_indep} of {N} per-site")
+    log("gammas independently. Turned end to end the chain has the same rates, so a")
+    log("site and its mirror seat move them alike.")
     log()
+    return n_indep, N
 
 
 # ============================================================
@@ -869,7 +869,7 @@ if __name__ == "__main__":
     log()
 
     t5 = time.time()
-    run_test_5()
+    n_indep, n_sites = run_test_5()
     log(f"[Test 5 completed in {time.time() - t5:.1f}s]")
     log()
 
@@ -901,11 +901,11 @@ if __name__ == "__main__":
     log("  The two-axis limit is the maximum contact with the outside.")
     log()
     log("Test 5: Channel Capacity")
-    log("  The noise-to-spectrum mapping encodes per-site gamma information.")
-    log("  All N per-site gammas are independently visible in the spectrum.")
-    log("  The palindromic spectrum is a complete noise fingerprint.")
+    log(f"  Around equal rates the spectrum answers {n_indep} of {n_sites} per-site gammas:")
+    log("  it cannot tell a site from its mirror seat. Observables can, see")
+    log("  channel_capacity.py and GAMMA_AS_SIGNAL.md.")
     log()
 
     log(f"Total runtime: {time.time() - t0:.1f}s")
-    log(f"Results: {OUT_PATH}")
+    log("Results: simulations/results/noise_fingerprint.txt")
     _outf.close()

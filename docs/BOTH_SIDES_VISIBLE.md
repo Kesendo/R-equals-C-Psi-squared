@@ -680,13 +680,14 @@ used on this page:
   Π swaps populations and coherences, producing the exact palindromic pairing.
 - **Why does this matter?** [The Bridge Was Always Open](THE_BRIDGE_WAS_ALWAYS_OPEN.md)
   connects the palindrome to the incompleteness proof: the system is open,
-  and a pattern written into its noise can be read back from inside. That
-  the noise comes from outside is the reading that document is built on.
+  and which of four patterns was written into its noise can be told from
+  inside, in simulation. That the noise comes from outside is the reading that document is built on.
 - **What else was found that day?** [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md):
   on a chain of seven qubits, sampled every half time unit, the two ends
   share the most information in the same row in which their CΨ is first
-  seen below ¼; and next to a quiet third qubit a Bell pair crosses ¼ up
-  to 81 times.
+  seen below ¼; and next to a quiet third qubit, at J = 5 (light 0.0001 on
+  each site of the pair, 0.01 on the third), a Bell pair
+  crosses ¼ 135 times by t = 20.
 - **What can we rule out?** [Exclusions](EXCLUSIONS.md) lists what the
   mathematics excludes, each with the scope of its proof.
 - **The full picture:** [Reading Guide](READING_GUIDE.md) gives ten paths

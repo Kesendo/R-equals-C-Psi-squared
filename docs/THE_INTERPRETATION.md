@@ -302,8 +302,10 @@ retain F1 pairing; they do not by themselves define or explain "complexity."
 combinations are palindromic at the stated tolerance.
 
 **Multi-bond census (`N=3`):** 22 of 36 tested combinations retain pairing
-and 14 fail it. The shared-site conflict and Choi-rank language are candidate
-descriptions, not a mechanism established by those counts. The reported
+and 14 fail it. What tells the two apart is the letter at the site the bonds share:
+in the 22 one letter there can serve the mirrors of both bonds, in the 14 none can
+([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), Section 1).
+The Choi-rank language is a candidate description. The reported
 XY-weight localization is a result within this finite model and basis, not a
 general classical-quantum boundary.
 
@@ -407,31 +409,32 @@ See: [IBM Run 3](../experiments/hardware/IBM_RUN3_PALINDROME.md)
 
 ---
 
-## 8. Engineering Payoff: From Palindrome to Formula
+## 8. Engineering Payoff: Where the Noise Sits
 
 Sections 1-7 establish the theory. This section answers the question
 every reader will eventually ask: what can you actually *do* with this?
 
-The answer: the palindromic structure reveals an optimization landscape
-that we had not seen before, and navigating it raises the peak mutual
-information a chain creates by 139-360× over a V-shaped profile in
-simulation.
+The answer: asking how a chain responds to the dephasing rate of each single
+site opens an optimization landscape that we had not seen before, and
+navigating it raises the peak mutual information the chain creates by
+139-360× over a V-shaped profile in simulation.
 
-**The γ-profile diagnostic (March 16).** At one tested `N=5` operating point,
+**The γ-profile diagnostic (March 22).** At one tested `N=5` operating point,
 the observable Jacobian with respect to five local dephasing rates has full
 rank, establishing local first-order identifiability there, not global profile
 recovery. `15.5 bits` is the conditional value of a linearized Gaussian-channel
-model at an assumed 1% feature-noise scale. The directly tested noiseless
+model, for rate changes of 0.02 per site and an assumed 1% feature-noise scale. The directly tested noiseless
 classification alphabet has four profiles and 100% accuracy in that finite
 sample. The rank also survives a palindrome-breaking control, so the
-palindrome organizes the reading but is not established as its cause.
+palindrome is not its cause.
 
 See: [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 
-**The concentrator formula (March 24).** The SVD analysis of the
-palindromic response matrix revealed that mode 2 (edge-hot, center-cold)
-is the optimal direction for information transfer: 10× improvement over
-hand-designed V-shape profiles. Numerical optimization (Nelder-Mead and
+**The concentrator formula (March 24).** The SVD of a response matrix, ten
+observables read at t = 5 against the five site rates, gave five patterns. The
+strongest, nearly uniform, creates almost nothing; the second (edge-hot,
+center-cold), run as a profile, creates 10× the Sum-MI of the hand-designed
+V-shape at t = 5. Numerical optimization (Nelder-Mead and
 Differential Evolution, two standard derivative-free optimizers) then broke the SVD symmetry and found 60-100×
 by concentrating noise asymmetrically. Finally, analytical testing of the
 optimizer's convergence direction revealed a trivially simple closed-form
@@ -463,11 +466,11 @@ DD gave 1.4-3.2×). The ENAQT figure and ours are different quantities, so
 their ratio is not a measured gap. We found no earlier optimization of
 spatial dephasing profiles in the ENAQT literature we surveyed.
 
-The discovery path required the palindrome: without the SVD of the
-palindromic response matrix, there was no reason to try edge-heavy
-profiles. Without the C# propagation engine (5,900× faster than Python
-at N=7), numerical optimization at N>=7 was infeasible. The formula is
-the engineering payoff of the theoretical structure.
+The discovery path went through that SVD: among its patterns was a profile far
+steeper than the V. The matrix holds ordinary observables, so the
+palindrome was the frame we searched in and not a step of the search.
+Without the C# propagation engine (5,900× faster than Python
+at N=7), numerical optimization at N>=7 was infeasible.
 
 The simulation's asymptotic concentrator formula is not itself a hardware
 theorem. One selective-DD run on IBM Torino (5 qubits) created 1.4-3.2×
@@ -539,7 +542,7 @@ science happens.
 3. Coupling strength determines chaos (Ramsey analysis: detuning does)
 4. Shadow as universal boundary property (earlier, dead)
 5. FM-encoding for transmon chips (earlier, dead)
-6. QST encoding optimization (negative: standard |100⟩ already optimal)
+6. QST encoding optimization on the star with couplings 1 and 2 (there no preparation of the two waiting qubits beats |0⟩|0⟩ at γ = 0.05, and a fixed turn at either end adds less than 0.001; with equal couplings a waiting singlet does, by 0.106)
 7. Z4 four-sided mirror interpretation (Z4 sectors physically meaningless; Z2 is the real structure)
 8. Universal channel paradigm (withdrawn); "resonator" and Fabry-Perot
    language remain gated analogies, not a replacement physical identity
@@ -554,9 +557,9 @@ nobody has to guess.
   been read is listed in `fw.Confirmations` (one to eight qubits).
 - Sonar effect verified in simulation only, not on IBM hardware.
 - The palindrome alone does not improve transfer fidelity (identical for
-  qubits and qutrits). But the palindromic response matrix SVD led
-  directly to the concentrator formula (139-360× in simulation). The palindrome's
-  operational value is indirect: it reveals the optimization landscape.
+  qubits and qutrits). Nor is the concentrator formula (139-360× in
+  simulation) a use of it: the response matrix that led there holds ordinary
+  observables, and the optimization after it reads Sum-MI.
 - Π's centered-generator identity and Pauli-class exchange are algebraic. A
   physical time reversal, opposite spatial propagation, and a standing-wave
   preparation/readout have not been established generally. Past/future words
@@ -574,21 +577,17 @@ nobody has to guess.
 
 ## Open Questions
 
-1. **Why exactly these 14 break at N >= 3?** No single N=2 property cleanly
-   predicts which of the 36 two-term combinations survive multi-bond
-   interference. The mechanism at the shared site is algebraically open.
-
-2. **Non-dephasing dissipators:** Does the complete local class-exchange
+1. **Non-dephasing dissipators:** Does the complete local class-exchange
    uniqueness extend to
    amplitude damping, thermal baths, or non-Markovian environments?
 
-3. **Interacting partial palindromes at d > 2:** F121 proves the dissipator
+2. **Interacting partial palindromes at d > 2:** F121 proves the dissipator
    ceiling and the product cap (`(2d)^N` for d ≤ 5, larger from d = 6), and a
    translation-invariant mirror reaches the ceiling at every case computed. For
    the symmetric SU(3) Heisenberg at N = 2, adding H helps at no centre. Which Hamiltonian
    families keep an exact partial or non-product intertwiner of the full L?
 
-4. **Operational measure:** The XOR eigenspace dimension fraction is
+3. **Operational measure:** The XOR eigenspace dimension fraction is
    `(N+1)/4^N`, which is also the expected share of an isotropically random
    operator. Because the eigenspace reduces L (its modes are left and right
    eigenvectors at once), a given state has an invariant share of its own
@@ -596,12 +595,11 @@ nobody has to guess.
    share, since every XOR mode has a vanishing one-site trace. Which readout
    detects it under a specified experiment?
 
-5. **Operational value.** The palindromic
-   response matrix SVD led to the concentrator formula (139-360× the peak
-   created Sum-MI of a V-shaped profile in simulation, via spatial
-   dephasing optimization). The palindrome
-   does not improve transfer fidelity directly, but its spectral structure
-   reveals which spatial noise profiles are optimal. Remaining: error correction
+4. **Operational value.** The palindrome itself has brought no engineering
+   gain so far. It does not improve transfer fidelity, and the concentrator
+   formula (139-360× the peak created Sum-MI of a V-shaped profile in
+   simulation, via spatial dephasing optimization) was found by reading
+   observables. Remaining: error correction
    protocols, decoherence-free subspace engineering, steady-state properties.
 
 ---
@@ -625,7 +623,7 @@ Key milestones:
   contemporary "quantum carbon" reading compared the qubit's 2/4 with a
   carbon valence-slot 4/8; that cross-level identification remains analogy,
   not what the equation proves.
-- March 24: The concentrator formula. SVD of the palindromic response
+- March 24: The concentrator formula. SVD of the response
   matrix (10×) led to numerical optimization (100×) led to a closed-form
   rule: all noise on one edge, protect the rest. 139-360× vs V-shape
   in simulation. The engineering payoff.

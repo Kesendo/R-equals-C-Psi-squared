@@ -6,7 +6,7 @@ printed precision, so the first row is not a unique peak. The protection and
 heartbeat maxima occur on opposite sampled boundaries; optimization stays open.
 
 This script sweeps gamma/J ratio across three V-Effect levels:
-  Level 0: N=2 (single bond, Q=1 at reference gamma)
+  Level 0: N=2 (single bond, Bell(0,1) start, which its own bond leaves as it is: one crossing)
   Level 1: N=3 (two bonds, mediator bridge)
   Level 2: N=5 (two resonators + mediator, full V-Effect)
 

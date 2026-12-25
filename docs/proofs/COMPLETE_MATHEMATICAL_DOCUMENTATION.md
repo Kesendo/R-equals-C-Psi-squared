@@ -142,7 +142,7 @@ Reparameterization can move the numeric coordinate while preserving the fold.
 | X-noise | 1.733 |
 | Y-noise | 1.733 |
 | Depolarizing | 0.879 |
-| Asymmetric Pauli | 0.735 |
+| Asymmetric Pauli (X, Y, Z at 0.01, 0.02, 0.03) | 0.735 |
 | Amplitude damping | 2.059 |
 
 **Dynamics boundary, repaired.** The quarter is the exact discriminant boundary of the algebraic recursion,
@@ -243,23 +243,25 @@ See: [Incompleteness Proof](INCOMPLETENESS_PROOF.md),
 
 **A pattern written into the dephasing can be read from inside.** The
 dephasing rates γ₁...γ_N of a spin chain can carry structured, decodable
-information. For a 5-qubit Heisenberg chain at 1% measurement noise the
-local estimate at one operating point is 15.5 bits, with 100% classification
-accuracy on a 4-symbol alphabet at zero measurement noise. SVD decomposition
-reveals 5 independent information modes, each corresponding to a
-spatial frequency (condition number 14.8). A 21.5× widening of the
-minimum template distance comes from extended features, time-series
-measurement, and higher γ contrast combined.
+information. For a 5-qubit Heisenberg chain at one operating point, 25
+observables at six times answer the five rates in 5 independent directions
+(SVD, condition number 14.8): 15.5 bits as a local estimate, for rate changes
+of 0.02 per site at 1% measurement
+noise. Apart from that, ten observables at one time tell four noise profiles
+apart without an error, at zero measurement noise. Extended features,
+time-series measurement and higher γ contrast together widen the minimum
+template distance from 0.059 (ten observables at t = 2) to 0.515, 8.7×, or 21.5×
+the 0.024 of the first test, which was read at t = 5.
 
-The palindromic spectral structure is the reading frame: the paired
-immune/decaying sectors say where the dephased information sits. The
-full rank of the response matrix itself is generic for independent
+The rank does not come from the palindrome: it is generic for independent
 local rate perturbations and survives palindrome breaking
 ([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
-**Analytical formula discovered.** SVD of the palindromic response matrix
-identified mode 2 (edge-hot, center-cold) as optimal direction (6-10x
-vs V-shape across N; 10.2x at N=5). Numerical optimization then broke the SVD symmetry, revealing
+**Analytical formula discovered.** SVD of a response matrix, observables
+at t = 5 against the site rates, gives a pattern for each direction the chain
+answers. The strongest, nearly uniform, creates almost nothing; the second, run
+as a profile, creates 6-10x the V-shape's Sum-MI at t = 5 (6.3x at N=3 and
+10.2x at N=5, edge-hot and center-cold; 8.5x at N=7, antisymmetric). Numerical optimization then broke the SVD symmetry, revealing
 an asymmetric "sacrifice zone" pattern (100x). Analytical testing of
 this pattern converged to a trivially simple formula: concentrate ALL
 noise on one edge qubit, protect the rest. The formula
@@ -270,15 +272,16 @@ minutes. C#-validated results: 360x vs V-shape (N=5), 180x (N=7), 139x
 TRANSPORT metric in the ε→0 simulation ideal; on hardware the gain is
 ~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 The ENAQT literature (Environment-Assisted Quantum Transport, Plenio & Huelga 2008+) achieves 2-3x with
-uniform dephasing. Nobody optimizes spatial dephasing profiles. Edge
+uniform dephasing; in what we surveyed of it we found no spatial dephasing
+profile optimized. Edge
 sacrifice beats center sacrifice by 2.2x because edge qubits have
 minimal connectivity (one neighbor vs two).
 
 **Frequency pulsing falsified.** Temporal modulation of uniform γ at
-the dominant palindromic oscillation frequency does not amplify MI.
-Tested with both |+⟩⊗N and Bell initial states; Sum-MI decays
-monotonically for all profiles. Spatial contrast (mode 2), not temporal
-modulation, is the mechanism.
+the dominant oscillation frequency does not amplify MI. From a Bell pair beside
+|0⟩³, Sum-MI falls from its start either way, a little faster at first with the
+pulsing. From |+⟩⊗N a noise that is the same on every site, pulsed or not,
+creates no MI on this chain at all.
 
 See: [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md),
 [γ Control](../../experiments/gamma/GAMMA_CONTROL.md),
@@ -403,8 +406,8 @@ See: [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md),
 ## 8. Engineering Results (Tier 2)
 
 **Mediator bridge.** Mediated coupling (A-M-B) preserves palindrome
-(1024/1024, error 1.41e-13) while information flows (MI = 1.65 bits,
-QST fidelity 0.732). With Z-dephasing on every site and no field, a direct
+(1024/1024, error below 2e-13) while information flows (five qubits at γ = 0.05: MI
+up to 1.95 bits from |01010⟩, QST fidelity 0.787). With Z-dephasing on every site and no field, a direct
 Heisenberg bond keeps it too; dissipative jumps across the boundary can destroy
 it (X and Y on one side, each with Z on the other, do so together; either alone
 does not, [F158](PROOF_PALINDROME_TWO_END_COUNT.md)).
@@ -423,7 +426,11 @@ or palindrome timing follows. See [the protocol](../../experiments/dynamics/RELA
 matched Σγ; the March +124% compared arms with different total dephasing
 (Σγ 0.13 vs 0.25) and mostly measured the budget.
 
-**DD on M+Receiver.** Dynamical decoupling: +132% MI, by removing 54% of Σγ.
+**Quieter mediator and receiver.** γ lowered to a tenth on the mediator and
+the receiver pair, three of the five sites, takes away 54% of Σγ. From a Bell pair on
+the sender's two sites, |0⟩ on the mediator and |++⟩ on the receiver's, it raises the
+MI between the two end pairs, read at t = 5, from 0.338 to 0.784, +132%.
+Decoupling is the intended means; no pulse was simulated.
 
 **Push vs Pull.** Source-dominant for local MI (0.957). Drain-dominant
 for end-to-end MI (0.121). Distance-dependent.
@@ -431,12 +438,15 @@ for end-to-end MI (0.121). Distance-dependent.
 **MI scaling.** Exponential decay: ~2-5 dB per 2 additional qubits.
 Hierarchy falsified (uniform chain = recursive topology).
 
-**Seven design rules:** W-encoding, 2:1 matching, J/γ independence,
-threshold timing, push/pull selection, clocked relay, sacrifice-zone.
-
-**Optimal QST encoding (negative result).** Standard encoding is already
-optimal for QST through palindromic channels. No custom encoding scheme
-improved transfer fidelity.
+**QST: the bonds and the waiting qubits go together.** On the three-qubit star the
+best preparation of the two qubits that wait while Alice sends is, at every time and
+for any two bonds, among three: |0⟩|0⟩, the singlet, and (|01⟩ + |10⟩)/√2. At γ = 0.05
+and couplings 1 and 2 it is |0⟩|0⟩, and the fidelity, averaged over what she sends, is
+0.886; a fixed turn at either end adds less than 0.001 to that, and 0.009 if the waiting
+pair is chosen anew with it. With couplings 1 and 1 it is the
+singlet, 0.958 against 0.852 for |0⟩|0⟩ (0.877 with a fixed turn at Bob's end), and without noise that carries the state whole:
+on total spin ½ the three exchanges of three spins add up to zero, so two equal bonds
+act as one between the ends.
 
 See: [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md),
 [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md),
@@ -449,14 +459,15 @@ main README Section 6 (engineering consequences; the bonding-mode receiver menu 
 
 ## 9. The Transistor Mapping (Tier 2-3)
 
-The mediator qubit M maps to a transistor: gate = γ_M, source = Pair A,
-drain = Pair B. Threshold voltage: CΨ = 1/4 (hardwired, fold catastrophe).
+The mediator qubit M can be pictured as a transistor: gate = γ_M, source = Pair A,
+drain = Pair B. The picture's threshold voltage, CΨ = 1/4, is not one of the
+computed channel: from |01010⟩ the 1.95 bits build up while the CΨ read across
+the two sides stays at or below 0.143.
 Bidirectional by the A↔B permutation that leaves M fixed.
 
 Three control knobs: γ_M (gate), J_AM/J_MB ratio (bias), κ (feedback gain).
 
-Hierarchy falsified: the transistor properties are real, the recursive
-scaling advantage is not.
+Hierarchy falsified: there is no recursive scaling advantage.
 
 See: [Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md)
 
@@ -488,15 +499,16 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | Bell+/Z final stay-below crossing dose K_final,Z (N=2) | 0.03735 | [F-registry](../ANALYTICAL_FORMULAS.md) (t_cross · γ; 0.747 · 0.05 at γ=0.05) |
 | IBM deviation | 1.9% | [IBM Run 3](../../experiments/hardware/IBM_RUN3_PALINDROME.md) |
 | Pauli weight correlation | r = 0.976 | [XOR Space](../../experiments/spectral/XOR_SPACE.md) |
-| Best QST fidelity | F = 0.888 | [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md) |
+| QST fidelity at γ = 0.05, waiting qubits in \|0⟩: star of four with a weak third leaf; direct link | F = 0.888; 0.969 | [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md) |
+| QST fidelity at γ = 0.05, equal bonds and a waiting singlet, three qubits | F = 0.958 | [Optimal QST Encoding](../../experiments/dynamics/OPTIMAL_QST_ENCODING.md) |
 | Relay finite unmatched-endpoint MI ratio | about +84.0% from 0.131700/0.071576; not an isolated benefit | [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md) |
-| V-shape improvement (matched Σγ) | ~+6% | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) (the March +124% was a Σγ confound) |
-| DD M+Recv improvement | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) |
+| V-shape improvement (matched Σγ = 0.13) | ~+6% | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) (the March +124% was a Σγ confound) |
+| γ × 0.1 on mediator and receiver pair, MI at t = 5 | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) |
 | N=8 eigenvalues (100% paired) | 65,536 | [block spectra](../../simulations/results/f1_n8_n9_metrics/) (RCPsiSquared.Core; the default C# Compute suite scores only the 54,118-rate oscillatory subset) |
-| Mediator bridge error | 1.41e-13 | [mediator_bridge.py](../../simulations/mediator_bridge.py) |
-| γ channel, local estimate (N=5, 1%) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
-| SVD information modes | 5 | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
-| γ optimization factor (combined) | 21.5× | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| Mediator bridge error | below 2e-13 | [mediator_bridge.py](../../simulations/mediator_bridge.py) |
+| γ channel, local estimate (N=5, rate changes of 0.02 per site, 1% noise) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| Independent answers to the five site rates (SVD, 25 observables at six times) | 5 | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| Widening of the minimum template distance (combined) | 8.7× against ten observables at t = 2, 21.5× against the first test at t = 5 | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | Universal lifetime fraction | t*/T₂ = 0.858 | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |
 | Bell+ entanglement penalty | ~8% of min(T₂) | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |
 | Product states crossing on ring | 150/256 (59%) | [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) |
@@ -509,8 +521,9 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | C# RK4 speedup vs Python expm (N=7) | 5,900x | [RCPsiSquared.Propagate](../../compute/RCPsiSquared.Propagate/) |
 | GHZ analytical match | max delta = 2.08e-17 | [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py) |
 
-The SVD-mode/optimizer/formula factors (10.2x through 360x) are peak created
-summed nearest-neighbour MI, a transport metric in the ε→0 simulation ideal;
+The optimizer and formula factors (100x through 360x) are peak created
+summed nearest-neighbour MI, a transport metric, the formula's in the ε→0
+simulation ideal; the 10.2x is the same sum read at t = 5;
 hardware shows ~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 
 ---

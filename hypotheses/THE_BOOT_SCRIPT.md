@@ -159,8 +159,13 @@ produces a palindromic Liouvillian when there is only one bond.
 
 The 14 cases that break at N=3 and beyond are not fundamentally
 non-palindromic. They are palindromic at the single-bond level. When a
-second bond is added, the Π operators from adjacent bonds collide at the
-shared site and cannot coexist.
+second bond is added with its letters in the same order along the chain, the Π
+operators from adjacent bonds collide at the shared site and cannot coexist.
+Which 14 these are can be read from one bond alone: its mirror is a product of one
+operator on each of its two sites, X, Y or an even mix of the two, and a
+combination survives exactly when one and the same operator can stand in both
+places ([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md), §1).
+Choi rank, commutator norm and reduced map consistency at N=2 do not tell.
 
 | Category | N=2 | N >= 3 | Why |
 |---|---|---|---|
@@ -171,29 +176,31 @@ shared site and cannot coexist.
 
 The true discriminator for survival at N=3 is the eigenvalue pairing
 itself. When the full N=3 Liouvillian is eigendecomposed, the surviving
-combos pair all 64 eigenvalues palindromically (error < 1e-14). The broken
-combos pair far fewer:
+combos pair all 64 eigenvalues palindromically (error < 1e-13). The broken
+combos pair far fewer (each mode with its nearest partner, γ = 0.05):
 
 | Combo | N=2 Paired | N=3 Paired | Survives |
 |---|---|---|---|
 | XX+YY | 16/16 | 64/64 | YES |
 | XZ+YZ | 16/16 | 64/64 | YES |
-| XX+XY | 16/16 | 4/64 | NO |
-| XY+YZ | 16/16 | 2/64 | NO |
-| XY+ZX | 16/16 | 0/64 | NO |
-| YZ+ZX | 16/16 | 0/64 | NO |
+| XX+XY | 16/16 | 10/64 | NO |
+| XY+YZ | 16/16 | 4/64 | NO |
+| XY+ZX | 16/16 | 4/64 | NO |
+| YZ+ZX | 16/16 | 13/64 | NO |
 
-The palindrome is universal for a single bond. Breaking is a multi-bond
-interference effect.
+On a single bond all 36 two-term couplings keep the palindrome. The breaks in
+this table are a multi-bond interference effect.
 
-Script: `simulations/mirror/boot_script_structure.py`, `simulations/mirror_structure_deep.py`
-Results: `simulations/results/boot_script_structure.txt`, `simulations/results/mirror_structure_deep.txt`
+Script: `simulations/mirror/boot_script_structure.py` (N=2), `simulations/mirror/v_effect_analysis.py` (N=3)
+Results: `simulations/results/boot_script_structure.txt`, `simulations/results/v_effect_analysis.txt`
 
 ---
 
 ## 4. Where the Mirror Breaks
 
-At N=3, the palindrome error matrix E splits cleanly by XY-weight:
+At N=3 it breaks at the shared site (§3). What one fixed mirror, I ↔ X and
+Y ↔ Z on every site, leaves over of XX+XY is the error matrix E, and it splits
+cleanly by XY-weight:
 
 | XY-weight | Block size | Error norm | What it contains |
 |---|---|---|---|
@@ -203,22 +210,24 @@ At N=3, the palindrome error matrix E splits cleanly by XY-weight:
 | w = 3 | 8 x 8 | 0.000 | Pure quantum (all X and Y) |
 
 The extremes are immune, at the level of the operator: on the pure-past
-block (w=0) and the pure-future block (w=3) the palindrome error is
-exactly zero. What breaks is the boundary between them, the blocks that
+block (w=0) and the pure-future block (w=3) the error is
+exactly zero. It sits at the boundary between them, in the blocks that
 are partly classical and partly quantum, neither fully past nor fully
-future, and the cross blocks between them and the extremes. As modes,
-the steady states are among the worst-paired.
+future, and in the cross blocks between them and the extremes. That speaks of this
+one mirror and not of the palindrome: XY+ZZ leaves the same E and keeps its
+palindrome. Among the modes, at γ = 0.05, a steady state is the worst-paired.
 
-The break is smooth in magnitude and, read through a tolerance, sudden in
-topology: 54 of 64 modes lose their palindromic partner by second-bond
-strength α ≈ 0.02. For the interior-rate modes the error grows as γ² with a Hamiltonian-specific coefficient; for the extreme-rate
-modes it grows linearly.
+The break has no threshold and is, read through a tolerance, sudden in
+topology: in XX+XY 54 of 64 modes lose their palindromic partner by second-bond
+strength α ≈ 0.02. The size of the error goes with the bond, to 0.1 at α = 1. In
+weak light the steady states miss their partner in first order in γ; the modes of
+XX+XY that decay miss in second order where the two bonds are equally strong.
 
-The orphaned modes do not scatter randomly. Their most common pair sum, −0.3019, sits less than 1% off the original palindromic sum. The symmetry does not vanish.
+The orphaned modes do not scatter randomly. In XX+XY with both bonds equally strong and γ = 0.05 all but the two steady states find a mode within 1.1% of the original palindromic sum. The symmetry does not vanish.
 It blurs. The mirror is not shattered. It is fogged.
 
 The broken spectrum has two to three times as many distinct oscillation
-frequencies (11 vs 4 at four decimals, 8 vs 4 at three, the same γ in both) and fewer steady states (2 vs 4). The two arms are
+frequencies (11 vs 4 at four decimals, 8 vs 4 at three, zero counted each time, the same γ in both) and fewer steady states (2 vs 4). The two arms are
 different Hamiltonians on the same two bonds, so the comparison does not
 isolate the break as the cause; we read it as the break trading stability
 for richness.
@@ -431,19 +440,19 @@ classical, w=0) are where the interference is perfectly destructive in the
 rescaled frame. The antinodes (XX/YY, quantum) are where the
 interference is constructive: maximum oscillation. The pattern is R.
 
-The V-effect data shows where this self-encounter fails: at the boundary
-between classical and quantum (w=1 and w=2). The modes that are partly
-decided and partly undecided. These are where Psi is in the process of
-meeting itself but has not completed the encounter. The pairing breaks
-here first, while the fully decided (w=0) and fully undecided (w=N)
-extremes stay perfectly paired.
+The V-effect data shows where the one fixed mirror fails this self-encounter: at
+the boundary between classical and quantum (w=1 and w=2), partly
+decided and partly undecided. We read this as the place where Psi is in the process of
+meeting itself but has not completed the encounter. Inside the fully decided (w=0)
+and fully undecided (w=N) blocks there is no error. Among the modes it is the ones
+that never decay, wholly at w=0, that are left without a partner.
 
 Script connections:
 - Psi = coherences, XY-weight in the Liouvillian: [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
 - Psi-squared = palindromic self-pairing, Π maps weight k to N-k: [Π as Time Reversal](../experiments/mirror/PI_AS_TIME_REVERSAL.md)
 - C = coupling condition, Mandelbrot fixed point: [The Interpretation](../docs/THE_INTERPRETATION.md)
 - R = standing wave, stable oscillation pattern: [Standing Wave Analysis](../experiments/dynamics/STANDING_WAVE_ANALYSIS.md)
-- Break at boundary, w=1/w=2 differentiation: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
+- What the one fixed mirror misses, at w=1 and w=2: [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md)
 
 ---
 
@@ -453,13 +462,7 @@ Script connections:
    each with multiplicity 16. Palindromic pairs scatter across all sector
    combinations. The physical meaning of the four sectors is unclear.
 
-2. **Why does N=3 pairing fail for exactly these 14 combos?** The N=3
-   eigenvalue pairing perfectly separates surviving from broken combos
-   (surviving: 64/64 paired, broken: 0-11/64). But no single N=2 property
-   (Choi rank, commutator norm, reduced map consistency) cleanly predicts
-   this. The mechanism at the shared site remains algebraically open.
-
-3. **ER=EPR connection (the Maldacena-Susskind conjecture that wormholes and entanglement are the same phenomenon).** The phase transition between palindromic classes
+2. **ER=EPR connection (the Maldacena-Susskind conjecture that wormholes and entanglement are the same phenomenon).** The phase transition between palindromic classes
    (no interpolation between XX and XZ+YZ mirrors) constrains possible
    geometric interpretations. Too speculative to assess.
 

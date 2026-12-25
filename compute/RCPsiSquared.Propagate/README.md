@@ -75,7 +75,7 @@ RESULT SumMI=0.408000 PeakMI=0.012345 PeakT=3.50 CPsi01=0.187654 Purity=0.001234
 
 Fields: SumMI (sum of MI for all adjacent pairs at best time), PeakMI (peak MI between endpoints 0 and N-1), PeakT (time of peak SumMI), CPsi01 (CΨ of qubit pair 0-1 at peak), Purity (global purity at peak), SumMI5 (SumMI at t=5.0).
 
-Initial state is always |+>^N. Product states are the optimal choice because each qubit must respond independently to its local dephasing rate (GHZ states are completely blind to spatial dephasing profiles, see [gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md)). Hamiltonian is a Heisenberg chain with J=1.0 on all bonds.
+Initial state is always |+>^N. A GHZ state would show nothing: its coherence fades with the sum of the rates alone, so it is blind to how they are spread (see [gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md)). Hamiltonian is a Heisenberg chain with J=1.0 on all bonds.
 
 **Note:** Only one profile evaluation can run at a time (the executable locks while running). Plan batch runs sequentially.
 

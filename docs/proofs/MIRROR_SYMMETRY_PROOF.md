@@ -124,8 +124,8 @@ need to look them up elsewhere:
   odd cycle no element carries it, the spectrum itself breaking (Theorem 8 of
   [the complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md)). It and the other non-Heisenberg bonds are
   catalogued in [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md),
-  which also finds that not every two-qubit bond combination preserves the
-  palindrome (14 of 36 break). For the uniform Heisenberg/XY/Ising/XXZ map, the
+  which also finds that not every two-term bond keeps the palindrome once a second
+  bond repeats it along the chain (14 of 36 break). For the uniform Heisenberg/XY/Ising/XXZ map, the
   connections can form any pattern: a chain, a ring, a star, a tree, any graph.
 - **Z-dephasing** is the noise. Each qubit loses its quantum properties at
   its own rate γᵢ. This is the most common type of noise in real quantum
@@ -1146,7 +1146,7 @@ Two placement notes:
 - [Π as time reversal](../../experiments/mirror/PI_AS_TIME_REVERSAL.md): connects proof, standing wave theory, and computation
 - [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md): mirror quality measurements
 - [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md): palindrome pair activation explains which states cross 1/4
-- [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md): palindrome applies to all QST channels, provides decay diagnostics
+- [QST Bridge](../../experiments/dynamics/QST_BRIDGE.md): the palindrome of Heisenberg transfer chains with Z-dephasing and no field
 - [Non-Heisenberg Palindrome](../../experiments/mirror/NON_HEISENBERG_PALINDROME.md): the Π families (P1/P4, alternating, continuous per-site), all local, sorted by bond type
 - [Absorption Theorem](PROOF_ABSORPTION_THEOREM.md): the full-mode rate law Re(λ) = −2γ⟨n_XY⟩, with integer quantization belonging to the dissipator cells, the principal descendant of F1
 

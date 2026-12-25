@@ -177,7 +177,7 @@ This is the lückenlose Brücke (gapless bridge) Level 0 → Level 1 that HEISEN
 
 ## References
 
-- [V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): the Π-block decomposition and where the V-Effect break lives.
+- [V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): what the one fixed mirror leaves over, block by block.
 - [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): w=0 sector analytical immunity.
 - [Heisenberg Reloaded](../../hypotheses/HEISENBERG_RELOADED.md): the full Level 0 → Level 1 inheritance picture.
 - [the V-Effect palindrome](V_EFFECT_PALINDROME.md): the original 14-of-36 V-Effect break finding.

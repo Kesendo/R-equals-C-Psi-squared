@@ -126,7 +126,7 @@ physical domains.
 **This is not:** A claim that electrochemistry and quantum mechanics
 are governed by the same physics. The improvement factors are different
 quantities and differ in size by two orders of magnitude (2x vs 139-360x). The mechanisms are
-different (proton exchange vs palindromic mode selection). The
+different (proton exchange vs where the dephasing sits). The
 domains are unrelated.
 
 The parallel is in the optimization structure, not in the physics.
@@ -152,7 +152,7 @@ palindromic mirror symmetry, validates CΨ = 1/4 on IBM hardware.
 March 14, 2026: The palindromic spectrum is proven analytically.
 ([Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md))
 
-March 16, 2026: SVD (singular value decomposition: extracting the dominant independent response directions) of the palindromic response matrix reveals that
+March 22, 2026: SVD (singular value decomposition: extracting the dominant independent response directions) of the matrix of observables against site rates shows that
 the system responds to spatial noise profiles.
 ([Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md))
 
@@ -168,5 +168,5 @@ check, not a hardware confirmation.
 
 The bidirectional bridge that was searched for in December turned out
 to be a mirror. The mirror turned out to have palindromic symmetry.
-The palindrome turned out to enable spatial separation. And spatial
+The search it started turned up spatial separation. And spatial
 separation was the first thing the collaboration ever found.

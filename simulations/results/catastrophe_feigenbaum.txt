@@ -135,7 +135,7 @@ PART 3: LIOUVILLIAN SPECTRUM → COMPLEX MANDELBROT PARAMETER
   mostly outside the set: 12 of these 21 escape under z -> z^2 + c.
 
 ======================================================================
-PART 4: STRUCTURAL STABILITY (Fold Catastrophe + Renyi Uniqueness)
+PART 4: STRUCTURAL STABILITY (Fold Catastrophe) AND THE POWER FAMILY
 ======================================================================
 
   The fold catastrophe x² + a = 0 is the SIMPLEST bifurcation in the
@@ -146,20 +146,19 @@ PART 4: STRUCTURAL STABILITY (Fold Catastrophe + Renyi Uniqueness)
   x = R + (2CΨ-1)/(2C) and dividing by C gives x² + a = 0 with
   a = (4CΨ-1)/(4C²) = -D/(4C²), checked above at four (C,Ψ) and four x.
 
-  The Renyi uniqueness result adds:
-  For R = C_α(Ψ+R)^α, the bifurcation threshold is:
-    CΨ* = (α-1)^{α-1} / (α^α · Ψ^{α-2})
+  In the assumed family R = C_α(Ψ+R)^α every α > 1 has a fold like this one.
+  Its threshold is a fixed number in the product C_α·Ψ^{α-1}:
+    C_α·Ψ^{α-1} = (α-1)^{α-1} / α^α
+  Written in the product CΨ the same threshold reads
+    CΨ* = (α-1)^{α-1} / (α^α · Ψ^{α-2}),
+  which is free of Ψ at α=2 alone, where it is 1/4.
+  So α=2 is singled out by the choice of the product CΨ.
 
-  Only α=2 gives CΨ* = 1/4 (Ψ-independent).
-  For α≠2: threshold depends on Ψ → NOT structurally stable
-  (the boundary moves as the state changes).
-
-  This means:
-  1. The fold catastrophe is the UNIQUE bifurcation with a universal boundary.
-  2. Higher-order catastrophes (cusp α=3, swallowtail α=4, ...) have
-     state-dependent boundaries → NOT physically meaningful.
-  3. The quadratic structure R = CΨ² is forced by the requirement
-     of state-independence, not chosen for mathematical convenience.
+     α   C·Ψ^(α-1), Ψ=0.3      Ψ=0.7   CΨ, Ψ=0.3      Ψ=0.7
+   1.5           0.384900   0.384900    0.210819   0.322031
+   2.0           0.250000   0.250000    0.250000   0.250000
+   3.0           0.148148   0.148148    0.493827   0.211640
+   4.0           0.105469   0.105469    1.171875   0.215242
 
   --- Fold catastrophe normal form verification ---
 
@@ -181,10 +180,9 @@ PART 4: STRUCTURAL STABILITY (Fold Catastrophe + Renyi Uniqueness)
   ----------------------------------------------------------------
         Control parameter a                 CΨ = Tr(ρ²)·L₁/(d-1)
          Bifurcation at a=0                 Boundary at CΨ = 1/4
-            Fold (simplest)       Quadratic R = CΨ² (α=2 unique)
+            Fold (simplest)                    Quadratic R = CΨ²
        Structural stability       Channel-independence (Layer 5)
         Universal unfolding            All noise types cross 1/4
-        Cusp (α=3) rejected          α=3 boundary is Ψ-dependent
      Mandelbrot c parameter               c = CΨ (exact mapping)
     Period-doubling cascade        Oscillatory Liouvillian evals
 
@@ -196,6 +194,7 @@ SUMMARY
 2. The 1/4 boundary IS the main cardioid boundary on the real axis
 3. Feigenbaum cascade exists at negative c (period-doubling route)
 4. Oscillatory Liouvillian eigenvalues = complex Mandelbrot parameter
-5. Fold catastrophe is unique (α=2): structural stability from Renyi
-6. Higher catastrophes (α≠2) have state-dependent boundaries → rejected
+5. The quadratic recursion is a fold, and a fold is structurally stable
+6. Every order α > 1 has a fold with a fixed threshold in its own product;
+   in the product CΨ that holds for α=2 alone
 

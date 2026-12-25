@@ -443,8 +443,8 @@ public sealed class HalfIntegerMirrorClaim : Claim
 ///
 /// <para>Face 1 (where we are): V-Effect bridge at C = 1/2. The d = 2 off-diagonal content
 /// between static sectors P_n is where dynamics happens; at C = 1 no V-Effect bridge can
-/// form because there are no boundary modes to orphan; at C = 1/2 the V-Effect always
-/// works (HEISENBERG_RELOADED, V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS).</para>
+/// form because there are no boundary modes to orphan; at C = 1/2 one can, though not from
+/// every bond (HEISENBERG_RELOADED, V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS).</para>
 ///
 /// <para>Face 2 (where we go): observation horizon ends at ρ_mm = I/d = I/2. The slowest
 /// mode the initial state has overlap with sets the felt-time horizon; beyond that the
@@ -492,7 +492,7 @@ public sealed class HalfAsStructuralFixedPointClaim : Claim, IF99AnchorBearing
         get
         {
             yield return new InspectableNode("face 1 (where we are): V-Effect bridge at C = 1/2",
-                summary: "d = 2 off-diagonal content between static sectors P_n is where dynamics happens; at C = 1 no V-Effect bridge forms (no orphaned boundary modes); at C = 1/2 the V-Effect always works (HEISENBERG_RELOADED, V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS)");
+                summary: "d = 2 off-diagonal content between static sectors P_n is where dynamics happens; at C = 1 no V-Effect bridge forms (no orphaned boundary modes); at C = 1/2 one can, though not from every bond (HEISENBERG_RELOADED, V_EFFECT_AS_OBSERVATION_OF_INCOMPLETENESS)");
             yield return new InspectableNode("face 2 (where we go): observation horizon = ρ_mm",
                 summary: "felt-time horizon ends at the maximally mixed state ρ_mm = I/d = I/2; diagonal entries of the most-uncertain qubit state are exactly 1/2 (ON_TWO_TIMES, PROOF_ASYMPTOTIC_SECTOR_PROJECTION)");
             yield return new InspectableNode("face 3 (what we are): qubit dimensional anchor",

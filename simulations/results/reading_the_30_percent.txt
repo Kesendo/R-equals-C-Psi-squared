@@ -1,53 +1,31 @@
 Reading the 30%: Decoding the Noise as Information
-Started: 2026-03-20 17:58:51
+Started: 2026-12-25 10:25:24
 
 ======================================================================
 TEST 1: STEADY STATE SIGNATURES (N=3)
 ======================================================================
 
-     Profile      Sg     <Z0>     <Z1>     <Z2>    <Z0Z1>    <Z1Z2>    <Z0Z2>
----------------------------------------------------------------------------
-  center_hot   0.120   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-   edges_hot   0.210   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-   extreme_0   0.105   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-   extreme_1   0.101   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-   extreme_2   0.101   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    gradient   0.150   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-     one_hot   0.102   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_0   0.215   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_1   0.112   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_2   0.167   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_3   0.183   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_4   0.140   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    random_5   0.121   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-    rev_grad   0.150   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
-     uniform   0.150   1.0000   1.0000   1.0000   1.00000   1.00000   1.00000
+     Profile                       rates  zero eigenvalues  largest ||L P_m||
+-----------------------------------------------------------------------------
+  center_hot      0.0100, 0.1000, 0.0100                 4            0.0e+00
+   edges_hot      0.1000, 0.0100, 0.1000                 4            0.0e+00
+   extreme_0      0.0500, 0.0050, 0.0500                 4            0.0e+00
+   extreme_1      0.0500, 0.0010, 0.0500                 4            0.0e+00
+   extreme_2      0.0500, 0.0005, 0.0500                 4            0.0e+00
+    gradient      0.0200, 0.0500, 0.0800                 4            0.0e+00
+     one_hot      0.0010, 0.0010, 0.1000                 4            0.0e+00
+    random_0      0.0437, 0.0956, 0.0759                 4            0.0e+00
+    random_1      0.0639, 0.0240, 0.0240                 4            0.0e+00
+    random_2      0.0152, 0.0880, 0.0641                 4            0.0e+00
+    random_3      0.0737, 0.0119, 0.0973                 4            0.0e+00
+    random_4      0.0849, 0.0291, 0.0264                 4            0.0e+00
+    random_5      0.0265, 0.0374, 0.0572                 4            0.0e+00
+    rev_grad      0.0800, 0.0500, 0.0200                 4            0.0e+00
+     uniform      0.0500, 0.0500, 0.0500                 4            0.0e+00
 
---- Do local observables encode gamma? ---
-
-For Heisenberg + Z-dephasing, the steady state is the maximally
-mixed state (rho = I/d) regardless of gamma. Check:
-
-  uniform: ||rho_ss - I/d|| = 8.75e-01
-  gradient: ||rho_ss - I/d|| = 8.75e-01
-  one_hot: ||rho_ss - I/d|| = 8.75e-01
-
---- Pairwise distinguishability ---
-Distinguishable pairs: 0/105
-ALL steady states are identical (maximally mixed).
-The steady state carries ZERO information about gamma.
-This is a known property of Heisenberg + Z-dephasing:
-the identity is always a steady state, and for uniform
-coupling it is the unique one.
-
---- Non-diagonal Pauli correlations in steady state ---
-  uniform: max |<P>| for P with XY-weight > 0: 0.00e+00
-  gradient: max |<P>| for P with XY-weight > 0: 0.00e+00
-  one_hot: max |<P>| for P with XY-weight > 0: 0.00e+00
-
-CONCLUSION: For Heisenberg + Z-dephasing, the steady state is
-maximally mixed and carries no gamma information. The information
-is entirely in the TRANSIENT dynamics (decay rates and mode amplitudes).
+The same 4 projectors for every profile: what the state keeps in the end is
+the weight the start had in each magnetisation sector, and nothing of the
+rates. They can be read only while the state still moves.
 
 [Test 1 completed in 0.0s]
 
@@ -56,54 +34,76 @@ TEST 3: THE PALINDROMIC DECODER (N=4)
 ======================================================================
 
 Reference (uniform gamma=0.05): palindrome 256/256, err=1.05e-13
+Distinct eigenvalues: 127 of 256
+Modes standing alone at theirs: 28; sharing one: 228
+Nearest neighbour of a lone mode: 2.0e-04 or more; of a sharing one: 9e-14 or less
+Palindromic pairs: 128, of lone modes 14, of modes that share 114
 
-Palindromic pairs found: 128
+Block by block (ones on either side of rho), modes standing alone in their own: 242 of 256
+The start lies in 4 blocks, which hold 49 modes; alone in their own: 43
+The 28 that stand alone in the whole spectrum lie in the block (2, 2)
 
---- Palindromic Response Matrix ---
+--- Same rates, same state, basis states renumbered ---
 
-Response matrix shape: 128 pairs x 4 sites
-SVD singular values: 17689.4883, 8925.9542, 5032.5075, 3097.9951
-Independent noise directions: 4/4
+                    lone modes   block modes  sharing, by size
+   renumbering 1       1.0e-12       1.9e-14           1.0e+00
+   renumbering 2       9.8e-13       1.3e-14           1.2e+00
+   renumbering 3       1.0e-12       1.3e-14           1.6e+00
+    their length       6.0e-01       1.1e+00           1.1e+00
 
-FULL RANK: All per-site gammas are readable from mode amplitudes.
+--- Response of the reading to one rate, against the step ---
 
---- Loudest palindromic modes ---
- Pair      Rate_k     |Coeff|   Sensitivity   Best site
--------------------------------------------------------
-  127    0.400000    0.000000  10000.000000           1
-   99   -0.000000    0.005684   8562.049115           1
-   14    0.200000    0.286774   5542.337781           3
-   22    0.200000    0.280203   5541.900109           2
-   38    0.200000    0.344610   5363.247221           2
-   37    0.200000    0.351847   5239.908233           2
-  122    0.200000    0.247855   4957.099162           0
-  108    0.200000    0.233114   4662.281230           0
-   98    0.000000    0.203709   4659.139824           1
-    1    0.200000    0.026655   3715.079565           2
-  107    0.200000    0.158541   3170.822961           0
-  126    0.200000    0.149381   2987.618201           0
-  123    0.200000    0.141340   2826.795778           0
-    4    0.200000    0.271629   2724.080472           1
-    2    0.200000    0.149431   2313.649787           1
+  sharing, by size
+      step  singular values                               largest x step
+     1e-03  1614.2751, 502.0344, 287.8195, 153.7574       1.6e+00
+     1e-04  14814.1720, 8681.4525, 4956.8113, 2849.0205   1.5e+00
+     1e-05  151278.6595, 73473.2154, 44730.7935, 19904.5552  1.5e+00
+     1e-06  1355335.5019, 709311.6035, 555062.9405, 193772.8638  1.4e+00
+  NOT A DERIVATIVE: they grow as the step falls. The reading jumps by the
+  same amount however small the change of the rate.
 
---- Decoder test: recover gamma from mode amplitudes ---
+  lone modes
+      step  singular values                               largest x step
+     1e-03  5.5092, 1.8099, 0.1677, 0.1321                5.5e-03
+     1e-04  5.4427, 1.8122, 0.1677, 0.1320                5.4e-04
+     1e-05  5.4361, 1.8125, 0.1677, 0.1320                5.4e-05
+     1e-06  5.4355, 1.8125, 0.1677, 0.1320                5.4e-06
+  They settle: the reading has a derivative, condition number 41.2 (each mode at length 1).
 
-  gradient: gamma = [0.03, 0.05, 0.07, 0.05]
-    True  delta_gamma: [-0.02  0.    0.02  0.  ]
-    Decoded delta_gamma: [ 8.e-05 -2.e-05 -1.e-05  2.e-05]
-    Reconstruction error: 2.8344e-02
+  block modes
+      step  singular values                               largest x step
+     1e-03  5.5095, 1.8285, 0.6707, 0.2943                5.5e-03
+     1e-04  5.4430, 1.8308, 0.6707, 0.2945                5.4e-04
+     1e-05  5.4365, 1.8310, 0.6707, 0.2945                5.4e-05
+     1e-06  5.4358, 1.8310, 0.6707, 0.2945                5.4e-06
+  They settle: the reading has a derivative, condition number 18.5 (each mode at length 1).
 
-  one_hot: gamma = [0.05, 0.05, 0.05, 0.15]
-    True  delta_gamma: [0.  0.  0.  0.1]
-    Decoded delta_gamma: [ 1.1e-04  1.0e-05 -1.2e-04  9.0e-05]
-    Reconstruction error: 9.9910e-02
+  Of the 28 lone modes the start feeds 22 at equal rates and leaves 6 empty.
+  the 22 fed:     answer to the rates' sums end to end 5.4381, to their differences 0.0000
+  the 6 empty:    answer to the rates' sums end to end 0.0000, to their differences 1.8173
 
-  shifted: gamma = [0.06, 0.06, 0.06, 0.06]
-    True  delta_gamma: [0.01 0.01 0.01 0.01]
-    Decoded delta_gamma: [ 1.1e-04 -5.0e-05 -8.0e-05  1.0e-04]
-    Reconstruction error: 1.9960e-02
+--- Decoder test: recover the change of the rates from the reading ---
 
-[Test 3 completed in 2.6s]
+  how far off, in % of the change           all of it       x 0.1      x 0.01
+  gradient: change [-0.02  0.    0.02  0.  ]
+    from the sharing, by size                    100.0%      100.0%       99.8%
+    from the lone modes                            2.2%        0.2%        0.0%
+    from the block modes                           1.9%        0.2%        0.0%
+  one_hot: change [0.  0.  0.  0.1]
+    from the sharing, by size                    100.0%      100.0%      100.0%
+    from the lone modes                           split       11.1%        0.9%
+    from the block modes                          split       11.2%        0.9%
+  shifted: change [0.01 0.01 0.01 0.01]
+    from the sharing, by size                    100.0%      100.0%      100.1%
+    from the lone modes                          132.0%        5.0%        0.5%
+    from the block modes                         134.1%        5.1%        0.5%
+  split: under a change that large a followed mode goes over into two, in equal parts, and neither is it.
+
+  Within 10% from the sharing, by size: 0, 0, 0 of 3
+  Within 10% from the lone modes: 1, 2, 3 of 3
+  Within 10% from the block modes: 1, 2, 3 of 3
+
+[Test 3 completed in 73.5s]
 
 ======================================================================
 TEST 4: OPTIMAL RECEIVER STATE (N=3)
@@ -114,7 +114,7 @@ Distinguishability ||rho_ref(t) - rho_pert(t)|| for each initial state:
          State  t_max_dist    max_dist       t=1       t=5      t=10
 -----------------------------------------------------------------
          |100>        5.50    0.020525  0.006216  0.019594  0.018438
-   Bell(01)|0>        4.00    0.018540  0.009556  0.018473  0.014733
+   |0>Bell(12)        4.00    0.018540  0.009556  0.018473  0.014733
            GHZ        3.00    0.016742  0.010373  0.015014  0.006382
              W        5.00    0.020429  0.009816  0.020429  0.014722
          |+++>        5.50    0.021259  0.010398  0.021218  0.018758
@@ -127,13 +127,13 @@ Best receiver state: |+++> (max dist = 0.021259 at t = 5.50)
          State    F(gamma_2)   Sensitivity
 ------------------------------------------
          |100>        2.5709        2.0103
-   Bell(01)|0>        1.2855        1.9066
+   |0>Bell(12)        1.2855        1.9066
            GHZ        0.0000        1.5777
              W        0.5248        2.1239
          |+++>        0.3936        2.1927
          |010>        2.6265        1.9679
 
-[Test 4 completed in 1.6s]
+[Test 4 completed in 1.8s]
 
 ======================================================================
 TEST 2: TRANSIENT SIGNATURES (N=3)
@@ -144,15 +144,14 @@ TEST 2: TRANSIENT SIGNATURES (N=3)
        t  gradv    one_  gradv    unif  one_v    unif
 --------------------------------------------------
      0.0       0.000000       0.000000       0.000000
-   100.5       0.000062       0.000000       0.000062
-   201.0       0.000000       0.000000       0.000000
-   301.5       0.000000       0.000000       0.000000
-   402.0       0.000000       0.000000       0.000000
-   502.5       0.000000       0.000000       0.000000
-   603.0       0.000000       0.000000       0.000000
-   703.5       0.000000       0.000000       0.000000
-   804.0       0.000000       0.000000       0.000000
-   904.5       0.000000       0.000000       0.000000
+     1.0       0.048461       0.022067       0.053963
+     2.0       0.092818       0.019095       0.101674
+     5.0       0.142267       0.010705       0.144871
+    10.0       0.132335       0.002979       0.131285
+    20.0       0.068337       0.000708       0.068383
+    50.0       0.004660       0.000011       0.004660
+   100.0       0.000064       0.000000       0.000064
+   200.0       0.000000       0.000000       0.000000
 
 --- Antenna components at t = 10 ---
 (Paulis most sensitive to gamma profile changes)
@@ -181,9 +180,10 @@ when a single site's gamma is perturbed. These are what to measure.
 --- Oscillation frequency check ---
 Do frequencies change with gamma profile?
 
-  uniform: 5 distinct frequencies: [np.float64(1.9996), np.float64(2.0), np.float64(3.9984), np.float64(5.9989), np.float64(6.0)]
-  gradient: 5 distinct frequencies: [np.float64(1.9991), np.float64(1.9993), np.float64(3.9986), np.float64(5.9982), np.float64(5.9997)]
-  one_hot: 5 distinct frequencies: [np.float64(1.9975), np.float64(1.9992), np.float64(3.9994), np.float64(5.9976), np.float64(5.9988)]
+  uniform: 5 distinct frequencies: [1.9996, 2.0, 3.9984, 5.9989, 6.0]
+  gradient: 5 distinct frequencies: [1.9991, 1.9993, 3.9986, 5.9982, 5.9997]
+  one_hot: 5 distinct frequencies: [1.9975, 1.9992, 3.9994, 5.9976, 5.9988]
+Largest shift against the uniform profile: 0.0021
 
 [Test 2 completed in 0.1s]
 
@@ -235,8 +235,9 @@ Q80 T2*: 11.0 us (Mar 12) -> 17.4 us (Mar 18), change = 58%
 Q102 T2*: 15.4 us (Mar 12) -> 26.4 us (Mar 18), change = 71%
 Spectral change: ||Mar12 - Mar18|| = 0.000255
 
-RESULT: The T2* drift over 6 days produces a measurable spectral
-change. The 'message' changes over time. The noise has temporal structure.
+Both T2* rose between the two dates. That is one change of two qubits;
+two dates cannot tell a drift from a jump or a rhythm. The spectral change
+above is that of the profile's shape, the mean rate being set to 0.05 on both.
 
 --- Noise asymmetry analysis ---
 How asymmetric is each real noise profile?
@@ -252,28 +253,33 @@ OVERALL SUMMARY
 ======================================================================
 
 Test 1: Steady State
-  For Heisenberg + Z-dephasing, the steady state is maximally mixed
-  regardless of gamma. The steady state carries ZERO noise information.
-  All information is in the transient dynamics.
+  For Heisenberg + Z-dephasing on every site, the steady state keeps the
+  weights of the magnetisation sectors and nothing of the rates.
 
 Test 3: Palindromic Decoder
-  The response matrix R connects mode amplitudes to per-site gamma.
-  SVD rank determines how many gamma parameters are readable.
-  Pseudo-inverse decoding can reconstruct the gamma profile.
+  At equal rates 228 of the 256 modes share an eigenvalue. Their amplitudes
+  jump under a small change of a rate, and renumbering the basis states
+  changes them by up to 1.6: they belong to the split the solver picked.
+  Taken block by block, 43 of the 49 modes in the start's blocks stand alone. Read with their
+  phase they answer all 4 rates (condition number 18.5, each mode at length 1), for small
+  changes; so do the 28 that stand alone in the whole spectrum (41.2). Of the 3 test
+  profiles, taken whole, at a tenth and at a hundredth, the block modes
+  give back 1, 2, 3 to within 10%, the 28 alone 1, 2, 3, the sharing ones 0, 0, 0.
+  Observables answer without any modes: see channel_capacity.py and GAMMA_AS_SIGNAL.md.
 
 Test 4: Optimal Receiver
   Different initial states have different sensitivities to gamma.
   The best receiver maximizes distinguishability at finite time.
 
 Test 2: Transient Signatures
-  Profiles become distinguishable within a few decay times.
+  The profiles are told apart while the state still moves; at t = 200 the
+  states they lead to agree to six decimals.
   Specific Pauli observables serve as antenna components.
-  Oscillation frequencies are gamma-independent (as predicted).
+  Oscillation frequencies shift by at most 0.0021 between the profiles.
 
 Test 5: IBM Hardware
-  Real T2* values produce valid palindromic spectra.
-  T2* drift (58% over 6 days) creates measurable spectral changes.
-  The noise has temporal structure: the 'message' evolves.
+  The spectra pair at these T2* values, as in this model they do at any set of rates.
+  The T2* of both qubits rose between two dates six days apart.
 
-Total runtime: 4.3s
-Results: D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\reading_the_30_percent.txt
+Total runtime: 75.4s
+Results: simulations/results/reading_the_30_percent.txt

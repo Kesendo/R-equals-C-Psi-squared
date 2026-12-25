@@ -1,15 +1,16 @@
 <!-- QUARTER-CURRENT -->
 # Algebraic Uniqueness of 1/4 Within the Assumed Recurrence
 
-Current reading: one-quarter is the unique displayed fold product within the
-stated normalized recurrence family.  This conditional algebra neither derives
+Current reading: within the stated normalized recurrence family, α=2 is the only
+member whose fold, read in the product CΨ, is one number for every Ψ, and that
+number is one-quarter.  This conditional algebra neither derives
 that recurrence from quantum dynamics nor makes the quarter a universal phase
 boundary.
 
 **Status:** Tier 1 conditional algebra for the stated recurrence; named finite channel catalogue plus a conditional convergence implication
 **Date:** 2026-03-21, last refreshed 2026-07-20 (the change history lives in git)
 **Authors:** Thomas Wicht, Claude (Anthropic)
-**Statement:** Given the assumed recurrence `R = C(Ψ + R)²`, its fixed-point polynomial has discriminant `D = 1 − 4CΨ`; in that chosen normalization its real-root fold is `CΨ = 1/4`. Within the assumed recurrence family `R=C_α(Ψ+R)^α`, α=2 is the unique member whose displayed fold product is Ψ-independent. Neither degree two nor that family derives the recurrence from quantum dynamics; the physical derivation remains open.
+**Statement:** Given the assumed recurrence `R = C(Ψ + R)²`, its fixed-point polynomial has discriminant `D = 1 − 4CΨ`; in that chosen normalization its real-root fold is `CΨ = 1/4`. Within the assumed recurrence family `R=C_α(Ψ+R)^α`, α=2 is the unique member whose fold, read in the product CΨ, is Ψ-independent. Neither degree two nor that family derives the recurrence from quantum dynamics; the physical derivation remains open.
 **Typed claim:** [`PolynomialDiscriminantAnchorClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/PolynomialDiscriminantAnchorClaim.cs) (Tier 1 derived; 1/4 is the Pi2 dyadic-ladder mirror partner of the polynomial discriminant 4: a₃ · a₋₁ = (1/4)·4 = 1).
 
 ---
@@ -26,12 +27,13 @@ The boundary, where the discriminant is zero, sits at `CΨ = 1/4`. This
 coordinate is fixed once this recurrence and normalization have been chosen.
 Purity `Tr(ρ²)` motivates studying the α=2 member, but its degree does not
 derive the particular feedback law. Within the assumed Rényi-power family,
-α=2 is the unique member whose fold product does not depend explicitly on Ψ
-(Step 6 below). That is a family-internal statement, not a physical forcing.
+α=2 is the unique member whose fold, read in the product CΨ, does not depend explicitly
+on Ψ (Step 6 below). That is a family-internal statement, not a physical forcing.
 
 The same number reappears at the real cusp after the chosen
 [Mandelbrot change of variables](../../experiments/crossing/MANDELBROT_CONNECTION.md)
-and in several F-formulas (F60, F62, F64, F69). Each occurrence needs its
+and as the special value g(1) = 1/4 of F64, while F60, F62 and F69 hold their
+values against the quarter of this page. Each occurrence needs its
 own derivation; numerical equality alone does not give it this discriminant as
 a common physical cause. The full seven-layer
 roadmap of the boundary lives in
@@ -60,8 +62,8 @@ their seams are documented in [THE_CPSI_LENS](../THE_CPSI_LENS.md). Then:
 (iii) At `C = 0`, division by C is unavailable and the original fixed-point
       equation is handled separately: `R = 0`.
 
-(iv) Within the assumed recurrence family `R=C_α(Ψ+R)^α`, α=2 alone removes
-     the explicit Ψ factor from the displayed fold product. This does not
+(iv) Within the assumed recurrence family `R=C_α(Ψ+R)^α`, α=2 is the only order
+     whose fold, read in the product CΨ, has no explicit Ψ factor. This does not
      derive that family, or the concrete α=2 recurrence, from physics.
 
 ---
@@ -99,8 +101,10 @@ merge, is
 
 This threshold has no explicit Ψ dependence **if and only if α = 2**, where it
 equals exactly 1/4 in this normalization. For any
-other α it carries a Ψ^(α − 2) factor and depends on the coherence. So 1/4 is
-singled out within this assumed recurrence family. It is not a derivation of
+other α it carries a Ψ^(α − 2) factor and depends on the coherence. The
+comparison is made in the product CΨ, and that choice is what singles out 2:
+in its own product C_α·Ψ^(α − 1) every α has a fixed fold value,
+(α − 1)^(α − 1)/α^α. The comparison is not a derivation of
 the family from Rényi entropy or Lindblad dynamics. (Derived algebraically and verified
 symbolically in `simulations/foundations/review2_A3_renyi.py`; full treatment in the
 [roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md), Layer 6.) QED for the conditional algebra.
@@ -117,11 +121,12 @@ purity derives any of their recurrences:
 | CΨ (a=1, b=1) | Linear | No quadratic fold | Comparison member |
 | CΨ² (a=1, b=2) | Quadratic | D = 1 - 4CΨ, boundary at 1/4 | Assumed α=2 member |
 | CΨ³ (a=1, b=3) | Cubic | Different fold equation | Comparison member |
-| C²Ψ (a=2, b=1) | Different quadratic | Different discriminant | Outside the stated α-family |
+| C²Ψ (a=2, b=1) | Linear | No quadratic fold | Outside the stated α-family |
 
 Purity `Tr(ρ²)` is the degree-two member of this comparison, and so it motivates
 looking at α=2. Step 6 proves that α=2 is the only member of the *assumed*
-Rényi-power recurrence family whose fold product has no explicit Ψ factor.
+Rényi-power recurrence family whose fold, read in the product CΨ, has no explicit Ψ
+factor.
 That is the full uniqueness result here. It neither selects this family from
 all scalar reductions nor derives `R=C(Ψ+R)²` from purity or Lindblad dynamics.
 
@@ -129,10 +134,10 @@ The question "why compare α=2 rather than α=3?" therefore has a modest answer:
 `Tr(ρ²)` is purity, while `Tr(ρ³)` is a different spectral moment. Which scalar
 recurrence, if any, a physical decomposition obeys is a separate open problem.
 
-The same selection sits in the typed
+Beside it stands the typed
 [`PolynomialFoundationClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs):
 the foundational polynomial `d² − 2d = 0` selects d=2 as the qubit dimension
-(the only minimum-memory dimension that supports a non-trivial palindrome),
+(the minimum dimension that supports a pair),
 and its discriminant
 [a₋₁ = 4](../../compute/RCPsiSquared.Core/Symmetry/PolynomialDiscriminantAnchorClaim.cs)
 is the dyadic-ladder mirror partner of the boundary value 1/4 = a₃ (with
@@ -175,8 +180,8 @@ The logical order matters:
 2. They do not imply a closed scalar recurrence for a residual R.
 3. The feedback recurrence `R_{n+1}=C(Ψ+R_n)²` is an additional model
    assumption. Its derivation from a subsystem decomposition remains open.
-4. Once the family `R=C_α(Ψ+R)^α` is assumed, α=2 is uniquely the member
-   whose fold product is independent of an explicit power of Ψ.
+4. Once the family `R=C_α(Ψ+R)^α` is assumed, every member has a fixed fold in
+   its own product `C_α·Ψ^(α−1)`, and α=2 is the only one whose own product is CΨ.
 5. Once its α=2 member and normalization are chosen, the discriminant is
    `1-4CΨ` and its double-root coordinate is `CΨ=1/4`.
 
@@ -196,8 +201,8 @@ The following named Bell+ channel calculations cross CΨ=1/4:
 | Z-dephasing | 0.747 | 0.2500 |
 | X-noise (bit flip) | 1.733 | 0.2500 |
 | Y-noise (bit-phase flip) | 1.733 | 0.2500 |
-| Depolarizing | 0.879 | 0.2500 |
-| Asymmetric Pauli | 0.735 | 0.2500 |
+| Depolarizing (γ/3 on each of X, Y, Z) | 0.879 | 0.2500 |
+| Asymmetric Pauli (X, Y, Z at 0.01, 0.02, 0.03) | 0.735 | 0.2500 |
 | Amplitude damping (γ=0.05) | 2.059 | 0.2500 |
 | Amplitude damping (γ=0.10) | 1.029 | 0.2500 |
 
@@ -229,5 +234,6 @@ Source: [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py)
 
 ## Typed claim
 
+- [`QuarterBoundaryUniquenessClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/QuarterBoundaryUniquenessClaim.cs): Tier 1 derived. The argument of this page inside the assumed family: the discriminant with its single fold, and α = 2 as the only order whose fold is free of Ψ in the product CΨ.
 - [`PolynomialDiscriminantAnchorClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/PolynomialDiscriminantAnchorClaim.cs): Tier 1 derived. Discriminant of `d² − 2d = 0` is exactly 4 = a₋₁ on Pi2 dyadic ladder; the boundary value 1/4 = a₃ is its mirror partner via a_n · a_{2−n} = 1.
 - [`PolynomialFoundationClaim` + `QuarterAsBilinearMaxvalClaim`](../../compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs): the polynomial trunk and its 1/4 maxval, both Tier 1 derived; sit at the foundation of the project's two-anchor structure at d = 2.

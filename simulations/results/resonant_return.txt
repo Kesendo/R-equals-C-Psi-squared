@@ -15,6 +15,9 @@ statistic-attached exposures are 2.17125 versus 2.200. No current palindrome
 timing, MI bound or optimization follows. The source opens this tracked
 output on import and is syntax-checked only during this repair.
 
+The profiles of Test 1 come from the SVD of ten ordinary observables at t = 5
+against the site rates; the heading below calls them palindrome-derived.
+
 <!-- CROSSING-HISTORICAL -->
 
 Historical record: the complete timestamped original output follows unchanged,

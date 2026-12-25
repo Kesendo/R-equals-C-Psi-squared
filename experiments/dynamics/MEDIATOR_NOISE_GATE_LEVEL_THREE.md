@@ -119,8 +119,8 @@ factor 2 too low" and thereby "inflated apparent J-modulation boost ratios"; two
 claims were retracted there (lines 97 and 98), both of them N-trends.
 
 **The mediator's noise was already measured at N=5, and it harms.**
-[GAMMA_CONTROL](../gamma/GAMMA_CONTROL.md) rows 125 to 127 hold a one-factor pair with
-only γ₂ moving, and the sentence at line 136 states the reading: 0.416 at
+[GAMMA_CONTROL](../gamma/GAMMA_CONTROL.md), in its table of the March profiles, holds a
+one-factor pair with only γ₂ moving, and the text under it states the reading: 0.416 at
 γ_M = 0.01, 0.338 at 0.05, 0.192 at 0.20, falling monotonically. Those are
 readings at the fixed time t = 5.0, not peaks, which matters here because
 Reading 4 below finds the fixed-time and peak functionals differ by a factor of
@@ -379,7 +379,7 @@ it at N=11.
 The N=5 arm runs dense through the committed primitives of
 `simulations/mediator_bridge.py`, so its conventions are the repo's own. §22
 quotes two significant figures, but the March output behind it is committed and
-carries four: `simulations/results/mediator_bridge.txt` lines 217 and 231 give
+carries four: `simulations/results/mediator_bridge.txt` lines 219 and 233 give
 MI = 0.4405 at γ_M = 0 and 0.1155 at γ_M = 0.5. The re-derivation gives
 0.440471 and 0.115494, which is agreement to every digit that file prints.
 
@@ -447,12 +447,10 @@ factor of 2.5 to 3.7, and that error is NOT a grid: the N=5 number is a
 fixed-time reading with no grid to be coarse, and Reading 4 shows the three
 differences do not decompose, so no single one of them can be named the cause.
 
-**This contradicts a live committed claim.**
-MEDIATOR_AS_QUANTUM_TRANSISTOR's falsification of its hierarchy explicitly
-exempts the gate: "The transistor properties (threshold, gate control,
-directional bias) are real; the hierarchical scaling advantage is not"
-(line 398). The measurement here says gate control by the mediator's own
-dephasing is the weaker of the two knobs at N=11.
+**This contradicts a ranking in a live document.**
+MEDIATOR_AS_QUANTUM_TRANSISTOR §3.1 names the mediator's own rate "Knob 1:
+Decoherence Rate γ_M (Primary Gate)". The measurement here says control by the
+mediator's own dephasing is the weaker of the two knobs at N=11.
 
 The scoping is narrower than it first looks, and it does not rescue the ranking.
 That document's declared object is the same five-site chain measured here: its

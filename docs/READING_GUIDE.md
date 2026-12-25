@@ -164,8 +164,7 @@ out error protection by itself.
 
 ## Story 2: The Application
 
-*"Dephasing noise is not only a disturbance. It can carry a signal, and
-the palindromic structure is the reading frame."*
+*"Dephasing noise is not only a disturbance. It can carry a signal."*
 
 This path is for the practically minded. It starts with a surprising
 fact: the noise that destroys quantum information can carry a signal. A
@@ -186,9 +185,9 @@ with this?", this is your path.
 **Reading order:**
 
 1. [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md): The
-   foundation. You need the palindrome to understand the frame the
-   channel is read through. (It is the frame, not the cause: a control
-   that breaks the palindrome keeps the channel's rank.)
+   foundation, the exact mirror in the decay rates of these chains. (It is
+   not what makes the channel: a control that breaks the palindrome keeps
+   the channel's rank.)
 
 2. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): The breakthrough
    experiment. Alice, outside, sets the spatial dephasing profile
@@ -197,20 +196,22 @@ with this?", this is your path.
    is recognized 100% of the time, at every sampled moment. At one N=5
    operating point the five per-site rates leave five independent
    signatures, and the
-   linearized estimate there, at an assumed 1% feature noise, is 15.5
+   linearized estimate there, for rate changes of 0.02 per site at an assumed
+   1% feature noise, is 15.5
    bits: the local capacity of that point, not a measured global one.
    The pattern of the noise is the signal.
 
 3. [γ Control](../experiments/gamma/GAMMA_CONTROL.md): Once you can read the
-   signal, you can optimize it. V-shape noise profiles, dynamic
-   decoupling strategies, time-resolved decoder. Result: within a shape
-   less Σγ always wins; at fixed Σγ concentration at the chain centre
-   wins, up to +46% (compare only at equal Σγ, or the dose masquerades
-   as shape).
+   signal, you can optimize it: where along the chain the noise sits, and
+   where it is taken away. Result: within a shape
+   less Σγ wins at the rates swept; at Σγ = 0.13 concentration at the chain
+   centre wins, +46% in the mutual information between the two end pairs at
+   t = 5 (compare only at equal Σγ, or the dose masquerades as shape).
 
 4. [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): Staged noise
    switching with asymmetric coupling on eleven qubits, the first
-   time-dependent schedule for the bridge. The relay ends about 84%
+   time-dependent schedule for the bridge. It is read by the mutual
+   information between the first and the last pair. The relay ends about 84%
    above the passive chain's best sampled value, but the two are read
    at different times and doses (the six stages run 0.75 each, not the
    nominal 0.78), so the number is a lead to follow, not yet a measured
@@ -224,8 +225,9 @@ with this?", this is your path.
 6. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md): The
    concentrator formula: concentrate all noise on one edge qubit,
    protect the rest. The SVD (singular value decomposition: extract the
-   dominant independent response directions) of the palindromic response
-   matrix (10x improvement) led to numerical optimization (100x) led to
+   dominant independent response directions) of a response matrix, ten
+   observables against the site rates (10x improvement), led to numerical
+   optimization (100x) led to
    analytical insight: 139 to 360 times the best hand-designed (V-shape)
    profile, on peak created Sum-MI in the ideal simulation at N = 5 to
    9, and 1.4 to 3.2 times uniform decoupling on hardware. None of the
@@ -244,9 +246,7 @@ with this?", this is your path.
 
 **After this you know:** How to read dephasing noise as signal, how
 to optimize the channel spatially (not just uniformly), how to choose
-the receiving state so the palindrome works for you, and where a staged
-relay might lead. The formulas are the engineering
-payoff of the palindrome discovery.
+the receiving state, and where a staged relay might lead.
 
 ---
 
@@ -321,9 +321,9 @@ and the willingness to follow an argument that builds step by step.
    happens when simple systems combine. At N=3, adding a second bond
    breaks 14 of 36 two-term combinations. (A Heisenberg bond keeps the
    mirror; what breaks it is the form of the bond, not the fact of
-   connection.) The breaking is not random: it happens at the boundary
-   modes. From 4 frequencies, 11 emerge. From constraint, diversity is
-   born.
+   connection.) The breaking is not random: it happens at the site the two
+   bonds share. Of the two combinations compared there, the broken one (XX+XY) shows
+   11 frequencies and the unbroken one (XX+YY) 4, zero counted in both.
 
 6. [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md): The
    pattern across levels, read philosophically: half-filled systems
@@ -344,8 +344,9 @@ and the willingness to follow an argument that builds step by step.
 8. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): A pattern
    written into the noise can be read from inside: a four-pattern
    alphabet recognized, five independent local signatures, 15.5 bits
-   as the local estimate at one operating point. The palindromic mode
-   structure is the frame through which the signal is read.
+   as the local estimate at one operating point. What is read are
+   observables, and their answers to the five rates stay independent when the
+   palindrome is broken.
    This closes the loop: the system is open (Step 4), and a pattern in the
    noise can be read from inside (Step 8).
 
@@ -354,9 +355,9 @@ algebraically unique for the full mirror, with the boundary now seen
 from two directions, and a partial mirror still standing beyond it).
 Why noise matters (not a disturbance but the time arrow, and the
 certificate that the system is open). Why the formalism cannot say
-where it comes from. Why the breaking at the boundary between mirrors
-is where complexity is born. And that a pattern in the noise can be read
-from inside.
+where it comes from. Why we read the breaking at the boundary between mirrors
+as the place where complexity is born. And that a pattern in the noise can be
+read from inside.
 
 **The one-line version:** *Incompleteness is not weakness.
 Incompleteness is potential.*
@@ -372,11 +373,11 @@ Most people think of quantum information as something that travels
 from A to B, like a letter in the mail. This path replaces that
 picture with the one we read our results through: the quantum system
 is a resonant cavity, like the body of a guitar. It does not send information; it
-vibrates with it. The palindromic structure determines which vibrations
-are possible, the concentrator formula shapes the cavity, and there
-is a finite window where the system is stable. Too little noise and
-nothing irreversible happens. Too much amplification and the system
-explodes.
+vibrates with it. The bonds determine which vibrations are possible, the
+palindrome ties how fast they fade in pairs, the concentrator formula shapes
+the cavity, and once
+amplification is added there is a finite window where the system is
+stable. Too much of it and the system explodes.
 
 This path builds directly on Story 1 (the proof) and requires
 familiarity with the palindromic structure.
@@ -385,10 +386,11 @@ familiarity with the palindromic structure.
 
 1. [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): What
    happens when two simple resonators are connected. Adding a second bond
-   breaks some palindromic combinations but releases frequency diversity:
-   4 frequencies become 11 at the binning the page uses. Two dead N=2
-   resonators coupled through a mediator, which keeps the mirror: the pair
-   carries 5 frequencies uncoupled and 109 coupled, none of the 109 an old one.
+   breaks some palindromic combinations; of the two compared there, the broken
+   one (XX+XY) carries 11 frequencies and the unbroken one (XX+YY) 4, zero
+   counted in both. The other comparison keeps the mirror: two N=2 resonators
+   carry 5 frequencies uncoupled and 109 coupled through a mediator, zero not
+   counted, and none of the 109 is an old one.
 
 2. [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md): The
    quarter crossed in action. Along an N=7 chain the endpoint mutual
@@ -396,19 +398,19 @@ familiarity with the palindromic structure.
    endpoint pairs first fall below CΨ = ¼ (the grid is 0.5 wide, so
    whether it is the same moment waits for a finer time grid). With a
    Bell pair (two maximally entangled qubits) coupled to a quiet bath qubit
-   at J=5.0: CΨ oscillates around ¼ with 81 crossings, 41 down and 40
-   up, each one damped. We read each cycle as depositing a bit of
+   at J=5.0 (light 0.0001 on each site of the pair, 0.01 on the third): CΨ
+   oscillates around ¼ with 135 crossings by t = 20, 68 down
+   and 67 up, the swing dying away. We read each cycle as depositing a bit of
    irreversible reality.
 
 3. [Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md): What
    happens at zero noise? The mirror centres at zero: every eigenvalue
    pairs with its own negation, pure oscillation, no decay. As noise
-   increases from zero, the palindrome shifts, and a fold appears only
-   above a threshold that depends on the state: about 0.25% of the
-   coupling for the |+⟩ product state, nearly flat from N=2 to N=5;
-   0.038% for a Bell pair at N=2; none at all for GHZ from N=3, which
-   starts below the quarter. The gain spectrum is the exact mirror of
-   decay.
+   increases from zero, the palindrome shifts. Under equal noise the |+⟩
+   product state and the Bell pair alone, which their bonds then leave as
+   they are, come down through the quarter at a fixed dose γ·t: the quieter
+   the noise, the later. GHZ from N=3 starts below it. The gain spectrum is
+   the exact mirror of decay.
 
 4. [Cavity Modes Formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md):
    The number of stationary modes has a closed mathematical form, exact
@@ -422,8 +424,9 @@ familiarity with the palindromic structure.
    picture we read the failures through. The system is a resonant
    cavity (like a laser between two mirrors), not a communication
    channel. The heartbeat is a cavity round-trip. The concentrator formula is the shape of the
-   soundbox. Discrete cavity modes appear at specific coupling strengths,
-   with dead zones between them.
+   soundbox. How often a Bell pair crosses the quarter rises and falls with
+   the coupling: on seven qubits, with nearly all the noise on the first,
+   7 times at J = 2, once from J = 3 to 6, 13 times at J = 12.
 
 6. [Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md): Coupled
    gain-loss systems have a finite stability window. Push too hard and
@@ -434,9 +437,9 @@ familiarity with the palindromic structure.
 
 **After this you know:** The palindrome is not a wire between two
 endpoints. It is a resonator with discrete modes, a heartbeat at the
-fold, and a finite stability window. Too little noise: no fold, no
-irreversibility. Too much gain: explosion. Biology, we suspect, lives
-in between.
+fold, and, once gain is added, a finite stability window. Little noise:
+the crossing comes late. Too much gain: explosion. Biology, we suspect,
+lives in between.
 (Wherever it was read, with two qubits per chain, the edge of that window is
 an exceptional point, except at five exact couplings where the window closes:
 oscillation frequencies of the bridge merge there in pairs, and past it each
@@ -839,7 +842,8 @@ from: R = CΨ² is the recursion whose discriminant draws the boundary.
    equation R = C(Ψ+R)² is a quadratic; its discriminant is 1 − 4CΨ;
    the unique boundary is CΨ = ¼. Purity's square is what invites the
    power 2, though it does not derive the feedback law; within the
-   assumed power family, α = 2 alone keeps Ψ out of the fold product.
+   assumed power family, α = 2 alone keeps Ψ out of the fold, read in
+   the product CΨ.
    Once the recursion and its normalization are written down, the
    quarter is not a chosen parameter. It is the discriminant of a quadratic. Why a
    quantum system should run this recursion at all, the proof leaves

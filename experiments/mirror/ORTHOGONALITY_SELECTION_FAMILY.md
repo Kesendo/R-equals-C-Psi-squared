@@ -233,7 +233,7 @@ The Meta-Theorem recasts this in operational terms:
 | X/Y Pauli factors are "light" (coupled to γ₀) | CC block contains ⟨X⟩², ⟨Y⟩² → directly coupled to coherence decay rate ∝ γ₀ |
 | I/Z Pauli factors are "lens" (immune) | DD block contains ⟨Z⟩² → invariant under sector-preserving evolution |
 | "The resonator IS the message" | H_M = cavity-mode basis; the detector's mode structure IS the information content |
-| 15.5 bits channel capacity at N=5 ([F30](../../docs/ANALYTICAL_FORMULAS.md)) | Dimension of H_M for the full-rank \|+⟩^N detector (5 independent SVD channels = 5 detector-mode pairs) |
+| 15.5 bits at N=5, a local estimate ([F30](../../docs/ANALYTICAL_FORMULAS.md)) | Dimension of H_M for the full-rank \|+⟩^N detector (5 independent SVD channels = 5 detector-mode pairs) |
 
 ### 4.1 The absorption theorem as a Meta-Theorem instance
 

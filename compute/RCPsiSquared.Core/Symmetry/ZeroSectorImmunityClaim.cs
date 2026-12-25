@@ -15,11 +15,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// blocks: where F1 (<see cref="F1PalindromeIdentity"/>) closes M = 0 for the standard truly classes,
 /// here the extreme blocks vanish for ANY 2-body H. The classical extreme can neither decohere
 /// (Z-dephasing commutes with {I,Z}) nor evolve within itself (the only w=0-preserving 2-body bond,
-/// ZZ, also commutes) nor break the palindrome on its diagonal block; the all-transverse extreme is
-/// its Π-mirror (there too only ZZ keeps the sector, and it commutes). On the diagonal any
-/// palindrome-breaking (the V-Effect) sits in the boundary sectors 0&lt;w&lt;N, the "eternal mirror
-/// within the dissipative system"; the off-diagonal blocks joining the extremes to them are not
-/// protected and can carry the break.</para>
+/// ZZ, also commutes) nor miss the mirror Π on its diagonal block; the all-transverse extreme is
+/// its Π-mirror (there too only ZZ keeps the sector, and it commutes): the "eternal mirror within the
+/// dissipative system". On the diagonal whatever M keeps sits in the boundary sectors 0&lt;w&lt;N; the
+/// off-diagonal blocks joining the extremes to them are not protected. M ≠ 0 says that this one mirror
+/// fails, not that the spectrum loses its palindrome: another mirror can carry it.</para>
 ///
 /// <para>Live witness: <c>inspect --root zeroimmune</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/ZeroSectorImmunityWitness.cs</c>) builds a random
@@ -66,8 +66,8 @@ public sealed class ZeroSectorImmunityClaim : Claim
         "the centered palindromic residual M = Π·L·Π⁻¹ + L + 2Σγ·I vanishes identically on the " +
         "{I,Z}^⊗N (XY-weight 0) and {X,Y}^⊗N (XY-weight N) Pauli-string blocks for EVERY 2-body " +
         "Hamiltonian (Heisenberg, XXZ, XY, parity-violating, even random) under uniform local Z-dephasing; " +
-        "the classical extreme can neither decohere nor break the palindrome on its diagonal block, the " +
-        "all-transverse extreme is its Π-mirror, and on the diagonal the breaking lives in the boundary " +
+        "the classical extreme can neither decohere nor miss the mirror Π on its diagonal block, the " +
+        "all-transverse extreme is its Π-mirror, and on the diagonal what M keeps sits in the boundary " +
         "sectors 0<w<N (off the diagonal it can reach the extremes; a single-site Z field breaks both) " +
         "(Tier 1 derived; live witness: inspect --root zeroimmune).";
 
@@ -102,8 +102,8 @@ public sealed class ZeroSectorImmunityClaim : Claim
                          "Π carries back to supply the palindrome shift on w=0.");
             yield return new InspectableNode("live witness",
                 summary: "ZeroSectorImmunityWitness (inspect --root zeroimmune): a random parity-violating 2-body H " +
-                         "gives ‖M|(w=0)‖ ≈ 0 and ‖M|(w=N)‖ ≈ 0 while ‖M‖ > 0 (non-trivial); on the diagonal the " +
-                         "palindrome-breaking (V-Effect) is confined to 0<w<N (V_EFFECT_BOUNDARY_LOCALIZATION).");
+                         "gives ‖M|(w=0)‖ ≈ 0 and ‖M|(w=N)‖ ≈ 0 while ‖M‖ > 0 (non-trivial); on the diagonal " +
+                         "what M keeps is confined to 0<w<N (V_EFFECT_BOUNDARY_LOCALIZATION).");
         }
     }
 }

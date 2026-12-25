@@ -44,7 +44,8 @@ attractor, a physical interval, or a trajectory law.
 
 2. [Uniqueness Proof](UNIQUENESS_PROOF.md) - The chosen recurrence has its
    double root at CΨ=¼. Within the assumed power family, α=2 alone removes
-   the explicit Ψ factor; physical derivation of the recurrence remains open.
+   the explicit Ψ factor from the fold, read in the product CΨ; physical
+   derivation of the recurrence remains open.
 
 3. [CΨ Dynamics Boundary](PROOF_MONOTONICITY_CPSI.md) - exact decreasing
    Bell+ formulas for named channels, exact local-Markov counterexamples to the universal package,

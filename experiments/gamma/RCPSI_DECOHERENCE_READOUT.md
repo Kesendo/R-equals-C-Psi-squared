@@ -101,8 +101,9 @@ Z-dephasing) shows the same: `C_|1⟩(γ) = R/sin²(Jt)` strictly monotone, hidd
 ## Relation to GAMMA_AS_SIGNAL (a different readout)
 
 [`GAMMA_AS_SIGNAL.md`](GAMMA_AS_SIGNAL.md) is the flagship "decoherence is signal" result, but a *different*
-readout: it recovers the **spatial γ-profile** (the per-site γ vector) from a full observable set
-(purities + pair CΨ + MI) via the palindrome-full-rank Jacobian / SVD channel (15.5 bits). This note is the
+readout: it reads the **spatial γ-profile** (one rate per site). Twenty-five observables
+(site purities, pair CΨ, ⟨Z⟩ and ⟨X⟩) answer small changes of the five rates independently at one operating point
+(15.5 bits as a local estimate), and four whole profiles are told apart. This note is the
 **scalar dual**: a single γ, read from one outcome's Born deviation `C = R/Ψ²`, tied directly to the
 generalized Born rule rather than to the γ-Jacobian. The two are complementary faces of the same principle:
 the chain reads its own environment from the inside.

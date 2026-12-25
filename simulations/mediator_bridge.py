@@ -254,9 +254,9 @@ def make_initial_state(name='bell_A_0M_pp_B'):
 
 
 def evolve_rho(L, rho0, t):
-    """Evolve density matrix to time t using matrix exponential."""
+    """Evolve density matrix to time t (or, with L already exp(L dt), one step: t = None)."""
     rho0_vec = rho0.flatten()
-    rho_t_vec = expm(L * t) @ rho0_vec
+    rho_t_vec = (L if t is None else expm(L * t)) @ rho0_vec
     rho_t = rho_t_vec.reshape(d, d)
     return (rho_t + rho_t.conj().T) / 2
 
@@ -413,7 +413,7 @@ def run_test_2(L, Sg, H):
     log("=" * 70)
     log()
 
-    t_points = np.linspace(0, 30, 60)
+    t_points = np.linspace(0, 30, 3001); step = expm(L * t_points[1])
 
     initial_states = {
         'Bell_A|0>M|++>B': 'bell_A_0M_pp_B',
@@ -443,7 +443,7 @@ def run_test_2(L, Sg, H):
             if t == 0:
                 rho_t = rho0.copy()
             else:
-                rho_t = evolve_rho(L, rho0, t)
+                rho_t = evolve_rho(step, rho_t, None)
 
             # Reduced states
             rho_15 = ptrace_keep(rho_t, N, [0, 4])   # edge pair
@@ -484,7 +484,7 @@ def run_test_2(L, Sg, H):
         log(f"  CPsi_24 max: {max_cp24:.6f} {'(> 1/4!)' if cross_24 else '(< 1/4)'}")
         log(f"  Conc_15 max: {max_c15:.6f}")
         log(f"  Conc_24 max: {max_c24:.6f}")
-        log(f"  MI(A:B) max: {max_mi:.6f}")
+        log(f"  MI(A:B) max: {max_mi:.6f}" + (f" at t = {t_points[np.argmax(mi_ab)]:.2f}" if max_mi > 1e-6 else ""))
 
         if cross_15 or cross_24:
             log(f"  *** CROSS-PAIR CPsi EXCEEDS 1/4 ***")
@@ -500,7 +500,7 @@ def run_test_2(L, Sg, H):
         log(f"  {'t':>6}  {'CPsi15':>8}  {'CPsi24':>8}  {'C15':>8}  "
             f"{'C24':>8}  {'MI':>8}  {'th15':>6}  {'th24':>6}")
         log(f"  {'-'*65}")
-        for idx in range(0, len(t_points), 6):
+        for idx in range(0, 3000, 300):
             t = t_points[idx]
             log(f"  {t:>6.1f}  {cpsi_15[idx]:>8.4f}  {cpsi_24[idx]:>8.4f}  "
                 f"{conc_15[idx]:>8.4f}  {conc_24[idx]:>8.4f}  "
@@ -534,7 +534,7 @@ def run_test_2(L, Sg, H):
             if t == 0:
                 rho_t = rho0.copy()
             else:
-                rho_t = evolve_rho(L, rho0, t)
+                rho_t = evolve_rho(step, rho_t, None)
             rho_5 = ptrace_keep(rho_t, N, [4])  # qubit 4 (far end)
             F = np.real(psi_in.conj() @ rho_5 @ psi_in)
             fids.append(F)
@@ -672,7 +672,7 @@ def run_test_4(L, H, gamma=0.05):
 
 
 # ============================================================
-# TEST 5: DECODER
+# TEST 5: DECODER (how the measured populations answer the bond J_AM)
 # ============================================================
 def run_test_5(L, Sg, gamma=0.05):
     log("=" * 70)
@@ -723,69 +723,6 @@ def run_test_5(L, Sg, gamma=0.05):
 
         log(f"  {sname:>20}  {fisher:>12.4f}  {sensitivity:>12.4f}")
 
-    log()
-
-    # Response matrix for per-site gamma
-    log("--- Response matrix: sensitivity to per-site gamma ---")
-    log()
-
-    evals_ref, R_ref = np.linalg.eig(L)
-    gammas_ref = [gamma] * N
-
-    rho0 = make_initial_state('bell_A_0M_pp_B')
-    rho0_vec = rho0.flatten()
-    R_inv_ref = np.linalg.inv(R_ref)
-    coeffs_ref = R_inv_ref @ rho0_vec
-
-    # Build palindromic pairs
-    b_err, b_np, b_Sg = best_palindrome(evals_ref, Sg, tol=1e-6)
-    pairs = []
-    used = set()
-    for k in range(d2):
-        if k in used: continue
-        target = -(evals_ref[k] + 2 * b_Sg)
-        dists = np.abs(evals_ref - target)
-        for u in used: dists[u] = 1e30
-        j = np.argmin(dists)
-        if dists[j] < 1e-4:
-            pairs.append((k, j))
-            used.add(k); used.add(j)
-
-    n_pairs = len(pairs)
-    log(f"Palindromic pairs for response matrix: {n_pairs}")
-
-    if n_pairs > 0:
-        dg = 1e-4
-        response = np.zeros((n_pairs, N))
-
-        for site in range(N):
-            gammas_p = list(gammas_ref)
-            gammas_p[site] += dg
-            L_ps, _, _ = build_mediator_system(gammas=gammas_p)
-            evals_ps, R_ps = np.linalg.eig(L_ps)
-            R_inv_ps = np.linalg.inv(R_ps)
-            coeffs_ps = R_inv_ps @ rho0_vec
-
-            for pi, (k, j) in enumerate(pairs):
-                amp_ref = abs(coeffs_ref[k]) + (abs(coeffs_ref[j]) if j != k else 0)
-                dk = np.argmin(np.abs(evals_ps - evals_ref[k]))
-                amp_pert = abs(coeffs_ps[dk])
-                if j != k:
-                    dj = np.argmin(np.abs(evals_ps - evals_ref[j]))
-                    amp_pert += abs(coeffs_ps[dj])
-                response[pi, site] = (amp_pert - amp_ref) / dg
-
-        U, sv, Vt = np.linalg.svd(response, full_matrices=False)
-        n_indep = int(np.sum(sv > 1e-6 * sv[0])) if len(sv) > 0 else 0
-
-        log(f"Response matrix: {n_pairs} pairs x {N} sites")
-        log(f"SVD singular values: {', '.join(f'{s:.4f}' for s in sv[:min(N+2, len(sv))])}")
-        log(f"Independent noise directions: {n_indep}/{N}")
-
-        if n_indep == N:
-            log("FULL RANK: All per-site gammas readable through the bridge.")
-        else:
-            log(f"RANK DEFICIENT: Only {n_indep}/{N} gamma parameters visible.")
     log()
 
 
@@ -894,9 +831,9 @@ if __name__ == "__main__":
     log("Test 2: Cross-pair information flow (CPsi, concurrence, MI, QST)")
     log("Test 3: Three conditions (coupling asymmetry, mediator noise)")
     log("Test 4: Standing wave (correlators across bridge)")
-    log("Test 5: Decoder (Fisher info, response matrix)")
+    log("Test 5: Decoder (Fisher info for the bond J_AM)")
     log("Test 6: Robustness (direct leakage tolerance)")
     log()
     log(f"Total runtime: {time.time() - t0:.1f}s")
-    log(f"Results: {OUT_PATH}")
+    log("Results: simulations/results/mediator_bridge.txt")
     _outf.close()

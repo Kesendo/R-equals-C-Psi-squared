@@ -1,5 +1,5 @@
 Noise Fingerprint Analysis
-Started: 2026-03-20 16:40:06
+Started: 2026-12-24 19:47:43
 
 ======================================================================
 TEST 1: THE AXIS FINGERPRINT (N=3, gamma=0.05)
@@ -87,16 +87,16 @@ TEST 3: STRENGTH FINGERPRINT (N=4)
 ======================================================================
 
 --- Uniform: gamma = [0.05, 0.05, 0.05, 0.05], Sg = 0.2000 ---
-Palindrome: 256/256 paired, max err = 7.37e-14
+Palindrome: 256/256 paired, max err = 5.87e-14
 Center Sg = 0.2000 (exact)
 
-Rate distribution: min=0.000000, Q1=0.2000, median=0.2000, Q3=0.2000, max=0.400000
+Rate distribution: min=-0.000000, Q1=0.2000, median=0.2000, Q3=0.2000, max=0.400000
 Bandwidth: 0.300000
 Steady states: 5
 Distinct rate levels: 21
 
 --- Gradient: gamma = [0.02, 0.04, 0.06, 0.08], Sg = 0.2000 ---
-Palindrome: 256/256 paired, max err = 7.05e-14
+Palindrome: 256/256 paired, max err = 6.22e-14
 Center Sg = 0.2000 (exact)
 
 Rate distribution: min=-0.000000, Q1=0.2000, median=0.2000, Q3=0.2000, max=0.400000
@@ -105,16 +105,16 @@ Steady states: 5
 Distinct rate levels: 25
 
 --- Random: gamma = [0.03, 0.07, 0.01, 0.09], Sg = 0.2000 ---
-Palindrome: 256/256 paired, max err = 8.13e-14
+Palindrome: 256/256 paired, max err = 6.84e-14
 Center Sg = 0.2000 (exact)
 
-Rate distribution: min=-0.000000, Q1=0.2000, median=0.2000, Q3=0.2000, max=0.400000
+Rate distribution: min=0.000000, Q1=0.2000, median=0.2000, Q3=0.2000, max=0.400000
 Bandwidth: 0.314140
 Steady states: 5
 Distinct rate levels: 33
 
 --- One-hot: gamma = [0.001, 0.001, 0.001, 0.1], Sg = 0.1030 ---
-Palindrome: 256/256 paired, max err = 7.73e-14
+Palindrome: 256/256 paired, max err = 4.81e-14
 Center Sg = 0.1030 (exact)
 
 Rate distribution: min=-0.000000, Q1=0.1030, median=0.1030, Q3=0.1030, max=0.206000
@@ -127,27 +127,27 @@ Fastest-decaying modes: do they localize on the hot qubit (site 3)?
 
  Mode        Rate               Site weights (0,1,2,3)
 -------------------------------------------------------
-  222    0.206000    0.250   0.250   0.250   0.250
+  221    0.206000    0.250   0.250   0.250   0.250
   254    0.206000    0.250   0.250   0.250   0.250
   253    0.206000    0.250   0.250   0.250   0.250
+  222    0.206000    0.250   0.250   0.250   0.250
   223    0.206000    0.250   0.250   0.250   0.250
-  221    0.206000    0.250   0.250   0.250   0.250
-   40    0.189523    0.309   0.191   0.191   0.309
-    6    0.189523    0.309   0.191   0.191   0.309
+   76    0.189523    0.309   0.191   0.191   0.309
   248    0.189523    0.309   0.191   0.191   0.309
-   81    0.189523    0.309   0.191   0.191   0.309
-  207    0.167087    0.355   0.145   0.146   0.355
+    6    0.189523    0.309   0.191   0.191   0.309
+   35    0.189523    0.309   0.191   0.191   0.309
+  212    0.167087    0.355   0.145   0.146   0.355
 
 Slowest non-steady modes:
  Mode        Rate               Site weights (0,1,2,3)
 -------------------------------------------------------
+    7    0.016477    0.073   0.427   0.427   0.073
+   18    0.016477    0.073   0.427   0.427   0.073
+    4    0.016477    0.073   0.427   0.427   0.073
    93    0.016477    0.073   0.427   0.427   0.073
-   13    0.016477    0.073   0.427   0.427   0.073
-    8    0.016477    0.073   0.427   0.427   0.073
-    5    0.016477    0.073   0.427   0.427   0.073
-  209    0.038913    0.107   0.394   0.393   0.106
+  216    0.038913    0.107   0.394   0.393   0.106
 
-[Test 3 completed in 0.8s]
+[Test 3 completed in 0.2s]
 
 ======================================================================
 TEST 4: WHAT THE NOISE TAKES (N=3, gamma=0.05)
@@ -280,7 +280,7 @@ Steady states: 1
 If error grows linearly with epsilon from the start, the break
 is immediate (no threshold). If there is a plateau, a threshold exists.
 
-[Test 2 completed in 0.0s]
+[Test 2 completed in 0.1s]
 
 ======================================================================
 TEST 5: NOISE AS COMMUNICATION CHANNEL (N=3)
@@ -288,10 +288,10 @@ TEST 5: NOISE AS COMMUNICATION CHANNEL (N=3)
 
 Step 1: How many independent spectral parameters?
 
-Sensitivity to per-site gamma perturbation:
-  Site 0: 60/64 eigenvalues affected, max d(lam)/d(gamma) = 1200000.0000
-  Site 1: 60/64 eigenvalues affected, max d(lam)/d(gamma) = 1199777.7424
-  Site 2: 60/64 eigenvalues affected, max d(lam)/d(gamma) = 1199777.7424
+Sensitivity of the decay rates to per-site gamma perturbation:
+  Site 0: 60/64 rates affected, max d(rate)/d(gamma) = 2.0000
+  Site 1: 56/64 rates affected, max d(rate)/d(gamma) = 2.0000
+  Site 2: 60/64 rates affected, max d(rate)/d(gamma) = 2.0000
 
 Step 2: Are different axes spectrally distinguishable?
 
@@ -304,19 +304,20 @@ Step 3: Invertibility of the noise-to-spectrum map
 Monotonic eigenvalues (uniform gamma): 64/64
 All eigenvalues monotonic in gamma -> mapping is invertible.
 
-Step 4: Fisher information d(spectrum)/d(gamma)
+Step 4: Fisher information d(rates)/d(gamma), one gamma for all sites
 
-Fisher information F(gamma) at gamma=0.05: 1167720040597862.0000
-Mean |d lam/d gamma|: 2374667.4465
-Max  |d lam/d gamma|: 12000000.0000
+Fisher information F(gamma) at gamma=0.05: 679.1482
+Mean |d rate/d gamma|: 3.0000
+Max  |d rate/d gamma|: 6.0000
 
 Step 5: Non-uniform gamma parameter counting
 
 Jacobian SVD: 2 independent directions out of 3 gammas
 Singular values: 15.3604, 2.0185, 0.0000
 
-RESULT: Only 2/3 gamma parameters are spectrally visible.
-Some noise information is lost in the translation to eigenvalues.
+RESULT: around equal rates the decay rates answer 2 of 3 per-site
+gammas independently. Turned end to end the chain has the same rates, so a
+site and its mirror seat move them alike.
 
 [Test 5 completed in 0.0s]
 
@@ -345,9 +346,9 @@ Test 2: Two-Axis Limit
   The two-axis limit is the maximum contact with the outside.
 
 Test 5: Channel Capacity
-  The noise-to-spectrum mapping encodes per-site gamma information.
-  All N per-site gammas are independently visible in the spectrum.
-  The palindromic spectrum is a complete noise fingerprint.
+  Around equal rates the spectrum answers 2 of 3 per-site gammas:
+  it cannot tell a site from its mirror seat. Observables can, see
+  channel_capacity.py and GAMMA_AS_SIGNAL.md.
 
-Total runtime: 0.9s
-Results: D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\noise_fingerprint.txt
+Total runtime: 0.4s
+Results: simulations/results/noise_fingerprint.txt

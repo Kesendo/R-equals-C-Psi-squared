@@ -33,10 +33,10 @@ waves that the old one could not.
 That is the V-Effect.
 
 A chain of 2 qubits has 1 bond. One bond, 2 oscillation modes, a
-simple voice that fades quickly. A chain of 5 qubits has 4 bonds.
-Four bonds, 112 oscillation modes, a rich voice that sustains itself.
-The 109 new frequencies (112 here, where every |Im λ| above 10⁻⁶ counts; the census stops at 0.01) are not created
-by connecting two small instruments. They are the natural resonances of a larger instrument
+simple voice. A chain of 5 qubits has 4 bonds.
+Four bonds, 112 oscillation modes, a rich voice.
+The 109 new frequencies (112 here, where every |Im λ| above 10⁻⁶ counts; the census stops at 0.01) belong
+to neither of two small instruments. They are the natural resonances of a larger instrument
 whose geometry, the pattern of bonds, allows a richer set of
 standing waves.
 
@@ -301,16 +301,18 @@ the bonds connect) matters more than the bond count.
 
 ## The V-Effect, re-read
 
-The old V-Effect narrative: "two dead resonators are coupled through a
-mediator and become one living system with 109 new frequencies."
+The resonator telling: "two resonators are coupled through a mediator, and
+the whole has 109 frequencies that neither has alone."
 
-The cavity narrative: "an instrument with 1 bond and 2 modes is replaced
-by an instrument with 4 bonds and 112 modes. The 109 new frequencies
-are not caused by coupling. They are the standing waves of a different
-geometry. The frequencies were always possible; the old instrument was
+The cavity telling: "an instrument with 1 bond and 2 modes is replaced
+by an instrument with 4 bonds and 112 modes. The new frequencies
+are the standing waves of a different geometry; the old instrument was
 too simple to support them."
 
-The V-Effect is not coupling. It is metamorphosis.
+Both tell of the same two bonds at the mediator: without them the five sites
+carry 5 frequencies, with them 109
+([V-Effect](../mirror/V_EFFECT_PALINDROME.md)). We read that as
+metamorphosis, another instrument and not two old ones side by side.
 
 ---
 

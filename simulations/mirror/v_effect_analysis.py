@@ -1,21 +1,24 @@
 """
 The V-Effect: What Emerges from Broken Palindromic Symmetry?
 =============================================================
-Section 1: Anatomy of the break (14 broken cases at N=3)
-Section 2: Structure in the error (gamma^2 scaling, spectral fingerprint)
+Section 1: Anatomy of the break (14 broken cases at N=3; where the two bonds meet)
+Section 2: Structure in the error (its order in gamma, spectral fingerprint)
 Section 3: New symmetries after the break
 Section 4: The bifurcation point (alpha sweep)
 Section 5: Broken vs unbroken comparison
-Section 6: The rank threshold (N=2 Choi rank vs N=3 breakability)
+Section 6: Does the N=2 Choi rank tell what breaks at N=3?
 
 Script: simulations/mirror/v_effect_analysis.py
 Output: simulations/results/v_effect_analysis.txt
 """
+import os
 import numpy as np
 from itertools import product as iproduct
 from datetime import datetime
+from scipy.optimize import linear_sum_assignment
 
-OUT = r"D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\v_effect_analysis.txt"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                   "results", "v_effect_analysis.txt")
 f = open(OUT, "w", buffering=1)
 
 
@@ -309,8 +312,8 @@ for combo in all_combos:
     else:
         palindromic_combos.append(combo)
 
-log(f"  Broken at N=3: {len(broken_combos)}/36")
-log(f"  Palindromic at N=3: {len(palindromic_combos)}/36")
+log(f"  The one per-site Pi fails at N=3: {len(broken_combos)}/36")
+log(f"  It holds at N=3: {len(palindromic_combos)}/36")
 
 
 # ################################################################
@@ -331,6 +334,62 @@ for combo in sorted(broken_combos):
     orphaned = num3 - d['n_well_paired']
     log(f"  {combo:>10}  {d['pi_err']:>10.4e}  {d['n_well_paired']:>12}/{num3}  "
         f"{orphaned:>9}  {np.max(pe):>13.4e}  {np.mean(pe):>13.4e}")
+
+# How many frequencies each combination has, beside whether its spectrum pairs
+
+
+def n_freq(combo, decimals):
+    return len(np.unique(np.round(np.abs(combo_data[combo]['evals'].imag), decimals)))
+
+
+pairs = [c for c in all_combos if combo_data[c]['n_well_paired'] == num3]
+unpaired = [c for c in all_combos if c not in pairs]
+log("\n  Distinct |frequencies| of all 36, at four / six decimals, zero counted:")
+for title, group in (("the spectrum does not pair", unpaired), ("the spectrum pairs", pairs)):
+    log(f"    {title} ({len(group)}):")
+    for k in range(0, len(group), 5):
+        log("      " + "   ".join(f"{c} {n_freq(c, 4):>2} / {n_freq(c, 6):>2}" for c in group[k:k + 5]))
+more = [c for c in pairs if all(n_freq(c, x) > n_freq('XX+XY', x) for x in (4, 6))]
+log(f"    {len(more)} of the {len(pairs)} whose spectrum pairs have more than XX+XY, whose spectrum does not: " + ", ".join(more))
+
+# Which mode is farthest from a partner where the spectrum does not pair
+farthest = [(np.argmax(combo_data[c]['pair_errors']), combo_data[c]) for c in unpaired]
+steady = [d['pair_errors'][k] for k, d in farthest if abs(d['evals'][k].real) < 1e-8]
+log(f"\n  In {len(steady)} of the {len(unpaired)} whose spectrum does not pair a steady state is farthest from a partner;"
+    f" it misses by {min(steady):.3f} to {max(steady):.3f}.")
+
+# The two ends of the spectrum: modes that stand still, and modes that fade at the full rate without turning
+ends = {c: tuple(int(np.sum(np.abs(combo_data[c]['evals'] + x) < 1e-8)) for x in (0, 2 * Sg3)) for c in all_combos}
+log("\n  Modes at rate 0 / at rate 2*Sg, neither turning:")
+for title, group in (("the spectrum does not pair", unpaired), ("the spectrum pairs", pairs)):
+    kinds = sorted({ends[c] for c in group})
+    log(f"    {title} ({len(group)}): " + ", ".join(f"{a} / {b} x {sum(ends[c] == (a, b) for c in group)}" for a, b in kinds))
+
+# Where the two bonds meet. The mirror of one bond wears a lit letter at each of its two sites: a product A B of letters
+# in the XY plane that commutes with the bond (whole numbers, compared exactly). On the chain (0,1), (1,2) the middle site
+# is the second of one bond and the first of the next.
+LETTERS = {'X': sx, 'X+Y': sx + sy, 'Y': sy, 'X-Y': sx - sy}
+
+
+def bond_mirrors(combo):
+    h = build_H_combo_Nsite(2, [(0, 1)], combo)
+    products = {(a, b): np.kron(LETTERS[a], LETTERS[b]) for a in LETTERS for b in LETTERS}
+    return [ab for ab, U in products.items() if not (U @ h - h @ U).any()]
+
+
+worn = {c: bond_mirrors(c) for c in all_combos}
+serves = [c for c in all_combos if {a for a, _ in worn[c]} & {b for _, b in worn[c]}]
+log("\n  The lit letters that the mirror of one bond can wear, first site | second site, where the spectrum does not pair:")
+for k in range(0, len(unpaired), 3):
+    log("      " + "   ".join(f"{c}: " + ", ".join(f"{a} | {b}" for a, b in worn[c]) for c in unpaired[k:k + 3]))
+log(f"  Some letter can stand in both places, so that it serves the middle site, in {len(serves)} of the 36;"
+    f" {'these are the ones whose spectrum pairs' if serves == pairs else 'NOT the ones whose spectrum pairs'}.")
+turned = {}
+for combo in all_combos:
+    H_t = build_H_combo_Nsite(N3, [(0, 1), (2, 1)], combo)
+    turned[combo] = np.max(check_eigenvalue_pairing(np.linalg.eigvals(build_L_vec(H_t, gamma, N3)), Sg3)[0])
+log("  With the second bond turned round, (0,1) and (2,1), the middle site is the second of both: the spectrum does not pair")
+log(f"  in {sum(e > 1e-6 for e in turned.values())} of the 36, largest miss {max(turned.values()):.1e}.")
 
 # Detailed anatomy for one case (XX+XY)
 ref_combo = broken_combos[0] if broken_combos else None
@@ -359,6 +418,21 @@ if ref_combo:
         log(f"    Paired decay rates: min={np.min(paired_rates):.4f}, "
             f"max={np.max(paired_rates):.4f}, mean={np.mean(paired_rates):.4f}")
     log(f"    Center of palindrome: Sg = {Sg3:.4f}")
+
+    log(f"\n    Level by level (decay rate in units of gamma, distance to the nearest partner):")
+    level = np.round(-np.real(evals) / gamma, 1) + 0.0
+    for r in np.unique(level):
+        m = level == r
+        log(f"      rate {r:.1f}: {m.sum():>2} modes, {pe[m].min():.1e} to {pe[m].max():.1e}, {(pe[m] < 1e-6).sum()} of them exact")
+    exact = np.abs(evals[:, None] + evals[None, :] + 2 * Sg3) < 1e-6
+    own = int(exact[linear_sum_assignment(~exact)].sum())
+    log(f"    Modes with an exact partner: {(pe < 1e-6).sum()} counted by nearest partner, {own} when no partner serves two.")
+    near = np.abs(evals[:, None] + evals[None, :] + 2 * Sg3) < 0.02 * 2 * Sg3
+    own = int(near[linear_sum_assignment(~near)].sum())
+    log(f"    Modes with a partner within 2% of the sum: {(pe < 0.02 * 2 * Sg3).sum()} by nearest partner, {own} when no partner serves two.")
+    miss, many = np.unique(np.round(100 * pe[orphan_mask] / (2 * Sg3), 2), return_counts=True)
+    log(f"    The {orphan_mask.sum()} orphans miss the palindromic sum, each with its nearest partner, by (in % of it, x modes):")
+    log("      " + ", ".join(f"{v:.2f} x {n}" for v, n in zip(miss, many)))
 
 
 # ################################################################
@@ -392,12 +466,27 @@ for combo in sorted(broken_combos)[:8]:  # First 8 for brevity
     log(f"  {combo:>10}  {errs[0]:>10.2e}  {errs[1]:>10.2e}  {errs[2]:>10.2e}  "
         f"{coeffs[0]:>13.2f}  {coeffs[1]:>13.2f}  {coeffs[2]:>13.2f}  {slope:>9.3f}")
 
-log(f"\n  The FULL-SPECTRUM max pairing error is LINEAR in gamma (fitted exponent ~1):")
-log(f"  it is dominated by the extreme modes, whose actual rate misses the mirror")
-log(f"  target 2*Sg by O(gamma) (e.g. XX+XY: fastest rate 4g vs 2*Sg = 6g, err = 2g).")
-log(f"  The gamma^2 law with CONSTANT coefficient (~1.31 g^2 for XX+XY) holds for the")
-log(f"  INTERIOR (nonzero, non-extreme) modes; that metric lives in")
-log(f"  simulations/mirror/non_heisenberg_deep.py Section 6 (see NON_HEISENBERG_PALINDROME.md).")
+
+
+def misses(combo, g):
+    """Fastest rate, largest miss of a steady state, largest miss of a mode that decays, at light g."""
+    ev = np.linalg.eigvals(build_L_vec(build_H_combo_Nsite(N3, bonds3, combo), g, N3))
+    miss, _, _ = check_eigenvalue_pairing(ev, N3 * g)
+    still = -ev.real < 1e-8
+    return np.max(-ev.real), np.max(miss[still]), np.max(miss[~still])
+
+
+log(f"\n  The largest miss over the full spectrum is that of the steady states, which would need")
+log(f"  a partner at 2*Sg = 6g. In weak light it is LINEAR in gamma (fitted exponent ~1). The modes")
+log(f"  that decay, for {ref_combo} (this second metric is the one of simulations/mirror/non_heisenberg_deep.py,")
+log(f"  Section 6, see NON_HEISENBERG_PALINDROME.md):")
+log(f"  {'g':>7}  {'fastest rate/g':>15}  {'steady states/g':>16}  {'decaying modes/g^2':>19}")
+for g in (0.001, 0.01, 0.05, 0.2, 0.5):
+    fast, still, moving = misses(ref_combo, g)
+    log(f"  {g:>7.3f}  {fast / g:>15.4f}  {still / g:>16.4f}  {moving / g ** 2:>19.4f}")
+order = [np.log(misses(c, 0.01)[2] / misses(c, 0.001)[2]) / np.log(10) for c in unpaired]
+log(f"  In {sum(x > 1.9 for x in order)} of the {len(unpaired)} whose spectrum does not pair the decaying modes miss in second order,"
+    f" in {sum(x < 1.1 for x in order)} in first order.")
 
 # 2b. Error spectrum: per-pair errors vs decay rate
 log(f"\n  2b. Error spectrum for {ref_combo} (per-pair error vs decay rate):")
@@ -462,10 +551,10 @@ if ref_combo:
     bins = np.linspace(np.min(sums_arr) - 0.05, np.max(sums_arr) + 0.05, 100)
     hist, bin_edges = np.histogram(sums_arr, bins=bins)
     top_bins = np.argsort(hist)[-5:]
-    log(f"      Top 5 sum clusters:")
+    log(f"      Top 5 sum clusters (one bin of the histogram each):")
     for b in sorted(top_bins, key=lambda x: -hist[x]):
-        center = (bin_edges[b] + bin_edges[b + 1]) / 2
-        log(f"        sum ~ {center:+.4f}: {hist[b]} pairs")
+        inside = sums_arr[(sums_arr >= bin_edges[b]) & (sums_arr <= bin_edges[b + 1])]
+        log(f"        {hist[b]} pairs, sums from {inside.min():+.6f} to {inside.max():+.6f}")
 
     # 3c. Partial palindrome: which blocks of L are still palindromic?
     log(f"\n  3c. Partial palindrome analysis:")
@@ -485,6 +574,11 @@ if ref_combo:
             norm_cross = np.linalg.norm(E_cross)
             if norm_cross > 1e-10:
                 log(f"      w={w1} <-> w={w2} block: ||E|| = {norm_cross:.6e}")
+
+    # E is what one fixed Pi leaves over. It does not say whether the spectrum pairs.
+    twins = [c for c in all_combos if c != ref_combo and np.max(np.abs(combo_data[c]['E'] - E)) < 1e-12]
+    log(f"      The same E, entry by entry: " + ", ".join(f"{c} ({'pairs' if c in pairs else 'does not pair'})" for c in twins))
+    log(f"      E is not zero in {sum(np.max(np.abs(combo_data[c]['E'])) > 1e-10 for c in pairs)} of the {len(pairs)} whose spectrum pairs.")
 
 
 # ################################################################
@@ -534,14 +628,19 @@ for combo in test_combos:
     first_break = np.argmax(errs > 1e-8)
     if errs[first_break] > 1e-8:
         alpha_c = alphas[first_break]
-        log(f"\n    First break at alpha ~ {alpha_c:.3f}")
+        log(f"\n    First step of this grid with an error above 1e-8: alpha = {alpha_c:.2f}")
     else:
         log(f"\n    No break detected (palindrome holds for all alpha)")
 
-    # Is onset sharp or smooth?
-    if first_break > 0 and first_break < len(alphas) - 1:
-        slope = (errs[first_break] - errs[first_break - 1]) / (alphas[1] - alphas[0])
-        log(f"    Onset slope: {slope:.4e} (smooth)" if slope < 1 else f"    Onset slope: {slope:.4e} (sharp)")
+# Where the second bond is as weak as the light, between the steps of the grid above
+log(f"\n  {test_combos[0]}, second bond about as strong as the light (gamma = {gamma}):")
+log(f"    {'alpha':>7}  {'Max pair err':>13}  {'Well-paired':>12}  {'Orphaned':>9}")
+for alpha in (0.001, 0.005, 0.01, 0.02, 0.024, 0.025, 0.026, 0.04, 0.049, 0.05, 0.051, 0.06, 0.08):
+    H_a = build_H_combo_Nsite_weighted(N3, bonds3, test_combos[0], [1.0, alpha])
+    pe_a, _, n_wp = check_eigenvalue_pairing(np.linalg.eigvals(build_L_vec(H_a, gamma, N3)), Sg3)
+    log(f"    {alpha:>7.3f}  {np.max(pe_a):>13.4e}  {n_wp:>12}/{num3}  {num3 - n_wp:>9}")
+log("    At alpha = gamma modes that only decay meet in pairs, near the rates 2 gamma and 4 gamma, and begin to")
+log("    oscillate; there the error has a sharp peak. A much lower one stands at alpha = gamma/2.")
 
 # 4b. Check for new pairings at alpha=1
 log(f"\n  4b. New pairings at alpha=1 (V-effect test):")
@@ -557,7 +656,7 @@ for combo in test_combos[:2]:
         continue
 
     orphan_evals = evals[orphan_mask]
-    log(f"\n    {combo}: {len(orphan_evals)} orphan eigenvalues")
+    log(f"\n    {combo}: {len(orphan_evals)} eigenvalues without a partner within 1e-4")
 
     # Do orphans pair among themselves?
     n_orph = len(orphan_evals)
@@ -574,14 +673,16 @@ for combo in test_combos[:2]:
         bins = np.linspace(np.min(sums_r) - 0.02, np.max(sums_r) + 0.02, 40)
         hist, edges = np.histogram(sums_r, bins=bins)
         top_idx = np.argmax(hist)
-        top_sum = (edges[top_idx] + edges[top_idx + 1]) / 2
-        log(f"    Most common orphan pair sum: {top_sum:.4f} ({hist[top_idx]} pairs)")
+        inside = sums_r[(sums_r >= edges[top_idx]) & (sums_r <= edges[top_idx + 1])]
+        top_sum = np.mean(inside)
+        log(f"    Fullest bin of orphan pair sums: {hist[top_idx]} pairs, from {inside.min():.6f} to {inside.max():.6f}")
         log(f"    Standard palindromic sum: {-2*Sg3:.4f}")
         if abs(top_sum - (-2 * Sg3)) > 0.05:
             log(f"    ** NEW PAIRING CONSTANT: orphans pair at sum = {top_sum:.4f}, not {-2*Sg3:.4f} **")
             log(f"    ** V-EFFECT DETECTED: one symmetry has split into (at least) two **")
         else:
-            log(f"    Orphans still cluster near the palindromic sum.")
+            log(f"    No other pairing constant. That the sums gather here is no sign of a pairing: over all pairs")
+            log(f"    of modes the mean sum is {np.mean(np.add.outer(evals, evals).real):.4f}, the trace sees to it for every H.")
 
 
 # ################################################################
@@ -614,7 +715,7 @@ for label, combo in [("BROKEN", combo_broken), ("UNBROKEN", combo_unbroken)]:
     unique_rates = len(np.unique(np.round(rates, 4)))
     unique_freqs = len(np.unique(np.round(np.abs(freqs), 4)))
     log(f"    Distinct rates: {unique_rates}")
-    log(f"    Distinct |frequencies|: {unique_freqs}")
+    log(f"    Distinct |frequencies|: {unique_freqs} (four decimals, zero counted)")
 
     # Steady states (rate ~ 0)
     n_steady = int(np.sum(np.abs(rates) < 1e-8))
@@ -654,7 +755,7 @@ for label, combo in [("Broken", combo_broken), ("Unbroken", combo_unbroken)]:
 
 log(f"  {'Well-paired':>25}  {br['n_wp']:>12}  {ub['n_wp']:>12}")
 log(f"  {'Max pair error':>25}  {br['max_pe']:>12.4e}  {ub['max_pe']:>12.4e}")
-log(f"  {'Distinct |freq|':>25}  {br['n_freq']:>12}  {ub['n_freq']:>12}")
+log(f"  {'Distinct |freq|':>25}  {br['n_freq']:>12}  {ub['n_freq']:>12}  (three decimals, zero counted)")
 log(f"  {'Rate range':>25}  {np.ptp(br['rates']):>12.4f}  {np.ptp(ub['rates']):>12.4f}")
 
 
@@ -687,7 +788,7 @@ for label in H_LABELS:
         H_t = np.kron(H_t, o)
     L_H_single2[label] = build_L_H_pauli(N2, H_t, all_idx2, pmats2, d2)
 
-log(f"\n  {'Combo':>10}  {'N2 rank':>8}  {'N3 palindromic':>15}  {'N3 Pi err':>10}  {'Category':>15}")
+log(f"\n  {'Combo':>10}  {'N2 rank':>8}  {'N3 per-site Pi':>15}  {'N3 Pi err':>10}  {'N3 spectrum':>15}")
 log(f"  {'-'*62}")
 
 rank_threshold_data = []
@@ -711,38 +812,22 @@ for combo in all_combos:
     is_broken = cd['is_broken']
     pi_err3 = cd['pi_err']
 
-    if not is_broken:
-        cat = "palindromic"
-    else:
-        cat = "BROKEN"
+    unlike = combo in unpaired
+    log(f"  {combo:>10}  {rank2:>8}  {'fails' if is_broken else 'holds':>15}  "
+        f"{pi_err3:>10.2e}  {'does not pair' if unlike else 'pairs':>15}")
+    rank_threshold_data.append((combo, rank2, unlike))
 
-    log(f"  {combo:>10}  {rank2:>8}  {'NO' if is_broken else 'YES':>15}  "
-        f"{pi_err3:>10.2e}  {cat:>15}")
-    rank_threshold_data.append((combo, rank2, is_broken, pi_err3))
-
-# Analysis: is there a clean rank threshold?
-log(f"\n  Rank threshold analysis:")
-ranks_palindromic = [r for _, r, broken, _ in rank_threshold_data if not broken and r > 0]
-ranks_broken = [r for _, r, broken, _ in rank_threshold_data if broken and r > 0]
-
-if ranks_palindromic:
-    log(f"    Palindromic N=2 ranks: {sorted(set(ranks_palindromic))}")
-    log(f"    Max palindromic rank: {max(ranks_palindromic)}")
-if ranks_broken:
-    log(f"    Broken N=2 ranks: {sorted(set(ranks_broken))}")
-    log(f"    Min broken rank: {min(ranks_broken)}")
-
-if ranks_palindromic and ranks_broken:
-    threshold = (max(ranks_palindromic) + min(ranks_broken)) / 2
-    clean = max(ranks_palindromic) < min(ranks_broken)
-    log(f"\n    Clean threshold: {'YES' if clean else 'NO'}")
-    if clean:
-        log(f"    Threshold: rank <= {max(ranks_palindromic)} survives, rank >= {min(ranks_broken)} breaks")
-        log(f"    Physical: clocks with Choi rank <= {max(ranks_palindromic)} can synchronize across bonds.")
-        log(f"    Clocks with rank >= {min(ranks_broken)} create new physics at the boundary.")
-    else:
-        log(f"    Overlap: some palindromic ranks overlap with broken ranks.")
-        log(f"    Palindromic max = {max(ranks_palindromic)}, Broken min = {min(ranks_broken)}")
+# Does the rank tell which spectra pair at N=3?
+ranks_pair = {r for _, r, unlike in rank_threshold_data if not unlike}
+ranks_not = {r for _, r, unlike in rank_threshold_data if unlike}
+both = sorted(ranks_pair & ranks_not)
+rank_of = {c: r for c, r, _ in rank_threshold_data}
+log(f"\n    Ranks where the N=3 spectrum pairs: {sorted(ranks_pair)}")
+log(f"    Ranks where it does not:            {sorted(ranks_not)}")
+log(f"    On both sides:                      {both}")
+log(f"    The rank is that of the one Pi this construction returns, put together from the eigenvectors the")
+log(f"    solver hands over. XX+XY and XX+YX are one two-site system with its sites swapped; here they have"
+    f" {rank_of['XX+XY']} and {rank_of['XX+YX']}.")
 
 
 # ################################################################
@@ -756,29 +841,28 @@ log("=" * 90)
 n_broken = len(broken_combos)
 log(f"""
   SECTION 1: Anatomy of the Break
-    {n_broken}/36 combos break at N=3 (per-site Pi fails).
-    Breaking is widespread across the spectrum (not localized to a few modes).
+    {n_broken}/36 combos break at N=3 (per-site Pi fails); the spectrum of {len(unpaired)} does not pair.
+    There the breaking is widespread (not localized to a few modes), and a steady state misses the most.
 
   SECTION 2: Error Structure
-    Full-spectrum max error is LINEAR in gamma (extreme modes, err ~ 2g for XX+XY);
-    the interior modes break as ~1.31 g^2 (see non_heisenberg_deep.py Section 6).
-    The error is NOT uniform: different modes break at different rates.
+    In weak light the steady states miss their partner by a first order in gamma, 2g for XX+XY,
+    and the modes of XX+XY that decay by ~1.31 g^2 at most.
 
   SECTION 3: New Symmetries
-    The palindrome error matrix E has specific structure.
-    Orphan eigenvalues may cluster at alternative pairing constants.
+    The palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
+    The orphans of XX+XY show no other pairing constant.
 
   SECTION 4: Bifurcation
-    The palindrome breaks smoothly as the second bond strengthens (alpha: 0->1).
-    No sharp threshold in alpha; onset is continuous.
+    No threshold in alpha: the error starts with the second bond. For XX+XY it has a sharp peak
+    where the second bond is as strong as the light, and past that peak it grows up to alpha = 1.
 
   SECTION 5: Broken vs Unbroken
-    Broken cases have richer spectral structure (more distinct frequencies).
-    Breaking is differentiation, not destruction.
+    One broken and one unbroken combination, on the same two bonds: the broken
+    one has more distinct frequencies. The break is not what brings them:
+    {len(more)} of the {len(pairs)} combinations whose spectrum pairs have more still (Section 1).
 
   SECTION 6: Rank Threshold
-    N=2 Choi rank predicts N=3 breakability.
-    {'Clean threshold exists.' if ranks_palindromic and ranks_broken and max(ranks_palindromic) < min(ranks_broken) else 'Threshold has some overlap.'}
+    {'The N=2 Choi rank does not tell which spectra pair at N=3: on both sides stand the ranks ' + ', '.join(map(str, both)) + '.' if both else 'The N=2 Choi rank tells which spectra pair at N=3.'}
 """)
 
 log("=" * 90)

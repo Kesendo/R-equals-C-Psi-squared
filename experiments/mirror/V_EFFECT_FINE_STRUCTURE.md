@@ -116,6 +116,8 @@ Whether the soft category shows in any measurement is a separate question, becau
 
 For the 33 OP-broken cases here, the extreme diagonal blocks therefore stay exact at N=3, and the break sits in the blocks the theorem does not cover; in all 33 it reaches the extreme sectors off the diagonal. In 18 of them, every pair whose non-truly terms carry a single X/Y letter (XX+XZ, YZ+ZY, ZX+ZZ, ...), the diagonal is clean and the break sits only in the blocks one weight apart.
 
+Where the residual sits does not tell the 14 hard breaks from the 19 soft ones: XX+XY (hard) and XY+ZZ (soft) leave the same residual, entry by entry, because XX and ZZ leave none. The letter at the site two bonds share does ([the V-Effect palindrome](V_EFFECT_PALINDROME.md), Section 1).
+
 ## Hardware run (2026-04-26)
 
 One Hamiltonian per class (XX+YY truly, XY+YX soft, XX+XY hard) was flown on `ibm_marrakesh` (Heron r2) on a 3-qubit chain at [48, 49, 50] from |+−+⟩ initial state, t=0.8, n_trotter=3, 4096 shots/basis. Pipeline: `D:\...\ibm_quantum_tomography\run_soft_break.py` (first script in that directory to import `framework.py`).
@@ -194,7 +196,7 @@ count at unit rates is dim ker L = 2 against dim ker(L + 2σ) = 0 for the four p
 ## References
 
 - [the V-Effect palindrome](V_EFFECT_PALINDROME.md): the original 14-of-36 result, March 2026.
-- [the V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): structural location of the break (w=1, 2 sectors at N=3).
+- [the V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): what the one fixed mirror leaves over, block by block.
 - [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): analytical proof of (w=0, w=N) extreme-sector immunity.
 - [`simulations/mirror/framework_archive.py`](../../simulations/mirror/framework_archive.py): the framework primitives as they stood; the live package is [`simulations/framework/`](../../simulations/framework/).
 - `simulations/veffect_36_combos_via_framework.py`: this calculation's pipeline.

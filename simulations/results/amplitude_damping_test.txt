@@ -52,7 +52,7 @@ TEST 2: AMPLITUDE DAMPING + HEISENBERG COUPLING
    5.0    0.50     0.206  0.000000  1.0000     0    YES
 
 ======================================================================
-TEST 3: K-INVARIANCE — K = γ_AD × t_cross
+TEST 3: K-INVARIANCE - K = γ_AD × t_cross
 ======================================================================
 
   J=0 (pure AD)
@@ -84,7 +84,7 @@ TEST 3: K-INVARIANCE — K = γ_AD × t_cross
     K-invariant: YES
 
 ======================================================================
-TEST 4: COMBINED — Amplitude damping + Z-dephasing
+TEST 4: COMBINED - Amplitude damping + Z-dephasing
 ======================================================================
 
     γ_AD     γ_Z   γ_tot   t_cross      CΨ_f   Pur_f   Mono
@@ -120,11 +120,11 @@ TEST 5: VARIOUS INITIAL STATES
       |11>    0.0000     NEVER  0.000000  0.9734     0    YES
      |+,+>    1.0000    41.228  0.056589  0.9933     0    YES
 
-  Note: states starting below 1/4 (|01>, |11>, |+,+>) show 'NEVER'
-  because they never crossed DOWN through 1/4
+  t_cross is the first downward crossing of 1/4 in the run; 'NEVER' means there
+  was none. |01> starts at 0, rises above 1/4 on its one bond and comes down.
 
 ======================================================================
-TEST 6: TRAJECTORY DETAIL — CΨ(t) snapshots
+TEST 6: TRAJECTORY DETAIL - CΨ(t) snapshots
 ======================================================================
 
   AD only, γ=0.05
@@ -191,5 +191,5 @@ Amplitude damping is the NON-UNITAL channel (fixed point = |00⟩, not I/d).
 If CΨ crosses 1/4 for all tested configs: Conjecture 5.1 extends to non-unital.
 If monotonic for Bell+: Conjecture 5.2 extends to non-unital Markovian channels.
 
-Total runtime: 108.6s
-Results saved to: D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\amplitude_damping_test.txt
+Total runtime: 82.0s
+Results saved to: simulations/results/amplitude_damping_test.txt

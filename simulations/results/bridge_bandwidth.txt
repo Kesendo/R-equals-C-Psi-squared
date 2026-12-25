@@ -1,3 +1,12 @@
+=== CURRENT READING (2026-12-24) ===
+Each line counts how often the pair's CΨ passes 1/4 on samples 0.05 apart, up
+to t = 30. The heading "FINE SWEEP around optimum" below names the largest
+count in that window, not a best light level: at γ_bath = 0.005 the run still
+crosses when it stops, and followed on to t = 60 it counts 227 where this
+table has 137 (bridge_lifecycle.txt). Samples 0.05 apart miss swings; the counts
+that no finer reading changes are in heartbeat_crossing_counts.txt.
+
+=== HISTORICAL CAPTURE (numeric body retained) ===
 === BRIDGE BANDWIDTH: Σγ SWEEP ===
 N=3, Bell(0,1)⊗|+>, J=5.0, tmax=30
 Sweep: γ_bath from 0.001 to 0.5, γ_sys=0.0001

@@ -906,8 +906,8 @@ public static class KnowledgeRegistryFactory
             // (registered above via RegisterF1Family). Live: inspect --root time-exclusion.
             .RegisterTimeIrreversibilityExclusionClaim()
             // Quarter-boundary uniqueness (Tier1Derived, UNIQUENESS_PROOF): the typed ARGUMENT behind
-            // the ¼ value — α=2 is the unique Rényi order with a state-independent fold threshold, and
-            // D=1−4CΨ has its single zero at ¼. Parent QuarterAsBilinearMaxvalClaim (Pi2 family, above).
+            // the ¼ value: in the coordinate CΨ, α=2 is the only order of R = C(Ψ+R)^α whose fold does not depend
+            // on Ψ, and D=1−4CΨ has its single zero at ¼. Parent QuarterAsBilinearMaxvalClaim (Pi2 family, above).
             // Live: inspect --root quarter-uniqueness.
             .RegisterQuarterBoundaryUniquenessClaim()
             // Openness from the trace (Tier1Derived, INCOMPLETENESS_PROOF): a generator with non-negative

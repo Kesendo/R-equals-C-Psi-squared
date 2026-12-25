@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Formal Channel Capacity of the γ→Observables Bridge
+How Many Bits the Rates Carry, Near One Operating Point
 ======================================================
+The observables are taken as linear in the rates at gamma = 0.05 on every site,
+so the bits below are a local estimate and not the capacity of the channel.
+
 Step 1: Jacobian (response matrix) A = ∂y/∂γ
 Step 2: SVD → singular values = channel gains
-Step 3: Shannon capacity via waterfilling
-Step 4: Capacity vs noise level curve
+Step 3: Shannon capacity of that linear model via waterfilling
+Step 4: The same against the noise level
 Step 5: Codebook verification (random codes, ML decoding)
 
 Script:  simulations/channel_capacity.py
@@ -242,7 +245,7 @@ def codebook_test(A, y_ref, gamma_ref, sigma_noise, n_symbols, n_trials=500,
 if __name__ == "__main__":
     t_start = _time.time()
 
-    log("Formal Channel Capacity of the Bidirectional Bridge")
+    log("How many bits the rates carry, near one operating point (linear model)")
     log("=" * 70)
     log()
 
@@ -359,10 +362,9 @@ if __name__ == "__main__":
     log(f"  Effective rank: {np.sum(sv > 0.01*sv[0])}/{N}")
     log(f"  Capacity at sigma=0.01, spread=0.02: {C_ref:.2f} bits ({2**C_ref:.0f} symbols)")
     log(f"  Our empirical result: 2 bits (4 symbols, 100%)")
-    log(f"  Theoretical headroom: {C_ref - 2:.1f} bits above our test")
     log()
 
     total = _time.time() - t_start
     log(f"Total runtime: {total:.1f}s ({total/60:.1f} min)")
-    log(f"Results saved to: {OUT_PATH}")
+    log("Results: simulations/results/channel_capacity.txt")
     _outf.close()

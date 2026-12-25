@@ -6,13 +6,13 @@ The contrast under test:
 
 They are not the same measurement.  Three things differ besides the level:
   (i)   FUNCTIONAL: Level 2 reads MI at the fixed time t = 5.0
-        (simulations/mediator_bridge.py:565 t_measure, :621 the sweep);
+        (simulations/mediator_bridge.py:571 t_measure, :621 the sweep);
         Level 3 takes a max over the coarse grid {0,2,4,6,8,10,15,20}
         (Propagate/Program.cs:879).
   (ii)  BLOCKS: Level 2 uses the 2-qubit end pairs {0,1}:{3,4}; Level 3 uses
         the 5-qubit halves {0..4}:{6..10}.
   (iii) INITIAL STATE: Level 2 uses 'bell_A_0M_pp_B' = Bell(0,1) x |0> x |+>|+>
-        (mediator_bridge.py:223-226); Level 3 uses Bell(0,1) x |0>^9.
+        (mediator_bridge.py:229-232); Level 3 uses Bell(0,1) x |0>^9.
 
 This script changes one at a time.  N=5 runs dense (32x32) through the committed
 primitives of simulations/mediator_bridge.py, so its conventions are the

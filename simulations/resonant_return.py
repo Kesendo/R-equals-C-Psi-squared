@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Resonant Return: Palindrome-Derived γ Profiles
-================================================
+Resonant Return: γ Profiles from the Response of Observables
+==============================================================
 Test 1: SVD-optimal γ profiles vs hand-designed (N=5)
 Test 2: Frequency-matched γ pulsing (N=5)
 Test 3: Deferred per-segment spectral-timing candidate (N=11), not a relay result
@@ -664,7 +664,7 @@ def run_test_4():
 if __name__ == "__main__":
     t_start = _time.time()
 
-    log("=== RESONANT RETURN: PALINDROME-DERIVED gamma PROFILES ===")
+    log("=== RESONANT RETURN: gamma PROFILES FROM THE RESPONSE OF OBSERVABLES ===")
     log(f"Started: {_time.strftime('%Y-%m-%d %H:%M:%S')}")
     log()
 

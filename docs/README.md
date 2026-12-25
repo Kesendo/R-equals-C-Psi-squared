@@ -16,10 +16,10 @@ quantum systems under dephasing.
 **The central discovery:** The Liouvillian eigenvalue spectrum of N-qubit
 Heisenberg, XY, Ising and XXZ systems under local Z-dephasing is exactly
 palindromic. Every decay rate d is paired with a partner at 2Σγ − d. This
-symmetry, verified for 87,376 eigenvalues with zero exceptions and proven
-analytically on any graph, has consequences for decoherence thresholds,
-quantum state transfer, the origin of irreversibility, and information
-channels. The spectral statement is also a consequence of Prosen's PT
+symmetry is verified for 87,376 eigenvalues with zero exceptions and proven
+analytically on any graph. The documents below follow it, and what we found
+beside it: the quarter boundary, quantum state transfer, irreversibility, and
+patterns read from the noise. The spectral statement is also a consequence of Prosen's PT
 symmetry of Lindbladians (2012), and the explicit operator Π that performs
 the mirroring, found here independently, appears as its inverse in Sá,
 Ribeiro and Prosen (2023) ([literature review](LITERATURE_REVIEW.md#pt-symmetric-liouvillians-prosen-2012)).
@@ -64,7 +64,7 @@ independently reproducible.
 | Document | What it proves |
 |----------|---------------|
 | [Mirror Symmetry Proof](proofs/MIRROR_SYMMETRY_PROOF.md) | Liouvillian spectrum palindromic on any graph under local Z-dephasing, for the Heisenberg, XY, Ising and XXZ couplings. Π swaps XY-weight k ↔ N−k. 87,376 eigenvalues, zero exceptions. |
-| [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md) | Once the recursion R = C(Ψ+R)² is written down, CΨ = 1/4 is its discriminant zero, not a chosen number. Purity invites the power 2; within the assumed power family, α = 2 alone keeps Ψ out of the fold product. Why a quantum system runs this recursion, the proof leaves open. |
+| [Uniqueness Proof](proofs/UNIQUENESS_PROOF.md) | Once the recursion R = C(Ψ+R)² is written down, CΨ = 1/4 is its discriminant zero, not a chosen number. Purity invites the power 2; within the assumed power family, α = 2 alone keeps Ψ out of the fold, read in the product CΨ. Why a quantum system runs this recursion, the proof leaves open. |
 | [Named CΨ Decays](proofs/PROOF_MONOTONICITY_CPSI.md) | For the Bell+ pair under Z-dephasing, Pauli noise or amplitude damping, CΨ has a closed form and only falls. In general it does not: a local Hamiltonian can make it rise, and a memoryless semigroup with no Hamiltonian at all carries a state up through ¼. Even an N=2 pair's successive peaks can climb; whether the tallest peak of each swing still falls, when the coupling only trades one excitation, is open, and a finite atlas asks where the rises live at larger N. |
 | [Conditional Subsystem Crossing](proofs/PROOF_SUBSYSTEM_CROSSING.md) | A trajectory that settles on a state below 1/4 eventually stays below. Whether a noise model settles there is checked model by model: basis-aligned T1, T2 and depolarizing noise have to show their convergence and their target, and a primitive CPTP map can settle at CΨ = 0.2935, above the line. |
 | [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md) | Seven layers from a single qubit to arbitrary dimension, each marked for what it is: closed, conditional, finite, or open. |

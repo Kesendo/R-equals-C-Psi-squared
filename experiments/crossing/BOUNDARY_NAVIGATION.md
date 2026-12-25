@@ -54,7 +54,7 @@ main cardioid at c = 1/4. Above 1/4: the iteration has only complex fixed
 points (no classical attractor). Below 1/4: two real fixed points appear
 (a stable one the system converges to, and an unstable one it repels from).
 See [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md) for why 1/4 is the
-only possible boundary.
+only fold of this recursion.
 
 ### What θ measures
 
@@ -335,7 +335,7 @@ Bell+ under the named Z, Pauli and amplitude-damping channels; along those
 trajectories the compass does not reverse. In general it can: a local
 Hamiltonian raises CΨ, a fixed local Markovian semigroup crosses ¼ upward,
 and even an N=2 pair's successive peaks can rise. A named structured-bath
-model shows transient reversals up to CΨ = 0.3035 that return below ¼ in all
+model shows transient reversals up to CΨ = 0.5278 that return below ¼ in all
 its stored configurations.
 
 The **IBM hardware validation** ([IBM Run 3 palindrome](../hardware/IBM_RUN3_PALINDROME.md))
@@ -415,11 +415,11 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
 
 ## References
 
-- [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md): why 1/4 is the only boundary
+- [Uniqueness Proof](../../docs/proofs/UNIQUENESS_PROOF.md): why 1/4 is the only fold of the recursion
 - [Mandelbrot Connection](MANDELBROT_CONNECTION.md): algebraic equivalence R = CΨ² ↔ z² + c
 - [Crossing Taxonomy](CROSSING_TAXONOMY.md): Type A/B/C classification at the boundary
 - [Theta-Palindrome-Echo](THETA_PALINDROME_ECHO.md): θ as channel quality indicator (r = 0.87)
 - [CΨ Monotonicity](../../docs/proofs/PROOF_MONOTONICITY_CPSI.md): θ decreases for Bell+ under the named Z, Pauli and amplitude-damping channels; local Markovian dynamics in general can raise it
 - [IBM Run 3](../hardware/IBM_RUN3_PALINDROME.md): hardware validation of the crossing at 1.9%
 - [Mathematical Connections](../../docs/MATHEMATICAL_CONNECTIONS.md): fold catastrophe, Feigenbaum cascade
-- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): the palindromic channel that makes CΨ readable
+- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): how four patterns in the dephasing rates are told apart from inside

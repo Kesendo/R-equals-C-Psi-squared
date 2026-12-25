@@ -98,7 +98,7 @@ The prediction holds across nearly two orders of magnitude in J_A/J_B asymmetry 
 ## References
 
 - [Exchange from the V-Effect](EXCHANGE_FROM_V_EFFECT.md): symmetric J_A = J_B = J case, the original derivation.
-- [V-Effect Boundary Localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): the algebraic structure of where V-Effect breaks live.
+- [V-Effect Boundary Localization](V_EFFECT_BOUNDARY_LOCALIZATION.md): what the one fixed mirror leaves over, block by block.
 - [the Zero-Immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): the (w=0, w=N) palindrome immunity that grounds this whole construction.
 - [Heisenberg Reloaded](../../hypotheses/HEISENBERG_RELOADED.md): the level-stack picture into which this fits.
 - [`simulations/mirror/framework_archive.py`](../../simulations/mirror/framework_archive.py): the framework primitives as they stood; the live package is [`simulations/framework/`](../../simulations/framework/).

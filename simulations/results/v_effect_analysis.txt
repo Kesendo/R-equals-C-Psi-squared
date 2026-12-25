@@ -1,14 +1,14 @@
 ==========================================================================================
 THE V-EFFECT: What Emerges from Broken Palindromic Symmetry?
-Date: 2026-07-20 12:09:16.603473
+Date: 2026-12-25 03:08:50.469616
 N = 3, gamma = 0.05, Sg = 0.15000000000000002
 ==========================================================================================
 
   Pre-computation: classifying all 36 combos at N=3...
   Building L_H for 9 single terms at N=3...
   Done.
-  Broken at N=3: 33/36
-  Palindromic at N=3: 3/36
+  The one per-site Pi fails at N=3: 33/36
+  It holds at N=3: 3/36
 
 ==========================================================================================
 SECTION 1: Anatomy of the Break
@@ -50,6 +50,35 @@ SECTION 1: Anatomy of the Break
        ZX+ZZ  1.0000e+00            64/64          0     1.9550e-14     3.1819e-15
        ZY+ZZ  2.0000e+00            64/64          0     1.3772e-14     3.7130e-15
 
+  Distinct |frequencies| of all 36, at four / six decimals, zero counted:
+    the spectrum does not pair (14):
+      XX+XY 11 / 11   XX+YX 11 / 11   XY+XZ 14 / 16   XY+YY 11 / 11   XY+YZ 23 / 25
+      XY+ZX 23 / 25   XY+ZY 14 / 16   XZ+YX 23 / 25   XZ+ZY 12 / 12   YX+YY 11 / 11
+      YX+YZ 14 / 16   YX+ZX 14 / 16   YX+ZY 23 / 25   YZ+ZX 12 / 12
+    the spectrum pairs (22):
+      XX+XZ 12 / 13   XX+YY  4 /  4   XX+YZ 12 / 13   XX+ZX 12 / 13   XX+ZY 12 / 13
+      XX+ZZ  5 /  5   XY+YX  4 /  4   XY+ZZ  7 /  7   XZ+YY 12 / 13   XZ+YZ  3 /  3
+      XZ+ZX  7 /  7   XZ+ZZ  7 /  7   YX+ZZ  7 /  7   YY+YZ 12 / 13   YY+ZX 12 / 13
+      YY+ZY 12 / 13   YY+ZZ  5 /  5   YZ+ZY  7 /  7   YZ+ZZ  7 /  7   ZX+ZY  3 /  3
+      ZX+ZZ  7 /  7   ZY+ZZ  7 /  7
+    8 of the 22 whose spectrum pairs have more than XX+XY, whose spectrum does not: XX+XZ, XX+YZ, XX+ZX, XX+ZY, XZ+YY, YY+YZ, YY+ZX, YY+ZY
+
+  In 14 of the 14 whose spectrum does not pair a steady state is farthest from a partner; it misses by 0.029 to 0.100.
+
+  Modes at rate 0 / at rate 2*Sg, neither turning:
+    the spectrum does not pair (14): 1 / 0 x 10, 2 / 0 x 4
+    the spectrum pairs (22): 1 / 1 x 10, 2 / 2 x 10, 4 / 4 x 2
+
+  The lit letters that the mirror of one bond can wear, first site | second site, where the spectrum does not pair:
+      XX+XY: X | X+Y, Y | X-Y   XX+YX: X+Y | X, X-Y | Y   XY+XZ: Y | X
+      XY+YY: X+Y | Y, X-Y | X   XY+YZ: X | Y   XY+ZX: X | Y
+      XY+ZY: Y | X   XZ+YX: Y | X   XZ+ZY: Y | X
+      YX+YY: X | X-Y, Y | X+Y   YX+YZ: X | Y   YX+ZX: X | Y
+      YX+ZY: Y | X   YZ+ZX: X | Y
+  Some letter can stand in both places, so that it serves the middle site, in 22 of the 36; these are the ones whose spectrum pairs.
+  With the second bond turned round, (0,1) and (2,1), the middle site is the second of both: the spectrum does not pair
+  in 0 of the 36, largest miss 3.1e-14.
+
   Detailed anatomy for XX+XY:
     Eigenvalues sorted by pairing error (worst first):
        #     Re(lam)     Im(lam)    Pair err      Status
@@ -74,6 +103,16 @@ SECTION 1: Anatomy of the Break
     Paired decay rates: min=0.1000, max=0.2000, mean=0.1600
     Center of palindrome: Sg = 0.1500
 
+    Level by level (decay rate in units of gamma, distance to the nearest partner):
+      rate 0.0:  2 modes, 1.0e-01 to 1.0e-01, 0 of them exact
+      rate 2.0: 12 modes, 6.7e-17 to 3.3e-03, 4 of them exact
+      rate 3.0: 32 modes, 3.7e-05 to 2.1e-04, 0 of them exact
+      rate 4.0: 18 modes, 6.7e-17 to 3.3e-03, 6 of them exact
+    Modes with an exact partner: 10 counted by nearest partner, 8 when no partner serves two.
+    Modes with a partner within 2% of the sum: 62 by nearest partner, 56 when no partner serves two.
+    The 54 orphans miss the palindromic sum, each with its nearest partner, by (in % of it, x modes):
+      0.01 x 14, 0.03 x 16, 0.07 x 6, 0.45 x 8, 1.09 x 8, 33.26 x 2
+
 ==========================================================================================
 SECTION 2: Structure in the Error
 ==========================================================================================
@@ -90,12 +129,17 @@ SECTION 2: Structure in the Error
        XY+XZ    5.86e-04    5.86e-03    2.93e-02           0.59           0.59           0.59      1.000
        XY+YX    9.80e-15    1.15e-14    1.34e-14           0.00           0.00           0.00      0.079
 
-  The FULL-SPECTRUM max pairing error is LINEAR in gamma (fitted exponent ~1):
-  it is dominated by the extreme modes, whose actual rate misses the mirror
-  target 2*Sg by O(gamma) (e.g. XX+XY: fastest rate 4g vs 2*Sg = 6g, err = 2g).
-  The gamma^2 law with CONSTANT coefficient (~1.31 g^2 for XX+XY) holds for the
-  INTERIOR (nonzero, non-extreme) modes; that metric lives in
-  simulations/mirror/non_heisenberg_deep.py Section 6 (see NON_HEISENBERG_PALINDROME.md).
+  The largest miss over the full spectrum is that of the steady states, which would need
+  a partner at 2*Sg = 6g. In weak light it is LINEAR in gamma (fitted exponent ~1). The modes
+  that decay, for XX+XY (this second metric is the one of simulations/mirror/non_heisenberg_deep.py,
+  Section 6, see NON_HEISENBERG_PALINDROME.md):
+        g   fastest rate/g   steady states/g   decaying modes/g^2
+    0.001           4.0000            2.0000               1.3066
+    0.010           4.0002            1.9998               1.3066
+    0.050           4.0043            1.9957               1.3080
+    0.200           4.0706            1.9294               1.3297
+    0.500           4.5001            1.4999               1.4872
+  In 4 of the 14 whose spectrum does not pair the decaying modes miss in second order, in 10 in first order.
 
   2b. Error spectrum for XX+XY (per-pair error vs decay rate):
         Rate    Pair err      |Im|   Level
@@ -134,12 +178,12 @@ SECTION 3: New Symmetries After the Break
   3b. Alternative pairings for XX+XY:
       Standard palindromic sum = -0.3000
       Pairs with sum near -0.3000: 712/2016
-      Top 5 sum clusters:
-        sum ~ -0.3013: 712 pairs
-        sum ~ -0.3519: 576 pairs
-        sum ~ -0.2508: 384 pairs
-        sum ~ -0.4024: 153 pairs
-        sum ~ -0.2002: 102 pairs
+      Top 5 sum clusters (one bin of the histogram each):
+        712 pairs, sums from -0.300214 to -0.299786
+        576 pairs, sums from -0.350258 to -0.349893
+        384 pairs, sums from -0.250044 to -0.249893
+        153 pairs, sums from -0.400428 to -0.400000
+        102 pairs, sums from -0.200214 to -0.200000
 
   3c. Partial palindrome analysis:
       XY-weight 0 block (8x8): ||E|| = 0.000000e+00
@@ -148,6 +192,8 @@ SECTION 3: New Symmetries After the Break
       XY-weight 3 block (8x8): ||E|| = 0.000000e+00
       w=0 <-> w=2 block: ||E|| = 8.000000e+00
       w=1 <-> w=3 block: ||E|| = 8.000000e+00
+      The same E, entry by entry: XY+YY (does not pair), XY+ZZ (pairs)
+      E is not zero in 19 of the 22 whose spectrum pairs.
 
 ==========================================================================================
 SECTION 4: The Bifurcation Point
@@ -172,8 +218,7 @@ SECTION 4: The Bifurcation Point
        0.90     8.5082e-02            10/64         54
        1.00     9.9786e-02            10/64         54
 
-    First break at alpha ~ 0.020
-    Onset slope: 2.0815e-03 (smooth)
+    First step of this grid with an error above 1e-8: alpha = 0.02
 
   XX+XZ:
       alpha   Max pair err   Well-paired   Orphaned
@@ -207,8 +252,7 @@ SECTION 4: The Bifurcation Point
        0.90     8.5082e-02            10/64         54
        1.00     9.9786e-02            10/64         54
 
-    First break at alpha ~ 0.020
-    Onset slope: 2.0815e-03 (smooth)
+    First step of this grid with an error above 1e-8: alpha = 0.02
 
   XX+YZ:
       alpha   Max pair err   Well-paired   Orphaned
@@ -227,12 +271,31 @@ SECTION 4: The Bifurcation Point
 
     No break detected (palindrome holds for all alpha)
 
+  XX+XY, second bond about as strong as the light (gamma = 0.05):
+      alpha   Max pair err   Well-paired   Orphaned
+      0.001     1.0000e-07            64/64          0
+      0.005     2.5000e-06            14/64         50
+      0.010     1.0054e-05            14/64         50
+      0.020     4.1631e-05            10/64         54
+      0.024     9.8937e-05            10/64         54
+      0.025     1.6725e-04            10/64         54
+      0.026     1.1445e-04            10/64         54
+      0.040     2.1265e-04            10/64         54
+      0.049     7.2208e-04            10/64         54
+      0.050     3.5355e-03            10/64         54
+      0.051     6.5928e-04            10/64         54
+      0.060     3.6065e-04            10/64         54
+      0.080     6.4205e-04            10/64         54
+    At alpha = gamma modes that only decay meet in pairs, near the rates 2 gamma and 4 gamma, and begin to
+    oscillate; there the error has a sharp peak. A much lower one stands at alpha = gamma/2.
+
   4b. New pairings at alpha=1 (V-effect test):
 
-    XX+XY: 24 orphan eigenvalues
-    Most common orphan pair sum: -0.3019 (86 pairs)
+    XX+XY: 24 eigenvalues without a partner within 1e-4
+    Fullest bin of orphan pair sums: 86 pairs, from -0.300214 to -0.299786
     Standard palindromic sum: -0.3000
-    Orphans still cluster near the palindromic sum.
+    No other pairing constant. That the sums gather here is no sign of a pairing: over all pairs
+    of modes the mean sum is -0.3000, the trace sees to it for every H.
     XX+XZ: no orphans, palindrome intact.
 
 ==========================================================================================
@@ -244,7 +307,7 @@ SECTION 5: Broken vs Unbroken Comparison
     Decay rates: min=0.000000, max=0.200214, mean=0.150000
     Frequencies: min=0.0000, max=5.2251
     Distinct rates: 6
-    Distinct |frequencies|: 11
+    Distinct |frequencies|: 11 (four decimals, zero counted)
     Steady states: 2
     Slowest non-steady rate: 0.100000 (T_half = 6.93)
     Rate quartiles: Q1=0.1499, Q2=0.1500, Q3=0.2000
@@ -255,7 +318,7 @@ SECTION 5: Broken vs Unbroken Comparison
     Decay rates: min=-0.000000, max=0.300000, mean=0.150000
     Frequencies: min=0.0000, max=5.6557
     Distinct rates: 7
-    Distinct |frequencies|: 4
+    Distinct |frequencies|: 4 (four decimals, zero counted)
     Steady states: 4
     Slowest non-steady rate: 0.100000 (T_half = 6.93)
     Rate quartiles: Q1=0.1000, Q2=0.1500, Q3=0.2000
@@ -266,7 +329,7 @@ SECTION 5: Broken vs Unbroken Comparison
   ----------------------------------------------------
                 Well-paired            10            64
              Max pair error    9.9786e-02    2.0454e-14
-            Distinct |freq|             8             4
+            Distinct |freq|             8             4  (three decimals, zero counted)
                  Rate range        0.2002        0.3000
 
 ==========================================================================================
@@ -275,84 +338,79 @@ SECTION 6: The Rank Threshold
 
   Computing N=2 Choi rank and N=3 palindrome status for all 36 combos...
 
-       Combo   N2 rank   N3 palindromic   N3 Pi err         Category
+       Combo   N2 rank   N3 per-site Pi   N3 Pi err      N3 spectrum
   --------------------------------------------------------------
-       XX+XY        15               NO    1.00e+00           BROKEN
-       XX+XZ         5               NO    1.00e+00           BROKEN
-       XX+YX        16               NO    1.00e+00           BROKEN
-       XX+YY        16              YES    0.00e+00      palindromic
-       XX+YZ        16               NO    2.00e+00           BROKEN
-       XX+ZX         5               NO    1.00e+00           BROKEN
-       XX+ZY        16               NO    2.00e+00           BROKEN
-       XX+ZZ        10              YES    0.00e+00      palindromic
-       XY+XZ        10               NO    1.00e+00           BROKEN
-       XY+YX        16               NO    1.00e+00           BROKEN
-       XY+YY        16               NO    1.00e+00           BROKEN
-       XY+YZ        16               NO    2.00e+00           BROKEN
-       XY+ZX        16               NO    1.00e+00           BROKEN
-       XY+ZY        10               NO    2.00e+00           BROKEN
-       XY+ZZ         6               NO    1.00e+00           BROKEN
-       XZ+YX        16               NO    1.00e+00           BROKEN
-       XZ+YY        16               NO    1.00e+00           BROKEN
-       XZ+YZ         8               NO    2.00e+00           BROKEN
-       XZ+ZX        16               NO    1.00e+00           BROKEN
-       XZ+ZY        16               NO    2.00e+00           BROKEN
-       XZ+ZZ         8               NO    1.00e+00           BROKEN
-       YX+YY        12               NO    1.00e+00           BROKEN
-       YX+YZ        10               NO    2.00e+00           BROKEN
-       YX+ZX        10               NO    1.00e+00           BROKEN
-       YX+ZY        16               NO    2.00e+00           BROKEN
-       YX+ZZ        16               NO    1.00e+00           BROKEN
-       YY+YZ         5               NO    2.00e+00           BROKEN
-       YY+ZX        16               NO    1.00e+00           BROKEN
-       YY+ZY         5               NO    2.00e+00           BROKEN
-       YY+ZZ        16              YES    0.00e+00      palindromic
-       YZ+ZX        16               NO    2.00e+00           BROKEN
-       YZ+ZY        16               NO    2.00e+00           BROKEN
-       YZ+ZZ         8               NO    2.00e+00           BROKEN
-       ZX+ZY         8               NO    2.00e+00           BROKEN
-       ZX+ZZ         8               NO    1.00e+00           BROKEN
-       ZY+ZZ         8               NO    2.00e+00           BROKEN
+       XX+XY        15            fails    1.00e+00    does not pair
+       XX+XZ         5            fails    1.00e+00            pairs
+       XX+YX        16            fails    1.00e+00    does not pair
+       XX+YY        16            holds    0.00e+00            pairs
+       XX+YZ        16            fails    2.00e+00            pairs
+       XX+ZX         5            fails    1.00e+00            pairs
+       XX+ZY        16            fails    2.00e+00            pairs
+       XX+ZZ        10            holds    0.00e+00            pairs
+       XY+XZ        10            fails    1.00e+00    does not pair
+       XY+YX        16            fails    1.00e+00            pairs
+       XY+YY        16            fails    1.00e+00    does not pair
+       XY+YZ        16            fails    2.00e+00    does not pair
+       XY+ZX        16            fails    1.00e+00    does not pair
+       XY+ZY        10            fails    2.00e+00    does not pair
+       XY+ZZ         6            fails    1.00e+00            pairs
+       XZ+YX        16            fails    1.00e+00    does not pair
+       XZ+YY        16            fails    1.00e+00            pairs
+       XZ+YZ         8            fails    2.00e+00            pairs
+       XZ+ZX        16            fails    1.00e+00            pairs
+       XZ+ZY        16            fails    2.00e+00    does not pair
+       XZ+ZZ         8            fails    1.00e+00            pairs
+       YX+YY        12            fails    1.00e+00    does not pair
+       YX+YZ        10            fails    2.00e+00    does not pair
+       YX+ZX        10            fails    1.00e+00    does not pair
+       YX+ZY        16            fails    2.00e+00    does not pair
+       YX+ZZ        16            fails    1.00e+00            pairs
+       YY+YZ         5            fails    2.00e+00            pairs
+       YY+ZX        16            fails    1.00e+00            pairs
+       YY+ZY         5            fails    2.00e+00            pairs
+       YY+ZZ        16            holds    0.00e+00            pairs
+       YZ+ZX        16            fails    2.00e+00    does not pair
+       YZ+ZY        16            fails    2.00e+00            pairs
+       YZ+ZZ         8            fails    2.00e+00            pairs
+       ZX+ZY         8            fails    2.00e+00            pairs
+       ZX+ZZ         8            fails    1.00e+00            pairs
+       ZY+ZZ         8            fails    2.00e+00            pairs
 
-  Rank threshold analysis:
-    Palindromic N=2 ranks: [10, 16]
-    Max palindromic rank: 16
-    Broken N=2 ranks: [5, 6, 8, 10, 12, 15, 16]
-    Min broken rank: 5
-
-    Clean threshold: NO
-    Overlap: some palindromic ranks overlap with broken ranks.
-    Palindromic max = 16, Broken min = 5
+    Ranks where the N=3 spectrum pairs: [5, 6, 8, 10, 16]
+    Ranks where it does not:            [10, 12, 15, 16]
+    On both sides:                      [10, 16]
+    The rank is that of the one Pi this construction returns, put together from the eigenvectors the
+    solver hands over. XX+XY and XX+YX are one two-site system with its sites swapped; here they have 15 and 16.
 
 ==========================================================================================
 SUMMARY
 ==========================================================================================
 
   SECTION 1: Anatomy of the Break
-    33/36 combos break at N=3 (per-site Pi fails).
-    Breaking is widespread across the spectrum (not localized to a few modes).
+    33/36 combos break at N=3 (per-site Pi fails); the spectrum of 14 does not pair.
+    There the breaking is widespread (not localized to a few modes), and a steady state misses the most.
 
   SECTION 2: Error Structure
-    Full-spectrum max error is LINEAR in gamma (extreme modes, err ~ 2g for XX+XY);
-    the interior modes break as ~1.31 g^2 (see non_heisenberg_deep.py Section 6).
-    The error is NOT uniform: different modes break at different rates.
+    In weak light the steady states miss their partner by a first order in gamma, 2g for XX+XY,
+    and the modes of XX+XY that decay by ~1.31 g^2 at most.
 
   SECTION 3: New Symmetries
-    The palindrome error matrix E has specific structure.
-    Orphan eigenvalues may cluster at alternative pairing constants.
+    The palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
+    The orphans of XX+XY show no other pairing constant.
 
   SECTION 4: Bifurcation
-    The palindrome breaks smoothly as the second bond strengthens (alpha: 0->1).
-    No sharp threshold in alpha; onset is continuous.
+    No threshold in alpha: the error starts with the second bond. For XX+XY it has a sharp peak
+    where the second bond is as strong as the light, and past that peak it grows up to alpha = 1.
 
   SECTION 5: Broken vs Unbroken
-    Broken cases have richer spectral structure (more distinct frequencies).
-    Breaking is differentiation, not destruction.
+    One broken and one unbroken combination, on the same two bonds: the broken
+    one has more distinct frequencies. The break is not what brings them:
+    8 of the 22 combinations whose spectrum pairs have more still (Section 1).
 
   SECTION 6: Rank Threshold
-    N=2 Choi rank predicts N=3 breakability.
-    Threshold has some overlap.
+    The N=2 Choi rank does not tell which spectra pair at N=3: on both sides stand the ranks 10, 16.
 
 ==========================================================================================
-COMPLETE -- 2026-07-20 12:09:16.982694
+COMPLETE -- 2026-12-25 03:08:51.013505
 ==========================================================================================

@@ -1,4 +1,4 @@
-# Shaping the Dephasing Profile: Practical γ Control for Quantum State Transfer
+# Shaping the Dephasing Profile: Practical γ Control in a Mediator Chain
 
 <!-- Keywords: dephasing profile optimization, quantum state transfer noise shaping,
 total dephasing budget sum gamma confound, dynamical decoupling mediator chain,
@@ -19,49 +19,49 @@ spin chain mutual information optimization, assignment vs multiset -->
 In a 5-qubit mediator chain under Heisenberg coupling and local dephasing,
 we test strategies for shaping the spatial dephasing profile to maximize
 mutual information between the end pairs. Two levers govern the outcome.
-Within a fixed shape, less total dephasing Σγ is always better,
-monotonically in every family tested. At fixed Σγ, the ASSIGNMENT is a
-large effect with a simple law: **concentrating the budget beats spreading
-it, and the chain centre is the cheapest seat**, worth up to +46% over
-uniform for the whole budget on the mediator site; the March "V-shape" is a
-partial concentration worth +6%. The March headline of "+124% from the
+Within a fixed shape, less total dephasing Σγ was better at every rate
+swept (Σγ up to 0.40). At fixed Σγ, the ASSIGNMENT is a
+large effect. At Σγ = 0.13, read at t = 5, **the chain centre is the cheapest
+seat**: the whole budget on the mediator site gives +46% over uniform, the March
+"V-shape", which has 38% of its budget there, +6%. The March headline of "+124% from the
 V-shape" compared arms with different Σγ (0.13 against 0.25) and so
 measured mostly the budget, and its conclusion that gate noise HELPS is
 refuted by the one-factor controls, including two rows the March run
-computed and never reported: the mediator's own noise harms on every
-preparation and rate swept here; it merely harms least, because sensitivity to noise falls from the chain ends
-toward the centre. Dynamical decoupling follows the same positional law,
-the two ends equally first, the centre last. AC modulation of the gate and
-state-dependent feedback both fail. The March "time-resolved decoder"
+computed and never reported: from this page's one preparation the mediator's own
+noise harms at every rate swept here, and it harms least of the five seats.
+Dynamical decoupling, put in as a rate ten times lower on one site, pays most at the
+two ends and least at the centre, at the same reading. A fast modulation of the
+gate averages out, a slow one counts by what falls before the reading, and feedback that
+raises the mediator's noise harms. The March "time-resolved decoder"
 loses its resolution figure to its missing control, run here: a doubled
-γ₂ imprints at most 0.013 in absolute MI at any lag, systematic but
-small, and the readable form of that fact is the full channel analysis
-([γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits capacity at 1% readout
-noise, 100% classification noiseless).
+γ₂ imprints at most 0.013 in absolute MI at any lag read (every half unit),
+systematic but small, and the readable form of that fact is the full channel analysis
+([γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate, for rate
+changes of 0.02 per site at 1% readout noise, and, with ten observables and no
+readout noise, four profiles told apart without an error).
 
 **Scope of the mediator-noise clause.** The clause above, that the mediator's
-own noise harms on every preparation and rate swept here, is measured on those
-preparations, and the sign turns out to be preparation-dependent rather than
-general. The counterexample is on a **different system**, so read it as showing
+own noise harms at every rate swept here, is measured from one preparation, and the
+sign depends on the preparation. The counterexample is on a **different system**, so read it as showing
 the clause does not carry over to other preparations, not as a correction of any
 number on this page:
 [The Blind Site](../seats/THE_BLIND_SITE.md) §7 runs an **eleven**-site chain (not the
 five-site one used here), observes I(A:B) between five-site halves (not the
-end-pair MI used here), and prepares a reflection-odd single excitation, for
+end-pair MI used here), averages it over t = 0 to 20 (not read at t = 5), and
+prepares a reflection-odd single excitation, for
 which the centre is an exact node of every mode the state occupies. There the
 mediator's own γ eventually **helps**: the response to γ_M is not monotone, and
-past a crossover the correlation goes back **up**, reaching a 10.8 % gain at
-γ_M = 100 while the window-mean occupation of the centre falls from 0.0663 to
+past a crossover there is on average **more** of the correlation than without that noise, 10.8 %
+more at γ_M = 100, while the mean occupation of the centre falls from 0.0663 to
 0.0310. Strong dephasing at the seat every path crosses blocks the transport, and
 the state keeps more of the correlation it began with.
 
-**Where that crossover sits, so the limit is not overstated.** At a per-site
-background of 0.05, this page's own baseline, the crossover needs γ_M between 5
-and 20, which is one to two decades above anything swept here; at a background of
-0.2, which is above this page's range, γ_M = 0.5 already helps by 0.024 %. So the
-counterexample does not reach into the rates this page measured and no number
-above changes. What it shows is that the clause does not carry over to other preparations: the sign of the mediator's
-own noise is a fact about the prepared state and the rate, not about the seat.
+**Where that crossover sits.** For that state and that average, at a per-site background
+of 0.05, this page's own baseline, it lies between γ_M = 5 and 20, more than ten times anything
+swept here; at a background of 0.2, γ_M = 0.5 already helps by 0.024 %. For another
+state, or read at one time, it can sit elsewhere. No number above changes; the
+sign of the mediator's own noise is a fact about the prepared state, the rate and the
+reading, not about the seat.
 
 ---
 
@@ -77,22 +77,19 @@ and which seats should carry it?
 ### What this experiment shows
 
 Two levers, and neither dominates the other. The BUDGET: within any fixed
-shape, less Σγ means more end-to-end mutual information, monotonically
+shape, less Σγ meant more end-to-end mutual information at every rate swept
 (uniform: 0.709 at Σγ = 0.13 falls to 0.338 at 0.25; all-on-mediator:
 1.039 at 0.13 falls through 0.747 at 0.25 to 0.577 at 0.40). A comparison
 whose arms carry different Σγ inside one shape therefore measures the
 budget. The ASSIGNMENT: at fixed Σγ the spread across arrangements is
-large, +51% between the best and worst at Σγ = 0.13, and the law is
-concentration: putting the whole budget on one site beats spreading it, at
-every seat tried, and the chain centre is by far the cheapest seat. The
+large, +51% between the best and worst at Σγ = 0.13, and what wins there is the
+whole budget on the chain centre, by far the cheapest seat. On any other single
+site it still beats the uniform spread. The
 two levers cross, so neither is "the dominant" one: all of 0.25 on the
 centre beats uniform 0.13 at nearly twice the budget (0.747 vs 0.709 at
 t = 5.0, +16.7% on the trajectory integrated over t = 0-10). The mediator's
 own noise still harms, monotonically, across the rates swept here (the
-scope note above); concentration at the
-centre wins because sensitivity to noise falls from the ends toward the
-centre, so the centre is where each unavoidable unit does the least
-damage. The March version of this page instead concluded that gate noise
+scope note above); the centre is only the seat where it harms least. The March version of this page instead concluded that gate noise
 helps ("the gate needs to be the noisiest node"); that conclusion was the
 Σγ confound, and the one-factor rows in
 [the March data file](../../simulations/results/using_gamma.txt) already
@@ -108,8 +105,7 @@ N=5 bridge in March (0.44 → 0.12) and concluded "the mediator must be quiet
 for the bridge to be wide", consistent with the controls here and in direct
 contradiction to this page's March conclusion.
 [Mediator as Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md)
-prescribes the same polarity (reduce γ_M to open the channel, DD on the
-pairs and NOT on M). The formula registry's F91 states, for its own
+prescribes the same polarity (reduce γ_M to open the channel). The formula registry's F91 states, for its own
 object (the F71-refined block spectra over the pair-sum profile), that the
 dependence is on the ASSIGNMENT and never on the bare multiset; the
 comparison repaired here did not even hold the multiset's sum fixed. `docs/CAUGHT_ERRORS.md` (2026-08-23 entry) records
@@ -118,10 +114,11 @@ the error shape.
 
 ### Connection to the dephasing channel
 
-If the spatial γ profile affects internal observables strongly, then the
+If different γ profiles move the internal observables in different directions, the
 profile itself is **readable from inside** the system. This led to the
-[γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which proved that γ profiles
-encode information with 15.5 bits of theoretical channel capacity.
+[γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which estimates at one operating
+point how much a γ profile can carry: 15.5 bits, for rate changes of 0.02 per
+site at 1% readout noise.
 
 ---
 
@@ -130,10 +127,10 @@ encode information with 15.5 bits of theoretical channel capacity.
 | Parameter | Value |
 |-----------|-------|
 | System | 5-qubit linear chain 0-1-2-3-4; pair A = {0,1}, mediator = 2, pair B = {3,4} |
-| Coupling | Heisenberg (J = 1.0 between nearest neighbors) |
+| Coupling | Heisenberg, J(XX + YY + ZZ) between nearest neighbors, J = 1.0 |
 | Baseline dephasing | γ = 0.05 per qubit (uniform), Σγ = 0.25 |
 | Initial state | Bell(0,1) ⊗ \|0⟩₂ ⊗ \|+⟩₃ ⊗ \|+⟩₄ (`bell_A_0M_pp_B`) |
-| Observable | MI({0,1} : {3,4}) at t = 5.0 |
+| Observable | MI({0,1} : {3,4}) at t = 5.0, in bits |
 | Noise model | Local Z-dephasing (σ_z per qubit) |
 | Master equation | Lindblad: dρ/dt = −i[H,ρ] + Σᵢ γᵢ(σ_z⁽ⁱ⁾ρσ_z⁽ⁱ⁾ − ρ) |
 
@@ -145,8 +142,8 @@ encode information with 15.5 bits of theoretical channel capacity.
 
 All eight static profiles of the March run, five of which the March page
 never reported, the two `gate-*` rows among them. Sorted by Σγ; within this particular set of
-eight, MI rises as Σγ falls (that is the set, not a law: the matched-Σγ
-table below contains profiles that break the ordering across shapes):
+eight, MI rises as Σγ falls (that is the set, not a law: all of 0.25 on the
+centre gives 0.747, uniform 0.13 only 0.709):
 
 | Profile | γ per site | Σγ | MI(A:B) |
 |---------|-----------|-----|---------|
@@ -166,14 +163,14 @@ one-factor move is of course also a Σγ move; what the pair shows is that
 ADDING a unit at the centre harms, which is all the refutation of "gate
 noise helps" needs. The two
 ramps share Σγ = 0.15 and differ by 0.4%, though little should be read
-into that: the two are spatial reversals of each other and the observable
-is nearly reversal-symmetric, so their near-equality is close to forced
-and the 0.4% is the initial state's asymmetry. And the second matched
+into that: the two are spatial reversals of each other, and only the
+initial state, not the chain, tells them apart; the 0.4% is its asymmetry at
+t = 5. And the second matched
 pair, across different shapes, inverse V against quiet receiver at
 Σγ = 0.17, is won by the quiet receiver; its arms differ in more than one
 seat (relative to uniform the inverse V removes noise from sites 1, 2 and
 3, the quiet-receiver profile from sites 3 and 4), so the clean per-seat
-ranking is the matched-removal DD table below, whose positional law this
+ranking is the matched-removal DD table below, whose order this
 pair agrees with.
 
 ### Σγ matched: the assignment axis in full
@@ -199,9 +196,8 @@ full spread at this budget is +51%, and its shape is simple. Every
 single-site concentration beats uniform, whichever seat carries it; the
 centre seat wins by far (+46% over uniform); and the V-shape sits
 mid-field because it is only a partial concentration, 38% of its budget on
-the centre. None of this supports "gate noise helps": the one-factor rows
-above show added noise always hurts, and concentration wins by placing the
-unavoidable budget where each unit does the least damage.
+the centre. None of this supports "gate noise helps": in the one-factor rows
+above added noise hurts.
 
 ### One-factor controls (edges held fixed, only the mediator moves)
 
@@ -214,10 +210,13 @@ Monotone in both backgrounds: the mediator's own noise harms.
 
 ---
 
-## Dynamical decoupling: it removes Σγ, and where it removes it matters
+## Dynamical decoupling as a lower rate: where it lowers it matters
 
-DD is simulated as a ×0.1 multiplier on the local γ of the treated sites,
-so every DD row removes Σγ; the rows differ in how much and where. The
+DD is put in as a ×0.1 multiplier on the local γ of the treated sites, with no
+pulse computed, so every DD row removes Σγ; the rows differ in how much and where.
+Pulses lower a rate like that only where the noise is slow against the time between
+them. The light of this model has no memory, and a pulse leaves it as it is: X, Y or Z
+at most turns the sign of the Z it falls through. The
 March "receiver is 3× more important than the mediator" compared a two-site
 removal against a one-site removal. At MATCHED removal (one site, −0.045
 of Σγ) the fair ranking:
@@ -234,25 +233,26 @@ of Σγ) the fair ranking:
 | mediator + receiver | 0.115 | 0.784 | +132% |
 | everywhere | 0.025 | 1.535 | +355% |
 
-At matched one-site removal the ranking is positional, not functional: it
-falls from the ends toward the centre, the two ends tie to within 0.1%,
-and the small left-right asymmetry at sites 1 and 3 is the initial state's
-Bell-pair-versus-|+⟩|+⟩ imbalance. Sender and receiver are equally
-profitable places to remove noise; the March "receiver first" reading came
-from never measuring the sender side. The consistent picture with the
-static profiles: removing a unit helps most at the ends and least at the
-centre, which is the same fact as the centre being the cheapest seat to
-LEAVE a unit on.
+At matched one-site removal, read at t = 5, the gain falls from the ends toward the
+centre. The two ends are within 0.1% of each other, and the small left-right asymmetry
+at sites 1 and 3 is the initial state's Bell-pair-versus-|+⟩|+⟩ imbalance. The March
+"receiver first" reading came from never measuring the sender side. That the centre
+pays least here and is the cheapest seat to LEAVE a unit on is one fact. The order of
+the seats belongs to this preparation and this reading time.
 
 ### Hardware translation (IBM Torino)
 
-On real hardware the assignment can be implemented passively:
-- Select **high-T2\* qubits** for the chain ENDS; sender and receiver
-  sides profit equally
+The seats are ranked here for noise without memory. On a chip a T2\* much shorter than
+the T2 of an echo points to slow noise, and for that nothing here has ranked them. As
+far as the model's noise is the chip's, the choice of the seats does it without a pulse:
+- Select **high-T2\* qubits** for the chain ENDS
 - The centre tolerates a **low-T2\* qubit** best, but its noise still
   costs; nothing is gained by making it noisy
+
+Where the chip's noise is slow against the time between pulses, pulses lower a rate too:
 - Apply **CPMG pulse sequences** (a standard dynamical decoupling
-  technique using evenly spaced spin-echo pulses) on the end qubits first
+  technique using evenly spaced spin-echo pulses) while no bond is on between the
+  pulses (a pulse on one end of a bond turns the bond)
 - Toggle DD on/off for the **relay protocol** (staged γ switching,
   see [Relay Protocol](../dynamics/RELAY_PROTOCOL.md))
 
@@ -260,32 +260,32 @@ On real hardware the assignment can be implemented passively:
 
 ## What Does Not Work
 
-### AC modulation on the gate (no effect within 0.3%)
+### AC modulation on the gate (fast averages out, slow does not)
 
 Sinusoidal modulation of γ_M(t) = γ₀(1 + A·sin(2πft)) was tested at
-frequencies f = 0.1 to 8.0 (spanning the palindromic mode frequencies
-and the system's natural oscillation frequencies, called Bohr
-frequencies). All frequencies produce MI within 0.3%
-of the unmodulated baseline.
+frequencies f = 0.1 to 8.0, with A = 0.8. At f = 1, 2, 4 and 8, each with whole swings behind it at t = 5, MI
+stays within 0.2% of the unmodulated baseline. At f = 0.5 it is 0.9% lower, and at f = 0.1 it is 11% lower, 0.299 against
+0.338.
 
-**Why it fails:** The palindromic mode structure does not couple to γ
-modulation. The decay rates are set by the *time-averaged* γ, not by its
-instantaneous value. AC modulation averages to the same mean γ and produces
-no net effect. Only the **DC component** (the spatial profile) matters.
+**Why:** A reading at t = 5 feels the noise that fell before it. A modulation fast
+against that time and against the bonds lays down its mean, and nothing is left of it.
+At f = 0.1 one swing takes 10, so by t = 5 only its louder half has passed, and the
+mediator has had half as much noise again. At t = 10, after the whole swing, the same run
+is within 0.5% of the baseline. So a slow modulation is no tool of its own: it adds or
+spares noise before the reading, or moves it to another moment.
 
-### State-dependent feedback (−3%, harmful)
+### Feedback on a correlation (−3%, harmful)
 
-Making γ_M depend on the system's own coherence:
+Making γ_M depend on the correlation of sites 1 and 2:
 γ_eff = γ_base × (1 + κ|⟨Z_i Z_j⟩|), tested at κ = 0.1 to 1.0.
 
-All κ values slightly degrade performance. The feedback increases γ_M when
-the system is coherent, the opposite of what helps. Negative feedback
-(reducing γ_M when coherent) was not tested and might work. This remains
-open.
+All κ values degrade the result, by 3% at κ = 1. The rule can only add noise at the
+mediator, and every unit added there harms. (|⟨Z_i Z_j⟩| is read off the diagonal and is
+no measure of coherence.) The other sign, which takes noise away, was not run.
 
 ---
 
-## The Key Discovery: Time-Resolved γ Detection
+## Time-Resolved γ Detection
 
 ### The first sign that γ is readable
 
@@ -294,53 +294,55 @@ in the MI trajectory with "~0.5 time-unit resolution", from a single
 trajectory with no control. The control, run 2026-08-23 (identical
 evolution, γ₂ left at 0.05), with a lag scan past the switch: the two MI
 trajectories differ by 0.0017 at half a unit, 0.0085 at one, and at most
-0.0127 at any lag out to ten, against an intrinsic sample-to-sample swing
-of ~0.1 on the same half-unit grid in that window. No lag gives clean separation from a single
+0.0127 at any lag out to ten, read every half unit, while the run itself moves
+by up to 0.1 from one reading to the next. No lag gives clean separation from a single
 trajectory; the March resolution figure was the run's own sampling grid
 read back as a result, and no resolution figure survives the control.
 
 What stands is weaker and still true: doubling γ₂ leaves a small,
-systematic imprint, at most 0.013 in absolute MI at any lag (up to ~14%
+systematic imprint, at most 0.013 in absolute MI at any of these lags (up to ~14%
 of the MI value at the same lag), readable with a precise measurement
 against a known baseline. That is
 exactly the properly instrumented form the question took in
-[γ as Signal](GAMMA_AS_SIGNAL.md): template matching over the whole
-trajectory, 15.5 bits, 100% classification.
+[γ as Signal](GAMMA_AS_SIGNAL.md): ten observables of the whole chain compared
+with the known values of each profile.
 
 This observation directly motivated the
 [γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which formalized the question:
 "If γ changes are detectable, how much information does the γ profile
-carry?" The answer: **15.5 bits** of theoretical channel capacity at 1%
-measurement noise, with 5 independent spatial modes. A pattern set in the
+carry?" The answer there is an estimate at one operating point: **15.5 bits**,
+for rate changes of 0.02 per site at 1% measurement noise, with 5 independent
+spatial modes. A pattern set in the
 dephasing rates can be read from inside.
 
 ---
 
 ## Design Rules
 
-1. **Within a shape, minimize Σγ.** Monotone in every family tested.
+They are read from the mutual information of the two end pairs at t = 5, from the
+preparation above, and not from the fidelity of a transferred state.
+
+1. **Within a shape, minimize Σγ.** Monotone in every family tested, up to
+   Σγ = 0.40.
    Across shapes it is NOT the ranking variable: a concentrated 0.25
    beats a uniform 0.13.
 
-2. **At fixed Σγ, concentrate at the centre.** Concentration beats
-   spreading at every seat tried (+4% to +46% over uniform at Σγ = 0.13),
-   and the centre seat is the cheapest because sensitivity to noise falls
-   from the ends toward the centre. The V-shape is a partial form of this
-   rule, worth +6%. Noise on the centre still harms; it harms least
+2. **At fixed Σγ, concentrate at the centre.** The whole budget there gives
+   +46% over uniform at Σγ = 0.13, on any other single site +4% to +14%.
+   The V-shape is a partial form of this rule, worth +6%. Noise on the centre still harms; it harms least
    there.
 
-3. **DD at the ends first, centre last.** At matched Σγ removal both
-   chain ends return +36% against the centre's +27%; sender and receiver
-   ends tie.
+3. **A rate lowered at the ends pays most, at the centre least.** At matched Σγ removal both
+   chain ends return +36% against the centre's +27%.
 
-4. **No AC modulation.** The palindromic structure does not couple to
-   time-varying γ. Only DC spatial shaping matters.
+4. **AC modulation is no tool of its own.** Fast, it averages out; slow, it counts
+   by the noise that falls before the reading.
 
-5. **No positive feedback.** Self-regulating γ based on correlations is
-   harmful. The system cannot improve its own channel.
+5. **No positive feedback.** A mediator whose noise grows with a correlation has more
+   noise, and that harms. The other sign was not run.
 
 6. **Single-trajectory γ monitoring is weak.** A doubled γ₂ imprints at
-   most 0.013 in absolute MI at any lag; for channel estimation use the
+   most 0.013 in absolute MI at any lag read; for channel estimation use the
    template-matching channel analysis of
    [γ as Signal](GAMMA_AS_SIGNAL.md), not a single-trajectory decay read.
 
@@ -364,8 +366,8 @@ pre-existing accurate cross-reading is the correction note in
 ## Connection to the Broader Framework
 
 **Upstream:** F91 of [`docs/ANALYTICAL_FORMULAS.md`](../../docs/ANALYTICAL_FORMULAS.md)
-states that spectra depend on the ASSIGNMENT of a parameter profile, never
-on its bare multiset; the assignment residual measured here is an effect of
+states that the spectra of its mirror blocks depend on the ASSIGNMENT of the rates' pair
+sums, never on their bare multiset; the assignment residual measured here is an effect of
 the same kind on the γ axis, a dynamical observable rather than F91's block
 spectra, so kinship and not derivation, and the repaired comparison is the
 cautionary case where not even the multiset's sum was held fixed.
@@ -378,8 +380,7 @@ resolution of it.
 
 **Downstream:** The γ-as-signal result
 ([GAMMA_AS_SIGNAL.md](GAMMA_AS_SIGNAL.md)) shows the profile is readable
-from inside; the V-shape's role there is as one of the distinguishable
-antenna shapes, a statement about reading the channel, not about transfer.
+from inside, a statement about reading the rates, not about transfer.
 
 **The word (translation added 2026-08-23):** "noise" is the engineering
 stance's word, painted true where γ degrades an intended computation, and
@@ -405,7 +406,7 @@ confound this page repairs, two vocabularies that cannot find each other.
 
 | Script | What it computes | Runtime |
 |--------|-----------------|---------|
-| [using_gamma.py](../../simulations/using_gamma.py) | All strategies incl. the gate-open/closed one-factor rows + time-resolved decoder | ~10 min |
+| [using_gamma.py](../../simulations/using_gamma.py) | All strategies incl. the gate-open/closed one-factor rows + time-resolved decoder | ~15 min |
 | [using_gamma.txt](../../simulations/results/using_gamma.txt) | Full numerical results | - |
 
 The Σγ-matched and matched-removal control numbers in this page were
@@ -426,7 +427,8 @@ All scripts use NumPy and SciPy. No proprietary dependencies.
 ## References
 
 - [γ as Signal](GAMMA_AS_SIGNAL.md): the γ profile is not just shapeable --
-  it is **readable**. 100% classification, 15.5 bits channel capacity.
+  it is **readable**: four profiles told apart without an error in a
+  noiseless run, 15.5 bits as a local estimate.
   This experiment was the precursor to that discovery.
 - [Relay Protocol](../dynamics/RELAY_PROTOCOL.md): staged γ switching
 - [Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md):

@@ -4,7 +4,7 @@ The dephasing profile γ read as a resource, a signal and a dose.
 
 - [Gamma as Binding Parameter: Per-Sector Rate Sensitivity](GAMMA_AS_BINDING.md)
 - [Noise Is Not the Enemy: How Dephasing Carries Information](GAMMA_AS_SIGNAL.md)
-- [Shaping the Dephasing Profile: Practical γ Control for Quantum State Transfer](GAMMA_CONTROL.md)
+- [Shaping the Dephasing Profile: Practical γ Control in a Mediator Chain](GAMMA_CONTROL.md)
 - [K-Dosimetry: the exposure number of a state the Hamiltonian cannot touch](K_DOSIMETRY.md)
 - [Light Dose Response Per Sector](LIGHT_DOSE_RESPONSE.md)
 - [Q = J/γ₀ as Scale, with Three Algebraic Bands](Q_SCALE_THREE_BANDS.md)

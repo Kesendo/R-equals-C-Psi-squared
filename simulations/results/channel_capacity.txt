@@ -1,4 +1,4 @@
-Formal Channel Capacity of the Bidirectional Bridge
+How many bits the rates carry, near one operating point (linear model)
 ======================================================================
 
 STEP 1: JACOBIAN A = dy/dg
@@ -80,7 +80,6 @@ SUMMARY
   Effective rank: 5/5
   Capacity at sigma=0.01, spread=0.02: 15.45 bits (44704 symbols)
   Our empirical result: 2 bits (4 symbols, 100%)
-  Theoretical headroom: 13.4 bits above our test
 
-Total runtime: 19.5s (0.3 min)
-Results saved to: D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\channel_capacity.txt
+Total runtime: 100.8s (1.7 min)
+Results: simulations/results/channel_capacity.txt

@@ -7,11 +7,12 @@ Q1 (the alleged non-sequitur): does "purity is degree-2 => quadratic recursion =
     discriminant gives 1/4" actually FORCE 1/4, or only after assuming the specific
     recursion form R = C(Psi+R)^2 with those coefficients?
 
-Q2 (the alleged genuine forcing): does Renyi alpha=2 STATE-INDEPENDENCE single out
-    1/4? I derive the fold-bifurcation threshold for the generalized recursion
-    R = C(Psi+R)^alpha FROM SCRATCH and check (a) it matches the roadmap's claimed
-    CPsi*_alpha = (alpha-1)^(alpha-1)/(alpha^alpha * Psi^(alpha-2)), (b) it equals 1/4
-    at alpha=2, (c) it is Psi-independent ONLY at alpha=2.
+Q2: what does the fold of the power family single out? I derive the fold-bifurcation
+    threshold for the generalized recursion R = C(Psi+R)^alpha FROM SCRATCH and check
+    (a) it matches the roadmap's CPsi*_alpha = (alpha-1)^(alpha-1)/(alpha^alpha *
+    Psi^(alpha-2)), (b) it equals 1/4 at alpha=2, (c) in the product CPsi it is free of
+    Psi ONLY at alpha=2, (d) in its own product C*Psi^(alpha-1) it is a fixed number at
+    EVERY alpha > 1, so what singles out alpha=2 is the choice of the product CPsi.
 """
 import sympy as sp
 
@@ -88,5 +89,16 @@ dPsi = sp.simplify(sp.diff(CPsi_star, Psi))
 print("\nd(CPsi*)/dPsi =", dPsi)
 sol_alpha = sp.solve(sp.Eq(dPsi, 0), a)
 print("alpha making CPsi* Psi-independent (dCPsi*/dPsi=0):", sol_alpha)
-print("=> only alpha=2 gives a state-independent threshold, and there CPsi*=1/4.")
+print("=> in the product CPsi only alpha=2 has a threshold free of Psi, and there CPsi*=1/4.")
+
+# The same fold in the order's own product C*Psi^(alpha-1): a fixed number at every alpha > 1.
+own = sp.simplify(sp.powsimp(sp.expand_power_base(C_star * Psi**(a - 1) * a**a / (a - 1)**(a - 1),
+                                                  force=True), force=True))
+print("\nC* Psi^(alpha-1) / [(alpha-1)^(alpha-1)/alpha^alpha] =", own, "(1 at every alpha > 1)")
+for av in (sp.Rational(3, 2), 2, 3, 4):
+    vals = [float((C_star * Psi**(a - 1)).subs({a: av, Psi: pv})) for pv in (0.3, 0.7)]
+    fixed_number = float((av - 1)**(av - 1) / sp.Integer(1) / av**av)
+    print(f"   alpha={av}: at Psi=0.3 and 0.7: {vals[0]:.8f}, {vals[1]:.8f}; fixed number {fixed_number:.8f}")
+    assert abs(vals[0] - vals[1]) < 1e-12 and abs(vals[0] - fixed_number) < 1e-12
+print("=> every order alpha > 1 has a fixed threshold in its own product; alpha=2 is the one whose product is CPsi.")
 print("\nDONE.")

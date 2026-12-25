@@ -3523,13 +3523,12 @@ if __name__ == "__main__":
     # Reference check only
     print("\n--- REFERENCE: Echo peak C_SB = 0.598 ---")
     print("  Verified in simulations/dynamics/qst_bridge.py. Not recomputed here.")
-    print("  Cross-reference: QST_BRIDGE.md and GLOSSARY.md both cite 0.598.")
+    print("  Cross-reference: GLOSSARY.md and ORPHANED_RESULTS.md cite 0.598.")
 
-    # Claim: F_avg = 0.888 for star 2:1
+    # Claim: F_avg = 0.888 for the star of four with bonds 1, 2 and a weak third leaf
     print("\n--- REFERENCE: F_avg = 0.888 ---")
-    print("  Verified in simulations/dynamics/qst_bridge.py. Not recomputed here.")
-    print("  Would require average over random input states (expensive).")
-    print("  Cross-reference: QST_BRIDGE.md, GLOSSARY.md, WEAKNESSES.md all cite 0.888.")
+    print("  Verified in simulations/dynamics/qst_bridge.py (its last table). Not recomputed here.")
+    print("  Cross-reference: QST_BRIDGE.md and GLOSSARY.md cite it; the star of three has 0.886.")
 
     # =============================================================
     # SUMMARY
@@ -3547,6 +3546,6 @@ if __name__ == "__main__":
     print("\nNOT RECOMPUTED (expensive, verified in dedicated scripts):")
     print("  - F_avg = 0.888 (qst_bridge.py)")
     print("  - Echo peak C_SB = 0.598 (qst_bridge.py)")
-    print("  - Holevo capacity 0.534 bits (verify_channel.py)")
+    print("  - Holevo quantity of |0> and |1>, 0.534 bits (verify_channel.py)")
     print("  - IBM Torino results (hardware, not reproducible locally)")
     raise SystemExit(1 if FAIL else 0)

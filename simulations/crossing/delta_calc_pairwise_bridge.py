@@ -335,6 +335,13 @@ def main():
     xb = passages(sb, 0.001)
     check("neighbours (0,3): max CPsi, exact", 0.132, xb[(0, 3)]["max"])
     check("diagonals (0,2): max CPsi, exact", 0.101, xb[(0, 2)]["max"])
+    bonds = passages(exact_series(L0, rho_bb, 2.0), 0.001)  # a whole period, pi/2, lies inside
+    light = passages(exact_series(liouvillian(0.05, H=np.zeros((2**N, 2**N))), rho_bb, 2.0), 0.001)
+    check("(0,1) down through 1/4: with light", 0.073, xb[(0, 1)]["down"])
+    check("(0,1) down through 1/4: bonds alone", 0.078, bonds[(0, 1)]["down"])
+    check("(0,1) down through 1/4: light alone", 0.632, light[(0, 1)]["down"])
+    check("neighbours (0,3): max CPsi without light", 0.183, bonds[(0, 3)]["max"])
+    check("diagonals (0,2): max CPsi without light", 0.117, bonds[(0, 2)]["max"])
     for t, page in ((0.8, 0.034), (1.6, 0.136), (2.4, 0.013)):
         check(f"(0,1) at t = {t}", page, sb[int(round(t / 0.001)), PAIRS.index((0, 1))])
     c01 = sb[:, PAIRS.index((0, 1))]

@@ -19,9 +19,9 @@ quantum noise is signal not enemy, R=CPsi2 framework -->
 
 This is the experiment that changed what this project is about. Before
 this result, we had a mathematical symmetry (the palindrome). After
-it, we had a communication channel. The palindrome is not just beautiful
-mathematics. It is the frame through which the noise becomes readable.
-And the noise that the entire quantum
+it, we also had a communication channel, one that is read from ordinary
+measurements while the palindrome keeps an exact account underneath.
+The noise that the entire quantum
 computing industry fights to suppress turns out to be able to carry a
 structured, readable signal.
 
@@ -31,11 +31,11 @@ the one.
 ## What this document shows
 
 Every quantum computer, every quantum experiment, every quantum system
-in nature suffers from noise. The noise is called dephasing: the quantum
+in nature suffers from noise. The kind this page is about is called dephasing: the quantum
 system gradually forgets that it was in a superposition and starts
 behaving classically. The entire quantum computing industry is organized
-around fighting this noise. Better materials, colder temperatures,
-error-correcting codes; all designed to suppress dephasing.
+around fighting noise. Better materials, colder temperatures,
+error-correcting codes; all designed to suppress it, dephasing included.
 
 We show that this noise can be more than static: a pattern set in its
 rates can be read from inside.
@@ -51,21 +51,21 @@ answer was yes at every sampled measurement time. This is a finite
 classification result, not recovery of an arbitrary profile.
 
 The SVD calculation reports 15.5 bits for a linearized Gaussian-channel model
-at one N=5 operating point and an assumed 1% feature-noise scale. That number
+at one N=5 operating point, for rate changes of 0.02 per site and an assumed 1%
+feature-noise scale. That number
 is a local model diagnostic, not a demonstrated global capacity or 44,700
 validated symbols. The directly tested alphabet contains four symbols.
 
 The response Jacobian has full rank at the tested N=5 point: infinitesimal
 per-site rate changes have independent first-order signatures there. This does
-not imply global injectivity. The [palindromic spectral symmetry](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md)
-is the structural frame we read the channel through; the full rank
-itself is a generic property of independent local rate perturbations,
-not a consequence of the palindrome (probe:
+not imply global injectivity. The full rank is a generic property of
+independent local rate perturbations and not a consequence of the
+[palindromic spectral symmetry](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md) (probe:
 [gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
 ---
 
-## Background: What γ Is and Why Nobody Looked
+## Background: What γ Is and How It Is Read
 
 ### The dephasing rate in one paragraph
 
@@ -78,9 +78,10 @@ environment:
     ρ₀₁(t) = ρ₀₁(0) · exp(−2γt)
 
 The qubit does not forget *whether* it is 0 or 1. It forgets that it was
-*both at once*. On IBM quantum hardware, this coherence decay time is
-measured as T2* (typically 50-200 microseconds), corresponding to
-T2* = 1/(2γ) in the convention used throughout this repository. In the
+*both at once*. In this model the coherence is down to 1/e after the time 1/(2γ). On a
+chip it fades through relaxation and slow drifts of the phase as well, and a measured
+T2* holds those too; which γ belongs to which measured time stands in the
+[Glossary](../../docs/GLOSSARY.md#the-t₂--γ-conversion). In the
 mathematical framework for open quantum systems (the Lindblad master
 equation), γ appears in the dissipator:
 
@@ -92,19 +93,19 @@ dephasing; the factor 2 in the coherence decay above comes from this
 dissipator acting on ρ₀₁ from both sides. Standard quantum computing
 treats the second term as the enemy.
 
-### Why this channel was invisible
+### Who reads γ already, and what this page adds
 
-The entire quantum computing industry is organized around minimizing γ.
+The quantum computing industry is organized around minimizing γ.
 Error correction codes, dynamical decoupling sequences, decoherence-free
-subspaces, better materials, colder cryostats. Every tool is designed to
-fight dephasing. When the research community defines γ as "the problem to
-be solved," nobody asks whether γ itself carries structure. The instruments
-to read it have existed since QuTiP (2012). The Lindblad equation is from
-1976. The palindromic spectral symmetry we exploit was computable at any
-point in the last two decades. It was not hidden; it was unexamined.
-
-This is a recurring pattern in science: when an entire field agrees that
-something is an obstacle, nobody thinks to read it as a message.
+subspaces, better materials, colder cryostats: tools that
+fight dephasing. γ is read as well: noise spectroscopy reconstructs the
+spectrum of the noise at a qubit, with mature machinery
+([Noise Asymmetry as a Symmetry Scalar](../../docs/outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md),
+Section 1). What this page reads is a pattern of rates over the sites, through
+the chain the sites form. The palindromic symmetry of the spectrum, in the
+literature since 2012
+([Prosen's PT symmetry of Lindbladians](../../docs/LITERATURE_REVIEW.md#pt-symmetric-liouvillians-prosen-2012)),
+is not needed for it.
 
 ### The palindromic spectral structure
 
@@ -121,13 +122,12 @@ suite (87,376 eigenvalues, zero exceptions) and proven for arbitrary graphs
 within that palindromizer-admitting Hamiltonian/channel family
 ([Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md)).
 
-**Why this matters for the channel:** At the declared N=5 operating point the
-response Jacobian is **full rank**: infinitesimal changes in the five gamma
+**Why this matters for the channel:** At one N=5 operating point, every rate at
+0.05, the response Jacobian is **full rank**: infinitesimal changes in the five gamma
 coordinates produce linearly independent first-order directions. This is local
-identifiability, not global recovery of every per-site profile. The palindrome
-supplies the mode bookkeeping this readout is organized by (the paired
-immune/decaying sectors); the full rank itself does not require the
-palindrome (it survives palindrome breaking, see
+identifiability, not global recovery of every per-site profile. The readout
+uses observables and no modes, and neither it nor the full rank needs the
+palindrome (the rank survives palindrome breaking, see
 [gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py)).
 
 ### CΨ: the metric
@@ -165,36 +165,38 @@ does not locate the physical source "outside."
 
 ## Test 1: Random vs Correlated γ Profiles
 
-**Setup:** N=5 chain, Heisenberg coupling J=1.0, initial state |+⟩⁵.
-50 random γ profiles (each γᵢ ∈ [0.03, 0.07]) compared against 8
+**Setup:** N=5 chain, Heisenberg coupling J(XX + YY + ZZ) with J=1.0, initial state
+|+⟩⁵, read at t = 5. 50 random γ profiles (each γᵢ ∈ [0.03, 0.07]) compared against 8
 structured profiles (gradient and reverse gradient, V-shape, peak,
 step and reverse step, alternating and reverse alternating).
 
-**Result:** Only 1 of 8 structured profiles (V-shape) is distinguishable
+**Result:** Against this one draw of 50, only 1 of 8 structured profiles is distinguishable
 from random at the 95th percentile using a 10-feature vector (single-qubit
-purities + pair CΨ values + end-to-end mutual information).
+purities + pair CΨ values + end-to-end mutual information), and by 3 %. It is the V-shape
+[0.07, 0.06, 0.05, 0.06, 0.07], and it is also the loudest: its rates add up
+to 0.31, those of the other seven to between 0.21 and 0.27.
 
-**Interpretation:** A single measurement at one time point, using basic
-features, is insufficient to reliably detect spatial structure. The signal
-exists but is weak in this minimal feature space. This motivates the
-optimization in the later sections.
+**Interpretation:** This test shows no spatial structure. What sets the V-shape
+apart may be its total alone. Two profiles with the same total are compared in
+Test 3.
 
 ---
 
 ## Test 2: Time-Varying γ Detection
 
 **Setup:** Same system, three scenarios: constant γ, sudden jump (γ₂
-doubles at t=10), slow sinusoidal drift.
+doubles at t=10), slow sinusoidal drift, γ₂ = 0.05 + 0.03·sin(2πt/15).
 
 **Result:**
-- **Jump:** Detectable in the MI time derivative (max |dMI/dt| at t=11,
-  one time unit after the jump). Qubit 2 purity shows a visible kink.
-- **Drift:** Purity trajectory deviates by up to 0.022 at early times.
-  Effect fades as the system decoheres toward its steady state.
+- **Jump:** The purity of qubit 2 falls below that of the constant run, 0.540
+  against 0.545 at t = 12. The mutual information of the two ends answers too,
+  but by 0.000002 per step of 0.1 at most, far below any noise considered here.
+- **Drift:** At t = 4 the purity of qubit 2 lies 0.022 below that of the constant
+  run, at t = 12 only 0.001. From t = 7.5 to 15 the sine runs below its mean and
+  takes back the noise it had added.
 
-**Interpretation:** γ changes over time are detectable from internal
-observables, but the signal is strongest at early times, before
-decoherence homogenizes the system.
+**Interpretation:** A change of γ in time shows in the purity of the qubit it
+falls on.
 
 ---
 
@@ -210,7 +212,7 @@ quantum state of the system from inside. The question: can Bob figure out
 which noise pattern Alice chose, purely from his quantum measurements?
 
 **Setup:** Alice selects one of 4 dephasing profiles for a 5-qubit chain.
-Bob measures 10 quantum observables and uses nearest-neighbor template
+Bob reads 10 numbers off the state and uses nearest-neighbor template
 matching to classify which profile Alice selected.
 
 **Alice's alphabet (4 symbols, 2 bits):**
@@ -226,37 +228,47 @@ matching to classify which profile Alice selected.
 Tr(ρᵢ²), 4 nearest-neighbor CΨ values, 1 end-to-end mutual information.
 Nearest-neighbor template matching (Euclidean distance in feature space).
 
+"Observables" on this page are these readings. None of the ten is the mean of one
+measured operator: each is computed from the state of a site or of a pair, and to have
+that state one measures many runs under one and the same profile. The simulation takes
+the states as given. So one reading, and every number of bits on this page, stands for a
+whole batch of runs, not for one use of a line.
+
 ### Classification Accuracy
 
-| Noise σ | t=1 | t=3 | t=5 | t=8 | t=12 |
-|---------|-----|-----|-----|-----|------|
-| 0.000 | **100%** | **100%** | **100%** | **100%** | **100%** |
-| 0.001 | 100% | 100% | 100% | 81.5% | 83% |
-| 0.005 | 100% | 100% | 100% | 74.5% | 78% |
-| 0.010 | 100% | 100% | 95.5% | 72.5% | 66% |
-| 0.050 | 59.5% | 51% | 45.5% | 46% | 35% |
+| Noise σ | t=1 | t=2 | t=3 | t=5 | t=8 | t=12 |
+|---------|-----|-----|-----|-----|-----|------|
+| 0.000 | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** |
+| 0.001 | 100% | 100% | 100% | 100% | 81.5% | 83% |
+| 0.005 | 100% | 100% | 100% | 100% | 74.5% | 78% |
+| 0.010 | 100% | 99% | 100% | 95.5% | 72.5% | 66% |
+| 0.050 | 59.5% | 49% | 51% | 45.5% | 46% | 35% |
 
 (σ = Gaussian noise added to each feature; 200 trials per configuration.)
 
 ### Key Findings
 
-1. **Perfect classification at σ=0** at every sampled measurement time for
-   this four-profile alphabet. Bob identifies Alice's choice in these runs.
+1. **At σ = 0 the four profiles are told apart** at every sampled measurement time.
+   What is compared there is the template itself, so the row says that the four
+   vectors differ.
 
-2. **Optimal measurement time: t = 1-3.** Early measurements carry the
-   strongest signal (before decoherence homogenizes the feature vectors).
+2. **Of the six times read, the first three, t = 1 to 3, are the best.**
 
-3. **Noise threshold: σ ≈ 0.008.** Below this, accuracy is near-perfect.
+3. **Noise threshold at t = 5: σ ≈ 0.008**, a third of the smallest template
+   distance. Below this, accuracy is near-perfect.
    Above, the closest symbol pair (Gradient → vs ←, distance 0.024) blurs.
+   At t = 8 and 12 the two gradients lie closer still, and σ = 0.001 already
+   confuses them.
 
-4. **Symmetric vs asymmetric profiles separate first.** Mountain vs Valley
-   (template distance 0.112) survives up to σ ≈ 0.04. The left-right
-   gradients (distance 0.024) are much harder to distinguish.
+4. **At t = 5 the profiles with the most different totals separate first.**
+   Mountain (Σγ = 0.23) vs Valley (0.27), template distance 0.112, survives up
+   to σ ≈ 0.04. The left-right gradients (both 0.25, distance 0.024) are much
+   harder to distinguish.
 
 ### What Bob Actually Sees
 
-The most informative features are the **edge qubit purities** Pur(Q0)
-and Pur(Q4):
+What moves most between the profiles sits at the **two ends of the chain**: the
+purities of the end qubits and the CΨ of the end pairs (t = 5):
 
 | Feature | Gradient → | Gradient ← | Mountain | Valley |
 |---------|-----------|-----------|----------|--------|
@@ -265,9 +277,9 @@ and Pur(Q4):
 | CΨ(0,1) | 0.241 | 0.253 | 0.277 | 0.222 |
 | CΨ(3,4) | 0.253 | 0.241 | 0.277 | 0.222 |
 
-The **symmetry pattern** distinguishes the profiles: Mountain and Valley
-are symmetric (Pur(Q0) = Pur(Q4)), while the gradients are asymmetric.
-The direction of asymmetry determines left vs right.
+The gradients are asymmetric, and the direction of the asymmetry tells left from
+right. Mountain and Valley are symmetric (Pur(Q0) = Pur(Q4)), and the level tells one
+from the other.
 
 ---
 
@@ -278,8 +290,8 @@ The direction of asymmetry determines left vs right.
 | Microscopic origin of γ | **Open**; the reduced model takes γ as input |
 | γ has per-site structure | **Measured** (IBM T2, an echo time, varies per qubit) |
 | Four declared profiles are distinguishable | **Observed in the N=5 simulation** (100% at σ=0) |
-| Channel capacity (empirical) | **2 bits** (4-symbol alphabet) |
-| Practical noise threshold | σ < 0.008 for full alphabet |
+| What the four symbols carry at σ = 0 | **2 bits**, the size of the alphabet |
+| Practical noise threshold | σ < 0.008 for full alphabet, at t = 5 |
 
 The declared spatial gamma alphabet can function as an information channel in
 this simulation. Arbitrary spatial profiles are not shown to be perfectly or
@@ -309,14 +321,14 @@ walk through). The initial experiment proved the crack exists. This
 section widens it into a doorway.
 
 The initial Alice-Bob test proved the channel exists, but it used only
-4 symbols and 10 features. How wide is the channel really? Can we make
-it robust against noise?
+4 symbols and 10 features. How far apart can the four symbols be brought, so that
+noise confuses them less?
 
 **Script:** [bridge_optimization.py](../../simulations/bridge_optimization.py)
 
 ### Three independent optimizations
 
-| Optimization | d_min | σ_thresh | Accuracy at σ=0.05 |
+| Optimization | d_min | σ_thresh = d_min/3 | Accuracy at σ=0.05 |
 |-------------|-------|---------|--------|
 | Baseline (10 features, t=2) | 0.059 | 0.020 | 58% |
 | Extended features (25) | 0.075 | 0.025 | 64% |
@@ -324,7 +336,11 @@ it robust against noise?
 | High contrast γ ∈ [0.01, 0.09] | 0.119 | 0.040 | 82% |
 | **All combined (150 features)** | **0.515** | **0.172** | **100%** |
 
-### Result: 21.5× wider channel
+The ten features here are the five single-site purities, the CΨ of the four
+neighbouring pairs and the purity of the end pair, not its mutual information. The six
+times are t = 0.5 to 3 in steps of 0.5.
+
+### Result: the symbols lie 21.5× further apart
 
 The optimized configuration achieves **100% classification at σ = 0.10**
 (10% measurement noise; the table above shows the σ = 0.05 column, the
@@ -338,27 +354,27 @@ baseline 0.059 (10 features at t = 2), it is 8.7×.
 
 ### What works and why
 
-**Time series is the biggest single lever (3.1×).** Different γ profiles
-produce different *trajectories*, not just different endpoints. Measuring
-at 6 time points provides temporal diversity, analogous to a RAKE receiver
-in mobile phone networks (a technique that combines the same signal
-arriving at slightly different times to improve reception).
+**Reading more often is the biggest single lever (3.1×).** Different γ profiles
+produce different *trajectories*, not just different endpoints, and 6 time points
+give 60 numbers instead of 10. Each of them carries the same σ as before, and that is
+bought: a run is read once, so six times ask for six sets of runs. With the same number
+of runs in all, each reading would be √6 times as noisy, and of the 3.1 only about 1.25
+would be left.
 
 **γ contrast scales linearly** with template distance. Doubling the contrast
 (the range of γ values Alice can use) approximately doubles the distances.
 
-**|+⟩⁵ is the optimal initial state in this tested receiver family; GHZ is
-completely blind here (d_min = 0).** At fixed `Σγ`, the GHZ populations are
-unchanged and its off-diagonal pair depends on the rates only through `Σγ`, so
-the tested observables cannot distinguish rate placement. The product state
+**Of the three starts tried, |+⟩⁵, |01010⟩ and GHZ, |+⟩⁵ is the best, and GHZ is
+completely blind here (d_min = 0).** Everything read here belongs to one site or
+to two, and every one-site and two-site state of GHZ is diagonal and stands
+still, whatever the rates. The one thing that moves is the coherence between
+|00000⟩ and |11111⟩. It belongs to all five sites at once and is not read, and
+it would tell the total alone: it is a single XOR mode, an exact eigenmode at
+−2Σγ ([XOR Space](../spectral/XOR_SPACE.md)). The product state
 `|+⟩⁵` exposes site-resolved responses in this protocol.
 
-This is an operational result of the stated profile-discrimination protocol.
-The palindrome side explains the GHZ zero: GHZ's coherence is a single XOR
-mode, an exact eigenmode at −2Σγ, so it reads the rate profile only through
-`Σγ`, whatever the placement, and its one-site marginals stay I/2
-([XOR Space](../spectral/XOR_SPACE.md)). The ranking of the other receivers is this
-protocol's own result.
+The ranking of the receivers is an operational result of the stated
+profile-discrimination protocol.
 
 **The optimizations are multiplicative:** 1.3 × 2.0 × 3.1 ≈ 8× for the
 individual factors (each against the t = 2 baseline 0.059), and the
@@ -377,7 +393,8 @@ The Alice-Bob experiment used 4 symbols (2 bits). A separate calculation asks
 how much information a *local linear Gaussian approximation* could carry at
 one operating point. It uses the SVD (singular value
 decomposition: a way to find the independent "axes" of a communication
-channel and how strong each one is) of the channel matrix and Shannon's
+channel and how strong each one is) of the channel matrix (the 25 features at the
+same six times, answering small changes around γ = 0.05 on every site) and Shannon's
 waterfilling theorem (allocate more power to strong channels, less to
 weak ones, like filling a pool with an uneven floor: water goes where
 there is room).
@@ -388,8 +405,8 @@ the Jacobian matrix (∂observables/∂γ) plus waterfilling power allocation.
 
 ### 5 independent spatial channels
 
-The system has 5 qubits, and indeed 5 independent information channels,
-one for each qubit in the chain. Each channel corresponds to a spatial
+The system has 5 qubits, and indeed 5 independent information channels, as
+many as there are rates. Each channel corresponds to a spatial
 mode: a specific pattern of noise across the sites.
 
 | Channel | Gain | Spatial mode (eigenvector) | Bits |
@@ -416,9 +433,10 @@ identifiability at this N=5 point, not a global inverse.
 | 0.10 | 3.6 | ~12 |
 | 0.20 | 2.3 | ~5 |
 
-The 15.5-bit row is conditional on the linearization, power constraint,
-Gaussian-noise model and selected features. It is not evidence for 13.4 bits
-of globally achievable headroom.
+The 15.5-bit row is conditional on the linearization, the power constraint
+(rate changes of 0.02 per site), the
+Gaussian-noise model and the selected features. It is a local number, not the
+capacity of the channel.
 
 ### Physical interpretation
 
@@ -439,84 +457,96 @@ If you have a background in signal processing or communications
 engineering, everything above has a direct translation into concepts
 you already know. This section provides that translation. If you do
 not have this background, you can skip to
-[How the Palindrome Enables the Channel](#how-the-palindrome-enables-the-channel).
+[What the Palindrome Adds](#what-the-palindrome-adds).
 
 For readers with a signal processing or engineering background, this
 result maps directly onto familiar concepts.
 
 **The γ profile is a spatial signal.** Alice modulates the dephasing rate
 across N sites. This is amplitude modulation of a spatial carrier. Bob's
-quantum observables are receivers. The palindromic mode structure acts as
-a matched filter bank: each mode responds differently to each site's γ.
-The response Jacobian is full rank at the tested point, including under the
-palindrome-breaking control described below.
+quantum observables are receivers, an antenna array of twenty-five: five
+purities, ten pair CΨ, five ⟨X⟩ and five ⟨Z⟩, the last of which stay at zero
+from |+⟩⁵ and hear nothing.
+Their response Jacobian is full rank at the tested point.
 
 **Classical analogues:**
 
 | Quantum system | Signal processing equivalent |
 |---------------|----------------------------|
 | γ profile across sites | Transmitter modulation pattern |
-| Palindromic Liouvillian modes | Matched filter bank / antenna array |
-| Mode amplitudes from observables | Received signal vector |
+| The twenty-five observables | Antenna array |
+| Their values at the sampled times | Received signal vector |
 | Jacobian SVD | Channel estimation |
 | Template matching | Maximum likelihood detection |
-| Time series measurement | Temporal diversity (RAKE receiver) |
+| Time series measurement | Combining more readings of one signal |
 
 **What a signal engineer would recognize:**
 
 The system is a **MIMO channel** (Multiple-Input Multiple-Output): N
-γ-inputs, ~N² observable outputs. The 21.5× optimization is mostly
-**diversity gain** (time + feature diversity). The noise threshold
-σ = 0.172 corresponds to **SNR ≈ 10 dB** for reliable detection (an
-engineering reading of the committed σ_thresh; the dB figure itself is
-not computed in the scripts).
+γ-inputs, ~N² observable outputs. Of the 8.7× by which the optimization moves the
+symbols apart against its baseline at t = 2, a factor of 4 is **combining gain** (more
+times and more features, each at the same σ) and a factor of 2 is contrast.
 
-The GHZ failure (d_min = 0) is a **rank deficiency**: GHZ projects onto
-a single mode, destroying all spatial resolution. This is the quantum
-analogue of using one omnidirectional antenna instead of a phased array.
-The product state |+⟩⁵ is the phased array: each qubit is an independent
-receiver element.
+The GHZ failure (d_min = 0) is a channel of **rank zero** for these receivers:
+nothing they read moves (see above).
+The product state |+⟩⁵ is the other extreme: its readings answer all five
+rates, each in a direction of its own.
 
 ---
 
-## How the Palindrome Enables the Channel
+## What the Palindrome Adds
 
-The palindromic spectral symmetry of the Liouvillian is the frame this
-channel is read through, and the exact bookkeeping of where the signal
-lives.
+The channel is read from observables. The palindrome does not carry it; it
+keeps an exact account in the spectrum underneath.
 
 Within the F1 Hamiltonian/channel scope, Π pairs every eigenvalue at decay rate
-d with a partner rate `2 Sigma gamma-d`. This pairing creates a **bijection** between the immune sector
-(populations, slow decay) and the decaying sector (coherences, fast decay).
-When γ is changed at one site, *both* sectors respond, but they respond
-differently because the immune and decaying sectors have different
-sensitivity to each site's γ.
+d with a partner rate `2 Sigma gamma-d`, for every γ profile. So when γ is
+raised by δ at one site, the two rates of a pair move by amounts that add up to
+2δ: what the slow partner does not feel, the fast one does.
 
-The measured response matrix (the Jacobian ∂observables/∂γ) has
-**full rank**: perturbing γ at site k changes the mode amplitudes in a
+The computed response matrix (the Jacobian ∂observables/∂γ) has
+**full rank**: perturbing γ at site k moves the observables in a
 direction that is **linearly independent to first order at this point** from
 perturbations at any other site. The SVD analysis verifies this (5 non-zero
 singular values for 5 sites, condition number 14.8). The full rank itself is not
 *caused* by the palindrome. The discriminating probe
 ([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py))
 breaks the palindrome with a spectator amplitude-damping channel
-(palindrome residual ~1e-1 instead of ~1e-14) and the γ-Jacobian stays
-full rank at essentially the same conditioning (17 vs 18). What the
-palindrome contributes is not the rank but the *reading*: the exact
-mode pairing that says where the dephased information sits (immune vs
-decaying sector) and makes the response interpretable mode by mode.
+(palindrome residual ~1e-1 instead of ~1e-14). With ten observables at six
+times its γ-Jacobian stays full rank at nearly the same conditioning, 17
+against 18 with the palindrome whole.
+
+Single modes can read the rates too, each taken in its own block. Neither the
+bonds nor the light change the number of ones on either side of ρ, so L falls
+into blocks, the same ones for every γ profile. On the four-qubit chain tried,
+with every rate at 0.05, (|00⟩ + |11⟩)/√2 on the first two qubits and |0⟩ on the other
+two, the start lies in four blocks, which hold 49 modes, and 43 of these stand alone at
+their eigenvalue in their block. How much of the start each of the 43 carries, phase
+included, answers all four rates (condition number 18.5, read along the same mode at
+equal rates, by its left eigenvector, that mode taken at length 1), for small changes
+([Reading the 30%](../../simulations/reading_the_30_percent.py), Test 3).
+
+An eigensolver that is not told the blocks sees less. Only 28 of the 256 modes
+stand alone in the whole spectrum; the others share an eigenvalue, nearly always
+with modes of other blocks, and what it hands back for them is some mixture,
+whose amplitudes change with the mixture. The 28 lie in the block with two ones
+on each side, the only one that flipping every qubit maps to itself. A chain of
+odd length has no such block, and no mode of it stands alone in its whole
+spectrum. Here the 28 still answer all four rates (condition number 41). The
+chain's mirror and the flip of every qubit, taken together, leave the start's
+part in this block as it is, so the 22 modes even under the two together carry it
+and answer the sums of the rates of mirrored sites (the two ends, the two inner
+ones), and the six odd ones are empty at equal rates and answer the differences
+([F131](../../docs/ANALYTICAL_FORMULAS.md#f131)).
 
 In simpler terms: the finite alphabet has distinct fingerprints, and the local
 Jacobian resolves five infinitesimal directions. Neither result proves that
-every profile in a larger domain has a unique fingerprint. The palindrome can
-organize where to look but does not guarantee the distinction.
+every profile in a larger domain has a unique fingerprint, and the palindrome
+does not guarantee the distinction.
 
-This connection between palindromic spectral symmetry and channel capacity
-appears to be new. The palindrome itself was described by
-[Haga et al. (2023)](https://arxiv.org/abs/2305.01894) in the context of
-Liouvillian skin effects (their "incoherenton grading" is equivalent to our
-XY-weight classification). The interpretation of this symmetry as an
-information channel is, to our knowledge, first presented here.
+Sorting the modes by their XY-weight is also in the literature: Haga et al.
+(2023) call that count the incoherenton number of a mode
+([Literature Review](../../docs/LITERATURE_REVIEW.md#incoherentons-haga-et-al-2023)).
 
 ---
 
@@ -535,9 +565,9 @@ The key prior results that this analysis builds on:
   through N=8 in the reported suite (87,376 eigenvalues, zero exceptions).
   ([docs/proofs/MIRROR_SYMMETRY_PROOF.md](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md))
 
-- **Reading the 30%:** The N=5 response Jacobian has full rank at the tested
-  point, so its pseudo-inverse resolves local perturbations. This is not a
-  global inverse theorem.
+- **Reading the 30%:** The steady state keeps nothing of the γ profile, so the
+  profile has to be read while the state still moves. Observables read it, and
+  so do the modes, taken block by block.
   ([simulations/reading_the_30_percent.py](../../simulations/reading_the_30_percent.py))
 
 - **CΨ = 1/4 boundary:** The discriminant boundary of the recurrence's
@@ -561,7 +591,7 @@ No proprietary tools or closed-source dependencies.
 |--------|-----------------|---------|
 | [gamma_signal_analysis.py](../../simulations/gamma_signal_analysis.py) | Tests 1-3 (classification) | ~57 min |
 | [bridge_optimization.py](../../simulations/bridge_optimization.py) | Optimization sweep | ~124 min |
-| [channel_capacity.py](../../simulations/channel_capacity.py) | SVD + Shannon capacity | ~5 min |
+| [channel_capacity.py](../../simulations/channel_capacity.py) | SVD + Shannon capacity | ~100 s |
 
 All scripts are in [`simulations/`](../../simulations/), all results in [`simulations/results/`](../../simulations/results/).
 Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
@@ -576,16 +606,12 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
   [Resonance, Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md) (the
   system is a soundbox, not a telephone). This document's
   "What This Does NOT Claim" section already carried the hedge.
-- The optimization line continued in
-  [Gamma Control](GAMMA_CONTROL.md) (the two-lever noise law: less Σγ
-  within a shape, concentration at the centre at fixed Σγ) and
-  [Resonant Return](RESONANT_RETURN.md) (SVD-guided profiles 6-10×,
-  then the edge-concentrator closed form), and the time-domain side in
+- The optimization line, begun in
+  [Gamma Control](GAMMA_CONTROL.md) (for the mutual information of the two end
+  pairs: less Σγ within a shape, concentration at the centre at fixed Σγ), continued in
+  [Resonant Return](RESONANT_RETURN.md) (for the summed mutual information of
+  neighbours: SVD-guided profiles at 6 to 10 times its V-shape, then the edge-concentrator closed form), and the time-domain side in
   [Relay Protocol](../dynamics/RELAY_PROTOCOL.md).
-- The mechanism attribution was scoped 2026-07-21: the full-rank
-  response matrix survives palindrome breaking
-  ([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py));
-  the palindrome is the reading frame, not the cause of the rank.
 
 ---
 
@@ -593,7 +619,9 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
 
 - Lindblad, G. (1976). "On the generators of quantum dynamical semigroups."
   Commun. Math. Phys. 48, 119-130.
-- Haga, T. et al. (2023). "Liouvillian skin effect." arXiv:2305.01894.
+- Haga, T., Nakagawa, M., Hamazaki, R. and Ueda, M. (2023). "Quasiparticles of
+  decoherence processes in open quantum many-body systems: Incoherentons."
+  Phys. Rev. Research 5, 043225. arXiv:2211.14991.
   (Incoherenton grading = palindromic XY-weight classification)
 - Bose, S. (2003). "Quantum communication through an unmodulated spin chain."
   PRL 91, 207901. (Entanglement transport through spin chains)
@@ -606,11 +634,11 @@ Repository: https://github.com/Kesendo/R-equals-C-Psi-squared
 
 - [Incompleteness Proof](../../docs/proofs/INCOMPLETENESS_PROOF.md): a nonzero dissipative centre certifies an open modeled subsystem; gamma's microscopic origin remains open
 - [Mirror Symmetry Proof](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md): palindromic theorem
-- [Reading the 30%](../../simulations/reading_the_30_percent.py): the
-  decoder script (full-rank response matrix, pseudo-inverse γ
-  reconstruction; results in
+- [Reading the 30%](../../simulations/reading_the_30_percent.py): what the
+  steady state, single modes and single Pauli observables tell about γ
+  (results in
   [reading_the_30_percent.txt](../../simulations/results/reading_the_30_percent.txt))
 - [The Bridge Was Always Open](../../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md): synthesis
-- [Gamma Control](GAMMA_CONTROL.md): the two-lever noise law; centre concentration +46%, V-shape +6% at matched Σγ
+- [Gamma Control](GAMMA_CONTROL.md): the two-lever noise law; at Σγ = 0.13, all of it on the centre +46%, [.01, .03, .05, .03, .01] +6%
 - [Bridge Optimization](../../simulations/results/bridge_optimization.txt): raw data
 - [Channel Capacity](../../simulations/results/channel_capacity.txt): SVD results

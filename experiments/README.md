@@ -8,7 +8,8 @@ do not promote one into another.
 
 V-Effect precision fence: the N=3 **V-Effect census** reports **14/36** hard
 cases. Its retained **four-decimal** frequency-bin comparison is **11/4**; the
-separate coarser **three-decimal** side table is **8/4**. The **F6 Q-edge gain**
+separate coarser **three-decimal** side table is **8/4**; zero is one of the
+counted values each time. The **F6 Q-edge gain**
 `V(N)=Q_max/Q_mean=1+cos(pi/N)` is a different, within-N object.
 
 **Area folders.** Every experiment lives in the area its content belongs to (a hardware page by what it
@@ -77,9 +78,10 @@ On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one r
 
 ### 2. The dephasing channel (15.5 bits, a local estimate)
 The spatial profile of dephasing rates across a qubit chain can carry a
-signal: in a noiseless simulation, four patterns set in the rates were read back from
+signal: in a noiseless simulation, four patterns set in the rates were told apart from
 internal quantum observables without an error. The 15.5 bits are a local
-estimate at one operating point and 1% measurement noise.
+estimate at one operating point, for rate changes of 0.02 per site and 1%
+measurement noise.
 
 → **[Dephasing Noise as Information Channel (γ as Signal)](gamma/GAMMA_AS_SIGNAL.md)**
 → **[Practical γ Control (the two-lever noise law)](gamma/GAMMA_CONTROL.md)**
@@ -116,13 +118,13 @@ interference require additional gates.
 
 | Experiment | Key finding |
 |-----------|------------|
-| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: four γ profiles read back without an error in a noiseless simulation, 15.5 bits as a local estimate, 5 independent SVD channels, 21.5× optimization |
-| [γ Control](gamma/GAMMA_CONTROL.md) | Two-lever noise law: within a shape less Σγ wins; at fixed Σγ concentration at the centre wins (+46%, the V-shape only +6%; the March +124% was a Σγ confound); AC modulation falsified; the March decoder's resolution figure did not survive its control |
+| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: four γ profiles told apart without an error in a noiseless simulation, 15.5 bits as a local estimate, 5 independent SVD channels, 21.5× optimization |
+| [γ Control](gamma/GAMMA_CONTROL.md) | Two-lever noise law, for the mutual information of the two end pairs: within a shape less Σγ wins at the rates swept; at fixed Σγ concentration at the centre wins (at Σγ = 0.13 +46%, the V-shape only +6%; the March +124% was a Σγ confound); a fast AC modulation averages out, a slow one counts by what falls before the reading; the March decoder's resolution figure did not survive its control |
 | [Relay Protocol](dynamics/RELAY_PROTOCOL.md) | Finite N=11 comparison: about +84.0% from stored values at unmatched time/dose; nominal 0.78/stage executes as 0.75/stage, not an isolated scheduling benefit |
 | [Scaling Curve](dynamics/SCALING_CURVE.md) | MI vs chain length (N=3 to N=11), hierarchy falsification, push vs pull principle |
 | [Resonant Return](gamma/RESONANT_RETURN.md) | SVD-optimal profiles (10×), sacrifice-zone formula (360× at N=5 through 68× at N=15, peak Sum-MI transport, ε→0 sim), frequency pulsing falsified. The formula: gamma_edge = N*gamma_base - (N-1)*epsilon |
 | [Finite-N SumMI Scan](dynamics/SIGNAL_ANALYSIS_SCALING.md) | Edge-concentrated profile evaluated at N=2–15. SumMI increases on the sampled rows, but the quadratic fit misses N=11/13/15 by 6%/12%/19%; no asymptotic law, constant brake, or two-channel mechanism is inferred |
-| [Temporal Sacrifice](crossing/TEMPORAL_SACRIFICE.md) | On an N=7 chain sampled every half time unit, the endpoint MI is largest in the row in which the endpoint pairs are first seen below CΨ = ¼; the grid does not decide whether the two coincide, and no fold mechanism was observed. With Bell+bath: CΨ oscillates around ¼ (81 crossings at J=5.0). MI pulses at each crossing. Damped: each cycle deposits irreversible reality |
+| [Temporal Sacrifice](crossing/TEMPORAL_SACRIFICE.md) | On an N=7 chain sampled every half time unit, the endpoint MI is largest in the row in which the endpoint pairs are first seen below CΨ = ¼; the grid does not decide whether the two coincide, and no fold mechanism was observed. With Bell+bath: CΨ oscillates around ¼ (135 crossings by t = 20 at J=5.0) while the MI pulses and the swing dies away |
 | [CMRR Break under Non-Uniform γ](dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md) | Non-uniform dephasing breaks the CMRR coherence selection rule. Effect is mode-selective: gradient profiles show +1.35 slope, single-site bumps −0.19 (the gradient is reflection-odd and has no k=1 content) |
 | [Light Dose Response](gamma/LIGHT_DOSE_RESPONSE.md) | Per-sector dose response to dephasing is nonlinear; mechanism is eigenvector rotation (not mode-crossing). SE sector R²=0.889 per-mode but sector-min R²=0.404. Interior sector (dim=100) most nonlinear, edge sector (dim=5) nearly linear |
 | [Gamma as Binding](gamma/GAMMA_AS_BINDING.md) | Per-sector rate sensitivity (superseded by [Light Dose Response](gamma/LIGHT_DOSE_RESPONSE.md)). Sacrifice profile slows SE sector to 0.318 vs uniform 1.502; 134% nonlinearity from eigenvector rotation |
@@ -175,7 +177,7 @@ interference require additional gates.
 | [The Mirror under a Shared Field](mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md) | Under correlated Z dephasing, for a real X^⊗N-even H, the palindrome's price becomes the operator {Σc†c, ·}, and when the covariances sum to a positive number (a positive semidefinite Kossakowski matrix, H keeping the all-0 and all-1 states as eigenstates) the global mirror breaks, as it does, for a valid field, wherever the decay operator takes one value above its average on an excitation number and H conserves the popcount and commutes with X^⊗N (a far-end mode decaying faster than the mirror allows; under one common covariance of either sign at every N), and at weak enough coupling for every pattern with a covariance and every H, and for either sign, with a positive semidefinite matrix that has a covariance and the H taken traceless and commuting with X^⊗N, the spectrum's third moment breaks the pairing of its complex eigenvalues wherever the covariances weighted by the squared Hamiltonian's two-site ZZ content sum to zero or less; for a field shared alike by every pair and a popcount-conserving, X^⊗N-even H, each block pairs with its image about a centre set by its distance from half filling; on the open XY chain the spectator ladder survives any real symmetric correlation, the sideways ladder commutes under no correlated field, though under one common covariance it still carries eigenvectors, their eigenvalues shifted |
 | [XOR Space](spectral/XOR_SPACE.md) | The N+1 fastest modes X^⊗N·P_k are left and right eigenvectors, so a state's XOR share is invariant: GHZ's coherence 100%, W's 0% (N ≥ 3); the mixed-XY predictor is retired |
 | [Depolarizing Palindrome](mirror/DEPOLARIZING_PALINDROME.md) | Why depolarizing noise breaks the palindrome: 1:3 per-site split vs 2:2 for Z-dephasing |
-| [V-Effect](mirror/V_EFFECT_PALINDROME.md) | Finite broken/control census: N=3 has 14/36 hard cases; the four-decimal fixture is 11/4 and the separate three-decimal side table is 8/4. In the cross-generator comparison, simultaneous Hamiltonian and dephasing-profile changes prevent attributing the extra bins to palindrome failure; in the within-N 11/4 fixture, H changes while dephasing is held fixed, so it likewise is not a causal palindrome-failure mutation. |
+| [V-Effect](mirror/V_EFFECT_PALINDROME.md) | Finite broken/control census: N=3 has 14/36 hard cases; the four-decimal fixture is 11/4 and the separate three-decimal side table is 8/4. In the comparison across sizes (2 frequencies in each pair, 109 in the five joined) the number of sites and the bonds change, the dephasing is the same on every site, and the palindrome holds in both; in the within-N 11/4 fixture H changes while dephasing is held fixed, and eight combinations that keep the palindrome have 12, so the break is not what brings the frequencies. |
 | [N→∞ Palindrome](mirror/N_INFINITY_PALINDROME.md) | Bare Z-dephasing dissipator only: Pauli-string counts C(N,k)·2^N give a binomial rate census over k, whose centered large-N counting profile approaches a Gaussian. This does not establish the interacting Liouvillian's density or an operational past/future boundary |
 | [Error Correction](mirror/ERROR_CORRECTION_PALINDROME.md) | Finite-code overlap diagnostics under an F1-compatible generator; the former 90% right-eigenvector-coordinate hierarchy is withdrawn as basis-dependent for a non-normal Liouvillian. Π is represented as an order-four operator |
 | [Cavity Modes Formula](dynamics/CAVITY_MODES_FORMULA.md) | At Σγ = 0: Stat(N) = Sum_J m(J,N)*(2J+1)^2 (Clebsch-Gordan). Exact for chain, lower bound for symmetric topologies. Star has N-1 harmonic frequencies, chain has rich irrational spectrum |
@@ -216,7 +218,7 @@ interference require additional gates.
 | [Majorana Axis Modes](spectral/MAJORANA_AXIS_MODES.md) | Historical N=4 center-line scan of the XY chain. Its counts on the line and at the point are exact: 94 on the line, 18 at `λ=−Σγ` (the eigenvalue's multiplicity), 119 two-member F1 orbits for the rest; its reading of the 18 as individually Π-fixed, self-conjugate vectors and its golden-ratio mechanism are withdrawn |
 | [Survivor Flip and Reflection-Odd](spectral/SURVIVOR_FLIP_AND_REFLECTION_ODD.md) | Gate-first on the Heisenberg chain N = 6 at Q = 1, 2 and N = 4 at Q = 1: the half-filling survivor is X^⊗N-odd, reflection-odd, not fixed by staggered particle-hole, and dark with real λ, one antisymmetric Neumann density wave; on the rings that wave is a twofold level with both reflection parities, and on the ring N = 4 at Q = 2 the survivor is the energy mode's Néel pattern, even under both |
 | [Slow-Mode R-Parity](spectral/SLOW_MODE_R_PARITY.md) | Slow-mode spectrum decomposed by site-reflection parity at N=4, 5, 6: the stationary subspace is exclusively R-even (dim N+1), the first slow band R-balanced, F86 lives entirely in R-even, leaving a parallel R-odd channel awaiting a probe |
-| [V-Effect Boundary Localization](mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md) | Computational (Tier 1-2), residual 10⁻¹⁵ at N=3, 4: the residual's diagonal blocks vanish exactly on the extreme XY-weight sectors w = 0 and w = N for every two-body bilinear H (proven, [PROOF_ZERO_IMMUNITY](../docs/proofs/PROOF_ZERO_IMMUNITY.md)); on the diagonal all breaking sits in 0 < w < N and needs a non-truly term with two X/Y letters, off the diagonal it reaches the extremes; one unit XY bond breaks by ‖M\|(w,w)‖² = 32·C(N−2, w−1)·2^(N−2) |
+| [V-Effect Boundary Localization](mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md) | Computational (Tier 1-2), residual 10⁻¹⁵ at N=3, 4: the residual's diagonal blocks vanish exactly on the extreme XY-weight sectors w = 0 and w = N for every two-body bilinear H (proven, [PROOF_ZERO_IMMUNITY](../docs/proofs/PROOF_ZERO_IMMUNITY.md)); on the diagonal all it leaves sits in 0 < w < N and needs a non-truly term with two X/Y letters, off the diagonal it reaches the extremes; one unit XY bond leaves ‖M\|(w,w)‖² = 32·C(N−2, w−1)·2^(N−2) |
 | [V-Effect Fine Structure](mirror/V_EFFECT_FINE_STRUCTURE.md) | Computational (Tier 1-2): the 36 two-term combos re-run under the strict operator equation give 33 broken vs 3, against the V-Effect's 14 vs 22; the gap is a new 19-case soft-break class the spectrum-pairing test missed |
 | [Two-Term Palindrome: Klein Routing](mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md) | Computed (Tier 2), bit-exact at N=3, 4, 5: the 12 two-term Hamiltonians that break X-parity yet keep the mirror are routed onto their hidden-symmetry Q families by the Klein-Vierergruppe index of their bilinears |
 | [The Palindrome Classifier](mirror/THE_PALINDROME_CLASSIFIER.md) | First reading of the settled C# palindrome classifier as a tool: it reads Hamiltonian terms, not the 4^N spectrum, so it never meets the N=8 wall. Charts the protected interior and the two coasts (field, frustration) where protection ends |
@@ -257,7 +259,7 @@ interference require additional gates.
 | [Quantum Sonar](dynamics/QUANTUM_SONAR.md) | Passive detection of hidden observers through spectral shifts. IBM investigation: qubit detuning dominates |
 | [Theta-Palindrome-Echo](crossing/THETA_PALINDROME_ECHO.md) | θ connects to the channel (r=0.87 with fidelity), not to the echo |
 | [Orphaned Results](crossing/ORPHANED_RESULTS.md) | Topology as gatekeeper, antiferromagnet crossing, echo characterization |
-| [Optimal QST Encoding](dynamics/OPTIMAL_QST_ENCODING.md) | Negative result: standard encoding already near-optimal |
+| [Optimal QST Encoding](dynamics/OPTIMAL_QST_ENCODING.md) | Bonds and waiting qubits have to be chosen together: at γ = 0.05 2:1 bonds with \|0⟩\|0⟩ give 0.886 and equal bonds with a singlet 0.958; without noise the singlet gives 1 |
 | [Star Confocal Limit](spectral/STAR_CONFOCAL_LIMIT.md) | Tier 1 derived: the star's Casimir gap gives Im_max = J·N/2 for every N ≥ 3 and every (J, γ). Saturation max\|Im λ\| = ΔE_max is universal, but the star uniquely minimises ΔE_max among connected graphs (searched N ≤ 6) |
 | [The Hub Kills the Horizon](spectral/THE_HUB_KILLS_THE_HORIZON.md) | Refuted (Tier 2, numerical) at N=5, 6, 7: the wheel graph builds no coherence-horizon bridge from star to ring at any ε ∈ [0.1, 50]. The hub, not the bandwidth, is decisive; removing it restores a finite Q* |
 
@@ -402,7 +404,7 @@ interference require additional gates.
 | [K-Dosimetry](gamma/K_DOSIMETRY.md) | Exact exposure number for the Hamiltonian-dead \|+⟩^⊗N: K = γt = −¼·ln(2P^(1/N) − 1) at every γ and J (0.980469 at N = 2, purity 0.26); Bell+ and \|01⟩ stop at purity ½; the edge concentrator needs 1.196× the total exposure at N = 4 |
 | [Neural Gamma Cavity](substrates/NEURAL_GAMMA_CAVITY.md) | WITHDRAWN 2026-08-25: 97.3% pairing was the matching tolerance, Dale's law made no difference, the 18 unpaired modes were an ordering artifact. Standing: a limit cycle at the same parameters, shortest sampled period 5.74 time constants, growing towards both folds; and a zero-multiplicity excess in the wiring. The band label does not stand: the integrated model has no time constant, so its Hz are a stipulation |
 | [Trapped Light Localization](dynamics/TRAPPED_LIGHT_LOCALIZATION.md) | K_death = 2.303 wherever the 2γ regime exists; surviving mode energy center-localized (ratio 1.26–1.34); N+1 immortal modes; gamma plays algebraic role of c (Tier 4-5) |
-| [Hydrogen Bond Qubit](../docs/water/HYDROGEN_BOND_QUBIT.md) | Zundel cation proton crosses CΨ = 1/4 fold 6 times in 21 fs; every water molecule produces ~10-70 fold crossings per picosecond |
+| [Hydrogen Bond Qubit](../docs/water/HYDROGEN_BOND_QUBIT.md) | One O-H...O coordinate as a two-level model under chosen Z-dephasing: at J/γ = 1, CΨ falls back through 1/4 at 0.07 to 1.32 ps; no Q, crossing count or rate is given for water or the Zundel cation |
 | [Primordial Qubit Algebra](mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) | Π creates proper Z₂-graded super-algebra M_{2\|2}(ℂ) with block-off-diagonal L_c; Tomita-Takesaki connection ruled out (Π linear, J anti-linear) |
 | [N=5 Check](foundations/N_EQUALS_FIVE_CHECK.md) | All six N-scaling metrics (max multiplicity, fraction distinct, slow-mode rate, slow/Σγ, max sector dimension) are monotonic with N. N=5 is not extremal on any axis; repeated N=5 appearance is selection bias from IBM Torino chain hardware, not physics |
 | [Exchange from the V-Effect](mirror/EXCHANGE_FROM_V_EFFECT.md) | Tier 1-2: the V-Effect bridge between two Heisenberg pairs generates an effective exchange J_eff = (3/8)α²/J, the 3/8 prefactor derived from Pauli algebra alone, numerics at N=4 matching second-order PT to 1.4% at α=0.05 |
@@ -431,7 +433,8 @@ palindromic structure connects to Liouvillian symmetry classification
 
 **If you are a signal processing engineer:** Start with
 [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) and its signal engineering perspective.
-The system is a quantum MIMO channel with palindromic matched filters.
+It reads the chain as a MIMO channel: five site rates in, twenty-five
+observables out.
 
 **If you want to reproduce results:** Every experiment links to its
 simulation script. All use NumPy + SciPy. Typical runtime: seconds to

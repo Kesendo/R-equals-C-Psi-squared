@@ -356,8 +356,7 @@ measurements at different detector purities.
 This result closes the conceptual loop opened in Section 8 of
 [Dynamic Entanglement](../crossing/DYNAMIC_ENTANGLEMENT.md):
 
-1. **Decoherence cements the past** (destroys coherence, makes
-   crossings irreversible).
+1. **Decoherence cements the past** (destroys coherence).
 2. **Decoherence creates blind spots** (selects which subsystems
    can evolve freely).
 3. **The Hamiltonian builds new potential** (creates entanglement

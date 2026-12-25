@@ -28,6 +28,9 @@ Test cases:
 5. H = ZZ on bond (0,1) + XY on bond (1,2). Breaks bit_b.
    Expected: w=0, w=3 still palindromic. w=1, w=2 break.
 
+"Break" is said here of the relation with this one Π. A spectrum can still pair by
+another mirror, as in Tests 3 and 5 (experiments/mirror/V_EFFECT_PALINDROME.md, §1).
+
 Only the diagonal blocks and the Π-paired blocks are printed; every block is
 read by veffect_residual_all_blocks.py.
 """

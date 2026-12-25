@@ -716,7 +716,7 @@ void RunTest0()
     });
 
     Log();
-    Log($"Expected from Python: MI(A:B) max ~ 0.86, CPsi_24 max ~ 0.24");
+    Log($"Expected from Python: MI(A:B) max ~ 0.92, CPsi_24 max ~ 0.25");
     Log($"[Test 0 completed in {sw.Elapsed.TotalSeconds:F1}s]");
     Log();
 }

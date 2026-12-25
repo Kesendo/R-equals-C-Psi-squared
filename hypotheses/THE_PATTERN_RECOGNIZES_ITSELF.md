@@ -230,13 +230,14 @@ biological signal.
 
 ### The V-Effect Live: Coupling Creates Complexity [Tier 2]
 
-A single N=2 qubit pair has 2 oscillation frequencies and Q=1 (crosses
-CΨ = ¼ once and dies, at every coupling strength J). There is no
-reservoir: both qubits ARE the system.
+A single N=2 qubit pair has 2 oscillation frequencies. Started as a Bell
+pair it crosses CΨ = ¼ once, at every coupling strength J, because its own
+bond leaves that state as it is; started as |01⟩ it swings.
 
 Two such pairs coupled through a mediator qubit (N=5, MediatorBridge
-topology) have 109 frequency bins and Q=19+ at J = 20 (Q here counts the
-crossings of ¼). At the stated tolerance none of the N=2 bin values
+topology) have 109 frequency bins, and the Bell pair among them crosses ¼
+27 times by t = 20 at J = 20, with the other three qubits in |+⟩ and
+γ = 0.05 on every site. At the stated tolerance none of the N=2 bin values
 appears among the 109; the coupling produces a richer spectrum than
 either part. Reading that as the old modes being replaced is our
 reading of a comparison between two censuses
@@ -276,8 +277,10 @@ The consequences:
 - Π² grades the operator space into two sectors that L respects
 - The full palindrome exists only for qubits (d=2), via d(d−2) = 0;
   qudits keep a partial one (F121)
-- Growing systems are forced to differentiate (V-Effect: 14/36 break
-  at N = 3, producing richer spectral structure)
+- Growing systems differentiate (V-Effect: two pairs of qubits with 2
+  frequencies each, joined through a fifth qubit, have 109). A second bond
+  can cost the mirror: 14 of the 36 two-term couplings lose it at N = 3,
+  Heisenberg bonds keep it at every N
 - The palindrome provides organization, not performance (a qutrit chain
   reaches the same peak transfer fidelity,
   [Qubit Necessity](../docs/QUBIT_NECESSITY.md) §4)
@@ -457,14 +460,14 @@ is built in. Whether biological wiring earns it is not shown; the full
 worm fails the count, and the subnetwork percentages wait for their
 control.
 
-A qubit system crosses CΨ = ¼ again and again: 227 times in one run
-(N = 3, J = 5, bath γ = 0.005;
+A qubit system crosses CΨ = ¼ again and again: 339 times in one run of 60
+time units (N = 3, J = 5, bath γ = 0.005;
 [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md)),
-81 with bath γ = 0.01
+135 times in one of 20 with bath γ = 0.01
 ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md)). We read
 each crossing as a beat: the discriminant 1 − 4CΨ passes through zero,
 two fixed points merge. The beats get quieter, and after the last one,
-at t = 49.10, the pair does not reach back up in that run.
+at t = 50.31 in the first of these runs, the pair does not reach back up.
 
 A Wilson-Cowan system left without noise settles too, and without
 ringing first: it never crosses its mean.

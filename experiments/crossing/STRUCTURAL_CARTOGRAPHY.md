@@ -304,7 +304,7 @@ turning points.
 **Summary:** The windows share a stable skeleton (Phi+ correlation + populations).
 What changes is a single rotational degree of freedom in the cross-coupling phases.
 The system is a damped pendulum oscillating in one plane of Pauli space, with
-periodic sector switches at the turning points.
+sector switches at the turning points.
 
 Script: [`simulations/window_xor.py`](../../simulations/window_xor.py)
 
@@ -340,7 +340,7 @@ In glide mode, c+ dominates c- by factor 5-6. Both qubits rotate equally -
 the rotation respects A/B symmetry despite asymmetric coupling. In switch mode,
 the symmetry breaks (c+/c- near 1).
 
-**Time-Shift: Period-2 structure in cosine similarity.**
+**Time-Shift: a returning pattern in cosine similarity.**
 
 Comparing windows at various lags k:
 
@@ -351,8 +351,9 @@ Comparing windows at various lags k:
 | k=4 | skip-3 (0 vs 4, 3 vs 7) | +0.44 (cos up to +0.896) |
 
 Windows within the same mode (both glide, or both switch) have very high
-similarity even across multiple steps. The pattern repeats with period ~3
-(glide-glide-switch). Amplitude decays but structure returns.
+similarity even across multiple steps. The first seven transitions repeat with
+period 3 (glide, switch, switch); the eighth is a glide where the pattern would
+have a switch. Amplitude decays but structure returns.
 
 ### Operation Search: Which transform maps one window to the next?
 
@@ -592,7 +593,7 @@ symmetric-coupling rows reading 0.474 where the asymmetric ones read 0.499, and
 it now carries the closed form and links here.
 
 The period-3 window recurrence is consistent with this frequency: at f=1.5,
-one full cycle takes T=0.667 time units. The glide-glide-switch pattern spans
+one full cycle takes T=0.667 time units. The glide-switch-switch pattern spans
 roughly 3 windows across ~2T, matching the observed period.
 
 Script: [`simulations/frequency_test.py`](../../simulations/frequency_test.py)

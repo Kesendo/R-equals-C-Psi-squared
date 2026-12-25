@@ -422,11 +422,13 @@ def question_2():
     log("  At bifurcation: x* = Ψ/(α-1), C* = (α-1)^{α-1} / (α^α · Ψ^{α-1})")
     log("  CΨ_α* = C* · Ψ = (α-1)^{α-1} / (α^α · Ψ^{α-2})")
     log()
-    log("  For α = 2: CΨ* = 1/4              (Ψ-independent!)")
-    log("  For α ≠ 2: CΨ* depends on Ψ       (NOT universal!)")
+    log("  For α = 2: CΨ* = 1/4, whatever Ψ is")
+    log("  For α ≠ 2: CΨ* depends on Ψ")
+    log("  In its own product C_α·Ψ^{α-1} every α > 1 has a fixed threshold,")
+    log("  (α-1)^{α-1} / α^α.")
     log()
 
-    log(f"  {'α':>4}  {'Threshold (Ψ=1/3)':>18}  {'Threshold (Ψ=1/2)':>18}  {'Universal?':>10}")
+    log(f"  {'α':>4}  {'Threshold (Ψ=1/3)':>18}  {'Threshold (Ψ=1/2)':>18}  {'Same?':>10}")
     log("  " + "-" * 56)
     for alpha in [1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 10.0]:
         for psi_val in [1/3, 1/2]:
@@ -445,10 +447,8 @@ def question_2():
                 log(row)
 
     log()
-    log("  RESULT: Only α=2 gives a Ψ-independent (universal) threshold.")
-    log("  This is WHY purity Tr(ρ²) is the natural choice:")
-    log("  it is the UNIQUE Renyi order where the bifurcation boundary")
-    log("  does not depend on the state's coherence.")
+    log("  RESULT: in the product CΨ only α=2 has a threshold free of Ψ.")
+    log("  That product is the one we chose; it is the own product of α=2.")
     log()
 
 
@@ -468,5 +468,5 @@ if __name__ == "__main__":
 
     total = _time.time() - t_start
     log(f"Total runtime: {total:.1f}s ({total/60:.1f} min)")
-    log(f"Results saved to: {OUT_PATH}")
+    log("Results saved to: simulations/results/k_scaling_and_renyi.txt")
     _outf.close()

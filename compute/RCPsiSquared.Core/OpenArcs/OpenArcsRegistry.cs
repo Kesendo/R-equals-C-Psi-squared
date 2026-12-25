@@ -3064,10 +3064,12 @@ public static class OpenArcsRegistry
                 "section 7; keep the two in sync.",
             NextStep: "S3 DONE 2026-07-05: docs/outbound/STATE_TRANSFER_DECAY_STRUCTURE.md wraps QST_BRIDGE " +
                 "into the adapter genre (the PST-mirror-coupling vs decay-reflection label COLLISION disarmed up " +
-                "front, the likely misroute; three-layer falsifiable prediction: the 8gamma/3 envelope + " +
-                "gamma-invariant timing + the 2:1 optimum, aimed at the tunable-coupling quantum-dot platform; " +
-                "all transfer numbers honestly tiered simulation-only, the negative one-shot I_coh carried " +
-                "along). S1 DONE 2026-07-05: docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md leads with the " +
+                "front, the likely misroute; falsifiable prediction: one flipped qubit on the star with two equal " +
+                "bonds, whose coherence with the mediator fades at the two rates 8gamma/3 and 10gamma/3, told " +
+                "apart by their frequencies, aimed at the tunable-coupling quantum-dot platform; the readout time " +
+                "that hardly moves with gamma and the best bond ratio, near 2 from |0>|0> and 1 from a waiting " +
+                "singlet, stand beside it to tune by; all transfer numbers " +
+                "honestly tiered simulation-only, the one-shot I_coh positive at gamma = 0.05). S1 DONE 2026-07-05: docs/outbound/SHIFTED_ORDER4_CHIRAL_SYMMETRY.md leads with the " +
                 "Pi placement + the shifted-generator, sectorwise involutive P relation + the finite-size spectral-statistics " +
                 "data point (the complete irreducible SRP class remains open; Poisson-like and filling-associated movement toward the GinUE comparison " +
                 "are separate measured axes in their executed windows); the grounding survey settled the lead: K/BDI is Hamiltonian-" +
@@ -3180,7 +3182,7 @@ public static class OpenArcsRegistry
                 "re-flown RUN 3 at --dose-scale 0.378105 (r* = e^-0.25, per-step r 0.767-0.788), " +
                 "pre-registered 919116e, fresh chain [50,51,58,71,72], job d95a33sql68s73cad7fg: the rule " +
                 "fires 5/5 both legs; the x2 fix verified 3 ways + the code (SOUND, kept). (2) THE OBSERVABLE " +
-                "IS COMPROMISED: zero-QPU exact sim of the flown circuit (simulations/" +
+                "IS COMPROMISED: zero-QPU exact sim of the flown circuit (simulations/hardware/" +
                 "ab_classical_mixing_check.py, all three doses) shows the artifact fraction is " +
                 "DOSE-DEPENDENT: the frozen struct-K16 sink's created Sum-MI is 62-95% classical-mixing " +
                 "artifact vs a TRUE dephasing channel at the run-3 dose, 56-96% at the run-2 half dose, but " +
@@ -7373,7 +7375,7 @@ public static class OpenArcsRegistry
                 "spectrum is palindromic about -Sum(g_down+g_up)/2 for the Hamiltonians it names, derived at every N for an H " +
                 "commuting with X^N and Y^N); the operational light " +
                 "content was always sender-side " +
-                "(GAMMA_AS_SIGNAL's Alice SETS the rates, 15.5 bits at 1% measurement precision; the " +
+                "(GAMMA_AS_SIGNAL's Alice SETS the rates, 15.5 bits as a local estimate; the " +
                 "relay protocol; 'Alice designs antennas, not signals', " +
                 "CMRR_BREAK_NONUNIFORM_GAMMA:124), Alice and Bob being protocol roles, not ontological " +
                 "eyes. WHAT " +
@@ -8860,7 +8862,8 @@ public static class OpenArcsRegistry
                 "+0.189 percent near gamma_5 = 2 and crosses to -10.76 at 100, while the " +
                 "window-mean occupation of the centre falls from 0.0663 to 0.0310. That " +
                 "is Zeno at the bottleneck, and it is a counterexample on this " +
-                "preparation to experiments/gamma/GAMMA_CONTROL.md line 31. NOTE ON THE " +
+                "preparation to the mediator clause in the Abstract of " +
+                "experiments/gamma/GAMMA_CONTROL.md. NOTE ON THE " +
                 "NUMBERS: the window mean is NOT window-converged, unlike this entry's " +
                 "peak; the centre reads 0.0809, 0.0497, 0.0272 percent at t_max = 20, 40, " +
                 "80 and the other seats fall in step, so the quotable quantity is the " +

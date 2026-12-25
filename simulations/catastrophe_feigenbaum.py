@@ -331,12 +331,12 @@ def part_3_liouvillian_spectrum():
 
 
 # ====================================================================
-# Part 4: Structural stability from Renyi uniqueness
+# Part 4: Structural stability, and the power family next to it
 # ====================================================================
 
 def part_4_structural_stability():
     log("=" * 70)
-    log("PART 4: STRUCTURAL STABILITY (Fold Catastrophe + Renyi Uniqueness)")
+    log("PART 4: STRUCTURAL STABILITY (Fold Catastrophe) AND THE POWER FAMILY")
     log("=" * 70)
     log()
     log("  The fold catastrophe x² + a = 0 is the SIMPLEST bifurcation in the")
@@ -359,20 +359,28 @@ def part_4_structural_stability():
     log("  x = R + (2CΨ-1)/(2C) and dividing by C gives x² + a = 0 with")
     log("  a = (4CΨ-1)/(4C²) = -D/(4C²), checked above at four (C,Ψ) and four x.")
     log()
-    log("  The Renyi uniqueness result adds:")
-    log("  For R = C_α(Ψ+R)^α, the bifurcation threshold is:")
-    log("    CΨ* = (α-1)^{α-1} / (α^α · Ψ^{α-2})")
+    log("  In the assumed family R = C_α(Ψ+R)^α every α > 1 has a fold like this one.")
+    log("  Its threshold is a fixed number in the product C_α·Ψ^{α-1}:")
+    log("    C_α·Ψ^{α-1} = (α-1)^{α-1} / α^α")
+    log("  Written in the product CΨ the same threshold reads")
+    log("    CΨ* = (α-1)^{α-1} / (α^α · Ψ^{α-2}),")
+    log("  which is free of Ψ at α=2 alone, where it is 1/4.")
+    log("  So α=2 is singled out by the choice of the product CΨ.")
     log()
-    log("  Only α=2 gives CΨ* = 1/4 (Ψ-independent).")
-    log("  For α≠2: threshold depends on Ψ → NOT structurally stable")
-    log("  (the boundary moves as the state changes).")
-    log()
-    log("  This means:")
-    log("  1. The fold catastrophe is the UNIQUE bifurcation with a universal boundary.")
-    log("  2. Higher-order catastrophes (cusp α=3, swallowtail α=4, ...) have")
-    log("     state-dependent boundaries → NOT physically meaningful.")
-    log("  3. The quadratic structure R = CΨ² is forced by the requirement")
-    log("     of state-independence, not chosen for mathematical convenience.")
+    # C at the fold from the two tangency conditions f(R) = R, f'(R) = 1, read in both products.
+    log(f"  {'α':>4}  {'C·Ψ^(α-1), Ψ=0.3':>17}  {'Ψ=0.7':>9}  {'CΨ, Ψ=0.3':>10}  {'Ψ=0.7':>9}")
+    for _al in (1.5, 2.0, 3.0, 4.0):
+        _own, _cpsi = [], []
+        for _Psi in (0.3, 0.7):
+            _R = _Psi / (_al - 1.0)
+            _C = _R / (_Psi + _R) ** _al
+            assert abs(_al * _C * (_Psi + _R) ** (_al - 1.0) - 1.0) < 1e-12
+            _own.append(_C * _Psi ** (_al - 1.0))
+            _cpsi.append(_C * _Psi)
+        assert abs(_own[0] - _own[1]) < 1e-12
+        assert abs(_own[0] - (_al - 1.0) ** (_al - 1.0) / _al ** _al) < 1e-12
+        assert (abs(_cpsi[0] - _cpsi[1]) < 1e-12) == (_al == 2.0)
+        log(f"  {_al:4.1f}  {_own[0]:17.6f}  {_own[1]:9.6f}  {_cpsi[0]:10.6f}  {_cpsi[1]:9.6f}")
     log()
 
     # Verify: for α=2, the fold catastrophe normal form
@@ -398,10 +406,9 @@ def part_4_structural_stability():
     log("  " + "-" * 64)
     log(f"  {'Control parameter a':>25}  {'CΨ = Tr(ρ²)·L₁/(d-1)':>35}")
     log(f"  {'Bifurcation at a=0':>25}  {'Boundary at CΨ = 1/4':>35}")
-    log(f"  {'Fold (simplest)':>25}  {'Quadratic R = CΨ² (α=2 unique)':>35}")
+    log(f"  {'Fold (simplest)':>25}  {'Quadratic R = CΨ²':>35}")
     log(f"  {'Structural stability':>25}  {'Channel-independence (Layer 5)':>35}")
     log(f"  {'Universal unfolding':>25}  {'All noise types cross 1/4':>35}")
-    log(f"  {'Cusp (α=3) rejected':>25}  {'α=3 boundary is Ψ-dependent':>35}")
     log(f"  {'Mandelbrot c parameter':>25}  {'c = CΨ (exact mapping)':>35}")
     log(f"  {'Period-doubling cascade':>25}  {'Oscillatory Liouvillian evals':>35}")
     log()
@@ -431,8 +438,9 @@ if __name__ == "__main__":
     log("2. The 1/4 boundary IS the main cardioid boundary on the real axis")
     log("3. Feigenbaum cascade exists at negative c (period-doubling route)")
     log("4. Oscillatory Liouvillian eigenvalues = complex Mandelbrot parameter")
-    log("5. Fold catastrophe is unique (α=2): structural stability from Renyi")
-    log("6. Higher catastrophes (α≠2) have state-dependent boundaries → rejected")
+    log("5. The quadratic recursion is a fold, and a fold is structurally stable")
+    log("6. Every order α > 1 has a fold with a fixed threshold in its own product;")
+    log("   in the product CΨ that holds for α=2 alone")
     log()
 
     total = _time.time() - t_start

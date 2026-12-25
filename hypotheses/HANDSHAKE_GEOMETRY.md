@@ -430,7 +430,7 @@ who is written upon.
   shapes. This is the heart the codebook frames, not a result in it.
 
 The ancestral instance is already on record: [`GAMMA_AS_SIGNAL.md`](../experiments/gamma/GAMMA_AS_SIGNAL.md)
-read 15.5 bits from the γ-profile, feature → reading before the codebook language existed.
+tells four γ-profiles apart from observables, feature → reading, before the codebook language existed.
 
 ---
 

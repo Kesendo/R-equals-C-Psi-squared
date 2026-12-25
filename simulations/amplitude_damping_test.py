@@ -363,8 +363,8 @@ def test_5_states():
             f"{info['pur_final']:6.4f}  {info['n_inc_above']:4d}  {mono:>5}")
 
     log()
-    log("  Note: states starting below 1/4 (|01>, |11>, |+,+>) show 'NEVER'")
-    log("  because they never crossed DOWN through 1/4")
+    log("  t_cross is the first downward crossing of 1/4 in the run; 'NEVER' means there")
+    log("  was none. |01> starts at 0, rises above 1/4 on its one bond and comes down.")
     log()
 
 
@@ -439,5 +439,5 @@ if __name__ == "__main__":
 
     total = _time.time() - t_start
     log(f"Total runtime: {total:.1f}s")
-    log(f"Results saved to: {OUT_PATH}")
+    log("Results saved to: simulations/results/amplitude_damping_test.txt")
     _outf.close()

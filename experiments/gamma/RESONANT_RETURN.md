@@ -3,7 +3,7 @@
 <!-- CROSSING-CURRENT -->
 
 <!-- Keywords: sacrifice zone dephasing optimization, spatial gamma profile formula,
-edge qubit noise concentration, SVD palindromic eigenstructure response matrix,
+edge qubit noise concentration, SVD response matrix observables against site rates,
 180× improvement vs V-shape, ENAQT environment-assisted quantum transport,
 spatial dephasing profile optimization, trivial formula beats optimizer,
 single qubit sacrifice all noise one edge, R=CPsi2 resonant return experiment -->
@@ -88,7 +88,8 @@ it into independent "modes": patterns of noise that each have a
 distinct effect on the system. Think of it like decomposing a chord
 into individual notes; each note contributes something different.
 
-Response matrix R: 10 palindromic features × 5 sites.
+Response matrix R: 10 observables × 5 sites. The observables, read at t = 5, are
+the five site purities, the four neighbour CΨ and the end-to-end MI.
 SVD singular values: 6.28, 0.82, 0.50, 0.38, 0.07.
 
 The two dominant modes have completely different character:
@@ -112,7 +113,7 @@ creates extreme contrast: γ_center = 0.018 (almost no noise), γ_edge = 0.070
 | SVD 1+2 | [0.077, 0.062, 0.042, 0.062, 0.077] | 0.000802 | 2.6× |
 | Anti-SVD | [0.039, 0.079, 0.050, 0.021, 0.061] | 0.000295 | 0.95× |
 
-**The palindrome knows more than our intuition.** V-shape was accidentally
+**The matrix knew more than our intuition.** V-shape was accidentally
 in the right direction (edges higher than center) but not extreme enough.
 The optimal profile has γ_center/γ_edge = 0.26 (V-shape: 0.71).
 
@@ -124,8 +125,9 @@ frequencies? Like pushing a swing at exactly the right moment? This was
 the hypothesis. It turned out to be wrong, but the failure taught us
 something important.
 
-**Original test:** MI(0, N−1) for |+⟩⊗5 is identically zero - wrong
-observable (product state has zero endpoint MI regardless of γ).
+**Original test:** MI(0, N−1) from |+⟩⊗5 is identically zero, pulsed or not,
+because noise that is the same on every site leaves the chain a product there.
+Wrong start for the question.
 
 **Redesigned test (March 24):** Bell(0,1) ⊗ |0⟩³ initial state,
 Sum-MI (all adjacent pairs) as observable. RK4 propagation, dt=0.05,
@@ -235,12 +237,15 @@ the palindromic frequency.
 | Mode 2 × slow (w_dom/10) | 2.000 | 1.00× |
 | Mode 2 × 2w_dom | 2.000 | 1.00× |
 
-Note: Peak Sum-MI = 2.000 is the initial Bell-state entanglement (t=0).
-All profiles decay identically from this peak. The temporal modulation
-changes nothing about the decay trajectory.
+Note: Peak Sum-MI = 2.000 is the Bell pair's own mutual information at t = 0,
+so the peak cannot tell the rows apart. The curves can: at t = 2 the static
+profile has 0.680 and the pulsed ones 0.658 to 0.671, at t = 20 it has 0.0185
+and they have 0.0178 to 0.0179
+([v2](../../simulations/results/resonant_return_v2.txt)).
 
-**All predictions falsified.** Temporal modulation adds nothing, even with
-spatial structure. The palindrome is a **spatial antenna only**, not temporal.
+**All predictions of a gain falsified.** Pulsing adds nothing from this start,
+even with spatial structure. Every row carries the mode 2 pattern, so the test
+says nothing about where the noise should sit.
 
 ### Test 7: Numerical Optimization - THE SACRIFICE ZONE (v2/v3)
 
@@ -376,12 +381,6 @@ across the chain stays the same, only its distribution changes.
 | 9 | V-shape | 0.004744 | 1× | - |
 | 9 | **Formula (ε=0.001)** | **0.619** | **131×** | 30s |
 | 9 | **Formula (ε→0)** | **0.658** | **139×** | 30s |
-
-(The N=9 V-shape 0.004744 was re-run 2026-07-20 via
-`dotnet run -c Release -- profile 9 0.09,0.08,0.07,0.06,0.05,0.06,0.07,0.08,0.09`;
-`formula_scaling.txt` rounds it to 0.005, from which the committed
-factors 139×/131× do not reproduce. From the unrounded value:
-0.658/0.004744 = 138.7, 0.619/0.004744 = 130.5.)
 | 11 | V-shape | 0.009 | 1× | - |
 | 11 | **Formula (ε=0.001)** | **0.843** | **91×** | ~12 min |
 | 11 | **Formula (ε→0)** | **0.901** | **97×** | ~12 min |
@@ -391,6 +390,12 @@ factors 139×/131× do not reproduce. From the unrounded value:
 | 15 | V-shape | 0.021 | 1× | - |
 | 15 | **Formula (ε=0.001)** | **1.309** | **63.5×** | ~1h |
 | 15 | **Formula (ε→0)** | **1.407** | **68×** | ~1h |
+
+(The N=9 V-shape 0.004744 was re-run 2026-07-20 via
+`dotnet run -c Release -- profile 9 0.09,0.08,0.07,0.06,0.05,0.06,0.07,0.08,0.09`;
+`formula_scaling.txt` rounds it to 0.005, from which the committed
+factors 139×/131× do not reproduce. From the unrounded value:
+0.658/0.004744 = 138.7, 0.619/0.004744 = 130.5.)
 
 The formula is not an approximation; within the tested asymmetric-γ family
 it is the optimum DE was converging toward but never reached (a global-optimum
@@ -425,7 +430,7 @@ We are not aware of prior work optimizing spatial dephasing profiles; the ENAQT 
 
 The discovery progressed through three levels of understanding:
 
-**Level 1: SVD (Tests 1-5).** The palindromic response matrix revealed
+**Level 1: SVD (Tests 1-5).** The response matrix showed
 that mode 2 (edge-hot, center-cold) creates the spatial contrast needed
 for information transfer. Mode 1 (uniform) is useless despite having
 the highest singular value. This gave 6-10× improvement over V-shape.
@@ -636,7 +641,8 @@ Every additional sacrifice point fragments the coherent region. Two short
 coherent segments interfere less than one long one - not additively, but
 destructively.
 
-**Engineering conclusion:** two non-mixable design rules exist:
+**Engineering conclusion:** for this start, |+⟩⊗N, the noise profile has two
+non-mixable design rules:
 1. Maximize total network bandwidth: single edge sacrifice (this formula)
 2. Maximize point-to-point throughput: single center sacrifice (relay)
 

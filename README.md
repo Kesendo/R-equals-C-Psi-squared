@@ -179,7 +179,8 @@ The palindrome holds for all standard coupling models
 (Heisenberg, XY, Ising, XXZ, Dzyaloshinskii-Moriya), all graph
 topologies (for DM, the bipartite ones), non-uniform γ per qubit, Z and
 Y dephasing. It breaks for depolarizing noise, and on a chain of three or
-more sites for 14 of the 36 two-term bond combinations.
+more sites for 14 of the 36 two-term bond combinations, each repeated from bond
+to bond in the same order.
 
 ![The 1024 eigenvalues of a five-site Heisenberg chain with Z-dephasing at γ = 1/4 on every site, in the complex plane; each is joined by a horizontal line to its partner at the same frequency, and every line is centred on the dashed line Re λ = −Σγ = −5/4.](visualizations/readme_palindrome_N5_okabe.png)
 
@@ -382,15 +383,16 @@ below the list):
 5. **Three principal components suffice**: across N = 3–5 they carry
    88–96% of the variance of a simulated feature dashboard, with purity or concurrence, depending on N, tracking the first.
 6. **The γ profile is readable**: 15.5 bits of theoretical capacity in the
-   linearized N = 5 model at an assumed 1% feature noise; four light profiles, 2 bits,
+   linearized N = 5 model, for rate changes of 0.02 per site at an assumed 1% feature noise;
+   four light profiles, 2 bits,
    told apart without error from exact readings in simulation.
 7. **A DD pulse leaves CΨ unchanged at the instant it fires** (Pauli
    invariance, algebraically exact), and DD pulses invert the moment-tower
    pump: switch DD off when the noise itself is the instrument.
 8. **Check the bond before you couple**: Heisenberg, XY and XXZ bonds keep
    the palindrome on any graph, DM only on a bipartite one, and on a
-   chain of three or more sites 14 of 36 two-term bond combinations
-   break it. For a system of
+   chain of three or more sites 14 of 36 two-term bond combinations,
+   repeated from bond to bond in the same order, break it. For a system of
    up to six sites, ask the sextant of section 8.
 
 → [Receiver vs γ-Sacrifice](experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) | [IBM Receiver Engineering](experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md)

@@ -169,8 +169,9 @@ This means:
    through ¼ once and stays below. This is the arrow of time as we read
    it, not entropy, but the irreversibility of measurement. The arrow
    belongs to those decays, not to every trajectory: with a Hamiltonian
-   live a state can come back up (the V-Effect run at J = 20 crossed ¼
-   ten times downward and nine times upward), and even a fixed local
+   live a state can come back up (the V-Effect's Bell pair, at J = 20 and
+   γ = 0.05 on every site, crosses ¼ fourteen times downward and thirteen times
+   upward by t = 20), and even a fixed local
    Lindblad semigroup can carry C·Ψ up through ¼
    ([where the monotonicity story broke](../docs/proofs/PROOF_MONOTONICITY_CPSI.md)).
 

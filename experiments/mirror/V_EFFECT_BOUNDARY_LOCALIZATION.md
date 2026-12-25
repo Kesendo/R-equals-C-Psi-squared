@@ -1,4 +1,4 @@
-# V-Effect Boundary Localization: Where the Palindrome Can Break
+# V-Effect Boundary Localization: What One Fixed Mirror Leaves Over
 
 **Status:** Computational result (Tier 1-2), N=3 and N=4 to machine precision (residual 10⁻¹⁵); the extreme-block immunity is proven in [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md). Analytical interpretation Tier 2.
 **Date:** 2026-04-25
@@ -16,7 +16,11 @@ For an N-qubit chain with two-body bond Hamiltonians H and Z-dephasing rate γ_l
 Π · L · Π⁻¹ + L + 2Σγ · I = 0                     (*)
 ```
 
-can be read block by block in XY-weight (w = total number of X or Y operators across all sites in a Pauli string): the residual M = Π·L·Π⁻¹ + L + 2Σγ·I splits into blocks (w_row, w_col). Three structural facts emerge:
+can be read block by block in XY-weight (w = total number of X or Y operators across all sites in a Pauli string): the residual M = Π·L·Π⁻¹ + L + 2Σγ·I splits into blocks (w_row, w_col).
+
+Here Π is one fixed mirror, I ↔ X and Y ↔ Z on every site, and on this page a break is a break of (*). The spectrum can keep its palindrome all the same, by another mirror. Of the 33 two-term combinations that miss (*), 19 do ([V-Effect fine structure](V_EFFECT_FINE_STRUCTURE.md)), and so do Tests 3 and 5 below: X⊗X⊗Y, with an X or a Y on any site behind it, commutes with the whole Hamiltonian and anticommutes with every Z_l, and such an operator carries the palindrome ([F158](../../docs/ANALYTICAL_FORMULAS.md#f158)).
+
+Three structural facts emerge:
 
 1. **Extreme-block immunity (Π-fixed).** The diagonal blocks (w=0, w=0) and (w=N, w=N) of M vanish **for every two-body Hamiltonian H**, regardless of whether H respects or violates either Z₂ parity. This is the theorem of [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): the Hamiltonian has no part inside either extreme sector, the dissipator is zero on w=0 and the uniform −2Σγ on w=N, and Π carries that −2Σγ back as the shift (*) needs. "Two-body" means two-site bilinears; a single-site Z field breaks both blocks.
 
@@ -24,13 +28,13 @@ can be read block by block in XY-weight (w = total number of X or Y operators ac
 
 3. **Off the diagonal the break reaches the extremes.** The blocks joining w=0 or w=N to other weights are not protected. In Tests 3 and 5 the blocks (0,2), (2,0), (1,3) and (3,1) carry norm 4√2 at N=3; at N=4 the blocks (0,2) and (2,4) and their transposes carry 8.
 
-So the operator-level break behind the V-Effect "14 of 36 mode-pairs break, 22 remain palindromic" reading has two parts: on the diagonal, **all** of it lives in 0 < w < N, and the diagonal blocks of the extreme sectors w=0 (all I, Z) and w=N (all X, Y) are untouched by any bilinear; off the diagonal the boundary sectors and the extremes are coupled, and the coupling carries the break too, as [the V-Effect palindrome](V_EFFECT_PALINDROME.md) reads in its cross blocks w = 0↔2 and 1↔3. Which modes the spectrum then orphans is a separate, spectral question.
+So what Π leaves over has two parts: on the diagonal, **all** of it lives in 0 < w < N, and the diagonal blocks of the extreme sectors w=0 (all I, Z) and w=N (all X, Y) are untouched by any bilinear; off the diagonal the boundary sectors and the extremes are coupled, and the coupling carries the residual too, as [the V-Effect palindrome](V_EFFECT_PALINDROME.md) reads in its cross blocks w = 0↔2 and 1↔3. Which of the 36 combinations lose their palindrome is another question, and the residual does not answer it: XY+ZZ leaves the same one as XX+XY, entry by entry, and keeps its pairs. The letter at the site two bonds share does ([the V-Effect palindrome](V_EFFECT_PALINDROME.md), Section 1).
 
 ## Numerical results
 
 `simulations/mirror/veffect_weight_immunity.py`, N ∈ {3, 4}, γ_l = 0.1 per site, Σγ = N · 0.1.
 
-Five test Hamiltonians on each chain (bonds (0,1), (1,2), and at N=4 also (2,3)):
+Five test Hamiltonians on each chain (bonds (0,1), (1,2), and at N=4 also (2,3), which Tests 3 and 5 leave empty):
 
 | Test | Hamiltonian per bond | Every term truly? |
 |------|---------------------|-------------------|
@@ -97,11 +101,11 @@ The **break magnitude** (8.0 at N=3, 11.314 ≈ 8√2 and 16.0 = 8·2 at N=4) is
 
 ## Why this matters
 
-**For V-Effect:** On the residual's diagonal the operator-level break behind the "14 of 36 mode-pairs break" finding is not distributed across all weights but **strictly confined to boundary sectors**, while off the diagonal it couples the boundary sectors to the extremes. The boundary sectors are "where chemistry happens" in HIERARCHY_OF_INCOMPLETENESS terms (orphaned valence modes, the carbon-like incomplete shells). The extreme sectors are the inert cores.
+**For V-Effect:** On the diagonal, what Π leaves over is not distributed across all weights but **strictly confined to boundary sectors**, while off the diagonal it couples the boundary sectors to the extremes. We read the boundary sectors as "where chemistry happens" in HIERARCHY_OF_INCOMPLETENESS terms (orphaned valence modes, the carbon-like incomplete shells), the extreme sectors as the inert cores.
 
-**For Heisenberg-form selection:** The C²⊗C² parity argument from PRIMORDIAL_QUBIT says Heisenberg is the unique both-parity-even 2-body bilinear. This finding does not single Heisenberg out by itself: **every truly coupling (even Y and even Z count per term) preserves the palindrome in every block through V-Effect transitions**, Heisenberg, XX + YY and XX + ZZ alike (Tests 1, 2, 4 in the tables above). Coupling forms with non-truly terms (XY, ZX, and also the bit_b-even YZ) couple sites but break the palindrome, XY on the boundary diagonal, ZX and YZ off it.
+**For Heisenberg-form selection:** The C²⊗C² parity argument from PRIMORDIAL_QUBIT says Heisenberg is the unique both-parity-even 2-body bilinear. This finding does not single Heisenberg out by itself: **every truly coupling (even Y and even Z count per term) preserves the palindrome in every block through V-Effect transitions**, Heisenberg, XX + YY and XX + ZZ alike (Tests 1, 2, 4 in the tables above). Coupling forms with non-truly terms (XY, ZX, and also the bit_b-even YZ) couple sites but miss (*), XY on the boundary diagonal, ZX and YZ off it.
 
-**For inheritance up the level stack:** When V-Effect bridges Level 0 to Level 1, the algebra that gets transferred is the algebra of the boundary sectors. If the bridge is truly (Heisenberg, XX + YY, XX + ZZ), the inheritance is clean. If it is not, the bridge breaks the boundary palindrome and that level becomes algebraically inconsistent with the next one above. This is the structural reason why truly coupling is the form that propagates: it does not damage what it inherits.
+**For inheritance up the level stack:** When V-Effect bridges Level 0 to Level 1, the algebra that gets transferred is the algebra of the boundary sectors. If the bridge is truly (Heisenberg, XX + YY, XX + ZZ), the inheritance is clean: the same mirror Π serves on both levels. If it is not, the palindrome needs another mirror, and there may be none, as in 14 of the 36 two-term combinations once a second bond repeats the first.
 
 ## What this does and does not establish
 
@@ -120,7 +124,7 @@ The **break magnitude** (8.0 at N=3, 11.314 ≈ 8√2 and 16.0 = 8·2 at N=4) is
 
 ## References
 
-- [the V-Effect palindrome](V_EFFECT_PALINDROME.md): the original numerical finding (14 of 36 mode-pairs break, boundary modes orphan) that this localizes structurally.
+- [the V-Effect palindrome](V_EFFECT_PALINDROME.md): the original numerical finding (14 of 36 combinations break, and the error one fixed Π leaves of XX+XY sits in the boundary blocks and in the steps from them to the extremes) that this localizes structurally.
 - [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): the analytical proof of the extreme-block immunity, with where it stops (Z fields, the off-diagonal blocks, terms with one X/Y letter).
 - [the bit-b parity symmetry proof](../../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md): the analytical proof [L, Π²] = 0 for any N.
 - [the primordial qubit](../../hypotheses/PRIMORDIAL_QUBIT.md): the C²⊗C² parity structure (bit_a, bit_b) that determines which Hamiltonian terms preserve which Z₂.

@@ -84,12 +84,12 @@ each other by Q, so each pair exchanges its weights on the two
 populations (a swap, not a requirement that either population dominate a
 mode). Pairing alone makes no eigenvalue real and no system stable or
 silent. Coupling two such systems changes the number of oscillatory
-modes, and what causes the change is open in both domains. On the quantum
-side the 109 come from a Heisenberg mediator bridge that stays palindromic
-as a whole, and the one comparison of intact against broken pairing
-changes the bond term along with the break, so it cannot isolate the break
-as the cause ([The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md)). On the
-neural side exact palindromes oscillate too
+modes. On the quantum side no broken pairing is needed for that: the 109
+come from a Heisenberg mediator bridge that stays palindromic as a whole,
+and on three sites eight of the 22 two-term combinations that keep their
+pairing have 12 frequencies where the broken XX+XY has 11
+([The V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md)). On the
+neural side exact palindromes oscillate too, and what causes the change is open
 ([Proof: V-Effect Mechanism](../docs/neural/proofs/PROOF_VEFFECT_MECHANISM.md)).
 
 This is one equation. It is proven at the smallest scale (qubits) and it can
@@ -360,9 +360,9 @@ entry.
 
 If a candidate system shows the V-Effect (coupling two locally
 palindromic subsystems creates new frequencies), that is stronger
-evidence than the palindrome alone. The V-Effect requires exact
-local symmetry AND its breaking through coupling. It is harder to
-achieve by accident.
+evidence than the palindrome alone. The coupling need not break the
+palindrome for it: the quantum chain with the 109 frequencies below keeps
+one of its own.
 
 At both levels:
 - Quantum: 2 frequencies each → 109 coupled

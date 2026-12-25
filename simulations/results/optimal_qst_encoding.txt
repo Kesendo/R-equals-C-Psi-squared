@@ -1,172 +1,164 @@
-==========================================================================================
-OPTIMAL QST ENCODING FROM PALINDROMIC STRUCTURE
-Date: 2026-03-19 16:20:23.053740
-gamma = 0.05
-==========================================================================================
+OPTIMAL QST ENCODING: WHAT THE PREPARATION OF THE WAITING QUBITS GIVES, AND WHAT THE COUPLINGS GIVE
+written by simulations/dynamics/optimal_qst_encoding.py
+parts 1, 2, 3 and 6: hub 0, sender 1 (J = 1), receiver 2 (J = 2); Z light 0.05 on each site where no other is named
+F_avg over all pure states sent
 
-==========================================================================================
-SECTION 1: Mode decomposition of standard QST encoding
-  Star topology: hub=0, sender=1, receiver=2, J_SA=1.0, J_SB=2.0
-==========================================================================================
+1. THE READOUT TIME  (both waiting qubits in |0>)
+   largest F_avg up to t = 20: 0.8862 at t = 1.311
+   the maxima, one after the other
+     #       t    F_avg    without light, same time
+     1   0.745   0.7451   0.7610
+     2   1.311   0.8862   0.9366
+     3   1.851   0.6496   0.6654
+     4   2.720   0.5376   0.5272
+     5   3.376   0.7598   0.8480
+     6   3.938   0.7802   0.8974
+     7   4.526   0.5746   0.5766
+     8   5.430   0.5843   0.5989
+   without light the largest F_avg up to t = 20: 0.9418 at t = 18.588
 
-  Standard |100> mode decomposition:
-    Steady (rate~0):     33.26%
-    Slow (rate<Sg):      61.18%
-    Fast (rate>Sg):       5.56%
-    XOR (rate~2Sg):       0.00%
-    Oscillating:         49.96%
+2. EVERY PREPARATION OF THE WAITING QUBITS  (hub, receiver)
+   largest eigenvalue of W(t):  0.886200 at t = 1.311: no preparation gives more, at any time up to 20
+   both in |0>:                 0.886200 at t = 1.311
+   W(t) has the same eigenstates at every time: |00> and |11>, which share one value, the singlet, and its partner;
+   so the best preparation is always among these three
+   their values at t = 1.310:        0.8862 (|0>, |0>), 0.7835 (the singlet), 0.8745 (its partner)
+   each at its own best time:    0.8862 at 1.311, 0.8143 at 0.448, 0.8745 at 1.314
+   waiting (hub, receiver)      F_avg        t
+   |0>, |0>                    0.8862    1.311
+   |1>, |1>                    0.8862    1.311
+   |+>, |+>                    0.8804    1.312
+   |+i>, |+i>                  0.8804    1.312
+   |+>, |0>                    0.8582    1.324
+   |+>, |->                    0.8368    1.335
+   |0>, |1>                    0.8312    1.337
+   |1>, |0>                    0.8312    1.337
+   without light the six that prepare both alike give one curve: largest spread over all times 1e-14
 
-  Standard QST: F_avg = 0.8862 at t = 1.31
+3. EVERY FIXED TURN AT EITHER END
+   both waiting in |0>, best turn:     0.887096 at t = 1.322
+   best turn and best waiting state:   0.894801 at t = 1.308, the largest found at 200 times up to 20, 0.1 apart,
+     and every 0.004 around the best of them
+   20000 turns drawn at random, each with its own best waiting state, at that time: 0.8948
+   above the plain protocol by 0.0009 and 0.0086
 
-==========================================================================================
-SECTION 2: Optimized Alice encoding
-  Optimize Alice's single-qubit state for maximum transfer fidelity
-==========================================================================================
+4. COUPLINGS AND SHAPES  (t up to 8; 'any': the best preparation of the waiting qubits, entangled ones included)
+                                       light 0.05                             no light
+                              all in |0>    t       any      t        all in |0>    t       any      t
+   one bond, no hub            0.9687  0.777    0.9687  0.777        1.0000  0.785    1.0000  0.785
+   star 1 and 2                0.8862  1.311    0.8862  1.311        0.9367  1.315    0.9367  1.315
+   star 1 and 1                0.8520  1.130    0.9576  0.777        0.8878  1.137    1.0000  0.785
+   star 2 and 2                0.8693  0.567    0.9782  0.391        0.8878  0.569    1.0000  0.393
+   chain of four 1, 2, 1       0.8724  1.568    0.9201  1.330        0.9959  6.283    0.9997  6.336
+   chain of four 1, 1, 1       0.8335  3.159    0.9307  1.155        0.9931  7.841    0.9997  1.166
+   chain of four 2, 2, 2       0.8911  1.583    0.9636  0.580        0.9931  3.920    0.9997  0.583
+   all in |0>, 1 and 2 over 1 and 1: +0.0342 with the light, +0.0490 without it
+   the strong bond at the sender's end instead (sender 2, receiver 1), both waiting in |0>:
+     light 0.05  the same curve, largest difference up to t = 8: 3e-15
+                 (both waiting in |+>: 0.8804 with the strong bond at the receiver, 0.8815 at the sender)
+     no light    the same curve, largest difference up to t = 8: 3e-15
+   all waiting in |0>, the phase left in (as in the table above) and taken back by one fixed turn about z at the
+   receiver, or by one field along z on every qubit; 'turn': its angle, in degrees, at the best moment with it taken back
+                                             light 0.05                                    no light
+                                  left in     t     taken back  t    turn     left in     t     taken back  t    turn
+   one bond, no hub               0.9687  0.777    0.9687  0.773     1     1.0000  0.785    1.0000  0.785     0
+   star 1 and 2                   0.8862  1.311    0.8871  1.322     6     0.9367  1.315    0.9381  1.328     6
+   star 1 and 1                   0.8520  1.130    0.8772  1.036    31     0.8878  1.137    0.9137  1.047    30
+   star 2 and 2                   0.8693  0.567    0.8949  0.521    31     0.8878  0.569    0.9137  0.524    30
+   chain of four 1, 2, 1          0.8724  1.568    0.8957  1.474    30     0.9959  6.283    0.9975  6.303     7
+   chain of four 1, 1, 1          0.8335  3.159    0.8428  3.223    20     0.9931  7.841    0.9959  7.814     9
+   chain of four 2, 2, 2          0.8911  1.583    0.9031  1.615    21     0.9931  3.920    0.9959  3.907     9
+   star 1 and 2, third leaf 0.1   0.8886  1.297    0.8904  1.313     8     0.9391  1.302    0.9416  1.319     9
+   chain of four 1/2, 1, 1/2      0.8229  3.124    0.8447  2.925    32     0.9306  3.150    0.9556  2.973    29
+   chain of four 1, 2, 3          0.8181  1.851    0.8196  1.866     8     0.8816  1.856    0.8840  1.872     9
+   chain of five 1, 1, 1, 1       0.7873  4.307    0.7946  1.592    84     0.9471  4.316    0.9473  4.309     3
+   what the light takes, all waiting in |0>, t up to 8
+                                   light 0.05    t      no light, same time   no light, its best    t
+   chain of four 1, 2, 1           0.8724   1.568          0.9305               0.9959      6.283
+   chain of four 1, 1, 1           0.8335   3.159          0.9605               0.9931      7.841
+   chain of four 1/2, 1, 1/2       0.8229   3.124          0.9303               0.9306      3.150
+   chain of four 1, 2, 3           0.8181   1.851          0.8815               0.8816      1.856
+   star 1 and 2, third leaf 0.1    0.8886   1.297          0.9390               0.9391      1.302
 
-  Strategy: optimize idle qubit states (mediator S and receiver B)
-  Sender=qubit 1 carries the 6 MUB input states
-  Mediator (qubit 0) and receiver (qubit 2) can be prepared differently
+5. EQUAL BONDS AND THE SINGLET
+   on total spin 1/2 the three exchanges of three spins add up to zero (in whole numbers, exactly)
+   bonds 1 and 1, hub and receiver waiting in their singlet
+    light     F_avg        t    more with the best fixed turn
+      0.0   1.000000    0.785    +0e+00
+     0.01   0.991140    0.784    +0e+00
+     0.05   0.957618    0.777    +0e+00
+      0.1   0.919662    0.769    +0e+00
+      0.2   0.854920    0.752    +0e+00
+   which preparation is the best depends on the ratio of the bonds  (light 0.05, the sender's bond 1, t up to 8)
+    receiver's bond   |0>, |0>        t    singlet        t    its partner      t
+               1.00   0.8520    1.130    0.9576    0.777    0.8497    1.123
+               1.25   0.8408    1.003    0.9392    0.678    0.8415    0.998
+               1.50   0.8633    1.586    0.8984    0.587    0.8457    1.591
+               1.75   0.8803    1.436    0.8544    0.511    0.8657    1.440
+               2.00   0.8862    1.311    0.8143    0.448    0.8745    1.314
+   the best ratio of the two bonds when every preparation is allowed (the weaker bond is 1, t up to 4)
+    light    ratio   strong bond at      F_avg        t    best preparation
+      0.0     1.00   neither            1.0000     0.79    the singlet
+     0.01     1.01   sender             0.9912     0.78    the singlet
+     0.05     1.03   sender             0.9580     0.77    the singlet
+      0.1     1.06   sender             0.9212     0.75    the singlet
+      0.2     1.13   sender             0.8596     0.71    the singlet
 
-  Idle state sweep at t = 1.31 (standard optimal time):
-    idle     F_avg
-  ----------------
-     |0>    0.8862
-     |1>    0.8862
-     |+>    0.8803
-     |->    0.8803
-    |+i>    0.8803
-    |-i>    0.8803
+6. THE STRENGTH OF THE LIGHT  (star 1 and 2, t up to 8)
+   no light, both waiting in |0>: 0.9367 at t = 1.315
+             both waiting in |0>                               the best of all preparations
+    light    F_avg        t    loss    loss / light             F_avg        t
+    0.001   0.9356    1.315   0.0011    1.086                   0.9356    1.315   |0>, |0>
+    0.005   0.9313    1.315   0.0054    1.079                   0.9313    1.315   |0>, |0>
+     0.01   0.9260    1.315   0.0107    1.071                   0.9260    1.315   |0>, |0>
+     0.02   0.9156    1.314   0.0211    1.056                   0.9156    1.314   |0>, |0>
+     0.05   0.8862    1.311   0.0505    1.010                   0.8862    1.311   |0>, |0>
+      0.1   0.8426    1.306   0.0941    0.941                   0.8426    1.306   |0>, |0>
+      0.2   0.7723    1.296   0.1644    0.822                   0.7723    1.296   |0>, |0>
+      0.3   0.7196    1.286   0.2171    0.724                   0.7382    0.425   the singlet
+      0.4   0.6798    1.276   0.2570    0.642                   0.7147    0.416   the singlet
+      0.5   0.6495    1.266   0.2872    0.574                   0.6943    0.408   the singlet
+   (sending the outcome of a measurement gives 2/3)
 
-  Best idle state: |0> with F = 0.8862
+7. WHICH RATIO OF THE TWO BONDS IS THE BEST ONE WHEN BOTH WAIT IN |0>  (t up to 8)
+   the phase it arrives with left in
+             one bond 1, the other 1 to 5          three stars side by side
+    light    best other   F_avg        t        1 and 1   1 and 2   2 and 2
+      0.0          1.42   0.9807    6.818         0.8878    0.9367    0.8878
+    0.001          1.42   0.9744    6.818         0.8870    0.9356    0.8874
+    0.005          1.55   0.9527    4.008         0.8840    0.9313    0.8859
+     0.01          1.56   0.9357    3.990         0.8803    0.9260    0.8840
+     0.02          1.95   0.9158    1.337         0.8729    0.9156    0.8803
+     0.05          2.01   0.8862    1.306         0.8520    0.8862    0.8693
+      0.1          2.11   0.8434    1.258         0.8201    0.8426    0.8520
+      0.2          2.28   0.7767    1.182         0.7662    0.7723    0.8201
+      0.3          1.17   0.7275    1.014         0.7229    0.7196    0.7916
+      0.5          1.29   0.6679    0.946         0.6596    0.6495    0.7434
+   the phase taken back by one fixed turn about z
+             one bond 1, the other 1 to 5          three stars side by side
+    light    best other   F_avg        t        1 and 1   1 and 2   2 and 2
+      0.0          1.41   0.9810    6.855         0.9137    0.9381    0.9137
+    0.001          1.41   0.9747    6.855         0.9129    0.9370    0.9133
+    0.005          1.54   0.9532    4.034         0.9098    0.9327    0.9118
+     0.01          1.54   0.9360    4.033         0.9060    0.9273    0.9098
+     0.02          1.85   0.9182    1.408         0.8986    0.9168    0.9060
+     0.05          1.95   0.8873    1.348         0.8772    0.8871    0.8949
+      0.1          1.07   0.8454    0.990         0.8445    0.8432    0.8772
+      0.2          1.14   0.7920    0.938         0.7888    0.7725    0.8445
+      0.3          1.21   0.7495    0.890         0.7436    0.7196    0.8151
+      0.5          1.37   0.6875    0.798         0.6764    0.6730    0.7650
 
-  Joint optimization (idle state + readout time):
-  Best: idle=|1>, t=1.31, F=0.8862
-
-  Mode decomposition of best encoding (MUB |0> input):
-    Slow-mode weight: 59.96%
-    XOR weight:       0.00%
-    Oscillating:      48.98%
-
-==========================================================================================
-SECTION 3: Palindromic readout timing
-  Fidelity maxima over extended time window
-==========================================================================================
-
-  Standard encoding |100>, star 2:1:
-    #         t     F_avg    vs_1st
-  ------------------------------
-    1     0.737    0.7450    1.0000
-    2     1.315    0.8861    1.1894
-    3     1.853    0.6496    0.8718
-    4     2.729    0.5375    0.7215
-    5     3.367    0.7597    1.0196
-    6     3.945    0.7801    1.0471
-    7     4.522    0.5746    0.7712
-    8     5.439    0.5843    0.7842
-
-  First maximum is typically the best (later ones decay due to dephasing).
-  The palindromic mode structure creates recurring fidelity oscillations,
-  but the exp(-Sg*t) envelope suppresses later maxima.
-
-==========================================================================================
-SECTION 4: Palindromic transfer protocol comparison
-==========================================================================================
-
-              Protocol     F_avg     t_opt
-  ----------------------------------------
-        Standard |100>    0.8862      1.31
-          Swapped S->R    0.8862      1.31
-              Star 1:1    0.8520      1.13
-            Chain 0->2    0.8520      1.13
-
-  Key finding: the 2:1 asymmetric star coupling (Wojcik effect)
-  remains the dominant optimization. Idle-state optimization provides
-  marginal gains. The palindromic mode structure sets the DECAY quality
-  while the Hamiltonian sets the TIMING.
-
-==========================================================================================
-SECTION 5: Topology comparison
-==========================================================================================
-
-              Topology    N     F_avg     t_opt   palindromic
-  --------------------------------------------------------
-              Star 2:1    3    0.8860      1.30           YES
-              Chain 3q    3    0.8520      1.13           YES
-      Chain 4q [1,2,1]    4    0.8723      1.57           YES
-      Chain 4q [1,1,1]    4    0.8335      3.16           YES
-
-==========================================================================================
-SECTION 6: Scaling with dephasing strength
-  Star 2:1 topology, standard encoding
-==========================================================================================
-
-     gamma     F_avg     t_opt    F_loss
-  ------------------------------------
-     0.000    0.9367      1.32       ref
-     0.001    0.9356      1.32    0.0011
-     0.005    0.9313      1.32    0.0054
-     0.010    0.9259      1.32    0.0108
-     0.020    0.9155      1.32    0.0212
-     0.050    0.8860      1.30    0.0507
-     0.100    0.8426      1.30    0.0941
-     0.200    0.7723      1.30    0.1644
-     0.500    0.6495      1.27    0.2872
-
-  Fidelity loss is approximately linear in gamma for small gamma.
-  At gamma=0.5, the transfer is barely above classical (F=2/3=0.667).
-
-==========================================================================================
-SECTION 7: Information-theoretic capacity
-  Holevo bound for the QST channel
-==========================================================================================
-
-  At t_opt = 1.31 (star 2:1, gamma = 0.05):
-    S(rho_avg) = 0.9489 bits
-    avg S(rho_i) = 0.4121 bits
-    Holevo bound chi = 0.5368 bits
-    Classical capacity >= 0.5368 bits per channel use
-
-    Noiseless comparison:
-    Holevo (gamma=0): 0.7044 bits
-    Holevo (gamma=0.05): 0.5368 bits
-    Information loss: 0.1676 bits
-
-==========================================================================================
-SUMMARY: Can Alice exploit palindromic mode structure?
-==========================================================================================
-
-  1. MODE DECOMPOSITION: Standard |100> puts 61.2% in slow modes,
-     0.0% in XOR drain. Not terrible, not optimal.
-
-  2. IDLE STATE OPTIMIZATION: Marginal gains. The dominant factor is the
-     coupling ratio (2:1 Wojcik effect), not the idle preparation.
-
-  3. READOUT TIMING: First fidelity maximum is always best. Later maxima
-     exist but are suppressed by the exp(-Sg*t) dephasing envelope.
-     The palindromic oscillation creates the timing pattern, but dephasing
-     kills later opportunities.
-
-  4. THE ANSWER: The palindromic structure primarily helps through the
-     COUPLING RATIO optimization, not through encoding optimization.
-     The 2:1 ratio works because it shifts mode weight from fast to slow
-     palindromic pairs. Alice's preparation has less leverage than the
-     topology.
-
-  5. TOPOLOGY MATTERS MORE THAN ENCODING: Star 2:1 > Chain for any encoding.
-     The palindrome is universal (all topologies), but QST fidelity depends
-     on how the Hamiltonian frequencies align with the palindromic decay
-     structure. Topology sets this alignment.
-
-  6. DEPHASING SCALING: Fidelity loss is approximately linear in gamma.
-     No threshold or phase transition. The palindromic structure provides
-     the SAME relative protection at all noise levels.
-
-  7. CAPACITY: Holevo bound 0.5368 bits at gamma=0.05.
-     Noiseless: 0.7044 bits. The palindromic mode structure determines
-     how much information survives, but the encoding cannot beat the
-     fundamental channel capacity set by the noise.
-
-==========================================================================================
-ANALYSIS COMPLETE
-Date: 2026-03-19 16:23:08.589073
-==========================================================================================
+8. WHAT THE CHANNEL CARRIES, each read at its own best time
+   Holevo quantity of the six axis states, equally likely, in bits; coherent information for the maximally mixed input
+                                         light        t    Holevo   coherent information
+   star 1 and 2, both waiting in |0>       0.0    1.315    0.7040   +0.5357
+   star 1 and 2, both waiting in |0>      0.01    1.315    0.6642   +0.4442
+   star 1 and 2, both waiting in |0>      0.05    1.311    0.5369   +0.1876
+   star 1 and 2, both waiting in |0>       0.1    1.306    0.4233   -0.0393
+   star 1 and 2, both waiting in |0>       0.2    1.296    0.2792   -0.3350
+   star 1 and 1, the singlet waiting       0.0    0.785    1.0000   +1.0000
+   star 1 and 1, the singlet waiting      0.01    0.784    0.9269   +0.8775
+   star 1 and 1, the singlet waiting      0.05    0.777    0.7473   +0.5597
+   star 1 and 1, the singlet waiting       0.1    0.769    0.5973   +0.2815
+   star 1 and 1, the singlet waiting       0.2    0.752    0.4036   -0.0958
+   lower bounds on what the channel can carry per use, of classical bits and of qubits, not its capacities

@@ -155,10 +155,11 @@ tier:
   theorem finds it at the geometric heart of the structure.
 - **It is readable, and spendable.** The spatial γ-profile carries
   15.5 bits of theoretical capacity in the linearized N = 5 model, through
-  5 independent SVD modes at 1% readout noise per feature (four profiles,
+  5 independent SVD modes, for rate changes of 0.02 per site at 1% readout noise
+  per feature (four profiles,
   2 bits, told apart without error from exact readings in simulation)
-  ([Gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md), Tier 2; the
-  palindromic mode structure is the reading frame). Shaping where the
+  ([Gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md), Tier 2).
+  Shaping where the
   light falls beats a smooth profile by 360× at N = 5, 139× at N = 9, in
   simulation (peak created nearest-neighbour MI, a transport number), and
   selective decoupling that leaves the concentrator edge alone beat uniform

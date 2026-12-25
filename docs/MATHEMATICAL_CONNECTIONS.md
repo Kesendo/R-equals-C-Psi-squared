@@ -75,16 +75,15 @@ This identification is exact, not approximate:
 The fold catastrophe is structurally stable (a mathematical guarantee that the qualitative behavior survives small changes to the equation). Small perturbations of the
 recursion (adding higher-order terms, changing coefficients) cannot remove
 the bifurcation or move it to a qualitatively different location. They can
-only shift the exact value of CΨ at the fold. The quadratic structure
-of purity (Tr(ρ²) is exactly degree 2) fixes the coefficients and puts
-the discriminant zero at 1/4; the roadmap's own grading calls this the
-motivation, and the FORCING of the threshold is the Rényi α = 2
-state-independence result (Layer 6, the Uniqueness Theorem, of the
+only shift the exact value of CΨ at the fold. That purity Tr(ρ²) is of
+degree 2 motivates the square, and the square puts the discriminant zero at
+1/4. The degree alone does not single the square out: in the family R = C_α(Ψ+R)^α every
+order α > 1 has a fixed threshold of its own, (α−1)^(α−1)/α^α, in the product
+C_α·Ψ^(α−1). At α = 2 that product is CΨ (Layer 6 of the
 [Proof Roadmap](proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md)).
 
-The CΨ = 1/4 boundary is therefore unique by the α = 2 forcing and,
-this section's point, topologically stable in the sense of catastrophe
-theory.
+The fold at CΨ = 1/4 of this recursion is, this section's point,
+stable in the sense of catastrophe theory.
 
 ---
 

@@ -201,8 +201,8 @@ the engineering rule uses: put coherence at Hamming distance N and it leaves at
 ## Connection to Later Results
 
 The **γ as Signal** result ([gamma as signal](../gamma/GAMMA_AS_SIGNAL.md)) found
-that GHZ states are completely blind as antennas for reading dephasing
-profiles (template distance d_min = 0). This is the same physics seen from one
+that GHZ states are completely blind as antennas for dephasing profiles in the
+one-site and two-site readings taken there (template distance d_min = 0). This is the same physics seen from one
 site: GHZ's one-site marginals are I/2 at all times (below).
 
 The **single-site ΔN selection rule** ([the ΔN selection rule proof](../../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md))
@@ -258,5 +258,5 @@ Runtime about one second.
 - [Non-Heisenberg Palindrome](../mirror/NON_HEISENBERG_PALINDROME.md): the palindrome across coupling models
 - Main README Section 6: W-encoding and the other engineering consequences
 - [Error Correction](../mirror/ERROR_CORRECTION_PALINDROME.md): the N=3 event record and its negative verdict
-- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): GHZ blind (d_min=0), product states optimal
+- [γ as Signal](../gamma/GAMMA_AS_SIGNAL.md): GHZ blind (d_min=0), |+⟩⁵ the best of the three starts tried
 - [QST Bridge](../dynamics/QST_BRIDGE.md): quantum state transfer application

@@ -169,8 +169,10 @@ still prints its March verdict, so three of its outputs need a warning. Its
 t = 0, and a Φ⁺ preparation leaves that element **exactly** zero, so no
 mechanism reaches the fit. Its "non-Markovian, ~50% of steps, max deviation
 0.000000" counts increases of that same empty element beside a second
-else-constant; the property itself does hold, and a BLP probe in the
-reference below measures it. Its "0/16 palindromic pairs" is a centre
+else-constant. The property itself does hold, and a BLP probe in the
+reference below measures it; it comes through the bonds, and with no noise
+at all it is largest
+([Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md)). Its "0/16 palindromic pairs" is a centre
 **search** on a grid coarser than its own tolerance, seeded away from the
 centre F137 fixes in closed form, so it can pass only at its seed: hand that
 call an exactly palindromic spectrum and it also returns 0/16. Compounding

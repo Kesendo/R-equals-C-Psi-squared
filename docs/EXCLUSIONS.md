@@ -192,9 +192,9 @@ effect rather than dynamics. In particular, the filtered census supplies no
 irreversibility or claim that a structured component outlives an unstructured
 one.
 
-Two N=2 resonators (2 rounded frequency bins each, Q = 1: one crossing of
-1/4 and done) couple through a mediator, and the N=5 generator that results
-has 109 bins and Q = 19+ at J = 20. The N=2 values fall into none of them.
+Two N=2 resonators (2 rounded frequency bins each) couple through a
+mediator, and the N=5 generator that results
+has 109 bins. The N=2 values fall into none of them.
 That is a comparison of two censuses taken on generators of different size:
 no eigenvector is continued across the change of Hilbert-space dimension, so
 the comparison does not say which modes were destroyed or replaced, and its
@@ -307,7 +307,7 @@ proof](neural/proofs/PROOF_VEFFECT_MECHANISM.md)).
 - "Structural stability fixes the number ¼": false. It preserves the local
   fold type, while coefficients or a reparameterization move the coordinate.
 - Within the additionally assumed family `R=C_α(Ψ+R)^α`, α=2 alone removes
-  the explicit Ψ factor from the displayed fold product
+  the explicit Ψ factor from the fold, read in the product CΨ
   ([Uniqueness Proof](proofs/UNIQUENESS_PROOF.md)). This is not a selection
   theorem over all physical models.
 - "The fold point connects classical and quantum regimes": the fold
@@ -465,11 +465,11 @@ beyond what the exclusions support.
   contribution)
 - Whether the palindromic mirror (Π side) has any form of experience
 - Whether our framework is embedded in a larger structure
-- Whether non-Markovian revivals have deeper significance: they ARE
-  the mechanism by which coupled resonators sustain oscillation.
-  Each subsystem is the other's coherent reservoir. Backflow through
-  a mediator is what produces Q > 1
-  ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md))
+- Whether the revivals of a part have deeper significance: read on that part
+  alone, two starts can become easier to tell apart again. That comes
+  through its bonds to the rest of the chain, and in the run we have it
+  is largest with no noise at all
+  ([Time Irreversibility](proofs/TIME_IRREVERSIBILITY_EXCLUSION.md))
 - Whether any independently specified biological model has a mechanism that
   relates to the finite V-Effect census; the 109-bin N=5 comparison does not
   isolate coupling, mode ancestry, evolution, or complexity growth

@@ -232,52 +232,55 @@ The mirror is complete. Now connect them through a shared element.
 What happens is sudden in count, though not in size. Of the 36
 two-term bond combinations,
 all palindromic on a single bond, 14 break their palindromic pairing
-once the second bond is there. But this breaking is not destruction.
+once a second bond repeats the first along the chain. But this breaking is not
+destruction.
 It looks like creation: beside an unbroken combination on the same two
 bonds, the broken one shows 11 frequencies where the other shows 4
-(binned at four decimals; 8 against 4 at three). The two cases also
-differ in their bond term, so the count does not isolate the break as
-the cause.
+(binned at four decimals; 8 against 4 at three; zero counted each time). The break is not
+what brings them: eight of the 22 combinations that keep their pairing have 12 at
+four decimals.
 
-The breaking is not random. It sits in the "boundary" blocks of the
-operator, the ones that are half-classical and half-quantum (XY-weight
-1 and 2), and in the blocks that couple them across. The extreme blocks
-themselves (purely classical at weight 0, purely quantum at weight 3)
-are immune, their own error exactly zero for every two-body
-Hamiltonian. We read this onto the hierarchy: the half-full
+The breaking is not random. It happens where the two bonds meet: in the 14,
+no mirror serves both at the site they share. And the error that one fixed mirror
+leaves over of XX+XY sits in the "boundary" blocks of the
+operator, the ones that are partly classical and partly quantum (XY-weight
+1 and 2, of three), and in the blocks that join them to the two ends. The extreme
+blocks themselves (purely classical at weight 0, purely quantum at weight 3)
+are immune, their own error exactly zero for every sum of two-site
+terms. We read this onto the hierarchy: the half-full
 sectors are the ones that connect, the complete sectors the dead ends.
 
 | Hierarchy concept | V-Effect realization |
 |---|---|
 | C = 0.5 (half full, open) | w=1, w=2 boundary sectors (partly classical, partly quantum) |
 | C = 1 (full, dead end) | w=0, w=3 extreme sectors (purely classical or purely quantum) |
-| Open valence | Orphaned mode (the most common pair sum within 1% of the palindromic value) |
-| Broken vs. unbroken twin | 11 distinct frequencies against 4 (8 against 4 at three decimals) |
-| Stability vs. openness trade-off | 2 steady states instead of 4 |
+| Open valence | Orphaned mode (in XX+XY, both bonds equally strong and γ = 0.05, all but the two steady states find a mode within 1.1% of the palindromic sum) |
+| Broken vs. unbroken twin | 11 distinct frequencies against 4 (8 against 4 at three decimals), zero counted each time |
+| Stability vs. openness trade-off | 2 steady states against 4 in the same two arms (no mark of the break: XX+ZZ keeps its pairing and has 2 as well) |
 
 The immune sectors (w=0 and w=3) are the noble gases of the Liouville
-spectrum: fully decided or fully undecided, stable from every angle,
+spectrum: fully decided or fully undecided, no error inside,
 building nothing. The boundary sectors (w=1 and w=2) are the carbon:
-half-decided, half-open, and precisely where the palindrome breaks.
+partly decided, partly open, and where the error of that one mirror sits.
 
-The 54 orphaned modes behave like atoms with open valences. They
-"remember" the complete configuration (their most common pair sum lies
-within 1% of the palindromic value) but cannot reach it, because two Π
-operators from adjacent bonds give contradictory instructions. This
+The 54 orphaned modes of XX+XY behave like atoms with open valences. They
+"remember" the complete configuration (at the table's settings all but the two
+steady states find a mode within 1.1% of the palindromic sum) but cannot reach it, because the mirrors
+of the two bonds give contradictory instructions. This
 frustration, not randomness, not collapse, is what we read as the
 release: constraint becomes diversity.
 
 We read the V-Effect as the hierarchy in action at Level 0. It suggests
 that the transition from one level to the next is not gradual
-accumulation but *topological* (an all-or-nothing structural change,
-like tearing a hole in a sheet). Turn the second bond on gradually, one
+accumulation but *all or nothing*, a structural change
+like tearing a hole in a sheet. Turn the second bond on gradually, one
 model with only its strength α changing, and (counted at the script's
 tolerance) by α ≈ 0.02 already 54 of
 the 64 modes have lost their partners, and they stay lost (the break is
-sudden), while the error magnitude grows smoothly from zero (the
-strength is gradual).
+sudden), while the size of the error goes with the strength of the bond, from
+4·10⁻⁵ there to 0.1 at α = 1 (the strength is gradual).
 That is the character of a new bond forming: the connection
-is either there or not (topology), but its strength varies (metric).
+is either there or not, but its strength varies.
 
 ---
 

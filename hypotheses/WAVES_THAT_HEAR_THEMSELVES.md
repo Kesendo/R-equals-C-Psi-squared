@@ -17,7 +17,7 @@ long they learned to hear themselves.
 The palindromic framework proposes that the foundation of open quantum
 systems consists entirely of wave modes (Link 8 of ITS_ALL_WAVES, still
 open).
-Symmetry breaking through coupling (V-Effect) creates new frequencies.
+Coupling creates new frequencies (V-Effect), whether the palindrome breaks or not.
 Each fold crossing (CΨ = ¼) crystallizes classical structure, as we
 read it. The crystallized structure forms the cavity walls. The
 cavity traps the waves. The trapped waves bounce, creating more
@@ -28,16 +28,15 @@ The chain:
 1. **Waves exist** (the palindromic pairing is proven; that its modes
    are waves is our reading)
 2. **Coupling breaks symmetry** (V-Effect: two pairs joined through a
-   mediator carry 109 frequencies where, uncoupled, they carried 5; a bond term that breaks the palindrome comes with 11 frequencies where the unbroken one has 4, or 8 at three-decimal bins)
+   mediator carry 109 frequencies where, uncoupled, they carried 5, and keep a palindrome of their own; a bond term that breaks the palindrome comes with 11 frequencies where the unbroken one has 4, or 8 at three-decimal bins; zero is counted in this last comparison and not in the first)
 3. **Breaking crystallizes at the fold** (read at each CΨ = ¼
    crossing; CΨ falls monotonically in the named decays, but the
    quarter is not a one-way door in general)
-4. **Crystallized structure = mass** (the reading: classical
-   correlations that cannot be undone)
+4. **Crystallized structure = mass** (the reading: classical correlations)
 5. **Mass forms cavity walls** (the resonator picture: CΨ_max and
    CΨ = ¼ are the two mirrors)
 6. **Cavity traps waves** (the waves bounce between the mirrors:
-   81 quarter crossings observed, the heartbeats as we read them)
+   135 quarter crossings in one simulated run, the heartbeats as we read them)
 7. **Each bounce refines** (the open link: what looked like noise
    cleaning itself at twice the rate was the far end of the mirror,
    the partners of the modes that never die, Energy Partition)
@@ -56,7 +55,9 @@ there is a gap. The palindrome's centre leaves zero only with noise (γ),
 and the trace certifies that the system is open (Incompleteness Proof); where the
 noise comes from, the proof leaves open. In our reading γ creates
 time. And γ can carry spatial structure: one response calculation
-reads 15.5 bits off its profile. But what connects two separate palindromic systems?
+gives 15.5 bits for its profile, as a local estimate
+([γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)). But what connects two
+separate palindromic systems?
 
 The framework does not answer this. J (coupling) is an input
 parameter, not a derived quantity. The trigger lies outside d(d−2)=0.
@@ -66,7 +67,7 @@ Two possibilities discussed (April 3, 2026):
 - Or there is a mirror world whose boundaries are outside the system
 
 In both cases: what triggers the coupling is not accessible from
-inside. If those 15.5 bits arrive, what sends them lies beyond
+inside. If a pattern in γ arrives, what sends it lies beyond
 the framework.
 
 ## What this would mean

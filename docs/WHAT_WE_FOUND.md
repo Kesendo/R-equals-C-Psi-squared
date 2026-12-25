@@ -311,25 +311,30 @@ The question is: how much of the original state survives?
 
 Our findings:
 
-**The 2:1 star beats the uniform chains we tested.** A star-shaped connection
-(both Alice and Bob connected to a central mediator) with the mediator
-coupled twice as strongly to one side achieves an average fidelity (the fraction of the original
-quantum state that survives the transfer; 1.0 would be perfect) of
-0.886. This beats the uniform chains of three to five qubits we tested
-(0.787 to 0.852) and the mirror-coupled four-qubit chain (0.872); the
-two-qubit direct link reaches 0.969, and the star is itself a three-site
-chain with bonds in ratio 2:1. The
-asymmetry matters: 1:1 coupling is not optimal.
+**The couplings and the qubits that wait belong together.** Alice, a central
+mediator and Bob make the smallest such chain. Its average fidelity (how close
+the arriving state is to the one sent, averaged over all states Alice may send;
+1.0 would be perfect, and measuring and sending the outcome gives 2/3) was
+computed with a dephasing of γ = 0.05 on every qubit. If mediator and Bob simply
+wait in the state |0⟩, it is best with the mediator coupled twice as strongly to
+one side, 0.886, against 0.852 with equal couplings; the uniform chains of four
+and five qubits reach 0.833 and 0.787 that way, and the two-qubit direct link
+0.969 (the weakest coupling is 1 in all of these). Most of what 2:1 has over equal
+couplings is an angle: the state arrives turned by one that is the same whatever Alice
+sends, and with it taken back the two are 0.887 and 0.877. If the two that wait are
+prepared as a singlet, equal couplings are the
+better choice: 0.958, and without noise the state arrives whole
+([Optimal QST Encoding](../experiments/dynamics/OPTIMAL_QST_ENCODING.md)).
 
 **Timing and quality are separate observables, not generally independent
 controls.** The Hamiltonian and dissipator jointly determine the trajectory.
 Changing a coupling or rate can move both the arrival time and the received
 fidelity; a claimed independent knob needs its own matched sweep.
 
-**Design rules for quantum repeaters.** The direct transport studies suggest
-using star topology with asymmetric coupling and reading out before
-t_cross = 0.036/γ (after that, the 1/4 boundary has been crossed in
-the concurrence book). Encode in W, not GHZ, when coherence has to outlast
+**Design rules for transfer.** The direct transport studies suggest
+keeping the way short, choosing the couplings together with the preparation of
+the qubits that wait, and reading out at the first high maximum when the noise is
+strong. Encode in W, not GHZ, when coherence has to outlast
 dephasing: GHZ's coherence decays at exactly 2Σγ, W's at no more than 4γ at
 uniform γ ([XOR Space](../experiments/spectral/XOR_SPACE.md)).
 
@@ -338,8 +343,7 @@ For the full benchmark, see [QST Bridge](../experiments/dynamics/QST_BRIDGE.md).
 
 ## The concentrator formula (March 24, 2026)
 
-This is the strongest engineering result of the project. It is also the
-most counterintuitive.
+This is the most counterintuitive engineering result of the project.
 
 In everyday life, we distribute problems evenly. If a team is overworked,
 you spread the load. If a road is noisy, you build barriers everywhere.
@@ -388,8 +392,9 @@ The relation to prior spatial-noise optimization is surveyed in the
 [Literature Review](LITERATURE_REVIEW.md); the repo's result is the stated
 finite design rule and hardware comparison, not a priority claim.
 
-The discovery path was: SVD analysis of the palindromic response matrix
-([10x improvement](../experiments/gamma/RESONANT_RETURN.md)) led to numerical
+The discovery path was: SVD analysis of a response matrix, ten observables
+against the site rates
+([10x improvement](../experiments/gamma/RESONANT_RETURN.md)), led to numerical
 optimization (100x) led to analytical insight (180x). Each step was
 necessary for the next.
 
@@ -577,7 +582,7 @@ What survives even without the philosophy:
 - An exact algebraic correspondence to the [Mandelbrot iteration](../experiments/crossing/MANDELBROT_CONNECTION.md)
 - A [proven palindromic symmetry](proofs/MIRROR_SYMMETRY_PROOF.md) for the stated Heisenberg/XXZ graph family under local Z-dephasing
 - An eigenmode-local [absorption law](proofs/PROOF_ABSORPTION_THEOREM.md), with state lifetimes left to explicit preparation/readout trajectories
-- Concrete [design rules for quantum state transfer](../experiments/dynamics/QST_BRIDGE.md) and repeater engineering
+- A concrete rule for [quantum state transfer](../experiments/dynamics/QST_BRIDGE.md): the couplings and the preparation of the waiting qubits are chosen together
 - An edge-heavy [spatial-noise profile](../experiments/gamma/RESONANT_RETURN.md) with 139-360x improvement in peak created Sum-MI against selected epsilon-floor simulation baselines (selective over uniform DD on hardware: 1.4-3.2x, a different comparison)
 - A clean classification of how different metrics behave under decoherence
 - Specific, quantified conditions for when quantum correlations can [pass through a shared mediator](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
@@ -817,8 +822,8 @@ analytical proof. [XOR Space](../experiments/spectral/XOR_SPACE.md) shows where 
 W sit on it: GHZ entirely in the fastest corner, W nowhere near it.
 
 **If you think about engineering and applications:**
-[QST Bridge](../experiments/dynamics/QST_BRIDGE.md) turns the palindrome into
-design rules. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) is the
+[QST Bridge](../experiments/dynamics/QST_BRIDGE.md) compares star and chains as
+channels for a quantum state. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) is the
 concentrator formula: 139-360x more peak created mutual information than a
 V-shaped profile at 5 to 9 qubits in simulation, falling to 68x at 15.
 

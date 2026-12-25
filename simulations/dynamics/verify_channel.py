@@ -7,10 +7,16 @@ GPT-5.4 claims for 3-qubit star, J_SA=1.0, J_SB=2.0, gamma=0.05:
   - Coherent information lower bound: 0.185 qubits/use
   - Classical benchmark F_avg = 2/3 beaten on t in [0.60, 1.65]
 
-VERIFIED 2026-03-14: Fidelity and Holevo confirmed. Coherent information
-is WRONG: I_coh is negative everywhere (best: -0.0953 at t=0.59).
-GPT-5.4's positive I_coh values appear to be hallucinated.
-Verified across all gamma (0.001-0.200) and all J_SB (1.0-3.0).
+All four hold, and so do its tables over gamma (0.001 to 0.200) and over
+J_SB (1.0 to 3.0): the Holevo quantity and the coherent information to the
+three decimals given, the fidelity to within 0.004. Tests 4 and 5 recompute
+every row at the time it names, and then print the best of the 60 times tried
+here.
+
+The coherent information of the channel A->B for the completely mixed input
+is S(B) - S(RB). R is a reference: a qubit that stays behind, does not
+evolve, and starts maximally entangled with A. S(B) - S(SB) is another
+quantity: it leaves R out and puts the hub in its place.
 
 March 14, 2026
 """
@@ -81,7 +87,7 @@ def von_neumann_entropy(rho):
 def channel_map(psi_A, H, L, gamma, t, N=3):
     """
     One-shot channel: |0>_S |psi>_A |0>_B -> trace_SA[rho(t)] = rho_B(t)
-    Also returns full rho(t) for coherent information.
+    Also returns full rho(t).
     """
     # Initial state: |0>_S x |psi>_A x |0>_B
     psi_S = up
@@ -104,6 +110,45 @@ def channel_map(psi_A, H, L, gamma, t, N=3):
 def fidelity_pure(psi, rho):
     """Fidelity between pure state |psi> and mixed state rho."""
     return np.real(psi.conj() @ rho @ psi)
+
+def coherent_information(eLt):
+    """S(B), S(RB) and their difference for the completely mixed input on A.
+    R starts maximally entangled with A and does not evolve, so
+    rho_RB = 1/2 sum_ij |i><j|_R x E(|i><j|), with E the channel from A to B."""
+    basis = [up, dn]
+    rho_RB = np.zeros((4, 4), dtype=complex)
+    for i in range(2):
+        for j in range(2):
+            ket = np.kron(np.kron(up, basis[i]), up)
+            bra = np.kron(np.kron(up, basis[j]), up)
+            out = (eLt @ np.outer(ket, bra).flatten()).reshape(8, 8)
+            rho_RB += 0.5 * np.kron(np.outer(basis[i], basis[j]), ptrace(out, 3, [2]))
+    rho_RB = (rho_RB + rho_RB.conj().T) / 2
+    S_B = von_neumann_entropy(ptrace(rho_RB, 2, [1]))
+    S_RB = von_neumann_entropy(rho_RB)
+    return S_B, S_RB, S_B - S_RB
+
+def row_at(J_SB, g, t):
+    """F_avg over the six axis states, Holevo quantity of |0>, |1>, and coherent information, all at one time."""
+    eLt = expm(build_L(build_H_star_asym(1.0, J_SB), g, 3) * t)
+    out = []
+    for psi_A in [up, dn, plus, minus, (up + 1j*dn)/np.sqrt(2), (up - 1j*dn)/np.sqrt(2)]:
+        ket = np.kron(np.kron(up, psi_A), up)
+        out.append((psi_A, ptrace((eLt @ np.outer(ket, ket.conj()).flatten()).reshape(8, 8), 3, [2])))
+    zero, one = out[0][1], out[1][1]
+    chi = von_neumann_entropy((zero + one)/2) - (von_neumann_entropy(zero) + von_neumann_entropy(one))/2
+    return np.mean([fidelity_pure(psi, rho) for psi, rho in out]), chi, coherent_information(eLt)[2]
+
+# A channel that passes the qubit on whole carries one qubit, one that lets nothing of it through carries none.
+swap_AB = np.zeros((8, 8))
+for s in range(2):
+    for a in range(2):
+        for b in range(2):
+            swap_AB[4*s + 2*b + a, 4*s + 2*a + b] = 1
+for name, U, expected in [("whole", swap_AB, 1.0), ("nothing", np.eye(8), -1.0)]:
+    found = coherent_information(np.kron(U, U.conj()))[2]
+    if abs(found - expected) > 1e-12:
+        raise RuntimeError(f"coherent information of the channel that passes {name}: {found}, not {expected}")
 
 # ================================================================
 print("=" * 80)
@@ -269,51 +314,26 @@ print(f"\n{'='*80}")
 print("TEST 3: Coherent Information Lower Bound")
 print(f"{'='*80}")
 print("GPT claims: 0.185 qubits/use at t = 1.30")
-print("I_coh = S(rho_B) - S(rho_SB) for maximally mixed input on A")
+print("I_coh = S(rho_B) - S(rho_RB), R maximally entangled with A at the start")
 
-# Coherent information: I_coh(A>B) = S(B) - S(SB)
-# For maximally mixed input: rho_A = I/2
-# Initial state: |0>_S (I/2)_A |0>_B -> mixed
-
-print(f"\n{'t':>6} {'S(B)':>10} {'S(SB)':>10} {'I_coh':>10}")
+print(f"\n{'t':>6} {'S(B)':>10} {'S(RB)':>10} {'I_coh':>10}")
 print(f"{'-'*40}")
 
 best_icoh = -10
 best_icoh_t = 0
 
 for t in np.linspace(0.1, 3.0, 60):
-    eLt = expm(L * t)
-    
-    # Maximally mixed input: average over |0> and |1> on A
-    rho_t_total = np.zeros((8, 8), dtype=complex)
-    for psi_A in [up, dn]:
-        psi_full = np.kron(np.kron(up, psi_A), up)
-        rho0 = np.outer(psi_full, psi_full.conj())
-        rho_t_vec = eLt @ rho0.flatten()
-        rho_t = rho_t_vec.reshape(8, 8)
-        rho_t = (rho_t + rho_t.conj().T) / 2
-        rho_t_total += 0.5 * rho_t
-    
-    rho_t_total /= np.trace(rho_t_total).real
-    
-    # S(B) - trace out S,A keep B
-    rho_B = ptrace(rho_t_total, 3, [2])
-    S_B = von_neumann_entropy(rho_B)
-    
-    # S(SB) - trace out A, keep S,B  
-    rho_SB = ptrace(rho_t_total, 3, [0, 2])
-    S_SB = von_neumann_entropy(rho_SB)
-    
-    I_coh = S_B - S_SB
+    S_B, S_RB, I_coh = coherent_information(expm(L * t))
     
     if I_coh > best_icoh:
         best_icoh = I_coh
         best_icoh_t = t
     
     if abs(t - 1.30) < 0.03 or abs(t - best_icoh_t) < 0.03:
-        print(f"{t:>6.2f} {S_B:>10.4f} {S_SB:>10.4f} {I_coh:>10.4f}")
+        print(f"{t:>6.2f} {S_B:>10.4f} {S_RB:>10.4f} {I_coh:>10.4f}")
 
 print(f"\n  BEST: I_coh = {best_icoh:.4f} qubits at t = {best_icoh_t:.2f}")
+print(f"  at t = 1.30: {coherent_information(expm(L * 1.30))[2]:.4f}")
 print(f"  GPT:  I_coh = 0.185 qubits at t = 1.30")
 
 # ================================================================
@@ -327,6 +347,9 @@ print("  0.010  0.923   0.605    0.438")
 print("  0.050  0.884   0.529    0.185")
 print("  0.100  0.841   0.458   -0.040")
 print("  0.200  0.771   0.363   -0.335")
+print("The same rows recomputed, all at t = 1.30:")
+for g in [0.001, 0.010, 0.050, 0.100, 0.200]:
+    print("  {:.3f}  {:.3f}   {:.3f}   {:>6.3f}".format(g, *row_at(2.0, g, 1.30)))
 
 print(f"\nOur results:")
 print(f"{'gamma':>8} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")
@@ -379,18 +402,7 @@ for g in [0.001, 0.010, 0.050, 0.100, 0.200]:
             best_chi = chi; best_chi_t = t
         
         # Coherent info
-        rho_t_mix = np.zeros((8,8), dtype=complex)
-        for psi_A in [up, dn]:
-            psi_full = np.kron(np.kron(up, psi_A), up)
-            rho0 = np.outer(psi_full, psi_full.conj())
-            rho_t_vec = eLt @ rho0.flatten()
-            rho_t = rho_t_vec.reshape(8, 8)
-            rho_t = (rho_t + rho_t.conj().T) / 2
-            rho_t_mix += 0.5 * rho_t
-        rho_t_mix /= np.trace(rho_t_mix).real
-        rho_B_m = ptrace(rho_t_mix, 3, [2])
-        rho_SB_m = ptrace(rho_t_mix, 3, [0, 2])
-        ic = von_neumann_entropy(rho_B_m) - von_neumann_entropy(rho_SB_m)
+        ic = coherent_information(eLt)[2]
         if ic > best_ic:
             best_ic = ic; best_ic_t = t
     
@@ -406,6 +418,9 @@ print("  1.0    0.850   0.471    0.088   1.15")
 print("  1.5    0.861   0.499    0.109   1.60")
 print("  2.0    0.884   0.529    0.185   1.30")
 print("  3.0    0.830   0.394    0.015   0.95")
+print("The same rows recomputed, each at its t_opt:")
+for jsb, t in [(1.0, 1.15), (1.5, 1.60), (2.0, 1.30), (3.0, 0.95)]:
+    print("  {:.1f}    {:.3f}   {:.3f}   {:>6.3f}   {:.2f}".format(jsb, *row_at(jsb, 0.05, t), t))
 
 print(f"\nOur results:")
 print(f"{'J_SB':>6} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")
@@ -453,18 +468,7 @@ for jsb in [1.0, 1.5, 2.0, 3.0]:
             best_chi = chi; best_chi_t = t
         
         # Coherent info
-        rho_t_mix = np.zeros((8,8), dtype=complex)
-        for psi_A in [up, dn]:
-            psi_full = np.kron(np.kron(up, psi_A), up)
-            rho0 = np.outer(psi_full, psi_full.conj())
-            rho_t_vec = eLt @ rho0.flatten()
-            rho_t = rho_t_vec.reshape(8, 8)
-            rho_t = (rho_t + rho_t.conj().T) / 2
-            rho_t_mix += 0.5 * rho_t
-        rho_t_mix /= np.trace(rho_t_mix).real
-        rho_B_m = ptrace(rho_t_mix, 3, [2])
-        rho_SB_m = ptrace(rho_t_mix, 3, [0, 2])
-        ic = von_neumann_entropy(rho_B_m) - von_neumann_entropy(rho_SB_m)
+        ic = coherent_information(eLt)[2]
         if ic > best_ic:
             best_ic = ic; best_ic_t = t
     

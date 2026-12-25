@@ -5,7 +5,7 @@ Bridge Optimization: Make the γ-channel wider
 Opt 4: Better features (all pairs + Pauli Z + decoder)
 Opt 7: γ contrast sweep ([0.04,0.06] to [0.01,0.10])
 Opt 5: Time series (60 features from 6 time points)
-Opt 1: Initial state (Bell pairs, GHZ, Néel)
+Opt 1: Initial state (|+>^5, Néel, GHZ)
 
 Script:  simulations/bridge_optimization.py
 Output:  simulations/results/bridge_optimization.txt
@@ -114,13 +114,13 @@ def make_alphabet(center=0.05, spread=0.02):
 
 # Feature extractors
 def features_baseline(rho):
-    """10 features: 5 purities + 4 nn-CΨ + MI(0,4)"""
+    """10 features: 5 purities + 4 nn-CΨ + purity of the end pair (0,4)"""
     f = []
     for q in range(N):
         f.append(purity(ptrace_keep(rho, [q])))
     for i in range(N - 1):
         f.append(cpsi(ptrace_keep(rho, [i, i + 1])))
-    # MI(0,4) approximation via purities
+    # the end pair
     rho04 = ptrace_keep(rho, [0, 4])
     f.append(purity(rho04))
     return np.array(f)

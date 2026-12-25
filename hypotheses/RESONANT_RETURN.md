@@ -4,9 +4,9 @@
 
 <!-- Keywords: sacrifice zone dephasing formula, single edge qubit noise concentration,
 spatial gamma profile optimization 180x, ENAQT environment-assisted transport comparison,
-palindromic eigenstructure design rules, resonant return hypothesis, SVD response matrix
+resonant return hypothesis, SVD response matrix observables against site rates
 mode 2 edge-hot center-cold, frequency pulsing falsified, relay protocol deferred spectral-timing candidate,
-standing wave spatial antenna not temporal, R=CPsi2 resonant return -->
+spatial contrast not temporal modulation, R=CPsi2 resonant return -->
 
 **Status:** Largely resolved. Core prediction confirmed in simulation far beyond expectations (180x vs predicted 2x; the figure is a TRANSPORT metric in the ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x; see the experiment's 2026-07-05 label note). Analytical formula discovered. Frequency pulsing falsified (Tests 2, 6). Relay timing deferred.
 **Date:** March 24, 2026 (formula discovery)
@@ -18,15 +18,16 @@ standing wave spatial antenna not temporal, R=CPsi2 resonant return -->
 
 ## Abstract
 
-The reported response matrix decodes specified spatial gamma profiles
-(15.5 bits in that diagnostic, 5 SVD modes). The palindrome is a useful
-spectral frame, not a proven antenna mechanism.
+On a five-qubit chain the observables tell the five site rates apart at one
+operating point (5 SVD modes, 15.5 bits as a local estimate). The palindrome
+is a useful spectral frame there, not what makes the reading possible.
 This hypothesis asked: what happens when the return signal is designed
 from the palindromic eigenstructure itself?
 
-**Answer (March 24, 2026):** The eigenstructure led us through SVD
-analysis (10x improvement) to numerical optimization (100x) to a
-closed-form formula (180x): concentrate all noise on one edge qubit,
+**Answer (March 24, 2026):** The SVD of a response matrix, ten observables
+against the site rates (10x improvement), led to numerical optimization
+(100x) and that to a closed-form formula (180x): concentrate all noise on
+one edge qubit,
 protect the rest. The formula gamma_edge = N * gamma_base - (N-1) * epsilon
 reaches 139-360x at N = 5-9 in the ε→0 simulation ideal, against the
 2-3x the ENAQT literature reports with uniform dephasing; the two are
@@ -35,7 +36,7 @@ nearest-neighbour MI); selective over uniform DD on hardware gave
 1.4-3.2x; and "protect the rest" is design intent, not a
 measured lifetime (see the experiment's 2026-07-05 label note).
 Temporal modulation (frequency pulsing) was
-falsified twice. The palindrome is a spatial antenna only.
+falsified twice.
 
 The speculative part of this hypothesis (does c- couple to the bath
 beyond Lindblad?) remains untested and is clearly marked as Tier 5.
@@ -48,9 +49,9 @@ beyond Lindblad?) remains untested and is clearly marked as Tier 5.
 
 The γ channel is computed. For a 5-qubit Heisenberg chain a linearized
 estimate at one operating point gives 15.5 bits of spatial information
-about the γ profile, at an assumed 1% feature noise.
-The palindromic eigenvalue pairing creates complementary sensitivity
-patterns used to label the response to a chosen gamma profile. The response
+about the γ profile, for rate changes of 0.02 per site at an assumed 1% feature
+noise.
+What answers to the profile are observables of the chain. The response
 rank survives palindrome breaking, so the palindrome is not its cause.
 
 See: [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
@@ -62,7 +63,6 @@ For each eigenvalue λ_k, we know:
 - Its oscillation frequency: Im(λ_k)
 - Its palindromic partner: −λ_k − 2Sγ
 - Its XY-weight (incoherenton number): which band it belongs to
-- Its sensitivity to γ perturbations: the SVD modes
 
 The palindrome gives the partner map and its multiplicities. It does not by
 itself determine eigenvectors, excitation amplitudes, or driven response.
@@ -77,18 +77,17 @@ classifier or required relay stage duration.
 
 ### We have already sent waves back (primitively)
 
-Four cases where we designed the γ input to match the palindromic structure:
+Four cases where we shaped the input, the γ profile or the coupling:
 
-| What we did | How it relates to palindrome | Result |
+| What we did | What it is | Result |
 |-------------|----------------------------|--------|
-| V-shape gradient ([γ Control](../experiments/gamma/GAMMA_CONTROL.md)'s center-hot object, NOT the glossary's edge-hot one) | Hand-designed profile shaping, the predecessor of the SVD approach; its March +124% compared different Σγ | +6% at matched Σγ (full centre concentration: +46%) |
+| V-shape gradient ([γ Control](../experiments/gamma/GAMMA_CONTROL.md)'s center-hot object, NOT the glossary's edge-hot one) | Hand-designed profile shaping, the predecessor of the SVD approach; its March +124% compared different Σγ | +6% at matched Σγ = 0.13 (full centre concentration: +46%) |
 | Staged relay | Prescribed quiet-receiver sequence; nominal 0.78, integrated 0.75 per stage | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; [exposure books](../experiments/dynamics/RELAY_PROTOCOL.md) |
-| 2:1 pull coupling | J_receiver/J_sender = 2 matches the asymmetric sensitivity | Optimal transfer |
-| Dynamic decoupling | Suppresses fast-decaying modes, preserves slow ones | Extended quantum window |
+| 2:1 coupling | One of the two bonds twice as strong as the other, either one | Best ratio on the three-qubit star at γ = 0.05 when the two others wait in \|0⟩ and the weaker bond is 1; with a waiting singlet equal bonds do better ([Optimal QST Encoding](../experiments/dynamics/OPTIMAL_QST_ENCODING.md)) |
+| Dynamic decoupling | Not through the modes: a factor 0.1 on the rates of the treated sites, no pulse simulated, so it removes Σγ | Extended quantum window |
 
-Each of these is a case where we shaped the input (γ profile or coupling)
-to work *with* the palindromic structure instead of against it. And each
-time, the improvement was dramatic.
+That these work *with* the palindromic structure instead of against it is how we
+read them.
 
 But all four were designed by hand, by intuition, one parameter at a time.
 
@@ -310,8 +309,8 @@ requires a framework extension and has not been tested.
 
 | Existing result | What it contributes here |
 |----------------|------------------------|
-| [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md) | The receiving antenna works. 15.5 bits. |
-| [γ Control](../experiments/gamma/GAMMA_CONTROL.md) | The two-lever noise law (centre concentration +46% at matched Σγ). The 21.5× is the combined [bridge optimization](../simulations/results/bridge_optimization.txt), not the V-shape. |
+| [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md) | Small changes of the site rates leave independent marks in the chain's observables, at one tested point; 15.5 bits as a local estimate. |
+| [γ Control](../experiments/gamma/GAMMA_CONTROL.md) | The two-lever noise law (centre concentration +46% at Σγ = 0.13). The 21.5× is the combined [bridge optimization](../simulations/results/bridge_optimization.txt), not the V-shape. |
 | [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; stage-timing optimization open |
 | [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) | The eigenstructure is exact and complete. We know every mode. |
 | [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md) | c+/c− are algebraic supermodes; a physical standing wave needs the additional excitation, propagation, and interference gates. |
@@ -324,7 +323,7 @@ requires a framework extension and has not been tested.
 ## References
 
 - **[Experiment results (Tests 1-8)](../experiments/gamma/RESONANT_RETURN.md): full data, tables, formula**
-- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): the receiving antenna
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): small changes of the site rates leave independent marks in observables, at one tested point
 - [γ Control](../experiments/gamma/GAMMA_CONTROL.md): the two-lever noise law (the 21.5× belongs to the combined bridge optimization)
 - [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md): about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison
 - [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md): the eigenstructure

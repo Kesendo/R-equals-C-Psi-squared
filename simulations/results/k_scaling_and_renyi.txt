@@ -1,18 +1,8 @@
-<!-- F14-CURRENT -->
-
-CURRENT READING
-
-The stated Bell+ trajectory remains Hamiltonian-dead for the isotropic Heisenberg coupling and equal local Z-dephasing. Test1b prints zero maximum differences for all five observables at J=1; Test1c keeps the same book at J=0,1,5. This run does not exhibit tau-scaling failure. The fixed-J non-eigenstate negative control is docs/GAMMA_TIME_DISTINCTION.md. Q2 rows remain a separate historical calculation.
-
-<!-- F14-HISTORICAL -->
-
-Historical record: unregenerated original output follows; its numerical and as-run lines are retained.
-
 Two Open Questions: K-scaling and Renyi Entropies
 ======================================================================
 
 ======================================================================
-Q1: WHY DOES K SCALE BUT tau DOESN'T?
+Q1: FIXED HAMILTONIAN-DEAD BELL+ GAMMA-TIME COLLAPSE
 ======================================================================
 
 --- Test 1a: J=0 (pure dephasing) ---
@@ -38,11 +28,11 @@ Q1: WHY DOES K SCALE BUT tau DOESN'T?
              S    0.000000            JA
           conc    0.000000            JA
 
---- Test 1c: K-invariance despite tau-scaling failure ---
+--- Test 1c: K-invariance in the same Hamiltonian-dead Bell+ book ---
 
-  The CROSSING POINT is on the monotonic envelope.
-  Bell+ is eigenstate of H, so no Hamiltonian oscillation.
-  Therefore: Bell+ CΨ(τ) IS the envelope, and the envelope scales.
+  The whole Bell+ dephasing trajectory remains Hamiltonian-dead.
+  For this fixed purity-times-l1 readout the crossing has fixed gamma*t.
+  This is a named state/book result, not a general envelope theorem.
 
      gamma     J   t_cross         K     tau_c
   ----------------------------------------
@@ -67,13 +57,13 @@ Q1: WHY DOES K SCALE BUT tau DOESN'T?
      0.200   5.0     0.187    0.0374    0.0374
              5.0    K_mean    0.0374  CV=0.00%
 
-  CONCLUSION: K is invariant because Bell+ CΨ(τ) is the pure envelope
-  (no Hamiltonian oscillation). The envelope scales with τ = γ·t.
-  The full trajectory doesn't scale because non-eigenstate components
-  oscillate at rate J/γ, which differs across γ values.
+  CONCLUSION: this Hamiltonian-dead Bell+ book collapses in gamma*t.
+  This run does not exhibit tau-scaling failure.
+  A different fixed-J non-eigenstate control is documented in
+  docs/GAMMA_TIME_DISTINCTION.md; it was not run here.
 
 ======================================================================
-Q2: HIGHER RENYI ENTROPIES — Does the 1/4 boundary shift?
+Q2: HIGHER RENYI ENTROPIES - Does the 1/4 boundary shift?
 ======================================================================
 
 --- Test 2a: Generalized CΨ_α = Tr(ρ^α) × ψ_norm ---
@@ -142,10 +132,12 @@ Q2: HIGHER RENYI ENTROPIES — Does the 1/4 boundary shift?
   At bifurcation: x* = Ψ/(α-1), C* = (α-1)^{α-1} / (α^α · Ψ^{α-1})
   CΨ_α* = C* · Ψ = (α-1)^{α-1} / (α^α · Ψ^{α-2})
 
-  For α = 2: CΨ* = 1/4              (Ψ-independent!)
-  For α ≠ 2: CΨ* depends on Ψ       (NOT universal!)
+  For α = 2: CΨ* = 1/4, whatever Ψ is
+  For α ≠ 2: CΨ* depends on Ψ
+  In its own product C_α·Ψ^{α-1} every α > 1 has a fixed threshold,
+  (α-1)^{α-1} / α^α.
 
-     α   Threshold (Ψ=1/3)   Threshold (Ψ=1/2)  Universal?
+     α   Threshold (Ψ=1/3)   Threshold (Ψ=1/2)       Same?
   --------------------------------------------------------
    1.5            0.222222            0.272166          NO
    2.0            0.250000            0.250000         YES
@@ -155,10 +147,8 @@ Q2: HIGHER RENYI ENTROPIES — Does the 1/4 boundary shift?
    5.0            2.211840            0.655360          NO
   10.0          254.186583            9.917965          NO
 
-  RESULT: Only α=2 gives a Ψ-independent (universal) threshold.
-  This is WHY purity Tr(ρ²) is the natural choice:
-  it is the UNIQUE Renyi order where the bifurcation boundary
-  does not depend on the state's coherence.
+  RESULT: in the product CΨ only α=2 has a threshold free of Ψ.
+  That product is the one we chose; it is the own product of α=2.
 
-Total runtime: 44.3s (0.7 min)
-Results saved to: D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared\simulations\results\k_scaling_and_renyi.txt
+Total runtime: 32.6s (0.5 min)
+Results saved to: simulations/results/k_scaling_and_renyi.txt

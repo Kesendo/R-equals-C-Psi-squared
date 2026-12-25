@@ -261,10 +261,10 @@ if __name__ == "__main__":
               f"{result.unpaired_modes} unpaired")
     
     # ---------------------------------------------------------
-    # EXP 4: Star with asymmetric coupling (2:1 optimal)
+    # EXP 4: Star with unequal dephasing (every bond 1)
     # ---------------------------------------------------------
     print("\n>>> EXP 4: Star topology - symmetric vs asymmetric")
-    print("    The 2:1 ratio that optimizes QST")
+    print("    The hub dephases twice as fast as the leaves")
     
     # Symmetric: all same gamma
     r_sym = analyze_xor(N=3, J=1.0,

@@ -17,7 +17,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>Where the proof argues it (the dissipator commutes with {I,Z}; only the ZZ bond preserves
 /// w=0 and it too commutes; Π carries the uniform −2Σγ from w=N back as exactly the palindrome
 /// shift), this witness BUILDS it: it generates a RANDOM parity-violating 2-body Hamiltonian
-/// (every X/Y/Z bond pair, seeded real coefficients, so the global F1 palindrome genuinely breaks),
+/// (every X/Y/Z bond pair, seeded real coefficients, so the global F1 identity M = 0 genuinely fails),
 /// constructs the full 4^N×4^N residual M (reusing <see cref="PalindromeResidual.Build"/>), and
 /// reads the Frobenius norm of the (w=0) and (w=N) sub-blocks. The gate is two-sided: the extreme
 /// blocks are ≈ 0 (the theorem) AND the full M is ≫ 0 (so the vanishing is not the trivial
@@ -27,8 +27,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>Guard: 4^N ≤ <see cref="MaxDim"/> (= 1024), admitting N ∈ {2,3,4,5}; N=6 (4096²) is
 /// excluded. Children: the w=0 immunity (the assert made visible), the non-trivial full-M gate, the
 /// Π-mirror w=N block, and a curve of ‖M[w,w]‖_F across XY-weight w (the extremes vanish, the
-/// boundary sectors 0&lt;w&lt;N carry the diagonal breaking, the V-Effect localization; off the
-/// diagonal the break can reach the extremes, which this curve does not read).</para>
+/// boundary sectors 0&lt;w&lt;N carry what M keeps on the diagonal; off the
+/// diagonal it can reach the extremes, which this curve does not read).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_ZERO_IMMUNITY.md</c> +
 /// <c>experiments/mirror/V_EFFECT_BOUNDARY_LOCALIZATION.md</c>; typed home
@@ -56,7 +56,7 @@ public sealed class ZeroSectorImmunityWitness : IInspectable
     /// <summary>‖M‖_F over the whole 4^N×4^N residual. Must be ≫ 0: the non-triviality gate.</summary>
     public double FullResidualNorm { get; }
 
-    /// <summary>True iff the generated H genuinely breaks the global palindrome (its non-identity
+    /// <summary>True iff the generated H genuinely breaks the global identity M = 0 (its non-identity
     /// terms span more than one Klein (bit_a,bit_b) cell). If false, the test would be trivial.</summary>
     public bool IsParityViolating { get; }
 
@@ -130,10 +130,10 @@ public sealed class ZeroSectorImmunityWitness : IInspectable
 
     public string Summary =>
         $"N={N}: a random parity-violating 2-body H (‖M‖_F = {FullResidualNorm.ToString("e2", Inv)} > 0, " +
-        $"so it breaks the global F1 palindrome) leaves M EXACTLY zero on the w=0 ({{I,Z}}^⊗N) block " +
+        $"so it misses the global F1 identity) leaves M EXACTLY zero on the w=0 ({{I,Z}}^⊗N) block " +
         $"(‖·‖ = {ZeroSectorNorm.ToString("e2", Inv)}) and the w=N ({{X,Y}}^⊗N) block " +
         $"(‖·‖ = {MirrorSectorNorm.ToString("e2", Inv)}). The classical extreme is immune to every " +
-        $"2-body coupling; on the diagonal the breaking lives in the boundary sectors 0<w<N.";
+        $"2-body coupling; on the diagonal what M keeps sits in the boundary sectors 0<w<N.";
 
     public IEnumerable<IInspectable> Children
     {
@@ -161,10 +161,10 @@ public sealed class ZeroSectorImmunityWitness : IInspectable
                          $"is the mirror image of the classical one.");
 
             yield return new InspectableNode(
-                displayName: "‖M[w,w]‖ across XY-weight (the V-Effect localization)",
+                displayName: "‖M[w,w]‖ across XY-weight (what Π leaves over, on the diagonal)",
                 summary: "the diagonal block norm of M by XY-weight w: the extremes w=0 and w=N vanish (immune), " +
-                         "while the boundary sectors 0<w<N carry the diagonal palindrome-breaking, the V-Effect " +
-                         "boundary localization (V_EFFECT_BOUNDARY_LOCALIZATION); the off-diagonal blocks are not read here.",
+                         "while the boundary sectors 0<w<N carry what M keeps on the diagonal " +
+                         "(V_EFFECT_BOUNDARY_LOCALIZATION); the off-diagonal blocks are not read here.",
                 payload: new InspectablePayload.Curve("‖M[w,w]‖_F by XY-weight", _weightAxis, _blockNormByWeight,
                     "XY-weight w", "‖M[w,w]‖_F"));
         }

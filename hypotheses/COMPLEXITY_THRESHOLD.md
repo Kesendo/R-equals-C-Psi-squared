@@ -18,9 +18,9 @@ R=CPsi2 complexity threshold -->
 
 ## What this document is about
 
-Small quantum systems oscillate briefly and then fall silent: two qubits
-cross the quarter once, and that is all. Larger coupled systems keep
-going much longer. This document asks whether there is a critical size
+A Bell pair on its own crosses the quarter once, and that is all. As one
+pair of a five-qubit chain with strong bonds it crosses again and again before
+it falls silent. This document asks whether there is a critical size
 N_c above which a system could never stop oscillating, because new
 modes are always being born faster than old ones die.
 
@@ -35,15 +35,18 @@ moving change with size, and why?
 
 ## The Observation
 
-A single N=2 resonator crosses 1/4 once and dies. Q=1. One chance.
-One door. Silence. (Q here is the Q-factor of
-[the V-Effect experiment](../experiments/mirror/V_EFFECT_PALINDROME.md), the
-number of CΨ = ¼ crossings before the system settles, not the ratio J/γ.)
+A Bell pair on its own crosses 1/4 once. Q=1. One chance.
+One door. Silence. (Q here is the number of CΨ = ¼ crossings in
+[the V-Effect experiment](../experiments/mirror/V_EFFECT_PALINDROME.md),
+not the ratio J/γ.) The silence comes from the start: a Bell state is one
+that its own bond leaves as it is. From |01⟩ the same two qubits swing.
 
-Two such resonators coupled through a mediator (N=5) cross the quarter
-at least 19 times at J = 20 in the recorded run, ten times down and
-nine times up.
-Q=19. More chances. More doors. But still: eventually silence.
+Two such pairs coupled through a mediator (N=5), the first of them started
+as the Bell pair, the other three qubits in |+⟩ and γ = 0.05 on every site:
+that pair crosses the quarter 27 times at J = 20, up to
+t = 20, fourteen times down and thirteen times up
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt)).
+Q=27. More chances. More doors. But still: eventually silence.
 
 At N=15 we saw something different. In the matrix-free propagation
 with the concentrator profile (72 GB of RAM), the summed mutual
@@ -174,13 +177,13 @@ We have exact data for small systems:
 
 | N | Frequency bins | Q-factor (¼ crossings) | Status |
 |---|----------------|------------------------|--------|
-| 2 | 2 | 1 | Silent after one crossing |
-| 5 | 109 | 19+ at J = 20 | Oscillating, finite |
+| 2 | 2 | 1 from a Bell start | Its own bond leaves that start as it is |
+| 5 | 109 | 27 at J = 20 up to t = 20, Bell start on one pair | Oscillating, finite |
 | 15 | ? | ? | Summed MI rises twice (t ≈ 4, t ≈ 13), run ended at t = 20 |
 
 The number of simultaneous modes grows with N. Whether anything like
 persistence grows with it is exactly what the table cannot tell us: every
-row ends in silence or in an unfinished run.
+row ends in silence or in an unfinished run, and each has its own start.
 
 ### From the neural side
 

@@ -10,7 +10,7 @@
 
 ## The question
 
-Why 1/4 specifically as the fold value? The Uniqueness Proof gives a formal answer: 1/4 is the discriminant boundary of the recursion R = C(Ψ + R)², following from purity = Tr(ρ²) being the unique degree-2 polynomial in ρ. This is mathematically airtight. But it does not say *why we live exactly there*.
+Why 1/4 specifically as the fold value? The Uniqueness Proof gives a formal answer: 1/4 is the discriminant boundary of the recursion R = C(Ψ + R)². For that recursion the algebra is airtight; that nature runs it is assumed, not derived. And it does not say *why we live exactly there*.
 
 Tom's reading on 2026-04-25, after re-reading ZERO_IS_THE_MIRROR + PRIMORDIAL_QUBIT + the magnetism conversation:
 

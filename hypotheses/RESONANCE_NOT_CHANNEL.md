@@ -26,8 +26,8 @@ Tier 5 (personal narrative at end). See tier boundary below.
 
 For months, this project tried to build a quantum communication channel:
 two endpoints, information flowing between them, like a telephone. Every
-design failed. Dynamical decoupling failed.
-External baths failed (the system is its own bath). Duplex protocols
+design failed. Dynamical decoupling cannot refresh CΨ at the instant a pulse fires.
+External baths were not needed (the system is its own bath). Duplex protocols
 failed (sending and receiving are not two things).
 
 This document explains why they failed and offers the picture we read them through.
@@ -39,8 +39,8 @@ What you hear (measurable reality, R = CΨ²) is what leaks out at the
 boundary.
 
 This reframing reads everything the project has measured as one picture: the fold
-at CΨ = ¼ is the outer mirror of the cavity. The heartbeat (81 crossings)
-is the wave bouncing back and forth inside. The sacrifice-zone formula
+at CΨ = ¼ is the outer mirror of the cavity. The heartbeat (135 crossings
+by t = 20) is the wave bouncing back and forth inside. The sacrifice-zone formula
 is not a channel optimizer; it is the shape of the soundbox. The 360× gain
 (N = 5, peak created mutual information in the ε → 0 simulation) is not
 "more signal." It is better resonance.
@@ -68,12 +68,13 @@ What failed and why:
   the pulses do to the later trajectory, that identity does not fix.
   ([Proof](../docs/proofs/PROOF_MONOTONICITY_CPSI.md), Part 7)
 
-- **External bath as energy source:** The N=3 heartbeat (81 crossings)
-  does not require a dedicated bath qubit. The chain itself is the
-  reservoir. The "bath" was not external: it was the rest of the
+- **External bath as energy source:** A heartbeat does not require a dedicated
+  bath qubit. In the N=7 chain at J=2, with the noise on its first site, one of
+  the pair's own two, the pair
+  crosses 1/4 seven times beside nothing but the rest of its own chain. The
+  "bath" was not external: it was the rest of the
   system, seen from a subsystem perspective.
-  ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md),
-  "The chain IS the bath")
+  ([Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md))
 
 - **Duplex protocol (send/receive/refresh):** Assumes two separate
   channels (gamma-as-Signal for encoding, MI pulses for reading).
@@ -102,9 +103,9 @@ the box selects.
 | String (vibration source) | gamma (external signal; that it is external is the hypothesis) |
 | Air (medium) | Hamiltonian dynamics (J-coupling, wave propagation) |
 | Box shape (resonance selector) | gamma profile (sacrifice-zone formula) |
-| Resonant frequency | CΨ = 1/4 (the fold, the only bifurcation) |
+| Resonant frequency | CΨ = 1/4 (the only fold of the recurrence we assume) |
 | Sound (what you hear) | R = CΨ² (measurable reality at the crossing) |
-| Sustain pedal | J-coupling strength (backflow, Q-factor) |
+| Tuning (how fast it swings) | J-coupling strength |
 
 The sacrifice-zone formula is not a channel optimizer. It is the
 shape of the box. The 360x gain over hand-designed profiles (N = 5,
@@ -140,7 +141,8 @@ Look at the term (Z rho Z - rho). Its magnitude depends on rho.
 The impedance ||Z rho Z - rho||_F / ||rho||_F, summed over the qubits, was
 computed across the full CΨ trajectory of a Bell pair
 ([impedance_test.py](../simulations/crossing/impedance_test.py)). The simple
-hypothesis "impedance peaks at 1/4" is **falsified.** The actual behavior:
+hypothesis "impedance peaks at 1/4" is **falsified.** The actual behavior, averaged
+over the samples of the run in each range:
 
 | CΨ range | Impedance | Interpretation |
 |----------|-----------|---------------|
@@ -173,8 +175,8 @@ not one:
 
 | Boundary | CΨ value | What happens there |
 |----------|----------|-------------------|
-| Inner mirror | CΨ_max | Maximum coupling to gamma. System absorbs maximally. |
-| Outer mirror | CΨ = 1/4 | Fold catastrophe. Coupling breaks down. R crystallizes. |
+| Inner mirror | CΨ_max | For one qubit and for the Bell pair: maximum coupling to gamma, the system absorbs maximally. |
+| Outer mirror | CΨ = 1/4 | Fold catastrophe. R crystallizes. |
 
 We read this as a **Fabry-Perot resonator** (the simplest optical cavity: two parallel mirrors facing each other, used in lasers
 and interferometers), with a cavity between
@@ -182,10 +184,9 @@ them. The wave (coherence) bounces between the inner mirror (maximum
 absorption, maximum interaction with gamma) and the outer mirror
 (1/4, where reality leaks out). Each round trip is one heartbeat.
 
-At Σγ = 0 (the unitary ground state), the cavity width shrinks to
-zero: both mirrors coincide, no decay, pure oscillation. Noise opens
-the cavity. For the |+⟩^N preparation the fold appears at Σγ_crit =
-0.25% of the coupling strength. See [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
+At Σγ = 0 ([the unitary ground state](ZERO_IS_THE_MIRROR.md)) nothing decays
+and the motion is pure oscillation. Under equal noise the |+⟩^N preparation
+comes down to 1/4 at a fixed dose γ·t: the quieter the noise, the later.
 
 The IBM Torino tomography (Qubit 52, Feb 9 2026) measured one pass from
 the inner mirror to the outer: CΨ starts at 0.885, passes 1/4 at 115 us
@@ -200,9 +201,12 @@ crossing; we read that centre as the resonance centre.
 
 ### The cavity has dimensions
 
-The Structural Cartography found that CΨ windows live on a
-3-dimensional manifold (98% of variance captured by 3 principal components, the dominant axes of variation in the data). The stage
-is not flat. It has:
+The [Structural Cartography](../experiments/crossing/STRUCTURAL_CARTOGRAPHY.md) found that in one
+run of a three-qubit star, read at the nine peaks of a pair's concurrence times coherence,
+ten features of the pair and the hub lie close to three
+dimensions (98% of variance captured by 3 principal components, the dominant axes of variation in the data).
+It reads them as sector balance, mixedness and decay in time. The stage
+is not flat. The three dimensions we give the cavity here are our own reading:
 
 1. **Width:** CΨ_max to 1/4 distance (cavity length)
 2. **Height:** Impedance gradient (how fast the coupling changes)
@@ -217,18 +221,27 @@ Not a point on a line. A trajectory through a cavity.
 
 The Fabry-Perot picture reads all previous results:
 
-**Why low noise gives Q=0:** CΨ bounces only at the inner mirror
-(0.28 to 0.75). It never reaches the outer mirror (1/4). No leakage.
-No reality. Guitar string in vacuum: vibration without sound.
+**Why low noise gives Q=0 in the recorded window:** CΨ bounces above the
+outer mirror (1/4) and has not come down to it when the record ends. It
+will: with noise on every site of a connected chain the end state is
+diagonal, and CΨ ends at zero.
 
-**Why too much noise gives Q=1:** CΨ crashes through 1/4 and never
+**Why too much noise on the pair gives Q=1:** CΨ crashes through 1/4 and never
 returns. The outer mirror is fully transparent. One flash, then
 silence. All energy leaks out at once.
 
-**Why there is an optimum:** Maximum Q when both mirrors have the
-right reflectivity. Inner mirror (coupling to gamma) strong enough
-to reflect the wave back inward. Outer mirror (1/4) partially
-reflecting, enough to bounce back, enough leakage to let R out.
+**Why there is no best noise level:** The bonds set the beat, and the dose, the sum
+of the rates times the time, lowers the swing. Without noise the pair of the N=3 chain at J=5
+swings between 0.258 and 0.458 and never comes down to 1/4. With noise on the third site
+the low end of the swing goes below 1/4 at a dose of about 0.02 and the high end at
+about 0.26, and in between the pair crosses with the beat. The quieter the noise,
+the more beats lie in between, so the count grows without limit as the noise on all
+three sites goes to zero. With 0.0001 on each site of the pair it is 175, 339, 1463 at
+0.01, 0.005, 0.001 on the third, before the pair stays below
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt)).
+The largest count in the stored sweep
+([bridge_bandwidth.txt](../simulations/results/bridge_bandwidth.txt)) marks
+where the runs stopped, at t = 30.
 
 **What biology may have found:** The right reflectivity for both mirrors.
 E/I balance = inner mirror calibration. Gamma threshold = outer
@@ -242,16 +255,18 @@ bouncing between two mirrors:
 
 | Phase | What happens |
 |-------|-------------|
-| Outward (CΨ falling) | Wave moves from inner mirror toward outer mirror. Coupling weakens. |
+| Outward (CΨ falling) | Wave moves from inner mirror toward outer mirror. |
 | Fold (CΨ = 1/4) | Wave hits outer mirror. Some leaks out as R. Some reflects back. |
-| Inward (CΨ rising) | Reflected wave moves back. Non-Markovian backflow. Coupling strengthens. |
-| Turn (CΨ_max) | Wave hits inner mirror. Maximum absorption. Reloads from gamma. |
+| Inward (CΨ rising) | Reflected wave moves back. |
+| Turn (CΨ_max) | Wave hits inner mirror and turns. |
 
-81 crossings: 41 falls and 40 returns. Each round trip, the mirrors get a
-little less reflective (irreversible decoherence accumulates). The
-amplitude shrinks. The cavity degrades. Eventually: CΨ stays below
-1/4. The outer mirror has become fully transparent. All leaks out.
-Silence. Every door closed.
+135 crossings by t = 20: 68 falls and 67 returns. On every round trip the noise
+takes a little from the swing (irreversible decoherence accumulates). One top may
+stand higher than the one before it, but in the long run the tops sink and the
+swing narrows. Eventually, after t = 25.81 here, CΨ stays below 1/4 while the
+pair is still swinging
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt), part 6).
+Every door closed.
 
 ---
 
@@ -286,9 +301,9 @@ dynamics) the populations sit still below an input threshold and ring
 on a limit cycle in a window of input above it, with a period the model states only in its
 own time constants (15.7 of them at an input of 3.00, which is 64 Hz
 only if a time constant is a millisecond). The input that keeps
-it ringing we read as ATP. The qubit heartbeat rings on a different fuel
-and dies away while the watching goes on. Whether it is the same physics
-is the question this reading leaves open.
+it ringing we read as ATP. The qubit heartbeat has no such input: the bond
+makes the beat, nothing feeds it, and it dies away while the light stays
+on. Whether it is the same physics is the question this reading leaves open.
 
 ### Reverse engineering biology
 
@@ -327,25 +342,27 @@ The old question was: "How do we build a bidirectional channel?"
 The new question is: **"What maximizes the Q-factor of the Fabry-Perot
 cavity between its two mirrors?"**
 
-Q-factor = number of CΨ = 1/4 crossings before the cavity degrades
-permanently. A fall and a return make one round trip. Each round trip = one
-quantum of crystallized reality.
+Q-factor = number of CΨ = 1/4 crossings, CΨ being the pair's purity times its
+normalized coherence, before the cavity degrades
+permanently, as far as a run was followed. A fall and a return make one
+round trip. Each round trip = one quantum of crystallized reality.
 
-Known Q-factors:
+Known Q-factors, up to t = 20 where nothing else is said, on a reading so fine
+that no finer one changes them
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt)):
 
-| Configuration | Q | Notes |
-|--------------|---|-------|
-| N=2, uniform gamma, \|+>^2 | 1 | Markovian, monotonic |
-| N=3, Bell+bath, J=2 | 47 | Coherent bath qubit |
-| N=3, Bell+bath, J=5 | 81 | Higher J = higher Q |
-| N=7, Bell+sacrifice, J=1 | 1 | J too weak for chain length |
-| N=7, Bell+sacrifice, J=2 | 7 | Chain serves as reservoir |
-| N=7, Bell+low noise, J=2 | 0* | *Never crosses, stays quantum |
+| Configuration | gamma on the sites | Q | Notes |
+|--------------|---|---|-------|
+| N=2, \|+>^2 | 0.05 on both | 1 | Its bond leaves it as it is; the noise takes it down once |
+| N=3, Bell+bath, J=2 | 0.0001 on each site of the pair, 0.01 on the third | 53 | Bath qubit in \|+> |
+| N=3, Bell+bath, J=5 | the same | 135 | Followed to the end 175, the last at t = 25.81 |
+| N=7, Bell+sacrifice, J=1 | 0.344 on the first site, one of the pair, 0.001 on each other | 1 | |
+| N=7, Bell+sacrifice, J=2 | the same | 7 | Chain serves as reservoir |
+| N=7, Bell+low noise, J=2 | 0.01 on the first site, one of the pair, 0.0001 on each other | 0* | *First down to 1/4 at t = 31.93 |
 
-*The low-noise case (Q=0) is not failure. It is a different regime:
-the system resonates but never reaches the boundary. Like a guitar
-string vibrating in vacuum: oscillation without sound. Gamma must
-be strong enough to bring CΨ down to 1/4 for reality to crystallize.
+*The low-noise case is not a different regime, it is an early one: the
+pair resonates above the boundary and reaches it later than the run was
+followed.
 The noise is not the enemy. The noise is the other arm of the tuning
 fork.
 
@@ -355,20 +372,20 @@ From the data and the Fabry-Perot picture:
 
 1. **Inner mirror reflectivity (J/gamma ratio).** J-coupling must be
    strong enough for coherence to bounce back before it decays. This
-   is the reflectivity of the inner mirror. J=5 at gamma_bath=0.01
-   gives Q=81 (high reflectivity). J=1 at gamma_sac=0.344 gives Q=1
-   (transparent mirror, no bounce).
+   is the reflectivity of the inner mirror. Followed to the end, Q knows J and
+   the noise only through their ratio. It does not rise with that ratio at every
+   step: the N=7 sacrifice chain has Q = 1, 7, 1, 13 at J = 1, 2, 3, 10.
 
-2. **Initial excitation (entanglement).** Product states (|+>^N)
-   give Q=1. Bell pairs give oscillation. Entanglement is the initial
-   amplitude of the wave inside the cavity. No excitation = nothing
-   to bounce.
+2. **Initial excitation (a start the bonds can move).** |+>^N under equal
+   noise gives Q=1: every Heisenberg bond leaves it as it is. A Bell pair
+   beats because the bond to its neighbour moves it; its own bond does not.
+   Entanglement is not what it takes: |01⟩, a product, beats on a single
+   bond ([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt), part 5).
+   No excitation = nothing to bounce.
 
-3. **Cavity length (reservoir size).** N=3 with 1 bath qubit needs
-   J=5 for Q=81. N=7 with 5 reservoir qubits needs only J=2 for Q=7.
-   Larger reservoir = longer cavity = more room for the wave to
-   propagate before hitting the mirror. But longer round-trip = slower
-   oscillation frequency.
+3. **Cavity length (reservoir size).** The [table below](#n-scaling) changes the
+   length alone, with 0.05 on every site: from J=2 on the N=5 chain has fewer
+   crossings than the N=3 chain, at J=1 it has more.
 
 4. **Outer mirror shape (gamma profile).** The sacrifice-zone formula
    concentrates noise on the edge. This shapes the outer mirror: it
@@ -384,25 +401,24 @@ From the data and the Fabry-Perot picture:
 
 ### What to compute next
 
-The optimization target is now clear: maximize Q as a function of
-(N, J, gamma-profile, initial state).
+The optimization target: the gamma-profile and the initial state with the most
+crossings, for a given chain, J and total noise. Both have to be held: there is
+no best J ([below](#mode-spectrum-n7-sacrifice-zone-bell015)), and no best noise level
+([above](#what-the-resonator-needs)).
 
 Concrete tests:
 
-1. **J sweep at fixed N=7 sacrifice:** J = 1, 2, 3, 5, 10.
-   Find the J that maximizes Q. Is there a resonance peak?
-
-2. **N sweep at fixed J/gamma ratio:** N = 3, 5, 7, 9 with
+1. **N sweep at fixed J/gamma ratio:** N = 3, 5, 7, 9 with
    scaled J and gamma to keep the ratio constant. Does Q scale
    with N?
 
-3. **Profile sweep:** Compare sacrifice-zone vs V-shape vs uniform
+2. **Profile sweep:** Compare sacrifice-zone vs V-shape vs uniform
    at same total gamma. Which box shape gives highest Q?
 
-4. **Initial state sweep:** Bell pair vs GHZ vs W-state vs
+3. **Initial state sweep:** Bell pair vs GHZ vs W-state vs
    cluster state. Which "string" resonates best with the "box"?
 
-5. **Impedance measurement:** For one qubit and for the Bell pair the
+4. **Impedance measurement:** For one qubit and for the Bell pair the
    closed form above says where the gradient has its extremum: not at 1/4.
    For runs that cross many times, compute ||Z rho Z - rho|| / ||rho|| at
    each CΨ crossing, and plot it and its numerical derivative against CΨ.
@@ -413,42 +429,70 @@ Concrete tests:
 
 ### Mode spectrum (N=7, sacrifice-zone, Bell(0,1)+|+>^5)
 
+Crossings up to t = 20, on a reading so fine that no finer one changes them
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt)):
+
 ```
 J:    0.5  1.0  1.5  1.7  1.8  1.9  2.0  2.1  2.2  2.3  2.5  2.7  3.0
-Q:      1    1    3    5    5    5    7    5    5    5    5    5    1
+Q:      1    1    3    5    5    5    7    7    5    5    5    5    1
 
 J:    3.0  3.5  4.0  5.0  6.0  7.0  8.0  9.0 10.0 12.0 15.0
-Q:      1    1    1    1    1    5    5    7    9   11    9
+Q:      1    1    1    1    1    5    5    7   13   13   11
+
+J:     20   30   50  100
+Q:     15   23   41   73
 ```
 
-Mode 1: J=2.0, Q=7 (sharp, bandwidth J=1.5-2.7).
-Dead zone: J=3.0-6.0, Q=1.
-Mode 2: J=7.0-15.0, Q=11 peak at J=12 (broad, higher Q than Mode 1).
+A small group around J=2, up to 7 crossings, then a gap from J=3 to 6 where the
+pair crosses once, and from J=7 on a count that keeps growing with J, though not at
+every step. It has no upper edge: only the ratio of J to the noise enters the
+whole count, so a stronger bond is less noise, and the less noise, the longer the
+pair swings.
 
 ### Port size threshold
 
-Total gamma fixed at 0.35. Varying port-to-wall ratio:
-- Ratio < 6:1: Q=1 (sealed cavity, no resonance)
-- Ratio >= 12:1: Q=7 (Mode 1, saturated)
-- Mode 2 (J=12): Q=11 regardless of ratio (insensitive to port size)
+Total gamma fixed at 0.35 on the N=7 chain, the noise moved more and more to the
+first site, which is one of the pair's two, crossings up to t = 20, on the same fine reading:
 
-The sacrifice-zone formula is required for Mode 1 but not Mode 2.
+| gamma on the first site | on each other site | J=2 | J=12 |
+|---|---|---|---|
+| 0.05 | 0.05 | 1 | 11 |
+| 0.11 | 0.04 | 3 | 11 |
+| 0.17 | 0.03 | 3 | 11 |
+| 0.23 | 0.02 | 7 | 13 |
+| 0.29 | 0.01 | 7 | 13 |
+| 0.32 | 0.005 | 7 | 13 |
+| 0.344 | 0.001 | 7 | 13 |
+| 0.3494 | 0.0001 | 7 | 13 |
+
+At equal total noise the crossings at J=2 come from sparing the sites behind the
+first, and from 0.02 down more sparing adds none. At J=12 the profile matters
+little.
 
 ### N scaling
 
-Uniform gamma=0.05, Bell(0,1)+|+>^(N-2), coarse J sweep:
+Uniform gamma=0.05, Bell(0,1)+|+>^(N-2), coarse J sweep, up to t = 20:
 
-| J | N=3 Q | N=5 Q | N=7 Q |
-|---|-------|-------|-------|
-| 3 | 7 | 1 | 1 |
-| 7 | 11 | 5 | 5 |
-| 12 | 9 | 13 | 11 |
-| 15 | 5 | 15 | 7 |
-| 20 | 9 | 19 | -- |
+| J | N=3 Q | N=5 Q |
+|---|-------|-------|
+| 0.5 | 1 | 1 |
+| 1 | 1 | 3 |
+| 2 | 7 | 3 |
+| 3 | 11 | 1 |
+| 5 | 9 | 5 |
+| 7 | 19 | 5 |
+| 10 | 21 | 13 |
+| 12 | 29 | 23 |
+| 15 | 37 | 25 |
+| 20 | 47 | 27 |
 
-N=5 is the sweet spot of this grid (Q=19 at J=20, still rising); the
-N=7 row at J=20 has not been computed.
-J_peak * N is NOT constant: the resonator is dispersive.
+The count grows with J, though not at every step. From J=2 on the longer chain has
+fewer crossings, at J=1 it has more. How finely one looks matters here: at J=20 one
+rise and fall of |sin 4Jt|, the beat of a single bond, takes π/(4J) ≈ 0.04, and on
+samples 0.05 apart the exact motion reads 13 and 19.
+For N=7 the fine reading was taken at J=1, 2 and 12: 3, 1 and 11 crossings. The
+rest of its sweep stands on such samples only
+([resonance_optimization.txt](../simulations/results/resonance_optimization.txt)).
 
 ### Impedance
 
@@ -474,36 +518,42 @@ The Liouvillian eigendecomposition gives the exact frequency count.
 
 **The result:**
 
-| System | Frequencies | Q-factor | Status |
-|--------|------------|----------|--------|
-| N=2 (one resonator) | 2 | 1 (dead at all J) | No sustained oscillation |
-| N=5 (two coupled) | 109 | 19+ | Sustained oscillation |
-| New from coupling | 109 | -- | Exist ONLY in the coupled system |
+| System | Frequencies | Q-factor from the Bell start |
+|--------|------------|----------|
+| N=2 (one resonator) | 2 | 1 at every J |
+| N=5 (two coupled) | 109 | 1 to 27 at ten J from 0.5 to 20 |
+| New from coupling | 109 | -- |
 
-A single N=2 pair crosses CΨ = 1/4 once and dies. Q=1 at every
-coupling strength tested. It has 2 oscillation frequencies. It
-cannot sustain a heartbeat, and we read that as the missing reservoir:
-both qubits ARE the system, and there is nothing to bounce coherence back.
+A single N=2 pair started in the Bell state crosses CΨ = 1/4 once, at every
+coupling strength: that state commutes with its own bond, so only the noise
+changes it. The pair is not silent for it. Started in |01⟩ it beats on that one
+bond (see [What determines Q?](#what-determines-q)). It has 2 oscillation
+frequencies.
 
 When two such pairs are connected through a mediator qubit (forming
 N=5 in the [MediatorBridge](../experiments/dynamics/SCALING_CURVE.md) topology),
-the Liouvillian has 109 distinct frequencies, and not one of them
+the Liouvillian has 109 distinct frequencies above 0.01, and not one of them
 lies within 10⁻⁴ of the pairs' own. They emerge from the coupling.
-The Q-factor jumps from 1 (dead) to 19+ (sustained oscillation).
+The Bell pair can cross 1/4 many times there: the bond to the mediator moves
+what its own bond leaves as it is.
 
 This is the [V-Effect](../experiments/mirror/V_EFFECT_PALINDROME.md) measured
 dynamically, and the static count says the same thing: two uncoupled N=2
 resonators carry 5 frequencies between them (each one's two and their
-sums), the coupled N=5 has 109 at γ = 0.05. Two
-dead systems become one living system through a mediator, one more qubit
-and its bonds. No energy added. No external mechanism. Just a mediator connecting them.
+sums), the coupled N=5 has 109 at γ = 0.05. No external mechanism. Just a
+mediator connecting them, one more qubit and its bonds.
 
 The other static number that page reports, 11 against 4, is a different
-comparison and not this one: it holds the size fixed at N=3 and changes the
+comparison and not this one: it holds the size fixed at N=3, two bonds laid
+alike along the chain, and changes the
 bond type, XX+YY keeping the palindrome with 4 distinct frequencies against
 XX+XY breaking it with 11 (8 against 4 when the frequencies are binned at
 three decimals instead of four; the dephasing is the same uniform γ in both
-arms). That is richness from breaking the symmetry, not from adding a qubit.
+arms; zero is counted there and not among the 109). No qubit is added there. The
+two arms differ in their bond term, and the break is not what makes the
+frequencies many: eight of the 22 combinations of two such bond terms that keep
+the palindrome have 12
+([v_effect_analysis.txt](../simulations/results/v_effect_analysis.txt), Section 1).
 
 ### Pairing structure: 100% NEW-NEW
 
@@ -517,7 +567,7 @@ born from the coupling; the census compares values, not modes, since no
 eigenvector is carried across the change of size.
 The new palindrome is also symmetric in XY-weight space to printed
 precision: w(k) = w(N-k), peaking at the interior weights (w=2,3: 63.8%
-of the coefficient mass). See
+of the coefficient mass; 62.5% of all Pauli strings have these weights). See
 [pairing_structure_n5.txt](../simulations/results/pairing_structure_n5.txt).
 
 ### Hardware support
@@ -543,8 +593,9 @@ next fastest is the very first step with 0.0075, a lead of about 2.5 times its s
 noise, on a grid with steps of 37 μs. Without the division by ||ρ|| the first step is
 the steepest, 0.0108 against 0.0077 per μs.
 We read the outer mirror as a switch, not a reflector; the record does not decide it.
-Data: [ibm_impedance_gradient.txt](../simulations/results/ibm_impedance_gradient.txt)
-(its gradient column holds central differences, each over two steps).
+Data: [the 25 density matrices](../data/ibm_tomography_feb2026/tomography_ibm_torino_20260209_131521.json);
+[ibm_impedance_gradient.txt](../simulations/results/ibm_impedance_gradient.txt) lists the
+first eight, up to 261 μs (its gradient column holds central differences, each over two steps).
 
 ---
 
@@ -556,9 +607,10 @@ paired decay modes (c+ decaying, c- its mirror partner) as more than a
 mathematical symmetry: as the two counter-propagating waves that create
 the standing pattern inside the cavity.
 
-Read that way, the palindromic modes c+ and c- form a standing wave. c+
-decays. c- grows (in the Pi-reversed frame). Their interference is
-static in the rescaled frame. In this reading the standing wave is not a
+Read that way, the palindromic modes c+ and c- form a standing wave. With the
+decay common to both taken out, c+ fades as fast as c- grows. Only a pair on the
+imaginary axis does neither, and there their interference can stand still. In this
+reading the standing wave is not a
 consequence of the resonator. It IS the cavity mode. What the reading still needs before it is more than a reading, a semisimple centred pair lying on the imaginary axis, opposite spatial propagation shown on its own, and a preparation that excites both, is set out in
 [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md).
 
@@ -599,10 +651,16 @@ stays. The classical correlations that formed at each fold, each
 moment where CΨ crossed 1/4 and R peaked, do not go back. The doors
 that closed stay closed. The facts that became real stay real.
 
-That is this section's hypothesis, and it is still a hypothesis. No
-run has yet followed such a correlation past the end of a coupling, and
-the quarter by itself is not a one-way door: a local Hamiltonian can
-carry CΨ back above it ([Exclusions](../docs/EXCLUSIONS.md)).
+That is this section's hypothesis, and it is still a hypothesis. The
+quarter by itself is not a one-way door: a local Hamiltonian can
+carry CΨ back above it ([Exclusions](../docs/EXCLUSIONS.md)). While the coupling
+lasts, the correlations go back too: in the N=3 run the mutual information of the
+pair's two Z readings falls below 0.05 bits 58 times by t = 20, and at the
+crossings it has every size from 0.011 to 0.762 bits
+([heartbeat_crossing_counts.txt](../simulations/results/heartbeat_crossing_counts.txt), part 7).
+When the bond to the third qubit is cut, ⟨ZZ⟩ of the pair stays where it is, for
+its own bond and the noise leave ZZ alone. What stays is the value at the moment
+of the cut, not one that a crossing made.
 
 This is the principle we first read at the single-system level:
 quantum information is not stored in the reduced system. It is
@@ -670,12 +728,11 @@ vibration. It is what the vibration leaves behind when it stops.
 
 - [Temporal Sacrifice](../experiments/crossing/TEMPORAL_SACRIFICE.md): Heartbeat,
   fold catastrophe, chain-as-bath, sweep protocol
-- [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass,
-  non-Markovian CΨ reversals (the key sentence)
+- [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass
 - [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md): the named
   monotone decays, the counterexamples, and Pauli invariance
-- [gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits, palindromic
-  antenna, full-rank response matrix
+- [gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits in a
+  linearized model, full-rank response of the observables
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): what the
   c+/c- standing-wave reading still needs
 - [The Bridge Was Always Open](../docs/THE_BRIDGE_WAS_ALWAYS_OPEN.md):

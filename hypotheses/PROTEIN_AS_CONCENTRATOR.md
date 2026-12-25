@@ -29,10 +29,10 @@ not a proven result.
 
 ## The Qubit Chain
 
-In our qubit chain, the concentrator formula gives 139-360x more peak
-created mutual information in simulation: edge qubits absorb dephasing,
+In our qubit chain, the concentrator formula gives 139-360x the peak
+created mutual information of a V-shaped profile, in simulation at N = 5 to 9: edge qubits absorb dephasing,
 and the design intent is an interior that stays coherent. The edge qubits "die" (high γ, fast decoherence) so the
-center can "live" (low effective γ, sustained oscillation).
+center can "live" (low effective γ, slow decoherence).
 
 ## Reinterpretation: Sacrifice as Concentration (March 28, 2026)
 
@@ -40,7 +40,7 @@ The word "sacrifice" implies loss. The computation shows the opposite:
 the concentrator concentrates noise onto itself, enabling the
 protected core to operate at the fold. The edge qubit does not lose
 coherence as a cost. It transforms environmental noise into structure
-for the inner qubits (139-360x in peak created mutual information in simulation; selective over uniform DD on hardware: 1.4-3.2×, about 2× on average).
+for the inner qubits (139-360x the V-shape's peak created mutual information in simulation; selective over uniform DD on hardware: 1.4-3.2×, about 2× on average).
 
 Two perspectives on the same element:
 - From the inside (protected core): a shield that absorbs noise
@@ -65,8 +65,8 @@ protons in bulk water.
 | System | N qubits on a chain | Proton qubits in H-bonds |
 | Concentrator | Edge qubits (high γ) | Protein shell (absorbs solvent noise) |
 | Protected core | Center qubits (low effective γ) | Active-site protons |
-| Effect | 139-360x transport improvement (peak Sum-MI, sim ε→0) | J/γ shifts from a floor of ~0.02 toward ~1 |
-| Fold regime | CΨ crosses 1/4, oscillation sustained | Proton transfer at fold, catalysis |
+| Effect | 139-360x the V-shape's peak created Sum-MI (sim ε→0) | J/γ shifts from a floor of ~0.02 toward ~1 |
+| Fold regime | CΨ swings around 1/4 | Proton transfer at fold, catalysis |
 
 ## The Prediction
 

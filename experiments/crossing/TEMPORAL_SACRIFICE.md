@@ -282,7 +282,11 @@ third qubit produces repeated crossings of CΨ = ¼:
 | Bell + quiet bath | 0.0001 | 0.01 | 2.0 | 47 (24↓ + 23↑) |
 | Bell + quiet bath | 0.0001 | 0.01 | 5.0 | 81 (41↓ + 40↑) |
 
-The two shown quiet-bath rows have more crossings at J=5 than at J=2.
+These are counts on samples 0.05 apart, up to t = 20. A swing that goes
+through ¼ and comes back between two samples is not in them: read until no
+finer reading changes the count, the two quiet-bath rows have 53 and 135
+crossings ([heartbeat_crossing_counts.txt](../../simulations/results/heartbeat_crossing_counts.txt)).
+Either way there are more at J=5 than at J=2.
 That finite comparison does not define a Q-factor, make CΨ = ¼ a resonance
 frequency, or isolate coupling as the cause. The stored run also shows mutual-
 information variation around the sampled crossings.
@@ -291,16 +295,21 @@ Script: `dotnet run -c Release -- resonance 3 0.0001,0.0001,0.01 --j 5.0 --bell`
 
 ### The damping
 
-The oscillation is not perpetual. The envelope shrinks:
+The oscillation is not perpetual. The lowest and the highest CΨ(0,1) of the
+J=5 row, in windows one time unit long
+([heartbeat_crossing_counts.txt](../../simulations/results/heartbeat_crossing_counts.txt),
+part 6):
 
-```
-T ≈ 2-3:   CΨ swings 0.23 – 0.39  (amplitude 0.16)
-T ≈ 7-8:   CΨ swings 0.22 – 0.32  (amplitude 0.10)
-T ≈ 14:    CΨ swings 0.19 – 0.29  (amplitude 0.10)
-T ≈ 19:    CΨ swings 0.20 – 0.25  (amplitude 0.05)
-```
+| t | lowest | highest | between them |
+|---|--------|---------|--------------|
+| 2 to 3 | 0.242 | 0.429 | 0.187 |
+| 7 to 8 | 0.219 | 0.379 | 0.160 |
+| 14 to 15 | 0.191 | 0.322 | 0.131 |
+| 19 to 20 | 0.173 | 0.287 | 0.114 |
+| 26 to 27 | 0.152 | 0.247 | 0.095 |
 
-The displayed envelope decreases over these windows. The unitary-plus-Lindblad
+Both ends sink and the swing narrows. The crossings end, at t = 25.81, when its
+top stays below ¼; the pair is still swinging then. The unitary-plus-Lindblad
 model evolves in a fixed Hilbert space; the table does not count permanent
 outcomes or show that earlier threshold crossings cannot be undone.
 
@@ -340,8 +349,9 @@ The moment of decision. Not before (only possibilities, nothing concrete).
 Not after (only facts, nothing new). Exactly at the threshold. In the
 doorway.
 
-The finite row reports 81 threshold crossings. Calling them 81 heartbeats or
-doors is the interpretive invitation, not an empirical door count.
+The J=5 row has 81 threshold crossings on its samples and 135 on a fine
+reading. Calling them heartbeats or doors is the interpretive invitation, not
+an empirical door count.
 
 <!-- CROSSING-CURRENT -->
 
@@ -360,10 +370,10 @@ of the same autonomous chain model.
 |-------|---|-------------------|
 | \|+>^7, sacrifice, J=1 | 1.0 | 1 (monotonic) |
 | \|+>^7, sacrifice, J=2 | 2.0 | 1 (monotonic) |
-| Bell(0,1)+\|+>^5, sacrifice, J=1 | 1.0 | 1 (monotonic) |
+| Bell(0,1)+\|+>^5, sacrifice, J=1 | 1.0 | 1 (down only) |
 | **Bell(0,1)+\|+>^5, sacrifice, J=2** | **2.0** | **7 (4 down + 3 up)** |
-| Bell(0,1)+\|+>^5, low noise, J=2 | 2.0 | **0 (stays ABOVE 1/4!)** |
-| Bell(0,1)+\|+>^5, uniform, J=1 | 1.0 | 3+ (still running) |
+| Bell(0,1)+\|+>^5, low noise, J=2 | 2.0 | **0 (still above 1/4 when the record ends)** |
+| Bell(0,1)+\|+>^5, 0.05 on each site, J=1 | 1.0 | 3 (2 down + 1 up), the last at t = 2.78 |
 
 **Finite observations:**
 
@@ -376,9 +386,10 @@ of the same autonomous chain model.
    entanglement is necessary across all states, couplings, or profiles.
 
 3. **The sampled low-noise row remains above 1/4.** With gamma =
-   [0.01, 0.0001, ...], CΨ(0,1) oscillates between 0.28 and 0.75
-   over the recorded interval and never crosses 1/4 there. No indefinite-time
-   or physical-regime conclusion follows.
+   [0.01, 0.0001, ...], CΨ(0,1) oscillates between 0.27 and 0.80
+   up to t = 20 and never crosses 1/4 there. Followed on, it first goes
+   below at t = 31.93
+   ([heartbeat_crossing_counts.txt](../../simulations/results/heartbeat_crossing_counts.txt)).
 
 4. The displayed J=1 and J=2 rows differ in crossing count while other named
    setup choices are held as listed. The small table does not establish a

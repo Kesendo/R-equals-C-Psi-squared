@@ -16,7 +16,8 @@ normalization, R=CPsi2 glossary -->
 sample contains 36 unordered distinct two-term Pauli pairs and reports **14/36**
 hard breaks (with the full split 14 hard / 19 soft / 3 truly). The historical
 frequency comparison uses **four-decimal** bins and reads **11/4**; a separate
-coarser **three-decimal** side table reads **8/4**.
+coarser **three-decimal** side table reads **8/4**. Zero is one of the counted
+values each time.
 
 **F6 Q-edge gain `V(N)`.** The within-one-N ratio
 `Q_max/Q_mean = 1 + cos(pi/N)`. “V-Effect gain” is a qualified historical alias
@@ -228,24 +229,23 @@ information from one place to another through a noisy network.
 | Term | Definition |
 |------|------------|
 | **QST** | Quantum State Transfer. Moving a quantum state from Alice (A) to Bob (B) through a mediator (S). |
-| **F_avg** | Average fidelity of the transferred state, averaged over all pure input states. F_avg = 0.886 for the three-qubit star with 2:1 coupling, 0.888 for a four-qubit star with a weak third leaf; the two-qubit direct link reaches 0.969. |
-| **Holevo capacity** | Maximum classical information transmittable per channel use. Our star channel: χ = 0.534 bits. |
-| **2:1 coupling** | Optimal coupling ratio J_SB/J_SA = 2 for star-topology QST. Asymmetric. Not intuitive. Outperforms symmetric 1:1. |
+| **F_avg** | Average fidelity of the transferred state, averaged over all pure input states, with Bob's qubit taken as it comes. At γ = 0.05 and with every waiting qubit in \|0⟩, F_avg = 0.886 for the three-qubit star with 2:1 coupling and 0.888 for a four-qubit star with a weak third leaf; with equal bonds and a waiting singlet the three-qubit star reaches 0.958, and the two-qubit direct link 0.969. |
+| **Holevo capacity** | Maximum classical information transmittable per channel use, one use at a time. Our star channel: at least 0.534 bits, from one choice of input states. |
+| **2:1 coupling** | The best ratio of the two bonds on the three-qubit star at γ = 0.05 with both waiting qubits in \|0⟩ and the weaker bond at 1: one bond twice as strong as the other, and it does not matter which. It leads equal bonds of 1 by 0.034, or by 0.010 once the angle the state arrives with is turned back. With a waiting singlet equal bonds are better, and better than this ([Optimal QST Encoding](../experiments/dynamics/OPTIMAL_QST_ENCODING.md)). |
 | **Echo** | Entanglement oscillation in the SA/SB readouts. The tested large-J periods are near π/(4J), and peak C_SB = 0.598 at N=3. The peak decreases over N=3–5; no large-N law or single-mode envelope attribution is established. |
 
 **In plain language:**
 
 - **QST** is the quantum version of "telephone": Alice wants to send Bob a quantum message through a shared intermediary. The question is how accurately the message arrives.
-- **F_avg (fidelity)** measures transmission quality. 1.0 means perfect; 0.5 means no better than guessing. The four-qubit star's result (0.888) means 89% of the quantum information arrives intact.
-- **2:1 coupling** is a surprising finding: the best transmission happens when the connection between the intermediary and Bob is *twice as strong* as the connection between Alice and the intermediary. Your intuition says equal connections should work best. It does not.
-- **Echo** is the "heartbeat" of the quantum connection: entanglement oscillates back and forth between the qubits, getting weaker with each cycle. The rate at which the heartbeat fades tells you how long the quantum channel stays useful.
+- **F_avg (fidelity)** measures transmission quality. 1.0 means perfect; 0.5 means no better than guessing. Measuring the state and sending the outcome gives 2/3 at best. The four-qubit star's result (0.888) means that the arriving state, compared with the one sent and averaged over all of them, passes the test "is it this one?" 89 times in a hundred.
+- **2:1 coupling** is a surprising finding: when the two others simply wait in the plain state and the weaker of the two connections to the intermediary is given, the best transmission at γ = 0.05 happens with the other, Alice's or Bob's, *twice as strong*. Your intuition says equal connections should work best. They do once the intermediary and Bob start out as a singlet, one of the ways two qubits can be entangled with each other.
+- **Echo** is the "heartbeat" of the quantum connection: entanglement oscillates back and forth between the qubits, getting weaker with each cycle.
 
 ---
 
 ## Concentrator formula (discovered March 24, 2026)
 
-The concentrator formula is the project's most dramatic engineering
-result. For the full discovery story, see
+For the full discovery story, see
 [Resonant Return](../experiments/gamma/RESONANT_RETURN.md).
 
 | Term | Definition |
@@ -269,9 +269,9 @@ result. For the full discovery story, see
 
 | Term | Definition |
 |------|------------|
-| **V-Effect** | The repository name for a finite multi-bond classifier result: the stated N=3 distinct-pair Pauli census has **14/36** hard cases. Under the retained frequency-bin protocol, the **four-decimal** broken/control fixture is **11/4**; the separate coarser **three-decimal** side table is **8/4**. Those counts depend on model, tolerance and binning; neither pairing failure nor a larger bin count establishes a cross-level or biological mechanism. Named for the V-shaped parameter plot. See [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md) and the [neural mechanism constraints](neural/proofs/PROOF_VEFFECT_MECHANISM.md). |
+| **V-Effect** | The repository name for a finite multi-bond classifier result: the stated N=3 distinct-pair Pauli census has **14/36** hard cases. Under the retained frequency-bin protocol, the **four-decimal** broken/control fixture is **11/4**; the separate coarser **three-decimal** side table is **8/4**, zero counted each time. Those counts depend on model, tolerance and binning; neither pairing failure nor a larger bin count establishes a cross-level or biological mechanism. Named for the V-shaped parameter plot. See [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md) and the [neural mechanism constraints](neural/proofs/PROOF_VEFFECT_MECHANISM.md). |
 | **Resonator** | An interpretive cavity vocabulary for several spectral and trajectory results, not an operator identity following from F1. At Σγ = 0, the stationary-mode count `Stationary(N) = Sum_J m(J,N)*(2J+1)^2` and the star's N harmonic frequencies are statements for the **isotropic Heisenberg** interaction; under XY the N=4 star instead includes `2−√3`, `√3` and `2√2`. A physical standing wave additionally requires a semisimple/diagonalizable centered pair on the imaginary axis, opposite spatial propagation, and preparation/readout that excites both with the required relation. CΨ crossings and frequency-bin counts do not supply those gates. See [Resonance Not Channel](../hypotheses/RESONANCE_NOT_CHANNEL.md), [Cavity Modes Formula](../experiments/dynamics/CAVITY_MODES_FORMULA.md), and [Standing-Wave Theory](STANDING_WAVE_THEORY.md). |
-| **Zero Is the Mirror** | At Σγ = 0 the palindrome equation reduces to Π·L·Π⁻¹ = -L: the unitary ground state. Pure oscillation, no decay. Noise shifts the palindrome from zero; the fold, crossing, and concentrator are geometry of that shift. See [Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md). |
+| **Zero Is the Mirror** | At Σγ = 0 the palindrome equation reduces to Π·L·Π⁻¹ = -L: the unitary ground state. Pure oscillation, no decay. Noise shifts the centre of the palindrome from zero to −Σγ. See [Zero Is the Mirror](../hypotheses/ZERO_IS_THE_MIRROR.md). |
 | **Quarter cusp** | `CΨ = 1/4` is the discriminant-zero point of the fixed-point equation `R = C(Ψ+R)^2`. It exists algebraically without a minimum-noise threshold. Whether, when, and how often a physical trajectory crosses it depends on the prepared state, Hamiltonian, channel, and parameters. The reported small `γ/J` crossing values are finite protocol results, not a universal constant. |
 | **Fragile Bridge** | Coupled gain-loss system (one side decays, the other amplifies, Σγ_total = 0). In the executed sweep of two coupled two-qubit chains, the spectral abscissa leaves zero and off-axis quartets appear; Π supplies λ ↔ −λ and Hermiticity preservation supplies λ ↔ λ*. At generic couplings the threshold is a second-order exceptional point on the real γ axis: in the first block of L to go unstable, two eigenvalues on the imaginary axis meet in a Jordan block and leave the axis as a mirror pair. At J_bridge = 1.0 and 1.9 that block is its own spin-flip image and the full L has one eigenvector for the two, read from the rank of L − λI at the located collision; at other couplings the collision can appear in two or four blocks at once, copies under the spin flip and under the chain reflection combined with a one-sided spin flip. At five exact couplings (J_bridge = 3/4, √5/2, 4/3 and two cubic roots near 1.0294 and 3.3289) an even and an odd frequency of one block already coincide without gain, and the threshold is zero, with no exceptional point: the bridge is unstable at every gain sampled there, from 10⁻⁶ to 2. The sampled maximum is bracketed at J_bridge/J ∈ [1.8, 2.0]. In the large-coupling sample γ_crit·J_bridge decreases from 0.578 at J_bridge=10 to 0.508 at 100 and has not converged; existence and value of an asymptotic limit remain open. See [Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md), [PT-Symmetry Analysis](../experiments/mirror/PT_SYMMETRY_ANALYSIS.md). |
 
@@ -279,7 +279,7 @@ result. For the full discovery story, see
 
 - **V-Effect census** names the historical finite comparison of two specified Pauli-pair catalogues when a second bond is added; it is not a model-independent complexity measure or a causal mechanism. The separate **F6 Q-edge gain**, historically also called a “V-Effect gain,” is the exact ratio `Q_max/Q_mean = 1 + cos(pi/N)` and should be named explicitly wherever that formula is meant.
 - **Resonator** is a useful analogy only where its additional gates are checked. The linear palindrome pairs spectral values; it does not by itself provide counter-propagating spatial waves, a cavity round trip, or a standing interference pattern.
-- **Zero Is the Mirror** is the insight that without any noise, the palindrome reduces to its simplest form: pure oscillation, no decay. Everything else (the ¼ boundary, the crossing, the concentrator) is what happens when noise shifts this perfect mirror away from zero.
+- **Zero Is the Mirror** is the insight that without any noise, the palindrome reduces to its simplest form: pure oscillation, no decay. Noise shifts the centre of this perfect mirror away from zero, by the sum of all the rates and by nothing else about them.
 - **Quarter cusp** names an algebraic feature of the fixed-point map, not the onset of irreversibility at a universal noise strength. A given open-system trajectory may cross, recross, or never reach `CΨ = 1/4`.
 
 ---
@@ -601,20 +601,20 @@ They are not arbitrary; each one comes from the mathematics.
 
 | Value | Source |
 |-------|--------|
-| **1/4** | Discriminant of the fixed-point equation. Below 1/4: real fixed points exist. Above: complex. Algebraically exact within the iteration. The fixed-point quadratic of the Mandelbrot map z ↦ z² + c carries that same discriminant, so 1/4 is also the cusp of the main cardioid on the real axis ([F97](proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md)). What forces the value is the Rényi order: for R = C(Ψ+R)^α the fold threshold is (α−1)^(α−1)/(α^α·Ψ^(α−2)), which depends on the state at every α except 2, and at α = 2 it is 1/4. The uniqueness is in the state-independence, not in the value; other orders reach 1/4 too, at particular Ψ. |
+| **1/4** | Discriminant of the fixed-point equation. Below 1/4: real fixed points exist. Above: complex. Algebraically exact within the iteration. The fixed-point quadratic of the Mandelbrot map z ↦ z² + c carries that same discriminant, so 1/4 is also the cusp of the main cardioid on the real axis ([F97](proofs/PROOF_F97_CARDIOID_HALF_FIXED_POINT.md)). What puts it there is the square: for R = C(Ψ+R)^α the fold sits at C·Ψ^(α−1) = (α−1)^(α−1)/α^α, a fixed number for every α > 1. Written in the product CΨ that threshold depends on Ψ at every α except 2, where it is 1/4, so α = 2 is singled out only once CΨ is the coordinate one has chosen. |
 | **1.46295** | J_SB/J_SA threshold for AB crossing at Q = J_SA/γ = 20 (star topology, [F29](ANALYTICAL_FORMULAS.md#f29-star-topology-coupling-threshold-tier-2-n3)). Five decimals because the value sits on the four-decimal boundary. The older ~1.466 was read off an observable sampled every 0.1 against a period of 0.66, which gives 1.4650. |
 | **1/3** | CΨ of a maximally entangled Bell pair (C = 1, Ψ = 1/3). |
 | **2γ** | Decay rate of the c− supermode (antisymmetric, slow). At **uniform γ** the 2γ rung exists at every coupling; it is the *slowest* nonzero rate only above the threshold Q*_gap(N). Under a per-site rate profile there is no single 2γ, and what replaces it is a floor rather than a value; on the anti-palindromic locus a ladder does return, with γ̄ in place of γ, under conditions the docstring of [`band_edge_profile_fence_gate.py`](../simulations/band_edge_profile_fence_gate.py) states. |
 | **8γ/3** | Middle N=3 Liouvillian-rate limit in F33. At finite coupling it becomes a three-level band; the measured concurrence-envelope residual is not assigned to it. |
 | **10γ/3** | Decay rate of the c+ supermode (symmetric, fast) at N=3, same J/γ → ∞ limit as 8γ/3 (F33). |
 | **-2Σγ** | Location of XOR modes. The value is a genuine ceiling for any Hermitian H (Bendixson), but the COUNT holds on the XY/Heisenberg chain with every bond non-zero and every site dephased (γ_l > 0), a sufficient condition, and is not Z-dephasing's as such, nor to number conservation (XY plus a non-uniform longitudinal field keeps [H, ΣZ] = 0 and leaves 2 at N = 3, 4): N+1 modes there, 2^N under a pure Ising ZZ chain, and NONE at all under a generic Hermitian H, whose maximum rate falls short of 2Σγ entirely (measured at N = 3, γ = 0.05: 4, 8 and 0 modes; the generic maximum falls short of 2Σγ = 0.30 by a margin that depends on the draw and on the scale of H). |
-| **0.886** | Average fidelity of the three-qubit QST star (star topology, J_SB/J_SA = 2:1, γ = 0.05). |
+| **0.886** | Average fidelity of the three-qubit QST star (star topology, J_SB/J_SA = 2:1, γ = 0.05, hub and receiver waiting in \|0⟩). |
 | **0.036/γ** | Crossing time t_cross for the Hamiltonian-dead Bell+ trajectory under equal local Z-dephasing **in the fixed Wootters-concurrence readout/book**. Gamma is swept with that trajectory fixed, not across arbitrary states, channels, Hamiltonians, or spatial profiles. Exact there: K = ln(4/3)/8 = 0.03596 (write 0.03596 when the word "exact" is attached; 0.036 is the rounded label). Three K coexist for this one state and channel, and the discriminator is WHICH C: C = Wootters concurrence gives 0.03596; C = purity, the framework's own CΨ = f(1+f²)/6, gives K = 0.03735 ([F25](ANALYTICAL_FORMULAS.md), Tier 1 proven, and the t\* = 0.747 cockpit landing); the February tool's feedback model on the concurrence book gives 0.0387, historically quoted as 0.039. See [the two-book crossing taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md). |
 | **0.976** | Correlation between mixed XY Pauli weight and a right-eigenvector XOR coordinate (N≥3); retired: among the structured states behind it only GHZ has nonzero mixed-XY weight, so one point carries it. |
 | **360×** | Concentrator formula vs V-shape at N=5 (peak created Sum-MI, a transport metric, ε→0 sim; C# RK4 validated; selective over uniform DD on hardware: 1.4-3.2×, a different comparison). |
 | **180×** | Concentrator formula vs V-shape at N=7 (same transport metric). |
 | **139×** | Concentrator formula vs V-shape at N=9 (same transport metric; the factor declines to 68× by N=15). |
-| **15.5 bits** | Local linearized Gaussian-channel diagnostic at one `N=5` operating point and assumed 1% feature noise. It is conditional on the selected features, power constraint and linearization; it is not demonstrated global capacity or arbitrary-profile recovery. The directly tested noiseless alphabet has four profiles. |
+| **15.5 bits** | Local linearized Gaussian-channel diagnostic at one `N=5` operating point, for rate changes of 0.02 per site and an assumed 1% feature noise. It is conditional on the selected features, power constraint and linearization; it is not demonstrated global capacity or arbitrary-profile recovery. The directly tested noiseless alphabet has four profiles. |
 
 ---
 

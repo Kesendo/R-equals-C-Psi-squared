@@ -6,7 +6,7 @@ every number the repaired page's tables assert: the eight March profiles
 total 0.13, the one-site and multi-site DD rows, the one-factor mediator
 controls, the lever crossing (all-of-0.25-on-centre beating uniform-0.13),
 and the switch-control bound (a doubled centre rate imprints at most
-0.013 in absolute MI at any lag out to ten units).
+0.013 in absolute MI at any half-unit lag out to ten).
 
 Exact-route policy: the propagator is an eigensolver-free expm route with
 its own convergence, so values are gated at 1e-5 absolute against the
@@ -118,7 +118,7 @@ for k in range(1, 21):
     a = mb.mutual_info(mb.evolve_rho(Ls, r5, dt), 5, [0, 1], [3, 4])
     b = mb.mutual_info(mb.evolve_rho(Lb, r5, dt), 5, [0, 1], [3, 4])
     diffs.append(abs(a - b))
-gate_true(f"imprint <= 0.013 absolute MI at every lag (max {max(diffs):.4f})",
+gate_true(f"imprint <= 0.013 absolute MI at every half-unit lag (max {max(diffs):.4f})",
           max(diffs) <= 0.013)
 
 n_ok = sum(checks)

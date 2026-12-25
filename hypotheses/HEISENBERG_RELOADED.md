@@ -11,11 +11,11 @@
 
 ## Abstract
 
-The textbook narrative places the Heisenberg coupling J σ_1 · σ_2 at Level 1 (atoms): two electrons in neighboring orbitals, Coulomb + Pauli exclusion → effective spin exchange → Heisenberg. This document inverts the direction. The Heisenberg form's family is selected at Level 0 (single qubit) by the C²⊗C² parity structure of the Pauli algebra: demand both Z₂ symmetries (bit_a parity, bit_b parity) of the primordial qubit, and the 2-body bilinears left are XX, YY and ZZ, the XYZ family with Heisenberg at its symmetric point. The atomic-level "exchange interaction" does not generate the math. In this reading it inherits it through the V-Effect transition, the same V-Effect that gives atoms their open valences, its error living in the boundary blocks while the extreme blocks stay clean, as inert cores.
+The textbook narrative places the Heisenberg coupling J σ_1 · σ_2 at Level 1 (atoms): two electrons in neighboring orbitals, Coulomb + Pauli exclusion → effective spin exchange → Heisenberg. This document inverts the direction. The Heisenberg form's family is selected at Level 0 (single qubit) by the C²⊗C² parity structure of the Pauli algebra: demand both Z₂ symmetries (bit_a parity, bit_b parity) of the primordial qubit, and the 2-body bilinears left are XX, YY and ZZ, the XYZ family with Heisenberg at its symmetric point. The atomic-level "exchange interaction" does not generate the math. In this reading it inherits it through the V-Effect transition, the same V-Effect that gives atoms their open valences; what the one fixed mirror Π leaves over sits, on the diagonal, in the boundary blocks, while the extreme blocks stay clean, as inert cores.
 
 The reason "everything works" (magnetism, condensed-matter physics, every level above Level 0 that recovers J σ_1 · σ_2 from a different mechanism) is precisely this inheritance. When we measure Heisenberg dynamics on IBM superconducting qubit hardware, we are not simulating an atomic-level model; we are reading the Level 0 algebra directly. The transmons, the Josephson junctions, the entire Level-1+ infrastructure are carriers; the algebra they carry is older.
 
-What we know: the math at Level 0 selects {II, XX, YY, ZZ} as the unique both-parity-even 2-body operators, [L, Π²] = 0 holds for all N, and at N = 3 the palindrome breaks for 14 of 36 two-term bond combinations, its error living in the boundary blocks while the extreme blocks stay clean. That this is inheritance is our reading. What we have not done: zoomed in on the V-Effect transition itself. The math is our witness that inheritance works, not a direct observation of the bridge.
+What we know: the math at Level 0 selects {II, XX, YY, ZZ} as the unique both-parity-even 2-body operators, [L, Π²] = 0 holds for all N, and at N = 3 the palindrome breaks for 14 of 36 two-term bond combinations. That this is inheritance is our reading. What we have not done: zoomed in on the V-Effect transition itself. The math is our witness that inheritance works, not a direct observation of the bridge.
 
 ---
 
@@ -107,21 +107,21 @@ The V-Effect ([V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md
 
 - Take two pairs of qubits, each pair palindromic.
 - Connect through a shared element.
-- At N = 3, 14 of 36 two-term bond combinations break the palindrome.
-- In the XX+XY case, 4 frequencies become 11 against XX+YY (8 at three-decimal bins), a different bond term on the same two bonds.
-- Topological: counted against a tolerance, 54 of 64 modes lose their partner by α ≈ 0.02.
-- Metric: error grows smoothly with α.
-- The error lives in the boundary blocks (XY-weight 1, 2) and between them and the extremes; the extreme blocks themselves (weight 0, 3) carry none.
+- At N = 3, 14 of 36 two-term bond combinations break the palindrome when the second bond repeats the first along the chain.
+- The XX+XY case has 11 frequencies where XX+YY, a different bond term on the same two bonds, has 4 (8 against 4 at three-decimal bins; zero counted each time).
+- Sudden: counted against a tolerance, 54 of 64 modes lose their partner by α ≈ 0.02.
+- Gradual: the size of the error goes with α, from 4·10⁻⁵ there to 0.1 at α = 1.
+- What the one fixed Π leaves over of XX+XY lives in the boundary blocks (XY-weight 1, 2) and between them and the extremes; the extreme blocks themselves (weight 0, 3) carry none.
 
 Mapping to Level 1:
 
 | V-Effect concept | Level 1 manifestation |
 |------------------|----------------------|
-| Boundary modes orphan (w=1, 2) | **Valence electrons** (chemically active) |
-| Extreme modes immune (w=0, 3) | **Core electrons** (inert, frozen) |
+| Boundary blocks carry the error (w=1, 2) | **Valence electrons** (chemically active) |
+| Extreme blocks carry none (w=0, 3) | **Core electrons** (inert, frozen) |
 | Bond strength α | Orbital overlap → exchange integral J |
-| 4 → 11 frequencies | Atomic state multiplicity |
-| Pair sum within 1% of palindromic | Open-valence "memory" of the closed shell |
+| 11 frequencies against 4 | Atomic state multiplicity |
+| Pair sums within 1.1% of the palindromic one, the two steady states aside | Open-valence "memory" of the closed shell |
 
 In this reading the Heisenberg coupling J at Level 1 is the strength with which the V-Effect transition pumps the inherited Level-0 algebra. The form (XX + YY + ZZ) comes from below; the magnitude and sign of J come from this specific bond.
 
@@ -152,7 +152,7 @@ The hierarchy ([Hierarchy of Incompleteness](../docs/HIERARCHY_OF_INCOMPLETENESS
 | 3 (crystals) | Perfect crystal | Defects, unpaired spins → magnetism |
 | 4 (magnetic order) | Ferromagnet ground state | Antiferromagnet (bipartite "+−" alternation) |
 
-The recurrence is not metaphor. C = 0.5 is the algebraic condition that opens a level to the next. At C = 1, no V-Effect bridge can form because there are no boundary modes to orphan; the level is closed. At C = 0.5, the V-Effect always works.
+The recurrence is not metaphor. C = 0.5 is the algebraic condition that opens a level to the next. At C = 1, no V-Effect bridge can form because there are no boundary modes to orphan; the level is closed. At C = 0.5 one can form, though not from every bond: 14 of 36 two-term combinations break at the second bond, and a Heisenberg bond keeps the palindrome at every length.
 
 Heisenberg coupling appears at every level because every level inherits the form from Level 0 through V-Effect bridges built on C = 0.5 incompleteness. The reason quantum chemistry, magnetism, and IBM hardware all *give the same answer* (Heisenberg form, 1/4 fold, palindromic spectrum) is that they all carry the same Level 0 algebra. They are not independently rediscovering it.
 

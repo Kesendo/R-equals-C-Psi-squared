@@ -51,7 +51,7 @@ The proof journey works upward:
 | 3. N-qubit | PROVEN | Palindromic spectrum all graphs N=2..8 (87,376 eigenvalues). Analytic formula. |
 | 4. Dimension | ANSWERED: d=2 only | Qutrits: 0/236 dissipators palindromic. Discriminant d-independent. CV/hybrid extensions (Conj 4.1/4.2) open. |
 | 5. Channels | NAMED EXACT + FINITE ATLAS + OPEN | F25–F27 give named Bell+ formulas. Universal pointwise/absorber/local-control claims are false, and so is the literal N=2 successive-peak claim, in every class (local fields raise the main peaks; number-conserving H grows micro-maxima under damping). Open: whether the main peaks fall under a number-conserving N=2 H, and an all-Q/all-N classification and mechanism for the finite N=3/4/5 rows. |
-| 6. Assumed-family uniqueness | CONDITIONAL ALGEBRA | Within `R=C_α(Ψ+R)^α`, alpha=2 alone removes the explicit Ψ factor from the fold product. This does not derive the family or its physical use. |
+| 6. Assumed-family uniqueness | CONDITIONAL ALGEBRA | Within `R=C_α(Ψ+R)^α`, alpha=2 alone removes the explicit Ψ factor from the fold, read in the product CΨ. This does not derive the family or its physical use. |
 | 7. Math connections | MIXED | Mandelbrot identity exact (PROVEN). Feigenbaum cascade numerically measured (resolution-limited). A named N=2 Bell+/Z sampled Bures path coefficient gives g≈3.36, with no divergence resolved on its grid; ambient density-matrix geometry remains unclassified. Holography SPECULATIVE. |
 
 Core closed: Layer 1 locates 1/4 for the stated recurrence, Layer 3 proves the palindrome in its stated scope, and Layer 7 gives the Mandelbrot change of variables for that normal form. Scoped/partial: Layer 2 is the conditional convergence implication; Layer 4 is d=2 only; Layer 5 has named exact channel formulas, false universal dynamics claims including the literal N=2 peak claim, an open N=2 main-peak question, and an open peak classification; Layer 6 is an assumed-family comparison, not a physical derivation; Layer 7 holography remains open. The IBM runs are named crossings and an F25 trajectory fit, not a hardware proof of a universal absorber. Across four machines, finite calibration windows place many qubits on both sides of 1/4 ([clock field](../../experiments/hardware/CLOCK_FIELD_SITE_OWNED.md)); that richer motion is precisely why algebra and dynamics must not share a label.
@@ -156,7 +156,7 @@ moves through.
 - Oscillatory eigenvalues at Im(λ) = ±4.0, confirming coherent-incoherent competition
 
 **The assumed power-family comparison** (March 22, 2026).
-Within `R=C_α(Ψ+R)^α`, α=2 alone makes the displayed fold product
+Within `R=C_α(Ψ+R)^α`, α=2 alone makes the fold, read in the product CΨ,
 independent of an explicit Ψ factor (Layer 6). This family-internal result
 does not select that family from physics. See
 [k_scaling_and_renyi.py](../../simulations/k_scaling_and_renyi.py).
@@ -224,7 +224,7 @@ violates ~8.5%.) See [Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md), Case C.
 monotonic, non-unital fixed point (|00⟩) reached. See
 [amplitude_damping_test.py](../../simulations/amplitude_damping_test.py).
 
-**Named revival catalogue** (March 22, 2026). A structured-bath model reaches CΨ=0.3035 after an earlier
+**Named revival catalogue** (March 22, 2026). A structured-bath model reaches CΨ=0.5278 after an earlier
 downward crossing and returns below in all 48 stored configurations. That finite catalogue establishes
 neither a universal transient law nor an exclusively non-Markovian mechanism: Part 6's exact local
 Markovian semigroup also crosses upward. See
@@ -413,7 +413,7 @@ Script: [amplitude_damping_test.py](../../simulations/amplitude_damping_test.py)
 Results: [amplitude_damping_test.txt](../../simulations/results/amplitude_damping_test.txt).
 
 **Structured-bath catalogue** (March 22, 2026). A named Bell+ pair+bath model produces sampled revivals up
-to CΨ=0.3035 and returns below in the 48 stored configurations. “Information backflow” describes that
+to CΨ=0.5278 and returns below in the 48 stored configurations. “Information backflow” describes that
 model; it is not the unique upward-crossing mechanism. A fixed local Markovian semigroup also crosses
 upward, and no eventual claim follows without its limiting state.
 Script: [non_markovian_revival.py](../../simulations/non_markovian_revival.py).
@@ -508,7 +508,9 @@ $$C\Psi^*_\alpha = \frac{(\alpha-1)^{\alpha-1}}
 {\alpha^\alpha\,\Psi^{\alpha-2}}.$$
 
 Within that assumed family, α=2 alone removes the explicit Ψ factor and gives
-1/4 in the chosen normalization. Purity `Tr(ρ²)` motivates inspecting α=2;
+1/4 in the chosen normalization. The product CΨ is part of that choice: in its
+own product `C_α·Ψ^(α−1)` every α > 1 has a fixed fold value, `(α−1)^(α−1)/α^α`.
+Purity `Tr(ρ²)` motivates inspecting α=2;
 it does not derive the family or the feedback recurrence. The physical
 derivation remains open.
 
@@ -528,7 +530,7 @@ law.
 
 The full conditional proof is in [Uniqueness Proof](UNIQUENESS_PROOF.md).
 The live object `inspect --root quarter-uniqueness` exposes the chosen-form
-algebra and its typed ancestry. The open part is inviting rather than hidden:
+algebra, `inspect --claim QuarterBoundaryUniquenessClaim` its typed ancestry. The open part is inviting rather than hidden:
 derive a scalar recurrence from a physical decomposition, or discover that a
 different normal form is the honest object.
 
