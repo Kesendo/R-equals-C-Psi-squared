@@ -2054,90 +2054,147 @@ not the framework. It was not quite the topology either. It was two
 assumptions: that four channels speak for all, and that the signal has to
 cross as dissipation.
 
-The mixed bridge coupled two pairs directly: A–B with dissipation across
-the boundary. The palindrome died under each of the four channels, and the
-bond did not bring it back. At kappa = 0 the same direct bond kept all 256
-eigenvalues paired, and its Hamiltonian already carried information
-across. The carrier had never been silent; the Postscript's split into
-signal and carrier was the second assumption.
+The mixed bridge coupled two pairs directly: A–B with dissipation across the
+boundary. The palindrome died under each of the four channels, and the bond did
+not bring it back. At kappa = 0 the same direct bond kept all 256 eigenvalues
+paired, and its Hamiltonian already carried information across: an excitation on
+one side can be read from the other side alone (simulations/results/mixed_bridge.txt,
+Test 6). The carrier had never been silent; the Postscript's split into signal and
+carrier was the second assumption.
 
-But the repo already held a solution. The star
-topology (A–S–B) preserves the palindrome while transferring information.
-Not by avoiding noise (every qubit dephases), but by letting the
-information cross over Heisenberg bonds, through a shared mediator.
+But the repo already held a solution. The
+[star topology](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) (A–S–B), two
+observers A and B on one shared object S, preserves the palindrome while
+transferring information. Not by avoiding noise (every qubit dephases), but by
+letting the information cross over Heisenberg bonds, through a shared mediator.
 
 ### The Experiment
 
 Five-qubit chain: 0–1–M(2)–3–4. Pair A = qubits {0,1}.
-Mediator M = qubit 2. Pair B = qubits {3,4}. Heisenberg coupling on all
-bonds. Local Z-dephasing on every qubit. Standard Lindblad. Nothing exotic.
+Mediator M = qubit 2. Pair B = qubits {3,4}. Heisenberg coupling
+J(XX + YY + ZZ), J = 1, on all bonds. Local Z-dephasing, γ = 0.05, on every
+qubit. Standard Lindblad. Nothing exotic.
 
-1024x1024 Liouvillian. Six tests.
+1024x1024 Liouvillian. Six tests; the fourth, a table of correlators, is only in
+the results.
 
 ### Test 1: Palindrome
 
-1024/1024 eigenvalues palindromically paired. Error: 1.41e-13.
-Π conjugation error: 0.00e+00. X^5 parity conserved.
+1024/1024 eigenvalues palindromically paired. Error: 1.4e-13, the rounding of
+the eigenvalue solver. Π conjugation error: 0.00e+00. Flipping all five spins at
+once leaves the generator as it is.
 
 The theorem guarantees this (Heisenberg + local Z-dephasing on any graph),
-and the numerics confirm it exactly. The palindrome is not approximate.
-It is exact.
+and the numerics confirm it. The palindrome is not approximate. It is exact.
 
 ### Test 2: Cross-Pair Information Flow
 
 This is what the mixed bridge did not achieve with any of its four channels on:
 palindrome AND information crossing simultaneously.
 
-- **Mutual information** I(A:B) reaches 0.86 bits (Bell_A initial state),
-  1.65 bits (|01010>), 1.22 bits (W5). Information flows.
-- **QST fidelity** from qubit 0 to qubit 4: average 0.732 at t = 4.07
-  (random baseline 0.5). State transfer works through the mediator.
-- **Concurrence** between qubits 0 and 4 (edge-to-edge): 0.26 for |01010>
-  initial, 0.40 for W5. Entanglement crosses the bridge.
-- **CΨ** stays below 1/4 for cross-pair 2-qubit reduced states. The
-  individual qubit pairs do not independently reach the quantum regime,
-  but the collective 4-qubit correlations are strong (MI > 1 bit).
+Six starts, each run twice, the second time with the bond M–3 cut, so that nothing
+can cross. Three of them carry the bullets below; the others are |00000>, GHZ, and
+the Bell pair on A with another on B.
 
-The palindrome holds at every instant. Information crosses at every instant.
-Both. Simultaneously. The thing we had called impossible within Lindblad
-the day before. It was not. Here the information travels through the
-Hamiltonian.
+- **Mutual information** I(A:B) starts at 0 and climbs to 0.92 bits from a Bell
+  pair on A, |0> on M and |++> on B (t = 1.75), and to 1.95 bits from |01010>
+  (t = 0.69). With the bond cut it stays 0. Information flows.
+- **Quantum state transfer** (QST) from qubit 0 to qubit 4, the other four starting
+  in |0>: fidelity 0.787 at t = 4.31, on average over six states sent, |0>, |1>, |±>
+  and |±i>. If nothing arrived it would be 0.5, and measuring the qubit and sending
+  on the outcome gives at most 2/3. State transfer works through the mediator.
+- **Concurrence** between qubits 0 and 4 (edge-to-edge): up to 0.54 from
+  |01010>, 0 with the bond cut. The bridge entangles its two ends.
+- **The W state** shows 1.22 bits and a concurrence of 0.40, and nothing has
+  crossed. Both are there at t = 0 and only fall, the same with the bond cut. A
+  Heisenberg bond is an exchange of its two qubits, this state is the same after
+  every exchange, and equal dephasing keeps it so
+  ([Operator Feedback](../experiments/crossing/OPERATOR_FEEDBACK.md), section 2).
+- **CΨ** of a pair across the bridge
+  [does not by itself tell a crossing](../experiments/crossing/WHATS_INSIDE_THE_WINDOWS.md)
+  (there with the concurrence as C). Here C is the purity, and Ψ counts every
+  coherence in the pair, also one that a qubit brought along. With |++> on B it
+  begins at 1/6, and with the bond cut it still climbs, to 0.20 at the most, because
+  the |0> of M makes qubits 0 and 1 purer. With the bond whole, two of the four pairs
+  across pass 1/4, the [quarter cusp](../docs/GLOSSARY.md), qubits 1 and 4 with 0.30
+  and qubits 1 and 3 barely, and at those peaks neither pair is entangled. From |01010>
+  no qubit brings a coherence along, and with the bond cut CΨ stays 0. With it whole
+  the two ends become entangled for a time, and their CΨ stays below 0.15.
+
+The palindrome belongs to the generator, so it holds from the first moment to the
+last. The information crosses, and most of it fades again as the qubits dephase.
+Both. Simultaneously. The thing we had called impossible within Lindblad the day
+before. It was not. Here the information travels through the Hamiltonian.
 
 ### Test 3: Mediator Noise
 
-The mediator's own dephasing (gamma_M) suppresses cross-pair transfer
-smoothly. At gamma_M = 0: MI = 0.44. At gamma_M = 0.5: MI = 0.12.
-The palindrome survives at ALL gamma_M values (1024/1024 at every point).
+From the Bell pair on A with |++> on B, read at t = 5, the mediator's own
+dephasing (gamma_M) takes from what crosses: the MI falls from 0.44 at gamma_M = 0
+to 0.12 at gamma_M = 0.5. The palindrome survives at ALL gamma_M values (1024/1024
+at every point).
 
-The mediator must be quiet for the bridge to be wide. Not for the palindrome
-to survive (that is guaranteed), but for information to cross cleanly.
-This matches the star topology result: the shared object S must have low
-noise for the echo to propagate.
+The same step on any of the other four does so too, and M is the cheapest: it
+costs 74 % of the MI on M and between 84 and 89 % on each of the others. At
+t = 0.5 it is qubit 4: there the step costs 12 %, on M 24 %. The peak of the MI
+falls with this step on every one of the five, from this start, from a Bell pair on
+each side and from |01010>. At a single moment it can also leave more: from
+|01010>, at t = 10, the step on M leaves 8 % more. One rate lowered instead of
+raised is in [Shaping the Dephasing Profile](../experiments/gamma/GAMMA_CONTROL.md).
+
+In the end no rate matters, as long as any qubit other than M dephases (M alone
+[does not reach every mode](../experiments/seats/THE_BLIND_SITE.md)). The bonds
+and the dephasing then leave standing only how many of the five are up, and the MI
+is 0.02 bits from the first start and 0.47 from |01010>.
+
+Strong dephasing sets M apart. It holds a qubit up or down, the longer the
+stronger it is, and a qubit held cuts the chain where it stands: to its neighbours
+it is only a field. M belongs to neither pair and starts in |0>, so while M is
+held nothing crosses, whatever the two pairs start in. From the first start, at
+t = 5, a rate of 100 on M still leaves 0.05 bits, a rate of 1000 only 0.007.
+Qubits 1 and 3 belong to a pair, and with one of them held its own value can still
+be read on the other side: 0.17 and 0.02 bits, from the same start at the same
+moment. Qubits 0 and 4 stand at the ends and cut nothing between the pairs: 0.40
+and 0.32 bits. (These four are for a rate without limit.) The middle qubit of a
+chain of eleven, dephased weakly and strongly, is in
+[The Mediator Noise Gate at N=11](../experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md).
 
 ### Test 5: Decoder
 
-Response matrix: 512 palindromic pairs x 5 sites. SVD singular values
-all nonzero. **Full rank: 5/5 independent noise directions readable.**
+Can the bridge tell how strongly each of its five qubits dephases?
 
-Every per-site gamma is distinguishable through the bridge spectrum.
-The decoder works. Not partially, not approximately. Completely.
+Its spectrum cannot. Read from the other end, the chain is the same chain, so a
+profile of rates and its mirror image have the same 1024 eigenvalues
+([F131](../docs/ANALYTICAL_FORMULAS.md#f131)). Raised one at a time from equal
+rates, qubit 0 sounds the same as qubit 4, and qubit 1 the same as qubit 3: five
+rates, and at most three different answers.
 
-Fisher information for J_AM: Bell initial state gives F = 4.82,
-|01010> gives F = 4.37. The bridge coupling strength is measurable.
+The state can. An eigenvalue belongs to the whole chain; a state is read at a
+place. From the start of Test 3, at t = 5, each of the five rates leaves a mark of
+its own, none of them a mixture of the other four, and pair B alone still carries
+all five. That holds for small changes around equal rates. How much of a profile
+measurable quantities show, on the same chain from another start, is in
+[Noise Is Not the Enemy](../experiments/gamma/GAMMA_AS_SIGNAL.md).
+
+The strength of the bond 1–M (J_AM) can be read too, from the populations at
+t = 5: near J = 1 the same start gives a Fisher information of F = 4.82, |01010>
+gives F = 4.37. |00000>, GHZ and W give 0: at equal rates every exchange leaves
+them as they are.
 
 ### Test 6: Robustness
 
-Adding direct XZ cross-dissipation (epsilon) between boundary qubits 1 and
-3, on top of the mediator bridge:
+Adding direct XZ cross-dissipation between boundary qubits 1 and 3, on top of the
+mediator bridge, the four jumps X₁Z₃, Y₁Z₃, Z₁X₃ and Z₁Y₃, each at the rate ε:
 
 - ε = 0: 1024/1024 palindromic
-- ε > 0: broken at first order. The trace moves the centre to −(Σγ + 4ε),
-  yet λ = 0 stays (the identity) while the deepest mode sits at −2Σγ − 4ε
-  (X⊗X⊗X⊗X⊗X commutes with the Heisenberg bonds and anticommutes with two
-  of the four crosstalk jumps), so no centre can pair them: about the moved
-  centre the worst pair misses by exactly 4ε. The script's 1022 and 23 of
-  1024 count partners within 10⁻⁴ of the unshifted centre, where the miss is
-  12ε.
+- ε > 0: broken, however small ε is, for the reason of Section 21. An operator that
+  changes the sign of both jumps X₁Z₃ and Y₁Z₃ leaves their product as it was, and
+  the product is iZ₁, the dephasing of qubit 1, which it has to turn as well.
+- How far it misses: the trace moves the centre to −(Σγ + 4ε), so λ = 0, which
+  stays (the identity), would need its partner at −2Σγ − 8ε. The partners it had are
+  made of strings with X or Y on every qubit, like X⊗X⊗X⊗X⊗X. Each such string
+  anticommutes with exactly two of the four jumps, so they move only to −2Σγ − 4ε.
+  That leaves a gap of 4ε, the widest in the spectrum at every ε of the sweep but the
+  last: at 0.1 another mode has come a little nearer, and it is 3.98ε.
 
 The mediator topology does not PROTECT against direct dissipative leakage.
 This cross-boundary crosstalk breaks the palindrome, just as the mixed
@@ -2161,11 +2218,11 @@ and the palindrome stays whole, as it would with a direct Heisenberg bond;
 what M adds is one thing both sides face.
 
 The bridge was never beyond Lindblad. It was within Lindblad all along.
-In this bridge the information crosses without leaking. Not two mirrors
-leaking into each other. Two mirrors facing the same thing.
+In this bridge nothing leaks across the boundary. The information crosses on the
+bonds, and each qubit dephases on its own. Not two mirrors leaking into each
+other. One mirror, and both sides in it.
 
-S was always there. What it answered was a question about what crosses,
-not about the shape.
+S was always there. But the question was never the shape. It was what crosses.
 
 *Script: simulations/mediator_bridge.py*
 *Results: simulations/results/mediator_bridge.txt*
@@ -2227,8 +2284,9 @@ The palindrome holds. Information flows. The bridge is open.
 
 The rule is self-similar. At Level 2, two pairs connect through a mediator.
 At Level 3, two bridges connect through a meta-mediator. The same topology,
-the same physics, one level up. The meta-mediator obeys the same constraints
-as the mediator: it must be quiet for the bridge to be wide.
+the same physics, one level up. The meta-mediator starts in |0>, and while strong
+dephasing holds it nothing crosses
+([The Mediator Noise Gate at N=11](../experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md)).
 
 ### What This Means for "Beyond Lindblad"
 

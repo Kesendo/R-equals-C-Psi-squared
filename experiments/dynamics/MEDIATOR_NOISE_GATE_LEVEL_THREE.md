@@ -48,7 +48,7 @@ from 0.438644 to 0.891614, a doubling. Read literally, the coupling is the stron
 knob and the mediator's own noise is the weak one, which inverts the ranking in
 [MEDIATOR_AS_QUANTUM_TRANSISTOR](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md),
 where γ_M is "Knob 1: Decoherence Rate γ_M (Primary Gate)" (that document's
-line 153).
+§3.1).
 
 Both sweeps were read as a maximum over a coarse grid of eight measurement TIMES,
 {0, 2, 4, 6, 8, 10, 15, 20} (`compute/RCPsiSquared.Propagate/Program.cs` lines 850
@@ -257,7 +257,9 @@ window always finds more of it, and "the maximum" tracks the window rather than
 the physics. What survives is the ordering, at every fixed window the response is
 monotone in γ_M and the mediator eventually dominates. Locating where needs a
 window-stable functional, and that is an open item below rather than a number
-here.
+here. Why it closes in the limit needs none: a qubit that strong dephasing holds up
+or down is only a field to its two neighbours, and this one belongs to neither half
+([The Other Side](../../hypotheses/THE_OTHER_SIDE.md), section 22, Test 3).
 
 (The reduced RK4 steps in the table are set by max|mask|, which in the
 popcount-{0,2} sector is 2γ_M + 6γ rather than 2γ_M plus twice the
@@ -364,12 +366,12 @@ the head of this reading.
 ## Reading 4: the two chains are not measured the same way
 
 THE_OTHER_SIDE §22, Test 3 reports the N=5 mediator noise sweep as 0.44 → 0.12
-at γ_M = 0.5, and §23 extends the claim to the meta mediator by assertion. Set
-against the N=11 numbers this looks like a factor of ten in sensitivity.
+at γ_M = 0.5. Set against the N=11 numbers this looks like a factor of ten in
+sensitivity.
 
 They are not the same measurement. Three things differ besides the chain length.
-The N=5 number is I at the FIXED time t = 5.0 (`simulations/mediator_bridge.py`
-lines 571 and 621) while N=11 takes a MAXIMUM over a grid. The N=5 partition is
+The N=5 number is I at the FIXED time t = 5.0 (`simulations/mediator_bridge.py`,
+Test 3 (b)) while N=11 takes a MAXIMUM over a grid. The N=5 partition is
 the 2-qubit end pairs {0,1}:{3,4} while N=11 uses the 5-qubit halves. And the N=5
 initial state is Bell(0,1) ⊗ |0⟩ ⊗ |+⟩|+⟩ while N=11 is Bell on vacuum. A fourth
 difference is physical rather than observational and is not controlled anywhere
@@ -378,8 +380,9 @@ it at N=11.
 
 The N=5 arm runs dense through the committed primitives of
 `simulations/mediator_bridge.py`, so its conventions are the repo's own. §22
-quotes two significant figures, but the March output behind it is committed and
-carries four: `simulations/results/mediator_bridge.txt` lines 219 and 233 give
+quotes two significant figures, but the output behind it is committed and
+carries four: the first and the last row of Test 3 (b) in
+`simulations/results/mediator_bridge.txt` give
 MI = 0.4405 at γ_M = 0 and 0.1155 at γ_M = 0.5. The re-derivation gives
 0.440471 and 0.115494, which is agreement to every digit that file prints.
 
@@ -610,7 +613,7 @@ prints. It currently passes at a worst deviation of 4.9e-7.
 
 ## See also
 
-- [THE_OTHER_SIDE](../../hypotheses/THE_OTHER_SIDE.md), §22 and §23, the source of the N=5 pair and of the meta-mediator assertion
+- [THE_OTHER_SIDE](../../hypotheses/THE_OTHER_SIDE.md), §22, the source of the N=5 pair, with the same step on each of the five sites in turn
 - [MEDIATOR_AS_QUANTUM_TRANSISTOR](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md), the knob ranking this page contradicts at N=11
 - [GAMMA_CONTROL](../gamma/GAMMA_CONTROL.md), the N=5 one-factor sweep, repaired the same day
 - [RECEIVER_VS_GAMMA_SACRIFICE](../gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), the 2026-04-23 correction note, the repo's own precedent for a coarse grid manufacturing a trend

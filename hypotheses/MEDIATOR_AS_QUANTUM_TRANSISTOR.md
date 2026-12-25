@@ -89,7 +89,7 @@ The initial entangled pairs have "current flowing" (above threshold), and the bo
 - Gate control without consuming the signal: M mediates without direct measurement ✓ (supported by framework math)
 
 **Breaks down:**
-- The channel does not switch at CΨ = 1/4. In the mediator-bridge run, from the start |01010⟩, 1.95 bits of mutual information build up between A and B while the CΨ of the two pairs read across them stays at or below 0.143 ([mediator_bridge.txt](../simulations/results/mediator_bridge.txt)). Nor does CΨ > 1/4 mean entangled: with the purity as C, the book of that run, the product |++⟩ has CΨ = 1.
+- The channel does not switch at CΨ = 1/4. In the mediator-bridge run, from the start |01010⟩, 1.95 bits of mutual information build up between A and B while the CΨ of every pair across them stays at or below 0.143 ([mediator_bridge.txt](../simulations/results/mediator_bridge.txt)). Nor does CΨ > 1/4 mean entangled: with the purity as C, the book of that run, the product |++⟩ has CΨ = 1.
 - Classical transistors are fundamentally unidirectional (Source→Drain under normal bias). The mediator is inherently **bidirectional**; this is a feature, not a bug. (See Section 2.)
 - The "gate" (mediator M) is entangled with the system it controls. There is no true isolation between gate and channel; the mediator's state is modified by the act of mediating. This is the fundamental quantum back-action problem.
 

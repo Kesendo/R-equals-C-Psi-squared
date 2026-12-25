@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """
-The Mediator Bridge: S Was Always the Answer
-==============================================
+The Mediator Bridge: S Was Always There
+=======================================
 Test 1: Palindrome survives (theorem says yes, verify)
-Test 2: Cross-pair information flow (the central question)
-Test 3: Three conditions scale up
-Test 4: Standing wave across the bridge
-Test 5: Decoder across the bridge
+Test 2: Cross-pair information flow (the central question), every start once more
+        with the bridge cut
+Test 3: The two bonds of the mediator, its noise, the same noise on every site, and
+        each site held
+Test 4: Standing wave across the bridge (correlators)
+Test 5: Decoder: the five rates in the spectrum and in the state
 Test 6: Robustness against direct leakage
 
 Topology:  1 -- 2 -- M -- 4 -- 5
           [Pair A]   ^   [Pair B]
                    bridge
+
+The palindrome pairs the eigenvalues of L about one point -Sg. If they pair,
+their mean is that point, and their mean is trace(L)/dim. So there is one
+centre to score at, Sg = -trace(L)/dim, and nothing to search for.
 
 Script: simulations/mediator_bridge.py
 Output: simulations/results/mediator_bridge.txt
@@ -19,7 +25,9 @@ Output: simulations/results/mediator_bridge.txt
 
 import numpy as np
 from itertools import product as iprod
-from scipy.linalg import expm
+from scipy.linalg import expm, expm_frechet
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_bipartite_matching
 import os, sys, time
 
 # ============================================================
@@ -103,30 +111,44 @@ def add_lindblad_jump(L, F, kappa, nq=N):
     return L
 
 
-def palindrome_err(evals, Sg, tol=1e-6):
-    n = len(evals); max_err = 0; n_paired = 0
-    for k in range(n):
-        target = -(evals[k] + 2 * Sg)
-        best = np.min(np.abs(evals - target))
-        if best < tol: n_paired += 1
-        if best > max_err: max_err = best
-    return max_err, n_paired, n
+def centre(L):
+    """Sg of the one point -Sg the spectrum of L can pair about: -trace(L)/dim."""
+    return -np.trace(L).real / len(L)
 
 
-def best_palindrome(evals, Sg_base, tol=1e-10):
-    """Two-stage Sg search."""
-    best_np = 0; best_Sg = Sg_base; best_err = 1e30
-    candidates = np.concatenate([[Sg_base], np.linspace(0, Sg_base * 5, 60)])
-    for Sg_try in candidates:
-        err_try, np_try, _ = palindrome_err(evals, Sg_try, tol=1e-4)
-        if np_try > best_np or (np_try == best_np and err_try < best_err):
-            best_err = err_try; best_np = np_try; best_Sg = Sg_try
-    fine = np.linspace(best_Sg - 0.05, best_Sg + 0.05, 200)
-    for Sg_try in fine:
-        err_try, np_try, _ = palindrome_err(evals, Sg_try, tol=tol)
-        if np_try > best_np or (np_try == best_np and err_try < best_err):
-            best_err = err_try; best_np = np_try; best_Sg = Sg_try
-    return best_err, best_np, best_Sg
+def palindrome_err(evals, Sg, tol=1e-12):
+    """Hold the spectrum against its mirror image -(lambda + 2 Sg).
+
+    Returns the largest distance from an eigenvalue to the nearest mirror image,
+    how many eigenvalues find an image with each image used once, and the total. If
+    the spectrum pairs, all of them do. An image counts within tol of the largest
+    |eigenvalue|: the solver's error goes with that, 1e-14 to 2e-14 of it on this
+    chain for bonds from 0.01 to 10000.
+    """
+    miss = np.abs(evals[:, None] + evals[None, :] + 2 * Sg)
+    partner = maximum_bipartite_matching(csr_matrix(miss < tol * np.abs(evals).max()),
+                                         perm_type='column')
+    return np.max(np.min(miss, axis=1)), int(np.sum(partner >= 0)), len(evals)
+
+
+def cubes(L):
+    """Sum of (lambda + Sg)^3 over the spectrum: zero if it pairs about -Sg.
+
+    With whole numbers for the bonds and rates every step is a whole number, exact.
+    """
+    A = L + centre(L) * np.eye(len(L))
+    return np.sum((A @ A) * A.T).real
+
+
+def in_the_end(rho):
+    """What the bonds and the dephasing leave of a start when any site other than M is
+    dephased: how many spins are up, and every arrangement with the same number up
+    equally likely. No rate is in it."""
+    ups = np.array([bin(k).count("1") for k in range(len(rho))])
+    p = np.real(np.diag(rho)); out = np.zeros(len(rho))
+    for k in range(ups.max() + 1):
+        out[ups == k] = p[ups == k].mean()
+    return np.diag(out).astype(complex)
 
 
 # ============================================================
@@ -134,20 +156,12 @@ def best_palindrome(evals, Sg_base, tol=1e-10):
 # ============================================================
 def ptrace_keep(rho_full, nq, keep):
     """Partial trace keeping qubits in 'keep' list. General N-qubit."""
-    dim = 2 ** nq
-    nk = len(keep)
-    dk = 2 ** nk
-    rho_r = np.zeros((dk, dk), dtype=complex)
     traced = [k for k in range(nq) if k not in keep]
-    for i in range(dim):
-        for j in range(dim):
-            bi = [(i >> (nq - 1 - k)) & 1 for k in range(nq)]
-            bj = [(j >> (nq - 1 - k)) & 1 for k in range(nq)]
-            if all(bi[k] == bj[k] for k in traced):
-                ki = sum(bi[keep[m]] << (nk - 1 - m) for m in range(nk))
-                kj = sum(bj[keep[m]] << (nk - 1 - m) for m in range(nk))
-                rho_r[ki, kj] += rho_full[i, j]
-    return rho_r
+    order = list(keep) + traced
+    dk, dt = 2 ** len(keep), 2 ** len(traced)
+    r = rho_full.reshape([2] * (2 * nq))
+    r = r.transpose(order + [nq + k for k in order]).reshape(dk, dt, dk, dt)
+    return np.trace(r, axis1=1, axis2=3)
 
 
 def purity(rho):
@@ -169,12 +183,6 @@ def compute_CPsi(rho):
     C = purity(rho)
     Psi = psi_norm(rho)
     return C * Psi, C, Psi
-
-
-def compute_theta(CPsi):
-    if CPsi > 0.25:
-        return np.degrees(np.arctan(np.sqrt(4 * CPsi - 1)))
-    return 0.0
 
 
 def concurrence_2q(rho):
@@ -312,11 +320,11 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
     log(f"Eigendecomposition: {time.time() - t_eig:.1f}s")
 
     # Palindrome check
-    b_err, b_np, b_Sg = best_palindrome(evals, Sg)
+    b_err, b_np, _ = palindrome_err(evals, centre(L))
     log()
     log(f"Palindromic pairs: {b_np}/{d2}")
     log(f"Pairing error: {b_err:.2e}")
-    log(f"Best Sg: {b_Sg:.6f} (expected {Sg:.6f})")
+    log(f"Centre: Sg = -trace(L)/dim = {centre(L):.6f} (sum of the rates {Sg:.6f})")
     log()
 
     if b_np == d2:
@@ -325,13 +333,13 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
         log(f"WARNING: Only {b_np}/{d2} pairs found!")
     log()
 
-    # X^N parity
+    # All spins flipped at once
     XN = sx.copy()
     for k in range(1, N): XN = np.kron(XN, sx)
     XN_super = np.kron(XN, XN.conj())
     comm_xn = np.max(np.abs(XN_super @ L - L @ XN_super))
     log(f"[X^{N}, L] = {comm_xn:.2e}")
-    log(f"X^{N} parity: {'CONSERVED' if comm_xn < 1e-10 else 'BROKEN'}")
+    log(f"All {N} spins flipped at once: L {'stays as it is' if comm_xn == 0.0 else 'changes'}")
     log()
 
     # Pi operator check
@@ -354,17 +362,12 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
     Pi_comp = V @ Pi_pauli @ V_inv
     Pi_inv = np.linalg.inv(Pi_comp)
 
-    Sg_candidates = np.concatenate([[Sg], np.linspace(Sg - 0.02, Sg + 0.02, 100)])
     L_norm = max(np.max(np.abs(L)), 1)
-    best_pi_err = 1e30; best_pi_Sg = Sg
-    for Sg_try in Sg_candidates:
-        E = Pi_comp @ L @ Pi_inv + L + 2 * Sg_try * np.eye(d2)
-        err = np.max(np.abs(E)) / L_norm
-        if err < best_pi_err:
-            best_pi_err = err; best_pi_Sg = Sg_try
+    E = Pi_comp @ L @ Pi_inv + L + 2 * Sg * np.eye(d2)
+    pi_err = np.max(np.abs(E)) / L_norm
 
-    log(f"Pi conjugation error: {best_pi_err:.2e} (Sg={best_pi_Sg:.6f})")
-    if best_pi_err < 1e-6:
+    log(f"Pi conjugation error: {pi_err:.2e} (Sg={Sg:.6f})")
+    if pi_err == 0.0:
         log("Pi WORKS for the mediator bridge.")
     else:
         log("Pi does NOT work.")
@@ -373,7 +376,8 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
     # Spectral statistics
     rates = -evals.real
     n_ss = int(np.sum(np.abs(rates) < 1e-8))
-    unique_rates = len(np.unique(np.round(rates, 6)))
+    # two rates of this chain are 7e-7 apart; equal ones differ by rounding, 1e-13
+    unique_rates = 1 + int(np.sum(np.diff(np.sort(rates)) > 1e-10))
     log(f"Steady states: {n_ss}")
     log(f"Distinct rates: {unique_rates}")
     log(f"Rate range: [{np.min(rates):.6f}, {np.max(rates):.6f}]")
@@ -389,7 +393,7 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
     d4 = 16; d4_2 = 256
     L4 = build_L_H(H4, 4) + build_L_D_zdeph([gamma] * 4, 4)
     evals4 = np.linalg.eigvals(L4)
-    b4_err, b4_np, b4_Sg = best_palindrome(evals4, 4 * gamma)
+    b4_err, b4_np, _ = palindrome_err(evals4, centre(L4))
     log(f"N=4 chain (0-1-2-3): {b4_np}/{d4_2} palindromic, err={b4_err:.2e}")
 
     # Isolated pairs
@@ -397,7 +401,7 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
     H_iso = build_H_heisenberg(bonds_iso, [J_A, J_B], nq=4)
     L_iso = build_L_H(H_iso, 4) + build_L_D_zdeph([gamma] * 4, 4)
     evals_iso = np.linalg.eigvals(L_iso)
-    bi_err, bi_np, bi_Sg = best_palindrome(evals_iso, 4 * gamma)
+    bi_err, bi_np, _ = palindrome_err(evals_iso, centre(L_iso))
     log(f"Isolated pairs (0-1, 2-3): {bi_np}/{d4_2} palindromic, err={bi_err:.2e}")
     log()
 
@@ -407,6 +411,25 @@ def run_test_1(J_A=1.0, J_AM=1.0, J_MB=1.0, J_B=1.0, gamma=0.05):
 # ============================================================
 # TEST 2: CROSS-PAIR INFORMATION FLOW
 # ============================================================
+PAIRS = {'15': [0, 4], '24': [1, 3], '14': [0, 3], '25': [1, 4]}
+
+
+def follow(step, rho0, n_steps):
+    """CPsi and concurrence of the four cross pairs and MI(A:B), step by step."""
+    cpsi = {p: [] for p in PAIRS}; conc = {p: [] for p in PAIRS}; mi_ab = []
+    rho_t = rho0.copy()
+    for k in range(n_steps):
+        if k:
+            rho_t = evolve_rho(step, rho_t, None)
+        for p, keep in PAIRS.items():
+            rho_p = ptrace_keep(rho_t, N, keep)
+            cpsi[p].append(compute_CPsi(rho_p)[0])
+            conc[p].append(concurrence_2q(rho_p))
+        mi_ab.append(mutual_info(rho_t, N, [0, 1], [3, 4]))
+    return ({p: np.array(v) for p, v in cpsi.items()},
+            {p: np.array(v) for p, v in conc.items()}, np.array(mi_ab))
+
+
 def run_test_2(L, Sg, H):
     log("=" * 70)
     log("TEST 2: CROSS-PAIR INFORMATION FLOW")
@@ -414,6 +437,7 @@ def run_test_2(L, Sg, H):
     log()
 
     t_points = np.linspace(0, 30, 3001); step = expm(L * t_points[1])
+    step_cut = expm(build_mediator_system(J_MB=0.0)[0] * t_points[1])
 
     initial_states = {
         'Bell_A|0>M|++>B': 'bell_A_0M_pp_B',
@@ -425,86 +449,50 @@ def run_test_2(L, Sg, H):
     }
 
     # Pair A = qubits 0,1. Pair B = qubits 3,4. M = qubit 2.
-    log("Metrics: CPsi_15 (edge-edge), CPsi_24 (boundary-boundary),")
-    log("         Conc_15, Conc_24, MI(A:B)")
+    log("Metrics: CPsi and concurrence of the four pairs across, and MI(A:B). The")
+    log("pair labels count the sites 1 2 M 4 5: 15 is edge-edge (qubits 0 and 4), 24")
+    log("boundary-boundary (1 and 3), 14 is 0 and 3, 25 is 1 and 4.")
+    log("Cut: the same start with the bond M-3 taken out. No term of the generator joins")
+    log("the two sides then, so what a reading shows there has not crossed.")
     log()
+
+    def top(v):
+        return f"{np.max(v):.6f}" + (f" at t = {t_points[np.argmax(v)]:.2f}"
+                                     if np.max(v) > 1e-6 else "")
 
     for sname, skey in initial_states.items():
         log(f"--- Initial state: {sname} ---")
         log()
 
         rho0 = make_initial_state(skey)
-
-        # Time series
-        cpsi_15 = []; cpsi_24 = []; conc_15 = []; conc_24 = []
-        mi_ab = []; theta_15 = []; theta_24 = []
-
-        for t in t_points:
-            if t == 0:
-                rho_t = rho0.copy()
-            else:
-                rho_t = evolve_rho(step, rho_t, None)
-
-            # Reduced states
-            rho_15 = ptrace_keep(rho_t, N, [0, 4])   # edge pair
-            rho_24 = ptrace_keep(rho_t, N, [1, 3])   # boundary pair
-            rho_A = ptrace_keep(rho_t, N, [0, 1])    # pair A
-            rho_B = ptrace_keep(rho_t, N, [3, 4])    # pair B
-
-            cp15, _, _ = compute_CPsi(rho_15)
-            cp24, _, _ = compute_CPsi(rho_24)
-            c15 = concurrence_2q(rho_15)
-            c24 = concurrence_2q(rho_24)
-            mi = mutual_info(rho_t, N, [0, 1], [3, 4])
-
-            cpsi_15.append(cp15)
-            cpsi_24.append(cp24)
-            conc_15.append(c15)
-            conc_24.append(c24)
-            mi_ab.append(mi)
-            theta_15.append(compute_theta(cp15))
-            theta_24.append(compute_theta(cp24))
-
-        cpsi_15 = np.array(cpsi_15); cpsi_24 = np.array(cpsi_24)
-        conc_15 = np.array(conc_15); conc_24 = np.array(conc_24)
-        mi_ab = np.array(mi_ab)
-        theta_15 = np.array(theta_15); theta_24 = np.array(theta_24)
+        cpsi, conc, mi_ab = follow(step, rho0, len(t_points))
+        cpsi_c, conc_c, mi_c = follow(step_cut, rho0, len(t_points))
 
         # Summary
-        max_cp15 = np.max(cpsi_15)
-        max_cp24 = np.max(cpsi_24)
-        max_c15 = np.max(conc_15)
-        max_c24 = np.max(conc_24)
-        max_mi = np.max(mi_ab)
+        for p in PAIRS:
+            log(f"  CPsi_{p} max: {top(cpsi[p]):<21} "
+                f"{'(> 1/4!)' if np.any(cpsi[p] > 0.25) else '(< 1/4) '}  "
+                f"cut: {top(cpsi_c[p])}")
+        for p in PAIRS:
+            log(f"  Conc_{p} max: {top(conc[p]):<30}  cut: {top(conc_c[p])}")
+        log(f"  MI(A:B) max: {top(mi_ab):<30}  cut: {top(mi_c)}")
 
-        cross_15 = np.any(cpsi_15 > 0.25)
-        cross_24 = np.any(cpsi_24 > 0.25)
-
-        log(f"  CPsi_15 max: {max_cp15:.6f} {'(> 1/4!)' if cross_15 else '(< 1/4)'}")
-        log(f"  CPsi_24 max: {max_cp24:.6f} {'(> 1/4!)' if cross_24 else '(< 1/4)'}")
-        log(f"  Conc_15 max: {max_c15:.6f}")
-        log(f"  Conc_24 max: {max_c24:.6f}")
-        log(f"  MI(A:B) max: {max_mi:.6f}" + (f" at t = {t_points[np.argmax(mi_ab)]:.2f}" if max_mi > 1e-6 else ""))
-
-        if cross_15 or cross_24:
-            log(f"  *** CROSS-PAIR CPsi EXCEEDS 1/4 ***")
-            if cross_15:
-                t_cross = t_points[np.argmax(cpsi_15 > 0.25)]
-                log(f"  First crossing (edge-edge) at t = {t_cross:.2f}")
-            if cross_24:
-                t_cross = t_points[np.argmax(cpsi_24 > 0.25)]
-                log(f"  First crossing (boundary) at t = {t_cross:.2f}")
+        for p in PAIRS:
+            if np.any(cpsi[p] > 0.25):
+                over = np.flatnonzero(cpsi[p] > 0.25)
+                log(f"  CPsi_{p} above 1/4 from t = {t_points[over[0]]:.2f} to "
+                    f"{t_points[over[-1]]:.2f}; concurrence at its peak "
+                    f"{conc[p][np.argmax(cpsi[p])]:.6f}")
 
         # Time series at key points
         log()
         log(f"  {'t':>6}  {'CPsi15':>8}  {'CPsi24':>8}  {'C15':>8}  "
-            f"{'C24':>8}  {'MI':>8}  {'th15':>6}  {'th24':>6}")
-        log(f"  {'-'*65}")
+            f"{'C24':>8}  {'MI':>8}")
+        log(f"  {'-'*54}")
         for idx in range(0, 3000, 300):
-            t = t_points[idx]
-            log(f"  {t:>6.1f}  {cpsi_15[idx]:>8.4f}  {cpsi_24[idx]:>8.4f}  "
-                f"{conc_15[idx]:>8.4f}  {conc_24[idx]:>8.4f}  "
-                f"{mi_ab[idx]:>8.4f}  {theta_15[idx]:>6.1f}  {theta_24[idx]:>6.1f}")
+            log(f"  {t_points[idx]:>6.1f}  {cpsi['15'][idx]:>8.4f}  "
+                f"{cpsi['24'][idx]:>8.4f}  {conc['15'][idx]:>8.4f}  "
+                f"{conc['24'][idx]:>8.4f}  {mi_ab[idx]:>8.4f}")
         log()
 
     # QST Fidelity
@@ -554,17 +542,20 @@ def run_test_2(L, Sg, H):
     F_best = np.max(fid_vs_t)
     log()
     log(f"  Average QST fidelity: {F_best:.4f} at t = {t_best:.2f}")
-    log(f"  (Random baseline: 0.5)")
+    log(f"  (0.5 if nothing arrives; 2/3 is the most that measuring the qubit and")
+    log(f"  sending on the outcome can give)")
     log()
 
 
 # ============================================================
-# TEST 3: THREE CONDITIONS SCALE UP
+# TEST 3: THE BONDS OF THE MEDIATOR AND THE NOISE, SITE BY SITE
 # ============================================================
 def run_test_3(gamma=0.05):
     log("=" * 70)
-    log("TEST 3: THREE CONDITIONS SCALE UP")
+    log("TEST 3: THE BONDS OF THE MEDIATOR AND THE NOISE, SITE BY SITE")
     log("=" * 70)
+    log()
+    log("(a) and (b): initial state Bell_A|0>M|++>B, read at t = 5.")
     log()
 
     rho0 = make_initial_state('bell_A_0M_pp_B')
@@ -622,7 +613,7 @@ def run_test_3(gamma=0.05):
         gammas = [gamma, gamma, gM, gamma, gamma]
         L, Sg, H = build_mediator_system(gammas=gammas)
         evals = np.linalg.eigvals(L)
-        b_err, b_np, b_Sg = best_palindrome(evals, Sg)
+        _, b_np, _ = palindrome_err(evals, centre(L))
 
         rho_t = evolve_rho(L, rho0, t_measure)
         rho_15 = ptrace_keep(rho_t, N, [0, 4])
@@ -635,6 +626,105 @@ def run_test_3(gamma=0.05):
             f"{mi:>8.4f}  {b_np:>4}/{d2}")
     log()
 
+    # (c) The same step on one site at a time
+    log("--- (c) The same noise on one site at a time, not only on M ---")
+    log()
+    log("The rate of one site goes from 0 to 0.5, the others stay at 0.05. What that")
+    log("takes of MI(A:B), in percent, at three moments and at the peak (each curve's own")
+    log("largest value up to t = 5). A minus: it leaves more.")
+    log()
+    log(f"  {'Initial state':>18}  {'read':>10}  {'0':>6}  {'1':>6}  {'M':>6}  "
+        f"{'3':>6}  {'4':>6}")
+    log(f"  {'-'*69}")
+    starts = {'Bell_A|0>M|++>B': 'bell_A_0M_pp_B',
+              'Bell_A|0>M|Bell>B': 'bell_A_0M_bell_B', '|01010>': '01010'}
+    dt = 0.01
+    curves = {}; late = {}
+    for site in range(N):
+        for g in (0.0, 0.5):
+            gammas = [gamma] * N; gammas[site] = g
+            L = build_mediator_system(gammas=gammas)[0]
+            step, on = expm(L * dt), expm(L * t_measure)
+            for sname, skey in starts.items():
+                rho_t = make_initial_state(skey); mis = []
+                for k in range(int(round(t_measure / dt)) + 1):
+                    if k:
+                        rho_t = evolve_rho(step, rho_t, None)
+                    mis.append(mutual_info(rho_t, N, [0, 1], [3, 4]))
+                curves[sname, site, g] = mis
+                late[sname, site, g] = mutual_info(evolve_rho(on, rho_t, None), N,
+                                                   [0, 1], [3, 4])
+    for sname in starts:
+        for read, value in (('at t = 5', lambda k: curves[k][-1]),
+                            ('at t = 0.5', lambda k: curves[k][int(round(0.5 / dt))]),
+                            ('at peak', lambda k: max(curves[k])),
+                            ('at t = 10', lambda k: late[k])):
+            row = [100 * (1 - value((sname, site, 0.5)) / value((sname, site, 0.0)))
+                   for site in range(N)]
+            log(f"  {sname:>18}  {read:>10}  " + "  ".join(f"{x:>6.1f}" for x in row))
+    log()
+    log("In the end no rate matters, as long as any site other than M is dephased. The bonds")
+    log("and the dephasing leave standing only how many spins are up, every arrangement with")
+    log("that number equally likely. MI(A:B) then, and with M alone dephased (t = 20480):")
+    alone = expm(build_mediator_system(gammas=[0, 0, gamma, 0, 0])[0] * 5)
+    for _ in range(12):
+        alone = alone @ alone
+    for sname, skey in starts.items():
+        rho = make_initial_state(skey)
+        left = mutual_info(in_the_end(rho), N, [0, 1], [3, 4])
+        only = mutual_info(evolve_rho(alone, rho, None), N, [0, 1], [3, 4])
+        log(f"  {sname:>18}  {left:>7.4f}  {only:>7.4f}")
+    log()
+
+    # (d) One site held by dephasing without limit
+    log("--- (d) One site held ---")
+    log()
+    log("A site dephased without limit is held up or down: its coherence is gone at once,")
+    log("and no bond can turn it. What is left of L is its part between elements with ket")
+    log("and bra equal there. MI(A:B) at t = 5, the other sites at 0.05:")
+    log()
+    log(f"  {'Initial state':>18}  {'0':>7}  {'1':>7}  {'M':>7}  {'3':>7}  {'4':>7}")
+    log(f"  {'-'*63}")
+    b = np.arange(d)
+    table = {sname: [] for sname in starts}; own = {}
+    for site in range(N):
+        same = ((b[:, None] ^ b[None, :]) >> (N - 1 - site)) & 1 == 0
+        gammas = [gamma] * N; gammas[site] = 0.0
+        L = build_mediator_system(gammas=gammas)[0] * np.outer(same, same)
+        step = expm(L * t_measure)
+        for sname, skey in starts.items():
+            rho_t = evolve_rho(step, make_initial_state(skey) * same, None)
+            table[sname].append(mutual_info(rho_t, N, [0, 1], [3, 4]))
+            if site == 1:
+                own[sname, 1] = mutual_info(rho_t, N, [1], [3, 4])
+            if site == 3:
+                own[sname, 3] = mutual_info(rho_t, N, [0, 1], [3])
+    for sname in starts:
+        log(f"  {sname:>18}  " + "  ".join(f"{abs(x):>7.4f}" for x in table[sname]))
+    log()
+    first = next(iter(starts))
+    log(f"From {first} the held site alone with the other pair: "
+        f"MI(1:B) = {own[first, 1]:.4f}, MI(A:3) = {own[first, 3]:.4f}.")
+    log()
+    log("At a finite rate a site is held only for a time, the longer the higher the rate.")
+    log(f"MI(A:B) from {first} with such a rate on M:")
+    log()
+    times = [5, 40, 320, 5120]
+    log(f"  {'rate':>8}  " + "  ".join(f"{'t = ' + str(t):>8}" for t in times))
+    log(f"  {'-'*48}")
+    for g in (10.0, 100.0, 1000.0, 10000.0):
+        gammas = [gamma] * N; gammas[2] = g
+        step = expm(build_mediator_system(gammas=gammas)[0] * times[0]); t = times[0]
+        row = []
+        while True:
+            if t in times:
+                row.append(mutual_info(evolve_rho(step, rho0, None), N, [0, 1], [3, 4]))
+            if t == times[-1]:
+                break
+            step = step @ step; t *= 2
+        log(f"  {g:>8.0f}  " + "  ".join(f"{x:>8.4f}" for x in row))
+    log()
+
 
 # ============================================================
 # TEST 4: STANDING WAVE
@@ -644,13 +734,17 @@ def run_test_4(L, H, gamma=0.05):
     log("TEST 4: STANDING WAVE ACROSS THE BRIDGE")
     log("=" * 70)
     log()
+    log("Correlators from Bell_A|0>M|++>B; pair labels as in Test 2. A standing wave needs")
+    log("two equal waves running against each other, and this start does not hold them")
+    log("(experiments/seats/THE_BLIND_SITE.md, section 1).")
+    log()
 
-    rho0 = make_initial_state('bell_A_0M_pp_B')
-    t_points = np.linspace(0, 20, 40)
+    rho_t = make_initial_state('bell_A_0M_pp_B')
+    step = expm(L * 2.0)
 
     # Two-point correlators
     pairs = [(0, 4), (1, 3), (0, 2), (2, 4), (0, 1), (3, 4)]
-    pair_names = ['15(edge)', '24(bnd)', '1M', 'M4', '12(A)', '45(B)']
+    pair_names = ['15(edge)', '24(bnd)', '1M', 'M5', '12(A)', '45(B)']
 
     hdr = f"  {'t':>6}"
     for pn in pair_names:
@@ -658,8 +752,9 @@ def run_test_4(L, H, gamma=0.05):
     log(hdr)
     log(f"  {'-'*130}")
 
-    for t in t_points[::4]:
-        rho_t = evolve_rho(L, rho0, t) if t > 0 else rho0.copy()
+    for t in range(0, 21, 2):
+        if t:
+            rho_t = evolve_rho(step, rho_t, None)
         row = f"  {t:>6.1f}"
         for i, j in pairs:
             XX = site_op(sx, i) @ site_op(sx, j)
@@ -672,12 +767,61 @@ def run_test_4(L, H, gamma=0.05):
 
 
 # ============================================================
-# TEST 5: DECODER (how the measured populations answer the bond J_AM)
+# TEST 5: DECODER (what the five rates and the bond J_AM leave to be read)
 # ============================================================
 def run_test_5(L, Sg, gamma=0.05):
     log("=" * 70)
     log("TEST 5: DECODER ACROSS THE BRIDGE")
     log("=" * 70)
+    log()
+
+    # The spectrum: the chain read from its other end is the same chain
+    log("--- The five rates in the spectrum ---")
+    log()
+
+    def spectrum(**change):
+        rates = [gamma] * N
+        for site, by in change.items():
+            rates[int(site[1])] += by
+        return np.linalg.eigvals(build_mediator_system(gammas=rates)[0])
+
+    def apart(a, b):
+        gap = np.abs(a[:, None] - b[None, :])
+        return max(gap.min(axis=0).max(), gap.min(axis=1).max())
+
+    log("The rate of one site raised by 0.01. Largest distance from an eigenvalue of")
+    log("one spectrum to the nearest of the other:")
+    raised = [spectrum(**{f"q{j}": 0.01}) for j in range(N)]
+    far = {(i, j): apart(raised[i], raised[j])
+           for i, j in [(0, 4), (1, 3), (0, 1), (0, 2), (1, 2)]}
+    for (i, j), x in far.items():
+        log(f"  on {'01M34'[i]} or on {'01M34'[j]}: {x:.2e}")
+    profile = [0.03, 0.08, 0.05, 0.02, 0.07]
+    turned = apart(*(np.linalg.eigvals(build_mediator_system(gammas=g)[0])
+                     for g in (profile, profile[::-1])))
+    log(f"Five different rates against the same five read from the other end: {turned:.2e}")
+    if max(far[0, 4], far[1, 3], turned) < 1e-6 * min(far[0, 1], far[0, 2], far[1, 2]):
+        log("The spectrum does not tell an end from the other end: raised one at a time, the")
+        log("five rates give it at most three different answers.")
+    else:
+        log("The spectrum tells a site from its mirror image.")
+    log()
+
+    # The state: its derivative by each rate
+    log("--- The five rates in the state at t=5, from Bell_A|0>M|++>B ---")
+    log()
+    t_read = 5.0
+    rho0_vec = make_initial_state('bell_A_0M_pp_B').flatten()
+    answers = [(expm_frechet(L * t_read,
+                             t_read * build_L_D_zdeph(np.eye(N)[j]),
+                             compute_expm=False) @ rho0_vec).reshape(d, d)
+               for j in range(N)]
+    for label, keep in (("whole state", list(range(N))), ("pair B alone", [3, 4])):
+        sv = np.linalg.svd(np.array([ptrace_keep(a, N, keep).flatten()
+                                     for a in answers]), compute_uv=False)
+        log(f"  {label:>12}: singular values of the derivative by the five rates "
+            + " ".join(f"{s:.4f}" for s in sv) + f", largest/smallest {sv[0] / sv[-1]:.1f}")
+        log(f"  {'':>12}  independent marks: {int(np.sum(sv > 1e-6 * sv[0]))} of {N}")
     log()
 
     # Fisher information for J_AM sensitivity
@@ -736,42 +880,56 @@ def run_test_6(gamma=0.05):
     log()
 
     log("Adding XZ cross-dissipation between qubits 1 and 3 (boundary)")
-    log("on top of the mediator bridge.")
+    log("on top of the mediator bridge: the jumps X1 Z3, Y1 Z3, Z1 X3, Z1 Y3,")
+    log("each at the rate epsilon.")
+    log("Sg = -trace(L)/dim is the only centre.")
     log()
 
-    log(f"  {'epsilon':>10}  {'Paired':>8}  {'Err':>10}  {'MI(t=5)':>10}  "
-        f"{'CPsi24':>10}")
-    log(f"  {'-'*55}")
+    jumps = [site_op(a, 1) @ site_op(b, 3)
+             for a, b in ((sx, sz), (sy, sz), (sz, sx), (sz, sy))]
+
+    def leaking(eps, J=1.0, g=gamma):
+        L = build_mediator_system(J, J, J, J, [g] * N)[0]
+        for F in jumps:
+            L = add_lindblad_jump(L, F, eps)
+        return L
+
+    # If the spectrum pairs, the cubes of the offsets from the centre cancel. Their
+    # sum is a cubic form in J, gamma and epsilon, and ten points fix such a form.
+    ten = [(j, g, 3 - j - g) for j in range(4) for g in range(4 - j)]
+    if all(cubes(leaking(e, j, g)) == 12288 * g * e * e for j, g, e in ten):
+        log("With one J on every bond and one gamma on every site the sum of (lambda + Sg)^3")
+        log("over the spectrum is 12288 gamma epsilon^2, in whole numbers. It is zero for a")
+        log("spectrum that pairs, so with gamma > 0 none pairs at any epsilon > 0, however small.")
+    else:
+        log("The sum of (lambda + Sg)^3 is not 12288 gamma epsilon^2.")
+    log()
+    log("Paired: eigenvalues with a partner of their own within the solver's width. At the")
+    log("smallest epsilon some misses are smaller than that. Err: the largest distance from")
+    log("an eigenvalue to the nearest mirror image.")
+    log("MI(A:B) and CPsi_24 from Bell_A|0>M|++>B at t = 5.")
+    log()
+
+    log(f"  {'epsilon':>10}  {'Sg':>8}  {'Paired':>9}  {'Err':>10}  {'Err/eps':>8}  "
+        f"{'MI(t=5)':>8}  {'CPsi24':>8}")
+    log(f"  {'-'*73}")
 
     rho0 = make_initial_state('bell_A_0M_pp_B')
 
     epsilons = np.concatenate([[0], np.logspace(-5, -1, 20)])
 
     for eps in epsilons:
-        gammas = [gamma] * N
-        L, Sg, H = build_mediator_system(gammas=gammas)
-
-        if eps > 0:
-            # Add cross-boundary dissipation between qubits 1 and 3
-            F1 = site_op(sx, 1) @ site_op(sz, 3)
-            F2 = site_op(sy, 1) @ site_op(sz, 3)
-            F3 = site_op(sz, 1) @ site_op(sx, 3)
-            F4 = site_op(sz, 1) @ site_op(sy, 3)
-            L = add_lindblad_jump(L, F1, eps)
-            L = add_lindblad_jump(L, F2, eps)
-            L = add_lindblad_jump(L, F3, eps)
-            L = add_lindblad_jump(L, F4, eps)
-
-        evals = np.linalg.eigvals(L)
-        b_err, b_np, b_Sg = best_palindrome(evals, Sg)
+        L = leaking(eps)
+        b_err, b_np, _ = palindrome_err(np.linalg.eigvals(L), centre(L))
 
         rho_t = evolve_rho(L, rho0, 5.0)
         mi = mutual_info(rho_t, N, [0, 1], [3, 4])
         rho_24 = ptrace_keep(rho_t, N, [1, 3])
         cp24, _, _ = compute_CPsi(rho_24)
 
-        log(f"  {eps:>10.5f}  {b_np:>4}/{d2}  {b_err:>10.2e}  "
-            f"{mi:>10.4f}  {cp24:>10.4f}")
+        per = f"{b_err / eps:>8.4f}" if eps else " " * 8
+        log(f"  {eps:>10.5f}  {centre(L):>8.5f}  {b_np:>4}/{d2}  {b_err:>10.2e}  {per}  "
+            f"{mi:>8.4f}  {cp24:>8.4f}")
 
     log()
 
@@ -781,7 +939,7 @@ def run_test_6(gamma=0.05):
 # ============================================================
 if __name__ == "__main__":
     t0 = time.time()
-    log("The Mediator Bridge: S Was Always the Answer")
+    log("The Mediator Bridge: S Was Always There")
     log(f"Started: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     log(f"N={N}, d={d}, d^2={d2}")
     log()
@@ -829,10 +987,11 @@ if __name__ == "__main__":
     log()
     log("Test 1: Palindrome verification (theorem check)")
     log("Test 2: Cross-pair information flow (CPsi, concurrence, MI, QST)")
-    log("Test 3: Three conditions (coupling asymmetry, mediator noise)")
-    log("Test 4: Standing wave (correlators across bridge)")
-    log("Test 5: Decoder (Fisher info for the bond J_AM)")
-    log("Test 6: Robustness (direct leakage tolerance)")
+    log("Test 3: The two bonds of the mediator, its noise, the same noise on every site,")
+    log("        and each site held")
+    log("Test 4: Correlators across the bridge")
+    log("Test 5: Decoder (the five rates in the spectrum and in the state, J_AM)")
+    log("Test 6: Direct leakage beside the bridge")
     log()
     log(f"Total runtime: {time.time() - t0:.1f}s")
     log("Results: simulations/results/mediator_bridge.txt")

@@ -272,13 +272,12 @@ Two earlier tests, both headed "STANDING WAVE ACROSS THE BRIDGE", looked for
 counter-propagating structure without ever preparing two equal counter-running
 waves. `RunTest3` (`Program.cs:897`, N = 11) starts from `BellPair(0,1,n)` with
 nothing on sites 2 to 10, genuinely one-sided. `run_test_4`
-(`mediator_bridge.py:642`, N = 5) is **not** one-sided: `bell_A_0M_pp_B` is
+(`mediator_bridge.py`, N = 5) is **not** one-sided: `bell_A_0M_pp_B` is
 Bell(0,1) ⊗ |0⟩₂ ⊗ |+⟩₃ ⊗ |+⟩₄, so sites 3 and 4 carry weight from t = 0. It is
 asymmetric and unentangled on the right and spreads across every popcount, which
 makes it a different kind of unfit rather than the same one. Neither prepares a
 mirror-symmetric pair, and `make_initial_state('bell_A_0M_bell_B')`, which
-would, is defined in the same file at line 233 and referenced exactly once, in
-Test 2.
+would, is defined in the same file and not used by that test.
 
 Four preparations run here at N = 11, uniform chain, J = 1, t ≤ 20, RK4 at
 dt = 0.01:

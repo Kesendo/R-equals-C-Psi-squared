@@ -8741,7 +8741,7 @@ public static class OpenArcsRegistry
                 "tracked file holds it), and the mediator bridge was its first working model. " +
                 "hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md maps it onto a transistor with gamma_M as " +
                 "'Knob 1: Decoherence Rate gamma_M (Primary Gate)' and hypotheses/THE_OTHER_SIDE.md " +
-                "section 22 states " +
+                "section 22 concluded in March " +
                 "'The mediator must be quiet for the bridge to be wide.' THE MEASUREMENT, in their own " +
                 "output file, run a week after the task file (the results files are dated 2026-03-21) " +
                 "and never commented on anywhere: " +
@@ -8756,8 +8756,8 @@ public static class OpenArcsRegistry
                 "AT LEVEL 3 THE " +
                 "COUPLING IS THE STRONG KNOB AND THE MEDIATOR NOISE IS THE WEAK ONE, " +
                 "which inverts the transistor mapping the hypothesis is built on. Scope the claim to " +
-                "Level 3: the SAME cited document, three lines above its quiet-mediator sentence " +
-                "(THE_OTHER_SIDE.md Test 3), reports the Level-2 (N=5) gamma_M sweep 0.44 -> 0.12 at " +
+                "Level 3: the SAME cited section, in its Test 3, " +
+                "reports the Level-2 (N=5) gamma_M sweep 0.44 -> 0.12 at " +
                 "gamma_M = 0.5, a strong response; different N and observable, so not a refutation, but " +
                 "committed contrary evidence, and deciding between artefact, observable, and a real " +
                 "level dependence is part of NextStep (1). The March session did " +

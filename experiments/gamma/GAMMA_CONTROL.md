@@ -102,9 +102,9 @@ contradicted it (see the results table below).
 was first written down on 2026-05-31 in a local design spec that never
 became a tracked page, so no committed document carried it until now.
 `hypotheses/THE_OTHER_SIDE.md` §22 measured the one-factor γ_M sweep on the
-N=5 bridge in March (0.44 → 0.12) and concluded "the mediator must be quiet
-for the bridge to be wide", consistent with the controls here and in direct
-contradiction to this page's March conclusion.
+N=5 bridge in March (0.44 → 0.12), consistent with the controls here and in
+direct contradiction to this page's March conclusion; the same step costs more
+on each of the other four sites (its Test 3).
 [Mediator as Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md)
 prescribes the same polarity (reduce γ_M to open the channel). The formula registry's F91 states, for its own
 object (the F71-refined block spectra over the pair-sum profile), that the
