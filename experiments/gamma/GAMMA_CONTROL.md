@@ -324,8 +324,8 @@ preparation above, and not from the fidelity of a transferred state.
 
 1. **Within a shape, minimize Σγ.** Monotone in every family tested, up to
    Σγ = 0.40.
-   Across shapes it is NOT the ranking variable: a concentrated 0.25
-   beats a uniform 0.13.
+   Across shapes it is NOT the ranking variable: 0.25 concentrated on the
+   centre beats a uniform 0.13.
 
 2. **At Σγ = 0.13, concentrate at the centre.** The whole budget there gives
    +46% over uniform, on any other single site +4% to +14%.

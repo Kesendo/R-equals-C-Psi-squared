@@ -1,6 +1,6 @@
 ==========================================================================================
 THE V-EFFECT: What Emerges from Broken Palindromic Symmetry?
-Date: 2026-12-25 15:30:00.450459
+Date: 2026-12-25 16:37:46.737158
 N = 3, gamma = 0.05, Sg = 0.15000000000000002
 ==========================================================================================
 
@@ -272,22 +272,23 @@ SECTION 4: The Bifurcation Point
     No break detected (palindrome holds for all alpha)
 
   XX+XY, second bond about as strong as the light (gamma = 0.05):
-      alpha   Max pair err   Well-paired   Orphaned
-      0.001     1.0000e-07            64/64          0
-      0.005     2.5000e-06            14/64         50
-      0.010     1.0054e-05            14/64         50
-      0.020     4.1631e-05            10/64         54
-      0.024     9.8937e-05            10/64         54
-      0.025     1.6725e-04            10/64         54
-      0.026     1.1445e-04            10/64         54
-      0.040     2.1265e-04            10/64         54
-      0.049     7.2208e-04            10/64         54
-      0.050     3.5355e-03            10/64         54
-      0.051     6.5928e-04            10/64         54
-      0.060     3.6065e-04            10/64         54
-      0.080     6.4205e-04            10/64         54
-    At alpha = gamma modes that only decay meet in pairs, near the rates 2 gamma and 4 gamma, and begin to
-    oscillate; there the error has a sharp peak. A much lower one stands at alpha = gamma/2.
+      alpha   Max pair err   Well-paired   Orphaned  Only decay
+      0.001     1.0000e-07            64/64          0          24
+      0.005     2.5000e-06            14/64         50          24
+      0.010     1.0054e-05            14/64         50          24
+      0.020     4.1631e-05            10/64         54          24
+      0.024     9.8937e-05            10/64         54          24
+      0.025     1.6725e-04            10/64         54          24
+      0.026     1.1445e-04            10/64         54          24
+      0.040     2.1265e-04            10/64         54          24
+      0.049     7.2208e-04            10/64         54          24
+      0.050     3.5355e-03            10/64         54          20
+      0.051     6.5928e-04            10/64         54          16
+      0.060     3.6065e-04            10/64         54          16
+      0.080     6.4205e-04            10/64         54          16
+    Of the 24 modes that only decay below alpha = gamma, 8 meet in pairs there,
+    near the rates 2 gamma and 4 gamma, and begin to oscillate; there the error has a sharp peak.
+    A much lower one stands at alpha = gamma/2.
 
   4b. New pairings at alpha=1 (V-effect test):
 
@@ -399,8 +400,7 @@ SUMMARY
     No other constant pairs its 24 modes that miss by more than 1e-4: the most that one takes is 8, modes with their own conjugates.
 
   SECTION 4: Bifurcation
-    For XX+XY there is no threshold in alpha: the error starts with the second bond. It has a
-    sharp peak where the second bond is as strong as the light.
+    For XX+XY there is no threshold in alpha: the error starts with the second bond.
 
   SECTION 5: Broken vs Unbroken
     One broken and one unbroken combination, on the same two bonds: the broken
@@ -411,5 +411,5 @@ SUMMARY
     The N=2 Choi rank does not tell which spectra pair at N=3: equal ranks stand on both sides.
 
 ==========================================================================================
-COMPLETE -- 2026-12-25 15:30:01.012161
+COMPLETE -- 2026-12-25 16:37:47.351805
 ==========================================================================================

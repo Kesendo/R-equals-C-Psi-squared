@@ -1445,9 +1445,9 @@ which the source document defines in the same section).
 The four-profile alphabet is classified with 100% accuracy in the noiseless
 synthetic sample (2 empirical bits). The 15.45-bit number is conditional on
 linearization, feature selection, power constraint, and Gaussian noise; it is
-not a demonstrated global capacity or arbitrary-profile recovery. GHZ is
-blind to that alphabet (`d_min = 0`); `|+>^N` is the best tested receiver in
-the stated comparison, not a global optimum.
+not a demonstrated global capacity or arbitrary-profile recovery. Read on
+single sites and pairs, GHZ is blind to that alphabet (`d_min = 0`); `|+>^N` is
+the best tested receiver in the stated comparison, not a global optimum.
 
 **Valid for:** N=5 Heisenberg chain, Z-dephasing, |+>^5 initial.
 **Replaces:** assumption that dephasing is unstructured noise;

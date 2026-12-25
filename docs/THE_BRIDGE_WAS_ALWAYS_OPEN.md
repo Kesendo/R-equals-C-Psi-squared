@@ -163,7 +163,7 @@ pairs, taken at six times, tell small changes of the five dephasing rates apart
 Single modes can tell them too, each taken in its own block: neither the bonds
 nor the light change the number of ones on either side of ρ, so L falls into
 blocks, the same ones for every set of rates. On the four-qubit chain tried,
-with equal rates, (|00⟩ + |11⟩)/√2 on the first two qubits and |0⟩ on the others, the
+with every rate at 0.05, (|00⟩ + |11⟩)/√2 on the first two qubits and |0⟩ on the others, the
 start lies in four blocks, which hold 49 modes, and 43 of these stand alone at
 their eigenvalue in their block. How much of the start each of these carries, phase included, answers all
 four rates (condition number 18.5, each mode taken at length 1), for small

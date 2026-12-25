@@ -652,7 +652,14 @@ def run_test_2(N=3):
 
     log()
     log("Antenna components are those Pauli observables that change most")
-    log("when a single site's gamma is perturbed. These are what to measure.")
+    log("when a single site's gamma is perturbed.")
+    zzz = next(a for a, idx in enumerate(all_idx) if pauli_name(idx) == 'Z' * N)
+    parity = [np.real(np.trace(pmats[zzz] @ r)) for r in (rho0, rho_base)]
+    if np.allclose(parity, 1.0, atol=1e-9):
+        top = np.abs(sensitivities[order[:16]])
+        readings = sum(not any(np.allclose(top[i], top[j], atol=1e-7) for j in range(i)) for i in range(len(top)))
+        log(f"{'Z' * N} is 1 at the start and at t = {t_ant:.0f}, so an observable and its product with {'Z' * N} are")
+        log(f"one reading, up to sign: the {len(top)} rows above are {readings} readings.")
     log()
 
     # 3. Oscillation frequency invariance

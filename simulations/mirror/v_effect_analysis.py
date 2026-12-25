@@ -634,13 +634,20 @@ for combo in test_combos:
 
 # Where the second bond is as weak as the light, between the steps of the grid above
 log(f"\n  {test_combos[0]}, second bond about as strong as the light (gamma = {gamma}):")
-log(f"    {'alpha':>7}  {'Max pair err':>13}  {'Well-paired':>12}  {'Orphaned':>9}")
+log(f"    {'alpha':>7}  {'Max pair err':>13}  {'Well-paired':>12}  {'Orphaned':>9}  {'Only decay':>10}")
+only_decay = {}
 for alpha in (0.001, 0.005, 0.01, 0.02, 0.024, 0.025, 0.026, 0.04, 0.049, 0.05, 0.051, 0.06, 0.08):
     H_a = build_H_combo_Nsite_weighted(N3, bonds3, test_combos[0], [1.0, alpha])
-    pe_a, _, n_wp = check_eigenvalue_pairing(np.linalg.eigvals(build_L_vec(H_a, gamma, N3)), Sg3)
-    log(f"    {alpha:>7.3f}  {np.max(pe_a):>13.4e}  {n_wp:>12}/{num3}  {num3 - n_wp:>9}")
-log("    At alpha = gamma modes that only decay meet in pairs, near the rates 2 gamma and 4 gamma, and begin to")
-log("    oscillate; there the error has a sharp peak. A much lower one stands at alpha = gamma/2.")
+    ev_a = np.linalg.eigvals(build_L_vec(H_a, gamma, N3))
+    pe_a, _, n_wp = check_eigenvalue_pairing(ev_a, Sg3)
+    only_decay[alpha] = int(np.sum(np.abs(ev_a.imag) < 1e-6))
+    log(f"    {alpha:>7.3f}  {np.max(pe_a):>13.4e}  {n_wp:>12}/{num3}  {num3 - n_wp:>9}  {only_decay[alpha]:>10}")
+    if alpha == 0.051:     # just past the peak: the modes that have begun to oscillate are the slow ones
+        slow = ev_a[(np.abs(ev_a.imag) > 1e-6) & (np.abs(ev_a.imag) < gamma / 2)]
+        slow_rates = sorted({round(float(-z.real) / gamma, 1) for z in slow})
+log(f"    Of the {only_decay[0.049]} modes that only decay below alpha = gamma, {only_decay[0.049] - only_decay[0.051]} meet in pairs there,")
+log(f"    near the rates {' and '.join(f'{r:g} gamma' for r in slow_rates)}, and begin to oscillate; there the error has a sharp peak.")
+log("    A much lower one stands at alpha = gamma/2.")
 
 # 4b. Check for new pairings at alpha=1
 log(f"\n  4b. New pairings at alpha=1 (V-effect test):")
@@ -854,8 +861,7 @@ log(f"""
     No other constant pairs its {other_constant['XX+XY'][1]} modes that miss by more than 1e-4: the most that one takes is {other_constant['XX+XY'][0]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
 
   SECTION 4: Bifurcation
-    For XX+XY there is no threshold in alpha: the error starts with the second bond. It has a
-    sharp peak where the second bond is as strong as the light.
+    For XX+XY there is no threshold in alpha: the error starts with the second bond.
 
   SECTION 5: Broken vs Unbroken
     One broken and one unbroken combination, on the same two bonds: the broken
