@@ -1,6 +1,6 @@
 ==========================================================================================
 THE V-EFFECT: What Emerges from Broken Palindromic Symmetry?
-Date: 2026-12-25 18:12:50.521868
+Date: 2026-12-25 18:45:26.288878
 N = 3, gamma = 0.05, Sg = 0.15000000000000002
 ==========================================================================================
 
@@ -173,12 +173,11 @@ SECTION 3: New Symmetries After the Break
       ||E||_F = 22.627417
       ||E||_max = 2.000000
       rank(E) = 64 (out of 64)
-      E affects 64/64 dimensions -- the break is widespread
 
   3b. Alternative pairings for XX+XY:
       Standard palindromic sum = -0.3000
-      Pairs with sum near -0.3000: 712/2016
-      Top 5 sum clusters (one bin of the histogram each):
+      Pairs with sum near -0.3000: 712/2016 by the real parts, 120 when the frequencies cancel as well
+      Top 5 sum clusters of the real parts (one bin of the histogram each):
         712 pairs, sums from -0.300214 to -0.299786
         576 pairs, sums from -0.350258 to -0.349893
         384 pairs, sums from -0.250044 to -0.249893
@@ -415,5 +414,5 @@ SUMMARY
     pair at N=3: equal ranks stand on both sides.
 
 ==========================================================================================
-COMPLETE -- 2026-12-25 18:12:51.020610
+COMPLETE -- 2026-12-25 18:45:26.835702
 ==========================================================================================

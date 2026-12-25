@@ -281,7 +281,7 @@ Making γ_M depend on the correlation of sites 1 and 2:
 γ_eff = γ_base × (1 + κ|⟨Z_i Z_j⟩|), tested at κ = 0.1 to 1.0.
 
 All κ values degrade the result, by 3% at κ = 1. The rule can only add noise at the
-mediator, and every unit added there harms. (|⟨Z_i Z_j⟩| is read off the diagonal and is
+mediator, and at these rates every unit added there harms. (|⟨Z_i Z_j⟩| is read off the diagonal and is
 no measure of coherence.) The other sign, which takes noise away, was not run.
 
 ---
@@ -319,8 +319,8 @@ dephasing rates can be read from inside.
 
 ## Design Rules
 
-Rules 1 to 5 are read from the mutual information of the two end pairs at t = 5, rule 6 from the
-same quantity later, all from the preparation above and not from the fidelity of a transferred state.
+Rules 1 to 5 are read from the mutual information of the two end pairs at t = 5, rule 6 from the same
+quantity later, all from the preparation above, with no rate above 0.40, not from the fidelity of a transferred state.
 
 1. **Within a shape, minimize Σγ.** Monotone in every family tested, up to
    Σγ = 0.40.
@@ -332,8 +332,8 @@ same quantity later, all from the preparation above and not from the fidelity of
    The V-shape is a partial form of this rule, worth +6%. Noise on the centre still harms; it harms least
    there.
 
-3. **A rate lowered at the ends pays most, at the centre least.** At matched Σγ removal both
-   chain ends return +36% against the centre's +27%.
+3. **From 0.05 on every site, a rate lowered at the ends pays most, at the centre least.** At matched
+   Σγ removal both chain ends return +36% against the centre's +27%.
 
 4. **AC modulation is no tool of its own.** Fast, it averages out; slow, it counts
    by how much noise falls before the reading, and when.
@@ -341,7 +341,7 @@ same quantity later, all from the preparation above and not from the fidelity of
 5. **No positive feedback.** A mediator whose noise grows with a correlation has more
    noise, and that harms. The other sign was not run.
 
-6. **A change of γ that comes late leaves little in the MI.** γ₂ doubled at t = 5
+6. **The centre's rate doubled late leaves little in the MI.** Doubled at t = 5, it
    imprints at most 0.013 in absolute MI, read every half unit; the channel analysis with
    templates, from another start, is in [γ as Signal](GAMMA_AS_SIGNAL.md).
 

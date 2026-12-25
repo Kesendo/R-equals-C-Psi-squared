@@ -1447,9 +1447,9 @@ read: without noise 2 bits, the size of the alphabet. The 15.45-bit number is co
 linearization, feature selection, power constraint, and Gaussian noise; it is
 not a demonstrated global capacity or arbitrary-profile recovery. Read on
 single sites and pairs, GHZ is blind to that alphabet (`d_min = 0`); of the three
-starts tried, |+>^5, |01010> and GHZ, the first keeps the four farthest apart.
+starts compared at t = 2, |+>^5, |01010> and GHZ, the first keeps the four farthest apart.
 
-**Valid for:** N=5 Heisenberg chain with J = 1, Z-dephasing; the 15.45 bits from
+**Valid for:** N=5 Heisenberg chain with J = 1, Z-dephasing; the 15.45 bits and the five modes from
 |+>^5, every rate near 0.05, readings at t = 0.5 to 3 in steps of 0.5. At another
 point the number is another.
 **Source:** [Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)

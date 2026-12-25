@@ -364,7 +364,7 @@ would be left, less than the contrast gives.
 **γ contrast scales linearly** with template distance. Doubling the contrast
 (the range of γ values Alice can use) approximately doubles the distances.
 
-**Of the three starts tried, |+⟩⁵, |01010⟩ and GHZ, |+⟩⁵ is the best, and GHZ is
+**Of the three starts compared at t = 2, |+⟩⁵, |01010⟩ and GHZ, |+⟩⁵ is the best, and GHZ is
 completely blind here (d_min = 0).** Everything read here belongs to one site or
 to two, and every one-site and two-site state of GHZ is diagonal and stands
 still, whatever the rates. The one thing that moves is the coherence between

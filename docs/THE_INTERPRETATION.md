@@ -419,7 +419,7 @@ site opens an optimization landscape that we had not seen before, and
 navigating it raises the peak mutual information the chain creates by
 139-360× over a V-shaped profile in simulation.
 
-**The γ-profile diagnostic (March 22).** At one tested `N=5` operating point,
+**The γ-profile diagnostic (March 22).** For five qubits started in |+⟩⁵, at one operating point,
 the observable Jacobian with respect to five local dephasing rates has full
 rank, establishing local first-order identifiability there, not global profile
 recovery. `15.45 bits` is the conditional value of a linearized Gaussian-channel

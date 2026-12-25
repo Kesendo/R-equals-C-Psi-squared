@@ -528,30 +528,26 @@ if ref_combo:
     log(f"      ||E||_max = {np.max(np.abs(E)):.6f}")
     E_rank = int(np.sum(np.linalg.svd(E, compute_uv=False) > 1e-10))
     log(f"      rank(E) = {E_rank} (out of {num3})")
-    log(f"      E affects {E_rank}/{num3} dimensions -- the break is {'localized' if E_rank < num3 // 2 else 'widespread'}")
 
     # 3b. Check for alternative pairing constants
     log(f"\n  3b. Alternative pairings for {ref_combo}:")
     evals = d['evals']
     # For each pair of eigenvalues, compute sum
-    sums_real = []
-    for i in range(num3):
-        for j in range(i + 1, num3):
-            s = evals[i] + evals[j]
-            sums_real.append(np.real(s))
+    sums = np.array([evals[i] + evals[j] for i in range(num3) for j in range(i + 1, num3)])
 
-    # Find clusters: histogram the sums
-    sums_arr = np.array(sums_real)
+    # Find clusters: histogram the real parts of the sums
+    sums_arr = sums.real
     target_sum = -2 * Sg3  # standard palindromic sum
     near_target = np.sum(np.abs(sums_arr - target_sum) < 0.01)
+    near_whole = np.sum(np.abs(sums - target_sum) < 0.01)
     log(f"      Standard palindromic sum = {target_sum:.4f}")
-    log(f"      Pairs with sum near {target_sum:.4f}: {near_target}/{len(sums_arr)}")
+    log(f"      Pairs with sum near {target_sum:.4f}: {near_target}/{len(sums_arr)} by the real parts, {near_whole} when the frequencies cancel as well")
 
     # Find other common sums
     bins = np.linspace(np.min(sums_arr) - 0.05, np.max(sums_arr) + 0.05, 100)
     hist, bin_edges = np.histogram(sums_arr, bins=bins)
     top_bins = np.argsort(hist)[-5:]
-    log(f"      Top 5 sum clusters (one bin of the histogram each):")
+    log(f"      Top 5 sum clusters of the real parts (one bin of the histogram each):")
     for b in sorted(top_bins, key=lambda x: -hist[x]):
         inside = sums_arr[(sums_arr >= bin_edges[b]) & (sums_arr <= bin_edges[b + 1])]
         log(f"        {hist[b]} pairs, sums from {inside.min():+.6f} to {inside.max():+.6f}")

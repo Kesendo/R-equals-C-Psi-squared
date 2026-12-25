@@ -8,7 +8,7 @@ Test 3: Palindromic decoder (do the amplitudes of the modes read the rates?
         changes; an eigensolver not told the blocks mixes modes that share an
         eigenvalue, and those do not; observables do, see channel_capacity.py)
 Test 4: Optimal receiver state
-Test 2: Transient signatures (time-resolved antenna components)
+Test 2: Transient signatures (distances of the states over time, antenna components at t = 10)
 Test 5: Real IBM hardware T2* as signal
 
 Script: simulations/reading_the_30_percent.py
@@ -904,8 +904,8 @@ if __name__ == "__main__":
     log("  The best receiver maximizes distinguishability at finite time.")
     log()
     log("Test 2: Transient Signatures")
-    log("  The profiles are told apart while the state still moves; at t = 200 the")
-    log("  states they lead to agree to six decimals.")
+    log("  From |0> and a Bell pair on the other two sites, the profiles are told apart")
+    log("  while the state still moves; at t = 200 the states they lead to agree to six decimals.")
     log(f"  The oscillation frequencies above 0.01, each profile's sorted, lie at most {freq_shift:.4f}")
     log("  from the uniform profile's, place by place. Below 0.01, modes that stand still at")
     log(f"  equal rates turn at up to {max(max(v, default=0.0) for v in slow_modes.values()):.4f}.")
