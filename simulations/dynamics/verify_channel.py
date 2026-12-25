@@ -10,8 +10,8 @@ GPT-5.4 claims for 3-qubit star, J_SA=1.0, J_SB=2.0, gamma=0.05:
 All four hold, and so do its tables over gamma (0.001 to 0.200) and over
 J_SB (1.0 to 3.0): the Holevo quantity and the coherent information to the
 three decimals given, the fidelity to within 0.004. Tests 4 and 5 recompute
-every row at the time it names, and then print the best of the 60 times tried
-here.
+every row at the time it names, stop if one of them is further off than that,
+and then print the best of the 60 times tried here.
 
 The coherent information of the channel A->B for the completely mixed input
 is S(B) - S(RB). R is a reference: a qubit that stays behind, does not
@@ -139,6 +139,13 @@ def row_at(J_SB, g, t):
     chi = von_neumann_entropy((zero + one)/2) - (von_neumann_entropy(zero) + von_neumann_entropy(one))/2
     return np.mean([fidelity_pure(psi, rho) for psi, rho in out]), chi, coherent_information(eLt)[2]
 
+def same_row(given, J_SB, g, t):
+    """The row recomputed; it must be the given one, the fidelity to within 0.004 and the two others in every digit given."""
+    found = [float(f"{x:.3f}") for x in row_at(J_SB, g, t)]
+    if abs(found[0] - given[0]) > 0.0041 or found[1:] != list(given[1:]):
+        raise RuntimeError(f"J_SB = {J_SB}, gamma = {g}, t = {t}: {found}, not {given}")
+    return found
+
 # A channel that passes the qubit on whole carries one qubit, one that lets nothing of it through carries none.
 swap_AB = np.zeros((8, 8))
 for s in range(2):
@@ -195,7 +202,7 @@ for _ in range(n_samples):
     psi = np.array([np.cos(theta/2), np.exp(1j*phi)*np.sin(theta/2)])
     random_states.append(psi)
 
-# Also the 6 cardinal states for quick check
+# And the 6 cardinal states: the average of a fidelity over them is the average over all pure states, exactly
 cardinal_states = {
     '|0>': up, '|1>': dn,
     '|+>': plus, '|->': minus,
@@ -243,8 +250,8 @@ for t in times:
         f_random.append(f)
     f_avg_rand = np.mean(f_random)
     
-    if f_avg_rand > best_f:
-        best_f = f_avg_rand
+    if f_avg_card > best_f:
+        best_f = f_avg_card
         best_t = t
     
     # Print every 5th point
@@ -254,14 +261,14 @@ for t in times:
     
     fidelities_avg.append((t, f_avg_rand, f_avg_card))
 
-print(f"\n  BEST: F_avg = {best_f:.4f} at t = {best_t:.2f}")
+print(f"\n  BEST of the 60 times, over the cardinal states: F_avg = {best_f:.4f} at t = {best_t:.2f}")
 print(f"  GPT:  F_avg = 0.884 at t = 1.30")
 print(f"  Classical limit: F = 2/3 = 0.6667")
 
 # Find window where F > 2/3
-above = [(t, f) for t, f, _ in fidelities_avg if f > 2/3]
+above = [(t, f) for t, _, f in fidelities_avg if f > 2/3]
 if above:
-    print(f"  F > 2/3 window: t in [{above[0][0]:.2f}, {above[-1][0]:.2f}]")
+    print(f"  F > 2/3 at the times from {above[0][0]:.2f} to {above[-1][0]:.2f}")
     print(f"  GPT claims:     t in [0.60, 1.65]")
 
 # ================================================================
@@ -348,8 +355,9 @@ print("  0.050  0.884   0.529    0.185")
 print("  0.100  0.841   0.458   -0.040")
 print("  0.200  0.771   0.363   -0.335")
 print("The same rows recomputed, all at t = 1.30:")
-for g in [0.001, 0.010, 0.050, 0.100, 0.200]:
-    print("  {:.3f}  {:.3f}   {:.3f}   {:>6.3f}".format(g, *row_at(2.0, g, 1.30)))
+for g, *given in [(0.001, 0.933, 0.625, 0.516), (0.010, 0.923, 0.605, 0.438), (0.050, 0.884, 0.529, 0.185),
+                  (0.100, 0.841, 0.458, -0.040), (0.200, 0.771, 0.363, -0.335)]:
+    print("  {:.3f}  {:.3f}   {:.3f}   {:>6.3f}".format(g, *same_row(given, 2.0, g, 1.30)))
 
 print(f"\nOur results:")
 print(f"{'gamma':>8} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")
@@ -419,8 +427,9 @@ print("  1.5    0.861   0.499    0.109   1.60")
 print("  2.0    0.884   0.529    0.185   1.30")
 print("  3.0    0.830   0.394    0.015   0.95")
 print("The same rows recomputed, each at its t_opt:")
-for jsb, t in [(1.0, 1.15), (1.5, 1.60), (2.0, 1.30), (3.0, 0.95)]:
-    print("  {:.1f}    {:.3f}   {:.3f}   {:>6.3f}   {:.2f}".format(jsb, *row_at(jsb, 0.05, t), t))
+for jsb, *given, t in [(1.0, 0.850, 0.471, 0.088, 1.15), (1.5, 0.861, 0.499, 0.109, 1.60),
+                       (2.0, 0.884, 0.529, 0.185, 1.30), (3.0, 0.830, 0.394, 0.015, 0.95)]:
+    print("  {:.1f}    {:.3f}   {:.3f}   {:>6.3f}   {:.2f}".format(jsb, *same_row(given, jsb, 0.05, t), t))
 
 print(f"\nOur results:")
 print(f"{'J_SB':>6} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")

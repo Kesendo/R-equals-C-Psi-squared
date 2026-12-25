@@ -1,5 +1,5 @@
 Reading the 30%: Decoding the Noise as Information
-Started: 2026-12-25 10:25:24
+Started: 2026-12-25 12:49:17
 
 ======================================================================
 TEST 1: STEADY STATE SIGNATURES (N=3)
@@ -103,7 +103,7 @@ The 28 that stand alone in the whole spectrum lie in the block (2, 2)
   Within 10% from the lone modes: 1, 2, 3 of 3
   Within 10% from the block modes: 1, 2, 3 of 3
 
-[Test 3 completed in 73.5s]
+[Test 3 completed in 59.0s]
 
 ======================================================================
 TEST 4: OPTIMAL RECEIVER STATE (N=3)
@@ -120,9 +120,9 @@ Distinguishability ||rho_ref(t) - rho_pert(t)|| for each initial state:
          |+++>        5.50    0.021259  0.010398  0.021218  0.018758
          |010>        7.00    0.020061  0.007742  0.019147  0.018765
 
-Best receiver state: |+++> (max dist = 0.021259 at t = 5.50)
+Largest of these six, for the change on site 2: |+++> (max dist = 0.021259 at t = 5.50)
 
---- Fisher information at t = 5 ---
+--- Fisher information of the populations about gamma_2, at t = 5 ---
 
          State    F(gamma_2)   Sensitivity
 ------------------------------------------
@@ -133,7 +133,7 @@ Best receiver state: |+++> (max dist = 0.021259 at t = 5.50)
          |+++>        0.3936        2.1927
          |010>        2.6265        1.9679
 
-[Test 4 completed in 1.8s]
+[Test 4 completed in 1.1s]
 
 ======================================================================
 TEST 2: TRANSIENT SIGNATURES (N=3)
@@ -259,7 +259,8 @@ Test 1: Steady State
 Test 3: Palindromic Decoder
   At equal rates 228 of the 256 modes share an eigenvalue. Their amplitudes
   jump under a small change of a rate, and renumbering the basis states
-  changes them by up to 1.6: they belong to the split the solver picked.
+  changes them by up to 1.6: which of several equal modes is read, and how
+  they are split, is the solver's choice.
   Taken block by block, 43 of the 49 modes in the start's blocks stand alone. Read with their
   phase they answer all 4 rates (condition number 18.5, each mode at length 1), for small
   changes; so do the 28 that stand alone in the whole spectrum (41.2). Of the 3 test
@@ -281,5 +282,5 @@ Test 5: IBM Hardware
   The spectra pair at these T2* values, as in this model they do at any set of rates.
   The T2* of both qubits rose between two dates six days apart.
 
-Total runtime: 75.4s
+Total runtime: 60.2s
 Results: simulations/results/reading_the_30_percent.txt

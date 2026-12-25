@@ -196,7 +196,7 @@ doubles at t=10), slow sinusoidal drift, γ₂ = 0.05 + 0.03·sin(2πt/15).
   takes back the noise it had added.
 
 **Interpretation:** A change of γ in time shows in the purity of the qubit it
-falls on.
+falls on, the only purity read here.
 
 ---
 
@@ -354,12 +354,11 @@ baseline 0.059 (10 features at t = 2), it is 8.7×.
 
 ### What works and why
 
-**Reading more often is the biggest single lever (3.1×).** Different γ profiles
-produce different *trajectories*, not just different endpoints, and 6 time points
-give 60 numbers instead of 10. Each of them carries the same σ as before, and that is
-bought: a run is read once, so six times ask for six sets of runs. With the same number
+**Six times instead of one move the symbols 3.1× further apart, and most of that is
+bought.** 6 time points give 60 numbers instead of 10, each with the same σ as before,
+and a run is read once, so six times ask for six sets of runs. With the same number
 of runs in all, each reading would be √6 times as noisy, and of the 3.1 only about 1.25
-would be left.
+would be left, less than the contrast gives.
 
 **γ contrast scales linearly** with template distance. Doubling the contrast
 (the range of γ values Alice can use) approximately doubles the distances.
@@ -565,8 +564,8 @@ The key prior results that this analysis builds on:
   through N=8 in the reported suite (87,376 eigenvalues, zero exceptions).
   ([docs/proofs/MIRROR_SYMMETRY_PROOF.md](../../docs/proofs/MIRROR_SYMMETRY_PROOF.md))
 
-- **Reading the 30%:** The steady state keeps nothing of the γ profile, so the
-  profile has to be read while the state still moves. Observables read it, and
+- **Reading the 30%:** With light on every site the steady state keeps nothing of the
+  γ profile, so the profile has to be read while the state still moves. Observables read it, and
   so do the modes, taken block by block.
   ([simulations/reading_the_30_percent.py](../../simulations/reading_the_30_percent.py))
 

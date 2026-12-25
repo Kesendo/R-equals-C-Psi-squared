@@ -34,10 +34,10 @@ Time sweep with 1000 random states + 6 cardinal states...
   2.75       0.5474       0.5368   1.0000   0.1325   0.5220
   2.90       0.5468       0.5359   1.0000   0.1663   0.5123
 
-  BEST: F_avg = 0.8876 at t = 1.33
+  BEST of the 60 times, over the cardinal states: F_avg = 0.8852 at t = 1.33
   GPT:  F_avg = 0.884 at t = 1.30
   Classical limit: F = 2/3 = 0.6667
-  F > 2/3 window: t in [0.59, 1.67]
+  F > 2/3 at the times from 0.59 to 1.67
   GPT claims:     t in [0.60, 1.65]
 
 ================================================================================

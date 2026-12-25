@@ -225,8 +225,10 @@ def best_ratio(light, t_end=4.0, step=0.01):
         F = three(on_waiting(arrivals(generator(3, bonds, light), 3, 2, t_end, step), 3, 1))
         t, f = peak(F.max(1), step, still_rising=True)
         return f, ratio, strong, t, THREE[F[round(t / step)].argmax()]
-    coarse = max(height(r, s) for r in np.arange(20, 61) / 20 for s in ("sender", "receiver"))
-    return max(height(r, coarse[2]) for r in np.arange(round(100 * coarse[1]) - 5, round(100 * coarse[1]) + 6) / 100 if r >= 1)
+    ends = ("sender", "receiver")
+    coarse = max(height(r, s) for r in np.arange(20, 61) / 20 for s in ends)
+    near = np.arange(round(100 * coarse[1]) - 5, round(100 * coarse[1]) + 6) / 100
+    return max(height(r, s) for r in near if r >= 1 for s in ends)
 
 
 def entropy(rho):

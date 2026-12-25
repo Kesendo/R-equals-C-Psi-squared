@@ -645,6 +645,19 @@ log("    oscillate; there the error has a sharp peak. A much lower one stands at
 # 4b. Check for new pairings at alpha=1
 log(f"\n  4b. New pairings at alpha=1 (V-effect test):")
 
+
+def paired_about(modes, c, tol=1e-6):
+    """Disjoint pairs of modes whose sum is c. Equal modes are many, but each serves one pair."""
+    left, found = list(modes), []
+    while len(left) > 1:
+        e = left.pop()
+        k = int(np.argmin(np.abs(np.array(left) + e - c)))
+        if abs(left[k] + e - c) < tol:
+            found.append((e, left.pop(k)))
+    return found
+
+
+other_constant = {}
 for combo in test_combos[:2]:
     d = combo_data[combo]
     evals = d['evals']
@@ -658,31 +671,19 @@ for combo in test_combos[:2]:
     orphan_evals = evals[orphan_mask]
     log(f"\n    {combo}: {len(orphan_evals)} eigenvalues without a partner within 1e-4")
 
-    # Do orphans pair among themselves?
+    # Do orphans pair among themselves, about another constant? It would have to be the sum of two of them: each is tried
     n_orph = len(orphan_evals)
-    best_pairs = []
-    for i in range(n_orph):
-        for j in range(i + 1, n_orph):
-            s = orphan_evals[i] + orphan_evals[j]
-            best_pairs.append((np.real(s), np.imag(s), i, j))
-
-    # Find the most common sum
-    sums_r = np.array([p[0] for p in best_pairs])
-    if len(sums_r) > 0:
-        # Cluster sums
-        bins = np.linspace(np.min(sums_r) - 0.02, np.max(sums_r) + 0.02, 40)
-        hist, edges = np.histogram(sums_r, bins=bins)
-        top_idx = np.argmax(hist)
-        inside = sums_r[(sums_r >= edges[top_idx]) & (sums_r <= edges[top_idx + 1])]
-        top_sum = np.mean(inside)
-        log(f"    Fullest bin of orphan pair sums: {hist[top_idx]} pairs, from {inside.min():.6f} to {inside.max():.6f}")
-        log(f"    Standard palindromic sum: {-2*Sg3:.4f}")
-        if abs(top_sum - (-2 * Sg3)) > 0.05:
-            log(f"    ** NEW PAIRING CONSTANT: orphans pair at sum = {top_sum:.4f}, not {-2*Sg3:.4f} **")
-            log(f"    ** V-EFFECT DETECTED: one symmetry has split into (at least) two **")
-        else:
-            log(f"    No other pairing constant. That the sums gather here is no sign of a pairing: over all pairs")
-            log(f"    of modes the mean sum is {np.mean(np.add.outer(evals, evals).real):.4f}, the trace sees to it for every H.")
+    sums = np.unique(np.round([orphan_evals[i] + orphan_evals[j] for i in range(n_orph) for j in range(i + 1, n_orph)], 6))
+    paired = [paired_about(orphan_evals, c) for c in sums]
+    most = max(len(p) for p in paired)
+    best = [k for k, p in enumerate(paired) if len(p) == most]
+    trivial = all(abs(a - b.conjugate()) < 1e-6 for k in best for a, b in paired[k])
+    other_constant[combo] = (2 * most, n_orph, trivial)
+    log(f"    Standard palindromic sum: {-2*Sg3:.4f}. Sums of two of the {n_orph}, each tried as another constant: {len(sums)}")
+    log(f"    The most that one of them pairs: {2 * most} of the {n_orph}, at " + " and at ".join(f"{sums[k].real:.4f}" for k in best)
+        + (", each mode with its own complex conjugate" if trivial else ""))
+    if trivial:
+        log(f"    Two conjugate modes always add up to twice their real part, so that is no other mirror.")
 
 
 # ################################################################
@@ -850,7 +851,7 @@ log(f"""
 
   SECTION 3: New Symmetries
     The palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
-    The orphans of XX+XY show no other pairing constant.
+    No other constant pairs the orphans of XX+XY: the most that one takes is {other_constant['XX+XY'][0]} of {other_constant['XX+XY'][1]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
 
   SECTION 4: Bifurcation
     No threshold in alpha: the error starts with the second bond. For XX+XY it has a sharp peak

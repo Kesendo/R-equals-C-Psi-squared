@@ -1,6 +1,6 @@
 ==========================================================================================
 THE V-EFFECT: What Emerges from Broken Palindromic Symmetry?
-Date: 2026-12-25 03:08:50.469616
+Date: 2026-12-25 12:49:16.025983
 N = 3, gamma = 0.05, Sg = 0.15000000000000002
 ==========================================================================================
 
@@ -292,10 +292,9 @@ SECTION 4: The Bifurcation Point
   4b. New pairings at alpha=1 (V-effect test):
 
     XX+XY: 24 eigenvalues without a partner within 1e-4
-    Fullest bin of orphan pair sums: 86 pairs, from -0.300214 to -0.299786
-    Standard palindromic sum: -0.3000
-    No other pairing constant. That the sums gather here is no sign of a pairing: over all pairs
-    of modes the mean sum is -0.3000, the trace sees to it for every H.
+    Standard palindromic sum: -0.3000. Sums of two of the 24, each tried as another constant: 76
+    The most that one of them pairs: 8 of the 24, at -0.4000 and at -0.2000, each mode with its own complex conjugate
+    Two conjugate modes always add up to twice their real part, so that is no other mirror.
     XX+XZ: no orphans, palindrome intact.
 
 ==========================================================================================
@@ -397,7 +396,7 @@ SUMMARY
 
   SECTION 3: New Symmetries
     The palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
-    The orphans of XX+XY show no other pairing constant.
+    No other constant pairs the orphans of XX+XY: the most that one takes is 8 of 24, modes with their own conjugates.
 
   SECTION 4: Bifurcation
     No threshold in alpha: the error starts with the second bond. For XX+XY it has a sharp peak
@@ -412,5 +411,5 @@ SUMMARY
     The N=2 Choi rank does not tell which spectra pair at N=3: on both sides stand the ranks 10, 16.
 
 ==========================================================================================
-COMPLETE -- 2026-12-25 03:08:51.013505
+COMPLETE -- 2026-12-25 12:49:16.636425
 ==========================================================================================

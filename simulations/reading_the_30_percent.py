@@ -411,6 +411,7 @@ def run_test_3(N=4):
     for name, counts in within.items():
         log(f"  Within 10% from the {name}: {', '.join(str(c) for c in counts)} of {len(test_profiles)}")
     log()
+    assert settles['lone modes'] and settles['block modes'], "a reading with its phase does not settle, or answers nothing"
     return {'alone': len(lone), 'sharing': d2 - len(lone), 'moved': moved, 'settles': settles, 'sites': N,
             'reached': reached, 'fed_alone': fed_alone, 'blocks': len(parts),
             'condition': condition, 'within': within, 'profiles': len(test_profiles)}
@@ -510,12 +511,12 @@ def run_test_4(N=3):
             best_time = t_max
 
     log()
-    log(f"Best receiver state: {best_state} (max dist = {best_max_dist:.6f} "
+    log(f"Largest of these six, for the change on site 2: {best_state} (max dist = {best_max_dist:.6f} "
         f"at t = {best_time:.2f})")
     log()
 
     # Fisher information for each state at optimal time
-    log("--- Fisher information at t = 5 ---")
+    log("--- Fisher information of the populations about gamma_2, at t = 5 ---")
     log()
 
     dg = 1e-5
@@ -661,6 +662,7 @@ def run_test_2(N=3):
         found[name] = sorted(set(round(float(abs(f)), 4) for f in evals.imag if abs(f) > 0.01))
         log(f"  {name}: {len(found[name])} distinct frequencies: {found[name][:6]}")
 
+    assert all(len(f) == len(found['uniform']) for f in found.values()), "the profiles differ in the number of frequencies"
     shift = max(abs(a - b) for f in found.values() for a, b in zip(f, found['uniform']))
     log(f"Largest shift against the uniform profile: {shift:.4f}")
     log()
@@ -865,7 +867,8 @@ if __name__ == "__main__":
     log("Test 3: Palindromic Decoder")
     log(f"  At equal rates {decoder['sharing']} of the {decoder['alone'] + decoder['sharing']} modes share an eigenvalue. Their amplitudes")
     log(f"  {'settle' if decoder['settles']['sharing, by size'] else 'jump'} under a small change of a rate, and renumbering the basis states")
-    log(f"  changes them by up to {decoder['moved']:.1f}: they belong to the split the solver picked.")
+    log(f"  changes them by up to {decoder['moved']:.1f}: which of several equal modes is read, and how")
+    log("  they are split, is the solver's choice.")
     log(f"  Taken block by block, {decoder['fed_alone']} of the {decoder['reached']} modes in the start's blocks stand alone. Read with their")
     log(f"  phase they answer all {decoder['sites']} rates (condition number {decoder['condition']['block modes']:.1f}, each mode at length 1), for small")
     log(f"  changes; so do the {decoder['alone']} that stand alone in the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test")

@@ -33,8 +33,8 @@ Dynamical decoupling, put in as a rate ten times lower on one site, pays most at
 two ends and least at the centre, at the same reading. A fast modulation of the
 gate averages out, a slow one counts by what falls before the reading, and feedback that
 raises the mediator's noise harms. The March "time-resolved decoder"
-loses its resolution figure to its missing control, run here: a doubled
-γ₂ imprints at most 0.013 in absolute MI at any lag read (every half unit),
+loses its resolution figure to its missing control, run here: γ₂ doubled
+at t = 5 imprints at most 0.013 in absolute MI at any lag read (every half unit),
 systematic but small, and the readable form of that fact is the full channel analysis
 ([γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate, for rate
 changes of 0.02 per site at 1% readout noise, and, with ten observables and no
@@ -60,8 +60,8 @@ the state keeps more of the correlation it began with.
 of 0.05, this page's own baseline, it lies between γ_M = 5 and 20, more than ten times anything
 swept here; at a background of 0.2, γ_M = 0.5 already helps by 0.024 %. For another
 state, or read at one time, it can sit elsewhere. No number above changes; the
-sign of the mediator's own noise is a fact about the prepared state, the rate and the
-reading, not about the seat.
+sign of the mediator's own noise depends on the prepared state, the rate and the
+reading.
 
 ---
 
@@ -237,8 +237,8 @@ At matched one-site removal, read at t = 5, the gain falls from the ends toward 
 centre. The two ends are within 0.1% of each other, and the small left-right asymmetry
 at sites 1 and 3 is the initial state's Bell-pair-versus-|+⟩|+⟩ imbalance. The March
 "receiver first" reading came from never measuring the sender side. That the centre
-pays least here and is the cheapest seat to LEAVE a unit on is one fact. The order of
-the seats belongs to this preparation and this reading time.
+pays least here and is the cheapest seat to LEAVE a unit on is one fact. All of this is from
+one preparation, read at one time.
 
 ### Hardware translation (IBM Torino)
 
@@ -341,10 +341,9 @@ preparation above, and not from the fidelity of a transferred state.
 5. **No positive feedback.** A mediator whose noise grows with a correlation has more
    noise, and that harms. The other sign was not run.
 
-6. **Single-trajectory γ monitoring is weak.** A doubled γ₂ imprints at
-   most 0.013 in absolute MI at any lag read; for channel estimation use the
-   template-matching channel analysis of
-   [γ as Signal](GAMMA_AS_SIGNAL.md), not a single-trajectory decay read.
+6. **To read γ, use many observables, not one MI trajectory.** γ₂ doubled at t = 5
+   imprints at most 0.013 in absolute MI at any lag read; the channel analysis with
+   templates is in [γ as Signal](GAMMA_AS_SIGNAL.md).
 
 ### A naming caution
 
