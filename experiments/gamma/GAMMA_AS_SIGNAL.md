@@ -511,9 +511,9 @@ perturbations at any other site. The SVD analysis verifies this (5 non-zero
 singular values for 5 sites, condition number 14.8). The full rank itself is not
 *caused* by the palindrome. The discriminating probe
 ([gamma_channel_rank_probe.py](../../simulations/gamma/gamma_channel_rank_probe.py))
-breaks the palindrome with a spectator amplitude-damping channel
-(palindrome residual ~1e-1 instead of ~1e-14). With ten observables at six
-times its γ-Jacobian stays full rank at nearly the same conditioning, 17
+breaks the palindrome with amplitude damping at 0.05 on every site, beside the light
+(palindrome residual ~1e-1 instead of ~1e-14). With the ten observables of the Alice-Bob test at
+t = 0.5 to 3 in steps of 0.5 its γ-Jacobian stays full rank at nearly the same conditioning, 17
 against 18 with the palindrome whole.
 
 Single modes can read the rates too, each taken in its own block, but it depends on

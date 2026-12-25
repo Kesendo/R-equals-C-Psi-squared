@@ -372,7 +372,7 @@ def run_test_3(N=4):
         settles[name], condition[name] = (np.max(svs, 0) < 2 * np.min(svs, 0)).all(), sv[0] / sv[-1]
         if settles[name]:
             log(f"  They settle: the reading has a derivative, condition number {condition[name]:.1f}")
-            log("  (read along the same modes at equal rates, those at length 1).")
+            log("  (read along the same modes at equal rates, by their left eigenvectors, those modes at length 1).")
         elif svs[-1][0] < 2 * svs[0][0]:
             log("  NOT ALL OF THEM SETTLE: one is zero, or these steps are too coarse for it.")
         else:
@@ -893,7 +893,8 @@ if __name__ == "__main__":
     log("  changes them: which of several equal modes is read, and how they are split, is")
     log("  the solver's choice.")
     log(f"  Taken block by block, {decoder['fed_alone']} of the {decoder['reached']} modes in the start's blocks stand alone. Read with their")
-    log(f"  phase, along the same modes at equal rates, those at length 1, they answer all {decoder['sites']} rates")
+    log("  phase, by the left eigenvectors of the same modes at equal rates, those modes at")
+    log(f"  length 1, they answer all {decoder['sites']} rates")
     log(f"  (condition number {decoder['condition']['block modes']:.1f}), for small changes; so do the {decoder['alone']} that stand alone in")
     log(f"  the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test profiles, taken whole, at a tenth and at a")
     log("  hundredth, the block modes")

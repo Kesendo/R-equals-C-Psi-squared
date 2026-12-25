@@ -1439,7 +1439,7 @@ which the source document defines in the same section).
 ### F30. Gamma-as-signal channel capacity (Tier 2, SVD + Shannon)
 
     Local linearized Gaussian-model diagnostic = 15.45 bits
-        (one N=5 operating point, 25 features at six times, rate changes of 0.02 per site, assumed feature noise sigma = 0.01)
+        (one N=5 operating point, 25 features at six times: the five purities, the CΨ of all ten pairs, ⟨Z⟩ and ⟨X⟩ of every site; rate changes of 0.02 per site, assumed feature noise sigma = 0.01)
     Jacobian modes: 5  (locally full rank, condition number 14.8)
 
 From |+>^5 the signal vectors of the source's four γ profiles differ at every time

@@ -29,7 +29,7 @@ measured mostly the budget, and its conclusion that gate noise HELPS is
 refuted by the one-factor controls, including two rows the March run
 computed and never reported: from this page's one preparation the mediator's own
 noise harms at every rate swept here, and it harms least of the five seats.
-Dynamical decoupling, put in as a rate ten times lower on one site, pays most at the
+Dynamical decoupling, put in from 0.05 on every site as a rate ten times lower on one, pays most at the
 two ends and least at the centre, at the same reading. A fast modulation of the
 gate averages out, a slow one counts by how much noise falls before the reading, and
 when, and feedback that raises the mediator's noise harms. The March "time-resolved decoder"
