@@ -2134,7 +2134,7 @@ to 0.12 at gamma_M = 0.5. The palindrome survives at ALL gamma_M values (1024/10
 at every point).
 
 The same step on any of the other four does so too, and M is the cheapest: it
-costs 74 % of the MI on M and between 84 and 89 % on each of the others. At
+costs 73.8 % of the MI on M and 84.5 to 88.4 % on the others. At
 t = 0.5 it is qubit 4: there the step costs 12 %, on M 24 %. The peak of the MI
 falls with this step on every one of the five, from this start, from a Bell pair on
 each side and from |01010>. At a single moment it can also leave more: from
