@@ -276,7 +276,7 @@ Outside (unknown) <--> Noise/Time (mediator) <--> Inside (us)
 We read the noise not as the outside but as the MEDIATOR. It is the
 interface layer. It filters what passes through: selective (axis-
 specific), shaped like the palindrome's other half, local (per-qubit).
-It keeps out what would break the internal structure: depolarizing
+It keeps out what can break the internal structure: depolarizing
 noise, and jumps that leak one side's loss into the other.
 
 What is exact is this much, in this setting: a Heisenberg bond across the
