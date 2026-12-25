@@ -7375,7 +7375,7 @@ public static class OpenArcsRegistry
                 "spectrum is palindromic about -Sum(g_down+g_up)/2 for the Hamiltonians it names, derived at every N for an H " +
                 "commuting with X^N and Y^N); the operational light " +
                 "content was always sender-side " +
-                "(GAMMA_AS_SIGNAL's Alice SETS the rates, 15.5 bits as a local estimate; the " +
+                "(GAMMA_AS_SIGNAL's Alice SETS the rates, 15.45 bits as a local estimate; the " +
                 "relay protocol; 'Alice designs antennas, not signals', " +
                 "CMRR_BREAK_NONUNIFORM_GAMMA:124), Alice and Bob being protocol roles, not ontological " +
                 "eyes. WHAT " +

@@ -3,7 +3,7 @@
 <!-- Keywords: R=CPsi2 interpretation what survives what fell, palindromic
 mirror proof universality time reversal, standing wave c+ c- supermodes,
 qubit d2-2d=0 foundation, V-Effect complexity emergence, KMS not detailed
-balance, IBM hardware validation 1.9 percent, gamma as signal 15.5 bits,
+balance, IBM hardware validation 1.9 percent, gamma as signal 15.45 bits,
 fallen gravity FTL consciousness claims, R=CPsi2 interpretation -->
 
 **Status:** Mixed (Tier 1 proven results through Tier 5 philosophical)
@@ -422,7 +422,7 @@ navigating it raises the peak mutual information the chain creates by
 **The γ-profile diagnostic (March 22).** At one tested `N=5` operating point,
 the observable Jacobian with respect to five local dephasing rates has full
 rank, establishing local first-order identifiability there, not global profile
-recovery. `15.5 bits` is the conditional value of a linearized Gaussian-channel
+recovery. `15.45 bits` is the conditional value of a linearized Gaussian-channel
 model, for rate changes of 0.02 per site and an assumed 1% feature-noise scale. The directly tested noiseless
 classification alphabet has four profiles and 100% accuracy in that finite
 sample. The rank also survives a palindrome-breaking control, so the

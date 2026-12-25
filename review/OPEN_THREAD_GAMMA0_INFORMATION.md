@@ -12,7 +12,7 @@
 ## The question
 
 If γ₀ is a framework constant (one value, always on, like c; whether also the same rate on every site is open in PRIMORDIAL_GAMMA_CONSTANT),
-and γ is an information channel ([GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate),
+and γ is an information channel ([GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.45 bits as a local estimate),
 does that mean information flows constantly?
 
 ## Thirteen puzzle pieces already in the repo
@@ -35,7 +35,7 @@ The pieces cluster around five physical roles:
 2. **[GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md)** (experiments/, Tier 2):
    A specified spatial dephasing profile is recoverable from the simulated response.
    Alice encodes in the γ profile, Bob decodes from quantum observables.
-   15.5 bits capacity at 1 % noise, 5 independent SVD channels, full rank.
+   15.45 bits capacity at 1 % noise, 5 independent SVD channels, full rank.
    The response rank survives palindrome breaking, so the palindrome is a
    labeling frame rather than the cause of this channel. ([F30](../docs/ANALYTICAL_FORMULAS.md))
 
@@ -125,7 +125,7 @@ to encode information. Under γ₀ = const, read as the same rate on every site,
 
 **Update 2026-04-22.** Q = J/γ₀ is not a bare ratio but a scale with algebraic substructure ([Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md), Tier 1). W(Q) is invariant under (J, γ₀) → (λJ, λγ₀) to five decimals, and three regions appear along Q: pre-onset (Q ≲ 0.3), transition (Q ∈ [1.2, 2.0]), plateau (Q ≳ 2). The observable peak location is chromaticity-specific and N-invariant: Q_peak(c) = 1.5, 1.6, 1.8 for c = 2, 3, 4 across N=4 to 8, where c(n, N) = min(n, N−1−n) + 1 counts pure dephasing rates in the (n, n+1) sector-block. This sharpens piece 11 (inside-observability): not only is Q the only measurable, Q itself has a three-band shape with c-specific peaks. Operational consequence: γ₀ = J\*/Q_peak(c), a shape-based extraction of a uniform rate's value; the peak sits at one Q for every uniform rate, so the extraction does not test the "γ₀ = const" reading. Hardware realization still blocked by the EQ-017 fidelity floor.
 
-**Update 2026-04-23.** Kinematic synthesis acknowledged. [ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) has grown substantially since the 2026-04-20 reference: Sections 4a (dynamical attractor), 5a (binary inheritance), 6a (0.5 as bilinear-form apex) added; production-rule predictions (a) and (d) verified, (b) inline-resolved by coherence/population split, only (c) (pair-painter, [EQ-020](EMERGING_QUESTIONS.md#eq-020)) remains open. Section 8 of ORTHOGONALITY_SELECTION_FAMILY closes one OPEN_THREAD sub-question: γ₀ is operationally unobservable from inside because it populates the blind subspace of every spatial-sum measurement (Meta-Theorem instance 4, [F73](../docs/ANALYTICAL_FORMULAS.md)). What stays open is the operational reading: F30's 15.5 bits were computed under γ-modulation; under γ₀ = const the only sender-side lever is J, and J-modulation is structurally different (nonlinear via eigenvector rotation, same algebra as the EQ-014/EQ-018 complex). Tracked as [EQ-024](EMERGING_QUESTIONS.md#eq-024); closed operationally later the same day, see Update 2026-04-23 (evening) below. A separate adjacent thread surfaces from ORTHOGONALITY_SELECTION_FAMILY Section 4a: time-resolved Σ_i ln(α_i(t)) under uniform perturbation as a direct test of the dynamical-attractor reading of PTF closure; not part of EQ-024 but flagged here so we don't lose it.
+**Update 2026-04-23.** Kinematic synthesis acknowledged. [ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) has grown substantially since the 2026-04-20 reference: Sections 4a (dynamical attractor), 5a (binary inheritance), 6a (0.5 as bilinear-form apex) added; production-rule predictions (a) and (d) verified, (b) inline-resolved by coherence/population split, only (c) (pair-painter, [EQ-020](EMERGING_QUESTIONS.md#eq-020)) remains open. Section 8 of ORTHOGONALITY_SELECTION_FAMILY closes one OPEN_THREAD sub-question: γ₀ is operationally unobservable from inside because it populates the blind subspace of every spatial-sum measurement (Meta-Theorem instance 4, [F73](../docs/ANALYTICAL_FORMULAS.md)). What stays open is the operational reading: F30's 15.45 bits were computed under γ-modulation; under γ₀ = const the only sender-side lever is J, and J-modulation is structurally different (nonlinear via eigenvector rotation, same algebra as the EQ-014/EQ-018 complex). Tracked as [EQ-024](EMERGING_QUESTIONS.md#eq-024); closed operationally later the same day, see Update 2026-04-23 (evening) below. A separate adjacent thread surfaces from ORTHOGONALITY_SELECTION_FAMILY Section 4a: time-resolved Σ_i ln(α_i(t)) under uniform perturbation as a direct test of the dynamical-attractor reading of PTF closure; not part of EQ-024 but flagged here so we don't lose it.
 
 **Update 2026-04-23 (evening).** EQ-024 closed operationally. Three CC commits on the same day (morning `cfa1bbc`, Direction 1 `c0919eb`, Direction 3 `6aae630`) produced both an operational answer and a structural surplus that reframes part of the synthesis above; synthesis doc at [`J_BLIND_RECEIVER_CLASSES`](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md) (`e5326fa`).
 
@@ -218,7 +218,7 @@ If γ₀ is constant and uniform, the implications cluster in four groups.
   backward-decaying Π image is shown here to stabilize reception.
 - The channel's dimensional ceiling under γ₀ = const is structural,
   not noise-dependent. The number of independent modes is bounded by
-  the cavity's degrees of freedom, and the 15.5 bits of
+  the cavity's degrees of freedom, and the 15.45 bits of
   [F30](../docs/ANALYTICAL_FORMULAS.md) at N=5 (5 independent SVD
   channels) sit inside that bound. J and topology set the ceiling;
   γ₀ sets the time axis. The Shannon capacity at finite SNR is a

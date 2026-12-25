@@ -197,7 +197,7 @@ with this?", this is your path.
    operating point the five per-site rates leave five independent
    signatures, and the
    linearized estimate there, for rate changes of 0.02 per site at an assumed
-   1% feature noise, is 15.5
+   1% feature noise, is 15.45
    bits: the local capacity of that point, not a measured global one.
    The pattern of the noise is the signal.
 
@@ -343,7 +343,7 @@ and the willingness to follow an argument that builds step by step.
 
 8. [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): A pattern
    written into the noise can be read from inside: a four-pattern
-   alphabet recognized, five independent local signatures, 15.5 bits
+   alphabet recognized, five independent local signatures, 15.45 bits
    as the local estimate at one operating point. What is read are
    observables, and their answers to the five rates stay independent when the
    palindrome is broken.

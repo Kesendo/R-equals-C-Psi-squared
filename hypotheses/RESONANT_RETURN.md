@@ -19,7 +19,7 @@ spatial contrast not temporal modulation, R=CPsi2 resonant return -->
 ## Abstract
 
 On a five-qubit chain the observables tell the five site rates apart at one
-operating point (5 SVD modes, 15.5 bits as a local estimate). The palindrome
+operating point (5 SVD modes, 15.45 bits as a local estimate). The palindrome
 is a useful spectral frame there, not what makes the reading possible.
 This hypothesis asked: what happens when the return signal is designed
 from the palindromic eigenstructure itself?
@@ -48,7 +48,7 @@ beyond Lindblad?) remains untested and is clearly marked as Tier 5.
 ### A pattern in the rates can be read from inside
 
 The γ channel is computed. For a 5-qubit Heisenberg chain a linearized
-estimate at one operating point gives 15.5 bits of spatial information
+estimate at one operating point gives 15.45 bits of spatial information
 about the γ profile, for rate changes of 0.02 per site at an assumed 1% feature
 noise.
 What answers to the profile are observables of the chain. The response
@@ -309,7 +309,7 @@ requires a framework extension and has not been tested.
 
 | Existing result | What it contributes here |
 |----------------|------------------------|
-| [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md) | Small changes of the site rates leave independent marks in the chain's observables, at one tested point; 15.5 bits as a local estimate. |
+| [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md) | Small changes of the site rates leave independent marks in the chain's observables, at one tested point; 15.45 bits as a local estimate. |
 | [γ Control](../experiments/gamma/GAMMA_CONTROL.md) | The two-lever noise law (centre concentration +46% at Σγ = 0.13). The 21.5× is the combined [bridge optimization](../simulations/results/bridge_optimization.txt), not the V-shape. |
 | [Relay Protocol](../experiments/dynamics/RELAY_PROTOCOL.md) | about +84.0% stored-value ratio, finite unmatched-time, unmatched-dose comparison; stage-timing optimization open |
 | [Mirror Symmetry Proof](../docs/proofs/MIRROR_SYMMETRY_PROOF.md) | The eigenstructure is exact and complete. We know every mode. |

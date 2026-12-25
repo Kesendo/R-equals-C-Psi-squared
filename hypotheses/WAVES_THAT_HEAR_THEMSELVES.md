@@ -55,7 +55,7 @@ there is a gap. The palindrome's centre leaves zero only with noise (γ),
 and the trace certifies that the system is open (Incompleteness Proof); where the
 noise comes from, the proof leaves open. In our reading γ creates
 time. And γ can carry spatial structure: one response calculation
-gives 15.5 bits for its profile, as a local estimate
+gives 15.45 bits for its profile, as a local estimate
 ([γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)). But what connects two
 separate palindromic systems?
 

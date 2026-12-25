@@ -76,10 +76,10 @@ On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one r
 -> [Finite-N SumMI Scan](dynamics/SIGNAL_ANALYSIS_SCALING.md)
 -> [IBM Hardware: Selective DD](hardware/IBM_CONCENTRATOR.md) (Tier 2, single run)
 
-### 2. The dephasing channel (15.5 bits, a local estimate)
+### 2. The dephasing channel (15.45 bits, a local estimate)
 The spatial profile of dephasing rates across a qubit chain can carry a
 signal: in a noiseless simulation, four patterns set in the rates were told apart from
-internal quantum observables without an error. The 15.5 bits are a local
+internal quantum observables without an error. The 15.45 bits are a local
 estimate at one operating point, for rate changes of 0.02 per site and 1%
 measurement noise.
 
@@ -118,7 +118,7 @@ interference require additional gates.
 
 | Experiment | Key finding |
 |-----------|------------|
-| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: four γ profiles told apart without an error in a noiseless simulation, 15.5 bits as a local estimate, 5 independent SVD channels, 21.5× optimization |
+| [γ as Signal](gamma/GAMMA_AS_SIGNAL.md) | The bidirectional bridge: four γ profiles told apart without an error in a noiseless simulation, 15.45 bits as a local estimate, 5 independent SVD channels, 21.5× optimization |
 | [γ Control](gamma/GAMMA_CONTROL.md) | Two-lever noise law, for the mutual information of the two end pairs: within a shape less Σγ wins at the rates swept; at fixed Σγ concentration at the centre wins (at Σγ = 0.13 +46%, the V-shape only +6%; the March +124% was a Σγ confound); a fast AC modulation averages out, a slow one counts by what falls before the reading; the March decoder's resolution figure did not survive its control |
 | [Relay Protocol](dynamics/RELAY_PROTOCOL.md) | Finite N=11 comparison: about +84.0% from stored values at unmatched time/dose; nominal 0.78/stage executes as 0.75/stage, not an isolated scheduling benefit |
 | [Scaling Curve](dynamics/SCALING_CURVE.md) | MI vs chain length (N=3 to N=11), hierarchy falsification, push vs pull principle |

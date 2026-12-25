@@ -1438,12 +1438,12 @@ which the source document defines in the same section).
 
 ### F30. Gamma-as-signal channel capacity (Tier 2, SVD + Shannon)
 
-    Local linearized Gaussian-model diagnostic = 15.5 bits
-        (one N=5 operating point, rate changes of 0.02 per site, assumed feature noise sigma = 0.01)
+    Local linearized Gaussian-model diagnostic = 15.45 bits
+        (one N=5 operating point, 25 features at six times, rate changes of 0.02 per site, assumed feature noise sigma = 0.01)
     Jacobian modes: 5  (locally full rank, condition number 14.8)
 
 The four-profile alphabet is classified with 100% accuracy in the noiseless
-synthetic sample (2 empirical bits). The 15.5-bit number is conditional on
+synthetic sample (2 empirical bits). The 15.45-bit number is conditional on
 linearization, feature selection, power constraint, and Gaussian noise; it is
 not a demonstrated global capacity or arbitrary-profile recovery. GHZ is
 blind to that alphabet (`d_min = 0`); `|+>^N` is the best tested receiver in

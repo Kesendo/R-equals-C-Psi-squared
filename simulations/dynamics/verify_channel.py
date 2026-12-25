@@ -10,8 +10,8 @@ GPT-5.4 claims for 3-qubit star, J_SA=1.0, J_SB=2.0, gamma=0.05:
 All four hold, and so do its tables over gamma (0.001 to 0.200) and over
 J_SB (1.0 to 3.0): the Holevo quantity and the coherent information to the
 three decimals given, the fidelity to within 0.004. Tests 4 and 5 recompute
-every row at the time it names, stop if one of them is further off than that,
-and then print the best of the 60 times tried here.
+every row, at the time it names or, where it names none, at 1.30, stop if one of
+them is further off than that, and then print the best of the 60 times tried here.
 
 The coherent information of the channel A->B for the completely mixed input
 is S(B) - S(RB). R is a reference: a qubit that stays behind, does not
@@ -236,7 +236,7 @@ for t in times:
         f_details[name] = f
     f_avg_card = np.mean(f_cardinal)
     
-    # Random states (subsample for speed at each t)
+    # Random states
     f_random = []
     for psi_A in random_states:
         psi_full = np.kron(np.kron(up, psi_A), up)
@@ -254,7 +254,7 @@ for t in times:
         best_f = f_avg_card
         best_t = t
     
-    # Print every 5th point
+    # Print every third point
     if len(fidelities_avg) % 3 == 0:
         print(f"{t:>6.2f} {f_avg_rand:>12.4f} {f_avg_card:>12.4f} "
               f"{f_details['|0>']:>8.4f} {f_details['|1>']:>8.4f} {f_details['|+>']:>8.4f}")

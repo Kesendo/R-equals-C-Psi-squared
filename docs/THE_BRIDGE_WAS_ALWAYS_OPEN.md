@@ -5,7 +5,7 @@
 <!-- Keywords: incompleteness proof noise origin open, dephasing signal
 structured channel, mediator topology bridge open, six properties
 dephasing signal, bootstrap sectors decoupled, noise origin five
-candidates, gamma as signal 15.5 bits channel,
+candidates, gamma as signal 15.45 bits channel,
 R=CPsi2 bridge always open -->
 
 **Status:** Tier 1 (the openness), Tier 2 (the channel read from inside, and
@@ -63,7 +63,7 @@ outside the d(d−2)=0 framework is the reading this document is built on.
 The γ-as-Signal experiment then writes a chosen γ profile
 across a five-qubit chain and reads it back from inside: in a noiseless
 simulation four profiles are told apart perfectly, and a linearized estimate
-at one operating point gives 15.5 bits, for rate changes of 0.02 per site and 1% measurement noise, through 5 independent SVD modes (singular value
+at one operating point, from 25 observables at six times, gives 15.45 bits, for rate changes of 0.02 per site and 1% measurement noise, through 5 independent SVD modes (singular value
 decomposition, a matrix factorization that extracts the dominant independent
 patterns from data). The palindrome is a good frame for reading that response,
 but it is not what makes it readable: the response keeps its full rank when

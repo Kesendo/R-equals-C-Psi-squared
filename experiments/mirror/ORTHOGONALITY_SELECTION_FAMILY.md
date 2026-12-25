@@ -233,7 +233,7 @@ The Meta-Theorem recasts this in operational terms:
 | X/Y Pauli factors are "light" (coupled to γ₀) | CC block contains ⟨X⟩², ⟨Y⟩² → directly coupled to coherence decay rate ∝ γ₀ |
 | I/Z Pauli factors are "lens" (immune) | DD block contains ⟨Z⟩² → invariant under sector-preserving evolution |
 | "The resonator IS the message" | H_M = cavity-mode basis; the detector's mode structure IS the information content |
-| 15.5 bits at N=5, a local estimate ([F30](../../docs/ANALYTICAL_FORMULAS.md)) | Dimension of H_M for the full-rank \|+⟩^N detector (5 independent SVD channels = 5 detector-mode pairs) |
+| 15.45 bits at N=5, a local estimate ([F30](../../docs/ANALYTICAL_FORMULAS.md)) | Dimension of H_M for the full-rank \|+⟩^N detector (5 independent SVD channels = 5 detector-mode pairs) |
 
 ### 4.1 The absorption theorem as a Meta-Theorem instance
 
@@ -396,7 +396,7 @@ separate objects.
 The OPEN_THREAD closes one of its sub-questions, IF the Meta-Theorem is accepted as the operational mechanism behind "γ₀ carries no information itself":
 
 - **Sub-question closed:** "Why is γ₀ operationally unobservable from inside?" Answer: γ₀ populates the blind subspace of every spatial-sum measurement by the Meta-Theorem; only perturbations that break the uniform-carrier assumption (non-uniform γ_i, amplitude damping, site-dependent dissipators) bring γ₀-structure into the visible subspace.
-- **Sub-question remaining open:** the specific 15.5-bit capacity of [F30](../../docs/ANALYTICAL_FORMULAS.md) at N = 5. The Meta-Theorem says the detector subspace H_M has a specific dimension (5 SVD channels for the |+⟩^N detector), but it does not predict how many bits each channel carries at given SNR. That's an information-theoretic Shannon-capacity question, not a Meta-Theorem question.
+- **Sub-question remaining open:** the specific 15.45-bit capacity of [F30](../../docs/ANALYTICAL_FORMULAS.md) at N = 5. The Meta-Theorem says the detector subspace H_M has a specific dimension (5 SVD channels for the |+⟩^N detector), but it does not predict how many bits each channel carries at given SNR. That's an information-theoretic Shannon-capacity question, not a Meta-Theorem question.
 
 ---
 

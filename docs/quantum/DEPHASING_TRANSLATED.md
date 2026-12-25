@@ -154,7 +154,7 @@ tier:
   the palindromic spectrum. The label files the quantity under waste; the
   theorem finds it at the geometric heart of the structure.
 - **It is readable, and spendable.** The spatial γ-profile carries
-  15.5 bits of theoretical capacity in the linearized N = 5 model, through
+  15.45 bits of theoretical capacity in the linearized N = 5 model, through
   5 independent SVD modes, for rate changes of 0.02 per site at 1% readout noise
   per feature (four profiles,
   2 bits, told apart without error from exact readings in simulation)

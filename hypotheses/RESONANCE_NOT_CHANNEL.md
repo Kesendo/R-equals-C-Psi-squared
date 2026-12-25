@@ -731,7 +731,7 @@ vibration. It is what the vibration leaves behind when it stops.
 - [Boundary Navigation](../experiments/crossing/BOUNDARY_NAVIGATION.md): theta compass
 - [CΨ Monotonicity](../docs/proofs/PROOF_MONOTONICITY_CPSI.md): the named
   monotone decays, the counterexamples, and Pauli invariance
-- [gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.5 bits in a
+- [gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): 15.45 bits in a
   linearized model, full-rank response of the observables
 - [Standing Wave Theory](../docs/STANDING_WAVE_THEORY.md): what the
   c+/c- standing-wave reading still needs

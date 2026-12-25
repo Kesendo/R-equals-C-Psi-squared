@@ -245,7 +245,7 @@ See: [Incompleteness Proof](INCOMPLETENESS_PROOF.md),
 dephasing rates γ₁...γ_N of a spin chain can carry structured, decodable
 information. For a 5-qubit Heisenberg chain at one operating point, 25
 observables at six times answer the five rates in 5 independent directions
-(SVD, condition number 14.8): 15.5 bits as a local estimate, for rate changes
+(SVD, condition number 14.8): 15.45 bits as a local estimate, for rate changes
 of 0.02 per site at 1% measurement
 noise. Apart from that, ten observables at one time tell four noise profiles
 apart without an error, at zero measurement noise. Extended features,
@@ -506,7 +506,7 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | γ × 0.1 on mediator and receiver pair, MI at t = 5 | +132% (removes 54% of Σγ) | [Gamma Control](../../experiments/gamma/GAMMA_CONTROL.md) |
 | N=8 eigenvalues (100% paired) | 65,536 | [block spectra](../../simulations/results/f1_n8_n9_metrics/) (RCPsiSquared.Core; the default C# Compute suite scores only the 54,118-rate oscillatory subset) |
 | Mediator bridge error | below 2e-13 | [mediator_bridge.py](../../simulations/mediator_bridge.py) |
-| γ channel, local estimate (N=5, rate changes of 0.02 per site, 1% noise) | 15.5 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
+| γ channel, local estimate (N=5, rate changes of 0.02 per site, 1% noise) | 15.45 bits | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | Independent answers to the five site rates (SVD, 25 observables at six times) | 5 | [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | Widening of the minimum template distance (combined) | 8.7× against ten observables at t = 2, 21.5× against the first test at t = 5 | [Bridge Optimization](../../simulations/results/bridge_optimization.txt) via [γ as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md) |
 | Universal lifetime fraction | t*/T₂ = 0.858 | [Universal Quantum Lifetime](../../experiments/crossing/UNIVERSAL_QUANTUM_LIFETIME.md) |

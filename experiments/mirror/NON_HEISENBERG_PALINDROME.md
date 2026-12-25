@@ -329,7 +329,7 @@ results depend on this:
 
 The **γ as Signal** result ([γ as Signal](../gamma/GAMMA_AS_SIGNAL.md)) uses
 Z-dephasing on a Heisenberg chain. Palindromicity also holds for the listed XY,
-Ising, and XXZ families, but that does not transfer the 15.5-bit response
+Ising, and XXZ families, but that does not transfer the 15.45-bit response
 diagnostic unchanged; its rank and capacity must be recomputed per model.
 
 The **V-Effect** ([V-Effect](V_EFFECT_PALINDROME.md)) studies

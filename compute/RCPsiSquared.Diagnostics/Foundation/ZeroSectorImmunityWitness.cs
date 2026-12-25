@@ -19,13 +19,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// shift), this witness BUILDS it: it generates a RANDOM parity-violating 2-body Hamiltonian
 /// (every X/Y/Z bond pair, seeded real coefficients, so the global F1 identity M = 0 genuinely fails),
 /// constructs the full 4^N×4^N residual M (reusing <see cref="PalindromeResidual.Build"/>), and
-/// reads the Frobenius norm of the (w=0) and (w=N) sub-blocks. The gate is two-sided: the extreme
+/// reads the Frobenius norm of the (w=0) and (w=N) sub-blocks. Its tests hold both sides: the extreme
 /// blocks are ≈ 0 (the theorem) AND the full M is ≫ 0 (so the vanishing is not the trivial
-/// M=0-everywhere case the truly class gives). The witness can fail: an index list off by one, or
-/// a Z field in H, leaves the two blocks non-zero. Two mistakes it cannot see: a wrong pair of letters
-/// counted for the weight (Y and Z, or X and Z), since M vanishes there too on the strings with none
-/// and on those with all; and the signs of Π, since on w=N, L is −2Σγ times the identity, and that
-/// arrives on w=0 the same whatever the signs.</para>
+/// M=0-everywhere case the truly class gives). The two blocks can fail: a Z field in H leaves both
+/// non-zero. They do not see a wrong pair of letters counted for the weight (Y and Z, or X and Z),
+/// since M vanishes there too on the strings with none and on those with all; nor a list with an index
+/// missing, since a part of a zero block is zero; nor the signs of Π, since on w=N, L is −2Σγ times
+/// the identity, and that arrives on w=0 the same whatever the signs.</para>
 ///
 /// <para>Guard: 4^N ≤ <see cref="MaxDim"/> (= 1024), admitting N ∈ {2,3,4,5}; N=6 (4096²) is
 /// excluded. Children: the w=0 immunity (the assert made visible), the non-trivial full-M gate, the

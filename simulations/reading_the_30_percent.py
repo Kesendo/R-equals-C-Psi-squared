@@ -203,8 +203,8 @@ def run_test_3(N=4):
     The number of ones on either side of rho = sum rho_ab |a><b| never changes,
     whatever the rates, so L falls into (N+1)^2 blocks, and most modes that share
     an eigenvalue share it with a mode of another block. So the same reading is
-    done once more block by block, with every mode that stands alone in its own
-    block and is reached by the start: the block modes below.
+    done once more block by block, in the blocks the start lies in, with every mode
+    that stands alone in its own block: the block modes below.
 
     All three are asked how they answer a smaller and smaller change of one rate,
     and then for three profiles.
@@ -617,7 +617,7 @@ def run_test_2(N=3):
 
     # 2. Antenna components: which Paulis are most sensitive?
     log("--- Antenna components at t = 10 ---")
-    log("(Paulis most sensitive to gamma profile changes)")
+    log(f"(change of Tr(P rho)/{d_val} per unit of one site's rate, the largest first)")
     log()
 
     t_ant = 10.0
@@ -669,7 +669,7 @@ def run_test_2(N=3):
 
     assert all(len(f) == len(found['uniform']) for f in found.values()), "the profiles differ in the number of frequencies"
     shift = max(abs(a - b) for f in found.values() for a, b in zip(f, found['uniform']))
-    log(f"Largest shift of these against the uniform profile: {shift:.4f}")
+    log(f"Largest distance of a sorted list from the uniform profile's, place by place: {shift:.4f}")
     log()
     return shift
 
@@ -890,7 +890,8 @@ if __name__ == "__main__":
     log("  The profiles are told apart while the state still moves; at t = 200 the")
     log("  states they lead to agree to six decimals.")
     log("  Specific Pauli observables serve as antenna components.")
-    log(f"  Oscillation frequencies above 0.01 shift by at most {freq_shift:.4f} between the profiles.")
+    log(f"  The oscillation frequencies above 0.01, each profile's sorted, lie at most {freq_shift:.4f}")
+    log("  from the uniform profile's, place by place.")
     log()
     log("Test 5: IBM Hardware")
     log("  The spectra pair at these T2* values, as in this model they do at any set of rates.")

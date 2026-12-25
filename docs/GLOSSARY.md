@@ -614,7 +614,7 @@ They are not arbitrary; each one comes from the mathematics.
 | **360×** | Concentrator formula vs V-shape at N=5 (peak created Sum-MI, a transport metric, ε→0 sim; C# RK4 validated; selective over uniform DD on hardware: 1.4-3.2×, a different comparison). |
 | **180×** | Concentrator formula vs V-shape at N=7 (same transport metric). |
 | **139×** | Concentrator formula vs V-shape at N=9 (same transport metric; the factor declines to 68× by N=15). |
-| **15.5 bits** | Local linearized Gaussian-channel diagnostic at one `N=5` operating point, for rate changes of 0.02 per site and an assumed 1% feature noise. It is conditional on the selected features, power constraint and linearization; it is not demonstrated global capacity or arbitrary-profile recovery. The directly tested noiseless alphabet has four profiles. |
+| **15.45 bits** | Local linearized Gaussian-channel diagnostic at one `N=5` operating point, for rate changes of 0.02 per site and an assumed 1% feature noise. It is conditional on the selected features, power constraint and linearization; it is not demonstrated global capacity or arbitrary-profile recovery. The directly tested noiseless alphabet has four profiles. |
 
 ---
 

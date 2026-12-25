@@ -382,7 +382,7 @@ below the list):
    the invariant dose makes hardware comparable.
 5. **Three principal components suffice**: across N = 3–5 they carry
    88–96% of the variance of a simulated feature dashboard, with purity or concurrence, depending on N, tracking the first.
-6. **The γ profile is readable**: 15.5 bits of theoretical capacity in the
+6. **The γ profile is readable**: 15.45 bits of theoretical capacity in the
    linearized N = 5 model, for rate changes of 0.02 per site at an assumed 1% feature noise;
    four light profiles, 2 bits,
    told apart without error from exact readings in simulation.

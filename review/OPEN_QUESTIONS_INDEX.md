@@ -2407,7 +2407,7 @@ neural justifications without classifying unrelated entries.
 **Date:** April 3, 2026
 **Tag:** math-proof
 **Status:** open
-**Disposition:** The older premise bundled several unsupported arrows: the finite census does not show that coupling alone breaks the palindrome; the Lindblad model takes γ as an input rather than deriving its microscopic source or physical time; and 15.5 bits is one finite response reading, not a general spatial law. A future answer needs an explicit composite Hamiltonian, dephasing profile, and matched controls.
+**Disposition:** The older premise bundled several unsupported arrows: the finite census does not show that coupling alone breaks the palindrome; the Lindblad model takes γ as an input rather than deriving its microscopic source or physical time; and 15.45 bits is one finite response reading, not a general spatial law. A future answer needs an explicit composite Hamiltonian, dephasing profile, and matched controls.
 
 ## hardware-test
 

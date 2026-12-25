@@ -691,7 +691,7 @@ effect, not a small-signal perturbation.
 ## References
 
 - [Resonant Return (hypothesis)](../../hypotheses/RESONANT_RETURN.md)
-- [γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits baseline, SVD mode decomposition
+- [γ as Signal](GAMMA_AS_SIGNAL.md): 15.45 bits baseline, SVD mode decomposition
 - [γ Control](GAMMA_CONTROL.md): the profile-shaping predecessor (its V-shape is the opposite orientation; its March 2.24× over uniform compared arms with different Σγ, worth ~+6% at matched Σγ; the 21.5× there is combined optimization)
 - [Signal Analysis: Scaling](../dynamics/SIGNAL_ANALYSIS_SCALING.md): Formula scaling N=2 through N=15, quadratic growth
 - [IBM Concentrator](../hardware/IBM_CONCENTRATOR.md): a DD approximation on hardware, selective over uniform DD 1.4-3.2× (avg 2.0×)

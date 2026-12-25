@@ -50,9 +50,9 @@ For the declared four-profile alphabet and noiseless synthetic features, the
 answer was yes at every sampled measurement time. This is a finite
 classification result, not recovery of an arbitrary profile.
 
-The SVD calculation reports 15.5 bits for a linearized Gaussian-channel model
-at one N=5 operating point, for rate changes of 0.02 per site and an assumed 1%
-feature-noise scale. That number
+The SVD calculation reports 15.45 bits for a linearized Gaussian-channel model
+at one N=5 operating point, read from 25 features at six times, for rate changes of 0.02 per
+site and an assumed 1% noise on each reading. That number
 is a local model diagnostic, not a demonstrated global capacity or 44,700
 validated symbols. The directly tested alphabet contains four symbols.
 
@@ -170,9 +170,9 @@ does not locate the physical source "outside."
 structured profiles (gradient and reverse gradient, V-shape, peak,
 step and reverse step, alternating and reverse alternating).
 
-**Result:** Against this one draw of 50, only 1 of 8 structured profiles is distinguishable
-from random at the 95th percentile using a 10-feature vector (single-qubit
-purities + pair CΨ values + end-to-end mutual information), and by 3 %. It is the V-shape
+**Result:** Read as ten numbers (single-qubit purities, pair CΨ values, end-to-end mutual
+information), only 1 of 8 structured profiles lies further from the mean of this one draw of 50
+than 95 % of the draw does, and by 3 %. It is the V-shape
 [0.07, 0.06, 0.05, 0.06, 0.07], and it is also the loudest: its rates add up
 to 0.31, those of the other seven to between 0.21 and 0.27.
 
@@ -336,12 +336,14 @@ noise confuses them less?
 | **All combined (150 features)** | **0.515** | **0.172** | **100%** |
 
 The ten features here are the five single-site purities, the CΨ of the four
-neighbouring pairs and the purity of the end pair, not its mutual information. The six
-times are t = 0.5 to 3 in steps of 0.5.
+neighbouring pairs and the purity of the end pair, not its mutual information. The 25 are the
+five purities, the CΨ of all ten pairs, and ⟨Z⟩ and ⟨X⟩ of every site. They and the high contrast
+are read at t = 2 too; the six times are t = 0.5 to 3 in steps of 0.5, and the last row has the
+high contrast as well.
 
 ### Result: the closest two symbols lie 21.5× further apart
 
-The optimized configuration classifies **all 200 trials right at σ = 0.10**
+The optimized configuration classified **all 200 trials of its run right at σ = 0.10**
 (10% measurement noise; the table above shows the σ = 0.05 column, the
 σ = 0.10 row is in the
 [raw data](../../simulations/results/bridge_optimization.txt)). The
@@ -426,12 +428,12 @@ identifiability at this N=5 point, not a global inverse.
 | σ_noise | Linearized estimate (bits) | `2^bits` model count |
 |---------|----------------|------------------------|
 | 0.001 | 31.9 | ~4 billion |
-| 0.01 | **15.5** | ~44,700 |
+| 0.01 | **15.45** | ~44,700 |
 | 0.05 | 6.0 | ~63 |
 | 0.10 | 3.6 | ~12 |
 | 0.20 | 2.3 | ~5 |
 
-The 15.5-bit row is conditional on the linearization, the power constraint
+The 15.45-bit row is conditional on the linearization, the power constraint
 (rate changes of 0.02 per site), the
 Gaussian-noise model and the selected features. It is a local number, not the
 capacity of the channel.

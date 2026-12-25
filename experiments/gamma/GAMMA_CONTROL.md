@@ -31,14 +31,14 @@ computed and never reported: from this page's one preparation the mediator's own
 noise harms at every rate swept here, and it harms least of the five seats.
 Dynamical decoupling, put in as a rate ten times lower on one site, pays most at the
 two ends and least at the centre, at the same reading. A fast modulation of the
-gate averages out, a slow one counts by what falls before the reading, and feedback that
-raises the mediator's noise harms. The March "time-resolved decoder"
+gate averages out, a slow one counts by how much noise falls before the reading, and
+when, and feedback that raises the mediator's noise harms. The March "time-resolved decoder"
 loses its resolution figure to its missing control, run here: γ₂ doubled
 at t = 5 imprints at most 0.013 in absolute MI at any lag read (every half unit),
 systematic but small. From another start, |+⟩⁵, the profile is well readable
-([γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate, for rate
-changes of 0.02 per site at 1% readout noise, and, with ten observables and no
-readout noise, four profiles told apart without an error).
+([γ as Signal](GAMMA_AS_SIGNAL.md): 15.45 bits as a local estimate, from 25 observables at six
+times, for rate changes of 0.02 per site at 1% readout noise, and, with ten observables at one
+time and no readout noise, four profiles told apart without an error).
 
 **Scope of the mediator-noise clause.** The clause above, that the mediator's
 own noise harms at every rate swept here, is measured from one preparation, and the
@@ -78,12 +78,12 @@ and which seats should carry it?
 ### What this experiment shows
 
 Two levers, and neither dominates the other. The BUDGET: within any fixed
-shape, less Σγ meant more end-to-end mutual information at every rate swept
-(uniform: 0.709 at Σγ = 0.13 falls to 0.338 at 0.25; all-on-mediator:
+shape, less Σγ meant more end-to-end mutual information at every rate swept (read at t = 5,
+from the preparation below; uniform: 0.709 at Σγ = 0.13 falls to 0.338 at 0.25; all-on-mediator:
 1.039 at 0.13 falls through 0.747 at 0.25 to 0.577 at 0.40). A comparison
 whose arms carry different Σγ inside one shape therefore measures the
 budget. The ASSIGNMENT: at fixed Σγ the spread across arrangements is
-large, +51% between the best and worst at Σγ = 0.13, and what wins there is the
+large, +51% between the best and the worst of the nine tried at Σγ = 0.13, and what wins there is the
 whole budget on the chain centre, by far the cheapest seat. On any other single
 site it still beats the uniform spread. The
 two levers cross, so neither is "the dominant" one: all of 0.25 on the
@@ -118,8 +118,8 @@ the error shape.
 If different γ profiles move the internal observables in different directions, the
 profile itself is **readable from inside** the system. This led to the
 [γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which estimates at one operating
-point how much a γ profile can carry: 15.5 bits, for rate changes of 0.02 per
-site at 1% readout noise.
+point how much a γ profile can carry: 15.45 bits, from 25 observables at six times, for
+rate changes of 0.02 per site at 1% readout noise.
 
 ---
 
@@ -192,8 +192,8 @@ single-site and sharp-V rows computed 2026-08-23, twice independently):
 | inverse V rescaled | (13/17) × [.05,.03,.01,.03,.05] | 0.690 |
 
 At matched total noise the V-shape's advantage over uniform shrinks from
-the March "+124%" to **+6%**, but the assignment axis itself is wide: the
-full spread at this budget is +51%, and its shape is simple. Every
+the March "+124%" to **+6%**, but the assignment axis itself is wide: from the
+worst to the best of these nine it is +51%, and its shape is simple. Every
 single-site concentration beats uniform, whichever seat carries it; the
 centre seat wins by far (+46% over uniform); and the V-shape sits
 mid-field because it is only a partial concentration, 38% of its budget on
@@ -301,8 +301,8 @@ trajectory; the March resolution figure was the run's own sampling grid
 read back as a result, and no resolution figure survives the control.
 
 What stands is weaker and still true: doubling γ₂ leaves a small,
-systematic imprint, at most 0.013 in absolute MI at any of these lags (up to ~14%
-of the MI value at the same lag), readable with a precise measurement
+systematic imprint, at most 0.013 in absolute MI at any of these lags (up to 14%
+of the undisturbed run's MI at the same lag), readable with a precise measurement
 against a known baseline. [γ as Signal](GAMMA_AS_SIGNAL.md) asks the question that
 way from another start, |+⟩⁵: ten observables of the whole chain compared
 with the known values of each profile.
@@ -310,8 +310,8 @@ with the known values of each profile.
 This observation directly motivated the
 [γ as Signal](GAMMA_AS_SIGNAL.md) experiment, which formalized the question:
 "If γ changes are detectable, how much information does the γ profile
-carry?" The answer there is an estimate at one operating point: **15.5 bits**,
-for rate changes of 0.02 per site at 1% measurement noise, with 5 independent
+carry?" The answer there is an estimate at one operating point, from 25 observables at six
+times: **15.45 bits**, for rate changes of 0.02 per site at 1% measurement noise, with 5 independent
 spatial modes. A pattern set in the
 dephasing rates can be read from inside.
 
@@ -327,8 +327,8 @@ preparation above, and not from the fidelity of a transferred state.
    Across shapes it is NOT the ranking variable: a concentrated 0.25
    beats a uniform 0.13.
 
-2. **At fixed Σγ, concentrate at the centre.** The whole budget there gives
-   +46% over uniform at Σγ = 0.13, on any other single site +4% to +14%.
+2. **At Σγ = 0.13, concentrate at the centre.** The whole budget there gives
+   +46% over uniform, on any other single site +4% to +14%.
    The V-shape is a partial form of this rule, worth +6%. Noise on the centre still harms; it harms least
    there.
 
@@ -427,7 +427,7 @@ All scripts use NumPy and SciPy. No proprietary dependencies.
 
 - [γ as Signal](GAMMA_AS_SIGNAL.md): the γ profile is not just shapeable --
   it is **readable**: four profiles told apart without an error in a
-  noiseless run, 15.5 bits as a local estimate.
+  noiseless run, 15.45 bits as a local estimate.
   This experiment was the precursor to that discovery.
 - [Relay Protocol](../dynamics/RELAY_PROTOCOL.md): staged γ switching
 - [Quantum Transistor](../../hypotheses/MEDIATOR_AS_QUANTUM_TRANSISTOR.md):

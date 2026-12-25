@@ -851,7 +851,7 @@ log(f"""
 
   SECTION 3: New Symmetries
     For XX+XY the palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
-    No other constant pairs its orphans: the most that one takes is {other_constant['XX+XY'][0]} of {other_constant['XX+XY'][1]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
+    No other constant pairs its {other_constant['XX+XY'][1]} modes that miss by more than 1e-4: the most that one takes is {other_constant['XX+XY'][0]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
 
   SECTION 4: Bifurcation
     For XX+XY there is no threshold in alpha: the error starts with the second bond. It has a

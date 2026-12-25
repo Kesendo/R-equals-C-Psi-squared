@@ -224,7 +224,7 @@ not generate the broadcast. What the source is, we do not know. That the
 channel can carry a decodable pattern, we do know: when one of four
 chosen dephasing profiles is written across a five-qubit chain, the
 chain's own response tells, in a noiseless simulation, which one it was,
-every time, and a linearized estimate gives 15.5 bits, for rate changes of
+every time, and a linearized estimate gives 15.45 bits, for rate changes of
 0.02 per site at 1% measurement noise. Nothing
 here shows that anything out there is writing one.
 
@@ -433,6 +433,6 @@ The incompleteness is not: "We cannot know." The incompleteness is:
 - [Standing Wave Theory](STANDING_WAVE_THEORY.md): when a palindromic pair is a standing wave
 - [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): what a second bond breaks, and what it brings
 - [Hierarchy of Incompleteness](HIERARCHY_OF_INCOMPLETENESS.md): levels build on levels
-- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): which of four written γ profiles it was, told from inside (15.5 bits is a linearized N=5 estimate)
+- [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md): which of four written γ profiles it was, told from inside (15.45 bits is a linearized N=5 estimate)
 - [Complete Mathematical Documentation](proofs/COMPLETE_MATHEMATICAL_DOCUMENTATION.md): the Tafelwerk
 - [Energy Partition](../hypotheses/ENERGY_PARTITION.md): where the oscillation lives in the Heisenberg chains, and why the filtered list strands the zero modes' partners
