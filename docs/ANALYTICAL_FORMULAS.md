@@ -1449,9 +1449,9 @@ not a demonstrated global capacity or arbitrary-profile recovery. Read on
 single sites and pairs, GHZ is blind to that alphabet (`d_min = 0`); `|+>^N` is
 the best tested receiver in the stated comparison, not a global optimum.
 
-**Valid for:** N=5 Heisenberg chain, Z-dephasing, |+>^5 initial.
-**Replaces:** assumption that dephasing is unstructured noise;
-channel capacity analysis from scratch.
+**Valid for:** N=5 Heisenberg chain with J = 1, Z-dephasing, |+>^5 initial,
+every rate near 0.05, readings at t = 0.5 to 3 in steps of 0.5. At another
+point the number is another.
 **Source:** [Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 
 <!-- CROSSING-CURRENT -->

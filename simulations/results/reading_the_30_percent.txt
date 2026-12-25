@@ -1,5 +1,5 @@
 Reading the 30%: Decoding the Noise as Information
-Started: 2026-12-25 16:33:58
+Started: 2026-12-25 17:21:46
 
 ======================================================================
 TEST 1: STEADY STATE SIGNATURES (N=3)
@@ -105,7 +105,7 @@ The 28 that stand alone in the whole spectrum lie in the block (2, 2)
   Within 10% from the lone modes: 1, 2, 3 of 3
   Within 10% from the block modes: 1, 2, 3 of 3
 
-[Test 3 completed in 41.2s]
+[Test 3 completed in 48.9s]
 
 ======================================================================
 TEST 4: OPTIMAL RECEIVER STATE (N=3)
@@ -135,7 +135,7 @@ Largest of these six, for the change on site 2: |+++> (max dist = 0.021259 at t 
          |+++>        0.3936        2.1927
          |010>        2.6265        1.9679
 
-[Test 4 completed in 1.0s]
+[Test 4 completed in 1.2s]
 
 ======================================================================
 TEST 2: TRANSIENT SIGNATURES (N=3)
@@ -156,7 +156,8 @@ TEST 2: TRANSIENT SIGNATURES (N=3)
    200.0       0.000000       0.000000       0.000000
 
 --- Antenna components at t = 10 ---
-(change of Tr(P rho)/8 per unit of one site's rate, the largest first)
+(change of Tr(P rho)/8 per unit of one site's rate; Total is the root of the sum of
+the three squares, and the largest stand first)
 
    Pauli       Total      Site 0      Site 1      Site 2
 -------------------------------------------------------
@@ -189,6 +190,7 @@ Do the frequencies above 0.01 change with the gamma profile?
   gradient: 5 distinct frequencies: [1.9991, 1.9993, 3.9986, 5.9982, 5.9997]
   one_hot: 5 distinct frequencies: [1.9975, 1.9992, 3.9994, 5.9976, 5.9988]
 Largest distance of a sorted list from the uniform profile's, place by place: 0.0021
+Below 0.01 a mode stands still or turns slowly. Turning there: uniform 0, gradient 8 (at 0.0012), one_hot 8 (at 0.0036)
 
 [Test 2 completed in 0.1s]
 
@@ -282,11 +284,12 @@ Test 2: Transient Signatures
   states they lead to agree to six decimals.
   Specific Pauli observables serve as antenna components.
   The oscillation frequencies above 0.01, each profile's sorted, lie at most 0.0021
-  from the uniform profile's, place by place.
+  from the uniform profile's, place by place. Below 0.01, modes that stand still at
+  equal rates turn at up to 0.0036.
 
 Test 5: IBM Hardware
   The spectra pair at these T2* values, as in this model they do at any set of rates.
   The T2* of both qubits rose between two dates six days apart.
 
-Total runtime: 42.3s
+Total runtime: 50.2s
 Results: simulations/results/reading_the_30_percent.txt

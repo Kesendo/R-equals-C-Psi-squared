@@ -617,7 +617,8 @@ def run_test_2(N=3):
 
     # 2. Antenna components: which Paulis are most sensitive?
     log("--- Antenna components at t = 10 ---")
-    log(f"(change of Tr(P rho)/{d_val} per unit of one site's rate, the largest first)")
+    log(f"(change of Tr(P rho)/{d_val} per unit of one site's rate; Total is the root of the sum of")
+    log("the three squares, and the largest stand first)")
     log()
 
     t_ant = 10.0
@@ -667,18 +668,21 @@ def run_test_2(N=3):
     log("Do the frequencies above 0.01 change with the gamma profile?")
     log()
 
-    found = {}
+    found, slow = {}, {}
     for name, gammas in profiles.items():
         L = build_L(H, gammas, N)
         evals = np.linalg.eigvals(L)
         found[name] = sorted(set(round(float(abs(f)), 4) for f in evals.imag if abs(f) > 0.01))
+        slow[name] = [float(abs(f)) for f in evals.imag if 1e-6 < abs(f) <= 0.01]
         log(f"  {name}: {len(found[name])} distinct frequencies: {found[name][:6]}")
 
-    assert all(len(f) == len(found['uniform']) for f in found.values()), "the profiles differ in the number of frequencies"
+    assert all(len(f) == len(found['uniform']) for f in found.values()), "the profiles differ in the number of frequencies above 0.01"
     shift = max(abs(a - b) for f in found.values() for a, b in zip(f, found['uniform']))
     log(f"Largest distance of a sorted list from the uniform profile's, place by place: {shift:.4f}")
+    log("Below 0.01 a mode stands still or turns slowly. Turning there: "
+        + ", ".join(f"{name} {len(v)}" + (f" (at {max(v):.4f})" if v else "") for name, v in slow.items()))
     log()
-    return shift
+    return shift, slow
 
 
 # ============================================================
@@ -856,7 +860,7 @@ if __name__ == "__main__":
     log()
 
     t2 = time.time()
-    freq_shift = run_test_2()
+    freq_shift, slow_modes = run_test_2()
     log(f"[Test 2 completed in {time.time() - t2:.1f}s]")
     log()
 
@@ -898,7 +902,8 @@ if __name__ == "__main__":
     log("  states they lead to agree to six decimals.")
     log("  Specific Pauli observables serve as antenna components.")
     log(f"  The oscillation frequencies above 0.01, each profile's sorted, lie at most {freq_shift:.4f}")
-    log("  from the uniform profile's, place by place.")
+    log("  from the uniform profile's, place by place. Below 0.01, modes that stand still at")
+    log(f"  equal rates turn at up to {max(max(v, default=0.0) for v in slow_modes.values()):.4f}.")
     log()
     log("Test 5: IBM Hardware")
     log("  The spectra pair at these T2* values, as in this model they do at any set of rates.")

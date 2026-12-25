@@ -319,8 +319,8 @@ dephasing rates can be read from inside.
 
 ## Design Rules
 
-They are read from the mutual information of the two end pairs at t = 5, from the
-preparation above, and not from the fidelity of a transferred state.
+Rules 1 to 5 are read from the mutual information of the two end pairs at t = 5, rule 6 from the
+same quantity later, all from the preparation above and not from the fidelity of a transferred state.
 
 1. **Within a shape, minimize Σγ.** Monotone in every family tested, up to
    Σγ = 0.40.
@@ -342,7 +342,7 @@ preparation above, and not from the fidelity of a transferred state.
    noise, and that harms. The other sign was not run.
 
 6. **One MI trajectory reads γ weakly.** γ₂ doubled at t = 5
-   imprints at most 0.013 in absolute MI at any lag read; the channel analysis with
+   imprints at most 0.013 in absolute MI, read every half unit; the channel analysis with
    templates, from another start, is in [γ as Signal](GAMMA_AS_SIGNAL.md).
 
 ### A naming caution

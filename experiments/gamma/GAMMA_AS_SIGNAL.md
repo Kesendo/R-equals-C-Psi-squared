@@ -516,7 +516,11 @@ breaks the palindrome with a spectator amplitude-damping channel
 times its γ-Jacobian stays full rank at nearly the same conditioning, 17
 against 18 with the palindrome whole.
 
-Single modes can read the rates too, each taken in its own block. Neither the
+Single modes can read the rates too, each taken in its own block, but it depends on
+the start. |+⟩⁵ leaves one direction unread. It is a sum of strings of I and X; those with
+k letters X, taken together, are left alone by the bonds and fade at 2kγ when every rate
+is γ, so raising all rates together changes how fast they fade and not how much of the
+start they are. Neither the
 bonds nor the light change the number of ones on either side of ρ, so L falls
 into blocks, the same ones for every γ profile. On the four-qubit chain tried,
 with every rate at 0.05, (|00⟩ + |11⟩)/√2 on the first two qubits and |0⟩ on the other

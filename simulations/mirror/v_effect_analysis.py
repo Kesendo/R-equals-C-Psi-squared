@@ -869,7 +869,8 @@ log(f"""
     {len(more)} of the {len(pairs)} combinations whose spectrum pairs have more still (Section 1).
 
   SECTION 6: Rank Threshold
-    {'The N=2 Choi rank does not tell which spectra pair at N=3: equal ranks stand on both sides.' if both else 'The N=2 Choi rank tells which spectra pair at N=3.'}
+    The Choi rank of the one Pi that this construction returns at N=2 {'does not tell' if both else 'tells'} which spectra
+    pair at N=3{': equal ranks stand on both sides' if both else ''}.
 """)
 
 log("=" * 90)
