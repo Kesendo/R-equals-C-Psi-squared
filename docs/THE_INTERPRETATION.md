@@ -423,9 +423,9 @@ navigating it raises the peak mutual information the chain creates by
 the observable Jacobian with respect to five local dephasing rates has full
 rank, establishing local first-order identifiability there, not global profile
 recovery. `15.45 bits` is the conditional value of a linearized Gaussian-channel
-model, for rate changes of 0.02 per site and an assumed 1% feature-noise scale. The directly tested noiseless
-classification alphabet has four profiles and 100% accuracy in that finite
-sample. The rank also survives a palindrome-breaking control, so the
+model, for rate changes of 0.02 per site and an assumed 1% feature-noise scale. The four profiles tested
+directly leave four different signal vectors, so without noise they are told
+apart. The rank also survives a palindrome-breaking control, so the
 palindrome is not its cause.
 
 See: [γ as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)

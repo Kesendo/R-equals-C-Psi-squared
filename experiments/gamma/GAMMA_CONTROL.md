@@ -341,7 +341,7 @@ same quantity later, all from the preparation above and not from the fidelity of
 5. **No positive feedback.** A mediator whose noise grows with a correlation has more
    noise, and that harms. The other sign was not run.
 
-6. **One MI trajectory reads γ weakly.** γ₂ doubled at t = 5
+6. **A change of γ that comes late leaves little in the MI.** γ₂ doubled at t = 5
    imprints at most 0.013 in absolute MI, read every half unit; the channel analysis with
    templates, from another start, is in [γ as Signal](GAMMA_AS_SIGNAL.md).
 

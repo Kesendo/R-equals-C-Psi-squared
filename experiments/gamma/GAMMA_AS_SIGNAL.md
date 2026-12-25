@@ -538,9 +538,9 @@ on each side, the only one that flipping every qubit maps to itself. A chain of
 odd length has no such block, and no mode of it stands alone in its whole
 spectrum. Here the 28 still answer all four rates (condition number 41). The
 chain's mirror and the flip of every qubit, taken together, leave the start's
-part in this block as it is, so the 22 modes even under the two together carry it
-and answer the sums of the rates of mirrored sites (the two ends, the two inner
-ones), and the six odd ones are empty at equal rates and answer the differences
+part in this block as it is, so the six modes odd under the two together are
+empty at equal rates and answer the differences of the rates of mirrored sites
+(the two ends, the two inner ones), and the 22 even ones answer the sums
 ([F131](../../docs/ANALYTICAL_FORMULAS.md#f131)).
 
 In simpler terms: the finite alphabet has distinct fingerprints, and the local

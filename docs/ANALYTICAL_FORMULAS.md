@@ -1442,15 +1442,15 @@ which the source document defines in the same section).
         (one N=5 operating point, 25 features at six times, rate changes of 0.02 per site, assumed feature noise sigma = 0.01)
     Jacobian modes: 5  (locally full rank, condition number 14.8)
 
-The four-profile alphabet is classified with 100% accuracy in the noiseless
-synthetic sample (2 empirical bits). The 15.45-bit number is conditional on
+From |+>^5 the signal vectors of the source's four γ profiles differ at every time
+read: without noise 2 bits, the size of the alphabet. The 15.45-bit number is conditional on
 linearization, feature selection, power constraint, and Gaussian noise; it is
 not a demonstrated global capacity or arbitrary-profile recovery. Read on
-single sites and pairs, GHZ is blind to that alphabet (`d_min = 0`); `|+>^N` is
-the best tested receiver in the stated comparison, not a global optimum.
+single sites and pairs, GHZ is blind to that alphabet (`d_min = 0`); of the three
+starts tried, |+>^5, |01010> and GHZ, the first keeps the four farthest apart.
 
-**Valid for:** N=5 Heisenberg chain with J = 1, Z-dephasing, |+>^5 initial,
-every rate near 0.05, readings at t = 0.5 to 3 in steps of 0.5. At another
+**Valid for:** N=5 Heisenberg chain with J = 1, Z-dephasing; the 15.45 bits from
+|+>^5, every rate near 0.05, readings at t = 0.5 to 3 in steps of 0.5. At another
 point the number is another.
 **Source:** [Gamma as Signal](../experiments/gamma/GAMMA_AS_SIGNAL.md)
 

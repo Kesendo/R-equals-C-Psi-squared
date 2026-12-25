@@ -586,6 +586,11 @@ def run_test_2(N=3):
 
     times = [0, 1, 2, 5, 10, 20, 50, 100, 200]
 
+    log("Start: |0> on site 0, (|00> + |11>)/sqrt(2) on sites 1 and 2. Rates of the three sites:")
+    for name, gammas in profiles.items():
+        log(f"  {name}: {gammas}")
+    log()
+
     # 1. Pairwise distinguishability over time
     log("--- Pairwise distinguishability vs time ---")
     log()
@@ -616,14 +621,15 @@ def run_test_2(N=3):
     log()
 
     # 2. Antenna components: which Paulis are most sensitive?
-    log("--- Antenna components at t = 10 ---")
-    log(f"(change of Tr(P rho)/{d_val} per unit of one site's rate; Total is the root of the sum of")
-    log("the three squares, and the largest stand first)")
-    log()
-
     t_ant = 10.0
     dg = 1e-4
     gammas_base = [0.05, 0.05, 0.05]
+
+    log(f"--- Antenna components at t = {t_ant:.0f} ---")
+    log(f"(from this start, at the rates {gammas_base}: change of Tr(P rho)/{d_val} per unit of one site's")
+    log("rate; Total is the root of the sum of the three squares, and the largest stand first)")
+    log()
+
     L_base = build_L(H, gammas_base, N)
     rho_base = (expm(L_base * t_ant) @ rho0_vec).reshape(d, d)
 
@@ -900,7 +906,6 @@ if __name__ == "__main__":
     log("Test 2: Transient Signatures")
     log("  The profiles are told apart while the state still moves; at t = 200 the")
     log("  states they lead to agree to six decimals.")
-    log("  Specific Pauli observables serve as antenna components.")
     log(f"  The oscillation frequencies above 0.01, each profile's sorted, lie at most {freq_shift:.4f}")
     log("  from the uniform profile's, place by place. Below 0.01, modes that stand still at")
     log(f"  equal rates turn at up to {max(max(v, default=0.0) for v in slow_modes.values()):.4f}.")

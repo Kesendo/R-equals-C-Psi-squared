@@ -579,6 +579,12 @@ if ref_combo:
     twins = [c for c in all_combos if c != ref_combo and np.max(np.abs(combo_data[c]['E'] - E)) < 1e-12]
     log(f"      The same E, entry by entry: " + ", ".join(f"{c} ({'pairs' if c in pairs else 'does not pair'})" for c in twins))
     log(f"      E is not zero in {sum(np.max(np.abs(combo_data[c]['E'])) > 1e-10 for c in pairs)} of the {len(pairs)} whose spectrum pairs.")
+    of_weight = [[a for a, idx in enumerate(all_idx3) if xy_weight(idx) == w] for w in range(N3 + 1)]
+    zero_inside = {c: [np.linalg.norm(combo_data[c]['E'][np.ix_(k, k)]) < 1e-10 for k in of_weight] for c in all_combos}
+    zero_at_ends = sum(z[0] and z[N3] for z in zero_inside.values())
+    zero_everywhere = [c for c, z in zero_inside.items() if all(z)]
+    log(f"      Inside XY-weight 0 and {N3} E is zero for {zero_at_ends} of the {len(all_combos)} combinations. Inside all four weights it is zero")
+    log(f"      for {len(zero_everywhere)}, of which {sum(c in unpaired for c in zero_everywhere)} do not pair.")
 
 
 # ################################################################
@@ -857,7 +863,8 @@ log(f"""
     and the modes of XX+XY that decay by ~1.31 g^2 at most.
 
   SECTION 3: New Symmetries
-    For XX+XY the palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
+    The palindrome error matrix E is zero inside XY-weight 0 and 3 for {zero_at_ends} of the {len(all_combos)} combinations, paired or not
+    (docs/proofs/PROOF_ZERO_IMMUNITY.md); for XX+XY it is not zero inside 1 and 2.
     No other constant pairs its {other_constant['XX+XY'][1]} modes that miss by more than 1e-4: the most that one takes is {other_constant['XX+XY'][0]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
 
   SECTION 4: Bifurcation

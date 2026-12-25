@@ -1,6 +1,6 @@
 ==========================================================================================
 THE V-EFFECT: What Emerges from Broken Palindromic Symmetry?
-Date: 2026-12-25 17:21:34.597188
+Date: 2026-12-25 18:12:50.521868
 N = 3, gamma = 0.05, Sg = 0.15000000000000002
 ==========================================================================================
 
@@ -194,6 +194,8 @@ SECTION 3: New Symmetries After the Break
       w=1 <-> w=3 block: ||E|| = 8.000000e+00
       The same E, entry by entry: XY+YY (does not pair), XY+ZZ (pairs)
       E is not zero in 19 of the 22 whose spectrum pairs.
+      Inside XY-weight 0 and 3 E is zero for 36 of the 36 combinations. Inside all four weights it is zero
+      for 21, of which 2 do not pair.
 
 ==========================================================================================
 SECTION 4: The Bifurcation Point
@@ -396,7 +398,8 @@ SUMMARY
     and the modes of XX+XY that decay by ~1.31 g^2 at most.
 
   SECTION 3: New Symmetries
-    For XX+XY the palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
+    The palindrome error matrix E is zero inside XY-weight 0 and 3 for 36 of the 36 combinations, paired or not
+    (docs/proofs/PROOF_ZERO_IMMUNITY.md); for XX+XY it is not zero inside 1 and 2.
     No other constant pairs its 24 modes that miss by more than 1e-4: the most that one takes is 8, modes with their own conjugates.
 
   SECTION 4: Bifurcation
@@ -412,5 +415,5 @@ SUMMARY
     pair at N=3: equal ranks stand on both sides.
 
 ==========================================================================================
-COMPLETE -- 2026-12-25 17:21:35.173444
+COMPLETE -- 2026-12-25 18:12:51.020610
 ==========================================================================================
