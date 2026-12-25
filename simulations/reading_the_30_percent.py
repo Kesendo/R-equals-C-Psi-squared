@@ -371,7 +371,8 @@ def run_test_3(N=4):
             log(f"  {step:>8.0e}  {', '.join(f'{s:.4f}' for s in sv):<44}  {sv[0] * step:.1e}")
         settles[name], condition[name] = (np.max(svs, 0) < 2 * np.min(svs, 0)).all(), sv[0] / sv[-1]
         if settles[name]:
-            log(f"  They settle: the reading has a derivative, condition number {condition[name]:.1f} (each mode at length 1).")
+            log(f"  They settle: the reading has a derivative, condition number {condition[name]:.1f}")
+            log("  (read along the same modes at equal rates, those at length 1).")
         elif svs[-1][0] < 2 * svs[0][0]:
             log("  NOT ALL OF THEM SETTLE: one is zero, or these steps are too coarse for it.")
         else:
@@ -892,9 +893,10 @@ if __name__ == "__main__":
     log("  changes them: which of several equal modes is read, and how they are split, is")
     log("  the solver's choice.")
     log(f"  Taken block by block, {decoder['fed_alone']} of the {decoder['reached']} modes in the start's blocks stand alone. Read with their")
-    log(f"  phase they answer all {decoder['sites']} rates (condition number {decoder['condition']['block modes']:.1f}, each mode at length 1), for small")
-    log(f"  changes; so do the {decoder['alone']} that stand alone in the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test")
-    log("  profiles, taken whole, at a tenth and at a hundredth, the block modes")
+    log(f"  phase, along the same modes at equal rates, those at length 1, they answer all {decoder['sites']} rates")
+    log(f"  (condition number {decoder['condition']['block modes']:.1f}), for small changes; so do the {decoder['alone']} that stand alone in")
+    log(f"  the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test profiles, taken whole, at a tenth and at a")
+    log("  hundredth, the block modes")
     log(f"  give back {', '.join(str(n) for n in decoder['within']['block modes'])} to within 10%, the {decoder['alone']} alone "
         f"{', '.join(str(n) for n in decoder['within']['lone modes'])}, the sharing ones {', '.join(str(n) for n in decoder['within']['sharing, by size'])}.")
     log("  Observables answer without any modes: see channel_capacity.py and GAMMA_AS_SIGNAL.md.")

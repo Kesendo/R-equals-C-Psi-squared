@@ -1,5 +1,5 @@
 Reading the 30%: Decoding the Noise as Information
-Started: 2026-12-25 18:45:27
+Started: 2026-12-25 19:25:05
 
 ======================================================================
 TEST 1: STEADY STATE SIGNATURES (N=3)
@@ -70,7 +70,8 @@ The 28 that stand alone in the whole spectrum lie in the block (2, 2)
      1e-04  5.4427, 1.8122, 0.1677, 0.1320                5.4e-04
      1e-05  5.4361, 1.8125, 0.1677, 0.1320                5.4e-05
      1e-06  5.4355, 1.8125, 0.1677, 0.1320                5.4e-06
-  They settle: the reading has a derivative, condition number 41.2 (each mode at length 1).
+  They settle: the reading has a derivative, condition number 41.2
+  (read along the same modes at equal rates, those at length 1).
 
   block modes
       step  singular values                               largest x step
@@ -78,7 +79,8 @@ The 28 that stand alone in the whole spectrum lie in the block (2, 2)
      1e-04  5.4430, 1.8308, 0.6707, 0.2945                5.4e-04
      1e-05  5.4365, 1.8310, 0.6707, 0.2945                5.4e-05
      1e-06  5.4358, 1.8310, 0.6707, 0.2945                5.4e-06
-  They settle: the reading has a derivative, condition number 18.5 (each mode at length 1).
+  They settle: the reading has a derivative, condition number 18.5
+  (read along the same modes at equal rates, those at length 1).
 
   Of the 28 lone modes the start feeds 22 at equal rates and leaves 6 empty.
   the 22 fed:     answer to the rates' sums end to end 5.4381, to their differences 0.0000
@@ -105,7 +107,7 @@ The 28 that stand alone in the whole spectrum lie in the block (2, 2)
   Within 10% from the lone modes: 1, 2, 3 of 3
   Within 10% from the block modes: 1, 2, 3 of 3
 
-[Test 3 completed in 7.8s]
+[Test 3 completed in 15.9s]
 
 ======================================================================
 TEST 4: OPTIMAL RECEIVER STATE (N=3)
@@ -135,7 +137,7 @@ Largest of these six, for the change on site 2: |+++> (max dist = 0.021259 at t 
          |+++>        0.3936        2.1927
          |010>        2.6265        1.9679
 
-[Test 4 completed in 1.0s]
+[Test 4 completed in 2.0s]
 
 ======================================================================
 TEST 2: TRANSIENT SIGNATURES (N=3)
@@ -197,7 +199,7 @@ Do the frequencies above 0.01 change with the gamma profile?
 Largest distance of a sorted list from the uniform profile's, place by place: 0.0021
 Below 0.01 a mode stands still or turns slowly. Turning there: uniform 0, gradient 8 (at 0.0012), one_hot 8 (at 0.0036)
 
-[Test 2 completed in 0.1s]
+[Test 2 completed in 0.0s]
 
 ======================================================================
 TEST 5: IBM HARDWARE T2* AS SIGNAL (N=3)
@@ -274,9 +276,10 @@ Test 3: Palindromic Decoder
   changes them: which of several equal modes is read, and how they are split, is
   the solver's choice.
   Taken block by block, 43 of the 49 modes in the start's blocks stand alone. Read with their
-  phase they answer all 4 rates (condition number 18.5, each mode at length 1), for small
-  changes; so do the 28 that stand alone in the whole spectrum (41.2). Of the 3 test
-  profiles, taken whole, at a tenth and at a hundredth, the block modes
+  phase, along the same modes at equal rates, those at length 1, they answer all 4 rates
+  (condition number 18.5), for small changes; so do the 28 that stand alone in
+  the whole spectrum (41.2). Of the 3 test profiles, taken whole, at a tenth and at a
+  hundredth, the block modes
   give back 1, 2, 3 to within 10%, the 28 alone 1, 2, 3, the sharing ones 0, 0, 0.
   Observables answer without any modes: see channel_capacity.py and GAMMA_AS_SIGNAL.md.
 
@@ -295,5 +298,5 @@ Test 5: IBM Hardware
   The spectra pair at these T2* values, as in this model they do at any set of rates.
   The T2* of both qubits rose between two dates six days apart.
 
-Total runtime: 8.9s
+Total runtime: 17.9s
 Results: simulations/results/reading_the_30_percent.txt

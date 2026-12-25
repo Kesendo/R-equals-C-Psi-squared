@@ -166,7 +166,7 @@ block: neither the bonds nor the light change the number of ones on either side 
 with every rate at 0.05, (|00⟩ + |11⟩)/√2 on the first two qubits and |0⟩ on the others, the
 start lies in four blocks, which hold 49 modes, and 43 of these stand alone at
 their eigenvalue in their block. How much of the start each of these carries, phase included, answers all
-four rates (condition number 18.5, each mode taken at length 1), for small
+four rates (condition number 18.5, read along the same modes at equal rates, those at length 1), for small
 changes. Without the blocks only 28 of the 256 modes stand alone. Most of the
 others share their eigenvalue with modes of other blocks, and an eigensolver that
 is not told the blocks hands back mixtures of them, whose amplitudes change with

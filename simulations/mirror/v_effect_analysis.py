@@ -539,9 +539,10 @@ if ref_combo:
     sums_arr = sums.real
     target_sum = -2 * Sg3  # standard palindromic sum
     near_target = np.sum(np.abs(sums_arr - target_sum) < 0.01)
-    near_whole = np.sum(np.abs(sums - target_sum) < 0.01)
+    near_whole, on_target = (np.sum(np.abs(sums - target_sum) < x) for x in (0.01, 1e-6))
     log(f"      Standard palindromic sum = {target_sum:.4f}")
-    log(f"      Pairs with sum near {target_sum:.4f}: {near_target}/{len(sums_arr)} by the real parts, {near_whole} when the frequencies cancel as well")
+    log(f"      Pairs with sum within 0.01 of {target_sum:.4f}: {near_target}/{len(sums_arr)} by the real parts, {near_whole} with the frequencies;")
+    log(f"      within 1e-6, with the frequencies: {on_target}")
 
     # Find other common sums
     bins = np.linspace(np.min(sums_arr) - 0.05, np.max(sums_arr) + 0.05, 100)
