@@ -109,14 +109,14 @@ def main():
     print("prediction is exact in the perturbative regime.")
     print("=" * 90)
 
-    # Verify framework.py's v_effect_emergent_exchange in the symmetric case
+    # The symmetric case against EXCHANGE_FROM_V_EFFECT's -(3/8) α²/J
     print()
-    print("Cross-check: framework.v_effect_emergent_exchange uses the symmetric formula.")
-    fw_predict = fw.v_effect_emergent_exchange(0.10, J_intra=1.0)
+    print("Cross-check: the symmetric formula -(3/8) α²/J of EXCHANGE_FROM_V_EFFECT.")
+    symmetric = -(3.0 / 8.0) * 0.10 ** 2 / 1.0
     here_predict = predict_delta_e_gs(1.0, 1.0, 0.10)
-    print(f"  framework symmetric formula at α=0.10, J=1: {fw_predict:.6f}")
+    print(f"  symmetric formula at α=0.10, J=1:          {symmetric:.6f}")
     print(f"  this script's symmetric prediction:        {here_predict:.6f}")
-    assert abs(fw_predict - here_predict) < 1e-12, "Framework and this script should agree at symmetric point"
+    assert abs(symmetric - here_predict) < 1e-12, "the two formulas should agree at the symmetric point"
     print("  ✓ agreement at symmetric point.")
 
 

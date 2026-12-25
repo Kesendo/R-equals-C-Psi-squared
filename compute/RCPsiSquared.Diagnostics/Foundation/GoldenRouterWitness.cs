@@ -7,7 +7,7 @@ using RCPsiSquared.Diagnostics.F87;
 namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>The live lab for F116, the golden ceiling router (2026-06-11). Where the typed claim
-/// <see cref="PalindromeSoftCertifierClaim"/> asserts the §7.12 soft-certifier ceiling is CLOSED at zero
+/// <see cref="PalindromeSoftCertifierClaim"/> asserts the §7.12 soft-certifier ceiling is CLOSED at zero of its six named cases
 /// (the 6 → 4 → 2 → 0 arc), this witness re-runs the existing router machinery at inspect time and watches
 /// it close: it feeds the canonical Z-middle ceiling cases (XZX+XZY+YZX and its X↔Y sibling YZY+XZY+YZX)
 /// through <see cref="PalindromeSoftCertifier"/> and shows the per-term lens DECLINING them while the
@@ -29,7 +29,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// closed form at c = 0, 1, 2, 3".</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md</c> (incl. §8 metallic family) +
-/// <c>simulations/metallic_router_family.py</c> (8 blocks) +
+/// <c>simulations/metallic_router_family.py</c> +
 /// <see cref="KBodyPalindromeRouting"/> (the reused router) + <see cref="PalindromeSoftCertifier"/>.</para></summary>
 public sealed class GoldenRouterWitness : IInspectable
 {
@@ -40,8 +40,8 @@ public sealed class GoldenRouterWitness : IInspectable
     /// float Kronecker products limit the practical agreement; 1e-9 is comfortably met.</summary>
     public const double MatchTolerance = 1e-9;
 
-    /// <summary>The chain length used for the certifier ceiling re-run. Soft is established at N ≥ 4 for the
-    /// Z-middle cases, and the golden router is N-free, so 4 suffices and is cheap.</summary>
+    /// <summary>The chain length used for the certifier ceiling re-run. The golden router is N-free, so 4
+    /// suffices and is cheap.</summary>
     public const int CeilingN = 4;
 
     /// <summary>The weights c at which the metallic family is evaluated live (default {0, 1, 2, 3}).</summary>
@@ -148,7 +148,7 @@ public sealed class GoldenRouterWitness : IInspectable
                                  : "REGRESSION.")));
             yield return new InspectableNode(
                 displayName: "the ceiling arc 6 → 4 → 2 → 0 (the 2 → 0 step re-run live)",
-                summary: "the §7.12 soft-certifier structural ceiling, closed at zero (F116); the last 2 Z-middle cases " +
+                summary: "the six named cases of the §7.12 soft-certifier ceiling, closed (F116); the last 2 Z-middle cases " +
                          "certify via the window-summed golden router, re-run here at inspect time.",
                 children: arcChildren);
 

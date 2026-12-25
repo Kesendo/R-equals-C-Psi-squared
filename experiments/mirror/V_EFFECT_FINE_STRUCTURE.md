@@ -9,7 +9,7 @@ into a universal boundary or extrapolate beyond that catalogue of pairs.
 **Status:** Computational (Tier 1-2). Framework-based re-examination of the V-Effect's 14-of-36 result. Reproduces March 2026 finding via stricter operator-equation test, plus reveals a 19-case "soft break" intermediate category that the spectrum-pairing test missed.
 **Date:** 2026-04-25
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Pipeline:** `simulations/veffect_36_combos_via_framework.py` (uses `framework.py`)
+**Pipeline:** `simulations/veffect_36_combos_via_framework.py` (uses the package `simulations/framework/`)
 **See also:** [the V-Effect palindrome](V_EFFECT_PALINDROME.md), [the V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md), [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md)
 
 ---
@@ -38,7 +38,7 @@ The 14 hard-broken cases break both criteria simultaneously. Thus the exact
 
 ## Numerical results
 
-Pipeline: `veffect_36_combos_via_framework.py`. N=3, γ_l = 0.1 per site, two bonds (0,1), (1,2), threshold 10⁻¹⁰ for OP, 10⁻⁶ for SPEC.
+Pipeline: `veffect_36_combos_via_framework.py`. N=3, γ_l = 0.1 per site, two bonds (0,1), (1,2), threshold 10⁻¹⁰ for OP, 10⁻⁶ for SPEC. OP is the Frobenius norm of the residual; SPEC is the smallest ε for which some one-to-one pairing of the eigenvalues brings every λ within ε of −λ′ − 2Σγ, λ′ its partner.
 
 **Truly unbroken (3):**
 
@@ -56,8 +56,8 @@ All three have both terms in {XX, YY, ZZ}: the framework's both-parity-even sele
 |-------|-------------|------------|----------|
 | XX+XZ | 22.6 | 1.7e-14 | (ab)+(──) |
 | XX+YZ | 32.0 | 1.3e-14 | (ab)+(─b) |
-| XY+YX | 32.0 | 2.7e-14 | (a─)+(a─) |
-| YZ+ZY | 45.3 | 9.3e-15 | (─b)+(─b) |
+| XY+YX | 32.0 | 2.1e-14 | (a─)+(a─) |
+| YZ+ZY | 45.3 | 9.0e-15 | (─b)+(─b) |
 | ... | ... | ... | ... |
 
 Operator equation broken at order 10¹, eigenvalue pairing intact at machine precision: the break in the operator equation does not shift the eigenvalue spectrum.
@@ -66,17 +66,17 @@ Operator equation broken at order 10¹, eigenvalue pairing intact at machine pre
 
 | Combo | OP residual | SPEC error | parities |
 |-------|-------------|------------|----------|
-| XX+XY | 22.6 | 0.198 | (ab)+(a─) |
+| XX+XY | 22.6 | 0.200 | (ab)+(a─) |
 | XX+YX | 22.6 | 0.200 | (ab)+(a─) |
 | XY+YY | 22.6 | 0.200 | (a─)+(ab) |
 | YX+YY | 22.6 | 0.200 | (a─)+(ab) |
-| XY+XZ | 32.0 | 0.142 | (a─)+(──) |
+| XY+XZ | 32.0 | 0.058 | (a─)+(──) |
 | XY+ZX | 32.0 | 0.184 | (a─)+(──) |
 | XZ+YX | 32.0 | 0.184 | (──)+(a─) |
-| YX+ZX | 32.0 | 0.142 | (a─)+(──) |
+| YX+ZX | 32.0 | 0.058 | (a─)+(──) |
 | XY+YZ | 39.2 | 0.184 | (a─)+(─b) |
-| XY+ZY | 39.2 | 0.142 | (a─)+(─b) |
-| YX+YZ | 39.2 | 0.142 | (a─)+(─b) |
+| XY+ZY | 39.2 | 0.058 | (a─)+(─b) |
+| YX+YZ | 39.2 | 0.058 | (a─)+(─b) |
 | YX+ZY | 39.2 | 0.184 | (a─)+(─b) |
 | YZ+ZX | 39.2 | 0.133 | (─b)+(──) |
 | XZ+ZY | 39.2 | 0.133 | (──)+(─b) |
@@ -87,16 +87,18 @@ These are the V-Effect's 14 broken cases.
 
 Reading parity labels: 'a' = bit_a parity even, 'b' = bit_b parity even, '─' = parity violated. So `(a─)` means term has bit_a even but bit_b odd (a Pauli pair with one Y, like XY or YX).
 
-**Hard-break signature:** every hard-break case contains at least one term of class `(a─)` (only bit_b violated, like XY or YX) OR the combination `(─b)+(──)` / `(──)+(─b)`. The bit_b violation propagates to spectral asymmetry without compensating bit_a structure to absorb it.
+The labels settle 26 of the 36 pairs and leave ten open:
 
-**Soft-break signature:** every soft-break case has either:
-- One term in {XX, YY, ZZ} = `(ab)` (fully good) plus another that violates both parities `(──)` or only bit_a `(─b)`.
-- OR matched parity violations between the two terms (`(a─)+(a─)`, `(─b)+(─b)`, etc.).
-- OR mixed cases where the two violations cancel in the spectrum despite the operator equation showing residue.
+| Classes of the two terms | Pairs | Verdict |
+|---|---|---|
+| `(ab)+(ab)` | 3 | truly |
+| `(ab)+(─b)`, `(ab)+(──)` | 12 | soft |
+| `(a─)+(a─)`, `(─b)+(─b)`, `(──)+(──)` | 3 | soft |
+| `(a─)+(─b)`, `(a─)+(──)` | 8 | hard |
+| `(ab)+(a─)` | 6 | soft with ZZ (2), hard with XX or YY (4) |
+| `(─b)+(──)` | 4 | soft when both terms have their Z on the same site (XZ+YZ, ZX+ZY), hard when not (XZ+ZY, YZ+ZX) |
 
-The cleanest soft-break families are:
-- `(ab)+(─b)` and `(ab)+(──)`: one good term provides palindromic structure, the other's violations stay sub-spectral.
-- `(a─)+(a─)`: both terms violate only bit_b, identically. The matched violation gives matched eigenvalue shifts that pair.
+What decides all 36 is a product of the letters X, Y and X − Y, one per site, that commutes with H: the 22 have one, the 14 have none ([below](#longer-chains)).
 
 ## What the framework adds beyond the V-Effect
 
@@ -104,21 +106,15 @@ The V-Effect tested EIGENVALUE pairing as the criterion for "palindrome holds". 
 
 The 19 soft-break cases are interesting: they have **non-zero** operator residual (10¹-magnitude) but **zero** eigenvalue pairing error (machine precision). The breaks are real against Π, but they do not reach the eigenvalues.
 
-For physical observation:
-- Eigenvalue pairing is what shows up in spectroscopy (transition frequencies pair).
-- Operator equation is what governs the full propagator e^(L·t) and operator-level relations.
+In a measured signal the palindrome sits in the decay rates, not in the frequencies. The frequencies come in pairs ±ω for every Hamiltonian, the 14 hard pairs included, because L takes Hermitian operators to Hermitian ones. What the palindrome adds is a partner at the same frequency: beside a line with decay rate d stands one with decay rate 2Σγ − d.
 
-Whether the soft category shows in any measurement is a separate question, because Π is written in one frame. Three of the 19, XY+YX, XY+ZZ and YX+ZZ, are truly in a turned one: with every second site turned by (X + Y)/√2, which keeps the Z-dephasing, each becomes a Hamiltonian whose terms all lie in {XX, YY, ZZ}, XY+YX becoming XX+YY itself. What tells such a chain from an untouched truly chain is where its state and readout sit against the turn, not its class. The other sixteen carry a string with one Z, which no one-site turn that keeps the Z-dephasing removes; a one-site frame that turns the light from Z to Y on some sites, which Π also mirrors, carries six of them (XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX and YZ+ZY) onto chains Π mirrors exactly, and a diagonal frame such as CZ, which couples sites, reaches others ([two-term Klein routing](TWO_TERM_PALINDROME_KLEIN_ROUTING.md), section on turned frames).
+Whether the soft category shows in any measurement is a separate question, because Π is written in one frame. Three of the 19, XY+YX, XY+ZZ and YX+ZZ, are truly in a turned one: with every second site turned by (X + Y)/√2, which keeps the Z-dephasing, each becomes a Hamiltonian whose terms all lie in {XX, YY, ZZ}, XY+YX becoming XX+YY itself. What tells such a chain from an untouched truly chain is where its state and readout sit against the turn, not its class. The other sixteen carry a string with one Z, which no one-site turn that keeps the Z-dephasing removes; a one-site frame that turns the light from Z to Y on some sites, which Π also mirrors, carries eight of them (XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX, YZ+ZY, XZ+YZ and ZX+ZY) onto chains Π mirrors exactly, and the other eight none does. What carries those eight is a frame that joins neighbours, a layer of CZ together with turns of single sites, and it does not keep product states products ([two-term Klein routing](TWO_TERM_PALINDROME_KLEIN_ROUTING.md), section on turned frames).
 
 ## Cross-reference to PROOF_ZERO_IMMUNITY
 
 [the zero-immunity proof](../../docs/proofs/PROOF_ZERO_IMMUNITY.md) showed that the residual's diagonal blocks on the extreme sectors (w=0, w=N) vanish for every two-body bilinear H. On the diagonal the break, when present, lives in the boundary sectors 0 < w < N; off the diagonal it can reach the extremes ([V-Effect boundary localization](V_EFFECT_BOUNDARY_LOCALIZATION.md)).
 
-For the 33 OP-broken cases here, the extreme diagonal blocks therefore stay exact at N=3, and the break sits in the blocks the theorem does not cover; in all 33 it reaches the extreme sectors off the diagonal. In 18 of them, every pair whose non-truly terms carry a single X/Y letter (XX+XZ, YZ+ZY, ZX+ZZ, ...), the diagonal is clean and the break sits only in the blocks one weight apart. Among the 33:
-- 14 hard-breaks: the boundary break propagates to off-diagonal eigenvalue structure ⇒ eigenvalue pairing fails.
-- 19 soft-breaks: the boundary break is structured such that off-diagonal eigenvalue parity-symmetry still holds ⇒ eigenvalue pairs intact.
-
-The two categories differ in whether the coupling structure the break lives in is "spectrally symmetric" or not.
+For the 33 OP-broken cases here, the extreme diagonal blocks therefore stay exact at N=3, and the break sits in the blocks the theorem does not cover; in all 33 it reaches the extreme sectors off the diagonal. In 18 of them, every pair whose non-truly terms carry a single X/Y letter (XX+XZ, YZ+ZY, ZX+ZZ, ...), the diagonal is clean and the break sits only in the blocks one weight apart.
 
 ## Hardware run (2026-04-26)
 
@@ -131,7 +127,7 @@ One Hamiltonian per class (XX+YY truly, XY+YX soft, XX+XY hard) was flown on `ib
 | ⟨X₀Z₂⟩ hard_broken (XX+XY) | +0.195 | +0.230 | **+0.205** |
 | Δ(soft − truly) | -0.62 | -0.64 | **-0.72** |
 
-All three values match their Trotter predictions ([MARRAKESH_THREE_LAYERS](../hardware/MARRAKESH_THREE_LAYERS.md), Category E); the two nonzero ones stand at ~13σ (hard) and ~47σ (soft). Job `d7mjnjjaq2pc73a1pk4g`. Raw JSON + breakdown in [`data/ibm_soft_break_april2026/`](../../data/ibm_soft_break_april2026/README.md). The flown soft Hamiltonian is one of the three above that are truly in a turned frame: soft from |+−+⟩ is truly from |+, −i, +⟩ on every two-qubit Pauli the run read, in the Z-dephasing model that fits it, so the soft − truly difference is one dynamics at two middle-qubit states, and the run tests the predictions, not the 3/19/14 split ([MARRAKESH_THREE_LAYERS](../hardware/MARRAKESH_THREE_LAYERS.md), Layer 3).
+All three values match their Trotter predictions ([MARRAKESH_THREE_LAYERS](../hardware/MARRAKESH_THREE_LAYERS.md), Category E); the two nonzero ones stand at ~13σ (hard) and ~45σ (soft). Job `d7mjnjjaq2pc73a1pk4g`. Raw JSON + breakdown in [`data/ibm_soft_break_april2026/`](../../data/ibm_soft_break_april2026/README.md). The flown soft Hamiltonian is one of the three above that are truly in a turned frame: soft from |+−+⟩ is truly from |+, −i, +⟩ on every two-qubit Pauli the run read, in the Z-dephasing model that fits it, so the soft − truly difference is one dynamics at two middle-qubit states, and the run tests the predictions, not the 3/19/14 split ([MARRAKESH_THREE_LAYERS](../hardware/MARRAKESH_THREE_LAYERS.md), Layer 3).
 
 The hardware result is slightly STRONGER than the idealized framework predicts, and the circuit is why: the hardware runs three first-order Trotter steps, and the Trotter prediction gives Δ(soft − truly) = −0.723 against the measured −0.722 ([MARRAKESH_THREE_LAYERS](../hardware/MARRAKESH_THREE_LAYERS.md)). T1 would attenuate the signal, not strengthen it.
 
@@ -145,7 +141,7 @@ The hardware result is slightly STRONGER than the idealized framework predicts, 
 
 **Does not establish:**
 
-- An analytical predictor for which combos are soft vs hard. The structural patterns (matched parities, one-good-term, etc.) are descriptive but not yet derived. **[ANSWERED (2026-06-10): the predictor is the bipartite criterion: *soft ⟺ H's hopping graph is bipartite in the dephasing basis*; bipartite ⟹ soft derived, non-bipartite ⟹ hard is the theorem `WindowedConverseAllGammaClaim` (Tier1Derived, no residual); see [the F103 refinement proof §7](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) and [bipartite chirality of the diagonal cell](BIPARTITE_CHIRALITY_DIAGONAL_CELL.md).]**
+- The bipartite criterion for all 36. Soft exactly when H has a zero diagonal and a bipartite hopping graph in the dephasing basis ([the F103 refinement proof §7](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)) belongs to the diagonal cell of the dephasing letter, where only XY+YX of the 36 lies; read on all 36 it misjudges 20 of the 33 that are not truly.
 - The 3/19/14 split on hardware. One Hamiltonian per class was flown, and the soft one is truly in a turned frame.
 
 ## Longer chains
@@ -193,7 +189,7 @@ count at unit rates is dim ker L = 2 against dim ker(L + 2σ) = 0 for the four p
 
 ## Open questions
 
-- Hardware signature: does anything of the soft category show in a measurement? Not for XY+YX, XY+ZZ and YX+ZZ, which are truly in a frame of one-site turns that keeps the Z-dephasing, nor for XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX and YZ+ZY, which a one-site frame turning the light from Z to Y on some sites carries onto chains Π mirrors exactly (checked at N = 3, 4 and 5); both kinds of frame carry local preparations and readouts to local ones. For the other ten it is open.
+- Hardware signature: does anything of the soft category show in a measurement? Not for XY+YX, XY+ZZ and YX+ZZ, which are truly in a frame of one-site turns that keeps the Z-dephasing, nor for XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX, YZ+ZY, XZ+YZ and ZX+ZY, which a one-site frame turning the light from Z to Y on some sites carries onto chains Π mirrors exactly; both kinds of frame carry local preparations and readouts to local ones. The other eight (XX+XZ, XX+ZX, YY+YZ, YY+ZY, XZ+ZZ, ZX+ZZ, YZ+ZZ and ZY+ZZ) need a frame that joins neighbours, which takes product states out of the products, and for them the question is open.
 
 ## References
 

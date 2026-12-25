@@ -1,29 +1,18 @@
 #!/usr/bin/env python3
-"""[RETRACTED 2026-06-05] This scout's headline claim -- dim(ker L) = 2^(N-r) -- is WRONG. It held only
-for the HARD pairs tested here; for SOFT / partial-support pairs dim(ker L) exceeds 2^(N-r), and the
-actual conserved-sector count is letter-dependent (XX+YY cancels the |00>-|11> channel, so the real
-hopping graph is sparser than the mask). The mask-span rank is NOT a clean spectral fingerprint. See
-simulations/f87_rank_footprint.py for the breakdown and PROOF_F103 §7.10 retraction. The size-perp-rank
-NULL (part 3) still stands. Kept for the honest record.
+"""The span-rank r of the placed masks {x^w p_i} and the obstruction size, on a few pairs.
 
-Door 3 deep: verify the agent's result -- the mask SPAN-RANK reaches the spectrum, the size does not.
-
-The spectral-deepening agent found (rigorously, with letter controls) that of the GF(2) structure of the
-masks, only TWO coarse invariants leave a letter-independent fingerprint on the Liouvillian:
-  - the (1+x)-valuation  -> hard/soft (known);
-  - the span-rank r of the windowed mask set {x^w p_i} -> a conserved-sector multiplicity 2^(N-r) (new),
-the # connected components of H's computational-basis hopping graph = dim of the diagonal commutant.
-The obstruction SIZE (and deg(g_rest)) reach NOTHING letter-independent -- they live in the
-letter-dependent off-diagonal weights, so they stay combinatorial.
-
-This script verifies, bit-exact and myself: (1) # hopping-graph components = 2^(N-r); (2) dim(ker L) =
-2^(N-r), letter-INDEPENDENT (two letter realizations of one mask-pair give the same kernel); (3) the
-NULL: at fixed r the obstruction size varies, so the size is not a function of the spectral handle r.
+  (1)+(2) the graph of the masks has 2^(N-r) components. dim(ker L) = 2^(N-r) for all 16 letter choices of the
+          hard mask-pair {110, 101}; for the soft one {110, 011}, two shifts of one mask, it holds for 14 and
+          fails for XXZ + ZYY and YYZ + ZXX, whose strings share a mask and cancel edges, as XX + YY leaves
+          |00> and |11> unjoined (simulations/f87_rank_footprint.py, PROOF_F103 section 7.10).
+  (3)     at one rank r the obstruction size takes several values, so the size is no function of r.
+          Where it shows is the order of the first odd moment (PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md).
 """
 from __future__ import annotations
 
 import sys
-from itertools import combinations
+from collections import Counter
+from itertools import combinations, product
 from pathlib import Path
 
 import numpy as np
@@ -34,7 +23,6 @@ if sys.platform == "win32":
 
 SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR))
-import framework as fw
 from framework.pauli import _build_kbody_chain
 from framework.lindblad import lindbladian_pauli_dephasing
 
@@ -64,11 +52,10 @@ def n_components(masks, N):
             if ri != rj: parent[ri] = rj
     return len({find(i) for i in range(1 << N)})
 
-def mask_of(letters):
-    m = 0
-    for i, L in enumerate(letters):
-        if L in ("X", "Y"): m |= 1 << i
-    return m
+def words(mask):
+    """The four words of the diagonal cell under Z light on a k = 3 mask: X or Y where the mask flips, I or Z
+    where it does not, an odd number of Y and Z together."""
+    return [w for w in product(*("XY" if b == "1" else "IZ" for b in mask)) if sum(c in "YZ" for c in w) % 2]
 
 def min_odd_dependence(masks):
     masks = sorted(set(masks))
@@ -88,33 +75,28 @@ def dim_ker_L(letter_terms, N, gamma=0.05):
 
 def main():
     print("=" * 88)
-    print("Door 3 deep: the span-rank reaches the spectrum (2^(N-r)); the obstruction size does not")
+    print("The span-rank r and dim(ker L) = 2^(N-r); the obstruction size is no function of r")
     print("=" * 88)
 
-    # (1)+(2): rank -> components -> dim(ker L), letter-independent. Two hard pairs at k=3, N=4.
-    print("\n  (1)+(2) rank r -> #components = 2^(N-r) = dim(ker L), letter-independent:")
-    cases = [
-        # (label, two letter-term realizations of the SAME X/Y mask-pair)
-        ("XYI+YIX masks {110,101}", [[('X','Y','I'),('Y','I','X')], [('Y','X','I'),('X','I','Y')]]),
-        ("XXI+IXX masks {110,011}", [[('X','X','I'),('I','X','X')], [('Y','Y','Z'),('Z','Y','Y')]]),
-    ]
-    N = 4
-    for label, realizations in cases:
-        masks = set()
-        for t in realizations[0]:
-            masks.add(mask_of(t))
-        flips = []
-        k = len(realizations[0][0])
-        for mm in masks: flips += windowed_masks(mm, k, N)
-        r = gf2_rank(flips)
+    # (1)+(2): rank -> components of the masks -> dim(ker L), over every letter choice, k=3, N=4.
+    print("\n  (1)+(2) rank r -> #components = 2^(N-r), and dim(ker L) over the 16 letter choices:")
+    N, k = 4, 3
+    for m1, m2, kind, miss in [("110", "101", "hard", {}),
+                               ("110", "011", "soft", {"XXZ+ZYY": 3, "YYZ+ZXX": 3})]:
+        flips = windowed_masks(int(m1[::-1], 2), k, N) + windowed_masks(int(m2[::-1], 2), k, N)
+        r, odd = gf2_rank(flips), min_odd_dependence(flips)
         comps = n_components(flips, N)
-        kerdims = [dim_ker_L(real, N) for real in realizations]
-        ok = (comps == (1 << (N - r))) and all(kd == comps for kd in kerdims)
-        print(f"    {label}: r={r}  2^(N-r)={1<<(N-r)}  #components={comps}  "
-              f"dim(ker L) per letter realization={kerdims}  {'OK' if ok else 'MISMATCH'}")
+        assert comps == 1 << (N - r) and (odd > 0) == (kind == "hard"), (m1, m2, r, comps, odd)
+        dims = {"".join(a) + "+" + "".join(b): dim_ker_L([a, b], N) for a in words(m1) for b in words(m2)}
+        found = {p: d for p, d in dims.items() if d != comps}
+        assert len(dims) == 16 and found == miss, (m1, m2, found)
+        print(f"    masks {{{m1},{m2}}} ({kind}): r={r}  #components={comps}  dim(ker L): "
+              + ", ".join(f"{d} on {n} of 16" for d, n in sorted(Counter(dims.values()).items()))
+              + (f"  ({', '.join(sorted(found))})" if found else ""))
 
-    # (3) THE NULL: at fixed rank r, the obstruction size varies (size is not a function of r).
-    print("\n  (3) NULL: at fixed span-rank r, the obstruction size spans multiple values:")
+    # (3) at fixed rank r, the obstruction size varies (size is not a function of r).
+    print("\n  (3) at fixed span-rank r, the obstruction size spans multiple values:")
+    several = []
     for k in (4, 5):
         N = 2 * k
         masks_all = [m for m in range(1, 1 << k) if popcount(m) % 2 == 0]
@@ -127,11 +109,13 @@ def main():
             by_r.setdefault(r, set()).add(obs)
         for r in sorted(by_r):
             sizes = sorted(by_r[r])
+            if len(sizes) > 1: several.append((k, r))
             flag = "  <- size varies at fixed r" if len(sizes) > 1 else ""
             print(f"    k={k}: rank r={r} -> obstruction sizes {sizes}{flag}")
+    assert several, "at every rank one size only"
 
-    print("\n  reading: the rank reaches the kernel (2^(N-r), letter-stable); the obstruction size is")
-    print("  independent of r, confirming it stays combinatorial and never reaches the spectrum.")
+    print("\n  reading: the kernel is counted by r on the hard pair whatever the letters, on the soft one for 14")
+    print("  letter choices of 16; the obstruction size is not read off r.")
 
 
 if __name__ == "__main__":

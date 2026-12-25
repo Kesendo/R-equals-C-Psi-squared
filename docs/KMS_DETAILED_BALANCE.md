@@ -187,8 +187,8 @@ Their construction is noninteracting at the quadratic/Majorana level and uses
 stated interacting/k-body model together with the per-site-product-versus-entangled
 count of [CEILING_FOUR_NONLOCAL_CASES](../experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md),
 closed 6 → 4 → 2 → 0 by [PROOF_CEILING_GOLDEN_ROUTER](proofs/PROOF_CEILING_GOLDEN_ROUTER.md)
-within the k = 3 sliding-window soft family under Z dephasing (no case there needs a
-non-local mirror; a thermal gradient is another matter, Question 4). Prior-art coverage and
+for its six named three-letter sums under Z dephasing (others do need a non-local mirror,
+IXI + ZYZ at every N; a thermal gradient is another matter, Question 4). Prior-art coverage and
 equivalence for that interacting, locality-resolved scope remain OPEN. This is
 an object-and-scope comparison, not an ownership, priority, or novelty claim.
 
@@ -509,8 +509,8 @@ w = diag(1, q) with q² = (γ↑ + γ⊥)/(γ↓ + γ⊥) for dephasing at γ⊥
 in the XY plane, the same map reflects L onto −L − c, c = Σ(γ↓ + γ↑ + 2γ⊥) with
 the dephasing included, wherever that ratio is finite, nonzero and the same on
 every set of sites joined by hopping. Where it differs across a hopping bond no
-site-local element of this shape exists at all: applied to the identity, such
-an element would have to produce a product of one-site operators Z_l + κ_l·I,
+site-local element of this shape exists at all: applied to the identity, the
+adjoint of such an element would have to produce a product of one-site operators Z_l + κ_l·I,
 κ_l = (q_l² − 1)/(q_l² + 1), commuting with H, and a hopping bond between
 unequal κ does not ([THE_CUBE_SITE_BY_SITE](../experiments/mirror/THE_CUBE_SITE_BY_SITE.md)). Where fields break M_β,
 F137's chained carrier still gives an element of the shape −L − c: S_XY, the
@@ -780,7 +780,7 @@ hopping a gradient breaks M_β while the spectrum still pairs.
 
 10. **Kawasaki, Mochizuki, Obuse (2022)**: "Topological phases protected by shifted sublattice symmetry in dissipative quantum systems."
    Phys. Rev. B 106, 035408. [arXiv:2201.09283](https://arxiv.org/abs/2201.09283)
-   *Shifted sublattice symmetry: ordinary chiral/sublattice symmetry plus a constant decay-rate shift, eigenvalue pairs ±λ + ia. This is a catalogued comparison for the SHAPE of Π's shifted spectrum. The repository separately establishes an interacting k-body Π and closes the per-site-product-vs-entangled count 6 → 4 → 2 → 0 within the k = 3 sliding-window soft family under Z dephasing (PROOF_CEILING_GOLDEN_ROUTER); equivalence and prior-art coverage remain open.*
+   *Shifted sublattice symmetry: ordinary chiral/sublattice symmetry plus a constant decay-rate shift, eigenvalue pairs ±λ + ia. This is a catalogued comparison for the SHAPE of Π's shifted spectrum. The repository separately establishes an interacting k-body Π and closes the per-site-product-vs-entangled count 6 → 4 → 2 → 0 for six named three-letter sums under Z dephasing (PROOF_CEILING_GOLDEN_ROUTER); equivalence and prior-art coverage remain open.*
 
 11. **Haga et al. (2023)**: Incoherenton paper.
     *XY-weight grading = incoherenton number. Bands but no palindrome.*

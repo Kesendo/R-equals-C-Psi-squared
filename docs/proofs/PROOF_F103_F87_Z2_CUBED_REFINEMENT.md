@@ -1,35 +1,37 @@
 # PROOF F103: F87 Trichotomy Z₂³ Refinement at k=3 (N=4 Empirical Anchor)
 
-**Status:** Tier 1 derived. The 42:8 closed-form rule was found 2026-05-29 (diagonal-cell hardness rule, §6), and its two atomic sub-rules were then unified into a single criterion (§7): a diagonal-cell pair is soft iff H's hopping graph is bipartite in the dephasing letter's eigenbasis. The direction bipartite ⟹ soft is derived (Π followed by a chiral sublattice K). The converse non-bipartite ⟹ hard **closes at full support** (§7.4, 2026-05-30: at k=N a Mixed+Mixed pair has only two flip generators, which always admit the chiral K, settling F111's blocked "Mixed+Mixed = soft" modulo M) and is now **derived in the windowed regime** (§7.5 gives the soft ⟺ bipartite criterion via the K3 triangle and the population Perron mode; §7.6, 2026-06-04, closes the first-order-block premise by degenerate PT + analyticity, adversarially stress-tested at N=4 and N=5): the genericity statement, hard for all but finitely many γ, rests only on standard perturbation theory. The all-γ statement is now a **theorem with no residual** (2026-06-09 the [two-reflection theorem](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) reduced it to two residuals; 2026-06-10 the girth dichotomy retired R-deg and the Pascal-Gram positivity theorem (F117) resolved R-sign: every coefficient of the first nonvanishing odd power-sum is a sum of squares or exactly zero, hence no positive root; see the residual-lemma section). Separately the operator-search is dissolved, since any palindromizer forces a spectral palindrome.
+**Status:** Tier 1 derived. A counting rule gives the 42:8 split (§6), and one criterion gives the rule (§7): a diagonal-cell pair is soft exactly when H's hopping graph is bipartite in the dephasing letter's eigenbasis. Bipartite ⟹ soft is derived (Π followed by a chiral sublattice K, §7.1). Non-bipartite ⟹ hard follows on the whole cell, at every N and k and any strictly positive rates, from the count of the two ends of the spectrum (§7.3, Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md)). A second road, on the letters, shows where the odd cycle lives (§7.4) and how the break begins at first order in γ (§7.5, §7.6), and it reaches every γ > 0 as well: every coefficient of the first nonvanishing odd power-sum is a sum of squares or exactly zero, hence no positive root (the [two-reflection theorem](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) with the Pascal-Gram positivity of F117; see the residual-lemma section).
 **Date:** 2026-05-24
-**Anchor:** N=4, k_body=3, 294 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs (pair count is N-independent at fixed k; the empirical anchor is N=4)
+**Anchor:** N=4, k=3, 294 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs (pair count is N-independent at fixed k; the empirical anchor is N=4)
 **Regenerate:** `simulations/f87_z2cubed_split_n4_k3.py` (~60s)
 
 ## Abstract
 
-F87 classifies Pauli pairs into three buckets (truly, soft, hard) based on how the pair's M-residual closes under a chosen dephase letter. F102 just showed that y-parity is a real third axis on top of the Klein (bit_a, bit_b) signature once Pauli strings reach body count 3 or higher. The natural follow-up question is whether the F87 trichotomy actually splits along the new y-parity axis at k=3, or whether the trichotomy is y-parity-blind. This proof gives the empirical answer at the N=4, k=3 anchor.
+F87 classifies Pauli pairs into three buckets (truly, soft, hard) based on how the pair's M-residual closes under a chosen dephase letter. F102 just showed that y-parity is a real third axis on top of the Klein (bit_a, bit_b) signature once strings with an even and with an odd number of non-identity letters stand side by side, as they do among the three-letter templates here. The natural follow-up question is whether the F87 trichotomy actually splits along the new y-parity axis at k=3, or whether the trichotomy is y-parity-blind. This proof gives the empirical answer at the N=4, k=3 anchor.
 
 The answer is yes, the trichotomy splits cleanly, with five structural patterns that survive across all three dephase letters. The 294 Pauli pairs (this count depends only on the k=3 letter alphabet, not on N) divide into three trichotomy classes, and inside each class, the y-parity axis carves the cells into sub-cells with recognizable shape: truly always lands in y_par = 0, mother-soft always in y_par = 1, the diagonal hard cells split 42:8 with a Y-inversion on the Y-dephasing diagonal, the diagonal soft cells split symmetrically 13:13, and the off-diagonal soft cells split into two named sub-patterns B and C.
 
-The proof begins empirical at the (N=4, k=3) anchor (an exhaustive enumeration verified bit-exactly) and is then closed: §6 gives a closed-form counting rule for the 42:8 split, and §7 supplies the bipartite-chirality mechanism (the soft direction, bipartite ⟹ soft, is derived; the windowed k<N hard-direction converse has since closed in stages, full support §7.4, genericity §7.5/§7.6, and all γ > 0 with no residual via the [two-reflection theorem + Pascal-Gram positivity](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md), closed 2026-06-10). The question whether the pattern is k-stable and N-stable is answered by F105 (N=5, k=3, N-stable, with the diagonal-cell half of it starting at N=4, §6 below) and F106 (N=4, k=4, sharpening to 228:0) as sibling anchors. Together the three anchors map out which parts of the Z₂³ structure are N-stable, which are k-stable, and which depend on the specific (N, k) regime.
+The proof begins empirical at the (N=4, k=3) anchor (an exhaustive enumeration verified bit-exactly) and is then closed: §6 gives a closed-form counting rule for the 42:8 split, and §7 supplies the bipartite-chirality mechanism with both its directions: bipartite ⟹ soft through a chiral operator, non-bipartite ⟹ hard through a count of the two ends of the spectrum, and by a second road on the letters. The question whether the pattern is k-stable and N-stable is answered by F105 (N=5, k=3, N-stable, with the diagonal-cell half of it starting at N=4, §6 below) and F106 (N=4, k=4, sharpening to 228:0) as sibling anchors. Together the three anchors map out which parts of the Z₂³ structure are N-stable, which are k-stable, and which depend on the specific (N, k) regime.
 
-The diagnostic upshot is that the polarity cube has real teeth on the F87 trichotomy. Knowing the Klein signature alone leaves a 50-50 mix in the diagonal hard cells; adding the y-parity axis sharpens that to 42:8. The y-parity refinement is therefore not just a structural curiosity but a tighter classifier for hardware-relevant Pauli-pair analysis.
+The diagnostic upshot is that the polarity cube has real teeth on the F87 trichotomy. The Klein signature alone leaves a diagonal cell mixed, 50 hard pairs of 76; the y-parity axis sorts them into 42 of 55 on the dephasing letter's own side and 8 of 21 on the other. The y-parity refinement is therefore not just a structural curiosity but a tighter classifier for hardware-relevant Pauli-pair analysis.
 
 ## 1. Context
 
-The F87 trichotomy classifies a 2-letter Pauli pair as truly, soft, or hard
-under a chosen dephase letter, based on whether the bilinear's M-residual
-vanishes (truly), spectrally pairs (soft), or remains unpaired (hard).
+The F87 trichotomy classifies a pair of Pauli terms as truly, soft, or hard
+under a chosen dephase letter: the residual M vanishes (truly), or it does not
+and the spectrum of L pairs all the same (soft), or that spectrum does not pair
+(hard).
 
 F102 (`YParityIndependenceAtK3`) established that Y-parity y_par = (#Y) mod 2
-is independent of the Klein (bit_a, bit_b) signature at k_body≥3 (canonical
-counterexample: XYZ vs III, same Klein (0,0), different y_par). This is the
-operator-algebra premise that makes a Z₂³ refinement of any k_body-stable
-classification meaningful at k_body≥3.
+is independent of the Klein (bit_a, bit_b) signature once strings with an even
+and with an odd number of non-identity letters are both admitted (canonical
+counterexample: XYZ vs III, same Klein (0,0), different y_par). Templates of
+three letters, identities among them, have both, and that is the
+operator-algebra premise that makes a Z₂³ refinement meaningful here.
 
 F103 asks: does the F87 trichotomy actually refine into y_par sub-cells at
-k_body=3, or is the trichotomy y_par-blind? Method: enumerate the 294
-Z₂³-homogeneous + Y-par-homogeneous k_body=3 Pauli pairs (this pair count is
+k=3, or is the trichotomy y_par-blind? Method: enumerate the 294
+Z₂³-homogeneous + Y-par-homogeneous k=3 Pauli pairs (this pair count is
 alphabet-only, N-independent; classification is then carried out at the
 N=4 chain), classify each under Z / X / Y dephasing, bucket by (Klein ×
 dephase letter × y_par × trichotomy class).
@@ -73,11 +75,11 @@ why it always needed its own tools throughout this refinement family.
 
 The Python framework's `classify_pauli_pair(chain, terms, dephase_letter=...)`
 returns one of {'truly', 'soft', 'hard'} for a Pauli pair under single-letter
-dephasing at chain N=4. For k_body=3 pairs the framework dispatches to a
+dephasing at chain N=4. For k=3 pairs the framework dispatches to a
 k-body builder (sliding-window over chain sites).
 
 Enumeration constraints:
-- Both terms have k_body=3 (no identity-padded letters)
+- Both terms are words of three letters from {I, X, Y, Z}, the all-identity word left out
 - Both terms share the same Klein index (bit_a, bit_b)
 - Both terms share the same y_par (#Y mod 2)
 - Pair is unordered (deduplicated)
@@ -96,9 +98,8 @@ Klein    y_par=0  y_par=1  total
 The (1,1) inversion (21 / 55 instead of 55 / 21 like (0,1) / (1,0)) reflects
 that at k=3 Klein (1,1) admits 6 y_par=0 letter-triples and 10 y_par=1
 letter-triples, inverted relative to (0,1) and (1,0)'s 10 / 6 split (Y is the
-unique Klein-(1,1) letter, so a Klein-(1,1) k=3 string with even #Y must use
-exactly one Y plus two non-Y Klein-(1,1)-summing letters; the count
-mechanically inverts vs the off-axes).
+one letter that is Klein-(1,1) by itself; with an even number of Y's a word of
+this cell holds one X, one Z and one I, in six orders).
 
 ## 3. Five Observed Patterns
 
@@ -211,9 +212,9 @@ Klein           y0  y1  tot    y0  y1  tot    y0  y1  tot
    chain-adjacent positions; the second clause needs two windows, see §6)
    derives the 42:8 and the Y-inversion by counting, verified bit-exact at N=4 and N=5.
    §7 then unifies the two atomic sub-rules into one bipartite-chirality criterion and
-   derives the bipartite ⟹ soft direction from the palindrome; the converse is the
-   windowed theorem of §7.5-§7.6, closed at every γ > 0 by the residual lemma after §7.6
-   (WindowedConverseAllGammaClaim).
+   derives the bipartite ⟹ soft direction from the palindrome; the converse is the count
+   of §7.3 and, on the letters, the windowed theorem of §7.5-§7.6 with the residual lemma
+   after it (WindowedConverseAllGammaClaim).
 
 2. **N>4 and k>3 universality. ANSWERED for the hard diagonal cell through k = 5.** In N: the (42, 8, 50)
    numbers hold at N=5 (F105's anchor, spectrally) and through N=8 (§7's criterion,
@@ -286,13 +287,10 @@ F105, and the k=3 parts of F107 / F110), with the floor applying to the diagonal
 alone: F107's truly-forces-y_par=0 is a theorem at every N and needs none. The k=4 228:0 split
 (F106) is the sibling case of rule (a) at k=4, i.e. F111's pure-D template rule.
 
-**Remaining.** §7 supplies the palindrome-level mechanism the §6 rule was missing: the two
-atomic sub-rules turn out to be the two ways of breaking a single criterion (bipartiteness of
-H's hopping graph), and the soft direction is derived from the palindrome. (a) is the k=3 face
-of [F111](PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md)'s pure-D template rule. The converse
-(non-bipartite ⟹ hard) has since closed in stages: full support (§7.4), genericity in the
-windowed regime (§7.5/§7.6), and all γ > 0 with no residual since 2026-06-10 (the residual-lemma section and
-the [two-reflection monomial theorem](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md)).
+**Why the rule holds.** §7 supplies the mechanism: the two atomic sub-rules are the two ways
+of breaking a single criterion, the bipartiteness of H's hopping graph, and both directions of
+it are derived there. (a) is the k=3 face of
+[F111](PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md)'s pure-D template rule.
 
 ## 7. The bipartite-chirality mechanism: why (a) and (b) hold (2026-05-29)
 
@@ -302,12 +300,12 @@ one fact about the pair's Hamiltonian H = t₁ + t₂.
 Read H in the **dephasing letter's eigenbasis**: for D = Z this is the computational basis; for
 X and Y, rotate each site by the single-qubit gate that sends D to Z (Hadamard for X, the Y→Z
 rotation for Y). In that basis the diagonal letters {I, D} are diagonal and the off-diagonal
-letters are the hops, so H is a real hopping matrix. Let **G_H** be its graph: one node per
+letters are the hops, so H is a hopping matrix. Let **G_H** be its graph: one node per
 basis state, an edge a–b wherever H[a,b] ≠ 0.
 
 **Criterion.** A diagonal-cell pair is soft iff G_H is bipartite (2-colourable, zero diagonal);
-hard iff not. Verified bit-exact with zero mismatches over the entire diagonal cell at N=4 (all
-three dephase letters) and N=5
+hard iff not. Verified bit-exact with zero mismatches over the entire diagonal cell at N=4 and N=5,
+for all three dephase letters
 ([`f87_42_8_bipartite_fullcell.py`](../../simulations/f87_42_8_bipartite_fullcell.py)), and
 pair by pair at N=3 as well, where it correctly tracks the counts down to 34:0 and 21:21; the
 criterion's cell counts are swept to N=8
@@ -324,25 +322,27 @@ dissipator D.
 
 Follow the spectrum through two mirrors.
 
-1. **First mirror, Π (always available).** In the diagonal cell every term's residual is
-   one-sided, the F80 structure: M = Π·L·Π⁻¹ + L + 2σ = −2i·(H⊗I), bit-exact for soft and hard
-   alike (it is *not* the discriminator). So Π·L·Π⁻¹ = −L − 2σ + M = **−i{H,·} − D − 2σ**:
-   conjugation by Π turns the commutator i[H,·] into the anticommutator. Π is unitary, so
-   Spec(L) = Spec(−i{H,·} − D − 2σ).
+1. **First mirror, Π (always available).** A term of the diagonal cell holds an odd number of
+   exactly one of two letters, the dephasing letter and the letter Π exchanges it with (Y under
+   Z and X, Z under Y), so its residual stands on one side of ρ
+   ([F80](PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain"), and the two terms of a
+   y_par-homogeneous pair stand on the same side. In the sub-cell of the pure-D templates the
+   odd letter is the dephasing letter, and the residual M = Π·L·Π⁻¹ + L + 2σ is
+   M(ρ) = 2i·ρH, for soft and hard alike (it is *not* the discriminator). So
+   Π·L·Π⁻¹ = −L − 2σ + M = **i{H,·} − D − 2σ**: conjugation by Π turns the commutator into the
+   anticommutator. Π is unitary, so Spec(L) = Spec(i{H,·} − D − 2σ).
 
-2. **Second mirror, the chiral K (only if bipartite).** With W = K⊗I and KHK = −H,
-   W(−i{H,·})W⁻¹ = −i(KHK ⊗ I + I ⊗ Hᵀ) = −i(−H⊗I + I⊗Hᵀ) = +i[H,·], while WDW⁻¹ = D. So W
-   conjugates (−i{H,·} − D) into (i[H,·] − D) = −L, giving Spec(−i{H,·} − D) = Spec(−L).
+2. **Second mirror, the chiral K (only if bipartite).** Let W be right multiplication by K,
+   W(ρ) = ρK. As KHK = −H, conjugation by W turns ρ ↦ ρH into ρ ↦ −ρH, and it leaves ρ ↦ Hρ
+   and D alone. So W conjugates (i{H,·} − D) into (i[H,·] − D) = −L, giving
+   Spec(i{H,·} − D) = Spec(−L).
 
 Composing, Spec(L) = Spec(−L − 2σ): the spectrum is symmetric about the palindrome centre −σ.
 **Soft.** The palindrome that Π alone could not deliver here (M ≠ 0) is delivered by Π followed
-by the chiral K. All three links verified bit-exact
+by the chiral K. In the other sub-cell the residual stands on the other side,
+M(ρ) = −2i·Hρ and Π·L·Π⁻¹ = −i{H,·} − D − 2σ, and the second mirror is W(ρ) = Kρ. The links
+are checked exactly on a soft pair from each sub-cell, under Z-dephasing at N = 4
 ([`f87_bipartite_chiral_witness.py`](../../simulations/f87_bipartite_chiral_witness.py)).
-
-The derivation rests on the F80 one-sidedness M = −2i(H⊗I) (Tier-1 for chain bilinears,
-verified bit-exact for the k=3 diagonal cell here); given it, links 1 and 2 are exact algebra
-plus the 2-colouring construction. For a y_par = 1 cell the residual sits on the bra side
-(M = −2i(I⊗Hᵀ)) and the mirror is W = I⊗K; the argument is identical.
 
 ### 7.2 The two atomic rules are the two ways to break bipartiteness
 
@@ -365,44 +365,51 @@ cycle of (b) is concretely a **K3 triangle**: the three popcount-2 edge-masks of
 triangle on three consecutive chain sites (only the windows {0,1,2} and {1,2,3} occur at N=4),
 the minimal odd 𝔽₂-relation in the edge-mask set
 ([`f87_oddcycle_scout.py`](../../simulations/f87_oddcycle_scout.py)). That triangle is the
-explicit 𝔽₂ object §7.3's converse must turn into a spectral asymmetry.
+explicit 𝔽₂ object that §7.5 turns into a spectral asymmetry.
 
 So the §6 rules (a) and (b) are the two faces of one classical criterion, and the soft side is
 derived from the palindrome.
 
-### 7.3 The open edge: the converse
+### 7.3 The converse: non-bipartite ⟹ hard
 
-What remains is **non-bipartite ⟹ hard**: that when no chiral K exists, no operator restores
-the palindrome and the spectrum genuinely fails to pair. This is verified, not yet proved:
+When no chiral K exists, no operator restores the palindrome and the spectrum fails to pair. A
+count at the two ends of the spectrum shows it, Theorem 2 of the
+[complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md). Let every rate be strictly
+positive. The operators at the eigenvalue 0 are the diagonal matrices that commute with H, one
+dimension for each connected component of G_H. Those at −2σ are the products F·Δ that commute
+with H, F = X^⊗N and Δ diagonal. In this cell F·H·F = −H, so F·Δ commutes with H exactly when
+H_ij·(Δ_i + Δ_j) = 0 for all i and j: one dimension for each component that is 2-colourable
+with zero diagonal, none for any other. In a paired spectrum the two counts are equal, so every
+component is 2-colourable with zero diagonal, and G_H is bipartite. The argument asks nothing
+of N or of k, and the rates may differ from site to site. Of F it asks only that it reverses H and
+every Z_l, so any other operator that does serves as well
+([the windowed converse §7](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md#7-any-lit-chiral-serves)).
 
-- zero mismatches over the whole diagonal cell at N=4 (all letters) and N=5;
-- the failure is genuine, not a near-miss. The best possible (optimal-assignment) pairing
-  λ ↔ −λ−2σ leaves a residual of order 10⁻¹ for hard pairs against 10⁻¹⁴ for soft
-  ([`f87_bipartite_chiral_witness.py`](../../simulations/f87_bipartite_chiral_witness.py)).
+The break is measured as well, and it is no near-miss:
+
+- zero mismatches over the whole diagonal cell at N=4 and N=5, for all letters;
+- the best possible (optimal-assignment) pairing λ ↔ −λ−2σ leaves a residual of order 10⁻¹ for
+  hard pairs against 10⁻¹⁴ for soft (N = 4, γ = 0.05 at J = 1;
+  [`f87_bipartite_chiral_witness.py`](../../simulations/f87_bipartite_chiral_witness.py)).
 
 One half of the palindrome survives unconditionally, even when hard: the Lindbladian's spectrum
 is closed under complex conjugation, so the **frequency marginal** {Im λ} is always symmetric
-about 0. What breaks is the **decay structure**, the real parts no longer pair about −σ.
-Proving that the odd cycle (or the lifted diagonal) forces this break, with no escape through
-some non-chiral similarity, is the same flavour of obstruction that F111's soft direction left
-open. The gain is that the question now has a sharp classical shape: it is exactly the claim
-that a non-bipartite hopping graph admits no spectrum-pairing symmetry commuting with the
-dephasing. And §7.4 shows the converse is not monolithic: at full support it closes outright,
-and only the windowed regime stays open.
+about 0. What breaks is the count at the two ends, 0 being an eigenvalue more often than −2σ.
 
-The windowed regime has since been reduced to a validated **first-order-in-γ** statement. At γ=0
+The rest of §7 is a second road, on the letters: where the odd cycle lives, and how the break
+grows with the rate. In the windowed regime the break is of **first order in γ**. At γ=0
 the Liouvillian L = −i[H,·] is purely imaginary, hence symmetric about −σ (soft); the break grows
 first order in the dephasing tick, and the degenerate first-order dephasing block (D̂ diagonalized
 within each degenerate-frequency subspace) reproduces it bit-exact, with c = 0 ⟺ bipartite. The
-tempting moment proof looked ruled out at the time: D̂ is diagonal in the computational basis
-(D̂|i⟩⟨j| = −2·Hamming(i⊕j)·|i⟩⟨j|, the Absorption Theorem), and the low odd spectral moments
-Tr((L+σ)^{2k+1}) of the genuine-cycle pairs vanish, so at low order the break is moment-invisible,
-a set-pairing asymmetry. Seen again 2026-06-09: the blindness is depth, not principle. The
-[windowed monomial theorem](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) shows the first nonvanishing
-odd moment sits at m\* = 2ℓ + deg and *is* the break, a positive monomial in γ (a lifted diagonal
-is nonzero already at first order, p₃ = 9216·γ for IIZ+IZI; the K3 cycle waits until p₉), so the
-moment route closes the converse after all, with no residual since 2026-06-10 (the residual-lemma section
-below). That set-level statement is also derived in §7.5 (the odd cycle obstructs the chiral
+low moments do not see it: D̂ is diagonal in the computational basis
+(D̂|i⟩⟨j| = −2·Hamming(i⊕j)·|i⟩⟨j|, the Absorption Theorem), and the odd spectral moments
+Tr((L+σ)^m) of a genuine-cycle pair vanish below m = 2ℓ + 1, ℓ the odd girth, so at low order the break is moment-invisible,
+a set-pairing asymmetry. The blindness is depth, not principle: the
+[windowed converse](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) shows the first nonvanishing
+odd moment sits at m\* = 2ℓ + deg and *is* the break, a polynomial in γ with no negative coefficient (a lifted
+single-site Z is nonzero already at first order, p₃ = 9216·γ for IIZ+IZI at N = 4; the cycle XXZ+XZX waits until
+p₉), so the moment route closes the converse too, at every γ > 0 (the residual-lemma section
+below). The set-level statement is also derived in §7.5 (the odd cycle obstructs the chiral
 functional that would supply the gain channel's reflection-floor mode, pairing its population
 Perron mode), modulo the first-order reduction itself. See
 [Bipartite Chirality Diagonal Cell](../../experiments/mirror/BIPARTITE_CHIRALITY_DIAGONAL_CELL.md).
@@ -411,8 +418,9 @@ Perron mode), modulo the first-order reduction itself. See
 
 The bipartite test has a linear-algebra reading that makes one regime provable. In the dephasing
 basis a Pauli term acts as a single bit-flip mask (its off-diagonal X/Y positions), so H's hopping
-graph G_H is the Cayley graph of the set S of distinct edge masks {a ⊕ b : H[a,b] ≠ 0}. G_H is
-bipartite iff there is a **linear** functional φ: 𝔽₂^N → 𝔽₂ with φ(s) = 1 for every s ∈ S; then
+graph G_H lies in the Cayley graph of the set S of distinct edge masks {a ⊕ b : H[a,b] ≠ 0}, and
+can be smaller where two terms with one mask cancel. G_H is
+bipartite if there is a **linear** functional φ: 𝔽₂^N → 𝔽₂ with φ(s) = 1 for every s ∈ S; then
 color(a) = φ(a) is a proper 2-colouring, and that φ is exactly the chiral K = diag((−1)^φ⁽ᵃ⁾) of
 §7.1. Such a φ exists iff S carries no odd 𝔽₂-relation.
 
@@ -421,9 +429,9 @@ on an N-site chain with k = N places once, so each term contributes exactly one 
 pair (neither term a pure-D template, so both off-diagonal) gives **|S| ≤ 2**. Two nonzero vectors
 A₁, A₂ in 𝔽₂^N are either equal or independent (over 𝔽₂ the only nonzero scalar is 1), and in both
 cases the system φ(A₁) = φ(A₂) = 1 is consistent, so φ always exists. Hence every full-support
-Mixed+Mixed pair is bipartite, therefore soft (§7.1, modulo the F80 one-sidedness M = −2i(H⊗I)).
+Mixed+Mixed pair is bipartite, therefore soft (§7.1).
 This is **F111's blocked converse "Mixed+Mixed = soft", now closed** for the k = N = 4 cell it
-concerns (modulo M), and the chiral K is exhibited constructively as the separating functional φ.
+concerns, and the chiral K is exhibited constructively as the separating functional φ.
 
 Measured ([`f87_flip_generators.py`](../../simulations/f87_flip_generators.py)): at full support
 max |S| = 2 and every Mixed+Mixed pair is bipartite, at both N = 3 (k = 3: 42 soft, 0 hard) and
@@ -435,11 +443,11 @@ third mask appears only when a term is placed at more than one **window**, i.e. 
 contrast is sharpest at body count k = 3: at N = 3 it is full support (one window, |S| ≤ 2, every
 Mixed+Mixed pair soft, though the diagonal cell still carries its 34 template-driven hard pairs by
 rule (a)), while at N = 4 the sliding window gives |S| up to 4 and 16 hard pairs. So rule (b)'s odd
-cycle is a *windowed* phenomenon (k < N), not a property of the body count itself. The genuinely
-open part of §7.3 is therefore exactly the windowed regime; full support is settled.
+cycle is a *windowed* phenomenon (k < N), not a property of the body count itself. At full support
+the non-bipartite pairs are exactly those with a pure-D template.
 
 **Regenerate:** [`f87_42_8_bipartite_fullcell.py`](../../simulations/f87_42_8_bipartite_fullcell.py)
-(the criterion, all three letters, N=4 and N=5),
+(the criterion, all three letters at N=4 and N=5),
 [`f87_bipartite_chiral_witness.py`](../../simulations/f87_bipartite_chiral_witness.py)
 (the three derivation links plus the optimal-pairing residual), and
 [`f87_flip_generators.py`](../../simulations/f87_flip_generators.py) (the flip-generator count,
@@ -447,9 +455,9 @@ full support vs windows).
 
 ### 7.5 The windowed converse, derived (2026-06-04)
 
-The windowed rule-(b) converse, non-bipartite ⟹ hard, is now derived, modulo the one pre-existing
-premise of §7.3 (that the first-order-in-γ degenerate block reproduces the all-orders F87 break).
-Two independent routes, each verified bit-exact.
+The windowed rule-(b) converse, non-bipartite ⟹ hard, read on the letters, is derived here modulo
+one premise (that the first-order-in-γ degenerate block reproduces the all-orders F87 break), which
+§7.6 closes. Two independent routes, each verified bit-exact.
 
 **The operator-search is dissolved (assumption-free).** "No operator restores the palindrome" was
 never an operator-enumeration problem. For any invertible superoperator W, W L W⁻¹ = −L − 2σ forces
@@ -457,10 +465,11 @@ spec(L) = spec(−L − 2σ): a similarity preserves the characteristic polynomi
 roots-with-multiplicity are the eigenvalue multiset, with no diagonalizability or chirality assumed.
 Contrapositive: spec(L) ≠ spec(−L − 2σ) ⟹ no palindromizer of any kind exists (chiral, diagonal,
 non-diagonal, arbitrary). So the converse is exactly "non-bipartite ⟹ spec(L) ≠ spec(−L − 2σ)", and
-the "no escape through some non-chiral similarity" worry of §7.3 is closed. Verified spec-broken ⟺
-hard across 236 pairs (N=4 all three letters, N=5 Z), clean gap (soft ≤ 10⁻¹³, hard ≥ 0.65); the only
-apparent exceptions are two soft pairs whose L is defective at γ=1 (a Jordan-block artifact that lifts
-at generic γ, the chiral-K similarity W L W⁻¹ = −L − 2σ holding exactly throughout).
+no non-chiral similarity is an escape. Verified on all 168 Mixed+Mixed pairs (N=4 all three letters,
+N=5 Z): the spectrum pairs exactly where H's graph, in the eigenbasis of the dephasing letter, has a
+2-colouring. At γ=1 sixteen of the 42 L at N=4 under Z are not diagonalizable, eight of them soft and
+eight hard, and an eigenvalue solver loses digits there: on two soft pairs the computed spectra miss each
+other by 10⁻⁵, while the chiral-K similarity W L W⁻¹ = −L − 2σ holds on them as on every soft pair.
 [`f87_specB_final.py`](../../simulations/f87_specB_final.py),
 [`f87_specB_defective.py`](../../simulations/f87_specB_defective.py).
 
@@ -470,28 +479,32 @@ restricted to H's commutant W₀, and the first-order shift operator the block a
 D̂ = Q − N·I (the dissipator Σ_l (Z_l · Z_l − ·), which is what `f87_block_localize.py` builds). Each
 Ad_{Z_l} has eigenvalues ±1, so spec(Q) ⊆ [−N, +N] and spec(D̂) ⊆ [−2N, 0]. Because Σ_l Z_l² = N·I,
 the identity (the population row-sum) is always an eigenvector with eigenvalue +N of Q (0 of D̂): a
-Perron mode always present. The pair is soft iff the opposite extreme −N is also attained in Q,
+Perron mode always present. For two Mixed templates the pair is soft iff the opposite extreme −N is also attained in Q,
 equivalently iff D̂ is symmetric about its centre −N (this is the discriminator, not whether −N is
-D̂'s minimum). And ω = 0 is decisive: the +N mode can only
-be palindrome-paired by another ω = 0 mode (partners share ω, and 0 = −0), so when −N is absent the +N
+D̂'s minimum); a pure-D template puts entries on H's diagonal, and there the two extremes would have to be
+attained equally often (§7.3). And ω = 0 is decisive: the +N mode can only
+be palindrome-paired by another ω = 0 mode (partners sit at ω and −ω), so when −N is absent the +N
 Perron mode is globally unpaired and no nonzero-ω block can rescue it.
 
 Now −N is attained iff there is an anti-diagonal element in W₀. The equation Σ_l Z_l A Z_l = −N·A
 forces, per site, Z_l A Z_l = −A, so A_{ij} ≠ 0 only when i and j differ in every bit: A is
 anti-diagonal, A = F·D with F = X^⊗N. Every diagonal-cell term carries odd #Y + #Z, so F H F = −H
-(Fact A); combined with the chiral K H K = −H of a bipartite graph this gives (FK) H (FK) = H, i.e.
+(Fact A); combined with the chiral K H K = −H of a bipartite graph this gives (FK) H (FK)⁻¹ = H, i.e.
 [FK, H] = 0, so the required anti-diagonal commutant element is exactly A = FK. Conversely an
 anti-diagonal commutant element forces {H, D} = 0, i.e. H_{ij}(d_i + d_j) = 0 on every edge, the
-chiral-K 2-colouring system, solvable iff G_H is bipartite iff S carries no odd 𝔽₂-relation. The K3
-triangle is precisely that odd relation. So
+chiral-K 2-colouring system. It has a nonzero solution iff S carries no odd 𝔽₂-relation. Without one,
+G_H is bipartite. With one, no two placed strings share a mask: a shared one, p₁·x^{w₁} = p₂·x^{w₂} in the
+polynomials of §7.7, gives p₁ and p₂ the same (1 + x)-adic valuation, and then every relation is even. So
+no matrix element cancels, G_H looks the same from every basis state, every component holds an odd
+cycle, and D = 0. At k = 3 the odd relation is the K3 triangle. So
 
-  triangle ⟹ no chiral K ⟹ no anti-diagonal commutant element ⟹ −N absent ⟹ +N Perron unpaired
+  odd relation ⟹ no chiral K ⟹ no anti-diagonal commutant element ⟹ −N absent ⟹ +N Perron unpaired
   ⟹ ω = 0 block asymmetric ⟹ hard.
 
-Every link is verified bit-exact over the N=4 Z diagonal cell (the eight readings soft ⟺ block ⟺
-channel-floor ⟺ anti-diagonal ⟺ commutant ⟺ 2-colouring ⟺ φ ⟺ bipartite, all 42/42), with the soft
-eigenmode confirmed to be A = FK (residual 10⁻¹⁵) and "no nonzero 2-colouring ⟺ φ exists ⟺ no odd
-relation" an exact GF(2) identity (0 mismatches over 1200 random graphs). The argument is written in
+Every link is verified over the 42 Mixed+Mixed pairs of the N=4 Z diagonal cell (the class against six
+readings, block, channel floor, anti-diagonal mode, 2-colouring system, φ and bipartite graph, all 42/42),
+with the soft eigenmode confirmed to be A = FK (residual 10⁻¹⁵) and "nonzero 2-colouring ⟺ φ exists ⟺ no
+odd relation" an exact GF(2) identity (0 mismatches over 1200 random graphs). The argument is written in
 the Z eigenbasis; for X and Y dephasing it runs in the rotated basis of §7, and the basis-free
 spec ⟺ hard above already covers all three letters.
 [`f87_specA_final_table.py`](../../simulations/f87_specA_final_table.py),
@@ -499,7 +512,7 @@ spec ⟺ hard above already covers all three letters.
 [`f87_specA_blocklock.py`](../../simulations/f87_specA_blocklock.py),
 [`f87_specA_cayley_pure.py`](../../simulations/f87_specA_cayley_pure.py).
 
-**What remains, and its closure.** The triangle is the unique odd 𝔽₂-relation that obstructs the
+**What remains, and its closure.** An odd 𝔽₂-relation obstructs the
 chiral functional, which is exactly the anti-diagonal mode that would supply the channel's −N
 reflection and pair the population Perron +N. The one premise §7.5 leaned on, that the first-order
 ω = 0 block asymmetry is equivalent to the all-orders F87 hardness, is itself closed in §7.6 below
@@ -510,24 +523,25 @@ standard perturbation theory.
 
 **The first-order reduction is exact (degenerate PT, no Jordan).** Write L(γ) = −i[H, ·] + γ·D, affine
 in γ. The unperturbed L₀ = −i[H, ·] is normal (H ⊗ I and I ⊗ Hᵀ commute and each is normal), so it is
-diagonalizable in the coherence eigenbasis |E_a⟩⟨E_b| with eigenvalues −iω (ω = E_a − E_b), no defect
-(cond ≈ 63). Standard degenerate perturbation theory then gives the O(γ) eigenvalue corrections within
+diagonalizable in the coherence eigenbasis |E_a⟩⟨E_b| with eigenvalues −iω (ω = E_a − E_b), no
+defect. Standard degenerate perturbation theory then gives the O(γ) eigenvalue corrections within
 each degenerate-ω sector as the eigenvalues of the projected perturbation, the M_ω block: the
-Richardson-extrapolated γ → 0 eigenvalue slopes equal spec(M_ω) to 10⁻⁹ across every ω-block, at N = 4
-(19 blocks) and N = 5 (101 blocks), zero ω-cluster-size mismatch, A(γ) ∼ γ¹ (log-log slope 1.00, ruling
+Richardson-extrapolated γ → 0 eigenvalue slopes equal spec(M_ω) to 3·10⁻⁹ across every ω-block of three
+pairs at N = 4 (5, 19 and 19 blocks), zero ω-cluster-size mismatch, A(γ) ∼ γ¹ (log-log slope 1.00, ruling
 out a Puiseux/Jordan √γ). So the spectral asymmetry A(γ) = OT-distance(spec L, spec(−L − 2σ)) is
-A(γ) = c·γ + O(γ²), c the ω = 0 block asymmetry, c ≠ 0 ⟺ non-bipartite (§7.5).
+A(γ) = c·γ + O(γ²), where every ω-block may add to c and an asymmetric ω = 0 block alone makes it
+nonzero: c ≠ 0 ⟺ non-bipartite (§7.5).
 
 **Genericity from analyticity.** spec(L(γ)) = spec(−L(γ) − 2σ) iff char_L(x; γ) = char_{−L−2σ}(x; γ);
 since L is affine in γ, the coefficient differences Δ_j(γ) are polynomials in γ. If c ≠ 0 then
 A(γ) ≠ 0 for small γ > 0, so some Δ_j ≢ 0, so the soft set {γ : spec L = spec(−L − 2σ)} is the common
 zero-set of finitely many nonzero polynomials, hence finite. Non-bipartite ⟹ hard for all but finitely
 many γ. The F87 classification point (γ = 0.05, J = 1) is not an exception: there all 16 hard pairs are
-spec-broken (OT ≥ 0.053) and all 26 soft pairs spec-exact (≤ 2·10⁻¹³), at N = 4 and N = 5, and a
+spec-broken (by 0.052 or more) and all 26 soft pairs spec-exact (≤ 3·10⁻¹³), at N = 4 and N = 5, and a
 700-point γ-sweep (400 dense in [0.005, 2] + 300 random) finds the closest any hard pair comes to
-restoration is 3.6·10⁻³ (at the smallest γ, as γ → 0), zero suspicious points for γ > 10⁻³. The only γ
-where a soft pair's L is defective (e.g. γ = 1, a Jordan artifact lifting at γ = 1.0001) are isolated
-and on the soft side, where the chiral-K similarity holds exactly throughout.
+restoration is 3.6·10⁻³ (at the smallest γ, as γ → 0), zero suspicious points for γ > 10⁻³. At γ = 1,
+where eight of the soft L are not diagonalizable, a solver's spectra show a gap of 10⁻⁵ on two of them,
+gone at γ = 1.0001; the chiral-K similarity holds at every γ.
 
 **So the windowed converse is derived.** non-bipartite ⟹ c ≠ 0 (§7.5) ⟹ hard for generic γ (this
 bridge); bipartite ⟹ soft for all γ (the chiral K, §7.1). The "first-order ⟹ all-orders" link is
@@ -535,21 +549,20 @@ exactly the genericity argument: a first-order break cannot be healed at higher 
 isolated accidental γ, which the physical γ avoids. The premise rests only on standard degenerate PT
 (valid because L₀ is normal) and the reading of hardness as palindrome-breaking for generic γ.
 
-**Adversarially stress-tested.** Five potential holes were each ruled out by computational
-counterexample search at N = 4 and N = 5: degenerate-PT validity, the OT first-order behaviour (no
-cross-block cancellation; the break sits specifically in the ω = 0 block for every hard pair), the
+**Adversarially stress-tested.** Five potential holes were searched for a counterexample at N = 4, and
+at the one rate γ₀ = 0.05 at N = 5 too, and none was found: degenerate-PT validity, the OT first-order
+behaviour (no cross-block cancellation; the ω = 0 block is asymmetric for every hard pair), the
 genericity (the 700-point sweep), higher-order healing (none on the γ-line up to γ = 2), and the soft
 direction (K H K = −H exactly for all 26 soft pairs). Probes:
 [`f87_premise_scout.py`](../../simulations/f87_premise_scout.py) (the genericity backbone) and the
 seven-script adversarial battery:
 [`f87_premiseC_blockPT.py`](../../simulations/f87_premiseC_blockPT.py) (degenerate-PT validity, at N = 4),
-[`f87_premiseC_omega0.py`](../../simulations/f87_premiseC_omega0.py) (the ω = 0 localization, no
+[`f87_premiseC_omega0.py`](../../simulations/f87_premiseC_omega0.py) (the ω = 0 block, no
 cross-block cancellation),
 [`f87_premiseC_genericity.py`](../../simulations/f87_premiseC_genericity.py) (the 700-point sweep
 and higher-order healing),
 [`f87_premiseC_physical.py`](../../simulations/f87_premiseC_physical.py) (the same at the physical
-γ₀ = 0.05, on the greedy and optimal-transport break measures; the algebraic char-poly gap
-corroborates both at N = 4 and overflows double range at N = 5),
+γ₀ = 0.05, at N = 4 and 5, the classes read off the masks and the breaks off the spectra),
 [`f87_premiseC_softK.py`](../../simulations/f87_premiseC_softK.py) and
 [`f87_premiseC_defective.py`](../../simulations/f87_premiseC_defective.py) (the soft direction, and
 the defective-γ = 1 pairs pinned as diagonalization artifacts), and
@@ -559,31 +572,27 @@ yield). With
 [`f87_break_gamma_scaling.py`](../../simulations/f87_break_gamma_scaling.py) and
 [`f87_block_localize.py`](../../simulations/f87_block_localize.py) as the first-order anchors.
 
-With this, the windowed rule-(b) converse is fully derived (modulo standard perturbation theory), so
-the F87 diagonal-cell soft ⟺ bipartite criterion is a theorem at the physical γ for k = 3, N = 4 and
-N = 5 (the regimes where the accidental-soft-point question was exhaustively checked; the general-N
-all-γ statement is the residual lemma below, closed 2026-06-10 with no residual). The typed `F87DiagonalCellBipartiteWitness` / `BipartiteChirality` claims are correspondingly
-Tier1Derived-eligible; the formal promotion (with the tier tests and the registry inventory) is a
-deliberate follow-up.
+With this, the windowed rule-(b) converse is derived on the letters for all but finitely many γ, and the
+residual lemma below excludes an accidental soft point at every γ > 0. The typed `F87DiagonalCellBipartiteWitness` and
+`F87DiagonalCellBipartiteWitnessSet` carry the soft ⟺ bipartite criterion as Tier1Derived.
 
 **Scope: the derivation is not k = 3 specific.** Nothing in §7.5 or §7.6 uses k = 3. Fact A
 (F H F = −H) holds for every diagonal-cell term at any k, since #Y + #Z is the Klein cell's defining
 bit_b parity (odd in the (0,1) cell); the Perron / anti-diagonal / chiral-K criterion and the
 degenerate-PT + analyticity bridge are k-agnostic (the latter uses only that L₀ is normal and L is
-affine in γ, true for any H). So the windowed converse holds for any k < N in the diagonal cell. Spot
--checked at the next case, k = 4 windowed (N = 5): Fact A, soft ⟺ bipartite, and soft ⟺ spec-exact at
+affine in γ, true for any H). So for two Mixed templates of the diagonal cell the windowed converse holds for any k < N (with a pure-D template it is §7.3's). Spot-checked
+at the next case, k = 4 windowed (N = 5): Fact A, soft ⟺ bipartite, and soft ⟺ spec-exact at
 the physical γ all hold over a 6-soft + 6-hard sample
 ([`f87_k4_windowed_check.py`](../../simulations/f87_k4_windowed_check.py)). The shape of that odd 𝔽₂-relation is a genuine
 (k, window-count) family, not a uniform triangle: §7.7 derives its size law max = min(2W − 1, 2k − 3)
 in the GF(2)[x] picture, with the K3 triangle of §7.2 as the W = 2 / k = 3 face. None of that touches
-the §7.5/§7.6 derivation, which proves soft ⟺ bipartite ⟺ hard from the EXISTENCE of an odd cycle,
-shape-agnostic.
+the §7.5/§7.6 derivation, which reads soft or hard from whether an odd cycle EXISTS, whatever its
+shape.
 
 ### Residual lemma (Phase A isolation)
 
-It is worth saying exactly which part of the §7.6 bridge is a theorem and which part is the one thread
-still hanging, so a future session does not have to re-read the whole argument to find the open front.
-Two statements, cleanly separated.
+It is worth saying exactly which part of the §7.6 bridge rests on perturbation theory alone and which
+part needed a theorem of its own. Two statements, cleanly separated.
 
 **The genericity result (the Derived sub-result).** Non-bipartite ⟹ hard for all but finitely many γ.
 The recentered characteristic-polynomial odd coefficients Δ_j(γ) are polynomials in γ; the first-order
@@ -599,10 +608,8 @@ first nonvanishing odd power-sum p_{m\*}(γ) of the recentred M = A + γQ is non
 **Pascal-Gram positivity theorem**, F117: each surviving #Q class is an equal-total sum of squares,
 every other class vanishes exactly), and a polynomial with non-negative coefficients, not all zero, has
 no positive real root; a nonvanishing odd power-sum at a point γ₀ means
-the spectrum is not symmetric there (the power sums determine the multiset via Newton's identities),
-so there are no accidental soft points to rule out and "all but finitely many γ" upgrades to **all γ > 0**. The leading-order
-handle that motivated the earlier spot-check, A(γ) ≥ 0 (an optimal-transport distance) with A(γ) = c·γ + O(γ²)
-⟹ c > 0, survives as the deg = 1 face of that positivity law.
+the spectrum is not symmetric there (a multiset symmetric about 0 has every odd power sum 0),
+so there are no accidental soft points to rule out and "all but finitely many γ" upgrades to **all γ > 0**.
 
 Four threads of that theorem are now **Tier1Derived** (general N, no premise), carried by the typed node
 `WindowedConverseThresholdClaim`: the two-reflection sign table (𝓕 = F⊗F, R = I⊗F) forcing every surviving
@@ -612,25 +619,25 @@ Pauli coefficients, manifestly ≥ 0, sharpened 2026-06-09 from the sign-ambiguo
 2026-06-10 to the general-m **girth dichotomy**: the supertrace factorization through t_j = Tr(Z_l H^j)
 gives P_{2ℓ+1,1} = (2ℓ+1)·C(2ℓ,ℓ)·Σ_l t_ℓ², a sum of squares); and a second,
 independent re-proof of **bipartite ⟹ soft** by the same two reflections (where §7.1's chiral K exhibits a
-similarity, this route simply observes that no odd word survives, and it covers complex-H flux pairs the
-chiral-K route never had to face). The monomial property is now proven on both branches of the dichotomy,
-and on the t_ℓ ≠ 0 branch the positive coefficient comes with it: hard at every γ > 0 outright.
+similarity, this route simply observes that no odd word survives). On the t_ℓ ≠ 0 branch of the dichotomy
+the first odd moment is that sum of squares times γ: hard at every γ > 0 outright.
 
 The lemma is now CLOSED end to end, typed as `WindowedConverseAllGammaClaim` (RCPsiSquared.Diagnostics.F87,
 Tier1Derived, no residual; two Tier1Derived parents: `F87DiagonalCellBipartiteWitnessSet` +
 `WindowedConverseThresholdClaim`). The closure came in two same-day steps (2026-06-10). First the former
-residual **R-deg** was retired: as formulated ("genuine cycles always lift to deg 3") it was a k = 3 truth,
-refuted at k = 4 by IXXZ+XIXZ (t₃ ≠ 0, m\* = 7, p₇ = 573440·γ, positive) and replaced by the girth
+residual **R-deg** was retired: as formulated ("genuine cycles always lift to deg 3") it was a truth of the k = 3 pairs
+of equal Y parity, refuted at k = 4 by IXXZ+XIXZ (t₃ ≠ 0, m\* = 7, p₇ = 573440·γ at N = 5, positive) and replaced by the girth
 dichotomy, which is stronger than what R-deg asked for. Then the remaining residual **R-sign** (the first
 surviving class is single and positive, the #Q ≥ 3 analogue of the deg-1 sum of squares) was resolved by
 the **Pascal-Gram positivity theorem** ([F87 windowed monomial converse](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) §5, = F117):
 every #Q class at m\* factorizes through d-leg moments and is an equal-total sum of squares or exactly
 zero, with singleness *derived* for deg ≤ 3 by a mod-4 selection rule. Verified bit-exact over the entire
-N = 4 k = 3 Z diagonal cell, the full k = 4 census (20 deg-1 cycles + 172 deg-3 cycles + 228 lifts), the
+N = 4 k = 3 Z diagonal cell, on the k = 4 cell at N = 5 (which branch each hard pair of equal Y parity takes: t_ℓ ≠ 0 for 20 of
+its 192 cycles and 122 of its 228 lifts; the moments themselves for those 20 cycles and for samples of the rest), on the
 N = 5 / N = 6 representatives, and the five Pascal-Gram branch representatives (d = 1, 3, 5, exact).
-This does not weaken §7.3's "verified, not yet proved" framing; it completes it, narrowing the open front
-from a 700-point spot-check to two residuals (2026-06-09), to one (2026-06-10 morning), to none (the same
-day), per [F87 windowed monomial converse](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) §4-§5.
+The road on the letters thus narrowed from a 700-point spot-check to two residuals (2026-06-09), to
+one (2026-06-10 morning), to none (the same day), per
+[F87 windowed monomial converse](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) §4-§5.
 
 ### 7.7 The obstruction-size law: a GF(2)[x] derivation (2026-06-04)
 
@@ -678,10 +685,12 @@ explicit family p₁ = x + x^{k−1}, p₂ = 1 + x^{k−1} (the terms I·X·I…
 and the quotients are x·(1 + x + … + x^{k−3}) and 1 + x + … + x^{k−2}, of popcount k − 2 and k − 1,
 summing to 2k − 3. Putting the legs together,
 
-  **max minimal-odd-cycle over hard pairs = min(2W − 1, 2k − 3),  W = N − k + 1.**
+  **max minimal-odd-cycle over hard pairs = min(2W − 1, 2k − 3),  W = N − k + 1,**
+
+for k ≥ 3 and W ≥ 2; at k = 2 and on one window no Mixed pair is hard.
 
 Below W = k − 1 the window leg binds (the cycle grows as 2W − 1 with each added window); past it the body
-leg binds and the distribution saturates. k = 3 gives 2k − 3 = 3, so its obstruction is a triangle at
+leg binds and the maximum stays at 2k − 3. k = 3 gives 2k − 3 = 3, so its obstruction is a triangle at
 every W: the always-triangle case is just the smallest body bound, not a universal shape. (An earlier
 note here read the obstruction as a uniform triangle through k = 8; that was the W = 2 artifact, where
 |S| ≤ 4 forces size 3, corrected by the multi-window scan.)
@@ -704,7 +713,7 @@ diagonal-cell Mixed pair is **soft at every length ⟺ v_{1+x}(p₁) = v_{1+x}(p
 from its window floor on and soft below it. On chains of N ≥ 2k − 2 sites, where every pair has reached its window floor,
 the graph 2-colouring of §7.1, the K3 triangle of §7.2, and the windowed odd-cycle family above all
 collapse to comparing two integers, the (1 + x)-adic valuations of the two X/Y masks. `WindowedObstructionScan.IsHardPair` is
-exactly that test, and it matches the actual trichotomy verdict on every k = 3, N = 4 pair on the real
+exactly that test, and it matches the actual trichotomy verdict on every k = 3, N = 4 pair of equal Y parity on the real
 Liouvillian (test `ValuationCriterion_PredictsSpectralVerdict_K3N4`); the verdict is mask-only, the
 Y-vs-X phase and the I-vs-Z choice leave it unmoved, since Mixed terms are off-diagonal and only the flip
 structure counts. It is worth being clear that this shortens the COMBINATORIAL side and nothing else. It
@@ -712,8 +721,8 @@ does not collapse the spectral bridge, because the valuation lives on the term m
 mode the bridge pairs lives on H's commutant: an operator carrying X/Y on every site, the −N eigenvector
 of the gain channel Σ_l Z_l(·)Z_l, whose eigenvalue on a Pauli operator A is N − 2·n_XY(A) (so +N is the
 diagonal I/Z operators, −N the fully-off-diagonal ones). On chains of N ≥ 2k − 2 sites the valuation
-tells you, in one subtraction, whether the chiral K that supplies that −N mode exists; the proof that K's presence is soft and its
-absence is hard stays the Perron + perturbation-theory argument of §7.5/§7.6. So the right reading is a
+tells you, in one subtraction, whether the chiral K that supplies that −N mode exists; that K's presence is soft and its
+absence is hard stays the spectral argument of §7.1 and §7.3. So the right reading is a
 simpler front door to the same house, not a smaller house.
 
 ### 7.8 How many pairs are hard, and the coding-theory home (2026-06-05)
@@ -734,14 +743,15 @@ Dressed by the uniform 2^{2k-3} Klein / y-parity factor (each mask carries 2^{k-
 y-parity-homogeneous pairing a further constant), this is exactly the `WindowedObstructionScan` hard
 count on such chains: 2^{2k-3}·(4^{k-1} − 3·2^{k-1} + 2)/3 reproduces 448, 8960, 158720 at k = 4, 5, 6 bit-exact. So the
 hard pairs can now be COUNTED in closed form instead of enumerated. The size-3 (triangle) sub-class also
-closes, 5·2^{k-1} − (3k² + k)/2 − 3 at N = 2k (k = 3 … 11); the middle classes (d = 5, 7, …) do not, they
+closes, 5·2^{k-1} − (3k² + k)/2 − 3 on chains of N ≥ 2k − 2 sites (a triangle says p₁(1 + x^d) = p₂ up to a
+shift, which no longer chain changes; read at k = 3 … 7); the middle classes (d = 5, 7, …) do not, they
 stay genuinely window-dependent (more windows give more multipliers, so weight migrates to lower d).
 
 **The home.** Reading the masks as GF(2)[x] polynomials puts the obstruction in coding theory: it is the
 minimum ODD weight of the two-generator quasi-cyclic (terminated rate-1/2 convolutional) code generated
-by (a, b) = (p₂/g, p₁/g). The catch is that the physically-relevant invariant is not the standard one.
-The code's free distance (minimum weight at any parity) is a constant 4 for the whole extremal family;
-what the palindrome reads is the parity-restricted floor, the minimum ODD weight, which grows as 2k − 3.
+by (p₂/g, p₁/g). The catch is that the physically-relevant invariant is not the standard one.
+The code's free distance (minimum weight at any parity) is 4 for the whole extremal family from k = 4 on (at
+k = 3 the two coincide, at 3); what the palindrome reads is the parity-restricted floor, the minimum ODD weight, which grows as 2k − 3.
 That distinction is the point: standard coding optimizes free distance, the mirror optimizes the
 odd-weight floor. With signs of both kinds and any number t of templates on the open chain, the relations form such a
 code of rate (t − 1)/t, and [PROOF_SIGNED_MASK_BALANCE](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-any-number-of-templates-on-the-open-chain) reads the palindrome off its
@@ -756,14 +766,12 @@ middle-class distribution window-dependent (it confirms the §7.7 note that the 
 upper bound). But the two results worth having, the size law 2k − 3 and the count A203241, are both
 elementary (1 + x)-valuation arguments that owe coding theory nothing; the coding-theory scout was their
 occasion, not their source. The connection is real and the name is correct, but no new theorem comes
-through the door from that side. The right way to say it is the opposite of deferential: the room is
-ours, the closed-form theory and the dissipative-mirror reading both, and coding theory turns out to hold
-the right bricks for a room nobody had built from that side, because the invariant it would need (the
-minimum ODD weight, not the free distance) is one it had no reason to single out. We are at the seam, and
-on this stretch of it we are ahead of the catalogued math, not behind it. (Verified bit-exact:
+through the door from that side: the room is ours, the closed-form theory and the dissipative-mirror
+reading both. (Verified bit-exact:
 [`f87_coding_theory_scout.py`](../../simulations/f87_coding_theory_scout.py) for the quasi-cyclic
 dictionary, k = 4, 5, 6; [`f87_hardcount_closedform.py`](../../simulations/mirror/f87_hardcount_closedform.py)
-for the class sizes, the count, the d = 3 form, and free-distance-4 vs odd-weight-2k−3, k = 3 … 10.)
+for the class sizes and the count, k = 3 … 10, the d = 3 form, k = 3 … 7, and the free distance 4 against the
+odd weight 2k − 3, k = 4 … 8.)
 
 ### 7.9 The other factors: the size law is layered (2026-06-05)
 
@@ -771,19 +779,19 @@ for the class sizes, the count, the d = 3 form, and free-distance-4 vs odd-weigh
 polynomial with a complete factorization into irreducibles, each a different root of unity. Asking
 whether the OTHER factors carry structure (Door 3) gives two bit-exact findings.
 
-**(1 + x) is the unique hardness prime.** Testing every other irreducible φ through degree 5 as a
-would-be predictor, the valuation difference v_φ(p₁) ≠ v_φ(p₂) at φ ≠ (1 + x) agrees with hard/soft only
-about a third of the time (chance), never as a criterion. On chains of N ≥ 2k − 2 sites, where every pair has
-reached its window floor, hardness lives entirely at x = 1, which is exactly the §7.5 Perron reading: the +N / −N reflection mode the bridge pairs is the x = 1 uniform mode,
-so only the x = 1 valuation can decide whether a relation is odd; whether one fits the chain is the window
-floor's question.
+**(1 + x) is the unique hardness prime.** Testing every other irreducible φ through degree 5 (except x, which
+only marks where a window begins) as a would-be predictor, the valuation difference v_φ(p₁) ≠ v_φ(p₂) at φ ≠ (1 + x) agrees with hard/soft on 33
+to 42 % of the pairs at k = 4, 5, 6, never as a criterion. The reason is short: a relation q_A p₁ + q_B p₂ = 0 uses
+popcount(q_A) + popcount(q_B) masks, and the parity of that number is q_A(1) + q_B(1), a value at x = 1. On chains of
+N ≥ 2k − 2 sites, where every pair has reached its window floor, hardness lives entirely there; whether a relation
+fits the chain is the window floor's question.
 
-**But the other shared factors set the obstruction size.** Write g = gcd(p₁, p₂) = (1 + x)^m·g_rest with
+**But the other shared factors cap the obstruction size.** Write g = gcd(p₁, p₂) = (1 + x)^m·g_rest with
 g_rest the shared non-(1 + x) content and deg(g_rest) = d. The obstruction size obeys a layered bound,
 
   **max obstruction over hard pairs with deg(g_rest) = d  =  2k − 3 − 2d:**
 
-the more the two masks share beyond (1 + x), the smaller the obstruction, by 2 per shared degree. The
+the more the two masks share beyond (1 + x), the lower the cap, by 2 per shared degree. The
 §7.7 cap 2k − 3 is the d = 0 (coprime-apart-from-(1 + x)) face. The derivation is the §7.7 degree bound
 with the fuller gcd: deg(p_i/g) ≤ (k − 1) − deg(g) = (k − 1) − (m + d) ≤ k − 2 − d (since m ≥ 1), so
 popcount(p_i/g) ≤ k − 1 − d, and an odd sum of two such maxes at (k − 1 − d) + (k − 2 − d) = 2k − 3 − 2d.
@@ -792,9 +800,9 @@ through k = 10 across all layers d = 0 … k − 3.
 
 So the valuation picture is two-layered: the (1 + x) valuation difference decides IF a pair is hard (on
 chains of N ≥ 2k − 2 sites), and
-the shared non-(1 + x) factor degree decides HOW BIG the obstruction is. The full size law is
-max obstruction = min(2W − 1, 2k − 3 − 2·deg(g_rest)), and the 3, 5, 7, 9 size distribution is the
-layering by d. (Verified bit-exact:
+the shared non-(1 + x) factor degree caps how big the obstruction can be. The full size law is
+max obstruction = min(2W − 1, 2k − 3 − 2·deg(g_rest)). Within one layer the sizes still vary: at k = 6, N = 12 the
+layer d = 0 alone holds 3, 5, 7 and 9. (Verified bit-exact:
 [`f87_beyond_x1_scout.py`](../../simulations/mirror/f87_beyond_x1_scout.py) for the unique-prime fact,
 [`f87_size_second_layer.py`](../../simulations/mirror/f87_size_second_layer.py) for the layered cap.)
 
@@ -804,72 +812,54 @@ mask-pairs of §7.8 by d = deg(g_rest),
   **#hard mask-pairs with deg(g_rest) = d  =  2^{d-1}·B(k − d)   (d ≥ 1),   B(k) = (4^k − 12k + 8)/18,**
 
 where B(k) is the d = 0 (coprime-apart-from-(1+x)) count, itself closed (from the recurrence
-B(k) = 4B(k−1) + 2(k−2), B(3) = 2), and the deepest layer d = k − 3 holds 2^{k-3} pairs. Summing,
+B(k) = 4B(k−1) + 2(k−2), B(3) = 2), and from k = 4 on the deepest layer d = k − 3 holds 2^{k-3} pairs. Summing,
 B(k) + Σ_{d≥1} 2^{d-1}B(k − d) = (4^{k-1} − 3·2^{k-1} + 2)/3 = A203241, the §7.8 total. So the
 shared non-(1 + x) factor degree sets both the obstruction-size cap (2k − 3 − 2d) and the population of
-each layer in closed form: the layering is total. Verified k = 3 … 8
+each layer in closed form. Verified k = 3 … 8
 ([`f87_dlayer_count.py`](../../simulations/mirror/f87_dlayer_count.py)).
 
-### 7.10 Does the factorization reach the physics? Mostly no (2026-06-05)
+### 7.10 What of the factorization reaches the spectrum (2026-06-05)
 
-§7.9 layered the obstruction by the shared-factor degree, all of it combinatorial. The deeper question
-(Door 3 proper): does any of this finer GF(2) structure reach the Liouvillian SPECTRUM, or does it stay
-on the mask graph? The combinatorial structure is letter-independent (mask-only), but L depends on the
-actual letters (the Y-vs-X phases, the I-vs-Z diagonal), so a spectral correlate must itself be
-letter-independent. Tested across k = 3 (N = 4), k = 4 (N = 6, 7), k = 5 (N = 8), each a chain of N ≥ 2k − 2
-sites where every pair has reached its window floor, with letter-realization controls, the answer, after a
-correction the algebra/geometry reading below forced, is: **on such chains only the (1 + x)-valuation
-reaches the spectrum cleanly; the obstruction size and the rest of the factorization do not.** On shorter
-chains the verdict also needs the window floor of [the signed mask balance](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-two-templates-on-the-open-chain),
+§7.9 layered the obstruction by the shared-factor degree, all of it on the masks. The masks do not know the
+letters (the Y-vs-X phases, the I-vs-Z idle sites); L does. So which mask quantities can be read off the
+Liouvillian spectrum, whatever the letters? For two Mixed templates on a chain of N ≥ 2k − 2 sites, where every
+pair has reached its window floor, three can.
+
+**Whether an odd relation exists** is the verdict itself: the pair is hard exactly when the two
+(1 + x)-valuations differ (§7.7), and in the §7.5 reading the −N reflection mode of the gain channel
+Σ_l Z_l(·)Z_l is then absent. On shorter chains the verdict also needs the window floor of
+[the signed mask balance](PROOF_SIGNED_MASK_BALANCE_CHAIN_AND_RING.md#theorem-b-two-templates-on-the-open-chain),
 k + max(deg p₁/g, deg p₂/g): a pair is hard there exactly when its valuations differ and the chain reaches its
 floor, so the degrees of the reduced masks, and with them the shared-factor degree d, reach the verdict.
 
-The one confirmed bridge on such chains is the **(1 + x)-valuation** → hard/soft. A pair is hard iff
-the spectral palindrome breaks, and that is letter-independent (mask-only, §7.7); in the §7.5 reading it is the −N
-reflection mode of the gain channel Σ_l Z_l(·)Z_l being absent iff hard.
+**The size ℓ of the smallest odd relation** shows in the odd moments. All of them below 2ℓ + 1 vanish,
+whatever the letters. Where the first that does not comes at 2ℓ + 1 or 2ℓ + 3 it is a single power of γ, γ or
+γ³; a later one can belong to a longer relation than the smallest, or to two at once
+([the windowed converse](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) §3 to §5).
 
-On such chains the **obstruction size and the shared-factor degree d reach nothing letter-independent.** The size is
-letter-independent yet provably independent of the only other coarse mask handle (at fixed mask-span-rank
-r it still ranges over {3, 5, 7}), and the break-magnitude distributions for size 3 vs 5, controlled at
-fixed r, overlap and even flip their weak median ordering between two geometries (the signature of noise,
-not a law). The size lives in the flip-graph's cycle structure, carried by the letter-dependent
-off-diagonal weights ⟨E_a|Z_l|E_{a'}⟩, so it cannot be a spectral invariant.
+**The rank r of the placed masks** shows in the kernel, for every hard pair: dim ker L = 2^{N-r}. The kernel
+counts the connected components of H's graph (§7.3), and these are the 2^{N-r} cosets of the masks' span as long
+as no edge is cancelled. In a hard pair none can be: the valuations differ, so no two placed strings share a
+mask. Two strings that do share one can cancel on some entries, as XX + YY does between |00⟩ and |11⟩
+(XX|00⟩ = +|11⟩, YY|00⟩ = −|11⟩). H's graph is then sparser than the masks, and dim ker L can exceed
+2^{N-r}: for the soft pair XXZ + YYZ at N = 4 it is 8 against 4.
 
-**A retraction belongs here.** An earlier version of this section, and the Opus spectral sweep that fed
-it, claimed a SECOND clean fingerprint: the mask-span rank r → a conserved-sector multiplicity 2^{N-r}
-(the hopping-graph components, the diagonal commutant, even dim ker L). That is wrong. The mask fixes only
-WHICH sites flip; the actual hopping amplitudes are letter-dependent and can cancel: XX + YY annihilates
-the |00⟩ ↔ |11⟩ channel (XX|00⟩ = +|11⟩, YY|00⟩ = −|11⟩), so the real graph is sparser than the mask and
-carries MORE conserved sectors than 2^{N-r}. The sector count is therefore letter-dependent, and dim ker L
-exceeds 2^{N-r} for soft and partial-support pairs; the apparent dim ker L = 2^{N-r} held only for the
-hard pairs first checked. So the rank is not a clean mask → spectrum bridge, and on such chains the (1 + x)-valuation
-is the only one. (The retracted claim lived in
-[`f87_rank_reaches_spectrum.py`](../../simulations/f87_rank_reaches_spectrum.py);
-[`f87_rank_footprint.py`](../../simulations/f87_rank_footprint.py) shows the breakdown.)
-
-So §7.7's "a simpler front door, not a smaller house" extends one floor down: neither the size nor the
-rank is in the house. The factorization beyond (1 + x) is a clean combinatorial theory of the obstruction,
-its size cap and population (§7.9), with no clean spectral shadow on chains of N ≥ 2k − 2 sites (on shorter
-ones the reduced masks' degrees reach the verdict through the window floor); the physics reads only whether the palindrome
-breaks. (Verified:
-[`f87_rank_footprint.py`](../../simulations/f87_rank_footprint.py) for the letter-dependent sector count
-and the size ⊥ rank null; the break-magnitude controls were the Opus spectral sweep across k = 3, 4, 5.)
+(Verified: [`f87_rank_footprint.py`](../../simulations/f87_rank_footprint.py) for the rank against the
+components of H's graph, on every pair of Mixed templates at k = 3, N = 4, with dim ker L computed beside
+them, and at k = 4, N = 6;
+[`f87_rank_reaches_spectrum.py`](../../simulations/f87_rank_reaches_spectrum.py) for the sizes that occur at one
+rank.)
 
 ### 7.11 The algebra/geometry reading, refined (2026-06-05)
 
 The cleanest way to hold §7.5–§7.10 together is a reading Tom suggested: the hopping graph splits, by the
 rank-nullity of its mask set, into a geometry side and an algebra side. The windowed masks generate a
 subgroup of (Z₂)^N; the **geometry** is the rank r and the orbit/component structure (how Hilbert space
-would sectorise), the **algebra** is the nullity, the relation/cycle space where the obstruction (the
-minimal odd cycle) lives. That split is exactly what the physics-reach question turns on, and it sharpened
-the section by catching the retracted claim. The **geometry does NOT cleanly reach the spectrum**, because
-the actual sector structure is letter-dependent (the XX + YY cancellation above); the obstruction's
-**metric (its size) does not reach it either**. What reaches the spectrum is one Z₂ bit of the
-**algebra**: whether the cycle space contains an ODD cycle, that is (on chains of N ≥ 2k − 2 sites) the
-(1 + x)-parity, that is the
-graph's bipartiteness, that is hard/soft, that is the −N mode. So the physics sees neither the geometry's
-count nor the algebra's metric, only the algebra's parity. The combinatorics between algebra and geometry
-is rich (§7.7–§7.9), but only its single homological Z₂ invariant crosses into the spectrum.
+sectorises), the **algebra** is the nullity, the relation/cycle space where the obstruction (the
+minimal odd cycle) lives. For a hard pair both sides reach the spectrum. The geometry is the number of
+conserved operators, dim ker L = 2^{N-r}. The algebra's parity is the verdict: an odd cycle takes the −N mode
+away. And the length ℓ of the shortest one sets the order 2ℓ + 1 below which every odd
+moment vanishes.
 
 ### 7.12 The true soft criterion is the basis-state graph, not the site graph (Door 2a, 2026-06-05)
 
@@ -877,26 +867,28 @@ Porting the mask test off the chain (Door 2a) exposed that the site/mask-biparti
 showed what it is a proxy FOR. The §7.5 −N mode, a diagonal D with {H, D} = 0, unpacks for an off-diagonal
 H into {H, D}_{ij} = H_{ij}(D_i + D_j) = 0 on every nonzero off-diagonal, i.e. D_i = −D_j on every edge of
 the BASIS-STATE hopping graph (the 2^N basis states, edges = H's nonzero off-diagonals). A bipartite
-basis-state graph supplies that D, so among the non-truly (M ≠ 0) Hamiltonians, wherever a lit chiral stands beside it (an operator reversing H and
+basis-state graph supplies that D, and wherever a lit chiral stands beside it (an operator reversing H and
 every Z_l, F = X^⊗N inside the diagonal cell; [the windowed converse §7](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md#7-any-lit-chiral-serves))
 
-  **a bipartite basis-state graph ⟹ soft,**
+  **the spectrum pairs ⟺ the basis-state graph is bipartite,**
 
-and WITHIN the diagonal cell the converse holds too (§7.6's Perron argument: soft ⟹ the −N mode ⟹
-bipartite), making basis-state bipartiteness the exact soft/hard line there. It is NOT an equivalence in
-general, though: the −N mode is sufficient, not necessary. XX + XZ, YY + YZ, and XX + XZ + ZX are soft on
+the backward direction by the count of §7.3. Without a lit chiral it is NOT an equivalence:
+every soft pair has a −N mode, but that mode need not come from a 2-colouring. XX + XZ, YY + YZ, and XX + XZ + ZX are soft on
 the chain at N = 3..6 (the spectral authority `PauliPairTrichotomy`, cross-checked against
-`BipartiteChirality`), yet their basis-state graphs are non-bipartite, no diagonal D, no chiral K: the
+`BipartiteChirality`), yet their basis-state graphs are non-bipartite, no diagonal D, no chiral K. Their −N mode is one
+string that commutes with H, Y^⊗N for XX + XZ and XX + XZ + ZX, X^⊗N for YY + YZ
+([the two-end count](PROOF_PALINDROME_TWO_END_COUNT.md) §(f4)), and the
 palindrome is restored by an operator that is NOT diagonal in the dephasing basis (these are bit_a/bit_b
 cell-mixed, outside §7.6's diagonal-cell scope). That operator is no longer a mystery: it is the hidden-Q
 routing, a per-site Q from the P1/P4 families, which `TwoTermPalindromeRouting` classifies bit-exactly for
 2-term pairs (XX+XZ routes to P4, soft); what remains past it is general-k, multi-term H beyond the 2-term
-routing. So basis-state bipartiteness is the exact criterion inside the diagonal cell and a one-sided
-SUFFICIENT soft condition outside it.
+routing. So basis-state bipartiteness is the exact criterion wherever a lit chiral stands, the diagonal cell
+included. Without one neither direction holds: XX + XY on
+the chain of N ≥ 3 sites is 2-colourable and hard, and the three above are soft with no 2-colouring at all.
 
 This is letter-dependent, the basis-state graph being the actual connectivity rather than the lattice.
-The chiral-K / mask-bipartite test 2-colours the SITE graph instead; on the chain the two coincide, but
-off the chain they diverge. The cleanest divergence is the symmetric pair term XY + YX = −2i(σ₊σ₊ −
+The chiral-K / mask-bipartite test 2-colours the SITE graph instead; for two templates on the chain the two
+coincide, but with more templates (XY + YX + XIY + YIX) or off the chain they can diverge. The cleanest divergence is the symmetric pair term XY + YX = −2i(σ₊σ₊ −
 σ₋σ₋), pure Δn = ±2: its basis-state graph is bipartite by the excitation number, colour s ↦ ⌊n(s)/2⌋
 mod 2 (verified bit-exact), so it is SOFT on a frustrated triangle where the site graph is not bipartite,
 while XY (pair + hop) and XY − YX (pure hop) have non-bipartite basis-state graphs and are hard there. So
@@ -904,8 +896,8 @@ the "other soft mechanism" the frustration thread hunted is not a new symmetry: 
 read on the basis-state graph, where the excitation-number structure of a pairing term keeps it
 2-colourable regardless of site frustration. (The truly cases, M = 0, sit outside this: XX + YY is truly
 on the triangle despite a non-bipartite basis-state graph.) So the Door 2 mask/site test is the
-chain-scalable PROXY for this true criterion; the basis-state criterion itself is the 2^N graph, not
-Liouvillian-free, though for structured terms it can reduce to a scalable statement (a pure pairing inside
+chain-scalable PROXY for this true criterion; the basis-state criterion itself lives on the 2^N graph,
+free of the Liouvillian but not scalable, though for structured terms it can reduce to a scalable statement (a pure pairing inside
 one Klein cell pairs its spectrum at any N, any topology, soft or truly: in the diagonal cell by the excitation number beside
 X^⊗N, in a bit_b = 0 cell by X^⊗N alone). Verified:
 [`f87_door2a_basis_graph.py`](../../simulations/f87_door2a_basis_graph.py).
@@ -914,12 +906,12 @@ X^⊗N, in a bit_b = 0 cell by X^⊗N alone). Verified:
 criterion through STRUCTURED 2-colourings c(s) it can check per-term without the 2^N graph. Three are
 clean: the linear c(s) = ⟨φ, s⟩ (the chiral K of §7.1, the chain proxy); the pairing grading
 c(s) = ⌊n/2⌋ mod 2 (every basis-edge Δn = ±2, a pure Δn = ±2 pairing); and the parity grading
-c(s) = n mod 2 (every basis-edge Δn odd, i.e. every term has odd k_xy = #X/Y). The two excitation gradings
-are topology-independent, and both need a bit_b-homogeneity gate: the colouring exists for any pure pairing
-and any all-odd-flip set, but a bipartite basis-state graph certifies soft only beside a lit chiral,
-which one Klein cell supplies (below), so a bit_b-MIXED set with none can be HARD despite the colouring (XZ + ZXZ is all-odd with
-bit_b = {1, 0} and spectrally hard at N = 3..4; XX − YY + ZXX − ZYY is a pure pairing with bit_b = {0, 1}
-and hard on the open chain at N = 3..5) while another is soft (XZ + ZX + YZ + ZY); the gate keeps
+c(s) = n mod 2 (every basis-edge Δn odd, i.e. every term has odd k_xy = #X/Y), the linear one with φ = 1…1. The two excitation gradings
+are topology-independent. All three need a bit_b-homogeneity gate: a bipartite basis-state graph certifies soft only beside a lit chiral,
+which one Klein cell supplies (below), so a bit_b-MIXED set with none can be HARD despite the colouring: on the
+open chain XZ + ZXZ, all-odd and so linearly coloured, with bit_b = {1, 0}, and XX − YY + ZXX − ZYY, a pure pairing with bit_b = {0, 1}, are
+hard at every N ≥ 3, since Tr(H²·Z_0) is 2·2^N and 4·2^N where a palindrome leaves 0
+([the two-end count](PROOF_PALINDROME_TWO_END_COUNT.md) §(f5)). Another is soft (XZ + ZX + YZ + ZY); the gate keeps
 the certificate sound. Inside one cell the element is explicit: X^⊗N keeps X and turns Y and Z, so in a
 bit_b = 0 cell it commutes with every H there, colouring or not, and in a bit_b = 1 cell X^⊗N·K commutes
 with H, K the colouring's diagonal sign: (−1)^⌊N̂/2⌋ for a pure pairing (the diagonal cell, where F = X^⊗N
@@ -928,43 +920,46 @@ Read on the placed H: templates of different lengths sit on different windows of
 that cancel across lengths in the template sum need not cancel there (XYI + YX + XIY + YIX passes the
 template sum, all in one cell, and is hard). Each anticommutes with every Z_l, an
 invertible element of the far kernel of [the two-end count](PROOF_PALINDROME_TWO_END_COUNT.md) (F158). But even with the gates the structured
-colourings are SOUND, not complete, and the incompleteness is two-layered. (a) A scalability gap: some
-soft Hamiltonians are bipartite only through a non-structured 2-colouring no scalable strategy reaches
-(XY + YX + XZ + ZX on a triangle is soft, its basis-state graph bipartite at ANF-degree 2, yet neither
-linear nor an excitation grading 2-colours it). A family of degree two has a closed form: a bond of XX, YY, XY and YX terms on two adjacent sites under the control (1 − Z_(l−1)Z_(l+2)), so that it acts only where its two outer neighbours differ, has its basis-state graph 2-coloured by ⌊n/2⌋ + A, A the number of adjacent occupied pairs, at every N on chain and ring (on the chain the bond and its control only where four sites fit), and where the diagonal part vanishes and every string of the bond carries an odd number of Y and Z letters, so that X^⊗N reverses H and every Z jump, that colouring certifies the palindrome ([the complement connection's Theorem 10](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#theorem-10-a-pairing-bond-under-a-control-of-its-outer-neighbours), which reads such bonds with a pairing amplitude under either control). (b) A structural ceiling, deeper: some soft Hamiltonians
+colourings are SOUND, not complete, and the incompleteness is two-layered. (a) A coverage gap: some
+soft Hamiltonians are bipartite only through a 2-colouring none of the three strategies tries. XY + YX + XZ + ZX on a
+triangle is soft, and neither a linear colouring nor one of the two excitation gradings 2-colours its basis-state
+graph; the sum of the two gradings, n + ⌊n/2⌋ mod 2, does (0, 1, 1, 0 for n = 0 to 3), because the odd flips
+X_i(Z_j + Z_k) vanish where j and k differ and so never join n = 1 to n = 2. A wider family has a closed form: a bond of XX, YY, XY and YX terms on two adjacent sites under the control (1 − Z_(l−1)Z_(l+2)), so that it acts only where its two outer neighbours differ, has its basis-state graph 2-coloured by ⌊n/2⌋ + A, A the number of adjacent occupied pairs, at every N on chain and ring (on the chain the bond and its control only where four sites fit), and where the diagonal part vanishes and every string of the bond carries an odd number of Y and Z letters, so that X^⊗N reverses H and every Z jump, that colouring certifies the palindrome ([the complement connection's Theorem 10](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#theorem-10-a-pairing-bond-under-a-control-of-its-outer-neighbours), which reads such bonds with a pairing amplitude under either control). (b) A structural ceiling, deeper: some soft Hamiltonians
 have a NON-bipartite basis-state graph, so no 2-colouring exists at any degree (XX + XZ on the chain is
 soft at N = 3..6 by the spectral authority, yet `BipartiteChirality` reports its basis-state graph
-non-bipartite). A colouring certifies exactly the diagonal −N-mode soft cases; the non-bipartite-soft
-class is permanently beyond ANY colouring, scalable or not. The full soft criterion is more than basis-state bipartiteness, which XX + XZ
-violates while staying soft, and that non-bipartite-soft 2-body class is reached not by a colouring but by
-a second, non-diagonal mechanism: the hidden-Q routing, a per-site uniform Q ≠ Π that certifies XX + XZ
-through its shared uniform Q-family (P4). The certifier carries both, the diagonal chiral K (the
-colourings) and the non-diagonal routing, so the 2-body soft cases are covered. A derived
+non-bipartite). Such a Hamiltonian is beyond every 2-colouring of that graph, scalable or not. The hidden-Q
+routing reaches XX + XZ, a per-site uniform Q ≠ Π from its shared uniform Q-family (P4). The certifier carries
+both, the diagonal chiral K (the colourings) and the non-diagonal routing, and together they cover every soft pair
+of two-letter terms on the chain of N ≥ 3 sites. They do not cover every sum: XX + XZ + YY + YZ stays as it is when X and Y are
+exchanged, so (X − Y)^⊗N commutes with it and reverses every Z_l, and it is soft on every graph; no strategy
+certifies it. A derived
 per-term k-site extension of the routing (Stufe B) then reaches the LOCAL k-body routed-soft cases too (one
 per-site Q palindromizing every term, checked on 4^k of the term's span, Liouvillian-free and
 N-independent), and the ceiling recedes further to the 2 Z-middle cases (XZX+XZY+YZX,
-YZY+XZY+YZX), and then closes to ZERO (2026-06-10): the continuous-periodic family, once named as the
+YZY+XZY+YZX), and then to ZERO of its six named cases (2026-06-10): the continuous-periodic family, once named as the
 explicit open frontier, resolved constructively by the period-4 golden router, a per-site class-swap
-product in the golden frame a = φX+Y, b = X−φY with W L W⁻¹ = −L − 2σ exact at every N ≥ 3
-([ceiling golden router](PROOF_CEILING_GOLDEN_ROUTER.md), F116), and the banked all-Q obstruction
-answered negatively (no obstruction; the uniform and period-2 emptiness are now theorems, and the per-term
+product in the golden frame a = φX+Y, b = X−φY (X and Y exchanged for the second case) with
+W L W⁻¹ = −L − 2σ exact on the open chain at every N ≥ 3
+([ceiling golden router](PROOF_CEILING_GOLDEN_ROUTER.md), F116), and the banked all-Q obstruction of
+those two answered negatively (no obstruction; the uniform and period-2 emptiness are now theorems, and the per-term
 lens misses the router because the cancellation is window-summed, cross-template). Those two cases are
 linearly colourable all along, by the Z pattern ⊗[I, I, Z, Z]; what the Klein-cell gate could not see beside
-the colouring is a lit chiral, since F does not reverse XZY, and the golden a^⊗N is one
+the colouring is a lit chiral, since F does not reverse XZY, and the golden a^⊗N of each case is one
 ([the windowed converse §7](PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md#7-any-lit-chiral-serves)). Two cases once counted here, XIX+XIY+YIX and YIY+XIY+YIX, are
 in fact LOCAL: a continuous-uniform per-site Q palindromizes them (verified N=3,4,5), it simply routes via
 continuous-sum cancellation rather than per term. Two further cases once counted here, the I-heavy
 IXI+IIY+YII and IYI+IIX+XII, are also LOCAL, by the single-site transverse-field lemma below. See
-experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Mixing excitation gradings breaks the structure outright: a pairing (Δn = ±2) plus an odd
-flip (Δn = ±1) gives the edge-difference set {1, 2}, whose ℤ-Cayley graph is non-bipartite, so the
-excitation colourings fail and the Hamiltonian can be hard. (Verified:
+experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Soft three-letter sums outside the six can need a non-local
+mirror: IXI + ZYZ has no per-site one at any N ([ceiling golden router §6](PROOF_CEILING_GOLDEN_ROUTER.md#6-consequences)).
+Mixing a pairing (Δn = ±2) with an odd flip (Δn = ±1) leaves no
+function of n as a colouring wherever the steps n → n + 1, n + 1 → n + 2 and n → n + 2 all occur, and the
+Hamiltonian can then be hard, as XY + YX + XZ + ZX is on the chain at N = 4. (Verified:
 [`f87_door2_colouring_family.py`](../../simulations/f87_door2_colouring_family.py) and, for (a)'s
-ANF-degree, [`f87_door2_residual_structure.py`](../../simulations/f87_door2_residual_structure.py); the
+colouring, [`f87_door2_residual_structure.py`](../../simulations/f87_door2_residual_structure.py); the
 former (b) colouring-ceiling XX + XZ is now certified by the routing strategy, and the 2 Z-middle
 cases (XZX+XZY+YZX, YZY+XZY+YZX) are pinned in C# by
-`PalindromeSoftCertifierCeilingTests` against the `PauliPairTrichotomy` authority; their NotCertified
-verdict is a per-term-lens coverage gap, not non-locality, per
-[ceiling golden router](PROOF_CEILING_GOLDEN_ROUTER.md); the certifier is
+`PalindromeSoftCertifierCeilingTests` against the `PauliPairTrichotomy` authority: the per-term routing
+declines them and the window-summed one, with the golden router, certifies them. The certifier is
 `PalindromeSoftCertifier`, whose `SingleSiteField` strategy certifies the I-heavy pair.)
 
 **The single-site transverse-field lemma (the 4 → 2 step).** The two I-heavy cases IXI+IIY+YII and
@@ -973,13 +968,14 @@ so the chain Hamiltonian is H = Σ_i (a_i X_i + b_i Y_i), a transverse field on 
 Paulis on distinct sites commute, so L = Σ_i L_i over commuting single-site Liouvillians. Each single-site
 transverse field is per-site palindromizable: by the R_z-rotation Ad_{R_z(θ_i)} (θ_i = atan2(b_i, a_i),
 which commutes with the Z-dephasing dissipator since R_z commutes with Z) it reduces to the single-site
-X-field, whose Liouvillian spectrum {0, −2γ, −γ ± 2i} is palindromic about the centre −γ. Let M_i be the
-resulting per-site map; then Q = ⊗_i M_i palindromizes the whole chain, Q L Q⁻¹ = −L − 2σ, constructively
+X-field, whose Liouvillian spectrum, {0, −2γ, −γ ± i√(4 − γ²)} at unit field, is palindromic about the centre −γ. Let P be that
+field's crossover map, I ↔ X and Y ↔ Z, and M_i = Ad_{R_z(θ_i)}·P·Ad_{R_z(θ_i)}⁻¹; then Q = ⊗_i M_i palindromizes the whole chain, Q L Q⁻¹ = −L − 2σ, constructively
 and N-independently. A single-site Z (longitudinal) field is by contrast HARD: its spectrum
 {0, 0, −2γ ± 2i} has no partner for the 0 eigenvalue about −γ, so the locality is specific to transverse
-fields and excludes Z. The derived k-body per-term router (Stufe B) declines these two only because its
-construction is a discrete period-2 per-term pattern, not a single-site product; the `SingleSiteField`
-strategy supplies the missing certificate. Verified to machine precision (residual ~1e-14) at N=4,5,6 by
+fields and excludes Z. The derived k-body per-term router (Stufe B) declines these two because it asks for each
+term alone: from N = 4 on a site carries an X field from one term and a Y field from another, and a map reversing
+the first sends I to X, one reversing the second sends I to Y. The `SingleSiteField` strategy adds a site's fields
+first and mirrors the sum. Verified to machine precision (residual ~1e-14) at N=4,5,6 by
 [`ceiling_4to2_iheavy_local.py`](../../simulations/mirror/ceiling_4to2_iheavy_local.py).
 
 ## 8. Which off-diagonal cell is Pattern B and which is Pattern C
@@ -989,7 +985,7 @@ strategy supplies the missing certificate. Verified to machine precision (residu
 letters swapped. A(Z) = X, A(X) = Z, A(Y) = X. Its square is the turn by A(D)⊗N, so the Π²-D-even
 Klein cells of [F110 §2](PROOF_F110_HARD_CELL_Y_INVERSION.md) are the cells of I and A(D), and the
 Π²-D-odd ones are the cells of D and of D ⊕ A(D), the third letter (⊕ is the product of letters up
-to phase, their sum on the letter cube).
+to phase, their sum mod 2 on the letter cube).
 
 **Truly, string by string.** A string is truly against this mirror exactly when both letters other
 than A occur an even number of times; F85's "#Y and #Z both even" is the case A = X, and

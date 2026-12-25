@@ -12,9 +12,9 @@
 
 F1 says the palindrome residual M closes to zero for palindromic Heisenberg Hamiltonians. When the Hamiltonian is NOT palindromic, M is non-zero, and the question becomes: what does M look like, and how does Π act on it?
 
-This proof writes down the answer. Split the Hamiltonian into its Π²-even and Π²-odd Pauli-bilinear parts (the bit_b grading on the Pauli alphabet). Π conjugation acts on M by subtracting twice the unitary commutator of the odd part: M minus its Π-conjugated image equals 2 · L_H_odd. Equivalently, M decomposes into its Π-symmetric and Π-antisymmetric pieces, and the antisymmetric piece is exactly the Π²-odd Hamiltonian commutator. The symmetric piece carries everything else (the dissipator, the Π²-even Hamiltonian content, the constant shift). The total norm splits cleanly, ‖M‖² = ‖M_sym‖² + ‖M_anti‖², but not because the two pieces are orthogonal: their inner product is −i times the F113 asymmetry, purely imaginary, and only its real part enters the expansion. It is nonzero whenever that asymmetry is. Within the standard Lindblad family with a Pauli-term H, the route to a nonzero asymmetry is a Z-drive together with amplitude damping: a bond term with an identity leg such as (Z, I) at coupling J = ω/2 = 0.065 with γ_T1 = 0.001 on an N=2 chain reaches it, ⟨M_sym, M_anti⟩ = +1.04e-3·i against asymmetry −1.04e-3 (γ_z-free, by the Master Lemma). That is not the only route. [`polarity_probe_random_lindblad.py`](../../simulations/mirror/polarity_probe_random_lindblad.py) breaks the balance with a random Hermitian H and random Hermitian jump operators, no Z-drive and no amplitude damping anywhere, at relative asymmetries from 9.6×10⁻³ to 4.0×10⁻¹ across its 20 N=2 trials with Hermitian H and Hermitian c (the relative asymmetry divides by the polarity content ‖M_anti‖²; under the ‖M‖² denominator retired on 2026-08-06 the same 20 trials read 4.3×10⁻³ to 8.0×10⁻²). See the Statement below.
+This proof writes down the answer. Split the Hamiltonian into its Π²-even and Π²-odd Pauli-bilinear parts (the bit_b grading on the Pauli alphabet). Π conjugation acts on M by subtracting twice the unitary commutator of the odd part: M minus its Π-conjugated image equals 2 · L_H_odd. Equivalently, M decomposes into its Π-symmetric and Π-antisymmetric pieces, and the antisymmetric piece is exactly the Π²-odd Hamiltonian commutator. The symmetric piece holds the mirror image Π·L_H_odd·Π⁻¹ of that commutator and twice the Π²-even part of L_H that is not truly; under Z-dephasing the dissipator and the constant shift cancel in M before either piece is formed. The total norm splits cleanly, ‖M‖² = ‖M_sym‖² + ‖M_anti‖². Under Z-dephasing alone the two pieces are orthogonal ([F112](PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md)), but the split does not lean on that: for any dissipator their inner product is −i times the F113 asymmetry, purely imaginary, and only its real part enters the expansion. Within the standard Lindblad family with a Pauli-term H, the route to a nonzero asymmetry is a Z-drive together with amplitude damping: a bond term with an identity leg such as (Z, I) at coupling J = ω/2 = 0.065 with γ_T1 = 0.001 on an N=2 chain reaches it, ⟨M_sym, M_anti⟩ = +1.04e-3·i against asymmetry −1.04e-3 (γ_z-free, by the Master Lemma). That is not the only route: a random Hermitian H with random Hermitian jump operators breaks the balance too ([`polarity_probe_random_lindblad.py`](../../simulations/mirror/polarity_probe_random_lindblad.py), which reads H and the jump terms c ⊗ c\*). See the Statement below.
 
-The proof is direct algebra on the Π² action on Pauli strings. The Π²-odd content commutes with Π² with eigenvalue −1 (the bit_b grading), and that sign is what produces the −2·L_H_odd term when Π is applied once without squaring.
+The proof is direct algebra on the Π² action on Pauli strings. The Π²-odd part of L_H anticommutes with Π² (the bit_b grading), and that sign is what produces the −2·L_H_odd term when Π is applied once without squaring.
 
 The diagnostic upshot is that F81 turns M into a structural readout. Measuring the symmetric and antisymmetric Frobenius norms directly reads off the Π²-odd content of H and separates it from the rest. F82, F83, F84 build on this decomposition to extract more refined fingerprints (T1 amplitude damping, anti-fraction ratio, thermal corrections). F81 is the foundational decomposition that makes those refinements possible, and the F112 / F113 polarity-coordinates story builds further on the same decomposition by going one level deeper into the Π +i / −i eigenspace split of M_anti.
 
@@ -27,7 +27,7 @@ where L_{H_odd} = -i[H_odd, ·] is the unitary commutator induced by the Π²-od
     M_sym  = (M + Π·M·Π⁻¹) / 2 = Π·L·Π⁻¹ + L_diss + L_{H_even} + 2Σγ·I
     M_anti = (M − Π·M·Π⁻¹) / 2 = L_{H_odd}
 
-with ‖M‖² = ‖M_sym‖² + ‖M_anti‖² (the cross term is purely imaginary, so the norms add; the two are not Frobenius-orthogonal in general).
+with ‖M‖² = ‖M_sym‖² + ‖M_anti‖² (the two are Frobenius-orthogonal here; for other dissipators the cross term is purely imaginary and the norms add all the same, Step 6).
 
 ---
 
@@ -111,11 +111,11 @@ Define M_sym = (M + Π·M·Π⁻¹)/2 and M_anti = (M − Π·M·Π⁻¹)/2. Fro
            = Π·L·Π⁻¹ + L_{H_even} + L_diss + 2Σγ·I,
     M_anti = (M − M + 2·L_{H_odd}) / 2 = L_{H_odd}.
 
-The Frobenius orthogonality is orthogonality in the real sense: writing C(X) = Π·X·Π⁻¹ (which is NOT an involution, since Π² ≠ I), the cross term is
+The norms add for any dissipator: writing C(X) = Π·X·Π⁻¹ (which is NOT an involution, since Π² ≠ I), the cross term is
 
     ⟨M_sym, M_anti⟩_F = ¼·(‖M‖² − ‖C(M)‖² − 2i·Im⟨M, C(M)⟩_F) = −(i/2)·Im⟨M, C(M)⟩_F
 
-because C is a Frobenius isometry (Π unitary), so ‖C(M)‖ = ‖M‖ and the real part vanishes identically. The cross term is purely imaginary, hence ‖M‖²_F = ‖M_sym‖²_F + ‖M_anti‖²_F by Pythagoras (and numerically the cross term is ~10⁻³² even in modulus for the tested cases).
+because C is a Frobenius isometry (Π unitary), so ‖C(M)‖ = ‖M‖ and the real part vanishes identically. The cross term is purely imaginary, hence ‖M‖²_F = ‖M_sym‖²_F + ‖M_anti‖²_F by Pythagoras.
 
 ### Step 7: Spectral consequence
 
@@ -123,7 +123,7 @@ Spec(Π·M·Π⁻¹) = Spec(M) by unitary invariance of the spectrum (Π is unit
 
     Spec(M) = Spec(M − 2·L_{H_odd}).
 
-Subtracting 2·L_{H_odd} from M yields a similar matrix (related by Π-conjugation). Combined with F80's structural identity Spec(M) = ±2i · Spec_{many-body}(H_non-truly), this constrains how L_{H_odd}'s spectrum interacts with M's: Spec(L_{H_odd}) need not equal Spec(M) in general (and does not, since M has eigenvalues outside L_{H_odd}'s range when H_even or L_diss is nonzero), but the *similarity* M ~ M − 2·L_{H_odd} via Π-conjugation is exact.
+Subtracting 2·L_{H_odd} from M yields a similar matrix (related by Π-conjugation).
 
 ### Step 8: 50/50 split when all non-truly bilinears are Π²-odd
 
@@ -133,7 +133,7 @@ Derivation: the norm split from Step 6 gives ‖M‖² = ‖M_sym‖² + ‖M_an
 
 Two ingredients:
 
-(i) **Master Lemma for the residual:** truly bilinears contribute zero to M (PROOF_SVD_CLUSTER_STRUCTURE.md). Therefore ‖M‖² depends only on the non-truly part of H. If all non-truly bilinears are Π²-odd, then "non-truly" coincides with "Π²-odd," and the Frobenius residual scaling (F49 chain version) reads:
+(i) **Truly bilinears leave nothing in M** ([F80](PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain"). Therefore ‖M‖² depends only on the non-truly part of H. If all non-truly bilinears are Π²-odd, then "non-truly" coincides with "Π²-odd," and the Frobenius residual scaling (F49 chain version) reads:
 
     ‖M‖²_F = 4 · ‖H_odd‖²_F · 2^N.
 
@@ -163,7 +163,7 @@ F81 is the algebraic backbone of the geometric reading in [reflections/ON_BOTH_S
 - For Π²-even H: M itself (Π·M·Π⁻¹ = M).
 - For Π²-odd H: the spectrum Spec(M), with M and Π·M·Π⁻¹ split by the explicit shift −2·L_{H_odd}.
 
-Companion to F80: F80 states what Spec(M) is (= ±2i · Spec(H_non-truly)). F81 states how M and Π·M·Π⁻¹ relate as operators sharing that spectrum. Together they characterize the Π-action on M completely.
+Companion to F80: F80 states what Spec(M) is (±2i · Spec(H_non-truly) when the non-truly words all stand on one side of ρ). F81 states how M and Π·M·Π⁻¹ relate as operators sharing that spectrum. Together they characterize the Π-action on M completely.
 
 **Verified:** N=3 all listed cases at machine precision (1e-16 residuals on Π·M·Π⁻¹ vs M − 2·L_{H_odd} and on M_anti vs L_{H_odd}); the 50/50 split at N=3, 4, 5 across γ_Z ∈ {0, 0.05, 0.1, 0.5, 1.0}. Pytest locks: `test_F81_pi_conjugation_of_M`, `test_F81_pi_decompose_M_method`, `test_F81_violation_T1_diagnostic` in [`test_f81_pi_decomposition.py`](../../simulations/framework/tests/diagnostics/test_f81_pi_decomposition.py).
 

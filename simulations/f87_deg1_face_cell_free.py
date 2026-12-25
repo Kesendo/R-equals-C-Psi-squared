@@ -19,8 +19,8 @@ the spectral palindrome at EVERY gamma > 0, with the closed-form leading coeffic
 MONOMIAL_CONVERSE.md Section 4, previously stated for diagonal-cell pairs) to all of
 Hermitian operator space: the ell = 1 face is cell-free.
 
-THE PTF TIE-IN. The Pi-break experiment (experiments/PTF_PALINDROME_BREAKING_
-PERTURBATIONS.md, 2026-06-01) measured that a Z-field on the XY chain breaks the mirror
+THE PTF TIE-IN. The Pi-break experiment (experiments/mirror/PTF_PALINDROME_
+BREAKING_PERTURBATIONS.md, 2026-06-01) measured that a Z-field on the XY chain breaks the mirror
 while the PTF closure survives. The mixed-cell H = XY chain + eps*Z_m sits OUTSIDE the
 windowed diagonal-cell theorem's stated scope; this script closes that gap: the Z-field
 row is now a theorem-grade all-gamma break with coefficient P_{3,1} = 6*4^N*eps^2.

@@ -51,9 +51,8 @@ public class SyzygyBTests
     }
 
     /// <summary>The K3 triangle (k = 3 XXZ-family cell triangle, K3_EVEN of the Python anchor):
-    /// B = x + x² + x³, NOT monomial. No production channel, which is why the k = 3 cell had no
-    /// deg-1 pure cycles at all (the old "deg = 1 only for a single-site-Z lift" taxonomy was a
-    /// k = 3 cell fact). K3 fires on the deg-3 branch: m* = 9 = 2·3+3, pure γ³.</summary>
+    /// B = x + x² + x³, NOT monomial: no production channel, so K3 fires on the deg-3 branch,
+    /// m* = 9 = 2·3+3, pure γ³.</summary>
     [Fact]
     public void SyzygyB_K3Triangle_IsNotMonomial()
     {
@@ -139,7 +138,7 @@ public class SyzygyBTests
     /// <summary>Exhaustive k = 3 cross-check against the Python oracle (one-shot run 2026-06-10
     /// over simulations/f87_girth_dichotomy.py syzygy_B/_is_monomial): 16 diagonal-cell templates,
     /// 76 same-y-par pairs, 42 both-nondiagonal; NO y_par = 0 pure-cycle (both-nondiagonal) pair
-    /// has B monomial (0 of 21; the k = 3 cell fact behind the old deg-1 taxonomy), while the
+    /// has B monomial (0 of 21), so no k = 3 pair of equal Y parity opens the deg-1 channel, while the
     /// y_par = 1 face carries 4 monomial-B pairs (all reversal-killed, flux among them). Soft
     /// pairs (equal (1+x)-valuations) always have B(1) = 0, i.e. even popcount.</summary>
     [Fact]
@@ -159,14 +158,15 @@ public class SyzygyBTests
     /// <summary>Exhaustive k = 4 cross-check against the Python oracle (one-shot run 2026-06-10
     /// over simulations/f87_girth_dichotomy.py syzygy_B/_is_monomial on all same-y-par cell
     /// pairs): 64 templates, 1056 same-y-par pairs, 828 both-nondiagonal; exactly 28 of the 300
-    /// y_par = 0 nondiagonal pairs have B monomial (= Deg1ChannelOpen). The same oracle run
-    /// classified the 28: all are saturated-hard, 20 fire deg-1 at N = 5 (the girth-dichotomy
-    /// Block 3 pure cycles) and 8 are window-starved (IXZX+XIZX-type, firing from N = 6). The
-    /// y_par = 1 face carries 80 monomial-B pairs, every one reversal-killed.</summary>
+    /// y_par = 0 nondiagonal pairs have B monomial (= Deg1ChannelOpen). All 28 are hard on a long enough
+    /// chain. 20 fire deg-1 from N = 5 on (the girth-dichotomy Block 3 pure cycles). The other 8,
+    /// IXZX+XIZX-type, have no odd closed walk at N = 5 and one of five steps from N = 6 on, and it cancels
+    /// at every site there. The y_par = 1 face carries 80 monomial-B pairs, every one reversal-killed.</summary>
     [Fact]
     public void Exhaustive_K4_MonomialBCounts_MatchPythonOracle()
     {
-        var counts = EnumerateAndCount(k: 4);
+        var opened = new List<(string, string)>();
+        var counts = EnumerateAndCount(k: 4, opened);
         Assert.Equal(64, counts.Cells);
         Assert.Equal(1056, counts.SameYParPairs);
         Assert.Equal(828, counts.NondiagonalPairs);
@@ -175,6 +175,24 @@ public class SyzygyBTests
         Assert.Equal(528, counts.YPar1Pairs);
         Assert.Equal(80, counts.YPar1MonomialB);
         Assert.Equal(28, counts.ChannelOpenPairs);  // the wrapper opens exactly the y_par=0 monomials
+
+        var unfired = new List<(string, string)>();
+        foreach (var (a, b) in opened)
+        {
+            var terms = new[] { a, b }.Select(w => new PauliTerm(L(w), 1.0)).ToList();
+            var walks = new[] { 5, 6, 7 }.Select(n => GirthLadder.Forecast(terms, n))
+                .Select(f => (f.Ell, f.Branch)).ToArray();
+            if (walks[0].Branch == GirthLadderBranch.Deg1Outright)
+            {
+                Assert.All(walks, w => Assert.Equal((3, GirthLadderBranch.Deg1Outright), w));
+                continue;
+            }
+            Assert.Equal(new[] { (0, GirthLadderBranch.Bipartite), (5, GirthLadderBranch.HigherRung),
+                (5, GirthLadderBranch.HigherRung) }, walks);
+            unfired.Add((a, b));
+        }
+        Assert.Equal(8, unfired.Count);
+        Assert.Contains(("XIZX", "IXZX"), unfired);
     }
 
     private readonly record struct SyzygyCensus(
@@ -189,7 +207,7 @@ public class SyzygyBTests
     /// the oracle). Also asserts the two structural facts on the way: a monomial B implies
     /// <see cref="WindowedObstructionScan.IsHardPair"/>, and a soft pair's B has even popcount
     /// (B(1) = 0, never monomial).</summary>
-    private static SyzygyCensus EnumerateAndCount(int k)
+    private static SyzygyCensus EnumerateAndCount(int k, List<(string, string)>? opened = null)
     {
         var lut = new[] { PauliLetter.I, PauliLetter.X, PauliLetter.Y, PauliLetter.Z };
         var cells = new List<PauliLetter[]>();
@@ -216,7 +234,11 @@ public class SyzygyBTests
                 sameYPar++;
                 if (p1 == 0 || p2 == 0) continue;                    // oracle skips diagonal faces
                 nondiag++;
-                if (WindowedObstructionScan.Deg1ChannelOpen(cells[a], cells[b])) open++;
+                if (WindowedObstructionScan.Deg1ChannelOpen(cells[a], cells[b]))
+                {
+                    open++;
+                    opened?.Add((string.Concat(cells[a]), string.Concat(cells[b])));
+                }
                 ulong bPoly = WindowedObstructionScan.SyzygyB(p1, q1, p2, q2);
                 bool mono = WindowedObstructionScan.IsMonomial(bPoly);
                 if (mono)

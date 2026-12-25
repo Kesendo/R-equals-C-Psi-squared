@@ -31,19 +31,20 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///     <see cref="PauliPairTrichotomy.Classify"/>. So a certificate never lies: certified ⟹ not hard.
 ///     The battery spans the strategies: XY+YX (ExcitationPairing), XZ+ZX (ExcitationParity),
 ///     XY−YX (LinearSiteColoring, the chain chiral-K reading the §7 diagonal-K criterion scales),
+///     XX+XY+YX (SiteSwapSymmetry, one turn about Z makes it a sum of XX and YY),
 ///     XX+XZ (Routing, the 2-body non-diagonal hidden-Q family {P4}), XIX+XXY+YXX (RoutingKBody, the
 ///     derived k-body per-term routing, routed by the P4 pattern), IXI+IIY+YII (SingleSiteField), and the
 ///     two Z-middle cases XZX+XZY+YZX, YZY+XZY+YZX (RoutingWindowSummed, the golden period-4 router and
 ///     its X↔Y conjugate).</item>
-///   <item><b>The structural ceiling is CLOSED at zero</b> (PROOF_F103 §7.12 +
+///   <item><b>The six named ceiling cases are closed</b> (PROOF_F103 §7.12 +
 ///     docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md, F116): the arc ran 6 → 4 → 2 → 0. The 2 Z-middle cases,
 ///     once read as "palindromized only by a non-local Π", are per-site routable after all: the golden
 ///     period-4 router palindromizes each under the WINDOW-SUMMED anticommutator condition (the
 ///     cancellation is cross-template inside one window, which the per-term Stufe B correctly cannot see),
-///     and the RoutingWindowSummed strategy certifies them. The recomputed ceiling (the soft-yet-NotCertified
-///     members of the k=3 sliding-window family) is EMPTY; the claim asserts Count == 0. The remaining
-///     incompleteness of the certifier is coverage/scalability (soft cases whose routers sit outside the
-///     scalable strategies), not locality. NotCertified still does not imply not-soft.</item>
+///     and the RoutingWindowSummed strategy certifies them. The recomputed ceiling (which of these two is soft
+///     and yet NotCertified) is EMPTY; the claim asserts Count == 0. Soft cases outside the six stay
+///     uncertified: their routers sit outside the scalable strategies, or no per-site router exists (IXI+ZYZ at
+///     any N, §6 of that proof). NotCertified does not imply not-soft.</item>
 /// </list>
 ///
 /// <para>The earlier ceiling members are all LOCAL: XIX+XIY+YIX and YIY+XIY+YIX route via a
@@ -76,11 +77,10 @@ public sealed class PalindromeSoftCertifierClaim : Claim
         public bool Passes => Certified && NotHard;
     }
 
-    /// <summary>A §7.12 structural-ceiling member: a case that is soft (by the spectral authority) yet
-    /// NotCertified by every scalable strategy. <see cref="Holds"/> iff the member genuinely sits on the
-    /// ceiling. Since the window-summed golden routing landed (Stufe B′, F116) the recomputed ceiling is
-    /// EMPTY: the former witnesses XZX+XZY+YZX, YZY+XZY+YZX are certified-positive battery cases now, and
-    /// the claim asserts that no member remains.</summary>
+    /// <summary>A named case of the §7.12 ceiling that is soft (by the spectral authority) yet NotCertified by
+    /// every scalable strategy. <see cref="Holds"/> iff the case genuinely sits on the ceiling. The window-summed
+    /// golden routing (Stufe B′, F116) certifies the last two, XZX+XZY+YZX and YZY+XZY+YZX, and the claim
+    /// asserts that neither remains.</summary>
     public readonly record struct CeilingWitness(string Name, bool IsSoft, bool Certified)
     {
         public bool Holds => IsSoft && !Certified;
@@ -92,14 +92,13 @@ public sealed class PalindromeSoftCertifierClaim : Claim
     /// <summary>Soundness battery: each case certified-and-not-hard (the one-sided soundness property).</summary>
     public IReadOnlyList<SoundnessCase> SoundnessBattery { get; }
 
-    /// <summary>The recomputed §7.12 structural ceiling: the soft-yet-NotCertified members of the k=3
-    /// sliding-window family, EMPTY since F116 (the golden window-summed router certifies the last two
-    /// Z-middle cases, the 2 to 0 step). The claim asserts Count == 0; a non-empty list would be a
-    /// regression of a certification strategy.</summary>
+    /// <summary>The recomputed §7.12 ceiling: which of its last two named cases, the Z-middle pair, is soft and
+    /// yet NotCertified. EMPTY since F116 (the golden window-summed router certifies both, the 2 to 0 step). The
+    /// claim asserts Count == 0; a non-empty list would be a regression of a certification strategy.</summary>
     public IReadOnlyList<CeilingWitness> Ceiling { get; }
 
     public PalindromeSoftCertifierClaim(ChainSystem chain)
-        : base("§7.12 soft certifier: sound, the k=3 windowed structural ceiling closed at zero (F116)",
+        : base("§7.12 soft certifier: sound, the two Z-middle ceiling cases certified (F116)",
                Tier.Tier1Candidate,
                "docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md §7.12 + " +
                "docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md (F116) + " +
@@ -116,17 +115,17 @@ public sealed class PalindromeSoftCertifierClaim : Claim
     public int SoundnessPassCount => SoundnessBattery.Count(c => c.Passes);
 
     /// <summary>The full §7.12 self-check: every soundness case certified-and-not-hard (including the two
-    /// Z-middle golden cases via RoutingWindowSummed), and the recomputed structural ceiling EMPTY.</summary>
+    /// Z-middle golden cases via RoutingWindowSummed), and the recomputed ceiling EMPTY.</summary>
     public bool SelfCheckPasses =>
         SoundnessBattery.All(c => c.Passes) && Ceiling.Count == 0;
 
     public override string DisplayName =>
-        $"§7.12 soft certifier (sound, ceiling closed at zero, N={Chain.N}, {SoundnessBattery.Count} soundness cases)";
+        $"§7.12 soft certifier (sound, both Z-middle cases certified, N={Chain.N}, {SoundnessBattery.Count} soundness cases)";
 
     public override string Summary =>
         $"sound one-sided certifier (chiral K + routing Stufe A/B/B′ + single-site fields): " +
         $"{SoundnessPassCount}/{SoundnessBattery.Count} battery cases certified-and-not-hard; " +
-        $"structural ceiling closed at zero (F116 golden router): {Ceiling.Count} remaining " +
+        $"Z-middle ceiling cases left uncertified (F116 golden router): {Ceiling.Count} " +
         $"({(Ceiling.Count == 0 ? "PASS" : "FAIL")}) ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -141,9 +140,9 @@ public sealed class PalindromeSoftCertifierClaim : Claim
                 yield return new InspectableNode(c.Name,
                     summary: $"{c.Detail}; certified={c.Certified} (strategy {c.Strategy}), not-hard={c.NotHard}, " +
                              (c.Passes ? "PASS" : "FAIL"));
-            yield return new InspectableNode("ceiling (closed at zero, F116)",
+            yield return new InspectableNode("ceiling (its six named cases closed, F116)",
                 summary: $"6 → 4 → 2 → 0: the golden window-summed router certifies the Z-middle pair; " +
-                         $"{Ceiling.Count} soft-yet-NotCertified members remain " +
+                         $"{Ceiling.Count} of the two left soft-yet-NotCertified " +
                          "(" + (Ceiling.Count == 0 ? "PASS" : "FAIL") + ")");
             yield return new InspectableNode("live lab (the F116 witness)",
                 summary: "the golden router and the metallic family r(c) are recomputed from the actual " +
@@ -170,6 +169,8 @@ public sealed class PalindromeSoftCertifierClaim : Claim
     ///   <item><b>XZ+ZX</b>: all-odd-flip, bit_b-homogeneous, certified by ExcitationParity.</item>
     ///   <item><b>XY−YX</b>: pure hopping, chain-bipartite flip-masks, certified by LinearSiteColoring
     ///     (the chain chiral-K reading the §7 diagonal-K criterion scales).</item>
+    ///   <item><b>XX+XY+YX</b>: a·XX + b·YY + c·(XY + YX), which one turn about Z makes a sum of XX and YY,
+    ///     certified by SiteSwapSymmetry.</item>
     ///   <item><b>XX+XZ</b>: non-diagonal 2-body hidden-Q routing (Stufe A), the shared uniform family {P4},
     ///     certified by Routing (a non-bipartite basis-state graph the colourings cannot reach).</item>
     ///   <item><b>XIX+XXY+YXX</b>: derived k-body per-term hidden-Q routing (Stufe B), certified by
@@ -188,6 +189,7 @@ public sealed class PalindromeSoftCertifierClaim : Claim
             ("XZ+ZX (ExcitationParity)", "all-odd-flip, bit_b-homogeneous, n mod 2 colouring", H("XZ", "ZX")),
             ("XY-YX (LinearSiteColoring)", "pure hopping, chain-bipartite flip-masks (chiral K)",
                 new List<PauliTerm> { T("XY", Complex.One), T("YX", -Complex.One) }),
+            ("XX+XY+YX (SiteSwapSymmetry)", "one turn about Z makes it a sum of XX and YY", H("XX", "XY", "YX")),
             ("XX+XZ (Routing)", "hidden-Q uniform family {P4}, non-bipartite basis-state graph",
                 H("XX", "XZ")),
             ("XIX+XXY+YXX (RoutingKBody)", "derived per-term k-site hidden-Q routing",
@@ -215,13 +217,13 @@ public sealed class PalindromeSoftCertifierClaim : Claim
         return cases;
     }
 
-    /// <summary>Recompute the §7.12 structural ceiling: of the last two candidate cases (the Z-middle
+    /// <summary>Recompute the §7.12 ceiling: of its last two named cases (the Z-middle
     /// XZX+XZY+YZX, YZY+XZY+YZX, the 6 → 4 → 2 arc's survivors), keep any that is STILL soft-yet-NotCertified.
     /// With the window-summed golden routing strategy (Stufe B′, F116, PROOF_CEILING_GOLDEN_ROUTER.md) both
-    /// are certified, so the returned list is EMPTY: the ceiling closed at zero, and the two cases live in
+    /// are certified, so the returned list is EMPTY, and the two cases live in
     /// the soundness battery as certified-positive witnesses (strategy RoutingWindowSummed) instead. A
-    /// non-empty result is a certification regression, surfaced by <see cref="SelfCheckPasses"/>. Soft is
-    /// established at N≥4, so a fixed N=4 chain is used when the claim's chain has N&lt;4.</summary>
+    /// non-empty result is a certification regression, surfaced by <see cref="SelfCheckPasses"/>. A fixed
+    /// N=4 chain is used when the claim's chain has N&lt;4.</summary>
     private static IReadOnlyList<CeilingWitness> BuildCeiling(ChainSystem chain)
     {
         var soundChain = chain.N >= 4 ? chain : new ChainSystem(N: 4, J: 1.0, GammaZero: 0.05);

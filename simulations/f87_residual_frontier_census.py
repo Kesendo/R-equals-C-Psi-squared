@@ -3,15 +3,16 @@ r"""F87 residual-frontier census: three certified results at the R-deg / R-sign 
 
 Consolidated from the WIP scout `_f87_rwinding_followup.py` (since removed), with all shared
 machinery imported from the committed anchor `f87_windowed_monomial_converse.py` (the windowed
-converse monomial theorem: M(gamma) = A + gamma*Q recentred Liouvillian, two-reflection parity,
-m* = 2*ell + deg). This script is self-validating: every part raises on failure, prints a PASS
+converse: M(gamma) = A + gamma*Q recentred Liouvillian, two-reflection parity, threshold
+m* >= 2*ell + 1). This script is self-validating: every part raises on failure, prints a PASS
 line on success, and the process exits 0 only if all parts pass. It certifies the three results
 the multi-agent review (2026-06-09) flagged as the residual frontier worth banking; result (3)
-is the exploration data that feeds the still-open R-sign residual.
+is a table of the block's odd power sums beside the leading coefficient, whose sign
+PROOF_F87_WINDOWED_MONOMIAL_CONVERSE proves positive without them.
 
 (1) FLUX threshold, letter-robust form. The naive single-leg return ((-iH)^k)_{ii} is 0 for ALL
-    odd k for the flux pair IXY+XIY (signed cancellation around the unsigned 3-cycle, the §7.10
-    XX+YY effect), yet the flux pair is hard with m*=9, deg=3. So the single-leg signed proxy is
+    odd k for the flux pair IXY+XIY (H^T = -H, one Y in every string, so the closed walks cancel
+    in pairs), yet the flux pair is hard with m*=9, deg=3. So the single-leg signed proxy is
     the WRONG necessary object once Q is interleaved: Q is diagonal but does not commute with A_L
     (unless H is diagonal), so the bra-return amplitude is Q-weighted in a ket-dependent way; the
     unweighted (H^k)_{ii} is only a sufficient-condition proxy (exact for K3, under-reads flux).
@@ -23,20 +24,19 @@ is the exploration data that feeds the still-open R-sign residual.
     (#A_L, #A_R) split of the #Q=3 class is exactly (3,3), with class-sum equal to the anchor's
     exact monomial coefficient P_{9,3} (589824 flux, 2064384 K3 control).
 
-(2) The 10 Perron mismatches. Cell-wide over the 50 hard pairs of the N=4 k=3 Z diagonal cell,
-    the §7.5 reading "+N present and -N absent on Q|ker(A)" holds 40/50. The 10 failures are
-    EXACTLY the diagonal-lift pairs (nonzero diagonal in H): their break is the lifted diagonal
-    (the deg=1 / multi-Z closed form), NOT a missing -N reflection mode, so -N may survive there.
-    All 16 pure-cycle pairs satisfy the skew. This is the result that justified the committed
-    anchor's Block 7 restricting the Perron check to the 16 pure cycles: the two positivity
-    mechanisms (Perron skew for pure cycles, diagonal lift for the rest) are disjoint and both
-    hold.
+(2) The 10 Perron mismatches. Over the 50 hard pairs of equal Y parity in the N=4 k=3 Z diagonal cell,
+    the §7.5 reading "+N present and -N absent on Q|ker(A)" holds 40/50: for the 16 pure cycles and
+    for 24 pairs with a diagonal, a hopping word beside a word of Z's alone. The 10 failures are
+    EXACTLY the pairs of words of Z's alone ({IIZ, IZI, ZII, ZZZ}, each with itself and the others).
+    There H is diagonal, ker(A) holds |x><y| wherever E_x = E_y, and flipping every bit turns E_x
+    into -E_x: one x with E_x = 0 puts -N on |x><x flipped|, and each of the ten has one. What
+    breaks them is the lifted diagonal itself (the deg=1 / multi-Z closed form).
 
 (3) deg-3 block-skew table. For the 16 pure-cycle hard pairs: P_{m*,3} (the exact leading
     monomial coefficient, all positive) against the block odd power sums Tr(Qb^3), Tr(Qb^5) of
     Q restricted to ker(A). The top-skew Tr(Qb^3) > 0 holds 16/16, consistent with the +N Perron
-    skew; the full table is printed as exploration data for the open R-sign residual (is
-    P_{m*,3} expressible via the +N-skewed block?).
+    skew; the full table is printed. That P_{m*,3} > 0 is proved another way (the Pascal-Gram
+    positivity, F117); a formula for it from the +N-skewed block is not known.
 
 Run
 ---
@@ -187,7 +187,7 @@ def part1_flux_threshold():
 
 
 # ======================================================================
-# PART 2 -- the 10 Perron mismatches are exactly the diagonal-lift pairs.
+# PART 2 -- the 10 Perron mismatches are exactly the pairs of words of Z's alone.
 # ======================================================================
 def _hard_pairs(chain, N, k):
     terms = [''.join(t) for t in product('IXYZ', repeat=k)
@@ -217,13 +217,10 @@ def part2_perron_mismatches(N=4, k=3):
         rec = (t1, t2, diag, has_pN, has_mN)
         (matches if (has_pN and not has_mN) else mismatches).append(rec)
     n_hard = len(matches) + len(mismatches)
-    n_diag_mis = sum(1 for r in mismatches if r[2])
     n_cycle_match = sum(1 for r in matches if not r[2])
     print(f"  hard pairs: {n_hard}")
     print(f"  '+N present & -N absent' (the §7.5 skew): {len(matches)}")
     print(f"  mismatches (skew reading fails): {len(mismatches)}")
-    print(f"    of the mismatches, DIAGONAL-LIFT (nonzero diag in H): "
-          f"{n_diag_mis}/{len(mismatches)}")
     print(f"    of the skew-matches, NON-diagonal (pure cycle): "
           f"{n_cycle_match}/{len(matches)}")
     print(f"  the 10 mismatches (t1,t2,diag,+N,-N):")
@@ -233,13 +230,13 @@ def part2_perron_mismatches(N=4, k=3):
     assert n_hard == 50, f"expected 50 hard pairs, got {n_hard}"
     assert len(matches) == 40, f"Perron skew holds {len(matches)}/50 (expected 40)"
     assert len(mismatches) == 10, f"expected 10 mismatches, got {len(mismatches)}"
-    assert n_diag_mis == 10, \
-        f"only {n_diag_mis}/10 mismatches are diagonal-lift (claim: ALL of them)"
+    z_words = ('IIZ', 'IZI', 'ZII', 'ZZZ')
+    assert {r[:2] for r in mismatches} == set(combinations_with_replacement(z_words, 2)), \
+        "the mismatches are not exactly the pairs of words of Z's alone"
     assert n_cycle_match == 16, \
         f"pure-cycle skew-matches {n_cycle_match} != 16 (claim: all 16 pure cycles match)"
-    # so: the skew reading is the PURE-CYCLE positivity mechanism (16/16); the diagonal-lift
-    # pairs break via the lifted diagonal (deg=1 / multi-Z closed form), and -N may survive there
-    print("  >>> mismatches are exactly diagonal-lift pairs; all 16 pure cycles carry the skew")
+    print("  >>> mismatches are exactly the pairs of words of Z's alone; the skew holds on all 16 pure "
+          "cycles and on 24 pairs with a diagonal")
     print("PART 2 PASS")
 
 
@@ -288,7 +285,7 @@ def part3_deg3_block_skew(N=4, k=3):
     assert n_pos == 16, f"P_(m*,3) > 0 only {n_pos}/16"
     assert n_s3pos == 16, f"Tr(Qb^3) > 0 only {n_s3pos}/16"
     print("  >>> all 16: positive monomial at m*=9 AND positive block top-skew Tr(Qb^3) "
-          "(R-sign still open: no closed form ties them yet)")
+          "(the first is proved, F117; no closed form ties the two)")
     print("PART 3 PASS")
 
 

@@ -50,8 +50,9 @@ def spectrum_pairing_error(evals, sigma_gamma):
     A greedy nearest-partner pass answers a strictly harder question, since it
     also forces the bijection to be an involution (it pairs i and j off
     together), and greedy pairing is not optimal for the bottleneck objective
-    anyway. Both effects can only INFLATE the error, so a greedy classifier is
-    conservative: it can call a soft system hard, never a hard system soft. The
+    anyway. Both effects can only INFLATE the error, so on the same eigenvalues a
+    greedy classifier can call soft hard where the exact one does not, never the
+    reverse. The
     gap is real on ordinary inputs (0.1 for the single-term systems IZ and ZI at
     N = 2 and 3, and for the pair IIZ+IZI at N = 4, where exact gives 0.3 against
     greedy's 0.4), but in every case swept the EXACT error itself already sits
@@ -98,6 +99,13 @@ def classify_pauli_pair(chain, terms, J_scale=1.0, op_tol=1e-10, spec_tol=1e-6,
     bond-bilinear builder, length-k≥2 terms via the chain sliding-window
     k-body builder), computes the palindrome residual M and tests the
     spectrum-pairing error of L.
+
+    The class of an H is one at every gamma_0 > 0: the spectrum pairs iff
+    dim ker L = dim ker(L + 2 sigma) (F158), and neither kernel carries gamma.
+    This reading of it from computed eigenvalues can miss it at two ends. The
+    break of a hard pair shrinks with gamma_0 and falls under `spec_tol` (XY+YZ at
+    N = 3 reads soft at gamma_0 = 1e-7 J), and where L is not diagonalizable the
+    eigenvalues scatter past it (YYZ+ZXX at N = 4, soft, reads hard at gamma_0 = J).
 
     Args:
         terms: list of letter tuples, e.g. [('X','X'), ('Y','Y')] for k=2,

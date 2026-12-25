@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-examine the V-Effect's 14-of-36 result via framework.py.
+"""Re-examine the V-Effect's 14-of-36 result via the package simulations/framework.
 
 The V-Effect (March 2026) found empirically that of 36 two-term
 Pauli-pair Hamiltonians H = J(term1 + term2) at N=3, exactly 14 break and
@@ -13,15 +13,13 @@ equation Π·L·Π⁻¹ + L + 2Σγ·I = 0, which IMPLIES eigenvalue pairing.
 Logical relation:
   operator equation holds  ⇒  eigenvalue pairs hold
   operator equation breaks  ⇏  eigenvalues necessarily break
-  (eigenvalues can pair by accident when operator equation breaks)
+  (eigenvalues can still pair, by another mirror than Π)
 
 Predicted counts:
   - 3 cases preserve operator equation: {XX+YY, XX+ZZ, YY+ZZ}
     (both terms both-parity-even per PROOF_ZERO_IMMUNITY arguments)
   - 33 cases break operator equation. Of these, the V-Effect
-    found 14 also break eigenvalue pairing; the other 19 preserve
-    eigenvalues despite operator break (accidental cancellation in
-    spectrum).
+    found 14 also break eigenvalue pairing; the other 19 keep it.
 
 This script:
 1. Enumerates all 36 = C(9, 2) two-term Hamiltonians.
@@ -29,6 +27,9 @@ This script:
 3. Tests EIGENVALUE pairing (compute spectrum, check λ ↔ −λ − 2Σγ): expect
    14 break, 22 don't.
 4. Identifies the 19 "soft-break" cases: operator broken, spectrum paired.
+
+It compares the names, not only the counts, counts the hard pairs by the parities of their two terms, and exits
+1 on a miss.
 """
 import math
 import sys
@@ -37,6 +38,7 @@ from itertools import combinations
 import numpy as np
 
 import framework as fw
+from framework.diagnostics.f77_trichotomy import spectrum_pairing_error
 
 if sys.platform == "win32":
     try:
@@ -47,6 +49,14 @@ if sys.platform == "win32":
 
 # All 9 single-term Pauli pairs (excluding II which is constant)
 SINGLE_TERMS = ['XX', 'XY', 'XZ', 'YX', 'YY', 'YZ', 'ZX', 'ZY', 'ZZ']
+
+# The V-Effect's 14, and the three whose two terms are both-parity-even
+HARD_14 = {'XX+XY', 'XX+YX', 'XY+YY', 'YX+YY', 'XY+XZ', 'XY+ZX', 'XZ+YX', 'YX+ZX',
+           'XY+YZ', 'XY+ZY', 'YX+YZ', 'YX+ZY', 'YZ+ZX', 'XZ+ZY'}
+TRULY_3 = {'XX+YY', 'XX+ZZ', 'YY+ZZ'}
+
+# (hard, all) among the pairs with 0, 1 and 2 terms of odd bit_a, and the same for bit_b
+HARD_BY_BIT = {'bit_a': {0: (4, 10), 1: (8, 20), 2: (2, 6)}, 'bit_b': {0: (0, 10), 1: (10, 20), 2: (4, 6)}}
 
 
 def parity_classification(term):
@@ -67,44 +77,6 @@ def build_two_term_hamiltonian(N, bonds, term1, term2, J=1.0):
     return fw._build_bilinear(N, bonds, terms)
 
 
-def check_eigenvalue_pairing(L_vec, Sigma_gamma, tol=1e-8):
-    """Test if eigenvalues of L pair as λ ↔ −λ − 2Σγ.
-
-    Returns max pairing-error (0 if perfect pairing).
-    """
-    evals = np.linalg.eigvals(L_vec)
-    # For each eigenvalue λ, find best partner λ' such that λ + λ' = -2Σγ.
-    target_partner_real = -2 * Sigma_gamma
-    n = len(evals)
-    used = np.zeros(n, dtype=bool)
-    max_err = 0.0
-    for i in range(n):
-        if used[i]:
-            continue
-        ev = evals[i]
-        partner_target = -ev - 2 * Sigma_gamma
-        # Find best unused match
-        best_j = -1
-        best_dist = float('inf')
-        for j in range(n):
-            if used[j]:
-                continue
-            dist = abs(evals[j] - partner_target)
-            if dist < best_dist:
-                best_dist = dist
-                best_j = j
-        if best_j != -1 and best_j != i:
-            used[i] = True
-            used[best_j] = True
-            max_err = max(max_err, best_dist)
-        elif best_j == i:
-            # self-paired: needs ev = -ev - 2Σγ ⇒ ev = -Σγ
-            err = abs(ev - (-Sigma_gamma))
-            used[i] = True
-            max_err = max(max_err, err)
-    return max_err
-
-
 def main():
     N = 3
     gamma = 0.1
@@ -116,11 +88,11 @@ def main():
     spec_threshold = 1e-6  # eigenvalue-pairing threshold (looser due to eig error)
 
     print("=" * 90)
-    print(f"V-Effect re-examination via framework.py: N={N}, bonds={bonds}, γ={gamma}")
+    print(f"V-Effect re-examination via simulations/framework: N={N}, bonds={bonds}, γ={gamma}")
     print(f"Two-term Hamiltonians: H = J (term1 + term2) per bond, all 36 = C(9,2) combos.")
     print(f"Two criteria tested:")
     print(f"  OP   = operator equation Π·L·Π⁻¹ + L + 2Σγ·I = 0 (residual > {op_threshold})")
-    print(f"  SPEC = eigenvalue pairing λ ↔ −λ − 2Σγ (max pair-error > {spec_threshold})")
+    print(f"  SPEC = eigenvalue pairing λ ↔ −λ − 2Σγ (largest miss of the best one-to-one pairing > {spec_threshold})")
     print("=" * 90)
 
     combos = list(combinations(SINGLE_TERMS, 2))
@@ -132,7 +104,7 @@ def main():
         L = fw.lindbladian_z_dephasing(H, gamma_l)
         R = fw.palindrome_residual(L, Sigma_gamma, N)
         op_residual = float(np.linalg.norm(R))
-        spec_pairing_err = check_eigenvalue_pairing(L, Sigma_gamma)
+        spec_pairing_err = spectrum_pairing_error(np.linalg.eigvals(L), Sigma_gamma)
 
         c1 = parity_classification(term1)
         c2 = parity_classification(term2)
@@ -161,10 +133,23 @@ def main():
     print(f"  hard break (both): {len(hard_break)}")
     print(f"  soft break (op only, spec OK): {len(soft_break)}")
 
+    def names(rs):
+        return {r['term1'] + '+' + r['term2'] for r in rs}
+    spec_ok = names(spec_broken) == names(hard_break) == HARD_14
+    op_ok = names(op_unbroken) == names(r for r in records if r['both_terms_both_even']) == TRULY_3
     print(f"\nExpected from the V-Effect (March 2026): 14 SPEC-broken, 22 SPEC-unbroken.")
-    print(f"  Match? {'YES' if len(spec_broken) == 14 else 'NO'}")
+    print(f"  Match, name by name? {'YES' if spec_ok else 'NO'}")
     print(f"\nExpected from framework: 3 OP-unbroken (XX+YY, XX+ZZ, YY+ZZ).")
-    print(f"  Match? {'YES' if len(op_unbroken) == 3 else 'NO'}")
+    print(f"  Match, name by name? {'YES' if op_ok else 'NO'}")
+
+    by_bit = {bit: {odd: (sum(r['spec_broken'] for r in rs), len(rs)) for odd in range(3)
+                    for rs in [[r for r in records if 2 - r['term1_parity'][i] - r['term2_parity'][i] == odd]]}
+              for i, bit in enumerate(HARD_BY_BIT)}
+    bits_ok = by_bit == HARD_BY_BIT
+    print(f"\nHard pairs by how many of the two terms are odd in the bit (hard of all, 0 / 1 / 2 odd terms):")
+    for bit, counts in by_bit.items():
+        print(f"  {bit}: " + " / ".join(f"{h} of {n}" for h, n in counts.values()))
+    print(f"  As expected? {'YES' if bits_ok else 'NO'}  (neither bit alone sorts soft from hard)")
 
     print("\n" + "=" * 90)
     print(f"HARD BREAK ({len(hard_break)}): both operator and spectrum break, V-Effect's original 14")
@@ -197,10 +182,11 @@ def main():
     print("Reading: parities are (a, b) where 'a' = bit_a-parity even, '─' = violated.")
     print()
     print("Structural finding:")
-    print(f"  The 3 OP-unbroken cases all have BOTH terms ∈ {{XX, YY, ZZ}} (both-parity-even).")
-    print(f"  The 14 hard-break cases break BOTH operator AND eigenvalue pairing.")
-    print(f"  The {len(soft_break)} soft-break cases break the operator but eigenvalues coincidentally pair.")
-    print(f"  The V-Effect's 22 unbroken = 3 (truly unbroken) + {len(soft_break)} (soft-break).")
+    print(f"  The {len(op_unbroken)} OP-unbroken cases all have BOTH terms ∈ {{XX, YY, ZZ}} (both-parity-even).")
+    print(f"  The {len(hard_break)} hard-break cases break BOTH operator AND eigenvalue pairing.")
+    print(f"  The {len(soft_break)} soft-break cases break the operator equation and keep the eigenvalue pairing.")
+    print(f"  The V-Effect's {len(spec_unbroken)} unbroken = {len(op_unbroken)} (truly unbroken) + {len(soft_break)} (soft-break).")
+    sys.exit(0 if spec_ok and op_ok and bits_ok else 1)
 
 
 if __name__ == "__main__":

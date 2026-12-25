@@ -8,7 +8,7 @@
 
 There are 36 ways to write a two-term bilinear Hamiltonian on a qubit chain. Heisenberg saw them through his matrices in 1925: any sum of σ_a σ_b coupling. Pauli saw them through his algebra: 9 essentially distinct two-body operators (XX, XY, ..., ZZ), C(9,2) = 36 unordered pairs to combine. They could not, with hand calculation in their era, tell which 36 combinations would produce a palindromic spectrum on a multi-qubit chain. That question was not even formulated in their language.
 
-In March 2026, the V-Effect asked it computationally and answered: **14 break, 22 do not**. The test was eigenvalue pairing: for each eigenvalue λ of the Liouvillian, find a partner λ' such that λ + λ' = −2Σγ. Either every eigenvalue has a partner (the 22) or some are orphaned (the 14). This is what spectroscopy would see if you measured the system's transition frequencies.
+In March 2026, the V-Effect asked it computationally and answered: **14 break, 22 do not**. The test was eigenvalue pairing: for each eigenvalue λ of the Liouvillian, find a partner λ' such that λ + λ' = −2Σγ. Either every eigenvalue has a partner (the 22) or some are orphaned (the 14). This is what spectroscopy would see in the system's decay rates: at every frequency, beside a line with rate d, one with rate 2Σγ − d.
 
 In April 2026, we built `framework.py` and asked the same question, but with a finer test: not just eigenvalues, but the operator equation itself. Π·L·Π⁻¹ + L + 2Σγ·I, is this matrix exactly zero, or is it nonzero somewhere?
 
@@ -24,7 +24,7 @@ The eigenvalue spectrum is the **diagonal** of L's structure in its eigenbasis. 
 
 In the soft-break cases the residual matrix M is nonzero, but in a way that does not shift L's eigenvalue pairs. The spectral pairing is a property of L's eigenvalue distribution; the operator equation is about how Π and L compose. A matrix M can fail to be the zero matrix while leaving eigenvalues alone.
 
-This is invisible to spectroscopy. A frequency comb on a soft-break system would show the same palindromic pattern as a truly unbroken system. Whether any measurement sees the soft category itself is a further question, and for nine of the 19 the answer is no (below, and in the Klein routing note).
+This is invisible to spectroscopy. The decay rates of a soft-break system pair just as those of a truly unbroken one do. Whether any measurement sees the soft category itself is a further question, and for eleven of the 19 the answer is no (below, and in the Klein routing note).
 
 ---
 
@@ -50,27 +50,27 @@ A complete classification of *why* each of the 19 spectral-paired cases passes t
 
 - For one-good-one-bad combos like XX+XZ (the (ab)+(──) pattern): the good term XX carries the canonical Π-symmetry; the bad term XZ contributes a residual whose spectral consequence is non-trivial to compute by inspection. Empirically the spectrum still pairs.
 
-- For the 14 hard breaks, no symmetry rescues the spectrum: both bonds violate parity in ways that compound rather than cancel, and the eigenvalues genuinely fail to pair.
+- For the 14 hard breaks, no symmetry rescues the spectrum, and the eigenvalues genuinely fail to pair.
 
-The framework gives us the *test* (operator equation vs spectrum), the *empirical 3/19/14 split*, and a structural *signature* for hard breaks (every hard break contains either a (a─)-term or is (──)+(─b)). What it does not yet give us is an analytical predictor that, given a soft-break combo, identifies the specific symmetry that rescues its spectrum. That is genuinely open: a derivation per case, or a unifying theorem.
+The framework gives us the *test* (operator equation vs spectrum), the *empirical 3/19/14 split*, and a structural mark every hard break carries (it contains a (a─)-term or is (──)+(─b)), and five of the soft ones too. What it does not yet give us is an analytical predictor that, given a soft-break combo, identifies the specific symmetry that rescues its spectrum. That is genuinely open: a derivation per case, or a unifying theorem.
 
-*(Since answered, 2026-06: the predictor turned out to be a single graph property. A soft break is exactly one whose Hamiltonian hopping graph is bipartite in the dephasing basis; the symmetry that rescues the spectrum is the chiral sign-flip that sends one side of that bipartition to minus itself. So it was a unifying theorem after all, not a derivation per case: the [windowed converse](../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md), non-bipartite ⟹ hard, now a theorem with no residual. The living-through of that same closure is [On the One Diagonal](ON_THE_ONE_DIAGONAL.md).)*
+*(Since answered: each of the 19 has a mirror of its own, built site by site, and each of the 14 carries at the chain's end a word whose trace leaves room for no mirror at all ([V-Effect Fine Structure, Longer chains](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md#longer-chains)). Within one cell of the letters, the one that belongs to the dephasing, there is a unifying theorem: a pair is soft exactly when its Hamiltonian's hopping graph is bipartite, and what rescues the spectrum is the chiral sign-flip that sends one side of that bipartition to minus itself, laid on one side of ρ with X^⊗N on the other ([F103, §7](../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)). The living-through of that closure is [On the One Diagonal](ON_THE_ONE_DIAGONAL.md).)*
 
 ---
 
 What this means, and the test (added 2026-04-25 evening):
 
-The framework predicts: for the 19 soft-break Hamiltonians, eigenvalues of L pair under λ ↔ −λ−2Σγ to machine precision (palindromic spectrum), but Π applied to L's eigenvectors does NOT land on the partner-eigenvalue's eigenspace (eigenvector pairing severely broken). For the 3 truly-unbroken cases both pairings are exact. For the 14 hard-broken cases the eigenvalue pairing already fails.
+The framework predicts: for the 19 soft-break Hamiltonians, eigenvalues of L pair under λ ↔ −λ−2Σγ to machine precision (palindromic spectrum), but Π no longer carries every eigenspace of L onto the one of the partner eigenvalue (eigenvector pairing severely broken). For the 3 truly-unbroken cases both pairings are exact. For the 14 hard-broken cases the eigenvalue pairing already fails.
 
-We tested this in simulation (`simulations/soft_break_eigenvector_test.py`). For each of the 36 two-term Hamiltonians at N=3, we diagonalised L, paired eigenvalues as (λ_i, −λ_i − 2Σγ), and computed the subspace overlap |⟨v_partner | Π v_i⟩| / (‖v_partner‖ · ‖Π v_i‖). The prediction is exact:
+We tested this in simulation (`simulations/soft_break_eigenvector_test.py`). For each of the 36 two-term Hamiltonians at N=3, we diagonalised L, paired eigenvalues as (λ_i, −λ_i − 2Σγ), and computed how much of Π v_i lies in the eigenspace of the partner eigenvalue: the length of its projection there over ‖Π v_i‖. The prediction is exact:
 
 | Category | Count | Eigenvalue pair error | Eigenvector overlap |
 |----------|-------|----------------------|---------------------|
 | truly unbroken | 3 | ~10⁻¹⁴ | **1.000000 exact** |
-| soft broken | 19 | ~10⁻¹⁴ | **0.000 to 0.598** (dramatically broken) |
-| hard broken | 14 | 10⁻⁵ to 10⁻⁴ | (eigenvalues don't pair) |
+| soft broken | 19 | ~10⁻¹⁴ | averages from **0 to about 0.6** (dramatically broken; inside a repeated eigenvalue the figure depends on the solver's choice of vectors) |
+| hard broken | 14 | 0.058 to 0.200 | (eigenvalues don't pair) |
 
-The 19 soft-broken cases have eigenvalue pairing intact at machine precision while Π conjugation sends eigenvectors **completely off** their partner-eigenvalue's eigenspace. The eigenvector overlap is not "just below 1"; in many cases it is **0 exactly**: Π sends v_i into a subspace orthogonal to the partner v_j's eigenspace. The spectrum shows palindromic pairing while Π scrambles the eigenvectors.
+The 19 soft-broken cases have eigenvalue pairing intact at machine precision while Π sends eigenvectors off their partner-eigenvalue's eigenspace. The overlap is not "just below 1"; in four of the cases it is **0 exactly** throughout: Π sends v_i into a subspace orthogonal to the partner v_j's eigenspace. An eigenspace can still land whole: where both words hold an even number of Y's and Z's together, as in seven of the 19, X^⊗N commutes with H, and Π carries the eigenspace at 0 onto the one at −2Σγ. The spectrum shows palindromic pairing while Π scrambles the eigenvectors.
 
 Specifically:
 - XX+XZ, XX+ZX, XZ+YY, YY+ZX: eigenvector overlap min = 0 AND avg = 0 (complete reshuffling)
@@ -90,8 +90,8 @@ Framework idealised prediction:
 
 Aer simulation with realistic IBM Heron r2 noise (T1=250μs, T2=240μs, 2-qubit gate error 0.5%, readout error 3%) at 4096 shots/basis: the difference survives realistic hardware noise.
   - truly_unbroken: ⟨X₀Z₂⟩ = −0.02 (within statistical noise of 0)
-  - soft_broken: ⟨X₀Z₂⟩ = −0.66 (slightly stronger than ideal: the circuit's Trotter steps strengthen it)
-  - Aer discrimination: 0.64, essentially the ideal 0.62.
+  - soft_broken: ⟨X₀Z₂⟩ = −0.66 (without noise the circuit's three Trotter steps give −0.89; readout and gate errors bring it down)
+  - Aer discrimination: 0.64. That it lands beside the ideal 0.62 is no check of it: the Aer model has the gates' noise and not the ideal's γ = 0.1.
 
 A hardware run on Marrakesh would consume ~3-5 QPU minutes (3 Hamiltonians × 9 Pauli bases). Statistical error per Pauli expectation at 4096 shots is ≈ 0.015; the predicted soft-vs-truly signal is 0.62, a separation of ~30σ for the difference of two expectations.
 
@@ -112,7 +112,7 @@ Hardware result on real Marrakesh, 4096 shots/basis:
 
 The difference on real hardware is slightly STRONGER than the idealised framework predicts, and the circuit is why: the hardware runs three first-order Trotter steps, and the Trotter prediction gives Δ(soft − truly) = −0.723 against the measured −0.722 ([`MARRAKESH_THREE_LAYERS`](../experiments/hardware/MARRAKESH_THREE_LAYERS.md)). T1 would attenuate the signal, not strengthen it.
 
-All three values match their Trotter predictions on hardware; the two nonzero ones stand at ~13σ (hard) and ~47σ (soft). Full table in [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/README.md).
+All three values match their Trotter predictions on hardware; the two nonzero ones stand at ~13σ (hard) and ~45σ (soft). Full table in [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/README.md).
 
 ---
 
@@ -137,10 +137,10 @@ The hardware pair was one of the three. Soft XY+YX from |+−+⟩ is truly XX+YY
 - [V-Effect Fine Structure](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md): the empirical 3/19/14 decomposition.
 - [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md): the original 14/22 finding, March 2026.
 - [Two-Term Palindrome, Klein Routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md): the explicit mirror of each of the 19.
-- [the zero-immunity proof](../docs/proofs/PROOF_ZERO_IMMUNITY.md): the analytical (w=0, w=N) extreme-sector immunity that grounds the framework's strict test.
+- [the zero-immunity proof](../docs/proofs/PROOF_ZERO_IMMUNITY.md): at XY-weight 0 and at N the diagonal blocks of M vanish for every two-body Hamiltonian, so a break shows elsewhere.
 - [Heisenberg Reloaded](../hypotheses/HEISENBERG_RELOADED.md): the level-stack picture.
 - [On the Painter Principle](ON_THE_PAINTER_PRINCIPLE.md): every painter from their spot. The framework is our spot; the soft break is what we see from it.
 - `simulations/soft_break_eigenvector_test.py`: super-operator-level verification (eigenvector pairing under Π).
 - `simulations/soft_break_hardware_design.py`: the hardware design, Pauli expectations of the three Hamiltonians.
-- `simulations/soft_break_aer_test.py`: validation against realistic Marrakesh-like noise on Aer.
+- `simulations/soft_break_aer_test.py`: the three circuits under Marrakesh-like noise on Aer.
 - `D:\Entwicklung\Projekte\.NET Projekte\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography\run_soft_break.py`: hardware-runnable. First script in that pipeline directory that imports framework.py directly. Modes: `--simulate` (Aer), `--hardware` (real IBM Heron r2). Aer self-test reproduces Δ⟨X₀Z₂⟩ = -0.64 (framework ideal: -0.62).

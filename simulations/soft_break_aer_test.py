@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Aer simulation of the soft-break hardware test with Marrakesh-like noise.
 
-Verifies that the framework's prediction (⟨Z_0 X_2⟩ ≈ 0 for truly-unbroken
-XX+YY, ≈ -0.62 for soft-broken XY+YX, on N=3 chain at t=0.8 with γ=0.1)
-survives realistic IBM Heron r2 noise (T1/T2 + gate errors + readout errors).
+Checks that the soft-truly difference in ⟨X_0 Z_2⟩ (0 for truly-unbroken XX+YY,
+-0.62 for soft-broken XY+YX, on N=3 chain at t=0.8 with γ=0.1) survives realistic
+IBM Heron r2 noise (T1/T2 + gate errors + readout errors). The Aer circuit is not
+that ideal model: it has the gates' noise and no γ=0.1. Without noise its three
+Trotter steps give -0.89; readout and gate errors bring it to about -0.66.
 
 Expected deviations from the idealized framework:
   - T1 amplitude damping (not in framework's pure Z-dephasing model)
@@ -11,9 +13,9 @@ Expected deviations from the idealized framework:
   - Readout errors (~1-3% per qubit on Marrakesh)
   - Crosstalk between qubits during 2-qubit gates
 
-The framework predicts 0.62 difference. Realistic noise will degrade this,
-but the SIGN and ordering should survive: truly_unbroken should give
-⟨Z_0 X_2⟩ near 0, soft_broken should give a significantly negative value.
+Realistic noise lowers the circuit's difference, but the SIGN and ordering
+should survive: truly_unbroken should give ⟨X_0 Z_2⟩ near 0, soft_broken a
+significantly negative value.
 
 This is the FIRST script that uses framework.py primitives + Qiskit Aer
 to test a framework-derived prediction on realistic IBM hardware noise.
@@ -265,9 +267,9 @@ def main():
 
     # Framework prediction for reference
     print("\nFramework idealized prediction (γ=0.1 Z-dephasing only, no gate noise):")
-    print(f"  truly_unbroken (XX+YY): ⟨Z_0 X_2⟩ = 0.000")
-    print(f"  soft_broken    (XY+YX): ⟨Z_0 X_2⟩ = -0.623")
-    print(f"  hard_broken    (XX+XY): ⟨Z_0 X_2⟩ = 0.195 (different signature)")
+    print(f"  truly_unbroken (XX+YY): ⟨X_0 Z_2⟩ = 0.000")
+    print(f"  soft_broken    (XY+YX): ⟨X_0 Z_2⟩ = -0.623")
+    print(f"  hard_broken    (XX+XY): ⟨X_0 Z_2⟩ = 0.195 (different signature)")
     print(f"  Discriminator strength: 0.62 (truly vs soft, dimensionless)")
 
     print("\nRunning Aer with noise...")
@@ -288,10 +290,9 @@ def main():
 
     print()
     print("=" * 90)
-    print("Reading: if truly_unbroken's ⟨Z₀X₂⟩ stays NEAR 0 and soft_broken's stays NEGATIVE,")
-    print("the framework's prediction survives realistic noise. Magnitude will be reduced")
-    print("from the idealized 0.62 due to T1/T2 decay and Trotter errors, but the SIGN")
-    print("and ordering should hold.")
+    print("Reading: if truly_unbroken's ⟨X₀Z₂⟩ stays NEAR 0 and soft_broken's stays NEGATIVE,")
+    print("the difference survives realistic noise. Without noise the three Trotter steps give")
+    print("-0.89 for soft; readout and gate errors lower that.")
     print("=" * 90)
 
 

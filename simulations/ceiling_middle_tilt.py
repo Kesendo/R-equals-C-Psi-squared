@@ -1,42 +1,31 @@
 #!/usr/bin/env python3
-r"""Ceiling middle-site tilt: the ceiling is an isolated soft point in a hard sea.
+r"""Ceiling middle-site tilt: soft at both ends, hard between, and why the two ends are one Hamiltonian.
 
-Re-derivation of the orphaned 2026-06-08 sweep behind
-`simulations/results/ceiling_middle_tilt.{tsv,png}` (the original generator was an ad-hoc
-script that was never committed; this regenerator was reconstructed 2026-06-09 from the data's
-fingerprints and is the committed record).
-
-The sweep
----------
-At N = 3, tilt the middle-site letter of the local soft triple into the ceiling soft triple:
+The committed record of the sweep stored in `simulations/results/ceiling_middle_tilt.{tsv,png}`. On the open
+chain of N = 4 sites, gamma = 0.05 per site, the middle letter of the local soft triple turns into that of the
+ceiling triple:
 
     H(theta) = cos(theta) * (XIX + XIY + YIX)  +  sin(theta) * (XZX + XZY + YZX),
 
-which is exactly the middle-site operator W(theta) = cos(theta)*I + sin(theta)*Z inside each
-term (the term sets pair up one-to-one: XIX<->XZX, XIY<->XZY, YIX<->YZX). Dephasing letter Z,
-gamma = 0.05 per site (the repo's canonical gamma_0), sigma = N*gamma.
+the middle-site operator cos(theta)*I + sin(theta)*Z inside each term.
 
-Validated against the original TSV:
-  - VERDICT column: bit-identical 37/37 (Soft only at 0 and 90 degrees, Hard at all 35
-    interior angles), via the canonical greedy SpectrumPairs criterion (max greedy pairing
-    distance < 1e-6 <=> soft), the same criterion C# PauliPairTrichotomy uses.
-  - M_norm column: bit-close row-by-row (rel < 1e-5). The original column equals
-    2*sqrt(2) * ||palindrome_residual||_F in the framework convention (a constant factor from
-    the original script's residual normalization); ||M|| is gamma-independent and loads
-    monotonically 64.0 -> 101.2 as the middle Z turns on.
-  - pairing_error / rate_error columns: the original used an unrecorded ad-hoc pairing
-    statistic (smooth ~theta^2 at small angles); this regenerator reports the canonical
-    measures instead, the minimax (bottleneck) pairing distance of spec(L) against
-    -spec(L) - 2*sigma, full and real-part-only. Under any such measure the interior break
-    is quantized in dephasing-rate steps (multiples of 2*gamma = 0.1), the structural
-    statement the figure's plateau shows.
+  1. The sweep in 2.5-degree steps, held against every stored column:
+     verdict   the same at all 37 angles, soft at 0 and 90 degrees and hard between;
+     rates     the minimax pairing distance between the real parts of spec(L) and of -spec(L) - 2*sigma,
+               the same at all 37 angles;
+     norm      ||palindrome_residual||_F, the same at all 37 angles;
+     pairing   the minimax pairing distance between the two spectra: the same at 30 angles and smaller than
+               the stored value at the other seven. How the stored values were measured is not recorded.
+  2. Every angle strictly between the ends is hard, on every open chain of N >= 3 sites: XIX times XZX leaves a
+     Z on the middle site, so Tr(H(theta)^2 Z_m) = 6 cos(theta) sin(theta) 2^N at every site m that is not an
+     end, while a palindrome makes every word with an odd number of jump operators traceless
+     (PROOF_PALINDROME_TWO_END_COUNT, section (f5)). Read in integers at N = 3 to 8.
+  3. The two ends are one Hamiltonian in two frames. D, one CZ between every odd site and each even site to
+     its right, is diagonal, so it commutes with the light, and D H(theta) D = H(90 degrees - theta): under D
+     a lit letter gains a Z on each CZ partner of its site, and the partners of l and of l + 2 differ by l + 1
+     alone. Read in integers, word by word, at N = 3 to 8; the sweep is symmetric about 45 degrees.
 
-The result the sweep certifies: BOTH endpoints are soft, EVERY interior mixture is hard.
-The two soft structures share no palindrome; the ceiling soft point is isolated, not
-connected to the local soft case by any soft path along this tilt.
-
-Self-validating: asserts raise on failure, a single PASS line prints on success, exit 0 only
-if everything holds. Writes `simulations/results/ceiling_middle_tilt_regen.tsv`.
+A comparison that fails ends the run with exit code 1. Writes `simulations/results/ceiling_middle_tilt_regen.tsv`.
 """
 from __future__ import annotations
 
@@ -59,32 +48,17 @@ import framework as fw  # noqa: E402
 from framework.lindblad import lindbladian_pauli_dephasing  # noqa: E402
 from framework.pauli import _build_kbody_chain  # noqa: E402
 
-N = 3
+N = 4
 GAMMA = 0.05
 SIGMA = N * GAMMA
-LOCAL = [('X', 'I', 'X'), ('X', 'I', 'Y'), ('Y', 'I', 'X')]
-CEILING = [('X', 'Z', 'X'), ('X', 'Z', 'Y'), ('Y', 'Z', 'X')]
-SOFT_TOL = 1e-6          # the canonical SpectrumPairs tolerance (C# PauliPairTrichotomy)
-NORM_FACTOR = 2 * np.sqrt(2)   # original sweep's residual normalization vs framework's
+LOCAL, CEILING = ('XIX', 'XIY', 'YIX'), ('XZX', 'XZY', 'YZX')
+SOFT_TOL = 1e-6          # the tolerance of the C# spectral authority, PauliPairTrichotomy
 TSV_ORIGINAL = SCRIPT_DIR / "results" / "ceiling_middle_tilt.tsv"
 TSV_REGEN = SCRIPT_DIR / "results" / "ceiling_middle_tilt_regen.tsv"
 
 
-def greedy_max(ev, sigma):
-    """The canonical SpectrumPairs greedy criterion: max greedy pairing distance."""
-    used = np.zeros(len(ev), bool)
-    mx = 0.0
-    for i in range(len(ev)):
-        if used[i]:
-            continue
-        d = np.abs(ev - (-ev[i] - 2 * sigma))
-        d[used] = np.inf
-        j = int(np.argmin(d))
-        mx = max(mx, float(d[j]))
-        used[i] = True
-        if j != i:
-            used[j] = True
-    return mx
+def chain(n, words):
+    return _build_kbody_chain(n, [tuple(w) + (1.0,) for w in words])
 
 
 def bottleneck(ev, tg):
@@ -102,64 +76,73 @@ def bottleneck(ev, tg):
     return float(cand[lo])
 
 
+def bit(x, site, n):
+    return (x >> (n - 1 - site)) & 1
+
+
+def check(name, ok, detail=""):
+    print(("PASS " if ok else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
+    if not ok:
+        sys.exit(1)
+
+
+def two_frames():
+    """Statements 2 and 3, in integers."""
+    for n in range(3, 9):
+        states = range(2 ** n)
+        d = np.array([(-1) ** sum(bit(x, j, n) & bit(x, w, n) for j in range(1, n, 2) for w in range(j + 1, n, 2))
+                      for x in states])
+        check(f"N={n}: D turns the I between two lit letters into a Z, for each of XIX, XIY, YIX, YIY",
+              all(np.array_equal(d[:, None] * chain(n, [a + 'I' + b]) * d[None, :], chain(n, [a + 'Z' + b]))
+                  for a in 'XY' for b in 'XY'))
+        A, B = chain(n, LOCAL), chain(n, CEILING)
+        z = [np.array([(-1) ** bit(x, m, n) for x in states]) for m in range(n)]
+        cross = [int((np.diag(A @ B + B @ A).real @ zm)) for zm in z]
+        square = [int((np.diag(M).real @ zm)) for M in (A @ A, B @ B) for zm in z]
+        check(f"N={n}: with A, B the two triples, Tr((AB + BA) Z_m) = 6 * 2^N at every inner site and 0 at the ends,"
+              " Tr(A^2 Z_m) = Tr(B^2 Z_m) = 0", cross == [0] + [6 * 2 ** n] * (n - 2) + [0] and not any(square))
+
+
 def main():
-    Hl = _build_kbody_chain(N, [t + (1.0,) for t in LOCAL])
-    Hc = _build_kbody_chain(N, [t + (1.0,) for t in CEILING])
+    two_frames()
 
-    original = []
-    for line in TSV_ORIGINAL.read_text().splitlines()[1:]:
-        a, v, pe, re_, mn = line.split('\t')
-        original.append((float(a), v, float(pe), float(re_), float(mn)))
-    assert len(original) == 37, f"original TSV has {len(original)} rows (expected 37)"
-
+    stored = [line.split('\t') for line in TSV_ORIGINAL.read_text().splitlines()[1:]]
+    Hl, Hc = chain(N, LOCAL), chain(N, CEILING)
     rows = []
-    n_verdict_match = 0
-    max_mnorm_rel = 0.0
-    for (ang, v_orig, _pe, _re, mn_orig) in original:
-        th = np.deg2rad(ang)
-        H = np.cos(th) * Hl + np.sin(th) * Hc
-        L = lindbladian_pauli_dephasing(H, [GAMMA] * N, dephase_letter='Z')
-        Mn = float(np.linalg.norm(fw.palindrome_residual(L, SIGMA, N, dephase_letter='Z')))
-        Mn_scaled = NORM_FACTOR * Mn
+    for angle in (float(r[0]) for r in stored):
+        th = np.deg2rad(angle)
+        L = lindbladian_pauli_dephasing(np.cos(th) * Hl + np.sin(th) * Hc, [GAMMA] * N, dephase_letter='Z')
         ev = np.linalg.eigvals(L)
-        g = greedy_max(ev, SIGMA)
-        verdict = 'Soft' if g < SOFT_TOL else 'Hard'
         pair = bottleneck(ev, -ev - 2 * SIGMA)
-        evr = ev.real + 0j
-        rate = bottleneck(evr, -evr - 2 * SIGMA)
-        rows.append((ang, verdict, pair, rate, Mn_scaled))
-        if verdict == v_orig:
-            n_verdict_match += 1
-        rel = abs(Mn_scaled - mn_orig) / mn_orig
-        max_mnorm_rel = max(max_mnorm_rel, rel)
+        rate = bottleneck(ev.real, -ev.real - 2 * SIGMA)
+        norm = float(np.linalg.norm(fw.palindrome_residual(L, SIGMA, N, dephase_letter='Z')))
+        rows.append((angle, 'Soft' if pair < SOFT_TOL else 'Hard', pair, rate, norm))
 
-    # the certified structure
-    verdicts = [r[1] for r in rows]
-    assert verdicts[0] == 'Soft' and verdicts[-1] == 'Soft', "endpoints must be soft"
-    assert all(v == 'Hard' for v in verdicts[1:-1]), "all 35 interior angles must be hard"
-    assert n_verdict_match == 37, f"verdicts match original only {n_verdict_match}/37"
-    assert max_mnorm_rel < 1e-5, f"M_norm column deviates rel {max_mnorm_rel:.2e} (>1e-5)"
-    assert abs(rows[0][4] - 64.0) < 1e-9, f"local-endpoint ||M|| {rows[0][4]} != 64.0"
-    assert abs(rows[-1][4] - 101.1929) < 1e-3, f"ceiling-endpoint ||M|| {rows[-1][4]}"
-    assert all(r[4] >= rows[i][4] - 1e-9 for i, r in enumerate(rows[1:])), \
-        "||M|| must load monotonically"
-    # the interior break is real and gamma-quantized: minimax pairing >= 2*gamma somewhere,
-    # and the soft endpoints sit at numerical zero
-    assert max(r[2] for r in rows) >= 2 * GAMMA - 1e-9, "interior break below one 2*gamma step"
-    assert rows[0][2] < 1e-9 and rows[-1][2] < 1e-9, "endpoint pairing not at numerical zero"
+    # the stored columns carry seven digits; a value and its stored copy agree when they do
+    def same(value, text):
+        return abs(value - float(text)) <= 6e-7 * abs(float(text)) or (value < 1e-9 and float(text) < 1e-9)
+
+    check("37 angles, soft at 0 and 90 degrees, hard at the 35 between, as stored",
+          len(rows) == 37 and [r[1] for r in rows] == ['Soft'] + ['Hard'] * 35 + ['Soft'] == [s[1] for s in stored])
+    check("the rate column is the stored one", all(same(r[3], s[3]) for r, s in zip(rows, stored)))
+    check("the norm column is the stored one, rising from 64 to sqrt(10240)",
+          all(same(r[4], s[4]) for r, s in zip(rows, stored)) and all(a[4] < b[4] for a, b in zip(rows, rows[1:]))
+          and abs(rows[0][4] - 64) < 1e-9 and abs(rows[-1][4] ** 2 - 10240) < 1e-8)
+    differs = [r[0] for r, s in zip(rows, stored) if not same(r[2], s[2])]
+    check("the pairing column is the stored one at 30 angles and below it at the other seven",
+          differs == [17.5, 20.0, 22.5, 45.0, 67.5, 70.0, 72.5]
+          and all(r[2] < float(s[2]) for r, s in zip(rows, stored) if r[0] in differs))
+    # the two angles of a mirror pair have one spectrum, computed here from two different matrices
+    gap = max(max(abs(a[2] - b[2]), abs(a[3] - b[3])) for a, b in zip(rows, rows[::-1]))
+    check("both spectral columns are symmetric about 45 degrees", gap < 1e-9, f"largest difference {gap:.1e}")
+    print("  the pairing break by angle:", {a: f"{p:.4f}" for a, _, p, _, _ in rows if a in (2.5, 5, 10, 15, 20, 25, 45)})
 
     with TSV_REGEN.open('w', encoding='utf-8', newline='\n') as f:
         f.write("angle_deg\tverdict\tminimax_pairing\tminimax_rate\tM_norm\n")
         for (ang, v, pair, rate, mn) in rows:
             f.write(f"{ang:.2f}\t{v}\t{pair:.6E}\t{rate:.6E}\t{mn:.6E}\n")
-
-    print(f"verdicts: Soft@0, Hard@2.5..87.5 (35 angles), Soft@90; match original 37/37")
-    print(f"M_norm column: 2*sqrt(2) * framework residual, max row deviation rel "
-          f"{max_mnorm_rel:.2e}; loads 64.0 -> {rows[-1][4]:.4f} monotonically")
-    print(f"minimax pairing: endpoints < 1e-9, interior quantized in 2*gamma = {2*GAMMA} steps "
-          f"(max {max(r[2] for r in rows):.3f})")
-    print(f"regenerated TSV: {TSV_REGEN}")
-    print("PASS ceiling_middle_tilt: the ceiling soft point is isolated (hard sea in between)")
+    print(f"regenerated: {TSV_REGEN.relative_to(SCRIPT_DIR.parent).as_posix()}")
+    print("ALL PASS")
 
 
 if __name__ == "__main__":

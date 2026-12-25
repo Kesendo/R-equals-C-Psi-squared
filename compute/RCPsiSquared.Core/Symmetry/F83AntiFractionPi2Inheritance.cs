@@ -3,8 +3,8 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F83 closed form (Tier 1, verified bit-exact N=3,4,5; 11 mixed
-/// configurations × 3 N-values on chain + 4 configurations × 3 topologies
+/// <summary>F83 closed form (Tier 1, verified bit-exact N=3,4,5; 11 non-truly
+/// configurations, six of them mixed, × 3 N-values on chain + 4 configurations × 3 topologies
 /// {ring, star, K_4} at N=4):
 ///
 /// <code>
@@ -36,10 +36,9 @@ namespace RCPsiSquared.Core.Symmetry;
 ///   <item><b>"4" denominator coefficient = a_{−1}</b>:
 ///         <see cref="Pi2DyadicLadderClaim.Term"/>(−1). Linear
 ///         coefficient on r in <c>2 + 4·r</c>.</item>
-///   <item><b>‖M‖² coefficients 4 and 8 = a_{−1}, a_{−2}</b>: arise from F49's
-///         <c>2^(N+2) · n_YZ</c> mechanism. n_YZ = 1 (Π²-odd) gives 4·2^N;
-///         n_YZ = 2 (Π²-even non-truly) gives 8·2^N. The asymmetry encodes
-///         the Frobenius-inner-product behavior of Π·L·Π⁻¹ with L.</item>
+///   <item><b>‖M‖² coefficients 4 and 8 = a_{−1}, a_{−2}</b>: a Π²-odd
+///         word leaves its residual on one side of ρ (4·2^N), a Π²-even
+///         non-truly word on both (8·2^N); F80, "Reach beyond the chain".</item>
 ///   <item><b>2^N = a_{1−N}</b>: Hilbert-space dimension on the operator-space
 ///         side of the ladder; same anchor as F60.</item>
 /// </list>
@@ -62,7 +61,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// closed form depends only on H. H_truly drops out of all norms.</para>
 ///
 /// <para>Tier1Derived: F83 is Tier 1 proven (PROOF_F83_PI_DECOMPOSITION_RATIO.md);
-/// derived from F49's Frobenius identity which was already framework-locked.
+/// derived from F80's line for M and F81.
 /// Verified bit-exact across 11 + 4·3 = 23 configurations. The Pi2-Foundation
 /// anchoring is algebraic-trivial composition.</para>
 ///
@@ -110,13 +109,12 @@ public sealed class F83AntiFractionPi2Inheritance : Claim, IZ2AxisClaim
 
     /// <summary>The "4" coefficient on ‖H_odd‖² in F83's ‖M‖² closed form
     /// (4·‖H_odd‖² · 2^N). Equal to <see cref="DenominatorLinearCoefficient"/>
-    /// = a_{−1}; encodes n_YZ = 1 for Π²-odd via F49's 2^(N+2)·n_YZ mechanism.</summary>
+    /// = a_{−1}; one side of ρ.</summary>
     public double MNormCoefficientForOdd => Ladder.Term(-1);
 
     /// <summary>The "8" coefficient on ‖H_even_nontruly‖² in F83's ‖M‖² closed form
     /// (8·‖H_even_nontruly‖² · 2^N). Equal to <see cref="Pi2DyadicLadderClaim.Term"/>(−2)
-    /// = a_{−2} = 8; encodes n_YZ = 2 for Π²-even non-truly
-    /// via F49's mechanism.</summary>
+    /// = a_{−2} = 8; both sides of ρ.</summary>
     public double MNormCoefficientForEvenNontruly => Ladder.Term(-2);
 
     /// <summary>Hilbert-space dimension <c>2^N = a_{1−N}</c> on the dyadic ladder.
@@ -201,8 +199,8 @@ public sealed class F83AntiFractionPi2Inheritance : Claim, IZ2AxisClaim
                 summary: "before F83, BilinearApexClaim had 0 descendants (argmax-side of the bilinear-apex pair, vs QuarterAsBilinearMaxval's 23 descendants). F83 is the first F-formula on the argmax side.");
             yield return new InspectableNode("special cases (each is a Pi2 ladder reading)",
                 summary: "r=0 → 1/2 (BilinearApex max); r=1/2 → 1/4 (QuarterAsBilinearMaxval); r=1 → 1/6 (combinatorial, NOT Pi2); r→∞ → 0");
-            yield return new InspectableNode("Lebensader connection (F-chain F77→F85)",
-                summary: "F83 closes the Π-decomposition picture: F81 (Π-conjugation identity), F82 (T1 correction), F83 (anti-fraction continuous family), F80 (Spec(M)). Together: structural picture of M complete for 2-body chain Hamiltonians under Z-dephasing + T1.");
+            yield return new InspectableNode("Lebensader connection (F-chain F78→F85)",
+                summary: "F83 closes the Π-decomposition picture: F81 (Π-conjugation identity), F82 (T1 correction), F83 (anti-fraction continuous family), F80 (Spec(M)). Together: structural picture of M complete for 2-body chain Hamiltonians under Z-dephasing, with what T1 puts into M_anti beside it.");
             // Special cases verified
             yield return new InspectableNode(
                 "anti-fraction at r=0 (pure Π²-odd, F81 Step 8 50/50)",

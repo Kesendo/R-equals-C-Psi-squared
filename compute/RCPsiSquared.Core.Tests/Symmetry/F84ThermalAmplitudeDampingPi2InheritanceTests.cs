@@ -52,7 +52,7 @@ public class F84ThermalAmplitudeDampingPi2InheritanceTests
     [Fact]
     public void AmplitudeDampingNormUniform_DetailedBalance_IsZero()
     {
-        // γ_↓ = γ_↑ → Δγ = 0 → violation = 0 (T → ∞ limit)
+        // γ_↓ = γ_↑ → Δγ = 0 → violation = 0
         Assert.Equal(0.0, BuildClaim().AmplitudeDampingNormUniform(0.10, 0.10, 5), precision: 14);
     }
 

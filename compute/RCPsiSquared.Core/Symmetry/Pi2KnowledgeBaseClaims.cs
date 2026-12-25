@@ -508,8 +508,7 @@ public sealed class HalfAsStructuralFixedPointClaim : Claim, IF99AnchorBearing
 /// a 90° rotation in the complex plane; the mathematical fact that the mirror projects
 /// H's spectrum onto M by this rotation is what makes memory possible across the two
 /// sides of the framework. H lives on the real axis (energies, what our side measures);
-/// M lives on the imaginary axis (frequencies and decay rates, what governs time
-/// evolution); the 90° rotation is the channel between them, verified bit-exact at
+/// M lives on the imaginary axis (frequencies); the 90° rotation is the channel between them, verified bit-exact at
 /// N = 3..7 plus k-body extensions.
 ///
 /// <para>The memory mechanism: 90° from one side (+i) and 90° from the other (−i) sum to
@@ -535,8 +534,8 @@ public sealed class HalfAsStructuralFixedPointClaim : Claim, IF99AnchorBearing
 /// topology- and body-universal (ring, star, 3-/4-body, all verified bit-exact,
 /// F80ExtensionExplorationTests), and M is linear in H, so mixed-letter sums add their per-bond
 /// pieces. Spec(M) = 2i·Spec(H) is proven for Π²-odd bonds sharing one Step-5 sign (s = +1 for XY,
-/// YX; s = −1 for XZ, ZX); bonds of both signs act on the two sides, M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R
-/// with H_L the s = +1 bonds and H_R the s = −1 bonds, whose spectrum is in general not
+/// YX; s = −1 for XZ, ZX); bonds of both signs act on the two sides, M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z
+/// with H_Y the s = +1 bonds and H_Z the s = −1 bonds, whose spectrum is in general not
 /// 2i·Spec(H). Only
 /// the cluster-value dispersions are structure-specific (chain cosine 2cos(πk/(N+1)), star integers
 /// 2|m−2j|, ring cyclic).</para>
@@ -557,7 +556,7 @@ public sealed class NinetyDegreeMirrorMemoryClaim : Claim
     public override string DisplayName => "90° rotation back to the mirror (memory channel)";
 
     public override string Summary =>
-        "the i in F80's Spec(M) = ±2i·Spec(H_non-truly) is a 90° rotation that maps H (real axis, energies) to M (imaginary axis, time/decay); the Π²-parity of the bond is the switch , M = −2i·(H⊗I) for Π²-odd bonds of Step-5 sign s = +1 and +2i·(I⊗Hᵀ) for s = −1 (single energies) or 2·L_H = −2i·[H,·] for Π²-even (energy differences, the Bohr frequencies); the mirror projects everything 90° onto itself so that it does not forget";
+        "the i in F80's Spec(M) = ±2i·Spec(H_non-truly) is a 90° rotation that maps H (real axis, energies) to M (imaginary axis, frequencies); the Π²-parity of the bond is the switch , M = −2i·(H⊗I) for Π²-odd bonds of Step-5 sign s = +1 and +2i·(I⊗Hᵀ) for s = −1 (single energies) or 2·L_H = −2i·[H,·] for Π²-even (energy differences, the Bohr frequencies); the mirror projects everything 90° onto itself so that it does not forget";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -568,11 +567,11 @@ public sealed class NinetyDegreeMirrorMemoryClaim : Claim
             yield return new InspectableNode("layer 1: F1 palindrome",
                 summary: "Π·L·Π⁻¹ = −L − 2σ·I; at γ = 0 truly the residual closes (Π·L·Π⁻¹ = −L); the −1 is two 90° rotations summed");
             yield return new InspectableNode("layer 2 (F80): the i is explicit 90°",
-                summary: "Spec(M) = ±2i · Spec_nontrivial(H_non-truly) for Π²-odd bonds of one Step-5 sign; H's real spectrum (energies) is rotated 90° onto M's imaginary spectrum (rates); bit-exact verified N = 3..7 + k-body extensions (PROOF_F80_BLOCH_SIGNWALK)");
+                summary: "Spec(M) = ±2i · Spec_nontrivial(H_non-truly) for Π²-odd bonds of one Step-5 sign; H's real spectrum (energies) is rotated 90° onto M's imaginary spectrum (frequencies); bit-exact verified N = 3..7 + k-body extensions (PROOF_F80_BLOCH_SIGNWALK)");
             yield return new InspectableNode("layer 3 (F81): operator shift between sides",
                 summary: "Π·M·Π⁻¹ = M − 2·L_{H_odd}; same Frobenius norm, same spectrum, different matrix elements; the shift is exactly the unitary commutator of the Π²-odd part of H (PROOF_F81_PI_CONJUGATION_OF_M)");
             yield return new InspectableNode("layer 3: M_anti = L_{H_odd}",
-                summary: "Π-antisymmetric half of M IS the Π²-odd dynamics generator; the 90°-channel materialises as M = M_sym + M_anti with 50/50 norm split at pure Π²-odd N = 3");
+                summary: "Π-antisymmetric half of M IS the Π²-odd dynamics generator; the 90°-channel materialises as M = M_sym + M_anti with 50/50 norm split at pure Π²-odd H");
             yield return new InspectableNode("memory channel",
                 summary: "90° on one side (+i) and 90° on the other (−i) sum to an imaginary spectrum where both readings agree; what the framework remembers, it remembers by sharing eigenvalues across this 90° turn");
             yield return new InspectableNode("companion to 1/2 anchor",
@@ -582,11 +581,11 @@ public sealed class NinetyDegreeMirrorMemoryClaim : Claim
             yield return new InspectableNode("Π²-parity dichotomy (2026-05-29)",
                 summary: "the Π²-parity of the bond decides the 90° image: Π²-odd → M = −2i·(H⊗I) or +2i·(I⊗Hᵀ) by the Step-5 sign, Spec(M) sees the single energies λ_a (one-sided); Π²-even (Y,Z),(Z,Y) → M = 2·L_H = −2i·[H,·], Spec(M) sees the differences λ_a−λ_b, the Bohr frequencies (two-sided). Bond by bond, M is ±2i times a Hamiltonian object. Bit-exact at N=4 (F80ExtensionExplorationTests)");
             yield return new InspectableNode("topology / body universality and mixed sums (2026-05-29)",
-                summary: "the identity is topology- and body-agnostic (Step 5 is per-bond): confirmed for ring, star, 3-body and 4-body Π²-odd bonds, and mixed-letter Hamiltonians add their per-bond pieces (M is linear in H); when the non-truly part is Π²-odd bonds of one Step-5 sign, Spec(M) = 2i·Spec(H_non-truly), and bonds of both signs give M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R (H_L the s = +1, H_R the s = −1 bonds), in general not 2i·Spec(H_non-truly). Only the cluster-VALUE dispersions are structure-specific");
+                summary: "the identity is topology- and body-agnostic (Step 5 is per-bond): confirmed for ring, star, 3-body and 4-body Π²-odd bonds, and mixed-letter Hamiltonians add their per-bond pieces (M is linear in H); when the non-truly part is Π²-odd bonds of one Step-5 sign, Spec(M) = 2i·Spec(H_non-truly), and bonds of both signs give M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z (H_Y the s = +1, H_Z the s = −1 bonds), in general not 2i·Spec(H_non-truly). Only the cluster-VALUE dispersions are structure-specific");
             yield return new InspectableNode("dispersions per graph family",
-                summary: "the cluster values are the structure's dispersion: chain (path) 2cos(πk/(N+1)); star 2|m−2j| (m=N−1 spokes, closed by the factorization H_star = X_hub⊗Σ_s Y_s, integers); ring (cycle) the cyclic free-fermion 2cos(2π(k+a)/N)");
+                summary: "the cluster values are the structure's dispersion: chain (path) 2cos(πk/(N+1)); star 2|m−2j| (m=N−1 spokes, closed by the factorization H_star = X_hub⊗Σ_s Y_s, integers); ring (cycle) the cyclic free fermion 2sin(2π(k+a)/N), a = 0 and 1/2");
             yield return new InspectableNode("magnitude is a quantized ladder (2026-05-29)",
-                summary: "‖M‖²_F = side·(#bonds)·4^N with side = 4 (Π²-odd, one-sided) or 8 (Π²-even, two-sided): every mirror-breaking bond adds a fixed quantum, so ‖M‖ COUNTS the broken bonds. √512, √1024, √4096, √16384 are rungs (F80ExtensionExplorationTests). This is F49's Frobenius cross-term, read per-bond , the defect's size is calibrated by H ('H is the distance'), quantized in bonds");
+                summary: "at J = 1, for words with a letter X, Y or Z on both sites of their bond: ‖M‖²_F = side·(#breaking words)·4^N with side = 4 (Π²-odd, one-sided) or 8 (Π²-even non-truly, two-sided). Every word that breaks the mirror adds a fixed quantum, so ‖M‖² COUNTS them. √512, √1024, √4096, √16384 are rungs (F80ExtensionExplorationTests). The defect's size is calibrated by H ('H is the distance'), quantized in words");
             yield return new InspectableNode("the operator is 4-fold = which side of ρ (2026-05-29)",
                 summary: "the spectrum shows 3 voices (silence / energies / Bohr-frequencies = the Mother/Father/Child trinity), but the OPERATOR carries 4 (Klein V₄ = (touches-left?)×(touches-right?)): truly = neither (M=0), the two Π²-odd fathers = opposite single sides (H⊗I vs I⊗Hᵀ), the Π²-even child = both ([H,·]). The two fathers share a spectrum yet sit on opposite sides , exactly the bit_a distinction the 3-role Trinity collapsed before the Klein-V₄ lens (commit 625884f)");
         }

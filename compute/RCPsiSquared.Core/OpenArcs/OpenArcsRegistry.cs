@@ -1697,7 +1697,7 @@ public static class OpenArcsRegistry
                 "(compute/RCPsiSquared.Diagnostics/F87/, with GoldenSiteMaps / MetallicSiteMaps / MetallicMean / " +
                 "LiveMetallicRatio / RoutesWindowSummed); and the only Claim touching F116 is " +
                 "PalindromeSoftCertifierClaim (Tier1Candidate), a related-but-DISTINCT proposition (soft-certifier " +
-                "soundness + 'the k=3 windowed ceiling closed at zero') that uses the golden/metallic router as an " +
+                "soundness + 'the two Z-middle ceiling cases certified') that uses the golden/metallic router as an " +
                 "UNTYPED helper (its docstring: 'no new typed parent and no tier change'). What is MARKDOWN-ONLY " +
                 "(no tiered Claim): (1) the router EXISTENCE + closed form - W = period-4 [a,a,b,b] product, " +
                 "a=phi*X+Y, b=X-phi*Y on the golden locus alpha^2-alpha*beta-beta^2=0, W L W^-1 = -L - 2sigma at " +
@@ -3460,14 +3460,16 @@ public static class OpenArcsRegistry
                 "'bit-identical' and 'bit-exact' everywhere, while the witness bins at 1e-7 and 0.2 + 0.7 != 0.9 in " +
                 "IEEE double: true in exact arithmetic, false as a description of what was run. (4) F91:76 and " +
                 "ON_THE_NINETY_DEGREE_GAMMA:19 assert an F81 orthogonality that F81 itself RETRACTED " +
-                "(PROOF_F81_PI_CONJUGATION_OF_M.md:30 now says 'not Frobenius-orthogonal in general'). (5) " +
+                "(PROOF_F81_PI_CONJUGATION_OF_M.md:30 now says 'not Frobenius-orthogonal in general'). [UPDATE " +
+                "2026-12-24: void. Under Z-dephasing alone, both files' setting, the two parts ARE orthogonal, by " +
+                "F112, and F81 says so now; nothing to repair here.] (5) " +
                 "ON_THE_NINETY_DEGREE_GAMMA:15 and :21 call V4 'the order-2 footprint of Z4' when no such homomorphism " +
                 "exists in either direction, and call three unrelated maps 'the same 180 degrees'. (6) the retracted " +
                 "'the breaking lives entirely in the eigenvectors' still sits in PROOF_F92:18, PROOF_F92:28 and " +
                 "PROOF_F93:12.",
             NextStep: "apply (1) first and copy the fence FROM F92:103, which is already written and already claims " +
-                "F91 has it; that single edit is the one a reader of F91 most needs. Then (4) and (6), which are " +
-                "propagated retractions and therefore mechanical once the retraction is read. (2), (3) and (5) are " +
+                "F91 has it; that single edit is the one a reader of F91 most needs. Then (6), a " +
+                "propagated retraction and therefore mechanical once the retraction is read. (2), (3) and (5) are " +
                 "vocabulary and want the delete-first treatment rather than reformulation. Warning from this session's " +
                 "eight rounds on a SIBLING document: five of the eight rounds' top finding was an error the previous " +
                 "repair had introduced, and the two worst were a universal quantifier copied from a source that meant " +
@@ -4294,7 +4296,9 @@ public static class OpenArcsRegistry
                 + "2026-06, that a soft break is exactly one whose Hamiltonian hopping graph is BIPARTITE in the "
                 + "dephasing basis, rescued by the chiral sign-flip sending one side of that bipartition to minus "
                 + "itself, with the windowed converse, non-bipartite implies hard, proved in "
-                + "PROOF_F103_F87_Z2_CUBED_REFINEMENT. That is a predictor of the right KIND for the 72-family, whose "
+                + "PROOF_F103_F87_Z2_CUBED_REFINEMENT. (UPDATE 2026-12-24: that is a theorem where a lit operator "
+                + "reverses H, as X^N does inside the diagonal cell. Of the 33 two-letter pairs at N = 3 that are not "
+                + "truly it is wrong for 20, so without one a graph verdict decides nothing.) That is a predictor of the right KIND for the 72-family, whose "
                 + "commuting symmetry is the swap dressed with a rotation about its own axis (item (b)) and where a chiral sign-flip is not a symmetry of the configuration at "
                 + "all. Run it on a 72-family row and on the named row before anything below. Carry this arc sharpening "
                 + "into it: the chiral leg is DIAGONAL, and the monomial search eps already ranged over every "
@@ -9223,8 +9227,8 @@ public static class OpenArcsRegistry
                 "absent from it is a property of that file's genre'), so the thirteen are a DECISION " +
                 "queue in that arc's sense, not debt. Their carrier status today, read at the owning " +
                 "class's doc-comment after a first filename grep had sent three of them to the wrong " +
-                "file: F49d (non-uniform gamma, Tier 1 proven, the only F49 sibling missing; no " +
-                "carrier and no mention outside this ledger), F88a (the two-axis Pi^2 decomposition " +
+                "file: F49d (non-uniform gamma, Tier 1 proven; owned by F1/F49NonUniformCrossTermClaim.cs), " +
+                "F88a (the two-axis Pi^2 decomposition " +
                 "whose child F88b is home; owned by KleinFourCellClaim in Pi2KnowledgeBaseClaims.cs), " +
                 "F132 (DeadSetLawClaim), F133 (the symplectic W closed form whose corollary F134 is " +
                 "home in GammaFold; owned by Core/Numerics/WSymplecticClosedForm.cs, exact over the " +

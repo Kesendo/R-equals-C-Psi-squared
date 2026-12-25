@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using RCPsiSquared.Core.ChainSystems;
 using RCPsiSquared.Core.Pauli;
@@ -55,5 +56,18 @@ public class PauliPairTrichotomyKBodyTests
         var result = PauliPairTrichotomy.Classify(MakeChainN4(), templates,
             dephaseLetter: PauliLetter.Z);
         Assert.Equal(TrichotomyClass.Soft, result);
+    }
+
+    [Fact]
+    public void Classify_ReadsTheTemplatesCoefficients_NotTheCouplingOfTheChain()
+    {
+        // XY + YZ is hard at N = 3, and at a strength of 10⁻⁴ the break falls under the tolerance. The bond overload
+        // takes the strength from the chain, this one from the templates.
+        var chain = new ChainSystem(N: 3, J: 1e-4, GammaZero: 0.05);
+        var bonds = new[] { new PauliPairBondTerm(PauliLetter.X, PauliLetter.Y), new PauliPairBondTerm(PauliLetter.Y, PauliLetter.Z) };
+        PauliTerm[] Templates(double c) => bonds.Select(b => new PauliTerm(new[] { b.LetterA, b.LetterB }, c)).ToArray();
+        Assert.Equal(TrichotomyClass.Soft, PauliPairTrichotomy.Classify(chain, bonds));
+        Assert.Equal(TrichotomyClass.Hard, PauliPairTrichotomy.Classify(chain, Templates(1.0)));
+        Assert.Equal(TrichotomyClass.Soft, PauliPairTrichotomy.Classify(chain, Templates(1e-4)));
     }
 }

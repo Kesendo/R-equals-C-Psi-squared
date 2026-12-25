@@ -113,11 +113,11 @@ public static class TwoTermPalindromeRouting
     /// <para>Decides the fate (truly / soft / hard) and the Klein-routing of the hidden symmetry Q from
     /// the two bilinears' letters alone, no eigensolve, for chains of three sites or more (at two sites all
     /// 36 two-term sets pair); <paramref name="n"/> drives only the parity-break cross-check.</para></summary>
-    /// <param name="term1">A two-letter Pauli label (e.g. "XY"); letters from I/X/Y/Z.</param>
+    /// <param name="term1">A two-letter Pauli label (e.g. "XY"); letters from X/Y/Z.</param>
     /// <param name="term2">A two-letter Pauli label.</param>
     /// <param name="n">Chain length used only for the parity-break test (default 3).</param>
     /// <returns>The <see cref="RoutingResult"/> with fate, Q family, Klein indices, parity-break flag, reason.</returns>
-    /// <exception cref="System.ArgumentException">If a term is not exactly two recognized Pauli letters.</exception>
+    /// <exception cref="System.ArgumentException">If a term is not exactly two of the letters X, Y, Z.</exception>
     public static RoutingResult Classify(string term1, string term2, int n = 3)
     {
         string a = NormalizeTerm(term1);
@@ -137,16 +137,16 @@ public static class TwoTermPalindromeRouting
             Reason: reason);
     }
 
-    /// <summary>Validate a two-letter Pauli label: each letter must be one of I/X/Y/Z (case-sensitive,
-    /// matching the Python reference, which rejects lower-case) and the term must have exactly two letters.</summary>
+    /// <summary>Validate a two-letter Pauli label: exactly two letters, each X, Y or Z. The table holds these nine
+    /// words, and the Python reference refuses the identity and lower case too.</summary>
     private static string NormalizeTerm(string term)
     {
         if (term is null) throw new System.ArgumentNullException(nameof(term));
         if (term.Length != 2)
             throw new System.ArgumentException($"term must be two letters; got '{term}'", nameof(term));
         foreach (char ch in term)
-            if (ch is not ('I' or 'X' or 'Y' or 'Z'))
-                throw new System.ArgumentException($"unknown Pauli letter '{ch}' in term '{term}'", nameof(term));
+            if (ch is not ('X' or 'Y' or 'Z'))
+                throw new System.ArgumentException($"letter '{ch}' in term '{term}' is not X, Y or Z", nameof(term));
         return term;
     }
 

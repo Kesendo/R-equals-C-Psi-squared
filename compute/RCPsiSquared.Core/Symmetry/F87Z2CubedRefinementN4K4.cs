@@ -9,10 +9,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <see cref="F87Z2CubedRefinementBase"/>; siblings: <see cref="F87Z2CubedRefinementN4K3"/>
 /// (F103, N=4 k=3) and <see cref="F87Z2CubedRefinementN5K3"/> (F105, N=5 k=3).
 ///
-/// <para>F105 confirmed F85's N-stability prediction bit-exactly at the y_par axis
+/// <para>F105 confirmed N-stability bit-exactly at the y_par axis
 /// for k=3 (N=4 to N=5 counts identical). F106 tests k-stability: do F103's
-/// structural patterns survive at larger k? F85 does NOT predict k-stability
-/// of the y_par sub-refinement, and the Klein (0,0) enum balance shifts from
+/// structural patterns survive at larger k? The Klein (0,0) enum balance shifts from
 /// 45/21 at k=3 to 780/300 at k=4. The outcome (PROOF_F106): the two purity
 /// statements and the off-diagonal B/C partition hold, the diagonal splits reshape.</para>
 ///

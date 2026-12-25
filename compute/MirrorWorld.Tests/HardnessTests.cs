@@ -124,6 +124,10 @@ public class HardnessTests
         Assert.Equal(448, Hardness.DressedHardCount(4));
         Assert.Equal(8960, Hardness.DressedHardCount(5));
         Assert.Equal(158720, Hardness.DressedHardCount(6));
+        Assert.Equal(3074316609561559040, Hardness.DressedHardCount(17));     // the last a long holds
+        Assert.Throws<OverflowException>(() => Hardness.DressedHardCount(18));
+        Assert.Equal(1537228670661645654, Hardness.HardMaskPairCount(32));    // 4^(k-1) still fits
+        Assert.Throws<ArgumentOutOfRangeException>(() => Hardness.HardMaskPairCount(33));
         Assert.Equal(3, Hardness.ObstructionCeiling(3, 2));                  // the K3 always-triangle
         Assert.Equal(Math.Min(2 * 4 - 1, 2 * 6 - 3), Hardness.ObstructionCeiling(6, 4));
     }

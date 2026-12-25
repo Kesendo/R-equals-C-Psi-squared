@@ -22,15 +22,10 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <para><b>Claim (Tier1Derived):</b> a diagonal-cell pair is soft iff its hopping graph is
 /// bipartite in the dephasing basis. <c>bipartite ⟹ soft</c> is derived from the palindrome
 /// plus a chiral sublattice K (<see cref="Core.Symmetry.ChiralKClaim"/>); the converse
-/// non-bipartite ⟹ hard is now derived (PROOF_F103 §7.5, 2026-06-04) modulo the first-order-block
-/// premise: the K3 triangle obstructs the chiral functional that would supply the gain channel's
-/// −N reflection mode and pair its +N population Perron mode, and any palindromizer forces a
-/// spectral palindrome (no non-chiral escape). The first-order reduction is itself closed (§7.6,
-/// degenerate PT + analyticity, adversarially stress-tested N=4/5), so the converse is derived at
-/// the genericity level (hard for all but finitely many γ), resting only on standard perturbation
-/// theory; promoted to Tier1Derived in the formal promotion pass (2026-06-08, tier tests + registry
-/// inventory updated). The all-γ closure is carried separately by
-/// <see cref="WindowedConverseAllGammaClaim"/> (Tier1Derived since 2026-06-10, no residual: Pascal-Gram positivity).</para>
+/// non-bipartite ⟹ hard is derived by the count of the two ends of the spectrum, at any strictly
+/// positive rates (PROOF_F103 §7.3). In the windowed regime
+/// <see cref="WindowedConverseAllGammaClaim"/> proves the converse a second time, on the letters
+/// (PROOF_F103 §7.5 and §7.6; no residual: Pascal-Gram positivity).</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md</c> §7 +
 /// <see cref="Core.Symmetry.ChiralKClaim"/> + <see cref="PauliPairTrichotomy"/> +
@@ -133,7 +128,8 @@ public sealed class F87DiagonalCellBipartiteWitness : Claim
         }
     }
 
-    /// <summary>Four canonical witnesses spanning the diagonal-cell mechanism:
+    /// <summary>Four canonical witnesses spanning the diagonal-cell mechanism, with the classes they have on
+    /// chains of N ≥ 4 sites (at N = 3 the odd cycle of the second does not fit, and that pair is soft):
     /// <list type="number">
     ///   <item><b>XXZ_ZXX_Z_soft</b>: Z-dephasing, diagonal letters at the window ends (even
     ///         hopping cycles), bipartite, soft.</item>
@@ -141,8 +137,7 @@ public sealed class F87DiagonalCellBipartiteWitness : Claim
     ///         odd cycle, non-bipartite, hard (rule (b)).</item>
     ///   <item><b>ZZZ_XXZ_Z_hard_template</b>: Z-dephasing, ZZZ is a pure-D template (diagonal),
     ///         it lifts H's diagonal so no chiral K exists, non-bipartite, hard (rule (a)).</item>
-    ///   <item><b>ZZX_XZZ_X_soft</b>: X-dephasing, the Z↔X mirror of witness 1; bipartite only
-    ///         in the X eigenbasis, so it exercises the dephase-letter-relative rotation.</item>
+    ///   <item><b>ZZX_XZZ_X_soft</b>: X-dephasing, the Z↔X mirror of witness 1, bipartite, soft.</item>
     /// </list></summary>
     public static IReadOnlyList<F87DiagonalCellBipartiteWitness> StandardSet(ChainSystem chain)
     {

@@ -105,10 +105,10 @@ def test_predict_residual_with_hardware_noise_full_stack():
         f"actual={actual}, predicted={result['total']}"
 
 
-def test_predict_from_terms_matches_numerical_chain():
-    """Frobenius prediction matches numerical ||M||^2 across topologies and N."""
+def test_predict_from_terms_pinned_values():
+    """The closed form's values across topologies and N."""
     cases = [
-        (3, 'chain', [('I','Y')], 512.0),         # 2^5·1·16  (||H||²_F=2B·d=2·2·8=16)
+        (3, 'chain', [('I','Y')], 512.0),         # 2^5·1·16  (||H||²_F=B·d=2·8=16)
         (4, 'chain', [('I','Y')], 3072.0),        # 2^6·1·48
         (4, 'chain', [('Y','Z')], 6144.0),        # 2^6·2·48
         (4, 'chain', [('Y','Z'),('Z','Y')], 12288.0),
@@ -133,10 +133,10 @@ def test_predict_from_terms_truly_returns_zero():
 
 
 def test_predict_from_terms_handles_mixed_n_yz_classes():
-    """Per-term Frobenius sum handles mixed n_YZ classes automatically (no split needed)."""
+    """The sum over the two Π²-classes handles a Hamiltonian that holds both."""
     chain = fw.ChainSystem(N=4)
-    # Mixed n_YZ=(2,2) for YZ+ZY plus n_YZ=(1,1) for IY+YI.
-    # Each term contributes 2^(N+2)·n_YZ_k·||H_k||²_F separately.
+    # Class factor 2 for YZ+ZY and 1 for IY+YI, each on the norm of the class's
+    # own sum: IY+YI places a Y twice on the inner sites.
     pred = fw.predict_residual_norm_squared_from_terms(chain,
         [('Y','Z'),('Z','Y'),('I','Y'),('Y','I')])
     actual = fw.residual_norm_squared(chain,

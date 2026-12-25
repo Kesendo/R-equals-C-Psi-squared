@@ -204,7 +204,7 @@ The closed form makes the centered F1 depol-block residual a quantitative, **Ham
 
 - **F1 palindrome equation** ([`docs/ANALYTICAL_FORMULAS.md` F1](../ANALYTICAL_FORMULAS.md#f1-palindrome-equation-tier-1-proven), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)): the underlying Π·L·Π⁻¹ + L + 2Σγ·I = 0 identity for Z-dephasing.
 - **F5 depolarizing error** ([`docs/ANALYTICAL_FORMULAS.md` F5](../ANALYTICAL_FORMULAS.md), [Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)): the extreme pair-sum shortfall, at least `(2/3)Σγ`, the spectral norm of the centered diagonal residual, and equal to it when F5's bound is attained.
-- **F49 Frobenius residual scaling** ([`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven), [the Cross-Term Formula proof](PROOF_CROSS_TERM_FORMULA.md)): companion closed form for the Hamiltonian block.
+- **F83 residual norm of the Hamiltonian block** ([`docs/ANALYTICAL_FORMULAS.md` F83](../ANALYTICAL_FORMULAS.md#f83), [its proof, Step 2](PROOF_F83_PI_DECOMPOSITION_RATIO.md)): companion closed form for the Hamiltonian block.
 - **F1 T1-residual closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md)): sibling closed form for amplitude damping; contrasts with depol via the Π²-decomposition non-triviality (T1's M_anti = D_{T1, odd}, depol's M_anti = 0).
 
 ### Typed claims

@@ -37,7 +37,7 @@ the seventh power sum in closed form. For that last part the sweep went to the o
 form: docs/proofs/PROOF_MOMENT_TOWER_PUMP_CHANNEL.md (the odd moments under Z dephasing, odd in γ by a word reversal,
 the class P_{5,3} = 20·4^N·[...] a sum over weight-three Z strings and sites, the same counting of local words with
 another symmetry doing the work); its sibling PROOF_F87_WINDOWED_MONOMIAL_CONVERSE §4 with the girth dichotomy
-m* = 2ℓ + deg (the first odd power sum that fires set by the shortest odd closed word and the γ degree, scripts
+m* = 2ℓ + deg (the first odd power sum that fires, ℓ the length of the shortest odd closed word, deg the distance from 2ℓ, scripts
 f87_girth_dichotomy.py, typed as GirthLadder in compute/RCPsiSquared.Diagnostics/F87 and the claims
 WindowedConverseAllGammaClaim and MomentTowerPumpChannelClaim), the same shape as the phase count here, with the
 shortest turn-invariant word odd under H ↦ H̄ in place of the odd closed walk;

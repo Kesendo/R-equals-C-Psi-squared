@@ -13,11 +13,12 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// Tier1Derived Claim, the "C# witness first" inverse gap (the live witness GoldenRouterWitness and the
 /// reused helper <see cref="KBodyPalindromeRouting"/> already existed; only the tiered Claim wrapper was
 /// missing). The Claim asserts ONLY the settled, bit-exact facts: the router existence + closed form
-/// W L W⁻¹ = −L − 2σ at every N ≥ 3 for arbitrary site-dependent γ, certified live by the window-summed
-/// router; and the metallic-family check r(c) live = closed form. Its two typed parents are
+/// W L W⁻¹ = −L − 2σ on the open chain at every N ≥ 3 for arbitrary site-dependent γ, certified live by the window-summed
+/// router; and the metallic-family check r(c) live = closed form. Its three typed parents are
 /// <see cref="F1PalindromeIdentity"/> (the global palindrome the router realizes locally for the
-/// Z-middle ceiling class) and <see cref="WindowedConverseThresholdClaim"/> (the F87 two-reflection
-/// chiral spine its two-sided form instantiates). Both Tier1Derived, so the strength-inheritance check
+/// Z-middle ceiling class), <see cref="WindowedConverseThresholdClaim"/> (the F87 two-reflection
+/// chiral spine its two-sided form instantiates) and <see cref="RCPsiSquared.Core.Symmetry.PalindromeTwoEndCountClaim"/>
+/// (F158, the weighted template's soft set). Each is Tier1Derived, so the strength-inheritance check
 /// (5 ≥ 5 against each) is exercised in production.
 ///
 /// <para>NOTE on the parent choice: the open-arc f116_golden_router_typed_claim originally SUGGESTED
@@ -41,10 +42,12 @@ public class GoldenRouterClaimRegistrationTests
             "typed parent F1PalindromeIdentity (the palindrome form the router realizes) must be registered");
         Assert.True(registry.Contains<WindowedConverseThresholdClaim>(),
             "typed parent WindowedConverseThresholdClaim (the F87 two-reflection chiral spine) must be registered");
+        Assert.True(registry.Contains<RCPsiSquared.Core.Symmetry.PalindromeTwoEndCountClaim>(),
+            "typed parent PalindromeTwoEndCountClaim (F158, the weighted template's soft set) must be registered");
     }
 
     [Fact]
-    public void GoldenRouterClaim_Ancestors_ContainBothTypedParents()
+    public void GoldenRouterClaim_Ancestors_ContainTheThreeTypedParents()
     {
         var registry = KnowledgeRegistryFactory.BuildDefault();
 
@@ -64,7 +67,7 @@ public class GoldenRouterClaimRegistrationTests
     }
 
     [Fact]
-    public void GoldenRouterClaim_StrengthInheritance_BothParentsAtLeastAsStrong()
+    public void GoldenRouterClaim_StrengthInheritance_EveryParentAtLeastAsStrong()
     {
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var child = registry.Get<GoldenRouterClaim>().Tier;
@@ -73,6 +76,9 @@ public class GoldenRouterClaimRegistrationTests
         Assert.True(TierStrength.IsAtLeastAsStrong(
             registry.Get<WindowedConverseThresholdClaim>().Tier, child),
             "WindowedConverseThresholdClaim must be at least as strong as the router claim");
+        Assert.True(TierStrength.IsAtLeastAsStrong(
+            registry.Get<RCPsiSquared.Core.Symmetry.PalindromeTwoEndCountClaim>().Tier, child),
+            "PalindromeTwoEndCountClaim must be at least as strong as the router claim");
     }
 
     [Fact]

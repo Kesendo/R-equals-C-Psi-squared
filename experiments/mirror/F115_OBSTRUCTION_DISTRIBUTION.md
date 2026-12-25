@@ -23,7 +23,7 @@ column, repunit ceiling, the located hard core).
 ## The question
 
 F115 settles, in closed form, almost everything about the F87 diagonal-cell hardness obstruction: the
-maximum size `min(2W−1, 2k−3−2d)`, the total hard count on chains of N ≥ 2k − 2 sites, `A203241 = (4^(k-1)−3·2^(k-1)+2)/3`, the d-layered
+maximum size `min(2W−1, 2k−3−2d)` for k ≥ 3 and W ≥ 2, the total hard count on chains of N ≥ 2k − 2 sites, `A203241 = (4^(k-1)−3·2^(k-1)+2)/3`, the d-layered
 count, `B(k)=(4^k−12k+8)/18` at d = 0 and `2^(d-1)·B(k-d)` for d ≥ 1, and the size-3 (triangle)
 sub-count. The one piece left
 open is the **full per-size distribution**: how many hard pairs have an obstruction of size exactly s for

@@ -226,7 +226,7 @@ def stage_7_lindbladian(N, gamma, J=1.0):
     with H = J Σ_bond (XX + YY + ZZ) — the unique both-parity-even Hamiltonian.
     """
     import framework as fw
-    H = fw.ur_heisenberg(N, J=J)
+    H = fw._build_bilinear(N, [(i, i + 1) for i in range(N - 1)], [('X', 'X', J), ('Y', 'Y', J), ('Z', 'Z', J)])
     L = fw.lindbladian_z_dephasing(H, [gamma] * N)
     print()
     print("=" * 78)
@@ -334,8 +334,8 @@ def stage_9_super_operator_test(L, gamma, N):
     print("STAGE 9: Super-operator-level eigenvector pairing")
     print("=" * 78)
     print(f"  N pairs tested: {len(overlaps)}")
-    print(f"  Min eigenvector overlap |⟨v_partner | Π v_i⟩|: {min_overlap:.6f}")
-    print(f"  Avg eigenvector overlap: {avg_overlap:.6f}")
+    print(f"  Part of Π v_i inside the partner eigenspace, min: {min_overlap:.6f}")
+    print(f"  Part of Π v_i inside the partner eigenspace, avg: {avg_overlap:.6f}")
     if min_overlap > 0.99:
         print(f"  → Super-operator pairing intact. (Heisenberg-form Hamiltonian.)")
     elif min_overlap > 1e-3:

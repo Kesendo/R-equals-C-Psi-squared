@@ -43,9 +43,13 @@ Block ledger
                                               OFF the locus (P1: +1, P4/M2: -1, M: -1/2)
   Block 7  spectral consequences            : spec(L) pairs lambda <-> -lambda-2*sigma (N=5);
                                               spec(H) is exactly +/-E symmetric; L(G) = -2*sigma*G
+  Block 8  sums without a per-site mirror   : IXI+ZYZ pairs (a mirror with CZ on every bond, exact
+                                              residual 0 at N=3..8) and has no per-site one at any N,
+                                              XXX+XYX none from N=4 on: the ratio a flip fixes, read
+                                              off H exactly on every basis state, N=3..8 and N=4..8
 
 Provenance: discovered 2026-06-10 (identity-column lemma -> golden locus -> full-N search ->
-closed form), adversarially verified by 5 independent re-implementations. The 2026-06-07
+closed form). The 2026-06-07
 "site-dependent routing at N=4" finding, then dismissed as a small-N artifact, was this router;
 the genuine artifact was only the period-3 N=4 hit (the 3-cycle closes only for N <= 4).
 Scope: OPEN chains (rings: PROOF_CEILING_GOLDEN_ROUTER §6). Run: python simulations/ceiling_golden_router.py (~3 min).
@@ -73,7 +77,8 @@ PHI = (1 + np.sqrt(5)) / 2
 
 # ======================================================================
 # Ring Z[phi] + i*Z[phi]: elements as 4 float64 arrays (p, q, r, s) = (p + q*phi) + i*(r + s*phi).
-# Component matmuls in float64 are exact while every integer stays below 2^53 (asserted).
+# Component matmuls in float64 are exact while every integer stays below 2^53 (asserted in _ring_combine, for
+# the sum of two products as well).
 # ======================================================================
 
 
@@ -89,7 +94,9 @@ def _zphi_pair(p, q, pp, qq, op):
     return op(p, pp) + op(q, qq), op(p, qq) + op(q, pp) + op(q, qq)
 
 
-def _ring_combine(A, B, op):
+def _ring_combine(A, B, op, summands=1):
+    # a component collects at most six products of components, each summed over the shared index
+    assert 6 * summands * ring_max_abs(A) * ring_max_abs(B) < 2 ** 52, "float-exactness bound"
     p1, q1, r1, s1 = A
     p2, q2, r2, s2 = B
     rp, rq = _zphi_pair(p1, q1, p2, q2, op)
@@ -100,7 +107,7 @@ def _ring_combine(A, B, op):
 
 
 def ring_matmul(A, B):
-    return _ring_combine(A, B, lambda x, y: x @ y)
+    return _ring_combine(A, B, lambda x, y: x @ y, summands=A[0].shape[1])
 
 
 def ring_kron(A, B):
@@ -235,9 +242,10 @@ def block1_structure(maps):
         assert all(qc[i, j] == 0 for i in (1, 2) for j in (1, 2)), f"site {l}: XY block nonzero"
         # golden locus for g and h: alpha^2 - alpha*beta - beta^2 = 0 (exact in the ring)
         for col, name in ((0, 'g'), (3, 'h')):
-            al, be = qc[1, col], qc[2, col]
-            locus = al * al - al * be - be * be
-            assert abs(locus) < 1e-12, f"site {l}: {name} off the golden locus ({locus})"
+            al, be = ([c[row:row + 1, col:col + 1] for c in q] for row in (1, 2))
+            below = ring_add(ring_matmul(al, be), ring_matmul(be, be))
+            assert all(np.array_equal(a, b) for a, b in zip(ring_matmul(al, al), below)), \
+                f"site {l}: {name} off the golden locus"
         # B = diag(-1,1) C^T
         C = np.array([[qc[1, 0], qc[1, 3]], [qc[2, 0], qc[2, 3]]])
         B = np.array([[qc[0, 1], qc[0, 2]], [qc[3, 1], qc[3, 2]]])
@@ -292,7 +300,9 @@ def block3_anticommutation(maps, words, label):
     for N in (3, 4, 5, 6):
         A = commutator_super_ring(words, N)
         W = build_W_ring(maps, N)
-        assert max(ring_max_abs(W), ring_max_abs(A)) < 2 ** 40, "float-exactness bound"
+        # every window stands in A: a word anticommutes with half of the 4^N strings and carries each to one of its own
+        entries = np.count_nonzero(sum(np.abs(part) for part in A))
+        assert entries == len(words) * (N - 2) * 4 ** N // 2, f"{label}: N={N}, {entries} entries in A"
         anti = ring_add(ring_matmul(W, A), ring_matmul(A, W))
         assert ring_max_abs(anti) == 0.0, f"{label}: {{W,A}} != 0 at N={N}"
         print(f"  N={N}: max |entry| (all 4 ring components) = 0.0  EXACT")
@@ -476,6 +486,62 @@ def block7_spectral(maps):
     print("BLOCK 7 PASS")
 
 
+# ======================================================================
+# BLOCK 8 -- two soft sums without a per-site mirror (PROOF_CEILING_GOLDEN_ROUTER §6): IXI+ZYZ at any N, XXX+XYX
+# from N = 4 on.
+# A mirror carries an operator that commutes with H and every Z_l to one that commutes with H and reverses every
+# Z_l, so to G = sum_x f(x) |x><xbar|, xbar the complement of x; a per-site mirror makes f a product. [H, G] = 0 reads
+# H[y, x] f(x) = f(y) H[ybar, xbar], so a hop x -> y of H fixes the ratio r = f(y)/f(x) = H[y, x] / H[ybar, xbar].
+# IXI+ZYZ never flips site 0, so 1 and Z_0 both go to such products; they differ on site 0 alone and are independent
+# there, so for each value of x_0 one of them is nonzero, and on the other sites they are the same.
+# ======================================================================
+def ratio_under_a_second_flip(H, N, hop, second):
+    """The sign r takes when the site `second` is flipped as well, on every x, for the hop flipping the sites in
+    `hop`: +1, -1, or 0 if it is neither throughout. Cross-multiplied, so nothing is divided or rounded."""
+    ones = 2 ** N - 1
+    bit = lambda site: 1 << (N - 1 - site)
+    x = np.arange(2 ** N)
+    y = x ^ sum(bit(s) for s in hop)
+    x2, y2 = x ^ bit(second), y ^ bit(second)
+    before, after = H[y, x] * H[ones ^ y2, ones ^ x2], H[y2, x2] * H[ones ^ y, ones ^ x]
+    assert (before != 0).all() and (after != 0).all(), "the hop is not in H everywhere"
+    return 1 if (after == before).all() else -1 if (after == -before).all() else 0
+
+
+def block8_where_a_per_site_mirror_ends():
+    print("-" * 92)
+    print("BLOCK 8  sums without a per-site mirror  [IXI+ZYZ and XXX+XYX, exact]")
+    print("-" * 92)
+    chain = lambda N, *words: _build_kbody_chain(N, [tuple(w) + (1.0,) for w in words])
+    for N in range(3, 9):
+        H = chain(N, "IXI", "ZYZ")
+        x = np.arange(2 ** N)
+        bits = (x[:, None] >> np.arange(N)[::-1]) & 1
+        power = bits.sum(1) + 2 * (bits[:, 1:] * bits[:, :-1]).sum(1)          # diag(1, -i) per site, CZ per bond
+        G = np.diag(np.array([1, -1j, -1, 1j])[power % 4])[::-1]               # X on every site on the left
+        assert (H @ G == G @ H).all(), f"N={N}: G does not commute with IXI+ZYZ"
+        z = 1 - 2 * bits
+        assert all((z[:, [l]] * G == -G * z[:, l]).all() for l in range(N)), f"N={N}: G does not reverse every Z"
+        assert np.abs(G).max(1).min() == 1, "G is not invertible"
+    print("  IXI+ZYZ: G = X^N diag(1,-i)^N prod CZ commutes with H and reverses every Z_l, N=3..8, residual 0  OK")
+    for N in range(3, 9):
+        H = chain(N, "IXI", "ZYZ")
+        field = chain(N, "IXI", "IYI")                                         # control: a product mirror exists
+        for l in range(1, N - 1):
+            for side in (l - 1, l + 1):
+                assert ratio_under_a_second_flip(H, N, [l], side) == -1
+                assert ratio_under_a_second_flip(field, N, [l], side) == +1
+    print("  IXI+ZYZ, N=3..8: a neighbour's flip reverses the ratio of a flip at l, site 0 that of l=1; the same factor")
+    print("     f(1)/f(0) of site 1 stands in both, so no product has it (control IXI+IYI, a field: the ratio stays)")
+    for N in range(4, 9):
+        H = chain(N, "XXX", "XYX")
+        for l in range(1, N - 1):                                             # the window l-1, l, l+1
+            assert [ratio_under_a_second_flip(H, N, [l - 1, l, l + 1], s) for s in (l - 1, l, l + 1)] == [1, -1, 1]
+    print("  XXX+XYX, N=4..8: a flipped window's ratio reverses with its middle bit and not with an outer one, so a")
+    print("     product needs (f(1)/f(0))^2 = -1 on a middle site and +1 on an outer one, and site 2 is both  OK")
+    print("BLOCK 8 PASS")
+
+
 def main():
     print("=" * 92)
     print("THE GOLDEN CEILING ROUTER (F116) -- self-validating verification")
@@ -493,6 +559,7 @@ def main():
     block5_end_to_end(sibling_maps, SIBLING, "YZY+XZY+YZX")
     block6_exclusion()
     block7_spectral(ceiling_maps)
+    block8_where_a_per_site_mirror_ends()
 
     print("=" * 92)
     print("ALL BLOCKS PASS")

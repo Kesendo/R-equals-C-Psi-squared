@@ -15,14 +15,15 @@ with u = (m* - d)/2 the equal leg total. Since at least one class is nonzero at 
 p_{m*}(gamma) > 0 for every gamma > 0: hard at one gamma is hard at ALL gamma. This closes
 the R-sign residual (and with it the windowed all-gamma converse, no residual left).
 
-Proof skeleton verified here block by block:
+Proof skeleton, each step checked here on instances:
   (a) cyclic decomposition  P_{m,d} = (m/d) * Sum_{compositions a of m-d} Tr(Q A^{a1} ... Q A^{ad});
   (b) leg factorization     A = A_L + A_R commute, the supertrace splits into bra x ket legs,
                             coefficient (-i)^{|alpha|} (+i)^{|beta|} prod C(alpha_i+beta_i, beta_i);
   (c) Hermitian conjugacy   the ket leg (on H^T = conj H) is the complex conjugate of the bra
                             leg at the SAME indices: leg2 = conj(T^{(l)}_{beta});
   (d) leg parity + girth    T^{(l)}_{alpha} = 0 unless |alpha| odd (F-chirality, d odd) and
-                            |alpha| >= ell (no closed odd walk shorter than the odd-girth);
+                            |alpha| >= ell (no closed odd walk shorter than the odd-girth), read at
+                            d = 1 and 3 on four pairs up to ell = 5;
   (e) Vandermonde assembly  C(a+b,b) = Sum_k C(a,k) C(b,k) per slot turns the equal-total
                             (u,u) block into Sum_k |U_k|^2, prefactor (-i)^u (+i)^u = +1;
   (f) slice inversion       U_k at |k| = u IS T_k (prod C(k_i,k_i) = 1, all other alpha drop),
@@ -31,13 +32,15 @@ Proof skeleton verified here block by block:
                             m* every cross-total term is dead and every class is (e) or zero.
 Selection rule corollary: P_{m*,d} can fire only for d == m*-2 (mod 4), d <= m* - 2*ell.
 For deg = m* - 2*ell in {1, 3} that is a SINGLE candidate class: monomiality is derived, not
-assumed. From deg = 5 on, two classes may coexist (positivity is what the converse needs).
+assumed. From deg = 5 on two classes can stand side by side (f87_which_relation_first.py);
+positivity is what the converse needs.
 
 Anchors: f87_windowed_monomial_converse.py (exact CRT machinery, canonical pairs),
 f87_girth_dichotomy.py (the k=4 battery that pinned the gamma^5 rung).
 
-Run: python simulations/f87_pascal_gram_positivity.py   (~10-15 min; the exact CRT
-re-derivations at N=5 dominate). Self-validating: every block raises on failure. 2026-06-10.
+Run: python simulations/f87_pascal_gram_positivity.py   (a few minutes; the exact CRT
+re-derivations at N=5 dominate). Self-validating: every block raises on failure. Every matrix here has
+Gaussian-integer entries and every sum stays below 2^53, so the comparisons are ==. 2026-06-10.
 """
 import sys
 from math import comb
@@ -123,11 +126,9 @@ def pascal_gram(H, N, ell, d):
             W[r, c] = w
     total = 0.0
     for vec in moments.values():
-        if np.max(np.abs(vec)) < 1e-12:
-            continue
         U = W @ vec
         total += float(np.sum(np.abs(U) ** 2))
-    return m / d * total, comps, ks, W, moments
+    return m * total / d, comps, ks, W, moments
 
 
 def exact_coefficients(N, pair, max_m, nprimes=6):
@@ -153,50 +154,69 @@ def block1():
                 Ap = {e: np.linalg.matrix_power(A, e) for e in {a, b, c}}
                 S3 += complex(np.trace(Q @ Ap[a] @ Q @ Ap[b] @ Q @ Ap[c]))
         got = m / 3 * S3
-        assert abs(got.imag) < 1e-6 and abs(got.real - want) < 1e-6 * want, \
-            f'{name}: cyclic decomposition {got} != {want}'
+        assert got == want, f'{name}: cyclic decomposition {got} != {want}'
         print(f'  {name}: (m/3)*Sum = {got.real:.1f} == exact P_(9,3) = {want}  OK', flush=True)
     print('BLOCK 1 PASS', flush=True)
 
 
 # ======================================================================
-# BLOCK 2 -- leg factorization + Hermitian conjugacy of the ket leg.
+# BLOCK 2 -- leg factorization + Hermitian conjugacy of the ket leg, on every composition of m* - 3.
 # ======================================================================
 def block2():
     print('BLOCK 2 -- leg factorization (exact) + ket leg = conj(bra leg)', flush=True)
     for name, pair in [('K3', anchor.K3_EVEN), ('FLUX', anchor.FLUX)]:
-        N, ell, m = 4, 3, 9
+        N, m = 4, 9
         H = anchor.build_H(N, pair)
         A, Q = build_super(H, N)
-        a, b, c = ell, ell, m - 3 - 2 * ell
-        Ap = {e: np.linalg.matrix_power(A, e) for e in {a, b, c}}
-        direct = complex(np.trace(Q @ Ap[a] @ Q @ Ap[b] @ Q @ Ap[c]))
-        s = 0
-        for ls in iproduct(range(N), repeat=3):
-            for j1 in range(a + 1):
-                for j2 in range(b + 1):
-                    for j3 in range(c + 1):
-                        coef = ((-1j) ** ((a - j1) + (b - j2) + (c - j3)) * (1j) ** (j1 + j2 + j3)
-                                * comb(a, j1) * comb(b, j2) * comb(c, j3))
-                        t1 = leg_moment(H, N, ls, (a - j1, b - j2, c - j3))
-                        t2 = leg_moment(H, N, ls, (j1, j2, j3), transpose=True)
-                        s += coef * t1 * t2
-        assert abs(direct - s) < 1e-6 * max(1, abs(direct)), \
-            f'{name}: factorized {s} != direct {direct}'
+        QA = [Q @ np.linalg.matrix_power(A, e) for e in range(m - 2)]
+        sites = list(iproduct(range(N), repeat=3))
+        legs = [al for u in range(m - 2) for al in compositions(u, 3)]
+        bra = {al: [leg_moment(H, N, ls, al) for ls in sites] for al in legs}
+        ket = {al: [leg_moment(H, N, ls, al, transpose=True) for ls in sites] for al in legs}
+        fired = 0
+        for a, b, c in compositions(m - 3, 3):
+            direct = complex(np.trace(QA[a] @ QA[b] @ QA[c]))
+            s = 0
+            for j1, j2, j3 in iproduct(range(a + 1), range(b + 1), range(c + 1)):
+                coef = ((-1j) ** ((a - j1) + (b - j2) + (c - j3)) * (1j) ** (j1 + j2 + j3)
+                        * comb(a, j1) * comb(b, j2) * comb(c, j3))
+                s += coef * sum(t1 * t2 for t1, t2 in zip(bra[(a - j1, b - j2, c - j3)], ket[(j1, j2, j3)]))
+            assert direct == s, f'{name}, legs {(a, b, c)}: factorized {s} != direct {direct}'
+            fired += s != 0
+        assert fired > 0, f'{name}: every composition vanishes, nothing was compared'
         # Hermitian conjugacy: the H^T leg is the conjugate of the H leg, same indices
-        worst = 0.0
-        for ls in iproduct(range(N), repeat=3):
-            for al in compositions(ell, 3):
-                worst = max(worst, abs(leg_moment(H, N, ls, al, transpose=True)
-                                       - np.conj(leg_moment(H, N, ls, al))))
-        assert worst < 1e-9, f'{name}: ket leg != conj(bra leg), worst {worst}'
-        print(f'  {name}: factorization diff 0, conjugacy worst {worst:.1e}  OK', flush=True)
+        assert all(k == np.conj(t) for al in legs for t, k in zip(bra[al], ket[al])), f'{name}: ket leg != conj(bra leg)'
+        print(f'  {name}: {len(list(compositions(m - 3, 3)))} compositions factorize exactly ({fired} of them nonzero), '
+              f'and the ket leg is the conjugate at every total up to {m - 3}  OK', flush=True)
     print('BLOCK 2 PASS', flush=True)
 
 
 # ======================================================================
+# BLOCK 2b -- leg parity + leg girth: at odd d a leg moment of even total is 0, and so is one of odd total below ell.
+# ======================================================================
+def block2b():
+    print('BLOCK 2b -- leg parity + leg girth', flush=True)
+    for name, pair, N, ell, top in [('K3', anchor.K3_EVEN, 4, 3, 5), ('FLUX', anchor.FLUX, 4, 3, 5),
+                                    ('MULTIZ', anchor.MULTIZ, 4, 1, 4), ('IXZX+XIZX', anchor.ELL5_N6, 6, 5, 4)]:
+        H = anchor.build_H(N, pair)
+        assert anchor.effective_ell(N, pair)[0] == ell, f'{name}: the odd-girth is not {ell}'
+        read = 0
+        for d, u in iproduct((1, 3), range(top + 1)):
+            if u % 2 == 0 or u < ell:
+                _, moments = all_leg_moments(H, N, d, u)
+                assert all(np.all(v == 0) for v in moments.values()), f'{name}: d={d}, total {u} does not vanish'
+                read += sum(len(v) for v in moments.values())
+        assert any(leg_moment(H, N, ls, al) != 0 for al in compositions(ell, 3) for ls in iproduct(range(N), repeat=3)), \
+            f'{name}: no 3-leg moment at total ell either, so the zeros say nothing'
+        print(f'  {name} (N={N}, ell={ell}): {read} leg moments of even total or of odd total below ell, all exactly 0; '
+              f'at total {ell} the 3-leg moments are not  OK', flush=True)
+    print('BLOCK 2b PASS', flush=True)
+
+
+# ======================================================================
 # BLOCK 3 -- the Pascal-Gram value equals the exact first coefficient on every branch:
-# d=1 (IXXZ+XIXZ), d=3 (K3, FLUX, MULTIZ), d=5 (IIXY+ZXZY). Exact CRT re-derived in-run.
+# d=1 (IXXZ+XIXZ), d=3 (K3, FLUX, MULTIZ), d=5 (IIXY+ZXZY). Exact CRT re-derived in-run; for the five-cycle
+# IXZX+XIZX at N=6 the value is held against the anchor's --heavy certificate.
 # ======================================================================
 def block3():
     print('BLOCK 3 -- Pascal-Gram == exact CRT coefficient (d = 1, 3, 5)', flush=True)
@@ -205,18 +225,24 @@ def block3():
              ('FLUX', anchor.FLUX, 4, 3, 3, 9, 589824),
              ('MULTIZ', anchor.MULTIZ, 4, 1, 3, 5, 61440),
              ('IIXY+ZXZY', PAIR_D5, 5, 3, 5, 11, 86507520)]
+    rows = []
     for name, pair, N, ell, d, mstar_want, want in cases:
         H = anchor.build_H(N, pair)
         got, *_ = pascal_gram(H, N, ell, d)
-        assert abs(got - want) < 1e-6 * want, f'{name}: Pascal-Gram {got} != {want}'
+        assert got == want, f'{name}: Pascal-Gram {got} != {want}'
         mstar, re_co, _ = exact_coefficients(N, pair, mstar_want, nprimes=6)
         assert mstar == mstar_want and re_co[d] == want, \
             f'{name}: exact ({mstar}, {re_co[d] if mstar else None}) != ({mstar_want}, {want})'
         nz = [j for j, c0 in enumerate(re_co) if c0 != 0]
         assert nz == [d], f'{name}: surviving classes {nz} != [{d}]'
+        rows.append((name, mstar, anchor.effective_ell(N, pair)[0], nz))
         print(f'  {name}: d={d}, m*={mstar}: Pascal-Gram = {got:.1f} == exact = {want}, '
               f'single class  OK', flush=True)
+    got, *_ = pascal_gram(anchor.build_H(6, anchor.ELL5_N6), 6, 5, 3)
+    assert got == 50381979648, f'IXZX+XIZX: Pascal-Gram {got} != 50381979648'
+    print(f'  IXZX+XIZX (N=6, ell=5): d=3, m*=13: Pascal-Gram = {got:.1f} == the --heavy certificate  OK', flush=True)
     print('BLOCK 3 PASS', flush=True)
+    return rows
 
 
 # ======================================================================
@@ -245,10 +271,11 @@ def block4():
 
 # ======================================================================
 # BLOCK 5 -- slice inversion + the selection rule. The |k| = u slice of U is T itself
-# (checked numerically on K3), and the mod-4 selection rule singles out the firing class on
-# all pinned representatives.
+# (checked on K3), and the classes block 3 read at m* are among those the selection rule allows. Where
+# d = m* - 2*ell the rule says only that ell is odd; that it excludes a class is read on the full M in
+# f87_which_relation_first.py, block 4: p_7 = 573440*gamma + 5160960*gamma^5, and no gamma^3.
 # ======================================================================
-def block5():
+def block5(rows):
     print('BLOCK 5 -- slice inversion + mod-4 selection rule', flush=True)
     H = anchor.build_H(4, anchor.K3_EVEN)
     ell, d = 3, 3
@@ -260,27 +287,26 @@ def block5():
         for r, k in enumerate(ks):
             if sum(k) == ell:
                 worst = max(worst, abs(U[r] - T[cidx[k]]))
-    assert worst < 1e-9, f'slice inversion broken, worst {worst}'
-    print(f'  K3: U restricted to |k| = ell equals T, worst diff {worst:.1e}  OK')
+    assert worst == 0.0, f'slice inversion broken, worst {worst}'
+    print('  K3: U restricted to |k| = ell equals T exactly  OK')
 
     def allowed(mstar, ell):
         return [d for d in range(1, mstar - 2 * ell + 1, 2) if (mstar - d) % 4 == 2]
 
-    for name, mstar, ell_p, fired in [('IXXZ+XIXZ', 7, 3, 1), ('K3', 9, 3, 3),
-                                      ('FLUX', 9, 3, 3), ('MULTIZ', 5, 1, 3),
-                                      ('IIXY+ZXZY', 11, 3, 5)]:
+    for name, mstar, ell_p, fired in rows:
         al = allowed(mstar, ell_p)
-        assert fired in al, f'{name}: fired class {fired} not in allowed {al}'
+        assert fired and set(fired) <= set(al), f'{name}: fired classes {fired} not in allowed {al}'
         single = 'derived' if len(al) == 1 else f'allowed {al}, measured single'
-        print(f'  {name}: m*={mstar}, allowed classes {al}, fired d={fired} ({single})  OK')
+        print(f'  {name}: m*={mstar}, allowed classes {al}, fired {fired} ({single})  OK')
     print('BLOCK 5 PASS', flush=True)
 
 
 if __name__ == '__main__':
     block1()
     block2()
-    block3()
+    block2b()
+    representatives = block3()
     block4()
-    block5()
+    block5(representatives)
     print('\nALL BLOCKS PASS -- Pascal-Gram positivity verified: every class at m* is a sum of')
     print('squares (or exactly zero), so p_{m*}(gamma) > 0 for every gamma > 0. R-sign closed.')

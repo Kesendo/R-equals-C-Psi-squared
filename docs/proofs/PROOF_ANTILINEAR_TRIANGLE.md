@@ -161,11 +161,11 @@ For a number-conserving H that is not real the same steps give **L(H)ᵀ = Γ_β
 - **In the literature** the proposition is the time-reversal form of GNS and KMS detailed balance, with complex conjugation K as the time reversal (Agarwal's microreversibility), textbook where the jumps are eigenoperators of the weight's modular group, as here. This generator meets the untwisted Alicki form of [KMS and detailed balance](../KMS_DETAILED_BALANCE.md) (its section on detailed-balance conventions) as well, since its dissipator is real and self-adjoint for the weight and [H, π_β] = 0. It is not the strict self-adjointness that document keeps apart, which would make the spectrum real; here the spectrum may stay complex.
 - **What β means.** β here is ħω/k_BT, with ħω the bare qubit splitting, and π_β is the Gibbs state of N̂, the books the bath keeps, not the Gibbs state of H that THERMAL_BREAKING calls ρ_β. A single ratio is a single temperature only for qubits of equal frequency.
 - **"Detailed balance"** is meant here in that standard sense, which every single-ratio bath satisfies. In the F84, F113, F120 and F137 family the same words name only its β = 0 point, γ↓ = γ↑:
-  - the "Detailed balance (T → ∞)" row of F84 and F137's equal rates;
+  - the "detailed balance" row in F84's table of instances and F137's equal rates;
   - F120's "detailed-balance closure";
   - the typed claims and witnesses that follow them, among them `F84ThermalAmplitudeDampingPi2Inheritance`, `MomentTowerPumpChannelClaim`, `LindbladBitBPiBreakMagnitude` and `PolarityCoordinates`;
   - the polarity predicate of the OpenArcs registry;
-  - the framework diagnostics, among them `f84_amplitude_damping` and `f81_pi_decomposition`.
+  - the framework diagnostics `f120_moment_tower` and `polarity_coordinates`.
 
 <!-- STAGE 0 SWEEP RECORD for this section (for us, not for the reader)
 

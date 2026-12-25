@@ -7,7 +7,7 @@ using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>F87 Π²-class trichotomy: every Pauli-pair (or k-body) Hamiltonian on a chain
+/// <summary>F87 trichotomy: every Pauli-pair (or k-body) Hamiltonian on a chain
 /// under single-letter dephasing is exactly one of {truly, soft, hard}.
 ///
 /// <list type="bullet">
@@ -25,13 +25,14 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// lives in the Klein cell matching the dephase letter's Klein index: Z = (0, 1), X = (1, 0), Y = (1, 1).
 /// SU(2)-rotation-equivalent.
 ///
-/// γ-universality of the verdict: the classification is evaluated at the chain's single
-/// operating γ (<see cref="ChainSystem.GammaZero"/>, uniform across sites). Since 2026-06-10
-/// a Hard verdict for a windowed diagonal-cell pair is γ-universal, hard at one γ is hard at
-/// every γ &gt; 0 (the windowed all-γ theorem, <see cref="WindowedConverseAllGammaClaim"/>,
-/// Pascal-Gram positivity F117, no residual), so the choice of γ does not affect the verdict
-/// for that scope. Truly and Soft are γ-independent statements of the operator identity
-/// (‖M‖ = 0) and the palindrome spectrum pairing by construction.
+/// The class and γ: M carries no γ, and the spectrum pairs iff dim ker L = dim ker(L + 2σ) (F158), two
+/// kernels fixed by H and the dephasing letter alone, so the class of a Hamiltonian is one at every γ &gt; 0.
+/// The methods here read it off computed eigenvalues at the chain's single operating γ
+/// (<see cref="ChainSystem.GammaZero"/>, uniform across sites), and that reading can miss it, its tolerances
+/// being absolute numbers. The break of a hard pair shrinks with γ and with H and falls under them (XY + YZ at
+/// N = 3 reads Soft at J = 1, γ = 10⁻⁷ and at J = 10⁻⁴, γ = 0.05). The computed eigenvalues of a soft one
+/// scatter past them where L is not diagonalizable (YYZ + ZXX at N = 4, γ = J) and where H is large (XY + YX at
+/// N = 3, J = 10⁹). <see cref="PalindromeSoftCertifier.ComplementConnectionAtN"/> reads the two kernels exactly.
 ///
 /// See docs/ANALYTICAL_FORMULAS.md F87 entry for the structural derivation.
 /// </summary>
@@ -59,17 +60,16 @@ public static class PauliPairTrichotomy
         return TrichotomyClass.Hard;
     }
 
-    /// <summary>k-body template overload (homogeneous k, no mixing): accepts a list
+    /// <summary>k-body template overload: accepts a list
     /// of <see cref="PauliTerm"/> templates (each with Letters of length k ≤ N and a
     /// coefficient) and classifies the resulting chain Hamiltonian using the
     /// sliding-window k-body builder (<see cref="PauliKBodyChainExtensions.ChainKBody"/>).
     /// Parallels Python framework's <c>classify_pauli_pair</c> k-body dispatch path.
     ///
-    /// <para>Mixed-body (k=2 + k≥3 in the same call) is NOT supported here; use
-    /// only k=2 templates via this overload to mirror the existing
-    /// <see cref="PauliPairBondTerm"/> overload, or only k≥3 templates for the
-    /// F104 use case. Mixing requires two separate Classify calls and external
-    /// H-sum; out of scope for F104.</para>
+    /// <para>Templates of different lengths may stand in one call; each slides over every
+    /// window of its own length. The coefficients are the templates' own and
+    /// <see cref="ChainSystem.J"/> is not read, so with k=2 templates of coefficient 1 it is the
+    /// <see cref="PauliPairBondTerm"/> overload on the chain at J = 1.</para>
     ///
     /// <para>Pipeline identical to the k=2 overload: build H via ChainKBody,
     /// build L via dephasing dissipator, build M via palindrome residual, then
@@ -77,10 +77,8 @@ public static class PauliPairTrichotomy
     /// (greedy multiset eigenvalue pairing; see <see cref="SpectrumPairs"/> for how this
     /// differs from the Python twin's exact bottleneck, and why the verdict is safe).</para>
     ///
-    /// <para>Evaluated at the chain's single operating γ; for a windowed diagonal-cell
-    /// pair a Hard verdict is γ-universal (hard at one γ is hard at every γ &gt; 0,
-    /// <see cref="WindowedConverseAllGammaClaim"/>), so the choice of γ does not affect
-    /// the verdict in that scope.</para></summary>
+    /// <para>Evaluated at the chain's single operating γ, with absolute tolerances, as the class summary
+    /// says.</para></summary>
     public static TrichotomyClass Classify(ChainSystem chain, IReadOnlyList<PauliTerm> termTemplates,
         double opTolerance = 1e-10, double spectrumTolerance = 1e-6,
         PauliLetter dephaseLetter = PauliLetter.Z)
@@ -111,7 +109,7 @@ public static class PauliPairTrichotomy
     /// invariance under λ ↦ −λ−2σ needs only a permutation, while this pass forces an
     /// involution (it pairs i and j off together), and greedy is not optimal for a
     /// bottleneck objective anyway. Both effects can only INFLATE the reported error, so
-    /// the verdict here is conservative: Soft may be reported Hard, never the reverse.
+    /// on given eigenvalues the pass is conservative: what it pairs, the exact bottleneck pairs too.
     /// The Python twin computes the exact bottleneck (binary search + bipartite matching,
     /// <c>spectrum_pairing_error</c>); the two therefore compare against different
     /// internal errors (0.3 exact against 0.4 greedy for IIZ+IZI at N=4, though only

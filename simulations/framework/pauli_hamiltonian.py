@@ -281,7 +281,7 @@ class PauliHamiltonian:
 
     @property
     def has_truly_term(self) -> bool:
-        """Whether at least one term is truly (M = 0 by Master Lemma)."""
+        """Whether at least one term is truly (such a term leaves nothing in M)."""
         return any(t.is_truly for t in self.terms)
 
     @property

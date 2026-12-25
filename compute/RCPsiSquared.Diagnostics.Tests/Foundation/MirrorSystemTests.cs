@@ -151,7 +151,7 @@ public class MirrorSystemTests
 
         // The palindrome breaks: a real mirror-defect M, and it is not noise , it carries H.
         Assert.False(mr.PerfectMirror);
-        Assert.True(mr.MemoryCarriesEnergy, "F80: non-truly chain Pi2-odd H gives Spec(M) = +-2i*Spec(H)");
+        Assert.True(mr.MemoryCarriesEnergy, "F80: non-truly Pi2-odd words on one side of rho give Spec(M) = +-2i*Spec(H)");
 
         // F80 Frobenius relation: ||M||^2_F = 4 * ||H||^2_F * 2^N  (M = -2i * H (x) I_bra).
         double hNormSq = H.FrobeniusNorm() * H.FrobeniusNorm();

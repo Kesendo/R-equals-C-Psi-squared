@@ -10,7 +10,7 @@ where A = -i[H,.] carries the girth/moment side (A's closed walks on H's graph; 
 and Q = sum_l Z_l (x) Z_l is the rung side (diagonal, Q_x = N - 2k(x)). Q's SPECTRUM is the rung
 ladder; Q's ACTION projects A's walks onto the Z-weighted girth moments.
 
-The cell-free m=3 (deg-1) face holds for EVERY Hermitian H (proof line 114):
+The cell-free m=3 (deg-1) face holds for EVERY Hermitian H (proof §4):
 
     GATE A:  3 * Tr(Q . A^2)  ==  6 * 4^N * sum_l c_l^2        (rung-weighted walks == girth moments)
                               ==  3 * sum_x (N - 2k(x)) (A^2)_xx (the rung k literally weights the walks)
@@ -118,7 +118,7 @@ def bridge_report(name, h, n):
 
 def moment_factorization_check(h, n, m):
     """The bridge at a GENERAL rung: P_{m,1} = m*Tr(Q.A^{m-1}) equals the supertrace factorization
-    m*(-1)^k * sum_l sum_j (-1)^j C(2k,j) t_j^l t_{2k-j}^l, k=(m-1)/2 (proof line 118). Holds for any
+    m*(-1)^k * sum_l sum_j (-1)^j C(2k,j) t_j^l t_{2k-j}^l, k=(m-1)/2 (proof §4). Holds for any
     Hermitian H -- so the rung-weights-the-girth-walks bridge is not an m=3 accident."""
     A = comm_super(h)
     Q = q_super(n)

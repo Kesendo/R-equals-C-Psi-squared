@@ -26,12 +26,11 @@ def predict_pi_decomposition(chain, terms):
 
     F85 generalization to k-body: terms can be tuples of any length 2 ≤ k ≤ N.
     Truly classification (M = 0 for term alone): #Y even AND #Z even.
-    Π²-class determines factor c ∈ {0, 1, 2}, replacing F49's 2-body-
-    coincidental n_YZ formula with the structurally correct c(k) formula.
+    The Π²-class determines the factor c ∈ {0, 1, 2}.
 
-    For 2-body, c(k) = n_YZ(k) coincidentally (Π²-odd ↔ n_YZ=1,
-    Π²-even non-truly ↔ n_YZ=2). For k ≥ 3, the n_YZ formula breaks
-    and only the Π²-class matters.
+    For non-truly 2-body terms c(k) = n_YZ(k), F49's count, since neither
+    Y nor Z occurs twice in one (Π²-odd ↔ n_YZ=1, Π²-even non-truly ↔
+    n_YZ=2). For k ≥ 3 the letters can repeat and only the Π²-class matters.
 
     γ_z-independent. Topology-independent (verified chain/ring/star/K_N
     at 2-body; chain at k = 3, 4 for higher-body).
@@ -46,7 +45,8 @@ def predict_pi_decomposition(chain, terms):
     Returns:
         dict with keys:
             'M_sq', 'M_anti_sq', 'M_sym_sq', 'anti_fraction',
-            'h_odd_sq', 'h_even_nontruly_sq', 'r'.
+            'h_odd_sq', 'h_even_nontruly_sq', 'r'. Without a Π²-odd term
+            'r' is inf and 'anti_fraction' 0, an all-truly H (M = 0) included.
     """
     terms = [tuple(t) for t in terms]
     _require_placeable_body_counts(chain, terms)

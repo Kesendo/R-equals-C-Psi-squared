@@ -72,8 +72,8 @@ public sealed class HardCellPureDTemplateTests
         Assert.False(HardCellPureDTemplate.IsPureDTemplate(pureY, PauliLetter.Z));
 
         // All-I term is NOT a pure-D template under the tightened semantics: the rule
-        // requires at least one D letter (matches the docstring's "8 non-trivial templates"
-        // count at length 4). All-I is the identity term and excluded.
+        // requires at least one D letter (15 strings at length 4, 8 of them in the diagonal cell).
+        // All-I is the identity term and excluded.
         var allI = new PauliTerm(
             new[] { PauliLetter.I, PauliLetter.I, PauliLetter.I, PauliLetter.I },
             Complex.One);
@@ -168,7 +168,7 @@ public sealed class HardCellPureDTemplateTests
         // Both Klein (0, 1) ⇒ in Z-deph diagonal cell.
         Assert.Equal((0, 1), mixed1.KleinIndex);
         Assert.Equal((0, 1), mixed2.KleinIndex);
-        // Both mixed ⇒ Pure-D Template Rule predicts SOFT (open subclaim d).
+        // Both mixed ⇒ Pure-D Template Rule predicts SOFT (subclaim d).
         Assert.False(HardCellPureDTemplate.IsPredictedHardAtK4N4(mixed1, mixed2, PauliLetter.Z));
     }
 
@@ -267,12 +267,12 @@ public sealed class HardCellPureDTemplateTests
     }
 
     [Fact]
-    public void SubclaimD_ClosedModuloM_GateIsConverse()
+    public void SubclaimD_Closed_GateIsConverse()
     {
         Assert.Contains("SOFT", _claim.SubclaimD_MixedMixedPairSoft);
-        // Subclaim (d) closed modulo M via PROOF_F103 §7.4 (2026-05-30); the F111
+        // Subclaim (d) closed via PROOF_F103 §7.4 (2026-05-30); the F111
         // promotion gate is the hard-direction converse behind (a)/(c), not (d).
-        Assert.Contains("CLOSED modulo M", _claim.SubclaimD_MixedMixedPairSoft);
+        Assert.Contains("CLOSED via PROOF_F103", _claim.SubclaimD_MixedMixedPairSoft);
         Assert.Contains("§7.4", _claim.SubclaimD_MixedMixedPairSoft);
         Assert.Contains("(a)/(c)", _claim.SubclaimD_MixedMixedPairSoft);
     }

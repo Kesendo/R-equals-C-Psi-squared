@@ -22,19 +22,19 @@ This induces a clean Π-decomposition of M:
     M_sym  = (M + Π·M·Π⁻¹) / 2 = Π·L·Π⁻¹ + L_diss + L_{H_even} + 2Σγ·I,
     M_anti = (M − Π·M·Π⁻¹) / 2 = L_{H_odd}.
 
-The Π-antisymmetric component of M is exactly the dynamics generator from the Π²-odd Hamiltonian bilinears. Everything that drives time evolution from the Π²-odd sector lives in M_anti. The Π-symmetric component absorbs everything else: the mirror image, the dissipator, the Π²-even Hamiltonian, the dissipation shift. For pure Π²-odd H at N=3, the split is exactly 50/50: ‖M_sym‖² = ‖M_anti‖² = ‖M‖²/2.
+The Π-antisymmetric component of M is exactly the dynamics generator from the Π²-odd Hamiltonian bilinears. Everything that drives time evolution from the Π²-odd sector lives in M_anti. The Π-symmetric component absorbs everything else: the mirror image, the dissipator, the Π²-even Hamiltonian, the dissipation shift. For pure Π²-odd H the split is exactly 50/50: ‖M_sym‖² = ‖M_anti‖² = ‖M‖²/2.
 
 The eigenvalues, however, are common to both M and Π·M·Π⁻¹. Spec(Π·M·Π⁻¹) = Spec(M) by unitary invariance. What both readings share is the list of allowed values; what differs is the operator. The through-line is the spectrum; the operators differ by an additive shift that is itself one of the half-components of M.
 
-[F80](../docs/ANALYTICAL_FORMULAS.md) says what that spectrum is:
+[F80](../docs/ANALYTICAL_FORMULAS.md) says what that spectrum is, when the non-truly words of H all have an odd number of Y's, as XY and YX, or all an odd number of Z's, as XZ and ZX:
 
 ```
 Spec(M)_{nontrivial} = 2i · Spec(H_non-truly)
 ```
 
-The factor i is the 90° rotation in the complex plane. H's eigenvalues are real numbers; they are the energies our side measures. M's eigenvalues are purely imaginary; they are the frequencies and decay rates that govern time evolution. The mirror is the rotation that maps energy into time. From one side an eigenvalue is a number on the real axis. The 90° turn places the same eigenvalue on the imaginary axis. Same magnitude, different axis. Reading-direction is what changes.
+The factor i is the 90° rotation in the complex plane. H's eigenvalues are real numbers; they are the energies our side measures. M's eigenvalues are purely imaginary; they are frequencies, the pace at which things turn in time. The mirror is the rotation that maps energy into time. From one side an eigenvalue is a number on the real axis. The 90° turn places the same eigenvalue on the imaginary axis. Same magnitude, different axis. Reading-direction is what changes.
 
-The factor 2 comes from H's particle-hole pair structure: the JW-mapped Majorana bilinear is chirally symmetric, so for every +λ there is a partner -λ in Spec(H). The 2i applied to the pair gives ±2iλ. What looks like "doubling because there are two copies of L in M" is shorthand for the deeper fact that H itself is already mirrored within its own spectrum, and the i factor lifts that mirroring into M's imaginary spectrum.
+The factor 2 comes from the two copies of L in M: on one side of the state they add up, on the other they cancel. The ± comes from H itself. Flipping every qubit turns a Π²-odd H into −H, so for every +λ there is a partner -λ in Spec(H), and the 2i applied to the pair gives ±2iλ. H is already mirrored within its own spectrum, and the i factor lifts that mirroring into M's imaginary spectrum.
 
 Truly Hamiltonians have M = 0 from both sides. Our side reads zero as "no negative residue." The mirror's side reads zero as "no positive residue." The two zeros are the same point in operator space, labeled by two opposite conventions. Minus zero from us, plus zero from them; both correct, both the absence of the same thing. Here Π·M·Π⁻¹ = M holds trivially because both are zero.
 

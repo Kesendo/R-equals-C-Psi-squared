@@ -47,7 +47,7 @@ self-conjugate or fixed by Π.
 
 ### F80's Majorana bridge
 
-The Π²-odd chain bilinear under Jordan-Wigner becomes a pure Majorana bilinear in the γ' = i(c†−c) modes with single-particle spectrum ε(k) = 2J·cos(πk/(N+1)), paired as ±ε(k). The F80 "Majorana bridge" passage notes: *"The framework's Π conjugation is, in disguise, the operator-space realization of Majorana's particle-hole self-conjugacy. He had it right; we just have a richer vocabulary to express it now."*
+The Π²-odd (X,Y) chain bilinear under Jordan-Wigner becomes a pure Majorana bilinear in the γ' = i(c†−c) modes with single-particle spectrum ε(k) = 2J·cos(πk/(N+1)), paired as ±ε(k). The F80 "Majorana bridge" passage notes: *"The framework's Π conjugation is, in disguise, the operator-space realization of Majorana's particle-hole self-conjugacy. He had it right; we just have a richer vocabulary to express it now."*
 
 This experiment applies the same lens to the Π²-EVEN XY-summed Hamiltonian H = (J/2)·Σ(XX+YY). Its JW transformation yields the standard Dirac-fermion tight-binding model with the SAME single-particle dispersion ε(k). At N=4: ε(k) = {2cos(π/5), 2cos(2π/5), 2cos(3π/5), 2cos(4π/5)} = {φ, 1/φ, −1/φ, −φ}. The many-body spectrum is richer than F80's Π²-odd case (9 distinct eigenvalues with multiplicities {4, 2, 2, 2, 2, 1, 1, 1, 1} on the 16-dim Hilbert space), reflecting all 2⁴ = 16 fermion-occupation patterns rather than the constrained Π²-odd subspace.
 
@@ -182,7 +182,7 @@ The earlier notebook tried to unify four threads in one geometric picture:
 
 2. **Odd N (N=3, 5): ill-posed as written.** For odd N, n_XY = N/2 is not integer, so there is no exact axis layer at Re(λ) = −Nγ₀ on the absorption grid. The Majorana zero mode at k = (N+1)/2 (which motivated the original question) instead manifests in the V_inter SVD R-parity split at odd N (σ_0⁺ ≠ σ_0⁻ at N=3, 5; σ_0⁺ = σ_0⁻ at N=4, 6), documented in [Slow-Mode R-Parity](SLOW_MODE_R_PARITY.md) "V_inter SVD R-parity decomposition" section. The odd-N structural effect is real and characterised, just not in the axis-layer language.
 
-3. **Formal F80 Step 5 (Π action on Bogoliubov modes): open.** The finite
+3. **Whether R and Π act alike across the degenerate axis blocks: open.** The finite
    R-parity census was read through a momentum-reversal lens, which the open
-   chain's R does not realise (above); it does not demonstrate operator equivalence. A projector-level proof or counterexample
-   across degenerate blocks remains the analytical task.
+   chain's R does not realise (above), and does not show it. A projector-level proof or
+   counterexample remains the analytical task.

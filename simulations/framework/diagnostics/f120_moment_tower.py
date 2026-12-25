@@ -41,7 +41,7 @@ def moment_tower(H, N, j_max, tol=1e-9):
     hardness moment is BOUNDED: m* <= 2k+1. The certificate is ONE-SIDED:
     silence of the deg-1 tower through j_max is NOT softness (the 4-body pair
     IIXY+ZXZY has t_j = 0 everywhere, so it has no first nonzero rung at all, yet
-    it is hard at m* = 11 with p₁₁ = 86507520·γ⁵).
+    at N = 5 it is hard at m* = 11 with p₁₁ = 86507520·γ⁵).
 
     The bound is not an equality, which is why 'deg1_verdict' says <=. It is tight
     exactly when the deg-1 class fires at m* (PROOF_MOMENT_TOWER_PUMP_CHANNEL §4): always

@@ -10,12 +10,12 @@ public static class F87OpenQuestions
     {
         new OpenQuestion(
             "F80 cluster sign-walk at k≥3",
-            "F80 derives Spec(M) = ±2i·Spec(H_non-truly) for chain Π²-odd 2-body bilinears. " +
-            "Verified bit-exact at k=3 (N=4,5,6) and k=4 (N=5,6) for 17 Π²-odd cases, but the " +
-            "closed-form Bloch sign-walk enumeration at k≥3 is not done.",
+            "F80 derives Spec(M) = ±2i·Spec(H_non-truly) at every body count when the non-truly " +
+            "words all stand on one side of ρ, but the closed-form Bloch sign-walk enumeration " +
+            "at k≥3 is not done.",
             "Generalise the F80 OBC sine-mode derivation to k≥3 monomials; check whether the " +
             "single-particle Spec(H_non-truly) at higher k still arises from a tractable matrix.",
-            "docs/proofs/PROOF_F85_KBODY_GENERALIZATION.md k≥3 cluster section"),
+            "docs/proofs/PROOF_F85_KBODY_GENERALIZATION.md"),
         new OpenQuestion(
             "F81/F82/F84 two-qubit dissipators",
             "F81's identity extends to Π·M·Π⁻¹ = M − 2L_{H_odd} − 2D_odd for any dissipator, two-site " +
@@ -40,13 +40,6 @@ public static class F87OpenQuestions
             "docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md 'Other dissipators' + " +
             "docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md (two-qubit dissipators)"),
         new OpenQuestion(
-            "F83 topology generalization at higher body",
-            "F83 anti-fraction = 1/(2+4r) is verified bit-exact for chain/ring/star/K_4 at " +
-            "N=4 (k=2-body). Higher-body coefficients beyond n_YZ ∈ {0, 1, 2} are empirical-only.",
-            "Sample mixed-Π²-class Hamiltonians at k=3, 4 across multiple topologies; check " +
-            "whether the 1/(2+4r) form still holds with the F85-style Π²-class redefinition.",
-            "docs/proofs/PROOF_F83_PI_DECOMPOSITION_RATIO.md line 151"),
-        new OpenQuestion(
             "The truly offset behind Δ⟨X₀Z₂⟩ (XY+YX − XX+YY) on the Snapshot D runs",
             "On the soft_break run (Marrakesh [48, 49, 50], 2026-04-26) the circuit's Trotter step " +
             "at γ_Z = 0.1 gives Δ = −0.723 against −0.722 measured. On the seven Snapshot D runs of " +
@@ -63,13 +56,5 @@ public static class F87OpenQuestions
             "regime_uniformity_kingston_uniform_quantum: on the three framework_snapshots runs on Marrakesh " +
             "the four window cells carry about half to three quarters of truly's F88b baseline.",
             "review/EMERGING_QUESTIONS.md EQ-030 + palindrome_trichotomy Confirmation"),
-        new OpenQuestion(
-            "4-way Π²-class enumeration as a typed C# enum",
-            "The Python framework distinguishes pi2_odd_pure / pi2_even_nontruly / mixed / truly " +
-            "as a 4-way refinement of F87's 3-way trichotomy (Truly / Soft / Hard). C# currently " +
-            "exposes only TrichotomyClass (3-way) and PauliPairBondTerm.Pi2Parity (binary).",
-            "Add Pi2Class4Way enum to RCPsiSquared.Core.Pauli and a classifier that dispatches " +
-            "across a term list; surface as typed witnesses parallel to F87CanonicalWitness.",
-            "Gap identified during F87KB cleanup 2026-05-03"),
     };
 }

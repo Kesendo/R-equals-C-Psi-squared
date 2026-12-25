@@ -9,14 +9,14 @@ LOCAL. Summed over the windows of an N-chain each is a sum of weight-1 TRANSVERS
     H = Σ_i (a_i X_i + b_i Y_i),   a transverse field on each site.
 
 Single-site Paulis on different sites commute, so L = Σ_i L_i over commuting single-site Liouvillians, and
-the per-site product Q = ⊗_i M_i palindromizes the whole chain. Each M_i is the per-site crossover map
-Ad_{R_z(θ_i)} of the single-site X-field router, with θ_i = atan2(b_i, a_i): R_z rotates the lit field to
-the X axis, where the single-site X-router R_X palindromizes it. This is CONSTRUCTIVE (Q is exhibited in
+the per-site product Q = ⊗_i M_i palindromizes the whole chain. Each M_i is the single-site X-router R_X
+turned to that site's field: a rotation about Z takes the field, at the angle atan2(b_i, a_i) in the X-Y
+plane, to the X axis, R_X palindromizes it there, and the rotation is undone. This is CONSTRUCTIVE (Q is exhibited in
 closed form), N-INDEPENDENT (additivity over commuting sites), and verified to machine precision here at
 N = 4, 5, 6.
 
 Soundness is specific to TRANSVERSE fields. A single-site X/Y field is soft: its Liouvillian spectrum
-{0, −2γ, −γ ± 2i} is palindromic about the centre −γ. A single-site Z (LONGITUDINAL) field is HARD: its
+{0, −2γ, −γ ± i√(4 − γ²)} (unit field) is palindromic about the centre −γ. A single-site Z (LONGITUDINAL) field is HARD: its
 spectrum {0, 0, −2γ ± 2i} has no partner for the 0 eigenvalue about −γ. The certifier therefore certifies
 only transverse fields and excludes Z; the script confirms the Z exclusion as a contrast.
 

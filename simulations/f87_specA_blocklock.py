@@ -15,7 +15,7 @@ also be at ω=0). RIGOROUS: palindrome partner of (ω=0, s=+N→ μ=γ·0... ) i
 unrepairable globally. Verify: the UNPAIRED mode of the global spectrum is always at ω=0.
 
 Reverse (ω=0 pairs ⟹ global pairs): when A=FK∈W_0 exists it furnishes the −N at ω=0; the SAME
-chiral structure (the second mirror W=K⊗I of §7.1) pairs every block. Verify by checking that
+chiral structure (the second mirror of §7.1) pairs every block. Verify by checking that
 soft ⟹ global residual ~0 (already known) and that whenever ω=0 pairs, all ω pair.
 """
 from __future__ import annotations

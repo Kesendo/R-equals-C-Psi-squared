@@ -6,7 +6,7 @@
 
 ## Abstract
 
-The F1 palindrome theorem says that under pure Z-dephasing, the residual operator M (which measures how far the Lindbladian falls from its Π-conjugation image) closes to zero for any palindromic Hamiltonian. T1 amplitude damping breaks the closure: it is the canonical noise process that the Z-dephasing F1 symmetry does not see. The natural follow-up question is how the residual grows under T1, and what the closed form of its Frobenius norm looks like as a function of the T1 rates.
+The F1 palindrome theorem says that under pure Z-dephasing, the residual operator M (which measures how far the Lindbladian falls from its Π-conjugation image) closes to zero for every truly Hamiltonian, one whose words all hold an even number of Y's and an even number of Z's. T1 amplitude damping breaks the closure: it is the canonical noise process that the Z-dephasing F1 symmetry does not see. The natural follow-up question is how the residual grows under T1, and what the closed form of its Frobenius norm looks like as a function of the T1 rates.
 
 This proof gives the answer. At the F1 shift σ = Σγ_Z that defines M, the pure-T1 contribution to the residual norm splits into two pieces: a local part proportional to the sum of squared T1 rates, and a cooperative part proportional to the square of the sum of T1 rates. The cooperative part is not an overlap of dissipators on different sites. At this shift each site's T1 kernel carries a nonzero trace, and the cooperative part is the squared diagonal mean, the square of the summed traces, self-terms included. ‖M‖² is a parabola in σ, symmetric about T1's spectral mean σ = Σγ_Z + Σγ/2, and there the cooperative part is gone and the pure-T1 part is 4^(N−1)·3Σγ², purely local, as the [depolarizing residual](PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md) is at its own mean.
 
@@ -22,9 +22,9 @@ Let L = L_H + L_Z + L_T1 be the Lindbladian for a 2-bilinear Pauli Hamiltonian H
 
 In the framework's orthonormal Pauli-string basis (the basis used by `palindrome_residual` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py); see also [F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven) and [the F49 Frobenius dictionary in `project_palindrome_frobenius_scaling`](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md)), the residual norm decomposes orthogonally as
 
-    ‖M‖²_F = 2^(N+2) · n_YZ · ‖H‖²_F  +  4^(N−1) · [ 3 · Σ_l γ^{T1}²_l  +  4 · (Σ_l γ^{T1}_l)² ].
+    ‖M‖²_F = 2^(N+2) · n_YZ · ‖H′‖²_F  +  4^(N−1) · [ 3 · Σ_l γ^{T1}²_l  +  4 · (Σ_l γ^{T1}_l)² ].
 
-The H part is the F49 closed form ([`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven), proven separately). This document closes the T1 part:
+Here H′ is H without its truly bilinears (XX, YY, ZZ), which add nothing, and n_YZ counts the letters Y and Z of a bilinear of H′, 1 or 2, the same for all of them. The H part is proven separately ([F83, Step 2](PROOF_F83_PI_DECOMPOSITION_RATIO.md), which also holds the sum for an H with both values). This document closes the T1 part:
 
 **Theorem (T1 block closed form).** The pure-T1 residual contribution satisfies
 
@@ -39,7 +39,7 @@ Three structural facts follow immediately and are verified to machine precision:
 ## Conventions
 
 - **Pauli letters** are indexed (a, b) ∈ {(0,0), (1,0), (0,1), (1,1)} = (I, X, Z, Y) following the framework's Klein-Vierergruppe convention ([`framework/pauli.py`](../../simulations/framework/pauli.py)). `bit_a` is the X/Y indicator, `bit_b` is the Y/Z indicator.
-- **Pauli-string basis on N sites** is the 4^N orthonormal basis {σ_α} with the inner product ⟨σ_α | σ_β⟩ = δ_{αβ}; equivalently `Tr(σ_α^† σ_β) / 2^N = δ_{αβ}`. Operators on operator-space (4^N × 4^N "super-operator" matrices) inherit this orthonormality via the Hilbert-Schmidt product `⟨A, B⟩ = Tr(A^† B)`. The framework's `palindrome_residual` enforces this via the transform `L_pauli = M_basis^† · L_vec · M_basis / 2^N` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py) line 183.
+- **Pauli-string basis on N sites** is the 4^N orthonormal basis {σ_α} with the inner product ⟨σ_α | σ_β⟩ = δ_{αβ}; equivalently `Tr(σ_α^† σ_β) / 2^N = δ_{αβ}`. Operators on operator-space (4^N × 4^N "super-operator" matrices) inherit this orthonormality via the Hilbert-Schmidt product `⟨A, B⟩ = Tr(A^† B)`. The framework's `palindrome_residual` enforces this via the transform `L_pauli = M_basis^† · L_vec · M_basis / 2^N` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py).
 - **Π** is the F1 palindrome operator for Z-dephasing, acting per site on Pauli letters as
       I ↔ X (phase +1),    Y ↔ Z (phase +i).
   See [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md) (the "Conjugation Operator Π" section). On the full Pauli string Π is the tensor product of per-site rules with phases multiplied. Π is unitary, order-4: Π² is diagonal with eigenvalue (−1)^{Σ_l bit_b(α_l)} on the string σ_α (see [F81](PROOF_F81_PI_CONJUGATION_OF_M.md) Step 1).
@@ -88,7 +88,7 @@ Conjugating D_{T1, local} (with γ = 1) by Π gives
                   ⎢  0     i    −1     0    ⎥
                   ⎣  0     0     0    −1/2  ⎦
 
-(The (Z, I) entry of D, value +1, maps to the (I, X) channel under Π but the X-column of the Y→iZ rule sends it back into the (X, ·) block; full computation in [`simulations/mirror/f1_t1_residual_verify.py`](../../simulations/mirror/f1_t1_residual_verify.py) Section 6.)
+(The (Z, I) entry of D, value +1, lands at (Y, X) with value i, since Π sends I to X and Z to iY; full computation in [`simulations/mirror/f1_t1_residual_verify.py`](../../simulations/mirror/f1_t1_residual_verify.py) Section 6.)
 
 ### Step 3: Per-site M_l = Π · D · Π⁻¹ + D
 
@@ -119,7 +119,7 @@ where M_l^{(super)} acts as M_l on the Pauli-basis coordinate of site l and as t
 
     (M_l^{(super)})_{α β} = (M_l)_{α_l, β_l} · ∏_{k ≠ l} δ_{α_k, β_k}.
 
-This per-site / identity-elsewhere structure follows because the dissipator on site l acts only on the site-l qubit and the identity Pauli on every other site is fixed under the partial-trace projection that defines the per-site Pauli-basis component.
+This per-site / identity-elsewhere structure follows because the dissipator on site l acts as the identity on every other site, and Π is a product over sites.
 
 Equivalently in tensor notation: M_l^{(super)} = I_4^{⊗l} ⊗ M_l ⊗ I_4^{⊗(N−l−1)}.
 
@@ -133,7 +133,7 @@ where X_l, X_{l′} are the corresponding identity factors of the other operator
 
 - **l = l′ (same site):** all other sites contribute tr(I_4) = 4, giving
       tr( (M_l^{(super)})^† · M_l^{(super)} ) = ‖M_l‖²_F · 4^(N−1) = **7 · 4^(N−1)**.
-- **l ≠ l′ (different sites):** site l contributes tr(M_l^†) = tr(M_l)^* (since M_l is its own conjugate for our M_l matrix), site l′ contributes tr(M_{l′}) = tr(M_l), the remaining N−2 sites contribute tr(I_4) = 4 each, giving
+- **l ≠ l′ (different sites):** site l contributes tr(M_l^†) = tr(M_l)^*, site l′ contributes tr(M_{l′}) = tr(M_l), the remaining N−2 sites contribute tr(I_4) = 4 each, giving
       tr( (M_l^{(super)})^† · M_{l′}^{(super)} ) = |tr(M_l)|² · 4^(N−2) = 16 · 4^(N−2) = **4 · 4^(N−1)**.
 
 Substituting into the Frobenius norm of M_T1:
@@ -144,11 +144,11 @@ Substituting into the Frobenius norm of M_T1:
               = 4^(N−1) · [ (7 − 4) · Σ_l γ²_l  +  4 · (Σ_l γ_l)² ]
               = **4^(N−1) · [ 3 · Σ_l γ²_l  +  4 · (Σ_l γ_l)² ]**.    ∎
 
-Hence (c_1, c_2) = (3, 4) is derived from `‖M_l‖²_F − |tr(M_l)|²/4 = 7 − 4 = 3` and `|tr(M_l)|² / 4 = 16 / 4 = 4`. The 4 is the spurious diagonal that would arise if all sites contributed identically; the 3 is the genuine single-site residual after subtracting the "uniform background" picked up by the cross-site sum.
+Hence (c_1, c_2) = (3, 4) is derived from `‖M_l‖²_F − |tr(M_l)|²/4 = 7 − 4 = 3` and `|tr(M_l)|² / 4 = 16 / 4 = 4`. The 4 is the part along the identity: M_l = −I + M_l⁰ with M_l⁰ traceless, so Σ_l γ_l M_l carries −(Σ_l γ_l)·I. The 3 = 7 − 4 is ‖M_l⁰‖².
 
 ### Step 6: Orthogonality of the T1 block to H and Z blocks
 
-The cross-terms between L_T1 and L_H or L_Z in the residual decomposition vanish: in the Pauli basis L_T1 has its only non-zero Π-asymmetric entry at the (Z, I) site-l slot (Pauli-string transitions from `…I…` to `…Z…` at site l), while L_H supports Pauli-string transitions consistent with two-body commutators (no transitions of weight 0 → 1) and L_Z is diagonal in the Pauli basis and Π²-symmetric (see [F81](PROOF_F81_PI_CONJUGATION_OF_M.md) Step 4). The supports are disjoint, so the cross-terms in `Tr(M_T1^† · M_H)`, `Tr(M_T1^† · M_Z)` vanish identically.
+The cross-terms `Tr(M_T1^† · M_H)` and `Tr(M_T1^† · M_Z)` vanish. M_Z = Π·L_Z·Π⁻¹ + L_Z + 2Σγ·I is itself zero. M_T1 changes the letter of one site or of none (Step 3), while M_H multiplies by the words of H from one side ([F80](PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain") and so changes the letter at every site a word touches: for words with letters on two or more sites the supports are disjoint. Of the single-site words X leaves nothing in M_H and Y shares no entry with M_T1. A single-site Z with coefficient h shares two, (Z, I) with γ against 2i·h and (Y, X) with i·γ against 2h, and their products cancel.
 
 This is the same orthogonality principle that gives F49 / F49b / F49c the additive cross-term structure. See [`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven) and [F81](PROOF_F81_PI_CONJUGATION_OF_M.md) Step 6 for the formal Pythagorean splits.
 
@@ -168,7 +168,7 @@ so ‖M_anti‖²_F = ‖D_{T1, odd}‖²_F = 4^(N−1) · Σ_l γ²_T1_l. By Py
               = 4^(N−1) · [ 3·Σγ² + 4·(Σγ)² ] − 4^(N−1) · Σγ²
               = 4^(N−1) · [ 2·Σγ² + 4·(Σγ)² ].
 
-At N = 3, uniform γ_T1 = 0.1: ‖M‖² = 7.2, ‖M_anti‖² = 0.48, ‖M_sym‖² = 6.72 (verified numerically in section 6 of the verification script alongside the F82 closed form). The (3, 4) total contains both the Π²-symmetric contributions from the (X, X), (Y, Y), (Z, Z) diagonal entries plus the (Y, X) off-diagonal of M_l (which the |tr(M_l)|² · 4^(N−2) cross-site sum picks up) AND the Π²-anti-symmetric (Z, I) entries that F82 measures in isolation. F82's diagnostic uses only the latter; the F1 residual sees both.
+At N = 3, uniform γ_T1 = 0.1: ‖M‖² = 7.2, ‖M_anti‖² = 0.48, ‖M_sym‖² = 6.72. The (3, 4) total contains both the Π-symmetric part of M and the Π-antisymmetric (Z, I) entries that F82 measures in isolation.
 
 ## Verification
 

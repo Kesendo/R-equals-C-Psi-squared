@@ -5,7 +5,7 @@ The mirror symmetry of the Liouvillian: the palindrome, Π, colourings, the lett
 - [Asymmetric V-Effect Emergent Exchange](ASYMMETRIC_EXCHANGE_FROM_V_EFFECT.md)
 - [The Atmosphere-Cluster: an Intrinsic F1-Mirror-Pair Family of the Liouvillian](ATMOSPHERE_CLUSTER.md)
 - [Bipartite-Chirality of the F87 Diagonal Cell (k=3 and k=4)](BIPARTITE_CHIRALITY_DIAGONAL_CELL.md)
-- [The Four Non-Local Cases: the palindrome ceiling, narrowed to two](CEILING_FOUR_NONLOCAL_CASES.md)
+- [The Four Non-Local Cases of the palindrome ceiling](CEILING_FOUR_NONLOCAL_CASES.md)
 - [Cross-Term Formula for Shadow-Crossing Couplings](CROSS_TERM_CROSSING.md)
 - [Cross-Term Formula: Confirmation and Record](CROSS_TERM_FORMULA.md)
 - [Cross-Term Topology Dependence](CROSS_TERM_TOPOLOGY.md)

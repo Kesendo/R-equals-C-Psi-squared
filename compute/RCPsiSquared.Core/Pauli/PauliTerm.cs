@@ -7,7 +7,8 @@ namespace RCPsiSquared.Core.Pauli;
 /// Structural properties (k_body, n_x, n_y, n_z, bit-parities) are derived from the letter
 /// sequence and exposed as properties for diagnostic use:
 /// <list type="bullet">
-///   <item><see cref="Pi2Parity"/>: selects **F87** Π²-class (truly / soft / hard)</item>
+///   <item><see cref="Pi2Parity"/>: Π²-odd or Π²-even (**F81**, **F85**); soft and hard (**F87**)
+///         are read off the spectrum, not off this parity</item>
 ///   <item><see cref="YParity"/>, independent of Klein only across mixed k_body parity
 ///         (**F85** k-body generalization)</item>
 ///   <item><see cref="TotalBitA"/> — Z⊗N parity (commutes/anti-commutes with global Z)</item>

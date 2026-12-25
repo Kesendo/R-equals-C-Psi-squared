@@ -69,7 +69,7 @@ def pi_decompose_M(chain, terms, gamma_z=None, gamma_t1=None, gamma_pump=None, s
 
         f81_violation = √(Σ_l (γ_↓_l − γ_↑_l)²) · 2^(N−1)
 
-    For γ_↓ = γ_↑ (detailed balance / thermal equilibrium): violation = 0
+    For equal rates γ_↓ = γ_↑: violation = 0
     even though both channels are active. The F81 violation isolates the
     net cooling rate, equivalent to the vacuum-fluctuation contribution.
 

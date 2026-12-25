@@ -248,8 +248,8 @@ def palindrome_residual(L, Sigma_gamma, N, dephase_letter='Z'):
         Sigma_gamma: total dephasing rate Σ_l γ_l.
         N: chain length.
         dephase_letter: which dephasing letter the L was built for. Selects
-            the right Π (Z-dephasing's Π flips bit_a, X's flips bit_b,
-            Y's flips both). Default 'Z'.
+            the right Π (Z- and Y-dephasing's Π flip bit_a, X's flips
+            bit_b). Default 'Z'.
     """
     from .symmetry import build_pi_full  # delayed import (Π lives in symmetry)
     Pi = build_pi_full(N, dephase_letter=dephase_letter)
@@ -270,7 +270,10 @@ def palindrome_residual_norm_squared_factor_graph(N, B, D2, hamiltonian_class='m
       main class         ‖M(N, G)‖² = c_H · B(G) · 4^(N − 2)
       single-body class  ‖M(N, G)‖² = c_H · (D2(G) / 2) · 4^(N − 2)
 
-    where B(G) = bond count, D2(G) = Σ_i deg_G(i)². Verified on chain, ring,
+    where B(G) = bond count, D2(G) = Σ_i deg_G(i)². Main class: words with a
+    letter X, Y or Z on both sites of the bond. Single-body class: P⊗I + I⊗P on
+    every bond. A word with an identity leg alone follows neither on a general
+    graph (equal strings are added first, PROOF_F83 Step 2). Verified on chain, ring,
     star, K_N at N=4, 5 to machine precision. See
     experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md.
     """
@@ -474,7 +477,7 @@ HARDWARE_DISSIPATOR_D1 = {
 
 
 def palindrome_residual_norm_ratio_squared(N1, N2, hamiltonian_class='main'):
-    """Adjacent-N ratio ‖M(N2)‖²/‖M(N1)‖² (with N2 = N1+1).
+    """Adjacent-N ratio ‖M(N2)‖²/‖M(N1)‖² along the chain (with N2 = N1+1).
 
       main class         4·k / (k − 1)
       single-body class  4·(2k − 1) / (2k − 3)

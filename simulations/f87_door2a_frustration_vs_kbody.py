@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""Door 2a thread: why is a frustrated bond hopping still soft? Is hardness a k>=3 phenomenon, not
-geometric frustration? (scout, 2026-06-05).
+"""Door 2a thread: does geometric frustration make a two-letter bond word hard? (scout, 2026-06-05).
 
-The same GF(2) condition (an odd 𝔽₂-relation among flip-masks) gives HARD on the chain (windowed k>=3
-terms, the F87 obstruction) but SOFT on the triangle (bond frustration). So the odd cycle is not the
-whole story. Hypothesis: the F87 obstruction is intrinsically a k>=3 / windowed phenomenon; a k=2 bond
-hopping is soft or truly regardless of graph topology, so geometric frustration never makes it hard.
-
-This scout sweeps EVERY single bond letter-pair and the symmetric/antisymmetric combos on the frustrated
-triangle (and 5-cycle), classifying each. If none is hard, frustration != hardness, and we have learned
-that the F87 hard direction is a multi-body (k>=3) structure the chain's windowed placement supplied --
-not a property of odd cycles per se.
+On the triangle and on the 5-cycle the flip-masks of the bonds close an odd 𝔽₂-relation, the condition that
+means HARD for two templates of the diagonal cell on the chain. This scout classifies every single bond word there, and the
+symmetric and antisymmetric sums. XY, YX and XY-YX are hard on both graphs, so frustration can make a word of
+two letters hard; XY+YX is soft on both, under the same masks, so the masks alone do not decide off the chain.
+In the diagonal cell the basis-state graph does (f87_door2a_basis_graph.py, PROOF_F103 section 7.12): XY+YX
+moves two excitations at a time and keeps it 2-colourable.
 """
 from __future__ import annotations
 
@@ -50,7 +46,7 @@ def spectral_verdict(N, bonds, bilinear, gamma=0.05, op_tol=1e-10, spec_tol=1e-6
 
 def main():
     print("=" * 80)
-    print("Door 2a thread: is any k=2 bond hopping HARD on a frustrated graph?")
+    print("Door 2a thread: which two-letter bond words are HARD on a frustrated graph?")
     print("=" * 80)
     letters = "XYZ"
     triangle = (3, [(0, 1), (1, 2), (0, 2)])
@@ -74,12 +70,10 @@ def main():
         for v in ("truly", "soft", "hard"):
             items = verdicts.get(v, [])
             print(f"    {v:<6}: {len(items):>2}  {', '.join(items)}")
-        if "hard" not in verdicts:
-            print(f"    => NO k=2 bond hopping is hard on {glabel}: frustration does not break the palindrome.")
+        assert verdicts["hard"] == ["XY", "YX", "XY-YX"] and "XY+YX" in verdicts["soft"], verdicts
 
-    print("\n  reading: if no bond hopping is hard on the frustrated graphs, then the F87 obstruction is")
-    print("  NOT geometric (bond-cycle) frustration. The hardness lives in the k>=3 windowed structure")
-    print("  the chain supplied; the bond odd-cycle is a different cycle that the palindrome survives.")
+    print("\n  reading: XY, YX and XY-YX are hard on both graphs, so frustration can make a bond word hard;")
+    print("  XY+YX has the same flip-masks and is soft, so off the chain the masks alone do not decide.")
 
 
 if __name__ == "__main__":

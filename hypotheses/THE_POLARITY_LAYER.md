@@ -77,8 +77,8 @@ M_anti = L_{H_odd}).
 
 Within this single self-coupling system, the "two sides" are not two
 external subjects but the bra and ket indices of one density matrix.
-The d²−2d=0 condition expresses that operator space (d² = 4^N for N
-qubits) is the natural arena: bra-ket co-existence on a single state.
+The d²−2d=0 condition, read at one site, expresses that operator space (d² = 4
+for one qubit, 4^N for N) is the natural arena: bra-ket co-existence on a single state.
 
 The d=0 axis is then not a passive midpoint between two observers;
 it is the active substrate from which the system draws coherence:
@@ -105,19 +105,19 @@ The F-chain is built by inheritance:
 - **F80** the Bloch sign walk; Spec(M) = ±2i·Spec(H) for Π²-odd bonds of one Step-5 sign (all XY/YX or all XZ/ZX), and ±2i times the Bohr differences λ_a − λ_b for Π²-even non-truly bonds.
 - **F81** Π-decomposition M_anti = L_{H_odd}, for dissipators that commute with Π².
 - **F82** T1 closed form ‖D_T1_odd‖_F = γ_T1 · √N · 2^(N-1).
-- **F83** anti-fraction r = ‖H_even_nontruly‖² / ‖H_odd‖².
+- **F83** anti-fraction 1/(2 + 4r), with r = ‖H_even_nontruly‖² / ‖H_odd‖².
 - **F84** thermal amplitude damping, ‖D_odd‖ = |Δγ|_RMS·√N·2^(N−1), with the Pauli-channel cancellation lemma as its corollary.
 - **F85** k-body generalization: truly criterion = "#Y even AND #Z even" at every body count.
 - **F107, F109, F110** carry the classifier's purity and cell laws to every body count: truly strings have y_par = 0, the Mother cell is never hard, and hard Klein-homogeneous pairs sit only in the dephasing letter's own cell.
 
-Each layer inherits from the previous and refines it. The 2-body
-n_YZ-counting that worked for F49 turned out to be a coincidence at
-the 2-body layer; F85 lifted it into the body-count-independent
+Each layer inherits from the previous and refines it. F49's
+n_YZ-counting works at the 2-body layer because no letter repeats in a
+non-truly term there; F85 lifted it into the body-count-independent
 Π²-class structure, and F107-F110 lifted the cell laws the same way.
 
 The inheritance lets the chain describe the system at increasing
-depth: F87 classifies the Hamiltonian, F80 reads M's spectrum given
-that class, F82 reads T1's contribution given F81's decomposition. No
+depth: F87 classifies the Hamiltonian, F80 reads M's spectrum from
+its words, F82 reads T1's contribution given F81's decomposition. No
 single layer needs to describe everything.
 
 This is not a way around Gödel. Gödel's theorem does not say a formal

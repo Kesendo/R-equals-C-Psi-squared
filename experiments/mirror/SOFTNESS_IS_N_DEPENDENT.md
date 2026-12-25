@@ -179,9 +179,9 @@ the pair (Hamiltonian, N).
 
 ## The certifier holds
 
-This is the moment to check something load-bearing. The certifier's site-swap strategy had been
-verified only to N=5, and we just watched N=5 tell a soft story that N=6 overturns. Do its certified
-cases survive the longer chain?
+This is the moment to check something load-bearing. The certifier calls XX + XY + YX soft at every
+length, and we just watched N=5 tell a soft story that N=6 overturns. Does the certified case survive
+the longer chain?
 
 | certified witness | N=4 | N=5 | N=6 |
 |---|---|---|---|
@@ -189,17 +189,22 @@ cases survive the longer chain?
 
 (YY+XY+YX, its X↔Y mirror, matches at N=4,5: 1.0×10⁻¹³, 1.7×10⁻¹³.)
 
-They survive, at machine precision, with a margin (N−k = 4) far past the danger zone where the
+It survives, at machine precision, with a margin (N−k = 4) far past the danger zone where the
 finite-size softness lived (N−k = 1). The pairing-error grows only with the matrix size, tracking the
-precision floor; it never drifts toward a break. The certified 2-body cases are N-stably soft, measured
-here to N = 6 for XX + XY + YX and to N = 5 for its mirror. That is the structural reading of the
-certifier's 2-body gate in
-[`PalindromeSoftCertifier`](../../compute/RCPsiSquared.Diagnostics/F87/PalindromeSoftCertifier.cs),
-which holds its site-swap strategy to exactly two non-identity letters. (A separate gate requires
-those two to be adjacent; each rejects a different false positive.) XX + XY + YX is, besides, paired at
-every length by a uniform map ([the cube site by site](THE_CUBE_SITE_BY_SITE.md)).
+precision floor; it never drifts toward a break. The reason is short. A turn about Z by one angle on
+every site leaves the light as it is, and at the right angle it makes a·XX + b·YY + c·(XY + YX) a sum of
+XX and YY, which Π mirrors at every length and on every graph. The certifier's site-swap strategy
+([`PalindromeSoftCertifier`](../../compute/RCPsiSquared.Diagnostics/F87/PalindromeSoftCertifier.cs))
+admits these bonds and d·(XZ + ZX) + e·(YZ + ZY), which the same kind of turn makes a multiple of
+XZ + ZX, a bond that commutes with X^⊗N·Z^⊗N. XX + XY + YX is, besides, paired by one map on every site
+([the cube site by site](THE_CUBE_SITE_BY_SITE.md)).
 
-The gate is not, however, the place where N-stable softness ends for the lit family. Sweeping all
+What the strategy must not admit is the same word with an empty place beside it. XYI reaches one bond
+less than XY, so the bond at one end of the chain is another one, and the turn that serves the inside
+no longer serves the end. XX + XYI + IYX carries the whole symmetry signature, pairs at N = 3 and is hard
+at N = 4, 5 and 6 (`PalindromeSoftCertifier.ComplementConnectionAtN`, an exact count at each length).
+
+Two letters are not where N-stable softness ends for the lit family. Sweeping all
 twelve three-term reversal-symmetric fully-lit (no-Z) k=3 sets gives 8 hard, 2 truly and 2 soft, the
 same split at N=4 and N=5, and both soft ones survive the longer chain: XXY+XYX+YXX pairs at 4.5×10⁻¹⁴,
 1.6×10⁻¹³ and 3.0×10⁻¹³ for N=4, 5, 6, and XXY+YXX+YYY at 5.7×10⁻¹⁴, 1.1×10⁻¹³ and 4.2×10⁻¹³, with
@@ -288,8 +293,8 @@ is computed from the letter parities alone, so it cannot depend on N. What moves
 soft/hard line drawn inside the non-truly class.) The certifier earns its certificate by exhibiting a
 mechanism (the chiral K, the hidden Q) rather than reading a spectrum: a router built from per-site maps
 holds at every length, and so do the excitation pairing and parity, chiral-K colourings that take no
-length, while the linear site colouring and the site swap are read on the chain of the length asked and
-certify that length (the site swap on a sweep at N = 3 to 5, not a derivation).
+length, and the site swap, whose turn is the same on every site, while the linear site colouring is read
+on the chain of the length asked and certifies that length.
 
 The mirror that holds at one length can break at the next. Softness, for some higher-body terms, is a
 grace of being small; for others it is a router, and the router's certificate is exactly the difference

@@ -3,15 +3,18 @@ using System.Collections.Generic;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
 using RCPsiSquared.Core.Pauli;
+using RCPsiSquared.Core.Symmetry;
 using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>The DERIVED k-body hidden-Q routing soft-certifier (Stufe B). A periodic per-site product Q
-/// palindromizes a Z-dephased k-body chain Hamiltonian H = Σ_windows Σ_terms T iff (a) each per-site map
-/// swaps the dephasing classes {I, Z} ↔ {X, Y} (automatic for the candidate set) AND (b′) at every
+/// <summary>The DERIVED k-body hidden-Q routing soft-certifier (Stufe B). A periodic product Q of per-site maps
+/// that swap the dephasing classes {I, Z} ↔ {X, Y} (condition (a), automatic for the candidate set)
+/// palindromizes a Z-dephased k-body chain Hamiltonian H = Σ_windows Σ_terms T at every N ≥ k iff (b′) at every
 /// window-parity the TEMPLATE-SUMMED anticommutator {Q_k, Σ_T [T,·]_k} = 0: the window-level condition is
-/// the sharp one. The PER-TERM variant (b) ({Q_k, [T,·]_k} = 0 for every template separately) is SUFFICIENT
+/// the sharp one (N = k reads the first window, and each longer chain adds one more; at a single N the windows
+/// can cancel among themselves, as X₀ − X₂, the chain of XI − IX at N = 3, does under P1⊗P4⊗P1).
+/// The PER-TERM variant (b) ({Q_k, [T,·]_k} = 0 for every template separately) is SUFFICIENT
 /// but NOT necessary: a router may cancel the templates against each other inside one window
 /// (cross-template), as the committed continuous-sum XIX+XIY+YIX case showed and the golden period-4 router
 /// now proves discretely (docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md, F116). Either condition is checked on
@@ -36,21 +39,21 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// (IXI+IIY+YII, IYI+IIX+XII; soft, Routes returns false here, but LOCAL via the SingleSiteField strategy, a
 /// site-varying single-site-field product), and XXX+XXY+YXX, the set the routing declines. At γ₀ = 0.05
 /// the spectral authority calls it Hard at N = 4 and N = 5, both pinned by tests in this file, with
-/// residual ‖M‖ = 64.0 and 156.8 and a spectrum that fails to pair by 2.0·10⁻² and 2.4·10⁻¹ under the
-/// greedy matcher, against spec_tol = 1e-6. (‖M‖ is exactly linear in the term coefficient and
+/// residual ‖M‖ = 64.0 and 156.8 and a spectrum that fails to pair by 2.0·10⁻² and 1.1·10⁻¹ (the
+/// bottleneck distance), against spec_tol = 1e-6. (‖M‖ is exactly linear in the term coefficient and
 /// γ-independent; the pairing error scales with γ, and with the coefficient only weakly once
-/// J ≫ γ, drifting by ~25% once J falls to γ itself. Note the N-scope is not
+/// J ≫ γ; at J = γ it is down by 25% at N = 4 and by 58% at N = 5. Note the N-scope is not
 /// decoration: at N = 3, the shortest chain a k = 3 template fits, the same set is SOFT, ‖M‖ = 22.6 and
 /// pairing 1.8·10⁻¹⁴. A Hard verdict is measured per N and does not inherit either way, and at k = 4 the
 /// same family contains XXXX+XYYY+YYYX, soft at N = 5 and hard at N = 6; see
 /// experiments/mirror/SOFTNESS_IS_N_DEPENDENT.md.) <see cref="Routes"/> returning false for it IS N-free, since
 /// the per-term check lives on the 4^k window, which is exactly why a false answer cannot follow from it
-/// in the soft direction: the certifier is one-sided, and N = 3 is a live instance of that. EVERY soft
-/// member of this family is per-site routable: the I-heavy via
-/// single-site fields, the once-counted XIX+XIY+YIX, YIY+XIY+YIX via a continuous-uniform per-site Q, and
-/// the Z-middle pair via the golden router (<see cref="RoutesWindowSummed"/>), with the per-term Routes
-/// returning false on those six only because their routers are outside its per-term scalable strategies,
-/// see experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md.</para></summary>
+/// in the soft direction: the certifier is one-sided, and N = 3 is a live instance of that. The six named
+/// ceiling cases are all per-site routable: the I-heavy pair via single-site fields, XIX+XIY+YIX and
+/// YIY+XIY+YIX via a continuous-uniform per-site Q, and the Z-middle pair via the golden router
+/// (<see cref="RoutesWindowSummed"/>); the per-term Routes returns false on them because their routers are
+/// outside its strategies, see experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Other soft sums have no
+/// per-site router at all, IXI+ZYZ at any N (PROOF_CEILING_GOLDEN_ROUTER.md §6).</para></summary>
 public static class KBodyPalindromeRouting
 {
     /// <summary>The single-site operator basis order for THIS file: I = 0, X = 1, Y = 2, Z = 3. The per-site
@@ -62,6 +65,13 @@ public static class KBodyPalindromeRouting
     /// The check is algebraically exact (signed permutations with ±1, ±i entries, or the dense M with
     /// 1/√2 entries); this only absorbs float round-off in the Kronecker products and matrix multiplies.</summary>
     private const double AnticommuteTolerance = 1e-9;
+
+    /// <summary>The bound for a coefficient-weighted sum: <see cref="AnticommuteTolerance"/> times the largest
+    /// coefficient, so that a common factor of the Hamiltonian drops out as long as the squares in the norm stay
+    /// inside the double range (coefficients of 10⁻¹⁵⁰ to 10¹⁵⁰). A term smaller than the bound goes unseen here;
+    /// <see cref="RoutesWindowSummed"/> decides in integers.</summary>
+    private static double SummedTolerance(IReadOnlyList<PauliTerm> templates) =>
+        AnticommuteTolerance * templates.Max(t => t.Coefficient.Magnitude);
 
     /// <summary>The default and only span bound: a term of span k yields a 4^k × 4^k check (4^5 = 1024²).
     /// Terms of span &gt; 5 are out of scope (the strategy declines them upstream). Consumed by the Task 2
@@ -412,8 +422,14 @@ public static class KBodyPalindromeRouting
     /// r(c) = (c + √(c² + 4)) / 2. The golden ratio φ is r(1); the silver mean 1 + √2 is r(2);
     /// the bronze mean (3 + √13)/2 is r(3); r(0) = 1 (the 45° frame). The CLOSED FORM the live
     /// router root <see cref="LiveMetallicRatio"/> is cross-checked against (the metallic family,
-    /// PROOF_CEILING_GOLDEN_ROUTER.md §8; F116 is the c = 1 member). N-free, frame-only.</summary>
-    public static double MetallicMean(double c) => (c + Math.Sqrt(c * c + 4.0)) / 2.0;
+    /// PROOF_CEILING_GOLDEN_ROUTER.md §8; F116 is the c = 1 member). N-free, frame-only. Read as 1/r(|c|) where
+    /// c &lt; 0 and with no square of c, so that it neither cancels nor overflows at a large |c|.</summary>
+    public static double MetallicMean(double c)
+    {
+        double half = Math.Abs(c) / 2.0;
+        double root = half >= 1.0 ? half * Math.Sqrt(1.0 + 1.0 / half * (1.0 / half)) : Math.Sqrt(1.0 + half * half);
+        return c >= 0.0 ? half + root : 1.0 / (half + root);
+    }
 
     /// <summary>The metallic period-4 router for frame ratio <paramref name="r"/> (the golden router
     /// <see cref="GoldenSiteMaps"/> is the r = φ member): the per-site maps q_l, l = 0..3, with the
@@ -571,7 +587,7 @@ public static class KBodyPalindromeRouting
 
     /// <summary>The k-site WINDOW-SUMMED condition (b′): build Q_k for the matrix pattern at this offset
     /// and the template-summed superoperator S = Σ_T c_T·[T,·]_k, and return true iff
-    /// ‖Q_k·S + S·Q_k‖_F &lt; tol (the summed anticommutator vanishes). The per-term condition
+    /// ‖Q_k·S + S·Q_k‖_F ≤ tol·max|c_T| (the summed anticommutator vanishes). The per-term condition
     /// (<see cref="PerTermAnticommutes"/>) is the special case where every summand vanishes alone; this is
     /// the SHARP one (the golden router passes it at every offset while failing per term, the
     /// cross-template window lemma of PROOF_CEILING_GOLDEN_ROUTER.md §2). A single-template list
@@ -582,13 +598,13 @@ public static class KBodyPalindromeRouting
         ComplexMatrix summed = BuildSummedCommutatorSuperoperator(templates);
         ComplexMatrix qk = BuildQkFromMaps(pattern, period, offset, templates[0].Letters.Count);
         ComplexMatrix anti = qk * summed + summed * qk;
-        return anti.FrobeniusNorm() < AnticommuteTolerance;
+        return anti.FrobeniusNorm() <= SummedTolerance(templates);
     }
 
     /// <summary>The window-summed routing decision (Stufe B′, F116): try the two golden period-4 candidates
     /// (<see cref="GoldenSiteMaps"/> and its X↔Y conjugate <see cref="GoldenMirrorSiteMaps"/>) and return
     /// the description of the FIRST whose summed anticommutator vanishes at EVERY window offset 0..3, or
-    /// null if neither does. Each candidate map is class-swapping (condition (a), the dissipator leg,
+    /// null if neither does, decided in integers (<see cref="GoldenReverses"/>), so a term of any size counts. Each candidate map is class-swapping (condition (a), the dissipator leg,
     /// automatic) with q² = −(2+φ)·I (so W = ⊗_l q_{l mod 4} is invertible), and the vanishing summed
     /// anticommutator at all four offsets is the window lemma: additivity over windows then gives
     /// W L W⁻¹ = −L − 2σ at EVERY N ≥ k, so the certificate is CONSTRUCTIVE, sound by derivation, and
@@ -608,23 +624,78 @@ public static class KBodyPalindromeRouting
                 return null;                                    // mixed spans: no shared window space
         if (k > MaxBody || k > n) return null;
 
-        ComplexMatrix summed = BuildSummedCommutatorSuperoperator(terms);
-        foreach (var (maps, description) in new[]
+        var parts = ComplementConnectionGraph.DyadicIntegers(
+            terms.SelectMany(t => new[] { t.Coefficient.Real, t.Coefficient.Imaginary }).ToList());
+        var sums = new[] { new Dictionary<int, BigInteger>(), new Dictionary<int, BigInteger>() };   // real, imaginary
+        for (int i = 0; i < terms.Count; i++)
         {
-            (GoldenSiteMaps, GoldenDescription),
-            (GoldenMirrorSiteMaps, GoldenMirrorDescription),
-        })
-        {
-            bool allOffsets = true;
-            for (int offset = 0; offset < GoldenPeriod && allOffsets; offset++)
-            {
-                ComplexMatrix qk = BuildQkFromMaps(maps, GoldenPeriod, offset, k);
-                ComplexMatrix anti = qk * summed + summed * qk;
-                if (anti.FrobeniusNorm() >= AnticommuteTolerance)
-                    allOffsets = false;
-            }
-            if (allOffsets) return description;
+            int word = TemplateToStringIndex(terms[i], k);
+            for (int part = 0; part < 2; part++)
+                sums[part][word] = sums[part].GetValueOrDefault(word) + parts[2 * i + part];
         }
+        if (sums.All(sum => GoldenReverses(sum, k))) return GoldenDescription;
+        if (sums.All(sum => GoldenReverses(sum.ToDictionary(e => ExchangeXAndY(e.Key, k), e => e.Value), k)))
+            return GoldenMirrorDescription;
         return null;
+    }
+
+    /// <summary>Whether the golden maps reverse the window sum S (words as base-4 indices, integer coefficients)
+    /// at all four offsets. Each map is q(ρ) = c·PρQ with {P, Q} = {Z, Z·a} or {Z, Z·b}, so the summed
+    /// anticommutator vanishes exactly when the products of the P's and of the Q's both reverse S, its identity
+    /// part set aside. Over the offsets these are two conditions, the golden letters on the even window sites or
+    /// on the odd ones, with Z on the others, up to an exchange of a and b.
+    ///
+    /// <para>Conjugating by Z turns X, Y to −X, −Y. Conjugating by Z·a turns Z to −Z and (X, Y) by −T/√5, by Z·b
+    /// the same with +T/√5, T = [[1, 2], [2, −1]]. A word keeps its places of X and Y, m of them on golden sites, so
+    /// the exchange of a and b is the factor (−1)^m: a word with m odd has to be absent, and one with m even has to
+    /// come out of the turn, √5 left out, as −5^(m/2) times itself.</para></summary>
+    private static bool GoldenReverses(IReadOnlyDictionary<int, BigInteger> sum, int k)
+    {
+        for (int half = 0; half < 2; half++)
+        {
+            var image = new Dictionary<int, BigInteger>(sum);
+            for (int site = 0; site < k; site++)
+            {
+                int shift = 2 * (k - 1 - site);
+                bool golden = site % 2 == half;
+                int turn = site % GoldenPeriod < 2 ? -1 : 1;                 // a on the first golden site, then b, a, ...
+                var next = new Dictionary<int, BigInteger>();
+                void Add(int word, BigInteger c) => next[word] = next.GetValueOrDefault(word) + c;
+                foreach (var (word, c) in image)
+                {
+                    int letter = (word >> shift) & 0b11;
+                    if (letter == I) Add(word, c);
+                    else if (letter == Z) Add(word, golden ? -c : c);
+                    else if (!golden) Add(word, -c);
+                    else
+                    {
+                        Add(word, (letter == X ? turn : -turn) * c);
+                        Add(word ^ (0b11 << shift), 2 * turn * c);           // X <-> Y
+                    }
+                }
+                image = next;
+            }
+            foreach (int word in sum.Keys.Union(image.Keys))
+            {
+                if (word == 0) continue;                                    // the identity commutes with everything
+                int lit = Enumerable.Range(0, k).Count(site =>
+                    site % 2 == half && ((word >> (2 * (k - 1 - site))) & 0b11) is X or Y);
+                var given = sum.GetValueOrDefault(word);
+                bool reversed = lit % 2 == 1
+                    ? given.IsZero
+                    : image.GetValueOrDefault(word) == -BigInteger.Pow(5, lit / 2) * given;
+                if (!reversed) return false;
+            }
+        }
+        return true;
+    }
+
+    /// <summary>A word with X and Y exchanged, which carries the mirror maps onto the golden ones. (They turn Z to
+    /// −Z besides; the words one condition compares hold equally many Z's, so that sign drops out.)</summary>
+    private static int ExchangeXAndY(int word, int k)
+    {
+        for (int shift = 0; shift < 2 * k; shift += 2)
+            if (((word >> shift) & 0b11) is X or Y) word ^= 0b11 << shift;
+        return word;
     }
 }

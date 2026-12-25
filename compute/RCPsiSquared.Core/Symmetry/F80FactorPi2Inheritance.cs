@@ -4,8 +4,8 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>F80's <c>Spec(M) = ±2i · Spec(H_non-truly)</c> closed form has its
-/// "±2i" factor sitting on the Pi2-Foundation: the 2 is <c>a_0</c> on the dyadic
+/// <summary>F80's <c>Spec(M) = ±2i · Spec(H_non-truly)</c> closed form, for non-truly
+/// words that all stand on one side of ρ, has its "±2i" factor sitting on the Pi2-Foundation: the 2 is <c>a_0</c> on the dyadic
 /// halving ladder (= <c>d</c>, the qubit dimension), the i is <c>i^1</c> on the Z₄
 /// memory loop (= 90° rotation), and the ± is the mirror-partner inversion between
 /// <c>i^1</c> and <c>i^3</c> (= <c>±i</c>). One algebra, both Pi2-axes participating.
@@ -91,14 +91,14 @@ public sealed class F80FactorPi2Inheritance : Claim, IZ2AxisClaim
         "F80 ±2i factor as Pi2-Foundation composition";
 
     public override string Summary =>
-        $"Spec(M) = ±2i · Spec(H_non-truly): 2 = a_0 (dyadic ladder), i = i^1 (Z₄ loop), ±2i = ({PlusTwoIFactor}, {MinusTwoIFactor}) ({Tier.Label()})";
+        $"Spec(M) = ±2i · Spec(H_non-truly) for non-truly words on one side of ρ: 2 = a_0 (dyadic ladder), i = i^1 (Z₄ loop), ±2i = ({PlusTwoIFactor}, {MinusTwoIFactor}) ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
         get
         {
             yield return new InspectableNode("F80 closed form",
-                summary: "Spec(M) = ±2i · Spec(H_non-truly); Tier1Derived in PROOF_F80_BLOCH_SIGNWALK; bit-exact verified N=3..7");
+                summary: "Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all stand on one side of ρ; Tier1Derived in PROOF_F80_BLOCH_SIGNWALK; bit-exact verified N=3..7");
             yield return InspectableNode.RealScalar("TwoFactor (= a_0 = d)", TwoFactor);
             yield return new InspectableNode("IFactor (= i^1)",
                 summary: $"({IFactor.Real}, {IFactor.Imaginary}) — the 90° rotation");

@@ -50,6 +50,17 @@ public class GoldenRouterWitnessTests
     }
 
     [Fact]
+    public void MetallicMean_HoldsAtEverySizeOfC()
+    {
+        // r(−c) = 1/r(c), and r(c) ≈ c for a large c
+        foreach (double c in new[] { 0.5, 2.0, 1e9, 1e200, 1e308 })
+        {
+            Assert.InRange(KBodyPalindromeRouting.MetallicMean(-c) * KBodyPalindromeRouting.MetallicMean(c), 1 - 1e-15, 1 + 1e-15);
+            if (c > 1e8) Assert.InRange(KBodyPalindromeRouting.MetallicMean(c) / c, 1 - 1e-15, 1 + 1e-15);
+        }
+    }
+
+    [Fact]
     public void WindowSummedResidual_VanishesAtTheMetallicMean_AndIsNonzeroOffIt()
     {
         // At r = r(c) the residual is essentially zero; a frame ratio off the locus does not palindromize.

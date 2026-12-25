@@ -45,13 +45,11 @@ public class MemoryAxisChainTests
         Assert.NotNull(result.F80ImaginarySpectrum);
         Assert.True(result.F80SpectrumIsMirrorSymmetric);
 
-        // Total multiplicity sums to 4^N = 64
-        Assert.Equal(64, result.F80ImaginarySpectrum!.Values.Sum());
-
-        // Non-trivial: more than one cluster, OR a single non-zero cluster
-        bool nontrivial = result.F80ImaginarySpectrum.Count > 1
-                       || (result.F80ImaginarySpectrum.Count == 1 && !result.F80ImaginarySpectrum.ContainsKey(0.0));
-        Assert.True(nontrivial);
+        // The two bonds anticommute, H² = 2, so the energies are ±√2, four times each, and M has
+        // ±2√2 with multiplicity 4·2^3 = 32 each.
+        Assert.Equal(new[] { (-2 * Math.Sqrt(2), 32), (2 * Math.Sqrt(2), 32) },
+            result.F80ImaginarySpectrum!.OrderBy(kv => kv.Key).Select(kv => (kv.Key, kv.Value)),
+            (a, b) => Math.Abs(a.Item1 - b.Item1) < 1e-9 && a.Item2 == b.Item2);
     }
 
     [Fact]

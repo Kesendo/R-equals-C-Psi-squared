@@ -3,9 +3,10 @@
 Memory `project_palindrome_frobenius_scaling` and the typed `HARDWARE_DISSIPATORS['T1']`
 entry both record (a, b) = (3, 4):
 
-    ‖M(L_Z + T1)‖²_F = 2^(N+2)·n_YZ·‖H‖²_F  +  4^(N−1) · [ 3·Σγ²_T1 + 4·(Σγ_T1)² ]
+    ‖M(L_Z + T1)‖²_F = 2^(N+2)·n_YZ·‖H′‖²_F  +  4^(N−1) · [ 3·Σγ²_T1 + 4·(Σγ_T1)² ]
 
-with the residual computed in the framework's orthonormal Pauli-string basis
+with H′ the Hamiltonian without its truly bilinears (XX, YY, ZZ, which add nothing), n_YZ the number
+of letters Y and Z in a bilinear of H′, the same for all of them, and the residual computed in the framework's orthonormal Pauli-string basis
 (`palindrome_residual` in `framework/lindblad.py` does `L_pauli = M_basis.conj().T @ L @ M_basis / 2^N`).
 Π here is the F1 palindrome operator from `framework/symmetry.py` (per-site rule
 I ↔ X with phase +1, Y ↔ Z with phase +i; the construction from

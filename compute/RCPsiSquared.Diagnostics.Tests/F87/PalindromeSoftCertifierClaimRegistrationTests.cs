@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RCPsiSquared.Core.Knowledge;
 using RCPsiSquared.Diagnostics.F87;
@@ -8,12 +9,13 @@ using Strategy = RCPsiSquared.Diagnostics.F87.PalindromeSoftCertifier.SoftStrate
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
 /// <summary>Wiring audit for <see cref="PalindromeSoftCertifierClaim"/>: it surfaces the §7.12
-/// Liouvillian-free soft-certifier (sound, one-sided, the structural ceiling closed at zero) as a
+/// Liouvillian-free soft-certifier (sound, one-sided, its six named ceiling cases closed) as a
 /// registered, registry-queryable Claim. The Claim asserts ONLY the settled facts: the certifier's
-/// soundness against the spectral authority (<see cref="PauliPairTrichotomy"/>, including the XX+XZ
+/// soundness against the spectral authority (<see cref="PauliPairTrichotomy"/>, including the XX+XY+YX
+/// (SiteSwapSymmetry), XX+XZ
 /// (Routing), XIX+XXY+YXX (RoutingKBody), IXI+IIY+YII (SingleSiteField), and the two Z-middle
 /// XZX+XZY+YZX, YZY+XZY+YZX (RoutingWindowSummed, the golden period-4 router, Stufe B′, F116) cases) and
-/// the EMPTY recomputed ceiling (no soft-yet-NotCertified member remains in the k=3 windowed family; the
+/// the EMPTY recomputed ceiling (neither of the two Z-middle cases is soft-yet-NotCertified; the
 /// arc closed 6 → 4 → 2 → 0, docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md). Built
 /// from the full <see cref="KnowledgeRegistryFactory.BuildDefault"/> registry, so both typed
 /// parents are present and the strength-inheritance check (5 ≥ 4 against F87DiagonalCellBipartiteWitnessSet,
@@ -62,8 +64,12 @@ public class PalindromeSoftCertifierClaimRegistrationTests
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var claim = registry.Get<PalindromeSoftCertifierClaim>();
 
-        Assert.True(claim.SoundnessBattery.Count >= 2,
-            "soundness battery should hold at least XY+YX (ExcitationPairing) and XZ+ZX (ExcitationParity)");
+        // one case per certification strategy
+        Assert.Superset(new HashSet<Strategy>
+        {
+            Strategy.ExcitationPairing, Strategy.ExcitationParity, Strategy.LinearSiteColoring, Strategy.SiteSwapSymmetry,
+            Strategy.Routing, Strategy.RoutingKBody, Strategy.SingleSiteField, Strategy.RoutingWindowSummed,
+        }, claim.SoundnessBattery.Select(c => c.Strategy).ToHashSet());
         foreach (var c in claim.SoundnessBattery)
         {
             Assert.True(c.Certified, $"soundness case '{c.Name}': certifier must certify it");
@@ -143,9 +149,8 @@ public class PalindromeSoftCertifierClaimRegistrationTests
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var claim = registry.Get<PalindromeSoftCertifierClaim>();
 
-        // F116 closes the arc 6 → 4 → 2 → 0: the recomputed ceiling (soft-yet-NotCertified members of the
-        // k=3 windowed family) is EMPTY. The former witnesses XZX+XZY+YZX, YZY+XZY+YZX did not vanish from
-        // the record: they moved to the soundness battery (RoutingWindowSummed), asserted above.
+        // F116 closes the arc 6 → 4 → 2 → 0: of the last two named cases, XZX+XZY+YZX and YZY+XZY+YZX, neither
+        // is left soft-yet-NotCertified. Both stand in the soundness battery (RoutingWindowSummed), asserted above.
         Assert.Empty(claim.Ceiling);
     }
 

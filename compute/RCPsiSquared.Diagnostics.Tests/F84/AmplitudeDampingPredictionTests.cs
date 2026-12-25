@@ -9,7 +9,7 @@ public class AmplitudeDampingPredictionTests
     [Fact]
     public void DetailedBalance_GivesZeroViolation()
     {
-        // γ_↓ = γ_↑ → Δγ = 0 → violation = 0 (thermal equilibrium).
+        // γ_↓ = γ_↑ → Δγ = 0 → violation = 0.
         var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05);
         double[] gT1 = { 0.05, 0.05, 0.05 };
         double[] gPump = { 0.05, 0.05, 0.05 };
@@ -40,10 +40,9 @@ public class AmplitudeDampingPredictionTests
     }
 
     [Fact]
-    public void NetHeating_GivesSameMagnitudeAsCoolingByPCC()
+    public void NetHeating_GivesSameMagnitudeAsCooling()
     {
-        // (γ_↓ − γ_↑)² is symmetric under sign flip; PCC Lemma in PROOF_F84 says cooling-only and
-        // heating-only at equal |Δγ| produce identical violation magnitudes.
+        // Only (γ_↓ − γ_↑)² enters, so net cooling and net heating at equal |Δγ| give one violation.
         var chain = new ChainSystem(N: 4, J: 1.0, GammaZero: 0.05);
         double[] cooling_gT1 = { 0.10, 0.10, 0.10, 0.10 };
         double[] cooling_gPump = { 0.08, 0.08, 0.08, 0.08 };

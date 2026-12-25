@@ -21,7 +21,7 @@ Potential holes to realise:
   (H2c) A soft (bipartite) pair with SOME block asymmetric about -N (would contradict soft <=>
         every block symmetric, and break the 'c=0 <=> bipartite' equivalence).
 
-For all 42 windowed Mixed+Mixed pairs (16 hard, 26 soft), N=4 Z:
+For all 42 windowed Mixed+Mixed pairs of equal Y parity (16 hard, 26 soft), N=4 Z:
   - omega0_asym  := asymmetry-about-(-N) of the omega=0 block spectrum
   - max_block_asym := max over ALL blocks
   - argmax_omega   := which omega carries the max asymmetry

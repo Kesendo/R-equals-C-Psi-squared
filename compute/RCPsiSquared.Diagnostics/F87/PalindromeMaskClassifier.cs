@@ -1,62 +1,59 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 using RCPsiSquared.Core.Pauli;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>A Liouvillian-free palindrome classifier for bit_b-homogeneous hopping Hamiltonians.
+/// <summary>A palindrome classifier that reads only the flip-masks of a chain Hamiltonian, the X/Y positions
+/// of every word at every window, and asks whether an odd number of them adds to zero over GF(2). It builds
+/// neither the 2^N Hamiltonian nor the 4^N Liouvillian.
 ///
-/// <para>For a single-Klein-cell hopping Hamiltonian the dephased spectrum is palindromic (soft) iff
-/// the set of flip-masks the terms produce carries no odd 𝔽₂-relation, equivalently iff a chiral
-/// K = diag(±1) with K H K = −H exists (the §7.1 test). That is a pure GF(2) question on N-bit masks,
-/// so it classifies H at any N without building the 2^N Liouvillian; only the flip-mask set is needed.</para>
+/// <para><b>Scope.</b> Every word has one parity of #(Y+Z) (bit_b, one Klein cell) and some word flips. Where
+/// that parity is even, X^⊗N commutes with every word and reverses every Z_l, so the spectrum pairs whatever
+/// the masks are: XXI+XIX has the odd relation {0,1} ⊕ {1,2} ⊕ {0,2} = 0 and pairs. Where it is odd, X^⊗N
+/// reverses H, and the spectrum pairs exactly when beside it a K = diag(±1) with K H K = −H exists, the
+/// 2-colouring of Theorem 2 of the complement connection. There every word has to flip: a word of Z's alone
+/// (ZZZ beside XXZ, IZ beside XY) stands on the diagonal of H, which no K reverses and no mask shows. All other
+/// sets are <see cref="Verdict.OutOfScope"/>, mixed parities among them, where the masks do not fix the verdict
+/// (XX+YY is truly, XX+YY+XY hard from N = 3 on, on the same masks).</para>
 ///
-/// <para><b>Scope (verified sharp at N = 4 against the trichotomy):</b> the mask test gives the correct
-/// soft/hard verdict exactly when the terms are bit_b-homogeneous (a single Klein cell) AND have hopping
-/// (some X/Y). Mixed-cell Hamiltonians (terms of different #(Y+Z) parity) and pure-diagonal lifts fall
-/// outside, returning <see cref="Verdict.OutOfScope"/>: their soft/hard is not fixed by the flip-mask set
-/// alone (XX+YY is truly but XX+YY+XY is hard, and they share the same flip-mask set).</para>
+/// <para><b>Soft is exact, Hard is a proxy.</b> Without an odd relation the K exists, on any lattice the masks
+/// are placed on, at any N and any rates. With one there is none as long as no words that land on one mask
+/// cancel on some bitstring; on the chain that makes Hard exact for two words at any nonzero coefficients.
+/// Where words do cancel Hard can be wrong: XY+YX+XIY+YIX on the chain and XY+YX on a triangle both pair.
+/// <see cref="PalindromeSoftCertifier.ComplementConnectionAtN"/> decides such a set on the chain at one N.</para>
 ///
-/// <para><b>The cell's parity decides which test applies.</b> The mask test is the bipartite test of
-/// Theorem 2 of the complement connection when every term has odd #(Y+Z) (bit_b = 1): then
-/// X^⊗N·H·X^⊗N = −H, H_x̄ȳ = −H_xy on every entry, and the far end asks for a 2-colouring. When every
-/// term has even #(Y+Z) (bit_b = 0) X^⊗N commutes with every term, a colouring, and the spectrum pairs
-/// whatever the masks: XXI+XIX has the odd relation {0,1} ⊕ {1,2} ⊕ {0,2} = 0 and is soft (the end count
-/// reads a reflection at N = 4, 5), so a bit_b = 0 set is Soft without the mask test.</para>
+/// <para><b>Long chains.</b> The verdict stops changing at 2k − 1 sites, k the length of the longest word, so
+/// <see cref="FlipMasks"/> places on no more. A mask is a polynomial over GF(2) and a shift by one site
+/// multiplies it by x. If 1 + x divides every mask equally often, dividing by that power and setting x = 1
+/// reads 1 on every shift, so no odd number of them adds to zero at any N. If it divides p₁ and p₂ differently
+/// often, then (p₂/g)·p₁ = (p₁/g)·p₂ with g = gcd(p₁, p₂) is an odd relation, and 2k − 1 sites hold it.</para>
 ///
-/// <para><b>The two directions port differently (Door 2a, 2026-06-05).</b> The SOFT direction
-/// (mask-bipartite ⟹ soft) is topology-agnostic: the chiral K is a 2-colouring of the flip-graph and
-/// exists on any lattice, so a mask-bipartite verdict certifies soft for any placement, at any N. The
-/// HARD direction (non-bipartite ⟹ hard) MOSTLY ports: the dissipator-resonance law survives off the
-/// chain, so a generic (0,1)-cell non-bipartite term is hard on a frustrated graph too (XY on a triangle
-/// is hard). But it is not universal: a specially-symmetric combination can be soft despite a
-/// non-bipartite flip-set, protected by a non-chiral symmetry the chiral-K test cannot see (verified:
-/// XY+YX, the symmetric pair term, is soft on a triangle while XY and XY−YX there are hard). So off the
-/// chain the <see cref="Verdict.Hard"/> verdict is a reliable heuristic except for such symmetric
-/// combinations, which need a direct check. Anchor: PROOF_F103 §7.1, F87; cancellation caveat §7.10;
-/// frustration thread simulations/f87_door2_lattice_frustration.py and
+/// <para>Anchors: PROOF_F103 §7.1 and §7.10, simulations/f87_door2_lattice_frustration.py,
 /// simulations/f87_door2a_frustration_vs_kbody.py.</para></summary>
 public static class PalindromeMaskClassifier
 {
-    /// <summary>Soft (palindrome restorable), Hard (palindrome broken), or OutOfScope (the flip-mask
-    /// set does not determine the verdict: mixed Klein cell, or no hopping).</summary>
+    /// <summary>Soft (the spectrum pairs: soft or truly), Hard (it does not), or OutOfScope (the flip-mask set
+    /// does not determine the verdict).</summary>
     public enum Verdict { Soft, Hard, OutOfScope }
 
-    /// <summary>The distinct nonzero flip-masks of the k-body term templates placed across an N-site
-    /// chain by the sliding-window builder: the X/Y positions of each term at each window 0 … N−k.</summary>
-    public static HashSet<ulong> FlipMasks(IReadOnlyList<PauliTerm> terms, int n)
+    /// <summary>The distinct nonzero flip-masks of the terms placed at every window of an N-site chain, bit l
+    /// for site l, on its first 2k − 1 sites where it is longer (k the longest word): the chain of any greater
+    /// length has the same answer to <see cref="MaskSetIsBipartite"/>.</summary>
+    public static HashSet<BigInteger> FlipMasks(IReadOnlyList<PauliTerm> terms, int n)
     {
-        var masks = new HashSet<ulong>();
+        int longest = terms.Count == 0 ? 0 : terms.Max(t => t.Letters.Count);
+        int sites = Math.Min(n, Math.Max(2 * longest - 1, 1));
+        var masks = new HashSet<BigInteger>();
         foreach (var t in terms)
         {
-            int k = t.Letters.Count;
-            for (int w = 0; w + k <= n; w++)
-            {
-                ulong m = 0;
-                for (int p = 0; p < k; p++)
-                    if (t.Letters[p] == PauliLetter.X || t.Letters[p] == PauliLetter.Y)
-                        m |= 1UL << (w + p);
-                if (m != 0) masks.Add(m);
-            }
+            var window = BigInteger.Zero;
+            for (int p = 0; p < t.Letters.Count; p++)
+                if (t.Letters[p] is PauliLetter.X or PauliLetter.Y) window |= BigInteger.One << p;
+            if (window.IsZero) continue;
+            for (int w = 0; w + t.Letters.Count <= sites; w++) masks.Add(window << w);
         }
         return masks;
     }
@@ -75,19 +72,15 @@ public static class PalindromeMaskClassifier
     /// existence = no odd 𝔽₂-relation among the masks). Gaussian elimination over GF(2) on the rows
     /// [m | 1] (target bit appended in bit 0); a reduction to the bare target (value 1) is 0 = 1,
     /// i.e. an odd relation, i.e. non-bipartite.</summary>
-    public static bool MaskSetIsBipartite(IReadOnlyCollection<ulong> masks)
+    public static bool MaskSetIsBipartite(IReadOnlyCollection<BigInteger> masks)
     {
-        var basis = new List<ulong>();
-        foreach (ulong mask in masks)
+        var basis = new List<BigInteger>();
+        foreach (var mask in masks)
         {
-            ulong r = (mask << 1) | 1UL;
-            foreach (ulong b in basis)
-            {
-                ulong x = r ^ b;
-                if (x < r) r = x;
-            }
-            if (r == 1UL) return false;     // 0 = 1: an odd relation
-            if (r != 0)
+            var r = (mask << 1) | BigInteger.One;
+            foreach (var b in basis) r = BigInteger.Min(r, r ^ b);
+            if (r.IsOne) return false;      // 0 = 1: an odd relation
+            if (!r.IsZero)
             {
                 basis.Add(r);
                 basis.Sort((a, c) => c.CompareTo(a));
@@ -96,14 +89,20 @@ public static class PalindromeMaskClassifier
         return true;
     }
 
-    /// <summary>Classify the dephased palindrome of a hopping Hamiltonian without building the 2^N
-    /// Liouvillian. Soft / Hard for a bit_b-homogeneous hopping H; <see cref="Verdict.OutOfScope"/> for
-    /// a mixed Klein cell or a Hamiltonian with no hopping.</summary>
+    /// <summary>The verdict on the chain of <paramref name="n"/> sites, as the class summary says. A term with
+    /// coefficient zero or a word longer than the chain is not in H and is left out; a complex coefficient
+    /// makes H non-Hermitian and reads <see cref="Verdict.OutOfScope"/>; one that is not finite throws.</summary>
     public static Verdict Classify(IReadOnlyList<PauliTerm> terms, int n)
     {
-        var masks = FlipMasks(terms, n);
-        if (masks.Count == 0 || !IsBitBHomogeneous(terms)) return Verdict.OutOfScope;
-        if (terms[0].Pi2Parity == 0) return Verdict.Soft;              // X^⊗N commutes with every term: a colouring
+        foreach (var t in terms)
+            if (!Complex.IsFinite(t.Coefficient))
+                throw new ArgumentException($"{t.Label} has a coefficient that is not finite", nameof(terms));
+        var placed = terms.Where(t => t.Coefficient != Complex.Zero && t.Letters.Count <= n).ToList();
+        var masks = FlipMasks(placed, n);
+        if (masks.Count == 0 || !IsBitBHomogeneous(placed) || placed.Any(t => t.Coefficient.Imaginary != 0))
+            return Verdict.OutOfScope;
+        if (placed[0].Pi2Parity == 0) return Verdict.Soft;             // X^⊗N commutes with every word: a colouring
+        if (placed.Any(t => t.Letters.All(l => l is PauliLetter.I or PauliLetter.Z))) return Verdict.OutOfScope;
         return MaskSetIsBipartite(masks) ? Verdict.Soft : Verdict.Hard;
     }
 }

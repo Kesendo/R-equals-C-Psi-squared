@@ -15,7 +15,7 @@ FAMILY THEOREM
        Z jump, so F158 gives the palindrome). The soft set is exactly the union from N = 5 on and
        every triple at N = 3, 4 (PROOF_CEILING_GOLDEN_ROUTER §8, the soft set: two chain kernels,
        det K3 = -t1^2 (t2-t3)^2 (t1^2+(t2+t3)^2)^2). The tilts tested off both are hard at N = 5
-       (Block 5); the exact off-line witness (1,2,1) first
+       (Block 5); the exact off-line witness (1,2,1) at N = 5 first
        fires at m* = 11 with the positive monomial p_11 = 1730150400 * gamma^3 (exact CRT), so
        its asymmetry is nonzero for ALL gamma > 0.
   (ii) THE ROUTER TRANSPORTS VERBATIM. On the line, the SAME per-site period-4 construction as
@@ -91,19 +91,25 @@ Block ledger
                                               in r: the family theorem's Hamiltonian leg holds
                                               for EVERY real (indeed complex) c, by derivation
   Block 8  rigidity / the c = 0 modulus     : finite-difference Jacobian of {W, A} = 0 over the
-                                              64-real-parameter period-4 class-swap family (N=5,
-                                              8 probes): nullity = 8 = gauge at golden AND silver
-                                              (zero physical moduli; rigidity extends to a second
-                                              station) but nullity = 16 = gauge + 8 PHYSICAL
-                                              MODULI at c = 0 (spectral gap > 1e6) -- the Block-6
+                                              64-real-parameter period-4 class-swap family (8
+                                              probes): nullity = 8 = gauge at golden AND silver,
+                                              N=5 and 6 (zero physical moduli; rigidity extends to
+                                              a second station) but nullity = 16 = gauge + 8 PHYSICAL
+                                              MODULI at c = 0, N=5 (spectral gap > 1e6) -- the Block-6
                                               widening, counted; catalogued slice = the two
                                               parity-chain directions (complexified), h-tilt
                                               excluded by a float control
+  Block 9  the sign choices                 : the sixteen class-swapping site maps that send each
+                                              of a, b, from the left and from the right, to +- itself
+                                              or +- the same letter from the other side; of the 16^4
+                                              period-4 patterns exactly 128 solve every window, 4
+                                              cyclic shifts of [a,a,b,b] x 32, at N = 4, 5, 6 and
+                                              c = 1, 2, 3; the four maps of the router among the 16
 
 Provenance: 2026-06-11 night, the connection hunt's discard-gift. The zero-question scout asked
 whether the weighted family is soft at all away from (1,1,1); the soft-set mapper pinned the line
 t2 = t3 (on-line soft ~1e-13 at N=5 across c in {0.25..7.5, e, pi, 0, -1, -2}, the tilts it tried
-off the line hard from delta = 0.02, N=6 spot-checks; the plane t1 = 0 is soft as well, by X^N); the moment probe pinned the off-line witness (1,2,1) at m* = 11
+off the line hard from delta = 0.02, N=6 spot-checks; the plane t1 = 0 is soft as well, by X^N); the moment probe pinned the off-line witness (1,2,1) at N = 5, m* = 11
 with p_11 = 1730150400 * gamma^3 exact (CRT); the router scouts transported the F116 construction
 verbatim. Scope: OPEN chains (rings: PROOF_CEILING_GOLDEN_ROUTER §6), dephase letter Z.
 Run: python simulations/metallic_router_family.py (~4.5 min; Block 3's six N=6 exact ring
@@ -117,6 +123,7 @@ from pathlib import Path
 
 import numpy as np
 import sympy as sp
+from scipy.sparse import csr_matrix
 from scipy.spatial import cKDTree
 
 if sys.platform == "win32":
@@ -815,7 +822,7 @@ def f8_functional(p, A, probes, N):
 def f8_nullity(c, N=5, K=8, eps=1e-6):
     r = metallic_r(c)
     H = _build_kbody_chain(N, family_words_kbody(c))
-    A = lindbladian_pauli_dephasing(H, [0.0] * N, dephase_letter='Z')
+    A = csr_matrix(lindbladian_pauli_dephasing(H, [0.0] * N, dephase_letter='Z'))
     rng = np.random.default_rng(11)
     d = 2 ** N
     probes = []
@@ -841,14 +848,15 @@ def f8_nullity(c, N=5, K=8, eps=1e-6):
 
 def block8_rigidity():
     print("-" * 92)
-    print("BLOCK 8  rigidity / the c = 0 modulus  [finite-difference Jacobian, 64 params, N=5]")
+    print("BLOCK 8  rigidity / the c = 0 modulus  [finite-difference Jacobian, 64 params]")
     print("-" * 92)
-    for c, expect, label in ((1.0, 8, "golden"), (2.0, 8, "silver"), (0.0, 16, "c = 0")):
-        nullity, gap = f8_nullity(c)
-        assert nullity == expect, f"{label}: nullity {nullity} != {expect}"
-        assert gap > 1e6, f"{label}: spectral gap {gap:.1e} not clean"
+    for c, N, expect, label in ((1.0, 5, 8, "golden"), (1.0, 6, 8, "golden"), (2.0, 5, 8, "silver"),
+                                (2.0, 6, 8, "silver"), (0.0, 5, 16, "c = 0")):
+        nullity, gap = f8_nullity(c, N=N)
+        assert nullity == expect, f"{label}, N={N}: nullity {nullity} != {expect}"
+        assert gap > 1e6, f"{label}, N={N}: spectral gap {gap:.1e} not clean"
         moduli = nullity - 8
-        print(f"  {label:>6} (c={c:g}): nullity = {nullity} = 8 gauge + {moduli} physical "
+        print(f"  {label:>6} (c={c:g}) N={N}: nullity = {nullity} = 8 gauge + {moduli} physical "
               f"moduli (gap {gap:.1e})")
     # the catalogued modulus slice: independent complex parity-chain directions [v, v', vbar, vbar']
     words0 = [('X', 'Z', 'Y', 1.0), ('Y', 'Z', 'X', 1.0)]
@@ -877,6 +885,81 @@ def block8_rigidity():
     print(f"  catalogued slice at c=0: [v, v', vbar, vbar'] with INDEPENDENT complex chain "
           f"directions routes ({worst:.1e}); h-tilts do not (4 of the 8 moduli catalogued)")
     print("BLOCK 8 PASS")
+
+
+# ======================================================================
+# BLOCK 9 -- the sign choices: how many patterns of the closed-form family route.
+# ======================================================================
+def sign_census(c):
+    """The sixteen class-swapping site maps that send each one-sided letter a(.), b(.), (.)a, (.)b to +- itself or
+    +- the same letter from the other side, and the period-4 patterns of them that solve {W, A} = 0. A splits into
+    windows of three neighbouring sites, so a pattern solves it exactly when it does on every window.
+    Returns {N: {rhythm: count}}, the solutions at N = 5, and for each of the router's four maps its place among
+    the sixteen."""
+    r = metallic_r(c)
+    X, Y, Z = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1])
+    a, b = (r * X + Y) / np.hypot(r, 1), (X - r * Y) / np.hypot(r, 1)
+
+    def left(s):
+        return np.kron(s, np.eye(2))
+
+    def right(s):
+        return np.kron(np.eye(2), s.T)
+
+    def three(f, g, h):
+        return np.kron(np.kron(f, g), h)
+
+    letters = [left(a), left(b), right(a), right(b)]
+    maps, rhythm = [], []
+    for other_side in (0, 2):
+        for sa, sb, ta in iproduct((1, -1), repeat=3):
+            signs = (sa, sb, ta, -sa * sb * ta)                 # Z(.)Z is the product of the four, and it is reversed
+            rows = [np.kron(np.eye(4), g.T) - np.kron(s * letters[(i + other_side) % 4], np.eye(4))
+                    for i, (g, s) in enumerate(zip(letters, signs))]       # q g = +-g' q, row-major vec(q)
+            _, sv, vh = np.linalg.svd(np.vstack(rows))
+            assert sv[-1] < 1e-12 and sv[-2] > 0.1, "the four images do not fix the map up to scale"
+            maps.append(vh[-1].conj().reshape(4, 4))
+            rhythm.append('a' if sa == ta else 'b')             # the letter of the map's identity column
+    A3 = sum(w * (three(left(p), left(Z), left(q)) - three(right(p), right(Z), right(q)))
+             for w, p, q in ((c, X, X), (1, X, Y), (1, Y, X)))
+    routes = np.zeros((16, 16, 16), dtype=bool)
+    for i, j, k in iproduct(range(16), repeat=3):
+        Q3 = three(maps[i], maps[j], maps[k])
+        res = np.linalg.norm(Q3 @ A3 + A3 @ Q3)
+        assert res < 1e-9 or res > 0.1, f"window residual {res:.1e} is neither"
+        routes[i, j, k] = res < 1e-9
+    counts, solutions = {}, []
+    for N in (4, 5, 6):
+        counts[N] = {}
+        for s in iproduct(range(16), repeat=4):
+            if all(routes[s[w % 4], s[(w + 1) % 4], s[(w + 2) % 4]] for w in range(N - 2)):
+                key = ''.join(rhythm[x] for x in s)
+                counts[N][key] = counts[N].get(key, 0) + 1
+                if N == 5:
+                    solutions.append([maps[x] for x in s])
+    own = [P_BASIS @ ring_to_complex(q, r) @ P_INV for q in METALLIC_MAPS]
+    places = [[i for i, m in enumerate(maps) if abs(np.vdot(m, q)) > (1 - 1e-9) * np.linalg.norm(q)] for q in own]
+    return counts, solutions, places
+
+
+def block9_sign_choices():
+    print("-" * 92)
+    print("BLOCK 9  the sign choices of the closed-form family  [all 16^4 period-4 patterns]")
+    print("-" * 92)
+    shifts = {'aabb': 32, 'abba': 32, 'bbaa': 32, 'baab': 32}
+    for c, label in ((1.0, "golden"), (2.0, "silver"), (3.0, "bronze")):
+        counts, solutions, places = sign_census(c)
+        assert all(counts[N] == shifts for N in (4, 5, 6)), f"{label}: {counts}"
+        assert all(len(p) == 1 for p in places), f"{label}: the router's maps are not among the sixteen ({places})"
+        A = csr_matrix(lindbladian_pauli_dephasing(_build_kbody_chain(5, family_words_kbody(c)), [0.0] * 5,
+                                                   dephase_letter='Z'))
+        v = np.random.default_rng(5).standard_normal(4 ** 5) + 0j
+        v /= np.linalg.norm(v)
+        worst = max(np.linalg.norm(apply_W_comp(qs, A @ v, 5) + A @ apply_W_comp(qs, v, 5)) for qs in solutions)
+        assert worst < 1e-10, f"{label}: a solution fails against the framework ({worst:.1e})"
+        print(f"  {label:>6} (c={c:g}): 128 = 4 cyclic shifts x 32 sign choices at N = 4, 5, 6; at N = 5 all 128 "
+              f"against the framework's [H, .] ({worst:.0e})")
+    print("BLOCK 9 PASS")
 
 
 def main():
@@ -920,6 +1003,7 @@ def main():
     block6_exclusion_symbolic()
     block7_all_real_c()
     block8_rigidity()
+    block9_sign_choices()
 
     print("=" * 92)
     print(f"ALL BLOCKS PASS   ({time.time() - t_start:.0f}s)")

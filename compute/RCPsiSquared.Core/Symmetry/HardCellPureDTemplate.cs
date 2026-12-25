@@ -16,13 +16,15 @@ namespace RCPsiSquared.Core.Symmetry;
 /// T is a pure-D template iff its non-identity support uses exclusively D.</para>
 ///
 /// <para>F110 Aspect B (228:0 Y-inversion) follows as immediate corollary: a pure-D
-/// template T has #Y(T) = [D = Y] (i.e. y_par(T) = y_par(D) by construction), and
+/// template T of the cell holds an odd number of D's, so y_par(T) = y_par(D), and
 /// since at least one of P, Q is pure-D, the pair's dominant y_par inherits
 /// y_par(D). The "no Mixed+Mixed hard" half of the rule is what makes the
-/// corollary clean (no off-y_par hard residue); subclaim (d) closed modulo M via
+/// corollary clean (no off-y_par hard residue); subclaim (d) closed via
 /// PROOF_F103 §7.4 (see the status paragraph below).</para>
 ///
-/// <para><b>Structural decomposition (per diagonal cell, k = N = 4):</b></para>
+/// <para><b>Structural decomposition (k = N = 4, per diagonal cell, over the 528 pairs whose two terms
+/// both have y_par(D); the other sub-cell, y_par ≠ y_par(D), holds no template and its 528 pairs are all
+/// soft):</b></para>
 /// <list type="bullet">
 ///   <item><b>Pure+Pure: 36 hard pairs.</b> Both terms are pure-D templates.
 ///         Number of pure-D templates at k = N = 4 is 8 (the diagonal cell needs an
@@ -35,7 +37,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         pure-template support.</item>
 ///   <item><b>Mixed+Mixed: 0 hard pairs (300 soft).</b> Both terms have non-D
 ///         non-I letters. Empirically all 300 such pairs per cell classify soft;
-///         subclaim (d) is closed modulo M via the chiral-K route (PROOF_F103 §7.4).</item>
+///         subclaim (d) is closed via the chiral-K route (PROOF_F103 §7.4).</item>
 ///   <item><b>Total: 36 + 192 + 0 = 228 hard pairs per diagonal cell</b>, matching
 ///         the F106 N = 4 k = 4 anchor 228:0 across all three dephase letters.</item>
 /// </list>
@@ -48,21 +50,22 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Pivot note (2026-05-25):</b> This Claim's typing was preceded by a
 /// closed-form derivation attempt (Task 1, commit <c>1598c8f</c>) that exhausted
-/// three operator-level paths: per-site M^N tensor-product search over 512 phase
-/// variants per dephase (no winners); the existing F108 Π_5bilinear variants
+/// three operator-level paths: per-site M^N tensor-product search over 512
+/// variants (2 of the 4 letter permutations that exchange {I, Z} with {X, Y}, times 256 phase choices) under Z
+/// dephasing (no winners, and none of that form exists: Path 1 of the proof page); the existing F108 Π_5bilinear variants
 /// (Z, X, Y) gave residual = 32 uniformly on both off-y_par and on-y_par
 /// single-term H in the diagonal cell (no separation); and Q_V × Π composition
-/// over V ∈ {X^N, Y^N, Z^N} × Π (no zero-residual hits). The structural Pure-D
+/// over the two V among X^N, Y^N, Z^N that reverse every off-y_par term (no zero-residual hits). The structural Pure-D
 /// Template Rule emerged from the resulting empirical decomposition
-/// (<c>simulations/f111_*.py</c>, <c>simulations/results/f111_*.txt</c>), and
+/// (<c>simulations/mirror/f111_*.py</c>, <c>simulations/results/f111_*.txt</c>), and
 /// captures the F87-hard combinatorics tightly enough to imply F110 Aspect B
 /// without invoking a closed-form palindromic-operator construction.</para>
 ///
-/// <para><b>Subclaim (d) is CLOSED modulo M</b> (PROOF_F103 §7.4, 2026-05-30):
+/// <para><b>Subclaim (d) is CLOSED</b> (PROOF_F103 §7.4, 2026-05-30):
 /// at full support k = N a Mixed+Mixed pair has at most two flip generators,
 /// which always admit a linear φ and hence the chiral K, so the hopping graph
 /// is bipartite and the pair soft; the earlier operator-level search (3
-/// derivation paths, PROOF Section 6) was dissolved by the chiral route. The
+/// derivation paths, listed on the proof page) was dissolved by the chiral route. The
 /// Tier1Derived promotion gate, the hard-direction converse behind subclaims
 /// (a)/(c), CLOSED 2026-06-10: WindowedConverseAllGammaClaim is the all-γ
 /// theorem with no residual (girth dichotomy + Pascal-Gram positivity), so the
@@ -79,8 +82,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <see cref="HardCellYInversionPattern"/>). Sibling to F110 (both
 /// Tier1Derived since 2026-06-10): F110 records the empirical pattern at the cell-aggregate
 /// level (228:0 Y-inversion), F111 sharpens to the per-pair structural criterion
-/// whose corollary IS that pattern. Proof placeholder:
-/// <c>docs/proofs/PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md</c> (Task 7).</para></summary>
+/// whose corollary IS that pattern. Proof:
+/// <c>docs/proofs/PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md</c>.</para></summary>
 public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
 {
     public Z2Axis Z2Axis => Z2Axis.YParity;
@@ -95,23 +98,24 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
 
     /// <summary>F110 Aspect B (228:0 Y-inversion) as immediate corollary of F111.
     /// A pure-D template T has y_par(T) = y_par(D), so at least one of P, Q
-    /// carries the dephase letter's y_par; combined with the empirical Mixed+Mixed
-    /// = soft observation, the F87-hard partition is fully on the y_par(D) side.</summary>
+    /// carries the dephase letter's y_par; with Mixed+Mixed = soft every hard pair whose
+    /// two terms share their y_par is on the y_par(D) side.</summary>
     public string F110AspectBCorollary =>
-        "Every pure-D template T satisfies y_par(T) = y_par(D) by construction. " +
-        "Per F111, every F87-hard pair contains at least one pure-D template, so the pair's " +
-        "dominant y_par inherits y_par(D). Together with the Mixed+Mixed = soft observation, " +
-        "this yields the F110 Aspect B 228:0 Y-inversion split per diagonal cell.";
+        "Every pure-D template T of the cell holds an odd number of D's, so y_par(T) = y_par(D). " +
+        "Per F111, every F87-hard pair contains at least one pure-D template, so a hard pair whose " +
+        "two terms share their y_par has y_par(D): the F110 Aspect B 228:0 Y-inversion split " +
+        "per diagonal cell.";
 
     /// <summary>Per-cell structural decomposition at k = N = 4: 36 Pure+Pure +
     /// 192 Pure+Mixed + 0 Mixed+Mixed = 228 hard. Matches F106 N = 4 k = 4 across
     /// all three dephase letters.</summary>
     public string DecompositionPerCell =>
-        "Per diagonal cell at k=N=4 (count of pairs by template-membership): " +
+        "Per diagonal cell at k=N=4, over the pairs whose two terms both have y_par(D) (count by template-membership): " +
         "Pure-Pure pairs: 8*9/2 = 36 (all HARD); " +
         "Pure-Mixed pairs: 8*24 = 192 (all HARD); " +
         "Mixed-Mixed pairs: 24*25/2 = 300 (all SOFT). " +
-        "Total hard: 36 + 192 + 0 = 228 (matches F106 anchor exactly, across all 3 dephase letters Z, X, Y).";
+        "Total hard: 36 + 192 + 0 = 228 (matches F106 anchor exactly, across all 3 dephase letters Z, X, Y); " +
+        "the pairs of the other y_par hold no template and are all SOFT.";
 
     /// <summary>Subclaim (a), originally empirically verified with a heuristic
     /// mechanism (the hard-direction converse closed 2026-06-10,
@@ -137,22 +141,21 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
     public string SubclaimC_PureMixedPairHard =>
         "Pair (Pure-D, Mixed) H at k=N=4 in diagonal cell is F87-HARD. Mechanism: condition (ii) of Theorem 2 of the complement connection (the pure-D template's diagonal flips under the complement, the mixed template has none); the hard-direction converse (WindowedConverseAllGammaClaim) closes it independently.";
 
-    /// <summary>Subclaim (d), CLOSED modulo M (PROOF_F103 §7.4, 2026-05-30):
+    /// <summary>Subclaim (d), CLOSED (PROOF_F103 §7.4, 2026-05-30):
     /// pair (Mixed, Mixed) Hamiltonians at k=N=4 are F87-SOFT (palindromic spec).
     /// At full support a Mixed+Mixed pair has at most two flip generators, which
     /// always admit the chiral K, hence bipartite hence soft. The F111 promotion
     /// gate is the hard-direction converse behind subclaims (a)/(c), not (d).</summary>
     public string SubclaimD_MixedMixedPairSoft =>
-        "Pair (Mixed, Mixed) H at k=N=4 in diagonal cell is F87-SOFT. CLOSED modulo M via PROOF_F103 §7.4 (2026-05-30): at most two flip generators at full support, always admitting the chiral K (bipartite ⟹ soft); the earlier operator-level search (Task 1 Paths 1-3) is dissolved. The F111 promotion gate was the hard-direction converse behind subclaims (a)/(c); it closed 2026-06-10 (WindowedConverseAllGammaClaim, no residual).";
+        "Pair (Mixed, Mixed) H at k=N=4 in diagonal cell is F87-SOFT. CLOSED via PROOF_F103 §7.4 (2026-05-30): at most two flip generators at full support, always admitting the chiral K (bipartite ⟹ soft); the earlier operator-level search (Task 1 Paths 1-3) is dissolved. The F111 promotion gate was the hard-direction converse behind subclaims (a)/(c); it closed 2026-06-10 (WindowedConverseAllGammaClaim, no residual).";
 
     /// <summary>F87 Y-inversion corollary (parallel to F110's F87Corollary): every
-    /// pure-D template T has y_par(T) = y_par(D) by construction (templates contain
-    /// only D and I; #Y(template) = #Y(D) since I has #Y=0; only Y has #Y=1 mod 2
-    /// of itself). Combined with the F111 rule, every F87-hard pair at k=N=4 in the
-    /// diagonal cell satisfies y_par(pair) = y_par(D); the F106 N=4 k=4 228:0 split
+    /// pure-D template T of the cell has y_par(T) = y_par(D), since it holds an odd
+    /// number of D's. Combined with the F111 rule, every F87-hard pair at k=N=4 in the
+    /// diagonal cell whose two terms share their y_par has y_par(D); the F106 N=4 k=4 228:0 split
     /// across {Z, X, Y} is a Pure-D Template Rule corollary.</summary>
     public string YInversionCorollary =>
-        "Pure-D templates have y_par = y_par(D) by construction (templates contain only D and I; #Y(template) = #Y(D) since I has #Y=0; only Y has #Y=1 mod 2 of itself). Therefore at k=N=4 in diagonal cell, every F87-hard pair has y_par(pair) = y_par(D). Equivalently: F106 N=4 k=4 228:0 split across {Z, X, Y} is a Pure-D Template Rule corollary.";
+        "The cell's pure-D templates hold an odd number of D's, so y_par = y_par(D). Therefore at k=N=4 in diagonal cell, every F87-hard pair whose two terms share their y_par has y_par(D). Equivalently: F106 N=4 k=4 228:0 split across {Z, X, Y} is a Pure-D Template Rule corollary.";
 
     // ============================================================
     // Pure-D Template Rule helpers (static)
@@ -160,10 +163,9 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
 
     /// <summary>Returns true iff <paramref name="term"/> is a pure-<paramref name="dephase"/>
     /// template at the non-trivial level: contains at least one <paramref name="dephase"/>
-    /// letter and no other non-I letter. The 8 non-trivial pure-D templates at length 4
-    /// correspond to the 8 odd-size subsets of positions {1,2,3,4} carrying D (everything
-    /// else I). The all-I term is excluded as identity-only (mirrors the F111 decomposition
-    /// docstring: "8 non-trivial templates").</summary>
+    /// letter and no other non-I letter. At length 4 that is 15 strings; the 8 with an odd
+    /// number of D's lie in the diagonal cell and are F111's templates. The all-I term is
+    /// excluded as identity-only.</summary>
     public static bool IsPureDTemplate(PauliTerm term, PauliLetter dephase)
     {
         if (term is null) throw new ArgumentNullException(nameof(term));
@@ -223,9 +225,8 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
     /// <para>Semantics:</para>
     /// <list type="bullet">
     ///   <item>Throws <see cref="ArgumentException"/> when the pair is y_par-inhomogeneous
-    ///         (<c>p.YParity != q.YParity</c>). The F111 scope is the Z₂³-homogeneous
-    ///         partition (Klein + y_par both shared); y_par-inhomogeneous pairs are out of
-    ///         scope and silently returning true would mask real corollary failures.
+    ///         (<c>p.YParity != q.YParity</c>): the corollary speaks of a y_par the two terms share.
+    ///         The rule itself holds for such pairs too (PROOF_F111, Step 5).
     ///         <c>Z2HomogeneousKBodyEnumeration</c> (RCPsiSquared.Diagnostics.Tests.F87)
     ///         filters non-homogeneous pairs upstream, so this throw never triggers on
     ///         enumeration-driven call sites.</item>
@@ -233,8 +234,8 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
     ///         (the corollary speaks only about predicted-hard pairs).</item>
     ///   <item>Returns true (pass) when the rule predicts hard and y_par(p) = y_par(q) =
     ///         y_par(D).</item>
-    ///   <item>Returns false (fail) only when the rule predicts hard, the pair is
-    ///         y_par-homogeneous, and the shared y_par differs from y_par(D).</item>
+    ///   <item>Never returns false: a pure-D template of the cell holds an odd number of D's and
+    ///         no other letter but I, so its y_par is y_par(D). That is the corollary's proof.</item>
     /// </list></summary>
     public static bool VerifyYInversionCorollaryAtK4N4(PauliTerm p, PauliTerm q, PauliLetter dephase)
     {
@@ -260,7 +261,7 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
     public KleinEightCellClaim KleinEightParent { get; }
 
     public HardCellPureDTemplate(KleinEightCellClaim klein8)
-        : base("F111 hard-cell pure-D template rule: at k = N = 4 in diagonal Klein cell for dephase D, pair is F87-hard iff at least one term is a pure-D template. Tier1Derived (promoted 2026-06-10: the hard-direction converse gate closed via WindowedConverseAllGammaClaim, Pascal-Gram positivity; Mixed+Mixed = soft closed modulo M via PROOF_F103 §7.4); typed Cubic3 parent = KleinEightCellClaim.",
+        : base("F111 hard-cell pure-D template rule: at k = N = 4 in diagonal Klein cell for dephase D, pair is F87-hard iff at least one term is a pure-D template. Tier1Derived (promoted 2026-06-10: the hard-direction converse gate closed via WindowedConverseAllGammaClaim, Pascal-Gram positivity; Mixed+Mixed = soft closed via PROOF_F103 §7.4); typed Cubic3 parent = KleinEightCellClaim.",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F111 + " +
                "docs/proofs/PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md + " +
@@ -298,7 +299,7 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
                 summary: SubclaimB_MixedSingleTermSoft);
             yield return new InspectableNode("Subclaim (c): (Pure-D, Mixed) pair is HARD",
                 summary: SubclaimC_PureMixedPairHard);
-            yield return new InspectableNode("Subclaim (d) closed modulo M: (Mixed, Mixed) pair is SOFT",
+            yield return new InspectableNode("Subclaim (d): (Mixed, Mixed) pair is SOFT",
                 summary: SubclaimD_MixedMixedPairSoft);
             yield return new InspectableNode("Sister claims on YParity axis",
                 summary: "F102 (YParityIndependenceAtK3, Tier1Derived). F103 (F87Z2CubedRefinementN4K3, Tier1Derived). " +
@@ -309,9 +310,9 @@ public sealed class HardCellPureDTemplate : Claim, IZ2AxisClaim
             yield return new InspectableNode("Cross-axis neighbours (BitB and BitA): F108 Parts",
                 summary: "F108 Part 1+3 (BitB-axis) and Part 2 (BitA-axis, BitA twin of Part 1) palindromize the Π²-D-even bilinears via Π_5bilinear and reach the Π²-D-even strings of even weight; on the diagonal cell, which is Π²-D-odd, they give no cancellation (PROOF_F111 Path 2). F108 Parts are NOT YParity-axis sisters (per their Z2Axis declarations). The diagonal-cell scope of F110/F111 comes from the colouring of the other three Klein cells (PROOF_F110 §2).");
             yield return new InspectableNode("Promotion record (2026-06-10) + open siblings",
-                summary: "Hard-direction converse behind subclaims (a)/(c), the F111 promotion gate: it reduced to the windowed converse typed as WindowedConverseAllGammaClaim (RCPsiSquared.Diagnostics.F87), CLOSED 2026-06-10 with no residual (girth dichotomy retired R-deg, Pascal-Gram positivity resolved R-sign) ⟹ F111 Tier1Derived. Subclaim (d) Mixed+Mixed = soft is CLOSED modulo M via PROOF_F103 §7.4. " +
+                summary: "Hard-direction converse behind subclaims (a)/(c), the F111 promotion gate: it reduced to the windowed converse typed as WindowedConverseAllGammaClaim (RCPsiSquared.Diagnostics.F87), CLOSED 2026-06-10 with no residual (girth dichotomy retired R-deg, Pascal-Gram positivity resolved R-sign) ⟹ F111 Tier1Derived. Subclaim (d) Mixed+Mixed = soft is CLOSED via PROOF_F103 §7.4. " +
                          "F110 Aspect C (k=3 ratio 42:8): derived by the F103 §6 counting rule + §7 bipartite mechanism. " +
-                         "Beyond k = N = 4 (Theorem 2 of the complement connection, DiagonalCellComplementConnectionTests): the rule holds at full support at k = 5 (2056 hard pairs under Z dephasing, each with a pure-D template); a pure-D template makes the pair hard at every N (condition (ii)); below full support hard Mixed+Mixed pairs appear, from each pair's window floor on exactly F115's valuation criterion. " +
+                         "Beyond k = N = 4 (Theorem 2 of the complement connection, DiagonalCellComplementConnectionTests): the rule holds at full support at k = 5 (2056 hard pairs of equal Y parity under Z dephasing, each with a pure-D template); a pure-D template makes the pair hard at every N (condition (ii)); below full support hard Mixed+Mixed pairs appear, from each pair's window floor on exactly F115's valuation criterion. " +
                          "Hardware QPU confirmation at k ≥ 3: open.");
             yield return new InspectableNode("Cubic3 anchor parent",
                 summary: $"KleinEightCellClaim ({KleinEightParent.Tier.Label()}): the Z₂³ 8-cell decomposition anchor for the y_par axis F111 lives on.");

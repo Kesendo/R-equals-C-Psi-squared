@@ -11,18 +11,17 @@
 - Pytest locks: `test_F78_single_body_M_additive_decomposition`, `test_F79_two_body_pi_squared_block_decomposition`
 
 **Status:** Proven (Master Lemma + F78 + F79).
-**Scope:** Any Hamiltonian H with uniform Z-dephasing γ_l, on any topology (chain, ring, star, complete K_N, arbitrary graph). The Master Lemma is universal in H. F78 specializes to single-body H = Σ_l c_l·P_l. F79 covers all two-body bond-bilinears via three cases (all-even, all-odd, mixed); the structural form of M (block-diagonal vs off-diagonal) is established for all three.
+**Scope:** Any Hamiltonian H with Z-dephasing at any site rates γ_l, on any topology (chain, ring, star, complete K_N, arbitrary graph). The Master Lemma is universal in H. F78 specializes to single-body H = Σ_l c_l·P_l. F79 covers all two-body bond-bilinears via three cases (all-even, all-odd, mixed); the structural form of M (block-diagonal vs off-diagonal) is established for all three.
 
 **Does NOT establish:**
-- Mixed-Π²-parity 2-body Hamiltonians at the cluster level: the F79 Case 3 derivation gives the structural form (M = M_diag + M_offdiag) but the specific cluster pattern resulting from the combination is not derived in closed form.
-- Inhomogeneous γ_l (the Master Lemma carries through, but per-site cancellations need site-by-site γ_l indexing).
-- Non-Z dissipators (T1 amplitude damping, X- or Y-dephasing): Master Lemma fails as stated; separate analysis needed.
+- The cluster values of a two-body M: F79 gives its block form. The values are F80's 2|a − b|, one for each pair of an eigenvalue a of H_Y and an eigenvalue b of H_Z, the words of H with an odd number of Y's and of Z's ([F80](PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain").
+- T1 amplitude damping and X-dephasing: the Master Lemma fails with this Π. Y-dephasing obeys it: Π exchanges I with X and Y with Z, and Y-dephasing damps one letter of each pair, as Z-dephasing does; X-dephasing damps both of one pair.
 
 ---
 
 ## Abstract
 
-The palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I is what the mirror conjugation cannot reflect away, the exact measure of a Hamiltonian's incompatibility with palindromic symmetry. A Master Lemma first strips the dephasing rate out entirely: for Z-dephasing M does not depend on γ at all, only on the Hamiltonian's Pauli-letter composition. Two theorems then read M's structure off that composition. F78: every single-body H = Σ_l c_l·P_l decomposes M additively over sites, M = Σ_l M_l ⊗ I, with each M_l a normal 4×4 block whose eigenvalues ±2c_l·i (for P ∈ {Y, Z}) or 0 (for P = X) fix M's whole spectrum by sign-walk combinatorics. F79: every two-body bond bilinear is sorted by Π²-parity (the count of Y/Z letters per term, mod 2), and that parity alone decides the shape, all-even ⟹ M block-diagonal in the V_± eigenspaces, all-odd ⟹ M purely off-diagonal, mixed ⟹ both.
+The palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I is what the mirror conjugation cannot reflect away, the exact measure of a Hamiltonian's incompatibility with palindromic symmetry. A Master Lemma first strips the dephasing rate out entirely: for Z-dephasing M does not depend on γ at all, only on the Hamiltonian's Pauli-letter composition. Two theorems then read M's structure off that composition. F78: every single-body H = Σ_l c_l·P_l decomposes M additively over sites, M = Σ_l M_l ⊗ I, with each M_l a normal 4×4 block whose eigenvalues ±2c_l·i (for P ∈ {Y, Z}) or 0 (for P = X) fix M's whole spectrum by sign-walk combinatorics. F79: every two-body bond bilinear is sorted by Π²-parity (the count of Y/Z letters per term, mod 2), and that parity alone decides the shape, all-even ⟹ M block-diagonal in the V_± eigenspaces, all-odd ⟹ M purely off-diagonal, mixed ⟹ both, once an even term is not truly.
 
 This is the Lebensader funnel made precise: the broad space of Hamiltonians narrows to a small set of combinatorial rules on M's singular-value clusters, holding across chain, star, and complete graphs. It generalizes the F1 palindrome (M = 0 exactly for the "truly" Hamiltonians) to the non-truly case, is closed for chains by the F80 Bloch sign-walk, and is split by Π into its symmetric and antisymmetric parts by F81 (the antisymmetric part being exactly L_{H_odd}).
 
@@ -30,7 +29,7 @@ This is the Lebensader funnel made precise: the broad space of Hamiltonians narr
 
 ### Theorem F78 (Single-body Additive Decomposition)
 
-For any single-body Hamiltonian H = Σ_l c_l·P_l with P ∈ {X, Y, Z} and uniform Z-dephasing γ_l per site, the palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I (with σ = Σ_l γ_l) decomposes additively:
+For any single-body Hamiltonian H = Σ_l c_l·P_l with P ∈ {X, Y, Z} and Z-dephasing at any site rates γ_l, the palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I (with σ = Σ_l γ_l) decomposes additively:
 
     M = Σ_l M_l ⊗ I_(others)
 
@@ -56,7 +55,7 @@ Let V_± denote the ±1 eigenspaces of Π² (i.e., Pauli strings with even/odd t
 
 2. **All p_t = 1 (Π²-odd)**: M is purely off-diagonal between V_+ and V_-. The diagonal blocks M[V_+, V_+] and M[V_-, V_-] vanish exactly.
 
-3. **Mixed parities**: M = M_diag + M_offdiag, where M_diag ≠ 0 receives contributions from p_t = 0 terms and M_offdiag ≠ 0 from p_t = 1 terms.
+3. **Mixed parities**: M = M_diag + M_offdiag, M_diag from the p_t = 0 terms and M_offdiag ≠ 0 from the p_t = 1 terms. M_diag vanishes when every p_t = 0 term is truly, as in XX + XY.
 
 ---
 
@@ -64,7 +63,7 @@ Let V_± denote the ±1 eigenspaces of Π² (i.e., Pauli strings with even/odd t
 
 ### Lemma 1 (γ-independence of M for pure Z-dephasing)
 
-For any Hamiltonian H and uniform Z-dephasing dissipator L_diss = Σ_l γ_l·(Z_l·Z_l − I):
+For any Hamiltonian H and Z-dephasing dissipator L_diss = Σ_l γ_l·(Z_l·Z_l − I):
 
     Π·L_diss·Π⁻¹ + L_diss + 2σ·I = 0
 
@@ -141,7 +140,7 @@ Each site preserves its bit_b. The total Σ_l bit_b(σ_l) is conserved. □
 
 ### Lemma 3 (Pauli commutator parity arithmetic)
 
-For two Pauli strings A, B: the commutator [A, B] is either 0 (if A, B commute as operators) or ±2i·AB (if they anticommute). The product AB is a Pauli string (up to phase) with bit_b parity equal to bit_b(A) + bit_b(B) mod 2.
+For two Pauli strings A, B: the commutator [A, B] is either 0 (if A, B commute as operators) or 2·AB (if they anticommute). The product AB is a Pauli string (up to phase) with bit_b parity equal to bit_b(A) + bit_b(B) mod 2.
 
 **Proof.** Per-site Pauli multiplication: σ_a · σ_b = δ_{ab}·I + i·ε_{abc}·σ_c (for a, b, c ∈ {x, y, z}, identity case a=b giving I, a≠b giving the third Pauli with phase). Bit_b summing follows since each Pauli has a fixed bit_b: I, X have b=0; Y, Z have b=1. The product of Paulis with bits b_1, b_2 is a Pauli with bit b_1 ⊕ b_2 (mod 2). For full strings, summing per-site gives total parity. □
 
@@ -192,7 +191,7 @@ In the per-site (I, X, Y, Z) basis, K_X (= −i·[X, ·]) is:
 
 (action: Y → 2Z, Z → −2Y; I, X annihilated).
 
-Computing T_Π,l · K_X · T_Π,l⁻¹ via the |σ⟩ table (I → −i·Z basis…) yields:
+Computing T_Π,l · K_X · T_Π,l⁻¹ via the |σ⟩ table yields:
 
     T_Π,l · K_X · T_Π,l⁻¹ = ⎡0  0  0  0 ⎤
                             ⎢0  0  0  0 ⎥
@@ -228,7 +227,7 @@ This block-decomposes into two 2×2 blocks: one on (I, Y) with [[0, −2i], [−
 - (I, Y) block: det = −(−2i)² = 4 (but trace²=0 so eigenvalues are ±2i).
 - (X, Z) block: det = 0 − (2)(−2) = 4, eigenvalues ±2i.
 
-Each block contributes eigenvalues ±2i (one of each). Total: M_l/c_l has eigenvalues +2i, −2i, +2i, −2i (multiplicity 2 each). Multiplied by c_l: ±2c_l·i (mult 2). The zero-trace, equal-eigenvalue-magnitude structure makes each block normal (verifiable: M_l·M_l^† = M_l^†·M_l = 4c_l²·I, all SVs equal 2|c_l|). **M_l for P=Y is normal with eigenvalues ±2c_l·i, mult 2 each.**
+Each block contributes eigenvalues ±2i (one of each). Total: M_l/c_l has eigenvalues +2i, −2i, +2i, −2i (multiplicity 2 each). Multiplied by c_l: ±2c_l·i (mult 2). Each block is normal: M_l·M_l^† = M_l^†·M_l = 4c_l²·I, so all singular values are 2|c_l|. **M_l for P=Y is normal with eigenvalues ±2c_l·i, mult 2 each.**
 
 ### M_l for P = Z
 
@@ -241,10 +240,10 @@ K_Z has action: −i[Z, X] = 2Y, −i[Z, Y] = −2X.
 
 Computation analogous to P=Y yields (by direct application of T_Π,l):
 
-    M_l (P=Z) / c_l = ⎡0   0   0   −2i ⎤
+    M_l (P=Z) / c_l = ⎡0   0   0   2i  ⎤
                      ⎢0   0  −2   0   ⎥
                      ⎢0   2   0   0   ⎥
-                     ⎣−2i  0   0   0  ⎦
+                     ⎣2i  0   0   0   ⎦
 
 Block-decomposes into (I, Z) and (X, Y) blocks; same trace/det analysis: eigenvalues ±2c_l·i (mult 2 each), normal. **M_l for P=Z is spectrally identical to M_l for P=Y.**
 
@@ -298,7 +297,7 @@ Also off-diagonal. Sum M = T_Π·L_H·T_Π⁻¹ + L_H is purely off-diagonal:
 
     M[V_+, V_+] = 0 = M[V_-, V_-].
 
-Singular values of M arise from the off-diagonal blocks. The block M[V_+, V_-] is some operator V_- → V_+; its singular values appear once from the V_+ side of the decomposition and once from the V_- side of the SVD of M, giving each singular value of M[V_+, V_-] a multiplicity of 2 in M's spectrum.
+The singular values of M are those of its two off-diagonal blocks. M is anti-Hermitian (Lemma 4 below), so M[V_-, V_+] is minus the adjoint of M[V_+, V_-] and has the same singular values: each stands twice among those of M.
 
 ### Case 3: Mixed parities
 
@@ -310,15 +309,15 @@ where L_H^(even) is block-diagonal and L_H^(odd) is block-anti-diagonal. After T
 
     M = (T_Π · L_H^(even) · T_Π⁻¹ + L_H^(even))^(diag) + (T_Π · L_H^(odd) · T_Π⁻¹ + L_H^(odd))^(off-diag)
 
-So M has both diagonal and off-diagonal contributions. The specific cluster pattern requires computing each piece. **F79 proved (cases 1 and 2 explicitly; case 3 by linearity).** ∎
+So M has a diagonal piece from the even terms, zero when they are all truly, and an off-diagonal piece from the odd ones. **F79 proved (cases 1 and 2 explicitly; case 3 by linearity).** ∎
 
 ---
 
 ## Connection to existing framework formulas
 
-- **F1 (Palindrome equation)**: For "truly" Hamiltonians, M = 0 exactly. Both single-body X (F78 case M_l = 0) and bond-bilinear Heisenberg XX+YY+ZZ (F79: all terms Π²-even, but additionally satisfying the truly condition) recover F1. F78 and F79 generalize to non-truly cases by giving the explicit cluster structure of M.
+- **F1 (Palindrome equation)**: For "truly" Hamiltonians, M = 0 exactly. Both single-body X (F78 case M_l = 0) and bond-bilinear Heisenberg XX+YY+ZZ (F79: all terms Π²-even, but additionally satisfying the truly condition) recover F1. For non-truly Hamiltonians F78 gives the clusters of M for a single-body H and F79 its block form for a two-body one.
 
-- **F49 (Cross-term formula, Frobenius)**: The Frobenius norm ‖M‖²_F is per-bond additive (F49). F79 refines this by giving the full SVD spectrum, not just the norm.
+- **F49 (Cross-term formula)**: For words with a letter X, Y or Z on both sites the Frobenius norm ‖M‖²_F is per-bond additive ([Lemma 3](PROOF_CROSS_TERM_FORMULA.md)). The singular values behind that norm are F80's 2|a − b|.
 
 - **F61 (n_XY parity selection rule)**: The bit_a parity (n_XY) selection rule selects which Pauli strings can mix under L. F79's bit_b parity is a complementary Π² selection rule.
 
@@ -328,7 +327,7 @@ So M has both diagonal and off-diagonal contributions. The specific cluster patt
 
 ## Lemma 4 (M is anti-Hermitian for any Hermitian H, Z-dephasing)
 
-For any Hermitian Hamiltonian H and uniform Z-dephasing, the palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I is **anti-Hermitian**: M^† = −M.
+For any Hermitian Hamiltonian H and Z-dephasing at any site rates, the palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I is **anti-Hermitian**: M^† = −M.
 
 **Proof.** By the Master Lemma, M = T_Π·L_H·T_Π⁻¹ + L_H. We show each summand is anti-Hermitian.
 
@@ -355,9 +354,9 @@ This follows from the spectral theorem for normal operators: each anti-Hermitian
 
 ---
 
-## Π²-odd Universality (Empirical observation, structurally bounded)
+## Π²-odd Universality
 
-**Observation.** Within the Π²-odd pure 2-body bilinear class (i.e., terms (P, Q) with P, Q ∈ {X, Y, Z}, P · Q ∈ {Y, Z} parity-odd), the specific Pauli-letter choice is **M-spectrum-irrelevant**. Verified at chain N=3, 4, 5 and star N=4: all four Π²-odd pure 2-body single bilinears (X,Y), (X,Z), (Y,X), (Z,X) give bit-identical M-eigenvalues (and consequently bit-identical SVs).
+**Statement.** Within the Π²-odd pure 2-body bilinear class (i.e., terms (P, Q) with P, Q ∈ {X, Y, Z}, P · Q ∈ {Y, Z} parity-odd), the specific Pauli-letter choice is **M-spectrum-irrelevant**, on every graph. By F80 ("Reach beyond the chain") the spectrum of M is ±2i times that of H, each value 2^N times, and one turn, the same on every site, carries the Hamiltonian of (X,Y) onto that of each of the other three, (X,Z), (Y,X) and (Z,X), so the four H share their spectrum. Verified on the chain, the ring and the star at N = 3 to 6.
 
 By Corollary 4.2, this means M_XY, M_XZ, M_YX, M_ZX are pairwise **unitarily equivalent**.
 
@@ -378,19 +377,19 @@ When both (R1) and (R2) hold, M of the 2-body multi-bond Hamiltonian is unitaril
 | Single-bond Π²-odd | trivial | trivial | ✓ | ✓ (via reduction + F78) |
 | Disjoint multi-bond (bonds share no sites) | ✓ | ✓ | ✓ | ✓ (via reduction + F78) |
 | Star (X, Y), X on hub | ✓ (same X at hub) | ✓ (Z's go to distinct leaves) | ✓ | ✓ (via reduction + F78) |
-| Star (Y, X), Y on hub | ✓ (same Y at hub) | ✗ (all reductions collide on hub) | ✗ | ✓ (empirical) |
-| Chain (X, Y) bond-summed | ✗ ([X_l Y_{l+1}, X_{l+1} Y_{l+2}] ≠ 0) | ✓ | ✗ | ✓ (empirical) |
+| Star (Y, X), Y on hub | ✓ (same Y at hub) | ✗ (all reductions collide on hub) | ✗ | ✓ (F80) |
+| Chain (X, Y) bond-summed | ✗ ([X_l Y_{l+1}, X_{l+1} Y_{l+2}] ≠ 0) | ✓ | ✗ | ✓ (F80) |
 
 **Cluster comparison at N=4 chain (X, Y) showing reduction failure:**
 - M(chain (X, Y)) clusters: {(2√5, 128), (2, 128)}
 - M(Z_1 + Z_2 + Z_3) clusters: {(6, 64), (2, 192)}
-- Same ‖M‖²_F = 3072 (F49), different cluster patterns.
+- Same ‖M‖²_F = 3072, different cluster patterns.
 
-**Mixed-letter chain bilinears** (different (P, Q) per bond) yield yet another cluster geography, distinct from both uniform-letter and 1-body-sum patterns. The full mixed-letter cluster geography is uncharted.
+**Mixed-letter chain bilinears** (a different (P, Q) on each bond) are read off the same line: the clusters are 2|a − b|, a an eigenvalue of H_Y and b of H_Z.
 
-The Lebensader reduction therefore closes the universality for the (R1)+(R2)-cases (which include single-bond, disjoint, and star-with-distinct-reductions) but not for cases where bonds non-commute (chain) or reductions collide (star with same hub-Pauli).
+The Lebensader reduction therefore closes the universality for the (R1)+(R2)-cases (which include single-bond, disjoint, and star-with-distinct-reductions) but not for cases where bonds non-commute (chain) or reductions collide (star (Y, X), its Y on the hub).
 
-**Update 2026-04-29: chain case CLOSED via F80.** The chain bond-summed Π²-odd 2-body universality is closed by a separate theorem F80, which gives explicit cluster values via a momentum-space sign-walk: cluster(N) = 2|c|·|Σ_{k=1}^{⌊N/2⌋} σ_k·ε(k)| with ε(k) = 2cos(πk/(N+1)) the open-chain free-fermion dispersion. F80's mechanism is JW reduction to a Majorana bilinear, whose single-particle spectrum is letter-independent across the 4 Π²-odd Pauli pairs. Verified through N=7. The "characteristic polynomial route" is realized via JW + Bogoliubov mode decomposition. See [PROOF_F80_BLOCH_SIGNWALK.md](PROOF_F80_BLOCH_SIGNWALK.md). The remaining open R1-violating cases are star-with-same-hub-Pauli and other non-chain non-commuting-bond topologies, where the corresponding graph-Bloch dispersion needs case-by-case analysis.
+**Update 2026-04-29: chain case CLOSED via F80.** The chain bond-summed Π²-odd 2-body universality is closed by a separate theorem F80, which gives explicit cluster values via a momentum-space sign-walk: cluster(N) = 2|c|·|Σ_{k=1}^{⌊N/2⌋} σ_k·ε(k)| with ε(k) = 2cos(πk/(N+1)) the open-chain free-fermion dispersion. F80 reduces the (X,Y) chain by Jordan-Wigner to a Majorana bilinear, and one turn, the same on every site, carries it onto the other three Π²-odd pairs. Verified through N=7. The "characteristic polynomial route" is realized via JW + Bogoliubov mode decomposition. See [PROOF_F80_BLOCH_SIGNWALK.md](PROOF_F80_BLOCH_SIGNWALK.md). On every other graph M is still −2i·(H⊗I) or +2i·(I⊗Hᵀ) when all words stand on one side, so its clusters are 2|λ| over the eigenvalues λ of H; F80 ("Reach beyond the chain") writes them out for the star with X on its hub, onto which the one turn above carries the other hub letters, and for the ring.
 
 ---
 
@@ -401,9 +400,9 @@ The Lebensader reduction therefore closes the universality for the (R1)+(R2)-cas
 | Theorem | Verification Path | Test Case |
 |---------|-------------------|-----------|
 | Master Lemma | `palindrome_residual` numerical check | Any H with Z-dephasing, ‖M(γ=1) − M(γ=2)‖ = 0 (after subtracting proper σ shifts) |
-| F78 (single-body, additive) | `svd_active_spectator.py` | chain/star/complete N=3-5, P ∈ {X,Y,Z}, all match additive prediction exactly |
+| F78 (single-body, additive) | `svd_active_spectator.py`, `svd_single_body_extension.py` | P = Y on chain/star/complete N=3-5; P ∈ {X,Y,Z} on the chain N=3, 4; all match additive prediction exactly |
 | F78 normality of M_l | `svd_single_body_extension.py` | M_l direct construction, normality check returns True |
 | F79 Π²-even block-diag | `svd_two_body_pi_squared_block.py` | YZ, YZ+ZY, Heisenberg: ‖M[V_+,V_-]‖ = 0 exactly |
-| F79 Π²-odd off-diag | `svd_two_body_pi_squared_block.py` | XY, XZ, XX+XY: ‖M[V_+,V_+]‖ = ‖M[V_-,V_-]‖ = 0 exactly |
-| F79 Π²-odd universality | `svd_two_body_structure.py` | XY ≡ XZ ≡ XX+XY ≡ XX+XZ at N=5 chain, identical SV-cluster spectra |
+| F79 Π²-odd off-diag | `svd_two_body_pi_squared_block.py`, pytest lock (XY) | XX+XY, XY: ‖M[V_+,V_+]‖ = ‖M[V_-,V_-]‖ = 0 exactly |
+| F79 Π²-odd universality | `pi2_odd_universality_data_sweep.py`, pytest lock | XY ≡ YX ≡ XZ ≡ ZX on chain, ring and star at N = 3 to 6, XY ≡ XZ ≡ XX+XY at N=4 chain, identical SV-cluster spectra |
 | Pytest locks | `simulations/framework/tests/diagnostics/test_f78_f79_m_structure.py` | `test_F78_single_body_M_additive_decomposition` (chain N=4 IY+YI clusters), `test_F79_two_body_pi_squared_block_decomposition` (block structure + universality) |

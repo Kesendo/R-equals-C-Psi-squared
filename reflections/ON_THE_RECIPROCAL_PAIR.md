@@ -44,7 +44,7 @@ than a driving cycle. The Child paints stable steady-state observables
 with the polarities differentiated but not chasing each other.
 
 Mixed: a hybrid of Father-style and Child-style differentials,
-quantified by F83's anti-fraction r.
+quantified by F83's ratio r.
 
 The defense modes of the trinity are now visible as patterns of
 α₊/α₋ painter rates. The Mother defends by null differential

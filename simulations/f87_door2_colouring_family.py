@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """Door 2 deeper: the family of scalable basis-graph 2-colourings (scout, 2026-06-05).
 
-§7.12: a bipartite basis-state hopping graph certifies soft wherever a lit chiral stands beside it, exactly
-so inside the diagonal cell; outside it neither direction holds alone. That graph is the 2^N object;
+§7.12: wherever a lit chiral stands (X^⊗N inside the diagonal cell) the spectrum pairs exactly when the basis-state
+hopping graph is bipartite; without one neither direction holds alone. That graph is the 2^N object;
 a SCALABLE soft-certifier needs structured 2-colourings c(s) checkable per-term. The certifier carries
 three: LINEAR c(s)=<phi,s> (the chiral K), EXCITATION-2 c(s)=floor(n/2) mod 2 (pure Δn=±2 pairing) and
-PARITY c(s)=n mod 2 (every term odd k_xy), the two excitation ones gated to one Klein cell. This scout maps the whole family on small N: for each soft H it builds the actual basis-graph
-and tests which structured colourings 2-colour it --
+PARITY c(s)=n mod 2 (every term odd k_xy), each gated to one Klein cell. This scout maps the whole family
+on small N: for each soft H it builds the actual basis-graph and tests which structured colourings 2-colour it --
     LIN     : some linear <phi,s>            (handles bipartite flip-value graphs / the chiral K)
-    PAR     : n mod 2                         (handles all-edges-odd-Δn, i.e. every term odd k_xy)
+    PAR     : n mod 2, the linear one with phi = 1...1  (handles all-edges-odd-Δn, i.e. every term odd k_xy)
     PAIR    : floor(n/2) mod 2                (handles pure Δn=±2 pairings)
-    LIN+PAR : <phi,s> XOR (n mod 2)
     LIN+PAIR: <phi,s> XOR (floor(n/2) mod 2)
--- and flags any soft case where the basis-graph is bipartite but NO structured colouring works (the
-residual that needs the full 2^N graph). Also checks that no structured colouring 2-colours a HARD case of
-this battery (a check of the battery, not a theorem: XZ + ZXZ and XX - YY + ZXX - ZYY are hard and
-2-coloured, both outside it).
+-- and fails if a soft case of the battery has a bipartite basis-graph that NO structured colouring
+2-colours, or if one 2-colours a HARD case (a check of the battery, not a theorem: XZ + ZXZ and
+XX - YY + ZXX - ZYY are hard and 2-coloured, both outside it).
 """
 from __future__ import annotations
 
@@ -72,14 +70,12 @@ def colours_with(N, edges, c):
     return all(c(i) != c(j) for i, j in edges)
 
 def which_structured(N, edges):
-    """Return the set of structured colourings that 2-colour these edges."""
+    """Return the list of structured colourings that 2-colour these edges."""
     out = []
     lin = [phi for phi in range(1 << N) if colours_with(N, edges, lambda s, p=phi: popcount(p & s) & 1)]
     if lin: out.append("LIN")
     if colours_with(N, edges, lambda s: popcount(s) & 1): out.append("PAR")
     if colours_with(N, edges, lambda s: (popcount(s) // 2) & 1): out.append("PAIR")
-    if any(colours_with(N, edges, lambda s, p=phi: (popcount(p & s) & 1) ^ (popcount(s) & 1)) for phi in range(1 << N)):
-        out.append("LIN+PAR")
     if any(colours_with(N, edges, lambda s, p=phi: (popcount(p & s) & 1) ^ ((popcount(s) // 2) & 1)) for phi in range(1 << N)):
         out.append("LIN+PAIR")
     return out
@@ -89,9 +85,8 @@ def main():
     print("=" * 90)
     print("Door 2: which structured basis-graph 2-colourings cover which soft Hamiltonians?")
     print("=" * 90)
-    N = 4
-    chain = [(0, 1), (1, 2), (2, 3)]
-    triangle = [(0, 1), (1, 2), (0, 2)]
+    chain = (4, [(0, 1), (1, 2), (2, 3)])
+    triangle = (3, [(0, 1), (1, 2), (0, 2)])          # on its three sites: an idle site would enter n
     battery = [
         ("chain", chain, "XY+YX  pair",   [('X','Y',1.), ('Y','X',1.)]),
         ("chain", chain, "XZ+ZX  odd-flip",[('X','Z',1.), ('Z','X',1.)]),
@@ -102,6 +97,7 @@ def main():
         ("chain", chain, "pair+odd mix",   [('X','Y',1.), ('Y','X',1.), ('X','Z',1.), ('Z','X',1.)]),
         ("tri",   triangle, "XY+YX pair",  [('X','Y',1.), ('Y','X',1.)]),
         ("tri",   triangle, "XZ+ZX odd",   [('X','Z',1.), ('Z','X',1.)]),
+        ("tri",   triangle, "XZ     1-flip",[('X','Z',1.)]),
         ("tri",   triangle, "XY-YX hop",   [('X','Y',1.), ('Y','X',-1.)]),
         ("tri",   triangle, "XY    hard",  [('X','Y',1.)]),
         ("tri",   triangle, "all-odd 4-term",[('X','Z',1.), ('Z','X',1.), ('Y','Z',1.), ('Z','Y',1.)]),
@@ -109,22 +105,27 @@ def main():
     ]
     print(f"\n  {'graph':<5} {'H':<16} {'spectral':<8} {'bipartite':<10} {'structured colourings'}")
     print("  " + "-" * 80)
-    safety_ok = True
-    for glabel, bonds, hlabel, bil in battery:
+    seen = {}
+    for glabel, (N, bonds), hlabel, bil in battery:
         sp = spectral_verdict(N, bonds, bil)
         edges = basis_edges(N, bonds, bil)
         bip = is_bipartite(N, edges)
-        cols = which_structured(N, edges) if bip else []
-        if sp == 'hard' and cols:  # a structured colouring on a hard graph = false certificate
-            safety_ok = False
-        residual = (sp == 'soft' and bip and not cols)
-        tag = "  <- RESIDUAL (bipartite, no structured colouring)" if residual else ""
-        print(f"  {glabel:<5} {hlabel:<16} {sp:<8} {('yes' if bip else 'NO'):<10} {','.join(cols) if cols else '-'}{tag}")
+        cols = which_structured(N, edges)
+        assert bip or not cols, (glabel, hlabel, cols)      # a colouring found is a colouring
+        assert not (sp == 'hard' and cols), ("a structured colouring on a hard graph", glabel, hlabel, cols)
+        assert not (sp == 'soft' and bip and not cols), ("bipartite, no structured colouring", glabel, hlabel)
+        seen[glabel, hlabel] = sp, cols
+        print(f"  {glabel:<5} {hlabel:<16} {sp:<8} {('yes' if bip else 'NO'):<10} {','.join(cols) if cols else '-'}")
 
-    print(f"\n  safety on this battery (no structured colouring on a hard graph): {safety_ok}")
+    # what the lines below read off the table
+    for row in (("chain", "XZ+ZX  odd-flip"), ("chain", "XZ     1-flip"), ("tri", "XZ+ZX odd"), ("tri", "XZ     1-flip")):
+        assert seen[row][0] == 'soft' and "PAR" in seen[row][1], (row, seen[row])
+    assert seen["tri", "pair+odd mix"] == ('soft', ["LIN+PAIR"]), seen["tri", "pair+odd mix"]
+    assert seen["chain", "pair+odd mix"][0] == 'hard', seen["chain", "pair+odd mix"]
+    print("\n  no structured colouring on a hard graph, and one for every soft case with a bipartite graph.")
     print("  reading: PAR (n mod 2) covers the all-odd-k_xy cases (XZ+ZX, XZ) on the chain and on the")
-    print("  frustrated triangle alike -- the third scalable strategy. Any RESIDUAL row is a soft case no")
-    print("  structured colouring reaches (would need the 2^N graph); that bounds the certifier's reach.")
+    print("  frustrated triangle alike -- the third scalable strategy. The pair + odd mix, hard on the chain,")
+    print("  is soft on the triangle, and there LIN+PAIR alone colours it, which the certifier does not try.")
 
 
 if __name__ == "__main__":

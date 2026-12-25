@@ -112,19 +112,24 @@ public class PalindromeDecideAtNTests
     [Fact]
     public void Every_Soft_Certificate_Holds_On_The_Graph()
     {
-        int certified = 0;
+        // Every set of the nine two-letter words, 511 of them, at two lengths.
+        var strategies = new HashSet<PalindromeSoftCertifier.SoftStrategy>();
         var templates = TwoBody().ToList();
         foreach (int n in new[] { 3, 5 })
-            for (int i = 0; i < templates.Count; i++)
-                for (int j = i + 1; j < templates.Count; j++)
-                {
-                    var terms = new[] { templates[i], templates[j] };
-                    if (!PalindromeSoftCertifier.Certify(terms, n).Certified) continue;
-                    certified++;
-                    Assert.True(PalindromeSoftCertifier.ComplementConnectionAtN(terms, n).Palindrome,
-                        $"{templates[i].Label}+{templates[j].Label} at N = {n}: certified soft, broken on the graph");
-                }
-        Assert.True(certified > 10, $"certified {certified}");
+            for (int set = 1; set < 1 << templates.Count; set++)
+            {
+                var terms = templates.Where((_, i) => (set >> i & 1) == 1).ToList();
+                var certificate = PalindromeSoftCertifier.Certify(terms, n);
+                if (!certificate.Certified) continue;
+                strategies.Add(certificate.Strategy);
+                Assert.True(PalindromeSoftCertifier.ComplementConnectionAtN(terms, n).Palindrome,
+                    $"{string.Join("+", terms.Select(t => t.Label))} at N = {n}: certified soft, broken on the graph");
+            }
+        Assert.Superset(new HashSet<PalindromeSoftCertifier.SoftStrategy>
+        {
+            PalindromeSoftCertifier.SoftStrategy.ExcitationPairing, PalindromeSoftCertifier.SoftStrategy.ExcitationParity,
+            PalindromeSoftCertifier.SoftStrategy.SiteSwapSymmetry, PalindromeSoftCertifier.SoftStrategy.Routing,
+        }, strategies);
     }
 
     // Past the Liouvillian: the XY chain at N = 14 under Z has the popcount shells at both ends, N + 1 each.

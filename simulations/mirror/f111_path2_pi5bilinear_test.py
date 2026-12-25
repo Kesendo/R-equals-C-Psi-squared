@@ -25,10 +25,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-RESULTS_DIR = (
-    r"D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared"
-    r"\simulations\results"
-)
+RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 OUT_LOG = os.path.join(RESULTS_DIR, "f111_path2_pi5bilinear_test.txt")
 f_log = open(OUT_LOG, "w", buffering=1)

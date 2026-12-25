@@ -3,9 +3,9 @@ using RCPsiSquared.Core.Pauli;
 
 namespace RCPsiSquared.Diagnostics.F80;
 
-/// <summary>F80 structural-identity prediction of M's spectrum for chain Π²-odd 2-body H.
+/// <summary>F80 structural-identity prediction of M's spectrum for Π²-odd 2-body H on the system's bonds.
 ///
-/// Theorem F80 (verified bit-exact at N=3..7, see PROOF_F80_BLOCH_SIGNWALK.md):
+/// Theorem F80 (PROOF_F80_BLOCH_SIGNWALK.md):
 /// <code>
 ///   Spec(M)_{nontrivial} = { ±2i · λ : λ ∈ Spec(H_non-truly) }
 ///   mult_M(±2i·λ) = mult_H_non-truly(λ) · 2^N
@@ -13,13 +13,14 @@ namespace RCPsiSquared.Diagnostics.F80;
 ///
 /// <para>The remaining bilinears must all be Π²-odd 2-body: P, Q ∈ {X, Y, Z} with
 /// bit_b(P) + bit_b(Q) ≡ 1 mod 2, i.e. one of (X,Y), (X,Z), (Y,X), (Z,X). Π²-even
-/// non-truly bilinears (Y,Z and Z,Y) are richer and are NOT in F80's verified scope.
+/// non-truly bilinears (Y,Z and Z,Y) stand on both sides of ρ, where M's spectrum is 2i times
+/// differences of energies, and are rejected here.
 /// The remaining bilinears must also share one Step-5 sign s: s = +1 for (X,Y) and (Y,X),
-/// s = −1 for (X,Z) and (Z,X). A sum mixing the two signs has M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R,
-/// with H_L the s = +1 bonds and H_R the s = −1 bonds, whose spectrum is in general not
+/// s = −1 for (X,Z) and (Z,X). A sum mixing the two signs has M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z,
+/// with H_Y the s = +1 bonds and H_Z the s = −1 bonds, whose spectrum is in general not
 /// 2i·Spec(H); such a sum is outside the proven scope and is rejected, also where it happens to
-/// match (two commuting terms at N=2). The predictor is scoped to the open chain, where F80's
-/// sign walk is proven, so a non-chain <c>ChainSystem.Topology</c> is rejected.</para>
+/// match (two commuting terms at N=2). The identity holds on every bond graph (the proof, "Reach
+/// beyond the chain").</para>
 ///
 /// <para>See docs/ANALYTICAL_FORMULAS.md F80 entry.</para>
 /// </summary>
@@ -30,10 +31,6 @@ public static class BlochSignWalk
     public static IReadOnlyDictionary<double, int> PredictMSpectrumImaginaryParts(
         ChainSystem chain, IReadOnlyList<PauliPairBondTerm> terms)
     {
-        if (chain.Topology != TopologyKind.Chain)
-            throw new ArgumentException(
-                $"chain topology is {chain.Topology}; this predictor is scoped to the open chain (TopologyKind.Chain), where F80's sign walk is proven");
-
         var nonTruly = new List<PauliPairBondTerm>();
         foreach (var t in terms)
         {
@@ -43,7 +40,7 @@ public static class BlochSignWalk
                     $"term ({t.LetterA},{t.LetterB}) carries an identity leg; F80's sign-walk is stated for the identity-free Π²-odd pairs (XY, XZ, YX, ZX)");
             if (t.Pi2Parity != 1)
                 throw new ArgumentException(
-                    $"term ({t.LetterA},{t.LetterB}) is Π²-even non-truly; F80 covers Π²-odd only");
+                    $"term ({t.LetterA},{t.LetterB}) is Π²-even non-truly and stands on both sides of ρ; this predictor covers Π²-odd only");
             nonTruly.Add(t);
         }
 
@@ -54,7 +51,7 @@ public static class BlochSignWalk
             throw new ArgumentException(
                 "the Π²-odd terms mix the Step-5 signs s = +1 ((X,Y), (Y,X)) and s = −1 ((X,Z), (Z,X)); " +
                 "F80's identity Spec(M) = 2i·Spec(H) is proven for a same-sign sum, a mixed sum has " +
-                "M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R with H_L the s = +1 bonds and H_R the s = −1 bonds " +
+                "M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z with H_Y the s = +1 bonds and H_Z the s = −1 bonds " +
                 "(PROOF_F80_BLOCH_SIGNWALK), whose spectrum is in general not 2i·Spec(H), and is " +
                 "outside the scope predicted here");
 

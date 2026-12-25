@@ -10,8 +10,8 @@ each landing cleanly on its class.
 
 Four corollaries this script also confirms:
   1. The PalindromeSoftCertifier's certified 2-body site-swap cases (XX+XY+YX to N=6, YY+XY+YX to
-     N=5) stay soft at machine precision (pairErr ~1e-13; N-k = 4 at N=6). The shipped certifier is sound past the
-     N=5 it was verified to.
+     N=5) stay soft at machine precision (pairErr ~1e-13; N-k = 4 at N=6), as they must: one turn about Z on
+     every site makes each a sum of XX and YY, which the mirror pairs at every N.
   2. XZX+XZY+YZX is stably soft at N=4,5,6 for a proven reason: the period-4 golden router under
      the window-summed condition. No per-term router in the bounded candidate set reaches it, which
      makes it the HARDER of the stable cases, not the canonical one.

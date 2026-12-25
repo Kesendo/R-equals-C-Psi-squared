@@ -1,20 +1,21 @@
 # Bipartite-Chirality of the F87 Diagonal Cell (k=3 and k=4)
 
 **Status:** The criterion *soft ⟺ H's hopping graph is bipartite in the dephasing basis* is
-verified bit-exact at k=3 (N=3 and N=4 for all three dephase letters, N=5 for Z) and at k=4
-(N=4, all three letters), with 0 mismatches throughout; over the k=3 diagonal cell the criterion
-is also swept through N=8. The direction **bipartite ⟹ soft is derived**
-(the chiral K, modulo the F80 one-sidedness M = −2i(H⊗I), itself bit-exact). The converse
-splits by support: **at full support (k=N) it closes** , a Mixed+Mixed pair has only two flip
-generators, so it is always bipartite, hence soft (modulo M), which settles F111's blocked
-"Mixed+Mixed = soft" , and the **windowed regime (k<N)** closes as well: the windowed converse
-non-bipartite ⟹ hard is a theorem with no residual, typed `WindowedConverseAllGammaClaim` (Tier1Derived),
-through the first-order reduction (the degenerate D̂-block set-asymmetry, c=0 ⟺ bipartite, bit-exact) and the
-Phase-B two-reflection / Pascal-Gram positivity at the first nonvanishing odd moment (F117); see the typed
-split in the body below and [the F103 proof §7.3](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md).
+verified bit-exact, for all three dephase letters, at k=3 (N=3, 4, 5) and at k=4
+(N=4), with 0 mismatches throughout; over the k=3 diagonal cell the criterion
+is also swept through N=8. Both directions are derived:
+**bipartite ⟹ soft** by Π followed by the chiral K, and **non-bipartite ⟹ hard**, at every N and k and
+any strictly positive rates, by a count of the two ends of the spectrum
+([the F103 proof §7.3](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)). This page reads the
+criterion on the letters. At full support (k=N) a Mixed+Mixed pair has only two flip generators, so it is
+always bipartite, hence soft, which settles F111's blocked "Mixed+Mixed = soft". In the windowed regime
+(k<N) an odd cycle can close, and there the converse has a second proof with no residual, typed
+`WindowedConverseAllGammaClaim` (Tier1Derived): the first-order reduction (the degenerate D̂-block
+set-asymmetry, c=0 ⟺ bipartite, bit-exact) and the Phase-B two-reflection / Pascal-Gram positivity at the
+first nonvanishing odd moment (F117); see the typed split in the body below.
 **Date:** 2026-05-30
 **Regenerate:**
-- [`simulations/f87_42_8_bipartite_fullcell.py`](../../simulations/f87_42_8_bipartite_fullcell.py) `[N] [letters]` , k=3 criterion over the whole diagonal cell (default N=4, all letters; pass `5 Z` for the N=5 Z check)
+- [`simulations/f87_42_8_bipartite_fullcell.py`](../../simulations/f87_42_8_bipartite_fullcell.py) `[N] [letters]` , k=3 criterion over the whole diagonal cell (default N=4, all letters; pass `5` for N=5)
 - [`simulations/f87_k4_bipartite_bridge.py`](../../simulations/f87_k4_bipartite_bridge.py) , k=4 criterion + the F111 template cross-check (N=4)
 - [`simulations/f87_bipartite_chiral_witness.py`](../../simulations/f87_bipartite_chiral_witness.py) , the three derivation links and the optimal λ↔−λ−2σ pairing residual
 - [`simulations/f87_flip_generators.py`](../../simulations/f87_flip_generators.py) , the flip-generator count |S|, full support (|S|≤2) vs windows (|S|≥3), and the GF(2) φ⟺bipartite check
@@ -30,8 +31,8 @@ F87 sorts a Pauli pair under single-letter dephasing into truly / soft / hard by
 Liouvillian spectrum pairs each λ with −λ−2σ. Inside the *diagonal Klein cell* (the cell whose
 Klein index matches the dephase letter: Z → (0,1), X → (1,0), Y → (1,1)), PROOF_F103 §7 found a
 classical reading of soft vs hard. Read H in the dephasing letter's eigenbasis, where it becomes
-a real hopping matrix; let G_H be its graph (basis states as nodes, nonzero off-diagonal entries
-as edges). The pair is soft exactly when G_H is **bipartite**, i.e. when H admits a chiral
+a hopping matrix; let G_H be its graph (basis states as nodes, nonzero entries
+as edges, a nonzero diagonal entry a loop). The pair is soft exactly when G_H is **bipartite**, i.e. when H admits a chiral
 sublattice K (diagonal in that basis, KHK = −H), the same K = diag((−1)^sublattice) of AZ class
 BDI that [ChiralKClaim](../../compute/RCPsiSquared.Core/Symmetry/ChiralKClaim.cs) carries.
 
@@ -49,7 +50,8 @@ For each dephase letter, enumerate the diagonal cell's k-body Pauli templates, f
 y-parity-homogeneous unordered pairs (the F87 dissipator-resonance window), and for each pair:
 
 - compute the **actual** class with the canonical classifier (`PauliPairTrichotomy.Classify` in
-  C#, `classify_pauli_pair` in the Python framework, both the same greedy λ↔−λ−2σ pairing);
+  C#, `classify_pauli_pair` in the Python framework; both pair λ ↔ −λ−2σ, C# greedily, Python by
+  the best one-to-one matching);
 - independently compute the **predicted** class from the bipartite criterion: build H via the
   sliding-window k-body builder, rotate into the dephase-letter eigenbasis (Hadamard for X, the
   Y→Z rotation for Y, identity for Z), and 2-colour G_H (a zero diagonal plus no odd cycle).
@@ -66,6 +68,8 @@ N=4   Z-deph:  hard=50  soft=26   mismatches(soft⟺bipartite)=0
 N=4   X-deph:  hard=50  soft=26   mismatches=0
 N=4   Y-deph:  hard=50  soft=26   mismatches=0
 N=5   Z-deph:  hard=50  soft=26   mismatches=0
+N=5   X-deph:  hard=50  soft=26   mismatches=0
+N=5   Y-deph:  hard=50  soft=26   mismatches=0
 ```
 
 The pair set is alphabet-only, and the criterion holds bit-exact at both N. The cell counts hold
@@ -90,24 +94,27 @@ a pure-D template, and the 0 mismatch says soft ⟺ bipartite here too.
 ### The derivation links (witness, N=4, Z-deph)
 
 ```
-SOFT  XXZ+ZXX :  M=-2i(H⊗I) True | KHK=-H True | (K⊗I)(-i{H,.}-D)(K⊗I)=-L True
-                 marginals: Re-about-(-σ) 3.9e-15,  Im-about-0 1.7e-14
-                 optimal |λ↔-λ-2σ| residual = 2.7e-14   (paired)
-HARD  XXZ+XZX :  M=-2i(H⊗I) True | chiral K does NOT exist (odd cycle)
-                 marginals: Re 5.5e-2,  Im 3.4e-14        optimal residual = 1.6e-1
-HARD  ZZZ+XXZ :  M=-2i(H⊗I) True | chiral K does NOT exist (template lifts diagonal)
-                 marginals: Re 8.0e-2,  Im 4.8e-14        optimal residual = 1.0e-1
+SOFT  XXZ+ZXX :  M=+2i(I⊗Hᵀ) True | KHK=-H True | I⊗K takes ΠLΠ⁻¹+2σ to -L True
+                 marginals: Re-about-(-σ) 3.2e-15,  Im-about-0 1.8e-14
+                 optimal |λ↔-λ-2σ| residual = 2.0e-14   (paired)
+SOFT  XYI+YXI :  M=-2i(H⊗I) True | KHK=-H True | K⊗I takes ΠLΠ⁻¹+2σ to -L True
+                 marginals: Re 2.7e-15,  Im 1.3e-14        optimal residual = 2.5e-14   (paired)
+HARD  XXZ+XZX :  M=+2i(I⊗Hᵀ) True | chiral K does NOT exist (odd cycle)
+                 marginals: Re 5.5e-2,  Im 7.4e-14        optimal residual = 1.0e-1
+HARD  ZZZ+XXZ :  M=+2i(I⊗Hᵀ) True | chiral K does NOT exist (template lifts diagonal)
+                 marginals: Re 8.0e-2,  Im 3.7e-14        optimal residual = 1.0e-1
 ```
 
 The frequency marginal {Im λ} stays mirror-symmetric even when hard (Lindbladian spectrum is
-conjugation-closed); the decay marginal {Re λ} is what breaks. The break is genuine: the best
-possible pairing leaves a residual of order 10⁻¹, not a near-miss.
+conjugation-closed); in these two hard pairs the decay marginal {Re λ} breaks. Not every hard pair
+shows it there: what always breaks is the count at the two ends, 0 being an eigenvalue more often than
+−2σ. The break is genuine: the best possible pairing leaves a residual of order 10⁻¹, not a near-miss.
 
 ### Why no odd cycle at full support: the flip-generator count
 
 In the dephasing basis each Pauli term acts as a single bit-flip mask (its off-diagonal X/Y
-positions), so H's hopping graph is the Cayley graph of the distinct edge masks S = {a⊕b}, and it
-is bipartite iff a **linear** φ over 𝔽₂ sends every mask to 1 (that φ *is* the chiral K). At full
+positions), so H's hopping graph lies in the Cayley graph of the distinct edge masks S = {a⊕b}, and it
+is bipartite when a **linear** φ over 𝔽₂ sends every mask to 1 (that φ *is* the chiral K). At full
 support (k=N) each term places once, so a Mixed+Mixed pair has only **|S| ≤ 2** masks, and two
 nonzero 𝔽₂ vectors always admit such a φ. Measured
 ([`f87_flip_generators.py`](../../simulations/f87_flip_generators.py)):
@@ -130,15 +137,15 @@ cycles.
 mismatches, k=3 and k=4, all three dephase letters. The mechanism PROOF_F103 §7 derived is not a
 k=3 accident.
 
-**2. At k=4 only one of the two k=3 obstructions fires.** At k=3, hardness has two sources: a
+**2. At full support only one of the two obstructions fires.** At k=3, hardness has two sources: a
 pure-D template lifting the diagonal (rule a), or an odd hopping cycle from opposite
-position-parity (rule b). At k=4 (full support, k=N), `hard-without-template=0` says only the
-diagonal-lift survives, there are no odd-cycle hard pairs. So at k=4 the bipartite criterion
+position-parity (rule b). At full support (k=N, read at k=4), `hard-without-template=0` says only the
+diagonal-lift survives, there are no odd-cycle hard pairs. So there the bipartite criterion
 reduces to *non-bipartite ⟺ has a template*, which is exactly F111's rule, now with a mechanism:
 the template is diagonal, it lifts H's diagonal, and a diagonal entry cannot sign-flip under a
 diagonal K.
 
-**3. F111's blocked converse closes at full support (modulo M).** "Mixed+Mixed = soft" decomposes
+**3. F111's blocked converse closes at full support.** "Mixed+Mixed = soft" decomposes
 into three links:
 
 - **(i) Mixed+Mixed ⟹ zero diagonal.** Derived: a non-template term has at least one off-diagonal
@@ -147,18 +154,18 @@ into three links:
   above: k=N gives |S| ≤ 2 masks, and two nonzero 𝔽₂ vectors always admit the linear φ. (Genuinely
   full-support-specific: at k=3 *with windows* (N=4) it is false , XXZ+XZX is zero-diagonal with a
   3-cycle, hard.)
-- **(iii) bipartite ⟹ soft.** Derived (the chiral K), modulo the F80 one-sidedness M = −2i(H⊗I),
-  bit-exact.
+- **(iii) bipartite ⟹ soft.** Derived (Π followed by the chiral K).
 
 F111's cell is k = N = 4, full support, so all three links hold: **"Mixed+Mixed = soft" is derived
-there, modulo M** , the converse that stalled F111 across three derivation paths, now closed, with
-the chiral K exhibited constructively as the separating functional φ. The *windowed* converse
+there** , the converse that stalled F111 across three derivation paths, now closed, with
+the chiral K exhibited constructively as the separating functional φ. On the letters, the *windowed* converse
 (k < N), where a third mask can close an odd cycle, needs a different argument, the one below.
 
 ## The windowed converse as a first-order perturbation (the clock's tick)
 
-The windowed converse (non-bipartite ⟹ hard) resisted a direct proof , ruling out every operator
-that could pair the spectrum. The clock reframes it. A mode winds as e^(λt) = e^(−αt)·e^(iωt), and
+That a non-bipartite pair is hard follows from the count at the two ends of the spectrum
+([the F103 proof §7.3](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)). The clock shows how the
+break grows. A mode winds as e^(λt) = e^(−αt)·e^(iωt), and
 the tick is γ. At **γ = 0** (the Takt stopped) L = −i[H,·] is purely imaginary, hence symmetric
 about 0 = −σ: **soft**. So the break is tick-driven, and it is **first order**: the pairing
 residual is γ-linear, residual = c·γ as γ → 0 (e.g. the soft pair stays at machine zero for all γ;
@@ -175,11 +182,11 @@ near-degenerate spectra; that instability, not the physics, produced the earlier
 ```
 SOFT  XXZ+ZXX:  c(degenerate 1st order) = 0.0000 = c(measured)   ✓
 FLUX  IXY+XIY:  c = 0.1191 = 0.1191   ✓
-REAL  XXZ+XZX:  c = 0.2559 = 0.2559   ✓     (μ-vs-L mismatch ~10⁻⁴/γ, so the shifts are exact)
+REAL  XXZ+XZX:  c = 0.2559 = 0.2559   ✓     (μ-vs-L mismatch / γ ≤ 0.0024 on all three)
 ```
 
 So the converse is a validated first-order statement: **c = the set-asymmetry of the degenerate
-first-order D̂-block spectrum about −σ, and c = 0 ⟺ bipartite.**
+first-order D̂-block spectrum about −N, and c = 0 ⟺ bipartite.**
 ([`f87_first_order_degenerate.py`](../../simulations/f87_first_order_degenerate.py),
 [`f87_break_gamma_scaling.py`](../../simulations/f87_break_gamma_scaling.py).)
 
@@ -187,28 +194,29 @@ first-order D̂-block spectrum about −σ, and c = 0 ⟺ bipartite.**
 D̂|i⟩⟨j| = −2·Hamming(i⊕j)·|i⟩⟨j| (the Absorption Theorem), which made a moment proof tempting:
 soft ⟺ Tr((L+σ)^{odd}) = 0. But for the genuine-cycle pairs the scout tested, the first-order odd moments **vanish for soft and hard alike**
 (Tr((L+σ)³) = Tr((L+σ)⁵) = 0 to first order, verified for both;
-[`f87_moment_condition.py`](../../simulations/f87_moment_condition.py); a lifted diagonal is different,
-it breaks already at first order, p₃ = 9216·γ for IIZ+IZI). For cycles the low moments do not see the
+[`f87_moment_condition.py`](../../simulations/f87_moment_condition.py); a lifted single-site Z is different,
+it breaks already at first order, p₃ = 9216·γ for IIZ+IZI at N = 4). For cycles the low moments do not see the
 break; it is *moment-invisible at low order*. The hardness is a **set-pairing asymmetry** (the optimal-transport
-distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At low order this read as the moment route being dead, forcing a set-level (combinatorial) statement about the degenerate D̂-block spectrum. But it is only blind at low order: Phase B (below) shows the first NONVANISHING odd moment, at m\* = 2ℓ + deg, is a positive monomial, so the moment route closes the converse after all, built on that same combinatorial structure. That set-level statement is independently derived in PROOF_F103 §7.5 (2026-06-04): the odd cycle obstructs the chiral functional that would supply the gain channel's reflection-floor mode; the first-order reduction it rested on is itself closed in §7.6 (degenerate PT + analyticity), so the converse is fully derived modulo standard perturbation theory.
+distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At low order this read as the moment route being dead, forcing a set-level (combinatorial) statement about the degenerate D̂-block spectrum. But it is only blind at low order: Phase B (below) shows the first NONVANISHING odd moment, at m\* = 2ℓ + deg, is a polynomial in γ with no negative coefficient, so the moment route closes the converse after all, built on that same combinatorial structure. That set-level statement is independently derived in PROOF_F103 §7.5 (2026-06-04): the odd cycle obstructs the chiral functional that would supply the gain channel's reflection-floor mode; the first-order reduction it rested on is itself closed in §7.6 (degenerate PT + analyticity), so the converse is fully derived modulo standard perturbation theory.
 
 ## Honest status
 
-- **Derived:** bipartite ⟹ soft (modulo M = −2i(H⊗I), verified bit-exact); and, at full support
-  (k=N), Mixed+Mixed ⟹ bipartite (the |S| ≤ 2 flip-generator / linear-φ argument). Together these
-  close F111's "Mixed+Mixed = soft" modulo M.
-- **Derived modulo the first-order premise (2026-06-04, PROOF_F103 §7.5):** the windowed converse
-  non-bipartite ⟹ hard. The ω=0 first-order block is the gain channel Σ_l Z_l(·)Z_l restricted to
-  H's commutant; its +N population-Perron mode is always present (Σ_l Z_l² = N·I), and soft ⟺ the
+- **Derived:** bipartite ⟹ soft; non-bipartite ⟹ hard, on the whole cell, by the count of the two
+  ends (PROOF_F103 §7.3); and, at full support
+  (k=N), Mixed+Mixed ⟹ bipartite (the |S| ≤ 2 flip-generator / linear-φ argument), which with the first
+  closes F111's "Mixed+Mixed = soft".
+- **On the letters, derived modulo the first-order premise (2026-06-04, PROOF_F103 §7.5):** the windowed
+  converse non-bipartite ⟹ hard. The ω=0 first-order block is the gain channel Σ_l Z_l(·)Z_l restricted to
+  H's commutant; its +N population-Perron mode is always present (Σ_l Z_l² = N·I), and for two Mixed templates soft ⟺ the
   −N reflection-floor is also attained ⟺ an anti-diagonal commutant element A = FK exists (F = X^⊗N,
-  using FHF = −H) ⟺ bipartite ⟺ no K3 triangle. ω=0 is decisive (the +N mode pairs only at ω=0).
+  using FHF = −H) ⟺ bipartite ⟺ no odd relation among the masks (at k=3, no K3 triangle). ω=0 is decisive (the +N mode pairs only at ω=0).
   Separately the operator-search is dissolved: any palindromizer forces spec(L) = spec(−L−2σ), so no
-  non-chiral similarity escapes (verified 236 pairs, N=4 all letters + N=5 Z). The low-order moment route stays
+  non-chiral similarity escapes (verified on 168 pairs, N=4 all letters + N=5 Z). The low-order moment route stays
   ruled out (Phase B, below, closes the converse at the first nonvanishing moment). The first-order reduction is itself closed
   (§7.6, 2026-06-04): L₀ = −i[H,·] is normal so degenerate PT is exact (O(γ) shifts = M_ω eigenvalues to
-  1e-9, N=4/5), and analyticity (char-poly coefficients polynomial in γ) turns the nonzero first-order
+  3e-9 on three pairs at N=4), and analyticity (char-poly coefficients polynomial in γ) turns the nonzero first-order
   break into a break for all but finitely many γ, so non-bipartite ⟹ hard at the generic physical γ.
-  Adversarially stress-tested (5 holes ruled out, N=4/5). So the converse is fully derived modulo
+  Adversarially stress-tested (5 holes ruled out at N=4, and at the one rate γ₀ = 0.05 at N=5). So the converse is fully derived modulo
   standard perturbation theory.
 - **Typed split (2026-06-08):** the genericity result (non-bipartite ⟹ hard for all but finitely many
   γ) is Derived, carried by F87DiagonalCellBipartiteWitnessSet; the remaining all-γ closure including the
@@ -219,7 +227,7 @@ distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At lo
   [the windowed monomial converse proof](../../docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md)):** recentre
   the Liouvillian as M = A + γQ; two involutions 𝓕 = F⊗F and R = I⊗F force every surviving odd power-sum word
   to have #A_L, #A_R, #Q all odd, giving the threshold #A ≥ 2ℓ (ℓ the unsigned odd-girth) and a second,
-  independent re-proof of bipartite ⟹ soft (no odd word survives). The first nonvanishing odd power-sum closes
+  independent re-proof of bipartite ⟹ soft (no odd word survives). At k = 3, for two strings of equal Y parity, the first nonvanishing odd power-sum closes
   to a **positive monomial** c·γ^deg (c > 0, deg ∈ {1, 3}), which has no positive real root, so non-bipartite is
   **hard at every operating point γ > 0**, upgrading "all but finitely many γ" to "all γ > 0". This spine (the
   sign table, the threshold, the soft re-proof, the deg-1 positivity closed form P_{3,1} = 6·4^N·Σ_l c_l²
@@ -231,10 +239,10 @@ distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At lo
 - **The girth ladder (2026-06-10): R-deg retired, one residual remains.** The supertrace factorization
   through the moments t_j = Tr(Z_l H^j) put the deg-1 class in closed form at every m
   (P_{2ℓ+1,1} = (2ℓ+1)·C(2ℓ,ℓ)·Σ_l t_ℓ², a sum of squares), and the k = 4 cell census refined both
-  residuals at once: R-deg's "cycles always lift to deg 3" is a k = 3 truth (20 of the 192 hard k=4
-  pure-cycle pairs fire deg 1 at m\* = 2ℓ+1 with the sum-of-squares coefficient, hard at every γ outright,
-  IXXZ+XIXZ first), and R-sign's "P_{2ℓ+3,3} > 0" is also k = 3-scoped (the γ³ rung can be silent:
-  IIXY+ZXZY fires at γ⁵, p₁₁ = 86507520·γ⁵, positive). The law becomes m\* = 2ℓ + deg with deg odd, and
+  residuals at once: R-deg's "cycles always lift to deg 3" is a truth of the k = 3 pairs of equal Y parity (at N = 5, 20 of the 192
+  hard k=4 pure-cycle pairs of equal Y parity fire deg 1 at m\* = 2ℓ+1 with the sum-of-squares coefficient, hard at every γ outright,
+  IXXZ+XIXZ first), and R-sign's "P_{2ℓ+3,3} > 0" is scoped the same way (the γ³ rung can be silent:
+  IIXY+ZXZY at N = 5 fires at γ⁵, p₁₁ = 86507520·γ⁵, positive). The law becomes m\* = 2ℓ + deg with deg odd, and
   the one remaining residual is R-sign in ladder form: the first surviving class is single and positive.
   See [the windowed monomial converse proof](../../docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md)
   §4-§5 and the battery [`simulations/f87_girth_dichotomy.py`](../../simulations/f87_girth_dichotomy.py).
@@ -248,9 +256,9 @@ distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At lo
   d-leg moments (l, α, k here are d-tuples, one entry per leg, written without an arrow). At least one class is positive, so p_{m\*}(γ) > 0 for every γ > 0: hard at one γ is
   hard at **all** γ. The ladder law m\* = 2ℓ + deg thus holds with all classes non-negative, no residual;
   singleness (monomiality) is itself derived for deg ≤ 3 by a selection rule (d ≡ m\* − 2 mod 4,
-  d ≤ m\* − 2ℓ), while from deg = 5 two classes may coexist and positivity alone carries (the γ⁵ witness
-  IIXY+ZXZY is single only because its t₅ = 0 too). Verified exactly: d = 1 (IXXZ+XIXZ, 573440),
-  d = 3 (K3 2064384, flux 589824, multi-Z 61440), d = 5 (IIXY+ZXZY, 86507520), plus the cascade forced
+  d ≤ m\* − 2ℓ), while from deg = 5 on two classes can stand side by side (γ³ and γ⁷ for
+  XXZZIZ+YZIIYI at N = 11) and positivity alone carries. Verified exactly: d = 1 (IXXZ+XIXZ at N = 5, 573440),
+  d = 3 (at N = 4 K3 2064384, flux 589824, multi-Z 61440), d = 5 (IIXY+ZXZY at N = 5, 86507520), plus the cascade forced
   zeros. The windowed converse is now a theorem with **no residual**: `WindowedConverseAllGammaClaim`
   is Tier1Derived, and F110/F111 promote to Tier1Derived. See
   [the windowed monomial converse proof](../../docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md) §5
@@ -260,13 +268,13 @@ distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At lo
   the complex-H flux pair (odd #Y, X…Y bond, Gaussian-integer H) as a genuine all-γ exception, on the grounds
   that its signed third moment cancels, (H³)_{ii} = 0. That cancellation is real but irrelevant, and the
   earlier read mis-handled the imaginary part of H. The two-reflection argument is governed by
-  *unsigned* index-trajectory existence: Q is diagonal, so a trace's support is the unsigned three-walk count
-  (|H|³)_{ii} = 6 > 0, which is immune to the signed XX+YY cancellation. The flux pairs therefore obey the
-  identical monomial law (the IXY+XIY flux pair has p_9 = 589824·γ³, pure γ³, hard ∀γ > 0), with no
-  exception. The sign table is checked bit-exact on this complex-H pair, so the converse covers flux pairs the
-  chiral-K route never had to face.
-- **Coverage:** the windowed k=4 cell is now census-complete at N=5 (1056 pairs, the girth-ladder battery
-  above); k=5 stays untested. The windowed converse is a theorem with no residual (R-deg retired and
+  *unsigned* index-trajectory existence: Q is diagonal, so the threshold reads the unsigned three-walk count
+  (|H|³)_{ii} = 6 > 0 at N = 4, which a cancellation between walks does not touch, and the positivity at the first odd
+  moment holds for the flux pairs as for every other (IXY+XIY at N = 4 has p_9 = 589824·γ³, hard ∀γ > 0). The sign
+  table is checked bit-exact on this complex-H pair.
+- **Coverage:** at N=5 every pair of equal Y parity in the windowed k=4 cell stands on its branch of the ladder (1056 pairs, the
+  battery above), with the moments themselves run for the 20 deg-1 cycles and for samples of the rest; at k=5
+  no moments have been run. The windowed converse is a theorem with no residual (R-deg retired and
   R-sign resolved via Pascal-Gram positivity F117, both 2026-06-10); full support is settled.
 
 ## Links
@@ -274,5 +282,5 @@ distance between Spec(L) and Spec(−L−2σ)), finer than any low moment. At lo
 - Criterion and proof: [the F103 proof §7](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)
 - k=4 rule it unifies with: [the F111 proof](../../docs/proofs/PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md)
 - The chiral symmetry behind it: [ChiralKClaim](../../compute/RCPsiSquared.Core/Symmetry/ChiralKClaim.cs) (AZ class BDI, KHK = −H)
-- The F80 one-sidedness it rests on: [the F80 proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md) (M = ±2i times a Hamiltonian object for Π²-odd cell terms)
+- Why a term of the cell leaves its residual on one side: [the F80 proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain"
 - Typed witness: [F87DiagonalCellBipartiteWitness](../../compute/RCPsiSquared.Diagnostics/F87/F87DiagonalCellBipartiteWitness.cs) (Tier1Derived) + [BipartiteChirality](../../compute/RCPsiSquared.Diagnostics/F87/BipartiteChirality.cs) primitive

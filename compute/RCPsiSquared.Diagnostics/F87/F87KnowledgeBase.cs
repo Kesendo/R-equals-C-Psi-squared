@@ -30,8 +30,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///         did not keep (+0.134 at t = 0.8, 8.6σ), the second a simulated census beside
 ///         measured readings, where the two kept here record predictions the device met.</item>
 ///   <item>Open: <see cref="OpenQuestions"/>: F80 k≥3, F81/F82/F84 2-qubit dissipators,
-///         F83 topology at higher body, the truly offset of the Snapshot D runs, 4-way Π²-class
-///         enum.</item>
+///         the truly offset of the Snapshot D runs.</item>
 /// </list>
 ///
 /// <para>Historical note: pre-2026-05-03 this lived informally as "F77" in the codebase; the

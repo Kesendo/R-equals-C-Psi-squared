@@ -376,6 +376,110 @@ public class KBodyPalindromeRoutingWindowSummedTests
     }
 
     [Fact]
+    public void RoutesWindowSummed_DoesNotMoveWithTheScaleOfTheHamiltonian()
+    {
+        // The sum carries the coefficients: a hard set stays unrouted however small it is made, and the golden
+        // set stays routed however large.
+        static List<PauliTerm> Scaled(double c, params string[] labels) => labels
+            .Select(l => new PauliTerm(PauliLabel.Parse(l), c)).ToList();
+        foreach (double c in new[] { 1e-300, 1e-12, 1.0, 1e6, 1e300 })
+        {
+            Assert.Null(KBodyPalindromeRouting.RoutesWindowSummed(Scaled(c, "XXZ", "XZX"), n: 4));
+            Assert.NotNull(KBodyPalindromeRouting.RoutesWindowSummed(Scaled(c, "XZX", "XZY", "YZX"), n: 4));
+        }
+        // the floating-point condition keeps to it while the squares of the entries stay inside the double range
+        foreach (double c in new[] { 1e-100, 1.0, 1e100 })
+            for (int offset = 0; offset < 4; offset++)
+            {
+                Assert.False(KBodyPalindromeRouting.PerWindowSummedAnticommutes(
+                    Scaled(c, "XXZ", "XZX"), offset, KBodyPalindromeRouting.GoldenSiteMaps, period: 4));
+                Assert.True(KBodyPalindromeRouting.PerWindowSummedAnticommutes(
+                    Scaled(c, "XZX", "XZY", "YZX"), offset, KBodyPalindromeRouting.GoldenSiteMaps, period: 4));
+            }
+    }
+
+    private const string Golden = "Golden[a,a,b,b] (P=4)", Mirror = "Golden-mirror[a,a,b,b] (P=4)";
+
+    private static string? Route(params (string Label, Complex C)[] terms) => KBodyPalindromeRouting.RoutesWindowSummed(
+        terms.Select(t => new PauliTerm(PauliLabel.Parse(t.Label), t.C)).ToList(), n: 6);
+
+    [Fact]
+    public void RoutesWindowSummed_ADeviationOfAnySizeCounts()
+    {
+        // At three letters the golden maps route p·XZX + q·YZY + (p − q)·(XZY + YZX) with IZZ and ZZI at any weight
+        // beside it, and nothing else. The decision is taken in integers, so a word outside that breaks the sum
+        // however little of it there is.
+        Assert.Equal(Golden, Route(("XZX", 2), ("YZY", 0.5), ("XZY", 1.5), ("YZX", 1.5), ("IZZ", 0.3), ("ZZI", -7)));
+        Assert.Equal(Mirror, Route(("YZY", 2), ("XZX", 0.5), ("XZY", 1.5), ("YZX", 1.5), ("IZZ", 0.3), ("ZZI", -7)));
+        foreach (double size in new[] { 1.0, 1e-12, 1e-300 })
+            foreach (var word in new[] { "ZZZ", "ZIZ", "XXZ", "YZY", "IXI" })
+                Assert.Null(Route(("XZX", 1), ("XZY", 1), ("YZX", 1), (word, size)));
+        Assert.Null(Route(("XZX", 1), ("XZY", System.Math.BitIncrement(1.0)), ("YZX", 1)));
+        // real and imaginary part are read separately
+        var z = new Complex(1, 2);
+        Assert.Equal(Golden, Route(("XZX", z), ("XZY", z), ("YZX", z), ("IZZ", Complex.ImaginaryOne)));
+        Assert.Null(Route(("XZX", z), ("XZY", z), ("YZX", new Complex(1, 1))));
+    }
+
+    /// <summary>The same decision by the summed anticommutator, 4^k × 4^k in floating point, at the four offsets.</summary>
+    private static string? RouteInFloatingPoint(IReadOnlyList<PauliTerm> terms) =>
+        new[] { (KBodyPalindromeRouting.GoldenSiteMaps, Golden), (KBodyPalindromeRouting.GoldenMirrorSiteMaps, Mirror) }
+            .Where(c => Enumerable.Range(0, 4).All(offset =>
+                KBodyPalindromeRouting.PerWindowSummedAnticommutes(terms, offset, c.Item1, period: 4)))
+            .Select(c => c.Item2).FirstOrDefault();
+
+    [Fact]
+    public void RoutesWindowSummed_AgreesWithTheSummedAnticommutator_WordByWord()
+    {
+        // One of the 64 words added to each of the two routed sums: III, IZZ and ZZI leave it routed, the others not.
+        int sets = 0;
+        var routed = new List<string>();
+        foreach (var start in new[] { H("XZX", "XZY", "YZX"), H("YZY", "XZY", "YZX") })
+            for (int word = 0; word < 64; word++)
+            {
+                string label = string.Concat(new[] { word >> 4, word >> 2, word }.Select(w => "IXYZ"[w & 3]));
+                var terms = start.Append(T(label)).ToList();
+                string? exact = KBodyPalindromeRouting.RoutesWindowSummed(terms, n: 4);
+                Assert.Equal(RouteInFloatingPoint(terms), exact);
+                if (exact != null) routed.Add(label);
+                sets++;
+            }
+        Assert.Equal(128, sets);
+        Assert.Equal(new[] { "III", "IZZ", "ZZI", "III", "IZZ", "ZZI" }, routed);
+    }
+
+    [Fact]
+    public void RoutesWindowSummed_FourLitLetters_GoldenOnBothHalvesOfTheWindow()
+    {
+        // XX + XY + YX on sites 0 and 2 times XX + XY + YX on sites 1 and 3, nine words of four lit letters: the
+        // golden letters turn two lit letters whichever half they stand on. One sign changed, and it is gone.
+        var pattern = new[] { "XX", "XY", "YX" };
+        var nine = (from even in pattern from odd in pattern
+                    select T($"{even[0]}{odd[0]}{even[1]}{odd[1]}")).ToList();
+        Assert.Equal(Golden, KBodyPalindromeRouting.RoutesWindowSummed(nine, n: 5));
+        Assert.Equal(Golden, RouteInFloatingPoint(nine));
+        nine[4] = new PauliTerm(nine[4].Letters, -Complex.One);
+        Assert.Null(KBodyPalindromeRouting.RoutesWindowSummed(nine, n: 5));
+        Assert.Null(RouteInFloatingPoint(nine));
+    }
+
+    [Fact]
+    public void RoutesWindowSummed_FiveLetters_TheThirdGoldenSiteIsLikeTheFirst()
+    {
+        // The golden letters stand on every second site and alternate there, a, b, a down a window of five. So the
+        // set routes on sites 2 and 4 as it does on 0 and 2, and a sum with the opposite signs on 2 and 4 does not.
+        static List<PauliTerm> Sum(params (string Label, double C)[] terms) =>
+            terms.Select(t => new PauliTerm(PauliLabel.Parse(t.Label), t.C)).ToList();
+        var routed = Sum(("IIXZX", 1), ("IIXZY", 1), ("IIYZX", 1));
+        Assert.Equal(Golden, KBodyPalindromeRouting.RoutesWindowSummed(routed, n: 7));
+        Assert.Equal(Golden, RouteInFloatingPoint(routed));
+        var broken = Sum(("XZXII", 1), ("XZYII", 1), ("YZXII", 1), ("IIXZX", 2), ("IIYZX", -2), ("IIYZY", -2));
+        Assert.Null(KBodyPalindromeRouting.RoutesWindowSummed(broken, n: 7));
+        Assert.Null(RouteInFloatingPoint(broken));
+        Assert.False(PalindromeSoftCertifier.ComplementConnectionAtN(broken, 7).Palindrome);
+    }
+
+    [Fact]
     public void RoutesWindowSummed_Null_ForAHardSet_AndForAMixedSpanSet()
     {
         // A hard set must not be window-summed-certified: a vanishing summed anticommutator plus

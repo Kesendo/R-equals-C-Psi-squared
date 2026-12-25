@@ -88,8 +88,9 @@ public class PauliPairTrichotomyTests
     {
         // Windowed all-γ theorem (WindowedConverseAllGammaClaim, closed 2026-06-10): a Hard
         // verdict for a windowed diagonal-cell pair is γ-universal, hard at one γ is hard at
-        // every γ > 0 (Pascal-Gram positivity F117, no residual). Truly/Soft are γ-independent
-        // by construction. Sweep both witnesses across the γ axis; the verdict must not move.
+        // every γ > 0 (Pascal-Gram positivity F117, no residual). The class of H does not depend on
+        // γ > 0 (F158); the verdict read off a computed spectrum can, where L is close to a Jordan
+        // block or γ is tiny. For these two witnesses it does not move over the γ below.
         //
         // Hard witness: XXZ+XZX, a windowed diagonal-cell Klein-(0,1) k=3 pair (X/Y masks
         // 011 vs 101 have different (1+x)-valuations, hard per PalindromeHardSweepTests).
@@ -113,5 +114,36 @@ public class PauliPairTrichotomyTests
             Assert.Equal(TrichotomyClass.Soft,
                 PauliPairTrichotomy.Classify(new ChainSystem(N: 3, J: 1.0, GammaZero: gamma), softTerms));
         }
+    }
+
+    [Fact]
+    public void Classify_ReadsAComputedBreak_AndATinyRateHidesIt()
+    {
+        // The class carries no γ, and the exact count reads XY + YZ hard. The break this method measures
+        // shrinks with γ, and at γ = 10⁻⁷·J it lies under the tolerance.
+        var terms = new[]
+        {
+            new PauliTerm(new[] { PauliLetter.X, PauliLetter.Y }, Complex.One),
+            new PauliTerm(new[] { PauliLetter.Y, PauliLetter.Z }, Complex.One),
+        };
+        Assert.False(PalindromeSoftCertifier.ComplementConnectionAtN(terms, 3).Palindrome);
+        Assert.Equal(TrichotomyClass.Hard,
+            PauliPairTrichotomy.Classify(new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05), terms));
+        Assert.Equal(TrichotomyClass.Soft,
+            PauliPairTrichotomy.Classify(new ChainSystem(N: 3, J: 1.0, GammaZero: 1e-7), terms));
+    }
+
+    [Fact]
+    public void Classify_HoldsItsTolerancesAbsolute_SoTheUnitOfHMovesIt()
+    {
+        // A factor on H changes neither kernel, so it does not change the class: XY + YZ is hard, XY + YX soft. The
+        // break read off the eigenvalues shrinks with J, and their rounding grows with it.
+        TrichotomyClass Read(double j, PauliLetter a, PauliLetter b, PauliLetter c, PauliLetter d) =>
+            PauliPairTrichotomy.Classify(new ChainSystem(N: 3, J: j, GammaZero: 0.05),
+                new[] { new PauliPairBondTerm(a, b), new PauliPairBondTerm(c, d) });
+        Assert.Equal(TrichotomyClass.Hard, Read(1.0, PauliLetter.X, PauliLetter.Y, PauliLetter.Y, PauliLetter.Z));
+        Assert.Equal(TrichotomyClass.Soft, Read(1e-4, PauliLetter.X, PauliLetter.Y, PauliLetter.Y, PauliLetter.Z));
+        Assert.Equal(TrichotomyClass.Soft, Read(1.0, PauliLetter.X, PauliLetter.Y, PauliLetter.Y, PauliLetter.X));
+        Assert.Equal(TrichotomyClass.Hard, Read(1e9, PauliLetter.X, PauliLetter.Y, PauliLetter.Y, PauliLetter.X));
     }
 }

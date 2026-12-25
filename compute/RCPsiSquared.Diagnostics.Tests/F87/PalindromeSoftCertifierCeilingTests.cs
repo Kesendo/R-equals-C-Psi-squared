@@ -8,7 +8,7 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
-/// <summary>Witnesses for the soft-certifier's structural ceiling (PROOF_F103 §7.12), now CLOSED at zero
+/// <summary>Witnesses for the six named cases of the soft-certifier's ceiling (PROOF_F103 §7.12), all closed
 /// (the 6 → 4 → 2 → 0 arc). The colouring strategies are all 2-colourings of the basis-state graph, so
 /// they reach only SOFT cases whose graph is bipartite. XX+XZ is soft yet its basis-state graph is
 /// NON-bipartite, so no colouring can express it; but the non-diagonal routing CERTIFIES it (the shared
@@ -78,8 +78,8 @@ public class PalindromeSoftCertifierCeilingTests
     [InlineData(1_000_000)]
     public void Certify_ZMiddle_IsRoutingWindowSummed_AtAnyN_TheGoldenRouterIsNFree(int n)
     {
-        // Same N-freedom as the SingleSiteField million-site test: the window-summed check is a 4^k
-        // object (k = 3: one 64 × 64 anticommutator per window offset), and n enters only the span gate
+        // Same N-freedom as the SingleSiteField million-site test: the window-summed check reads the words of
+        // one window (4^k of them, k = 3), and n enters only the span gate
         // k ≤ n. The window lemma gives the palindrome at EVERY N ≥ 3 by additivity
         // (PROOF_CEILING_GOLDEN_ROUTER.md §2/§3), so the golden certificate for a million-site chain
         // costs the same few milliseconds as for four sites; the verdict and the strategy never change.

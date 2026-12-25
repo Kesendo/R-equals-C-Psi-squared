@@ -50,13 +50,13 @@ The class depends on the Hamiltonian and the dephasing, not on t, ρ₀ or the o
 
 ## Layer 2: F80 M-spectrum (structural)
 
-For chain Π²-odd 2-body bilinears, F80 reads the M-spectrum directly from the Hamiltonian eigenvalues:
+For chain Π²-odd 2-body bilinears that all carry a Y (XY and YX here) or all a Z, F80 reads the M-spectrum directly from the Hamiltonian eigenvalues:
 
 ```
 Spec(M)_{nontrivial} = { 2i · λ : λ ∈ Spec(H_non-truly) }, mult_M(2i·λ) = mult_H(λ) · 2^N
 ```
 
-The ± shape of M's spectrum comes from H_non-truly's particle-hole pair structure (H is Hermitian and chiral-symmetric, so its eigenvalues already come in ±λ pairs); applying 2i·(·) preserves that. H_non-truly drops the truly-class bilinears, which contribute M = 0 by the Master Lemma (M is γ-independent for pure Z-dephasing; cf. PROOF_F80_BLOCH_SIGNWALK §1). Truly's M = 0 entirely; soft's M-spectrum reflects XY+YX; hard's M-spectrum reflects only the XY component (XX is dropped). At N=3, J=1:
+The ± shape of M's spectrum comes from H_non-truly's particle-hole pair structure (H is Hermitian and chiral-symmetric, so its eigenvalues already come in ±λ pairs); applying 2i·(·) preserves that. H_non-truly drops the truly-class bilinears, which leave nothing in M; M does not depend on γ for pure Z-dephasing ([the F80 proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain"). Truly's M = 0 entirely; soft's M-spectrum reflects XY+YX; hard's M-spectrum reflects only the XY component (XX is dropped). At N=3, J=1:
 
 | Class | predicted Spec(M) | mult | numerical match |
 |-------|-------------------|------|-----------------|
@@ -100,7 +100,7 @@ These are symmetries of the state and the generator together, not of M: truly, w
   | soft  | -0.623 | -0.723 | -0.711 |
   | hard  | +0.195 | +0.213 | +0.205 |
 
-  Three values, each matching its prediction; the two nonzero ones stand at >13σ (hard) and >47σ (soft). The soft − truly difference comes from where the middle qubit starts relative to the turn above: truly from |+,−i,+⟩ reads the soft row.
+  Three values, each matching its prediction; the two nonzero ones stand at ~13σ (hard) and ~45σ (soft). The soft − truly difference comes from where the middle qubit starts relative to the turn above: truly from |+,−i,+⟩ reads the soft row.
 
 ---
 

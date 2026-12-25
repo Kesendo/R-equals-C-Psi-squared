@@ -13,9 +13,9 @@ def predict_amplitude_damping_violation(chain, gamma_t1_l, gamma_pump_l=None):
         ‖D_{AmplDamp, odd}‖_F = √(Σ_l (γ_↓_l − γ_↑_l)²) · 2^(N−1)
 
     The F81 violation depends only on the *net* cooling rate Δγ_l =
-    γ_↓_l − γ_↑_l. At thermal equilibrium γ_↓ = γ_↑ (detailed balance),
-    the violation is zero even though both channels are active. The
-    violation isolates the vacuum-fluctuation contribution.
+    γ_↓_l − γ_↑_l. At equal rates it is zero even though both channels are
+    active. For a photon bath the difference is γ_0 at every temperature, so
+    the violation isolates the vacuum-fluctuation contribution.
 
     Pauli-channel dissipators D[Z], D[X], D[Y] do not contribute to
     f81_violation (Pauli-Channel Cancellation Lemma in PROOF_F84): they

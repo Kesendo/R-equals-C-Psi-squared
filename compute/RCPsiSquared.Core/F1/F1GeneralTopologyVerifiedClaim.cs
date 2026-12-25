@@ -7,7 +7,7 @@ namespace RCPsiSquared.Core.F1;
 ///
 /// <para>The substantive analytic content is already Tier-1 in
 /// <see cref="PalindromeResidualScalingClaim"/>: the (B, D2) parameterisation of
-/// ‖M(N, G)‖²_F = c_H · F(N, G) is universal across arbitrary graph topology by
+/// ‖M(N, G)‖²_F = c_H · F(N, G) for that claim's two classes is universal across arbitrary graph topology by
 /// <c>docs/proofs/PROOF_CROSS_TERM_FORMULA.md</c> Lemma 3 Corollary
 /// (bond-disjointness independent of connectivity). This claim records the
 /// extension verification that closes the last F1 OpenQuestion ("general topology
@@ -30,7 +30,7 @@ namespace RCPsiSquared.Core.F1;
 ///         triangle + disjoint bond at N=5 (C#) + K_4 + disjoint 3-chain at N=7 (C#) +
 ///         K_4 + disjoint 4-chain at N=8 (C#, opt-in SLOW_N8) all verified.</item>
 ///   <item><b>Weighted edges:</b> N=4 chain with per-bond couplings (1, 2, 3),
-///         B → Σ J²_b substitution, bit-exact.</item>
+///         the main class's B → Σ J²_b, bit-exact.</item>
 ///   <item><b>Single-body class:</b> N=5 chain with IY+YI per-bond bilinear,
 ///         F = (D2/2)·4^(N−2) bit-exact.</item>
 ///   <item><b>C# graph-aware at N=5:</b>
@@ -198,7 +198,7 @@ public sealed class F1GeneralTopologyVerifiedClaim : Claim
     public bool DisconnectedComponentsVerified { get; } = true;
 
     /// <summary>Weighted edges verified: N=4 chain with per-bond couplings J = (1, 2, 3)
-    /// via the B → Σ J²_b substitution at fixed c_H anchored at J=1.</summary>
+    /// via the main class's B → Σ J²_b at fixed c_H anchored at J=1.</summary>
     public bool WeightedEdgesVerified { get; } = true;
 
     /// <summary>Single-body class verified at N=5 chain with IY+YI per-bond bilinear:
@@ -279,7 +279,8 @@ public sealed class F1GeneralTopologyVerifiedClaim : Claim
         {
             yield return new InspectableNode("statement",
                 summary: "‖M(N, G)‖²_F = c_H · F(N, G) with F(N, G) = B(G)·4^(N−2) (main) or (D2(G)/2)·4^(N−2) (single-body), " +
-                         "for arbitrary connected/disconnected graphs G, uniform or weighted edges, uniform or non-uniform per-site γ_l.");
+                         "for arbitrary connected/disconnected graphs G, uniform or weighted edges (B → Σ_b J_b², D2 → Σ_i(Σ_{b∋i} J_b)²), " +
+                         "uniform or non-uniform per-site γ_l.");
             yield return new InspectableNode("verified N values (the closed form at N ≤ 6, the pairing at N = 7, 8, 9)",
                 summary: string.Join(", ", VerifiedNValues));
             yield return new InspectableNode("block-spectrum dogfood scale-up",
@@ -287,7 +288,7 @@ public sealed class F1GeneralTopologyVerifiedClaim : Claim
             yield return InspectableNode.RealScalar("named graphs verified", NamedGraphsVerified);
             yield return InspectableNode.RealScalar("random connected Erdős-Rényi graphs verified", RandomGraphsVerified);
             yield return new InspectableNode("disconnected components verified",
-                summary: DisconnectedComponentsVerified ? "yes (N=5 + N=6 + N=7 + N=8 opt-in; N=9 chain only)" : "no");
+                summary: DisconnectedComponentsVerified ? "yes (closed form at N=5, 6; pairing at N=7, and at N=8 opt-in)" : "no");
             yield return new InspectableNode("weighted edges verified",
                 summary: WeightedEdgesVerified ? "yes (N=4 chain, J = (1, 2, 3))" : "no");
             yield return new InspectableNode("single-body class verified",

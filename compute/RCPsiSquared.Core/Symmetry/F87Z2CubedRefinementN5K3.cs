@@ -8,10 +8,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// class of <see cref="F87Z2CubedRefinementBase"/>; parallel to
 /// <see cref="F87Z2CubedRefinementN4K3"/> (F103) at the next chain length.
 ///
-/// <para>F85 (k-body generalization) predicts the Π²-class trichotomy is N-stable
-/// for any k. If F85's N-stability lifts to the y_par sub-refinement, F103's frozen
-/// counts (300 truly, 42:8 hard with Y-inversion, 13:13 diagonal soft, 0:21 mother
-/// soft, Pattern B+C off-diagonal) survive bit-exactly at N=5. The actual counts are
+/// <para>F105 tests whether the counts are N-stable. They are from N=4 to N=5: F103's
+/// (300 truly, 42:8 hard with Y-inversion, 13:13 diagonal soft, 0:21 mother
+/// soft, Pattern B+C off-diagonal) survive bit-exactly at N=5. The counts are
 /// captured by re-running F104's C# classifier on all 294 pairs × 3 dephase letters
 /// at N=5 (~3h batch); see <see cref="F87Z2CubedEnumerationN5K3Tool"/>.</para>
 ///

@@ -6,7 +6,7 @@ using RCPsiSquared.Diagnostics.Knowledge;
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
 /// <summary>Wiring audit for <see cref="WindowedConverseThresholdClaim"/>, the Tier1Derived
-/// two-reflection spine of the F87 windowed-converse monomial theorem. Typed parent
+/// two-reflection spine of the F87 windowed converse. Typed parent
 /// <see cref="F87DiagonalCellBipartiteWitnessSet"/> (Tier1Derived ≥ Tier1Derived).</summary>
 public class WindowedConverseThresholdClaimRegistrationTests
 {

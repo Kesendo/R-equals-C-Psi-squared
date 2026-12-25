@@ -1,26 +1,16 @@
 #!/usr/bin/env python3
-"""Pin the defective-gamma=1 soft 'breaks' as diagonalization artifacts (attack #5, final).
+"""The soft pairs whose computed spectrum misses its mirror at gamma = 1: a loss of digits (attack #5, final).
 
-At gamma=1 a few SOFT pairs have a DEFECTIVE L (cond(L) up to ~1e17), and eigvals returns a
-spec-pairing 'break' of ~1e-5. The proof claims this is an artifact: the chiral-K similarity holds
-exactly, so spec(L)=spec(-L-2s) is exact; the 1e-5 is just ill-conditioned eigenvalue extraction
-at the Jordan point. Two confirmations:
+At gamma=1 a few SOFT pairs have a DEFECTIVE L (f87_specB_defective.py finds the Jordan blocks in integers), and
+eigvals returns a spec-pairing 'break' of ~1e-5. The pairing itself is not in question there: the chiral K has
+KHK = -H, which carries it at every gamma (f87_premiseC_softK.py). Two looks at the number eigvals returns:
 
-  (A) move gamma off 1.0 by 1e-4: if the 'break' collapses to ~1e-13 at gamma=1.0001 (Jordan
-      lifted, L diagonalizable again) while staying ~1e-5 exactly at 1.0, it is a point artifact.
-  (B) the GENERIC-gamma similarity argument the proof uses: spec(L(gamma))=spec(-L(gamma)-2s) is a
-      polynomial identity in gamma (Delta(x;gamma) coeffs are polynomials), and we verify it holds
-      to ~1e-12 at MANY gammas around 1.0, so the isolated gamma=1 numerical wobble cannot mean the
-      identity fails (a polynomial that vanishes on a dense set is identically 0).
-  (C) char-poly difference at gamma=1 vs nearby: the algebraic Delta is continuous; compute
-      |Delta| (normalized coeff L1) at 1.0 and 1.0001 -- both should be ~0, unaffected by the
-      eigenvector defect (np.poly uses companion eigenvalues too, but the coeff-level identity is
-      what 'spec equal as multiset' means; we cross-check with a Hutchinson-free direct test:
-      char_L(x) and char_{-L-2s}(x) share roots <=> resultant ~ 0; here we just compare coeffs).
+  (A) move gamma off 1.0 by 1e-4: the 'break' collapses to ~1e-11, L being diagonalizable again (the matrix V of
+      its eigenvectors has cond(V) far below 1/eps).
+  (B) 21 gammas in [0.99, 1.01]: the 'break' stands at gamma = 1 alone.
 """
 from __future__ import annotations
 import sys
-from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -40,56 +30,43 @@ from framework.pauli import _build_kbody_chain
 
 def spec_break(L, sig):
     ev = np.linalg.eigvals(L)
-    tgt = -ev - 2 * sig
-    cost = np.abs(ev[:, None] - tgt[None, :])
+    cost = np.abs(ev[:, None] + ev[None, :] + 2 * sig)
     r, c = linear_sum_assignment(cost)
     return float(cost[r, c].max())
 
 
-def cond_L(L):
-    w, V = np.linalg.eig(L)
-    return float(np.linalg.cond(V))
+def cond_V(L):
+    """The condition number of the matrix of L's eigenvectors."""
+    return float(np.linalg.cond(np.linalg.eig(L)[1]))
 
 
 def main():
     N = 4
-    defective_pairs = [
-        ("XXZ+ZYY", [("X", "X", "Z"), ("Z", "Y", "Y")]),
-        ("YYZ+ZXX", [("Y", "Y", "Z"), ("Z", "X", "X")]),
-        ("IXY+XYI", [("I", "X", "Y"), ("X", "Y", "I")]),
-    ]
-    print("Defective-gamma=1 soft pairs: is the 'break' a point artifact?")
-    print(f"{'pair':14s} {'gamma':>9s} {'cond(L)':>11s} {'spec_break':>11s}")
-    for lab, pair in defective_pairs:
-        H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in pair])
+    broken = ("XXZ+ZYY", "YYZ+ZXX")          # the two whose spectra miss at gamma = 1; the third keeps more digits
+    print("Soft pairs with a defective L at gamma=1: is the 'break' of the computed spectrum a point?")
+    print(f"{'pair':14s} {'gamma':>9s} {'cond(V)':>11s} {'spec_break':>11s}")
+    for lab in broken + ("IXY+XYI",):
+        H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in lab.split("+")])
         for g in [1.0, 1.0 + 1e-4, 1.0 - 1e-4, 0.999, 1.05]:
             L = lindbladian_pauli_dephasing(H, [g] * N, dephase_letter="Z")
-            sig = N * g
-            print(f"{lab:14s} {g:9.5f} {cond_L(L):11.3e} {spec_break(L, sig):11.3e}")
+            b, cond = spec_break(L, N * g), cond_V(L)
+            print(f"{lab:14s} {g:9.5f} {cond:11.3e} {b:11.3e}")
+            assert (b > 1e-6) == (g == 1.0 and lab in broken), (lab, g, b)
+            assert g == 1.0 or cond < 1e8, (lab, g, cond)
         print()
 
-    # (B) dense gamma scan around 1.0 for XXZ+ZYY: identity should hold to ~1e-12 except at the
-    # isolated Jordan point.
-    lab, pair = defective_pairs[0]
-    H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in pair])
-    gs = 1.0 + np.linspace(-0.01, 0.01, 21)
-    breaks = []
-    for g in gs:
-        L = lindbladian_pauli_dephasing(H, [g] * N, dephase_letter="Z")
-        breaks.append(spec_break(L, N * g))
-    breaks = np.array(breaks)
-    off_peak = breaks[np.abs(gs - 1.0) > 1e-6]
+    # (B) gamma scan around 1.0 for XXZ+ZYY
+    lab = broken[0]
+    H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in lab.split("+")])
+    gs = [1.0 + j / 1000 for j in range(-10, 11)]
+    breaks = [spec_break(lindbladian_pauli_dephasing(H, [g] * N, dephase_letter="Z"), N * g) for g in gs]
+    off = [b for g, b in zip(gs, breaks) if g != 1.0]
     print(f"{lab}: spec_break over 21 gammas in [0.99, 1.01]:")
-    print(f"   at gamma=1.0 exactly: {spec_break(lindbladian_pauli_dephasing(H, [1.0]*N, 'Z'), N):.3e}")
-    print(f"   max OFF the Jordan point: {off_peak.max():.3e}   median: {np.median(off_peak):.3e}")
+    print(f"   at gamma=1.0: {breaks[10]:.3e}")
+    print(f"   off it, largest: {max(off):.3e}   median: {np.median(off):.3e}")
+    assert len(off) == 20 and max(off) < 1e-6 < breaks[10], (max(off), breaks[10])
     print()
-    if off_peak.max() < 1e-6:
-        print("VERDICT: the defective-gamma=1 'break' is an ISOLATED diagonalization artifact.")
-        print("  Off the Jordan point the spectrum pairs to ~1e-12; the soft identity")
-        print("  spec(L)=spec(-L-2sigma) holds on a dense gamma-set, hence (polynomial in gamma)")
-        print("  identically. F87 'soft' is correct; the gamma=1 wobble is not a counterexample.")
-    else:
-        print("VERDICT: break persists off gamma=1 -- investigate (would be a real soft failure).")
+    print("VERDICT: the 'break' stands at gamma=1 alone, where L is defective and eigvals loses digits.")
 
 
 if __name__ == "__main__":

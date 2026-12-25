@@ -71,12 +71,13 @@ CATEGORIES = [
 PAULIS = ['I', 'X', 'Y', 'Z']
 
 
-def vec_F(M):
-    return M.flatten('F')
+def vec(M):
+    """Row stacking, the order the framework's Liouvillians act on."""
+    return M.flatten()
 
 
-def unvec_F(v, d):
-    return v.reshape((d, d), order='F')
+def unvec(v, d):
+    return v.reshape(d, d)
 
 
 def trotter_lindblad_propagate(N, bonds, terms, n_trot, t, gamma_z, rho_0):
@@ -105,7 +106,7 @@ def trotter_lindblad_propagate(N, bonds, terms, n_trot, t, gamma_z, rho_0):
     rho = rho_0
     for _ in range(n_trot):
         rho = U_step @ rho @ U_step.conj().T
-        rho = unvec_F(M_deph @ vec_F(rho), 2 ** N)
+        rho = unvec(M_deph @ vec(rho), 2 ** N)
     return rho
 
 
@@ -131,7 +132,7 @@ def predict_observables(category, terms, mode='trotter'):
     elif mode == 'continuous':
         H = _build_bilinear(N, bonds, bilinear)
         L = lindbladian_z_dephasing(H, [GAMMA_Z] * N)
-        rho_t = unvec_F(expm(L * T_EVAL) @ vec_F(rho_0), 2 ** N)
+        rho_t = unvec(expm(L * T_EVAL) @ vec(rho_0), 2 ** N)
     else:
         raise ValueError(f"unknown mode: {mode}")
 

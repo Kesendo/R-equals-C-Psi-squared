@@ -6,11 +6,13 @@ window w is multiplication by x^w. A pair's odd 𝔽₂-relation is therefore
     sum_{w in A} x^w p1  +  sum_{w in B} x^w p2 = 0   in GF(2)[x],
 i.e. q_A p1 = q_B p2 with q_A = sum_{w in A} x^w (degree <= W-1, popcount = |A|), and the cycle size
 is |A|+|B| = popcount(q_A)+popcount(q_B). With g = gcd(p1,p2), p1 = g*a, p2 = g*b (gcd(a,b)=1), the
-relation is q_A a = q_B b, forcing q_A = b*s, q_B = a*s; the minimal (s=1) gives
-    minimal cycle = popcount(p1/g) + popcount(p2/g)     (when its parity is odd, i.e. v1 != v2),
-available once W-1 >= deg of the quotients (saturation). This scout checks (1) that formula against
-the actual minimal odd cycle from the mask shifts, and (2) that the saturated max over pairs is
-2k-3 = (k-1)+(k-2). Every diagonal-cell term mask has EVEN popcount, so (x+1) | p (p(1)=0).
+relation is q_A a = q_B b, forcing q_A = b*s, q_B = a*s; s = 1 gives the cycle of size
+    popcount(p1/g) + popcount(p2/g)     (odd iff v1 != v2),
+available once W-1 >= deg of the quotients (saturation). A multiple s can be lighter: the size is the
+minimal odd cycle for k <= 5 and an upper bound on it from k = 6 on (masks 10111 and 101101 at N = 12:
+7 against 5). This scout checks (1) that size against the actual minimal odd cycle from the mask shifts,
+and (2) that the saturated max over pairs is 2k-3 = (k-1)+(k-2). Every diagonal-cell term mask has EVEN
+popcount, so (x+1) | p (p(1)=0). About two minutes.
 """
 from __future__ import annotations
 
@@ -82,7 +84,7 @@ def min_odd_cycle(masks):
 
 def main():
     print("=" * 96)
-    print("F87 obstruction-size law: minimal odd cycle = popcount(p1/g)+popcount(p2/g), max = 2k-3")
+    print("F87 obstruction-size law: minimal odd cycle <= popcount(p1/g)+popcount(p2/g), max = 2k-3")
     print("=" * 96)
     for k in (4, 5, 6):
         N = 2 * k          # plenty of windows (W = N-k+1 = k+1 >= k-1): saturated regime
@@ -115,14 +117,16 @@ def main():
             b = gf2_divmod(p2, g)[0]
             pred = popcount(a) + popcount(b)
             pred_is_odd = (pred % 2 == 1)
-            # formula holds for the odd branch; for the even branch (v1==v2) the minimal ODD cycle
-            # is larger, so we only assert the formula on the odd-branch pairs.
-            if pred_is_odd and pred != actual:
+            # a hard pair is on the odd branch, and its minimal cycle is at most pred
+            assert pred_is_odd and actual <= pred, (t1, t2)
+            if pred != actual:
                 formula_ok = False
             if actual > max_cyc:
                 max_cyc, worst = actual, (("".join(t1), "".join(t2)), p1, p2, g, a, b)
         print(f"\n  k={k}  (N={N}, W={W} windows, saturated):")
-        print(f"    gcd-formula popcount(p1/g)+popcount(p2/g) == minimal odd cycle on odd-branch pairs: {formula_ok}")
+        print(f"    minimal odd cycle == popcount(p1/g)+popcount(p2/g) on every hard pair: {formula_ok}"
+              f"{'' if formula_ok else ' (some are smaller, none larger)'}")
+        assert formula_ok == (k <= 5) and max_cyc == 2 * k - 3
         print(f"    max minimal-odd-cycle over hard pairs = {max_cyc}   (2k-3 = {2*k-3})   "
               f"{'MATCH' if max_cyc == 2*k-3 else 'MISMATCH'}")
         (lbl, p1, p2, g, a, b) = worst
@@ -130,10 +134,10 @@ def main():
               f"p2/g popcount {popcount(b)} (deg {deg(b)}), gcd deg {deg(g)}; "
               f"sum {popcount(a)+popcount(b)} = (k-1)+(k-2)")
     print()
-    print("  reading: if the formula holds and max=2k-3=(k-1)+(k-2), the saturated bound is derived:")
-    print("  p1/g, p2/g have degree <= k-2 (g >= x+1 since masks are even-popcount), so popcount <= k-1;")
-    print("  a coprime pair with odd popcount-sum maxes at (k-1)+(k-2)=2k-3. The window bound 2W-1 is")
-    print("  |S| <= 2W (an odd subset has size <= 2W-1). So max = min(2W-1, 2k-3).")
+    print("  reading: every hard pair has the odd cycle of size popcount(p1/g)+popcount(p2/g). p1/g, p2/g have")
+    print("  degree <= k-2 (g >= x+1 since masks are even-popcount), so popcount <= k-1, and an odd sum is at most")
+    print("  (k-1)+(k-2)=2k-3, which the extremal pair reaches. The window bound 2W-1 is |S| <= 2W (an odd subset")
+    print("  has size <= 2W-1). So max = min(2W-1, 2k-3).")
 
 
 if __name__ == "__main__":

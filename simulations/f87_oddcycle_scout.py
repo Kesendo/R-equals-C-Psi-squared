@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """F87 windowed converse (task B): odd-cycle ⟺ hard ⟺ block-asymmetry (scout, 2026-06-04).
 
-The one open edge of the 42:8 question is the windowed (k<N) converse: non-bipartite ⟹ hard.
+The windowed (k<N) converse of the 42:8 question, non-bipartite ⟹ hard, is proved in PROOF_F103 §7.3.
 Three readings of the SAME diagonal-cell pairs live in the repo:
   GF(2):  S = edge-XOR mask set has an odd 𝔽₂-relation (odd-size subset XOR-ing to 0)
           ⟺ non-bipartite  (phi_exists_gf2, f87_flip_generators.py)
@@ -9,10 +9,8 @@ Three readings of the SAME diagonal-cell pairs live in the repo:
   block:  some degenerate first-order D̂-block is asymmetric about −N  (f87_block_localize.py)
 
 "bipartite ⟺ no odd relation" is rigorous graph theory; "bipartite ⟹ soft" is derived (§7.1).
-The lone open converse is "odd relation ⟹ hard", equivalently "odd relation ⟹ some block
-asymmetric". This scout (a) confirms the three readings coincide bit-exact for the windowed
-(N=4, k=3) Z-deph diagonal cell, and (b) extracts the minimal odd cycle for each hard pair,
-the explicit 𝔽₂ object a direct proof of the converse must consume.
+This scout (a) confirms the three readings coincide bit-exact for the windowed (N=4, k=3) Z-deph
+diagonal cell, and (b) extracts the minimal odd cycle for each hard pair.
 """
 from __future__ import annotations
 
@@ -120,9 +118,8 @@ def main():
     print(f"  minimal-odd-cycle size distribution over the {n_hard} hard pairs: {dict(sorted(cyc_sizes.items()))}")
     print()
     print("  reading: every hard pair carries a minimal odd cycle (size 3 = a triangle in the Cayley")
-    print("  graph of S). The converse to derive: this odd cycle FORCES some degenerate D̂-block")
-    print("  asymmetric about −N (the block entries are built from the same XOR masks via the")
-    print("  Absorption Theorem D̂|i⟩⟨j| = −2·popcount(i⊕j)). That 𝔽₂ ⟹ spectral implication is the gap.")
+    print("  graph of S), and some degenerate D̂-block of it is asymmetric about −N (the block entries are")
+    print("  built from the same XOR masks via the Absorption Theorem D̂|i⟩⟨j| = −2·popcount(i⊕j)|i⟩⟨j|).")
 
 
 if __name__ == "__main__":

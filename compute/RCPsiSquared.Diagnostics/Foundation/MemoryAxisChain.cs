@@ -34,15 +34,15 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///         states.</item>
 ///   <item>F80 lift: the eigenvalues λ of a chain Π²-odd Hamiltonian whose bonds share one Step-5 sign
 ///         lift from the real axis to ±2iλ
-///         on M's imaginary axis (the i factor is the 90° rotation, the 2 is chiral
-///         pair-doubling). Bit-exact verified at N = 3..7 + k-body in
+///         on M's imaginary axis (the i factor is the 90° rotation; the 2 is L_H and its mirror
+///         image, two equal parts on the side of ρ where they do not cancel). Proof and checks:
 ///         <c>docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md</c>.</item>
 /// </list></para>
 ///
 /// <para>Steps 1 and 4 produce data that depends on (N, H); steps 2 and 3 are static
 /// anchors. <see cref="MemoryAxisChainResult.BilinearApexHolds"/> and
-/// <see cref="MemoryAxisChainResult.F80SpectrumIsMirrorSymmetric"/> are the trio's
-/// falsifiable structural assertions made directly checkable.</para>
+/// <see cref="MemoryAxisChainResult.F80SpectrumIsMirrorSymmetric"/> read two symmetries off the data that hold
+/// for every chain and every Hamiltonian in F80's scope.</para>
 /// </summary>
 public sealed record MemoryAxisChainResult(
     int N,
@@ -54,10 +54,9 @@ public sealed record MemoryAxisChainResult(
     /// cardinality (4^N / 2 each). Combinatorial identity, holds for any N ≥ 1.</summary>
     public bool BilinearApexHolds => Pi2EvenStringCount == Pi2OddStringCount;
 
-    /// <summary>F80 chiral pair-doubling: every imaginary value ν in the spectrum has its
-    /// mirror −ν with equal multiplicity. The 2 in 2i is exactly this pair-doubling
-    /// (H's particle-hole symmetry lifted to M's imaginary axis). Returns true if no
-    /// Hamiltonian was provided (vacuously satisfied).</summary>
+    /// <summary>Every imaginary value ν in the F80 spectrum has its mirror −ν with equal
+    /// multiplicity: X on every site reverses each bond term F80 takes and so pairs the energies
+    /// of H. Returns true if no Hamiltonian was provided (vacuously satisfied).</summary>
     public bool F80SpectrumIsMirrorSymmetric =>
         F80ImaginarySpectrum == null
         || F80ImaginarySpectrum.All(kv =>
@@ -72,16 +71,17 @@ public sealed record MemoryAxisChainResult(
 
 /// <summary>Compute the trio chain at a given chain configuration. The result captures
 /// the data of step 1 (Π eigenspace counts) and step 4 (F80 imaginary spectrum, if a
-/// chain Π²-odd Hamiltonian is provided), with the static ±0.5 anchor reachable via
+/// Π²-odd Hamiltonian is provided), with the static ±0.5 anchor reachable via
 /// <see cref="MemoryAxisChainResult.StructuralPair"/>.</summary>
 public static class MemoryAxisChain
 {
     /// <summary>Walk the trio chain. If <paramref name="hamiltonianTerms"/> is provided
-    /// and contains chain Π²-odd 2-body bilinears, the F80 lift is computed via
+    /// and contains Π²-odd 2-body bilinears, the F80 lift is computed via
     /// <see cref="BlochSignWalk.PredictMSpectrumImaginaryParts"/>, called for any non-empty term
     /// list, which throws for terms outside F80's scope (a sum of both Step-5 signs among them);
     /// without terms the F80 spectrum field is null. <paramref name="dephaseLetter"/> selects which Π² axis
-    /// defines the even/odd split (default Z, matching standard Z-dephasing).</summary>
+    /// defines the even/odd split (default Z, matching standard Z-dephasing); the two counts are 4^N / 2 for
+    /// every letter, and the F80 spectrum is the one under Z dephasing whichever is given.</summary>
     public static MemoryAxisChainResult Compute(
         ChainSystem chain,
         IReadOnlyList<PauliPairBondTerm>? hamiltonianTerms = null,

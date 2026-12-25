@@ -8,7 +8,7 @@
 [PTF under palindrome-breaking](PTF_PALINDROME_BREAKING_PERTURBATIONS.md) (the bit_a/bit_b axes).
 **Scripts:** [`simulations/q6_klein_routing_two_term.py`](../../simulations/q6_klein_routing_two_term.py)
 (classification + routing rule + Q7), [`simulations/q6_hidden_q_construction.py`](../../simulations/q6_hidden_q_construction.py)
-(the explicit hidden Q, bit-exact). Reuses `fw.classify_pauli_pair` (the F87 trichotomy); adds the
+(the explicit hidden Q). Reuses `fw.classify_pauli_pair` (the F87 trichotomy); adds the
 primitive `fw.classify_two_term_palindrome`.
 
 <!-- STAGE 0 SWEEP RECORD for the section "Which mirrors are Π in a turned frame" (2026-11-23).
@@ -66,7 +66,7 @@ The Other Side. The other 7 soft are parity-preserving.)
 ## Q6 answered: the explicit hidden Q
 
 Constructing the actual conjugation operator for every palindromic combination and verifying
-Q·L·Q⁻¹ = −L − 2Σγ·I to ‖·‖ ≤ 10⁻¹¹ (bit-exact), the 19 soft split cleanly into the three families,
+Q·L·Q⁻¹ = −L − 2Σγ·I to ‖·‖ ≤ 10⁻¹¹, the 19 soft split cleanly into the three families,
 identically at N = 3, 4, 5:
 
 | family | count | combinations |
@@ -121,13 +121,37 @@ XZ+ZZ at N = 3 onto a truly Hamiltonian, X₀Z₁ becoming X₀Z₁Z₂ and X₁
 palindromizes Y-dephasing as it does Z-dephasing, so a one-site frame that turns the light from Z to
 Y on some sites keeps Π a mirror while changing how the light is written: R_x(π/2) on the middle
 site carries YZ+ZY at N = 3, a pair flown on Marrakesh and Kingston, onto Σ(ZZ − YY) under
-Y-dephasing there, with Π an exact mirror of the turned generator, and one-site Clifford frames of
-period two that turn the light on alternate sites do the same for all six of XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX and YZ+ZY
-at N = 3, 4 and 5. That frame is a product of
-one-site unitaries and carries local preparations and readouts to local ones, so for a measurement
-YZ+ZY stands where XY+YX does; a frame that couples sites does not, and does not by itself say what
-a measurement on product states sees. How far such frames reach among the sixteen, and whether any
-soft pair stays soft in every frame, is not settled here.
+Y-dephasing there, with Π an exact mirror of the turned generator.
+
+Such one-site frames carry eight of the sixteen, at every N. Clifford frames of period two that turn
+the light on alternate sites do it for XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX and YZ+ZY. For XZ+YZ and
+ZX+ZY the turn is by an eighth: the bond is (X + Y)Z or Z(X + Y), and with (X + Y)/√2 sent to Y and
+Z kept on the even sites, (X + Y)/√2 sent to Z and Z to Y on the odd ones, the bonds become √2·YY
+and √2·ZZ in turn. These frames are products of one-site unitaries and carry local preparations and
+readouts to local ones, so for a measurement the eight stand where XY+YX does; a frame that couples
+sites does not carry them so, and does not by itself say what a measurement on product states sees.
+
+The other eight, XX+XZ, XX+ZX, YY+YZ, YY+ZY, XZ+ZZ, ZX+ZZ, YZ+ZZ and ZY+ZZ, no frame of one-site
+unitaries carries, at any N. In such a frame the Hamiltonian's part of M moves a string by two letters
+and the light's part changes at most one, so the two fill different entries and both have to vanish.
+The light's part is a sum of traceless one-site maps, so each of them vanishes: a light turned to the
+axis n leaves 2γ·n_x² on I and X, and 4γ·n_y·n_z between Y and Z, so it stands along Z or along Y. The
+Hamiltonian's part vanishes only when every turned word is XX, YY or ZZ. Each of the eight is a
+product of two one-site factors, one of them X + Z or Y + Z. Its turned words are all of those three
+kinds only when both factors point along one of the axes X, Y, Z; and then the light's letter Z, at 45°
+to the factor X + Z or Y + Z, points along none.
+
+A frame that joins neighbours carries all eight, at every N. For XZ+ZZ it is one layer of CZ on the pairs
+(0, 1), (2, 3), … counted from the left end: X_lZ_{l+1} becomes X_l inside a pair and Z_{l−1}X_lZ_{l+1}
+between two, ZZ stays as it is, and so does a last site left over at odd N. For XX+XZ the pairs count from
+the right end: X_lX_{l+1} becomes Y_lY_{l+1} inside a pair and Z_{l−1}X_lX_{l+1}Z_{l+2} between two, and at odd N
+the site 0 left over is turned by X → Z, Z → Y, its light with it. The other six are these two read from
+the other end, after the quarter turn S on every site, or both. So every soft pair is, at every N, a chain
+Π mirrors seen in a turned frame, and no hard pair is, since a frame leaves the spectrum as it is. That a
+diagonal frame can do this much belongs to a general theorem: under uniform Z-dephasing the spectrum pairs
+exactly when some diagonal frame makes H commute with X^⊗N
+([The Palindrome as a Colouring](THE_PALINDROME_AS_A_COLOURING.md#beyond-the-colouring-the-same-string-in-another-frame)). A layer of CZ joins
+neighbours, so it does not carry product states to product states.
 
 On the operator side the line between truly and soft is a choice of palindromizer
 ([F103 §8](../../docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md), [Softness Is N-Dependent](SOFTNESS_IS_N_DEPENDENT.md));
@@ -145,7 +169,7 @@ letters alone, with no eigensolve, through how each routes the dephasing-damped 
 splits every site into a settled half {I, Z} and a humming half {X, Y}, the framework's near and far
 banks. The mirror operator routes the humming half, and per site it comes in two crossovers: one
 routes the X-channel, the other the Y-channel. A single uniform mirror has to serve both bond terms at
-once, so the chain is palindromic exactly when its two terms admit a common crossover. Reading off each
+once, so the chain is palindromic whenever its two terms admit a common crossover. Reading off each
 term's admissible set,
 
     XX, YY  →  {X-router, Y-router}      ZZ  →  every valid router (it is dephasing-aligned)
@@ -158,13 +182,11 @@ via the alternating router; failing that, the two same-site collisions XZ+YZ and
 via a continuous per-site rotation; failing that, it is hard. This reproduces the trichotomy classifier with zero
 exceptions over all 36 combinations at N = 3, 4, 5.
 
-Read in the framework's two bits, the active coordinate is clear, though neither bit alone is the
-bit-exact rule. **Truly is the all-Mother corner**, both terms in Klein cell (0,0) (the F38/F88a
-palindrome leg, where the mirror is already exact); it needs both bits zero on both terms, not bit_b
-by itself. Among the rest, **bit_a, the light / dephasing-axis content, is the axis that turns**,
-but the exact soft-versus-hard split is the cell-pair rule below, not bit_a alone. A pure
-SU(2)-symmetric reading of the Klein classes is blind to that axis, which is why the class pair alone
-fails: XY+YY and XY+ZZ are both Y-Father + Mother, yet XY+YY is hard and XY+ZZ is soft. The
+Read in the framework's two bits, neither bit alone sorts the pairs. **Truly is the all-Mother corner**,
+both terms in Klein cell (0,0) (the F38/F88a palindrome leg, where the mirror is already exact); it needs
+both bits zero on both terms, not bit_b by itself. The split between soft and hard is the cell-pair rule
+below, and the two cells alone do not settle it either: XY+YY and XY+ZZ are both Y-Father + Mother, yet
+XY+YY is hard and XY+ZZ is soft. The
 difference is whether the Mother term is lit (YY carries a Y) or dark (ZZ is pure Z): a lit Mother adds
 a conflicting routing demand on the qubit already carrying the Father's channel; a dark Mother is
 dephasing-aligned and adds none.
@@ -231,16 +253,11 @@ The routing rule is a viewpoint rotation on structure the framework already hold
 ([F87](../../docs/ANALYTICAL_FORMULAS.md)), the Klein cells ([F88a](../../docs/ANALYTICAL_FORMULAS.md)), and
 the Π²-even-always-palindromic result ([F108](../../docs/ANALYTICAL_FORMULAS.md)). The mathematics falls
 out exactly, which is the signature of a viewpoint, not new content; the contribution is the explicit
-Q per combination (closing Q6), the second condition (closing Q7), and the bit-level reading that ties
-them together.
+Q per combination (closing Q6) and the second condition (closing Q7).
 
-That reading rhymes with the [PTF result](PTF_PALINDROME_BREAKING_PERTURBATIONS.md) without collapsing
-into it. There, the per-site closure law was found to ride on bit_a (the light / U(1) axis), not on
-the spectral palindrome. Here too the load-bearing discriminator for the hard cases is bit_a,
-while the truly line sits on bit_b. What is genuinely shared is the axis: under Z-dephasing the active
-structural coordinate is bit_a. What is specific, and must not be merged, is the theorem: PTF's bit_a
-governs a dynamical trajectory closure, this bit_a governs whether a spectral symmetry operator exists
-at all. The same axis carries two different statements, a parallel, not one unified law.
+The [PTF result](PTF_PALINDROME_BREAKING_PERTURBATIONS.md) is another statement. There, the per-site closure
+law was found to ride on bit_a (the light / U(1) axis), not on the spectral palindrome, and it governs a
+trajectory. Here the question is whether a spectral symmetry operator exists, and bit_a alone does not decide it.
 
 No new typed claim is warranted. The two axes are already typed (F87/F88a/F108 and the trichotomy
 classifier), and the result is a reading of them plus an explicit construction; like the PTF finding it

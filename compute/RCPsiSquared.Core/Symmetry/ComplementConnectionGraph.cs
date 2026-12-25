@@ -146,9 +146,13 @@ public static class ComplementConnectionGraph
     /// <summary>Real doubles scaled exactly to integers by one common power of two: every finite double is
     /// m·2^e with an integer m, so the scaled values are the inputs times 2^s with no rounding, and kernel
     /// dimensions do not see the common factor.</summary>
-    public static BigInteger[] DyadicIntegers(IReadOnlyList<double> values)
+    public static BigInteger[] DyadicIntegers(IReadOnlyList<double> values) => DyadicIntegers(values, out _);
+
+    /// <summary><see cref="DyadicIntegers(IReadOnlyList{double})"/> with the exponent s of the common factor
+    /// 2^s, <paramref name="shift"/>, for a caller that reports a number in the inputs' own unit.</summary>
+    public static BigInteger[] DyadicIntegers(IReadOnlyList<double> values, out int shift)
     {
-        int shift = 0;
+        int s = 0;
         foreach (double v in values)
         {
             if (!double.IsFinite(v)) throw new ArgumentException($"a coefficient is not finite: {v}", nameof(values));
@@ -159,8 +163,9 @@ public static class ComplementConnectionGraph
             if (exponent == 0) exponent = 1; else mantissa |= 1L << 52;
             int e = exponent - 1075;                                // v = ±mantissa·2^e
             int trailing = BitOperations.TrailingZeroCount(mantissa);
-            shift = Math.Max(shift, -(e + trailing));
+            s = Math.Max(s, -(e + trailing));
         }
+        shift = s;
         return values.Select(v =>
         {
             if (v == 0) return BigInteger.Zero;
@@ -168,9 +173,9 @@ public static class ComplementConnectionGraph
             int exponent = (int)((bits >> 52) & 0x7FF);
             long mantissa = bits & 0xFFFFFFFFFFFFFL;
             if (exponent == 0) exponent = 1; else mantissa |= 1L << 52;
-            int e = exponent - 1075 + shift;
+            int e = exponent - 1075 + s;
             var m = new BigInteger(mantissa) * (v < 0 ? -1 : 1);
-            return e >= 0 ? m << e : m >> -e;                       // exact: shift was chosen so no bit is lost
+            return e >= 0 ? m << e : m >> -e;                       // exact: s was chosen so no bit is lost
         }).ToArray();
     }
 }

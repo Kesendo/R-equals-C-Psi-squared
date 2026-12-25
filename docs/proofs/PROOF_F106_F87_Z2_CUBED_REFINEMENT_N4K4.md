@@ -2,7 +2,7 @@
 
 **Status:** Tier 1 derived (empirical anchor; mixed k-stability outcome at k=4)
 **Date:** 2026-05-24
-**Anchor:** N=4, k_body=4, 4248 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs
+**Anchor:** N=4, k=4, 4248 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs
 **Regenerate:** SLOW_F106_BATCH tool, ~4min PLINQ on Tom's 24-core machine (~40min sequential) writing `simulations/results/f87_z2cubed_split_n4_k4_counts.json`
 
 ## Abstract
@@ -11,17 +11,16 @@ F103 named the five Z₂³ sub-cell patterns at the (N=4, k=3) anchor. F105 conf
 
 The answer is mixed, and the mixed answer is the interesting result. Three of the five sub-statements survive structurally: truly stays y_par=0-pure at every cell where it appears, mother soft (the Klein (0,0) soft) stays y_par=1-pure across all three dephase letters, and the off-diagonal cells keep their partition into Pattern B and Pattern C. The two purity statements are the alphabet-driven invariants; Pattern B is a whole cell gone soft, so its numbers follow that cell's enumeration, from the asymmetric 55:21 or 21:55 at k=3 to a symmetric (528, 528) at k=4 ([F103 §8](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md)). Two sub-statements reshape under the body-count bump: the diagonal hard 42:8 mixed split sharpens to fully polarized 228:0 (a 100% pure y_par signature), and the diagonal soft 13:13 symmetry breaks to an asymmetric 300:528.
 
-The k=4 enumeration is qualitatively different from k=3 because the underlying Klein cell counts redistribute. Klein (0,0) goes from a 45-vs-21 split at k=3 to a 780-vs-300 split at k=4 (a quadratic blow-up in the y_par=0 letters), and the off-diagonal cells become fully balanced 32-vs-32 at k=4 (versus the asymmetric 10-vs-6 at k=3). The Pi^2-class trichotomy itself is N-stable per F85, but the y_par sub-refinement is not: it depends on k and N together, pure at full support (N = k, as at k = 4, N = 4 here) and biased below it at k = 3 (the F103 anchor sits at N = 4).
+The k=4 enumeration is qualitatively different from k=3 because the underlying Klein cell counts redistribute. Klein (0,0) goes from a 45-vs-21 split at k=3 to a 780-vs-300 split at k=4 (a quadratic blow-up in the y_par=0 letters), and the off-diagonal cells become fully balanced 32-vs-32 at k=4 (versus the asymmetric 10-vs-6 at k=3). The Π²-class of a word is the same at every N (F85), but the y_par split of the hard pairs is not: it depends on k and N together, pure at full support (N = k, as at k = 4, N = 4 here) and biased below it at k = 3 (the F103 anchor sits at N = 4).
 
-The diagnostic upshot is that the Z₂³ refinement has two structural tiers: invariants that hold across all (N, k) regimes (the two purity statements and the off-diagonal B/C partition), and ratios anchored at (k, N) (the diagonal split, pure at full support N = k and biased below it). For practical use, anything that depends on the 42:8 ratio is a number of k = 3 below full support; anything that depends on the y_par purity of truly / mother-soft is universal. F107, F109, F110, F111 and F103 §8 elsewhere give the closed-form derivations for the universal pieces; F106 here is the empirical anchor that motivated separating universal from (k, N)-specific in the first place.
+The diagnostic upshot is that the Z₂³ refinement has two structural tiers: invariants that hold across all (N, k) regimes (the two purity statements and the off-diagonal B/C partition), and ratios anchored at (k, N) (the diagonal split, pure at full support N = k and biased below it at k = 3, 4 and 5). For practical use, anything that depends on the 42:8 ratio is a number of k = 3 below full support; anything that depends on the y_par purity of truly / mother-soft is universal. F107, F109, F110, F111 and F103 §8 elsewhere give the closed-form derivations for the universal pieces; F106 here is the empirical anchor that motivated separating universal from (k, N)-specific in the first place.
 
 ## 1. Context
 
 F103 anchored the F87 Z₂³ refinement at N=4 k=3 (294 Z₂³-homogeneous +
-Y-par-homogeneous k=3 Pauli pairs). F105 confirmed F85's N-stability lift at
-the y_par axis: identical counts at N=5 k=3 to F103. F106 tests the
-orthogonal axis (k-stability) at N=4 k=4. F85 does NOT predict k-stability
-of the y_par sub-refinement; the k=4 enumeration shifts on every Klein cell:
+Y-par-homogeneous k=3 Pauli pairs). F105 found the counts
+N-stable at the y_par axis: identical at N=5 k=3 to F103. F106 tests the
+orthogonal axis (k-stability) at N=4 k=4. The k=4 enumeration shifts on every Klein cell:
 Klein (0,0) goes from 45/21 (y_par 0/1) at k=3 to 780/300 at k=4, while the
 off-diagonal cells (0,1)/(1,0) go from 55/21 to a fully symmetric 528/528,
 and (1,1) inverts from 21/55 to the same 528/528. The structural worry from
@@ -43,14 +42,14 @@ without redefinition.
 - Diagonal soft 13:13 symmetry: **BROKE** (the per-diagonal-cell y_par symmetry became asymmetric 300:528 for Z/X and 528:300 for Y).
 - Off-diagonal B/C partition: **HELD** (the same three Pattern C and three Pattern B cells; Pattern B's numbers follow its cell's enumeration, (528, 528) at k=4; Section 3.5).
 
-The k=4 enumeration is genuinely different (4248 vs 294 pairs; 12744 vs 882 classifications); some F103 sub-statements were y_par-axis invariants that genuinely lift across k (the two purity statements and the off-diagonal B/C partition survive), while others were ratios anchored at (k, N): the diagonal hard split is pure at full support (N = k) and biased below it, and the k = 3 anchor sits below full support while the k = 4 anchor sits at it.
+The k=4 enumeration is genuinely different (4248 vs 294 pairs; 12744 vs 882 classifications); some F103 sub-statements were y_par-axis invariants that genuinely lift across k (the two purity statements and the off-diagonal B/C partition survive), while others were ratios anchored at (k, N): the diagonal hard split is pure at full support (N = k) and biased below it at k = 3, 4 and 5, and the k = 3 anchor sits below full support while the k = 4 anchor sits at it.
 
 ## 2. Method
 
-12744 classifications (4248 pairs × 3 dephase letters {Z, X, Y}) at N=4 via F104's `PauliPairTrichotomy.Classify(IReadOnlyList<PauliTerm>, ChainSystem, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN4K4Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN4K4Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n4_k4_counts.json`. Runtime: 3m 59s PLINQ on 24 cores.
+12744 classifications (4248 pairs × 3 dephase letters {Z, X, Y}) at N=4 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN4K4Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN4K4Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n4_k4_counts.json`. Runtime: 3m 59s PLINQ on 24 cores.
 
 Enumeration constraints (k_body now 4, not 3; pair count is 4248):
-- Both terms have k_body=4 (no identity-padded letters; total non-identity 4^4 - 1 = 255 letter strings per term before pair filter)
+- Both terms are words of four letters from {I, X, Y, Z}, the all-identity word left out (4^4 − 1 = 255 words per term before the pair filter)
 - Both terms share the same Klein index (bit_a, bit_b)
 - Both terms share the same y_par (#Y mod 2)
 - Pair is unordered (deduplicated)

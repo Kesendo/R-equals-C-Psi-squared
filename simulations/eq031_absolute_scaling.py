@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EQ-031 step (a): test the absolute closed-form for ‖M(N)‖_F².
 
-The ratio formulas in framework.py are:
+The ratio formulas of the framework (palindrome_residual_norm_ratio_squared in simulations/framework/lindblad.py) are:
   main class         ratio² = 4·k / (k − 1)
   single-body class  ratio² = 4·(2k − 1) / (2k − 3)
 
@@ -16,7 +16,8 @@ This script computes ‖M(N)‖² at N=2, 3, 4, 5 for representative Hamiltonian
 across the trichotomy and tests both forms by extracting c_H from N=2 and
 predicting N=3, 4, 5.
 
-Prediction passes if measured / predicted = 1.000 to 4-decimal precision.
+It fails (exit 1) unless measured / predicted = 1 to 1e-12 on every row and ‖M‖² stays below 1e-24 on the
+truly rows; both are rounding of sums of up to 4^(2N) terms.
 """
 import math
 import sys
@@ -58,10 +59,10 @@ TEST_CASES = [
     # truly Hamiltonians (M=0 expected, can't extract c)
     ('XX+YY (truly)',  [('X','X'), ('Y','Y')], 'truly'),
     ('IX+XI (truly)',  [('I','X'), ('X','I')], 'truly'),
-    # main soft
+    # main class
     ('IX+IY (soft)',   [('I','X'), ('I','Y')], 'main'),
     ('XY+YZ (hard)',   [('X','Y'), ('Y','Z')], 'main'),
-    ('XX+YZ (hard)',   [('X','X'), ('Y','Z')], 'main'),
+    ('XX+YZ (soft)',   [('X','X'), ('Y','Z')], 'main'),
     ('IX+IZ (hard)',   [('I','X'), ('I','Z')], 'main'),
     ('XY+ZX (hard)',   [('X','Y'), ('Z','X')], 'main'),
     # single-body class
@@ -108,10 +109,12 @@ def main():
 
     all_main_ratios = []
     all_sb_ratios = []
+    truly_norms = []
     for label, terms, cls in TEST_CASES:
-        if cls == 'truly':
-            continue  # ‖M‖²=0 by definition, can't anchor
         norms = [m_norm_sq(N, terms) for N in Ns]
+        if cls == 'truly':
+            truly_norms.extend(norms)
+            continue  # ‖M‖²=0 by definition, can't anchor
         c_H = norms[0]
         F = F_main if cls == 'main' else F_single_body
         ratios = [norms[i] / (c_H * F(Ns[i])) for i in range(1, len(Ns))]
@@ -134,6 +137,10 @@ def main():
         print(f"  single-body class: n={len(arr)}, "
               f"min={arr.min():.6f}, max={arr.max():.6f}, "
               f"mean={arr.mean():.6f}, std={arr.std():.2e}")
+
+    assert len(all_main_ratios) == 15 and len(all_sb_ratios) == 6
+    if max(abs(r - 1) for r in all_main_ratios + all_sb_ratios) > 1e-12 or max(truly_norms) > 1e-24:
+        sys.exit("a row misses its absolute formula")
 
 
 if __name__ == "__main__":

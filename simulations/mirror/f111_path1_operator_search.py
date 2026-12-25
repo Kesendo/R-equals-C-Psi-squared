@@ -15,9 +15,7 @@ Per D:
   D = X: permutations (I<->Z, X<->Y) and (I<->Y, X<->Z)
   D = Y: permutations (I<->X, Y<->Z) and (I<->Z, X<->Y)
 
-Phase variants: 4 phase choices per label = 256 phase combos per permutation,
-but reduced to {+1, -1, +i, -i} per label. We additionally enforce M^2 = +/- I_4
-diagonal (so the 2-cycle phase products are +/-1).
+Phase variants: {+1, -1, +i, -i} per label = 256 phase combos per permutation.
 
 The diagonal cell of D under D-dephasing has off-y_par(D) sector with:
   D=Z: #X odd, #Y odd, #Z even   (sigma = -2 in p^2 etc.)
@@ -40,10 +38,7 @@ from collections import Counter
 
 import numpy as np
 
-RESULTS_DIR = (
-    r"D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared"
-    r"\simulations\results"
-)
+RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 OUT_LOG = os.path.join(RESULTS_DIR, "f111_path1_operator_search.txt")
 f_log = open(OUT_LOG, "w", buffering=1)

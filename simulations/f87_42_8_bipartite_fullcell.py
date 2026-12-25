@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full diagonal-cell test: F87 soft <=> H's hopping graph bipartite, for ALL cell pairs.
+"""Full diagonal-cell test: F87 soft <=> H's hopping graph bipartite, for all cell pairs of equal Y parity.
 
 Covers templates (pure-D, all-diagonal), single-diagonal, and mixed terms, both y-parities,
 all three dephase letters. If soft<=>bipartite holds cell-wide with zero mismatches, the

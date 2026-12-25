@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """F87 first-order-block premise: the genericity backbone (scout, 2026-06-04).
 
-The windowed converse non-bipartite ⟹ hard is derived (PROOF_F103 §7.5) modulo ONE premise:
+PROOF_F103 §7.3 proves the converse non-bipartite ⟹ hard at every γ > 0, by the count of the two
+ends of the spectrum. This scout belongs to the road on the letters (§7.5), which rests on ONE premise:
 the ω=0 first-order block asymmetry ⟺ the all-orders F87 break. Decomposed:
   - soft direction (c=0 ⟺ bipartite ⟹ soft all-orders): closed via the chiral K.
   - hard direction (c≠0 ⟹ hard): a perturbation/analyticity argument. c≠0 ⟹ break = c·γ + O(γ²)

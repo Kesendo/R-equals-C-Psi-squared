@@ -10,10 +10,9 @@ namespace RCPsiSquared.Diagnostics.F84;
 ///   ‖D_{AmplDamp, odd}‖_F = √(Σ_l (γ_↓_l − γ_↑_l)²) · 2^(N−1)
 /// </code>
 ///
-/// <para>The F81 violation depends only on the net cooling rate Δγ_l = γ_↓_l − γ_↑_l. At
-/// thermal equilibrium γ_↓ = γ_↑ (detailed balance), the violation vanishes even though
-/// both channels are active — the F81 violation isolates the vacuum-fluctuation contribution
-/// (temperature-independent).</para>
+/// <para>The F81 violation depends only on the net cooling rate Δγ_l = γ_↓_l − γ_↑_l. At equal
+/// rates it vanishes even though both channels are active. For a photon bath Δγ = γ_0 at every
+/// temperature, so the violation isolates the vacuum-fluctuation contribution.</para>
 ///
 /// <para>Pauli-channel dissipators D[Z], D[X], D[Y] do NOT contribute to the violation
 /// (Pauli-Channel Cancellation Lemma in PROOF_F84): they are Π²-symmetric. Of the channels

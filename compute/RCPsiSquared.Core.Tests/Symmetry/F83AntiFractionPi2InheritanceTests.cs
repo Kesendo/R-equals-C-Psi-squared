@@ -43,8 +43,7 @@ public class F83AntiFractionPi2InheritanceTests
     [Fact]
     public void MNormCoefficientForEvenNontruly_IsExactlyEight()
     {
-        // 8 = a_{-2} on the dyadic ladder; encodes n_YZ=2 for Π²-even non-truly
-        // via F49's 2^(N+2)·n_YZ mechanism.
+        // 8 = a_{-2} on the dyadic ladder: a Π²-even non-truly word leaves its residual on both sides of ρ.
         Assert.Equal(8.0, BuildClaim().MNormCoefficientForEvenNontruly, precision: 14);
     }
 

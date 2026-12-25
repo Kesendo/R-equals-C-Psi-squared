@@ -31,12 +31,12 @@ public sealed record PauliPairBondTerm(PauliLetter LetterA, PauliLetter LetterB)
 /// <para>This is the **algebraic** cut over a Hamiltonian, computed from the per-term
 /// bit_b parities and #Y/#Z counts. It is complementary to the **spectral** 3-way
 /// <c>RCPsiSquared.Diagnostics.F87.TrichotomyClass</c> (which classifies via the F1 residual
-/// + spectrum-pairing test on the actual Liouvillian). The two cuts agree on all canonical
-/// cases verified to date but use independent definitions; the algebraic one needs no L-build.</para>
+/// + spectrum-pairing test on the actual Liouvillian) and needs no L-build. The two are different
+/// cuts: XY and XY + XZ are both Π²-odd, and under Z-dephasing the first is soft, the second hard.</para>
 /// </summary>
 public enum Pi2Class
 {
-    /// <summary>Every term is truly (#Y even AND #Z even per term). M = 0 by Master Lemma.</summary>
+    /// <summary>Every term is truly (#Y even AND #Z even per term); such a term leaves nothing in M.</summary>
     Truly,
     /// <summary>Every term has Π²-parity = 1 (Π²-odd). For 2-body bilinears these are the eight
     /// pairs with one letter from {Y, Z} and the other from {I, X}: the four identity-free ones

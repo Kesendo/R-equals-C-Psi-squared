@@ -134,7 +134,7 @@ public class F1T1AmplitudeDampingPi2InheritanceTests
         var f = Build();
         _out.WriteLine("");
         _out.WriteLine("    F1 T1-amplitude-damping closed form:");
-        _out.WriteLine("    ‖M‖² = 2^(N+2)·n_YZ·‖H‖²_F  +  4^(N−1)·[3·Σγ² + 4·(Σγ)²]");
+        _out.WriteLine("    ‖M‖² = 2^(N+2)·n_YZ·‖H′‖²_F  +  4^(N−1)·[3·Σγ² + 4·(Σγ)²]");
         _out.WriteLine("");
         _out.WriteLine("     N | 2^(N+2) | ladder | 4^(N−1) | ladder | qubit-count");
         _out.WriteLine("    ---|---------|--------|---------|--------|------------");

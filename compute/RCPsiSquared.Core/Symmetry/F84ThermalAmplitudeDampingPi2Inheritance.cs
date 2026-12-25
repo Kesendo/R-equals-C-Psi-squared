@@ -44,7 +44,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <code>
 ///   Vacuum (T = 0):       γ_↑ = 0, full F82, violation = √(Σγ²_↓)·2^(N−1)
-///   Detailed balance:     γ_↓ = γ_↑, violation = 0  (T → ∞ limit)
+///   Equal rates:          γ_↓ = γ_↑, violation = 0  (no photon bath with γ_0 > 0)
 ///   Finite T:             γ_↓ > γ_↑ > 0, violation = γ_0·√N·2^(N−1)
 ///                                                    (vacuum-only, T-independent)
 /// </code>
@@ -153,8 +153,8 @@ public sealed class F84ThermalAmplitudeDampingPi2Inheritance : Claim, IZ2AxisCla
         Math.Abs(AmplitudeDampingNormUniform(gammaCool, 0.0, N) -
                  F82.T1DissipatorNormUniform(gammaCool, N)) < 1e-12;
 
-    /// <summary>Detailed balance regime: γ_↓ = γ_↑ → violation = 0 (T → ∞ limit
-    /// where thermal symmetry cancels the palindrome break).</summary>
+    /// <summary>Equal rates: γ_↓ = γ_↑ → violation = 0. A photon bath with γ_0 > 0 does not
+    /// reach them: its Δγ = γ_0 at every temperature.</summary>
     public bool DetailedBalanceGivesZeroViolation(double gamma, int N) =>
         Math.Abs(AmplitudeDampingNormUniform(gamma, gamma, N)) < 1e-15;
 
@@ -208,7 +208,7 @@ public sealed class F84ThermalAmplitudeDampingPi2Inheritance : Claim, IZ2AxisCla
             yield return new InspectableNode("Pauli-Channel Cancellation Lemma",
                 summary: "D[Z], D[X], D[Y] and every Pauli-string dissipator are Π²-symmetric → contribute 0 to f81 violation. Odd content needs a jump mixing bit_b parity: σ⁻ (cooling) and σ⁺ (heating) here, cancelling at equal rates.");
             yield return new InspectableNode("Three regimes",
-                summary: "Vacuum (T=0): γ_↑=0, full F82; Detailed balance (T→∞): γ_↓=γ_↑, violation=0; Finite T: γ_↓>γ_↑>0, violation = γ_0·√N·2^(N-1) (T-independent vacuum-only)");
+                summary: "Vacuum (T=0): γ_↑=0, full F82; Equal rates (no photon bath with γ_0>0): γ_↓=γ_↑, violation=0; Finite T: γ_↓>γ_↑>0, violation = γ_0·√N·2^(N-1) (T-independent vacuum-only)");
             yield return new InspectableNode("Thermodynamic interpretation",
                 summary: "γ_↓ = γ_0·(n_th+1), γ_↑ = γ_0·n_th, Δγ = γ_0 (vacuum component, T-independent). f81 violation IS a quantum-statistical fingerprint of zero-point fluctuations.");
             // Verified table values

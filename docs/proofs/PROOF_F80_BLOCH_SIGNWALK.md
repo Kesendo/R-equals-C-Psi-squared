@@ -5,6 +5,7 @@
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:**
 - [PROOF_SVD_CLUSTER_STRUCTURE.md](PROOF_SVD_CLUSTER_STRUCTURE.md) (F78 single-body, F79 Π²-block, Master Lemma, Anti-Hermitian)
+- [PROOF_PI_FACTORS_AS_R_TIMES_D.md](PROOF_PI_FACTORS_AS_R_TIMES_D.md) (Π(ρ) = ρᵀ·X^⊗N)
 - [`framework/symmetry.py`](../../simulations/framework/symmetry.py) (Π construction)
 - [`framework/lindblad.py`](../../simulations/framework/lindblad.py) (`palindrome_residual`)
 - Numerical verification: [`pi2_odd_universality_data_sweep.py`](../../simulations/pi2_odd_universality_data_sweep.py) (N=3-6, all topologies); [`results/n7_bloch_signwalk_verification.txt`](../../simulations/results/n7_bloch_signwalk_verification.txt) (N=7 full SVD); pytest `test_F80_bloch_signwalk_chain_pi2_odd`.
@@ -16,13 +17,13 @@ The structural identity behind them, M = −2i·(H⊗I) or +2i·(I⊗Hᵀ), rest
 per-bond lemma and so holds on any graph, at any body count, whenever every
 bond carries the same Step-5 sign s. The cluster values are closed for the three
 two-body graph families (chain, star, ring); for generic k-body terms they are
-not established, since the JW map no longer gives a free-fermion bilinear.
+not established.
 
 **Scope:** chain bond-summed Π²-odd 2-body Hamiltonian H = c · Σ_{l=0}^{N-2} (P_l ⊗ Q_{l+1}) on N-site open chain, with (P, Q) ∈ {(X,Y), (X,Z), (Y,X), (Z,X)}, under uniform Z-dephasing γ.
 
 ## What this means
 
-Some chains sit squarely in front of the mirror: the list of their decay rates reads the same from either end, every mode paired with a partner across the centre. That pairing is the mirror (the framework's palindrome symmetry, written Π·L·Π⁻¹). Those are the "truly" Hamiltonians (Heisenberg, XXZ), and with no dephasing their mirror is exact. Other chains miss it before any noise is even added: a bond that puts X on one site and Y on the next already breaks the pairing. The question this proof answers is, for a chain that misses the mirror this way, by how much, and is the miss a shape or just an accident?
+Some chains sit squarely in front of the mirror: the mirror Π turns their generator into its own negative, up to a shift set by the noise (the framework's palindrome symmetry, Π·L·Π⁻¹ = −L − 2σ), and so the list of their decay rates reads the same from either end, every mode paired with a partner across the centre. Those are the "truly" Hamiltonians (Heisenberg, XXZ). Other chains miss this mirror before any noise is even added: a bond that puts X on one site and Y on the next already fails the equation. (Their rates can still pair, through another mirror: the X-Y chain is *soft* in the sense of [F87](../ANALYTICAL_FORMULAS.md#f87).) The question this proof answers is, for a chain that misses the mirror this way, by how much, and is the miss a shape or just an accident?
 
 The miss is not an accident. It is the Hamiltonian itself. Write down the mirror-defect M, the operator that records exactly how far the chain falls short of a perfect mirror, and its spectrum turns out to be the chain's own energy spectrum, doubled and turned onto the imaginary axis: Spec(M) = ±2i·Spec(H). The defect is literally the Hamiltonian, copied unchanged into the larger operator space and scaled by 2i; the extra room in that space is a passive echo that only multiplies how often each value appears. The chain carries its own ruler: the Hamiltonian is the distance to the mirror. (There is a second way to miss, a Y-Z bond in place of the X-Y one, where the defect comes out as the energy gaps rather than the energies themselves; the proof covers that case too. The clean headline is the first.)
 
@@ -34,52 +35,67 @@ And the whole thing is an old idea in new clothes. In 1937 Ettore Majorana wrote
 
 The M-residual clusters of chain Π²-odd 2-body Hamiltonians under Z-dephasing carry a specific magnitude pattern. Observed empirically: the cluster norm is the absolute value of a sign-weighted sum over the open-chain Bloch-mode dispersion, with signs ±1 on each mode. The question is whether this sign-walk has a closed-form structural origin or whether the signs are coincidental at the tested N values.
 
-The proof says structural. A Jordan-Wigner transformation reduces the bond-summed Π²-odd 2-body Hamiltonian to a Majorana-bilinear free-fermion model whose single-particle spectrum is the standard open-chain cosine dispersion. Under the Z-dephasing dissipator, the M-clusters inherit the single-particle eigenvalue spectrum with a specific sign assignment per mode, given by the per-site Π² action on the corresponding mode. The signs work out to ±1 on each mode, and the cluster norm is the absolute value of the sign-weighted sum.
+The proof says structural. A Jordan-Wigner transformation reduces the bond-summed (X,Y) Hamiltonian to a Majorana-bilinear free-fermion model whose single-particle spectrum is the standard open-chain cosine dispersion; one turn, the same on every site, carries it onto each of the other three letter pairs. A per-site computation with Π shows that M is H itself on one side of the operator space, scaled by 2i. A cluster value is therefore twice the modulus of a many-body energy, and the many-body energies are the sign-weighted sums over the modes, one sign per mode for filled or empty, every choice of signs occurring.
 
-The proof has seven steps. Steps 1-4 carry the JW reduction and the dispersion
-identification. Step 5 is the per-site Π² action computation that pins down the
-sign on each mode. Steps 6-7 assemble the sign-walk formula. The resulting
-cluster locations are verified to machine precision through N=7.
+The proof has seven steps. Steps 1-4 carry the JW reduction, the dispersion and
+the four letter pairs. Step 5 computes, site by site, what Π does to the commutator
+with H. Steps 6-7 assemble the sign-walk formula. The resulting cluster locations
+are verified to machine precision through N=7.
 
 The theorem's cluster-value formula is the open-chain two-body result for the
 four stated Π²-odd bilinears. The structural identity under it reaches much
 further, because Step 5 is proven bond by bond.
 
-**Reach beyond the chain.** The Step-5 lemma Π·[bond,·]·Π⁻¹ = s·{bond,·} uses
-only the two sites of the bond it is about. Nothing in it knows where the other
-bonds sit, how many there are, or what coefficient each carries, so the sum over
-bonds goes through on any graph: for any H that is a sum of Π²-odd bonds sharing
-one sign s, with any per-bond coefficients,
-M = −2i·(H⊗I) (s = +1) or M = +2i·(I⊗Hᵀ) (s = −1), and Spec(M) = 2i·Spec(H) up to
-the sign that s fixes. The per-site factor behind the flip is (−1)^{n_Y+n_Z}, so
-the same argument covers Π²-odd bonds of any body count; the committed checks run
-ring, star, 3-body (X,X,Y) and 4-body (X,X,X,Y) at N = 4, 5
-(`F80ExtensionExplorationTests`). A graph with ordered (P, Q) bonds needs an
-orientation for each bond to define H at all (on the complete graph H(i→j) ≠ H(j→i));
-the identity holds for whichever orientation is chosen.
+**Reach beyond the chain.** Step 5 is one case of a line that holds for every
+Hamiltonian. Π is the transpose followed by right multiplication with F = X^⊗N,
+Π(ρ) = ρᵀ·F ([Π_Z = R·D](PROOF_PI_FACTORS_AS_R_TIMES_D.md)). A Pauli word T with
+n_Y letters Y and n_Z letters Z obeys Tᵀ = (−1)^{n_Y}·T and
+T·F = (−1)^{n_Y+n_Z}·F·T, so
 
-The same lemma settles the Π²-even bonds. With n_Y + n_Z even the flip is absent,
-so Π·[bond,·]·Π⁻¹ = −ε_P·ε_Q·[bond,·] and the bond's piece of M is
-(1 − ε_P·ε_Q)·L_{H_bond}. For XX, YY, ZZ (ε_P·ε_Q = +1) that is zero: the truly
-bonds, the exact mirror. For (Y,Z) and (Z,Y) (ε_P·ε_Q = −1) it is M = 2·L_H =
-−2i·[H,·], so Spec(M) is 2i times the energy differences λ_a − λ_b, the Bohr
-frequencies, rather than the energies. The mirror-defect is always ±2i times a
-Hamiltonian object: **H⊗I for Π²-odd** (one-sided, the single energies) and
-**[H,·] for Π²-even non-truly** (two-sided, the energy gaps). The Π²-parity of the
-bond is the switch.
+    Π(Tρ) = ρᵀ·Tᵀ·F = (−1)^{n_Z}·Π(ρ)·T,
+    Π(ρT) = Tᵀ·ρᵀ·F = (−1)^{n_Y}·T·Π(ρ).
 
-Mixed-letter Hamiltonians need no separate sign-walk. M = Π·L_H·Π⁻¹ + L_H is
-linear in H (the dissipator and the 2σ·I term cancel via F1, which is the Master
-Lemma's γ-independence), so M(H₁ + H₂) = M(H₁) + M(H₂) identically. A Hamiltonian
-mixing Π²-odd bonds of both signs, or odd with even, gets the sum of its per-bond
-pieces; it is then no longer proportional to one H⊗I. Collect the pieces by the
-side they act on: M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R, with H_L the s = +1 bonds plus the
-Π²-even non-truly ones and H_R the s = −1 bonds plus the same Π²-even ones. Left and
-right multiplication commute, so Spec(M) = {−2i·a + 2i·b : a ∈ Spec H_L,
-b ∈ Spec H_R}, purely imaginary because H_L and H_R are Hermitian; it is not a
-combination of the per-bond spectra, and an even bond enters both sides.
+The mirror carries each side over to the other, at a sign. (This is the swap rule of
+[F155, Lemma 2](PROOF_F155_PHYSICAL_GENERATOR_POLARITY_BREAK.md), stated there in the
+pairing in which the framework reads its matrices, where the two signs stand exchanged.)
+By the Master Lemma the dissipator and the shift cancel, M = L_H + Π·L_H·Π⁻¹. For a
+word T the first part is −i·Tρ + i·ρT and the second i·(−1)^{n_Y}·Tρ − i·(−1)^{n_Z}·ρT:
+on the left the two cancel when n_Y is even and add up when it is odd, on the right the
+same holds with n_Z. Over all words of H,
 
-The cluster *values* are the graph's dispersion, one per family:
+    M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z,
+
+where H_Y holds the words of H with an odd number of Y's and H_Z those with an odd
+number of Z's. The graph, the body count, the coefficients and N do not enter. Under
+X-dephasing, with its own mirror, H_X takes the place of H_Z; under Y-dephasing H_Z
+stands on the left and H_Y on the right (the signs per site are in
+[F107, Step 1](PROOF_F107_TRULY_Y_PARITY_ZERO_PURITY.md)).
+[`f80_every_word.py`](../../simulations/f80_every_word.py) checks the line exactly for
+all three letters, on every word up to N = 5. Under Z-dephasing a word is of one of
+three kinds:
+
+- **Both numbers even** (the truly words, XX, YY and ZZ among them): it stands on
+  neither side and leaves nothing.
+- **One of them odd** (Π²-odd): it stands on one side. If that is the same side for all
+  words of H, then M = −2i·(H⊗I) (s = +1 in Step 5, as for (X,Y) and (Y,X)) or
+  M = +2i·(I⊗Hᵀ) (s = −1, as for (X,Z) and (Z,X)), and Spec(M) is −2i·Spec(H) or
+  +2i·Spec(H), the single energies. The two are the same set: F anticommutes with every
+  such word, F·H·F = −H, so the energies lie symmetric about zero.
+- **Both odd** (Π²-even non-truly, as (Y,Z) and (Z,Y)): it stands on both sides. If all
+  words of H do, then M = 2·L_H = −2i·[H,·], and Spec(M) is 2i times the energy
+  differences λ_a − λ_b, the Bohr frequencies, rather than the energies.
+
+Left and right multiplication commute, so for any H
+Spec(M) = {−2i·a + 2i·b : a ∈ Spec H_Y, b ∈ Spec H_Z}, purely imaginary because H_Y
+and H_Z are Hermitian, and for a Hamiltonian that mixes the kinds in general not
+2i·Spec(H). Spec(M) = ±2i·Spec(H) is checked on ring, star and 3-body (X,X,Y) at
+N = 4, 5 and on 4-body (X,X,X,Y) at N = 5 (`F80ExtensionExplorationTests`). A graph with
+ordered (P, Q) bonds needs an orientation for each bond to define H at all (on the
+complete graph H(i→j) ≠ H(j→i)); the line holds for whichever orientation is chosen.
+
+The cluster *values* are the graph's dispersion, one per family, and they do depend on
+the orientation; here the (X,Y) bonds run one way along the chain, one way round the
+ring, and out from the star's hub:
 - **Chain** (path graph): the open-chain cosine 2cos(πk/(N+1)), the Theorem below.
 - **Star**: H_star = Σ_s X_hub·Y_s = X_hub ⊗ (Σ_s Y_s) *factorizes*. With m = N−1
   spokes, the m commuting spoke-Y's give Σ_s Y_s the spectrum m − 2j (j = 0..m), the
@@ -88,13 +104,14 @@ The cluster *values* are the graph's dispersion, one per family:
   the singular values of M are {2, 6}; at N = 5 they are {4, 8} plus the kernel.
   The star's dispersion is the spoke sum, not a cosine.
 - **Ring** (cycle graph): the closed boundary brings the Jordan-Wigner parity
-  twist in, so the ring is the cyclic free fermion 2cos(2π(k+a)/N) in *two*
+  twist in, so the ring is the cyclic free fermion 2sin(2π(k+a)/N) in *two*
   sectors, periodic a = 0 and anti-periodic a = ½, and the clusters are the
-  sign-walk sums over both, unioned. At N = 4 that is {4} from a = 0 and {4√2} from
-  a = ½; at N = 6 it is {4, 8} and {4√3}. The kernel comes from the anti-periodic
-  sector at N = 4 and from both sectors at N = 6.
-  The open chain has only the one sector, which is why its dispersion is a single
-  cosine; the closed loop has two.
+  sign-walk sums over the positive energies of each, unioned. At N = 4 that is {4}
+  from a = 0 and {4√2} from a = ½; at N = 6 it is {4√3} and {4, 8}. The kernel comes
+  from the anti-periodic sector at N = 4 and from both sectors at N = 6. At odd N the
+  two sectors carry the same energies: {2√3} at N = 3, where the three bonds
+  anticommute in pairs and H² = 3.
+  The open chain has only the one sector; the closed loop has two.
 
 What stays open is the cluster-value formula for generic k-body terms (see below
 the table).
@@ -113,7 +130,7 @@ for sign-vectors (σ_1, ..., σ_{⌊N/2⌋}) ∈ {±1}^{⌊N/2⌋}, where
 
 is the open-chain free-fermion single-particle dispersion at unit coupling (the sign-walk σ_k is unrelated to the palindrome shift σ = Nγ above; Step 2's spectrum is c·ε(k) and Step 6's Bogoliubov energies are E_k = 2|c|·ε(k)). If `m = floor(N/2)` and `r(v)` sign vectors land on the same absolute value `v`, that cluster's multiplicity is `r(v) * 4^N / 2^m`. The multiplicities are equal only when the collision counts `r(v)` are equal, as they are in the N=3–7 table; they need not be equal at larger N.
 
-Since M = ∓2i·(H⊗I) is normal (H Hermitian), its singular values are the moduli of its purely-imaginary eigenvalues, so "cluster value" = |Spec(M) entry| = 2·|Spec(H) entry|; this is why the Theorem's singular-value clusters and the Step-5 statement Spec(M) = ±2i·Spec(H) are the same fact.
+Since M = −2i·(H⊗I) or +2i·(I⊗Hᵀ) is normal (H Hermitian), its singular values are the moduli of its purely-imaginary eigenvalues, so "cluster value" = |Spec(M) entry| = 2·|Spec(H) entry|; this is why the Theorem's singular-value clusters and the Step-5 statement Spec(M) = ±2i·Spec(H) are the same fact.
 
 ---
 
@@ -127,17 +144,16 @@ Since M = ∓2i·(H⊗I) is normal (H Hermitian), its singular values are the mo
 | 6 | 3 | {1.802, 1.247, 0.445} | {6.988, 5.208, 2.000, 0.220} | 1024 | ✓ |
 | 7 | 3 | {1.848, 1.414, 0.765} | {8.0547, 4.9932, 2.3978, 0.6636} | 4096 | ✓ |
 
-All entries: predicted and observed agree to machine precision (predicted-vs-actual residual 10⁻¹⁴). N=7 verified by both full 16384×16384 SVD and independent partial-eigsh check. Tests across all 4 Π²-odd Pauli pairs (X,Y), (X,Z), (Y,X), (Z,X) per the F79 universality.
+All entries: predicted and observed agree to machine precision (predicted-vs-actual residual 10⁻¹⁴). N=7 is verified for (X,Y), by both full 16384×16384 SVD and independent partial-eigsh check; at N=3 to 6 all four Π²-odd pairs (X,Y), (X,Z), (Y,X), (Z,X) are swept.
 
-**k-body: the structural identity.** `Spec(M) = ±2i · Spec(H_non-truly)` holds for k-body Π²-odd chain terms by the same per-bond lemma, the flip "a Π²-odd bond carries exactly one X" read as its general form, the per-site factor (−1)^{n_Y+n_Z} = −1, with sign s = (−1)^{n_Y+1}. It was checked for:
+**k-body: the structural identity.** `Spec(M) = ±2i · Spec(H_non-truly)` holds for a k-body Π²-odd word slid along the chain, or a sum of such words that share the sign s, by the same per-bond lemma, the flip "a Π²-odd bond carries exactly one X" read as its general form, the per-site factor (−1)^{n_Y+n_Z} = −1, with sign s = (−1)^{n_Y+1}. It was checked for:
   - k=3: (X,X,Y), (Y,Y,Y), (X,X,Z), (Z,Z,Z), (X,Y,X) at N=4, 5, 6
   - k=4: (X,X,X,Y) at N=5, 6
-17 cases total, all matching `Spec(M)` (eigvals of the 4^N × 4^N residual) to predicted `2i · Spec(H_non-truly)` with multiplicity ×2^N, machine precision. Pytest lock: `test_F80_kbody_spectrum_identity`.
+17 cases total, all matching `Spec(M)` (eigvals of the 4^N × 4^N residual) to predicted `2i · Spec(H_non-truly)` with multiplicity ×2^N, machine precision. Pytest lock on five of them: `test_F80_kbody_spectrum_identity` (four triples at N=4, (X,X,X,Y) at N=5).
 
 Generic k-body Pauli terms map to higher-order Majorana interactions, so the
-two-body single-particle cosine dispersion and Bogoliubov sign-walk do not
-carry over. The structural identity holds there; a k-body cluster-value
-formula does not follow from it.
+derivation of the dispersion above does not carry over. The structural identity
+holds there; no k-body formula for the cluster values is derived here.
 
 ---
 
@@ -200,13 +216,9 @@ pooled by `r(v)`.
 
 ### Step 4 (Pauli-letter universality)
 
-For the other three Π²-odd Pauli pairs (X,Z), (Y,X), (Z,X), the JW transformation yields analogous Majorana bilinears:
+For any two different letters P and Q there is a turn that takes X to P and Y to Q. Made on every site, it takes Σ_l X_l Y_{l+1} to Σ_l P_l Q_{l+1}, so (X,Z), (Y,X) and (Z,X) give a Hamiltonian with the spectrum of (X,Y), and so the same cluster values: F79's universality.
 
-- (X,Z): X_l Z_{l+1} → bilinear in γ_l' and γ_{l+1} (mixing γ and γ' Majoranas) up to phase.
-- (Y,X): Y_l X_{l+1} → bilinear in γ_l and γ_{l+1}' up to phase.
-- (Z,X): Z_l X_{l+1} → bilinear in γ_l and γ_{l+1} up to phase.
-
-Crucially, all four cases give the **same single-particle spectrum** ε(k) = 2cos(πk/(N+1)) per unit coupling (E_k = 2|c|·ε(k), Step 3); they differ only in which Majorana operators (γ or γ') participate and the specific phases. The "same spectrum across letter choices" is the JW-level origin of the F79 universality: the Pauli letters control which Majorana sublattice carries the bilinear, but the dispersion of the resulting hopping chain is identical (because hopping is between adjacent sites with magnitude c regardless of which Majorana indices).
+(The turn is a statement about H alone; on which side of ρ the residual stands is Step 5. Jordan-Wigner itself does not take the pairs with a Z to bilinears: X_l Z_{l+1} anticommutes with Z^⊗N, and a product of two Majorana operators commutes with it.)
 
 ### Step 5 (Direct structural identity)
 
@@ -231,9 +243,9 @@ where E_k = 4|c|·cos(πk/(N+1)) are the Bogoliubov single-particle energies der
 - M nontrivial eigenvalues (imaginary parts): {±2√5, ±2} (each multiplicity 64 in 256-dim operator space).
 - Ratio: M-eigenvalue (imag) = 2 × H-eigenvalue. ✓
 
-**Why this is the structural answer.** L_H = −i[H, ·] acts on operator space with eigenvalues i(λ_a − λ_b) for all pairs of H-eigenvalues. The remaining task is to show what the Π-conjugation does to it. The proof below settles it directly, in the Pauli-string basis, without the Bogoliubov construction.
+**Why this is the structural answer.** L_H = −i[H, ·] acts on operator space with eigenvalues −i(λ_a − λ_b) for all pairs of H-eigenvalues. The remaining task is to show what the Π-conjugation does to it. The proof below settles it directly, in the Pauli-string basis, without the Bogoliubov construction.
 
-**Step 5 proof (2026-05-22, Tom + Claude).** The claim is Π·[H,·]·Π⁻¹ = ±{H,·}; it follows from a per-site Pauli computation, independent of Steps 1-4 (which re-enter only through the E → −E symmetry of Spec(H) used in the M-consequence at the end). Every step is verified to machine precision at N=3,4,5 by [`f80_step5_recon.py`](../../simulations/f80_step5_recon.py).
+**Step 5 proof (2026-05-22, Tom + Claude).** The claim is Π·[H,·]·Π⁻¹ = ±{H,·}; it follows from a per-site Pauli computation, independent of Steps 1-4. Every step is verified to machine precision at N=3,4,5 by [`f80_step5_recon.py`](../../simulations/f80_step5_recon.py).
 
 *Π is a signed permutation of Pauli strings.* On the 4^N Pauli-string basis Π acts site-wise, Π(P₀ ⊗ ··· ⊗ P_{N-1}) = ⊗_l μ(P_l), with the single-qubit map μ(I) = X, μ(X) = I, μ(Y) = iZ, μ(Z) = iY (the framework Π, [`framework/symmetry.py`](../../simulations/framework/symmetry.py)).
 
@@ -245,7 +257,7 @@ where E_k = 4|c|·cos(πk/(N+1)) are the Bogoliubov single-particle energies der
 
 (Check of (II) at a = I: μ(Y·I) = μ(Y) = iZ, and −c_Y(I)·Y·μ(I) = −(+1)·Y·X = −(−iZ) = iZ.) Write ε_P for the leading sign: ε_X = ε_Z = +1, ε_Y = −1.
 
-*Bond lemma.* Let bond_l = P_l ⊗ Q_{l+1} be one Heisenberg bond and R any Pauli string. Π acts site-wise, so (I)/(II)/(III) at sites l, l+1 (and μ elsewhere) give
+*Bond lemma.* Let bond_l = P_l ⊗ Q_{l+1} be one bond and R any Pauli string. Π acts site-wise, so (I)/(II)/(III) at sites l, l+1 (and μ elsewhere) give
 
     Π(bond_l · R) = (ε_P·ε_Q) · σ(l,R) · bond_l · Π(R),
 
@@ -263,7 +275,7 @@ By the flip, {l : σ(l,R) = −1} = {l : σ(l,ΠR) = +1}, the bonds that commute
 
 For the four Π²-odd pairs s = +1 for (X,Y) and (Y,X), s = −1 for (X,Z) and (Z,X). ∎
 
-*Consequence for M.* M = L_H + Π·L_H·Π⁻¹ = −i[H,·] − i·s·{H,·}. For s = +1, M = −2i·(H⊗I_bra); for s = −1, M = +2i·(I_ket⊗Hᵀ). Both give Spec(M) = ±2i·Spec(H), the F80 structural identity: the imaginary spectrum 2i·Spec(H) is what Step 5 establishes, and the ± reflects the E → −E symmetry of Spec(H) supplied by the Steps 1-2 JW reduction (H is a Majorana bilinear). The argument is per-site and per-bond, hence **N-independent: it holds for every N**, and graph-independent in the same stroke (see "Reach beyond the chain" above). The machine-precision checks at N=3,4,5 confirm each step separately: the three identities, the bond lemma, the flip, and Π·[H,·]·Π⁻¹ = s·{H,·} for all four pairs.
+*Consequence for M.* M = L_H + Π·L_H·Π⁻¹ = −i[H,·] − i·s·{H,·}. For s = +1, M = −2i·(H⊗I_bra); for s = −1, M = +2i·(I_ket⊗Hᵀ). Both give Spec(M) = ±2i·Spec(H), the F80 structural identity. The two signs give one set: X^⊗N anticommutes with every bond (one X, and one Y or Z), so Spec(H) is symmetric about zero. The argument is per-site and per-bond, hence **N-independent: it holds for every N**, and graph-independent in the same stroke (see "Reach beyond the chain" above). The machine-precision checks at N=3,4,5 confirm each step separately: the three identities, the bond lemma, the flip, and Π·[H,·]·Π⁻¹ = s·{H,·} for all four pairs.
 
 *Geometric picture (the H-eigenbasis view).* The same fact in the H-eigen-operator basis σ_(a,b) = |E_a⟩⟨E_b|: group these operators into (ε_ket, ε_bra) sectors (fixed ket and bra energy). Π is a permutation of those sectors, full-unitary blocks, gauge-checked to machine precision at N=3,4,5; L_H is the scalar −i(ε_ket − ε_bra) on each sector, so Π·L_H·Π⁻¹ is again scalar per sector, hence diagonal, and M is a sum of two diagonals. The Pauli-string proof above is the basis-free version of that picture.
 
@@ -290,7 +302,7 @@ In the early hypothesis [Zero Is The Mirror](../../hypotheses/ZERO_IS_THE_MIRROR
 
 For **truly** Hamiltonians (Heisenberg, XXZ, etc.), the palindrome holds exactly at γ = 0: Π·L_H·Π⁻¹ = -L_H precisely. Eigenvalues are paired with no defect; the identity alone does not construct a standing wave or physical time reversal.
 
-For **non-truly** Hamiltonians (chain (X,Y) and friends), the palindrome BREAKS at γ = 0. Π·L_H·Π⁻¹ ≠ -L_H. There is a residual mirror-defect:
+For **non-truly** Hamiltonians (chain (X,Y) and friends), the equation with this Π fails already at γ = 0, Π·L_H·Π⁻¹ ≠ -L_H. There is a residual mirror-defect:
 
     M = Π·L_H·Π⁻¹ + L_H ≠ 0
 
@@ -336,9 +348,9 @@ In 1937, Ettore Majorana proposed a real wave equation for fermions in which a p
 
 In our framework, the chain (X,Y) Hamiltonian under JW becomes a **Majorana bilinear** −ic·Σγ'γ', pure quadratic in the γ' Majorana operators. Such Hamiltonians have particle-hole symmetry built into their algebra: many-body eigenstates come in ±λ pairs. The state |ā⟩ with energy −λ_a is the "Majorana antipode" of |a⟩.
 
-Now consider the operator basis σ_(a,b) = |a⟩⟨b|. Each σ_(a,b) is an L_H eigenvector with eigenvalue i(λ_a − λ_b). Π is a permutation of the (ε_ket, ε_bra) energy sectors (Step 5's geometric picture), and the Step 5 flip makes M act on the WHOLE basis with no projection and no kernel: M σ_(a,b) = −2i·λ_a·σ_(a,b) for the s = +1 pairs (the eigenvalue reading only the ket energy λ_a, the bra index b a passive 2^N-fold echo; the s = −1 pairs read the bra side instead, with the same spectrum).
+Now consider the operator basis σ_(a,b) = |a⟩⟨b|. Each σ_(a,b) is an L_H eigenvector with eigenvalue −i(λ_a − λ_b). Π is a permutation of the (ε_ket, ε_bra) energy sectors (Step 5's geometric picture), and the Step 5 flip makes M act on the WHOLE basis with no projection: M σ_(a,b) = −2i·λ_a·σ_(a,b) for the s = +1 pairs (the eigenvalue reading only the ket energy λ_a, the bra index b a passive 2^N-fold echo; the s = −1 pairs read the bra side instead, with the same spectrum).
 
-**Translation:** Majorana's algebraic constraint "ψ = ψ^c" (particle equal to antiparticle) becomes, in operator space, "the mirror-defect's eigenvalue is one side's energy alone, the energy a state shares with its particle-hole partner". The chains that miss the mirror are precisely the ones whose leftover still carries the Hamiltonian's own self-conjugate structure: the framework's Π conjugation is, in disguise, the **operator-space realization of Majorana's particle-hole self-conjugacy**. He had it right; we just have a richer vocabulary to express it now.
+**Translation:** Majorana's algebraic constraint "ψ = ψ^c" (particle equal to antiparticle) becomes, in operator space, "the mirror-defect's eigenvalue is one side's energy alone, the energy a state shares, up to sign, with its particle-hole partner". The chains that miss the mirror are precisely the ones whose leftover still carries the Hamiltonian's own self-conjugate structure: the framework's Π conjugation is, in disguise, the **operator-space realization of Majorana's particle-hole self-conjugacy**. He had it right; we just have a richer vocabulary to express it now.
 
 ## The "tough nut": what the data revealed
 
@@ -346,7 +358,7 @@ The originally-imagined route to Step 5 was an explicit T_Π factorization in th
 
     Spec(M) = ±2i · Spec_{nontrivial}(H_{state-level})
 
-and the eventual proof (Step 5 above) is a per-site Pauli computation deriving Π·[H,·]·Π⁻¹ = ±{H,·} directly, with no Bogoliubov construction and no projection at all; numerical verification at N=3, 4, 5, 6, 7 (all 4 Pauli pairs) is at machine precision.
+and the eventual proof (Step 5 above) is a per-site Pauli computation deriving Π·[H,·]·Π⁻¹ = ±{H,·} directly, with no Bogoliubov construction and no projection at all; numerical verification at N=3 to 6 for all 4 Pauli pairs, and at N=7 for (X,Y), is at machine precision.
 
 What enabled the discovery: comparing M's eigenvalues directly to H's many-body eigenvalues, instead of decomposing M into Bogoliubov modes and trying to factor T_Π through that basis. The brute-force data sweep at higher N made the relationship visible; the numerical signature was so clean because the structure was simpler than it looked.
 
@@ -355,7 +367,7 @@ What enabled the discovery: comparing M's eigenvalues directly to H's many-body 
 ## Connection to existing framework formulas
 
 - **F78 (real-space single-body)**: F80 is the **momentum-space dual**. Same Lebensader broad-in → focused-out funnel, applied at a different basis layer. Real-space sites l with weights c_l ↔ momentum modes k with dispersion ε(k).
-- **F79 (Π²-block decomposition)**: F80 explicitly closes the "Π²-odd universality" observation in F79 with a closed-form formula and JW-based mechanism.
+- **F79 (Π²-block decomposition)**: F80 explicitly closes the "Π²-odd universality" observation in F79 with a closed-form formula and the reason why the four letter pairs share it (Step 4).
 - **F49 (Frobenius cross-term)**: F80 is consistent; the sum of squared cluster values × multiplicity gives the Frobenius norm:
 
     ‖M‖²_F = (4^N / 2^⌊N/2⌋) · Σ_{σ} |Σ_k σ_k · ε(k)|² · 4c²

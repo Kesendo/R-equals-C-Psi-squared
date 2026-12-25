@@ -55,20 +55,21 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// battery, PROOF §8 "the soft set on rings").</para>
 ///
 /// <para><b>Scope fences (the soft part, NOT Tier1Derived).</b> Rigidity (zero continuous physical moduli,
-/// the router is unique modulo gauge) is PROVEN only at the golden and silver stations (Jacobian nullity =
+/// the router is unique modulo gauge) is READ only at the golden and silver stations (Jacobian nullity =
 /// gauge, N=5,6). The c=0 station's "8 physical moduli" is a finite-difference Jacobian count at N=5 ONLY
 /// (spectral gap 3.5e9), NOT a closed-form/analytic result; 4 of 8 moduli are catalogued. Uniqueness is
 /// scoped to INVERTIBLE W (the anticommutation equation alone carries abundant singular strata); within
-/// the closed-form family at N=5 the router is essentially unique modulo per-site gauge, the four pattern
-/// shifts, and an explicit order-32 sign group (128 gauge classes, every one a genuine palindromizer).</para>
+/// the closed-form family the router is unique up to per-site scale, the four pattern shifts and 32 sign
+/// choices (128 patterns at N=4,5,6; <c>simulations/metallic_router_family.py</c> Block 9).</para>
 ///
 /// <para>Tier1Derived: the existence + closed form + identity + exclusion + metallic-family carry no float
-/// (exact ring / exact-Fraction interpolation); the end-to-end Lindbladian check is ~2e-15. Two typed
-/// parents, both Tier1Derived (5 ≥ 5): <see cref="F1PalindromeIdentity"/> (the global palindrome
-/// Π·L·Π⁻¹ = −L − 2Σγ·I that W realizes locally for the ceiling class) and
+/// (exact ring / exact-Fraction interpolation); the end-to-end Lindbladian check is ~2e-15. Three typed
+/// parents, each Tier1Derived (5 ≥ 5): <see cref="F1PalindromeIdentity"/> (the global palindrome
+/// Π·L·Π⁻¹ = −L − 2Σγ·I that W realizes locally for the ceiling class),
 /// <see cref="WindowedConverseThresholdClaim"/> (the F87 two-reflection chiral spine 𝓕=F⊗F whose chiral
-/// driving F H F = −H the two-sided form places on both sides, chirals of opposite Z-parity at every site). This router is the construction that
-/// CLOSES <see cref="PalindromeSoftCertifierClaim"/>'s k=3 windowed soft-certifier ceiling at zero (the
+/// driving F H F = −H the two-sided form places on both sides, chirals of opposite Z-parity at every site) and
+/// <see cref="PalindromeTwoEndCountClaim"/> (F158, which decides the weighted template's soft set). This router is the construction that
+/// CLOSES the last two named ceiling cases of <see cref="PalindromeSoftCertifierClaim"/>, the Z-middle pair (the
 /// 2 → 0 step); the certifier USES it as a helper, so the certifier is logically downstream, expressed
 /// here as a see-cref, not a parent edge. Anchor: docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md +
 /// ANALYTICAL_FORMULAS.md F116 + simulations/ceiling_golden_router.py + simulations/metallic_router_family.py
@@ -77,14 +78,14 @@ namespace RCPsiSquared.Diagnostics.F87;
 public sealed class GoldenRouterClaim : Claim
 {
     /// <summary>The chain length used for the live window-summed routing re-check. The golden router is
-    /// N-free; soft is established at N ≥ 4 for the Z-middle cases, so 4 suffices and is cheap.</summary>
+    /// N-free, so 4 suffices and is cheap.</summary>
     public const int CheckN = 4;
 
     /// <summary>Tolerance for the live-vs-closed-form metallic-mean MATCH (matches the witness/helper
     /// floor; the live ratio is a bisection root, the closed form the metallic quadratic).</summary>
     public const double MatchTolerance = 1e-9;
 
-    /// <summary>The two typed parents, exposed for inspection.</summary>
+    /// <summary>The three typed parents, exposed for inspection.</summary>
     public F1PalindromeIdentity F1Palindrome { get; }
     public WindowedConverseThresholdClaim ChiralSpine { get; }
     public PalindromeTwoEndCountClaim TwoEndCount { get; }
@@ -138,9 +139,9 @@ public sealed class GoldenRouterClaim : Claim
             "F116 golden/metallic router: an invertible period-4 per-site product W = ⊗_l q_{l mod 4} " +
             "([a,a,b,b], a=φX+Y, b=X−φY on the golden locus α²−αβ−β²=0, q_l²=−(2+φ)I) palindromizes the " +
             "Z-middle sliding-window ceiling H=Σ(XZX+XZY+YZX) (and its X↔Y sibling) under Z-dephasing: " +
-            "W L W⁻¹ = −L − 2σ at every N≥3 for arbitrary site rates γ_l≥0; the Z-middle ceiling cases are " +
+            "W L W⁻¹ = −L − 2σ on the open chain at every N≥3 for arbitrary site rates γ_l≥0; the Z-middle ceiling cases are " +
             "continuous-periodic-LOCAL, not non-local. Generalises to the metallic family r(c)=(c+√(c²+4))/2 " +
-            "as a polynomial identity in r (golden c=1, silver c=2, bronze c=3). Exclusion (no uniform/no " +
+            "as a polynomial identity in r (golden c=1, silver c=2, bronze c=3). Exclusion at c ≠ 0 (no uniform/no " +
             "period-2/period-3-impossible N≥5/Klein off-locus) is deductive from the K₁,K₂ identity-column " +
             "functional",
             Tier.Tier1Derived,
@@ -928,7 +929,7 @@ public sealed class GoldenRouterClaim : Claim
         {
             int matched = MetallicReadings.Count(r => r.Matches);
             return "an invertible period-4 per-site product W ([a,a,b,b] on the golden locus) palindromizes " +
-                   "the Z-middle sliding-window ceiling H=Σ(XZX+XZY+YZX): W L W⁻¹ = −L − 2σ at every N≥3, " +
+                   "the Z-middle sliding-window ceiling H=Σ(XZX+XZY+YZX): W L W⁻¹ = −L − 2σ on the open chain at every N≥3, " +
                    "arbitrary site γ; LOCAL, not non-local. Live: golden→" + (GoldenRoutes ?? "null") +
                    ", sibling→" + (SiblingRoutes ?? "null") + ", per-term declines=" + GoldenPerTermDeclines +
                    $", metallic r(c) live=closed at {matched}/{MetallicReadings.Count} c; {PassCount}/{Battery.Count} PASS ({Tier.Label()})";
@@ -942,7 +943,7 @@ public sealed class GoldenRouterClaim : Claim
             yield return new InspectableNode("the closed form (W, golden locus, two-sided form)",
                 summary: "W = ⊗_l q_{l mod 4}, period-4 [a,a,b,b] with a = φX+Y, b = X−φY on the golden locus " +
                          "α²−αβ−β²=0 (slopes 1/φ and −φ, frame angle tan 2θ = 2), h_l = (−1)^(l+1)·i·R(g_l); " +
-                         "q_l² = −(2+φ)·I so cond(W)=1. W L W⁻¹ = −L − 2σ, σ=Σ_l γ_l, at every N≥3 for arbitrary " +
+                         "q_l² = −(2+φ)·I so cond(W)=1. W L W⁻¹ = −L − 2σ, σ=Σ_l γ_l, on the open chain at every N≥3 for arbitrary " +
                          "site-dependent γ_l≥0 (H = Σ_windows XZX+XZY+YZX and its X↔Y sibling). Two-sided form " +
                          "W(ρ) = (2+φ)^(N/2)·P ρ Q reduces {W,[H,·]}=0 to the chiral conditions P H P⁻¹ = −H, " +
                          "Q H Q⁻¹ = −H; G = PQ is a Hermitian product involution, an exact eigenmode at the floor " +
@@ -999,7 +1000,7 @@ public sealed class GoldenRouterClaim : Claim
                          "as c·(α²−cαβ−β²): the metallic locus is the gate.");
 
             yield return new InspectableNode("SCOPE FENCE: the c=0 station is soft (NOT Tier1Derived)",
-                summary: "Rigidity (zero continuous physical moduli; the router unique modulo gauge) is PROVEN " +
+                summary: "Rigidity (zero continuous physical moduli; the router unique modulo gauge) is READ " +
                          "only at the golden and silver stations: finite-difference Jacobian nullity = gauge " +
                          "dimension at N=5,6. The c=0 station's '8 physical moduli' (nullity 16 = 8 gauge + 8 " +
                          "physical, spectral gap 3.5e9) is a FINITE-DIFFERENCE JACOBIAN COUNT AT N=5 ONLY, NOT a " +
@@ -1037,12 +1038,11 @@ public sealed class GoldenRouterClaim : Claim
 
             yield return new InspectableNode("uniqueness, scoped to invertible W",
                 summary: "Uniqueness statements are scoped to INVERTIBLE W: the anticommutation equation alone " +
-                         "also carries abundant singular strata. Within the closed-form family at N=5, probed " +
-                         "exhaustively (48 unbiased searches, every found zero matched), the invertible solution " +
-                         "set is 4 cyclic shifts × an explicit order-32 sign-decoration group (128 gauge classes), " +
-                         "every one a genuine palindromizer; the sign group is the diagonal ±1 (anti)commutant of " +
-                         "A. Honest phrasing: essentially unique, modulo per-site gauge, the four pattern shifts, " +
-                         "and the explicit structural sign group.");
+                         "also carries abundant singular strata. Within the closed-form family (class-swapping site " +
+                         "maps that send each of a and b, from the left and from the right, to plus or minus itself or " +
+                         "the same letter from the other side) the period-4 solutions are exactly 128 up to per-site " +
+                         "scale, 4 cyclic shifts × 32 sign choices, at N = 4, 5, 6 and c = 1, 2, 3 " +
+                         "(simulations/metallic_router_family.py Block 9; PROOF §5).");
 
             // Live battery (from-below re-run of the reused router machinery).
             foreach (var c in Battery)
@@ -1051,8 +1051,8 @@ public sealed class GoldenRouterClaim : Claim
 
             // The relationship to the soft-certifier (a see-cref, deliberately NOT a parent edge).
             yield return new InspectableNode("closes the soft-certifier ceiling (downstream, not a parent)",
-                summary: "This router is the construction that closes PalindromeSoftCertifierClaim's k=3 windowed " +
-                         "soft-certifier ceiling at zero (the 2→0 step of the 6→4→2→0 arc): the two Z-middle " +
+                summary: "This router is the construction that closes the last two of the six named ceiling cases of " +
+                         "PalindromeSoftCertifierClaim (the 2→0 step of the 6→4→2→0 arc): the two Z-middle " +
                          "cases move from the ceiling to certified-positive witnesses (RoutingWindowSummed). The " +
                          "certifier USES this router as a helper, so it is logically DOWNSTREAM of this claim; it " +
                          "is referenced here, not wired as a parent (and the certifier is Tier1Candidate < " +

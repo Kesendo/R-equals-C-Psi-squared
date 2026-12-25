@@ -161,7 +161,7 @@ public class WindowedObstructionScanTests
     }
 
     /// <summary>The valuation criterion predicts the actual SPECTRAL F87 verdict, not just the
-    /// combinatorial cycle: on every Z-dephasing diagonal-cell Mixed pair at k = 3, N = 4,
+    /// combinatorial cycle: on every Z-dephasing diagonal-cell Mixed pair of equal Y parity at k = 3, N = 4,
     /// IsHardPair (a (1+x)-valuation difference of the two X/Y masks) matches BipartiteChirality's
     /// actual trichotomy verdict. This closes the chain valuation → bipartite → spectral on the real
     /// Liouvillian, and confirms the verdict is mask-only (Y-vs-X and I-vs-Z do not move it).</summary>

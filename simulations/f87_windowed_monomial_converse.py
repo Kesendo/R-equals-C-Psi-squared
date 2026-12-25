@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-r"""F87 windowed-converse MONOMIAL THEOREM: committed, self-validating verification.
+r"""F87 windowed converse, the two-reflection spine and the k = 3 cell: committed, self-validating verification.
 
-This script is the computational anchor of the windowed-converse monomial theorem (Phase B). It
+This script is the computational anchor of the windowed converse (Phase B). It
 consolidated the trustworthy parts of two WIP scouts (`_f87_monomial_law.py`, the structural law,
 and `_f87_rwinding_verify.py`, the two-reflection R-winding proof; both since removed) into ONE
 committed file whose own `assert`s are the test: every block raises on failure, prints a single
@@ -30,7 +30,8 @@ Two involutions on coherence space (F = X^{(x)N}, F^2 = I):
 The theorem (verified here)
 ---------------------------
 Soft (spectrum symmetric about 0) <=> H's basis-state hopping graph is bipartite (no odd cycle). For
-a HARD (non-bipartite, or diagonal-lift) pair with effective odd-cycle order ell:
+a HARD (non-bipartite, or diagonal-lift) k = 3 pair of equal Y parity with effective odd-cycle order ell
+(all 50 of them at N = 4, Block 7):
   - the first nonvanishing odd power sum p_{m*}(gamma) = Tr(M^m*) is a strictly POSITIVE MONOMIAL
     c*gamma^deg, deg in {1, 3};
   - m* = 2*ell + deg (so the cycle length reaches the spectrum through the ORDER, not the degree);
@@ -39,9 +40,9 @@ A positive monomial has no positive root, so the asymmetry is nonzero for ALL ga
 
 Block ledger (rigor labels)
 ----------------------------
-  Block 1  structural law              : verified-exhaustively (exact CRT) at N=4,5; the ell=5
-                                         instance (N=6) is RIGOROUS-GENERAL by Blocks 2+4 and is
-                                         re-derived numerically only under --heavy.
+  Block 1  structural law              : exact CRT on four named pairs at N=4 and on K3 at N=5; for
+                                         the ell=5 instance (N=6) the girth and t_5 = 0 are read,
+                                         and its p_13 is re-derived only under --heavy.
   Block 2  two-reflection sign table   : RIGOROUS-GENERAL (the signs are operator identities),
                                          verified EXACTLY incl. a complex-H flux pair.
   Block 3  all-odd parity              : RIGOROUS-GENERAL (per-word, from Block 2), verified by an
@@ -53,8 +54,8 @@ Block ledger (rigor labels)
   Block 6  deg-1 positivity closed form: RIGOROUS-GENERAL, P_{3,1} = 6*4^N*sum_l c_l^2 over the
                                          single-site-Z Pauli coefficients (> 0 iff a single-site-Z
                                          lift; = 0 exactly for cycles + multi-Z), vs exact p_3.
-  Block 7  R-deg & R-sign cell-wide    : verified-exhaustively over all 50 hard pairs of the N=4
-                                         k=3 Z cell, incl. the law m* = 2*ell + deg, deg in {1,3},
+  Block 7  R-deg & R-sign cell-wide    : verified-exhaustively over all 50 hard pairs of equal Y
+                                         parity in the N=4 k=3 Z cell, incl. the law m* = 2*ell + deg, deg in {1,3},
                                          deg=1 <=> single-site-Z (pure cycles pinned at 2*ell+3);
                                          the +N-Perron skew over the 16 pure cycles.
 
@@ -62,8 +63,9 @@ Status update (2026-06-10)
 --------------------------
 Both residuals this anchor carried are closed:
   - R-deg RETIRED in ladder form (girth dichotomy, f87_girth_dichotomy.py): the k=3 taxonomy
-    "deg in {1,3}, deg = 1 only for a single-site-Z lift" is a k=3-cell fact; the general law is
-    m* = 2*ell + deg with deg odd (at k=4 deg-1 pure cycles exist, and a gamma^5 rung appears).
+    "deg in {1,3}, deg = 1 only for a single-site-Z lift" holds at k=3 for equal Y parity; the general
+    law is m* = 2*ell + deg with deg odd (deg-1 pure cycles and a gamma^5 rung appear at k=4, and at
+    k=3 for unequal Y parity).
   - R-sign RESOLVED (Pascal-Gram positivity theorem, registry F117; proof
     docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md §5; verifier
     simulations/f87_pascal_gram_positivity.py): every #Q = d class at m* is either exactly zero
@@ -167,10 +169,10 @@ def assert_generator_matches_framework(N, pair):
 #   The float64 modular matmul (the only BLAS-fast route) is EXACT while d2*p^2 < 2^53; the prime
 #   bank is auto-sized to that bound. An int64 split-contraction path is the redundancy cross-check.
 # ======================================================================
-_CRT_PRIMES_LARGE = [1048573, 1048583, 1048601, 1048609, 1048631, 1048633,
-                     1048661, 1048681, 1048703, 1048783, 1048789, 1048799]
+_CRT_PRIMES_LARGE = [1048573, 1048583, 1048589, 1048601, 1048609, 1048613,
+                     1048627, 1048633, 1048661, 1048681, 1048703, 1048709]
 _CRT_PRIMES_SMALL = [262139, 262147, 262151, 262153, 262187, 262193, 262217, 262231,
-                     262237, 262253, 262261, 262271, 262273, 262277, 262279, 262289]
+                     262237, 262253, 262261, 262271, 262303, 262313, 262321, 262331]
 
 
 def _select_primes(d2, nprimes):
@@ -229,9 +231,12 @@ def _crt(residues, mods):
 
 
 def traces_up_to_m_crt(Ar, Ai, Q, g, mmax, nprimes=10, use_int=False):
-    """Exact dict m -> (re_int, im_int) of Tr(M^m), m=1..mmax, at integer gamma g via CRT."""
+    """Exact dict m -> (re_int, im_int) of Tr(M^m), m=1..mmax, at integer gamma g via CRT.
+    |Tr(M^m)| <= d2 * r^m with r the largest row sum of M; the moduli reach past twice that."""
     d2 = Ar.shape[0]
     ps = _select_primes(d2, nprimes)
+    r = int(np.max(np.sum(np.abs(Ar) + np.abs(Ai) + abs(int(g)) * np.abs(Q), axis=1)))
+    assert reduce(lambda a, b: a * b, ps) > 2 * d2 * r ** mmax, f"{len(ps)} moduli too few for m={mmax}, d2={d2}"
     fn = _traces_mod_p_int if use_int else _traces_mod_p
     per_p = [fn(Ar, Ai, Q, g, mmax, p) for p in ps]
     out = {}
@@ -431,7 +436,7 @@ ELL5_N6 = [('I', 'X', 'Z', 'X'), ('X', 'I', 'Z', 'X')]   # ell=5 (N=6, k=4), hea
 # ======================================================================
 def block1_structural_law(heavy=False):
     print("-" * 92)
-    print("BLOCK 1  structural law  [verified-exhaustively (exact CRT) N=4,5; ell=5 is heavy/opt-in]")
+    print("BLOCK 1  structural law  [exact CRT on named pairs, N=4,5; the ell=5 polynomial is opt-in]")
     print("-" * 92)
     # (a) K3 triangle: first nonvanishing odd moment is the positive monomial p_9. max_m=9 exactly
     #     recovers the degree-9 polynomial p_9 from 10 integer nodes (a tighter cap is cheaper at N=5).
@@ -476,16 +481,20 @@ def block1_structural_law(heavy=False):
         print(f"  {label}: ell={ell} deg={deg} m*={mstar}=2*{ell}+{deg}; "
               f"coeff {re_co[deg]} > 0  OK")
 
-    # (d) the ell=5 instance.  RIGOROUS-GENERAL by Blocks 2+4: a pure cycle has deg=3 (Block 2's
-    #     R-deg kills the deg-1 class; NOTE 2026-06-10: R-deg as a general law is retired by the
-    #     girth dichotomy, f87_girth_dichotomy.py, where k=4 deg-1 pure cycles exist; THIS pair
-    #     sits on the t_ell = 0 branch, where deg=3 holds), and the threshold (Block 4) gives
-    #     #A=2*ell, so m*=2*ell+deg = 13 != 3*ell = 15.  The smallest realiser is N=6 (k=4); its
-    #     exact p_13 (one ~50-min run) is asserted only under --heavy.  The symbolic prediction
-    #     is asserted unconditionally.
-    ell5, deg5 = 5, 3
-    assert 2 * ell5 + deg5 == 13 and 3 * ell5 == 15, "ell=5 arithmetic"
-    print(f"  ell=5 (symbolic): m* = 2*5+3 = 13 (deg=3 != ell=5); task conj m*=3*ell=15 FAILS  OK")
+    # (d) the ell=5 instance IXZX+XIZX, N=6 (k=4). The girth is read off the graph, and t_5 = Tr(Z_l H^5) vanishes
+    #     at every site, so the deg-1 class is silent and no odd moment below m = 2*5+3 = 13 can fire. p_13 itself is
+    #     a sum of squares in f87_pascal_gram_positivity.py; its exact polynomial (one ~50-min run) is re-derived
+    #     here only under --heavy.
+    def girth_moments(N, pair, ell):
+        power = np.linalg.matrix_power(build_H(N, pair), ell)
+        return [complex(np.trace(site_op(N, l, 'Z') @ power)) for l in range(N)]
+
+    assert effective_ell(6, ELL5_N6)[0] == 5, "ell=5 N=6: the odd-girth is not 5"
+    assert girth_moments(6, ELL5_N6, 5) == [0] * 6, "ell=5 N=6: t_5 is not zero"
+    t3 = girth_moments(5, [('I', 'X', 'X', 'Z'), ('X', 'I', 'X', 'Z')], 3)
+    assert t3 == [0, 0, 0, 64, 0], f"IXXZ+XIXZ N=5: t_3 = {t3}"
+    print("  ell=5 (IXZX+XIZX, N=6): odd-girth 5, t_5 = 0 at every site, so nothing fires below m = 13; "
+          "on the same route t_3 = (0, 0, 0, 64, 0) for IXXZ+XIXZ, N=5  OK")
     if heavy:
         print("  [--heavy] N=6 k=4 ell=5 exact certificate (IXZX+XIZX); this takes ~50 min ...",
               flush=True)
@@ -519,19 +528,20 @@ def block2_reflection_signs():
         F = F_op(N)
         Fcal = np.kron(F, F)
         R = np.kron(np.eye(2 ** N, dtype=complex), F)
-        assert np.allclose(Fcal @ Fcal, np.eye(Fcal.shape[0])), f"{label}: Fcal^2 != I"
-        assert np.allclose(R @ R, np.eye(R.shape[0])), f"{label}: R^2 != I"
+        assert np.array_equal(Fcal @ Fcal, np.eye(Fcal.shape[0])), f"{label}: Fcal^2 != I"
+        assert np.array_equal(R @ R, np.eye(R.shape[0])), f"{label}: R^2 != I"
         is_complex = not np.allclose(H.imag, 0)
         # the six signs (F, R are involutions so F^{-1}=F, R^{-1}=R)
-        assert np.allclose(Fcal @ (A_L + A_R) @ Fcal, -(A_L + A_R)), f"{label}: Fcal A Fcal != -A"
-        assert np.allclose(Fcal @ Q @ Fcal, Q), f"{label}: Fcal Q Fcal != +Q"
-        assert np.allclose(R @ A_L @ R, A_L), f"{label}: R A_L R != +A_L"
-        assert np.allclose(R @ A_R @ R, -A_R), f"{label}: R A_R R != -A_R"
-        assert np.allclose(R @ Q @ R, -Q), f"{label}: R Q R != -Q"
+        assert np.array_equal(Fcal @ A_L @ Fcal, -A_L), f"{label}: Fcal A_L Fcal != -A_L"
+        assert np.array_equal(Fcal @ A_R @ Fcal, -A_R), f"{label}: Fcal A_R Fcal != -A_R"
+        assert np.array_equal(Fcal @ Q @ Fcal, Q), f"{label}: Fcal Q Fcal != +Q"
+        assert np.array_equal(R @ A_L @ R, A_L), f"{label}: R A_L R != +A_L"
+        assert np.array_equal(R @ A_R @ R, -A_R), f"{label}: R A_R R != -A_R"
+        assert np.array_equal(R @ Q @ R, -Q), f"{label}: R Q R != -Q"
         # the driving lemma:  F H F = -H  and  F H^T F = (F H F)^T = -H^T
-        assert np.allclose(F @ H @ F, -H), f"{label}: F H F != -H"
-        assert np.allclose(F @ H.T @ F, -H.T), f"{label}: F H^T F != -H^T"
-        print(f"  [{label}] complex-H={is_complex}: Fcal A Fcal=-A, Fcal Q Fcal=+Q; "
+        assert np.array_equal(F @ H @ F, -H), f"{label}: F H F != -H"
+        assert np.array_equal(F @ H.T @ F, -H.T), f"{label}: F H^T F != -H^T"
+        print(f"  [{label}] complex-H={is_complex}: Fcal A_L Fcal=-A_L, Fcal A_R Fcal=-A_R, Fcal Q Fcal=+Q; "
               f"R A_L R=+A_L, R A_R R=-A_R, R Q R=-Q  OK")
     print("BLOCK 2 PASS")
 
@@ -738,7 +748,7 @@ def block6_deg1_closed_form():
 # ======================================================================
 def block7_cell_wide():
     print("-" * 92)
-    print("BLOCK 7  cell-wide R-deg & R-sign  [verified-exhaustively: all 50 hard pairs, N=4 k=3]")
+    print("BLOCK 7  cell-wide R-deg & R-sign  [verified-exhaustively: all 50 hard pairs of equal Y parity, N=4 k=3]")
     print("-" * 92)
     N, k = 4, 3
     chain = fw.ChainSystem(N=N)

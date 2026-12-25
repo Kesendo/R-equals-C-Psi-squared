@@ -146,9 +146,7 @@ def test_pairing_error_never_exceeds_the_greedy_pass():
     """The exact bottleneck is a minimum over bijections; greedy realises one of
     them and additionally forces an involution, so greedy can only be larger.
 
-    This is what makes a greedy classifier conservative (soft may be reported as
-    hard, never the reverse), and it is the relation the search relies on to use
-    the greedy value as its upper bound.
+    The search relies on this relation to use the greedy value as its upper bound.
     """
     from framework.diagnostics.f77_trichotomy import (
         spectrum_pairing_error, _greedy_pairing_error,

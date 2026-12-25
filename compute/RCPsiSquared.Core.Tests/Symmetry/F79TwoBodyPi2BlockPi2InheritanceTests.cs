@@ -76,14 +76,6 @@ public class F79TwoBodyPi2BlockPi2InheritanceTests
     }
 
     [Fact]
-    public void EqualBlockDimensionsHold_HoldsAcrossN()
-    {
-        var f = BuildClaim();
-        for (int N = 1; N <= 10; N++)
-            Assert.True(f.EqualBlockDimensionsHold(N));
-    }
-
-    [Fact]
     public void Pi2OddUniversalityClustersAtN5_HasTwoEntries()
     {
         var clusters = BuildClaim().Pi2OddUniversalityClustersAtN5;

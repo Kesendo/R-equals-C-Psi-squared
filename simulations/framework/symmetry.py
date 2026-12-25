@@ -565,7 +565,7 @@ def _pauli_tuple_pi2_class(letters):
     """F85 Π²-class of a k-body Pauli term: 'truly', 'pi2_odd', or 'pi2_even_nontruly'.
 
     Determines the F85 Frobenius factor c(k) for the term:
-        truly:               factor = 0     (M = 0 by Master Lemma)
+        truly:               factor = 0     (M = 0)
         Π²-odd non-truly:    factor = 4·2^N (single-term)
         Π²-even non-truly:   factor = 8·2^N (single-term)
 

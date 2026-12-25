@@ -16,15 +16,16 @@ namespace RCPsiSquared.Core.Symmetry;
 ///     c(Π²-odd non-truly)   = 1      (factor 4·2^N)
 ///     c(Π²-even non-truly)  = 2      (factor 8·2^N)
 ///
-///   ‖M‖²_F per term = 4 · c(k) · ‖H_k‖²_F · 2^N
+///   ‖M‖²_F of a term alone = 4 · c(k) · ‖H_k‖²_F · 2^N
+///   (in a sum the terms of one class are added first, F83)
 ///
 ///   Π²-odd count at k-body: (3^k − (−1)^k) / 2
 /// </code>
 ///
 /// <para>F85 generalizes <see cref="F49Pi2Inheritance"/> from 2-body to
 /// k-body Hamiltonians. The 2-body F49 formula <c>2^(N+2)·n_YZ·‖H_k‖²</c>
-/// coincided with <c>c(k)</c> at k=2 because n_YZ=1 ↔ Π²-odd and n_YZ=2 ↔
-/// Π²-even non-truly there. <b>For k ≥ 3, n_YZ is no longer the determining
+/// agrees with <c>c(k)</c> on the non-truly terms at k=2 because there n_YZ=1 ↔ Π²-odd
+/// and n_YZ=2 ↔ Π²-even non-truly. <b>For k ≥ 3, n_YZ is no longer the determining
 /// quantity</b> (YYY has n_YZ=3 but c=1). Only the Π²-class matters.</para>
 ///
 /// <para>F85 also continues <see cref="F83AntiFractionPi2Inheritance"/>:
@@ -38,7 +39,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         The 4·2^N coefficient on Π²-odd term contributions. Same anchor
 ///         as F83's MNormCoefficientForOdd: the 2 of the commutator-Frobenius
 ///         identity ‖L_H‖² = 2·2^N·‖H‖² times the 2 of ‖M‖² = 2‖L_H‖² in the
-///         Frobenius-orthogonal Π²-odd case (PROOF_F85 Step 4).</item>
+///         Frobenius-orthogonal Π²-odd case (PROOF_F83, "Why the factor 8").</item>
 ///   <item><b>FactorPi2EvenNonTruly = 8 = a_{−2}</b>: <see cref="Pi2DyadicLadderClaim.Term"/>(−2).
 ///         The 8·2^N coefficient on Π²-even non-truly contributions.
 ///         Same anchor as F83's MNormCoefficientForEvenNontruly.</item>
@@ -53,8 +54,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>F-chain extensions to k-body (per F85 verified table):</para>
 ///
 /// <list type="bullet">
-///   <item>F87 trichotomy: extends via <c>_pauli_tuple_is_truly</c></item>
-///   <item>F80 Spec(M) = 2i·Spec(H): extends verbatim; verified k=3,4</item>
+///   <item>Π²-class trichotomy: extends via <c>_pauli_tuple_pi2_class</c></item>
+///   <item>F80 Spec(M) = ±2i·Spec(H): Π²-odd words that stand on one side of ρ,
+///         every body count; spectra verified k=3,4</item>
 ///   <item>F81 Π·M·Π⁻¹ = M − 2·L_{H_odd}: verbatim, verified k=3 chain N=4</item>
 ///   <item>F82 T1 dissipator: dissipator-only, body-count-independent</item>
 ///   <item>F83 anti-fraction: verbatim with Π²-class grouping</item>
@@ -73,7 +75,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// 27 + 81 = 108 explicit Pauli tuple cases (k=2 is F49 base case).
 /// The Pi2-Foundation anchoring is algebraic-trivial composition.</para>
 ///
-/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F85 (line 2185) +
+/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F85 +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F49Pi2Inheritance.cs</c> (base case k=2) +
 /// <c>compute/RCPsiSquared.Core/Symmetry/F83AntiFractionPi2Inheritance.cs</c>
@@ -175,19 +177,8 @@ public sealed class F85KBodyFChainPi2Inheritance : Claim, IZ2AxisClaim
         Math.Abs(FactorPi2Odd - F83.MNormCoefficientForOdd) < 1e-15 &&
         Math.Abs(FactorPi2EvenNonTruly - F83.MNormCoefficientForEvenNontruly) < 1e-15;
 
-    /// <summary>F49 base case lineage: F49's 2-body formula's
-    /// <see cref="F49Pi2Inheritance.PowerFactor"/>(chainN=N+2) at chain
-    /// length N+2 lands on the same a_{1−N} ladder anchor as F85's
-    /// <see cref="TotalCoefficientForClass"/> 2^N factor at qubit count N.
-    /// Drift check on F49 ↔ F85 base-case lineage.</summary>
-    public bool F49IsBaseCase()
-    {
-        // F49.PowerFactor(chainN) = ladder.Term(5 - 2·chainN); for chainN = 2,
-        // that's a_1 = 1, the trivial identity. F85's k=2 base is captured
-        // by the same Π²-class trichotomy F49 covers; this method confirms
-        // F49 is registered upstream by reading any one ladder-anchored value.
-        return Math.Abs(F49.PowerFactor(chainN: 2) - 1.0) < 1e-15;
-    }
+    /// <summary>Reads the F49 parent once: its 4^(N−2) factor is a_1 = 1 at chain length 2.</summary>
+    public bool F49IsBaseCase() => Math.Abs(F49.PowerFactor(chainN: 2) - 1.0) < 1e-15;
 
     public F85KBodyFChainPi2Inheritance(
         Pi2DyadicLadderClaim ladder,
@@ -217,18 +208,18 @@ public sealed class F85KBodyFChainPi2Inheritance : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("F85 closed form",
-                summary: "k-body Π²-class trichotomy + c(k) Frobenius factor; ‖M‖²_F per term = 4·c(k)·‖H_k‖²·2^N; Tier 1 verified bit-exact k=3,4 (108 cases = 27 + 81; k=2 is F49 base case)");
+                summary: "k-body Π²-class trichotomy + c(k) Frobenius factor; ‖M‖²_F of a term alone = 4·c(k)·‖H_k‖²·2^N; Tier 1 verified bit-exact k=3,4 (108 cases = 27 + 81; k=2 is F49 base case)");
             yield return new InspectableNode("Pi2-Foundation anchoring",
                 summary: "FactorPi2Odd = a_{-1} = 4 (F83 MNormCoeffOdd sibling); FactorPi2EvenNonTruly = a_{-2} = 8 (F83 sibling); OddCountDenominator = a_0 = 2");
             yield return InspectableNode.RealScalar("FactorPi2Odd (= a_{-1} = 4)", FactorPi2Odd);
             yield return InspectableNode.RealScalar("FactorPi2EvenNonTruly (= a_{-2} = 8)", FactorPi2EvenNonTruly);
             yield return InspectableNode.RealScalar("OddCountDenominator (= a_0 = 2)", OddCountDenominator);
             yield return new InspectableNode("F49 base case ↔ F85 k-body extension",
-                summary: "F49's 2-body formula 2^(N+2)·n_YZ coincides with F85 at k=2 (n_YZ=1 ↔ Π²-odd, n_YZ=2 ↔ Π²-even non-truly). For k ≥ 3, n_YZ is NO LONGER determining; only Π²-class matters (e.g. YYY has n_YZ=3 but c=1).");
+                summary: "F49's 2-body formula 2^(N+2)·n_YZ coincides with F85 on the non-truly terms at k=2 (n_YZ=1 ↔ Π²-odd, n_YZ=2 ↔ Π²-even non-truly). For k ≥ 3, n_YZ is NO LONGER determining; only Π²-class matters (e.g. YYY has n_YZ=3 but c=1).");
             yield return new InspectableNode("F83 ↔ F85 anti-fraction generalization",
                 summary: $"F85 inherits F83's coefficients 4, 8 with Π²-class grouping. Drift check: MatchesF83Coefficients = {MatchesF83Coefficients()}");
             yield return new InspectableNode("F-chain k-body extensions",
-                summary: "F77 (extends via classifier), F80 (verbatim), F81 (verbatim), F82 (body-independent), F83 (verbatim w/ class), F84 (body-independent)");
+                summary: "Π²-class (extends via classifier), F80 (words on one side of ρ), F81 (verbatim), F82 (body-independent), F83 (verbatim w/ class), F84 (body-independent)");
             // Trichotomy table from F85
             for (int k = 2; k <= 4; k++)
             {

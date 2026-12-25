@@ -20,14 +20,12 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <c>ActualClass</c> / <c>CriterionAgrees</c> pay the H/L-build cost at first access only.</para>
 ///
 /// <para>Tier: Tier1Derived, matching the inner witnesses. <c>bipartite ⟹ soft</c> is derived
-/// (chiral K); the converse <c>non-bipartite ⟹ hard</c> is derived modulo standard perturbation
-/// theory (the first-order-block premise closed via degenerate-PT + analyticity, PROOF_F103
-/// §7.5/§7.6). Promoted from Tier1Candidate in the formal promotion pass (2026-06-08).</para>
+/// (chiral K), and so is the converse <c>non-bipartite ⟹ hard</c>, at any strictly positive rates, by
+/// the count of the two ends of the spectrum (PROOF_F103 §7.3).</para>
 ///
-/// <para>"Derived modulo standard perturbation theory" means: derived at the genericity level
-/// (non-bipartite ⟹ hard for all but finitely many γ). The remaining all-γ closure incl. the physical
-/// point is isolated as <see cref="WindowedConverseAllGammaClaim"/>, closed 2026-06-10 with no residual
-/// (Pascal-Gram positivity; the two-reflection spine is WindowedConverseThresholdClaim).</para>
+/// <para>In the windowed regime <see cref="WindowedConverseAllGammaClaim"/> proves the converse a second
+/// time, on the letters, with no residual (Pascal-Gram positivity; the two-reflection spine is
+/// WindowedConverseThresholdClaim).</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F103_F87_Z2_CUBED_REFINEMENT.md</c> §7 +
 /// <see cref="Core.Symmetry.ChiralKClaim"/> + <see cref="PauliPairTrichotomy"/>; per-witness

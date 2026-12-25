@@ -25,11 +25,12 @@ namespace MirrorWorld;
 //                  pair's window floor N* on and soft below it (N* exact by F173's Theorem B, adopted
 //                  here as WindowFloor; N >= 2k-2 always suffices), so on chains of N >= 2k-2 sites in ONE SUBTRACTION.
 //                  Classes of size 2^(k-1-v), the A203241 hard-pair count there, the obstruction ceiling
-//                  min(2W-1, 2k-3). Pure bit arithmetic, checked in the main repo to k = 20.
+//                  min(2W-1, 2k-3) for k >= 3 on W >= 2 windows. Pure bit arithmetic; the pair that reaches the ceiling is checked in
+//                  the main repo to k = 20.
 //   the traces  -- the all-gamma converse (F117) reads hardness from odd power-sums of the
-//                  recentered M = A + gamma Q: soft means every odd Tr(M^m) vanishes; hard fires
-//                  at m* = the FIRST odd m with Tr(M^m) != 0, a Pascal-Gram sum of squares, so
-//                  positive at EVERY gamma. The deg-1 girth face fires at 2*girth+1 only when
+//                  recentered M = A + gamma Q: soft means every odd Tr(M^m) vanishes; a hard pair of
+//                  the diagonal cell fires at m* = the FIRST odd m with Tr(M^m) != 0, a Pascal-Gram
+//                  sum of squares, so positive at EVERY gamma. The deg-1 girth face fires at 2*girth+1 only when
 //                  its moment t_girth != 0; when it is silent (silence is not softness) a higher
 //                  class fires, m* = 2*girth + deg with deg odd -- the K3 pair fires at
 //                  m* = 2*3 + 3 = 9. Traces, never eigenvalues -- Newton's identities stand in
@@ -128,12 +129,18 @@ public sealed class Hardness : GameObject
 
     // the cross-class pair count over even-popcount nonzero k-bit masks: (4^(k-1) - 3 2^(k-1) + 2)/3
     // (OEIS A203241), the hard mask pairs on a chain of N >= 2k-2 sites, where every pair has reached its
-    // window floor, and the Klein/y-parity dressing 2^(2k-3).
-    public static long HardMaskPairCount(int k) => ((1L << (2 * (k - 1))) - 3L * (1L << (k - 1)) + 2) / 3;
-    public static long DressedHardCount(int k) => HardMaskPairCount(k) << (2 * k - 3);
+    // window floor, and the Klein/y-parity dressing 2^(2k-3). Past k = 32 the 4^(k-1) of the formula leaves
+    // the long, past k = 17 the dressed count itself does, and both throw.
+    public static long HardMaskPairCount(int k)
+    {
+        if (k < 2 || k > 32) throw new ArgumentOutOfRangeException(nameof(k));
+        return ((1L << (2 * (k - 1))) - 3L * (1L << (k - 1)) + 2) / 3;
+    }
+    public static long DressedHardCount(int k) => checked(HardMaskPairCount(k) * (1L << (2 * k - 3)));
 
     // the obstruction-size law (the shared-factor-free face): the largest minimal odd cycle over
-    // hard pairs is min(2W - 1, 2k - 3); at k = 3 every obstruction is the triangle.
+    // hard pairs is min(2W - 1, 2k - 3) for k >= 3 and W >= 2, below which no Mixed pair is hard; at
+    // k = 3 every obstruction is the triangle.
     public static int ObstructionCeiling(int k, int w) => Math.Min(2 * w - 1, 2 * k - 3);
 
     static ulong DivideByOnePlusX(ulong p)
@@ -180,8 +187,8 @@ public sealed class Hardness : GameObject
         return (a, b);
     }
 
-    // a pure-D template (F111): only the dephase letter and I -- at k = N = 4 these are exactly
-    // the hard carriers (a pair is hard iff it touches one).
+    // a pure-D template (F111): only the dephase letter and I -- in the diagonal cell at k = N = 4
+    // these are exactly the hard carriers (a pair is hard iff it touches one).
     public static bool IsPureTemplate(char[] letters, char dephase)
         => letters.All(c => c == 'I' || c == dephase) && letters.Any(c => c == dephase);
 
@@ -194,7 +201,7 @@ public sealed class Hardness : GameObject
 
     // ---- the trace face (F117): odd power-sums of the recentered M = A + gamma Q ----
     // A = -i[H,.] as a d^2 x d^2 matrix, Q = the dephasing frequency diagonal N - 2 popcount(i^j);
-    // spec(M) symmetric about 0 (soft) iff every odd Tr(M^m) vanishes; a hard pair fires at the
+    // spec(M) symmetric about 0 (soft) iff every odd Tr(M^m) vanishes; a hard diagonal-cell pair fires at the
     // FIRST odd m with Tr(M^m) != 0 (m* = 2*girth + deg, deg odd; the deg-1 face only when its
     // girth moment is nonzero), positive at every gamma (the Pascal-Gram sum of squares). Traces only.
     public double[] OddPowerSums(char[][] templates, int n, double j, double gamma, int upToOdd)

@@ -16,13 +16,13 @@ For Core-side F-formulas (Pauli, Lindblad, Symmetry, etc.) see
 | C# | F-formula | Proof | Confirmation |
 |----|-----------|-------|--------------|
 | `F49.FrobeniusScaling.PredictNormSquared` | F49 closed-form ‖M‖²_F = c_H · F(N, G) | OPERATOR_RIGIDITY_ACROSS_CUSP.md | — |
-| `F49.FrobeniusScaling.PredictNormSquaredFromTerms` | F85 k-body generalisation via Π²-class | [`PROOF_F85_KBODY_GENERALIZATION.md`](../../docs/proofs/PROOF_F85_KBODY_GENERALIZATION.md) | — |
+| `F49.FrobeniusScaling.PredictNormSquaredFromTerms` | F85's Π²-class weights, for two-letter terms | [`PROOF_F85_KBODY_GENERALIZATION.md`](../../docs/proofs/PROOF_F85_KBODY_GENERALIZATION.md) | — |
 
 ## F87 — Pauli-pair trichotomy
 
 | C# | F-formula | Proof | Confirmation |
 |----|-----------|-------|--------------|
-| `F87.PauliPairTrichotomy.Classify` | F87 truly/soft/hard classifier (uses F1 residual as discriminator) | docs/ANALYTICAL_FORMULAS.md F87 entry | `palindrome_trichotomy` (Marrakesh 2026-04-26; the predictions for one Hamiltonian per class, not the classifier) |
+| `F87.PauliPairTrichotomy.Classify` | F87 truly/soft/hard classifier (the F1 residual decides truly, the pairing of the computed eigenvalues soft against hard) | docs/ANALYTICAL_FORMULAS.md F87 entry | `palindrome_trichotomy` (Marrakesh 2026-04-26; the predictions for one Hamiltonian per class, not the classifier) |
 | `F87.DissipatorResonanceLaw` | for Klein-homogeneous pairs, F87-hardness ∈ Klein cell matching dephase-letter Klein index (Z→(0,1), X→(1,0), Y→(1,1)), the other three cells coloured at every body count (PROOF_F110 §2); SU(2)-symmetric; Mother (0,0) hard-free | hypotheses/THE_POLARITY_LAYER.md §The dissipator letter selects its cell + simulations/klein_dissipator_resonance.py | — (witness table N=4 k=3 full enumeration) |
 | `F87.KleinCellHardnessWitness` | one cell of the 4×3 hardness table (DephaseLetter, KleinIndex, HardCount, TotalCount) | same | — |
 | `F87.DissipatorAxisSelectsPolarityClaim` | Typed bridge: `Pi2KnowledgeBase.PolarityLayerOrigin` ↔ `F87KnowledgeBase.DissipatorResonance`. Names "dissipator letter = polarity-axis selector"; SU(2)-rotation-equivalent; unifies Brecher-from-outside (transverse field) and Hardness-from-inside (F87) as two readings of one polarity | hypotheses/THE_POLARITY_LAYER.md §The dissipator letter selects its cell | — (synthesised 2026-05-05, no new witness numbers) |
@@ -33,7 +33,7 @@ For Core-side F-formulas (Pauli, Lindblad, Symmetry, etc.) see
 
 | C# | F-formula | Proof | Confirmation |
 |----|-----------|-------|--------------|
-| `F80.BlochSignWalk.PredictMSpectrumImaginaryParts` | Spec(M) = ±2i · Spec(H_non-truly) for chain Π²-odd 2-body bonds sharing one Step-5 sign | [`PROOF_F80_BLOCH_SIGNWALK.md`](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md) | — |
+| `F80.BlochSignWalk.PredictMSpectrumImaginaryParts` | Spec(M) = ±2i · Spec(H_non-truly) for Π²-odd 2-body bonds on any graph, sharing one Step-5 sign | [`PROOF_F80_BLOCH_SIGNWALK.md`](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md) | — |
 
 ## F81 — Π-decomposition (Tier 1)
 
@@ -94,7 +94,7 @@ For Core-side F-formulas (Pauli, Lindblad, Symmetry, etc.) see
    - The proof in `docs/proofs/` if one exists
    - The Core primitive(s) it composes (`PauliHamiltonian`, `PalindromeResidual`, etc.)
    - A `ConfirmationsRegistry` entry name if hardware-confirmed
-3. This crosswalk is the consolidated index — every Diagnostics class is one row.
+3. This crosswalk is an index; not every Diagnostics class has a row.
 4. Tests under `RCPsiSquared.Diagnostics.Tests/` carry the same F-anchor in xUnit `[Fact]` names
    (e.g. `XXplusYY_IsTruly_UnderZDephasing`).
 

@@ -161,7 +161,7 @@ def test_F80_predict_M_spectrum_rejects_mixed_sign_sums():
     """The identity Spec(M) = 2i·Spec(H) holds for a sum of Π²-odd bonds that
     share one Step-5 sign s (PROOF_F80_BLOCH_SIGNWALK: s = +1 for (X,Y) and
     (Y,X), s = −1 for (X,Z) and (Z,X)). A sum mixing the two signs has
-    M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R, whose spectrum is in general not 2i·Spec(H),
+    M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z, whose spectrum is in general not 2i·Spec(H),
     so the primitive declines it rather than predicting it from Spec(H).
 
     The mixed sum XY+XZ at N=3 shows why: the measured residual carries the
@@ -197,18 +197,14 @@ def test_F80_predict_M_spectrum_rejects_mixed_sign_sums():
 
 
 def test_F80_kbody_spectrum_identity():
-    """F80 (Spec(M) = ±2i·Spec(H_non-truly), mult ×2^N) generalizes to k-body
-    chain Π²-odd Hamiltonians.
+    """Spec(M) = ±2i·Spec(H), mult ×2^N, for k-body chain Hamiltonians of one
+    Π²-odd word.
 
-    PROOF_F80 had bit-exact verification at 2-body chain N=3..7. The proof
-    structure (JW + Bogoliubov + per-mode tensor sum) carries verbatim to
-    k-body via k-fold Majorana products. This test empirically verifies the
-    generalization at k=3 (N=4) and k=4 (N=5) for representative Π²-odd
-    Hamiltonians.
-
-    Counterpart to test_F80_bloch_signwalk_chain_pi2_odd (which tests the
-    cluster-value sign-walk formula at 2-body via SVD); this test verifies
-    the underlying spectral identity at higher k.
+    The identity needs no chain and no body count, only that all non-truly
+    words stand on one side of ρ (PROOF_F80, "Reach beyond the chain"). It is
+    checked here at k=3 (N=4) and k=4 (N=5). The closed form of the cluster
+    values, tested in test_F80_bloch_signwalk_chain_pi2_odd, is the two-body
+    chain's.
     """
     from collections import Counter
     from framework.lindblad import lindbladian_z_dephasing, palindrome_residual
@@ -240,6 +236,15 @@ def test_F80_kbody_spectrum_identity():
 
     # k=4 chain Π²-odd at N=5
     verify(5, ('X', 'X', 'X', 'Y'))
+
+
+def test_F80_predictor_reads_the_coupling_of_the_chain():
+    """Without c the predictor takes chain.J: two anticommuting XY bonds of strength 2
+    at N=3 have the energies ±2√2, so M has ±4√2·i, 32 each."""
+    pred = fw.predict_M_spectrum_pi2_odd(fw.ChainSystem(N=3, J=2.0), [('X', 'Y')])
+    assert sorted(pred.values()) == [32, 32]
+    np.testing.assert_allclose(sorted(k.imag for k in pred), [-4 * 2 ** 0.5, 4 * 2 ** 0.5], atol=1e-9)
+    assert pred == fw.predict_M_spectrum_pi2_odd(fw.ChainSystem(N=3), [('X', 'Y')], c=2.0)
 
 
 def test_F80_spectrum_law_holds_for_identity_leg_terms_it_declines():

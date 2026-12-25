@@ -1,13 +1,13 @@
 # PROOF F105: F87 Trichotomy Z₂³ Refinement at k=3 (N=5 Empirical Anchor)
 
-**Status:** Tier 1 derived (empirical anchor; F85-style N-stability lifted to the y_par sub-refinement, CONFIRMED bit-exactly at k=3 for N=4 to N=5, with the floor at N=4 measured in §5)
+**Status:** Tier 1 derived (empirical anchor; the y_par sub-refinement at k=3 is the same at N=4 and N=5, bit-exactly, with the floor at N=4 measured in §5)
 **Date:** 2026-05-24
-**Anchor:** N=5, k_body=3, 294 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs (pair count alphabet-only, N-independent; this anchor classifies at N=5)
+**Anchor:** N=5, k=3, 294 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs (pair count alphabet-only, N-independent; this anchor classifies at N=5)
 **Regenerate:** SLOW_F105_BATCH tool, ~11m 34s PLINQ on Tom's 24-core machine (sequential dense ~3h) writing `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. The separate on-demand re-verification suite (SLOW_F105 trait, not BATCH) is the dense-classifier path and runs ~3h.
 
 ## Abstract
 
-F103 mapped out the Z₂³ refinement of the F87 trichotomy at the (N=4, k=3) anchor: five named sub-cell patterns, each bit-exact across 294 Pauli pairs and three dephase letters. The next question was whether those patterns are properties of the alphabet (k=3 letter combinations on any number of qubits) or accidents of the specific N=4 chain. F85 already predicts the trichotomy itself is N-stable at any fixed k; this proof tests whether the y-parity sub-refinement (the third axis F102 surfaces) inherits that N-stability.
+F103 mapped out the Z₂³ refinement of the F87 trichotomy at the (N=4, k=3) anchor: five named sub-cell patterns, each bit-exact across 294 Pauli pairs and three dephase letters. The next question was whether those patterns are properties of the alphabet (k=3 letter combinations on any number of qubits) or accidents of the specific N=4 chain. F85 fixes the Π²-class of a word at every N, but that is a different cut of the word than soft and hard; this proof tests whether the counts of truly, soft and hard, split by y-parity (the third axis F102 surfaces), stay the same when the chain grows.
 
 The answer is yes, bit-exact. The 882 classifications at N=5 (294 pairs × 3 dephase letters) match F103's frozen N=4 records scalar for scalar: same truly count, same hard 42:8 split with the same Y-inversion, same diagonal soft 13:13 symmetry, same mother soft 0:21, same off-diagonal Pattern B + Pattern C split. The Z₂³ cube has the same shape at N=5 as at N=4.
 
@@ -17,9 +17,9 @@ The diagnostic upshot carries a lower bound in N. Three of the five records also
 
 ## 1. Context
 
-F103 anchored the F87 Z₂³ refinement at N=4 k=3 (294 Z₂³-homogeneous + Y-par-homogeneous k=3 Pauli pairs, classified across 3 dephase letters into a Z₂³ refinement of the truly/soft/hard trichotomy). F85 (k-body generalization) predicts the Π²-class trichotomy is N-stable for any k. F105 tests whether this N-stability lifts to the y_par sub-refinement: do the 5 sub-statement records (truly 300 / 0 y_par=1; hard 42:8 with Y-inversion; diagonal soft 13:13; mother soft 0:21; off-diagonal Pattern B + Pattern C) survive bit-exactly at N=5?
+F103 anchored the F87 Z₂³ refinement at N=4 k=3 (294 Z₂³-homogeneous + Y-par-homogeneous k=3 Pauli pairs, classified across 3 dephase letters into a Z₂³ refinement of the truly/soft/hard trichotomy). F105 tests N-stability: do the 5 sub-statement records (truly 300 / 0 y_par=1; hard 42:8 with Y-inversion; diagonal soft 13:13; mother soft 0:21; off-diagonal Pattern B + Pattern C) survive bit-exactly at N=5?
 
-**Observed outcome: F85-style N-stability is CONFIRMED bit-exactly for the y_par sub-refinement at k=3.** All 5 sub-statement records at N=5 k=3 are identical to F103's frozen records at N=4 k=3 (each record is a structured tuple of scalar counts; "bit-exactly" means every scalar matches). The cubic Z₂³ architecture holds its sub-cell structure across this step, and F103 §7.4 fixes the bound the step is measured above: the diagonal-cell records need k < N, so they start at N=4 and the three alphabet-driven records start at N=3 (§5 below). F105 tests N-stability only; F106 tests the orthogonal k-stability axis (and finds the k=3 ratios do not all survive at k=4).
+**Observed outcome: the y_par sub-refinement at k=3 is N-stable from N=4 to N=5, bit-exactly.** All 5 sub-statement records at N=5 k=3 are identical to F103's frozen records at N=4 k=3 (each record is a structured tuple of scalar counts; "bit-exactly" means every scalar matches). The cubic Z₂³ architecture holds its sub-cell structure across this step, and F103 §7.4 fixes the bound the step is measured above: the diagonal-cell records need k < N, so they start at N=4 and the three alphabet-driven records start at N=3 (§5 below). F105 tests N-stability only; F106 tests the orthogonal k-stability axis (and finds the k=3 ratios do not all survive at k=4).
 
 Notation (bit_a, bit_b, y_par, Klein cells, Π²) is defined in
 [F103](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) Section 1; F105 uses it
@@ -27,10 +27,10 @@ without redefinition.
 
 ## 2. Method
 
-882 classifications (294 pairs × 3 dephase letters {Z, X, Y}) at N=5 via F104's `PauliPairTrichotomy.Classify(IReadOnlyList<PauliTerm>, ChainSystem, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN5K3Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN5K3Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. Runtime: ~3h dense; PLINQ-parallelized Task 7 run completed in 11m 34s.
+882 classifications (294 pairs × 3 dephase letters {Z, X, Y}) at N=5 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN5K3Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN5K3Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. Runtime: ~3h dense; PLINQ-parallelized Task 7 run completed in 11m 34s.
 
 Enumeration constraints (identical to F103, since the 294 pairs depend only on the k=3 letter enumeration not on N):
-- Both terms have k_body=3 (no identity-padded letters)
+- Both terms are words of three letters from {I, X, Y, Z}, the all-identity word left out
 - Both terms share the same Klein index (bit_a, bit_b)
 - Both terms share the same y_par (#Y mod 2)
 - Pair is unordered (deduplicated)

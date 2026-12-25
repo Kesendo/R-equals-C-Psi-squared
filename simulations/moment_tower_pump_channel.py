@@ -32,7 +32,7 @@ parasites with overlap on the probe set are read linearly.
 THE GIRTH CERTIFICATE (one-sided, deg-1 face only). Scan j = 1..j_max; the first j where some
 t_j(l) is nonzero is the rung k (t_j = 0 below it ⟹ m* <= 2k+1; equality exactly when the deg-1 class fires at m*,
 always at k <= 2, see PROOF_MOMENT_TOWER_PUMP_CHANNEL §4). HONEST LIMIT: silence of the deg-1 tower is NOT softness; the 4-body pair
-IIXY+ZXZY has t_j = 0 everywhere, so no first nonzero rung at all, yet is hard at m* = 11 = 2ℓ+5 with p₁₁ = 86507520·γ⁵ (deg-5,
+IIXY+ZXZY has t_j = 0 everywhere, so no first nonzero rung at all, yet at N = 5 it is hard at m* = 11 = 2ℓ+5 with p₁₁ = 86507520·γ⁵ (deg-5,
 pinned exactly in f87_girth_dichotomy). Site-sum caveat: Σ_l Δγ_l t_k(l) can cancel accidentally;
 site-resolved weights (per-qubit calibration Δγ_l, or selective per-site damping) resolve t_k(l)
 individually (demonstrated in Block D).

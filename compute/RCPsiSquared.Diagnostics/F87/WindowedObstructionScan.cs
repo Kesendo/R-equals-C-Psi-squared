@@ -4,9 +4,9 @@ using RCPsiSquared.Core.Pauli;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>The shape of the windowed F87 hardness obstruction, by (k, N). The §7.5/§7.6 derivation
-/// proved soft ⟺ bipartite for any k (so the edge-mask set S having no odd 𝔽₂-relation IS the
-/// soft class); this scan settles the size of that obstruction in pure GF(2) bit arithmetic (no
+/// <summary>The shape of the windowed F87 hardness obstruction, by (k, N). PROOF_F103 §7.3 proves
+/// soft ⟺ bipartite for any k (so for two Mixed terms the edge-mask set S having no odd 𝔽₂-relation
+/// IS the soft class); this scan settles the size of that obstruction in pure GF(2) bit arithmetic (no
 /// Hamiltonian, no Liouvillian). The answer (PROOF_F103 §7.7) is the law
 /// max minimal-odd-cycle = min(2W − 1, 2k − 3), W = N − k + 1 windows: the K3 triangle at k = 3 is
 /// just the smallest body bound (2k − 3 = 3), not a universal shape.
@@ -62,7 +62,8 @@ public static class WindowedObstructionScan
     }
 
     /// <summary>Size of the smallest odd-cardinality subset of S that XORs to 0 (the minimal odd
-    /// 𝔽₂-relation = the shortest odd cycle in the Cayley graph of S). 0 if none (bipartite / soft).</summary>
+    /// 𝔽₂-relation = the shortest odd cycle in the Cayley graph of S), S a set of distinct nonzero masks. 0 if
+    /// none (bipartite / soft).</summary>
     public static int MinOddCycle(IReadOnlyList<ulong> s)
     {
         int n = s.Count;
@@ -236,14 +237,16 @@ public static class WindowedObstructionScan
 
     /// <summary>The girth-ladder deg-1 channel test for a windowed Z-dephasing diagonal-cell pair
     /// of k-letter window templates: TRUE iff the pair is y_par-homogeneous, that parity is EVEN,
-    /// and <see cref="SyzygyB"/> is a monomial. On the y_par = 0 face an open channel converts to
-    /// an actual deg-1 firing (m* = 2ℓ+1, positive γ¹ monomial) once the chain offers enough
-    /// windows: at k = 4 the 28 open pairs split into the 20 deg-1 pure cycles of the girth
-    /// dichotomy (first representative IXXZ+XIXZ, p₇ = 573440·γ) plus 8 window-starved pairs that
-    /// fire at larger N (IXZX+XIZX needs N ≥ 6). On the y_par = 1 face word reversal is a
+    /// and <see cref="SyzygyB"/> is a monomial. On the y_par = 0 face an open channel is needed for a deg-1
+    /// firing (m* = 2ℓ+1, positive γ¹ monomial) and does not suffice: at k = 4 the 28 open pairs split into the
+    /// 20 deg-1 pure cycles of the girth dichotomy (first representative IXXZ+XIXZ, p₇ = 573440·γ at N = 5) and
+    /// 8 whose shortest closed walks cancel (IXZX+XIZX, hard from N = 6 on, has ℓ = 5 and t₅ = 0 at N = 6, 7
+    /// and 8; at N = 6 its first odd moment is p₁₃, at γ³). On the y_par = 1 face word reversal is a
     /// sign-reversing involution that kills every odd girth moment t_j regardless of production
     /// (pinned example IIXY+ZXZY: B monomial yet all t_j = 0, fires at γ⁵), so the verdict there
-    /// is FALSE outright. Like <see cref="IsHardPair"/> this is a pure mask statement: no
+    /// is FALSE outright. Two strings of unequal Y parity are outside the test and read FALSE without a claim:
+    /// the reversal argument does not apply to them, and IXY+XZX (k = 3, N = 4) fires deg 1 at m* = 7. Like
+    /// <see cref="IsHardPair"/> this is a pure mask statement: no
     /// Hamiltonian, no Liouvillian. The fully diagonal pair throws via <see cref="SyzygyB"/>.</summary>
     public static bool Deg1ChannelOpen(IReadOnlyList<PauliLetter> template1, IReadOnlyList<PauliLetter> template2)
     {
@@ -300,6 +303,7 @@ public static class WindowedObstructionScan
     /// "other-frequency" degree d layers both the hard count and the obstruction-size cap (§7.9).</summary>
     public static int GRestDegree(ulong p1, ulong p2)
     {
+        if ((p1 | p2) == 0) throw new ArgumentException("two zero masks have no gcd");
         ulong g = PolyGcd(p1, p2);
         while (g != 1 && (System.Numerics.BitOperations.PopCount(g) & 1) == 0) // (1+x) | g  iff  g(1)=0
             g = PolyDivQuotient(g, 0b11);
@@ -332,13 +336,14 @@ public static class WindowedObstructionScan
     /// <see cref="HardMaskPairCount"/>.</summary>
     public static long HardCountByGRestDegree(int k, int d)
     {
+        if (k > 31) throw new ArgumentOutOfRangeException(nameof(k));
         if (d < 0) throw new ArgumentOutOfRangeException(nameof(d));
         if (d == 0) return HardCountBaseB(k);
         return k - d < 3 ? 0 : (1L << (d - 1)) * HardCountBaseB(k - d);
     }
 
     /// <summary>Closed-form count of hard mask-pairs whose minimal odd obstruction is a triangle
-    /// (size 3) at full window support N=2k (§7.8): 5·2^(k-1) - (3k²+k)/2 - 3. The smallest
+    /// (size 3) on chains of N ≥ 2k − 2 sites (§7.8): 5·2^(k-1) - (3k²+k)/2 - 3. The smallest
     /// obstruction size closes; the larger per-size "middle" counts stay window-dependent.</summary>
     public static long TriangleHardMaskCount(int k)
     {
@@ -383,6 +388,7 @@ public static class WindowedObstructionScan
     /// sum to <see cref="TriangleHardMaskCount"/>.</summary>
     public static long TriangleHardCountByGRestDegree(int k, int d)
     {
+        if (k > 31) throw new ArgumentOutOfRangeException(nameof(k));
         if (d < 0) throw new ArgumentOutOfRangeException(nameof(d));
         if (d == 0) return TriangleHardCountBaseD0(k);
         return k - d < 3 ? 0 : (1L << (d - 1)) * TriangleHardCountBaseD0(k - d);

@@ -9,7 +9,7 @@ the soft class (experiments/hardware/MARRAKESH_THREE_LAYERS.md, Layer 3).
 
 This is the FIRST framework-based experimental design. All Hamiltonians,
 operators, and predicted observables are constructed via framework.py
-primitives (ur_pauli, ur_xyz, lindbladian_z_dephasing). The pre-framework
+primitives (ur_pauli, _build_bilinear, lindbladian_z_dephasing). The pre-framework
 scripts in `D:\\...\\ibm_quantum_tomography\\` use ad-hoc Pauli definitions
 and don't call framework. This script does.
 
@@ -93,15 +93,10 @@ def build_test_hamiltonian(N, bonds, terms, J=1.0):
 def evolve_density_matrix(rho_0, L_vec, t, d):
     """Evolve ρ_0 under L for time t. Returns ρ(t) as 2^N × 2^N matrix.
 
-    L_vec is the column-stack vec Liouvillian. We exponentiate it.
+    The framework's Liouvillian acts on row-stacked ρ; column-stacking would run
+    the Hamiltonian backwards and turn the sign of every reading with an odd number of Y's.
     """
-    rho_0_vec = rho_0.flatten('F')  # column-stack
-    U = np.linalg.matrix_power
-    # exp(L_vec * t) via eigendecomposition (sufficient for small d)
-    expL = np_expm(L_vec * t)
-    rho_t_vec = expL @ rho_0_vec
-    rho_t = rho_t_vec.reshape((d, d), order='F')
-    return rho_t
+    return (np_expm(L_vec * t) @ rho_0.flatten()).reshape(d, d)
 
 
 def np_expm(M):
@@ -177,7 +172,8 @@ def main():
     print("=" * 90)
 
     # Initial state: X-Néel |+−+⟩ (probes the multi-exc sector, similar to Z⊗N partnership)
-    psi_init = fw.ur_xneel(N, sign_pattern=[+1, -1, +1])
+    plus, minus = np.array([1, 1]) / math.sqrt(2), np.array([1, -1]) / math.sqrt(2)
+    psi_init = np.kron(np.kron(plus, minus), plus).astype(complex)
     rho_init = np.outer(psi_init, psi_init.conj())
     print(f"\nInitial state ‖ψ‖² = {np.linalg.norm(psi_init)**2:.6f}, "
           f"Tr(ρ) = {np.trace(rho_init).real:.6f}")

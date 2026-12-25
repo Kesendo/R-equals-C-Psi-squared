@@ -18,8 +18,7 @@ public class PascalGramPositivityWitnessTests
         {
             double got = PascalGramPositivityWitness.ComputeCoefficient(c);
             Assert.True(got > 0, $"{c.Name}: SOS coefficient {got} must be > 0 (sum of squares)");
-            Assert.True(Math.Abs(got - c.Expected) <= 1e-6 * c.Expected,
-                $"{c.Name}: live SOS {got} != exact CRT {c.Expected}");
+            Assert.True(got == c.Expected, $"{c.Name}: live SOS {got} != exact CRT {c.Expected}");
         }
     }
 

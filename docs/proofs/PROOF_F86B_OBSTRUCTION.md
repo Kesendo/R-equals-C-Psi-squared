@@ -18,7 +18,7 @@ The answer is no, by each of six routes that we tried. L1 (spectral): the effect
 
 The structural reading is that g_eff sits in the same family as F86's coupling residues from the start: a non-primitive, position-dependent number downstream of a fit or projection. F100 and F101 later showed the analogous obstruction for the κ leading-coefficient on the bond-mirror deviation (same family, same kind of residue, same closed-form gap). What survives a closed-form effort in this family is the symmetry (F86a, F86c) and the shape (F86b universal), not the specific numbers per (c, N, b).
 
-The diagnostic upshot is that empirical anchoring becomes the right tool for these residues. The fitted (α, β) values in F86b₂'s c=2 per-bond description, the empirical 42:8 split in F110's diagonal hard cells, the κ relative spreads in F100's empirical witness, are all structureless residues with the same fingerprint. They are real numbers, they carry diagnostic value (deviation between predicted and measured reveals hardware deviation), but they will not collapse to closed form regardless of which polynomial-or-symbol pipeline we throw at them.
+The diagnostic upshot is that empirical anchoring becomes the right tool for these residues. The fitted (α, β) values in F86b₂'s c=2 per-bond description and the κ relative spreads in F100's empirical witness are structureless residues with the same fingerprint. They are real numbers, they carry diagnostic value (deviation between predicted and measured reveals hardware deviation), but they will not collapse to closed form regardless of which polynomial-or-symbol pipeline we throw at them.
 
 ---
 

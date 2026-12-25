@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """F87 spec-A FINAL TABLE: the full windowed-converse proof chain, one bit-exact run.
 
-Establishes, for the N=4 k=3 Z-deph diagonal cell (16 hard / 26 soft), the equivalence
+Establishes, for the 42 Mixed+Mixed pairs of equal Y parity in the N=4 k=3 Z-deph diagonal cell
+(16 hard / 26 soft), the equivalence
 
   F87-soft
    ⟺ [class]      the canonical λ↔−λ−2σ classifier says soft
@@ -13,7 +14,7 @@ Establishes, for the N=4 k=3 Z-deph diagonal cell (16 hard / 26 soft), the equiv
    ⟺ [phi]        ∃ linear φ:𝔽₂^N→𝔽₂ with φ|_S=1  AND  no diagonal lift
    ⟺ [bip]        G_H bipartite & loop-free  ⟺  S has no odd 𝔽₂-relation (no K3 triangle)
 
-All eight columns must agree with [class] on every pair. Prints the soft/hard split tables.
+The six columns ([comm] and [2col] are one function) must agree with [class] on every pair. Prints the soft/hard split tables.
 """
 from __future__ import annotations
 import sys
@@ -195,7 +196,7 @@ def main():
         print(f"    [{c:5s}] ⟺ class:  {agree[c]}/{n}  {status}")
     allgood = all(agree[c] == n for c in cols)
     print()
-    print(f"  FULL CHAIN bit-exact: {'YES — all 8 readings ⟺ F87 class on all 42 pairs' if allgood else 'NO'}")
+    print(f"  FULL CHAIN bit-exact: {'YES, all six readings ⟺ F87 class on all ' + str(n) + ' pairs' if allgood else 'NO'}")
 
     # the soft/hard split numbers (must reproduce F103 §3.2/§3.3 within the Mixed+Mixed sub-cell)
     nhard = sum(1 for r in rows_print if r[2] == 'hard')

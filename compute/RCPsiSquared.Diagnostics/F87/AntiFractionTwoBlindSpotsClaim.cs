@@ -16,7 +16,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <para>At the 1/2 end (r=0, pure Pi2-odd, which holds the diagonal cell): the anti-fraction is pinned at its maximum
 /// and is blind to the F115 hard/soft verdict; the bit_a (1+x)-valuation
 /// (<see cref="AntiFractionObstructionOrthogonalityClaim"/> / <see cref="WindowedObstructionScan.IsHardPair"/>)
-/// resolves it. At the 0 end (HOdd^2 = 0, pure Pi2-even-non-truly): the anti-fraction is 0 and conflates
+/// resolves it on chains of N ≥ 2k − 2 sites. At the 0 end (HOdd^2 = 0, pure Pi2-even-non-truly): the anti-fraction is 0 and conflates
 /// F87-Truly (no break) with F87-Soft (break present, e.g. YZ+ZY); F89's full two-component forecast
 /// (<see cref="F89F87BreakPredictionFromF83.WouldAntiFractionAloneMissBreak"/>) resolves it. In the interior
 /// (0 &lt; r &lt; inf) the scalar anti-fraction is informative (it reads the mix ratio: AF(1/2)=1/4, AF(1)=1/6).
@@ -64,7 +64,7 @@ public sealed class AntiFractionTwoBlindSpotsClaim : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("two blind spots",
-                summary: "anti-fraction is lossy at both ends of (0, 1/2]; bit_a valuation (F115) rescues the 1/2 end, the full Pi-decomposition forecast (F89) rescues the 0 end");
+                summary: "anti-fraction is lossy at both ends of (0, 1/2]; the bit_a valuation (F115, chains of N ≥ 2k − 2 sites) rescues the 1/2 end, the full Pi-decomposition forecast (F89) rescues the 0 end");
             foreach (var c in Cases)
                 yield return new InspectableNode(c.Name,
                     summary: $"{c.Detail}; expected {c.Expected}, got {c.Actual}, " + (c.Passes ? "PASS" : "FAIL"));

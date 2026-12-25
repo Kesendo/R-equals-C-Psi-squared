@@ -34,8 +34,14 @@ Pauli string; F85's truly rule asks every string for an even number of Y AND of 
       palindromizes Y-dephasing, so R_x(π/2) on the middle site, which turns the light there from Z
       to Y, carries YZ+ZY at N = 3 onto Σ(ZZ − YY) with Π an exact mirror of the turned generator
       (letters and residual exact, unit rates). G4b: one-site Clifford frames of period two with the
-      light kept in {Z, Y} carry exactly six of the ten (XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX, YZ+ZY) onto
+      light kept in {Z, Y} carry exactly six of the sixteen (XX+YZ, XX+ZY, XZ+YY, XZ+ZX, YY+ZX, YZ+ZY) onto
       truly letters at N = 3, 4, 5; the truly letters with Z/Y light make Π an exact mirror.
+      G4c: two more, XZ+YZ and ZX+ZY, by eighth turns (exact on the letters at N = 3, 4, 5, on the residual
+      at N = 3). The other eight no one-site frame carries; the page's reason, that such a pair is a product
+      with one factor at 45° to the light's Z, is read off the 3×3 table of all sixteen and names those eight.
+      G4d: one layer of CZ on neighbouring pairs carries those eight onto truly words (exact on the letters at
+      N = 3 to 8, on the residual at N = 3, 4), counted from the end the page names; at odd N the layer from
+      the other end leaves another site over and does not (N = 3, 5, 7), at even N the two layers are one.
 Control: XX+XY (hard) is not made truly by the odd-site turn, and the bound of G2 is not 0
 for any of the sixteen, so G1's zero cannot pass by construction.
 """
@@ -284,8 +290,6 @@ check("G4 ... and Π is an exact mirror there: residual 0.0 with Y-dephasing on 
       resid2_dense(dense(Hy, 3), 3, cops, 3.0) == 0.0
       and resid2_dense(dense(chain_letters('YZ+ZY', 3), 3), 3, [site(3, l, 'Z') for l in range(3)], 3.0) > 0.0)
 
-TEN_ALL = ['XX+XZ', 'XX+YZ', 'XX+ZX', 'XX+ZY', 'XZ+YY', 'XZ+ZX', 'YY+YZ', 'YY+ZX', 'YY+ZY', 'YZ+ZY']
-
 
 # G4b, the six by period-two one-site Clifford frames with the light in {Z, Y}
 def clifford_maps():
@@ -303,10 +307,10 @@ def clifford_maps():
 
 CL = clifford_maps()
 SIX_LIGHT = {'XX+YZ', 'XX+ZY', 'XZ+YY', 'XZ+ZX', 'YY+ZX', 'YZ+ZY'}
-check("G4b the 24 one-site Cliffords", len(CL) == 24)
+check("G4b the 24 one-site Cliffords, (X+Y)/√2 and S among them", len(CL) == 24 and F_MAP in CL and S_MAP in CL)
 for n in (3, 4, 5):
     hit = set()
-    for pair in TEN_ALL:
+    for pair in UNIFORM + CONTINUOUS:
         H = chain_letters(pair, n)
         for ce, co in itertools.product(range(24), repeat=2):
             maps = {i: (CL[ce] if i % 2 == 0 else CL[co]) for i in range(n)}
@@ -316,6 +320,114 @@ for n in (3, 4, 5):
                 hit.add(pair)
                 break
     check(f"G4b N={n}: such frames carry exactly the six onto chains Π mirrors", hit == SIX_LIGHT, f"{sorted(hit)}")
+
+# G4c, the two by eighth turns. EVEN sends X + Y to √2·Y and keeps Z, ODD sends X + Y to √2·Z and Z to Y;
+# the images of X and Y are written without their common 1/√2, so a bond comes out 2·YY or 2·ZZ for √2·YY, √2·ZZ
+EVEN = {'I': [('I', 1)], 'X': [('Y', 1), ('X', 1)], 'Y': [('Y', 1), ('X', -1)], 'Z': [('Z', 1)]}
+ODD = {'I': [('I', 1)], 'X': [('Z', 1), ('X', -1)], 'Y': [('Z', 1), ('X', 1)], 'Z': [('Y', 1)]}
+
+
+def rotation(m):
+    """The images of X, Y, Z as the columns of an integer matrix, X and Y times √2."""
+    return np.array([[dict(m[c]).get(r, 0) for c in 'XYZ'] for r in 'XYZ'])
+
+
+check("G4c both maps are rotations (columns 2, 2, 1 long, perpendicular, right-handed)",
+      all(np.array_equal(rotation(m).T @ rotation(m), np.diag([2, 2, 1])) and round(np.linalg.det(rotation(m))) == 2
+          for m in (EVEN, ODD)))
+EIGHTH = set()
+for pair, first in (('XZ+YZ', 'YY'), ('ZX+ZY', 'ZZ')):       # the letters of the bond that starts on an even site
+    other = 'ZZ' if first == 'YY' else 'YY'
+    ok = True
+    for n in (3, 4, 5):
+        T = turn(chain_letters(pair, n), {i: (ODD if i % 2 else EVEN) for i in range(n)})
+        ok &= T == {'I' * b + (other if b % 2 else first) + 'I' * (n - b - 2): 2 for b in range(n - 1)}
+    frame = (EVEN, ODD, EVEN)
+    T3 = dense(turn(chain_letters(pair, 3), dict(enumerate(frame))), 3)
+    light = [site(3, i, m['Z'][0][0]) for i, m in enumerate(frame)]        # the light's Z as the frame writes it
+    ok &= resid2_dense(T3, 3, light, 3.0) == 0.0 < resid2_dense(T3, 3, [light[0], site(3, 1, 'X'), light[2]], 3.0)
+    check(f"G4c {pair}: eighth turns make its bonds {first} and {other} in turn at N = 3, 4, 5; at N = 3 the residual is"
+          " 0.0 under the turned light, and not with X on the middle site", ok)
+    if ok:
+        EIGHTH.add(pair)
+
+
+def table(pair):
+    t = np.zeros((3, 3), int)
+    for w in pair.split('+'):
+        t['XYZ'.index(w[0]), 'XYZ'.index(w[1])] += 1
+    return t
+
+
+def refuses_every_one_site_frame(pair):
+    """The bond is a product a⊗b (a table of rank one) and a or b stands at 45° to the light's letter Z."""
+    t = table(pair)
+    if any(t[i, k] * t[j, l] != t[i, l] * t[j, k] for i in range(3) for j in range(3) for k in range(3) for l in range(3)):
+        return False
+    a, b = t[:, np.flatnonzero(t.any(0))[0]], t[np.flatnonzero(t.any(1))[0], :]
+    return bool(2 * a[2] ** 2 == a @ a or 2 * b[2] ** 2 == b @ b)
+
+
+REFUSED = {p for p in UNIFORM + CONTINUOUS if refuses_every_one_site_frame(p)}
+check("G4c the pairs the reason refuses are exactly the eight no one-site frame above carries",
+      REFUSED == set(UNIFORM + CONTINUOUS) - SIX_LIGHT - EIGHTH and len(REFUSED) == 8, f"{sorted(REFUSED)}")
+
+# G4d, the eight by one layer of CZ on neighbouring pairs. S on every site first where the pair is written in Y; the
+# pairs count from the end named here, and at odd N the site left over is turned by X → Z, Z → Y, its light with it,
+# where the pair holds XX or YY
+CYCLE = {'I': [('I', 1)], 'X': [('Z', 1)], 'Y': [('X', 1)], 'Z': [('Y', 1)]}
+FIRST_END = {'XZ+ZZ': 0, 'YZ+ZZ': 0, 'XX+ZX': 0, 'YY+ZY': 0, 'ZX+ZZ': 1, 'ZY+ZZ': 1, 'XX+XZ': 1, 'YY+YZ': 1}
+CZ_IMAGE = {}
+for a, b, c, d in itertools.product('IXYZ', repeat=4):
+    m = np.diag([1, 1, 1, -1]) @ np.kron(P[a], P[b]) @ np.diag([1, 1, 1, -1])
+    for sign in (1, -1):
+        if np.array_equal(m, sign * np.kron(P[c], P[d])):
+            CZ_IMAGE[a + b] = (c + d, sign)
+
+
+def layer(H, pairs):
+    out = {}
+    for w, coeff in H.items():
+        w = list(w)
+        for i, j in pairs:
+            (w[i], w[j]), sign = CZ_IMAGE[w[i] + w[j]]
+            coeff *= sign
+        out[''.join(w)] = out.get(''.join(w), 0) + coeff
+    return out
+
+
+def by_layer(pair, n, end):
+    """The pair's words under that frame, and the letter the light has on each site."""
+    H = chain_letters(pair, n)
+    if 'Y' in pair:
+        H = turn(H, {i: S_MAP for i in range(n)})
+    pairs = [(l, l + 1) for l in range(n % 2 if end else 0, n - 1, 2)]
+    H, left_over = layer(H, pairs), 0 if end else n - 1
+    turned = n % 2 == 1 and 'ZZ' not in pair
+    return (turn(H, {left_over: CYCLE}) if turned else H), ['Y' if turned and i == left_over else 'Z' for i in range(n)]
+
+
+for n in (3, 4):
+    H = chain_letters('XX+YZ', n)
+    H.update(chain_letters('XY+ZX', n))
+    pairs = [(l, l + 1) for l in range(0, n - 1, 2)]
+    D = np.diag([(-1) ** sum((x >> (n - 1 - i)) & (x >> (n - 1 - j)) & 1 for i, j in pairs) for x in range(2 ** n)]).astype(complex)
+    check(f"G4d N={n}: the letter rule is the layer of CZ gates, matrix against matrix",
+          np.array_equal(D @ dense(H, n) @ D, dense(layer(H, pairs), n)))
+check("G4d the turn of the site left over is one of the 24 one-site Cliffords", CYCLE in CL)
+for pair, end in FIRST_END.items():
+    ok = all(letters_truly(by_layer(pair, n, end)[0]) for n in range(3, 9))
+    for n in (3, 4):
+        H, light = by_layer(pair, n, end)
+        ok &= resid2_dense(dense(H, n), n, [site(n, i, c) for i, c in enumerate(light)], float(n)) == 0.0
+    other = [letters_truly(by_layer(pair, n, 1 - end)[0]) for n in range(3, 9)]
+    check(f"G4d {pair}: truly words at N = 3 to 8, residual 0.0 under the turned light at N = 3, 4; from the other end at even N alone",
+          ok and other == [n % 2 == 0 for n in range(3, 9)])
+check("G4d the pairs named are the eight", set(FIRST_END) == REFUSED)
+HARD = [a + '+' + b for a, b in itertools.combinations([p + q for p in 'XYZ' for q in 'XYZ'], 2)
+        if a + '+' + b not in ALTERNATING + UNIFORM + CONTINUOUS + ['XX+YY', 'XX+ZZ', 'YY+ZZ']]
+check("G4d control: no such layer makes one of the 14 hard pairs truly",
+      len(HARD) == 14 and not any(letters_truly(by_layer(p, n, e)[0]) for p in HARD for n in (3, 4, 5) for e in (0, 1)))
 
 print()
 print(f"{len(FAILS)} failure(s)" if FAILS else "ALL PASS")

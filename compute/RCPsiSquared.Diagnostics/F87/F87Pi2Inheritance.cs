@@ -37,9 +37,8 @@ public sealed class F87Pi2Inheritance : Claim, IZ2AxisClaim
     /// the Pi2 dyadic ladder via F1.</summary>
     public double TransitivelyInheritedTwoFactor => _f1Inheritance.TwoFactor;
 
-    /// <summary>The F1² / Π²_Z axis (bit_b parity, n_Y + n_Z mod 2). F87's
-    /// trichotomy refines along this axis. The bit_a-twin is currently not
-    /// typed for F87.</summary>
+    /// <summary>The F1² / Π²_Z axis (bit_b parity, n_Y + n_Z mod 2) of the residual M
+    /// that F87 reads under Z dephasing. The bit_a-twin is currently not typed for F87.</summary>
     public Z2Axis Z2Axis => Z2Axis.BitB;
 
     /// <summary>The typed bit_a-twin sibling, if one exists. Currently null

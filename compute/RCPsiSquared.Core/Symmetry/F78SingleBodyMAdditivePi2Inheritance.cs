@@ -28,8 +28,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Y ≡ Z SVD-blindness within single-body:</b> Both Y and Z carry
 /// bit_b = 1 (Π-non-trivial), so M_l has identical spectral structure for them.
-/// The soft-vs-hard distinction (Y soft, Z hard) lives in L's eigenVECTORS,
-/// not in M's singular values. SVD of M is Pauli-letter-blind within {Y, Z}
+/// The soft-vs-hard distinction (Y soft, Z hard) lives in L's eigenvalues, in whether
+/// they pair about −σ, not in M's singular values. SVD of M is Pauli-letter-blind within {Y, Z}
 /// for single-body. F80 (chain Π²-odd 2-body) extends this universality at
 /// the 2-body level via Bloch-mode sign-walk.</para>
 ///
@@ -163,7 +163,7 @@ public sealed class F78SingleBodyMAdditivePi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("TwoIFactor",
                 summary: $"({TwoIFactor.Real}, {TwoIFactor.Imaginary}) = +2i; identical to F80's PlusTwoIFactor structure for chain Π²-odd 2-body");
             yield return new InspectableNode("Y ≡ Z SVD-blindness",
-                summary: "Both Y and Z carry bit_b = 1 (Π-non-trivial); M_l identical spectral structure; soft-vs-hard distinction lives in L's eigenVECTORS not M's singular values");
+                summary: "Both Y and Z carry bit_b = 1 (Π-non-trivial); M_l identical spectral structure; soft-vs-hard distinction lives in L's eigenvalues, in whether they pair about −σ, not in M's singular values");
             yield return new InspectableNode("F1 connection",
                 summary: $"M IS F1's residual operator Π·L·Π⁻¹ + L + 2σ·I; F1.TwoFactor (= {F1.TwoFactor}) = F78's EigenvalueCoefficient; same a_0 anchor at operator and per-site levels");
             yield return new InspectableNode("F80 specialization at 2-body chain Π²-odd",

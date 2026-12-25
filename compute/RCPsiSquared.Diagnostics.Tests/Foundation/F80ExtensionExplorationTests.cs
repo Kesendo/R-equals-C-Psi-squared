@@ -17,7 +17,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// cluster-value formula stays open.
 /// The Step-5 mechanism (Π·[H,·]·Π⁻¹ = ±{H,·}) is per-bond and per-site, so the structural identity
 /// does not care about topology or body-count, given Π²-odd terms that share one Step-5 sign (bonds
-/// of both signs give the two-sided M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R, H_L the s = +1 and H_R the s = −1
+/// of both signs give the two-sided M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z, H_Y the s = +1 and H_Z the s = −1
 /// bonds, whose spectrum is in general different).
 /// Here we check that directly with
 /// the verified <see cref="PalindromeResidual"/>: M's spectrum should be purely imaginary and its
@@ -138,11 +138,11 @@ public class F80ExtensionExplorationTests
     }
 
     [Theory]
-    [InlineData("(X,Y)  Pi2-odd ", "X", "Y")]
-    [InlineData("(X,Z)  Pi2-odd ", "X", "Z")]
-    [InlineData("(Y,Z)  Pi2-even", "Y", "Z")]
-    [InlineData("(Z,Y)  Pi2-even", "Z", "Y")]
-    public void Pi2Parity_DecidesSingleVsDifferenceSpectrum(string label, string a, string b)
+    [InlineData("(X,Y)  Pi2-odd ", "X", "Y", true)]
+    [InlineData("(X,Z)  Pi2-odd ", "X", "Z", true)]
+    [InlineData("(Y,Z)  Pi2-even", "Y", "Z", false)]
+    [InlineData("(Z,Y)  Pi2-even", "Z", "Y", false)]
+    public void Pi2Parity_DecidesSingleVsDifferenceSpectrum(string label, string a, string b, bool oneSided)
     {
         int N = 4;
         var H = ChainBond(N, Letter(a), Letter(b));
@@ -162,13 +162,14 @@ public class F80ExtensionExplorationTests
         bool matchesDiff = mClusters.SequenceEqual(diff);
 
         _out.WriteLine($"N={N}  {label}   ||M||_F={M.FrobeniusNorm():F3}  pureImag={pureImag}  #Mclusters={mClusters.Length}");
-        _out.WriteLine($"    matches 2|single eigenvalues|  (F80 odd, M=-2i H(x)I): {matchesSingle}  (#single={single.Length})");
-        _out.WriteLine($"    matches 2|eigenvalue diffs|    (even, M=2 L_H):        {matchesDiff}  (#diff={diff.Length})");
+        _out.WriteLine($"    matches 2|single eigenvalues|  (odd, one side of rho):  {matchesSingle}  (#single={single.Length})");
+        _out.WriteLine($"    matches 2|eigenvalue diffs|    (even, both sides):      {matchesDiff}  (#diff={diff.Length})");
 
-        // The conjecture: Pi2-odd bonds -> M sees single eigenvalues (M = -2i H(x)I);
-        // Pi2-even bonds -> M sees eigenvalue differences (M = 2 L_H = -2i[H,.]).
+        // PROOF_F80, "Reach beyond the chain": a Pi2-odd word stands on one side of rho, so M sees single
+        // energies; YZ and ZY stand on both sides, M = 2 L_H, so M sees energy differences.
         Assert.True(pureImag, $"{label}: M should be purely imaginary");
-        Assert.True(matchesSingle || matchesDiff, $"{label}: M clusters match neither single nor differences");
+        Assert.Equal(oneSided, matchesSingle);
+        Assert.Equal(!oneSided, matchesDiff);
     }
 
     [Theory]
@@ -254,18 +255,22 @@ public class F80ExtensionExplorationTests
     }
 
     [Theory]
+    [InlineData(3)]
     [InlineData(4)]
+    [InlineData(5)]
     [InlineData(6)]
+    [InlineData(7)]
     public void RingDispersion_IsTheTwoSectorCyclicFreeFermion(int N)
     {
         // Chain (open) -> path-graph dispersion 2cos(pi*k/(N+1)), one sector. Ring (closed) -> cycle
         // graph, which the Jordan-Wigner loop splits into TWO parity sectors: periodic a=0 ->
-        // 2cos(2pi*k/N) and anti-periodic a=1/2 -> 2cos(2pi*(k+1/2)/N). The ring's F80 cluster values
-        // are the sign-walk sums over each sector's positive modes, unioned. Verified at even N.
+        // 2sin(2pi*k/N) and anti-periodic a=1/2 -> 2sin(2pi*(k+1/2)/N). The ring's F80 cluster values
+        // are the sign-walk sums over each sector's positive modes, unioned. At even N the cosine gives
+        // the same values, at odd N it does not, so the odd N are the ones that test the formula.
         string Fmt(IEnumerable<double> xs) => "[" + string.Join(", ", xs.Select(x => x.ToString("F4"))) + "]";
 
         double[] Positives(double a) =>
-            Enumerable.Range(0, N).Select(k => 2 * Math.Cos(2 * Math.PI * (k + a) / N))
+            Enumerable.Range(0, N).Select(k => 2 * Math.Sin(2 * Math.PI * (k + a) / N))
                 .Where(x => x > 1e-9).ToArray();
 
         // All |sum of +-e| over the positive single-particle modes (the free-fermion many-body set).
@@ -294,7 +299,7 @@ public class F80ExtensionExplorationTests
         _out.WriteLine($"   union                       = {Fmt(twoSector.OrderBy(x => x))}");
 
         // The ring spectrum is exactly the union of the two parity sectors' sign-walks over the
-        // cyclic dispersion 2cos(2pi(k+a)/N) , the closed boundary brings the JW parity twist in.
+        // cyclic dispersion 2sin(2pi(k+a)/N) , the closed boundary brings the JW parity twist in.
         Assert.True(ringSpec.SetEquals(twoSector),
             $"ring spectrum should equal the two-sector cyclic sign-walk; got {Fmt(ringSpec.OrderBy(x => x))} vs {Fmt(twoSector.OrderBy(x => x))}");
     }

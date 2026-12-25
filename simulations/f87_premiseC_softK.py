@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""ATTACK #5: re-confirm the SOFT direction. (i) chiral-K exactness W L W^-1 = -L-2sigma at
-several gamma INCLUDING the defective gamma=1 cases; (ii) c=0 <=> bipartite over the whole
-windowed cell; (iii) the defective-gamma claim: a soft pair whose L is defective (Jordan block)
-at gamma=1 is still EXACTLY palindromic via the similarity (spec broken only as an artifact of
-optimal-transport on a defective spectrum, NOT a real failure).
+"""ATTACK #5: re-confirm the SOFT direction. (i) KHK = -H for every soft pair, the link that carries
+W L W^-1 = -L-2sigma, and the eigenvalue lists at several gamma INCLUDING the defective gamma=1 cases;
+(ii) a K for every soft pair of the windowed cell and for no hard one;
+(iii) the defective-gamma claim: a soft pair whose L is defective (Jordan block)
+at gamma=1 is still EXACTLY palindromic via the similarity (its computed spectrum looks broken because
+the eigenvalue solver loses digits at a Jordan block, NOT as a real failure).
 
 The soft direction is the load-bearing half of 'c=0 <=> bipartite => soft for all gamma'. If the
 chiral-K similarity is exact at every gamma for every bipartite pair, soft is airtight independent
 of the first-order premise. The DANGER the proof itself raises: at gamma=1 some soft pairs have a
-DEFECTIVE L; we must confirm the similarity STILL holds exactly there (so the apparent OT 'break'
+DEFECTIVE L; we must confirm the similarity STILL holds exactly there (so the apparent 'break'
 is a numerical artifact of diagonalizing a defective matrix, not a physical hardness).
 
-Build the chiral K = diag((-1)^phi) from the 2-colouring of H's hopping graph, W = K (x) I
-(y_par=0 cell) or I (x) K (y_par=1), and test ||W L W^-1 - (-L - 2 sigma)||_F directly. This is a
-similarity identity: it does NOT go through eigenvalues, so it is immune to defectiveness.
+Build the chiral K = diag((-1)^phi) from the 2-colouring of H's hopping graph and test KHK = -H as a
+matrix identity. The mirror Pi followed by K on the side PROOF_F103 section 7.1 names is then the
+whole similarity, at every gamma: it does NOT go through eigenvalues, so it is immune to
+defectiveness. The comparison of eigenvalue lists beside it is not, so it is held to what a solver can keep:
+a computed eigenvalue is off by about cond(V) eps ||L|| (Bauer-Fike, V the eigenvectors). A soft pair's lists
+miss each other by at most SLACK times that at every gamma (measured: 5 times), and each hard pair's miss by
+more at some gamma.
 """
 from __future__ import annotations
 import sys
@@ -37,6 +42,7 @@ from framework.lindblad import lindbladian_pauli_dephasing
 from framework.pauli import _build_kbody_chain
 
 DIAG = {"I", "Z"}
+SLACK = 100
 
 
 def two_colouring(H, tol=1e-9):
@@ -71,8 +77,18 @@ def yparity(pair):
     return sum(c == "Y" for c in pair[0]) % 2
 
 
-def is_defective(L, tol=1e-8):
-    """Crude defectiveness probe: eigenvector matrix condition number."""
+def spectrum_miss(H, N, g):
+    """(miss, bound, cond(V)): how far spec(L) is from spec(-L - 2 sigma) under the best pairing, and SLACK cond(V) eps ||L||."""
+    L = lindbladian_pauli_dephasing(H, [g] * N, dephase_letter="Z")
+    ev = np.linalg.eigvals(L)
+    cost = np.abs(ev[:, None] + ev[None, :] + 2 * N * g)
+    r, c = linear_sum_assignment(cost)
+    cond = cond_V(L)
+    return float(cost[r, c].max()), SLACK * cond * np.finfo(float).eps * float(np.linalg.norm(L, 2)), cond
+
+
+def cond_V(L):
+    """The condition number of the matrix V of L's eigenvectors: large where L is defective or close to it."""
     w, V = np.linalg.eig(L)
     try:
         return float(np.linalg.cond(V))
@@ -100,15 +116,15 @@ def main():
     gammas = [0.05, 0.5, 1.0, 1.7]  # include gamma=1 (defective regime) and a large gamma
 
     print("=" * 92)
-    print("ATTACK #5: soft direction. (i) KHK=-H exact (chiral K correct); (ii) spec(L)=spec(-L-2s)")
-    print("  at every gamma (the load-bearing soft fact, via Pi-then-K composition); (iii) defective")
-    print("  gamma=1 cases are still spec-exact (apparent break = diagonalization artifact).")
+    print("ATTACK #5: soft direction. (i) KHK=-H exact for every soft pair, with the eigenvalue lists at")
+    print("  several gamma beside it; (ii) a K for every soft pair and for no hard one; (iii) the pairs")
+    print("  whose L is defective at gamma=1 (an apparent break there is the eigenvalue solver's).")
     print("=" * 92)
 
     # for every SOFT pair, K exists, KHK=-H exactly, and spec equality holds at every gamma.
     worst_khk = 0.0
-    worst_spec = 0.0
-    worst_spec_at = None
+    beyond = 0                  # soft pairs and gammas whose lists miss by more than the bound
+    sharp = 0                   # soft pairs with a bound under 1e-8 at some gamma
     K_missing_soft = 0
     defective_seen = []  # (lab, gamma, cond, spec_break)
     for (t1, t2, _) in soft:
@@ -121,49 +137,42 @@ def main():
             continue
         K = np.diag(kdiag).astype(complex)
         worst_khk = max(worst_khk, float(np.linalg.norm(K @ H @ K + H)))
-        for g in gammas:
-            L = lindbladian_pauli_dephasing(H, [g] * N, dephase_letter="Z")
-            sig = N * g
-            ev = np.linalg.eigvals(L)
-            tgt = -ev - 2 * sig
-            cost = np.abs(ev[:, None] - tgt[None, :])
-            r, c = linear_sum_assignment(cost)
-            sb = float(cost[r, c].max())
-            if sb > worst_spec:
-                worst_spec = sb
-                worst_spec_at = (lab, g)
-            cond = is_defective(L)
-            if cond > 1e6:
-                defective_seen.append((lab, g, cond, sb))
+        reads = [spectrum_miss(H, N, g) for g in gammas]
+        beyond += sum(not miss <= bound for miss, bound, _ in reads)
+        sharp += min(bound for _, bound, _ in reads) < 1e-8
+        defective_seen += [(lab, g, cond, miss) for g, (miss, _, cond) in zip(gammas, reads) if cond > 1e6]
     print(f"\n  SOFT pairs: chiral K missing on {K_missing_soft}/{len(soft)}")
-    print(f"  worst ||KHK + H||_F over all soft pairs = {worst_khk:.3e}  (want ~0: K is the chiral sym)")
-    print(f"  worst spec(L) vs spec(-L-2s) break over all soft x all gamma = {worst_spec:.3e}  at {worst_spec_at}")
-    print(f"  DEFECTIVE-L instances among soft (cond(L)>1e6): {len(defective_seen)}")
+    print(f"  worst ||KHK + H||_F over all soft pairs = {worst_khk:.3e}  (want exactly 0: K is the chiral sym)")
+    print(f"  spec(L) against spec(-L-2s): {beyond} of {len(soft) * len(gammas)} (soft pair, gamma) miss by more than")
+    print(f"     {SLACK} cond(V) eps ||L||, which is under 1e-8 at some gamma for {sharp} of the {len(soft)}")
+    print(f"  soft pairs and gammas with cond(V)>1e6, V the eigenvectors of L: {len(defective_seen)}")
     for x in defective_seen[:12]:
-        tag = "spec STILL exact" if x[3] < 1e-6 else "SPEC BREAKS (real?)"
-        print(f"     {x[0]:16s} gamma={x[1]:.2f}  cond(L)={x[2]:.2e}  spec_break={x[3]:.2e}  [{tag}]")
+        print(f"     {x[0]:16s} gamma={x[1]:.2f}  cond(V)={x[2]:.2e}  spec_break={x[3]:.2e}")
+    print("  At a defective L an eigenvalue solver keeps only part of its digits, so spec_break reads the")
+    print("  solver there; the pairing itself follows from KHK = -H.")
 
     # (ii) c=0 <=> bipartite: HARD pairs must have NO chiral K
     K_present_hard = 0
+    hard_seen = 0               # hard pairs whose lists miss by more than the bound at some gamma
     for (t1, t2, _) in hard:
         H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in [t1, t2]])
+        hard_seen += any(miss > bound for miss, bound, _ in (spectrum_miss(H, N, g) for g in gammas))
         if two_colouring(H) is not None:
             K_present_hard += 1
             print(f"  HARD {''.join(t1)}+{''.join(t2)}: chiral K EXISTS (UNEXPECTED for hard!)")
     print(f"\n  HARD pairs: chiral K present on {K_present_hard}/{len(hard)} (want 0)")
+    print(f"  spec(L) against spec(-L-2s): {hard_seen} of {len(hard)} miss by more than the bound at some gamma")
 
     print()
-    defective_break = any(x[3] >= 1e-6 for x in defective_seen)
-    ok = (worst_khk < 1e-9) and (worst_spec < 1e-6) and (K_missing_soft == 0) \
-        and (K_present_hard == 0) and (not defective_break)
-    if ok:
-        print("VERDICT(attack #5): soft direction airtight. Chiral K exists for every soft pair")
-        print("  (KHK=-H exact) and is absent for every hard pair (c=0 <=> bipartite). spec(L) =")
-        print("  spec(-L-2sigma) holds to ~1e-13 at every gamma INCLUDING gamma=1 where L can be")
-        print("  defective -- spec stays exact there, so any apparent 'break' is a diagonalization")
-        print("  artifact, not a physical failure. Soft is independent of the first-order premise.")
+    spectra = beyond == 0 and sharp == len(soft) and hard_seen == len(hard)
+    if (len(soft), len(hard)) == (26, 16) and worst_khk == 0.0 and K_missing_soft == 0 and K_present_hard == 0 and spectra:
+        print("VERDICT(attack #5): all 26 soft pairs have a chiral K with KHK = -H exactly, none of the 16 hard ones has,")
+        print("  and the computed spectra pair and break accordingly.")
+        print("  With the mirror Pi this gives spec(L) = spec(-L-2sigma) at every gamma (PROOF_F103 section 7.1),")
+        print("  at gamma=1 too, where L can be defective, and without the first-order premise.")
     else:
-        print("VERDICT(attack #5): inspect anomalies above.")
+        print("VERDICT(attack #5): FAILED, see the counts above.")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

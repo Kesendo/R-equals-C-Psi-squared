@@ -8,16 +8,16 @@ using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>A Liouvillian-free, one-sided SOFT-certifier (PROOF_F103 §7.12). Inside the diagonal cell the true
-/// soft criterion is the bipartiteness of the BASIS-STATE hopping graph (a 2^N, letter-dependent object), and
-/// outside it a sufficient one wherever a lit chiral stands beside it; this class tries
+/// <summary>A Liouvillian-free, one-sided SOFT-certifier (PROOF_F103 §7.12). Wherever a lit chiral stands
+/// (F = X^⊗N inside the diagonal cell) the true soft criterion is the bipartiteness of the BASIS-STATE hopping
+/// graph, a 2^N, letter-dependent object; this class tries
 /// scalable SUFFICIENT conditions and certifies soft if any holds. It never claims hard: NotCertified
 /// means no scalable strategy applies (the chain-scope hard proxy stays in
 /// <see cref="PalindromeMaskClassifier"/>). A certificate reaches as far as its strategy does: the window-summed
 /// router, for one, is a chain certificate and does not carry to a periodic ring with 4 ∤ N, where XZX+XZY+YZX
 /// does not pair (PROOF_CEILING_GOLDEN_ROUTER.md §6, §8).
 ///
-/// <para>The certifier carries THREE soft mechanisms. (1) The DIAGONAL chiral K: the structured
+/// <para>The certifier carries several soft mechanisms. (1) The DIAGONAL chiral K: the structured
 /// 2-colourings of the basis-state graph, certifying the diagonal −N-mode soft cases. These are linear
 /// (the chiral K, <see cref="CertifyByLinearSiteColoring"/>), pure-pairing (⌊n/2⌋ mod 2,
 /// <see cref="CertifyByExcitationPairing"/>), excitation-parity (n mod 2,
@@ -26,40 +26,40 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <see cref="CertifyByRouting"/>): a per-site product Q from the P1/P4 families that palindromizes a sum
 /// of 2-body bilinears sharing a uniform Q-family, reaching soft cases whose basis-state graph is
 /// NON-bipartite (so no colouring exists at any degree). (3) The DERIVED k-body per-term routing (Stufe B,
-/// <see cref="CertifyByRoutingKBody"/>, detailed below): the per-term k-site anticommutator condition that
-/// reaches the routable k-body cases the 2-body table misses. The colourings are SOUND but not complete, in two
-/// layers. (a) A scalability gap: some soft Hamiltonians are bipartite only through a non-structured
-/// colouring no scalable colouring reaches (XY+YX+XZ+ZX on a triangle is soft, its basis-state graph
-/// bipartite at ANF-degree 2, but neither linear nor an excitation grading). (b) A structural ceiling,
+/// <see cref="CertifyByRoutingKBody"/>, detailed below): the per-term k-site anticommutator condition, which
+/// reaches k-body cases the 2-body table misses. The colourings are SOUND but not complete, in two
+/// layers. (a) A coverage gap: some soft Hamiltonians are bipartite only through a colouring none of these
+/// strategies tries (XY+YX+XZ+ZX on a triangle is soft, its basis-state graph coloured by n + ⌊n/2⌋ mod 2, the
+/// sum of the two excitation gradings, but by neither of them alone and by no linear one). (b) A structural ceiling,
 /// deeper: some soft Hamiltonians have a NON-bipartite basis-state graph (XX+XZ on the chain is soft at
 /// N=3..6 by the spectral authority <see cref="PauliPairTrichotomy"/>, yet <see cref="BipartiteChirality"/>
-/// reports its basis-state graph non-bipartite). That class is NOT open and NO LONGER beyond the certifier:
-/// the hidden-Q routing reaches it (XX+XZ routes to the uniform family {P4}), so it is now certified, not
-/// merely named. So NotCertified does not imply not-soft.</para>
+/// reports its basis-state graph non-bipartite). The hidden-Q routing reaches XX+XZ (the uniform family {P4}), and
+/// with the colourings it certifies every soft pair of two-letter terms on chains of three sites and more (at N = 2
+/// all 36 pairs pair, and it declines ten, XX+XY among them), not every sum: XX+XZ+YY+YZ
+/// is soft on every graph, since (X−Y)^⊗N commutes with it and reverses every Z_l, and no strategy here certifies
+/// it. So NotCertified does not imply not-soft.</para>
 ///
 /// <para>The three colouring strategies all gate on bit_b-homogeneity (one Klein cell); a bit_b-MIXED set
-/// they simply decline, even when it is soft. That gate is no longer blunt: the fourth strategy,
-/// <see cref="CertifyBySiteSwapSymmetry"/>, recovers the soft bit_b-MIXED cases whose geometry is a spatial
-/// bond reflection. Its certificate is that the term-set is a sum of CONTIGUOUS (adjacent) 2-body
-/// bilinears, mask-bipartite, and reversal-symmetric (the multiset of terms is invariant under reversing
-/// each label, <see cref="IsReversalSymmetric"/>); then the site-swap that reverses the chain is a soft
-/// symmetry the chiral colourings miss (XX+XY+YX is soft this way, bit_b-MIXED yet certified). This branch
-/// is EMPIRICALLY VERIFIED, not derived: zero false-positives over all ADJACENT 2-body bilinear sums
-/// (k = 2..9 terms, N = 3, 4, 5). It is hard-gated to adjacent 2-body bilinears: a 3-body set (XXX+XXY+YXX)
-/// or a NON-adjacent 2-body label (XIIX) can be reversal-symmetric, bit_b-MIXED, mask-bipartite yet
-/// spectrally HARD, so both are rejected.</para>
+/// they simply decline, even when it is soft. The fourth strategy, <see cref="CertifyBySiteSwapSymmetry"/>,
+/// reaches the bit_b-MIXED sums of two-letter words that are mask-bipartite and reversal-symmetric (the
+/// multiset of terms is invariant under reversing each label, <see cref="IsReversalSymmetric"/>), such as
+/// XX+XY+YX. These are a·XX + b·YY + c·(XY + YX) and d·(XZ + ZX) + e·(YZ + ZY), and one common turn about Z,
+/// which keeps the dephasing, makes the first a sum of XX and YY and the second a multiple of XZ + ZX, so the
+/// spectrum pairs at every N on every graph. The label has to be exactly two letters: XX+XYI+IYX, where the
+/// padded words each miss a bond at one end of the chain, passes the other conditions and is hard at
+/// N = 4, 5, 6.</para>
 ///
 /// <para>(3) The DERIVED k-body per-term routing (Stufe B, <see cref="CertifyByRoutingKBody"/>): a periodic
-/// per-site product Q palindromizes a k-body (k ≥ 3) chain Hamiltonian iff each per-site map class-swaps
+/// per-site product Q palindromizes a k-body (k ≥ 3) chain Hamiltonian whenever each per-site map class-swaps
 /// {I,Z} ↔ {X,Y} (automatic, the dissipator leg) AND the per-term anticommutator {Q_k, [T,·]_k} = 0 at
 /// every window-parity (the Hamiltonian leg). This is checked on 4^k (the term's span), is Liouvillian-free,
 /// constructive-sound (it exhibits Q), and N-independent by additivity (<see cref="KBodyPalindromeRouting"/>).
-/// It reaches the k-body routed-soft cases the 2-body family table misses (XIX+XXY+YXX routes via the P4
+/// It reaches k-body routed-soft cases the 2-body family table misses (XIX+XXY+YXX routes via the P4
 /// pattern, IYI+XZY+YZX via a period-2 alternating Q), span-bounded by <see cref="KBodyPalindromeRouting.MaxBody"/>.</para>
 ///
-/// <para>§7.12 ceiling (CLOSED at zero): with both routing mechanisms added, the non-bipartite-soft
-/// 2-body class (XX+XZ, Stufe A) and the routable k-body cases (Stufe B) are certified, no longer the
-/// ceiling. And the 2 Z-middle cases XZX+XZY+YZX, YZY+XZY+YZX, formerly read as "palindromized only by a
+/// <para>§7.12 ceiling, six named cases: with both routing mechanisms added, the soft pairs of two-letter
+/// terms (XX+XZ, Stufe A) and the k-body sums its site maps route term by term (Stufe B) are certified, no
+/// longer the ceiling. And the 2 Z-middle cases XZX+XZY+YZX, YZY+XZY+YZX, formerly read as "palindromized only by a
 /// non-local Π", route after all: the period-4 GOLDEN per-site router palindromizes each under the
 /// WINDOW-SUMMED anticommutator condition (Stufe B′, <see cref="CertifyByRoutingWindowSummed"/>; the
 /// cancellation is cross-template inside one window, which the per-term Stufe B cannot see), so they are
@@ -67,13 +67,14 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// linearly colourable all along (the Z pattern ⊗[I,I,Z,Z]), and the Klein-cell gate refuses that
 /// colouring. Read through docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md §7, a colouring certifies
 /// wherever a lit chiral (reversing H and every Z_l) stands beside it; F = X^⊗N does not reverse XZY, the
-/// golden a^⊗N does. No strategy here checks a lit chiral other than through the cell gate. The formerly-counted cases were
+/// golden a^⊗N of each case does. No strategy here checks a lit chiral other than through the cell gate. The formerly-counted cases were
 /// already LOCAL: XIX+XIY+YIX, YIY+XIY+YIX route via a continuous-uniform per-site Q (continuous-sum, the
 /// 6 to 4 step), and IXI+IIY+YII, IYI+IIX+XII route via a site-varying product of single-site crossover
 /// maps, certified by <see cref="CertifyBySingleSiteField"/> (the 4 to 2 step). The arc completes
-/// 6 → 4 → 2 → 0: within the k=3 sliding-window soft family no case needs a non-local mirror, see
-/// experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. What remains is coverage/scalability (soft cases whose
-/// routers sit outside the scalable strategies), not locality; NotCertified still does not imply
+/// 6 → 4 → 2 → 0: none of the six needs a non-local mirror, see
+/// experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Soft cases outside them stay uncertified because their
+/// routers sit outside the scalable strategies, or because no per-site router exists: IXI+ZYZ pairs at every
+/// N ≥ 3 and has none at any (PROOF_CEILING_GOLDEN_ROUTER.md §6). NotCertified does not imply
 /// not-soft.</para>
 ///
 /// <para>Two-sided front door: <see cref="Certify"/> stays one-sided soft, while <see cref="Decide"/>
@@ -98,8 +99,9 @@ public static class PalindromeSoftCertifier
     /// <summary>Result of <see cref="Certify"/>: whether soft is certified, and by which strategy.</summary>
     public readonly record struct SoftCertificate(bool Certified, SoftStrategy Strategy);
 
-    /// <summary>The two-sided verdict of <see cref="Decide"/>: Soft (a scalable soft pattern applies),
-    /// Hard (the F115 diagonal-cell valuation proves it), or Undetermined (defer to the spectral authority).</summary>
+    /// <summary>The two-sided verdict of <see cref="Decide"/>: Soft (a scalable soft pattern applies, so the
+    /// spectrum pairs: soft or truly), Hard (the F115 diagonal-cell valuation proves it), or Undetermined (defer
+    /// to the spectral authority).</summary>
     public enum Decision { Soft, Hard, Undetermined }
 
     /// <summary>Which scalable HARD strategy decided (None = not hard-certified). Symmetric to
@@ -126,29 +128,29 @@ public static class PalindromeSoftCertifier
         var parts = ComplementConnectionGraph.DyadicIntegers(
             terms.SelectMany(t => new[] { t.Coefficient.Real, t.Coefficient.Imaginary }).ToList());
         // Accumulate σ± coefficients keyed by (template length, X/Y mask, Z mask, sign pattern ε). ε bit set = σ_- there.
-        var coeffs = new Dictionary<(int Length, ulong Xy, ulong Z, ulong Eps), GaussianInteger>();
+        var coeffs = new Dictionary<(int Length, BigInteger Xy, BigInteger Z, BigInteger Eps), GaussianInteger>();
         for (int ti = 0; ti < terms.Count; ti++)
         {
             var t = terms[ti];
             var exact = new GaussianInteger(parts[2 * ti], parts[2 * ti + 1]);
-            ulong xyMask = 0, zMask = 0;
+            BigInteger xyMask = BigInteger.Zero, zMask = BigInteger.Zero;
             var xyPositions = new List<int>();
             for (int i = 0; i < t.Letters.Count; i++)
             {
                 var letter = t.Letters[i];
-                if (letter == PauliLetter.X || letter == PauliLetter.Y) { xyMask |= 1UL << i; xyPositions.Add(i); }
-                else if (letter == PauliLetter.Z) zMask |= 1UL << i;
+                if (letter == PauliLetter.X || letter == PauliLetter.Y) { xyMask |= BigInteger.One << i; xyPositions.Add(i); }
+                else if (letter == PauliLetter.Z) zMask |= BigInteger.One << i;
             }
             if (xyPositions.Count != 2) return false;   // the Δn=±2 colouring needs exactly 2 X/Y flips per term (this also rejects pure-diagonal terms)
             for (ulong bits = 0; bits < 4; bits++)       // the 4 sign patterns over the 2 X/Y positions pinned above
             {
-                ulong eps = 0;
+                var eps = BigInteger.Zero;
                 GaussianInteger coeff = exact;
                 for (int p = 0; p < 2; p++)
                 {
                     int pos = xyPositions[p];
                     bool minus = ((bits >> p) & 1UL) != 0;        // this position takes σ_-
-                    if (minus) eps |= 1UL << pos;
+                    if (minus) eps |= BigInteger.One << pos;
                     // X: coeff 1 for both signs. Y = -i σ_+ + i σ_-: -i for σ_+, +i for σ_-.
                     if (t.Letters[pos] == PauliLetter.Y)
                         coeff = coeff * (minus ? GaussianInteger.I : -GaussianInteger.I);
@@ -160,7 +162,7 @@ public static class PalindromeSoftCertifier
         bool anyPure = false;
         foreach (var kv in coeffs)
         {
-            bool allPlus = kv.Key.Eps == 0;
+            bool allPlus = kv.Key.Eps.IsZero;
             bool allMinus = kv.Key.Eps == kv.Key.Xy;
             if (allPlus || allMinus)
             {
@@ -205,7 +207,7 @@ public static class PalindromeSoftCertifier
     /// share one Klein cell (bit_b-homogeneous). Then every basis-edge has odd Δn, so n mod 2 two-colours
     /// the basis-state graph; but a bipartite basis-state graph only certifies soft WITHIN a single Klein
     /// cell (the §7.6 diagonal-cell scope). A bit_b-MIXED all-odd-flip set can be hard despite the n mod 2
-    /// colouring (e.g. XZ + ZXZ, bit_b = {1, 0}, is spectrally hard at N = 3..4), so the bit_b gate is a
+    /// colouring (e.g. XZ + ZXZ, bit_b = {1, 0}, is hard on the open chain at every N ≥ 3), so the bit_b gate is a
     /// soundness requirement, not a refinement. The odd sibling of the pure-pairing strategy. N-independent.</summary>
     public static bool CertifyByExcitationParity(IReadOnlyList<PauliTerm> terms) =>
         IsAllOddFlip(terms) && PalindromeMaskClassifier.IsBitBHomogeneous(terms);
@@ -257,34 +259,28 @@ public static class PalindromeSoftCertifier
         return true;
     }
 
-    /// <summary>The site-swap-symmetry strategy: certify soft for a bit_b-MIXED set whose geometry is a
-    /// spatial bond reflection. Certifies iff ALL hold: every term is a CONTIGUOUS bilinear (exactly two
-    /// non-identity letters on adjacent sites), the set is bit_b-MIXED (the gate the three colourings
-    /// decline), no term is pure-diagonal (some X/Y), the chain flip-mask set is bipartite, and the set is
-    /// reversal-symmetric (<see cref="IsReversalSymmetric"/>). The reversal symmetry is load-bearing:
-    /// without it 2-body mask-bipartite mixed sets can be hard. EMPIRICALLY VERIFIED (zero false-positives
-    /// over all ADJACENT 2-body bilinear sums, k = 2..9 terms, N = 3, 4, 5), not derived. The contiguity
-    /// and 2-body gates are soundness requirements: at 3-body the rule false-positives (XXX+XXY+YXX is
-    /// reversal-symmetric, bit_b-MIXED, mask-bipartite, yet spectrally HARD at N = 4, 5), and a NON-adjacent
-    /// 2-body label false-positives too ({XIIX, XY, YX} is hard at N = 5), so both are rejected here.</summary>
+    /// <summary>The site-swap-symmetry strategy: certify soft for a bit_b-MIXED, reversal-symmetric sum of
+    /// two-letter words. Certifies iff ALL hold: every label is exactly two non-identity letters, the set is
+    /// bit_b-MIXED (the colourings take the others), no term is pure-diagonal (some X/Y), the chain flip-mask
+    /// set is bipartite, and the set is reversal-symmetric (<see cref="IsReversalSymmetric"/>).
+    ///
+    /// <para>Why it is sound. The flip masks 11, 10 and 01 of two neighbouring sites add to zero, so a
+    /// bipartite set that holds the reversal of each of its words has either only words with two flips or only
+    /// words with one: the bond is a·XX + b·YY + c·(XY + YX) or d·(XZ + ZX) + e·(YZ + ZY). A turn about Z by
+    /// one angle on every site keeps the dephasing. Along the axes of the symmetric table [[a, c], [c, b]] it
+    /// makes the first a′·XX + b′·YY, which Π mirrors; along (d, e) it makes the second a multiple of XZ + ZX,
+    /// which X^⊗N·Z^⊗N commutes with while it reverses every Z_l. So the spectrum pairs at every N, on every
+    /// graph with that bond on each edge, at any rates.</para>
+    ///
+    /// <para>The two-letter gate is a soundness requirement, since the other conditions let hard sets through:
+    /// XX+XYI+IYX, where the padded words each miss a bond at one end of the chain (hard at N = 4, 5, 6), the
+    /// three-letter XXX+XXY+YXX (N = 4, 5) and XIIX+XY+YX (N = 5).</para></summary>
     public static bool CertifyBySiteSwapSymmetry(IReadOnlyList<PauliTerm> terms, int n)
     {
-        // 2-body gate: every term is a CONTIGUOUS bilinear, exactly two non-identity letters on ADJACENT
-        // sites. This is the verified scope (adjacent 2-body bilinear sums). It rejects the 3-body killer
-        // XXX+XXY+YXX, AND non-adjacent 2-body labels like XIIX that a bare non-identity count would admit:
-        // those were never in the sweep and can be spectrally hard ({XIIX, XY, YX} is hard at N=5).
+        // Two-letter gate: the argument above needs every word on every bond. A padded label (XYI) slides over
+        // one window less than XY and leaves the last bond out.
         foreach (var t in terms)
-        {
-            int first = -1, last = -1, nonId = 0;
-            for (int i = 0; i < t.Letters.Count; i++)
-                if (t.Letters[i] != PauliLetter.I)
-                {
-                    if (first < 0) first = i;
-                    last = i;
-                    nonId++;
-                }
-            if (nonId != 2 || last - first != 1) return false;   // exactly two non-identity letters, adjacent
-        }
+            if (t.Letters.Count != 2 || t.Letters.Any(letter => letter == PauliLetter.I)) return false;
         // This strategy exists for the cells the three colourings decline: require bit_b-MIXED.
         if (PalindromeMaskClassifier.IsBitBHomogeneous(terms)) return false;
         // A pure-diagonal term (no X/Y) lifts the diagonal the reflection cannot negate; reject it,
@@ -362,9 +358,9 @@ public static class PalindromeSoftCertifier
     /// <summary>The DERIVED k-body hidden-Q routing strategy (Stufe B): the per-term, k-site-local,
     /// Liouvillian-free palindrome condition that reaches the k-body (k ≥ 3) routed-soft cases the 2-body
     /// family table (<see cref="CertifyByRouting"/>) cannot. The palindrome condition Q L Q⁻¹ = −L − 2σ
-    /// decomposes EXACTLY into (a) the automatic per-site dissipator swap {I,Z} ↔ {X,Y} (every candidate
+    /// holds whenever (a) the per-site dissipator swap {I,Z} ↔ {X,Y} does, automatically (every candidate
     /// map is class-swapping, n_XY → N − n_XY gives the −2σ shift) AND (b) the per-term anticommutator
-    /// {Q_k, [T,·]_k} = 0 for every placed term at every window-parity. Condition (b) is checked on 4^k
+    /// {Q_k, [T,·]_k} = 0 does for every placed term at every window-parity. Condition (b) is checked on 4^k
     /// (the term's span, NOT the 2^N Liouvillian) and additivity over windows gives the palindrome at EVERY
     /// N, so the certificate is CONSTRUCTIVE (it exhibits the periodic per-site product Q), sound by
     /// derivation, and N-independent. See <see cref="KBodyPalindromeRouting"/>.
@@ -396,11 +392,12 @@ public static class PalindromeSoftCertifier
     /// <summary>The single-site-field strategy: certify soft iff every term is weight-1 with letter X or Y
     /// (a transverse single-site field). Then the chain Hamiltonian is a sum of single-site transverse fields
     /// H = Σ_i (a_i X_i + b_i Y_i), so L = Σ_i L_i over COMMUTING single-site Liouvillians, and the per-site
-    /// product Q = ⊗_i M_i palindromizes the whole chain (each M_i the per-site crossover map Ad_{R_z(θ_i)},
-    /// θ_i = atan2(b_i, a_i)). Constructive, N-independent, sound by derivation.
+    /// product Q = ⊗_i M_i palindromizes the whole chain: each M_i is the crossover map P of an X field
+    /// (I ↔ X, Y ↔ Z) turned to that site's own axis, Ad_{R_z(θ_i)}·P·Ad_{R_z(θ_i)}⁻¹ with
+    /// θ_i = atan2(b_i, a_i). Constructive, N-independent, sound by derivation.
     ///
     /// <para>SOUND because the detection is gated to TRANSVERSE: a single-site X/Y field is soft (its
-    /// Liouvillian spectrum {0, −2γ, −γ ± 2i} is palindromic about −γ), and a sum of commuting soft single-site
+    /// Liouvillian spectrum, {0, −2γ, −γ ± i√(4 − γ²)} at unit field, is palindromic about −γ), and a sum of commuting soft single-site
     /// Liouvillians is soft. Z is EXCLUDED: a single-site Z (longitudinal) field has spectrum {0, 0, −2γ ± 2i},
     /// whose 0 eigenvalue has no partner −2γ about −γ, so it is HARD; certifying it would break the one-sided
     /// soundness. This reaches the two I-heavy cases (IXI+IIY+YII, IYI+IIX+XII) the other strategies decline
@@ -430,7 +427,7 @@ public static class PalindromeSoftCertifier
     /// N ≥ k, so the certificate is CONSTRUCTIVE (the candidate is exhibited by
     /// <see cref="KBodyPalindromeRouting.RoutesWindowSummed"/>), sound by derivation, and N-independent.
     /// This certifies the two formerly "non-local" Z-middle ceiling cases, XZX+XZY+YZX (the golden
-    /// [a, a, b, b] pattern) and YZY+XZY+YZX (its X↔Y conjugate), closing the §7.12 ceiling at zero. See
+    /// [a, a, b, b] pattern) and YZY+XZY+YZX (its X↔Y conjugate), the last two of its six named cases. See
     /// docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md + F116.</summary>
     public static bool CertifyByRoutingWindowSummed(IReadOnlyList<PauliTerm> terms, int n)
     {
@@ -442,7 +439,8 @@ public static class PalindromeSoftCertifier
     /// hard, from its window floor on, iff its two X/Y flip-masks have different (1+x)-adic valuations
     /// (<see cref="WindowedObstructionScan.IsHardPair"/>). O(k), and it takes no N; the symmetric twin of the soft
     /// strategies. Gated to exactly two diagonal-cell Mixed, bit_b-homogeneous, y_par-homogeneous templates
-    /// under Z-dephasing; anything else returns false so the caller defers to the spectral authority. The
+    /// under Z-dephasing, both with a nonzero coefficient; anything else returns false so the caller defers to
+    /// the spectral authority. The
     /// y_par gate is conservative: a mismatched pair is hard exactly when its valuations differ too (F115
     /// statement 1, argued in statement 3 by Theorem 2 of the complement connection) at N >= 2k - 2; the method takes no N, and
     /// Decide runs the soft cascade first. Gated against the spectral
@@ -451,6 +449,7 @@ public static class PalindromeSoftCertifier
     public static bool CertifyHardByDiagonalCellValuation(IReadOnlyList<PauliTerm> terms)
     {
         if (terms.Count != 2) return false;
+        if (terms.Any(t => t.Coefficient == Complex.Zero)) return false;   // XXZ + 0·XZX is XXZ, which is soft
         if (!PalindromeMaskClassifier.IsBitBHomogeneous(terms)) return false;
         if (!TryDiagonalCellMixedMask(terms[0], out ulong m0, out int yPar0)) return false;
         if (!TryDiagonalCellMixedMask(terms[1], out ulong m1, out int yPar1)) return false;
@@ -460,10 +459,13 @@ public static class PalindromeSoftCertifier
 
     /// <summary>If <paramref name="term"/> is a Klein-(0,1) diagonal-cell Mixed string (X/Y count even
     /// and >= 2, #(Y/Z) odd), output its X/Y flip-mask and #Y parity and return true; else false. Same
-    /// gate as <see cref="WindowedObstructionScan.CellTerms"/>.</summary>
+    /// gate as <see cref="WindowedObstructionScan.CellTerms"/>. A label over 64 letters does not fit the mask
+    /// and reads false.</summary>
     private static bool TryDiagonalCellMixedMask(PauliTerm term, out ulong xyMask, out int yParity)
     {
         xyMask = 0;
+        yParity = 0;
+        if (term.Letters.Count > 64) return false;
         int na = 0, nb = 0, ny = 0;
         for (int i = 0; i < term.Letters.Count; i++)
         {
@@ -485,8 +487,8 @@ public static class PalindromeSoftCertifier
     /// ExcitationParity, and a pure-2-body routed set stays Routing; k ≥ 3 and mixed-span sets fall to
     /// RoutingKBody; weight-1 transverse single-site sums fall to SingleSiteField; the two Z-middle golden
     /// cases fall to RoutingWindowSummed, and its last place keeps every pre-existing certificate on its
-    /// original strategy label). The strategies are established for a Hermitian H (proved, or for the
-    /// empirically verified ones swept), so a term with a nonzero imaginary coefficient is declined (<see cref="IsHermitianScope"/>).</summary>
+    /// original strategy label). The strategies are established for a Hermitian H, so a term with a nonzero
+    /// imaginary coefficient is declined (<see cref="IsHermitianScope"/>).</summary>
     public static SoftCertificate Certify(IReadOnlyList<PauliTerm> terms, int n)
     {
         if (!IsHermitianScope(terms)) return new SoftCertificate(false, SoftStrategy.None);
@@ -509,8 +511,9 @@ public static class PalindromeSoftCertifier
         terms.All(t => t.Coefficient.Imaginary == 0);
 
     /// <summary>Two-sided decider: certify Soft (the existing <see cref="Certify"/> strategies), else
-    /// certify Hard (the F115 diagonal-cell valuation, <see cref="CertifyHardByDiagonalCellValuation"/>),
-    /// else Undetermined (the caller defers to <see cref="PauliPairTrichotomy"/>). <see cref="Certify"/>
+    /// certify Hard (the F115 diagonal-cell valuation, <see cref="CertifyHardByDiagonalCellValuation"/>, with
+    /// both words on the chain), else Undetermined (the caller defers to <see cref="PauliPairTrichotomy"/>).
+    /// <see cref="Certify"/>
     /// stays soft-only; this is the additive, more-powerful front door.</summary>
     public static PalindromeDecision Decide(IReadOnlyList<PauliTerm> terms, int n)
     {
@@ -521,7 +524,8 @@ public static class PalindromeSoftCertifier
         if (soft.Certified)
             return new PalindromeDecision(Decision.Soft, soft.Strategy, HardStrategy.None, $"soft: {soft.Strategy}");
 
-        if (CertifyHardByDiagonalCellValuation(terms))
+        // a word longer than the chain is not in H, and one word alone pairs
+        if (terms.All(t => t.Letters.Count <= n) && CertifyHardByDiagonalCellValuation(terms))
         {
             TryDiagonalCellMixedMask(terms[0], out ulong m0, out _);
             TryDiagonalCellMixedMask(terms[1], out ulong m1, out _);
@@ -549,6 +553,16 @@ public static class PalindromeSoftCertifier
         if (n < 1 || n > MaxComplementConnectionN)
             throw new ArgumentOutOfRangeException(nameof(n), n,
                 $"the complement connection walks 2^N bitstrings and is guarded at N in 1..{MaxComplementConnectionN}");
+        var (near, far, _) = ComplementConnectionGraph.EverySiteDephased(n, PlacedColumns(terms, n, out _));
+        return (near == far, near, far);
+    }
+
+    /// <summary>The chain Hamiltonian of <paramref name="n"/> sites on the bitstrings, each template slid over
+    /// every window, times 2^<paramref name="shift"/>, the one power of two that makes every coefficient an
+    /// integer (<see cref="ComplementConnectionGraph.Columns"/>, bit l = site l). Throws on a complex
+    /// coefficient and on a word longer than the chain.</summary>
+    internal static Dictionary<int, GaussianInteger>[] PlacedColumns(IReadOnlyList<PauliTerm> terms, int n, out int shift)
+    {
         var masks = new List<PauliMask>();
         var coefficients = new List<double>();
         foreach (var t in terms)
@@ -565,10 +579,8 @@ public static class PalindromeSoftCertifier
                 coefficients.Add(t.Coefficient.Real);
             }
         }
-        var integers = ComplementConnectionGraph.DyadicIntegers(coefficients);
-        var h = ComplementConnectionGraph.Columns(n, masks.Zip(integers));
-        var (near, far, _) = ComplementConnectionGraph.EverySiteDephased(n, h);
-        return (near == far, near, far);
+        return ComplementConnectionGraph.Columns(n,
+            masks.Zip(ComplementConnectionGraph.DyadicIntegers(coefficients, out shift)));
     }
 
     /// <summary><see cref="Decide"/> checked against the complement connection at this N, which decides: where

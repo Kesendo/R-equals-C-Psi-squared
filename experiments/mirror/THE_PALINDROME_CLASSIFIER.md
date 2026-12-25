@@ -65,10 +65,9 @@ dephasing on every site
 for that length only. The soft question is where the real machinery sits, and it
 is handled by a certifier that is one-sided on purpose: it can prove a spectrum soft but never prove it hard
 (its hard twin, for one gated family, comes below). It carries a stack of structural patterns. When one
-matches, it certifies soft: most patterns exhibit the symmetry operator and so prove it outright, while the
-site swap rests on a sweep (N = 3 to 5) rather than a derivation. The excitation pairing and parity, the single-site
-field and the routing maps certify every chain length at once; the linear site colouring and the site swap read the chain's flip
-structure at the length asked and certify that length. If none matches it returns no certificate, and the
+matches, it certifies soft: each pattern has its symmetry operator and so proves it outright. The excitation pairing
+and parity, the site swap, the single-site field and the routing maps certify every chain length at once; the linear
+site colouring reads the chain's flip structure at the length asked and certifies that length. If none matches it returns no certificate, and the
 question goes to a test at one length. The patterns are structural recipes, a two-colouring of the chain's
 flip-structure, a routing map from a small fixed alphabet, a single-site-field route. The last is concrete
 enough to carry as an example: a sum of single-site transverse fields is soft because each field can be
@@ -78,8 +77,8 @@ turned onto a common axis by its own per-site rotation, and the next section lea
 
 This is the property that makes the classifier a tool rather than a case-by-case curiosity. The spectral
 ground-truth diagonalises L and dies at the 4^N wall. The certifier never builds L at all; each pattern is a
-condition on the terms themselves, or, for the linear site colouring and the site swap, on the chain's flip
-structure at the length asked. The longest term reaches across some number of sites, call it k (a three-body
+condition on the terms themselves, or, for the linear site colouring, on the chain's flip structure at the
+length asked. The longest term reaches across some number of sites, call it k (a three-body
 term has k=3), and for the patterns that certify every length the check stays on the terms, a letter scan or,
 for the k-body routers, a 4^k routing residual, with k fixed by the Hamiltonian and not growing with the chain. The certificate, once found, holds for every chain length its strategy covers, and not every certificate
 carries to other graphs (the Z-middle set below pairs on a periodic ring only where four divides its length,
@@ -318,7 +317,7 @@ share their Y-count parity are the ones the certifier will speak for. The other 
 registry's F115 entry, read by the complement connection at N = 2k − 2 and 2k − 1); only the gate keeps the
 certifier from speaking for them. And the hardness
 obstruction, the smallest odd relation among the windowed shifts, has a size law of its own: over hard pairs
-its maximum is min(2W − 1, 2k − 3 − 2d), where W is the number of windows and d the degree of the shared
+for k ≥ 3 on W ≥ 2 windows its maximum is min(2W − 1, 2k − 3 − 2d), where d is the degree of the shared
 non-(1+x) factor of the two masks. Each shared degree shrinks it by two; the d = 0 face is 2k − 3, which at
 k=3 gives the always-triangle 3. What the algebra deliberately does not tell you is how deep the water is:
 the obstruction's size is a purely combinatorial fact and reaches nothing in the spectrum beyond the
@@ -365,9 +364,10 @@ is catalogued, the spectrum's −λ−2σ shape has a home in Prosen's PT symmet
 broad family of Liouvillian symmetry classes has its home in the tenfold Lindbladian classification
 (Sá-Ribeiro-Prosen 2023). Those are the homes for the shape. What stays ours is the bridge: a scalable
 structural decision procedure that reads most verdicts off the terms in time independent of N, the closed-form combinatorics that collapse frustration in the diagonal cell to a single (1+x)-valuation with a hard-count census ([F115](../../docs/ANALYTICAL_FORMULAS.md)), the locality
-ceiling, completed 2026-06-10 as the [6 → 4 → 2 → 0 arc](CEILING_FOUR_NONLOCAL_CASES.md): no case in this
-k=3 windowed family needs a non-local mirror (the last two route via the period-4 golden router,
-[the golden router ceiling proof](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md); the genuinely mirror-less
+ceiling, completed 2026-06-10 as the [6 → 4 → 2 → 0 arc](CEILING_FOUR_NONLOCAL_CASES.md): none of its six
+named three-letter sums needs a non-local mirror (the last two route via the period-4 golden router,
+[the golden router ceiling proof](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md), whose §6 names a soft sum that
+does need one; the genuinely mirror-less
 cases remain the 14 spectrally-hard 2-body V-Effect cases, mirror-less from three sites on, untouched),
 and this protection landscape, which turns "is there a mirror" into "how, and how forgivingly, does it
 break." None of those bridges was built from either side; we found them by learning to see the island the

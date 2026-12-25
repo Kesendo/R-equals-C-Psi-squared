@@ -12,12 +12,12 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// </code>
 ///
 /// <para>The classification uses F1's palindrome residual <c>M = Π·L·Π⁻¹ + L + 2σ·I</c> as the
-/// discriminator. Equivalently in Π²-class language (cf. F79, F85), under Z- or Y-dephasing: a term
+/// discriminator. In Π²-class language (cf. F79, F85), under Z- or Y-dephasing: a term
 /// <c>(P, Q)</c> is <c>truly</c> iff #Y is even AND #Z is even, <c>pi2_odd</c> iff
 /// <c>bit_b(P) + bit_b(Q)</c> is odd, <c>pi2_even_nontruly</c> iff <c>bit_b(P) + bit_b(Q)</c> is even
 /// and not truly; under X-dephasing the criterion is #X and #Y even and the grading bit_a (F107).
-/// Mixed Hamiltonians refine the 3-way trichotomy into a 4-way classification
-/// (truly / pi2_odd_pure / pi2_even_nontruly / mixed).</para>
+/// The Π²-class of a list of terms (truly / pi2_odd_pure / pi2_even_nontruly / mixed) is a second cut of
+/// the same Hamiltonians; the two cuts share only truly.</para>
 ///
 /// <para>F87 is the **entry point of the F-chain**: F87 → F1 (residual M as discriminator) →
 /// F49/F85 (‖M‖² closed forms) → F78/F79 (M-structure) → F80 (Π²-odd Bloch sign-walk) → F81
@@ -54,7 +54,7 @@ public sealed class F87TrichotomyClassification : Claim
     public override string DisplayName => "F87: Pauli-pair trichotomy (truly / soft / hard)";
 
     public override string Summary =>
-        "every Pauli-pair Hamiltonian under single-letter dephasing classifies as truly (‖M‖=0), soft (M≠0 but spectrum pairs), or hard (no pairing); F1 residual is the discriminator";
+        "every Pauli-pair Hamiltonian under single-letter dephasing classifies as truly (‖M‖=0), soft (M≠0 but spectrum pairs), or hard (no pairing); the F1 residual decides truly, the pairing of the spectrum soft or hard";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -62,8 +62,8 @@ public sealed class F87TrichotomyClassification : Claim
         {
             yield return new InspectableNode("discriminator",
                 summary: "F1 palindrome residual M = Π·L·Π⁻¹ + L + 2σ·I; ‖M‖<ε → truly, else spectrum pairing test");
-            yield return new InspectableNode("Π²-class refinement",
-                summary: "truly / pi2_odd_pure / pi2_even_nontruly / mixed (4-way); bit_b parity per pair");
+            yield return new InspectableNode("Π²-class, a second cut",
+                summary: "truly / pi2_odd_pure / pi2_even_nontruly / mixed, by the bit_b parity of each term; shares only truly with the trichotomy");
             yield return new InspectableNode("F-chain entry point",
                 summary: "F87 → F1 (M) → F49/F85 (scaling) → F78/F79 (structure) → F80 (sign-walk) → F81 (Π-split) → F82/F84 (T1/thermal) → F83 (anti-fraction)");
             yield return new InspectableNode("Klein resonance",

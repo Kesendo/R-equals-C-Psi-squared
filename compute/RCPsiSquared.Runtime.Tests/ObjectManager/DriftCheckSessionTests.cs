@@ -13,7 +13,7 @@ public class DriftCheckSessionTests
             HType: HamiltonianType.XY, Topology: TopologyKind.Chain);
 
     [Fact]
-    public void Verify_F73_AtN5_Main_BitExact_NoDrift()
+    public void Verify_ResidualScaling_AtN5_Main_NoDrift()
     {
         var registry = new ClaimRegistryBuilder()
             .RegisterF1Family(DefaultChain(N: 5))

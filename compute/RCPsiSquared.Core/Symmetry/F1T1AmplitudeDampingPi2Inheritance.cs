@@ -8,8 +8,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <c>F1T1ResidualClosedForm</c> on <c>F1KnowledgeBase</c>) has the closed form:
 ///
 /// <code>
-///   ‖M‖² = 2^(N+2) · n_YZ · ‖H‖²_F  +  4^(N−1) · [3 · Σγ_T1²  +  4 · (Σγ_T1)²]
+///   ‖M‖² = 2^(N+2) · n_YZ · ‖H′‖²_F  +  4^(N−1) · [3 · Σγ_T1²  +  4 · (Σγ_T1)²]
 /// </code>
+///
+/// <para>H′ is H without its truly two-letter terms (XX, YY, ZZ), which leave nothing in M; n_YZ
+/// counts the letters Y and Z of a term of H′, the same for all of them.</para>
 ///
 /// <para>verified bit-exact at N = 3..6 and analytically derived in
 /// <c>docs/proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md</c> (2026-05-18; closes the
@@ -19,9 +22,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <list type="bullet">
 ///   <item><b>"2^(N+2)" prefactor of the H-part</b>: <c>a_{−(N+1)}</c> on the Pi2
-///         dyadic ladder. At N=2: 2⁴ = 16; at N=3: 2⁵ = 32. The exponent shift
-///         <c>−(N+1)</c> matches the F1 derivation overhead one Π squaring above
-///         the F49 power-factor ladder index <c>5−2N</c>.</item>
+///         dyadic ladder. At N=2: 2⁴ = 16; at N=3: 2⁵ = 32.</item>
 ///   <item><b>"4^(N−1)" prefactor of the T1-only part</b>: <c>a_{3−2N}</c> on the
 ///         Pi2 dyadic ladder, equivalently d² for (N−1) qubits via
 ///         <see cref="Pi2OperatorSpaceMirrorClaim"/>. At N=2: 4; at N=3: 16; at
@@ -142,14 +143,14 @@ public sealed class F1T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
         "F1 T1-amplitude-damping closed-form factors as Pi2-Foundation inheritance";
 
     public override string Summary =>
-        $"‖M‖² = 2^(N+2)·n_YZ·‖H‖² + 4^(N−1)·[3·Σγ² + 4·(Σγ)²]: 2^(N+2) = a_{{−(N+1)}}, 4^(N−1) = a_{{3−2N}} = d² for (N−1) qubits, 4 = a_{{−1}}; Pi2 ladder-index map: {Tier.Label()}";
+        $"‖M‖² = 2^(N+2)·n_YZ·‖H′‖² + 4^(N−1)·[3·Σγ² + 4·(Σγ)²]: 2^(N+2) = a_{{−(N+1)}}, 4^(N−1) = a_{{3−2N}} = d² for (N−1) qubits, 4 = a_{{−1}}; Pi2 ladder-index map: {Tier.Label()}";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
         get
         {
             yield return new InspectableNode("closed form",
-                summary: "‖M‖² = 2^(N+2)·n_YZ·‖H‖²_F + 4^(N−1)·[3·Σγ_T1² + 4·(Σγ_T1)²]; verified bit-exact N=3..6 and analytically derived in PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md (2026-05-18)");
+                summary: "‖M‖² = 2^(N+2)·n_YZ·‖H′‖²_F + 4^(N−1)·[3·Σγ_T1² + 4·(Σγ_T1)²], H′ the non-truly part of H; verified bit-exact N=3..6 and analytically derived in PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md (2026-05-18)");
             yield return new InspectableNode("Pi2-Foundation anchoring",
                 summary: "2^(N+2) = a_{−(N+1)} (ladder); 4^(N−1) = a_{3−2N} (ladder, = d² for (N−1) qubits via OperatorSpaceMirror); 4 = a_{−1}");
             yield return new InspectableNode("3 multiplier",

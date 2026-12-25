@@ -10,11 +10,12 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// <summary>Schicht-1 surface for F115, the windowed F87 hardness combinatorial theory, as a single
 /// registry-queryable Claim. Wraps the static <see cref="WindowedObstructionScan"/> helper: a k-body
 /// diagonal-cell Mixed term's X/Y positions read as a GF(2)[x] polynomial p(x) (bit j ↦ x^j), even
-/// popcount so (1 + x) | p. A pair is HARD iff its two X/Y window-masks have different (1 + x)-adic
+/// popcount so (1 + x) | p. A pair of Mixed terms is HARD iff its two X/Y window-masks have different (1 + x)-adic
 /// valuations, on every chain from its window floor N* on and soft below it (F173's Theorem B,
 /// <c>SignedMaskBalanceClaim.Chain</c>; N ≥ 2k − 2 always suffices), and SOFT at every length iff equal
-/// (PROOF_F103 §7.7); on chains of N ≥ 2k − 2 sites, where every pair has reached its floor, the whole §7
-/// diagonal-cell hard/soft line therefore collapses to one integer test. The obstruction (minimal odd 𝔽₂-relation) has a derived size law
+/// (PROOF_F103 §7.7); on chains of N ≥ 2k − 2 sites, where every pair has reached its floor, the hard/soft
+/// line of two Mixed terms therefore collapses to one integer test (a pure-D template makes its pair
+/// hard by rule (a)). The obstruction (minimal odd 𝔽₂-relation) has a derived size law
 /// max = min(2W − 1, 2k − 3), W = N − k + 1 windows.
 ///
 /// <para>F115 is the mask-combinatorial reading of the same diagonal-cell hard/soft split that
@@ -23,20 +24,18 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// criterion is pure GF(2) bit arithmetic on the term masks (no Hamiltonian, no Liouvillian), which
 /// is why the helper scales far past the eigendecomposition range.</para>
 ///
-/// <para>Tier: Tier1Derived. The hard/soft VERDICT rests on the §7.5/§7.6 converse
-/// (non-bipartite ⟹ hard), derived modulo standard perturbation theory (the first-order-block
-/// premise closed via degenerate-PT + analyticity, §7.6); the obstruction size-law and counts are
-/// pure derived combinatorics, and per §7.10 the obstruction size is spectrally inert for the
-/// hard/soft verdict (on chains of N ≥ 2k − 2 sites only the (1 + x)-valuation decides it); since the 2026-06-10 girth ladder
-/// the unsigned odd-girth ℓ does cross into the spectrum at the next level of detail, setting the
-/// first asymmetric moment m* = 2ℓ + deg. Promoted from Tier1Candidate in the formal
+/// <para>Tier: Tier1Derived. The hard/soft VERDICT rests on the converse
+/// non-bipartite ⟹ hard, derived at any strictly positive rates by the count of the two ends of the
+/// spectrum (§7.3); the obstruction size-law and counts are
+/// pure derived combinatorics. The obstruction size does not enter the hard/soft verdict (on chains of
+/// N ≥ 2k − 2 sites the (1 + x)-valuation alone decides it); it shows one level down, in the first
+/// asymmetric moment, which sits no lower than 2ℓ + 1, ℓ the unsigned odd-girth (§7.10). Promoted from Tier1Candidate in the formal
 /// promotion pass (2026-06-08), together with the parent F87DiagonalCellBipartiteWitnessSet.</para>
 ///
 /// <para>Scope of the Tier1Derived label: the criterion itself (valuations-differ ⟺ non-bipartite from the
-/// pair's window floor on is exact GF(2)) plus the genericity result (non-bipartite ⟹ hard for all but finitely many γ). The
-/// all-γ closure including the physical operating point is isolated as
-/// <see cref="WindowedConverseAllGammaClaim"/> (Tier1Derived since 2026-06-10, no residual: Pascal-Gram
-/// positivity); it is a downstream strengthening, not a parent of this claim, so the tiers stay consistent.</para>
+/// pair's window floor on is exact GF(2)) plus the converse, at every γ > 0.
+/// <see cref="WindowedConverseAllGammaClaim"/> (Tier1Derived, no residual: Pascal-Gram
+/// positivity) proves the converse on the letters; it is not a parent of this claim, so the tiers stay consistent.</para>
 ///
 /// <para>The per-size shape of the obstruction (the MacWilliams kernel) splits into a closed floor
 /// and a number-theoretic middle: the size-3 floor closes: c(D,3)=3D−1 per reduced max-degree,
@@ -82,7 +81,7 @@ public sealed class WindowedHardnessClaim : Claim
         $"F115 windowed hardness (GF(2)[x] (1+x)-valuation criterion, {Cases.Count} witnesses)";
 
     public override string Summary =>
-        "hard from its window floor on iff the two X/Y masks have different (1+x)-adic valuations; obstruction size " +
+        "hard from its window floor on iff the two X/Y masks have different (1+x)-adic valuations; largest obstruction size " +
         $"min(2W-1, 2k-3); {PassCount}/{Cases.Count} PASS ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -99,10 +98,9 @@ public sealed class WindowedHardnessClaim : Claim
     }
 
     /// <summary>The witness battery, each case self-checked against <see cref="WindowedObstructionScan"/>:
-    /// a hard pair with DIFFERING (1+x)-valuations, a soft pair with EQUAL (1+x)-valuations, and a
-    /// size-law case (the extremal body-bound family saturating 2k-3, plus the windowed
-    /// min(2W-1, 2k-3) maximum at k=3, N=4). Mask values are the ones the
-    /// <see cref="WindowedObstructionScanTests"/> family pins.</summary>
+    /// a hard and a soft pair, each read twice, by the two (1+x)-valuations and by the odd cycles of the
+    /// placed masks; the extremal family saturating 2k-3; the windowed maximum min(2W-1, 2k-3) at k=4,
+    /// once where the windows bound it and once where the body does; and the size-3 floor.</summary>
     private static IReadOnlyList<BatteryCase> BuildBattery()
     {
         var cases = new List<BatteryCase>();
@@ -112,26 +110,27 @@ public sealed class WindowedHardnessClaim : Claim
         const int hardK = 4;
         ulong hard1 = (1UL << 1) | (1UL << (hardK - 1)); // x + x^{k-1}
         ulong hard2 = 1UL | (1UL << (hardK - 1));        // 1 + x^{k-1}
-        bool hardVerdict = WindowedObstructionScan.IsHardPair(hard1, hard2);
+        int hardCycle = PlacedMinOddCycle(hard1, hard2, hardK);
         int hv1 = WindowedObstructionScan.ValuationAtOnePlusX(hard1);
         int hv2 = WindowedObstructionScan.ValuationAtOnePlusX(hard2);
         cases.Add(new BatteryCase(
             Name: "hard: differing (1+x)-valuations",
-            Detail: $"k={hardK}, p1={Bin(hard1)} (v={hv1}), p2={Bin(hard2)} (v={hv2}); hard from its window floor on (SignedMaskBalanceWitness)",
+            Detail: $"k={hardK}, p1={Bin(hard1)} (v={hv1}), p2={Bin(hard2)} (v={hv2}), shortest odd cycle at N=2k-2: {hardCycle}; hard from its window floor on (SignedMaskBalanceWitness)",
             Expected: "hard",
-            Actual: (hardVerdict && hv1 != hv2) ? "hard" : "soft"));
+            Actual: Verdict(WindowedObstructionScan.IsHardPair(hard1, hard2), hardCycle)));
 
         // Soft: equal (1+x)-valuations, two DISTINCT masks (1+x = 0b11 and x+x^2 = 0b110, both v=1).
+        const int softK = 3;
         ulong soft1 = 0b11;  // 1 + x      (v = 1)
         ulong soft2 = 0b110; // x + x^2    (v = 1)
-        bool softVerdict = WindowedObstructionScan.IsHardPair(soft1, soft2);
+        int softCycle = PlacedMinOddCycle(soft1, soft2, softK);
         int sv1 = WindowedObstructionScan.ValuationAtOnePlusX(soft1);
         int sv2 = WindowedObstructionScan.ValuationAtOnePlusX(soft2);
         cases.Add(new BatteryCase(
             Name: "soft: equal (1+x)-valuations",
-            Detail: $"p1={Bin(soft1)} (v={sv1}), p2={Bin(soft2)} (v={sv2})",
+            Detail: $"k={softK}, p1={Bin(soft1)} (v={sv1}), p2={Bin(soft2)} (v={sv2}), odd cycles at N=2k-2: {(softCycle == 0 ? "none" : softCycle)}",
             Expected: "soft",
-            Actual: (!softVerdict && sv1 == sv2) ? "soft" : "hard"));
+            Actual: Verdict(WindowedObstructionScan.IsHardPair(soft1, soft2), softCycle)));
 
         // Size law (body bound): the extremal family saturates 2k-3 via GcdFormulaSize.
         int bodyBound = 2 * hardK - 3;
@@ -142,17 +141,20 @@ public sealed class WindowedHardnessClaim : Claim
             Expected: bodyBound.ToString(CultureInfo.InvariantCulture),
             Actual: gcdSize.ToString(CultureInfo.InvariantCulture)));
 
-        // Size law (windowed maximum): max minimal-odd-cycle == min(2W-1, 2k-3) at k=3, N=4.
-        const int sk = 3, sn = 4;
-        int sw = sn - sk + 1;
-        int expectedMax = Math.Min(2 * sw - 1, 2 * sk - 3);
-        var scan = WindowedObstructionScan.Scan(sk, sn);
-        int actualMax = scan.MinOddCycleSizes.Count == 0 ? -1 : scan.MinOddCycleSizes.Keys.Max();
-        cases.Add(new BatteryCase(
-            Name: "size law: windowed max = min(2W-1, 2k-3)",
-            Detail: $"k={sk}, N={sn}, W={sw}, max-obstruction={actualMax}, min(2W-1,2k-3)={expectedMax}",
-            Expected: expectedMax.ToString(CultureInfo.InvariantCulture),
-            Actual: actualMax.ToString(CultureInfo.InvariantCulture)));
+        // Size law (windowed maximum) at k=4: the windows bound it at N=5 (3 < 5), the body at N=7 (5 < 7).
+        const int sk = 4;
+        foreach (int sn in new[] { 5, 7 })
+        {
+            int sw = sn - sk + 1;
+            int expectedMax = Math.Min(2 * sw - 1, 2 * sk - 3);
+            var scan = WindowedObstructionScan.Scan(sk, sn);
+            int actualMax = scan.MinOddCycleSizes.Count == 0 ? -1 : scan.MinOddCycleSizes.Keys.Max();
+            cases.Add(new BatteryCase(
+                Name: $"size law: windowed max = min(2W-1, 2k-3) at N={sn}",
+                Detail: $"k={sk}, W={sw}, max-obstruction={actualMax}, 2W-1={2 * sw - 1}, 2k-3={2 * sk - 3}",
+                Expected: expectedMax.ToString(CultureInfo.InvariantCulture),
+                Actual: actualMax.ToString(CultureInfo.InvariantCulture)));
+        }
 
         // Size-3 floor (MacWilliams-kernel floor): the d-layered triangle counts sum to the all-d
         // TriangleHardMaskCount. T0(k)=(k-1)^2(k-2)/2 is the d=0 base; c(D,3)=3D-1 the per-max-degree law.
@@ -169,6 +171,18 @@ public sealed class WindowedHardnessClaim : Claim
 
         return cases;
     }
+
+    /// <summary>The shortest odd cycle among the masks two templates place on a chain of 2k − 2 sites,
+    /// where every pair has reached its window floor; 0 if there is none.</summary>
+    private static int PlacedMinOddCycle(ulong p1, ulong p2, int k)
+    {
+        var placed = new HashSet<ulong>();
+        for (int w = 0; w <= k - 2; w++) { placed.Add(p1 << w); placed.Add(p2 << w); }
+        return WindowedObstructionScan.MinOddCycle(placed.ToList());
+    }
+
+    private static string Verdict(bool hardByValuation, int oddCycle) =>
+        hardByValuation != oddCycle > 0 ? "the two readings disagree" : hardByValuation ? "hard" : "soft";
 
     private static string Bin(ulong mask) =>
         "0b" + Convert.ToString((long)mask, 2);

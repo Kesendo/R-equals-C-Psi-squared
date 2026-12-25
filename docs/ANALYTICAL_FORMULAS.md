@@ -91,7 +91,7 @@ and there are fields violating clause 2 whose spectrum pairs regardless; at N = 
   SYMMETRY_FAMILY_INVENTORY.md (the X⊗N row), MIRROR_SYMMETRY_PROOF.md.
 
 **H-block residual is γ-independent (uniform AND non-uniform γ; closed 2026-05-18):**
-- The dissipator-block residual M_D = Π·L_D·Π⁻¹ + L_D + 2Σγ·I vanishes per Pauli string for arbitrary per-site γ_l, because the per-site Z-dephasing kernel is proportional to I_4 and the F1 σ-shift `2Σγ·I` cancels the sum exactly.
+- The dissipator-block residual M_D = Π·L_D·Π⁻¹ + L_D + 2Σγ·I vanishes per Pauli string for arbitrary per-site γ_l, because each site gives Π·D_l·Π⁻¹ + D_l = −2γ_l·I_4 and the F1 σ-shift `2Σγ·I` cancels the sum exactly.
 - Hence ‖M‖²_F = ‖M_H‖²_F = c_H · F(N, G) for every local γ profile.
 - Distinct from the T1/depol siblings below, whose per-site kernels are not proportional to I. Whether their residuals keep a cross-site `(Σγ)²` term is a matter of where σ sits, not of the channel: at each channel's own spectral mean (σ = Σγ for depolarizing, σ = Σγ/2 for T1) the per-site trace vanishes and only `Σγ²` remains, `(16/9)Σγ²` and `3Σγ²`; the T1 formula below is recorded at σ = Σγ_Z, where `(Σγ)²` appears.
 - Closes the earlier F1 OpenQuestion conjecturing a Σγ_l² replacement of (Σγ)² in F(N, G); the conjecture was incorrect, no formula change to F(N, G) is required.
@@ -116,7 +116,7 @@ and there are fields violating clause 2 whose spectrum pairs regardless; at N = 
 - Anchor: [The Mirror under a Shared Field](../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md), indexed as [F166](#f166); verification: [simulations/mirror/mirror_under_shared_field.py](../simulations/mirror/mirror_under_shared_field.py) (exact, N = 2..5); typed: CorrelatedZDephasingPriceClaim, live as CorrelatedZDephasingPriceWitness (`inspect --root sharedfield`, N = 3..5)
 
 **General-topology universality (closed 2026-05-18):**
-- The (B, D2) parameterisation of ‖M(N, G)‖²_F = c_H · F(N, G) extends to all connected graphs (path, cycle, star, K_N, K_{2,N−2}, random connected Erdős-Rényi), disconnected components (B and D2 sum across components), weighted edges (B → Σ_b J²_b), and the single-body class (D2/2 prefactor).
+- The (B, D2) parameterisation of ‖M(N, G)‖²_F = c_H · F(N, G) extends to all connected graphs (path, cycle, star, K_N, K_{2,N−2}, random connected Erdős-Rényi), disconnected components (B and D2 sum across components), weighted edges (B → Σ_b J²_b, D2 → Σ_i (Σ_{b∋i} J_b)²), and the single-body class (D2/2 prefactor). The main class holds words with a letter X, Y or Z on both sites of the bond, the single-body class is P⊗I + I⊗P on every bond; a word with an identity leg alone is a field whose strength at a site counts the bonds that place it there, and equal strings are added before the norm is taken.
 - Verification record: Python across named and random graphs at N=5, 6, disconnected at N=6, single-body at N=5 and weighted at N=4; C# graph-aware at N=5 across chain/ring/star/disconnected; C# F1 palindromic-pairing identity at N=7 across chain/ring/star/K_4 + disjoint-3-chain via `LiouvillianBlockSpectrum.ComputeSpectrumPerBlock` with the X⊗N copy alone, so that each sector and its Π-image are separate eigensolves; extended to N=8 across chain/ring/star/K_4 + disjoint-4-chain (opt-in SLOW_N8, all 65 536 eigenvalues/topology to 1e-6) and N=9 chain via the MklDirect native bridge (opt-in SLOW_N9, 2026-05-19). The typed `F1GeneralTopologyVerifiedClaim` records the full N=5..9 set (`VerifiedNValues = {5,6,7,8,9}`, frontier blocked at N=10).
 - The substantive analytic content was already established in [the Cross-Term Formula proof](proofs/PROOF_CROSS_TERM_FORMULA.md) Lemma 3 + Corollary (bond-disjointness independent of connectivity); this closure adds the disconnected + weighted-edge sections plus the verification record.
 - Closes the last F1 OpenQuestion ("general topology beyond chain/ring/star/K_N"); F1 family open-question count is ZERO as of 2026-05-18 (first time empty).
@@ -3146,12 +3146,12 @@ where each M_l is a 4×4 normal matrix on per-site Pauli space. Eigenvalues of M
 
 Therefore, with P_l ∈ {Y, Z} on every site, M's eigenvalues are Σ_l ε_l · 2c_l · i for ε_l ∈ {±1}, each sign-combination with multiplicity 2^N. **Singular values of M are |Σ_l ε_l · 2c_l|** with the same multiplicities; cluster sizes are pure sign-combination statistics on the weight vector (c_l). No γ enters: under Z-dephasing M does not depend on the rate (the Master Lemma of PROOF_SVD_CLUSTER_STRUCTURE).
 
-**Why Y and Z give identical SVD:** both have bit_b = 1 (Π-non-trivial), so M_l has the same spectral structure. The soft-vs-hard distinction (Y soft, Z hard) lives in **L's eigenvectors**, not in M's singular values. SVD of M is Pauli-letter-blind within {Y, Z} for single-body.
+**Why Y and Z give identical SVD:** both have bit_b = 1 (Π-non-trivial), so M_l has the same spectral structure. The soft-vs-hard distinction (Y soft, Z hard) lives in **L's eigenvalues**, in whether they pair about −σ, not in M's singular values. SVD of M is Pauli-letter-blind within {Y, Z} for single-body.
 
 **Cluster-multiplicator formula (chain).** For chain weights c_l = (1, 2, ..., 2, 1) (bond-summed I·P + P·I), the multiplicators come from u + 2v with u = ε_0 + ε_{N-1} ∈ {-2, 0, 2} (mults 1, 2, 1) and v = Σ_internal ε_l (binomial walk on N-2 steps). The central binomial coefficient C(N-1, ⌊(N-1)/2⌋) appearing as the largest non-trivial cluster mult is just the walk's central peak; no Weyl group, no S_N irrep, no group-theory needed.
 
 **Valid for:** single-body bond-bilinears (I·P + P·I), single-body site sums, any topology (chain, star, ring, complete K_N, arbitrary graph), uniform Z-dephasing.
-**Breaks for:** 2-body bond-bilinears (XX, XY, YZ+ZY, ...): L does not factor as Σ_l L_l. Befund 3 ("hard XX+XY uniform SVD") falls outside this theorem; separate analysis required.
+**Breaks for:** 2-body bond-bilinears (XX, XY, YZ+ZY, ...): L does not factor as Σ_l L_l. Befund 3 ("hard XX+XY uniform SVD") falls outside this theorem; F79 below explains it.
 **Verified:** numerical match for N=3, 4, 5; topologies chain, star, complete; Pauli letters X, Y, Z.
 **Scripts:** [`svd_active_spectator.py`](../simulations/svd_active_spectator.py), [`svd_single_body_extension.py`](../simulations/svd_single_body_extension.py) (both at γ = 1), [`f78_gamma_check.py`](../simulations/mirror/f78_gamma_check.py) (M built at γ ≠ 1); 2-body open-question probe in [`svd_two_body_probe.py`](../simulations/svd_two_body_probe.py).
 **Source:** Analytical proof in [the M SVD cluster-structure proof](proofs/PROOF_SVD_CLUSTER_STRUCTURE.md) (joint with F79). Master Lemma + per-site additive structure + direct M_l matrix computation.
@@ -3169,18 +3169,18 @@ where bit_b: I,X→0; Y,Z→1. Then M = Π·L·Π⁻¹ + L + 2σ·I has a clean 
 
 2. **All terms Π²-odd (p=1)**: M is **purely off-diagonal** between V_+ and V_-. Diagonal blocks `M[V_+, V_+]` and `M[V_-, V_-]` vanish **exactly**. Singular values appear with even multiplicity (each SV contributes once from V_+ side, once from V_- side).
 
-3. **Mixed parities**: M has both diagonal and off-diagonal contributions.
+3. **Mixed parities**: the Π²-even terms fill the diagonal blocks and the Π²-odd terms the off-diagonal ones; truly terms add nothing.
 
-**Π²-odd universality.** Within the pure Π²-odd 2-body class, the **specific Pauli letters are M-irrelevant**: any single Π²-odd 2-body bilinear gives the same M-SVD spectrum at fixed N. Verified at N=5 chain: XY alone, XZ alone, XX+XY, and XX+XZ all yield clusters `[(5.464, 512), (1.464, 512)]`, exactly identical. The XX truly part contributes 0; the Π²-odd part dominates with universal cluster pattern.
+**Π²-odd universality.** Within the pure Π²-odd 2-body class, the **specific Pauli letters are M-irrelevant**: any single Π²-odd bilinear with a letter X, Y or Z on both sites gives the same M-SVD spectrum at fixed N. Verified at N=5 chain: XY alone, XZ alone, XX+XY, and XX+XZ all yield clusters `[(5.464, 512), (1.464, 512)]`, exactly identical. The XX truly part contributes 0; the Π²-odd part dominates with universal cluster pattern.
 
 **Even-diag ≡ odd-off-diag correspondence.** The diagonal V_+ block of a Π²-even Hamiltonian's M can match (in SV-spectrum, including multiplicities) the off-diagonal V_+,V_- block of a Π²-odd Hamiltonian's M. Verified N=4 chain: YZ's V_+ block `[(8.944, 16), (6.472, 32), (4.0, 16), (2.472, 32), (0.0, 32)]` matches XY+YX's off-diag block exactly. This explains the empirical "YZ ≡ XY+YX SVD-identical" observation: same SV structure, just placed in different Π²-blocks.
 
-**Why XX+XY appears "max-uniform" (Befund 3 closed).** XX is Π²-even and truly (M_XX = 0). XY is Π²-odd. The full Hamiltonian is "Π²-odd-only-effective", so M is purely off-diagonal between equal-dim V_+ and V_-. SV multiplicities are forced to 4^N/2 each by block-dimension equality. At N=3 the two off-diag SVs collide by coincidence to a single uniform value 2√2; at N≥4 they split. The "uniformity" is exactly the equal-block-mult signature of Π²-odd structure, not a special property of XX+XY.
+**Why XX+XY appears "max-uniform" (Befund 3 closed).** XX is Π²-even and truly (M_XX = 0). XY is Π²-odd. The full Hamiltonian is "Π²-odd-only-effective", so M is purely off-diagonal between equal-dim V_+ and V_-. At N=3 the XY chain has a single nonzero mode, and every singular value is 2√2; at N≥4 it has more, and there are several values (F80). The "uniformity" is the XY part's, not a special property of XX+XY.
 
-**Frobenius additivity.** ‖M‖²_F = Σ_bonds ‖M_b‖² holds across all topologies including overlapping bonds (chain). Per-bond M_b's are F-orthogonal. Already F49.
+**Frobenius additivity.** For words with a letter X, Y or Z on both sites, ‖M‖²_F = Σ_bonds ‖M_b‖² holds across all topologies including overlapping bonds (chain): no two bonds place the same string, and the per-bond M_b's are F-orthogonal ([the Cross-Term Formula proof](proofs/PROOF_CROSS_TERM_FORMULA.md), Lemma 3). With an identity leg equal strings are added first ([F83](#f83)).
 
-**Valid for:** Any 2-body bond bilinear over any topology under uniform Z-dephasing. Verified N=3, 4, 5 across chain, star, disjoint topologies; verified Π²-odd universality (XY ≡ XZ ≡ XX+XY ≡ XX+XZ).
-**Breaks for:** Mixed-Π²-parity Hamiltonians (where some terms are even, some odd) only partially: M has both diagonal and off-diagonal parts. Inhomogeneous γ may disrupt some symmetries (untested).
+**Valid for:** Any 2-body bond bilinear over any topology under Z-dephasing, at any site rates (M does not depend on them). Verified N=3, 4, 5 across chain, star, disjoint topologies; verified Π²-odd universality (XY ≡ XZ ≡ XX+XY ≡ XX+XZ).
+**Breaks for:** Mixed-Π²-parity Hamiltonians (where some terms are even, some odd) only partially: M can have both diagonal and off-diagonal parts.
 **Replaces:** ad-hoc analysis of "why XX+XY uniform" and "why YZ ≡ XY+YX"; both follow from the Π²-block theorem.
 **Verified:** Numerical N=3-5, multiple bilinear classes, multiple topologies.
 **Scripts:** [`svd_two_body_pi_squared_block.py`](../simulations/svd_two_body_pi_squared_block.py), [`svd_two_body_structure.py`](../simulations/svd_two_body_structure.py).
@@ -3220,17 +3220,22 @@ All matches to machine precision (10⁻¹⁴) at every N.
 
 where H is the chain bond-summed Pauli-bilinear (no dissipator). That is, M's distinct nonzero eigenvalues equal 2i times H's distinct nonzero many-body eigenvalues. Hence cluster value(N) = 2·|H eigenvalue|. The Bloch sign-walk formula above is just H's eigenvalue formula written out: H's many-body eigenvalues = (1/2)·Σ_k σ_k·E_k where E_k = 4|c|·cos(πk/(N+1)) are H's Bogoliubov single-particle energies, and ⌊N/2⌋ counts how many fermion modes participate.
 
-**Reach of the identity beyond chain-2-body.** Step 5 (the Π-action Π·[bond,·]·Π⁻¹ = s·{bond,·}) is *per-bond*: it uses only the bond's own sites, so the identity's operator form, M = −2i·(H⊗I) or +2i·(I⊗Hᵀ), depends only on the Π²-parity of the bonds and, for Π²-odd bonds, on their Step-5 sign, not on topology, coefficients or body count:
-- **Π²-odd bonds** sharing one sign s, any graph, any body count: M = −2i·(H⊗I) (s = +1) or +2i·(I⊗Hᵀ) (s = −1), so Spec(M) = ±2i·Spec(H), the *single* eigenvalues. Checked for ring, star, 3-body (X,X,Y) and 4-body (X,X,X,Y) at N = 4, 5 (`F80ExtensionExplorationTests`). Only the cluster *values* are structure-specific (chain = OBC ladder 2cos(πk/(N+1)), ring = two-sector cyclic, star = integers 2|m − 2j|); a graph with ordered (P, Q) bonds needs an orientation per bond to define H.
-- **Π²-even non-truly bonds** (Y,Z), (Z,Y): the per-bond commutator is preserved rather than anti-commuted, so M = 2·L_H = −2i·[H,·], and Spec(M) = ±2i·{λ_a − λ_b}, the eigenvalue *differences* (Bohr frequencies) instead of single eigenvalues; the truly XX, YY, ZZ bonds give M = 0.
+**Reach of the identity beyond chain-2-body.** For every Hamiltonian, on any graph and at any body count,
 
-So, bond by bond, M is ±2i times a Hamiltonian object: H⊗I (or I⊗Hᵀ) for Π²-odd (single energies), [H, ·] for Π²-even (energy gaps); the bond's Π²-parity is the switch, and M is linear in H, so mixed-letter Hamiltonians add their per-bond pieces. Π²-odd bonds of both Step-5 signs put their pieces on the two sides, M(ρ) = −2i·H_L·ρ + 2i·ρ·H_R with H_L the s = +1 bonds and H_R the s = −1 bonds, and Spec(M) = {−2i·a + 2i·b : a ∈ Spec H_L, b ∈ Spec H_R} is then in general not 2i·Spec(H).
+    M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z,
+
+with H_Y the Pauli words of H that hold an odd number of Y's and H_Z those that hold an odd number of Z's ([the F80 proof](proofs/PROOF_F80_BLOCH_SIGNWALK.md), "Reach beyond the chain"; checked exactly on every word up to N = 5 by [`f80_every_word.py`](../simulations/f80_every_word.py)). Word by word:
+- **Π²-odd words** (one of the two numbers odd) stand on one side. If all words of H stand on the same side, M = −2i·(H⊗I) (odd in Y; s = +1 in Step 5) or +2i·(I⊗Hᵀ) (odd in Z; s = −1), and Spec(M) = −2i·Spec(H) or +2i·Spec(H), the *single* eigenvalues. Checked for ring, star and 3-body (X,X,Y) at N = 4, 5 and for 4-body (X,X,X,Y) at N = 5 (`F80ExtensionExplorationTests`). Only the cluster *values* are structure-specific (chain = OBC ladder 2cos(πk/(N+1)), ring = two-sector cyclic, star = integers 2|m − 2j|); a graph with ordered (P, Q) bonds needs an orientation per bond to define H.
+- **Π²-even non-truly words** (both odd, as (Y,Z) and (Z,Y)) stand on both sides. If all words of H do, M = 2·L_H = −2i·[H,·], and Spec(M) = 2i·{λ_a − λ_b}, the eigenvalue *differences* (Bohr frequencies) instead of single eigenvalues.
+- **Truly words** (both even, XX, YY and ZZ among them) give M = 0.
+
+For any H, Spec(M) = {−2i·a + 2i·b : a ∈ Spec H_Y, b ∈ Spec H_Z}, in general not 2i·Spec(H).
 
 **γ-independence (Master Lemma).** Note no γ appears in the cluster-value formula. M is γ-independent for pure Z-dephasing (Master Lemma in PROOF_SVD_CLUSTER_STRUCTURE.md).
 
 **Mechanism: F80 is F78 in momentum space.** F78 (single-body, real-space): M = Σ_l M_l⊗I, eigenvalues ±2c_l·i per site (P_l ∈ {Y, Z}), sign-walk Σ_l σ_l·c_l on weights. F80 (chain Π²-odd 2-body, momentum-space): M = Σ_k M_k⊗I_{other modes}, eigenvalues ±2|c|·ε(k)·i per Bloch mode, sign-walk Σ_k σ_k·ε(k) on dispersion. The Bloch modes k play the role that real-space sites l play in F78. Both formulas γ-independent.
 
-**Π²-odd universality fully analytical.** Under JW transformation, all 4 Pauli-letter choices (X,Y), (X,Z), (Y,X), (Z,X) give the same single-particle Bloch dispersion. The specific Pauli letters affect only phase factors in JW, not single-particle eigenvalues. Since M's spectrum depends only on the dispersion (via F80), all 4 give identical clusters. **This closes the chain Π²-odd universality from F79 with an explicit closed-form formula.**
+**Π²-odd universality fully analytical.** For any two different letters P and Q one turn, the same on every site, takes X to P and Y to Q, so all 4 choices (X,Y), (X,Z), (Y,X), (Z,X) give a Hamiltonian with the same spectrum. The clusters are 2·|Spec(H)|, so all 4 give identical clusters. **This closes the chain Π²-odd universality from F79 with an explicit closed-form formula.**
 
 **Valid for:** the Bloch sign-walk cluster values for chain bond-summed
 Π²-odd 2-body Hamiltonians `H = c·Σ_l(P_l⊗Q_{l+1})` under uniform
@@ -3262,7 +3267,7 @@ where L_{H_odd} = -i\[H_odd, ·\] is the unitary commutator induced by the Π²-
     M_sym  = (M + Π·M·Π⁻¹) / 2 = Π·L·Π⁻¹ + L_diss + L_{H_even} + 2Σγ·I
     M_anti = (M − Π·M·Π⁻¹) / 2 = L_{H_odd}
 
-The Π-antisymmetric component of M is exactly the unitary commutator induced by the Π²-odd Hamiltonian bilinears. The Π-symmetric component absorbs the mirror image, the dissipator, the Π²-even Hamiltonian commutator, and the dissipation shift. ‖M‖² = ‖M_sym‖² + ‖M_anti‖². The two parts are not Frobenius-orthogonal in general (⟨M_sym, M_anti⟩ = −i·asymmetry, the F113 quantity), but that inner product is purely imaginary and only its real part enters the expansion, so the norm identity holds regardless.
+The Π-antisymmetric component of M is exactly the unitary commutator induced by the Π²-odd Hamiltonian bilinears. The Π-symmetric component absorbs the mirror image, the dissipator, the Π²-even Hamiltonian commutator, and the dissipation shift. ‖M‖² = ‖M_sym‖² + ‖M_anti‖². Under Z-dephasing alone the two parts are Frobenius-orthogonal (F112); for any dissipator their inner product is −i·asymmetry, the F113 quantity, purely imaginary, and only its real part enters the expansion, so the norm identity holds regardless.
 
 **Verified instances** (N=3, γ_Z=0.1, Σγ=0.3, residuals at machine precision 1e-16):
 
@@ -3275,15 +3280,15 @@ The Π-antisymmetric component of M is exactly the unitary commutator induced by
 | pure XY | (Π²-odd) | XY | = M − 2·L_H |
 | pure XZ | (Π²-odd) | XZ | = M − 2·L_H |
 
-For any 2-body chain H whose non-truly bilinears are all Π²-odd (i.e., truly + Π²-odd combinations, including XX+XY hard), at any N and any γ ≥ 0, ‖M_sym‖² = ‖M_anti‖² = ‖M‖²/2 exactly. M splits 50/50 between Π-symmetric and Π-antisymmetric components. This follows analytically from the Frobenius identities ‖M‖²_F = 4·‖H_odd‖²_F·2^N (F49 chain via Master Lemma; truly bilinears drop out) and ‖L_{H_odd}‖²_F = 2·2^N·‖H_odd‖²_F (standard commutator identity for traceless Hermitian H_odd). Verified numerically at N = 3, 4, 5 with γ_Z ∈ {0, 0.05, 0.1, 0.5, 1.0} for both pure Π²-odd (XY+YX, XY, XZ) and mixed truly + Π²-odd (XX+XY hard, YY+XY). When H additionally contains Π²-even non-truly bilinears (YZ-type), the split shifts: pure even non-truly gives 100/0; odd + even mix gives 5/6 sym + 1/6 anti at N=3,4 (now derived in closed form by [F83](#f83): anti-fraction = 1/(2+4r), here r = 1).
+For any 2-body chain H whose non-truly bilinears are all Π²-odd (i.e., truly + Π²-odd combinations, including XX+XY hard), at any N and any γ ≥ 0, ‖M_sym‖² = ‖M_anti‖² = ‖M‖²/2 exactly. M splits 50/50 between Π-symmetric and Π-antisymmetric components. This follows analytically from the Frobenius identities ‖M‖²_F = 4·‖H_odd‖²_F·2^N ([F83](#f83)'s closed form; truly bilinears drop out) and ‖L_{H_odd}‖²_F = 2·2^N·‖H_odd‖²_F (standard commutator identity for traceless Hermitian H_odd). Verified numerically at N = 3, 4, 5 with γ_Z ∈ {0, 0.05, 0.1, 0.5, 1.0} for both pure Π²-odd (XY+YX, XY, XZ) and mixed truly + Π²-odd (XX+XY hard, YY+XY). When H additionally contains Π²-even non-truly bilinears (YZ-type), the split shifts: pure even non-truly gives 100/0; odd + even mix gives 5/6 sym + 1/6 anti at N=3,4 (now derived in closed form by [F83](#f83): anti-fraction = 1/(2+4r), here r = 1).
 
 **Spectral consequence.** Spec(Π·M·Π⁻¹) = Spec(M) holds always by unitary invariance of the spectrum. F81 strengthens this: for Π²-odd H, the two operators are explicitly related by an additive shift of −2·L_{H_odd} in operator space, so Spec(M) = Spec(M − 2·L_{H_odd}) is a non-trivial identity (similarity via Π).
 
 **Algebraic mechanism.** Π² acts on each Pauli string σ_α as (-1)^{bit_b(α)} (eigenoperator with sign in Pauli basis). For L_H_α = -i\[σ_α, ·\] driven by a single Pauli string σ_α in H, conjugation gives Π² L_H_α Π⁻² = (-1)^{bit_b(α)} L_H_α (the matrix-element factor (-1)^{bit_b(γ)+bit_b(β)} = (-1)^{bit_b(α)} since γ = α·β under Pauli multiplication). Z-dephasing dissipator is diagonal in Pauli basis, hence commutes with Π². Summing: Π²·L·Π⁻² = L_H_even − L_H_odd + L_diss = L − 2·L_{H_odd}. Substituting into the palindrome: Π·M·Π⁻¹ = Π²·L·Π⁻² + Π·L·Π⁻¹ + 2Σγ·I = M − 2·L_{H_odd}.
 
-**γ-independence-by-difference.** The relation Π·M·Π⁻¹ - M = -2·L_{H_odd} is independent of γ (the dissipator's γ-dependent part cancels because L_diss is Π²-symmetric). The split itself (M_sym, M_anti) is γ-dependent through M_sym; only their difference is γ-fixed.
+**γ-independence-by-difference.** The relation Π·M·Π⁻¹ - M = -2·L_{H_odd} is independent of γ (the dissipator's γ-dependent part cancels because L_diss is Π²-symmetric). Under Z-dephasing alone M carries no γ at all, and neither do M_sym and M_anti.
 
-**Valid for:** any 2-bilinear chain Hamiltonian H = H_even + H_odd, uniform Z-dephasing (with any further dissipator that commutes with Π², every Pauli channel included), any topology (the proof depends only on the algebra of Pauli strings under Π² conjugation, not on connectivity). F85 carries the identity to k-body terms on a chain, and the pytest lock exercises a k=3 case. A bilinear with an identity leg, such as (Z, I), is in scope like any other: Π² acts by (−1)^{bit_b} on the Pauli string the term builds (the sign is (-1) to the SUM of the per-letter bit_b), and an identity letter contributes bit_b = 0, so (Z, I) is Π²-odd exactly like (X, Z). Note what such a term builds: the bond graph puts Z on the left site of every bond, and whether that is a uniform site field depends on the topology. On a ring it is exactly Σ_l Z_l, since every site is the left endpoint of exactly one bond (‖H‖² = 64 at N=4, the matrix bit-identical to Σ_l Z_l). On a chain it is every site but the last (‖H‖² = 48 at N=4), on a star it is (N−1)·Z at the hub (‖H‖² = (N−1)²·2^N, i.e. 144 at N=4), and on the complete graph 224 at N=4.
+**Valid for:** any Hamiltonian H = H_even + H_odd, of any body count and on any graph (the proof depends only on the algebra of Pauli strings under Π² conjugation), Z-dephasing at any site rates (with any further dissipator that commutes with Π², every Pauli channel included). The pytest lock exercises a k=3 case. A bilinear with an identity leg, such as (Z, I), is in scope like any other: Π² acts by (−1)^{bit_b} on the Pauli string the term builds (the sign is (-1) to the SUM of the per-letter bit_b), and an identity letter contributes bit_b = 0, so (Z, I) is Π²-odd exactly like (X, Z). Note what such a term builds: the bond graph puts Z on the left site of every bond, and whether that is a uniform site field depends on the topology. On a ring it is exactly Σ_l Z_l, since every site is the left endpoint of exactly one bond (‖H‖² = 64 at N=4, the matrix bit-identical to Σ_l Z_l). On a chain it is every site but the last (‖H‖² = 48 at N=4), on a star it is (N−1)·Z at the hub (‖H‖² = (N−1)²·2^N, i.e. 144 at N=4), and on the complete graph 224 at N=4.
 **Breaks for:** dissipators with a Π²-odd part. A single traceless jump has one exactly when its Pauli components mix bit_b parity, and the odd parts of several jumps can cancel (σ⁻ and σ⁺ at equal rates do); T1 amplitude damping is the case [F82](#f82) treats, and it gives the correction term. Every Pauli-channel dissipator (X-, Y-, Z-noise, ZZ-dephasing, depolarizing) commutes with Π² and keeps the identity exactly.
 **Replaces:** the heuristic in pre-2026-04-30 reflections that said "M is the Π-invariant through-line"; F81 shows that statement is correct only for Π²-even H, and gives the explicit correction for the Π²-odd cases.
 
@@ -3341,7 +3346,7 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 **Valid for:** any 2-bilinear Hamiltonian H, Z-dephasing + T1 amplitude damping, any topology, any N ≥ 2.
 **Other dissipators:** the identity Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} holds for any dissipator, and D_{diss, odd} can be read off the jump: for J = Σ_i c_i P_i it is the sum of the cross terms between strings of opposite bit_b. A single Pauli string has none, so X-, Y-, Z-noise, ZZ-dephasing and depolarizing leave f81_violation at exactly zero; a single traceless jump has an odd part exactly when its strings mix bit_b parity (the F61 claim's letter rule), and the odd parts of several jumps can cancel (σ⁻ against σ⁺ at equal rates). σ⁻ = (X+iY)/2 pairs X with Y, which is T1's whole odd part; an axis with both an X and a Y or Z component, such as (X+Z)/√2, mixes too, while (Y+Z)/√2 does not; the pair-decay jump σ⁻⊗σ⁻ has an odd part with ‖·‖²_F = (3/2)·γ²·4^(N−2) = 6·γ²·4^(N−3) for one pair of sites, the number [`2qubit_dissipator_exploration.py`](../simulations/2qubit_dissipator_exploration.py) found. The rule is derived, and the pair-decay number counted, in [the F82 proof's section on other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators); gate [`f82_dissipator_odd_part_gate.py`](../simulations/mirror/f82_dissipator_odd_part_gate.py).
 **Replaces:** the previously-empirical observation that f81_violation grows linearly with γ_T1; F82 is now an analytical theorem with closed-form scaling.
-**Verified:** N = 2, 3, 4, 5 at all listed configurations, machine-precision residual (5e-16).
+**Verified:** the listed configurations at N = 3 and the uniform rate at N = 2, 3, 4, 5, machine-precision residual (5e-16).
 **Framework primitives:**
 - `fw.pi_decompose_M(chain, terms, gamma_z=..., gamma_t1=..., strict=...)`: with `gamma_t1` set, returns `f81_violation` in output dict (numerical, matches closed form).
 - `fw.predict_T1_dissipator_violation(chain, gamma_t1_l)`: forward closed form, returns √(Σγ²)·2^(N−1) directly without building the dissipator.
@@ -3353,7 +3358,7 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 <a id="f83"></a>
 ### F83. Π-decomposition anti-fraction closed form for mixed Hamiltonians (Tier 1, verified bit-exact N=3,4,5)
 
-For any 2-body chain Hamiltonian H = H_truly + H_odd + H_even_nontruly under Z-dephasing, the F81 Π-decomposition norms are given by the closed form:
+For any Hamiltonian H = H_truly + H_odd + H_even_nontruly, its Pauli words sorted by Π²-parity and trichotomy, under Z-dephasing the F81 Π-decomposition norms are given by the closed form:
 
     ‖M‖²_F        = 4·‖H_odd‖²_F·2^N + 8·‖H_even_nontruly‖²_F·2^N
     ‖M_anti‖²_F  = 2·‖H_odd‖²_F·2^N
@@ -3385,24 +3390,24 @@ The anti-fraction (= ‖M_anti‖²/‖M‖²) is
 | XY+YX+YZ+ZY (full mix) | 32 | 32 | 1 | 3072 | 3072 | 1/6 |
 | XX+XY+YZ (truly + mixed) | 16 | 16 | 1 | 1536 | 1536 | 1/6 |
 
-**Mechanism (Step 2 of proof, why factors 4 and 8 differ).** The F49 chain Frobenius identity gives ‖M‖² = Σ_k 2^(N+2)·n_YZ(k)·‖H_k‖²_F·𝟙\[non-truly\], where n_YZ(k) counts Y/Z letters in Pauli pair k (= 0 truly, 1 Π²-odd non-truly, 2 Π²-even non-truly). Read the sum per Π²-class, not per term: the quantity that enters is the norm of the class's combined sub-Hamiltonian, which differs from the per-term sum whenever two terms of one class land on the same Pauli string (possible once a term carries an identity leg, or on a topology whose bonds revisit a site). Substituting the per-class n_YZ values gives the 4·2^N (Π²-odd) and 8·2^N (Π²-even non-truly) coefficients. Geometrically, these reflect the Frobenius-inner-product behavior ⟨Π·L·Π⁻¹, L⟩_F: anti-aligned (truly), Frobenius-orthogonal (Π²-odd non-truly), aligned (Π²-even non-truly).
+**Mechanism (Step 2 of proof, why factors 4 and 8 differ).** By F80's line M(ρ) = −2i·H_Y·ρ + 2i·ρ·H_Z, a Π²-odd word leaves its residual on one side of ρ and a Π²-even non-truly word on both, and each side costs 4·2^N per unit ‖H‖². Read the sum per Π²-class, not per term: the quantity that enters is the norm of the class's combined sub-Hamiltonian, which differs from the per-term sum whenever two terms of one class land on the same Pauli string (possible once a term carries an identity leg, or on a topology whose bonds revisit a site). Read on L = L_H, the image Π·L·Π⁻¹ is anti-aligned with L (truly), Frobenius-orthogonal to it (Π²-odd non-truly), aligned (Π²-even non-truly).
 
 **γ-independence.** Master Lemma propagates through all three norms; closed form depends only on H.
-**Truly-handling.** H_truly drops out of all norms (M-contribution zero by Master Lemma).
-**Generalization.** F83 verified on chain, ring, star, complete K_N at N=4 (`test_F83_topology_generalization`); the matrix-based primitive builds H_odd and H_even_nontruly via `_build_bilinear` which respects the chosen topology's bond graph, so the closed form is topology-independent within F49's verified scope. Higher-body Hamiltonians extend n_YZ counting beyond {0, 1, 2}; coefficients beyond 4, 8 are the natural continuation, empirical verification needed.
+**Truly-handling.** H_truly drops out of all norms: its words stand on neither side of ρ.
+**Generalization.** The closed form uses neither the graph nor the body count. It is checked on ring, star and complete K_N at N=4 (`test_F83_topology_generalization`) and exactly on one Hamiltonian holding all 63 Pauli words of three sites (`f80_every_word.py`).
 
-**Valid for:** any 2-body H on any topology supported by F49 (chain, ring, star, complete K_N), Z-dephasing, any γ_z ≥ 0, any N ≥ 2. Terms carrying an identity letter (a bilinear with an identity leg, such as (Z, I)) are included: the Π²-class is the parity of #Y and #Z, which an identity letter does not change, and the per-class Frobenius norms are read off the built sub-Hamiltonians either way. Whether such a term is a uniform site field depends on the topology; see the [F81](#f81) entry for what the bond graph actually builds.
-**Verified:** 11 mixed configurations × N ∈ {3, 4, 5} on chain, plus 4 configurations × {ring, star, K_4} at N=4, all machine-precision residual. Identity-bearing terms checked separately at N ∈ {3, 4} on chain, ring and star against the numerical `pi_decompose_M`, which reaches ‖M‖² without the Π²-classifier and is therefore the reference that can disagree on it. Both its ‖M‖² and its ‖M_anti‖² are classifier-free, since M_anti is (M − ΠMΠ⁻¹)/2 and the classifier touches only L_H_odd. What it does share is the Hamiltonian builders, so a builder bug would move both. The F49 sibling `predict_residual_norm_squared_from_terms` is asserted too, but as a consistency tie only: it shares classifier and builders alike and agrees bit-for-bit, so it can catch a divergence between the two copies and nothing else.
-**Replaces:** the previously-empirical "5/6 + 1/6" observation for mixed Π²-odd + Π²-even non-truly H; F83 derives this from the existing F49 Frobenius identity.
+**Valid for:** any H, Z-dephasing, any γ_z ≥ 0, any N. Terms carrying an identity letter (a bilinear with an identity leg, such as (Z, I)) are included: the Π²-class is the parity of #Y and #Z, which an identity letter does not change, and the per-class Frobenius norms are read off the built sub-Hamiltonians either way. Whether such a term is a uniform site field depends on the topology; see the [F81](#f81) entry for what the bond graph actually builds.
+**Verified:** 11 non-truly configurations, six of them mixed, × N ∈ {3, 4, 5} on chain, plus 4 configurations × {ring, star, K_4} at N=4, all machine-precision residual. Identity-bearing terms checked separately at N ∈ {3, 4} on chain, ring and star against the numerical `pi_decompose_M`, which reaches ‖M‖² without the Π²-classifier and is therefore the reference that can disagree on it. Both its ‖M‖² and its ‖M_anti‖² are classifier-free, since M_anti is (M − ΠMΠ⁻¹)/2 and the classifier touches only L_H_odd. What it does share is the Hamiltonian builders, so a builder bug would move both. The F49 sibling `predict_residual_norm_squared_from_terms` is asserted too, but as a consistency tie only: it shares classifier and builders alike and agrees bit-for-bit, so it can catch a divergence between the two copies and nothing else.
+**Replaces:** the previously-empirical "5/6 + 1/6" observation for mixed Π²-odd + Π²-even non-truly H; F83 derives this from F80 and F81.
 **Framework primitives:**
-- `fw.predict_pi_decomposition(chain, terms)`: full F83 closed form, returns dict with `{'M_sq', 'M_anti_sq', 'M_sym_sq', 'anti_fraction', 'h_odd_sq', 'h_even_nontruly_sq', 'r'}`. O(N) work, no matrix construction; companion to numerical `pi_decompose_M`.
+- `fw.predict_pi_decomposition(chain, terms)`: full F83 closed form, returns dict with `{'M_sq', 'M_anti_sq', 'M_sym_sq', 'anti_fraction', 'h_odd_sq', 'h_even_nontruly_sq', 'r'}`. It builds H_odd and H_even (2^N × 2^N), not M; companion to numerical `pi_decompose_M`.
 - `fw.predict_pi_decomposition_anti_fraction(chain, terms)`: convenience wrapper returning just the anti-fraction float.
 - `fw.predict_residual_norm_squared_from_terms(chain, terms, gamma_t1)`: existing F49 ‖M‖² primitive (now consistent with F83's ‖M‖² prediction by construction).
 **Pytest lock:** `test_F83_pi_decomposition_anti_fraction_closed_form` (12 cases spanning pure-odd, pure-even-non-truly, all-truly and mixed, × 3 N-values + γ-independence) + `test_F83_predict_pi_decomposition_full_closed_form` (full norm-triple match against numerical `pi_decompose_M` + Pythagoras + special cases at canonical r values) + `test_F83_identity_bearing_terms_are_in_scope` (identity-leg terms, cross-tied to the numerical route) + `test_F83_predictors_materialise_their_terms` + `test_F83_single_letter_terms_are_refused_not_silently_dropped`. C# twin: `IdentityBearingTerms_AreInScope_NotSilentlyZero`.
-**Source:** Discovered 2026-04-30 (Tom + Claude) as the natural follow-up to F81's "what about the other half?" reflection. Derived in [the F83 Π-decomposition-ratio proof](proofs/PROOF_F83_PI_DECOMPOSITION_RATIO.md). The closed form was empirically observed earlier (in the F81 violation sweep across mixed Hamiltonians) and now traced back to the existing F49 Frobenius identity that was already framework-locked in `predict_residual_norm_squared_from_terms`.
+**Source:** Discovered 2026-04-30 (Tom + Claude) as the natural follow-up to F81's "what about the other half?" reflection. Derived in [the F83 Π-decomposition-ratio proof](proofs/PROOF_F83_PI_DECOMPOSITION_RATIO.md). The closed form was observed earlier, in the F81 violation sweep across mixed Hamiltonians.
 **Hardware:** the run flew one Hamiltonian per anti-fraction (XY+YX → 1/2, YZ+ZY → 0, XY+YZ → 1/6, XX+YY truly baseline) and met its Trotter+γ_Z predictions on Marrakesh 2026-04-30 (job d7pol1e7g7gs73cf7j90, path [4,5,6]), each Hamiltonian separated from the other three at 21σ or more (σ of a difference of two readings) by at least one Pauli, and Kingston 2026-05-05 (path [43,56,63]) shows the same four fingerprints. The anti-fraction is a closed form on the letters of H against Π, and the run does not measure it; a frame that keeps the dephasing and the decay moves it, S on every site carrying YZ+ZY (anti-fraction 0) onto −(XZ+ZX) (anti-fraction 1/2) ([`pi2_lens_and_t1_silence_gate.py`](../simulations/pi2_lens_and_t1_silence_gate.py) G5). `fw.Confirmations.lookup('f83_pi2_class_signature_marrakesh')` (cross_machine field carries the Kingston values); data in [`data/ibm_f83_signature_april2026/`](../data/ibm_f83_signature_april2026/) and [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/); experiment `run_soft_break.py` (external AIEvolution).
 
-**Lebensader connection:** F83 closes the analytical Π-decomposition picture for 2-body chain. Pure Π²-odd → 50/50 (F81 Step 8). Pure Π²-even non-truly → 100/0 (F81 trivial). Mixed → 1/(2+4r) (F83). The continuous interpolation r → anti-fraction reads "how much of M is Π-antisymmetric drive vs Π-symmetric memory" as a function of Hamiltonian composition. Together with F80 (Spec(M)), F81 (Π-decomposition identity), F82 (T1-correction), the structural picture of M is complete for 2-body chain Hamiltonians under Z-dephasing + T1.
+**Lebensader connection:** F83 closes the analytical Π-decomposition picture for 2-body chain. Pure Π²-odd → 50/50 (F81 Step 8). Pure Π²-even non-truly → 100/0 (F81 trivial). Mixed → 1/(2+4r) (F83). The continuous interpolation r → anti-fraction reads "how much of M is Π-antisymmetric drive vs Π-symmetric memory" as a function of Hamiltonian composition. Together with F80 (Spec(M)) and F81 (Π-decomposition identity), the structural picture of M is complete for 2-body chain Hamiltonians under Z-dephasing; F82 adds what T1 puts into M_anti.
 
 <a id="f84"></a>
 ### F84. F82 generalized to thermal amplitude damping (Tier 1, verified bit-exact N=3)
@@ -3418,7 +3423,7 @@ with closed form:
 
 where Δγ_l = γ_↓_l − γ_↑_l is the *net* cooling rate at site l. F82 is recovered when γ_↑ = 0 (vacuum bath / T = 0).
 
-**Pauli-Channel Cancellation Lemma (F84 corollary):** Pure D\[Z\], D\[X\], D\[Y\] dissipators, every Pauli-string dissipator and every mixture of them are Π²-symmetric and contribute zero to f81_violation. Π²-anti-symmetric content needs a jump whose Pauli components mix bit_b parity, and jumps can cancel each other's ([F82, other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators)): σ⁻ (cooling) and σ⁺ (heating) pair X with Y, register one by one and cancel at equal rates. Hence, within the amplitude-damping and Pauli channels, f81_violation detects the net cooling (energy-emitting/absorbing) content and never dephasing or bit flips along a Pauli axis; which other jumps register, the F82 proof reads off the jump (an axis with an X and a Y or Z component registers, decay in the x basis does not).
+**Pauli-Channel Cancellation Lemma (F84 corollary):** Pure D\[Z\], D\[X\], D\[Y\] dissipators, every Pauli-string dissipator and every mixture of them are Π²-symmetric and contribute zero to f81_violation. Π²-anti-symmetric content needs a jump whose Pauli components mix bit_b parity, and jumps can cancel each other's ([F82, other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators)): σ⁻ (cooling) and σ⁺ (heating) pair X with Y, register one by one and cancel at equal rates. Hence, within the amplitude-damping and Pauli channels, f81_violation detects the net rate, cooling minus heating, and never dephasing or bit flips along a Pauli axis; which other jumps register, the F82 proof reads off the jump (an axis with an X and a Y or Z component registers, decay in the x basis does not).
 
 **Verified instances** (chain N=3, all matches at machine precision):
 
@@ -3445,27 +3450,27 @@ f81_violation = γ_0 · √N · 2^(N−1), independent of T. The thermal photon-
 | Regime | γ_↓ vs γ_↑ | f81_violation |
 |--------|------------|---------------|
 | Vacuum (T = 0) | γ_↑ = 0 | full F82: √(Σγ²_↓)·2^(N−1) |
-| Detailed balance (T → ∞) | γ_↓ = γ_↑ | 0 |
+| Equal rates (no photon bath with γ_0 > 0 has them) | γ_↓ = γ_↑ | 0 |
 | Finite T | γ_↓ > γ_↑ > 0 | γ_0·√N·2^(N−1) (vacuum-only) |
 
-**Inversion (RMS net cooling rate):** |Δγ|_RMS = f81_violation / (√N · 2^(N−1)). Recovers vacuum-fluctuation amplitude regardless of bath temperature.
+**Inversion (RMS net cooling rate):** |Δγ|_RMS = f81_violation / (√N · 2^(N−1)). For a photon bath this is the vacuum-fluctuation amplitude, whatever its temperature.
 
-**Valid for:** any 2-bilinear chain H, Z-dephasing + thermal amplitude damping, any topology supported by F49, any N ≥ 2.
+**Valid for:** any H on any graph, Z-dephasing + thermal amplitude damping, any N ≥ 2.
 **Verified:** 7 (γ_↓, γ_↑) configurations at N=3, machine-precision residual; D\[X\], D\[Y\] cancellation explicitly tested.
-**Replaces:** F82's "T1 detector" interpretation; F84 corrects to "vacuum-amplitude-damping detector"; the F81 violation does not measure raw T1 rate but only the temperature-independent vacuum component of amplitude damping.
+**Replaces:** F82's "T1 detector" interpretation; the F81 violation does not measure the raw T1 rate but the net rate γ_↓ − γ_↑, for a photon bath the temperature-independent vacuum component of amplitude damping.
 **Framework primitives:**
 - `fw.pi_decompose_M(chain, terms, gamma_z, gamma_t1, gamma_pump, strict)`: extended with `gamma_pump` parameter for σ⁺ heating; uses `lindbladian_general` when both are present.
 - `fw.predict_amplitude_damping_violation(chain, gamma_t1_l, gamma_pump_l)`: F84 forward closed form; reduces to `predict_T1_dissipator_violation` when `gamma_pump_l = None`.
 - `fw.estimate_net_cooling_from_violation(chain, f81_violation)`: F84 inverse, returns RMS |γ_↓ − γ_↑|.
 **Pytest lock:** `test_F84_amplitude_damping_thermal_bath` (cooling only / heating only / detailed balance / net cooling / non-uniform / forward-inverse round-trip / backward compat with F82) + `test_F84_pauli_channels_pi2_symmetric` (D\[X\], D\[Y\] explicitly verified to give zero violation).
 **Source:** Discovered 2026-04-30 (Tom + Claude). Tom's hint about "Licht" (light/cavity reading of γ) and "nicht jeder bekommt gleichviel ab" (non-uniform site distribution) prompted the analytical extension. The Pauli-Channel Cancellation Lemma was a surprise: D\[Z\], D\[X\], D\[Y\] are all Π²-symmetric, so phase, bit-flip, and dephasing noise contribute zero to F81 violations. Closed form derived in [the F84 amplitude-damping proof](proofs/PROOF_F84_AMPLITUDE_DAMPING.md).
-**Lebensader connection:** F84 closes the dissipator side of the Π-decomposition picture. Among the amplitude-damping and Pauli channels, only the *vacuum amplitude damping* component (which exists even at T=0 due to zero-point fluctuations) reaches M_anti. Phase noise, bit-flip noise, and thermal photon equilibrium all give zero violation. F84 sharpens F82's hardware-T1-readout into a temperature-independent vacuum-rate readout.
+**Lebensader connection:** F84 closes the dissipator side of the Π-decomposition picture. Among the amplitude-damping and Pauli channels, only the net rate reaches M_anti, for a photon bath the *vacuum amplitude damping* component, which exists even at T=0. Phase noise, bit-flip noise, and an equal share of the two rates give zero violation.
 
 ### F85. Higher-body Hamiltonian generalization of F49 / F-chain (Tier 1, verified bit-exact k=2,3,4)
 
 For any k-body Pauli term (P_1, ..., P_k) with letters from {I, X, Y, Z}, the Π²-class trichotomy and the F49 Frobenius scaling generalize:
 
-**Truly criterion** (term contributes M = 0 by Master Lemma):
+**Truly criterion** (the term stands on neither side of ρ and leaves nothing in M):
 
     truly  ⟺  #Y is even  AND  #Z is even
 
@@ -3477,7 +3482,7 @@ For any k-body Pauli term (P_1, ..., P_k) with letters from {I, X, Y, Z}, the Π
     c(Π²-odd non-truly)    = 1   (factor 4·2^N)
     c(Π²-even non-truly)   = 2   (factor 8·2^N)
 
-**F49 generalized**: ‖M‖²_F per term = 4·c(k)·‖H_k‖²_F·2^N. The 2-body F49 formula 2^(N+2)·n_YZ·‖H_k‖² coincided with c(k) only because at k=2: n_YZ=1 ↔ Π²-odd, n_YZ=2 ↔ Π²-even non-truly. **For k ≥ 3, n_YZ is no longer the determining quantity** (e.g., YYY has n_YZ=3 but c=1). Only the Π²-class matters.
+**F49 generalized**: a term alone has ‖M‖²_F = 4·c(k)·‖H_k‖²_F·2^N; in a sum the terms of one class are added first and the norm is taken then ([F83](#f83)). c(k) = (#Y mod 2) + (#Z mod 2) counts the sides of ρ on which the term leaves its residual (F80). The 2-body F49 formula 2^(N+2)·n_YZ·‖H_k‖² agrees with it because in a non-truly term of two letters neither Y nor Z occurs twice: n_YZ=1 ↔ Π²-odd, n_YZ=2 ↔ Π²-even non-truly. **For k ≥ 3, n_YZ is no longer the determining quantity** (e.g., YYY has n_YZ=3 but c=1). Only the Π²-class matters.
 
 **Trichotomy enumeration** (Pauli tuples over {X, Y, Z}^k):
 
@@ -3487,23 +3492,23 @@ For any k-body Pauli term (P_1, ..., P_k) with letters from {I, X, Y, Z}, the Π
 | 3 | 27 = 3³ | 7 | 14 | 6 |
 | 4 | 81 = 3⁴ | 21 | 40 | 20 |
 
-**Closed form for Π²-odd count**: \|Π²-odd at k\| = (3^k − (−1)^k) / 2. Verified k=2,3,4.
+**Closed form for Π²-odd count**: \|Π²-odd at k\| = (3^k − (−1)^k) / 2.
 
 **F-chain extension to k-body** (proof structure verbatim):
 
 | Theorem | k-body status |
 |---------|---------------|
-| F87 trichotomy | extends via _pauli_tuple_is_truly |
-| F80 Spec(M) = 2i·Spec(H) | extends (same form; the Step-5 flip generalizes to (−1)^{n_Y+n_Z}); verified at k=3 (N=4,5,6) and k=4 (N=5,6) for 17 Π²-odd cases; spectral identity to machine precision |
+| Π²-class trichotomy | extends via `_pauli_tuple_pi2_class` |
+| F80 Spec(M) = ±2i·Spec(H) | Π²-odd words that stand on one side, any body count, any graph; verified at k=3 (N=4,5,6) and k=4 (N=5,6) for 17 Π²-odd cases; spectral identity to machine precision |
 | F81 Π·M·Π⁻¹ = M − 2·L_{H_odd} | verbatim, verified at k=3 chain N=4 |
 | F82 T1 dissipator | dissipator-only, body-count-independent |
 | F83 anti-fraction 1/(2+4r) | verbatim with Π²-class grouping |
 | F84 thermal amplitude damping | dissipator-only, body-count-independent |
 
-**Verified at k=3, k=4**: 27+81 = 108 explicit Pauli tuple cases, all matching the c(k) factor scheme bit-exact. Mixed-body Hamiltonians (e.g., 2-body H + 3-body H) handled via term-list structure.
+**Verified at k=3, k=4**: all 27 + 81 = 108 words of three and four letters, exactly at N = k ([`f80_every_word.py`](../simulations/f80_every_word.py)). Mixed-body Hamiltonians (e.g., 2-body H + 3-body H) handled via term-list structure.
 
-**Valid for:** any k-body 2 ≤ k ≤ N Hamiltonian on chain (sliding-window), Z-dephasing + amplitude damping, any γ ≥ 0, any N ≥ k.
-**Replaces:** F49's n_YZ-based formula at 2-body remains correct (coincidence); for k ≥ 3, F85's c(k)-based formula is the structurally correct extension.
+**Valid for:** any k-body Hamiltonian on any graph, Z-dephasing (amplitude damping adds its own term to ‖M‖², the same for every H), any γ ≥ 0, any N ≥ k. The framework's builders place terms of k ≥ 3 letters on a chain (sliding window).
+**Replaces:** F49's n_YZ-based formula at 2-body remains correct; for k ≥ 3, F85's c(k)-based formula is the structurally correct extension.
 **Framework primitives (k-body support added 2026-04-30):**
 - `_pauli_tuple_is_truly(letters)`: O(k) syntactic classifier.
 - `_pauli_tuple_pi2_class(letters)`: returns 'truly' / 'pi2_odd' / 'pi2_even_nontruly'.
@@ -3514,7 +3519,7 @@ For any k-body Pauli term (P_1, ..., P_k) with letters from {I, X, Y, Z}, the Π
 **Pytest lock:** `test_F85_kbody_trichotomy_counts` + `test_F85_kbody_predict_pi_decomposition` + `test_F85_kbody_F81_identity_at_k3`. Plus all 2-body tests (92 prior) pass unchanged via backward compatibility.
 **Source:** Discovered 2026-04-30 (Tom + Claude) by empirical 3-body and 4-body enumeration. The {0, 4, 8} factor scheme persists across k, but n_YZ ≠ c(k) for k ≥ 3. The structural truly criterion "#Y even AND #Z even" was identified by inspecting which Π²-even k-tuples give M = 0. Closed form derived in [the F85 k-body generalization proof](proofs/PROOF_F85_KBODY_GENERALIZATION.md).
 
-**Lebensader connection:** F85 closes the body-count generalization of the F-chain. Together with F80 (Spec), F81 (decomposition), F82 (T1), F83 (anti-fraction), F84 (thermal): the structural Π-decomposition theory for Hamiltonians + dissipators is complete on chain (any topology for 2-body via F49; chain only for k ≥ 3).
+**Lebensader connection:** F85 closes the body-count generalization of the F-chain. Together with F80 (Spec), F81 (decomposition), F82 (T1), F83 (anti-fraction), F84 (thermal): the structural Π-decomposition theory for Hamiltonians + dissipators holds on any graph and at every body count.
 
 <a id="f86"></a>
 ### F86. Q_peak chromaticity-specific N-invariant constants (Sammelbecken with three theorems)
@@ -3702,28 +3707,28 @@ with Π_HD1 the Hamming-distance-1 subspace projector and M_H the block Hamilton
 <a id="f87"></a>
 ### F87. Pauli-pair trichotomy classification (Tier 1, structural)
 
-For any list of bond Pauli-pair terms `{(P_i, Q_i)}` with letters in {I, X, Y, Z}, build the bilinear Hamiltonian `H = Σ_b J · P_b ⊗ Q_b` on the chain bonds and the uniform-Z-dephasing Liouvillian L (with rate γ per site, σ ≡ Σγ). The F1-palindrome residual `M ≡ Π · L · Π⁻¹ + L + 2σ · I` (where Π is F1's order-4 Pauli-string conjugation operator) partitions the term list into exactly one of three categories, with ε ≈ 10⁻¹⁰ the operator-norm tolerance and ε_spec ≈ 10⁻⁶ the spectral-pairing tolerance:
+For any list of bond Pauli-pair terms `{(P_i, Q_i)}` with letters in {I, X, Y, Z}, build the bilinear Hamiltonian `H = Σ_b J · P_b ⊗ Q_b` on the chain bonds and the uniform-Z-dephasing Liouvillian L (with rate γ per site, σ ≡ Σγ). The F1-palindrome residual `M ≡ Π · L · Π⁻¹ + L + 2σ · I` (where Π is F1's order-4 Pauli-string conjugation operator) partitions the term list into exactly one of three categories, with ε ≈ 10⁻¹⁰ the tolerance on ‖M‖_F and ε_spec ≈ 10⁻⁶ the spectral-pairing tolerance:
 
     truly  iff  ‖M‖_F < ε                                              (operator equation Π·L·Π⁻¹ = −L − 2σ·I holds; F1 identity)
     soft   iff  ‖M‖_F ≥ ε  AND  every λ ∈ Spec(L) pairs with −λ − 2σ ∈ Spec(L) within ε_spec   (palindrome only at spectral level)
     hard   iff  spectral pairing fails                                 (no partner pairing; both operator and spectrum break)
 
-Equivalently in Π²-class language (cf. F79, F85), using the bit_a/bit_b convention from F79 (bit_a = 1 for {X, Y}, 0 for {I, Z}; bit_b = 1 for {Y, Z}, 0 for {I, X}): a pair `(P, Q)` is `truly` iff #Y is even AND #Z is even across (P, Q), `pi2_odd` iff `bit_b(P) + bit_b(Q)` is odd, `pi2_even_nontruly` iff `bit_b(P) + bit_b(Q)` is even and not truly. Mixed Hamiltonians carry multiple Π²-classes simultaneously, refining the 3-way trichotomy into a 4-way classification (truly / pi2_odd_pure / pi2_even_nontruly / mixed).
+In Π²-class language (cf. F79, F85), using the bit_a/bit_b convention from F79 (bit_a = 1 for {X, Y}, 0 for {I, Z}; bit_b = 1 for {Y, Z}, 0 for {I, X}): a pair `(P, Q)` is `truly` iff #Y is even AND #Z is even across (P, Q), `pi2_odd` iff `bit_b(P) + bit_b(Q)` is odd, `pi2_even_nontruly` iff `bit_b(P) + bit_b(Q)` is even and not truly. Mixed Hamiltonians carry multiple Π²-classes simultaneously, which gives a 4-way classification (truly / pi2_odd_pure / pi2_even_nontruly / mixed) beside the trichotomy. `truly` is the same in both; soft and hard are not read off the other three: XY is soft and XY+XZ hard, both pi2_odd_pure, and XX+XZ is soft and XX+XY hard, both mixed.
 
-The trichotomy uses F1 as its **discriminator** (M as the test object), F49 / F85 as its **‖M‖² closed forms** (the latter generalising F49 to k-body), F78 + F79 as its **M-structure decomposition** (single-body additivity and 2-body Π²-block respectively), F80 as its **Π²-odd spectral identity** (Spec(M) = ±2i · Spec(H_non-truly)), F81 as its **Π · M · Π⁻¹ split** (M_anti = L_{H_odd}), F82 + F84 as its **T1 / thermal amplitude-damping corrections**, and F83 as its **anti-fraction closed form for mixed cases**. F87 is the entry point of the F-chain; F85 lifts the criterion to arbitrary k-body and propagates the rest of the chain accordingly.
+The trichotomy uses F1 as its **discriminator** (M as the test object), F49 / F85 as its **‖M‖² closed forms** (the latter generalising F49 to k-body), F78 + F79 as its **M-structure decomposition** (single-body additivity and 2-body Π²-block respectively), F80 as its **Π²-odd spectral identity** (Spec(M) = ±2i · Spec(H_non-truly) when the non-truly words all stand on one side of ρ), F81 as its **Π · M · Π⁻¹ split** (M_anti = L_{H_odd}), F82 + F84 as its **T1 / thermal amplitude-damping corrections**, and F83 as its **anti-fraction closed form for mixed cases**. F87 is the entry point of the F-chain; F85 lifts the criterion to arbitrary k-body and propagates the rest of the chain accordingly.
 
 **Origin (2026-04-24 to 2026-05-03).** Three earlier observations converged on the trichotomy. (1) On 2026-04-24, commit 6e262ae assigned the registry slot F77 to the unrelated "Multi-drop MM(0) saturates at 1 bit" asymptotic, so F77 was already booked when the trichotomy was being developed. (2) On 2026-04-25, commit 95386cd added [V-Effect Fine Structure](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md): the V-Effect census's 14-of-36 bond-pair Hamiltonians at N=3 were re-tested with both the strict operator equation and the eigenvalue-pairing test, splitting the 22 not-hard cases into 19 soft and 3 truly, giving the **14 hard / 19 soft / 3 truly** count over the 36 distinct unordered pairs of nine fully-lit bilinears. (3) On 2026-04-26, commits 96ed6da and 6438fef tested a separate alphabet of the 15 non-II two-site Pauli words. Its combinations with replacement give 120 entries, including 15 self-pairs, and the partition is **15/46/59 (truly/soft/hard)**, N-stable through N=3, 4, 5. The two triples are conventionally written in opposite order. The 15 truly entries are exactly the pairs with repetition from {IX, XI, XX, YY, ZZ}; the identity-only word II is not in this alphabet. ("Pair" here is a pair of Hamiltonian TERMS, not the repo's `Pair` object, which is a bare coherence |i⟩⟨j|.) (4) Commit 81caf67 (2026-04-27) derived the partition combinatorially from Pauli-pair compatibility rules (BPE membership, bit_a-partner conflicts, bond-flip / Z-align, Π-letter hierarchy), giving 36/36 agreement at N=3.
 
 The Marrakesh run (2026-04-26, ibm_marrakesh job `d7mjnjjaq2pc73a1pk4g`, observable ⟨X₀ Z₂⟩) flew one Hamiltonian per class from |+−+⟩ and measured Δ(soft − truly) = −0.722, matching the Trotter-n3 prediction of −0.723 (residual 0.001; the 0.0014 figure cited in the Confirmations registry is computed against an unrounded predicted value); see [`data/ibm_soft_break_april2026/`](../data/ibm_soft_break_april2026/). The contrast does not read the soft class: the soft Hamiltonian XY+YX is the truly XX+YY with the middle qubit turned by (X + Y)/√2, which keeps the Z-dephasing and leaves both read qubits alone, so in the Z-dephasing model that fits the run it compares one dynamics at two middle-qubit states ([Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md), Layer 3). The classifier was extracted into a free function on 2026-04-30 (commit 23b2154) and given the filename `f77_trichotomy.py` after the function's existing internal label, even though the registry F77 slot was already occupied by MM(0). The dephase-axis extension (commit 435c4b2, 2026-05-01) generalised the classifier to X, Y, Z dephasing letters. F87 is the registry-formal entry for the trichotomy, filed retrospectively on 2026-05-03 alongside the typed `F87KnowledgeBase` cleanup that surfaced the F77/F87 naming collision.
 
-**Π² classifier dependence on dephase letter** (commit 435c4b2). Per `PiOperator.SquaredEigenvalue`, the Π²-class index is bit_b for Z- and Y-dephasing and bit_a for X-dephasing (Π_Y shares Π_Z's bit_a-flip convention; Π_X flips bit_b instead). The (bit_a, bit_b) parity pairs are Z = (0, 1), X = (1, 0), Y = (1, 1) in the PauliLetter convention. **F87 hardness is defined combinatorially via Pauli-pair compatibility (commit 81caf67), not via any 4-cell label.** As a structural reading, however, the F87 hardness of pairs within one Klein cell sits in the (bit_a, bit_b) parity cell matching the dissipator letter. That no Klein-homogeneous pair outside the matched cell is hard holds at every body count, since each of the other three cells is coloured ([F110 §2](proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md)); a pair whose two terms sit in the two unmatched cells other than the Mother sector can be hard (YZ + ZX under Z-dephasing, [the two-term Klein routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)), while a Mother term beside either is still coloured. The (Π²_Z, Π²_X) two-axis decomposition is treated separately as F88a below; F87 itself uses only one axis (Π²_Z under Z-dephasing). Verified at N=4, k=3 across 294 Z₂³-homogeneous pairs.
+**Π² classifier dependence on dephase letter** (commit 435c4b2). Per `PiOperator.SquaredEigenvalue`, the Π²-class index is bit_b for Z- and Y-dephasing and bit_a for X-dephasing (Π_Y shares Π_Z's bit_a-flip convention; Π_X flips bit_b instead). The (bit_a, bit_b) parity pairs are Z = (0, 1), X = (1, 0), Y = (1, 1) in the PauliLetter convention. **F87 hardness is defined by the pairing of the spectrum, not via any 4-cell label.** (For the 36 pairs at N=3 commit 81caf67 also reads it off the letters.) As a structural reading, however, the F87 hardness of pairs within one Klein cell sits in the (bit_a, bit_b) parity cell matching the dissipator letter. That no Klein-homogeneous pair outside the matched cell is hard holds at every body count, since each of the other three cells is coloured ([F110 §2](proofs/PROOF_F110_HARD_CELL_Y_INVERSION.md)); a pair whose two terms sit in the two unmatched cells other than the Mother sector can be hard (YZ + ZX under Z-dephasing, [the two-term Klein routing](../experiments/mirror/TWO_TERM_PALINDROME_KLEIN_ROUTING.md)), while a Mother term beside either is still coloured. The (Π²_Z, Π²_X) two-axis decomposition is treated separately as F88a below; the Π²-class above uses only one axis (Π²_Z under Z-dephasing). Verified at N=4, k=3 across 294 Z₂³-homogeneous pairs.
 
 **Orthogonal axis on shared bit_b Z₂-grading (F112).** F87's trichotomy lives in ‖M‖_F magnitude + spec(L) palindromy; F112 (Lindblad Π-eigenvalue balance under bit_b-homogeneous c) lives in M_anti's Π +i / −i Frobenius split. Both projections of the same Π² = (−1)^{bit_b} grading on the Pauli group. Empirically orthogonal: all three F87 classes (truly, soft, hard) at N=3 under standard single-Pauli Z-deph give F112 balance asymmetry = 0 bit-exact (`simulations/mirror/polarity_probe_f87_connection.py`), since single-Pauli c is trivially bit_b-homogeneous. Weigh that anchor at four of its seven cases: the two `truly` rows and the Π²-even `soft` row have a Π²-even H, so their polarity content is zero as a theorem and they carry no reading either way. The split is by Π²-parity, not by F87 class; `soft` contains Π²-odd members that do contribute, while `truly` cannot contribute on this path, because every truly term-set is Π²-even by construction; the operative reason is the parity, not a vanishing M, and adding amplitude damping gives a truly H genuine polarity content (2026-08-07).
 
-**Valid for:** uniform single-letter dephasing on any graph; arbitrary k-body Pauli terms (k ≥ 2; F85 lifts the criterion to higher body); dephase letter ∈ {X, Y, Z} (SU(2)-rotation-equivalent under (bit_a, bit_b) cell permutation).
-**Breaks for:** depolarizing noise (F1 itself breaks with linear-in-γ residual, see F5); non-uniform γ_i or graph asymmetries that already break F1.
+**Valid for:** single-letter dephasing on any graph, at any strictly positive site rates (whether the spectrum pairs does not depend on them, [the two-end count](proofs/PROOF_PALINDROME_TWO_END_COUNT.md)); arbitrary k-body Pauli terms (k ≥ 2; F85 lifts the criterion to higher body); dephase letter ∈ {X, Y, Z} (SU(2)-rotation-equivalent under (bit_a, bit_b) cell permutation).
+**Breaks for:** depolarizing noise (F1 itself breaks with linear-in-γ residual, see F5).
 **Verified:** N=3 36-enum (14 hard / 19 soft / 3 truly), its palindromic/hard line at every N ≥ 3 (F158: a period-two product mirror for the 22, odd words at the chain's end for the 14, [V-Effect fine structure](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md#longer-chains)); N=3, 4, 5 120-enum (15 truly / 46 soft / 59 hard, N-stable).
-**Replaces:** ad-hoc "is this Hamiltonian truly Heisenberg?" tests with a bit-exact 3-way classifier (and the 4-way Π²-refinement) directly from the F1 residual.
+**Replaces:** ad-hoc "is this Hamiltonian truly Heisenberg?" tests with a bit-exact 3-way classifier.
 **Hardware:** [`palindrome_trichotomy`](../simulations/framework/confirmations.py) Marrakesh 2026-04-26 (one Hamiltonian per class; it tests the predictions, not the soft class); [`f83_pi2_class_signature_marrakesh`](../simulations/framework/confirmations.py) Marrakesh 2026-04-30 (four Hamiltonians, the same reading); [`pi_protected_xiz_yzzy`](../simulations/framework/confirmations.py) Marrakesh 2026-04-26 (⟨X₀IZ₂⟩ on YZ+ZY, silent under Z dephasing by the X^⊗3 parity every Π²-even H from |+−+⟩ obeys, read at +0.134, 8.6σ, at t = 0.8).
 **Source:** [V-Effect Fine Structure](../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md), [Marrakesh Three Layers](../experiments/hardware/MARRAKESH_THREE_LAYERS.md), [`reflections/ON_THE_RESIDUAL.md`](../reflections/ON_THE_RESIDUAL.md), memory entries `project_v_effect_combinatorial`, `project_hardware_finale_apr2026`, `project_f77_f87_rename`.
 
@@ -3747,14 +3752,14 @@ Z- and Y-dephasing collapse onto the same Π² character. X-dephasing gives the 
 
 The two axes are the global Pauli strings: Π²_Z = X⊗N (registered as F1²) and Π²_X = Z⊗N (the bit_a twin of F1², a corollary of F61).
 
-**Refinement of F87 + Pi2Class (the algebraic 4-way over term lists)**: F87's spectral 3-way `Truly / Soft / Hard` and the algebraic 4-way `Pi2Class` (`Truly / Pi2OddPure / Pi2EvenNonTruly / Mixed`) both use only the Π²_Z axis. Adding Π²_X reveals genuine sub-structure:
+**Refinement of Pi2Class (the algebraic 4-way over term lists)**: `Pi2Class` (`Truly / Pi2OddPure / Pi2EvenNonTruly / Mixed`) uses only the Π²_Z axis. Adding Π²_X reveals genuine sub-structure:
 
 - `Pi2Class.Pi2OddPure` splits into Mp (XY, YX) and Mm (XZ, ZX) Klein sub-cases.
 - `Pi2Class.Mixed` splits according to the Π²_X parity of its non-truly bilinear (e.g. XX+XY occupies Pp+Mp; XX+XZ occupies Pp+Mm).
 
 F80's "universality across 4 Π²-odd cases" is therefore a universality across **two** Klein-cells (Mp + Mm), not one. The Klein view sees a finer cut that F80's M-spectrum projection averages over.
 
-**Marrakesh fingerprint pattern (2026-04-30, ibm_marrakesh job d7pol1e7g7gs73cf7j90)**: in the f83 four-Hamiltonian test, each Hamiltonian's diagnostic observable lives in the Klein-cell that is the **X-axis flip** of the Hamiltonian's M-active bilinear cell. M-active means the non-truly bilinears (truly bilinears drop by Master Lemma):
+**Marrakesh fingerprint pattern (2026-04-30, ibm_marrakesh job d7pol1e7g7gs73cf7j90)**: in the f83 four-Hamiltonian test, each Hamiltonian's diagnostic observable lives in the Klein-cell that is the **X-axis flip** of the Hamiltonian's M-active bilinear cell. M-active means the non-truly bilinears (truly bilinears leave nothing in M):
 
     Truly H (M-active = none; bilinears all in Pp) → ⟨Y₀ I Z₂⟩ in Pm   (X-axis flip of Pp)
     Pi2EvenNonTruly H (Pm)                         → ⟨X₀ I X₂⟩ in Pp   (X-axis flip of Pm)
@@ -4410,14 +4415,14 @@ witness `compute/RCPsiSquared.Core.Tests/Pauli/PauliHamiltonianKleinHelpersTests
 
 ---
 
-### F103. F87 Trichotomy Z₂³ Refinement at k_body=3 (Tier 1 derived, N=4 anchor)
+### F103. F87 Trichotomy Z₂³ Refinement at k=3 (Tier 1 derived, N=4 anchor)
 
 After F102 established that Y-parity y_par = n_Y mod 2 is independent of the
 Klein (bit_a, bit_b) signature across terms of different k_body parity, F103 captures how Y-parity actually
-refines the existing F87 trichotomy (truly / soft / hard) at k_body=3 with
+refines the existing F87 trichotomy (truly / soft / hard) at k=3 with
 empirical anchor at N=4.
 
-**Empirical setup:** 294 Z₂³-homogeneous + Y-par-homogeneous k_body=3 Pauli
+**Empirical setup:** 294 Z₂³-homogeneous + Y-par-homogeneous k=3 Pauli
 pairs at N=4, each classified under Z, X, Y single-letter dephasing via
 `classify_pauli_pair`, bucketed by (Klein × dephase letter × y_par ×
 trichotomy class).
@@ -4479,7 +4484,7 @@ regenerate empirical anchor via `simulations/f87_z2cubed_split_n4_k3.py` (~60s).
 ### F104. C# k≥3 trichotomy classifier lift (verification mechanism, not a typed Claim)
 
 F104 lifts the F87 trichotomy classifier to k≥3-body Hamiltonians in C#. The overload
-`PauliPairTrichotomy.Classify(IReadOnlyList<PauliTerm>, ChainSystem, PauliLetter dephaseLetter)`
+`PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)`
 builds the sliding-window k-body chain Hamiltonian (via `PauliKBodyChainExtensions.ChainKBody`)
 from a Pauli-term list and returns its truly / soft / hard class.
 
@@ -4496,15 +4501,15 @@ that the F105 (N=5 k=3) and F106 (N=4 k=4) anchors call at larger N / k.
 
 ---
 
-### F105. F87 Trichotomy Z₂³ Refinement at k_body=3 N=5 (Tier 1 derived, N-stability test of F103)
+### F105. F87 Trichotomy Z₂³ Refinement at k=3 N=5 (Tier 1 derived, N-stability test of F103)
 
 F105 anchors the F87 Z₂³ refinement at N=5 k=3 using the same 294 Z₂³-homogeneous
 Pauli pair enumeration as F103, classified via F104's C# k-body classifier.
 
-F85 (k-body generalization) predicts the Π²-class trichotomy is N-stable for any
-k. F105 tests whether this lifts to the y_par sub-refinement.
+F85's N-stability is that of a word's Π²-class, a different cut than soft and
+hard. F105 tests whether the y_par sub-refinement of the trichotomy is N-stable.
 
-**Observed outcome:** F85's N-stability prediction is CONFIRMED at the y_par axis:
+**Observed outcome:** it is, from N=4 to N=5:
 F105's 5 sub-statement counts at N=5 k=3 are bit-exactly identical to F103's at
 N=4 k=3 (truly 300 / 0 y_par=1; hard diagonal (42, 8) / (42, 8) / (8, 42);
 diagonal soft (13, 13) ×3; mother soft (0, 21) ×3; off-diagonal Pattern B +
@@ -4528,14 +4533,13 @@ accelerated to ~12 min via PLINQ in the Task 7 run.
 
 ### F106. F87 Trichotomy Z₂³ Refinement at k=4 N=4 (Tier 1 derived, k-stability test of F103)
 
-After F105 confirmed F85's N-stability lift to the y_par sub-refinement at k=3
+After F105 confirmed that the y_par sub-refinement is N-stable at k=3
 (N=4 to N=5 counts identical), F106 anchors at k=4 N=4 to test the orthogonal
-axis: k-stability. F85 does not predict k-stability of the y_par sub-refinement;
-the Klein (0,0) enum balance shifts from 45/21 at k=3 to 780/300 at k=4, and the
+axis: k-stability. The Klein (0,0) enum balance shifts from 45/21 at k=3 to 780/300 at k=4, and the
 structural worry was that "mother soft is y_par=1-pure" would break.
 
 **Method:** 12744 classifications (4248 pairs × 3 dephase letters) at N=4 via
-F104's `PauliPairTrichotomy.Classify(IReadOnlyList<PauliTerm>, ...)`. SLOW_F106_BATCH
+F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …)`. SLOW_F106_BATCH
 tool (~2-3min PLINQ on 24 cores; actual run 3m 59s).
 
 **Observed outcome (mixed k-stability at k=4):**
@@ -4557,7 +4561,7 @@ The two purity statements (truly y_par=0-pure, mother soft y_par=1-pure) are
 genuine y_par-axis invariants that survive across k, and so does the off-diagonal
 B/C partition; the mixed-ratio statements (42:8 hard, 13:13 soft, Pattern B's
 asymmetry, which is its cell's enumeration) are anchored at (k, N): the diagonal hard split is pure at
-full support (N = k) and biased below it, the soft split its complement in the cell.
+full support (N = k) and biased below it at k = 3, 4 and 5, the soft split its complement in the cell.
 
 **Source:** [Proof](proofs/PROOF_F106_F87_Z2_CUBED_REFINEMENT_N4K4.md);
 `compute/RCPsiSquared.Core/Symmetry/F87Z2CubedRefinementN4K4.cs`
@@ -4607,8 +4611,8 @@ Tier1Derived).
 `compute/RCPsiSquared.Core/Symmetry/TrulyYParityZeroPurity.cs`;
 parents: PROOF_PI_FACTORS_AS_R_TIMES_D.md (the Z criterion at every body
 count, and Π_Y = Π_Z⁻¹) + PROOF_KLEIN_V4_DEPHASE_SWAPS_OPERATOR_SPACE.md (the transport to X)
-+ PROOF_F85_KBODY_GENERALIZATION.md (the criterion stated and verified at
-k = 2, 3, 4); gate [`f107_f110_route_gate.py`](../simulations/f107_f110_route_gate.py);
++ PROOF_F85_KBODY_GENERALIZATION.md (the criterion read off the residual);
+gate [`f107_f110_route_gate.py`](../simulations/f107_f110_route_gate.py);
 helpers: `TrulyYParityZeroPurity.TrulyCriterionHolds(term, dephase)`
 and `TrulyYParityZeroPurity.VerifyOnTerm(term, dephase)`.
 
@@ -4813,7 +4817,7 @@ equals y_par(dephase letter): Z/X-deph dominantly y_par=0, Y-deph dominantly
 y_par=1. At k = N = 4 the dominance is closed-form Tier1Derived via the
 sibling Claim F111 (HardCellPureDTemplate, 2026-05-25): every F87-hard pair in
 the diagonal cell contains at least one "pure-D template" (only D and I
-letters), and pure-D templates have y_par = y_par(D) by construction. At k = 3
+letters), and in that cell a pure-D template has an odd number of D's, so y_par = y_par(D). At k = 3
 the 42:8 dominance follows from the §6 counting rule (see Aspect C).
 
 **Aspect C (purity at full support, §6 closed-form counting rule and F111):** k=3 N=4 (F103): 42:8 biased; k=3
@@ -4868,7 +4872,7 @@ split into 36 Pure-Pure (all HARD) + 192 Pure-Mixed (all HARD) + 300 Mixed-Mixed
   to Z dephasing, the odd-Z diagonal flips under the complement at every bitstring). 8/8 per cell.
 - (b) Mixed single-term H is SOFT: Theorem 2 (one flip mask, a bipartite hopping graph). 24/24 per on-y_par sub-cell.
 - (c) Pair (Pure-D, Mixed) H is HARD: condition (ii) of Theorem 2. 192/192 per on-y_par sub-cell.
-- (d) Pair (Mixed, Mixed) H is SOFT: **CLOSED modulo M via PROOF_F103 §7.4
+- (d) Pair (Mixed, Mixed) H is SOFT: **CLOSED via PROOF_F103 §7.4
   (2026-05-30)**. At full support k = N a Mixed+Mixed pair has at most two flip
   generators, which always admit a linear φ and hence the chiral K, so the
   hopping graph is bipartite and the pair soft. Empirical: 300/300 per on-y_par sub-cell.
@@ -4884,8 +4888,8 @@ across 3 dephases, all matching the rule with zero exceptions.
 **Promotion record (2026-06-10):** the hard-direction converse behind subclaims (a)/(c)
 (non-bipartite ⟹ hard at every γ) closed as the windowed all-γ theorem with no residual
 (`WindowedConverseAllGammaClaim`, Tier1Derived: girth dichotomy + Pascal-Gram positivity F117), so
-F111 is Tier1Derived; subclaim (d) was already closed modulo M via PROOF_F103 §7.4 (see above).
-**Beyond k = N = 4:** at full support the rule holds at k = 5 too (2056 hard pairs, each with a pure-D
+F111 is Tier1Derived; subclaim (d) was already closed via PROOF_F103 §7.4 (see above).
+**Beyond k = N = 4:** at full support the rule holds at k = 5 too (2056 hard pairs of equal Y parity, each with a pure-D
 template, counted under Z dephasing), and a pure-D template makes the pair hard at every N (Theorem 2 of
 [the complement connection](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), condition (ii)); below
 full support hard Mixed+Mixed pairs appear, from each pair's window floor on exactly F115's valuation criterion.
@@ -5311,18 +5315,18 @@ all bit-exact.
    its window floor on and soft below it (the floor N* of the paragraph on signs below, exact by [F173](#f173);
    N ≥ 2k − 2 bounds it); equal
    valuations ⟹ soft. The two terms' y-parities need not agree (statement 3). On chains of N ≥ 2k − 2 sites this is the §7.5 non-bipartite criterion in one subtraction, and it matches the
-   actual spectral trichotomy on every k = 3, N = 4 pair (derived for any k via §7.7 + §7.5/§7.6).
-   Scope of the Tier-1-derived label: the criterion plus the genericity result (hard for all but
-   finitely many γ); the all-γ closure is `WindowedConverseAllGammaClaim` (Tier1Derived since
-   2026-06-10, no residual: girth dichotomy + Pascal-Gram positivity F117,
+   actual spectral trichotomy on every k = 3, N = 4 pair of equal Y parity (derived for any k and every γ > 0, by §7.7 and the
+   converse of §7.3). `WindowedConverseAllGammaClaim` proves the converse on the letters (Tier1Derived, no
+   residual: girth dichotomy + Pascal-Gram positivity F117,
    [the F87 windowed-converse proof](proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md)).
 
 2. *Obstruction-size law (two-layered).* The minimal odd 𝔽₂-relation among the shifts (the hardness
-   obstruction) has maximal size over hard pairs = min(2W − 1, 2k − 3 − 2d), where d = deg(g_rest) is the
+   obstruction) has maximal size over hard pairs = min(2W − 1, 2k − 3 − 2d) for k ≥ 3 and W ≥ 2 (below, no Mixed
+   pair is hard), where d = deg(g_rest) is the
    degree of the shared non-(1 + x) part of g = gcd(p₁, p₂). The window leg 2W − 1 (at most 2W masks, an
    odd subset ≤ 2W − 1); the body leg 2k − 3 − 2d ((1 + x) | p forces the gcd-quotients to degree
    ≤ k − 2 − d, popcount ≤ k − 1 − d). On chains of N ≥ 2k − 2 sites only (1 + x) governs hard/soft (the unique hardness prime, §7.9);
-   the other shared factors shrink the obstruction by 2 per degree. The d = 0 face is 2k − 3; k = 3 gives
+   the other shared factors lower that maximum by 2 per degree. The d = 0 face is 2k − 3; k = 3 gives
    3, the always-triangle case.
 
 3. *Closed-form hard count.* The even-popcount nonzero k-bit masks split by valuation into classes of
@@ -5331,7 +5335,7 @@ all bit-exact.
    #hard mask-pairs = e₂(2^0, …, 2^{k-2}) = (4^{k-1} − 3·2^{k-1} + 2)/3 = OEIS A203241. Dressed by the
    2^{2k-3} Klein / y-parity factor this is the hard count of the y-parity-homogeneous pairs (448, 8960,
    158720 at k = 4, 5, 6) among distinct y-parity-homogeneous Mixed string pairs on such chains
-   (at k = 4, N = 6 the diagonal cell's 676 hard pairs are these 448 and the 228 with a pure-Z template). The
+   (at k = 4, N = 6 the diagonal cell's 676 hard pairs of equal Y parity are these 448 and the 228 with a pure-Z template). The
    criterion needs no y-parity condition, by Theorem 2 of
    [the complement connection](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md): every Mixed string of
    the cell has an odd number of Y/Z letters, so X⊗N·H·X⊗N = −H and H_x̄ȳ = −H_xy on every entry;
@@ -5344,11 +5348,11 @@ all bit-exact.
    hard string pairs 32, 896, 17920).
    The count is itself layered by the shared-factor degree d of §7.9: #hard with deg(g_rest) = d is
    B(k) = (4^k − 12k + 8)/18 at d = 0 and 2^{d-1}·B(k − d) for d ≥ 1. The size-3 (triangle) sub-class closes,
-   5·2^{k-1} − (3k² + k)/2 − 3 at N = 2k; the exact per-size middle counts stay window-dependent.
+   5·2^{k-1} − (3k² + k)/2 − 3 on chains of N ≥ 2k − 2 sites; the exact per-size middle counts stay window-dependent.
 
 4. *Coding-theory home.* The obstruction = the minimum ODD weight of the two-generator quasi-cyclic
    (terminated rate-1/2 convolutional) code generated by (a, b) = (p₂/g, p₁/g), g = gcd. The code's free
-   distance (any parity) is a constant 4; the palindrome reads the parity-restricted odd floor 2k − 3.
+   distance (any parity) is 4 along the extremal family from k = 4 on; the palindrome reads the parity-restricted odd floor 2k − 3.
    The minimum-odd-weight invariant is non-standard (coding theory optimizes free distance), so this is
    the correct vocabulary and home, not an imported theorem: the size law and the count are elementary
    (1 + x)-valuation facts. The one genuine coding-theory effect is cancellation (a sparse multiple a·s
@@ -5372,10 +5376,10 @@ classes, are the dyadic-balance strata of the X/Y pattern, not bookkeeping. The 
 into the toolkit as C# `BitADyadicGrade` (`compute/RCPsiSquared.Core/Symmetry/`, with `Moment` / `Grade`
 / `BitA`), tested against the GF(2)[x] valuation and the classes c_v.
 
-**Verified:** the valuation criterion vs the actual spectral verdict (k = 3, N = 4, every pair); the
-size law across a (k, N) grid through k = 6; the class sizes, count, d = 3 form, and
-free-distance-4-vs-odd-weight-2k−3 through k = 10, with the dressed totals matched against the C# scan
-at k = 4, 5, 6; the quasi-cyclic dictionary bit-exact k = 4, 5, 6.
+**Verified:** the valuation criterion vs the actual spectral verdict (k = 3, N = 4, every pair of equal Y parity); the
+size law across a (k, N) grid through k = 6; the class sizes and the count through k = 10, the d = 3 form
+through k = 7, the free distance 4 against the odd weight 2k − 3 for k = 4 … 8, with the dressed totals matched
+against the C# scan at k = 4, 5, 6; the quasi-cyclic dictionary bit-exact k = 4, 5, 6.
 
 **Signs and the window floor.** The bipartite reading is the all-negative case of [F173](#f173): where every flip
 set carries one string, each edge's ratio is the sign (−1)^(#Y + #Z) of its string and the palindrome is the
@@ -5390,7 +5394,7 @@ the window floor (IXZX + XIZX: N* = 6), which N ≥ 2k − 2 bounds for every pa
 `HardCountBaseB` (B(k)) / `HardCountByGRestDegree` (2^(d-1)·B(k−d) for d ≥ 1) / `TriangleHardMaskCount` /
 `MaxObstructionSizeForGRestDegree` (2k−3−2d) + `GRestDegree` / `EvenPopcountMasks`, ported 2026-06-08) +
 `WindowedObstructionScanTests` and `WindowedHardnessCountClosedFormTests`; scouts
-`simulations/f87_obstruction_derivation.py`, `f87_coding_theory_scout.py`,
+`simulations/f87_obstruction_derivation.py`, `simulations/f87_coding_theory_scout.py`, and in `simulations/mirror/`
 `f87_hardcount_closedform.py`, `f87_beyond_x1_scout.py`, `f87_size_second_layer.py`. The hard verdict,
 which takes no N and holds from the pair's window floor on, is wired into `PalindromeSoftCertifier.Decide`
 (`CertifyHardByDiagonalCellValuation`), gated against the spectral authority on the y-parity-homogeneous diagonal-cell
@@ -5434,24 +5438,24 @@ every window offset (cross-template cancellation inside one window; per-term it 
 which is why the per-term certifier search could never see it); window additivity gives
 every N ≥ 3. **Exclusion side (derived):** the identity-column functional forces
 [H, ⊗g_l] = 0 with per-window equations whose only uniform or period-2 solution is g = 0
-(the committed optimization floors are now theorems; this is the commuting G, not the
+(this is the commuting G, not the
 uniform chiral above), period 3 is impossible for N ≥ 5,
 and the discrete Klein candidates P1/P4/M2/M sit off the locus (values +1, −1, −1, −1/2).
 The identity column is also sufficient for the palindrome (not for the per-site two-sided W):
 ⊗g_l is an invertible element of [F158](#f158)'s kernel of L + 2σ, so it carries the palindrome
 by itself; it colours the chain by letters from span{X, Y}, the plane Z-dephasing lights
 ([the palindrome as a colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)).
-**Rigidity:** zero continuous moduli; the invertible solution set at N=5 is exhaustively
-4 cyclic shifts × an explicit order-32 sign group, all golden. The ceiling arc closes
-6 → 4 → 2 → **0**: no case in the k=3 windowed soft family needs a non-local mirror.
+**Rigidity:** zero continuous moduli (Jacobian, N = 5, 6); within the closed-form family the solutions
+are exactly 4 cyclic shifts × 32 sign choices. The ceiling arc closes
+6 → 4 → 2 → **0**: none of its six named cases needs a non-local mirror; IXI + ZYZ, outside them,
+does at every N ≥ 3 (proof §6).
 **Rings:** a^⊗N stays chiral at every N, and the Z pattern closes around the ring exactly at
 4 | N, so the router exists there; for 4 ∤ N and c ≠ 0 the alternation cannot close
 along the ring's parity cycles and no per-site class-swapping router exists.
 
 **Verified:** {W,A} = 0 and the window lemma EXACT over ℤ[φ]+iℤ[φ] at N = 3..6 (both
-siblings); end-to-end vs the framework Lindbladian at N = 5, 6, γ ∈ {0.3, 0.7, 1.0} and
-site-dependent rates (rel ~2e-16); independently re-implemented five ways (through N = 9
-sampled) in the 2026-06-10 adversarial audit.
+siblings); end-to-end vs the framework Lindbladian at N = 5 (γ = 0.3, 1.0 and site-dependent
+rates) and N = 6 (γ = 0.7), relative residual ~2e-15.
 
 **The metallic family (2026-06-11):** the golden point is the c = 1 member of a
 one-real-parameter line. For weighted templates t₁·XZX + t₂·XZY + t₃·YZX on the open chain the line
@@ -5464,7 +5468,7 @@ most two sites always holds a product of circle letters αX + βY (a root of
 t₁t₃r² + (t₃² − t₁² − t₂²)r − t₁t₃, discriminant a sum of squares), and a chain of three holds
 anything only where **det K₃ = −t₁²(t₂ − t₃)²(t₁² + (t₂ + t₃)²)²** vanishes ([proof §8, the soft
 set](proofs/PROOF_CEILING_GOLDEN_ROUTER.md#the-soft-set-exactly); integer witness (3, 4, 5), soft at N = 3, 4, hard at N = 5, 6). The first firing rung off
-the union is read at (1,2,1): m\* = 11 with p₁₁ = 1730150400·γ³ exact. On the line, with c = t₁/t₂, the same
+the union is read at (1,2,1), N = 5: m\* = 11 with p₁₁ = 1730150400·γ³ exact. On the line, with c = t₁/t₂, the same
 [a, a, b, b] router works with a = (r, 1), b = (1, −r), **r(c) = (c + √(c²+4))/2 the
 metallic mean** (golden c=1, silver c=2, bronze c=3; r(−c) = 1/r(c) so c=−1 is 1/φ;
 c=0 is the 45° diagonal), q_l² = −(1+r²)·I. **Derived for ALL real c** by degree bound
@@ -5486,12 +5490,13 @@ self-validating anchor); [experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md](../
 (the 6 → 4 → 2 → 0 arc). C# integration landed 2026-06-10: the window-summed Stufe B′
 strategy `RoutingWindowSummed` (golden candidates) in `PalindromeSoftCertifier` /
 `KBodyPalindromeRouting`, both Z-middle cases now Certified, and
-`PalindromeSoftCertifierClaim` asserts the structural ceiling closed at zero.
+`PalindromeSoftCertifierClaim` recomputes that neither is left.
 **Typed (2026-06-22):** the result is its own standalone Tier1Derived Claim
 `GoldenRouterClaim` (`compute/RCPsiSquared.Diagnostics/F87/GoldenRouterClaim.cs`,
 `inspect --claim GoldenRouterClaim`), with a live from-below self-check battery; typed
-parents `F1PalindromeIdentity` (the palindrome form W realizes locally) and
-`WindowedConverseThresholdClaim` (the chiral spine). The c = 0 "8 moduli" is held below
+parents `F1PalindromeIdentity` (the palindrome form W realizes locally),
+`WindowedConverseThresholdClaim` (the chiral spine) and `PalindromeTwoEndCountClaim`
+(F158, the weighted template's soft set). The c = 0 "8 moduli" is held below
 the Tier 1 line as a finite-difference Jacobian count at N = 5 only, not analytic.
 
 ---
@@ -5513,7 +5518,8 @@ Since at least one class is positive, p_{m\*}(γ) > 0 for every γ > 0: **hard a
 γ is hard at all γ**, the windowed converse with no residual (this resolved R-sign, the
 last residual, on 2026-06-10; the same day's girth dichotomy had retired R-deg). The chain uses the
 diagonal cell only through F = X^⊗N reversing H and every Z_l, so it holds for any H with such a lit
-chiral ([converse §7](proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md#7-any-lit-chiral-serves)). The d = 1
+chiral, and a Hermitian H with one pairs its spectrum exactly when its basis-state graph is bipartite, at any
+strictly positive site rates ([converse §7](proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md#7-any-lit-chiral-serves)). The d = 1
 face is the girth-dichotomy sum of squares P_{2ℓ+1,1} = (2ℓ+1)·C(2ℓ,ℓ)·Σ_l t_ℓ²; the ℓ = 1
 face of that is F87's P_{3,1} = 6·4^N·Σ_l c_l², and that m = 3 face is **cell-free** (the
 companion coefficients of p₃ vanish for every Hermitian H, no diagonal-cell premise:
@@ -5523,7 +5529,7 @@ the PTF Π-break Z-row made theorem-grade).
 
 **Proof chain (all steps exact):** cyclic decomposition P_{m,d} = (m/d)·Σ_{a} Tr(QA^{a₁}···QA^{a_d});
 leg factorization (A_L, A_R commute, supertrace splits bra × ket); Hermitian conjugacy
-(ket leg = conj of bra leg at the same indices, the transpose-trick sibling of F113 Lemma C);
+(ket leg = conj of bra leg at the same indices);
 leg parity (F-chirality: only odd totals) + leg girth (totals ≥ ℓ); Vandermonde assembly
 (C(α_i+β_i, β_i) = Σ_{k_i} C(α_i,k_i)C(β_i,k_i) per slot, prefactor (−i)^u(+i)^u = +1); slice inversion
 (U at |k| = u **is** T, so a vanished Gram block kills every total-u moment); cascade
@@ -5531,11 +5537,12 @@ induction (p_m ≡ 0 below m\* ⟹ all lower-total moments vanish ⟹ no cross t
 
 **Selection rule (corollary):** classes fire at m\* only for d ≡ m\* − 2 (mod 4) and
 d ≤ m\* − 2ℓ. For deg = m\* − 2ℓ ∈ {1, 3} that is a single class: **monomiality is derived**
-at the first two ladder rungs. From deg = 5 two classes may coexist (positivity carries
-alone); the γ⁵ witness IIXY+ZXZY happens to be single because its t₅ = 0 too.
+at the first two ladder rungs. From deg = 5 on two classes can stand side by side (at m\* = 17,
+49268978601689088·γ³ + 2040888057271418880·γ⁷ for XXZZIZ+YZIIYI at N = 11, two odd relations at once;
+[`simulations/f87_which_relation_first.py`](../simulations/f87_which_relation_first.py)), and positivity carries alone.
 
-**Verified (exact, zero diff):** d = 1 (IXXZ+XIXZ, 573440 = 7·C(6,3)·Σt₃²), d = 3
-(K3 2064384, flux 589824, multi-Z 61440), d = 5 (IIXY+ZXZY, 86507520), the cascade's
+**Verified (exact, zero diff):** d = 1 (IXXZ+XIXZ at N = 5, 573440 = 7·C(6,3)·Σt₃²), d = 3
+(at N = 4 K3 2064384, flux 589824, multi-Z 61440), d = 5 (IIXY+ZXZY at N = 5, 86507520), the cascade's
 forced zeros, the slice inversion, and the selection rule on all five representatives.
 
 **Beside it.** That the first odd power sum is not negative is the first odd order of [F174](#f174), which holds at
@@ -5711,15 +5718,16 @@ k = 2 leaves p₃ = 0); from k = 3 on a weight-3 Z-string makes m\* = 5 and the 
 k = 3 its absence makes the bound tight. From k = 4 on, without a weight-3 Z-string, it is OPEN; k = ℓ suffices where
 F H F = −H (the F87 converse's setting, which makes k odd) and is not needed (the flight's own H_p = X₀+X₀Z₁+0.7X₁X₂ has ℓ = 0
 and k = 2). Census: [`f120_tightness_census.py`](../simulations/mirror/f120_tightness_census.py).
-(b) The "hard at every γ > 0" clause is certified by p_{m\*} positive at every γ > 0, not by
+(b) Hard at one γ > 0 is hard at every γ > 0, for every H: neither end of F158's count depends on the rate. Read off
+the moments alone, the clause is certified by p_{m\*} positive at every γ > 0, not by
 the bound: a positive monomial gives it, and so do the two non-negative terms of p₅ at k = 2, while on the first witness
 the bound's own moment p₇ = 35840γ − 322560γ³ + 161280γ⁵ changes sign between γ = 0.25 and 0.4. (c) k is not f87's ℓ, which is 1 for a nonzero diagonal else the
 shortest odd cycle; the dichotomy m\* = 2ℓ+1 is proven where F H F = −H and under its own condition t_ℓ ≠ 0
 (outside that setting it can fail: XXZ+IXZ+XIY+XYX+IXI at N = 3 has ℓ = 3 with t₃ ≠ 0, yet k = 2 and m\* = 5). And the rung a SLOPE
 fires at can be later than k, since the slope reads Σ_l Δγ_l t_j(l) and that can cancel.
 Honestly
-one-sided: silence is not softness (IIXY+ZXZY is silent at every rung, hard at m\* = 11
-through deg-5). One order up the curvature is exactly affine in the generator and reads
+one-sided: silence is not softness (IIXY+ZXZY is silent at every rung, hard at m\* = 11,
+N = 5, through deg-5). One order up the curvature is exactly affine in the generator and reads
 X/Y-flavored parasites linearly against the commutator probes [Z_l, H_p^j], while
 Z-flavored parasites are exactly invisible: **F113's balance channel and the pump
 curvature never read the same parasite**, though they do NOT between them cover the

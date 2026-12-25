@@ -6,9 +6,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <summary>F103 (Tier1Derived): Z₂³ refinement of the F87 trichotomy anchored at
 /// N=4, k=3 (294 Pauli pairs). First concrete derived class of
 /// <see cref="F87Z2CubedRefinementBase"/>; sibling: <c>F87Z2CubedRefinementN5K3</c>
-/// (F105, planned).
+/// (F105).
 ///
-/// <para>Empirical anchor: 294 Z₂³-homogeneous + Y-parity-homogeneous k_body=3
+/// <para>Empirical anchor: 294 Z₂³-homogeneous + Y-parity-homogeneous k=3
 /// Pauli pairs at N=4, classified under each of Z, X, Y single-letter dephasing
 /// via the Python framework's <c>classify_pauli_pair</c> (and re-verified in C#
 /// by F104), bucketed by (Klein × dephase letter × y_par × trichotomy class).
@@ -90,9 +90,9 @@ public sealed class F87Z2CubedRefinementN4K3 : F87Z2CubedRefinementBase
             foreach (var child in base.ExtraChildren)
                 yield return child;
             yield return new InspectableNode("Scope (closed and out-of-scope items)",
-                summary: "Closed by F104 (C# k_body=3 classifier lift verified bit-exact). " +
-                         "Out of scope: N>4 or k>3 generalization (F105+ series), closed-form " +
-                         "derivation of 42:8, hardware confirmation of k>=3 F87.");
+                summary: "Closed by F104 (C# k=3 classifier lift verified bit-exact). " +
+                         "Out of scope: N>4 or k>3 generalization (F105+ series), " +
+                         "hardware confirmation of k>=3 F87. The 42:8 is derived by counting (F103 §6).");
         }
     }
 }

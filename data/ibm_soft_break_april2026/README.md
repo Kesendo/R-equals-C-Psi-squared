@@ -98,8 +98,8 @@ two-qubit Pauli expectations:
 
 `truly` and `soft` differ most in ⟨X₀Z₂⟩, ⟨Y₀Z₂⟩ and ⟨Z₀X₂⟩. `hard` separates from both
 in ⟨X₀X₂⟩ and ⟨Y₀Y₂⟩. Statistical error per Pauli expectation at 4096 shots
-is ≈ 0.015. On ⟨X₀Z₂⟩, hard's +0.205 stands at 13σ and soft's −0.711 at
-47σ.
+is at most 1/√4096 ≈ 0.016. On ⟨X₀Z₂⟩, hard's +0.205 stands at 13σ and soft's −0.711 at
+45σ.
 
 ## Reading
 
@@ -147,7 +147,7 @@ The run-time on Marrakesh queue + execution: ~3 minutes total.
 
 - [V_EFFECT_FINE_STRUCTURE](../../experiments/mirror/V_EFFECT_FINE_STRUCTURE.md): the 3/19/14 split from which the three Hamiltonians are drawn.
 - [ON_THE_SOFT_BREAK](../../reflections/ON_THE_SOFT_BREAK.md): the super-operator framing.
-- [PROOF_ZERO_IMMUNITY](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): analytical anchor for the (w=0, w=N) extreme-sector immunity that grounds the framework's strict test.
+- [PROOF_ZERO_IMMUNITY](../../docs/proofs/PROOF_ZERO_IMMUNITY.md): at XY-weight 0 and at N the diagonal blocks of M vanish for every two-body Hamiltonian, so a break shows elsewhere.
 - [framework/](../../simulations/framework/): the lean cockpit package; primitives used to build the Hamiltonians and predict observables.
 - [soft_break_eigenvector_test.py](../../simulations/soft_break_eigenvector_test.py): super-operator-level verification (eigenvector pairing).
 - [soft_break_aer_test.py](../../simulations/soft_break_aer_test.py): Aer with Marrakesh-like noise.

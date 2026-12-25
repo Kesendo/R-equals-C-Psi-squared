@@ -53,7 +53,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (always at k ≤ 2; PROOF_MOMENT_TOWER_PUMP_CHANNEL §4). k is not in general the girth ℓ, and the rung a
 /// slope fires at can be later than k. Silence of the deg-1
 /// tower is NOT softness: the 4-body witness IIXY+ZXZY has t_j(l) = 0 for every j and every
-/// site, yet is hard at m* = 11 through its deg-5 class.</para>
+/// site, yet at N = 5 it is hard at m* = 11 through its deg-5 class.</para>
 ///
 /// <para><b>Layer note (GirthLadder):</b> the C# girth-ladder primitive
 /// (<c>compute/RCPsiSquared.Diagnostics/F87/GirthLadder.cs</c>) computes the same per-site
@@ -164,7 +164,7 @@ public sealed class MomentTowerPumpChannelClaim : Claim
     public string RungCertificate =>
         "The tower's first nonzero rung k bounds the hardness moment, m* ≤ 2k+1, tight exactly when " +
         "the deg-1 class fires at m* (always at k ≤ 2). Silence of the deg-1 tower is " +
-        "NOT softness: witness IIXY+ZXZY has t_j ≡ 0 at every rung and site yet is hard at " +
+        "NOT softness: witness IIXY+ZXZY has t_j ≡ 0 at every rung and site, yet at N = 5 it is hard at " +
         "m* = 11 through its deg-5 class.";
 
     // ============================================================

@@ -1153,7 +1153,7 @@ public static class InspectCommand
             "(typed: SidewaysSpinLadderClaim)",
             c => new SidewaysSpinLadderWitness(c.Parser.HasFlag("N") ? c.N : 5),
             RequiresN: false, HonorsOptionalN: true),
-        new("router", "F116 golden/metallic router, ceiling closed live",
+        new("router", "F116 golden/metallic router, the Z-middle ceiling pair certified live",
             c => BuildRouterRoot(c.Parser), RequiresN: false),
         new("arcs", "the open-arcs ledger: started, not finished, not forgotten",
             _ => OpenArcsInspectableNode.Build(), RequiresN: false),
@@ -1181,7 +1181,7 @@ public static class InspectCommand
             "P_{m,1} = m·Tr(Q·A^{m−1}) = the girth moments, at every rung (typed: ThreeLadderHingeClaim)",
             c => new LadderHingeWitness(c.Parser.HasFlag("N") ? c.N : 3),
             RequiresN: false, HonorsOptionalN: true),
-        new("pascalgram", "F117 Pascal-Gram positivity, live: for a non-bipartite windowed pair every #Q class " +
+        new("pascalgram", "F117 Pascal-Gram positivity, live: for a non-bipartite windowed pair of the diagonal cell every #Q class " +
             "at m* is the equal-leg-total sum of squares P_{m*,d} = (m*/d)·Σ_l Σ_k |U|² ≥ 0, so p_{m*}(γ) > 0 " +
             "for every γ>0 (hard at one γ ⟹ hard at all γ). Recomputes the five canonical branch cases " +
             "(d=1/3/5) live from H and reproduces the exact CRT coefficients (typed: WindowedConverseAllGammaClaim)",

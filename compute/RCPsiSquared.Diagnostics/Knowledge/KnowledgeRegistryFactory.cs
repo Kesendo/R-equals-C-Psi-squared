@@ -163,9 +163,8 @@ public static class KnowledgeRegistryFactory
             // two X/Y window-masks have different (1+x)-adic valuations, one integer test on chains of N >= 2k-2 sites,
             // with a derived obstruction size law min(2W-1, 2k-3). Wraps the WindowedObstructionScan
             // helper; single typed parent F87DiagonalCellBipartiteWitnessSet (F115 is the child mask
-            // reading of that §7 diagonal-K criterion). Tier1Derived (verdict rests on the §7.5/§7.6
-            // converse, derived modulo standard PT, promoted 2026-06-08; per §7.10 only the (1+x)-valuation reaches the spectrum on chains of N >= 2k-2 sites). Wired
-            // 2026-06-05.
+            // reading of that §7 diagonal-K criterion). Tier1Derived (verdict rests on the §7.3
+            // converse, at any strictly positive rates; promoted 2026-06-08). Wired 2026-06-05.
             .RegisterWindowedHardnessClaim()
             // F87 windowed-converse threshold (Phase B two-reflection spine, 2026-06-09): the
             // Tier1Derived proven core (𝓕=F⊗F, R=I⊗F ⟹ all-odd #A_L/#A_R/#Q parity ⟹ #A≥2ℓ threshold +
@@ -186,9 +185,9 @@ public static class KnowledgeRegistryFactory
             // the single-site fields) and certifies "soft" if one applies; it never claims hard. The Claim
             // asserts ONLY the settled facts: soundness (each soundness-battery case, XX+XZ among them, soft
             // with a non-bipartite basis-state graph and certified by the routing, is Certified by
-            // PalindromeSoftCertifier AND not Hard by the spectral authority PauliPairTrichotomy) and the k=3
-            // windowed structural ceiling closed at zero (its last members, the Z-middle pair XZX+XZY+YZX and
-            // YZY+XZY+YZX, certified by the window-summed routing, F116). Typed parents:
+            // PalindromeSoftCertifier AND not Hard by the spectral authority PauliPairTrichotomy) and that the
+            // last two of the six named ceiling cases, the Z-middle pair XZX+XZY+YZX and YZY+XZY+YZX, are
+            // certified by the window-summed routing (F116). Typed parents:
             // F87DiagonalCellBipartiteWitnessSet (the §7 diagonal-K criterion the linear strategy scales,
             // Tier1Derived) + F87TrichotomyClassification (the spectral authority, Tier1Derived).
             // Tier1Candidate (5 ≥ 4 and 5 ≥ 4 inheritance). Wired 2026-06-05.
@@ -719,7 +718,7 @@ public static class KnowledgeRegistryFactory
             // YParity-axis F105: Z₂³ refinement of F87 trichotomy at N=5 k=3.
             // Second concrete derived class of F87Z2CubedRefinementBase; PolarityCubeMap's
             // YParityClaims grows from 2 to 3. Frozen counts captured via SLOW_F105_BATCH
-            // tool run; F85-predicted to match F103 bit-exactly (N-stability).
+            // tool run; they match F103's bit-exactly (N-stability).
             .RegisterF87Z2CubedRefinementN5K3()
             // YParity-axis F106: Z₂³ refinement of F87 trichotomy at N=4 k=4.
             // Third concrete derived class of F87Z2CubedRefinementBase; PolarityCubeMap's
@@ -749,7 +748,7 @@ public static class KnowledgeRegistryFactory
             // dephase letter D and identity I). Implies F110 Aspect B 228:0 Y-
             // inversion as immediate corollary. Tier1Derived (promoted 2026-06-10 via
             // WindowedConverseAllGammaClaim, Pascal-Gram positivity; Mixed+Mixed = soft
-            // closed modulo M via PROOF_F103 §7.4). PolarityCubeMap's YParityClaims
+            // closed via PROOF_F103 §7.4). PolarityCubeMap's YParityClaims
             // grows from 7 to 8.
             .RegisterHardCellPureDTemplate()
             // BitA-axis F108 Part 2: H of Π²_X-even bilinears + X-dephasing admits exact
@@ -957,7 +956,7 @@ public static class KnowledgeRegistryFactory
             // first" inverse gap: the live witness GoldenRouterWitness + the helper KBodyPalindromeRouting
             // already existed; only the tiered Claim wrapper was missing). An invertible period-4 per-site
             // product W = ⊗_l q_{l mod 4} ([a,a,b,b] on the golden locus, q²=−(2+φ)I) palindromizes the
-            // Z-middle sliding-window ceiling: W L W⁻¹ = −L − 2σ at every N≥3 for arbitrary site γ; the
+            // Z-middle sliding-window ceiling: W L W⁻¹ = −L − 2σ on the open chain at every N≥3 for arbitrary site γ; the
             // ceiling cases are continuous-periodic-LOCAL, not non-local. Generalises to the metallic
             // family r(c)=(c+√(c²+4))/2 (polynomial identity in r); exclusion is deductive from K₁,K₂.
             // The c=0 "8 moduli" is held soft (finite-difference Jacobian, N=5 only). Two Tier1Derived

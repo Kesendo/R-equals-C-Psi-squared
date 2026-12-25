@@ -12,9 +12,9 @@ namespace RCPsiSquared.Core.Knowledge;
 /// (e.g. the Lindbladian) from primitives and computes the witness from scratch, or (b)
 /// reads a pinned table populated from a different code path (e.g. hardware confirmation,
 /// historical log) and compares against the live property.
-/// <see cref="F1.PalindromeResidualScalingClaim"/> implements (a) for the Main class on
-/// chain at N ≤ 5: c_H is anchored from a real Liouvillian build at N=2, and ‖M(N)‖² is
-/// independently measured against the closed-form prediction c_H · F(N).</para></summary>
+/// <see cref="F1.PalindromeResidualScalingClaim"/> implements (a) on the chain at N ≤ 5:
+/// ‖M(N)‖² is measured on a Liouvillian built at that N and held against the closed-form
+/// prediction c_H · F(N).</para></summary>
 public interface IDriftCheckable
 {
     DriftReport Verify();

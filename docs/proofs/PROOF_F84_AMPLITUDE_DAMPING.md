@@ -12,11 +12,11 @@
 
 F82 closed the F81 correction for T1 amplitude damping at zero temperature (pure σ⁻ cooling, no thermal heating). On a real qubit running in a finite-temperature bath, the noise process is amplitude damping in both directions: σ⁻ cooling at one rate and σ⁺ heating at another, with the rates set by the bath occupation. The natural question after F82 is what happens to the F81-violation closed form when both directions are turned on.
 
-The answer is the cleanest possible generalization. The correction term in F81's identity remains the antisymmetric part of the amplitude-damping dissipator. The closed form scales with the NET cooling rate per site: cooling rate minus heating rate, squared and summed. At zero temperature (heating = 0) it recovers F82 exactly. At detailed balance (cooling = heating) the correction vanishes entirely; the F81 identity holds exactly even in the presence of amplitude damping, because the cooling and heating contributions cancel in the antisymmetric piece. Between the two limits, the correction interpolates smoothly with the net rate.
+The answer is the cleanest possible generalization. The correction term in F81's identity remains the antisymmetric part of the amplitude-damping dissipator. The closed form scales with the NET cooling rate per site: cooling rate minus heating rate, squared and summed. At zero temperature (heating = 0) it recovers F82 exactly. At equal rates (cooling = heating) the correction vanishes entirely; the F81 identity holds exactly even in the presence of amplitude damping, because the cooling and heating contributions cancel in the antisymmetric piece. Between the two limits, the correction interpolates smoothly with the net rate.
 
-A second observation falls out for free. Pure Pauli-channel dissipators (Z, X, Y dephasing on a single Pauli letter) are Π²-symmetric in the Pauli basis and contribute zero to f81_violation. Π²-antisymmetric content needs a jump whose Pauli parts mix bit_b parity: σ⁻ (cooling) and σ⁺ (heating) pair X with Y, register one by one and cancel at equal rates. So within the amplitude-damping and Pauli channels, F81 violations point to net cooling and never to phase-only or bit-flip-only noise along a Pauli axis; which other jumps register, [the F82 proof's section on other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators) reads off the jump.
+A second observation falls out for free. Pure Pauli-channel dissipators (Z, X, Y dephasing on a single Pauli letter) are Π²-symmetric in the Pauli basis and contribute zero to f81_violation. Π²-antisymmetric content needs a jump whose Pauli parts mix bit_b parity: σ⁻ (cooling) and σ⁺ (heating) pair X with Y, register one by one and cancel at equal rates. So within the amplitude-damping and Pauli channels, F81 violations point to unequal cooling and heating and never to phase-only or bit-flip-only noise along a Pauli axis; which other jumps register, [the F82 proof's section on other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators) reads off the jump.
 
-The diagnostic upshot extends F82 to realistic thermal hardware. A measured `f81_violation` reads off the magnitude of the net population-pumping rate, not just the cooling rate. At detailed balance the diagnostic reports zero even though both cooling and heating are present; this is the right answer because both contribute equally and cancel in the antisymmetric piece. For hardware at very low effective temperature (T₁ ≫ T₁_pump), F82's closed form is recovered. The full F84 generalization is what you need when the system is not zero-temperature, and the structural reading is the same: F81-violation isolates the energy-flow-asymmetric noise content.
+The diagnostic upshot extends F82 to realistic thermal hardware. A measured `f81_violation` reads off the magnitude of the net population-pumping rate, not just the cooling rate. At equal rates the diagnostic reports zero even though both cooling and heating are present; this is the right answer because both contribute equally and cancel in the antisymmetric piece. For hardware whose heating is negligible (γ_↑ ≪ γ_↓), F82's closed form is recovered. The full F84 generalization is what you need when the system is not zero-temperature, and the structural reading is the same: F81-violation isolates the energy-flow-asymmetric noise content.
 
 **Statement (Theorem F84):** For any 2-bilinear Hamiltonian H = H_even + H_odd under Z-dephasing plus thermal amplitude damping with per-site cooling rate γ_↓_l and heating rate γ_↑_l:
 
@@ -84,7 +84,7 @@ where σ⁻ = (X+iY)/2 (lowering, framework convention) and σ⁺ = (σ⁻)†. 
                    = γ · [(I−Z)/2 − (I+Z)/2]
                    = −γ · Z.
 
-(Using σ⁺σ⁻ = (I−Z)/2 and σ⁻σ⁺ = (I+Z)/2 in the framework's lowering convention.) The X, Y, Z rows mirror PROOF_F82 Step 3 with sign convention reversed from cooling. The single-site D[σ⁺] Pauli-basis matrix has only one Π²-anti-symmetric entry: (Z, I) = −γ_↑_l (opposite sign to cooling).
+(Using σ⁺σ⁻ = (I−Z)/2 and σ⁻σ⁺ = (I+Z)/2 in the framework's lowering convention.) X, Y and Z decay as they do under cooling (PROOF_F82 Step 3). The single-site D[σ⁺] Pauli-basis matrix has only one Π²-anti-symmetric entry: (Z, I) = −γ_↑_l (opposite sign to cooling).
 
 Combining cooling + heating at site l:
 
@@ -108,12 +108,12 @@ Taking the square root:
 
 ### Step 3: F84 identity
 
-The full Lindbladian under H + Z-dephasing + amplitude damping decomposes as L = L_H + L_Z + L_{AmplDamp}. The Π²-conjugation analysis from PROOF_F82 Step 4 generalizes:
+The full Lindbladian under H + Z-dephasing + amplitude damping decomposes as L = L_H + L_Z + L_{AmplDamp}. The Π²-conjugation analysis from PROOF_F82 Step 1 generalizes:
 
   - L_Z (Z-dephasing) commutes with Π² (Pauli-Channel Cancellation Lemma applied to D_{Z}). Π²·L_Z·Π⁻² = L_Z, no contribution to D_odd.
   - L_{AmplDamp} = γ_↓ · L_{σ⁻} + γ_↑ · L_{σ⁺}. Both σ⁻ and σ⁺ contribute Π²-anti-symmetric parts; their combined D_odd has the (Z, I) site-l entry of value Δγ_l = γ_↓_l − γ_↑_l (Step 1).
 
-Substituting into the palindrome equation as in PROOF_F82 Step 5:
+Substituting into the palindrome equation as in PROOF_F82 Step 2:
 
     Π² · L · Π⁻² = L − 2 · L_{H_odd} − 2 · D_{AmplDamp, odd}.
 
@@ -136,7 +136,7 @@ The f81_violation primitive (in `pi_decompose_M`) computes ‖M_anti − L_{H_od
 | Regime | γ_↓ vs γ_↑ | f81_violation |
 |--------|------------|---------------|
 | Vacuum bath (T = 0) | γ_↑ = 0 | full F82: √(Σγ²_↓)·2^(N−1) |
-| Detailed balance (T → ∞) | γ_↓ = γ_↑ | 0 (no signature) |
+| Equal rates (no photon bath with γ_0 > 0 has them) | γ_↓ = γ_↑ | 0 (no signature) |
 | Finite temperature | γ_↓ > γ_↑ > 0 | proportional to vacuum-fluctuation contribution |
 
 For a thermal photon bath at frequency ω and temperature T:
@@ -147,7 +147,7 @@ For a thermal photon bath at frequency ω and temperature T:
 
 So at any temperature, f81_violation = γ_0·√N·2^(N−1) (uniform vacuum γ_0). The temperature only adds *symmetric* contributions (γ_↑ = γ_↓ component) which cancel under the F81 anti-symmetric projection. **f81_violation directly measures the vacuum (spontaneous emission) component of amplitude damping**, independent of temperature.
 
-This is the deep thermodynamic content of F84: among the amplitude-damping and Pauli channels, only the *vacuum fluctuation* component (which exists even at T=0) reaches M_anti. Thermal photons (which couple γ_↓ and γ_↑ symmetrically) do not contribute. The Π²-anti-symmetric residue is a quantum-statistical fingerprint of zero-point fluctuations.
+This is the deep thermodynamic content of F84 for a bath of photons: only the *vacuum fluctuation* component (which exists even at T=0) reaches M_anti. Thermal photons (which couple γ_↓ and γ_↑ symmetrically) do not contribute. The Π²-anti-symmetric residue is then a quantum-statistical fingerprint of zero-point fluctuations. Where something else sets the two rates, the violation reads their difference and does not say what made it (a bath of two-level defects, which saturates, moves it with temperature, [our note on noise asymmetry](../outbound/NOISE_ASYMMETRY_SYMMETRY_SCALAR.md)).
 
 ---
 
@@ -166,13 +166,13 @@ F84 closes the dissipator side of the Π-decomposition picture:
 
 **Why no Pauli channel breaks F81 (but σ⁻, σ⁺ do):** Pauli-channel dissipators D[c] with c a Pauli operator (c² = I alone does not suffice; the scope note above) act diagonally in Pauli basis (each Pauli string is mapped to a scalar multiple of itself, with the multiplier being 0 or −2γ). Diagonal operators commute with Π² (which is also diagonal). Hence D_odd = 0. In contrast, σ⁻ = (X+iY)/2 and σ⁺ have Pauli components of both bit_b parities (X has bit_b 0, Y has 1), and the cross terms between those components are exactly the off-diagonal entries that mix Pauli strings of different Π²-parity ([the F82 proof, other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators)). Hermiticity is not what decides it: the Hermitian tilted axis (X+Z)/√2 of the scope note mixes in the same way.
 
-**Hardware implication:** among the channels treated here, F84 says hardware F81 violations are quantitatively constrained to the *vacuum amplitude damping* component. Phase noise, bit-flip noise, and thermal photon equilibrium all give zero violation. A jump outside this family can register too, and [the F82 proof's section on other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators) says which (an axis with an X and a Y or Z component does, decay in the x basis does not), so the readout assumes the noise is amplitude damping plus Pauli channels. A measured nonzero f81_violation on hardware quantifies the spontaneous emission rate, which is the relevant rate for circuit decoherence at typical T ≪ ℏω/k_B (qubit transitions are typically several GHz, much larger than k_B T at mK temperatures).
+**Hardware implication:** among the channels treated here, F84 says hardware F81 violations read the net rates γ_↓_l − γ_↑_l. Phase noise, bit-flip noise, and an equal share of the two rates give zero violation. A jump outside this family can register too, and [the F82 proof's section on other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators) says which (an axis with an X and a Y or Z component does, decay in the x basis does not), so the readout assumes the noise is amplitude damping plus Pauli channels. Where one thermal photon bath sets both rates, a measured nonzero f81_violation quantifies the spontaneous emission rate, which is the relevant rate for circuit decoherence at typical T ≪ ℏω/k_B (qubit transitions are typically several GHz, much larger than k_B T at mK temperatures).
 
 **Verified:** N=3 chain at six (γ_↓, γ_↑) configurations, machine-precision residual.
 **Open generalizations:**
 - Two-qubit dissipators beyond single correlated jumps. ZZ-dephasing is a Pauli string and adds nothing. One correlated decay jump σ⁻⊗σ⁻ on a pair of sites (a pair-decay jump; collective emission σ⁻₁ + σ⁻₂ is a different one) has, by [the F82 proof's rule](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators), an odd part whose entries are one-site I ↔ Z moves; counting them (at N = 2 four of size γ/2 and eight of size γ/4, the identity on the other sites) gives ‖D_odd‖²_F = (3/2)·γ²·4^(N−2), the γ²·6·4^(N−3) that [`2qubit_dissipator_exploration.py`](../../simulations/2qubit_dissipator_exploration.py) measured for it and its three siblings. That script also finds that such jumps on overlapping pairs do not add, their odd entries landing on the same transitions; a closed form for them, and the hardware calibration that would turn the number into a rate, are open.
 - Higher-body dissipators: same conceptual framework; explicit closed forms case-by-case.
-- Hardware extraction from process tomography: combining F84 with process-tomography-derived L gives a temperature-independent vacuum-rate readout.
+- Hardware extraction from process tomography: combining F84 with process-tomography-derived L gives the net rate, for a photon bath a temperature-independent vacuum-rate readout.
 
 ---
 

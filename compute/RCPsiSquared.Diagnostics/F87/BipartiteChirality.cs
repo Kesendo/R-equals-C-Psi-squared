@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///
 /// <para>A diagonal-cell pair's Hamiltonian H, read in the dephasing letter's eigenbasis
 /// (computational basis for Z; rotated by the single-qubit gate that sends the letter to Z
-/// for X and Y), is a real hopping matrix. Its graph G_H is bipartite iff a chiral sign
+/// for X and Y), is a hopping matrix. Its graph G_H is bipartite iff a chiral sign
 /// operator K = diag(±1) with K·H·K = −H exists (the 2-colouring), and K, being diagonal in
 /// the dephasing basis, commutes with the dephasing dissipator. That second mirror, composed
 /// with Π, restores the palindrome Spec(L) = Spec(−L − 2σ): the pair is <b>soft</b>. A
@@ -19,14 +19,10 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// no such K and the pair is <b>hard</b>.</para>
 ///
 /// <para><b>bipartite ⟹ soft is derived</b> (the chiral K construction, see
-/// <see cref="Core.Symmetry.ChiralKClaim"/>); the converse <b>non-bipartite ⟹ hard</b> is
-/// now derived (PROOF_F103 §7.5, 2026-06-04) modulo the first-order-block premise (the K3 triangle
-/// obstructs the chiral functional supplying the gain channel's −N reflection mode; any
-/// palindromizer forces a spectral palindrome); that premise is itself closed (§7.6, degenerate PT +
-/// analyticity), so the converse is fully derived modulo standard perturbation theory. Promoted to
-/// Tier1Derived in the formal promotion pass (2026-06-08). The all-γ form of the converse closed
-/// 2026-06-10 via <see cref="WindowedConverseAllGammaClaim"/> (girth dichotomy + Pascal-Gram
-/// positivity, no residual), removing the perturbative and finitely-many-γ caveats.
+/// <see cref="Core.Symmetry.ChiralKClaim"/>), and so is the converse <b>non-bipartite ⟹ hard</b>,
+/// at any strictly positive rates, by the count of the two ends of the spectrum (PROOF_F103 §7.3).
+/// In the windowed regime <see cref="WindowedConverseAllGammaClaim"/> proves the converse a second
+/// time, on the letters (girth dichotomy + Pascal-Gram positivity, no residual).
 /// This primitive returns both the criterion's verdict (<see cref="BipartiteChiralityResult.PredictedClass"/>)
 /// and the actual F87 verdict (<see cref="PauliPairTrichotomy.Classify"/>) so a witness can
 /// check that they agree.</para>

@@ -26,23 +26,25 @@ def predict_residual_norm_squared_from_terms(chain, terms, gamma_t1=None):
     Theorem F85 (proved in PROOF_F85_KBODY_GENERALIZATION) generalizes
     the F49 formula to k-body terms via Π²-class:
 
-        ‖M(L_Z)‖²    = Σ_k 4·c(k)·‖H_k‖²_F·2^N
+        ‖M(L_Z)‖²    = 2^N · (4·‖H_odd‖²_F + 8·‖H_even_nontruly‖²_F)
         ‖M(L_Z+T1)‖² = ‖M(L_Z)‖² + 4^(N−1) · [3·Σ γT1² + 4·(Σ γT1)²]
 
-    where c(k) is the F85 Π²-class factor:
+    where H_odd and H_even_nontruly collect the terms of one Π²-class. The
+    class factor c counts the sides of ρ on which a term stands in M:
 
-        c(truly term)              = 0     (M = 0 by Master Lemma)
+        c(truly term)              = 0     (M = 0)
         c(Π²-odd non-truly)        = 1     (factor 4·2^N)
         c(Π²-even non-truly)       = 2     (factor 8·2^N)
 
     Truly criterion (k-body): #Y even AND #Z even. At 2-body this
     reduces to "a == b OR {a,b} ⊆ {I,X}" (matches `_pauli_pair_is_truly`).
 
-    Each non-truly term contributes independently because distinct
-    Pauli strings within a Π²-class are orthogonal in Frobenius, AND
-    Π²-classes are mutually orthogonal in operator space.
+    Distinct Pauli strings are orthogonal, so their squares add. Equal
+    strings, placed by different terms or windows, add up before the norm is
+    taken: IY + YI on the chain of four sites gives 10240, not the 6144 of a
+    sum over its two terms.
 
-    For 2-body, F85's c(k) coincides with F49's n_YZ_k (Π²-odd ↔
+    For non-truly 2-body terms, c(k) coincides with F49's n_YZ_k (Π²-odd ↔
     n_YZ=1, Π²-even non-truly ↔ n_YZ=2). For k ≥ 3, n_YZ is no
     longer the determining quantity (e.g., YYY has n_YZ=3 but c=1).
 
@@ -66,7 +68,7 @@ def predict_residual_norm_squared_from_terms(chain, terms, gamma_t1=None):
     """
     # F85 Hamiltonian palindrome part. Decompose into:
     #   1. Drop per-term truly-class terms via _pauli_tuple_is_truly
-    #      (M = 0 by Master Lemma; truly = #Y even AND #Z even).
+    #      (they leave nothing in M; truly = #Y even AND #Z even).
     #   2. Group remaining terms by Π²-class (pi2_odd or pi2_even_nontruly).
     #      For 2-body, this matches F49's n_YZ grouping (n_YZ=1 ↔ Π²-odd,
     #      n_YZ=2 ↔ Π²-even non-truly). For k-body (k ≥ 3), the n_YZ-based

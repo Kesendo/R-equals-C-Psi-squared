@@ -21,7 +21,7 @@ namespace RCPsiSquared.Diagnostics.F49;
 /// </code>
 /// <para>where c is the Π²-class factor:</para>
 /// <list type="bullet">
-///   <item>truly term (#Y even AND #Z even) → c = 0 (M = 0 by Master Lemma; term dropped)</item>
+///   <item>truly term (#Y even AND #Z even) → c = 0 (it leaves nothing in M; term dropped)</item>
 ///   <item>Π²-odd non-truly → c = 1 (factor 4·2^N)</item>
 ///   <item>Π²-even non-truly → c = 2 (factor 8·2^N)</item>
 /// </list>
@@ -33,11 +33,18 @@ namespace RCPsiSquared.Diagnostics.F49;
 /// </summary>
 public static class FrobeniusScaling
 {
-    /// <summary>‖M‖² = c_H · F(N, G) where F is the chain factor and c_H is the
+    /// <summary>‖M‖² = c_H · F(N, G) with F read from the system's bond graph and c_H the
     /// Hamiltonian-class constant supplied by the caller.</summary>
     public static double PredictNormSquared(ChainSystem chain, double cH, HamiltonianClass cls = HamiltonianClass.Main)
     {
-        return cH * PalindromeResidualScaling.FactorChain(chain.N, cls);
+        var degrees = new int[chain.N];
+        foreach (var bond in chain.Bonds)
+        {
+            degrees[bond.Site1]++;
+            degrees[bond.Site2]++;
+        }
+        return cH * PalindromeResidualScaling.FactorFromGraph(
+            chain.N, chain.Bonds.Count, degrees.Sum(d => d * d), cls);
     }
 
     /// <summary>‖M‖² from terms via the F85 Π²-class identity. Drops truly terms; sums

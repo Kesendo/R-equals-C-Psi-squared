@@ -16,9 +16,11 @@ A. Eigenvalue pairing (spectral level): for each eigenvalue λ_i of L,
    error across all eigenvalues.
 
 B. Eigenvector pairing (operator level): for each eigenvalue pair (i, j),
-   compute the overlap |⟨v_j | Π · v_i⟩| / (‖v_j‖ ‖Π v_i‖). For perfect
-   palindrome (M = 0): overlap = 1. For soft-break: overlap < 1 even when
-   eigenvalues pair.
+   project Π · v_i onto the whole eigenspace of λ_j and take the length of
+   the projection over ‖Π v_i‖. For perfect palindrome (M = 0): 1. For
+   soft-break: < 1 even when eigenvalues pair. (The overlap with the one
+   vector v_j the solver returns would not do: inside a repeated eigenvalue
+   it is below 1 for the truly pairs too.)
 
 Predicted outcome:
   3 truly-unbroken: eigenvalue pairing OK, eigenvector overlap = 1 (within tol)
@@ -37,6 +39,7 @@ from itertools import combinations
 import numpy as np
 
 import framework as fw
+from framework.diagnostics.f77_trichotomy import spectrum_pairing_error
 
 if sys.platform == "win32":
     try:
@@ -84,21 +87,6 @@ def pair_eigenvalues(evals, Sigma_gamma, tol=1e-6):
         else:
             unpaired.append(i)
     return pairs, pairing_errors, unpaired
-
-
-def eigenvector_overlap(v_i, v_j, Pi):
-    """Overlap |⟨v_j | Π · v_i⟩| / (‖v_j‖ · ‖Π v_i‖).
-
-    1.0 = perfect pairing (Π takes v_i exactly to v_j up to phase)
-    < 1.0 = mixing into other eigenvectors
-    """
-    Pi_v_i = Pi @ v_i
-    norm_Pi_vi = np.linalg.norm(Pi_v_i)
-    norm_vj = np.linalg.norm(v_j)
-    if norm_Pi_vi < 1e-15 or norm_vj < 1e-15:
-        return 0.0
-    overlap = abs(np.vdot(v_j, Pi_v_i)) / (norm_Pi_vi * norm_vj)
-    return float(overlap)
 
 
 def subspace_overlap(v_i, partner_subspace, Pi):
@@ -174,6 +162,7 @@ def analyze_combo(N, gamma_l, term1, term2, Pi):
     return {
         'term1': term1, 'term2': term2,
         'eigenvalue_pairing_max_err': max_pair_err,
+        'spectrum_distance': spectrum_pairing_error(evals, Sigma_gamma),
         'unpaired_count': n_unpaired,
         'eigenvalue_paired': n_unpaired == 0 and max_pair_err < 1e-4,
         'eigenvector_overlap_min': min_overlap,
@@ -251,9 +240,10 @@ def main():
     print("\n" + "=" * 100)
     print(f"HARD BROKEN ({len(hard_broken)}): eigenvalues fail to pair")
     print("=" * 100)
-    print(f"{'Combo':>10s}  {'eval pair err':>16s}  {'unpaired count':>16s}")
+    print("distance: the largest miss of the best one-to-one pairing of the spectrum with its mirror image")
+    print(f"{'Combo':>10s}  {'distance':>16s}  {'unpaired count':>16s}")
     for r in hard_broken:
-        print(f"{r['term1']+'+'+r['term2']:>10s}  {r['eigenvalue_pairing_max_err']:>16.4e}  {r['unpaired_count']:>16d}")
+        print(f"{r['term1']+'+'+r['term2']:>10s}  {r['spectrum_distance']:>16.6f}  {r['unpaired_count']:>16d}")
 
     print()
     print("=" * 100)
@@ -262,6 +252,16 @@ def main():
     print("the prediction is verified: Pi carries truly eigenvectors onto partners")
     print("and soft ones off them, despite identical spectra (a statement about Pi).")
     print("=" * 100)
+
+    # what reflections/ON_THE_SOFT_BREAK.md states from this table
+    def names(rows):
+        return {r['term1'] + '+' + r['term2'] for r in rows}
+    assert names(truly_unbroken) == {'XX+YY', 'XX+ZZ', 'YY+ZZ'}, names(truly_unbroken)
+    assert (len(soft_broken), len(hard_broken)) == (19, 14), (len(soft_broken), len(hard_broken))
+    nowhere = {r['term1'] + '+' + r['term2'] for r in soft_broken if r['eigenvector_overlap_avg'] < 1e-6}
+    assert nowhere == {'XX+XZ', 'XX+ZX', 'XZ+YY', 'YY+ZX'}, nowhere
+    assert all(0.05 < r['spectrum_distance'] < 0.21 for r in hard_broken)
+    print("ALL ASSERTS PASS")
 
 
 if __name__ == "__main__":

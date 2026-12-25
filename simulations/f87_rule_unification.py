@@ -19,8 +19,8 @@ floor. See PROOF_F103 §6 and f87_z2cubed_n_boundary.py.
 
 over ALL diagonal-cell (Z-deph, Klein (0,1)) y_par-homogeneous pairs (templates included).
 This closes the combinatorial half of the windowed converse: the §6 rule IS the bipartite
-obstruction, split into its two mechanisms. Only the spectral half (odd cycle ⟹ the
-degenerate D̂-block is asymmetric ⟹ hard) then remains.
+obstruction, split into its two mechanisms. The spectral half, non-bipartite ⟹ hard, is
+PROOF_F103 §7.3.
 """
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ def main():
     print("  => the §6 rule IS the bipartite obstruction, split into its two mechanisms:")
     print("     rule (a) template = diagonal lift, rule (b) adjacency = odd-cycle triangle.")
     print("     Combinatorial half of the windowed converse: CLOSED (bit-exact, this cell).")
-    print("     Remaining: the spectral half, odd cycle ⟹ degenerate D̂-block asymmetric ⟹ hard.")
+    print("     The spectral half, non-bipartite ⟹ hard, is PROOF_F103 §7.3.")
 
 
 if __name__ == "__main__":

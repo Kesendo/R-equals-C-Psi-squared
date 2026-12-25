@@ -159,6 +159,20 @@ public class WindowedHardnessCountClosedFormTests
         // (1+x)(1+x+x^2)=0b1001 and (1+x+x^2)=0b111 share the irreducible 1+x+x^2 beyond any (1+x):
         // gcd = 0b111 (odd popcount, no (1+x) factor), so g_rest degree = deg(1+x+x^2) = 2.
         Assert.Equal(2, WindowedObstructionScan.GRestDegree(0b1001, 0b111));
+        Assert.Equal(0, WindowedObstructionScan.GRestDegree(0, 0b11));                          // gcd(0, p) = p
+        Assert.Throws<ArgumentException>(() => WindowedObstructionScan.GRestDegree(0, 0));
+    }
+
+    [Fact]
+    public void TheLayeredCounts_StopWhereTheTotalsDo()
+    {
+        // the layer d = 9 at k = 40 is 65588423373189511680, more than a long holds
+        Assert.Throws<ArgumentOutOfRangeException>(() => WindowedObstructionScan.HardCountByGRestDegree(40, 9));
+        Assert.Throws<ArgumentOutOfRangeException>(() => WindowedObstructionScan.TriangleHardCountByGRestDegree(80, 60));
+        Assert.Equal(WindowedObstructionScan.HardMaskPairCount(31),
+            Enumerable.Range(0, 29).Sum(d => WindowedObstructionScan.HardCountByGRestDegree(31, d)));
+        Assert.Equal(WindowedObstructionScan.TriangleHardMaskCount(31),
+            Enumerable.Range(0, 29).Sum(d => WindowedObstructionScan.TriangleHardCountByGRestDegree(31, d)));
     }
 
     // ---- closed forms vs oracles ----

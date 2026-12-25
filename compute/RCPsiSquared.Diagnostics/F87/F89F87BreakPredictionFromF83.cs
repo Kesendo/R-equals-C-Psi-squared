@@ -41,9 +41,8 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// canonical example.</para>
 ///
 /// <para><b>Scope</b>: 2-body Pauli-pair bond terms, OBC chain / F49 topologies,
-/// any N ≥ 2. The 2^(N+2) coefficient comes from F49's single-bond Frobenius
-/// identity. For k≥3 body Hamiltonians the F83 coefficients change (open question
-/// per <see cref="F87OpenQuestions"/>); the bridge inherits that scope.</para>
+/// any N ≥ 2. That is the scope of the term list this bridge takes; F83's closed
+/// form itself holds on any graph and at every body count.</para>
 ///
 /// <para>Anchors: <see cref="F89F87TrulyInheritance"/> (F89-side Truly precondition),
 /// <see cref="F83AntiFractionPi2Inheritance"/> (F83 algebraic anchor),
@@ -120,7 +119,7 @@ public sealed class F89F87BreakPredictionFromF83 : Claim
             yield return new InspectableNode("Three-way correspondence",
                 summary: "AntiFraction = 0 with HEven² = 0 → F87-Truly (no break); AntiFraction = 0 with HEven² > 0 → F87-Soft via Pi2EvenNonTruly (break); AntiFraction > 0 → a break, F87-Soft or F87-Hard (the mixed XY+YZ of the F83 run is hard)");
             yield return new InspectableNode("Scope",
-                summary: "2-body Pauli-pair terms, F49 topologies (chain/ring/star/K_N), any N ≥ 2. k≥3 body inherits F87's open higher-body F83 question.");
+                summary: "2-body Pauli-pair terms, F49 topologies (chain/ring/star/K_N), any N ≥ 2. F83's closed form itself holds on any graph and at every body count.");
         }
     }
 }

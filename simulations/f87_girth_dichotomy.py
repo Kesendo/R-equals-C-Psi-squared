@@ -14,17 +14,17 @@ The GIRTH LADDER follows, replacing the former R-deg residual:
     m* needs #A = 2*ell - 2 < 2*ell): hard at every gamma > 0, NO residual.
   - t_ell == 0 everywhere  =>  the deg-1 class is dead at 2*ell+1 AND 2*ell+3 (proven); if the
     gamma^3 class fires, p_{2*ell+3} = P_{2ell+3,3} * gamma^3 exactly (monomial PROVEN at that
-    rung); if it does not, the ladder continues to higher odd rungs (k=4 witness IIXY+ZXZY:
-    m* = 11 = 2*ell+5, p_11 = 86507520 * gamma^5, positive). The residual this verifier left
+    rung); if it does not, the ladder continues to higher odd rungs (k=4 witness IIXY+ZXZY at
+    N = 5: m* = 11 = 2*ell+5, p_11 = 86507520 * gamma^5, positive). The residual this verifier left
     open (R-sign, ladder form: the first surviving class is single and positive) was RESOLVED
     later the same day, 2026-06-10, by the Pascal-Gram positivity theorem (registry F117; see
-    simulations/f87_pascal_gram_positivity.py): positivity holds at every rung, so the windowed
-    converse closes with NO residual.
+    simulations/f87_pascal_gram_positivity.py): positivity holds at every rung, with one class or
+    with two (f87_which_relation_first.py), so the windowed converse closes with NO residual.
 The single-site-Z lift is the ell = 1 face: t_1 = 2^N * c_l, and the closed form reproduces
 P_{3,1} = 6 * 4^N * Sum c_l^2 bit-exactly. The k=3 taxonomy ("deg = 1 only for a single-site-Z
-lift", deg in {1,3}) was a k=3-cell fact: at k = 4 exactly 20 pure-cycle pairs carry t_3 != 0
-and fire deg 1 at m* = 7 (first representative IXXZ+XIXZ, coefficient 573440), and the gamma^5
-rung appears (IIXY+ZXZY).
+lift", deg in {1,3}) holds for two strings of equal Y parity: at k = 4, N = 5 exactly 20 such pure-cycle
+pairs carry t_3 != 0 and fire deg 1 at m* = 7 (first representative IXXZ+XIXZ, coefficient 573440),
+and the gamma^5 rung appears (IIXY+ZXZY). With unequal Y parity both happen at k = 3 (Block 4).
 
 Block ledger
 ------------
@@ -41,8 +41,10 @@ Block ledger
                                            == the closed form) + stratified samples verifying
                                            the ladder law + the pinned gamma^5 rung (IIXY+ZXZY)
   Block 4  k=3 regression                : the dichotomy re-derives Block 7 of the anchor: all
-                                           16 pure cycles have t_3 == 0 (deg-3 branch), the 10
-                                           diagonal lifts split by t_1 exactly as the cell law
+                                           16 pure cycles of equal Y parity have t_3 == 0 (deg-3
+                                           branch), the 34 diagonal lifts split by t_1 exactly as
+                                           the cell law; the 16 pure cycles of unequal Y parity
+                                           fire deg 1, 3 and 5 (8, 4 and 4 of them, exact CRT)
 
 Run: python simulations/f87_girth_dichotomy.py   (~20-30 min; Block 3's exact verifications at
 N=5 dominate). Anchor machinery: f87_windowed_monomial_converse.py. 2026-06-10.
@@ -51,7 +53,7 @@ from __future__ import annotations
 
 import sys
 from collections import Counter
-from itertools import combinations_with_replacement, product as iproduct
+from itertools import combinations, combinations_with_replacement, product as iproduct
 from math import comb
 from pathlib import Path
 
@@ -236,7 +238,7 @@ def block3_k4_battery():
     # stratified samples of the other branches: the LADDER law. On the t_ell = 0 branch the
     # gamma^1 class is dead at 2*ell+1 and 2*ell+3 (proven), but the gamma^3 class need not
     # fire: the first survivor can sit higher (k=4 witness IIXY+ZXZY: m* = 11 = 2*ell+5,
-    # gamma^5, coefficient 86507520 > 0). The verified law: m* = 2*ell + deg with deg odd, a
+    # gamma^5, coefficient 86507520 > 0). Read on these samples: m* = 2*ell + deg with deg odd, a
     # SINGLE surviving class, positive coefficient.
     for (diag, branch), rows in samples.items():
         for pair, ell, ss in rows:
@@ -272,7 +274,7 @@ def block3_k4_battery():
 # ======================================================================
 def block4_k3_regression():
     print("-" * 92)
-    print("BLOCK 4  k=3 regression  [all 16 pure cycles t_3 == 0; lifts split by t_1]")
+    print("BLOCK 4  k=3 regression  [equal Y parity: all 16 pure cycles t_3 == 0, lifts split by t_1]")
     print("-" * 92)
     N = 4
     import framework as fw
@@ -299,10 +301,20 @@ def block4_k3_regression():
             n_cycle += 1
     assert n_cycle == 16, f"pure cycles {n_cycle} != 16"
     assert n_lift1 + n_lift3 == 34, f"lifts {n_lift1}+{n_lift3} != 34"
-    print(f"  16/16 pure cycles have t_3 == 0 exactly (deg-3 branch: the k=3 cell had no "
-          f"deg-1 cycles, which is why the old taxonomy held there)")
+    print(f"  {n_cycle}/16 pure cycles of equal Y parity have t_3 == 0 exactly (deg-3 branch)")
     print(f"  lifts: {n_lift1} with t_1 != 0 (deg 1 at m*=3), {n_lift3} with t_1 == 0 "
           f"(deg 3 at m*=5)  OK")
+    first = Counter()
+    for t1, t2 in combinations([t for t in terms if set(t) & set('XY')], 2):
+        pair = [tuple(t1), tuple(t2)]
+        if anchor.y_parity(t1) == anchor.y_parity(t2) or anchor.effective_ell(N, pair)[0] == 0:
+            continue
+        m, re_co, im_co, _ = anchor.first_nonvanishing_odd(*anchor.build_integer_generators(N, pair), 11, nprimes=6)
+        assert m is not None and not any(im_co), f"{t1}+{t2}: no real odd moment up to 11"
+        first[(m,) + tuple((deg, c) for deg, c in enumerate(re_co) if c)] += 1
+    assert first == {(7, (1, 143360)): 8, (9, (3, 1769472)): 4, (11, (5, 21626880)): 4}, dict(first)
+    print("  unequal Y parity, 16 pure cycles: 8 fire p_7 = 143360 gamma, 4 p_9 = 1769472 gamma^3, "
+          "4 p_11 = 21626880 gamma^5  OK")
     print("BLOCK 4 PASS")
 
 

@@ -30,8 +30,8 @@ public sealed class HardCellPureDTemplateCombinatorialTests
             .ToList();
 
         // 8 = 4 single-D placements (#D=1) + 4 triple-D placements (#D=3).
-        // Even-#D placements live in the (0, 0) Klein cell (identity / all-D),
-        // not the diagonal cell whose bit_b = 1 selects odd #D for D ∈ {Z, X, Y}.
+        // Even-#D placements live in the (0, 0) Klein cell, not in the diagonal cell, whose index is
+        // D's own, (0, 1) for Z, (1, 0) for X, (1, 1) for Y: that selects odd #D.
         Assert.Equal(8, pureD.Count);
     }
 

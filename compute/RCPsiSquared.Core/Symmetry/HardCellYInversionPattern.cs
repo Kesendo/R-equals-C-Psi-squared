@@ -30,9 +30,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         rule needs the term placed at two windows). At
 ///         k=4 N=4: 228:0 fully pure (per F106). These ratios are derived by the
 ///         diagonal-cell counting rule (F103 §6) and the bipartite-chirality
-///         mechanism (§7); the windowed k&lt;N hard-direction converse, once the one
-///         remaining edge (F103 §7.3), closed 2026-06-10 (WindowedConverseAllGammaClaim,
-///         Pascal-Gram positivity, no residual).</item>
+///         mechanism (§7), whose converse is the count of the two ends of the spectrum
+///         (F103 §7.3).</item>
 /// </list>
 ///
 /// <para>Tier1Derived (promoted 2026-06-10): Aspect A is closed-form, Aspect B+C are derived
@@ -78,7 +77,7 @@ public sealed class HardCellYInversionPattern : Claim, IZ2AxisClaim
     /// dephase letter. Equals y_par(dephase letter) = (#Y in dephase letter) mod 2.
     /// Only Y has #Y = 1, so this is the AND of the letter's bit_a and bit_b (Y is
     /// the only Pauli letter with both bits set). At k = 3 the dominance is biased
-    /// (42:8 split per F103/F105); at k = 4 it is fully pure (228:0 per F106).
+    /// (42:8 split per F103/F105); at k = N = 4 it is fully pure (228:0 per F106).
     /// Y-deph inverts the otherwise-y_par=0-preferred pattern.</summary>
     public static int DominantYParityForDephase(PauliLetter dephase)
     {
@@ -92,7 +91,7 @@ public sealed class HardCellYInversionPattern : Claim, IZ2AxisClaim
     public string Theorem =>
         "Aspect A (closed-form): F87-hard Klein-homogeneous pairs only in the diagonal Klein cell matching the dephase letter (Z → (0, 1), X → (1, 0), Y → (1, 1)). " +
         "Aspect B (Y-inversion, derived F103 §6): dominant y_par in hard cell equals y_par(dephase letter); Y-deph inverts to y_par=1. " +
-        "Aspect C (purity at full support, derived F103 §6/§7 and F111): pure at N = k for every k (34:0 at k=3, 228:0 at k=4); below it biased at k = 3, 4, 5 (42:8 at k=3, 356:320 at k=4) and pure at k <= 2; Y-inversion preserved.";
+        "Aspect C (purity at full support, derived F103 §6/§7 and F111): pure at N = k for every k (34:0 at k=3, 228:0 at k=4); below it biased at k = 3, 4, 5 (42:8 at k=3; 356:320 at k=4 from N=6 on) and pure at k <= 2; Y-inversion preserved.";
 
     /// <summary>F87 corollary: the dominant y_par value in any F87-hard cell is
     /// determined by y_par(dephase letter), not by the cell's Klein index.</summary>

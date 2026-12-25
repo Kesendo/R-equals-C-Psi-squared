@@ -106,6 +106,19 @@ public class PalindromeSoftCertifierTests
     }
 
     [Fact]
+    public void IsPurePairing_ReadsWhereTheZsStand()
+    {
+        // IZXX and ZIYY flip the same two sites and carry their Z on different ones, so their hopping halves do not
+        // cancel. The sum pairs at N = 4 and 5 and breaks at N = 6.
+        var apart = new List<PauliTerm> { T("IZXX"), T("ZIYY", -Complex.One), T("XIXZ"), T("YIYZ", -Complex.One) };
+        Assert.False(PalindromeSoftCertifier.IsPurePairing(apart));
+        Assert.True(PalindromeSoftCertifier.IsPurePairing(apart.Skip(2).ToList()));
+        foreach (var (n, near, far) in new[] { (4, 8, 8), (5, 4, 4), (6, 2, 0) })
+            Assert.Equal((near == far, near, far), PalindromeSoftCertifier.ComplementConnectionAtN(apart, n));
+        Assert.Equal(PalindromeSoftCertifier.Decision.Hard, PalindromeSoftCertifier.DecideAtN(apart, 6).Verdict);
+    }
+
+    [Fact]
     public void ComplexCoefficients_AreOutsideTheHermitianScope()
     {
         // i·XY + YX is not Hermitian; the certificates are established for Hermitian H, so it is declined, and both
@@ -116,6 +129,11 @@ public class PalindromeSoftCertifierTests
         Assert.Equal(PalindromeSoftCertifier.Decision.Undetermined, PalindromeSoftCertifier.Decide(complex, 4).Verdict);
         Assert.Equal(PalindromeSoftCertifier.Decision.Undetermined, PalindromeSoftCertifier.DecideAtN(complex, 4).Verdict);
         Assert.True(PalindromeSoftCertifier.IsHermitianScope(H("XY", "YX")));
+
+        // The hard certificate reads the masks and not the coefficients: Decide has to ask for the scope first.
+        var imaginary = new List<PauliTerm> { T("XXZ", Complex.ImaginaryOne), T("XZX", Complex.ImaginaryOne) };
+        Assert.True(PalindromeSoftCertifier.CertifyHardByDiagonalCellValuation(imaginary));
+        Assert.Equal(PalindromeSoftCertifier.Decision.Undetermined, PalindromeSoftCertifier.Decide(imaginary, 4).Verdict);
     }
 
     [Fact]
@@ -156,6 +174,105 @@ public class PalindromeSoftCertifierTests
         Assert.Equal(Strategy.SiteSwapSymmetry, PalindromeSoftCertifier.Certify(H("YY", "XY", "YX"), 4).Strategy);
     }
 
+    [Theory]
+    [InlineData(3)]
+    [InlineData(5)]
+    [InlineData(8)]
+    [InlineData(10)]
+    public void SiteSwapSymmetry_BothBondShapes_PairAtAnyWeights(int n)
+    {
+        // a·XX + b·YY + c·(XY + YX) and d·(XZ + ZX) + e·(YZ + ZY): one turn about Z carries each onto a paired
+        // bond, at any weights; the exact complement connection agrees, and with c on XY alone it reads hard.
+        var twoFlips = new List<PauliTerm> { T("XX", 3), T("YY", -0.5), T("XY", 0.75), T("YX", 0.75) };
+        var oneFlip = new List<PauliTerm> { T("XZ", 1.25), T("ZX", 1.25), T("YZ", -3), T("ZY", -3) };
+        foreach (var bond in new[] { twoFlips, oneFlip })
+        {
+            Assert.Equal(Strategy.SiteSwapSymmetry, PalindromeSoftCertifier.Certify(bond, n).Strategy);
+            Assert.True(PalindromeSoftCertifier.ComplementConnectionAtN(bond, n).Palindrome);
+        }
+        var lopsided = new List<PauliTerm> { T("XX", 3), T("YY", -0.5), T("XY", 0.75) };
+        Assert.False(PalindromeSoftCertifier.Certify(lopsided, n).Certified);
+        Assert.False(PalindromeSoftCertifier.ComplementConnectionAtN(lopsided, n).Palindrome);
+    }
+
+    [Fact]
+    public void SiteSwapSymmetry_RejectsPaddedLabels()
+    {
+        // XYI slides over one window less than XY, so the bond at one end of the chain lacks it. The sets below
+        // are reversal-symmetric, bit_b-MIXED and mask-bipartite, and the exact count reads them hard.
+        foreach (var padded in new[] { H("XX", "XYI", "IYX"), H("YY", "XYI", "IYX"), H("XXI", "XYI", "IXX", "IYX") })
+        {
+            Assert.True(PalindromeSoftCertifier.IsReversalSymmetric(padded));
+            Assert.True(PalindromeSoftCertifier.ComplementConnectionAtN(padded, 3).Palindrome);
+            foreach (int n in new[] { 4, 5, 6 })
+            {
+                Assert.False(PalindromeSoftCertifier.ComplementConnectionAtN(padded, n).Palindrome);
+                Assert.False(PalindromeSoftCertifier.Certify(padded, n).Certified);
+                Assert.Equal(PalindromeSoftCertifier.Decision.Hard, PalindromeSoftCertifier.DecideAtN(padded, n).Verdict);
+            }
+        }
+
+        // XI + IX is a field, on the two end sites at half the strength. Only the letter I gives this sum away.
+        var field = new List<PauliTerm> { T("XI"), T("IX"), T("XZ", -Complex.One), T("ZX", -Complex.One) };
+        Assert.True(PalindromeSoftCertifier.IsReversalSymmetric(field));
+        foreach (int n in new[] { 3, 4, 5, 6 })
+        {
+            Assert.False(PalindromeSoftCertifier.CertifyBySiteSwapSymmetry(field, n));
+            Assert.Equal((false, 2, 0), PalindromeSoftCertifier.ComplementConnectionAtN(field, n));
+            Assert.Equal(PalindromeSoftCertifier.Decision.Hard, PalindromeSoftCertifier.DecideAtN(field, n).Verdict);
+        }
+    }
+
+    [Theory]
+    [InlineData("XX")]
+    [InlineData("YY")]
+    public void SiteSwapSymmetry_NeedsOneWeightOnAWordAndItsReversal(string even)
+    {
+        var skew = new List<PauliTerm> { T(even), T("XY"), T("YX", 2) };
+        foreach (int n in new[] { 4, 5 })
+        {
+            Assert.False(PalindromeSoftCertifier.Certify(skew, n).Certified);
+            Assert.Equal((false, 2, 0), PalindromeSoftCertifier.ComplementConnectionAtN(skew, n));
+        }
+    }
+
+    [Theory]
+    [InlineData("IXI", "ZYZ")]
+    [InlineData("XXX", "XYX")]
+    public void ASoftSumWithoutAPerSiteMirror_StaysUncertified(string a, string b)
+    {
+        // Paired at every N, and by no product of one-site maps from N = 4 on, IXI + ZYZ not at N = 3 either
+        // (PROOF_CEILING_GOLDEN_ROUTER.md §6).
+        // Each routing strategy exhibits such a product, so none may certify these two; the graph decides them.
+        foreach (int n in new[] { 4, 5, 6 })
+        {
+            Assert.Equal((true, 4, 4), PalindromeSoftCertifier.ComplementConnectionAtN(H(a, b), n));
+            Assert.False(PalindromeSoftCertifier.Certify(H(a, b), n).Certified);
+            Assert.Equal(Strategy.ComplementConnection, PalindromeSoftCertifier.DecideAtN(H(a, b), n).SoftStrategy);
+        }
+    }
+
+    [Fact]
+    public void TheValuationRule_ReadsPairsOnly()
+    {
+        // IXY + XIY breaks; −XYI beside it pairs the chain at N = 4 and 6 and not at 5. Two of three terms with
+        // different valuations therefore prove nothing.
+        Assert.True(PalindromeSoftCertifier.CertifyHardByDiagonalCellValuation(H("IXY", "XIY")));
+        var three = new List<PauliTerm> { T("IXY"), T("XIY"), T("XYI", -1) };
+        foreach (var (n, verdict) in new[] { (4, PalindromeSoftCertifier.Decision.Soft),
+                     (5, PalindromeSoftCertifier.Decision.Hard), (6, PalindromeSoftCertifier.Decision.Soft) })
+            Assert.Equal(verdict, PalindromeSoftCertifier.DecideAtN(three, n).Verdict);
+    }
+
+    [Fact]
+    public void ATermWithCoefficientZero_ObstructsNothing()
+    {
+        var alone = new List<PauliTerm> { T("XXZ"), T("XZX", 0) };
+        Assert.False(PalindromeSoftCertifier.CertifyHardByDiagonalCellValuation(alone));
+        Assert.Equal(PalindromeSoftCertifier.Decision.Soft, PalindromeSoftCertifier.DecideAtN(alone, 4).Verdict);
+        Assert.True(PalindromeSoftCertifier.CertifyHardByDiagonalCellValuation(H("XXZ", "XZX")));
+    }
+
     [Fact]
     public void SiteSwapSymmetry_RejectsThe3BodyKiller_NonAdjacent2Body_AndAsymmetricHardPair()
     {
@@ -163,9 +280,9 @@ public class PalindromeSoftCertifierTests
         // mask-bipartite, yet spectrally HARD at N=4,5. It is 3-body, so it must not be certified.
         Assert.False(PalindromeSoftCertifier.CertifyBySiteSwapSymmetry(H("XXX", "XXY", "YXX"), 4));
         Assert.False(PalindromeSoftCertifier.Certify(H("XXX", "XXY", "YXX"), 4).Certified);
-        // The CONTIGUITY gate rejects the non-adjacent 2-body killer {XIIX, XY, YX}: every term has exactly
-        // two non-identity letters, it is bit_b-MIXED, mask-bipartite, and reversal-symmetric, yet XIIX's two
-        // X's are 3 sites apart (outside the verified adjacent scope) and the set is spectrally HARD at N=5.
+        // It rejects {XIIX, XY, YX} as well: every term has exactly two non-identity letters, the set is
+        // bit_b-MIXED, mask-bipartite, and reversal-symmetric, yet XIIX's two X's are 3 sites apart and the
+        // set is spectrally HARD at N=5.
         Assert.False(PalindromeSoftCertifier.CertifyBySiteSwapSymmetry(H("XIIX", "XY", "YX"), 5));
         Assert.False(PalindromeSoftCertifier.Certify(H("XIIX", "XY", "YX"), 5).Certified);
         // The asymmetric pair XX+XY is bit_b-MIXED but not reversal-symmetric (XY reverses to absent YX)
@@ -260,7 +377,7 @@ public class PalindromeSoftCertifierTests
         // XIX+XXY+YXX: a 3-body routed-soft set the 2-body table cannot reach; the derived per-term
         // k-site routing certifies it (it routes via the P4 pattern).
         Assert.True(PalindromeSoftCertifier.CertifyByRoutingKBody(H("XIX", "XXY", "YXX"), 4));
-        // IYI+XZY+YZX: a mixed-span routed-soft set (a 1-flip 3-body bilinear plus two 3-body terms);
+        // IYI+XZY+YZX: a routed-soft set of three-letter words, one of them a field on the middle site;
         // the same candidate Q routes every term (P4 ⊗ M2).
         Assert.True(PalindromeSoftCertifier.CertifyByRoutingKBody(H("IYI", "XZY", "YZX"), 4));
     }
@@ -325,7 +442,7 @@ public class PalindromeSoftCertifierTests
             H("XYI", "YIX"),        // hard
             H("XIY", "IXY"),        // hard
             H("XZ", "ZX"),          // all-odd-flip, soft (parity strategy)
-            H("XZ", "ZX", "YZ", "ZY"),  // all-odd-flip but bit_b-MIXED: soft, yet the parity gate declines it (a miss, not a lie)
+            H("XZ", "ZX", "YZ", "ZY"),  // all-odd-flip but bit_b-MIXED, soft: the parity gate declines it, site-swap certifies it
             H("XX", "XY"),          // mixed Klein cell, hard (Bug 1 witness)
             new List<PauliTerm> { T("XY"), T("YX"), T("YZ") },  // pairing + odd-flip, hard (Bug 2 witness)
             new List<PauliTerm> { T("XY"), T("YX"), T("XZ"), T("ZX") },  // pairing + odd mix, hard on chain
@@ -336,6 +453,7 @@ public class PalindromeSoftCertifierTests
             H("XY", "YX", "XZ", "ZX"),  // bit_b-homogeneous but non-mask-bipartite on the chain: hard, declined
             H("XXX", "XXY", "YXX"), // 3-body killer: reversal-symmetric, mask-bipartite, yet spectrally hard
             H("XIIX", "XY", "YX"),  // non-adjacent 2-body killer: every term 2 non-I letters but XIIX spans 4 sites; hard
+            H("XX", "XYI", "IYX"),  // padded: XYI and IYX each miss a bond at one end of the chain; hard
             H("XX", "XZ"),          // hidden-Q routing: non-bipartite-soft, certified by Routing (shared {P4})
             H("XX", "XZ", "ZX"),    // multi-term uniform routing-soft (intersection {P4})
             H("YY", "YZ", "ZY"),    // multi-term uniform routing-soft narrowing to the OTHER bit (intersection {P1})
@@ -354,6 +472,43 @@ public class PalindromeSoftCertifierTests
                 Assert.NotEqual(TrichotomyClass.Hard, spectral);   // certified => not hard
             }
         }
+    }
+
+    [Fact]
+    public void Certify_CoversEverySoftPairOfTwoLetterTerms_AndNotEverySoftSum()
+    {
+        var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05);
+        TrichotomyClass Spectral(List<PauliTerm> terms) =>
+            PauliPairTrichotomy.Classify(chain, terms, dephaseLetter: PauliLetter.Z);
+
+        string[] words = { "XX", "XY", "XZ", "YX", "YY", "YZ", "ZX", "ZY", "ZZ" };
+        var certified = new List<string>();
+        for (int i = 0; i < words.Length; i++)
+            for (int j = i + 1; j < words.Length; j++)
+            {
+                var pair = H(words[i], words[j]);
+                bool byRule = PalindromeSoftCertifier.Certify(pair, chain.N).Certified;
+                Assert.True(byRule == (Spectral(pair) != TrichotomyClass.Hard), $"{words[i]}+{words[j]}");
+                if (byRule) certified.Add(words[i] + "+" + words[j]);
+            }
+        Assert.Equal(22, certified.Count);   // 3 truly, 19 soft
+
+        // On two sites every one of the 36 pairs, and ten are not certified.
+        var declined = (from i in Enumerable.Range(0, words.Length) from j in Enumerable.Range(i + 1, words.Length - i - 1)
+                        let pair = H(words[i], words[j])
+                        where PalindromeSoftCertifier.ComplementConnectionAtN(pair, 2).Palindrome
+                              && !PalindromeSoftCertifier.Certify(pair, 2).Certified
+                        select words[i] + "+" + words[j]).ToList();
+        Assert.Equal(10, declined.Count);
+        Assert.Contains("XX+XY", declined);
+        Assert.All(from a in words from b in words select H(a, b),
+            pair => Assert.True(PalindromeSoftCertifier.ComplementConnectionAtN(pair, 2).Palindrome));
+
+        // The gap: XX+XZ+YY+YZ is unchanged under X ↔ Y, so (X−Y)^⊗N commutes with it and reverses
+        // every Z; it is soft, and no strategy of the certifier looks for that operator.
+        var sum = H("XX", "XZ", "YY", "YZ");
+        Assert.Equal(TrichotomyClass.Soft, Spectral(sum));
+        Assert.False(PalindromeSoftCertifier.Certify(sum, chain.N).Certified);
     }
 
     [Fact]

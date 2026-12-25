@@ -6,8 +6,8 @@ BIPARTITE_CHIRALITY_DIAGONAL_CELL) to a first-order-in-γ statement: the degener
 block D̂ (diagonalized within each degenerate-ω subspace of the H-eigenbasis coherences
 |E_a><E_b|) reproduces the break bit-exact, and c = 0 ⟺ bipartite.
 
-This probe sharpens the reduction analytically and checks it. Because H is REAL (real hopping in
-the dephasing basis), the (−ω)-block matrix is the transpose of the ω-block matrix, so they share
+This probe sharpens the reduction analytically and checks it. Exchanging a and b turns
+the (−ω)-block matrix into the transpose of the ω-block matrix, so they share
 a spectrum. The palindrome partner of μ = −iω + γs is −μ − 2σ = −i(−ω) + γ(−s − 2N) (σ = Nγ).
 With s_{−ω} = s_ω as sets, the pairing collapses to a PER-BLOCK condition:
 
@@ -74,7 +74,7 @@ def asym_about(vals, center):
 
 def hopping_graph_bipartite(H, tol=1e-9):
     """2-colour H's off-diagonal hopping graph in the (computational) dephasing basis.
-    Returns (is_bipartite, n_nodes_in_largest_component, has_diag)."""
+    Returns (is_bipartite, n_nodes_with_an_edge, has_diag)."""
     d = H.shape[0]
     has_diag = any(abs(H[i, i]) > tol for i in range(d))
     adj = defaultdict(list)
@@ -135,7 +135,7 @@ def main():
         print(f"  Σ(per-block asym, size-weighted)/d² = {total / n_modes:.4f}   "
               f"(worst block: ω={worst[0]}, size {worst[2]}, asym {worst[1]:.4f})")
 
-        # The analytic backbone: M(−ω) = M(ω)^T (H real, Z symmetric), so the +ω and −ω blocks
+        # The analytic backbone: M(−ω) = M(ω)^T (exchange a and b), so the +ω and −ω blocks
         # share a spectrum. That is why the palindrome partner (ω,s) ↔ (−ω, −s−2N) collapses to a
         # PER-BLOCK condition {s} = {−s−2N} (symmetry about −N), rather than the +ω block pairing
         # with a genuinely different −ω partner. The equal-asymmetry ± pairs above are this fact.

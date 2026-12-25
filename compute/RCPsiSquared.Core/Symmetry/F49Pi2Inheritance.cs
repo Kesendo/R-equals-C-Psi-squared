@@ -12,8 +12,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>So F49's per-N scaling factor IS the operator-space dimension shifted by 2
 /// qubits: chain length N corresponds to operator-space-cardinality 4^(N−2). The
-/// "−2 qubit shift" is the F49 derivation overhead (one Π application + one shift),
-/// NOT a free parameter.</para>
+/// two qubits are the bond's own two sites; 4^(N−2) counts the letter strings on the
+/// others, so the shift is NOT a free parameter.</para>
 ///
 /// <list type="bullet">
 ///   <item><b>N=3:</b> 4^1 = 4 = a_{−1} = d² for 1 qubit (Pauli basis I, X, Y, Z).</item>
@@ -122,7 +122,7 @@ public sealed class F49Pi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("F49 closed form",
                 summary: "‖M(N, G)‖²_F = c_H · F(N, G); F = B(G)·4^(N−2) main / (D2(G)/2)·4^(N−2) single-body");
             yield return new InspectableNode("inheritance reading",
-                summary: "the 4^(N−2) factor is the operator-space dimension d² for (N−2) qubits; the −2 shift is the F49 derivation overhead");
+                summary: "the 4^(N−2) factor is the operator-space dimension d² for (N−2) qubits, the sites outside the bond");
             yield return new InspectableNode("ladder index formula",
                 summary: "4^(N−2) = a_{−(2N−5)} = a_{5−2N} on the Pi2 dyadic ladder");
             yield return new InspectableNode("qubit-count formula",

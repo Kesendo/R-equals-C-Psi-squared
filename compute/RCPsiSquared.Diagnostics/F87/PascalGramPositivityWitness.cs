@@ -9,8 +9,8 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 namespace RCPsiSquared.Diagnostics.F87;
 
 /// <summary>F117 Pascal-Gram positivity, recomputed live (the C# witness for the Python verifier
-/// <c>simulations/f87_pascal_gram_positivity.py</c>). For a non-bipartite windowed diagonal-cell
-/// pair, M = A + γQ has first nonvanishing odd power-sum at m* = 2ℓ + d, and the #Q = d class
+/// <c>simulations/f87_pascal_gram_positivity.py</c>). In each of its five windowed diagonal-cell
+/// pairs the first nonvanishing odd power-sum of M = A + γQ sits at m* = 2ℓ + d, and the #Q = d class
 /// coefficient is the equal-leg-total Pascal-Gram sum of squares
 ///
 ///   P_{m*,d} = (m*/d)·Σ_{l∈[N]^d} Σ_{k∈[0..ℓ]^d} |U^{(l)}_{k}|² ,
@@ -59,7 +59,7 @@ public sealed class PascalGramPositivityWitness : IInspectable
         {
             int ok = 0;
             for (int i = 0; i < Cases.Count; i++)
-                if (Math.Abs(_coefficients[i] - Cases[i].Expected) <= 1e-6 * Cases[i].Expected) ok++;
+                if (_coefficients[i] == Cases[i].Expected) ok++;   // whole numbers below 2^53
             return $"every #Q class at m* is a sum of squares ⟹ p_{{m*}}(γ) > 0 ∀γ>0 (hard at all γ); " +
                    $"{ok}/{Cases.Count} cases reproduce the exact coefficient from the SOS form live";
         }
@@ -128,7 +128,7 @@ public sealed class PascalGramPositivityWitness : IInspectable
         double total = 0.0;
         foreach (var vec in moments.Values)
         {
-            if (vec.All(z => z.Magnitude < 1e-12)) continue;
+            if (vec.All(z => z == Complex.Zero)) continue;
             foreach (var k in ks)
             {
                 Complex u = Complex.Zero;
@@ -141,7 +141,7 @@ public sealed class PascalGramPositivityWitness : IInspectable
                 total += u.Real * u.Real + u.Imaginary * u.Imaginary;
             }
         }
-        return (double)c.MStar / d * total;
+        return c.MStar * total / d;
     }
 
     /// <summary>The allowed #Q classes at (m*, ℓ): odd d ≤ m*−2ℓ with d ≡ m*−2 (mod 4). For

@@ -1,25 +1,16 @@
 #!/usr/bin/env python3
-"""ATTACK #3 at the PHYSICAL test point: gamma_0 = 0.05, J = 1.0, for EVERY hard pair (N=4
-and N=5), with THREE independent break measures, plus the greedy-vs-OT discrepancy.
+"""The 42 windowed k = 3 pairs of equal Y parity in the diagonal cell at the rate the repository classifies at:
+gamma_0 = 0.05, J = 1, N = 4 and N = 5 (PROOF_F103 section 7.6). Is this rate an accidental restoration for any hard pair?
 
-The classifier `classify_pauli_pair` uses gamma_0 = 0.05 (ChainSystem default) and a GREEDY
-nearest-partner pairing with spec_tol = 1e-6. The proof argues in terms of the OPTIMAL-transport
-distance A(gamma). If greedy and OT disagree near degeneracies, the 'hard' verdict and the proof's
-A(gamma) could diverge. We check, at the exact physical point:
-  (1) greedy max_err  (what the classifier actually thresholds)
-  (2) OT distance     (the proof's A; max optimal-assignment |lambda - (-lambda-2sigma)|)
-  (3) char-poly coefficient gap (normalised L1 over the coefficients of char_L vs char_{-L-2s};
-      the algebraic Delta=0 test, and NOT a sorted element-wise compare, which is not a valid
-      set-equality test)
-and require the two computable-at-every-N measures, greedy and OT, to declare 'broken' for every
-hard pair. Measure (3) is the same multiset test read algebraically; its coefficients overflow
-double range at N=5, so it corroborates at N=4 and is reported as silent at N=5 rather than
-counted as a third vote. If ANY hard pair is OT-exact at gamma=0.05 while greedy says hard (or
-vice versa), that is the hole.
-
-Also: N=5 (attack #3 asks for it explicitly). The pair SET is alphabet-only (same 16 hard
-windowed pairs), but at N=5 each k=3 term places at 3 windows, so the hopping graph and spectrum
-differ. We classify at N=5 and re-test the three measures.
+The two sides come by different routes. The CLASS is read off the masks, with no spectrum and no rate: a pair
+is soft when some set of sites meets every placed X/Y mask in an odd number of sites, and hard when none does
+(PROOF_F103 sections 7.1 and 7.3). The BREAK is read off the computed eigenvalues, on two measures of the
+distance between spec(L) and its mirror image -spec(L) - 2 sigma:
+  bottleneck  the smallest e for which some one-to-one pairing moves no eigenvalue by more than e
+              (framework.diagnostics.f77_trichotomy.spectrum_pairing_error, what classify_pauli_pair thresholds);
+  OT          the largest distance in the pairing of least total distance (section 7.6's A(gamma)), never smaller.
+Each class is held to the measure that is harder on it: a hard pair must show its break on the bottleneck, a
+soft pair must close on OT. At N = 5 each word stands on three windows, at N = 4 on two; the classes agree.
 """
 from __future__ import annotations
 import sys
@@ -38,129 +29,62 @@ if sys.platform == "win32":
 SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import framework as fw
+from framework.diagnostics.f77_trichotomy import spectrum_pairing_error
 from framework.lindblad import lindbladian_pauli_dephasing
 from framework.pauli import _build_kbody_chain
 
-DIAG = {"I", "Z"}
+GAMMA = 0.05
+TOL = 1e-6
 
 
-def measures(pair, gamma, N):
-    H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in pair])
-    L = lindbladian_pauli_dephasing(H, [gamma] * N, dephase_letter="Z")
-    sig = N * gamma
-    ev = np.linalg.eigvals(L)
-    tgt = -ev - 2 * sig
-    # OT
-    cost = np.abs(ev[:, None] - tgt[None, :])
-    r, c = linear_sum_assignment(cost)
-    ot = float(cost[r, c].max())
-    # greedy (mirror the classifier exactly)
-    used = np.zeros(len(ev), dtype=bool)
-    gmax = 0.0
-    for i in range(len(ev)):
-        if used[i]:
-            continue
-        target = -ev[i] - 2 * sig
-        dists = np.abs(ev - target)
-        dists[used] = np.inf
-        bj = int(np.argmin(dists))
-        if bj != i:
-            used[i] = True
-            used[bj] = True
-        else:
-            used[i] = True
-        gmax = max(gmax, float(dists[bj]))
-    # charpoly gap: the ALGEBRAIC Delta(x;gamma)=0 test. |coeff(char_L) - coeff(char_{-L-2s})|,
-    # L1, normalised by coeff scale. This is the true multiset-equality / Delta object (a sorted
-    # element-wise compare of two DIFFERENT spectra is NOT a valid set-equality test).
-    pa = np.poly(ev)
-    pb = np.poly(tgt)
-    scale = np.max(np.abs(pa)) + np.max(np.abs(pb)) + 1e-300
-    cp = float(np.sum(np.abs(pa - pb)) / scale)
-    return gmax, ot, cp
-
-
-def hard_pairs(N):
-    chain = fw.ChainSystem(N=N)
-    k = 3
+def cell_pairs(k=3):
     terms = [t for t in product("IXYZ", repeat=k)
-             if not all(L == "I" for L in t) and fw.klein_index(t) == (0, 1)
-             and any(L not in DIAG for L in t)]
-    out = []
-    for t1, t2 in combinations_with_replacement(terms, 2):
-        if (sum(c == "Y" for c in t1) % 2) != (sum(c == "Y" for c in t2) % 2):
-            continue
-        cls = fw.classify_pauli_pair(chain, [t1, t2], dephase_letter="Z")
-        out.append((t1, t2, cls))
-    return out
+             if fw.klein_index(t) == (0, 1) and any(c in "XY" for c in t)]
+    y = lambda t: t.count("Y") % 2
+    return [(a, b) for a, b in combinations_with_replacement(terms, 2) if y(a) == y(b)]
+
+
+def soft_by_masks(pair, N):
+    """Some set of sites that meets every placed X/Y mask in an odd number of sites."""
+    masks = {sum(1 << (l + j) for j, c in enumerate(t) if c in "XY") for t in pair for l in range(N - len(t) + 1)}
+    return any(all(bin(s & m).count("1") % 2 for m in masks) for s in range(2 ** N))
+
+
+def breaks(pair, N):
+    H = _build_kbody_chain(N, [tuple(t) + (1.0,) for t in pair])
+    ev = np.linalg.eigvals(lindbladian_pauli_dephasing(H, [GAMMA] * N, dephase_letter="Z"))
+    cost = np.abs(ev[:, None] + ev[None, :] + 2 * N * GAMMA)
+    r, c = linear_sum_assignment(cost)
+    return spectrum_pairing_error(ev, N * GAMMA), float(cost[r, c].max())
 
 
 def run(N):
-    GAMMA = 0.05
-    TOL = 1e-6
-    pairs = hard_pairs(N)
-    hard = [p for p in pairs if p[2] == "hard"]
-    soft = [p for p in pairs if p[2] == "soft"]
+    rows = [("".join(a) + "+" + "".join(b), soft_by_masks((a, b), N), *breaks((a, b), N)) for a, b in cell_pairs()]
+    hard = [r for r in rows if not r[1]]
+    soft = [r for r in rows if r[1]]
     print(f"\n===== N={N}, gamma_0={GAMMA}, J=1.0  (k=3 windowed diagonal cell) =====")
-    print(f"  classifier: hard={len(hard)}  soft={len(soft)}")
-    print(f"  {'pair':16s} {'greedy':>10s} {'OT':>10s} {'charpolygap':>12s}  verdict")
-    worst_soft_ot = 0.0
-    worst_soft_cp = 0.0
-    hard_all_broken = True
-    cp_finite = 0          # hard pairs where the char-poly gap is computable at all
-    cp_broken = 0          # ... and declares BROKEN
-    hard_min = (None, np.inf)
-    for (t1, t2, _) in hard:
-        lab = "".join(t1) + "+" + "".join(t2)
-        g, ot, cp = measures([t1, t2], GAMMA, N)
-        # The VERDICT rests on greedy + OT only. The char-poly gap is the same multiset test read
-        # algebraically, and it overflows to nan at N=5 (the coefficients of a 4^N x 4^N char-poly
-        # exceed double range), so it is counted where it is finite and reported separately.
-        broken = (ot > TOL) and (g > TOL)
-        hard_all_broken = hard_all_broken and broken
-        if np.isfinite(cp):
-            cp_finite += 1
-            cp_broken += int(cp > TOL)
-        if ot < hard_min[1]:
-            hard_min = (lab, ot)
-        flag = "" if broken else "  <-- NOT broken on some measure!"
-        print(f"  {lab:16s} {g:10.3e} {ot:10.3e} {cp:12.3e}  {'BROKEN' if broken else 'EXACT'}{flag}")
-    for (t1, t2, _) in soft:
-        g, ot, cp = measures([t1, t2], GAMMA, N)
-        worst_soft_ot = max(worst_soft_ot, max(g, ot))
-    worst_soft = worst_soft_ot
-    print(f"  --- soft pairs: worst break over all soft = {worst_soft:.3e} "
-          f"({'all exact' if worst_soft < TOL else 'A SOFT PAIR BREAKS'})")
-    print(f"  --- hard pairs: every hard broken on greedy AND OT = {hard_all_broken}")
-    print(f"  --- char-poly gap (informational): finite on {cp_finite}/{len(hard)} hard pairs, "
-          f"BROKEN on {cp_broken} of those"
-          f"{' -- overflowed to nan, contributes nothing here' if cp_finite == 0 else ''}")
-    print(f"  --- hard min OT distance (closest to spec-exact) = {hard_min[1]:.3e} ({hard_min[0]})")
-    return hard_all_broken, worst_soft < TOL, cp_finite, cp_broken, len(hard)
-
-
-def cp_sentence(N, cp_finite, cp_broken, n_hard):
-    """Say what the char-poly measure actually did at this N, from the counts, never from memory."""
-    if cp_finite == 0:
-        return f"at N={N} it overflows double range on all {n_hard} and is silent"
-    if cp_broken == cp_finite == n_hard:
-        return f"at N={N} it is computable on all {n_hard} hard pairs and breaks on all of them"
-    return (f"at N={N} it is computable on {cp_finite}/{n_hard} and breaks on {cp_broken} of those"
-            f"{'  <-- DISAGREES with greedy/OT' if cp_broken < cp_finite else ''}")
+    print(f"  by the masks: hard={len(hard)}  soft={len(soft)}")
+    assert (len(hard), len(soft)) == (16, 26), (N, len(hard), len(soft))
+    assert all(ot >= bottleneck for _, _, bottleneck, ot in rows), (N, "OT below the bottleneck")
+    print(f"  {'pair':16s} {'bottleneck':>11s} {'OT':>10s}")
+    for lab, _, bottleneck, ot in hard:
+        print(f"  {lab:16s} {bottleneck:11.3e} {ot:10.3e}{'' if bottleneck > TOL else '  <-- hard and not broken'}")
+    least = min(hard, key=lambda r: r[2])
+    least_ot = min(hard, key=lambda r: r[3])
+    worst = max(soft, key=lambda r: r[3])
+    print(f"  --- hard: smallest break {least[2]:.3e} on the bottleneck ({least[0]}), {least_ot[3]:.3e} on OT ({least_ot[0]})")
+    print(f"  --- soft: largest OT distance {worst[3]:.3e} ({worst[0]})")
+    return least[2] > TOL and worst[3] < TOL
 
 
 def main():
-    ok4 = run(4)
-    ok5 = run(5)
+    ok = [run(4), run(5)]
     print()
-    if ok4[0] and ok4[1] and ok5[0] and ok5[1]:
-        print("VERDICT(attack #3 physical): at gamma=0.05 J=1, every hard pair is broken on both")
-        print("  deciding measures (greedy and OT, the rigorous multiset distance) and every soft")
-        print("  pair is exact, at N=4 AND N=5. The algebraic char-poly gap is not a third vote:")
-        print(f"  {cp_sentence(4, *ok4[2:])}, and {cp_sentence(5, *ok5[2:])}.")
-        print("  The physical test gamma is not an accidental restoration for any hard pair.")
-    else:
-        print("VERDICT(attack #3 physical): POTENTIAL HOLE -- a discrepancy at the physical point.")
+    if not all(ok):
+        print("FAIL: a class read off the masks does not show in the spectrum at gamma_0 = 0.05")
+        sys.exit(1)
+    print("PASS: at gamma_0 = 0.05, J = 1 every pair the masks call hard is broken and every one they call soft")
+    print("  is closed, at N = 4 and N = 5; the rate is no accidental restoration for any hard pair.")
 
 
 if __name__ == "__main__":

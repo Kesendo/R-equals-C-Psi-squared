@@ -6,9 +6,6 @@ For each dephase D, the off-y_par(D) sector has 32 templates. Pairs (with
 self): 32 * 33 / 2 = 528 pairs.
 
 Also classify pairs in the on-y_par(D) sector to confirm hard count = 228.
-
-Also test the tensor-sum lemma: for a pair (P, Q) in off-y_par(D), build
-H = chain(P) + chain(Q) and decompose by joint non-I support.
 """
 
 import os
@@ -18,10 +15,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-RESULTS_DIR = (
-    r"D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared"
-    r"\simulations\results"
-)
+RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 os.makedirs(RESULTS_DIR, exist_ok=True)
 OUT_LOG = os.path.join(RESULTS_DIR, "f111_pair_off_ypar_verify.txt")
 f_log = open(OUT_LOG, "w", buffering=1)

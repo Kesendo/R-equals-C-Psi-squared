@@ -31,8 +31,9 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         applications give −1 on the bit_b-odd strings and close back on the even ones.</item>
 ///   <item>Layer 1 (F1): Π·L·Π⁻¹ = −L − 2σ·I. At γ=0 truly, the residual closes
 ///         (Π·L·Π⁻¹ = −L). The −1 is two 90° rotations summed (i² = −1).</item>
-///   <item>Layer 2 (F80): Spec(M) = ±2i · Spec(H_non-truly). H's real spectrum
-///         (energies) is rotated 90° onto M's imaginary spectrum (rates). Bit-exact
+///   <item>Layer 2 (F80): Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all
+///         stand on one side of ρ. H's real spectrum
+///         (energies) is rotated 90° onto M's imaginary spectrum (frequencies). Bit-exact
 ///         verified N=3..7 + k-body extensions (PROOF_F80_BLOCH_SIGNWALK.md).</item>
 ///   <item>Layer 3 (CORE_ALGEBRA θ-compass): θ = arctan(√(4CΨ − 1)) measures the
 ///         angular distance from the CΨ = 1/4 boundary. θ = 0° at the boundary,
@@ -119,7 +120,7 @@ public sealed class Pi2I4MemoryLoopClaim : Claim
             yield return new InspectableNode("companion to halving ladder",
                 summary: "Pi2DyadicLadder = multiplicative Z₂ inversion (a_n · a_{2-n} = 1, two-step); this = rotational Z₄ inversion (i^4 = 1, four-step); both are d=2 read from two sides");
             yield return new InspectableNode("F80 entry",
-                summary: "Spec(M) = ±2i · Spec(H_non-truly); the i is the 90° rotation from H's energy axis to M's rate axis");
+                summary: "Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all stand on one side of ρ; the i is the 90° rotation from H's energy axis to M's frequency axis");
             yield return new InspectableNode("θ-compass entry",
                 summary: "θ = arctan(√(4CΨ − 1)) ranges 0° → 90° as CΨ moves from 1/4 boundary to the asymptotic limit; framework's original 90° anchor (CORE_ALGEBRA.md, 2025-12)");
             yield return new InspectableNode("powers",

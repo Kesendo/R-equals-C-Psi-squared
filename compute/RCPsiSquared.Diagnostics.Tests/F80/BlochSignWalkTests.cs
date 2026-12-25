@@ -35,13 +35,15 @@ public class BlochSignWalkTests
         Assert.Throws<ArgumentException>(() => BlochSignWalk.PredictMSpectrumImaginaryParts(chain, terms));
     }
 
-    [Fact]
-    public void XYAlone_GivesOpenChainSineSpectrumScaled()
+    [Theory]
+    [InlineData(1.0)]
+    [InlineData(0.7)]
+    public void XYAlone_GivesOpenChainSineSpectrumScaled(double J)
     {
         // For pure XY (Π²-odd), F80 says imaginary parts of M = ±2·λ_H, with multiplicity ×2^N
         // per H eigenvalue. Diagnostic: print the cluster contents on failure so the test
         // documents what the implementation actually produces.
-        var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05);
+        var chain = new ChainSystem(N: 3, J: J, GammaZero: 0.05);
         var terms = new[] { new PauliPairBondTerm(PauliLetter.X, PauliLetter.Y) };
         var spec = BlochSignWalk.PredictMSpectrumImaginaryParts(chain, terms);
 
@@ -50,6 +52,11 @@ public class BlochSignWalkTests
         int totalMult = spec.Values.Sum();
         Assert.True(totalMult == 64, $"expected total mult 4^N=64, got {totalMult}; spec = [{dump}]");
 
+        // The two bonds anticommute, so H² = 2J² and the energies are ±√2·J, four times each.
+        foreach (double value in new[] { 2 * Math.Sqrt(2) * J, -2 * Math.Sqrt(2) * J })
+            Assert.True(spec.Count(kv => Math.Abs(kv.Key - value) < 1e-9 && kv.Value == 32) == 1,
+                $"expected {value:G6}→32; spec = [{dump}]");
+
         // Spectrum must be ±-symmetric: every key k has its mirror −k with equal multiplicity.
         foreach (var (key, mult) in spec)
         {
@@ -57,10 +64,6 @@ public class BlochSignWalkTests
             Assert.True(spec.TryGetValue(mirror, out var mirrorMult) && mirrorMult == mult,
                 $"asymmetric cluster: {key:G6}→{mult} but {mirror:G6}→{(spec.TryGetValue(mirror, out var m) ? m.ToString() : "missing")}; spec = [{dump}]");
         }
-
-        // Multiple non-zero clusters expected (Π²-odd → non-trivial spectrum).
-        Assert.True(spec.Count > 1 || (spec.Count == 1 && !spec.ContainsKey(0.0)),
-            $"trivial spectrum for non-trivial Π²-odd term; spec = [{dump}]");
     }
 
     [Fact]
@@ -81,7 +84,7 @@ public class BlochSignWalkTests
     public void MixedSignSum_IsRejected_SameSignSumsAreNot()
     {
         // F80's identity holds for Π²-odd bonds sharing one Step-5 sign (s = +1 for XY, YX;
-        // s = −1 for XZ, ZX). A mixed sum such as XY+XZ has M = −2i·H_L⊗I + 2i·I⊗H_Rᵀ, whose
+        // s = −1 for XZ, ZX). A mixed sum such as XY+XZ has M = −2i·H_Y⊗I + 2i·I⊗H_Zᵀ, whose
         // spectrum is in general not 2i·Spec(H) (the Python twin's test reads it for XY+XZ); the
         // predictor declines such sums as outside the proven scope.
         var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05);
@@ -110,12 +113,14 @@ public class BlochSignWalkTests
     }
 
     [Fact]
-    public void NonChainTopology_IsRejected()
+    public void Star_GivesTheSpokeLadder()
     {
-        // F80's Bloch sign-walk is proven for the open chain only; a star/ring ChainSystem
-        // is rejected rather than silently producing an unverified spectrum.
-        var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05, Topology: TopologyKind.Star);
+        // H = X_hub·(Y_1 + Y_2 + Y_3): energies ±3 (twice each) and ±1 (six times each), so M has
+        // ±6 with multiplicity 2·2^4 and ±2 with 6·2^4.
+        var star = new ChainSystem(N: 4, J: 1.0, GammaZero: 0.05, Topology: TopologyKind.Star);
         var terms = new[] { new PauliPairBondTerm(PauliLetter.X, PauliLetter.Y) };
-        Assert.Throws<ArgumentException>(() => BlochSignWalk.PredictMSpectrumImaginaryParts(chain, terms));
+        var spec = BlochSignWalk.PredictMSpectrumImaginaryParts(star, terms);
+        Assert.Equal(new[] { (-6.0, 32), (-2.0, 96), (2.0, 96), (6.0, 32) },
+            spec.OrderBy(kv => kv.Key).Select(kv => (Math.Round(kv.Key, 9), kv.Value)).ToArray());
     }
 }

@@ -19,7 +19,7 @@ either 3 diagonal letters (an all-diagonal "pure-D template", n_X=n_Y=0) or exac
     and the 16 pairs it calls hard are soft. Clause (a) holds at every N. See
     PROOF_F103 §6 and f87_z2cubed_n_boundary.py.
 
-Consequences (the open 42:8 closed form):
+Consequences (the 42:8 count):
   * single-diagonal pairs: 8 adjacent (hard) + 13 non-adjacent (soft), symmetric in y_par.
   * all-diagonal templates (4 of them: D at one site, or DDD) -> 34 hard pairs
     (= 55 - 21 = pairs in that y_par minus the 21 single-diagonal pairs).
@@ -28,8 +28,8 @@ Consequences (the open 42:8 closed form):
   => hard = (34 + 8):(0 + 8) = 42:8 for Z,X and 8:42 (Y-inversion) for Y; soft 13:13.
 
 The two atomic sub-rules (a),(b) are the F87 mechanism at the term level; (a) is the
-k=3 face of F111's pure-D template rule. Verified here; a palindrome-level proof of the
-atomic rules is the remaining layer.
+k=3 face of F111's pure-D template rule. Verified here; both follow from one criterion, hard
+exactly when H's hopping graph is not bipartite (PROOF_F103 section 7).
 """
 from __future__ import annotations
 import sys

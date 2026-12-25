@@ -10,12 +10,14 @@ largest distance of any matching). Where the sort exceeds the min-sum assignment
 orders of magnitude, the recorded number is the sort's misordering, not the spectrum.
 
 Where the sort and the min-sum assignment agree, the second block reads the eigenvalue cluster the largest nearest-mirror
-distance sits in: its centre c, the nullities of L - c and (L - c)^2 by SVD (a Jordan-2 block
+distance sits in (for star_N6 and K4 the cluster at -sigma): its centre c, the nullities of L - c and (L - c)^2 by SVD (a Jordan-2 block
 adds one to the second and not the first; the cluster size equal to the second nullity
 leaves no block larger than 2), and the eigensolver's scale at a Jordan-2 eigenvalue,
 sqrt(eps) * ||L||_2. The nullity read is valid only at the exact eigenvalue: every c here
 is an integer, recovered by rounding to 1e-6. The K4 factor of the disconnected N = 8 anchor (K4 plus a
 disjoint 4-chain, a C# block-spectrum run) is read at its centre -sigma, where its defect is.
+
+The distances of the first block follow the number of BLAS threads; the block counts do not.
 
 Run: python simulations/f1_pairing_anchor_recheck.py   (a few minutes; the N = 6 SVDs dominate)
 """
@@ -85,4 +87,4 @@ def complete_bonds(n):
 
 
 for name, n, bonds in CASES[1:] + [("K4 (factor of the N = 8 anchor)", 4, complete_bonds(4))]:
-    jordan_reading(name, n, bonds, at_centre=name.startswith("K4"))
+    jordan_reading(name, n, bonds, at_centre=name.startswith(("K4", "star")))

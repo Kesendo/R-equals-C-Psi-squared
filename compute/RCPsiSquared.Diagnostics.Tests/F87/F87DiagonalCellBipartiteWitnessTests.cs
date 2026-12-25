@@ -36,8 +36,8 @@ public class F87DiagonalCellBipartiteWitnessTests
     [Fact]
     public void StandardSet_TierIsTier1Derived()
     {
-        // bipartite ⟹ soft is derived (chiral K); the converse (non-bipartite ⟹ hard) is derived
-        // modulo standard perturbation theory (§7.5/§7.6). Promoted to Tier1Derived 2026-06-08.
+        // bipartite ⟹ soft by the chiral K; non-bipartite ⟹ hard by the count of the two ends of
+        // the spectrum (PROOF_F103 §7.3).
         foreach (var w in F87DiagonalCellBipartiteWitness.StandardSet(MakeChainN4()))
             Assert.Equal(Tier.Tier1Derived, w.Tier);
     }
@@ -90,14 +90,28 @@ public class F87DiagonalCellBipartiteWitnessTests
     }
 
     [Fact]
-    public void XDephWitness_RotationToEigenbasis_IsBipartiteAndSoft()
+    public void XDephWitness_IsBipartiteAndSoft()
     {
-        // ZZX+XZZ is the Z↔X mirror of the soft Z-deph witness; bipartite only in the X
-        // eigenbasis, so this exercises the dephase-letter-relative rotation.
+        // ZZX+XZZ under X is the Z↔X mirror of the soft Z-deph witness.
         var w = Named("ZZX_XZZ_X_soft");
         Assert.Equal(PauliLetter.X, w.DephaseLetter);
         Assert.True(w.IsBipartite);
         Assert.Equal(TrichotomyClass.Soft, w.ActualClass);
+    }
+
+    [Theory]
+    [InlineData("ZZX", "ZXZ", PauliLetter.X)]
+    [InlineData("XXY", "XYX", PauliLetter.Y)]
+    public void HardPairOffTheZAxis_NeedsTheRotation(string first, string second, PauliLetter dephase)
+    {
+        // Both words flip an odd number of bits in the computational basis, so there the hopping graph
+        // is bipartite; in the eigenbasis of the dephasing letter it has the triangle.
+        static PauliTerm Term(string word) =>
+            new(word.Select(c => Enum.Parse<PauliLetter>(c.ToString())).ToArray(), Complex.One);
+        var terms = new[] { Term(first), Term(second) };
+        var result = BipartiteChirality.Classify(MakeChainN4(), terms, dephase);
+        Assert.False(result.IsBipartite);
+        Assert.Equal(TrichotomyClass.Hard, result.ActualClass);
     }
 
     [Fact]

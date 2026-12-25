@@ -2,9 +2,9 @@ namespace RCPsiSquared.Core.Lindblad;
 
 public enum HamiltonianClass
 {
-    /// <summary>Bilinear nearest-neighbour bond Hamiltonians (XY, Heisenberg, etc.).</summary>
+    /// <summary>Bond Hamiltonians whose words have a letter X, Y or Z on both sites (XY, XX + YZ, etc.).</summary>
     Main,
-    /// <summary>Single-body Hamiltonians (e.g. uniform field).</summary>
+    /// <summary>P⊗I + I⊗P on every bond: a field of strength deg(l) at site l.</summary>
     SingleBody,
 }
 
@@ -50,7 +50,7 @@ public static class PalindromeResidualScaling
         };
     }
 
-    /// <summary>Adjacent-N ratio ‖M(N+1)‖²/‖M(N)‖²: main 4·N/(N−1); single-body 4·(2N−1)/(2N−3).</summary>
+    /// <summary>Adjacent-N ratio ‖M(N+1)‖²/‖M(N)‖² along the chain: main 4·N/(N−1); single-body 4·(2N−1)/(2N−3).</summary>
     public static double AdjacentRatio(int N, HamiltonianClass cls)
     {
         if (N < 2) throw new ArgumentOutOfRangeException(nameof(N), $"N must be ≥ 2; got {N}");

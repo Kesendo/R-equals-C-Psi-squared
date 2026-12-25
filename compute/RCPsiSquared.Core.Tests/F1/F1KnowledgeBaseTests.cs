@@ -1,8 +1,10 @@
+using System.Numerics;
 using RCPsiSquared.Core.Confirmations;
 using RCPsiSquared.Core.F1;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
 using RCPsiSquared.Core.Lindblad;
+using RCPsiSquared.Core.Pauli;
 
 namespace RCPsiSquared.Core.Tests.F1;
 
@@ -29,6 +31,34 @@ public class F1KnowledgeBaseTests
         var claim = new PalindromeResidualScalingClaim(N, cls);
         Assert.Equal(expected, claim.Factor, 9);
         Assert.Equal(Tier.Tier1Derived, claim.Tier);
+    }
+
+    [Theory]
+    [InlineData(HamiltonianClass.Main, "XX+YZ")]
+    [InlineData(HamiltonianClass.SingleBody, "IY+YI")]
+    public void Scaling_Verify_MeasuresTheResidualOfItsOwnClass(HamiltonianClass cls, string hamiltonian)
+    {
+        // The prediction is 128 · F(N), both numbers from closed forms, so a residual that comes out zero drifts.
+        foreach (int N in new[] { 2, 3, 4 })
+        {
+            var report = new PalindromeResidualScalingClaim(N, cls).Verify();
+            Assert.False(report.IsDrift, report.Description);
+            Assert.NotNull(report.Magnitude);
+            Assert.Contains(hamiltonian, report.Description);
+            Assert.Contains("c_H · F = 128 · ", report.Description);
+        }
+    }
+
+    [Fact]
+    public void Scaling_Verify_DriftsOnAnotherBond()
+    {
+        // The same reading on a chain whose residual is not 128 · F(N): XX+YY, whose M is zero, and twice XX+YZ.
+        var claim = new PalindromeResidualScalingClaim(3, HamiltonianClass.Main);
+        DriftReport On(string label, double size, params PauliLetter[] l) => claim.VerifyOnChain(
+            new[] { (l[0], l[1], new Complex(size, 0)), (l[2], l[3], new Complex(size, 0)) }, label);
+        Assert.False(On("XX+YZ", 1, PauliLetter.X, PauliLetter.X, PauliLetter.Y, PauliLetter.Z).IsDrift);
+        Assert.True(On("XX+YY", 1, PauliLetter.X, PauliLetter.X, PauliLetter.Y, PauliLetter.Y).IsDrift);
+        Assert.True(On("2(XX+YZ)", 2, PauliLetter.X, PauliLetter.X, PauliLetter.Y, PauliLetter.Z).IsDrift);
     }
 
     [Fact]
@@ -138,6 +168,10 @@ public class F1KnowledgeBaseTests
         Assert.Equal(256.0, kb.MainScaling.Factor, 9);
         // single-body F = (D2 / 2) · 4^(N−2) = 10 · 64 = 640
         Assert.Equal(640.0, kb.SingleBodyScaling.Factor, 9);
+        // The texts name the graph given and carry no ratio of neighbouring N, which is the chain's.
+        Assert.Contains("D2 = 20 → F = 640", kb.SingleBodyScaling.Summary);
+        Assert.Contains("B = 4 → F = 256", kb.MainScaling.Summary);
+        Assert.DoesNotContain("ratio", kb.SingleBodyScaling.DisplayName + kb.SingleBodyScaling.Summary);
     }
 
     [Fact]

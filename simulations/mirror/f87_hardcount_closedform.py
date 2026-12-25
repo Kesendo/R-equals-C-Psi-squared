@@ -11,7 +11,7 @@ has reached its window floor. There hardness ⟺ different (1+x)-adic valuation,
   - dressed by the 2^(2k-3) Klein / y-parity constant, this is the WindowedObstructionScan hard count.
 
 This script checks every step bit-exact against direct enumeration, plus the agent's d=3 closed form and
-the convolutional free-distance (constant 4) vs minimum-odd-weight (2k-3) distinction.
+the distinction between the convolutional free distance (4 from k = 4 on) and the minimum odd weight (2k-3).
 """
 from __future__ import annotations
 

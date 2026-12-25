@@ -115,7 +115,7 @@ class:
   Hamiltonian          class    c_H (N=2)    N=3 meas/pred    N=4 meas/pred    N=5 meas/pred
   IX+IY (soft)          main    6.4000e+01    1.000000         1.000000         1.000000
   XY+YZ (hard)          main    1.9200e+02    1.000000         1.000000         1.000000
-  XX+YZ (hard)          main    1.2800e+02    1.000000         1.000000         1.000000
+  XX+YZ (soft)          main    1.2800e+02    1.000000         1.000000         1.000000
   IY+YI (soft)   single_body    1.2800e+02    1.000000         1.000000         1.000000
   IZ+ZI (hard)   single_body    1.2800e+02    1.000000         1.000000         1.000000
 ```
@@ -192,8 +192,12 @@ Verified to machine precision (m/p = 1.000000) on:
 | K_N      | 4 | 6 | 36 | 1.000000 | 1.000000 |
 | K_N      | 5 | 10 | 80 | 1.000000 | 1.000000 |
 
-Anchor c_H is **graph-independent** (a one-bond Hamiltonian on N=2 fixes
-it for every Hamiltonian, on every topology). Only the graph invariants
+Anchor c_H is **graph-independent**: for words with a letter X, Y or Z on both
+sites, and for IY+YI and IZ+ZI, a one-bond Hamiltonian on N=2 fixes it on every
+topology. (A word with an identity leg alone, IX+IY in the table above, is a field
+whose strength at a site counts the bonds that place it there; it follows the
+main-class formula where no site is hit twice, as on the chain, and not on K_N, see
+[the general-topology proof](../../docs/proofs/PROOF_F1_GENERAL_TOPOLOGY.md#statement).) Only the graph invariants
 B and D2 enter, both linear in graph structure. No higher-order graph
 invariants (cycle count, triangle count, hub presence) appear, even for
 graphs that have them (rings have cycles, stars have hubs, K_N has

@@ -159,6 +159,8 @@ public class TwoTermPalindromeRoutingTests
     [InlineData("AB", "XX")]  // unknown letter 'A'/'B'
     [InlineData("X", "YY")]   // one-letter term
     [InlineData("XXX", "YY")] // three-letter term
+    [InlineData("XI", "ZZ")]  // the identity is not in the table
+    [InlineData("IY", "YI")]
     public void Routing_RejectsMalformedTerms(string a, string b)
     {
         Assert.ThrowsAny<System.ArgumentException>(() => TwoTermPalindromeRouting.Classify(a, b));
