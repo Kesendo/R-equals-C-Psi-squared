@@ -313,7 +313,7 @@ for t in np.linspace(0.1, 3.0, 60):
     if abs(t - 1.30) < 0.03 or abs(t - best_chi_t) < 0.03:
         print(f"{t:>6.2f} {S_avg:>12.4f} {S_0:>10.4f} {S_1:>10.4f} {chi:>10.4f}")
 
-print(f"\n  BEST: chi = {best_chi:.4f} bits at t = {best_chi_t:.2f}")
+print(f"\n  BEST of the 60 times: chi = {best_chi:.4f} bits at t = {best_chi_t:.2f}")
 print(f"  GPT:  chi = 0.529 bits at t = 1.30")
 
 # ================================================================
@@ -339,7 +339,7 @@ for t in np.linspace(0.1, 3.0, 60):
     if abs(t - 1.30) < 0.03 or abs(t - best_icoh_t) < 0.03:
         print(f"{t:>6.2f} {S_B:>10.4f} {S_RB:>10.4f} {I_coh:>10.4f}")
 
-print(f"\n  BEST: I_coh = {best_icoh:.4f} qubits at t = {best_icoh_t:.2f}")
+print(f"\n  BEST of the 60 times: I_coh = {best_icoh:.4f} qubits at t = {best_icoh_t:.2f}")
 print(f"  at t = 1.30: {coherent_information(expm(L * 1.30))[2]:.4f}")
 print(f"  GPT:  I_coh = 0.185 qubits at t = 1.30")
 
@@ -359,7 +359,7 @@ for g, *given in [(0.001, 0.933, 0.625, 0.516), (0.010, 0.923, 0.605, 0.438), (0
                   (0.100, 0.841, 0.458, -0.040), (0.200, 0.771, 0.363, -0.335)]:
     print("  {:.3f}  {:.3f}   {:.3f}   {:>6.3f}".format(g, *same_row(given, 2.0, g, 1.30)))
 
-print(f"\nOur results:")
+print(f"\nOur results, each the best of 60 times, 0.049 apart:")
 print(f"{'gamma':>8} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")
 print(f"{'-'*55}")
 
@@ -431,7 +431,7 @@ for jsb, *given, t in [(1.0, 0.850, 0.471, 0.088, 1.15), (1.5, 0.861, 0.499, 0.1
                        (2.0, 0.884, 0.529, 0.185, 1.30), (3.0, 0.830, 0.394, 0.015, 0.95)]:
     print("  {:.1f}    {:.3f}   {:.3f}   {:>6.3f}   {:.2f}".format(jsb, *same_row(given, jsb, 0.05, t), t))
 
-print(f"\nOur results:")
+print(f"\nOur results, each the best of 60 times, 0.049 apart:")
 print(f"{'J_SB':>6} {'F_avg':>8} {'t_opt':>6} {'Holevo':>8} {'t_opt':>6} {'I_coh':>8} {'t_opt':>6}")
 print(f"{'-'*55}")
 

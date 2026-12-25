@@ -35,7 +35,7 @@ gate averages out, a slow one counts by what falls before the reading, and feedb
 raises the mediator's noise harms. The March "time-resolved decoder"
 loses its resolution figure to its missing control, run here: γ₂ doubled
 at t = 5 imprints at most 0.013 in absolute MI at any lag read (every half unit),
-systematic but small, and the readable form of that fact is the full channel analysis
+systematic but small. From another start, |+⟩⁵, the profile is well readable
 ([γ as Signal](GAMMA_AS_SIGNAL.md): 15.5 bits as a local estimate, for rate
 changes of 0.02 per site at 1% readout noise, and, with ten observables and no
 readout noise, four profiles told apart without an error).
@@ -48,8 +48,9 @@ number on this page:
 [The Blind Site](../seats/THE_BLIND_SITE.md) §7 runs an **eleven**-site chain (not the
 five-site one used here), observes I(A:B) between five-site halves (not the
 end-pair MI used here), averages it over t = 0 to 20 (not read at t = 5), and
-prepares a reflection-odd single excitation, for
-which the centre is an exact node of every mode the state occupies. There the
+prepares a reflection-odd single excitation. The centre is a node of every mode that
+state occupies, so with the other sites dark its γ does nothing; with 0.05 on each of
+them the state comes to the centre, and there the
 mediator's own γ eventually **helps**: the response to γ_M is not monotone, and
 past a crossover there is on average **more** of the correlation than without that noise, 10.8 %
 more at γ_M = 100, while the mean occupation of the centre falls from 0.0663 to
@@ -302,9 +303,8 @@ read back as a result, and no resolution figure survives the control.
 What stands is weaker and still true: doubling γ₂ leaves a small,
 systematic imprint, at most 0.013 in absolute MI at any of these lags (up to ~14%
 of the MI value at the same lag), readable with a precise measurement
-against a known baseline. That is
-exactly the properly instrumented form the question took in
-[γ as Signal](GAMMA_AS_SIGNAL.md): ten observables of the whole chain compared
+against a known baseline. [γ as Signal](GAMMA_AS_SIGNAL.md) asks the question that
+way from another start, |+⟩⁵: ten observables of the whole chain compared
 with the known values of each profile.
 
 This observation directly motivated the
@@ -336,14 +336,14 @@ preparation above, and not from the fidelity of a transferred state.
    chain ends return +36% against the centre's +27%.
 
 4. **AC modulation is no tool of its own.** Fast, it averages out; slow, it counts
-   by the noise that falls before the reading.
+   by how much noise falls before the reading, and when.
 
 5. **No positive feedback.** A mediator whose noise grows with a correlation has more
    noise, and that harms. The other sign was not run.
 
-6. **To read γ, use many observables, not one MI trajectory.** γ₂ doubled at t = 5
+6. **One MI trajectory reads γ weakly.** γ₂ doubled at t = 5
    imprints at most 0.013 in absolute MI at any lag read; the channel analysis with
-   templates is in [γ as Signal](GAMMA_AS_SIGNAL.md).
+   templates, from another start, is in [γ as Signal](GAMMA_AS_SIGNAL.md).
 
 ### A naming caution
 

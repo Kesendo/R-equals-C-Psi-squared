@@ -67,7 +67,7 @@ GPT claims: 0.529 bits/use at t = 1.30
   1.28       0.9443    -0.0000     0.8502     0.5191
   1.33       0.9496    -0.0000     0.8308     0.5343
 
-  BEST: chi = 0.5343 bits at t = 1.33
+  BEST of the 60 times: chi = 0.5343 bits at t = 1.33
   GPT:  chi = 0.529 bits at t = 1.30
 
 ================================================================================
@@ -97,7 +97,7 @@ I_coh = S(rho_B) - S(rho_RB), R maximally entangled with A at the start
   1.28     0.9443     0.7711     0.1732
   1.33     0.9496     0.7624     0.1872
 
-  BEST: I_coh = 0.1872 qubits at t = 1.33
+  BEST of the 60 times: I_coh = 0.1872 qubits at t = 1.33
   at t = 1.30: 0.1847
   GPT:  I_coh = 0.185 qubits at t = 1.30
 
@@ -118,7 +118,7 @@ The same rows recomputed, all at t = 1.30:
   0.100  0.843   0.458   -0.040
   0.200  0.772   0.363   -0.335
 
-Our results:
+Our results, each the best of 60 times, 0.049 apart:
    gamma    F_avg  t_opt   Holevo  t_opt    I_coh  t_opt
 -------------------------------------------------------
    0.001   0.9350   1.33   0.6325   1.33   0.5261   1.33
@@ -142,7 +142,7 @@ The same rows recomputed, each at its t_opt:
   2.0    0.886   0.529    0.185   1.30
   3.0    0.834   0.394    0.015   0.95
 
-Our results:
+Our results, each the best of 60 times, 0.049 apart:
   J_SB    F_avg  t_opt   Holevo  t_opt    I_coh  t_opt
 -------------------------------------------------------
    1.0   0.8519   1.13   0.4950   1.03   0.1493   1.03

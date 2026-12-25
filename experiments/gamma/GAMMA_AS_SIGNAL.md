@@ -192,8 +192,7 @@ doubles at t=10), slow sinusoidal drift, γ₂ = 0.05 + 0.03·sin(2πt/15).
   against 0.545 at t = 12. The mutual information of the two ends answers too,
   but by 0.000002 per step of 0.1 at most, far below any noise considered here.
 - **Drift:** At t = 4 the purity of qubit 2 lies 0.022 below that of the constant
-  run, at t = 12 only 0.001. From t = 7.5 to 15 the sine runs below its mean and
-  takes back the noise it had added.
+  run, at t = 12 only 0.001.
 
 **Interpretation:** A change of γ in time shows in the purity of the qubit it
 falls on, the only purity read here.
@@ -328,7 +327,7 @@ noise confuses them less?
 
 ### Three independent optimizations
 
-| Optimization | d_min | σ_thresh = d_min/3 | Accuracy at σ=0.05 |
+| Optimization | d_min | σ_thresh = d_min/3 | Right at σ=0.05, of 200 trials |
 |-------------|-------|---------|--------|
 | Baseline (10 features, t=2) | 0.059 | 0.020 | 58% |
 | Extended features (25) | 0.075 | 0.025 | 64% |
@@ -340,9 +339,9 @@ The ten features here are the five single-site purities, the CΨ of the four
 neighbouring pairs and the purity of the end pair, not its mutual information. The six
 times are t = 0.5 to 3 in steps of 0.5.
 
-### Result: the symbols lie 21.5× further apart
+### Result: the closest two symbols lie 21.5× further apart
 
-The optimized configuration achieves **100% classification at σ = 0.10**
+The optimized configuration classifies **all 200 trials right at σ = 0.10**
 (10% measurement noise; the table above shows the σ = 0.05 column, the
 σ = 0.10 row is in the
 [raw data](../../simulations/results/bridge_optimization.txt)). The
@@ -354,8 +353,8 @@ baseline 0.059 (10 features at t = 2), it is 8.7×.
 
 ### What works and why
 
-**Six times instead of one move the symbols 3.1× further apart, and most of that is
-bought.** 6 time points give 60 numbers instead of 10, each with the same σ as before,
+**Six times instead of t = 2 alone move the closest two symbols 3.1× further apart, and
+most of that is bought.** 6 time points give 60 numbers instead of 10, each with the same σ as before,
 and a run is read once, so six times ask for six sets of runs. With the same number
 of runs in all, each reading would be √6 times as noisy, and of the 3.1 only about 1.25
 would be left, less than the contrast gives.
@@ -372,7 +371,7 @@ it would tell the total alone: it is a single XOR mode, an exact eigenmode at
 −2Σγ ([XOR Space](../spectral/XOR_SPACE.md)). The product state
 `|+⟩⁵` exposes site-resolved responses in this protocol.
 
-The ranking of the receivers is an operational result of the stated
+The ranking of the starts is an operational result of the stated
 profile-discrimination protocol.
 
 **The optimizations are multiplicative:** 1.3 × 2.0 × 3.1 ≈ 8× for the

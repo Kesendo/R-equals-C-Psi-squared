@@ -219,7 +219,7 @@ def exchange_sum():
 
 
 def best_ratio(light, t_end=4.0, step=0.01):
-    """The best ratio of the two bonds, the weaker one being 1, over every preparation and every time up to t_end."""
+    """The best ratio of the two bonds, the weaker one being 1, over every preparation and the maxima before t_end."""
     def height(ratio, strong):
         bonds = star(ratio, 1.0) if strong == "sender" else star(1.0, ratio)
         F = three(on_waiting(arrivals(generator(3, bonds, light), 3, 2, t_end, step), 3, 1))

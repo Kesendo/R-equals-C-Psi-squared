@@ -21,9 +21,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// constructs the full 4^N×4^N residual M (reusing <see cref="PalindromeResidual.Build"/>), and
 /// reads the Frobenius norm of the (w=0) and (w=N) sub-blocks. The gate is two-sided: the extreme
 /// blocks are ≈ 0 (the theorem) AND the full M is ≫ 0 (so the vanishing is not the trivial
-/// M=0-everywhere case the truly class gives). The witness can fail: a Pauli-index map that mixes
-/// the weights, or a Z field in H, leaves the two blocks non-zero. The signs of Π it cannot see: on
-/// w=N, L is −2Σγ times the identity, and that arrives on w=0 the same whatever the signs.</para>
+/// M=0-everywhere case the truly class gives). The witness can fail: an index list off by one, or
+/// a Z field in H, leaves the two blocks non-zero. Two mistakes it cannot see: a wrong pair of letters
+/// counted for the weight (Y and Z, or X and Z), since M vanishes there too on the strings with none
+/// and on those with all; and the signs of Π, since on w=N, L is −2Σγ times the identity, and that
+/// arrives on w=0 the same whatever the signs.</para>
 ///
 /// <para>Guard: 4^N ≤ <see cref="MaxDim"/> (= 1024), admitting N ∈ {2,3,4,5}; N=6 (4096²) is
 /// excluded. Children: the w=0 immunity (the assert made visible), the non-trivial full-M gate, the
@@ -57,8 +59,8 @@ public sealed class ZeroSectorImmunityWitness : IInspectable
     /// <summary>‖M‖_F over the whole 4^N×4^N residual. Must be ≫ 0: the non-triviality gate.</summary>
     public double FullResidualNorm { get; }
 
-    /// <summary>True iff the generated H genuinely breaks the global identity M = 0 (its non-identity
-    /// terms span more than one Klein (bit_a,bit_b) cell). If false, the test would be trivial.</summary>
+    /// <summary>Whether the terms of H span more than one Klein (bit_a,bit_b) cell, as nine letter
+    /// pairs on a bond always do. That M ≠ 0 is read off <see cref="FullResidualNorm"/>.</summary>
     public bool IsParityViolating { get; }
 
     private readonly double[] _weightAxis;          // 0..N

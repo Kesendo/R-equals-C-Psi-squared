@@ -344,6 +344,8 @@ def run_test_3(N=4):
         moved = max(moved, two)
         log(f"  {'renumbering ' + str(trial + 1):>14}  {one:>12.1e}  {by_block:>12.1e}  {two:>16.1e}")
     log(f"  {'their length':>14}  {np.linalg.norm(pieces_ref):>12.1e}  {np.linalg.norm(block_ref):>12.1e}  {np.linalg.norm(size_ref):>16.1e}")
+    log("  How the sharing modes are split is the solver's choice: their figures come out")
+    log("  otherwise with another number of threads.")
     log()
 
     # Response matrix: column = site, change of the reading / change of that rate
@@ -361,15 +363,17 @@ def run_test_3(N=4):
     for name, read in readings.items():
         log(f"  {name}")
         log(f"  {'step':>8}  {'singular values':<44}  largest x step")
-        first = []
+        svs = []
         for step in (1e-3, 1e-4, 1e-5, 1e-6):
             responses[name] = response(read, step)
             sv = np.linalg.svd(responses[name], compute_uv=False)
-            first.append(sv[0])
+            svs.append(sv)
             log(f"  {step:>8.0e}  {', '.join(f'{s:.4f}' for s in sv):<44}  {sv[0] * step:.1e}")
-        settles[name], condition[name] = max(first) < 2 * min(first), sv[0] / sv[-1]
+        settles[name], condition[name] = (np.max(svs, 0) < 2 * np.min(svs, 0)).all(), sv[0] / sv[-1]
         if settles[name]:
             log(f"  They settle: the reading has a derivative, condition number {condition[name]:.1f} (each mode at length 1).")
+        elif svs[-1][0] < 2 * svs[0][0]:
+            log("  NOT ALL OF THEM SETTLE: one is zero, or these steps are too coarse for it.")
         else:
             log("  NOT A DERIVATIVE: they grow as the step falls. The reading jumps by the")
             log("  same amount however small the change of the rate.")
@@ -411,8 +415,9 @@ def run_test_3(N=4):
     for name, counts in within.items():
         log(f"  Within 10% from the {name}: {', '.join(str(c) for c in counts)} of {len(test_profiles)}")
     log()
-    assert settles['lone modes'] and settles['block modes'], "a reading with its phase does not settle, or answers nothing"
-    return {'alone': len(lone), 'sharing': d2 - len(lone), 'moved': moved, 'settles': settles, 'sites': N,
+    assert settles['lone modes'] and settles['block modes'], "a reading with its phase does not settle, or leaves a rate unanswered"
+    assert moved > 0.01, "the sharing modes are read alike in every order of the basis states"
+    return {'alone': len(lone), 'sharing': d2 - len(lone), 'settles': settles, 'sites': N,
             'reached': reached, 'fed_alone': fed_alone, 'blocks': len(parts),
             'condition': condition, 'within': within, 'profiles': len(test_profiles)}
 
@@ -638,7 +643,7 @@ def run_test_2(N=3):
 
     log(f"{'Pauli':>8}  {'Total':>10}  {'Site 0':>10}  {'Site 1':>10}  {'Site 2':>10}")
     log("-" * 55)
-    for rank in range(min(15, num)):
+    for rank in range(min(16, num)):
         a = order[rank]
         name = pauli_name(all_idx[a])
         log(f"{name:>8}  {total_sens[a]:>10.6f}  "
@@ -652,7 +657,7 @@ def run_test_2(N=3):
 
     # 3. Oscillation frequency invariance
     log("--- Oscillation frequency check ---")
-    log("Do frequencies change with gamma profile?")
+    log("Do the frequencies above 0.01 change with the gamma profile?")
     log()
 
     found = {}
@@ -664,7 +669,7 @@ def run_test_2(N=3):
 
     assert all(len(f) == len(found['uniform']) for f in found.values()), "the profiles differ in the number of frequencies"
     shift = max(abs(a - b) for f in found.values() for a, b in zip(f, found['uniform']))
-    log(f"Largest shift against the uniform profile: {shift:.4f}")
+    log(f"Largest shift of these against the uniform profile: {shift:.4f}")
     log()
     return shift
 
@@ -867,8 +872,8 @@ if __name__ == "__main__":
     log("Test 3: Palindromic Decoder")
     log(f"  At equal rates {decoder['sharing']} of the {decoder['alone'] + decoder['sharing']} modes share an eigenvalue. Their amplitudes")
     log(f"  {'settle' if decoder['settles']['sharing, by size'] else 'jump'} under a small change of a rate, and renumbering the basis states")
-    log(f"  changes them by up to {decoder['moved']:.1f}: which of several equal modes is read, and how")
-    log("  they are split, is the solver's choice.")
+    log("  changes them: which of several equal modes is read, and how they are split, is")
+    log("  the solver's choice.")
     log(f"  Taken block by block, {decoder['fed_alone']} of the {decoder['reached']} modes in the start's blocks stand alone. Read with their")
     log(f"  phase they answer all {decoder['sites']} rates (condition number {decoder['condition']['block modes']:.1f}, each mode at length 1), for small")
     log(f"  changes; so do the {decoder['alone']} that stand alone in the whole spectrum ({decoder['condition']['lone modes']:.1f}). Of the {decoder['profiles']} test")
@@ -885,7 +890,7 @@ if __name__ == "__main__":
     log("  The profiles are told apart while the state still moves; at t = 200 the")
     log("  states they lead to agree to six decimals.")
     log("  Specific Pauli observables serve as antenna components.")
-    log(f"  Oscillation frequencies shift by at most {freq_shift:.4f} between the profiles.")
+    log(f"  Oscillation frequencies above 0.01 shift by at most {freq_shift:.4f} between the profiles.")
     log()
     log("Test 5: IBM Hardware")
     log("  The spectra pair at these T2* values, as in this model they do at any set of rates.")

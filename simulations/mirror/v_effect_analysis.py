@@ -850,12 +850,12 @@ log(f"""
     and the modes of XX+XY that decay by ~1.31 g^2 at most.
 
   SECTION 3: New Symmetries
-    The palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
-    No other constant pairs the orphans of XX+XY: the most that one takes is {other_constant['XX+XY'][0]} of {other_constant['XX+XY'][1]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
+    For XX+XY the palindrome error matrix E is zero inside XY-weight 0 and 3, and nowhere else on the diagonal.
+    No other constant pairs its orphans: the most that one takes is {other_constant['XX+XY'][0]} of {other_constant['XX+XY'][1]}{", modes with their own conjugates" if other_constant['XX+XY'][2] else ""}.
 
   SECTION 4: Bifurcation
-    No threshold in alpha: the error starts with the second bond. For XX+XY it has a sharp peak
-    where the second bond is as strong as the light, and past that peak it grows up to alpha = 1.
+    For XX+XY there is no threshold in alpha: the error starts with the second bond. It has a
+    sharp peak where the second bond is as strong as the light.
 
   SECTION 5: Broken vs Unbroken
     One broken and one unbroken combination, on the same two bonds: the broken
@@ -863,7 +863,7 @@ log(f"""
     {len(more)} of the {len(pairs)} combinations whose spectrum pairs have more still (Section 1).
 
   SECTION 6: Rank Threshold
-    {'The N=2 Choi rank does not tell which spectra pair at N=3: on both sides stand the ranks ' + ', '.join(map(str, both)) + '.' if both else 'The N=2 Choi rank tells which spectra pair at N=3.'}
+    {'The N=2 Choi rank does not tell which spectra pair at N=3: equal ranks stand on both sides.' if both else 'The N=2 Choi rank tells which spectra pair at N=3.'}
 """)
 
 log("=" * 90)
