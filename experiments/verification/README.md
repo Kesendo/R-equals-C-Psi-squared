@@ -55,7 +55,9 @@ knowledge of T₁ or T₂. On the N = 3 Heisenberg chain with random T₁ and T�
 to 2 · 10⁻¹³; a detuning, a drive leaking through, ZX crosstalk, correlated Z dephasing and a uniform Z field
 move it; coherent ZZ and an XXZ anisotropy do not. Asymmetric readout error drifts it (2.58 to 2.55 over the
 run), so readout correction is required
-([`colouring_ratio_law.py`](../../simulations/verification/colouring_ratio_law.py)).
+([`colouring_ratio_law.py`](../../simulations/verification/colouring_ratio_law.py)). The same string, read while the
+strength of the bonds is changed, so far only in simulation, is
+[the light meter of a running chain](../gamma/THE_LIGHT_METER_OF_A_RUNNING_CHAIN.md).
 
 Two outside results are of the same family. Suri, Saied and Venturelli (arXiv:2403.00163, v1 February 2024, v2
 November 2024)

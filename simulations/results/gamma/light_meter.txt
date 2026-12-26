@@ -1,0 +1,162 @@
+PART exact. Rational numbers, full density matrices; every 'of' below counts equalities, no tolerance.
+  the string: <X...X> = product of its factors: 16 of 16 random circuits, 2 to 4 seats, random graphs, XX, YY and ZZ at unequal angles, a random two-seat Pauli channel after every bond, Z light, decay and heating at every seat
+    control, a field along Z at every seat (angle 0.44 per step): <X...X> / product = 0.589 0.282 0.762 0.428
+  the volume: |det M|^2 = (product of the fading factors of all seats and steps)^2: 24 of 24 random circuits, 2 to 4 seats, XX+YY bonds in random order, on a line and, with ZZ phases, between all pairs; fields along Z, Z light and decay at unequal strengths
+    control, 2 % X flips added after every seat: |det M| / product = 0.860 0.833 0.824 0.818 | the same flips without any turn: product met exactly: True
+  the 2N strings: det K = product of their factors: 16 of 16 random circuits, 2 to 4 seats in a line, XX and YY at unequal angles, a random two-seat Pauli channel after each of them, fields along Z
+    N = 4, one Z flip at seat 1, 2, 3, 4 shrinks [2, 2, 2, 2] of the 8 strings
+    N = 4, one X flip at seat 1, 2, 3, 4 shrinks [7, 5, 3, 1] of the 8 strings
+    N = 4, one Y flip at seat 1, 2, 3, 4 shrinks [7, 5, 3, 1] of the 8 strings
+    det K / product, N = 3, three steps, open line, 6 % X flips: 1
+    det K / product, N = 3, three steps, ZZ phase, 2 % Z flips: 1
+    det K / product, N = 3, three steps, ZZ phase, 6 % X flips: 1.0555
+    det K / product, N = 3, three steps, ring bond, 2 % Z flips: 1
+    det K / product, N = 3, three steps, ring bond, 6 % X flips: 1.0307
+    det K / product, N = 3, three steps, XX and YY unequal, open line, 6 % X flips: 1
+    det K / product, N = 3, three steps, XX and YY unequal, ZZ phase, 2 % Z flips: 0.7187
+    det K / product, N = 3, three steps, XX and YY unequal, ZZ phase, no flips: 0.7660
+    det K / product, N = 3, three steps, XX and YY unequal, ring bond, 2 % Z flips: 0.5259
+    det K / product, N = 3, three steps, XX and YY unequal, ring bond, no flips: 0.5423
+    decay not turned into a Pauli channel, N = 3, one step, coherence factor k = 9/10 at every seat: det K = k^6: True; the Pauli channel with the same X, Y, Z factors gives k^18: 0.1501 against 0.5314
+    Z light alone: det K = |det M|^2: True
+PART string. Five seats in |+>, <X X X X X> read; a random Pauli drawn around every two-seat gate, every pause and the readout; depths 0, 5, 10, 15, 20; 'per step': the mean over 150 drawn sequences, no shot noise; one experiment: at every setting and depth 20 sequences of 500 shots, 400 circuits and 200000 shots for the four settings
+  chip, bond from two CX: put in 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.0375 +- 0.0002; the signal falls from 0.81 to 0.38; one experiment 0.0376 +- 0.0012
+    angle 0.5, wait 0.0: per step 0.0376 +- 0.0002; the signal falls from 0.81 to 0.38; one experiment 0.0377 +- 0.0011
+    angle 0.9, wait 0.0: per step 0.0374 +- 0.0002; the signal falls from 0.81 to 0.38; one experiment 0.0373 +- 0.0011
+    angle 0.5, wait 3.0: per step 0.0826 +- 0.0004; the signal falls from 0.81 to 0.16; one experiment 0.0826 +- 0.0019
+    read: -0.0002 +- 0.0004 per unit of angle; one experiment -0.0005 +- 0.0023; three times the scatter of the difference between the angles 0.9 and 0.2 is 13 % of the smaller reading
+    read: 0.0150 +- 0.0001 per us of waiting; the sum of 1/T2 is 0.0150
+  chip, angle light, bond from two CX: put in 0.0320 per unit of angle
+    angle 0.2, wait 0.0: per step 0.0437 +- 0.0002; the signal falls from 0.81 to 0.34; one experiment 0.0437 +- 0.0012
+    angle 0.5, wait 0.0: per step 0.0535 +- 0.0002; the signal falls from 0.81 to 0.28; one experiment 0.0536 +- 0.0013
+    angle 0.9, wait 0.0: per step 0.0663 +- 0.0003; the signal falls from 0.81 to 0.21; one experiment 0.0663 +- 0.0016
+    angle 0.5, wait 3.0: per step 0.0994 +- 0.0004; the signal falls from 0.82 to 0.11; one experiment 0.0995 +- 0.0023
+    read: +0.0323 +- 0.0006 per unit of angle; one experiment +0.0322 +- 0.0029; three times the scatter of the difference between the angles 0.9 and 0.2 is 14 % of the smaller reading
+    read: 0.0153 +- 0.0002 per us of waiting; the sum of 1/T2 is 0.0150
+  chip, bond from gates whose angle sits in the pulse: put in 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.0347 +- 0.0002; the signal falls from 0.80 to 0.40; one experiment 0.0347 +- 0.0012
+    angle 0.5, wait 0.0: per step 0.0350 +- 0.0002; the signal falls from 0.81 to 0.40; one experiment 0.0350 +- 0.0011
+    angle 0.9, wait 0.0: per step 0.0351 +- 0.0002; the signal falls from 0.81 to 0.40; one experiment 0.0352 +- 0.0011
+    angle 0.5, wait 3.0: per step 0.0802 +- 0.0003; the signal falls from 0.81 to 0.16; one experiment 0.0801 +- 0.0017
+    read: +0.0006 +- 0.0004 per unit of angle; one experiment +0.0006 +- 0.0022; three times the scatter of the difference between the angles 0.9 and 0.2 is 14 % of the smaller reading
+    read: 0.0151 +- 0.0001 per us of waiting; the sum of 1/T2 is 0.0150
+  chip, angle light, bond from gates whose angle sits in the pulse: put in 0.0320 per unit of angle
+    angle 0.2, wait 0.0: per step 0.0411 +- 0.0002; the signal falls from 0.81 to 0.35; one experiment 0.0411 +- 0.0012
+    angle 0.5, wait 0.0: per step 0.0505 +- 0.0003; the signal falls from 0.81 to 0.29; one experiment 0.0505 +- 0.0013
+    angle 0.9, wait 0.0: per step 0.0640 +- 0.0002; the signal falls from 0.81 to 0.23; one experiment 0.0638 +- 0.0015
+    angle 0.5, wait 3.0: per step 0.0961 +- 0.0003; the signal falls from 0.81 to 0.12; one experiment 0.0961 +- 0.0022
+    read: +0.0326 +- 0.0004 per unit of angle; one experiment +0.0324 +- 0.0028; three times the scatter of the difference between the angles 0.9 and 0.2 is 14 % of the smaller reading
+    read: 0.0152 +- 0.0001 per us of waiting; the sum of 1/T2 is 0.0150
+  chip (a detuning of spread 0.0 rad/us, kept for a run), angle 0.5: waits 0, 1.5, 3 us: per step 0.0373 0.0602 0.0821 | per us from 0 to 1.5: 0.0153, from 1.5 to 3: 0.0146 +- 0.0003; sum of 1/T2 plus N s^2 (t1 + t2)/2: 0.0150, 0.0150
+  chip, slow light (a detuning of spread 0.05 rad/us, kept for a run), angle 0.5: waits 0, 1.5, 3 us: per step 0.0384 0.0748 0.1327 | per us from 0 to 1.5: 0.0243, from 1.5 to 3: 0.0386 +- 0.0011; sum of 1/T2 plus N s^2 (t1 + t2)/2: 0.0244, 0.0431
+  Z light and decay only, with the chip's readout errors, slopes at angle 0.2, 0.5, 0.9: read as it is 0.01177 0.01015 0.00975 | a random flip before the readout 0.00751 0.00751 0.00751 | put in 0.00751
+PART volume. Five seats, bonds built from two CX; starts |+> and |-> at one seat, <X_j>, <Y_j> of all seats; no random Paulis; depths 0, 5, 10, 15, 20, 30; 1000 shots per circuit
+  Z light and decay only: put in 0.01502 per us of waiting, 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.00751, largest distance from a straight line 2.3e-15; with shots 0.0075 +- 0.0010
+    angle 0.5, wait 0.0: per step 0.00751, largest distance from a straight line 2.3e-15; with shots 0.0075 +- 0.0010
+    angle 0.9, wait 0.0: per step 0.00751, largest distance from a straight line 2.1e-15; with shots 0.0076 +- 0.0010
+    angle 0.5, wait 3.0: per step 0.05258, largest distance from a straight line 1.3e-15; with shots 0.0526 +- 0.0015
+    read without shot noise: 0.01502 per us, -0.0000 per unit of angle; with shots +0.0002 +- 0.0020 per unit of angle
+  Z light and decay only, angle light: put in 0.01502 per us of waiting, 0.0320 per unit of angle
+    angle 0.2, wait 0.0: per step 0.01391, largest distance from a straight line 3.4e-15; with shots 0.0138 +- 0.0011
+    angle 0.5, wait 0.0: per step 0.02351, largest distance from a straight line 9.8e-16; with shots 0.0235 +- 0.0011
+    angle 0.9, wait 0.0: per step 0.03631, largest distance from a straight line 2.3e-15; with shots 0.0364 +- 0.0013
+    angle 0.5, wait 3.0: per step 0.06858, largest distance from a straight line 2.0e-15; with shots 0.0686 +- 0.0016
+    read without shot noise: 0.01502 per us, +0.0320 per unit of angle; with shots +0.0323 +- 0.0025 per unit of angle
+  random gate errors only: put in 0.00000 per us of waiting, 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.11493, largest distance from a straight line 1.9e-01; with shots 0.1007 +- 0.0017
+    angle 0.5, wait 0.0: per step 0.10760, largest distance from a straight line 6.5e-02; with shots 0.1063 +- 0.0020
+    angle 0.9, wait 0.0: per step 0.10604, largest distance from a straight line 3.3e-02; with shots 0.1066 +- 0.0019
+    angle 0.5, wait 3.0: per step 0.10760, largest distance from a straight line 6.5e-02; with shots 0.1065 +- 0.0020
+    read without shot noise: 0.00000 per us, -0.0127 per unit of angle; with shots +0.0084 +- 0.0036 per unit of angle
+  tilts only: put in 0.00000 per us of waiting, 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.09382, largest distance from a straight line 3.6e-01; with shots 0.0646 +- 0.0016
+    angle 0.5, wait 0.0: per step 0.08047, largest distance from a straight line 3.4e-01; with shots 0.0552 +- 0.0016
+    angle 0.9, wait 0.0: per step 0.05900, largest distance from a straight line 3.2e-01; with shots 0.0418 +- 0.0014
+    angle 0.5, wait 3.0: per step 0.08047, largest distance from a straight line 3.4e-01; with shots 0.0545 +- 0.0014
+    read without shot noise: 0.00000 per us, -0.0498 per unit of angle; with shots -0.0326 +- 0.0030 per unit of angle
+  chip: put in 0.01502 per us of waiting, 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.21512, largest distance from a straight line 5.2e-01; with shots 0.1634 +- 0.0030
+    angle 0.5, wait 0.0: per step 0.19221, largest distance from a straight line 3.3e-01; with shots 0.1619 +- 0.0030
+    angle 0.9, wait 0.0: per step 0.16421, largest distance from a straight line 2.1e-01; with shots 0.1504 +- 0.0029
+    angle 0.5, wait 3.0: per step 0.21164, largest distance from a straight line 1.6e-01; with shots 0.1976 +- 0.0030
+    read without shot noise: 0.00648 per us, -0.0727 per unit of angle; with shots -0.0185 +- 0.0059 per unit of angle
+  chip, angle light: put in 0.01502 per us of waiting, 0.0320 per unit of angle
+    angle 0.2, wait 0.0: per step 0.22100, largest distance from a straight line 5.2e-01; with shots 0.1697 +- 0.0031
+    angle 0.5, wait 0.0: per step 0.20714, largest distance from a straight line 3.2e-01; with shots 0.1758 +- 0.0030
+    angle 0.9, wait 0.0: per step 0.19163, largest distance from a straight line 2.0e-01; with shots 0.1776 +- 0.0030
+    angle 0.5, wait 3.0: per step 0.22757, largest distance from a straight line 1.6e-01; with shots 0.2134 +- 0.0035
+    read without shot noise: 0.00681 per us, -0.0420 per unit of angle; with shots +0.0112 +- 0.0062 per unit of angle
+PART strings. The same chips; the 2N strings; a random Pauli drawn around every CX, every pause and every readout; depths 0, 4, 8, 12, 18; 'per step': the mean over 60 drawn sequences, no shot noise; one experiment: 20 sequences, 25 shots each, 40000 circuits and 1000000 shots for the four settings
+  chip: put in 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.2543 +- 0.0014; one experiment 0.2549 +- 0.0106
+    angle 0.5, wait 0.0: per step 0.2567 +- 0.0012; one experiment 0.2564 +- 0.0119
+    angle 0.9, wait 0.0: per step 0.2548 +- 0.0013; one experiment 0.2548 +- 0.0112
+    angle 0.5, wait 3.0: per step 0.5496 +- 0.0040; one experiment 0.5536 +- 0.0168
+    read: +0.0008 +- 0.0026 per unit of angle; one experiment -0.0002 +- 0.0220; three times the scatter of the difference between the angles 0.9 and 0.2 is 18 % of the smaller reading
+    read: 0.0976 per us of waiting; put in 0.0882 from T1 and T2 and 0.0096 from the ZZ phase over 3 us
+  chip, angle light: put in 0.0640 per unit of angle
+    angle 0.2, wait 0.0: per step 0.2682 +- 0.0013; one experiment 0.2694 +- 0.0109
+    angle 0.5, wait 0.0: per step 0.2849 +- 0.0011; one experiment 0.2863 +- 0.0111
+    angle 0.9, wait 0.0: per step 0.3114 +- 0.0014; one experiment 0.3128 +- 0.0120
+    angle 0.5, wait 3.0: per step 0.5758 +- 0.0040; one experiment 0.5782 +- 0.0197
+    read: +0.0617 +- 0.0027 per unit of angle; one experiment +0.0619 +- 0.0232; three times the scatter of the difference between the angles 0.9 and 0.2 is 18 % of the smaller reading
+    read: 0.0970 per us of waiting; put in 0.0882 from T1 and T2 and 0.0096 from the ZZ phase over 3 us
+  The same with bonds exp(-i th/2 XX) exp(-i th/2 YY) whose angle sits in the pulse; only the eight Paulis that commute with the gate are drawn around it
+  chip: put in 0.0000 per unit of angle
+    angle 0.2, wait 0.0: per step 0.2345 +- 0.0013; one experiment 0.2355 +- 0.0106
+    angle 0.5, wait 0.0: per step 0.2350 +- 0.0012; one experiment 0.2360 +- 0.0115
+    angle 0.9, wait 0.0: per step 0.2331 +- 0.0011; one experiment 0.2345 +- 0.0096
+    read: -0.0019 +- 0.0025 per unit of angle; one experiment -0.0014 +- 0.0204; three times the scatter of the difference between the angles 0.9 and 0.2 is 18 % of the smaller reading
+  chip, angle light: put in 0.0640 per unit of angle
+    angle 0.2, wait 0.0: per step 0.2482 +- 0.0014; one experiment 0.2507 +- 0.0112
+    angle 0.5, wait 0.0: per step 0.2652 +- 0.0015; one experiment 0.2675 +- 0.0117
+    angle 0.9, wait 0.0: per step 0.2907 +- 0.0011; one experiment 0.2918 +- 0.0118
+    read: +0.0606 +- 0.0026 per unit of angle; one experiment +0.0587 +- 0.0232; three times the scatter of the difference between the angles 0.9 and 0.2 is 20 % of the smaller reading
+PART slow. Every seat's phase per step is drawn with spread s; all bonds at once; no random Paulis but the signs named; depths 0, 4, 8, 12, 18. The volume: the table averaged over 40000 runs in the one-excitation picture. The string: 20000 runs, state vectors
+  seats that pay as if at rest, the sum over seats and pairs of steps of the return probability, divided by n^2; independent seats, all bonds at once at angle 0.9
+    N = 5, n = 1, 2, 4, 8, 18, 2000: 5.000 3.076 1.970 1.378 1.351 1.333 | n = 18, N = 10, 20, 40: 1.531 2.368 4.409 | N = 5, n = 18, one phase common to all seats: 5.000
+  light that forgets, C(m) = 0.01 exp(-m/5), long run, loss of the volume per step at angle 0, 0.2, 0.5, 0.9: by the return probability 0.2508 0.1251 0.0835 0.0732 | by its spectrum at the differences of the chain's levels 0.2508 0.1251 0.0835 0.0732
+  light that swings, C(m) = 0.0025 cos(m), two seats, 18 steps, loss of the volume: at rest 0.0018, at angle 0.5, where the two levels differ by 1: 0.2039
+  kept for a run, s = 0.1, opposite at two seats, angle 0.5, loss of the volume after 1 to 6 steps: by the formula 0.0100 0.0308 0.0433 0.0360 0.0156 0.0009 | averaged by quadrature 0.0100 0.0307 0.0422 0.0338 0.0149 0.0054
+  the formula for the string, 3 seats, 5 steps, light that changes from step to step and is shared, random U: loss / s^2 = 21.17959; (average by quadrature - formula) / s^4 at s = 0.04, 0.02, 0.01: -120.191 -120.662 -120.780
+  the formula for the volume, 3 seats, 5 steps, light that changes from step to step and is shared, random U: loss / s^2 = 17.31162; (average by quadrature - formula) / s^4 at s = 0.04, 0.02, 0.01: -7.324 -7.362 -7.371
+    control, the volume with the two seats of the return probability exchanged: -155.692 -600.834 -2381.259
+  the volume, normal offsets kept for a run, 2 seats, angle 0.9, s = 0.01, 300 steps: exact 4.5001, by the formula 4.5000
+  the volume, normal offsets kept for a run, 3 seats, angle 0.9, s = 0.05, 60 steps: exact 5.6238, by the formula 5.6265
+  the volume, normal offsets kept for a run, 2 seats, angle 0.025, s = 0.05, 40 steps: exact 2.9717, by the formula 3.4164
+  the volume, normal offsets kept for a run, 2 seats, angle 0.025, s = 0.05, 60 steps: exact 5.3716, by the formula 6.4904
+  the volume, offsets of +0.02 or -0.02 kept for a run, two seats at rest, 78 steps: exact 9.0571, by the formula 2.4336
+  the volume, offsets of size 0 or 0.3 kept for a run with a random sign at every step (flat spectrum), two seats, 100 steps, angle 0, 0.2, 0.5: exact 1.3657 2.3853 2.3850 | by the formula 4.5000 at every angle
+  one normal phase common to all five seats, s = 0.1, kept for 18 steps: string 2.0900 at every angle, volume 8.1000
+  the sum over seats and modes of |phi_k(j)|^4 is 3N/(2(N+1)) for even N and (3N+1)/(2(N+1)) for odd N: met for N = 2 to 9
+  the same light that forgets, 8 times 40000 drawn runs, loss of the volume per step between steps 40 and 80, at angle 0.2, 0.5, 0.9: 0.1243 +- 0.0005 0.0835 +- 0.0002 0.0728 +- 0.0003
+  the same light, loss of the string after 40 steps at angle 0.2, 0.5, 0.9: 40000 drawn runs 2.56 +- 0.01 1.50 +- 0.01 1.25 +- 0.01 | by the formula 3.89 2.55 2.25
+  offsets on a Lorentz curve of width 0.02, each seat its own, kept for 18 steps, loss of the string at angle 0, 0.2, 0.5, 0.9: 1.809 +- 0.014 0.636 +- 0.004 0.633 +- 0.004 0.611 +- 0.004 | of the volume, by e^(-gn) U^n: 1.80 at every angle
+  two seats at rest that share a phase new at every step, s = 0.2, 18 steps, loss of the string: exact 0.4805, by the formula 0.7200
+  the string with random flips, a detuning of spread 0.05 rad/us kept for a run and nothing else, waits 0, 1.5, 3, 4.5, 6 us, depths 0 to 20: per us from one wait to the next 0.0089 0.0221 0.0272 0.0270 | loss after 20 steps at waits 0, 1.5, 3 us: 0.02 0.28 0.95
+  the string with random flips, a detuning of spread 0.1 rad/us kept for a run and nothing else, waits 0, 1.5, 3, 4.5, 6 us, depths 0 to 20: per us from one wait to the next 0.0305 0.0536 0.0462 0.0363 | loss after 20 steps at waits 0, 1.5, 3 us: 0.06 0.98 2.62
+  the string with random flips, a detuning of spread 0.2 rad/us kept for a run and nothing else, waits 0, 1.5, 3, 4.5, 6 us, depths 0 to 20: per us from one wait to the next 0.0803 0.0811 0.0519 0.0302 | loss after 20 steps at waits 0, 1.5, 3 us: 0.24 2.69 5.34
+  kept for a whole run, s = 0.05, averaged by quadrature, no drawing, slopes at angle 0, 0.2, 0.5, 0.9: string 0.1131 0.0248 0.0219 0.0215 | volume 0.1131 0.0438 0.0308 0.0304
+  kept for a whole run, s = 0.1, averaged by quadrature, no drawing, slopes at angle 0, 0.2, 0.5, 0.9: string 0.4525 0.0648 0.0598 0.0588 | volume 0.4525 0.1725 0.1229 0.1213
+    s = 0.1, angle 0.5, with 9 points for each phase in place of 11: string 0.0598, volume 0.1229
+  new at every step but the same at seats 2 and 3, s = 0.2, no flips, loss after 18 steps at angle 0, 0.5, 0.9: string 0.479 0.539 0.549 | volume 0.712 0.720 0.716
+  new at every step but opposite at seats 2 and 3, s = 0.2, no flips, loss after 18 steps at angle 0, 0.5, 0.9: string 0.476 0.832 0.835 | volume 0.714 0.718 0.722
+  string, s = 0.01, kept for a whole run, angle 0, 0.2, 0.5, 0.9: 0.00452 0.00124 0.00107 0.00106 | by the correlation of the Z's 0.00452 0.00125 0.00109 0.00107
+  string, s = 0.05, by the correlation of the Z's: 0.1131 0.0312 0.0272 0.0267
+  string, s = 0.1, by the correlation of the Z's: 0.4525 0.1249 0.1086 0.1070
+  s = 0.05: drawn anew N s^2/2 = 0.00625 per step; kept, slopes by the return probability at angle 0, 0.2, 0.5, 0.9: 0.1131 0.0440 0.0308 0.0304
+    volume, drawn anew at every step: angle 0, 0.2, 0.5, 0.9: 0.0062 0.0062 0.0063 0.0063 | largest distance from a line: 0.000 0.000 0.000 0.000
+    string, drawn anew at every step: angle 0, 0.2, 0.5, 0.9: 0.0062 0.0063 0.0063 0.0062
+    volume, kept for a whole run: angle 0, 0.2, 0.5, 0.9: 0.1133 0.0439 0.0307 0.0304 | largest distance from a line: 0.266 0.059 0.058 0.067
+    string, kept for a whole run: angle 0, 0.2, 0.5, 0.9: 0.1126 0.0249 0.0219 0.0217
+    volume, kept, sign flipped at random at every step: angle 0, 0.2, 0.5, 0.9: 0.0061 0.0062 0.0062 0.0062 | largest distance from a line: 0.000 0.000 0.000 0.000
+    string, kept, sign flipped at random at every step: angle 0, 0.2, 0.5, 0.9: 0.0061 0.0062 0.0061 0.0062
+  s = 0.1: drawn anew N s^2/2 = 0.02500 per step; kept, slopes by the return probability at angle 0, 0.2, 0.5, 0.9: 0.4525 0.1758 0.1232 0.1215
+    volume, drawn anew at every step: angle 0, 0.2, 0.5, 0.9: 0.0249 0.0250 0.0251 0.0250 | largest distance from a line: 0.000 0.000 0.000 0.001
+    string, drawn anew at every step: angle 0, 0.2, 0.5, 0.9: 0.0249 0.0251 0.0250 0.0248
+    volume, kept for a whole run: angle 0, 0.2, 0.5, 0.9: 0.4525 0.1711 0.1239 0.1213 | largest distance from a line: 1.058 0.226 0.239 0.267
+    string, kept for a whole run: angle 0, 0.2, 0.5, 0.9: (lost in the scatter) 0.0643 0.0604 0.0587
+    volume, kept, sign flipped at random at every step: angle 0, 0.2, 0.5, 0.9: 0.0231 0.0241 0.0245 0.0244 | largest distance from a line: 0.005 0.001 0.001 0.001
+    string, kept, sign flipped at random at every step: angle 0, 0.2, 0.5, 0.9: 0.0230 0.0230 0.0230 0.0232

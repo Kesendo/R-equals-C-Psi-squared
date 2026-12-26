@@ -134,7 +134,9 @@ right is narrow and exact: for a state the Hamiltonian cannot touch, the
 exposure γt alone decides how far the state has faded. For a state the
 Hamiltonian moves, a γ sweep at fixed J also changes J/γ, and the dose can
 move with it; [Gamma-Time Distinction](../../docs/GAMMA_TIME_DISTINCTION.md)
-holds that negative control.
+holds that negative control. Two readings that keep the summed dose while
+bonds move the chain, under conditions named there, are in
+[The Light Meter of a Running Chain](THE_LIGHT_METER_OF_A_RUNNING_CHAIN.md).
 
 ## Reproduction
 

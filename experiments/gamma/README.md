@@ -9,5 +9,7 @@ The dephasing profile γ read as a resource, a signal and a dose.
 - [Light Dose Response Per Sector](LIGHT_DOSE_RESPONSE.md)
 - [Q = J/γ₀ as Scale, with Three Algebraic Bands](Q_SCALE_THREE_BANDS.md)
 - [R=CΨ² as a decoherence readout: the deviation from Born is a γ-meter](RCPSI_DECOHERENCE_READOUT.md)
+- [The Light Meter of a Running Chain: one string the bonds leave alone, and a volume they only turn](THE_LIGHT_METER_OF_A_RUNNING_CHAIN.md)
 - [Receiver Choice Beats γ-Profile Engineering: Reframing the Sacrifice Zone](RECEIVER_VS_GAMMA_SACRIFICE.md)
 - [Resonant Return: A One-Line Spatial-γ Formula (139–360× vs V-shape at N=5–9, declining to 68× by N=15, Heisenberg chain)](RESONANT_RETURN.md)
+- [What a Running Chain Pays for Light That Lasts: it listens at its own frequencies](WHAT_A_RUNNING_CHAIN_PAYS_FOR_LIGHT_THAT_LASTS.md)
