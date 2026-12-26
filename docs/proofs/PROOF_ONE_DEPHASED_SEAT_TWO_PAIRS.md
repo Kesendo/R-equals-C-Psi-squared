@@ -55,7 +55,7 @@ In the first case the exchange is allowed although the bonds inside the pairs di
 
 Nothing in this needs exactly five. Any number of further qubits can stand outside the pairs, each joined to the four alike with a strength of its own, joined among themselves by any Heisenberg bonds and free of fields, and the light may fall on any of them. So with one dephased seat under Heisenberg bonds there are palindromes that neither a colouring nor a site symmetry carries at every N from 3 on: a locus of the triangle at N = 3 and a family at N = 4, both on the page beside this one, and two pairs from N = 5.
 
-The seat is blind in F157's sense: an excitation put on it spreads evenly over each pair and never reaches the difference of its two sites. So the family fits the conjecture on the page beside this one, that under Heisenberg bonds with letter fields a palindrome without a colouring needs its seat blind, and does not decide it.
+The seat is blind in F157's sense: an excitation put on it spreads evenly over each pair and never reaches the difference of its two sites. So the family fits the conjecture on the page beside this one, that from five sites on, under Heisenberg bonds with letter fields, a palindrome without a colouring needs its seat blind, and does not decide it.
 
 ## 1. The setting
 
@@ -141,4 +141,4 @@ Typed in `OneDephasedSeatClaim` (`compute/RCPsiSquared.Core/Symmetry/OneDephased
 
 ## Open
 
-Whether, under Heisenberg bonds with letter fields, a palindrome without a colouring needs its seat blind, and whether the N = 4 family with a fifth spin attached can pair with neither a colouring nor a site symmetry carrying it, are open on [the page beside this one](PROOF_ONE_DEPHASED_SEAT.md#open), and this family decides neither. What groups larger than a pair can stand in the pairs' place is read only for the triangles of N = 7.
+Whether, under Heisenberg bonds with letter fields, a palindrome without a colouring needs its seat blind on five sites or more ([on up to four it does](PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md)), and whether the N = 4 family with a fifth spin attached can pair with neither a colouring nor a site symmetry carrying it, are open on [the page beside this one](PROOF_ONE_DEPHASED_SEAT.md#open), and this family decides neither. What groups larger than a pair can stand in the pairs' place is read only for the triangles of N = 7.

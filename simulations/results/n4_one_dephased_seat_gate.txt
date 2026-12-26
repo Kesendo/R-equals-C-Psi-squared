@@ -1,0 +1,61 @@
+G1  the words
+  [pass] the words from 8 x 8 blocks are the traces of 16 x 16 matrices: 84 words at 4 rows, 60 real parts and 32 imaginary parts not zero
+G2  the letters
+  [pass] three seat bonds: the letters M, C, T, R, K on the three states: 11 of 11 identities
+  [pass] seat bonds to 1 and 2: the letters e, d, S0, T0, S1, T1 on the four states: 11 of 11 identities
+  [pass] seat bonds to 1 and 3: the letters e, d, S0, T0, S1, T1 on the four states: 11 of 11 identities
+  [pass] a common factor that can vanish stays in its letter: where a = 0, the letter d is b times another matrix: 2 pairs of seat bonds
+G3  the short steps
+  [pass] one letter on each site, X on the seat: sum J0j^2 yj = 0 and sum J0j^4 yj = 0: 55 identities, 27 choices of letters
+  [pass] any fields, X on the seat: sum J0j zj = 0 and sum J0j^2 zj = 0
+  [pass] one seat bond, no field on the seat: the light walks on to the neighbour: 5 of 5 identities
+  [pass] the identity behind sum J0j^4 yj = 0, on five and on six sites: 8 rows drawn at random, both sides not zero at 6
+G4  the cases: for every set of seat bonds the places in the tree / the word lists read, or how the case closes
+  [pass] no case is missing: 3 at two sites, 24 at three, 102 at four
+  [pass] 2 sites, XY: s 1/1
+  [pass] 2 sites, XZ: s 1/1
+  [pass] 2 sites, 0Z: s 1/1
+  [pass] 3 sites, XxY: st 1/1; s 2/4; t 1/1
+  [pass] 3 sites, XYY: st 3/2; s 1/1; t 1/1
+  [pass] 3 sites, XxZ: st 1/1; s 1/1; t 1/1
+  [pass] 3 sites, XYZ: st 1/1; s 1/1; t 1/1
+  [pass] 3 sites, XZZ: st 2/1; s 1/1; t 1/1
+  [pass] 3 sites, 0XY: st 2/5; s 1/3; t 1/3
+  [pass] 3 sites, 0xZ: st 1/1; s 1/1; t 1/1
+  [pass] 3 sites, 0ZZ: st 2/1; s 1/1; t 1/1
+  [pass] 4 sites, XxxY: stu 1/1; st 19/12; su 1/1; tu 1/1; s 6/11; t 6/11; u 1/1
+  [pass] 4 sites, XxYY: st 1/1; su 1/1; tu 8/7; s 10/12; t 1/1; u 1/1; stu, u = t 1/2
+         XxYY stu, u = -t: p = st/(t-s), q = st/(t+s), r = 0, x1 = -x0; there the word through A^2, G^-1, A', G is -256i t^3 y2^3/x0^3
+  [pass] 4 sites, XYYY: st 6/5; su 6/5; tu 6/5; s 1/1; t 1/1; u 1/1; stu, t = s, u = -s 6/3
+         XYYY stu, squares differ: 9 words, 6 polynomials for e2 to look at, 1 of them off the walls, no common zero
+  [pass] 4 sites, XxxZ: stu 1/1; st 3/2; su 1/1; tu 1/1; s 2/2; t 2/2; u 1/1
+  [pass] 4 sites, XxYZ: stu 1/1; st 1/1; su 1/1; tu 1/1; s 2/2; t 1/1; u 1/1
+  [pass] 4 sites, XYYZ: stu 1/1; st 4/2; su 1/1; tu 1/1; s 1/1; t 1/1; u 1/1
+  [pass] 4 sites, XxZZ: stu 3/1; st 1/1; su 1/1; tu 5/3; s 2/2; t 1/1; u 1/1
+  [pass] 4 sites, XYZZ: stu 1/1; st 1/1; su 1/1; tu 4/3; s 1/1; t 1/1; u 1/1
+  [pass] 4 sites, XZZZ: stu 3/1; st 4/2; su 4/2; tu 4/2; s 1/1; t 1/1; u 1/1
+  [pass] 4 sites, 0XxY: stu 44/4; st, a not 0 8/4; st, a = 0, b not 0 3/1; st, a = b = 0 89/2; su, x2 = 0 11/4; su, x1 = 0 7/4; su, a not 0 13/4; su, a = 0, b not 0 3/1
+         0XxY su, a = b = 0: 20 minors of six words, 6 polynomials for s : u to look at; the minors have no common zero but where the first word leaves x1 : x2 open, and there a product of the fields would be zero: at u = 1 where 27s^6 - 99s^5 + 18s^4 - 163s^3 + 24s^2 - 66s + 35 = 0, at 2 real s, and r = 6s^2(s^2 + 1)/(1 - s^2)
+  [pass] 4 sites, 0xxZ: stu 1/1; st 3/1; su 1/1; tu 1/1; s 2/1; t 2/1; u 1/1
+  [pass] 4 sites, 0XYZ: stu 1/1; st 3/1; su 1/1; tu 1/1; s 2/1; t 2/1; u 1/1
+  [pass] 4 sites, 0xZZ: stu 3/1; st 1/1; su 1/1; tu 4/2; s 2/1; t 1/1; u 1/1
+  [pass] 4 sites, 0ZZZ: stu 3/1; st 4/1; su 4/1; tu 4/1; s 1/1; t 1/1; u 1/1
+G5  the split covers every row
+  [pass] bonds from {-1, 0, 1}, all of them, one field on each site or none: where the seat is not blind, all odd words vanish exactly on the coloured rows: 186624 rows: Z on the seat 30144, a case 67911, blind, all odd words zero 959, blind, not all odd words zero 56569, coloured 30144, the two laws 897
+  [pass] the same box, seat blind and no colouring: an operator that carries the palindrome is at hand exactly where the odd words read vanish: an exchange of sites with a half turn 951, the family on four sites 8
+  [pass] bonds from -3 to 3, drawn at random: where the seat is not blind, all odd words vanish exactly on the coloured rows: 40960 rows: Z on the seat 8896, a case 20869, blind, all odd words zero 80, blind, not all odd words zero 4616, coloured 5311, the two laws 1188
+  [pass] the same box, seat blind and no colouring: an operator that carries the palindrome is at hand exactly where the odd words read vanish: an exchange of sites with a half turn 80
+  [pass] rows with a = b = 0: each finds its place, and all odd words vanish exactly on the coloured ones: 3888 rows: 0XxY st, a = b = 0 576; 0XxY su, a = b = 0 576; 0XxY su, x1 = 0 288; 0XxY su, x2 = 0 288; coloured 2160
+  [pass] rows with X on the seat, Y on the others and seat bonds of three sizes: each finds its place, and at none do all odd words vanish: 576 rows, the seat blind at none
+  [pass] each case is met by a row that was not made from the list of the cases: 129 cases
+  [pass] rows made from every case come back to that case: 516 rows, 129 cases
+  [pass] every one of these rows has an odd word that is not zero
+G6  the other way round
+  [pass] without the condition kappa(J) != 0 49 cases stop, each at a place where kappa(J) is zero, and 77 close all the same: 49 cases stop, 77 close
+  [pass] systems with a planted real zero are never closed: 120 systems; squares, solve, eliminate and line all used
+  [pass] small systems: closed exactly when there is no real zero: 10 systems, 6 with a real zero
+  [pass] Sturm counts the real roots: 300 polynomials with known roots
+  [pass] the chain 0-2-3-1 with X on site 1 and Y on site 3: every odd word of up to ten letters is zero, and some of eleven are not: 6 rows, one of them with all strengths 1; 2046 words, each read by itself
+  [pass] the chain 0-2-1-3 with X on site 1 and Y on site 3: every odd word of up to ten letters is zero, and some of eleven are not: 6 rows, one of them with all strengths 1; 2046 words, each read by itself
+
+50 of 50 checks pass

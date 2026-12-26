@@ -1,4 +1,4 @@
-"""A measurement, not a proof: at N = 4 (Heisenberg bonds on K4 with signed integer couplings, some zero, the jump
+"""A measurement, not the proof (that is docs/proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md): at N = 4 (Heisenberg bonds on K4 with signed integer couplings, some zero, the jump
 Z on site 0 alone, letter fields of signed magnitudes on every site), every palindromic row that is not a colouring
 has its dephased seat blind in the signed one-magnon Laplacian (a row with a site symmetry fixing
 site 0 is blind for that reason alone, so those rows are counted apart) (blind = N - rank of the Krylov matrix of e_0,

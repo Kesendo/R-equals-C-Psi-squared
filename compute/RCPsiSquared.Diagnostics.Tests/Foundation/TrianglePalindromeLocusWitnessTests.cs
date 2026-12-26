@@ -464,7 +464,7 @@ public class TrianglePalindromeLocusWitnessTests
         Assert.Contains(typeof(PalindromeComplementConnectionClaim), ancestors);
         Assert.Contains(typeof(SeatCutBlindnessClaim), ancestors);
         Assert.StartsWith("docs/proofs/PROOF_ONE_DEPHASED_SEAT.md", claim.Anchor);
-        Assert.Contains("is a conjecture", claim.Name);
+        Assert.Contains("is a conjecture beyond", claim.Name);
 
         string[] sections =
         {
@@ -472,7 +472,7 @@ public class TrianglePalindromeLocusWitnessTests
             "the triangle with planar fields", "the triangle with a planar field on d",
             "the triangle with fields off the plane",
             "blind dephased seats, and palindromes beyond colourings and site symmetries",
-            "two pairs beside the seat, at every N >= 5",
+            "two pairs beside the seat, at every N >= 5", "up to four sites: coloured, or the seat blind",
         };
         var mine = claim.Children.Select(c => c.DisplayName).ToHashSet();
         var connection = registry.Get<PalindromeComplementConnectionClaim>();

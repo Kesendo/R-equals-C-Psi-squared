@@ -238,9 +238,9 @@ public class ComplementConnectionWitnessTests
         Assert.Contains(w.Children, c => c.Summary.StartsWith("Not run", StringComparison.Ordinal));
     }
 
-    // Two undephased sites under Heisenberg bonds: no theorem gives a rule, and the witness says so.
+    // Two undephased sites under Heisenberg bonds: outside the theorems this witness prints, and it says so.
     [Fact]
-    public void Two_Undephased_Sites_Under_Heisenberg_Bonds_Have_No_Rule()
+    public void Two_Undephased_Sites_Under_Heisenberg_Bonds_Are_Outside_The_Theorems()
     {
         var r = new ComplementConnectionWitness(3, ".X.", "X.X").Read();
         Assert.Null(r.Predicted);

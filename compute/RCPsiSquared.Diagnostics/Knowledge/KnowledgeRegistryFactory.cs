@@ -970,11 +970,12 @@ public static class KnowledgeRegistryFactory
             .RegisterGoldenRouterClaim()
             // The complement connection (Tier 1 derived, 2026-09-30): with every site dephased, F158's far end
             // is the flat sections of d_y/d_x = H_xy/H_x̄ȳ on the hopping graph over bitstrings; Theorems 1, 3 and 5
-            // are the three classes where F138's converse holds exactly. Parent: F158.
+            // are three classes where F138's converse holds exactly, at every N. Parent: F158.
             .RegisterPalindromeComplementConnectionClaim()
-            // The one dephased seat (Tier 1 derived, 2026-10-01 to 2026-12-24): the jump on one seat alone, the
+            // The one dephased seat (Tier 1 derived, 2026-10-01 to 2026-12-25): the jump on one seat alone, the
             // Heisenberg triangle's carriers and loci at N = 3, palindromes carried by neither a colouring nor a
-            // site symmetry at N = 4, at N = 7 and, on two pairs beside the seat, at every N ≥ 5, the dephased seat's blindness. Parents: F158, the complement connection
+            // site symmetry at N = 4, at N = 7 and, on two pairs beside the seat, at every N ≥ 5, and the dephased seat's
+            // blindness, which under Heisenberg bonds with letter fields a palindrome without a colouring needs on up to four sites. Parents: F158, the complement connection
             // (the far equations written before Theorem 6's tree hypothesis) and F157's SeatCutBlindnessClaim (registered above).
             .RegisterOneDephasedSeatClaim()
             // F169, the colour law (Tier 1 derived, 2026-10-28): Heisenberg bonds, every site watched along an

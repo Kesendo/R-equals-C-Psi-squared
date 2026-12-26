@@ -1087,6 +1087,11 @@ read those first.
    sites the page builds palindromes carried by neither of those two
    forms, and [a page beside it](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md)
    does so on two pairs of sites at every number of sites from five on.
+   In all these palindromes the dephased site is blind. On four sites, as on
+   the triangle, that has to be so under Heisenberg bonds of any strength
+   with fields along Pauli letters: [another
+   page](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md) proves that a
+   palindrome there that is not a colouring needs its dephased site blind.
    And where a setting's only operators of the two kinds are,
    up to multiples, the identity and one carrier, a mirror built site by
    site exists only where the carrier is a product of one-site operators,

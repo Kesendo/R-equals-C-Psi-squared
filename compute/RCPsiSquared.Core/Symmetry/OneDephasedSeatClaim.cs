@@ -6,8 +6,10 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <summary>The palindrome with the jump on one seat alone
 /// (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT.md</c>): the Heisenberg triangle at N = 3, with letter fields, with
 /// planar fields and with fields off the plane, and at N = 4 and N = 7 palindromes with neither a colouring nor a site symmetry fixing the dephased
-/// seat; and, on a page of their own (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md</c>), palindromes that
-/// neither carries, on two pairs beside the seat at every N ≥ 5. Theorem numbers
+/// seat; on a page of their own (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md</c>), palindromes that
+/// neither carries, on two pairs beside the seat at every N ≥ 5; and, on another
+/// (<c>docs/proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md</c>), that under Heisenberg bonds with letter fields a palindrome
+/// without a colouring needs its seat blind on up to four sites. Theorem numbers
 /// are those of the complement connection (<see cref="PalindromeComplementConnectionClaim"/>), which reads every
 /// site dephased and then undephased sites under its own hypotheses.
 ///
@@ -86,7 +88,17 @@ namespace RCPsiSquared.Core.Symmetry;
 /// every site outside the pairs, at every real strength, the bonds inside the pairs included: H meets a pair only through its total
 /// spin, so a singlet feels neither field nor neighbours and the bond inside a pair is a number. With a nonzero field, n and m not on
 /// one line, unequal bonds inside the pairs and the dephased seat joined to them, neither a colouring nor a site symmetry carries it;
-/// the seat is blind through the swap inside a pair (by hand; exact in integers in <c>EndCountTests</c> of MirrorWorld.Tests).</para></summary>
+/// the seat is blind through the swap inside a pair (by hand; exact in integers in <c>EndCountTests</c> of MirrorWorld.Tests).</para>
+///
+/// <para><b>One dephased seat on up to four sites.</b> Heisenberg bonds of any real strength, at most one field along X, Y or Z on every
+/// site, jump Z on site 0 alone, and at most four sites connected with site 0 by the bonds, site 0 among them. If the row pairs, then on
+/// these sites all fields lie along one letter, X or Y, or site 0 is blind there (F157's determinant of e₀, 𝓛e₀, 𝓛²e₀, … is zero); so at a
+/// seat that is not blind a row pairs exactly when it is coloured there. Every trace of a product of H's and Z_0's with an odd number of Z_0's
+/// vanishes on a palindromic row (F158 §(f5)); seen from the seat's two positions, with the other spins of the lower one turned half around X,
+/// such a trace asks whether anything notices that the fields along Y and Z are reversed. On a palindromic row with no field on site 0
+/// or one along X, by hand at every N, Σ J_0j·z_j = Σ J_0j²·z_j = 0 for the fields z_j along Z and, with x₀ ≠ 0 along X on site 0,
+/// Σ J_0j²·y_j = 0 for those along Y; there Σ J_0j⁴·y_j = 0 as well, by an identity that the gate checks on four sites, enough for every N. The rest is an exact case distinction in
+/// whole numbers, 129 cases (<c>simulations/mirror/n4_one_dephased_seat_gate.py</c>, needs python-flint).</para></summary>
 public sealed class OneDephasedSeatClaim : Claim
 {
     /// <summary>F158, whose Lemma 1's second corollary puts both ends on spans of Pauli strings and whose Lemma 3 with its
@@ -100,8 +112,8 @@ public sealed class OneDephasedSeatClaim : Claim
     public PalindromeComplementConnectionClaim ComplementConnection { get; }
 
     /// <summary>F157, the blind seat: on the triangle the dephased seat's Krylov determinant −(s − t)·e₂ vanishes
-    /// exactly where the seat is blind, and the conjecture asks, under Heisenberg bonds with letter fields, that every
-    /// palindrome without a colouring at one dephased seat sit on a blind one.</summary>
+    /// exactly where the seat is blind, and under Heisenberg bonds with letter fields every palindrome without a
+    /// colouring at one dephased seat sits on a blind one on up to four sites; beyond, that is a conjecture.</summary>
     public SeatCutBlindnessClaim BlindSeat { get; }
 
     public OneDephasedSeatClaim(
@@ -138,7 +150,8 @@ public sealed class OneDephasedSeatClaim : Claim
                "isotropic bonds as a product W4 x Q; at every N >= 5 two pairs of sites beside d give rows that pair with neither " +
                "a colouring nor a site symmetry carrying them (by hand, with an exact test). That with one dephased seat, " +
                "Heisenberg bonds and letter fields every palindrome without a colouring needs a blind " +
-               "dephased seat is a conjecture. In the widened N = 4 family (the pair seen from 0 and 3 through its " +
+               "dephased seat is proven where the bonds connect d, directly or through others, with at most three sites (partly by hand, partly by an exact, " +
+               "computer-assisted case distinction) and is a conjecture beyond. In the widened N = 4 family (the pair seen from 0 and 3 through its " +
                "difference only, the family's fields, J03 = 0, h, g and the two difference couplings nonzero) a far element even under the pair's swap with " +
                "a nonzero singlet block exists exactly where the pair carries a mode that vanishes at 0 and at 3. " +
                "Where a row pairs through one far element, for Pauli jumps, a mirror that " +
@@ -153,6 +166,7 @@ public sealed class OneDephasedSeatClaim : Claim
                Tier.Tier1Derived,
                "docs/proofs/PROOF_ONE_DEPHASED_SEAT.md + " +
                "docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md (two pairs beside the seat, at every N >= 5) + " +
+               "docs/proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md (up to four sites: coloured, or the seat blind) + " +
                "docs/ANALYTICAL_FORMULAS.md (F165, the index entry; F157, the blind seat) + " +
                "docs/proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md (Theorem 6's far equations) + " +
                "docs/proofs/PROOF_PALINDROME_TWO_END_COUNT.md (F158, Lemma 1's second corollary, Lemma 3 and section (f5)) + " +
@@ -172,8 +186,8 @@ public sealed class OneDephasedSeatClaim : Claim
         "on its axis and a family with d at the end of a path; off the plane only the swap class, never with a z part " +
         "on d), the dephased seat blind on (s - t)e2 = 0; at N = 4, at N = 7 and, on two pairs beside the seat, at every N >= 5 " +
         $"palindromes carried by neither a colouring nor a site symmetry fixing the dephased seat ({Tier.Label()}); that under " +
-        "Heisenberg bonds with letter fields a palindrome without a colouring needs its dephased seat blind is a " +
-        "conjecture";
+        "Heisenberg bonds with letter fields a palindrome without a colouring needs its dephased seat blind is " +
+        "proven on up to four sites and a conjecture beyond";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -245,7 +259,7 @@ public sealed class OneDephasedSeatClaim : Claim
                          "still blind. Gates: " +
                          "simulations/mirror/n4_pair_channel_family.py, simulations/seats/blind_seat_carriers_gate.py. That under Heisenberg " +
                          "bonds with letter fields a palindrome without a colouring at one dephased seat needs that seat " +
-                         "blind is a conjecture; " +
+                         "blind is proven on up to four sites (the node on up to four sites) and a conjecture beyond; " +
                          "off the letters at N = 3 blindness is not necessary, a Heisenberg row pairing with the seat not blind " +
                          "(simulations/mirror/n3_offletter_locus_gate.py, PROOF_ONE_DEPHASED_SEAT's Open list; those rows, E and D, pair through far " +
                          "elements that are not of odd height, of no definite height, E's at the rows read and D's on every row of " +
@@ -297,6 +311,21 @@ public sealed class OneDephasedSeatClaim : Claim
                          "(N = 5 and 6 with X and Y, N = 5 with X and a direction between the letters; each part of H alone; controls that fail). Proof: " +
                          "docs/proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md.");
 
+            yield return new InspectableNode("up to four sites: coloured, or the seat blind",
+                summary: "Heisenberg bonds of any real strength, at most one field along X, Y or Z on every site, jump Z on site 0 " +
+                         "alone, at most four sites connected with site 0 by the bonds, itself among them. If the row pairs, then on these " +
+                         "sites all fields lie along one letter, X or Y, or site 0 is blind there (F157: det(e0, L e0, ..., L^(n-1) e0) = 0, L " +
+                         "the Laplacian of their bonds); so at a seat that is not blind a row pairs exactly when it is coloured there. On a " +
+                         "palindromic row every trace of a product of H's and Z0's with an odd number of Z0's vanishes (F158 section (f5)). " +
+                         "So on a palindromic row with no field on site 0 or one along X, at every N, sum J0j zj = sum J0j^2 zj = 0 for the fields zj along " +
+                         "Z (by hand); and on a palindromic row with a field x0 != 0 along X on site 0, at every N, both sum J0j^2 yj = 0 (by hand) and " +
+                         "sum J0j^4 yj = 0 (by an identity the gate checks on four sites, which decide it for every N) for the fields yj along Y. " +
+                         "The rest is an exact case distinction over the traces as polynomials with whole coefficients, 129 cases. " +
+                         "Gate: simulations/mirror/n4_one_dephased_seat_gate.py (needs python-flint). On two chains these traces all vanish " +
+                         "up to ten factors H, which the gate reads one by one, and the rows do not pair, which " +
+                         "Two_Chains_Short_Words_Miss in compute/MirrorWorld.Tests/EndCountTests.cs counts. Proof: " +
+                         "docs/proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md.");
+
             yield return new InspectableNode("the carriers' locality",
                 summary: "Where a row pairs through one far element W, for Pauli jumps, a mirror that factorises over " +
                          "the sites, alone or followed by a site permutation, sends the identity to W, so it exists only " +
@@ -320,7 +349,7 @@ public sealed class OneDephasedSeatClaim : Claim
                          "field on d and s = t, a far element outside B off the plane and the singlet row, or a singlet row " +
                          "without one. The N = 4 proposition falls to a real row of the family with a, g != 0 that " +
                          "does not pair; the two pairs to a row of their setting that does not pair, or to a product of one-site " +
-                         "operators, alone or followed by a site permutation, that carries one where the conditions named in the node on the two pairs hold; the conjecture to a palindrome under Heisenberg bonds with letter fields and one " +
+                         "operators, alone or followed by a site permutation, that carries one where the conditions named in the node on the two pairs hold; the theorem on up to four sites, and beyond them the conjecture, to a palindrome under Heisenberg bonds with letter fields and one " +
                          "dephased seat, without a colouring, whose dephased seat is not blind. The carriers' locality needs " +
                          "Pauli jumps and a row that pairs through one far element; the sheet and blindness, at most one " +
                          "coupling zero, nonzero fields on u and v perpendicular to z, neither parallel nor antiparallel, and " +

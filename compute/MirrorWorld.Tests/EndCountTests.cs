@@ -2701,4 +2701,30 @@ public class EndCountTests
             Assert.Equal((near, far), e.LiftedLowerCounts());
         }
     }
+
+    // ---- one dephased seat on four sites (docs/proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md, section 8) ----
+
+    // A chain a-b-c-d with light on its end a, bonds and fields at strength one, the fields on the two sites farthest from
+    // the light. With X on one of them and Y on the other the words the page reads vanish up to ten factors and not at eleven,
+    // so short words do not see the break; the count sees it, exactly: 1 alone commutes with H and with the light's Z, and
+    // nothing commutes with H and turns Z over. With X on both the row is coloured.
+    [Theory]
+    [InlineData(0, 2, 3, 1)]
+    [InlineData(0, 2, 1, 3)]
+    public void Two_Chains_Short_Words_Miss(int a, int b, int c, int d)
+    {
+        EndCount Chain(char at1, char at3) => new(W, 4, new[] { (a, b), (b, c), (c, d) }
+            .SelectMany(x => "XYZ".Select(l => (Two(4, Math.Min(x.Item1, x.Item2), Math.Max(x.Item1, x.Item2), l), 1L)))
+            .Concat(new[] { (One(4, 1, at1), 1L), (One(4, 3, at3), 1L) }).ToList(), new[] { "ZIII" });
+
+        var broken = Chain('X', 'Y');
+        Assert.Equal(EndCount.Reading.BrokenByCount, broken.Verdict());
+        Assert.Equal((1, 0), broken.UpperCounts());
+        Assert.Equal((1, 0), broken.LiftedLowerCounts());
+
+        var coloured = Chain('X', 'X');
+        Assert.Equal(EndCount.Reading.PalindromeByColour, coloured.Verdict());
+        Assert.Equal((1, 1), coloured.UpperCounts());
+        Assert.Equal(new[] { "XXXX" }, coloured.Colourings().Select(x => x.ToString(4)));
+    }
 }

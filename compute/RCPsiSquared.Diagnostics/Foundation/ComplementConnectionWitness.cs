@@ -318,7 +318,8 @@ public sealed class ComplementConnectionWitness : IInspectable
                              "), so H does not split into sectors of its bit, and its blocks over the dephased bits are " +
                              "matrices that do not commute. The string route decides the row, or reads Undecided where its ranks read the far bound above the near one." +
                              (r.Predicted is null
-                                 ? " No theorem gives a rule here (the matrix-valued case, open)."
+                                 ? " None of the theorems this witness prints gives a rule here (the matrix-valued case); for one dephased " +
+                                   "site alone under Heisenberg bonds see PROOF_ONE_DEPHASED_SEAT and PROOF_ONE_DEPHASED_SEAT_FOUR_SITES."
                                  : " Theorem 5 reaches it by other means, and its rule is printed beside the reading."));
             else if (r.Sectors == 1)
             {
@@ -371,8 +372,9 @@ public sealed class ComplementConnectionWitness : IInspectable
 
             yield return new InspectableNode("what this witness does NOT decide",
                 summary: "Undephased sites that keep no letter are read by the string route, not by a graph; with " +
-                         "two or more of them under Heisenberg bonds no theorem gives a rule (F138 (b)'s SWAP rows pair " +
-                         "without a colouring). Nor jumps that are not single-site letters, nor Hamiltonians other " +
+                         "two or more of them under Heisenberg bonds none of the theorems it prints gives a rule (F138 (b)'s SWAP rows " +
+                         "pair without a colouring; for one dephased site alone see PROOF_ONE_DEPHASED_SEAT and " +
+                         "PROOF_ONE_DEPHASED_SEAT_FOUR_SITES). Nor jumps that are not single-site letters, nor Hamiltonians other " +
                          "than this family's bonds (weight 10) and letter fields (weight 3): Theorems 2 and 4 hold for " +
                          "any real combination of Pauli strings, but this witness builds only that family. The guard " +
                          "on N is the cost of 2^N vertices and carries no physics.");

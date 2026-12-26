@@ -54,7 +54,7 @@ two popcounts ([F166](#f166)); an
 on-site field that does not satisfy F138's clause 2 (a single common axis within
 the component, orthogonal to every dephasing axis present) **on the full
 three-letter bond, at the one field-magnitude tuple swept**: that is the
-direction F138 measures to FAIL elsewhere, and establishes only on a connected graph with at most one site undephased, where the break is proven at any magnitudes: every site dephased along one axis with fields along letters, every site dephased under Heisenberg bonds along mixed axes with fields of any direction, and under Heisenberg bonds with one site undephased and fields along letters ([PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), Theorems 1, 3 and 5). Drop a bond
+direction F138 measures to FAIL elsewhere. At any magnitudes the break is proven for Heisenberg bonds on a connected graph with at most one site undephased: every site dephased along one axis with fields along letters, every site dephased along mixed axes with fields of any direction, and one site undephased with fields along letters ([PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), Theorems 1, 3 and 5); and for the same bonds on up to four connected sites with one of them dephased, wherever that site is not blind in [F157](#f157)'s sense, with fields along letters ([PROOF_ONE_DEPHASED_SEAT_FOUR_SITES](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md)). Drop a bond
 letter, or let two sites the graph can exchange carry the same field magnitude,
 and there are fields violating clause 2 whose spectrum pairs regardless; at N = 3 with one site dephased so do some fields off the letters on the full three-letter bond, at magnitudes that need not coincide ([PROOF_ONE_DEPHASED_SEAT, Open](proofs/PROOF_ONE_DEPHASED_SEAT.md#open)).
 **Replaces:** palindrome verification (87,376 eigenvalues, N=2..8).
@@ -7545,11 +7545,12 @@ middle gives none, and the ends are exactly the pair the path can exchange,
 while K₃, which can exchange any pair, gives 78 per equal pair and 234 when all
 three coincide. A bond plus an isolated site gives none even when all three
 coincide, and it has such a pair too, so the graph's symmetry is where the
-exceptions live without being sufficient to produce them. Three classes are established in which the converse DOES hold, exactly and at every field magnitude, the first two on a connected graph with every site dephased: Z on every site (any one common axis for Heisenberg bonds, by a global rotation), Heisenberg or XX + YY bonds of any nonzero weights, fields along letters (Theorem 1 of [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), indexed as [F165](#f165); its Theorem 8 widens this class to fields of any direction in the XY plane, the palindrome holding exactly when they lie on one axis); and mixed axes, Heisenberg bonds of any nonzero weights, fields of any direction, where the palindrome holds exactly when two axes occur and every field lies along the third letter (its Theorem 3); off the letters, under Heisenberg bonds with every site watched along an integer axis, the same necessity holds as [F169](#f169) on every connected graph, beside these classes rather than one of them. A third, with one site left undephased: Heisenberg bonds on a connected graph, each other site under one letter jump (the axes equal or mixed), letter fields, where the palindrome holds exactly when a colouring exists (its Theorem 5). The 78 coincident-magnitude rows leave two sites undephased, which is where Theorem 5 stops and
+exceptions live without being sufficient to produce them. Three classes are established in which the converse DOES hold at every N, exactly and at every field magnitude, the first two on a connected graph with every site dephased: Z on every site (any one common axis for Heisenberg bonds, by a global rotation), Heisenberg or XX + YY bonds of any nonzero weights, fields along letters (Theorem 1 of [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), indexed as [F165](#f165); its Theorem 8 widens this class to fields of any direction in the XY plane, the palindrome holding exactly when they lie on one axis); and mixed axes, Heisenberg bonds of any nonzero weights, fields of any direction, where the palindrome holds exactly when two axes occur and every field lies along the third letter (its Theorem 3); off the letters, under Heisenberg bonds with every site watched along an integer axis, the same necessity holds as [F169](#f169) on every connected graph, beside these classes rather than one of them. A third, with one site left undephased: Heisenberg bonds on a connected graph, each other site under one letter jump (the axes equal or mixed), letter fields, where the palindrome holds exactly when a colouring exists (its Theorem 5). The 78 coincident-magnitude rows leave two sites undephased, which is where Theorem 5 stops and
 where [the triangle's palindromic locus](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangles-palindromic-locus-at-n--3)
 takes over: at N = 3 on P₃ and K₃ with Heisenberg bonds and letter fields, every row with a jump
 lies in one of these four settings, so there the converse's failures are known exactly at every
-magnitude. Off the letters a further kind reaches the full bond at magnitudes that need not coincide: at N = 3, with one site dephased, an exact family with the dephased site at an end of a path, and, with no field on the dephased site and fields perpendicular to z, a second locus of three polynomial relations, proven in both directions together with the e₂ = 0 branch at every angle between equal-length fields ([the triangle with planar fields](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-planar-fields)); with a field perpendicular to z on the dephased site as well the locus closes on the colouring, on the swap of the two other sites with its axis along that field and on that path family, by hand ([the triangle with a planar field on d](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-a-planar-field-on-d)); off the plane a z part on the dephased site breaks every row (F158's odd words), and with one on either of the other two sites, at most one coupling zero, only the swap class pairs, by hand ([the triangle with fields off the plane](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-fields-off-the-plane)).
+magnitude. On four connected sites with one of them dephased, under the same bonds and fields, the converse
+holds wherever that site is not blind in [F157](#f157)'s sense ([one dephased seat on four sites](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md)). Off the letters a further kind reaches the full bond at magnitudes that need not coincide: at N = 3, with one site dephased, an exact family with the dephased site at an end of a path, and, with no field on the dephased site and fields perpendicular to z, a second locus of three polynomial relations, proven in both directions together with the e₂ = 0 branch at every angle between equal-length fields ([the triangle with planar fields](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-planar-fields)); with a field perpendicular to z on the dephased site as well the locus closes on the colouring, on the swap of the two other sites with its axis along that field and on that path family, by hand ([the triangle with a planar field on d](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-a-planar-field-on-d)); off the plane a z part on the dephased site breaks every row (F158's odd words), and with one on either of the other two sites, at most one coupling zero, only the swap class pairs, by hand ([the triangle with fields off the plane](proofs/PROOF_ONE_DEPHASED_SEAT.md#the-triangle-with-fields-off-the-plane)).
 In the uniform-bond letter-field sweeps the exceptions track the graph's automorphisms
 and the bond's letter count. On the full bond, too, an exception at one bond weight need
 not be carried by an automorphism ([two pairs beside one dephased seat](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md), its §4).
@@ -10174,8 +10175,9 @@ with neither a colouring nor a site symmetry fixing d, its carrier in closed for
 to two weighted triangles (equivalent as spin representations carrying their Hamiltonians) pairs with no rank drop and no site symmetry, refuting
 those two ways as the only ones, while the centre stays blind; at every N ≥ 5 two pairs of sites beside d,
 which the swap inside a pair blinds, give rows that pair with neither a colouring nor a site symmetry carrying them
-([two pairs beside one dephased seat](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md)); whether, under Heisenberg bonds with letter fields, a
-palindrome without a colouring needs its dephased seat blind at every N is open
+([two pairs beside one dephased seat](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md)); under Heisenberg bonds with letter fields a
+palindrome without a colouring needs its dephased seat blind on up to four sites
+([one dephased seat on four sites](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md)), and whether it does at every N is open
 ([blind dephased seats](proofs/PROOF_ONE_DEPHASED_SEAT.md#blind-dephased-seats-and-palindromes-beyond-colourings-and-site-symmetries));
 off the letters at N = 3 blindness is not necessary, a Heisenberg row pairing with the seat not blind
 ([the Open list](proofs/PROOF_ONE_DEPHASED_SEAT.md#open)).
@@ -11047,21 +11049,21 @@ the two reflection sectors transports the verdict to the 133 odd loci, covering 
 ---
 
 <a id="f165"></a>
-### F165. With every site dephased, the palindrome is a flat connection on the bitstrings: the two ends of the spectrum are counts of components of one graph and its complement image, and with undephased sites, under one of three hypotheses, sums over sectors (counts of good components where the sectors are scalar) or a simultaneous-similarity test of transported generators (Tier 1: derived 2026-09-30 to 2026-10-02 in [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), Theorems 1 to 7, Theorem 8 on 2026-11-11, Theorem 9 on 2026-11-20, Theorem 10 on 2026-11-26, and 2026-10-01 to 2026-11-25 in [PROOF_ONE_DEPHASED_SEAT](proofs/PROOF_ONE_DEPHASED_SEAT.md); registered 2026-10-21 as an INDEX)
+### F165. With every site dephased, the palindrome is a flat connection on the bitstrings: the two ends of the spectrum are counts of components of one graph and its complement image, and with undephased sites, under one of three hypotheses, sums over sectors (counts of good components where the sectors are scalar) or a simultaneous-similarity test of transported generators (Tier 1: derived 2026-09-30 to 2026-10-02 in [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), Theorems 1 to 7, Theorem 8 on 2026-11-11, Theorem 9 on 2026-11-20, Theorem 10 on 2026-11-26, and 2026-10-01 to 2026-11-25 in [PROOF_ONE_DEPHASED_SEAT](proofs/PROOF_ONE_DEPHASED_SEAT.md), with a page beside it of 2026-12-24 and one of 2026-12-25; registered 2026-10-21 as an INDEX)
 
 **Why a number, and why it says so.** This entry indexes; it does not
 discover. Everything below is stated, proven and gated in the proofs named
 under Source, or held by their typed owners, and ten entries of this registry
 already cite them by section: F1 (its Breaks-for and the F1² bullet), F4
 (the cross-sector weight), F88a (the kernel's split), F110 (Theorem 2 at
-k = 5), F111 (condition (ii)), F115 (the Mixed strings), F137, F138 (the
-three classes of its converse), F157 (the blind dephased seats) and F168
+k = 5), F111 (condition (ii)), F115 (the Mixed strings), F137, F138 (three
+classes of its converse), F157 (the blind dephased seats) and F168
 (Theorem 2). What none of them had is a name for the
 object they all point at, so each citation carried its own paraphrase of the
 theorem. The number buys that name. The caution is [F160](#f160)'s: an
 indexing gap is not a result, and this entry claims nothing its sources do
 not. The sweep is the proofs' own records, the complement connection's
-hidden record, the records of the sections of PROOF_ONE_DEPHASED_SEAT and that of its page on two pairs; beside it, the OpenArcs arc `f138_converse_failures` records the
+hidden record, the records of the sections of PROOF_ONE_DEPHASED_SEAT and those of its pages on two pairs and on four sites; beside it, the OpenArcs arc `f138_converse_failures` records the
 converse as settled in the classes below and holds the N = 3 locus, open there
 for other bonds.
 
@@ -11101,8 +11103,8 @@ flat sections are other carriers. In the canonical case (Heisenberg or
 XX + YY bonds on a connected graph, no field, Z on every site) the components
 are the popcount shells, all good, so both ends count N + 1.
 
-**What it decides.** Three classes, each on a connected graph with every
-coupling J_ij nonzero and real, in which [F138](#f138)'s converse holds
+**What it decides.** Three classes, each at every N on a connected graph with
+every coupling J_ij nonzero and real, in which [F138](#f138)'s converse holds
 exactly, at every field magnitude (for Theorem 1, at the bond sets of F138
 that it covers). A letter field is a one-site field
 h_l·P_l along one Pauli letter P_l.
@@ -11236,6 +11238,10 @@ with neither a colouring nor a site symmetry, their dephased seat blind all the 
 At every N ≥ 5 two pairs of sites beside the seat give rows that pair with neither a
 colouring nor a site symmetry carrying them, the seat blind again (2026-12-24,
 [two pairs beside one dephased seat](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md)).
+On up to four sites, under Heisenberg bonds with letter fields, a connected row whose
+dephased seat is not blind pairs exactly when it is coloured (2026-12-25, by hand and by an
+exact, computer-assisted case distinction,
+[one dephased seat on four sites](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md)).
 The paragraphs on the carriers' locality and sheets and on the sheet and
 blindness, in PROOF_ONE_DEPHASED_SEAT's section on blind dephased seats, take up the far
 element's shape.
@@ -11290,14 +11296,15 @@ trianglelocus`.
 bonds and undephased sites that keep no letter without an invertible spanning
 tree ([the complement connection's Open list](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md#open)); other bonds at N = 3,
 and whether, under Heisenberg bonds with letter fields, a palindrome without a
-colouring needs its dephased seat blind at every N
+colouring needs its dephased seat blind from five sites on
 ([PROOF_ONE_DEPHASED_SEAT's Open list](proofs/PROOF_ONE_DEPHASED_SEAT.md#open)).
 **Replaces:** the end count's two modular kernel ranks by an exact walk over
 the components of a graph on the 2^N bitstrings, wherever every site carries
 exactly one single-site Pauli jump.
 **Source:** [PROOF_PALINDROME_COMPLEMENT_CONNECTION](proofs/PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) and
-[PROOF_ONE_DEPHASED_SEAT](proofs/PROOF_ONE_DEPHASED_SEAT.md) with its page on
-[two pairs](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md);
+[PROOF_ONE_DEPHASED_SEAT](proofs/PROOF_ONE_DEPHASED_SEAT.md) with its pages on
+[two pairs](proofs/PROOF_ONE_DEPHASED_SEAT_TWO_PAIRS.md) and on
+[four sites](proofs/PROOF_ONE_DEPHASED_SEAT_FOUR_SITES.md);
 parent [F158](#f158); the colouring rule and frame theorem of
 [the palindrome as a colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md).
 
