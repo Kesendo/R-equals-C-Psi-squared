@@ -1,7 +1,7 @@
 # The Orthogonality-Selection Family
 
 **Status:** synthesis under active construction (Tier 2: structurally rigorous for existing instances, Tier 3 for the generalising production rule)
-**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation)
+**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation; last refreshed 2026-12-26, the change history lives in git)
 **Authors:** Tom, Claude Opus 4.7 (chat), Claude Opus 4.7 (1M, terminal)
 **Source:** [EQ-018](../../review/EMERGING_QUESTIONS.md) c_1 kernel investigation; [γ₀ information open thread](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md) as conceptual spine.
 
@@ -70,7 +70,7 @@ The "resonator IS the message" ([resonance, not channel](../../hypotheses/RESONA
 | 3 | **F72-cand** | per-site purity Tr(ρ_i²), (DD⊕CC block-diagonal) | Pauli basis {I, σ_X, σ_Y, σ_Z} | DD×CC cross terms | F70 restricted to site-local observables |
 | 4 | **New (vac, S_1)** | Σ_i Tr(ρ_i²) (spatial sum) at (vac, S_1) probe | single-excitation sine modes ψ_k | H-dependent parts of Σ_i \|ρ_{coh,i,01}\|² | Σ_k \|⟨ψ_k \| S_1⟩\|² = 1 + uniform 2γ₀ decay rate on d_H = 1 block |
 | 5 | **F1 pair-rate balance** | pair-sum Re(λ_s + λ_f) under bond perturbation | ten unambiguously continued complementary-rate matches | pair-sum shift Δ[Re(λ_s) + Re(λ_f)] under δJ | absorption-theorem rate sum; no transported flux inferred |
-| 6 | **M_α-polynomial J-blindness** | ∂(any observable)/∂J_b at uniform J | symmetric polynomials in M_α = Σ σ_α^i | M_α-polynomial subspace (full S=N/2 multiplet) | SU(2) Casimir (total S²) under Heisenberg H |
+| 6 | **J-blind starts** | ∂(any observable)/∂J_b | sums of all Pauli strings with equal letter counts (n_I, n_X, n_Y, n_Z) | operators that no exchange of two qubits changes | the start's symmetry under every exchange, kept by Heisenberg bonds and by uniform dephasing |
 
 Every row follows the **same template**:
 - A basis that respects a symmetry / conservation.
@@ -124,30 +124,30 @@ Under bond-b perturbation, the sine basis and E_k shift by O(δJ), but Parseval 
 
 **Consequence:** spatial-sum detectors are exactly blind to the Hamiltonian-dependent structure of the (vac, S_1) coherence. Only per-site detectors (like LSQ's α_i fit) can see it.
 
-### 2.6 Instance 6: M_α-polynomial J-blindness (and the J-blind-receiver class structure)
+### 2.6 Instance 6: J-blind starts, the ones no exchange of two qubits changes
 
-**Statement (strong form, Class 3).** Under SU(2)-symmetric Heisenberg H = Σ_b (X_b X_{b+1} + Y_b Y_{b+1} + Z_b Z_{b+1}) with uniform Z-dephasing γ₀, every initial state ρ_0 lying in the polynomial algebra of one Pauli axis M_α = Σ_i σ_α^i satisfies
+**Statement (Class 3 of the J-blind receiver classes).** Under Heisenberg bonds H = Σ_b J_b (X_b X_{b+1} + Y_b Y_{b+1} + Z_b Z_{b+1}) with uniform Z-dephasing γ₀, every initial state ρ_0 that no exchange of two qubits changes satisfies
 
 ```
 ∂ρ(t) / ∂J_b  =  0    identically, all orders, all bonds b, all t ≥ 0.
 ```
 
-**Proof template applied.** L_D is diagonal in the Pauli-string basis with eigenvalue −2γ₀ k for a string with k σ_α-perpendicular Pauli factors, so L_D^n ρ_0 stays in the {I, σ_α^i}^⊗N subspace. Newton's identities express the elementary symmetric polynomials e_k of the σ_α^i in terms of the power sums p_j = Σ_i (σ_α^i)^j; since (σ_α^i)² = I, the power sums collapse to p_j = M_α (j odd) or p_j = NI (j even). Hence every e_k is a polynomial in M_α and I alone. SU(2) symmetry gives [H, M_α] = 0 (total spin conservation), hence [H, polynomial in M_α] = 0. Therefore L_H L_D^n ρ_0 = 0 for all n, and exp(L t) ρ_0 = exp(L_D t) ρ_0 with L_H never gaining traction. J-Jacobian zero exactly.
+**Proof template applied.** X_b X_{b+1} + Y_b Y_{b+1} + Z_b Z_{b+1} = 2·SWAP_b − 1, so a bond commutes with every operator that its exchange leaves as it is. Uniform dephasing treats all qubits alike, so ρ(t) stays unchanged by every exchange. Hence [H, ρ(t)] = 0 for all t and all J_b, and exp(L t) ρ_0 = exp(L_D t) ρ_0. J-Jacobian zero exactly.
 
-**Orthogonality source.** Newton's identities + (σ_α^i)² = I (Pauli square involution) + SU(2) Casimir conservation. The blind subspace is the M_α-polynomial subalgebra, which is exactly the S=N/2 multiplet of SU(2) (entire Dicke ladder).
+**Orthogonality source.** Different Pauli strings are orthogonal. The sums of all strings with equal letter counts, C(N+3, 3) of them, are an orthogonal basis of the blind subspace, and L_D gives each of them one rate, 2γ₀ per letter X or Y.
 
-**N=5 examples.** |+⟩⁵ (M_x-polynomial under Heisenberg, dephasing along z); all Dicke states |S_k⟩ for k = 0, ..., N (entire S=N/2 multiplet). The morning RESULT verified |+⟩⁵, Dicke |S_1⟩ at floating-point precision; Dicke |S_k⟩ for k ≥ 2 follow as theorem-consequence (predicted, not numerically verified at N=5 in the morning sweep).
+**N=5 examples.** |+⟩⁵, |0⟩⁵, GHZ and |S_1⟩, each run with zero response to floating-point precision, and with them every superposition and mixture of the Dicke states |S_k⟩, k = 0, ..., N.
 
-**Why SU(2) is load-bearing.** The afternoon refinement RESULT swapped Heisenberg for XY-only (XX+YY) at the same parameters. |+⟩⁵ became J-sensitive with channel capacity C = 9.42 bits, Dicke |S_1⟩ became J-sensitive with C = 7.70 bits. Mechanism: [H_XY, M_x] ≠ 0 because XY conserves only U(1), not the full SU(2) Casimir, breaking the proof at Step 5. Class 3 J-blindness is an SU(2)-Heisenberg phenomenon; its U(1)-version, if any, would replace SU(2) symmetry with U(1) plus an additional condition, and is open.
+**What it needs.** The exchange, and uniform dephasing. The afternoon refinement RESULT swapped Heisenberg for XY-only (XX+YY) at the same parameters: |+⟩⁵ became J-sensitive with channel capacity C = 9.42 bits, Dicke |S_1⟩ with C = 7.70 bits, because XX+YY is no exchange. What stays blind there, and also under Heisenberg bonds when the dephasing rates differ, are those of the sums that are made of I and Z alone or of X and Y alone.
 
-**Class 3 strong form. Two H-independent siblings.** The full J-blind set decomposes into three structurally distinct mechanism classes. Class 1 (DFS of L_D: ρ_0 with [σ_z^i, ρ_0] = 0 for all i; example |0⟩⁵, |1⟩⁵) is H-independent: the DFS condition has nothing to do with H. Class 2 (H-degenerate L_D-closed subspace: ρ_0 lives in a finite-dim subspace of H-eigenstates sharing one eigenvalue, invariant under L_D; example GHZ_5 via the four-dimensional operator block span{|0⟩⁵⟨0|⁵, |1⟩⁵⟨1|⁵, |0⟩⁵⟨1|⁵, |1⟩⁵⟨0|⁵}, induced by a two-dimensional Hilbert subspace) is H-independent in the structural sense: the existence of such a block is the load-bearing property. Both Class 1 and Class 2 are special cases of the meta-theorem at L_D-invariant subspaces; they could be folded into Instance 4 (F73 closure) generalised, since both rely on the same "L_D respects an invariant subspace, J-perturbations of H act trivially on it" mechanism that drives F73 in the (vac, S_1) sector.
+**Two classes inside it.** The full page sorts the blind starts into three classes, and this instance is the third. Class 1 (|0⟩⁵, |1⟩⁵: at rest under L_D, and an eigenstate of every bond) and Class 2 (the superpositions and mixtures of these two, GHZ among them: every bond has one eigenvalue on both, and L_D leads to no third state) lie inside it. They stay blind with XY-only bonds and with unequal rates.
 
-Instance 6 in the table is the genuinely new case: the polynomial algebra of M_α is a subalgebra that is **not** an L_D-eigenspace. L_D acts non-trivially on its elements (e.g. |+⟩⁵ has all Pauli-string content in {I, σ_x}^⊗N, of which all but the I-only string have non-zero L_D eigenvalue). What makes Class 3 J-blind is the combination of L_D respecting the polynomial algebra (Newton's identities) AND H respecting it (SU(2) Casimir). Two conservation laws acting in concert, rather than one. This is the structurally novel piece relative to Instances 1-5.
+L_D acts on the blind subspace, each sum fading at one rate, and never leads out of it; H does not act on it at all. Both follow from one symmetry, the exchange of two qubits: a Heisenberg bond is made of it, and uniform dephasing does not tell the qubits apart.
 
 **Full three-class doc.** [the J-blind receiver classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md)
 gives the complete decomposition with overlap structure, H-robustness table,
-and operational consequence (≤ 12.07 bits J-modulation channel capacity at
-N=5 Heisenberg over F71-symmetric receivers). Its GHZ connection is F22: GHZ's
+and the capacities of starts that do respond (the best one found at N=5
+Heisenberg carries 13.70 bits, no maximum shown). Its GHZ connection is F22: GHZ's
 coherence carries the maximal charge and lies entirely in the XOR sector, an
 invariant share because that sector's modes are left and right eigenvectors;
 Class 2 independently establishes J-blindness of the specified trajectory.
@@ -166,12 +166,12 @@ Parseval/Plancherel          Noether conservation
                       |
        ----+----+----+----+----+----+
       /    |    |    |    |    |    \
-    F70  F71  F72  (vac,  F1-rate M_α-poly
+    F70  F71  F72  (vac,  F1-rate exchange
    (Δ N) (par) (DD⊕  S_1)  (balance)(J-blind,
-                CC)  closure         SU(2))
+                CC)  closure         Heis.)
 ```
 
-Each leaf is a special case. The root is the meta-theorem. The trunk is Parseval+Noether. Instance 6 (M_α-poly) requires two conservation laws acting in concert (Newton's identities on σ_α^i + SU(2) Casimir), not one; this is the structurally novel feature relative to Instances 1-5. The two H-independent J-blind classes (DFS of L_D, H-degenerate L_D-closed block) are not separate leaves on this diagram; they are special cases of Instance 4's L_D-invariant-subspace mechanism, see [the J-blind receiver classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md) for the full three-class decomposition.
+Each leaf is a special case. The root is the meta-theorem. The trunk is Parseval+Noether. Instance 6 rests on a symmetry of the start, that no exchange of two qubits changes it; Heisenberg bonds and uniform dephasing both keep it. The other two J-blind classes are not separate leaves on this diagram; they lie inside Instance 6, see [the J-blind receiver classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md) for the full three-class decomposition.
 
 ---
 

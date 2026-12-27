@@ -3,15 +3,14 @@
 
 Companion to eq024_three_class_completeness.py. The product-state version
 (2026-04-28, 100 samples, all C ≥ 7.54 bits, no fourth-class candidate)
-established empirical support for completeness within F71-symmetric *product*
-states (6-parameter Bloch family).
+drew its samples from the F71-symmetric *product* states only (6-parameter
+Bloch family).
 
 Non-product F71-symmetric pure states span a much larger subspace at N=5: the
 +1 eigenspace of the chain-mirror operator R (|a₀a₁a₂a₃a₄⟩ → |a₄a₃a₂a₁a₀⟩),
 which has dimension 20 (8 self-mirror computational basis states + 12 mirror-
 pair symmetric combinations). This gives 38 real parameters modulo norm and
-phase — much more room for a fourth blind mechanism to hide than the product
-slice.
+phase, against 6 in the product slice.
 
 Sampling strategy: Haar-random pure state in C^32, project onto F71-symmetric
 +1-eigenspace via P_sym = (I + R)/2, renormalise. This gives a Haar-uniform
@@ -151,8 +150,7 @@ def main():
             print(f"    sample {entry['sample_idx']}  C={entry['capacity_bits']:.6f}  "
                   f"sv_max={entry['sv_max']:.3e}")
     else:
-        print("  None found — strong empirical support for three-class completeness")
-        print("  within F71-symmetric pure states (full 20-dim symmetric subspace).")
+        print("  None found. Blind starts have measure zero, so this does not decide completeness.")
 
     print()
     print(f"Total runtime: {time.time() - t0:.1f}s")

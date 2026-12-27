@@ -45,8 +45,8 @@ of the two longitudinal rates, offered as a check of the model on one sample) an
 ω_Q = ω = 0 the rank-3 part grown from transverse rank 1 vanishes exactly when J₀ = J₂);
 hardware/CORNER_BEAT_HARDWARE_PREDICTION.md near :803 and :816 (total magnetization carries no beat;
 post-selection on total excitation removes leakage); dynamics/J_BLIND_RECEIVER_CLASSES.md, Class 3, and
-mirror/ORTHOGONALITY_SELECTION_FAMILY.md, instance 6 (a start in the polynomial algebra of one total-spin
-component never feels J under SU(2) Heisenberg and uniform dephasing, through Newton's identities; the glossary's
+mirror/ORTHOGONALITY_SELECTION_FAMILY.md, instance 6 (a start that no exchange of two qubits changes never
+feels J under Heisenberg bonds and uniform dephasing; the glossary's
 J-blind entry); mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md, F166, "The blockwise pairing" (a coherence that
 disagrees at one site pays its own rate whatever the covariances); nmr/THE_SODIUM_CHAIN_SHARED_GRADIENT.md, "A shared gradient"
 (correlated quadrupolar relaxation of two nuclei, read for the spectrum's pairing, not for the total spin);
@@ -264,9 +264,9 @@ layer, the coupling enters neither the sum's law nor its shot noise, since (Σ X
 too: every operator built from the total spin commutes with an isotropic coupling, and a channel acting the same on
 every qubit maps such operators among themselves (for qubits every operator symmetric under exchanging the sites is
 a polynomial in the total spin, by Schur–Weyl). The run with the couplings switched off gives the same numbers (the row under
-dephasing in the table). Read on the start instead of the readout, Class 3 of the [J-blind receiver
-classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md) is a case of it: under uniform dephasing a start in the
-polynomial algebra of one total-spin component never feels the coupling. From |+⟩^⊗n the sums are largest and grow as n (dephasing on every qubit: z = 0.55·√n,
+dephasing in the table). Read on the start instead of the readout, the same reason is Class 3 of the [J-blind receiver
+classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md): under uniform dephasing a start that no exchange of two
+qubits changes never feels the coupling. From |+⟩^⊗n the sums are largest and grow as n (dephasing on every qubit: z = 0.55·√n,
 crossing the noise level in 10 % of the runs at one qubit and 45 % at six). From sites pointing in random
 directions they grow on average only as √n, like the noise, and in the draw used (the first n − 1 directions kept
 as n grows) the transverse sum |(X₀, Y₀)| is 0.6, 0.4, 0.9, 1.3, 0.9, 0.1 for n = 1 to 6; z does not grow

@@ -1020,7 +1020,7 @@ a state-independent crossing coefficient.
 <!-- F14-CURRENT -->
 
 **Replaces:** repeated gamma sweeps only within the fixed book just specified.
-**Source:** [Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md)
+**Source:** [Crossing Taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md). **See also:** [J-Blind Receiver Classes](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md): under Heisenberg bonds and equal local Z-dephasing every start that no exchange of two qubits changes is Hamiltonian-dead, at every N.
 
 ### F15. θ compass (Tier 2)
 
@@ -2893,7 +2893,7 @@ on any graph, at every Δ_b and every longitudinal field. In the (XX + YY)/2 hop
 
 **Scripts:** [`eq018_c1_purity_response.py`](../simulations/eq018_c1_purity_response.py), [`eq018_cmrr_gamma_nonuniform.py`](../simulations/eq018_cmrr_gamma_nonuniform.py) (uniform baseline), [`f73_u1_generalization_sweep.py`](../simulations/f73_u1_generalization_sweep.py) (U(1)-class sweep).
 **Source:** F61, F70, F72, [The Orthogonality-Selection Family](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) §2.4, [CMRR Break under Non-Uniform γ₀](../experiments/dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md), [F73 U(1) generalization](../experiments/dynamics/F73_U1_GENERALIZATION.md).
-**See also:** [J-Blind Receiver Classes](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md) generalises the L_D-invariant-subspace mechanism behind this closure to a three-class decomposition of J-blind initial states (DFS of L_D, H-degenerate L_D-closed block, M_α-polynomial subspace under SU(2)-Heisenberg).
+**See also:** [J-Blind Receiver Classes](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md). Here one reading does not respond to J; there it is the start that responds to no bond, whatever is read. Under Heisenberg bonds and uniform dephasing those are the starts that no exchange of two qubits changes.
 
 <a id="f74"></a>
 ### F74. Chromaticity of single-step coherence blocks (Tier 1, combinatorial)

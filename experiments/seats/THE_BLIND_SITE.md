@@ -128,9 +128,9 @@ its result is an instance, with conservation = H-invariance and
 measurement = n_k. Its line 349 counts "modes with ⟨n_XY⟩ = 0 (pure lens, fully
 γ-immune, decoherence-free subspace) … exactly N+1 at every N"; those are
 Liouvillian **modes**, not Pauli strings, and one sector apiece, a different
-object from a subspace inside one sector. `J_BLIND_RECEIVER_CLASSES.md` (lines
-32-40) already carries the two-condition logic this page re-derives, "(i)
-L_D[ρ_0] = 0 … (ii) ρ_0 is a simultaneous eigenstate of every bond Hamiltonian",
+object from a subspace inside one sector. `J_BLIND_RECEIVER_CLASSES.md` (Class
+1) already carries the two-condition logic this page re-derives, "(i)
+L_D[ρ_0] = 0 … (ii) Every bond multiplies ρ_0 by one number",
 with the explicit warning that "(i) alone is NOT sufficient".
 
 `GAMMA_CONTROL.md` (Abstract) points the other way for its own observable and is
@@ -1046,7 +1046,7 @@ generalised from two measured cases.
 | rate = 0 ⟺ node at the dephasing site | F64, `EMERGING_QUESTIONS.md:542` |
 | "blind to dephasing" as the name, and interior-B nodes | `PRIMORDIAL_GAMMA_CONSTANT.md`, sections on chains N=3..7 and on the inside observer |
 | "blind subspace" as a typed term with a Meta-Theorem | `ORTHOGONALITY_SELECTION_FAMILY.md:37, 279` |
-| the two-condition DFS logic, and that (i) alone fails | `J_BLIND_RECEIVER_CLASSES.md:32-40` |
+| the two-condition DFS logic, and that (i) alone fails | `J_BLIND_RECEIVER_CLASSES.md`, Class 1 |
 | h_SE = (N−1)J·Id − 2J·𝓛, Neumann modes, nondegeneracy | `PROOF_UNIFORM_LAW.md` B0, gated entry-exactly |
 | λ_k = 4cos(kπ/N) + N − 5 | `PROOF_R90_FROZEN_DIVISOR.md:176-178` |
 | the ZZ term as the mechanism, Neumann against Dirichlet | F2 line 111, D10 line 180 |

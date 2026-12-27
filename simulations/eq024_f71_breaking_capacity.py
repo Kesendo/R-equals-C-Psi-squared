@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """EQ-024 sub-question 2: F71-breaking receiver capacity distribution.
 
-Direction 3 (April 23) swept only F71-symmetric receivers and saturated at
-12.07 bits. The today's sub-question-1 closure showed F71-symmetric pure
-states have C ∈ [7.54, 12.41] bits across 100 product + 100 non-product
+Direction 3 (April 23) swept only F71-symmetric receivers and found at most
+12.07 bits. The samples of sub-question 1 (April 28), F71-symmetric pure
+states, have C ∈ [5.74, 12.41] bits across 100 product + 100 non-product
 samples. None blind.
 
 This script tests F71-BREAKING receivers (no chain-mirror symmetry):
@@ -22,8 +22,8 @@ Comparison to F71-symmetric distributions answers:
   - Does F71-symmetry constrain max capacity? (i.e., is there a
     F71-breaking receiver with C > 12.41 bits?)
   - Is the F71-breaking distribution shifted up, down, or comparable?
-  - Are there F71-breaking states with C ≈ 0 (would be a structural
-    surprise — F71-breaking should preserve all kinematic responsiveness)?
+  - Are there F71-breaking states with C ≈ 0 among the draws? (Near a blind
+    start there are; every start that is blind in its whole state keeps the mirror.)
 """
 from __future__ import annotations
 
@@ -77,7 +77,8 @@ def random_nonproduct_haar(rng):
 def f71_asymmetry(psi):
     """Quantify how non-F71-symmetric a state is.
 
-    Returns ‖ψ − R ψ‖ (zero if F71-symmetric, sqrt(2) if maximally asym).
+    Returns ‖ψ − R ψ‖ (zero if F71-symmetric, sqrt(2) if ψ is orthogonal
+    to its own mirror image, 2 if the mirror flips its sign).
     """
     return float(np.linalg.norm(psi - R_mirror @ psi))
 
@@ -159,7 +160,7 @@ def main():
     print()
     print(f"Blind candidates (C < {CAPACITY_BLIND}): {len(blind_outside)}")
     if blind_outside:
-        print("  *** WARNING: F71-breaking blind state found ***")
+        print("  *** WARNING: F71-breaking candidate(s) found, near a blind start or new ***")
         for entry in blind_outside[:5]:
             print(f"    sample {entry['sample_idx']}: C={entry['capacity_bits']:.6f}, "
                   f"asym={entry['asymmetry']:.3f}")

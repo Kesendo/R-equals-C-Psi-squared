@@ -5,17 +5,18 @@ J_BLIND_RECEIVER_CLASSES.md identifies three classes of states whose J-Jacobian
 vanishes (J-blind):
   Class 1: DFS of L_D + per-bond eigenstate          (|0⟩⁵, |1⟩⁵ at N=5)
   Class 2: H-degenerate L_D-closed block             (GHZ via {|0⟩⁵, |1⟩⁵})
-  Class 3: M_α-polynomial subspace under Heisenberg  (|+⟩⁵, Dicke |S_k⟩)
+  Class 3: no exchange of two qubits changes it, under Heisenberg bonds  (|+⟩⁵, Dicke |S_k⟩)
 
-The doc flags as open: are these three classes exhaustive over the J-blind set,
-or does another mechanism exist? Direction 3 swept 39+4 F71-symmetric receivers
-optimized for MAX capacity — all came in at 11.56-12.07 bits, none blind. But
-that was a max-search, not a random sample.
+The question here: are these three classes exhaustive over the J-blind set, or
+does another mechanism exist? Direction 3 swept 39 F71-symmetric receivers and
+made 4 local climbs (at most 12.07 bits; 2 of the 39, five equal qubits, are
+blind). That was a search for the largest capacity, not a random sample.
 
 This script: random-sample F71-symmetric product states, classify each as in/out
-of Classes 1-3, and compute J-channel capacity for the OUT-of-class ones. Any
-out-of-class state with C ≈ 0 would identify a fourth blind mechanism. Strong
-evidence for completeness if all out-of-class samples are J-sensitive.
+of Classes 1-3, and compute J-channel capacity for the OUT-of-class ones. A small
+capacity alone is no fourth mechanism: near a blind start it is as small as one
+likes. That all of them are J-sensitive does not decide completeness either: blind
+starts have measure zero.
 
 Setup matches J_BLIND_RECEIVER_CLASSES.md anchor:
   N=5, Heisenberg H = Σ_b (XX+YY+ZZ)_b, J=1.0 uniform, γ₀=0.05 per site,
@@ -275,11 +276,11 @@ def project_on_dicke_in_z_basis(psi):
 
 
 def is_class_3(psi):
-    """Class 3 (Heisenberg): ψ in M_α-polynomial subspace for some α ∈ {x, y, z}.
+    """Class 3 (Heisenberg): no exchange of two qubits changes ψ.
 
-    Equivalently: ψ becomes permutation-symmetric (Dicke) after rotating from
-    α-basis to z-basis via U_α^† (the single-qubit rotation that takes α-basis
-    eigenstates to z-basis eigenstates).
+    For N ≥ 3 these are the combinations of the Dicke states |S_0⟩, ..., |S_N⟩.
+    The same rotation on every qubit leaves their span as it is, so the three
+    passes ask one and the same question.
     """
     for U in [U_X, U_Y, U_Z]:
         psi_rot = U.conj().T @ psi
@@ -373,8 +374,7 @@ def main():
             print(f"    angles_deg={entry['angles_deg']}  C={entry['capacity_bits']:.6f}  "
                   f"sv_max={entry['sv_max']:.3e}")
     else:
-        print("  None found — strong empirical support for three-class completeness")
-        print("  within F71-symmetric product states.")
+        print("  None found. Blind starts have measure zero, so this does not decide completeness.")
 
     print()
     print(f"Total runtime: {time.time() - t0:.1f}s")

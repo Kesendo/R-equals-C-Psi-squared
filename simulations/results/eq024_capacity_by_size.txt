@@ -1,0 +1,42 @@
+N = 3
+  one and two qubits: answers of rank 44 in 64 dimensions (singular values 2e+00 and 9e-15 at the edge); the 20 sums and the |x><y| three or more excitations apart answer with at most 8e-15 and span 20
+  mirror  mean  5.7275 +- 0.019 bits (spread evenly  7.337), median  6.119, largest  6.96; squared response 108.7, by bond 54.3 54.3
+  free    mean  5.9385 +- 0.012 bits (spread evenly  7.035), median  6.114, largest  6.94; squared response  76.8, by bond 38.4 38.4
+  mirror - free: -0.211 +- 0.022 bits; total +0.301, unevenness -0.512
+  (0 s)
+N = 4
+  one and two qubits: answers of rank 209 in 256 dimensions (singular values 6e-02 and 1e-14 at the edge); the 35 sums and the |x><y| three or more excitations apart answer with at most 2e-14 and span 47
+  mirror  mean  7.5056 +- 0.026 bits (spread evenly  8.950), median  7.975, largest  9.76; squared response  53.3, by bond 23.6 6.2 23.6
+  free    mean  9.0236 +- 0.014 bits (spread evenly  9.813), median  9.161, largest 10.82; squared response  75.9, by bond 21.3 33.2 21.3
+  apart   mean  9.4873 +- 0.014 bits (spread evenly 10.435), median  9.679, largest 10.66; squared response  98.8, by bond 26.1 46.7 26.0
+  mirror - free: -1.518 +- 0.030 bits; total -0.863, unevenness -0.655
+  apart - free: +0.464 +- 0.020 bits; total +0.622, unevenness -0.158
+  (|+--+> - |-++->)/sqrt 2, weight on the Dicke states 0e+00, light 0.05: 0.037 bits, largest singular value 7e-02
+  (|+--+> - |-++->)/sqrt 2, weight on the Dicke states 0e+00, light 0.0: 0.000 bits, largest singular value 1e-14
+  (1 s)
+N = 5
+  against 60 stored starts of eq024_f71_optimality_svd.json: singular values agree to 2e-06, bits to 1e-06
+  one and two qubits: answers of rank 870 in 1024 dimensions (singular values 2e-02 and 4e-15 at the edge); the 56 sums and the |x><y| three or more excitations apart answer with at most 5e-15 and span 154
+  mirror  mean 10.4807 +- 0.018 bits (spread evenly 11.831), median 10.682, largest 12.40; squared response  66.9, by bond 12.7 20.7 20.7 12.7
+  free    mean 10.1690 +- 0.012 bits (spread evenly 10.828), median 10.171, largest 12.21; squared response  44.3, by bond 10.7 11.5 11.5 10.6
+  mirror - free: +0.312 +- 0.022 bits; total +1.003, unevenness -0.691
+  the light in place of the bonds: 15.45 bits, its four strongest directions alone 13.83; for changes of 2 % of a rate in place of 40 % 2.29
+  start found, best of the sweep of April: 12.068 bits, singular values 9.25 4.54 4.12 1.44, |psi - R psi| = 0.000, 0 to 5 excitations 0 0 1 50 41 8 %; of the squared response 3 % in the purities, 49 % in <Z>, 40 % in <X>, 8 % in CPsi
+  start found, F71-symmetric product: 12.478 bits, singular values 9.56 5.32 4.07 1.63, |psi - R psi| = 0.000, 0 to 5 excitations 18 40 31 10 1 0 %; of the squared response 4 % in the purities, 11 % in <Z>, 75 % in <X>, 10 % in CPsi
+  start found, product: 12.646 bits, singular values 8.68 5.67 4.11 1.89, |psi - R psi| = 0.834, 0 to 5 excitations 2 18 37 30 11 1 %; of the squared response 3 % in the purities, 45 % in <Z>, 40 % in <X>, 11 % in CPsi
+  start found, F71-symmetric: 13.696 bits, singular values 9.52 6.80 5.27 2.35, |psi - R psi| = 0.000, 0 to 5 excitations 0 5 25 44 22 3 %; of the squared response 3 % in the purities, 45 % in <Z>, 41 % in <X>, 11 % in CPsi
+  start found, any pure start: 13.696 bits, singular values 9.52 6.80 5.27 2.35, |psi - R psi| = 0.000, 0 to 5 excitations 0 5 25 44 22 3 %; of the squared response 3 % in the purities, 45 % in <Z>, 41 % in <X>, 11 % in CPsi
+  (5 s)
+N = 6
+  against 20 stored starts of eq024_f71_optimality_n6.json: singular values agree to 4e-07, bits to 3e-07
+  mirror  mean 11.7131 +- 0.022 bits (spread evenly 12.661), median 11.806, largest 14.82; squared response  43.9, by bond 9.0 10.7 4.4 10.7 9.0
+  free    mean 12.3454 +- 0.013 bits (spread evenly 12.822), median 12.341, largest 14.83; squared response  43.9, by bond 7.7 9.3 9.9 9.3 7.7
+  apart   mean 12.6921 +- 0.014 bits (spread evenly 13.292), median 12.717, largest 15.25; squared response  50.9, by bond 8.6 11.1 11.6 11.0 8.6
+  mirror - free: -0.632 +- 0.025 bits; total -0.161, unevenness -0.472
+  apart - free: +0.347 +- 0.019 bits; total +0.470, unevenness -0.124
+  (28 s)
+N = 7
+  mirror  mean 14.2018 +- 0.019 bits (spread evenly 14.987), median 14.239, largest 17.22; squared response  49.3, by bond 7.6 8.1 8.9 8.9 8.1 7.6
+  free    mean 13.8847 +- 0.013 bits (spread evenly 14.405), median 13.821, largest 16.93; squared response  41.6, by bond 6.2 7.7 7.0 7.0 7.5 6.2
+  mirror - free: +0.317 +- 0.023 bits; total +0.581, unevenness -0.264
+  (225 s)

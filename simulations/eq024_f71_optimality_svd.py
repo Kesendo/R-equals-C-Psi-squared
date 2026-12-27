@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""EQ-024 follow-up: why is F71-symmetry capacity-optimal?
+"""EQ-024 follow-up: what does F71-symmetry do to the response to J?
 
-Sub-question 2 closure showed F71-symmetric receivers achieve higher max
-capacity than F71-breaking ones (12.41 vs 11.99 product; 10.26 vs 8.80
-non-product), even though F71-symmetric is a strict subset of pure states.
+The draws of sub-question 2 reached higher with F71-symmetric receivers
+than with F71-breaking ones (12.41 vs 11.99 product; 10.26 vs 8.80
+non-product).
 
-Hypothesis: F71-symmetry structurally constrains the J-Jacobian into a
-2+2 block decomposition (R-symmetric J-modes J_0+J_3, J_1+J_2 form one
-block; R-antisymmetric J_0-J_3, J_1-J_2 form the other). This decomposition
-allows one block's singular values to be large while the other's are
-small — bimodal SV spectrum, favorable for waterfilling capacity.
+F71-symmetry splits the J-Jacobian into 2+2 blocks (R-symmetric J-modes
+J_0+J_3, J_1+J_2 form one block; R-antisymmetric J_0-J_3, J_1-J_2 form the
+other). Random F71-breaking receivers have no block structure.
 
-F71-breaking receivers have no block structure; SVs are generic, more
-uniform.
+Hypothesis: the singular values of F71-symmetric receivers are the more
+bimodal ones, those of F71-breaking receivers more uniform.
 
 Empirical test: compute full SV spectra for ~30 samples per mode and
 compare distribution of (sv_max, sv_min, sv_ratio = sv_max/sv_min,
-"peakedness" measures). If F71-symmetric is systematically more bimodal
-than F71-breaking, hypothesis confirmed.
+"peakedness" measures).
+
+At the strength of these responses peakedness by itself costs capacity: in
+each of the 60 samples the same total would carry more, spread evenly. What
+the F71-symmetric receivers have at N=5, on average, is a larger total.
+eq024_capacity_by_size.py weighs the two at N = 3 to 7, and
+experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md holds the reading.
 """
 from __future__ import annotations
 

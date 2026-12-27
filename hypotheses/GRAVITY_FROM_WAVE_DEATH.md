@@ -282,7 +282,7 @@ upward.
 
 ### The sacrifice zone connection
 
-*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure is a ratio against a J-blind receiver baseline; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
+*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure compares two γ-profiles on one start, |+⟩^N; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
 
 The sacrifice zone (high γ at one edge, low γ elsewhere) creates 360×
 the peak neighbour MI of a V-shaped profile at N=5, in simulation. The edge
@@ -355,11 +355,11 @@ For both probes the spread across sites is well above the 5% refutation threshol
 ### Sacrifice-J side (J variation at constant γ)
 
 Tested separately with three probe states:
-- **|+⟩^5 + sacrifice-J** (J_0 = 5, others = 1): t_cross unchanged from baseline [8.58, 8.58, 8.58, 8.58, 8.58]. J-blind via H-eigenstate cancellation: H acts trivially on |+⟩^N regardless of J profile.
-- **+-+-+ alternating + sacrifice-J**: clean local J-localization, sites 0 and 1 (sharing the strong bond) collapse to t_cross ≈ 0.057 while sites 2, 3, 4 stay near baseline 0.28, 0.20, 0.31.
-- **dickepair:1 + sacrifice-J**: also J-blind (bit-exact identical to baseline). The Heisenberg-XYZ hopping is number-conserving and dickepair:1's per-site CΨ depends only on total weight in the popcount-1 sector, which H preserves.
+- **|+⟩^5 + sacrifice-J** (J_0 = 5, others = 1): t_cross unchanged from baseline [8.58, 8.58, 8.58, 8.58, 8.58]. J-blind: no exchange of two qubits changes |+⟩^N, a Heisenberg bond is up to a factor and a constant such an exchange, and equal γ on every site keeps it so ([J-blind receiver classes](../experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md)).
+- **+-+-+ alternating + sacrifice-J**: the strong bond is felt where it sits. Sites 0 and 1, which share it, cross early, at t_cross ≈ 0.057 and 0.056 instead of 0.30 and 0.21. Site 2 beside them crosses later, at 0.28 instead of 0.21; sites 3 and 4 hardly move, 0.20 and 0.31 instead of 0.21 and 0.30.
+- **dickepair:1 + sacrifice-J**: also J-blind (the same as the baseline in all six stored decimals, at every time both runs hold), for the same reason: dickepair:1 is the superposition (|0⟩^N + |D_1⟩)/√2, and no exchange changes it either.
 
-Conclusion: γ and J variations probe complementary halves of the framework. γ-variation breaks L_D symmetry directly; J-variation only matters for initial states that are not H-eigenstates and not popcount-symmetric. The L_H ⊥ L_D structural ceiling is numerically visible.
+Conclusion: γ and J variations probe complementary halves of the framework. γ-variation breaks L_D symmetry directly; under these Heisenberg bonds and equal γ, J-variation only matters for initial states that some exchange of two qubits changes.
 
 ### F99 angular structure
 

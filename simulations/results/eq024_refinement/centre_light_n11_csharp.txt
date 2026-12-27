@@ -1,0 +1,4 @@
+=== Light on the middle qubit at N=11 (compute/RCPsiSquared.Propagate, profile), 2026-12-27 ===
+|+>^11, bonds J = 1; read every 0.5 up to t=10; PeakMI is the peak of MI(0,10), PeakT belongs to SumMI
+profile 11 0.001,0.001,0.001,0.001,0.001,0.540,0.001,0.001,0.001,0.001,0.001 --tmax 10
+RESULT SumMI=0.407526 PeakMI=0.083629 PeakT=1.50 CPsi01=0.824254 Purity=0.301646 SumMI5=0.076053
