@@ -163,7 +163,7 @@ $$M_{HD=2k+1} = \binom{N}{n-k}
 choose k bits for a-only; from what remains choose k+1 bits for b-only.)
 
 From the start of Theorem 1, where all entries of the block are equal, the block-purity
-trajectory is
+trajectory is this formula, from here on called the box:
 
 $$\boxed{C_\text{block}(t) = \frac{1}{4} \cdot \sum_{k=0}^{c-1}
 \frac{M_{HD=2k+1}}{M_\text{block}} \cdot \exp(-4\gamma \cdot (2k+1) \cdot t)}$$
