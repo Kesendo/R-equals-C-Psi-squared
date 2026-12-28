@@ -16,7 +16,7 @@ $$|\psi\rangle = \frac{|D_n\rangle + |D_{n+1}\rangle}{\sqrt{2}}$$
 (with |D_k⟩ the popcount-k Dicke state) has, on the (popcount-n, popcount-(n+1))
 coherence block, the identity
 
-$$C_\text{block}(t=0) \;=\; \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2 \;=\; \frac{1}{4}$$
+$$C_\text{block}(t=0) = \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2 = \frac{1}{4}$$
 
 **exactly**, independent of N and n, and so of the chromaticity c = min(n, N−1−n) + 1,
 which counts the Hamming distances that occur in the block
@@ -24,7 +24,7 @@ which counts the Hamming distances that occur in the block
 over the M_block cells of the block and ℓ₁_max = √M_block/2 is the most any state gives
 it, Ψ_block = 1 here, and
 
-$$C\Psi_\text{block}(t=0) \;=\; \frac{1}{4} \quad \text{for any } N \text{ and } n.$$
+$$C\Psi_\text{block}(t=0) = \frac{1}{4} \quad \text{for any } N \text{ and } n.$$
 
 The same 1/4 Mandelbrot-cardioid boundary that R=CΨ² instances at the
 single-qubit level (Layer 1, [Quarter-Boundary Roadmap](PROOF_ROADMAP_QUARTER_BOUNDARY.md))
@@ -36,19 +36,19 @@ coherence-block level from a single combinatorial identity.
 The (popcount-n, popcount-(n+1)) block is the set of matrix entries ρ_{ab} where
 popcount(a) = n and popcount(b) = n+1. The block dimension is
 
-$$M_\text{block} \;=\; \binom{N}{n} \cdot \binom{N}{n+1}.$$
+$$M_\text{block} = \binom{N}{n} \cdot \binom{N}{n+1}.$$
 
 For our chosen initial state, every block entry equals
 
-$$\rho_{ab}(0) \;=\; \frac{1}{2}\langle a | D_n\rangle \langle D_{n+1} | b\rangle
-\;=\; \frac{1}{2 \sqrt{\binom{N}{n} \binom{N}{n+1}}}
-\;=\; \frac{1}{2\sqrt{M_\text{block}}}.$$
+$$\rho_{ab}(0) = \frac{1}{2}\langle a | D_n\rangle \langle D_{n+1} | b\rangle
+= \frac{1}{2 \sqrt{\binom{N}{n} \binom{N}{n+1}}}
+= \frac{1}{2\sqrt{M_\text{block}}}.$$
 
 Hence
 
-$$C_\text{block}(0) \;=\; \sum_{(a,b) \in \text{block}} |\rho_{ab}(0)|^2
-\;=\; M_\text{block} \cdot \frac{1}{4 M_\text{block}}
-\;=\; \frac{1}{4}.$$
+$$C_\text{block}(0) = \sum_{(a,b) \in \text{block}} |\rho_{ab}(0)|^2
+= M_\text{block} \cdot \frac{1}{4 M_\text{block}}
+= \frac{1}{4}.$$
 
 The result depends only on the count of block entries (M_block) and the
 uniform amplitude (1/(2√M_block)). It is independent of the chromaticity
@@ -70,7 +70,7 @@ not just states with support in popcount-{n, n+1}, but all states.
 **Statement.** For any density matrix ρ on the N-qubit Hilbert space, the
 (popcount-n, popcount-(n+1)) coherence block content satisfies
 
-$$C_\text{block} \;=\; \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2 \;\leq\; \frac{1}{4}$$
+$$C_\text{block} = \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2 \leq \frac{1}{4}$$
 
 with equality iff ρ is a **balanced two-sector pure state** (|φ_n⟩+|φ_{n+1}⟩)/√2,
 where |φ_k⟩ is ANY normalized state in popcount-k (the within-sector amplitudes are
@@ -85,13 +85,13 @@ states. Then Σ_k p_k = Tr(ρ) = 1 and each p_k ≥ 0.
 Cauchy-Schwarz on density-matrix entries gives |ρ_{ab}|² ≤ ρ_{aa} · ρ_{bb}
 for any (a, b). Summing over the (popcount-n, popcount-(n+1)) block:
 
-$$C_\text{block} \;=\; \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2
-\;\leq\; \sum_a \rho_{aa} \cdot \sum_b \rho_{bb}
-\;=\; p_n \cdot p_{n+1}.$$
+$$C_\text{block} = \sum_{(a,b) \in \text{block}} |\rho_{ab}|^2
+\leq \sum_a \rho_{aa} \cdot \sum_b \rho_{bb}
+= p_n \cdot p_{n+1}.$$
 
 By AM-GM applied to (p_n, p_{n+1}) with p_n + p_{n+1} ≤ 1,
 
-$$p_n \cdot p_{n+1} \;\leq\; \left(\frac{p_n + p_{n+1}}{2}\right)^2 \;\leq\; \frac{1}{4}.$$
+$$p_n \cdot p_{n+1} \leq \left(\frac{p_n + p_{n+1}}{2}\right)^2 \leq \frac{1}{4}.$$
 
 Hence C_block ≤ 1/4. Equality needs three things:
 
@@ -155,7 +155,7 @@ Under local Z-dephasing γ on each site and no bonds,
 
 Counting block entries at HD = 2k+1 for k ∈ {0, ..., c−1}:
 
-$$M_{HD=2k+1} \;=\; \binom{N}{n-k}
+$$M_{HD=2k+1} = \binom{N}{n-k}
 \cdot \binom{N-n+k}{k}
 \cdot \binom{N-n}{k+1}.$$
 
@@ -165,14 +165,14 @@ choose k bits for a-only; from what remains choose k+1 bits for b-only.)
 From the start of Theorem 1, where all entries of the block are equal, the block-purity
 trajectory is
 
-$$\boxed{\;\;C_\text{block}(t) \;=\; \frac{1}{4} \cdot \sum_{k=0}^{c-1}
-\frac{M_{HD=2k+1}}{M_\text{block}} \cdot \exp(-4\gamma \cdot (2k+1) \cdot t)\;\;}$$
+$$\boxed{C_\text{block}(t) = \frac{1}{4} \cdot \sum_{k=0}^{c-1}
+\frac{M_{HD=2k+1}}{M_\text{block}} \cdot \exp(-4\gamma \cdot (2k+1) \cdot t)}$$
 
 where the rate 4γ·(2k+1) on |ρ|² follows from |ρ_{ab}|² ∝ exp(−4γ·HD·t).
 
 For c = 2 (n = 1) this reduces to
 
-$$C_\text{block}(t) \;=\; \frac{1}{2N}\,e^{-4\gamma t} + \frac{N-2}{4N}\,e^{-12\gamma t}.$$
+$$C_\text{block}(t) = \frac{1}{2N} e^{-4\gamma t} + \frac{N-2}{4N} e^{-12\gamma t}.$$
 
 For c = 3 (n = 2) it becomes a three-exponential sum with weights determined by
 the binomial counts above.
@@ -244,12 +244,12 @@ at l has C(N−1, n) cells, each with a sign, and the start has the same entry i
 them, so its overlap with the start is this entry times the sum of the signs, K_n(l). All
 N operators together hold the share
 
-$$R(N,n) \;=\; \frac{1}{N}\sum_{l=0}^{N-1}\left[\frac{K_n(l)}{\binom{N-1}{n}}\right]^2,
-\qquad K_n(l) \;=\; \sum_{j}(-1)^j\binom{l}{j}\binom{N-1-l}{n-j}$$
+$$R(N,n) = \frac{1}{N}\sum_{l=0}^{N-1}\left[\frac{K_n(l)}{\binom{N-1}{n}}\right]^2,
+\qquad K_n(l) = \sum_{j}(-1)^j\binom{l}{j}\binom{N-1-l}{n-j}$$
 
 of the start's weight at distance 1. Hence, for every N, every t and any strengths,
 
-$$C_\text{block}(t) \;\geq\; R(N,n)\cdot\frac{M_{HD=1}}{4\,M_\text{block}}\,e^{-4\gamma t}.$$
+$$C_\text{block}(t) \geq R(N,n)\cdot\frac{M_{HD=1}}{4 M_\text{block}} e^{-4\gamma t}.$$
 
 At n = 1 the share is (N+1)/(3(N−1)), at N = 5 the one half the table ends on. The
 curve ends on the fraction R of the box whenever nothing else in the block stays at
@@ -324,7 +324,7 @@ it the Roadmap does not claim.
 
 The synthesis identity behind all three layers is a single calculus fact:
 
-$$\max_{p \in [0, 1]} p(1-p) \;=\; \tfrac{1}{4} \quad \text{at} \quad p = \tfrac{1}{2}.$$
+$$\max_{p \in [0, 1]} p(1-p) = \tfrac{1}{4} \quad \text{at} \quad p = \tfrac{1}{2}.$$
 
 This single fact ties together the layer where 1/2 is anchored and the two
 layers where 1/4 emerges as its maxval:

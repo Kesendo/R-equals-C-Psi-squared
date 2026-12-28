@@ -440,7 +440,7 @@ and physical meaning do not merge.
 ### Channel dependence and the conditional endpoint test
 
 **Channel independence is false.** The primitive, full-rank channel with fixed point
-$\sigma = 0.95\,|\Phi^+\rangle\langle\Phi^+| + 0.05\,I/4$ has $C\Psi(\sigma) = 0.2935 > 1/4$ and never crosses. (That number is the source's purity reading of C: $\mathrm{Tr}(\sigma^2) \cdot \ell_1/3 = 0.926875 \cdot 0.95/3$; with the concurrence reading it is $0.925 \cdot 0.95/3 = 0.2929$. Both sit above 1/4.) See [Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md).
+$\sigma = 0.95 |\Phi^+\rangle\langle\Phi^+| + 0.05 I/4$ has $C\Psi(\sigma) = 0.2935 > 1/4$ and never crosses. (That number is the source's purity reading of C: $\mathrm{Tr}(\sigma^2) \cdot \ell_1/3 = 0.926875 \cdot 0.95/3$; with the concurrence reading it is $0.925 \cdot 0.95/3 = 0.2929$. Both sit above 1/4.) See [Subsystem Crossing](PROOF_SUBSYSTEM_CROSSING.md).
 
 For a named basis-aligned T1/T2/depolarizing model, establish convergence and its diagonal target first;
 then the conditional theorem gives eventual stay-below. Trace-distance contractivity alone does not identify
@@ -505,7 +505,7 @@ coordinates, not a topological command imposed on every reparameterization.
 `R=C_α(Ψ+R)^α`, then its tangency calculation gives
 
 $$C\Psi^*_\alpha = \frac{(\alpha-1)^{\alpha-1}}
-{\alpha^\alpha\,\Psi^{\alpha-2}}.$$
+{\alpha^\alpha \Psi^{\alpha-2}}.$$
 
 Within that assumed family, α=2 alone removes the explicit Ψ factor and gives
 1/4 in the chosen normalization. The product CΨ is part of that choice: in its
