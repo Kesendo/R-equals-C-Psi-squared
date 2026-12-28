@@ -125,7 +125,7 @@ The first two rows agree between the routes to 10⁻¹⁰ (for N = 8 the second 
    two-dial scout in Direction (b'') below, on the 21-point t grid, puts the lift in the
    intra-channel dispersion, the inter-channel coupling only renormalizing Q_peak / g_eff.)
 
-2. **Item 4' (c≥3 extension):** F89 path-k machinery generalises to chromaticity c ≥ 3 with HD ∈ {1, 3, ..., 2c−1} channels. The (SE, DE) 2-channel structure of c=2 generalises to (n, n+1) (c+1)-channel structure. F89 path-k for path-k ≥ 6 covers extended-N data already (N_block up to 7 verified).
+2. **Item 4' (c≥3 extension):** F89 path-k machinery generalises to chromaticity c ≥ 3 with HD ∈ {1, 3, ..., 2c−1} channels. The (SE, DE) 2-channel structure of c=2 generalises to (n, n+1) c-channel structure. F89 path-k for path-k ≥ 6 covers extended-N data already (N_block up to 7 verified).
 
 3. **Item 5 (σ_0(c, N→∞) closed-form):** σ_0 is a specific F89 path-k singular value, extractable from F89's typed primitives. The 2√(2(c−1)) trajectory crossing (retracted 2026-05-08) was a finite-N artifact; the true asymptote follows from F89's cyclotomic Φ_{N_block+1} structure.
 

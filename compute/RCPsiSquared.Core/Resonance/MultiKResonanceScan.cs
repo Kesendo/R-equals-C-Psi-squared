@@ -11,9 +11,9 @@ namespace RCPsiSquared.Core.Resonance;
 /// Generalises <see cref="FourModeResonanceScan"/> to chromaticity c ≥ 2 — for c=2 these
 /// give identical results.
 ///
-/// <para>Comparison vs full block-L <see cref="ResonanceScan"/> answers F86 Open Item 2:
-/// does the multi-k effective reproduce the K-curve at c≥3? If yes, the slowest-pair (k=1)
-/// quartet structure extends naturally; if no, even more modes are needed.</para>
+/// <para>It does not reproduce the K-curve of the full block-L (<see cref="ResonanceScan"/>) at
+/// c = 3: there K ≡ 0 (N = 5, 6, 7), because the bonds carry the one mode the reading sees out
+/// of the model (<see cref="MultiKBasis"/>).</para>
 /// </summary>
 public sealed class MultiKResonanceScan
 {

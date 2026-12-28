@@ -17,12 +17,10 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 ///
 /// <para><c>W_b^{HD=k} = Σ_{j: HD(j)=k} Σ_i |M_H_per_bond[b][i, j]|²</c></para>
 ///
-/// <para>Equivalently: how strongly does bond b drive transitions from HD=k columns
-/// into the rest of the block. The DickeBlockProbe initial state used by the empirical
-/// <see cref="ResonanceScan"/> is uniform across columns, so this column-Frobenius²
-/// projection is exactly the bond's contribution to the channel-uniform Theorem-3
-/// trajectory at first order in J/γ. T7 (<c>C2BondKResonanceClosedForm</c>) builds the
-/// Q-dependent K-resonance from these static weights.</para>
+/// <para>It is a count: the nonzero entries of M_H_per_bond[b] are ±i, one for each hop, so the
+/// weight is the number of hops, of the ket or of the bra, that bond b offers out of the cells at
+/// HD=k. It does not say how far the bonds take the curve C_block(t) of Theorem 3 off its closed
+/// form; from the uniform start that begins at fourth order in J.</para>
 ///
 /// <para><b>Class-level Tier: Tier1Derived.</b> Pure combinatorial / linear-algebraic
 /// quantity from <see cref="BlockLDecomposition"/>. The witnesses verify:</para>
@@ -36,12 +34,13 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 ///
 /// <para><b>Bond-uniformity theorem (verified bit-exact N=5..10):</b> all bonds carry the
 /// <i>identical</i> column-Frobenius² weights per HD-class. The HD=1 / total ratio per
-/// bond is 2/N exactly (matching Theorem 3's channel-uniform 1/(2N) → 0 redistribution
-/// at the block level), regardless of bond position.</para>
+/// bond is 2/N exactly, regardless of bond position: it is the share of the block's cells that
+/// stand at HD=1, since a cell of either class offers a bond the same number of hops on
+/// average.</para>
 ///
-/// <para><b>Strengthened structural finding (verified bit-exact N=5..8 in this session):
+/// <para><b>Strengthened structural finding (checked at N=5..8):
 /// all MhPerBond[b] matrices are UNITARILY EQUIVALENT.</b> Their eigenspectra (sorted by
-/// magnitude) match bit-exact across bonds (max |Δ|ε|| ~ 1e-15 = FP drift). Bonds at
+/// magnitude) match across bonds (max |Δ|ε|| ~ 1e-15). Bonds at
 /// different positions are related by an implicit unitary U_{b,b'} (the spatial bond-
 /// permutation that maps bond b to bond b'); under this unitary, all second-moment
 /// quantities (column-Frobenius², channel-cross-Frobenius² (HD_in × HD_out), signed
@@ -231,9 +230,8 @@ public sealed class BondHdChannelWeights : Claim
 }
 
 /// <summary>One bond's HD-channel weights: <see cref="Hd1Weight"/> = column-Frobenius² of
-/// M_H_per_bond[b] over HD=1 columns; <see cref="Hd3Weight"/> over HD=3 columns. Both
-/// represent the bond's drive on the channel-uniform DickeBlockProbe initial state at
-/// first order in J/γ.</summary>
+/// M_H_per_bond[b] over HD=1 columns; <see cref="Hd3Weight"/> over HD=3 columns. Both count
+/// the hops the bond offers out of the cells at that distance.</summary>
 public sealed record BondHdWeight(
     int Bond,
     BondClass BondClass,

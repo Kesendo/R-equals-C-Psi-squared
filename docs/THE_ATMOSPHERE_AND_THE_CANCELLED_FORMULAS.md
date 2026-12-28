@@ -66,7 +66,7 @@ Some formulas keep γ₀ (or σ = Σγ) explicit. In each, keeping it is what ma
 - **PTF.** `K_i = γ·α_i·t`. γ₀ is the shared carrier all observers hold fixed; what redistributes is α_i·t. Because γ₀ is the *common* term, the per-site rescalings become visible as the structured, non-atmospheric content.
 - **F82 / F84 (the vacuum fingerprint).** The Π-palindrome-breaking term is *linear in γ₀*: `f81_violation = γ₀·√N·2^(N−1)`. Keeping γ₀ is what shows the breaking is a "fingerprint of zero-point fluctuations"; cancel γ₀ and the vacuum component is hidden.
 - **Absorption Theorem.** `Re(λ) = −2γ₀·⟨n_XY⟩`: basis-cell costs are quantised in units of `2γ₀`, while an eigenmode expectation `⟨n_XY⟩` is generally non-integer, so eigenmode decay is not generally quantised.
-- **F73 / PROOF_BLOCK_CPSI_QUARTER Theorem 3 (the inverse case).** `C_block(t)` is a sum of exponentials `exp(−4γ·(2k+1)·t)`, one per Hamming distance 2k+1 in the block, the single `(1/4)·exp(−4γ·t)` at chromaticity c = 1. Here it is *J* that cancels (the channel-uniform initial state sits in the H-kernel), and γ₀ is kept; the trajectory is set purely by γ₀, which makes γ₀ directly extractable. The mirror image of Mechanism A.
+- **F73 / PROOF_BLOCK_CPSI_QUARTER Theorem 3 (the inverse case).** From the start (|D_n⟩ + |D_{n+1}⟩)/√2, `C_block(t)` is a sum of exponentials `exp(−4γ·(2k+1)·t)`, one per Hamming distance 2k+1 in the block, the single `(1/4)·exp(−4γ·t)` at chromaticity c = 1. Here it is *J* that cancels, at c = 1 for every Hamiltonian that conserves the excitation number and at every c for exchange (Heisenberg) bonds, and γ₀ is kept; the trajectory is set purely by γ₀, which makes γ₀ directly extractable. On an open chain with XX + YY bonds and c ≥ 2, J stays in the trajectory as soon as two bonds share a site; it still cancels from the late decay rate, 4γ₀, and there γ₀ can be read. The mirror image of Mechanism A.
 
 ---
 
@@ -104,7 +104,7 @@ One caution this investigation does **not** dissolve, and should not be read as 
 - [`PROOF_SVD_CLUSTER_STRUCTURE.md`](proofs/PROOF_SVD_CLUSTER_STRUCTURE.md): the Master Lemma (M depends only on H).
 - [`MIRROR_SYMMETRY_PROOF.md`](proofs/MIRROR_SYMMETRY_PROOF.md): F1, σ = Σγ as the spectral mirror axis.
 - [`THE_MIRROR_UNDER_A_SHARED_FIELD.md`](../experiments/mirror/THE_MIRROR_UNDER_A_SHARED_FIELD.md): correlated site fields, where Mechanism B's cancellation stops and the shift 2σ·I becomes the operator {K, ·}.
-- [`PROOF_BLOCK_CPSI_QUARTER.md`](proofs/PROOF_BLOCK_CPSI_QUARTER.md): Theorem 3, the inverse case (J cancels, γ₀ kept).
+- [`PROOF_BLOCK_CPSI_QUARTER.md`](proofs/PROOF_BLOCK_CPSI_QUARTER.md): Theorem 3, the inverse case (γ₀ kept, J cancels), and the bonds for which it is one.
 - [`D02_VEFFECT_QMAX_QMEAN.md`](proofs/derivations/D02_VEFFECT_QMAX_QMEAN.md), [`D10_W1_DISPERSION.md`](proofs/derivations/D10_W1_DISPERSION.md): F6 Q-edge-gain and Q-factor derivations.
 - [`ANALYTICAL_FORMULAS.md`](ANALYTICAL_FORMULAS.md): the F-registry; F74 chromaticity, the F76 "0.93 envelope is the γ₀ signature" note.
 - [`PERSPECTIVAL_TIME_FIELD.md`](../hypotheses/PERSPECTIVAL_TIME_FIELD.md): the "atmospheric constant", K_i = γ·α_i·t.

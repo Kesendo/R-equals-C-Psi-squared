@@ -30,9 +30,14 @@ public static class F86OpenQuestions
             "docs/proofs/PROOF_F90_F86C2_BRIDGE.md (numerical Tier-1 via F90 bridge)"),
         new OpenQuestion(
             "Item 4': extend 4-mode construction to c≥3",
-            "Each adjacent-channel pair (HD=2k−1, HD=2k+1) for k ∈ {1, …, c−1} contributes its own (|c_{2k−1}⟩, |c_{2k+1}⟩, |u_0^{(k)}⟩, |v_0^{(k)}⟩) quartet → full effective L is 4·(c−1)-dimensional. Verify slowest pair k=1 still dominates K_b response.",
-            "Iterate the 4-mode construction over k; concatenate the orthonormal subspaces; project full block-L; numerical verification at c=3, c=4 first.",
-            "docs/proofs/PROOF_F86_QPEAK.md Item 4'"),
+            "Which modes a reduced model at c≥3 needs. One quartet (|c_{2k−1}⟩, |c_{2k+1}⟩, |u_0^{(k)}⟩, " +
+            "|v_0^{(k)}⟩) per adjacent-channel pair (HD=2k−1, HD=2k+1), k ∈ {1, …, c−1}, gives 3c−2 modes " +
+            "and no answer: at c=3, N=5..7, K_b ≡ 0, because of these modes the reading sees |c_1⟩ " +
+            "alone, and every bond carries |c_1⟩ out of their span (MultiKResonanceScanTests).",
+            "Take in the directions M_H_per_bond[b]·|c_1⟩ that the quartets leave out, or go by F89's " +
+            "path-k machinery (PROOF_F90_F86C2_BRIDGE.md, Item 4'); check against the full block-L at " +
+            "c=3, c=4 first.",
+            "docs/proofs/PROOF_F86_QPEAK.md Item 4'; docs/proofs/PROOF_F86B_OBSTRUCTION.md Item 2"),
         new OpenQuestion(
             "Item 5: derive the σ_0(c ≥ 3, N → ∞) asymptote (the c=2 case is closed by F86e)",
             "F86e closed the c=2 case. σ_0(c=2) = ‖[Π_HD1, M_H]‖ is a commutator operator norm " +

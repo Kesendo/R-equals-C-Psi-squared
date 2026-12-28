@@ -10,12 +10,12 @@ namespace RCPsiSquared.Core.Decomposition;
 /// <summary>F86 Item 2: extension of <see cref="FourModeBasis"/> to chromaticity c ≥ 3.
 /// For each adjacent rate-channel pair (HD = 2k−1, HD = 2k+1) with k ∈ {1, …, c−1}, build
 /// the quartet (|c_{2k−1}⟩, |c_{2k+1}⟩, |u_0^{(k)}⟩, |v_0^{(k)}⟩) just like the 4-mode
-/// basis. Concatenate all c−1 quartets into a single 4(c−1)-dimensional orthonormal basis.
+/// basis. Neighbouring quartets share a channel-uniform vector, so all c−1 together span at
+/// most 3c−2 modes.
 ///
-/// <para>Slowest-pair-dominance hypothesis: at low Q (around the canonical Interior peak),
-/// the k=1 quartet alone reproduces the K-curve. Higher-k quartets contribute only at
-/// higher Q. This basis lets us test that hypothesis and recover analytical structure
-/// across all c.</para>
+/// <para>As a model of the K-curve this basis gives K ≡ 0 at c = 3 (N = 5, 6, 7): the reading
+/// sees |c_1⟩ alone of its modes, and every bond carries |c_1⟩ out of their span
+/// (<c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> Item 2).</para>
 /// </summary>
 public sealed class MultiKBasis
 {

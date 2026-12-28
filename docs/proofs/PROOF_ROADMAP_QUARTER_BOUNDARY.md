@@ -637,15 +637,14 @@ Beyond the seven vertical layers, the 1/4 boundary instances at parallel
 readings of the same N-qubit system. The most recent:
 
 - **Coherence-block reading** ([Block-CΨ at 1/4](PROOF_BLOCK_CPSI_QUARTER.md)).
-  At any (popcount-n, popcount-(n+1)) coherence block of an N-qubit chain at
-  chromaticity c ≥ 2, the block-level CΨ has a tight upper bound of 1/4 over
-  all pure states with support in the (popcount-n + popcount-(n+1)) sector.
+  At any (popcount-n, popcount-(n+1)) coherence block of N qubits, the
+  block-level CΨ has a tight upper bound of 1/4 over all density matrices.
   The bound is achieved by EXACTLY the canonical Dicke symmetric superposition
-  (|D_n⟩+|D_{n+1}⟩)/√2 (up to phase). Two theorems: Theorem 1 (algebraic
+  (|D_n⟩+|D_{n+1}⟩)/√2 (up to one phase per basis state). Two theorems: Theorem 1 (algebraic
   identity at the canonical state, chromaticity-universal) and Theorem 2
   (the value is the tight ceiling, not just where this initial lands).
-  Verified at c = 2..6 numerically, proven via combinatorial identity
-  Σ M_{HD=2k+1} = M_block + Cauchy-Schwarz saturation. Shows that the same
+  The first counts M_block equal cells, the second is Cauchy-Schwarz and
+  p·(1 − p) ≤ 1/4. Shows that the same
   1/4 emerges from the same complete-the-square algebra at a third
   documented instance, parallel to Layers 1 (single qubit) and 2 (2-qubit
   subsystem).
@@ -653,11 +652,11 @@ readings of the same N-qubit system. The most recent:
 This is a parallel reading rather than a vertical extension because the
 algebraic structure (block-purity content + sector-amplitude AM-GM) is
 mechanically distinct from Layer 1's discriminant-of-quadratic-recursion or
-Layer 2's subsystem-crossing dynamics. The value happens to be the same 1/4;
-no shared universal cause is claimed until a map between those mechanisms is
-derived.
+Layer 2's subsystem-crossing dynamics. The value is the same because each has the
+top of the parabola x·(1 − x) in it; no shared universal cause is claimed until a
+map between those mechanisms is derived.
 
 ---
 
-*Last refreshed 2026-07-20 (the change history lives in git).*
-*Computational data: the March-era delta_calc Lindblad suite (simulations, subsystem crossing analysis, IBM verification suite); BlockCpsiTrajectory tests (48/48, May 7 2026)*
+*Last refreshed 2026-12-28 (the change history lives in git).*
+*Computational data: the March-era delta_calc Lindblad suite (simulations, subsystem crossing analysis, IBM verification suite); `BlockCpsiTrajectoryTests` (the coherence-block reading)*

@@ -167,8 +167,7 @@ def hd_channel_basis(N, n):
     Each channel k ∈ 0..c−1 collects all basis pairs (p, q) with
     HD(p, q) = 2k+1 and assigns them equal weight. The result |c_k⟩ is unit-
     normalised. These projectors diagonalise M_H_eff in the c-dim subspace:
-    ⟨c_j | L_H | c_k⟩ = 0 for j ≠ k, a structural extension of F73
-    (c = 1 case at (0, 1) block) to all c.
+    ⟨c_j | L_H | c_k⟩ = 0 for j ≠ k. The evolution itself leaves their span.
 
     Returns:
         P: (Mtot, c) complex matrix, columns are the orthonormal channel

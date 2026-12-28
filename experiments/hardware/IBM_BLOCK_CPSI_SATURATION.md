@@ -10,8 +10,8 @@
 
 The framework's PROOF_BLOCK_CPSI_QUARTER carries three theorems about the block-purity content `C_block` on the (popcount-n, popcount-(n+1)) coherence block of any density matrix. This run anchors two of them:
 
-- **Theorem 1:** the canonical Dicke superposition `(|D_n⟩+|D_{n+1}⟩)/√2` saturates `C_block = 1/4` exactly. The proof states it for c ≥ 2; at c = 1, the block flown here, the same count gives 1/4 directly, two cells of |1/(2√2)|². This is the universal Mandelbrot-cardioid ceiling; the Dicke state is one C_block maximiser of a continuous family, and the unique maximiser of the full CΨ_block.
-- **Theorem 3:** under pure Z-dephasing γ on each site, `C_block(t)` is a sum of exponentials `exp(−4γ·(2k+1)·t)`, one per Hamming distance 2k+1 present in the block. At chromaticity c = 1, the block (0,1) flown here at N = 2, every cell has Hamming distance 1 and the trajectory is the single exponential `C_block(t) = (1/4)·exp(−4γ·t)`, from the ceiling down to zero.
+- **Theorem 1:** the canonical Dicke superposition `(|D_n⟩+|D_{n+1}⟩)/√2` saturates `C_block = 1/4` exactly, in every block; at c = 1, the block flown here, that is two cells of |1/(2√2)|². This is the universal Mandelbrot-cardioid ceiling; the Dicke state is one C_block maximiser of a continuous family, and up to one phase per basis state the unique maximiser of the full CΨ_block.
+- **Theorem 3:** under Z-dephasing γ on each site and no bonds, `C_block(t)` is a sum of exponentials `exp(−4γ·(2k+1)·t)`, one per Hamming distance 2k+1 present in the block. At chromaticity c = 1, the block (0,1) flown here at N = 2, every cell has Hamming distance 1 and the trajectory is the single exponential `C_block(t) = (1/4)·exp(−4γ·t)`, from the ceiling down to zero.
 
 (Theorem 2 of the same proof, the universal upper bound `C_block ≤ 1/4` for any density matrix, is not directly tested by this single-state run; the run is consistent with it because the measured value never exceeds 1/4.)
 

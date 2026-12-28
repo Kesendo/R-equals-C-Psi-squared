@@ -82,7 +82,7 @@ def test_hd_channel_basis_orthonormal():
 
 def test_M_H_eff_diagonal_in_hd_channel_basis():
     """EQ-022 (b1) finding: M_H_eff is purely diagonal in HD-channel basis
-    (off-diagonals exactly zero). Generalises F73 to all c.
+    (off-diagonals exactly zero).
     """
     N, n, gamma_0 = 6, 2, 0.05  # c = 3
     D, M_H_per_bond, _, _ = fw.block_L_split_xy(N, n, gamma_0)

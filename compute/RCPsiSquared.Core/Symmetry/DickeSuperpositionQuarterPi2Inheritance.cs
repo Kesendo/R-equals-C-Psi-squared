@@ -18,8 +18,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         full Hilbert space), with equality iff ρ is a balanced two-sector
 ///         pure state <c>(|φ_n⟩ + |φ_{n+1}⟩)/√2</c> for unit vectors |φ_n⟩,
 ///         |φ_{n+1}⟩ in the two sectors. That is a continuous family; the
-///         canonical Dicke superposition is one member of it, and the UNIQUE
-///         maximiser of the full CΨ_block. Proof via Cauchy-Schwarz + AM-GM at
+///         canonical Dicke superposition is one member of it, and up to one phase
+///         per basis state the UNIQUE maximiser of the full CΨ_block. Proof via Cauchy-Schwarz + AM-GM at
 ///         <c>p_n = p_{n+1} = 1/2</c> (sector balance = <c>a_2</c> on the Pi2
 ///         dyadic ladder = <see cref="HalfAsStructuralFixedPointClaim"/>).</item>
 /// </list>
@@ -32,8 +32,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>This is one of the few F86 closed-form claims that is genuinely Tier 1
 /// derived: Theorem 1 + 2 are algebraic identities (Cauchy-Schwarz + AM-GM +
-/// Dicke amplitude uniformity). Verified bit-exact for c=2 N=5..10 and c=3 N=5..7
-/// at tolerance 1e-10.</para>
+/// Dicke amplitude uniformity). Checked for c=2 N=5..10 and c=3 N=5..7
+/// to 1e-10.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md</c> Theorem 1 +
 /// Theorem 2 + <c>compute/RCPsiSquared.Core/Symmetry/Pi2KnowledgeBaseClaims.cs</c>
@@ -181,9 +181,9 @@ public sealed class DickeSuperpositionQuarterPi2Inheritance : Claim, IF99AnchorB
         get
         {
             yield return new InspectableNode("Theorem 1",
-                summary: "C_block(0) = 1/4 exact on Dicke superposition (|D_n⟩+|D_{n+1}⟩)/√2; verified bit-exact c=2 N=5..10, c=3 N=5..7 at 1e-10");
+                summary: "C_block(0) = 1/4 exact on Dicke superposition (|D_n⟩+|D_{n+1}⟩)/√2; checked at c=2 N=5..10, c=3 N=5..7 to 1e-10");
             yield return new InspectableNode("Theorem 2",
-                summary: "C_block ≤ 1/4 universally (any ρ on full Hilbert space); equality iff ρ is a balanced two-sector pure state (|φ_n⟩+|φ_{n+1}⟩)/√2, a continuous family of which the canonical Dicke superposition is one member (and the unique maximiser of the full CΨ_block). Proof: Cauchy-Schwarz + AM-GM at p_n = p_{n+1} = 1/2");
+                summary: "C_block ≤ 1/4 universally (any ρ on full Hilbert space); equality iff ρ is a balanced two-sector pure state (|φ_n⟩+|φ_{n+1}⟩)/√2, a continuous family of which the canonical Dicke superposition is one member (and, up to one phase per basis state, the unique maximiser of the full CΨ_block). Proof: Cauchy-Schwarz + AM-GM at p_n = p_{n+1} = 1/2");
             yield return InspectableNode.RealScalar("QuarterCeiling (= a_3 = 1/4)", QuarterCeiling);
             yield return InspectableNode.RealScalar("SectorBalance (= a_2 = 1/2)", SectorBalance);
             yield return InspectableNode.RealScalar("SectorBalanceSquared (= 1/4 = QuarterCeiling)", SectorBalanceSquared);

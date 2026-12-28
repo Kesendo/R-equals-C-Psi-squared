@@ -1,4 +1,5 @@
 using RCPsiSquared.Core.CoherenceBlocks;
+using RCPsiSquared.Core.Decomposition;
 using RCPsiSquared.Core.Resonance;
 using Xunit.Abstractions;
 
@@ -26,20 +27,9 @@ public class MultiKResonanceScanTests(ITestOutputHelper output)
     [InlineData(7, 2)]  // c=3 N=7
     public void MultiK_C3_KMaxIsExactlyZero_NaiveExtensionFails(int N, int n)
     {
-        // PROOF Item 2 verification: does the 7-mode multi-k effective reproduce the c=3
-        // K-curve? Answer: NO — K_max collapses to exactly 0.
-        //
-        // Structural diagnosis: Gram-Schmidt orthogonalisation of the SVD-top vectors
-        // against the channel-uniform vectors (|c_1⟩, |c_3⟩, |c_5⟩ at c=3) pushes them
-        // into the CU-complement. Because M_H respects the CU/CU-complement decomposition
-        // (channel-uniform-diagonal property of M_H_total, F73 generalisation), the probe
-        // (which lives entirely in CU span) is uncoupled from the GS-modified SVD modes.
-        // ∂ρ/∂J_b cannot move ρ out of CU → K = 0 identically.
-        //
-        // This is a real negative result for Item 2: the naïve "one quartet per k" picture
-        // doesn't extend to c ≥ 3 with Gram-Schmidt. A correct effective model for c ≥ 3
-        // would need a non-orthogonal frame that preserves CU ↔ SVD coupling, or a
-        // different choice of the c−1 quartets that maintains coupling under projection.
+        // PROOF_F86B_OBSTRUCTION Item 2: does the 7-mode multi-k effective reproduce the c=3
+        // K-curve? No, K_max is 0; the reason is pinned in
+        // MultiK_BondsCarryTheReadMode_OutOfTheModelAtC3.
         var block = new CoherenceBlock(N, n, gammaZero: 0.05);
         Assert.Equal(3, block.C);
 
@@ -53,5 +43,41 @@ public class MultiKResonanceScanTests(ITestOutputHelper output)
             $"c=3 N={N} Interior K_max should be ~0 (naive multi-k extension fails); got {multiInt.KMax:E3}");
         Assert.True(multiEnd.KMax < 1e-10,
             $"c=3 N={N} Endpoint K_max should be ~0 (naive multi-k extension fails); got {multiEnd.KMax:E3}");
+    }
+
+    /// <summary>Why the c = 3 model is silent. Of its modes the reading sees |c_1⟩ alone: the
+    /// projected kernel is zero everywhere else. And every bond carries |c_1⟩ out of the model: the
+    /// step M_H_per_bond[b]|c_1⟩ is not zero, but beyond |c_1⟩ itself it has no component on the other
+    /// modes, so inside the model |c_1⟩ only turns its phase and K = 0. At c = 2, N = 5 the
+    /// two inner bonds do reach another mode.</summary>
+    [Theory]
+    [InlineData(5, 1, 2)]
+    [InlineData(5, 2, 0)]
+    [InlineData(6, 2, 0)]
+    [InlineData(7, 2, 0)]
+    public void MultiK_BondsCarryTheReadMode_OutOfTheModelAtC3(int N, int n, int bondsThatReachAnotherMode)
+    {
+        var block = new CoherenceBlock(N, n, gammaZero: 0.05);
+        var model = MultiKEffective.Build(block);
+        var c1 = model.Basis.BasisMatrix.Column(0);
+
+        for (int i = 0; i < model.Dim; i++)
+            for (int j = 0; j < model.Dim; j++)
+                if (i != 0 || j != 0)
+                    Assert.True(model.SKernelEff[i, j].Magnitude < 1e-12, $"S[{i},{j}] = {model.SKernelEff[i, j]}");
+        Assert.True(model.SKernelEff[0, 0].Real > 1.0);
+
+        int reaching = 0;
+        for (int b = 0; b < block.NumBonds; b++)
+        {
+            var step = block.Decomposition.MhPerBond[b] * c1;
+            double beyond = Math.Sqrt(Math.Pow(step.L2Norm(), 2) - Math.Pow(model.MhPerBondEff[b][0, 0].Magnitude, 2));
+            double onOtherModes = Enumerable.Range(1, model.Dim - 1).Max(i => model.MhPerBondEff[b][i, 0].Magnitude);
+            output.WriteLine($"N={N}, n={n}, bond {b}: step beyond |c_1⟩ {beyond:F4}, largest component on another mode {onOtherModes:E2}");
+            Assert.True(beyond > 0.5, $"bond {b}: {beyond}");
+            if (onOtherModes > 1e-3) reaching++;
+            else Assert.True(onOtherModes < 1e-12, $"bond {b}: {onOtherModes:E2}");
+        }
+        Assert.Equal(bondsThatReachAnotherMode, reaching);
     }
 }

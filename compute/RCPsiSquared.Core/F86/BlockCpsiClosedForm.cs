@@ -1,10 +1,14 @@
 using RCPsiSquared.Core.CoherenceBlocks;
+using RCPsiSquared.Core.Symmetry;
 
 namespace RCPsiSquared.Core.F86;
 
 /// <summary>Closed-form C_block(t) for the (popcount-n, popcount-(n+1)) coherence block
-/// of an N-qubit chain under uniform-J Heisenberg + local Z-dephasing γ, evaluated on
-/// the maximally-coherent initial state |ψ⟩ = (|D_n⟩ + |D_{n+1}⟩)/√2.
+/// of N qubits under local Z-dephasing γ, evaluated on the maximally-coherent initial
+/// state |ψ⟩ = (|D_n⟩ + |D_{n+1}⟩)/√2. It holds with no bonds, with exchange (Heisenberg)
+/// bonds of any strengths on any graph, and at c = 1 for every Hamiltonian that conserves
+/// the excitation number. On an open chain with XX+YY bonds and c ≥ 2 the curve leaves it
+/// where two of the bonds share a site (<see cref="LateShareUnderXyBonds"/>).
 ///
 /// <para>Tier 1 derived (chromaticity-universal):</para>
 /// <code>
@@ -24,9 +28,11 @@ namespace RCPsiSquared.Core.F86;
 /// algebraic chromaticity-universal anchor on the R=CΨ² Mandelbrot boundary.</para>
 ///
 /// <para>Derivation: max-coherent initial has ρ_ab = 1/(2·√M_block) at every block
-/// entry. Pure dephasing decays |ρ_ab(t)|² = |ρ_ab(0)|² · exp(−4γ·HD(a,b)·t). Summing
-/// over the block with HD-class counts gives the closed form. The Hamiltonian's
-/// contribution is zero on the channel-uniform initial (F73 sum-rule).</para>
+/// entry. With no bonds |ρ_ab(t)|² = |ρ_ab(0)|² · exp(−4γ·HD(a,b)·t). Summing
+/// over the block with HD-class counts gives the closed form. An exchange bond is
+/// 2·SWAP − 1: swapping its two qubits in ket and bra at once only permutes cells of equal HD,
+/// which all carry the same value, so such bonds never act
+/// (<c>docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md</c> Theorem 3).</para>
 /// </summary>
 public static class BlockCpsiClosedForm
 {
@@ -57,6 +63,35 @@ public static class BlockCpsiClosedForm
             sum += weight * Math.Exp(-rate * t);
         }
         return sum;
+    }
+
+    /// <summary>What XX+YY bonds on an open chain cannot carry away from the curve, whatever their
+    /// strengths: C_block(t) ≥ R · (M_{HD=1}/(4·M_block)) · exp(−4γt) at every N and t. R is the
+    /// start's weight on the N operators P_n·c_l·P_{n+1}, which these bonds carry only into one
+    /// another, divided by its weight on the whole HD = 1 class:
+    /// <code>
+    ///     R = Σ_l K_n(l)² / (N · C(N−1, n)²),   l = 0..N−1
+    /// </code>
+    /// with K_n(l) the sum of the signs of the operator at site l, the binary Krawtchouk polynomial
+    /// of N−1 sites. At n = 1 it is (N+1)/(3(N−1)). The curve ends on the fraction R of
+    /// <see cref="At"/> where nothing else in the block stays at the rate 2γ: counted for equal
+    /// bonds at N = 2..6 (<c>inspect --root fermionfloor</c>), and run to γt = 8 in the blocks
+    /// (N, n) = (5,1), (5,2), (6,2), (7,1), with unequal bonds too, by
+    /// <c>BlockCpsiTrajectoryTests</c>. Returned as an unreduced
+    /// fraction.</summary>
+    public static (long Numerator, long Denominator) LateShareUnderXyBonds(int N, int n)
+    {
+        checked
+        {
+            long numerator = 0;
+            for (int l = 0; l < N; l++)
+            {
+                long signSum = PopcountCoherencePi2Odd.Krawtchouk(n, l, N - 1);
+                numerator += signSum * signSum;
+            }
+            long cellsPerSite = Binomial(N - 1, n);
+            return (numerator, N * cellsPerSite * cellsPerSite);
+        }
     }
 
     private static long Binomial(int n, int k)

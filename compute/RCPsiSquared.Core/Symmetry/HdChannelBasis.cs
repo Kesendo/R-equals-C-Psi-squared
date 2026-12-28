@@ -5,17 +5,18 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 
 namespace RCPsiSquared.Core.Symmetry;
 
-/// <summary>HD-channel-uniform projectors for the (n, n+1) coherence block. Generalises
-/// **F73** (c=1 spatial-sum closure at the (0, 1) block) to all chromaticities — see
-/// docs/ANALYTICAL_FORMULAS.md F73 entry.
+/// <summary>HD-channel-uniform projectors for the (n, n+1) coherence block.
 ///
 /// <para>For each channel k ∈ 0..c−1 the channel-uniform vector |c_k⟩ is the equal-weight
 /// superposition over all (p, q) basis pairs with HD(p, q) = 2k+1, unit-normalised.</para>
 ///
 /// <para>Empirical fact (verified across N=3..9, multiple topologies, c ∈ {1..4}): the
 /// total-H projection P† · M_H_total · P is purely diagonal in the channel-uniform basis.
-/// Off-diagonals are exactly zero. This is the structural building block for the heuristic
-/// 2-level / 4-mode reduction in F86 (the EP physics lives in the orthogonal complement of
+/// Off-diagonals are exactly zero: XX+YY = 2·SWAP − 1 − ZZ, the swaps leave a channel-uniform
+/// vector alone, and ZZ only turns the phases of its cells. That is a statement about the
+/// projection; the evolution leaves the span of these vectors
+/// (docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md Theorem 3). It is the structural building block for
+/// the heuristic 2-level / 4-mode reduction in F86 (the EP physics lives in the orthogonal complement of
 /// this subspace — see PROOF_F86_QPEAK.md).</para>
 /// </summary>
 public sealed class HdChannelBasis

@@ -27,9 +27,8 @@ channel mixing that drives Q_peak lives in the *orthogonal complement* of
 the channel-uniform subspace, NOT in the c-dim channel subspace itself.
 
 **Structural finding worth keeping:** the channel-uniform projectors |c_k⟩
-are H-invariant within their own HD-channel (modulo orthogonal complement).
-This generalises F73 (which is the c=1 case at the (0, 1) block) to every
-chromaticity. The cancellation of off-diagonals between HD-channels is a
+are not coupled to one another by H; H does carry them into the
+non-uniform modes. The cancellation of off-diagonals between HD-channels is a
 sign-symmetry property of single-bond H matrix elements summed over all
 HD=k pairs.
 

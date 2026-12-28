@@ -334,7 +334,7 @@ public sealed class QuarterAsBilinearMaxvalClaim : Claim, IF99AnchorBearing
             yield return new InspectableNode("Mandelbrot cardioid cusp",
                 summary: "discriminant 1 − 4CΨ = 0 at CΨ = 1/4 = (1/2)²; factor 4 = 2² from completing the square (PROOF_ROADMAP_QUARTER_BOUNDARY Layer 1)");
             yield return new InspectableNode("Theorem 2 c-block ceiling",
-                summary: "C_block ≤ p_n · p_{n+1} ≤ 1/4 over any density matrix on 2^N, AM-GM-saturated at p_n = p_{n+1} = 1/2; chromaticity-universal at c ≥ 2 (PROOF_BLOCK_CPSI_QUARTER Theorem 2; operationalised in F86.BlockCpsiTrajectory + F86.BlockCpsiClosedForm)");
+                summary: "C_block ≤ p_n · p_{n+1} ≤ 1/4 over any density matrix on 2^N, AM-GM-saturated at p_n = p_{n+1} = 1/2; chromaticity-universal (PROOF_BLOCK_CPSI_QUARTER Theorem 2; operationalised in F86.BlockCpsiTrajectory + F86.BlockCpsiClosedForm)");
             yield return new InspectableNode("maximally-mixed purity",
                 summary: "Tr((I/d)²) = 1/d, so the asymptotic-horizon purity of ρ_mm = I/2 is 1/2, not 1/4; the quarter appears in this family only at d = 4. NOT a third quarter-anchor beside the cardioid cusp and the Theorem 2 ceiling (PROOF_ASYMPTOTIC_SECTOR_PROJECTION does not address CΨ = 1/4)");
             yield return new InspectableNode("companion to BilinearApexClaim",

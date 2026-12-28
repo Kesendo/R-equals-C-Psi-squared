@@ -14,7 +14,7 @@ namespace RCPsiSquared.Core.F86;
 /// equality iff ρ is a balanced two-sector pure state (|φ_n⟩+|φ_{n+1}⟩)/√2 for unit
 /// vectors |φ_n⟩, |φ_{n+1}⟩ in the two sectors (up to global phase). That equality set is
 /// a continuous family; the canonical Dicke superposition (|D_n⟩+|D_{n+1}⟩)/√2 is one
-/// member of it, and the unique maximiser of the full CΨ_block.
+/// member of it, and up to one phase per basis state the unique maximiser of the full CΨ_block.
 /// The 1/4 maxval is the universal Mandelbrot-cardioid ceiling instanced at the
 /// c-block level via the bilinear apex argmax/maxval pair (1/2, 1/4) of p·(1−p); see
 /// <see cref="Symmetry.QuarterAsBilinearMaxvalClaim"/> and

@@ -127,7 +127,8 @@ reflection of the coherence, site j ↔ N−1−j applied to both of its sides, 
 nonzero in every block checked. That parity is φ_k's, (−1)^(k+1), times the sign (−1)^n the
 Jordan-Wigner string picks up, so the visible k alternate from block to block; in the (1,2) block
 they are the even k, the k-labels of F89's F_a set, which F89 names by φ_k's own parity, the
-S₂-antisymmetric orbit. A slowest-rate reading cannot tell any of this apart: wherever the floor is
+S₂-antisymmetric orbit. Of the probe's weight at Hamming distance 1 the visible modes together
+hold the share R(N, n) of [PROOF_BLOCK_CPSI_QUARTER](proofs/PROOF_BLOCK_CPSI_QUARTER.md), Theorem 3. A slowest-rate reading cannot tell any of this apart: wherever the floor is
 the slowest layer, the reading stays flat at uniform γ, whatever Q does above it.
 
 ## The two facets

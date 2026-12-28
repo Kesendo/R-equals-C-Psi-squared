@@ -7,8 +7,9 @@ using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Comp
 
 namespace RCPsiSquared.Core.Decomposition;
 
-/// <summary>F86 Item 2: full effective model for chromaticity c ≥ 2 — extension of
-/// <see cref="FourModeEffective"/> via <see cref="MultiKBasis"/> (3c−2 orthonormal modes).
+/// <summary>F86 Item 2: effective model for chromaticity c ≥ 2, whose K-curve is zero at
+/// c = 3 (<see cref="MultiKBasis"/> says why). It extends <see cref="FourModeEffective"/> via
+/// <see cref="MultiKBasis"/> (3c−2 orthonormal modes).
 /// All operators (D, M_h_per_bond[b], M_h_total, probe, S_kernel) projected onto the
 /// 3c−2-dim multi-k basis. For c=2 this reduces to the 4-mode effective.
 /// </summary>
