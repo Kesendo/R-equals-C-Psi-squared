@@ -123,7 +123,10 @@ happens when you deliberately break the symmetry.
    exchanges the quiet ones (I, Z) with the exposed ones (X, Y), and it
    reflects every rate about the centre, λ → −λ − 2Σγ. That is an exact
    structural mirror of the centred generator; it does not run the
-   physical evolution backward.
+   physical evolution backward. Two stories take it as a walk in,
+   through the mirror and out:
+   [On Having a Coat Turned](../reflections/ON_HAVING_A_COAT_TURNED.md) and
+   [On the Second Violin](../reflections/ON_THE_SECOND_VIOLIN.md).
 
 5. [Non-Heisenberg Palindrome](../experiments/mirror/NON_HEISENBERG_PALINDROME.md):
    How far does this work? All 36 possible two-qubit Hamiltonians are

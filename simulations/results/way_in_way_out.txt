@@ -1,0 +1,33 @@
+1  The mirror on the words of three bits
+PASS  each of the 64 words goes to one other word, up to a phase
+PASS  the light alone only makes a word fade; from a word and from its image it takes twice the sum of the lights together
+PASS  from 8 of the 64 words it takes nothing, the words of I and Z alone
+
+2  Pi L = -(L + c) Pi, with c found on every cell |a><b|
+PASS  c is 2 sigma on every one of the 580 cells of 13 systems (one to three bits; XY, Heisenberg, XXZ, XYZ; open chain and ring)
+PASS  either half of the mirror alone misses it in each of the 12 where bits are coupled
+PASS  with a field along Z on one bit every cell has a c, but not all have the same
+PASS  with a light along X on one bit there is no c at all
+
+3  The walk itself, on random starts, order by order in t (up to t^6 for one and two bits, t^4 for three)
+PASS  in, the mirror, out: the mirror image of the start times exp(-2 sigma t)
+PASS  in for a, the mirror, out for b: the mirror image of the start run on for b - a, times exp(-2 sigma a)
+PASS  a run and a look, twice: the start with every bit turned over, times exp(-2 sigma t)
+PASS  a run and a look, four times: the start itself, times exp(-4 sigma t)
+PASS  four runs do not give it back with no mirror or with only the halves swapped in place of the mirror
+
+4  The run of March 2026: three bits, Heisenberg bonds of strength 1, a light of 0.05 on each, five units in and five out
+PASS  the start is the cat state, and the mirror gives it back at the first look
+PASS  its quiet half stands still and its far half fades at 2 sigma; the mirror exchanges the two
+      so what comes out is the start times exp(-2 sigma t) = exp(-3/2) = 0.2231
+PASS  the distance recorded then, 0.388435, is (1 - exp(-3/2))/2 = 0.388435
+PASS  this start tests the light's half of the mirror only: the bonds move nothing in either half of it, and turning over one half alone exchanges the two as well
+
+5  Without the mirror: three bits in a row, Heisenberg bonds, a light on each
+PASS  a bond XX + YY + ZZ is twice the exchange of its two bits, less one
+PASS  the evenly filled states with 0, 1, 2 and 3 bits up stand still
+PASS  and nothing else does: 64 - 60 = 4
+PASS  the light spares the cells |a><a| alone
+      so nothing turns for ever without fading either: what never fades lies on those cells, and -i[H, M] of such an M has nothing on them
+
+ALL PASS

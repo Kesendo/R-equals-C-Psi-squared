@@ -155,11 +155,18 @@ three qubits, all sites share one t. That is because t is a coordinate
 of the whole equation, not a property of a site. What the local γ sets
 is the local decay scale.
 
+<a id="test-6"></a>
 **Test 6 (Π reversal):** Π maps the Liouvillian onto its mirror image
-exactly (‖ΠLΠ⁻¹ + L + 2Σγ·I‖ = 0), yet applying Π at t = 5 and evolving
-on leaves the state at t = 10 a trace distance 0.388 from where it
-began. Π reverses the spectrum's structure about its centre, not the
-decay. The irreversible part is not undone.
+exactly (‖ΠLΠ⁻¹ + L + 2Σγ·I‖ = 0). With Π applied at t = 5, every start
+ends at t = 10 as its own mirror image times one number,
+e^(−2Σγ·5) = 0.2231 at Σγ = 0.15
+([In, through the mirror, and out](../experiments/mirror/PI_AS_TIME_REVERSAL.md#in-through-the-mirror-and-out)).
+The three-qubit GHZ state of the test is its own mirror image, so there the
+start itself comes back, and the trace distance of 0.388 between start and
+end is this loss alone, (1 − 0.2231)/2. Π reverses the spectrum's structure
+about its centre, not the decay: what the modes lost unequally is evened
+out, what they lost together is not undone. And Π is a step in the
+arithmetic, not an operation on qubits.
 
 ---
 
