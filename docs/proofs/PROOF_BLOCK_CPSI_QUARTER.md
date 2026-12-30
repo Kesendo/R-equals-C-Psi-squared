@@ -135,6 +135,9 @@ block equal, which makes the moduli within each sector equal. Both factors read 
 only, so the phases stay free: **CΨ_block = ¼ iff ρ is the canonical Dicke superposition
 up to one phase per basis state** (a Z on one qubit gives another member).
 
+The bound once more, from the overlap of a state with its copy Z^N·ρ·Z^N, what the states at C_block = 1/4 are like, and why
+Z-dephasing on every site lets none of them stay: [Who Sits on the Quarter](../../experiments/crossing/WHO_SITS_ON_THE_QUARTER.md).
+
 ## Theorem 3: Closed-form trajectory under Z-dephasing alone
 
 <!-- STAGE 0 SWEEP RECORD for this section (for us, not for the reader)

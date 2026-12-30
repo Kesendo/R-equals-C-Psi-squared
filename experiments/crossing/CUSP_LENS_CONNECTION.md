@@ -34,7 +34,7 @@ The theorem holds for any N, any graph topology, and any Z-dephasing profile. It
 
 ---
 
-## Why SE states cannot cross the cusp
+## Why evenly spread SE states start below the cusp
 
 CΨ = Tr(rho_pair^2) * L1_pair / (d_pair - 1), where rho_pair is the 2-qubit reduced density matrix of an adjacent pair. For a single-excitation state on N qubits, each pair's reduced state is obtained by tracing out N-2 qubits. This tracing reduces the purity: Tr(rho_pair^2) < 1 whenever the pair is entangled with the rest of the chain.
 
@@ -42,7 +42,7 @@ The CΨ budget for SE states is geometrically limited. At t=0, a generic SE stat
 
 F60 in `docs/ANALYTICAL_FORMULAS.md` shows the same pattern for a different state class: GHZ_N starts at CΨ(0) = 1/(2^N - 1), which falls below 1/4 at N >= 3. The mechanism differs (GHZ spreads one coherence across 2^N dimensions; SE states spread across N dimensions), but the conclusion is the same: multi-qubit states that distribute coherence across large subspaces start geometrically below the cusp.
 
-The cusp crossing at CΨ = 1/4 requires concentrated pairwise coherence: a Bell pair on a specific pair of qubits. Single-excitation states, by construction, spread their coherence.
+The cusp crossing at CΨ = 1/4 requires strong coherence within one pair of qubits, as a Bell pair has it; the pair need not be entangled ([Who Sits on the Quarter](WHO_SITS_ON_THE_QUARTER.md#on-the-level-nothing-found)). A single excitation spread evenly over three or more sites starts without it (the corollary on W_N below).
 
 ---
 
@@ -190,7 +190,7 @@ Script: `simulations/psi_opt_cusp_trajectory.py`. Data: `simulations/results/psi
 
 ## The failed unification hypothesis
 
-The investigation started from the hypothesis that the slow Liouvillian eigenmode (which protects psi_opt) and the Mandelbrot cusp (which slows Bell+'s trajectory) are the same spectral feature. This was falsified: psi_opt never crosses CΨ = 1/4 because SE states are geometrically below the cusp.
+The investigation started from the hypothesis that the slow Liouvillian eigenmode (which protects psi_opt) and the Mandelbrot cusp (which slows Bell+'s trajectory) are the same spectral feature. This was falsified: psi_opt starts far below CΨ = 1/4 and never crosses it.
 
 The initial conclusion was "independent budgets." Tom pushed the analysis further by asking what happens on the other side of the transition. The asymptotic analysis revealed that the two mechanisms lead to different classical ensembles: SE states preserve their sector structure; multi-sector states thermalize within each sector, losing all coherence. This reframed the separation: not independent budgets, but **different exits of the same fold**, each leading to a different kind of classical world.
 
@@ -198,8 +198,8 @@ The initial conclusion was "independent budgets." Tom pushed the analysis furthe
 
 | | Lens exit (SE states) | Cusp exit (multi-sector states) |
 |---|---|---|
-| Starting CΨ | below 1/4 | above 1/4 |
-| Crosses cusp? | No | Yes |
+| Starting CΨ | below 1/4 for the spread states tested here | above 1/4 |
+| Crosses cusp? | No, for these | Yes |
 | What is protected | Coherences within sector | Pair purity |
 | Protection mechanism | Slow eigenmode (spectral gap) | Saddle-node bifurcation |
 | Asymptotic state | Maximally mixed in sector (N states) | Block-diagonal: maximally mixed per sector |

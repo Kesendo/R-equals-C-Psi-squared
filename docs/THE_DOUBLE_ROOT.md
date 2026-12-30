@@ -475,7 +475,9 @@ eight runs passed, one still running and two without a verdict; the check does
 not decide whether the statements say what their names suggest. The Galois
 groups used elsewhere on this page permute the roots of one polynomial. Whether
 anything at the ¼ of our recursion answers to the survey's question, we do not
-know.
+know. The plainer question, what is special about a state that sits exactly on
+¼, at our level or at the ceiling of a coherence block, has a page of its own:
+[Who Sits on the Quarter](../experiments/crossing/WHO_SITS_ON_THE_QUARTER.md).
 
 ---
 

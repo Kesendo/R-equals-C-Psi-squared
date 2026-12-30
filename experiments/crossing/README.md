@@ -45,3 +45,4 @@ CΨ, the ¼ boundary, the cusp and crossings.
 - [Universal Quantum Lifetime: The Cubic x³ + x = ½ and the 85.8% Coherence Window](UNIVERSAL_QUANTUM_LIFETIME.md)
 - [Phase Transport Through a Quantum Mediator: What CΨ Windows Contain](WHATS_INSIDE_THE_WINDOWS.md)
 - [When Psi Matters: CΨ as AND-Gate for Entanglement and Coherence](WHEN_PSI_MATTERS.md)
+- [Who Sits on the Quarter](WHO_SITS_ON_THE_QUARTER.md)

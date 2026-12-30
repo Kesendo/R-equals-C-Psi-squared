@@ -47,4 +47,5 @@ Pages whose main subject is a run on a real quantum device: a pre-registered har
 - [The channel both ways on a path: what a flight could test (a design record, not flown)](../mirror/THE_CHANNEL_BOTH_WAYS_ON_A_PATH.md)
 - [The Flow Between Two Singularities](../spectral/THE_FLOW_BETWEEN_TWO_SINGULARITIES.md)
 - [V-Effect Fine Structure: Hard vs Soft Breaks via Framework](../mirror/V_EFFECT_FINE_STRUCTURE.md)
+- [Who Sits on the Quarter](../crossing/WHO_SITS_ON_THE_QUARTER.md)
 - [Z⊗N-Partnership: Multi-Excitation Néel-Mirror as a Transverse-Field Diagnostic](../mirror/Z_N_PARTNERSHIP.md)
