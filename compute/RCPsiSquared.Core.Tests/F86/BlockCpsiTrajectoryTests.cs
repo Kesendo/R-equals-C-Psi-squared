@@ -243,6 +243,142 @@ public class BlockCpsiTrajectoryTests
         }
     }
 
+    /// <summary>XX+YY bonds on any network keep the curve on the closed form exactly where every
+    /// connected piece is a complete graph with one strength on all its bonds. Two steps of the bonds in
+    /// whole numbers: all 1024 networks of equal bonds on five sites, and all 729 with the strengths 0, 1
+    /// and 2 on four.</summary>
+    [Theory]
+    [InlineData(5, 1, 2, 1024)]
+    [InlineData(5, 2, 2, 1024)]
+    [InlineData(4, 1, 3, 729)]
+    public void XyBonds_OnANetwork_KeepTheClosedForm_ExactlyOnEquallyJoinedCompletePieces(
+        int N, int n, int strengths, int networks)
+    {
+        var pairs = Pairs(N);
+        var cells = Cells(new CoherenceBlock(N, n, Gamma)).ToArray();
+        var start = cells.Where(x => Distance(x) == 1).ToDictionary(x => x, _ => 1);
+        int kept = 0;
+        for (int code = 0; code < networks; code++)
+        {
+            var bonds = new int[pairs.Length];
+            for (int i = 0, rest = code; i < bonds.Length; i++, rest /= strengths) bonds[i] = rest % strengths;
+
+            var first = Step(start, pairs, bonds);
+            Assert.All(first, x => Assert.True(x.Value == 0 || Distance(x.Key) == 1));
+            bool stays = Step(first, pairs, bonds).All(x => x.Value == 0 || Distance(x.Key) == 1);
+            bool complete = PiecesAreCompleteWithOneStrength(N, pairs, bonds);
+            Assert.True(stays == complete, $"N={N}, n={n}, bonds [{string.Join(", ", bonds)}]: stays {stays}, complete {complete}");
+            if (stays) kept++;
+        }
+        Assert.InRange(kept, 2, networks - 1);
+    }
+
+    /// <summary>The same on the curve at γt = 1: a complete graph of five and two complete pieces keep
+    /// it, a ring of five and a triangle with one bond of another strength do not.</summary>
+    [Theory]
+    [InlineData("1111111111", true)]    // all ten pairs of five sites
+    [InlineData("1100200001", false)]   // 01 02 | 12 with strength 2 | 34: a triangle with one unequal bond
+    [InlineData("1100100002", true)]    // 01 02 12 | 34: two complete pieces, each with its own strength
+    [InlineData("1001100101", false)]   // 01 12 23 34 04: a ring
+    public void XyBonds_OnANetwork_TheCurveSaysTheSame(string bonds, bool keeps)
+    {
+        const int N = 5;
+        const double t = 20.0;
+        var pairs = Pairs(N);
+        int[] strengths = bonds.Select(x => x - '0').ToArray();
+        foreach (int n in new[] { 1, 2 })
+        {
+            var block = new CoherenceBlock(N, n, Gamma);
+            var cells = Cells(block).ToArray();
+            var L = block.Decomposition.D.Clone();
+            foreach (var cell in cells)
+                foreach (var (to, amount) in Step(new() { [cell] = 1 }, pairs, strengths))
+                    L[block.Basis.FlatIndex(to.P, to.Q), block.Basis.FlatIndex(cell.P, cell.Q)]
+                        += new Complex(0.0, -2.0 * Gamma * amount);
+            var start = ComplexVector.Build.Dense(cells.Length, _ => new Complex(0.5 / Math.Sqrt(cells.Length), 0.0));
+            double content = SpectralPropagator.EvolveStateVectors(L, start, new[] { t })[0]
+                .Sum(x => x.Real * x.Real + x.Imaginary * x.Imaginary);
+            double ratio = content / BlockCpsiClosedForm.At(N, n, Gamma, t);
+            if (keeps) Assert.True(Math.Abs(ratio - 1.0) < 1e-9, $"n={n}, {bonds}: ratio − 1 = {ratio - 1.0:E2}");
+            else Assert.True(ratio < 0.99, $"n={n}, {bonds}: ratio {ratio:F6}");
+        }
+    }
+
+    private static (int I, int J)[] Pairs(int N) =>
+        (from i in Enumerable.Range(0, N) from j in Enumerable.Range(i + 1, N - i - 1) select (i, j)).ToArray();
+
+    private static IEnumerable<(long P, long Q)> Cells(CoherenceBlock block) =>
+        from p in block.Basis.StatesP from q in block.Basis.StatesQ select (p, q);
+
+    private static int Distance((long P, long Q) cell) => BitOperations.PopCount((ulong)(cell.P ^ cell.Q));
+
+    /// <summary>[H, ·] for H = Σ J_ij·(X_iX_j + Y_iY_j)/2 on a matrix given by its cells: the bond hops
+    /// in the ket with J and in the bra with −J, each where its two sites are unequal.</summary>
+    private static Dictionary<(long P, long Q), int> Step(
+        Dictionary<(long P, long Q), int> matrix, (int I, int J)[] pairs, int[] bonds)
+    {
+        var result = new Dictionary<(long P, long Q), int>();
+        void Add(long p, long q, int amount) => result[(p, q)] = result.GetValueOrDefault((p, q)) + amount;
+        foreach (var ((p, q), amount) in matrix)
+            for (int b = 0; b < pairs.Length; b++)
+            {
+                if (bonds[b] == 0) continue;
+                long both = 1L << pairs[b].I | 1L << pairs[b].J;
+                if (BitOperations.PopCount((ulong)(p & both)) == 1) Add(p ^ both, q, bonds[b] * amount);
+                if (BitOperations.PopCount((ulong)(q & both)) == 1) Add(p, q ^ both, -bonds[b] * amount);
+            }
+        return result;
+    }
+
+    private static bool PiecesAreCompleteWithOneStrength(int N, (int I, int J)[] pairs, int[] bonds)
+    {
+        int[] piece = Enumerable.Range(0, N).ToArray();
+        for (int b = 0; b < pairs.Length; b++)
+            if (bonds[b] != 0)
+            {
+                int from = piece[pairs[b].J], into = piece[pairs[b].I];
+                for (int s = 0; s < N; s++) if (piece[s] == from) piece[s] = into;
+            }
+        return Enumerable.Range(0, N).All(name => Enumerable.Range(0, pairs.Length)
+            .Where(b => piece[pairs[b].I] == name && piece[pairs[b].J] == name)
+            .Select(b => bonds[b]).Distinct().Count() <= 1);
+    }
+
+    /// <summary>Which states reach CΨ_block = 1/4: a phase on every basis state changes nothing, neither
+    /// factor sees one. Uneven amplitudes inside a sector (here 1, 2, 3, … over the kets) keep
+    /// C_block = 1/4 and cost Ψ_block, by Σw/√(m·Σw²) with m kets.</summary>
+    [Theory]
+    [InlineData(5, 1)]
+    [InlineData(5, 2)]
+    public void TheQuarter_IsReachedUpToOnePhasePerState_AndNotWithUnevenAmplitudes(int N, int n)
+    {
+        var block = new CoherenceBlock(N, n, Gamma);
+        var kets = block.Basis.StatesP.ToArray();
+        var bras = block.Basis.StatesQ.ToArray();
+
+        (double C, double CPsi) Start(Func<int, double> weight, Func<long, double> phase)
+        {
+            double norm = Math.Sqrt(Enumerable.Range(0, kets.Length).Sum(i => weight(i) * weight(i)));
+            var rho = new Complex[block.Basis.MTotal];
+            for (int i = 0; i < kets.Length; i++)
+                foreach (long q in bras)
+                    rho[block.Basis.FlatIndex(kets[i], q)] = Complex.FromPolarCoordinates(
+                        weight(i) / norm / (2.0 * Math.Sqrt(bras.Length)), phase(kets[i]) - phase(q));
+            var run = BlockCpsiTrajectory.BuildFromInitial(block, q: 1.0, ComplexVector.Build.DenseOfArray(rho), new[] { 0.0 });
+            return (run.CBlockTrajectory[0], run.CPsiBlockTrajectory[0]);
+        }
+
+        var turned = Start(_ => 1.0, s => 1.7 * s * s);
+        Assert.Equal(0.25, turned.C, 1e-12);
+        Assert.Equal(0.25, turned.CPsi, 1e-12);
+
+        var uneven = Start(i => i + 1.0, _ => 0.0);
+        int m = kets.Length;
+        double sum = m * (m + 1) / 2.0, squares = m * (m + 1) * (2 * m + 1) / 6.0;
+        Assert.Equal(0.25, uneven.C, 1e-12);
+        Assert.Equal(0.25 * sum / Math.Sqrt(m * squares), uneven.CPsi, 1e-12);
+    }
+
     /// <summary>Where the curve ends, both kinds of bond read through one door, with equal strengths
     /// and with unequal ones. Exchange bonds keep it on the closed form at every time. XX+YY bonds
     /// take it to the fraction of the closed form given here: at γt = 1 it still stands above that

@@ -230,6 +230,21 @@ At γt = 0.05 it still stands above the box, by four parts in a million: at firs
 can bring more weight nearer than they carry away. How soon it falls depends on their
 strength: at J = 0.2γ on every bond the ratio is still 0.966 at γt = 4.
 
+**On other networks.** Let XX + YY bonds join any pairs of sites, J_ij between i and j and 0
+where there is no bond. The cell that shows the change is the one from above: site m filled in
+the ket only, p and q in the bra only. Into it [H, [H, ·]] puts
+−2·(2J_pm·J_mq − J_pq·(J_pm + J_mq)). Let this be zero whichever of three sites stands in the
+ket. Subtract the condition for q from the one for m: J_mq·(J_pm − J_pq) = 0, and likewise
+for the other two. So among any three sites either all three bonds are equal or at most one is
+there, two sites joined to a third are joined to each other as strongly, and every connected
+piece of the network is a complete graph with one strength on all its bonds. On such a network
+the curve does stay on the box. The ZZ that an XX + YY bond lacks adds up, within a piece, to a
+number that depends only on how many excitations the piece holds. No swap changes that, so the
+cells that swaps bring together turn their phases alike, and nothing arrives. On every other
+network the curve ends below the box, for the reason given above. For c ≥ 2 these networks keep
+the curve and no others do. One bond is the smallest of them, three sites in a triangle with
+equal bonds the next, and an open chain of three or more sites is none.
+
 **What these bonds cannot carry away, on the open chain.** Let c_l take away the excitation
 at site l, with a factor −1 for every excitation to the left of l (the Jordan-Wigner
 operator), and let P_n project onto n excitations. Every cell at distance 1 belongs to
@@ -280,12 +295,14 @@ EVD-based time evolution, with XX + YY bonds) and
 | Theorem 1 (canonical Dicke), c=3 | N = 5 (n=2), 6, 7 | 1e-10 |
 | Theorem 1 (canonical Dicke), c=4 | N = 7 (n=3), 8 | 1e-10 |
 | Theorem 2 (asymmetric Dicke pure states) | N = 5 with α² = 0.5, 0.6, 0.7, 0.8, 0.9; N = 7 with α² = 0.5 | 1e-10 |
+| Which states reach CΨ_block = 1/4: one phase per basis state changes nothing, uneven moduli in a sector keep C_block and lower Ψ_block | (5,1), (5,2) | 1e-12 |
 | Theorem 2 upper bound C_block ≤ 1/4 | every case of the row above, and equal weight on three sectors (1/9) | 1e-10 |
 | Theorems 1 and 2 on the density matrix itself: the canonical Dicke superposition; 50 random pure states per size and 50 random mixed ones | N = 2 (n = 0, 1), N = 4 (n = 1); pure N = 2, 3, mixed N = 2 | 1e-12, at N = 4 1e-9 |
 | Closed-form at t=0, c=2..6 | N = 5, 7, 9, 11 | 1e-12 |
 | Closed-form vs numerical, no bonds, c=2, 3, 4 | (N, n) = (5,1), (8,1), (5,2), (6,2), (7,3), γt = 0.025 … 8 | 1e-12, relative |
 | Exchange bonds give zero on every distance class | (5,1), (5,2), (6,2), (7,3), unequal strengths | exact |
 | XX + YY bonds leave the box exactly where two of them share a site: two steps of the bonds in whole numbers, and the curve at γt = 1 | N = 5, n = 1, 2, all 16 patterns of live bonds | exact; 1e-9 on the ratio |
+| XX + YY bonds on a network keep the box exactly where every connected piece is complete with one strength: two steps in whole numbers, and the curve at γt = 1 | all 1024 networks of equal bonds at N = 5, n = 1, 2; all 729 with strengths 0, 1, 2 at N = 4, n = 1; the curve on four networks at N = 5 | exact; 1e-9 on the ratio |
 | End of the curve, γt = 8: the box with exchange bonds, R times the box with XX + YY bonds | (5,1), (5,2), (6,2), (7,1), equal and unequal strengths | 1e-9 on the ratio |
 | R counted over the cells of the block | (3,1), (4,1), (5,1), (5,2), (6,2), (7,1), (7,2), (7,3) | exact |
 | XX + YY bonds leave the box at fourth order in J | (5,1), γt = 0.1 | halving J divides the difference by 16; over three halvings what is missing to 16 falls fourfold each time, to 0.05 |
