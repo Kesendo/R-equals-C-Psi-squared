@@ -130,8 +130,8 @@ factor is `a(m) ≈ 4^(m−1)/9`, which is not. This is a viewpoint-rotation on 
 ### Derivation of the doubling recurrence
 
 The recurrence `n(Δ+1, k+1) = 2·n(Δ, k)` is not just observed, it is derived. Write a d=0 pair via its
-reduced generators: `g = gcd = (1+x)^m` (pure power, m ≥ 1 since both masks have even popcount), `u = `
-odd-valuation generator (`v(u)=0`), `w = ` the `v(w)=Δ` generator, coprime. Counting the valid powers m
+reduced generators: `g = gcd = (1+x)^m` (pure power, m ≥ 1 since both masks have even popcount), `u` the
+generator of odd popcount (`v(u)=0`), `w` the one with `v(w)=Δ`, coprime. Counting the valid powers m
 under the body-k width bound gives
 
 > `n(Δ, k) = Σ_D c_Δ(D)·max(0, k−1−D)`,  `c_Δ(D) = #{coprime (u,w) : v(u)=0, v(w)=Δ, max(deg u, deg w)=D}`.
@@ -265,13 +265,8 @@ Mixed terms are pure Π²-odd, so `r = 0`, and F83's anti-fraction sits at its *
 at ½ across the *entire* F115 cell, identical for hard and soft pairs and every obstruction size. The bit_b
 magnitude is blind precisely where the bit_a valuation carries all the information on chains of N ≥ 2k − 2
 sites: **F81/F83 and F115 are
-orthogonal coordinates of M's cube, and F115 is the strictly finer probe.** The link is structural (one M,
+orthogonal coordinates of M's cube, and inside this cell F115 is the finer probe.** The link is structural (one M,
 one shared bit_b = 1 gate), not quantitative, and it follows from an already-typed result, no new computation.
-
-**Two breaks, one visible to the anti-fraction.** Per `DissipatorResonanceLaw`, the hardness of Klein-homogeneous pairs
-lives *inside* the dissipator's Klein cell (the bit_a obstruction, F115); the transverse-field Brecher breaks it from *outside*
-the cell (F89, predicted from F83). The anti-fraction sees the outside-cell Brecher, not the in-cell
-obstruction; the two are the two poles of dissipator-letter resonance.
 
 ---
 

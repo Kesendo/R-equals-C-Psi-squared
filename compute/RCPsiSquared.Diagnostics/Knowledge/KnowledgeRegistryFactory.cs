@@ -866,7 +866,7 @@ public static class KnowledgeRegistryFactory
             // Z-drive reader); the rung certificate is one-sided. NOT an IZ2AxisClaim
             // (cross-axis structural; cube-map counts unchanged). Typed parents:
             // LindbladBitBPiBreakMagnitude (F113, the bridge) and
-            // F84ThermalAmplitudeDampingPi2Inheritance (the Δγ vacuum-rate pump weight),
+            // F84ThermalAmplitudeDampingPi2Inheritance (the net-rate pump weight Δγ),
             // both registered above; the Diagnostics girth-ladder primitive stays a
             // prose edge (compute primitive, not a Claim).
             .RegisterMomentTowerPumpChannelClaim()

@@ -2294,7 +2294,7 @@ public static class OpenArcsRegistry
                 "yet collected: Q*(N) closed form clean only at N=2,3 (the clean 2x2 EP, lambda^2+4g*lambda+cJ^2); star N=3 = " +
                 "the path P_3 (so 'star-3' is really a chain); F33's rate ladder; F69's irreducible sextic (the GHZ+W slice); the 14 of 36 " +
                 "two-term bonds whose palindrome holds at N=2 and breaks from N=3 on (hypotheses/THE_BOOT_SCRIPT.md); the 12 distinct rates of " +
-                "hypotheses/NESTED_MIRROR_STRUCTURE.md; w_M = 3/4 on the chain (experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md); the " +
+                "hypotheses/NESTED_MIRROR_STRUCTURE.md; w_M = 3/4 on the chain in weak light (experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md); the " +
                 "triangle's two operators beyond F50's 2N (docs/proofs/PROOF_WEIGHT1_UPPER_BOUND.md says why there); and others to be gathered. " +
                 "SIBLING N=4 (2,2) HALF-FILLING " +
                 "specials (from the second-clock regime map, SecondClockRegimeClaim / second_clock_regime_axis.py): the 4/N " +
@@ -3085,7 +3085,7 @@ public static class OpenArcsRegistry
                 "1.000000000000 on all four pair-runs (the TAUTOLOGY of a Z+T1-parameterized fit, made exact); " +
                 "the physics that survives is the overshoot vs INDEPENDENT calibration 1/T1 (1.14-1.47, the " +
                 "underfit dumping non-T1 noise into sigma-). (2) Grounding (f81_identity_velocity_grounding.py): " +
-                "the violation IS 2^(N-1) x the RMS velocity d<Z_l>/dt of the maximally mixed state (the fixed " +
+                "the violation IS 2^(N-1)*sqrt(N) x the RMS velocity d<Z_l>/dt of the maximally mixed state (the fixed " +
                 "point of every unital channel), per site the net cooling flux gamma_down - gamma_up = z_inf/T1; " +
                 "temperature-independent (F84 vacuum reading, exact on a c-ladder to 8x the net per rate), ZZ-blind on " +
                 "all three levels (Pi^2-even H, Pauli-channel cancellation, populations decoupled). NOT 1/T1: the " +
@@ -9918,7 +9918,7 @@ public static class OpenArcsRegistry
                 "object: docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md (scope line, sections 1, 3, 4, the " +
                 "closing, about twelve places), docs/proofs/INCOMPLETENESS_PROOF.md (the end of section 6), the Proven row of the closing " +
                 "table in docs/WEAKNESSES_OPEN_QUESTIONS.md, the typed " +
-                "TimeIrreversibilityExclusionClaim (doc comment, summary, the caveat node), " +
+                "TimeIrreversibilityExclusionClaim (doc comment, name, summary, the caveat node), " +
                 "TimeIrreversibilityExclusionWitness (doc comment and its reading strings) and that witness's " +
                 "test header, the closing lines of experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md and of the output of " +
                 "simulations/primordial_qubit_algebra.py, and hypotheses/WHAT_QUBITS_EXPERIENCE.md with its line in " +

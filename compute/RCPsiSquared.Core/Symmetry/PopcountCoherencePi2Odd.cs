@@ -43,7 +43,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///   <item><b>X⊗N-eigenbasis decomposition</b> (orthogonal-symmetry root):
 ///         <see cref="Pi2OddTotalDickeSuperposition"/>, <see cref="Pi2OddInMemoryDickeSuperposition"/>,
 ///         <see cref="IsDickeKIntermediate"/>. Closed-form α_total = (1−γ²)/2 with
-///         γ = ⟨ψ|X⊗N|ψ⟩; three anchors 0 / 3/8 / 1/2 follow from γ ∈ {0, 1/2, 1}
+///         γ = ⟨ψ|X⊗N|ψ⟩; three anchors 0 / 3/8 / 1/2 follow from γ ∈ {1, 1/2, 0}
 ///         (Tier 1 derived).</item>
 /// </list>
 /// </summary>

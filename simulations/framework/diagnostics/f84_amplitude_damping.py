@@ -38,8 +38,8 @@ def predict_amplitude_damping_violation(chain, gamma_t1_l, gamma_pump_l=None):
     Use case: predict the F81 violation expected for a given thermal
     amplitude-damping profile (cooling + heating rates per site), then
     compare with `pi_decompose_M(gamma_t1, gamma_pump)` or with
-    process-tomography-derived L on hardware. At any temperature, the
-    violation reads out the temperature-independent vacuum component.
+    process-tomography-derived L on hardware. When one photon bath sets both
+    rates, the violation reads its temperature-independent vacuum component.
     """
     if np.isscalar(gamma_t1_l):
         gt1 = [float(gamma_t1_l)] * chain.N
@@ -74,9 +74,8 @@ def estimate_net_cooling_from_violation(chain, f81_violation):
     non-uniform rates: returns the RMS net rate; per-site rates and
     the cooling/heating split require additional probes.
 
-    At any temperature, this recovers the vacuum-fluctuation amplitude:
-    thermal photon balance (γ_↓ ↔ γ_↑) cancels under the F81 anti-symmetric
-    projection, leaving only the spontaneous-emission rate.
+    For a bath of photons, γ_↓ = γ_0(n̄ + 1) and γ_↑ = γ_0·n̄, this is the
+    spontaneous-emission rate γ_0 at every temperature.
 
     Equivalent to `estimate_T1_from_violation` when the bath is at T=0
     (γ_↑ = 0, hence Δγ = γ_↓).

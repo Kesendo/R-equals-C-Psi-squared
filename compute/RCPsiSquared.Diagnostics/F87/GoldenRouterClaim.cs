@@ -47,8 +47,8 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// b = (1, −r), r(c) = (c+√(c²+4))/2 the metallic mean of c = t₁/t₂ (golden c=1 → φ, silver c=2 → 1+√2,
 /// bronze c=3, c=0 the 45° frame), q_l² = −(1+r²)·I, and W_c L_c W_c⁻¹ = −L_c − 2σ for every real c. The
 /// window lemma is a polynomial identity in r (degree ≤ 5, verified exactly zero at 8 rational nodes), so
-/// it holds for all real (indeed complex) c by derivation. The soft set of the weighted template on the open chain is
-/// exact: every triple at N = 3, 4, and from N = 5 on exactly t₁ = 0 or t₂ = t₃ (F158's far end as two chain kernels over the
+/// it holds for all real (indeed complex) c by derivation. With light on every site the soft set of the weighted
+/// template on the open chain is exact: every triple at N = 3, 4, and from N = 5 on exactly t₁ = 0 or t₂ = t₃ (F158's far end as two chain kernels over the
 /// even and the odd sites, det K₃ = −t₁²(t₂−t₃)²(t₁²+(t₂+t₃)²)²; battery, PROOF §8 "the soft set"). On the
 /// periodic ring it is exact as well: every triple at N = 4, t₁ = 0 or t₂ = t₃ at 4 | N ≥ 8, t₁ = 0 alone at
 /// 4 ∤ N (the step w ↦ w + 2 closes into cycles; at N = 4 two windows share each end pair and cancel jointly;

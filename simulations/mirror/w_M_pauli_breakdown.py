@@ -1,134 +1,99 @@
+"""Where the middle site of three gets its Pauli weight 3/4 from (the postscript of experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md).
+
+Open chain, H = (J/2) sum_l (X_l X_{l+1} + Y_l Y_{l+1}), light on one site: the jump sqrt(gamma) Z there.  Read is the share of each
+letter at each site over a whole level of the Liouvillian, all modes with one decay rate, by an orthonormal basis of the space they
+span.  Inside a level the single eigenvectors are the solver's choice.
+
+  1  Z on every site, multiplied on from the left, commutes with L and exchanges I with Z and X with Y at every site.  So in every
+     level P(I) = P(Z), P(X) = P(Y), and the Pauli weight w_l = P(not I) is (1 + p_l)/2 with p_l = P(X) + P(Y).
+  2  Light on an end, weak against J: in the slowest level p_l goes to |psi_1(l)|^2, the density of the chain's longest wave, and the
+     distance falls like (gamma/J)^2.
+  3  Light on the other end exchanges the two ends of the chain.
+Exit code 1 on any failure.
 """
-w_M = 0.75 follow-up: per-site Pauli distribution at the slowest modes
-======================================================================
-
-Probe 2 (Claude Code, commit 75edba7) found that the N=3 linear chain
-S-M-B has constant w_M = 0.75 (Pauli weight at site M) across J/gamma
-sweeps, but the constant breaks under N=3 ring and N=4 chain topologies.
-
-This script tests the explanation: w_M = 3/4 because the marginal Pauli
-distribution at site M is uniform over {I, X, Y, Z}.
-
-If the hypothesis holds: P(I) = P(X) = P(Y) = P(Z) = 0.2500 at site M,
-giving w_M = P(non-I) = 3/4 trivially. At sites S and B the distribution
-is biased toward the immune Pauli {I, Z}, breaking uniformity.
-
-Mechanism (plausible, not proven): the N=3 chain has S<->B mirror symmetry
-broken per-mode by gamma on B, but restored when averaging over a pair of
-mirror-conjugate modes. Site M is the unique site invariant under S<->B
-reflection. The mirror-symmetric average therefore drives the marginal
-distribution at M toward the maximum-entropy form (uniform), while S and B
-inherit the dephasing bias toward the immune sector.
-
-Topology dependence:
-  N=3 ring: cyclic Z3 symmetry, no distinguished invariant site.
-  N=4 chain: S<->B reflection swaps M1<->M2; no site is fixed.
-Both lack a single site invariant under the reflection, so neither has a
-constant 3/4 weight.
-
-Date: 2026-04-15
-"""
+import itertools
+import sys
 
 import numpy as np
-from itertools import product as iproduct
 
-I2 = np.eye(2, dtype=complex)
-X = np.array([[0, 1], [1, 0]], dtype=complex)
-Y = np.array([[0, -1j], [1j, 0]], dtype=complex)
-Z = np.array([[1, 0], [0, -1]], dtype=complex)
-paulis = [I2, X, Y, Z]
-pauli_names = ['I', 'X', 'Y', 'Z']
+LETTERS = [np.eye(2), np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1.0, -1.0])]      # I, X, Y, Z
+FAILS = []
 
 
-def kron(*args):
-    out = args[0]
-    for a in args[1:]:
-        out = np.kron(out, a)
+def check(label, ok):
+    print(("  ok    " if ok else "  FAIL  ") + label, flush=True)
+    if not ok:
+        FAILS.append(label)
+
+
+def product(*factors):
+    out = np.eye(1)
+    for f in factors:
+        out = np.kron(out, f)
     return out
 
 
-def liouvillian(H, jumps):
-    d = H.shape[0]
-    Idd = np.eye(d, dtype=complex)
-    L = -1j * (np.kron(Idd, H) - np.kron(H.T, Idd))
-    for Lk in jumps:
-        LdL = Lk.conj().T @ Lk
-        L += (np.kron(Lk.conj(), Lk)
-              - 0.5 * (np.kron(Idd, LdL) + np.kron(LdL.T, Idd)))
-    return L
+def at(N, places):
+    return product(*[LETTERS[places.get(l, 0)] for l in range(N)])
 
 
-def pauli_breakdown(M, site, n_qubits):
-    """Return P(I), P(X), P(Y), P(Z) at given site, weighted by |c_P|^2."""
-    d = 2**n_qubits
-    coeffs = np.zeros(4**n_qubits, dtype=complex)
-    labels = []
-    idx = 0
-    for tup in iproduct(range(4), repeat=n_qubits):
-        op = paulis[tup[0]]
-        for k in tup[1:]:
-            op = np.kron(op, paulis[k])
-        coeffs[idx] = np.trace(op.conj().T @ M) / d
-        labels.append(tup)
-        idx += 1
-    weights = np.abs(coeffs) ** 2
-    total = weights.sum()
-    if total < 1e-14:
-        return np.zeros(4)
-    counts = np.zeros(4)
-    for k in range(4**n_qubits):
-        counts[labels[k][site]] += weights[k]
-    return counts / total
+def liouvillian(N, lit, gamma, J=1.0):
+    """acts on rho stacked row by row"""
+    one = np.eye(2 ** N)
+    H = J / 2 * sum(at(N, {l: a, l + 1: a}) for l in range(N - 1) for a in (1, 2))
+    Z = at(N, {lit: 3})
+    return -1j * (np.kron(H, one) - np.kron(one, H.T)) + gamma * (np.kron(Z, Z.T) - np.eye(4 ** N))
 
 
-def analyze_chain_n3(label, gamma_site):
-    """Analyze N=3 chain with gamma on the given site (0=S, 1=M, 2=B)."""
-    J = 1.0
-    gamma = 0.1
-    H = J * 0.5 * (kron(X, X, I2) + kron(Y, Y, I2) +
-                   kron(I2, X, X) + kron(I2, Y, Y))
-    jump_op = [I2, I2, I2]
-    jump_op[gamma_site] = Z
-    jumps = [np.sqrt(gamma) * kron(*jump_op)]
-    L = liouvillian(H, jumps)
-    eigvals, eigvecs = np.linalg.eig(L)
-
-    modes = []
-    for k in range(64):
-        re = eigvals[k].real
-        if abs(re) > 1e-8:
-            Mk = eigvecs[:, k].reshape((8, 8), order='F')
-            modes.append((abs(re), Mk))
-    modes.sort(key=lambda x: x[0])
-
-    print(f"\n{label}")
-    print("  Per-site Pauli distribution averaged over 4 slowest modes:")
-    print(f"  {'site':>5}  | P(I)    P(X)    P(Y)    P(Z)   | sum_nonI")
-    print("  " + "-" * 55)
-    for site in range(3):
-        site_name = ['S', 'M', 'B'][site]
-        avg = np.mean([pauli_breakdown(modes[i][1], site, 3) for i in range(4)],
-                      axis=0)
-        sum_noni = avg[1] + avg[2] + avg[3]
-        print(f"  {site_name:>5}  | "
-              f"{avg[0]:.4f}  {avg[1]:.4f}  {avg[2]:.4f}  {avg[3]:.4f}  | {sum_noni:.4f}")
+def slowest_level(N, lit, gamma):
+    """rate, number of modes, and the shares of I, X, Y, Z at every site in the slowest level that decays"""
+    strings = list(itertools.product(range(4), repeat=N))
+    to_strings = np.array([product(*[LETTERS[k] for k in s]).conj().reshape(-1) for s in strings]) / np.sqrt(2 ** N)
+    values, vectors = np.linalg.eig(to_strings @ liouvillian(N, lit, gamma) @ to_strings.conj().T)
+    rate = -values.real
+    slowest = rate[rate > 1e-6 * gamma].min()
+    basis, _ = np.linalg.qr(vectors[:, np.abs(rate - slowest) < 1e-6 * gamma])
+    weight = (np.abs(basis) ** 2).sum(1) / basis.shape[1]
+    return slowest, basis.shape[1], np.array([[sum(w for w, s in zip(weight, strings) if s[l] == a) for a in range(4)] for l in range(N)])
 
 
-print("=" * 60)
-print("w_M = 0.75 explanation: marginal Pauli distribution at M")
-print("=" * 60)
+def flipped_weight(shares):
+    return shares[:, 1] + shares[:, 2]
 
-analyze_chain_n3("N=3 chain S-M-B, gamma on B (canonical):", 2)
-analyze_chain_n3("N=3 chain S-M-B, gamma on S:", 0)
-analyze_chain_n3("N=3 chain S-M-B, gamma on M:", 1)
+
+print("1. Z on every site")
+I, X, Y, Z = LETTERS
+check("one site: Z I = Z, Z Z = I, Z X = iY, Z Y = -iX",
+      all(np.array_equal(a, b) for a, b in ((Z @ I, Z), (Z @ Z, I), (Z @ X, 1j * Y), (Z @ Y, -1j * X))))
+for N in (3, 4):
+    left = np.kron(at(N, {l: 3 for l in range(N)}), np.eye(2 ** N))
+    check(f"N = {N}: it commutes with L, light on any one site, entry by entry",
+          all(np.array_equal(left @ L, L @ left) and np.abs(L).sum() > 0 for L in (liouvillian(N, lit, 0.25) for lit in range(N))))
+
+print("\n2. Light on the last site")
+print("   gamma/J, rate and number of modes of the slowest level, w at every site")
+for N in (3, 4, 5):
+    wave = np.array([2 / (N + 1) * np.sin(np.pi * (l + 1) / (N + 1)) ** 2 for l in range(N)])
+    ratios = []
+    for gamma in (0.1, 0.05, 0.02):
+        rate, modes, shares = slowest_level(N, N - 1, gamma)
+        ratios.append(np.abs(flipped_weight(shares) - wave).max() / gamma ** 2)
+        print(f"   N = {N}  {gamma:<5} {rate:.6f} {modes:3d}  " + "  ".join(f"{1 - s[0]:.4f}" for s in shares))
+        if gamma == 0.02:
+            check(f"N = {N}: 4N modes, at the rate 2 gamma |psi_1(end)|^2 up to (gamma/J)^2",
+                  modes == 4 * N and abs(rate / (2 * gamma * wave[-1]) - 1) < 10 * gamma ** 2)
+    print(f"   N = {N}  (1 + |psi_1|^2)/2     " + "  ".join(f"{(1 + p) / 2:.4f}" for p in wave))
+    check(f"N = {N}: the distance to it falls like (gamma/J)^2, distance / (gamma/J)^2 = " + ", ".join(f"{r:.3f}" for r in ratios),
+          ratios[0] > 0.05 and max(ratios) < 1.1 * min(ratios))
+print("   stronger light on three sites:")
+for gamma in (0.5, 1.0):
+    print(f"   N = 3  {gamma:<5} " + "  ".join(f"{1 - s[0]:.4f}" for s in slowest_level(3, 2, gamma)[2]))
+
+print("\n3. Light on the first site")
+one, other = slowest_level(3, 2, 0.1)[2], slowest_level(3, 0, 0.1)[2]
+check("N = 3: the shares of the three sites in turned order; control: not in the same order",
+      np.abs(one - other[::-1]).max() < 1e-9 and np.abs(one - other).max() > 1e-3)
 
 print()
-print("=" * 60)
-print("Conclusion")
-print("=" * 60)
-print("At site M (the unique S<->B-reflection-invariant site),")
-print("the marginal Pauli distribution is uniform: each of {I, X, Y, Z}")
-print("has weight 0.2500 to machine precision. Therefore w_M = 3/4 trivially.")
-print("At sites S and B the distribution is biased toward {I, Z} (immune)")
-print("because dephasing on B suppresses the {X, Y} content there.")
-print("Mirror-pair averaging restores the symmetry; M is fixed by it.")
+print("ALL CHECKS PASS" if not FAILS else f"{len(FAILS)} FAILED: " + "; ".join(FAILS))
+sys.exit(1 if FAILS else 0)

@@ -62,6 +62,7 @@ def estimate_T1_from_violation(chain, f81_violation):
         RMS γ_T1 across the N sites, as float.
 
     Use case: hardware T1-rate readout from an L fit, blind to every Pauli channel.
+    Where the sites also heat, it reads the net rate γ↓ − γ↑ (F84).
     """
     if f81_violation < 0:
         raise ValueError(f"f81_violation must be non-negative, got {f81_violation}")

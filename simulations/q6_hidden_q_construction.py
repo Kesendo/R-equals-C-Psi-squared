@@ -182,7 +182,7 @@ def combo_terms(combo):
 
 
 def build_L(combo, N):
-    """Build the column-stack-vec Liouvillian for a combo on the open N-chain."""
+    """Build the Liouvillian for a combo on the open N-chain, acting on rho.flatten()."""
     H = build_hamiltonian(N, combo_terms(combo), J=1.0, topology='chain')
     c_ops, sum_gamma = build_z_dephasing(N, GAMMA)
     L = build_liouvillian(H, c_ops)

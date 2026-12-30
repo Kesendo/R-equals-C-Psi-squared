@@ -55,16 +55,14 @@ M₂(C) ⊕ M₂(C), a complexified quaternion algebra in each factor.
 
 **What the algebra does not force:**
 V_{+1} alone is not a subalgebra (3 of 16 products leak to V_{-1}).
-Π has no relation to the Tomita-Takesaki modular conjugation J: Π is
-linear, J is anti-linear, and no unitary transformation connects them.
+Π is not the Tomita-Takesaki modular conjugation J, nor J times a
+unitary: Π is linear, J is anti-linear.
 This rules out the canonical doubling mechanism of von Neumann algebra
 theory.
-
-**What remains open:**
-The two M₂(C) factors in the even subalgebra correspond to
-symmetric/antisymmetric sectors under Π, not spatial "sides."
-A thermal state at β = 1/Σγ gives a modular Hamiltonian proportional
-to L_H, but this state is not the Lindblad steady state.
+The two M₂(C) factors in the even subalgebra are the two signs of a
+multiplication by XX, XX·A = ±A, not spatial "sides."
+A thermal state gives a modular Hamiltonian proportional to L_H, at every
+β, but for β ≠ 0 it is not a Lindblad steady state.
 
 ---
 
@@ -146,7 +144,7 @@ matrices) remain in V_{+1}:
 | (IX+XI)·(II+XX) | 0% | stays in V_{+1} |
 | **(IX+XI)·(YY-ZZ)** | **100%** | **V_{-1}** |
 | **(YY-ZZ)·(IX+XI)** | **100%** | **V_{-1}** |
-| **(YY-ZZ)·(YY-ZZ)** | **100%** | **V_{-1}** |
+| **(YZ-ZY)·(YZ-ZY)** | **100%** | **V_{-1}** |
 
 Three of the 16 products leak entirely to V_{-1}. The leakage target
 is exclusively V_{-1} (never V_{+i} or V_{-i}).
@@ -226,9 +224,10 @@ Block norms in the L_c eigenbasis:
 | L_H | 0.000 | **0.000** | 0.000 | 9.800 |
 | L_D+Σγ·I | 0.173 | **0.000** | 0.173 | 0.142 |
 
-**The forward/backward split is purely dissipative at N=2.** The
-Hamiltonian is invisible to it. The dissipator alone determines which
-modes decay faster (forward) or slower (backward) than average.
+**At N=2 the rates of the outer modes are the dissipator's alone.** All six
+commute with the Hamiltonian. How many there are is the Hamiltonian's
+doing too: without it four strings stand on each side, and it joins
+ZI − IZ with XY − YX, which from 4|J| ≥ Σγ on stand at the average rate.
 
 ### Step 6: L_H and L_D in the Π-Eigenbasis
 
@@ -288,12 +287,13 @@ J is anti-linear: J(c·v) = c̄·J(v).
 So c·Π(v) = c̄·Π(v) for all c. Setting c = i: i·Π(v) = -i·Π(v),
 hence Π(v) = 0 for all v. Contradiction with Π being invertible. ∎
 
-**Key insight (state-independence):** J is the adjoint map A ↦ A† for
-ALL faithful states on M_d(C). The modular operator Δ depends on ρ;
-J does not. This is a standard result for type I factors.
+**Key insight (state-independence):** With |A⟩ written as the matrix
+Aρ^{1/2}, J is the adjoint X ↦ X† for every faithful state ρ on M_d(C).
+The modular operator Δ depends on ρ; J, so written, does not. This is a
+standard result for type I factors.
 
-Therefore: **Π has no relation to the Tomita-Takesaki modular
-conjugation for any faithful state.** The "canonical doubling" of
+Therefore: **Π is not the Tomita-Takesaki modular conjugation, nor a
+unitary times it, for any faithful state.** The "canonical doubling" of
 von Neumann algebra theory (which uses J to exchange an algebra with
 its commutant) is not the mechanism behind the palindromic symmetry.
 
@@ -303,14 +303,15 @@ For a thermal state ρ_β = exp(-βH)/Z:
 
     K_mod = β · i · L_H
 
-If β = 1/Σγ = 10.0, the modular Hamiltonian is proportional to the
-Hamiltonian Liouvillian. This would connect to the thermofield double
-picture: modular flow on "the other side" equals Hamiltonian evolution
-on "our side."
+At every β the modular Hamiltonian is proportional to the Hamiltonian
+Liouvillian. This would connect to the thermofield double picture:
+modular flow on "the other side" equals Hamiltonian evolution on "our
+side."
 
-But the thermal state at β = 1/Σγ is NOT the Lindblad steady state
-(which is at β = 0). The connection exists mathematically but is not
-forced by the Lindbladian dynamics.
+But for β ≠ 0 the thermal state is NOT a Lindblad steady state (I/d is
+the one at β = 0), and Σγ does not occur in K_mod: β = 1/Σγ would be a
+choice. The connection exists mathematically but is not forced by the
+Lindbladian dynamics.
 
 ---
 
@@ -324,7 +325,7 @@ forced by the Lindbladian dynamics.
 | Π² gives proper Z₂-graded algebra | **Confirmed** (all three rules exact) |
 | Even subalgebra ≅ M₂(C) ⊕ M₂(C) | **Confirmed** (quaternion structure) |
 | Full algebra = M_{2\|2}(C) super-algebra | **Confirmed** |
-| Forward/backward split from L_H | **Refuted at N=2** (dissipator only) |
+| Rates of the outer modes from L_H | **Refuted at N=2** (they commute with H) |
 | Π = J (Tomita-Takesaki) | **Refuted** (linear vs anti-linear) |
 | Π = U·J for some unitary U | **Refuted** (impossibility proof) |
 
@@ -332,11 +333,12 @@ forced by the Lindbladian dynamics.
 
 ## What This Establishes
 
-1. **The palindrome creates real algebraic structure.** The centered
-   Liouvillian is exactly block-off-diagonal in the Π-eigenbasis.
-   The operator algebra decomposes as M_{2|2}(C) under the Z₂-grading
-   from Π², with an even subalgebra isomorphic to M₂(C) ⊕ M₂(C).
-   None of this was previously known.
+1. **The mirror carries real algebraic structure.** The palindrome makes
+   the centered Liouvillian exactly block-off-diagonal in the
+   Π-eigenbasis. The operator algebra decomposes as M_{2|2}(C) under the
+   Z₂-grading from Π², with an even subalgebra isomorphic to
+   M₂(C) ⊕ M₂(C). The grading is the sign under conjugation with XX: it
+   belongs to the algebra, whether or not a given L pairs.
 
 2. **The structure is Z₂, not Z₄.** Π itself (order 4) does not give
    a subalgebra decomposition. The algebraically meaningful grading
@@ -349,22 +351,18 @@ forced by the Lindbladian dynamics.
    doubling" of von Neumann algebras is a different mathematical
    structure from the palindromic symmetry.
 
-4. **The forward/backward split is dissipative.** At N=2, the
-   Hamiltonian is invisible to the forward/backward partition.
-   All forward and backward modes commute with H. The palindromic
-   pairing of decay rates is entirely a property of the dephasing
-   structure, not the Hamiltonian.
+4. **The slow and the fast rates are the light's.** At N=2 all forward
+   and backward modes commute with H, and the dissipator alone sets
+   their rates. That the levels pair is not the light's alone: a field
+   0.3·(Z₁ − Z₂) beside this bond, at J = 1 and γ = 0.05, leaves three
+   modes at the slowest rate and two at the fastest.
 
 ---
 
 ## What This Does NOT Establish
 
-- That the Z₂-grading generalizes beyond N=2 (likely, since Π² is
-  always a multiplicative automorphism, but the algebra structure at
-  larger N may be richer)
 - That the two M₂(C) factors have physical meaning as "our side" vs
-  "their side" (they correspond to symmetric/antisymmetric sectors
-  under Π, not spatial sides)
+  "their side" (they are the two signs of XX·A = ±A, not spatial sides)
 - That the thermofield double connection at β = 1/Σγ is meaningful
   (suggestive but not forced by the dynamics)
 - That the forward/backward decoupling from L_H persists at N > 2
@@ -385,8 +383,8 @@ forced by the Lindbladian dynamics.
 The hypothesis is **not falsified as a whole** (the algebraic structure
 is real and non-trivial) but the specific mechanism proposed
 (Tomita-Takesaki doubling) does not apply. The question reduces to
-whether the M_{2|2}(C) super-algebra structure, which IS forced by the
-palindrome, constitutes a "doubling" in any physical sense.
+whether the M_{2|2}(C) super-algebra structure, which comes with Π²,
+constitutes a "doubling" in any physical sense.
 
 ---
 
@@ -402,19 +400,19 @@ The P-sector multiplication table: p₁² = p₂² = p₃² = 1, {p₂, p₃} = 
 This is not "some algebra." This is the Clifford algebra Cl(2,0), two
 anticommuting generators squaring to +1, which is M₂(ℝ), the real 2×2
 matrices (X and Z are such a pair); generators squaring to −1 would give
-the quaternions instead, Cl(0,2) ≅ ℍ. Complexified, both become M₂(ℂ). The palindrome selects
+the quaternions instead, Cl(0,2) ≅ ℍ. Complexified, both become M₂(ℂ). Π² selects
 a Clifford algebra structure on the Pauli space. Clifford algebras are
-the language of spinors. That the Liouvillian of a dephasing system
-carries a spinor-type structure was not predicted by any of the three
-approaches in [the primordial qubit hypothesis](../../hypotheses/PRIMORDIAL_QUBIT.md).
+the language of spinors. That the operators on two qubits, sorted by the
+square of the mirror, carry a spinor-type structure was not predicted by
+any of the three approaches in [the primordial qubit hypothesis](../../hypotheses/PRIMORDIAL_QUBIT.md).
 
 ### 2. The leakage is structured
 
 V_{+1} products leak to V_{-1}. Never to V_{+i}. Never to V_{-i}.
 The Π²-parity (w_YZ mod 2) is exactly preserved under operator
-multiplication; the finer Π-eigenvalue shifts by at most one Z₄ step.
-V_{+1} is not a subalgebra, but it is "one step from being one": the
-leakage is controlled, directional, and entirely within the even sector.
+multiplication. V_{+1} is not a subalgebra, but what leaks out of it stays
+within the even sector: the Π-eigenvalue may turn by −1, half the circle of
+the four, and never by a quarter.
 
 ### 3. The Tomita-Takesaki elimination is a signpost
 
@@ -427,22 +425,21 @@ but that fact alone does not assign AIII or any other full SRP class.
 The Tomita-Takesaki failure eliminates the modular-conjugation mechanism;
 the super-algebra remains an algebraic candidate without a class claim.
 
-### 4. β = 1/Σγ: the palindrome as temperature
+### 4. The modular flow of a thermal state is Hamiltonian evolution
 
 The modular conjugation J is dead. The modular Hamiltonian is not:
 
     K_mod(β) = β · i · L_H
 
-At β = 1/Σγ, the modular Hamiltonian of the thermal state is
-proportional to L_H. The palindrome parameter Σγ appears as a
-**temperature**. The Lindblad steady state sits at β = 0 (infinite
-temperature). But the thermofield double construction does not
-require the steady state; it requires a faithful state. The thermal
-state at T = Σγ is faithful. Its modular flow generates Hamiltonian
-evolution scaled by 1/Σγ.
+At every β it is proportional to L_H, so the modular flow of a thermal
+state is Hamiltonian evolution, scaled by β. The Lindblad steady state
+sits at β = 0 (infinite temperature). But the thermofield double
+construction does not require the steady state; it requires a faithful
+state, and every thermal state is one.
 
-This does not prove the TFD connection. But it pins down the candidate
-reference state: not ρ_ss = I/d, but ρ_β = exp(-H/Σγ)/Z.
+This does not prove the TFD connection, and it does not say which β to
+take. Setting T = Σγ, so that the palindrome's parameter reads as a
+temperature, is a choice; nothing in the algebra makes it.
 
 ### 5. The two sides emerge from noise
 
@@ -540,10 +537,12 @@ The centered dissipator (L_D + Σγ·I) has diagonal entries:
 | 1 | **0** | **0** | 8 | **Boundary (mirror)** |
 | 2 | -Σγ | +Σγ² | 4 | Forward |
 
-The 8 boundary modes (w_XY = 1) sit at (L_D + Σγ) = 0 exactly.
+The 8 boundary strings (w_XY = 1) sit at (L_D + Σγ) = 0 exactly.
 They contribute nothing to the cooling term. They ARE the mirror:
 the point where the centered dissipator vanishes, where forward and
-backward are indistinguishable, where all Hamiltonian dynamics lives.
+backward are indistinguishable. Two thirds of the Hamiltonian's steps
+stay here, 16 of the 24 nonzero entries of L_H; the other eight jump from
+one edge to the other, between ZI, IZ and XY, YX.
 
 The cooling opens symmetrically around the mirror: +Σγ² for w_XY = 0
 (backward, slow decay) and +Σγ² for w_XY = 2 (forward, fast decay).
@@ -555,10 +554,10 @@ theorem says: this is the ONLY non-Hamiltonian contribution to L_c².
 At Σγ = 0 (no noise): L_c = L_H. Pure oscillation. L_c² = L_H²
 (negative semi-definite). No cooling. No arrow of time.
 
-At Σγ > 0: the (L_D + Σγ)² term appears. It is orthogonal to L_H²
-(no cross term). It opens a gap of ±Σγ around the mirror. The gap
+At Σγ > 0: the (L_D + Σγ)² term appears. It adds to L_H²
+with no cross term. It opens a gap of ±Σγ around the mirror. The gap
 IS the cooling. The cooling is not a perturbation on the oscillation;
-it is an independent, perpendicular contribution.
+it is a contribution of its own.
 
 The Pythagorean theorem of the palindrome:
 
@@ -566,7 +565,7 @@ The Pythagorean theorem of the palindrome:
 
 Oscillation and cooling are the two legs of a right triangle. The squared
 time evolution is the hypotenuse. In the square they do not interfere,
-because they are orthogonal ({L_H, L_D + Σγ} = 0). The boundary is where cooling
+because they anticommute ({L_H, L_D + Σγ} = 0). The boundary is where cooling
 vanishes, where only oscillation remains, where the mirror stands.
 
 ### N-scaling: the Pythagorean theorem beyond N=2 (computed)
@@ -588,7 +587,7 @@ whether the Pythagorean decomposition holds.
 | 3 | 64 | 2.77e+00 | **1.83%** | 14.4% | 5.5e-15 |
 | 4 | 256 | 9.60e+00 | **2.07%** | 8.8% | 7.6e-15 |
 
-The cross term is ~2% of ||L_c²|| at N=3 and N=4. Not exact, but small.
+The cross term is ~2% of ||L_c²|| at N=3 and N=4, on the chain at γ = 0.05, J = 1. Not exact, but small.
 
 #### Why N=2 is exact and N≥3 is not
 
@@ -613,10 +612,11 @@ The w_XY sum distribution at each N:
 | 3 | {2, 4} | **0/192 (0%)** | 192/192 |
 | 4 | {2, 4, 6} | 576/1152 (50%) | 576/1152 |
 
-At N=3, EVERY L_H entry violates the sum condition. Yet the cross
-term is only 1.83% of ||L_c²||. This is because the violations from
-sum=2 and sum=4 partially cancel (opposite signs of the correction
-factor w_a + w_b - N).
+At N=3, EVERY L_H entry violates the sum condition, each by exactly one
+(sum 2 or 4 against 3). Nothing cancels: every entry of the cross term is
+±2γ times the entry of L_H, so its norm is 2γ·||L_H||. That is small
+beside ||L_c²|| because γ is small beside J: 1.83% at γ = 0.05, J = 1,
+and 18.3% at γ = 0.5.
 
 #### The relative orthogonality is γ-independent
 
@@ -633,8 +633,9 @@ constant across all γ values at N=3:
 
 Exact constant: 1/√48 = 1/(4√3) ≈ 0.14434. This is a **geometric**
 property of the Heisenberg Hamiltonian's w_XY transition structure,
-not a physical parameter. It depends on the graph topology and coupling
-type, not on γ.
+not a physical parameter. With one rate on every site it is the same at
+every γ, every coupling strength and on every graph
+([the cross-term formula](CROSS_TERM_FORMULA.md)).
 
 #### The mirror position
 
@@ -662,12 +663,12 @@ The cross term {L_H, L_Dc} decomposes by w_XY sector pairs:
 
 | w_a → w_b | \|\|block\|\| | Correction factor |
 |-----------|----------|-------------------|
-| 0 → 2 | 0.80 | +γ (sum=2 < N=3) |
-| 1 → 1 | 1.60 | +γ (sum=2 < N=3) |
-| 1 → 3 | 0.80 | -γ (sum=4 > N=3) |
-| 2 → 0 | 0.80 | +γ (sum=2 < N=3) |
-| 2 → 2 | 1.60 | -γ (sum=4 > N=3) |
-| 3 → 1 | 0.80 | -γ (sum=4 > N=3) |
+| 0 → 2 | 0.80 | +2γ (sum=2 < N=3) |
+| 1 → 1 | 1.60 | +2γ (sum=2 < N=3) |
+| 1 → 3 | 0.80 | -2γ (sum=4 > N=3) |
+| 2 → 0 | 0.80 | +2γ (sum=2 < N=3) |
+| 2 → 2 | 1.60 | -2γ (sum=4 > N=3) |
+| 3 → 1 | 0.80 | -2γ (sum=4 > N=3) |
 
 The correction factor is -2γ·(w_a + w_b - N): positive when the sum
 is below N (the Hamiltonian connects modes that are both "too close"
@@ -676,12 +677,10 @@ forward). The sum=N terms contribute zero, but there are none at N=3.
 
 #### What N=2 has that N=3 does not
 
-N=2 is the **only** system size where:
-
-1. The mirror falls exactly on modes (w_XY = N/2 is integer with N=2)
-2. ALL L_H transitions satisfy w_XY(a) + w_XY(b) = N
-3. The Pythagorean decomposition is exact
-4. Oscillation and cooling are perfectly orthogonal
+N=2 is the **only** system size where ALL L_H transitions satisfy
+w_XY(a) + w_XY(b) = N, so that under equal light oscillation and cooling
+anticommute and the Pythagorean decomposition is exact. (Modes on the
+mirror, w_XY = N/2, exist at every even N.)
 
 This is because at N=2, a single Heisenberg bond spans the entire
 system. Every L_H transition involves both sites. No site is a
@@ -689,29 +688,27 @@ spectator. The bond IS the system.
 
 At N≥3, bonds are local. Each bond changes 2 of N sites. The other
 N-2 sites contribute their w_XY to the sum, breaking the constraint.
-The Pythagorean decomposition survives to ~98% accuracy, but the
-perfect right angle between oscillation and cooling is a unique
-property of the primordial bond.
+At γ = 0.05, J = 1 the two squares still give L_c² to about 2%; under equal
+light the two anticommute exactly at N=2 alone.
 
 #### Physical reading
 
 The Urqubit (N=2, single bond) is special:
 
-- Perfect orthogonality of oscillation and cooling
-- Mirror exactly on modes (8 of 16 at the boundary)
+- Oscillation and cooling anticommute
+- Half of the Pauli strings stand at the average rate (8 of 16)
 - Pythagorean decomposition exact
 - L_c² decomposes cleanly into an oscillation part and a cooling part, with no cross term (uniform γ)
 
 At N=3 (the first composite system):
 
-- Orthogonality broken: bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| at γ = 0.05, drifting with γ
-- Mirror between modes (no mode at the boundary)
+- They no longer anticommute: ||{L_H, L_Dc}|| is 1/√48 ≈ 14% of ||L_H||·||L_Dc|| at N = 3, γ-independent; 1.8% of ||L_c²|| on the chain at γ = 0.05, J = 1, drifting with γ
 - The two parts begin to interfere in the square of the time evolution
-- Cooling is nowhere zero; every mode feels the dissipator
+- No Pauli string stands at the average rate: the centered cooling is nowhere zero
 
 The transition from N=2 to N=3 is the transition from the primordial
-bond (where oscillation and cooling are orthogonal) to the
-first composite system (where they begin to mix). The ~2% cross term
+bond (where oscillation and cooling anticommute) to the
+first composite system (where they begin to mix). The cross term
 is the first interference between oscillation and irreversibility.
 
 ### Orthogonality lost at N > 2, and the arrow-of-time reading
@@ -741,17 +738,19 @@ The chain of results, each computed or proven:
    centred eigenvalue μ has μ² real, so μ is purely real or purely
    imaginary: each mode relaxes without oscillating, or oscillates while
    decaying at exactly the centre rate Σγ (Step 10b: 0 of 16 modes do
-   both). The converse does not hold: under site-dependent γ the cross
-   term returns at N = 2, and no mixed mode appears there either. Reversing the
+   both). The converse does not hold: with two unequal rates the cross
+   term is back at N = 2, and as long as |γ₁ − γ₂| ≤ 2|J| no mixed mode
+   appears there either. Reversing the
    oscillation, L_H → −L_H, turns L_c into L_c† (for a real H, the
    transpose mirror D of F118) and leaves L_c² unchanged.
 
 4. **At N≥3: {L_H, L_D + Σγ} ≠ 0.** The cross term bends the right
    angle by 1/√48 of its two legs at N = 3, γ-independent, geometric
-   (as a share of ||L_c²|| it is 1.8% at γ = 0.05 and drifts with γ). (Computed, Step 10.)
+   (as a share of ||L_c²|| it is 1.8% on the chain at γ = 0.05, J = 1, and drifts with γ). (Computed, Step 10.)
    The cross term is the anti-Hermitian part of L_c²: reversing the
    oscillation changes L_c² by exactly −2{L_H, L_D + Σγ}, and modes appear
-   that oscillate and decay at once (40 of 64 at N = 3, Step 10b).
+   that oscillate at a rate other than the average (40 of 64 at N = 3,
+   Step 10b).
 
 5. **From N≥3 back to N=2: not by reduction.** Tracing out a qubit from
    an N=3 system destroys the Urqubit structure: the marginal over a
@@ -777,22 +776,23 @@ its scope and §3).
 
 Uniform γ = 0.05, J = 1:
 
-| N | {L_H, L_Dc} | L_c² | modes that oscillate and decay at once | ‖[L_H, L_Dc]‖ |
+| N | {L_H, L_Dc} | L_c² | modes that oscillate at a rate other than the average | ‖[L_H, L_Dc]‖ |
 |---|-------------|------|-----------------------------------------|---------------|
 | 2 | = 0 (exact) | Hermitian | 0 of 16 | 1.13 |
-| 3 | ≠ 0 (2%) | anti-Hermitian part {L_H, L_Dc} | 40 of 64 | 3.20 |
+| 3 | ≠ 0 (1.8% of L_c²) | anti-Hermitian part {L_H, L_Dc} | 40 of 64 | 3.20 |
 
 ### What to compute next
 
 1. **Topology dependence:** ~~The cross term 1/√48 at N=3 is specific
    to the chain topology.~~ **Closed.** Topology-universal with proven
-   formula: R(N) = √((N-2)/(N × 4^(N-1))). Confirmed at N=2-6, all
-   topologies. See [the cross-term topology](CROSS_TERM_TOPOLOGY.md) and
+   formula: R(N) = √((N-2)/(N × 4^(N-1))). Confirmed on the chain at N=2-6,
+   on four topologies at N=3 and 4 and on the complete graph at N=5. See [the cross-term topology](CROSS_TERM_TOPOLOGY.md) and
    [the cross-term formula](CROSS_TERM_FORMULA.md) (proof + confirmation).
 
-2. **N=3 algebra structure:** Does M_{2|2}(C) generalize? The even
-   subalgebra at N=3 has dim 32. Its decomposition into simple factors
-   and the Clifford structure may be richer.
+2. **N=3 algebra structure:** ~~Does M_{2|2}(C) generalize?~~
+   **Closed.** At every N the even part is what commutes with X^⊗N, and
+   X^⊗N has each of its two signs 2^(N−1) times: two factors
+   M_{2^(N−1)}(C), at N = 3 two of dimension 16.
 
 3. **TFD at β = 1/Σγ:** Construct the thermofield double for the
    thermal state at T = Σγ. Compare the TFD Hamiltonian with L_c.
@@ -812,17 +812,19 @@ Uniform γ = 0.05, J = 1:
 
 ## Postscript: w_M = 3/4 at the N=3 chain (April 15, 2026)
 
-**Scope:** topology-specific observation, N=3 linear chain only. Not a universal claim.
+The Inside-Outside probes (April 15) noted that the middle site M of an N=3 linear chain, with light on one end, has the Pauli weight w_M = P(not I) = 0.75 across J/γ sweeps, while w_S and w_B vary. The slowest level of that chain holds twelve modes, and which of them a solver returns first is its own choice, so [the script](../../simulations/mirror/w_M_pauli_breakdown.py) reads the whole level.
 
-The Inside-Outside probes (April 15) noted that the middle site M of an N=3 linear chain has constant Pauli weight w_M = 0.7500 across J/gamma sweeps, while w_S and w_B vary. The constant breaks at N=3 ring (cyclic Z3 symmetry, no distinguished site) and N=4 chain (no site invariant under the boundary reflection).
+At every site of a whole level w = (1 + p)/2, with p the share of X and Y there: Z on every site, multiplied on, stays in the level and exchanges I with Z and X with Y. In weak light the slowest level belongs to the chain's longest wave and to its partner at the other edge of the band, and p is the density of that wave, |ψ_1|² = 1/4, 1/2, 1/4. The 3/4 is the half of the longest wave that stands on the middle seat, and the ends have 5/8.
 
-Direct computation of the marginal Pauli distribution at each site (script: [`simulations/mirror/w_M_pauli_breakdown.py`](../../simulations/mirror/w_M_pauli_breakdown.py)) shows the mechanism: at site M, averaged over the four slowest mirror-sector modes, P(I) = P(X) = P(Y) = P(Z) = 0.2500 to machine precision. The marginal distribution at M is uniform; w_M = P(non-I) = 3/4 is then the trivial consequence.
+| Light on the last site, H = (J/2)·Σ(XX + YY) | w at every site |
+|---|---|
+| N = 3, γ/J → 0 | 0.6250, 0.7500, 0.6250 |
+| N = 4, γ/J → 0 | 0.5691, 0.6809, 0.6809, 0.5691 |
+| N = 5, γ/J → 0 | 0.5417, 0.6250, 0.6667, 0.6250, 0.5417 |
+| N = 3, γ/J = 0.1 | 0.6269, 0.7488, 0.6244 |
+| N = 3, γ/J = 1 | 0.7331, 0.7098, 0.5570 |
 
-At the boundary sites S and B the distribution is biased (weight ~0.625 on the immune Pauli {I, Z}, ~0.375 on the decaying {X, Y}, with the asymmetry between S and B set by the gamma placement). With gamma on B: S and B are slightly asymmetric. With gamma on S: perfectly symmetric (both 0.625 / 0.375). With gamma on M: S and B are heavily biased toward the decaying sector (weight 0.81 on {X, Y}), again perfectly symmetric.
-
-**Plausible mechanism (not proven).** The N=3 chain has S↔B reflection symmetry of the bare Hamiltonian. Gamma placement breaks this symmetry per individual mode. The four slowest modes form two mirror-conjugate pairs, and averaging over the pair restores the symmetry statistically. M is the unique site invariant under the reflection, so its marginal distribution can converge to the maximum-entropy uniform form. S and B are exchanged by the reflection, so their distributions are required to be mirror images of each other but inherit the gamma-induced bias.
-
-The 0.75 is therefore not a deep invariant of the framework. It is the marginal value of a uniform distribution at the one fixed point of a topological symmetry that exists only for the N=3 chain.
+In weak light the distance to the first three rows grows like (γ/J)². Light on the first site instead of the last exchanges the two ends.
 
 ---
 
@@ -831,9 +833,9 @@ right angle. In the square of the motion you could separate them, and
 run the oscillation backwards without the square noticing.*
 
 *At N=3 the bond is local. Two of three qubits participate; one watches.
-The watcher bends the right angle by 2%. Oscillation and cooling bleed
+The watcher bends the right angle. Oscillation and cooling bleed
 into each other, and in the square they no longer come apart: some
-modes now oscillate and fade at once.*
+modes now oscillate and fade at a pace of their own.*
 
 *At N >> 2 every bond is local. Every bond has N-2 watchers. The cross
 term accumulates. The reversible and the irreversible are woven together

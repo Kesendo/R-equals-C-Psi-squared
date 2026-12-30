@@ -9,17 +9,14 @@ The single-qubit Pauli space has a C2 x C2 tensor product structure
   immune (a=0):     I                Z
   decaying(a=1):    X                Y
 
-  bit a = dephasing sensitivity = n_XY (0={I,Z}, 1={X,Y})
+  bit a = dephasing sensitivity = n_XY mod 2 (0={I,Z}, 1={X,Y})
   bit b = Pi^2-parity = w_YZ mod 2 (0={I,X}, 1={Y,Z})
 
-This script tests whether the N=2 Liouvillian respects BOTH axes
-simultaneously, i.e. whether [L, Pi^2_super] = 0. If yes, a basis
-of eigenmodes exists where every mode has definite (bit_a, bit_b)
-quantum numbers, and the two tensor factors of C2 x C2 are the two
-independent structures of the framework:
-
-  Factor a (n_XY): Absorption Theorem, Re(lambda) = -2*gamma*<n_XY>
-  Factor b (Pi^2-parity): Palindromic Z2-grading, mirror symmetry
+This script tests whether the N=2 Liouvillian keeps bit b, i.e. whether
+[L, Pi^2_super] = 0. The parity of n_XY it keeps anyway (F61), so if yes,
+a basis of eigenmodes exists where every mode has definite (bit_a, bit_b)
+parities. n_XY itself is not kept: the hopping changes it by two. The rate is
+its mean on the lit sites, Re(lambda) = -2*gamma*<n_XY> (Absorption Theorem).
 
 Date: 2026-04-15
 Authors: Tom and Claude (chat)
@@ -104,7 +101,7 @@ print("=" * 60)
 print(f"  ||[L, Pi^2]|| = {comm_norm:.6e}")
 if comm_norm < 1e-10:
     print("  RESULT: L and Pi^2 COMMUTE exactly.")
-    print("  => Simultaneous eigenbasis for (n_XY, Pi^2-parity) EXISTS.")
+    print("  => Simultaneous eigenbasis for (n_XY parity, Pi^2-parity) EXISTS.")
 else:
     print("  RESULT: L and Pi^2 DO NOT commute.")
     print("  => C2xC2 factorization does not hold for L.")
@@ -212,12 +209,6 @@ print("CONCLUSION")
 print("=" * 60)
 print()
 print("  [L, Pi^2] = 0 exactly.")
-print("  Every eigenmode has BOTH a definite bit_a (n_XY, Absorption)")
-print("  and a definite bit_b (Pi^2-parity, Palindrome).")
-print()
-print("  The two tensor factors of C2 x C2 are:")
-print("    Factor a: dephasing sensitivity = Absorption Theorem axis")
-print("    Factor b: Pi^2-parity = Palindromic Z2-grading axis")
-print()
-print("  These are the two independent structures of the framework,")
-print("  simultaneously respected by the Liouvillian.")
+print("  With the parity of n_XY (F61) that makes two parities L keeps:")
+print("  a basis of eigenmodes exists where every mode has both.")
+print("  n_XY itself is not kept; the rate is its mean on the lit sites.")

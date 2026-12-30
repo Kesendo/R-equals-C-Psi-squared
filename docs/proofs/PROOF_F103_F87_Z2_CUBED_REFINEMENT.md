@@ -748,7 +748,8 @@ y-parity-homogeneous pairing a further constant), this is exactly the `WindowedO
 count on such chains: 2^{2k-3}·(4^{k-1} − 3·2^{k-1} + 2)/3 reproduces 448, 8960, 158720 at k = 4, 5, 6 bit-exact. So the
 hard pairs can now be COUNTED in closed form instead of enumerated. The size-3 (triangle) sub-class also
 closes, 5·2^{k-1} − (3k² + k)/2 − 3 on chains of N ≥ 2k − 2 sites (a triangle says p₁(1 + x^d) = p₂ up to a
-shift, which no longer chain changes; read at k = 3 … 7); the middle classes (d = 5, 7, …) do not, they
+shift, which no longer chain changes; derived at every k in
+[the obstruction distribution](../../experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md), read at k = 3 … 7); the middle classes (d = 5, 7, …) do not, they
 stay genuinely window-dependent (more windows give more multipliers, so weight migrates to lower d).
 
 **The home.** Reading the masks as GF(2)[x] polynomials puts the obstruction in coding theory: it is the
@@ -820,7 +821,8 @@ where B(k) is the d = 0 (coprime-apart-from-(1+x)) count, itself closed (from th
 B(k) = 4B(k−1) + 2(k−2), B(3) = 2), and from k = 4 on the deepest layer d = k − 3 holds 2^{k-3} pairs. Summing,
 B(k) + Σ_{d≥1} 2^{d-1}B(k − d) = (4^{k-1} − 3·2^{k-1} + 2)/3 = A203241, the §7.8 total. So the
 shared non-(1 + x) factor degree sets both the obstruction-size cap (2k − 3 − 2d) and the population of
-each layer in closed form. Verified k = 3 … 8
+each layer in closed form. The layer count is derived at every k in
+[the obstruction distribution](../../experiments/mirror/F115_OBSTRUCTION_DISTRIBUTION.md) and verified at k = 3 … 8
 ([`f87_dlayer_count.py`](../../simulations/mirror/f87_dlayer_count.py)).
 
 ### 7.10 What of the factorization reaches the spectrum (2026-06-05)

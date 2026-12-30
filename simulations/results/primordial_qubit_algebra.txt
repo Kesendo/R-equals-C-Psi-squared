@@ -142,7 +142,7 @@ Multiplication table of P-sector (normalized basis):
 Centered eigenvalue classification:
   Forward  (Re < 0, fast decay):   3 modes (w_XY = 2)
   Backward (Re > 0, slow decay):   3 modes (w_XY = 0)
-  Boundary (Re = 0, average rate):  10 modes (w_XY = 1)
+  Boundary (Re = 0, average rate):  10 modes (w_XY 0 to 2)
 
 Centered eigenvalues:
   [B] lambda_c =  +0.100000  +0.000000i
@@ -176,12 +176,11 @@ Interpretation:
   L_H does NOT couple forward<->backward modes.
   All F and B modes are eigenstates of L_H (eigenvalue 0):
   they commute with H. L_H acts entirely within the boundary sector.
-  -> The forward/backward split is determined by the dissipator alone.
-  -> At N=2 the Hamiltonian is 'invisible' to the F/B partition.
+  -> Their rates are the dissipator's alone.
+  -> Without H four strings stand on each side; H takes ZI-IZ and XY-YX to the average rate.
   (L_D+Sg*I) also does not couple F<->B: it is diagonal on these modes,
   giving +Sg for backward (w=0) and -Sg for forward (w=2).
-  The boundary modes (w_XY=1) carry all the Hamiltonian dynamics.
-  -> The palindromic F/B pairing is a purely dissipative effect at N=2.
+  The boundary modes carry all the Hamiltonian dynamics.
 
 --- Step 6: Hamiltonian vs Dissipator under Pi ---
 
@@ -255,13 +254,13 @@ Numerical check: Pi matrix has imaginary entries
   -> Pi and J act differently on complex Pauli expansions
 
 Key insight: J is INDEPENDENT of the reference state rho.
-  For any faithful state on M_d(C):
-    J maps A to A^dag (adjoint)
+  For any faithful state on M_d(C), with |A> written as the matrix A rho^(1/2):
+    J maps X to X^dag (adjoint)
   This holds for rho = I/d, thermal states, and any other rho > 0.
-  The modular OPERATOR Delta depends on rho; J does not.
+  The modular OPERATOR Delta depends on rho; J, so written, does not.
   (Standard result for type I factors)
 
-Therefore: Pi has no relation to J for ANY faithful state.
+Therefore: Pi is not J, nor a unitary times J, for ANY faithful state.
 
 --- Step 8: Modular Hamiltonian for thermal state ---
 
@@ -376,23 +375,24 @@ CONFIRMED:
 REFUTED:
   - V_{+1} is NOT a subalgebra (Z4 too fine, leaks to V_{-1})
   - Pi != J (linear vs anti-linear, impossibility proof)
-  - Pythagorean NOT exact at N>=3 (cross term ~2%)
+  - Pythagorean NOT exact at N>=3 (bend 1/sqrt(48) = 14% of the two legs at N=3)
 
 THE URQUBIT RESULT:
-  N=2 is the only system size where:
+  N=2 is the only system size where all four hold:
   1. The mirror falls on modes (w_XY = N/2 is integer)
   2. All L_H transitions satisfy w_XY(a) + w_XY(b) = N
   3. Oscillation and cooling are exactly orthogonal
   4. L_c^2 = L_H^2 + (L_D+Sg)^2 (exact Pythagorean)
   At N=3: the mirror falls between modes, the sum constraint
-  is impossible (w_XY sums always even, N odd), and the cross
-  term is ~2% of ||L_c^2||, gamma-independent (geometric).
+  is impossible (w_XY sums always even, N odd). The cross term is
+  1/sqrt(48) = 14% of its two legs at every gamma; its share of
+  ||L_c^2|| is 1.8% at this gamma and drifts with it.
 
 CONCLUSION:
-The palindrome forces: super-algebra M_{2|2}(C),
-block-off-diagonal L_c, and [Pi, L_c^2] = 0 at all N.
+Pi^2 gives the super-algebra M_{2|2}(C). The palindrome forces
+block-off-diagonal L_c and [Pi, L_c^2] = 0 at all N.
 The Pythagorean theorem L_c^2 = L_H^2 + (L_D+Sg)^2 is
 exact ONLY at N=2. This is because the single Heisenberg
 bond spans the entire system: no qubit is a spectator.
 At N>=3, bonds are local, and the orthogonality of
-oscillation and cooling breaks by ~2%.
+oscillation and cooling breaks.

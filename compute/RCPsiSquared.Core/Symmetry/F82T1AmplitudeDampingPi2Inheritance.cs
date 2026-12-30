@@ -47,7 +47,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         T1 dissipator. Verified at γ_T1=0.1, N=3: violation = 0.6928 for
 ///         truly XX+YY, soft XY+YX, hard XX+XY, and YZ+ZY (Π²-even non-truly).</item>
 ///   <item><b>Linear in γ_T1</b> (uniform). Direct inversion gives the
-///         hardware T1-rate readout: <c>γ_T1 = f81_violation / (√N · 2^(N−1))</c>.</item>
+///         hardware T1-rate readout: <c>γ_T1 = f81_violation / (√N · 2^(N−1))</c>.
+///         With heating σ⁺ beside σ⁻ the same quotient is the net rate (F84).</item>
 /// </list>
 ///
 /// <para>Mechanism (T1 dissipator structure): single-site T1 acts on Pauli
@@ -155,7 +156,8 @@ public sealed class F82T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
         Math.Abs(T1DissipatorNormUniform(0.0, N)) < 1e-15;
 
     /// <summary>Inverse: recover RMS γ_T1 from a measured/fitted F81 violation.
-    /// Hardware T1-rate readout primitive. Returns
+    /// Hardware T1-rate readout primitive when σ⁻ is the only jump beside Pauli words; with heating
+    /// σ⁺ it returns the RMS net rate (F84). Returns
     /// <c>γ_T1 = f81_violation / (√N · 2^(N−1))</c>.</summary>
     public double EstimateT1FromViolation(double f81Violation, int N)
     {
@@ -193,7 +195,7 @@ public sealed class F82T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
 
     public override string Summary =>
         $"‖D_{{T1,odd}}‖ = γ_T1·√N·2^(N-1); 2 coefficient = a_0; 2^(N-1) = a_{{2-N}}; F81 mother claim at γ_T1=0; " +
-        $"hardware T1-rate readout: γ_T1 = violation / (√N · 2^(N-1)) ({Tier.Label()})";
+        $"hardware T1-rate readout without heating: γ_T1 = violation / (√N · 2^(N-1)) ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -207,7 +209,7 @@ public sealed class F82T1AmplitudeDampingPi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("F81 ↔ F82 mother-corollary chain",
                 summary: "F81 (Π·M·Π⁻¹ = M − 2·L_{H_odd}) is F82 at γ_T1=0; F82 adds the second −2·D_{T1,odd} term; pattern parallel to F77 → F75 (today wired)");
             yield return new InspectableNode("Three diagnostic properties",
-                summary: "γ_z-independent (Master Lemma); H-independent (only T1 enters violation); linear in γ_T1 → hardware readout primitive γ_T1 = violation / (√N · 2^(N-1))");
+                summary: "γ_z-independent (Master Lemma); H-independent (only T1 enters violation); linear in γ_T1 → hardware readout primitive γ_T1 = violation / (√N · 2^(N-1)), the net rate once σ⁺ heats too");
             yield return new InspectableNode("Mechanism (T1 dissipator structure)",
                 summary: "T1 single-site: I→+γZ, X→−γ/2X, Y→−γ/2Y, Z→−γZ. Π² flips Y,Z signs. Only (Z, I) entry survives Π²-anti-symmetric extraction, at +γ for the framework's σ⁻ = [[0,1],[0,0]] (|1⟩→|0⟩); 4^(N-1) such entries per site × N sites, summed orthogonally");
             // Verified table from F82

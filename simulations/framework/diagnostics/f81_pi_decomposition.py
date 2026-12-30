@@ -71,7 +71,8 @@ def pi_decompose_M(chain, terms, gamma_z=None, gamma_t1=None, gamma_pump=None, s
 
     For equal rates γ_↓ = γ_↑: violation = 0
     even though both channels are active. The F81 violation isolates the
-    net cooling rate, equivalent to the vacuum-fluctuation contribution.
+    net cooling rate; for one photon bath setting both rates that is the
+    vacuum contribution.
 
     Args:
         terms: Pauli letter tuples of body count 2 ≤ k ≤ N, mixed counts allowed;

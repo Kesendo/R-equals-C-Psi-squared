@@ -65,7 +65,7 @@ to the actual question were proposed: (1) pure algebra of Z₂-graded operators,
 (2) GNS/Tomita-Takesaki modular theory, (3) thermofield double construction.
 By April 15, 2026, all three were resolved: Approach 1 partially confirmed
 (M_{2|2}(C) super-algebra is forced, AND [L, Π²] = 0 proven analytically for all N
-so the C²⊗C² factors are simultaneous good quantum numbers everywhere);
+so the parity of w_YZ is a good quantum number everywhere, beside that of n_XY);
 Approach 2 falsified (Π is linear, J is anti-linear); Approach 3 blocked
 (QDB violation maximal, L_c cannot be a modular Hamiltonian by metric change).
 The hypothesis is structurally confirmed and mechanistically open: the
@@ -345,7 +345,7 @@ temperature?
 | Pi related to Tomita-Takesaki modular conjugation | **Falsified** (Pi linear, J anti-linear; [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 3) |
 | Z2-grading forces doubling of ambient algebra | **Confirmed in two senses** (April 15, 2026): (1) M_{2\|2}(C) super-algebra is real and forced ([Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 2); (2) [L, Pi^2] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), L respects the Z2-grading on its eigenmodes (Section 9) |
 | L_c as modular Hamiltonian (TFD construction) | **Blocked** (QDB violation = 1.0, maximal; L_c = antisym + sym, no metric reconciles; [`primordial_qubit_kms_test.py`](../simulations/mirror/primordial_qubit_kms_test.py)) |
-| {L_H, L_D+Σγ} = 0 (oscillation ⊥ cooling) | **Confirmed at N=2**, fails at N≥3 (~2%); [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 4 |
+| {L_H, L_D+Σγ} = 0 (oscillation ⊥ cooling) | **Confirmed at N=2**, fails at N≥3 (bend 1/√48 ≈ 14% of the two legs at N = 3); [Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md) Phase 4 |
 | Time reversal at N > 2 | **Not established**: what is proven is lost orthogonality; whether the flow separates is the commutator, nonzero at N=2 too, and the arrow-of-time reading is Tier 3 ([Time Irreversibility Exclusion](../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md)) |
 
 ---
@@ -357,8 +357,8 @@ Approach 1 (algebra) has been computed (April 1, 2026; extended April 15, 2026).
 - The even subalgebra ≅ M₂(C) ⊕ M₂(C), Clifford algebra Cl(2,0)
 - V_{+1} is NOT a subalgebra (Z₄ too fine)
 - {L_H, L_D + Σγ} = 0 at N=2 (Pythagorean theorem, exact)
-- Breaks at N≥3 (bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| at γ = 0.05, drifting with γ)
-- **April 15, 2026:** [L, Π²] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), verified numerically at N=2-5. The C²⊗C² factors (bit a = n_XY, bit b = w_YZ-parity) are simultaneous good quantum numbers of every Liouvillian eigenmode at all N. See Section 9.
+- Breaks at N≥3 (bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| on the chain at γ = 0.05, J = 1, drifting with γ)
+- **April 15, 2026:** [L, Π²] = 0 **proven analytically for all N** ([the bit-b parity symmetry proof](../docs/proofs/PROOF_BIT_B_PARITY_SYMMETRY.md)), verified numerically at N=2-5. The Liouvillian keeps two parities at all N, that of n_XY ([the parity selection rule](../docs/proofs/PROOF_PARITY_SELECTION_RULE.md)) and that of w_YZ; n_XY itself it does not keep. See Section 9.
 
 Approach 2 (GNS/Tomita-Takesaki) is **ruled out**: Π is linear,
 J is anti-linear, no unitary connects them (impossibility proof).
@@ -416,10 +416,10 @@ Script: [`simulations/mirror/primordial_bit_a_bit_b.py`](../simulations/mirror/p
 
 The C2xC2 tensor product structure of the Pauli space (Section 4.1) has two independent bits per site: bit a (dephasing sensitivity, n_XY) and bit b (Pi^2-parity, w_YZ mod 2). These correspond to two structures that have been studied separately in the framework:
 
-- **Factor a:** the Absorption Theorem axis. Re(lambda) = -2*gamma*<n_XY>. Determines eigenvalue classes (how fast a mode decays).
+- **Factor a:** the Absorption Theorem axis. Re(lambda) = -2*gamma*<n_XY>, the mean over the strings of the mode, counted on the lit sites.
 - **Factor b:** the palindromic Z2-grading axis. Pi^2 = (-1)^{w_YZ}. Determines the M_{2|2}(C) super-algebra sectors (which frequency sector a mode occupies).
 
-Test: ||[L, Pi^2_super]|| = 0.000000e+00 (exact commutation). The Liouvillian respects both quantum numbers simultaneously. Every eigenmode has a definite (bit_a, bit_b) pair. The 3+10+3 degeneracy pattern decomposes cleanly by sector:
+Test: ||[L, Pi^2_super]|| = 0.000000e+00 (exact commutation). The parity of n_XY is kept as well, so a basis of eigenmodes exists in which every mode has both parities. The 3+10+3 degeneracy pattern, which stands while gamma ≤ J (the script has J = 1, gamma = 0.1), decomposes by the second one:
 
 | Class | bit_b=even | bit_b=odd | total |
 |---|---|---|---|
@@ -429,7 +429,7 @@ Test: ||[L, Pi^2_super]|| = 0.000000e+00 (exact commutation). The Liouvillian re
 
 The fastest oscillation frequency (Im approx +-2.0) lives exclusively in the odd sector. The even sector contains only Im approx +-1.0.
 
-The two tensor factors of C2xC2 are not just an algebraic curiosity from Section 4. They are the two independent axes of the Liouvillian's eigenmode structure: one axis (bit a, Absorption Theorem) determines how fast a mode decays, the other (bit b, palindromic parity) determines which frequency sector it occupies. Both are simultaneously well-defined quantum numbers of every eigenmode.
+The two tensor factors of C2xC2 are not just an algebraic curiosity from Section 4: each gives the Liouvillian a parity it keeps, and the two are independent. The parity of n_XY does not set the rate. The hopping changes n_XY by two, and the rate is the mean number of X and Y on the lit sites: here the conserved modes and the correlation modes, the slowest and the fastest, all have n_XY even, and the eight modes with n_XY odd lie at Re=-gamma.
 
 ### N-scaling: [L, Pi^2] = 0 is universal (April 15, 2026)
 

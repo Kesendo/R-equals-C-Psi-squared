@@ -304,7 +304,7 @@ public static class Formulas
     }
 
     // F49 (T1, proven): cross-term ratio R(N) = sqrt((N-2)/(N 4^{N-1})). N=2: 0 (exact Pythagorean);
-    // N=3: 1/sqrt48; N=4: 1/sqrt128. gamma/J/topology-independent, depends only on N.
+    // N=3: 1/sqrt48; N=4: 1/sqrt128. One rate on every site and shadow-balanced bonds: then it depends on N alone, not on gamma, J or the graph.
     public static double F49_CrossTerm(int n)
     {
         if (n < 2) throw new ArgumentOutOfRangeException(nameof(n));

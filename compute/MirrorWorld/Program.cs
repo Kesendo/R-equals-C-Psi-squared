@@ -1432,7 +1432,7 @@ if (args.Length > 0 && args[0] == "router")
 
     Console.WriteLine("the golden ceiling router (F116, adopted 2026-07-04)");
     Console.WriteLine("  source docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md sections 1-3 + 8; the ceiling cases");
-    Console.WriteLine("  XZX+XZY+YZX (and the X<->Y sibling) are soft, and LOCALLY so: W = (x)_l q_{l mod 4},");
+    Console.WriteLine("  XZX+XZY+YZX (and the X<->Y sibling) are soft on the open chain, and LOCALLY so: W = (x)_l q_{l mod 4},");
     Console.WriteLine($"  frame [a,a,b,b] with a = phi X + Y, b = X - phi Y on the golden locus; q^2 = -(2+phi) I = {-(2 + phi):0.000} I.");
     Console.WriteLine();
     Console.WriteLine("  the window lemma ({Q_k, S} = 0 at all four offsets, the 64-dim window space):");

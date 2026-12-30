@@ -17,7 +17,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// regardless of the hard/soft verdict or obstruction size. The bit_a (1+x)-valuation
 /// (<see cref="WindowedHardnessClaim"/> / <see cref="WindowedObstructionScan.IsHardPair"/>) carries
 /// the whole verdict on chains of N ≥ 2k − 2 sites. So F81/F83 (bit_b, continuous) and F87/F115 (bit_a,
-/// discrete, combinatorial) are orthogonal cube coordinates and F115 is the strictly finer probe;
+/// discrete, combinatorial) are orthogonal cube coordinates and inside this cell F115 is the finer probe;
 /// the link is structural (one M, one shared bit_b=1 gate), not quantitative.
 ///
 /// <para>Cross-axis connector, so <see cref="Z2Axis"/> = <see cref="Symmetry.Z2Axis.Klein2"/>; it is
@@ -67,7 +67,7 @@ public sealed class AntiFractionObstructionOrthogonalityClaim : Claim, IZ2AxisCl
         get
         {
             yield return new InspectableNode("orthogonality",
-                summary: "bit_b anti-fraction (F83) vs bit_a (1+x)-valuation (F115); shared gate bit_b=1; F115 is the finer probe");
+                summary: "bit_b anti-fraction (F83) vs bit_a (1+x)-valuation (F115); shared gate bit_b=1; inside the cell F115 is the finer probe");
             foreach (var c in Cases)
                 yield return new InspectableNode(c.Name,
                     summary: $"{c.Detail}; expected {c.Expected}, got {c.Actual}, " + (c.Passes ? "PASS" : "FAIL"));

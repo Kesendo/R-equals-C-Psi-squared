@@ -76,7 +76,7 @@ attractor, a physical interval, or a trajectory law.
 7. [Time Irreversibility Exclusion](TIME_IRREVERSIBILITY_EXCLUSION.md) -
    Oscillation and cooling anticommute ({L_H, L_D+Σγ} = 0, no cross
    term in L_c²) exactly at N=2 under uniform γ (single bond = entire
-   system), and not at N > 2 (cross term: bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| at γ = 0.05, drifting with γ).
+   system), and not at N > 2 (cross term: bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| on the chain at γ = 0.05, J = 1, drifting with γ).
    With Heisenberg bonds, reduction to N=2 destroys the palindrome. Whether the flow separates is
    the commutator [L_H, L_D+Σγ], nonzero at N=2 too; reading the cross
    term as an arrow of time is Tier 3.
@@ -158,7 +158,7 @@ synthesized.
 | Origins of the noise inside the system ruled out | 0; none of the five candidates walked determines an origin | [Incompleteness](INCOMPLETENESS_PROOF.md) |
 | Outside that meets a site k times, each time with some loss, and keeps the dephasing rule exactly, whatever is done to the site in between | d·r ≥ 2^k, d its dimensions, r the rank of its first state: at least k/2 qubits, k if they start in one pure state | [The Outside, Written Down](PROOF_OUTSIDE_WRITTEN_DOWN.md) |
 | {L_H, L_D+Σγ} = 0 at N=2 | exact (24/24 entries) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
-| Cross term at N=3 | 1/√48 ≈ 14% of its two legs, γ-independent (1.8% of ‖L_c²‖ at γ = 0.05) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
+| Cross term at N=3 | 1/√48 ≈ 14% of its two legs, γ-independent (1.8% of ‖L_c²‖ on the chain at γ = 0.05, J = 1) | [Time Irreversibility](TIME_IRREVERSIBILITY_EXCLUSION.md) |
 | Weight-1 degeneracy d_real(1) | = 2N on every connected graph with equal Heisenberg bonds, except the triangle (8) and finitely many γ/J | [Weight-1 Degeneracy](PROOF_WEIGHT1_DEGENERACY.md), [Nothing Else Commutes](PROOF_WEIGHT1_UPPER_BOUND.md) |
 | Lens vector has the magnitudes of a mode of M | proven in three limits: J → ∞ (one slowest mode, one largest weight), one non-cutting site's rate → ∞, a bright end on a dark path | [Lens Follows M](PROOF_LENS_FOLLOWS_M.md) |
 | Direct-sum sector dimension | 2^(2N−1) each (equal halves) | [Direct-Sum](DIRECT_SUM_DECOMPOSITION.md) |

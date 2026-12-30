@@ -28,8 +28,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// dephasing channel is unital); evolution-blind (the slope does not contain the
 /// generator's Hamiltonian at all, only the measured polynomial A = H_p^j enters); and
 /// detailed-balance closure (Δγ ≡ 0 implies slope ≡ 0, the channel is powered exactly by
-/// <see cref="F84ThermalAmplitudeDampingPi2Inheritance"/>'s temperature-independent vacuum
-/// component).</para>
+/// <see cref="F84ThermalAmplitudeDampingPi2Inheritance"/>'s net rate, for one photon bath its
+/// temperature-independent vacuum component).</para>
 ///
 /// <para><b>Rung one is F113:</b> for H = Σ_l (ω_l/2)·Z_l with σ⁻ rate γ_T1,l and σ⁺ rate
 /// γ_pump,l, the static F113 polarity asymmetry
@@ -92,8 +92,8 @@ public sealed class MomentTowerPumpChannelClaim : Claim
     public LindbladBitBPiBreakMagnitude F113 { get; }
 
     /// <summary>Typed parent: F84, the pump weight. The channel is powered by F84's
-    /// temperature-independent vacuum rate Δγ_l = γ↓_l − γ↑_l (thermal photon-number
-    /// contributions cancel); F84's detailed-balance regime γ↓ = γ↑ is blindness #3
+    /// net rate Δγ_l = γ↓_l − γ↑_l (for one photon bath the vacuum rate: the thermal photon
+    /// numbers cancel); F84's detailed-balance regime γ↓ = γ↑ is blindness #3
     /// (slope ≡ 0). The pump direction D[σ⁻](I) = +Z is F82's Π²-antisymmetric entry,
     /// carried transitively through F84's mother-claim edge.</summary>
     public F84ThermalAmplitudeDampingPi2Inheritance F84 { get; }
@@ -144,7 +144,7 @@ public sealed class MomentTowerPumpChannelClaim : Claim
         "Dephasing-blind: γ^deph never enters the slope (unital). Evolution-blind: the slope " +
         "is independent of the generator's Hamiltonian, only the measured polynomial " +
         "A = H_p^j enters. Detailed-balance closure: Δγ ≡ 0 implies slope ≡ 0, the channel " +
-        "is powered exactly by F84's temperature-independent vacuum component.";
+        "is powered exactly by F84's net rate, for one photon bath its temperature-independent vacuum component.";
 
     /// <summary>The F113 bridge in one line.</summary>
     public string F113Bridge =>
@@ -265,7 +265,7 @@ public sealed class MomentTowerPumpChannelClaim : Claim
                          "channel's rung 1 reproduces PredictAsymmetry exactly via " +
                          $"asymmetry = −4^N·slope⟨H⟩. F84ThermalAmplitudeDampingPi2Inheritance " +
                          $"({F84.Tier.Label()}): the pump weight Δγ_l = γ↓_l − γ↑_l is F84's " +
-                         "temperature-independent vacuum rate, and F84's detailed-balance regime " +
+                         "net rate, and F84's detailed-balance regime " +
                          "is blindness #3; F82's pump direction arrives transitively through F84's " +
                          "mother-claim edge.");
             yield return new InspectableNode("No IZ2AxisClaim",
@@ -408,7 +408,7 @@ public sealed class MomentTowerPumpChannelClaim : Claim
             devBal = Math.Max(devBal, Math.Abs(
                 MixedStateDerivative(superBal, MatrixPower(hp2, j), 4, order: 1)));
         cases.Add(DevCase("detailed-balance closure: γ↓ = γ↑ ⟹ slope ≡ 0, j = 1, 2, 3",
-            "blindness #3: the channel is powered exactly by F84's vacuum component Δγ; " +
+            "blindness #3: the channel is powered exactly by F84's net rate Δγ; " +
             "at Δγ ≡ 0 every rung reads zero",
             devBal));
 

@@ -236,8 +236,8 @@ its d = 2 column.
 
 The mirror also turned out to be constructible where it was believed
 impossible. The last two "non-local" cases of the k=3 classifier family
-are palindromized by a period-4 per-site router whose frame is built on
-the **golden ratio** (a = φX + Y), and the golden point is itself the
+are palindromized on the open chain by a period-4 per-site router whose
+frame is built on the **golden ratio** (a = φX + Y), and the golden point is itself the
 c = 1 member of a one-parameter **metallic family** (silver, bronze, all
 real c), derived exactly. The classifier's hardest open end closed the
 same week: for a non-bipartite windowed diagonal-cell pair, hard at one

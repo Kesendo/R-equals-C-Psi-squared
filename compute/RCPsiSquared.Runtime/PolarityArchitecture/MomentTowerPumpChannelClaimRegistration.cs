@@ -17,7 +17,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// <para>Tier1Derived (one-line identities, exact; self-check battery at N = 2 and N = 3 in
 /// the ctor). Typed parents: <see cref="LindbladBitBPiBreakMagnitude"/> (F113, whose closed
 /// form is the channel's first rung) and
-/// <see cref="F84ThermalAmplitudeDampingPi2Inheritance"/> (F84, whose vacuum rate Δγ is the
+/// <see cref="F84ThermalAmplitudeDampingPi2Inheritance"/> (F84, whose net rate Δγ is the
 /// pump weight and whose detailed-balance regime is blindness #3). The girth-ladder
 /// primitive (RCPsiSquared.Diagnostics/F87/GirthLadder.cs) is a compute primitive, not a
 /// Claim, and is carried in prose. Anchor:

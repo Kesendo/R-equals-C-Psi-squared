@@ -749,8 +749,8 @@ and "conjugation" appear), but each document introduces its own machinery.
 
 5. [The Golden Router](proofs/PROOF_CEILING_GOLDEN_ROUTER.md): The
    mirror built where it was believed impossible. The last "non-local"
-   cases are palindromized by a period-4 per-site router whose frame is
-   built on the golden ratio (a = φX + Y), and the golden point is the
+   cases are palindromized on the open chain by a period-4 per-site router
+   whose frame is built on the golden ratio (a = φX + Y), and the golden point is the
    c = 1 member of an exactly derived one-parameter *metallic family*
    (silver, bronze, all real c) (F116, §8).
 

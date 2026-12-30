@@ -81,7 +81,7 @@ Swept on 2026-10-13 by store. One store-sweep agent went over the markdown store
   - Among them is `f84_heating_leg_attribution_kingston_july2026` ([F81_VIOLATION_HARDWARE_BRIDGE.md](../hardware/F81_VIOLATION_HARDWARE_BRIDGE.md)).
     - **What it flew:** a two-legged idle T1 protocol on ibm_kingston qubits [82, 83, 13], repeated on ibm_marrakesh [93, 94, 95], none of them on this design's line.
     - **What it found:** the up-legs flat, so the bath is cold. On the Marrakesh repeat, the in-situ γ↓ sat off the same-day calibration by +7, −28 and −22 %, and one qubit's in-situ T1 stood at 129 µs in an earlier fit and at 316 µs on the day of the valid run.
-    - **How the document reads the net cooling:** v_l = d⟨Z_l⟩/dt at I/2^N equals γ↓,l − γ↑,l, and its root-sum over sites is "the RMS identity-escape velocity" (line 39).
+    - **How the document reads the net cooling:** v_l = d⟨Z_l⟩/dt at I/2^N equals γ↓,l − γ↑,l, and the violation is "the RMS identity-escape velocity" times √N·2^(N−1) (line 39).
   - The OpenArcs registry holds `the_gate_that_does_not_gate` (the March work's bidirectional bridge, named in §7 line 121) and `site_resolved_vacuum_block` (above). No arc covers reading 4.
 - **[`docs/CAUGHT_ERRORS.md`](../../docs/CAUGHT_ERRORS.md)**
   - **2026-08-04** (a Liouvillian that ran H backwards): the gate pins the direction by comparing complex density matrices.

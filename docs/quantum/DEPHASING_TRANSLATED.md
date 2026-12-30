@@ -147,9 +147,9 @@ tier:
   the Lindbladian itself from Z-dephasing to X-dephasing. A
   channel that holds a letter is not structureless; a basis is the most
   structured object in the theory.
-- **It itemizes.** The bill −2γk is priced per disagreeing site, and the
-  same coherence rewritten in the held letter's own basis pays nothing.
-  Corruption does not keep books; this channel does.
+- **It itemizes.** The bill −2γk is priced site by site: where ket and bra
+  disagree in the held letter the site pays 2γ, where they agree it pays
+  nothing. Corruption does not keep books; this channel does.
 - **It is the mirror's axis.** The total, Σγ, is the exact center of
   the palindromic spectrum. The label files the quantity under waste; the
   theorem finds it at the geometric heart of the structure.
@@ -200,10 +200,10 @@ this repository proves elsewhere, surfacing under a pop label.
 **The environment routes by a label.** This is the label thesis's own
 physics, stated in [Labels Translated](LABELS_TRANSLATED.md) §2 and proven
 in the Absorption and Klein documents: the dephasing holds exactly one letter,
-prices exactly the disagreement in that letter, and is blind past it. The
-same object, rewritten relative to another letter, is untouched. "Noise" is
-the name that separation gets when it is filed from the stance of the letter
-that pays for it.
+prices exactly the disagreement in that letter, and is blind past it. What
+one channel prices another can leave alone: X fades under Z-dephasing and
+stands under X-dephasing. "Noise" is the name that separation gets when it is
+filed from the stance of the letter that pays for it.
 As of this entry the identification is typed into the Claim graph
 (as `HeldLetterRoutingClaim`; Tier 1 derived, parents Absorption + Klein V₄;
 its earlier name is on the [Label Map](THE_LABEL_MAP.md))

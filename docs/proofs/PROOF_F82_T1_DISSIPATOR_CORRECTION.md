@@ -199,4 +199,4 @@ All of this is checked exactly, with integer and Gaussian-integer data and no to
 
 1. **Mixed dissipator content**: with several dissipators present, f81_violation = ‖D_total_odd‖, the sum of the per-jump odd parts above. Pauli channels add nothing to it, so it sees only parity-mixing jumps; telling those apart (decay against a tilted axis, say) requires additional probes (different observables or different times).
 
-2. **F82 on hardware data via process tomography**: extracting L from measured ρ(t) via process tomography would let us evaluate f81_violation directly on hardware, providing a T1 readout blind to every Pauli channel.
+2. **F82 on hardware data via process tomography**: extracting L from measured ρ(t) via process tomography would let us evaluate f81_violation directly on hardware, providing a T1 readout blind to every Pauli channel (with heating, of the net rate γ↓ − γ↑, [F84](PROOF_F84_AMPLITUDE_DAMPING.md)).

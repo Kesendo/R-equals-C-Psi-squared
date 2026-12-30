@@ -1955,7 +1955,7 @@ entries connect Pauli strings with w_XY(a) + w_XY(b) = N.
 The decomposition: (time evolution)² = (oscillation)² + (cooling)².
 
 **Valid for:** N=2 Heisenberg chain, uniform Z-dephasing, any γ value. Exact; a site-dependent rate profile brings the cross term back already at N=2. With uniform depolarizing, centred at its total rate, every two-site bond at N=2 (F49e).
-At N≥3 a cross term appears: bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| at γ = 0.05, drifting with γ.
+At N≥3 a cross term appears: bend 1/√48 ≈ 14% of the two legs at N = 3, γ-independent; 1.8% of ||L_c²|| on the chain at γ = 0.05, J = 1, drifting with γ.
 **Replaces:** Nothing (new structural insight, not a shortcut).
 **Source:** [Primordial Qubit Algebra](../experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md),
 [Time Irreversibility Exclusion](proofs/TIME_IRREVERSIBILITY_EXCLUSION.md)
@@ -1971,7 +1971,7 @@ Follows from the key identity ‖{L_H, L_Dc}‖² = 4γ²(N-2)‖L_H‖²
 (bond-sum rule + spectator variance + disjoint bond supports) and
 ‖L_Dc‖² = γ² · 4^N · N.
 
-γ-independent, J-independent, topology-independent. Depends only on N.
+With one rate on every site it depends on N alone: not on γ, J or the topology.
 
 **Valid for:** Any shadow-balanced bond coupling (both Paulis in {X,Y}
 or both Z; a leg on I makes a field, F49e): Heisenberg XXX, XXZ, XY model, Ising, the DM bond along Z (XY − YX).
@@ -1980,7 +1980,7 @@ Uniform Z-dephasing, any graph, all N >= 2.
 depolarizing (every letter on every site at one rate) no coupling crosses and the constant holds for
 every two-site bond (F49e).
 **Replaces:** per-N numerical computation of the cross-term magnitude.
-**Verified:** N=2-6, 4 topologies, 5 gamma values, 10 coupling types.
+**Verified:** chain at N=2-6, complete graph at N=5; 4 topologies at 5 gamma values and 11 couplings on the chain, both at N=3 and 4.
 **Source:** [Proof](proofs/PROOF_CROSS_TERM_FORMULA.md),
 [Experiment](../experiments/mirror/CROSS_TERM_FORMULA.md)
 
@@ -3291,7 +3291,7 @@ For any 2-body chain H whose non-truly bilinears are all Π²-odd (i.e., truly +
 **Verified:** N=3 and N=4 all listed cases at machine precision; pytest-locked.
 **Framework primitive:** `fw.pi_decompose_M(chain, terms, gamma_z=..., gamma_t1=..., strict=...)` returns `{'M', 'M_sym', 'M_anti', 'L_H_odd', 'f81_violation', 'norm_sq'}`. For pure Z-dephasing the F81 identity holds exactly (`f81_violation` ≈ 0); the primitive enforces this with `strict=True` by default. With `gamma_t1` enabled, `strict` defaults to False and the identity residual is returned for diagnostic use.
 **Pytest lock:** `test_F81_pi_conjugation_of_M` (algebraic check) + `test_F81_pi_decompose_M_method` (cockpit primitive) + `test_F81_violation_T1_diagnostic` (T1 diagnostic) + `test_F81_identity_bearing_odd_terms_enter_H_odd` (identity-leg terms reach H_odd) + `test_F81_pi_decompose_M_materialises_its_terms` (a generator must not decompose the zero Hamiltonian) + `test_F81_single_letter_terms_are_refused_not_silently_dropped` (a body count the builders cannot place raises). C# twins: `IdentityBearingOddTerm_EntersHOdd_SoTheIdentityHolds` and its counterpart `IdentityBearingTrulyTerm_StaysOutOfHOdd`.
-**Diagnostic application:** the F81 violation `‖M_anti − L_{H_odd}‖_F` quantifies non-Π²-symmetric dissipator content. For Z + T1 at N=3 chain soft XY+YX, the violation grows linearly: `f81_violation ≈ 6.928 · γ_T1`, γ_z-independent (Master Lemma), Hamiltonian-independent (the violation is purely a property of the T1 dissipator). Inverting gives `γ_T1 ≈ f81_violation / 6.928` as a hardware T1-rate readout from the fitted L. See `simulations/f81_t1_diagnostic.py` for the demonstration.
+**Diagnostic application:** the F81 violation `‖M_anti − L_{H_odd}‖_F` quantifies non-Π²-symmetric dissipator content. For Z + T1 at N=3 chain soft XY+YX, the violation grows linearly: `f81_violation ≈ 6.928 · γ_T1`, γ_z-independent (Master Lemma), Hamiltonian-independent (the violation is purely a property of the T1 dissipator). Inverting gives `γ_T1 ≈ f81_violation / 6.928` as a hardware T1-rate readout from the fitted L; where the sites also heat it reads the net rate γ↓ − γ↑ ([F84](#f84)). See `simulations/f81_t1_diagnostic.py` for the demonstration.
 **Source:** Discovered 2026-04-30 (Tom + Claude) while interpreting the geometric content of F80's 2i factor. The empirical observation came first (Π·M·Π⁻¹ ≠ M for soft); the algebraic explanation followed from working out Π² action on the Liouville superoperator in Pauli basis.
 **Lebensader connection:** F81 is the algebraic backbone of "what the mirror keeps." For Π²-even H, M is itself the through-line operator. For Π²-odd H, the through-line is split: M_anti carries the dynamics generator L_{H_odd}, M_sym carries the rest. Both halves are read identically by both sides of the mirror up to the Spec(M) = Spec(M − 2·L_{H_odd}) similarity. Companion to F80: F80 says what Spec(M) is; F81 says how M and Π·M·Π⁻¹ relate as operators sharing that spectrum.
 
@@ -3336,7 +3336,7 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 
 **Mechanism (T1 dissipator structure).** Single-site T1 acts on Pauli basis as: I → +γZ, X → −γ/2 X, Y → −γ/2 Y, Z → −γZ. Under Π² conjugation (signs (-1)^{bit_b}: I,X → +, Y,Z → −), only the (Z, I) entry flips sign. So D_{T1, local, odd} has matrix element +γ at (Z, I) and zero elsewhere. Multi-site: 4^(N−1) such "rest of qubits unchanged" entries per site, summed orthogonally over sites. That sign is the one place here where a convention shows: the framework's lowering operator is σ⁻ = (X+iY)/2 = [[0, 1], [0, 0]], taking |1⟩ → |0⟩. The other operator, (X−iY)/2 = [[0, 0], [1, 0]], which is the textbook σ⁻ when |0⟩ is read as spin-up rather than as the ground state, gives −γ instead. The other three rows and the closed form above are convention-independent, the closed form because it reads only the magnitude, which is why a norm check cannot see this sign at all. Derived entry by entry in [PROOF_F82_T1_DISSIPATOR_CORRECTION](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md).
 
-**Diagnostic interpretation.** f81_violation is a hardware-T1 readout that is independent of (a) the system's Hamiltonian, (b) the Z-dephasing rate γ_z, (c) the topology. Inverting recovers the RMS γ_T1 across sites. On the Marrakesh dataset (N=3) the joint fit gives γ_T1 ≈ 0, which F82 turns into f81_violation ≈ 0.
+**Diagnostic interpretation.** With σ⁻ as the only jump beside Pauli words, f81_violation is a hardware-T1 readout (with heating σ⁺ it reads the net rate, F84) that is independent of (a) the system's Hamiltonian, (b) the Z-dephasing rate γ_z, (c) the topology. Inverting recovers the RMS γ_T1 across sites. On the Marrakesh dataset (N=3) the joint fit gives γ_T1 ≈ 0, which F82 turns into f81_violation ≈ 0.
 
 **Valid for:** any Hamiltonian H, Z-dephasing + T1 amplitude damping, any N.
 **Other dissipators:** the identity Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} holds for any dissipator, and D_{diss, odd} can be read off the jump: for J = Σ_i c_i P_i it is the sum of the cross terms between strings of opposite bit_b. A single Pauli string has none, so X-, Y-, Z-noise, ZZ-dephasing and depolarizing leave f81_violation at exactly zero; a single traceless jump has an odd part exactly when its strings mix bit_b parity (the F61 claim's letter rule), and the odd parts of several jumps can cancel (σ⁻ against σ⁺ at equal rates). σ⁻ = (X+iY)/2 pairs X with Y, which is T1's whole odd part; an axis with both an X and a Y or Z component, such as (X+Z)/√2, mixes too, while (Y+Z)/√2 does not; the pair-decay jump σ⁻⊗σ⁻ has an odd part with ‖·‖²_F = (3/2)·γ²·4^(N−2) = 6·γ²·4^(N−3) for one pair of sites, the number [`2qubit_dissipator_exploration.py`](../simulations/2qubit_dissipator_exploration.py) found. The rule is derived, and the pair-decay number counted, in [the F82 proof's section on other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators); gate [`f82_dissipator_odd_part_gate.py`](../simulations/mirror/f82_dissipator_odd_part_gate.py).
@@ -3345,7 +3345,7 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 **Framework primitives:**
 - `fw.pi_decompose_M(chain, terms, gamma_z=..., gamma_t1=..., strict=...)`: with `gamma_t1` set, returns `f81_violation` in output dict (numerical, matches closed form).
 - `fw.predict_T1_dissipator_violation(chain, gamma_t1_l)`: forward closed form, returns √(Σγ²)·2^(N−1) directly without building the dissipator.
-- `fw.estimate_T1_from_violation(chain, f81_violation)`: inverse closed form, recovers RMS γ_T1 from a measured/fitted F81 violation. Hardware T1-rate readout primitive.
+- `fw.estimate_T1_from_violation(chain, f81_violation)`: inverse closed form, recovers RMS γ_T1 (with heating, of γ↓ − γ↑) from a measured/fitted F81 violation. Hardware T1-rate readout primitive.
 **Pytest lock:** `test_F81_violation_T1_diagnostic` (linearity, γ_z-independence, T1 monotonicity) + `test_F82_closed_form_T1_dissipator` (N-scaling, non-uniform formula, H-/γ_z-independence) + `test_F82_predict_and_invert_primitives` (forward/inverse pair matches numerical evaluation).
 **Source:** Discovered 2026-04-30 (Tom + Claude) as the natural extension of F81 ("what does F81 violation mean structurally?"). Closed form derived in [the F82 T1-dissipator proof](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md).
 **Diagnostic application:** [`simulations/f81_t1_diagnostic.py`](../simulations/f81_t1_diagnostic.py) demonstrates the T1-rate readout including Marrakesh application. Companion to F81's structural decomposition: F81 says how M splits under Π-conjugation when the dissipator is Z-only; F82 says how the F81 identity is corrected when T1 is added, and provides the closed form for the correction term.
@@ -3798,7 +3798,7 @@ with **three α anchors** (all closed form, derived from a single Krawtchouk ide
 
 **HD = N anchor (Π²-classical):** GHZ_N, Bell states at N=2, intra-sector all-bits-differ states. Off-diagonal `Re(|p⟩⟨q|)` has only X-and-even-Y-count Pauli strings; with no matching bits there is no Z content; all surviving terms are Π²-even.
 
-**Multi-state Dicke extension** for `(|D_n⟩ + |D_{n+1}⟩)/√2` (the canonical F86b K_CC_pr probe at adjacent popcount-(n, n+1)): the total Π²-odd of ρ has closed form `α_total = (1 − γ²)/2` with `γ = ⟨ψ|X⊗N|ψ⟩ ∈ {0, 1/2, 1}`, giving anchors **{1/2, 3/8, 0}** at popcount-mirror / K-intermediate / generic respectively. Used in F98 (long-time bridge to QuarterAsBilinearMaxval) and F99 (canonical-θ trigonometric anchors).
+**Multi-state Dicke extension** for `(|D_n⟩ + |D_{n+1}⟩)/√2` (the canonical F86b K_CC_pr probe at adjacent popcount-(n, n+1)): the total Π²-odd of ρ has closed form `α_total = (1 − γ²)/2` with `γ = ⟨ψ|X⊗N|ψ⟩ ∈ {1, 1/2, 0}`, giving anchors **{0, 3/8, 1/2}** at popcount-mirror / K-intermediate / generic respectively. Used in F98 (long-time bridge to QuarterAsBilinearMaxval) and F99 (canonical-θ trigonometric anchors).
 
 **Inheritance from F88a:** F88a's Π²_Z eigenvalue (−1)^Σ bit_b on the Pauli operator-level Klein decomposition is the algebraic root. F88b lifts this to ρ-space via popcount-weight invariance of L's kernel (= span{P_n} for Heisenberg + Z-dephasing) plus the Krawtchouk reflection-orthogonality lemma. F88a names the operator cells; F88b reads ρ's projection through them.
 
@@ -5465,7 +5465,7 @@ rates) and N = 6 (γ = 0.7), relative residual ~2e-15.
 **The metallic family (2026-06-11):** the golden point is the c = 1 member of a
 one-real-parameter line. For weighted templates t₁·XZX + t₂·XZY + t₃·YZX on the open chain the line
 **t₂ = t₃** is soft, and so is the plane t₁ = 0 (X^⊗N commutes with every XZY and YZX
-term and lies in [F158](#f158)'s far-end kernel). **On the open chain the soft set is exactly their
+term and lies in [F158](#f158)'s far-end kernel). **With light on every site the soft set on the open chain is exactly their
 union from N = 5 on, and every triple at N = 3, 4**; on the periodic ring every triple at N = 4, the union at 4 | N ≥ 8, the plane alone at 4 ∤ N ([proof §8, rings](proofs/PROOF_CEILING_GOLDEN_ROUTER.md#the-soft-set-on-rings): the step w ↦ w + 2 closes into cycles of at least three sites away from N = 4, and on the line the alternation a ↔ b closes only along even ones; at N = 4 two windows share each end pair and cancel jointly). On the chain's far end each window imposes one rule
 P = [[t₁, t₂, t₃, 0], [0, t₃, t₂, −t₁]] on its two end letters, whatever the middle carries, so the
 far kernel is the product of two chain kernels over the even and the odd sites; a chain of at
@@ -5706,7 +5706,7 @@ exactly, for every A and every H. With A = H^j the slope is (1/d)·Σ_l Δγ_l·
 the girth ladder's deg-1 tower t_j(l) = Tr(Z_l H^j), read LINEARLY, rung by rung, by
 nothing but the chip's own damping. Three exact blindnesses: dephasing-blind (unital),
 evolution-blind (only the measured polynomial enters), detailed-balance closure (the
-weight is F84's net vacuum rate). **Rung one is F113**: within F113's scope the static
+weight is F84's net rate). **Rung one is F113**: within F113's scope the static
 Frobenius polarity asymmetry equals **−4^N · slope⟨H⟩** exactly (a static spectral
 imbalance IS a measurable pump rate for the generator written down; on a device the two
 sides part company, since the slope reads the programmed polynomial while the asymmetry

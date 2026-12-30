@@ -290,7 +290,7 @@ The theorem holds for **any Hermitian Hamiltonian under Z-dephasing**.
 are added at rate γ_T1 alongside the Z-dephasing, L_D gains a non-diagonal
 correction (eigenmodes mix sectors via excitation exchange). The
 dephasing-only identity Re(λ) = -2γ ⟨n_XY⟩ is preserved as the γ_T1 → 0
-limit; for finite γ_T1 the correction is derived in
+limit; for finite γ_T1 the non-diagonal part of L_D, not the shift of Re(λ), is derived in
 [`PROOF_F82_T1_DISSIPATOR_CORRECTION.md`](PROOF_F82_T1_DISSIPATOR_CORRECTION.md)
 and [`PROOF_F84_AMPLITUDE_DAMPING.md`](PROOF_F84_AMPLITUDE_DAMPING.md).
 On hardware an F82 contribution would show on truly XX+YY, started in an

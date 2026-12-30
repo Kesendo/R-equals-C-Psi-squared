@@ -6,7 +6,7 @@
 
 ## Abstract
 
-The F1 palindrome theorem closes for pure Z-dephasing. Every other physical noise channel breaks the closure to some degree, and each break leaves a structural fingerprint in the residual M. T1 amplitude damping leaves one fingerprint (the closed form proven in the sibling document); depolarizing noise leaves another, and this proof writes it down.
+The F1 identity closes with its Π for dephasing along Z, along Y, or along both. Light along X does not close with it. Depolarizing noise lights all three letters; T1 lights X and Y, each at a quarter of its rate, and pumps as well. So with this Π both leave a residual M, each its own. T1 amplitude damping leaves one fingerprint (the closed form proven in the sibling document); depolarizing noise leaves another, and this proof writes it down.
 
 The centered depolarizing fingerprint is purely local and graph-independent. The uncentered sum ΠLΠ⁻¹+L does contain a cooperative 16(Σγ)² term, but that term is exactly the squared diagonal mean. The F1 shift +2Σγ·I removes it, leaving only (16/9)Σγ_l². T1 behaves the same way at its own spectral mean σ = Σγ/2, where its residual is 4^(N−1)·3Σγ_l²; the (Σγ)² term in its recorded formula belongs to the centre it is recorded at, σ = Σγ_Z, not to the channel.
 
@@ -158,7 +158,7 @@ A companion typed claim `F1DepolResidualPi2Decomposition` would be 150 lines for
 
 ### Step 7: F1 centering and relationship to F5
 
-The F1 residual is conventionally written `M := Π·L·Π⁻¹ + L + 2σ·I` with σ chosen to absorb the "diagonal background" produced by the dissipator. For Z-dephasing σ = Σγ works exactly. `L_Z` itself is weight-dependent—on a Pauli string α its eigenvalue is `−2Σ_l γ_l bit_a(α_l)`—but Π complements that local bit, so `Π·L_Z·Π⁻¹ + L_Z = −2Σγ·I` uniformly and the shift cancels the sum.
+The F1 residual is conventionally written `M := Π·L·Π⁻¹ + L + 2σ·I` with σ chosen to absorb the "diagonal background" produced by the dissipator. For Z-dephasing σ = Σγ works exactly. `L_Z` itself is weight-dependent (on a Pauli string α its eigenvalue is `−2Σ_l γ_l bit_a(α_l)`), but Π complements that local bit, so `Π·L_Z·Π⁻¹ + L_Z = −2Σγ·I` uniformly and the shift cancels the sum.
 
 For depolarizing, no scalar can eliminate the two-level split, but the F1 choice **σ=Σγ** removes its mean. The centered one-site entries are ±2γ/3, the minimum-norm scalar centering; the residual remains nonzero.
 

@@ -210,7 +210,7 @@ This corresponds to the C² × C² tensor product structure of the single-qubit 
 
 ## Why this holds at all N (vs Pythagoras at N=2 only)
 
-A natural question: the Pythagorean decomposition L_c² = L_H² + L_Dc² holds exactly at N=2 but breaks at N≥3 with relative magnitude √((N-2)/(N·4^(N-1))) (see [the Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md), F49). Both involve Z₂ structure. Why does [L, Π²] = 0 hold for all N while {L_H, L_Dc} = 0 needs N=2?
+A natural question: the Pythagorean decomposition L_c² = L_H² + L_Dc² holds exactly at N=2 but breaks at N≥3 with relative magnitude √((N-2)/(N·4^(N-1))) (one rate on every site, shadow-balanced bonds; see [the Cross-Term Formula](PROOF_CROSS_TERM_FORMULA.md), F49). Both involve Z₂ structure. Why does [L, Π²] = 0 hold for all N while {L_H, L_Dc} = 0 needs N=2?
 
 **The structural distinction is per-term symmetry vs global cancellation.**
 
@@ -243,13 +243,13 @@ Numerical verification ([`simulations/mirror/pythagoras_breakdown_decomposition.
 
 **Per-term symmetries persist for any N. Global anti-commutator cancellations require special geometry. d=2 admits both (per-term [L, Π²] for any N, global {L_H, L_Dc} for N=2 only).**
 
-## Why d=2 is essential
+## Why the qubit is essential
 
 The proof uses two facts about Pauli operators:
 1. X² = I (so X-conjugation is involutive)
 2. {X, Y} = {X, Z} = 0 (so X-conjugation flips Y and Z sign)
 
-Both are special to d=2 (qubit). For d=3 (qutrit) and higher, the analog of X is the shift operator, which is NOT involutive, and there is no Pauli-style classification with two binary bits per site. The two Z₂ symmetries (bit_a and bit_b) exist together because d=2 admits a complete two-bit indexing of single-site operators. This connects to [Qubit Necessity](../QUBIT_NECESSITY.md): the algebraic richness of qubits is exactly what carries the two independent Z₂ structures.
+A site with an even number d of levels keeps both, through the qubit it carries inside: the shift by half the levels, X^{d/2}, is an involution and turns the sign of the clock operator Z ([F172](../ANALYTICAL_FORMULAS.md#f172)), and the two bits are that qubit's. At odd d neither has a counterpart: the shift operator is not involutive, and no conjugation turns an invertible operator into its negative, since det(−A) = −det(A). The two Z₂ symmetries (bit_a and bit_b) exist together because a qubit admits a complete two-bit indexing of its operators. This connects to [Qubit Necessity](../QUBIT_NECESSITY.md): the algebraic richness of qubits is exactly what carries the two independent Z₂ structures.
 
 In d=2 there are exactly two independent Z₂ classifications of Pauli operators by conjugation ({I,X} vs {Y,Z} by bit_b, and {I,Z} vs {X,Y} by bit_a); the third turn's sign is their product, so the conjugations see a square and not a cube ([the Π factorization](PROOF_PI_FACTORS_AS_R_TIMES_D.md) §7). The Liouvillian respects both. L has further structure that is not a conjugation character: the (N+1)² joint-popcount blocks of a number-conserving H under Z-dephasing, of which bit_a is the mod-2 shadow, and the spatial symmetries of the graph.
 
