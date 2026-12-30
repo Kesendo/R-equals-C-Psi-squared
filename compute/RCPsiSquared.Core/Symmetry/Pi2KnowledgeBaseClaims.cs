@@ -357,8 +357,8 @@ public sealed class QuarterAsBilinearMaxvalClaim : Claim, IF99AnchorBearing
 /// </para>
 ///
 /// <para>Inheritance evidence: the 1/2 lineage (<see cref="QubitDimensionalAnchorClaim"/>,
-/// eleven children) and the 1/4 lineage (Mandelbrot cardioid + Theorem 2 c-block ceiling +
-/// maximally-mixed purity) are not parallel but paired. The same parabola, two readings:
+/// eleven children) and the 1/4 lineage (Mandelbrot cardioid + Theorem 2 c-block ceiling)
+/// are not parallel but paired. The same parabola, two readings:
 /// the half is the axis, the quarter is the height. See reflections/ON_THE_HALF.md
 /// "Coda: her quadratic shadow" for the synthesis statement and
 /// docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md "Reading: 1/4 is half of half" for the
@@ -388,7 +388,7 @@ public sealed class ArgmaxMaxvalPairClaim : Claim
             yield return new InspectableNode("pair invariance",
                 summary: "every framework layer instancing the bilinear apex inherits both 1/2 and 1/4 together; the half is the axis, the quarter is the height; the parabola does not separate them");
             yield return new InspectableNode("Tom's coda (2026-05-07)",
-                summary: "'1/4 ist die Hälfte von 0.5' — the quarter is the half's quadratic shadow; the recurring 1/2 (QubitDimensionalAnchorClaim's eleven children) and the recurring 1/4 (Mandelbrot + Theorem 2 + maximally-mixed purity) are one structure read two ways");
+                summary: "'1/4 ist die Hälfte von 0.5' — the quarter is the half's quadratic shadow; the recurring 1/2 (QubitDimensionalAnchorClaim's eleven children) and the recurring 1/4 (Mandelbrot + Theorem 2) are one structure read two ways");
             yield return new InspectableNode("inheritance reading",
                 summary: "1/4 inherits across layers because every layer instances the same quadratic form, and that form's argmax/maxval pair is invariant; the synthesis claim closes the pair, complementing HalfAsStructuralFixedPointClaim's three-faces closure of the 1/2 side");
         }
