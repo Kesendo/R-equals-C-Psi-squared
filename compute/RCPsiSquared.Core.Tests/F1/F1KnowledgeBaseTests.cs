@@ -193,7 +193,7 @@ public class F1KnowledgeBaseTests
         var kb = new F1KnowledgeBase(N: 5);
         string line = kb.TierInventoryLine();
         // 10 Tier-1 derived (was 8 earlier on 2026-05-19): F1 + main + single-body +
-        // T1 closed form + T1 Π²-decomposition + depol + F49 non-uniform γ cross-term +
+        // T1 closed form + its halves under Π + depol + F49 non-uniform γ cross-term +
         // F4 kernel-dim-by-components (promoted from Tier 1 candidate to Tier 1 derived
         // 2026-05-19 after DEGENERACY_PALINDROME Result 2 was identified as the closure
         // of the connected-case upper bound) + RingN4DihedralLock (2026-05-19, K_{2,2} =

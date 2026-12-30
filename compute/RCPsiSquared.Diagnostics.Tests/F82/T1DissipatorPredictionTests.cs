@@ -34,9 +34,8 @@ public class T1DissipatorPredictionTests
         };
         var d = PiDecomposition.Decompose(chain, truly, gT1);
         double predicted = T1DissipatorPrediction.PredictViolation(chain, gT1);
-        // The F81 violation for "truly H + T1" should match F82 within ~3% (truly means
-        // M_anti = L_{H_odd} = 0, so violation = ‖M_anti‖ = ‖D_{T1, odd}‖).
-        Assert.InRange(d.F81Violation, 0.97 * predicted, 1.03 * predicted);
+        // For a truly H, L_{H_odd} = 0, so the violation is ‖M_anti‖ = ‖D_{T1, odd}‖, F82's value.
+        Assert.Equal(predicted, d.F81Violation, 12);
     }
 
     [Fact]

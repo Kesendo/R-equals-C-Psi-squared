@@ -16,7 +16,7 @@ This script verifies the closure derived in
     (main Hamiltonian class, c_H anchored at N=2), the residual matches
     c_H · (N−1) · 4^(N−2) for uniform and non-uniform γ alike.
 (4) Cross-Hamiltonian invariance: at N=3, 4, 5 across multiple H classes
-    (soft XY+YX, main mixed XX+YZ) and γ patterns, every γ pattern at fixed
+    (soft XY+YX, main-class XX+YZ) and γ patterns, every γ pattern at fixed
     (N, H) gives the same ‖M‖².
 
 All assertions are bit-exact (absolute deviation = 0.0 between γ patterns,
@@ -74,7 +74,7 @@ def soft_xy_yx_chain(N: int) -> np.ndarray:
 
 
 def main_xx_yz_chain(N: int) -> np.ndarray:
-    """Main (Π²-mixed) Hamiltonian XX+YZ on a chain; matches the anchor of
+    """Main-class Hamiltonian XX+YZ (Π²-even, not truly) on a chain; matches the anchor of
     PalindromeResidualScalingClaim.Verify (XX+YZ at N=2 gives c_H)."""
     return _bilinear_chain_h(N, [("X", "X", 1.0), ("Y", "Z", 1.0)])
 

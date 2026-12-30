@@ -27,7 +27,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// m* = 17 for XXZZIZ+YZIIYI, N = 11, <c>simulations/f87_which_relation_first.py</c>) and positivity carries alone.</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md</c> §5 +
-/// <c>simulations/f87_pascal_gram_positivity.py</c> (all five proof steps verified exactly:
+/// <c>simulations/f87_pascal_gram_positivity.py</c> (each step of the proof on instances, in exact arithmetic:
 /// d = 1/3/5 Pascal-Gram == exact CRT coefficient on all five branch representatives) +
 /// <c>simulations/f87_girth_dichotomy.py</c> + <c>simulations/f87_windowed_monomial_converse.py</c>.
 /// </para></summary>

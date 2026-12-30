@@ -5,45 +5,37 @@ using RCPsiSquared.Core.Pauli;
 
 namespace RCPsiSquared.Diagnostics.F87;
 
-/// <summary>F89 ↔ F87 bridge: the F89 AT-lock Re(λ_n) = −2γ₀ on overlap-subspace
-/// F_a modes is a structural consequence of F87 classifying F89's bond Hamiltonian
-/// H_B = J·Σ_{(p,q)∈B}(X_pX_q + Y_pY_q) as <see cref="TrichotomyClass.Truly"/>.
+/// <summary>F89 ↔ F87 bridge: F87 classifies F89's bond Hamiltonian
+/// H_B = J·Σ_{(p,q)∈B}(X_pX_q + Y_pY_q) as <see cref="TrichotomyClass.Truly"/>, so its whole
+/// spectrum pairs λ with −λ − 2σ. F89's AT-lock, Re(λ_n) = −2γ₀ on the overlap-subspace F_a
+/// modes, stands beside that and does not rest on the class.
 ///
-/// <para>The inheritance chain:</para>
+/// <para>What gives which:</para>
 /// <list type="number">
 ///   <item>F89's per-bond term is the canonical XX+YY Pauli pair — the first
 ///   <see cref="F87CanonicalWitness"/> in <see cref="F87CanonicalWitness.StandardSet"/>,
 ///   expected and verified <see cref="TrichotomyClass.Truly"/>.</item>
 ///   <item>F87-Truly is the operator equation <c>Π·L·Π⁻¹ + L + 2σ·I = 0</c>
 ///   holding bit-exactly on the full Liouvillian (<see cref="PauliPairTrichotomy"/>
-///   palindrome residual M = 0). This forces the spectrum-pairing
-///   <c>λ + (−λ − 2σ) = −2σ</c> across the entire spectrum.</item>
-///   <item>F87-Truly together with single-letter Z-dephasing γ_l = γ₀ on every site
-///   makes the Absorption Theorem hold bit-exactly: <c>Re(λ) = −2γ₀·⟨n_XY⟩</c>
-///   for every Liouvillian eigenmode (cf.
+///   palindrome residual M = 0). It pairs every λ with −λ − 2σ across the entire spectrum.</item>
+///   <item>The Absorption Theorem, <c>Re(λ) = −2γ₀·⟨n_XY⟩</c> for every Liouvillian eigenmode
+///   under Z-dephasing γ_l = γ₀ on every site, holds for every Hermitian H, whatever its class (cf.
 ///   <see cref="Core.Symmetry.AbsorptionTheoremClaim.HammingComplementCellCostSum"/>).</item>
 ///   <item>F89's F_a modes live in the overlap subspace of the (SE, DE) sub-block —
 ///   coherences |i⟩⟨{j, l_pair}| where the SE index i coincides with one DE index.
 ///   These coherences have Hamming distance <c>n_diff = 1</c> in the computational
-///   basis (one site differs in the bit pattern). By point 3, Re(λ_n) = −2γ₀·1 = −2γ₀
-///   exactly — the F89 AT-lock as documented in
-///   <see cref="Core.Symmetry.F89PathKAtLockMechanismClaim"/>.</item>
+///   basis (one site differs in the bit pattern), and the XX+YY hopping has eigenmodes that
+///   stay among them. By point 3, Re(λ_n) = −2γ₀·1 = −2γ₀ exactly: the F89 AT-lock as
+///   documented in <see cref="Core.Symmetry.F89PathKAtLockMechanismClaim"/>.</item>
 /// </list>
 ///
-/// <para>Equivalently: the F89 AT-lock formula degrades to "Re(λ) ≈ −2γ₀ up to
-/// O(‖M‖_F) corrections" when the bond Hamiltonian is not F87-Truly. The bit-exact
-/// match is the F87-Truly precondition realized on F89's specific sub-block.</para>
-///
-/// <para><b>Sibling bond-classes that preserve the F89 AT-lock</b>: any F87-Truly
-/// extension that keeps Re(λ) = −2γ₀·n_diff exact also lifts the F89 AT-lock —
-/// e.g. Heisenberg H = J·Σ(XX+YY+ZZ) (the second
-/// <see cref="F87CanonicalWitness.StandardSet"/> entry, also Truly), since ZZ is
-/// Π²-even-truly under Z-dephasing.</para>
-///
-/// <para><b>What breaks the AT-lock</b>: any bond term that lands in F87-Soft or
-/// F87-Hard. For example, replacing one bond's XX+YY with YZ+ZY (F87-Soft, the pair
-/// flown in EQ-030) mixes the spectrum; F89's F_a modes no longer sit at
-/// Re(λ) = −2γ₀ exactly.</para>
+/// <para><b>The class does not decide the lock.</b> The soft XY+YX is XX+YY in another frame: the
+/// half-turn that exchanges X and Y and turns Z, on every second site, carries one into the other
+/// on every chain and leaves the light as it is, so the lock is the same. The truly XX+YY+ZZ has
+/// fewer modes at Re(λ) = −2γ₀, on the N = 4 chain 20 against the 32 of the other two (gated in
+/// <c>F89F87TrulyInheritanceTests</c>): the ZZ term, diagonal, keeps the overlap subspace
+/// but mixes the F_a modes with the rest of it, which the hopping carries out, and the
+/// pairing of the spectrum does not hold them.</para>
 ///
 /// <para>Anchors:
 /// <c>docs/ANALYTICAL_FORMULAS.md</c> F87 entry,
@@ -66,31 +58,25 @@ public sealed class F89F87TrulyInheritance : Claim
     private readonly F87TrichotomyClassification _trichotomy;
 
     /// <summary>Classify the F89 bond Hamiltonian via F87 on a given chain. Returns
-    /// <see cref="TrichotomyClass.Truly"/> for every well-formed N ≥ 2 and uniform γ
-    /// (this is the F89 AT-lock precondition); deviation from Truly would indicate
+    /// <see cref="TrichotomyClass.Truly"/> for every well-formed N ≥ 2 and uniform γ;
+    /// deviation from Truly would indicate
     /// either a chain configuration that breaks F87's classifier or a code regression.</summary>
     public static TrichotomyClass ClassifyF89Hamiltonian(ChainSystem chain) =>
         PauliPairTrichotomy.Classify(chain, F89BondTerms);
 
-    /// <summary>True when F87 classifies F89's bond Hamiltonian as Truly on the
-    /// given chain — i.e., the AT-lock precondition is satisfied and Re(λ_n) = −2γ₀
-    /// holds exactly on F_a modes.</summary>
-    public static bool IsAtLockPreconditionSatisfied(ChainSystem chain) =>
-        ClassifyF89Hamiltonian(chain) == TrichotomyClass.Truly;
-
     public F89F87TrulyInheritance(F87TrichotomyClassification trichotomy)
-        : base("F89 ↔ F87 bridge: F89 bond Hamiltonian H_b = J·(XX+YY) is F87-Truly; the AT-lock Re(λ_n) = −2γ₀ on F_a modes is the n_diff=1 instance of F87-Truly's bit-exact Absorption Theorem (Π·L·Π⁻¹ + L + 2σ·I = 0)",
+        : base("F89 ↔ F87 bridge: F89 bond Hamiltonian H_b = J·(XX+YY) is F87-Truly (Π·L·Π⁻¹ + L + 2σ·I = 0), so its spectrum pairs λ with −λ − 2σ; the AT-lock Re(λ_n) = −2γ₀ on F_a modes is the Absorption Theorem at n_diff=1, which holds for every Hermitian H",
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F87 + F89 + docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md")
     {
         _trichotomy = trichotomy ?? throw new ArgumentNullException(nameof(trichotomy));
     }
 
-    public override string DisplayName => "F89 AT-lock inherits F87-Truly (bridge)";
+    public override string DisplayName => "F89 bond Hamiltonian is F87-Truly (bridge)";
 
     public override string Summary =>
-        $"F89 H_b = J·(XX+YY) classifies as F87-Truly; AT-lock Re(λ_n) = −2γ₀ on F_a modes " +
-        $"is the n_diff=1 instance of F87-Truly's bit-exact AT ({Tier.Label()})";
+        $"F89 H_b = J·(XX+YY) classifies as F87-Truly, so its spectrum pairs λ with −λ − 2σ; the AT-lock " +
+        $"Re(λ_n) = −2γ₀ on F_a modes is the Absorption Theorem at n_diff=1, whatever the class ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -100,14 +86,14 @@ public sealed class F89F87TrulyInheritance : Claim
                 summary: "H_b = J·(X_pX_q + Y_pY_q) per bond (p, q) ∈ B");
             yield return new InspectableNode("F87 classification",
                 summary: "TrichotomyClass.Truly (palindrome residual M = 0 bit-exactly; F87CanonicalWitness 'XX+YY' anchor)");
-            yield return new InspectableNode("Inheritance chain",
-                summary: "F87-Truly ⇒ Π·L·Π⁻¹ + L + 2σ·I = 0 bit-exact ⇒ AT exact: Re(λ) = −2γ₀·⟨n_XY⟩ for every eigenmode ⇒ F_a modes (n_diff=1) have Re(λ_n) = −2γ₀");
+            yield return new InspectableNode("What the class gives",
+                summary: "F87-Truly ⇒ Π·L·Π⁻¹ + L + 2σ·I = 0 bit-exact ⇒ every λ pairs with −λ − 2σ");
+            yield return new InspectableNode("What gives the lock",
+                summary: "Absorption Theorem, every Hermitian H: Re(λ) = −2γ₀·⟨n_XY⟩; the hopping has eigenmodes that stay where one site differs ⇒ F_a modes have Re(λ_n) = −2γ₀");
             yield return new InspectableNode("AT-lock formula",
                 summary: "λ_n = −2γ₀ + i·y_n with y_n = 4·cos(πn/(N_block+1)); typed in F89PathKAtLockMechanismClaim");
-            yield return new InspectableNode("Bond-class extension",
-                summary: "Heisenberg H = J·(XX+YY+ZZ) is also F87-Truly under Z-dephasing (ZZ is Π²-even-truly), preserving the F89 AT-lock formula");
-            yield return new InspectableNode("Break case",
-                summary: "Replacing any bond's XX+YY with YZ+ZY (F87-Soft, the pair flown in EQ-030) mixes the spectrum; F_a modes no longer sit at Re(λ) = −2γ₀ exactly");
+            yield return new InspectableNode("The class does not decide the lock",
+                summary: "N = 4 chain, modes at Re(λ) = −2γ₀: 32 for XX+YY (truly) and for XY+YX (soft, the same operator in a turned frame), 20 for XX+YY+ZZ (truly)");
         }
     }
 }

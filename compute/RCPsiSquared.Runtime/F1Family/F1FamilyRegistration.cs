@@ -20,7 +20,7 @@ namespace RCPsiSquared.Runtime.F1Family;
 ///         residual ‖M‖² scaling on the main class. The <paramref name="hClass"/> parameter
 ///         on <c>RegisterF1Family</c> selects which class this single registration carries.</item>
 ///   <item><see cref="F1T1ResidualClosedForm"/>: ‖M(T1)‖² = 4^(N−1)·[3·Σγ² + 4·(Σγ)²].</item>
-///   <item><see cref="F1T1ResidualPi2Decomposition"/>: Π²-orthogonal Pythagorean split of
+///   <item><see cref="F1T1ResidualPi2Decomposition"/>: Pythagorean split of
 ///         the T1 residual into (anti, sym) parts; depends on F1T1ResidualClosedForm.</item>
 ///   <item><see cref="F1DepolResidualClosedForm"/>: centered ‖M_F1(depol)‖² = 4^(N−1)·(16/9)·Σγ².</item>
 ///   <item><see cref="F49NonUniformCrossTermClaim"/>: ‖{L_H, L_Dc}‖² = 4·Σ_b ‖L_H^bond‖²·Σ_{m∉bond}γ_m² +
@@ -89,8 +89,8 @@ namespace RCPsiSquared.Runtime.F1Family;
 ///   <item>F1PalindromeIdentity → PalindromeResidualScalingClaim.</item>
 ///   <item>F1PalindromeIdentity → F1T1ResidualClosedForm.</item>
 ///   <item>F1PalindromeIdentity → F1T1ResidualPi2Decomposition.</item>
-///   <item>F1T1ResidualClosedForm → F1T1ResidualPi2Decomposition (the Π²-decomposition
-///         closes the parent total Pythagorically: (anti) + (sym) = (3·Σγ² + 4·(Σγ)²)).</item>
+///   <item>F1T1ResidualClosedForm → F1T1ResidualPi2Decomposition (the two halves under Π
+///         add up to the parent total: (anti) + (sym) = (3·Σγ² + 4·(Σγ)²)).</item>
 ///   <item>F1PalindromeIdentity → F1DepolResidualClosedForm.</item>
 ///   <item>F1PalindromeIdentity → F49NonUniformCrossTermClaim (extends F49 by relaxing
 ///         the uniform-γ assumption; the F1 σ-shift L_Dc = L_D + σ·I that frames the

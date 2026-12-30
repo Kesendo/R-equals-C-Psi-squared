@@ -98,7 +98,7 @@ public class F1DepolResidualClosedFormTests
         Assert.Contains("derivation", names);
         Assert.Contains("orthogonality", names);
         // The two structural surprises must be surfaced as inspectable children.
-        Assert.Contains("Π²-decomposition (trivial)", names);
+        Assert.Contains("split under Π (trivial)", names);
         Assert.Contains("F1-centering shift σ = Σγ", names);
         Assert.Contains("verification", names);
     }

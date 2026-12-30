@@ -1,9 +1,9 @@
 """Tests for the polarity_fingerprint workflow (F87 × F112 × F113 joint).
 
 Smoke + invariant tests:
-  - Heisenberg + pure Z-deph: F87 truly, F112 BALANCED, in_typed_scope = True
-  - YZ+ZY (F108 non-truly) + pure Z-deph: F87 soft, F112 BALANCED, in_typed_scope
-  - XY (Π²-odd) + pure Z-deph: F87 hard, F112 BALANCED, in_typed_scope
+  - Heisenberg + pure Z-deph: F87 truly, F112 DEGENERATE, in_typed_scope = True
+  - YZ+ZY (F108 non-truly) + pure Z-deph: F87 soft, F112 DEGENERATE, in_typed_scope
+  - XY (Π²-odd) + pure Z-deph: F87 soft, F112 BALANCED, in_typed_scope
   - Heisenberg + T1: F87 truly (H unchanged), F112 BALANCED empirically (T1 alone
     with bilinear bit_b-homog H), in_typed_scope = False (c bit_b-mixed)
   - Z-drive H (single-site Z) + T1 + Z-drive-omegas provided: F113 fields populated
@@ -112,12 +112,10 @@ def test_polarity_fingerprint_yz_zy_pi2_even_in_scope_is_silent_not_balanced():
 
 
 def test_polarity_fingerprint_xy_pi2_odd_in_scope_balanced():
-    """XY pair (Π²-odd): F87 hard for unbroken Π² pair, F112 BALANCED."""
+    """The single word XY (Π²-odd): F87 soft, F112 BALANCED."""
     chain = fw.ChainSystem(N=3, gamma_0=0.05)
     result = fw.polarity_fingerprint(chain, [('X', 'Y')])
-    # F87 classification of pure XY depends on the chain N + bond structure;
-    # accept whatever F87 returns and assert F112 is BALANCED + in-scope.
-    assert result['f87_class'] in ('truly', 'soft', 'hard')
+    assert result['f87_class'] == 'soft'
     assert result['f112_verdict'] == 'BALANCED'
     assert result['in_f112_typed_scope'] is True
 

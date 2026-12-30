@@ -1,7 +1,7 @@
 """Systematic data sweep for Π²-odd universality at higher N.
 
 Hypothesis: chain (X,Y) ≡ chain (X,Z) ≡ chain (Y,X) ≡ chain (Z,X) at M-spectrum
-level for all N. We've verified at N=3, 4, 5. Sweep N=3..7 across topologies
+level for all N. We've verified at N=3, 4, 5. Sweep N=3..6 across topologies
 to gather more data, look for emergent patterns, and check if universality
 holds or breaks at higher N.
 

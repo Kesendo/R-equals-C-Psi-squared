@@ -41,7 +41,7 @@ The diagnostic reading: F112 is one identity, not three. It holds for any of the
 
 For each dephase letter d ∈ {X, Y, Z}, write
 - Π_d for the per-d palindrome conjugation operator on operator space (linear, unitary, order 4; see `PiOperator.cs` / `framework.symmetry.build_pi_full`), and
-- L_d = -i[H, ·] + Σ_k γ_k · (np.kron(c_k, c_k^*) − ½·{c_k^† c_k, ·}) for a standard Lindblad-form (GKSL) Liouvillian. The anticommutator term is Π²-even and contributes only to M_zero (the Π²-even part of M_d, orthogonal to the M_d_anti sector that carries the asymmetry), so it does not affect the asymmetry (it is present in the verifier; omitting it changes nothing).
+- L_d = -i[H, ·] + Σ_k γ_k · (np.kron(c_k, c_k^*) − ½·{c_k^† c_k, ·}) for a standard Lindblad-form (GKSL) Liouvillian. For the c_k of the theorem below, homogeneous in the axis of d, the anticommutator term P is Π_d²-even; its share P + Π_d·P·Π_d⁻¹ of M_d is then fixed by Π_d and lies in M_zero = (M_d + Π_d·M_d·Π_d⁻¹)/2 alone. It adds nothing to M_d_anti, which carries the asymmetry (it is present in the verifier; omitting it changes nothing).
 
 Define the per-d polarity asymmetry of M_d := Π_d · L_d · Π_d⁻¹ + L_d + 2σ_c · I (where σ_c := Σ_k γ_k is the total dephasing rate, which recenters the F1 palindrome about the origin; this constant is distinct from the Pauli-string σ used below, and matches the `sigma` argument of `polarity_coordinates_from_L`) as
 

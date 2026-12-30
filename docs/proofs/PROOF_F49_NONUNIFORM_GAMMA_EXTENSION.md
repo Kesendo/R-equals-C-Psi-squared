@@ -16,7 +16,7 @@ The diagnostic upshot is that measuring the F49 cross-term norm under non-unifor
 
 ## Statement
 
-Let H be a 2-bilinear bond Hamiltonian on N qubits, `H = Σ_b H_b` with each bond term `H_b = Σ_t c_t · α_t^{(i_b)} β_t^{(j_b)}` for Paulis α_t, β_t ∈ {X, Y, Z} on bond sites (i_b, j_b). Let L_D be the site-dependent Z-dephasing dissipator with rates {γ_l},
+Let H be a 2-bilinear bond Hamiltonian on N qubits, `H = Σ_b H_b` with each bond term `H_b = Σ_t c_t · α_t^{(i_b)} β_t^{(j_b)}` for Paulis α_t, β_t on bond sites (i_b, j_b), each word shadow-balanced: both letters in {X, Y}, or both Z. Let L_D be the site-dependent Z-dephasing dissipator with rates {γ_l},
 
     L_D(ρ) = Σ_l γ_l · (Z_l ρ Z_l − ρ),    {γ_l ≥ 0}_l=1^N arbitrary,
 
@@ -91,9 +91,9 @@ Restrict to a single bond term `H_b` acting on bond sites (i, j) := (i_b, j_b). 
 
 where A := ε_i(α) + ε_i(β) and B := ε_j(α) + ε_j(β). Each of A, B ∈ {−2, 0, +2}.
 
-**Bond-sum rule (Π²-class refinement of F49 Lemma 2):** For every nonzero (L_H^bond_b)_{αβ}, A + B is fixed by the bond Pauli class:
-- ZZ-class bonds (both bond Paulis in {X, Y} or both equal to Z, the F49-shadow-balanced class; a leg on I makes the term a field): A + B = 0. This is the bond-sum rule of [the Cross-Term Formula proof, Lemma 2](PROOF_CROSS_TERM_FORMULA.md), now read at the ε-signed level instead of the w_XY-level: w_XY(α) + w_XY(β) = 2 on the bond corresponds to ε_i(α) + ε_i(β) + ε_j(α) + ε_j(β) = (1 − 2w_XY^{ij}(α)) + (1 − 2w_XY^{ij}(β)) = 2 − 2·2 = −2 + 2 = 0. (Equivalent statements.)
-- Shadow-crossing bonds (e.g., XZ, YZ) violate the bond-sum rule; this is the F49c case and is outside the scope of the present proof.
+**Bond-sum rule (F49 Lemma 2, read per site):** For every nonzero (L_H^bond_b)_{αβ}, A + B is fixed by the bond Pauli class:
+- Shadow-balanced bonds (both bond Paulis in {X, Y} or both equal to Z; a leg on I makes the term a field): A + B = 0. This is the bond-sum rule of [the Cross-Term Formula proof, Lemma 2](PROOF_CROSS_TERM_FORMULA.md), now read at the ε-signed level instead of the w_XY-level: w_XY(α) + w_XY(β) = 2 on the bond corresponds to ε_i(α) + ε_i(β) + ε_j(α) + ε_j(β) = (2 − 2w_XY^{ij}(α)) + (2 − 2w_XY^{ij}(β)) = 4 − 2·2 = 0.
+- Shadow-crossing bonds (e.g., XZ, YZ) violate the bond-sum rule; they are F49c's, and under unequal rates the [per-letter law](PROOF_CROSS_TERM_FORMULA.md#per-letter-rates-light-along-x-y-and-z)'s.
 
 For shadow-balanced bonds (the only case we consider here), B = −A. Substituting:
 
@@ -151,14 +151,12 @@ Define G(bond_b, H) := Σ_{αβ} |(L_H^bond_b)_{αβ}|² · A². The asymmetry c
 
 To compute G, decompose the bond Pauli pairs by the value of A ∈ {−2, 0, +2}. For a single bond term `α_i ⊗ β_j` (single Pauli pair, no sum), the commutator action `[α_i ⊗ β_j, P_i ⊗ Q_j]` on bond Paulis P_i, Q_j produces a transition with definite ε-shift A at site i: `A = ε_i(target) + ε_i(source) = ε_i(α · P) + ε_i(P) = ε_i(P) · (ε_i(α · P) / ε_i(P) + 1)`. Tabulating: the bond commutator changes the bond letters according to the Pauli structure constants, and one can enumerate the 16 (P_i, Q_j) configurations directly.
 
-**Key A-classification (proven by direct enumeration over the 16 Pauli-pair transitions at a single bond):** for a bond term `α_i β_j` with α, β ∈ {X, Y, Z}, every nonzero Pauli-basis transition has
+**Key A-classification (proven by direct enumeration over the 16 Pauli-pair transitions at a single bond):** for a shadow-balanced bond term `α_i β_j`, every nonzero Pauli-basis transition has
 
-    A  =  ±2   if  (α, β) ∈ ZZ-class (both in {I, Z}, i.e., ZZ for genuine bond terms)
+    A  =  ±2   if  (α, β) = (Z, Z)
     A  =  0    if  (α, β) ∈ XY-class (XX, YY, XY, YX terms; all four bond-Paulis-in-{X, Y} configurations)
 
-The structural reason: a ZZ bond term is the commutator generator that flips bit_a on both bond sites simultaneously (since Z commutes with I, Z and anti-commutes with X, Y, so its commutator action takes Q_j ∈ {X, Y} ↔ Q_j' ∈ {Y, X} respectively, both ⊂ {X, Y}, keeping bond-site bit_a class). The non-trivial transition `(P_i Q_j) → (α P_i, β Q_j)` for ZZ has α_i acting as Z_i (flipping the bond bit_a of P_i only inside {X, Y} ↔ {X, Y} or {I, Z} ↔ {I, Z}, leaving ε_i invariant on P_i = I or Z, flipping it on P_i = X or Y), but with both ε-shifts at sites i, j carrying the SAME sign (`ε_i(α P_i) − ε_i(P_i)` and `ε_j(β Q_j) − ε_j(Q_j)` have the same sign because Z preserves bit_a-class of P_i, Q_j ∈ {X, Y} together or {I, Z} together via the bond-sum rule). Hence A = ε_i(source) + ε_i(target) attains ±2 (both signs at the same letter).
-
-For an XY-class bond term (XX, YY, XY, YX, i.e., both α, β ∈ {X, Y}), the commutator action flips bit_a on the affected bond site: XX takes (I_i, I_j) → (X_i, X_j) (no, XX in commutator: `[X_i X_j, P_i Q_j] = X_i [X_j, Q_j] · P_i + [X_i, P_i] · X_j Q_j`). On bond Paulis (P_i, Q_j) ∈ {I, X, Y, Z}², `[X_i, P_i]` is nonzero iff P_i ∈ {Y, Z} (anti-commuting), changing P_i ∈ {Y, Z} ↔ {Z, Y}. The output P_i' lies in the OPPOSITE bit_a-class from the input: X·Y = iZ has bit_a = 0 (Z), X·Z = −iY has bit_a = 1 (Y). So XX flips bit_a on both sites, giving A = ε_i(source) + ε_i(target) = 0 (since ε flips, one is +1 and the other is −1). The same holds for YY, XY, YX. Hence A = 0 for all XY-class bond terms.
+The reason: Z times a letter keeps its bit_a, so source and target carry the same ε at site i and A = 2ε_i = ±2; X or Y times a letter flips its bit_a, so the two ε cancel and A = 0.
 
 Combining: only the ZZ-fraction of `H_b` contributes to G(bond_b, H). For a bond Hamiltonian `H_b = Σ_t c_t · α_t^{(i)} β_t^{(j)}` decomposed into ZZ-class and XY-class parts:
 
@@ -223,7 +221,7 @@ All verifications pass at machine precision. Summary of per-bond Frobenius norms
 
 The closed form makes `‖{L_H, L_Dc}‖²_F` a quantitative two-piece diagnostic under non-uniform γ:
 
-- **Spectator part dominates at large N.** For uniform-γ scaling at fixed H and γ̄, the spectator part scales as `4γ̄² · (N−2) · ‖L_H‖²` (recovering the F49 uniform identity); the asymmetry part is `Σ_b G(bond_b, H) · (γ_i − γ_j)²` and is independent of N for fixed bond structure. The ratio spectator/asymmetry grows linearly in N.
+- **Spectator part dominates at large N.** For uniform-γ scaling at fixed H and γ̄, the spectator part scales as `4γ̄² · (N−2) · ‖L_H‖²` (recovering the F49 uniform identity); the asymmetry part is `Σ_b G(bond_b, H) · (γ_i − γ_j)²`. Both grow with the bond norms, 4^(N−2) times their two-site values; the spectator part has the further factor N − 2, so the ratio spectator/asymmetry grows linearly in N.
 - **Bond-asymmetry is the H-class fingerprint.** `G(bond_b, H) / ‖L_H^bond_b‖²` reads out the ZZ-fraction of the bond Hamiltonian: 4/3 for Heisenberg (ZZ is 1/3), 4 for Ising (ZZ is 100%), 0 for XY-class (no ZZ). Non-uniform γ extraction at fixed H can be inverted via the asymmetry signature: measure `‖{L_H, L_Dc}‖²` at multiple γ patterns, fit the (γ_i − γ_j)² coefficients per bond, recover the per-bond ZZ-content.
 - **Bit_a-class preservation is the structural source.** The bond-asymmetry coefficient G(bond_b, H) = 4·‖L_{ZZ-part}^bond_b‖² traces to a simple structural fact: ZZ bond terms preserve bit_a-class at each site (Z keeps {I, Z} ⊂ {I, Z} and {X, Y} ⊂ {X, Y}), so the per-site ε-signs add coherently (A = ±2). XY-class terms flip bit_a at both sites simultaneously, so the per-site ε-signs cancel (A = 0). The bond-asymmetry sensitivity to (γ_i − γ_j) is therefore a direct readout of how much of `H_b` is bit_a-class-preserving.
 - **Uniform-γ recovers F49.** At γ_l ≡ γ, the formula collapses to `4γ² · (N−2) · ‖L_H‖²_F`. The asymmetry vanishes, and the spectator part absorbs the entire F49 numerator. Conversely, the F49 cross-term ratio `R(N)² = (N−2)/(N·4^(N−1))` is preserved at uniform γ; for non-uniform γ, R depends on the specific γ pattern through both `Σ_b ‖L_H^bond_b‖² · Σ_{m ∉ bond_b} γ_m²` and `Σ_b G(bond_b, H) · (γ_i − γ_j)²`, so a single dimensionless R no longer exists.

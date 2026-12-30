@@ -99,14 +99,14 @@ and there are fields violating clause 2 whose spectrum pairs regardless; at N = 
 
 **T1 amplitude-damping residual (closed form, 2026-05-18):**
 - ‖M(T1)‖²_F = 4^(N−1)·[3·Σγ²+4·(Σγ)²]  (H-independent, γ_Z-independent; bit-exact N=2..5), at the F1 shift σ = Σγ_Z (zero for pure T1). The norm is a parabola in σ with its minimum at T1's spectral mean, σ = Σγ_Z + Σγ/2 (Σγ the T1 rates), where it is 4^(N−1)·3·Σγ²: the (Σγ)² term is the squared diagonal mean, as for depolarizing noise.
-- Π²-decomposition (Pythagorean orthogonal):
+- Split into M_anti = (M − Π·M·Π⁻¹)/2 and M_sym = (M + Π·M·Π⁻¹)/2 (the squared norms add, since conjugation by Π keeps the norm):
   - ‖M_anti(T1)‖²_F = 4^(N−1)·Σγ²  (F82/F84 amplitude-damping side)
-  - ‖M_sym(T1)‖²_F  = 4^(N−1)·[2·Σγ²+4·(Σγ)²]  (Π²-even complement)
+  - ‖M_sym(T1)‖²_F  = 4^(N−1)·[2·Σγ²+4·(Σγ)²]
 - Anchor: [the T1 residual closed-form proof](proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) (Statement + Step 7); typed: F1T1ResidualClosedForm, F1T1ResidualPi2Decomposition
 
 **Depolarizing-noise residual (closed form, 2026-05-18):**
 - With total per-site depolarizing rate γ_l divided equally as γ_l/3 among X,Y,Z, the centered F1 residual uses σ=Σγ_l and obeys ‖M_F1(depol)‖²_F = 4^(N−1)·(16/9)·Σγ_l² (H-independent, topology-independent; verified to machine precision at N=2..5).
-- Π²-decomposition: trivial, M_l is Pauli-basis-diagonal ⟹ M_anti = 0. The bare residual has `(16/9)Σγ²+16(Σγ)²`; centering removes its trace and the cross-site term.
+- Split under Π: trivial, the dissipator is Pauli-basis-diagonal ⟹ M_anti = 0. The bare residual has `(16/9)Σγ²+16(Σγ)²`; centering removes its trace and the cross-site term.
 - The spectral norm of the centered diagonal residual is (2/3)Σγ, H-free since that residual contains no H, not a trace projection of the bare one; F5's pair-sum shortfall is at least that and equals it exactly when F5's bound is attained.
 - Anchor: [the depolarizing residual closed-form proof](proofs/PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md); typed: F1DepolResidualClosedForm
 
@@ -1976,7 +1976,7 @@ Follows from the key identity ‖{L_H, L_Dc}‖² = 4γ²(N-2)‖L_H‖²
 γ-independent, J-independent, topology-independent. Depends only on N.
 
 **Valid for:** Any shadow-balanced bond coupling (both Paulis in {X,Y}
-or both Z; a leg on I makes a field, F49e): Heisenberg XXX, XXZ, XY model, Ising, DM interaction.
+or both Z; a leg on I makes a field, F49e): Heisenberg XXX, XXZ, XY model, Ising, the DM bond along Z (XY − YX).
 Uniform Z-dephasing, any graph, all N >= 2.
 **Breaks for:** Shadow-crossing couplings (X_iZ_j, Y_iZ_j), under Z light; under uniform
 depolarizing (every letter on every site at one rate) no coupling crosses and the constant holds for
@@ -2072,12 +2072,10 @@ B = 4γ_{i,a}² in any case.
 
 **Valid for:** any Hamiltonian of Pauli strings, any graph, Pauli dephasing with rates per site and
 letter (depolarizing in either convention, γ/3 or γ per letter), all N ≥ 2.
-**Breaks for:** amplitude damping, which is not diagonal in the Pauli basis (on the letter cube: two
-equal transverse lights, which F49e covers, plus one move per site, I → Z; the lights' part follows from
-F49e on any graph, the move's part is measured in closed form at uniform rate and coupling on chain, ring, star
-and complete graphs, N = 3 to 5 (the chain to N = 6): bond-additive for XX and XX+YY bonds; for Ising
-bonds the per-bond sum plus one term per pair of bonds sharing a site; Heisenberg the XX+YY part plus the
-Ising part; [the cross-term proof's Open questions](proofs/PROOF_CROSS_TERM_FORMULA.md#open-questions)).
+**Breaks for:** amplitude damping, which is not diagonal in the Pauli basis: on the letter cube two
+equal transverse lights, which F49e covers, plus one move per site, I → Z. The move's part is closed too, for
+bonds of XX, YY and ZZ at any couplings, rates and graph, and it adds to the lights' part
+([the cross-term proof, Amplitude damping](proofs/PROOF_CROSS_TERM_FORMULA.md#amplitude-damping)).
 **Verified:** exactly, integer data compared with ==, at N = 3, 4 for random term sets and random
 rates, the special cases at N = 2 to 5
 ([`f49_per_letter_cross_term_gate.py`](../simulations/mirror/f49_per_letter_cross_term_gate.py)).
@@ -3258,7 +3256,7 @@ mixed-letter bilinears (by linearity of M in H), and the Π²-even case
 <a id="f81"></a>
 ### F81. Π-conjugation of M decomposes into Π²-odd Hamiltonian commutator (Tier 1, verified bit-exact N=3,4)
 
-For any 2-bilinear Hamiltonian H decomposed by Π²-parity as H = H_even + H_odd (with H_odd the sum of Π²-odd Pauli bilinears, i.e., bit_b(P)+bit_b(Q) ≡ 1 mod 2), under uniform Z-dephasing:
+For any Hamiltonian H decomposed by Π²-parity as H = H_even + H_odd (with H_odd the sum of its Π²-odd Pauli words, an odd number of Y's and Z's together), under Z-dephasing at any site rates:
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd}
 
@@ -3303,7 +3301,7 @@ For any 2-body chain H whose non-truly bilinears are all Π²-odd (i.e., truly +
 <a id="f82"></a>
 ### F82. F81 + T1 amplitude damping correction (Tier 1, verified bit-exact N=2..5)
 
-For any 2-bilinear Hamiltonian H = H_even + H_odd under Z-dephasing plus T1 amplitude damping with per-site rates γ_T1_l:
+For any Hamiltonian H = H_even + H_odd under Z-dephasing plus T1 amplitude damping with per-site rates γ_T1_l:
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd} − 2 · D_{T1, odd}
 
@@ -3341,9 +3339,9 @@ N-scaling verified at N = 2, 3, 4, 5 (uniform γ_T1, coefficient √N · 2^(N−
 
 **Mechanism (T1 dissipator structure).** Single-site T1 acts on Pauli basis as: I → +γZ, X → −γ/2 X, Y → −γ/2 Y, Z → −γZ. Under Π² conjugation (signs (-1)^{bit_b}: I,X → +, Y,Z → −), only the (Z, I) entry flips sign. So D_{T1, local, odd} has matrix element +γ at (Z, I) and zero elsewhere. Multi-site: 4^(N−1) such "rest of qubits unchanged" entries per site, summed orthogonally over sites. That sign is the one place here where a convention shows: the framework's lowering operator is σ⁻ = (X+iY)/2 = [[0, 1], [0, 0]], taking |1⟩ → |0⟩. The other operator, (X−iY)/2 = [[0, 0], [1, 0]], which is the textbook σ⁻ when |0⟩ is read as spin-up rather than as the ground state, gives −γ instead. The other three rows and the closed form above are convention-independent, the closed form because it reads only the magnitude, which is why a norm check cannot see this sign at all. Derived entry by entry in [PROOF_F82_T1_DISSIPATOR_CORRECTION](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md).
 
-**Diagnostic interpretation.** f81_violation is a hardware-T1 readout that is independent of (a) the system's Hamiltonian, (b) the Z-dephasing rate γ_z, (c) the topology. Inverting recovers the RMS γ_T1 across sites. For the Marrakesh dataset (N=3, joint fit gives γ_T1 ≈ 0): F82 predicts f81_violation ≈ 0; any γ_T1 > 0.001 would have produced violation > 0.007, well above numerical noise.
+**Diagnostic interpretation.** f81_violation is a hardware-T1 readout that is independent of (a) the system's Hamiltonian, (b) the Z-dephasing rate γ_z, (c) the topology. Inverting recovers the RMS γ_T1 across sites. On the Marrakesh dataset (N=3) the joint fit gives γ_T1 ≈ 0, which F82 turns into f81_violation ≈ 0.
 
-**Valid for:** any 2-bilinear Hamiltonian H, Z-dephasing + T1 amplitude damping, any topology, any N ≥ 2.
+**Valid for:** any Hamiltonian H, Z-dephasing + T1 amplitude damping, any N.
 **Other dissipators:** the identity Π·M·Π⁻¹ = M − 2·L_{H_odd} − 2·D_{diss, odd} holds for any dissipator, and D_{diss, odd} can be read off the jump: for J = Σ_i c_i P_i it is the sum of the cross terms between strings of opposite bit_b. A single Pauli string has none, so X-, Y-, Z-noise, ZZ-dephasing and depolarizing leave f81_violation at exactly zero; a single traceless jump has an odd part exactly when its strings mix bit_b parity (the F61 claim's letter rule), and the odd parts of several jumps can cancel (σ⁻ against σ⁺ at equal rates). σ⁻ = (X+iY)/2 pairs X with Y, which is T1's whole odd part; an axis with both an X and a Y or Z component, such as (X+Z)/√2, mixes too, while (Y+Z)/√2 does not; the pair-decay jump σ⁻⊗σ⁻ has an odd part with ‖·‖²_F = (3/2)·γ²·4^(N−2) = 6·γ²·4^(N−3) for one pair of sites, the number [`2qubit_dissipator_exploration.py`](../simulations/2qubit_dissipator_exploration.py) found. The rule is derived, and the pair-decay number counted, in [the F82 proof's section on other dissipators](proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators); gate [`f82_dissipator_odd_part_gate.py`](../simulations/mirror/f82_dissipator_odd_part_gate.py).
 **Replaces:** the previously-empirical observation that f81_violation grows linearly with γ_T1; F82 is now an analytical theorem with closed-form scaling.
 **Verified:** the listed configurations at N = 3 and the uniform rate at N = 2, 3, 4, 5, machine-precision residual (5e-16).
@@ -3412,7 +3410,7 @@ The anti-fraction (= ‖M_anti‖²/‖M‖²) is
 <a id="f84"></a>
 ### F84. F82 generalized to thermal amplitude damping (Tier 1, verified bit-exact N=3)
 
-For any 2-bilinear Hamiltonian H under Z-dephasing plus thermal amplitude damping with per-site cooling rate γ_↓_l (σ⁻ channel) and heating rate γ_↑_l (σ⁺ channel):
+For any Hamiltonian H under Z-dephasing plus thermal amplitude damping with per-site cooling rate γ_↓_l (σ⁻ channel) and heating rate γ_↑_l (σ⁺ channel):
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd} − 2 · D_{AmplDamp, odd}
 
@@ -3431,7 +3429,7 @@ where Δγ_l = γ_↓_l − γ_↑_l is the *net* cooling rate at site l. F82 is
 |--------------------------|--------|-----------|----------|
 | (0.10, 0.00) cooling only (= F82) | 0.10 | 0.6928 | 0.6928 |
 | (0.00, 0.10) heating only | 0.10 | 0.6928 | 0.6928 |
-| (0.10, 0.10) detailed balance | 0.00 | 0.0000 | 0.0000 |
+| (0.10, 0.10) equal rates | 0.00 | 0.0000 | 0.0000 |
 | (0.10, 0.05) net cooling | 0.05 | 0.3464 | 0.3464 |
 | (0.05, 0.10) net heating | 0.05 | 0.3464 | 0.3464 |
 | (0.20, 0.05) strong cooling | 0.15 | 1.0392 | 1.0392 |
@@ -4993,7 +4991,7 @@ bit_b-homogeneous c), and direct Π-eigenspace L_H projection across 30
 random H (10 Hermitian + 10 non-Hermitian Pauli + 10 random complex matrix)
 at N = 2, 3 (14, all bit-exact).
 
-**Open:** connection to F104 / F105 / F106 (F87 Z₂³-cubed refinements).
+**Open:** connection to F103 / F105 / F106 (F87 Z₂³-cubed refinements).
 (Step 5 extension to non-Hermitian H closed Welle 11, 2026-05-27; see
 `docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md`. Structural derivation
 of the F87 ↔ F112 orthogonality closed 2026-06-10: scope inclusion +

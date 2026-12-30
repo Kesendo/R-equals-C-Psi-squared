@@ -128,7 +128,7 @@ def is_structurally_degenerate(terms, gamma_t1=None, gamma_pump=None):
     # between sites and it is 0.96; give the sites equal totals but different values and
     # it is 0.32. So compare the profiles elementwise.
     #
-    # Without this branch a standard thermal bath reported a vacuous BALANCED, and on a
+    # Without this branch a bath with equal σ⁻ and σ⁺ rates reported a vacuous BALANCED, and on a
     # non-uniform chain a spurious BROKEN -- the very defect the gate exists for, one
     # channel over. Found by review 2026-08-07; the predicate had been written as an iff
     # and was only a sufficient condition.

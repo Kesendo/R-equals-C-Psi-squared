@@ -3,18 +3,20 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.F1;
 
-/// <summary>Π²-orthogonal Pythagorean decomposition of the F1 T1-residual Frobenius norm
+/// <summary>Pythagorean split of the F1 T1-residual Frobenius norm along Π-conjugation
 /// (Tier 1 derived; pure-T1 case, no Hamiltonian, Z-dephasing absorbed by the +2Σγ·I shift).
 ///
-/// <para>The total residual norm of <see cref="F1T1ResidualClosedForm"/> splits orthogonally
-/// into Π²-antisymmetric and Π²-symmetric components,</para>
+/// <para>The total residual norm of <see cref="F1T1ResidualClosedForm"/> splits into those of
+/// M_anti = (M − Π·M·Π⁻¹)/2 and M_sym = (M + Π·M·Π⁻¹)/2. These are the halves under Π; the
+/// Π²-odd part of M holds both off-diagonal entries, I → Z and X → Y, and has the squared norm
+/// 4^(N−1)·2·Σγ².</para>
 ///
 /// <code>
 ///     ‖M_anti(T1)‖²_F  =  4^(N−1) · Σ_l γ²_T1_l                       (F82/F84 amplitude-damping content)
-///     ‖M_sym(T1)‖²_F   =  4^(N−1) · [ 2·Σ_l γ²_T1_l  +  4·(Σ_l γ_T1_l)² ]   (Π²-even complement)
+///     ‖M_sym(T1)‖²_F   =  4^(N−1) · [ 2·Σ_l γ²_T1_l  +  4·(Σ_l γ_T1_l)² ]
 /// </code>
 ///
-/// <para>By Π²-orthogonality the two pieces sum bit-exact to the parent total
+/// <para>Conjugation by Π keeps the norm, so the two squared norms sum to the parent total
 /// <see cref="F1T1ResidualClosedForm.Predict"/>:</para>
 ///
 /// <code>
@@ -22,17 +24,17 @@ namespace RCPsiSquared.Core.F1;
 ///                = 4^(N−1) · [ 3·Σγ² + 4·(Σγ)² ]
 /// </code>
 ///
-/// <para>Anti side. The Π²-antisymmetric part is exactly the F82/F84 amplitude-damping
+/// <para>Anti side. M_anti is exactly the F82/F84 amplitude-damping
 /// signature <c>D_{T1, odd}</c>: a single per-site (Z, I) Pauli-basis entry of weight γ_T1_l
 /// at each site. For pure T1 (no Hamiltonian) the F81 identity Π·M·Π⁻¹ = M − 2·D_{T1, odd}
 /// collapses M_anti directly onto D_{T1, odd}, so ‖M_anti‖²_F = ‖D_{T1, odd}‖²_F =
 /// √(Σγ²)·2^(N−1) squared = 4^(N−1)·Σγ² (matches F82 closed form). Both anti coefficients
 /// are local: (local, cross) = (1, 0).</para>
 ///
-/// <para>Sym side. The Π²-symmetric complement carries every Π²-even entry of the per-site
-/// kernel M_l = Π·D_T1·Π⁻¹ + D_T1: the diagonal (X, X), (Y, Y), (Z, Z) entries that produce
-/// the cooperative |tr(M_l)|² · 4^(N−2) cross-site sum, plus the residual local content not
-/// absorbed by the (Z, I) anti channel. The (local, cross) split is (2, 4).</para>
+/// <para>Sym side. M_sym carries the rest of the per-site kernel M_l = Π·D_T1·Π⁻¹ + D_T1: its
+/// four diagonal entries, −½, −½, −3/2, −3/2 on I, X, Y, Z in units of γ_T1_l, whose trace −4
+/// gives the cooperative |tr(M_l)|² · 4^(N−2) cross-site sum, and the entry X → Y that Π makes
+/// of I → Z. The (local, cross) split is (2, 4).</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md</c> Step 7 (Pythagorean
 /// split derived from F82's M_anti = D_{T1, odd} identity); parent total at
@@ -52,18 +54,18 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
     /// <summary>Coefficient of Σ γ²_T1 in ‖M_sym(T1)‖²_F: 2 = (parent total 3) − (anti local 1).</summary>
     public const double SymmetricLocalCoefficient = 2.0;
 
-    /// <summary>Coefficient of (Σ γ_T1)² in ‖M_sym(T1)‖²_F: 4 (whole cooperative piece is Π²-even).</summary>
+    /// <summary>Coefficient of (Σ γ_T1)² in ‖M_sym(T1)‖²_F: 4 (the whole cooperative piece).</summary>
     public const double SymmetricCrossCoefficient = 4.0;
 
     public F1T1ResidualPi2Decomposition()
-        : base("F1 T1-residual Π²-decomposition: ‖M_anti‖² = 4^(N−1)·Σγ², ‖M_sym‖² = 4^(N−1)·[2·Σγ² + 4·(Σγ)²]",
+        : base("F1 T1-residual, its halves under Π: ‖M_anti‖² = 4^(N−1)·Σγ², ‖M_sym‖² = 4^(N−1)·[2·Σγ² + 4·(Σγ)²]",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md Step 7 + " +
                "compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs (parent total) + " +
                "compute/RCPsiSquared.Core/F1/F1KnowledgeBase.cs")
     { }
 
-    /// <summary>Predicted ‖M_anti(T1)‖²_F (Π²-antisymmetric / F82-F84 amplitude-damping side).</summary>
+    /// <summary>Predicted ‖M_anti(T1)‖²_F (F82/F84 amplitude-damping side).</summary>
     public static double PredictAntisymmetric(int N, IReadOnlyList<double> gammaT1) =>
         PredictWithCoefficients(N, gammaT1, AntisymmetricLocalCoefficient, AntisymmetricCrossCoefficient);
 
@@ -71,7 +73,7 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
     public static double PredictAntisymmetricUniform(int N, double gammaT1) =>
         PredictUniformWithCoefficients(N, gammaT1, AntisymmetricLocalCoefficient, AntisymmetricCrossCoefficient);
 
-    /// <summary>Predicted ‖M_sym(T1)‖²_F (Π²-symmetric complement; cooperative cross-site piece lives here).</summary>
+    /// <summary>Predicted ‖M_sym(T1)‖²_F (the cooperative cross-site piece lives here).</summary>
     public static double PredictSymmetric(int N, IReadOnlyList<double> gammaT1) =>
         PredictWithCoefficients(N, gammaT1, SymmetricLocalCoefficient, SymmetricCrossCoefficient);
 
@@ -109,10 +111,10 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
     }
 
     public override string DisplayName =>
-        "F1 T1-residual Π²-decomposition: ‖M_anti‖² = 4^(N−1)·Σγ²; ‖M_sym‖² = 4^(N−1)·[2·Σγ²+4·(Σγ)²]";
+        "F1 T1-residual, its halves under Π: ‖M_anti‖² = 4^(N−1)·Σγ²; ‖M_sym‖² = 4^(N−1)·[2·Σγ²+4·(Σγ)²]";
 
     public override string Summary =>
-        "Π²-orthogonal Pythagorean split of the F1 T1-residual; anti side = F82/F84 " +
+        "Pythagorean split of the F1 T1-residual along Π-conjugation; anti side = F82/F84 " +
         "amplitude-damping content (local-only, coeffs (1, 0)); sym side carries the cooperative " +
         "cross-site piece (coeffs (2, 4)); the two sum bit-exact to F1T1ResidualClosedForm";
 
@@ -123,7 +125,7 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
             yield return new InspectableNode("statement (anti)",
                 summary: "‖M_anti(T1)‖²_F = 4^(N−1) · Σ_l γ²_T1_l  (F82/F84 amplitude-damping content)");
             yield return new InspectableNode("statement (sym)",
-                summary: "‖M_sym(T1)‖²_F  = 4^(N−1) · [ 2·Σ_l γ²_T1_l + 4·(Σ_l γ_T1_l)² ]  (Π²-even complement)");
+                summary: "‖M_sym(T1)‖²_F  = 4^(N−1) · [ 2·Σ_l γ²_T1_l + 4·(Σ_l γ_T1_l)² ]");
             yield return InspectableNode.RealScalar("anti local coefficient (Σγ²)", AntisymmetricLocalCoefficient);
             yield return InspectableNode.RealScalar("anti cross-site coefficient ((Σγ)²)", AntisymmetricCrossCoefficient);
             yield return InspectableNode.RealScalar("sym local coefficient (Σγ²)", SymmetricLocalCoefficient);
@@ -137,7 +139,7 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
                 summary: "anti side maps to F82 σ⁻ (vacuum) closed form; F84 generalises to thermal Δγ = γ_↓ − γ_↑");
             yield return new InspectableNode("derivation",
                 summary: "Step 7 of PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md: M_anti collapses onto D_{T1, odd}; " +
-                         "the Π²-orthogonal complement carries the remainder");
+                         "M_sym, orthogonal to it, carries the remainder");
             // Example values are computed (not hardcoded) so they stay in sync with the formulas above.
             const int exampleN = 3;
             const double exampleGamma = 0.1;

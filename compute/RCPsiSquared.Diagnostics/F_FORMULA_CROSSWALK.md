@@ -45,7 +45,7 @@ For Core-side F-formulas (Pauli, Lindblad, Symmetry, etc.) see
 
 | C# | F-formula | Proof | Confirmation |
 |----|-----------|-------|--------------|
-| `F82.T1DissipatorPrediction.PredictViolation` | ‖D_{T1, odd}‖_F = √(Σγ²)·2^(N−1) | [`PROOF_F82_T1_DISSIPATOR_CORRECTION.md`](../../docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md) | `palindrome_trichotomy` T1-amplification refutation |
+| `F82.T1DissipatorPrediction.PredictViolation` | ‖D_{T1, odd}‖_F = √(Σγ²)·2^(N−1) | [`PROOF_F82_T1_DISSIPATOR_CORRECTION.md`](../../docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md) | none (the `palindrome_trichotomy` fit gives γ_T1 ≈ 0, which leaves nothing to test) |
 | `F82.T1DissipatorPrediction.EstimateRmsT1FromViolation` | inverse: γ_T1, RMS = f81_violation / (√N · 2^(N−1)) | same | — |
 
 ## F83 — Π-decomposition prediction (anti-fraction)

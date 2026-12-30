@@ -180,7 +180,7 @@ public static class ConfirmationsRegistry
             Date: "2026-04-30",
             Machine: "ibm_marrakesh",
             JobId: "d7pol1e7g7gs73cf7j90",
-            Observable: "Per-category 2-qubit Pauli expectations (q0=4, q2=6) for four Hamiltonians, one per F87 Π²-class (XX+YY, XY+YX, YZ+ZY, XY+YZ)",
+            Observable: "Per-category 2-qubit Pauli expectations (q0=4, q2=6) for four Hamiltonians, one per Π²-class (XX+YY, XY+YX, YZ+ZY, XY+YZ)",
             PredictedValue:
                 "Trotter+γ_Z patterns at the path-fit γ_Z_eff: pi2_odd_pure ⟨X₀Z₂⟩, pi2_even_nontruly ⟨X₀X₂⟩, mixed ⟨Z₀X₂⟩, truly ⟨Y₀Z₂⟩. " +
                 "F83 anti-fractions = {1/2, 0, 1/6} structurally (closed form on H letters, a property of M against Π that the run does not measure).",
@@ -195,7 +195,7 @@ public static class ConfirmationsRegistry
             ExperimentDoc: "data/ibm_f83_signature_april2026/README.md",
             FrameworkPrimitive: "classify_pauli_pair + predict_pi_decomposition (F83 anti-fraction closed form); analysis simulations/f83_gamma_z_sweep.py and simulations/f83_hy_field_check.py",
             Description:
-                "F83 four-Hamiltonian fingerprint test on path [4,5,6], one Hamiltonian per F87 Π²-class. Each is separated from the other three at 21σ or more (σ of a difference of two readings) by at least one Pauli observable; the run tells four Hamiltonians apart, not the classes: XY+YX is the truly XX+YY with the middle qubit turned by (X+Y)/√2 (experiments/hardware/MARRAKESH_THREE_LAYERS.md), and S on every site carries YZ+ZY onto −(XZ+ZX), a Π²-odd pair whose F83 anti-fraction is 1/2, both frames keeping the Z-dephasing (simulations/soft_frame_turn_gate.py G3, simulations/pi2_lens_and_t1_silence_gate.py G5). " +
+                "F83 four-Hamiltonian fingerprint test on path [4,5,6], one Hamiltonian per Π²-class. Each is separated from the other three at 21σ or more (σ of a difference of two readings) by at least one Pauli observable; the run tells four Hamiltonians apart, not the classes: XY+YX is the truly XX+YY with the middle qubit turned by (X+Y)/√2 (experiments/hardware/MARRAKESH_THREE_LAYERS.md), and S on every site carries YZ+ZY onto −(XZ+ZX), a Π²-odd pair whose F83 anti-fraction is 1/2, both frames keeping the Z-dephasing (simulations/soft_frame_turn_gate.py G3, simulations/pi2_lens_and_t1_silence_gate.py G5). " +
                 "γ_Z_eff differs between the two runs (0.03 on [4,5,6] on 2026-04-30 vs 0.10 on [48,49,50] on 2026-04-26), a factor of about three not yet explained; effective dephasing absorbs coherent gate errors, idle decoherence, and crosstalk.",
             QubitPath: new[] { 4, 5, 6 }),
 

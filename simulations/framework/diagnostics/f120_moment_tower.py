@@ -105,7 +105,7 @@ def predict_pump_slope(H, j, delta_gamma_l):
     with Δγ_l = γ↓_l − γ↑_l the per-site net cooling rate (σ⁻ minus σ⁺). The
     slope is exactly dephasing-blind, blind to the H generating the dynamics
     (only the measured polynomial enters), and zero at detailed balance
-    (Δγ ≡ 0, the F84 vacuum-only statement).
+    (Δγ ≡ 0: equal σ⁻ and σ⁺ rates).
 
     Args:
         H: Hermitian 2^N × 2^N Hamiltonian (the MEASURED polynomial's base).

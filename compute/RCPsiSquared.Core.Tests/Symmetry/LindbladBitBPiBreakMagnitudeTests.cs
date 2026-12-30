@@ -323,8 +323,8 @@ public class LindbladBitBPiBreakMagnitudeTests
         var piOp = PiOperator.BuildFull(N, PauliLetter.Z);
         var piInv = piOp.ConjugateTranspose(); // Π is unitary signed permutation; Π⁻¹ = Π†.
 
-        // Split M into M_sym (Π²-even) + M_anti (Π²-odd), then refine M_anti into
-        // ±i Π-eigenvalue projectors (the F112 asymmetry = ‖M_+i‖² − ‖M_-i‖²).
+        // Split M into its halves under Π, M_sym and M_anti, and M_anti into
+        // (M_anti ∓ i·Π·M_anti·Π⁻¹)/2 (the F112 asymmetry = ‖M_+i‖² − ‖M_-i‖²).
         var piMpi = piOp * M * piInv;
         var mAnti = (M - piMpi) / 2.0;
         var piMAntiPiInv = piOp * mAnti * piInv;

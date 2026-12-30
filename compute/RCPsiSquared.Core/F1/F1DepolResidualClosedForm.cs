@@ -22,7 +22,7 @@ namespace RCPsiSquared.Core.F1;
 ///   <item>Topology-independent: depolarizing is per-site only, no (B, D2) graph dependence.</item>
 ///   <item>Purely per-site: (16/9)·Σγ²; F1 centering removes the bare residual's
 ///         cooperative 16·(Σγ)² term exactly.</item>
-///   <item><b>Π²-decomposition is trivial:</b> M_l is Pauli-basis-diagonal, so
+///   <item><b>The split under Π is trivial:</b> the dissipator is Pauli-basis-diagonal, so
 ///         Π·M·Π⁻¹ = M exactly and M_anti = 0. Contrast T1, whose M_anti = D_{T1, odd}
 ///         carries F82/F84 amplitude-damping content.</item>
 ///   <item><b>F1 shift σ = Σγ.</b> It removes the diagonal mean but not the ±2γ/3
@@ -104,8 +104,8 @@ public sealed class F1DepolResidualClosedForm : Claim
             yield return new InspectableNode("orthogonality",
                 summary: "depol block Frobenius-orthogonal to H and Z blocks; cross-terms vanish identically; " +
                          "no graph-parameter (B, D2) dependence (depol is per-site only)");
-            yield return new InspectableNode("Π²-decomposition (trivial)",
-                summary: "M_l is Pauli-basis-diagonal ⟹ Π·M·Π⁻¹ = M exactly ⟹ M_anti = 0 " +
+            yield return new InspectableNode("split under Π (trivial)",
+                summary: "the dissipator is Pauli-basis-diagonal ⟹ Π·M·Π⁻¹ = M exactly ⟹ M_anti = 0 " +
                          "(contrast T1, whose M_anti = D_{T1, odd} carries F82/F84 amplitude-damping content)");
             yield return new InspectableNode("F1-centering shift σ = Σγ",
                 summary: "Adding 2Σγ·I removes the bare residual's mean and cross-site term, leaving local " +

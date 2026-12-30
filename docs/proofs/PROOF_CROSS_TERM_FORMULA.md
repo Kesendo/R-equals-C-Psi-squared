@@ -10,23 +10,25 @@
 **Scope:** Any bond coupling α_i β_j with both letters in {X,Y} or both
 equal to Z (a leg on I makes the term a field, which the section
 *Per-letter rates* treats), on any graph, uniform Z-dephasing.
-This includes Heisenberg XXX, XXZ, XY model, Ising, DM interaction.
-**Does NOT establish:** amplitude damping, the one noise considered here that is not
-diagonal in the Pauli basis (its values, measured, are under Open questions). Shadow-crossing couplings (X_i Z_j,
-Y_i Z_j) are F49c, non-uniform γ is F49d, and light along X, Y and Z per
-site, depolarizing included, is the section *Per-letter rates* below.
+This includes Heisenberg XXX, XXZ, XY model, Ising and the DM
+bond along Z (XY − YX).
+**Treated elsewhere:** shadow-crossing couplings (X_i Z_j, Y_i Z_j) are
+F49c, non-uniform γ is F49d; light along X, Y and Z per site,
+depolarizing included, is the section *Per-letter rates* below, and
+amplitude damping, the one noise considered here that is not diagonal in
+the Pauli basis, the section after it, for bonds of XX, YY and ZZ.
 
 ---
 
 ## Abstract
 
-The cross term measures how much the oscillatory and dissipative parts of the dynamics fail to be orthogonal. For N ≥ 2 qubits with any shadow-balanced bond coupling on any graph under uniform Z-dephasing, the normalized anticommutator of the Hamiltonian superoperator L_H with the centered dissipator L_Dc = L_D + Nγ·I is a pure geometric constant:
+The cross term measures how much the oscillatory and dissipative parts of the dynamics fail to anticommute. For N ≥ 2 qubits with any shadow-balanced bond coupling on any graph under uniform Z-dephasing, the normalized anticommutator of the Hamiltonian superoperator L_H with the centered dissipator L_Dc = L_D + Nγ·I is a pure geometric constant:
 
     ‖{L_H, L_Dc}‖ / (‖L_H‖ · ‖L_Dc‖) = √((N−2) / (N · 4^(N−1))),
 
-independent of γ, of J, and of the graph topology. At N=2 it is exactly zero: oscillation and cooling are orthogonal and the dynamics splits cleanly, the Pythagorean decomposition that makes the single bond special. At N ≥ 3 it is nonzero and fixed by size alone. The proof turns on one structural fact, the bond-sum rule: every Hamiltonian transition in the Pauli basis carries XY-weight summing to 2 at its bond, which cancels the bond-site contribution to the anticommutator and leaves only the N−2 spectator sites to carry variance, hence the (N−2) in the numerator.
+independent of γ, of J, and of the graph topology. At N=2 it is exactly zero: oscillation and cooling anticommute and the square of the generator splits cleanly, the Pythagorean decomposition that makes the single bond special. At N ≥ 3 it is nonzero and fixed by size alone. The proof turns on one structural fact, the bond-sum rule: every Hamiltonian transition in the Pauli basis carries XY-weight summing to 2 at its bond, which cancels the bond-site contribution to the anticommutator and leaves only the N−2 spectator sites to carry variance, hence the (N−2) in the numerator.
 
-This constant is the algebraic engine of TIME_IRREVERSIBILITY_EXCLUSION: the **Frobenius orthogonality** of oscillation and cooling exists only at N=2, and the cross term is the exact measure of its loss at every larger size. (TIME_IRREVERSIBILITY_EXCLUSION reads that loss as an arrow-of-time interpretation; the "undo cooling without disturbing oscillation" gloss is interpretive, not literal, dynamical separability is governed by the *commutator* [L_H, L_Dc], which is nonzero at all N including N=2. The formula here is a clean geometric statement about Frobenius orthogonality.) Its shadow-crossing sibling F49c (X_i Z_j, Y_i Z_j couplings that mix light and lens) shifts the numerator N−2 → N−1, because the bond sites then carry variance 1 instead of 0. Typed as F49.
+This constant is the algebraic engine of TIME_IRREVERSIBILITY_EXCLUSION: oscillation and cooling anticommute only at N=2, and the cross term is the exact measure of the loss at every larger size. (TIME_IRREVERSIBILITY_EXCLUSION reads that loss as an arrow-of-time interpretation; the "undo cooling without disturbing oscillation" gloss is interpretive, not literal, dynamical separability is governed by the *commutator* [L_H, L_Dc], which for Heisenberg bonds is nonzero at every N, N=2 included.) Its shadow-crossing sibling F49c (X_i Z_j, Y_i Z_j couplings that mix light and lens) shifts the numerator N−2 → N−1, because the bond sites then carry variance 1 instead of 0. Typed as F49.
 
 ## Theorem
 
@@ -144,14 +146,12 @@ every nonzero Pauli-basis transition changes both bond sites.
 
 *Proof.* The commutator is:
 
-    [alpha x beta, P x Q] = [alpha, P] x (beta Q) + (P alpha) x [beta, Q]
+    [alpha x beta, P x Q] = (alpha P) x (beta Q) - (P alpha) x (Q beta)
 
-Suppose site j does not change, i.e. [beta, Q] = 0. Then Q in {I, beta}.
-The output at site j is beta * Q. If Q = I: output = beta (not I). If
-Q = beta: output = I (not beta). In both cases the output differs from
-the input. Contradiction: site j does change.
-
-The same argument applies to site i. QED.
+Both products carry, up to a phase, the letter alpha P on site i and the
+letter beta Q on site j. Multiplying a letter by a letter other than I
+always gives another letter. So wherever the commutator is not zero,
+both bond sites change. QED.
 
 **Corollary.** For any two bonds e = (i,j) and e' = (k,l) on a graph
 (whether or not they share a site), their Pauli-basis transition
@@ -269,6 +269,46 @@ The pieces nearest to the rest: Step 1's ε_k and the A-classification of the no
 
 ---
 
+## Amplitude damping
+
+Loss by σ⁻ at rate γ_l on site l is not diagonal in the Pauli basis, so Step 5's pointwise product does not apply as it stands. On the letter cube it is two equal transverse lights, γ_l/4 along X and along Y, which the per-letter section covers, plus one move per site, M_l = |Z⟩⟨I|, which turns the letter I into Z and takes every other letter to zero. L_Dc = L_D + (Σ_l γ_l/2)·I is centred as in F137. Write M = Σ_l γ_l·M_l and G = Σ_l γ_l^2, and let the bond b = (i, j) carry x_b·XX + y_b·YY + z_b·ZZ, with any real couplings, on any graph. Then
+
+    ||{L_H, L_Dc}||^2 = ||{L_H, lights}||^2 + ||{L_H, M}||^2
+
+    ||{L_H, lights}||^2 = 8 · 4^(N−2) · Σ_b [ 2·(x_b^2 + y_b^2 + z_b^2)·Σ_{m ∉ b} γ_m^2 + (x_b^2 + y_b^2)·(γ_i − γ_j)^2 ]
+
+    ||{L_H, M}||^2 = 16 · 4^(N−2) · ( Σ_b [ (x_b^2 + y_b^2 + z_b^2)·(2G − γ_i^2 − γ_j^2) − 2·x_b·y_b·γ_i·γ_j ]
+                                       + 2·Σ z_lm·z_mk·γ_l·γ_k ),
+
+the last sum over the pairs of bonds (l, m), (m, k) that share a site.
+
+**The lights.** This is the per-letter theorem with g_l^2 = γ_l^2/8, B = (γ_i − γ_j)^2/4 for XX and YY and B = 0 for ZZ, and ||L_H^τ||^2 = 32·h^2·4^(N−2) for a term of coupling h.
+
+**The two parts are orthogonal.** The lights are diagonal, so an entry of {L_H, lights} joins two strings whose product is the string of a term τ. An entry of {L_H, M_l} joins two strings whose product is a term's string times Z_l. Every term commutes with X^⊗N and Z_l does not, so no entry belongs to both.
+
+**The move.** Write a_L and a_R for multiplication by the letter a from the left and from the right. A term τ = h·a_i·a_j gives L_τ = −ih·(a_L ⊗ a_L − a_R ⊗ a_R) on its bond. On a site l off the bond M_l commutes with L_τ, so {L_τ, M_l} = 2·L_τ·M_l, of squared norm 32·h^2·4^(N−2). On a site of the bond, for the letter X,
+
+    {X_L, M} = |Z⟩⟨X| − i|Y⟩⟨I|,    {X_R, M} = |Z⟩⟨X| + i|Y⟩⟨I|,
+
+    {L_τ, M_i} = −ih·( |Z⟩⟨X| ⊗ (X_L − X_R) − i|Y⟩⟨I| ⊗ (X_L + X_R) ),
+
+two orthogonal parts of squared norm 8·h^2 each, together 16·h^2·4^(N−2). Y is X turned about Z. For the letter Z both anticommutators are |I⟩⟨I| + |Z⟩⟨Z|, {L_τ, M_i} = −ih·(|I⟩⟨I| + |Z⟩⟨Z|) ⊗ (Z_L − Z_R), again 16·h^2·4^(N−2). With the rates, one term contributes 16·h^2·(2G − γ_i^2 − γ_j^2)·4^(N−2).
+
+Two of these pieces, {L_τ, M_l} and {L_τ′, M_l′}, overlap only where τ·Z_l and τ′·Z_l′ are the same string, that is where τ·τ′ = Z_l·Z_l′ up to a phase. Within one term that asks for l = l′. Between two terms it happens twice. On one bond XX·YY is ZZ, so XX with M_i meets YY with M_j and XX with M_j meets YY with M_i, together −32·x_b·y_b·γ_i·γ_j·4^(N−2). And two ZZ bonds (l, m), (m, k) have the product Z_l·Z_k: each with its own end site, and each with the other's, give 16·z_lm·z_mk·γ_l·γ_k·4^(N−2) apiece. ∎
+
+At one rate γ and one coupling J the move's part is 32·γ^2·J^2·4^(N−2) times
+
+| bonds | any graph | open chain |
+|---|---|---|
+| XX | (N − 1)·\|E\| | (N − 1)^2 |
+| XX + YY | (2N − 3)·\|E\| | (N − 1)(2N − 3) |
+| ZZ | (N − 1)·\|E\| + Σ_v C(deg v, 2) | N^2 − N − 1 |
+| XX + YY + ZZ | (3N − 4)·\|E\| + Σ_v C(deg v, 2) | 3N^2 − 6N + 2 |
+
+**Verified** exactly, integer data compared with ==, by [`cube_old_questions_gate.py`](../../simulations/mirror/cube_old_questions_gate.py) G8: random couplings, rates and graphs at N = 2 to 4 for the three formulas and the orthogonality, and the table on chains to N = 6 and on rings, stars and complete graphs at N = 3 to 5.
+
+---
+
 ## Scope and Limitations
 
 ### Valid for
@@ -298,30 +338,7 @@ The pieces nearest to the rest: Step 1's ε_k and the A-classification of the no
   diagonal in the Pauli basis but with site-dependent eigenvalues.
   The spectator variance calculation changes.
   **ANSWERED (2026-05-18):** closed by [F49 non-uniform γ extension](PROOF_F49_NONUNIFORM_GAMMA_EXTENSION.md) (F49, Tier 1). The closed form splits into a spectator part `4·Σ_b‖L_H^bond‖²·Σ_{m∉bond}γ_m²` plus a bond-asymmetry part `Σ_b G(bond,H)·(γ_i−γ_j)²`, with `G = 4·‖ZZ-part of the bond‖²` (Heisenberg 4/3, Ising 4, XY and soft XY+YX 0); bit-exact at N=3,4,5.
-- **Amplitude damping:** its L_D is not diagonal in the Pauli basis, so
-  Step 5's pointwise product does not apply as it stands. On the letter
-  cube it is two equal transverse lights, γ/4 along X and along Y, which
-  the per-letter section covers, plus one move per site, I → Z (M(I) = Z,
-  M(X) = M(Y) = M(Z) = 0, per site at rate γ), with L_Dc = L_D + (N γ/2)·I,
-  F137's centre; M is the (Z, I) entry of the one-site dissipator that F137's
-  thermal paragraph reads. The lights' part is derived, on any graph, for bonds
-  whose two letters see equal light (both letters in {X, Y}, or both Z): the per-letter
-  section with γ/4 along X and Y gives γ²·((N − 2)/2)·‖L_H‖². The move's part is
-  **measured**, at uniform rate γ and coupling J (H = J·Σ σσ): {L_H, lights} and
-  {L_H, M} are orthogonal, and on the chain ‖{L_H, M}‖² = 32(N − 1)²,
-  32(N − 1)(2N − 3), 32(N² − N − 1) and 32(3N² − 6N + 2), each times
-  γ²J²·4^(N−2), for XX, XX+YY, Ising and Heisenberg bonds, the Heisenberg value
-  the sum of the XX+YY and Ising ones; read off N = 2 to 5 and predicted exactly
-  at N = 6. On ring, star and complete graphs (N = 3 to 5) the XX and XX+YY parts
-  are bond-additive, |E|·32(N − 1) and |E|·32(2N − 3) times γ²J²·4^(N−2), the
-  chain values being the case |E| = N − 1. The Ising part is not: it is
-  32·[(N − 1)·|E| + Σ_v C(deg v, 2)]·γ²J²·4^(N−2), each pair of bonds sharing a
-  site adding 32·γ²J²·4^(N−2); on the chain, with N − 2 such pairs, the Ising
-  part is 32(N² − N − 1)·γ²J²·4^(N−2). The
-  Heisenberg part is the XX+YY part plus the Ising part on every graph read, and
-  the orthogonality holds for all four bond types there. Not derived
-  ([`cube_old_questions_gate.py`](../../simulations/mirror/cube_old_questions_gate.py) G8, integer data compared with ==). (Depolarizing is diagonal, a Pauli channel, and is
-  answered in the per-letter section.)
+
 - **Shadow-crossing couplings:** is there a modified formula for
   couplings like X_i Z_j? If so, it would involve additional bond-site
   variance beyond N-2.
@@ -341,10 +358,9 @@ The pieces nearest to the rest: Step 1's ε_k and the A-classification of the no
 
 ---
 
-*The Frobenius angle between oscillation and cooling is sqrt((N-2)/(N * 4^(N-1))).
-It vanishes at N=2. It is small at N=3. It shrinks exponentially. But it
-is never zero again. (TIME_IRREVERSIBILITY_EXCLUSION reads this as the algebraic
-content of an arrow of time, a Tier-3 interpretation; the formula itself is a
-geometric statement about Frobenius orthogonality, not a time-reversal theorem.)*
+*The cross term between oscillation and cooling is 2·gamma·sqrt(N-2) times the
+norm of L_H. It vanishes at N=2, and it is never zero again.
+(TIME_IRREVERSIBILITY_EXCLUSION reads this as the algebraic content of an arrow
+of time, a Tier-3 interpretation, not a time-reversal theorem.)*
 
 *Thomas Wicht, Claude (Anthropic), April 13, 2026*

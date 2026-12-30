@@ -78,12 +78,8 @@ def test_F77_dephase_letter_validation():
 
 
 def test_F77_su2_rotation_equivalence():
-    """SU(2) rotation: hard count is identical across the three dephasing letters
-    when each is tested against its own resonant Klein-cell pair family.
-
-    Three Z₂³-homogeneous pairs (one in each Klein cell), each tested under
-    matching dephasing — all should be hard with identical eigenvalue-pair
-    error magnitude (up to floating-point).
+    """A turn of all sites that takes Z to X or to Y takes IIZ+ZZZ under Z light to
+    IIX+XXX under X light and to IIY+YYY under Y light: each is hard under its own letter.
     """
     chain = fw.ChainSystem(N=4)
     # Match each pair to its resonant dephasing letter and confirm 'hard'.

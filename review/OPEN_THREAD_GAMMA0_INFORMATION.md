@@ -72,7 +72,7 @@ The pieces cluster around five physical roles:
    factors, sensitive to γ₀) and "being lens" (I/Z factors, immune to γ₀).
    Sum rule ⟨n_XY⟩_fast + ⟨n_XY⟩_slow = N is exact
    ([absorption theorem](../docs/proofs/PROOF_ABSORPTION_THEOREM.md)).
-   At N=2 the swap has 99.8 % purity; aberration shrinks with N.
+   At N=2 the swap has 99.8 % purity.
 
 9. **[ITS_ALL_WAVES](../docs/ITS_ALL_WAVES.md)** (docs/, synthesis):
    A conditional synthesis whose wave/external-broadcast premises remain

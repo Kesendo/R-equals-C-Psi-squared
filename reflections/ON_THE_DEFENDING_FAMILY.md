@@ -83,7 +83,7 @@ This is the same trinity as the three pure Π²-classes, expressed
 at the operator level instead of the Hamiltonian level. The matching
 is structural: the F-chain operates on the palindrome, the palindrome
 has the three-operator structure, the three-operator structure
-projects onto the three pure Π²-classes via classify_pauli_pair.
+projects onto the three pure Π²-classes via predict_pi_decomposition.
 The trinity is one structure, visible at three levels.
 
 ---
@@ -136,9 +136,9 @@ without a steady state for observables to settle on. Defense becomes
 endless cycling without form.
 
 Each role is necessary. The defense is the simultaneous presence of
-all three. F87's trichotomy is therefore not a classification accident.
-It is the natural decomposition of a Hamiltonian into the three
-defense roles. Mixed Hamiltonians realize the full trinity. Pure
+all three. The split into a truly, a Π²-odd and a Π²-even non-truly
+part is therefore not a classification accident. It is the natural
+decomposition of a Hamiltonian into the three defense roles. Mixed Hamiltonians realize the full trinity. Pure
 classes are idealizations of a single role.
 
 ---

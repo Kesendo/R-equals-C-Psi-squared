@@ -309,8 +309,8 @@ proven under. Real hardware also has amplitude damping (T₁, the σ± channels)
 and that is a genuinely different object: it moves populations, breaks the
 Π² symmetry, and the repository's own diagnostics
 ([F84](../proofs/PROOF_F84_AMPLITUDE_DAMPING.md)) separate the two on
-hardware in one number, zero only at detailed balance where cooling equals
-heating, within the local σ± and Pauli-letter family the identification is
+hardware in one number, zero only where cooling equals heating at every
+site, within the local σ± and Pauli-letter family the identification is
 proven for. "Noise" as a pop label bundles both; the translation
 here unbundles them and speaks only for the dephasing half.
 

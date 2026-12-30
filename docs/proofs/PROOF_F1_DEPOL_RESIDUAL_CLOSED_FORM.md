@@ -34,7 +34,7 @@ Three structural facts follow immediately and are verified to machine precision:
 
 1. **Per-site only.** No graph-parameter (B, D2) dependence: the centered residual scales only with `Σγ²`; its cross-site term is zero.
 2. **Hamiltonian-independent.** L_depol does not couple to H, and the depol-block is Frobenius-orthogonal to the H-block (same proof structure as T1 in [F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) Step 6).
-3. **Π²-decomposition is trivial.** M is Pauli-basis-diagonal, so Π·M·Π⁻¹ = M exactly (not just Π²·M·Π²⁻¹ = M). Hence M_anti = 0 and ‖M_sym‖² = ‖M‖². Contrast T1 where M_anti = D_{T1, odd} carries the F82/F84 amplitude-damping content; depol has no σ⁻-style off-diagonal Pauli-basis channel.
+3. **The split under Π is trivial.** L_depol is Pauli-basis-diagonal, so Π² fixes it and Π fixes M = Π·L_depol·Π⁻¹ + L_depol + 2Σγ·I. Hence M_anti = 0 and ‖M_sym‖² = ‖M‖². Contrast T1 where M_anti = D_{T1, odd} carries the F82/F84 amplitude-damping content; depol has no σ⁻-style off-diagonal Pauli-basis channel.
 
 ## Conventions
 
@@ -136,7 +136,7 @@ Substituting into the Frobenius norm of M_depol:
 
 For comparison only, assembling the bare kernels before centering gives `4^(N−1)[(16/9)Σγ_l²+16(Σγ_l)²]`. The F1 shift removes the second term exactly.
 
-### Step 6: Π²-decomposition is trivial (M_anti = 0)
+### Step 6: The split under Π is trivial (M_anti = 0)
 
 The centered per-site M_l = diag(+2/3, +2/3, −2/3, −2/3) is **Pauli-basis-diagonal**. The multi-site M_depol = Σ_l γ_l · M_l^{(super)} is therefore also diagonal in the Pauli-string basis. Π swaps equal entries within the (I,X) and (Y,Z) pairs, so conjugation acts as the identity.
 
@@ -145,14 +145,14 @@ For our centered M_l, the diagonal pairs (I, X) both carry value +2/3, and the p
     Π · M_l · Π⁻¹ = M_l    (exactly, per site)
     ⟹ Π · M_depol · Π⁻¹ = M_depol    (exactly, multi-site).
 
-Therefore the Π²-orthogonal Pythagorean split of M_depol degenerates:
+Therefore the split of M_depol into M_anti and M_sym degenerates:
 
     M_anti(depol) = (M − Π·M·Π⁻¹) / 2 = 0,
     M_sym(depol)  = (M + Π·M·Π⁻¹) / 2 = M,
     ‖M_anti(depol)‖² = 0,
     ‖M_sym(depol)‖²  = ‖M_F1(depol)‖² = 4^(N−1) · (16/9)·Σγ².
 
-This is the structural distinction from [F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) Step 7: T1's M_l has off-diagonal entries (the (Z, I) channel from σ⁻ amplitude damping plus the (Y, X) entry produced by Π conjugation), giving a non-trivial Π²-anti-symmetric piece ‖M_anti(T1)‖² = 4^(N−1)·Σγ² that maps onto F82's D_{T1, odd}. Depolarizing has no such off-diagonal Pauli-basis channel: every Pauli decays into itself, so the per-site D_l is diagonal, Π conjugation merely permutes (already-equal) diagonal values, and the Π²-anti-symmetric piece vanishes identically.
+This is the structural distinction from [F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) Step 7: T1's M_l has off-diagonal entries (the (Z, I) channel from σ⁻ amplitude damping plus the (Y, X) entry produced by Π conjugation), giving a half M_anti(T1) = (M − ΠMΠ⁻¹)/2 that is not zero: it is D_{T1, odd} of F82, with ‖M_anti(T1)‖² = 4^(N−1)·Σγ². Depolarizing has no such off-diagonal Pauli-basis channel: every Pauli decays into itself, so the per-site D_l is diagonal, Π conjugation merely permutes (already-equal) diagonal values, and that half vanishes identically.
 
 A companion typed claim `F1DepolResidualPi2Decomposition` would be 150 lines for the single fact M_anti = 0. The point is inlined as an `ExtraChildren` node on the parent claim instead; see [`F1DepolResidualClosedForm`](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs).
 
@@ -205,7 +205,7 @@ The closed form makes the centered F1 depol-block residual a quantitative, **Ham
 - **F1 palindrome equation** ([`docs/ANALYTICAL_FORMULAS.md` F1](../ANALYTICAL_FORMULAS.md#f1-palindrome-equation-tier-1-proven), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)): the underlying Π·L·Π⁻¹ + L + 2Σγ·I = 0 identity for Z-dephasing.
 - **F5 depolarizing error** ([`docs/ANALYTICAL_FORMULAS.md` F5](../ANALYTICAL_FORMULAS.md), [Why Depolarizing Noise Breaks the Palindrome](../../experiments/mirror/DEPOLARIZING_PALINDROME.md)): the extreme pair-sum shortfall, at least `(2/3)Σγ`, the spectral norm of the centered diagonal residual, and equal to it when F5's bound is attained.
 - **F83 residual norm of the Hamiltonian block** ([`docs/ANALYTICAL_FORMULAS.md` F83](../ANALYTICAL_FORMULAS.md#f83), [its proof, Step 2](PROOF_F83_PI_DECOMPOSITION_RATIO.md)): companion closed form for the Hamiltonian block.
-- **F1 T1-residual closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md)): sibling closed form for amplitude damping; contrasts with depol via the Π²-decomposition non-triviality (T1's M_anti = D_{T1, odd}, depol's M_anti = 0).
+- **F1 T1-residual closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md)): sibling closed form for amplitude damping; contrasts with depol in the half under Π (T1's M_anti = D_{T1, odd}, depol's M_anti = 0).
 
 ### Typed claims
 

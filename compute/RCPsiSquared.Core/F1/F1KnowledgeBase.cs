@@ -18,7 +18,7 @@ namespace RCPsiSquared.Core.F1;
 ///   <item>Tier-1 derived: <see cref="PalindromeIdentity"/> (F1 itself), main and
 ///         single-body residual scaling claims (<see cref="MainScaling"/>,
 ///         <see cref="SingleBodyScaling"/>), the T1 amplitude-damping closed form
-///         (<see cref="T1ResidualClosedForm"/>) and its Π²-orthogonal Pythagorean
+///         (<see cref="T1ResidualClosedForm"/>) and its Pythagorean
 ///         split into M_anti (F82/F84 amplitude-damping content) and M_sym
 ///         (<see cref="T1ResidualPi2Decomposition"/>), the depolarizing-noise
 ///         closed form (<see cref="DepolResidualClosedForm"/>), and the F49

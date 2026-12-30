@@ -9912,21 +9912,20 @@ public static class OpenArcsRegistry
             ParkedAt: "Repaired in the copies family D touched (PRIMORDIAL_QUBIT_ALGEBRA, docs/proofs/README entry 7, " +
                 "which now say 'anticommute' or 'orthogonal in the square'). Still carrying the label for this " +
                 "object: docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md (scope line, sections 1, 3, 4, the " +
-                "closing, about twelve places), docs/proofs/PROOF_CROSS_TERM_FORMULA.md (line 29 and the closing, " +
-                "'Frobenius angle'; and the abstract's 'the dynamics splits cleanly' at N = 2, true of L_c^2 only, " +
-                "the flow's commutator being nonzero), docs/proofs/INCOMPLETENESS_PROOF.md (the end of section 6), the Proven row of the closing " +
-                "table in docs/WEAKNESSES_OPEN_QUESTIONS.md, the time-exclusion root description in " +
-                "RCPsiSquared.Cli InspectCommand.cs, the typed " +
+                "closing, about twelve places), docs/proofs/INCOMPLETENESS_PROOF.md (the end of section 6), the Proven row of the closing " +
+                "table in docs/WEAKNESSES_OPEN_QUESTIONS.md, the typed " +
                 "TimeIrreversibilityExclusionClaim (doc comment, summary, the caveat node), " +
                 "TimeIrreversibilityExclusionWitness (doc comment and its reading strings) and that witness's " +
-                "test header. NOT this object, and correct as they stand: the Frobenius orthogonality of the " +
+                "test header, the closing lines of experiments/mirror/PRIMORDIAL_QUBIT_ALGEBRA.md and of the output of " +
+                "simulations/primordial_qubit_algebra.py, and hypotheses/WHAT_QUBITS_EXPERIENCE.md with its line in " +
+                "hypotheses/README.md, which tell it as a right angle that bends. What R(N) measures is said in experiments/mirror/CROSS_TERM_FORMULA.md: ||{L_H, L_Dc}|| = " +
+                "2 gamma sqrt(N-2) ||L_H||, divided by ||L_Dc|| = gamma 2^N sqrt(N), whose 2^N is why R falls while the " +
+                "cross term does not. NOT this object, and correct as they stand: the Frobenius orthogonality of the " +
                 "Pi-conjugate parts in F81, F83 and F85 (PROOF_F81_PI_CONJUGATION_OF_M, PROOF_F83_PI_DECOMPOSITION_RATIO, " +
                 "PROOF_F85_KBODY_GENERALIZATION), which is a genuine inner product.",
             NextStep: "Replace the label by the object it means, in one act across every copy listed: 'oscillation " +
                 "and cooling anticommute (no cross term in L_c^2)', and where the geometry is wanted, 'orthogonal in " +
-                "the square'. Decide what the 'bend 1/sqrt(48) of the two legs' and R(N) = sqrt((N-2)/(N 4^(N-1))) " +
-                "measure once the angle is not a Frobenius angle (the proof defines R(N) as ||{L_H, L_Dc}|| / " +
-                "(||L_H|| ||L_Dc||), a normalized cross term), and say that. Keep the C# strings in step with the proof; " +
+                "the square'; the 'bend 1/sqrt(48) of the two legs' is R(3), a normalized cross term and no angle. Keep the C# strings in step with the proof; " +
                 "check that no test asserts the old words (TimeIrreversibilityExclusionWitnessTests).",
             Status: OpenArcStatus.Open),
 

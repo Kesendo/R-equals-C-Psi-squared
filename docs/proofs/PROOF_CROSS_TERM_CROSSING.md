@@ -7,7 +7,7 @@
 - [cross_term_crossing.py](../../simulations/mirror/cross_term_crossing.py) (numerical verification)
 **Status:** Proven (all graph topologies, all shadow-crossing couplings)
 **Scope:** Any bond coupling alpha_i beta_j with one Pauli in {X,Y} and
-one in {I,Z}, on any graph, uniform Z-dephasing.
+the other Z, on any graph, uniform Z-dephasing.
 **Does NOT establish:** amplitude damping. Mixed Hamiltonians, with
 shadow-balanced and shadow-crossing terms on the same bond, add term by term
 (the parent proof's section *Per-letter rates*).
@@ -16,11 +16,11 @@ shadow-balanced and shadow-crossing terms on the same bond, add term by term
 
 ## Abstract
 
-This is the shadow-crossing companion of the cross-term formula F49. When a bond couples one Pauli in the light {X, Y} to one in the lens {I, Z}, the normalized anticommutator of the Hamiltonian and centered-dissipator superoperators is
+This is the shadow-crossing companion of the cross-term formula F49. When a bond couples one Pauli in the light {X, Y} to a Z in the lens, the normalized anticommutator of the Hamiltonian and centered-dissipator superoperators is
 
     ‖{L_H, L_Dc}‖ / (‖L_H‖ · ‖L_Dc‖) = √((N−1) / (N · 4^(N−1))),
 
-for any such coupling on any graph under uniform Z-dephasing. The only change from the shadow-balanced F49 is the numerator, N−2 → N−1: a crossing bond connects a light site to a lens site, an asymmetry that makes the bond itself carry one unit of variance instead of zero, so the N−2 spectators gain the bond as one more contributor. At N=2, where F49 vanishes (orthogonality, the Pythagorean decomposition), F49c is already nonzero, the bond's own asymmetry breaking the clean split; at large N the relative gap between the two shrinks toward zero (the ratio → 1, though F49c stays strictly above F49).
+for any such coupling on any graph under uniform Z-dephasing. The only change from the shadow-balanced F49 is the numerator, N−2 → N−1: a crossing bond connects a light site to a lens site, an asymmetry that makes the bond itself carry one unit of variance instead of zero, so the N−2 spectators gain the bond as one more contributor. At N=2, where F49 vanishes (the Pythagorean decomposition), F49c is already nonzero, the bond's own asymmetry breaking the clean split; at large N the relative gap between the two shrinks toward zero (the ratio → 1, though F49c stays strictly above F49).
 
 The proof inherits Lemmas 1 and 3 of the parent F49 unchanged and only re-runs the variance count. Typed as F49c, it closes the shadow-crossing regime (EQ-012) that F49 left open.
 
@@ -50,7 +50,7 @@ Only Steps 2 and 3 change.
 ### Modified Step 2: Bond-site deviation
 
 **Lemma 2'.** For a shadow-crossing coupling alpha_i beta_j (alpha in
-{X,Y}, beta in {I,Z} or vice versa), the bond-site deviation
+{X,Y}, beta = Z or vice versa), the bond-site deviation
 s = w_XY(a) + w_XY(b) - 2 satisfies:
 
     <s> = 0,    <s^2> = 1
@@ -74,15 +74,15 @@ has 8 nonzero transitions (out of 16 input pairs), all with |M|^2 = 4:
 Four transitions with s = +1, four with s = -1, all equal weight.
 Mean s = 0. Mean s^2 = 1. QED.
 
-The same calculation holds for YZ, ZX, ZY by the cyclic symmetry of
-the Pauli algebra. The bond-site deviation depends only on the
-shadow-crossing structure, not on which specific Paulis are involved.
+A quarter-turn about Z on both sites carries X to Y and leaves Z and
+every XY-weight alone, and exchanging the two sites carries XZ to ZX;
+the same table therefore serves YZ, ZX and ZY.
 
 ### Modified Step 3: Total variance
 
 The anti-commutator factor decomposes as:
 
-    (N - w_a - w_b) = s + t
+    (N - w_a - w_b) = -s + t
 
 where s is the bond-site deviation (<s> = 0, <s^2> = 1 by Lemma 2')
 and t = (N-2) - 2*w_rest is the spectator deviation (<t> = 0,
@@ -92,7 +92,7 @@ Since s and t are independent (bond sites and spectator sites are
 disjoint, and s depends on the bond-site Paulis while t depends on
 spectator-site Paulis):
 
-    <(s + t)^2> = <s^2> + 2<s><t> + <t^2> = 1 + 0 + (N-2) = N-1
+    <(-s + t)^2> = <s^2> - 2<s><t> + <t^2> = 1 + 0 + (N-2) = N-1
 
 ### Assembly
 
@@ -122,7 +122,7 @@ QED.
 - All N >= 2
 
 ### Not covered
-- Amplitude damping (the parent proof's limitation).
+- Amplitude damping (the parent proof's section on it takes bonds of XX, YY and ZZ).
 
 ### Covered by the parent proof
 - Mixed Hamiltonians, with shadow-balanced and shadow-crossing terms on the

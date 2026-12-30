@@ -18,7 +18,7 @@ The proof is direct algebra on the Π² action on Pauli strings. The Π²-odd pa
 
 The diagnostic upshot is that F81 turns M into a structural readout. Measuring the symmetric and antisymmetric Frobenius norms directly reads off the Π²-odd content of H and separates it from the rest. F82, F83, F84 build on this decomposition to extract more refined fingerprints (T1 amplitude damping, anti-fraction ratio, thermal corrections). F81 is the foundational decomposition that makes those refinements possible, and the F112 / F113 polarity-coordinates story builds further on the same decomposition by going one level deeper into the Π +i / −i eigenspace split of M_anti.
 
-**Statement (Theorem F81):** For any 2-bilinear Hamiltonian H = H_even + H_odd (Π²-decomposition into bit_b-even and bit_b-odd Pauli bilinears) under uniform Z-dephasing,
+**Statement (Theorem F81):** For any Hamiltonian H = H_even + H_odd (Π²-decomposition into its bit_b-even and bit_b-odd Pauli words) under Z-dephasing at any site rates,
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd}
 

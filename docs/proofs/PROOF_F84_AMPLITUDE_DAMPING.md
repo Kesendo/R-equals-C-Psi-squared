@@ -18,7 +18,7 @@ A second observation falls out for free. Pure Pauli-channel dissipators (Z, X, Y
 
 The diagnostic upshot extends F82 to realistic thermal hardware. A measured `f81_violation` reads off the magnitude of the net population-pumping rate, not just the cooling rate. At equal rates the diagnostic reports zero even though both cooling and heating are present; this is the right answer because both contribute equally and cancel in the antisymmetric piece. For hardware whose heating is negligible (γ_↑ ≪ γ_↓), F82's closed form is recovered. The full F84 generalization is what you need when the system is not zero-temperature, and the structural reading is the same: F81-violation isolates the energy-flow-asymmetric noise content.
 
-**Statement (Theorem F84):** For any 2-bilinear Hamiltonian H = H_even + H_odd under Z-dephasing plus thermal amplitude damping with per-site cooling rate γ_↓_l and heating rate γ_↑_l:
+**Statement (Theorem F84):** For any Hamiltonian H = H_even + H_odd, its Pauli words sorted by the parity of bit_b, under Z-dephasing plus thermal amplitude damping with per-site cooling rate γ_↓_l and heating rate γ_↑_l:
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd} − 2 · D_{AmplDamp, odd}
 
@@ -29,7 +29,7 @@ with closed form:
 
 where Δγ_l = γ_↓_l − γ_↑_l is the *net* cooling rate at site l. F82 is recovered as the special case γ_↑_l = 0 (vacuum bath / zero temperature).
 
-**Corollary (single-Pauli channel cancellation):** Pure Pauli-channel dissipators D_{Z}, D_{X}, D_{Y} are Π²-symmetric and contribute zero to f81_violation. Π²-anti-symmetric content needs a jump whose Pauli components mix bit_b parity; among the channels treated here those are σ⁻ (cooling) and σ⁺ (heating). Consequently, within this family F81 violations on hardware are diagnostic of **population-inverting channels** (energy-emitting/absorbing transitions), not of phase-only or bit-flip-only noise along a Pauli axis.
+**Corollary (single-Pauli channel cancellation):** Pure Pauli-channel dissipators D_{Z}, D_{X}, D_{Y} are Π²-symmetric and contribute zero to f81_violation. Π²-anti-symmetric content needs a jump whose Pauli components mix bit_b parity; among the channels treated here those are σ⁻ (cooling) and σ⁺ (heating). Consequently, within this family F81 violations on hardware are diagnostic of **unequal cooling and heating**, not of phase-only or bit-flip-only noise along a Pauli axis.
 
 ---
 
@@ -39,7 +39,7 @@ where Δγ_l = γ_↓_l − γ_↑_l is the *net* cooling rate at site l. F82 is
 |--------------------------|--------|-------------------|------------------------|
 | (0.10, 0.00) cooling only | 0.10 | 0.10·√3·4 = 0.6928 | 0.6928 ✓ |
 | (0.00, 0.10) heating only | 0.10 | 0.10·√3·4 = 0.6928 | 0.6928 ✓ |
-| (0.10, 0.10) detailed balance | 0.00 | 0.0000 | 0.0000 ✓ |
+| (0.10, 0.10) equal rates | 0.00 | 0.0000 | 0.0000 ✓ |
 | (0.10, 0.05) net cooling | 0.05 | 0.05·√3·4 = 0.3464 | 0.3464 ✓ |
 | (0.05, 0.10) net heating | 0.05 | 0.05·√3·4 = 0.3464 | 0.3464 ✓ |
 | (0.20, 0.05) strong cooling | 0.15 | 0.15·√3·4 = 1.0392 | 1.0392 ✓ |
@@ -63,8 +63,6 @@ For each single-qubit Pauli σ_β, c σ_β c is again a single-qubit Pauli (with
   - D_{Y}(σ_β) = 0 for β ∈ {I, Y}; = −2γ σ_β for β ∈ {X, Z}.
 
 In each case the matrix is diagonal in Pauli basis. The Π² conjugation factor (-1)^{bit_b(γ)+bit_b(β)} on a diagonal entry (γ = β) is (-1)^{2·bit_b(β)} = +1 always. Hence Π²-symmetric, ‖D[c]_odd‖ = 0. ∎
-
-This Lemma confirms empirically what was verified by direct computation: D_{Z}, D_{X}, D_{Y} all give ‖D_odd‖_F = 0 exactly.
 
 **Scope:** the same argument covers any Hermitian N-qubit Pauli STRING c = P (e.g. Z⊗Z, X⊗Y): P σ_β P = ±σ_β for every Pauli string σ_β, so D[P] is diagonal in the string basis, and the diagonal Π²-factor is again (+1) always. Hence every Pauli-string dissipator, and every mixture of them (Pauli-twirled noise), is fully Π²-symmetric and contributes zero to the violation. Verified numerically at N = 2 for Z⊗Z and X⊗Y (violation 0.0 exactly; pinned in `simulations/framework/tests/diagnostics/test_f84_amplitude_damping.py`, the Pauli-string-boundary tests). The boundary of the lemma is neither unitality nor the Pauli axis; [the F82 proof's section on other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators) reads the odd part off the jump. The tilted-axis dephasing operator c = (X+Z)/√2 is unital, not diagonal in the string basis, and carries a nonzero Π²-odd part (√2·γ at N = 1), while (Y+Z)/√2, no Pauli axis either, carries none. Correlated decay σ⁻⊗σ⁻ does contribute odd content; its closed form is in the first open-generalization bullet below.
 
@@ -160,9 +158,9 @@ F84 closes the dissipator side of the Π-decomposition picture:
 | Z-dephasing D_{Z} | symmetric | 0 |
 | X-noise D_{X} | symmetric | 0 |
 | Y-noise D_{Y} | symmetric | 0 |
-| T1 cooling σ⁻ | anti-symmetric | +γ_↓_l per site |
-| T1 heating σ⁺ | anti-symmetric | −γ_↑_l per site |
-| Combined amplitude damping | anti-symmetric (net) | Δγ_l = γ_↓_l − γ_↑_l per site |
+| T1 cooling σ⁻ | one anti-symmetric entry, (Z, I), beside a symmetric diagonal | +γ_↓_l per site |
+| T1 heating σ⁺ | the same, at the other sign | −γ_↑_l per site |
+| Combined amplitude damping | the same, net | Δγ_l = γ_↓_l − γ_↑_l per site |
 
 **Why no Pauli channel breaks F81 (but σ⁻, σ⁺ do):** Pauli-channel dissipators D[c] with c a Pauli operator (c² = I alone does not suffice; the scope note above) act diagonally in Pauli basis (each Pauli string is mapped to a scalar multiple of itself, with the multiplier being 0 or −2γ). Diagonal operators commute with Π² (which is also diagonal). Hence D_odd = 0. In contrast, σ⁻ = (X+iY)/2 and σ⁺ have Pauli components of both bit_b parities (X has bit_b 0, Y has 1), and the cross terms between those components are exactly the off-diagonal entries that mix Pauli strings of different Π²-parity ([the F82 proof, other dissipators](PROOF_F82_T1_DISSIPATOR_CORRECTION.md#other-dissipators)). Hermiticity is not what decides it: the Hermitian tilted axis (X+Z)/√2 of the scope note mixes in the same way.
 
@@ -178,10 +176,10 @@ F84 closes the dissipator side of the Π-decomposition picture:
 
 ## F1 T1-residual Pythagorean closure (2026-05-18)
 
-The F82/F84 amplitude-damping content is exactly the Π²-antisymmetric half of the full F1 T1-residual `M = Π·L·Π⁻¹ + L + 2Σγ·I`. Under Π²-orthogonality the residual norm splits Pythagorean,
+The F82/F84 amplitude-damping content is exactly the half M_anti = (M − Π·M·Π⁻¹)/2 of the full F1 T1-residual `M = Π·L·Π⁻¹ + L + 2Σγ·I`. Conjugation by Π keeps the norm, so the squared norms of M_anti and M_sym = (M + Π·M·Π⁻¹)/2 add up to that of M,
 
     ‖M(T1)‖²_F      = 4^(N−1) · [ 3·Σγ²_T1 + 4·(Σγ_T1)² ]
     ‖M_anti(T1)‖²_F = 4^(N−1) · Σγ²_T1                             (this proof; = ‖D_{T1, odd}‖²_F)
-    ‖M_sym(T1)‖²_F  = 4^(N−1) · [ 2·Σγ²_T1 + 4·(Σγ_T1)² ]           (Π²-even complement)
+    ‖M_sym(T1)‖²_F  = 4^(N−1) · [ 2·Σγ²_T1 + 4·(Σγ_T1)² ]
 
-with `‖M_anti‖² + ‖M_sym‖² = ‖M‖²` bit-exact. The anti side is purely local (coefficients (1, 0)); the cooperative cross-site `4·(Σγ)²` term lives entirely in the Π²-symmetric complement and is invisible to F81 / F82 / F84 diagnostics. Derivation: [`PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md`](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) Step 7 (uses the F81 identity Π·M·Π⁻¹ = M − 2·D_{T1, odd} to collapse M_anti onto D_{T1, odd}). Typed claims: [`F1T1ResidualClosedForm.cs`](../../compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs) (parent total) and [`F1T1ResidualPi2Decomposition.cs`](../../compute/RCPsiSquared.Core/F1/F1T1ResidualPi2Decomposition.cs) (this split).
+with `‖M_anti‖² + ‖M_sym‖² = ‖M‖²` bit-exact. The anti side is purely local (coefficients (1, 0)); the diagonal-mean term `4·(Σγ)²` lives entirely in M_sym and is invisible to F81 / F82 / F84 diagnostics. Derivation: [`PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md`](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md) Step 7 (uses the F81 identity Π·M·Π⁻¹ = M − 2·D_{T1, odd} to collapse M_anti onto D_{T1, odd}). Typed claims: [`F1T1ResidualClosedForm.cs`](../../compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs) (parent total) and [`F1T1ResidualPi2Decomposition.cs`](../../compute/RCPsiSquared.Core/F1/F1T1ResidualPi2Decomposition.cs) (this split).

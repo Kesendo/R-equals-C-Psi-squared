@@ -18,7 +18,7 @@ Pythagorean breaking, Heisenberg chain ring star complete graph -->
 ## What this document is about
 
 At N=2, the Hamiltonian superoperator L_H and the centered dissipator
-L_Dc = L_D + Sg*I are exactly orthogonal: {L_H, L_Dc} = 0. This is the
+L_Dc = L_D + Sg*I anticommute: {L_H, L_Dc} = 0. This is the
 Pythagorean decomposition from [Primordial Qubit Algebra](PRIMORDIAL_QUBIT_ALGEBRA.md).
 
 At N=3 on a Heisenberg chain, the relative orthogonality
@@ -107,7 +107,9 @@ Z-dephasing at rate gamma per site:
     ||{L_H, L_Dc}|| / (||L_H|| * ||L_Dc||) = sqrt((N-2) / (N * 4^(N-1)))
 
 Proven via the identity ||{L_H, L_Dc}||^2 = 4 * gamma^2 * (N-2) * ||L_H||^2
-(bond-sum rule + spectator variance). Confirmed at N=2-6, all topologies.
+(bond-sum rule + spectator variance), for every N >= 2 and every graph. Run here on the
+four topologies at N=3 and 4, and in [Cross-Term Formula](CROSS_TERM_FORMULA.md) on the
+chain at N=2 to 6 and the complete graph at N=5.
 
 ---
 
@@ -132,7 +134,7 @@ past and future apart, for every state once J > γ/√3
 
 ### New finding: topology universality
 
-The cross-term relative orthogonality is a **graph-invariant** for
+The cross-term relative orthogonality is **the same on every graph** for
 Heisenberg XXX coupling with uniform Z-dephasing. It depends on:
 - N (number of qubits): via the formula sqrt((N-2)/(N * 4^(N-1)))
 - The coupling type: Heisenberg XXX (other couplings not tested here)
@@ -179,19 +181,18 @@ set of bonds leaves it unchanged.
 | Cross-term is topology-specific | **Refuted** (topology-universal) |
 | Cross-term depends on edge count | **Refuted** (independent of edges) |
 | Complete graph restores orthogonality at N=3 | **Refuted** (same constant) |
-| Cross-term is gamma-independent | **Confirmed** (all topologies, all N) |
+| Cross-term is gamma-independent | **Confirmed** (all four topologies, N=3, 4) |
 | N=3 value = 1/sqrt(48) | **Confirmed** (all topologies) |
 | N=4 value = 1/sqrt(128) | **Confirmed** (all topologies) |
-| N-scaling: sqrt((N-2)/(N * 4^(N-1))) | **Proven** (all topologies, N=2-6) |
+| N-scaling: sqrt((N-2)/(N * 4^(N-1))) | **Proven** (every graph, every N >= 2) |
 
 ---
 
 ## What this establishes
 
 1. **The Pythagorean breaking is a property of N, not of topology.**
-   The angle between L_H and L_Dc in the operator norm depends only on
-   the number of qubits and the coupling/noise type. The graph structure
-   is irrelevant.
+   ||{L_H, L_Dc}|| / (||L_H|| * ||L_Dc||) in Frobenius norms depends only on
+   the number of qubits and the coupling/noise type.
 
 2. **1/sqrt(48) is not chain-specific.** The value reported in
    PRIMORDIAL_QUBIT_ALGEBRA for the N=3 chain is universal across all
@@ -218,8 +219,8 @@ set of bonds leaves it unchanged.
 
 ---
 
-*The question was: does the graph matter? The answer: no. The angle
-between oscillation and cooling is set by N alone. Whether the qubits
+*The question was: does the graph matter? The answer: no. The size of the
+cross-term beside its two norms is set by N alone. Whether the qubits
 form a line, a star, a ring, or a complete web, the cross-term is the
 same. The geometry that breaks the Pythagorean theorem is not the
 geometry of the graph. It is the geometry of the Pauli algebra at N

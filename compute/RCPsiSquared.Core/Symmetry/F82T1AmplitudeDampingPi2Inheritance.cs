@@ -30,8 +30,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///   <item><b>ScalingFactor 2^(N−1) = a_{2−N}</b>: live from
 ///         <see cref="Pi2DyadicLadderClaim.Term"/>(<c>2 − N</c>).
 ///         At N=2 → a_0 = 2; N=3 → a_{−1} = 4; N=4 → a_{−2} = 8; N=5 → a_{−3} = 16.
-///         Operator-space side of the ladder; the F49 master-lemma
-///         <c>2^(N+2)·n_YZ</c> halved (n_YZ = 1/2 effective for T1 single-site).</item>
+///         Operator-space side of the ladder: the root of 4^(N−1), the number of letter
+///         strings on the other sites, one entry of size γ_T1_l for each.</item>
 ///   <item><b>F81 mother claim</b>: F82 reduces to F81 at γ_T1 = 0; the
 ///         typed mother-claim edge (parallel pattern to F77 → F75 mother
 ///         claim).</item>
@@ -73,7 +73,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// verified bit-exact at N=2..5 (5e-16 residual). The Pi2-Foundation anchoring
 /// is algebraic-trivial composition.</para>
 ///
-/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F82 (line 2023) +
+/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F82 +
 /// <c>docs/proofs/PROOF_F82_T1_DISSIPATOR_CORRECTION.md</c> +
 /// <c>simulations/f81_t1_diagnostic.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c> +

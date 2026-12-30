@@ -102,8 +102,8 @@ public sealed class F89F88aKleinPpAnchor : Claim, IZ2AxisClaim
                 summary: "N=3 → PopcountMirror (1+2=3=N, α=0); N=4 → KIntermediate (n_q=2=N/2, closed-form α); N≥5 → Generic (α=1/2)");
             yield return new InspectableNode("Sub-algebra closure",
                 summary: "Pp-resident H + Z-dephasing closes within Pp ⊕ Pm; F89 evolution stays in the Π²_X=+1 axis throughout");
-            yield return new InspectableNode("Cross-bridge to F89 AT-lock",
-                summary: "Pp Klein-cell residency = subset of F87-Truly; combined with F89F87TrulyInheritance the F89 AT-lock Re(λ_n) = −2γ₀ follows");
+            yield return new InspectableNode("Cross-bridge to F87",
+                summary: "the two-letter words of the Pp cell (XX, YY, ZZ, II) are F87-truly, so F89's spectrum pairs (F89F87TrulyInheritance); the AT-lock Re(λ_n) = −2γ₀ is the Absorption Theorem at one differing site, whatever the class");
         }
     }
 }

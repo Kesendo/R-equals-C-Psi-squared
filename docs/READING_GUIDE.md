@@ -655,10 +655,11 @@ explains what previously required separate derivations.
    immortal modes. Gamma plays the algebraic role of c (Tier 4-5).
 
 10. [Primordial Superalgebra](../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md):
-    Every palindromic pair's weights mirror, slow[k] = fast[N−k]: what
-    one partner holds as lens, the other holds as light. The anticommutator
-    {L_H, L_D+Σγ} = 0 is exact at N=2, aberration shrinks with N.
-    Seidel classification: pure sectors immune, interior-dominated.
+    A mode and its image under Π have mirrored weights, slow[k] = fast[N−k]:
+    what one holds as lens, the other holds as light. The anticommutator
+    {L_H, L_D+Σγ} is exactly 0 at N=2 under equal light and grows from N=3
+    on; only its size against both parts multiplied falls.
+    Seidel classification: zero inside the pure sectors, interior-dominated.
 
 11. [Absorption Theorem Discovery](../experiments/spectral/ABSORPTION_THEOREM_DISCOVERY.md):
     Not E = mγ² but α = 2γ⟨n_XY⟩: absorption equals twice dephasing

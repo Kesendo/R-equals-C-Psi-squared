@@ -41,7 +41,7 @@ Equivalently, M_D = 0 (not "approximately", not "on average over γ patterns"; b
 ## Conventions
 
 - **Pauli letters** (a, b) ∈ {(0,0), (1,0), (0,1), (1,1)} = (I, X, Z, Y), framework Klein-Vierergruppe convention ([`framework/pauli.py`](../../simulations/framework/pauli.py)). `bit_a(α) = 1` iff α ∈ {X, Y} (the "in the light" indicator); `bit_b(α) = 1` iff α ∈ {Y, Z}.
-- **Pauli-string basis on N sites** is the 4^N orthonormal basis {σ_α} with Tr(σ_α^† σ_β) / 2^N = δ_{αβ}. The framework's `palindrome_residual` enforces this via the transform `L_pauli = M_basis^† · L_vec · M_basis / 2^N` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py) line 183.
+- **Pauli-string basis on N sites** is the 4^N orthonormal basis {σ_α} with Tr(σ_α^† σ_β) / 2^N = δ_{αβ}. The framework's `palindrome_residual` enforces this via the transform `L_pauli = M_basis^† · L_vec · M_basis / 2^N` in [`framework/lindblad.py`](../../simulations/framework/lindblad.py).
 - **Z-dephasing dissipator** in the Pauli basis acts as a diagonal multiplier on each σ_α with eigenvalue −2Σ_l γ_l · bit_a(α_l) (each X or Y factor at site l contributes −2γ_l; I or Z at site l contributes 0). This is the per-site additive eigenvalue used throughout the F49 / F1 family.
 - **Π** is the F1 palindrome operator for Z-dephasing, acting per site on Pauli letters as I ↔ X (phase +1), Y ↔ Z (phase +i). On the full Pauli string, Π is the tensor product of the per-site rules with phases multiplied. Π is unitary, order 4; Π² is diagonal with eigenvalue (−1)^Σ_l bit_b(α_l) on σ_α (see [F81](PROOF_F81_PI_CONJUGATION_OF_M.md) Step 1).
 - The σ-shift in F1 is `2σ · I = 2Σ_l γ_l · I_{4^N}`, the same constant scalar across all Pauli strings.
@@ -132,7 +132,7 @@ The Σγ_l² conjecture was natural because the F1 σ-shift `2σ·I` carries a s
 - [F1T1ResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs): `‖M(T1)‖²_F = 4^(N−1) · [3·Σγ²_T1 + 4·(Σγ_T1)²]` has both Σγ² and (Σγ)² pieces.
 - [F1DepolResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs): after the F1 shift σ=Σγ, `‖M_F1(depol)‖²_F = 4^(N−1)·(16/9)·Σγ²`; centering removes the bare cross-site term.
 
-The reason Z-dephasing is the exception (and not T1, depol): for Z-dephasing the F1 σ-shift is constructed precisely to absorb the per-Pauli-string diagonal of L_D + Π · L_D · Π⁻¹, which factorises as `−2 · Σ_l γ_l · (bit_a + (1 − bit_a)) = −2σ`, a single uniform scalar across the entire Pauli basis. T1 and depol have per-site dissipator kernels that do NOT reduce to a single scalar after Π conjugation (T1's per-site M_l has tr = −4, ‖M_l‖² = 7, distinct diagonal values; depol's M_l = diag(−4/3, −4/3, −8/3, −8/3) has two distinct diagonal values), so no constant scalar shift can equalise them. The 4^(N−1) · [a · Σγ² + b · (Σγ)²] structure on the right-hand side of T1/depol comes precisely from the Pauli-basis traces of these non-scalar per-site kernels, not from the σ-shift.
+The reason Z-dephasing is the exception (and not T1, depol): for Z-dephasing the F1 σ-shift is constructed precisely to absorb the per-Pauli-string diagonal of L_D + Π · L_D · Π⁻¹, which factorises as `−2 · Σ_l γ_l · (bit_a + (1 − bit_a)) = −2σ`, a single uniform scalar across the entire Pauli basis. T1 and depol have per-site dissipator kernels that do NOT reduce to a single scalar after Π conjugation (T1's per-site M_l has tr = −4, ‖M_l‖² = 7, distinct diagonal values; depol's M_l = diag(−4/3, −4/3, −8/3, −8/3) has two distinct diagonal values), so no constant scalar shift can equalise them.
 
 For Z-dephasing, the per-site kernel M_l = Π · D_l · Π⁻¹ + D_l = `diag(−2γ_l, −2γ_l, −2γ_l, −2γ_l) = −2γ_l · I_4` is itself proportional to the identity. The scalar σ-shift `2σ · I` cancels the sum Σ_l M_l = −2σ · I exactly, giving M_D = 0.    ∎
 
@@ -143,7 +143,7 @@ For Z-dephasing, the per-site kernel M_l = Π · D_l · Π⁻¹ + D_l = `diag(�
 1. **H-block γ-independence.** At N = 3 with a fixed soft Hamiltonian H = XY+YX (Π²-odd, non-zero ‖M_H‖²), compute `‖M‖²` under three γ patterns: uniform [0.1, 0.1, 0.1], scaled [0.05, 0.10, 0.15], random [0.03, 0.17, 0.08]. All three give exactly ‖M‖² = 1024.0 to machine precision (zero deviation).
 2. **‖M_D‖² = 0 per-Pauli-string check.** At N = 3, 4, 5 with H = 0 (pure Z-dephasing) and arbitrary non-uniform γ, the Frobenius norm of the F1 residual is bit-exact zero (~10⁻³¹). Bypasses Frobenius averaging by asserting the dissipator residual vanishes operator-wise.
 3. **Scaling against c_H · F(N, G).** At N = 3, 4, 5 with H = XX+YZ chain (main class, c_H = 128 from N = 2 anchor), the residual norm matches `c_H · F(N, chain) = 128 · (N−1) · 4^(N−2)` to machine precision for both uniform and non-uniform γ patterns. Confirms ‖M‖² is γ-independent and follows the existing closed-form scaling.
-4. **Cross-Hamiltonian invariance.** At N = 3, 4, 5 across multiple H choices (XY+YX soft, XX+YZ main mixed) and three γ patterns each, all give ‖M‖² independent of γ pattern within H class. Confirms the closure is universal in γ across Π²-classes.
+4. **Cross-Hamiltonian invariance.** At N = 3, 4, 5 for two H choices (XY+YX, XX+YZ) and three γ patterns each, all give ‖M‖² independent of γ pattern within H class. Confirms the closure is universal in γ across Π²-classes.
 
 All verifications pass at machine precision; absolute deviation between γ patterns at fixed (N, H) is 0.0 exactly (operator-level identity, not floating-point coincidence).
 
@@ -156,7 +156,7 @@ This is structurally distinct from the dissipator-block siblings:
 - **F1 depol** ([F1DepolResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs)): centered local coefficient 16/9 and cross-site coefficient 0.
 - **F1 Z-dephasing (this proof)**: per-site M_l is proportional to I_4, the σ-shift cancels everything, the dissipator block contributes nothing.
 
-The Z-dephasing case is the only F1 dissipator where the σ-shift exactly cancels the per-Pauli-string diagonal of `Π · L_D · Π⁻¹ + L_D` for every γ pattern. F1's "uniform" σ in `2σ·I` is really "the total Σ_l γ_l after the per-site contributions add up to a γ-pattern-independent constant per Pauli string". The H-block scaling F(N, G) inherits the same γ-independence as a direct consequence.
+Of the three dissipators treated here, Z-dephasing, T1 and depolarizing, only the first has the σ-shift exactly cancel the per-Pauli-string diagonal of `Π · L_D · Π⁻¹ + L_D` for every γ pattern. F1's "uniform" σ in `2σ·I` is really "the total Σ_l γ_l after the per-site contributions add up to a γ-pattern-independent constant per Pauli string". The H-block scaling F(N, G) inherits the same γ-independence as a direct consequence.
 
 ## Cross-references
 
@@ -165,7 +165,7 @@ The Z-dephasing case is the only F1 dissipator where the σ-shift exactly cancel
 - **F1 palindrome identity** ([`docs/ANALYTICAL_FORMULAS.md` F1](../ANALYTICAL_FORMULAS.md#f1-palindrome-equation-tier-1-proven), [the Mirror Symmetry Proof](MIRROR_SYMMETRY_PROOF.md)): the underlying Π·L·Π⁻¹ + L + 2σ·I = 0 identity. This proof extends to non-uniform γ by Step 4.
 - **F1 H-block scaling** ([PalindromeResidualScalingClaim](../../compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs), [Operator-Level Rigidity Across the Cusp](../../experiments/mirror/OPERATOR_RIGIDITY_ACROSS_CUSP.md)): ‖M_H‖²_F = c_H · F(N, G). This proof confirms it is γ-independent.
 - **F1 T1 closed form** ([F1 residual under T1 damping](PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md), [F1T1ResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1T1ResidualClosedForm.cs)): sibling dissipator-block closed form for T1; demonstrates that T1 DOES carry both Σγ² and (Σγ)² structure, unlike Z-dephasing.
-- **F1 depol closed form** ([F1 residual under depolarizing noise](PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md), [F1DepolResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs)): sibling for depol; same conclusion as T1.
+- **F1 depol closed form** ([F1 residual under depolarizing noise](PROOF_F1_DEPOL_RESIDUAL_CLOSED_FORM.md), [F1DepolResidualClosedForm](../../compute/RCPsiSquared.Core/F1/F1DepolResidualClosedForm.cs)): sibling for depol; after the F1 shift only the Σγ² part remains.
 - **F49 cross-term formula** ([`docs/ANALYTICAL_FORMULAS.md` F49](../ANALYTICAL_FORMULAS.md#f49-cross-term-formula-tier-1-proven), [the Cross-Term Formula proof](PROOF_CROSS_TERM_FORMULA.md)): the cross-term `‖{L_H, L_Dc}‖²` does pick up γ_l dependence under non-uniform γ; the closed form is derived in [the F49 non-uniform γ extension](PROOF_F49_NONUNIFORM_GAMMA_EXTENSION.md) as spectator + bond-asymmetry parts with per-class G(bond, H) = 4·‖L_{ZZ-part}^bond‖². See ["Resolved follow-ups"](#resolved-follow-ups) below for the closure summary.
 
 ### Typed claims

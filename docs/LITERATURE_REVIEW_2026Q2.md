@@ -240,7 +240,8 @@ finite-N spacing data cannot validate or falsify an SRP class.
 
 F78 (single-body M is additive across sites), F79 (two-body Π²-block
 structure), F80 (Bloch sign-walk: cluster values = ±2i·spec(H) for
-Π²-odd chains), F85 (k-body generalization: a k-tuple is truly iff
+Π²-odd chains whose words all have an odd number of Y's, or all an odd
+number of Z's), F85 (k-body generalization: a k-tuple is truly iff
 #Y and #Z are both even).
 
 ### What the literature offers us

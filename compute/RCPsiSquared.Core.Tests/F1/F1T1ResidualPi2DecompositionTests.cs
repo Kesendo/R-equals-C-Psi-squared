@@ -38,7 +38,7 @@ public class F1T1ResidualPi2DecompositionTests
     }
 
     [Theory]
-    // Pythagorean closure ‖M‖² = ‖M_anti‖² + ‖M_sym‖² must hold bit-exact (Π²-orthogonal split).
+    // Pythagorean closure ‖M‖² = ‖M_anti‖² + ‖M_sym‖² must hold bit-exact (Π keeps the norm).
     // Uniform γ_T1 = 0.1 at N = 3, 4, 5: parent totals from F1T1ResidualClosedFormTests numerics.
     [InlineData(3, 0.1)]
     [InlineData(4, 0.1)]

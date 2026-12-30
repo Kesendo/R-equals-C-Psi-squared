@@ -226,10 +226,10 @@ No global cancellation needed. The symmetry of each building block transfers to 
 
 with two distinct contribution types per (bond, site) pair:
 
-- **On-bond contributions** (k ∈ {i, j}): vanish exactly by the bond-sum rule (Lemma 2 of PROOF_CROSS_TERM_FORMULA). The bond Hamiltonian commutator and the on-bond dissipator have correlated Pauli structure that produces exact cancellation.
+- **On-bond contributions** (k ∈ {i, j}): the two bond sites together vanish exactly, by the bond-sum rule (Lemma 2 of PROOF_CROSS_TERM_FORMULA). For XX and YY each site vanishes by itself; for ZZ the two are equal and opposite.
 - **Spectator contributions** (k ∉ {i, j}): generically non-zero. L_H_<ij> acts on sites {i, j}; L_Dc^(k) acts on site k disjoint from the bond. Disjoint superoperators commute as operators on different tensor factors, so {A, B} = 2AB ≠ 0 in general.
 
-At N=2 there are 0 spectators per bond: the single bond covers the entire system. Only on-bond contributions exist; all vanish; Pythagoras is exact. At N≥3 each bond has N-2 spectators, contributing the cross-term magnitude proportional to √(N-2).
+At N=2 there are 0 spectators per bond: the single bond covers the entire system. Only on-bond contributions exist, and they sum to zero; Pythagoras is exact. At N≥3 each bond has N-2 spectators, contributing the cross-term magnitude proportional to √(N-2).
 
 Numerical verification ([`simulations/mirror/pythagoras_breakdown_decomposition.py`](../../simulations/mirror/pythagoras_breakdown_decomposition.py)):
 

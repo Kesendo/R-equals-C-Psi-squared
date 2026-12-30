@@ -16,17 +16,17 @@ This proof writes the closed form. The F81 identity gets corrected by a single a
 
 The mechanism is structural. T1 is implemented via the lowering operator σ⁻, which has one foot in the bit_b = 0 sector (the X component) and one foot in the bit_b = 1 sector (the Y component). The dissipator built from σ⁻ therefore carries content in both Π² sectors, and the Π²-antisymmetric piece is what survives the F81 decomposition as a non-Hamiltonian source. By contrast, pure Pauli-channel dissipators (Z, X, or Y dephasing, depolarizing) sit cleanly in the Π²-symmetric sector and contribute zero to f81_violation.
 
-The diagnostic upshot is sharp. F81's identity is exact for pure Z-dephasing, exact for pure Pauli-channel dissipators (Z, X, Y, depolarizing per F84's generalization), and gets ONE specific correction term when T1 amplitude damping is added. A measured `f81_violation` therefore reads off the T1 amplitude-damping component of a noise process made of amplitude damping and Pauli channels (other jumps can add odd content of their own; see Other dissipators), independent of the Hamiltonian and independent of the Z-dephasing rate. F82 turns F81 into a working hardware-noise diagnostic for population-inverting channels.
+The diagnostic upshot is sharp. F81's identity is exact for pure Z-dephasing, exact for pure Pauli-channel dissipators (Z, X, Y, depolarizing per F84's generalization), and gets ONE specific correction term when T1 amplitude damping is added. A measured `f81_violation` therefore reads off the T1 amplitude-damping component of a noise process made of amplitude damping and Pauli channels (other jumps can add odd content of their own; see Other dissipators), independent of the Hamiltonian and independent of the Z-dephasing rate. F82 turns F81 into a hardware-noise diagnostic for amplitude damping.
 
-**Statement (Theorem F82):** For any 2-bilinear Hamiltonian H = H_even + H_odd under Z-dephasing plus T1 amplitude damping,
+**Statement (Theorem F82):** For any Hamiltonian H = H_even + H_odd, its Pauli words sorted by the parity of bit_b, under Z-dephasing plus T1 amplitude damping,
 
     Π · M · Π⁻¹ = M − 2 · L_{H_odd} − 2 · D_{T1, odd}
 
-where L_{H_odd} = -i[H_odd, ·] is the unitary commutator from the Π²-odd Hamiltonian bilinears (as in F81), and D_{T1, odd} is the Π²-anti-symmetric part of the T1 dissipator. The F81 violation residual measured by `pi_decompose_M` equals the Frobenius norm of D_{T1, odd}:
+where L_{H_odd} = -i[H_odd, ·] is the unitary commutator from the Π²-odd part of H (as in F81), and D_{T1, odd} is the Π²-anti-symmetric part of the T1 dissipator. The F81 violation residual measured by `pi_decompose_M` equals the Frobenius norm of D_{T1, odd}:
 
     f81_violation = ‖M_anti − L_{H_odd}‖_F = ‖D_{T1, odd}‖_F.
 
-For uniform per-site T1 with rates γ_T1_l on N qubits, the closed form is
+For per-site T1 with rates γ_T1_l on N qubits, the closed form is
 
     ‖D_{T1, odd}‖_F = √(Σ_l γ²_T1_l) · 2^(N-1).
 
@@ -133,11 +133,11 @@ Each of these matrix elements has value ±γ_T1_l (sign per Step 3's convention 
 
     ‖D_{T1, l, odd}‖²_F = γ²_T1_l · 4^(N−1).
 
-The 4^(N−1) factor follows from the framework's Pauli-basis transform conventions: the transform M (from `_vec_to_pauli_basis_transform`) satisfies M†M = 2^N · I, so each Pauli string σ_α of Hilbert-Schmidt norm ‖σ_α‖²_HS = 2^N corresponds to a unit vector in the Pauli basis. The transform definition `palindrome_residual` line 107 reads L_pauli = M† L_vec M / 2^N, which divides matrix elements by 2^N, exactly canceling the 2^N factor coming from each Pauli string's HS norm. The net effect: a single (γ, β) Hilbert-Schmidt entry of value γ_T1_l in the operator-space representation maps to a single (γ, β) matrix element of value γ_T1_l in the framework's normalized Pauli basis. With 4^(N−1) such "rest of qubits unchanged" entries per site, ‖D_{T1, l, odd}‖²_F = γ²_T1_l · 4^(N−1). Verified empirically at N = 2, 3, 4, 5 to machine precision.
+The 4^(N−1) factor follows from the framework's Pauli-basis transform conventions: the transform M (from `_vec_to_pauli_basis_transform`) satisfies M†M = 2^N · I, so each Pauli string σ_α of Hilbert-Schmidt norm ‖σ_α‖²_HS = 2^N corresponds to a unit vector in the Pauli basis. The transform in `palindrome_residual` reads L_pauli = M† L_vec M / 2^N, which divides matrix elements by 2^N, exactly canceling the 2^N factor coming from each Pauli string's HS norm. The net effect: a single (γ, β) Hilbert-Schmidt entry of value γ_T1_l in the operator-space representation maps to a single (γ, β) matrix element of value γ_T1_l in the framework's normalized Pauli basis. With 4^(N−1) such "rest of qubits unchanged" entries per site, ‖D_{T1, l, odd}‖²_F = γ²_T1_l · 4^(N−1). Verified empirically at N = 2, 3, 4, 5 to machine precision.
 
 ### Step 5: Combining sites
 
-The N per-site dissipators D_{T1, l} are mutually orthogonal in operator space (each has support on a different site's Pauli structure, Π²-anti-symmetric parts especially have disjoint matrix-element supports). Therefore:
+The odd parts of different sites have disjoint matrix-element supports: D_{T1, l, odd} changes the letter at site l and no other. (The D_{T1, l} themselves share the diagonal and are not orthogonal.) Therefore:
 
     ‖D_{T1, odd}‖²_F = Σ_l ‖D_{T1, l, odd}‖²_F = (Σ_l γ²_T1_l) · 4^(N−1).
 
@@ -163,7 +163,7 @@ The F82 identity makes the f81_violation primitive a quantitative T1 detector. T
 
 **Inversion (root-mean-square of non-uniform γ_T1):** γ_T1, RMS = √((Σ_l γ²_T1_l)/N) = f81_violation / (√N · 2^(N−1)). The RMS γ_T1 is recovered; per-site rates require additional information.
 
-For the Marrakesh dataset (N=3, joint fit converges to γ_T1 ≈ 0): F82 predicts f81_violation ≈ 0, consistent with the empirical refutation of the T1 amplification hypothesis. Any T1 content above γ_T1 ~ 0.001 would have produced a violation > 0.007, well above numerical noise.
+On the Marrakesh dataset (N=3) the joint fit converges to γ_T1 ≈ 0, and F82 turns that rate into f81_violation ≈ 0: one reading of T1, not two.
 
 ---
 
@@ -189,9 +189,9 @@ The same rule holds for the other two turns of [the three turns](PROOF_BIT_B_PAR
 <!-- STAGE 0 SWEEP RECORD for this section (for us, not for the reader)
 
 What the repo already held, from a sweep of the registry, the proofs, the experiments, the outbound documents, the OpenArcs registry, the caught-errors ledger, the glossary, fw.Confirmations, the Core claims, the Diagnostics witnesses and the simulation scripts. fw.Confirmations holds nothing on it.
--->
 
 The Pauli-channel half stood in this proof's abstract, the F84 scope note, the three turns and F112's Step 2. The criterion for a single traceless jump stood in full in the F61 claim's letter rule (it breaks a parity iff its Pauli components are inhomogeneous in that bit). The tilted axis's √2·γ stood pinned in the F84 tests and in the bridge experiment, the outbound noise-asymmetry note and the OpenArcs arc on outbound label adapters, the last two also with σ⁺⊗σ⁺ writing the same odd cells as σ⁻⊗σ⁻. The pair-decay number stood in [`2qubit_dissipator_exploration.py`](../../simulations/2qubit_dissipator_exploration.py) as γ²·6·4^(N−3), for σ⁻⊗σ⁻ and its three siblings, beside detailed balance and the non-additivity over overlapping pairs; this section's count gives the same number. New here: the cross-term form of the odd part, the two pieces of T1, and the axes of the Y–Z plane as the non-Pauli axes with no odd part. Adjacent and not citing this proof: [the F113 coefficient derivation](PROOF_F113_COEFFICIENT_DERIVATION.md) rebuilds Step 3's (Z, I) entry on its own.
+-->
 
 All of this is checked exactly, with integer and Gaussian-integer data and no tolerance, by [`f82_dissipator_odd_part_gate.py`](../../simulations/mirror/f82_dissipator_odd_part_gate.py): every single-string jump at N = 3 under each of the three turns, 60 random string sums per turn, T1's closed form at N = 2 to 4, the sandwich and anticommutator pieces of T1 separately, single jumps on both sides of the line (X + Z, X + Y and (Z + iX)/2 register; Y + Z, I + Z, (I − Z)/2 and (Z − iY)/2 do not; σ⁻ and σ⁺ register one by one and cancel as a pair), the tilted axis on one site of N = 2 and 3, pair decay σ⁻⊗σ⁻ and σ⁺⊗σ⁺ at N = 2 to 4, and F81's identity under X-noise, Y-noise, ZZ-dephasing and depolarizing.
 

@@ -1,14 +1,14 @@
-"""F83 anti-fraction signature predictions for hardware testing.
+"""Pauli signatures of four Hamiltonians with different F83 anti-fractions, for hardware.
 
-Designs a 4-Hamiltonian discriminator test that operationally distinguishes
-F83's anti-fraction predictions across the trichotomy + Π²-class:
+The run tells these four Hamiltonians apart. The anti-fraction itself is a property of
+M against Π that the run does not measure:
 
     Hamiltonian       F77 class            F83 anti-fraction r=hen/hod
     ----------------  -------------------  ----------------- ---------
     XX+YY              truly                n/a (M=0)           —
     XY+YX              soft (pure Π²-odd)    1/2               0.0
     YZ+ZY              soft (pure Π²-even)   0                 ∞
-    XY+YZ              mixed                  1/6               1.0
+    XY+YZ              hard (Π² mixed)        1/6               1.0
 
 For each Hamiltonian, this script computes the framework's predicted ⟨P⟩(t)
 signature for all 16 (q0, q2) Pauli expectations on chain N=3, |+,−,+⟩
@@ -27,10 +27,9 @@ Hardware test design summary:
   - 4 Hamiltonians × 9 Pauli bases × 4096 shots = 36 circuits
   - ~3-5 minutes QPU on ibm_marrakesh path [48, 49, 50]
   - QPU budget: well within 180 min/year (about 2-3 % of annual budget)
-  - Expected discrimination: F83 anti-fraction maps to specific
-    Pauli-expectation patterns; differences between r=0, 1/6, 1/2 should
-    be observable at >>30σ given the soft_break run's ±0.015 statistical
-    error per ⟨P⟩ at 4096 shots.
+  - Expected discrimination: each Hamiltonian has its own pattern of Pauli
+    expectations; the differences are large against the statistical error,
+    1/64 ≈ 0.016 per ⟨P⟩ at 4096 shots.
 
 Pipeline integration (when Tom decides to submit):
   Edit `D:\...\AIEvolution\AIEvolution.UI\experiments\ibm_quantum_tomography\
@@ -65,7 +64,7 @@ CATEGORIES = [
     ('truly_unbroken',       [('X', 'X'), ('Y', 'Y')], 'truly',                 None),
     ('pi2_odd_pure',         [('X', 'Y'), ('Y', 'X')], 'soft (pure Π²-odd)',    0.5),
     ('pi2_even_nontruly',    [('Y', 'Z'), ('Z', 'Y')], 'soft (Π²-even non-truly)', 0.0),
-    ('mixed_anti_one_sixth', [('X', 'Y'), ('Y', 'Z')], 'mixed (Π²-odd + Π²-even non-truly)', 1.0/6),
+    ('mixed_anti_one_sixth', [('X', 'Y'), ('Y', 'Z')], 'hard (Π²-odd + Π²-even non-truly)', 1.0/6),
 ]
 
 PAULIS = ['I', 'X', 'Y', 'Z']
@@ -250,11 +249,11 @@ def main():
 
   Then compare measured ⟨P_q0 P_q2⟩ values against the prediction table
   above. Categories should be discriminable at the discrimination spread
-  shown (typically 0.5+ for top observables, statistical error 0.015 at
-  4096 shots → >>30σ separation).
+  shown (typically 0.5+ for top observables, against a statistical error of
+  0.016 per expectation at 4096 shots).
 
-  Validates: F83 anti-fraction structurally observable on hardware via
-  characteristic Pauli-expectation patterns per Π²-class.
+  Tells the four Hamiltonians apart by their Pauli expectations; the
+  F83 anti-fractions are read off H, not off the run.
 """)
 
 

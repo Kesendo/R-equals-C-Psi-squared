@@ -41,8 +41,9 @@ public sealed class TimeIrreversibilityExclusionClaim : Claim
     /// <summary>The proof's relative cross-term R(N) = ‖{L_H, L_Dc}‖ / (‖L_H‖·‖L_Dc‖)
     /// = √((N−2)/(N·4^(N−1))): exactly 0 at N=2, then 1/√48 ≈ 14.43% (N=3), 8.84% (N=4),
     /// DECREASING in N; common-γ- and topology-independent under the stated uniform-rate scope. Do not confuse it with the proof's
-    /// other column, cross term over ‖L_c²‖, which reads 1.83% (N=3) and 2.07% (N=4) and
-    /// grows: that is a different normalisation of the same cross term.</summary>
+    /// other column, cross term over ‖L_c²‖, which on the Heisenberg chain at J = 1, γ = 0.05 reads
+    /// 1.83% (N=3) and 2.07% (N=4) and grows, and on the complete graph falls: that is a different
+    /// normalisation of the same cross term.</summary>
     public static double RelativeCrossTerm(int n) => Math.Sqrt((n - 2.0) / (n * Math.Pow(4.0, n - 1)));
 
     public override string DisplayName =>
@@ -71,8 +72,8 @@ public sealed class TimeIrreversibilityExclusionClaim : Claim
                 summary: "for N>2 the w_XY-sum rule fails for some entries; ‖{L_H, L_Dc}‖² = 4γ²(N−2)‖L_H‖² (F49), so " +
                          "the relative R(N) = ‖{L_H, L_Dc}‖/(‖L_H‖·‖L_Dc‖) = √((N−2)/(N·4^(N−1))) is 0 at N=2, " +
                          "1/√48 ≈ 14.43% (N=3), 8.84% (N=4), and falls from N=3 on. The proof's other column, " +
-                         "cross term over ‖L_c²‖, is a different normalisation and reads 1.83% (N=3), 2.07% (N=4). " +
-                         "Both are common-γ- and topology-independent (chain = ring = star = complete); a rate profile adds the F49 bond-asymmetry term.");
+                         "cross term over ‖L_c²‖, is a different normalisation and reads 1.83% (N=3), 2.07% (N=4) on the chain at J = 1, γ = 0.05. " +
+                         "R(N) is common-γ- and topology-independent (chain = ring = star = complete), the other column moves with both; a rate profile adds the F49 bond-asymmetry term.");
             yield return new InspectableNode("the caveat: not reversibility",
                 summary: "the N=2 vanishing is a Frobenius-ORTHOGONALITY fact, NOT a separability/reversibility " +
                          "criterion. Separability of the flow is governed by the COMMUTATOR [L_H, L_Dc]. For the " +

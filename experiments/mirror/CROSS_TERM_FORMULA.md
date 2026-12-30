@@ -98,7 +98,8 @@ In brief: the identity ||{L_H, L_Dc}||^2 = 4*gamma^2*(N-2)*||L_H||^2
 follows from four structural properties: (a) L_Dc is diagonal in the
 Pauli basis, (b) every shadow-balanced bond transition (shadow-balanced:
 each bond term α_iβ_j has both letters in {X,Y} or both equal to Z,
-a leg on I making it a field; covers Heisenberg XXX, XXZ, XY, Ising, DM) satisfies the
+a leg on I making it a field; covers Heisenberg XXX, XXZ, XY, Ising and
+the DM bond along Z) satisfies the
 bond-sum rule w_XY(a) + w_XY(b) = 2 at the bond sites, (c) the
 spectator variance is N-2, (d) every non-identity Pauli coupling
 changes both bond sites, so overlapping bonds have disjoint supports.
@@ -112,7 +113,7 @@ R^2 = (N-2)/(N * 4^(N-1)). The proof is fully analytical (Tier 1).
 ### Why N=2 is exact
 
 At N=2, the formula gives R = 0. The bond IS the system: there are no
-spectator sites, so (N-2) = 0. Oscillation and cooling are perpendicular.
+spectator sites, so (N-2) = 0. Oscillation and cooling anticommute.
 The Pythagorean decomposition L_c^2 = L_H^2 + (L_D + Sg*I)^2 (with
 L_c the closed-loop combination and Sg = N*gamma the centering shift,
 so L_D + Sg*I = L_Dc; see
@@ -124,13 +125,11 @@ exactly.
 At N >= 3, spectator sites exist. Each spectator contributes a
 "dephasing weight" to the anti-commutator factor. The variance of
 this weight is 1 per spectator site, giving a total spectator
-variance of N-2. This is the angle between oscillation and cooling:
-not zero, but small and shrinking exponentially (~1/2^N for large N).
+variance of N-2 and with it ||{L_H, L_Dc}|| = 2*gamma*sqrt(N-2)*||L_H||.
 
 ### Why topology does not matter
 
-The cross-term measures the angle between L_H and L_Dc in operator
-space. This angle depends on how individual bond transitions interact
+The cross-term depends on how individual bond transitions interact
 with the dephasing structure. Each Heisenberg bond, regardless of its
 position in the graph, satisfies the same bond-sum rule
 (w_XY(a) + w_XY(b) = 2 at bond sites). The spectator variance is the
@@ -140,19 +139,25 @@ norm scaling.
 
 ### The formula as a function of N
 
-| N | R | R^2 | Physical meaning (angle = arcsin R) |
-|---|---|-----|-----------------|
-| 2 | 0 | 0 | Exact Pythagorean: oscillation perpendicular to cooling |
-| 3 | 1/sqrt(48) | 1/48 | First spectator bends the right angle by ~8.3 degrees |
-| 4 | 1/sqrt(128) | 1/128 | Two spectators, angle ~5.1 degrees |
-| 5 | sqrt(3/1280) | 3/1280 | Three spectators, angle ~2.8 degrees |
-| 6 | 1/sqrt(1536) | 1/1536 | Four spectators, angle ~1.5 degrees |
-| N>>1 | ~1/2^N | ~1/4^N | Angle vanishes exponentially |
+| N | R | R^2 |
+|---|---|-----|
+| 2 | 0 | 0 |
+| 3 | 1/sqrt(48) | 1/48 |
+| 4 | 1/sqrt(128) | 1/128 |
+| 5 | sqrt(3/1280) | 3/1280 |
+| 6 | 1/sqrt(1536) | 1/1536 |
+| N>>1 | ~2/2^N | ~4/4^N |
 
-The cross-term vanishes exponentially with N. At large N, the
-Pythagorean decomposition becomes increasingly accurate in relative
-terms, even as the absolute cross-term grows (because ||L_H|| grows
-faster than the cross-term).
+R falls because of the norm it is divided by: ||L_Dc|| = gamma * 2^N * sqrt(N)
+counts all 4^N Pauli strings. The cross-term itself does not fade. Beside
+||L_H|| it grows as sqrt(N-2), and of ||L_c^2|| it is 1.83 percent on three
+sites and 2.07 percent on four (chain, J = 1, gamma = 0.05;
+[Time Irreversibility Exclusion](../../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md),
+Step 4).
+
+Nor is R an angle. L_Dc is diagonal in the Pauli basis and L_H has no
+diagonal there, so the Frobenius inner product of the two is zero at every N.
+What N >= 3 loses is the operator identity L_c^2 = L_H^2 + L_Dc^2.
 
 ---
 
@@ -187,11 +192,8 @@ faster than the cross-term).
    and sqrt((N-2)/(N*4^(N-1))) agree at N=3 and N=4 because
    2^(N-3) = N-2 for N in {3,4}. At N=5, 2^2 = 4 != 3 = N-2.
 
-4. **The angle vanishes exponentially.** R ~ 1/2^N for large N.
-   The Pythagorean decomposition becomes arbitrarily precise in relative
-   terms, even though the absolute cross-term grows. The irreversibility
-   (cross-term) is always present at N >= 3, but its relative
-   contribution to L_c^2 is exponentially suppressed.
+4. **R falls as 2/2^N, the cross-term does not.** The fall is that of the
+   norms it is divided by; beside ||L_H|| the cross-term grows as sqrt(N-2).
 
 ---
 
@@ -213,12 +215,12 @@ faster than the cross-term).
   a support term of its own, the
   [proof's per-letter section](../../docs/proofs/PROOF_CROSS_TERM_FORMULA.md#per-letter-rates-light-along-x-y-and-z)).
 - The scope boundary is the coupling class, not the graph: XXZ, XY,
-  Ising and DM obey the same formula (shadow-balanced); shadow-crossing
-  couplings shift the numerator (F49c), single-site field terms leave the
-  constant too (their own site is not a spectator), and light along X and
-  Y, depolarizing included,
-  follows the per-letter section of the proof; amplitude damping falls
-  outside.
+  Ising and the DM bond along Z, XY − YX, obey the same formula
+  (shadow-balanced); shadow-crossing
+  couplings shift the numerator (F49c), single-site fields shift it too
+  (N − 1 for an X or Y field, N for a Z field), and light along X and
+  Y, depolarizing included, follows the per-letter section of the proof;
+  amplitude damping has a section of its own there.
 - [Time Irreversibility Exclusion](../../docs/proofs/TIME_IRREVERSIBILITY_EXCLUSION.md)
   uses the cross-term as its algebraic engine (reframed 2026-06-22, the
   arrow-of-time reading is Tier 3).
@@ -237,8 +239,8 @@ faster than the cross-term).
 
 *The question was: does the conjecture hold? The answer: no, but what
 replaces it is better. A proven formula instead of a conjecture. An
-identity instead of a pattern. The angle between oscillation and cooling
-is sqrt((N-2)/(N * 4^(N-1))). It vanishes at N=2. It is small at N=3.
-It shrinks exponentially. But it is never zero again.*
+identity instead of a pattern. The cross-term between oscillation and
+cooling is 2*gamma*sqrt(N-2) times the norm of L_H. It vanishes at N=2.
+It is never zero again.*
 
 *Thomas Wicht, Claude (Anthropic), April 13, 2026*

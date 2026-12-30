@@ -7,11 +7,12 @@ Heisenberg XXX? Test:
   - XXZ with anisotropy Delta in [0, 2] (Delta=0: XY, Delta=1: XXX)
   - Pure Ising (ZZ only)
   - Pure XY (XX+YY only)
-  - DM interaction (XY - YX, cross-Pauli coupling)
+  - Words of two different letters (DM = XY - YX, XY, XZ, YZ)
 
-Analytical prediction: the bond-sum rule w_XY(a)+w_XY(b)=2 holds for
-any coupling of the form J_X*XX + J_Y*YY + J_Z*ZZ (diagonal in Pauli
-type). It breaks for cross-Pauli terms like X_i*Y_j.
+Analytical prediction (docs/proofs/PROOF_CROSS_TERM_FORMULA.md): the bond-sum
+rule w_XY(a)+w_XY(b)=2 holds for every word with both letters in {X, Y} or both
+Z, XY and the DM term included. It breaks for one Z beside an X or Y, where
+N-2 becomes N-1 (docs/proofs/PROOF_CROSS_TERM_CROSSING.md).
 
 Output: simulations/results/cross_term_anisotropy/
 """
@@ -19,9 +20,10 @@ Output: simulations/results/cross_term_anisotropy/
 import numpy as np
 import json
 import os
+import sys
 from datetime import datetime
 
-REPO = r"D:\Entwicklung\Projekte Privat\R-equals-C-Psi-squared"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_DIR = os.path.join(REPO, "simulations", "results", "cross_term_anisotropy")
 LOG_PATH = os.path.join(OUT_DIR, "cross_term_anisotropy.txt")
 JSON_PATH = os.path.join(OUT_DIR, "cross_term_anisotropy.json")
@@ -106,6 +108,11 @@ def formula_B(N):
     if N < 2:
         return 0.0
     return np.sqrt((N - 2) / (N * 4.0 ** (N - 1)))
+
+
+def formula_crossing(N):
+    """F49c: one Z beside an X or Y."""
+    return np.sqrt((N - 1) / (N * 4.0 ** (N - 1)))
 
 
 # ============================================================
@@ -195,34 +202,34 @@ for N in N_VALUES:
         log(f"  {name:>25}  {rel:>14.10f}  {dev:>12.2e}  {match:>6}")
         results.append({"N": N, "model": name, "type": "diagonal",
                          "rel_ortho": float(rel), "predicted": float(predicted),
-                         "deviation": float(dev), "match": dev < 1e-8})
+                         "deviation": float(dev), "match": bool(dev < 1e-8)})
 
 # ============================================================
-# PART 2: Cross-Pauli couplings (should NOT match)
+# PART 2: Words of two different letters
 # ============================================================
 log()
 log("=" * 90)
-log("PART 2: CROSS-PAULI COUPLINGS (X_i*Y_j type)")
-log("Prediction: bond-sum rule breaks, formula does NOT hold")
+log("PART 2: WORDS OF TWO DIFFERENT LETTERS")
+log("Prediction: XY and DM match as in PART 1; XZ and YZ follow sqrt((N-1)/(N*4^(N-1)))")
 log("=" * 90)
 
 cross_models = [
-    ("DM (XY - YX)", dm_terms()),
-    ("XY cross only", [(1, SX, SY)]),
-    ("XZ cross only", [(1, SX, SZ)]),
-    ("YZ cross only", [(1, SY, SZ)]),
+    ("DM (XY - YX)", dm_terms(), formula_B),
+    ("XY only", [(1, SX, SY)], formula_B),
+    ("XZ only", [(1, SX, SZ)], formula_crossing),
+    ("YZ only", [(1, SY, SZ)], formula_crossing),
 ]
 
 for N in N_VALUES:
     bonds = chain_bonds(N)
     L_D = build_LD(N, GAMMA)
-    predicted = formula_B(N)
 
-    log(f"\n  N = {N}, formula predicts R = {predicted:.10f}")
-    log(f"  {'Model':>25}  {'Measured':>14}  {'Deviation':>12}  {'Match':>6}")
-    log(f"  {'-' * 65}")
+    log(f"\n  N = {N}")
+    log(f"  {'Model':>25}  {'Measured':>14}  {'Predicted':>14}  {'Deviation':>12}  {'Match':>6}")
+    log(f"  {'-' * 81}")
 
-    for name, terms in cross_models:
+    for name, terms, formula in cross_models:
+        predicted = formula(N)
         H = build_hamiltonian_general(N, bonds, terms)
         L_H = build_LH(H)
         if np.linalg.norm(L_H) < 1e-15:
@@ -231,10 +238,10 @@ for N in N_VALUES:
         rel = compute_rel_ortho(L_H, L_D, N, GAMMA)
         dev = abs(rel - predicted)
         match = "YES" if dev < 1e-8 else "NO"
-        log(f"  {name:>25}  {rel:>14.10f}  {dev:>12.2e}  {match:>6}")
-        results.append({"N": N, "model": name, "type": "cross-Pauli",
+        log(f"  {name:>25}  {rel:>14.10f}  {predicted:>14.10f}  {dev:>12.2e}  {match:>6}")
+        results.append({"N": N, "model": name, "type": "two letters",
                          "rel_ortho": float(rel), "predicted": float(predicted),
-                         "deviation": float(dev), "match": dev < 1e-8})
+                         "deviation": float(dev), "match": bool(dev < 1e-8)})
 
 # ============================================================
 # PART 3: XXZ Delta sweep (continuous)
@@ -242,6 +249,7 @@ for N in N_VALUES:
 log()
 log("=" * 90)
 log("PART 3: XXZ DELTA SWEEP (N=3)")
+log("Prediction: the PART 1 value at every Delta")
 log("=" * 90)
 
 deltas = [0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 5.0, 10.0]
@@ -251,22 +259,20 @@ L_D = build_LD(N, GAMMA)
 predicted = formula_B(N)
 
 log(f"\n  N = {N}, predicted R = {predicted:.10f}")
-log(f"  {'Delta':>10}  {'Measured':>14}  {'Deviation':>12}")
-log(f"  {'-' * 40}")
+log(f"  {'Delta':>10}  {'Measured':>14}  {'Deviation':>12}  {'Match':>6}")
+log(f"  {'-' * 50}")
 
 delta_sweep = []
 for delta in deltas:
     terms = xxz_terms(delta=delta)
     H = build_hamiltonian_general(N, bonds, terms)
     L_H = build_LH(H)
-    if np.linalg.norm(L_H) < 1e-15:
-        log(f"  {delta:>10.2f}  {'(L_H = 0)':>14}  {'---':>12}")
-        continue
     rel = compute_rel_ortho(L_H, L_D, N, GAMMA)
     dev = abs(rel - predicted)
-    log(f"  {delta:>10.2f}  {rel:>14.10f}  {dev:>12.2e}")
+    match = "YES" if dev < 1e-8 else "NO"
+    log(f"  {delta:>10.2f}  {rel:>14.10f}  {dev:>12.2e}  {match:>6}")
     delta_sweep.append({"delta": delta, "rel_ortho": float(rel),
-                         "deviation": float(dev)})
+                         "deviation": float(dev), "match": bool(dev < 1e-8)})
 
 # ============================================================
 # VERDICT
@@ -277,20 +283,23 @@ log("VERDICT")
 log("=" * 90)
 
 diag_all_match = all(r["match"] for r in results if r["type"] == "diagonal")
-cross_any_match = any(r["match"] for r in results if r["type"] == "cross-Pauli")
+two_letters_all_match = all(r["match"] for r in results if r["type"] == "two letters")
+sweep_all_match = all(r["match"] for r in delta_sweep)
 
 log(f"\n  Diagonal couplings (XX, YY, ZZ, any coefficients):")
 log(f"    All match formula: {'YES' if diag_all_match else 'NO'}")
 
-log(f"\n  Cross-Pauli couplings (XY, XZ, YZ, DM):")
-log(f"    Any match formula: {'YES' if cross_any_match else 'NO'}")
+log(f"\n  Words of two different letters (DM and XY; XZ and YZ), each against its own formula:")
+log(f"    All match: {'YES' if two_letters_all_match else 'NO'}")
 
-if diag_all_match and not cross_any_match:
-    log(f"\n  RESULT: The formula R(N) = sqrt((N-2)/(N*4^(N-1))) holds for")
-    log(f"  ALL diagonal Pauli couplings J_X*XX + J_Y*YY + J_Z*ZZ, including")
-    log(f"  XXZ, XY model, Ising, and pure single-axis. It breaks for")
-    log(f"  cross-Pauli couplings (DM interaction, X_iY_j terms).")
-    log(f"\n  The universality class is: 'diagonal Pauli bond couplings'.")
+log(f"\n  XXZ Delta sweep, {len(delta_sweep)} values from {min(deltas):g} to {max(deltas):g}:")
+log(f"    All match: {'YES' if sweep_all_match else 'NO'}")
+
+if diag_all_match and two_letters_all_match and sweep_all_match:
+    log(f"\n  RESULT: R(N) = sqrt((N-2)/(N*4^(N-1))) holds for every model here whose")
+    log(f"  words have both letters in {{X, Y}} or both Z: XXZ, XY model, Ising, pure")
+    log(f"  single-axis, XY and the DM term. One Z beside an X or Y gives")
+    log(f"  sqrt((N-1)/(N*4^(N-1))) instead.")
 
 # ============================================================
 # SAVE
@@ -300,14 +309,16 @@ output = {
     "results": results,
     "delta_sweep": delta_sweep,
     "diagonal_all_match": bool(diag_all_match),
-    "cross_any_match": bool(cross_any_match),
+    "two_letters_all_match": bool(two_letters_all_match),
+    "delta_sweep_all_match": bool(sweep_all_match),
 }
 with open(JSON_PATH, "w", encoding="utf-8") as jf:
     json.dump(output, jf, indent=2)
-log(f"\nSaved: {JSON_PATH}")
+log(f"\nSaved: {os.path.relpath(JSON_PATH, REPO)}")
 
 log()
 log("=" * 90)
 log("DONE")
 log("=" * 90)
 _log.close()
+sys.exit(0 if diag_all_match and two_letters_all_match and sweep_all_match else 1)

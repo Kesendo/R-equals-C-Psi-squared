@@ -65,14 +65,14 @@ k = number of X/Y factors in Pauli string
     k=2: mean weight = 0.250000  (4 Pauli strings, basis fraction = 0.2500)
   Palindromic pairs: 7
   Pair sector analysis (7 pairs):
-      k      fast(Re~0)   slow(Re~-2Sg)           Delta
+      k      slow(Re~0)   fast(Re~-2Sg)           Delta
     ------------------------------------------------
       0        0.428571        0.000000       +0.428571
       1        0.571429        0.571429       +0.000000
       2        0.000000        0.428571       -0.428571
-    Lens total (k=0): fast = 0.428571, slow = 0.000000
-    Light total (k>0): fast = 0.571429, slow = 1.000000
-    --> Fast partners are MORE lens-like (I,Z dominated)
+    Lens total (k=0): slow = 0.428571, fast = 0.000000
+    Light total (k>0): slow = 0.571429, fast = 1.000000
+    --> Slow partners are MORE lens-like (I,Z dominated)
   (0.0s)
 
 -- N = 3  (dim = 64) --------------------------------------------------
@@ -85,15 +85,15 @@ k = number of X/Y factors in Pauli string
     k=3: mean weight = 0.125000  (8 Pauli strings, basis fraction = 0.1250)
   Palindromic pairs: 32
   Pair sector analysis (32 pairs):
-      k      fast(Re~0)   slow(Re~-2Sg)           Delta
+      k      slow(Re~0)   fast(Re~-2Sg)           Delta
     ------------------------------------------------
       0        0.229203        0.020797       +0.208405
       1        0.541703        0.208297       +0.333405
       2        0.208297        0.541703       -0.333405
       3        0.020797        0.229203       -0.208405
-    Lens total (k=0): fast = 0.229203, slow = 0.020797
-    Light total (k>0): fast = 0.770797, slow = 0.979203
-    --> Fast partners are MORE lens-like (I,Z dominated)
+    Lens total (k=0): slow = 0.229203, fast = 0.020797
+    Light total (k>0): slow = 0.770797, fast = 0.979203
+    --> Slow partners are MORE lens-like (I,Z dominated)
   (0.0s)
 
 -- N = 4  (dim = 256) --------------------------------------------------
@@ -107,16 +107,16 @@ k = number of X/Y factors in Pauli string
     k=4: mean weight = 0.063544  (16 Pauli strings, basis fraction = 0.0625)
   Palindromic pairs: 115
   Pair sector analysis (115 pairs):
-      k      fast(Re~0)   slow(Re~-2Sg)           Delta
+      k      slow(Re~0)   fast(Re~-2Sg)           Delta
     ------------------------------------------------
       0        0.101277        0.004687       +0.096590
       1        0.365217        0.191304       +0.173913
       2        0.340128        0.334900       +0.005229
       3        0.191304        0.365217       -0.173913
       4        0.002073        0.103892       -0.101819
-    Lens total (k=0): fast = 0.101277, slow = 0.004687
-    Light total (k>0): fast = 0.898723, slow = 0.995313
-    --> Fast partners are MORE lens-like (I,Z dominated)
+    Lens total (k=0): slow = 0.101277, fast = 0.004687
+    Light total (k>0): slow = 0.898723, fast = 0.995313
+    --> Slow partners are MORE lens-like (I,Z dominated)
   (0.2s)
 
 -- N = 5  (dim = 1024) --------------------------------------------------
@@ -131,7 +131,7 @@ k = number of X/Y factors in Pauli string
     k=5: mean weight = 0.031135  (32 Pauli strings, basis fraction = 0.0312)
   Palindromic pairs: 512
   Pair sector analysis (512 pairs):
-      k      fast(Re~0)   slow(Re~-2Sg)           Delta
+      k      slow(Re~0)   fast(Re~-2Sg)           Delta
     ------------------------------------------------
       0        0.056931        0.005340       +0.051590
       1        0.226413        0.085858       +0.140555
@@ -139,9 +139,9 @@ k = number of X/Y factors in Pauli string
       3        0.256528        0.368930       -0.112402
       4        0.085858        0.226413       -0.140555
       5        0.005340        0.056931       -0.051590
-    Lens total (k=0): fast = 0.056931, slow = 0.005340
-    Light total (k>0): fast = 0.943069, slow = 0.994660
-    --> Fast partners are MORE lens-like (I,Z dominated)
+    Lens total (k=0): slow = 0.056931, fast = 0.005340
+    Light total (k>0): slow = 0.943069, fast = 0.994660
+    --> Slow partners are MORE lens-like (I,Z dominated)
   (2.3s)
 
 

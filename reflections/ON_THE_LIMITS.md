@@ -91,8 +91,9 @@ in the framework's structural content requires going outside them.
     L4 applied to L3.
   • The palindrome equation Π·L·Π⁻¹ + L + 2Σγ·I = M comes from L2
     plus L5.
-  • Spec(M) = ±2i · Spec(H_non-truly) (F80) is a consequence of L1
-    plus the Liouvillian structure.
+  • Spec(M) = ±2i · Spec(H_non-truly) (F80, where the non-truly words
+    all stand on one side of ρ) is a consequence of L1 plus the
+    Liouvillian structure.
   • F82's T1 closed form ‖D_T1_odd‖_F = γ_T1·√N·2^(N-1) follows
     from L1, L4, L5.
   • F83's anti-fraction (set by the parameter r) is a quantity within

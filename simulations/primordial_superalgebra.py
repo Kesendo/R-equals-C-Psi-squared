@@ -348,9 +348,9 @@ def step3():
             seen.add(j)
 
             if abs(eigvals[i].real) < abs(eigvals[j].real):
-                fi, si = i, j
+                si, fi = i, j
             else:
-                fi, si = j, i
+                si, fi = j, i
 
             fast_sw += sector_w[:, fi]
             slow_sw += sector_w[:, si]
@@ -360,21 +360,21 @@ def step3():
             fast_sw /= pair_count
             slow_sw /= pair_count
             log(f"  Pair sector analysis ({pair_count} pairs):")
-            log(f"    {'k':>3}  {'fast(Re~0)':>14}  {'slow(Re~-2Sg)':>14}  "
+            log(f"    {'k':>3}  {'slow(Re~0)':>14}  {'fast(Re~-2Sg)':>14}  "
                 f"{'Delta':>14}")
             log(f"    " + "-" * 48)
             for k in range(N + 1):
-                d_ = fast_sw[k] - slow_sw[k]
-                log(f"    {k:3d}  {fast_sw[k]:14.6f}  {slow_sw[k]:14.6f}  "
+                d_ = slow_sw[k] - fast_sw[k]
+                log(f"    {k:3d}  {slow_sw[k]:14.6f}  {fast_sw[k]:14.6f}  "
                     f"{d_:+14.6f}")
-            log(f"    Lens total (k=0): fast = {fast_sw[0]:.6f}, "
-                f"slow = {slow_sw[0]:.6f}")
-            log(f"    Light total (k>0): fast = {1 - fast_sw[0]:.6f}, "
-                f"slow = {1 - slow_sw[0]:.6f}")
-            if fast_sw[0] > slow_sw[0]:
-                log(f"    --> Fast partners are MORE lens-like (I,Z dominated)")
-            else:
+            log(f"    Lens total (k=0): slow = {slow_sw[0]:.6f}, "
+                f"fast = {fast_sw[0]:.6f}")
+            log(f"    Light total (k>0): slow = {1 - slow_sw[0]:.6f}, "
+                f"fast = {1 - fast_sw[0]:.6f}")
+            if slow_sw[0] > fast_sw[0]:
                 log(f"    --> Slow partners are MORE lens-like (I,Z dominated)")
+            else:
+                log(f"    --> Fast partners are MORE lens-like (I,Z dominated)")
 
         log(f"  ({time.time() - t0:.1f}s)")
         log()

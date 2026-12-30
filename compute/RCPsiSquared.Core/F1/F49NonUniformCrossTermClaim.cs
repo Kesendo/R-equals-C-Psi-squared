@@ -7,7 +7,8 @@ namespace RCPsiSquared.Core.F1;
 /// N = 3, 4, 5 across Heisenberg, Ising, XY, soft XY+YX H-classes).
 ///
 /// <para>Extends the F49 uniform-γ identity <c>‖{L_H, L_Dc}‖²_F = 4γ²·(N−2)·‖L_H‖²_F</c>
-/// to arbitrary site-dependent {γ_l}, with the F1-centered dissipator L_Dc := L_D + σ·I
+/// to arbitrary site-dependent {γ_l}, for shadow-balanced bond words (both letters in {X, Y}, or
+/// both Z; a word with one Z beside an X or Y is F49e's), with the F1-centered dissipator L_Dc := L_D + σ·I
 /// (σ = Σ_l γ_l). The closed form splits the cross-term into a spectator part (per-bond,
 /// depending on Σ_{m ∉ bond} γ_m²) plus a bond-asymmetry part (per-bond, depending on
 /// (γ_i − γ_j)² with a per-Pauli-class coefficient G(bond, H) = <c>4·‖L_{ZZ-part of H}^bond‖²_F</c>;
@@ -99,8 +100,8 @@ public sealed class F49NonUniformCrossTermClaim : Claim
     public static double PredictSoftXyYxChain(int N, IReadOnlyList<double> gamma, double bondNormSquared) =>
         PredictChain(N, gamma, bondNormSquared, GSoftXyYxFraction);
 
-    /// <summary>Predicted <c>‖{L_H, L_Dc}‖²_F</c> for an arbitrary graph topology with arbitrary per-bond
-    /// Hamiltonian. <paramref name="bondEdges"/> is the list of bonds (each (i, j) with 0 ≤ i &lt; j &lt; N);
+    /// <summary>Predicted <c>‖{L_H, L_Dc}‖²_F</c> for an arbitrary graph topology with a
+    /// shadow-balanced Hamiltonian on each bond (every word with both letters in {X, Y}, or both Z). <paramref name="bondEdges"/> is the list of bonds (each (i, j) with 0 ≤ i &lt; j &lt; N);
     /// <paramref name="bondNormSquaredPerBond"/> is the per-bond <c>‖L_H^bond_b‖²_F</c> on the full N-qubit
     /// operator space; <paramref name="gFractionPerBond"/> is the per-bond G(bond_b, H) / ‖L_H^bond_b‖²_F
     /// (4/3 for Heisenberg, 4 for Ising, 0 for XY-class; see the per-class constants).</summary>
@@ -184,7 +185,8 @@ public sealed class F49NonUniformCrossTermClaim : Claim
         "F49 non-uniform γ cross-term: ‖{L_H, L_Dc}‖² = 4·Σ_b ‖L_H^bond‖²·Σ_{m∉bond}γ_m² + Σ_b G(bond,H)·(γ_i−γ_j)²";
 
     public override string Summary =>
-        "F49 uniform-γ extension under site-dependent γ; spectator part 4·Σ_b ‖L_H^bond‖²·Σ_{m∉bond}γ_m² + " +
+        "F49 uniform-γ extension under site-dependent γ, for bond words with both letters in {X, Y} or both Z; " +
+        "spectator part 4·Σ_b ‖L_H^bond‖²·Σ_{m∉bond}γ_m² + " +
         "bond-asymmetry part Σ_b G(bond,H)·(γ_i−γ_j)²; G/‖L_H^bond‖² = 4/3 (Heisenberg) / 4 (Ising) / 0 (XY, XY+YX); " +
         "uniform γ recovers F49's 4γ²·(N−2)·‖L_H‖²";
 
@@ -209,7 +211,7 @@ public sealed class F49NonUniformCrossTermClaim : Claim
                          "cross-term; spectator-sum is per-bond Σ_{m ∉ bond} γ_m·ε_m(α) and squares to " +
                          "‖L_H^bond‖²·Σ_{m ∉ bond} γ_m² after averaging over spectator letters (ε² = 1)");
             yield return new InspectableNode("A-classification per bond Pauli class",
-                summary: "Step 5: only ZZ-class bond terms (both Paulis in {I, Z}) generate A = ±2 transitions; " +
+                summary: "Step 5: only the word ZZ generates A = ±2 transitions; " +
                          "XY-class bond terms (both Paulis in {X, Y}: XX, YY, XY, YX) generate A = 0; hence " +
                          "G(bond, H) = 4·‖L_{ZZ-part of H}^bond‖²");
             yield return new InspectableNode("bondNormSquared convention",

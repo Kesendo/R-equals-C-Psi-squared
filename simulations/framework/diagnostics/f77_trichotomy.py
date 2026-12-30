@@ -1,4 +1,4 @@
-"""F77 Π²-class trichotomy classifier (truly / soft / hard) for Hamiltonian terms.
+"""F77 trichotomy classifier (truly / soft / hard) for Hamiltonian terms.
 
 Generalizes to arbitrary k-body chain Hamiltonians via term-length dispatch:
 length-2 terms use the bond-bilinear builder, length-k terms (k ≥ 2) use

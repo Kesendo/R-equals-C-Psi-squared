@@ -3,7 +3,7 @@
 Closes the last F1 OpenQuestion ("general topology beyond chain/ring/star/K_N")
 by extending verification from the chain/ring/star/K_N suite at N=4, 5 to:
 
-  (1) anchor c_H at N=2 single-bond non-truly Hamiltonian (XX+YZ, Π²-mixed)
+  (1) anchor c_H at N=2 single-bond non-truly Hamiltonian (XX+YZ, Π²-even)
   (2) named graphs (path, cycle, star, K_N, K_{2,N−2}) at N=5, 6
   (3) random connected Erdős-Rényi graphs at N=5, 6 (30 per N across p ∈ {0.3, 0.5, 0.7})
   (4) disconnected components (two disjoint 3-site chains at N=6)
@@ -21,7 +21,7 @@ record extension that closes the OpenQuestion: it confirms the closed form
 
 bit-exactly for arbitrary graphs at the verified-N range.
 
-Hamiltonian choice: Heisenberg (XX+YY+ZZ) is "truly" (Π²-even), so the F1 residual
+Hamiltonian choice: Heisenberg (XX+YY+ZZ) is "truly", so the F1 residual
 vanishes identically and c_H = 0: useless for verifying the scaling. We use the
 canonical non-truly bilinear XX+YZ per bond, matching PalindromeResidualScalingClaim's
 anchor in compute/RCPsiSquared.Core/F1/PalindromeResidualScalingClaim.cs (XX+YZ at
@@ -351,7 +351,7 @@ def section_6_single_body_spot_check() -> None:
 def main() -> None:
     print("F1 general-topology verification")
     print("=" * 78)
-    print("\n(1) Anchor c_H at N=2 single-bond XX+YZ (Π²-mixed, non-truly).")
+    print("\n(1) Anchor c_H at N=2 single-bond XX+YZ (Π²-even, non-truly).")
     cH = anchor_c_h_main()
     section_2_named_graphs(cH)
     section_3_random_graphs(cH)

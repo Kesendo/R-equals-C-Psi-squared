@@ -109,8 +109,9 @@ gain-loss system is [the Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md).
 And the pinch reads as a crossing of memory. The clock's two axes are forgetting and remembering:
 the **real axis (decay, absorption) is forgetting** , the coherence is lost to the bath, the phase
 erased; the **imaginary axis (rotation) is remembering** , the phase keeps turning, held in the
-system. F80 named that imaginary axis the memory axis ("energy on the real axis, memory on the
-imaginary one; the wave remembers across the turn"). So the surplus coupling becoming rotation
+system. Our reading of F80's quarter turn calls that imaginary axis the memory axis ("energy on
+the real axis, memory on the imaginary one. The wave remembers across the turn",
+[`MirrorSystem`](../../compute/RCPsiSquared.Diagnostics/Foundation/MirrorSystem.cs)). So the surplus coupling becoming rotation
 above the EP is the surplus that can no longer be absorbed , forgotten, the absorption saturated at
 the ⟨n⟩ = 2 rung , **crossing over into rotation: it is remembered instead.** The EP is the
 forgetting → remembering crossover, and what passes over there is the memory. It is the local

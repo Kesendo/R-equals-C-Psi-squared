@@ -1,7 +1,7 @@
 # IBM Marrakesh F83 4-Hamiltonian Signature Test, April 2026
 
 A hardware test of the Trotter + γ_Z predictions for four Hamiltonians on
-an N = 3 chain, one for each F87 Π²-class (truly / pure Π²-odd / pure
+an N = 3 chain, one for each Π²-class (truly / pure Π²-odd / pure
 Π²-even-non-truly / mixed), read through the F-toolkit lens. The run tells
 **four Hamiltonians** apart by their Pauli-expectation patterns, one of them
 (YZ+ZY) a circuit that leaves the start in place in the Z model; it does not
@@ -46,8 +46,8 @@ advance what each reveals:
 | Hamiltonian | F-toolkit reading | Idealized M | What it shows |
 |----------|--------------------|-------------|----------------|
 | `truly_unbroken` (XX+YY) | F87 truly: M = 0; F84 says environmental σ⁻ amplitude damping would break the ⟨Z⟩-conservation the Hamiltonian stipulates | 0 | The environment, cleanly: truly, Z-dephasing and the state respect X^⊗3, so a Z-only model holds ⟨Z₀⟩ = ⟨Z₂⟩ = 0, and an F82/F84 σ⁻ contribution would show there. |
-| `pi2_odd_pure` (XY+YX) | F87 pure-Π²-odd; F81 says M_anti = L_{H_odd} dominates; F83 anti = 1/2 | M_anti dominant | The dynamics-generator side of M. F83 anti-fraction is the structural prediction. |
-| `pi2_even_nontruly` (YZ+ZY) | F87 pure-Π²-even-non-truly; F81 says M_sym dominates; F83 anti = 0 | M_sym dominant | In the Z model the circuit leaves \|+−+⟩ in place (YZ+ZY annihilates it), so it shows the dephasing alone. |
+| `pi2_odd_pure` (XY+YX) | pure Π²-odd; by F81 M_anti = L_{H_odd}; F83 anti = 1/2 | M_anti and M_sym of equal norm | The dynamics-generator side of M, half of ‖M‖². F83 anti-fraction is the structural prediction. |
+| `pi2_even_nontruly` (YZ+ZY) | pure Π²-even-non-truly; F83 anti = 0 | M = M_sym | In the Z model the circuit leaves \|+−+⟩ in place (YZ+ZY annihilates it), so it shows the dephasing alone. |
 | `mixed_anti_one_sixth` (XY+YZ) | F83 anti = 1/6 with r = 1 (equal Frobenius mix) | M_anti and M_sym in fixed ratio | The continuous tunability of F83 at one decimal point. |
 
 This guides what we measure and how to read it. The two pure-class

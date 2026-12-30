@@ -13,7 +13,7 @@ the unitary part kill I. With A = H^j the slope is (1/d) Σ_l Δγ_l t_j(l) with
 the deg-1 girth-ladder tower of f87_girth_dichotomy (its t_moment), read LINEARLY by a physical
 pump. Three exact blindnesses follow: dephasing-blind (unital), evolution-blind (the slope does
 not depend on the H generating the dynamics, only on the measured polynomial A), and the
-detailed-balance closure (Δγ ≡ 0 ⟹ slope ≡ 0; the F84 vacuum-only statement,
+detailed-balance closure (Δγ ≡ 0 ⟹ slope ≡ 0: only the net rate enters, as in
 docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md).
 
 THE F113 BRIDGE. Within F113's scope (H = Σ_l (ω_l/2) Z_l, cooling γ_T1, heating γ_pump) the

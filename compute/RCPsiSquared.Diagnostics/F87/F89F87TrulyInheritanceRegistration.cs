@@ -3,9 +3,8 @@ using RCPsiSquared.Runtime.ObjectManager;
 namespace RCPsiSquared.Diagnostics.F87;
 
 /// <summary>Schicht-1 wiring of <see cref="F89F87TrulyInheritance"/>: the F89-to-F87 bridge
-/// claim that F89's bond Hamiltonian H_b = J·(XX+YY) classifies as F87-Truly, so the F89
-/// AT-lock Re(λ_n) = −2γ₀ on F_a modes is the n_diff=1 instance of F87-Truly's bit-exact
-/// Absorption Theorem. Single parent edge:
+/// claim that F89's bond Hamiltonian H_b = J·(XX+YY) classifies as F87-Truly, so its spectrum
+/// pairs λ with −λ − 2σ. Single parent edge:
 ///
 /// <list type="bullet">
 ///   <item><see cref="F87TrichotomyClassification"/>: the Tier1Derived F87 trichotomy

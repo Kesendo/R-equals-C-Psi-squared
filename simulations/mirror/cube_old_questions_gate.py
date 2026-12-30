@@ -21,10 +21,10 @@ G7  F137 at H != 0, pure amplitude damping, any site rates: the ingredients of t
     DM bonds XY - YX). For DM the weaker
     X^N step is exact: X^N H X^N = conj(H) and X^N H_eff X^N = conj(H_eff) - (i/2) Gamma.
 G8  F49's cross term under amplitude damping: D[sigma^-] = (g/4)(D_X + D_Y) + M, M the move I -> Z;
-    {L_H, lights} and {L_H, M} are orthogonal and the move's part is 32 (N-1)^2, 32 (N-1)(2N-3), 32 (N^2-N-1),
-    32 (3N^2-6N+2) times g^2 4^(N-2) for XX, XY, ZZ, Heisenberg on the chain; on ring, star and complete graphs
-    the XX and XX+YY parts are bond-additive, |E| times 32 (N-1) and 32 (2N-3); the Ising part is
-    32 [(N-1)|E| + sum_v C(deg v, 2)], each pair of bonds sharing a site adding 32 (times g^2 4^(N-2)), and Heisenberg the sum.
+    {L_H, lights} and {L_H, M} are orthogonal, and both squared norms are the closed forms of
+    docs/proofs/PROOF_CROSS_TERM_FORMULA.md, section Amplitude damping, for bonds x XX + y YY + z ZZ: random integer
+    couplings, rates and graphs at N = 2, 3, 4. Without the XX-YY term, or without the term of two ZZ bonds that share
+    a site, the form misses. Then the values at one rate and one coupling: chains to N = 6, ring, star, complete graph.
     Entries are dyadic, so the norms are exact.
 G9  n_XY parity (the character of Ad_{Z^N}, (-1)^(p - q) on |a><b|) under amplitude damping: sigma^- rho sigma^+ lowers
     bra and ket together, so p - q stays a symmetry and the parity is its shadow; the blocks of L (components of its
@@ -59,7 +59,7 @@ F88b and the complement connection's own sweep (F4, XOR_SPACE) held the split fo
 component statement (p + s) : p is new here. None held the mechanism, the every-N proof or the move's values.
 Adjacency: the triangularity sits beside F155's no-jump generator and the T1 test, now cited from F137.
 Run: python simulations/mirror/cube_old_questions_gate.py"""
-import itertools, sys
+import itertools, random, sys
 from fractions import Fraction as F
 import numpy as np
 
@@ -375,16 +375,44 @@ for N, topo in ((3, "chain"), (4, "chain"), (4, "ring")):
 
 # ---------------------------------------------------------------- G8
 def g8(N, terms, bonds=None):
+    return damping_parts(N, ham(N, terms, bonds if bonds is not None else bonds_chain(N)), [1] * N)
+def damping_parts(N, H, g):
+    """|{L_H, lights}|^2, |{L_H, M}|^2, their inner product and |L_H|^2, sigma^- on site l at rate g[l]."""
     D = 2 ** N; Id = np.eye(D * D)
-    H = ham(N, terms, bonds if bonds is not None else bonds_chain(N))
     LH = -1j * (lr(H, np.eye(D)) - lr(np.eye(D), H))
-    LD = sum(dissip(op(N, {l: SM})) for l in range(N))
-    light = sum(0.25 * (lr(op(N, {l: PM["X"]}), op(N, {l: PM["X"]})) + lr(op(N, {l: PM["Y"]}), op(N, {l: PM["Y"]})) - 2 * Id) for l in range(N))
+    LD = sum(g[l] * dissip(op(N, {l: SM})) for l in range(N))
+    light = sum(0.25 * g[l] * (lr(op(N, {l: PM["X"]}), op(N, {l: PM["X"]})) + lr(op(N, {l: PM["Y"]}), op(N, {l: PM["Y"]})) - 2 * Id) for l in range(N))
     M = LD - light
-    Dl = light + (N / 2) * Id
+    Dl = light + (sum(g) / 2) * Id
     A = LH @ Dl + Dl @ LH; B = LH @ M + M @ LH
     nrm = lambda X: float(np.real(np.vdot(X, X)))
     return nrm(A), nrm(B), float(np.real(np.vdot(A, B))), nrm(LH)
+def damping_forms(N, bonds, g, same_bond=1, shared_site=1):
+    """The two closed forms; bonds = {(i, j): (x, y, z)}. The switches take the two cross terms of the move's part out."""
+    G = sum(r * r for r in g); lights = move = 0
+    for (i, j), (x, y, z) in bonds.items():
+        c = x * x + y * y + z * z; own = g[i] ** 2 + g[j] ** 2
+        lights += 2 * c * (G - own) + (x * x + y * y) * (g[i] - g[j]) ** 2
+        move += c * (2 * G - own) - same_bond * 2 * x * y * g[i] * g[j]
+    for (b, (_, _, z)), (e, (_, _, w)) in itertools.combinations(bonds.items(), 2):
+        if len(set(b) & set(e)) == 1:
+            l, k = set(b) ^ set(e); move += shared_site * 2 * z * w * g[l] * g[k]
+    return 8 * 4 ** (N - 2) * lights, 16 * 4 ** (N - 2) * move
+rng = random.Random(8); hit = miss_bond = miss_site = 0; CASES = 36
+for _ in range(CASES):
+    N = rng.choice((2, 3, 3, 4)); pairs = list(itertools.combinations(range(N), 2))
+    bonds = {b: tuple(rng.randint(-3, 3) for _ in range(3)) for b in rng.sample(pairs, rng.randint(1, len(pairs)))}
+    g = [rng.randint(1, 5) for _ in range(N)]
+    H = sum(c * op(N, {i: PM[a], j: PM[a]}) for (i, j), cs in bonds.items() for a, c in zip("XYZ", cs))
+    A2, B2, AB, _ = damping_parts(N, H, g)
+    hit += AB == 0.0 and (A2, B2) == damping_forms(N, bonds, g)
+    miss_bond += B2 != damping_forms(N, bonds, g, same_bond=0)[1]
+    miss_site += B2 != damping_forms(N, bonds, g, shared_site=0)[1]
+check(f"G8 bonds x XX + y YY + z ZZ, {CASES} random couplings, rates and graphs at N = 2, 3, 4: both closed forms and the orthogonality",
+      hit == CASES, f"{hit} of {CASES}")
+check(f"G8 the same without the XX-YY term misses {miss_bond} times, without the term of two ZZ bonds at one site {miss_site} times",
+      miss_bond > CASES // 2 and miss_site > CASES // 4)
+
 FORMS = {"XX": ([("X", "X")], lambda N: 32 * (N - 1) ** 2),
          "XY": ([("X", "X"), ("Y", "Y")], lambda N: 32 * (N - 1) * (2 * N - 3)),
          "ZZ": ([("Z", "Z")], lambda N: 32 * (N * N - N - 1)),

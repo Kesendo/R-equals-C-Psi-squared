@@ -25,8 +25,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// components mix bit_b parity, and jumps can cancel each other's; σ⁻ and σ⁺
 /// (X with Y) are the case this claim treats (PROOF_F82, "Other dissipators"). Hence,
 /// within the amplitude-damping and Pauli channels, f81 violation detects
-/// population-inverting (energy-emitting/absorbing) channels, never
-/// phase-only or bit-flip-only noise along a Pauli axis.</para>
+/// unequal cooling and heating, never phase-only or bit-flip-only noise
+/// along a Pauli axis.</para>
 ///
 /// <para>Three Pi2-Foundation anchors (same as F82, plus the Δγ structure):</para>
 ///
@@ -192,7 +192,7 @@ public sealed class F84ThermalAmplitudeDampingPi2Inheritance : Claim, IZ2AxisCla
 
     public override string Summary =>
         $"‖D_{{AmplDamp,odd}}‖ = |Δγ|·√N·2^(N-1); 2 = a_0; 2^(N-1) = a_{{2-N}}; F82 at γ_↑=0; " +
-        $"detailed balance γ_↓=γ_↑ → 0 violation; Pauli-Channel Cancellation Lemma: D[X/Y/Z] → 0 ({Tier.Label()})";
+        $"equal rates γ_↓=γ_↑ → 0 violation; Pauli-Channel Cancellation Lemma: D[X/Y/Z] → 0 ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -216,7 +216,7 @@ public sealed class F84ThermalAmplitudeDampingPi2Inheritance : Claim, IZ2AxisCla
                 "vacuum case γ_↓=0.10, γ_↑=0 (= F82)",
                 summary: $"violation = {AmplitudeDampingNormUniform(0.10, 0.0, 3):G6} (expected 0.6928)");
             yield return new InspectableNode(
-                "detailed balance γ_↓=γ_↑=0.10",
+                "equal rates γ_↓=γ_↑=0.10",
                 summary: $"violation = {AmplitudeDampingNormUniform(0.10, 0.10, 3):G6} (expected 0.0)");
             yield return new InspectableNode(
                 "net cooling γ_↓=0.10, γ_↑=0.05",

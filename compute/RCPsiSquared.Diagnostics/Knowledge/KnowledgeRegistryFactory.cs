@@ -901,7 +901,7 @@ public static class KnowledgeRegistryFactory
             // both registered above. Live: inspect --root directsum.
             .RegisterDirectSumDecompositionClaim()
             // Time-irreversibility exclusion (Tier1Derived, TIME_IRREVERSIBILITY_EXCLUSION): the typed
-            // ARGUMENT behind F49's cross-term value — {L_H, L_Dc} vanishes only at N=2 (orthogonality),
+            // ARGUMENT behind F49's cross-term value — {L_H, L_Dc} vanishes only at N=2,
             // the commutator does not (so NOT reversibility). Parent F49NonUniformCrossTermClaim
             // (registered above via RegisterF1Family). Live: inspect --root time-exclusion.
             .RegisterTimeIrreversibilityExclusionClaim()

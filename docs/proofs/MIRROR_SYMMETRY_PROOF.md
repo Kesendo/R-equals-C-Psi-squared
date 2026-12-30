@@ -736,7 +736,8 @@ inside a degenerate cluster the real-part noise of a few 1e-8, scaled by 1e6,
 exceeds the imaginary gaps, so the sort pairs across levels;
 [`f1_pairing_anchor_recheck.py`](../../simulations/f1_pairing_anchor_recheck.py)
 reproduces 0.045157 through that sort and pairs the same spectrum within
-7.9e-8 under a min-sum assignment. The 5.2e-8 is still far above machine
+7.9e-8 under a min-sum assignment, both at the eigenvalue library's default
+thread count (one thread gives 0.0334 for the sort). The 5.2e-8 is still far above machine
 precision, and that gap is the degeneracy showing: the spectrum carries 4,096
 eigenvalues on only 1,433 distinct values, with multiplicities up to 33. (A plain
 sort of the complex values, without the 1e6 weight, does worse still: it is

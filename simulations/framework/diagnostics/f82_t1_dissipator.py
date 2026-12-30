@@ -62,9 +62,6 @@ def estimate_T1_from_violation(chain, f81_violation):
         RMS γ_T1 across the N sites, as float.
 
     Use case: hardware T1-rate readout from an L fit, blind to every Pauli channel.
-    For the Marrakesh dataset (joint fit gives γ_T1 ≈ 0): F82 inverse
-    recovers γ_T1, RMS ≈ 0, consistent with the empirical refutation of
-    the T1 amplification hypothesis.
     """
     if f81_violation < 0:
         raise ValueError(f"f81_violation must be non-negative, got {f81_violation}")
