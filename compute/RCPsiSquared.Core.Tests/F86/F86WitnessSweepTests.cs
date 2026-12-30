@@ -43,9 +43,7 @@ public class F86WitnessSweepTests(ITestOutputHelper output)
     [Fact]
     public void Sweep_QEpConvergence_CrossesOneOverSqrt2_BetweenN7AndN8_AtC2()
     {
-        // For c=2 the inter-channel singular value g_eff = σ_0 has 1/√2 = 2/(2√2) as the
-        // relevant scale. Numerical observation 2026-05-02: Q_EP crosses 1/√2 between
-        // N=7 (≈ 0.7071, on it bit-exactly) and N=8 (≈ 0.7044, below).
+        // At c=2, σ_0 = 2√2 at N=7, the edge of the free walks, so Q_EP = 1/√2 there; at N=8 it is 0.7044.
         var qEpValues = new (int N, double Value)[4];
         for (int i = 0; i < 4; i++)
         {
@@ -68,7 +66,7 @@ public class F86WitnessSweepTests(ITestOutputHelper output)
             Assert.True(qEpValues[i].Value > qEpValues[i + 1].Value,
                 $"Q_EP should decrease with N: N={qEpValues[i].N} → {qEpValues[i].Value} vs N={qEpValues[i + 1].N} → {qEpValues[i + 1].Value}");
 
-        // N=7 lands ON 1/√2 to within 0.001 (the structural sweet spot).
+        // N=7 stands on 1/√2.
         Assert.InRange(qEpValues[2].Value, oneOverSqrt2 - 0.001, oneOverSqrt2 + 0.001);
         // N=8 has crossed below.
         Assert.True(qEpValues[3].Value < oneOverSqrt2,

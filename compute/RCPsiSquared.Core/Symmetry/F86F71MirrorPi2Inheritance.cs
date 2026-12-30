@@ -22,7 +22,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// </list>
 ///
 /// <para>The other parts of F86 (per-bond Q_peak values, HWHM ratios, σ_0(c)
-/// chromaticity scaling, bare doubled-PTF floor, per-F71-orbit substructure
+/// scaling at c ≥ 3, bare doubled-PTF floor, per-F71-orbit substructure
 /// with N≥7 orbit-escape) stay typed in F86KnowledgeBase at their actual
 /// Tier level (Tier 1 candidate / Tier 2 verified / open). Pi2-Inheritance
 /// only types the cleanly-Tier-1-derivable closed forms; F86's research-

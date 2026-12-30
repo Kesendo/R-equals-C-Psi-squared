@@ -5,7 +5,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.F86;
 
 /// <summary>F86 Statement 1 partial: <c>Q_EP = 2/g_eff</c>, the definitional resonance Q,
-/// where g_eff := σ_0, the SVD-top inter-channel singular value (no closed form). In the toy
+/// where g_eff := σ_0, the SVD-top inter-channel singular value. In the toy
 /// 2-level reduction this is the genuine exceptional point at which the slowest eigenvalue pair
 /// coalesces (PROOF_F86A_EP_MECHANISM Statement 1).
 ///
@@ -14,10 +14,8 @@ namespace RCPsiSquared.Core.F86;
 /// (n, n+1) block-L is genuinely NON-NORMAL near Q_peak, but that definitional channel
 /// crossing is not a bit-exact full-block EP. Separate narrow real-axis defective seeds are
 /// certified at N=5,7,9 and classified, uncertified, at N=11; the large sampled Petermann peak is finite and grid-sensitive (see
-/// <see cref="LocalGlobalEpLink"/>, now an OpenQuestion). For c=2, σ_0 → ≈ 2.8629 ± 1e-4 (the
-/// F86e closure 2026-05-21, parity-split Aitken, γ-independent; SigmaZeroCommutatorNormClaim).
-/// 2√2 was the N=7 finite-size crossing, not the limit (SigmaZeroChromaticityScaling demoted
-/// it; doc line corrected 2026-06-10).</para>
+/// <see cref="LocalGlobalEpLink"/>, now an OpenQuestion). At c=2, σ_0 rises
+/// with N to √(3 + 3√3) = 2.8629 at J = 1 (<see cref="SigmaZeroLimitClaim"/>); at N=7 it is 2√2.</para>
 /// </summary>
 public sealed class QEpLaw : Claim
 {

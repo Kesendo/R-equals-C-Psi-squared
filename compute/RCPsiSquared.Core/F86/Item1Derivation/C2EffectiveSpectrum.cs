@@ -384,8 +384,8 @@ public sealed class C2EffectiveSpectrum : Claim
                "  - Chain-mirror R projected to 4-mode basis: at odd N (5, 7) all 4 basis\n" +
                "    vectors are R-symmetric ⇒ R_eff = +I ⇒ no factorisation. At even N\n" +
                "    (6, 8) R_eff is not exactly ±I-diagonal (MathNet SVD tiebreaker for\n" +
-               "    |u_0⟩, |v_0⟩ injects a factor ≠ ±1) — symptom of the same A3 even-N\n" +
-               "    σ_0 degeneracy that prevents closed-form |u_0⟩, |v_0⟩.\n" +
+               "    |u_0⟩, |v_0⟩ injects a factor ≠ ±1) — symptom of the twofold\n" +
+               "    σ_0 at even N.\n" +
                "  - All 5 non-trivial 4-element index permutations: minimum commutator\n" +
                "    residual ~0.28 (flip-c-only); none vanish.\n" +
                "\n" +

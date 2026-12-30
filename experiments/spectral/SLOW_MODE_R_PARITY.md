@@ -187,6 +187,10 @@ At N = 4 the top value is fourfold in each R-block. Whichever pair the SVD picks
 
 F86's per-bond g_eff is another quantity. It is the Q at which the measured response of one bond peaks, written in other units, g_eff = 4.39382/Q_peak ([F86b](../../docs/proofs/PROOF_F86B_OBSTRUCTION.md)), and no singular value; σ_0 is one number for a whole block.
 
+### σ_0 at odd N, block by block
+
+On the block between one and two excitations σ_0⁺ is the larger one at every odd N, from N = 9 on one equation gives both, and both tend to √(3 + 3√3) ([the inter-channel limit](../../docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md)). From N = 5 on the largest values of the whole V_inter sit in a block with more excitations, where only bounds are known.
+
 ---
 
 ## Proof: parity-of-N V_inter SVD split
@@ -231,7 +235,7 @@ At HD=3 the R-fixed operators flip the center and one mirror pair, (N−1)/2 cho
 
 **Step 6 (even N: the mirror exchanges two halves of V_inter).** Let 𝒟 multiply |a⟩⟨b| by (−1)^(σ(a)+σ(b)), σ the sum of the occupied site numbers; this is ρ ↦ KρK with K = Z on every second site, the bipartite gauge of [F151](../../docs/ANALYTICAL_FORMULAS.md#f151). H moves one excitation to a neighbouring site, on the ket or on the bra, so every entry of V_inter joins two operators of opposite 𝒟. On an HD-1 operator a and b differ at one site ℓ and agree elsewhere, so 𝒟 = (−1)^ℓ. V_inter therefore falls into two halves: one leads from the HD-3 operators with 𝒟 = −1 to the HD-1 operators with even ℓ, the other from those with 𝒟 = +1 to those with odd ℓ. R commutes with V_inter and sends each site ℓ to N−1−ℓ, which at even N turns the sign of 𝒟 where one site is flipped and where three are. So it carries the first half onto the second, and the sums (x + RxR)/√2 and the differences (x − RxR)/√2, x from the first half, see the same matrix: V⁺⁺ and V⁻⁻ have the same singular values, with multiplicity. In the words of F151: p + q is odd on every block V_inter touches, so at even N the character (p + q)(N − 1) is odd and 𝒟 anticommutes with R.
 
-**Step 7 (odd N).** Here the reflection keeps the parity of ℓ, each half is its own mirror image, and by Step 5 both HD layers hold more R-even than R-odd operators: V⁺⁺ has more rows and more columns than V⁻⁻, and the two lists of singular values differ in length. That the largest ones differ too is measured, at N = 3 and 5 (table above). ∎
+**Step 7 (odd N).** Here the reflection keeps the parity of ℓ, each half is its own mirror image, and by Step 5 both HD layers hold more R-even than R-odd operators: V⁺⁺ has more rows and more columns than V⁻⁻, and the two lists of singular values differ in length. That the largest ones differ too is measured, at N = 3 and 5 (table above), and proved for the block between one and two excitations at every odd N ([below](#the-block-1-2-on-its-own)). ∎
 
 ### The same for L
 
@@ -256,7 +260,7 @@ The script restricts V_inter to the coherences between one and two excitations, 
 | 5 | 2.7651 | 2.7270 | 0.038 | 16 / 14 |
 | 6 | 2.8020 | 2.8020 | 9·10⁻¹⁶ | 30 / 30 |
 
-At N = 3 and 4 these are the largest singular values of the whole V_inter; at N = 5 and 6 a middle block lies higher (3.4033 and 3.6305). At N = 4 the two R-blocks agree in the whole list, as Step 6 says: 2.6554, 1.8662, 1.2108 and three zeros in each.
+At N = 3 and 4 these are the largest singular values of the whole V_inter; at N = 5 and 6 a middle block lies higher (3.4033 and 3.6305). At N = 4 the two R-blocks agree in the whole list, as Step 6 says: 2.6554, 1.8662, 1.2108 and three zeros in each. That σ_0⁺ > σ_0⁻ at every odd N is proved for this block ([the inter-channel limit](../../docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md), Section 6).
 
 **What the 2×2 leaves out.** The pair (u, v) is a cut out of L, and the hops also lead from it into the rest of the block. At Q = 2/σ_0, where the two levels meet at −4γ if the pair has no diagonal (next paragraph), the nearest level of L stands 0.77γ away from there at N = 3 (R-even), 1.49γ at N = 4, 1.34γ and 1.15γ at N = 5 (R-even, R-odd) and 1.29γ at N = 6. The one exception is N = 3, R-odd: there the pair is closed under the hops, and at Q = √2 L itself has a double level with one eigenvector.
 

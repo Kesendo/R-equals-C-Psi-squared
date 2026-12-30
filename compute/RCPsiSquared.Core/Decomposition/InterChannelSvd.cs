@@ -14,7 +14,8 @@ namespace RCPsiSquared.Core.Decomposition;
 /// modes that maximally couple under H — the heuristic "EP-partner" pair from the F86
 /// 4-mode picture.</para>
 ///
-/// <para>Empirical findings (c=2 chains N=5..8): σ_0 = 2.7651, 2.8020, 2.8284, 2.8393; the probe (Dicke
+/// <para>At c=2 the coupling falls into small pieces that give every singular value (<see cref="F86.InterChannelWalks"/>):
+/// σ_0 = 2.7651, 2.8020, 2.8284, 2.8393 at N=5..8. Read there as well: the probe (Dicke
 /// state) is orthogonal to |u_0⟩, |v_0⟩; the 2-level same-sign-imaginary off-diagonal form
 /// of the proof is realised here as a ±σ_0 real off-diagonal pattern (different phase
 /// convention).</para>

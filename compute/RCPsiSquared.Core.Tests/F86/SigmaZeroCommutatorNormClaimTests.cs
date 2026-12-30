@@ -1,4 +1,5 @@
 using RCPsiSquared.Core.CoherenceBlocks;
+using RCPsiSquared.Core.Decomposition;
 using RCPsiSquared.Core.F86;
 using RCPsiSquared.Core.Knowledge;
 using Xunit;
@@ -6,12 +7,11 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Core.Tests.F86;
 
-/// <summary>F86e Tier-1-derived identity: σ_0 = ‖[Π_HD1, M_H]‖ on the c=2 coherence block.
+/// <summary>F86e Tier-1-derived identity: σ_0 = ‖[Π_HD1, M_H]‖, at every chromaticity.
 /// The F86e inter-channel SVD-top singular value equals the operator norm of the commutator
-/// of the Hamming-distance-1 projector with the block Hamiltonian super-operator. Derived
-/// from Π_HD1 + Π_HD3 = I on the c=2 block (HD ∈ {1, 3}) plus the lemma
-/// ‖P·M·(1−P)‖ = ‖[P, M]‖. Verified bit-exact (Python residual ~1e-15) for N=4..12; this
-/// class reproduces it through N=8. See <see cref="SigmaZeroCommutatorNormClaim"/>.</summary>
+/// of the Hamming-distance-1 projector with the block Hamiltonian super-operator, because one hop changes the
+/// distance by 0 or ±2, plus the lemma ‖P·M·(1−P)‖ = ‖[P, M]‖. For the higher pairs the projector onto all
+/// distances up to 2k − 1 takes its place. See <see cref="SigmaZeroCommutatorNormClaim"/>.</summary>
 public class SigmaZeroCommutatorNormClaimTests
 {
     private readonly ITestOutputHelper _out;
@@ -46,8 +46,8 @@ public class SigmaZeroCommutatorNormClaimTests
             $"Square HD=1 projector not idempotent at N={N}: ‖Π·Π − Π‖={claim.ProjectorIdempotencyResidual:E3}");
     }
 
-    /// <summary>At N=7 the c=2 σ_0 hits the sweet-spot crossing 2√2 bit-exactly (the
-    /// <see cref="SigmaZeroChromaticityScaling.SigmaZeroSweetSpotIdentity_C2N7"/> value).</summary>
+    /// <summary>At N=7 the c=2 σ_0 is 2√2
+    /// (<see cref="SigmaZeroChromaticityScaling.SigmaZeroSweetSpotIdentity_C2N7"/>).</summary>
     [Fact]
     public void Sigma0_AtN7_EqualsTwoSqrtTwo()
     {
@@ -70,18 +70,48 @@ public class SigmaZeroCommutatorNormClaimTests
         Assert.Equal(Tier.Tier1Derived, claim.Tier);
     }
 
-    /// <summary>The identity is c=2-specific: building on a c=1 block (n=0, HD ∈ {1} only)
-    /// must throw, because Π_HD1 + Π_HD3 = I fails outside c=2.</summary>
+    /// <summary>At c = 3 both pairs of neighbouring distances: k = 1 (HD 1 and 3) and k = 2 (HD 3 and 5).</summary>
+    [Theory]
+    [InlineData(5, 1, 3.4033183358)]
+    [InlineData(5, 2, 3.4222134669)]
+    [InlineData(6, 1, 3.6305389134)]
+    [InlineData(6, 2, 3.6305389134)]
+    public void Sigma0_EqualsCommutatorNorm_OnBothPairsOfAC3Block(int N, int k, double expected)
+    {
+        var block = new CoherenceBlock(N, n: 2, gammaZero: 0.05);
+        Assert.Equal(3, block.C);
+        var claim = SigmaZeroCommutatorNormClaim.Build(block, k);
+
+        Assert.Equal(expected, claim.Sigma0, precision: 9);
+        Assert.True(claim.Residual < 1e-10,
+            $"N={N}, k={k}: σ_0={claim.Sigma0:F12}, commutator norm {claim.CommutatorNorm:F12}");
+    }
+
+    /// <summary>For the second pair the projector must hold all distances up to 3: hops leave the distance 3 on both sides,
+    /// so the projector onto it alone gives a larger norm.</summary>
     [Fact]
-    public void Build_RejectsNonC2Block()
+    public void ForTheSecondPair_TheProjectorOntoTheOneDistance_IsNotEnough()
+    {
+        var block = new CoherenceBlock(N: 5, n: 2, gammaZero: 0.05);
+        var p = HdSubspaceProjector.Build(block, hammingDistance: 3);
+        var pi = p * p.ConjugateTranspose();
+        var mh = block.Decomposition.MhTotal;
+
+        Assert.Equal(4.7348183259, (pi * mh - mh * pi).L2Norm(), precision: 9);
+        Assert.Equal(3.4222134669, SigmaZeroCommutatorNormClaim.Build(block, k: 2).CommutatorNorm, precision: 9);
+    }
+
+    /// <summary>A pair of distances the block does not hold is refused: at c = 1 there is one distance, at c = 3 two pairs.</summary>
+    [Fact]
+    public void Build_RejectsAPairTheBlockDoesNotHold()
     {
         var c1Block = new CoherenceBlock(N: 3, n: 0, gammaZero: 0.05);
         Assert.Equal(1, c1Block.C);
-        Assert.Throws<ArgumentException>(() => SigmaZeroCommutatorNormClaim.Build(c1Block));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SigmaZeroCommutatorNormClaim.Build(c1Block));
 
         var c3Block = new CoherenceBlock(N: 5, n: 2, gammaZero: 0.05);
-        Assert.Equal(3, c3Block.C);
-        Assert.Throws<ArgumentException>(() => SigmaZeroCommutatorNormClaim.Build(c3Block));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SigmaZeroCommutatorNormClaim.Build(c3Block, k: 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SigmaZeroCommutatorNormClaim.Build(c3Block, k: 3));
     }
 
     /// <summary>The F86 knowledge base surfaces the claim under Tier 1 (derived) for a c=2

@@ -29,7 +29,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// </list>
 ///
 /// <para>Neither test PROVES F86's open elements (4-mode cross-coupling closed form,
-/// σ_0(c, N → ∞), multi-k extension repair). They confirm the framework's state-level
+/// σ_0(c, N → ∞) at c ≥ 3, multi-k extension repair). They confirm the framework's state-level
 /// Π²-odd reading is consistent with F86's premises.</para>
 /// </summary>
 public class F86VerificationExploration

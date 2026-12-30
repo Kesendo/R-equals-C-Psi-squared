@@ -224,7 +224,7 @@ For the registered hardware entries on top of these formulas, see
 | C# | F-formula |
 |----|-----------|
 | `HdSubspaceProjector.Build` | orthonormal projector onto a HD-channel subspace (full, not just channel-uniform) |
-| `InterChannelSvd.Build(block, hd1, hd2)` | SVD of inter-channel coupling — gives σ_0 ≈ 2√2 asymptotic for c=2 (PROOF_F86_QPEAK structural exploration) |
+| `InterChannelSvd.Build(block, hd1, hd2)` | SVD of the inter-channel coupling; at c=2 its largest value σ_0 is 2√2 at N=7 and tends to √(3 + 3√3) = 2.8629 (`F86.InterChannelWalks`, `F86.SigmaZeroLimitClaim`; PROOF_F86E_INTER_CHANNEL_LIMIT) |
 | `FourModeBasis.Build(block)` | 4-mode minimal effective basis {\|c_1⟩, \|c_3⟩, \|u_0⟩, \|v_0⟩} for F86 f_class derivation |
 | `FourModeEffective.Build(block)` | F86 4-mode projection: D_eff, M_H_per_bond_eff[b], M_H_total_eff, probe_eff, S_kernel_eff (all 4×4 / 4-vector) |
 | `FourModeEffective.LEffAtQ(q)` | F86 4×4 effective Liouvillian L_eff(Q) = D_eff + (Q·γ₀)·M_H_total_eff |

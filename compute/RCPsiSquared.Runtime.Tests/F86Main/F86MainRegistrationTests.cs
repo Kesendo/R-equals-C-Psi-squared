@@ -23,18 +23,19 @@ public class F86MainRegistrationTests
             .RegisterF86Main(gammaZero, gEff);
 
     [Fact]
-    public void RegisterF86Main_BuildsFiveClaims()
+    public void RegisterF86Main_BuildsSixClaims()
     {
         var registry = BuildBaseRegistry(gammaZero: 0.05, gEff: 1.0)
             .Build();
 
-        // 11 absorption-chain claims + F1 + the one closed 2 × 2 (QEpLaw's parent) + the five F86 claims.
-        Assert.Equal(18, registry.All().Count());
+        // 11 absorption-chain claims + F1 + the one closed 2 × 2 (QEpLaw's parent) + the six F86 claims.
+        Assert.Equal(19, registry.All().Count());
         Assert.True(registry.Contains<ShiftedGeneratorSectorwisePClaim>());
         Assert.True(registry.Contains<DressedModeWeightClaim>());
         Assert.True(registry.Contains<F71MirrorInvariance>());
         Assert.True(registry.Contains<TPeakLaw>());
         Assert.True(registry.Contains<QEpLaw>());
+        Assert.Contains(registry.AncestorsOf<SigmaZeroLimitClaim>(), c => c is QEpLaw);
     }
 
     [Fact]
@@ -64,12 +65,12 @@ public class F86MainRegistrationTests
     }
 
     [Fact]
-    public void RegisterF86Main_TierMix_FourTier1DerivedPlusOneEmpirical()
+    public void RegisterF86Main_TierMix_FiveTier1DerivedPlusOneEmpirical()
     {
         var registry = BuildBaseRegistry(gammaZero: 0.05, gEff: 1.0)
             .Build();
 
-        // Four of five claims are Tier1Derived; DressedModeWeightClaim is
+        // Five of six claims are Tier1Derived; DressedModeWeightClaim is
         // Tier2Empirical because its hardcoded W anchors 0.99 / 0.31 are
         // unverified per-(c, N) and do not establish an EP mechanism.
         // Asserting per-claim keeps the honest tier surface visible.
@@ -77,6 +78,7 @@ public class F86MainRegistrationTests
         Assert.Equal(Tier.Tier1Derived, registry.Get<F71MirrorInvariance>().Tier);
         Assert.Equal(Tier.Tier1Derived, registry.Get<TPeakLaw>().Tier);
         Assert.Equal(Tier.Tier1Derived, registry.Get<QEpLaw>().Tier);
+        Assert.Equal(Tier.Tier1Derived, registry.Get<SigmaZeroLimitClaim>().Tier);
         Assert.Equal(Tier.Tier2Empirical, registry.Get<DressedModeWeightClaim>().Tier);
     }
 

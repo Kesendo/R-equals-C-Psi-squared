@@ -5,26 +5,23 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.F86;
 
-/// <summary>F86 Tier-2-empirical: σ_0 chromaticity scaling. The 2√(2(c−1)) value is a
-/// trajectory crossing point, not an asymptote — σ_0(c=2, N) keeps growing monotonically
-/// past 2√2 (N=7: 2.8284 → N=11: 2.8561); Aitken extrapolation suggests true N→∞ limit
-/// ~2.85–2.89. Same retraction lesson as Q_peak Endpoint = csc(π/(N+1)) (see
-/// <see cref="RetractedClaim"/>): N=7 coincidence, not asymptote.
+/// <summary>F86, Tier 2 empirical: σ_0(c, N), the largest singular value of the inter-channel coupling, read against
+/// 2√(2(c−1)), the edge of c − 1 free walks. The coupling moves the shared excitations one step at a time
+/// (<see cref="InterChannelWalks"/>), and a free walk of finite length stays below its edge; σ_0 passes it, because one
+/// walk is held at the extra excitation.
 ///
-/// <para>Numerical witnesses across c ∈ {2, 3, 4}, N ∈ {5..11} (computed live via
-/// <see cref="InterChannelSvd.Build"/>):</para>
-/// <list type="bullet">
-///   <item>c=2: N=5 → 1.955, N=6 → 1.981, <b>N=7 → 2.000</b> (crossing), N=8 → 2.008,
-///         N=9 → 2.014, N=10 → 2.017, N=11 → 2.020</item>
-///   <item>c=3 N=8 reaches 1.92, still climbing; sweet spot N_c* not yet reached at N=8</item>
-///   <item>c=4 N=9 reaches 1.84, slowest convergence; sweet spot N_c* far above N=9</item>
-/// </list>
+/// <para>σ_0 rises with N at every c. At c=2 it meets the edge at N=7 and ends at √(3 + 3√3) = 2.8629
+/// (<see cref="SigmaZeroLimitClaim"/>); at c=3 it passes 4 between N=17 and 18, at c=4 it passes 2√6 between N=31 and 32
+/// (<c>simulations/f86e_inter_channel_limit_gate.py</c>).</para>
+///
+/// <para>σ_0/√(2(c−1)), computed live via <see cref="InterChannelSvd.Build"/>: c=2 gives 1.955, 1.981, 2.000, 2.008, 2.014
+/// at N = 5..9; c=3 reaches 1.92 at N=8 and c=4 reaches 1.84 at N=9, both below the edge.</para>
 ///
 /// <para>Bridge to F86 c=2 g_eff_Endpoint: σ_0(c=2, N) · √(3/8) sits near the empirical
 /// g_eff_E (= 4.39382/Q_peak_Endpoint via the C2HwhmRatio composition, on the envelope
 /// Q_peak) without pinning it: Δ = −0.013, −0.016, −0.011 at N = 6, 7, 8 and +0.052 at N=5. Higher-c
-/// bridge √(3/8) untestable without an empirical g_eff table at c=3, c=4. Open: the true
-/// σ_0(c, N → ∞) closed form (anchored in <see cref="F86OpenQuestions.Standard"/> Item 5).</para>
+/// bridge √(3/8) untestable without an empirical g_eff table at c=3, c=4. Open: the limit of σ_0(c, N) for c ≥ 3
+/// (<see cref="F86OpenQuestions.Standard"/> Item 5).</para>
 /// </summary>
 public sealed class SigmaZeroChromaticityScaling : Claim
 {
@@ -41,15 +38,13 @@ public sealed class SigmaZeroChromaticityScaling : Claim
         IReadOnlyList<int>? chromaticities = null,
         IReadOnlyList<int>? Ns = null,
         WitnessCache? cache = null)
-        : base("σ_0 chromaticity scaling: 2√(2(c−1)) trajectory crossing (asymptote retracted)",
+        : base("σ_0(c, N) against 2√(2(c−1)), the edge of c − 1 free walks",
                Tier.Tier2Empirical,
-               "docs/proofs/PROOF_F86_QPEAK.md Item 3 (open: closed-form asymptote) + " +
-               "docs/superpowers/syntheses/2026-05-07-sigma0-bridge-sweep.md (2√(2(c−1)) refuted as asymptote, preserved as N=7 crossing)")
+               "docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md (Section 7) + docs/proofs/PROOF_F86_QPEAK.md")
     {
         GammaZero = gammaZero;
         Chromaticities = chromaticities ?? new[] { 2, 3, 4 };
-        // Default Ns extended 2026-05-08 to include N=9: this is the witness that observes
-        // c=2 ratio 2.014 > 2.0, falsifying the "monotone from below" reading of the asymptote.
+        // N=9 is there because at c=2 it lies past the edge (ratio 2.014).
         this.Ns = Ns ?? new[] { 5, 6, 7, 8, 9 };
         Cache = cache ?? WitnessCache.Default;
         _witnesses = new Lazy<IReadOnlyList<SigmaZeroScalingWitness>>(BuildWitnesses);
@@ -65,31 +60,21 @@ public sealed class SigmaZeroChromaticityScaling : Claim
         return list;
     }
 
-    /// <summary>Trajectory-crossing value for given c: <c>2√(2(c−1))</c>. NOT an asymptote
-    /// (refuted 2026-05-08; see class summary). At c=2 this equals 2√2 = 2.8284 and is
-    /// crossed bit-exactly at N=7. Higher-c crossing N is unknown from current data.</summary>
-    public static double Asymptote(int c) => 2.0 * Math.Sqrt(2.0 * (c - 1));
+    /// <summary>The edge of c − 1 free walks, <c>2√(2(c−1))</c>: no limit of σ_0, which passes it at every c.</summary>
+    public static double FreeWalkEdge(int c) => 2.0 * Math.Sqrt(2.0 * (c - 1));
 
-    /// <summary>Q_EP value at the trajectory-crossing N: <c>1/√(2(c−1))</c>. NOT an
-    /// asymptotic Q_EP (refuted 2026-05-08). Preserved for symmetry with
-    /// <see cref="Asymptote"/>; both are sweet-spot crossings, not limits.</summary>
-    public static double QEpAsymptote(int c) => 1.0 / Math.Sqrt(2.0 * (c - 1));
+    /// <summary>The two-level Q_EP = 2/σ_0 where σ_0 stands at the edge: <c>1/√(2(c−1))</c>.</summary>
+    public static double QEpAtFreeWalkEdge(int c) => 1.0 / Math.Sqrt(2.0 * (c - 1));
 
-    /// <summary><b>Sweet-spot identity:</b> σ_0(c=2, N=7) = 2√2 bit-exactly (verified to 9·10⁻¹⁶
-    /// independently, reproducible across full block-L SVD and the framework primitive
-    /// computation). This is a Tier-1-candidate <b>finite-N structural identity</b> at a
-    /// specific (c=2, N=7) point — distinct from the refuted asymptotic claim
-    /// σ_0 → 2√(2(c−1)). The c=3 trajectory does NOT cross its analogous c-asymptote 4.0
-    /// within tested N≤10, suggesting the N=7 c=2 identity is c=2-specific, not a generic
-    /// pattern. Tier-1 candidate awaiting analytical proof via OBC sine-mode + JW reduction
-    /// (Item 5 / "Item 3" in <see cref="F86.F86OpenQuestions.Standard"/> /
-    /// <c>docs/proofs/PROOF_F86_QPEAK.md</c>). See
-    /// <see cref="VerifySweetSpotIdentity_C2N7"/> for the empirical witness check.</summary>
+    /// <summary>σ_0(c=2, N=7) = 2√2 exactly: the middle piece of <see cref="InterChannelWalks"/> has the integer
+    /// eigenvector (3, −5, 3, −1) on both walks, to the eigenvalue 8
+    /// (<c>docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md</c>, Section 5). <see cref="VerifySweetSpotIdentity_C2N7"/> reads it
+    /// off the block.</summary>
     public static readonly double SigmaZeroSweetSpotIdentity_C2N7 = 2.0 * Math.Sqrt(2.0);
 
-    /// <summary>Empirical witness: σ_0(c=2, N=7) computed via <see cref="InterChannelSvd"/>
-    /// matches <see cref="SigmaZeroSweetSpotIdentity_C2N7"/> bit-exactly (to within
-    /// machine precision). Returns <c>true</c> iff |σ_0 − 2√2| &lt; <paramref name="tolerance"/>.</summary>
+    /// <summary>σ_0(c=2, N=7) computed via <see cref="InterChannelSvd"/> against
+    /// <see cref="SigmaZeroSweetSpotIdentity_C2N7"/>. Returns <c>true</c> iff |σ_0 − 2√2| &lt;
+    /// <paramref name="tolerance"/>.</summary>
     public static bool VerifySweetSpotIdentity_C2N7(double tolerance = 1e-14)
     {
         var block = new CoherenceBlock(N: 7, n: 1, gammaZero: 0.05);
@@ -97,20 +82,20 @@ public sealed class SigmaZeroChromaticityScaling : Claim
         return Math.Abs(svd.Sigma0 - SigmaZeroSweetSpotIdentity_C2N7) < tolerance;
     }
 
-    public override string DisplayName => "σ_0(c, N) crosses 2√(2(c−1)) at sweet-spot N";
+    public override string DisplayName => "σ_0(c, N) passes 2√(2(c−1)), the edge of c − 1 free walks";
 
     public override string Summary =>
-        $"crossings per c: {string.Join(", ", Chromaticities.Select(c => $"c={c}→{Asymptote(c):F3}"))} ({Tier.Label()})";
+        $"edge per c: {string.Join(", ", Chromaticities.Select(c => $"c={c}→{FreeWalkEdge(c):F3}"))} ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
         get
         {
             foreach (int c in Chromaticities)
-                yield return new InspectableNode($"trajectory-crossing value c={c}",
-                    summary: $"σ_0 = {Asymptote(c):F4} = 2√(2·{c - 1}) crossed at sweet-spot N (=7 at c=2); " +
-                             $"Q_EP = {QEpAsymptote(c):F4} = 1/√(2·{c - 1}) at that N. NOT an asymptote.",
-                    payload: new InspectablePayload.Real($"σ_0 crossing value (c={c})", Asymptote(c), "F4"));
+                yield return new InspectableNode($"edge of the free walks, c={c}",
+                    summary: $"2√(2·{c - 1}) = {FreeWalkEdge(c):F4}, where Q_EP = 1/√(2·{c - 1}) = {QEpAtFreeWalkEdge(c):F4}; " +
+                             "σ_0 passes it at a finite N (7 at c=2, 18 at c=3, 32 at c=4 is the first at or above it).",
+                    payload: new InspectablePayload.Real($"edge of the free walks (c={c})", FreeWalkEdge(c), "F4"));
             foreach (var w in Witnesses) yield return w;
         }
     }
@@ -127,9 +112,9 @@ public sealed class SigmaZeroScalingWitness : IInspectable
 
     private readonly Lazy<double> _sigma0;
     public double Sigma0 => _sigma0.Value;
-    public double Asymptote => SigmaZeroChromaticityScaling.Asymptote(Chromaticity);
+    public double FreeWalkEdge => SigmaZeroChromaticityScaling.FreeWalkEdge(Chromaticity);
     public double NormalisedRatio => Sigma0 / Math.Sqrt(2.0 * (Chromaticity - 1));
-    public double DeltaFromAsymptote => Sigma0 - Asymptote;
+    public double DeltaFromFreeWalkEdge => Sigma0 - FreeWalkEdge;
 
     public SigmaZeroScalingWitness(int chromaticity, int n, double gammaZero, WitnessCache? cache = null)
     {
@@ -143,7 +128,7 @@ public sealed class SigmaZeroScalingWitness : IInspectable
     public string DisplayName => $"σ_0 c={Chromaticity} N={N}";
 
     public string Summary =>
-        $"σ_0 = {Sigma0:F4}, σ_0/√(2(c−1)) = {NormalisedRatio:F4} (crosses 2.0 at sweet-spot N; not the asymptote)";
+        $"σ_0 = {Sigma0:F4}, σ_0/√(2(c−1)) = {NormalisedRatio:F4} (2 is the edge of the free walks)";
 
     public IEnumerable<IInspectable> Children
     {
@@ -153,7 +138,7 @@ public sealed class SigmaZeroScalingWitness : IInspectable
             yield return InspectableNode.RealScalar("N", N);
             yield return InspectableNode.RealScalar("σ_0", Sigma0, "F6");
             yield return InspectableNode.RealScalar("σ_0 / √(2(c−1))", NormalisedRatio, "F6");
-            yield return InspectableNode.RealScalar("Δ from 2√(2(c−1)) crossing value", DeltaFromAsymptote, "F6");
+            yield return InspectableNode.RealScalar("Δ from the edge 2√(2(c−1))", DeltaFromFreeWalkEdge, "F6");
         }
     }
 

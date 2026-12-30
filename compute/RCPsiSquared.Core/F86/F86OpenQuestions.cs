@@ -39,28 +39,17 @@ public static class F86OpenQuestions
             "c=3, c=4 first.",
             "docs/proofs/PROOF_F86_QPEAK.md Item 4'; docs/proofs/PROOF_F86B_OBSTRUCTION.md Item 2"),
         new OpenQuestion(
-            "Item 5: derive the σ_0(c ≥ 3, N → ∞) asymptote (the c=2 case is closed by F86e)",
-            "F86e closed the c=2 case. σ_0(c=2) = ‖[Π_HD1, M_H]‖ is a commutator operator norm " +
-            "(typed `SigmaZeroCommutatorNormClaim`, Tier1Derived, bit-exact N=5..8); in the F89 " +
-            "Bloch / OBC-sine basis it is the Schur-multiplier norm ‖Π̃_HD1 ⊙ ΔDiff‖. Its asymptote " +
-            "σ_0(c=2, N → ∞) ≈ 2.8629 ± 1e-4 (parity-split Aitken over even-N / odd-N subsequences, " +
-            "γ-independent) is non-elementary by characterisation, not by gap: the Δ-ordered " +
-            "commutator is neither Toeplitz (diagonal CV ≈ 0.37) nor Hankel (anti-diagonal CV grows " +
-            "with N), so the asymptote is neither a Fourier-symbol supremum nor a Nehari symbol " +
-            "distance, but a genuine Schur-multiplier-norm constant. Closed-form candidates stay " +
-            "ruled out at 1e-4 precision: 2√2 (the N=7 finite-size crossing, not the limit), " +
-            "√(41/5) ≈ 2.86356, √(8 + π/16) ≈ 2.86292. What remains OPEN is c ≥ 3, where the " +
-            "commutator identity does not hold (the HD spectrum has more than two values, so " +
-            "Π_HD1 + Π_HD3 ≠ I): the higher-c sweet-spot N_c* where σ_0/√(2(c−1)) crosses 2.0 is " +
-            "unknown (c=3 N=11 ratio 1.973, c=4 N=8 ratio 0.890), and the cross-c ratios are NOT " +
-            "c-independent (1.012, 0.987, 0.890 at current max N), so any c ≥ 3 closed form is " +
-            "structurally per-c, not multiplicative.",
-            "For c ≥ 3 the two-channel (HD ∈ {1, 3}) commutator reduction no longer applies; the " +
-            "multi-HD-channel coupling structure (cf. Item 4') is the prerequisite. The c=2 " +
-            "Schur-multiplier-norm characterisation is the template: the open question is whether " +
-            "the c ≥ 3 σ_0 is a multi-band Schur-multiplier norm carrying the same non-elementary " +
-            "verdict, or admits a per-c OBC band-edge closed form.",
-            "docs/proofs/PROOF_F86_QPEAK.md (F86e resolved 2026-05-20: c=2 closed, c ≥ 3 open); " +
-            "compute/RCPsiSquared.Core/F86/SigmaZeroChromaticityScaling.cs (c ≥ 3 empirical σ_0 scaling)"),
+            "Item 5: the limit of σ_0(c ≥ 3, N) for N → ∞ (at c=2 it is √(3 + 3√3), F86e)",
+            "At c=2 the limit is √(3 + 3√3) = 2.8629 (F86e, `SigmaZeroLimitClaim`): the inter-channel coupling moves the " +
+            "shared excitation one step at a time, and one operator joins the two walks that start at a site, which holds a " +
+            "state there. For c ≥ 3 the same rule holds with c − 1 shared excitations (`InterChannelWalks.Form`), and two " +
+            "bounds are proved: 8(c − 2) + 3 + 3√3 ≤ lim σ_0² ≤ (c − 1)(3 + 3√3), that is 4.0244 to 4.0487 at c=3. What " +
+            "remains OPEN is c ≥ 3: whether the lower bound is the limit. The computed values rise towards it and stay below it " +
+            "(c=3: 4.0214 at N=40, 4.0233 at N=60).",
+            "Show that no state holds two shared excitations at the extra one: an upper bound for c − 1 walkers that exclude " +
+            "each other beside one extra excitation. A product of the c=2 vectors does not give it; a bound state of two " +
+            "would lift the limit above the lower bound.",
+            "docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md (Sections 7 and \"What stays open\"); " +
+            "simulations/f86e_inter_channel_limit_gate.py"),
     };
 }

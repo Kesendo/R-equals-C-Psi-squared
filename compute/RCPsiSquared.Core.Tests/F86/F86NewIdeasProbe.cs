@@ -44,8 +44,8 @@ public class F86NewIdeasProbe(ITestOutputHelper output)
     [Fact(Skip = "diagnostic — full-grid scan; remove Skip to reproduce 2026-05-03 exploration data")]
     public void Probe_Sigma0AcrossChromaticities()
     {
-        // Idea (b): σ_0 trajectory for c=2, c=3, c=4. Look for pattern in the asymptote.
-        // σ_0(c=2) → 2√2 ≈ 2.828 (already known). σ_0(c=3) and σ_0(c=4) asymptotes are open.
+        // Idea (b): σ_0 for c=2, c=3, c=4 against √(2(c−1)). At c=2 the limit is √(3 + 3√3) (SigmaZeroLimitClaim);
+        // for c ≥ 3 two bounds are proved and the limit is open.
         output.WriteLine("c | N | n | σ_0     | σ_0/√(2(c−1))");
         output.WriteLine("--+---+---+---------+--------------");
 

@@ -31,7 +31,9 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// machine precision if it accidentally coincides with MathNet's tiebreaker. This means
 /// any honest Tier1Derived must EITHER (a) lift the test contract from "single vector
 /// overlap" to "projector onto 2D top eigenspace overlap", OR (b) reverse-engineer the
-/// MathNet SVD tiebreaker. Both are real work, neither was achieved in the A3 time-box.</para>
+/// MathNet SVD tiebreaker. The projector is known: the top vectors are those of the middle pieces of
+/// <see cref="InterChannelWalks"/>, one piece at odd N and two mirror images at even N. This class does not take them
+/// from there yet.</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1 (c=2), Item 5
 /// (σ_0).</para>
@@ -48,8 +50,8 @@ public sealed class C2InterChannelAnalytical : Claim
     /// (unit-normalised).</summary>
     public ComplexVector V0 { get; }
 
-    /// <summary>Top singular value σ_0 of V_inter: 2√2 at N=7 (to ~10⁻¹⁵), above it from N=8 on, with the
-    /// limit ≈ 2.8629 (<see cref="SigmaZeroCommutatorNormClaim"/>).</summary>
+    /// <summary>Top singular value σ_0 of V_inter: 2√2 at N=7, above it from N=8 on, with the
+    /// limit √(3 + 3√3) = 2.8629 (<see cref="SigmaZeroLimitClaim"/>).</summary>
     public double Sigma0 { get; }
 
     /// <summary>True iff a closed-form ansatz reached overlap ≥ 1−1e-10 against the numerical
@@ -157,22 +159,10 @@ public sealed class C2InterChannelAnalytical : Claim
                "  - separable rank-1 of u_matrix u[s,e]: u_matrix is rank >= 2 across N (rank 2 at\n" +
                "    N=5, 7; rank 3 at N=6, 8). Single rank-1 ansatz cannot match.\n" +
                "\n" +
-               "Promising next directions for a future session:\n" +
-               "  (a) Lift the test contract: compare PROJECTOR onto top-2D eigenspace\n" +
-               "      (U_top · U_top†) instead of single direction. The R-even and R-odd basis\n" +
-               "      vectors of that subspace ARE library-independent.\n" +
-               "  (b) Diagonalise V V† directly in the (s, e) bond-pair basis: matrix entries are\n" +
-               "      sums of bond-flip overlaps, ψ_k-mode-weighted. Numerical evidence: at N=7\n" +
-               "      (where deg=1) the R-even u_0 has support only on (s, e) with s+e odd or\n" +
-               "      e in middle sites — the structure suggests a ψ_2-like mode coupling.\n" +
-               "  (c) Bogoliubov / Jordan-Wigner approach: V_inter is the reduction of M_H_total\n" +
-               "      to 1↔2 excitations; in the JW fermion picture this should diagonalise via\n" +
-               "      free-fermion modes. Item 5 in PROOF_F86_QPEAK.md notes this approach for\n" +
-               "      σ_0 → 2√(2(c−1)) but it has not been carried out for the singular vectors.\n" +
-               "  (d) For c=2 specifically: V_inter has structure tied to bond-decomposition of\n" +
-               "      M_H_per_bond[b], so |u_0⟩ may decompose as a sum over bonds with sine-mode\n" +
-               "      weights. The B1/B2/B3 cross-coupling tasks may produce the right ansatz as\n" +
-               "      a side-effect.";
+               "The pair itself is known (docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md): V V† falls into one small matrix per\n" +
+               "inner site (InterChannelWalks.Piece), |u_0⟩ is the top vector of the middle one at odd N and lies in the span of\n" +
+               "the two middle ones, mirror images of each other, at even N. Taking it into Resolve is the step left: compare\n" +
+               "the PROJECTOR onto the top eigenspace, which does not depend on the library.";
     }
 
     public override string DisplayName =>

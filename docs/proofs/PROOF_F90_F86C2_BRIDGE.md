@@ -127,7 +127,7 @@ The first two rows agree between the routes to 10⁻¹⁰ (for N = 8 the second 
 
 2. **Item 4' (c≥3 extension):** F89 path-k machinery generalises to chromaticity c ≥ 3 with HD ∈ {1, 3, ..., 2c−1} channels. The (SE, DE) 2-channel structure of c=2 generalises to (n, n+1) c-channel structure. F89 path-k for path-k ≥ 6 covers extended-N data already (N_block up to 7 verified).
 
-3. **Item 5 (σ_0(c, N→∞) closed-form):** σ_0 is a specific F89 path-k singular value, extractable from F89's typed primitives. The 2√(2(c−1)) trajectory crossing (retracted 2026-05-08) was a finite-N artifact; the true asymptote follows from F89's cyclotomic Φ_{N_block+1} structure.
+3. **Item 5 (the limit of σ_0(c, N)):** at c = 2 it is √(3 + 3√3), read on the sites rather than through F89's modes ([the inter-channel limit](PROOF_F86E_INTER_CHANNEL_LIMIT.md)); for c ≥ 3 two bounds are proved.
 
 4. **Direction (b'') (full block-L derivation, NOT 4-mode):** **achieved numerically** via F89's full eigendecomposition (all 22 bonds of N=5..8 agree with F86's scan to 10⁻¹⁰). This was the explicit "active path" per `C2HwhmRatio.PendingDerivationNote`. Closed-form analytical lift via F89 AT-locked structure is the next step.
 

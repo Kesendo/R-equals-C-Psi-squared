@@ -20,12 +20,12 @@ F86 was conceptually a Sammelbecken of three theorems (F86a / F86b / F86c). The 
 | **F86b₅**      | Polarity-pair Q_peak ∈ {1.5, 2.5} = 2 ± 1/2 (schema-derived)           | Tier1Schema (value Tier2Verified) | [`PolarityPairQPeakDecompositionClaim.cs`](../compute/RCPsiSquared.Core/F86/PolarityPairQPeakDecompositionClaim.cs)              |
 | **F86c**       | F71 spatial mirror: Q_peak(b) = Q_peak(N−2−b) exactly (readings agree to ~10⁻¹⁰, up to 7·10⁻¹⁰ at c = 4, N = 8) | Tier1Derived                      | [`F71MirrorInvariance.cs`](../compute/RCPsiSquared.Core/F86/F71MirrorInvariance.cs) + [`PROOF_F86C_F71_MIRROR.md`](proofs/PROOF_F86C_F71_MIRROR.md) |
 | **F86d**       | Endpoint orbit Q ≈ 2.5 (10 (c, N) combinations, range 2.393–2.591, population std/mean 2.2% around 2.547, peak-to-peak 7.8%) | Tier2Empirical (promotion candidate) | [`PerF71OrbitObservation.cs`](../compute/RCPsiSquared.Core/F86/PerF71OrbitObservation.cs) |
-| **F86e**       | σ_0(c=2) = ‖[Π_HD1, M_H]‖ (commutator norm) = ‖Π̃_HD1 ⊙ ΔDiff‖ (Schur-multiplier norm); asymptote σ_0(∞) ≈ 2.8629 characterised non-elementary (Toeplitz + Hankel symbol routes ruled out) | Tier1Derived (commutator identity) | [`SigmaZeroCommutatorNormClaim.cs`](../compute/RCPsiSquared.Core/F86/SigmaZeroCommutatorNormClaim.cs) + [`SigmaZeroChromaticityScaling.cs`](../compute/RCPsiSquared.Core/F86/SigmaZeroChromaticityScaling.cs) + [`F86OpenQuestions.cs`](../compute/RCPsiSquared.Core/F86/F86OpenQuestions.cs) (asymptote-value home) |
+| **F86e**       | σ_0 = ‖[Π_HD1, M_H]‖, a commutator norm at every c; at c = 2 it rises with N to √(3 + 3√3) = 2.8629; for c ≥ 3 two bounds of the limit | Tier1Derived | [`PROOF_F86E_INTER_CHANNEL_LIMIT.md`](proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md) + [`SigmaZeroCommutatorNormClaim.cs`](../compute/RCPsiSquared.Core/F86/SigmaZeroCommutatorNormClaim.cs) + [`SigmaZeroLimitClaim.cs`](../compute/RCPsiSquared.Core/F86/SigmaZeroLimitClaim.cs) + [`SigmaZeroChromaticityScaling.cs`](../compute/RCPsiSquared.Core/F86/SigmaZeroChromaticityScaling.cs) (the values) |
 | **F86_block**  | Obstruction proof: g_eff(c, N, b) has no closed form (6 routes L1–L6 blocked) | Negative Tier1 (structural result) | [`PROOF_F86B_OBSTRUCTION.md`](proofs/PROOF_F86B_OBSTRUCTION.md)                                                                  |
 
 ### Sub-ID status counts
 
-- **6× settled at Tier 1:** F86a, F86b₁, F86b₄, F86c, F86e (commutator identity) are Tier1Derived positive results; F86_block is a Tier 1 negative/structural-obstruction result (the closed form does not exist)
+- **6× settled at Tier 1:** F86a, F86b₁, F86b₄, F86c, F86e are Tier1Derived positive results; F86_block is a Tier 1 negative/structural-obstruction result (the closed form does not exist)
 - **1× Tier1Schema:** F86b₅
 - **2× Tier2Empirical:** F86b₂ (the lift is observed; no exact law holds it), F86b₃ (the band records the read span; it cannot fail)
 - **1× Tier2 promotion candidate:** F86d
@@ -37,7 +37,7 @@ The remaining work lives in two structurally distinct directions; neither overla
 1. **F86b₂ Direction (b'')**: derive the lift above the envelope floor from the F89 cyclotomic Φ_{N+1} structure. The anchors do not support a line in g_eff, so the target is the lift itself, not a pair (α, β). The F90 bridge is the numerical identity under it (all 22 bonds of N = 5..8 agree with the F89 route to 10⁻¹⁰); the analytical step is open.
 2. **F86d Tier-1 promotion**: structural derivation for Endpoint orbit Q ≈ 2.5. Candidate: SU(2)/Schur-Weyl on F71 first orbit.
 
-**F86e resolved (2026-05-20):** the former third front. σ_0(c=2) is now characterised as a commutator norm ‖[Π_HD1, M_H]‖ = Schur-multiplier norm ‖Π̃_HD1 ⊙ ΔDiff‖ (typed: `SigmaZeroCommutatorNormClaim`, Tier1Derived, bit-exact N=5..8). The asymptote σ_0(∞) ≈ 2.8629 is non-elementary but characterised, not mysterious: the Toeplitz (Fourier-symbol) and Hankel (Nehari) closed-form routes are both ruled out, so σ_0(∞) is a genuine Schur-multiplier-norm constant. Closed-form candidates 2√2, √(41/5), √(8+π/16) ruled out earlier still hold.
+**F86e** needs no front of its own at c = 2: σ_0 is the commutator norm ‖[Π_HD1, M_H]‖ (`SigmaZeroCommutatorNormClaim`), and it rises with N to √(3 + 3√3) ([the inter-channel limit](proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md)). For c ≥ 3 the limit lies between two proved bounds, 4.0244 and 4.0487 at c = 3; which value it takes is open.
 
 ### Spawned out (already promoted to own F-numbers)
 

@@ -5,9 +5,9 @@ using RCPsiSquared.Runtime.ObjectManager;
 
 namespace RCPsiSquared.Runtime.F86Main;
 
-/// <summary>Registers a subset of the F86 main family: parameter-free facts, two of them
-/// Tier-1-derived (<see cref="ShiftedGeneratorSectorwisePClaim"/>, <see cref="F71MirrorInvariance"/>)
-/// and one a Tier-2 empirical observation (<see cref="DressedModeWeightClaim"/>), plus the two
+/// <summary>Registers a subset of the F86 main family: parameter-free facts, three of them
+/// Tier-1-derived (<see cref="ShiftedGeneratorSectorwisePClaim"/>, <see cref="F71MirrorInvariance"/>,
+/// <see cref="SigmaZeroLimitClaim"/>) and one a Tier-2 empirical observation (<see cref="DressedModeWeightClaim"/>), plus the two
 /// parameterised laws
 /// (<see cref="TPeakLaw"/>, <see cref="QEpLaw"/>) that take γ₀ and g_eff respectively.
 ///
@@ -60,5 +60,11 @@ public static class F86MainRegistration
                 // Q_EP = 2/g_eff is the meeting d = 0 of the toy's closed 2 × 2 (THE_DOUBLE_ROOT, One 2 × 2 in many settings)
                 _ = b.Get<TwoByTwoExceptionalPointClaim>();
                 return new QEpLaw(gEff);
+            })
+            .Register<SigmaZeroLimitClaim>(b =>
+            {
+                // the limit of σ_0 is read into Q_EP = 2/σ_0
+                _ = b.Get<QEpLaw>();
+                return new SigmaZeroLimitClaim();
             });
 }
