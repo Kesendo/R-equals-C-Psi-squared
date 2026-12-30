@@ -261,7 +261,7 @@ interference require additional gates.
 | [Theta-Palindrome-Echo](crossing/THETA_PALINDROME_ECHO.md) | θ connects to the channel (r=0.87 with fidelity), not to the echo |
 | [Orphaned Results](crossing/ORPHANED_RESULTS.md) | Topology as gatekeeper, antiferromagnet crossing, echo characterization |
 | [Optimal QST Encoding](dynamics/OPTIMAL_QST_ENCODING.md) | Bonds and waiting qubits have to be chosen together: at γ = 0.05 2:1 bonds with \|0⟩\|0⟩ give 0.886 and equal bonds with a singlet 0.958; without noise the singlet gives 1 |
-| [Star Confocal Limit](spectral/STAR_CONFOCAL_LIMIT.md) | Tier 1 derived: the star's Casimir gap gives Im_max = J·N/2 for every N ≥ 3 and every (J, γ). Saturation max\|Im λ\| = ΔE_max is universal, but the star uniquely minimises ΔE_max among connected graphs (searched N ≤ 6) |
+| [Star Confocal Limit](spectral/STAR_CONFOCAL_LIMIT.md) | Tier 1 derived: the star's Casimir gap gives Im_max = J·N/2 for every N ≥ 3 and every (J, γ). Saturation max\|Im λ\| = ΔE_max is universal, but no connected graph has a smaller ΔE_max than the star, and from N = 4 on every other one has a larger |
 | [The Hub Kills the Horizon](spectral/THE_HUB_KILLS_THE_HORIZON.md) | Refuted (Tier 2, numerical) at N=5, 6, 7: the wheel graph builds no coherence-horizon bridge from star to ring at any ε ∈ [0.1, 50]. The hub, not the bandwidth, is decisive; removing it restores a finite Q* |
 
 ### IBM Quantum Hardware

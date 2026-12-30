@@ -1,18 +1,18 @@
 # PROOF: Im_max(star, N, J) = J·N/2 at uniform γ
 
 **Status:** Tier 1 derived. The star Hamiltonian factors through a hub-leaves Casimir structure on the bipartite split A = {hub}, B = {N−1 leaves}, identical in shape to the Ring N=4 K_{2,2} derivation but with the sublattice sizes 1 and N−1 instead of 2 and 2. The maximum H eigenvalue gap is J·N/2, and it is realised in the Liouvillian spectrum by the coherences between a fully polarised computational state and the E_min states at each Hamming rung.
-**Date:** 2026-05-19 (Sections 1 to 3 and the anchors), 2026-07-31 (Sections 4 to 6, the scope fences and the minimiser search)
+**Date:** 2026-05-19 (Sections 1 to 3 and the anchors), 2026-07-31 (Sections 4 to 6, the scope fences and the minimiser search), 2026-12-24 (Section 6b)
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 
 ## Abstract
 
-The star (one hub, N−1 spokes) has a closed-form Hamiltonian spectral spread, and among connected graphs on N ≤ 6 sites it is the unique smallest. Under isotropic Heisenberg coupling on the star bonds with uniform Z-dephasing,
+The star (one hub, N−1 spokes) has a closed-form Hamiltonian spectral spread, and no connected graph has a smaller one. Under isotropic Heisenberg coupling J > 0 on the star bonds with uniform Z-dephasing,
 
     Im_max(star, N, J) ≡ max_{λ ∈ σ(L)} |Im(λ)| = J·N/2,   equivalently   Im_max/σ = Q/2  (σ = Nγ, Q = J/γ),
 
 independently of γ and of the dephasing-to-coupling ratio. The mechanism is geometric: every bond touches the hub, so the Hamiltonian factors through the hub-leaves total spins, H = J·S_hub·S_leaves, and its largest energy gap, J·N/2, is reached when all leaves align ferromagnetically (S_L = (N−1)/2).
 
-Three statements have to be kept apart. (i) ΔE_max(H_star) = J·N/2 is star-specific and exact at every N. (ii) The saturation `max|Im λ_L| = ΔE_max(H)` is **not** star-specific: it holds for every isotropic Heisenberg graph, connected or not, because the realising modes need only that a fully polarised state is an extreme of H, which Section 5b derives in general. (iii) What is star-specific besides the closed form is that J·N/2 is the **minimum** over connected graphs, searched exhaustively at N ≤ 6 with the star as the unique minimiser.
+Three statements have to be kept apart. (i) ΔE_max(H_star) = J·N/2 is star-specific and exact at every N. (ii) The saturation `max|Im λ_L| = ΔE_max(H)` is **not** star-specific: it holds for every isotropic Heisenberg graph, connected or not, because the realising modes need only a fully polarised state at an extreme of H and [H, Σ_l Z_l] = 0; Section 6 says for every H whether it saturates. (iii) What is star-specific besides the closed form is that J·N/2 is the **minimum** over connected graphs, at every N, and that from N = 4 on the star alone attains it (Section 6b).
 
 The bound is verified at 25 distinct anchors across N ∈ {3,4,5,6,8} and Q ∈ {0.5,…,2.5}, over 29 runs (four are Python re-runs of points the Q-sweep already covers), agreeing to a worst relative deviation of 1.98e-14, and typed as StarImMaxBoundClaim. The sibling N=4 ring (K_{2,2}) locks at the larger 3J·N/4, from its bipartite-complete Casimir gap rather than from bond count alone.
 
@@ -20,7 +20,7 @@ The bound is verified at 25 distinct anchors across N ∈ {3,4,5,6,8} and Q ∈ 
 
 For the open quantum system on N ≥ 3 qubits with
 
-- Hamiltonian: isotropic Heisenberg H = (J/4) Σ_{(i,j)∈E} (X_i X_j + Y_i Y_j + Z_i Z_j) on the star bonds E = {(0, k) : k = 1, ..., N−1} (hub site 0, leaves k);
+- Hamiltonian: isotropic Heisenberg H = (J/4) Σ_{(i,j)∈E} (X_i X_j + Y_i Y_j + Z_i Z_j), J > 0, on the star bonds E = {(0, k) : k = 1, ..., N−1} (hub site 0, leaves k);
 - Dissipation: uniform Z-dephasing γ per site;
 
 the Liouvillian L = −i[H, ·] + D[Z_l] satisfies
@@ -93,7 +93,7 @@ The S_L = 0 sector, which exists whenever N is odd, is the exception: it admits 
 
 ### Section 3. Maximum H eigenvalue gap
 
-The largest gap occurs at maximum S_L = (N−1)/2 (all N−1 leaves fully aligned ferromagnetically):
+The upper level J·S_L/2 rises and the lower level −J·(S_L+1)/2 falls with S_L, so both extremes of H lie at the maximum S_L = (N−1)/2 (all N−1 leaves fully aligned ferromagnetically):
 
     ΔE_max(H_star)  =  J · ((N−1)/2 + 1/2)  =  J · N / 2.
 
@@ -115,20 +115,20 @@ which lies in the convex hull of spec(K)/i = {ω_β − ω_α}, i.e. in [−ΔE_
 
 This is a numerical-range argument and it holds for any γ_l ≥ 0, uniform or not.
 
-**The hypothesis that carries it is the Hermiticity of the jump operators**, not the informal statement that the dissipator "only adds real decay". The informal version is false. Counterexample, verified in the gate: one qubit, H = 0 (so ΔE_max = 0), single jump operator c = I + iY. The generator is trace preserving, unital, has all Re λ ≤ 0 and no Hamiltonian part whatsoever, yet its spectrum is {0, 0, −2+2i, −2−2i}, so max|Im λ| = 2 > 0 = ΔE_max. What that dissipator lacks is self-adjointness: ‖D − D†‖ = 5.6569.
+**The hypothesis that carries it is the Hermiticity of the jump operators**, not the informal statement that the dissipator "only adds real decay". The informal version is false. Counterexample, verified in the gate: one qubit, H = 0 (so ΔE_max = 0), single jump operator c = I + iY. The generator is trace preserving, unital and has all Re λ ≤ 0, yet its spectrum is {0, 0, −2+2i, −2−2i}, so max|Im λ| = 2 > 0 = ΔE_max. What that dissipator lacks is self-adjointness: ‖D − D†‖ = 5.6569. Here the identity in the jump carries a Hamiltonian along, D[I + iY]ρ = D[Y]ρ − i[−Y, ρ], and the 2 is its spread. A dissipator with traceless jumps can turn as well: the cyclic hops 1 → 2 → 3 → 1 on three levels, unital too, have the eigenvalues −3/2 ± i√3/2.
 
 ### Section 5. Liouvillian eigenmodes realising the bound
 
-Equality in Section 4 forces v into the extremal eigenspace of K **and** forces v to be an eigenvector of D. That is a joint condition, and it is not automatic: the extremal H-coherence block is not D-invariant. A generic rank-1 product |Ψ_+⟩⟨Ψ_−| between the two extremal multiplets of Section 3 is therefore **not** an L-eigenoperator; the gate measures worst residuals of 0.94, 1.15 and 1.20 at N = 3, 4, 5 over all such products.
+Equality in Section 4 forces v into the extremal eigenspace of K **and** forces v to be an eigenvector of D. That is a joint condition, and it is not automatic: the extremal H-coherence block is not D-invariant. A generic rank-1 product |Ψ_+⟩⟨Ψ_−| between the two extremal multiplets of Section 3 is therefore **not** an L-eigenoperator: the products span (N−1)(N+1) dimensions, and 2(N−1) of these are modes.
 
 The realisers are a specific sub-family, and what selects them is the Z-eigenbasis, not the Casimir structure. Let
 
     |ferro⟩  :  a fully polarised computational state, |0…0⟩ or |1…1⟩
-    |β_k⟩    :  the E_min eigenstate in the Hamming-weight-k sector, k = 1, …, N−1.
+    |β_k⟩    :  the E_min eigenstate with k sites turned against |ferro⟩, k = 1, …, N−1.
 
-Two facts make this well posed. First, |ferro⟩ is the H **maximum**: each bond term J·S_i·S_j has largest eigenvalue +J/4 on the triplet, and |ferro⟩ is triplet on every bond simultaneously, so it attains all of them at once, at energy J·B/4 = J(N−1)/4 for the star's B = N−1 bonds. (With the convention J > 0 the fully polarised state is the top of the spectrum, not the ground state.) Second, |β_k⟩ exists at E_min for **every** k in 1..N−1: the E_min multiplet has S_tot = (N−2)/2 at S_L = (N−1)/2, and its S_z values run over −(N−2)/2 … +(N−2)/2, which relative to |0…0⟩ is exactly the Hamming rungs 1 … N−1. This is a star-specific fact and it is what fixes the mode count below; on the chain, ring and complete graph the global minimum sits only in the middle rung, so only that rung realises.
+Two facts make this well posed. First, |ferro⟩ is the H **maximum**: each bond term J·S_i·S_j has largest eigenvalue +J/4 on the triplet, and |ferro⟩ is triplet on every bond simultaneously, so it attains all of them at once, at energy J·B/4 = J(N−1)/4 for the star's B = N−1 bonds. (With the convention J > 0 the fully polarised state is the top of the spectrum, not the ground state.) Second, |β_k⟩ exists at E_min for **every** k in 1..N−1: the E_min multiplet has S_tot = (N−2)/2 at S_L = (N−1)/2, and its S_z values run over −(N−2)/2 … +(N−2)/2, which is exactly the rungs k = 1 … N−1. This fixes the mode count below, and from N = 4 on the star is the only connected graph that has it: a minimum that reaches rung 1 gives a spread of J/2 times the largest Laplacian eigenvalue of the graph, at most J·N/2, and Section 6b leaves that to the star. On the chain, the ring and the complete graph the minimum sits in the middle, on rung 2 at N = 4, on 2 and 3 at N = 5 and on 3 at N = 6.
 
-|ferro⟩ is a Z-product state, so Z_l|ferro⟩ = ±|ferro⟩ for every l, and the weight-k sector is an eigenspace of Σ_l Z_l with eigenvalue N − 2k. Under **uniform** γ the dissipator therefore acts on |β_k⟩⟨ferro| as the scalar
+|ferro⟩ is a Z-product state, so Z_l|ferro⟩ = s|ferro⟩ with one sign s for every l, and s·Σ_l Z_l is N on it and N − 2k on |β_k⟩. Under **uniform** γ the dissipator therefore acts on |β_k⟩⟨ferro| as the scalar
 
     D[ |β_k⟩⟨ferro| ]  =  γ·( (N − 2k) − N )·|β_k⟩⟨ferro|  =  −2γk · |β_k⟩⟨ferro|
 
@@ -151,7 +151,9 @@ Counting: two polarised extremes × (N−1) rungs × two signs of Im gives **4(N
 | 4 | (0.1, 0.2, 0.3, 0.4) | 1.981222484 | 2.0 |
 | 5 | (0.11, 0.29, 0.47, 0.65, 0.83) | 2.440907393 | 2.5 |
 
-Always strictly below, never equal. The Section 4 bound survives non-uniform γ; the Section 5 saturation does not.
+**On the star no profile but the uniform one attains J·N/2.** By Section 4 a mode that attains it lies in the extremal eigenspace of K, so it is a combination of the products |β_k⟩⟨τ_m|, |τ_m⟩ the symmetric state of weight m in the E_max multiplet, and it is an eigenvector of D, which multiplies the entry (x, y) by −2·Σ γ_l over the sites where x and y differ. No amplitude of |β_k⟩ on weight k vanishes, the leaves being symmetric and the hub flipped with probability (N−k)/N, nor one of |τ_m⟩ on weight m. So for one pair (k, m), 1 ≤ k ≤ N−1, that sum is the same for every x of weight k and every y of weight m. If m is 0 or N, exchanging a flipped site a for an unflipped b gives γ_a = γ_b. If not, take y with y_a ≠ y_b and exchange x_a ≠ x_b: the sum changes by ±(γ_a + γ_b), so every rate is zero. Other graphs can differ: on K_4 the profile (a, a, b, b) attains the spread 3J, with a product of two singlets.
+
+The Section 4 bound survives non-uniform γ; the Section 5 saturation does not.
 
 ### Section 6. What the saturation is, and is not, a property of
 
@@ -160,11 +162,29 @@ The equality `max|Im(λ_L)| = ΔE_max(H)` is **not** special to the star, and Se
 - **Bound.** Section 4 used only that the jump operators are Hermitian. Any graph, any γ_l ≥ 0.
 - **Attainment.** Section 5 needed |ferro⟩ to be an extreme of H, that it be a Z-product state, and that the opposite extreme lie in a single Hamming rung. For isotropic Heisenberg on **any** graph: |ferro⟩ attains the maximum +J/4 of every bond term simultaneously, so it is the global maximum at J·B/4; H commutes with Σ_l Z_l, so an E_min eigenvector may always be chosen inside one rung k; and then |β⟩⟨ferro| has definite Hamming weight k and the dissipator acts on it as the scalar −2γk.
 
-So `max|Im λ_L| = ΔE_max(H)` for isotropic Heisenberg on any graph under uniform dephasing. Note the difference from the star case: in general only the rung containing the global minimum realises, whereas for the star every rung 1..N−1 does. Measured for chain, ring and complete at N = 3..6, an asymmetric six-vertex graph (|Aut| = 1) and a disconnected K₃ ⊔ K₃ at N = 6, agreeing to the last printed digit in every case.
+So `max|Im λ_L| = ΔE_max(H)` for isotropic Heisenberg on any graph under uniform dephasing. Only the rungs that hold an E_min state realise; on the star that is every rung 1..N−1. On a connected graph the modes at |Im| = ΔE_max number four times the dimension of the E_min level. Such a mode, or its adjoint, is a combination of products |β⟩⟨τ_m| whose entries (x, y) all have the same Hamming distance, since γ > 0, and only m = 0 and m = N allow that; two polarised states and two signs of Im make the four. Four sites give 12 on the star, 4 on the chain and on the ring, and 8 on K₄, whose lowest level holds two singlets. Measured for chain, ring and complete at N = 3..6, an asymmetric six-vertex graph (|Aut| = 1) and a disconnected K₃ ⊔ K₃ at N = 6, agreeing to the last printed digit in every case.
 
-What is star-specific is the **value**: ΔE_max(H_star) = J·N/2, and by exhaustive search the star is the unique minimiser of ΔE_max at N = 4, 5, 6 (38, 728 and 26704 connected labelled graphs searched; minimum exactly J·N/2; minimisers exactly the N stars). That minimality is searched, not proved, and is open past N = 6.
+What is star-specific is the **value**: ΔE_max(H_star) = J·N/2, the smallest any connected graph has (Section 6b).
 
-The hypothesis really in play is the polarised extreme, not "dephasing plus any H". Under the same uniform dephasing the XY chain does not saturate (max|Im| = 1.4398736 against spread 2.2360680 at N=4) and neither does the transverse-field Ising chain (3.7344319 against 4.1883993 at N=4). Whether the polarised extreme is also *necessary* is open.
+**Which H reach their spread.** The equality case of Section 4 decides it for every H. An eigenvector v of L at |Im λ| = ΔE_max lies in the extremal eigenspace of K, so v or its adjoint is a combination of products |β⟩⟨τ|, β in the lowest level of H and τ in the highest; and it is an eigenvector of D. Conversely, a v with both properties is an eigenvector of L at that height. D multiplies the entry (x, y) by −2·Σ γ_l over the sites where x and y differ. So H reaches its spread exactly when some nonzero combination of products |β⟩⟨τ|, β in the lowest level of H and τ in the highest, has all its entries at one value of that sum; at equal rates γ > 0, at one Hamming distance. The number of independent ones is the number of eigenvalues of L at Im λ = ΔE_max, with multiplicity; the gate compares the two.
+
+A fully polarised extreme gives one when also [H, Σ_l Z_l] = 0, the opposite level then holding a state of definite weight. An H diagonal in Z gives one at any rates, any |x⟩⟨y|: Z_0 − Z_1 for example, whose polarised states lie at 0 between the extremes ±2. The XY chain (1/4)·Σ(XX+YY) and the transverse-field Ising chain (1/4)·ΣZZ + (1/2)·ΣX give none: on four sites at γ = 0.5 they stop at 1.4398736 against the spread 2.2360680, and at 3.7344319 against 4.1883993.
+
+### Section 6b. No connected graph has a smaller spread
+
+With P_b the projector onto the singlet of bond b, S_i · S_j = 1/4 − P_b, so H = J·(B/4 − Σ_b P_b). The polarised states have P_b = 0 on every bond, and for J > 0
+
+    ΔE_max(H)  =  J · λ_max(Σ_b P_b).
+
+Sections 1 to 3 give λ_max = n/2 for the star on n sites; a single bond, n = 2, has λ_max = 1 and counts as a star here.
+
+**J·N/2 is a lower bound for every graph in which each site has a bond.** Keep as few of its bonds as still reach every site. No three of them form a triangle or a path, since one bond of the triangle, or the middle bond of the path, could be left out; so they form stars on separate sites, with n_1 + n_2 + ... = N sites together. Their λ_max add up to N/2, and the bonds left out, being projectors, can only raise it.
+
+**From N = 4 on, only the star attains it among connected graphs.** Bonds of which any two share a site form a star or a triangle, so a connected graph on N ≥ 4 sites that is not a star has two bonds without a common site. Take a largest set of bonds of which no two share a site; it has at least two. Every site outside it has a bond to an end of one of them: add one such bond for each of these sites. No chosen bond receives one at both ends, since those two in its place would make the set larger. So the bonds form at least two stars on separate sites that together reach every site. Since the graph is connected, some bond (i, j) of it joins two of these stars. Take every star in a state of its highest level, and turn one of the two as a whole, which keeps its level, until ⟨S_i⟩ · ⟨S_j⟩ ≤ 0. In the product of these states ⟨P_(i, j)⟩ = 1/4 − ⟨S_i⟩ · ⟨S_j⟩ ≥ 1/4, and therefore
+
+    ΔE_max  ≥  J · (N/2 + 1/4).
+
+At N = 3 the triangle ties with the star, both at 3J/2.
 
 ### Section 7. The dimensionless form
 
@@ -183,7 +203,7 @@ The Casimir derivation applies to any topology where the Heisenberg Hamiltonian 
 1. Bipartite splitting: sites partition into A ⊔ B with no internal bonds (no A-A or B-B edges).
 2. All-pairs bonding: every site in A is bonded to every site in B (bipartite-complete).
 
-Two cases satisfy both:
+The two that carry a claim of their own here:
 
 - **Star** (|A| = 1, |B| = N−1): hub-only A with all N−1 leaves in B, all (hub, leaf) bonds present. Always bipartite-complete for any star. Max H gap = J·N/2.
 - **Ring N=4 / K_{2,2}** (|A| = |B| = 2): the 4-cycle has exactly 4 bonds = all (A, B) pairs. Max H gap = 3J = (3/4)·J·N at N=4.
@@ -192,13 +212,13 @@ For longer cycles the bipartite-complete condition fails (the 6-cycle is biparti
 
 - **Complete K_N**: the whole graph is one block, H = (J/2)(S²_tot − 3N/4), the simplest Casimir of the three. It gives ΔE_max = J·N(N+2)/8 at even N and J·(N−1)(N+3)/8 at odd N, verified at N = 3..8 (1.5, 3, 4, 6, 7.5, 10). At N=4 this coincides with the ring's 3J, which is why bipartite-completeness cannot be what produces that value.
 
-Other bipartite-complete graphs (K_{2,3}, K_{3,3}, K_{2,N−2}, ...) admit analogous N-specific closed forms; these are open for future characterisation.
+Every K_{a,b} with a ≤ b follows the same way: ΔE_max = J·a(b+1)/2, from the polarised states at J·ab/4 down to S_A = a/2, S_B = b/2, S_tot = (b−a)/2 at −J·a(b+2)/4. The star is a = 1, the 4-cycle a = b = 2.
 
-Among all connected graphs, the star's closed form is the **minimum**. Exhaustive search over every connected graph on N vertices (38 at N=4, 728 at N=5, 26704 at N=6) gives a minimum ΔE_max of exactly J·N/2 in each case, attained by the N stars and by nothing else. Whether the star remains the unique minimiser at every N is open.
+Among all connected graphs, the star's closed form is the **minimum** (Section 6b). An exhaustive search over every connected graph on N vertices (38 at N=4, 728 at N=5, 26704 at N=6) agrees: a minimum ΔE_max of exactly J·N/2 in each case, attained by the N stars and by nothing else.
 
 ## Verification
 
-- The gate: [`simulations/star_saturation_gate.py`](../../simulations/star_saturation_gate.py), 129 checks covering the Casimir closed form (N=3..7), the star law across (J, γ), the universality of the saturation across topologies, the realising modes and their count, all three scope fences (non-uniform γ, non-ferromagnetic H, non-Hermitian jumps), the minimiser search, the additive composition of disconnected components, and the stored-anchor precision.
+- The gate: [`simulations/star_saturation_gate.py`](../../simulations/star_saturation_gate.py), covering the Casimir closed form (N=3..7), the star law across (J, γ), the universality of the saturation across topologies, the realising modes and their count, which H reach their spread, all three scope fences (non-uniform γ, non-ferromagnetic H, non-Hermitian jumps), the minimiser search and the two steps of Section 6b on the same graphs, the additive composition of disconnected components, and the stored-anchor precision.
 - Python anchors at 24 (N, Q) anchors × γ₀=0.05: [`simulations/f1_q_sweep_anchor.py`](../../simulations/f1_q_sweep_anchor.py) → `simulations/results/q_sweep_anchor/star_N{3..6}_Q{0.5..2.5}.json`.
 - C# N=8 anchor (γ=0.5, J=1): [`compute/RCPsiSquared.Core.Tests/F1/F1GeneralTopologyN8BlockSpectrumTests.cs`](../../compute/RCPsiSquared.Core.Tests/F1/F1GeneralTopologyN8BlockSpectrumTests.cs) → `star_N8.json`. That test asserts the F1 palindromic-pairing identity; `MaxImag` is one of the statistics it logs, not something it asserts, so it anchors this claim as recorded data rather than as a test.
 - Typed claim: [`compute/RCPsiSquared.Core/Symmetry/StarImMaxBoundClaim.cs`](../../compute/RCPsiSquared.Core/Symmetry/StarImMaxBoundClaim.cs) (Tier 1 derived) with `Predict(N, J)` returning J·N/2 and `PredictImOverSigma(Q)` returning Q/2.

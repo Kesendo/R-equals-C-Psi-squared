@@ -8449,9 +8449,9 @@ is a number the world fixes.
 
 ---
 
-### F147. The star spread: the hub-leaf Casimir gives J·N/2, the smallest Hamiltonian spread among connected graphs at N ≤ 6 (derived 2026-05-19, registered 2026-07-31)
+### F147. The star spread: the hub-leaf Casimir gives J·N/2, the smallest Hamiltonian spread among connected graphs (derived 2026-05-19, registered 2026-07-31)
 
-For the isotropic Heisenberg star (hub 0, leaves 1..N−1) with H = J·Σ S_0·S_k,
+For the isotropic Heisenberg star (hub 0, leaves 1..N−1) with H = J·Σ S_0·S_k, J > 0,
 
     **ΔE_max(H_star) = J·N/2      for every N ≥ 3,**
 
@@ -8463,7 +8463,7 @@ Every star bond touches the hub, so H factors through the total leaf spin,
 H_star = J·S_0·S_L, and the Casimir gives two levels per S_L ≥ 1/2 sector split by
 J·(S_L + 1/2); the maximum at S_L = (N−1)/2 is J·N/2. The realising Liouvillian modes
 are the coherences |β_k⟩⟨ferro| between a fully polarised computational state and the
-E_min state at Hamming rung k, on which uniform dephasing acts as the SCALAR −2γk:
+E_min state with k sites turned against it, on which uniform dephasing acts as the SCALAR −2γk:
 
     **λ = −2γk + i·J·N/2,   k = 1..N−1,**
 
@@ -8471,23 +8471,26 @@ together with the complex conjugates from |ferro⟩⟨β_k| and the second polar
 extreme: 2(N−1) distinct eigenvalues, each of multiplicity 2, so 4(N−1) counted with
 multiplicity.
 
-J·N/2 is the **minimum** of ΔE_max over connected graphs, with the star the unique
-minimiser, verified exhaustively at N = 4, 5, 6 (38, 728, 26704 connected labelled
-graphs). Whether the star remains the unique minimiser at every N is open; the
-minimality is a searched result at N ≤ 6, not a proved one.
+J·N/2 is the **minimum** of ΔE_max over connected graphs, and from N = 4 on the star
+alone attains it. Every connected graph contains stars on separate sites that together
+reach every site, and their spreads add up to J·N/2. From N = 4 on a graph that is not a
+star has two bonds without a common site and so holds at least two such stars, and a bond
+between two of them raises the sum by at least J/4 (Section 6b of the proof). The
+exhaustive search at N = 4, 5, 6
+(38, 728, 26704 connected labelled graphs) agrees.
 
-The star is also the graph for which E_min occupies **every** Hamming rung k = 1..N−1
+From N = 4 on the star is also the only connected graph whose E_min occupies **every** rung k = 1..N−1
 (its E_min multiplet has S_tot = (N−2)/2, whose S_z values span exactly those rungs),
-which is what makes the realiser count 4(N−1). On chain, ring and complete the global
-minimum sits only in the middle rung, so only that rung realises.
+which is what makes the realiser count 4(N−1). On chain, ring and complete the minimum
+sits in the middle, on rung 2 at N = 4, on 2 and 3 at N = 5 and on 3 at N = 6.
 
-Scope, all three fences gated: uniform γ is required (site-dependent γ_l breaks the
-equality while leaving the bound intact); the ferromagnetic extreme is required (XY
-and transverse-field Ising do not saturate); Hermitian jump operators are required or
-the bound itself fails (H = 0 with c = I + iY has spectrum {0, 0, −2±2i}).
+Scope, all three fences gated: uniform γ is required (no other profile attains J·N/2 on
+the star, while the bound stays intact); without the ferromagnetic extreme XY and
+transverse-field Ising do not saturate; without Hermitian jump operators the bound
+itself can fail (H = 0 with c = I + iY has spectrum {0, 0, −2±2i}).
 
 Tier 1 derived. Proof `docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md`, typed as
-`StarImMaxBoundClaim`, gate `simulations/star_saturation_gate.py` (129 checks).
+`StarImMaxBoundClaim`, gate `simulations/star_saturation_gate.py`.
 The `Im/σ = 1` reading is the Q = 2 specialization (γ = 0.5, J = 1), not the law.
 
 ---
@@ -8513,15 +8516,15 @@ This half needs only Hermitian jumps: it survives non-uniform γ_l.
 for isotropic Heisenberg with J > 0 it is the **maximum** of H: each bond term has
 largest eigenvalue +J/4 on the triplet and |ferro⟩ is triplet on every bond at once, so
 it attains all of them simultaneously at J·B/4. Since H commutes with Σ_l Z_l, an E_min
-eigenvector can always be chosen inside a single Hamming rung; call that rung k* and the
-state |β⟩. Then every basis pair in |β⟩⟨ferro| has the same popcount(i⊕j) = k*, which is
+eigenvector can always be chosen inside a single rung, k* sites turned against |ferro⟩; call
+it |β⟩. Then every basis pair in |β⟩⟨ferro| has the same popcount(i⊕j) = k*, which is
 what makes uniform dephasing act on it as the scalar −2γk* (definite Hamming weight of
 each factor separately is not enough; a ket that is a single computational state is), and
 
     **λ = −2γk* + i·ΔE_max      exactly.**
 
 This half needs uniform γ across the **full single-site set {Z_l}** and the polarised
-extreme. Both are load-bearing and both are cheap to break: at N=4 on the ring, Z_0 alone
+extreme. Both are load-bearing and both are cheap to break: at N=4 on the ring, Z_0 alone at rate 0.5
 gives 2.8961214544 and γ = (1, 0.5, 0.5, 0.5) gives 2.7247448714, against ΔE_max = 3.
 
 **Isotropy is not among the hypotheses.** The argument uses only [H, Σ_l Z_l] = 0 and a
@@ -8529,19 +8532,25 @@ polarised extreme, so it reaches past Heisenberg. Measured on the 4-cycle at γ 
 0.5 and 2, saturating exactly at all three: XXZ at Δ = 2 (spread 4.7320508076), XXZ at
 Δ = −1 (3.0000000000), pure Ising (2.0000000000). Failing: XXZ at Δ = 0.5 (2.8672194968
 down to 2.1861406616 against a spread of 2.8722813233) and transverse-field Ising, which
-does not commute with Σ_l Z_l. The dividing line is exactly whether |0…0⟩ or |1…1⟩ is an
-extremal eigenvector of H, which for XXZ means |Δ| ≥ 1. Saturation and γ-independence
-stand or fall together: every non-saturating row above is also γ-dependent.
+does not commute with Σ_l Z_l. What divides these rows is whether |0…0⟩ or |1…1⟩ is an
+extremal eigenvector of H, which for XXZ on this cycle means |Δ| ≥ 1. It is not the only way to saturate:
+an H diagonal in Z has every |x⟩⟨y| as a mode, at any rates, and Z_0 − Z_1 has its polarised
+states in the middle of its spectrum. For every H the two extremal levels decide: at uniform
+γ > 0 H saturates exactly when some nonzero combination of products |β⟩⟨τ|, β in its lowest
+level and τ in its highest, has all its entries at one Hamming distance. Saturation and γ-independence stand or fall together:
+every non-saturating row above is also γ-dependent.
 
-**k* is not free.** Only a rung containing the global minimum realises. On the star the
-E_min multiplet spans every rung 1..N−1, giving 4(N−1) realisers; on chain, ring and
-complete the minimum sits only in the middle rung (measured: rung [2] at N=4, [2,3] at
-N=5, [3] at N=6 for all three), so there the realiser is essentially unique.
+**k* is not free.** Only the rungs that hold an E_min state realise, and on a connected
+graph the eigenvalues at |Im| = ΔE_max number **4·dim(E_min level)**, counted with
+multiplicity (γ > 0; §6 of the star's proof). The star's level spans every rung 1..N−1,
+giving 4(N−1); on chain, ring and complete it sits in the middle (rung [2] at N=4, [2,3] at
+N=5, [3] at N=6 for all three), with 4, 4 and 8 realisers at N=4 and 8, 16 and 40 at N=5.
 
 Measured for star, chain, ring and complete at N = 3..6, an asymmetric six-vertex graph
 (|Aut| = 1) and the disconnected K₃ ⊔ K₃ at N = 6, agreeing to the last printed digit
-throughout. It fails where the attainment hypothesis fails: XY chain 1.4398736 against a
-spread of 2.2360680 at N=4, transverse-field Ising 3.7344319 against 4.1883993. Spreads
+throughout. It fails where the attainment hypothesis fails, at γ = 0.5 and N=4: the XY chain
+(1/4)·Σ(XX+YY) 1.4398736 against a spread of 2.2360680, transverse-field Ising
+(1/4)·ΣZZ + (1/2)·ΣX 3.7344319 against 4.1883993. Spreads
 compose additively over disconnected components, K₄ ⊔ P₄ giving 3.0000000000 +
 2.3660254038 = 5.3660254038.
 
@@ -8628,8 +8637,8 @@ C_4, six of the diamond K_4 − e, and K_4 itself, which is not bipartite). So
 bipartite-completeness computes the number without causing it. At N=5 the ring is already far
 from the top, 3.1180339887 against K_5's 4.0000000000. The statement at the other end of the
 range is the one that holds,
-[F147](#f147-the-star-spread-the-hub-leaf-casimir-gives-jn2-the-smallest-hamiltonian-spread-among-connected-graphs-at-n--6-derived-2026-05-19-registered-2026-07-31):
-the star is the unique **minimiser** at every N ≤ 6, while the maximiser is neither unique nor
+[F147](#f147-the-star-spread-the-hub-leaf-casimir-gives-jn2-the-smallest-hamiltonian-spread-among-connected-graphs-derived-2026-05-19-registered-2026-07-31):
+the star is the unique **minimiser** at every N ≥ 4, while the maximiser is neither unique nor
 the ring. The complete graph carries the third elementary Casimir closed
 form, ΔE_max(K_N) = J·N(N+2)/8 at even N and J·(N−1)(N+3)/8 at odd N, checked at N = 3..8.
 

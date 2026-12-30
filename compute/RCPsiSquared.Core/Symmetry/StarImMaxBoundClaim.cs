@@ -18,8 +18,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// holds for every isotropic Heisenberg graph (chain, ring, complete, an
 /// asymmetric |Aut|=1 graph, disconnected), so saturating carries no star
 /// information; Section 6 of the proof derives it in general.
-/// (3) J·N/2 is the MINIMUM of ΔE_max over connected graphs, with the star the
-/// unique minimiser, verified exhaustively at N = 4, 5, 6.</para>
+/// (3) J·N/2 is the MINIMUM of ΔE_max over connected graphs at every N, and from
+/// N = 4 on the star alone attains it (Section 6b of the proof).</para>
 ///
 /// <para><b>Why this works.</b> The star Hamiltonian factors through the total
 /// leaf spin <c>S_L = Σ_{k=1}^{N-1} S_k</c>: <c>H_star = J · S_0 · S_L</c>. Its
@@ -35,17 +35,17 @@ namespace RCPsiSquared.Core.Symmetry;
 /// c = I + iY the spectrum is {0, 0, -2±2i}, breaking the bound outright.
 ///
 /// The realisers are <c>|β_k⟩⟨ferro|</c>, where |ferro⟩ is a fully polarised
-/// computational state and |β_k⟩ the E_min state at Hamming rung k = 1..N-1;
+/// computational state and |β_k⟩ the E_min state with k = 1..N-1 sites turned against it;
 /// uniform dephasing acts on these as the SCALAR -2γk, giving
 /// <c>λ = -2γk + i·J·N/2</c> (the conjugate mode |ferro⟩⟨β_k| carries -i), giving
 /// 2(N-1) distinct eigenvalues of multiplicity 2, i.e. 4(N-1) with multiplicity. A generic
-/// <c>|Ψ_+⟩⟨Ψ_−|</c> between the extremal multiplets is NOT an eigenoperator
-/// (worst residual 0.94/1.15/1.20 at N=3/4/5); the extremal block is not
+/// <c>|Ψ_+⟩⟨Ψ_−|</c> between the extremal multiplets is NOT an eigenoperator: these
+/// products span (N-1)(N+1) dimensions and 2(N-1) of them are modes; the extremal block is not
 /// D-invariant. See <c>docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md</c>.</para>
 ///
 /// <para><b>Scope.</b> Uniform γ is required: with site-dependent γ_l the
 /// saturation fails (N=4, γ=(2.0,0.5,0.5,0.5) gives 1.5927 against 2.0), though
-/// the upper bound survives. The fully polarised extreme is required: XY and
+/// the upper bound survives. The fully polarised extreme carries the attainment: XY and
 /// transverse-field Ising chains do not saturate under the same dephasing.</para>
 ///
 /// <para><b>Empirical anchors: 25 distinct (N, Q) combinations over 29 runs, agreeing
@@ -208,7 +208,7 @@ public sealed class StarImMaxBoundClaim : Claim
     }
 
     public StarImMaxBoundClaim()
-        : base("Im_max(star, N, J) = J·N/2 at uniform γ, independent of γ; closed-form via the H_star = J·S_0·S_L hub-leaf Casimir, realised by the |β_k⟩⟨ferro| coherences; J·N/2 is the MINIMUM of ΔE_max over connected graphs (star the unique minimiser, exhaustive at N ≤ 6), while the saturation itself is common to every Heisenberg topology; 25 distinct (N, Q) anchors over 29 runs from the 2026-05-19 Q-sweep and the SLOW_N8 sweep, worst relative deviation 1.98e-14",
+        : base("Im_max(star, N, J) = J·N/2 at uniform γ, independent of γ; closed-form via the H_star = J·S_0·S_L hub-leaf Casimir, realised by the |β_k⟩⟨ferro| coherences; J·N/2 is the MINIMUM of ΔE_max over connected graphs (star the unique minimiser from N = 4 on), while the saturation itself is common to every Heisenberg topology; 25 distinct (N, Q) anchors over 29 runs from the 2026-05-19 Q-sweep and the SLOW_N8 sweep, worst relative deviation 1.98e-14",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md (primary derivation) + " +
                "experiments/spectral/STAR_CONFOCAL_LIMIT.md (the cavity-picture sibling reading) + " +
@@ -222,7 +222,7 @@ public sealed class StarImMaxBoundClaim : Claim
         "Star Im-max: Im_max(star, N, J) = J·N/2, the minimal Heisenberg spread";
 
     public override string Summary =>
-        $"Im_max(star, N, J) = (1/2)·J·N at uniform γ, independent of γ; closed-form via SU(2)/Schur-Weyl hub-leaf Casimir on H_star = J·S_0·S_L; J·N/2 is the minimum of ΔE_max over connected graphs (star the unique minimiser, exhaustive N ≤ 6), the saturation itself being common to every Heisenberg topology; verified at 24 Q-sweep anchors (Q ∈ {{0.5, 1.0, 1.5, √3, 2.0, 2.5}} × N ∈ {{3, 4, 5, 6}}) plus N=8 at Q=2, worst relative deviation 1.98e-14; {Tier.Label()}";
+        $"Im_max(star, N, J) = (1/2)·J·N at uniform γ, independent of γ; closed-form via SU(2)/Schur-Weyl hub-leaf Casimir on H_star = J·S_0·S_L; J·N/2 is the minimum of ΔE_max over connected graphs (star the unique minimiser from N = 4 on), the saturation itself being common to every Heisenberg topology; verified at 24 Q-sweep anchors (Q ∈ {{0.5, 1.0, 1.5, √3, 2.0, 2.5}} × N ∈ {{3, 4, 5, 6}}) plus N=8 at Q=2, worst relative deviation 1.98e-14; {Tier.Label()}";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -235,10 +235,10 @@ public sealed class StarImMaxBoundClaim : Claim
                 summary: "Closed form via star Casimir factorisation: H_star = J·S_0·S_L = (J/2)·(S²_tot − 3/4 − S²_L); within a fixed S_L ≥ 1/2 sector the hub couples to S_L ± 1/2 with gap J·(S_L + 1/2); maximum at S_L = (N-1)/2 gives ΔE_max = J·N/2. Upper bound by numerical range: D is Hilbert-Schmidt self-adjoint because the jump operators Z_l are Hermitian, so Im λ lies in the convex hull of the spectrum of -i[H,·]. Realised by |β_k⟩⟨ferro| (fully polarised extreme against the E_min state at Hamming rung k), on which uniform dephasing acts as the scalar -2γk, giving λ = -2γk + i·J·N/2 (conjugate mode -i), i.e. 4(N-1) eigenvalues with multiplicity. See PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md.");
 
             yield return new InspectableNode("what is NOT star-specific",
-                summary: "The saturation max|Im λ_L| = ΔE_max(H) holds for every isotropic Heisenberg topology tested (chain, ring, complete, T-shape, disconnected), so it carries no star information. Star-specific are the closed form ΔE_max(H_star) = J·N/2 and the fact that this is the MINIMUM over connected graphs: exhaustive search at N = 4, 5, 6 (38, 728, 26704 connected graphs) gives minimum exactly J·N/2, attained by the N stars and nothing else.");
+                summary: "The saturation max|Im λ_L| = ΔE_max(H) holds for isotropic Heisenberg on every graph, connected or not, so it carries no star information. Star-specific are the closed form ΔE_max(H_star) = J·N/2 and the fact that this is the MINIMUM over connected graphs: stars on separate sites that together reach every site add up to J·N/2. From N = 4 on a connected graph that is not a star has two bonds without a common site and holds at least two such stars, and a bond between two of them raises the sum by at least J/4, so nothing but the star attains it. Exhaustive search at N = 4, 5, 6 (38, 728, 26704 connected graphs) agrees.");
 
             yield return new InspectableNode("scope fences",
-                summary: "Uniform γ required: site-dependent γ_l breaks the saturation (N=4, γ=(2.0,0.5,0.5,0.5) gives 1.5927 vs 2.0), though the upper bound survives. Ferromagnetic extreme required: XY and transverse-field Ising chains do not saturate. Hermitian jumps required, or the BOUND fails: H = 0 with c = I + iY has spectrum {0, 0, -2±2i} against a bound of 0. Gate: simulations/star_saturation_gate.py, 129 checks.");
+                summary: "Uniform γ required: site-dependent γ_l breaks the saturation (N=4, γ=(2.0,0.5,0.5,0.5) gives 1.5927 vs 2.0), though the upper bound survives. Without the ferromagnetic extreme XY and transverse-field Ising chains do not saturate. Without Hermitian jumps the BOUND can fail: H = 0 with c = I + iY has spectrum {0, 0, -2±2i} against a bound of 0. Gate: simulations/star_saturation_gate.py.");
 
             yield return new InspectableNode("relationship to ring N=4",
                 summary: "Same skeleton for the CLOSED FORM (bipartite split → all-pairs bonding → H = J·S_A·S_B Casimir). Star uses sublattice sizes |A|=1, |B|=N-1; Ring N=4 uses |A|=|B|=2. Star gives (1/2)·J·N for any N; Ring N=4 gives (3/4)·J·N N=4-specifically (the bipartite-complete coincidence C_N = K_{N/2,N/2} fails for N > 4). What the skeleton yields is the gap value, not the saturation, which needs no bipartite structure.");

@@ -67,7 +67,7 @@ namespace RCPsiSquared.Core.F1;
 ///         Casimir factorisation H_star = J·S_0·S_L; 24 Q-sweep + 1 N=8 + 4 Python
 ///         re-runs = 25 distinct (N, Q) anchors over 29 runs, worst relative
 ///         deviation 1.98e-14. J·N/2 is the MINIMUM of ΔE_max over connected graphs
-///         (star the unique minimiser, exhaustive at N ≤ 6); the saturation
+///         (star the unique minimiser from N = 4 on); the saturation
 ///         max|Im λ| = ΔE_max(H) is itself common to every Heisenberg topology and
 ///         so is not the star's distinguishing property. The γ=0.5, J=1
 ///         "Im/σ = 1 ↔ J = 2γ" reading is the Q = 2 specialization of Im/σ = Q/2.
@@ -134,11 +134,11 @@ public sealed class F1KnowledgeBase : IInspectable
     /// spin · total leaf spin) factors through SU(2)/Schur-Weyl Casimir; the
     /// maximum-leaf-spin S_L = (N-1)/2 sector gives ΔE_max = J·N/2, realised by the
     /// <c>|β_k⟩⟨ferro|</c> coherences (fully polarised extreme against the E_min
-    /// state at Hamming rung k), on which uniform dephasing acts as the scalar
+    /// state with k sites turned against it), on which uniform dephasing acts as the scalar
     /// -2γk. The upper bound holds because D is Hilbert-Schmidt self-adjoint, the
     /// jump operators Z_l being Hermitian; "adds only real decay" is not sufficient.
     /// J·N/2 is the MINIMUM of ΔE_max over connected graphs (star the unique
-    /// minimiser, exhaustive at N ≤ 6), while the saturation itself holds for every
+    /// minimiser from N = 4 on), while the saturation itself holds for every
     /// Heisenberg topology and so is not what distinguishes the star. Tier 1 derived;
     /// see <c>PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md</c>. The γ=0.5, J=1
     /// reading <c>Im/σ = 1 ↔ J = 2γ</c> is the Q=2 specialization of

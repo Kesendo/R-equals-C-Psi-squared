@@ -1,8 +1,7 @@
 """Gate for the star Im-max law and its scope.
 
 Runs the checks behind `experiments/spectral/STAR_CONFOCAL_LIMIT.md` and
-`docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md`. Every number those two
-documents state about the Liouvillian spectrum is produced here.
+`docs/proofs/PROOF_STAR_OPTICAL_CONFOCAL_SATURATION.md`.
 
 The law that survives:
 
@@ -10,7 +9,8 @@ The law that survives:
     max|Im(lambda_L)| = Delta_max(H)                (EVERY graph, uniform gamma)
 
 so the star's content is the CLOSED FORM and the fact that J*N/2 is the MINIMUM
-over connected graphs (searched at N <= 6), not the saturation, which is universal.
+over connected graphs (proved for every N, searched here at N <= 6), not the saturation,
+which is universal.
 
 The realising modes are |beta_k><ferro| coherences, with
 lambda = -2*gamma*k + i*Delta_max: the fully polarised extreme is a Z-product
@@ -18,7 +18,11 @@ state, so uniform dephasing acts on that block as the SCALAR -2*gamma*k.
 Three hypotheses are load-bearing and each has a fence below:
   - drop the fully polarised extreme (XY, transverse-field Ising): saturation fails
   - drop uniform gamma (site-dependent gamma_l): saturation fails, bound survives
-  - drop Hermitian jump operators: the BOUND itself fails (H = 0, c = I + iY)
+  - drop Hermitian jump operators: the BOUND itself can fail (H = 0, c = I + iY)
+
+For any H the equality case of the bound decides: H reaches its spread at uniform gamma > 0
+exactly when a combination of products |lowest><highest| has all its entries at one Hamming
+distance (4c, 4d).
 
 Sign convention: H = J * sum_bonds S_i.S_j with J > 0, so |0...0> is the
 MAXIMUM-energy eigenstate (each bond simultaneously at its triplet maximum +J/4).
@@ -118,6 +122,35 @@ def connected(N, bonds):
     return len(seen) == N
 
 
+def star_cover(N, bonds):
+    """The stars of Section 6b: a largest set of bonds without a common site and one bond more for every other
+    site. Returns the pieces as sets of bonds."""
+    chosen = max((c for r in range(1, N // 2 + 1) for c in combinations(bonds, r)
+                  if len({s for b in c for s in b}) == 2 * r), key=len)
+    inside = {s for b in chosen for s in b}
+    added = [next(b for b in bonds if s in b and (set(b) - {s}) <= inside) for s in range(N) if s not in inside]
+    pieces = []
+    for b in [*chosen, *added]:
+        hit = [p for p in pieces if any(set(b) & set(c) for c in p)]
+        pieces = [p for p in pieces if p not in hit] + [set().union({b}, *hit)]
+    return pieces
+
+
+def one_distance_modes(H, N):
+    """(m, d): the products |b><t|, b in the lowest level of H and t in the highest, span d dimensions, and m of
+    these hold their entries |x><y| at one Hamming distance each."""
+    w, V = np.linalg.eigh(H)
+    low, high = V[:, w < w[0] + 1e-9], V[:, w > w[-1] - 1e-9]
+    block = np.einsum("xi,yj->xyij", low, high.conj()).reshape(4 ** N, -1)
+    distance = np.array([bin(x ^ y).count("1") for x in range(2 ** N) for y in range(2 ** N)])
+    m = 0
+    for h in range(N + 1):
+        s = np.linalg.svd(block[distance != h], compute_uv=False)
+        assert not ((s > 1e-9) & (s < 0.1)).any(), "a singular value between zero and the rest"
+        m += block.shape[1] - int((s > 1e-9).sum())
+    return m, block.shape[1]
+
+
 def automorphism_count(N, bonds):
     E = {frozenset(b) for b in bonds}
     return sum(1 for p in permutations(range(N))
@@ -157,6 +190,12 @@ def main() -> int:
                   abs(H[0, 0].real - np.linalg.eigvalsh(H).max()) < 1e-12
                   and abs(H[0, 0].real - len(bonds) / 4) < 1e-12,
                   f"E={H[0,0].real:+.6f}, B={len(bonds)}")
+
+    print("\n1d. Complete graph: spread = J*N(N+2)/8 (even N), J*(N-1)(N+3)/8 (odd N)")
+    for N in range(3, 9):
+        want = N * (N + 2) / 8 if N % 2 == 0 else (N - 1) * (N + 3) / 8
+        s = spread(heisenberg(N, complete(N)))
+        check(f"N={N}: {want}", abs(s - want) < 1e-11, f"{s:.12f}")
 
     # ----------------------------------------- 2. the star law, uniform gamma
     print("\n2. max|Im(lambda_L)| = J*N/2 for the star, over J and over gamma")
@@ -240,28 +279,45 @@ def main() -> int:
         for nm, bonds in (("chain", chain(N)), ("ring", ring(N)), ("complete", complete(N))):
             r = emin_rungs(N, bonds)
             check(f"N={N} {nm}: E_min occupies only the middle rung(s)",
-                  r != list(range(1, N)) and len(r) < N - 1, f"rungs {r}")
+                  r == sorted({N // 2, (N + 1) // 2}), f"rungs {r}")
+    for N, counts in ((4, (12, 4, 4, 8)), (5, (16, 8, 16, 40))):
+        for (nm, bonds), want in zip((("star", star(N)), ("chain", chain(N)), ("ring", ring(N)), ("complete", complete(N))), counts):
+            H = heisenberg(N, bonds)
+            w = np.linalg.eigvalsh(H)
+            ev = np.linalg.eigvals(dephasing_liouvillian(H, N, [0.5] * N))
+            n, dim = int((np.abs(np.abs(ev.imag) - (w[-1] - w[0])) < 1e-9).sum()), int((w < w[0] + 1e-9).sum())
+            check(f"N={N} {nm}: {want} eigenvalues at |Im| = spread = 4 x dim(E_min level)", n == want == 4 * dim,
+                  f"{n} = 4 x {dim}")
 
-    print("\n4c. NEGATIVE CONTROL: extremal-multiplet products are mostly NOT eigenoperators")
+    print("\n4c. The products of the two extremal levels are mostly NOT modes")
     for N in (3, 4, 5):
-        J, g = 1.0, 0.5
-        H = heisenberg(N, star(N), J)
-        L = dephasing_liouvillian(H, N, [g] * N)
-        w, V = np.linalg.eigh(H)
-        Vmax = V[:, np.abs(w - w.max()) < 1e-9]
-        Vmin = V[:, np.abs(w - w.min()) < 1e-9]
-        worst, total, bad = 0.0, 0, 0
-        for a in range(Vmax.shape[1]):
-            for b in range(Vmin.shape[1]):
-                v = np.kron(Vmax[:, a], np.conj(Vmin[:, b]))
-                v /= np.linalg.norm(v)
-                r = float(np.linalg.norm(L @ v - np.vdot(v, L @ v) * v))
-                total += 1
-                worst = max(worst, r)
-                if r > 1e-9:
-                    bad += 1
-        check(f"N={N}: most extremal products fail to be eigenoperators", bad >= total // 2,
-              f"{bad}/{total} fail, worst residual {worst:.4f}")
+        m, dim = one_distance_modes(heisenberg(N, star(N)), N)
+        check(f"N={N}: they span (N-1)(N+1) dimensions, 2(N-1) of them modes",
+              (m, dim) == (2 * (N - 1), (N - 1) * (N + 1)), f"{m} of {dim}")
+
+    print("\n4d. Which H reach their spread: the count of 4c against the eigenvalues of L at Im = +spread, gamma = 0.5")
+
+    def xxz(N, bonds, delta):
+        return sum(0.25 * (op(X, i, N) @ op(X, j, N) + op(Y, i, N) @ op(Y, j, N) + delta * op(Z, i, N) @ op(Z, j, N))
+                   for i, j in bonds)
+
+    n0, n1 = (np.eye(4) - op(Z, 0, 2)) / 2, (np.eye(4) - op(Z, 1, 2)) / 2
+    leaning = -5 * n0 - 5 * n1 + n0 @ op(X, 1, 2) + op(X, 0, 2) @ n1
+    models = [(f"{nm}, N={N}", heisenberg(N, bonds), N, want) for N, wants in ((4, (6, 2, 2, 4)), (5, (8, 4, 8, 20)))
+              for (nm, bonds), want in zip((("star", star(N)), ("chain", chain(N)), ("ring", ring(N)), ("complete", complete(N))), wants)]
+    models += [(f"XXZ on the 4-{nm}, Delta={delta}", xxz(4, bonds, delta), 4, want)
+               for nm, bonds in (("ring", ring(4)), ("chain", chain(4))) for delta, want in ((2, 2), (-1, 2), (0.5, 0), (0, 0))]
+    models += [("transverse-field Ising, N=4",
+                sum(0.25 * op(Z, i, 4) @ op(Z, j, 4) for i, j in chain(4)) + sum(0.5 * op(X, i, 4) for i in range(4)), 4, 0),
+               ("Z_0 - Z_1", op(Z, 0, 2) - op(Z, 1, 2), 2, 1),
+               ("|00> alone on top, but [H, Z_0 + Z_1] != 0", leaning, 2, 0)]
+    for nm, H, N, want in models:
+        m, _ = one_distance_modes(H, N)
+        ev, s = np.linalg.eigvals(dephasing_liouvillian(H, N, [0.5] * N)), spread(H)
+        at = int((np.abs(ev.imag - s) < 1e-9).sum())
+        check(f"{nm}: {want}", m == at == want, f"{m} combinations, {at} eigenvalues, reach {ev.imag.max():.7f} of {s:.7f}")
+    check("  ... and that |00> is an eigenvector of it, the only one at the top",
+          np.abs(leaning[1:, 0]).max() == 0 and leaning[0, 0] == 0 and np.linalg.eigvalsh(leaning)[-2] < -1e-3)
 
     # --------------------------------------- 5. scope: uniform gamma is required
     print("\n5. SCOPE: site-dependent gamma breaks the saturation (the bound survives)")
@@ -270,6 +326,31 @@ def main() -> int:
         im = max_imag(heisenberg(N, star(N)), N, prof)
         check(f"N={N} gamma={prof}: strictly below J*N/2, bound intact",
               im < N / 2 - 1e-6, f"max|Im|={im:.9f} vs J*N/2={N/2}")
+    # The proof that no other profile attains J*N/2 rests on the extremal states having no zero amplitude inside
+    # their weight; then one weighted distance per pair (k, m) forces equal rates, or all of them zero.
+    for N in (3, 4, 5, 6):
+        w, V = np.linalg.eigh(heisenberg(N, star(N)))
+        weight = np.array([bin(x).count("1") for x in range(2 ** N)])
+        smallest = []
+        for level, rungs in ((w.min(), range(1, N)), (w.max(), range(N + 1))):
+            space = V[:, np.abs(w - level) < 1e-9]
+            for k in rungs:
+                column = np.linalg.svd(space * (weight == k)[:, None])[0][:, 0]   # the state of weight k in it
+                smallest.append(np.abs(column[weight == k]).min())
+        check(f"N={N}: beta_k (k=1..N-1) and tau_m (m=0..N) have no zero amplitude on their weight",
+              min(smallest) > 0.05, f"smallest {min(smallest):.4f}")
+        sites = range(N)
+        states = {k: [x for x in range(2 ** N) if weight[x] == k] for k in range(N + 1)}
+        free = []
+        for k in range(1, N):
+            for m in range(N + 1):
+                rows = [[((x ^ y) >> l) & 1 for l in sites] for x in states[k] for y in states[m]]
+                differences = np.array(rows) - np.array(rows[0])
+                free.append((N - np.linalg.matrix_rank(differences), m))
+        check(f"N={N}: one weighted distance per (k, m) leaves the uniform profile for m = 0, N and none otherwise",
+              all(f == (1 if m in (0, N) else 0) for f, m in free))
+    im = max_imag(heisenberg(4, complete(4)), 4, [0.2, 0.2, 0.7, 0.7])
+    check("K_4 with gamma = (a, a, b, b) attains its spread 3J", abs(im - 3.0) < 1e-9, f"max|Im|={im:.9f}")
 
     print("\n5a. CONTROLLED: at equal perturbation the HUB costs more than a leaf")
     for N in (4, 5):
@@ -281,7 +362,10 @@ def main() -> int:
             check(f"N={N} delta={delta}: hub-perturbed falls further than leaf-perturbed",
                   ih < il, f"hub {ih:.9f} < leaf {il:.9f}  (J*N/2 = {N/2})")
 
-    print("\n5b. SCOPE: the polarised extreme is required (XY and transverse-field Ising fail)")
+    print("\n5b. SCOPE: without the polarised extreme XY and transverse-field Ising fail; an H diagonal in Z does not need it")
+    Hz = op(Z, 0, 2) - op(Z, 1, 2)
+    check("Z_0 - Z_1: polarised states at 0, extremes +-2, and max|Im| = 4 = spread at gamma = (0.3, 0.8)",
+          Hz[0, 0] == 0 and Hz[3, 3] == 0 and spread(Hz) == 4 and abs(max_imag(Hz, 2, [0.3, 0.8]) - 4) < 1e-12)
     for N in (4, 5):
         d = 2 ** N
         Hxy = np.zeros((d, d), dtype=complex)
@@ -299,7 +383,7 @@ def main() -> int:
         check(f"N={N} transverse-field Ising does NOT saturate", im < s - 1e-6,
               f"{im:.7f} vs spread {s:.7f}")
 
-    print("\n5c. SCOPE: Hermitian jumps are required -- otherwise even the BOUND fails")
+    print("\n5c. SCOPE: without Hermitian jumps even the BOUND can fail")
     c = I2 + 1j * Y
     cd = c.conj().T
     Lc = np.kron(c, c.conj()) - 0.5 * (np.kron(cd @ c, I2) + np.kron(I2, (cd @ c).T))
@@ -311,18 +395,38 @@ def main() -> int:
     check("  ... its dissipator is NOT Hilbert-Schmidt self-adjoint",
           np.linalg.norm(Lc - Lc.conj().T) > 1.0,
           f"||D-D*||={np.linalg.norm(Lc - Lc.conj().T):.4f}")
+    dissipator = lambda j: np.kron(j, j.conj()) - 0.5 * (np.kron(j.conj().T @ j, np.eye(len(j)))
+                                                        + np.kron(np.eye(len(j)), (j.conj().T @ j).T))
+    hidden = 1j * (np.kron(Y, I2) - np.kron(I2, Y.T))                                 # -i[-Y, .]
+    check("  ... and D[I + iY] = D[Y] - i[-Y, .], entry by entry", np.array_equal(Lc, dissipator(Y) + hidden))
+    hops = [np.outer(np.eye(3)[(i + 1) % 3], np.eye(3)[i]) for i in range(3)]
+    evh = np.linalg.eigvals(sum(dissipator(h) for h in hops))
+    check("cyclic hops on three levels (traceless jumps, H = 0): -3/2 +- i sqrt(3)/2 is in the spectrum",
+          all(np.abs(evh - (-1.5 + s * 0.5j * np.sqrt(3))).min() < 1e-12 for s in (1, -1)))
 
     # ---------------------- 6. J*N/2 is the MINIMUM over connected graphs, N <= 6
     print("\n6. The star is the unique minimiser of Delta_max over connected graphs")
     for N in (4, 5, 6):
         edges = list(combinations(range(N), 2))
         best, winners, total = None, [], 0
+        others, covers, one_magnon = [], [], set()
         for r in range(N - 1, len(edges) + 1):
             for bonds in combinations(edges, r):
                 if not connected(N, bonds):
                     continue
                 total += 1
                 g = spread(heisenberg(N, list(bonds)))
+                A = np.zeros((N, N))
+                for i, j in bonds:
+                    A[i, j] = A[j, i] = 1
+                if abs(g - np.linalg.eigvalsh(np.diag(A.sum(axis=0)) - A)[-1] / 2) < 1e-9:
+                    one_magnon.add(frozenset(frozenset(e) for e in bonds))
+                if not any(all(h in b for b in bonds) for h in range(N)):
+                    others.append(g)
+                    pieces = star_cover(N, bonds)
+                    sites = [{s for b in p for s in b} for p in pieces]
+                    covers.append(len(pieces) >= 2 and set().union(*sites) == set(range(N))
+                                  and sum(map(len, sites)) == N and all(set.intersection(*map(set, p)) for p in pieces))
                 if best is None or g < best - 1e-9:
                     best, winners = g, [bonds]
                 elif abs(g - best) < 1e-9:
@@ -332,6 +436,11 @@ def main() -> int:
         won = {frozenset(frozenset(e) for e in wgraph) for wgraph in winners}
         check(f"N={N}: min over {total} connected labelled graphs = J*N/2, minimisers = the {N} stars",
               abs(best - N / 2) < 1e-9 and won == stars, f"min={best:.10f}, {len(winners)} minimisers")
+        check(f"N={N}: each of the other {len(others)} graphs holds two or more stars on separate sites that reach every site",
+              len(others) == total - N and all(covers))
+        check(f"N={N}: and lies at least J/4 above", min(others) > N / 2 + 0.25, f"smallest {min(others):.10f}")
+        check(f"N={N}: only the {N} stars have E_min on rung 1 (spread = J/2 x largest Laplacian eigenvalue)",
+              one_magnon == stars, f"{len(one_magnon)} graphs")
 
     # ------------------------------- 7. closed forms in the cross-topology table
     print("\n7. The cross-topology closed forms")
@@ -340,6 +449,9 @@ def main() -> int:
         pred = N * (N + 2) / 8 if N % 2 == 0 else (N - 1) * (N + 3) / 8
         check(f"K_{N} spread = J*N(N+2)/8 (even) / J*(N-1)(N+3)/8 (odd)",
               abs(kn - pred) < 1e-10, f"{kn:.10f} vs {pred:.10f}")
+    for a, b in ((2, 3), (2, 4), (3, 3), (3, 4), (4, 4), (2, 6)):
+        kab = spread(heisenberg(a + b, [(i, a + j) for i in range(a) for j in range(b)]))
+        check(f"K_{{{a},{b}}} spread = J*a(b+1)/2", abs(kab - a * (b + 1) / 2) < 1e-10, f"{kab:.10f}")
     for N, cf, nm in ((4, 0.75, "3/4"), (6, (5 + np.sqrt(13)) / 12, "(5+sqrt13)/12")):
         c_N = spread(heisenberg(N, ring(N))) / N
         check(f"ring c_{N} = {nm}", abs(c_N - cf) < 1e-10, f"{c_N:.12f} vs {cf:.12f}")
@@ -369,17 +481,19 @@ def main() -> int:
 
     # ----------------------------------------- 8. precision of the stored anchors
     print("\n8. Stored-anchor precision (machine precision, NOT bit-exact)")
-    worst = 0.0
+    worst, exact = 0.0, 0
     files = sorted((REPO / "simulations/results/q_sweep_anchor").glob("star_N*_Q*.json"))
     check("24 star Q-sweep files present", len(files) == 24, f"{len(files)} files")
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8-sig"))
         worst = max(worst, abs(d["MaxImag"] - d["JValue"] * d["N"] / 2) / (d["JValue"] * d["N"] / 2))
+        exact += d["MaxImag"] == d["JValue"] * d["N"] / 2
     for name in ("star_N3_python", "star_N4_python", "star_N5_python", "star_N6_python", "star_N8"):
         d = json.loads((REPO / f"simulations/results/f1_n8_n9_metrics/{name}.json")
                        .read_text(encoding="utf-8-sig"))
         worst = max(worst, abs(d["MaxImag"] - d["JValue"] * d["N"] / 2) / (d["JValue"] * d["N"] / 2))
-    check("no stored anchor is exactly J*N/2 (so 'bit-exact' is the wrong word)", worst > 0.0)
+        exact += d["MaxImag"] == d["JValue"] * d["N"] / 2
+    check("no stored anchor is exactly J*N/2 (so 'bit-exact' is the wrong word)", exact == 0, f"{exact} of 29")
     check("all 29 stored anchors agree to < 5e-14", worst < 5e-14,
           f"worst relative deviation {worst:.3e}")
     print(f"\n  -> worst relative deviation across all 29 stored runs: {worst:.3e}")
