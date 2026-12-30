@@ -302,16 +302,19 @@ def word_heights(e):
 
 
 def resample(rho, gen):
-    """One simulated tomography, nine settings of 4096 shots. The file does not say which setting gave
-    the one-letter words; here the first that holds the letter."""
+    """One simulated tomography, nine settings of 4096 shots. A one-letter word is
+    read from the setting with Z in the empty place: the counts of the stored ZZ words come out whole
+    that way at all five delays, those of XX with XI and IX at none."""
     got = {"II": 1.0}
     for s in product("XYZ", repeat=2):
         probs = [max(0.0, float(np.trace(rho @ np.kron((P["I"] + i * P[s[0]]) / 2, (P["I"] + j * P[s[1]]) / 2)).real))
                  for i in (1, -1) for j in (1, -1)]
         n = gen.multinomial(SHOTS, np.array(probs) / sum(probs)) / SHOTS
         got[s[0] + s[1]] = n[0] - n[1] - n[2] + n[3]
-        got.setdefault(s[0] + "I", n[0] + n[1] - n[2] - n[3])
-        got.setdefault("I" + s[1], n[0] - n[1] + n[2] - n[3])
+        if s[1] == "Z":
+            got[s[0] + "I"] = n[0] + n[1] - n[2] - n[3]
+        if s[0] == "Z":
+            got["I" + s[1]] = n[0] - n[1] + n[2] - n[3]
     return got
 
 

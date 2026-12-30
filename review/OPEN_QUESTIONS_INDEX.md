@@ -457,13 +457,13 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-116
 
-**Question:** **The bifurcation surface.** The cusp exit is a saddle-node bifurcation (fold catastrophe, codimension 1). The lens exit is a spectral-gap phenomenon, not a catastrophe in the technical sense. Mapping the boundary between the two exits in state space (which initial states land on which asymptotic ensemble) is a geometrical question about the Liouvillian's spectral landscape. The boundary may itself have nontrivial topology for multi-excitation states.
+**Question:** **The bifurcation surface.** The cusp is a saddle-node bifurcation of the recurrence (fold catastrophe, codimension 1). The lens exit is a spectral-gap phenomenon, not a catastrophe in the technical sense. Mapping the boundary between the two exits in state space (which initial states land on which asymptotic ensemble) is a geometrical question about the Liouvillian's spectral landscape. The boundary may itself have nontrivial topology for multi-excitation states.
 
 **Source:** `experiments/crossing/CUSP_LENS_CONNECTION.md` (line 155)
 **Section:** Open questions
 **Date:** unknown
 **Tag:** untagged
-**Status:** unclassified
+**Status:** resolved (with light on every site of a connected graph the end state is fixed by the sector populations at t = 0, `docs/proofs/PROOF_ASYMPTOTIC_SECTOR_PROJECTION.md`)
 
 ### OQ-124
 
@@ -680,7 +680,7 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-183
 
-**Question:** **Two decoherence exits.** The lens and the Mandelbrot cusp protect different state classes and lead to different classical ensembles. See [Cusp-Lens Connection](../experiments/crossing/CUSP_LENS_CONNECTION.md) for why they do not unify.
+**Question:** **Two decoherence exits.** Coupling to the lens mode and crossing the Mandelbrot cusp are separate properties: a state can have one, both or neither. With light on every site of a connected graph, where it ends is fixed by its populations in the excitation sectors. See [Cusp-Lens Connection](../experiments/crossing/CUSP_LENS_CONNECTION.md) for why they do not unify.
 
 **Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 189)
 **Section:** Open questions
@@ -2235,13 +2235,13 @@ neural justifications without classifying unrelated entries.
 
 ### OQ-180
 
-**Question:** **The odd-n_XY modes.** The [parity selection rule](../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) proves they are inaccessible to SE states, but not what they look like or whether multi-excitation ansätze can reach them. Whether such a state would also have high initial concurrence is open.
+**Question:** **The odd-n_XY modes.** The [parity selection rule](../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) proves they are inaccessible to SE states, but not what they look like or whether multi-excitation ansätze can reach them, and whether such a state can have high initial concurrence.
 
 **Source:** `experiments/dynamics/CONCENTRATOR_GEOMETRY.md` (line 183)
 **Section:** Open questions
 **Date:** April 9-10, 2026
 **Tag:** math-proof
-**Status:** unclassified
+**Status:** partly resolved (superpositions of neighbouring sectors reach them, and Bell+center is one with a Bell pair; what they look like stays open; `experiments/dynamics/CONCENTRATOR_GEOMETRY.md`)
 
 ### OQ-228
 

@@ -208,7 +208,7 @@ On 2026-05-08 the state (|D₀⟩ + |D₁⟩)/√2 was prepared on two qubits of
 
 The last column is the distance from the ceiling, except that *odd* here also holds the block between 1 and 2 excitations. That one is empty in the ideal
 state, and 4·C_block of it stays below 0.0006. The shot noise, from simulated repeats of the tomography with
-4096 shots per setting, is about 0.015 (one standard deviation) in the noisiest cell. Errors of the preparation and of the readout are not taken out.
+4096 shots per setting, is about 0.017 (one standard deviation) in the noisiest cell. Errors of the preparation and of the readout are not taken out.
 
 At the start the state was nearly orthogonal to its turned copy, and at the end nearly equal to it (an overlap of 0.743, where two equal
 copies of this purity would have 0.772), because height 1 faded.

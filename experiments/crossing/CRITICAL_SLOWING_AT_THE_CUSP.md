@@ -547,7 +547,7 @@ The weakness can be reformulated: u is a **conjugation variable** that reveals t
 
 ## Cross-references
 
-The relationship between cusp dwell and sacrifice geometry protection is explored in [Cusp-Lens Connection](CUSP_LENS_CONNECTION.md). The two phenomena protect different things: the cusp protects pair purity near CΨ = 1/4, while the sacrifice lens protects coherence within the single-excitation sector. They are distinct sheets of the quantum-classical fold, leading to different classical ensembles.
+The relationship between cusp dwell and sacrifice geometry protection is explored in [Cusp-Lens Connection](CUSP_LENS_CONNECTION.md). CΨ of a state passes 1/4 without being held back, and crossing it does not decide where the state ends: with light on every site of a connected graph that is fixed by its populations in the excitation sectors.
 
 The [n-XY Parity Selection Rule](../../docs/proofs/PROOF_PARITY_SELECTION_RULE.md) proves that single-excitation states are restricted to even-n_XY Liouvillian modes. This constrains which modes such a state can reach; it does not keep its CΨ below 1/4: a single excitation can start above 1/4, or cross it on the way ([the corollary on W_N](CUSP_LENS_CONNECTION.md#cψ0-for-w_n-analytical)).
 

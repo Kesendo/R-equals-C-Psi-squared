@@ -57,7 +57,7 @@ Let N_op = Σ_k (I − Z_k)/2 be the total-excitation-number operator. Direct co
 
 Therefore dp_w/dt = 0. This holds for all t, in particular p_w(∞) = p_w(0) = Tr(P_w ρ₀). End Step 1.
 
-**Note:** Step 1 is equivalent to the sector conservation theorem proven independently in [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md) and formalized in the [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md). It is re-derived here for self-containedness.
+**Note:** Step 1 is the sector conservation theorem stated in [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md). The [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md) is a coarser consequence of the same symmetry: of a coherence between the sectors w and w′ it tells only whether w − w′ is even or odd.
 
 Step 1 is also **wider than the theorem it feeds**. Nothing in it needs a rate to be nonzero or a graph to be connected: the computation above only uses that H and every L_k commute with N_op. So sector-population conservation holds for γ_k ≥ 0 on any graph. The stronger hypothesis enters at Step 2.
 
@@ -122,7 +122,7 @@ End proof.
 - [Symmetry Census](../../experiments/mirror/SYMMETRY_CENSUS.md) ("Asymptotic attractors per sector" and "Topology comparison": numerical verification of Steps 2–3)
 - [Cusp-Lens Connection](../../experiments/crossing/CUSP_LENS_CONNECTION.md) (sector conservation theorem, precursor of Step 1)
 - [Concentrator Geometry](../../experiments/dynamics/CONCENTRATOR_GEOMETRY.md) (lens exit as p_1 = 1 case)
-- [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md) (formal proof of sector conservation, equivalent to Step 1)
+- [Parity Selection Rule](PROOF_PARITY_SELECTION_RULE.md) (a coarser consequence of the same symmetry)
 - [The Blind Site](../../experiments/seats/THE_BLIND_SITE.md) (what a dephasing support that misses sites leaves untouched, and the N = 5 case that bounds the scope above)
 
 ---

@@ -159,20 +159,20 @@ public static class ConfirmationsRegistry
             MeasuredValue:
                 "C_block(0) = 0.2205 = 88.2% of 1/4 (state-prep + tomography fidelity floor). " +
                 "Trajectory at t ∈ {0, 120, 240, 360, 480} μs: {0.2205, 0.1023, 0.0458, 0.0166, 0.0074}. " +
-                "Log-linear fit: γ_fit = 1.795e-3 μs⁻¹, R² = 0.9977. " +
-                "T2_eff from C_block decay = 1/(2·γ_fit) = 278.5 μs vs calibrated T2_min = 480 μs (1.72× hardware speedup).",
+                "Log-linear fit, start and rate free: γ_fit = 1.795e-3 μs⁻¹, R² = 0.9977. " +
+                "T2_eff from C_block decay = 1/(2·γ_fit) = 278.5 μs vs calibrated T2_min = 480 μs (T2_min / T2_eff = 1.72).",
             HardwareData: "data/ibm_block_cpsi_saturation_may2026/block_cpsi_saturation_hardware_ibm_kingston_20260508T032749Z.json",
             ExperimentDoc: "experiments/hardware/IBM_BLOCK_CPSI_SATURATION.md",
             FrameworkPrimitive:
                 "BlockCoherenceContent.Compute + BlockCpsiClosedForm.At + IbmBlockCpsiHardwareTable (typed); " +
                 "state-level Theorem 1 + Theorem 3 trajectory of PROOF_BLOCK_CPSI_QUARTER",
             Description:
-                "Direct hardware confirmation of the universal-Mandelbrot-cardioid 1/4 ceiling on the (popcount-0, popcount-1) coherence block " +
-                "of a 2-qubit ρ. Initial state (|D_0⟩+|D_1⟩)/√2 saturates Theorem 1 at 88.2% of the 1/4 ceiling on Kingston q13–q14. " +
-                "The Theorem-3 closed-form trajectory C_block(t) = (1/4)·exp(-4γ·t) fits the 5 t-points with R² = 0.9977 (pristine log-linear decay). " +
+                "The state of the 1/4 ceiling on the (popcount-0, popcount-1) coherence block " +
+                "of a 2-qubit ρ, prepared on hardware: (|D_0⟩+|D_1⟩)/√2, which sits exactly on the ceiling (Theorem 1), reaches 88.2% of it on Kingston q13–q14. " +
+                "Over the 5 t-points C_block falls log-linearly, the shape of Theorem 3: one exponential with free start and rate fits with R² = 0.9977. " +
                 "Fitted γ_fit = 1.795e-3 μs⁻¹ corresponds to T2_eff = 278.5 μs from the C_block decay alone, vs T2_min = 480 μs from the morning calibration; " +
                 "the block fades 1.72× faster than that T2 says. The rate is the slope of a fit with a free intercept, so a preparation or readout error that scales all five points alike cannot account for it; what does is open. " +
-                "First Tier-2-Verified hardware anchor for the Mandelbrot 1/4 boundary on a state engineered to sit on it.",
+                "The calibrated T2 is a Hahn-echo value and the run is a free decay, and the block's two coherences do not fade alike, so 1.72 is a number for the pair.",
             QubitPath: new[] { 13, 14 }),
 
         new Confirmation(
