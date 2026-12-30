@@ -225,7 +225,7 @@ genre test again: the proofs' sharper conclusion is entry-wise (the F71-refined 
 matrix elements depend only on the parameter pair-sums), so the spectral-invariance statement the
 registry carries is verified here WITHOUT an eigensolver -- two profiles in the anti-palindromic
 orbit produce identical diagonal blocks, cell for cell, on every (p,q); the cross-blocks carry the
-whole breaking (the eigenvectors, not the rates). One object, three axes: γ (F91), J (F92),
+whole breaking, and through them L's own rates move. One object, three axes: γ (F91), J (F92),
 h (F93); run mode `klein N`.
 
 ## The running engine (the diagonal protocol)

@@ -8,10 +8,10 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// N qubits, the <b>F71-refined diagonal-block spectrum</b> (the multiset of eigenvalues
 /// of the (F71-even, F71-odd) diagonal sub-blocks of <c>Q^T L Q</c>) depends on the
 /// per-site γ-distribution only through the INDEXED F71-pair-sums, the assignment
-/// <c>l ↦ S_l := γ_l + γ_{N-1-l}</c> and NOT the bare multiset {S_l} (corrected 2026-08-01;
+/// <c>l ↦ S_l := γ_l + γ_{N-1-l}</c> and NOT the bare multiset {S_l} (
 /// counterexample at N=6, same multiset and same Σγ, different assignment:
 /// γ_A = [0.7, 0.2, 0.5, 0.3, 0.6, 0.4] against γ_B = [0.4, 0.4, 0.55, 0.55, 0.4, 0.4],
-/// diagonal-block spectra apart by 8.69); cross-block entries depend on pair-differences
+/// slowest nonzero rate in the diagonal blocks 0.416 against 0.316 at J = 1); cross-block entries depend on pair-differences
 /// <c>D_l := γ_l − γ_{N-1-l}</c>. As a corollary, the spectrum is invariant under any
 /// γ-distribution satisfying <c>γ_l + γ_{N-1-l} = 2·γ_avg</c> for all l ∈ {0..N−1},
 /// where <c>γ_avg = (1/N)·Σ γ_l</c>. We call such γ-distributions <i>F71-anti-palindromic
@@ -25,8 +25,8 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// does) gives the same multiset across all anti-palindromic γ-profiles, but this multiset
 /// is NOT the true full-L spectrum when γ breaks F71 symmetry. The full L spectrum
 /// (computed via <see cref="LiouvillianBlockSpectrum.ComputeSpectrumPerBlock"/> or direct
-/// diagonalisation of <c>L</c>) differs across anti-palindromic γ-profiles by the
-/// perturbation induced by the cross blocks.</para>
+/// diagonalisation of <c>L</c>) of a non-uniform profile is another one than the uniform
+/// profile's: the cross blocks move it. A profile and its mirror image share it.</para>
 ///
 /// <para><b>What anti-palindromy controls.</b> The diagonal blocks of <c>Q^T L Q</c> in
 /// the F71-refined basis depend on γ only through the <i>per-pair sums</i>
@@ -39,8 +39,8 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// <para>This is a <b>strict relaxation</b> of the trivial uniform-γ case (γ_l = γ_avg)
 /// and a <b>distinct condition</b> from F71 symmetry (γ_l = γ_{N-1-l}, captured by
 /// <see cref="F71MirrorBlockRefinement"/>): anti-palindromic and F71-palindromic
-/// γ-profiles overlap only at uniform γ. Both are <b>strictly stronger</b> than F1 alone
-/// (which only requires Σγ_l invariant). For odd N, the middle site
+/// γ-profiles overlap only at uniform γ. F1 is another axis and puts no condition on the
+/// rates. For odd N, the middle site
 /// <c>l = (N-1)/2</c> must equal γ_avg.</para>
 ///
 /// <para><b>Empirical witness at N=4, 5, 6.</b> The F71-refined diagonal-sub-block
@@ -64,8 +64,9 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// Hamiltonian term is γ-independent and F71-block-diagonal (Step 5, Eq. 10); the
 /// pair-difference content lives entirely in the F71-cross-block entries
 /// <c>⟨sym|D|antisym⟩ = −Σ_{l ∈ Δ(a, b)} D_l</c> (Step 4, Eq. 9), which do NOT enter
-/// diagonal-block eigenvalues. The 90°-rotation invariance (corollary, Step 7) follows
-/// because the orbit S_l = 2γ_avg ∀l is closed under R_{90}: γ_l ↦ 2γ_avg − γ_{N-1-l}.
+/// diagonal-block eigenvalues. The corollary (Step 7): all profiles with S_l = 2γ_avg ∀l
+/// share one diagonal-block spectrum, because their pair-sums are the same, pair by pair.
+/// They are the fixed points of R_{90}: γ_l ↦ 2γ_avg − γ_{N-1-l}, which moves the others.
 /// Empirical witness (bit-exact across multiple anti-palindromic profiles at N=4, 5, 6)
 /// independently verifies the proof.</para>
 ///
@@ -82,7 +83,7 @@ public sealed class F71AntiPalindromicGammaSpectralInvariance : Claim
     public F71AntiPalindromicGammaSpectralInvariance(
         JointPopcountSectors sectors,
         F71MirrorBlockRefinement f71)
-        : base("F71AntiPalindromicGammaSpectralInvariance: chain XY+Z-deph F71-refined diagonal-block matrix elements depend on γ only through F71-pair-sums S_l = γ_l + γ_{N-1-l}; cross-block entries depend on pair-differences D_l = γ_l - γ_{N-1-l}; corollary: spectrum invariant under any γ-distribution satisfying γ_l + γ_{N-1-l} = 2·γ_avg (the orbit of the 90°-rotation R_{90}: γ_l ↦ 2γ_avg − γ_{N-1-l}); full L spectrum differs across the orbit (cross blocks carry the asymmetry); algebraic proof complete (PROOF_F91 § Algebraic proof, Eqs. 1–13) + bit-exact verified at N=4,5,6.",
+        : base("F71AntiPalindromicGammaSpectralInvariance: chain XY+Z-deph F71-refined diagonal-block matrix elements depend on γ only through F71-pair-sums S_l = γ_l + γ_{N-1-l}; cross-block entries depend on pair-differences D_l = γ_l - γ_{N-1-l}; corollary: spectrum invariant under any γ-distribution satisfying γ_l + γ_{N-1-l} = 2·γ_avg (the fixed points of R_{90}: γ_l ↦ 2γ_avg − γ_{N-1-l}); the full L spectrum of a non-uniform one is not the uniform one's (cross blocks carry the asymmetry); algebraic proof complete (PROOF_F91 § Algebraic proof, Eqs. 1–13) + bit-exact verified at N=4,5,6.",
                Tier.Tier1Derived,
                "JointPopcountSectors (γ-blind parent) + F71MirrorBlockRefinement (γ-symmetric parent; anti-palindromy distinct, both reduce to uniform-γ at intersection); algebraic proof in PROOF_F91 § Algebraic proof shows diagonal-block matrix elements are linear functionals of pair-sums S_l (Eqs. 7a, 7b, 11a, 11b), Hamiltonian γ-independent and F71-block-diagonal (Eq. 10), pair-differences confined to off-diagonal cross-block entries (Eq. 9); empirical bit-exact witness at N=4,5,6 in F71AntiPalindromicGammaSpectralInvarianceTests")
     {
@@ -124,7 +125,7 @@ public sealed class F71AntiPalindromicGammaSpectralInvariance : Claim
         "F71AntiPalindromicGammaSpectralInvariance: F71-refined diagonal-block spectrum invariant under γ_l + γ_{N-1-l} = 2·γ_avg";
 
     public override string Summary =>
-        $"chain XY+Z-deph F71-refined diagonal-block matrix elements depend on γ only through F71-pair-sums S_l; corollary: spectrum invariant on the anti-palindromic orbit (S_l = 2·γ_avg ∀l, closed under 90°-rotation); full L spectrum differs (cross blocks carry pair-differences D_l); algebraic proof + bit-exact N=4,5,6 ({Tier.Label()})";
+        $"chain XY+Z-deph F71-refined diagonal-block matrix elements depend on γ only through F71-pair-sums S_l; corollary: spectrum invariant on the anti-palindromic orbit (S_l = 2·γ_avg ∀l, the fixed points of R_{90}); full L spectrum differs (cross blocks carry pair-differences D_l); algebraic proof + bit-exact N=4,5,6 ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -135,21 +136,21 @@ public sealed class F71AntiPalindromicGammaSpectralInvariance : Claim
             yield return new InspectableNode("parent-2",
                 summary: "F71MirrorBlockRefinement (γ-symmetric: exact iff γ_l = γ_{N-1-l}; distinct from anti-palindromy, overlap only at uniform γ)");
             yield return new InspectableNode("condition",
-                summary: "γ_l + γ_{N-1-l} = 2·γ_avg for all l (distinct from F71 symmetry; strictly stronger than F1 alone)");
+                summary: "γ_l + γ_{N-1-l} = 2·γ_avg for all l (distinct from F71 symmetry; F1 puts no condition on the rates)");
             yield return new InspectableNode("scope",
                 summary: "applies to F71-refined DIAGONAL sub-block spectrum only; full L spectrum differs because (F71-even ↔ F71-odd) cross blocks are nonzero under F71-asymmetric γ");
             yield return new InspectableNode("prediction-1",
                 summary: "anti-palindromic γ → F71-refined diagonal sub-block spectrum = uniform-γ_avg sub-block spectrum (bit-identical)");
             yield return new InspectableNode("prediction-2",
-                summary: "non-anti-palindromic γ with same Σγ → F71-refined diagonal sub-block spectrum DIFFERS (F1-only protection insufficient)");
+                summary: "non-anti-palindromic γ with same Σγ → F71-refined diagonal sub-block spectrum DIFFERS from the uniform one: the squares of its eigenvalues add up to a constant of H plus 4^N·[(Σγ)² + ¼·Σ_l S_l²], least only for equal pair-sums");
             yield return new InspectableNode("prediction-3",
                 summary: "odd N: middle site γ_{(N-1)/2} must equal γ_avg (forced by self-pairing)");
             yield return new InspectableNode("prediction-4",
-                summary: "full L spectrum DIFFERS across anti-palindromic γ-profiles (cross-block perturbation lifts the diagonal-block degeneracy)");
+                summary: "the full L spectrum of a non-uniform anti-palindromic γ-profile DIFFERS from the uniform one's (the cross blocks move it)");
             yield return new InspectableNode("witness",
                 summary: "bit-exact F71-refined diagonal-block spectrum equality across anti-palindromic γ-profiles at N=4,5,6 chain XY+Z-deph");
             yield return new InspectableNode("proof",
-                summary: "PROOF_F91 § Algebraic proof (Eqs. 1–13, 2026-05-12): diagonal-block matrix elements ⟨sym|D|sym⟩ = ⟨antisym|D|antisym⟩ = −Σ S_l (linear in pair-sums only); cross-block ⟨sym|D|antisym⟩ = −Σ D_l (pair-differences only); H γ-independent and F71-block-diagonal; 90°-rotation invariance is corollary on the orbit S_l = 2γ_avg ∀l");
+                summary: "PROOF_F91 § Algebraic proof (Eqs. 1–13, 2026-05-12): diagonal-block matrix elements ⟨sym|D|sym⟩ = ⟨antisym|D|antisym⟩ = −Σ S_l (linear in pair-sums only); cross-block ⟨sym|D|antisym⟩ = −Σ D_l (pair-differences only); H γ-independent and F71-block-diagonal; corollary: all γ with S_l = 2γ_avg ∀l share one diagonal-block spectrum");
         }
     }
 }

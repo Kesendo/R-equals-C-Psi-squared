@@ -11,7 +11,7 @@ namespace RCPsiSquared.Core.SymmetryFamily;
 /// is invariant under any J-distribution satisfying J_b + J_{N-2-b} = 2·J_avg (i.e. J is
 /// F71-anti-palindromic around its mean). The full L generally changes (F71 broken as
 /// L-symmetry, off-block-Frobenius nonzero), but diagonal-block eigenvalues coincide;
-/// the breaking lives in eigenvectors only.</para>
+/// the breaking sits in the cross-blocks and moves L's own eigenvalues.</para>
 ///
 /// <para>Parameter-side Klein V₄ on the J-axis: identical to F91 (γ-axis) and F93 (h-axis).
 /// The anti-palindromic reshuffle R_{90} : J ↦ 2J_avg − F71(J) is an involution (R_{90}² = id)
@@ -80,7 +80,7 @@ public sealed class F92BondAntiPalindromicJSpectralInvariance : Claim
         {
             yield return new InspectableNode("axis", summary: "parameter (bond-coupling J_b)");
             yield return new InspectableNode("anti-palindromic orbit",
-                summary: "anti-palindromic class T_b = 2·J_avg ∀b (closed under 90°-rotation J ↦ 2J_avg − F71(J); an involution, R_{90}² = id)");
+                summary: "anti-palindromic class T_b = 2·J_avg ∀b (the fixed points of the involution R_{90} : J ↦ 2J_avg − F71(J))");
             yield return new InspectableNode("sister claims",
                 summary: "F91 (γ_l, Z-deph axis), F93 (h_l, Z-detuning axis)");
             yield return new InspectableNode("anchor proof",

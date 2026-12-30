@@ -48,7 +48,7 @@ Empirical test at N=6, J=1.0, with five γ-profiles all having Σγ = 2.7 (γ_av
 | `[0.7, 0.2, 0.5, 0.3, 0.6, 0.4]` (permuted, same multiset as monotonic) | {1.1, 0.8, 0.8} | no | distinct (Re=−4.984 cluster, vs −5.043 in reference) | differs from reference |
 | `[0.1, 0.1, 0.1, 0.1, 0.1, 2.2]` (concentrated) | {2.3, 0.2, 0.2} | no | distinct (complex Re−Im at −5.106 ± 1.683i) | very distinct |
 
-The bit-exact diagonal-block coincidence across the first three rows, and the bit-exact breaking in rows 4 and 5, together pin the invariance class to anti-palindromy. Verified at N=4 and N=5 with analogous profile sets in `F71AntiPalindromicGammaSpectralInvarianceTests`.
+Among the profiles with one total Σγ, the ones that share the uniform chain's block spectrum are the anti-palindromic ones and no others, at every N. That they share it is the proof below. That no other does: the squares of the block eigenvalues add up to a constant of H plus 4^N·[(Σ_l γ_l)² + ¼·Σ_l S_l²], since the commutator with this H has no diagonal entry on the |a⟩⟨b|, and at a given Σγ that is least only where all pair-sums are equal. Verified at N=4 and N=5 with analogous profile sets in `F71AntiPalindromicGammaSpectralInvarianceTests`.
 
 ---
 
@@ -62,8 +62,8 @@ The Pi2-Foundation Z₄ (per `NinetyDegreeMirrorMemoryClaim` in `Pi2KnowledgeBas
 |---|---|---|---|---|
 | e | γ_l ↦ γ_l | 1 | unchanged | unchanged |
 | F71 (palindromic mirror) | γ_l ↦ γ_{N−1−l} | 2 | conjugated, L ↦ (P⊗P)·L·(P⊗P)⁻¹ | unchanged, and so is the full spectrum (every indexed S_l is preserved) |
-| R₉₀ (anti-palindromic reshuffle) | γ_l ↦ 2γ_avg − γ_{N−1−l} | 2 | F71 broken as L-symmetry | generally moves (S_l ↦ 4γ_avg − S_l); unchanged exactly on the fixed set, where R₉₀ is the identity map |
-| F71∘R₉₀ (mean-reflection) | γ_l ↦ 2γ_avg − γ_l | 2 | F71 broken | generally moves (the same S_l ↦ 4γ_avg − S_l); its own fixed set is uniform γ alone |
+| R₉₀ (anti-palindromic reshuffle) | γ_l ↦ 2γ_avg − γ_{N−1−l} | 2 | the diagonal blocks move, the cross-blocks stay: F71 is broken exactly as much as before | generally moves (S_l ↦ 4γ_avg − S_l); unchanged exactly on the fixed set, where R₉₀ is the identity map |
+| F71∘R₉₀ (mean-reflection) | γ_l ↦ 2γ_avg − γ_l | 2 | the diagonal blocks move as under R₉₀, the cross-blocks change sign | generally moves (the same S_l ↦ 4γ_avg − S_l); its own fixed set is uniform γ alone |
 
 R₉₀ is an **involution** (R₉₀² = e, NOT F71; verified in Step 7): it **preserves each F71-pair difference and reflects each pair-sum about 2γ_avg** (S_l ↦ 4γ_avg − S_l). Its fixed-point set is exactly the anti-palindromic orbit S_l = 2γ_avg, and on that set it acts as the identity, since a map does nothing on the points it fixes. So R₉₀ is not what carries the invariance, and the last two rows of the table are not a claim about spectra staying put under a group element: what makes the many anti-palindromic profiles agree is within-pair redistribution at fixed indexed S_l (Refined statement 1 below), and R₉₀'s work is to **name** that level set as its fixed-point set. Diagonal-block matrix elements in the F71-refined basis are functions of the pair-sums only (by construction of the F71-even/odd basis); cross-block matrix elements depend on pair-differences. The cross-blocks are off-diagonal in the F71-refined basis, so they do not enter the diagonal-block eigenvalues at all (the blocks are diagonalised separately); the full-L eigenvalues, which mix both, do move. R₉₀ is the order-2 parameter-side **shadow** of the operator-side 90° turn, not itself a quarter-turn.
 
@@ -207,7 +207,7 @@ The proof shows two things:
 
 1. **Strong (indexed-pair-sum claim).** The F71-refined diagonal-block spectrum is a function of the indexed pair-sums S_l (equivalently, of γ_sym as a vector) alone. It is therefore invariant under **within-pair redistribution**: moving dephasing between mirror-partner sites while holding each pair-sum S_l fixed leaves the diagonal blocks bit-identical, no matter how the individual γ_l split within the pair. It is **not** invariant under reassigning the same multiset of pair-sums to different site-pairs (that changes the indexed S_l, hence the blocks); the dependence is on the assignment l ↦ S_l, not on the bare multiset {S_l}.
 
-2. **Anti-palindromic corollary (the originally claimed F91).** Within the orbit S_l = 2γ_avg ∀l, all γ are equivalent on the diagonal-block level; this orbit is closed under the 90° rotation R_{90}.
+2. **Anti-palindromic corollary (the originally claimed F91).** Within the orbit S_l = 2γ_avg ∀l, all γ are equivalent on the diagonal-block level; the 90° rotation R_{90} fixes each of them.
 
 The empirical witness rows (uniform = monotonic anti-palindromic = non-monotonic anti-palindromic, all at S_l = 0.9 = 2·0.45) are all in the same anti-palindromic orbit; the breaking rows (permuted, concentrated) have different {S_l} multisets and thus distinct diagonal-block spectra. Both facts are now derived, not just empirical.
 
@@ -215,7 +215,7 @@ The empirical witness rows (uniform = monotonic anti-palindromic = non-monotonic
 
 ## What this is NOT
 
-- This is **not** a claim about the full-L spectrum. Full L has F71-cross-blocks; anti-palindromic γ leaves the diagonal blocks invariant but shifts the cross-block content, and the full eigenvalue computation (which mixes both) generally differs between anti-palindromic and uniform γ.
+- This is **not** a claim about the full-L spectrum. Full L has F71-cross-blocks; anti-palindromic γ leaves the diagonal blocks invariant but shifts the cross-block content, and the full eigenvalue computation (which mixes both) generally differs between anti-palindromic and uniform γ. As a set the full-L spectrum is even in the anti-palindromic part, since the mirror turns its sign ([PROOF_MIRROR_ORDER_SORTING](PROOF_MIRROR_ORDER_SORTING.md)), so a level that stands alone moves from second order on.
 - This is **not** a stronger form of F1. F1 says spectrum is symmetric under λ ↦ −2Σγ − λ regardless of γ-distribution; F91 says the diagonal-block spectrum at fixed γ_avg is invariant under the 90°-rotation in γ-distribution-space. Different axes.
 - This is **not** equivalent to F71 symmetry. F71 requires γ palindromic (γ_l = γ_{N−1−l}); F91 only requires γ anti-palindromic around mean (γ_l + γ_{N−1−l} = 2γ_avg). Anti-palindromic γ is strictly outside F71-symmetric γ (with the trivial exception of uniform γ which lies in both).
 

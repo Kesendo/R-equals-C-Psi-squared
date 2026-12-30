@@ -15,9 +15,9 @@ odd cell.)*
 
 ## Abstract
 
-F71 is the spatial mirror b ↦ N−2−b acting on the bond couplings; F92 reads the anti-palindromic reshuffle of J as the parameter-side shadow of the Pi2 operator-side 90° turn. For the XY chain with inhomogeneous bond couplings J_b under uniform Z-dephasing, the F71-refined diagonal-block eigenvalue multiset is invariant not only when J is palindromic (J_b = J_{N−2−b}) but across the strictly larger anti-palindromic orbit J_b + J_{N−2−b} = 2·J_avg. The diagonal-block spectrum sees only the F71-symmetric pair-sums of J, never the anti-symmetric pair-differences; the full Liouvillian L does change (F71 breaks as an L-symmetry, the off-block Frobenius norm is nonzero, and the full-L decay spectrum genuinely moves), so the entire breaking is carried into the eigenvectors while only the diagonal-block eigenvalues stand still.
+F71 is the spatial mirror b ↦ N−2−b acting on the bond couplings; F92 reads the anti-palindromic reshuffle of J as the parameter-side shadow of the Pi2 operator-side 90° turn. For the XY chain with inhomogeneous bond couplings J_b under uniform Z-dephasing, the F71-refined diagonal-block eigenvalue multiset sees only the F71-symmetric pair-sums J_b + J_{N−2−b}, never the anti-symmetric pair-differences: every J that is anti-palindromic about its mean, J_b + J_{N−2−b} = 2·J_avg, has the block spectrum of the uniform chain at J_avg. The full Liouvillian L does change (F71 breaks as an L-symmetry, the off-block Frobenius norm is nonzero, and the full-L decay spectrum genuinely moves); what stands still is the spectrum of the two diagonal blocks alone.
 
-This makes F92 the J-axis twin of F91 (the same structural identity run on the dephasing rates γ) and the sibling of F93 (the h-detuning axis): one algebraic identity, instantiated on every parameter coordinate that feeds the Liouvillian. It sits strictly between F71-as-J-symmetry, which it weakens, and F1, which it strengthens, and its observable-side dual is F100, where the closure-breaking c₁/Q_peak coefficient is exactly odd in the anti-palindromic part J_anti that the diagonal-block spectrum ignores. The diagonal-block spectrum keeps the symmetric half of J; the geometry of the modes (and so the full-L spectrum) keeps the rest.
+This makes F92 the J-axis twin of F91 (the same structural identity run on the dephasing rates γ) and the sibling of F93 (the h-detuning axis): one algebraic identity, instantiated on every parameter coordinate that feeds the Liouvillian. Its observable-side dual is F100, where the closure-breaking c₁/Q_peak coefficient is exactly odd in the anti-palindromic part J_anti that the diagonal-block spectrum ignores. The diagonal-block spectrum keeps the symmetric half of J; the cross-blocks, and with them the full-L spectrum, carry the rest.
 
 ## Statement
 
@@ -25,9 +25,9 @@ For the chain XY + uniform Z-dephasing Liouvillian L on N qubits with **inhomoge
 
     J_b + J_{N−2−b} = 2·J_avg = (2/(N−1))·Σ_b J_b   for all b ∈ {0..N−2}
 
-i.e. **J is F71-anti-palindromic around its mean**. The full operator L itself generally changes (F71 broken as L-symmetry, off-block Frobenius in F71-refined basis nonzero), but the diagonal-block eigenvalues coincide; the breaking lives entirely in eigenvectors (F71-cross-blocks).
+i.e. **J is F71-anti-palindromic around its mean**. The full operator L itself generally changes (F71 broken as L-symmetry, off-block Frobenius in F71-refined basis nonzero), but the diagonal-block eigenvalues coincide; the breaking sits in the F71-cross-blocks, and through them it moves L's own eigenvalues.
 
-Strictly weaker than F71-as-J-symmetry (J_b = J_{N−2−b}); strictly stronger than F1 alone (which only requires Σγ_l invariant, and γ here is uniform anyway).
+This is another condition than F71-as-J-symmetry (J_b = J_{N−2−b}), not a weaker one: the two meet only in the uniform chain. A fixed Σ_b J_b is not enough: at N = 4 the profile (1, 2, 1) has the mean 4/3, and the fastest coherence between the vacuum and one excitation turns at 1 + √2 = 2.414 there, on the uniform chain 4/3 at (2/3)(1 + √5) = 2.157.
 
 **Middle-bond constraint:** for N even (so N−1 bonds with odd count), the middle bond at b = (N−2)/2 is F71-fixed (b = N−2−b). Anti-palindromy then requires J_{(N−2)/2} = J_avg. For N odd (even bond count), all bonds pair up; no middle constraint.
 
@@ -38,11 +38,11 @@ The Pi2-Foundation Z₄ (`NinetyDegreeMirrorMemoryClaim` in `Pi2KnowledgeBaseCla
 | V₄ element | Action on J_b | Order | Effect on L | Effect on F71-refined diagonal spectrum |
 |---|---|---|---|---|
 | e | J_b ↦ J_b | 1 | unchanged | unchanged |
-| F71 (palindromic mirror) | J_b ↦ J_{N−2−b} | 2 | F71 holds as L-symmetry | unchanged |
-| R₉₀ (anti-palindromic reshuffle) | J_b ↦ 2·J_avg − J_{N−2−b} | 2 | F71 broken | **unchanged** |
-| F71∘R₉₀ (mean-reflection) | J_b ↦ 2·J_avg − J_b | 2 | F71 broken | unchanged |
+| F71 (palindromic mirror) | J_b ↦ J_{N−2−b} | 2 | conjugated, L ↦ (P⊗P)·L·(P⊗P)⁻¹ | unchanged, and so is the full spectrum (every indexed T_b is preserved) |
+| R₉₀ (anti-palindromic reshuffle) | J_b ↦ 2·J_avg − J_{N−2−b} | 2 | the diagonal blocks move, the cross-blocks stay: F71 is broken exactly as much as before | generally moves (T_b ↦ 4·J_avg − T_b); unchanged on the fixed set, where R₉₀ is the identity map |
+| F71∘R₉₀ (mean-reflection) | J_b ↦ 2·J_avg − J_b | 2 | the diagonal blocks move as under R₉₀, the cross-blocks change sign | generally moves (the same T_b ↦ 4·J_avg − T_b); its own fixed set is uniform J alone |
 
-R₉₀ is an **involution** (R₉₀² = e, NOT F71): it **preserves each F71-pair difference and reflects each pair-sum about 2·J_avg** (T_b ↦ 4·J_avg − T_b). The anti-palindromic orbit T_b = 2·J_avg is its fixed-point set (there R₉₀ acts as the identity). Diagonal-block matrix elements depend on the pair-sums only, so they are R₉₀-invariant on the orbit; cross-block elements depend on the pair-differences. R₉₀ is the order-2 parameter-side **shadow** of the operator-side 90° turn, not itself a quarter-turn; the genuine i⁴ = 1 lives on the operator side. Same structural identity as F91/F93; different parameter axis.
+R₉₀ is an **involution** (R₉₀² = e, NOT F71): it **preserves each F71-pair difference and reflects each pair-sum about 2·J_avg** (T_b ↦ 4·J_avg − T_b). The anti-palindromic orbit T_b = 2·J_avg is its fixed-point set, so R₉₀ names the profiles that agree and is not what makes them agree: diagonal-block matrix elements depend on the pair-sums only, and these are the same, bond pair by bond pair. Cross-block elements depend on the pair-differences. R₉₀ is the order-2 parameter-side **shadow** of the operator-side 90° turn, not itself a quarter-turn; the genuine i⁴ = 1 lives on the operator side. Same structural identity as F91/F93; different parameter axis.
 
 ## Algebraic proof (parallel to PROOF_F91 § Algebraic proof)
 
@@ -75,7 +75,7 @@ with J = J_sym + J_anti, hence H(J) = H(J_sym) + H(J_anti).
 
 **Conclusion of Step 3:** ⟨sym|[H(J), ·]|sym⟩ = ⟨sym|[H(J_sym), ·]|sym⟩, depending on J only through (J_sym)_b = T_b/2. The same holds for ⟨antisym|·|antisym⟩. Cross-block matrix elements ⟨sym|·|antisym⟩ pick up the [H(J_anti), ·] contribution and depend on J only through (J_anti)_b = B_b/2.
 
-The Z-dephasing dissipator is γ-uniform (γ_l = γ ∀l), so its contribution is identical across all γ-permutations (palindromic by triviality). It is a Π-commuting diagonal operator (eigenvalue −2γ·popcount(a⊕b) on |a⟩⟨b|, varying with the pair's Hamming distance), so it never mixes F71-even with F71-odd and preserves the F71-block structure.
+The Z-dephasing dissipator is γ-uniform (γ_l = γ ∀l), so its contribution is identical across all γ-permutations (palindromic by triviality). It is diagonal, with eigenvalue −2γ·popcount(a⊕b) on |a⟩⟨b| and the same on the mirror image |a'⟩⟨b'|, so it never mixes F71-even with F71-odd and preserves the F71-block structure.
 
 ### Step 4. Conclusion.
 
@@ -100,9 +100,9 @@ This generalisation predicts F93 (h-detuning axis) automatically; whether furthe
 
 ## What this is NOT
 
-- This is **not** a claim about the full-L spectrum. The physical Liouvillian decay rates do move on the anti-palindromic orbit: at fixed J_avg the full-L spectrum differs from the uniform-J reference (verified from below, max |Δλ| ≈ 5.8 at N=4, ≈ 8.1 at N=5). Only the F71-**compressed** diagonal blocks (P₊LP₊ ⊕ P₋LP₋, cross-terms discarded) stand still; once F71 is broken those blocks are a basis-relative quantity, not L's eigenvalues. (Same caveat as F91's "What this is NOT".)
+- This is **not** a claim about the full-L spectrum. The physical Liouvillian decay rates do move on the anti-palindromic orbit: at fixed J_avg the full-L spectrum differs from the uniform-J reference (for the profile of the test, J_b = 1 + 0.3·(b − (N−2)/2) at γ = 0.5, matched one to one within each joint-popcount block as closely as possible, some level is 0.68 away at N=4 and 0.62 at N=5). Only the F71-**compressed** diagonal blocks (P₊LP₊ ⊕ P₋LP₋, cross-terms discarded) stand still; once F71 is broken those blocks are a basis-relative quantity, not L's eigenvalues. (Same caveat as F91's "What this is NOT".)
 - The genuine J-independent true-eigenvalue structure is the **joint-popcount (U(1)×U(1)) sectors**, which survive anti-palindromic J intact (J only enters popcount-preserving XY swaps); the F71 even/odd split is a within-popcount compression once F71 is broken.
-- The right-sized physical reading is **first-order stationarity**: by F100's Hellmann-Feynman result δλ = 0 along J_anti, no eigenvalue moves to first order; the bit-exact all-orders invariance is a property of the compressed operator, not of L. See `./PROOF_F100_C1_QPEAK_MIRROR_J_PARITY.md`.
+- The right-sized physical reading is that the full-L spectrum, as a set, is **even** in J_anti, since the mirror turns the sign of J_anti ([PROOF_MIRROR_ORDER_SORTING](PROOF_MIRROR_ORDER_SORTING.md)). A level that stands alone therefore does not move to first order. Where a mirror-even and a mirror-odd level of one joint-popcount block meet, the two can part linearly, one each way: at N = 3 and J = 4γ/3 the pair at λ = −8γ/3 goes to λ ± (12i/√5)·s under J₀ = J + s, J₁ = J − s. They do so where J_anti joins them at first order. Where it does not, both move from second order on, as in the block (2,2) at N = 4 and J = 0.8672γ, and in the block (0,3) at N = 8, where such a pair stands at λ = −6γ at every J/γ. The bit-exact all-orders invariance is a property of the compressed operator, not of L.
 - This is **not** a Z₄ acting on the bond couplings: the parameter-side group is Klein V₄ (see above); the genuine order-4 quarter-turn is operator-side.
 
 ## Anchors

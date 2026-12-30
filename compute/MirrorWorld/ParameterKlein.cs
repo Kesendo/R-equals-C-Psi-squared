@@ -16,7 +16,7 @@ namespace MirrorWorld;
 // T_b = J_b + J_{N-2-b}, h_l + h_{N-1-l}), never on individual values or pair-differences. So any
 // two profiles in the anti-palindromic orbit give IDENTICAL diagonal blocks, cell for cell -- the
 // spectral invariance (the registry's F91-F93 statement) is the trivial corollary. The
-// pair-differences live only in the F71 cross-blocks: the breaking sits in the eigenvectors.
+// pair-differences live only in the F71 cross-blocks, and through them L's own levels move.
 public sealed class ParameterKlein : GameObject
 {
     public int N { get; }

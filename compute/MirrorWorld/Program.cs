@@ -1273,7 +1273,7 @@ if (args.Length > 0 && args[0] == "group")
 // site) the palindromic mirror F71 and the anti-palindromic reshuffle R90 generate a Klein V4, and
 // the proofs' sharper law is entry-wise: the F71-refined DIAGONAL blocks of L depend only on the
 // pair-sums, so the whole anti-palindromic orbit shares one set of diagonal blocks, cell for cell;
-// the breaking lives in the cross-blocks (the eigenvectors) only. No eigensolver anywhere.
+// the breaking lives in the cross-blocks only. No eigensolver anywhere.
 if (args.Length > 0 && args[0] == "klein")
 {
     int kn = args.Length > 1 ? int.Parse(args[1]) : 6;
@@ -1299,7 +1299,7 @@ if (args.Length > 0 && args[0] == "klein")
     Console.WriteLine("  the anti-palindromic class (every pair-sum = 2 avg) is exactly the FIXED-POINT set of R90.");
     var gLadder = AntiProfile(kn, 0.45, 0.05);
     Console.WriteLine($"  witness gamma profile: [{string.Join(", ", gLadder.Select(v => v.ToString("0.000")))}]  (pair-sums all 0.900)");
-    Console.WriteLine($"  R90 fixes it pointwise: {gLadder.Zip(ParameterKlein.Reshuffle(gLadder)).All(p => Math.Abs(p.First - p.Second) < 1e-12)}; the mirror does not: {gLadder.SequenceEqual(ParameterKlein.Mirror(gLadder))}");
+    Console.WriteLine($"  R90 fixes it pointwise: {gLadder.Zip(ParameterKlein.Reshuffle(gLadder)).All(p => Math.Abs(p.First - p.Second) < 1e-12)}; the mirror fixes it: {gLadder.SequenceEqual(ParameterKlein.Mirror(gLadder))}");
 
     var jFlat = Flat(kn - 1, 1.0);
     var hZero = Flat(kn, 0.0);
@@ -1309,17 +1309,19 @@ if (args.Length > 0 && args[0] == "klein")
     Console.WriteLine($"    F91 gamma: uniform vs anti-palindromic  {klein.DiagonalBlocksResidual(gFlat, jFlat, hZero, gLadder, jFlat, hZero):E1}   (identical, cell for cell)");
     var gBroken = (double[])gLadder.Clone();
     (gBroken[0], gBroken[1]) = (gBroken[1], gBroken[0]);               // same sum, wrong pair-sums
-    Console.WriteLine($"    F91 gamma: uniform vs pair-sum-broken   {klein.DiagonalBlocksResidual(gFlat, jFlat, hZero, gBroken, jFlat, hZero):0.000}   (rejected: same total, wrong pair-sums)");
+    if (kn > 2)                                                       // at N = 2 there is one pair, and one total is one pair-sum
+        Console.WriteLine($"    F91 gamma: uniform vs pair-sum-broken   {klein.DiagonalBlocksResidual(gFlat, jFlat, hZero, gBroken, jFlat, hZero):0.000}   (rejected: same total, wrong pair-sums)");
     var jAnti = AntiProfile(kn - 1, 1.0, 0.08);
-    Console.WriteLine($"    F92 J:     uniform vs anti-palindromic  {klein.DiagonalBlocksResidual(gFlat, jFlat, hZero, gFlat, jAnti, hZero):E1}");
+    if (kn > 2)                                                       // at N = 2 there is one bond, and both profiles are the uniform chain
+        Console.WriteLine($"    F92 J:     uniform vs anti-palindromic  {klein.DiagonalBlocksResidual(gFlat, jFlat, hZero, gFlat, jAnti, hZero):E1}");
     var hAnti = AntiProfile(kn, 0.3, 0.07);
     Console.WriteLine($"    F93 h:     uniform vs anti-palindromic  {klein.DiagonalBlocksResidual(gFlat, jFlat, Flat(kn, 0.3), gFlat, jFlat, hAnti):E1}");
     Console.WriteLine();
     Console.WriteLine("  where the breaking went (the worst F71 cross-block cell):");
     Console.WriteLine($"    uniform gamma:          {klein.CrossBlockNorm(gFlat, jFlat, hZero):E1}   (F71 exact: no cross-block at all)");
-    Console.WriteLine($"    anti-palindromic gamma: {klein.CrossBlockNorm(gLadder, jFlat, hZero):0.000}   (F71 broken -- but only the eigenvectors carry it)");
+    Console.WriteLine($"    anti-palindromic gamma: {klein.CrossBlockNorm(gLadder, jFlat, hZero):0.000}   (F71 broken: L's own levels move)");
     Console.WriteLine("  the spectral invariance (the registry's F91-F93 statement) is the corollary: identical blocks,");
-    Console.WriteLine("  identical spectra. the whole orbit shares the uniform world's decay rates; the asymmetry is a way of seeing.");
+    Console.WriteLine("  identical spectra of the blocks. The levels of L itself do move: the cross-blocks reach them.");
     return;
 }
 

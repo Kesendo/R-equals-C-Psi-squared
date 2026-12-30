@@ -20,8 +20,8 @@ namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 /// cross blocks are nonzero when γ breaks F71. We test BOTH facts: diagonal-block
 /// invariance + full-L deviation.</para>
 ///
-/// <para>Strictly weaker than F71 symmetry only at uniform γ (the unique overlap of
-/// F71-palindromy and anti-palindromy); strictly stronger than F1 (Σγ_l invariant). For
+/// <para>Another condition than F71 symmetry: the two overlap only at uniform γ. F1 puts
+/// no condition on the rates. For
 /// odd N the middle site is forced to equal γ_avg by self-pairing.</para></summary>
 public class F71AntiPalindromicGammaSpectralInvarianceTests
 {

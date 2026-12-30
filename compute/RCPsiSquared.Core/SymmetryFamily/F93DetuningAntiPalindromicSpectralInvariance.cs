@@ -11,11 +11,12 @@ namespace RCPsiSquared.Core.SymmetryFamily;
 /// the F71-refined diagonal-block eigenvalue multiset is invariant under any h-distribution
 /// satisfying h_l + h_{N-1-l} = 2·h_avg = (2/N)·Σ_l h_l for all l (i.e. h is F71-anti-palindromic
 /// around its mean). The full L itself generally changes (F71 broken as L-symmetry), but
-/// diagonal-block eigenvalues coincide; breaking lives in eigenvectors.</para>
+/// diagonal-block eigenvalues coincide; the breaking sits in the cross-blocks and moves L's own eigenvalues.</para>
 ///
 /// <para>Note: only longitudinal h_l Z_l is in scope. Transverse h_l X_l or h_l Y_l would
 /// flip popcount and break joint-popcount conservation, taking us out of the BlockSpectrum
-/// framework entirely.</para>
+/// framework; the invariance then holds for the mirror-even and the mirror-odd half of the whole
+/// operator space.</para>
 ///
 /// <para>Parameter-side Klein V₄ (h-axis): identical to F91 (γ) and F92 (J). The
 /// anti-palindromic reshuffle R_{90} : h ↦ 2h_avg − F71(h) is an involution (R_{90}² = id)
@@ -81,9 +82,9 @@ public sealed class F93DetuningAntiPalindromicSpectralInvariance : Claim
         {
             yield return new InspectableNode("axis", summary: "parameter (longitudinal Z-detuning h_l)");
             yield return new InspectableNode("scope",
-                summary: "longitudinal h_l Z_l only; transverse h_l X_l / h_l Y_l breaks joint-popcount and is out of scope");
+                summary: "longitudinal h_l Z_l, which keeps the joint popcounts; under a transverse h_l X_l / h_l Y_l the mirror-even and the mirror-odd half of the whole operator space keep their spectra");
             yield return new InspectableNode("anti-palindromic orbit",
-                summary: "anti-palindromic class h_l + h_{N-1-l} = 2·h_avg ∀l (closed under 90°-rotation h ↦ 2h_avg − F71(h); an involution, R_{90}² = id)");
+                summary: "anti-palindromic class h_l + h_{N-1-l} = 2·h_avg ∀l (the fixed points of the involution R_{90} : h ↦ 2h_avg − F71(h))");
             yield return new InspectableNode("sister claims",
                 summary: "F91 (γ_l, Z-deph), F92 (J_b, bond-coupling)");
             yield return new InspectableNode("anchor proof",

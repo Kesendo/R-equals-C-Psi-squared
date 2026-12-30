@@ -107,7 +107,7 @@ public class ParameterKleinTests
         Assert.True(klein.DiagonalBlocksResidual(g, j, Uniform(5, 0.3), g, j, broken) > 0.01);
     }
 
-    // the breaking lives in the eigenvectors only: for the uniform profile the F71 cross-blocks
+    // the breaking lives in the cross-blocks only: for the uniform profile the F71 cross-blocks
     // vanish identically (F71 is an exact L-symmetry there); for the non-monotonic anti-palindromic
     // profile they are O(1) -- while the diagonal blocks match bit for bit (the F91 statement).
     [Fact]

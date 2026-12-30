@@ -3453,15 +3453,16 @@ public static class OpenArcsRegistry
                 "reflections/ON_THE_NINETY_DEGREE_GAMMA.md from below and applied NONE of them; both files sit " +
                 "modified in the working tree with their OTHER repairs already in (the H convention, the V4 table's " +
                 "two false 'unchanged' rows, Step 7's multiset/assignment slip, the 'strictly weaker than F71' " +
-                "contradiction, and the indexed-vs-bare-multiset correction whose counterexample puts two same-multiset " +
-                "profiles 8.69 apart at N=6).",
-            ParkedAt: "THE SIX, each verified, none applied. (1) the diagonal-block spectrum is BASIS-RELATIVE off the " +
+                "contradiction, and the indexed-vs-bare-multiset correction whose counterexample at N=6 has two " +
+                "same-multiset profiles with different block spectra).",
+            ParkedAt: "THE SIX, each verified: (1) and (6) are applied, (4) is void, (2), (3) and (5) are open. (1) the diagonal-block spectrum is BASIS-RELATIVE off the " +
                 "palindromic locus: it is not a set of eigenvalues of L and not the decay rate of anything, and the " +
                 "slowest physical mode moves under the reshuffle. PROOF_F92_BOND_ANTI_PALINDROMIC_J.md:103 already " +
                 "carries this fence verbatim ('once F71 is broken those blocks are a basis-relative quantity, not L's " +
                 "eigenvalues') and even says '(Same caveat as F91's ...)', but PROOF_F91:218 does NOT have it. Affects " +
                 "F91:17 and ON_THE_NINETY_DEGREE_GAMMA:17. F92:103 also carries the right-sized physical reading " +
-                "(F100 Hellmann-Feynman first-order stationarity) that F91 lacks. (2) 'orbit' is used throughout for " +
+                "(F100 Hellmann-Feynman first-order stationarity) that F91 lacks. [DONE 2026-12-27: F91's opening and its " +
+                "'What this is NOT' carry the fence and the reading (as a set the full spectrum is even in the uneven part), and the copies in F100, F101, C1, F86C and MirrorWorld say it.] (2) 'orbit' is used throughout for " +
                 "R90's FIXED-POINT SET, an affine subspace; an involution's orbits have size at most 2. (3) " +
                 "'bit-identical' and 'bit-exact' everywhere, while the witness bins at 1e-7 and 0.2 + 0.7 != 0.9 in " +
                 "IEEE double: true in exact arithmetic, false as a description of what was run. (4) F91:76 and " +
@@ -3472,11 +3473,9 @@ public static class OpenArcsRegistry
                 "ON_THE_NINETY_DEGREE_GAMMA:15 and :21 call V4 'the order-2 footprint of Z4' when no such homomorphism " +
                 "exists in either direction, and call three unrelated maps 'the same 180 degrees'. (6) the retracted " +
                 "'the breaking lives entirely in the eigenvectors' still sits in PROOF_F92:18, PROOF_F92:28 and " +
-                "PROOF_F93:12.",
-            NextStep: "apply (1) first and copy the fence FROM F92:103, which is already written and already claims " +
-                "F91 has it; that single edit is the one a reader of F91 most needs. Then (6), a " +
-                "propagated retraction and therefore mechanical once the retraction is read. (2), (3) and (5) are " +
-                "vocabulary and want the delete-first treatment rather than reformulation. Warning from this session's " +
+                "PROOF_F93:12. [DONE 2026-12-27, every copy.]",
+            NextStep: "(2), (3) and (5), which are vocabulary and want the delete-first treatment rather than " +
+                "reformulation. Warning from the 2026-08-01 session's " +
                 "eight rounds on a SIBLING document: five of the eight rounds' top finding was an error the previous " +
                 "repair had introduced, and the two worst were a universal quantifier copied from a source that meant " +
                 "a median, and a deletion that removed a counterexample. Fix small, re-measure each number, and put " +
@@ -3497,7 +3496,11 @@ public static class OpenArcsRegistry
                 "pair sums as the invariant, the F71-refined diagonal blocks as the object, the basis-relative " +
                 "fence beside it) and no shadow-of-Z4 wording; the copies still carrying the old wording are " +
                 "PROOF_F91, both reflections, the registry headings of F91, F92 and F93, and the claim strings of " +
-                "F92BondAntiPalindromicJSpectralInvariance and F93DetuningAntiPalindromicSpectralInvariance.",
+                "F92BondAntiPalindromicJSpectralInvariance and F93DetuningAntiPalindromicSpectralInvariance. " +
+                "UPDATE 2026-12-30: the two false 'unchanged' rows, repaired in F91's V4 table only, are out of F92's " +
+                "and F93's tables and of the registry's F91 entry too; the F91 claim and its crosswalk row give the " +
+                "pair sums as the reason and R90 as the map that fixes these profiles. The words 'orbit' and " +
+                "'shadow' still stand (items 2 and 5).",
             Status: OpenArcStatus.Open),
 
         new OpenArc(

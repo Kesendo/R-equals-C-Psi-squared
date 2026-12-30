@@ -18,7 +18,7 @@ The answer is yes, exactly. For every bond pair (b, N−2−b) under the F71 cha
 
 The structural reading is that Q_peak inherits the chain's mirror symmetry directly. The specific numbers may not be closed-form (F86b obstruction), but the pairing structure across the chain mirror is exact and survives at all (N, c) anchors. The bond-pair Q_peak identity is a clean Tier 1 derived statement and a structural invariant of the F86 picture.
 
-F86c later spawned a family of parameter-side generalizations on the F71 lineage: F91 (spectral invariance under non-palindromic γ on the diagonal block), F92 (the same for bond couplings J), F93 (the same for detuning fields h). All three say "F71 keeps the spectrum invariant when the perturbation is anti-palindromic", which extends F86c's per-bond observable invariance to the eigenvalue level. F100 and F101 then closed the deviation side: when the perturbation is anti-palindromic, the spectrum is invariant (F92/F91), and the bond-mirror observable deviation is exactly odd in the anti-palindromic part (F100/F101). F86c is the seed that started that whole family.
+F86c later spawned a family of parameter-side generalizations on the F71 lineage: F91 (spectral invariance under non-palindromic γ on the diagonal block), F92 (the same for bond couplings J), F93 (the same for detuning fields h). All three say that an anti-palindromic perturbation leaves the two diagonal mirror blocks of L as they are, eigenvalues included; L's own eigenvalues do move. F100 and F101 then closed the deviation side: the bond-mirror observable deviation is exactly odd in the anti-palindromic part. F86c is the seed that started that whole family.
 
 ---
 
