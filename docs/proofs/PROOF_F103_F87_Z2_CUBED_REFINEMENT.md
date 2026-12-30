@@ -680,10 +680,14 @@ and (for hard pairs) is odd. Two bounds cage the minimal odd cycle:
   two values each ≤ k − 1 with an odd sum cannot both be k − 1 (that sum is even), so the largest they
   reach is (k − 1) + (k − 2) = 2k − 3. So the s = 1 relation, hence the minimal odd cycle, is ≤ 2k − 3.
 
-Both bounds are achieved. The window leg is tight below saturation; the body leg is achieved by the
-explicit family p₁ = x + x^{k−1}, p₂ = 1 + x^{k−1} (the terms I·X·I…I·Y and X·I…I·Y), where g = 1 + x
-and the quotients are x·(1 + x + … + x^{k−3}) and 1 + x + … + x^{k−2}, of popcount k − 2 and k − 1,
-summing to 2k − 3. Putting the legs together,
+Both bounds are achieved, at every k ≥ 3 and W ≥ 2. Take p₁ = x + x^{k−1}, p₂ = 1 + x^{k−1} (the terms
+I·X·I…I·Y and X·I…I·Y). There g = 1 + x, and the quotients are a = x + x² + … + x^{k−2} and
+b = 1 + x + … + x^{k−2}, of popcount k − 2 and k − 1. An odd relation is the pair (b·s, a·s) for an s with
+an odd number of terms. Fold the exponents modulo k − 2: a becomes the sum of all k − 2 residues, and
+multiplied by s it stays that sum, so a·s has a term in every residue class, at least k − 2 of them.
+Folded modulo k − 1, b·s has at least k − 1. So no odd relation of this pair is shorter than 2k − 3, on any
+chain, and s = 1 reaches it from W = k − 1 on. For W < k − 1 the same pair of word length W + 1, padded
+with identities to k letters, gives 2W − 1. Putting the legs together,
 
   **max minimal-odd-cycle over hard pairs = min(2W − 1, 2k − 3),  W = N − k + 1,**
 
@@ -698,10 +702,10 @@ note here read the obstruction as a uniform triangle through k = 8; that was the
 **Verification.** The whole law is checked bit-exact in C# by `WindowedObstructionScan` and its tests
 (pure GF(2) bit arithmetic, no Liouvillian): the size law max = min(2W − 1, 2k − 3) across a (k, N) grid
 through k = 6; the valuation criterion hard ⟺ v(p₁) ≠ v(p₂) cross-checked against the actual
-minimal-odd-cycle search on every saturated pair through k = 6; and the extremal family achieving 2k − 3
-through k = 20, far past the exponential cycle-search range. The gcd-formula popcount(p₁/g) +
-popcount(p₂/g) is an upper bound on the minimal cycle, exact for most pairs but loose for a few at
-k ≥ 6 where a shorter relation exists via cancellation at s ≠ 1; the max bound 2k − 3 holds regardless,
+minimal-odd-cycle search on every saturated pair through k = 6; and the s = 1 size of the extremal family
+through k = 20. The gcd-formula popcount(p₁/g) +
+popcount(p₂/g) is an upper bound on the minimal cycle, exact on every hard pair up to k = 5; from
+k = 6 on cancellation at some s ≠ 1 gives part of the pairs a shorter relation. The max bound 2k − 3 holds regardless,
 since it caps the gcd-formula itself. The Python scout
 [`f87_obstruction_derivation.py`](../../simulations/f87_obstruction_derivation.py) grounded the
 dictionary; [`f87_oddcycle_kscaling.py`](../../simulations/f87_oddcycle_kscaling.py) is the earlier
@@ -795,8 +799,9 @@ the more the two masks share beyond (1 + x), the lower the cap, by 2 per shared 
 §7.7 cap 2k − 3 is the d = 0 (coprime-apart-from-(1 + x)) face. The derivation is the §7.7 degree bound
 with the fuller gcd: deg(p_i/g) ≤ (k − 1) − deg(g) = (k − 1) − (m + d) ≤ k − 2 − d (since m ≥ 1), so
 popcount(p_i/g) ≤ k − 1 − d, and an odd sum of two such maxes at (k − 1 − d) + (k − 2 − d) = 2k − 3 − 2d.
-Verified: the actual minimal obstruction realises this cap at k = 4, 5, 6, and the gcd-formula cap holds
-through k = 10 across all layers d = 0 … k − 3.
+It is reached in every layer: the pair of §7.7 with words of k − d letters, shifted by x^d, has g_rest = x^d.
+The scan finds the same: the minimal obstruction meets the cap at k = 4, 5, 6, and the gcd-formula through
+k = 10 across all layers d = 0 … k − 3.
 
 So the valuation picture is two-layered: the (1 + x) valuation difference decides IF a pair is hard (on
 chains of N ≥ 2k − 2 sites), and

@@ -11,7 +11,9 @@ body bound:
 Derivation: the gcd-formula size is popcount(p1/g) + popcount(p2/g); deg(p_i/g) <= (k-1) - deg(g),
 deg(g) = m + d >= 1 + d, so popcount(p_i/g) <= k - 1 - d, and an odd sum of two such maxes at 2k-3-2d.
 The §7.7 bound 2k-3 is the d=0 (coprime-apart-from-1+x) face. This script checks (1) the ACTUAL minimal
-odd obstruction realises the layered cap, k=4,5,6, and (2) the gcd-formula cap = 2k-3-2d, k=4..10.
+odd obstruction realises the layered cap, k=4,5,6, (2) the gcd-formula cap = 2k-3-2d, k=4..10, and (3) that
+one pair reaches min(2W-1, 2k-3-2d) at every k, W and d: the folding that proves it (F103 §7.7) and the minimum
+over every multiple that fits the chain.
 """
 from __future__ import annotations
 
@@ -63,6 +65,32 @@ def min_odd_dependence(masks):
             if x == 0: return size
     return 0
 
+def gf2_mul(a, b):
+    r = 0
+    while b:
+        if b & 1: r ^= a
+        a <<= 1; b >>= 1
+    return r
+
+def fold(p, n):
+    """p modulo x^n + 1: the exponents read modulo n."""
+    r = 0
+    for i in range(p.bit_length()):
+        if p >> i & 1: r ^= 1 << (i % n)
+    return r
+
+def reaching_pair(k, W, d):
+    """x + x^(l-1) and 1 + x^(l-1) with words of l letters, shifted by x^d; l = k - d, or W + 1 where the windows bind."""
+    l = min(k - d, W + 1)
+    return ((1 << 1) | (1 << (l - 1))) << d, (1 | (1 << (l - 1))) << d
+
+def min_odd_multiple(p1, p2, W):
+    """The smallest odd relation of the pair on W windows, over every multiple s of (p2/g, p1/g) that fits."""
+    g = gf2_gcd(p1, p2)
+    a, b = gf2_divmod(p1, g)[0], gf2_divmod(p2, g)[0]
+    sizes = [popcount(gf2_mul(a, s)) + popcount(gf2_mul(b, s)) for s in range(1, 1 << max(W - max(deg(a), deg(b)), 0))]
+    return min((n for n in sizes if n % 2), default=0)
+
 
 def main():
     print("=" * 84)
@@ -102,9 +130,25 @@ def main():
         caps = ", ".join(f"d={d}:{cap[d]}" for d in sorted(cap))
         print(f"    k={k:>2}: 2k-3={2*k-3:>2}  layered caps [{caps}]  {'OK' if allhit else 'MISMATCH'}")
 
+    print("\n  (3) the cap is reached at every k, W and d:")
+    for l in range(3, 41):
+        a, b = (1 << (l - 1)) - 2, (1 << (l - 1)) - 1                # x + ... + x^(l-2) and 1 + ... + x^(l-2)
+        for q, n in ((a, l - 2), (b, l - 1)):                       # every residue once, and a shift only permutes them
+            ok = ok and fold(q, n) == (1 << n) - 1 == fold(q << 1, n)
+    grid = [(k, W, d) for k in range(3, 10) for d in range(k - 2) for W in range(2, k + 3)]
+    miss = []
+    for k, W, d in grid:
+        p1, p2 = reaching_pair(k, W, d)
+        if g_rest_degree(p1, p2) != d or min_odd_multiple(p1, p2, W) != min(2 * W - 1, 2 * k - 3 - 2 * d):
+            miss.append((k, W, d))
+    ok = ok and not miss
+    print(f"    folding: words of 3 to 40 letters; minimum over all multiples: {len(grid)} cases, k = 3..9, "
+          f"{len(miss)} off")
+
     print(f"\n  ALL second-layer checks: {'OK' if ok else 'SOME MISMATCH'}")
     print("  reading: (1+x) decides hard/soft; the shared non-(1+x) factor degree d shrinks the")
     print("  obstruction by 2 per degree. The size law is layered: max = min(2W-1, 2k-3-2d).")
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

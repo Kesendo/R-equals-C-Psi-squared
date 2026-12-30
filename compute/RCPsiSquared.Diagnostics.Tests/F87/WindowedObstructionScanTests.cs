@@ -191,9 +191,10 @@ public class WindowedObstructionScanTests
 
     /// <summary>The extremal family saturating the body bound: masks p1 = x + x^{k-1} and
     /// p2 = 1 + x^{k-1} (the terms I·X·I…I·Y and X·I…I·Y) have gcd (1+x) and quotients of popcount
-    /// k-2 and k-1, so the gcd-formula size is (k-2)+(k-1) = 2k-3. Pure valuation/gcd arithmetic, so
-    /// this scales far past the exponential cycle-search range, confirming the bound is achieved for
-    /// every k. (Their (1+x)-valuations differ, so the pair is hard from its window floor on, here N = 2k − 2.)</summary>
+    /// k-2 and k-1, so the gcd-formula size is (k-2)+(k-1) = 2k-3. No odd multiple of the quotients is
+    /// lighter (PROOF_F103 §7.7): with the exponents read modulo k-2 the first holds every residue once and a
+    /// shift by x only permutes them, so an odd multiple keeps them all; the second does it modulo k-1.
+    /// (Their (1+x)-valuations differ, so the pair is hard from its window floor on, here N = 2k − 2.)</summary>
     [Theory]
     [InlineData(3)] [InlineData(4)] [InlineData(5)] [InlineData(6)] [InlineData(7)]
     [InlineData(8)] [InlineData(10)] [InlineData(12)] [InlineData(16)] [InlineData(20)]
@@ -204,6 +205,21 @@ public class WindowedObstructionScanTests
         Assert.Equal(2 * k - 3, WindowedObstructionScan.GcdFormulaSize(p1, p2));
         Assert.NotEqual(WindowedObstructionScan.ValuationAtOnePlusX(p1),
                         WindowedObstructionScan.ValuationAtOnePlusX(p2));
+
+        ulong g = WindowedObstructionScan.PolyGcd(p1, p2);
+        foreach (var (quotient, n) in new[] { (WindowedObstructionScan.PolyDivQuotient(p1, g), k - 2),
+                                              (WindowedObstructionScan.PolyDivQuotient(p2, g), k - 1) })
+        {
+            Assert.Equal((1UL << n) - 1, Fold(quotient, n));
+            Assert.Equal((1UL << n) - 1, Fold(quotient << 1, n));
+        }
+
+        static ulong Fold(ulong p, int n)   // p modulo x^n + 1
+        {
+            ulong r = 0;
+            for (int i = 0; i < 64; i++) if ((p >> i & 1) != 0) r ^= 1UL << (i % n);
+            return r;
+        }
     }
 
     /// <summary>Dumps the obstruction-size distribution over a (k, N) grid (run with a detailed
