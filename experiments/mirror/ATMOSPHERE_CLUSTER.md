@@ -5,7 +5,7 @@
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [The Atmosphere and the Cancelled Formulas](../../docs/THE_ATMOSPHERE_AND_THE_CANCELLED_FORMULAS.md), [On the Admixture as Lebensader](../../reflections/ON_THE_ADMIXTURE_AS_LEBENSADER.md), F1 palindrome (master identity), F71 mirror-symmetry under non-uniform J, [the F80 Bloch sign-walk proof](../../docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md)
 
-**Verification:** the seventeen scripts in [`simulations/atmosphere_*.py`](../../simulations/), plus the investigation notes [`simulations/atmosphere_cluster_notes.md`](../../simulations/atmosphere_cluster_notes.md). Headline scripts: `atmosphere_cluster_fine.py` (dip location), `atmosphere_cluster_modes.py` (Pauli sector ID), `atmosphere_cluster_ep.py` (EP refutation), `atmosphere_cluster_continuity.py` (intrinsic-at-uniform tracking), `atmosphere_cluster_modes_at_uniform.py` (Pauli sector at ε=0), `atmosphere_cluster_quantum_numbers_v2.py` (Set-A joint diagonalization), `atmosphere_cluster_300block.py` (sector-restricted block analysis), `atmosphere_cluster_freefermion_check.py` (null result on free-fermion hypothesis).
+**Verification:** the eighteen scripts [`simulations/mirror/atmosphere_*.py`](../../simulations/mirror/), plus the investigation notes [`simulations/atmosphere_cluster_notes.md`](../../simulations/atmosphere_cluster_notes.md). Headline scripts: `atmosphere_cluster_fine.py` (dip location), `atmosphere_cluster_modes.py` (Pauli sector ID), `atmosphere_cluster_ep.py` (eigenvector rank at N=6), `atmosphere_cluster_ep_by_blocks.py` (how each pair meets, N=5 and N=6), `atmosphere_cluster_continuity.py` (intrinsic-at-uniform tracking), `atmosphere_cluster_modes_at_uniform.py` (Pauli sector at ε=0), `atmosphere_cluster_quantum_numbers_v2.py` (Set-A joint diagonalization), `atmosphere_cluster_300block.py` (sector-restricted block analysis), `atmosphere_cluster_freefermion_check.py` (null result on free-fermion hypothesis).
 
 ---
 
@@ -100,10 +100,10 @@ The unifying reading: the F1 master identity Π·L·Π⁻¹ + L + 2σ·I = 0 glo
 
 ## What this experiment is NOT
 
-- **Not an exceptional point.** Geometric rank of the cluster subspace is 32 at every ε in the scan; conjugate pairs meet on the real axis as a symmetry-protected coalescence, not via eigenvector parallelism. Verified: cond(V) stays bounded ≤ 5×10⁴, smallest singular value of cluster-V matrix > 0.13 throughout. `atmosphere_cluster_ep.py`.
+- **No exceptional point at N=6, but twelve at N=5.** At both N the two levels of a pair meet on the real axis. At N=6 they lie in opposite halves of the spatial mirror (the table under Finding 2: R = −1 at +Im, R = +1 at −Im), so at ε\* = −0.834543 they pass through each other and keep two eigenvectors. At N=5 they lie in the same half, and at ε\* = −0.335288 each of the twelve pairs, one in each of twelve (Sz_L, Sz_R) blocks, meets in a second-order exceptional point: a double level with one eigenvector. The parity of N decides. The sign (−1)^(sum of the occupied sites) with complex conjugation maps L to itself and takes every level to its conjugate; it keeps the two mirror halves at odd N and exchanges them at even N on the blocks of odd bit_a parity, where the N=6 cluster lives. `atmosphere_cluster_ep_by_blocks.py`.
 - **Not a γ-creation effect.** The cluster exists at uniform γ (Finding 1). Atmospheric γ sweeps but does not create.
 - **Not a free-fermion accidental degeneracy.** The 3-fermion sector at N=6 has six 2-fold accidentally degenerate energy levels (E = ±0.0334, ±0.0935, ±0.1351); the 4-fermion sector has one triply-degenerate level at E=0. Neither matches the cluster's |Im|=0.02338 by direct bra-ket energy difference (3F-4F differences nearest to 0.0234 are 0.015 and 0.033, gap 0.008 each). The cluster is D-mixed, not a pure free-fermion bra-ket product. `atmosphere_cluster_freefermion_check.py`.
-- **Not an even/odd N parity effect.** Cluster exists at both N=5 (24 modes) and N=6 (32 modes); densities differ but the F1-mirror-pair + Pauli-sector structure is identical at both N. Tom's initial parity hypothesis (N=3 is "framework's special minimal case", N=5 is "first normal odd N") was tested and falsified by N=6 matching N=5 in structure rather than N=4 (N=4 shows flat n_osc, no cluster crossings). `atmosphere_evenodd.py`.
+- **Not an even/odd effect in its existence.** The cluster exists at both N=5 (24 modes) and N=6 (32 modes) with the same F1-mirror-pair structure; at N=4 n_osc is flat (`atmosphere_evenodd.py`). What the parity of N does decide is how its pairs meet (first item).
 - **Not a re-reading of the slow-mode admixture.** Different Pauli sector, different |Im|, different protection mechanism (Finding 2 algebra vs central-popcount + magnon-admixture). The two are sibling families in the F1-pair-family population, not the same object.
 
 ## Open questions
@@ -114,7 +114,7 @@ The unifying reading: the F1 master identity Π·L·Π⁻¹ + L + 2σ·I = 0 glo
 ## Cross-references
 
 - Cluster headline doc (investigation notes): [`simulations/atmosphere_cluster_notes.md`](../../simulations/atmosphere_cluster_notes.md)
-- Scripts (17 files, all `atmosphere_*` prefix): see Verification block above
+- Scripts (18 files, all `atmosphere_*` prefix): see Verification block above
 - Lebensader through-line: [On the Admixture as Lebensader](../../reflections/ON_THE_ADMIXTURE_AS_LEBENSADER.md), [`framework/lebensader.py`](../../simulations/framework/lebensader.py), F78/F79/F80 in [Analytical Formulas](../../docs/ANALYTICAL_FORMULAS.md)
 - Master identity F1 / palindrome: [`compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs`](../../compute/RCPsiSquared.Core/F1/F1PalindromeIdentity.cs)
 - F71 mirror under non-uniform J: typed as F100 (memory `project_f71_nonuniform_j`)

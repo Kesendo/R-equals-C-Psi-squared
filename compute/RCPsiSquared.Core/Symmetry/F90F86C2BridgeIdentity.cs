@@ -7,16 +7,16 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <code>
 ///   For all N ≥ 3 and bond b ∈ {0, ..., N−2}:
-///   K_b^{F86 c=2}(Q, t) = K_b^{F89 path-(N−1) (SE,DE)}(Q', t)   modulo Q' = Q/2
+///   K_b^{F86 c=2}(Q, t) = ½ · K_b^{F89 path-(N−1) (SE,DE)}(Q/2, t)
 /// </code>
 ///
-/// <para>F86 c=2 N qubit K_b(Q, t) on the (n=1, n+1=2) coherence block IS the per-bond
-/// Hellmann-Feynman derivative of F89 path-(N−1) (SE, DE) sub-block dynamics applied at
-/// bond b. Algebraically identical: both build the same Liouvillian L = D + Σ_b J_b·M_h[b]
-/// on the same N·C(N,2)-dim coherence block (HD=1 overlap rate 2γ, HD=3 no-overlap rate 6γ);
-/// both use the same Hermitian Dicke probe ρ_0 = |S_1⟩⟨S_2| and same per-site spatial-sum
-/// kernel; F86's K_b uses ∂L/∂J_b linear response which is exactly the per-bond term of
-/// F89's M_h_per_bond[b]. The only difference is the overall Hamiltonian convention:</para>
+/// <para>K_b(Q, t) = 2·Re⟨ρ(t)|S|∂ρ/∂J_b⟩ on the (n=1, n+1=2) coherence block, each side with the
+/// derivative with respect to its own book's J_b. Both build the same Liouvillian
+/// L = D + Σ_b J_b·M_h[b] on the same N·C(N,2)-dim block (HD=1 overlap rate 2γ, HD=3 no-overlap
+/// rate 6γ), and both use the same Dicke probe and the same per-site spatial-sum kernel. The
+/// Hamiltonian convention differs, and with it J: the same operator stands at J_F89 = J_F86/2, and a
+/// derivative with respect to J_F86 is half of the one with respect to J_F89. The ½ scales the
+/// height of the curve; its peak position in Q, its half-width and their ratio do not see it.</para>
 ///
 /// <list type="bullet">
 ///   <item>F86: <c>H_b = (J/2)·(X_b X_{b+1} + Y_b Y_{b+1})</c> (factor 1/2 inline)</item>
@@ -40,16 +40,16 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Implications for F86 open work (per <c>docs/proofs/PROOF_F86_QPEAK.md</c>):</para>
 ///
 /// <list type="bullet">
-///   <item>Item 1' (HWHM_left/Q_peak per bond class, Tier 1 candidate; the (α,β) are
-///         fitted, not yet derived): the lift above the bare floor (0.7265 on the envelope) to
+///   <item>Item 1' (HWHM_left/Q_peak per bond class, Tier 2 empirical; the (α,β) are
+///         fitted, not derived): the lift above the bare floor (0.7265 on the envelope) to
 ///         the class values (Interior 0.7523..0.7602, Endpoint 0.7766..0.7815 at N = 5..8) is the intra-channel dispersion of the rank-1-bridge
 ///         + intra-dispersion model (two-dial scout, 2026-06-11); the earlier "H_B-mixed
 ///         octic residual of the inter coupling" lift suspicion is refuted (the inter-channel
 ///         tail only renormalizes Q_peak / g_eff). The cyclotomic Φ_{N_block+1} pattern of
 ///         F89's <c>F89UnifiedFaClosedFormClaim.PathPolynomial(k)</c> still gives the
 ///         N-scaling of the AT-locked / intra contribution.</item>
-///   <item>Item 4' (c≥3 extension): F89 path-k Formalismus generalises; chromaticity
-///         c bedeutet HD ∈ {1, 3, ..., 2c−1} channels statt nur {1, 3} bei c=2.</item>
+///   <item>Item 4' (a small model for c≥3): the F89 path-k formalism carries over; chromaticity
+///         c means channels HD ∈ {1, 3, ..., 2c−1} instead of only {1, 3} at c=2.</item>
 ///   <item>Direction (b'') (full block-L derivation, not 4-mode): numerical Tier-1
 ///         already achieved via F89 (all 22 bonds at N=5..8 agree to 10⁻¹⁰). Closed-form
 ///         analytical lift via F89 AT-locked structure is the next step.</item>
@@ -99,7 +99,7 @@ public sealed class F90F86C2BridgeIdentity : Claim
     public const int TotalBondComparisonsVerified = 22;
 
     public F90F86C2BridgeIdentity(F89TopologyOrbitClosure f89, F89PathKAtLockMechanismClaim atLock)
-        : base("F90 F86 c=2 ↔ F89 bridge identity: F86 c=2 N qubit K_b(Q, t) IS F89 path-(N−1) (SE,DE) per-bond Hellmann-Feynman, modulo the J convention J_F89 = J_F86/2. Operator-exact (‖L_F86(J) − L_F89(J/2)‖ = 0 at N=5..8); the per-bond envelope readouts agree with the F89 route on all 22 bonds of N=5..8 to 1e-10, plateau orbits included (N=7 b=1/b=4 at Q_peak 7.2554, N=8 b=1/b=5 at 8.2247, F86-J)",
+        : base("F90 F86 c=2 ↔ F89 bridge identity: F86 c=2 N qubit K_b(Q, t) is half of F89 path-(N−1)'s (SE,DE) per-bond derivative at Q/2, the two books' J being J_F89 = J_F86/2. Operator-exact (‖L_F86(J) − L_F89(J/2)‖ = 0 at N=5..8); the per-bond envelope readouts agree with the F89 route on all 22 bonds of N=5..8 to 1e-10, plateau orbits included (N=7 b=1/b=4 at Q_peak 7.2554, N=8 b=1/b=5 at 8.2247, F86-J)",
                Tier.Tier1Derived,
                "docs/proofs/PROOF_F90_F86C2_BRIDGE.md + " +
                "simulations/f89_to_f86_kbond_via_eigendecomp.py + " +
@@ -112,10 +112,10 @@ public sealed class F90F86C2BridgeIdentity : Claim
     }
 
     public override string DisplayName =>
-        "F90 F86 c=2 ↔ F89 bridge identity: K_b^{F86c2} = ∂_J F89 path-(N−1) (SE,DE), Q_F89 = Q_F86/2";
+        "F90 F86 c=2 ↔ F89 bridge identity: K_b^{F86c2} = ½·K_b of F89 path-(N−1) (SE,DE), Q_F89 = Q_F86/2";
 
     public override string Summary =>
-        $"F86 c=2 K_b(Q,t) IS F89 path-(N−1) (SE,DE) + per-bond Hellmann-Feynman; Q_F89 = Q_F86 / {JConventionFactor}; readouts agree to 1e-10 at {AgreeingBondCountVerified}/{TotalBondComparisonsVerified} bonds across N=5..8 ({Tier.Label()})";
+        $"F86 c=2 K_b(Q,t) is half of F89 path-(N−1)'s (SE,DE) per-bond derivative, each in its own J; Q_F89 = Q_F86 / {JConventionFactor}; readouts agree to 1e-10 at {AgreeingBondCountVerified}/{TotalBondComparisonsVerified} bonds across N=5..8 ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {

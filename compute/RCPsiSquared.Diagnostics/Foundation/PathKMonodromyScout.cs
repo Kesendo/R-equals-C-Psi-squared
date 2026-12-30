@@ -947,7 +947,7 @@ public static class PathKMonodromyScout
 
     /// <summary>The real-axis SEED CENSUS instrument: find real defective EPs of the (1,2) block by the
     /// PT-breaking COUNT CHANGE, not by a gap field. At odd N the reflection sectors are self-conjugate
-    /// (the dimension-mismatch mechanism, F89_PATH_K_DIABOLIC), so at real q the residual spectrum is
+    /// (the reflection keeps the sign Σ there, F89_PATH_K_DIABOLIC), so at real q the residual spectrum is
     /// real-or-conjugate-paired and a real defective EP is a PT-breaking point: two REAL eigenvalues merge
     /// and leave the axis as a conjugate pair, so the REAL-root count of the residual jumps by 2. Counting
     /// is global and therefore IMMUNE to the closest-pair masking that hides √-EPs from the gap-field scans
@@ -955,11 +955,12 @@ public static class PathKMonodromyScout
     /// q* = 1.5148, which this instrument must find — the validation gate). Sweep the real axis, bisect each
     /// count change to ~1e-7, then classify the locus AT-aware on the RAW (1,2) block via
     /// <see cref="SectorEpProbe.ProbeDefectiveAnywhere"/> (parity-blind confirmation; the parity label comes
-    /// from which residual's count jumped). TWO BLIND SPOTS, both harmless for the seed census: a diabolic
+    /// from which residual's count jumped). THREE BLIND SPOTS. Two are harmless for the seed census: a diabolic
     /// TANGENCY (a conjugate pair grazing the axis and leaving again, e.g. the N=9 onset at q ≈ 0.4755)
     /// changes the count only AT the point, not net across it, so it is invisible on a grid; and real-real
-    /// semisimple CROSSINGS leave the count unchanged. Both are diabolic (silent), not seeds. What the scan
-    /// DOES see is every net real↔complex transition, and at those the merge is the pseudo-Hermitian
+    /// semisimple CROSSINGS leave the count unchanged. Both are diabolic (silent), not seeds. The third is not: two opposite changes inside one
+    /// step cancel, and both are seeds (R-even, N=11, q = 1.414737 and 1.418050, at the census's step 0.01). What
+    /// the scan DOES see is every real↔complex transition that is net over a step, and at those the merge is the pseudo-Hermitian
     /// PT-breaking point, generically defective — exactly the seed species.</summary>
     public static List<PtBreakPoint> FindRealDefectiveByCountChange(int k, bool rOdd,
         double qLo, double qHi, double step, double imTol = 1e-6)

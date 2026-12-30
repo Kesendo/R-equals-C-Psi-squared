@@ -5,7 +5,7 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.F86.JordanWigner;
 
-/// <summary>F71-orbit-grouped EP-resonance Q-peak witness table for one c=2 block: bridges
+/// <summary>The peaks of ‖xB(Q)‖_F of one c=2 block, grouped by F71 orbit: bridges
 /// the JW track (T7 step B) to the F71 mirror-pair structure {b, N−2−b}.
 ///
 /// <para>The witness exposed here is that the per-bond L(Q) Q-peak scan from
@@ -34,15 +34,9 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 /// construction. Mirrors <see cref="PerF71OrbitKModeTable"/>'s Tier convention for the
 /// JW-track orbit-aggregation primitives.</para>
 ///
-/// <para>Why this matters: for the EP-resonance lens, the F71-orbit aggregation is the
-/// natural reduction of N−1 per-bond witnesses to ⌈(N−1)/2⌉ orbit-level witnesses
-/// (Endpoint + ⌊(N−1)/2⌋−1 Interior orbits + optional self-paired central orbit at even
-/// N). The Endpoint vs Interior split is the load-bearing structure for the
-/// BareDoubledPtfXPeak ≈ 2.197 floor and the per-bond `g_eff_probe(Endpoint) ≈
-/// g_eff_probe(Interior)/1.6` candidate from F86 Item 1' Direction (a') (Direction (a')
-/// itself was falsified 2026-05-06; the Endpoint vs Interior bond-class split survived
-/// the retirement and is the load-bearing structure for the F86b₂ sub-class HWHM_ratio
-/// predictor and the F90 bridge identity that closed the surviving Direction (b'')).</para>
+/// <para>The mirror reduces the N−1 rows per bond to ⌈(N−1)/2⌉ rows per orbit. The height differs
+/// between orbits; on the default grid the peak's position does not, all orbits peak beside the same
+/// exceptional point of the block (<see cref="C2BondLQPeakScan"/>).</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1' Direction (b'') (JW track) +
 /// <c>docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md</c> for the F71 mirror-pair algebra.</para>

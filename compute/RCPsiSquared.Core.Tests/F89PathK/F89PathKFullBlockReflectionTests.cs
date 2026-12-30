@@ -7,10 +7,10 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 
 /// <summary>The FULL (SE,DE) block (R-even AND R-odd, not just the symmetric sector the scout uses) and the
 /// site-reflection permutation R: i ↦ nBlock−1−i. This is the substrate for the odd-N real-q diabolic
-/// mechanism: R splits the block into an R-even and an R-odd sector, the reflection-fixed central site
-/// (only at odd nBlock) makes dim(even) − dim(odd) = (nBlock−1)/2 ≠ 0, and that dimension mismatch is what
-/// forces the realness antiunitarity to act within each sector at odd N (self-conjugate, real eigenvalues
-/// that can cross) instead of across the sectors at even N. Structural pins here; the EVD-based
+/// mechanism: R splits the block into an R-even and an R-odd sector whose dimensions differ at odd nBlock, by
+/// the (nBlock−1)/2 operators the reflection fixes; the realness antiunitarity acts within each sector at odd N,
+/// where R keeps the sign Σ (self-conjugate, real eigenvalues that can cross), and across the sectors at even N,
+/// where R turns it. Structural pins here; the EVD-based
 /// self/cross-conjugacy census and the diabolic reproduction live in the Diagnostics witness/tests.</summary>
 public class F89PathKFullBlockReflectionTests
 {

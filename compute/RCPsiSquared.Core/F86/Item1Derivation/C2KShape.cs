@@ -35,8 +35,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <c>e^(L·t)</c> and the parametric derivative <c>∂_J e^(L·t)</c> are given by closed-form
 /// matrix expressions in (R, Λ). The class-level Tier reflects the formula's soundness, not
 /// the upstream input quality. Even though the eigenvalues themselves are Tier 2 numerical
-/// (<see cref="C2EffectiveSpectrum"/>'s cubic-c_3 obstruction prevents a closed-form quartic
-/// factorisation), the K_b(Q, t) primitive encapsulates a Tier 1 derived calculation routed
+/// (<see cref="C2EffectiveSpectrum"/>: the quartic does not factor), the K_b(Q, t) primitive encapsulates a Tier 1 derived calculation routed
 /// through Tier 2 inputs.</para>
 ///
 /// <para><b>Output verification.</b> <see cref="PeakOverT"/> reproduces the existing

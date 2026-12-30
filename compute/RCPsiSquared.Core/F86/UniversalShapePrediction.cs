@@ -20,9 +20,9 @@ namespace RCPsiSquared.Core.F86;
 /// </list>
 ///
 /// <para>Methodological caveat (per the PTF retraction lesson): the ratio is a numerical
-/// witness, not a derived constant. Promotion to Tier 1 requires deriving f_class(x) from
-/// the 2-level EP analytics. Candidate closed forms (3/4, 2/√7, …) must come from the
-/// algebra, not from least-squares fits.</para>
+/// witness, not a derived constant. Promotion to Tier 1 requires deriving f_class(x) from the
+/// full block: the two-level model has one shape for both classes. Candidate closed forms (3/4,
+/// 2/√7, …) must come from the algebra, not from least-squares fits.</para>
 /// </summary>
 public sealed class UniversalShapePrediction : Claim
 {

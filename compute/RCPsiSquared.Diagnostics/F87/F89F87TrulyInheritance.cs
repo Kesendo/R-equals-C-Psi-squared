@@ -91,7 +91,7 @@ public sealed class F89F87TrulyInheritance : Claim
             yield return new InspectableNode("What gives the lock",
                 summary: "Absorption Theorem, every Hermitian H: Re(λ) = −2γ₀·⟨n_XY⟩; the hopping has eigenmodes that stay where one site differs ⇒ F_a modes have Re(λ_n) = −2γ₀");
             yield return new InspectableNode("AT-lock formula",
-                summary: "λ_n = −2γ₀ + i·y_n with y_n = 4·cos(πn/(N_block+1)); typed in F89PathKAtLockMechanismClaim");
+                summary: "λ_n = −2γ₀ + i·J·y_n with y_n = 4·cos(πn/(N_block+1)); typed in F89PathKAtLockMechanismClaim");
             yield return new InspectableNode("The class does not decide the lock",
                 summary: "N = 4 chain, modes at Re(λ) = −2γ₀: 32 for XX+YY (truly) and for XY+YX (soft, the same operator in a turned frame), 20 for XX+YY+ZZ (truly)");
         }

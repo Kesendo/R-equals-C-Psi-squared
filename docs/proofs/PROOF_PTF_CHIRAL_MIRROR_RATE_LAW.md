@@ -103,12 +103,13 @@ Derived 2026-06-10 as a site-wise trajectory identity, using the involution-plus
 ## §8 Reach (2026-06-10, same day): the law extends to F86's K_b
 
 Run against the F86 basin's own observable, the same T = Σ₁∘conj algebra on a coherence block
-gives an exact mode mirror on the K_b susceptibility, at the same bond:
-K_b(b; mode k) = K_b(b; mode N+1−k), pointwise in Q and t, verified at 10⁻¹⁴ for N = 5, 6, 7
+gives an exact mode mirror on the K_b susceptibility, at the same bond: a start |ψ_k⟩⟨Ψ_{k₁,k₂}|/2
+on the (1, 2) block and the one with every mode number k replaced by N+1−k have the same K_b,
+pointwise in Q and t, verified at 10⁻¹⁴ for N = 5, 6, 7
 ([`simulations/f86_kb_chiral_mirror.py`](../../simulations/f86_kb_chiral_mirror.py)). It is
 independent of the F71/F86c spatial bond mirror (a J-defect background separates them) and
 breaks under a site-local Z field, the same scope boundary as §5. A structural bonus from the
 same run: on a c = 1 block K_b vanishes identically for any initial data (the generator is
 e^{−2γt} × unitary there), the structural reason the F86 resonance needs c ≥ 2. Banked in
-[F86b obstruction](PROOF_F86B_OBSTRUCTION.md) ("one more surviving symmetry"): g_eff's
-irreducible content lives in the half-band of {k, N+1−k} orbits.
+[F86b obstruction](PROOF_F86B_OBSTRUCTION.md) ("one more surviving symmetry"): the K_b
+resolved by modes has to be known on one start of each mirror pair only.

@@ -18,31 +18,30 @@ public sealed record ReflectionSectorReading(
 
 /// <summary>One N's reading of the REAL R-even residual population over the physical real-q window: the residual
 /// degree F_d, how many of the AT-stripped residual strands are real at a generic q and at most over the window,
-/// and the closest two real strands ever get (the real-real approach). The within-odd grounding: even N carries
-/// NO real residual strands at all (MaxRealCount = 0, the realness is entirely cross-sector), so it cannot host
-/// a real-q diabolic in R-even; odd N does (population growing with N), and the real-q diabolics live among these
-/// real coalescences. A small GlobalApproach (≈ 0) flags a real-real CROSSING (the geometry where two real
-/// strands meet, e.g. N=7); odd N can also host a real-q diabolic as a conjugate pair tangent to the axis (e.g.
+/// and the smallest distance of two real strands on the grid (the real-real approach). The within-odd grounding: N = 6
+/// and 8 carry NO real residual strands at all (MaxRealCount = 0, the realness is entirely cross-sector), so no two
+/// real levels of R-even meet there; odd N does (population growing with N), and there two real strands can cross. A small GlobalApproach (≈ 0) flags a real-real CROSSING (e.g. N=7); at a defective point two real strands meet as
+/// well and leave the axis, their distance falling only as √|q−q*|, which the grid does not reach; odd N can also host a real-q diabolic as a conjugate pair tangent to the axis (e.g.
 /// N=9), which leaves GlobalApproach bounded — so GlobalApproach detects one geometry, not the diabolic count.</summary>
 public sealed record RealResidualReading(
     int N, int ResidualDegree, int RealCountGenericQ, int MaxRealCount, double GlobalApproach);
 
-/// <summary>The from-below grounding of the odd-N real-q diabolic onset: the dimension-mismatch / sector-swap.
+/// <summary>The from-below grounding of the odd-N real-q diabolic onset: the sector-swap.
 ///
 /// <para>The site reflection R: i ↦ nBlock−1−i commutes with the full (SE,DE) block
 /// (<see cref="F89PathKSeDeBlock.BuildFullBlock"/> + <see cref="F89PathKSeDeBlock.ReflectionPermutation"/>)
 /// and splits it into an R-even and an R-odd sector. This witness builds the block at inspect time, splits
 /// it, eigendecomposes each sector, and measures whether the realness antiunitarity (the chiral Σ L Σ = L†,
 /// which forces the spectrum real-or-conjugate-paired) acts WITHIN each sector (each self-conjugate) or
-/// ACROSS them (the two sectors conjugate partners):</para>
+/// ACROSS them (the two sectors conjugate partners). R sends site i to nBlock−1−i, so on this block it
+/// multiplies the sign of Σ by (−1)^(nBlock−1): it commutes with Σ at odd nBlock and anticommutes at even:</para>
 ///
 /// <para>At EVEN nBlock the two sectors have equal dimension and σ(R-even) = conj(σ(R-odd)) exactly
 /// (cross-conjugacy defect ~10⁻¹³, each sector's self-conjugacy defect O(20)): the realness lives across
-/// the sectors, so a real-axis collision inside R-even (where the diabolic scout works) is the generic
-/// pseudo-Hermitian DEFECTIVE EP. At ODD nBlock the reflection-fixed central site makes
-/// dim(R-even) − dim(R-odd) = (nBlock−1)/2 ≠ 0; the dimension mismatch forbids the cross-pairing, forcing
-/// the antiunitarity to act within each sector (each self-conjugate, defect ~10⁻¹⁴), so R-even carries
+/// the sectors, and neither has to hold a real eigenvalue. At ODD nBlock
+/// the antiunitarity acts within each sector (each self-conjugate, defect ~10⁻¹⁴), so R-even carries
 /// genuine real eigenvalues, two of which can cross at real q as a SEMISIMPLE (diabolic) coalescence.
+/// The sectors differ in dimension there by (nBlock−1)/2, through the reflection-fixed central site.
 /// The witness also reproduces the C# scout's N=7 (λ=−4.942) and N=9 (λ=−5.424) diabolics in the R-even
 /// sector, from the full block.</para>
 ///
@@ -107,12 +106,12 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
     /// <summary>The within-odd grounding: scan the physical real-q window and measure the REAL R-even residual
     /// population. The parity mechanism makes R-even self-conjugate (so it carries real eigenvalues) only at ODD
     /// N; at even N R-even is conjugate-paired with R-odd, so the AT-stripped residual carries NO real eigenvalues
-    /// anywhere (MaxRealCount = 0) and cannot host a real-q diabolic. Odd N carries a real residual population
-    /// that grows with N, and the scout's real-q diabolics are real-λ coalescences among these. Also reports the
-    /// closest two real strands ever get (GlobalApproach): ≈ 0 flags a real-real CROSSING (e.g. N=7 at q≈2.628);
+    /// anywhere in the window (MaxRealCount = 0 at N = 6 and 8), so no two real levels meet there. Odd N carries a real residual population
+    /// that grows with N, and two of these can cross. Also reports the smallest distance of two real strands on
+    /// the grid (GlobalApproach): ≈ 0 flags a real-real CROSSING (e.g. N=7 at q≈2.628);
     /// bounded away does NOT mean no diabolic, since an odd-N real-q diabolic can also be a conjugate pair tangent
-    /// to the axis (e.g. N=9 at q≈0.4755, where the pair's Im → 0 only at q*) — that geometry is the scout's to
-    /// count, not this population reading's.</summary>
+    /// to the axis (e.g. N=9 at q≈0.4755, where the pair's Im → 0 only at q*), and it does not mean that no two
+    /// real strands meet: at N=5 two do, at q = 0.6209 and 1.0776, and leave the axis (defective points).</summary>
     public RealResidualReading ReadRealResidual(int nBlock)
     {
         int k = nBlock - 1;
@@ -194,7 +193,7 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
     }
 
     public string DisplayName =>
-        "DiabolicReflectionParityWitness (the odd-N real-q diabolic onset, grounded: dimension-mismatch / sector-swap)";
+        "DiabolicReflectionParityWitness (the odd-N real-q diabolic onset, grounded: the sector-swap)";
 
     public string Summary
     {
@@ -206,8 +205,8 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
                    $"both sectors SELF-conjugate (defect {odd.SelfConjEven.ToString("E1", Inv)}/{odd.SelfConjOdd.ToString("E1", Inv)}) " +
                    $"⟹ R-even carries real eigenvalues that cross = the real-q diabolic. " +
                    $"even N (e.g. N={even.N}): balanced, σ_even = conj σ_odd (cross-conj {even.CrossConj.ToString("E1", Inv)}), " +
-                   $"neither sector self-conjugate (defect {even.SelfConjEven.ToString("E1", Inv)}) ⟹ real collisions DEFECTIVE. " +
-                   "The dimension-mismatch / sector-swap grounding of the odd-N ≥ 7 onset.";
+                   $"neither sector self-conjugate (defect {even.SelfConjEven.ToString("E1", Inv)}) ⟹ neither has to hold a real eigenvalue. " +
+                   "The sector-swap grounding of the odd-N ≥ 7 onset.";
         }
     }
 
@@ -224,7 +223,7 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
                       $"both sectors SELF-conjugate (defect {r.SelfConjEven.ToString("E2", Inv)} / {r.SelfConjOdd.ToString("E2", Inv)}); " +
                       "cross-pairing impossible (dims differ). R-even carries real eigenvalues ⟹ a real-q semisimple (diabolic) crossing is possible."
                     : $"dim(even) = dim(odd) = {r.EvenDim}; σ_even = conj σ_odd (cross-conj {r.CrossConj.ToString("E2", Inv)}); " +
-                      $"neither sector self-conjugate (defect {r.SelfConjEven.ToString("E2", Inv)}). A real-axis collision in R-even is the generic pseudo-Hermitian DEFECTIVE EP.";
+                      $"neither sector self-conjugate (defect {r.SelfConjEven.ToString("E2", Inv)}). The realness lives across the sectors.";
                 yield return new InspectableNode(
                     displayName: $"N={n} ({(oddN ? "odd" : "even")}), q={GenericQ.ToString("0.##", Inv)}, full dim {r.FullDim}",
                     summary: verdict,
@@ -249,12 +248,12 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
                 bool oddN = n % 2 == 1;
                 string verdict = rr.MaxRealCount == 0
                     ? $"R-even residual (degree F_{rr.ResidualDegree}) carries NO real eigenvalues anywhere in q∈[{QLo.ToString("0.#", Inv)},{QHi.ToString("0.#", Inv)}] " +
-                      "(even N: the realness lives across the sectors) ⟹ no real strands ⟹ cannot host a real-q diabolic in R-even."
+                      "(even N: the realness lives across the sectors) ⟹ no two real levels meet there."
                     : $"R-even residual (degree F_{rr.ResidualDegree}) carries real eigenvalues (up to {rr.MaxRealCount} over the window, " +
-                      $"{rr.RealCountGenericQ} at q={GenericQ.ToString("0.#", Inv)}); the scout's real-q diabolics are real-λ coalescences among these. " +
+                      $"{rr.RealCountGenericQ} at q={GenericQ.ToString("0.#", Inv)}); two of these can cross at real q. " +
                       (rr.GlobalApproach < 1e-3
                           ? $"Two real strands CROSS in the window (closest approach {rr.GlobalApproach.ToString("E1", Inv)}, a geometry-A real-real crossing)."
-                          : $"The closest two real strands approach to {rr.GlobalApproach.ToString("0.###", Inv)} (no real-real crossing here; an odd-N real-q diabolic can still be a conjugate-pair tangency).");
+                          : $"The smallest distance of two real strands on the grid is {rr.GlobalApproach.ToString("0.###", Inv)} (no real-real crossing seen; two strands that meet and leave the axis do not show on a grid, and a real-q diabolic can still be a conjugate-pair tangency).");
                 yield return new InspectableNode(
                     displayName: $"within-odd grounding: N={n} ({(oddN ? "odd" : "even")}) real R-even residual population",
                     summary: verdict,

@@ -25,9 +25,9 @@ namespace RCPsiSquared.Core.F71;
 ///         Taylor series of D in γ_anti has odd powers only, so the breakdown is graceful
 ///         (leading-order linear in the per-site asymmetry), never a hard jump.</item>
 ///   <item>The leading coefficient κ_γ generically DEPENDS on γ_sym (Tier 2 empirical):
-///         the parity argument fixes the oddness, not the coefficient. κ_γ admits no
-///         closed form: it is ∂c₁/∂γ and c₁ is itself a non-closed numerical fit. See the
-///         κ-obstruction section of <c>docs/proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md</c>.</item>
+///         the parity argument fixes the oddness, not the coefficient. No closed form for
+///         κ_γ is held: it is ∂c₁/∂γ, and c₁ is read by a numerical fit. See the
+///         κ section of <c>docs/proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md</c>.</item>
 /// </list>
 ///
 /// <para>Mechanism (cf. <c>docs/proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md</c>): the F71
@@ -112,7 +112,7 @@ public sealed class C1MirrorGammaParity : Claim
             yield return new InspectableNode("graceful breakdown",
                 summary: "Taylor of D in γ_anti has odd powers only → leading-order linear in the per-site asymmetry; no hard violation");
             yield return new InspectableNode("γ_sym-dependence (Tier 2 empirical)",
-                summary: "the leading coefficient κ_γ depends on γ_sym; parity fixes the oddness, not κ_γ; κ_γ has no closed form (∂c₁/∂γ, c₁ itself a non-closed numerical fit; see PROOF_F101)");
+                summary: "the leading coefficient κ_γ depends on γ_sym; parity fixes the oddness, not κ_γ; no closed form for κ_γ is held (∂c₁/∂γ, and c₁ is read by a fit; see PROOF_F101)");
             yield return new InspectableNode("scope: c₁ only",
                 summary: "covers c₁ (closure-breaking coefficient); F86c Q_peak is not covered (its Q-axis needs a scalar γ₀); the γ_avg-anchored Q_peak route is a separable extension");
             yield return new InspectableNode("twin of F91",

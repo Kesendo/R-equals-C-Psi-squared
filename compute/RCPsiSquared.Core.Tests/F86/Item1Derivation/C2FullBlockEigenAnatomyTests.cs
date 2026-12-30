@@ -1,7 +1,9 @@
+using System.Numerics;
 using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.F86.Item1Derivation;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Probes;
 using Xunit.Abstractions;
 
 namespace RCPsiSquared.Core.Tests.F86.Item1Derivation;
@@ -77,19 +79,42 @@ public class C2FullBlockEigenAnatomyTests
         _out.WriteLine("structural reduction (XY-mode decomposition, JW free-fermion picture) needed.");
     }
 
+    // At the exceptional point of the two-level model the block has no level at −4γ₀: what carries
+    // the weight stands beside the two rates −2γ₀ and −6γ₀.
     [Theory]
     [InlineData(5)]
+    [InlineData(6)]
     [InlineData(7)]
-    public void TopMode_HasNegativeRealPart_AtQEp(int N)
+    [InlineData(8)]
+    public void AtTheModelsExceptionalPoint_NoLevelIsNearMinus4_AndTheWeightyModesAreNearTheTwoRates(int N)
     {
-        // At Q = Q_EP the slowest-pair eigenvalue Re ≈ −4γ₀ (PROOF_F86A_EP_MECHANISM Statement 1).
-        // The top-weight eigenmode at this Q should sit in the slow-decay regime
-        // (Re(λ) close to or above −10γ₀).
         var anatomy = C2FullBlockEigenAnatomy.Build(C2Block(N));
-        var top = anatomy.EigenSpectrum[0];
-        Assert.True(top.EigenvalueReal < 0, $"N={N}: top eigenmode must have Re(λ) < 0 (decay)");
-        Assert.True(top.EigenvalueReal > -10.0 * anatomy.Block.GammaZero,
-            $"N={N}: top eigenmode Re(λ) = {top.EigenvalueReal:F4} should be above −10γ₀ = {-10.0 * anatomy.Block.GammaZero:F4}");
+        double gamma = anatomy.Block.GammaZero;
+
+        Assert.All(anatomy.EigenSpectrum, w => Assert.True(
+            new Complex(w.EigenvalueReal / gamma + 4, w.EigenvalueImag / gamma).Magnitude > 1.17,
+            $"N={N}: level {w.DisplayName} near −4γ₀"));
+        Assert.All(anatomy.EigenSpectrum.Take(8), w => Assert.True(
+            Math.Min(Math.Abs(w.EigenvalueReal / gamma + 2), Math.Abs(w.EigenvalueReal / gamma + 6)) < 0.65,
+            $"N={N}: weighty mode {w.DisplayName} away from both rates"));
+    }
+
+    // The same amplitudes from the solver's own columns of length n_i: |c_i|² = |(R⁻¹·probe)_i·n_i|².
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void ProbeOverlapSquared_IsReadWithEigenvectorsOfLengthOne(int N)
+    {
+        var anatomy = C2FullBlockEigenAnatomy.Build(C2Block(N));
+        var decomp = anatomy.Block.Decomposition;
+        var R = (decomp.D + (Complex)(anatomy.Q * anatomy.Block.GammaZero) * decomp.MhTotal).Evd().EigenVectors;
+        var c = R.Inverse() * DickeBlockProbe.Build(anatomy.Block);
+
+        foreach (var w in anatomy.EigenSpectrum)
+        {
+            double length = R.Column(w.EigenIndexAtQ).L2Norm();
+            Assert.Equal(Math.Pow(c[w.EigenIndexAtQ].Magnitude * length, 2), w.ProbeOverlapSquared, precision: 10);
+        }
     }
 
     [Fact]

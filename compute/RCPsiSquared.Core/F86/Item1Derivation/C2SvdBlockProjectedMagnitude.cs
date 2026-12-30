@@ -20,12 +20,11 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 ///                   = ‖P_top^L · M_H_per_bond[b] · P_top^R‖_F²
 /// </code>
 ///
-/// <para>This replaces the library-dependent single-entry <c>|V_b[2, 3]|² = |⟨u_0|M_b|v_0⟩|²</c>
+/// <para>This replaces the single entry <c>|V_b[2, 3]|² = |⟨u_0|M_b|v_0⟩|²</c>
 /// from <see cref="C2BondCoupling.SvdBlockEntry"/>. At odd N (where σ_0 is non-degenerate,
 /// RankTop = 1) the two agree to machine precision. At even N (where σ_0 is exactly
 /// degenerate with RankTop = 2) the projector lift sums over BOTH directions of the
-/// 2D top eigenspace; the single-entry version is the library tiebreaker, the projected
-/// version is unique (Riesz spectral projection theorem).</para>
+/// 2D top eigenspace; the single entry takes the reflection-even one alone.</para>
 ///
 /// <para><b>Tier outcome: Tier1Derived.</b> Inherits Tier1Derived directly from
 /// <see cref="C2InterChannelProjector"/>: once the projectors P_top^L and P_top^R are
@@ -42,12 +41,9 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// HWHM_left/Q_peak − 0.7265 (the "lift" above the bare-doubled-PTF floor on the envelope,
 /// <see cref="C2BareDoubledPtfClosedForm.EnvelopeHwhmLeftOverXPeak"/>) maps to |V_b|²_proj/σ_0² (the dimensionless SVD-block ratio)
 /// via a single bond-class-blind function. The closed-form-mapping hypothesis was retired
-/// 2026-05-11 (the surviving derivation path is F90 bridge → F89 AT-locked F_a/F_b per
-/// <see cref="F86HwhmClosedFormClaim"/> and PROOF_F90_F86C2_BRIDGE.md). The previous A3
-/// single-vector formulation made the scan unstable at even N because V_b[2, 3] flipped
-/// under library tiebreaker rotation; this Riesz-lifted version is library-invariant and
-/// remains the right primitive should any future analysis want a stable per-bond SVD-block
-/// magnitude.</para>
+/// 2026-05-11 (what is followed since is the full block, through PROOF_F90_F86C2_BRIDGE.md). This Riesz-lifted version does
+/// not depend on the choice of a direction in the top eigenspace and remains the right primitive
+/// should any future analysis want a stable per-bond SVD-block magnitude.</para>
 ///
 /// <para><b>Sanity invariants checked at construction:</b></para>
 /// <list type="bullet">

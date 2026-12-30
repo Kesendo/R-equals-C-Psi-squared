@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Numerics;
 using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.F86.JordanWigner;
 using RCPsiSquared.Core.Knowledge;
@@ -59,6 +60,30 @@ public class C2BondLQProjectionTests
             if (d < bestDist) { bestDist = d; best = b; }
         }
         return best;
+    }
+
+    // The same number from the solver's own columns of length n_i: ‖xB‖² = Σ_ik |xB[i,k]·n_i/n_k|².
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void XbFrobeniusNorm_IsReadWithEigenvectorsOfLengthOne(int N)
+    {
+        var block = new CoherenceBlock(N: N, n: 1, gammaZero: 0.05);
+        const double Q = 2.0;
+        var decomp = block.Decomposition;
+        var R = (decomp.D + (Complex)(Q * block.GammaZero) * decomp.MhTotal).Evd().EigenVectors;
+        var length = Enumerable.Range(0, R.ColumnCount).Select(i => R.Column(i).L2Norm()).ToArray();
+        var Rinv = R.Inverse();
+
+        foreach (var bond in C2BondLQProjection.BuildAtQ(block, Q).Bonds)
+        {
+            var xB = Rinv * decomp.MhPerBond[bond.Bond] * R;
+            double sum = 0;
+            for (int i = 0; i < length.Length; i++)
+                for (int k = 0; k < length.Length; k++)
+                    sum += Math.Pow(xB[i, k].Magnitude * length[i] / length[k], 2);
+            Assert.Equal(Math.Sqrt(sum), bond.XbFrobeniusNorm, precision: 9);
+        }
     }
 
     [Theory]

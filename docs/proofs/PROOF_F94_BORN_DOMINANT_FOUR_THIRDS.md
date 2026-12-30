@@ -235,6 +235,6 @@ of the named N=4 ring calculation, and its typed claim is parentless.
 - Companion reflection (the path): [`reflections/ON_HOW_FOUR_THIRDS_APPEARED.md`](../../reflections/ON_HOW_FOUR_THIRDS_APPEARED.md)
 - Born-rule precursors (Februar/April 2026): [`experiments/foundations/BORN_RULE_MIRROR.md`](../../experiments/foundations/BORN_RULE_MIRROR.md), [`experiments/foundations/BORN_RULE_SHADOW.md`](../../experiments/foundations/BORN_RULE_SHADOW.md)
 - F-formula registry entry: [`docs/ANALYTICAL_FORMULAS.md`](../ANALYTICAL_FORMULAS.md) F94
-- Sibling state-specific closed-form F-claims: F25 (Bell+ CΨ), F60 (GHZ pair-CΨ), F62 (W-state pair-CΨ)
+- Sibling state-specific closed-form F-claims: F25 (Bell+ CΨ), F60 (GHZ_N's CΨ), F62 (W-state pair-CΨ)
 - Historical Q/K sweep: useful as a scale check inside the same N=4 ring setup,
   but not a typed parent or a universality theorem

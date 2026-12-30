@@ -72,7 +72,7 @@ is *not* such a confounder:
 it is a cubic branch point (exponent ⅓, disc order 2, one real branch and one conjugate pair on both
 sides of q\*), so it does not drop the real count and cannot be a forced seed at all (see the
 multiplicity table in the certificate section below). Algebraic-multiplicity-2 is certified at the
-N=5,7,9 seeds and classified (Riesz alg 2, gap exponent ½, no certificate) at all nine N=11 loci. It
+N=5,7,9 seeds and classified (Riesz alg 2, gap exponent ½, no certificate) at the census's nine N=11 loci. It
 is not proved for all odd N and remains a premise separate from
 s₆ ≠ 0, and the sign law bears only on the latter. (At N = 5 and N = 7 H1 is no longer numerical: it
 is a corollary of the certificate below, "The β-exotic is excluded at N = 5 and N = 7"; at N = 9 it

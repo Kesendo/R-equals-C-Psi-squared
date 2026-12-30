@@ -19,12 +19,12 @@ namespace RCPsiSquared.Core.F86;
 /// level — the decomposition <em>structure</em> Q_peak ∈ {2 − 1/2, 2 + 1/2} inherits from
 /// two Tier1Derived parents (idealised <see cref="QEpLaw"/> + polarity-pair
 /// <see cref="HalfAsStructuralFixedPointClaim"/>). The empirical VALUES at
-/// any specific (c, N) deviate by a finite-size correction of up to ~10%: Endpoint c=3 sits
-/// near 2.58 at N=7, 8, Interior c=2 N=5 = 1.48, etc. (see
-/// <see cref="PolarityInheritanceLink"/> Tier2Verified for the witness table). The
-/// closed-form derivation of the deviations is structurally blocked at the exact
-/// level by <c>PROOF_F86B_OBSTRUCTION.md</c> (6 routes tested, all blocked or
-/// decoupled, 2026-05-14).</para>
+/// any specific (c, N) deviate (<see cref="PolarityInheritanceLink"/>, Tier2Verified, holds the
+/// witness table): Endpoint stands at 2.39 to 2.59 over c = 2..4, Interior at 1.48 to 1.61 for
+/// c = 2, N = 5..8, and at N = 8 at 1.72 for c = 3 and 1.79 for c = 4, 19 % above 1.5. The Interior
+/// values grow with N and with c, so their distance from 1.5 is not one that dies out with N. No
+/// closed form of the values is held (<c>PROOF_F86B_OBSTRUCTION.md</c>: six routes do not reach
+/// one).</para>
 ///
 /// <para><b>The schema is the Tier-1 statement; the measured deviation is the Tier-2
 /// witness.</b> Both readings coexist and are surfaced through their respective claims:
@@ -39,9 +39,8 @@ namespace RCPsiSquared.Core.F86;
 /// </list></para>
 ///
 /// <para><b>What this claim does NOT assert</b>: that any specific empirical
-/// (c, N, orbit) reproduces Q_peak = 2.5 or 1.5 exactly. The empirical witnesses
-/// in PolarityInheritanceLink show ~10% finite-size deviation across c=2 N=5..8 and
-/// growing-with-N at c=4. The schema is robust; the exact closure is open.</para>
+/// (c, N, orbit) reproduces Q_peak = 2.5 or 1.5, or that the values tend there as N grows. A law
+/// for them is open.</para>
 ///
 /// <para><b>Illustrative γ₀ value; no hardware Q-axis calibration (2026-05-29)</b>: a basic
 /// exchange-bond J-scan on ibm_kingston (historical Confirmation locator
@@ -50,9 +49,8 @@ namespace RCPsiSquared.Core.F86;
 /// population-transfer overshoot changes between the sampled J=0.05 and J=0.1.
 /// It does not isolate a dephasing rate, certify critical damping, validate
 /// <see cref="UniversalCarrierClaim.DefaultGammaZero"/>, or anchor this F86 Q axis.
-/// The value γ₀=0.05 remains an illustrative model default. The ~10% Q_peak
-/// discrepancy is therefore an unresolved finite-grid/finite-N bracket, not a
-/// hardware-calibrated numerical residual or proof of the law.</para>
+/// The value γ₀=0.05 remains an illustrative model default, and the deviations above are the
+/// model's own, not hardware residuals.</para>
 /// </summary>
 public sealed class PolarityPairQPeakDecompositionClaim : Claim
 {
@@ -99,7 +97,7 @@ public sealed class PolarityPairQPeakDecompositionClaim : Claim
                "QubitDimensionalAnchorClaim) + " +
                "compute/RCPsiSquared.Core/F86/PolarityInheritanceLink.cs (Tier2Verified witness " +
                "for the measured deviations) + " +
-               "docs/proofs/PROOF_F86B_OBSTRUCTION.md (blocker for exact value closure)")
+               "docs/proofs/PROOF_F86B_OBSTRUCTION.md (six routes that do not reach a closed form of the values)")
     {
         Half = half ?? throw new ArgumentNullException(nameof(half));
         PolarityOrigin = polarityOrigin ?? throw new ArgumentNullException(nameof(polarityOrigin));
@@ -125,9 +123,9 @@ public sealed class PolarityPairQPeakDecompositionClaim : Claim
     public override string Summary =>
         string.Format(CultureInfo.InvariantCulture,
             "Tier1Derived (schema): Q_peak = {0} ± {1} = {{{2}, {3}}} via Q_EP_central " +
-            "(QEpLaw at g_eff=1) + polarity-pair (HalfAsStructuralFixedPoint). Bit-exact " +
-            "deviations ~10% are Tier2 (PolarityInheritanceLink); closed-form blocked by " +
-            "PROOF_F86B_OBSTRUCTION.",
+            "(QEpLaw at g_eff=1) + polarity-pair (HalfAsStructuralFixedPoint). The measured " +
+            "values deviate, Interior by up to 19 % at N = 8 and growing with N " +
+            "(PolarityInheritanceLink, Tier2); no closed form of them is held (PROOF_F86B_OBSTRUCTION).",
             QEpCentral, PolarityHalfMagnitude, InteriorQPeakSchema, EndpointQPeakSchema);
 
     protected override IEnumerable<IInspectable> ExtraChildren
@@ -145,7 +143,7 @@ public sealed class PolarityPairQPeakDecompositionClaim : Claim
             yield return new InspectableNode("inheritance trace",
                 summary: "Q_EP_central from QEpLaw idealised; r_polarity from HalfAsStructuralFixedPointClaim; ± signs from PolarityLayerOriginClaim; d=2 central anchor from QubitDimensionalAnchorClaim — all Tier1Derived parents.");
             yield return new InspectableNode("schema vs value separation",
-                summary: "Schema (Tier1Derived): Q_peak decomposes as 2 ± 1/2. Empirical value (Tier2Verified, PolarityInheritanceLink): deviations up to ~10% across c=2 N=5..8 (Endpoint 2.52-2.58, Interior 1.48-1.61). Bit-exact value closure: blocked by PROOF_F86B_OBSTRUCTION (g_eff(c, N, b) admits no closed form by 6 tested routes; L1/L2/L4 rigorously proven blocked, L6 demonstrated failure mode, L3/L5 proven decouplings).");
+                summary: "Schema (Tier1Derived): Q_peak decomposes as 2 ± 1/2. Empirical value (Tier2Verified, PolarityInheritanceLink): Endpoint 2.52-2.58 and Interior 1.48-1.61 across c=2 N=5..8, Interior 1.72 at c=3 and 1.79 at c=4 for N=8, growing with N. A closed form of the values: open; six routes to a closed form of g_eff(c, N, b) fail, each for a reason PROOF_F86B_OBSTRUCTION names.");
             yield return new InspectableNode("QAnchorMap surface",
                 summary: $"Surfaces as Q={EndpointQPeakSchema} (Endpoint candidate) and Q={InteriorQPeakSchema} (F86 Q_peak c=2) entries in QAnchorMap.CanonicalAnchors; the QBasisAnker.DocumentingSource fields reference this schema claim.");
             yield return Half;

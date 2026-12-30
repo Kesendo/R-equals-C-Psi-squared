@@ -164,7 +164,7 @@ public sealed class CoherenceHorizonWitness : IInspectable
     }
 
     /// <summary>The low-N band-edge coincidence 2cos(π/(N+1)): equal to Q*(N) at N=2,3 only
-    /// (1 = 2cos60°, √2 = 2cos45°), then departing (Q*(4)=1.8785 ≠ φ=1.618).</summary>
+    /// (1 = 2cos60°, √2 = 2cos45°), then departing (Q*(4)=1.8787 ≠ φ=1.618).</summary>
     public static double BandEdgeCoincidence(int n) => 2.0 * Math.Cos(Math.PI / (n + 1));
 
     /// <summary>The EP verdict reads the coalescer's phase rigidity at three offsets a decade apart,
@@ -373,8 +373,8 @@ public sealed class CoherenceHorizonWitness : IInspectable
     }
 
     /// <summary>√-scaling certificate of a 2nd-order EP: Im²/(Q−Q*) for the small-Im coalescer branch
-    /// at Q = Q*(n)·(1+delta). Constant across deltas ⟹ Im ∝ √(Q−Q*) ⟹ a clean 2-dim EP (not a
-    /// cluster). Returns NaN if no coalescer branch is resolved above Q*.</summary>
+    /// at Q = Q*(n)·(1+delta). A finite limit other than 0 as delta → 0 ⟹ Im ∝ √(Q−Q*) there ⟹ a 2-dim EP (not a
+    /// cluster; at a crossing the ratio goes to 0). Returns NaN if no coalescer branch is resolved above Q*.</summary>
     public double SqrtScalingRatio(int n, double delta)
     {
         double qStar = EpQ(n);
@@ -759,14 +759,14 @@ public sealed class CoherenceHorizonWitness : IInspectable
                      "coalescer's coherence share to exactly ½ (Absorption Theorem: Re λ = −2γ⟨n_diff⟩, so on the floor " +
                      "⟺ w2 = ½); from N=4 the coalescer sits BELOW the floor by 2γ(2w2−1) at every Q ≥ Q*, the gap there is " +
                      "the survivor's alone, and the handover this witness bisects (the clock's takeover, Q_h) sits below the EP by " +
-                     "((2w2−1)/c)² to leading order (the excess-light node). So Q*(N) is at once a {0,2}-coherence EP (the erasure point, " +
-                     "which climbs the ladder) and a band-edge crossing (the clock survives). √-scaling Im²/(Q−Q*) at " +
-                     $"N=4 = {ratio.ToString("0.00", Inv)} (constant ⟹ a clean 2nd-order EP). The closed form of the EP: " +
+                     "((2w2−1)/c)² to leading order (the excess-light node). So Q*(N) is a {0,2}-coherence EP (the erasure point, " +
+                     "which climbs the ladder), and the band edge takes the clock over there at N=2,3 and at Q_h from N=4 on. √-scaling Im²/(Q−Q*) at " +
+                     $"N=4 = {ratio.ToString("0.00", Inv)} three percent above Q* (finite and not 0 as Q → Q* ⟹ a 2nd-order EP). The closed form of the EP: " +
                      "1 and √2 exactly at N=2,3, transcendental from N=4 (the SE-block discriminant), slope 2/π derived. " +
-                     "Recomputed live through the eigenvectors of the SE block (the eig instrument, the F86a-misfire-prone " +
-                     "family, here on a block where the eigenvalue is simple). The ARTIFACT-FREE confirmation (Riesz ‖P‖ / departure-" +
-                     "from-normality / geo-vs-alg, no eig eigenvector) lives at inspect --root epcharacter " +
-                     "(EpCharacterWitness): DEFECTIVE at every N=2..5, dep≈4, geo 1 < alg 2.",
+                     "Recomputed live through the eigenvectors of the SE block (the eig instrument, " +
+                     "here on a block where the eigenvalue is simple). The reading without an eig eigenvector lives at " +
+                     "inspect --root epcharacter (EpCharacterWitness): as Q → Q* the pair's split closes while the " +
+                     "departure from normality of its 2×2 stays near 4, DEFECTIVE at every N=2..5.",
             children: rungs);
     }
 

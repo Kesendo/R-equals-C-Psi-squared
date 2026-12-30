@@ -1,67 +1,27 @@
-"""F86 g_eff via F90-bridge Hellmann-Feynman → F89-Chebyshev probe (2026-05-15).
+"""What F89's closed form for the locked modes says about F86's response per bond.
 
-QUESTION
-========
-F89 D_k closed-form was just lifted to Tier-1-Derived via the Chebyshev pipeline
-(`simulations/f89_pathk_symbolic_derivation.py`). F90 (PROOF_F90_F86C2_BRIDGE.md)
-identifies F86 c=2 K_b(Q,t) as the per-bond Hellmann-Feynman of F89's uniform-J
-path-(N-1) signal. Could the same Chebyshev pipeline close F86's g_eff(c, N, b)?
+F89 gives the weight of each locked mode of the uniform chain in closed form,
 
-ANSWER (this probe)
-===================
-NO. The bridge is over a derivative that the closed form does not survive.
+    sigma_n = P_k(y_n) / [D_k * N^2 * (N-1)],   y_n = 4 cos(pi n / (k+2)),   k = N - 1 bonds.
 
-The F89 closed form lives on `sigma_n(N) = P_k(y_n) / [D_k * N^2 * (N-1)]`, a
-sum over the S_2-anti Bloch orbit n=2,4,...  i.e. a UNIFORM-J quantity. Each
-sigma_n is the squared overlap of one F_a Bloch mode with the uniform probe,
-times the per-site reduction norm.
+y_n is a pure number: neither the coupling J nor a bond enters. F86's K_b(Q, t) is the derivative
+of the signal of the same block with respect to ONE bond's coupling (F90 joins the two). So one may
+hope to reach K_b, and through it g_eff, by differentiating the closed form. This script reads from
+the block why that gives nothing:
 
-F86's K_b uses Hellmann-Feynman in J_b (one bond's coupling, with the rest held
-fixed); the resulting Duhamel integral has the structure
-  <rho| S |drho/dJ_b> = sum_{n,n'} <rho|v_n><v_n|M_h_b|v_{n'}><v_{n'}|S|drho>
-                                  * (e^{lam_n t} - e^{lam_{n'} t}) / (lam_n - lam_{n'})
+  (1) sigma_n read from the block is the closed form at every J. A locked vector is an eigenvector
+      of the light and of the hops, each by itself, so the ratio of the two cannot move it. The
+      derivative of sigma_n in J is zero.
+  (2) Its derivatives in the single bonds add up to zero and are in general not zero: they differ
+      from bond to bond at N = 4, 6, 7, 8 (at N = 5 all four vanish). They are built from matrix
+      elements <v_n | M_b | v_n'> between DIFFERENT modes, and the closed form, a statement about
+      one mode of the uniform chain, holds none of them.
+  (3) K_b differs from bond to bond as well: the table at Q = 1.5, N = 4 to 8.
 
-The diagonal (n=n') terms ARE Bloch eigenvalues and only depend on y_n. But
-the OFF-DIAGONAL (n != n') matrix elements <v_n | M_h_b | v_{n'}> are bond-
-position-dependent matrix elements between DIFFERENT F_a Bloch modes (and
-between F_a and the H_B-mixed octic modes). It is precisely those cross terms
-that distinguish bonds in F86 (the F90 bridge confirms they exist and reproduce
-F86 numerically, all 22 bonds of N=5..8 to 1e-10).
+That is an argument about what the closed form contains. Whether K_b or g_eff has a closed form of
+its own is not decided by it.
 
-The F89 closed-form pipeline does NOT compute these cross matrix elements.
-It computes only:
-  - S_c(n) = sum_b v_n[b]            (overlap with uniform probe)
-  - ||Mv(n)||^2 = sum_l |M_l v_n|^2  (per-site reduction norm)
-
-Both are DIAGONAL in n. The Hellmann-Feynman of sigma_n in J_b is well-defined
-(it gives, via standard perturbation theory, a sum over all (n, n') including
-cross terms), but the closed-form expression for sigma_n itself has no n-cross
-information to differentiate -- it was already collapsed to diagonal-n form by
-the orbit-polynomial reduction.
-
-THIS PROBE
-==========
-Make the obstruction concrete. We compute:
-
-  (1) F89 sigma_n(N) closed-form (from F89UnifiedFaClosedFormClaim tabulation)
-  (2) F89 d sigma_n / d J  (uniform derivative; closed form via dy_n/dJ)
-  (3) F86 K_b(Q, t_peak) per bond (from F90 bridge, full eigendecomp)
-  (4) Compare: does sum_n d sigma_n / dJ at t_peak = K_total
-               does it have any bond-position dependence?
-
-Numerically (this script): the uniform-J derivative is bond-CONSTANT by
-construction (Bloch eigenvalues are uniform-J only); the K_b values are
-bond-DEPENDENT (Endpoint vs Interior split). The two cannot be equal except
-in the bond-AVERAGED sense.
-
-CONCLUSION (Tier-2-Verified): the F90 bridge is a HF identity between
-operators with bond-dependent action (M_h_per_bond[b]), but the F89 closed
-form for sigma_n records only operator-trace-like quantities (overlap, per-
-site reduction). Differentiating the latter cannot reconstruct the former's
-bond-dependence -- the structural information was already squeezed out at the
-orbit-polynomial reduction step.
-
-This script is the numerical signature of that structural fact.
+Runs in under a minute; exit code 1 if a check fails.
 """
 
 from __future__ import annotations
@@ -70,16 +30,19 @@ import sys
 from itertools import combinations
 
 import numpy as np
-import sympy as sp
-
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+failures = []
 
-# ---------------------------------------------------------------------------
-# F89 path-k closed form (from F89UnifiedFaClosedFormClaim.PathPolynomial)
-# ---------------------------------------------------------------------------
 
+def check(ok, text):
+    print(("PASS  " if ok else "FAIL  ") + text)
+    if not ok:
+        failures.append(text)
+
+
+# F89UnifiedFaClosedFormClaim.PathPolynomial: coefficients of P_k (lowest first) and D_k
 PATH_POLY_TABLE = {
     3: ([47, 14], 9),
     4: ([25, 10], 4),
@@ -90,38 +53,19 @@ PATH_POLY_TABLE = {
 
 
 def s_2_anti_orbit(k: int) -> list[int]:
-    """S_2-anti orbit indices n = 2, 4, ..., 2*floor((k+1)/2)."""
-    n_block = k + 1
-    return list(range(2, n_block + 1, 2))
+    """The locked modes' indices n = 2, 4, ..., 2*floor((k+1)/2)."""
+    return list(range(2, k + 2, 2))
 
 
-def y_n(k: int, n: int, J: float = 1.0) -> float:
-    """OBC Bloch eigenvalue y_n = 4 J cos(pi n / (k+2))."""
-    return 4.0 * J * np.cos(np.pi * n / (k + 2))
+def y_n(k: int, n: int) -> float:
+    """The locked mode's frequency in units of J: its level is -2 gamma + i y_n J. A pure number."""
+    return 4.0 * np.cos(np.pi * n / (k + 2))
 
 
-def sigma_n_uniform(k: int, n: int, N: int, J: float = 1.0) -> float:
-    """Closed-form sigma_n(N) from P_k(y_n) / [D_k * N^2 * (N-1)]."""
+def sigma_n_closed(k: int, n: int, N: int) -> float:
     coefs, D = PATH_POLY_TABLE[k]
-    y = y_n(k, n, J=J)
-    P = sum(c * y**i for i, c in enumerate(coefs))
-    return P / (D * N * N * (N - 1))
+    return sum(c * y_n(k, n) ** i for i, c in enumerate(coefs)) / (D * N * N * (N - 1))
 
-
-def d_sigma_n_d_J_uniform(k: int, n: int, N: int, J: float = 1.0) -> float:
-    """d sigma_n / dJ via dy_n/dJ = y_n/J (linear)."""
-    coefs, D = PATH_POLY_TABLE[k]
-    y = y_n(k, n, J=J)
-    # dy/dJ = 4 cos(pi n / (k+2)) = y/J
-    dy_dJ = 4.0 * np.cos(np.pi * n / (k + 2))
-    dP_dy = sum(i * c * y ** (i - 1) for i, c in enumerate(coefs) if i >= 1)
-    return dP_dy * dy_dJ / (D * N * N * (N - 1))
-
-
-# ---------------------------------------------------------------------------
-# F86 K_b via F90 bridge: full eigendecomp + per-bond HF
-# (Lightweight reuse of f89_to_f86_kbond_via_eigendecomp.py logic)
-# ---------------------------------------------------------------------------
 
 def build_se_de_full(J: float, gamma: float, n_block: int):
     de_pairs = list(combinations(range(n_block), 2))
@@ -194,9 +138,10 @@ def build_per_bond_M(b_bond: int, n_block: int, basis, de_pairs):
     return M_b
 
 
-def compute_kb_at_peak(Q: float, gamma: float, n_block: int, b_bond: int):
-    """K_b(Q, t_peak) at t_peak = 1/(4*gamma) (F86 universal clock)."""
-    J = Q * gamma
+def compute_kb_at_peak(q: float, gamma: float, n_block: int, b_bond: int):
+    """|dS/dJ_b| at t = 1/(4*gamma), S = |W rho(t)|^2, by the spectral Duhamel sum. J = q * gamma is
+    F89's coupling, half of F86's: q = Q/2."""
+    J = q * gamma
     L, basis, de_pairs = build_se_de_full(J, gamma, n_block)
     n = len(basis)
     M_b = build_per_bond_M(b_bond, n_block, basis, de_pairs)
@@ -233,91 +178,124 @@ def compute_kb_at_peak(Q: float, gamma: float, n_block: int, b_bond: int):
     return abs(2.0 * inner.real)
 
 
-# ---------------------------------------------------------------------------
-# The probe: bond-CONSTANT closed-form derivative vs bond-DEPENDENT K_b
-# ---------------------------------------------------------------------------
+def reduction(n_block, basis):
+    """W: which entry of the block feeds the one-site coherence of which site."""
+    w = np.zeros((n_block, len(basis)))
+    for idx, (i, jk) in enumerate(basis):
+        if i in jk:
+            w[jk[0] + jk[1] - i, idx] = 1.0
+    return w
+
+
+def start(n_block, n):
+    return np.full(n, np.sqrt(2 / (n_block * n_block * (n_block - 1))) / 2, dtype=complex)
+
+
+def signal(L, n_block, basis, t):
+    """S(t) = |W rho(t)|^2 from the block itself."""
+    lam, R = np.linalg.eig(L)
+    rho = R @ (np.exp(lam * t) * np.linalg.solve(R, start(n_block, len(basis))))
+    return float((abs(reduction(n_block, basis) @ rho) ** 2).sum())
+
+
+class Locked:
+    """The locked modes of the uniform chain, read from the block at one coupling."""
+
+    def __init__(self, k, J, gamma):
+        self.k, self.N, self.gamma, self.J = k, k + 1, gamma, J
+        self.L, self.basis, self.de_pairs = build_se_de_full(J, gamma, self.N)
+        self.w = reduction(self.N, self.basis)
+        self.rho0 = start(self.N, len(self.basis))
+        self.lam, self.R = np.linalg.eig(self.L)
+        self.Rinv = np.linalg.inv(self.R)
+
+    def index(self, n):
+        gap = abs(self.lam - (-2 * self.gamma + 1j * y_n(self.k, n) * self.J))
+        order = np.argsort(gap)
+        assert gap[order[0]] < 1e-9 < gap[order[1]], "a locked level is not alone"
+        return order[0]
+
+    def sigma(self, n):
+        i = self.index(n)
+        return float((abs(self.w @ self.R[:, i] * (self.Rinv[i] @ self.rho0)) ** 2).sum())
+
+    def d_sigma(self, n, M):
+        """First-order change of sigma_n under L -> L + h M, summed over the other modes."""
+        i = self.index(n)
+        X = self.Rinv @ M @ self.R
+        c = self.Rinv @ self.rho0
+        gap = self.lam[i] - self.lam
+        gap[i] = np.inf
+        change = self.R @ (X[:, i] / gap * c[i]) + self.R[:, i] * (X[i] / gap @ c)
+        now = self.R[:, i] * c[i]
+        return float(2 * np.vdot(self.w @ now, self.w @ change).real)
 
 
 def main():
-    print("=" * 100)
-    print("F86 g_eff via F90 bridge probe: does F89 closed form's HF transfer?")
-    print("=" * 100)
-    print()
-    print("STRUCTURAL OBSERVATION")
-    print("-" * 100)
-    print("F89 sigma_n(N) = P_k(y_n) / [D_k * N^2 * (N-1)] depends on bond ONLY through")
-    print("a uniform-J Bloch eigenvalue y_n = 4 J cos(pi n / (k+2)). All bonds enter")
-    print("symmetrically; there is no b-index in the closed form.")
-    print()
-    print("Therefore d sigma_n / d J_b = (d sigma_n / d J) * (1/(N-1)) is BOND-CONSTANT.")
-    print("But F86 K_b(Q, t_peak) is bond-DEPENDENT (Endpoint vs Interior split).")
-    print()
-
     gamma = 0.05
-    Q_test = 1.5  # near typical F86-J Q_peak (F89-J side here so Q ~ 0.75 in F86-J)
+    print("(1) sigma_n read from the block at four couplings, against the closed form")
+    for k in PATH_POLY_TABLE:
+        N, worst, apart = k + 1, 0.0, 0.0
+        for J in (0.075, 0.3, 1.0, 2.0):
+            m = Locked(k, J, gamma)
+            light = np.array([-2 * gamma if i in jk else -6 * gamma for i, jk in m.basis])
+            for n in s_2_anti_orbit(k):
+                worst = max(worst, abs(m.sigma(n) / sigma_n_closed(k, n, N) - 1))
+                v = m.R[:, m.index(n)]
+                apart = max(apart, np.linalg.norm(light * v + 2 * gamma * v) / gamma)
+        print(f"   N = {N}: largest relative deviation {worst:.1e}; a locked vector is off the light's level -2 gamma by {apart:.1e} gamma")
+        check(worst < 1e-9, f"N = {N}: sigma_n is the closed form at J = 0.075, 0.3, 1 and 2, with y_n free of J")
+        check(apart < 1e-9, f"N = {N}: each locked vector is an eigenvector of the light by itself, hence of the hops by themselves")
 
-    rows = []
-    for k in (3, 4, 5, 6, 7):
-        N_block = k + 1   # F89 path-k <-> F86 c=2 N_qubit = N_block
-        N = N_block       # for the probe
-        # --- F89 closed-form path: bond-INVARIANT (uniform J derivative) ---
-        sum_d_sigma = 0.0
-        for n_orb in s_2_anti_orbit(k):
-            sum_d_sigma += d_sigma_n_d_J_uniform(k, n_orb, N, J=Q_test * gamma)
-        # The bond-dependent F86 K_b for comparison
-        K_b_list = []
-        for b in range(N_block - 1):
-            Kb = compute_kb_at_peak(Q_test, gamma, N_block, b)
-            K_b_list.append(Kb)
-        K_mean = float(np.mean(K_b_list))
-        K_min = float(np.min(K_b_list))
-        K_max = float(np.max(K_b_list))
-        K_spread = K_max - K_min
-        rows.append((k, N_block, sum_d_sigma, K_mean, K_min, K_max, K_spread,
-                     K_b_list))
-        print(f"path-{k}  (F86 N={N_block} c=2)")
-        print(f"  F89 closed-form  sum_n d sigma_n / d J_b at Q={Q_test}")
-        print(f"      = {sum_d_sigma:+.6e}   (BOND-INVARIANT by construction)")
-        print(f"  F86 K_b at Q={Q_test}, t_peak per bond:")
-        for b, Kb in enumerate(K_b_list):
-            label = "Endpoint" if b == 0 or b == N_block - 2 else "Interior"
-            print(f"    b={b} ({label:>8s}): K_b = {Kb:+.6e}")
-        print(f"  K range: [{K_min:.4e}, {K_max:.4e}]  spread = {K_spread:.4e}")
-        print(f"  Endpoint/Interior split visible: "
-              f"{'YES' if K_spread / max(abs(K_mean), 1e-30) > 0.05 else 'NO'}")
-        print()
+    print()
+    print("(2) the derivatives of sigma_n in the single bonds, J = 1, in units of 1/[D_k N^2 (N-1)]")
+    for k in PATH_POLY_TABLE:
+        N = k + 1
+        m = Locked(k, 1.0, gamma)
+        scale = PATH_POLY_TABLE[k][1] * N * N * (N - 1)
+        bonds = [build_per_bond_M(b, N, m.basis, m.de_pairs) for b in range(k)]
+        sums, spreads = [], []
+        for n in s_2_anti_orbit(k):
+            row = [scale * m.d_sigma(n, M) for M in bonds]
+            weight = scale * m.sigma(n)
+            sums.append(abs(sum(row)) / weight)
+            spreads.append((max(row) - min(row)) / weight)
+            print(f"   N = {N}, n = {n}: " + ", ".join(f"{x:.4f}" if abs(x) > 1e-9 else "0" for x in row) + f"   (sigma_n itself: {weight:.4f})")
+        check(max(sums) < 1e-9, f"N = {N}: the derivatives add up to zero over the bonds")
+        if N == 5:
+            check(max(spreads) < 1e-9, "N = 5: each of them vanishes")
+        else:
+            check(min(spreads) > 0.1, f"N = {N}: they differ from bond to bond")
+    k, h = 3, 1e-4
+    m = Locked(k, 1.0, gamma)
+    M = build_per_bond_M(0, 4, m.basis, m.de_pairs)
+    ends = []
+    for s in (h, -h):
+        c = Locked(k, 1.0, gamma)
+        c.lam, c.R = np.linalg.eig(c.L + s * M)
+        c.Rinv = np.linalg.inv(c.R)
+        i = np.argmin(abs(c.lam - (-2 * gamma + 1j * y_n(k, 2))))
+        ends.append(float((abs(c.w @ c.R[:, i] * (c.Rinv[i] @ c.rho0)) ** 2).sum()))
+    direct = (ends[0] - ends[1]) / (2 * h)
+    check(abs(direct / m.d_sigma(2, M) - 1) < 1e-5, "N = 4, n = 2, first bond: a finite step in the bond gives the same derivative")
 
-    print("=" * 100)
-    print("CONCLUSION")
-    print("=" * 100)
-    print("The bond-INVARIANT closed-form derivative CANNOT match the bond-DEPENDENT K_b")
-    print("values. The information that distinguishes bonds (the F_a/F_a' and F_a/octic")
-    print("matrix elements <v_n | M_h_b | v_{n'}>) is precisely what the orbit-polynomial")
-    print("reduction step in the F89 Chebyshev pipeline ELIMINATES (it collapses the")
-    print("degree-(2k+4) polynomial to degree-(FA-1) by removing all but the orbit-")
-    print("symmetric content). The same step that closes D_k also CLOSES OUT the")
-    print("information needed for g_eff(N, b).")
     print()
-    print("This is the corollary the obstruction proof already names:")
-    print("  PROOF_F86B_OBSTRUCTION.md, section 'Corollary (F90 bridge)':")
-    print("  'Closing F89's D_k would close F86's g_eff and vice versa, but both are")
-    print("   blocked at the same unexecuted algebraic gap.'")
+    print("(3) F86's K_b at Q = 1.5 (q = 0.75) and t = 1/(4 gamma), per unit of F89's J")
+    q, t = 0.75, 1 / (4 * gamma)
+    for N in range(4, 9):
+        row = [compute_kb_at_peak(q, gamma, N, b) for b in range(N - 1)]
+        print(f"   N = {N}: " + ", ".join(f"{x:.5f}" for x in row) + f"   largest over smallest {max(row) / min(row):.1f}")
+        L, basis, de_pairs = build_se_de_full(q * gamma, gamma, N)
+        step = 1e-6
+        by_step = [abs(signal(L + step * M, N, basis, t) - signal(L - step * M, N, basis, t)) / (2 * step)
+                   for M in (build_per_bond_M(b, N, basis, de_pairs) for b in range(N - 1))]
+        check(max(abs(a / b - 1) for a, b in zip(row, by_step)) < 1e-5, f"N = {N}: a finite step in each bond gives the same K_b")
+        check(max(row) / min(row) > 1.3, f"N = {N}: K_b differs from bond to bond")
+
     print()
-    print("Refined finding from this probe (2026-05-15): the F89 Chebyshev closure that")
-    print("just landed does NOT in fact close F89's structural-cross matrix elements --")
-    print("it closes D_k by REDUCING THE POLYNOMIAL away from those matrix elements.")
-    print("Therefore it does not transfer, and the obstruction proof's prediction is")
-    print("upheld concretely: g_eff stays the irreducible residue.")
-    print()
-    print("What this leaves OPEN: a DIFFERENT closed-form route would need to compute")
-    print("the n != n' matrix elements <v_n | M_h_b | v_{n'}> in closed form, where the")
-    print("Chebyshev expansion of v_n[b] (overlap support) is known. That is a different")
-    print("symbolic problem: bilinear sums of products of OBC sine modes restricted to")
-    print("the overlap pairs sharing site b. The F89 closure achieved quadratic sums")
-    print("(|S_c|^2 and ||Mv||^2); the missing piece is the BILINEAR sums coupling F_a")
-    print("modes through M_h_per_bond[b]. The Chebyshev expansion still applies, but")
-    print("the orbit-reduction step needs replacement with a per-bond projection.")
+    print("ALL CHECKS PASS" if not failures else f"{len(failures)} CHECK(S) FAILED")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

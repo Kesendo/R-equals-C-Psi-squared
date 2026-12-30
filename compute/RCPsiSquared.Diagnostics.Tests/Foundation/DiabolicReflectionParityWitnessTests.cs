@@ -4,12 +4,11 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>The from-below grounding of the odd-N real-q diabolic onset (the dimension-mismatch / sector-swap
-/// mechanism). The reflection R splits the full (SE,DE) block into R-even and R-odd; the realness
-/// antiunitarity (Σ L Σ = L†) maps the two sectors onto each other at EVEN N (equal dims, σ_even = conj σ_odd)
-/// so neither is self-conjugate and a real-axis collision is the generic pseudo-Hermitian defective EP, while
-/// at ODD N the reflection-fixed central site makes dim(even) − dim(odd) = (N−1)/2 ≠ 0, forbidding the
-/// cross-pairing, so each sector is self-conjugate and carries real eigenvalues that can cross semisimply
+/// <summary>The from-below grounding of the odd-N real-q diabolic onset (the sector-swap). The reflection R
+/// splits the full (SE,DE) block into R-even and R-odd; the realness
+/// antiunitarity (Σ L Σ = L†) maps the two sectors onto each other at EVEN N, where R turns the sign Σ
+/// (equal dims, σ_even = conj σ_odd, neither self-conjugate), while
+/// at ODD N R keeps it (and dim(even) − dim(odd) = (N−1)/2), so each sector is self-conjugate and carries real eigenvalues that can cross semisimply
 /// (the real-q diabolic). These tests pin that structure live, including the reproduction of the known
 /// N=7/N=9 diabolics in the R-even sector. The witness for experiments/spectral/F89_PATH_K_DIABOLIC.md.</summary>
 public class DiabolicReflectionParityWitnessTests
@@ -79,7 +78,7 @@ public class DiabolicReflectionParityWitnessTests
 
     [Theory]
     [InlineData(6)]         // even N: R-even conjugate-paired with R-odd ⟹ the residual carries NO real eigenvalue
-    [InlineData(8)]         // anywhere in the window ⟹ no real strands to host a real-q diabolic.
+    [InlineData(8)]         // anywhere in the window ⟹ no two real levels meet there.
     public void EvenN_ResidualHasNoRealEigenvalues(int nBlock)
     {
         Assert.Equal(0, new DiabolicReflectionParityWitness().ReadRealResidual(nBlock).MaxRealCount);
@@ -106,11 +105,12 @@ public class DiabolicReflectionParityWitnessTests
     [Fact]
     public void RealRealCrossing_OnsetIsN7_NotN5()
     {
-        // Geometry A (two real strands crossing): the first odd N where two real residual strands meet in the
-        // window is N=7 (q≈2.628, GlobalApproach → 0); at N=5 the real strands stay apart (no real-real crossing).
+        // Geometry A (two real strands crossing): the first odd N where two real residual strands cross in the
+        // window is N=7 (q≈2.628, GlobalApproach → 0). At N=5 two of them meet and leave the axis (q≈0.6209 and
+        // 1.0776, defective points): the distance falls as √|q−q*| there and the grid of 0.01 does not see it.
         var w = new DiabolicReflectionParityWitness();
         Assert.True(w.ReadRealResidual(5).GlobalApproach > 0.01,
-            "N=5 should have no real-real crossing (closest real strands bounded away from 0)");
+            "N=5 should show no real-real crossing on the grid");
         Assert.True(w.ReadRealResidual(7).GlobalApproach < 1e-3,
             "N=7 should have a real-real crossing (two real strands coalesce)");
     }

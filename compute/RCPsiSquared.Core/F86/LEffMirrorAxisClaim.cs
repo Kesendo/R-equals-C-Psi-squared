@@ -24,15 +24,13 @@ namespace RCPsiSquared.Core.F86;
 /// (<c>|v₃/v₁|² = (4γ₀² + ω²)/(J²g_eff²) = 1</c>), so <c>⟨n_XY⟩ = ½·1 + ½·3 = 2</c> and
 /// <c>−4γ₀ = −2γ₀·⟨n_XY⟩</c> is <see cref="Symmetry.AbsorptionTheoremClaim"/> at the
 /// integer rung ⟨n_XY⟩ = 2, the mirror centre. The EP is where the two channels meet on
-/// their own mirror axis; the hybridisation is the mirroring. This is the local face of
-/// the F1 palindrome: where there is a minus, there is a mirror pair.</para>
+/// their own mirror axis. The axis is the mean of the pair's two rates. The palindrome F1 pairs
+/// block (1, 2) with block (1, N−2) about −N·γ₀, which is this axis at N = 4 only.</para>
 ///
 /// <para><b>g_eff is the branch's relative clock.</b> The real part <c>−4γ₀</c> is γ₀'s
 /// shared clock (the rate <c>t_peak = 1/(4γ₀)</c> inverts); g_eff appears nowhere in it.
 /// g_eff lives entirely in the imaginary part <c>±γ₀·√(Q²g_eff² − 4)</c>, the branch's own
-/// clock, the dimensionless rate at which it runs against γ₀'s. That is why g_eff has no
-/// absolute closed form (PROOF_F86B_OBSTRUCTION.md, the diagnosis): a relative clock-rate
-/// read with γ₀ out of frame has no absolute number to find.</para>
+/// clock, the dimensionless rate at which it runs against γ₀'s.</para>
 ///
 /// <para><b>0 is the axis.</b> The mirror axis −4γ₀ sits an integer number of γ₀-steps
 /// below 0 (<c>2·⟨n_XY⟩ = 4</c> steps). Shift it there and the eigenvalues are the pure
@@ -44,7 +42,7 @@ namespace RCPsiSquared.Core.F86;
 /// <para>Tier1Derived: pure 2×2 algebra. Parent edge: <see cref="Symmetry.AbsorptionTheoremClaim"/>
 /// (the −2γ₀·⟨n_XY⟩ eigenmode expectation law this claim lands on at ⟨n_XY⟩ = 2).</para>
 ///
-/// <para>Anchors: <c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> (the diagnosis coda) +
+/// <para>Anchors: <c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> (what the six routes have in common) +
 /// <c>docs/proofs/PROOF_ABSORPTION_THEOREM.md</c>.</para>
 /// </summary>
 public sealed class LEffMirrorAxisClaim : Claim
@@ -103,7 +101,7 @@ public sealed class LEffMirrorAxisClaim : Claim
     private LEffMirrorAxisClaim()
         : base("L_eff mirror axis: −4γ₀ = −2γ₀·2 is the mirror axis of the (−2γ₀, −6γ₀) channel pair; the EP is the coalescence onto it; g_eff lives in the imaginary part as the branch's relative clock",
                Tier.Tier1Derived,
-               "docs/proofs/PROOF_F86B_OBSTRUCTION.md (the diagnosis coda) + " +
+               "docs/proofs/PROOF_F86B_OBSTRUCTION.md (what the six routes have in common) + " +
                "docs/proofs/PROOF_ABSORPTION_THEOREM.md")
     { }
 
@@ -133,7 +131,7 @@ public sealed class LEffMirrorAxisClaim : Claim
             yield return new InspectableNode("Absorption Theorem, exact in the reduction",
                 summary: "above the EP eigenvectors are exactly 50/50 HD=1/HD=3, so ⟨n_XY⟩=2 and −4γ₀ = −2γ₀·⟨n_XY⟩ holds exactly: the hybridised pair on the integer rung at the mirror centre");
             yield return new InspectableNode("g_eff = the branch's relative clock",
-                summary: "−4γ₀ (Re) is γ₀'s shared clock, g_eff is absent from it; g_eff lives entirely in Im(λ) = ±γ₀√(Q²g_eff²−4), the branch's own clock, hence no absolute closed form");
+                summary: "−4γ₀ (Re) is γ₀'s shared clock, g_eff is absent from it; g_eff lives entirely in Im(λ) = ±γ₀√(Q²g_eff²−4), the branch's own clock");
             yield return InspectableNode.RealScalar("MirrorRungNXy", MirrorRungNXy);
             yield return new InspectableNode($"sample: γ₀={SampleGammaZero}, Q={SampleQ}, g_eff={SampleGEff} (above EP)",
                 summary: $"λ± = {FormatComplex(sample.Plus)} , {FormatComplex(sample.Minus)} (Re = −4γ₀ = {MirrorAxis(SampleGammaZero):G4})");

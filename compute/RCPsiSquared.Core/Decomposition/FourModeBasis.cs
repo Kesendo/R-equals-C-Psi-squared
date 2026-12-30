@@ -17,8 +17,7 @@ namespace RCPsiSquared.Core.Decomposition;
 /// <para>The 2-level reduction of the proof's Statement 1 lives in span{|u_0⟩, |v_0⟩};
 /// the probe lives in span{|c_1⟩, |c_3⟩}; the K observable couples them via
 /// ∂L/∂J = M_H_per_bond[b] which has bond-position-dependent matrix elements between
-/// the two 2D subspaces. The bond-class universality of HWHM_left/Q_peak is the
-/// fingerprint of these cross-coupling patterns.</para>
+/// the two 2D subspaces.</para>
 /// </summary>
 public sealed class FourModeBasis
 {

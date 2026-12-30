@@ -29,7 +29,7 @@ A plain-words seeing put them in the same place ("spiral in to the fold, where i
 
 **The fold** is the palindrome axis Re = −σ = −Σγ (here −Nγ): the mirror center of the whole spectrum, where the self-mirror modes sit and nothing is given up (the palindrome pairs every r with 2σ − r). It is a GLOBAL property, the symmetry axis of the entire Liouvillian spectrum. (Mirror symmetry: `docs/proofs/MIRROR_SYMMETRY_PROOF.md`, center = Σγ.)
 
-**The cusp** is the coherence-horizon defective √-EP, the single-excitation {0,2} freezing pair. It is a LOCAL point at the longest-lived edge (the slowest non-zero mode, the "dark memory"). Live `inspect --root epcharacter`: compression eigenvalues −2.000 (N=2,3) → −2.029 (N=4) → −2.071 (N=5), DEFECTIVE at 4/4 (departure-from-normality ≈ 4, geometric multiplicity 1 < algebraic 2, eigenvectors merge |cos| → 1). (Typed: `CoherenceHorizonClaim`; character witness: `EpCharacterWitness`.)
+**The cusp** is the coherence-horizon defective √-EP, the single-excitation {0,2} freezing pair. It is a LOCAL point at the longest-lived edge (the slowest non-zero mode, the "dark memory"). Live `inspect --root epcharacter`: compression eigenvalues −2.000 (N=2,3) → −2.029 (N=4) → −2.071 (N=5), DEFECTIVE at 4/4 (as Q → Q\* the pair's split closes while its departure from normality stays near 4). (Typed: `CoherenceHorizonClaim`; character witness: `EpCharacterWitness`.)
 
 **The gap** = σ − |Re_cusp|. Zero at N=2, then growing.
 

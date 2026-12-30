@@ -3,10 +3,9 @@ using RCPsiSquared.Core.Knowledge;
 
 namespace RCPsiSquared.Core.F86;
 
-/// <summary>F86 open question (was an F86a meta-claim, demoted 2026-06-21): whether the
-/// full Σγ = N·γ₀ (n,n+1)-coherence block has a defective exceptional point OFF the real
-/// Q axis AT ALL, and, if so, whether it is connected to the genuine EP of the toy 2×2
-/// reduction or to the SEPARATE Σγ = 0 gain-loss system. For that system at two qubits per
+/// <summary>F86 open question: how the exceptional points of the full Σγ = N·γ₀
+/// (n,n+1)-coherence block are related to the genuine EP of the toy 2×2
+/// reduction, and to the SEPARATE Σγ = 0 gain-loss system. For that system at two qubits per
 /// chain, at generic couplings its own threshold is a defective EP2 on the real γ axis at
 /// γ_crit: in the first popcount block of its Liouvillian to go unstable, two imaginary
 /// eigenvalues meet in a Krein collision, form a 2×2 Jordan block and leave the axis as a
@@ -19,70 +18,47 @@ namespace RCPsiSquared.Core.F86;
 /// an even and an odd level of one block already coincide at γ = 0, so γ_crit = 0 there, with a
 /// linear onset and no EP. K=403 is one finite-offset reading of that EP's K ∝ 1/δ.
 ///
-/// <para><b>Tier outcome: OpenQuestion</b> (demoted from Tier2Verified 2026-06-21 by the
-/// F86a-retraction review; the retraction itself corrected in part 2026-07-07, the CORRECTED
-/// para below). The prior reading, "F86's local EP at real Q_EP is a real-axis hit of the
-/// same EP FRAGILE_BRIDGE detects at K=403", does NOT survive an artifact-free
-/// re-verification from below: at every point of the Petermann sweep's Q grid the eigenvalues
-/// are simple (nearest-neighbour gap ~0.25–0.35), and the sweep's peak magnitudes are grid
-/// artifacts. The real-axis defective structure the block DOES carry (the F89 seeds, CORRECTED
-/// para below) sits between the grid points, at scattered q*, not at Q_EP: nothing is "hit"
-/// at the resonance peak.</para>
+/// <para><b>The block has exceptional points of its own, at values of Q that are not the toy's
+/// 2/σ₀.</b> At c = 2 they lie on the real Q axis at N = 4 (<c>ReferenceDefectiveLoci</c>), 5, 7, 9 and
+/// 11; at N = 6 and 8 no real Q carries one, and they lie beside the axis
+/// (<c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c>, in q = Q/2, which counts them in a strip along
+/// it, N = 4..9). At N = 5, 7, 9 the points where
+/// two real levels meet and leave the axis are certified defective EP2 with Puiseux exponent 1/2; at
+/// N = 11 the number of real levels is measured to drop from 27 to 17 along the axis, and the nine
+/// points F89's census lists are classified without a certificate. F89's exact result at every odd N is the nullity surplus r(0+) - r(inf) = N - 1, not
+/// by itself a transition at finite q, so a defective point at every larger odd N stays open. See
+/// <c>SeedHolonomyClaim</c>, <c>RealSeedCensusTests</c> and PROOF_F86A_EP_MECHANISM section The
+/// real-axis EP.</para>
 ///
-/// <para><b>What is genuine (the phenomenon stays):</b> the block IS strongly NON-NORMAL on
-/// the real axis (cond(V) = 48.7 / 50.9 / 268.5 at N = 5 / 6 / 7). Non-normality of the ambient
-/// block does not decide whether a separate repeated eigenvalue is semisimple. This is NOT an <c>eig</c> artifact and NOT a degenerate-eigenspace
-/// effect: the artifact-free Riesz spectral-projector norm ‖P‖ reproduces the large Petermann
-/// factor on a SIMPLE, isolated eigenvalue at Re ≈ −4γ₀ (N=5: ‖P‖ = 19.4 = √375, gap ~0.25).
-/// The Petermann factor is large but FINITE at every grid point sampled: a near-EP shadow,
-/// whose demonstrated caster is the F89 real-axis seed nearby (at N=5 the seed at carrier
-/// Q ≈ 1.286 sits ~1.9e-3 from the spike location Q ≈ 1.288; CORRECTED para below).</para>
+/// <para><b>What the Petermann sweep sees of them.</b> On its 121 points over Q ∈ [0.5, 4] the
+/// tallest maxima of K stand beside these points: at N = 5 and 7 the three and six tallest are the
+/// grid points next to the three and six real ones in the range, the tallest at N = 6 stands beside
+/// Q* = 0.9337 + 0.0009i, and the two tallest at N = 8 beside 2.0533 − 0.0113i and 1.9935 + 0.0024i.
+/// K grows as 1/|Q − Q*| towards such a point, so the height of a maximum says how near a grid point
+/// lies: no growth with N, no difference between odd and even N and no comparison with
+/// FRAGILE_BRIDGE's K follows from it. The four <see cref="PetermannSpikeWitness"/> rows are that
+/// sweep (<c>simulations/f86_two_rates_are_not_two_levels_gate.py</c>, section 7).</para>
 ///
-/// <para><b>What is retracted (the numbers go):</b> (i) reading the real-axis Petermann sweep
-/// as a defective EP on the real axis (there is no coalescence there), and (ii) the peak
-/// MAGNITUDES and the law built on them — K swings 2–4× over ΔQ = 1e-3 (grid-sensitive), so
-/// "6× above FRAGILE_BRIDGE", the specific peak K=2384.7, and the "within-parity monotonic
-/// growth law" + the odd-dominates-even parity-asymmetry reading are grid artifacts and are
-/// dropped. The four <see cref="PetermannSpikeWitness"/> rows are RETAINED as a cautionary
-/// record of genuine non-normality near each Q_peak, NOT as EP evidence and NOT as a magnitude
-/// law.</para>
+/// <para><b>Why every grid point shows simple levels.</b> Two levels that meet at Q* part as
+/// √|Q − Q*|. Half a grid step away they are already 0.43γ₀ apart at the N = 5 point Q* = 2.1552 and
+/// 0.50γ₀ at the N = 9 point Q* = 1.6980, farther than the next level, which has nothing to do with
+/// them (<c>F86aSeedMaskingTests</c>). A search for close neighbours on the grid passes them by; F89's
+/// count of real levels finds them.</para>
 ///
-/// <para><b>The open question:</b> whether the full Σγ = N·γ₀ block has an off-axis defective
-/// EP at all is OPEN. A search on 2026-06-21 found the nearest complex-Q eigenvalue
-/// coalescences of the full block are themselves DIABOLIC (‖P‖ = 1, departure-from-normality
-/// = 0), not defective, so even off the real axis the same-EP-structure connection to the
-/// toy 2×2 / FRAGILE_BRIDGE is not established.</para>
+/// <para><b>Not every meeting of levels is an exceptional point.</b> The block also has many diabolic
+/// ones, the free-fermion sum-coincidences (codim-1 by additivity), where two levels cross with
+/// independent vectors. The N = 4 octic factor of the (1,2) block shows both side by side: the
+/// squarefree P₁₀ zeros of the λ-discriminant are defective √-branch transpositions generating S₈,
+/// while the real-axis q ≈ 0.659 is the diabolic (3q⁴+q²−1) double-zero (silent), see
+/// <c>F89OcticMonodromyClaim</c> / <c>inspect --root galoismonodromy</c>. Discriminant multiplicity and
+/// eigenvalue monodromy locate and classify branch structure but do not by themselves decide
+/// semisimplicity; the character route uses pair isolation plus <c>EpCharacter</c>/twin-scalar
+/// compression. The cross-block seam lives in <c>EpCharacterWitness</c> (siblings:
+/// <c>CoherenceHorizonClaim</c>, <c>F89Path3OcticEpClaim</c>).</para>
 ///
-/// <para><b>Scope (do not conflate with F89's octic — reconciled 2026-06-27):</b> this OPEN
-/// question concerns the FULL N≥5 (1,2)/c=2 block (dim 50–224, the c=2 sweep above ran N=5–8)
-/// and its FRAGILE_BRIDGE connection specifically. It is NOT F89's N=4 octic (1,2)-FACTOR
-/// (dim 8), whose off-axis defective branch points ARE established (Tier-1): the squarefree
-/// P₁₀ zeros of the λ-discriminant are defective √-branch transpositions generating S₈, while
-/// the real-axis q_EP≈0.659 is the diabolic (3q⁴+q²−1) double-zero (silent) — see
-/// <c>F89OcticMonodromyClaim</c> / <c>inspect --root galoismonodromy</c> (G2: "the silent
-/// diabolic vs the braiding EPs, side by side"). The "nearest coalescences are diabolic"
-/// finding here is consistent with that: those are the abundant free-fermion sum-coincidences
-/// (codim-1 by additivity, <c>reference_nonhermitian_diabolic_codimension</c>), not the rare
-/// S_d-generating defective branch points. Discriminant multiplicity and eigenvalue monodromy
-/// locate and classify branch structure but do not by themselves decide semisimplicity; the
-/// character route uses pair isolation plus <c>EpCharacter</c>/twin-scalar compression. This
-/// claim's real-axis Petermann sweep read a non-normal but SIMPLE eigenvalue at Q_peak; it is
-/// not evidence for the still-open off-axis defective EP. The cross-block seam lives in <c>EpCharacterWitness</c>
-/// (siblings: <c>CoherenceHorizonClaim</c>, <c>F89Path3OcticEpClaim</c>).</para>
-///
-/// <para><b>CORRECTED 2026-07-07 (the real-axis point is NOT uniformly simple):</b> the "SIMPLE
-/// eigenvalue at Q_peak" reading above was Q_peak-local and grid-coarse. F89's exact all-odd-N result is
-/// the nullity-surplus COUNT r(0+) - r(inf) = N - 1, not by itself a finite-q transition theorem.
-/// Literal finite-q drops are probed exactly at N=5,7,9, with their simple-zero, Puiseux-1/2 defective EP2
-/// character certified there; at N=11 the literal drop is measured (27 → 17) and all nine loci are
-/// classified defective EP2 without a certificate; a defective seed at every larger odd N stays open. Those certified seeds sit at scattered q* the Petermann sweep's dQ ~ 0.029 grid (121 pts over
-/// [0.5, 4]) never bisected onto: a defective sqrt-EP splits its pair by ~sqrt|q - q*|, visible only
-/// within a window |q - q*| &lt; ~1e-3, some 20-30x narrower than the grid step (shown from below in
-/// <c>F86aSeedMaskingTests</c>: at the N=9 seed q*=0.849011 the pair is a Jordan block, gap ~2.7e-3, but
-/// ~0.35 apart one grid step away). So the block IS defective on the real axis at the seeds; the F89
-/// grid-robust count-change detector, not this Petermann sweep, is the instrument that sees them. What
-/// remains genuinely open is the DISTINCT off-real-axis complex-Q EP structure. See
-/// <c>SeedHolonomyClaim</c>, <c>RealSeedCensusTests</c>, and PROOF_F86A_EP_MECHANISM section The real-axis EP.</para>
+/// <para><b>What is open</b> is the link itself: whether one of the block's points is where the toy's
+/// EP goes when the coupling of its two modes to the rest of the block is switched on, and what any
+/// of them has to do with the FRAGILE_BRIDGE threshold.</para>
 ///
 /// <para>Block-independent meta-claim: registered at the F86 KB root for any block, not
 /// just c=2 (similar to <see cref="ShiftedGeneratorSectorwisePClaim"/>). The witnesses pin the
@@ -113,9 +89,9 @@ public sealed class LocalGlobalEpLink : Claim
     /// <summary>FRAGILE_BRIDGE Petermann K=403 ballpark: one finite-offset reading (δ = 10⁻³ above
     /// γ_crit) of the SEPARATE Σγ = 0 gain-loss system, from <c>hypotheses/FRAGILE_BRIDGE.md</c>.
     /// That system's threshold (two qubits per chain) is generically a defective EP2 on the real γ axis, where K diverges as 1/δ, so
-    /// 403 is the scan's own distance from γ_crit rather than a property of the threshold. No
-    /// comparison with the real-axis K-sweep is drawn: its magnitudes are grid-sensitive, and the
-    /// block's real-axis defective seeds sit off the sweep grid (see the class summary).</summary>
+    /// 403 is the scan's own distance from γ_crit rather than a property of the threshold. The
+    /// heights of the real-axis K-sweep belong to its grid in the same way, so the two are not
+    /// compared (see the class summary).</summary>
     public const double FragileBridgeKReference = 403.0;
 
     /// <summary>F40's value: the FRAGILE_BRIDGE threshold at J_bridge = 1 (two 2-qubit Heisenberg chains,
@@ -133,7 +109,7 @@ public sealed class LocalGlobalEpLink : Claim
     public const double FragileBridgeThresholdOmega = 2.651477232;
 
     /// <summary>Same-sign-imaginary 2×2 algebra, the shared algebraic object:
-    /// L_eff − (trace/2)·I = [[−Δ/2, +iJ·g_eff], [+iJ·g_eff, +Δ/2]] (PROOF_F86A_EP_MECHANISM
+    /// L_eff − (trace/2)·I = [[+Δ/2, +iJ·g_eff], [+iJ·g_eff, −Δ/2]] (PROOF_F86A_EP_MECHANISM
     /// Statement 1). Separately, the shifted full generator has the exact sectorwise
     /// phase-normalized P-type anticommutation; this does not classify the toy model or
     /// assign the full generator an irreducible SRP class.</summary>
@@ -152,31 +128,26 @@ public sealed class LocalGlobalEpLink : Claim
         "Re λ ∝ √(γ/γ_crit − 1) above; at J_bridge = 1.0 and 1.9 the full L has nullity 1 at " +
         "algebraic multiplicity 2 there); at five exact couplings γ_crit = 0, with a linear onset and no EP";
 
-    /// <summary>Cautionary record from the c=2 N=5..8 Petermann-K sweep
+    /// <summary>The c=2 N=5..8 Petermann-K sweep
     /// (pinned to <see cref="SweepGammaZero"/>, <see cref="SweepQMin"/>,
-    /// <see cref="SweepQMax"/>, <see cref="SweepQPoints"/>; c=2 block (1,2);
-    /// 2026-05-06). One row per N. RETAINED to document genuine non-normality near each
-    /// Q_peak (large but finite Petermann factor), NOT as EP evidence: the peak magnitudes
-    /// are grid-sensitive (K swings 2–4× over ΔQ = 1e-3) and were retracted 2026-06-21, so
-    /// these numbers do not support a defective-EP reading or a growth law. Hard-coded as a
-    /// static pinned table — a frozen record, not a live-recomputed Claim.</summary>
+    /// <see cref="SweepQMax"/>, <see cref="SweepQPoints"/>; c=2 block (1,2)). One row per N: the
+    /// tallest value of K on the grid and where it stands. A height says how near a grid point lies
+    /// to an exceptional point of the block (see the class summary). Hard-coded as a
+    /// static pinned table, not a live-recomputed Claim.</summary>
     public IReadOnlyList<PetermannSpikeWitness> Witnesses => _petermannWitnesses;
 
-    /// <summary>The 2026-06-21 F86a-retraction correction and the resulting open question.
-    /// Records what was retracted (the real-axis defective-EP reading and the grid-sensitive
-    /// magnitudes), what survives (genuine non-normality, artifact-free via the Riesz
-    /// projector norm), and the open question (whether the full block has an off-axis
-    /// defective EP at all).</summary>
+    /// <summary>What is known of the block's exceptional points, what is open about their link to
+    /// the toy 2×2 and to FRAGILE_BRIDGE, and the first move.</summary>
     public string PendingDerivationNote =>
-        "Current scope: the full Σγ=N·γ₀ block is strongly non-normal near Q_peak, but the old " +
-        "Petermann peak magnitudes and laws were grid-sensitive and are not EP evidence. Finite-q " +
-        "Puiseux-1/2 defective EP2 seeds are certified at N=5,7,9; F89's all-odd-N theorem is only " +
-        "the endpoint-nullity surplus r(0⁺)−r(∞)=N−1; at N=11 the literal drop is measured (27 → 17) " +
-        "and every locus is classified defective EP2, uncertified; a defective seed at every larger odd N " +
-        "stays open. Whether the full block has a DISTINCT off-real-axis complex-Q defective EP " +
-        "remains open; the nearest characterized off-axis coalescences were semisimple. The genuine toy " +
-        "2x2 EP and the separate Σγ=0 FRAGILE_BRIDGE threshold (two qubits per chain), itself generically a defective EP2 on " +
-        "the real γ axis, remain different objects in different systems.";
+        "The full Σγ=N·γ₀ block has defective exceptional points of its own, and none of the known ones sits " +
+        "at the toy's Q_EP = 2/σ₀: at c=2 on the real Q axis at N=4, 5, 7, 9 and 11 (certified at N=5,7,9; at " +
+        "N=11 classified, uncertified), and beside the axis at N=6 and 8, where no real Q carries one. The " +
+        "tallest spikes of the Petermann sweep stand beside them, and their heights belong to the grid. " +
+        "F89's all-odd-N theorem is only the endpoint-nullity surplus r(0⁺)−r(∞)=N−1; a defective point at " +
+        "every larger odd N stays open. Open here: how these points are related to the genuine toy " +
+        "2x2 EP and to the separate Σγ=0 FRAGILE_BRIDGE threshold (two qubits per chain), itself generically a defective EP2 on " +
+        "the real γ axis. First move: switch on the coupling of the toy's two modes to the rest of the " +
+        "block step by step and follow its EP.";
 
     private LocalGlobalEpLink()
         : base("local–global EP link (F86 ↔ FRAGILE_BRIDGE): OPEN",
@@ -184,7 +155,7 @@ public sealed class LocalGlobalEpLink : Claim
                "docs/proofs/PROOF_F86A_EP_MECHANISM.md (F86 Statement 1, toy 2×2 EP) + " +
                "hypotheses/FRAGILE_BRIDGE.md (separate Σγ=0 gain-loss system, two qubits per chain; threshold generically a defective EP2 on the real γ axis; K=403 finite-offset) + " +
                "experiments/mirror/PT_SYMMETRY_ANALYSIS.md (shifted-generator sectorwise P-type relation; full SRP class open) + " +
-               "docs/superpowers/syntheses/2026-05-06-petermann-sweep-c2.md (cautionary non-normality record)")
+               "docs/superpowers/syntheses/2026-05-06-petermann-sweep-c2.md (the sweep)")
     { }
 
     /// <summary>Public factory: builds the meta-claim with the four pinned Petermann
@@ -197,16 +168,10 @@ public sealed class LocalGlobalEpLink : Claim
         "F86 EP ↔ FRAGILE_BRIDGE threshold EP2: classification link OPEN";
 
     public override string Summary =>
-        "OpenQuestion (F86a-retraction 2026-06-21, CORRECTED 2026-07-07): the full Σγ=N·γ₀ block " +
-        "is genuinely non-normal on the real Q axis, and the Petermann magnitudes were grid-" +
-        "sensitive artifacts (dropped). But the retraction's 'no real-axis defective EP' was " +
-        "itself an over-correction at N=5,7,9: those sizes carry certified finite-q Puiseux-1/2 " +
-        "defective EP2 seeds, and N=11 carries nine loci classified defective EP2 with a measured literal " +
-        "drop, uncertified. F89's all-odd-N theorem is only the nullity-surplus count; a defective " +
-        "seed at every larger odd N stays open. The 2026-06-21 scan's ΔQ≈0.029 " +
-        "grid missed, being 20-30× coarser than the √-EP window ~1e-3 (F86aSeedMaskingTests). What " +
-        "stays OPEN besides that genericity is the DISTINCT off-real-axis complex-Q EP. The genuine " +
-        "toy 2x2 EP stays separate from the Σγ=0 FRAGILE_BRIDGE threshold, at generic couplings and two qubits per chain a defective " +
+        "OpenQuestion: the full Σγ=N·γ₀ block has defective exceptional points of its own, at c=2 on the real Q " +
+        "axis at N=4, 5, 7, 9 and 11 (certified at N=5,7,9) and beside it at N=6 and 8; the tallest spikes of the " +
+        "Petermann sweep stand beside them, and their heights belong to the grid. How these points are related " +
+        "to the genuine toy 2x2 EP, and to the Σγ=0 FRAGILE_BRIDGE threshold, is open. That threshold is at generic couplings and two qubits per chain a defective " +
         "EP2 on the real γ axis at γ_crit (a Krein collision in the first popcount block to go unstable, √-law " +
         "departure; nullity 1 at algebraic multiplicity 2 in the full L at J_bridge = 1.0 and 1.9), " +
         "whose K=403 is one finite-offset reading of K ∝ 1/δ; at five exact couplings γ_crit = 0 with no EP.";
@@ -221,70 +186,61 @@ public sealed class LocalGlobalEpLink : Claim
             yield return new InspectableNode("global instance anchor",
                 summary: GlobalInstanceAnchor);
             yield return InspectableNode.Group(
-                "Petermann-K cautionary record (c=2 N=5..8 real-axis sweep; genuine non-normality, magnitudes grid-sensitive, NOT EP evidence)",
+                "Petermann-K sweep (c=2 N=5..8, 121 points over Q = 0.5..4; the tallest spikes stand beside the block's exceptional points)",
                 _petermannWitnesses.Cast<IInspectable>().ToArray());
-            yield return new InspectableNode("correction + open question (F86a-retraction)",
+            yield return new InspectableNode("what is known, what is open, first move",
                 summary: PendingDerivationNote);
         }
     }
 
-    /// <summary>Pinned cautionary table from the 2026-05-06 c=2 N=5..8 Petermann-K sweep.
+    /// <summary>Pinned table of the c=2 N=5..8 Petermann-K sweep, printed by
+    /// F86PetermannProbe.Probe_PetermannFineGrid_C2_VsN and recomputed by
+    /// simulations/f86_two_rates_are_not_two_levels_gate.py, section 7.
     /// Pinned to <see cref="SweepGammaZero"/>, <see cref="SweepQMin"/>,
     /// <see cref="SweepQMax"/>, <see cref="SweepQPoints"/>; c=2 block (1,2).
-    /// Order: N=5, 6, 7, 8. RETAINED as a record of genuine non-normality near each Q_peak;
-    /// the peak magnitudes are grid-sensitive (K swings 2–4× over ΔQ = 1e-3, retracted
-    /// 2026-06-21) and do NOT constitute EP evidence, a magnitude law, or a parity asymmetry.</summary>
-    // Pinned data from F86PetermannProbe.Probe_PetermannFineGrid_C2_VsN; magnitudes are grid-sensitive (see class summary).
+    /// Order: N=5, 6, 7, 8.</summary>
     private static readonly PetermannSpikeWitness[] _petermannWitnesses = new[]
     {
         new PetermannSpikeWitness(N: 5, BlockDim: 50,
             MaxKGlobal: 1333.6, ArgMaxQ: 1.288,
-            MaxKInterior: 1333.6, MaxKEndpoint:  252.5),
+            MaxKBelowQ2: 1333.6, MaxKFromQ2:  252.5),
         new PetermannSpikeWitness(N: 6, BlockDim: 90,
             MaxKGlobal:  337.9, ArgMaxQ: 0.938,
-            MaxKInterior:  337.9, MaxKEndpoint:  131.7),
+            MaxKBelowQ2:  337.9, MaxKFromQ2:  131.7),
         new PetermannSpikeWitness(N: 7, BlockDim: 147,
             MaxKGlobal: 2384.7, ArgMaxQ: 1.842,
-            MaxKInterior: 2384.7, MaxKEndpoint: 1341.2),
+            MaxKBelowQ2: 2384.7, MaxKFromQ2: 1341.2),
         new PetermannSpikeWitness(N: 8, BlockDim: 224,
             MaxKGlobal:  795.4, ArgMaxQ: 2.046,
-            MaxKInterior:  580.0, MaxKEndpoint:  795.4),
+            MaxKBelowQ2:  580.0, MaxKFromQ2:  795.4),
     };
 }
 
-/// <summary>One row of the c=2 Petermann-K sweep — a frozen, cautionary data point
-/// recording genuine non-normality near Q_peak. It is NOT EP evidence: the sampled Q_peak
-/// eigenvalue is simple and the peak magnitude is grid-sensitive. Separately certified
-/// real-axis F89 seeds are outside this sweep reading (see <see cref="LocalGlobalEpLink"/>).
-///
-/// <para>Hosts the per-N spike data: the global Petermann factor maximum across the
-/// Q-grid, the Q at which it peaked, and the per-bond-class breakdown. The
-/// <see cref="Parity"/> label (derived from <paramref name="N"/>) is kept only as a
-/// descriptive tag; the earlier "odd-N peaks dominate even-N by 2–4×" parity-asymmetry
-/// reading was a grid artifact and is retracted (the magnitudes are unreliable).</para>
+/// <summary>One row of the c=2 Petermann-K sweep: the largest Petermann factor over all levels and
+/// all grid points, the Q at which it stands, and the largest values on the two parts of the grid,
+/// below Q = 2 and from Q = 2 on. The heights belong to the grid
+/// (see <see cref="LocalGlobalEpLink"/>).
 ///
 /// <para>Block dimension is the dimension of the c=2 block (n=1 → n=2 coherence
-/// subspace) — verifies the sweep ran on the correct block.</para>
+/// subspace): it says that the sweep ran on the right block.</para>
 /// </summary>
 /// <param name="N">Chain length.</param>
 /// <param name="BlockDim">Dimension of the c=2 block at this N.</param>
-/// <param name="MaxKGlobal">max Petermann K across the Q-grid (max over both bond
-/// classes — the global maximum).</param>
-/// <param name="ArgMaxQ">Q value at which <paramref name="MaxKGlobal"/> peaks.</param>
-/// <param name="MaxKInterior">max Petermann K restricted to Interior bonds.</param>
-/// <param name="MaxKEndpoint">max Petermann K restricted to Endpoint bonds.</param>
+/// <param name="MaxKGlobal">max Petermann K across the Q-grid.</param>
+/// <param name="ArgMaxQ">Q value at which <paramref name="MaxKGlobal"/> stands.</param>
+/// <param name="MaxKBelowQ2">max Petermann K on the grid points with Q &lt; 2.</param>
+/// <param name="MaxKFromQ2">max Petermann K on the grid points with Q ≥ 2.</param>
 public sealed record PetermannSpikeWitness(
     int N,
     int BlockDim,
     double MaxKGlobal,
     double ArgMaxQ,
-    double MaxKInterior,
-    double MaxKEndpoint
+    double MaxKBelowQ2,
+    double MaxKFromQ2
 ) : IInspectable
 {
-    /// <summary>Parity class derived from <see cref="N"/>: "odd" or "even". Descriptive tag
-    /// only; the earlier "odd-N peaks dominate even-N by 2–4×" reading was a grid artifact
-    /// (retracted 2026-06-21 — the peak magnitudes are unreliable).</summary>
+    /// <summary>Parity of <see cref="N"/>: "odd" (exceptional points on the real axis) or "even"
+    /// (at N = 6 and 8 beside it).</summary>
     public string Parity => N % 2 == 0 ? "even" : "odd";
 
     public string DisplayName => $"Petermann-K spike at c=2 N={N} ({Parity})";
@@ -300,8 +256,8 @@ public sealed record PetermannSpikeWitness(
             yield return InspectableNode.RealScalar("block dim (c=2)", BlockDim);
             yield return InspectableNode.RealScalar("max K (global)", MaxKGlobal, "F1");
             yield return InspectableNode.RealScalar("argmax Q", ArgMaxQ, "F3");
-            yield return InspectableNode.RealScalar("max K (Interior)", MaxKInterior, "F1");
-            yield return InspectableNode.RealScalar("max K (Endpoint)", MaxKEndpoint, "F1");
+            yield return InspectableNode.RealScalar("max K (Q < 2)", MaxKBelowQ2, "F1");
+            yield return InspectableNode.RealScalar("max K (Q ≥ 2)", MaxKFromQ2, "F1");
         }
     }
 

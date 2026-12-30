@@ -45,7 +45,7 @@ public class MultiKResonanceScanTests(ITestOutputHelper output)
             $"c=3 N={N} Endpoint K_max should be ~0 (naive multi-k extension fails); got {multiEnd.KMax:E3}");
     }
 
-    /// <summary>Why the c = 3 model is silent. Of its modes the reading sees |c_1⟩ alone: the
+    /// <summary>Why the model is silent from c = 3 on. Of its modes the reading sees |c_1⟩ alone: the
     /// projected kernel is zero everywhere else. And every bond carries |c_1⟩ out of the model: the
     /// step M_H_per_bond[b]|c_1⟩ is not zero, but beyond |c_1⟩ itself it has no component on the other
     /// modes, so inside the model |c_1⟩ only turns its phase and K = 0. At c = 2, N = 5 the
@@ -55,6 +55,7 @@ public class MultiKResonanceScanTests(ITestOutputHelper output)
     [InlineData(5, 2, 0)]
     [InlineData(6, 2, 0)]
     [InlineData(7, 2, 0)]
+    [InlineData(7, 3, 0)]
     public void MultiK_BondsCarryTheReadMode_OutOfTheModelAtC3(int N, int n, int bondsThatReachAnotherMode)
     {
         var block = new CoherenceBlock(N, n, gammaZero: 0.05);

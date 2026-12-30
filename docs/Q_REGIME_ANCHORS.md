@@ -21,7 +21,7 @@ Standard resonance-scan grid (`ResonanceScan.DefaultQGrid()`): `LinearQGrid(0.20
 
 **The peak-band 1.2-1.8 is c-mediated**: Q_peak saturates with chromaticity (1.5 c=2, 1.6 c=3, 1.8 c=4,5). The earlier linear-extrapolation hypothesis Q_peak(c=5)=2.0 was refuted by the 40h N=9 Phase-2 run (2026-04-24). The peak-band width reflects c-variation, NOT finite-size scatter.
 
-Per-orbit Q_EP values, HWHM ratios, fitted (α, β) sub-class parameters, and the far maxima of some c=2 orbits at N ≥ 7 (Q 7.26 to 38.2, each read on a named window) are empirical observations rather than anchors. See [`F86_VALUES_INVENTORY.md`](F86_VALUES_INVENTORY.md) for the full inventory with caveats; they should not be promoted to anchor status without further structural derivation.
+Per-orbit quotients Q_peak/x_peak, HWHM ratios, fitted (α, β) sub-class parameters, and the far maxima of some c=2 orbits at N ≥ 7 (Q 7.26 to 38.2, each read on a named window) are empirical observations rather than anchors. See [`F86_VALUES_INVENTORY.md`](F86_VALUES_INVENTORY.md) for the full inventory with caveats; they should not be promoted to anchor status without further structural derivation.
 
 ## Per-anchor viewpoints
 
@@ -153,7 +153,7 @@ N=4 and N=6 at Q=1 land on **off-Anker** fractions (3/16 and 3/32). At higher Q 
 - **Detailed F86 inventory**: [`F86_VALUES_INVENTORY.md`](F86_VALUES_INVENTORY.md): per-c, per-orbit, per-bond-class typed values + open derivations.
 - C# Q-anchor representation: `FractionReferenceGraph.QBasisAnkers = { 1.0, 1.5, 2.0 }` ([`compute/RCPsiSquared.Core/Symmetry/FractionReferenceGraph.cs`](../compute/RCPsiSquared.Core/Symmetry/FractionReferenceGraph.cs)). Currently captures 3 of the 10 anchors above; absent: onset-band (0.2, 0.35), peak-band start (1.2), F86 Q_peak c=3 (1.6), canonical θ=60° (√3 ≈ 1.732), peak-band end / F86 Q_peak c=4,5 (1.8), Endpoint candidate (2.5).
 - Q-band reading: memory `project_q_middle_structure`.
-- Per-orbit Q_EP structure: memory `project_q_peak_ep_structure` + [`F86/C2BlockCpsiQScan.cs`](../compute/RCPsiSquared.Core/F86/C2BlockCpsiQScan.cs).
+- CΨ_block over Q with one bond raised: [`F86/C2BlockCpsiQScan.cs`](../compute/RCPsiSquared.Core/F86/C2BlockCpsiQScan.cs).
 - γ₀ tick reading: memory `project_tick_and_angle` + [`reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md`](../reflections/ON_HOW_GAMMA_BECAME_THE_TICK.md).
 - Q as clock-exchange-rate (Tier 4 reading): [`hypotheses/Q_AS_THE_EXCHANGE_RATE.md`](../hypotheses/Q_AS_THE_EXCHANGE_RATE.md).
 - Substrate invariance: [`UniversalCarrierClaim.cs`](../compute/RCPsiSquared.Core/Symmetry/UniversalCarrierClaim.cs).

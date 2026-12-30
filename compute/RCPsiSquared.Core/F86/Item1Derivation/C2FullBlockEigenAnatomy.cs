@@ -26,13 +26,14 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// (dim = M_p · M_q; for c=2 dim = N · N(N−1)/2), the anatomy exposes:</para>
 /// <list type="bullet">
 ///   <item><c>EigenvalueReal/Imag</c>: the L(Q) spectral coordinate.</item>
-///   <item><c>ProbeOverlapSquared</c>: <c>|c_i|² = |R⁻¹·probe|_i²</c>, the squared overlap
-///   of the probe with the i-th left eigenvector.</item>
-///   <item><c>PerBondDiagonal</c>: <c>X_b[i,i] = (R⁻¹·M_h_per_bond[b]·R)_{ii}</c>, the
-///   per-bond diagonal contribution to the Duhamel integral. Real part is what shows up
-///   in K_b at large t; imaginary part captures the off-EP rotation.</item>
-///   <item><c>DiagonalWeight</c>: the dominance metric <c>|c_i|² · max_b |X_b[i,i]|</c>,
-///   used to sort modes by approximate K-impact at this Q.</item>
+///   <item><c>ProbeOverlapSquared</c>: <c>|c_i|²</c> with <c>c = R⁻¹·probe</c>, the squared
+///   amplitude of the probe in mode i, the eigenvectors in R taken at length 1
+///   (<see cref="EvdExtensions.UnitEigenVectors"/>).</item>
+///   <item><c>PerBondDiagonal</c>: <c>X_b[i,i] = (R⁻¹·M_h_per_bond[b]·R)_{ii}</c>. For a simple
+///   level this is ∂λ_i/∂J_b, the real part the change of its rate, the imaginary part the change
+///   of its frequency.</item>
+///   <item><c>DiagonalWeight</c>: <c>|c_i|² · max_b |X_b[i,i]|</c>, used to sort modes by
+///   approximate K-impact at this Q.</item>
 /// </list>
 ///
 /// <para><b>Decisive read for Direction (b''):</b> <see cref="K90"/> reports how many top
@@ -41,17 +42,19 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// N=5..12, then HWHM is governed by a low-rank truncation of the full block-L and
 /// Tier1Candidate (with explicit error term from the truncation residual) is the realistic
 /// promotion target. If K_90 grows with N, the spectrum spreads and a clean closed form
-/// is unlikely without a different structural reduction.</para>
+/// is unlikely without a different structural reduction. At the default Q it grows: 12, 18, 21,
+/// 31 at N = 5..8 (inside equal levels the single weights depend on the basis the solver
+/// returns).</para>
 ///
 /// <para><b>Tier outcome: Tier2Verified.</b> Pure numerical anatomy at one Q value: the
 /// witnesses ARE the data, no derivation. Future Tier1 promotion would require deriving
 /// the K_90 set analytically (e.g. via an XY-mode decomposition that names which modes
 /// participate at each (c, N)).</para>
 ///
-/// <para>Default Q = Q_EP per <see cref="QEpLaw"/>; constructor accepts an arbitrary Q for
-/// scanning around the EP (e.g. 2.197 · Q_EP, <see cref="C2HwhmRatio.BareDoubledPtfXPeak"/>,
-/// the fixed-τ = 1 peak of the bare model (its envelope peaks at 1.7141·Q_EP; see the arc f86_fixed_tau_peak_lands_nearer)). At Q_EP the slowest pair coalesces to
-/// Re(λ) = −4γ₀ and the EP-driving modes show up as the top-weight cluster.</para>
+/// <para>Default Q = 2/σ₀ (<see cref="QEpLaw"/>), the exceptional point of the two-level model of
+/// the top pair; the constructor accepts an arbitrary Q. The block itself has none there: at
+/// N = 5..8 its level nearest to −4γ₀ is 1.18γ₀ or more away, and the real parts of its eight
+/// weightiest modes all lie within 0.65γ₀ of one of the two rates −2γ₀, −6γ₀.</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c> Statement 1 (EP mechanism) +
 /// <see cref="C2HwhmRatio.PendingDerivationNote"/> Direction (b'').</para>
@@ -122,7 +125,7 @@ public sealed class C2FullBlockEigenAnatomy : Claim
         ComplexMatrix L = block.Decomposition.D + (Complex)j * block.Decomposition.MhTotal;
 
         var evd = L.Evd();
-        ComplexMatrix R = evd.EigenVectors;
+        ComplexMatrix R = evd.UnitEigenVectors();
         ComplexMatrix rInv = R.Inverse();
         var lambdas = evd.EigenValues;
 
@@ -223,10 +226,9 @@ public sealed class C2FullBlockEigenAnatomy : Claim
 /// <param name="EigenIndexAtQ">Index in the L(Q) Evd output (after sort by DiagonalWeight,
 /// the witness's position in <see cref="C2FullBlockEigenAnatomy.EigenSpectrum"/> differs
 /// from this index).</param>
-/// <param name="EigenvalueReal">Re(λ_i). At Q ≈ Q_EP and the slowest pair this approaches
-/// −4γ₀ per <see cref="EpAlgebra"/>.</param>
+/// <param name="EigenvalueReal">Re(λ_i).</param>
 /// <param name="EigenvalueImag">Im(λ_i).</param>
-/// <param name="ProbeOverlapSquared"><c>|R⁻¹·probe|_i²</c>.</param>
+/// <param name="ProbeOverlapSquared"><c>|(R⁻¹·probe)_i|²</c>, the eigenvectors at length 1.</param>
 /// <param name="PerBondDiagonalReal">Re((R⁻¹·M_b·R)_{ii}) per bond.</param>
 /// <param name="PerBondDiagonalImag">Im((R⁻¹·M_b·R)_{ii}) per bond.</param>
 /// <param name="DiagonalWeight"><c>ProbeOverlapSquared · max_b |X_b[i,i]|</c>; the dominance

@@ -44,10 +44,8 @@ public class F86LocalGlobalEpLinkRegistrationTests
     [Fact]
     public void RegisterF86LocalGlobalEpLink_TierIsOpenQuestion()
     {
-        // Demoted Tier2Verified → OpenQuestion (F86a repair): the coarse Q grid did not sample
-        // the narrow real-axis coalescences later certified at N=5,7,9, and the prior magnitudes
-        // are grid-sensitive. The Tier1Derived shifted-generator P-type parent
-        // (strength 5) still dominates OpenQuestion (strength 1), so the edge survives.
+        // The link between the block's exceptional points and FRAGILE_BRIDGE is open. The Tier1Derived
+        // shifted-generator P-type parent (strength 5) dominates OpenQuestion (strength 1).
         var registry = BuildBaseRegistry()
             .RegisterF86LocalGlobalEpLink()
             .Build();

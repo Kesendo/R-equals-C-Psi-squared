@@ -179,8 +179,8 @@ F112-F114 balance/conjugation laws, F120's hardware protocol, and the boundary-e
 (F86 EPs, F89/F90 braid + monodromy -- but F89's endpoint-nullity surplus came home 2026-07-07 as `Seed.cs`; only the locus q*,
 the shadow, and the holonomy stay out). Also still open from the delta survey's adoptable bucket:
 and F100/F101 -- re-examined 2026-07-12 and OUT after all: their Tier-1 content is the exact
-oddness of the c₁ bond-mirror deviation, but c₁ itself is a non-closed numerical fit (the
-registry's own F101 words), so there is no closed form to adopt without the fit apparatus; the
+oddness of the c₁ bond-mirror deviation, but c₁ itself is read by a numerical fit, so there
+is no closed form to adopt without the fit apparatus; the
 operator-side twins F91/F92 are already home in `ParameterKlein.cs`. The closed-form singles
 bucket is now EMPTY (F74 + F77 adopted 2026-07-12; F73 adopted 2026-07-12 as F74's n = 0
 mono-chromatic end, Restless-pinned; F72 adopted 2026-07-12, the DD + CC site-purity split,
@@ -412,9 +412,10 @@ the block-local complexity class this project's cuts name, one floor above the C
 (the proof itself declares it a census input), not textbook, and reachable. The answer (gate
 `RealSeedCensusTests` in RCPsiSquared.Diagnostics.Tests, the PT-break count-change instrument,
 immune to the closest-pair masking that defeats gap-field scans at F_53/F_116 density): **count-change
-loci number 4/6/7/9 at N=5/7/9/11 across both R-parities.** The grades behind that count: the literal
+loci number 4/6/7/9 at N=5/7/9/11 across both R-parities, in q ∈ [0.2, 3] and steps of 0.01** (4/7/8/13
+along the whole axis in finer steps, simulations/f89_near_axis_count.py). The grades behind the census: the literal
 drop is probed exactly at N=5,7,9 and measured at N=11; the defective character is certified at N=5,7,9
-and classified (a defective EP2 at every locus, no certificate) at N=11, so the N=11 census is not by
+and classified (a defective EP2 at each of the nine loci, no certificate) at N=11, so the N=11 census is not by
 itself the corollary's full input; beyond N=11 the drop as a count is open, with the twinning degeneracy
 proved over ℚ(i) at every resonant N and the twins' departure from the real axis measured at N=11 and 17,
 and the character is open beyond N=11 as well. `Seed.cs` holds none of these grades; it holds the

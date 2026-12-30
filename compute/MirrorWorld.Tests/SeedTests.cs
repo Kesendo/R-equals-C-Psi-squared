@@ -26,7 +26,7 @@ public class SeedTests
     }
 
     // the mirror-image half: at even N there is no unmirrorable seat, every seat mirrors to another, so
-    // nothing is forced real and the surplus is 0 (the retraction's "no real-axis seed" is right HERE).
+    // nothing is forced real and the surplus is 0.
     [Theory]
     [InlineData(4)]
     [InlineData(6)]

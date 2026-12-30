@@ -63,8 +63,7 @@ public class FourModeEffectiveInspectionTests(ITestOutputHelper output)
     [Fact]
     public void MhPerBondViews_CrossBlockFrobenius_IsNonZeroForAllBonds()
     {
-        // The bond-position-dependent cross-block coupling drives the F86 universal-shape
-        // split. Every bond carries non-trivial cross-block content.
+        // Every bond couples the probe's two modes to the top pair.
         var block = new CoherenceBlock(N: 5, n: 1, gammaZero: 0.05);
         var eff = FourModeEffective.Build(block);
 

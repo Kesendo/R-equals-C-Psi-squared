@@ -8,11 +8,12 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Core.Tests.F86.Item1Derivation;
 
-/// <summary>Diagnostic for the k=31,32 failure of
-/// <c>C2FullBlockSigmaAnatomyTests.PredictDenominator_AtKHigherStretch_MatchesExtractedFromAnatomy</c>.
+/// <summary>Why the reading of D_k off the numerical block
+/// (<c>C2FullBlockSigmaAnatomyTests.PredictDenominator_AtWellConditionedK_MatchesExtractedFromAnatomy</c>)
+/// stops at k=30: at k=31,32 it misses its tolerance.
 ///
 /// <para>Finding: the small deviation (~2-4e-4) at k=31,32 is NOT a bug, it is Vandermonde
-/// extraction conditioning. The verification test extracts polynomial coefficients via a
+/// extraction conditioning. The reading takes polynomial coefficients from a
 /// double-precision Vandermonde solve, then checks <c>|coef·D − integer| &lt; 1e-4</c> with a
 /// FIXED ABSOLUTE tolerance. The integrality residual scales as <c>cond(V)·ε_machine</c>: as
 /// the Vandermonde size n = ⌊(k+1)/2⌋ grows (13 → 15 → 16), cond(V) grows (~7e7 → ~2e9 → ~8e9)
@@ -23,10 +24,8 @@ namespace RCPsiSquared.Core.Tests.F86.Item1Derivation;
 /// scale with D (k=31 has D=7.87e6 &gt; k=32's D=2.10e6, yet it tracks cond(V), not D); the
 /// worst-case <c>D·‖coef‖·cond·ε</c> bound over-shoots the actual residual by ~5 orders.</para>
 ///
-/// <para>Structural context: <c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> — the F86b
-/// obstruction proof (g_eff / D_k admit no closed form by the six explored routes).
-/// The k=31,32 verification rows are kept as a deliberate red signal; this diagnostic
-/// characterises that deviation, it does not suppress it.</para>
+/// <para>At k=31,32 and beyond the formula is compared with the exact pipeline
+/// (<c>PredictDenominator_AtAnyK_MatchesPipelineBitExact</c>).</para>
 /// </summary>
 public class PredictDenominatorDeviationDiagnosticTests
 {

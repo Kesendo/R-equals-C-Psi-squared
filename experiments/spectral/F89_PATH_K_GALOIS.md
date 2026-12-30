@@ -87,7 +87,7 @@ The S_8 certificate above generalises to all four paths, and the whole pipeline 
 
 ## Open / deferred
 
-- **F89 → F86 bridge: deferred.** Path-3's octic diabolic degeneracy at q ≈ 0.659 has merged eigenvalue Re(λ_EP) = −4γ which numerically matches F86's reported t_peak = 1/(4γ₀); whether this is a structural inheritance or an algebraic AT-rate-midpoint coincidence requires F86 itself to be on settled foundations first. (Note: F86a's own real-axis EP was retracted 2026-06-21, the `LocalGlobalEpLink` retraction note in [`ANALYTICAL_FORMULAS.md`](../../docs/ANALYTICAL_FORMULAS.md), so this is a coincidence between two now-clarified objects.) Cross-framework bridge claims to be revisited after F86 is restarted with a clean slate.
+- **F89 → F86 bridge: deferred.** Path-3's octic diabolic degeneracy at q ≈ 0.659 has merged eigenvalue Re(λ_EP) = −4γ which numerically matches F86's reported t_peak = 1/(4γ₀); whether this is a structural inheritance or an algebraic AT-rate-midpoint coincidence requires F86 itself to be on settled foundations first. Cross-framework bridge claims to be revisited after F86 is restarted with a clean slate.
 
 ## Reproduce
 

@@ -39,7 +39,7 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 /// JW track became the structurally honest path for deriving the closed-form Endpoint
 /// HWHM/Q_peak constant; the 2026-05-11 F90 bridge identity then numerically closed
 /// Direction (b'') by exhibiting the F89 path-(N−1) equivalence per bond, so the remaining
-/// JW-track work targets the analytical AT-locked F_a/F_b derivation rather than the
+/// JW-track work targets the analytical lift above the 2×2 model's floor rather than the
 /// numerical structure itself. T2 (<c>C2BlockJwDecomposition</c>, per-bond (k1, k2) bilinear
 /// coefficients) and T3 (<c>C2BondKModeProfile</c>, per-bond k-mode profile) build on this
 /// primitive.</para>

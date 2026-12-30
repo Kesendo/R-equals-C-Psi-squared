@@ -60,8 +60,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// ((1,1)×λ_A identity composition + R1's corner fold) propagated by Klein + the composed holomorphic (1,4)-fold
 /// spec(1,4)(q) = −spec(1,1)(q) − 2N (gate <c>RemainderR4InteriorExclusionTests</c>, Category R4INTERIOR); beyond
 /// N=5 the broad exclusion stays census (the intertwiner claim's N≥7 blocker). The gap byte-identity is DERIVED
-/// (the full-spectrum holomorphic fold, §7); Theorem A's D-half is CLOSED (twin-scalar). The octic is S₈, so no
-/// global radical form for the loci exists.
+/// (the full-spectrum holomorphic fold, §7); Theorem A's D-half is CLOSED (twin-scalar). The octic has the
+/// group S₈, so its roots λ(q) have no form by radicals in q.
 ///
 /// <para><b>What is live here.</b> The census node runs <see cref="MultiSectorMonodromyCensus.Run"/> at inspect
 /// time (via the AT-aware <see cref="SectorEpProbe.ProbeDefectiveAnywhere"/>), so the braid/node maps are recomputed
@@ -250,8 +250,8 @@ public sealed class SectorBraidWitness : IInspectable
             // from the trusted tools only: the memoized ReferenceDefectiveLoci, ProbeDefectiveAnywhere for the
             // defective cluster λ, and the AT-rate helper — no fresh scan, no reimplementation). This is the
             // per-locus evidence for the closed-form question: at N=4 the self-fold pins EVERY value to N/2 (Re λ
-            // = −N is the antiunitary fixed axis of the F89d map λ↦−λ̄−2N); at N≥5 the values are the non-radical
-            // P₁₀ mixtures (the octic is S₈, so no per-locus radical form — the numbers do not simplify).
+            // = −N is the antiunitary fixed axis of the F89d map λ↦−λ̄−2N); at N≥5 the eigenvector mixes several
+            // multiplets of the free modes, and no closed form is held for the values.
             var realLoci = loci.Where(q => Math.Abs(q.Imaginary) < 1e-9).OrderBy(q => q.Real).ToList();
             var mixtureRows = new List<string>();
             foreach (var q in realLoci)
@@ -268,15 +268,15 @@ public sealed class SectorBraidWitness : IInspectable
                          (_n == 4
                              ? "At N=4 the self-fold pins every value to ⟨n_diff⟩ = N/2 = 2: the F89d map λ↦−λ̄−2N is an "
                                + "antiunitary symmetry of the block itself, and Re λ = −N is its real-part fixed axis."
-                             : "At N≥5 there is no self-fold, so the values are free P₁₀ mixtures; they are non-radical "
-                               + "(the octic is S₈), so the OPEN target is the FUNCTION ⟨n_diff⟩(q) from the free-fermion "
+                             : "At N≥5 there is no self-fold, so the values are free P₁₀ mixtures; at N=5,6,7 the R-even half "
+                               + "has no form by radicals in q (S₁₈, S₃₂, S₅₃), so the OPEN target is the FUNCTION ⟨n_diff⟩(q) from the free-fermion "
                                + "mode geometry, not a per-locus closed form."),
                 provenance: NodeProvenance.Live);
 
             // Node 4c — the FREE-FERMION MODE GEOMETRY of the defective EP eigenvector (Head-1 derivation
             // engine): decompose v into the |k⟩⟨k₁,k₂| mode-product basis (JwBlockBasis) and read ⟨Ô⟩ from the
             // mode geometry. The diagonal approximation Σ|c_α|²·⟨Ô⟩_diag(α) uses the quantized overlap
-            // I(a,b) ∈ {1/(N+1), 3/(2(N+1))}; the off-diag remainder is the mode mixing within the δ-multiplet
+            // I(a,b) ∈ {1/(N+1), 3/(2(N+1)), 2/(N+1)}; the off-diag remainder is the mode mixing between triples
             // (δ = ε_k − ε_{k₁} − ε_{k₂}). This is the instrument for the closed-form ⟨n_diff⟩(q) reduction.
             var modeRows = new List<string>();
             foreach (var q in realLoci)
@@ -289,9 +289,9 @@ public sealed class SectorBraidWitness : IInspectable
                 displayName: $"free-fermion mode geometry of the defective EP eigenvector (N={_n})",
                 summary: (modeRows.Count == 0 ? "no real defective loci. " : string.Join("  ||  ", modeRows) + " ") +
                          "The overlap I(a,b) is quantized (1/(N+1) generic, 3/(2(N+1)) for a=b or chiral " +
-                         "a+b=N+1); ⟨Ô⟩ = v†Ôv/v†v (right eigenvector, Hermitian) is the amplitude-weighted " +
-                         "contraction over the δ-degenerate multiplet the defective eigenvector lives in. Reduce " +
-                         "that small multiplet to close ⟨n_diff⟩(q).",
+                         "a+b=N+1, 2/(N+1) for the middle mode with itself at odd N); ⟨Ô⟩ = v†Ôv/v†v (right " +
+                         "eigenvector, Hermitian) is the amplitude-weighted contraction over the free modes. The " +
+                         "defective eigenvector mixes several frequencies δ, so no single multiplet gives ⟨n_diff⟩(q).",
                 provenance: NodeProvenance.Live);
 
             // Node 5 — what remains open (stored: the proof's What-remains-open ledger, rewritten after the

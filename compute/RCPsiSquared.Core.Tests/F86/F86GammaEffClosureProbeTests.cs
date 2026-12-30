@@ -35,9 +35,7 @@ namespace RCPsiSquared.Core.Tests.F86;
 /// <para><b>Verdict (2026-05-14): (γ') refuted.</b> On the clean per-F71-orbit data the
 /// per-orbit pairwise 1/g_eff sums drift (no constant) and Σ(1/g_eff) scales
 /// additively with orbit count, so the per-class value is an orbit-mixing artefact, not a
-/// closure. Recorded in <c>PolarityInheritanceLink</c> direction (γ'); structural reason in
-/// <c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> § "The diagnosis": g_eff is not a spectral
-/// primitive, so a closure among 1/g_eff values cannot hold.</para>
+/// closure. Recorded in <c>PolarityInheritanceLink</c> direction (γ').</para>
 /// </summary>
 public class F86GammaEffClosureProbeTests
 {
@@ -47,7 +45,7 @@ public class F86GammaEffClosureProbeTests
     private static CoherenceBlock C2Block(int N) => new(N: N, n: 1, gammaZero: 0.05);
 
     // g_eff = 2·BareDoubledPtfXPeak / Q_peak  — PolarityInheritanceLink.ClosedFormCompositionNote:
-    // r_Q = BareDoubledPtfXPeak·Q_EP − 2 = 4.39382/g_eff − 2, with Q_peak = 2 + r_Q.
+    // r_Q = Q_peak − 2 = 4.39382/g_eff − 2.
     private static double GEffFromQPeak(double qPeak) =>
         2.0 * C2HwhmRatio.BareDoubledPtfXPeak / qPeak;
 

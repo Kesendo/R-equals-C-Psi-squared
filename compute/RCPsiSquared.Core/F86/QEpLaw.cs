@@ -10,11 +10,8 @@ namespace RCPsiSquared.Core.F86;
 /// coalesces (PROOF_F86A_EP_MECHANISM Statement 1).
 ///
 /// <para>Tier 1 derived in the 2-level reduction. <c>Q_EP = 2/g_eff</c> is a DEFINITION
-/// (g_eff := σ_0); it is NOT "the full block-L exceptional-point position, bit-exact". The full
-/// (n, n+1) block-L is genuinely NON-NORMAL near Q_peak, but that definitional channel
-/// crossing is not a bit-exact full-block EP. Separate narrow real-axis defective seeds are
-/// certified at N=5,7,9 and classified, uncertified, at N=11; the large sampled Petermann peak is finite and grid-sensitive (see
-/// <see cref="LocalGlobalEpLink"/>, now an OpenQuestion). At c=2, σ_0 rises
+/// (g_eff := σ_0); it is NOT an exceptional point of the full (n, n+1) block, whose own ones lie at
+/// other Q (see <see cref="LocalGlobalEpLink"/>). At c=2, σ_0 rises
 /// with N to √(3 + 3√3) = 2.8629 at J = 1 (<see cref="SigmaZeroLimitClaim"/>); at N=7 it is 2√2.</para>
 /// </summary>
 public sealed class QEpLaw : Claim

@@ -13,21 +13,21 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 /// <see cref="C2BondLQProjection"/>'s ‖xB(Q)‖_F, with parabolic Q_peak refinement and HWHM
 /// extraction per bond.
 ///
-/// <para>Builds on <see cref="C2BondLQProjection"/> (single-Q snapshot) by sweeping the
-/// projection norm across a Q-grid and extracting the per-bond Q_peak / KMax / HWHM via
-/// the standard <see cref="ParabolicPeakFinder"/>. The empirical Q-sweep at N=8 (single-Q
-/// reconnaissance) showed a clear resonance peak near Q≈2 with bond-distinct peak height
-/// (Endpoint ~40 vs Innermost ~62), consistent with the BareDoubledPtfXPeak ≈ 2.197
-/// anchor from prior Direction-(b) work.</para>
+/// <para>The norm is large where the eigenvector matrix R(Q) of the block is badly conditioned,
+/// beside the block's own exceptional points. On the
+/// default grid all bonds of one block peak beside the same one, near Q = 2.13, 1.57, 1.84, 2.06 at
+/// N = 5..8, and only the height depends on the bond (at N = 8: 45.0 at the ends, 66.5 to 70.4
+/// inside). The eigenvectors are taken at length 1 (<see cref="EvdExtensions.UnitEigenVectors"/>);
+/// both the heights and the place of the highest peak depend on that.</para>
 ///
-/// <para><b>Class-level Tier: Tier2Verified.</b> Numerical Q-grid scan witness; the
-/// peak structure is empirically robust but the closed-form Endpoint vs Interior Q_peak
-/// and HWHM constants are not yet derived from this lens. Tier1 promotion path: express
-/// R(Q) analytically and integrate ‖xB(Q)‖_F to closed form.</para>
+/// <para><b>Class-level Tier: Tier2Verified.</b> A scan on a grid. The position and the width of the
+/// resonance curve K_b(Q), which do depend on the bond, are <see cref="C2HwhmRatio"/>'s.</para>
 ///
-/// <para>Default Q-grid is fine-grained around the empirical peak Q∈[1.5, 3.0] with 41
-/// points (dQ = 0.0375). Pass a custom grid for wider scans or comparison against
-/// <see cref="ResonanceScan.DefaultQGrid"/>.</para>
+/// <para>The default grid is [1.5, 3.0] with 41 points (dQ = 0.0375), a part of the axis. Outside it
+/// the norm can rise to more than inside: at N = 6 near Q = 0.935, at N = 7 near 3.03. Which
+/// exceptional point gives the largest value depends on the grid, and on a wider one also on the
+/// bond: at N = 5 on [0.5, 4.0] the end bonds peak near Q = 1.10, the inner ones near 2.15. Pass a
+/// custom grid for wider scans.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1' Direction (b'') (JW track) +
 /// <c>docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md</c>.</para>
@@ -53,9 +53,7 @@ public sealed class C2BondLQPeakScan : Claim
     /// <summary>Maximum |XbNormAtPeak_b − XbNormAtPeak_{N-2-b}| over 2-bond F71 orbits.</summary>
     public double MaxF71MirrorDeviationKMax { get; }
 
-    /// <summary>Default Q-grid centred on the empirical L(Q)-resonance peak: 41 points
-    /// spanning [1.5, 3.0], dQ ≈ 0.0375. Tuned for parabolic refinement against the
-    /// BareDoubledPtfXPeak ≈ 2.197 anchor from prior Direction-(b) work.</summary>
+    /// <summary>Default Q-grid: 41 points spanning [1.5, 3.0], dQ = 0.0375.</summary>
     public static IReadOnlyList<double> DefaultQGrid()
     {
         var g = new double[41];
@@ -86,7 +84,7 @@ public sealed class C2BondLQPeakScan : Claim
             double j = grid[iQ] * block.GammaZero;
             ComplexMatrix L = decomp.D + (Complex)j * decomp.MhTotal;
             var evd = L.Evd();
-            var R = evd.EigenVectors;
+            var R = evd.UnitEigenVectors();
             var Rinv = R.Inverse();
             for (int b = 0; b < numBonds; b++)
             {

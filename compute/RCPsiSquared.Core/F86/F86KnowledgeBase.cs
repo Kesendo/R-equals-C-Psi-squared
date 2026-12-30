@@ -32,15 +32,12 @@ namespace RCPsiSquared.Core.F86;
 ///         c=2-only the live orbit-K and full-block σ-anatomy tables.</item>
 ///   <item><b>Retracted</b>: the refuted F86 closed forms / mechanisms
 ///         (<see cref="RetractedClaim.Standard"/>): the two 2026-05-02 Q_peak csc(...)
-///         conjectures plus the 2026-06-21 F86a real-axis-EP mechanism (no eigenvalue
-///         coalescence on the real Q axis; the Petermann factor is genuine non-normality,
-///         not an EP artifact).</item>
+///         conjectures plus the F86a mechanism that placed an exceptional point of the full
+///         block at the toy's Q_EP (the block's own lie at other Q).</item>
 ///   <item><b>Open questions</b>: <see cref="F86OpenQuestions.Standard"/>, the items still
-///         missing for full Tier-1 promotion, plus <see cref="LocalGlobalEpLink"/> (demoted to
-///         <see cref="Knowledge.Tier.OpenQuestion"/> by the F86a-retraction 2026-06-21:
-///         genuine non-normality on the real axis; the "no real-axis EP" was corrected 2026-07-07
-///         (F89 locates a real-axis defective seed, PROOF_F86A section The real-axis EP), the DISTINCT
-///         off-axis complex-Q question stays open), followed by the 4-mode insufficiency
+///         missing for full Tier-1 promotion, plus <see cref="LocalGlobalEpLink"/> (how the
+///         block's own exceptional points are related to the toy's EP and to the
+///         FRAGILE_BRIDGE threshold), followed by the 4-mode insufficiency
 ///         note.</item>
 /// </list>
 /// </summary>
@@ -75,7 +72,7 @@ public sealed class F86KnowledgeBase : IInspectable
     public FullIrreducibleSrpClassQuestion FullIrreducibleSrpClass { get; }
     public F71MirrorInvariance F71Mirror { get; }
     public SigmaZeroChromaticityScaling Sigma0Scaling { get; }
-    /// <summary>F86 c=2 HWHM_left/Q_peak prediction per BondSubClass (Tier 1 candidate):
+    /// <summary>F86 c=2 HWHM_left/Q_peak prediction per BondSubClass (Tier 2 empirical):
     /// the envelope floor 0.72648928 IS derived (`C2BareDoubledPtfClosedForm`); per-sub-class
     /// (alpha, beta) are a line through the N=5..8 envelope anchors. Block-independent
     /// meta-claim.</summary>
@@ -91,11 +88,9 @@ public sealed class F86KnowledgeBase : IInspectable
     private readonly Lazy<C2UniversalShapeDerivation?> _c2UniversalShape;
 
     /// <summary>Block-independent meta-claim: the F86 EP / FRAGILE_BRIDGE threshold-EP2 (two qubits per chain) comparison.
-    /// <see cref="Knowledge.Tier.OpenQuestion"/> after the F86a-retraction 2026-06-21
-    /// (demoted from Tier2Verified): the full Σγ=N·γ₀ block is genuinely strongly non-normal
-    /// near Q_peak, but that sampled peak is not itself an EP; narrow real-axis defective
-    /// seeds are separately certified at N=5,7,9 and classified, uncertified, at N=11. Whether it has an off-axis
-    /// defective EP at all, and thus the "same EP" link to FRAGILE_BRIDGE, is open. The
+    /// <see cref="Knowledge.Tier.OpenQuestion"/>: the full Σγ=N·γ₀ block has exceptional points of
+    /// its own, at c=2 on the real axis at N=4, 5, 7, 9 and 11 and beside it at N=6 and 8, none of them at the
+    /// toy's Q_EP; how they are related to the toy's EP and to FRAGILE_BRIDGE is open. The
     /// surviving shared substrate is the shifted-generator P-type anticommutation. Exposed at the KB root for any
     /// block, not just c=2. Lazy: a single static-data Claim with no compute cost.</summary>
     public LocalGlobalEpLink LocalGlobalEpLink => _localGlobalEpLink.Value;
@@ -120,9 +115,9 @@ public sealed class F86KnowledgeBase : IInspectable
     /// {1.5, 2.5} via composition of two Tier1Derived parents: idealised <see cref="QEpLaw"/>
     /// at g_eff = 1 (Q_EP_central = 2) and <see cref="Symmetry.HalfAsStructuralFixedPointClaim"/>
     /// (polarity magnitude r = 1/2). Companion to <see cref="PolarityInheritanceLink"/>
-    /// (Tier2Verified, holds the measured witness table with up to ~10% finite-size deviation):
-    /// the schema is Tier1Derived, the measured value is Tier2Verified, the closed form
-    /// for the deviations is blocked by PROOF_F86B_OBSTRUCTION (six tested routes).
+    /// (Tier2Verified, holds the measured witness table): the schema is Tier1Derived, the
+    /// measured value is Tier2Verified, and no closed form of the values is held
+    /// (PROOF_F86B_OBSTRUCTION, six tested routes).
     /// Block-independent; resolves to a process-wide
     /// <see cref="PolarityPairQPeakDecompositionClaim.Shared"/> singleton.</summary>
     public PolarityPairQPeakDecompositionClaim PolarityPairQPeakDecomposition =>
@@ -166,11 +161,11 @@ public sealed class F86KnowledgeBase : IInspectable
     private readonly Lazy<IbmBlockCpsiHardwareTable> _ibmBlockCpsiHardwareTable;
 
     /// <summary>F90 c=2 ↔ F89 bridge identity (Tier1Derived): F86 c=2 K_b(Q,t)
-    /// IS F89 path-(N−1) (SE,DE) per-bond Hellmann-Feynman, modulo the J convention J_F89 = J_F86/2
+    /// is half of F89 path-(N−1)'s (SE,DE) per-bond derivative at Q/2, since J_F89 = J_F86/2
     /// (operator-exact: ‖L_F86(J) − L_F89(J/2)‖ = 0 at N=5..8).
     /// Verified at all 22 bonds across N=5..8 to 10⁻¹⁰, plateau orbits included. Resolves
-    /// Direction (b'') (full block-L derivation, NOT 4-mode) numerically Tier-1; closed-form
-    /// HWHM_left/Q_peak per bond class via F89's AT-locked F_a/F_b structure remains the
+    /// Direction (b'') (full block-L derivation, NOT 4-mode) numerically Tier-1; a closed form of
+    /// HWHM_left/Q_peak per bond class remains the
     /// analytical target. Block-independent meta-claim — the bridge identity holds for any
     /// c=2 block N ≥ 3. See <c>docs/proofs/PROOF_F90_F86C2_BRIDGE.md</c>.</summary>
     public F90F86C2BridgeIdentity F89BridgeIdentity => _f89BridgeIdentity.Value;
@@ -328,7 +323,7 @@ public sealed class F86KnowledgeBase : IInspectable
 
         FourModeInsufficiencyNote = new InspectableNode(
             "4-mode minimal effective insufficient",
-            summary: "Interior HWHM/Q ≈ 0.74 partially preserved, Q_peak shifted ~2× and Endpoint goes off-grid; more modes needed for full Tier 1 (PROOF_F86_QPEAK Item 1')");
+            summary: "Read at the first maximum, the four modes keep the Interior class's ratio HWHM/Q (0.740 to 0.762 at N=5..8, the block has 0.752 to 0.760), but neither its position (Q_peak 1.48 to 3.08 against 1.48 to 1.61) nor its height (the block's |K| is 2.7 to 8.6 times larger); the Endpoint class loses all three. More modes are needed for full Tier 1 (PROOF_F86_QPEAK Item 1')");
     }
 
     /// <summary>Compare measured Interior + Endpoint peaks against the predictions; returns
@@ -372,8 +367,8 @@ public sealed class F86KnowledgeBase : IInspectable
             yield return InspectableNode.Group("open questions",
                 OpenQuestions.Cast<IInspectable>()
                     .Append(FullIrreducibleSrpClass)
-                    // LocalGlobalEpLink (OpenQuestion since the F86a-retraction 2026-06-21):
-                    // whether the full Σγ=N·γ₀ block has an off-axis defective EP at all.
+                    // LocalGlobalEpLink (OpenQuestion): how the block's own exceptional points are
+                    // related to the toy's EP and to the FRAGILE_BRIDGE threshold.
                     .Append(LocalGlobalEpLink)
                     .ToArray());
 
@@ -434,9 +429,8 @@ public sealed class F86KnowledgeBase : IInspectable
         yield return PerOrbitSubstructure;
         yield return PolarityInheritanceLink;
         yield return IbmBlockCpsiHardwareTable;
-        // LocalGlobalEpLink is NOT yielded here: it was demoted Tier2Verified → OpenQuestion
-        // by the F86a-retraction 2026-06-21, so it now displays under the "open questions"
-        // group (see Children) to keep the tier-group labels honest (guarded by
+        // LocalGlobalEpLink is NOT yielded here: it is an OpenQuestion and displays under the
+        // "open questions" group (see Children) to keep the tier-group labels honest (guarded by
         // F86KnowledgeBase_TierGroups_HoldOnlyClaimsOfMatchingTier).
     }
 

@@ -39,16 +39,9 @@ public class C2BondLensComparisonTests
         }
     }
 
-    // **Cross-lens divergence finding (verified N=5..7):** the EP-Q_peak (sharp ‖xB(Q)‖_F
-    // peak) and the K-Q_peak (broad K_b(Q, t_peak) peak) differ both in scale (the EP-Q_peak
-    // tracks bond's effective Q_EP_b, K-Q_peak is broader t-averaged structure) and in
-    // bond-class ordering. At N=7:
-    //   Endpoint: EP-Q_peak = 1.84, K-Q_peak = 2.53 (K > EP)
-    //   Innermost: EP-Q_peak = 1.84, K-Q_peak = 1.49 (K < EP)
-    //   Flanking b=1: EP-Q_peak = 1.84, K-Q_peak = 4.00 (escaping the Q-grid upper bound!)
-    // The flanking-Interior far maximum (the global reading; its canonical first maximum
-    // stays near 1.7, see PerF71OrbitObservation) is already detectable in the K-Lens at N=7. EP-Lens
-    // does NOT see this escape because it tracks Q_EP_b which stays bounded.
+    // The peak of ‖xB(Q)‖_F stands beside an exceptional point of the block, the same for every bond;
+    // the peak of the resonance curve max_t |K_b(Q, t)| moves with the bond. At N=7 the first stands
+    // at 1.84 for every bond, the second at 2.56 (b=0), 1.70 (b=1) and 1.50 (b=2).
     [Theory]
     [InlineData(5)]
     [InlineData(6)]

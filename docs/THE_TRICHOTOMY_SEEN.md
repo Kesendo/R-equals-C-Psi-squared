@@ -96,17 +96,14 @@ witness reads the eigenspace instead: `r = 1/‖P‖₂` of its spectral project
 mode is the per-mode Petermann rigidity and at a degeneracy does not depend on the basis. Where the
 slowest rate is shared by several eigenvalues, `|Im|` is the largest among them and `r` the smallest.
 
-A caveat on this instrument, and what the EP-ness actually rests on. `r` here is **eig-based** (it reads
-`r = 1/√K` from a single eigendecomposition); that is the same family that *misfired* for F86a (it read
-`r → 0` on a non-defective near-degeneracy). For the chain coherence horizon it is **vindicated**: it
-agrees with an artifact-free re-verification (gate-first on known defective + diabolic toys, and a diabolic
-control on the same object at γ=0), but only because this object genuinely *is* defective; eig-rigidity
-alone cannot tell a defective EP from a near-degenerate simple pair. So the EP-ness here rests on the
-**artifact-free measure**: the coalescing `(m,m)` pair has **departure-from-normality ≈ 4** as the
-pair-split → 0, **geometric multiplicity 1 < algebraic multiplicity 2**, the Schur off-diagonal equal to
-that departure value (the literal Jordan coupling), and the two compression-eigenvectors **merge**
-(`|cos| → 1`). That is the defective Jordan structure, established without eig-based eigenvectors. The eig-`r`
-below is a (here-corroborated) *corroboration* of it, not the load-bearing certificate.
+A caveat on this instrument, and what the EP-ness actually rests on. `r = 1/√K` is read here from a single
+eigendecomposition. It is small beside an exceptional point as well as at it, and it can be small with none
+near, so a small `r` at one `Q` decides nothing. What shows the chain's coherence horizon to be one is a
+**limit** (checked on known defective and diabolic toys, with a diabolic control on the same object at γ=0): as
+`Q → Q*` the split of the coalescing `(m,m)` pair closes while the **departure from normality** of its 2×2
+compression stays near 4, in units of γ. So at `Q*` two equal eigenvalues share one eigenvector, a Jordan block
+whose coupling is that departure; where two independent modes cross, the departure goes to 0 with the split. The
+eig-`r` below *corroborates* it and is not the load-bearing certificate.
 
 Pin the half-filling `(m,m)` coherence sector and sweep `Q` through the transition (the route row only
 sees `r` while that sector is the survivor; pinning shows the whole curve):
@@ -129,9 +126,8 @@ the witness by topology. The rigidity **measures** them, from a different observ
 collapses (`r → 0`) coincident with the oscillation birth, and it lands exactly on the closed-form `Q*(N)`.
 The ring's `r` stays bounded with its dip and its onset at different `Q` (a crossing); the star's `r` dips
 but stays bounded and no oscillation is ever born (frozen). Three names become one measured axis, with the
-chain-vs-ring **EP/crossing distinction now resting on the artifact-free defective-Jordan measure above**
-(departure-from-normality, geometric < algebraic multiplicity, eigenvector merge); the eig-`r` here
-corroborates it but is the F86a-misfire-prone family, so it is the corroboration, not the proof.
+chain-vs-ring **EP/crossing distinction resting on the limit above** (the split closes, the departure from
+normality stays); the eig-`r` here corroborates it and is not the proof.
 
 ### The Petermann factor
 
@@ -157,19 +153,16 @@ artifacts**. Sitting on an essentially unresolvable coalescence, `Kmax` swings b
 re-verification taught: at a true coalescence the *height* and the *fitted exponent* are where the grid
 lands, not physics). So none of those magnitudes is load-bearing.
 
-What **is** robust, the load-bearing fact, established artifact-free (gate-first on known defective +
-diabolic toys, with a diabolic control on the same object at γ=0), is the **defective Jordan structure** of
-the coalescing `(m,m)` pair: as the pair-split → 0 its **departure-from-normality → ≈ 4**, its **geometric
-multiplicity (1) is strictly below its algebraic multiplicity (2)**, the Schur off-diagonal equals that
-departure value (the literal Jordan coupling), and the two compression-eigenvectors **merge** (`|cos| → 1`).
-That is a genuine second-order **defective** exceptional point, read without eig-based eigenvectors. The ring stays
+What **is** robust, the load-bearing fact, is the **defective Jordan structure** of the coalescing `(m,m)`
+pair, read as the limit above: its split closes as `√(Q − Q*)` while its departure from normality stays near 4.
+That is a genuine second-order **defective** exceptional point. The ring stays
 bounded (a level crossing is not an EP), and so does the star's survivor, though not for want of a
 coalescence: at N=4 its slowest level is a degenerate real pair heading for one, at `Q = 2`, where two
 such pairs merge at `λ = −4γ` and split into two coincident complex pairs (`±0.063i` at `Q = 2.001`, `±0.199i` at
 `2.01`, the square root of an EP). At `Q ≈ 1.85` another level overtakes it and becomes the survivor,
 so the survivor's `K` peaks there, at about 32 (`r ≈ 0.18`), and the coalescence stays in a level that
 is no longer the slowest. The chain-vs-ring EP/crossing distinction therefore rests on
-this artifact-free measure; the eig-`K`/`r` curve above corroborates it but is the F86a-misfire-prone family.
+this limit; the eig-`K`/`r` curve above corroborates it.
 
 Physically: at the horizon the longest-lived coherence becomes a **defective, self-orthogonal** mode (its
 left and right eigenvectors coalesce), and so it is the point of **maximal sensitivity**, the same fragility

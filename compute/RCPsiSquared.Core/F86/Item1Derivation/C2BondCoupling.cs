@@ -19,8 +19,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 ///   <item><b>B2 (cross-block, off-diagonal 2×2):</b> entries V_b[α, j] for α ∈ {0, 1},
 ///   j ∈ {2, 3} via <see cref="CrossBlockEntry"/>, plus the
 ///   <see cref="CrossBlockWitnesses"/> collection tagged by <see cref="BondClass"/>.
-///   This is the bond-position-dependent block: its Frobenius norm splits Endpoint vs
-///   Interior and is the algebraic seed of the F86 universal-shape statement.</item>
+///   Its Frobenius norm depends on where the bond sits.</item>
 ///   <item><b>B3 (SVD-block, bottom-right 2×2):</b> entries V_b[j, k] for j, k ∈ {2, 3}
 ///   via <see cref="SvdBlockEntry"/>; same Tier 2 inheritance from A3 as the cross-block.
 ///   Plus <see cref="AsMatrix"/> assembling the full 4×4 V_b from the three sub-blocks
@@ -36,19 +35,17 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// probe-block (B1) is structurally Tier 1 derived in isolation, but the cross-block (B2)
 /// inherits A3's Tier 2 obstruction: |u_0⟩ and |v_0⟩ are taken from
 /// <see cref="C2InterChannelAnalytical"/>, and at even N the top singular value σ_0 of
-/// V_inter is exactly degenerate (deg = 2 at N=6, N=8). Inside that 2D top eigenspace the
-/// "top SVD vector" is library-dependent (MathNet vs numpy disagree), so the cross-block
-/// entries match <c>FourModeEffective.MhPerBondEff[b][α, j]</c> at 1e-12 (library-internal
-/// consistency) but are not closed-form-in-N. The Tier 1 promotion path noted in A3's
-/// PendingDerivationNote is to lift to projector-overlap onto the 2D top eigenspace, which
-/// IS unique. Until then, the per-(N, b, BondClass) numerical witnesses in
-/// <see cref="CrossBlockWitnesses"/> are the OOP carry of the partial finding.</para>
+/// V_inter is exactly degenerate (deg = 2 at N=6, N=8); <c>InterChannelSvd</c>
+/// takes the reflection-even direction there, the one the dynamics uses. The cross-block
+/// entries match <c>FourModeEffective.MhPerBondEff[b][α, j]</c> at 1e-12 but are not
+/// closed-form-in-N; the per-(N, b, BondClass) numerical witnesses in
+/// <see cref="CrossBlockWitnesses"/> carry them.</para>
 ///
 /// <para><b>Two structural facts:</b></para>
 /// <list type="bullet">
-///   <item><b>F73 sum-rule (generalised):</b> M_H_total = Σ_b M_H_per_bond[b] is diagonal in
-///   the channel-uniform basis ⇒ Σ_b V_b[α, β] = 0 for α ≠ β. Each individual V_b[α, β] is
-///   generically off-diagonal; the sum vanishes by the bond-uniform-J identity.</item>
+///   <item><b>F73, bond by bond:</b> V_b[α, β] = 0 for α ≠ β at every bond b, not only in the
+///   sum: where a ket hop carries a uniform channel vector to the other distance, the bra hop on
+///   the same bond carries it there too, with the opposite sign.</item>
 ///   <item><b>Per-bond entries:</b> Probe-block via direct projection
 ///   <c>V_b[α, β] = ⟨c_α | M_H_per_bond[b] | c_β⟩</c>; cross-block via
 ///   <c>V_b[α, j] = ⟨c_α | M_H_per_bond[b] | x_j⟩</c>; SVD-block via
@@ -74,8 +71,9 @@ public sealed class C2BondCoupling : Claim
 
     /// <summary>One <see cref="CrossBlockWitness"/> per bond, in bond-index order, tagged
     /// with <see cref="BondClass"/>. Captures the cross-block 2×2 entries V_b[α, j]
-    /// (α ∈ {0, 1}, j ∈ {2, 3}) plus the Frobenius norm — the magnitude indicator that
-    /// drives the Endpoint vs Interior split.</summary>
+    /// (α ∈ {0, 1}, j ∈ {2, 3}) plus the Frobenius norm. The norm depends on where the bond
+    /// sits, smaller at the Endpoint than in the Interior mean at N = 5..8; it does not explain
+    /// the order of HWHM_left/Q_peak, which is the other way round.</summary>
     public IReadOnlyList<CrossBlockWitness> CrossBlockWitnesses { get; }
 
     /// <summary>Public factory: validates c=2, builds the channel-uniform + SVD-top
@@ -361,7 +359,7 @@ public sealed class C2BondCoupling : Claim
 
     public override string Summary =>
         $"full 4×4 V_b: probe (α,β∈{{0,1}}) + cross (α∈{{0,1}}, j∈{{2,3}}) + SVD (j,k∈{{2,3}}); " +
-        $"F73 sum-rule Σ_b V_b[α,β]=0 for α≠β; cross-block Frobenius BondClass-tagged; " +
+        $"V_b[α,β]=0 for α≠β at every bond; cross-block Frobenius BondClass-tagged; " +
         $"anti-Hermitian V_b + V_b† = 0 (1e-10) ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren

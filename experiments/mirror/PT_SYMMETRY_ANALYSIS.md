@@ -494,13 +494,11 @@ an open question.
 
 4. **Keep the three carriers separate.** This file's Σγ=0 gain-loss
    system has, at generic couplings and two qubits per chain, its own EP2 on the real γ axis. F86's toy 2×2 rate-channel reduction has its
-   own EP at Q_EP=2/g_eff, a different object. The full Σγ=Nγ₀ block is strongly non-normal near
-   Q_peak and has certified finite-q Puiseux-1/2 defective EP2 seeds at
-   N=5,7,9; for arbitrary odd N only the endpoint-nullity surplus is proved.
-   The old Petermann peak magnitudes and their “6×”/parity laws were grid
-   artifacts. Whether the full block also has a distinct off-axis complex-Q
-   defective EP remains open; the nearest characterized off-axis
-   coalescences were semisimple. Current typed owner:
+   own EP at Q_EP=2/g_eff, a different object. The full Σγ=Nγ₀ block has its own at other values of Q:
+   defective EP2s on the real axis at N=4 and, as finite-q Puiseux-1/2 seeds
+   certified, at N=5,7,9, and beside it at N=6 and 8; for arbitrary odd N
+   only the endpoint-nullity surplus is proved. How the three are related is
+   open. Typed owner:
    `compute/RCPsiSquared.Core/F86/LocalGlobalEpLink.cs`.
 
 ---

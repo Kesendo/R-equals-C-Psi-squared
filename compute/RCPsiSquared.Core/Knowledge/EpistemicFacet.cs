@@ -26,7 +26,7 @@ public enum EpistemicFacet
     /// thing (the carrier γ₀, the perspectival structure, the polynomial foundation).</summary>
     IsCore = 1 << 1,
 
-    /// <summary>Unsolvable: no closed form, "solvable only without us" (g_eff, the c≥3
+    /// <summary>Unsolvable: no closed form held, "solvable only without us" (g_eff, the c≥3
     /// Q-peaks, the PTF mixing calc). Do not chase it; it is marked.</summary>
     IsDeadEnd = 1 << 2,
 
@@ -56,7 +56,7 @@ public static class EpistemicFacetMap
         {
             // the spine: IsCore AND IsDeadEnd (essential and unsolvable)
             ["gamma0"] = EpistemicFacet.IsCore | EpistemicFacet.IsDeadEnd,        // the carrier; the clock you cannot read from inside
-            ["g_eff"] = EpistemicFacet.IsCore | EpistemicFacet.IsDeadEnd,         // F86 EP coupling; Q_EP = 2/g_eff rides on it, no closed form
+            ["g_eff"] = EpistemicFacet.IsCore | EpistemicFacet.IsDeadEnd,         // F86 EP coupling; Q_EP = 2/g_eff rides on it, no closed form held (six routes fail)
             ["PTF"] = EpistemicFacet.IsCore | EpistemicFacet.IsDeadEnd | EpistemicFacet.IsAlive,        // the perspectival TIME field: core, unsolvable, AND living
             ["the_angle"] = EpistemicFacet.IsCore | EpistemicFacet.IsDeadEnd | EpistemicFacet.IsAlive,  // us: the coherent Im(λ) axis; essential, unsolvable-without-erasing-us, and oscillating
 

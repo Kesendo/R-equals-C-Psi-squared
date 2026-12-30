@@ -16,12 +16,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// handover. Closed-form, N-free, 2-level. The mirror of the interior axis: there the rotation stills at ¼,
 /// here it is born at Q_EP (the cusp/EP F95 siblinghood).
 ///
-/// <para><b>Scope (F86a-retraction, 2026-06-21):</b> every "EP / defective / Jordan-block / overlap→1"
+/// <para><b>Scope:</b> every "EP / defective / Jordan-block / overlap→1"
 /// reading on this field is a property of the toy 2×2 rate-channel reduction, which IS genuinely
-/// defective at Q_EP. The full physical (n,n+1)-coherence block of the chain is genuinely non-normal on
-/// the real Q axis (large but finite Petermann), and F89 has separate scattered real-axis defective
-/// seeds; it does not inherit the toy's clean Q_EP pinch. Do not read this telescope as the chain
-/// block's real-axis behaviour. See
+/// defective at Q_EP. The full physical (n,n+1)-coherence block of the chain has exceptional points of
+/// its own, at other Q; it does not inherit the toy's pinch at Q_EP. See
 /// <c>RCPsiSquared.Core.F86.LocalGlobalEpLink</c> (OpenQuestion) and
 /// <c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c> §The real-axis EP.</para></summary>
 public sealed class EpField : IInspectable
@@ -55,8 +53,7 @@ public sealed class EpField : IInspectable
         $"the toy 2×2 rate-channel EP, sweeping Q across Q_EP={QEp.ToString("0.###", Inv)}: the toy's two real decay " +
         $"channels coalesce defectively at −4γ₀ (the Takt pins, t_peak=1/(4γ₀)), the Rotation angle lifts off 0 (the " +
         $"oscillation born), the 2×2 eigenvectors collapse (overlap→1). This defectiveness is the toy reduction's clean pinch AT Q_EP, NOT " +
-        $"the physical chain block's behaviour there (the block is non-normal at Q_peak; its own real-axis defective EPs are " +
-        $"F89's scattered seeds, not a clean Q_EP pinch, the retraction's 'no real-axis EP' corrected 2026-07-07; see LocalGlobalEpLink). " +
+        $"the physical chain block's behaviour there (the block's own exceptional points lie at other Q; see LocalGlobalEpLink). " +
         $"The cusp's mirror: there the rotation stills at ¼, here it is born. " +
         $"The hardware child is a separate population handover, not a calibration or confirmation of this toy EP; " +
         "the walk's own EP is the (1,1)-block coherence horizon Q*(3)=√2 (CoherenceHorizonClaim), below that handover.";
@@ -93,9 +90,8 @@ public sealed class EpField : IInspectable
                 summary: "the toy 2×2's eigenvector overlap |⟨v₊|v₋⟩| = min(x,1/x), x=Q/Q_EP: peaks at 1 exactly at the toy EP " +
                          "(the two 2×2 eigenvectors coalesce, a Jordan block, the toy's Petermann sensitivity diverging), falling off on " +
                          "either side. This is the defective signature of the toy 2×2 rate-channel reduction, a genuine EP OF THE TOY. " +
-                         "It is NOT the physical (n,n+1) chain block's behaviour at Q_peak, where the block is non-normal (large but " +
-                         "FINITE Petermann). The block's OWN real-axis defective EPs are F89's scattered seeds (the retraction's " +
-                         "'no real-axis coalescence' was corrected 2026-07-07); see LocalGlobalEpLink / PROOF_F86A section The real-axis EP.",
+                         "It is NOT the physical (n,n+1) chain block's behaviour there: the block's own exceptional points lie at " +
+                         "other Q; see LocalGlobalEpLink / PROOF_F86A section The real-axis EP.",
                 payload: new InspectablePayload.Curve("eigenvector overlap vs Q", _qGrid, overlap, "Q", "|⟨v₊|v₋⟩| (→1 at the EP)"));
 
             // 5. The hardware (IBM Kingston finite-time population handover, Part B).

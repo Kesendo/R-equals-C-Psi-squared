@@ -19,9 +19,9 @@ namespace RCPsiSquared.Core.F71;
 ///
 /// <para>Per-F71-orbit substructure: even within the bond-mirror grouping, central
 /// (self-paired) bonds give a different Q_peak from flanking bonds. F71 gives the pairing,
-/// not the value: e.g. c=2 N=6 central b=2 → 1.436 vs flanking b=1, b=3 → 1.616.</para>
+/// not the value: e.g. c=2 N=6 central b=2 → 1.428 vs flanking b=1, b=3 → 1.637.</para>
 ///
-/// <para>This is the link between F71 (kinematic, c₁ vac+SE) and F86 (EP-rotation universality,
+/// <para>This is the link between F71 (kinematic, c₁ vac+SE) and F86 (one relative-Q shape,
 /// K_CC_pr on (n, n+1)); cf. <see cref="C1MirrorIdentity"/> and the F86 typed knowledge base.</para>
 /// </summary>
 public sealed class F86MirrorGeneralisationLink : Claim

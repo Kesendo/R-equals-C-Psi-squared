@@ -2458,7 +2458,7 @@ def verify_final_five_repairs():
         "compute/RCPsiSquared.Diagnostics/Foundation/EpField.cs": (
             ("Q_Lindblad = 2 Q_label", "Q*(3)=√2",
               "The cusp's mirror: there the rotation stills at ¼, here it is born.",
-              "population handover", "F89's scattered seeds"),
+              "population handover", "the block's own exceptional points lie at"),
             ("at the same Q_EP", "post-EP regime it opens", "critical-damping",
              "has NO defective EP there (eigenvalues simple)")),
         "compute/RCPsiSquared.Diagnostics/Foundation/ExceptionalPointClock.cs": (
@@ -2597,7 +2597,7 @@ def verify_final_five_repairs():
              "chip telling us its true γ₀")),
         "compute/RCPsiSquared.Core/F86/PolarityPairQPeakDecompositionClaim.cs": (
             ("Illustrative γ₀ value", "finite-time", "does not isolate a dephasing rate",
-             "unresolved finite-grid/finite-N bracket"),
+             "model's own, not hardware residuals"),
             ("Hardware anchor for the Q", "critical-damping threshold", "hardware-anchored axis")),
         "experiments/dynamics/RELAY_PROTOCOL.md": (
             ("baseline γ remains a model choice", "finite-time transfer overshoot",

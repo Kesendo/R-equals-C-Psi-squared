@@ -13,13 +13,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <see cref="C2BareDoubledPtfClosedForm"/> (the K_b resonance). N-free, 2-level: this is the toy
 /// rate-channel reduction (set by g_eff and Q), NOT the full (n,n+1)-coherence block.
 ///
-/// <para><b>Scope (F86a-retraction, 2026-06-21; corrected 2026-07-07):</b> the clean defective pinch
+/// <para><b>Scope:</b> the clean defective pinch
 /// computed here belongs to the toy 2×2 rate-channel reduction. The full physical (n,n+1)-coherence
-/// block of the chain is genuinely NON-NORMAL near Q_peak (large but finite Petermann factor); do not
-/// read this toy Q_EP pinch as the chain block's behaviour there. The block's OWN real-axis defective
-/// EPs are F89's scattered seeds (the retraction's "no defective EP, eigenvalues simple" was itself an
-/// over-correction, corrected 2026-07-07: a defective √-EP is only visible within a q-window 20-30×
-/// narrower than F86a's grid step, which the scan missed). See
+/// block of the chain has exceptional points of its own, at other Q. See
 /// <c>RCPsiSquared.Core.F86.LocalGlobalEpLink</c> (OpenQuestion) and
 /// <c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c> §The real-axis EP.</para>
 ///
@@ -37,8 +33,8 @@ public static class ExceptionalPointClock
     public const double XPeak = C2BareDoubledPtfClosedForm.XPeakPrecise;
 
     /// <summary>The toy 2×2 exceptional point Q_EP = 2/g_eff (where the toy's two slow modes coalesce
-    /// defectively). The physical block does not coalesce here; its own real-axis defective EPs are F89's
-    /// scattered seeds, elsewhere and in windows far narrower (see the class summary).</summary>
+    /// defectively). The physical block does not coalesce here; its own exceptional points lie at other Q
+    /// (see the class summary).</summary>
     public static double QEp(double gEff) => EpAlgebra.QEp(gEff);
 
     /// <summary>The toy's resonance point x_peak·Q_EP with x_peak = 2.196910, where the bare K_b

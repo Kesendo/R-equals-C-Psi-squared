@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// side), where <c>V_inter = P_{HD₁}^† · M_H_total · P_{HD₂}</c>. This is the typed answer to
 /// the A3 obstruction documented in <see cref="C2InterChannelAnalytical"/>: at even N the
 /// top singular value σ_0 of V_inter is exactly degenerate (degeneracy 2 at N=6, 8 for c=2),
-/// so the single direction |u_0⟩ is library-dependent. The orthogonal projector
+/// so a single SVD column is whatever mixture the library returns. The orthogonal projector
 /// <c>P_top := Σ_{k : σ_k = σ_0} |u_k⟩⟨u_k|</c> over the entire degenerate subspace is, by
 /// the Riesz spectral projection theorem, basis-invariant: any orthonormal basis of the same
 /// eigenspace produces the same outer-product sum.
@@ -32,7 +32,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// resonance via <c>V_b[2,3]</c>; later retired with the rest of the 2026-05-06 (a''-e'')
 /// letter taxonomy when the F90 bridge identity superseded that approach 2026-05-11) inherits
 /// the A3 single-vector obstruction at even N because the
-/// <c>⟨u_0 | M_H_per_bond[b] | v_0⟩</c> matrix element depends on the library tiebreaker.
+/// <c>⟨u_0 | M_H_per_bond[b] | v_0⟩</c> matrix element depends on which direction of the top space is taken.
 /// Lifting to <c>Tr(P_top^{(L)} · M_H_per_bond[b] · P_top^{(R)} · M_H_per_bond[b]^†)</c> is
 /// library-invariant by construction, removing the obstruction without solving the
 /// closed-form-singular-vector problem. This same lift unblocks any cross-block-based

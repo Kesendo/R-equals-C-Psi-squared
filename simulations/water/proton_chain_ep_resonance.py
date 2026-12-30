@@ -1,4 +1,4 @@
-"""F86 EP-resonance Q-scan on a 5-proton water chain (Grotthuss / Heisenberg +
+"""F86 Q-scan of the response K_b on a 5-proton water chain (Grotthuss; XY bonds and
 Z-dephasing) at the popcount-(2, 3) coherence block (chromaticity c = 3).
 
 Reports HWHM-/Q* per bond class against F86's earlier class values
@@ -11,9 +11,9 @@ observable
 
     K_b(Q, t) = 2 · Re ⟨ρ(t) | S_kernel | ∂ρ/∂J_b⟩
 
-with ρ₀ the Dicke probe and ∂ρ/∂J_b from the Duhamel formula (the simple
-coherence-block-norm observable is monotonic in γ; only the J-derivative
-picks up the EP).
+with ρ₀ the Dicke probe and ∂ρ/∂J_b from the Duhamel formula. The simple
+coherence-block norm is monotonic in γ; K_b has a peak in Q. The state-level
+reading at the end runs on Heisenberg bonds.
 """
 from __future__ import annotations
 
@@ -330,7 +330,7 @@ def main():
     print(f"Per-bond Q_peak values are chain-specific (no closed form survives the")
     print(f"two retractions in `docs/proofs/PROOF_F86_QPEAK.md`). Universal shape is")
     print(f"the structural law that survived: K(Q)/|K|_max = f(Q/Q_peak) within bond")
-    print(f"class. Water inherits the algebra cleanly: same Heisenberg + Z-dephasing.")
+    print(f"class. The water chain here has F86's bonds: XX + YY with Z-dephasing.")
     print()
     print(f"State-level diagnostic at the popcount-(2,3) HD=1 coherence state shows")
     print(f"Π²-odd/memory = 10/19 at t=0 (popcount-mirror at n_p+n_q=N) and tracks how")

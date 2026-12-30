@@ -53,11 +53,8 @@ public class MultiKBasisTests(ITestOutputHelper output)
         var multi = MultiKBasis.Build(block);
 
         Assert.Equal(expectedC - 1, multi.Quartets.Count);
-        // Maximal rank: c channel-uniforms + 2(c-1) SVD vectors = 3c-2
-        // (could be less if SVD vectors are linearly dependent on the CUs)
-        int maxRank = 3 * expectedC - 2;
-        Assert.True(multi.TotalModes <= maxRank,
-            $"expected ≤ {maxRank} modes; got {multi.TotalModes}");
+        // c channel-uniforms + 2(c-1) top vectors, all independent
+        Assert.Equal(3 * expectedC - 2, multi.TotalModes);
         Assert.True(multi.OffOrthonormalityResidual < 1e-10,
             $"basis residual after Gram-Schmidt: {multi.OffOrthonormalityResidual:E3}");
     }

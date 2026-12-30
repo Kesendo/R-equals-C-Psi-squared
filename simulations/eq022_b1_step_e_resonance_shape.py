@@ -4,16 +4,14 @@ curve shape around Q_peak.
 
 Hypothesis (2026-05-02): the position Q_peak is chain-specific (refuted
 closed-form attempts), but the SHAPE of abs(K_CC_pr)(Q) around the peak
-should reflect the universal EP-resonance physics: Q_EP = 2/g_eff is
-the maximum-mixing point where the discriminant 4γ₀² − J²·g_eff² vanishes,
-and the resonance form should follow from that.
+is common to the chains.
 
 Test: for multiple (c, N, Interior) cases, compute the full K(Q) curve at
 fine grid (dQ = 0.025), find Q_peak and |K|max, normalize curves to
 y = K(Q)/|K|max, x = Q − Q_peak. Compare.
 
-If the normalized curves overlap: universal EP-resonance shape, Tier-1
-candidate observation that survives the closed-form rollback.
+If the normalized curves overlap: a common shape, an observation that
+survives the closed-form rollback.
 
 If they don't: shape is also chain-specific. Then test alternative
 normalizations (x = (Q − Q_peak)/HWHM, x = (Q − Q_peak)/Q_peak, etc.)

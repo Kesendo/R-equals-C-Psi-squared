@@ -18,8 +18,8 @@ namespace RCPsiSquared.Core.Decomposition;
 ///   <item>Channel-uniform 2D subspace {|c_1⟩, |c_3⟩} = where the Dicke probe lives.</item>
 ///   <item>SVD-top 2D subspace {|u_0⟩, |v_0⟩} = where the EP coupling lives (under H).</item>
 ///   <item>The two are orthogonal in the full block; the 4-mode basis is their direct sum.</item>
-///   <item>Per-bond V_b = B† · M_H_per_bond[b] · B carries the bond-position dependence
-///         that splits Endpoint vs Interior shapes.</item>
+///   <item>Per-bond V_b = B† · M_H_per_bond[b] · B carries the dependence on the bond's
+///         position.</item>
 /// </list>
 ///
 /// <para><b>Structural design constraint:</b> at uniform J, L_eff(Q) = D_eff + Q·γ₀·MhTotalEff
@@ -32,9 +32,10 @@ namespace RCPsiSquared.Core.Decomposition;
 /// lives in the K-resonance via per-bond V_b, not in the spectrum.</para>
 ///
 /// <para>The L_eff(Q) = D_eff + J·Σ_b V_b_eff is a 4×4 matrix; eigendecomposition is
-/// instant, Duhamel integrals are tiny. The comparison <c>FourModeResonanceScan</c> vs
-/// <c>ResonanceScan</c> (full block-L) reveals whether the 4-mode model captures the
-/// observed universal shape — see PROOF_F86_QPEAK.md "What's missing for full Tier 1".</para>
+/// instant, Duhamel integrals are tiny. The model does not carry the observed shape:
+/// <c>FourModeResonanceScan</c> puts the two bond classes in the other order than
+/// <c>ResonanceScan</c> (full block-L), see PROOF_F86B_OBSTRUCTION.md "What's missing for full
+/// Tier 1".</para>
 /// </summary>
 public sealed class FourModeEffective : IInspectable
 {
@@ -58,8 +59,7 @@ public sealed class FourModeEffective : IInspectable
     /// <summary>M_h_total_eff decomposed into channel-uniform / SVD-top / cross 2×2 blocks.</summary>
     public BlockMatrixIn4Mode MhTotalView => _mhTotalView.Value;
 
-    /// <summary>Per-bond M_h with bond-class metadata and the cross-block fingerprint that
-    /// drives the F86 Endpoint vs Interior shape split.</summary>
+    /// <summary>Per-bond M_h with bond-class metadata and the norm of its cross-block.</summary>
     public IReadOnlyList<BondCouplingIn4Mode> MhPerBondViews => _mhPerBondViews.Value;
 
     /// <summary>Probe with channel-uniform / SVD-top fraction split (SVD-top = 0 structurally).</summary>

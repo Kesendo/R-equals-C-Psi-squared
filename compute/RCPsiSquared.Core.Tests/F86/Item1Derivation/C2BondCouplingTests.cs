@@ -43,21 +43,20 @@ public class C2BondCouplingTests
     [InlineData(6)]
     [InlineData(7)]
     [InlineData(8)]
-    public void ProbeBlock_OffDiagonalSumRule_F73Generalisation(int N)
+    public void ProbeBlock_OffDiagonalIsZero_AtEveryBond(int N)
     {
-        // Σ_b V_b[α, β] = 0 for α ≠ β (M_H_total is diagonal in channel-uniform basis)
+        // V_b[α, β] = 0 for α ≠ β at every bond, so M_H_total is diagonal in the channel-uniform
+        // basis (F73); the diagonal is not zero
         var block = new CoherenceBlock(N, n: 1, gammaZero: 0.05);
         var coupling = C2BondCoupling.Build(block);
 
-        Complex sum01 = Complex.Zero;
-        Complex sum10 = Complex.Zero;
         for (int b = 0; b < block.NumBonds; b++)
         {
-            sum01 += coupling.ProbeBlockEntry(b, 0, 1);
-            sum10 += coupling.ProbeBlockEntry(b, 1, 0);
+            Complex v01 = coupling.ProbeBlockEntry(b, 0, 1), v10 = coupling.ProbeBlockEntry(b, 1, 0);
+            Assert.True(v01.Magnitude < 1e-12, $"V_{b}[0,1] = {v01}");
+            Assert.True(v10.Magnitude < 1e-12, $"V_{b}[1,0] = {v10}");
+            Assert.True(coupling.ProbeBlockEntry(b, 0, 0).Magnitude > 0.1);
         }
-        Assert.True(sum01.Magnitude < 1e-12, $"Σ_b V_b[0,1] should vanish (F73), got {sum01}");
-        Assert.True(sum10.Magnitude < 1e-12, $"Σ_b V_b[1,0] should vanish (F73), got {sum10}");
     }
 
     [Theory]
@@ -131,21 +130,15 @@ public class C2BondCouplingTests
     }
 
     [Theory]
-    [InlineData(5)]
-    [InlineData(8)]
-    public void CrossBlockWitness_FrobeniusNorm_BondClassSeparated(int N)
+    [InlineData(5, 0.1237, 0.1934)]
+    [InlineData(6, 0.0081, 0.1461)]
+    [InlineData(7, 0.0588, 0.0722)]
+    [InlineData(8, 0.0081, 0.0581)]
+    public void CrossBlockWitness_FrobeniusNorm_ClassMeans(int N, double endpoint, double interior)
     {
-        // The cross-block Frobenius norm differs between Endpoint and Interior bonds at c=2 —
-        // this is the bond-position-dependence that drives the F86 Endpoint vs Interior shape
-        // split. The DIRECTION of the inequality is itself an empirical observation: at
-        // N=5..8 the chain-Interior cross-block Frobenius norm is larger than Endpoint
-        // (e.g. N=5: endpoint=0.1237, interior=0.1934; N=8: endpoint=0.0443, interior=0.0492).
-        //
-        // The downstream HWHM_left/Q_peak ratio (Endpoint > Interior, 0.7808 vs 0.7602 at N=8
-        // on the envelope) is NOT a direct copy of this Frobenius ratio: it emerges
-        // from the full 4×4 structure (V_b cross-block, D_eff, SVD-block) through Stage C/D.
-        // Here we only assert the witness-level signature: Endpoint and Interior have
-        // distinct cross-block Frobenius means.
+        // In the class mean the cross-block is smaller at the Endpoint than inside; bond by bond that
+        // fails at N = 7 and 8. It does not explain the split of HWHM_left/Q_peak, whose order the
+        // four-mode model reverses.
         var block = new CoherenceBlock(N, n: 1, gammaZero: 0.05);
         var coupling = C2BondCoupling.Build(block);
         var witnesses = coupling.CrossBlockWitnesses;
@@ -155,9 +148,8 @@ public class C2BondCouplingTests
         double interiorMean = witnesses.Where(w => w.BondClass == BondClass.Interior)
             .Select(w => w.FrobeniusNorm).Average();
 
-        Assert.True(Math.Abs(endpointMean - interiorMean) > 1e-3,
-            $"Expected endpoint vs interior cross-block Frobenius means to differ at c=2; " +
-            $"got endpoint={endpointMean:F4}, interior={interiorMean:F4}");
+        Assert.Equal(endpoint, endpointMean, 4);
+        Assert.Equal(interior, interiorMean, 4);
     }
 
     [Fact]

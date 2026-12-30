@@ -10,6 +10,10 @@ becomes singular (cond(V) diverges) and the cluster's own 32 eigenvectors lose
 rank. Full eigendecomposition of L at N=6 for eps approaching the dip and away
 from it; if cond(V) and the cluster-eigenvector rank-deficiency grow toward
 eps=-0.83, the near-coalescence is an EP. Investigation only.
+
+Scope: N=6, where the two levels of each pair pass through each other. A grid beside
+the meeting cannot tell the two cases apart; atmosphere_cluster_ep_by_blocks.py reads
+the meeting itself, at N=6 and at N=5, where the pairs do meet in exceptional points.
 """
 import sys
 

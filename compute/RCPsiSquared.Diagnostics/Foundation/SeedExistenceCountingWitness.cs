@@ -312,7 +312,7 @@ public sealed class SeedExistenceCountingWitness : IInspectable
                          "probed exactly at N=5,7,9, where the character is certified. At N=11 the literal drop is " +
                          "measured, 27 → 17 = N − 1 (the surrogates are not the literal counts there: four of the " +
                          "r(0⁺) = 31 modes leave the axis at third order and four of the r(∞) = 21 never reach it), " +
-                         "and all nine loci are classified defective EP2, without a certificate. Beyond N=11 the drop " +
+                         "and the census's nine loci are classified defective EP2, without a certificate. Beyond N=11 the drop " +
                          "as a count is open: at every resonant N the twinning degeneracy is proved over ℚ(i), but the " +
                          "twins leaving the axis is measured at N=11 and 17 only; the character is open beyond N=11 " +
                          "as well.",

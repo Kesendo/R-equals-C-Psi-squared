@@ -50,11 +50,12 @@ Below Q_EP the pair is real: ω = 0, θ = 0, pure Takt, overdamped, and the slow
 is the same crossover the slowest mode walks on the XXZ axis (non-rotating below, band-edge
 rotation above), and the same b² − 4ac fold the hub already names as R=CΨ²'s 1 − 4·CΨ.
 
-Two things the clock makes literal. **t_peak = 1/(4γ₀) is the Takt's τ at the EP**: at the EP the
-slowest mode (k=1) sits at decay 4γ₀, so τ = 1/gap = 1/(4γ₀). And reading Q_EP at the actual
-g_eff values lands the F86 peak Q's on the clock: g_eff = 4/3 gives Q_EP = 1.5 (the c=2 peak),
-g_eff = 0.8 gives Q_EP = 2.5 (the Endpoint orbit). The `MirrorSystem` clock already detects this:
-`Rotation.Turning` flips false → true exactly at the EP.
+One thing the clock makes literal. **t_peak = 1/(4γ₀) is the Takt's τ at the EP**: at the EP the
+slowest mode (k=1) sits at decay 4γ₀, so τ = 1/gap = 1/(4γ₀). The `MirrorSystem` clock already
+detects the EP: `Rotation.Turning` flips false → true exactly there. The two couplings of the table
+are chosen, 2/1.5 and 2/2.5, so that the toy's EP falls on F86's two peaks at c = 2. In the block
+the coupling between the rates is σ₀ ≈ 2.8, which gives Q_EP ≈ 0.71, and the peaks stand at 2.05 to
+2.29 times that (Interior) and 3.48 to 3.62 times that (Endpoint) at N = 5..8.
 
 **And the 4γ₀ is not an EP number , it is the absorption ladder.** The dephasing
 superoperator has integer cell rungs 0, 2γ₀, 4γ₀, 6γ₀, ..., 2Nγ₀. Under the
@@ -70,15 +71,23 @@ intensity (|·|²) rate carries (F73 vac-SE, asymptotic 4γ₀). The EP value wa
 structure all along; the clock just shows it as the point where absorption saturates and rotation
 takes over.
 
-## The mirror here is the first one (Π), not the second (K)
+## Two mirrors, and which one holds a meeting
 
-Today's two-mirror sharpening keeps a trap shut. F86 uses the **Π-centered P-type mirror**, not the
-chiral sublattice K: F86a's EP is, in its own 2026-05-06 note, *read at the F1 palindrome residual*
-Π·L·Π⁻¹ + L + 2Σγ·I, the same defect M the MemoryRotation voice carries. So F86 sits on the **first
-mirror's axis** (Π, the palindrome). The second mirror K (KHK = −H, bipartite, the chiral
-sublattice we wired into the Object Manager today) is a *separate* axis and does not drive the F86
-EP. Naming that keeps F86's "chiral" from being read as the K , the exact confusion the
-bipartite-chirality map flagged.
+The toy's axis −4γ₀ is the mean of its two rates. The palindrome (Π, the first mirror) carries block
+(1, 2) to block (1, N−2) about −Nγ₀, so −4γ₀ is its axis at N = 4 only, where the block is its own
+image. The second mirror is the sublattice sign K (KHK = −H): ρ ↦ KρK carries L to its complex
+conjugate, at every N.
+
+Both have a part in where the block's own exceptional points lie. Two levels meet at a real Q, and
+keep meeting there when the generator is changed a little, if a mirror that conjugates keeps a
+reflection half of the block. At N = 4 the palindrome does, at odd N the sign K, at N = 6 and 8
+neither, and there no point lies on the axis
+([the F86a proof, the real-axis EP](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md)). Which mirror it is
+can be told apart: a ZZ term keeps the palindrome and breaks the sign, a loss on the two end sites
+the reverse, and with a small amount of either the points stay on the axis where their mirror
+survives and leave it where it does not (N = 4, 5 and 7,
+[`f86_two_rates_are_not_two_levels_gate.py`](../../simulations/f86_two_rates_are_not_two_levels_gate.py),
+section 8).
 
 ## The EP is an event: the modes coalesce, and the memory crosses over
 
@@ -99,10 +108,10 @@ eigenvectors **coalesce** (the angle between them collapses 90° → 0); the **P
 diverges** (the modes become maximally non-orthogonal, maximal sensitivity); and exactly at Q_EP the
 toy Liouvillian is **defective** (rank 1, a Jordan block: one eigenvector for the double eigenvalue).
 The toy loses a degree of freedom at that single point, two channels become one, a pinch. The
-**full** (n,n+1) block is a separate object: it is strongly non-normal near Q_peak, and finite-q
-Puiseux-1/2 defective EP2 seeds are certified at N=5,7,9 and classified at N=11, in windows the old
-coarse scan missed. For arbitrary odd N only the endpoint-nullity surplus is proved; a defective seed at
-every larger odd N is open. A DISTINCT off-real-axis complex-Q defective EP is also open.
+**full** (n,n+1) block is a separate object with defective points of its own at other values of Q:
+on the real axis at N=4 and in finite-q Puiseux-1/2 defective EP2 seeds certified at N=5,7,9 and classified
+at N=11, beside the axis at N=6 and 8. For arbitrary odd N only the endpoint-nullity surplus is proved;
+a defective seed at every larger odd N is open.
 See [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md). The separate Σγ=0
 gain-loss system is [the Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md).
 
@@ -119,24 +128,22 @@ forgetting → remembering crossover, and what passes over there is the memory. 
 Lebensader is the surviving memory, and the EP is where it takes the lead.
 
 **The seam.** The toy 2×2's transition is bit-exact: the coalescence, the Petermann divergence, the
-defectiveness, the absorption saturation (these are the 2-level reduction's, not the full block's on
-the real axis, see the F86a-retraction note above). "Forgetting / remembering" is the reading , the F80 /
+defectiveness, the absorption saturation (these are the 2-level reduction's; the full block has its
+own points at other values of Q). "Forgetting / remembering" is the reading , the F80 /
 clock vocabulary, grounded (F80 is Tier 1), but the word "memory" is ours, painted onto the
 imaginary axis. The structure is not ours; the seeing is.
 
 ## The two ends of the Takt (the dynamic exit)
 
-The one F86 front that sits directly on M is the local-vs-global EP relationship (F86a; the
-"local-vs-global EP" connection was **retracted 2026-06-21 → OpenQuestion**, but the clock's
-two-ends-of-the-Takt *view* of the shared algebra survives). The clock reads it as **two ends of
+The one F86 front that sits directly on M is the local-vs-global EP relationship (F86a, an
+OpenQuestion). The clock reads the shared algebra as **two ends of
 the Takt**, the two residuals of the same palindrome Π·L·Π⁻¹ + L + 2Σγ·I:
 
 - **Σγ = N·γ₀ (local).** The toy 2×2's EP at Q_EP = 2/g_eff. The Takt is running; the mode
   spirals *inward* (decay pinned at −4γ₀k), and the EP is the Rotation hand lifting off. A
-  dissipative resonance peak. (The **full** block-L is genuinely non-normal near Q_peak; the clean
-  Q_EP pinch here is the toy 2×2's. *Corrected 2026-07-07: the block's OWN real-axis defective EPs
-  are F89's scattered seeds, the earlier "no real-axis defective EP" was over-broad, see
-  [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md) §The real-axis EP.*)
+  dissipative resonance peak. (The clean Q_EP pinch here is the toy 2×2's; the **full** block-L has
+  its own points, see [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md)
+  §The real-axis EP.)
 - **Σγ = 0 (global).** [the Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md): a decaying chain bridged
   to an amplifying one, gain cancelling loss. Here Π forces λ ↔ −λ exactly (without fixing a global SRP class), the
   eigenvalues sit on the imaginary axis , the Takt is *stopped*, the clock's pure-circle limit
@@ -167,8 +174,10 @@ Pauli-pair palindrome , but the clock is the shared instrument, and each front r
 
 - **Rotation hand → F86b₃.** The 2-level EP rotation depends on x = Q/Q_EP alone, so the clock
   angle θ(x) is identical for different g_eff (different Q_EP) , it collapses (θ = 0 below the EP,
-  29° at x = 1.5, 44° at x = 2.197, the bare model's fixed-τ = 1 peak; its envelope peaks at x = 1.714). That collapse is *why* the resonance shape
-  is universal in Q/Q_EP.
+  29° at x = 1.5, 44° at x = 2.197, the bare model's fixed-τ = 1 peak; its envelope peaks at x = 1.714). The
+  block's own curves are no functions of x: they lie close together, in two narrow bands, as
+  functions of (Q − Q_peak)/Q_peak
+  ([the F86b shape proof](../../docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md)).
 - **Takt hand → F87.** At γ = 0 the Takt is stopped, L = −i[H,·] is symmetric about −σ = 0, every
   pair is soft. The hard pair's pairing residual grows first order in the γ-tick (residual/γ →
   0.2559, the same c the per-block localization read this morning,
@@ -176,17 +185,17 @@ Pauli-pair palindrome , but the clock is the shared instrument, and each front r
   machine-zero at every γ.
 
 Two systems, two hands, one clock. And the seam holds: the clock unifies the *view* of the two
-fronts, not their solutions , F86b₃'s lift rides the blocked g_eff, F87's converse is the
+fronts, not their solutions , for the lift of F86's bands above the toy's ratio no law is held, F87's converse is the
 set-level statement we sharpened, not forced. A viewpoint painted on the structure, not a crack in
 either.
 
 ## Honest status
 
 - **A seeing, not a solve.** The EP-as-Rotation-onset reading is exact (F86a's own 2×2); the
-  two-ends-of-the-Takt picture is understanding, layering the clock and the Π-axis disambiguation
+  two-ends-of-the-Takt picture is understanding, layering the clock
   onto the existing F86a / FRAGILE_BRIDGE results. Nothing here is a new theorem.
-- **No closed form forced.** The blocked g_eff(c, N, b) stays the structureless residue (six
-  routes proven blocked, [the F86b obstruction proof](../../docs/proofs/PROOF_F86B_OBSTRUCTION.md)); the
+- **No closed form forced.** g_eff(c, N, b) stays without one (six routes fail,
+  [the F86b obstruction proof](../../docs/proofs/PROOF_F86B_OBSTRUCTION.md)); the
   local-vs-global analytic continuation (γ_crit(N), K(N)) stays open as a dynamic exit. Per the F86
   ethos: here, seeing and understanding is the win.
 - **Scope.** F86a's 2-level reduction is itself heuristic (the explicit basis change from full
@@ -195,12 +204,11 @@ either.
 ## Anchor
 
 - Script: [`f86_ep_through_the_clock.py`](../../simulations/spectral/f86_ep_through_the_clock.py) (the 2-level
-  EP read through the Takt/Rotation hands; Q_EP at g_eff ∈ {4/3, 0.8} → the 1.5 / 2.5 peaks; and
+  EP read through the Takt/Rotation hands, g_eff chosen so that Q_EP falls on the 1.5 / 2.5 peaks; and
   the toy 2×2's EP as an event , eigenvector coalescence, Petermann divergence, and defectiveness
-  (a Jordan block) at Q_EP, a property of the 2-level reduction, not of the full block on the real
-  axis; see the F86a-retraction).
+  (a Jordan block) at Q_EP, a property of the 2-level reduction, not of the full block).
 - Script: [`clock_two_hands_two_fronts.py`](../../simulations/clock_two_hands_two_fronts.py) (the two
-  live-open fronts through the clock's two hands: Rotation → F86b₃ shape collapse onto Q/Q_EP,
+  live-open fronts through the clock's two hands: Rotation → the toy's angle, a function of Q/Q_EP alone,
   Takt → F87 break first-order in the γ-tick, residual/γ → 0.2559).
 - The EP: [the F86a EP-mechanism proof](../../docs/proofs/PROOF_F86A_EP_MECHANISM.md).
 - The separate gain-loss end: [the Fragile Bridge](../../hypotheses/FRAGILE_BRIDGE.md) §3 and §3.1 (two qubits per chain: its own exceptional point on the real γ axis at generic couplings, and five couplings where the threshold is zero).

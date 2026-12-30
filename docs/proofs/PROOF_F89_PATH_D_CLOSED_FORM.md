@@ -1,6 +1,6 @@
 # F89 Path-D Denominator Closed Form
 
-**Status:** Tier-1-Derived (2026-05-15). Closed-form `(P_k, D_k)` derived algebraically via Chebyshev-expansion + orbit-polynomial-reduction pipeline, now available as a native C# runtime (`compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs`, exposed via `F89UnifiedFaClosedFormClaim.ComputePathPolynomialBig`). Verified bit-exact k=3..46 (44/44 match against the cached `PathPolynomial` tabulation and `PredictDenominator` formula); extends past the int.MaxValue boundary at k=47 (D_47 = 4,632,608,768 > 2^31−1). The three open Gaps (poly-degree term, k-self 2-adic, deep-2-power bonus) are all closed by the structural derivation.
+**Status:** Tier-1-Derived (2026-05-15) for the pair `(P_k, D_k)` at each k: the Chebyshev-expansion + orbit-polynomial-reduction pipeline computes it algebraically, available as a native C# runtime (`compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs`, exposed via `F89UnifiedFaClosedFormClaim.ComputePathPolynomialBig`). The formula for D_k as a function of k is verified, not proven for all k: bit-exact at k=3..46 (44/44 match against the cached `PathPolynomial` tabulation and `PredictDenominator` formula) and at samples up to k=300, past the int.MaxValue boundary at k=47 (D_47 = 4,632,608,768 > 2^31−1). What the proof of its powers of 2 still lacks is named at the end of § "Top-degree dominance".
 **Date:** 2026-05-13 (Tier-1-Candidate); 2026-05-14 (two-layer framing); 2026-05-15 (Tier-1-Derived closure + native C# pipeline)
 **Native runtime:** `compute/RCPsiSquared.Core/Symmetry/F89PathPolynomialPipeline.cs` (exact BigInteger / BigRational arithmetic; no floating-point approximation). Original prototype: `simulations/f89_pathk_symbolic_derivation.py` (sympy-based, retained as cross-check probe).
 **Probe scripts:** `simulations/spectral/f89_path_d_theory_probe.py`, `simulations/f89_path_d_structure_probe.py`, `simulations/f89_path_d_verify_k16_k17.py`, `simulations/f89_path_d_extend_k18_k24.py`, `simulations/f89_pathk_symbolic_derivation.py` (Tier-1-Derived closure prototype)
@@ -9,11 +9,11 @@
 
 ## Abstract
 
-For a path-k chain (k bonds, k+1 sites, uniform J, open boundaries) under Z-dephasing, the F_a signal modes live on the AT-locked overlap subspace where every entry carries dephasing rate exactly 2γ, so the eigenvalue is λ_n = −2γ + i·y_n with y_n = 4J·cos(πn/(k+2)) a pure Bloch dispersion. The eigenvalue is the easy half of the story; what one actually observes is the amplitude, and that needs the eigenvector overlap with the initial state and its reduction onto the observable. F89 closes that amplitude half in closed form:
+For a path-k chain (k bonds, k+1 sites, uniform J, open boundaries) under Z-dephasing, the F_a signal modes live on the AT-locked overlap subspace where every entry carries dephasing rate exactly 2γ, so the eigenvalue is λ_n = −2γ + i·J·y_n with the pure number y_n = 4·cos(πn/(k+2)), a Bloch dispersion in units of J. The eigenvalue is the easy half of the story; what one actually observes is the amplitude, and that needs the eigenvector overlap with the initial state and its reduction onto the observable. F89 closes that amplitude half in closed form:
 
     σ_n(N) = P_k(y_n) / [D_k · N²·(N−1)],   D_k = odd(k)² · 2^{E(k)},   E(k) = max(0, ⌊(k−5)/2⌋) + v₂(k) + max(0, v₂(k) − 2).
 
-The denominator does not live in the Bloch eigenvalue field (it is not a Galois invariant of it); it traces to the free-fermion envelope (Chebyshev U_j sums) and the orbit-polynomial reduction, that is, to the squared eigenvector norm. The bonus-free form D_k = k² / 2^{min(v₂(k), 2)} makes the arithmetic plain: the eigenvector norm loses at most a factor 4, saturating the amplitude's 2-adic cost (odd k loses nothing, 2·odd loses 2, 4·odd loses 4, and no deeper power of 2 costs more). Verified bit-exact for k = 3..46 against the cached tabulation and extended past the int32 boundary by an exact-arithmetic C# pipeline, F89 is the amplitude-layer twin of F86's per-bond obstruction and, through the F90 bridge, the origin of F86's per-bond K_b constants.
+The denominator does not live in the Bloch eigenvalue field (it is not a Galois invariant of it); it traces to the free-fermion envelope (Chebyshev U_j sums) and the orbit-polynomial reduction, that is, to the squared eigenvector norm. The bonus-free form D_k = 2^{max(0, ⌊(k−5)/2⌋)} · k² / 2^{min(v₂(k), 2)} makes the arithmetic plain: beside the 2-power that grows with the polynomial's degree, the eigenvector norm loses at most a factor 4, saturating the amplitude's 2-adic cost (odd k loses nothing, 2·odd loses 2, 4·odd loses 4, and no deeper power of 2 costs more). Verified bit-exact for k = 3..46 against the cached tabulation and extended past the int32 boundary by an exact-arithmetic C# pipeline, F89 is the amplitude-layer twin of F86's per-bond obstruction.
 
 ## Statement
 
@@ -23,7 +23,7 @@ For path-k (a k-bond uniform-J OBC chain with k+1 sites under Z-dephasing), the 
 sigma_n(N) = P_k(y_n) / [D_k * N^2 * (N-1)]
 ```
 
-where y_n = 4J·cos(πn/(k+2)) is the Bloch energy for orbit index n, and the denominator D_k obeys the empirical closed form
+where y_n = 4·cos(πn/(k+2)) is the Bloch energy for orbit index n in units of J (a pure number, so σ_n depends neither on J nor on γ), and the denominator D_k obeys the empirical closed form
 
 ```
 D_k = odd(k)^2 * 2^E(k)
@@ -89,11 +89,11 @@ Computed via the native C# Chebyshev pipeline (`F89PathPolynomialPipeline.Comput
 | 300 | 2 | 75 | 150 | 149 | 149 | 4014134135735512165476429289076705071076474880000 | 162 | OK | 75²·2¹⁴⁹ |
 
 **Key boundaries:**
-- **k=46** is the last `int`-safe path: D_46 = 1,109,393,408 < int.MaxValue = 2,147,483,647. The cached `PathPolynomial(k)` (double-typed coefs, int-typed denominator) covers k=3..46.
+- **k=46** ends the unbroken run of denominators that fit an `int`: D_46 = 1,109,393,408 < int.MaxValue = 2,147,483,647, D_47 = 4,632,608,768 does not, D_48 = 1,207,959,552 fits once more and none after it. The cached `PathPolynomial(k)` (double-typed coefs, int-typed denominator) covers k=3..46.
 - **k=47** is the first path requiring BigInteger: D_47 = 4,632,608,768 > int.MaxValue. Beyond this, `ComputePathPolynomialBig(k)` is the only route.
 - **k=300** is the largest k verified in this session: D_300 has 49 decimal digits / 162 bits. Pipeline wall-clock ~3.1 sec, scaling roughly O(k³). Practical reach extends much further (k=500 in ~14s, k=1000 in ~110s).
 
-**What this confirms:** the empirical D_k = odd(k)²·2^E(k) formula, originally fit on 22 data points (k=3..24), holds bit-exact for *every* k we test via the algebraic pipeline, including v₂(k)=3 (k=200) and v₂(k)=2 with large k (k=100, 300). The "deep-2-power bonus" `max(0, v₂(k)−2)` activates at v₂(k) ≥ 3; the k=200 row (v₂=3, E=101 = 99 polynomial + 3 self + 1 bonus) explicitly demonstrates this branch at large k. The formula is no longer an empirical fit but an algebraic identity verified across orders of magnitude in k.
+**What this confirms:** the empirical D_k = odd(k)²·2^E(k) formula, originally fit on 22 data points (k=3..24), holds bit-exact for *every* k we test via the algebraic pipeline, including v₂(k)=3 (k=200) and v₂(k)=2 with large k (k=100, 300). The "deep-2-power bonus" `max(0, v₂(k)−2)` activates at v₂(k) ≥ 3; the k=200 row (v₂=3, E=101 = 97 polynomial + 3 self + 1 bonus) explicitly demonstrates this branch at large k.
 
 ---
 
@@ -103,7 +103,7 @@ Computed via the native C# Chebyshev pipeline (`F89PathPolynomialPipeline.Comput
 
 **S_2-anti Bloch orbit.** The F_a modes are those Liouvillian eigenvectors that (1) live in the overlap subspace (i ∈ {j,l}, diagonal entry −2γ) and (2) have SE-anti Bloch quantum number n ∈ {2, 4, ..., 2·⌊(k+1)/2⌋}. There are FA = ⌊(k+1)/2⌋ such modes.
 
-**AT-lock.** The F_a eigenvalue is λ_n = −2γ + i·y_n exactly (not perturbatively), because overlap subspace entries have dephasing rate exactly 2γ regardless of N. This is the core of the F89 orbit-closure mechanism.
+**AT-lock.** The F_a eigenvalue is λ_n = −2γ + i·J·y_n exactly (not perturbatively), because overlap subspace entries have dephasing rate exactly 2γ regardless of N. This is the core of the F89 orbit-closure mechanism.
 
 **Amplitude.** The F_a contribution to the observable signal from uniform initial state ρ_flat is
 
@@ -121,9 +121,9 @@ where c_n = ⟨v_n | ρ_flat⟩ is the overlap of the normalized eigenvector v_n
 
 F89 has two layers, and the Absorption Theorem ([`PROOF_ABSORPTION_THEOREM.md`](PROOF_ABSORPTION_THEOREM.md)) governs only one of them.
 
-**Eigenvalue layer: primitive, closed, Tier-1-Derived.** The AT-lock `λ_n = −2γ₀ + i·y_n` (Setting, above; γ₀ is the uniform dephasing rate written γ there) is the Absorption Theorem read at ⟨n_XY⟩ = 1: these overlap-subspace F_a eigenmodes stay on the Hamming-distance-1 cell rung, so `Re(λ) = −2γ₀·⟨n_XY⟩ = −2γ₀` exactly. The real part is set by γ₀; the imaginary part is the Bloch dispersion y_n. Both are spectral primitives. The Hamming identity alone says that the column bit flip `ρ[a,b] → ρ[a,b̄]` complements the **dissipator cell costs**, n_diff → N−n_diff. F89c's full-block column-flip relation also transports the Hamiltonian part; that stronger identity yields the spectral pair-sum `α+α'=2γ₀N`. It is the F89 instance of the palindromic sum rule.
+**Eigenvalue layer: primitive, closed, Tier-1-Derived.** The AT-lock `λ_n = −2γ₀ + i·J·y_n` (Setting, above; γ₀ is the uniform dephasing rate written γ there) is the Absorption Theorem read at ⟨n_XY⟩ = 1: these overlap-subspace F_a eigenmodes stay on the Hamming-distance-1 cell rung, so `Re(λ) = −2γ₀·⟨n_XY⟩ = −2γ₀` exactly. The real part is set by γ₀; the imaginary part is the Bloch dispersion J·y_n. Both are spectral primitives. The Hamming identity alone says that the column bit flip `ρ[a,b] → ρ[a,b̄]` complements the **dissipator cell costs**, n_diff → N−n_diff. F89c's full-block column-flip relation also transports the Hamiltonian part; that stronger identity yields the spectral pair-sum `α+α'=2γ₀N`. It is the F89 instance of the palindromic sum rule.
 
-**Amplitude layer: residue, Tier-1-Derived.** `σ_n = P_k(y_n) / [D_k·N²(N−1)]` is not an eigenvalue. The numerator `P_k(y_n)` is built from the y primitive, a polynomial in the Bloch dispersion. `D_k` is the denominator of an eigenvector-derived amplitude: neither an eigenvalue, nor a rate, nor γ₀, nor y. D_k is the F89 analogue of F86's g_eff: a non-primitive, downstream of a projection. The amplitude layer reduces to the primitive basis via the Chebyshev-expansion + orbit-polynomial-reduction pipeline (see § "Tier-1-Derived closure" below). The structural parallel to F86's g_eff ([`PROOF_F86B_OBSTRUCTION.md`](PROOF_F86B_OBSTRUCTION.md) § "The diagnosis") remains, but for D_k the algebraic route exists.
+**Amplitude layer: residue, Tier-1-Derived.** `σ_n = P_k(y_n) / [D_k·N²(N−1)]` is not an eigenvalue. The numerator `P_k(y_n)` is built from the y primitive, a polynomial in the Bloch dispersion. `D_k` is the denominator of an eigenvector-derived amplitude: neither an eigenvalue, nor a rate, nor γ₀, nor y. D_k is the F89 analogue of F86's g_eff: a non-primitive, downstream of a projection. The amplitude layer reduces to the primitive basis via the Chebyshev-expansion + orbit-polynomial-reduction pipeline (see § "Tier-1-Derived closure" below). The structural parallel to F86's g_eff ([`PROOF_F86B_OBSTRUCTION.md`](PROOF_F86B_OBSTRUCTION.md) § "What the six routes have in common") remains, but for D_k the algebraic route exists.
 
 ---
 
@@ -134,8 +134,8 @@ The exponent E(k) decomposes additively into three terms:
 | Term | Formula | Origin |
 |------|---------|--------|
 | Poly-degree | max(0, ⌊(k-5)/2⌋) | Degree of P_k grows as FA−1 = ⌊(k+1)/2⌋ − 1; denominator grows to compensate |
-| k-self | v2(k) | One factor of 2^{v2(k)} from the 2J hopping in M_SE and M_DE |
-| Deep-2-power bonus | max(0, v2(k)−2) | Extra 2-adic ramification when k has ≥ 3 factors of 2 |
+| k-self | v2(k) | With the next line: the 2-part of the k² that the eigenvector's normalisation brings, less a factor 4 at most (the bonus-free form below) |
+| Deep-2-power bonus | max(0, v2(k)−2) | The rest of the same k² |
 
 For odd k, only the poly-degree term survives (v2(k) = 0), and D_k = k²·2^{(FA-3)+}.
 For k = 2·(odd), the k-self term adds 2^1. For k = 4·(odd), it adds 2^2. At k = 8·(odd) (v2 ≥ 3), the bonus term additionally adds 2^{v2(k)−2}.
@@ -199,7 +199,7 @@ The "+1" is therefore exactly the congruence m² + 3 ≡ 4 (mod 8) for odd k, or
 
 ### Top-degree dominance: proven for odd k and 4|k (2026-06-04)
 
-Part (i) is the claim that v2(D_k) = max_d(−val₂(Q_d)) is realised at the top coefficient d = FA−1, so that v2(D_k) = 2(FA−1) − val₂(L̃). It is a k ≥ 5 theorem: at k = 3, 4 (FA = 2) the constant term carries the denominator instead (D_3 = 9, D_4 = 4 stay correct, just not via the leading coefficient), harmless base cases.
+Part (i) is the claim that v2(D_k) = max_d(−val₂(Q_d)) is realised at the top coefficient d = FA−1, so that v2(D_k) = 2(FA−1) − s_top, with s_top = 1 + val₂(L̃) for odd k and step 3's expression for even k. It is a k ≥ 5 theorem: at k = 3, 4 (FA = 2) the constant term carries the denominator instead (D_3 = 9, D_4 = 4 stay correct, just not via the leading coefficient), harmless base cases.
 
 Two node-identity collapses, sharing the trigonometric core of the L̃ lemma, reduce it. Work in u = 2c, where Φ_u is the monic integer orbit polynomial (Washington) and the cleared integer numerator is Nint(u) = (4 − u²)²·Ã(u)²·B̃(u). Set Rm = Nint mod Φ_u (integer); top-degree dominance is equivalent to val₂(Rm_d) ≥ 4 for every d ≥ 1 (the d = 0 corner is separate and slack).
 
@@ -257,7 +257,7 @@ From `F89_TOPOLOGY_ORBIT_CLOSURE.md` and `simulations/spectral/f89_path3_at_lock
 
 **Structural sketch for general k:**
 
-S_c(n) and Mv(n) both depend on sums of OBC tight-binding amplitudes ψ_n[j] = sqrt(2/(k+2))·sin(πnj/(k+2)). The product |S_c(n)|²·‖Mv(n)‖² is a rational polynomial in y_n with denominator k² (from the Bloch normalization factor 2/(k+2) squared over k terms). For odd k this gives odd(D_k) = k² = odd(k)². For even k = 2^a·(odd part), the additional 2^{v2(k)} factor from the 2J hopping matrix coefficients contributes to the 2-power of D_k.
+S_c(n) and Mv(n) both depend on sums of OBC tight-binding amplitudes ψ_n[j] = sqrt(2/(k+2))·sin(πnj/(k+2)). The product |S_c(n)|²·‖Mv(n)‖² is a rational polynomial in y_n. Its denominator carries k², one factor k from the squared normalisation in |S_c|² and one from that in ‖Mv‖². For odd k this gives odd(D_k) = k² = odd(k)²; for even k at most a factor 4 of the k² cancels (the bonus-free form above).
 
 **Status:** The exact path-3 algebraic derivation is complete. The general-k sine-sum identities this sketch calls for are supplied by the Chebyshev expansion in § "Tier-1-Derived closure" below: A(c) = Σ_j U_j(c)(k−2j) and B(c) = Σ_j U_j(c)²(k−2j)² ARE the closed-form Σ sin·sin sums, and they reduce p_n(y) to P_k(y)/D_k symbolically. The amplitude-route derivation is complete. What stays verified-not-proven is the k-formula for D_k itself (bit-exact to k=300); its 2-power part is clarified by the bonus-free form above.
 
@@ -302,9 +302,7 @@ Structural observation: disc(p_α) primes ⊆ primes(m) (cyclotomic ramification
 - k=16 (v2=4, bonus=2): D=2048=2^11. Without bonus: 2^9=512. With bonus: 512·4=2048. Matches.
 - k=24 (v2=3, bonus=1): D=73728=2^13·9. Without bonus: 2^12·9=4096·9=36864. With bonus: 36864·2=73728. Matches.
 
-**Structural interpretation (Tier-2 candidate):** When k=2^a·(odd) with a≥3, the OBC Bloch momentum grid {πn/(k+2)} for the S_2-anti orbit has 2-adic over-ramification. The Bloch energies 4·cos(πn/(k+2)) for even n acquire additional powers of 2 in the sine-sum products, beyond the base 2^a contribution from the 2J hopping. For a≥3: the effective exponent from the 2-power part is max(a, 2a−2) = 2a−2, i.e., (2^a)²/4 = (k/odd(k))²/4.
-
-**Resolution (2026-06-04): the bonus is a parameterisation artifact, not a mechanism.** The interpretation above already reaches the key number, 2a−2 = (k/odd(k))²/4, but reads it as a v2-growing "over-ramification" left open. It is neither growing without bound nor a separate mechanism. The identity v2 + max(0,v2−2) = 2v2 − min(v2,2) (all v2) folds the k-self term and the bonus into one cancellation cap, giving D_k = 2^{⌊(k−5)/2⌋}·k²/2^{min(v2,2)} (§ "The bonus-free form" above). The k² is the eigenvector 1/√k normalisation squared; it loses at most a factor of 4. The three data points are that cap saturating (min(v2,2) = 2) read against the over-removed odd(k)² base, not a deep 2-adic chain. The sharpened open question is the single cap 2^{min(v2,2)}.
+**The bonus is a parameterisation artifact, not a mechanism.** The identity v2 + max(0,v2−2) = 2v2 − min(v2,2) (all v2) folds the k-self term and the bonus into one cancellation cap, giving D_k = 2^{⌊(k−5)/2⌋}·k²/2^{min(v2,2)} (§ "The bonus-free form" above). The k² is the eigenvector 1/√k normalisation squared; it loses at most a factor of 4. The three data points are that cap saturating (min(v2,2) = 2) read against the over-removed odd(k)² base, not a deep 2-adic chain. The sharpened open question is the single cap 2^{min(v2,2)}.
 
 ---
 
@@ -322,10 +320,10 @@ Structural observation: disc(p_α) primes ⊆ primes(m) (cyclotomic ramification
 
 ## Summary
 
-The closed form D_k = odd(k)²·2^{E(k)} with E(k) = max(0,⌊(k-5)/2⌋) + v2(k) + max(0,v2(k)−2) is **Tier-1-Derived** via the Chebyshev-expansion + orbit-polynomial-reduction pipeline (see § "Tier-1-Derived closure achieved via Chebyshev pipeline" below):
+The pair (P_k, D_k) is **Tier-1-Derived** at each k via the Chebyshev-expansion + orbit-polynomial-reduction pipeline (see § "Tier-1-Derived closure achieved via Chebyshev pipeline" below), and D_k = odd(k)²·2^{E(k)} with E(k) = max(0,⌊(k-5)/2⌋) + v2(k) + max(0,v2(k)−2) at every k computed:
 
 - The odd part odd(k)² traces to the F_a eigenvector 1/√k normalisation squared.
-- The 2-power 2^E(k) arises from Chebyshev U_j leading-coefficient growth 2^j combined with polynomial-degree reduction; all three E(k) terms are structurally accounted for.
+- The 2-power 2^E(k) arises from Chebyshev U_j leading-coefficient growth 2^j combined with polynomial-degree reduction.
 - Bit-exact match between formula and pipeline across k=3..46 (tabulation), plus sampled at k ∈ {47, 100, 200, 300} including v₂(k) = 3 (k=200) and large k (k=300).
 - Angles B and C (cyclotomic discriminant, Vandermonde det²) are negative as alternative routes; the Vandermonde cancellation mechanism is understood and embedded in the pipeline.
 
@@ -337,10 +335,10 @@ The closed form D_k = odd(k)²·2^{E(k)} with E(k) = max(0,⌊(k-5)/2⌋) + v2(k
 
 Empirical finding (k=4, 6, 8):
 - k=4: pair (2, 4) → σ_2 + σ_4 = 1/8. Rational. Denominator 2³ ≠ structurally tied to D_4 = 4.
-- k=6: pair (2, 6) → 4/49. Fixed n=4 → 20/1323. Both rational. Denominators 7² and 3³·7² ≠ structurally tied to D_6 = 18.
+- k=6: pair (2, 6) → 4/49. At the fixed n=4, σ_4 alone → 20/1323. Both rational. Denominators 7² and 3³·7² ≠ structurally tied to D_6 = 18.
 - k=8: pairs (2, 8) and (4, 6) → 217/5184 ± √5/96. **IRRATIONAL** (contains √5).
 
-Algebraic mechanism: σ_n + σ_{k+2−n} = 2·P_even(y_n)/[D·N²(N−1)] where P_even is the even-degree part of P_path. Rational iff y_n² rational, i.e. iff cos²(πn/(k+2)) rational. By Niven's theorem, cos²(2πn/m) is rational only for m ∈ {1, 2, 3, 4, 6}; the chiral-pair-sum reduction therefore yields a clean rational closed form only at k ∈ {2, 4} (m = k+2 ∈ {4, 6}) plus the accidental k=6 (m=8 where cos²(π/4) = 1/2 happens to be rational).
+Algebraic mechanism: σ_n + σ_{k+2−n} = 2·P_even(y_n)/[D·N²(N−1)] where P_even is the even-degree part of P_path. It is rational where y_n² is, i.e. where cos²(πn/(k+2)) is, and at no other pair for even k = 4..46. Since cos²(2π/m) = (1 + cos(4π/m))/2, Niven's theorem makes that rational exactly for m ∈ {1, 2, 3, 4, 6, 8, 12}. With m = k + 2 every pair-sum is rational at k = 2, 4, 6 and 10 (at k = 10, N = 11: 854/15125, 46/3025 and, at the fixed n = 6, σ_6 = 14/3025); at every other even k the pair n = 2 has an irrational y_n².
 
 Conclusion: the F89c full-block spectral pair-sum identity does NOT extend universally to an amplitude pair-sum identity. The only universal rational structure on the amplitude layer is the orbit-sum Σ_n σ_n (Galois-invariant via Newton's identities on the cyclotomic minimal polynomial of y_n), which is already typed as `F89UnifiedFaClosedFormClaim.SigmaSum`. The amplitude layer's structure is richer than F89c's pair-sum form; D_k closure must come from a finer route than chiral pairing.
 
@@ -376,23 +374,23 @@ Closed by the native C# `F89PathPolynomialPipeline` (`compute/RCPsiSquared.Core/
 - The residual odd(k)² = k² (for odd k) traces to the F_a eigenvector 1/√k normalisation squared.
 - The 2-power 2^E(k) arises from Chebyshev U_j(c) leading-coefficient growth 2^j combined with polynomial-degree reduction. The polynomial-degree term max(0, ⌊(k-5)/2⌋) is the Vandermonde degree growth of the orbit polynomial: each reduction step potentially introduces a factor of 2 from leading Chebyshev coefficients.
 
-All three E(k) terms are structurally accounted for: poly-degree term max(0, ⌊(k-5)/2⌋) from the reduction-step Chebyshev factor, k-self v₂(k) from over-divisibility in U_j(c) at even k, deep-2-power bonus max(0, v₂(k)−2) from the 2-adic over-divisibility chain at v₂(k) ≥ 3.
+Read term by term, E(k) has the poly-degree term max(0, ⌊(k-5)/2⌋) from the reduction-step Chebyshev factor; k-self and bonus together, v₂(k) + max(0, v₂(k)−2) = 2v₂(k) − min(v₂(k), 2), are the 2-part of the k², less a factor 4 at most.
 
-The closed-form pipeline is the **algebraic mechanism**, no longer an empirical fit. `F89UnifiedFaClosedFormClaim.PathPolynomial(k)` is cached for k=3..46 with int-typed denominator (k=10..46 via the symbolic pipeline). For k ≥ 47 use `F89UnifiedFaClosedFormClaim.ComputePathPolynomialBig(k)`, which returns BigInteger coefficients and denominator and runs the same Chebyshev pipeline natively in C#; D_47 = 4,632,608,768 already exceeds int.MaxValue, so the BigInteger path is the only int-safe option beyond k=46. The Tier label is updated to Tier-1-Derived.
+The pipeline is algebraic at each k; the formula for D_k as a function of k is read off what it returns. `F89UnifiedFaClosedFormClaim.PathPolynomial(k)` is cached for k=3..46 with int-typed denominator (k=10..46 via the symbolic pipeline). For k ≥ 47 use `F89UnifiedFaClosedFormClaim.ComputePathPolynomialBig(k)`, which returns BigInteger coefficients and denominator and runs the same Chebyshev pipeline natively in C#.
 
-### Does this closure transfer to F86's g_eff? Negative (2026-05-15 probe)
+### Does this closure help with F86's g_eff? It holds nothing to differentiate
 
-`simulations/spectral/f86_geff_via_f90_bridge_probe.py` tests the natural extrapolation: F90 (`PROOF_F90_F86C2_BRIDGE.md`) identifies F86's per-bond K_b(Q, t) as the Hellmann-Feynman derivative ∂_J of F89's path-(N−1) signal; could differentiating D_k(J) yield g_eff(b)?
+F90 ([`PROOF_F90_F86C2_BRIDGE.md`](PROOF_F90_F86C2_BRIDGE.md)) identifies F86's per-bond K_b(Q, t) as the derivative of F89's path-(N−1) signal with respect to one bond's coupling. So one may hope to reach K_b, and through it g_eff(b), by differentiating the closed form.
 
-Negative. The F89 closed form lives on σ_n(N) = P_k(y_n) / [D_k · N²·(N−1)], a UNIFORM-J quantity summed over the S_2-anti Bloch orbit. F86's K_b uses Hellmann-Feynman in J_b (one bond's coupling alone), whose Duhamel integral has the structure
+σ_n(N) = P_k(y_n) / [D_k · N²·(N−1)] is the weight of one locked mode of the uniform chain, and y_n = 4·cos(πn/(k+2)) is a pure number: neither the coupling nor a bond occurs in it. A locked vector is an eigenvector of the light and of the hops, each by itself, so the ratio of J to γ cannot move it, and σ_n is the same at every J.
+
+A single bond does move the locked vectors, through the matrix elements between different modes that make up K_b:
 
     K_b ~ Σ_{n, n'} ⟨ρ_0|v_n⟩ ⟨v_n|M_h_per_bond[b]|v_{n'}⟩ ⟨v_{n'}|S|ρ(t)⟩ · Λ(λ_n, λ_{n'}, t)
 
-The **off-diagonal cross matrix elements ⟨v_n|M_h_per_bond[b]|v_{n'}⟩** carry the bond-distinction information, and they are precisely the data the orbit-polynomial reduction step in the Chebyshev pipeline discards. Concretely: the closed form has no b-index at all; its J-derivative is bond-invariant by construction, while F86's K_b spreads 4-60× across bonds (Endpoint vs Interior). The probe makes the bond-invariant Σ_n dσ_n/dJ vs bond-dependent K_b table explicit for path-3..7 at N=4..8.
+These never enter σ_n, which is built from one mode at a time. [`f86_geff_via_f90_bridge_probe.py`](../../simulations/spectral/f86_geff_via_f90_bridge_probe.py) reads both sides from the block at N = 4..8. The derivatives of σ_n in the single bonds add up to zero, as they must; they differ from bond to bond at N = 4, 6, 7 and 8, and at N = 5 all four vanish. K_b differs from bond to bond at every one of these N: at Q = 1.5 and t = 1/(4γ) the largest is 2.0, 1.6, 1.5, 1.4 and 1.4 times the smallest.
 
-Structurally this is **L4 (reduced-model insufficiency)** from this proof's obstruction lemmata. The Chebyshev closure of D_k is itself a reduction to the F_a orbit, exploiting orbit symmetry, the same symmetry that strips bond-dependence. g_eff lives outside the orbit-reduced category by construction, as the obstruction proof's diagnosis spells out: g_eff is not a primitive of γ₀ + y, it is a parameter of a finite reduction that itself does not factorise. The Tier-1-Derived closure of D_k is one more confirmation, not a new opening.
-
-The probe identifies a possible refinement direction: keeping the bilinear (n, n')-coupled sums **without orbit reduction** gives a Chebyshev expansion in (c_n, c_{n'}) restricted to overlap pairs sharing site b. The obstruction lemmata L1/L2/L3 still hold there (no rational factorisation of the 4×4 effective char-poly, representation-dependent |u_0⟩ at even N, probe ⊥ EP partners), so this would land on K_b directly (already Tier-1 via F90 numerically), not on g_eff as algebraic primitive. The floor² term of K_b, the free-fermion family's state read against the family's own response, is computed per bond in closed form by `FloorSplitWitness` (`inspect --root floorsplit`), with rest² and the interference read numerically beside it. The closure boundary is unchanged.
+So this closure gives nothing for g_eff. Whether K_b or g_eff has a closed form of its own is not decided by that. One route left is the double sum itself: a Chebyshev expansion in (c_n, c_{n'}) restricted to overlap pairs sharing site b, which would land on K_b directly, not on g_eff. The floor² term of K_b, the free-fermion family's state read against the family's own response, is computed per bond in closed form by `FloorSplitWitness` (`inspect --root floorsplit`), with rest² and the interference read numerically beside it.
 
 ---
 
@@ -419,10 +417,10 @@ The claim is constructed as a Schicht-1 bridge consuming `F89UnifiedFaClosedForm
 
 ### Verification Stretching
 
-The formula is verified bit-exact at k=3..24 (22 points; tables above) and, via typed C# stretch-extraction, at **k=25..30**. At **k=31,32** the extraction deviates ~1.5-2e-4 against the 1e-4 integrality tolerance, a **deliberate red signal, kept red**, not a refutation: `PredictDenominatorDeviationDiagnosticTests` characterises the deviation as Vandermonde extraction conditioning (observed = Θ(cond(V)·ε)), consistent with the degree-16 extraction instrument hitting its precision floor rather than a disagreement with D_k. In the two-layer reading above, this is squarely an *amplitude-layer* signal: the Vandermonde extracts D_k, an amplitude-layer residue, by interpolating through the y_n primitive points, so the conditioning is a property of that extraction instrument, not of the primitive layer where F89c closes with no extraction at all. The structural account is the F86b obstruction proof ([`PROOF_F86B_OBSTRUCTION.md`](PROOF_F86B_OBSTRUCTION.md); the F90 corollary ties the F89 D_k obstruction to F86's g_eff as one wall). The red signal is kept live because something is still missing on the route; to be continued. Cost per data point: ~30s for k≤24, ~2min for k≤32, ~10min for k≤40 (eigendecomp at block dim 7500 → 20000+); the k≥28 stretch uses `BuildFaOnly` targeted inverse iteration, not full zgeev.
+The formula is verified bit-exact at k=3..24 (22 points; tables above) and, read off the numerical block, at **k=25..30**. At k=31, 32 that reading misses its 1e-4 integrality tolerance by ~1.5-2e-4: `PredictDenominatorDeviationDiagnosticTests` finds the deviation to follow the conditioning of the Vandermonde solve (Θ(cond(V)·ε)), the precision floor of the degree-16 extraction and no disagreement with D_k. The Chebyshev pipeline has no such floor and gives the formula's D_k there exactly. Cost per data point: ~30s for k≤24, ~2min for k≤32, ~10min for k≤40 (eigendecomp at block dim 7500 → 20000+); the k≥28 stretch uses `BuildFaOnly` targeted inverse iteration, not full zgeev.
 
 ---
 
 ## Typed Reference
 
-The closed form is implemented as `F89UnifiedFaClosedFormClaim.PredictDenominator(int k)` in `compute/RCPsiSquared.Core/Symmetry/F89UnifiedFaClosedFormClaim.cs`. Test: `compute/RCPsiSquared.Core.Tests/Symmetry/F89UnifiedFaClosedFormClaimTests.cs` (`PredictDenominator_MatchesTabulatedPathPolynomial` and `PredictDenominator_BeyondTabulated_MatchesProbeExtraction`). The stretch verification at k=25..32 is `C2FullBlockSigmaAnatomyTests.PredictDenominator_AtKHigherStretch_MatchesExtractedFromAnatomy` (k=25..30 pass; k=31,32 the red signal); `PredictDenominatorDeviationDiagnosticTests` is the Vandermonde-conditioning diagnostic.
+The closed form is implemented as `F89UnifiedFaClosedFormClaim.PredictDenominator(int k)` in `compute/RCPsiSquared.Core/Symmetry/F89UnifiedFaClosedFormClaim.cs`. Test: `compute/RCPsiSquared.Core.Tests/Symmetry/F89UnifiedFaClosedFormClaimTests.cs` (`PredictDenominator_MatchesTabulatedPathPolynomial` and `PredictDenominator_BeyondTabulated_MatchesProbeExtraction`). In `C2FullBlockSigmaAnatomyTests`, `PredictDenominator_AtWellConditionedK_MatchesExtractedFromAnatomy` reads D_k off the numerical block at k=25..30 and `PredictDenominator_AtAnyK_MatchesPipelineBitExact` compares the formula with the pipeline at k = 25, 31, 32, 40, 46, 47 and 100; `PredictDenominatorDeviationDiagnosticTests` is the Vandermonde-conditioning diagnostic.

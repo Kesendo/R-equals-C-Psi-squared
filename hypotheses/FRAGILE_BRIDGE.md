@@ -447,14 +447,12 @@ objects carry exceptional points. F86's toy 2×2 rate-channel reduction has its
 EP at Q_EP = 2/g_eff, a double root at the positive decay rate 4γ₀·k (4γ₀ for
 the slowest pair, k = 1). This file's
 SEPARATE Σγ = 0 gain-loss system has the EP2 of Section 3 (two qubits per
-chain), a double root at zero decay on the imaginary axis. F89 separately certifies narrow real-q defective
-EP2s of the full Σγ = N·γ₀ block at N=5,7,9; its all-odd endpoint-nullity
-surplus does not extend that character verdict. Whether the full Σγ = N·γ₀
-block shares a defective-EP structure off the real axis is open (the nearest
-complex-Q coalescences found 2026-06-21 are themselves diabolic, ‖P‖ = 1).
-Encoded as `compute/RCPsiSquared.Core/F86/LocalGlobalEpLink.cs`
-(**OpenQuestion**; the four PetermannSpikeWitness rows are kept only as a
-cautionary non-normality record, not EP evidence). The claim carries this system's collision point, and
+chain), a double root at zero decay on the imaginary axis. The full Σγ = N·γ₀ block
+has defective EP2s of its own, on the real q axis at N=4 and, certified by F89, at
+N=5,7,9 (its all-odd endpoint-nullity surplus does not extend that character
+verdict), and beside it at N=6 and 8. Whether they have anything to do with this
+file's threshold is open. Encoded as `compute/RCPsiSquared.Core/F86/LocalGlobalEpLink.cs`
+(**OpenQuestion**). The claim carries this system's collision point, and
 `FragileBridgeThresholdTests` recomputes it from the C# builders.
 
 ## 4. N-dependence: topological, not geometric

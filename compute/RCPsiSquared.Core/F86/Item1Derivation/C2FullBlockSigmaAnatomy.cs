@@ -13,8 +13,8 @@ using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Comp
 namespace RCPsiSquared.Core.F86.Item1Derivation;
 
 /// <summary>F89 per-Bloch-mode sigma anatomy at the F86 c=2 stratum: extracts the
-/// quadratic self-pairing amplitude σ_i = |c0_i|² · (R†·S·R)[i,i].Real for every
-/// eigenmode of the uniform-J block-L. Filters F_a modes by Re(λ) ≈ −2γ₀ and
+/// quadratic self-pairing amplitude σ_i = ½·|c0_i|² · (R†·S·R)[i,i].Real for every
+/// eigenmode of the uniform-J block-L (the ½ takes back the 2 in S). Filters F_a modes by Re(λ) ≈ −2γ₀ and
 /// assigns each one a Bloch index n in the S_2-anti orbit
 /// {2, 4, ..., 2·floor(N_block/2)} via Im(λ_i) / (J/2) ≈ y_n = 4·cos(πn/(N_block+1))
 /// (F89-J = F86-J/2 per F90 bridge).
@@ -22,7 +22,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <para>Counterpart to <see cref="C2FullBlockEigenAnatomy"/>: same biorthogonal
 /// eigendecomposition + Dicke probe + spectral coordinates, but projected through
 /// the F86 spatial-sum kernel S = Σ_l 2·|w_l⟩⟨w_l| instead of the per-bond
-/// Hellmann-Feynman matrix M_h_per_bond[b]. Verifies bit-exactly against the
+/// Hellmann-Feynman matrix M_h_per_bond[b]. Agrees within 1e-8 with the
 /// analytical <see cref="F89UnifiedFaClosedFormClaim.Sigma"/> table for
 /// path-3..9 (path-7 closed form derived 2026-05-13 from this anatomy; path-8 and
 /// path-9 extracted via Vandermonde fit on the same anatomy at C2Block(9) and
@@ -71,7 +71,7 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
     /// (zhseqr) is sequential, so a single dim-17424 decomposition is hours. The inverse
     /// iteration here is dense LU (zgetrf), which is BLAS-3 and threads. For small N, or
     /// when the full spectrum is needed, use <see cref="Build"/>.</para>
-    /// <para>Verified bit-exactly (1e-9) against the <see cref="Build"/> zgeev path for the
+    /// <para>Agrees within 1e-9 with the <see cref="Build"/> zgeev path for the
     /// F_a σ values at path-3..9; see <c>C2FullBlockSigmaAnatomyTests</c>.</para></summary>
     public static C2FullBlockSigmaAnatomy BuildFaOnly(CoherenceBlock block, double q = DefaultQ)
     {
@@ -212,7 +212,7 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
         ComplexMatrix L = BlockLDecomposition.BuildUniformLAt(block, j);
 
         var evd = L.Evd();
-        ComplexMatrix R = evd.EigenVectors;
+        ComplexMatrix R = evd.UnitEigenVectors();
         ComplexMatrix rInv = R.Inverse();
         var lambdas = evd.EigenValues;
 
@@ -324,14 +324,12 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
         var siteOverlap = BuildSiteOverlapIndices(basis);
         var orbit = F89PathKAtLockMechanismClaim.SeAntiBlochOrbit(nBlock);
 
-        // 15 steps (was 3): at large N the c=2 block spectrum is dense, so fixed-shift
+        // 15 steps: at large N the c=2 block spectrum is dense, so fixed-shift
         // inverse iteration converges slower (the gap to the nearest non-target eigenvalue
         // shrinks). 15 steps drive the eigenvector residual well below the Vandermonde-
-        // conditioning floor, so the k>=31 D_k integrality deviation is cleanly ISOLATED
-        // as cond(V) amplification, not confounded with sigma-extraction error. It does
-        // NOT make the k>=31 verification test pass: that ~1.5-2e-4 deviation is
-        // Vandermonde extraction conditioning itself, a deliberate red signal (see
-        // PredictDenominatorDeviationDiagnosticTests and docs/proofs/PROOF_F86B_OBSTRUCTION.md).
+        // conditioning floor, so the D_k integrality deviation of ~1.5-2e-4 at k>=31 is
+        // the amplification by cond(V) alone, not mixed with sigma-extraction error
+        // (PredictDenominatorDeviationDiagnosticTests).
         // Each extra step is one cheap zgetrs on the already-computed LU factors.
         const int inverseIterationSteps = 15;
         const double rayleighResidualSanityTolerance = 1e-6;
@@ -532,7 +530,8 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
 /// <param name="EigenIndexAtQ">Index in the L(Q) Evd output.</param>
 /// <param name="EigenvalueReal">Re(λ_i). F_a modes sit at ≈ −2γ₀.</param>
 /// <param name="EigenvalueImag">Im(λ_i). F_a modes match J·y_n on the S_2-anti orbit.</param>
-/// <param name="ProbeOverlapSquared"><c>|c0_i|² = |R⁻¹·probe|_i²</c>.</param>
+/// <param name="ProbeOverlapSquared"><c>|c0_i|² = |R⁻¹·probe|_i²</c>, for eigenvectors of length 1. A longer
+/// vector would lower it and raise the next number by the same factor; σ does not see the length.</param>
 /// <param name="SKernelDiagonal"><c>(R†·S·R)[i,i].Real</c>. Stores the genuine S-kernel
 /// diagonal (with the factor-2 that <see cref="Probes.SpatialSumKernel.Build"/> bakes in).
 /// The F89 σ convention omits that factor, so the relationship is

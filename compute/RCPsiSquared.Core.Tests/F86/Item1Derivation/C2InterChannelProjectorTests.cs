@@ -136,9 +136,8 @@ public class C2InterChannelProjectorTests
     public void EvenN_DegenerateTop_PTopL_DiffersFromSingleVectorOuterProduct_ButIsLibraryStable()
     {
         // At N=6 the top singular value is degenerate (RankTop=2). The single-vector
-        // |u_0⟩⟨u_0| from InterChannelSvd is library-dependent (it picks one direction in the
-        // 2D top eigenspace via MathNet's tiebreaker), while the full projector PTopL covers
-        // both directions. The two should differ; PTopL must still be library-stable.
+        // |u_0⟩⟨u_0| from InterChannelSvd is the reflection-even direction alone, the full projector
+        // PTopL covers both directions. The two should differ; PTopL must still be library-stable.
         var block = C2Block(6);
         var p = C2InterChannelProjector.Build(block);
         Assert.Equal(2, p.RankTop);

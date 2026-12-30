@@ -37,13 +37,9 @@ public sealed class RetractedClaim : Claim
     }
 
     /// <summary>The retracted F86 closed forms / mechanisms: the two 2026-05-02 Q_peak
-    /// csc(...) conjectures, plus the 2026-06-21 F86a "exceptional point on the real Q axis"
-    /// mechanism (the Petermann factor is genuine non-normality on a simple eigenvalue, but its
-    /// peak magnitude is a grid artifact). NOTE: the retraction's "no real-axis defective EP" was
-    /// itself corrected after F89 certified narrow real-axis defective seeds at N=5,7,9 (and classified
-    /// nine more, uncertified, at N=11). The
-    /// all-odd endpoint-nullity surplus is not by itself an all-odd character theorem — see the
-    /// Refutation string and PROOF_F86A_EP_MECHANISM §The real-axis EP.</summary>
+    /// csc(...) conjectures, and the F86a mechanism that placed an exceptional point of the
+    /// full block at the toy's Q_EP = 2/g_eff. The block has exceptional points of its own, at other
+    /// Q (PROOF_F86A_EP_MECHANISM §The real-axis EP).</summary>
     public static IReadOnlyList<RetractedClaim> Standard { get; } = new[]
     {
         new RetractedClaim(
@@ -59,7 +55,7 @@ public sealed class RetractedClaim : Claim
         new RetractedClaim(
             "F86a real-axis EP mechanism",
             "the (n,n+1)-coherence-block rate-channel degeneracy at Q_EP=2/g_eff is a defective exceptional point on the real Q axis; Petermann K ~6x FRAGILE_BRIDGE proves a real-axis EP",
-            "The claimed Q_EP=2/g_eff mechanism is not a spectral degeneracy: the relevant eigenvalues there remain simple, while the large finite Petermann reading is genuine non-normality whose quoted peak magnitude was grid-sensitive. A separate, much narrower real-axis defective-seed family on the same block is certified by F89 at N=5,7,9 and was missed by the coarse F86a grid; the all-odd endpoint-nullity surplus does not alone extend that character verdict to every odd N. The Petermann peak law stays retracted; t_peak=1/(4gamma0) and Q_EP=2/g_eff only as the original channel-crossing definition survive.",
-            "docs/proofs/PROOF_F86A_EP_MECHANISM.md (section The real-axis EP; verdict dates 2026-06-21 + 2026-07-07); typed at F86.LocalGlobalEpLink (OpenQuestion)"),
+            "At Q_EP=2/g_eff the full block has no double eigenvalue at -4γ₀ (at c=2, N=5..8, its nearest eigenvalue is 1.18γ₀ or more away). Its exceptional points lie at other Q: on the real axis at N=4, 5, 7, 9 and 11, beside it at N=6 and 8. The spikes of K stand beside those, and their heights say how near a grid point lies, so neither the 6x nor a peak law follows. Q_EP=2/g_eff and t_peak=1/(4γ₀) stand as statements about the 2x2.",
+            "docs/proofs/PROOF_F86A_EP_MECHANISM.md (section The real-axis EP); typed at F86.LocalGlobalEpLink (OpenQuestion)"),
     };
 }

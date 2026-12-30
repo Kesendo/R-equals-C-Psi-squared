@@ -302,7 +302,6 @@ public class InspectRootCatalogTests
     {
         var entry = InspectCommand.Catalog.Single(e => e.Name == "diabolicparity");
         Assert.False(entry.RequiresN);
-        Assert.Contains("dimension-mismatch", entry.Description);
         Assert.Contains("sector-swap", entry.Description);
     }
 

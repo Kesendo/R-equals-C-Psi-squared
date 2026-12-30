@@ -87,9 +87,8 @@ public class FourModeEffectiveTests
     public void MhPerBondEff_CouplesAcross2DBlocks()
     {
         // The 4-mode basis is split into [c_1, c_3] (channel-uniform / probe block)
-        // and [u_0, v_0] (SVD-top / EP block). M_H_per_bond[b] should have non-trivial
-        // off-block entries — that is exactly the bond-position-dependent coupling that
-        // splits Endpoint vs Interior in the F86 universal-shape statement.
+        // and [u_0, v_0] (SVD-top / EP block). M_H_per_bond[b] has entries between the two;
+        // without them the probe would never reach the top pair.
         var block = new CoherenceBlock(N: 5, n: 1, gammaZero: 0.05);
         var eff = FourModeEffective.Build(block);
 

@@ -5,20 +5,25 @@ mode of the dephased XY chain undergoes a GENUINE square-root (2nd-order, DEFECT
 exceptional point at Q*(N) = {1, sqrt2, 1.87874, 2.37367, ...} (the EP; the full-L clock is
 handed over at Q_h just below it from N=4).
 
-The existing evidence is eig-based PhaseRigidity r = 1/sqrt(K) -- the SAME instrument
-family that misfired in the F86a retraction (read r->0 / K large on a merely
-near-degenerate, NON-defective spectrum). So the EP-ness must be re-checked with the
-three artifact-free measures (none reading a raw eig eigenvector pairing):
+The phase rigidity r = 1/sqrt(K) is small beside an exceptional point as well as at it,
+and it can be small with none near, so a small r on a grid decides nothing. The EP-ness is
+checked with three measures that read no eig eigenvector:
 
   (1) Riesz spectral-projector norm ||P|| on a small contour enclosing ONLY the
-      coalescing pair (resolvent contour integral; radius-robust when correct).
-      ||P|| >> 1 = genuine non-normality / defective; ||P|| ~ 1 = diabolic.
+      coalescing pair (resolvent contour integral; radius-robust when correct). It
+      says how oblique the pair's plane lies to the rest of the block and does not
+      tell defective from diabolic: 1.00 at the defective points of N = 2 and 3.
   (2) departure-from-normality of the 2x2 compression of L onto range(P) in an
-      ORTHONORMAL basis: dep = sqrt(||A||_F^2 - sum|lam|^2). >0 (geo<alg) = defective.
+      ORTHONORMAL basis: dep = sqrt(||A||_F^2 - sum|lam|^2). At the meeting point
+      > 0 = defective, 0 = diabolic. Beside it the LIMIT decides: as Q -> Q* the
+      split closes and dep stays (defective), or both go to 0 (diabolic).
   (3) geometric vs algebraic multiplicity at the coalescence. alg = trace(P)
-      (count enclosed); geo = nullity of (L - lam0 I) via SVD. geo<alg = DEFECTIVE.
+      (count enclosed); geo = nullity of (A - mean I) via SVD. geo<alg = DEFECTIVE
+      where the two levels have met; at a pair split so far that the mean is no
+      eigenvalue within the tolerance the nullity is 0 and geo is its lower bound 1,
+      whatever the pair.
 
-OPPOSITE-PRIOR to F86a: here the analytic discriminant of the SE dispersion
+The analytic discriminant of the SE dispersion
 lam^2+8g*lam+4J^2 q^2 has a TRUE double-root at the horizon (at N=2,3 exactly,
 lam^2+4g*lam+cJ^2, c=4,2 -> (lam+2g)^2=0). A 2x2 double-root with nonzero coupling
 is generically DEFECTIVE, so I EXPECT genuine here. Guard against confirmation bias:
@@ -158,7 +163,7 @@ def gate0():
     # --- (b) Second known DEFECTIVE: the SYMMETRIC near-EP form [[a, b],[b, a]] is
     #     normal (symmetric) -> diabolic at b=0. To get a defective symmetric-looking
     #     one use the toy_Leff style with complex coupling at its discriminant zero:
-    #     [[-2g, i*J],[i*J, -6g]] coalesces when (2g)^2 = (i J)^2 i.e. J = 2g (sign),
+    #     [[-2g, i*J],[i*J, -6g]] coalesces when (2g)^2 + (i J)^2 = 0, i.e. J = 2g,
     #     double root at -4g, Jordan. (This is the F86a toy_Leff EP, k=1.)
     g2 = 1.0
     J2 = 2.0 * g2
@@ -322,7 +327,7 @@ def pair_contour_diagnostics(L, la, lb, w):
     sA = np.linalg.svd(A - lam_bar * np.eye(A.shape[0]), compute_uv=False)
     scaleA = max(np.linalg.norm(A, 2), 1.0)
     geo = int(np.sum(sA < max(1e-6 * (sA.max() if sA.size else 0.0), 1e-7 * scaleA)))
-    geo = max(geo, 1)
+    geo = max(geo, 1)     # the lower bound: at a split pair (A - mean) has no null direction and this 1 is no reading
     return dict(lam0=lam0, sep=sep, third=third, r=r, pn=pn, m_alg=m_alg,
                 m_alg_round=m, m_geo=geo, dep=dep,
                 A_norm=float(np.linalg.norm(A, 'fro')), proj_sv=S[:4],
@@ -401,18 +406,19 @@ def analyze_N(N, gamma0=1.0):
     print(f"     (2) departure-from-normality = {dprobe['dep']:.4e}   "
           f"(rel {dprobe['dep']/max(1.0,dprobe['A_norm']):.3e})")
     print(f"     (3) alg(trace P) = {dprobe['m_alg']:.4f}->{dprobe['m_alg_round']};  "
-          f"geo(nullity of A-lam) = {dprobe['m_geo']};  third eig at dist {dprobe['third']:.3f}")
+          f"geo = {dprobe['m_geo']} (the lower bound: the pair is split);  third eig at dist {dprobe['third']:.3f}")
     print(f"     compression A eigenvalues = {dprobe['eigA']}")
     verdict = classify(dprobe)
     print(f"     >>> ARTIFACT-FREE VERDICT (resolvable probe): {verdict}")
 
     # (3) THE defective-vs-diabolic limit test: dep(A) and pair-split as Q -> Q*.
-    #     DEFECTIVE: eigenvalues coalesce (split -> 0) while dep(A) stays bounded away
-    #     from 0. DIABOLIC: dep(A) -> 0 together with the split.
-    print("  limit Q -> Q* (defective: split->0 with dep(A) BOUNDED AWAY from 0 AND the two")
-    print("  compression-eigenvectors merging |cos|->1; diabolic: dep->0, |cos| stays bounded):")
+    #     DEFECTIVE: eigenvalues coalesce (split -> 0, as sqrt(Q-Q*)) while dep(A) stays bounded
+    #     away from 0. DIABOLIC: dep(A) -> 0 together with the split, which closes at least linearly.
+    #     The eigenvectors' |cos| = dep/sqrt(dep^2 + split^2) is these two numbers once more.
+    print("  limit Q -> Q* (defective: split->0 as sqrt(Q-Q*) with dep(A) BOUNDED AWAY from 0;")
+    print("  diabolic: dep->0 with the split):")
     deps_clean, splits_clean = [], []     # only points where the pair is cleanly enclosed (alg=2)
-    for fac in (1.05, 1.02, 1.01, 1.005, 1.002):
+    for fac in (1.05, 1.02, 1.01, 1.005, 1.002, 1.0002):
         dq = diagnostics_at_Q(N, qstar * fac, gamma0)
         clean = (dq['m_alg_round'] == 2)
         tag = "" if clean else "  [pair not isolated here; excluded from floor]"
@@ -424,9 +430,9 @@ def analyze_N(N, gamma0=1.0):
         if clean:
             deps_clean.append(dq['dep'])
             splits_clean.append(dq['sep'])
-        print(f"      Q={qstar*fac:.5f} (={fac:.3f}Q*):  pair-split={dq['sep']:.4e}  "
-              f"dep(A)={dq['dep']:.4f}  eigvec|cos|={cosang:.5f}  "
-              f"geo={dq['m_geo']}/alg={dq['m_alg_round']}{tag}")
+        print(f"      Q={qstar*fac:.5f} (={fac:.4f}Q*):  pair-split={dq['sep']:.4e}  "
+              f"split^2/(Q-Q*)={dq['sep']**2/(qstar*(fac-1)):.3f}  dep(A)={dq['dep']:.4f}  "
+              f"eigvec|cos|={cosang:.5f}  alg={dq['m_alg_round']}{tag}")
     # the defect signal: dep(A) on the cleanly-enclosed pair as the split -> 0.
     dep_floor = min(deps_clean) if deps_clean else 0.0
     split_min = min(splits_clean) if splits_clean else np.inf
@@ -447,8 +453,8 @@ def analyze_N(N, gamma0=1.0):
         rr.append(pn)
         print(f"      r={r:.4f}: ||P||={pn:8.3f}  alg={m:.3f}")
 
-    # (5) eig-PhaseRigidity cross-check AT THE EXACT-EP closest approach (where eig
-    #     misfired for F86a). Does r->0 here track the artifact-free 'genuine'?
+    # (5) eig-PhaseRigidity cross-check AT THE EXACT-EP closest approach.
+    #     Does r->0 here track the artifact-free 'genuine'?
     dep_exact = diagnostics_at_Q(N, q_min, gamma0)
     rmin, Kmax = dep_exact['rmin'], dep_exact['Kmax']
     print(f"  eig-PhaseRigidity at the EXACT-EP approach (Q={q_min:.5f}): "
@@ -460,8 +466,8 @@ def analyze_N(N, gamma0=1.0):
           f"AGREE: {'YES' if agree else 'NO'}")
 
     # (6) MAGNITUDE grid-sensitivity under dQ=+-1e-3 at the EXACT-EP approach: are the
-    #     SPECIFIC numbers (Kmax, rmin, ||P||) fragile while the EP-NESS (geo<alg,
-    #     dep>0 at resolvable distance) is robust? (the F86a magnitude lesson)
+    #     SPECIFIC numbers (Kmax, rmin, ||P||) fragile while the EP-NESS (dep stays
+    #     as the split closes) is robust? (the F86a magnitude lesson)
     print("  magnitude grid-sensitivity under dQ=+-1e-3 at the EXACT-EP approach:")
     Ks, rmins, pns = [], [], []
     for dq in (-1e-3, 0.0, 1e-3):
@@ -471,7 +477,7 @@ def analyze_N(N, gamma0=1.0):
               f"||P||={dd['pn']:10.3e}  pair-split={dd['sep']:.3e}")
     K_swing = max(Ks) / max(1e-30, min(Ks))
     print(f"      => Kmax swings {K_swing:.3e}x across dQ=+-1e-3 (the SPECIFIC magnitudes are GRID-FRAGILE)")
-    print(f"         vs the EP-ness verdict (dep(A) floor {dep_floor:.3f}, geo<alg) which is ROBUST.")
+    print(f"         vs the EP-ness verdict (dep(A) floor {dep_floor:.3f} as the split closes) which is ROBUST.")
     print()
     return dict(N=N, q_min=q_min, sep_min=sep_min, q_probe=q_probe, lam=la,
                 pn=dprobe['pn'], dep=dprobe['dep'], geo=dprobe['m_geo'],
@@ -495,10 +501,9 @@ if __name__ == '__main__':
         print(f"  {r['N']:>2} {qstar_se(r['N']):>8.5f} {r['pn']:>10.2e} {r['dep']:>11.4f} "
               f"{r['dep_floor']:>10.4f} {r['geo']:>3}/{r['alg']:<3} {r['rmin']:>9.2e}  {r['verdict']}")
     n_def = sum(1 for r in rows if r['genuine'])
-    print(f"\n  genuine DEFECTIVE sqrt-EP (dep(A) bounded away from 0 + geo<alg) at {n_def}/4 of N=2..5.")
+    print(f"\n  genuine DEFECTIVE sqrt-EP (the split closes, dep(A) stays away from 0) at {n_def}/4 of N=2..5.")
     print(f"  central claim 'genuine sqrt-EP at all N=2..5': "
           f"{'CONFIRMED' if n_def == 4 else ('REFUTED' if n_def == 0 else 'MIXED')}")
-    print(f"  eig-rigidity-vs-artifact-free agreement: {sum(r['agree'] for r in rows)}/4 "
-          f"(here eig SHOULD agree -- opposite-prior to F86a)")
+    print(f"  eig-rigidity-vs-artifact-free agreement: {sum(r['agree'] for r in rows)}/4")
     print(f"  magnitudes (Kmax) grid-fragile: swing up to {max(r['K_swing'] for r in rows):.2e}x "
           f"under dQ=+-1e-3, while the EP-ness verdict is robust.")

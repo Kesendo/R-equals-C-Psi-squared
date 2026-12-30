@@ -13,7 +13,7 @@ namespace RCPsiSquared.Runtime.F86Main;
 ///
 /// <para>The Builder's DuplicateRegistration invariant is per-Type, so the four-instance
 /// PerBlockQPeakClaim.Standard list and three-instance RetractedClaim.Standard list (the
-/// two 2026-05-02 csc Q_peak conjectures plus the 2026-06-21 F86a real-axis-EP mechanism)
+/// two 2026-05-02 csc Q_peak conjectures plus the F86a mechanism that placed the block's EP at the toy's Q_EP)
 /// cannot be registered as multiple separate entries today. We register the first of each
 /// as a representative; multi-instance "list claim" registration is a separate architectural
 /// question for a future iteration. The full RetractedClaim.Standard list (all three) does

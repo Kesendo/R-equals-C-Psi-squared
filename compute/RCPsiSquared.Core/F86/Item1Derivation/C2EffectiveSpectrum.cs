@@ -4,6 +4,7 @@ using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.Decomposition;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Probes;
 using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Complex>;
@@ -27,10 +28,13 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// global at c=2 by construction.</para>
 ///
 /// <para><b>Stage C3: K-driving eigenvalue pair.</b> The K_CC_pr observable is built from
-/// Duhamel-evaluating the probe state's overlap with each eigenvector of L_eff(Q), so the
-/// 2-of-4 eigenvectors with largest probe overlap dominate the dynamics — these are the
-/// "K-driving pair" (PROOF_F86A_EP_MECHANISM Statement 1). At Q = Q_EP both eigenvalues approach
-/// Re(λ) = −4γ₀ as the EP rotation collapses the leading 2-level pair.</para>
+/// Duhamel-evaluating the probe state's overlap with each eigenvector of L_eff(Q); the
+/// 2-of-4 eigenvectors with largest probe overlap are what this class calls the
+/// "K-driving pair". It is not the pair of PROOF_F86A_EP_MECHANISM Statement 1: the probe lies in
+/// span{|c_1⟩, |c_3⟩}, which couples to the top pair (|u_0⟩, |v_0⟩) by 0.06 to 0.45 J only, so the
+/// two real parts stay near the rates −2γ₀ and −6γ₀ (within 0.15γ₀ for Q = 0.5 to 2.5,
+/// N = 5..8). The pair near −4γ₀ is the other one; it meets beside the real Q axis and not on it
+/// (<see cref="Decomposition.Views.LEffSpectralAtQ"/>).</para>
 ///
 /// <list type="bullet">
 ///   <item><b>Structural Tier 1 sub-fact:</b> the probe vector projected to the 4-mode
@@ -44,56 +48,47 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 ///   eigenvector rotation depends on the (γ₀, J)-balance. <see cref="KDrivingPair"/> and
 ///   <see cref="KDrivingPairIndices"/> compute this numerically per (Q, bond) via the
 ///   probe-overlap |⟨probe | w_i⟩|² ranking. The class-level <see cref="Tier"/> remains
-///   <c>Tier2Verified</c> (inherited from the C2 char-poly cubic obstruction); the Tier 1
+///   <c>Tier2Verified</c> (the eigenvalues are read numerically); the Tier 1
 ///   structural sub-fact is documented here and pinned by the
 ///   <c>ProbeProjection_HasZeroSvdTopComponents</c> test.</item>
 /// </list>
 ///
-/// <para><b>Tier outcome: Tier2Verified.</b> The constructor probes whether the 4×4
-/// characteristic polynomial factorises into two 2×2 quadratics under any natural similarity
-/// transform. If a factorisation lands at machine-precision agreement, <see cref="Tier"/>
-/// would be <c>Tier1Derived</c>; otherwise the eigenvalues are computed numerically via
-/// <c>Matrix&lt;Complex&gt;.Evd()</c> directly on L_eff(Q), and <see cref="Tier"/> is
-/// <c>Tier2Verified</c>. <see cref="PendingDerivationNote"/> records the structural ansätze
-/// that were tried so a future session can pick up. Both paths satisfy the test contract
-/// (eigenvalues match <c>FourModeEffective.LEffAtQ(Q).Evd().EigenValues</c> at 1e-10).</para>
+/// <para><b>Tier outcome: Tier2Verified.</b> The eigenvalues are computed numerically, by
+/// <c>Matrix&lt;Complex&gt;.Evd()</c> on L_eff(Q), and match
+/// <c>FourModeEffective.LEffAtQ(Q).Evd().EigenValues</c> at 1e-10. A split of the 4×4
+/// characteristic polynomial into two quadratics would make them Tier1Derived; on the
+/// reflection-even top pair there is none (below).</para>
 ///
-/// <para><b>Algebraic obstruction observed at this session.</b> No natural permutation P of
-/// the 4 basis indices satisfies [P, L_eff(Q)] = 0:</para>
+/// <para><b>No split of the four basis vectors commutes with L_eff(Q).</b> Residuals
+/// ‖[P, L_eff]‖_F at γ₀ = 0.05, Q = 1, N = 5..8, with P = +1 on one group and −1 on the other;
+/// the first two grow in proportion to Q:</para>
 /// <list type="bullet">
-///   <item>HD-parity split (group {c_1, u_0} = HD=1 vs {c_3, v_0} = HD=3): commutator residual
-///   ~0.4 across N=5..8. The HD=1 ↔ HD=3 coupling at the [u_0, v_0] entry of M_h_total_eff
-///   (σ_0, 2.77 to 2.84 at N = 5..8) is exactly the inter-channel SVD-top coupling, which is
-///   the dominant entry of M_h_total_eff at c=2 — it cannot be made block-diagonal under
-///   HD parity.</item>
-///   <item>Probe vs SVD split (group {c_1, c_3} vs {u_0, v_0}): commutator residual ~0.5; the
-///   small-but-nonzero probe ↔ SVD coupling (entries V_b[α, j] in
-///   <see cref="C2BondCoupling.CrossBlockEntry"/>) prevents factorisation. The Frobenius norm
-///   of the cross-block at c=2 is the bond-class-driving fingerprint, not a vanishing
-///   correction.</item>
-///   <item>Chain-mirror R: at odd N (N=5, 7) all four basis vectors are R-symmetric (R_eff = +I),
-///   so R cannot factorise; at even N (N=6, 8) R_eff is not even diagonal (the SVD-top
-///   directions pick up a factor ≠ ±1 from MathNet's tiebreaker — symptom of the same A3
-///   even-N degeneracy that prevents a pure closed-form for |u_0⟩, |v_0⟩).</item>
+///   <item>HD-parity split (group {c_1, u_0} = HD=1 vs {c_3, v_0} = HD=3): 0.39 to 0.40. The
+///   HD=1 ↔ HD=3 coupling at the [u_0, v_0] entry of M_h_total_eff (σ_0, 2.77 to 2.84) is the
+///   largest entry of M_h_total_eff at c=2.</item>
+///   <item>Probe vs top pair (group {c_1, c_3} vs {u_0, v_0}): 0.03 to 0.08, from the entries
+///   V_b[α, j] of <see cref="C2BondCoupling.CrossBlockEntry"/>, small but not zero.</item>
+///   <item>Permutations of the four: none of the 23 commutes, the smallest residual is 0.28.</item>
+///   <item>Chain-mirror R: all four basis vectors are R-symmetric at every N (R_eff = +I; at even N
+///   the pair taken is the reflection-even one), so R splits nothing.</item>
 /// </list>
 ///
-/// <para><b>Char poly is a genuine quartic in (λ, Q).</b> The coefficients
-/// c_k(Q) = c_{4−k}(λ⁴-coefficient) of det(λI − L_eff(Q)) sampled across N=5..8:</para>
+/// <para><b>The characteristic polynomial.</b> The coefficients
+/// c_k(Q) of λ^(4−k) in det(λI − L_eff(Q)), sampled across N=5..8:</para>
 /// <list type="bullet">
-///   <item>c_0(Q) = 1 (constant)</item>
-///   <item>c_1(Q) = 16γ₀ − i·Q·γ₀·trace(M_h_total_eff) — linear in Q</item>
-///   <item>c_2(Q) = 16γ₀² + a·Q² — quadratic in Q (real part)</item>
-///   <item>c_3(Q) = b·Q² + c·Q³ + (γ₀-only terms) — has a *cubic* part in Q</item>
-///   <item>c_4(Q) = (γ₀⁴-only) + d·Q² + e·Q⁴ — quartic in Q</item>
+///   <item>c_k(Q) is γ₀^k times a polynomial of degree k in Q, every lower power present, the even
+///   ones real and the odd ones imaginary.</item>
+///   <item>At N = 5 and γ₀ = 1: c_1 = 16 − 1.6iQ, c_2 = 88 − 19.2iQ + 7.32Q²,
+///   c_3 = 192 − 70.4iQ + 58.16Q² − 12.48iQ³,
+///   c_4 = 144 − 76.8iQ + 88.78Q² − 49.78iQ³ − 4.87Q⁴.</item>
 /// </list>
-/// <para>The presence of an odd-power term in c_3 confirms the polynomial is NOT a biquadratic
-/// in Q, so it does not reduce to <c>(λ² − a·λ + b)(λ² − c·λ + d)</c> with closed-form
-/// rational coefficients in Q. Statement 1's 2×2 reduction
-/// <c>[[−2γ₀, +iJ·g_eff], [+iJ·g_eff, −6γ₀]]</c> (with J·g_eff = 2γ₀ at the EP) captures the
-/// dominant EP physics for the slowest pair as an <i>approximation</i>, not an exact
-/// factorisation of the full 4×4. The Q-parametric form is what Stage D's K_b(Q, t) work
-/// will need. The pair-sum pattern <c>λ_0 + λ_3 ≈ −8γ₀ ≈ λ_1 + λ_2</c> is empirically visible
-/// at sample (N, Q) but is not algebraically clean (deviations of order 0.5% at N=5, Q=1).</para>
+/// <para>On the reflection-even top pair this polynomial has no factor with coefficients rational
+/// in Q at N = 5..8: it has eight branch points, and as Q runs around them the four roots are
+/// carried into one another (<c>simulations/f86_two_rates_are_not_two_levels_gate.py</c>). On the
+/// reflection-odd pair, which has the same σ_0 at even N, it splits. Statement 1's 2×2
+/// <c>[[−2γ₀, +iJ·g_eff], [+iJ·g_eff, −6γ₀]]</c> (with J·g_eff = 2γ₀ at the EP) is not a factor of
+/// it: at odd N two of the four eigenvalues lie beside its two (0.5 and 1.0 % off at N = 5, Q = 1),
+/// at N = 6 and 8 the diagonal of the even pair, −0.91 to −0.93 iJ, shifts them.</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c> Statement 1 (EP mechanism; the F86 Item 1 (c=2) derivation).</para>
 /// </summary>
@@ -107,14 +102,13 @@ public sealed class C2EffectiveSpectrum : Claim
     /// L_eff flows through the same anti-Hermiticity-guarded assembly path.</summary>
     public C2BondCoupling BondCoupling { get; }
 
-    /// <summary>True iff the constructor's analytical-factorisation probe succeeded at the
-    /// 1e-10 agreement bar; false if eigenvalues are numerical fallback.</summary>
+    /// <summary>False: the eigenvalues are computed numerically. True would need a closed form for
+    /// them.</summary>
     public bool IsAnalyticallyDerived { get; }
 
-    /// <summary>Non-null iff <see cref="Tier"/> is <c>Tier2Verified</c>: a concrete summary of
-    /// the structural ansätze that were tried, why they failed, and the most promising next
-    /// directions. Visible in the inspection tree so a future session can pick up where this
-    /// one left off.</summary>
+    /// <summary>Non-null iff <see cref="Tier"/> is <c>Tier2Verified</c>: the coefficients of the
+    /// characteristic polynomial, and the splits of the basis looked at with their
+    /// residuals.</summary>
     public string? PendingDerivationNote { get; }
 
     /// <summary>Public factory: validates c=2, runs <see cref="Resolve"/>, then constructs
@@ -173,16 +167,8 @@ public sealed class C2EffectiveSpectrum : Claim
 
     private static Resolution Resolve(CoherenceBlock block, C2BondCoupling bondCoupling)
     {
-        // === Tier1Derived ansatz attempts go here ===
-        // None of the structural similarity transforms tried in this C2 session produced an
-        // exact 4×4 → 2×2 ⊕ 2×2 factorisation. See PendingDerivationNote below for the
-        // directions tried + char-poly evidence that the polynomial is a genuine quartic in
-        // (λ, Q), not a biquadratic.
-        // Future sessions can attempt new structural transforms and, on success, return
-        //   new Resolution(Tier.Tier1Derived, true, null);
-        // and emit closed-form quadratics from <see cref="Eigenvalues"/>.
-
-        // For now: Tier2Verified — eigenvalues come from numerical Evd() on L_eff(Q).
+        // The eigenvalues come from Evd() on L_eff(Q). A split of the characteristic polynomial would return
+        // Tier.Tier1Derived here; on the reflection-even pair it has no factor with coefficients rational in Q.
         return new Resolution(
             Tier: Tier.Tier2Verified,
             IsAnalyticallyDerived: false,
@@ -255,9 +241,8 @@ public sealed class C2EffectiveSpectrum : Claim
     /// <see cref="ProbeProjection"/> (which lives entirely in span{|c_1⟩, |c_3⟩}, see XML doc
     /// of <see cref="ProbeProjection"/>).
     ///
-    /// <para>At Q = Q_EP these two eigenvalues approach Re(λ) = −4γ₀ per F86 Statement 1
-    /// (the EP collapse of the leading 2-level pair); around Q_peak the K-driving pair
-    /// dominates the K_CC_pr observable Duhamel sum.</para>
+    /// <para>Their real parts stay near the two rates −2γ₀ and −6γ₀; the pair near −4γ₀ is the
+    /// other one (class doc).</para>
     ///
     /// <para>The first component <c>LamPlus</c> is the K-driving eigenvalue with the larger
     /// real part (slower-decaying mode); <c>LamMinus</c> is the smaller-real-part one. Both
@@ -312,9 +297,9 @@ public sealed class C2EffectiveSpectrum : Claim
     /// <see cref="KDrivingPairIndices"/>: <c>overlaps[KDrivingPairIndices.IndexPlus]</c> and
     /// <c>overlaps[KDrivingPairIndices.IndexMinus]</c> are the two largest entries.
     ///
-    /// <para>The eigenvectors w_i of L_eff(Q, b) are obtained from <c>Evd().EigenVectors</c>
-    /// (column i is w_i in the same row order as the unsorted MathNet eigenvalue list); we
-    /// then reorder to match the (Re desc / Im asc) eigenvalue ordering of
+    /// <para>The eigenvectors w_i of L_eff(Q, b) are taken at length 1
+    /// (<see cref="EvdExtensions.UnitEigenVectors"/>; column i is w_i in the order of the unsorted
+    /// MathNet eigenvalue list); we then reorder to match the (Re desc / Im asc) eigenvalue ordering of
     /// <see cref="Eigenvalues"/>. The probe is the 4-mode-basis projection (see
     /// <see cref="ProbeProjection"/>); only its first two components are nonzero, so the
     /// overlap reduces to <c>|probe[0]·w_i[0]^* + probe[1]·w_i[1]^*|²</c> in practice — but
@@ -331,7 +316,7 @@ public sealed class C2EffectiveSpectrum : Claim
         var lEff = LEffAtQ(Q);
         var evd = lEff.Evd();
         var rawEigs = evd.EigenValues.ToArray();
-        var rawVecs = evd.EigenVectors;  // 4×4, each column an eigenvector
+        var rawVecs = evd.UnitEigenVectors();  // 4×4, each column an eigenvector of length 1
 
         // Build (eigenvalue, column-index) pairs and sort by Re desc / Im asc, matching the
         // ordering used by Eigenvalues(Q, bond). This makes the returned overlap array
@@ -362,50 +347,32 @@ public sealed class C2EffectiveSpectrum : Claim
     private static string BuildPendingDerivationNote(CoherenceBlock block)
     {
         int N = block.N;
-        return $"C2 time-box hit Tier2Verified at N={N}; eigenvalues numerical via Evd().\n" +
-               "Algebraic obstruction: the 4×4 char poly det(λI − L_eff(Q)) is a genuine\n" +
-               "quartic in (λ, Q), NOT a biquadratic. Sampled coefficients show:\n" +
-               "  c_0(Q) = 1\n" +
-               "  c_1(Q) = 16γ₀ − i·Q·γ₀·trace(M_h_total_eff)        (linear in Q)\n" +
-               "  c_2(Q) = 16γ₀² + a·Q²                              (quadratic in Q)\n" +
-               "  c_3(Q) = (γ₀-terms) + b·Q² + c·Q³                  (CUBIC in Q ⇒ no biquad)\n" +
-               "  c_4(Q) = (γ₀⁴-terms) + d·Q² + e·Q⁴                 (quartic in Q)\n" +
-               "The cubic term in c_3 rules out factorisation into\n" +
-               "(λ² − aλ + b)(λ² − cλ + d) with closed-form rational coefficients in Q.\n" +
+        return $"Tier2Verified at N={N}; eigenvalues numerical via Evd().\n" +
+               "The 4×4 char poly det(λI − L_eff(Q)) has no factor with coefficients rational\n" +
+               "in Q on the reflection-even top pair (N = 5..8: its four roots are carried into\n" +
+               "one another around eight branch points,\n" +
+               "simulations/f86_two_rates_are_not_two_levels_gate.py); on the reflection-odd pair,\n" +
+               "with the same σ_0 at even N, it splits. Its coefficients:\n" +
+               "  c_k(Q), of degree k in Q, every lower power present; at N = 5 and γ₀ = 1\n" +
+               "  c_1 = 16 − 1.6iQ, c_2 = 88 − 19.2iQ + 7.32Q²,\n" +
+               "  c_3 = 192 − 70.4iQ + 58.16Q² − 12.48iQ³,\n" +
+               "  c_4 = 144 − 76.8iQ + 88.78Q² − 49.78iQ³ − 4.87Q⁴\n" +
                "\n" +
-               "Structural ansätze tried (commutator [P, L_eff] = 0 candidate):\n" +
-               "  - HD-parity split (P = perm c_1↔u_0 swap with c_3↔v_0 fixed):\n" +
-               "    ‖[P, L]‖_F ~ 0.4 across N=5..8. The HD=1 ↔ HD=3 coupling at the\n" +
-               "    [u_0, v_0] entry of M_h_total_eff (σ_0, 2.77 to 2.84 at N = 5..8) is exactly\n" +
-               "    the inter-channel SVD-top coupling — dominant, not perturbative.\n" +
-               "  - Probe vs SVD split (P = identity on {c_1, c_3} and {u_0, v_0}):\n" +
-               "    ‖[P, L]‖_F ~ 0.5; cross-block V_b[α, j] coupling is the bond-class\n" +
-               "    fingerprint (Endpoint vs Interior), nonzero by construction.\n" +
-               "  - Chain-mirror R projected to 4-mode basis: at odd N (5, 7) all 4 basis\n" +
-               "    vectors are R-symmetric ⇒ R_eff = +I ⇒ no factorisation. At even N\n" +
-               "    (6, 8) R_eff is not exactly ±I-diagonal (MathNet SVD tiebreaker for\n" +
-               "    |u_0⟩, |v_0⟩ injects a factor ≠ ±1) — symptom of the twofold\n" +
-               "    σ_0 at even N.\n" +
-               "  - All 5 non-trivial 4-element index permutations: minimum commutator\n" +
-               "    residual ~0.28 (flip-c-only); none vanish.\n" +
+               "Splits of the four basis vectors, residual ‖[P, L_eff]‖_F at γ₀ = 0.05, Q = 1, N = 5..8\n" +
+               "(P = +1 on one group, −1 on the other; zero would be a split of L_eff):\n" +
+               "  - HD parity ({c_1, u_0} | {c_3, v_0}): 0.39 to 0.40. The HD=1 ↔ HD=3 coupling at the\n" +
+               "    [u_0, v_0] entry of M_h_total_eff (σ_0, 2.77 to 2.84) is its largest entry.\n" +
+               "  - Probe | top pair ({c_1, c_3} | {u_0, v_0}): 0.03 to 0.08; the cross-block V_b[α, j]\n" +
+               "    is small but not zero.\n" +
+               "  - Permutations of the four: none of the 23 commutes, the smallest residual is 0.28.\n" +
+               "  - Chain mirror R: +1 on all four at every N (at even N the pair taken is the\n" +
+               "    reflection-even one), so it splits nothing.\n" +
                "\n" +
-               "Promising next directions for a future session:\n" +
-               "  (a) Approximate factorisation: drop the small probe ↔ SVD coupling\n" +
-               "      ‖V_b[α, j]‖_F ~ 0.01 (for the bond-summed entries) and treat L_eff\n" +
-               "      as block-diagonal at zeroth order. The leading pair would be\n" +
-               "      Statement 1's [[−2γ₀, +iJ·g_eff], [+iJ·g_eff, −6γ₀]] (probe block,\n" +
-               "      eigenvalues −4γ₀ ± √(4γ₀² − J²·g_eff²)). The non-leading pair would\n" +
-               "      be a similar 2×2 in the SVD block. First-order corrections would\n" +
-               "      come from perturbing in the cross-block. This gives Tier1Candidate\n" +
-               "      analytical eigenvalues with explicit error term, not Tier1Derived.\n" +
-               "  (b) Lift to the c=1 PTF framework (FourModeEffective siblings): if c=1\n" +
-               "      has a clean 2-mode factorisation (Statement 1's α_i framework),\n" +
-               "      maybe the c=2 4-mode is a perturbative extension of two coupled c=1\n" +
-               "      doubles. Cross-check against the FourModeEffective Q-scan output.\n" +
-               "  (c) Symbolic char-poly reduction in (γ₀, J·g_eff) using a CAS: the\n" +
-               "      quartic in λ could simplify if one chooses a cleverer parameterisation\n" +
-               "      (e.g. the 'PT-phenomenology' substitution λ = −4γ₀ + μ·γ₀, J = α·γ₀).\n" +
-               "      Worth ~30 min in sympy before declaring it irreducible.";
+               "What is left is approximate: the coupling between the probe's two modes and the top pair\n" +
+               "(bond-summed 0.06 to 0.45 J at N = 5..8, against σ_0 ≈ 2.8 J) as a perturbation. At zeroth\n" +
+               "order the probe block is diagonal and the block of the pair is Statement 1's [[−2γ₀, +iJ·σ_0],\n" +
+               "[+iJ·σ_0, −6γ₀]] at odd N; at N = 6 and 8 the reflection-even pair carries −0.91 to −0.93 iJ on\n" +
+               "its diagonal besides the rates.";
     }
 
     public override string DisplayName =>

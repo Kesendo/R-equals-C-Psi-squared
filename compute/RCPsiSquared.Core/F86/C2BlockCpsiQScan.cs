@@ -10,15 +10,12 @@ namespace RCPsiSquared.Core.F86;
 ///
 /// <para><b>Setup:</b> uniform background J = Q·γ₀ across all bonds, plus an additional
 /// perturbation Δ on a single bond at <see cref="PerturbedBondIndex"/>. Sweep Q across
-/// the grid; at each Q snapshot CΨ_block at <see cref="SnapshotTime"/>. The expected
-/// signature: at Q = Q_EP for the orbit containing the perturbed bond, the 2-level
-/// effective EP coalesces; if F86 Q_EP ↔ R=CΨ² 1/4 inheritance is real (open Question A),
-/// CΨ_block(Q) should show a feature (peak/dip/inflection) at Q = Q_EP.</para>
+/// the grid; at each Q snapshot CΨ_block at <see cref="SnapshotTime"/>. If F86's Q_EP has to do
+/// with the 1/4 of R = CΨ² (open Question A), CΨ_block(Q) should show a feature (peak, dip,
+/// inflection) at the exceptional point of the block's two-level model.</para>
 ///
-/// <para><b>Tier:</b> Tier2Verified — empirical witness sweep, no analytic prediction.
-/// Q_EP per orbit values (N=5): Endpoint Q_EP_E ≈ 1.146, mid-chain Q_EP_I ≈ 0.675,
-/// computed as Q_peak / BareDoubledPtfXPeak with x_peak = 2.196910, the bare model's fixed-τ = 1
-/// peak (a predictor-defined conversion; the bare envelope peak is 1.7141).</para>
+/// <para><b>Tier:</b> Tier2Verified: an empirical witness sweep, no analytic prediction. That
+/// point is Q_EP = 2/σ_0, one for the block (0.723 at N=5), whichever bond is raised.</para>
 /// </summary>
 public sealed class C2BlockCpsiQScan : Claim
 {
@@ -89,9 +86,8 @@ public sealed class C2BlockCpsiQScan : Claim
             qGrid.ToArray(), cTraj, psiTraj, cPsiTraj);
     }
 
-    /// <summary>Index of the Q-grid entry minimizing CΨ_block — the "deepest crossing"
-    /// in the sweep. If Q_EP-inheritance is real, this index should align with one of
-    /// the orbit Q_EP values (Endpoint or mid-chain).</summary>
+    /// <summary>Index of the Q-grid entry minimizing CΨ_block, the deepest point of the
+    /// sweep.</summary>
     public int ArgMinIndex
     {
         get

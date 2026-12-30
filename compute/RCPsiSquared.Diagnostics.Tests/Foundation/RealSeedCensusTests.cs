@@ -20,7 +20,9 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// it is a certified seed where an exact certificate also reaches (N=5,7,9, the gcd-layer certificate
 /// of experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md). The nine N=11 loci are classified and uncertified;
 /// RealDefectiveSeedsTests recomputes that classification at every one of them.
-/// Diabolic tangencies (count changes that read semisimple) are reported, not counted. Coverage is the window, as always. Run:
+/// Diabolic tangencies (count changes that read semisimple) are reported, not counted. Coverage is the window and the step:
+/// two opposite changes inside one step of 0.01 cancel, and at N=11 the pair q = 1.414737, 1.418050 (R-even) does
+/// (simulations/f89_near_axis_count.py axis). Run:
 /// <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" --filter "Category=SEEDCENSUS"
 /// --logger "console;verbosity=detailed"</c> (N=11 runs under Category=SLOW_SEEDCENSUS).</para></summary>
 public sealed class RealSeedCensusTests

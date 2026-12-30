@@ -167,9 +167,9 @@ public class C2EffectiveSpectrumTests
         // C2EffectiveSpectrum.Tier and BondCoupling.Tier are independent obstructions, not
         // a parent-child inheritance: BondCoupling.Tier = Tier2Verified comes from A3's
         // even-N σ_0 degeneracy; C2EffectiveSpectrum.Tier = Tier2Verified comes from the
-        // independent cubic-c_3 obstruction in the 4×4 char poly (no biquadratic reduction).
+        // eigenvalues being read numerically (the 4×4 char poly has no factor rational in Q).
         // Even if A3 were promoted to Tier1Derived, this spectrum's Tier would stay
-        // Tier2Verified due to the cubic-c_3 obstruction — and vice versa.
+        // Tier2Verified for that reason, and vice versa.
         // This test pins that BondCoupling is reachable and carries its own Tier verdict.
         var block = new CoherenceBlock(N: 5, n: 1, gammaZero: 0.05);
         var spectrum = C2EffectiveSpectrum.Build(block);
@@ -193,8 +193,8 @@ public class C2EffectiveSpectrumTests
         if (spectrum.Tier == Tier.Tier2Verified)
         {
             Assert.NotNull(spectrum.PendingDerivationNote);
-            Assert.Contains("cubic", spectrum.PendingDerivationNote!,
-                StringComparison.OrdinalIgnoreCase);  // pins the c_3-cubic obstruction-of-record
+            Assert.Contains("no factor with coefficients rational", spectrum.PendingDerivationNote!,
+                StringComparison.OrdinalIgnoreCase);
         }
     }
 
@@ -362,31 +362,18 @@ public class C2EffectiveSpectrumTests
     [InlineData(6)]
     [InlineData(7)]
     [InlineData(8)]
-    public void ProbeOverlapsSquared_SumEqualsProbeNormSquared(int N)
+    public void ProbeOverlapsSquared_AreReadWithEigenvectorsOfLengthOne(int N)
     {
-        // The eigenvectors of L_eff(Q, b) form a basis (generically); the squared overlaps
-        // sum to ‖probe‖² when the basis is orthonormal. L_eff(Q, b) is non-Hermitian, so
-        // the eigenvectors are not orthonormal in general — but at γ₀ ≠ 0 / Q < ∞ they are
-        // still linearly independent, and the squared overlaps sum to ‖probe‖² when summed
-        // over the orthonormal basis. This sanity check uses the orthonormal 4-mode basis
-        // {|c_1⟩, |c_3⟩, |u_0⟩, |v_0⟩}: ‖probe‖² in the basis is just Σ |probe[k]|².
-        // We verify the eigenvector overlap sum is in a reasonable neighbourhood of this
-        // normalisation reference (within 50% — not a tight equality because eigenvector
-        // non-orthogonality of non-Hermitian matrices means the dual basis weighting is not
-        // identity).
-        var block = new CoherenceBlock(N, n: 1, gammaZero: 0.05);
-        var spectrum = C2EffectiveSpectrum.Build(block);
-        var probe = spectrum.ProbeProjection;
-        double probeNormSq = 0.0;
-        for (int k = 0; k < 4; k++)
-            probeNormSq += probe[k].Magnitude * probe[k].Magnitude;
+        // The same overlaps from the solver's own columns of length n_i: |⟨probe|w_i⟩|²/n_i².
+        var spectrum = C2EffectiveSpectrum.Build(new CoherenceBlock(N, n: 1, gammaZero: 0.05));
+        var evd = spectrum.LEffAtQ(1.5).Evd();
+        var expected = Enumerable.Range(0, 4)
+            .Select(i => (Level: evd.EigenValues[i], Column: evd.EigenVectors.Column(i)))
+            .OrderByDescending(x => x.Level.Real)
+            .Select(x => Math.Pow(spectrum.ProbeProjection.ConjugateDotProduct(x.Column).Magnitude / x.Column.L2Norm(), 2))
+            .ToArray();
         var overlaps = spectrum.ProbeOverlapsSquared(Q: 1.5, bond: 0);
-        double total = overlaps.Sum();
-        // The overlap sum should be positive and within 2× of the probe norm squared
-        // (eigenvector non-orthonormality is typically modest at the c=2 EP regime).
-        Assert.True(total > 0.0, $"Overlap sum should be > 0; got {total:F4} at N={N}");
-        Assert.True(total < 2.0 * probeNormSq + 1e-3,
-            $"Overlap sum {total:F4} should be within 2× of ‖probe‖² ({probeNormSq:F4}) at N={N}");
+        for (int i = 0; i < 4; i++) Assert.Equal(expected[i], overlaps[i], precision: 10);
     }
 
     [Fact]

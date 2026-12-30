@@ -196,7 +196,7 @@ public sealed class SpectatorIntertwinerClaim : Claim
                          "normality + the certificate pair on the interior four, proof §7 scoping) and census-evidence " +
                          "beyond — since 2026-07-04 through N=9 IN FULL (the step-3 σ_min shell census: all 7 character-certified " +
                          "seeds PASS, membership = this corollary's diamond, shared-λ separation ≥ ×4.8e8) and " +
-                         "(2026-07-06) N=11 IN FULL (all 9 loci PASS witness-assisted, classified defective and " +
+                         "(2026-07-06) N=11 at all 9 loci of the census (PASS witness-assisted, classified defective and " +
                          "uncertified, members at the Jordan depth ~(gap/2)², the six blocks the LP64 " +
                          "wall deferred resolved by the Tasks 5-6 sparse σ_min path). " +
                          "The census's first light also derived the R-parity grading of the W-step: R·W = " +

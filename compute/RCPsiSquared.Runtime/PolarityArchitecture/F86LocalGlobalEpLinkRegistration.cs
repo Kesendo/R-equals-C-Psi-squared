@@ -5,7 +5,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 
 /// <summary>Schicht-1 wiring for <see cref="LocalGlobalEpLink"/> (Locus 5, the F86 ↔
 /// FRAGILE_BRIDGE comparison: FRAGILE_BRIDGE's threshold (two qubits per chain) is generically a defective EP2 on the real γ axis,
-/// and whether the full F86 block carries an EP linked to it is OPEN. The secured shared
+/// and how the exceptional points of the full F86 block are linked to it is OPEN. The secured shared
 /// substrate is the shifted-generator sectorwise P-type anticommutation, while the full SRP
 /// class remains open).
 ///
@@ -17,19 +17,14 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// <para>Edge declared: <see cref="LocalGlobalEpLink"/> ← <see cref="ShiftedGeneratorSectorwisePClaim"/>.
 /// The parent is the Tier1Derived operator relation; it is not a class label.</para>
 ///
-/// <para>Tier consistency: LocalGlobalEpLink is <see cref="Knowledge.Tier.OpenQuestion"/>
-/// (demoted from Tier2Verified by the F86a-retraction 2026-06-21); ShiftedGeneratorSectorwisePClaim
-/// is Tier1Derived. The TierStrength inheritance check (parent at least as strong as child)
-/// passes (5 ≥ 1), so the parent edge survives the demotion.</para>
+/// <para>Tier consistency: LocalGlobalEpLink is <see cref="Knowledge.Tier.OpenQuestion"/>;
+/// ShiftedGeneratorSectorwisePClaim is Tier1Derived. The TierStrength inheritance check (parent at
+/// least as strong as child) passes (5 ≥ 1).</para>
 ///
-/// <para>The retraction (F86a, 2026-06-21): the full Σγ=N·γ₀ block is genuinely non-normal
-/// on the real Q axis, Petermann large but finite. (The retraction's "no real-axis EP,
-/// eigenvalues simple" was itself corrected 2026-07-07: F89 locates a real-axis defective seed
-/// on this block, see <see cref="LocalGlobalEpLink"/> Summary / PROOF_F86A section The real-axis EP.)
-/// The DISTINCT off-axis complex-Q question stays open, documented in
-/// <see cref="LocalGlobalEpLink.PendingDerivationNote"/>. The Schicht-1 wiring keeps the c=2
-/// N=5..8 PetermannSpikeWitness cautionary non-normality table queryable through the registry;
-/// future drift checks against extended-N or extended-c sweeps land here.</para></summary>
+/// <para>What is known of the block's own exceptional points and what is open about their link to the
+/// toy 2×2 and to FRAGILE_BRIDGE stands in <see cref="LocalGlobalEpLink.PendingDerivationNote"/>. The
+/// Schicht-1 wiring keeps the c=2 N=5..8 <see cref="PetermannSpikeWitness"/> table queryable through the
+/// registry; future drift checks against extended-N or extended-c sweeps land here.</para></summary>
 public static class F86LocalGlobalEpLinkRegistration
 {
     public static ClaimRegistryBuilder RegisterF86LocalGlobalEpLink(this ClaimRegistryBuilder builder) =>

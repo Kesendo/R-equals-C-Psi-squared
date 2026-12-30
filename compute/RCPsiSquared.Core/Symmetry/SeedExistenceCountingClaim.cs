@@ -45,7 +45,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// N=5,7,9; the character there is certified. N=11 shows why the distinction matters: four of the
 /// r(0⁺) = 31 surrogate modes leave the axis at third order and four of the r(∞) = 21 never reach
 /// it, so the literal counts are 27 → 17, and the drop is N − 1 by measurement, not by the identity;
-/// its nine loci are classified defective EP2, uncertified. Beyond N=11 the drop as a count is
+/// the census's nine loci are classified defective EP2, uncertified. Beyond N=11 the drop as a count is
 /// open: at every resonant N (3 | N+1, N ≥ 11) the twinning degeneracy is proved over ℚ(i), but the twins
 /// leaving the axis is measured at N=11 and 17 only; the character is open beyond N=11 as well. Two adversarial reviews (exact arithmetic in ℤ[t]/Φ₂ₘ with a
 /// counterexample hunt to N = 200; a full-2^N spin rebuild with explicit JW strings) held every

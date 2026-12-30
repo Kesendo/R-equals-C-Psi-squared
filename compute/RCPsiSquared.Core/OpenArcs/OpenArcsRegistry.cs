@@ -162,7 +162,7 @@ public static class OpenArcsRegistry
                 "coalescences come in TWO geometries - a real-real CROSSING (two real strands meet, first at N=7, q~2.628) and a " +
                 "CONJUGATE-PAIR TANGENCY (a (lambda,conj) pair whose Im->0 only at q*, e.g. N=9 at q~0.4755) - so counting real-real " +
                 "crossings is NOT a proxy for the real-q diabolic count (that stays FindDiabolicsExact's job), and N=9 has real-q diabolics " +
-                "yet NO real-real crossing. Both readings are in the witness (TDD-gated). The exact within-odd threshold N still has no " +
+                "in R-even yet NO real-real crossing there. Both readings are in the witness (TDD-gated). The exact within-odd threshold N still has no " +
                 "closed form (residual-density driven). MOVE 4 (the cross-fold) is now DONE (2026-06-30): the (SE,DE)=(w1,w2) <-> " +
                 "(SE,w_{N-2})=(w1,N-2) fold (the F89c bra bit-flip rho[a,b]->rho[a,bbar]) is an EXACT antiunitary similarity at the " +
                 "MATRIX level - L(1,N-2)(qbar) = -P conj(L(1,2)(q)) P^T - 2N*I to MACHINE ZERO (exact arithmetic), N=4..9, all q real " +
@@ -239,7 +239,8 @@ public static class OpenArcsRegistry
                 "PHYSICAL REAL q at N=7 (q=1.1264, 1.3038, 2.6280 in the cell-0.05 box + q=0.6788 in a finer cell-0.01 strip, " +
                 "real lambda) - the FIRST since N=4. Tight-zoom (cell 0.002) on TWO of them (q=1.1264, 2.6280) confirmed each a " +
                 "single on-axis point, gap~1e-9, that does NOT split into a conjugate pair (unlike the path-4 ghost at " +
-                "0.6118+-0.012i); the other two read on-axis only at the cell-0.01 strip, not separately zoomed. It is a genuine " +
+                "0.6118+-0.012i); the other two read on-axis only at the cell-0.01 strip, not separately zoomed. The winding count " +
+                "of the strip (simulations/f89_near_axis_count.py) has a fifth in R-even, q=0.8906, and one in R-odd, q=1.0650. It is a genuine " +
                 "N=7-ONSET, not a tracked-method miss - the exact instrument finds NONE on the N=5/N=6 real-axis strips (N=5 " +
                 "keeps only its known defective EP at q~1.0776). So 'self-fold is N=4-only => complex-q-only for N>=5' is TOO " +
                 "STRONG; a different mechanism returns diabolics to the real axis by N=7. Full write-up: experiments/" +
@@ -270,8 +271,9 @@ public static class OpenArcsRegistry
                 "calibration control): N=8 (even) has NONE - the closest real-lambda candidate q=0.6904 refines OFF-axis (im=-0.004) " +
                 "in a dense cluster, exp 0.48, no isolated on-axis real-lambda survivor; N=9 (odd) has >=3 - q=0.4755 (lam=-5.424, " +
                 "exp 1.06, gap 6.3e-9), q=1.1144 (lam=-4.611), q=1.4994 (lam=-4.381), each a single on-axis im(q)=im(lam)=0 point " +
-                "that does NOT split, off-axis conjugate-pair ghosts beside it. SHARP DISCRIMINATOR: both N=8 and N=9 carry on-axis " +
-                "points with COMPLEX lambda (analytic-continuation crossings); only N=9 carries on-axis REAL-lambda ones. VERDICT: " +
+                "that does NOT split, off-axis conjugate-pair ghosts beside it; counted, six per sector. SHARP DISCRIMINATOR: only N=9 " +
+                "carries on-axis points, all with REAL lambda; the complex-lambda ones printed at im(q)=0 (0.6165 at N=8, 0.6688 at " +
+                "N=9) lie 3e-4 off the axis, the scan printing three decimals. VERDICT: " +
                 "the bounded R-even scan exhibits a parity pattern (count vs N in that scan: N=5:0, N=6:0, N=7:4, N=8:0, N=9:>=3; N=4's single one is the " +
                 "separate self-fold). All-sector completeness is not claimed; the observation rests on the qualitative odd/even contrast, robust to the " +
                 "box. Written up in the experiment doc's 'odd-N effect' section. MECHANISM GROUNDED (2026-06-30, Probe B done): " +
@@ -293,7 +295,7 @@ public static class OpenArcsRegistry
                 "DiabolicReflectionParityWitness ('inspect --root diabolicparity'): even N carries ZERO real residual eigenvalues in " +
                 "q in [0.2,3], odd N a real population GROWING with N (4/5/8 at N=5/7/9), and the onset has TWO geometries (a real-real " +
                 "CROSSING, first at N=7, and a conjugate-pair TANGENCY, e.g. N=9). Counting real-real crossings is NOT a proxy for the " +
-                "real-q diabolic count (that is FindDiabolicsExact's job: N=9 has real-q diabolics yet NO real-real crossing). So the " +
+                "real-q diabolic count (that is FindDiabolicsExact's job: N=9 has real-q diabolics in R-even yet NO real-real crossing there). So the " +
                 "bounded R-even threshold is EMPIRICALLY N=7, grounded on residual density; its separate remaining question is a closed form, " +
                 "residual-density driven and likely nonexistent. This separate threshold does not alter the completed N=5 Route B inventory; " +
                 "the positive R-odd A2 pair is already classified Diabolic with alg=geo=2. " +
@@ -692,7 +694,7 @@ public static class OpenArcsRegistry
                 "fundamental-domain strip, window-gated, R-parity split (~1/4 LU cost), seed refined in-parity to " +
                 "pairGap ~1e-6, member cut adaptive at 10*pairGap. VERDICT: N=9 PASS at ALL 7 seeds (membership = the " +
                 "containment diamond; members read the Jordan pseudospectrum depth ~(gap/2)^2 = 3e-14..5.5e-13; " +
-                "nearest non-member 2.5e-4..2.6e-2; separation x4.8e8..x4.6e11); N=11 COMPLETE at ALL 9 loci (both " +
+                "nearest non-member 2.5e-4..2.6e-2; separation x4.8e8..x4.6e11); N=11 COMPLETE at all 9 loci of the census (both " +
                 "parities; the full 10-member diamond, verdict PASS (witness-assisted; classified defective; uncertified), members " +
                 "reading the Jordan depth ~(gap/2)^2 = 9.5e-15..4.6e-13 at classified grade; the six wall-deferred blocks " +
                 "-- members (4,5),(5,6)xlambda_A + (4,6),(5,5)xmu and non-member cores (4,4),(4,7) -- are resolved " +
@@ -708,7 +710,7 @@ public static class OpenArcsRegistry
                 "section-7 + the census doc. (2) The DENSITY-NEIGHBOR reading: the nearest non-member sigma_min is " +
                 "itself a W-nested background eigenvalue (identical value along (2,2)<=(3,3)<=(4,4) + folds), " +
                 "reported per seed as 'spectrally near', excluded in the sharing sense. (3) The 2026-07-03 scout's " +
-                "'NEW N=9 seed q*=1.4994' is ADJUDICATED OUT: semisimple real-real crossing (linear gap exponent " +
+                "'NEW N=9 seed q*=1.4994' is ADJUDICATED OUT: semisimple crossing, a conjugate pair touching the axis (linear gap exponent " +
                 "2.0, not sqrt 1.41; ProbeDefectiveAnywhere reads no defective cluster) = the count-change census's " +
                 "declared blind-spot class, so the 7-entry N=9 seed list was right; gate ScoutSeedAdjudicationProbe. " +
                 "Results: experiments/spectral/F89_MULTI_SECTOR_MONODROMY.md (the shell-census section) + " +
@@ -1473,7 +1475,9 @@ public static class OpenArcsRegistry
                 "R-odd q*=0.6430 lambda=-3.8196 previously UNKNOWN, confirmed by a tight local gap scan), N=7: 6 " +
                 "(3+3, incl. the masked 1.5148), N=9: 7 (4+3), N=11: 9 (4+5; SLOW_SEEDCENSUS, 2h31m). Blind spots " +
                 "(harmless for seeds): grazes and real-real crossings make no net count change, and both are " +
-                "semisimple. " +
+                "semisimple. One more is not harmless: two opposite changes inside one step of 0.01 cancel, which " +
+                "hides the N=11 R-even pair q = 1.414737 (+2) and 1.418050 (-2); on finer steps the window holds " +
+                "eleven and the axis from 0.1 to 60 thirteen (simulations/f89_near_axis_count.py axis). " +
                 "NUMBERING TRAP: the proof's remainders are R1-R4 above; the '(a)/(b)/(c) next " +
                 "candidates' near the bottom are the Era-2 to-do (a=complex-q PARTIAL: near-axis CLOSED by the moved window, deep loci → resultant; b=window-edge CLOSED, c=D-half CLOSED)," +
                 "and are NOT the Era-1 '(a)-(d)' connection-directions at the top of the journal. TERMS: Klein = the " +
@@ -4115,8 +4119,8 @@ public static class OpenArcsRegistry
                 + "that the ZZ term removes that family at N=3 exactly. A rational-versus-irrational escape is not a "
                 + "fence either; the repo retracted that argument twice, and PROOF_R90_FROZEN_DIVISOR carries an "
                 + "irrational AND a rational exceptional coupling at N=3, the rational one with a size-three Jordan "
-                + "block. The repo own mechanism is the WINDOW: a square-root EP splits as sqrt of |q - q*| and is "
-                + "invisible outside a window of order 1e-3, which is what retracted F86a. So the verdict is a verdict "
+                + "block. The repo own mechanism is the WINDOW: a square-root EP splits as sqrt of |q - q*|, "
+                + "so at a rational point beside it the two levels read simple. So the verdict is a verdict "
                 + "at the sampled rational points. And pin the book before comparing any Q: this sweep runs H = "
                 + "J*(XX+YY+ZZ), the doubled Pauli-J book, so its J/gamma = 20 is Q = 40 in the horizon units, while "
                 + "the horizon Q* = sqrt(2) is q about 0.707 in this sweep units. (5) THE TWO FAMILIES DIFFER, AND THE "
@@ -4876,14 +4880,14 @@ public static class OpenArcsRegistry
                 "CHECK EACH ITEM AGAINST THE MATERIAL BEFORE WORKING IT: this list was headed 'NOT repaired' " +
                 "as a block, and on 2026-08-22 a handover round found several items repaired in the material " +
                 "while the heading still sent a worker to redo them. Verified that day: (a) IS repaired, the " +
-                "proof's 'What is new, stated narrowly' now credits F89_PATH_K_DIABOLIC.md:167 and " +
+                "proof's 'What is new, stated narrowly' now credits F89_PATH_K_DIABOLIC.md ('Why the axis is empty at even N ≥ 6') and " +
                 "FoldResultantCertificate by name; (g) is HALF repaired, F125 now carrying the " +
                 "'codimension-one hypersurface, measure zero in rate space' qualifier verbatim while the " +
                 "proof's own TITLE and Status still read stronger than the result. A blanket status line " +
                 "over a list that outlives it is the same staleness this arc records for counts. " +
                 "(a) THE NOVELTY CLAIM IS CONTRADICTED BY COMMITTED MATERIAL IN THIS SAME ARC's neighbourhood, and " +
                 "the sweep record names neither: section (e) claims as its addition 'real discriminant ⟹ one real " +
-                "equation ⟹ existence by sign change', which experiments/spectral/F89_PATH_K_DIABOLIC.md:167 already states " +
+                "equation ⟹ existence by sign change', which experiments/spectral/F89_PATH_K_DIABOLIC.md already states " +
                 "('A real zero of a real discriminant is codimension 1, generic') and F89PathK/" +
                 "FoldResultantCertificate.cs already states ('the self-fold antiunitary makes the codimension " +
                 "1'). Worse, the reality identity itself is composable on the very page being refuted: " +
@@ -6203,12 +6207,12 @@ public static class OpenArcsRegistry
                 "semisimple by the window-edge lemma; third-order lift ratio 8.0 for the rest; the tangency " +
                 "blind spot gated by the floor-minimum-at-q-min envelope; no PT transition on the grid, " +
                 "closing the small-q loophole the r(0+) = 6 endpoints left); the complex-lambda species is absent from the axis " +
-                "in the scanned strips, BOTH R-parities (N=6 12+12 coalescences all diabolic, R-odd the " +
-                "exact conjugates of R-even; N=8 R-odd 30 coalescences, the 24 in-box all diabolic by " +
-                "EpCharacter (half with soft exponents, reconciliation not done; the near-axis member is " +
-                "three-signal clean), the one defective label out of strip; the one point the band zoom " +
-                "placed at im(q)=0, q~0.6165, classifies DIABOLIC both parities and is placed OFF the axis " +
-                "by the later gcd certificate; the N=6 clean defective EPs keep |im q| >= 0.2). " +
+                "in the scanned strips, BOTH R-parities (what the scans print there is diabolic, 12+12 at N=6, R-odd the " +
+                "exact conjugates of R-even, and 24 at N=8 R-odd; counted by winding numbers, " +
+                "simulations/f89_near_axis_count.py, the strip holds 8 defective points and 8 crossings per sector at N=6, " +
+                "32 and 59 at N=8, none on the axis; the point printed " +
+                "at im(q)=0, q~0.6165, classifies DIABOLIC both parities and is placed OFF the axis " +
+                "by the later gcd certificate). " +
                 "Mechanism: disc-reality is antiunitary-forced, real at N=4 (self-fold), genuinely COMPLEX " +
                 "at N=6, so a real-q zero is codim 2 there, generically absent; first measured in the local " +
                 "July multi-sector monodromy spec B3, now RE-GATED COMMITTED in the same verifier (R-even " +
@@ -6319,8 +6323,8 @@ public static class OpenArcsRegistry
                 "PATTERN, the certified deg/v pin Re exactly, the Im values add the adjacent " +
                 "coefficients' non-vanishing; 3166 primes past cap 3165; " +
                 "gate N8_Certificate_NoRealNonzeroCoalescence, both parities). The on-axis " +
-                "reading of the 0.6165 diabolic (the cell-0.002 band zoom's grid read, never an " +
-                "exact fact) is refuted exactly; the coalescence itself lies off the axis, the " +
+                "reading of the 0.6165 diabolic (the scan prints im(q) to three decimals) " +
+                "is refuted exactly; the coalescence itself lies off the axis, the " +
                 "design fork's simple-layer branch was " +
                 "never needed, and the landing + derivative-gcd count of design v2 are RETIRED " +
                 "UNBUILT (the doc's verdict paragraph and the 0.6165 records carry the " +
@@ -9965,24 +9969,17 @@ public static class OpenArcsRegistry
         new(
             Name: "f86b_obstruction_core_overreach",
             Opened: "2026-11-03",
-            Origin: "Review of the F86 envelope re-read (three fresh rounds): the core of " +
-                "docs/proofs/PROOF_F86B_OBSTRUCTION.md argues more than it shows. The diagnosis 'g_eff is not " +
-                "a spectral primitive, hence no closed form' does not follow (t_peak is no eigenvalue and " +
-                "closes; the bare model's envelope x_peak 1.7141131714 is a dimensionless relative quantity " +
-                "held Tier 1 derived). L1 rules out a rational (quadratic)(quadratic) split of the 4-mode " +
-                "characteristic polynomial, not a closed form (a quartic has radical roots), and on a model L4 " +
-                "says misses the position. 'The 2-level model is exact at c=2' (PROOF_F86B_UNIVERSAL_SHAPE, " +
-                "PROOF_F86B_OBSTRUCTION, ANALYTICAL_FORMULAS) contradicts L3/L4: only the channel-uniform space " +
-                "is two-dimensional. The lineshape collapse (Tier 1 candidate) and the HWHM band (Tier 2 " +
-                "empirical) are the same kind of measured span. The title 'admits no closed form' and the hub's " +
-                "'structureless residue' reach past six routes that failed.",
-            ParkedAt: "Separated from the t-grid repair by Tom (2026-11-03): that repair brought L2 to a " +
-                "convention boundary, L4 to a shown insufficiency for the position and L5 to g_eff, and left " +
-                "the rest. Older edit-history narration in the obstruction proof and the hub also stays for " +
-                "this pass.",
-            NextStep: "Stage 0 on the obstruction's claims, then bring the proof to what it shows (six routes " +
-                "failed; whether a closed form exists is open), align the tiers of collapse and band, and " +
-                "review with fresh rounds.",
+            Origin: "What the review of the F86 envelope re-read left open. The obstruction " +
+                "proof and the code say what was shown: six routes to a closed form of g_eff fail, " +
+                "each for a reason of its own; two rates do not make two levels, at c = 2 either " +
+                "(simulations/f86_two_rates_are_not_two_levels_gate.py); the lineshape collapse is measured.",
+            ParkedAt: "Open in the physics: whether g_eff(c, N, b) has a closed form, and where in the block " +
+                "the Endpoint / Interior split arises, which is there at c = 2 already and which the two-level " +
+                "model does not explain. Open in the labels: the lineshape collapse (Tier 1 candidate) and the " +
+                "HWHM band (Tier 2 empirical) are the same kind of measured span.",
+            NextStep: "Take the explicit top pair of PROOF_F86E_INTER_CHANNEL_LIMIT into " +
+                "C2InterChannelAnalytical, one vector for each parity of the flipped site at even N, and " +
+                "write the bond elements V_b on it in closed form; then decide the two tiers.",
             Status: OpenArcStatus.Open),
 
         new OpenArc(

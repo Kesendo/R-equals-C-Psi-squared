@@ -141,8 +141,8 @@ public class EvenNDiscLayerScoutTests
         // measured 2026-08-10, first split prime (mod-p reading; deg/v since certified by
         // N8_Certificate_DiscMultiplicity). The design fork this scout opened (the simple layer
         // as the only carrier of a no-defective statement, the 0.6165 diabolic assumed a real
-        // root of the doubled layer) DISSOLVED 2026-08-12: the diabolic's on-axis reading was
-        // a grid artifact, the full-D gcd is trivial, see N8_Certificate_NoRealNonzeroCoalescence.
+        // root of the doubled layer) DISSOLVED 2026-08-12: the diabolic lies at
+        // 0.616452 + 0.000315i, beside the axis, and the full-D gcd is trivial, see N8_Certificate_NoRealNonzeroCoalescence.
         Assert.Equal(6086, degD);
         Assert.Equal(3730, vD);
         Assert.Equal(new[] { 376, 990 }, layers);
@@ -271,7 +271,7 @@ public class EvenNDiscLayerScoutTests
         // defective or diabolic, window-free: the N=6 theorem's exact sibling (the AT
         // factor keeps its own semisimple degeneracies, untouched by this statement).
         // The scan record's on-axis reading of the diabolic near q = 0.6165 was the
-        // cell-0.002 band zoom's grid read, never an exact fact; this certificate refutes
+        // scan's print, im(q) to three decimals; this certificate refutes
         // it exactly, the coalescence itself lying off the axis, so the design fork's
         // simple-layer branch was never needed and the planned landing + derivative-gcd
         // count are retired unbuilt. Also pinned before the run: the Y1 conj-antiparity

@@ -55,13 +55,13 @@ namespace RCPsiSquared.Core.Symmetry;
 /// a 1-ket + 2-bra free-fermion CONTACT problem, ⟨n_diff⟩ = 3 − 2·⟨Ô⟩ with Ô the ket-bra coincidence. In the
 /// mode-product basis |k⟩⟨k₁,k₂| (<see cref="RCPsiSquared.Core.F86.JordanWigner.JwBlockBasis"/>) the diagonal
 /// coincidence is ⟨Ô⟩_diag = I(k,k₁)+I(k,k₂), the mode-density overlap I(a,b) = Σ_l ψ_a(l)²ψ_b(l)², which is
-/// EXACTLY QUANTIZED (Dirichlet sum): I = 1/(N+1) generic, 3/(2(N+1)) for a=b or chiral a+b=N+1. So
-/// ⟨Ô⟩ = Σ|c_α|²·⟨Ô⟩_diag(α) + off-diagonal δ-multiplet mixing (δ = ε_k − ε_{k₁} − ε_{k₂}). The off-diagonal
-/// mixing is the closed-form boundary: at N=4 it is EXACTLY ZERO (the self-fold cancels the chiral I-pairs), so
+/// EXACTLY QUANTIZED (Dirichlet sum): I = 1/(N+1) generic, 3/(2(N+1)) for a=b or chiral a+b=N+1, 2/(N+1) for
+/// both (the middle mode at odd N). So ⟨Ô⟩ = Σ|c_α|²·⟨Ô⟩_diag(α) + off-diagonal mixing, over triples of several
+/// δ = ε_k − ε_{k₁} − ε_{k₂}. The off-diagonal mixing is the closed-form boundary: at N=4 it is EXACTLY ZERO (the self-fold cancels the chiral I-pairs), so
 /// ⟨n_diff⟩ = N/2 = 2 (a second proof beside the Re λ=−N axis); at N≥5 it is nonzero, and the function ⟨n_diff⟩(q)
 /// along the defective branch carries a √-branch point AT each EP (smooth+algebraic, quantized ⟨n_diff⟩=3 at q=0,
-/// low-q 3−c·q²) so the per-locus value is the non-radical Re-part of an S₈ octic root. The S₈ "wall" is the
-/// branch-point structure of ⟨n_diff⟩(q) itself. Instruments:
+/// low-q 3−c·q²). At N = 5, 6, 7 the R-even half has no form by radicals in q, its residual factor having the
+/// group S₁₈, S₃₂, S₅₃ (<see cref="F89PathKHbMixedDegreesClaim"/>). Instruments:
 /// <see cref="RCPsiSquared.Core.F86.JordanWigner.JwBlockBasis"/>,
 /// <see cref="RCPsiSquared.Core.F86.JordanWigner.XyJordanWignerModes"/> (Core);
 /// SectorBraidModeGeometry (Diagnostics, the decomposition + branch sweep).</para>
@@ -87,9 +87,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// byte-identity across sectors, formerly open, is likewise DERIVED: the full-spectrum
 /// holomorphic fold spec(3,3) = −spec(2,3) − 2N is an isometry on eigenvalue separations, so the (3,3) core gap
 /// equals the (1,2) seed gap; PROOF_CODIM1 §7 / gate HolomorphicFoldIdentityTests.) The closed-form
-/// mixture is resolved (the quantized-overlap contraction above); the octic is S₈ (non-solvable in radicals),
-/// so no global radical form for the P₁₀ EP loci exists, and this is derived (the √-branch-point structure of
-/// the function), not merely expected.</para>
+/// mixture is resolved (the quantized-overlap contraction above). The octic has the group S₈, so its roots
+/// λ(q) have no form by radicals in q.</para>
 ///
 /// <para><b>Typed parents.</b> <see cref="F89OcticMonodromyClaim"/> (the S₈ braid this census spreads across
 /// sectors), <see cref="F89CrossFoldSimilarityClaim"/> (F89d, the exact antiunitary similarity λ ↦ −λ̄ − 2N
@@ -144,9 +143,9 @@ public sealed class MultiSectorMonodromyVerdictClaim : Claim
                "eigenvector: L(q)=A+qC with A=−2·diag(n_diff) real and C anti-Hermitian, so Re λ = −2·⟨n_diff⟩_v " +
                "exactly at real loci (a q-tuned mixture of the rate-2/rate-6 eigenmodes). The mixture is RESOLVED via " +
                "the free-fermion mode geometry: ⟨n_diff⟩=3−2⟨Ô⟩ with the mode-density overlap I(a,b) exactly " +
-               "quantized (1/(N+1) or 3/(2(N+1))); N=4 pins ⟨n_diff⟩=N/2 by a vanishing off-diagonal δ-multiplet " +
-               "mixing (a 2nd proof beside the Re λ=−N self-fold axis), and ⟨n_diff⟩(q) has √-branch points at the " +
-               "S₈ EPs so N≥5 is non-radical (the S₈ wall IS the function's branch-point structure). The " +
+               "quantized (1/(N+1), 3/(2(N+1)), 2/(N+1)); N=4 pins ⟨n_diff⟩=N/2 by a vanishing off-diagonal " +
+               "mixing (a 2nd proof beside the Re λ=−N self-fold axis), and at N=5,6,7 the R-even half has no form " +
+               "by radicals in q (groups S₁₈, S₃₂, S₅₃). The " +
                "codim-1-by-additivity theorem is LANDED (docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md), general-N " +
                "membership is DERIVED in the CONTAINMENT direction (the W-orbit corollary: cores iff |2p−N|=1, " +
                "sizes 4N−8 odd / 4N−12 even), and the EXCLUSION half is DERIVED at N=5 (2026-07-03): boundary " +
@@ -176,7 +175,7 @@ public sealed class MultiSectorMonodromyVerdictClaim : Claim
         $"N-dependent: N=4 CONFINED to the D₄ orbit (dense core braid-free), N=5 SPREADS to a 12-sector diamond " +
         $"(two cross-fold families sharing a byte-identical λ, incl. the dense core (2,2)); the N-dependence is the " +
         $"N=4 self-fold, the mechanism the W intertwiner theorem (PROOF_CODIM1_BY_ADDITIVITY), the mixture " +
-        $"⟨n_diff⟩(q) resolved via the mode geometry (quantized overlap; N=4 ⟹ N/2, N≥5 √-branch/non-radical); " +
+        $"⟨n_diff⟩(q) resolved via the mode geometry (quantized overlap; N=4 ⟹ N/2, at N≥5 several multiplets mix); " +
         $"general-N membership derived in the CONTAINMENT direction (W-orbit corollary), the exclusion half " +
         $"DERIVED at N=5 AT UNIFORM γ (boundary normality, uniform-γ only + the fold-resultant certificate pair on the interior four, " +
         $"propagated by Klein/the holomorphic (1,4)-fold; N≥6 census), the gap byte-identity derived via the " +
@@ -211,10 +210,10 @@ public sealed class MultiSectorMonodromyVerdictClaim : Claim
                          "coalescence, separate from the rate.");
             yield return new InspectableNode("the closed-form mixture (mode geometry)",
                 summary: "⟨n_diff⟩ = 3 − 2⟨Ô⟩ (a 1-ket+2-bra free-fermion contact problem). The mode-density overlap " +
-                         "I(a,b) = Σ_l ψ_a(l)²ψ_b(l)² is exactly quantized (1/(N+1) or 3/(2(N+1))); ⟨Ô⟩ = " +
-                         "Σ|c_α|²·⟨Ô⟩_diag(α) + off-diagonal δ-multiplet mixing. N=4: mixing = 0 (self-fold) ⟹ " +
-                         "⟨n_diff⟩ = N/2. N≥5: mixing ≠ 0, and ⟨n_diff⟩(q) has √-branch points at the S₈ EPs ⟹ " +
-                         "non-radical. The S₈ wall IS the branch-point structure of the function.");
+                         "I(a,b) = Σ_l ψ_a(l)²ψ_b(l)² is exactly quantized (1/(N+1), 3/(2(N+1)), 2/(N+1)); ⟨Ô⟩ = " +
+                         "Σ|c_α|²·⟨Ô⟩_diag(α) + off-diagonal mixing. N=4: mixing = 0 (self-fold) ⟹ " +
+                         "⟨n_diff⟩ = N/2. N≥5: mixing ≠ 0, and ⟨n_diff⟩(q) has a √-branch point at each EP; at " +
+                         "N=5,6,7 the R-even half has no form by radicals in q (groups S₁₈, S₃₂, S₅₃).");
             yield return new InspectableNode("landed + open",
                 summary: "LANDED: the codim-1-by-additivity theorem (docs/proofs/PROOF_CODIM1_BY_ADDITIVITY.md: W " +
                          "intertwiner + containment orbit corollary + two-regime Theorem A); general-N membership is " +

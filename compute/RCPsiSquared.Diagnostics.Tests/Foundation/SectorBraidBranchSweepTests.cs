@@ -12,7 +12,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>Head-1 "function thread": track the defective eigenvalue branch of the (1,2) block as a smooth
 /// function of real q and check whether ⟨Ô⟩(q) (= 3/2 + Re λ/4, the AT identity) has a nicer form than the
-/// non-radical per-locus values. The AT identity ⟨Ô⟩_fromλ = ⟨Ô⟩_fromVec is a genuine regression gate along
+/// values at the loci. The AT identity ⟨Ô⟩_fromλ = ⟨Ô⟩_fromVec is a genuine regression gate along
 /// the whole branch; the CSV dump is the exploration artifact.</summary>
 public class SectorBraidBranchSweepTests
 {

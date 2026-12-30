@@ -53,8 +53,9 @@ public sealed class TwoLevelEpModel : Claim
     /// <summary>|J·g_eff − 2γ₀| / (2γ₀) — relative distance to the EP, zero at coalescence.</summary>
     public double RelativeDistanceToEp { get; }
 
-    /// <summary>Eigenvector rotation parameter <c>τ² = (Q − Q_EP)/(Q + Q_EP)</c> (real pre-EP,
-    /// switches to phase parameterisation post-EP). Probe overlap depends only on this ratio.</summary>
+    /// <summary>Eigenvector rotation parameter <c>τ² = (Q − Q_EP)/(Q + Q_EP)</c>. Above the EP the two components
+    /// of an eigenvector are equal in size, their ratio is i·e^{±iα}, and τ = tan(α/2). Below it τ² is negative and
+    /// the ratio is i·tan(θ/2) or i·cot(θ/2) with sin θ = Q/Q_EP. Probe overlap depends only on Q/Q_EP.</summary>
     public double TauSquared
     {
         get

@@ -7,18 +7,19 @@ front rides one hand:
 
   Rotation hand -> F86b3 (the universal resonance shape). The 2-level EP rotation depends on
     x = Q/Q_EP alone (the proof's eigenvector mixing τ² = (Q−Q_EP)/(Q+Q_EP) = (x−1)/(x+1)), so the
-    clock angle θ(x) is IDENTICAL for different g_eff (different Q_EP) , it collapses. That is why
-    the resonance shape is universal in Q/Q_EP. (The bare-shape constants are derived on
+    clock angle θ(x) is IDENTICAL for different g_eff (different Q_EP) , it collapses. The block's own
+    curves are no functions of x; they lie close together as functions of (Q − Q_peak)/Q_peak. (The
+    bare-shape constants are derived on
     C2BareDoubledPtfClosedForm: on its envelope x_peak = 1.7141 and HWHM_left/x_peak = 0.7265, on its
-    fixed-tau = 1 slice x_peak = 2.1969 and 0.6715; the +0.026..+0.055 lift above the envelope floor
-    to the class values rides g_eff, the blocked residue, not the clock.)
+    fixed-tau = 1 slice x_peak = 2.1969 and 0.6715; the class values lie +0.026..+0.055 above the
+    envelope floor, and no law for that lift is held.)
 
   Takt hand -> F87 (the soft/hard break). At γ=0 the Takt is stopped, L = −i[H,·] is symmetric
     about −σ=0, everything is soft. The break of a hard pair (odd hopping cycle) grows FIRST-ORDER
     in the γ-tick (residual/γ -> const); a soft pair stays ~0 at every γ.
 
 This is a seeing, not a solve: the clock unifies the VIEW of the two fronts, not their solutions
-(F86b3's lift is g_eff-blocked; F87's converse is the set-level statement we sharpened per-block).
+(no law is held for the lift of F86's bands; F87's converse is the set-level statement we sharpened per-block).
 """
 from __future__ import annotations
 import sys
@@ -39,7 +40,7 @@ from framework.lindblad import lindbladian_pauli_dephasing
 from framework.pauli import _build_kbody_chain
 
 
-# ---- Rotation hand -> F86b3: the resonance shape rides Q/Q_EP --------------------------------
+# ---- Rotation hand -> F86b3: the 2x2's angle rides Q/Q_EP -------------------------------------
 
 def slow_mode_theta(Q, g_eff, g0=1.0, k=1):
     """The clock angle θ = arctan(|Im λ|/|Re λ|) of the slowest mode of the F86a 2-level L_eff(k)."""
@@ -54,7 +55,7 @@ def slow_mode_theta(Q, g_eff, g0=1.0, k=1):
 
 def rotation_hand_f86b3():
     print("=" * 70)
-    print("ROTATION hand  ->  F86b3: the resonance shape rides Q/Q_EP")
+    print("ROTATION hand  ->  F86b3: the 2x2's angle rides Q/Q_EP")
     print("  θ(x) read for two g_eff (two Q_EP); plotted vs x = Q/Q_EP it COLLAPSES.")
     print("=" * 70)
     g1, g2 = 4 / 3, 0.8                                  # Q_EP = 1.5 and 2.5
@@ -65,9 +66,9 @@ def rotation_hand_f86b3():
         tau2 = (x - 1.0) / (x + 1.0)
         mark = "  <- x_peak (bare fixed-tau = 1 peak)" if abs(x - 2.197) < 1e-2 else ("  <- EP" if abs(x - 1.0) < 1e-9 else "")
         print(f"  {x:9.3f}  {t1:13.3f}°  {t2:13.3f}°  {tau2:15.4f}{mark}")
-    print("  => θ(x) identical for both g_eff: the EP rotation, hence the shape, is universal in")
-    print("     x = Q/Q_EP. Derived bare-shape constants (C2BareDoubledPtfClosedForm): envelope x_peak = 1.7141,")
-    print("     floor 0.7265; fixed-tau = 1 slice x_peak = 2.1969, 0.6715. The lift to the class values rides g_eff.")
+    print("  => θ(x) identical for both g_eff: the 2x2's EP rotation is a function of x = Q/Q_EP alone.")
+    print("     Derived bare-shape constants (C2BareDoubledPtfClosedForm): envelope x_peak = 1.7141,")
+    print("     floor 0.7265; fixed-tau = 1 slice x_peak = 2.1969, 0.6715. The class values lie above the floor.")
 
 
 # ---- Takt hand -> F87: the soft/hard break rides the γ-tick ----------------------------------
@@ -109,7 +110,7 @@ def main():
     rotation_hand_f86b3()
     takt_hand_f87()
     print("\n" + "=" * 70)
-    print("Two fronts, two hands, one clock. Rotation reads the F86b3 shape (universal in Q/Q_EP);")
+    print("Two fronts, two hands, one clock. Rotation reads the 2x2's angle (a function of Q/Q_EP);")
     print("Takt reads the F87 break (first-order in γ). The clock unifies the view, not the")
     print("solutions , a seeing.")
     print("=" * 70)

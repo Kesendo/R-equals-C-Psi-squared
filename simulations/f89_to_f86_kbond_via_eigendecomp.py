@@ -119,12 +119,14 @@ def build_per_bond_M(b_bond: int, n_block: int, basis, de_pairs):
 
 
 def compute_kbond(Q: float, gamma: float, n_block: int, b_bond: int, t_grid):
-    """K_b(Q, t) for given Q via full eigendecomposition of L = D + J·M_h_total.
+    """K_b(Q, t) for given Q via full eigendecomposition of L = D + J·M_h_total.  Q and J are F89's (half of
+    F86's), the height is F86's: M_b is the derivative in F89's J, twice the one in F86's, and the kernel
+    is taken without its factor 2.
 
     Probe ρ_0: the (n=1, n+1=2) Dicke 0-1 coherence — for the (SE, DE) sector this
     is the F89 ρ_block(0)|_(SE,DE) = uniform pre/2 entries on all basis pairs.
 
-    S_kernel: spatial-sum kernel = Σ_l 2·|0_l⟩⟨1_l| reduced to (SE, DE) basis pairs.
+    S_kernel: spatial-sum kernel Σ_l |w_l⟩⟨w_l| reduced to (SE, DE) basis pairs, F86's without its 2.
     Per F89: w[l] picks (i, jk) with l ∈ jk and other element = i (overlap).
     """
     J = Q * gamma
@@ -146,12 +148,8 @@ def compute_kbond(Q: float, gamma: float, n_block: int, b_bond: int, t_grid):
 
     # S-kernel: per-site reduction summed
     # (ρ_l)_{0,1} = Σ_{(i,jk) overlap, with l in jk and i = other(jk)} ρ[i, jk]
-    # S(t) = Σ_l 2|...|² but K_b uses LINEAR not squared, so we need
-    # ⟨ρ| S_kernel |∂ρ/∂J_b⟩ = Σ_l (ρ_l)_{0,1}* · (∂ρ_l/∂J_b)_{0,1} · 2 + cc
-    # Equivalent: S_kernel = 2 Σ_l |w_l⟩⟨w_l| where w_l[idx] = 1 if (idx is overlap-pair with l)
-    # Actually ⟨ρ| S |drho⟩ where S projects onto the per-site (ρ_l)_{0,1} sum:
-    # K_b(t) = 2·Re(⟨ρ(t)| S |∂ρ/∂J_b⟩)
-    # S = Σ_l |w_l⟩⟨w_l| (projector-like, but unnormalized; F89's per_site_reduction)
+    # K_b(t) = 2·Re(⟨ρ(t)| S |∂ρ/∂J_b⟩) with S = Σ_l |w_l⟩⟨w_l|, w_l[idx] = 1 if idx is an overlap pair
+    # with l (F89's per_site_reduction); F86's kernel is 2·S
     w = np.zeros((n_block, n), dtype=float)
     for idx, (i, jk) in enumerate(basis):
         for l in jk:
@@ -261,7 +259,6 @@ def main() -> None:
     print(f"\n## Verdict")
     print(f"# If the Endpoint/Interior class-mean matches 0.7728/0.7506 to ≤ 0.005:")
     print(f"#   → F89 (SE,DE) full eigendecomposition IS the F86 K_b structural anchor (Tier-1-numerical)")
-    print(f"#   → Closed form derivable from F89 AT-locked F_a/F_b structure (next step)")
     print(f"# If Endpoint/Interior split is present but values differ from empirical:")
     print(f"#   → Probe normalisation or kernel detail differs; reconcile with ResonanceScan")
     print(f"# If no class split or wildly off:")

@@ -12,8 +12,8 @@ namespace RCPsiSquared.Core.Resonance;
 /// give identical results.
 ///
 /// <para>It does not reproduce the K-curve of the full block-L (<see cref="ResonanceScan"/>) at
-/// c = 3: there K ≡ 0 (N = 5, 6, 7), because the bonds carry the one mode the reading sees out
-/// of the model (<see cref="MultiKBasis"/>).</para>
+/// c ≥ 3: there K ≡ 0 at every Q and every bond, because the bonds carry the one mode the reading
+/// sees out of the model (<see cref="MultiKBasis"/>).</para>
 /// </summary>
 public sealed class MultiKResonanceScan
 {

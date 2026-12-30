@@ -24,15 +24,15 @@ public class F86PetermannProbe(ITestOutputHelper output)
     [Fact]
     public void Probe_PetermannArgMax_VsN_AtC2()
     {
-        output.WriteLine("c=2: Q_EP_max from Petermann factor max K_n, vs N");
-        output.WriteLine("(N | Q_EP_Interior | K_Interior | Q_EP_Endpoint | K_Endpoint)");
+        output.WriteLine("c=2: largest Petermann factor K_n on the grid, below Q = 2 and from Q = 2 on, vs N");
+        output.WriteLine("(N | Q (K) for Q < 2 | Q (K) for Q >= 2)");
 
         foreach (int N in new[] { 5, 6, 7, 8 })
         {
             var block = new CoherenceBlock(N, 1, gammaZero: 0.05);
             var decomp = block.Decomposition;
 
-            double bestQInt = 0, bestKInt = 0, bestQEnd = 0, bestKEnd = 0;
+            double qBelow = 0, kBelow = 0, qFrom = 0, kFrom = 0;
             var qGrid = ResonanceScan.LinearQGrid(0.5, 4.0, 70);
             foreach (double q in qGrid)
             {
@@ -40,32 +40,25 @@ public class F86PetermannProbe(ITestOutputHelper output)
                 var L = decomp.D + (Complex)j * decomp.MhTotal;
                 double maxK = ComputeMaxPetermannK(L);
 
-                // Interior region (Q < 2), Endpoint region (Q ≥ 2).
                 if (q < 2.0)
                 {
-                    if (maxK > bestKInt) { bestKInt = maxK; bestQInt = q; }
+                    if (maxK > kBelow) { kBelow = maxK; qBelow = q; }
                 }
                 else
                 {
-                    if (maxK > bestKEnd) { bestKEnd = maxK; bestQEnd = q; }
+                    if (maxK > kFrom) { kFrom = maxK; qFrom = q; }
                 }
             }
 
-            output.WriteLine($"N={N}: Q_EP_Int={bestQInt:F3} (K={bestKInt:F0})  |  Q_EP_End={bestQEnd:F3} (K={bestKEnd:F0})");
+            output.WriteLine($"N={N}: Q={qBelow:F3} (K={kBelow:F0})  |  Q={qFrom:F3} (K={kFrom:F0})");
         }
     }
 
-    /// <summary>Finer-grid Petermann sweep across N=5..8 at c=2, with explicit Interior/Endpoint
-    /// peak tracking. Counterpart to <see cref="Probe_PetermannArgMax_VsN_AtC2"/> with twice the
-    /// Q-resolution near the Q_peak ≈ 1.5-2.5 region. NOTE (F86a-retraction 2026-06-21): the
-    /// peak K magnitudes this sweep reports are grid-sensitive (K swings 2–4× over ΔQ=1e-3), so
-    /// the original "K grows monotonically with N = real-axis hit of FRAGILE_BRIDGE's complex-γ
-    /// EP" and the σ_0-driven "parity asymmetry across N" readings were retracted as grid
-    /// artifacts (the block is genuinely non-normal, the Petermann factor large-but-finite; the
-    /// retraction's "no eigenvalue coalescence on the real axis" was itself corrected 2026-07-07,
-    /// F89's real-axis defective seed IS there, see PROOF_F86A section The real-axis EP). The sweep is RETAINED only as a
-    /// cautionary non-normality probe, not as EP evidence or a magnitude/growth/parity law; see
-    /// <see cref="LocalGlobalEpLink"/>.
+    /// <summary>Finer-grid Petermann sweep across N=5..8 at c=2, with the largest value on each side of
+    /// Q = 2. Counterpart to <see cref="Probe_PetermannArgMax_VsN_AtC2"/> with twice the
+    /// Q-resolution. The tallest spikes stand beside exceptional points of the block, and
+    /// their heights say how near a grid point lies: over ΔQ = 1e-3 K changes there by up to
+    /// 3.3 times at N = 5 and by 4 % at N = 8, so no law in N can be read from them. See <see cref="LocalGlobalEpLink"/>, whose rows this probe prints.
     /// </summary>
     [Fact(Skip = "Expensive ~30s probe; run via --filter when investigating local↔global EP link or refreshing LocalGlobalEpLink witnesses")]
     public void Probe_PetermannFineGrid_C2_VsN()
@@ -73,7 +66,7 @@ public class F86PetermannProbe(ITestOutputHelper output)
         output.WriteLine($"c=2 Petermann fine-grid sweep, N=5..8");
         output.WriteLine($"Q-grid: {LocalGlobalEpLink.SweepQPoints} points uniform on " +
                          $"[{LocalGlobalEpLink.SweepQMin:F2}, {LocalGlobalEpLink.SweepQMax:F2}]");
-        output.WriteLine("(N | dim | maxK_global | argmax_Q | maxK_Int | argmaxQ_Int | maxK_End | argmaxQ_End | parity)");
+        output.WriteLine("(N | dim | maxK_global | argmax_Q | maxK for Q < 2 | argmax_Q | maxK for Q >= 2 | argmax_Q | parity)");
         output.WriteLine("--------------------------------------------------------------------------------------------");
 
         var qGrid = ResonanceScan.LinearQGrid(
@@ -82,12 +75,12 @@ public class F86PetermannProbe(ITestOutputHelper output)
             LocalGlobalEpLink.SweepQPoints);
 
         // Single-pass EVD: compute per-Q slice arrays once, then derive both the
-        // header summary (max-K + Interior/Endpoint peaks) and the printed slices
+        // header summary (max-K overall and on each side of Q = 2) and the printed slices
         // from the same cached arrays. Halves the EVD work compared to the earlier
         // two-pass version.
         var slices = new Dictionary<int, double[]>();
         var summaries = new List<(int N, int Dim, double MaxKGlobal, double QAtMaxGlobal,
-                                  double MaxKInt, double QAtMaxInt, double MaxKEnd, double QAtMaxEnd)>();
+                                  double MaxKBelow, double QAtMaxBelow, double MaxKFrom, double QAtMaxFrom)>();
 
         foreach (int N in new[] { 5, 6, 7, 8 })
         {
@@ -96,8 +89,8 @@ public class F86PetermannProbe(ITestOutputHelper output)
             int dim = decomp.D.RowCount;
 
             double maxKGlobal = 0, qAtMaxGlobal = 0;
-            double maxKInt = 0, qAtMaxInt = 0;
-            double maxKEnd = 0, qAtMaxEnd = 0;
+            double maxKBelow = 0, qAtMaxBelow = 0;
+            double maxKFrom = 0, qAtMaxFrom = 0;
             var arr = new double[qGrid.Length];
 
             for (int iQ = 0; iQ < qGrid.Length; iQ++)
@@ -111,16 +104,16 @@ public class F86PetermannProbe(ITestOutputHelper output)
                 if (maxK > maxKGlobal) { maxKGlobal = maxK; qAtMaxGlobal = q; }
                 if (q < 2.0)
                 {
-                    if (maxK > maxKInt) { maxKInt = maxK; qAtMaxInt = q; }
+                    if (maxK > maxKBelow) { maxKBelow = maxK; qAtMaxBelow = q; }
                 }
                 else
                 {
-                    if (maxK > maxKEnd) { maxKEnd = maxK; qAtMaxEnd = q; }
+                    if (maxK > maxKFrom) { maxKFrom = maxK; qAtMaxFrom = q; }
                 }
             }
 
             slices[N] = arr;
-            summaries.Add((N, dim, maxKGlobal, qAtMaxGlobal, maxKInt, qAtMaxInt, maxKEnd, qAtMaxEnd));
+            summaries.Add((N, dim, maxKGlobal, qAtMaxGlobal, maxKBelow, qAtMaxBelow, maxKFrom, qAtMaxFrom));
         }
 
         // Pass 2: format the cached results — no recomputation.
@@ -129,8 +122,8 @@ public class F86PetermannProbe(ITestOutputHelper output)
             string parity = (s.N % 2 == 0) ? "even" : "odd";
             output.WriteLine(
                 $"N={s.N} | dim={s.Dim,5} | maxK={s.MaxKGlobal,9:F1} at Q={s.QAtMaxGlobal:F3} " +
-                $"| Int: K={s.MaxKInt,9:F1} at Q={s.QAtMaxInt:F3} " +
-                $"| End: K={s.MaxKEnd,9:F1} at Q={s.QAtMaxEnd:F3} | {parity}");
+                $"| Q < 2: K={s.MaxKBelow,9:F1} at Q={s.QAtMaxBelow:F3} " +
+                $"| Q >= 2: K={s.MaxKFrom,9:F1} at Q={s.QAtMaxFrom:F3} | {parity}");
         }
 
         output.WriteLine("");

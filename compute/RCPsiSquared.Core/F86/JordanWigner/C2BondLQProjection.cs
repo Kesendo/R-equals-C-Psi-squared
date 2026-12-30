@@ -3,6 +3,7 @@ using MathNet.Numerics.LinearAlgebra;
 using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Resonance;
 using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 
@@ -10,8 +11,10 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 
 /// <summary>F86 Item 1' Direction (b'') JW track, T7 of the bilinear-fermion superoperator
 /// extension: per-bond projection of <c>MhPerBond[b]</c> into the L(Q)-eigenbasis,
-/// i.e. <c>xB(Q) = R(Q)⁻¹ · MhPerBond[b] · R(Q)</c> where R(Q) is the right-eigenvector
-/// matrix of <c>L(Q) = D + Q·γ·MhTotal</c>.
+/// i.e. <c>xB(Q) = R(Q)⁻¹ · MhPerBond[b] · R(Q)</c> where R(Q) holds the right eigenvectors of
+/// <c>L(Q) = D + Q·γ·MhTotal</c>, each of length 1 (<see cref="EvdExtensions.UnitEigenVectors"/>):
+/// ‖xB‖_F depends on their lengths. Where levels of L(Q) coincide it also depends on the basis the
+/// solver returns for them; at Q = 2 other choices move the values below by up to about 3 %.
 ///
 /// <para>The bond-distinction lives here. T6 established that all <c>MhPerBond[b]</c> are
 /// unitarily equivalent (identical eigenspectra, ergo bond-uniform second-moment quantities).
@@ -26,14 +29,13 @@ namespace RCPsiSquared.Core.F86.JordanWigner;
 /// </list>
 ///
 /// <para>At intermediate Q (≈ Q_peak), R(Q) is a non-unitary mixture of the two limits, and
-/// ‖xB(Q)‖_F is bond-distinct. Endpoint bonds couple to the slow ψ_1 mode with amplitude
-/// ~1/N^{3/2} (band-edge), Innermost bonds with ~1/N^{1/2} — three orders of magnitude
-/// faster decay for boundary bonds. Empirical pattern at Q=2:</para>
+/// ‖xB(Q)‖_F is bond-distinct, larger for the inner bonds (the band's lowest mode ψ_1 is 2.0 to 2.9
+/// times larger on a middle site than on an end site at N = 5..8). At Q=2:</para>
 /// <list type="bullet">
-///   <item>N=5: Endpoint ‖xB‖_F = 15.3, Innermost = 20.5 (Δ ≈ 5.1)</item>
-///   <item>N=6: Endpoint = 15.1, Innermost = 20.9 (Δ ≈ 5.8)</item>
-///   <item>N=7: Endpoint = 20.5, Innermost = 28.5 (Δ ≈ 7.9)</item>
-///   <item>N=8: Endpoint = 39.7, Innermost = 61.5 (Δ ≈ 21.8)</item>
+///   <item>N=5: Endpoint ‖xB‖_F = 15.1, Innermost = 20.1</item>
+///   <item>N=6: Endpoint = 14.6, Innermost = 19.7</item>
+///   <item>N=7: Endpoint = 20.2, Innermost = 27.7</item>
+///   <item>N=8: Endpoint = 39.7, Innermost = 61.3</item>
 /// </list>
 ///
 /// <para><b>Class-level Tier: Tier2Verified.</b> Numerical projection witness; the
@@ -78,7 +80,7 @@ public sealed class C2BondLQProjection : Claim
 
         ComplexMatrix L = decomp.D + (Complex)j * decomp.MhTotal;
         var evd = L.Evd();
-        var R = evd.EigenVectors;
+        var R = evd.UnitEigenVectors();
         var Rinv = R.Inverse();
 
         var bonds = new BondLQProjectionWitness[numBonds];

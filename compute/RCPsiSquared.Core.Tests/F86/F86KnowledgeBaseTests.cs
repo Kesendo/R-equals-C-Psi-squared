@@ -78,8 +78,7 @@ public class F86KnowledgeBaseTests
         Assert.Equal(3, retracted.Count);
         Assert.Contains(retracted, r => r.PreviousFormula.Contains("csc(π/(N+1))"));
         Assert.Contains(retracted, r => r.PreviousFormula.Contains("csc(π/5)"));
-        // F86a real-axis-EP mechanism, retracted 2026-06-21 (no eigenvalue coalescence on
-        // the real Q axis; the Petermann factor is genuine non-normality, not an EP artifact).
+        // the F86a mechanism: at the toy's Q_EP the full block has no double eigenvalue
         Assert.Contains(retracted, r => r.Name == "F86a real-axis EP mechanism");
         Assert.All(retracted, r => Assert.Equal(Tier.Retracted, r.Tier));
     }

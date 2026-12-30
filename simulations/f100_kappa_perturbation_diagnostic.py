@@ -4,7 +4,7 @@
 First-order Lindblad perturbation data for F100's κ -- a look, not a derivation.
 
 κ_b = ∂c₁(b)/∂s (s the anti-palindromic sweep amplitude, J = J_sym + s·J_anti)
-has no closed form (PROOF_F100 κ-section). That section conjectures the large
+has no known closed form (PROOF_F100 κ-section). That section conjectures the large
 N=5 κ-spread -- 143% relative spread of κ across J_sym profiles, against
 76% / 62% at N=3 / 4 -- reflects a NEAR-DEGENERACY in the slow-mode sector of
 L(J_sym): a small denominator λ_s − λ_s' in the first-order eigenvector-mixing

@@ -3,19 +3,21 @@ using RCPsiSquared.Core.Resonance;
 
 namespace RCPsiSquared.Core.Tests.Resonance;
 
-/// <summary>F86 documentary tests for the 4-mode minimal effective model.
+/// <summary>F86 tests for the 4-mode minimal effective model.
 ///
-/// <para>The structural tests verify that the 4-mode scan produces a well-formed K-curve.
-/// The numerical fingerprint tests record the empirical answer to F86's open question
-/// (PROOF_F86_QPEAK "What's missing for full Tier 1" item 1):</para>
+/// <para>The structural tests verify that the 4-mode scan produces a well-formed K-curve. The
+/// numerical ones pin what the four modes carry of the full block's class curves and what they
+/// lose (PROOF_F86B_OBSTRUCTION "What's missing for full Tier 1"), read at the first maximum:</para>
 /// <list type="bullet">
-///   <item>4-mode <b>Interior</b> at odd N: Q_peak 1.90 (N = 5) and 3.08 (N = 7) against the full
-///         block's 1.48 and 1.60, HWHM_left/Q_peak 0.740 and 0.762. At even N (6, 8) the interior
-///         curve is still rising at Q = 4, the grid edge.</item>
-///   <item>4-mode <b>Endpoint</b>: still rising at Q = 4 for N = 5, 7, 8; at N = 6 it peaks inside
-///         the grid at Q = 3.78, against the full block's 2.58.</item>
-///   <item>4-mode <b>K_max</b> is 3–10× smaller than full block-L — the 4-mode subspace
-///         carries only a fraction of the observable signal.</item>
+///   <item><b>Interior</b>: Q_peak 1.90, 1.48, 3.08, 1.71 at N = 5..8 against the full block's 1.48,
+///         1.57, 1.60, 1.61; HWHM_left/Q_peak 0.740, 0.743, 0.762, 0.749 against 0.752 to 0.760.</item>
+///   <item><b>Endpoint</b>: Q_peak 3.78 (N = 6) and 2.67 (N = 8) against 2.58 and 2.54;
+///         HWHM_left/Q_peak 0.655 and 0.621, below the Interior's, where the full block has it above
+///         (0.782 and 0.781).</item>
+///   <item><b>Height</b>: at the Interior's first maximum the full block's |K| is 2.7, 4.0, 6.8, 8.6
+///         times the model's.</item>
+///   <item>Past its first maximum the model's curve can rise again: at Q = 4, the grid edge, the
+///         Interior at N = 6 and 8 and the Endpoint at N = 5, 7 and 8 are higher than anywhere before.</item>
 /// </list>
 /// <para>The values are pinned against an independent route: the same four-mode construction in
 /// Python (the R-even top pair at even N, see <see cref="RCPsiSquared.Core.Decomposition.FourModeBasis"/>),
@@ -41,16 +43,20 @@ public class FourModeResonanceScanTests
     }
 
     [Theory]
-    [InlineData(5, 1.9005775355788428, 0.739558136499575)]
-    [InlineData(7, 3.078068625836869, 0.7615384762563832)]
-    public void Interior_FourMode_OddN_QPeakAndHwhmRatio(int N, double qPeak, double hwhmRatio)
+    [InlineData(5, BondClass.Interior, 1.9005775355788428, 0.739558136499575)]
+    [InlineData(6, BondClass.Interior, 1.4830502975326945, 0.7428423944311909)]
+    [InlineData(7, BondClass.Interior, 3.078068625836869, 0.7615384762563832)]
+    [InlineData(8, BondClass.Interior, 1.7056518071621507, 0.7488676442885338)]
+    [InlineData(6, BondClass.Endpoint, 3.78126359582452, 0.6552834542425083)]
+    [InlineData(8, BondClass.Endpoint, 2.674138873664254, 0.6210066490856021)]
+    public void FirstMaximum_QPeakAndHwhmRatio(int N, BondClass cls, double qPeak, double hwhmRatio)
     {
         var block = new CoherenceBlock(N, n: 1, gammaZero: 0.05);
-        var interior = new FourModeResonanceScan(block).ComputeKCurve().Peak(BondClass.Interior);
-        Assert.True(Math.Abs(interior.QPeak - qPeak) <= 1e-10, $"N={N} Q_peak {interior.QPeak:R}");
-        Assert.NotNull(interior.HwhmLeftOverQPeak);
-        Assert.True(Math.Abs(interior.HwhmLeftOverQPeak!.Value - hwhmRatio) <= 1e-10,
-            $"N={N} HWHM_left/Q_peak {interior.HwhmLeftOverQPeak.Value:R}");
+        var peak = new FourModeResonanceScan(block).ComputeKCurve().CanonicalPeak(cls);
+        Assert.True(Math.Abs(peak.QPeak - qPeak) <= 1e-10, $"N={N} {cls} Q_peak {peak.QPeak:R}");
+        Assert.NotNull(peak.HwhmLeftOverQPeak);
+        Assert.True(Math.Abs(peak.HwhmLeftOverQPeak!.Value - hwhmRatio) <= 1e-10,
+            $"N={N} {cls} HWHM_left/Q_peak {peak.HwhmLeftOverQPeak.Value:R}");
     }
 
     [Theory]
@@ -75,23 +81,15 @@ public class FourModeResonanceScanTests
     }
 
     [Theory]
-    [InlineData(5, 1)]
-    [InlineData(6, 1)]
-    [InlineData(7, 1)]
-    [InlineData(8, 1)]
-    public void Interior_FourMode_KMax_FractionOfFullBlockL(int N, int n)
+    [InlineData(5, 2.72)]
+    [InlineData(6, 3.95)]
+    [InlineData(7, 6.81)]
+    [InlineData(8, 8.58)]
+    public void Interior_FullBlockOverFourModes_AtTheFirstMaximum(int N, double expected)
     {
-        // Documented finding: 4-mode K_max is a fraction of the full block-L K_max —
-        // the 4-mode subspace carries only part of the K_CC_pr signal. We assert the
-        // fraction is small (< 0.5) to lock in the "more modes needed" conclusion.
-        var block = new CoherenceBlock(N, n, gammaZero: 0.05);
-        var fullCurve = new ResonanceScan(block).ComputeKCurve();
-        var fourCurve = new FourModeResonanceScan(block).ComputeKCurve();
-
-        double kFull = fullCurve.Peak(BondClass.Interior).KMax;
-        double kFour = fourCurve.Peak(BondClass.Interior).KMax;
-        double ratio = kFour / kFull;
-        Assert.True(ratio > 0 && ratio < 0.5,
-            $"c=2 N={N} Interior K_max ratio (4-mode / full) = {ratio:F3}; expected (0, 0.5).");
+        var block = new CoherenceBlock(N, n: 1, gammaZero: 0.05);
+        double full = new ResonanceScan(block).ComputeKCurve().CanonicalPeak(BondClass.Interior).KMax;
+        double four = new FourModeResonanceScan(block).ComputeKCurve().CanonicalPeak(BondClass.Interior).KMax;
+        Assert.Equal(expected, full / four, 2);
     }
 }

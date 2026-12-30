@@ -10,109 +10,82 @@ using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
-/// <summary>THE F86a BLIND SPOT, SHOWN FROM BELOW. F86a-retraction (2026-06-21) concluded the full (1,2)
-/// coherence block has NO real-axis defective exceptional point (eigenvalues stay simple, a finite-Petermann
-/// off-axis shadow only). F89 certified real defective seeds on this block at N=5,7,9 and classified nine
-/// more, uncertified, at N=11; the all-odd
-/// endpoint-nullity surplus is a counting theorem, not by itself a character theorem. Same block, same real
-/// q axis (GLOSSARY §q-and-Q: ‖L_F86(J) − L_F89(J/2)‖ = 0). This test shows WHY F86a's scan missed the
-/// certified N=5 and N=9 seeds it exercises.
+/// <summary>WHY A GRID OF Q PASSES AN EXCEPTIONAL POINT BY, SHOWN FROM BELOW. The (1,2) coherence block of the
+/// uniform XY chain has defective exceptional points on the real axis (<see cref="RealDefectiveSeeds"/>), and a scan
+/// that reads the block's eigenvalues at its own grid points finds them simple.
 ///
-/// <para><b>The mechanism: a detection window far narrower than the scan grid.</b> A defective √-EP splits its
-/// coalescing pair by ~√|q − q*|. Any "sit at a q and characterize" reader (F86a's max-Petermann-K + Riesz
-/// trio) can only SEE the coalescence when it sits INSIDE a narrow window |q − q*| ≲ ε where the split is
-/// small. F86a scanned Q ∈ [0.5, 4.0] on ~121 points (ΔQ ≈ 0.029), so its nearest grid point sits up to
-/// ~0.0146 from any q*. This test measures the coalescing pair's gap at that offset directly: it is ~1e-1
-/// there (two plainly-separate eigenvalues), and only collapses toward 0 within ~1e-3 of q*. So the scan
-/// reported "no real-axis defective EP" at every grid point, and the sharp Petermann swing at the true q*
-/// (the cusp) was dismissed as a grid artifact.</para>
+/// <para><b>The reason.</b> The coalescing pair parts as √|q − q*|. The F86 sweep reads Q ∈ [0.5, 4] at 121
+/// points, a step of 0.0292 in Q, so its nearest point can lie half a step away, and half a step is 0.0073 in
+/// q = Q/2 (GLOSSARY, "The coupling ratio q and Q"). There the pair is 0.43γ₀ apart at N = 5 and 0.50γ₀ at N = 9, and
+/// another level of the block, one of the other reflection sector, lies nearer to each of the two than its partner
+/// does. The eigenvalues at such a point show no pair; the phase rigidity is small there all the same, and the
+/// sweep's tallest spikes stand beside these points (<c>docs/proofs/PROOF_F86A_EP_MECHANISM.md</c>, the table).</para>
 ///
-/// <para><b>Why F89 sees it: a grid-robust detector.</b> F89 does NOT sit-and-characterize as its primary
-/// finder. It counts REAL residual roots (<see cref="PathKMonodromyScout.FindRealDefectiveByCountChange"/>):
-/// across q* two real strands merge and leave the axis, so the integer real-root count jumps by 2 — a
-/// TOPOLOGICAL signal visible at ANY grid resolution, immune to how far the grid sits from q*. It flags the
-/// transition on a coarse grid, THEN bisects onto q* (~1e-7) and only there characterizes. The window problem
-/// that blinds a sit-and-characterize scan is exactly what the count-change bypasses (RealSeedCensusTests
-/// established the loci through N=11; this test does not re-run it, it exhibits the window it beats at
-/// two certified inputs).</para>
+/// <para><b>What finds them on a coarse grid.</b> <see cref="PathKMonodromyScout.FindRealDefectiveByCountChange"/>
+/// counts REAL residual roots: across q* two real levels meet and leave the axis, so the integer count jumps by 2
+/// however far from q* the two grid points lie, unless a second point in the same step undoes it. It then bisects
+/// onto q* (~1e-7) and only there reads the character (RealSeedCensusTests).</para>
 ///
-/// <para>At each seed the coalescing pair is anchored to the census λ and its gap walked out along an offset
-/// ladder; ONE artifact-free <see cref="EpCharacter"/> reading at the seed confirms the pair is a genuine
-/// Jordan block. Grounds the F86a-vs-F89 reconciliation notes in PROOF_F86A_EP_MECHANISM / LocalGlobalEpLink.
-/// Run: <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" --filter "Category=F86A_MASKING"
-/// --logger "console;verbosity=detailed"</c>.</para></summary>
+/// <para>Here one <see cref="EpCharacter"/> reading at the seed confirms the Jordan block, and the pair is followed
+/// from there outwards. Run: <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" --filter
+/// "Category=F86A_MASKING" --logger "console;verbosity=detailed"</c>.</para></summary>
 public sealed class F86aSeedMaskingTests
 {
     private readonly ITestOutputHelper _out;
     public F86aSeedMaskingTests(ITestOutputHelper o) => _out = o;
 
-    // F86a's real scan: Q ∈ [0.5, 4.0], ~121 sweep points ⟹ ΔQ ≈ 0.0292, nearest grid point up to ≈0.0146 off.
-    private const double F86aGridHalfStep = 0.0146;
+    /// <summary>Half a step of the F86 sweep (Q from 0.5 to 4 at 121 points), read in q = Q/2.</summary>
+    private const double HalfStep = 3.5 / 120 / 2 / 2;
 
-    /// <summary>The gap between the two eigenvalues of the raw (1,2) block nearest the census λ (the coalescing
-    /// √-EP pair, anchored by value so the ladder tracks the same pair), and their midpoint.</summary>
-    private static (double Gap, Complex Center, Matrix<Complex> M) PairAt(int n, double q, double lamA)
+    private static Matrix<Complex> Block(int n, double q) =>
+        Matrix<Complex>.Build.DenseOfArray(SectorBlock.Build(n, 1, 2, new Complex(q, 0)));
+
+    /// <summary>The coalescing pair at q* + offset, followed from the seed: each step takes the two levels nearest to
+    /// where the square root carries the pair of the step before. Returned with the distance from each of the two to
+    /// the nearest other level (the larger of the two distances).</summary>
+    private static (double Gap, double Other) Follow(int n, double qStar, Complex center, double offset, int steps = 13)
     {
-        var m = Matrix<Complex>.Build.DenseOfArray(SectorBlock.Build(n, 1, 2, new Complex(q, 0)));
-        var near = m.Evd().EigenValues.ToArray()
-                    .OrderBy(z => (z - new Complex(lamA, 0)).Magnitude).Take(2).ToArray();
-        return ((near[0] - near[1]).Magnitude, 0.5 * (near[0] + near[1]), m);
-    }
-
-    private bool ReportSeed(int n, RealSeed s)
-    {
-        _out.WriteLine($"  seed q*≈{s.QStar:F6} (R{s.RParity:+0;-0}), census λ≈{s.LambdaA:F4}:");
-
-        // ONE artifact-free character reading at the seed: is the coalescing pair a Jordan block?
-        var (gap0, center, m) = PairAt(n, s.QStar, s.LambdaA);
-        var spec = m.Evd().EigenValues.ToArray();
-        double third = spec.Select(z => (z - center).Magnitude).OrderBy(d => d).Skip(2).First();
-        double radius = Math.Min(0.45 * third, Math.Max(5.0 * gap0, 0.02));
-        var reading = EpCharacter.Characterize(m, center, radius, quadPoints: 200);
-        _out.WriteLine($"      at the seed: EpCharacter = {reading.Kind} (alg={reading.Algebraic}, geo={reading.Geometric}, " +
-                       $"relDep={reading.Departure / Math.Max(1.0, reading.CompressionNorm):E1}), pair gap={gap0:E1}");
-
-        // The window: the same pair's gap as we step away from q*.
-        _out.WriteLine("      coalescing-pair gap vs distance from the seed:");
-        double gapAtGrid = 0;
-        foreach (double off in new[] { 0.0, 1e-3, 5e-3, F86aGridHalfStep })
+        double first = 2e-5, ratio = Math.Pow(offset / first, 1.0 / (steps - 1));
+        Complex a = center, b = center;
+        Complex[] w = Array.Empty<Complex>();
+        int i = 0, j = 0;
+        for (int k = 0; k < steps; k++)
         {
-            double g = PairAt(n, s.QStar + off, s.LambdaA).Gap;
-            _out.WriteLine($"        |q-q*|={off:F4}   gap={g:E2}" +
-                           (Math.Abs(off - F86aGridHalfStep) < 1e-9 ? "   <- F86a grid half-step" : ""));
-            if (Math.Abs(off - F86aGridHalfStep) < 1e-9) gapAtGrid = g;
+            w = Block(n, qStar + first * Math.Pow(ratio, k)).Evd().EigenValues.ToArray();
+            Complex mid = 0.5 * (a + b), half = 0.5 * (a - b) * Math.Sqrt(ratio);
+            Complex toA = mid + half, toB = mid - half;
+            i = Enumerable.Range(0, w.Length).OrderBy(m => (w[m] - toA).Magnitude).First();
+            j = Enumerable.Range(0, w.Length).Where(m => m != i).OrderBy(m => (w[m] - toB).Magnitude).First();
+            a = w[i];
+            b = w[j];
         }
-        bool defectiveHere = reading.Kind == EpCharacter.EpKind.Defective;
-        bool wideAtGrid = gapAtGrid > 30 * gap0;   // the pair is plainly split one grid-step away
-        _out.WriteLine($"      => Jordan block at the seed: {defectiveHere}; pair {gapAtGrid / Math.Max(gap0, 1e-30):F0}x " +
-                       "wider at F86a's grid offset (unresolvable as a coalescence there).");
-        return defectiveHere && wideAtGrid;
+        double Nearest(Complex z) => w.Where((_, m) => m != i && m != j).Min(x => (x - z).Magnitude);
+        return ((a - b).Magnitude, Math.Max(Nearest(a), Nearest(b)));
     }
 
-    private int ReportN(int n)
-    {
-        _out.WriteLine($"=== N={n}, raw (1,2) block, dim {n * (n * (n - 1) / 2)} ===");
-        // One clean census seed per N (the N=9 one is the SeedHolonomyWitness locus).
-        double target = n == 5 ? 1.077615 : 0.849011;
-        var s = RealDefectiveSeeds.ForN(n).OrderBy(x => Math.Abs(x.QStar - target)).First();
-        int shown = ReportSeed(n, s) ? 1 : 0;
-        _out.WriteLine("");
-        return shown;
-    }
-
-    [Fact]
+    [Theory]
     [Trait("Category", "F86A_MASKING")]
-    public void N5_And_N9_TheWindowThatHidTheSeedFromF86a()
+    [InlineData(5, 1.077615, 0.426, 0.279)]
+    [InlineData(9, 0.849011, 0.499, 0.105)]
+    public void HalfAGridStepFromTheSeed_ThePairIsPartedAndAnotherLevelLiesNearer(int n, double target, double gap, double other)
     {
-        int five = ReportN(5);
-        int nine = ReportN(9);
+        var seed = RealDefectiveSeeds.ForN(n).OrderBy(x => Math.Abs(x.QStar - target)).First();
+        var m = Block(n, seed.QStar);
+        var near = m.Evd().EigenValues.OrderBy(z => (z - new Complex(seed.LambdaA, 0)).Magnitude).Take(3).ToArray();
+        Complex center = 0.5 * (near[0] + near[1]);
+        double gap0 = (near[0] - near[1]).Magnitude;
+        double radius = Math.Min(0.45 * (near[2] - center).Magnitude, Math.Max(5.0 * gap0, 0.02));
+        var reading = EpCharacter.Characterize(m, center, radius, quadPoints: 200);
+        _out.WriteLine($"N={n}, seed q* = {seed.QStar:F6}, level {center.Real:F4}: {reading.Kind} " +
+                       $"(alg={reading.Algebraic}, geo={reading.Geometric})");
+        Assert.Equal(EpCharacter.EpKind.Defective, reading.Kind);
 
-        _out.WriteLine("Detection window ~1e-3 vs F86a grid step ~0.029 (a ~20-30x mismatch): a sit-and-characterize");
-        _out.WriteLine("scan on that grid cannot land on the cusp, so F86a read 'no real defective EP'. F89's");
-        _out.WriteLine("count-change detector is grid-robust (an integer real-root jump across q*), flags the");
-        _out.WriteLine("transition at ΔQ=0.01 and bisects onto q*. Same block, same axis, a better instrument.");
-
-        Assert.True(five > 0, "N=5: the seed must be a Jordan block AND plainly split one grid-step away.");
-        Assert.True(nine > 0, "N=9: the seed must be a Jordan block AND plainly split one grid-step away.");
+        var (atQuarter, _) = Follow(n, seed.QStar, center, HalfStep / 4);
+        var (atHalfStep, otherLevel) = Follow(n, seed.QStar, center, HalfStep);
+        _out.WriteLine($"  half a grid step away ({HalfStep:F4} in q): the pair {atHalfStep:F3} apart, another level {otherLevel:F3} away; " +
+                       $"at a quarter of that the pair {atQuarter:F3} apart");
+        Assert.Equal(gap, atHalfStep, 3);
+        Assert.Equal(other, otherLevel, 3);
+        Assert.InRange(atHalfStep / atQuarter, 1.9, 2.1);   // a square root: four times the distance, twice the gap
     }
 }

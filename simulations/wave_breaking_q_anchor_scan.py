@@ -12,7 +12,7 @@ This script re-runs the chain N-scan at four Q-anchor settings to see
 whether the (3/8)^⌈N/2⌉ trivial Im=0 fraction holds across regimes:
 
   Q=1    (J=γ₀=0.05):    Balance anchor (Hamilton-rate = dissipation-rate)
-  Q=1.5  (J=0.075):       F86 Q_peak (EP resonance maximum)
+  Q=1.5  (J=0.075):       F86 Q_peak (peak of K_b, Interior bonds at c=2)
   Q=2    (J=0.10):        Q_EP at g_eff=1 (F86 Tier1Derived)
   Q=20   (J=1.0):         original wave_breaking default (deep-quantum)
 

@@ -23,26 +23,26 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// flips to true.</para>
 ///
 /// <para>See <see cref="BuildPendingDerivationNote"/> for the active surviving
-/// derivation path (F89 AT-locked F_a/F_b via the F90 bridge identity, per
+/// derivation path (the intra-channel dispersion above the 2×2 model's floor, per
 /// <see cref="F86HwhmClosedFormClaim"/> and PROOF_F90_F86C2_BRIDGE.md). The 2026-05-06
 /// (a''-e'') letter-direction taxonomy is preserved as historical context in this docstring
 /// but was superseded 2026-05-11: (a''), (c''), (e'') retired (see
 /// <see cref="C2DirectionAFalsificationProbe"/> and
 /// <see cref="C2DirectionCFalsificationProbe"/>), (b'') survived and was numerically
 /// closed via F90. Empirical pipeline uses the full-block <see cref="ResonanceScan"/>
-/// (the 4-mode <see cref="C2KShape"/> is bond-class-blind for HWHM ratio per F86KB's
+/// (the 4-mode <see cref="C2KShape"/> orders the two classes the other way round, see F86KB's
 /// "4-mode minimal effective insufficient" note). Anchor:
 /// <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1 (c=2), Stage D2.</para>
 /// </summary>
 public sealed class C2HwhmRatio : Claim
 {
-    /// <summary>Tier 1 derived universal constant from the 2026-05-06 doubled-PTF Ansatz at c=2:
-    /// the post-EP location of the K-resonance peak in dimensionless x = Q/Q_EP coordinates.
-    /// Universal across g_eff and probe-mixing-angle. The empirical absolute Q_peak per bond
-    /// class (Interior ≈ 1.5–1.8, Endpoint ≈ 2.5) is x_peak·Q_EP with bond-class-dependent
-    /// Q_EP, where Q_EP = 2/g_eff per F86 Statement 1. It is the peak of the fixed-τ = 1 slice
-    /// (τ = t/t_peak); the bare envelope peaks at <see cref="C2BareDoubledPtfClosedForm.EnvelopeXPeak"/>
-    /// = 1.7141. Formulas that predict Q_peak as x_peak·Q_EP are defined on this fixed-τ value.
+    /// <summary>Tier 1 derived constant of the bare doubled-PTF model at c=2: where the model's
+    /// response peaks, past its exceptional point, in x = Q/Q_EP; the same for every g_eff and every
+    /// probe-mixing angle. It is the peak of the fixed-τ = 1 slice (τ = t/t_peak); the bare envelope
+    /// peaks at <see cref="C2BareDoubledPtfClosedForm.EnvelopeXPeak"/> = 1.7141. The full block does
+    /// not peak there: a block has one Q_EP = 2/σ_0 (0.70 to 0.72 at N = 5..8), and its two bond
+    /// classes peak at 2.05 to 2.29 (Interior) and 3.48 to 3.62 (Endpoint) times it. The per-bond
+    /// g_eff := 2·x_peak/Q_peak is defined on this value.
     ///
     /// <para>This is a Tier1Derived sub-result inside the class-level Tier1Candidate verdict,
     /// same pattern as <c>C2BondCoupling</c>'s D_eff (structurally Tier1Derived inside a
@@ -89,17 +89,9 @@ public sealed class C2HwhmRatio : Claim
     public bool IsAnalyticallyDerived { get; }
 
     /// <summary>Non-null iff <see cref="Tier"/> is <see cref="Tier.Tier1Candidate"/> or
-    /// <see cref="Tier.Tier2Verified"/>: a concrete summary of the algebraic ansätze tried,
-    /// the leading-order 2-level value, and the directional-structure gap that remains
-    /// to close. Visible in the inspection tree so the next session can pick up.</summary>
+    /// <see cref="Tier.Tier2Verified"/>: what is derived, what is a fit, and which step is
+    /// open.</summary>
     public string? PendingDerivationNote { get; }
-
-    /// <summary>Analytical reference value for HWHM_left/Q_peak from the leading-order
-    /// 2-level EP-rotation propagator |E_00(Q, t_peak)|. See
-    /// <see cref="ComputeTwoLevelHwhmRatio"/> for caveats: this is a propagator-magnitude
-    /// model, not the full <c>K_b = 2·Re⟨ρ|S|∂ρ⟩</c> observable, so the value is a sanity
-    /// check on the 2-level decay timescale, not a derivation of the K-resonance HWHM.</summary>
-    public double TwoLevelEpDecaySanity { get; }
 
     private readonly IReadOnlyList<HwhmRatioWitness> _witnesses;
     private readonly IReadOnlyDictionary<BondClass, double> _classAveragedRatios;
@@ -132,9 +124,7 @@ public sealed class C2HwhmRatio : Claim
         var (witnesses, classRatios) = ComputeWitnessesAndClassRatios(block, grid);
         if (throwOnGridEdgeSnap)
             ValidateNoGridEdgeSnaps(witnesses, grid);
-        double twoLevelSanity = ComputeTwoLevelHwhmRatio();
-        var resolved = Resolve(block, witnesses, classRatios, twoLevelSanity);
-        return new C2HwhmRatio(block, witnesses, classRatios, twoLevelSanity, resolved);
+        return new C2HwhmRatio(block, witnesses, classRatios, Resolve(block, classRatios));
     }
 
     /// <summary>Throws <see cref="GridEdgeEscapeException"/> if any bond's Q_peak lands within
@@ -165,7 +155,6 @@ public sealed class C2HwhmRatio : Claim
         CoherenceBlock block,
         IReadOnlyList<HwhmRatioWitness> witnesses,
         IReadOnlyDictionary<BondClass, double> classRatios,
-        double twoLevelSanity,
         Resolution resolved)
         : base("c=2 HWHM_left/Q_peak ratio per bond class",
                resolved.Tier,
@@ -175,7 +164,6 @@ public sealed class C2HwhmRatio : Claim
         _kShape = new Lazy<C2KShape>(() => C2KShape.Build(block));
         _witnesses = witnesses;
         _classAveragedRatios = classRatios;
-        TwoLevelEpDecaySanity = twoLevelSanity;
         IsAnalyticallyDerived = resolved.IsAnalyticallyDerived;
         PendingDerivationNote = resolved.PendingDerivationNote;
     }
@@ -190,59 +178,28 @@ public sealed class C2HwhmRatio : Claim
 
     private static Resolution Resolve(
         CoherenceBlock block,
-        IReadOnlyList<HwhmRatioWitness> witnesses,
-        IReadOnlyDictionary<BondClass, double> classRatios,
-        double twoLevelSanity)
+        IReadOnlyDictionary<BondClass, double> classRatios)
     {
-        // === Tier1Derived attempt ===
-        // No closed form derives this session. The K_b observable is
-        //   K_b(Q, t) = 2·Re⟨ρ(t) | S_kernel | ∂ρ/∂J_b⟩
-        // and ∂ρ/∂J_b uses the Duhamel kernel I_jk = (e^(λ_c·t) - e^(λ_r·t))/(λ_c - λ_r).
-        // At the EP, two eigenvalues of L_eff(Q) coalesce; I_jk → t·e^(λ·t), enhancing the
-        // K-amplitude — this is what drives the resonance peak. The HWHM in Q is then
-        // determined by how fast |I_jk| decays as Q moves away from Q_EP. A clean closed
-        // form would require either (a) the c=2 4×4 char poly factorisation we know does
-        // not exist (C2EffectiveSpectrum's PendingDerivationNote: char poly is genuine
-        // quartic in (λ, Q) with cubic c_3 in Q), or (b) a perturbative expansion in the
-        // cross-block coupling — the documented next direction.
+        // Tier1Derived would need a closed form for the class constants, and none is held. The observable is
+        //   K_b(Q, t) = 2·Re⟨ρ(t) | S_kernel | ∂ρ/∂J_b⟩,
+        // with ∂ρ/∂J_b over the Duhamel kernel I_jk = (e^(λ_c·t) - e^(λ_r·t))/(λ_c - λ_r). The four-mode
+        // model offers none either: its 4×4 characteristic polynomial does not factor on the
+        // reflection-even pair (C2EffectiveSpectrum's PendingDerivationNote), and it puts the two classes
+        // in the other order.
         //
-        // === Tier1Candidate ===
-        // The directional Endpoint > Interior split derives empirically (the cleanest
-        // observable formulation of the c=2 bond-class signature), and the empirical
-        // envelope is significantly tightened: 8 anchor cases match an independent Python
-        // envelope route to 1e-10, and the per-bond F71-orbit
-        // substructure is exposed via the witness collection. This is Tier1Candidate
-        // per the task definition: "directional structure derived; closed-form constant
-        // not yet pinned".
-        //
-        // === Tier2Verified fallback ===
-        // If the directional split fails (e.g. because of degenerate ordering or
-        // numerical noise at small N), drop to Tier2Verified — 8 witnesses pinned + sharp
-        // OpenQuestion. In practice on c=2 N=5..8 the split is empirically robust.
-        bool directionalSplitDerived = TryDeriveDirectionalSplit(classRatios);
-        if (directionalSplitDerived)
-        {
-            return new Resolution(
-                Tier: Tier.Tier1Candidate,
-                IsAnalyticallyDerived: false,
-                PendingDerivationNote: BuildPendingDerivationNote(block, classRatios, twoLevelSanity));
-        }
-
-        // === Tier2Verified fallback ===
-        return new Resolution(
-            Tier: Tier.Tier2Verified,
-            IsAnalyticallyDerived: false,
-            PendingDerivationNote: BuildPendingDerivationNote(block, classRatios, twoLevelSanity));
+        // Tier1Candidate: Endpoint > Interior is read at every N = 5..8, and the eight class values match an
+        // independent Python envelope route to 1e-10. Where that order is not found, Tier2Verified.
+        var note = BuildPendingDerivationNote(block, classRatios);
+        return TryDeriveDirectionalSplit(classRatios)
+            ? new Resolution(Tier.Tier1Candidate, IsAnalyticallyDerived: false, note)
+            : new Resolution(Tier.Tier2Verified, IsAnalyticallyDerived: false, note);
     }
 
     /// <summary>Empirical-pinned directional structure: at the class-mean level (the
     /// canonical Python pipeline contract), Endpoint &gt; Interior is the c=2 bond-class
     /// signature in HWHM_left/Q_peak (Endpoint 0.7766 to 0.7815, Interior 0.7523 to 0.7602).
-    /// Across N=5..8 the gap is 0.021 to 0.025, with the cross-block Frobenius split
-    /// (B2: ‖V_endpoint cross‖_F &lt; ‖V_interior cross‖_F at c=2; e.g. N=5 endpoint=0.1237,
-    /// interior=0.1934) entering as the directional seed via first-order perturbation. The
-    /// algebra connecting the cross-block Frobenius to the HWHM ratio is what's missing —
-    /// when that lands, the closed form follows.</summary>
+    /// Across N=5..8 the gap is 0.021 to 0.025. The four-mode model has the opposite order (Endpoint
+    /// 0.655 below Interior 0.743 at N=6), so a derivation has to start from the full block.</summary>
     private static bool TryDeriveDirectionalSplit(IReadOnlyDictionary<BondClass, double> classRatios)
     {
         if (!classRatios.TryGetValue(BondClass.Endpoint, out double endpointRatio)) return false;
@@ -380,109 +337,9 @@ public sealed class C2HwhmRatio : Claim
         return (info.QPeak, info.KMax, hwhmLeft);
     }
 
-    /// <summary>2-level EP-rotation propagator-magnitude profile HWHM_left/Q_peak. This is
-    /// a sanity check on the EP-decay timescale, NOT a derivation of the full K-resonance
-    /// HWHM ratio. The full K_b observable is
-    /// <c>K_b = 2·Re⟨ρ(t) | S_kernel | ∂ρ/∂J_b⟩</c>, which is bilinear in ρ and the
-    /// Duhamel-kernel-derived ∂ρ/∂J_b — the propagator magnitude alone misses the full
-    /// resonance structure. The reference value computed here is bond-class-blind by
-    /// construction (no V_b cross-block enters at this 2-level order).
-    ///
-    /// <para>The 2-level Liouvillian (F86 Statement 1):
-    /// <code>
-    ///   L_2 = [[−2γ₀, +iJ·g_eff], [+iJ·g_eff, −6γ₀]]
-    /// </code>
-    /// has eigenvalues λ_±(Q) = −4γ₀ ± √(4γ₀² − J²·g_eff²) with J = Q·γ₀; the slow-mode
-    /// decay rate at the EP (Q = Q_EP = 2/g_eff) coalesces. We compute |E_00(Q, t_peak)|
-    /// (the (0, 0) entry of exp(L_2·t_peak)) over the same fine Q-grid and run the same
-    /// peak-finder as for the full-block witness pipeline, so the reference value is
-    /// directly comparable as a magnitude check.</para>
-    /// </summary>
-    private static double ComputeTwoLevelHwhmRatio()
-    {
-        // Reference parameters: γ₀ = 0.05 (anchor convention), g_eff = 2 makes Q_EP = 1.
-        // The dimensionless ratio HWHM_left/Q_peak is g_eff-invariant by Q-rescaling.
-        double gamma0 = 0.05;
-        double gEff = 2.0;
-        double tPeak = 1.0 / (4.0 * gamma0);
-
-        var qGrid = ResonanceScan.DefaultQGrid();
-        var kCurve = new double[qGrid.Length];
-        for (int i = 0; i < qGrid.Length; i++)
-            kCurve[i] = TwoLevelKAmplitude(qGrid[i], gamma0, gEff, tPeak);
-
-        var (qPeak, _, hwhmLeft) = FindPeakAndHwhmLeft(qGrid, kCurve);
-        // Defensive: at the lower edge of the Q grid the 2-level propagator may fail to
-        // produce a clean peak. Return NaN sentinel rather than a misleading "zero" — this
-        // is a sanity-check value, not a load-bearing one.
-        if (qPeak <= 0 || double.IsNaN(hwhmLeft) || double.IsNaN(qPeak))
-            return double.NaN;
-        return hwhmLeft / qPeak;
-    }
-
-    /// <summary>2-level EP K-amplitude proxy at fixed t_peak. The 2×2 effective Liouvillian
-    /// (Statement 1) has the form L_2 = [[−2γ₀, +iJ·g_eff], [+iJ·g_eff, −6γ₀]] with
-    /// J = Q·γ₀. The probe-to-probe propagator element ⟨probe | exp(L_2·t) | probe⟩ — which
-    /// is what the K_b observable's leading contribution amounts to — has |K| profile in Q
-    /// that we compute here as the magnitude of the (0, 0) entry of exp(L_2·t_peak), using
-    /// the closed-form 2×2 matrix exponential.</summary>
-    private static double TwoLevelKAmplitude(double Q, double gamma0, double gEff, double t)
-    {
-        double j = Q * gamma0;
-        double a = -2.0 * gamma0;       // L_2[0, 0]
-        double d = -6.0 * gamma0;       // L_2[1, 1]
-        double off = j * gEff;          // L_2[0, 1] = +i·off, L_2[1, 0] = +i·off
-        double trace = a + d;           // = −8γ₀
-        double det = a * d + off * off; // = 12γ₀² + (J·g_eff)²
-
-        // Eigenvalues: λ_± = trace/2 ± √((trace/2)² − det)
-        double centre = trace / 2.0;
-        double discriminant = centre * centre - det;
-        // For our numerical purposes we evaluate exp(L_2·t) via its eigenstructure. Since
-        // the matrix has same-sign-imaginary off-diagonal couplings, eigenvalues can be
-        // real (pre-EP, discriminant > 0) or complex (post-EP). We compute |K| as
-        // |⟨probe | exp(L_2·t) | probe⟩| = |E_00(t)| where E = exp(L_2·t), with probe = (1, 0).
-
-        // E = exp(L_2·t) = exp(centre·t) · exp((L_2 − centre·I)·t).
-        // (L_2 − centre·I)² = (centre² − det)·I + 2·(L_2 − centre·I)·... actually for any
-        // 2×2 matrix M with trace 0 (which L_2 − centre·I is), M² = −det(M)·I where
-        // det(M) = det − centre² = −discriminant. So:
-        //   exp((L_2 − centre·I)·t) = cosh(√discriminant · t) · I
-        //                            + (sinh(√discriminant · t) / √discriminant) · (L_2 − centre·I)
-        // valid for both signs of discriminant (cosh, sinh of imaginary argument give cos, sin/i
-        // i.e. matrix returns to real-valued via cancellation).
-
-        // Implement that with branch on discriminant sign.
-        double exp00;
-        if (Math.Abs(discriminant) < 1e-14)
-        {
-            // EP: discriminant = 0, exp = (I + (L_2 − centre·I)·t) · exp(centre·t).
-            // Real part of E_00 = (1 + (a − centre)·t) · exp(centre·t).
-            exp00 = (1.0 + (a - centre) * t) * Math.Exp(centre * t);
-        }
-        else if (discriminant > 0)
-        {
-            // Pre-EP: real eigenvalues ±√discriminant around centre.
-            double s = Math.Sqrt(discriminant);
-            // E_00 = (cosh(s·t) + (a − centre)·sinh(s·t)/s) · exp(centre·t).
-            // Note: off = J·g_eff is real, so iJ·g_eff is the off-diagonal of the matrix.
-            // (L_2 − centre·I)[0, 0] = a − centre, all real so this branch is real.
-            exp00 = (Math.Cosh(s * t) + (a - centre) * Math.Sinh(s * t) / s) * Math.Exp(centre * t);
-        }
-        else
-        {
-            // Post-EP: imaginary eigenvalues, oscillatory.
-            double s = Math.Sqrt(-discriminant);
-            exp00 = (Math.Cos(s * t) + (a - centre) * Math.Sin(s * t) / s) * Math.Exp(centre * t);
-        }
-
-        return Math.Abs(exp00);
-    }
-
     private static string BuildPendingDerivationNote(
         CoherenceBlock block,
-        IReadOnlyDictionary<BondClass, double> classRatios,
-        double twoLevelSanity)
+        IReadOnlyDictionary<BondClass, double> classRatios)
     {
         int N = block.N;
         double endpointMean = classRatios.TryGetValue(BondClass.Endpoint, out double e) ? e : double.NaN;
@@ -490,16 +347,16 @@ public sealed class C2HwhmRatio : Claim
         double directionalGap = endpointMean - interiorMean;
 
         return $"Per-bond HWHM_left/Q_peak prediction lives in `F86HwhmClosedFormClaim` " +
-               $"(Tier 1 candidate: bare floor derived via `C2BareDoubledPtfClosedForm`, 0.7265 on the envelope, 0.671535 on the fixed-τ slice; " +
-               $"per-sub-class (alpha, beta) fitted via polyfit on N=5..8 anchors). " +
-               $"Open analytical step: derive (alpha, beta) from the rank-1-bridge + intra-dispersion " +
-               $"structure (F89 AT-locked F_a/F_b floor + intra-channel dispersion lift; the inter-coupling " +
+               $"(Tier 2 empirical: bare floor derived via `C2BareDoubledPtfClosedForm`, 0.7265 on the envelope, 0.671535 on the fixed-τ slice; " +
+               $"per-sub-class (alpha, beta) a line through the N=5..8 anchors, which four-point sub-classes miss). " +
+               $"Open analytical step: derive the lift from the rank-1-bridge + intra-dispersion " +
+               $"structure (the 2×2 model's floor + the intra-channel dispersion lift; the inter-coupling " +
                $"octic-residual lift suspicion is refuted, two-dial scout 2026-06-11) per " +
                $"`docs/proofs/PROOF_F90_F86C2_BRIDGE.md`.\n" +
                $"\n" +
                $"N={N}, NumBonds={block.NumBonds}; {ResonanceScan.DefaultQGrid().Length}-point Q-grid at γ₀=0.05. " +
                $"Endpoint={endpointMean:F4}, Interior={interiorMean:F4}, gap={directionalGap:F4} " +
-               $"(0.021 to 0.025 at N = 5..8). 2-level EP-decay sanity={twoLevelSanity:F4}.";
+               $"(0.021 to 0.025 at N = 5..8).";
     }
 
     public override string DisplayName =>
@@ -516,8 +373,7 @@ public sealed class C2HwhmRatio : Claim
             catch { endpointPart = "Endpoint=n/a"; }
             try { interiorPart = $"Interior={HwhmLeftOverQPeakMean(BondClass.Interior):F4}"; }
             catch { interiorPart = "Interior=n/a"; }
-            return $"HWHM_left/Q_peak class means: {endpointPart}, {interiorPart}; " +
-                   $"2-level EP decay sanity = {TwoLevelEpDecaySanity:F4} ({Tier.Label()})";
+            return $"HWHM_left/Q_peak class means: {endpointPart}, {interiorPart} ({Tier.Label()})";
         }
     }
 
@@ -534,7 +390,6 @@ public sealed class C2HwhmRatio : Claim
                     : Tier == Tier.Tier1Candidate
                         ? "false (Tier1Candidate; directional split derived empirically, closed form open)"
                         : "false (Tier2Verified; 8 witnesses pinned, no algebra)");
-            yield return InspectableNode.RealScalar("2-level EP decay sanity", TwoLevelEpDecaySanity, "F4");
             yield return KShape;
             yield return InspectableNode.Group("witnesses (per bond)",
                 _witnesses.Cast<IInspectable>().ToArray());

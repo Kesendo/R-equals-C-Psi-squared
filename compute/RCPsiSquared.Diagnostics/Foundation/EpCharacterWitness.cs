@@ -14,27 +14,24 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// phase-rigidity reading in <see cref="CoherenceHorizonWitness"/>. It runs the three artifact-free
 /// measures of <see cref="EpCharacter"/> (Riesz spectral-projector norm, departure-from-normality of
 /// the orthonormal compression, geometric-vs-algebraic multiplicity) and certifies that the coherence
-/// horizon Q*(N) is a GENUINE defective square-root exceptional point — not the eig-rigidity family
-/// that misfired in the F86a retraction.
+/// horizon Q*(N) is a GENUINE defective square-root exceptional point.
 ///
 /// <para><b>The two EP-faces, physically</b> (the free-fermion-kernel rule every EP-character verdict in
 /// the repo shares, stated HERE so the seam stops tripping a returning reader). Both faces are what the
 /// ONE kernel does (single-particle modes ε_k = 2J·cos(πk/(N+1)) on the absorption diagonal −2γ·n_diff):
 /// <b>DEFECTIVE</b> = a single-particle ε-pair driven TOGETHER by γ (a Jordan block; the eigenvalues meet
-/// as √(Q−Q*); sits at a rung midpoint) — e.g. the coherence horizon (1,1) at Re=−2γ, the octic's off-axis
+/// as √(Q−Q*)) — e.g. the coherence horizon of the (1,1) block, the octic's off-axis
 /// branch points. <b>DIABOLIC</b> = two ε-pairs sharing a frequency-difference ε_a−ε_b = ε_c−ε_d
-/// (semisimple; a number-coincidence of the cosine spectrum; present already at γ=0) — e.g. the octic's
-/// q≈0.659 (<c>F89Path3OcticEpClaim</c>), the (1,1) block's −4γ point. The gate's two toys instantiate
-/// exactly these. Convention seam: q_octic = Q_carrier/2 (see <c>docs/GLOSSARY.md</c> "The coupling ratio
+/// (semisimple; a number-coincidence of the cosine spectrum). The light may leave such a pair together at
+/// every q, as at the (1,1) block's −4γ point, or part it and let it meet again at one q, as at the octic's
+/// q≈0.659 (<c>F89Path3OcticEpClaim</c>). The gate's two toys instantiate the two faces. Convention seam: q_octic = Q_carrier/2 (see <c>docs/GLOSSARY.md</c> "The coupling ratio
 /// q and Q"). Verdicts on this seam: <c>CoherenceHorizonClaim</c>, <c>F89Path3OcticEpClaim</c>,
 /// <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c>, <c>F86/LocalGlobalEpLink</c>.</para>
 ///
-/// <para><b>Why this exists.</b> The only EP-character instrument in C# was
-/// <see cref="PhaseRigidity"/>, which reads r = 1/√K off a single <c>Evd(L)</c> — a raw eigenvector
-/// pairing. That family read r → 0 / K huge on a merely near-degenerate, NON-defective spectrum in the
-/// F86a retraction. So the coherence-horizon EP verdict rested on the suspect instrument. This witness
-/// re-establishes it from measures that never read an <c>eig</c> eigenvector: the resolvent contour
-/// integral, the Frobenius departure of an orthonormal compression, and the SVD nullity.</para>
+/// <para><b>Why this exists.</b> <see cref="PhaseRigidity"/> reads r = 1/√K off a single <c>Evd(L)</c>. K is
+/// large beside an exceptional point as well as at it, so r alone cannot certify one. This witness reads the
+/// coherence horizon without an <c>eig</c> eigenvector: the resolvent contour integral gives the pair's plane, and the
+/// split of its two eigenvalues and the Frobenius departure of the compression onto it decide.</para>
 ///
 /// <para><b>Gate-first.</b> Before any horizon number is trusted, <see cref="GatePassed"/> validates the
 /// three measures on KNOWN answers: a defective toy Jordan 2×2 (<c>[[-2γ, iJ],[iJ, -6γ]]</c> at J=2γ,
@@ -47,10 +44,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// validated bit-for-bit against the full 4^N spectrum in
 /// <c>simulations/coherence_horizon_se_block.py</c> — the slowest oscillating conjugate pair is found
 /// just above Q*(N), the contour is drawn around exactly that pair, and <see cref="EpCharacter"/> reads
-/// DEFECTIVE at every N=2..5: departure-from-normality ≈ 4 (exactly 4 at N=2,3, where the pair is a
-/// clean 2×2 root of λ²+4γλ+cJ², drifting to ≈3.75 at N=5), geometric multiplicity 1 &lt; algebraic
-/// multiplicity 2, the two compression eigenvectors merging (|cos| → 1). This is the artifact-free
-/// confirmation of the √-EP, in the typed layer.</para>
+/// DEFECTIVE at every N=2..5. One reading beside the point does not settle it (a split pair has no multiplicity to
+/// read, and |cos| is a function of split and departure); the limit does: as Q → Q* the split closes as √(Q−Q*)
+/// while the departure-from-normality stays, 4 at N=2,3, where the pair is a clean 2×2 root of λ²+4γλ+cJ²,
+/// ≈3.89 at N=4 and ≈3.76 at N=5. At Q* two equal eigenvalues share one eigenvector: the √-EP, in the typed
+/// layer.</para>
 ///
 /// <para>Port of <c>simulations/review_coherence_horizon_ep.py</c> (the algorithm) +
 /// <c>simulations/spectral/review_f86a_diabolic_vs_defective.py</c> (the Riesz machinery). Typed neighbour:
@@ -259,11 +257,12 @@ public sealed class EpCharacterWitness : IInspectable
             string verdicts = string.Join(", ", Enumerable.Range(MinN, MaxN - MinN + 1)
                 .Select(n => $"N={n}:{(CharacterizeAtQ(n, Qstar(n) * ProbeDetuning)?.Kind.ToString() ?? "n/a")}"));
             return "the artifact-free EP character of the coherence horizon Q*(N), recomputed live without an " +
-                   "eig eigenvector pairing (the F86a-misfire-prone family). Three measures: Riesz spectral-" +
+                   "eig eigenvector pairing (which is small beside an exceptional point too). Three measures: Riesz spectral-" +
                    "projector ‖P‖, departure-from-normality of the orthonormal compression, geometric-vs-" +
                    "algebraic multiplicity (the SVD nullity). GATE PASSED (toy Jordan → DEFECTIVE, diag → " +
                    $"DIABOLIC). The single-excitation {{0,2}} freezing pair at Q*·{ProbeDetuning.ToString("0.###", Inv)} " +
-                   $"reads: {verdicts} — a genuine defective √-EP (dep≈4, geo 1 < alg 2, eigenvectors merge). " +
+                   $"reads: {verdicts}. As Q → Q* the pair's split closes while its departure stays near 4 (the limit " +
+                   "node): a genuine defective √-EP. " +
                    "The non-eig confirmation of CoherenceHorizonClaim's EP-ness. Sibling reading (eig phase " +
                    "rigidity): inspect --root horizon.";
         }
@@ -313,7 +312,8 @@ public sealed class EpCharacterWitness : IInspectable
     }
 
     /// <summary>The horizon verdict: per N=2..5, the freezing {0,2} pair at Q*·1.002 read by the three
-    /// artifact-free measures. DEFECTIVE at every N — the non-eig confirmation of the √-EP.</summary>
+    /// artifact-free measures, DEFECTIVE at every N. That the point itself is a Jordan block is <see cref="TheLimit"/>'s
+    /// reading.</summary>
     private InspectableNode TheHorizonVerdict()
     {
         var rows = new List<IInspectable>();
@@ -334,65 +334,63 @@ public sealed class EpCharacterWitness : IInspectable
             rows.Add(new InspectableNode($"N={n}: {reading.Kind}",
                 summary: $"Q*={qstar.ToString("0.#####", Inv)}, probe Q={qProbe.ToString("0.#####", Inv)} (=1.002 Q*): " +
                          $"‖P‖={reading.ProjectorNorm.ToString("0.###", Inv)}, " +
-                         $"departure-from-normality={reading.Departure.ToString("0.###", Inv)} " +
-                         $"(≈4 at N=2,3 → ≈3.75 at N=5; BOUNDED away from 0 as the split → 0 ⟹ Jordan), " +
-                         $"geo={reading.Geometric} < alg={reading.Algebraic}, " +
-                         $"eigenvector |cos|={reading.EigenvectorMergeCos.ToString("0.####", Inv)} (→1), " +
-                         $"compression eigenvalues [{eigStr}]."));
+                         $"departure-from-normality={reading.Departure.ToString("0.###", Inv)}, " +
+                         $"alg={reading.Algebraic}, compression eigenvalues [{eigStr}], still split, so geo=" +
+                         $"{reading.Geometric} is the lower bound and no reading."));
         }
         return new InspectableNode("the horizon verdict (artifact-free, N=2..5)",
             summary: $"the freezing {{0,2}}-coherence pair at Q*(N)·{ProbeDetuning.ToString("0.###", Inv)} reads " +
-                     $"DEFECTIVE at {nDefective}/{MaxN - MinN + 1} of N=2..5 (a genuine 2nd-order √-EP). Departure-" +
-                     "from-normality ≈ 4 (exactly 4 at N=2,3 where the pair is the clean 2×2 root of λ²+4γλ+cJ²; " +
-                     "drifting to ≈3.75 at N=5 as the pair is collectively dressed), geometric mult 1 < algebraic " +
-                     "mult 2 (a Jordan block), the two compression eigenvectors merging (|cos| → 1). This is the " +
-                     "non-eig confirmation of CoherenceHorizonClaim's EP-ness — the eig phase rigidity (inspect " +
-                     "--root horizon) corroborates but is not load-bearing (it is the F86a-misfire-prone family).",
+                     $"DEFECTIVE at {nDefective}/{MaxN - MinN + 1} of N=2..5. Departure-from-normality 4 at N=2,3, " +
+                     "where the pair is the clean 2×2 root of λ²+4γλ+cJ², ≈3.89 and ≈3.76 at N=4 and 5, where it is " +
+                     "collectively dressed. Beside the point this says that the pair is not normal; that the point " +
+                     "itself is a Jordan block, a 2nd-order √-EP, is the limit node's reading. The eig phase rigidity " +
+                     "(inspect --root horizon) corroborates but does not certify (r is small beside an exceptional " +
+                     "point too).",
             children: rows);
     }
 
-    /// <summary>The limit Q → Q*: the defective signature is the split → 0 while dep(A) stays BOUNDED away
-    /// from 0 and the eigenvectors merge (|cos| → 1). A diabolic point would have dep → 0 with the split.</summary>
+    /// <summary>The detunings at which <see cref="TheLimit"/> reads the pair.</summary>
+    private static readonly double[] LimitDetunings = { 1.01, 1.002, 1.0002 };
+
+    /// <summary>The distance between the two eigenvalues of a pair's compression.</summary>
+    public static double PairSplit(EpCharacter.Reading pair) =>
+        (pair.CompressionEigenvalues[0] - pair.CompressionEigenvalues[1]).Magnitude;
+
+    /// <summary>The limit Q → Q*, which is what shows the horizon to be a Jordan point. The pair's split closes as
+    /// √(Q−Q*): split²/(Q−Q*) runs into a finite value (32, 22.6, 17.0, 13.4 at N = 2..5, γ = 1), where a semisimple
+    /// pair, whose levels part at most linearly in Q, would send it to 0. And the departure from normality of the
+    /// compression stays, where a semisimple pair would send it to 0 with the split.</summary>
     private InspectableNode TheLimit()
     {
-        int n = 4;   // the first transcendental N (the clean 2×2 ends at N=3); the dressing shows here
-        double qstar = Qstar(n);
         var rows = new List<IInspectable>();
-        double depFloor = double.PositiveInfinity, splitMin = double.PositiveInfinity;
-        foreach (double fac in new[] { 1.02, 1.01, 1.005, 1.002 })
+        foreach (int n in Enumerable.Range(MinN, MaxN - MinN + 1))
         {
-            double q = qstar * fac;
-            var l = Lse(n, j: q, g: 1.0);
-            var c = SlowCoalescer(l);
-            if (c is not { } cc) continue;
-            double split = (cc.Lambda - Complex.Conjugate(cc.Lambda)).Magnitude;
-            var r = CharacterizeAtQ(n, q);
-            if (r is not { } reading) continue;
-            if (reading.Algebraic == 2)
+            double qstar = Qstar(n);
+            var reads = new List<string>();
+            foreach (double fac in LimitDetunings)
             {
-                depFloor = Math.Min(depFloor, reading.Departure);
-                splitMin = Math.Min(splitMin, split);
+                double q = qstar * fac;
+                if (CharacterizeAtQ(n, q) is not { Algebraic: 2 } pair) continue;
+                double split = PairSplit(pair);
+                reads.Add($"at {fac.ToString("0.####", Inv)} Q* split={split.ToString("0.####", Inv)}, " +
+                          $"split²/(Q−Q*)={(split * split / (q - qstar)).ToString("0.00", Inv)}, " +
+                          $"departure={pair.Departure.ToString("0.####", Inv)}");
             }
-            rows.Add(new InspectableNode($"Q={q.ToString("0.#####", Inv)} (={fac.ToString("0.###", Inv)} Q*)",
-                summary: $"pair-split={split.ToString("0.####e0", Inv)}, " +
-                         $"departure-from-normality={reading.Departure.ToString("0.###", Inv)}, " +
-                         $"eigenvector |cos|={reading.EigenvectorMergeCos.ToString("0.#####", Inv)}, " +
-                         $"geo={reading.Geometric}/alg={reading.Algebraic}."));
+            rows.Add(new InspectableNode($"N={n}: the split closes, the departure stays",
+                summary: string.Join("; ", reads) + "."));
         }
-        return new InspectableNode($"the limit Q → Q* (N={n}, the defectiveness is in the limit)",
-            summary: $"as Q → Q*(4)={qstar.ToString("0.#####", Inv)} the pair-split shrinks to " +
-                     $"{splitMin.ToString("0.##e0", Inv)} while the departure-from-normality holds at a floor of " +
-                     $"{depFloor.ToString("0.###", Inv)} (BOUNDED away from 0) and the eigenvectors merge — the " +
-                     "DEFECTIVE (Jordan) signature. A diabolic point would have the departure collapse to 0 with " +
-                     "the split. (The split cannot be driven below ~√(machine-ε): a true double root splits as " +
-                     "√(eps), which is why the measures are read at a resolvable detuning, not at Q* itself.)",
+        return new InspectableNode("the limit Q → Q* (N=2..5, the defectiveness is in the limit)",
+            summary: "as Q → Q* the pair's split closes as √(Q−Q*), split²/(Q−Q*) running into a finite value, while the " +
+                     "departure from normality of its 2×2 compression stays near 4. The compression runs continuously " +
+                     "into its value at Q*, so there two equal eigenvalues share one eigenvector: a Jordan block, a " +
+                     "2nd-order EP. At a crossing of two independent modes the departure would go to 0 with the split. " +
+                     "(The pair is read beside Q* because a true double root splits as √(machine-ε) in an eigensolver.)",
             children: rows);
     }
 
-    /// <summary>The eig phase rigidity (the F86a-misfire family) on the slow oscillating pair of the SAME
-    /// SE block, read across a few Q near Q*(4). On a genuine EP eig DOES drop (this is opposite-prior to
-    /// F86a, where it dropped falsely on a non-defective near-degeneracy), but the MAGNITUDE is grid-
-    /// fragile while the artifact-free verdict (dep≈4, geo<alg) is flat. Restricting to the small-|Im|
+    /// <summary>The eig phase rigidity on the slow oscillating pair of the SAME
+    /// SE block, read across a few Q near Q*(4). It drops towards the EP, but the MAGNITUDE is grid-
+    /// fragile while the departure from normality is flat. Restricting to the small-|Im|
     /// oscillating modes (the freezing pair) avoids reading the exactly-real frozen modes whose rigidity is
     /// numerically 1 by accident.</summary>
     private InspectableNode TheEigContrast()
@@ -419,13 +417,12 @@ public sealed class EpCharacterWitness : IInspectable
         double rFloor = rMins.Count > 0 ? rMins.Min() : double.NaN;
         return new InspectableNode("the eig contrast (why the artifact-free reading is load-bearing)",
             summary: $"the eig phase rigidity on the SAME SE block's freezing pair drops toward 0 as Q → Q*(4) " +
-                     $"(min r ≈ {rFloor.ToString("0.##e0", Inv)} at the closest resolvable probe). Here eig AGREES " +
-                     "with the artifact-free DEFECTIVE verdict — because this IS a genuine EP, the OPPOSITE prior to " +
-                     "the F86a case (a near-degenerate NON-defective spectrum, where eig read r → 0 FALSELY). The " +
-                     "point: eig's r → 0 is necessary-but-not-sufficient, and right at Q* its magnitude is grid-fragile " +
-                     "(it sits on the coalescence; K swings orders of magnitude under ΔQ=1e-3). The departure-from-" +
-                     "normality + geo<alg verdict is what actually separates defective from diabolic, and it never reads " +
-                     "an eig eigenvector. So PhaseRigidity corroborates here but cannot be the proof.",
+                     $"(min r ≈ {rFloor.ToString("0.##e0", Inv)} at the closest resolvable probe), in agreement " +
+                     "with the limit above. But r is small beside an exceptional point as well as at it, " +
+                     "and can be small with none near, and right at Q* its magnitude is grid-fragile " +
+                     "(it sits on the coalescence; K swings orders of magnitude under ΔQ=1e-3). The split " +
+                     "closing while the departure from normality stays is what separates defective from diabolic. So " +
+                     "PhaseRigidity corroborates here but cannot be the proof.",
             children: rows);
     }
 

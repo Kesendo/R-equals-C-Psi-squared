@@ -383,10 +383,10 @@ shape parameter, the carrier collapse); the picture is
 ## The sixth axis: the exceptional point (2026-06-03)
 
 The interior axis watched the rotation come to rest. Its parameter-space sibling watches it be born. Sweep
-the coupling Q = J/γ₀ up through Q_EP = 2/g_eff (g_eff is the slow pair's effective
-coupling; 4/3 for the c=2 case, so Q_EP = 3/2), and the **toy two-level reduction** of the slow pair (its two
-longest-lived modes) does the cusp's mirror image: two real decay channels, drifting toward each other, collide at
-−4γ₀ and split apart vertically into a complex conjugate pair. The oscillation, the memory, is born out of
+the coupling Q = J/γ₀ up through Q_EP = 2/g_eff, and the **toy two-level reduction** (one mode decaying at 2γ₀,
+one at 6γ₀, coupled by g_eff; for the c = 2 block g_eff is the strongest coupling the hopping puts between the
+two rates, σ₀ = 2.77 to 2.84 at N = 5..8, so Q_EP = 0.70 to 0.72) does the cusp's mirror image: two real decay
+channels, drifting toward each other, collide at −4γ₀ and split apart vertically into a complex conjugate pair. The oscillation, the memory, is born out of
 the collision.
 
 Read through the clock we built, it is exactly the Rotation hand lifting off the Takt axis. Below Q_EP the
@@ -406,10 +406,10 @@ collision an exceptional point and not a mere crossing.
 
 The clean pinch lives in the toy 2×2. The full (n, n+1)-coherence block
 is non-normal but mostly keeps its eigenvalues apart; true defective seeds
-hide in it, certified at N = 5, 7, 9 and classified at N = 11, in windows
-too narrow for a coarse grid; for every odd N, F89 proves the
-nullity-surplus count, while a defective seed at every larger odd N
-stays open
+hide in it, on the real axis at N = 4, certified there at N = 5, 7, 9 and
+classified at N = 11, beside it at N = 6 and 8; for every odd N, F89
+proves the nullity-surplus count, while a defective seed at every larger
+odd N stays open
 ([the F86a EP-mechanism proof](proofs/PROOF_F86A_EP_MECHANISM.md), the
 real-axis EP section). The gain-loss system of
 [the Fragile Bridge](../hypotheses/FRAGILE_BRIDGE.md) bends its spectrum

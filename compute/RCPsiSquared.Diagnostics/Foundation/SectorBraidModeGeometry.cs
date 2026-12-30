@@ -25,11 +25,11 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///
 /// <para><b>The closed-form skeleton.</b> The AT diagonal of a pure mode-product |k⟩⟨k₁,k₂| is
 /// ⟨Ô⟩_diag(k;k₁,k₂) = I(k,k₁)+I(k,k₂), the ket-mode/bra-mode density overlap I(a,b)=Σ_l ψ_a(l)²ψ_b(l)², which
-/// is EXACTLY quantized: I = 1/(N+1) generic, 3/(2(N+1)) if a=b or a+b=N+1 (chiral partners). The EP
-/// eigenvector is a MIXTURE within a δ-degenerate multiplet (δ = ε_k − ε_{k₁} − ε_{k₂}); the dephasing is
-/// off-diagonal in the mode basis and couples equal-δ triples. So ⟨Ô⟩ = Σ_αβ c*_α c_β ⟨α|Ô|β⟩ over that small
-/// reduced eigenvector: the diagonal part is Σ|c_α|²·⟨Ô⟩_diag(α), the remainder is the off-diagonal mode
-/// mixing. This method reports both, plus the δ-multiplet support, to drive the analytic reduction.</para></summary>
+/// is EXACTLY quantized: I = 1/(N+1) generic, 3/(2(N+1)) if a=b or a+b=N+1 (chiral partners), 2/(N+1) if both
+/// (the middle mode at odd N). The EP eigenvector is a MIXTURE of triples of several δ = ε_k − ε_{k₁} − ε_{k₂};
+/// the dephasing is off-diagonal in the mode basis and couples unequal δ as well. So ⟨Ô⟩ = Σ_αβ c*_α c_β ⟨α|Ô|β⟩:
+/// the diagonal part is Σ|c_α|²·⟨Ô⟩_diag(α), the remainder is the off-diagonal mode
+/// mixing. This method reports both, plus the shares by δ, to drive the analytic reduction.</para></summary>
 public static class SectorBraidModeGeometry
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -65,7 +65,7 @@ public static class SectorBraidModeGeometry
     /// REAL q by continuity: seed at (qStart, lambdaStart), step outward to [qMin,qMax] picking the eigenvalue
     /// nearest the running value. Records ⟨Ô⟩(q) = 3/2 + Re λ/4 (AT identity) and, as a gate, ⟨Ô⟩ from the
     /// eigenvector. This is the "function thread": does ⟨Ô⟩(q) along the branch have a nicer form than the
-    /// non-radical per-locus values?</summary>
+    /// values at the loci?</summary>
     public static List<BranchSample> SweepDefectiveBranch(int N, double qStart, Complex lambdaStart,
         double qMin, double qMax, int steps)
     {

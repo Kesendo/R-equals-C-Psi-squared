@@ -20,25 +20,11 @@ namespace RCPsiSquared.Core.F86;
 /// derived empirically across all tested N. The closed-form constant for HWHM_left/Q_peak
 /// per bond class is NOT yet derived this session.</para>
 ///
-/// <para><b>Promotion path to Tier1Derived:</b> when a future session lands the closed
-/// form via one of the three documented next directions:</para>
-/// <list type="number">
-///   <item>First-order perturbation in the cross-block: expand
-///   <c>K_b(Q, t) = K_probe-block(Q, t) + ε · K_cross(Q, t, b)</c>, the envelope taken after, with
-///   <c>ε ~ ‖V_b cross‖_F / σ_0</c> ~ O(0.1). The cross-block Frobenius is bond-class-
-///   dependent (Stage B2 finding: Endpoint &gt; Interior), so this direction should
-///   produce a closed-form bond-class-dependent shift δ(Endpoint − Interior) ≈ 0.022.</item>
-///   <item>Projector-overlap lift of A3's <c>|u_0⟩</c>, <c>|v_0⟩</c>: if the closed-form
-///   single-direction inter-channel SVD-top vectors promote to Tier1Derived, the V_b
-///   cross-block becomes analytical and direction (1) is fully closed.</item>
-///   <item>Symbolic char-poly factorisation at Q_EP: at Q = Q_EP two of the four
-///   eigenvalues coalesce, which may simplify the quartic locally; the slow-pair
-///   eigenvalue's Q-derivative at the EP is what sets the K-resonance HWHM.</item>
-/// </list>
-///
-/// <para>When the closed form lands, <see cref="IsClosedFormDerived"/> flips to true and
-/// the Tier promotes to Tier1Derived. This session's work pins the empirical anchor and
-/// the directional split; promotion is honest about what the algebra has not yet closed.</para>
+/// <para><b>What is missing for Tier1Derived:</b> the closed form of the two class constants. The
+/// four-mode model cannot give it: there the Endpoint's ratio lies below the Interior's (0.655
+/// against 0.743 at N = 6), in the full block above it (0.782 against 0.757). The way left is the
+/// full block through F89's closed forms (<see cref="PendingDerivationNote"/>). When the closed
+/// form lands, <see cref="IsClosedFormDerived"/> flips to true and the Tier promotes.</para>
 ///
 /// <para><b>Composition:</b></para>
 /// <list type="bullet">
@@ -49,8 +35,7 @@ namespace RCPsiSquared.Core.F86;
 ///   preserved).</item>
 ///   <item><see cref="InteriorMean"/>, <see cref="EndpointMean"/>, <see cref="DirectionalGap"/>
 ///   are the class-mean outcomes from D2's canonical-pipeline ratio computation.</item>
-///   <item><see cref="PendingDerivationNote"/> carries the next-session hand-off note from
-///   Stage D2 — the three documented next directions for the closed form.</item>
+///   <item><see cref="PendingDerivationNote"/> carries the hand-off note of Stage D2.</item>
 /// </list>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F86B_UNIVERSAL_SHAPE.md</c> Statement 2
@@ -82,9 +67,8 @@ public sealed class C2UniversalShapeDerivation : Claim
 
     /// <summary>Whether the closed-form HWHM_left/Q_peak constant per bond class has been
     /// derived analytically. False in current session — only the empirical anchor and the
-    /// directional split are pinned. True means a future Tier1Derived promotion has landed
-    /// via cross-block perturbation, projector-overlap lift, or char-poly factorisation
-    /// (the three documented next directions in <see cref="PendingDerivationNote"/>).
+    /// directional split are pinned. True means that a Tier1Derived promotion has landed; the open
+    /// step is named in <see cref="PendingDerivationNote"/>.
     ///
     /// <para>When this becomes true the parent <see cref="Tier"/> promotes from
     /// <see cref="Tier.Tier1Candidate"/> to <see cref="Tier.Tier1Derived"/>.</para>
@@ -97,10 +81,8 @@ public sealed class C2UniversalShapeDerivation : Claim
     /// (NumBonds = N − 1).</summary>
     public IReadOnlyList<HwhmRatioWitness> Witnesses { get; }
 
-    /// <summary>Non-null while <see cref="IsClosedFormDerived"/> is false: the next-session
-    /// hand-off note documenting what was tried and the three documented next directions
-    /// for closing the form (cross-block perturbation, projector-overlap lift,
-    /// char-poly factorisation at Q_EP). Surfaced from <see cref="C2HwhmRatio"/>.</summary>
+    /// <summary>Non-null while <see cref="IsClosedFormDerived"/> is false: the hand-off note that
+    /// names the open step. Surfaced from <see cref="C2HwhmRatio"/>.</summary>
     public string? PendingDerivationNote { get; }
 
     /// <summary>Public factory: validates c=2, builds the Stage D2 primitive

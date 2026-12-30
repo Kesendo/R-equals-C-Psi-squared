@@ -12,26 +12,19 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// and |v_0⟩ ∈ HD=3 subspace of <c>V_inter = P_HD1† · M_H_total · P_HD3</c>. These are
 /// the EP-partner modes of the 4-mode picture (PROOF_F86_QPEAK Item 1).
 ///
-/// <para><b>Tier outcome: Tier2Verified.</b> The constructor probes whether a closed-form
-/// ansatz lands at machine-precision overlap (≥ 1−1e-10) against the numerical
-/// <see cref="InterChannelSvd"/>. If it does, <see cref="Tier"/> would be <c>Tier1Derived</c>;
-/// otherwise the U0/V0 are the numerical SVD vectors (Tier2Verified) and
-/// <see cref="PendingDerivationNote"/> records the ansätze tried so a future session
-/// can pick up. Both paths satisfy the test contract: the analytical U0/V0 overlap the
-/// numerical reference at machine precision (trivially so for Tier2Verified).</para>
+/// <para><b>Tier outcome: Tier2Verified.</b> U0 and V0 are the numerical singular vectors of
+/// <see cref="InterChannelSvd"/>. The space they span is known in closed form (next paragraph); a
+/// class that took them from there would be Tier1Derived.
+/// <see cref="PendingDerivationNote"/> lists the ansätze tried before it was known.</para>
 ///
-/// <para><b>Algebraic obstruction observed at this session.</b> The top singular value
+/// <para><b>The space, and the vectors in it.</b> The top singular value
 /// σ_0 of V_inter is <i>exactly degenerate</i> at even N (degeneracy = 2 at N=6 and N=8,
 /// degeneracy = 1 at N=5 and N=7). The chain-mirror R splits the 2D top eigenspace into
 /// one R-even and one R-odd direction with the SAME σ_0: V_inter never mixes coherences whose
 /// flipped site is even with those whose flipped site is odd, and at even N the mirror exchanges
-/// the two kinds (<c>experiments/spectral/SLOW_MODE_R_PARITY.md</c>, Step 6). Inside that 2D subspace the SVD
-/// "top vector" is library-dependent (MathNet's SVD picks one canonical direction; numpy
-/// picks another); a closed-form ansatz can only match the numerical reference at
-/// machine precision if it accidentally coincides with MathNet's tiebreaker. This means
-/// any honest Tier1Derived must EITHER (a) lift the test contract from "single vector
-/// overlap" to "projector onto 2D top eigenspace overlap", OR (b) reverse-engineer the
-/// MathNet SVD tiebreaker. The projector is known: the top vectors are those of the middle pieces of
+/// the two kinds (<c>experiments/spectral/SLOW_MODE_R_PARITY.md</c>, Step 6). <see cref="InterChannelSvd"/>
+/// takes the reflection-even one, so a closed-form ansatz has to be compared with that direction, or
+/// with the projector onto both. The projector is known: the top vectors are those of the middle pieces of
 /// <see cref="InterChannelWalks"/>, one piece at odd N and two mirror images at even N. This class does not take them
 /// from there yet.</para>
 ///
@@ -54,13 +47,11 @@ public sealed class C2InterChannelAnalytical : Claim
     /// limit √(3 + 3√3) = 2.8629 (<see cref="SigmaZeroLimitClaim"/>).</summary>
     public double Sigma0 { get; }
 
-    /// <summary>True iff a closed-form ansatz reached overlap ≥ 1−1e-10 against the numerical
-    /// <see cref="InterChannelSvd"/>; false if U0/V0 are the numerical fallback.</summary>
+    /// <summary>False: U0 and V0 are the numerical vectors of <see cref="InterChannelSvd"/>.</summary>
     public bool IsAnalyticallyDerived { get; }
 
-    /// <summary>Non-null iff <see cref="Tier"/> is <c>Tier2Verified</c>: a concrete summary of
-    /// the ansätze that were tried, why they failed, and the most promising next directions.
-    /// Visible in the inspection tree so a future session can pick up where this one left off.</summary>
+    /// <summary>Non-null iff <see cref="Tier"/> is <c>Tier2Verified</c>: the ansätze that were tried,
+    /// and where the closed form stands.</summary>
     public string? PendingDerivationNote { get; }
 
     /// <summary>Public factory: validates c=2, runs <see cref="Resolve"/>, then constructs
@@ -110,16 +101,10 @@ public sealed class C2InterChannelAnalytical : Claim
 
     private static Resolution Resolve(CoherenceBlock block)
     {
-        // Numerical reference (always required, both as fallback and as ansatz oracle).
         var numerical = InterChannelSvd.Build(block, hd1: 1, hd2: 3);
 
-        // === Tier1Derived ansatz attempts go here ===
-        // None of the simple closed-form ansätze tried in the A3 session reached the
-        // 1e-10 overlap bar. See PendingDerivationNote below for the directions tried.
-        // Future sessions can attempt new ansätze and, on success, return
-        //   new Resolution(Tier.Tier1Derived, u_ans, v_ans, sigma_ans, true, null);
-
-        // For now: Tier2Verified — adopt the numerical SVD vectors as the canonical U0/V0.
+        // The numerical SVD vectors are taken as U0/V0. Taking them from InterChannelWalks instead would
+        // return Tier.Tier1Derived here (see the end of the note).
         return new Resolution(
             Tier: Tier.Tier2Verified,
             U0: numerical.U0InFullBlock,
@@ -143,16 +128,13 @@ public sealed class C2InterChannelAnalytical : Claim
         double top = sorted[0];
         int degen = sorted.Count(x => Math.Abs(x - top) / Math.Max(top, 1e-15) < 1e-8);
 
-        return $"A3 time-box hit Tier2Verified at N={N}; σ_0={numerical.Sigma0:G6}, " +
+        return $"Tier2Verified at N={N}; σ_0={numerical.Sigma0:G6}, " +
                $"top-eigenvalue degeneracy of V V† = {degen}.\n" +
-               "Algebraic obstruction: σ_0 is EXACTLY degenerate at even N (deg=2 at N=6, N=8). The\n" +
+               "σ_0 is exactly degenerate at even N (deg=2 at N=6, N=8). The\n" +
                "chain-mirror R splits the 2D top eigenspace into one R-even and one R-odd direction\n" +
-               "with the same σ_0; inside that subspace, the 'top SVD vector' direction is\n" +
-               "library-dependent (MathNet vs numpy disagree). Any closed-form ansatz can only land\n" +
-               "machine-precision overlap (1e-10) against `numerical.U0InFullBlock` if it coincides\n" +
-               "with MathNet's tiebreaker — which is implementation detail, not physics.\n" +
+               "with the same σ_0; `numerical.U0InFullBlock` is the R-even one.\n" +
                "\n" +
-               "Ansätze tried (overlaps at N=5, 6, 7, 8 in this session):\n" +
+               "Ansätze tried (overlaps at N=5, 6, 7, 8):\n" +
                "  - ψ_1(s)·ψ_1(e) symmetric: |overlap| ~ 0.016, 0.0007, 0.007, 0.001\n" +
                "  - ψ_k(s)·ψ_k(e) for k=1..5: best k=4 at N=7 → 0.246; not converging.\n" +
                "  - ψ_a(s)·ψ_b(e) cross-modes for (a,b) in 1..3 squared: peak 0.21 at (2,2) N=5; no scaling.\n" +

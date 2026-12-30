@@ -13,10 +13,10 @@ namespace RCPsiSquared.Core.Resonance;
 /// 4×4 projected matrices instead of the full block-L. Output is a <see cref="KCurve"/>
 /// compatible with the full scan, so direct shape comparison is straightforward.</para>
 ///
-/// <para>The comparison answers the F86 open question: does the 4-mode minimal effective
-/// model reproduce the universal shape K_class(x) = f_class(Q/Q_EP)? If yes, the closed
-/// form for HWHM_left/Q_peak follows from the 4×4 eigenstructure analytically. If no, more
-/// modes are needed — see PROOF_F86_QPEAK.md "What's missing for full Tier 1" item 1.</para>
+/// <para>The four modes do not carry the shape K_class(x) = f_class(Q/Q_EP). Read at the first
+/// maximum, the Interior keeps the ratio HWHM_left/Q_peak (0.740 to 0.762 at N = 5..8 against 0.752 to 0.760) but neither the
+/// position nor the height of the maximum; the Endpoint's ratio lies below the Interior's where the
+/// full block has it above. See PROOF_F86B_OBSTRUCTION.md "What's missing for full Tier 1".</para>
 /// </summary>
 public sealed class FourModeResonanceScan
 {

@@ -12,11 +12,10 @@ namespace RCPsiSquared.Core.Numerics;
 /// non-orthogonal neighbour). It is the non-<c>eig</c>-eigenvector SIBLING of
 /// <see cref="PhaseRigidity"/>.
 ///
-/// <para><b>Why it exists.</b> <see cref="PhaseRigidity"/> reads the Petermann factor r = 1/√K off a
-/// single <c>Evd(L)</c> — it reads a raw eigenvector pairing, and that family MISFIRED in the F86a
-/// retraction (it reported r → 0 / K huge on a merely near-degenerate, NON-defective spectrum,
-/// because <c>eig</c> returns an ill-conditioned, near-parallel eigenvector basis on a near-degenerate
-/// cluster). None of the three measures here reads an <c>eig</c> eigenvector:</para>
+/// <para><b>Why it exists.</b> <see cref="PhaseRigidity"/> reads r = 1/√K, K the Petermann factor, off a
+/// single <c>Evd(L)</c>. K is large beside an exceptional point as well as at it, and can be large with none near, so a
+/// small r at one Q decides nothing; and at the point itself <c>eig</c> returns an ill-conditioned eigenvector
+/// basis. None of the three measures here reads an <c>eig</c> eigenvector:</para>
 ///
 /// <list type="number">
 /// <item><b>Riesz spectral-projector</b> P = (1/2πi)∮(zI−L)⁻¹ dz on a small circle enclosing only the
@@ -31,13 +30,22 @@ namespace RCPsiSquared.Core.Numerics;
 /// <item><b>Geometric vs algebraic multiplicity.</b> alg = #eigenvalues enclosed = round(Re tr P);
 /// geo = nullity of (A − λ̄·I) at the compression's mean eigenvalue λ̄, by SVD with an ABSOLUTE floor
 /// (the F86a/reference lesson: a near-zero (A − λ̄I) must not be read full-rank because a relative
-/// tolerance scales to 0). geo &lt; alg ⟹ DEFECTIVE (a Jordan block); geo = alg ⟹ DIABOLIC.</item>
+/// tolerance scales to 0). Where the eigenvalues have met, geo &lt; alg ⟹ DEFECTIVE (a Jordan block) and
+/// geo = alg ⟹ DIABOLIC. At a pair split so far that λ̄ is no eigenvalue within that floor the nullity is 0, and
+/// geo reads its lower bound 1 whatever the pair, a normal one included. For two levels beside a Jordan block the
+/// smallest singular value is split²/(4·dep), so that takes a split of some 2·10⁻³·dep.</item>
 /// </list>
 ///
 /// <para><b>Verdict.</b> alg ≥ 2 with geo &lt; alg and dep above tolerance ⟹ <see cref="EpKind.Defective"/>;
 /// alg ≥ 2 with geo = alg and dep ≈ 0 ⟹ <see cref="EpKind.Diabolic"/>; exactly one eigenvalue enclosed
 /// with a large ‖P‖ ⟹ <see cref="EpKind.NearEp"/> (an off-axis EP felt as non-orthogonality);
 /// otherwise <see cref="EpKind.Normal"/>.</para>
+///
+/// <para><b>One reading beside a meeting point is no certificate.</b> At a split pair Defective says only that the
+/// compression is not normal, and beside a diabolic crossing whose two eigenvectors are oblique that holds too. What
+/// decides is the limit. While nothing else enters the circle the compression's invariants run continuously into their
+/// values at the meeting point, so the split goes to 0 with the departure staying at a Jordan block, and both go to 0
+/// at a crossing. The eigenvector cosine of a pair adds nothing to these two numbers: |cos| = dep/√(dep² + split²).</para>
 ///
 /// <para><b>What the departure tolerance does not see.</b> "dep above tolerance" is dep/max(1, ‖A‖_F) &gt; 1e-2,
 /// and ‖A‖_F carries the eigenvalue itself (≈ √alg·|λ̄| for a compression near λ̄·I), so the Defective/Normal
@@ -58,8 +66,9 @@ public static class EpCharacter
     /// <summary>The four character verdicts.</summary>
     public enum EpKind
     {
-        /// <summary>A genuine 2nd-order (or higher) exceptional point: a Jordan block, geo &lt; alg,
-        /// departure-from-normality bounded away from 0. The eigenvectors have coalesced.</summary>
+        /// <summary>At a meeting point a genuine 2nd-order (or higher) exceptional point: a Jordan block, geo &lt; alg,
+        /// departure-from-normality above tolerance, the eigenvectors coalesced. At a pair still split: a compression
+        /// that is not normal.</summary>
         Defective,
 
         /// <summary>A diabolic point: a normal repeated eigenvalue, geo = alg, departure ≈ 0. The
@@ -77,7 +86,7 @@ public static class EpCharacter
 
     /// <summary>The three artifact-free measures plus the verdict. <paramref name="ProjectorNorm"/> is the
     /// supplementary ‖P‖₂; <paramref name="Algebraic"/> = round(Re tr P); <paramref name="Geometric"/> =
-    /// SVD nullity of (A − λ̄I); <paramref name="Departure"/> = departure-from-normality of A;
+    /// SVD nullity of (A − λ̄I), never below 1; <paramref name="Departure"/> = departure-from-normality of A;
     /// <paramref name="CompressionEigenvalues"/> are the eigenvalues of the compression A (its dimension
     /// is <paramref name="Algebraic"/>); <paramref name="EigenvectorMergeCos"/> is |cos∠| of the two
     /// compression eigenvectors when alg = 2 (→ 1 as a Jordan pair coalesces), else NaN.</summary>
@@ -149,8 +158,8 @@ public static class EpCharacter
     /// values below max(relTol·σ_max, absTol·max(‖A‖₂, 1)). The absolute floor is the F86a lesson — a
     /// matrix that is exactly or nearly the zero matrix (a diabolic A − λ̄I where every eigenvalue equals
     /// λ̄) must read as fully null, but a purely relative tolerance scales the threshold to 0 and reads it
-    /// full-rank. Returned nullity is clamped to ≥ 1 (a shift at an eigenvalue has at least one null
-    /// direction).</summary>
+    /// full-rank. Returned nullity is clamped to ≥ 1, right for a shift at an eigenvalue; at the mean of a pair split
+    /// so far that no singular value falls below the threshold, the 1 is this clamp and no reading.</summary>
     public static int Nullity(ComplexMatrix a, Complex shift, double relTol = 1e-6, double absTol = 1e-7)
     {
         var m = a - shift * Matrix<Complex>.Build.DenseIdentity(a.RowCount);
@@ -167,8 +176,9 @@ public static class EpCharacter
     /// <summary>The spectral norm ‖A‖₂ = the largest singular value of A.</summary>
     public static double SpectralNorm(ComplexMatrix a) => a.Svd().S.Select(sv => sv.Real).Max();
 
-    /// <summary>|cos∠| between the two eigenvectors of a 2×2 (normalised). → 1 as a Jordan pair
-    /// coalesces (the corroborating eigenvector-merge measure); bounded away from 1 for a diabolic pair.
+    /// <summary>|cos∠| between the two eigenvectors of a 2×2 (normalised): dep/√(dep² + split²) in the departure
+    /// from normality and the split of the two eigenvalues, so no measure of its own. → 1 as a Jordan pair
+    /// coalesces; bounded away from 1 for a diabolic pair.
     /// Returns NaN if A is not 2×2.</summary>
     public static double EigenvectorMergeCosine(ComplexMatrix a)
     {

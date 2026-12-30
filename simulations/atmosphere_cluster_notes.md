@@ -9,7 +9,7 @@
 
 ## Headline
 
-The middle-peaked palindromic γ-profile sweeps a sharply degenerate, F1-mirror-paired family of eigenvalues toward the real axis. For N=5 the family fully coalesces (12 conjugate pairs become 24 real over-damped modes); for N=6 it dips to |Im|≈7×10⁻⁵ at our grid (16 pairs, almost coalescing). It is **not** an exceptional point — the eigenvectors stay full rank through the dip — but a symmetry-protected near-coalescence. The two sub-clusters of the family live in complementary XY-weight sectors (k=1 and k=N−1 for N=6), paired by F1.
+The middle-peaked palindromic γ-profile sweeps a sharply degenerate, F1-mirror-paired family of eigenvalues toward the real axis. For N=5 the family fully coalesces: 12 conjugate pairs become 24 real over-damped modes, each pair in a second-order exceptional point at ε\* = −0.335288. For N=6 the two members of each of the 16 pairs pass through each other on the real axis at ε\* = −0.834543 and keep independent eigenvectors, so no exceptional point is there. The parity of N decides which of the two happens (Step 4). The two sub-clusters of the family live in complementary XY-weight sectors (k=1 and k=N−1 for N=6), paired by F1.
 
 This is the deepest of several such events: a staircase of cluster dips along the ε axis suggests a whole family of similar F1-mirror-paired clusters in different sectors, each crossing at its own characteristic ε.
 
@@ -38,7 +38,7 @@ For the palindromic γ-profile `γ_i = γ₀ (1 + ε u_sym(i))` (`u_sym` mean-ze
 | 5 | 1024 | drops by up to 16 |
 | 6 | 4096 | drops by up to 56 (coarse grid); up to 70 in finer scan |
 
-Tom's instinct was even/odd: N=3 is the framework's special minimal case, N=5 the first "normal odd." N=6 falsified that cleanly: even N=6 moves, more than odd N=5. The effect is a **size/density threshold** — appears for N ≥ 5 and grows with the mode count 4^N, not parity. `atmosphere_evenodd.py`.
+Tom's instinct was even/odd: N=3 is the framework's special minimal case, N=5 the first "normal odd." N=6 falsified that cleanly: even N=6 moves, more than odd N=5. The effect is a **size/density threshold** — appears for N ≥ 5 and grows with the mode count 4^N, not parity. `atmosphere_evenodd.py`. Parity comes back in Step 4, in how the pairs meet.
 
 ---
 
@@ -62,15 +62,15 @@ A coarse cluster scan (Δε=0.05, ε ∈ [−1, −0.3], `atmosphere_cluster_sca
 A finer scan (Δε=0.01) around each dip (`atmosphere_cluster_fine.py`) refined the picture:
 
 - **N=5:** the cluster |Im| descends smoothly from 3.5×10⁻³ to 1.62×10⁻⁴ at ε=−0.3357. At the next grid point ε=−0.3214 the 24 cluster modes have crossed: n_real jumps by 24 and the smallest non-real |Im| leaps to ~3×10⁻² (the genuine-oscillator background). The cluster has reached the real axis: the 12 conjugate pairs have coalesced and become 24 distinct real (over-damped) modes.
-- **N=6:** the cluster |Im| descends to **7.07×10⁻⁵** at ε=−0.83 and rises again. The Δε=0.01 grid did not reach zero exactly, but with N=5 having clearly coalesced at finer resolution the natural reading is that N=6 has its coalescence somewhere in (ε=−0.84, ε=−0.82) and the grid just missed ε* by ~2×10⁻³.
+- **N=6:** the cluster |Im| descends to **7.07×10⁻⁵** at ε=−0.83 and rises again. The Δε=0.01 grid steps over the meeting at ε\* = −0.834543.
 
-A conjugate pair meeting the real axis is, generically, an exceptional point. So the natural reading was: the cluster is a (family of) EP(s). The next step tested it directly.
+A conjugate pair meeting the real axis is, generically, an exceptional point. The next step tests whether it is one here.
 
 ---
 
-## Step 4 — EP refuted
+## Step 4: exceptional points at N=5, none at N=6
 
-Full eigendecomposition of L at N=6 for ε ∈ {−0.60, −0.75, −0.83, −0.85} (`atmosphere_cluster_ep.py`) tested the EP signature directly. At a true EP, the right-eigenvector matrix V becomes singular: cond(V) diverges, and the cluster's own eigenvectors lose rank (become parallel).
+Full eigendecomposition of L at N=6 for ε ∈ {−0.60, −0.75, −0.83, −0.85} (`atmosphere_cluster_ep.py`) reads the condition of the right-eigenvector matrix V and the rank of the cluster's own eigenvectors:
 
 | ε | cluster |Im| | cond(V) | cluster-V rank | smallest σ |
 |---|---|---|---|---|
@@ -79,11 +79,12 @@ Full eigendecomposition of L at N=6 for ε ∈ {−0.60, −0.75, −0.83, −0.
 | −0.83 | 7.07×10⁻⁵ | 4.4×10⁴ | 32/32 | 0.34 |
 | −0.85 | 2.35×10⁻⁴ | 2.6×10⁴ | 32/32 | 0.62 |
 
-cond(V) is elevated near the dip but capped at ~10⁴ — for a true EP-approach it would head toward ∞. The 32 cluster eigenvectors keep full rank at every ε, with smallest singular values 0.13–0.62 — comfortably away from a collapse.
+The 32 cluster eigenvectors are independent at all four ε. That alone does not settle it: beside an exceptional point the eigenvectors are independent too, and cond(V) is finite on any grid. What settles it is the meeting itself, read block by block (`atmosphere_cluster_ep_by_blocks.py`). A block (p, q) holds p excitations on one side of the density matrix and q on the other, and the mirror-symmetric rates split it into two halves under the reflection of the chain.
 
-**Verdict: the cluster is NOT a defective exceptional point.** It is a symmetry-protected degenerate coalescence: the eigenvalues meet on (or near) the real axis, but the eigenvectors remain independent throughout. The 16 (N=6) / 12 (N=5) pairs stay diagonalizable through the coalescence — the opposite of defective.
+- **N=6:** the two levels of each of the 16 pairs lie in opposite halves. In each half the imaginary part changes sign at ε\* = −0.834543: the two pass through each other, and the double level has two eigenvectors. No exceptional point.
+- **N=5:** the two levels of a pair lie in the same half, one pair in each of twelve blocks. All twelve pairs meet at ε\* = −0.335288, with |Im|² linear in the distance to it, and the double level has one eigenvector: a second-order exceptional point.
 
-This was the first major correction to my running picture during the investigation. Earlier reports had called the cluster "fast koalesziert, dicht an einem Exceptional Point" — that framing turned out to be wrong; the cluster is a different beast.
+The reason is the sign (−1)^(sum of the occupied sites), which together with complex conjugation maps L to itself and so takes every level to its conjugate. Under the reflection this sign changes by (−1)^((p+q)(N−1)). At odd N it keeps the two halves, so a level and its conjugate share one; at even N and odd p + q, where the N=6 cluster lives, it exchanges them.
 
 ---
 
@@ -134,10 +135,10 @@ The characterized 16-pair cluster sits in the deepest window (ε ≤ −0.85). T
 
 ## What this is *not*
 
-- **Not an EP.** Symmetry-protected degeneracy, eigenvectors stay full rank.
+- **Not an EP at N=6.** There the two levels of a pair pass through each other; at N=5 each pair meets in one (Step 4).
 - **Not a γ-creation effect.** The cluster exists for all ε; γ only sweeps its |Im|.
 - **Not an N=5/N=6 surprise.** The same structure at both N's; the dip-coalescence visibility threshold is around N=5 (the smallest N where the F1-mirror sub-clusters become large enough to register as a clear dip in n_osc).
-- **Not an even/odd parity effect.** Tom's clean even/odd hypothesis was tested and falsified by N=6 (even, but moves more than odd N=5). Density, not parity.
+- **Not an even/odd effect in whether n_osc moves.** N=6 moves more than N=5, and N=3 and 4 do not move: density. In how the pairs meet the axis the parity of N does decide (Step 4).
 
 ---
 
@@ -148,13 +149,13 @@ The characterized 16-pair cluster sits in the deepest window (ε ≤ −0.85). T
 3. **N>6 scaling.** Does the family of staircase events grow with N (more events, more pairs per event)? N=7 dense eigendecomposition is hours per ε at the current grid — would need a sparser method.
 4. **Connection to F71-non-uniform-J / F100.** The F71 non-uniform-J work (project_f71_nonuniform_j) found c₁/Q_peak mirror-deviation odd in anti-palindromic J — a different axis (anti-J) and a different observable (F86 layer), but shares the F1-mirror-pair structural signature. Is there a unifying reading of "non-uniform inputs sweep degenerate families across critical loci"?
 5. **The cluster |Im| scale.** N=6 cluster bottoms at ~7×10⁻⁵; relative to γ₀=0.05 the ratio is ~1.4×10⁻³. Is this a characteristic structural number or a γ₀·t-type artefact (the kind of hidden-cost the atmosphere doc explicitly warns about)?
-6. **Whether the cluster mechanism connects to the doc's `g_eff` residue.** The atmosphere doc identifies `g_eff(c, N, b)` as the "un-uniform, structure-specific" residue that has no closed form. The cluster's existence and its precise (k, N−k) sector structure — is the cluster part of how the residue manifests, or independent?
+6. **Whether the cluster mechanism connects to the doc's `g_eff` residue.** The atmosphere doc identifies `g_eff(c, N, b)` as the "un-uniform, structure-specific" residue, for which no closed form is held. The cluster's existence and its precise (k, N−k) sector structure — is the cluster part of how the residue manifests, or independent?
 
 ---
 
 ## Anchor — scripts and results
 
-In dependency order, all under `simulations/`:
+In dependency order, all under `simulations/mirror/`:
 
 - `atmosphere_mirror_test.py` — F71-twin run: spatial mirror under palindromic vs anti-palindromic γ, N=3,4,5. Plot at `simulations/results/atmosphere_mirror_test/`.
 - `atmosphere_evenodd.py` — n_osc sweep, palindromic γ, N=3,4,5,6 (the size-vs-parity test).
@@ -162,7 +163,8 @@ In dependency order, all under `simulations/`:
 - `atmosphere_n6_gap.py` — N=6 gap check (clean at moderate ε, 32-mode flicker at ε=−0.8).
 - `atmosphere_cluster_scan.py` — coarse ε-scan of the cluster, N=5 and N=6 (Δε=0.05). Plot.
 - `atmosphere_cluster_fine.py` — fine ε-scan around each dip (Δε=0.01). Plot.
-- `atmosphere_cluster_ep.py` — EP confirmation via cond(V) and cluster-eigenvector rank at N=6.
+- `atmosphere_cluster_ep.py`: cond(V) and the rank of the cluster's eigenvectors at N=6, at four ε.
+- `atmosphere_cluster_ep_by_blocks.py`: where each pair meets and with how many eigenvectors, N=5 and N=6, with checks.
 - `atmosphere_cluster_modes.py` — Pauli-basis projection of the cluster eigenvectors, N=5 and N=6.
 - `atmosphere_staircase.py` — n_osc staircase across ε ∈ [−1, 0], N=5 and N=6. (smin column has a sorting bug; n_osc/n_real are correct.) Plot.
 - `atmosphere_cluster2_scan.py` — second-cluster fine scan, N=6 around ε ≈ −0.22 (the 28-pair dip). Running at the time of this writeup.

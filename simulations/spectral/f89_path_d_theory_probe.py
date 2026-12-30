@@ -18,7 +18,7 @@ ANGLE A: Free-fermion structural argument (main result).
   S_c(n) and ||Mv(n)||^2 each carry factors from Bloch amplitude sums over (k+2) sites.
   D_k = odd(k)^2 from the fact that |S_c(n)|^2 * ||Mv(n)||^2 has denominator k^2 in Z[y_n]
   after the Bloch-mode normalization.
-  The 2-power E(k) comes from the 2J hopping coefficient and degree growth.
+  The 2-power E(k) comes from the degree growth and the 2-part of the same k^2.
 
 ANGLE B: Cyclotomic / ring-of-integers approach.
   Check: does D_k relate to disc(minimal poly of 4*cos(pi/m)) or index [O_K:Z[y]]?
@@ -31,9 +31,8 @@ ANGLE C: Vandermonde determinant squared.
 
 ANGLE D: 2-adic bonus max(0, v2(k)-2).
   This kicks in at k=8 (v2=3, bonus=1), k=16 (v2=4, bonus=2), k=24 (v2=3, bonus=1).
-  Structural interpretation: when k=2^a*odd, the Bloch momentum grid has 2^a-fold
-  over-divisibility by 2 in the hopping matrix coefficients, creating extra 2-power factors
-  in the sigma numerators that grow as 2^{max(0,v2(k)-2)} above the base 2^{v2(k)} level.
+  It is no mechanism of its own: v2(k) + max(0, v2(k)-2) = 2 v2(k) - min(v2(k), 2) is the
+  2-part of k^2, less a factor 4 at most (PROOF_F89_PATH_D_CLOSED_FORM, "The bonus-free form").
 """
 from __future__ import annotations
 
@@ -284,8 +283,8 @@ def angle_a_structural_argument() -> None:
     print("  Each sum involves (k+2) terms; the overall normalization is 1/(k+2).")
     print("  The ratio |S_c(n)|^2 * ||Mv(n)||^2 = A + B*y_n (rational polynomial in y_n)")
     print("  has denominator k^2 = odd(k)^2 (for odd k) from the Bloch sum structures.")
-    print("  For even k: the additional factor of 2^{v2(k)} from the 2J hopping")
-    print("  and the Vandermonde degree growth accounts for the rest of the denominator.")
+    print("  For even k: the 2-part of the same k^2 (less a factor 4 at most) and the")
+    print("  Vandermonde degree growth account for the rest of the denominator.")
     print()
     print("  STATUS: Sketch. The exact algebraic derivation of the k^2 denominator")
     print("  from sine-sum identities is open.")
@@ -469,12 +468,8 @@ def angle_d_2adic() -> None:
     print("         = 2^{(FA-3)+} * 2^{max(a, 2a-2)}")
     print("  For a >= 3: 2^{max(a,2a-2)} = 2^{2a-2} = (2^a)^2 / 4 = (k/odd(k))^2 / 4.")
     print()
-    print("Structural claim (Tier-2 candidate):")
-    print("  The deep-2-power bonus arises from the 2-adic over-ramification in the")
-    print("  path-k Bloch momentum grid when k = 2^a * odd, a >= 3.")
-    print("  When k has 3+ factors of 2, the OBC Bloch energies 4*cos(pi*n/(k+2))")
-    print("  for the overlap-pair eigenstates acquire additional powers of 2 in their")
-    print("  normalization sums, beyond the base 2^a contribution from the 2J couplings.")
+    print("So the two terms together are the 2-part of the k^2 that the eigenvector's")
+    print("normalisation brings, less a factor 4 at most: no mechanism of its own.")
     print()
     print("Verification that the bonus correctly accounts for k=8, k=16, k=24:")
     print()
@@ -521,8 +516,8 @@ def main() -> None:
     print("    Comes from Bloch amplitude sums over (k+2) sites with normalization 2/(k+2).")
     print("    For path-3: exact algebraic derivation gives (10+4*sqrt5)/3 * (25+4*sqrt5)/15 / 2")
     print("    = (33+14*sqrt5)/9, denominator 9 = 3^2 = odd(3)^2.")
-    print("  - 2-power 2^E(k): from (1) the 2J hopping coefficients, (2) the Vandermonde")
-    print("    degree growth, and (3) the deep-2-power bonus for k with v2(k)>=3.")
+    print("  - 2-power 2^E(k): from (1) the Vandermonde degree growth and (2) the 2-part")
+    print("    of the same k^2, less a factor 4 at most.")
     print("  STATUS: STRUCTURAL INSIGHT (Tier-2-strong). Not a full algebraic proof.")
     print("    The p_n = |S_c(n)|^2 * ||Mv(n)||^2 / 2 identity verified numerically for k=3..6.")
     print("    The exact path-3 algebraic derivation is complete (denominator = 9 = 3^2).")

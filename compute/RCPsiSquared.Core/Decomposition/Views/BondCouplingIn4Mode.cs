@@ -8,10 +8,7 @@ namespace RCPsiSquared.Core.Decomposition.Views;
 /// metadata (bond index, <see cref="BondClass"/>, total bond count) to the
 /// <see cref="BlockMatrixIn4Mode"/> structural decomposition.
 ///
-/// <para>The cross-block Frobenius is the bond-position-dependent number whose two-class
-/// pattern (Endpoint vs Interior) is the F86 universal-shape fingerprint. Exposing it as
-/// a typed property here means a future <c>BondCouplingDistribution</c> view can plot
-/// CrossBlockFrobenius vs bond index without needing to re-derive it.</para>
+/// <para>The cross-block Frobenius depends on where the bond sits.</para>
 /// </summary>
 public sealed class BondCouplingIn4Mode : IInspectable
 {

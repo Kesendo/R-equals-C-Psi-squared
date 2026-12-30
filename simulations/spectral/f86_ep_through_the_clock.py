@@ -14,9 +14,9 @@ Read that 2-level through the clock we built on MirrorSystem: a Takt hand (the r
 -Re λ) and a Rotation hand (the angular |Im λ|, angle θ = arctan(|Im|/|Re|)). The point: the EP
 is exactly where the Rotation hand lifts off the Takt axis. Below Q_EP the pair is real (θ=0,
 pure Takt, overdamped, the slow mode is the longer-lived one); at Q_EP it coalesces; above Q_EP
-the decay is PINNED at -4γ₀k (the Takt holds) and only the Rotation opens (θ grows). Reading
-F86a's Q_EP at the real g_eff values puts the F86 peak Q's (1.5, 2.5) on the clock as
-Rotation-onset points.
+the decay is PINNED at -4γ₀k (the Takt holds) and only the Rotation opens (θ grows). The two
+couplings below are chosen, 2/1.5 and 2/2.5, so that the EP of this 2x2 falls on the two F86 peaks
+at Q = 1.5 and 2.5; in the block the coupling is σ₀ ≈ 2.8 and Q_EP about 0.71.
 """
 import numpy as np
 
@@ -69,7 +69,7 @@ def ep_event(g_eff, k=K, g0=GAMMA0):
 
 
 def main():
-    for g_eff in [4 / 3, 0.8]:                  # Q_EP = 1.5 (c=2 peak) and 2.5 (Endpoint orbit)
+    for g_eff in [4 / 3, 0.8]:                  # chosen: Q_EP = 1.5 and 2.5, where the F86 peaks stand
         q_ep = 2.0 / g_eff
         print(f"\ng_eff = {g_eff:.4f}  ->  Q_EP = 2/g_eff = {q_ep:.4f}   (k={K}, γ₀={GAMMA0})")
         print(f"  {'Q':>7}  {'decay(-Re)':>10}  {'ω(|Im|)':>8}  {'θ deg':>6}")

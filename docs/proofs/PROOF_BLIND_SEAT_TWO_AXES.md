@@ -184,9 +184,8 @@ axis. All four are recorded rather than quietly absorbed.
   small. `Crack.cs` names F160's factorization in passing and does no fold.
 - **`compute/RCPsiSquared.Diagnostics/Foundation/DiabolicReflectionParityWitness.cs`**: owns the
   SHAPE of Lemma 5 on a different object, the (SE,DE) coherence block: *"At EVEN nBlock the two
-  sectors have equal dimension ... At ODD nBlock the reflection-fixed central site makes
-  dim(R-even) − dim(R-odd) = (nBlock−1)/2 ≠ 0; the dimension mismatch forbids the cross-pairing,
-  forcing the antiunitarity to act within each sector."* Same two operators in kind, an
+  sectors have equal dimension and σ(R-even) = conj(σ(R-odd)) exactly ... At ODD nBlock the
+  antiunitarity acts within each sector"*. Same two operators in kind, an
   antiunitary and a site reflection, and the same preserve-versus-swap dichotomy by the parity
   of N. Lemma 5 is that dichotomy on the single-excitation chain; it is a second instance, not a
   new shape.

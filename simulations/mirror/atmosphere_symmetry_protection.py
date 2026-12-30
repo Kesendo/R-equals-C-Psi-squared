@@ -7,7 +7,7 @@ From atmosphere_cluster_modes.py we know:
 - N=5, eps=-0.3357: 24 cluster modes, two 12-mode sub-clusters at Re=-0.2697 / -0.2303.
 
 Each sub-cluster has 16 (or 12) algebraically-degenerate modes with full geometric
-rank (not an EP). The question: what symmetry algebra commutes with L and acts
+rank at these eps, beside the point where the pairs meet. The question: what symmetry algebra commutes with L and acts
 within each sub-cluster, making the 16D (12D) subspace its own invariant?
 
 This script:

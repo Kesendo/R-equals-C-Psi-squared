@@ -47,7 +47,7 @@ short answer is narrower: **odd N forces the endpoint-nullity surplus N−1**, b
 odd number of vertices carries a zero mode while an even one does not. Turning that algebraic surplus
 into a finite-q defective seed still needs the literal real-count drop and the local character test.
 At N = 5, 7, 9 the drop is probed exactly and the character certified. At N = 11 the literal drop is
-measured, 27 → 17 = N − 1 (the surrogates are not the literal counts there: four of the r(0⁺) = 31 modes leave the axis at third order and four of the r(∞) = 21 never reach it), and all nine loci are classified defective EP2 ([classified, not certified](../../docs/GLOSSARY.md#classified-and-certified-a-degeneracys-character)). Beyond N = 11
+measured, 27 → 17 = N − 1 (the surrogates are not the literal counts there: four of the r(0⁺) = 31 modes leave the axis at third order and four of the r(∞) = 21 never reach it), and the census's nine loci are classified defective EP2 ([classified, not certified](../../docs/GLOSSARY.md#classified-and-certified-a-degeneracys-character)). Beyond N = 11
 both are open (Status items 2 and 3), so the all-odd existence statement is open.
 
 ## The one input the corollary cannot derive
@@ -60,8 +60,9 @@ PT-break count scan (PT = parity-time: it counts jumps in the number
 of real eigenvalues of the self-conjugate spectrum), checked to N = 11 (the table in
 [F89_PATH_K_DIABOLIC.md](F89_PATH_K_DIABOLIC.md); the counts 4/6/7/9 at N = 5/7/9/11 are individual
 count-change loci found in the scan window [0.2, 3] (octic-q units; ×2 on this note's axis, see the pin
-above), a different measure than this note's mode-counting
-surplus N − 1: the coincidence of the two numbers at N = 5/7 is not an identity). The N = 5/7/9
+above) in steps of 0.01, a different measure than this note's mode-counting
+surplus N − 1: the coincidence of the two numbers at N = 5/7 is not an identity; counted in finer steps
+along the whole axis there are 4/7/8/13). The N = 5/7/9
 loci are certified seeds; the nine N = 11 loci are seeds at classified grade. A census is a
 lower bound over a window, not a law, and it grows more expensive every N (the N = 11 run took 2 h 31 m).
 This note replaces the endpoint-count part of the census question with an exact identity and proves

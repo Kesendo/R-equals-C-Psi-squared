@@ -69,17 +69,17 @@ CONCLUSION:
      - S_c, ||Mv||^2: explicit Chebyshev polynomials in c_n
      - p_n: degree-(2k+4) polynomial in y_n, reduced mod orbit minimal poly
        to degree-(FA-1) integer-coefficient numerator over integer denominator
-     - D_k = odd(k)^2 * 2^E(k) is the LCM of the rational coefficient
-       denominators, NOT a separate empirical fit -- it follows from the
-       symbolic reduction.
+     - D_k is the LCM of the rational coefficient denominators, computed by
+       the symbolic reduction; that it equals odd(k)^2 * 2^E(k) is checked
+       k by k.
 
-   The "odd(k)^2" odd part traces directly to the (k+2) in the OBC sine
-   normalization sqrt(2/(k+2)) and the 1/sqrt(k) from the eigenvector
-   normalization, giving (k+2) * k = k(k+2) in the prefactor and odd(k)^2
-   in the residual denominator after the polynomial reduction.
+   The prefactor carries 1/((k+2)^2 k^2). The (k+2)^2 of the OBC sine
+   normalization sqrt(2/(k+2)) cancels in the reduction; the k^2 of the
+   eigenvector normalization 1/sqrt(k), squared, stays, less a factor 4 at
+   most. Its odd part is odd(k)^2.
 
-   The 2-power E(k) traces to the 2J hopping coefficient and the polynomial
-   degree growth in the Chebyshev expansion.
+   The 2-power E(k) is the 2-part of that k^2 and the polynomial degree
+   growth in the Chebyshev expansion.
 
 ANCHOR: closes the open question in PROOF_F89_PATH_D_CLOSED_FORM.md and
 F89UnifiedFaClosedFormClaim's Tier-1-Candidate -> Tier-1-Derived.
@@ -510,10 +510,8 @@ def main() -> None:
     print("    odd part is exactly odd(k)^2 = k^2 from the eigenvector 1/sqrt(k)")
     print("    normalization squared.")
     print()
-    print("  - For even k: the additional 2-power 2^v2(k) AND deep-2-power bonus")
-    print("    2^max(0, v2(k)-2) arise from the over-divisibility in the Chebyshev")
-    print("    coefficients of U_j(c) when c has rational 2-adic structure (cos(pi*n/m)")
-    print("    for m even has additional 2-adic content from the doubling-formula tree).")
+    print("  - For even k: 2^v2(k) and the bonus 2^max(0, v2(k)-2) together are the")
+    print("    2-part of the same k^2, less a factor 4 at most.")
     print()
     print("The polynomial-degree contribution 2^max(0, (k-5)//2) is the Vandermonde")
     print("degree growth of the orbit polynomial: for FA orbit roots (n = 2, 4, ..., 2*FA),")
@@ -522,9 +520,9 @@ def main() -> None:
     print("each reduction step potentially introducing a factor of 2 from the leading")
     print("Chebyshev coefficients (which grow as 2^j for U_j).")
     print()
-    print("CONCLUSION: D_k = odd(k)^2 * 2^E(k) is no longer an empirical fit but")
-    print("an extracted-algebraic-LCM of coefficient denominators after a closed-form")
-    print("polynomial reduction. The path-D layer of F89 is now Tier-1-Derived.")
+    print("CONCLUSION: at each k, D_k is the LCM of the coefficient denominators after a")
+    print("closed-form polynomial reduction. That it equals odd(k)^2 * 2^E(k) is checked")
+    print("k by k here, not proven for all k.")
     print()
 
     # -----------------------------------------------------------------

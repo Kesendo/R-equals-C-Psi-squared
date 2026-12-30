@@ -1,7 +1,9 @@
+using System.Numerics;
 using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.F86.Item1Derivation;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Probes;
 using Xunit.Abstractions;
 
 namespace RCPsiSquared.Core.Tests.F86.Item1Derivation;
@@ -37,6 +39,36 @@ public class C2FullBlockPairAnatomyTests
         int totalPairs = anatomy.Block.Basis.MTotal * anatomy.Block.Basis.MTotal;
         Assert.True(anatomy.K90Pair <= totalPairs, $"N={N}: K_90_pair ≤ dim²");
         Assert.True(anatomy.K99Pair >= anatomy.K90Pair, $"N={N}: K_99 ≥ K_90");
+    }
+
+    // The contributions are a splitting of K_b: their signed sum is ∂S/∂J_b, here by differences of
+    // S(t) = ⟨ρ(t)|S_kernel|ρ(t)⟩ over the coupling of the one bond (five points, error ~ h⁴).
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void Contributions_AddUpToTheDerivativeOfTheSignal(int N)
+    {
+        var anatomy = C2FullBlockPairAnatomy.Build(C2Block(N));
+        var decomp = anatomy.Block.Decomposition;
+        var probe = DickeBlockProbe.Build(anatomy.Block);
+        var kernel = SpatialSumKernel.Build(anatomy.Block);
+        double j = anatomy.Q * anatomy.Block.GammaZero;
+        const double h = 2e-4;
+
+        double Signal(int bond, double shift)
+        {
+            var evd = (decomp.D + (Complex)j * decomp.MhTotal + (Complex)shift * decomp.MhPerBond[bond]).Evd();
+            var c = evd.EigenVectors.Inverse() * probe;
+            var rho = evd.EigenVectors * c.MapIndexed((i, ci) => Complex.Exp(evd.EigenValues[i] * anatomy.T) * ci);
+            return rho.ConjugateDotProduct(kernel * rho).Real;
+        }
+
+        for (int b = 0; b < anatomy.KPerBond.Count; b++)
+        {
+            double derivative = (8 * (Signal(b, h) - Signal(b, -h)) - (Signal(b, 2 * h) - Signal(b, -2 * h))) / (12 * h);
+            Assert.Equal(derivative, anatomy.KPerBond[b], precision: 7);
+            Assert.True(Math.Abs(derivative) > 0.01, $"bond {b}: K = {derivative:G3} is too small to tell");
+        }
     }
 
     [Fact]

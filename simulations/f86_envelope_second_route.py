@@ -126,7 +126,7 @@ def _k_at_q_c2(q, N):
             if l != i and (jk[1] if jk[0] == l else jk[0]) == i:
                 W[l, idx] = 1.0
     Xs = [Ri @ f89.build_per_bond_M(b, N, basis, de) @ R for b in range(N - 1)]
-    return _k_functions(ev, R, Ri, c0, W, Xs, 1.0)
+    return _k_functions(ev, R, Ri, c0, W, Xs, 1.0)  # not 2: build_per_bond_M is the derivative in F89's J, twice F86's
 
 
 def _k_at_q_block(q, model):

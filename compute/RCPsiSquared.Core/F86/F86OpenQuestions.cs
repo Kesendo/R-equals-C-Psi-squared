@@ -17,7 +17,7 @@ public static class F86OpenQuestions
             "Endpoint and Flanking (four chain lengths each, canonical peaks) miss a line by up to " +
             "1.3e-3 and 4.2e-4, Mid and CentralSelfPaired have two points. Tier 1 derivation requires " +
             "the lift analytically from the " +
-            "rank-1-bridge + intra-dispersion structure (F89 AT-locked F_a/F_b floor + " +
+            "rank-1-bridge + intra-dispersion structure (the 2×2 model's floor + the " +
             "intra-channel dispersion lift; the inter-coupling octic-residual lift suspicion " +
             "is refuted, two-dial scout 2026-06-11) per PROOF_F90_F86C2_BRIDGE.md.",
             "Direction (b''): full block-L analytical lift via F89 cyclotomic Φ_{N+1}. The " +
@@ -32,8 +32,8 @@ public static class F86OpenQuestions
             "Item 4': extend 4-mode construction to c≥3",
             "Which modes a reduced model at c≥3 needs. One quartet (|c_{2k−1}⟩, |c_{2k+1}⟩, |u_0^{(k)}⟩, " +
             "|v_0^{(k)}⟩) per adjacent-channel pair (HD=2k−1, HD=2k+1), k ∈ {1, …, c−1}, gives 3c−2 modes " +
-            "and no answer: at c=3, N=5..7, K_b ≡ 0, because of these modes the reading sees |c_1⟩ " +
-            "alone, and every bond carries |c_1⟩ out of their span (MultiKResonanceScanTests).",
+            "and no answer at any c≥3: K_b ≡ 0, because of these modes the reading sees |c_1⟩ " +
+            "alone, and every bond carries |c_1⟩ out of their span (MultiKResonanceScanTests; PROOF_F86E_INTER_CHANNEL_LIMIT, Section 8).",
             "Take in the directions M_H_per_bond[b]·|c_1⟩ that the quartets leave out, or go by F89's " +
             "path-k machinery (PROOF_F90_F86C2_BRIDGE.md, Item 4'); check against the full block-L at " +
             "c=3, c=4 first.",

@@ -8,9 +8,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// closed form: α = 0 at popcount-mirror; α = C(N, N/2) / (2·(C(N, n_other) +
 /// C(N, N/2))) at K-intermediate (one of n_p, n_q equals N/2 at even N, n_other
 /// is the other); α = 1/2 generic. Π²-odd / memory = 0 at the HD = N
-/// Π²-classical anchor (GHZ_N, Bell-states, intra-complements). The HD = N anchor
-/// connects to F60: GHZ_N has pair-CΨ = 0 (partial-trace) and Π²-EVEN-only content
-/// (projection): two orthogonal readings of the same "classical" classification.</para>
+/// Π²-classical anchor (GHZ_N, Bell-states, intra-complements).</para>
 ///
 /// <para>Canonical statement, structural reasons (Krawtchouk reflection
 /// K_{N−n}(s; N) = (−1)^s K_n(s; N) at popcount-mirror; K_{N/2}(s; N) = 0 for odd s
@@ -36,8 +34,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         (X⊗N · σ_α · X⊗N = (−1)^{bit_b(α)} · σ_α):
 ///         <see cref="IsHdComplement"/> (HD = N pair states: GHZ_N, Bell, intra-complements),
 ///         <see cref="IsDickeMirror"/> (Dicke-mirror multi-state, 2n + 1 = N).
-///         Two structurally-distinct state-class families, one shared root. F60
-///         (pair-CΨ = 0) and F88b (Π²-odd = 0) are two access paths to this same root.</item>
+///         Two structurally-distinct state-class families, one shared root.</item>
 ///   <item><b>Popcount-weight invariance</b>
 ///         (kernel of L = span{P_n}, only sees w_n = Σ_i |c_i|² · [popcount(b_i) = n]):
 ///         <see cref="StaticFraction"/>, and indirectly any multi-state superposition

@@ -90,7 +90,7 @@ public class C2SvdBlockProjectedMagnitudeTests
     public void EvenN_DegenerateTop_ProjectedMagnitude_DiffersFromSingleVectorAtSomeBond(int N)
     {
         // At even N (RankTop=2) the projector includes both directions of the degenerate
-        // top eigenspace. The single-vector V_b[2,3]² captures only the library-tiebreaker
+        // top eigenspace. The single-vector V_b[2,3]² captures only the reflection-even
         // direction; the projected version is generally LARGER (or at minimum different)
         // because it sums the contributions across the 2D top eigenspace. At least one bond
         // must show a non-trivial difference.
@@ -126,10 +126,7 @@ public class C2SvdBlockProjectedMagnitudeTests
         // HWHM-mapping hypothesis of (a'') was retired 2026-05-11 in favour of the F90
         // bridge path; the SVD-block magnitude itself remains a valid library-invariant
         // diagnostic, and this test continues to verify it splits per bond class):
-        // Endpoint and Interior must produce distinguishable mean magnitudes. Existing
-        // C2BondCoupling CrossBlockWitnesses already shows Endpoint < Interior in
-        // |V_b cross|_F at c=2 N=5..8 (PROOF_F86B_UNIVERSAL_SHAPE Statement 2, anchor table). Our SVD-block
-        // magnitude is a different observable but should still split per bond class.
+        // Endpoint and Interior must produce distinguishable mean magnitudes.
         var m = C2SvdBlockProjectedMagnitude.Build(C2Block(N));
         double endpoint = m.NormalisedRatioMean(BondClass.Endpoint);
         double interior = m.NormalisedRatioMean(BondClass.Interior);

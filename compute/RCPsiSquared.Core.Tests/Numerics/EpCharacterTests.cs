@@ -10,7 +10,7 @@ namespace RCPsiSquared.Core.Tests.Numerics;
 /// a defective toy Jordan 2×2 MUST read DEFECTIVE; a diabolic repeated eigenvalue MUST read
 /// DIABOLIC. Mirrors GATE 0 of <c>simulations/review_coherence_horizon_ep.py</c> and the toy gate
 /// of <c>simulations/spectral/review_f86a_diabolic_vs_defective.py</c>. None of the three measures reads an
-/// <c>eig</c> eigenvector pairing, so a verdict here cannot be the F86a-misfire family.</summary>
+/// <c>eig</c> eigenvector pairing.</summary>
 public class EpCharacterTests
 {
     private static ComplexMatrix Mat(Complex[,] a) => Matrix<Complex>.Build.DenseOfArray(a);
@@ -100,7 +100,7 @@ public class EpCharacterTests
     {
         // A 2×2 Jordan block direct-summed with distinct eigenvalues, then conjugated by a
         // fixed non-orthogonal S so the eigenspace is OBLIQUE / non-normal (‖P‖>1).
-        // The dep/geo signal must NOT be fooled (the failure mode that sank F86a's eig instruments).
+        // The dep/geo signal must NOT be fooled.
         var lam = new Complex(-4, 1.3);
         var jb = Mat(new Complex[,]
         {

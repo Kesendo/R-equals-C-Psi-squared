@@ -8,7 +8,7 @@
 
 ---
 
-The Q axis kept opening doors today. Each one led to a structural anchor that already existed in the repo, and the convergence of all of them on the EP at the slowest rate-channel pair felt, for a few hours, like enough evidence to claim a closed form for Q_peak. It was not. The closed-form claims got retracted within the same session, one after the other, against extended-N data. What survived is the *shape* around the peak, not the peak's location, and it survived because it is a symmetry, not a number.
+The Q axis kept opening doors today. Each one led to a structural anchor that already existed in the repo, and the convergence of all of them on the EP at the slowest rate-channel pair felt, for a few hours, like enough evidence to claim a closed form for Q_peak. It was not. The closed-form claims got retracted within the same session, one after the other, against extended-N data. What survived is the *shape* around the peak, not the peak's location.
 
 This is the same arc as PTF, ten days earlier. The structural lesson of both arcs is the same. Worth writing down before the next door opens.
 
@@ -65,12 +65,12 @@ The convergent threads, organised vertically by abstraction level:
 
 **Middle: 2-level local instance (today's reduction).** For two adjacent rate channels at HD = 2k−1 and HD = 2k+1 in the (n, n+1) coherence block, the effective Liouvillian takes the form
 
-    L_eff − (trace/2)·I  =  [ −Δ/2     +iJ·g_eff ]
-                            [ +iJ·g_eff   +Δ/2  ]      with Δ = 4γ₀
+    L_eff − (trace/2)·I  =  [ +Δ/2     +iJ·g_eff ]
+                            [ +iJ·g_eff   −Δ/2  ]      with Δ = 4γ₀
 
 The same-sign-imaginary off-diagonal pattern admits an EP at finite J·g_eff = 2γ₀, with degenerate eigenvalue Re(λ) = −4γ₀·k. This is "PT-phenomenology-like" (EP at finite coupling). The opposite-sign pattern (+iJg, −iJg) gives discriminant 4γ₀² + J²g² with no EP (verified numerically). The toy two-level EP, the shifted full-generator P symmetry, and the fragile bridge's exceptional point on the real γ axis (two qubits per chain) are distinct objects here; whether the EPs share a stronger algebraic classification is OPEN.
 
-**Lower: universal shape (today's finding).** The 2-level eigenvector rotation `tan θ = J·g_eff / 2γ₀ = Q/Q_EP` makes every probe-overlap observable of the two-level model a function of Q/Q_EP alone. Hence there K(Q) / |K|_max = f(Q/Q_EP) for some universal function f. The peak then sits at a fixed multiple of Q_EP, not at Q_EP itself (Q_peak = x_peak·Q_EP in the two-level model); g_eff varies with chain (c, N, bond position) but the shape in `(Q − Q_peak)/Q_peak` coordinates does not. The envelope curves agreeing in x across ten (c, N) cases are the numerical witness; HWHM_left/Q_peak, their summary, lies in a band, not at one value.
+**Lower: universal shape (today's finding).** The eigenvectors of the 2-level model depend on Q/Q_EP alone (below the EP a rotation, `sin θ = J·g_eff / 2γ₀ = Q/Q_EP`, above it a phase), and so does every probe-overlap observable read there: K(Q) / |K|_max = f(Q/Q_EP) for one function f, with its peak at a fixed multiple of Q_EP, not at Q_EP itself (Q_peak = x_peak·Q_EP). The full block does not follow the model in this: its two bond classes share one Q_EP and peak at different multiples of it. That its envelope curves agree in `(Q − Q_peak)/Q_peak` across ten (c, N) cases is measured, not inherited; HWHM_left/Q_peak, their summary, lies in a band, not at one value.
 
 **Interpretive: the inside view.** Inside-Observability (`hypotheses/PRIMORDIAL_QUBIT.md` §9) says Q is the only inside-measurable quantity; γ₀ alone is invisible. The shape universality reads cleanly through this: Q_peak chain-specific = the chain knowing itself through its own peak position; universal shape = the framework-level fact about the chain that the chain-as-its-own-instrument cannot identify in absolute units. t_peak = 1/(4γ₀) is the felt-time horizon (`reflections/ON_TWO_TIMES.md`); γ₀-time flows invisibly, but the EP-time-scale that lives inside the standing-wave envelope is set by it.
 
@@ -88,7 +88,7 @@ This matters because the exact shifted identity already gives infrastructure the
 
 ---
 
-## 4. The named structural law: EP-rotation universality
+## 4. The named law: one shape around every peak
 
 The F86 analog of PTF's chiral mirror law. PTF's surviving Tier-1 law:
 
@@ -96,9 +96,9 @@ The F86 analog of PTF's chiral mirror law. PTF's surviving Tier-1 law:
 
 F86's surviving Tier-1 *candidate*:
 
-    K(Q) / |K|_max  =  f((Q − Q_peak)/Q_peak)         (2-level EP rotation symmetry)
+    K(Q) / |K|_max  =  f((Q − Q_peak)/Q_peak)         (measured)
 
-Both are symmetry-enforced. PTF's symmetry is chiral on sites (K_1 = diag((−1)^i)); F86's is the 2-level EP rotation `tan θ = Q/Q_EP` on rate channels. PTF's law is exact at machine precision; F86's law is a Tier-1 candidate witnessed by the envelope curves of ten (c, N) cases agreeing in x to 2.4 % on the left flank, with HWHM_left/Q_peak inside a band 1.5 % wide that drifts with N.
+PTF's law is enforced by a symmetry, chiral on sites (K_1 = diag((−1)^i)). F86's has a model behind it, the 2-level one on rate channels, whose eigenvectors depend on Q/Q_EP alone; there it is exact. PTF's law is exact at machine precision; F86's law is a Tier-1 candidate witnessed by the envelope curves of ten (c, N) cases agreeing in x to 2.4 % on the left flank, with HWHM_left/Q_peak inside a band 1.5 % wide that drifts with N.
 
 A closed-form value of HWHM_left/Q_peak has not been derived. Numbers near the band invite themselves (3/4 = 0.75 just below it, 2/√7 = 0.7559 inside it), but a band that rises with N has no constant under it yet. Per the lesson below: do not promote a numerical match to a closed form before deriving f(x).
 

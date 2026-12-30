@@ -6,34 +6,25 @@ using RCPsiSquared.Core.Resonance;
 
 namespace RCPsiSquared.Core.F86.JordanWigner;
 
-/// <summary>F86 Item 1' Direction (b'') JW track, T7 step C: per-bond cross-lens comparison
-/// between the EP-resonance lens (<see cref="C2BondLQPeakScan"/>: Q_peak/HWHM of
-/// ‖xB(Q)‖_F) and the K-resonance lens (<see cref="C2HwhmRatio"/>: Q_peak/HWHM of the
-/// time-evolved K_b(Q, t_peak) from <see cref="ResonanceScan"/>).
+/// <summary>F86 Item 1' Direction (b'') JW track, T7 step C: per bond, two curves over Q side by side,
+/// the norm ‖xB(Q)‖_F of the bond's matrix in the eigenbasis of L(Q) (<see cref="C2BondLQPeakScan"/>)
+/// and the resonance curve max_t |K_b(Q, t)| (<see cref="C2HwhmRatio"/>, from
+/// <see cref="ResonanceScan"/>).
 ///
-/// <para>The two lenses measure different aspects of the bond's dynamics:</para>
+/// <para>They read different things:</para>
 /// <list type="bullet">
-///   <item><b>EP-lens</b>: detects the L(Q)-eigenbasis singularity at Q ≈ Q_EP_b, where
-///   R(Q) becomes degenerate. Sharp peak (HWHM small relative to Q_peak), bond-position-
-///   distinct Q_peak (= bond's effective Q_EP).</item>
-///   <item><b>K-lens</b>: detects the time-averaged K-resonance K_b(Q, t_peak)
-///   ≈ 2·Re⟨ρ(t_peak) | S·∂_J ρ(t_peak)⟩, smoothed by the Frechet-derivative integral over
-///   the eigenmode lifetimes. Broad peak (HWHM ≈ 0.75·Q_peak), bond-relatively-uniform
-///   Q_peak (near the bare fixed-τ peak BareDoubledPtfXPeak ≈ 2.197, in units of Q_EP) but
-///   bond-distinct K_max and HWHM.</item>
+///   <item><b>EP-lens</b>: ‖R(Q)⁻¹·M_b·R(Q)‖_F is large where the eigenvector matrix R(Q) is badly
+///   conditioned, beside the exceptional points of the block. These belong to the block and not to a
+///   bond: on the default grid all bonds peak beside the same one (N = 5..8), and only the height
+///   depends on the bond.</item>
+///   <item><b>K-lens</b>: a broad curve (HWHM_left ≈ 0.75·Q_peak) whose Q_peak, height and width
+///   depend on the bond's position.</item>
 /// </list>
 ///
-/// <para>Empirical observation: the two Q_peaks differ. EP-Q_peak = Q_EP_b ≈ 1/g_eff_b
-/// (bond-position-distinct via OBC sine-mode amplitude); K-Q_peak ≈ 2.197 · Q_EP_b
-/// (BareDoubledPtfXPeak universality). The K-Q_peak is MORE bond-uniform than the
-/// EP-Q_peak because the Frechet-derivative integral smooths bond-position dependence.
-/// HWHM_left/Q_peak gap of factor ~10 between lenses (sharp vs broad).</para>
+/// <para>So the ratio of the two Q_peaks compares a bond's resonance with an exceptional point of
+/// the block.</para>
 ///
-/// <para><b>Class-level Tier: Tier2Verified.</b> Numerical cross-lens comparison; the
-/// closed-form relation between the two lenses is open. Tier1 promotion path: derive the
-/// K-resonance closed-form via Frechet integral over the EP-projected MhPerBond[b]
-/// matrix elements, yielding K-Q_peak / K-HWHM as analytical functions of EP-Q_peak +
-/// dispersion ε_k.</para>
+/// <para><b>Class-level Tier: Tier2Verified.</b> Both curves are computed on a grid.</para>
 ///
 /// <para>Anchors: <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1' Direction (b'') (JW track) +
 /// <c>docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md</c>.</para>
@@ -98,7 +89,7 @@ public sealed class C2BondLensComparison : Claim
         $"c=2 BondLensComparison (N={Block.N}, {Bonds.Count} bonds, EP vs K)";
 
     public override string Summary =>
-        $"per-bond Q_peak / HWHM cross-lens diagnostic at c=2 N={Block.N} ({Tier.Label()})";
+        $"per bond, the peak of ‖xB(Q)‖_F beside the peak of the resonance curve, c=2 N={Block.N} ({Tier.Label()})";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -113,9 +104,9 @@ public sealed class C2BondLensComparison : Claim
     }
 }
 
-/// <summary>One bond's cross-lens witness: pairs EP-lens (sharp ‖xB(Q)‖_F resonance) with
-/// K-lens (broad K_b(Q, t_peak) resonance) for direct comparison. Both lenses are
-/// F71-mirror-invariant individually; this witness exposes them side-by-side.</summary>
+/// <summary>One bond's row: the peak of ‖xB(Q)‖_F on the scan's grid beside the peak of
+/// the bond's own resonance curve max_t |K_b(Q, t)|. Both are invariant under the F71
+/// mirror.</summary>
 public sealed record BondLensComparisonWitness(
     int Bond,
     BondClass BondClass,

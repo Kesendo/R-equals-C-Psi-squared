@@ -13,7 +13,7 @@ namespace RCPsiSquared.Core.Decomposition;
 /// basis. Neighbouring quartets share a channel-uniform vector, so all c−1 together span at
 /// most 3c−2 modes.
 ///
-/// <para>As a model of the K-curve this basis gives K ≡ 0 at c = 3 (N = 5, 6, 7): the reading
+/// <para>As a model of the K-curve this basis gives K ≡ 0 at every c ≥ 3: the reading
 /// sees |c_1⟩ alone of its modes, and every bond carries |c_1⟩ out of their span
 /// (<c>docs/proofs/PROOF_F86B_OBSTRUCTION.md</c> Item 2).</para>
 /// </summary>
@@ -37,10 +37,10 @@ public sealed class MultiKBasis
 
     /// <summary>Build the multi-k basis. Each k ∈ {1, …, c−1} provides a quartet; the
     /// channel-uniform vector |c_{2k+1}⟩ is shared between adjacent quartets (it's both the
-    /// "+1" of pair k and the "−1" of pair k+1), so we deduplicate. The c−2 shared
-    /// channel-uniforms plus possible non-orthogonal SVD-top vectors across HD subspaces
-    /// mean the full candidate set is over-complete; we run Gram-Schmidt with a tolerance
-    /// to extract an orthonormal subset of rank ≤ 3c−2.</summary>
+    /// "+1" of pair k and the "−1" of pair k+1), so we deduplicate. |v_0^{(k)}⟩ and |u_0^{(k+1)}⟩
+    /// lie at the same Hamming distance and are not orthogonal to one another (overlap 0.914 at
+    /// N = 5, c = 3); Gram-Schmidt makes them so. Every top vector is orthogonal to the
+    /// channel-uniform ones.</summary>
     public static MultiKBasis Build(CoherenceBlock block, double orthoTolerance = 1e-10)
     {
         if (block.C < 2)

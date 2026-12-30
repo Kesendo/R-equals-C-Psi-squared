@@ -27,34 +27,25 @@ namespace RCPsiSquared.Core.F86;
 /// </list>
 ///
 /// <para><b>Tier outcome: Tier2Verified.</b> What the numbers carry: a Q_peak pair on either
-/// side of 2 with poles of size about 1/2 (exactly symmetric at N = 5, drifting after), and an
-/// HWHM/Q* pair lifted above the 1/2 baseline by r between 0.50 and 0.57. The 2026-05-07 Direction (α) attempt extracted
-/// an algebraic composition-reading of r_Q via two existing Tier 1 facts. The 2026-05-08
-/// code review reclassified Direction (α)'s "no sign split in the polarity-Bloch projection"
-/// finding as <b>structurally tautological under the uniform-J 4-mode reduction</b> rather
-/// than an empirical falsification: the 4-mode L_eff(Q) is bond-summed by design (see
-/// <see cref="Decomposition.FourModeEffective.LEffAtQ"/>), so its eigenstates cannot
-/// carry bond-class information no matter the projection axis. The bond-class signature
-/// must enter through dL/dJ_b per-bond V_b in the K-resonance, not through L_eff spectrum.</para>
+/// side of 2 with poles of size about 1/2 (at N = 5 symmetric about 2 to 10⁻⁴, drifting after), and
+/// an HWHM/Q* pair lifted above the 1/2 baseline by r/2 with r between 0.50 and 0.57. Nothing here
+/// derives them. The eigenstates of the 4-mode L_eff(Q) cannot carry a bond's class, because
+/// L_eff is summed over the bonds (<see cref="Decomposition.FourModeEffective.LEffAtQ"/>); the
+/// class enters through dL/dJ_b in the response.</para>
 ///
-/// <para>The composition-reading itself stands:</para>
+/// <para><b>r_Q in other units.</b> With g_eff(N, b) := 4.39382 / Q_peak(N, b),</para>
 ///
 /// <code>
-///   r_Q(N, b) = BareDoubledPtfXPeak · Q_EP(N, b) − 2 = 4.39382 / g_eff(N, b) − 2
+///   r_Q(N, b) = 4.39382 / g_eff(N, b) − 2,   4.39382 = 2·BareDoubledPtfXPeak
 /// </code>
 ///
-/// where <see cref="Item1Derivation.C2HwhmRatio.BareDoubledPtfXPeak"/> = 2.196910 (universal
-/// in C2HwhmRatio, Tier 1 derived) and Q_EP(N, b) = 2/g_eff(N, b) (F86 Statement 1, Tier 1
-/// derived). This is mathematically tautological if g_eff is defined via Q_peak inversion;
-/// the genuine Tier-1 content is the universality of BareDoubledPtfXPeak, so the bond-class
-/// signature must live entirely in g_eff(N, b). The polarity-pair signature {−0.5, +0.5} of
-/// r_Q is then the polarity-layer fingerprint operationalised via the universal-shape
-/// constant. See <see cref="ClosedFormCompositionNote"/>. What remains open is the closed-form
-/// g_eff(N, b) per bond class. Direction (α)-test g_eff_E ≈ σ_0(N)·√(3/8) misses by
-/// 0.011 to 0.016 for N ≥ 6 and by 0.052 at N = 5; it does not pin. This inherits A3's
-/// <see cref="Item1Derivation.C2InterChannelAnalytical"/> Tier 2 obstruction at the
-/// |u_0⟩, |v_0⟩ closed-form level. The <see cref="PendingDerivationNote"/> carries the
-/// refined next directions (α'), (β'); (γ') was tested and refuted 2026-05-14.</para>
+/// <para>which is Q_peak − 2 again, a definition and no derivation
+/// (<see cref="Item1Derivation.C2HwhmRatio.BareDoubledPtfXPeak"/>). This g_eff(N, b) is not the
+/// g_eff of Statement 1: a block has one exceptional point of its two-level model, Q_EP = 2/σ_0
+/// (0.70 to 0.72 at N = 5..8), the same for all its bonds. What is open is a formula for the number
+/// per bond; σ_0(N)·√(3/8) misses the Endpoint values by 0.011 to 0.016 for N ≥ 6 and by 0.052
+/// at N = 5. The <see cref="PendingDerivationNote"/> keeps the directions (α'), (β') and the
+/// refuted (γ').</para>
 ///
 /// <para><b>Block-independent meta-claim:</b> registered at the F86 KB root for any block,
 /// not just c=2, mirroring <see cref="LocalGlobalEpLink"/>. The witnesses pin the concrete
@@ -85,10 +76,9 @@ public sealed class PolarityInheritanceLink : Claim
         "Pi2KnowledgeBase: QubitDimensionalAnchorClaim + PolarityLayerOriginClaim + HalfAsStructuralFixedPointClaim";
 
     /// <summary>The parallel Locus 5 comparison between F86 EP structures and FRAGILE_BRIDGE's
-    /// threshold EP2 on the real γ axis at two qubits per chain (<see cref="LocalGlobalEpLink"/>, OpenQuestion after the
-    /// F86a-retraction 2026-06-21: the full block is genuinely non-normal on the real axis, its
-    /// narrow real-axis defective seeds are certified at N=5,7,9 and classified at N=11, and whether it has an off-axis
-    /// defective EP at all is open). This claim is the symmetry-side twin: F86 bond-class split
+    /// threshold EP2 on the real γ axis at two qubits per chain (<see cref="LocalGlobalEpLink"/>, OpenQuestion:
+    /// the full block has exceptional points of its own, and how they are related to these two is
+    /// open). This claim is the symmetry-side twin: F86 bond-class split
     /// inherits from the polarity-layer pair via the 0.5-shift ρ = (I + r·σ)/2.</summary>
     public string ParallelLocusReference =>
         "compute/RCPsiSquared.Core/F86/LocalGlobalEpLink.cs (Locus 5, classification comparison)";
@@ -105,44 +95,28 @@ public sealed class PolarityInheritanceLink : Claim
     /// this is a frozen empirical anchor, not a live-recomputed Claim.</summary>
     public IReadOnlyList<PolarityWitness> Witnesses => _polarityWitnesses;
 
-    /// <summary>Composition reading from the 2026-05-07 Direction (α) attempt: the per-bond
-    /// r_Q(N, b) reduces to a composition of two existing Tier 1 facts in the c=2 chain:
+    /// <summary>r_Q(N, b) = Q_peak(N, b) − 2 in the units of a per-bond g_eff:
     ///
     /// <code>
-    ///   r_Q(N, b) = Q_peak(N, b) − 2 = BareDoubledPtfXPeak · Q_EP(N, b) − 2
-    ///             = (BareDoubledPtfXPeak · 2 / g_eff(N, b)) − 2
-    ///             = 4.39382 / g_eff(N, b) − 2
+    ///   g_eff(N, b) := 4.39382 / Q_peak(N, b),   r_Q(N, b) = 4.39382 / g_eff(N, b) − 2
     /// </code>
     ///
-    /// where:
-    /// <list type="bullet">
-    ///   <item><see cref="Item1Derivation.C2HwhmRatio.BareDoubledPtfXPeak"/> = 2.196910 is the
-    ///         universal post-EP Q_peak/Q_EP ratio (Tier 1 derived in C2HwhmRatio).</item>
-    ///   <item>Q_EP(N, b) = 2 / g_eff(N, b) per F86 Statement 1 (Tier 1 derived).</item>
-    /// </list>
+    /// with 4.39382 = 2·<see cref="Item1Derivation.C2HwhmRatio.BareDoubledPtfXPeak"/>, the peak of the
+    /// bare model's fixed-τ = 1 slice (its envelope peaks at
+    /// <see cref="Item1Derivation.C2BareDoubledPtfClosedForm.EnvelopeXPeak"/> = 1.7141), read against
+    /// the envelope Q_peak of the full block. A definition: it inverts Q_peak and derives nothing.
     ///
-    /// <para><b>Tier reading:</b> the composition itself is mathematically a tautology when
-    /// g_eff(N, b) is defined as 4.39382 / Q_peak(N, b); that just inverts Q_peak. The
-    /// genuine structural content is that <see cref="Item1Derivation.C2HwhmRatio.BareDoubledPtfXPeak"/>
-    /// is universal (g_eff-invariant in dimensionless x = Q/Q_EP), so the bond-class signature
-    /// must live entirely in g_eff(N, b). BareDoubledPtfXPeak is the fixed-τ = 1 slice's peak
-    /// (the bare envelope peaks at <see cref="Item1Derivation.C2BareDoubledPtfClosedForm.EnvelopeXPeak"/>
-    /// = 1.7141), and g_eff here is defined on it, read against the envelope Q_peak. So defined,
-    /// g_eff_Endpoint = 1.746, 1.703, 1.716, 1.728 and g_eff_Interior = 2.963, 2.807, 2.750,
-    /// 2.727 (N = 5..8). σ_0(N)·√(3/8) misses the Endpoint values by 0.011 to 0.016 for N ≥ 6
-    /// and by 0.052 at N = 5; σ_0(N) alone misses the Interior values by 0.005 and 0.078 at
-    /// N = 6, 7, by 0.112 at N = 8 and by 0.197 at N = 5. Closed-form g_eff(N, b) thus inherits
-    /// A3's <see cref="Item1Derivation.C2InterChannelAnalytical"/> Tier 2 obstruction at the
-    /// |u_0⟩, |v_0⟩ closed-form level,the per-class g_eff witness numbers are pinned but not
-    /// derived from σ_0(N) at tolerance 0.005.</para></summary>
+    /// <para>In these units g_eff_Endpoint = 1.746, 1.703, 1.716, 1.728 and g_eff_Interior = 2.963,
+    /// 2.807, 2.750, 2.727 (N = 5..8). σ_0(N)·√(3/8) misses the Endpoint values by 0.011 to 0.016
+    /// for N ≥ 6 and by 0.052 at N = 5; σ_0(N) alone misses the Interior values by 0.005 and 0.078
+    /// at N = 6, 7, by 0.112 at N = 8 and by 0.197 at N = 5. No formula for g_eff(N, b) is
+    /// held.</para></summary>
     public string ClosedFormCompositionNote =>
-        "r_Q(N, b) = BareDoubledPtfXPeak · Q_EP(N, b) − 2 = 4.39382 / g_eff(N, b) − 2 " +
-        "(composition of C2HwhmRatio.BareDoubledPtfXPeak and F86 Statement 1's Q_EP = 2/g_eff). " +
-        "The polarity-pair signature {−0.5, +0.5} of r_Q is the polarity-layer fingerprint " +
-        "operationalised via BareDoubledPtfXPeak (the fixed-τ = 1 slice's peak; g_eff is defined on it). " +
-        "Per class, g_eff_E = 1.703..1.746 and g_eff_I = 2.727..2.963 across N=5..8. Direction-(α) test " +
-        "g_eff_E ≈ σ_0(N)·√(3/8) misses by 0.011..0.016 for N ≥ 6 and by 0.052 at N = 5. Closed-form " +
-        "g_eff(N, b) inherits C2InterChannelAnalytical's Tier 2 obstruction.";
+        "r_Q(N, b) = 4.39382 / g_eff(N, b) − 2 with g_eff(N, b) := 4.39382 / Q_peak(N, b) and " +
+        "4.39382 = 2·BareDoubledPtfXPeak (the bare model's fixed-τ = 1 peak): Q_peak − 2 in other " +
+        "units, a definition. Per class, g_eff_E = 1.703..1.746 and g_eff_I = 2.727..2.963 across " +
+        "N=5..8. g_eff_E ≈ σ_0(N)·√(3/8) misses by 0.011..0.016 for N ≥ 6 and by 0.052 at N = 5. " +
+        "No formula for g_eff(N, b) is held.";
 
     /// <summary>Tier 2 empirical witness (sub-pattern): the value of
     /// Q_peak_Endpoint + Q_peak_Interior across c=2 N=6..8 (4.146, 4.158, 4.154; 4.000 at
@@ -155,54 +129,40 @@ public sealed class PolarityInheritanceLink : Claim
     /// witness it is.</summary>
     public const double EmpiricalSumQPeakAsymptote = 4.15;
 
-    /// <summary>The unresolved analytical piece: the per-bond r(N, b) closed form. The
-    /// composition r_Q = BareDoubledPtfXPeak · Q_EP − 2 is mathematically tautological
-    /// (g_eff is defined by Q_peak inversion in the empirical pipeline); the genuine open piece
-    /// is the closed-form g_eff(N, b) which inherits A3's |u_0⟩, |v_0⟩ Tier 2 obstruction.</summary>
+    /// <summary>What is open: a formula for r(N, b), equivalently for g_eff(N, b).</summary>
     public string PendingDerivationNote =>
         "Tier 2 verified: F86 bond-class split inherits structurally from the polarity-layer " +
         "pair {−0.5, +0.5} at d=2. The decomposition Q_peak ≈ 2 + r and HWHM/Q* ≈ 1/2 + r·(1/2) " +
         "reads across c=2 N=5..8 with mean Q_peak 2.000 at N = 5 and 2.073..2.079 at N = 6..8, " +
         "Interior r_HWHM 0.505..0.520 rising with N (above HalfAsStructuralFixedPoint, not locked to it).\n\n" +
-        "## Composition-reading (2026-05-07 Direction (α) attempt)\n\n" +
-        "r_Q(N, b) = BareDoubledPtfXPeak · Q_EP(N, b) − 2 = 4.39382 / g_eff(N, b) − 2.\n" +
-        "Composition of two Tier 1 facts: BareDoubledPtfXPeak (= 2.196910 universal in " +
-        "C2HwhmRatio) and Q_EP = 2/g_eff (F86 Statement 1). Caveat: mathematically tautological " +
-        "if g_eff is defined via Q_peak inversion. The genuine Tier-1 content is the universality " +
-        "of BareDoubledPtfXPeak,bond-class signature lives entirely in g_eff(N, b). The " +
-        "polarity-pair signature {−0.5, +0.5} of r_Q is then the polarity-layer fingerprint " +
-        "operationalised via the universal-shape constant. See ClosedFormCompositionNote.\n\n" +
-        "## What was tried this session (Direction (α))\n\n" +
+        "## r_Q in g_eff's units\n\n" +
+        "r_Q(N, b) = 4.39382 / g_eff(N, b) − 2 with g_eff(N, b) := 4.39382 / Q_peak(N, b): Q_peak − 2 in " +
+        "other units, a definition. It is not the g_eff of Statement 1, of which a block has one for all its " +
+        "bonds. See ClosedFormCompositionNote.\n\n" +
+        "## What was tried (Direction (α), 2026-05-07)\n\n" +
         "Per-bond polarity-Bloch projection of ρ_K(Q_peak, t_peak) onto channel-uniform " +
         "polarity axes (c_1 ± c_3)/√2 in the 4-mode basis B = [c_1, c_3, u_0, v_0].\n" +
         "Result: r_polarity(N, b) ≈ +0.39 → +0.21 across N=5..8 (decays with N), POSITIVE " +
         "for both bond classes (no sign split). Does not match r_Q (= ±0.5) or r_H (= ≈ +0.5) " +
         "at tolerance 0.005.\n\n" +
-        "## Structural reframing (2026-05-08 code review)\n\n" +
-        "Direction (α) is **structurally tautological under the uniform-J 4-mode reduction**, " +
-        "not an empirical falsification. The 4-mode L_eff(Q) = D_eff + Q·γ₀·MhTotalEff is " +
-        "**bond-summed by design** (FourModeEffective.LEffAtQ). Per-bond information enters " +
-        "ONLY through the per-bond MhPerBondEff[b] used in the Duhamel K_b(Q, t) evaluation, " +
-        "NOT through the L_eff spectrum or eigenstates. Any attempt to extract the bond-class " +
-        "signature from the 4-mode L_eff EIGENSTATES alone (Direction (α)'s polarity-Bloch " +
-        "projection at t_peak) is therefore guaranteed to be bond-class-blind by construction. " +
-        "What looked like 'empirical falsification' is actually the design constraint that " +
-        "L_eff is the same operator for every bond at uniform J. The bond-class signature " +
-        "lives in the K-resonance via per-bond V_b, not in the L_eff spectrum.\n\n" +
+        "## Why it could not tell the classes apart\n\n" +
+        "The 4-mode L_eff(Q) = D_eff + Q·γ₀·MhTotalEff is summed over the bonds (FourModeEffective.LEffAtQ), " +
+        "at uniform J the same operator for every bond. Per-bond information enters only through " +
+        "MhPerBondEff[b] in the Duhamel evaluation of K_b(Q, t), so no reading of L_eff's eigenstates alone " +
+        "carries a bond's class.\n\n" +
         "Direction (α)-test for g_eff_E: hypothesis g_eff_E ≈ σ_0(N)·√(3/8). Δ across N=5..8: " +
         "+0.052, −0.013, −0.016, −0.011. It does not pin. σ_0(N) alone for Interior g_eff " +
         "misses by 0.197 at N=5 and 0.112 at N=8.\n\n" +
         "## Refined next directions\n\n" +
-        "Reframed 2026-05-14: the F86b obstruction proof (PROOF_F86B_OBSTRUCTION.md, " +
-        "§ 'The diagnosis') establishes g_eff is the irreducible residue, not a spectral " +
-        "primitive, with no closed form by the six routes the effort opened. (α') and (β') " +
-        "are kept as the record of the closed-form effort; (γ') was tested and refuted.\n\n" +
+        "The F86b obstruction proof (PROOF_F86B_OBSTRUCTION.md) says of the six routes the " +
+        "effort opened why none reaches g_eff; whether a closed form exists is open. (α') and " +
+        "(β') are kept as the record of the closed-form effort; (γ') was tested and refuted.\n\n" +
         "(α') Full block-L per-bond Q_peak derivation from the K_b Duhamel formula (not 4-mode), " +
         "yielding g_eff(N, b) directly. Joins direction (b'') of C2HwhmRatio: numerically " +
-        "achieved via the F90 bridge (Tier 1, bit-exact), but the closed FORM is what the " +
-        "obstruction proof rules out.\n" +
-        "(β') Locus 5 EP-rotation × Locus 6 polarity inheritance: tan θ = Q/Q_EP combined with " +
-        "the polarity-pair shift to give r as a function of g_eff(N, b). Same residual.\n" +
+        "achieved via the F90 bridge (the same operator in F89's book); the closed FORM is open.\n" +
+        "(β') Locus 5 EP-rotation × Locus 6 polarity inheritance: the two-level eigenvectors, functions of " +
+        "Q/Q_EP alone, combined with the polarity-pair shift to give r as a function of g_eff(N, b). Q_EP is one " +
+        "per block, so by itself it gives no number per bond.\n" +
         "(γ') Asymptotic structural constant 1/g_eff_E + 1/g_eff_I ≈ 0.945 (the " +
         "EmpiricalSumQPeakAsymptote witness): tested and refuted 2026-05-14. " +
         "F86GammaEffClosureProbeTests fetched the clean per-F71-orbit g_eff (K_CC_pr " +
@@ -210,9 +170,7 @@ public sealed class PolarityInheritanceLink : Claim
         "means: the per-orbit pairwise 1/g_eff sums drift (no constant), and " +
         "Σ(1/g_eff) scales additively with orbit count (~0.91 for two orbits, ~1.27 for " +
         "three). The per-class value was an orbit-mixing artefact, the N≥9 multi-orbit caveat " +
-        "below already acting at N=5..8. Structurally inevitable: g_eff is not a spectral " +
-        "primitive, so a closure among 1/g_eff values cannot hold; the absolute closures " +
-        "live on the primitives γ₀ and y (Absorption Theorem), not g_eff.\n\n" +
+        "below already acting at N=5..8.\n\n" +
         "Interior r_HWHM is not 1/2: on the envelope it reads 0.505, 0.514, 0.518, 0.520 at N = 5..8 " +
         "and keeps rising (0.524 at N = 12); see PROOF_F86_QPEAK Open elements 5 for the " +
         "per-F71-orbit substructure inside the class mean.\n\n" +
@@ -233,12 +191,8 @@ public sealed class PolarityInheritanceLink : Claim
         "σ_0 passes 2√2 at N=7 and goes on rising, 2.8483 at N=9 and 2.8525 at N=10, toward " +
         "√(3 + 3√3) = 2.8629 (SigmaZeroLimitClaim).";
 
-    /// <summary>Tier 2 reflection: a Tier 1 sub-result (the closed-form composition for r_Q
-    /// via BareDoubledPtfXPeak · Q_EP) DID land in the Direction (α) attempt, but does not by
-    /// itself fully resolve r(N, b) because g_eff(N, b) is left open at the |u_0⟩, |v_0⟩
-    /// closed-form level (A3 inheritance). Flips to <c>true</c> on future closure of
-    /// g_eff(N, b) per the (α') / (β') paths documented in
-    /// <see cref="PendingDerivationNote"/>.</summary>
+    /// <summary>False: the numbers r(N, b) are read, not derived. Flips to <c>true</c> when a formula
+    /// for g_eff(N, b) is found.</summary>
     public bool IsAnalyticallyDerived => false;
 
     private PolarityInheritanceLink()
@@ -261,10 +215,9 @@ public sealed class PolarityInheritanceLink : Claim
         "F86 ↔ polarity layer: bond-class split inherits from ±0.5 pair";
 
     public override string Summary =>
-        "Tier2Verified: r_Q(N, b) = BareDoubledPtfXPeak · Q_EP(N, b) − 2 (composition-reading from " +
-        "C2HwhmRatio.BareDoubledPtfXPeak + F86 Statement 1's Q_EP = 2/g_eff); g_eff(N, b) closed " +
-        "form open (Direction (α)-test g_eff_E ≈ σ_0·√(3/8) misses by 0.011..0.016 for N ≥ 6 and " +
-        "by 0.052 at N = 5; inherits A3 Tier 2 obstruction)";
+        "Tier2Verified: Q_peak ≈ 2 + r and HWHM/Q* ≈ 1/2 + r/2 across c=2 N=5..8; no formula for r(N, b) is " +
+        "held (g_eff(N, b) := 4.39382/Q_peak is Q_peak in other units, and σ_0·√(3/8) misses its Endpoint " +
+        "values by 0.011..0.016 for N ≥ 6 and by 0.052 at N = 5)";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -278,7 +231,7 @@ public sealed class PolarityInheritanceLink : Claim
                 summary: "Q_peak ≈ 2 + r; Endpoint r = +0.517..+0.581 (positive pole), Interior r = −0.517..−0.389 (negative pole, drifting toward 2 with N); pair around d=2");
             yield return new InspectableNode("decomposition (HWHM/Q*)",
                 summary: "HWHM/Q* ≈ 1/2 + r·(1/2); Endpoint r = 0.553..0.563, Interior r = 0.505..0.520 rising with N (above HalfAsStructuralFixedPoint)");
-            yield return new InspectableNode("Tier 1 sub-result: r_Q closed-form composition",
+            yield return new InspectableNode("r_Q in g_eff's units (a definition)",
                 summary: ClosedFormCompositionNote);
             yield return InspectableNode.RealScalar(
                 "EmpiricalSumQPeakAsymptote (witness)", EmpiricalSumQPeakAsymptote, "F2");

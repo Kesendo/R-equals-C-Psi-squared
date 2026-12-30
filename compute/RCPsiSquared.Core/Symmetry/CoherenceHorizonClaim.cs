@@ -7,16 +7,16 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Where this sits</b> (returning-reader compass, so the EP-character seams stop tripping us):
 /// this is the <b>(1,1) SE-SE coherence block</b>'s real-axis <b>DEFECTIVE</b> √-EP — a single-particle
-/// ε-pair driven together by γ (a Jordan block, at the rung midpoint Re = −2γ). It is a DIFFERENT pair
+/// ε-pair driven together by γ (a Jordan block, at Re = −2γ for N = 2, 3 and below it from N = 4 on). It is a DIFFERENT pair
 /// from the same block's <b>−4γ DIABOLIC</b> point (a sum-coincidence ε_a−ε_b = ε_c−ε_d, semisimple,
 /// present already at γ=0). One free-fermion-kernel rule covers both: <i>defective</i> = a γ-driven
-/// single-particle coalescence (Jordan, √-branch, at a rung midpoint); <i>diabolic</i> = a
+/// single-particle coalescence (Jordan, √-branch); <i>diabolic</i> = a
 /// frequency-difference coincidence (semisimple, number-theoretic, at γ=0). The artifact-free test is
 /// <c>EpCharacterWitness</c> / <c>inspect --root epcharacter</c>. Convention: Q = J/γ in the carrier /
 /// (J/2)(XX+YY) normalization (the F89 octic's q = Q/2; see <c>docs/GLOSSARY.md</c> "The coupling ratio
 /// q and Q"). Siblings on the same EP-character seam: <c>F89Path3OcticEpClaim</c> (the (1,2) octic's
 /// on-axis diabolic), <c>experiments/spectral/F89_MONODROMY_MIRROR.md</c> (the (1,2) octic's off-axis defective
-/// branch points), <c>F86/LocalGlobalEpLink</c> (the N≥5 (1,2) block, non-normal-simple on axis).</para>
+/// branch points), <c>F86/LocalGlobalEpLink</c> (the (1,2) block's own points).</para>
 ///
 /// Q*(N) is the single-excitation EP, where the slowest mode of the (1,1) block coalesces:
 /// Q*(2)=1, Q*(3)=√2, Q*(4)=1.87874, Q*(5)=2.37367. Sweeping Q = J/γ downward, the slowest
@@ -56,8 +56,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// Consequence: the takeover of the FULL Liouvillian's clock is a second event, the handover Q_h where the
 /// split pair's darker real branch reaches the floor (an exact crossing between blocks of opposite (−1)^{n_XY}
 /// parity, never avoided), Q_h = Q* − ((2w2−1)/c)² to leading order (1.87854 / 2.37217 at N=4/5 against the
-/// EP's 1.87874 / 2.37367; equal at N=2,3), live at inspect --root horizon. So Q*(N) is at once a
-/// {0,2}-coherence EP (the erasure point, which climbs the ladder) and a band-edge crossing (Uhr 1 survives). The closed form
+/// EP's 1.87874 / 2.37367; equal at N=2,3), live at inspect --root horizon. So Q*(N) is a
+/// {0,2}-coherence EP (the erasure point, which climbs the ladder), and the band edge (Uhr 1, which survives)
+/// takes the clock over there at N = 2, 3 and at Q_h, just below it, from N = 4 on. The closed form
 /// (resolved 2026-06-13, single-excitation reduction): Q*(N) reduces 4^N → N² (the coalescing mode
 /// is single-excitation, so Q*(N) is the EP of the Haken-Strobl Liouvillian); at N=2,3 the pair are
 /// roots of λ²+4γλ+c·J²=0 (c=4, 2), giving Q* = 2/√c = 1, √2 exactly; at N≥4 the pair is collectively
@@ -78,9 +79,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/CoherenceHorizonWitness.cs</c>, the ladder + the eig
 /// phase-rigidity reading) and <c>inspect --root epcharacter</c>
 /// (<c>compute/RCPsiSquared.Diagnostics/Foundation/EpCharacterWitness.cs</c>, the ARTIFACT-FREE EP-
-/// character verdict: the non-eig sibling of <see cref="Numerics.PhaseRigidity"/> that confirms the
-/// EP is genuinely DEFECTIVE — Riesz ‖P‖, departure-from-normality ≈ 4, geometric mult 1 &lt; algebraic
-/// mult 2 — gate-first on a known defective + diabolic toy).</para>
+/// character verdict: the non-eig sibling of <see cref="Numerics.PhaseRigidity"/> that shows the
+/// EP to be DEFECTIVE: as Q → Q* the pair's split closes while the departure from normality of its 2×2
+/// compression stays near 4; gate-first on a known defective + diabolic toy).</para>
 ///
 /// <para>Typed parents: <see cref="ClockHandLadderClaim"/> (the horizon IS the clock's Q-floor made
 /// exact: where the coherence hand finally freezes) and <see cref="F2bXyChainSpectrumPi2Inheritance"/>
@@ -167,23 +168,24 @@ public sealed class CoherenceHorizonClaim : Claim
                 summary: "corrected 2026-06-13 (phase-rigidity review, superseding an earlier \"sector bifurcation at N=4\" " +
                          "reading that was an argmax-Re / Im-tracking artifact). The mode that coalesces at Q*(N) is the " +
                          "{0,2}-coherence (population/antisymmetric block, all weight on n_diff ∈ {0,2}; the split ½/½ and " +
-                         "⟨n_diff⟩=1 at N=2,3 only, w2 = 0.5072/0.5177 at N=4/5) at ALL N=2..5, a genuine square-root EP. CONFIRMED ARTIFACT-FREE (gate-first on known defective + diabolic " +
-                         "toys, diabolic control at γ=0): the coalescing pair has departure-from-normality ≈ 4 as the split→0, " +
-                         "geometric mult 1 < algebraic mult 2, Schur off-diagonal = the departure (the Jordan coupling), and the " +
-                         "two eigenvectors merge (|cos|→1). The eig-phase-rigidity r → 0 (the older read; r at Q* ≈ 0.0/0.015/0.026 " +
+                         "⟨n_diff⟩=1 at N=2,3 only, w2 = 0.5072/0.5177 at N=4/5) at ALL N=2..5, a genuine square-root EP, READ AS A LIMIT (gate-first on known defective + diabolic " +
+                         "toys, diabolic control at γ=0): as Q → Q* the pair's split closes as √(Q−Q*) while the departure from " +
+                         "normality of its 2×2 compression stays, 4 at N=2,3 and 3.89/3.76 at N=4/5 in units of γ, so at Q* two " +
+                         "equal eigenvalues share one eigenvector. The eig-phase-rigidity r → 0 (the older read; r at Q* ≈ 0.0/0.015/0.026 " +
                          "at N=3/4/5) is grid-sensitive (Kmax swings orders of magnitude under ΔQ=1e-3, sitting on the coalescence) " +
-                         "and is the F86a-misfire-prone family, so it CORROBORATES the EP here but is not load-bearing; the " +
-                         "defective-Jordan measure above is. Im ∝ √(Q−Q*). NO bifurcation at N=4. The band edge 2cos(π/(N+1)) " +
+                         "and small beside an exceptional point as well as at it, so it CORROBORATES the EP here but is not load-bearing; the " +
+                         "limit above is. NO bifurcation at N=4. The band edge 2cos(π/(N+1)) " +
                          "(Im = φ at N=4, √3 at N=5) is the " +
                          "co-located SURVIVOR, the γ-protected |vac⟩⟨ψ_k| coherence hand (Uhr 1, r ≈ 1, ⟨n_diff⟩=1 exactly), " +
                          "sharing the floor Re = −2γ with the coalescer at N=2,3 only: by the Absorption Theorem Re λ = −2γ⟨n_diff⟩, " +
                          "and from N=4 the coalescer's ⟨n_diff⟩ = 2w2 > 1 puts it below the floor; the clock's takeover is then the " +
-                         "handover Q_h = Q* − ((2w2−1)/c)², a second event (inspect --root horizon). So Q*(N) is at once a " +
-                         "{0,2}-coherence EP (the erasure point, climbs the ladder) and a band-edge crossing (Uhr 1 survives). " +
+                         "handover Q_h = Q* − ((2w2−1)/c)², a second event (inspect --root horizon). So Q*(N) is a " +
+                         "{0,2}-coherence EP (the erasure point, climbs the ladder), and the band edge (Uhr 1, which survives) " +
+                         "takes the clock over there at N=2,3 and at Q_h, just below it, from N=4 on. " +
                          "Probe: simulations/coherence_horizon_se_block.py + simulations/review_coherence_horizon_ep.py. " +
                          "Live artifact-free witness (the non-eig sibling of PhaseRigidity, gate-first): " +
-                         "inspect --root epcharacter (EpCharacterWitness), which recomputes the Riesz ‖P‖ / " +
-                         "departure-from-normality / geo-vs-alg verdict at inspect time and reads DEFECTIVE at every N=2..5.");
+                         "inspect --root epcharacter (EpCharacterWitness), which recomputes split and departure at " +
+                         "inspect time and reads DEFECTIVE at every N=2..5.");
             yield return new InspectableNode("the closed form: the single-excitation (Haken-Strobl) reduction",
                 summary: "resolved 2026-06-13 (Approach A). Q*(N) reduces 4^N → N²: the coalescing mode is single-" +
                          "excitation, so Q*(N) is the EP of the single-excitation (Haken-Strobl) Liouvillian, the N-site " +

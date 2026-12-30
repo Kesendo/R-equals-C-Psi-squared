@@ -54,8 +54,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// polynomial then gives <c>(P_k, D_k)</c> exactly. The <c>(odd(k))²</c> factor traces
 /// to the <c>1/√k</c> eigenvector normalisation squared; the 2-power <c>2^E(k)</c>
 /// arises from Chebyshev <c>U_j</c> leading-coefficient growth <c>2^j</c> combined with
-/// the polynomial-degree reduction. All three E(k) terms structurally accounted for
-/// per <c>docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md</c> § "Structural origin of D_k".</para>
+/// the polynomial-degree reduction; <c>docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md</c>
+/// § "Structural origin of D_k" reads the three terms of E(k) one by one.</para>
 ///
 /// <para>Tabulation extent: k=3..9 hand-derived (path-3 algebraic anchor <c>(33+14√5)/9</c>);
 /// k=10..46 cached as int-typed (<see cref="PathPolynomial"/>), all bit-exact match against
@@ -65,9 +65,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para><b>Where D_k sits (two-layer reading):</b> D_k is the denominator of an
 /// eigenvector-derived amplitude, the F89 <i>amplitude layer</i>, not the AT-governed
-/// <i>eigenvalue layer</i> (λ_n = −2γ₀ + i·y_n). It is the F89 analogue of F86's g_eff:
-/// a non-primitive, which is why this closed form is Tier-1-Candidate and its 2-adic
-/// part resists derivation. The AT-governed closure that holds absolutely is F89c, the
+/// <i>eigenvalue layer</i> (λ_n = −2γ₀ + i·J·y_n). Neither J nor γ₀ occurs in it: a locked
+/// vector is an eigenvector of the light and of the hops, each by itself. The AT-governed closure that holds absolutely is F89c, the
 /// Hamming-complement basis-cell cost sum 2γ₀·N (<see cref="AbsorptionTheoremClaim.HammingComplementCellCostSum"/>).
 /// Two-layer section: <c>docs/proofs/PROOF_F89_PATH_D_CLOSED_FORM.md</c>.</para>
 ///
@@ -122,7 +121,7 @@ public sealed class F89UnifiedFaClosedFormClaim : Claim
     private static readonly double[] _path32Coefs = { 24371200.0, 12779520.0, 24494080.0, 6103040.0, -29552640.0, -7362560.0, 15256064.0, 3800832.0, -3630848.0, -904576.0, 435872.0, 108592.0, -25544.0, -6364.0, 582.0, 145.0 };
     // k=33..46 extracted via Chebyshev pipeline (simulations/f89_pathk_extend_k25_plus.py
     // 2026-05-15, ~12 sec total for k=33..46). All D bit-exact against PredictDenominator.
-    // k=46 is the last int-safe path: D_46 = 1,109,393,408 < int.MaxValue; D_47 = 4,632,608,768
+    // k=46 ends the unbroken run that fits an int: D_46 = 1,109,393,408 < int.MaxValue; D_47 = 4,632,608,768
     // exceeds int.MaxValue and would require a long-typed Denominator signature refactor.
     private static readonly double[] _path33Coefs = { 223363072.0, 69074944.0, 107479040.0, 177192960.0, -87449600.0, -166555648.0, 30879744.0, 69736960.0, -2010880.0, -14503680.0, -813568.0, 1579424.0, 170800.0, -85960.0, -12240.0, 1846.0, 307.0 };
     private static readonly double[] _path34Coefs = { 127008768.0, 15728640.0, 3932160.0, 160235520.0, 39936000.0, -143327232.0, -35721216.0, 56788992.0, 14153472.0, -11298816.0, -2816000.0, 1185152.0, 295376.0, -62464.0, -15568.0, 1304.0, 325.0 };
@@ -192,7 +191,7 @@ public sealed class F89UnifiedFaClosedFormClaim : Claim
             46 => (_path46Coefs, 1109393408),
             _ => throw new ArgumentOutOfRangeException(nameof(k), k,
                 "PathPolynomial (int-typed Denominator) is tabulated for path-3..46. " +
-                "k=46 is the last int-safe path: D_47 = 4,632,608,768 exceeds int.MaxValue. " +
+                "D_47 = 4,632,608,768 exceeds int.MaxValue. " +
                 "For k ≥ 47, use ComputePathPolynomialBig(k) which returns BigInteger " +
                 "coefficients via the native F89PathPolynomialPipeline (no tabulation cap)."),
         };

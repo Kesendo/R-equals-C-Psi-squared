@@ -19,7 +19,7 @@ namespace RCPsiSquared.Core.F86;
 ///
 /// <para>Substructure refinement: even within the F71-orbit-grouped Interior bonds at
 /// c=2 N=6, the central bond b=2 (=b_{N-2-2}=b_2, self-paired) gives a different Q_peak
-/// (1.436) than the flanking bonds b=1, b=3 (1.616). The "Endpoint vs Interior" dichotomy
+/// (1.428) than the flanking bonds b=1, b=3 (1.637). The "Endpoint vs Interior" dichotomy
 /// is a first approximation; the full structure is per-F71-orbit, with mid-chain orbits
 /// showing further variation.</para>
 /// </summary>
@@ -45,7 +45,7 @@ public sealed class F71MirrorInvariance : Claim
             yield return new InspectableNode("substructure",
                 summary: "even Interior is per-F71-orbit, not uniform — central bond differs from flanking");
             yield return new InspectableNode("numerical verification",
-                summary: "5+ cases (c=2 N=5..7, c=3 N=5..6), all bond pairs match to machine precision");
+                summary: "5+ cases (c=2 N=5..7, c=3 N=5..6), all bond pairs agree to ~1e-10");
         }
     }
 

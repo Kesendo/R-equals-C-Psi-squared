@@ -1221,6 +1221,13 @@ The polarity-Bloch projection hypothesis is **structurally tautological under th
 
 **Path forward:** every c=2 closed-form direction runs through g_eff(N, b). Direction (a''-e'') and (α) all share the 4-mode-blind obstruction (structural for any spectrum-only direction). Tier1Derived requires either Item 3 σ_0 closed form (with bond-class refinement) OR Direction (b'') full block-L derivation.
 
+### EQ-022 (b1) Update 2026-12-27: what is settled, what is not
+
+- **Item 3 (σ_0 for a long chain).** At c = 2, σ_0(2, N) rises to √(3 + 3√3) = 2.8629, not to 2√2, a band edge it meets at N = 7 ([PROOF_F86E_INTER_CHANNEL_LIMIT](../docs/proofs/PROOF_F86E_INTER_CHANNEL_LIMIT.md)). For c ≥ 3 the limit lies between two bounds; its value is open (Item 5).
+- **g_eff(c, N, b).** Six routes do not reach a closed form ([PROOF_F86B_OBSTRUCTION](../docs/proofs/PROOF_F86B_OBSTRUCTION.md)); whether one exists is open.
+- **Exceptional points.** The c = 2 block has none at the toy's Q_EP = 2/σ_0 (read at N = 5..8) and has its own at other Q, counted along the real axis for N = 4..9 ([PROOF_F86A_EP_MECHANISM](../docs/proofs/PROOF_F86A_EP_MECHANISM.md), the real-axis EP).
+- **Scope.** Under equal light the derivative K_b is identically zero on a Heisenberg chain: F86 is a law of the XY chain.
+
 ---
 
 ## EQ-023

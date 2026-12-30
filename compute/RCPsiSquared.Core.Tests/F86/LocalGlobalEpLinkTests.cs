@@ -7,15 +7,10 @@ using Xunit;
 
 namespace RCPsiSquared.Core.Tests.F86;
 
-/// <summary>F86 ↔ FRAGILE_BRIDGE meta-claim tests, post the 2026-06-21 F86a-retraction.
-/// The claim is now an <see cref="Tier.OpenQuestion"/>: the full Σγ=N·γ₀ block is genuinely
-/// non-normal at the sampled real-Q peaks, whose eigenvalues are simple. Separately certified
-/// real-axis F89 seeds are outside that coarse sweep; the grid-sensitive peak
-/// magnitudes ("6×", K=2384.7, the within-parity growth law, the parity asymmetry) are dropped.
-/// The four witness rows are retained ONLY as a cautionary non-normality record. These tests pin
-/// the corrected tier, the retained-rows count, the correction note, the scope of the
-/// FRAGILE_BRIDGE threshold statement, and KB integration; they do NOT pin any Petermann magnitude
-/// (those numbers are grid artifacts). The FRAGILE_BRIDGE threshold itself is recomputed in
+/// <summary>F86 ↔ FRAGILE_BRIDGE meta-claim tests: the tier, the four rows of the Petermann sweep, what
+/// the note says is known and what is open, the scope of the FRAGILE_BRIDGE threshold statement, and
+/// KB integration. The heights of the sweep and the exceptional points they stand beside are recomputed in
+/// simulations/f86_two_rates_are_not_two_levels_gate.py, section 7; the FRAGILE_BRIDGE threshold itself in
 /// <see cref="FragileBridgeThresholdTests"/>.</summary>
 public class LocalGlobalEpLinkTests
 {
@@ -27,28 +22,24 @@ public class LocalGlobalEpLinkTests
     }
 
     [Fact]
-    public void LocalGlobalEpLink_HasFourCautionaryWitnesses_C2N5To8()
+    public void LocalGlobalEpLink_HasFourSweepRows_C2N5To8()
     {
-        // The four rows are RETAINED as a cautionary record of genuine non-normality near
-        // each Q_peak — NOT as EP evidence and NOT as a magnitude law. We pin only their
-        // presence and identity (N values), never their magnitudes (grid-sensitive, dropped).
         var link = LocalGlobalEpLink.Build();
-        Assert.Equal(4, link.Witnesses.Count);
-        Assert.Equal(5, link.Witnesses[0].N);
-        Assert.Equal(8, link.Witnesses[3].N);
+        Assert.Equal(new[] { 5, 6, 7, 8 }, link.Witnesses.Select(w => w.N));
+        // the largest value is the larger of the two parts of the grid, and it stands in the part that holds it
+        Assert.All(link.Witnesses, w => Assert.Equal(w.MaxKGlobal, Math.Max(w.MaxKBelowQ2, w.MaxKFromQ2)));
+        Assert.All(link.Witnesses, w => Assert.Equal(w.ArgMaxQ < 2, w.MaxKBelowQ2 > w.MaxKFromQ2));
     }
 
     [Fact]
-    public void LocalGlobalEpLink_PendingDerivationNote_RecordsCorrectionAndOpenQuestion()
+    public void LocalGlobalEpLink_PendingDerivationNote_SaysWhatIsKnownAndWhatIsOpen()
     {
-        var link = LocalGlobalEpLink.Build();
-        Assert.NotNull(link.PendingDerivationNote);
-        // The current boundary: the sampled peak magnitudes are not EP evidence; certified
-        // real-axis seeds and the distinct open off-axis question remain separate.
-        Assert.Contains("non-normal", link.PendingDerivationNote!, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("grid-sensitive", link.PendingDerivationNote!, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("remains open", link.PendingDerivationNote!, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("DISTINCT off-real-axis", link.PendingDerivationNote!, StringComparison.OrdinalIgnoreCase);
+        string note = LocalGlobalEpLink.Build().PendingDerivationNote;
+        Assert.Contains("exceptional points of its own", note, StringComparison.Ordinal);
+        Assert.Contains("beside the axis at N=6 and 8, where no real Q carries one", note, StringComparison.Ordinal);
+        Assert.Contains("their heights belong to the grid", note, StringComparison.Ordinal);
+        Assert.Contains("every larger odd N stays open", note, StringComparison.Ordinal);
+        Assert.Contains("Open here: how these points are related to the genuine toy 2x2 EP", note, StringComparison.Ordinal);
     }
 
     [Fact]

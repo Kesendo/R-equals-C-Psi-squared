@@ -95,11 +95,8 @@ public class PerF71OrbitLQPeakTableTests
         Assert.Contains("PROOF_C1_MIRROR_SYMMETRY", table.Anchor);
     }
 
-    // The orbit-level Q_peak / KMax / HWHM structure across N=5..8 is the EP-resonance
-    // counterpart of PerF71OrbitKModeTable's K-mode reconnaissance. Emit per-N orbit
-    // Q_peak / KMax / HWHM_left so the Endpoint vs Interior split (load-bearing for the
-    // BareDoubledPtfXPeak ≈ 2.197 floor + g_eff_probe ratio) is visible across the
-    // transition.
+    // The counterpart of PerF71OrbitKModeTable's print: Q_peak / KMax / HWHM_left of ‖xB(Q)‖_F per
+    // orbit, N=5..8. The heights differ between orbits, the positions do not.
     [Fact]
     public void Reconnaissance_EmitsPerNOrbitLQPeak_AcrossN5To8()
     {

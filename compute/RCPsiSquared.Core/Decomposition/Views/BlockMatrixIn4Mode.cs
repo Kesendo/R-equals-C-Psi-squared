@@ -5,13 +5,11 @@ namespace RCPsiSquared.Core.Decomposition.Views;
 
 /// <summary>F86 inspection wrapper for any 4×4 matrix in the 4-mode basis decomposed into
 /// the three structural sub-blocks: channel-uniform (rows/cols [0:2]), SVD-top (rows/cols
-/// [2:4]), and the cross-block (rows [0:2], cols [2:4] — the bond-position-dependent
-/// coupling that splits Endpoint vs Interior).
+/// [2:4]), and the cross-block (rows [0:2], cols [2:4]).
 ///
 /// <para>Used by <c>BondCouplingIn4Mode</c> for per-bond M_h, and by the wrapper for
 /// M_h_total_eff and S_kernel_eff. Computes Frobenius norms per block and the cross-block
-/// fraction — the latter is the F86 algebraic fingerprint that decides Endpoint vs Interior
-/// shape.</para>
+/// fraction.</para>
 /// </summary>
 public sealed class BlockMatrixIn4Mode : IInspectable
 {

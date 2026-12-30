@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// <summary>The step-3 adjudication of the 2026-07-03 σ-scout's "NEW N=9 seed" q* = 1.4994 (recorded in
 /// the OpenArcs ledger with gap 4.6e-5): it is NOT a defective seed. The AT-aware Riesz probe reads NO
 /// defective cluster at the locus, and the near-coalescing pair's gap closes LINEARLY in |q − q*|
-/// (ratio ≈ 2 per doubling; a defective EP closes as √). Verdict: a semisimple real-real (near-)crossing
+/// (ratio ≈ 2 per doubling; a defective EP closes as √). Verdict: a semisimple crossing, a conjugate pair touching the axis,
 /// in the R-even sector — exactly the count-change census's declared blind-spot class, so the census's
 /// N=9 seed list (7 entries, RealDefectiveSeeds) was RIGHT to omit it. The scout's σ_min readings at this
 /// locus stay valid as instrument anchors (λ = −4.3807 is an eigenvalue of (1,2) there regardless of

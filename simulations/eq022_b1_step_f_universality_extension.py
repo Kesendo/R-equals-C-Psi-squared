@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """eq022_b1_step_f_universality_extension.py — extend Statement 2 universality
-of `K(Q)/|K|max = f(Q/Q_EP)` to (i) chromaticity c=2 and (ii) γ₀ ≠ 0.05.
+of `K(Q)/|K|max = f(Q/Q_peak)` to (i) chromaticity c=2 and (ii) γ₀ ≠ 0.05.
 
-Step (e) established the universal pre-EP shape for c=3 (N=5..8) and c=4
+Step (e) read the common left flank of the resonance for c=3 (N=5..8) and c=4
 (N=7, 8) at γ₀ = 0.05. PROOF_F86_QPEAK lists two empirical gaps for full
 Tier 1 promotion of the universal-shape statement:
 
-  Open element item 2 — c=2 verification. c=2 is structurally critical:
-    with only two rate channels (HD ∈ {1, 3}), the 2-level effective model
-    has no orthogonal complement and is therefore expected to be EXACT for
-    the EP physics, not heuristic as it is for c≥3. If c=2 gives the same
-    HWHM_left/Q_peak ≈ 0.756 ± 0.005 found at c=3, 4, the universality is
-    structural; if it deviates, the heuristic-2-level reduction misses
-    something the higher-c sweep didn't expose.
+  Open element item 2, c=2 verification. c=2 is the smallest case, with two
+    rate channels only (HD ∈ {1, 3}). Two rates are not two levels: the block
+    has dimension N·N(N−1)/2, and the 2-level reduction is a model there too
+    (f86_two_rates_are_not_two_levels_gate.py). The question is whether c=2
+    gives the HWHM_left/Q_peak ≈ 0.756 ± 0.005 found at c=3, 4.
 
   Open element item 3 — γ₀-invariance. The Q axis is dimensionless
     (Q = J/γ₀) and the universal shape claim is implicitly γ₀-invariant.

@@ -9,9 +9,9 @@ namespace RCPsiSquared.Core.Tests.F86;
 
 /// <summary>Tests for the F86 schema-level Tier1Derived claim that asserts
 /// Q_peak ∈ {2 − 1/2, 2 + 1/2} = {1.5, 2.5} via composition of QEpLaw idealised
-/// (Tier1Derived) + HalfAsStructuralFixedPointClaim (Tier1Derived). Bit-exact value
-/// deviations are Tier2 (PolarityInheritanceLink); closed-form derivation of those
-/// deviations is blocked by PROOF_F86B_OBSTRUCTION.</summary>
+/// (Tier1Derived) + HalfAsStructuralFixedPointClaim (Tier1Derived). The measured
+/// values deviate (PolarityInheritanceLink, Tier2), and no closed form of them is held
+/// (PROOF_F86B_OBSTRUCTION).</summary>
 public class PolarityPairQPeakDecompositionClaimTests
 {
     private readonly ITestOutputHelper _out;

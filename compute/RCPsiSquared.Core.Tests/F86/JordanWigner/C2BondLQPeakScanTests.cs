@@ -75,6 +75,24 @@ public class C2BondLQPeakScanTests
         return best;
     }
 
+    // ‖xB(Q)‖_F is large beside the block's own exceptional points, whichever bond is read. The point
+    // named here is one of the list `python simulations/f89_near_axis_count.py` prints (its real part
+    // in Q); every bond's peak stands within one step of the grid from it, while the heights differ.
+    [Theory]
+    [InlineData(5, 2.155229)]
+    [InlineData(6, 1.552868)]
+    [InlineData(7, 1.848215)]
+    [InlineData(8, 2.053291)]
+    public void QPeak_StandsBesideOneExceptionalPointOfTheBlock_ForEveryBond(int N, double exceptionalPoint)
+    {
+        var scan = C2BondLQPeakScan.Build(new CoherenceBlock(N: N, n: 1, gammaZero: 0.05));
+        double step = scan.QGrid[1] - scan.QGrid[0];
+
+        Assert.All(scan.Bonds, b => Assert.True(Math.Abs(b.QPeak - exceptionalPoint) < step,
+            $"N={N}, bond {b.Bond}: peak at {b.QPeak:F4}"));
+        Assert.True(scan.Bonds.Max(b => b.XbNormAtPeak) > 1.1 * scan.Bonds.Min(b => b.XbNormAtPeak));
+    }
+
     [Theory]
     [InlineData(5)]
     [InlineData(8)]
@@ -120,9 +138,9 @@ public class C2BondLQPeakScanTests
         Assert.Contains("Direction (b'')", scan.Anchor);
     }
 
-    // The big reconnaissance: per bond, Q_peak / KMax / HWHM_left / HWHM_left/Q_peak
-    // across N=5..8. Then comparison anchor: C2HwhmRatio's empirical Q_peak / HWHM
-    // are around Q_peak ≈ 2.2 with HwhmLeft/Qpeak ≈ 0.75 (Endpoint) / 0.75 (Interior).
+    // Per bond, Q_peak / KMax / HWHM_left / HWHM_left/Q_peak of ‖xB(Q)‖_F across N=5..8. For
+    // comparison C2HwhmRatio's resonance curve: Q_peak 1.48..1.61 with HwhmLeft/Q_peak 0.752..0.760
+    // (Interior), 2.52..2.58 with 0.777..0.782 (Endpoint).
     [Fact]
     public void Reconnaissance_EmitsPerBondQPeakHwhm_AcrossN5To8()
     {

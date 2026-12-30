@@ -4,6 +4,7 @@ using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.Decomposition;
 using RCPsiSquared.Core.Inspection;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Numerics;
 using RCPsiSquared.Core.Probes;
 using RCPsiSquared.Core.Resonance;
 using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
@@ -11,30 +12,29 @@ using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Comp
 
 namespace RCPsiSquared.Core.F86.Item1Derivation;
 
-/// <summary>F86 Item 1 (c=2 stratum), <b>Direction (b'') pair-level anatomy</b>: full Duhamel
-/// pair decomposition of K_b(Q, t) at fixed (Q, t). Companion to
-/// <see cref="C2FullBlockEigenAnatomy"/> (which only sees the diagonal Duhamel slice). The
-/// K-resonance is structurally bilinear in eigenmodes:
+/// <summary>F86 Item 1 (c=2 stratum), <b>Direction (b'') pair-level anatomy</b>: K_b(Q, t) at one
+/// fixed (Q, t), split over pairs of eigenmodes. Companion to
+/// <see cref="C2FullBlockEigenAnatomy"/>, which weighs single modes.
 /// <code>
-///     K_b(Q, t) = 2·Re Σ_{i,j} c̄_i · S_ij · X_b[i,j] · I_ij(t)
+///     K_b(Q, t) = 2·Re Σ_{i,j} g_i(t) · X_b[i,j] · I_ij(t) · c_j
 /// </code>
-/// where <c>c = R⁻¹·probe</c>, <c>S = R†·S_kernel·R</c>, <c>X_b = R⁻¹·M_h_per_bond[b]·R</c>,
-/// and the Duhamel kernel
+/// The probe puts the amplitude c_j into mode j, the bond moves it to mode i, and the kernel reads
+/// mode i against the state at time t:
 /// <code>
+///     c = R⁻¹·probe,   X_b = R⁻¹·M_h_per_bond[b]·R,   g_i(t) = ⟨ρ(t)|·S_kernel·|r_i⟩
 ///     I_ij(t) = (e^{λ_j t} − e^{λ_i t}) / (λ_j − λ_i)   for i ≠ j
-///     I_ii(t) = t · e^{λ_i t}                            (degenerate limit)
+///     I_ii(t) = t · e^{λ_i t}                            (equal levels)
 /// </code>
 ///
-/// <para>The diagonal anatomy in <see cref="C2FullBlockEigenAnatomy"/> only counts the
-/// <c>i = j</c> contributions (and even then, summed without the S_ij factor); cross-pair
-/// contributions can dominate when two slow modes interfere coherently. This primitive
-/// computes the full per-pair contribution magnitude and reports K_90_pair / K_99_pair as
-/// the decisive read for whether HWHM is governed by a small N-stable set of mode pairs.
+/// <para>The contributions add up to K_b itself (<see cref="KPerBond"/>), and how long the
+/// eigenvectors are taken cancels in each of them. This primitive reports
+/// K_90_pair / K_99_pair as the read for whether HWHM is governed by a small N-stable set of
+/// mode pairs. At the default point it is not: K_90_pair = 113, 297, 734, 1489 at N = 5..8.
 /// </para>
 ///
 /// <para>Default <c>(Q, t) = (2.197 · Q_EP, t_peak)</c>, with 2.197 =
-/// <see cref="C2HwhmRatio.BareDoubledPtfXPeak"/>, the fixed-τ = 1 peak of the bare model (its envelope peaks at 1.7141·Q_EP; see the arc f86_fixed_tau_peak_lands_nearer); a point near the full
-/// block's resonance, not at Q_EP itself. <c>t_peak = 1/(4γ₀)</c> per Statement 1.</para>
+/// <see cref="C2HwhmRatio.BareDoubledPtfXPeak"/>, the fixed-τ = 1 peak of the bare model (its envelope peaks at 1.7141·Q_EP; see the arc f86_fixed_tau_peak_lands_nearer): among the
+/// Interior class's peaks (2.05 to 2.29 Q_EP at N = 5..8), below the Endpoint class's (3.48 to 3.62). <c>t_peak = 1/(4γ₀)</c> per Statement 1.</para>
 ///
 /// <para><b>Tier outcome: Tier2Verified.</b> Pair-level numerical anatomy at one (Q, t).
 /// The witnesses ARE the data. Tier1 promotion would require an analytical identification
@@ -47,7 +47,7 @@ public sealed class C2FullBlockPairAnatomy : Claim
 {
     public CoherenceBlock Block { get; }
 
-    /// <summary>The Q value at which the pair anatomy was taken (default Q_peak).</summary>
+    /// <summary>The Q value at which the pair anatomy was taken (default 2.197·Q_EP).</summary>
     public double Q { get; }
 
     /// <summary>The t value at which the pair anatomy was taken (default t_peak = 1/(4γ₀)).</summary>
@@ -64,6 +64,9 @@ public sealed class C2FullBlockPairAnatomy : Claim
 
     /// <summary>Total <c>Σ_{ij,b} |contrib_{ij}(b)|</c>; normalisation reference.</summary>
     public double TotalPairContribution { get; }
+
+    /// <summary>Per bond, the signed sum of all pair contributions: K_b(Q, t) = ∂S/∂J_b.</summary>
+    public IReadOnlyList<double> KPerBond { get; }
 
     /// <summary>Top <c>TopPairsToShow</c> eigenvalue-pair witnesses by |contribution|,
     /// sorted descending. Truncated for inspect-tree readability; the K_90/K_99 metrics
@@ -84,13 +87,14 @@ public sealed class C2FullBlockPairAnatomy : Claim
         double qValue = q ?? C2HwhmRatio.BareDoubledPtfXPeak * qEp;
         double tValue = t ?? EpAlgebra.TPeak(block.GammaZero);
 
-        var (k90, k99, total, topPairs) = ComputePairAnatomy(block, qValue, tValue);
-        return new C2FullBlockPairAnatomy(block, qValue, tValue, k90, k99, total, topPairs);
+        var (k90, k99, total, kPerBond, topPairs) = ComputePairAnatomy(block, qValue, tValue);
+        return new C2FullBlockPairAnatomy(block, qValue, tValue, k90, k99, total, kPerBond, topPairs);
     }
 
     private C2FullBlockPairAnatomy(
         CoherenceBlock block, double q, double t,
         int k90, int k99, double total,
+        IReadOnlyList<double> kPerBond,
         IReadOnlyList<EigenPairAnatomyWitness> topPairs)
         : base($"c=2 full block-L pair anatomy at (Q={q:G4}, t={t:G4}) (Direction (b'') pair view)",
                Tier.Tier2Verified,
@@ -102,26 +106,23 @@ public sealed class C2FullBlockPairAnatomy : Claim
         K90Pair = k90;
         K99Pair = k99;
         TotalPairContribution = total;
+        KPerBond = kPerBond;
         TopPairs = topPairs;
     }
 
-    private static (int K90, int K99, double Total, IReadOnlyList<EigenPairAnatomyWitness> TopPairs)
-        ComputePairAnatomy(CoherenceBlock block, double q, double t)
+    private static (int K90, int K99, double Total, IReadOnlyList<double> KPerBond,
+        IReadOnlyList<EigenPairAnatomyWitness> TopPairs) ComputePairAnatomy(CoherenceBlock block, double q, double t)
     {
         double j = q * block.GammaZero;
         ComplexMatrix L = block.Decomposition.D + (Complex)j * block.Decomposition.MhTotal;
         var evd = L.Evd();
-        ComplexMatrix R = evd.EigenVectors;
+        ComplexMatrix R = evd.UnitEigenVectors();
         ComplexMatrix rInv = R.Inverse();
         var lambdas = evd.EigenValues;
         int dim = block.Basis.MTotal;
 
         ComplexVector probe = DickeBlockProbe.Build(block);
         ComplexVector c0 = rInv * probe;
-
-        ComplexMatrix sKernel = SpatialSumKernel.Build(block);
-        // S_eig = R† · S_kernel · R
-        ComplexMatrix sEig = R.ConjugateTranspose() * sKernel * R;
 
         int numBonds = block.NumBonds;
         var xBEig = new ComplexMatrix[numBonds];
@@ -134,11 +135,14 @@ public sealed class C2FullBlockPairAnatomy : Claim
         var expLam = new Complex[dim];
         for (int i = 0; i < dim; i++) expLam[i] = Complex.Exp(lambdas[i] * t);
 
+        // g_i = ⟨ρ(t)| S_kernel |r_i⟩ with ρ(t) = R·(e^{λt} ⊙ c)
+        ComplexVector rhoT = R * c0.MapIndexed((i, c) => expLam[i] * c);
+        ComplexVector g = R.Transpose() * (SpatialSumKernel.Build(block).Transpose() * rhoT.Conjugate());
+
         // I_ij(t) = (e^{λ_j t} − e^{λ_i t}) / (λ_j − λ_i), or t·e^{λ_i t} at degeneracy.
-        // Stored row-major in a flat array of size dim·dim for cache efficiency in the
-        // pair scan below. Memory at N=8 dim=224: 224² complex = 100K entries ≈ 1.6 MB. Fine.
         // Total summed |contribution| across all (i, j, b).
         double total = 0.0;
+        var kPerBond = new double[numBonds];
 
         // We collect ALL pairs (i, j) with their summed-over-bonds magnitude, then sort.
         // Memory: dim² doubles ≈ 50K @ N=5..N=8. Trivial.
@@ -164,15 +168,13 @@ public sealed class C2FullBlockPairAnatomy : Claim
                         : t * expLam[i];
                 }
 
-                Complex cBar = Complex.Conjugate(c0[i]);
-                Complex sIj = sEig[i, jj];
-
-                // Sum |2·Re[c̄_i · S_ij · X_b[i,j] · I_ij(t)]| over bonds.
+                // Sum |2·Re[g_i · X_b[i,j] · I_ij(t) · c_j]| over bonds.
                 double summed = 0.0;
                 for (int b = 0; b < numBonds; b++)
                 {
-                    Complex contrib = cBar * sIj * xBEig[b][i, jj] * iIj;
-                    summed += Math.Abs(2.0 * contrib.Real);
+                    double contrib = 2.0 * (g[i] * xBEig[b][i, jj] * iIj * c0[jj]).Real;
+                    kPerBond[b] += contrib;
+                    summed += Math.Abs(contrib);
                 }
 
                 pairContrib[p] = summed;
@@ -200,12 +202,12 @@ public sealed class C2FullBlockPairAnatomy : Claim
                 IndexJ: jj,
                 EigenvalueRealI: lambdas[i].Real,
                 EigenvalueRealJ: lambdas[jj].Real,
-                ProbeOverlapI: c0[i].Magnitude * c0[i].Magnitude,
+                ProbeOverlapJ: c0[jj].Magnitude * c0[jj].Magnitude,
                 AbsContribution: pairContrib[idx],
                 FractionOfTotal: total > 0 ? pairContrib[idx] / total : 0);
         }
 
-        return (k90, k99, total, top);
+        return (k90, k99, total, kPerBond, top);
     }
 
     private static int CountToCumulativeFraction(
@@ -249,14 +251,15 @@ public sealed class C2FullBlockPairAnatomy : Claim
 }
 
 /// <summary>Per-pair anatomy witness for <see cref="C2FullBlockPairAnatomy"/>.
-/// Captures the Duhamel pair contribution magnitude summed over bonds, plus the spectral
-/// coordinates of both modes.</summary>
+/// The bond moves the amplitude from mode J to mode I. Captures the size of that contribution to
+/// K_b, summed over bonds, the decay rates of both modes and the probe's squared amplitude in mode J
+/// (eigenvectors at length 1).</summary>
 public sealed record EigenPairAnatomyWitness(
     int IndexI,
     int IndexJ,
     double EigenvalueRealI,
     double EigenvalueRealJ,
-    double ProbeOverlapI,
+    double ProbeOverlapJ,
     double AbsContribution,
     double FractionOfTotal
 ) : IInspectable
@@ -266,7 +269,7 @@ public sealed record EigenPairAnatomyWitness(
 
     public string Summary =>
         $"|contrib| = {AbsContribution:G4} ({FractionOfTotal * 100:F2}% of total), " +
-        $"|c_i|² = {ProbeOverlapI:G4}, " +
+        $"|c_j|² = {ProbeOverlapJ:G4}, " +
         $"diagonal: {(IndexI == IndexJ ? "yes" : "no")}";
 
     public IEnumerable<IInspectable> Children
@@ -277,7 +280,7 @@ public sealed record EigenPairAnatomyWitness(
             yield return new InspectableNode("IndexJ", summary: IndexJ.ToString());
             yield return InspectableNode.RealScalar("EigenvalueRealI", EigenvalueRealI, "F4");
             yield return InspectableNode.RealScalar("EigenvalueRealJ", EigenvalueRealJ, "F4");
-            yield return InspectableNode.RealScalar("ProbeOverlapI", ProbeOverlapI, "G4");
+            yield return InspectableNode.RealScalar("ProbeOverlapJ", ProbeOverlapJ, "G4");
             yield return InspectableNode.RealScalar("AbsContribution", AbsContribution, "G4");
             yield return InspectableNode.RealScalar("FractionOfTotal", FractionOfTotal, "F4");
         }

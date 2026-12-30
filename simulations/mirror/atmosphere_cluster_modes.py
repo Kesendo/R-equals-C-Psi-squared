@@ -1,10 +1,9 @@
 """Mode identification: which Pauli sector do the cluster modes live in?
 
-The EP confirmation (atmosphere_cluster_ep.py) showed the cluster is NOT an
-exceptional point: the 32 cluster eigenvectors stay rank-32/32 at every eps,
-including at the |Im| dip. It is a symmetry-protected degenerate near-
-coalescence (N=5 reaches full coalescence; N=6 stops at |Im|~7e-5 in our grid).
-The next question: which symmetry protects the degeneracy?
+At N=6 the 32 cluster eigenvectors stay rank-32/32 at every eps of
+atmosphere_cluster_ep.py; how the pairs meet on the real axis, at N=5 and N=6, is
+read in atmosphere_cluster_ep_by_blocks.py. The question here: which symmetry
+protects the degeneracy of each sub-cluster?
 
 For N=5 at eps=-0.3357 (just before coalescence) and N=6 at eps=-0.83 (the dip):
 full eigendecomposition, take the cluster eigenvectors, decompose each into the
