@@ -959,7 +959,7 @@ public static class KnowledgeRegistryFactory
             // Z-middle sliding-window ceiling: W L W⁻¹ = −L − 2σ on the open chain at every N≥3 for arbitrary site γ; the
             // ceiling cases are continuous-periodic-LOCAL, not non-local. Generalises to the metallic
             // family r(c)=(c+√(c²+4))/2 (polynomial identity in r); exclusion is deductive from K₁,K₂.
-            // The c=0 "8 moduli" is held soft (finite-difference Jacobian, N=5 only). Two Tier1Derived
+            // From N = 4 on there are exactly 128 such W at every c ≠ 0 (PROOF §5). Two Tier1Derived
             // parents: F1PalindromeIdentity (the global palindrome W realizes locally for the ceiling
             // class, via RegisterF1Family at the top) + WindowedConverseThresholdClaim (the F87
             // two-reflection chiral spine its two-sided form instantiates, registered above; 5 ≥ 5 both).

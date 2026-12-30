@@ -187,8 +187,8 @@ Their construction is noninteracting at the quadratic/Majorana level and uses
 stated interacting/k-body model together with the per-site-product-versus-entangled
 count of [CEILING_FOUR_NONLOCAL_CASES](../experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md),
 closed 6 → 4 → 2 → 0 by [PROOF_CEILING_GOLDEN_ROUTER](proofs/PROOF_CEILING_GOLDEN_ROUTER.md)
-for its six named three-letter sums under Z dephasing (others do need a non-local mirror,
-IXI + ZYZ at every N; a thermal gradient is another matter, Question 4). Prior-art coverage and
+for its six named three-letter sums under Z dephasing (others do need a non-local mirror under light
+on every site, IXI + ZYZ at every N; a thermal gradient is another matter, Question 4). Prior-art coverage and
 equivalence for that interacting, locality-resolved scope remain OPEN. This is
 an object-and-scope comparison, not an ownership, priority, or novelty claim.
 

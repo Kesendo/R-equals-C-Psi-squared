@@ -950,7 +950,7 @@ in fact LOCAL: a continuous-uniform per-site Q palindromizes them (verified N=3,
 continuous-sum cancellation rather than per term. Two further cases once counted here, the I-heavy
 IXI+IIY+YII and IYI+IIX+XII, are also LOCAL, by the single-site transverse-field lemma below. See
 experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Soft three-letter sums outside the six can need a non-local
-mirror: IXI + ZYZ has no per-site one at any N ([ceiling golden router §6](PROOF_CEILING_GOLDEN_ROUTER.md#6-consequences)).
+mirror: with light on every site IXI + ZYZ has no per-site one at any N ([ceiling golden router §6](PROOF_CEILING_GOLDEN_ROUTER.md#6-consequences)).
 Mixing a pairing (Δn = ±2) with an odd flip (Δn = ±1) leaves no
 function of n as a colouring wherever the steps n → n + 1, n + 1 → n + 2 and n → n + 2 all occur, and the
 Hamiltonian can then be hard, as XY + YX + XZ + ZX is on the chain at N = 4. (Verified:

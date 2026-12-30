@@ -43,7 +43,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///     cancellation is cross-template inside one window, which the per-term Stufe B correctly cannot see),
 ///     and the RoutingWindowSummed strategy certifies them. The recomputed ceiling (which of these two is soft
 ///     and yet NotCertified) is EMPTY; the claim asserts Count == 0. Soft cases outside the six stay
-///     uncertified: their routers sit outside the scalable strategies, or no per-site router exists (IXI+ZYZ at
+///     uncertified: their routers sit outside the scalable strategies, or at positive rates no per-site router exists (IXI+ZYZ at
 ///     any N, §6 of that proof). NotCertified does not imply not-soft.</item>
 /// </list>
 ///

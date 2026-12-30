@@ -26,18 +26,18 @@ Z-middle cases ([the golden router ceiling proof](../../docs/proofs/PROOF_CEILIN
 > W L W⁻¹ = −L − 2σ exactly on the open chain at every N ≥ 3 with arbitrary site-dependent rates. The mechanism is a
 > window-summed cancellation (the three templates cancel against each other inside each window; per term
 > they do not), which is precisely what the per-term, uniform-continuous, and discrete-Klein lenses below
-> could not see. The proof, with the exclusion side that vindicates the old evidence (no uniform router, no
+> could not see. The proof, with the exclusion side that vindicates the old evidence (at positive rates no uniform router, no
 > period-2 router, the Klein candidates locus-excluded, all now theorems), is
 > [the golden router ceiling proof](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md); the anchor is
 > [`simulations/ceiling_golden_router.py`](../../simulations/ceiling_golden_router.py). The sections below keep
 > their historical wording where it reads as dated narrative, with in-place corrections where a sentence
 > asserted the non-locality as a present fact. The count is of the six named cases: other soft three-letter
-> sums do need a non-local mirror, IXI + ZYZ at every N ≥ 3 (§6 of the same proof).
+> sums do need a non-local mirror under light on every site, IXI + ZYZ at every N ≥ 3 (§6 of the same proof).
 
 > **The golden point is a line.** Weight the three templates t₁·XZX + t₂·XZY + t₃·YZX
 > and on the open chain the line t₂ = t₃ is soft (the plane t₁ = 0 is too, by X^⊗N); along the line the same period-4 router runs with the **metallic
 > mean** r(c) = (c + √(c²+4))/2 of c = t₁/t₂ in place of φ, derived for every real c (golden c = 1, silver
-> c = 2, the 45° diagonal at c = 0, where the frame gains an 8-parameter modulus). The isolated-soft-point
+> c = 2, the 45° diagonal at c = 0, where the frame gains four free complex angles). The isolated-soft-point
 > tilt recorded below tilted the *angle*, which leaves the line; the weights tilt *along* it. See
 > [the golden router ceiling proof §8](../../docs/proofs/PROOF_CEILING_GOLDEN_ROUTER.md) and the committed verifier
 > [`simulations/metallic_router_family.py`](../../simulations/metallic_router_family.py).

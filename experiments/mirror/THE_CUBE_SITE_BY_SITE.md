@@ -344,7 +344,7 @@ elements: the solution spaces of the two classes share the maps of the order-zer
 At the c = 0 station of the metallic line (windows XZY + YZX) the site map ρ ↦ (X + Y)·ρ·diag(1, −i), the same on
 every site, solves the site and window equations; its identity column is the Pauli axis Y. So it routes every open
 chain and every ring, and it fails at c = 3/2 and at the weights (0, 1, 2). The router proof shows uniform maps
-empty for c ≠ 0 and names period-2 routers at c = 0; period 1 routes there as well. For the bond XX + XY + YX,
+empty for c ≠ 0 at positive rates and names period-2 routers at c = 0; period 1 routes there as well. For the bond XX + XY + YX,
 whose letter table [[1, 1], [1, 0]] is the golden window's, the uniform map ρ ↦ X·(g·ρ)ᵀ·X with g = φX + Y (φ the
 golden ratio) is a Π-reflection on every graph whose bonds carry that table, and g = 2X + Y is not. The golden
 frame is forced: applied to the identity, a uniform Π-reflection of that bond gives g⊗g, g = αX + βY its identity

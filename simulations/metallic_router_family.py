@@ -36,8 +36,8 @@ FAMILY THEOREM
        determinant is c * (alpha^2 - c*alpha*beta - beta^2): for c != 0 the anchor's exclusions
        transport (uniform and period-2 force g = 0); AT c = 0 the system degenerates to rank 1
        (pairing rule: g_w proportional to the X-axis MIRROR of g_{w+2}) and the router set
-       WIDENS to the continuum [v, v, vbar, vbar] for any direction v (vbar the X-axis mirror),
-       containing the uniform pure-X router. Verified exactly in the c = 0 ring (Block 6).
+       WIDENS: it holds the continuum [v, v, vbar, vbar], any direction v (vbar the X-axis mirror),
+       and in it the uniform pure-X router. Verified exactly in the c = 0 ring (Block 6).
 
 Stations on the line:
     c = 1    r = phi = (1+sqrt(5))/2          the golden anchor (F116)
@@ -90,21 +90,21 @@ Block ledger
                                               > 6 needed, so the lemma is a POLYNOMIAL IDENTITY
                                               in r: the family theorem's Hamiltonian leg holds
                                               for EVERY real (indeed complex) c, by derivation
-  Block 8  rigidity / the c = 0 modulus     : finite-difference Jacobian of {W, A} = 0 over the
-                                              64-real-parameter period-4 class-swap family (8
-                                              probes): nullity = 8 = gauge at golden AND silver,
-                                              N=5 and 6 (zero physical moduli; rigidity extends to
-                                              a second station) but nullity = 16 = gauge + 8 PHYSICAL
-                                              MODULI at c = 0, N=5 (spectral gap > 1e6) -- the Block-6
-                                              widening, counted; catalogued slice = the two
-                                              parity-chain directions (complexified), h-tilt
-                                              excluded by a float control
-  Block 9  the sign choices                 : the sixteen class-swapping site maps that send each
-                                              of a, b, from the left and from the right, to +- itself
-                                              or +- the same letter from the other side; of the 16^4
-                                              period-4 patterns exactly 128 solve every window, 4
-                                              cyclic shifts of [a,a,b,b] x 32, at N = 4, 5, 6 and
-                                              c = 1, 2, 3; the four maps of the router among the 16
+  Block 8  rigidity (EXACT)                 : the one-site operators that commute with [H, .], the
+                                              tangent space at every router at once, every site map
+                                              free: at c = 1, 2, 3, -1, 1/2, 22/7 and N = 4, 5, 6 the
+                                              N scales and nothing else; at c = 0 four more, the sum
+                                              of Z over every second site with alternating signs, on
+                                              the even or the odd sites, from the left or from the
+                                              right (with equal signs for XZX + YZY); a router turned
+                                              by four complex angles of theirs still routes at c = 0
+  Block 9  all routers (EXACT count)        : the products of site maps that take every one-sided
+                                              letter to +- itself, or all of them to the other side:
+                                              512 reverse [H, .] at N = 4..10 and 128 of them the
+                                              dephasing as well, 32 on each shift of [a,a,b,b]
+                                              (PROOF_CEILING_GOLDEN_ROUTER §5 proves there are no
+                                              others); all 512 against the framework at N = 5 for
+                                              c = 1, 2, -0.7, the router of §1 among the 128
 
 Provenance: 2026-06-11 night, the connection hunt's discard-gift. The zero-question scout asked
 whether the weighted family is soft at all away from (1,1,1); the soft-set mapper pinned the line
@@ -119,6 +119,9 @@ from __future__ import annotations
 
 import sys
 import time
+from collections import Counter
+from fractions import Fraction
+from itertools import product as iproduct
 from pathlib import Path
 
 import numpy as np
@@ -597,7 +600,7 @@ def block6_exclusion_symbolic():
 
     # (d) THE c = 0 WIDENING (the honest deviation from the anchor's exclusion): at c = 0 the
     #     system is rank 1 (pairing rule b2*a0 + a2*b0 = 0, i.e. g_w ~ (a2, -b2), the X-axis
-    #     mirror of g_{w+2}), so uniform pure-X / pure-Y survive and the router set widens to
+    #     mirror of g_{w+2}), so uniform pure-X / pure-Y survive and the router set widens: it holds
     #     [v, v, vbar, vbar] for ANY v.  Verified EXACTLY in the c = 0 ring at N = 4, 5.
     M0 = M.subs(c, 0)
     assert M0.rank() == 1, "c=0 pair system not rank 1"
@@ -778,187 +781,205 @@ def block7_all_real_c():
         print(f"  r = {str(r):>4}  (c = {str(c):>5}): window-summed anticommutator = 0 EXACT, "
               f"all 4 offsets")
     print("  8 exact zeros > degree bound 5 + 1: the window lemma is a POLYNOMIAL IDENTITY in r")
-    print("  => W L W^{-1} = -L - 2*sigma holds for EVERY real (indeed complex) c, by derivation")
+    print("  => {W, [H, .]} = 0 at every complex c, and W L W^{-1} = -L - 2*sigma at every real c, by derivation")
+    print("     (q^2 = -(1 + r^2) I: W loses its inverse at r = +-i, c = +-2i, and nowhere else)")
     print("BLOCK 7 PASS")
 
 
 # ======================================================================
-# BLOCK 8 -- rigidity at golden AND silver, and the counted c = 0 modulus.
-# Finite-difference Jacobian of F(params) = [W(A v_k) + A(W v_k)]_k over the 64-real-parameter
-# period-4 class-swap family (per site: C-block g, h and B-block, 8 complex entries). Gauge =
-# per-map complex scale, 4 maps x 2 = 8 real. Nullity > gauge <=> continuous physical moduli.
+# BLOCK 8 -- rigidity (EXACT): the one-site operators that commute with [H, .].
+# At a solution W of W A W^-1 = -A a small change dW = X W stays a solution to first order exactly when
+# [X, A] = 0, X = sum_l X_l with one 4x4 matrix per site. That space does not depend on W, so one count
+# serves every router, with every site map free. Reduction modulo p can only lower a rank: a nullity
+# modulo p that meets the elements known to be there is the exact one.
 # ======================================================================
-F8_IDX = [(1, 0), (2, 0), (1, 3), (2, 3), (0, 1), (3, 1), (0, 2), (3, 2)]
+F8_PRIME = 1000033  # = 1 mod 4 and prime (asserted)
 
 
-def f8_qs_from_params(p):
-    qs = []
-    for l in range(4):
-        q = np.zeros((4, 4), dtype=complex)
-        base = l * 16
-        for j, (ri, ci) in enumerate(F8_IDX):
-            q[ri, ci] = p[base + 2 * j] + 1j * p[base + 2 * j + 1]
-        qs.append(q)
-    return qs
+def one_site_commutant(N, table):
+    """dim {X = sum_l X_l : [X, A] = 0} modulo p for A = [H, .] on the open chain with the windows table = {'XZX': t1, ...}.
+    The unknowns are (l, P, Q), the map rho -> P rho Q on site l; also returned are their images, string -> coefficient."""
+    p = F8_PRIME
+    iu = next(x for x in (pow(g, (p - 1) // 4, p) for g in range(2, 50)) if x * x % p == p - 1)
+    unknowns = [(l, P, Q) for l in range(N) for P in 'IXYZ' for Q in 'IXYZ']
+    images = []
+    for l, P, Q in unknowns:
+        image = {}
+        for w in range(max(0, l - 2), min(l, N - 3) + 1):
+            for word, t in table.items():
+                for side, mine, other in (('L', P, Q), ('R', Q, P)):     # [P, u] from the left, [Q, u] from the right
+                    if mine in ('I', word[l - w]):
+                        continue
+                    letter, phase = anchor._PROD[anchor.L_[mine], anchor.L_[word[l - w]]]          # +-i times a letter
+                    acting, idle = list('I' * w + word + 'I' * (N - 3 - w)), ['I'] * N
+                    acting[l], idle[l] = 'IXYZ'[letter], other
+                    string = ''.join(acting + idle if side == 'L' else idle + acting)
+                    coeff = Fraction(t).numerator * pow(Fraction(t).denominator, -1, p) * 2 * iu * phase[2]
+                    image[string] = (image.get(string, 0) + coeff) % p
+        images.append({s: v for s, v in image.items() if v})
+    pivots = {}
+    for image in images:
+        row = dict(image)
+        while row:
+            s = min(row)
+            if s not in pivots:
+                inv = pow(row[s], -1, p)
+                pivots[s] = {j: v * inv % p for j, v in row.items()}
+                break
+            f = row[s]
+            for j, v in pivots[s].items():
+                row[j] = (row.get(j, 0) - f * v) % p
+                if not row[j]:
+                    del row[j]
+    return len(unknowns) - len(pivots), unknowns, images
 
 
-def f8_params_from_qs(qs):
-    p = np.zeros(64)
-    for l, q in enumerate(qs):
-        base = l * 16
-        for j, (ri, ci) in enumerate(F8_IDX):
-            p[base + 2 * j] = q[ri, ci].real
-            p[base + 2 * j + 1] = q[ri, ci].imag
-    return p
-
-
-def f8_functional(p, A, probes, N):
-    qs_comp = [P_BASIS @ q @ P_INV for q in f8_qs_from_params(p)]
-    outs = [apply_W_comp(qs_comp, A @ v, N) + A @ apply_W_comp(qs_comp, v, N) for v in probes]
-    o = np.concatenate(outs)
-    return np.concatenate([o.real, o.imag])
-
-
-def f8_nullity(c, N=5, K=8, eps=1e-6):
-    r = metallic_r(c)
-    H = _build_kbody_chain(N, family_words_kbody(c))
-    A = csr_matrix(lindbladian_pauli_dephasing(H, [0.0] * N, dephase_letter='Z'))
-    rng = np.random.default_rng(11)
-    d = 2 ** N
-    probes = []
-    for _ in range(K):
-        v = rng.standard_normal(d * d) + 1j * rng.standard_normal(d * d)
-        probes.append(v / np.linalg.norm(v))
-    qs = [ring_to_complex(q, r) for q in METALLIC_MAPS]
-    p0 = f8_params_from_qs(qs)
-    base = np.linalg.norm(f8_functional(p0, A, probes, N))
-    assert base < 1e-10, f"c={c}: base point not a router (|F| = {base:.2e})"
-    Jcols = []
-    for j in range(64):
-        dp = np.zeros(64)
-        dp[j] = eps
-        Jcols.append((f8_functional(p0 + dp, A, probes, N)
-                      - f8_functional(p0 - dp, A, probes, N)) / (2 * eps))
-    sv = np.linalg.svd(np.column_stack(Jcols), compute_uv=False)
-    tol = sv[0] * 1e-8
-    nullity = int(np.sum(sv < tol))
-    gap = sv[63 - nullity] / max(sv[64 - nullity], 1e-300)
-    return nullity, gap
+def commutes(X, unknowns, images):
+    """[X, A] = 0 (small integers, read modulo p) for X = {(l, P, Q): integer}."""
+    total = {}
+    for u, image in zip(unknowns, images):
+        for s, v in image.items():
+            total[s] = (total.get(s, 0) + X.get(u, 0) * v) % F8_PRIME
+    return not any(total.values())
 
 
 def block8_rigidity():
     print("-" * 92)
-    print("BLOCK 8  rigidity / the c = 0 modulus  [finite-difference Jacobian, 64 params]")
+    print("BLOCK 8  rigidity: one-site operators that commute with [H, .]  [EXACT, every site map free]")
     print("-" * 92)
-    for c, N, expect, label in ((1.0, 5, 8, "golden"), (1.0, 6, 8, "golden"), (2.0, 5, 8, "silver"),
-                                (2.0, 6, 8, "silver"), (0.0, 5, 16, "c = 0")):
-        nullity, gap = f8_nullity(c, N=N)
-        assert nullity == expect, f"{label}, N={N}: nullity {nullity} != {expect}"
-        assert gap > 1e6, f"{label}, N={N}: spectral gap {gap:.1e} not clean"
-        moduli = nullity - 8
-        print(f"  {label:>6} (c={c:g}) N={N}: nullity = {nullity} = 8 gauge + {moduli} physical "
-              f"moduli (gap {gap:.1e})")
-    # the catalogued modulus slice: independent complex parity-chain directions [v, v', vbar, vbar']
-    words0 = [('X', 'Z', 'Y', 1.0), ('Y', 'Z', 'X', 1.0)]
-    H = _build_kbody_chain(5, words0)
-    L = lindbladian_pauli_dephasing(H, [0.3] * 5, dephase_letter='Z')
-    sigma = 1.5
-    va = np.array([2.0, 0.7j]); vb = np.array([1.3, -0.4])
-    pats = [va, vb, np.array([va[0], -va[1]]), np.array([vb[0], -vb[1]])]
-    qs_comp = []
-    for l, gv in enumerate(pats):
-        Rg = np.array([-gv[1], gv[0]])
-        h = ((-1.0) ** (l + 1)) * 1j * Rg
-        q = np.zeros((4, 4), dtype=complex)
-        q[1, 0] = gv[0]; q[2, 0] = gv[1]; q[1, 3] = h[0]; q[2, 3] = h[1]
-        q[0, 1] = -gv[0]; q[3, 1] = h[0]; q[0, 2] = -gv[1]; q[3, 2] = h[1]
-        qs_comp.append(P_BASIS @ q @ P_INV)
-    rng = np.random.default_rng(7)
+    assert F8_PRIME % 4 == 1 and all(F8_PRIME % d for d in range(2, 1001))
+    for c in (1, 2, 3, -1, Fraction(1, 2), Fraction(22, 7)):
+        for N in (4, 5, 6):
+            nullity, *_ = one_site_commutant(N, {'XZX': c, 'XZY': 1, 'YZX': 1})
+            assert nullity == N, f"c={c}, N={N}: {nullity} one-site operators commute, not the {N} scales"
+        print(f"  c = {str(c):>4}: N = 4, 5, 6 hold the {4}, {5}, {6} scales and nothing else")
+    assert one_site_commutant(3, {'XZX': 1, 'XZY': 1, 'YZX': 1})[0] == 6      # at N = 3 the middle site is no end
+    for table, step, label in (({'XZY': 1, 'YZX': 1}, -1, "c = 0, XZY + YZX"),
+                               ({'XZX': 1, 'YZY': 1}, 1, "XZX + YZY")):
+        for N in (4, 5, 6):
+            nullity, unknowns, images = one_site_commutant(N, table)
+            fields = [{(l, *(('Z', 'I') if side == 'L' else ('I', 'Z'))): step ** ((l - s) // 2)
+                       for l in range(s, N, 2)} for s in (0, 1) for side in 'LR']
+            assert all(commutes(X, unknowns, images) for X in fields), f"{label}, N={N}: a field does not commute"
+            assert not commutes({(l, 'Z', 'I'): (-step) ** (l // 2) for l in range(0, N, 2)}, unknowns, images)
+            assert nullity == N + 4, f"{label}, N={N}: nullity {nullity}"
+        print(f"  {label}: four more at N = 4, 5, 6, the sum of Z over every second site "
+              f"({'alternating' if step < 0 else 'equal'} signs), even or odd, from the left or from the right")
+    # the four at work: at c = 0 any complex turns by the two fields, from either side, leave a router
+    rng = np.random.default_rng(8)
+    gammas = [0.3, 0.7, 1.1, 0.2, 0.5]
+    L = lindbladian_pauli_dephasing(_build_kbody_chain(5, [('X', 'Z', 'Y', 1.0), ('Y', 'Z', 'X', 1.0)]), gammas,
+                                    dephase_letter='Z')
+    qs = [P_BASIS @ ring_to_complex(METALLIC_MAPS[l % 4], 1.0) @ P_INV for l in range(5)]
     worst = 0.0
     for _ in range(6):
-        v = rng.standard_normal(1024) + 1j * rng.standard_normal(1024)
-        v /= np.linalg.norm(v)
-        Wv = apply_W_comp(qs_comp, v, 5)
-        out = apply_W_comp(qs_comp, L @ v, 5) + L @ Wv + 2 * sigma * Wv
+        t = rng.standard_normal((2, 2)) + 1j * rng.standard_normal((2, 2))        # [left or right][even or odd]
+        turned = []
+        for l, q in enumerate(qs):
+            left, right = (np.diag(np.exp([1j * t[s, l % 2] * (-1) ** (l // 2),
+                                           -1j * t[s, l % 2] * (-1) ** (l // 2)])) for s in (0, 1))
+            turned.append(np.kron(left, right) @ q)
+        v = rng.standard_normal(4 ** 5) + 1j * rng.standard_normal(4 ** 5)
+        Wv = apply_W_comp(turned, v, 5)
+        out = apply_W_comp(turned, L @ v, 5) + L @ Wv + 2 * sum(gammas) * Wv
         worst = max(worst, np.linalg.norm(out) / np.linalg.norm(Wv))
-    assert worst < 1e-12, f"c=0 catalogued slice fails: {worst:.2e}"
-    print(f"  catalogued slice at c=0: [v, v', vbar, vbar'] with INDEPENDENT complex chain "
-          f"directions routes ({worst:.1e}); h-tilts do not (4 of the 8 moduli catalogued)")
+    assert worst < 1e-11, f"c = 0: a turned router fails ({worst:.1e})"
+    print(f"  c = 0, N = 5, unequal rates: the router turned by four random complex angles still routes ({worst:.0e})")
     print("BLOCK 8 PASS")
 
 
 # ======================================================================
-# BLOCK 9 -- the sign choices: how many patterns of the closed-form family route.
+# BLOCK 9 -- all routers: the sign choices, counted (EXACT) and held against the framework.
+# A site map of the theorem (PROOF_CEILING_GOLDEN_ROUTER §5) is five signs (e, x, y, u, v): a -> x a, b -> y b from the
+# left, a -> u a, b -> v b from the right, on the same side (e = 0) or on the other (e = 1); Z = i a b goes to
+# x y Z from the left and u v Z from the right, with one more sign at e = 1, where the order of the product turns.
 # ======================================================================
-def sign_census(c):
-    """The sixteen class-swapping site maps that send each one-sided letter a(.), b(.), (.)a, (.)b to +- itself or
-    +- the same letter from the other side, and the period-4 patterns of them that solve {W, A} = 0. A splits into
-    windows of three neighbouring sites, so a pattern solves it exactly when it does on every window.
-    Returns {N: {rhythm: count}}, the solutions at N = 5, and for each of the router's four maps its place among
-    the sixteen."""
-    r = metallic_r(c)
-    X, Y, Z = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1])
+SITE_SIGNS = [(e, x, y, u, v) for e in (0, 1) for x, y, u, v in iproduct((1, -1), repeat=4)]
+
+
+def z_signs(m):
+    e, x, y, u, v = m
+    return (x * y, u * v) if e == 0 else (-x * y, -u * v)
+
+
+def window_turns(m1, m2, m3):
+    """The three maps carry the window's commutator to minus itself: the four words aZa, bZb from the left and from
+    the right each go to minus themselves (e = 0), or to plus the word of the other side (e = 1), which stands in
+    the commutator with the opposite sign."""
+    if not m1[0] == m2[0] == m3[0]:
+        return False
+    want, (sl, sr) = (-1 if m1[0] == 0 else 1), z_signs(m2)
+    return all(m1[i] * s * m3[i] == want for i, s in ((1, sl), (2, sl), (3, sr), (4, sr)))
+
+
+def all_routers(N):
+    chains = list(iproduct(SITE_SIGNS, repeat=2))
+    follow = {(m1, m2): [m3 for m3 in SITE_SIGNS if window_turns(m1, m2, m3)] for m1, m2 in chains}
+    for _ in range(N - 2):
+        chains = [ch + (m3,) for ch in chains for m3 in follow[ch[-2:]]]
+    return chains
+
+
+def turns_the_light(m):
+    sl, sr = z_signs(m)
+    return sl * sr == -1                       # Z rho Z, the dephasing of the site, goes to minus itself
+
+
+def site_map(m, r):
+    """The 4x4 matrix (row-major vec) with these signs, unique up to scale: the null vector of q g = g' q."""
+    X, Y = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]])
     a, b = (r * X + Y) / np.hypot(r, 1), (X - r * Y) / np.hypot(r, 1)
-
-    def left(s):
-        return np.kron(s, np.eye(2))
-
-    def right(s):
-        return np.kron(np.eye(2), s.T)
-
-    def three(f, g, h):
-        return np.kron(np.kron(f, g), h)
-
-    letters = [left(a), left(b), right(a), right(b)]
-    maps, rhythm = [], []
-    for other_side in (0, 2):
-        for sa, sb, ta in iproduct((1, -1), repeat=3):
-            signs = (sa, sb, ta, -sa * sb * ta)                 # Z(.)Z is the product of the four, and it is reversed
-            rows = [np.kron(np.eye(4), g.T) - np.kron(s * letters[(i + other_side) % 4], np.eye(4))
-                    for i, (g, s) in enumerate(zip(letters, signs))]       # q g = +-g' q, row-major vec(q)
-            _, sv, vh = np.linalg.svd(np.vstack(rows))
-            assert sv[-1] < 1e-12 and sv[-2] > 0.1, "the four images do not fix the map up to scale"
-            maps.append(vh[-1].conj().reshape(4, 4))
-            rhythm.append('a' if sa == ta else 'b')             # the letter of the map's identity column
-    A3 = sum(w * (three(left(p), left(Z), left(q)) - three(right(p), right(Z), right(q)))
-             for w, p, q in ((c, X, X), (1, X, Y), (1, Y, X)))
-    routes = np.zeros((16, 16, 16), dtype=bool)
-    for i, j, k in iproduct(range(16), repeat=3):
-        Q3 = three(maps[i], maps[j], maps[k])
-        res = np.linalg.norm(Q3 @ A3 + A3 @ Q3)
-        assert res < 1e-9 or res > 0.1, f"window residual {res:.1e} is neither"
-        routes[i, j, k] = res < 1e-9
-    counts, solutions = {}, []
-    for N in (4, 5, 6):
-        counts[N] = {}
-        for s in iproduct(range(16), repeat=4):
-            if all(routes[s[w % 4], s[(w + 1) % 4], s[(w + 2) % 4]] for w in range(N - 2)):
-                key = ''.join(rhythm[x] for x in s)
-                counts[N][key] = counts[N].get(key, 0) + 1
-                if N == 5:
-                    solutions.append([maps[x] for x in s])
-    own = [P_BASIS @ ring_to_complex(q, r) @ P_INV for q in METALLIC_MAPS]
-    places = [[i for i, m in enumerate(maps) if abs(np.vdot(m, q)) > (1 - 1e-9) * np.linalg.norm(q)] for q in own]
-    return counts, solutions, places
+    left, right = (lambda s: np.kron(s, np.eye(2))), (lambda s: np.kron(np.eye(2), s.T))
+    here, there = (left, right) if m[0] == 0 else (right, left)
+    images = [(left(a), m[1] * here(a)), (left(b), m[2] * here(b)), (right(a), m[3] * there(a)),
+              (right(b), m[4] * there(b))]
+    rows = np.vstack([np.kron(np.eye(4), g.T) - np.kron(im, np.eye(4)) for g, im in images])
+    _, sv, vh = np.linalg.svd(rows)
+    assert sv[-1] < 1e-12 and sv[-2] > 0.1, "the four images do not fix the map up to scale"
+    return vh[-1].conj().reshape(4, 4)
 
 
-def block9_sign_choices():
+def block9_all_routers():
     print("-" * 92)
-    print("BLOCK 9  the sign choices of the closed-form family  [all 16^4 period-4 patterns]")
+    print("BLOCK 9  all routers: five signs per site  [EXACT count; every one against the framework at N = 5]")
     print("-" * 92)
-    shifts = {'aabb': 32, 'abba': 32, 'bbaa': 32, 'baab': 32}
-    for c, label in ((1.0, "golden"), (2.0, "silver"), (3.0, "bronze")):
-        counts, solutions, places = sign_census(c)
-        assert all(counts[N] == shifts for N in (4, 5, 6)), f"{label}: {counts}"
-        assert all(len(p) == 1 for p in places), f"{label}: the router's maps are not among the sixteen ({places})"
-        A = csr_matrix(lindbladian_pauli_dephasing(_build_kbody_chain(5, family_words_kbody(c)), [0.0] * 5,
-                                                   dephase_letter='Z'))
+    for N in range(4, 11):
+        routers = all_routers(N)
+        light = [ch for ch in routers if all(map(turns_the_light, ch))]
+        assert (len(routers), len(light)) == (512, 128), f"N={N}: {len(routers)}, {len(light)}"
+        rhythm = Counter(''.join('a' if m[1] == m[3] else 'b' for m in ch) for ch in light)
+        want = {''.join('aabb'[(l + s) % 4] for l in range(N)): 32 for s in range(4)}
+        assert rhythm == want, f"N={N}: {rhythm}"
+        assert all(ch[l] == ch[l + 4] for ch in routers for l in range(N - 4))
+        assert N < 7 or all(any(ch[l] != ch[l + d] for l in range(N - d)) for d in (1, 2, 3) for ch in light)
+    print("  N = 4..10: 512 products reverse [H, .], 128 of them the dephasing as well, 32 on each of the four shifts "
+          "of [a, a, b, b];")
+    print("  the maps repeat after four sites, and those of the 128 not sooner (read from N = 7 on)")
+    gammas = [0.3, 0.7, 1.1, 0.2, 0.5]
+    routers = all_routers(5)
+    for c, label in ((1.0, "golden"), (2.0, "silver"), (-0.7, "c = -0.7")):
+        r = metallic_r(c)
+        maps = {m: site_map(m, r) for m in SITE_SIGNS}
+        H = _build_kbody_chain(5, family_words_kbody(c))
+        A = csr_matrix(lindbladian_pauli_dephasing(H, [0.0] * 5, dephase_letter='Z'))
+        D = csr_matrix(lindbladian_pauli_dephasing(H, gammas, dephase_letter='Z')) - A
         v = np.random.default_rng(5).standard_normal(4 ** 5) + 0j
         v /= np.linalg.norm(v)
-        worst = max(np.linalg.norm(apply_W_comp(qs, A @ v, 5) + A @ apply_W_comp(qs, v, 5)) for qs in solutions)
-        assert worst < 1e-10, f"{label}: a solution fails against the framework ({worst:.1e})"
-        print(f"  {label:>6} (c={c:g}): 128 = 4 cyclic shifts x 32 sign choices at N = 4, 5, 6; at N = 5 all 128 "
-              f"against the framework's [H, .] ({worst:.0e})")
+        worst, turned = 0.0, 0
+        for ch in routers:
+            qs = [maps[m] for m in ch]
+            Wv = apply_W_comp(qs, v, 5)
+            size = np.linalg.norm(Wv)
+            worst = max(worst, np.linalg.norm(apply_W_comp(qs, A @ v, 5) + A @ Wv) / size)
+            res = np.linalg.norm(apply_W_comp(qs, D @ v, 5) + D @ Wv + 2 * sum(gammas) * Wv) / size
+            assert (res < 1e-10) == all(map(turns_the_light, ch)), f"{label}: the dephasing reads {res:.1e}"
+            turned += res < 1e-10
+        assert worst < 1e-10 and turned == 128, f"{label}: {worst:.1e}, {turned}"
+        own = [P_BASIS @ ring_to_complex(q, r) @ P_INV for q in METALLIC_MAPS]
+        places = [[m for m, q in maps.items() if abs(np.vdot(q, o)) > (1 - 1e-9) * np.linalg.norm(o)] for o in own]
+        assert all(len(p) == 1 for p in places) and tuple(places[l % 4][0] for l in range(5)) in routers
+        print(f"  {label:>8}: all 512 reverse the framework's [H, .] ({worst:.0e}), 128 of them its dephasing at "
+              "unequal rates, and the router of §1 is one of these")
     print("BLOCK 9 PASS")
 
 
@@ -1003,7 +1024,7 @@ def main():
     block6_exclusion_symbolic()
     block7_all_real_c()
     block8_rigidity()
-    block9_sign_choices()
+    block9_all_routers()
 
     print("=" * 92)
     print(f"ALL BLOCKS PASS   ({time.time() - t_start:.0f}s)")

@@ -44,7 +44,7 @@ Block ledger
   Block 7  spectral consequences            : spec(L) pairs lambda <-> -lambda-2*sigma (N=5);
                                               spec(H) is exactly +/-E symmetric; L(G) = -2*sigma*G
   Block 8  sums without a per-site mirror   : IXI+ZYZ pairs (a mirror with CZ on every bond, exact
-                                              residual 0 at N=3..8) and has no per-site one at any N,
+                                              residual 0 at N=3..8); lit on every site it has no per-site one,
                                               XXX+XYX none from N=4 on: the ratio a flip fixes, read
                                               off H exactly on every basis state, N=3..8 and N=4..8
 
@@ -487,8 +487,8 @@ def block7_spectral(maps):
 
 
 # ======================================================================
-# BLOCK 8 -- two soft sums without a per-site mirror (PROOF_CEILING_GOLDEN_ROUTER §6): IXI+ZYZ at any N, XXX+XYX
-# from N = 4 on.
+# BLOCK 8 -- two soft sums that, lit on every site, have no per-site mirror (PROOF_CEILING_GOLDEN_ROUTER §6): IXI+ZYZ
+# at any N, XXX+XYX from N = 4 on.
 # A mirror carries an operator that commutes with H and every Z_l to one that commutes with H and reverses every
 # Z_l, so to G = sum_x f(x) |x><xbar|, xbar the complement of x; a per-site mirror makes f a product. [H, G] = 0 reads
 # H[y, x] f(x) = f(y) H[ybar, xbar], so a hop x -> y of H fixes the ratio r = f(y)/f(x) = H[y, x] / H[ybar, xbar].

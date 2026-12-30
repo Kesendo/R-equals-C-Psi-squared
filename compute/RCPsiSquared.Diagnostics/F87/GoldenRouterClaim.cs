@@ -37,7 +37,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// could not see the router; the per-term <see cref="KBodyPalindromeRouting.Routes"/> declines these
 /// cases.)</para>
 ///
-/// <para><b>Exclusion (deductive).</b> {W,A}=0 on the identity column forces G = ⊗_l g_l to commute with
+/// <para><b>Exclusion (deductive, at positive rates).</b> {W,A}=0 on the identity column forces G = ⊗_l g_l to commute with
 /// H, reducing per window to two bilinears K₁, K₂. From them: no uniform router (g = 0 only), no period-2,
 /// and the golden locus α²−αβ−β²=0 is the only gate; period-3 is impossible for N ≥ 5 (an alternating
 /// assignment cannot close an odd cycle; the N=4 period-3 solution is the now-explained 2026-06-07
@@ -54,13 +54,13 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// 4 ∤ N (the step w ↦ w + 2 closes into cycles; at N = 4 two windows share each end pair and cancel jointly;
 /// battery, PROOF §8 "the soft set on rings").</para>
 ///
-/// <para><b>Scope fences (the soft part, NOT Tier1Derived).</b> Rigidity (zero continuous physical moduli,
-/// the router is unique modulo gauge) is READ only at the golden and silver stations (Jacobian nullity =
-/// gauge, N=5,6). The c=0 station's "8 physical moduli" is a finite-difference Jacobian count at N=5 ONLY
-/// (spectral gap 3.5e9), NOT a closed-form/analytic result; 4 of 8 moduli are catalogued. Uniqueness is
-/// scoped to INVERTIBLE W (the anticommutation equation alone carries abundant singular strata); within
-/// the closed-form family the router is unique up to per-site scale, the four pattern shifts and 32 sign
-/// choices (128 patterns at N=4,5,6; <c>simulations/metallic_router_family.py</c> Block 9).</para>
+/// <para><b>All routers.</b> On the open chain from N = 4 on, at every c ≠ 0, exactly 512 invertible products of
+/// site maps reverse [H, ·], up to one scale per site, and exactly 128 of them satisfy W L W⁻¹ = −L − 2σ at
+/// positive rates: 4 cyclic shifts of [a, a, b, b] × 32 sign choices, with nothing assumed about the period or the
+/// site maps. At c = 0 the 128 points become 8 families of four complex angles, the turns by Σ_j (−1)^j Z over the
+/// even or the odd sites, from the left or from the right (PROOF §5, §8; battery). Only invertible W are counted:
+/// {W, A} = 0 alone also has abundant singular solutions. The first firing rung m* off the line and the plane is
+/// read at (1,2,1) only.</para>
 ///
 /// <para>Tier1Derived: the existence + closed form + identity + exclusion + metallic-family carry no float
 /// (exact ring / exact-Fraction interpolation); the end-to-end Lindbladian check is ~2e-15. Three typed
@@ -141,7 +141,7 @@ public sealed class GoldenRouterClaim : Claim
             "Z-middle sliding-window ceiling H=Σ(XZX+XZY+YZX) (and its X↔Y sibling) under Z-dephasing: " +
             "W L W⁻¹ = −L − 2σ on the open chain at every N≥3 for arbitrary site rates γ_l≥0; the Z-middle ceiling cases are " +
             "continuous-periodic-LOCAL, not non-local. Generalises to the metallic family r(c)=(c+√(c²+4))/2 " +
-            "as a polynomial identity in r (golden c=1, silver c=2, bronze c=3). Exclusion at c ≠ 0 (no uniform/no " +
+            "as a polynomial identity in r (golden c=1, silver c=2, bronze c=3). Exclusion at c ≠ 0 and positive rates (no uniform/no " +
             "period-2/period-3-impossible N≥5/Klein off-locus) is deductive from the K₁,K₂ identity-column " +
             "functional",
             Tier.Tier1Derived,
@@ -222,6 +222,19 @@ public sealed class GoldenRouterClaim : Claim
             new SoftSetReading("control on the line (2,1,1), N=5: far kernel mod p", "4", FarKernelModP(5, 2, 1, 1).ToString(Inv)),
             new SoftSetReading("control on the plane (0,2,7), N=5: far kernel mod p", "4", FarKernelModP(5, 0, 2, 7).ToString(Inv)),
         });
+
+        _routerCounts = new Lazy<IReadOnlyList<(int, int)>>(() =>
+            Enumerable.Range(4, 5).Select(n => (SignProducts(n, light: false).Count, SignProducts(n, light: true).Count)).ToList());
+
+        _routerRhythms = new Lazy<IReadOnlyList<(string, int)>>(() =>
+            SignProducts(8, light: true)
+                .GroupBy(maps => string.Concat(maps.Select(m => ((m >> 1) & 1) == ((m >> 3) & 1) ? 'a' : 'b')))
+                .OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Key, g.Count())).ToList());
+
+        _oneSiteCommutants = new Lazy<IReadOnlyList<(string, int, int)>>(() =>
+            new[] { (Station: "c = 1", N: 3, T: (1L, 1L, 1L)), ("c = 1", 4, (1, 1, 1)), ("c = 1", 5, (1, 1, 1)),
+                    ("c = 2", 5, (2, 1, 1)), ("c = 1/2", 5, (1, 2, 2)), ("c = 0", 4, (0, 1, 1)), ("c = 0", 5, (0, 1, 1)) }
+                .Select(r => (r.Station, r.N, OneSiteCommutantModP(r.N, r.T.Item1, r.T.Item2, r.T.Item3))).ToList());
 
         _ringFourElementHolds = new Lazy<bool>(() =>
         {
@@ -649,6 +662,62 @@ public sealed class GoldenRouterClaim : Claim
         return cols - rank;
     }
 
+    /// <summary>The routers counted by their signs (PROOF §5): a site map is five signs, one for whether left and right
+    /// change sides and one for each of â, b̂ from the left and from the right. The chains of n maps that send the four
+    /// words âZâ, b̂Zb̂ (left, right) of every window to the words of −[h_w, ·]; with <paramref name="light"/> also
+    /// Z·ρ·Z to minus itself on every site.</summary>
+    private static List<int[]> SignProducts(int n, bool light)
+    {
+        var maps = Enumerable.Range(0, 32).ToArray();
+        int Sign(int m, int bit) => ((m >> bit) & 1) == 0 ? 1 : -1;     // bits 1..4: â left, b̂ left, â right, b̂ right
+        bool Sides(int m) => (m & 1) == 1;
+        // Z is a multiple of âb̂; the order of the product turns when the sides change
+        int Middle(int m, bool right) => Sign(m, right ? 3 : 1) * Sign(m, right ? 4 : 2) * (Sides(m) ? -1 : 1);
+        bool Turns(int m1, int m2, int m3) =>
+            Sides(m1) == Sides(m2) && Sides(m2) == Sides(m3) &&
+            Enumerable.Range(1, 4).All(bit => Sign(m1, bit) * Middle(m2, bit > 2) * Sign(m3, bit) == (Sides(m1) ? 1 : -1));
+        maps = maps.Where(m => !light || Middle(m, false) * Middle(m, true) == -1).ToArray();
+        var chains = (from m1 in maps from m2 in maps select new[] { m1, m2 }).ToList();
+        for (int l = 2; l < n; l++)
+            chains = (from chain in chains from m in maps where Turns(chain[l - 2], chain[l - 1], m)
+                      select chain.Append(m).ToArray()).ToList();
+        return chains;
+    }
+
+    /// <summary>dim of {X = Σ_l X_l : [X, [H, ·]] = 0} modulo p, X_l any 4 × 4 matrix on site l: the directions in which
+    /// a router can be moved, every site map free. The N scales always lie in it, and reduction modulo p can only raise
+    /// the reading, so N is a proof that nothing else does.</summary>
+    private static int OneSiteCommutantModP(int n, long t1, long t2, long t3)
+    {
+        long p = SoftPrime, iu = SqrtMinusOne(p);
+        long[] ipow = { 1, iu, p - 1, p - iu };
+        var h = Template(n, t1, t2, t3);
+        var rows = new Dictionary<string, int>();
+        var entries = new Dictionary<(int, int), long>();
+        for (int col = 0; col < 16 * n; col++)
+        {
+            int l = col / 16, left = col % 16 / 4, right = col % 4;     // ρ ↦ P_l ρ Q_l
+            foreach (var (term, c) in h)
+                foreach (bool fromLeft in new[] { true, false })
+                {
+                    int mine = fromLeft ? left : right;
+                    if (mine == 0 || term[l] == 0 || mine == term[l]) continue;      // commutes
+                    var site = new int[n];
+                    site[l] = mine;
+                    var (e, u) = Product(site, term);                                // [P_l, T] = 2·P_l·T
+                    var other = new int[n];
+                    other[l] = fromLeft ? right : left;
+                    string key = fromLeft ? string.Concat(u) + "|" + string.Concat(other) : string.Concat(other) + "|" + string.Concat(u);
+                    if (!rows.TryGetValue(key, out int r)) rows[key] = r = rows.Count;
+                    long v = ((2 * c) % p + p) % p * ipow[e] % p;
+                    entries[(r, col)] = ((entries.TryGetValue((r, col), out long old) ? old : 0) + v) % p;
+                }
+        }
+        var m = new long[rows.Count, 16 * n];
+        foreach (var ((r, col), v) in entries) m[r, col] = v;
+        return NullityModP(m);
+    }
+
     /// <summary>True iff G = ⊗ g_l (g_l integer combinations of X and Y) commutes with the template exactly and
     /// squares to a nonzero multiple of the identity: an invertible element of F158's far kernel (G anticommutes
     /// with every Z_l, its letters lying in span{X, Y}), so the spectrum pairs at every positive rate.</summary>
@@ -789,6 +858,20 @@ public sealed class GoldenRouterClaim : Claim
     public IReadOnlyList<SoftSetReading> SoftSetReadings => _softSetReadings.Value;
     private readonly Lazy<IReadOnlyList<SoftSetReading>> _softSetReadings;
 
+    /// <summary>The products of site maps that reverse [H, ·], and those that reverse the dephasing too, at N = 4..8.</summary>
+    public IReadOnlyList<(int Commutator, int Lindbladian)> RouterCounts => _routerCounts.Value;
+    private readonly Lazy<IReadOnlyList<(int, int)>> _routerCounts;
+
+    /// <summary>The 128 at N = 8 by the letter of their identity column, a or b, the one with the same sign from both
+    /// sides.</summary>
+    public IReadOnlyList<(string Rhythm, int Count)> RouterRhythms => _routerRhythms.Value;
+    private readonly Lazy<IReadOnlyList<(string, int)>> _routerRhythms;
+
+    /// <summary>The one-site operators that commute with [H, ·], every site map free: at c ≠ 0 the N scales alone from
+    /// N = 4 on (three more at N = 3, where the middle site is an end of no window), at c = 0 four more.</summary>
+    public IReadOnlyList<(string Station, int N, int Dimension)> OneSiteCommutants => _oneSiteCommutants.Value;
+    private readonly Lazy<IReadOnlyList<(string, int, int)>> _oneSiteCommutants;
+
     private IReadOnlyList<BatteryCase> BuildBattery()
     {
         var cases = new List<BatteryCase>();
@@ -873,6 +956,38 @@ public sealed class GoldenRouterClaim : Claim
             Detail: "Z patterns with one Z on every end pair (w, w+2 mod N), N = 3..9",
             Expected: "0, 4, 0, 0, 0, 4, 0",
             Actual: string.Join(", ", RingRhythmCounts)));
+
+        // All routers (PROOF §5): the sign products that reverse every window, and the freedom to move one.
+        cases.Add(new BatteryCase(
+            Name: "all routers: the products of sign maps that reverse [H, ·] | the dephasing too, N = 4..8",
+            Detail: "five signs per site against the four words âZâ, b̂Zb̂ of every window, no period assumed",
+            Expected: "512 | 128, 512 | 128, 512 | 128, 512 | 128, 512 | 128",
+            Actual: string.Join(", ", RouterCounts.Select(r => $"{r.Commutator} | {r.Lindbladian}"))));
+        cases.Add(new BatteryCase(
+            Name: "the 128 follow the four shifts of [a, a, b, b], 32 each",
+            Detail: "the letter of the identity column site by site, N = 8",
+            Expected: "aabbaabb 32, abbaabba 32, baabbaab 32, bbaabbaa 32",
+            Actual: string.Join(", ", RouterRhythms.Select(r => $"{r.Rhythm} {r.Count}"))));
+        List<(int[], long)> Field(params (int Site, long Sign)[] sites) =>
+            sites.Select(s => (Enumerable.Range(0, 5).Select(l => l == s.Site ? 3 : 0).ToArray(), s.Sign)).ToList();
+        cases.Add(new BatteryCase(
+            Name: "what the four directions at c = 0 are: Z₀ − Z₂ + Z₄ and Z₁ − Z₃ commute with H, N = 5",
+            Detail: "[H, G] = 0 exactly at c = 0 for both; equal signs at c = 0 and the same two at c = 1 do not",
+            Expected: "True, True, False, False, False",
+            Actual: string.Join(", ", new[]
+            {
+                CommutesWithTemplate(5, 0, 1, 1, false, Field((0, 1), (2, -1), (4, 1))),
+                CommutesWithTemplate(5, 0, 1, 1, false, Field((1, 1), (3, -1))),
+                CommutesWithTemplate(5, 0, 1, 1, false, Field((0, 1), (2, 1), (4, 1))),
+                CommutesWithTemplate(5, 1, 1, 1, false, Field((0, 1), (2, -1), (4, 1))),
+                CommutesWithTemplate(5, 1, 1, 1, false, Field((1, 1), (3, -1))),
+            })));
+        cases.Add(new BatteryCase(
+            Name: "no router can be moved at c ≠ 0 from N = 4 on; four directions at c = 0",
+            Detail: "one-site operators commuting with [H, ·], nullity mod p, less the N scales: " +
+                    string.Join("; ", OneSiteCommutants.Select(r => $"{r.Station}, N = {r.N}")),
+            Expected: "3, 0, 0, 0, 0, 4, 4",
+            Actual: string.Join(", ", OneSiteCommutants.Select(r => (r.Dimension - r.N).ToString(Inv)))));
 
         // The soft set of the weighted template, exactly: N = 3, 4 every triple, N ≥ 5 the line and the plane.
         cases.Add(new BatteryCase(
@@ -983,7 +1098,7 @@ public sealed class GoldenRouterClaim : Claim
             yield return new InspectableNode("the exclusion theorems (deductive from K₁, K₂)",
                 summary: "{W,A}=0 on the identity column I^⊗N forces G = ⊗_l g_l to commute with H, reducing per " +
                          "window to two bilinears K₁ = α_w α_{w+2}+α_w β_{w+2}+β_w α_{w+2}, K₂ = α_w β_{w+2}+β_w " +
-                         "α_{w+2}−β_w β_{w+2}. From them, deductively: no uniform router (g=0 only), no period-2; " +
+                         "α_{w+2}−β_w β_{w+2}. From them, at positive rates: no uniform router (g=0 only), no period-2; " +
                          "the golden locus α²−αβ−β²=0 is the only gate (kernel map exchanges the two locus " +
                          "directions, so each parity chain alternates a↔b); period-3 impossible for N≥5 (an " +
                          "alternating assignment cannot close an odd cycle; the N=4 period-3 solution is the " +
@@ -999,17 +1114,16 @@ public sealed class GoldenRouterClaim : Claim
                          "real, indeed all complex, c by derivation. The c≠0 identity-column determinant factors " +
                          "as c·(α²−cαβ−β²): the metallic locus is the gate.");
 
-            yield return new InspectableNode("SCOPE FENCE: the c=0 station is soft (NOT Tier1Derived)",
-                summary: "Rigidity (zero continuous physical moduli; the router unique modulo gauge) is READ " +
-                         "only at the golden and silver stations: finite-difference Jacobian nullity = gauge " +
-                         "dimension at N=5,6. The c=0 station's '8 physical moduli' (nullity 16 = 8 gauge + 8 " +
-                         "physical, spectral gap 3.5e9) is a FINITE-DIFFERENCE JACOBIAN COUNT AT N=5 ONLY, NOT a " +
-                         "closed-form/analytic result; 4 of 8 moduli are catalogued (the [v,v,v̄,v̄] X-axis-mirror " +
-                         "continuum + the period-2 Pauli-axis routers, the only place period-2 exists in the " +
-                         "family). The first firing rung m* off the line and the plane is read at (1,2,1) only, " +
-                         "not in closed form for general weights (the soft set itself is closed, see its node). " +
-                         "The existence side carries no float anywhere. This soft sub-result is held below the " +
-                         "Tier1Derived line.");
+            yield return new InspectableNode("all routers: 128 at every c ≠ 0, four complex angles at c = 0",
+                summary: "Open chain, N ≥ 4, up to one scale per site, nothing assumed about period or site maps. Each window " +
+                         "is reversed for itself; its middle map sends Z· and ·Z to ± themselves or exchanges them; its two end " +
+                         "maps act on the letters â, b̂ by orthogonal matrices S_l with S_{l+2} = −det(S_{l+1})·ΛS_lΛ⁻¹, " +
+                         "Λ = diag(r, −1/r), and this is orthogonal again only for signs unless r² = 1. So at c ≠ 0 the first " +
+                         "two sites' signs fix everything: 2·4⁴ = 512 products reverse [H, ·], 128 the dephasing too, 4 cyclic " +
+                         "shifts of [a, a, b, b] × 32 signs. At c = 0 they are 8 families of four complex angles, the turns by " +
+                         "Σ_j (−1)^j Z over the even or the odd sites, two sums H keeps there, from the left or from the right. " +
+                         "Only invertible W are counted; {W, A} = 0 alone also has abundant singular solutions (PROOF §5, §8; " +
+                         "simulations/metallic_router_family.py Blocks 8 and 9).");
 
             yield return new InspectableNode("the soft set of t₁·XZX + t₂·XZY + t₃·YZX, exactly",
                 summary: "N = 3, 4: the spectrum pairs for every real triple; N ≥ 5: iff t₁ = 0 or t₂ = t₃ (open chain, " +
@@ -1035,14 +1149,6 @@ public sealed class GoldenRouterClaim : Claim
                          "element on s = 0 (det 2²⁴) and X^⊗4 on t₁ = 0: the three carry the palindrome at every real triple. " +
                          "Live: both elements exact (commutation as a grid identity, determinants over ℤ[i]), far kernel " +
                          "mod p on rings N = 3..8 (PROOF §8, the soft set on rings).");
-
-            yield return new InspectableNode("uniqueness, scoped to invertible W",
-                summary: "Uniqueness statements are scoped to INVERTIBLE W: the anticommutation equation alone " +
-                         "also carries abundant singular strata. Within the closed-form family (class-swapping site " +
-                         "maps that send each of a and b, from the left and from the right, to plus or minus itself or " +
-                         "the same letter from the other side) the period-4 solutions are exactly 128 up to per-site " +
-                         "scale, 4 cyclic shifts × 32 sign choices, at N = 4, 5, 6 and c = 1, 2, 3 " +
-                         "(simulations/metallic_router_family.py Block 9; PROOF §5).");
 
             // Live battery (from-below re-run of the reused router machinery).
             foreach (var c in Battery)

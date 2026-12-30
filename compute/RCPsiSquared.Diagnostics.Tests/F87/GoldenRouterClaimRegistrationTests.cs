@@ -212,6 +212,24 @@ public class GoldenRouterClaimRegistrationTests
     }
 
     [Fact]
+    public void GoldenRouterClaim_AllRouters_128AtEveryLength_FourDirectionsOnlyAtTheStationZero()
+    {
+        var registry = KnowledgeRegistryFactory.BuildDefault();
+        var claim = registry.Get<GoldenRouterClaim>();
+
+        // PROOF §5: five signs per site; 512 products reverse [H, ·], 128 of them the dephasing, at every length.
+        Assert.Equal(Enumerable.Repeat((512, 128), 5), claim.RouterCounts);
+        Assert.Equal(new[] { ("aabbaabb", 32), ("abbaabba", 32), ("baabbaab", 32), ("bbaabbaa", 32) }, claim.RouterRhythms);
+
+        // One-site operators commuting with [H, ·], every site map free: from N = 4 on the scales alone, four more at
+        // c = 0. At N = 3 the middle site is an end of no window and keeps three directions of its own.
+        Assert.Equal(
+            new[] { ("c = 1", 3, 6), ("c = 1", 4, 4), ("c = 1", 5, 5), ("c = 2", 5, 5), ("c = 1/2", 5, 5),
+                    ("c = 0", 4, 8), ("c = 0", 5, 9) },
+            claim.OneSiteCommutants);
+    }
+
+    [Fact]
     public void GoldenRouterClaim_SelfCheck_Passes()
     {
         var registry = KnowledgeRegistryFactory.BuildDefault();

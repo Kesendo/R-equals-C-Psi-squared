@@ -5434,7 +5434,7 @@ window lemma.
 **Mechanism:** the window-summed anticommutator {Q₃, [XZX+XZY+YZX, ·]₃} = 0 exactly at
 every window offset (cross-template cancellation inside one window; per-term it fails,
 which is why the per-term certifier search could never see it); window additivity gives
-every N ≥ 3. **Exclusion side (derived):** the identity-column functional forces
+every N ≥ 3. **Exclusion side (derived, at positive rates):** the identity-column functional forces
 [H, ⊗g_l] = 0 with per-window equations whose only uniform or period-2 solution is g = 0
 (this is the commuting G, not the
 uniform chiral above), period 3 is impossible for N ≥ 5,
@@ -5443,10 +5443,11 @@ The identity column is also sufficient for the palindrome (not for the per-site 
 ⊗g_l is an invertible element of [F158](#f158)'s kernel of L + 2σ, so it carries the palindrome
 by itself; it colours the chain by letters from span{X, Y}, the plane Z-dephasing lights
 ([the palindrome as a colouring](../experiments/mirror/THE_PALINDROME_AS_A_COLOURING.md)).
-**Rigidity:** zero continuous moduli (Jacobian, N = 5, 6); within the closed-form family the solutions
-are exactly 4 cyclic shifts × 32 sign choices. The ceiling arc closes
+**All routers:** on the open chain from N = 4 on exactly **128** products of site maps, up to one scale per
+site, carry L to −L − 2σ at positive rates, the 4 cyclic shifts of [a, a, b, b] × 32 sign choices, and 512
+reverse [H, ·] alone; no period is assumed (proof §5). The ceiling arc closes
 6 → 4 → 2 → **0**: none of its six named cases needs a non-local mirror; IXI + ZYZ, outside them,
-does at every N ≥ 3 (proof §6).
+does at every N ≥ 3 with light on every site (proof §6).
 **Rings:** a^⊗N stays chiral at every N, and the Z pattern closes around the ring exactly at
 4 | N, so the router exists there; for 4 ∤ N and c ≠ 0 the alternation cannot close
 along the ring's parity cycles and no per-site class-swapping router exists.
@@ -5474,11 +5475,12 @@ c=0 is the 45° diagonal), q_l² = −(1+r²)·I. **Derived for ALL real c** by 
 (c = r − 1/r), and exact Fraction arithmetic finds 8 rational nodes identically zero,
 so the window lemma is a polynomial identity in r. The exclusion generalizes: the
 identity-column determinant factors as **c·(α² − cαβ − β²)**, so the metallic locus
-gates the frame for every c ≠ 0 (alternation forced, uniform/period-2 empty, zero
-moduli verified at silver), while at **c = 0 the determinant dies and a modulus is
+gates the frame for every c ≠ 0 (alternation forced, uniform/period-2 empty, the same 128
+routers), while at **c = 0 the determinant dies and a modulus is
 born**: the partner map degenerates to the X-axis mirror (α, β) ↦ (α, −β), the parity
-chains decouple, the Pauli axes give period-2 uniform-frame routers, and the Jacobian
-counts 8 physical moduli (16 = 8 gauge + 8; golden and silver count exactly 8 = gauge).
+chains decouple, the Pauli axes give period-2 uniform-frame routers, and the routers form
+8 families with four complex angles each, the turns by Σ_j (−1)^j Z over the even or the odd
+sites, two sums H keeps there, from the left or from the right.
 Verifier: [`simulations/metallic_router_family.py`](../simulations/metallic_router_family.py);
 proof §8 of the same document.
 
@@ -5494,8 +5496,7 @@ strategy `RoutingWindowSummed` (golden candidates) in `PalindromeSoftCertifier` 
 `inspect --claim GoldenRouterClaim`), with a live from-below self-check battery; typed
 parents `F1PalindromeIdentity` (the palindrome form W realizes locally),
 `WindowedConverseThresholdClaim` (the chiral spine) and `PalindromeTwoEndCountClaim`
-(F158, the weighted template's soft set). The c = 0 "8 moduli" is held below
-the Tier 1 line as a finite-difference Jacobian count at N = 5 only, not analytic.
+(F158, the weighted template's soft set).
 
 ---
 

@@ -53,7 +53,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// YIY+XIY+YIX via a continuous-uniform per-site Q, and the Z-middle pair via the golden router
 /// (<see cref="RoutesWindowSummed"/>); the per-term Routes returns false on them because their routers are
 /// outside its strategies, see experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Other soft sums have no
-/// per-site router at all, IXI+ZYZ at any N (PROOF_CEILING_GOLDEN_ROUTER.md §6).</para></summary>
+/// per-site router at positive rates, IXI+ZYZ at any N (PROOF_CEILING_GOLDEN_ROUTER.md §6).</para></summary>
 public static class KBodyPalindromeRouting
 {
     /// <summary>The single-site operator basis order for THIS file: I = 0, X = 1, Y = 2, Z = 3. The per-site

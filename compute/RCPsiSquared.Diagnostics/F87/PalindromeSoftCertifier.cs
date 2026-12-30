@@ -73,7 +73,7 @@ namespace RCPsiSquared.Diagnostics.F87;
 /// maps, certified by <see cref="CertifyBySingleSiteField"/> (the 4 to 2 step). The arc completes
 /// 6 → 4 → 2 → 0: none of the six needs a non-local mirror, see
 /// experiments/mirror/CEILING_FOUR_NONLOCAL_CASES.md. Soft cases outside them stay uncertified because their
-/// routers sit outside the scalable strategies, or because no per-site router exists: IXI+ZYZ pairs at every
+/// routers sit outside the scalable strategies, or because at positive rates no per-site router exists: IXI+ZYZ pairs at every
 /// N ≥ 3 and has none at any (PROOF_CEILING_GOLDEN_ROUTER.md §6). NotCertified does not imply
 /// not-soft.</para>
 ///
