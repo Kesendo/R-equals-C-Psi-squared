@@ -46,9 +46,9 @@ lens. The funnel of the ear. Not a shield. An adapter.
 
 The [concentrator formula](../gamma/RESONANT_RETURN.md) concentrates dephasing
 on one edge qubit, achieving a 139-360× improvement in mutual information in simulation (ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2×, see IBM_CONCENTRATOR).
-The [optical cavity analysis](OPTICAL_CAVITY_ANALYSIS.md) showed the
-chain is a Fabry-Perot cavity (two mirrors facing each other, light
-bouncing between them). This document tests whether the concentrator
+The [optical cavity analysis](OPTICAL_CAVITY_ANALYSIS.md) read the
+chain as a Fabry-Perot cavity (two mirrors facing each other, light
+bouncing between them), which holds in part. This document tests whether the concentrator
 is the anti-reflection (AR) coating of that cavity.
 
 The answer: partly, and on the absorption side. There the concentrator does

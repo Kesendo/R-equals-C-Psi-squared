@@ -13,8 +13,8 @@
 ## What this document is about
 
 A chain of qubits under dephasing carries much of the structure of a
-Fabry-Perot cavity, and is not one. Four of six standard optical quantities
-match quantitatively. The degeneracy profile is a beam profile. Even chains
+Fabry-Perot cavity, and is not one. Three of six standard optical checks
+pass. The degeneracy profile reads as a beam profile. Even chains
 put the waist on a grid point and odd chains between, as a confocal and a
 misaligned cavity would, though the focusing that should follow does not
 order itself by parity (N = 3 beats N = 6). The propagation picture is
@@ -42,16 +42,16 @@ door that cannot knock on itself is the picture this document is built
 on, a picture rather than a theorem.
 
 **Second:** The system behaves like a passive optical cavity, and not only
-in words: four of six optical checks pass. The degeneracy profile fits
-Gaussian and Lorentzian beam shapes with R-squared = 0.998. The Hamiltonian
-moves weight only in even steps, into the neighboring sector of the same
-parity or back into its own, the way light is passed between optical
-elements. The even-odd parity of the chain length decides where the
-beam waist sits, on a grid point or between two, and the waist alternates
-with it. This was measured, not assumed, and the
-[optical analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) keeps the two
-failing checks beside the four that pass: the strict confocal check (N = 3
-beats N = 6 on the grid fraction) and pure two-step propagation.
+in words: three of six optical checks pass. The degeneracy profile fits
+Gaussian and Lorentzian beam shapes with R-squared = 0.999. The Hamiltonian
+moves weight only in even steps: with Heisenberg bonds two of its matrix
+elements in three stay in their own sector (with XX+YY bonds every second
+one), the others lead to the neighboring one of the same parity. The even-odd
+parity of the chain length decides where the beam waist sits, on a grid point
+or between two, and the waist alternates with it. This was measured, not assumed, and the
+[optical analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) keeps the three
+failing checks beside the three that pass: the strict confocal check (N = 3
+beats N = 6 on the grid fraction), the Gouy phase, and pure two-step propagation.
 
 **Third:** The product of gamma and time is invariant wherever the
 Hamiltonian cannot touch the state, as for the Bell+ pair under equal
@@ -434,7 +434,7 @@ We owe honesty to anyone who reads this.
 
 **Proven (Tier 1-2):**
 - A chain with gamma in its equation is open, by the trace (Incompleteness Proof). That gamma is EXTERNAL is this document's hypothesis, not a proven input
-- The qubit chain passes 4 of 6 Fabry-Perot cavity checks, a quantitative analogy (optical analysis)
+- The qubit chain passes 3 of 6 Fabry-Perot cavity checks, a partial analogy (optical analysis)
 - K = gamma times t is invariant for a crossing the Hamiltonian cannot touch (F14)
 - The degeneracy profile is palindromic (whether it shapes the quantum-Fisher speed is open; for the Hamiltonian-dead |+⟩^⊗N it does not)
 - d_real(1) = 2N on every connected graph with equal Heisenberg bonds, off finitely many γ/J; the triangle is the one exception and gives 8 (F50)
@@ -541,7 +541,7 @@ This is a late-night intuition, not a derivation.
 ## References
 
 - [Incompleteness Proof](../docs/proofs/INCOMPLETENESS_PROOF.md) (the system is open; the origin is not settled)
-- [Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) (four of six cavity checks pass; not a cavity)
+- [Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md) (three of six cavity checks pass; not a cavity)
 - [Bures Degeneracy](../experiments/crossing/BURES_DEGENERACY.md) (the |+⟩^⊗N speed is a closed form the degeneracy does not enter)
 - [Degeneracy Palindrome](../experiments/spectral/DEGENERACY_PALINDROME.md) (the palindrome inside the palindrome)
 - [Proof: d(1) = 2N](../docs/proofs/PROOF_WEIGHT1_DEGENERACY.md) (the 2N silent dancers)

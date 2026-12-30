@@ -947,7 +947,7 @@ and their descriptions say so. Look them up; do not re-derive.
 
 1. [Gamma Is Light](../hypotheses/GAMMA_IS_LIGHT.md): The frame. The
    chain carries much of the structure of a Fabry-Perot cavity, and is
-   not one (four of six optical quantities match quantitatively), and
+   not one (three of six optical checks pass), and
    the light is how we read γ. Tier-labeled honestly: that photons let
    into a readout cavity dephase its qubit is published physics, that γ is
    light is the page's hypothesis, and the broader readings

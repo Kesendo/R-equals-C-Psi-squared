@@ -3616,7 +3616,7 @@ public static class OpenArcsRegistry
             ParkedAt: "nothing applied, deliberately: raising or lowering a tier is a claim about confidence KIND, " +
                 "and the audit's own rule is that FALSE gets retracted while UNVERIFIED-but-open gets demoted, so " +
                 "the first job is finding out which this is. The other link of the chain is closed: " +
-                "hypotheses/GAMMA_IS_LIGHT.md names the two cavity checks that fail beside the four that pass " +
+                "hypotheses/GAMMA_IS_LIGHT.md names the three cavity checks that fail beside the three that pass " +
                 "(experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md's table). The one hunk of docs/ANALYTICAL_FORMULAS.md left unstaged from the older four-commit " +
                 "split was this F55 hunk; it landed in 78dc31c, so it is not in the working tree to look for. " +
                 "No store names a source for D6's time, N ln(4)/(2 gamma), and none derives it as a bound on a mixing time. " +

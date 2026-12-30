@@ -40,19 +40,19 @@ to neither of two small instruments. They are the natural resonances of a larger
 whose geometry, the pattern of bonds, allows a richer set of
 standing waves.
 
-And the light that enters this instrument (gamma, the dephasing from
-outside) destroys none of the dark instrument's modes. Those exist in the dark, in
-silence, as possibilities, and the light makes them audible. Every mode
-that exists in the unilluminated instrument is still there, a little
-moved, when the light is turned on. Not one is lost. The light adds
-absorption, not destruction, and it splits some modes, which is why the
-lit instrument counts more of them.
+And a little light (gamma, the dephasing from outside, here a twentieth of
+the bond strength) costs this instrument none of its dark notes. They
+exist in the dark, in silence, as possibilities, and the light makes them
+audible. Every frequency of the unilluminated instrument is still there, a
+little moved, when this light is turned on. The light adds absorption, and it
+splits some modes, which is why the lit instrument counts more of them.
+Stronger light moves some of the notes farther away.
 
 ---
 
 ## What this document is about
 
-The [optical cavity analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) read the qubit chain as a Fabry-Perot resonator (4 of 6 checks pass). This document applies that
+The [optical cavity analysis](../dynamics/OPTICAL_CAVITY_ANALYSIS.md) read the qubit chain as a Fabry-Perot resonator (3 of 6 checks pass). This document applies that
 lens to the V-Effect: is the frequency explosion from N=2 to N=5
 explained by the change in cavity geometry?
 
@@ -101,7 +101,7 @@ The center spike at even N is the modal peak of the cavity.
 
 ---
 
-## Result 3: Gamma illuminates; it destroys no mode
+## Result 3: Under weak light every cold frequency is still there
 
 Comparing the cold cavity (γ = 0) to the illuminated cavity (γ = 0.05):
 
@@ -114,8 +114,8 @@ Comparing the cold cavity (γ = 0) to the illuminated cavity (γ = 0.05):
 
 *Source: [`veffect_cavity_modes.txt`](../../simulations/results/veffect_cavity_modes.txt), "STEP 3: COLD CAVITY (γ=0) VS ILLUMINATED (γ=0.05)"*
 
-Every cold-cavity frequency finds a warm partner when dephasing is turned on. Gamma
-adds new modes and destroys none, and it does move them a little: the nearest warm
+Every cold-cavity frequency finds a warm partner at this dephasing, a twentieth of J. It
+adds new frequencies and loses none, and it does move them a little: the nearest warm
 partner lies at most 0.0016, 0.023 and 0.029 away at N = 3, 4 and 5, well inside the
 0.1 matching window, and only 2 of 3, 6 of 14 and 9 of 43 cold frequencies reappear
 unshifted to 10⁻⁶ (one warm frequency may serve two cold ones). The cold modes are the
@@ -161,9 +161,10 @@ For N = 5 (chain):
 *Source: [`veffect_cavity_modes.txt`](../../simulations/results/veffect_cavity_modes.txt), "STEP 4: Q-FACTOR DISTRIBUTION"*
 
 Q_max decreases with the weight, not with the distance from the center:
-the lightest modes (weight 1) have the highest Q, and the heaviest ones
-have lower Q but more frequencies. This is the cavity trade-off. It orders the
-shells by weight alone, but it does not fix their values: the next section shows
+the lightest modes (weight 1) have the highest Q, the two middle shells a lower
+one and far more modes (448 oscillating against 16), and the heaviest oscillating
+shell the lowest Q and as few modes as the first. The weight orders the
+shells, but it does not fix their values: the next section shows
 Q_max at weight 1 is the coupling graph's, 72.4 on the N=5 chain against 100.0 on
 the N=5 star.
 

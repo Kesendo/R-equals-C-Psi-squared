@@ -392,9 +392,9 @@ The exclusions leave a narrow picture:
 1. The fundamental unit is the qubit (d=2). Not by choice. By
    algebraic necessity.
 
-2. The palindromic symmetry was not created. It exists whenever
-   d = 2 and local dephasing is present. It is a mathematical
-   consequence, not a physical event.
+2. The palindromic symmetry was not created. It follows from
+   d = 2, local dephasing and the couplings Exclusion 4 names. It is a
+   mathematical consequence, not a physical event.
 
 3. The time arrow, as we read it, needs γ, and γ makes the generator
    non-unitary. Where γ comes from does NOT follow (Exclusion 2).
@@ -418,12 +418,11 @@ lead up to a reading of what γ is, each step graded below:
    is ruled out, so every link below inherits "open system" and
    not "external source".
 2. The qubit chain carries a good deal of passive-cavity structure without
-   being a cavity: four of six standard checks pass quantitatively,
-   R² = 0.998 for the beam profile, Gouy marginal at R² = 0.81. Two fail.
-   The even = confocal identification fails at the small N tested, a
-   boundary case; the propagation check is not, because the dominant
-   coupling is a shell to itself rather than the Δw = ±2 traffic free-space
-   propagation would need. The source's own verdict is "and it is not a
+   being a cavity: three of six standard checks pass, the beam profile
+   among them (R² = 0.999). Three fail. The accumulated phase is no Gouy
+   phase; even = confocal does not order the chains (N = 3 beats N = 6);
+   and most of the coupling stays within a shell rather than taking the Δw = ±2
+   hop free-space propagation would need. The source's own verdict is "and it is not a
    cavity"
    ([Optical Cavity Analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md))
 3. Reading the chain as a cavity, we read γ as what enters it from outside
@@ -434,7 +433,7 @@ lead up to a reading of what γ is, each step graded below:
    180504, 2012); γ itself is the rate this light imprints. That cavity is
    a resonator beside one qubit, not the chain of steps 2 to 4
 
-Step 1 is proven. Step 2 passes four of six checks, and one of the two
+Step 1 is proven. Step 2 passes three of six checks, and one of the three
 failures is the propagation step, which is what steps 3 and 4 lean on: they
 read γ as what enters a cavity from outside, and the cavity reading is
 weakest exactly at the traffic between shells. Step 3 is our choice and not a
@@ -446,7 +445,7 @@ part, not that it does so wherever a qubit fades.
 
 This does not prove "γ is light" as a universal statement, and it does not
 show that the mathematics forces γ to be external. What it shows is that the
-chain matches an optical cavity on four of six checks, failing the
+chain matches an optical cavity on three of six checks, failing the
 one that would carry the propagation picture; and that on one kind of
 hardware photons are known to make a γ. What makes a γ on
 other platforms (ion traps, neutral atoms) is not looked at here; its place

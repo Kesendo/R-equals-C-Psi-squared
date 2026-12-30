@@ -25,10 +25,10 @@ N=5: d_total = [np.int64(6), np.int64(26), np.int64(50), np.int64(50), np.int64(
   Beam waist w = 1.217, Rayleigh length z_R = 4.650, z_R/N = 0.930
 
 N=6: d_total = [np.int64(7), np.int64(32), np.int64(75), np.int64(1836), np.int64(75), np.int64(32), np.int64(7)]
-  Gaussian: A=1836.0, center=3.000, w=0.110, R²=0.9952
+  Gaussian: A=1836.0, center=3.000, w=0.395, R²=0.9992
   Lorentz:  A=1836.0, center=3.000, γ=0.211, R²=0.9999
   Best fit: Lorentzian
-  Beam waist w = 0.110, Rayleigh length z_R = 0.038, z_R/N = 0.006
+  Beam waist w = 0.395, Rayleigh length z_R = 0.491, z_R/N = 0.082
 
 N=7: d_total = [np.int64(8), np.int64(38), np.int64(102), np.int64(156), np.int64(156), np.int64(102), np.int64(38), np.int64(8)]
   Gaussian: A=166.6, center=3.500, w=1.472, R²=0.9988
@@ -87,41 +87,49 @@ STEP 3: GOUY PHASE ANALOG
 ===========================================================================
 
 Dispersion: ω_m = 4J(1 - cos(πm/N)), m = 1..N-1
+A Gouy phase counted from the waist is φ·arctan(m/m_R), two parameters. The mode index is no
+axis of travel, so the sum is counted from either end; and a parabola through 0, with two
+parameters as well, says what an R² is worth here.
 
 N=3: ω = [2.000, 6.000]
   Cumulative phase: [2.000, 8.000]
   Phase at midpoint (m=2): 8.0000
   Total phase: 8.0000
   Ratio mid/total: 1.0000
-  Gouy fit: R² = 0.8222, m_R = 14740.765
+  from the slow end: arctan R² = 0.8222 (m_R = 1e+04), parabola R² = 1.0000
+  from the fast end: arctan R² = 1.0000 (m_R = 0.8114), parabola R² = 1.0000
 
 N=4: ω = [1.172, 4.000, 6.828]
   Cumulative phase: [1.172, 5.172, 12.000]
   Phase at midpoint (m=2): 5.1716
   Total phase: 12.0000
   Ratio mid/total: 0.4310
-  Gouy fit: R² = 0.8189, m_R = 20939.696
+  from the slow end: arctan R² = 0.8189 (m_R = 1e+04), parabola R² = 1.0000
+  from the fast end: arctan R² = 0.9880 (m_R = 1.248), parabola R² = 1.0000
 
 N=5: ω = [0.764, 2.764, 5.236, 7.236]
   Cumulative phase: [0.764, 3.528, 8.764, 16.000]
   Phase at midpoint (m=3): 8.7639
   Total phase: 16.0000
   Ratio mid/total: 0.5477
-  Gouy fit: R² = 0.8147, m_R = 20723.089
+  from the slow end: arctan R² = 0.8147 (m_R = 1e+04), parabola R² = 0.9999
+  from the fast end: arctan R² = 0.9899 (m_R = 1.647), parabola R² = 0.9997
 
 N=6: ω = [0.536, 2.000, 4.000, 6.000, 7.464]
   Cumulative phase: [0.536, 2.536, 6.536, 12.536, 20.000]
   Phase at midpoint (m=3): 6.5359
   Total phase: 20.0000
   Ratio mid/total: 0.3268
-  Gouy fit: R² = 0.8111, m_R = 26358.763
+  from the slow end: arctan R² = 0.8111 (m_R = 1e+04), parabola R² = 0.9998
+  from the fast end: arctan R² = 0.9912 (m_R = 2.04), parabola R² = 0.9996
 
 N=7: ω = [0.396, 1.506, 3.110, 4.890, 6.494, 7.604]
   Cumulative phase: [0.396, 1.902, 5.012, 9.902, 16.396, 24.000]
   Phase at midpoint (m=4): 9.9022
   Total phase: 24.0000
   Ratio mid/total: 0.4126
-  Gouy fit: R² = 0.8082, m_R = 55257.673
+  from the slow end: arctan R² = 0.8082 (m_R = 1e+04), parabola R² = 0.9998
+  from the fast end: arctan R² = 0.9919 (m_R = 2.435), parabola R² = 0.9995
 
 ===========================================================================
 STEP 4: OPTICAL FIGURES OF MERIT
@@ -132,18 +140,18 @@ STEP 4: OPTICAL FIGURES OF MERIT
   3      3.5    1.672      2.3    0.893    2.508    0.000      odd
   4     30.4    0.388     10.9    0.497    0.775    0.000     even
   5      8.3    1.860      3.6    1.217    4.650    0.103      odd
-  6    262.3    0.013    114.8    0.110    0.038    0.155     even
+  6    262.3    0.164    114.8    0.395    0.491    0.155     even
   7     19.5    1.946      7.8    1.472    6.811    0.193      odd
 
 ===========================================================================
 STEP 5: EVEN/ODD AS CONFOCAL/DEFOCAL
 ===========================================================================
 
-N=3 (odd): fit center = 1.500, nearest grid = 2, defocus = 0.5000, grid fraction = 56.2%
+N=3 (odd): fit center = 1.500, nearest grid = 1 and 2, defocus = 0.5000, grid fraction = 56.2%
 N=4 (even): fit center = 2.000, nearest grid = 2, defocus = 0.0000, grid fraction = 78.9%
-N=5 (odd): fit center = 2.500, nearest grid = 2, defocus = 0.5000, grid fraction = 16.0%
+N=5 (odd): fit center = 2.500, nearest grid = 2 and 3, defocus = 0.5000, grid fraction = 16.0%
 N=6 (even): fit center = 3.000, nearest grid = 3, defocus = 0.0000, grid fraction = 50.4%
-N=7 (odd): fit center = 3.500, nearest grid = 3, defocus = 0.5000, grid fraction = 3.7%
+N=7 (odd): fit center = 3.500, nearest grid = 3 and 4, defocus = 0.5000, grid fraction = 3.7%
 
 Correlation (defocus vs grid fraction): r = -0.7013
 Negative r means: smaller defocus → higher grid fraction (confocal = better focus)
@@ -152,12 +160,12 @@ Negative r means: smaller defocus → higher grid fraction (confocal = better fo
 SUMMARY: HOW GOOD IS THE FABRY-PEROT ANALOGY?
 ===========================================================================
 
-Analogy scorecard: 4/6 checks pass
+Analogy scorecard: 3/6 checks pass
 
-  ✓ Gaussian beam profile: avg R² = 0.998
+  ✓ Gaussian beam profile: avg R² = 0.999
   ✓ [H,.] changes XY-weight by an even amount only: exact over all Pauli strings, N=[4, 5, 6]
   ✗ [H,.] couples Δw = ±2 only (no diagonal): diagonal: N=4: 768, N=5: 4096, N=6: 20480
-  ✓ Gouy phase (arctan fit): R² = 0.808 at N=7
+  ✗ Gouy phase (arctan profile): N where an arctan beats a parabola, from either end: [] of [4, 5, 6, 7]
   ✗ Even N = confocal (higher grid fraction): even min=50.4% > odd max=56.2%
   ✓ NA increases with N (even): NAs = ['30.4', '262.3']
 

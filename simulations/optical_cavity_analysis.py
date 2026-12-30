@@ -56,6 +56,19 @@ def parabolic(k, A, center, R):
     return np.maximum(A * (1 - ((k - center) / R)**2), 0)
 
 
+def best_fit(model, k_vals, d_total):
+    """(R², height, center, width) of the best fit over many starting widths: a search from
+    a single width can stall far from the best one, where the model is a bare spike."""
+    center, ss_tot, found = k_vals[-1] / 2.0, np.sum((d_total - np.mean(d_total))**2), []
+    for width in np.geomspace(0.1, 10.0, 41):
+        try:
+            p, _ = curve_fit(model, k_vals, d_total, p0=[max(d_total), center, width], maxfev=5000)
+        except RuntimeError:                     # no convergence from this width
+            continue
+        found.append((1 - np.sum((d_total - model(k_vals, *p))**2) / ss_tot, p[0], p[1], abs(p[2])))
+    return max(found)
+
+
 log("=" * 75)
 log("OPTICAL CAVITY ANALYSIS: QUBIT CHAIN AS FABRY-PEROT")
 log("=" * 75)
@@ -79,26 +92,8 @@ for N in range(3, 8):
 
     log(f"N={N}: d_total = {list(d_total)}")
 
-    # Gaussian fit
-    try:
-        popt_g, _ = curve_fit(gaussian, k_vals, d_total, p0=[max(d_total), center, N/4],
-                              maxfev=5000)
-        A_g, c_g, w_g = popt_g
-        resid_g = np.sum((d_total - gaussian(k_vals, *popt_g))**2)
-        ss_tot = np.sum((d_total - np.mean(d_total))**2)
-        r2_g = 1 - resid_g / ss_tot if ss_tot > 0 else 0
-    except Exception:
-        A_g, c_g, w_g, r2_g = 0, center, 1, 0
-
-    # Lorentzian fit
-    try:
-        popt_l, _ = curve_fit(lorentzian, k_vals, d_total, p0=[max(d_total), center, N/4],
-                              maxfev=5000)
-        A_l, c_l, g_l = popt_l
-        resid_l = np.sum((d_total - lorentzian(k_vals, *popt_l))**2)
-        r2_l = 1 - resid_l / ss_tot if ss_tot > 0 else 0
-    except Exception:
-        A_l, c_l, g_l, r2_l = 0, center, 1, 0
+    r2_g, A_g, c_g, w_g = best_fit(gaussian, k_vals, d_total)
+    r2_l, A_l, c_l, g_l = best_fit(lorentzian, k_vals, d_total)
 
     log(f"  Gaussian: A={A_g:.1f}, center={c_g:.3f}, w={w_g:.3f}, R²={r2_g:.4f}")
     log(f"  Lorentz:  A={A_l:.1f}, center={c_l:.3f}, γ={g_l:.3f}, R²={r2_l:.4f}")
@@ -242,7 +237,31 @@ log("=" * 75)
 log()
 
 log("Dispersion: ω_m = 4J(1 - cos(πm/N)), m = 1..N-1")
+log("A Gouy phase counted from the waist is φ·arctan(m/m_R), two parameters. The mode index is no")
+log("axis of travel, so the sum is counted from either end; and a parabola through 0, with two")
+log("parameters as well, says what an R² is worth here.")
 log()
+
+
+def r2(fit, data):
+    return 1 - np.sum((data - fit)**2) / np.sum((data - np.mean(data))**2)
+
+
+def best_arctan(phase):
+    """(R², m_R) of the best φ·arctan(m/m_R)"""
+    m = np.arange(1, len(phase) + 1)
+    shapes = ((np.arctan(m / s), s) for s in np.geomspace(0.05, 1e4, 4000))
+    return max((r2((f @ phase) / (f @ f) * f, phase), s) for f, s in shapes)
+
+
+def best_parabola(phase):
+    """R² of the best a·m + b·m²"""
+    m = np.arange(1, len(phase) + 1, dtype=float)
+    A = np.stack([m, m**2], axis=1)
+    return r2(A @ np.linalg.lstsq(A, phase, rcond=None)[0], phase)
+
+
+gouy_checks = {}
 
 for N in range(3, 8):
     m_vals = np.arange(1, N)
@@ -251,19 +270,6 @@ for N in range(3, 8):
     # Cumulative phase
     cum_phase = np.cumsum(omega)
     half_N = (N - 1) // 2
-
-    # Compare with Gouy: arctan(m / m_R)
-    # Fit m_R
-    try:
-        def gouy(m, phi_max, m_R):
-            return phi_max * np.arctan(m / m_R) / (np.pi / 2)
-        popt, _ = curve_fit(gouy, m_vals, cum_phase, p0=[cum_phase[-1], N/3])
-        phi_max_fit, m_R_fit = popt
-        resid = np.sum((cum_phase - gouy(m_vals, *popt))**2)
-        ss = np.sum((cum_phase - np.mean(cum_phase))**2)
-        r2_gouy = 1 - resid / ss if ss > 0 else 0
-    except Exception:
-        phi_max_fit, m_R_fit, r2_gouy = 0, 1, 0
 
     # Phase at midpoint
     phase_mid = cum_phase[half_N] if half_N < len(cum_phase) else 0
@@ -274,7 +280,14 @@ for N in range(3, 8):
     log(f"  Phase at midpoint (m={half_N+1}): {phase_mid:.4f}")
     log(f"  Total phase: {phase_total:.4f}")
     log(f"  Ratio mid/total: {phase_mid/phase_total:.4f}" if phase_total > 0 else "")
-    log(f"  Gouy fit: R² = {r2_gouy:.4f}, m_R = {m_R_fit:.3f}")
+    wins = []
+    for end, steps in (("slow", omega), ("fast", omega[::-1])):
+        phase = np.cumsum(steps)
+        (r2_arctan, m_R), r2_parabola = best_arctan(phase), best_parabola(phase)
+        wins.append(r2_arctan > r2_parabola)
+        log(f"  from the {end} end: arctan R² = {r2_arctan:.4f} (m_R = {m_R:.4g}), parabola R² = {r2_parabola:.4f}")
+    if N > 3:                         # at N = 3 two values stand against two parameters
+        gouy_checks[N] = any(wins)
     log()
 
 # ─────────────────────────────────────────────
@@ -335,8 +348,9 @@ for N in range(3, 8):
     d_real, d_total = load_degeneracy(N)
     bp = beam_params.get(N, {})
     center_fit = bp.get('center', N/2)
-    nearest_grid = round(center_fit)
-    defocus = abs(center_fit - nearest_grid)
+    defocus = abs(center_fit - round(center_fit))
+    # a center halfway between two grid points has both as nearest
+    nearest_grid = " and ".join(str(g) for g in sorted({round(center_fit - 1e-6), round(center_fit + 1e-6)}))
 
     parity = "even" if N % 2 == 0 else "odd"
 
@@ -389,12 +403,14 @@ _odd_free = all(v[0] < 1 for v in coupling_checks.values())
 _ns_c = sorted(coupling_checks)
 checks.append(("[H,.] changes XY-weight by an even amount only", _odd_free,
                f"exact over all Pauli strings, N={_ns_c}"))
-_diag_free = all(v[1] < 1 for v in coupling_checks.values())
+_diag_free = all(v[1] < 1 and v[2] < 1 for v in coupling_checks.values())
 checks.append(("[H,.] couples Δw = ±2 only (no diagonal)", _diag_free,
                "diagonal: " + ", ".join(f"N={n}: {coupling_checks[n][1]:.0f}" for n in _ns_c)))
 
 # 3. Gouy phase
-checks.append(("Gouy phase (arctan fit)", r2_gouy > 0.8, f"R² = {r2_gouy:.3f} at N=7"))
+checks.append(("Gouy phase (arctan profile)", all(gouy_checks.values()),
+               "N where an arctan beats a parabola, from either end: "
+               f"{[n for n, ok in gouy_checks.items() if ok]} of {sorted(gouy_checks)}"))
 
 # 4. Even = confocal
 even_fracs = [sum(load_degeneracy(N)[1]) / 4**N for N in [4, 6]]

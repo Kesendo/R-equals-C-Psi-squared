@@ -3,7 +3,7 @@ Light Dose Response Per Sector (V2 of GAMMA_BINDING)
 =====================================================
 Quantifies how each (w_bra, w_ket) sector of the Liouvillian responds
 to the dephasing rates gamma, read as light falling on the qubit chain
-(hypotheses/GAMMA_IS_LIGHT.md, Tier 4; passive-cavity structure, 4 of 6
+(hypotheses/GAMMA_IS_LIGHT.md, Tier 4; passive-cavity structure, 3 of 6
 checks, experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md).
 
 V1 (gamma_sector_sensitivity.py, commit 32a635d) found 134% deviation

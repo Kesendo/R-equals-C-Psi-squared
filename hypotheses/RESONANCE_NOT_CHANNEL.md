@@ -112,11 +112,11 @@ shape of the box. The 360x gain over hand-designed profiles (N = 5,
 in simulation) is not "more signal." It is better resonance.
 
 The [optical cavity analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)
-(April 3, 2026) confirmed this quantitatively: the degeneracy profile is
-a beam profile (R² = 0.998), the Hamiltonian moves weight sectors in even
+(April 3, 2026) put numbers on this picture: the degeneracy profile fits
+a beam profile (R² = 0.999), the Hamiltonian moves weight sectors in even
 steps, and even chains put the beam waist on a grid point while odd chains
 put it between two, though the confocal focusing that should follow is
-one of the two failing checks. The qubit chain resembles a cavity on four
+one of the three failing checks. The qubit chain resembles a cavity on three
 of six standard optical measures and is not one: its dominant coupling is Δw = 0, a shell to
 itself, where propagation would need Δw = ±2.
 

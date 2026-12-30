@@ -61,11 +61,12 @@ The pieces cluster around five physical roles:
    no physical standing wave is established by that formula.
 
 7. **[OPTICAL_CAVITY_ANALYSIS](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)** (experiments/, Tier 2):
-   The cavity reading is quantitative, not metaphorical, and partial. 4 of 6
-   standard optical checks pass (beam profile R² = 0.998, even-only weight
-   steps, growing numerical aperture, Gouy phase as arctan). The propagation
+   The cavity reading is quantitative, not metaphorical, and partial. 3 of 6
+   standard optical checks pass (beam profile R² = 0.999, even-only weight
+   steps, numerical aperture growing within each parity). The propagation
    check is not among them: Δw = 0 is the larger channel, not Δw = ±2.
-   Even chains are confocal, odd chains defocal at the sizes tested. "The algebra enforces it."
+   The profile's center falls on a grid point at even N and between two at odd N,
+   at every N; that even chains focus better for it is among the checks that fail.
 
 8. **[PRIMORDIAL_SUPERALGEBRA_CAVITY](../experiments/mirror/PRIMORDIAL_SUPERALGEBRA_CAVITY.md)** (experiments/, Tier 2-3):
    Every palindromic pair is a swap between "being light" (X/Y Pauli
@@ -197,11 +198,11 @@ If γ₀ is constant and uniform, the implications cluster in four groups.
   The palindromic sum rule ⟨n_XY⟩_fast + ⟨n_XY⟩_slow = N pairs every
   exposed mode with an equally hidden partner. The "information" is the
   mode-by-mode light/lens distribution, not the illumination.
-- The cavity has a parity regime ([OPTICAL_CAVITY_ANALYSIS](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)):
-  even N chains are confocal (sharp Lorentzian spike, tight beam waist);
-  odd N chains are defocal (broad Gaussian, central zero-mode). Under
-  constant γ₀ the encoding regime therefore splits by N parity: one
-  more structural axis, invisible to the γ-modulation reading.
+- The profile's center has a parity ([OPTICAL_CAVITY_ANALYSIS](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)):
+  at even N it falls on a weight that exists, at odd N between two, at every
+  N. The sharper focus one would expect of the first does not order the
+  chains (N = 3 holds more of its spectrum on the grid than N = 6). One more
+  structural axis, invisible to the γ-modulation reading.
 - The cavity is a receive antenna array. [GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md)
   identifies |+⟩^N as the phased-array receiver (full-rank SVD, 5
   channels); GHZ is omnidirectional with d_min = 0. Under γ₀ = const
