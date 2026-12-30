@@ -253,14 +253,17 @@ and a horizon Q on one axis". The q in the horizon's dispersion below is a
 mode wavevector, another object again; the glossary entry lists further uses
 of the same letter.
 
-**The test crosses only one of these tables.** In parameter space there are no
-eigenvectors, so "defective" and "diabolic" are not available verdicts there
+**The test does not reach the table *In parameter space*.** There are no
+eigenvectors there, so "defective" and "diabolic" are not available verdicts
 at all; those rows are folds, and what the order reads is the fold's
 degeneracy, not a Jordan structure. The quadratic rows share the local fold
-normal form x²+a=0, but not one global quarter-normalized monic polynomial.
+normal form x²+a=0, but, in the variables they are written in, not one global
+quarter-normalized monic polynomial.
 F97 and F95's b=½ specialization use x²+px+q with p=−1, so q=¼ at the double root; general F95 has p=−2b and locus c=b². In the CΨ recursion,
 y=CR and s=CΨ instead give y²+(2s−1)y+s²=0; its discriminant vanishes at
-s=¼ although its coefficients there are p=−½ and q=1/16. The content of this
+s=¼ although its coefficients there are p=−½ and q=1/16. Shifted to
+u = C(Ψ+R) = y+s, the [glossary](GLOSSARY.md)'s variable, it is u²−u+s=0, F97's
+polynomial at c = CΨ. The content of this
 half of the roster is where each normalization and scan direction comes from,
 not merely that a discriminant exists.
 
@@ -377,6 +380,102 @@ spends the house word "diabolic" on this Hermitian collision is only a naming
 choice. The hardware confirmation sees the stepped-Floquet near-degeneracy and
 uses verified θ³ scaling to infer the continuum collision; it does not measure
 the exact equality, discriminant order or character directly.
+
+---
+
+## The same quadratic outside: waves on the hyperbolic plane
+
+<!-- STAGE 0 SWEEP RECORD for this section (for us, not for the reader)
+Hits:
+docs/ANALYTICAL_FORMULAS.md F95 and F97, the two quadratics used here
+docs/proofs/PROOF_F95_ANGLE_AT_QUADRATIC_ZERO.md, the angle at any finite b > 0
+docs/GLOSSARY.md, the recursion in u = C(Ψ+R)
+docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md, CΨ = u·(1 − u) beside a ¼ that nothing exceeds
+docs/LITERATURE_REVIEW.md, Direction 3, the same z*(1 − z*) = CΨ
+docs/MATHEMATICAL_CONNECTIONS.md §1, the fold and its family of orders; §4, the Bekenstein-Hawking ¼, the other ¼ from outside, also in docs/proofs/PROOF_ROADMAP_QUARTER_BOUNDARY.md and hypotheses/archive/GAMMA_TO_GRAVITY.md
+experiments/spectral/F89_PATH_K_GALOIS.md, Galois groups of our own polynomials, and docs/ANALYTICAL_FORMULAS.md F164, a Galois orbit at a double root; another object than a Galois representation
+experiments/hardware/GAMMA0_IS_ALWAYS_THERE.md, z̈ + 4γż + 4J²z = 0
+experiments/crossing/MANDELBROT_CONNECTION.md, the same map z² + c and its fence
+reflections/ON_HOW_TWO_SIDES_MEET_AT_THE_QUARTER.md, ½ and ¼ as place and height of one parabola
+experiments/crossing/INFORMATION_GEOMETRY.md, no metric singularity at the fold
+experiments/foundations/ENTROPY_PRODUCTION.md, a ¼ that is the same number and another mechanism
+docs/CAUGHT_ERRORS.md, 2026-09-05, the sign of the fold's normal form
+compute/RCPsiSquared.Core/Symmetry/ TwoByTwoExceptionalPointClaim, TransitionBridgeF95SiblingClaim, F95AngleAtQuadraticZero, F97CardioidHalfFixedPoint, QuarterBoundaryUniquenessClaim, and QuarterAsBilinearMaxvalClaim in Pi2KnowledgeBaseClaims.cs
+compute/RCPsiSquared.Diagnostics/Foundation/QuarterBoundaryUniquenessWitness.cs
+Adjacent: the glossary's u-form and the roster's row for the recursion, one quadratic before and after a shift, joined in the roster's opening; the block page, which holds the same parabola, linked below.
+Searched without a hit on the hyperbolic plane, Maass or Selberg: experiments/ with its null results, hypotheses/, compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, both confirmation registries, compute/MirrorWorld/.
+Outside: github.com/constantterm/gln, README at commit 9924a35, read 2026-12-30; its Challenge.lean, line 31050, sets the value to mult²/4, which is ¼ at a real place and 1 at a complex one. -->
+
+Number theory has a ¼ of its own. Take the upper half plane, y > 0, with the
+hyperbolic metric (dx² + dy²)/y² and its Laplacian Δ = −y²(∂²/∂x² + ∂²/∂y²).
+The simplest waves with Δf = λf are powers of the height:
+
+    Δ yˢ = s(1 − s) yˢ,    so    s² − s + λ = 0,    D = 1 − 4λ.
+
+(The letters are the literature's. Here y is a height and s an exponent, not
+the roster's y = CR and s = CΨ, and λ is the eigenvalue of Δ, which stands in
+this quadratic as the constant term and not as the root.) This is F97's
+polynomial, F95's at b = ½, and the CΨ recursion's in u = C(Ψ+R). Exchanging s
+and 1 − s leaves λ as it is, and ½ is the value that stays put.
+
+| | The recursion (C ≠ 0), u² − u + CΨ = 0 | The wave in y alone, s² − s + λ = 0 |
+|---|---|---|
+| below ¼ | two real fixed points | two real exponents, no oscillation |
+| at ¼ | one, u = ½ | one, s = ½; the two solutions are √y and √y·log y |
+| above ¼ | u = ½ ± i√(CΨ − ¼) | s = ½ ± it with λ = ¼ + t²; √y·y^(±it) oscillates in log y |
+
+For t > 0 the F95 angle is arctan(√(4λ − 1)) = arctan(2t), the argument of s.
+
+**It stands in both rooms.** As a quadratic in s with λ as the knob it is a
+fold *in parameter space*, and D has a simple zero at ¼; read through t it is D
+= −4t², of order 2, the ramified scan of *The test* again (its ramified letter
+is s, here it is t). But s is also an eigenvalue. The rescaling of the height,
+y·∂/∂y, acts on the two solutions at one λ, and in the pair (f, y·∂f/∂y) it is
+the matrix [[0, 1], [−λ, 1]], that is ½·1 + M₀ with M₀² = (¼ − λ)·1, a case of
+*One 2 × 2 in many settings*. At ¼ it is a Jordan block, and the logarithm is
+its sign: (y·∂/∂y − ½)(√y·log y) = √y. The block belongs to the rescaling and
+not to Δ, which is λ·1 on these two solutions. In X = −log y the equation is f″
++ f′ + λf = 0, the form of z̈ + 4γż + 4J²z = 0 in that section's pair row, with
+γ = ¼ and J = √λ/2 for λ ≥ 0, and λ = ¼ is that row's J = γ. By that section's
+rule the Jordan block of a second-order equation is forced at a double root and
+proves nothing further.
+
+The form is a damped oscillator's, but X is a place and not a time, and above ¼
+nothing is lost along it: the area element is dx dy/y², so √y·y^(it) has the
+same weight in every unit of X, and √y only makes up for the plane widening as
+y falls.
+
+**Why the two roots add to 1.** In the recursion, written in u, it is the
+square: the fixed points of u ↦ u² + c add to 1 whatever c is. For the wave it
+is the dimension. The same metric with n − 1 coordinates x is hyperbolic
+n-space, where Δ yˢ = s(n − 1 − s) yˢ, so the roots add to n − 1 and meet at λ
+= ((n−1)/2)²: ¼ for the plane, 1 for three-space, both on F95's locus c = b².
+
+**Who stands on which side.** CΨ is read off a state and can cross ¼ as the
+state evolves; states stand on both sides. The CΨ of the block between two
+neighbouring excitation numbers, held by the product of their two weights,
+never rises above ¼ ([Block CΨ Quarter](proofs/PROOF_BLOCK_CPSI_QUARTER.md)).
+And there is a family conjectured never to fall below it. Fold the plane up by
+a congruence subgroup of SL(2, ℤ), integer matrices of determinant 1 singled
+out by a condition modulo a whole number, which act on the plane as symmetries.
+A Maass form is a non-constant, square-integrable eigenfunction of Δ on what is
+left. It varies along x, but as y → 0 each of its Fourier parts in x
+approaches a mix of the two solutions above. Its λ is fixed, and Selberg
+conjectured in 1965 that λ ≥ ¼ for all of them ([Gelbart and
+Miller](https://arxiv.org/abs/math/0309478), §3.3 and Conjecture 9.4).
+
+**Exactly at ¼.** The same survey asks whether a Maass form with λ = ¼ must
+come from a Galois representation, a representation of the symmetry group of
+the algebraic numbers, and calls it widely believed (Conjecture 9.8). A Lean
+library published on 2026-12-29
+([constantterm/gln](https://github.com/constantterm/gln)) lists Selberg's
+conjecture and the algebraicity of the forms at ¼ among its results. On
+2026-12-29 [a check of its proofs](https://math.mit.edu/~drew/gln/) had five of
+eight runs passed, one still running and two without a verdict; the check does
+not decide whether the statements say what their names suggest. The Galois
+groups used elsewhere on this page permute the roots of one polynomial. Whether
+anything at the ¼ of our recursion answers to the survey's question, we do not
+know.
 
 ---
 
