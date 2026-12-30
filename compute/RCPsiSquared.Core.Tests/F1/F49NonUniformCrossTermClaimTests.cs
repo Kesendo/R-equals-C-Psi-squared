@@ -1,11 +1,16 @@
+using System.Numerics;
+using RCPsiSquared.Core.ChainSystems;
 using RCPsiSquared.Core.F1;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Lindblad;
+using RCPsiSquared.Core.Pauli;
+using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 
 namespace RCPsiSquared.Core.Tests.F1;
 
 public class F49NonUniformCrossTermClaimTests
 {
-    // Phase 1 verified bondNormSquared values (J = 1, full N-qubit operator-space convention).
+    // bondNormSquared at J = 1, full N-qubit operator-space convention.
     // ‖L_H^bond‖²_F scales as 4 × 4^(N−3) above the N=3 anchor (one extra spectator factor tr(I_4) = 4).
     private const double HeisenbergBondNormSqN3 = 384.0;
     private const double HeisenbergBondNormSqN4 = 1536.0;
@@ -14,7 +19,7 @@ public class F49NonUniformCrossTermClaimTests
     private const double XyBondNormSqN3 = 256.0;
     private const double XyBondNormSqN4 = 1024.0;
 
-    // Canonical N=3 γ triple used across the Phase-1 anchor row tests.
+    // The γ triple of the N=3 hand calculations.
     private static double[] GammaN3() => new[] { 0.1, 0.2, 0.3 };
 
     // Per-bond (bondNormSq, gFraction) arrays for a graph with <paramref name="bondCount"/>
@@ -65,24 +70,61 @@ public class F49NonUniformCrossTermClaimTests
         Assert.Equal(4.0, F49NonUniformCrossTermClaim.SpectatorPrefactor);
     }
 
-    [Fact]
-    public void PredictHeisenbergChain_MatchesPhase1Anchor()
+    /// <summary>The closed form against ‖{L_H, L_D + σ}‖² of the built generator, whole-number couplings and rates, compared
+    /// with ==: the four classes on the chain, and the ring, whose bond (0, 3) joins the largest and the smallest rate.</summary>
+    [Theory]
+    [InlineData("XX YY ZZ", 3, false, 96.0, 16384.0)]
+    [InlineData("ZZ", 3, false, 32.0, 6144.0)]
+    [InlineData("XX YY", 3, false, 64.0, 10240.0)]
+    [InlineData("XY YX", 3, false, 64.0, 10240.0)]
+    [InlineData("XX YY ZZ", 4, true, 96.0, 393216.0)]
+    public void Predict_EqualsTheBuiltGenerator(string words, int N, bool ring, double localBondNormSquared, double expected)
     {
-        // Phase 1 anchor at N=3 γ=[0.1, 0.2, 0.3], bondNormSquared=384:
+        var edges = Enumerable.Range(0, N - 1).Select(l => (l, l + 1)).Concat(ring ? new[] { (0, N - 1) } : Array.Empty<(int, int)>()).ToArray();
+        double[] gamma = Enumerable.Range(1, N).Select(l => (double)l).ToArray();
+        ComplexMatrix Commutator(IEnumerable<(int, int)> bonds) => PauliDephasingDissipator.BuildZ(
+            PauliHamiltonian.Bilinear(N, bonds.Select(b => new Bond(b.Item1, b.Item2, 1.0)).ToArray(), words.Split(' ')
+                .Select(w => (Enum.Parse<PauliLetter>(w[..1]), Enum.Parse<PauliLetter>(w[1..]), Complex.One)).ToArray()).ToMatrix(),
+            new double[N]);
+        static double NormSquared(ComplexMatrix m) => m.Enumerate().Sum(z => z.Real * z.Real + z.Imaginary * z.Imaginary);
+
+        var lh = Commutator(edges);
+        var ldc = PauliDephasingDissipator.BuildZ(ComplexMatrix.Build.Dense(1 << N, 1 << N), gamma)
+                  + (Complex)gamma.Sum() * ComplexMatrix.Build.DenseIdentity(1 << 2 * N);
+        double built = NormSquared(lh * ldc + ldc * lh);
+
+        double bond = localBondNormSquared * Math.Pow(4, N - 2);
+        Assert.Equal(bond, NormSquared(Commutator(edges.Take(1))));
+        double fraction = words switch
+        {
+            "XX YY ZZ" => F49NonUniformCrossTermClaim.GHeisenbergFraction,
+            "ZZ" => F49NonUniformCrossTermClaim.GIsingFraction,
+            "XX YY" => F49NonUniformCrossTermClaim.GXyFraction,
+            _ => F49NonUniformCrossTermClaim.GSoftXyYxFraction,
+        };
+        double predicted = F49NonUniformCrossTermClaim.Predict(N, gamma, edges,
+            Enumerable.Repeat(bond, edges.Length).ToArray(), Enumerable.Repeat(fraction, edges.Length).ToArray());
+        Assert.Equal((expected, expected), (built, predicted));
+    }
+
+    [Fact]
+    public void PredictHeisenbergChain_AtN3_ByHand()
+    {
+        // N=3 γ=[0.1, 0.2, 0.3], bondNormSquared=384:
         //   spectator: 4·384·(γ_2²+γ_0²) over bonds (0,1),(1,2) = 4·384·(0.09+0.01) = 153.60
         //   asymmetry: (4/3)·384·((γ_0−γ_1)²+(γ_1−γ_2)²) = (4/3)·384·(0.01+0.01) = 10.24
-        //   total: 163.84 (matches truth at F1-centered L_Dc, Section 1 of verify script).
+        //   total: 163.84
         double predicted = F49NonUniformCrossTermClaim.PredictHeisenbergChain(
             N: 3, gamma: GammaN3(), bondNormSquared: HeisenbergBondNormSqN3);
         Assert.Equal(163.84, predicted, 12);
     }
 
     [Theory]
-    // N-scan with γ_l = 0.05·(l+1), Heisenberg J = 1; matches Section 3 of the verify script bit-exact.
+    // γ_l = 0.05·(l+1), Heisenberg J = 1; the script prints the same three from the built generator.
     [InlineData(3, HeisenbergBondNormSqN3, 40.96)]
     [InlineData(4, HeisenbergBondNormSqN4, 737.28)]
     [InlineData(5, HeisenbergBondNormSqN5, 8437.76)]
-    public void PredictHeisenbergChain_MatchesPhase1NScan(int N, double bondNormSquared, double expected)
+    public void PredictHeisenbergChain_AtRisingRates(int N, double bondNormSquared, double expected)
     {
         var gamma = new double[N];
         for (int l = 0; l < N; l++) gamma[l] = 0.05 * (l + 1);
@@ -91,12 +133,12 @@ public class F49NonUniformCrossTermClaimTests
     }
 
     [Fact]
-    public void PredictIsingChain_MatchesPhase1Anchor()
+    public void PredictIsingChain_AtN3_ByHand()
     {
         // N=3 γ=[0.1, 0.2, 0.3] Ising J=1, bondNormSquared=128:
         //   spectator: 4·128·(0.09+0.01) = 51.20
         //   asymmetry: 4·128·((0.01)+(0.01)) = 10.24
-        //   total: 61.44 (independently verified in section 4 of the verify script at N=4 cross-class).
+        //   total: 61.44
         double predicted = F49NonUniformCrossTermClaim.PredictIsingChain(
             N: 3, gamma: GammaN3(), bondNormSquared: IsingBondNormSqN3);
         Assert.Equal(61.44, predicted, 12);
@@ -159,9 +201,9 @@ public class F49NonUniformCrossTermClaimTests
     }
 
     [Fact]
-    public void PredictXyChain_MatchesPhase1CrossClassAnchor()
+    public void PredictXyChain_AtN4_ByHand()
     {
-        // Section 4 of the verify script: N=4 γ=[0.05, 0.10, 0.15, 0.20] XY chain ‖{L_H, L_Dc}‖² = 481.28.
+        // N=4 γ=[0.05, 0.10, 0.15, 0.20]: 4·1024·(0.0625 + 0.0425 + 0.0125) = 481.28
         double predicted = F49NonUniformCrossTermClaim.PredictXyChain(
             N: 4, gamma: new[] { 0.05, 0.10, 0.15, 0.20 }, bondNormSquared: XyBondNormSqN4);
         Assert.Equal(481.28, predicted, 10);

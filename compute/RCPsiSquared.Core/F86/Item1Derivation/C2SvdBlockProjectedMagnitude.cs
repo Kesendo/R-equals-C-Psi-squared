@@ -26,13 +26,9 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// degenerate with RankTop = 2) the projector lift sums over BOTH directions of the
 /// 2D top eigenspace; the single entry takes the reflection-even one alone.</para>
 ///
-/// <para><b>Tier outcome: Tier1Derived.</b> Inherits Tier1Derived directly from
-/// <see cref="C2InterChannelProjector"/>: once the projectors P_top^L and P_top^R are
-/// library-invariant (verified at construction by the runtime stability witness), every
-/// trace built from them is library-invariant by basic linear algebra. The class-level Tier
-/// thus tracks the projector's Tier; if a future even-N case fails the library-stability
-/// witness in C2InterChannelProjector, this primitive's Tier drops to Tier2Verified
-/// automatically through the Tier inheritance.</para>
+/// <para><b>Tier1Derived</b>, taken over from <see cref="C2InterChannelProjector"/>: a trace built from the
+/// two projectors does not depend on the basis the library returns for the top space, and the
+/// dimension of that space is proved.</para>
 ///
 /// <para><b>What this unlocks (Direction (a'') downstream; the closed-form HWHM-mapping
 /// path itself is retired, but the lifted magnitude remains a useful diagnostic).</b>
@@ -73,8 +69,7 @@ public sealed class C2SvdBlockProjectedMagnitude : Claim
     public IReadOnlyList<BondMagnitudeWitness> Witnesses { get; }
 
     /// <summary>Sum-rule residual <c>|‖Σ_b P_top^L · M_b · P_top^R‖_F² − RankTop · σ_0²|</c>.
-    /// Below <see cref="SumRuleTolerance"/> the F73-rule projection is consistent at the
-    /// tier guaranteed by the projector.</summary>
+    /// Below <see cref="SumRuleTolerance"/> the projected bonds add up to the top singular values.</summary>
     public double SumRuleResidual { get; }
 
     public const double SumRuleTolerance = 1e-8;
@@ -99,8 +94,7 @@ public sealed class C2SvdBlockProjectedMagnitude : Claim
         IReadOnlyList<BondMagnitudeWitness> witnesses,
         double sumRuleResidual)
         : base("c=2 per-bond SVD-block projected magnitude",
-               // Tier inherits the projector's Tier: Tier1Derived if (d'') passes its runtime
-               // library-stability witness, Tier2Verified if it falls back.
+               // The magnitudes are traces of the two projectors and a bond's matrix.
                projector.Tier,
                Item1Anchors.Root)
     {

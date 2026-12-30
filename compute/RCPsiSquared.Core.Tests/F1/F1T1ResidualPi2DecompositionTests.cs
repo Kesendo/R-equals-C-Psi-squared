@@ -1,5 +1,9 @@
+using System.Numerics;
 using RCPsiSquared.Core.F1;
 using RCPsiSquared.Core.Knowledge;
+using RCPsiSquared.Core.Lindblad;
+using RCPsiSquared.Core.Symmetry;
+using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 
 namespace RCPsiSquared.Core.Tests.F1;
 
@@ -37,8 +41,30 @@ public class F1T1ResidualPi2DecompositionTests
                 + F1T1ResidualPi2Decomposition.SymmetricCrossCoefficient);
     }
 
+    /// <summary>The two halves of the M of a built generator. The rates have exact square roots, so every entry of M is
+    /// a multiple of 1/16 and the three norms are compared with ==.</summary>
     [Theory]
-    // Pythagorean closure ‖M‖² = ‖M_anti‖² + ‖M_sym‖² must hold bit-exact (Π keeps the norm).
+    [InlineData(2, 4.25, 33.5)]
+    [InlineData(3, 98.0, 980.0)]
+    [InlineData(4, 396.0, 4392.0)]
+    public void Predict_EqualsTheHalvesOfTheBuiltResidual(int N, double anti, double sym)
+    {
+        double[] gammaT1 = new[] { 0.25, 1.0, 2.25, 0.25 }[..N];
+        var m = PalindromeResidual.Build(
+            T1Dissipator.Build(ComplexMatrix.Build.Dense(1 << N, 1 << N), new double[N], gammaT1), N, sigmaGamma: 0.0);
+        var pi = ComplexMatrix.Build.DenseOfMatrix(PiOperator.BuildFull(N));
+        var turned = pi * m * pi.ConjugateTranspose();
+        static double NormSquared(ComplexMatrix a) => a.Enumerate().Sum(z => z.Real * z.Real + z.Imaginary * z.Imaginary);
+
+        Assert.Equal((anti, sym), (NormSquared((m - turned) / 2), NormSquared((m + turned) / 2)));
+        Assert.Equal((anti, sym), (F1T1ResidualPi2Decomposition.PredictAntisymmetric(N, gammaT1),
+                                   F1T1ResidualPi2Decomposition.PredictSymmetric(N, gammaT1)));
+        Assert.Equal(anti + sym, F1T1ResidualClosedForm.Predict(N, gammaT1));
+        Assert.Equal(anti + sym, NormSquared(m));
+    }
+
+    [Theory]
+    // Pythagorean closure ‖M‖² = ‖M_anti‖² + ‖M_sym‖² of the formulas (Π keeps the norm).
     // Uniform γ_T1 = 0.1 at N = 3, 4, 5: parent totals from F1T1ResidualClosedFormTests numerics.
     [InlineData(3, 0.1)]
     [InlineData(4, 0.1)]

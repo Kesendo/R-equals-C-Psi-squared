@@ -115,6 +115,7 @@ def main():
             hit = (cap[d] == pred)
             ok = ok and hit
             line.append(f"d={d}:max={cap[d]}(={pred}{'' if hit else ' MISMATCH'})")
+        ok = ok and sorted(cap) == list(range(k - 2))                 # every degree 0..k-3 occurs
         print(f"    k={k}: " + "  ".join(line))
 
     print("\n  (2) gcd-formula cap = 2k-3-2d (the derivable bound), k=4..10:")
@@ -125,7 +126,7 @@ def main():
             if valuation(p1) == valuation(p2): continue
             d = g_rest_degree(p1, p2)
             cap[d] = max(cap.get(d, 0), gcd_formula_size(p1, p2))
-        allhit = all(cap[d] == 2 * k - 3 - 2 * d for d in cap)
+        allhit = cap == {d: 2 * k - 3 - 2 * d for d in range(k - 2)}
         ok = ok and allhit
         caps = ", ".join(f"d={d}:{cap[d]}" for d in sorted(cap))
         print(f"    k={k:>2}: 2k-3={2*k-3:>2}  layered caps [{caps}]  {'OK' if allhit else 'MISMATCH'}")
@@ -146,8 +147,8 @@ def main():
           f"{len(miss)} off")
 
     print(f"\n  ALL second-layer checks: {'OK' if ok else 'SOME MISMATCH'}")
-    print("  reading: (1+x) decides hard/soft; the shared non-(1+x) factor degree d shrinks the")
-    print("  obstruction by 2 per degree. The size law is layered: max = min(2W-1, 2k-3-2d).")
+    print("  reading: with hard read off the (1+x) valuation (F103 §7.7), the shared non-(1+x) factor degree d")
+    print("  shrinks the obstruction by 2 per degree. The size law is layered: max = min(2W-1, 2k-3-2d).")
     sys.exit(0 if ok else 1)
 
 

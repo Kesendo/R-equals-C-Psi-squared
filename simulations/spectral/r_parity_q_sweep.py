@@ -1,14 +1,13 @@
-"""R-parity-resolved Q-sweep: does R-odd have its own Q_peak / EP?
+"""R-parity-resolved Q-sweep of the slowest modes.
 
-For each Q = J/γ₀ in a sweep, block-diagonalize the full Liouvillian L by
-R-parity and track the two slowest non-stationary modes in each block.
-EP coalescence appears as the Re-gap |Re(λ_1) − Re(λ_2)| reaching a local
-minimum while the Im-gap opens (complex-conjugate pair regime).
+For each Q = J/γ₀ in a sweep, block-diagonalize the full Liouvillian L by R-parity and print the two
+slowest non-stationary modes of each block with the distance of their real parts. Where the slowest level
+is twofold that distance is 0 (the R-odd one at N = 4 is, at every Q), so it does not show an exceptional
+point.
 
-Standard F86 Endpoint Q_EP at small N ≈ 1.15 (= 2/g_eff with g_eff ≈ 1.74).
-What the sweep shows is another feature, the slow density waves: at the end it
-locates, per block, the Q at which the slowest non-stationary mode reaches −2γ₀,
-and prints the coefficient A of its rate A·Q²·γ₀ at small Q.
+What the sweep shows is the slow density waves: at the end it locates, per block, the Q in [1, 3] at which
+the slowest non-stationary mode reaches −2γ₀, or says that it does not, and prints the coefficient A of its
+rate A·Q²·γ₀ at small Q.
 
 Run: python simulations/spectral/r_parity_q_sweep.py [N]
   N = chain length (default 4; practical 4, 5)
@@ -115,7 +114,9 @@ def slowest(basis, Q):
 print()
 for name, basis in (("R-even", even_basis), ("R-odd ", odd_basis)):
     lo, hi = 1.0, 3.0
-    while hi - lo > 1e-3:
+    crosses = slowest(basis, lo) < 2 - 1e-6 <= slowest(basis, hi)
+    while crosses and hi - lo > 1e-3:
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if slowest(basis, mid) < 2 - 1e-6 else (lo, mid)
-    print(f"# {name}: slowest mode reaches −2γ₀ at Q = {hi:.2f}; A = {slowest(basis, 0.02) / 0.02**2:.3f} at Q = 0.02")
+    where = f"reaches −2γ₀ at Q = {hi:.2f}" if crosses else f"does not cross −2γ₀ between Q = {lo:g} and {hi:g}"
+    print(f"# {name}: slowest mode {where}; A = {slowest(basis, 0.02) / 0.02**2:.3f} at Q = 0.02")

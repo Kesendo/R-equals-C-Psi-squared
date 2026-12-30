@@ -1,8 +1,8 @@
 """F83 hardware drift: sweep γ_Z to find effective dephasing on path [4,5,6].
 
 After ruling out h_y = 0.05 as the unification mechanism, the next candidate
-is that effective γ_Z on [4,5,6] differs from the 0.1 baseline that fit
-April 26 [48,49,50] to 0.0014 on ⟨X₀Z₂⟩.
+is that effective γ_Z on [4,5,6] differs from the 0.1 baseline, which met
+April 26's difference ⟨X₀Z₂⟩(soft − truly) on [48,49,50] to 0.0014.
 
 Physical reasoning: less Z-dephasing means stronger preservation of
 off-diagonal correlations (Y-basis observables, X,Z correlations). HW

@@ -1,4 +1,4 @@
-"""Pauli signatures of four Hamiltonians with different F83 anti-fractions, for hardware.
+r"""Pauli signatures of four Hamiltonians with different F83 anti-fractions, for hardware.
 
 The run tells these four Hamiltonians apart. The anti-fraction itself is a property of
 M against Π that the run does not measure:
@@ -10,18 +10,20 @@ M against Π that the run does not measure:
     YZ+ZY              soft (pure Π²-even)   0                 ∞
     XY+YZ              hard (Π² mixed)        1/6               1.0
 
-For each Hamiltonian, this script computes the framework's predicted ⟨P⟩(t)
-signature for all 16 (q0, q2) Pauli expectations on chain N=3, |+,−,+⟩
+For each Hamiltonian, this script prints the predicted ⟨P⟩(t) for the 15
+(q0, q2) Pauli expectations beside the identity, on chain N=3, |+,−,+⟩
 initial state, t=0.8, n_trotter=3 (matching the soft_break Marrakesh
-2026-04-26 setup for direct comparison).
+2026-04-26 setup for direct comparison), in the Trotter model of the circuit
+with γ_Z=0.1 and no T1. `predict_observables(..., mode='continuous')` gives the
+continuous Lindblad values beside it.
 
-Two prediction models per Hamiltonian:
-  - Continuous Lindblad (γ_Z=0.1, no T1)
-  - Trotter n=3 (matching actual circuit, γ_Z=0.1, no T1)
+On Marrakesh the difference ⟨X₀Z₂⟩(XY+YX) − ⟨X₀Z₂⟩(XX+YY) met this model to
+0.0014, the three readings themselves (with XX+XY) to 0.008 to 0.012
+(data/ibm_soft_break_april2026/README.md).
 
-The Trotter model fit Marrakesh's ⟨X₀Z₂⟩ to within 0.0014 for the existing
-3 Hamiltonians (XX+YY, XY+YX, XX+XY); we expect the same precision for
-the new 4th Hamiltonian (XY+YZ) plus the alternative case (YZ+ZY).
+The class and the anti-fraction of each Hamiltonian are asserted: the class word
+against the spectrum (`classify_pauli_pair`), the fraction against the third
+column above.
 
 Hardware test design summary:
   - 4 Hamiltonians × 9 Pauli bases × 4096 shots = 36 circuits
@@ -61,7 +63,7 @@ GAMMA_Z = 0.1
 
 # 4 Hamiltonians for F83 signature discrimination
 CATEGORIES = [
-    ('truly_unbroken',       [('X', 'X'), ('Y', 'Y')], 'truly',                 None),
+    ('truly_unbroken',       [('X', 'X'), ('Y', 'Y')], 'truly',                 None),          # M = 0
     ('pi2_odd_pure',         [('X', 'Y'), ('Y', 'X')], 'soft (pure Π²-odd)',    0.5),
     ('pi2_even_nontruly',    [('Y', 'Z'), ('Z', 'Y')], 'soft (Π²-even non-truly)', 0.0),
     ('mixed_anti_one_sixth', [('X', 'Y'), ('Y', 'Z')], 'hard (Π²-odd + Π²-even non-truly)', 1.0/6),
@@ -184,11 +186,15 @@ def main():
     chain = fw.ChainSystem(N=N)
     print(f'  {"Hamiltonian":<24} {"F77 class":<32} {"F83 anti-frac":>15} {"r":>8}')
     print('  ' + '-' * 80)
-    for cat, terms, descr, _ in CATEGORIES:
+    for cat, terms, descr, stated in CATEGORIES:
         d = fw.predict_pi_decomposition(chain, terms)
         anti = d['anti_fraction']
         r = d['r']
-        r_str = f'{r:.3f}' if r != float('inf') else '∞'
+        found = fw.classify_pauli_pair(chain, terms)
+        assert found == descr.split()[0], f'{cat}: the spectrum says {found}, the table {descr}'
+        assert (d['M_sq'] == 0) == (stated is None), f"{cat}: ‖M‖² = {d['M_sq']}"
+        assert stated is None or abs(anti - stated) < 1e-14, f'{cat}: anti-fraction {anti}, the table {stated}'
+        r_str = 'n/a' if d['M_sq'] < 1e-12 else f'{r:.3f}' if r != float('inf') else '∞'
         anti_str = 'n/a (M=0)' if d['M_sq'] < 1e-12 else f'{anti:.4f}'
         print(f'  {cat:<24} {descr:<32} {anti_str:>15} {r_str:>8}')
 
@@ -198,7 +204,7 @@ def main():
     print("Discriminating Pauli expectations (where the 4 Hamiltonians differ most)")
     print("=" * 78)
     print()
-    # For each (p0, p2), compute spread = max(|pred|) − min(|pred|) across 4 H
+    # For each (p0, p2), the largest minus the smallest of the four signed values
     spreads = []
     for p0 in PAULIS:
         for p2 in PAULIS:

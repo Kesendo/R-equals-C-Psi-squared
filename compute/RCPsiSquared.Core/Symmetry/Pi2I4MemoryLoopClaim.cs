@@ -33,8 +33,8 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         (Π·L·Π⁻¹ = −L). The −1 is two 90° rotations summed (i² = −1).</item>
 ///   <item>Layer 2 (F80): Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all
 ///         stand on one side of ρ. H's real spectrum
-///         (energies) is rotated 90° onto M's imaginary spectrum (frequencies). Bit-exact
-///         verified N=3..7 + k-body extensions (PROOF_F80_BLOCH_SIGNWALK.md).</item>
+///         (energies) is rotated 90° onto M's imaginary spectrum (frequencies). Verified on the
+///         built M at N=3..7, with k-body extensions (PROOF_F80_BLOCH_SIGNWALK.md).</item>
 ///   <item>Layer 3 (CORE_ALGEBRA θ-compass): θ = arctan(√(4CΨ − 1)) measures the
 ///         angular distance from the CΨ = 1/4 boundary. θ = 0° at the boundary,
 ///         90° as the maximum-frequency limit. The 90° turn IS the imaginary-real

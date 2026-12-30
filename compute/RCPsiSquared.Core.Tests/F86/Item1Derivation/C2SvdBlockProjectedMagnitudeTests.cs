@@ -126,13 +126,13 @@ public class C2SvdBlockProjectedMagnitudeTests
         // HWHM-mapping hypothesis of (a'') was retired 2026-05-11 in favour of the F90
         // bridge path; the SVD-block magnitude itself remains a valid library-invariant
         // diagnostic, and this test continues to verify it splits per bond class):
-        // Endpoint and Interior must produce distinguishable mean magnitudes.
+        // The mean over the end bonds is 0.64, 0.055, 0.81 and 0.14 of the mean over the inner ones (N = 5..8).
         var m = C2SvdBlockProjectedMagnitude.Build(C2Block(N));
         double endpoint = m.NormalisedRatioMean(BondClass.Endpoint);
         double interior = m.NormalisedRatioMean(BondClass.Interior);
         Assert.False(double.IsNaN(endpoint), $"N={N}: Endpoint mean must be defined");
         Assert.False(double.IsNaN(interior), $"N={N}: Interior mean must be defined");
-        Assert.NotEqual(endpoint, interior);
+        Assert.True(endpoint < 0.85 * interior, $"N={N}: Endpoint mean {endpoint:G4}, Interior mean {interior:G4}");
     }
 
     [Theory]

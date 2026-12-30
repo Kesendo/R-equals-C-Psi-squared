@@ -16,8 +16,8 @@ namespace RCPsiSquared.Diagnostics.F87;
 ///   <see cref="F87CanonicalWitness"/> in <see cref="F87CanonicalWitness.StandardSet"/>,
 ///   expected and verified <see cref="TrichotomyClass.Truly"/>.</item>
 ///   <item>F87-Truly is the operator equation <c>Π·L·Π⁻¹ + L + 2σ·I = 0</c>
-///   holding bit-exactly on the full Liouvillian (<see cref="PauliPairTrichotomy"/>
-///   palindrome residual M = 0). It pairs every λ with −λ − 2σ across the entire spectrum.</item>
+///   on the full Liouvillian (palindrome residual M = 0; <see cref="PauliPairTrichotomy"/> reads
+///   ‖M‖ within rounding). It pairs every λ with −λ − 2σ across the entire spectrum.</item>
 ///   <item>The Absorption Theorem, <c>Re(λ) = −2γ₀·⟨n_XY⟩</c> for every Liouvillian eigenmode
 ///   under Z-dephasing γ_l = γ₀ on every site, holds for every Hermitian H, whatever its class (cf.
 ///   <see cref="Core.Symmetry.AbsorptionTheoremClaim.HammingComplementCellCostSum"/>).</item>
@@ -85,9 +85,9 @@ public sealed class F89F87TrulyInheritance : Claim
             yield return new InspectableNode("F89 bond term",
                 summary: "H_b = J·(X_pX_q + Y_pY_q) per bond (p, q) ∈ B");
             yield return new InspectableNode("F87 classification",
-                summary: "TrichotomyClass.Truly (palindrome residual M = 0 bit-exactly; F87CanonicalWitness 'XX+YY' anchor)");
+                summary: "TrichotomyClass.Truly (palindrome residual M = 0; F87CanonicalWitness 'XX+YY' anchor)");
             yield return new InspectableNode("What the class gives",
-                summary: "F87-Truly ⇒ Π·L·Π⁻¹ + L + 2σ·I = 0 bit-exact ⇒ every λ pairs with −λ − 2σ");
+                summary: "F87-Truly ⇒ Π·L·Π⁻¹ + L + 2σ·I = 0 ⇒ every λ pairs with −λ − 2σ");
             yield return new InspectableNode("What gives the lock",
                 summary: "Absorption Theorem, every Hermitian H: Re(λ) = −2γ₀·⟨n_XY⟩; the hopping has eigenmodes that stay where one site differs ⇒ F_a modes have Re(λ_n) = −2γ₀");
             yield return new InspectableNode("AT-lock formula",

@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from simulations import gamma_profile_shortcut as shortcut
 from simulations import light_content
+from simulations.gamma import gamma_profile_shortcut as shortcut
 
 
 def test_tolerance_cluster_separates_edge_from_projector_mean():

@@ -10,10 +10,11 @@ using Xunit;
 namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The live artifact-free EP-character witness. The gate-first tests assert the instrument
-/// reads the KNOWN toys correctly (a defective Jordan → DEFECTIVE, a diabolic diag → DIABOLIC); the
-/// horizon tests assert the single-excitation {0,2} freezing pair reads DEFECTIVE at every N=2..5 with
-/// departure-from-normality ≈ 4 and geometric mult 1 &lt; algebraic mult 2 — reproducing
-/// <c>simulations/review_coherence_horizon_ep.py</c> in C#, without an eig eigenvector pairing.</summary>
+/// reads the KNOWN toys correctly (a defective Jordan → DEFECTIVE, a diabolic diag → DIABOLIC). The
+/// horizon tests read the single-excitation {0,2} freezing pair at N=2..5 beside the horizon, where it is
+/// not normal (departure 4 at N=2,3, 3.76 at N=5), and on the way into it, where its split closes as
+/// √(Q−Q*) and the departure stays: a Jordan block. The numbers are those of
+/// <c>simulations/review_coherence_horizon_ep.py</c>, without an eig eigenvector pairing.</summary>
 public class EpCharacterWitnessTests
 {
     private static System.Collections.Generic.List<IInspectable> Children(EpCharacterWitness w) =>
@@ -86,7 +87,7 @@ public class EpCharacterWitnessTests
         }
     }
 
-    // ---- the horizon verdict: artifact-free DEFECTIVE at every N=2..5 ----
+    // ---- beside the horizon: the pair is not normal, at every N=2..5 ----
 
     [Theory]
     [InlineData(2)]
@@ -101,8 +102,7 @@ public class EpCharacterWitnessTests
         var reading = r!.Value;
         Assert.Equal(EpCharacter.EpKind.Defective, reading.Kind);
         Assert.Equal(2, reading.Algebraic);          // a coalescing pair is enclosed
-        Assert.Equal(1, reading.Geometric);          // geo < alg ⟹ a Jordan block (DEFECTIVE), not diabolic
-        Assert.True(reading.Departure > 3.5,         // dep ≈ 4 (N=2,3) drifting to ≈3.75 (N=5)
+        Assert.True(reading.Departure > 3.5,         // 4 at N=2,3, 3.76 at N=5
             $"N={n}: departure-from-normality {reading.Departure} should be bounded away from 0 (≈4)");
         Assert.True(reading.EigenvectorMergeCos > 0.99,
             $"N={n}: the two compression eigenvectors should be merging (|cos| {reading.EigenvectorMergeCos} → 1)");
@@ -138,20 +138,32 @@ public class EpCharacterWitnessTests
 
     // ---- the limit Q → Q* (the defectiveness lives in the limit) ----
 
-    [Fact]
-    public void Limit_DepartureStaysBoundedAsSplitShrinks()
+    [Theory]
+    [InlineData(2, 32.0)]
+    [InlineData(3, 22.6)]
+    [InlineData(4, 17.0)]
+    [InlineData(5, 13.4)]
+    public void Limit_TheSplitClosesAsASquareRoot_AndTheDepartureStays(int n, double limit)
     {
-        // As Q → Q*(4) the pair-split shrinks but the departure-from-normality stays bounded away from
-        // 0 (the DEFECTIVE signature; a diabolic point would have dep → 0 with the split).
-        int n = 4;
+        // split²/(Q−Q*) runs into a finite value while the departure from normality of the pair's compression keeps
+        // its size: a Jordan block at Q*. Two independent modes that cross part linearly, which would lower the
+        // first number tenfold between the two readings, and the departure with it.
         var w = new EpCharacterWitness();
         double qstar = w.Qstar(n);
-        var wide = w.CharacterizeAtQ(n, qstar * 1.02)!.Value;
-        var tight = w.CharacterizeAtQ(n, qstar * 1.002)!.Value;
-        Assert.True(tight.Departure > 3.5, $"the tighter probe departure {tight.Departure} should stay ≈ 4");
-        // the eigenvectors are MORE merged at the tighter detuning (closer to coalescence)
-        Assert.True(tight.EigenvectorMergeCos > wide.EigenvectorMergeCos,
-            "the eigenvectors should merge further as Q → Q*");
+        (double Ratio, double Departure) Read(double fac)
+        {
+            var pair = w.CharacterizeAtQ(n, qstar * fac)!.Value;
+            Assert.Equal(2, pair.Algebraic);
+            double split = EpCharacterWitness.PairSplit(pair);
+            // the cosine of the pair's two eigenvectors is these two numbers once more
+            Assert.Equal(pair.Departure / Math.Sqrt(pair.Departure * pair.Departure + split * split), pair.EigenvectorMergeCos, 9);
+            return (split * split / (qstar * (fac - 1.0)), pair.Departure);
+        }
+        var far = Read(1.002);
+        var near = Read(1.0002);
+        Assert.Equal(limit, near.Ratio, 1);
+        Assert.InRange(far.Ratio / near.Ratio, 0.99, 1.01);
+        Assert.InRange(far.Departure / near.Departure, 0.99, 1.01);
     }
 
     // ---- children + JSON surfacing ----

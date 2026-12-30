@@ -6,11 +6,14 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 import framework as fw
+from framework.lindblad import lindbladian_pauli_dephasing
+from framework.pauli import _build_kbody_chain
 
 
 def test_F77_dephase_letter_default_is_Z():
@@ -79,14 +82,24 @@ def test_F77_dephase_letter_validation():
 
 def test_F77_su2_rotation_equivalence():
     """A turn of all sites that takes Z to X or to Y takes IIZ+ZZZ under Z light to
-    IIX+XXX under X light and to IIY+YYY under Y light: each is hard under its own letter.
+    IIX+XXX under X light and to IIY+YYY under Y light: the three generators are one
+    operator in three frames, so they share their spectrum and the class with it.
     """
     chain = fw.ChainSystem(N=4)
-    # Match each pair to its resonant dephasing letter and confirm 'hard'.
-    diagonal = [
-        ('Z', [('I', 'I', 'Z'), ('Z', 'Z', 'Z')]),
-        ('X', [('I', 'I', 'X'), ('X', 'X', 'X')]),
-        ('Y', [('I', 'I', 'Y'), ('Y', 'Y', 'Y')]),
-    ]
-    for d_letter, terms in diagonal:
-        assert fw.classify_pauli_pair(chain, terms, dephase_letter=d_letter) == 'hard'
+    rates = [0.05, 0.11, 0.02, 0.07]
+    turn = {'Z': np.eye(2), 'X': np.array([[1, 1], [1, -1]]) / np.sqrt(2),
+            'Y': np.array([[1, 1], [1j, -1j]]) / np.sqrt(2)}          # turn[d] Z turn[d]^-1 is the letter d
+
+    def generator(letter):
+        H = _build_kbody_chain(4, [('I', 'I', letter, 1.0), (letter,) * 3 + (1.0,)])
+        return lindbladian_pauli_dephasing(H, rates, dephase_letter=letter)
+
+    under_z = generator('Z')
+    for letter in ('Z', 'X', 'Y'):
+        U = np.eye(1)
+        for _ in range(4):
+            U = np.kron(U, turn[letter])
+        frame = np.kron(U, U.conj())                                  # rho -> U rho U^-1, rows stacked
+        assert np.abs(frame @ under_z @ frame.conj().T - generator(letter)).max() < 1e-13
+        assert fw.classify_pauli_pair(chain, [('I', 'I', letter), (letter,) * 3], dephase_letter=letter) == 'hard'
+    assert np.abs(under_z - generator('X')).max() > 0.1               # three different matrices in the given frame

@@ -39,12 +39,17 @@ public class T1DissipatorPredictionTests
     }
 
     [Fact]
-    public void Estimate_InvertsPrediction()
+    public void Estimate_ReadsTheRmsRate_OffABuiltGenerator()
     {
-        var chain = new ChainSystem(N: 4, J: 1.0, GammaZero: 0.05);
-        double gammaT1 = 0.07;
-        double v = T1DissipatorPrediction.PredictViolation(chain, Enumerable.Repeat(gammaT1, 4).ToArray());
-        double recovered = T1DissipatorPrediction.EstimateRmsT1FromViolation(chain, v);
-        Assert.Equal(gammaT1, recovered, 10);
+        var chain = new ChainSystem(N: 3, J: 1.0, GammaZero: 0.05);
+        double[] gT1 = { 0.03, 0.05, 0.11 };
+        var truly = new[]
+        {
+            new PauliPairBondTerm(PauliLetter.X, PauliLetter.X),
+            new PauliPairBondTerm(PauliLetter.Y, PauliLetter.Y),
+        };
+        double violation = PiDecomposition.Decompose(chain, truly, gT1).F81Violation;
+        Assert.Equal(Math.Sqrt((0.0009 + 0.0025 + 0.0121) / 3),
+            T1DissipatorPrediction.EstimateRmsT1FromViolation(chain, violation), 12);
     }
 }

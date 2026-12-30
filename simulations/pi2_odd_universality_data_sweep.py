@@ -1,14 +1,18 @@
-"""Systematic data sweep for Π²-odd universality at higher N.
+"""The singular values of M for the six two-letter words that are not truly, against the closed form of F80, N = 3..6.
 
-Hypothesis: chain (X,Y) ≡ chain (X,Z) ≡ chain (Y,X) ≡ chain (Z,X) at M-spectrum
-level for all N. We've verified at N=3, 4, 5. Sweep N=3..6 across topologies
-to gather more data, look for emergent patterns, and check if universality
-holds or breaks at higher N.
+One word on every bond of a chain, a star or a ring, Z-dephasing on every site. With E the levels of H
+(docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md, the structural identity):
 
-Output: CSV with cluster patterns. Pattern analysis: cluster values as
-functions of N, whether they follow a fittable formula.
+    (X,Y), (Y,X), (X,Z), (Z,X):   the singular values are 2|E|, every level 2^N times
+    (Y,Z), (Z,Y):                 the singular values are 2|E - E'|, every pair of levels once
 
-Run from repo root: python simulations/pi2_odd_universality_data_sweep.py
+Each list is compared with its closed form entry by entry, within 64 ulp of the largest singular value. The words of one line then
+have the same list, since the four Hamiltonians share their levels: one turn of all sites takes X to P and Y to Q.
+
+The table written to simulations/results/pi2_odd_universality_sweep/sweep_results.csv holds the distinct values, to four decimals,
+with their counts.
+
+Run from repo root: python simulations/pi2_odd_universality_data_sweep.py [largest N]   (N = 5: under a minute)
 """
 from __future__ import annotations
 
@@ -18,8 +22,7 @@ import numpy as np
 import time
 from pathlib import Path
 
-import framework as fw
-from framework.pauli import _build_bilinear, bit_b
+from framework.pauli import _build_bilinear
 from framework.lindblad import lindbladian_z_dephasing, palindrome_residual
 
 
@@ -28,14 +31,18 @@ def star_bonds(N): return [(0, i) for i in range(1, N)]
 def ring_bonds(N): return chain_bonds(N) + [(N - 1, 0)]
 
 
-def build_M(N, terms, bonds, gamma=1.0):
-    H = _build_bilinear(N, bonds, [(t[0], t[1], 1.0) for t in terms])
-    L = lindbladian_z_dephasing(H, [gamma] * N)
-    return palindrome_residual(L, N * gamma, N)
+def singular_values(H, N, gamma=1.0):
+    return np.linalg.svd(palindrome_residual(lindbladian_z_dephasing(H, [gamma] * N), N * gamma, N), compute_uv=False)
 
 
-def cluster_svs(M, tol=1e-6):
-    svs = np.linalg.svd(M, compute_uv=False)
+def closed_form(H, N, parity):
+    """The predicted singular values, largest first."""
+    E = np.linalg.eigvalsh(H)
+    values = np.repeat(2 * np.abs(E), 2 ** N) if parity == 'odd' else 2 * np.abs(E[:, None] - E[None, :]).ravel()
+    return np.sort(values)[::-1]
+
+
+def cluster_svs(svs, tol=1e-6):
     out = []
     for s in svs:
         placed = False
@@ -48,86 +55,37 @@ def cluster_svs(M, tol=1e-6):
 
 
 def main():
-    pi2_odd_pairs = [('X', 'Y'), ('X', 'Z'), ('Y', 'X'), ('Z', 'X')]
-    pi2_even_non_truly = [('Y', 'Z'), ('Z', 'Y')]  # for contrast
-
-    topologies = {
-        'chain': chain_bonds,
-        'star': star_bonds,
-        'ring': ring_bonds,
-    }
-
-    out_dir = Path('simulations/results/pi2_odd_universality_sweep')
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    print("=" * 78)
-    print("Π²-odd 2-body universality sweep")
-    print("=" * 78)
-    print()
-
-    rows = []  # (N, topology, P, Q, parity, cluster_pattern_string, num_distinct, max_sv, frob_sq)
-
-    # Maximum N — depends on memory. 4^N × 4^N matrix for SVD.
-    # N=6: 4^6 = 4096, matrix 16.7M entries × 16 bytes = 268 MB. ~5s SVD.
-    # N=7: 4^7 = 16384, matrix 268M entries × 16 bytes = 4.3 GB. ~3 min SVD.
-    # For first sweep: stick to N=3..6.
-    N_max = 6
+    words = [('odd', [('X', 'Y'), ('X', 'Z'), ('Y', 'X'), ('Z', 'X')]), ('even', [('Y', 'Z'), ('Z', 'Y')])]
+    N_max = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+    rows, worst = [], 0.0
 
     for N in range(3, N_max + 1):
-        for topo_name, topo_func in topologies.items():
+        for topo_name, topo_func in (('chain', chain_bonds), ('star', star_bonds), ('ring', ring_bonds)):
             bonds = topo_func(N)
             print(f"--- N={N}, topology={topo_name}, {len(bonds)} bonds ---")
-            for label, pair_list, parity in [('odd', pi2_odd_pairs, 1),
-                                              ('even', pi2_even_non_truly, 0)]:
-                results = []
-                for (P, Q) in pair_list:
+            for parity, pairs in words:
+                for (P, Q) in pairs:
                     t0 = time.time()
-                    M = build_M(N, [(P, Q)], bonds)
-                    cl = cluster_svs(M)
-                    elapsed = time.time() - t0
+                    H = _build_bilinear(N, bonds, [(P, Q, 1.0)])
+                    svs = singular_values(H, N)
+                    off = float(np.abs(svs - closed_form(H, N, parity)).max() / (svs[0] * np.finfo(float).eps))
+                    assert off < 64, f"({P},{Q}) on the {topo_name}, N={N}: {off:.3g} ulp of the largest value off the closed form"
+                    worst = max(worst, off)
+                    cl = cluster_svs(svs)
                     cluster_str = ', '.join(f'({v:.4f},{m})' for v, m in cl)
-                    frob_sq = float(np.linalg.norm(M) ** 2)
-                    rows.append({
-                        'N': N, 'topology': topo_name, 'P': P, 'Q': Q,
-                        'parity': label, 'num_distinct': len(cl),
-                        'max_sv': cl[0][0] if cl else 0.0,
-                        'frob_sq': frob_sq, 'cluster': cluster_str,
-                    })
-                    results.append((P, Q, cluster_str))
-                    print(f"  ({P},{Q}) {label}: {cluster_str} ({elapsed:.1f}s)")
-
-                # Check universality within this parity class
-                if len(set(r[2] for r in results)) == 1:
-                    print(f"  → {label} universality: YES")
-                else:
-                    print(f"  → {label} universality: NO ({len(set(r[2] for r in results))} distinct patterns)")
+                    rows.append(f"{N},{topo_name},{P},{Q},{parity},{len(cl)},{cl[0][0]:.6f},{float((svs ** 2).sum()):.4f},"
+                                f"\"{cluster_str}\"\n")
+                    print(f"  ({P},{Q}) {parity}: {cluster_str} ({time.time() - t0:.1f}s, {off:.1f} ulp off)")
             print()
 
-    # Write CSV
-    csv_path = out_dir / 'sweep_results.csv'
-    with open(csv_path, 'w', encoding='utf-8') as f:
-        f.write('N,topology,P,Q,parity,num_distinct,max_sv,frob_sq,cluster\n')
-        for r in rows:
-            f.write(f"{r['N']},{r['topology']},{r['P']},{r['Q']},{r['parity']},"
-                    f"{r['num_distinct']},{r['max_sv']:.6f},{r['frob_sq']:.4f},"
-                    f"\"{r['cluster']}\"\n")
-    print(f"Written: {csv_path}")
-
-    # Print summary
-    print()
-    print("=" * 78)
-    print("Summary: where does universality hold/fail?")
-    print("=" * 78)
-    from collections import defaultdict
-    by_class = defaultdict(list)
-    for r in rows:
-        key = (r['N'], r['topology'], r['parity'])
-        by_class[key].append((r['P'], r['Q'], r['cluster']))
-
-    for (N, topo, par), results in sorted(by_class.items()):
-        n_unique_clusters = len(set(r[2] for r in results))
-        verdict = "UNIVERSAL" if n_unique_clusters == 1 else f"{n_unique_clusters} CLASSES"
-        print(f"  N={N} {topo} {par}: {verdict} ({len(results)} pairs tested)")
+    print(f"{len(rows)} lists, each equal to its closed form; the largest difference is {worst:.1f} ulp of the largest value")
+    if N_max == 6:
+        out_dir = Path('simulations/results/pi2_odd_universality_sweep')
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with open(out_dir / 'sweep_results.csv', 'w', encoding='utf-8') as f:
+            f.write('N,topology,P,Q,parity,num_distinct,max_sv,frob_sq,cluster\n')
+            f.writelines(rows)
+        print(f"Written: {out_dir / 'sweep_results.csv'}")
 
 
 if __name__ == '__main__':

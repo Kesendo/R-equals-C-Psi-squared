@@ -1,6 +1,6 @@
 # PROOF: F49 cross-term `‖{L_H, L_Dc}‖²` closed form under non-uniform γ
 
-**Status:** Tier 1 derived. Extends the F49 cross-term closed form `‖{L_H, L_Dc}‖² = 4γ²·(N−2)·‖L_H‖²` (uniform γ) to arbitrary site-dependent {γ_l}. The non-uniform formula splits into a spectator part (per-bond, depending on Σ_{m∉bond} γ_m²) plus a bond-asymmetry part (per-bond, depending on (γ_i − γ_j)² with a per-Pauli-class coefficient G(bond, H)). The bond-asymmetry coefficient G(bond, H) is exactly 4·‖L_{ZZ-class part of H}^bond‖²; for canonical H-classes this gives (4/3)·‖L_H^bond‖² (Heisenberg), 4·‖L_H^bond‖² (Ising), 0 (XY and soft XY+YX). Bit-exact verification at N = 3, 4, 5 across all four H classes.
+**Status:** Tier 1 derived. Extends the F49 cross-term closed form `‖{L_H, L_Dc}‖² = 4γ²·(N−2)·‖L_H‖²` (uniform γ) to arbitrary site-dependent {γ_l}. The non-uniform formula splits into a spectator part (per-bond, depending on Σ_{m∉bond} γ_m²) plus a bond-asymmetry part (per-bond, depending on (γ_i − γ_j)² with a per-Pauli-class coefficient G(bond, H)). The bond-asymmetry coefficient G(bond, H) is exactly 4·‖L_{ZZ-class part of H}^bond‖²; for canonical H-classes this gives (4/3)·‖L_H^bond‖² (Heisenberg), 4·‖L_H^bond‖² (Ising), 0 (XY and soft XY+YX). In whole numbers equal to the built generator at N = 3, 4, 5, on the chain and on the ring, for all four H classes.
 **Date:** 2026-05-18
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 
@@ -10,7 +10,7 @@ F49 closed the cross-term Frobenius norm `‖{L_H, L_Dc}‖²` for uniform Z-dep
 
 The non-uniform closed form splits into two structurally distinct pieces. The first is a spectator part: each bond contributes a term proportional to its bond-local commutator norm times the sum of squared γ rates AT THE NON-BOND SITES (the sites the bond does not touch). The second is a bond-asymmetry part: each bond contributes a term proportional to the SQUARED DIFFERENCE between its two endpoint γ rates, times a per-bond coefficient that depends on the Pauli-class composition of the bond's Hamiltonian.
 
-The bond-asymmetry coefficient G(bond, H) is the diagnostic gem. It works out to exactly four times the Frobenius norm of the "ZZ-class part" of the bond Hamiltonian. For canonical bond classes the coefficient is clean: Heisenberg picks up (4/3) of the bond norm, Ising picks up the full 4 (since ZZ is the entire bond), XY picks up zero (no ZZ content), and the F87-soft XY+YX combination also picks up zero. The non-uniform γ generalization is therefore not just a numerical extension; it gives a per-bond fingerprint of how much of each bond's Hamiltonian sits in the ZZ direction.
+The bond-asymmetry coefficient G(bond, H) is the diagnostic gem. It works out to exactly four times the squared Frobenius norm of the "ZZ-class part" of the bond's superoperator. For canonical bond classes the coefficient is clean: Heisenberg picks up (4/3) of the bond norm, Ising picks up the full 4 (since ZZ is the entire bond), XY picks up zero (no ZZ content), and the F87-soft XY+YX combination also picks up zero. The non-uniform γ generalization is therefore not just a numerical extension; it gives a per-bond fingerprint of how much of each bond's Hamiltonian sits in the ZZ direction.
 
 The diagnostic upshot is that measuring the F49 cross-term norm under non-uniform γ reads off both the bond Hamiltonian composition (via the asymmetry coefficient G) and the spectator γ rates (via the spectator part). For uniform γ the asymmetry term vanishes and the F49 closed form is recovered. The non-uniform extension is therefore a strict refinement, not a replacement, and the ZZ-content per bond becomes measurable from outside the system through the cross-term observable.
 
@@ -52,16 +52,7 @@ is recovered as the special case γ_l ≡ γ (the bond-asymmetry part vanishes b
 - **Pauli letters** (a, b) ∈ {(0,0), (1,0), (0,1), (1,1)} = (I, X, Z, Y) following the framework's Klein-Vierergruppe convention ([`framework/pauli.py`](../../simulations/framework/pauli.py)). `bit_a(α) = 1` iff α ∈ {X, Y}; `bit_b(α) = 1` iff α ∈ {Y, Z}.
 - **Pauli-string basis on N sites** is the 4^N orthonormal basis {σ_α} with Tr(σ_α^† σ_β) / 2^N = δ_{αβ}. The Frobenius norm of a 4^N × 4^N superoperator is computed in this orthonormal basis (Hilbert-Schmidt product).
 - **Hamiltonian superoperator** L_H = −i [H, ·] in the Pauli-string basis; per-bond L_H^bond_b = −i [H_b, ·] built on the full N-qubit Pauli-string operator space, including spectator I-tensors. Concretely, `‖L_H^bond_b‖²_F` for a single Heisenberg J = 1 bond equals 384 at N = 3, 1536 at N = 4, 6144 at N = 5 (each step multiplies by 4 because each additional spectator site contributes a factor `tr(I_4) = 4` in the Frobenius-norm tensor calculation; intrinsic local 2-qubit Heisenberg-bond superoperator norm is 96). The closed form here uses this convention throughout, matching `_bond_LH_norm_sq(N, bond, terms)` in [`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py).
-- **Z-dephasing dissipator** in the Pauli basis acts as a diagonal multiplier on each σ_α with eigenvalue `d_α = −2 Σ_l γ_l · bit_a(α_l)`, the per-site weighted variant of the F49 uniform `d_α = γ · (N − 2 · w_XY(α))` ([the Cross-Term Formula proof, Step 1](PROOF_CROSS_TERM_FORMULA.md)). The F1-centered dissipator L_Dc := L_D + σ · I is also diagonal, with eigenvalue `d_α^c := σ − 2 Σ_l γ_l · bit_a(α_l) = Σ_l γ_l · (1 − 2·bit_a(α_l)) = Σ_l γ_l · ε_l(α)` where ε_l(α) := 1 − 2·bit_a(α_l) ∈ {+1, −1}. (Equivalently, ε_l(α) = +1 if α_l ∈ {I, Z} and −1 if α_l ∈ {X, Y}; matches the F49-proof ε notation.)
-
-## Empirical anchor
-
-Phase 1 verification at commit `1c6701c` ([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py)) confirmed the formula bit-exact at N = 3, 4, 5 across all four canonical H-classes (Heisenberg, Ising, XY, soft XY+YX). The N-scan with γ_l = 0.05·(l+1) and the cross-class sanity at N = 4 with γ = [0.05, 0.10, 0.15, 0.20] both produced gap = candidate − truth = 0 to machine precision (~10⁻¹⁴). The verification ruled out the three failure hypotheses surfaced in the Phase 1 planning document:
-- **(i) N=3-only artifact.** Refuted: formula is bit-exact at N = 3, 4, 5; no overlap-bond defect.
-- **(ii) general-formula gap at all N.** Refuted: gap is 0 to machine precision.
-- **(iii) centering mismatch.** Refuted: F1-centered L_Dc = L_D + σ · I matches the architect's assumed centering, and is the centering that gives the closed form below.
-
-Phase 2 promotes the formula to a typed Tier-1-derived claim [`F49NonUniformCrossTermClaim`](../../compute/RCPsiSquared.Core/F1/F49NonUniformCrossTermClaim.cs) on the `F1KnowledgeBase` and closes the "Open follow-ups" item in [the non-uniform γ closure](PROOF_F1_NONUNIFORM_GAMMA.md).
+- **Z-dephasing dissipator** in the Pauli basis acts as a diagonal multiplier on each σ_α with eigenvalue `d_α = −2 Σ_l γ_l · bit_a(α_l)`. The F1-centered dissipator L_Dc := L_D + σ · I is also diagonal, with eigenvalue `d_α^c := σ − 2 Σ_l γ_l · bit_a(α_l) = Σ_l γ_l · (1 − 2·bit_a(α_l)) = Σ_l γ_l · ε_l(α)` where ε_l(α) := 1 − 2·bit_a(α_l) ∈ {+1, −1}. (Equivalently, ε_l(α) = +1 if α_l ∈ {I, Z} and −1 if α_l ∈ {X, Y}; matches the F49-proof ε notation.) At equal rates d_α^c is the `γ · (N − 2 · w_XY(α))` of [the Cross-Term Formula proof, Step 1](PROOF_CROSS_TERM_FORMULA.md).
 
 ## Proof
 
@@ -195,19 +186,16 @@ This is the theorem.    ∎
 
 ## Verification
 
-[`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py) verifies the closed form in four sections plus a final assertion block:
+[`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py) builds the generators and compares with `==`. Its couplings and rates are whole numbers, and so are all matrix entries and both sides of the formula.
 
-1. **Multi-centering at N = 3 Heisenberg γ = [0.1, 0.2, 0.3].** Four candidate L_Dc centerings; identifies F1-centered `L_D + σ·I` as the centering that gives the theorem's value 163.84.
-2. **Architect-candidate formula at the F1 centering.** Reports per-bond spectator + asymmetry breakdown; the closed form predicts 163.84 (bit-exact).
-3. **N-scan, Heisenberg chain, γ_l = 0.05·(l+1) at N = 3, 4, 5.** All gaps `candidate − truth = 0` to machine precision: 40.96, 737.28, 8437.76 in turn.
-4. **Cross-H-class sanity at N = 4 γ = [0.05, 0.10, 0.15, 0.20].** All four classes match bit-exact:
-   - Heisenberg: 737.28 (G factor 4/3 on bond norm 1536)
-   - Ising ZZ: 256.00 (G factor 4 on bond norm 512)
-   - XY (XX+YY): 481.28 (G factor 0, spectator-only)
-   - Soft XY+YX: 481.28 (G factor 0, spectator-only)
-5. **Final assertion block.** All N ∈ {3, 4, 5} × {Heisenberg, Ising, XY, soft XY+YX} candidate-vs-truth pairs assert within absolute tolerance 1e-10. Script exits 0 on success; AssertionError surfaces any future regression.
+1. **The closed form.** Heisenberg, Ising, XY and XY+YX, on the chain and on the ring, at N = 3, 4, 5, each with the rates 1, 2, 3, … at equal couplings and with the rates 3, 1, 4, 1, 5 at the couplings 2, 1, 3, 1, 2. ‖{L_H, L_Dc}‖² goes with the square of the rates, so the values at equal couplings over 100 and over 400 are those at decimal rates:
+   - γ = [0.1, 0.2, 0.3], chain, N = 3: Heisenberg 163.84, Ising 61.44, XY and XY+YX 102.40
+   - γ_l = 0.05·(l+1), Heisenberg chain, N = 3, 4, 5: 40.96, 737.28, 8437.76; Heisenberg ring, N = 4: 983.04
+   - γ_l = 0.05·(l+1), chain, N = 4: Ising 256.00, XY and XY+YX 481.28
+2. **The centre.** With L_D + s·I in place of L_Dc the left side is larger by 4·(s − Σγ)²·‖L_H‖².
+3. **Outside the theorem.** A word X_iZ_j adds 4·‖L_H^bond‖²·γ_j² per bond, at the site of its Z.
 
-All verifications pass at machine precision. Summary of per-bond Frobenius norms (J = 1) used by the closed form:
+Per-bond Frobenius norms (J = 1) used by the closed form:
 
 | N | Heisenberg | Ising ZZ | XY (XX+YY) | XY+YX soft |
 |---|-----------:|---------:|-----------:|-----------:|
@@ -221,7 +209,7 @@ All verifications pass at machine precision. Summary of per-bond Frobenius norms
 
 The closed form makes `‖{L_H, L_Dc}‖²_F` a quantitative two-piece diagnostic under non-uniform γ:
 
-- **Spectator part dominates at large N.** For uniform-γ scaling at fixed H and γ̄, the spectator part scales as `4γ̄² · (N−2) · ‖L_H‖²` (recovering the F49 uniform identity); the asymmetry part is `Σ_b G(bond_b, H) · (γ_i − γ_j)²`. Both grow with the bond norms, 4^(N−2) times their two-site values; the spectator part has the further factor N − 2, so the ratio spectator/asymmetry grows linearly in N.
+- **Spectator part dominates at large N.** For uniform-γ scaling at fixed H and γ̄, the spectator part scales as `4γ̄² · (N−2) · ‖L_H‖²` (recovering the F49 uniform identity); the asymmetry part is `Σ_b G(bond_b, H) · (γ_i − γ_j)²`. Both grow with the bond norms, 4^(N−2) times their two-site values. Per bond the spectator part adds up γ_m² over the N − 2 other sites and the asymmetry part has one squared step, so how their ratio grows hangs on the profile: like N where the rates change between two fixed values from site to site, like N² for a single step along the chain, like N³ where the rates rise evenly from end to end (Heisenberg, rates in the ratio 1 : 2 : … : N: 15, 47 and 102 at N = 3, 4, 5).
 - **Bond-asymmetry is the H-class fingerprint.** `G(bond_b, H) / ‖L_H^bond_b‖²` reads out the ZZ-fraction of the bond Hamiltonian: 4/3 for Heisenberg (ZZ is 1/3), 4 for Ising (ZZ is 100%), 0 for XY-class (no ZZ). Non-uniform γ extraction at fixed H can be inverted via the asymmetry signature: measure `‖{L_H, L_Dc}‖²` at multiple γ patterns, fit the (γ_i − γ_j)² coefficients per bond, recover the per-bond ZZ-content.
 - **Bit_a-class preservation is the structural source.** The bond-asymmetry coefficient G(bond_b, H) = 4·‖L_{ZZ-part}^bond_b‖² traces to a simple structural fact: ZZ bond terms preserve bit_a-class at each site (Z keeps {I, Z} ⊂ {I, Z} and {X, Y} ⊂ {X, Y}), so the per-site ε-signs add coherently (A = ±2). XY-class terms flip bit_a at both sites simultaneously, so the per-site ε-signs cancel (A = 0). The bond-asymmetry sensitivity to (γ_i − γ_j) is therefore a direct readout of how much of `H_b` is bit_a-class-preserving.
 - **Uniform-γ recovers F49.** At γ_l ≡ γ, the formula collapses to `4γ² · (N−2) · ‖L_H‖²_F`. The asymmetry vanishes, and the spectator part absorbs the entire F49 numerator. Conversely, the F49 cross-term ratio `R(N)² = (N−2)/(N·4^(N−1))` is preserved at uniform γ; for non-uniform γ, R depends on the specific γ pattern through both `Σ_b ‖L_H^bond_b‖² · Σ_{m ∉ bond_b} γ_m²` and `Σ_b G(bond_b, H) · (γ_i − γ_j)²`, so a single dimensionless R no longer exists.
@@ -244,7 +232,7 @@ The closed form makes `‖{L_H, L_Dc}‖²_F` a quantitative two-piece diagnosti
 
 ### Scripts
 
-- [`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py): verification script; Phase 1 exploratory + Phase 2 assertion block.
+- [`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py): the verification script for this proof.
 
 ### Memory
 

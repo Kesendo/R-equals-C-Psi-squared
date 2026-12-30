@@ -1,276 +1,156 @@
-"""Verify the closed form of ‖M‖² for the F1 residual with T1 amplitude damping.
+"""The F1 residual under T1 amplitude damping, on built generators.
 
-Memory `project_palindrome_frobenius_scaling` and the typed `HARDWARE_DISSIPATORS['T1']`
-entry both record (a, b) = (3, 4):
+    |M(L_Z + T1)|^2 = 2^(N+2) n_YZ |H'|^2  +  4^(N-1) [3 sum g^2 + 4 (sum g)^2],        g = the T1 rates,
 
-    ‖M(L_Z + T1)‖²_F = 2^(N+2)·n_YZ·‖H′‖²_F  +  4^(N−1) · [ 3·Σγ²_T1 + 4·(Σγ_T1)² ]
+with H' the Hamiltonian without its truly bilinears (XX, YY, ZZ, which add nothing) and n_YZ the number of letters Y and Z in a
+bilinear of H', the same for all of them. M is `palindrome_residual` of `framework/lindblad.py`, in the orthonormal Pauli-string
+basis (docs/proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md).
 
-with H′ the Hamiltonian without its truly bilinears (XX, YY, ZZ, which add nothing), n_YZ the number
-of letters Y and Z in a bilinear of H′, the same for all of them, and the residual computed in the framework's orthonormal Pauli-string basis
-(`palindrome_residual` in `framework/lindblad.py` does `L_pauli = M_basis.conj().T @ L @ M_basis / 2^N`).
-Π here is the F1 palindrome operator from `framework/symmetry.py` (per-site rule
-I ↔ X with phase +1, Y ↔ Z with phase +i; the construction from
-`docs/proofs/MIRROR_SYMMETRY_PROOF.md`). The script proves:
+The checks use rates like 1/4, 1, 9/4: their roots are exact, so every entry of M is a multiple of 1/16 and both sides are compared
+with ==. The decimal rates the page quotes are printed beside them.
 
-(1) F1 sanity:   pure Z-dephasing → ‖M‖² ≈ 0
-                Heisenberg + Z-dephasing → ‖M‖² ≈ 0
-(2) Pure T1:    extract (a, b) numerically across uniform and non-uniform γ_T1
-                up to N=5; bit-exact match against the (3, 4) closed form.
-(3) Orthogonality of the T1 block to coherent (H) and Z-dephasing blocks:
-                ‖M(H + Z + T1)‖² = ‖M(H + Z)‖² + ‖M(T1)‖² across truly / soft H.
+  1. no T1: M = 0 for Z-dephasing alone and with Heisenberg
+  2. T1 alone, N = 2..5: the closed form, and its two coefficients 3 and 4 solved back from two built norms
+  3-5. T1 beside Heisenberg, beside Heisenberg and Z-dephasing, beside the soft XY + YX: the squared norms add
+  6. the one-site matrix M_l behind the two coefficients
+  7. the halves under Pi: |(M - Pi M Pi^-1)/2|^2 = 4^(N-1) sum g^2, |(M + Pi M Pi^-1)/2|^2 = 4^(N-1) [2 sum g^2 + 4 (sum g)^2]
 
-All numerics use the framework's own primitives so any future refactor of
-`palindrome_residual`, `lindbladian_z_plus_t1`, or `build_pi_full` is caught
-here automatically.
+Usage: python simulations/mirror/f1_t1_residual_verify.py   (a few seconds)
 """
 from __future__ import annotations
 
 import sys
+from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-sys.path.insert(0, "simulations")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from framework.lindblad import (  # noqa: E402
-    lindbladian_z_plus_t1,
-    palindrome_residual,
-)
+from framework.lindblad import lindbladian_z_plus_t1, palindrome_residual  # noqa: E402
 from framework.pauli import _build_bilinear  # noqa: E402
+from framework.symmetry import build_pi_full  # noqa: E402
+
+UNIFORM = (0.25,) * 5
+UNEVEN = (0.25, 1.0, 2.25, 0.25, 4.0)
 
 
-# --------------------------------------------------------------------------- #
-# Helpers                                                                     #
-# --------------------------------------------------------------------------- #
+def norm_sq(M):
+    return float((M.real ** 2 + M.imag ** 2).sum())
 
 
-def m_norm_squared(N: int, H: np.ndarray, gamma_z_l: list[float],
-                   gamma_t1_l: list[float]) -> float:
-    """‖M‖²_F in the framework's orthonormal Pauli-string basis."""
-    L = lindbladian_z_plus_t1(H, gamma_z_l, gamma_t1_l)
-    M = palindrome_residual(L, sum(gamma_z_l), N)
-    return float(np.real(np.trace(M.conj().T @ M)))
+def chain(N, words):
+    """sum of the words on the bonds of the open chain; the zero matrix for no words."""
+    if not words:
+        return np.zeros((2 ** N, 2 ** N), dtype=complex)
+    return _build_bilinear(N, [(b, b + 1) for b in range(N - 1)], [(w[0], w[1], 1.0) for w in words])
 
 
-def predict_t1_only(N: int, gamma_t1_l: list[float]) -> float:
-    """Closed form ‖M(T1)‖²_F = 4^(N−1) · [3·Σγ² + 4·(Σγ)²].
-
-    Verification-local reimplementation of just the T1 half so the script can
-    isolate the T1 block without computing the H+T1 sum. For the full H+T1
-    closed form (F49 H block plus this T1 block) use the framework's
-    ``fw.predict_residual_norm_squared_from_terms(chain, terms, gamma_t1=...)``
-    in `framework/diagnostics/f49_frobenius_scaling.py`.
-    """
-    sum_sq = sum(g * g for g in gamma_t1_l)
-    sum_g_sq = sum(gamma_t1_l) ** 2
-    return float(4 ** (N - 1)) * (3.0 * sum_sq + 4.0 * sum_g_sq)
+def residual(N, words, z_rates, t1_rates):
+    return palindrome_residual(lindbladian_z_plus_t1(chain(N, words), list(z_rates), list(t1_rates)), sum(z_rates), N)
 
 
-def heisenberg_chain(N: int) -> np.ndarray:
-    bonds = [(b, b + 1) for b in range(N - 1)]
-    return _build_bilinear(N, bonds,
-                           [("X", "X", 1.0), ("Y", "Y", 1.0), ("Z", "Z", 1.0)])
+def t1_only(N, rates, local=3, cross=4):
+    """4^(N-1) [local sum g^2 + cross (sum g)^2]."""
+    return 4 ** (N - 1) * (local * sum(g * g for g in rates) + cross * sum(rates) ** 2)
 
 
-def xy_bond_chain(N: int) -> np.ndarray:
-    """H_truly = Σ_b (X_b X_{b+1} + Y_b Y_{b+1}); used to probe H ⊥ T1."""
-    bonds = [(b, b + 1) for b in range(N - 1)]
-    return _build_bilinear(N, bonds, [("X", "X", 1.0), ("Y", "Y", 1.0)])
+HEISENBERG, SOFT = ("XX", "YY", "ZZ"), ("XY", "YX")
 
 
-def xy_yx_soft_chain(N: int) -> np.ndarray:
-    """Soft (Π²-odd) Hamiltonian XY+YX: non-zero M; tests H ⊥ T1 in soft regime."""
-    bonds = [(b, b + 1) for b in range(N - 1)]
-    return _build_bilinear(N, bonds, [("X", "Y", 1.0), ("Y", "X", 1.0)])
-
-
-# --------------------------------------------------------------------------- #
-# Sections                                                                    #
-# --------------------------------------------------------------------------- #
-
-
-def section_1_sanity() -> None:
-    print("(1) F1 sanity: pure Z-dephasing and Heisenberg + Z must give ‖M‖² ≈ 0.")
+def section_1_no_t1():
+    print("(1) no T1: M = 0")
     for N in (2, 3, 4):
-        z_only = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                                [0.1] * N, [0.0] * N)
-        heis = m_norm_squared(N, heisenberg_chain(N), [0.1] * N, [0.0] * N)
-        print(f"  N={N}: ‖M‖²(Z only) = {z_only:.3e}    "
-              f"‖M‖²(Heisenberg+Z) = {heis:.3e}    "
-              f"(both expected ≈ 0)")
+        rates = [0.25, 1.0, 4.0, 2.25][:N]
+        alone, beside = norm_sq(residual(N, (), rates, [0.0] * N)), norm_sq(residual(N, HEISENBERG, rates, [0.0] * N))
+        assert alone == 0.0 == beside, f"N={N}: {alone}, {beside}"
+        print(f"  N={N}, Z rates {rates}: |M|^2 = {alone} alone, {beside} with Heisenberg")
 
 
-def section_2_pure_t1_coefficients() -> None:
-    print("\n(2) Pure T1 only: fit (a, b) in ‖M‖² = 4^(N−1) · [a·Σγ² + b·(Σγ)²].")
+def section_2_t1_alone():
+    print("\n(2) T1 alone: |M|^2 = 4^(N-1) [3 sum g^2 + 4 (sum g)^2]")
     for N in (2, 3, 4, 5):
-        gamma_u = [0.1] * N
-        gamma_nu = [0.05 + 0.05 * l for l in range(N)]
-        obs_u = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                               [0.0] * N, gamma_u)
-        obs_nu = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                                [0.0] * N, gamma_nu)
-        # Solve the 2x2 system [[Σγ², (Σγ)²], …] · (a, b) = (obs / 4^(N-1), …)
-        A = np.array([
-            [sum(g * g for g in gamma_u), sum(gamma_u) ** 2],
-            [sum(g * g for g in gamma_nu), sum(gamma_nu) ** 2],
-        ])
-        b_vec = np.array([obs_u, obs_nu]) / (4 ** (N - 1))
-        (a_fit, b_fit) = np.linalg.solve(A, b_vec)
-        pred_u = predict_t1_only(N, gamma_u)
-        pred_nu = predict_t1_only(N, gamma_nu)
-        print(f"  N={N}:")
-        print(f"    uniform γ_T1=0.1:    obs={obs_u:.6f}  pred={pred_u:.6f}  "
-              f"|Δ|={abs(obs_u - pred_u):.3e}")
-        print(f"    non-uniform γ_T1:    obs={obs_nu:.6f}  pred={pred_nu:.6f}  "
-              f"|Δ|={abs(obs_nu - pred_nu):.3e}")
-        print(f"    fitted (a, b) = ({a_fit:.6f}, {b_fit:.6f})  "
-              f"(expected exactly (3, 4))")
+        seen = [norm_sq(residual(N, (), [0.0] * N, rates[:N])) for rates in (UNIFORM, UNEVEN)]
+        assert seen == [t1_only(N, UNIFORM[:N]), t1_only(N, UNEVEN[:N])], f"N={N}: {seen}"
+        # [sum g^2, (sum g)^2] (a, b) = |M|^2 / 4^(N-1), solved in fractions
+        (p, q), (r, s) = [[Fraction(sum(g * g for g in v[:N])), Fraction(sum(v[:N])) ** 2] for v in (UNIFORM, UNEVEN)]
+        u, v = (Fraction(x) / 4 ** (N - 1) for x in seen)
+        a, b = (u * s - q * v) / (p * s - q * r), (p * v - r * u) / (p * s - q * r)
+        assert (a, b) == (3, 4), f"N={N}: ({a}, {b})"
+        print(f"  N={N}: {seen[0]} at rates {list(UNIFORM[:N])}, {seen[1]} at {list(UNEVEN[:N])}; coefficients ({a}, {b})")
+    print("  the page's decimals (built, closed form):")
+    for N in (2, 3, 4, 5):
+        rows = []
+        for rates in ([0.1] * N, [0.05 * (l + 1) for l in range(N)]):
+            rows.append(f"{norm_sq(residual(N, (), [0.0] * N, rates)):.6f}, {t1_only(N, rates):.6f}")
+        print(f"  N={N}: rates 0.1: {rows[0]};   rates 0.05, 0.10, ...: {rows[1]}")
 
 
-def section_3_orthogonality_truly_h() -> None:
-    print("\n(3) Orthogonality H ⊥ T1 for truly H (Heisenberg): "
-          "‖M(H+T1)‖² should equal ‖M(H)‖² + ‖M(T1)‖² with H-part = 0.")
-    for N in (3, 4):
-        H = heisenberg_chain(N)
-        gamma_t1 = [0.1] * N
-        only_h = m_norm_squared(N, H, [0.0] * N, [0.0] * N)
-        only_t1 = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                                 [0.0] * N, gamma_t1)
-        together = m_norm_squared(N, H, [0.0] * N, gamma_t1)
-        cross = together - only_h - only_t1
-        print(f"  N={N}: ‖M‖²(H only) = {only_h:.3e}    "
-              f"‖M‖²(T1 only) = {only_t1:.6f}    "
-              f"‖M‖²(H + T1) = {together:.6f}    "
-              f"cross = {cross:+.3e}")
+def section_3_to_5_the_norms_add():
+    for number, title, words, with_z in ((3, "Heisenberg", HEISENBERG, False), (4, "Heisenberg and Z-dephasing", HEISENBERG, True),
+                                         (5, "XY + YX (soft)", SOFT, False)):
+        print(f"\n({number}) T1 beside {title}: |M|^2 is the sum of the two")
+        for N in (3, 4):
+            z_rates = [1.0, 0.25, 4.0, 2.25][:N] if with_z else [0.0] * N
+            beside, alone, both = (norm_sq(residual(N, w, z, t)) for w, z, t in
+                                   ((words, z_rates, [0.0] * N), ((), [0.0] * N, UNEVEN[:N]), (words, z_rates, UNEVEN[:N])))
+            size = 2 ** (N + 2) * norm_sq(chain(N, words)) if words == SOFT else 0.0        # n_YZ = 1 in XY and in YX
+            assert beside == size and alone == t1_only(N, UNEVEN[:N]) and both == beside + alone, f"N={N}: {beside}, {alone}, {both}"
+            print(f"  N={N}: {beside} + {alone} = {both}")
+    print(f"  at T1 rates 0.1, N=3: {norm_sq(residual(3, SOFT, [0.0] * 3, [0.1] * 3)):.4f}")
 
 
-def section_4_orthogonality_with_z() -> None:
-    print("\n(4) Orthogonality with Z-dephasing: ‖M(H+Z+T1)‖² = ‖M(H+Z)‖² + ‖M(T1)‖².")
-    for N in (3, 4):
-        H = heisenberg_chain(N)
-        gamma_z = [0.1] * N
-        gamma_t1 = [0.1] * N
-        h_and_z = m_norm_squared(N, H, gamma_z, [0.0] * N)
-        only_t1 = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                                 [0.0] * N, gamma_t1)
-        full = m_norm_squared(N, H, gamma_z, gamma_t1)
-        cross = full - h_and_z - only_t1
-        print(f"  N={N}: ‖M‖²(H+Z) = {h_and_z:.3e}    "
-              f"‖M‖²(T1 only) = {only_t1:.6f}    "
-              f"‖M‖²(H+Z+T1) = {full:.6f}    "
-              f"cross = {cross:+.3e}")
+def section_6_one_site():
+    print("\n(6) the one-site matrix M_l = Pi D Pi^-1 + D at rate 1, letters I, X, Y, Z")
+    D, Pi = np.zeros((4, 4), dtype=complex), build_pi_full(1)
+    paulis = [np.eye(2), np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1.0, -1.0])]
+    lower = np.array([[0, 1], [0, 0]], dtype=complex)                            # (X + iY)/2
+    for j, P in enumerate(paulis):
+        out = lower @ P @ lower.T - 0.5 * (lower.T @ lower @ P + P @ lower.T @ lower)
+        D[:, j] = [np.trace(Q @ out) / 2 for Q in paulis]
+    by_hand = np.array([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1j], [0, 0, 1j, 0]])   # I <-> X, Z -> iY, Y -> iZ
+    assert np.array_equal(Pi, by_hand), "the framework's one-site mirror is not I <-> X, Y <-> iZ"
+    turned = Pi @ D @ Pi.conj().T
+    M = turned + D
+    for name, A in (("D", D), ("Pi D Pi^-1", turned), ("M_l", M)):
+        print(f"  {name}:")
+        for letter, row in zip("IXYZ", A):
+            print(f"    {letter} | " + " ".join(f"{(z.real if z.imag == 0 else z):>8}" for z in row))
+    order = [0, 1, 3, 2]                                                         # the framework keeps its letters as I, X, Z, Y
+    assert np.array_equal(M[np.ix_(order, order)], residual(1, (), [0.0], [1.0])), "not the residual of the framework's own generator"
+    size, trace = norm_sq(M), complex(np.trace(M))
+    assert (size, trace) == (7.0, -4.0), f"{size}, {trace}"
+    assert np.array_equal(np.diag(M), [-0.5, -0.5, -1.5, -1.5]) and np.count_nonzero(M) == 6
+    print(f"  |M_l|^2 = {size}, tr M_l = {trace.real}: 7 sum g^2 + (16/4) [(sum g)^2 - sum g^2] = 3 sum g^2 + 4 (sum g)^2, times 4^(N-1)")
 
 
-def section_5_orthogonality_soft_h() -> None:
-    print("\n(5) Orthogonality with soft (Π²-odd) H (XY+YX): H-part non-zero; T1 stays (3, 4).")
-    for N in (3, 4):
-        H = xy_yx_soft_chain(N)
-        gamma_t1 = [0.1] * N
-        only_h = m_norm_squared(N, H, [0.0] * N, [0.0] * N)
-        only_t1 = m_norm_squared(N, np.zeros((2 ** N, 2 ** N), complex),
-                                 [0.0] * N, gamma_t1)
-        together = m_norm_squared(N, H, [0.0] * N, gamma_t1)
-        cross = together - only_h - only_t1
-        print(f"  N={N}: ‖M‖²(soft H) = {only_h:.6f}    "
-              f"‖M‖²(T1 only) = {only_t1:.6f}    "
-              f"‖M‖²(soft H + T1) = {together:.6f}    "
-              f"cross = {cross:+.3e}")
+def halves(N, rates):
+    M, Pi = residual(N, (), [0.0] * N, rates), build_pi_full(N)
+    turned = Pi @ M @ Pi.conj().T
+    return norm_sq((M - turned) / 2), norm_sq((M + turned) / 2)
 
 
-def section_6_per_site_kernel() -> None:
-    """Display the per-site Pauli-basis M_l matrix that underlies the (3, 4) closed form."""
-    print("\n(6) Per-site M_T1,l Pauli-basis matrix at γ_T1=1, with derivation of (3, 4).")
-    paulis = {
-        "I": np.eye(2, dtype=complex),
-        "X": np.array([[0, 1], [1, 0]], dtype=complex),
-        "Y": np.array([[0, -1j], [1j, 0]], dtype=complex),
-        "Z": np.array([[1, 0], [0, -1]], dtype=complex),
-    }
-    labels = ("I", "X", "Y", "Z")
-    sm = np.array([[0, 1], [0, 0]], dtype=complex)  # σ⁻ = (X+iY)/2
-    sp = sm.conj().T
-    P_excited = sp @ sm
-
-    D = np.zeros((4, 4), dtype=complex)
-    for j, lj in enumerate(labels):
-        out = sm @ paulis[lj] @ sp - 0.5 * (P_excited @ paulis[lj]
-                                            + paulis[lj] @ P_excited)
-        for i, li in enumerate(labels):
-            D[i, j] = 0.5 * np.trace(paulis[li] @ out)
-
-    # Single-site Π in (I, X, Y, Z) basis: I↔X phase 1, Y↔Z phase i
-    Pi = np.array([
-        [0, 1, 0, 0],   # I row receives X
-        [1, 0, 0, 0],   # X row receives I
-        [0, 0, 0, 1j],  # Y row receives iZ
-        [0, 0, 1j, 0],  # Z row receives iY
-    ], dtype=complex)
-    Pi_inv = Pi.conj().T
-
-    # Cross-check: the hand-built per-site Π must equal the framework's
-    # per-site Π (i.e. build_pi_full at N=1 in the Z-dephasing convention).
-    # This catches any future drift between the script-local Π and the
-    # framework's `build_pi_full`-derived Π used by `palindrome_residual`
-    # everywhere else in this script.
-    from framework.symmetry import build_pi_full  # noqa: E402
-    Pi_framework = build_pi_full(1, dephase_letter='Z')
-    assert np.allclose(Pi, Pi_framework, atol=1e-12), (
-        "hand-built per-site Π disagrees with framework build_pi_full(N=1, 'Z'): "
-        f"max |Δ| = {np.max(np.abs(Pi - Pi_framework)):.3e}"
-    )
-
-    M_per_site = Pi @ D @ Pi_inv + D
-    norm_sq_per = float(np.real(np.trace(M_per_site.conj().T @ M_per_site)))
-    tr_per = complex(np.trace(M_per_site))
-
-    def _fmt(z: complex) -> str:
-        if abs(z) < 1e-12:
-            return "0"
-        if abs(z.imag) < 1e-12:
-            return f"{z.real:+.2f}"
-        if abs(z.real) < 1e-12:
-            return f"{z.imag:+.2f}i"
-        return f"{z.real:+.2f}{z.imag:+.2f}i"
-
-    print("  D_T1 (γ=1) in orthonormal Pauli basis (rows = output, cols = input):")
-    for i, li in enumerate(labels):
-        row = " ".join(_fmt(D[i, j]).rjust(9) for j in range(4))
-        print(f"    {li} | {row}")
-
-    print("\n  Π in single-letter Pauli basis (signed permutation, order-4 unitary):")
-    for i, li in enumerate(labels):
-        row = " ".join(_fmt(Pi[i, j]).rjust(9) for j in range(4))
-        print(f"    {li} | {row}")
-
-    print("\n  M_l := Π·D·Π⁻¹ + D (per-site, γ=1):")
-    for i, li in enumerate(labels):
-        row = " ".join(_fmt(M_per_site[i, j]).rjust(9) for j in range(4))
-        print(f"    {li} | {row}")
-
-    print(f"\n  ‖M_l‖²_F = {norm_sq_per:.4f}  (= 7 = 0.25 + 0.25 + 1 + 2.25 + 1 + 2.25)")
-    print(f"  tr(M_l)  = {tr_per.real:+.4f} {tr_per.imag:+.4f}i  "
-          f"(= −4; |tr|² = 16 drives the cross-site coefficient)")
-
-    print("\n  Multi-site assembly (per-site action, identity at other sites):")
-    print("    tr(M_l† M_l)   = 4^(N−1) · ‖M_per_site‖² = 7 · 4^(N−1)")
-    print("    tr(M_l† M_l')  = |tr(M_per_site)|² · 4^(N−2) = 16 · 4^(N−2) = 4 · 4^(N−1)  (l ≠ l')")
-    print("    ‖Σ γ_l M_l‖²   = 7·4^(N−1)·Σγ²  +  4·4^(N−1)·[(Σγ)² − Σγ²]")
-    print("                    = 4^(N−1) · [3·Σγ² + 4·(Σγ)²]  ✓")
+def section_7_halves():
+    print("\n(7) T1 alone, the two halves under Pi: 4^(N-1) sum g^2 and 4^(N-1) [2 sum g^2 + 4 (sum g)^2]")
+    for N in (2, 3, 4):
+        for rates in (UNIFORM[:N], UNEVEN[:N]):
+            seen = halves(N, rates)
+            assert seen == (t1_only(N, rates, 1, 0), t1_only(N, rates, 2, 4)), f"N={N}, {rates}: {seen}"
+            print(f"  N={N}, rates {list(rates)}: {seen[0]} and {seen[1]}")
+    for rates in ([0.1] * 3, [0.1, 0.2, 0.3]):
+        print(f"  N=3, rates {rates}: " + " and ".join(f"{x:.4f}" for x in halves(3, rates)))
 
 
-def main() -> None:
-    print("F1 T1-residual closed-form verification")
-    print("=" * 78)
-    section_1_sanity()
-    section_2_pure_t1_coefficients()
-    section_3_orthogonality_truly_h()
-    section_4_orthogonality_with_z()
-    section_5_orthogonality_soft_h()
-    section_6_per_site_kernel()
-    print("\nAll sections complete. ‖M(T1)‖² = 4^(N−1) · [3·Σγ²_T1 + 4·(Σγ_T1)²]"
-          " (in framework Pauli basis).")
+def main():
+    section_1_no_t1()
+    section_2_t1_alone()
+    section_3_to_5_the_norms_add()
+    section_6_one_site()
+    section_7_halves()
+    print("\nall equal")
 
 
 if __name__ == "__main__":

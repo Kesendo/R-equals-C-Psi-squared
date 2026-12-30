@@ -141,30 +141,17 @@ def test_polarity_fingerprint_f113_extraction_recovers_input_gamma_t1():
     structure, F113 inversion of the measured asymmetry recovers the input
     γ_T1 to machine precision."""
     chain = fw.ChainSystem(N=2, gamma_0=0.0)  # no Z-deph, isolate F113 signal
-    omega = 0.13
     gamma_t1 = 0.001
-    # H = (omega/2)·(Z_0 + Z_1) expressed as single-site Z terms with the right
-    # coefficient. polarity_coordinates uses (chain, terms) to build the chain's
-    # H via the bond-bilinear convention; for single-site terms we need a path
-    # that lets us encode H = ω·Z_0/2 + ω·Z_1/2.
-    # Single-site Z terms DO reach the measurement through the bilinear interface, so
-    # this test goes through the workflow end to end; the hand-built anchor below is kept
-    # only to pin the registry's (N/2)·4^N collapse beside it. For the same inversion on
-    # a hardware-effective L see simulations/f113_t1_extraction_kingston.py.
-    expected_asym = (4 ** 2) / 2.0 * 2 * omega * (0 - gamma_t1)  # -16·ω·γ_T1
-    # This must go through the workflow. Inverting a hand-built asymmetry by hand is
-    # -(k·ω·g)/(k·ω), an identity true for any k and ω, which held with the workflow
-    # deleted. The drive here is uniform on ALL N sites, the one case where the
-    # (N/2)·4^N·ω collapse applies; per driven site the prefactor is (1/2)·4^N·ω.
+    # The words ZI + IZ on the one bond are H = Z_0 + Z_1, the drive (ω/2)·Z at ω = 2 on both sites.
+    # For the same inversion on a hardware-effective L see simulations/f113_t1_extraction_kingston.py.
     result = fw.polarity_fingerprint(
         chain, [('Z', 'I'), ('I', 'Z')], gamma_t1=gamma_t1,
         z_drive_omegas_per_site=[2.0, 2.0],
     )
     assert result['f113_drive_matches_terms'] is True
     assert result['f113_extracted_gamma_t1'] == pytest.approx(gamma_t1, rel=1e-9)
-    # and the hand-built anchor still agrees with the collapse it documents
-    assert expected_asym == pytest.approx(-2.08e-3, rel=1e-12)
-    assert -expected_asym / ((2 / 2.0) * (4 ** 2) * omega) == pytest.approx(gamma_t1, rel=1e-12)
+    # (4^N/2)·Σ_l ω_l·(0 − γ_T1) = 8·(2 + 2)·(−0.001)
+    assert result['f112_asymmetry'] == pytest.approx(-0.032, rel=1e-9)
 
 
 def test_polarity_fingerprint_verdicts_span_all_three_branches():

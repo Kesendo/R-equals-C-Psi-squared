@@ -32,8 +32,8 @@ public static class EpAlgebra
         return 2.0 / gEff;
     }
 
-    /// <summary>Pre-EP (real) eigenvalue of the slowest pair k=1 in the 2-level model
-    /// (relative to the trace midpoint −4γ₀).</summary>
+    /// <summary>The two eigenvalues of the slowest pair k=1 in the 2-level model below the EP,
+    /// −4γ₀ ± √(4γ₀² − J²·g_eff²); above it, twice their real part −4γ₀.</summary>
     public static (double LamPlus, double LamMinus) SlowestPairEigenvalues(double gammaZero, double j, double gEff)
     {
         double discriminant = 4.0 * gammaZero * gammaZero - j * j * gEff * gEff;

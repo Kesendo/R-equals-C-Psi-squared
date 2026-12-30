@@ -1,6 +1,6 @@
 ==========================================================================================
 CROSS-TERM ANISOTROPY SCAN
-Date: 2026-12-30 20:08:49.470988
+Date: 2026-12-30 20:09:38.573721
 gamma = 0.05
 ==========================================================================================
 
@@ -18,10 +18,9 @@ Prediction: all match R(N) = sqrt((N-2)/(N*4^(N-1)))
               XXZ Delta=1.5    0.1443375673      0.00e+00     YES
               XXZ Delta=2.0    0.1443375673      2.78e-17     YES
            XY model (1,1,0)    0.1443375673      2.78e-17     YES
-              Ising (0,0,1)    0.1443375673      0.00e+00     YES
+     Ising, ZZ only (0,0,1)    0.1443375673      0.00e+00     YES
             XX only (1,0,0)    0.1443375673      2.78e-17     YES
             YY only (0,1,0)    0.1443375673      2.78e-17     YES
-            ZZ only (0,0,1)    0.1443375673      0.00e+00     YES
 
   N = 4, predicted R = 0.0883883476
                       Model        Measured     Deviation   Match
@@ -32,10 +31,9 @@ Prediction: all match R(N) = sqrt((N-2)/(N*4^(N-1)))
               XXZ Delta=1.5    0.0883883476      0.00e+00     YES
               XXZ Delta=2.0    0.0883883476      1.39e-17     YES
            XY model (1,1,0)    0.0883883476      1.39e-17     YES
-              Ising (0,0,1)    0.0883883476      0.00e+00     YES
+     Ising, ZZ only (0,0,1)    0.0883883476      0.00e+00     YES
             XX only (1,0,0)    0.0883883476      0.00e+00     YES
             YY only (0,1,0)    0.0883883476      0.00e+00     YES
-            ZZ only (0,0,1)    0.0883883476      0.00e+00     YES
 
 ==========================================================================================
 PART 2: WORDS OF TWO DIFFERENT LETTERS
@@ -82,7 +80,7 @@ Prediction: the PART 1 value at every Delta
 VERDICT
 ==========================================================================================
 
-  Diagonal couplings (XX, YY, ZZ, any coefficients):
+  Diagonal couplings (XX, YY, ZZ), the 9 sets of coefficients of PART 1:
     All match formula: YES
 
   Words of two different letters (DM and XY; XZ and YZ), each against its own formula:

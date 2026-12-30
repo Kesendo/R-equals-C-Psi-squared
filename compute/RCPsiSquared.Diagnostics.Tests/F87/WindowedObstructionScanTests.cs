@@ -6,7 +6,6 @@ using RCPsiSquared.Core.ChainSystems;
 using RCPsiSquared.Core.Pauli;
 using RCPsiSquared.Diagnostics.F87;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
@@ -22,9 +21,6 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// soft ⟺ bipartite derivation is k-agnostic regardless of the shape.</para></summary>
 public class WindowedObstructionScanTests
 {
-    private readonly ITestOutputHelper _out;
-    public WindowedObstructionScanTests(ITestOutputHelper o) => _out = o;
-
     [Fact]
     public void Scan_K3N4_ReproducesF103Anchor()
     {
@@ -32,8 +28,6 @@ public class WindowedObstructionScanTests
         Assert.Equal(42, r.Pairs);
         Assert.Equal(16, r.Hard);
         Assert.Equal(26, r.Soft);
-        Assert.True(r.ObstructionIsAlwaysTriangle);
-        Assert.Equal(16, r.MinOddCycleSizes[3]);
     }
 
     // Pair/hard counts cross-checked against the Python scout simulations/f87_oddcycle_kscaling.py.
@@ -81,7 +75,9 @@ public class WindowedObstructionScanTests
 
     /// <summary>At the smallest window count N = k+1, the obstruction is FORCED to be a triangle:
     /// two windows give each term 2 masks, so |S| ≤ 4, and the only odd-cardinality subset that can
-    /// XOR to 0 has size 3 (size 1 is impossible, size ≥ 5 needs ≥ 5 masks). Verified k = 3..8.</summary>
+    /// XOR to 0 has size 3 (size 1 is impossible, size ≥ 5 needs ≥ 5 masks). Such a triangle holds both
+    /// shifts of one mask and one of the other, so one mask is (1+x) times the other, up to one shift.
+    /// The pairs counted that way are the hard pairs of the scan, k = 3..8.</summary>
     [Theory]
     [InlineData(3)]
     [InlineData(4)]
@@ -89,11 +85,16 @@ public class WindowedObstructionScanTests
     [InlineData(6)]
     [InlineData(7)]
     [InlineData(8)]
-    public void Obstruction_AtSmallestWindow_IsTriangle(int k)
+    public void HardPairs_AtSmallestWindow_AreOneFactorApart(int k)
     {
-        var r = WindowedObstructionScan.Scan(k, k + 1);
-        Assert.True(r.Hard > 0);
-        Assert.True(r.ObstructionIsAlwaysTriangle, $"k={k}: sizes {string.Join(",", r.MinOddCycleSizes)}");
+        var masks = WindowedObstructionScan.CellTerms(k).GroupBy(t => (t.WindowMask, t.YParity))
+            .Select(g => (Mask: g.Key.WindowMask, g.Key.YParity, Count: g.Count())).ToList();
+        int oneFactorApart = (from s in masks
+                              let both = s.Mask ^ (s.Mask << 1)
+                              from t in masks
+                              where t.YParity == s.YParity && (t.Mask == both || t.Mask << 1 == both)
+                              select s.Count * t.Count).Sum();
+        Assert.Equal(oneFactorApart, WindowedObstructionScan.Scan(k, k + 1).Hard);
     }
 
     /// <summary>With more windows (N &gt; k+1) the triangle is no longer forced, and for k ≥ 4 a
@@ -117,7 +118,8 @@ public class WindowedObstructionScanTests
     /// an odd subset has ≤ 2W-1 of them); the 2k-3 leg is the body count (in the GF(2)[x] view a mask
     /// is a polynomial, even-popcount so divisible by 1+x, so the gcd-quotients p_i/g have degree ≤ k-2
     /// hence popcount ≤ k-1, and an odd coprime pair maxes at (k-1)+(k-2) = 2k-3). Below saturation the
-    /// window leg binds; past W = k-1 the body leg binds. k=3 gives 2k-3 = 3, the always-triangle case.</summary>
+    /// window leg binds; past W = k-1 the body leg binds. k=3 gives 2k-3 = 3, the always-triangle case.
+    /// Every odd size from 3 up to the maximum occurs.</summary>
     [Theory]
     [InlineData(3, 4)] [InlineData(3, 6)] [InlineData(3, 9)]
     [InlineData(4, 5)] [InlineData(4, 6)] [InlineData(4, 7)] [InlineData(4, 9)]
@@ -128,9 +130,7 @@ public class WindowedObstructionScanTests
         int w = n - k + 1;
         int expected = Math.Min(2 * w - 1, 2 * k - 3);
         var r = WindowedObstructionScan.Scan(k, n);
-        Assert.True(r.Hard > 0);
-        Assert.Equal(expected, r.MinOddCycleSizes.Keys.Max());
-        Assert.True(r.MinOddCycleSizes.Keys.All(s => s <= 2 * k - 3), "no obstruction exceeds 2k-3");
+        Assert.Equal(Enumerable.Range(1, (expected - 1) / 2).Select(i => 2 * i + 1), r.MinOddCycleSizes.Keys.OrderBy(s => s));
     }
 
     /// <summary>At saturation (N = 2k, W = k+1 &gt; k-1) a pair is hard ⟺ its two window-masks have
@@ -157,7 +157,7 @@ public class WindowedObstructionScanTests
                 Assert.Equal(v1 != v2, hard);
                 checkedPairs++;
             }
-        Assert.True(checkedPairs > 0);
+        Assert.Equal(WindowedObstructionScan.Scan(k, n).Pairs, checkedPairs);
     }
 
     /// <summary>The valuation criterion predicts the actual SPECTRAL F87 verdict, not just the
@@ -183,10 +183,9 @@ public class WindowedObstructionScanTests
                 bool valuationHard = WindowedObstructionScan.IsHardPair(m1, m2);
                 if (result.ActualClass == TrichotomyClass.Hard) { Assert.True(valuationHard); hard++; }
                 else if (result.ActualClass == TrichotomyClass.Soft) { Assert.False(valuationHard); soft++; }
-                // Truly (M = 0) is excluded: the criterion distinguishes soft from hard.
+                // Truly (M = 0) does not occur: a word of this cell holds an odd number of Y and Z.
             }
-        Assert.True(hard > 0, "expected some hard pairs");
-        Assert.True(soft > 0, "expected some soft pairs");
+        Assert.Equal((16, 26), (hard, soft));
     }
 
     /// <summary>The extremal family saturating the body bound: masks p1 = x + x^{k-1} and
@@ -220,22 +219,6 @@ public class WindowedObstructionScanTests
             for (int i = 0; i < 64; i++) if ((p >> i & 1) != 0) r ^= 1UL << (i % n);
             return r;
         }
-    }
-
-    /// <summary>Dumps the obstruction-size distribution over a (k, N) grid (run with a detailed
-    /// console logger to read it). Documents how the shape grows with the window count.</summary>
-    [Fact]
-    public void DumpObstructionGrid()
-    {
-        foreach (int k in new[] { 3, 4, 5, 6 })
-            foreach (int n in Enumerable.Range(k + 1, 6))
-            {
-                var r = WindowedObstructionScan.Scan(k, n);
-                string sizes = string.Join(", ", r.MinOddCycleSizes.OrderBy(x => x.Key)
-                    .Select(x => $"{x.Key}:{x.Value}"));
-                _out.WriteLine($"k={k} N={n} (windows={n - k + 1}): pairs={r.Pairs} hard={r.Hard} " +
-                               $"obstruction-sizes [{sizes}]");
-            }
     }
 
     private static List<(PauliLetter[] letters, ulong mask, int yPar)> EnumerateCellTermsWithLetters(int k)

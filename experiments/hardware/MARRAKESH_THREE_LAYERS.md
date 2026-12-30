@@ -60,13 +60,13 @@ The ± shape of M's spectrum comes from H_non-truly's particle-hole pair structu
 
 | Class | predicted Spec(M) | mult | numerical match |
 |-------|-------------------|------|-----------------|
-| truly | {0} | 64 | bit-exact |
-| soft  | {-5.657i, 0, +5.657i} | {16, 32, 16} | bit-exact |
-| hard  | {-2.828i, +2.828i} | {32, 32} | bit-exact |
+| truly | {0} | 64 | yes |
+| soft  | {-5.657i, 0, +5.657i} | {16, 32, 16} | yes |
+| hard  | {-2.828i, +2.828i} | {32, 32} | yes |
 
 Hard's |M|_max is *half* of soft's (2.83 vs 5.66) because H_hard_non-truly = 1 bilinear (XY) while H_soft_non-truly = 2 bilinears (XY+YX). The spectrum scales linearly with the number of Π²-odd bilinears.
 
-The numerical match is verified bit-exact in [`simulations/f80_ibm_soft_break_check.py`](../../simulations/f80_ibm_soft_break_check.py) by computing M = Π·L·Π⁻¹ + L + 2Σγ·I directly from the dense Liouvillian and comparing eigenvalues. F80's prediction sees only H eigenvalues; it never builds the 4^N × 4^N matrix.
+The numerical match is checked in [`simulations/f80_ibm_soft_break_check.py`](../../simulations/f80_ibm_soft_break_check.py) by computing M = Π·L·Π⁻¹ + L + 2Σγ·I directly from the dense Liouvillian and comparing eigenvalues and multiplicities to six decimals. F80's prediction sees only H eigenvalues; it never builds the 4^N × 4^N matrix.
 
 ---
 

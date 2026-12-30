@@ -19,7 +19,8 @@ record extension that closes the OpenQuestion: it confirms the closed form
     ‖M(N, G)‖²_F = c_H · B(G) · 4^(N − 2)            (main class)
     ‖M(N, G)‖²_F = c_H · (D2(G) / 2) · 4^(N − 2)     (single-body class)
 
-bit-exactly for arbitrary graphs at the verified-N range.
+for arbitrary graphs at the verified-N range. The generators' entries are small integers up to the
+rate terms, which cancel in M, and the two sides are compared with ==.
 
 Hamiltonian choice: Heisenberg (XX+YY+ZZ) is "truly", so the F1 residual
 vanishes identically and c_H = 0: useless for verifying the scaling. We use the
@@ -122,14 +123,15 @@ def anchor_c_h_main() -> float:
     """Extract c_H (main class) from the smallest non-truly bilinear at N=2.
 
     XX+YZ per bond at N=2 (one bond), uniform γ=0.1. F(2, chain, main) = B·4^(N−2)
-    = 1·1 = 1, so c_H = ‖M(N=2)‖² directly. Matches the c_H = 128 anchor for
-    XX+YZ documented in OPERATOR_RIGIDITY_ACROSS_CUSP.md.
+    = 1·1 = 1, so c_H = ‖M(N=2)‖² directly: the c_H = 128 for XX+YZ of
+    OPERATOR_RIGIDITY_ACROSS_CUSP.md.
     """
     N = 2
     bonds = [(0, 1)]
     H = xx_plus_yz_graph_h(N, bonds)
     cH = m_norm_squared(N, H, [0.1] * N)
-    print(f"  anchor c_H (main, XX+YZ, γ=0.1, J=1) from N=2 single bond: c_H = {cH:.10f}")
+    print(f"  anchor c_H (main, XX+YZ, γ=0.1, J=1) from N=2 single bond: c_H = {cH!r}")
+    assert cH == 128.0, f"c_H = {cH!r}, not 128"
     return cH
 
 
@@ -143,7 +145,8 @@ def anchor_c_h_single_body() -> float:
     bonds = [(0, 1)]
     H = single_body_iy_plus_yi_graph_h(N, bonds)
     cH = m_norm_squared(N, H, [0.1] * N)
-    print(f"  anchor c_H_single (IY+YI, γ=0.1) from N=2 single bond: c_H_single = {cH:.10f}")
+    print(f"  anchor c_H_single (IY+YI, γ=0.1) from N=2 single bond: c_H_single = {cH!r}")
+    assert cH == 128.0, f"c_H_single = {cH!r}, not 128"
     return cH
 
 
@@ -230,15 +233,8 @@ def section_2_named_graphs(cH: float) -> None:
         predicted = cH * B * 4 ** (N - 2)
         H = xx_plus_yz_graph_h(N, bonds)
         observed = m_norm_squared(N, H, [0.1] * N)
-        diff = abs(observed - predicted)
-        rel = diff / predicted if predicted else diff
-        print(f"  N={N} {label:12s} B={B:2d}: observed = {observed:.6f}  "
-              f"predicted = {predicted:.6f}  |Δ| = {diff:.3e}  (rel = {rel:.2e})")
-        # Bit-exact on small dim; allow ~4^N · ε rounding noise via 1e-9 relative.
-        assert rel < 1e-9, (
-            f"N={N} {label}: rel = {rel:.3e} exceeds 1e-9; "
-            f"observed = {observed}, predicted = {predicted}"
-        )
+        print(f"  N={N} {label:12s} B={B:2d}: observed = {observed!r}  predicted = {predicted!r}")
+        assert observed == predicted, f"N={N} {label}: observed = {observed!r}, predicted = {predicted!r}"
 
 
 def section_3_random_graphs(cH: float) -> None:
@@ -248,7 +244,6 @@ def section_3_random_graphs(cH: float) -> None:
     for N in (5, 6):
         rng = np.random.RandomState(42 + N)
         n_pass = 0
-        worst_rel = 0.0
         for p in (0.3, 0.5, 0.7):
             for k in range(10):
                 bonds = random_connected_erdos_renyi(N, p, rng)
@@ -256,15 +251,11 @@ def section_3_random_graphs(cH: float) -> None:
                 predicted = cH * B * 4 ** (N - 2)
                 H = xx_plus_yz_graph_h(N, bonds)
                 observed = m_norm_squared(N, H, [0.1] * N)
-                diff = abs(observed - predicted)
-                rel = diff / predicted if predicted else diff
-                worst_rel = max(worst_rel, rel)
-                assert rel < 1e-9, (
-                    f"N={N} p={p} sample {k}: rel = {rel:.3e} exceeds 1e-9; "
-                    f"bonds = {bonds}, observed = {observed}, predicted = {predicted}"
+                assert observed == predicted, (
+                    f"N={N} p={p} sample {k}: bonds = {bonds}, observed = {observed!r}, predicted = {predicted!r}"
                 )
                 n_pass += 1
-        print(f"  N={N}: {n_pass} random graphs verified; worst |Δ|/predicted = {worst_rel:.3e}")
+        print(f"  N={N}: {n_pass} random graphs, observed == predicted on each")
 
 
 def section_4_disconnected_components(cH: float) -> None:
@@ -280,14 +271,8 @@ def section_4_disconnected_components(cH: float) -> None:
     predicted = cH * B * 4 ** (N - 2)
     H = xx_plus_yz_graph_h(N, bonds)
     observed = m_norm_squared(N, H, [0.1] * N)
-    diff = abs(observed - predicted)
-    rel = diff / predicted if predicted else diff
-    print(f"  N=6 two-chain B={B}: observed = {observed:.6f}  predicted = {predicted:.6f}  "
-          f"|Δ| = {diff:.3e}  (rel = {rel:.2e})")
-    assert rel < 1e-9, (
-        f"disconnected components: rel = {rel:.3e} exceeds 1e-9; "
-        f"observed = {observed}, predicted = {predicted}"
-    )
+    print(f"  N=6 two-chain B={B}: observed = {observed!r}  predicted = {predicted!r}")
+    assert observed == predicted, f"disconnected components: observed = {observed!r}, predicted = {predicted!r}"
 
 
 def section_5_weighted_edges(cH: float) -> None:
@@ -303,15 +288,8 @@ def section_5_weighted_edges(cH: float) -> None:
     observed = m_norm_squared(N, H, [0.1] * N)
     B_weighted = sum(J * J for J in weights)
     predicted = cH * B_weighted * 4 ** (N - 2)
-    diff = abs(observed - predicted)
-    rel = diff / predicted if predicted else diff
-    print(f"  N=4 weighted: Σ J²_b = {B_weighted:.3f}  "
-          f"observed = {observed:.6f}  predicted = {predicted:.6f}  "
-          f"|Δ| = {diff:.3e}  (rel = {rel:.2e})")
-    assert rel < 1e-9, (
-        f"weighted edges: rel = {rel:.3e} exceeds 1e-9; "
-        f"observed = {observed}, predicted = {predicted}"
-    )
+    print(f"  N=4 weighted: Σ J²_b = {B_weighted:.3f}  observed = {observed!r}  predicted = {predicted!r}")
+    assert observed == predicted, f"weighted edges: observed = {observed!r}, predicted = {predicted!r}"
 
 
 def section_6_single_body_spot_check() -> None:
@@ -326,21 +304,15 @@ def section_6_single_body_spot_check() -> None:
     bonds = path_bonds(N)
     # Chain single-body default: D2 = 4N − 6 = 14, so F = (D2/2)·4^(N−2) = 7·64 = 448.
     _, D2 = bond_count_and_d2(N, bonds)
-    # Chain bond list has D2 = Σ deg² = (degree-1 endpoints count 2 each, interior 2) = 4N − 6.
+    # Chain bond list has D2 = Σ deg² = 2 endpoints at 1 and N − 2 interior sites at 4 = 4N − 6.
     assert D2 == 4 * N - 6, f"chain D2 mismatch: got {D2}, expected {4*N-6}"
     F_predicted = (D2 / 2) * 4 ** (N - 2)
     predicted = cH_single * F_predicted
     H = single_body_iy_plus_yi_graph_h(N, bonds)
     observed = m_norm_squared(N, H, [0.1] * N)
-    diff = abs(observed - predicted)
-    rel = diff / predicted if predicted else diff
     print(f"  N=5 chain single-body IY+YI: D2 = {D2}, F = (D2/2)·4^(N−2) = {F_predicted}")
-    print(f"           observed = {observed:.6f}  predicted = {predicted:.6f}  "
-          f"|Δ| = {diff:.3e}  (rel = {rel:.2e})")
-    assert rel < 1e-9, (
-        f"single-body N=5 chain: rel = {rel:.3e} exceeds 1e-9; "
-        f"observed = {observed}, predicted = {predicted}"
-    )
+    print(f"           observed = {observed!r}  predicted = {predicted!r}")
+    assert observed == predicted, f"single-body N=5 chain: observed = {observed!r}, predicted = {predicted!r}"
 
 
 # --------------------------------------------------------------------------- #
@@ -360,8 +332,8 @@ def main() -> None:
     section_6_single_body_spot_check()
     print("\nAll sections complete. The (B, D2) parameterisation of")
     print("  ‖M(N, G)‖²_F = c_H · F(N, G)")
-    print("is bit-exact verified for connected and disconnected graphs, weighted")
-    print("and unweighted edges, and the single-body class. F1 OpenQuestion closed.")
+    print("holds with observed == predicted on every graph read: connected and disconnected, weighted")
+    print("and unweighted edges, and the single-body class.")
 
 
 if __name__ == "__main__":

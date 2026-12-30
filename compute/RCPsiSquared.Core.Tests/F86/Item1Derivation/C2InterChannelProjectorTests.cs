@@ -14,23 +14,36 @@ public class C2InterChannelProjectorTests
     private static CoherenceBlock C2Block(int N) => new(N: N, n: 1, gammaZero: 0.05);
 
     [Theory]
+    [InlineData(3)]
+    [InlineData(4)]
     [InlineData(5)]
     [InlineData(6)]
     [InlineData(7)]
     [InlineData(8)]
-    public void Build_AcrossN5To8_LandsTier1Derived(int N)
+    public void Build_AcrossN3To8_CountsTheProvedDimension_Tier1Derived(int N)
     {
         var p = C2InterChannelProjector.Build(C2Block(N));
         Assert.Equal(Tier.Tier1Derived, p.Tier);
         Assert.True(p.IsAnalyticallyDerived);
     }
 
+    [Fact]
+    public void AnotherPairOfDistances_IsCountedOnly_Tier2Verified()
+    {
+        // c = 3, distances 3 and 5: nothing is proved about the dimension of the top space there.
+        var p = C2InterChannelProjector.Build(new CoherenceBlock(N: 5, n: 2, gammaZero: 0.05), hd1: 3, hd2: 5);
+        Assert.Equal(Tier.Tier2Verified, p.Tier);
+        Assert.False(p.IsAnalyticallyDerived);
+    }
+
     [Theory]
+    [InlineData(3, 1)]
+    [InlineData(4, 2)]
     [InlineData(5, 1)]
     [InlineData(6, 2)]
     [InlineData(7, 1)]
     [InlineData(8, 2)]
-    public void RankTop_MatchesAnalyticalDegeneracy(int N, int expectedRank)
+    public void RankTop_IsOneAtOddN_TwoAtEvenN(int N, int expectedRank)
     {
         var p = C2InterChannelProjector.Build(C2Block(N));
         Assert.Equal(expectedRank, p.RankTop);
@@ -101,18 +114,6 @@ public class C2InterChannelProjectorTests
         Assert.Equal(p.RankTop, p.PTopR.Trace().Real, precision: 10);
     }
 
-    [Theory]
-    [InlineData(5)]
-    [InlineData(6)]
-    [InlineData(7)]
-    [InlineData(8)]
-    public void LibraryStabilityResidual_BelowTolerance_AcrossN(int N)
-    {
-        var p = C2InterChannelProjector.Build(C2Block(N));
-        Assert.True(p.LibraryStabilityResidual < C2InterChannelProjector.LibraryStabilityTolerance,
-            $"library stability witness failed at N={N}: residual {p.LibraryStabilityResidual:G3} ≥ {C2InterChannelProjector.LibraryStabilityTolerance:G3}");
-    }
-
     [Fact]
     public void OddN_NonDegenerate_PTopL_RecoversInterChannelSvdSingleVectorOuterProduct()
     {
@@ -133,15 +134,14 @@ public class C2InterChannelProjectorTests
     }
 
     [Fact]
-    public void EvenN_DegenerateTop_PTopL_DiffersFromSingleVectorOuterProduct_ButIsLibraryStable()
+    public void EvenN_DegenerateTop_PTopL_HoldsMoreThanTheSingleVector()
     {
         // At N=6 the top singular value is degenerate (RankTop=2). The single-vector
         // |u_0⟩⟨u_0| from InterChannelSvd is the reflection-even direction alone, the full projector
-        // PTopL covers both directions. The two should differ; PTopL must still be library-stable.
+        // PTopL covers both directions. The two differ.
         var block = C2Block(6);
         var p = C2InterChannelProjector.Build(block);
         Assert.Equal(2, p.RankTop);
-        Assert.True(p.IsAnalyticallyDerived);
 
         var svd = InterChannelSvd.Build(block, hd1: 1, hd2: 3);
         var u0 = svd.U0InFullBlock;
@@ -210,12 +210,11 @@ public class C2InterChannelProjectorTests
     [Theory]
     [InlineData(5)]
     [InlineData(8)]
-    public void Children_IncludeRankAndStabilityWitnessNodes(int N)
+    public void Children_IncludeRankAndGapNodes(int N)
     {
         IInspectable claim = C2InterChannelProjector.Build(C2Block(N));
         var labels = claim.Children.Select(c => c.DisplayName).ToList();
         Assert.Contains("RankTop", labels);
-        Assert.Contains("LibraryStabilityResidual", labels);
         Assert.Contains("SpectralGapBelowTop", labels);
         Assert.Contains("IsAnalyticallyDerived", labels);
     }

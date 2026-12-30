@@ -40,7 +40,7 @@ public class F80PiCommutatorAnticommutatorIdentityTests
     public void SignFor_MatchesProvenStepFiveTable(char p, char q, int expected)
     {
         // Π·[H,·]·Π⁻¹ = s·{H,·}, s = −ε_P·ε_Q. (X,Y),(Y,X): s=+1 (M = −2i·H⊗I_bra);
-        // (X,Z),(Z,X): s=−1 (M = +2i·I_ket⊗Hᵀ). Verified bit-exact N=3,4,5.
+        // (X,Z),(Z,X): s=−1 (M = +2i·I_ket⊗Hᵀ).
         Assert.Equal(expected, Build().SignFor(p, q));
     }
 

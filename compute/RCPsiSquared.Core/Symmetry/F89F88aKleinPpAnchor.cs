@@ -9,9 +9,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// ρ_cc = (|S_1⟩⟨S_2| + |S_2⟩⟨S_1|)/2 is the F88b popcount-pair coherence configuration
 /// (n_p=1, n_q=2). Both anchors place F89 within F88a + F88b typed taxonomy without ambiguity.
 ///
-/// <para>The two F89-side ingredients (Hamiltonian + initial state) each land in
-/// specific F88a cells; together they pin F89's evolution to the Pp/Pm sub-algebra
-/// under uniform Z-dephasing:</para>
+/// <para>The two F89-side ingredients:</para>
 ///
 /// <list type="bullet">
 ///   <item><b>Bond Hamiltonian.</b> XX has bit_a sum 1+1=2 (even → Π²_X=+1) and
@@ -30,11 +28,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (both Pi2 and F88a/F88b are upstream Tier-1-Derived; this bridge propagates their
 /// classifications onto F89's specific operators and state).</para>
 ///
-/// <para><b>Why this matters for cross-claim work</b>: F89's evolution preserves
-/// the Pp ⊕ Pm sub-algebra (Z-dephasing closes within Π²_X=+1 cells when the
-/// Hamiltonian is Pp-resident); F88b's popcount-pair α anchors then directly feed
-/// the Π²-odd-in-memory fraction <c>(1/2 − α·s)/(1 − s)</c> for F89's (1, 2)
-/// coherence block at each Hamming distance.</para>
+/// <para><b>What the evolution keeps</b>: each of the four cells. A Pp-resident H commutes with
+/// X^⊗N and with Z^⊗N, and Z-dephasing multiplies every Pauli string by a number. ρ_cc joins the
+/// popcounts 1 and 2, so its strings hold an odd number of X and Y: Π²_X = −1 at all times. X^⊗N
+/// takes it to the popcounts N − 1 and N − 2: at N = 3 to itself, so it lies in Pm; from N = 4 on
+/// to another block, so half of ‖ρ_cc‖² lies in Pm and half in Mm.</para>
 ///
 /// <para>Anchors: <see cref="KleinFourCellClaim"/> (operator-level Pp cell),
 /// <see cref="F88bPopcountPairLens"/> (state-level α anchors),
@@ -100,8 +98,8 @@ public sealed class F89F88aKleinPpAnchor : Claim, IZ2AxisClaim
                 summary: $"(|S_{F89InitialStateNp}⟩⟨S_{F89InitialStateNq}| + |S_{F89InitialStateNq}⟩⟨S_{F89InitialStateNp}|)/2; F88b popcount-pair coherence with (n_p, n_q) = ({F89InitialStateNp}, {F89InitialStateNq})");
             yield return new InspectableNode("F88b lens classification per N",
                 summary: "N=3 → PopcountMirror (1+2=3=N, α=0); N=4 → KIntermediate (n_q=2=N/2, closed-form α); N≥5 → Generic (α=1/2)");
-            yield return new InspectableNode("Sub-algebra closure",
-                summary: "Pp-resident H + Z-dephasing closes within Pp ⊕ Pm; F89 evolution stays in the Π²_X=+1 axis throughout");
+            yield return new InspectableNode("What the evolution keeps",
+                summary: "Pp-resident H and Z-dephasing keep each of the four cells; ρ_cc has Π²_X = −1 at all times, all of it in Pm at N = 3, half in Pm and half in Mm from N = 4 on");
             yield return new InspectableNode("Cross-bridge to F87",
                 summary: "the two-letter words of the Pp cell (XX, YY, ZZ, II) are F87-truly, so F89's spectrum pairs (F89F87TrulyInheritance); the AT-lock Re(λ_n) = −2γ₀ is the Absorption Theorem at one differing site, whatever the class");
         }

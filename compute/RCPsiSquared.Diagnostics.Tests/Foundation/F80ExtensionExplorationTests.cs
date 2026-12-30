@@ -344,8 +344,8 @@ public class F80ExtensionExplorationTests
         var Mxy = PalindromeResidual.Build(PauliDephasingDissipator.BuildZ(Hxy, gammas), N, sigma);
         var Myz = PalindromeResidual.Build(PauliDephasingDissipator.BuildZ(Hyz, gammas), N, sigma);
 
-        // M is linear in H: the dissipator + 2sigma terms cancel (F1), so M(Hxy+Hyz) = M(Hxy)+M(Hyz)
-        // bit-exact. A mixed-letter Hamiltonian therefore needs no new sign-walk , its mirror-defect
+        // M is linear in H: the dissipator + 2sigma terms cancel (F1), so M(Hxy+Hyz) = M(Hxy)+M(Hyz).
+        // A mixed-letter Hamiltonian therefore needs no new sign-walk , its mirror-defect
         // is the sum of the per-bond pieces, each fixed by that bond's Pi2-parity.
         double residual = (Mmixed - (Mxy + Myz)).FrobeniusNorm();
         _out.WriteLine($"||M(Hxy+Hyz) - (M(Hxy)+M(Hyz))||_F = {residual:E3}  (linearity of M in H)");

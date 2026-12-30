@@ -9,8 +9,8 @@ namespace RCPsiSquared.Core.Tests.Symmetry;
 /// <summary>The 2-axis Klein view of Schicht 1: each Pauli string carries a pair of
 /// Π²-eigenvalues (Π²_Z, Π²_X). The 4 cells distinguish what Π²_Z alone could not — truly
 /// bilinears (XX, YY, ZZ) sit in (+, +) while non-truly Π²-even bilinears (YZ, ZY) sit in
-/// (−, +). F80's "universality across 4 Π²-odd cases" is itself a universality across 2
-/// Klein-cells, (+, −) and (−, −).
+/// (+, −). F80's "universality across 4 Π²-odd cases" is itself a universality across 2
+/// Klein-cells, (−, +) and (−, −).
 ///
 /// <para>This is the framework's own 2-axis structural view, not an import from any standard
 /// classification scheme. We're painting our own picture.</para>
@@ -133,7 +133,7 @@ public class Pi2KleinViewTests
     public void F80_Universality_Spans_Two_Klein_Cells_Not_One()
     {
         // F80 universality: all 4 Π²-odd 2-body bilinears (XY, YX, XZ, ZX) give the same
-        // M spectrum. The Klein view shows these split into TWO cells: XY/YX in (+, −) and
+        // M spectrum. The Klein view shows these split into TWO cells: XY/YX in (−, +) and
         // XZ/ZX in (−, −). F80's universality is therefore a universality across two
         // Klein-cells, not one.
         var chain = Chain3();
@@ -143,9 +143,6 @@ public class Pi2KleinViewTests
         var kleinA = Pi2Projection.KleinSplit(subgroupA, chain.N);
         var kleinB = Pi2Projection.KleinSplit(subgroupB, chain.N);
 
-        // Subgroup A entirely in Pm = (Π²_Z=+1, Π²_X=−1). Wait, let me re-derive: XY has
-        // bit_b=0+1=1 → Π²_Z=−1. bit_a=1+1=0 → Π²_X=+1. So XY is in Mp = (−, +).
-        // Hmm — that contradicts my hand-calculation earlier. Let me check.
         // Per-letter bit_a for X is 1, for Y is 1. Sum = 2 mod 2 = 0. So Π²_X = +1.
         // Per-letter bit_b for X is 0, for Y is 1. Sum = 1. So Π²_Z = −1.
         // So XY is in cell (Π²_Z=−1, Π²_X=+1) = Mp. Subgroup A → Mp.

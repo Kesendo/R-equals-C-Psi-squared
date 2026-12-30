@@ -1,15 +1,15 @@
-"""F86 standard L_eff Q-sweep vs R-parity block Q-sweep at N=4.
+"""Two 2x2 reductions of L at N = 4 against Q, neither of which has an exceptional point.
 
-Two parallel calculations:
-1. Standard F86 L_eff: project L onto channel-uniform basis {|c_1⟩, |c_3⟩},
-   find 2x2 eigenvalues vs Q. EP at Q_EP = 2/g_eff (≈ 1.15 for Endpoint N=4).
-2. R-odd L_eff candidate: project L onto a chosen R-antisymmetric basis at
-   HD=1 and HD=3, find 2x2 eigenvalues vs Q. Check for an R-odd EP at
-   the same or different Q value.
+1. On the channel-uniform pair |c_1⟩, |c_3⟩, R-even by construction. They are the sums of all X_l and of all
+   X_l X_m X_n, which commute, so tr(c_i† [H, c_j]) = 0 for every H: the 2x2 is diagonal, −2γ and −6γ at
+   every Q, and holds nothing of H.
+2. On two R-odd eigenmodes of L, taken at Q = 0.5 and then kept: the slowest with more than half of its
+   weight at HD = 1, and the slowest with more than half of it at HD = 3. This 2x2 is diagonal too. Its real
+   parts cannot move with Q: -i[H, ·] is anti-Hermitian, so its mean on any vector is imaginary, and the
+   dissipator carries no Q.
 
-The R-antisymmetric basis vectors at HD=k are constructed as the slowest
-R-odd L-eigenmode within the HD=k subspace at γ=0 perturbed to small Q
-(i.e., the analogue of channel-uniform but R-antisymmetric).
+F86's 2/g_eff belongs to another pair, the top singular pair of V_inter (v_inter_svd_r_parity.py).
+Stops with an AssertionError if one of the two is not diagonal.
 
 Run: python simulations/spectral/r_parity_leff_diag_check.py
 """
@@ -97,8 +97,8 @@ print(f"# Channel-uniform R-eigenvalues:")
 print(f"#   ⟨c_1|R|c_1⟩ = {c1.conj() @ r1:.4f}")
 print(f"#   ⟨c_3|R|c_3⟩ = {c3.conj() @ r3:.4f}")
 
-# === Part 1: Standard F86 L_eff (channel-uniform projection) ===
-print(f"\n# Part 1: Standard F86 L_eff (channel-uniform projection) at N={N}, γ={gamma}")
+# === Part 1: the channel-uniform pair ===
+print(f"\n# Part 1: L on the channel-uniform pair at N={N}, γ={gamma}")
 print(f"#")
 print(f"#   Q    | λ_+ (Re, Im)        | λ_- (Re, Im)        | |Re gap| | |Im gap|")
 print(f"#   -----|---------------------|---------------------|----------|---------")
@@ -112,6 +112,7 @@ for Q in Q_grid:
     L31 = c3.conj() @ L @ c1
     L33 = c3.conj() @ L @ c3
     L_eff = np.array([[L11, L13], [L31, L33]])
+    assert np.abs(L_eff - np.diag([-2 * gamma, -6 * gamma])).max() < 1e-15, "the channel-uniform 2x2 is not diag(−2γ, −6γ)"
     eigs = np.linalg.eigvals(L_eff)
     eigs = sorted(eigs, key=lambda e: -e.real)
     re_gap = abs(eigs[0].real - eigs[1].real)
@@ -119,8 +120,8 @@ for Q in Q_grid:
     print(f"   {Q:.2f} | ({eigs[0].real:+.5f}, {eigs[0].imag:+.5f}) | "
           f"({eigs[1].real:+.5f}, {eigs[1].imag:+.5f}) | {re_gap:.5f}  | {im_gap:.5f}")
 
-# === Part 2: R-odd analogue (find R-odd vectors with slowest L-decay at HD=k) ===
-print(f"\n# Part 2: R-odd analogue L_eff candidate")
+# === Part 2: two R-odd eigenmodes of L at Q = 0.5, one with most weight at HD = 1, one at HD = 3 ===
+print(f"\n# Part 2: L on two R-odd modes")
 print(f"#")
 
 # Build R-projection onto HD=k subspace, find slowest R-odd L-eigenmode there
@@ -192,6 +193,7 @@ for Q in Q_grid:
     L31_o = v3_odd.conj() @ L @ v1_odd
     L33_o = v3_odd.conj() @ L @ v3_odd
     Leff_o = np.array([[L11_o, L13_o], [L31_o, L33_o]])
+    assert max(abs(L13_o), abs(L31_o)) < 1e-14, "the R-odd 2x2 is not diagonal"
     eigs_o = np.linalg.eigvals(Leff_o)
     eigs_o = sorted(eigs_o, key=lambda e: -e.real)
     re_gap_o = abs(eigs_o[0].real - eigs_o[1].real)

@@ -1,6 +1,6 @@
 # PROOF: F1 H-block residual is γ-independent under site-dependent Z-dephasing (negative-result closure)
 
-**Status:** Tier 1 derived. Closes the F1 OpenQuestion "non-uniform γ_i: site-dependent dephasing" by a NEGATIVE result: the H-block palindrome-residual scaling factor F(N, G) is unchanged for non-uniform {γ_l}. The conjectured Σγ_l² replacement of (Σγ)² does not occur, because the dissipator-block residual collapses to zero per-Pauli-string (not just on average) regardless of how γ is distributed. Bit-exact verification at N = 3, 4, 5 across uniform, scaled, and random γ patterns.
+**Status:** Tier 1 derived. Closes the F1 OpenQuestion "non-uniform γ_i: site-dependent dephasing" by a NEGATIVE result: the H-block palindrome-residual scaling factor F(N, G) is unchanged for non-uniform {γ_l}. The conjectured Σγ_l² replacement of (Σγ)² does not occur, because the dissipator-block residual collapses to zero per-Pauli-string (not just on average) regardless of how γ is distributed. Checked at N = 3, 4, 5 with uniform, scaled, and random γ patterns.
 **Date:** 2026-05-18
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 
@@ -8,7 +8,7 @@
 
 When F1 was first proven, the dephasing rate was uniform across sites: every qubit had the same γ. A natural open question was what changes when the rates differ. Does the H-block residual still close to the same form, or does the per-site γ structure leak in? The conjecture was that the (Σγ)² scaling factor in the closed form would become Σγ_l² under non-uniform rates, the cooperative cross-term getting demoted to a pure per-site sum.
 
-The answer turns out to be the cleanest possible negative result. The dissipator block of the residual vanishes identically per Pauli string, for any γ pattern (uniform, scaled, random, anything). Not "approximately zero", not "zero on average over γ patterns": bit-exact zero at the operator level. There simply is no γ structure for the H-block to inherit, because the dissipator block contributes nothing at all.
+The answer turns out to be the cleanest possible negative result. The dissipator block of the residual vanishes identically per Pauli string, for any γ pattern (uniform, scaled, random, anything). Not "approximately zero", not "zero on average over γ patterns": zero at the operator level. There simply is no γ structure for the H-block to inherit, because the dissipator block contributes nothing at all.
 
 The mechanism is structural. Π conjugation acts on the dissipator with a per-Pauli-string sign pattern that exactly cancels the +2σ·I shift, regardless of how σ is split across sites. The cancellation is per-string, not per-sum: each individual Pauli string in the basis sees the dissipator and the σ shift cancel against each other. Once you trace through the basis, the dissipator block evaporates and only the H block remains.
 
@@ -30,7 +30,7 @@ In the framework's orthonormal Pauli-string basis (`palindrome_residual` in [`fr
 
     Π · L_D · Π⁻¹ + L_D + 2σ · I  =  0     in the Pauli basis.
 
-Equivalently, M_D = 0 (not "approximately", not "on average over γ patterns"; bit-exact at the operator level).
+Equivalently, M_D = 0 (not "approximately", not "on average over γ patterns").
 
 **Corollary (negative-result closure of the OpenQuestion).** The H-block residual closed form
 
@@ -97,7 +97,7 @@ Adding the F1 σ-shift `2σ · I` to both sides of Step 3:
 
     (Π · L_D · Π⁻¹ + L_D + 2σ · I) · σ_α  =  (−2σ + 2σ) · σ_α  =  0.
 
-Since this holds on every Pauli-string basis element σ_α independently, the operator identity holds bit-exact:
+Since this holds on every Pauli-string basis element σ_α independently, the operator identity holds:
 
     M_D  :=  Π · L_D · Π⁻¹ + L_D + 2σ · I  =  0    in the Pauli basis.
 
@@ -140,12 +140,12 @@ For Z-dephasing, the per-site kernel M_l = Π · D_l · Π⁻¹ + D_l = `diag(�
 
 [`simulations/f1_nonuniform_gamma_verify.py`](../../simulations/f1_nonuniform_gamma_verify.py) verifies the closure in four sections:
 
-1. **H-block γ-independence.** At N = 3 with a fixed soft Hamiltonian H = XY+YX (Π²-odd, non-zero ‖M_H‖²), compute `‖M‖²` under three γ patterns: uniform [0.1, 0.1, 0.1], scaled [0.05, 0.10, 0.15], random [0.03, 0.17, 0.08]. All three give exactly ‖M‖² = 1024.0 to machine precision (zero deviation).
-2. **‖M_D‖² = 0 per-Pauli-string check.** At N = 3, 4, 5 with H = 0 (pure Z-dephasing) and arbitrary non-uniform γ, the Frobenius norm of the F1 residual is bit-exact zero (~10⁻³¹). Bypasses Frobenius averaging by asserting the dissipator residual vanishes operator-wise.
-3. **Scaling against c_H · F(N, G).** At N = 3, 4, 5 with H = XX+YZ chain (main class, c_H = 128 from N = 2 anchor), the residual norm matches `c_H · F(N, chain) = 128 · (N−1) · 4^(N−2)` to machine precision for both uniform and non-uniform γ patterns. Confirms ‖M‖² is γ-independent and follows the existing closed-form scaling.
-4. **Cross-Hamiltonian invariance.** At N = 3, 4, 5 for two H choices (XY+YX, XX+YZ) and three γ patterns each, all give ‖M‖² independent of γ pattern within H class. Confirms the closure is universal in γ across Π²-classes.
+1. **H-block γ-independence.** At N = 3 with a fixed soft Hamiltonian H = XY+YX (Π²-odd, non-zero ‖M_H‖²), compute `‖M‖²` under three γ patterns: uniform [0.1, 0.1, 0.1], scaled [0.05, 0.10, 0.15], random [0.198, 0.114, 0.063]. All three give ‖M‖² = 1024.
+2. **M_D = 0.** At N = 3, 4, 5 with H = 0 (pure Z-dephasing), ‖M‖² is exactly 0 for unequal rates that are multiples of 1/64, which no step rounds, and below 5·10⁻²⁹ for the three patterns. With σ too large by 1/64 it is 4^N/1024.
+3. **Scaling against c_H · F(N, G).** At N = 3, 4, 5 with H = XX+YZ chain (main class, c_H = 128 from N = 2 anchor), the residual norm equals `c_H · F(N, chain) = 128 · (N−1) · 4^(N−2)` for both uniform and non-uniform γ patterns.
+4. **Cross-Hamiltonian invariance.** At N = 3, 4, 5 for two H choices (XY+YX, XX+YZ) and three γ patterns each, ‖M‖² does not depend on the γ pattern.
 
-All verifications pass at machine precision; absolute deviation between γ patterns at fixed (N, H) is 0.0 exactly (operator-level identity, not floating-point coincidence).
+Sections 1, 3 and 4 compare with `==`: the entries of M are whole numbers up to rounding of the size 10⁻¹⁶, which the sum of the squares does not show.
 
 ## Conclusion
 
@@ -183,7 +183,7 @@ Of the three dissipators treated here, Z-dephasing, T1 and depolarizing, only th
 
 ## Resolved follow-ups
 
-The F49 cross-term formula `‖{L_H, L_Dc}‖² = 4γ²·(N−2)·‖L_H‖²` was derived under uniform γ. Numerical exploration at N = 3 with Heisenberg H (XX+YY+ZZ) and non-uniform γ = [0.1, 0.2, 0.3] gave truth `‖{L_H, L_Dc}‖² = 163.84` vs uniform-formula prediction 153.60 (using γ̄ = 0.2): the formula was incomplete under non-uniform γ.
+The F49 cross-term formula `‖{L_H, L_Dc}‖² = 4γ²·(N−2)·‖L_H‖²` was derived under uniform γ. Numerical exploration at N = 3 with Heisenberg H (XX+YY+ZZ) and non-uniform γ = [0.1, 0.2, 0.3] gave truth `‖{L_H, L_Dc}‖² = 163.84` vs uniform-formula prediction 122.88 (using γ̄ = 0.2): the formula was incomplete under non-uniform γ.
 
 **Closed 2026-05-18 by [the F49 non-uniform γ extension](PROOF_F49_NONUNIFORM_GAMMA_EXTENSION.md) and typed claim [F49NonUniformCrossTermClaim](../../compute/RCPsiSquared.Core/F1/F49NonUniformCrossTermClaim.cs).** The closed form is
 
@@ -199,4 +199,4 @@ with G(bond_b, H) = 4·‖L_{ZZ-class part of H_b}^bond_b‖²_F. The candidate-
 | XY J·(XX+YY)            | 0               |
 | Soft Π²-odd J·(XY+YX)   | 0               |
 
-The N = 3 Heisenberg γ = [0.1, 0.2, 0.3] anchor decomposes as spectator 153.60 + asymmetry 10.24 = **163.84**, matching truth bit-exact. Verified at N = 3, 4, 5 across all four canonical H classes ([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py), Phase 1 + Phase 2). Uniform γ recovers F49's `4γ²·(N−2)·‖L_H‖²_F` as a corollary.
+The N = 3 Heisenberg γ = [0.1, 0.2, 0.3] anchor decomposes as spectator 153.60 + asymmetry 10.24 = **163.84**, the value of the built generator. [`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py) compares the two in whole numbers at N = 3, 4, 5, on the chain and on the ring, for all four H classes. Uniform γ recovers F49's `4γ²·(N−2)·‖L_H‖²_F` as a corollary.

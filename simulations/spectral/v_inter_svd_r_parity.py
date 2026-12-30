@@ -11,10 +11,10 @@ SVD each R-block independently:
 
 For each R-parity, the 2×2 L_eff on span{u_0, v_0} has at odd N the structure:
 
-    L_eff = [[ −2γ, iJ·σ_0 ],
-             [ iJ·σ_0, −6γ ]]
+    L_eff = [[ −2γ,    J·σ_0 ],
+             [ −J·σ_0, −6γ  ]]
 
-EP at J·σ_0 = 2γ, i.e. Q_EP = 2/σ_0. At even N the hopping adds a diagonal
+(iJ·σ_0 twice after v_0 → i·v_0). EP at J·σ_0 = 2γ, i.e. Q_EP = 2/σ_0. At even N the hopping adds a diagonal
 beside the two rates (step6_c2_v_inter.py prints it); at N = 4 it is the same on
 both levels and the EP stays, at N = 6 it is not.
 
@@ -135,8 +135,9 @@ V_mp = odd_1.T @ V_inter @ even_3
 print(f"\n# V_inter R-block Frobenius norms (verify R-symmetry of V_inter):")
 print(f"#   ‖V_++‖_F = {np.linalg.norm(V_pp):.6f}")
 print(f"#   ‖V_--‖_F = {np.linalg.norm(V_mm):.6f}")
-print(f"#   ‖V_+-‖_F = {np.linalg.norm(V_pm):.6e}   (should ~ 0)")
-print(f"#   ‖V_-+‖_F = {np.linalg.norm(V_mp):.6e}   (should ~ 0)")
+print(f"#   ‖V_+-‖_F = {np.linalg.norm(V_pm):.6e}   (rounding)")
+print(f"#   ‖V_-+‖_F = {np.linalg.norm(V_mp):.6e}   (rounding)")
+assert max(np.linalg.norm(V_pm), np.linalg.norm(V_mp)) < 1e-12 < 1 < min(np.linalg.norm(V_pp), np.linalg.norm(V_mm))
 
 U_pp, s_pp, Vh_pp = np.linalg.svd(V_pp)
 U_mm, s_mm, Vh_mm = np.linalg.svd(V_mm)
@@ -144,15 +145,16 @@ U_mm, s_mm, Vh_mm = np.linalg.svd(V_mm)
 print(f"\n# Top 8 singular values of V_++: {[f'{s:.4f}' for s in s_pp[:8]]}")
 print(f"# Top 8 singular values of V_--: {[f'{s:.4f}' for s in s_mm[:8]]}")
 
+print("\n# 2/σ_0, where the two levels of the 2×2 below meet at odd N and at N = 4; at N = 6 its diagonal keeps them apart")
 if s_pp[0] > 1e-9:
     Q_EP_p = 2.0 / s_pp[0]
-    print(f"\n# Predicted Q_EP (R-even) = 2/σ_0⁺ = 2/{s_pp[0]:.4f} = {Q_EP_p:.4f}")
+    print(f"# R-even: 2/σ_0⁺ = 2/{s_pp[0]:.4f} = {Q_EP_p:.4f}")
 else:
-    print(f"\n# R-even top σ_0 ≈ 0; no EP from this pair")
+    print(f"# R-even top σ_0 ≈ 0; no EP from this pair")
 
 if s_mm[0] > 1e-9:
     Q_EP_m = 2.0 / s_mm[0]
-    print(f"# Predicted Q_EP (R-odd)  = 2/σ_0⁻ = 2/{s_mm[0]:.4f} = {Q_EP_m:.4f}")
+    print(f"# R-odd:  2/σ_0⁻ = 2/{s_mm[0]:.4f} = {Q_EP_m:.4f}")
 else:
     print(f"# R-odd top σ_0 ≈ 0; no EP from this pair")
 

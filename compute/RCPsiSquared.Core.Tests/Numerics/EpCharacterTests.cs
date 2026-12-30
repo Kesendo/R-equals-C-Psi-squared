@@ -73,6 +73,31 @@ public class EpCharacterTests
     }
 
     [Fact]
+    public void BesideACrossingOfObliqueModes_OneReadingSaysDefective_TheWayInDoesNot()
+    {
+        // −2·I + δ·[[1, −20], [0, −1]]: at δ = 0 the whole plane is one eigenspace, a diabolic point; beside it the two
+        // modes are oblique. One reading there says Defective, as beside a Jordan block. What tells them apart is the way
+        // in: here the departure goes to 0 with the split.
+        EpCharacter.Reading At(double d) => EpCharacter.Characterize(Mat(new Complex[,]
+        {
+            { new Complex(-2 + d, 0), new Complex(-20 * d, 0) },
+            { Complex.Zero,           new Complex(-2 - d, 0) },
+        }), new Complex(-2, 0), radius: 0.5);
+
+        var beside = At(1e-2);
+        Assert.Equal(EpCharacter.EpKind.Defective, beside.Kind);
+        Assert.Equal(0.2, beside.Departure, 6);
+
+        var closer = At(1e-4);
+        Assert.Equal(EpCharacter.EpKind.Normal, closer.Kind);
+        Assert.Equal(0.002, closer.Departure, 5);
+
+        var there = At(0);
+        Assert.Equal(EpCharacter.EpKind.Diabolic, there.Kind);
+        Assert.Equal(2, there.Geometric);
+    }
+
+    [Fact]
     public void Gate0d_RotatedDiagonal_StillReadsDiabolic()
     {
         // A unitary rotation of diag(−2g,−2g) is still normal with a repeated eigenvalue ⟹ diabolic.

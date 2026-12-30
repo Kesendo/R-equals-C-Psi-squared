@@ -7,9 +7,10 @@ not the EP partners (eigenvalues still in HD=1 cluster, far from coalescence).
 
 This step: define the heuristic 2-level subspace as the SVD of the inter-
 channel block of M_H_total. The dominant singular vectors |u_0⟩ ∈ HD=1 and
-|v_0⟩ ∈ HD=3 are the modes that maximally couple under H — these ARE the
-EP partner pair. The largest singular value σ_0 = g_eff (the heuristic
-2-level coupling).
+|v_0⟩ ∈ HD=3 are the modes that maximally couple under H, the pair of the
+2-level model. The largest singular value σ_0 = g_eff (its coupling). At even N
+σ_0 is twofold and the SVD returns one pair of many
+(experiments/spectral/SLOW_MODE_R_PARITY.md).
 
 Procedure (c=2 chains N=5..8):
   1. Build full block-L. M_H_total = sum_b M_H_per_bond[b].
@@ -17,11 +18,11 @@ Procedure (c=2 chains N=5..8):
      the two HD subspaces using popcount and bit-flip distance.
   3. Compute V_inter = P_HD1.conj().T @ M_H_total @ P_HD3  (n_HD1 × n_HD3).
   4. SVD: V_inter = U · diag(σ) · V^†. σ_0 = max singular value = g_eff.
-  5. EP-partner modes: |u_0⟩ = P_HD1 · U[:, 0]  (in full block, length M).
-                      |v_0⟩ = P_HD3 · V[:, 0]
+  5. The pair: |u_0⟩ = P_HD1 · U[:, 0]  (in full block, length M).
+               |v_0⟩ = P_HD3 · V[:, 0]
   6. Heuristic 2-level basis: span{|u_0⟩, |v_0⟩}. P_2 = [|u_0⟩, |v_0⟩] (M × 2).
-  7. Project M_H_total → 2×2 effective. Should be off-diagonal with phase ±i·σ_0
-     (the heuristic same-sign-imaginary form).
+  7. Project M_H_total → 2×2 effective: +σ_0 and −σ_0 off the diagonal, both real
+     (v_0 → i·v_0 turns them into i·σ_0 twice); at odd N nothing on the diagonal.
   8. Project M_H_per_bond[b] → V_b for each bond. Bond-class averages.
   9. Project Dicke probe → 2-vector. Project S_kernel → 2×2.
 """
@@ -113,7 +114,7 @@ def main():
         print(f"   Number of nonzero (>1e-8) singular values: "
               f"{int((sigma > 1e-8).sum())} of min({n_HD1}, {n_HD3})")
 
-        # Top singular vectors (the EP partner modes)
+        # Top singular vectors (the pair of the 2-level model)
         u_0 = P_HD1 @ U[:, 0]   # in full block, supported on HD=1
         v_0 = P_HD3 @ Vh.conj().T[:, 0]  # in full block, supported on HD=3
         sigma_0 = sigma[0]
@@ -125,8 +126,9 @@ def main():
         P_2 = np.column_stack([u_0, v_0])  # M × 2
         # M_H_total in this basis
         M_H_2 = P_2.conj().T @ M_H_total @ P_2
-        print(f"   M_H_total in heuristic 2-level basis (should be off-diagonal):")
+        print(f"   M_H_total in heuristic 2-level basis (±σ_0 off the diagonal; the diagonal is 0 at odd N):")
         print(fmt_M(M_H_2))
+        assert N % 2 == 0 or np.abs(np.diag(M_H_2)).max() < 1e-12
 
         # D_full in this basis (should be diagonal with -2γ₀ and -6γ₀)
         D_2 = P_2.conj().T @ D_full @ P_2
@@ -185,7 +187,10 @@ def main():
         evals_at_EP = np.linalg.eigvals(L_eff_at_EP)
         print(f"   At Q_EP_pred = 2/σ_0 = {Q_EP_pred:.4f}, J = {J_EP:.5f}:")
         print(f"     L_eff eigenvalues = {[fmt_c(z) for z in evals_at_EP]}")
-        print(f"     (EP would coalesce to -4γ₀ = {-4*gamma_0})")
+        if N % 2:
+            print(f"     (the two meet at -4γ₀ = {-4*gamma_0})")
+        else:
+            print(f"     (not at -4γ₀ = {-4*gamma_0}: this pair carries a diagonal)")
 
         print()
 

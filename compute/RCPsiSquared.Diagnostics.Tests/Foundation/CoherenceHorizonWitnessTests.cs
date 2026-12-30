@@ -228,13 +228,6 @@ public class CoherenceHorizonWitnessTests
                 Assert.True(Math.Abs(ratio / 10.0 - 1.0) <= lawWidth * delta1,
                     $"N={n}: {label} is {ratio:F4}, not the law's 10 within 50·δ₁ = {lawWidth * delta1}");
         }
-        // the static reading from a given Q* is the same computation as the instance's: identical, not close
-        foreach (int n in new[] { 2, 5, 8 })
-        {
-            var instance = w.SquareRootLaw(n);
-            var fromQ = CoherenceHorizonWitness.SquareRootLawAt(n, w.EpQ(n), CoherenceHorizonWitness.EpReadDelta);
-            Assert.True(instance == fromQ, $"N={n}: SquareRootLaw {instance} and SquareRootLawAt {fromQ} differ");
-        }
     }
 
     /// <summary>Past the SE-block fence the law's next order has grown (a ≈ −2.7 at N = 15), and the raw fine exponent
@@ -411,12 +404,12 @@ public class CoherenceHorizonWitnessTests
     [Fact]
     public void SqrtScalingRatio_IsConstant_AtN4_GenuineSecondOrderEp()
     {
-        // Near a 2nd-order EP, Im² ∝ (Q−Q*): the ratio Im²/(Q−Q*) is the same at two offsets.
+        // Beside a 2nd-order EP Im² ∝ (Q−Q*): the ratio Im²/(Q−Q*) is the same at two small offsets. An exponent
+        // of 1/3 in place of 1/2 would change it by a fifth between them.
         var w = new CoherenceHorizonWitness();
-        double r1 = w.SqrtScalingRatio(4, 0.03);
-        double r2 = w.SqrtScalingRatio(4, 0.06);
-        Assert.True(r1 > 0 && r2 > 0, $"ratios should be positive, got {r1}, {r2}");
-        Assert.True(System.Math.Abs(r1 - r2) / r1 < 0.30,
-            $"√-scaling ratio should be ~constant (2nd-order EP); got {r1:F3} vs {r2:F3}");
+        double r1 = w.SqrtScalingRatio(4, 0.001);
+        double r2 = w.SqrtScalingRatio(4, 0.002);
+        Assert.Equal(1.2, r1, 2);
+        Assert.InRange(r2 / r1, 0.99, 1.01);
     }
 }

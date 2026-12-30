@@ -55,8 +55,9 @@ public sealed class InterChannelSvd
         return new InterChannelSvd(block, hd1, hd2, singular, u0Full, v0Full);
     }
 
-    /// <summary>Relative gap below which a singular value counts as degenerate with σ_0 (the
-    /// tolerance of <see cref="F86.Item1Derivation.C2InterChannelProjector.DegeneracyTolerance"/>).</summary>
+    /// <summary>Relative gap in σ below which a singular value counts as degenerate with σ_0
+    /// (<see cref="F86.Item1Derivation.C2InterChannelProjector.DegeneracyTolerance"/> is the same number,
+    /// there in σ²).</summary>
     public const double DegeneracyTolerance = 1e-8;
 
     /// <summary>The top inter-channel pair (u_0, v_0). Where σ_0 is simple (odd N at c = 2) this is

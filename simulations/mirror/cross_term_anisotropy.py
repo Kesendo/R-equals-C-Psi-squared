@@ -140,15 +140,13 @@ def xx_only(J=1.0):
 def yy_only(J=1.0):
     return [(J, SY, SY)]
 
-def zz_only(J=1.0):
-    return [(J, SZ, SZ)]
-
 
 # ============================================================
 # MAIN
 # ============================================================
 GAMMA = 0.05
 N_VALUES = [3, 4]
+ROUNDING = 1e-14            # the largest deviation measured is 2.2e-16, on values near 0.1
 
 log("=" * 90)
 log("CROSS-TERM ANISOTROPY SCAN")
@@ -172,10 +170,9 @@ diagonal_models = [
     ("XXZ Delta=1.5", xxz_terms(delta=1.5)),
     ("XXZ Delta=2.0", xxz_terms(delta=2.0)),
     ("XY model (1,1,0)", xy_terms()),
-    ("Ising (0,0,1)", ising_terms()),
+    ("Ising, ZZ only (0,0,1)", ising_terms()),
     ("XX only (1,0,0)", xx_only()),
     ("YY only (0,1,0)", yy_only()),
-    ("ZZ only (0,0,1)", zz_only()),
 ]
 
 results = []
@@ -198,11 +195,11 @@ for N in N_VALUES:
             continue
         rel = compute_rel_ortho(L_H, L_D, N, GAMMA)
         dev = abs(rel - predicted)
-        match = "YES" if dev < 1e-8 else "NO"
+        match = "YES" if dev < ROUNDING else "NO"
         log(f"  {name:>25}  {rel:>14.10f}  {dev:>12.2e}  {match:>6}")
         results.append({"N": N, "model": name, "type": "diagonal",
                          "rel_ortho": float(rel), "predicted": float(predicted),
-                         "deviation": float(dev), "match": bool(dev < 1e-8)})
+                         "deviation": float(dev), "match": bool(dev < ROUNDING)})
 
 # ============================================================
 # PART 2: Words of two different letters
@@ -237,11 +234,11 @@ for N in N_VALUES:
             continue
         rel = compute_rel_ortho(L_H, L_D, N, GAMMA)
         dev = abs(rel - predicted)
-        match = "YES" if dev < 1e-8 else "NO"
+        match = "YES" if dev < ROUNDING else "NO"
         log(f"  {name:>25}  {rel:>14.10f}  {predicted:>14.10f}  {dev:>12.2e}  {match:>6}")
         results.append({"N": N, "model": name, "type": "two letters",
                          "rel_ortho": float(rel), "predicted": float(predicted),
-                         "deviation": float(dev), "match": bool(dev < 1e-8)})
+                         "deviation": float(dev), "match": bool(dev < ROUNDING)})
 
 # ============================================================
 # PART 3: XXZ Delta sweep (continuous)
@@ -269,10 +266,10 @@ for delta in deltas:
     L_H = build_LH(H)
     rel = compute_rel_ortho(L_H, L_D, N, GAMMA)
     dev = abs(rel - predicted)
-    match = "YES" if dev < 1e-8 else "NO"
+    match = "YES" if dev < ROUNDING else "NO"
     log(f"  {delta:>10.2f}  {rel:>14.10f}  {dev:>12.2e}  {match:>6}")
     delta_sweep.append({"delta": delta, "rel_ortho": float(rel),
-                         "deviation": float(dev), "match": bool(dev < 1e-8)})
+                         "deviation": float(dev), "match": bool(dev < ROUNDING)})
 
 # ============================================================
 # VERDICT
@@ -286,7 +283,7 @@ diag_all_match = all(r["match"] for r in results if r["type"] == "diagonal")
 two_letters_all_match = all(r["match"] for r in results if r["type"] == "two letters")
 sweep_all_match = all(r["match"] for r in delta_sweep)
 
-log(f"\n  Diagonal couplings (XX, YY, ZZ, any coefficients):")
+log(f"\n  Diagonal couplings (XX, YY, ZZ), the {len(diagonal_models)} sets of coefficients of PART 1:")
 log(f"    All match formula: {'YES' if diag_all_match else 'NO'}")
 
 log(f"\n  Words of two different letters (DM and XY; XZ and YZ), each against its own formula:")

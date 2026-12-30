@@ -10,8 +10,8 @@ This script verifies the closure derived in
 
 (1) H-block γ-independence at N=3 with a soft (Π²-odd) Hamiltonian XY+YX, across
     three γ patterns (uniform, scaled, random): ‖M‖² is bit-exact identical.
-(2) Dissipator-block per-Pauli-string vanishing: with H=0, ‖M‖² ≈ 0 at machine
-    precision for non-uniform γ at N=3, 4, 5.
+(2) Dissipator-block vanishing: with H=0, M = 0 at N=3, 4, 5, exactly for rates that
+    are multiples of 1/64, up to rounding (‖M‖² < 1e-20) for the three patterns.
 (3) Scaling against c_H · F(N, G): at N=3, 4, 5 with a fixed H = XX+YZ chain
     (main Hamiltonian class, c_H anchored at N=2), the residual matches
     c_H · (N−1) · 4^(N−2) for uniform and non-uniform γ alike.
@@ -19,8 +19,8 @@ This script verifies the closure derived in
     (soft XY+YX, main-class XX+YZ) and γ patterns, every γ pattern at fixed
     (N, H) gives the same ‖M‖².
 
-All assertions are bit-exact (absolute deviation = 0.0 between γ patterns,
-operator-level identity from M_D = 0 per Pauli string).
+Sections 1, 3 and 4 compare ‖M‖² with ==: M's entries are whole numbers up to rounding
+of the size 1e-16, which the sum of the squares does not show.
 """
 from __future__ import annotations
 
@@ -108,22 +108,24 @@ def section_1_h_block_gamma_independence() -> None:
         diff = abs(norm_sq - reference)
         print(f"  {label:8s} γ={['%.3f' % g for g in gamma]}: "
               f"‖M‖² = {norm_sq:.6f}  |Δ from uniform| = {diff:.3e}")
-        # Bit-exact equality (operator-level identity, not floating-point coincidence).
         assert diff == 0.0, f"γ-pattern '{label}' deviated by {diff:.3e}; expected exact 0"
 
 
 def section_2_dissipator_per_string_vanishing() -> None:
-    """M_D = 0 per Pauli string: at H=0 the F1 residual is machine-zero for any γ."""
-    print("\n(2) Dissipator-block per-Pauli-string vanishing: with H=0,")
-    print("    ‖M‖² ≈ 0 to machine precision for non-uniform γ at N=3, 4, 5.")
-    print("    (Asserts the operator-level identity M_D = 0, not just averaged-to-zero.)")
+    """M_D = 0 per Pauli string: at H=0 the F1 residual is zero for any γ."""
+    print("\n(2) Dissipator-block vanishing: with H=0, M = 0 at N=3, 4, 5.")
     for N in (3, 4, 5):
         H_zero = np.zeros((2 ** N, 2 ** N), dtype=complex)
+        dyadic = [k / 64 for k in (3, 11, 5, 1, 7)[:N]]             # no entry is rounded, so 0 means 0
+        exact = m_norm_squared(N, H_zero, dyadic)
+        shifted = palindrome_residual(lindbladian_z_dephasing(H_zero, dyadic), sum(dyadic) + 1 / 64, N)
+        off = float((np.abs(shifted) ** 2).sum())
+        print(f"  N={N} multiples of 1/64, γ={dyadic}: ‖M‖² = {exact}; with σ too large by 1/64 it is {off}")
+        assert exact == 0.0 and off == 4 ** N / 1024, f"N={N}: {exact}, {off}"
         for label, gamma in gamma_patterns(N):
             norm_sq = m_norm_squared(N, H_zero, gamma)
             print(f"  N={N} {label:8s} γ=[{gamma[0]:.3f}, ..., {gamma[-1]:.3f}]: ‖M‖² = {norm_sq:.3e}")
-            # Tolerance allows for 4^N · ε² floating-point accumulation; at N=5 (1024-dim) the
-            # observed values are ~10⁻³¹ (squared machine epsilon scale), comfortably below 1e-20.
+            # rounding: at most 7e-31, 7e-30 and 5e-29 at N = 3, 4, 5
             assert norm_sq < 1e-20, f"N={N} {label}: ‖M_D‖² = {norm_sq:.3e} exceeds machine-zero"
 
 
@@ -146,8 +148,7 @@ def section_3_c_h_factor_scaling() -> None:
             diff = abs(observed - predicted)
             print(f"  N={N} {label:8s}: predicted c_H · F = {predicted}, observed = {observed}, "
                   f"|Δ| = {diff:.3e}")
-            # Bit-exact: M_D = 0 means the entire F1 residual norm is c_H · F (the H-block
-            # closed form), with no γ-dependent correction in any direction.
+            # M_D = 0: the entire F1 residual norm is c_H · F, with no γ-dependent correction.
             assert diff == 0.0, f"N={N} {label}: ‖M‖² deviated from c_H · F by {diff:.3e}"
 
 

@@ -307,26 +307,52 @@ public class C2EffectiveSpectrumTests
     [InlineData(5, 1.0)]
     [InlineData(5, 1.5)]
     [InlineData(5, 2.0)]
+    [InlineData(5, 2.5)]
+    [InlineData(6, 0.5)]
+    [InlineData(6, 1.0)]
+    [InlineData(6, 1.5)]
+    [InlineData(6, 2.0)]
+    [InlineData(6, 2.5)]
+    [InlineData(7, 0.5)]
     [InlineData(7, 1.0)]
     [InlineData(7, 1.5)]
-    public void KDrivingPair_AtModerateQ_HasReNearMinus4GammaZero(int N, double Q)
+    [InlineData(7, 2.0)]
+    [InlineData(7, 2.5)]
+    [InlineData(8, 0.5)]
+    [InlineData(8, 1.0)]
+    [InlineData(8, 1.5)]
+    [InlineData(8, 2.0)]
+    [InlineData(8, 2.5)]
+    public void KDrivingPair_StaysNearTheTwoRates(int N, double Q)
     {
-        // F86 Statement 1: at Q ≈ Q_EP the K-driving pair both approach Re(λ) = −4γ₀.
-        // We don't pin Q to Q_EP exactly because g_eff is not yet a closed form; the test
-        // verifies that across a sample of Q values around the empirical Q_peak the K-driving
-        // pair's mean Re sits in the F86 ladder range [−6γ₀, −2γ₀] (between the D_eff
-        // diagonal entries for HD=1 and HD=3, which are the natural confining bounds for the
-        // eigenvalues that carry the probe content).
+        // The two modes with the largest probe overlap keep close to the rates of the probe's own two
+        // components, −2γ₀ and −6γ₀, whatever the coupling; they do not come together at −4γ₀.
         const double gamma0 = 0.05;
-        var block = new CoherenceBlock(N, n: 1, gammaZero: gamma0);
-        var spectrum = C2EffectiveSpectrum.Build(block);
+        var spectrum = C2EffectiveSpectrum.Build(new CoherenceBlock(N, n: 1, gammaZero: gamma0));
         var (lamPlus, lamMinus) = spectrum.KDrivingPair(Q, bond: 0);
-        double reMean = (lamPlus.Real + lamMinus.Real) / 2.0;
-        // Generous band: [−9γ₀, −γ₀] = [−0.45, −0.05] for γ₀ = 0.05. Both eigenvalues sit
-        // around the −4γ₀ ladder rung at the EP; the band leaves room for the c=2 4×4 mixing
-        // off-EP. This pins the structural F86 prediction without demanding the closed form
-        // for g_eff.
-        Assert.InRange(reMean, -9.0 * gamma0, -1.0 * gamma0);
+        Assert.InRange(lamPlus.Real / gamma0, -2.15, -2.0);
+        Assert.InRange(lamMinus.Real / gamma0, -6.0, -5.85);
+    }
+
+    [Theory]
+    [InlineData(5, 1.0)]
+    [InlineData(5, 1.5)]
+    [InlineData(5, 2.0)]
+    [InlineData(5, 2.5)]
+    [InlineData(7, 1.0)]
+    [InlineData(7, 1.5)]
+    [InlineData(7, 2.0)]
+    [InlineData(7, 2.5)]
+    public void TheOtherTwoLevels_AreTheOnesNearMinusFour(int N, double Q)
+    {
+        // At odd N the pair that stands near −4γ₀ is the one without the probe's weight.
+        const double gamma0 = 0.05;
+        var spectrum = C2EffectiveSpectrum.Build(new CoherenceBlock(N, n: 1, gammaZero: gamma0));
+        var (lamPlus, lamMinus) = spectrum.KDrivingPair(Q, bond: 0);
+        var others = spectrum.LEffAtQ(Q).Evd().EigenValues
+            .OrderBy(l => System.Math.Min((l - lamPlus).Magnitude, (l - lamMinus).Magnitude)).Skip(2).ToArray();
+        Assert.Equal(2, others.Length);
+        Assert.All(others, l => Assert.InRange(l.Real / gamma0, -4.05, -3.95));
     }
 
     [Theory]

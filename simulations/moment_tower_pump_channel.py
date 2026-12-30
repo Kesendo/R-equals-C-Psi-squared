@@ -72,7 +72,7 @@ Block ledger
                                         extrapolation cancels it)
   Block H  detailed balance + F84 tie : γ↓ = γ↑ per site ⟹ L(I) = 0 BIT-EXACT ⟹ every slope
                                         zero exactly (battery over H^j and random A); the pump
-                                        weight Δγ_l IS F84's net vacuum rate (cross-tied against
+                                        weight Δγ_l IS F84's net rate γ↓ − γ↑ (cross-tied against
                                         predict_amplitude_damping_violation)
   Block I  zero TOTAL moment          : the mirror of the site-sum caveat. A C₄ hopping ring with
                                         an alternating site-energy pattern has Σ_l Tr(Z_l H) = 0
@@ -276,7 +276,7 @@ def block_C_blindnesses():
     g_dn = [0.11, 0.27, 0.05]
     g_up = [0.02, 0.09, 0.13]
     H = site_op(N, 0, 'X') + site_op(N, 0, 'X') @ site_op(N, 1, 'Z') \
-        + 0.7 * site_op(N, 1, 'X') @ site_op(N, 2, 'X')
+        + 0.7 * site_op(N, 1, 'X') @ site_op(N, 2, 'X') + 0.4 * site_op(N, 0, 'Z') + 0.25 * site_op(N, 2, 'Z')
     L = build_L(H, N, g_deph, g_dn, g_up)
 
     # (1) dephasing-blind: change all dephasing rates, slope BIT-IDENTICAL
@@ -285,9 +285,11 @@ def block_C_blindnesses():
     #     the PROGRAMMED H^j; only the pump enters the slope)
     H2 = H + 2.3 * site_op(N, 0, 'Y') @ site_op(N, 1, 'Y') + 0.9 * site_op(N, 2, 'Z')
     L_evo = build_L(H2, N, g_deph, g_dn, g_up)
+    assert np.abs(L_deph - L).max() > 1 and np.abs(L_evo - L).max() > 1, "the changes change nothing"
     for j in (1, 2, 3):
         A = np.linalg.matrix_power(H, j)
         s0 = slope_dense(A, L, d)
+        assert abs(s0) > 1e-3, f"j={j}: the slope is {s0}, nothing to leave unmoved"
         assert slope_dense(A, L_deph, d) == s0, f"j={j}: dephasing-rate change moved the slope"
         assert slope_dense(A, L_evo, d) == s0, f"j={j}: evolution-H change moved the slope"
     print("  dephasing rates changed         → slope BIT-IDENTICAL (j = 1, 2, 3)")
@@ -373,7 +375,7 @@ def block_D_girth_certificate():
         assert abs(s) <= 1e-12, f"IIXY+ZXZY: slope fired at j={j} ({abs(s):.2e})"
     print("  (iii) HONEST negative IIXY+ZXZY (N=5): t_j = 0 EXACTLY and slope silent for "
           "j = 1..5,")
-    print("        yet the pair is HARD at m* = 11 = 2ℓ+5, p₁₁ = 86507520·γ⁵ (deg-5).")
+    print("        yet the pair is HARD at m* = 11 = 2ℓ+5, p₁₁ = 86507520·γ⁵ (deg-5; f87_girth_dichotomy Block 3).")
     print("        The deg-1 tower's silence is NOT a softness certificate; the certificate "
           "is one-sided.")
     print("BLOCK D PASS")
@@ -512,6 +514,8 @@ def block_G_finite_time():
     f0 = np.vdot(a_vec, vecI).real
     s_true = slope_dense(A, L, d).real
     c_true = curvature_dense(A, L, d).real
+    v = L @ (L @ (L @ vecI))
+    third, fourth = np.vdot(a_vec, v).real / 6, np.vdot(a_vec, L @ v).real / 24
 
     fd = {}
     for t in (0.005, 0.01, 0.02, 0.04):
@@ -519,9 +523,10 @@ def block_G_finite_time():
         fd[t] = (f_t - f0) / t
         corr = fd[t] - s_true
         pred_corr = (t / 2.0) * c_true
-        # the curvature is the first correction: the remainder after subtracting it is O(t²)
-        assert abs(corr - pred_corr) < 0.05 * t * t * max(1.0, abs(c_true)), \
-            f"t={t}: remainder after the curvature correction not O(t²)"
+        # the curvature is the first correction: the remainder after it is the t² term of the series,
+        # up to less than the t³ term
+        assert abs(corr - pred_corr - third * t ** 2) < abs(fourth) * t ** 3, \
+            f"t={t}: the remainder after the curvature correction is not the next term of the series"
         print(f"  t = {t:5.3f}: FD slope = {fd[t]:+.6f}   FD − law = {corr:+.3e}   "
               f"(t/2)·curv = {pred_corr:+.3e}   ratio = {corr / pred_corr:.4f}")
     assert abs(fd[0.005] - s_true) < abs(fd[0.04] - s_true), "window error does not shrink with t"
@@ -540,7 +545,7 @@ def block_G_finite_time():
 # ======================================================================
 def block_H_detailed_balance_f84():
     print("-" * 92)
-    print("BLOCK H  detailed-balance closure + F84 tie  [Δγ = 0 ⟹ slope ≡ 0; Δγ_l IS F84's rate]")
+    print("BLOCK H  detailed-balance closure + F84 tie  [Δγ = 0 ⟹ slope ≡ 0; Δγ_l IS F84's net rate]")
     print("-" * 92)
     N, d = 3, 8
     rng = np.random.default_rng(23)
@@ -566,9 +571,9 @@ def block_H_detailed_balance_f84():
     assert s < 1e-15, f"generic balanced rates: slope {s:.2e}"
     print(f"  generic balanced rates (0.3, 0.1, 0.2): slope = {s:.1e} (√γ·√γ float fuzz only)")
 
-    # the F84 tie: the pump weight Δγ_l IS F84's net vacuum rate (the same quantity drives the
-    # F81 violation √(Σ_l Δγ_l²)·2^(N−1); see docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md):
-    # detailed balance closes BOTH readings simultaneously, vacuum-only opens both.
+    # the F84 tie: the pump weight Δγ_l = γ↓ − γ↑ IS the rate that drives the F81 violation
+    # √(Σ_l Δγ_l²)·2^(N−1) (docs/proofs/PROOF_F84_AMPLITUDE_DAMPING.md): equal rates close BOTH
+    # readings, unequal ones open both.
     import warnings
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

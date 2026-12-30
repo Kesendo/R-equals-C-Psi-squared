@@ -21,7 +21,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// </list>
 ///
 /// <para>This is not a new identity — F80 is already Tier1Derived in
-/// <c>docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md</c> and verified bit-exact at N=3..7.
+/// <c>docs/proofs/PROOF_F80_BLOCH_SIGNWALK.md</c> and verified on the built M at N=3..7.
 /// What this claim makes typed is the <b>inheritance</b>: the "2i" lives in the
 /// Pi2-Foundation, both pieces (2 and i) are typed Schicht-1-facts on their own
 /// axes. F80 inherits them rather than introducing a new constant.</para>
@@ -98,7 +98,7 @@ public sealed class F80FactorPi2Inheritance : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("F80 closed form",
-                summary: "Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all stand on one side of ρ; Tier1Derived in PROOF_F80_BLOCH_SIGNWALK; bit-exact verified N=3..7");
+                summary: "Spec(M) = ±2i · Spec(H_non-truly) for non-truly words that all stand on one side of ρ; Tier1Derived in PROOF_F80_BLOCH_SIGNWALK; verified on the built M at N=3..7");
             yield return InspectableNode.RealScalar("TwoFactor (= a_0 = d)", TwoFactor);
             yield return new InspectableNode("IFactor (= i^1)",
                 summary: $"({IFactor.Real}, {IFactor.Imaginary}) — the 90° rotation");

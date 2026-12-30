@@ -12,10 +12,10 @@ public class F89F87TrulyInheritanceTests
 {
     private static ChainSystem MakeChain(int N) => new(N, J: 1.0, GammaZero: 0.05);
 
-    // F87 trichotomy is N-invariant for Pauli-pair bond Hamiltonians (the per-bond
-    // Π² eigenvalue is bit-pattern arithmetic, not L-spectral); we sample N=3..5 to
-    // keep the full-L Evd cheap (each test builds a 4^N × 4^N complex Liouvillian).
+    // Truly is a matter of each bond (M is a sum over the bonds, and an even number of Y's and of Z's leaves
+    // nothing in it), so it holds at every N; soft against hard is not (XX+XY is soft at N = 2, hard from N = 3 on).
     [Theory]
+    [InlineData(2)]
     [InlineData(3)]
     [InlineData(4)]
     [InlineData(5)]
@@ -23,14 +23,6 @@ public class F89F87TrulyInheritanceTests
     {
         Assert.Equal(TrichotomyClass.Truly,
             F89F87TrulyInheritance.ClassifyF89Hamiltonian(MakeChain(N)));
-    }
-
-    [Theory]
-    [InlineData(3)]
-    [InlineData(5)]
-    public void IsF89HamiltonianTruly_AtAnyN_True(int N)
-    {
-        Assert.True(F89F87TrulyInheritance.IsF89HamiltonianTruly(MakeChain(N)));
     }
 
     // The lock is the Absorption Theorem at one differing site, not the class: the soft XY+YX keeps as

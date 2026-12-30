@@ -102,7 +102,7 @@ public static class Pi2Projection
     /// under X-dephasing). Y-dephasing collapses onto the Z-axis (same bit_b parity).</para>
     ///
     /// <para>For 2-body bilinears the 4 cells are: (+, +) the 3 truly cases (XX, YY, ZZ),
-    /// (−, +) the 2 non-truly Π²-even cases (YZ, ZY), (+, −) the bond-flip pair (XY, YX),
+    /// (+, −) the 2 non-truly Π²-even cases (YZ, ZY), (−, +) the bond-flip pair (XY, YX),
     /// (−, −) the bond-flip pair (XZ, ZX). The two-axis cut distinguishes truly from non-truly
     /// Π²-even, which the Z-axis alone cannot.</para>
     /// </summary>

@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from matplotlib.colors import to_rgba
 
-import simulations.route_b_a2_n6_atlas as atlas
-from simulations.route_b_a2_n6_atlas import (GOLD, MAGENTA, _legend, render_atlas,
-                                              validate_manifest)
+import simulations.spectral.route_b_a2_n6_atlas as atlas
+from simulations.spectral.route_b_a2_n6_atlas import (GOLD, MAGENTA, _legend, render_atlas,
+                                                       validate_manifest)
 
 
 ROOT = Path(__file__).parents[2]

@@ -103,8 +103,10 @@ Block ledger
                                               512 reverse [H, .] at N = 4..10 and 128 of them the
                                               dephasing as well, 32 on each shift of [a,a,b,b]
                                               (PROOF_CEILING_GOLDEN_ROUTER §5 proves there are no
-                                              others); all 512 against the framework at N = 5 for
-                                              c = 1, 2, -0.7, the router of §1 among the 128
+                                              others); on one window all 32^3 products read on the
+                                              framework's [H, .], the same 512 reverse it; all 512
+                                              against the framework at N = 5 for c = 1, 2, -0.7, the
+                                              router of §1 among the 128
 
 Provenance: 2026-06-11 night, the connection hunt's discard-gift. The zero-question scout asked
 whether the weighted family is soft at all away from (1,1,1); the soft-set mapper pinned the line
@@ -127,7 +129,6 @@ from pathlib import Path
 import numpy as np
 import sympy as sp
 from scipy.sparse import csr_matrix
-from scipy.spatial import cKDTree
 
 if sys.platform == "win32":
     try:
@@ -141,6 +142,7 @@ import ceiling_golden_router as anchor  # noqa: E402
 from ceiling_golden_router import (  # noqa: E402
     A_VEC, B_VEC, P_BASIS, P_INV, apply_W_comp, i_times, neg, ring_add, ring_mat,
     ring_max_abs, rot90, xy_swap_conjugate)
+from framework.diagnostics.f77_trichotomy import spectrum_pairing_error  # noqa: E402
 from framework.lindblad import lindbladian_pauli_dephasing  # noqa: E402
 from framework.pauli import _build_kbody_chain, site_op  # noqa: E402
 from f87_windowed_monomial_converse import first_nonvanishing_odd  # noqa: E402
@@ -460,14 +462,9 @@ def weighted_H(N, t1, t2, t3):
 
 
 def pairing_err(N, t1, t2, t3, gam=0.05):
-    """Nearest-neighbour mirror error of spec(L) about -sigma (one max-min direction suffices:
-    the mirror map is an isometric involution)."""
+    """Mirror error of spec(L) about -sigma, each eigenvalue used once (the framework's bottleneck distance)."""
     L = lindbladian_pauli_dephasing(weighted_H(N, t1, t2, t3), [gam] * N, dephase_letter='Z')
-    ev = np.linalg.eigvals(L)
-    mv = -ev - 2 * (N * gam)
-    d, _ = cKDTree(np.column_stack([ev.real, ev.imag])).query(
-        np.column_stack([mv.real, mv.imag]), k=1)
-    return float(np.max(d))
+    return spectrum_pairing_error(np.linalg.eigvals(L), N * gam)
 
 
 def build_weighted_integer_generators(N, t1, t2, t3):
@@ -939,6 +936,20 @@ def site_map(m, r):
     return vh[-1].conj().reshape(4, 4)
 
 
+def every_window_residual(q, A, v):
+    """|W A v + A W v| / |A W v| for W = q[i] (x) q[j] (x) q[k] on three sites, for every i, j, k; v is ordered site by
+    site, ket and bra of each site together."""
+    perm = [0, 3, 1, 4, 2, 5]
+    A = A.reshape([2] * 12).transpose(perm + [6 + p for p in perm]).reshape(64, 64)
+
+    def every_W(u):
+        return np.einsum('iab,jcd,kef,bdf->ijkace', q, q, q, u.reshape(4, 4, 4), optimize=True).reshape(-1, 64)
+
+    AWv = every_W(v) @ A.T
+    size = np.linalg.norm(AWv, axis=1)
+    return (np.linalg.norm(every_W(A @ v) + AWv, axis=1) / size).reshape([len(q)] * 3)
+
+
 def block9_all_routers():
     print("-" * 92)
     print("BLOCK 9  all routers: five signs per site  [EXACT count; every one against the framework at N = 5]")
@@ -955,6 +966,16 @@ def block9_all_routers():
     print("  N = 4..10: 512 products reverse [H, .], 128 of them the dephasing as well, 32 on each of the four shifts "
           "of [a, a, b, b];")
     print("  the maps repeat after four sites, and those of the 128 not sooner (read from N = 7 on)")
+    # one window, the sign rule against the commutator itself: all 32^3 products, the ones it leaves out as well
+    rng = np.random.default_rng(9)
+    for c in (1.0, 2.0, 3.0, -1.0, 0.5, -0.7):
+        A = lindbladian_pauli_dephasing(_build_kbody_chain(3, family_words_kbody(c)), [0.0] * 3, dephase_letter='Z')
+        q = np.array([site_map(m, metallic_r(c)) for m in SITE_SIGNS])
+        reads = every_window_residual(q, A, rng.standard_normal(64) + 1j * rng.standard_normal(64))
+        turning = {tuple(SITE_SIGNS[i] for i in k) for k in zip(*np.nonzero(reads < 1e-10))}
+        rest = reads[reads >= 1e-10].min()
+        assert turning == set(all_routers(3)) and len(turning) == 512 and rest > 0.05, f"c={c}: {len(turning)}, {rest}"
+        print(f"  c = {c:>4}, N = 3: of the 32^3 products the 512 of the sign rule reverse [H, .]; the next one reads {rest:.2f}")
     gammas = [0.3, 0.7, 1.1, 0.2, 0.5]
     routers = all_routers(5)
     for c, label in ((1.0, "golden"), (2.0, "silver"), (-0.7, "c = -0.7")):

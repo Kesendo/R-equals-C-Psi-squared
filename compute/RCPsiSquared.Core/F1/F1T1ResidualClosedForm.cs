@@ -4,7 +4,7 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.F1;
 
 /// <summary>F1 palindrome-residual closed form for the T1 amplitude-damping block
-/// (Tier 1 derived; bit-exact at N = 2..5).
+/// (Tier 1 derived; equal to the built generator at N = 2..5).
 ///
 /// <code>
 ///     ‖M(T1)‖²_F  =  4^(N−1) · [ 3·Σ_l γ²_T1_l  +  4·(Σ_l γ_T1_l)² ]
@@ -24,8 +24,8 @@ namespace RCPsiSquared.Core.F1;
 /// </list></para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F1_T1_RESIDUAL_CLOSED_FORM.md</c> (Steps 1-5).
-/// Verification: <c>simulations/mirror/f1_t1_residual_verify.py</c> (six sections,
-/// match to machine precision N = 2..5 across uniform and non-uniform γ_T1).</para>
+/// Verification: <c>simulations/mirror/f1_t1_residual_verify.py</c>, N = 2..5, uniform and
+/// non-uniform γ_T1 whose square roots are exact, compared with <c>==</c>.</para>
 /// </summary>
 public sealed class F1T1ResidualClosedForm : Claim
 {
@@ -95,7 +95,7 @@ public sealed class F1T1ResidualClosedForm : Claim
             yield return new InspectableNode("orthogonality",
                 summary: "T1 block Frobenius-orthogonal to H and Z blocks; cross-terms vanish identically");
             yield return new InspectableNode("verification",
-                summary: "bit-exact at N = 2..5, uniform and non-uniform γ_T1 (simulations/mirror/f1_t1_residual_verify.py)");
+                summary: "equal to the built generator at N = 2..5, uniform and non-uniform γ_T1 (simulations/mirror/f1_t1_residual_verify.py)");
         }
     }
 }

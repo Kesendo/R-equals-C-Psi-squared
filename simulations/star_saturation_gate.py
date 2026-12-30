@@ -15,10 +15,12 @@ which is universal.
 The realising modes are |beta_k><ferro| coherences, with
 lambda = -2*gamma*k + i*Delta_max: the fully polarised extreme is a Z-product
 state, so uniform dephasing acts on that block as the SCALAR -2*gamma*k.
-Three hypotheses are load-bearing and each has a fence below:
-  - drop the fully polarised extreme (XY, transverse-field Ising): saturation fails
-  - drop uniform gamma (site-dependent gamma_l): saturation fails, bound survives
-  - drop Hermitian jump operators: the BOUND itself can fail (H = 0, c = I + iY)
+Where it ends, each with a fence below:
+  - without a fully polarised extreme saturation can fail (XY, transverse-field Ising)
+  - with unequal gamma_l the star stays below J*N/2, the bound survives
+  - without Hermitian jump operators the BOUND itself can fail (H = 0, c = I + iY)
+Not every H needs the first two: K_4 reaches its spread at gamma = (a, a, b, b), and
+Z_0 - Z_1 has no polarised extreme and reaches its spread at unequal gamma.
 
 For any H the equality case of the bound decides: H reaches its spread at uniform gamma > 0
 exactly when a combination of products |lowest><highest| has all its entries at one Hamming
@@ -456,7 +458,7 @@ def main() -> int:
         c_N = spread(heisenberg(N, ring(N))) / N
         check(f"ring c_{N} = {nm}", abs(c_N - cf) < 1e-10, f"{c_N:.12f} vs {cf:.12f}")
 
-    print("\n7b. The ring coefficient approaches ln 2 in two branches")
+    print("\n7b. The ring coefficient c_N in two branches, and ln 2 between the limits they name")
     cs = {N: spread(heisenberg(N, ring(N))) / N for N in range(3, 13)}
     ln2 = float(np.log(2))
     evens = [cs[N] for N in (4, 6, 8, 10, 12)]
@@ -467,6 +469,12 @@ def main() -> int:
     check("odd-N branch lies BELOW ln 2 and increases",
           all(c < ln2 for c in odds) and all(a < b for a, b in zip(odds, odds[1:])),
           f"{[f'{c:.6f}' for c in odds]}")
+    # the limit L that two neighbours of one branch name if c_N = L + a/N^2
+    named = {N: (N ** 2 * cs[N] - (N - 2) ** 2 * cs[N - 2]) / (4 * N - 4) for N in range(6, 13)}
+    low, high = [named[N] for N in (6, 8, 10, 12)], [named[N] for N in (7, 9, 11)]
+    check("two neighbours, read as L + a/N^2, name an L that rises to ln 2 (even) and falls to it (odd, from 5 and 7 on)",
+          low == sorted(low) and high == sorted(high, reverse=True) and low[-1] < ln2 < high[-1] < low[-1] + 3e-4,
+          f"{[f'{L:.6f}' for L in low]} < ln2={ln2:.6f} < {[f'{L:.6f}' for L in high]}")
 
     print("\n7c. Disconnected components: the spread ADDS")
     N = 8

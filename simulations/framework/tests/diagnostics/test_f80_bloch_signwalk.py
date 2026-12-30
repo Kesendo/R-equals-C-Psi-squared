@@ -78,8 +78,8 @@ def test_F80_bloch_signwalk_chain_pi2_odd():
 
 
 def test_F80_predict_M_spectrum_pi2_odd_method():
-    """ChainSystem.predict_M_spectrum_pi2_odd reproduces actual M's spectrum
-    bit-exact for chain Π²-odd 2-body bilinears.
+    """ChainSystem.predict_M_spectrum_pi2_odd reproduces actual M's spectrum,
+    to six decimals and with every multiplicity, for chain Π²-odd 2-body bilinears.
 
     Verifies the F80 structural identity Spec(M) = ±2i · Spec(H_non-truly)
     with multiplicity ×2^N: prediction (computed from H eigenvalues only)

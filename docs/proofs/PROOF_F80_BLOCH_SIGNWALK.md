@@ -40,7 +40,7 @@ The proof says structural. A Jordan-Wigner transformation reduces the bond-summe
 The proof has seven steps. Steps 1-4 carry the JW reduction, the dispersion and
 the four letter pairs. Step 5 computes, site by site, what Π does to the commutator
 with H. Steps 6-7 assemble the sign-walk formula. The resulting cluster locations
-are verified to machine precision through N=7.
+are verified through N=7.
 
 The theorem's cluster-value formula is the open-chain two-body result for the
 four stated Π²-odd bilinears. The structural identity under it reaches much
@@ -144,7 +144,7 @@ Since M = −2i·(H⊗I) or +2i·(I⊗Hᵀ) is normal (H Hermitian), its singula
 | 6 | 3 | {1.802, 1.247, 0.445} | {6.988, 5.208, 2.000, 0.220} | 1024 | ✓ |
 | 7 | 3 | {1.848, 1.414, 0.765} | {8.0547, 4.9932, 2.3978, 0.6636} | 4096 | ✓ |
 
-All entries: predicted and observed agree to machine precision (predicted-vs-actual residual 10⁻¹⁴). N=7 is verified for (X,Y), by both full 16384×16384 SVD and independent partial-eigsh check; at N=3 to 6 all four Π²-odd pairs (X,Y), (X,Z), (Y,X), (Z,X) are swept.
+At N=3 to 6 predicted and observed agree within 31 ulp of the largest value, for all four Π²-odd pairs (X,Y), (X,Z), (Y,X), (Z,X). N=7 is verified for (X,Y): all four clusters to four decimals by the full 16384×16384 SVD, the two largest to 10⁻¹⁴ by an independent partial-eigsh check.
 
 **k-body: the structural identity.** `Spec(M) = ±2i · Spec(H_non-truly)` holds for a k-body Π²-odd word slid along the chain, or a sum of such words that share the sign s, by the same per-bond lemma, the flip "a Π²-odd bond carries exactly one X" read as its general form, the per-site factor (−1)^{n_Y+n_Z} = −1, with sign s = (−1)^{n_Y+1}. It was checked for:
   - k=3: (X,X,Y), (Y,Y,Y), (X,X,Z), (Z,Z,Z), (X,Y,X) at N=4, 5, 6
@@ -224,7 +224,7 @@ For any two different letters P and Q there is a turn that takes X to P and Y to
 
 After Step 4, we have established that all 4 Π²-odd Pauli pairs give the same JW-derived single-particle Bloch dispersion. The remaining task, historically expected to be technical, is to derive the explicit form of M's spectrum in terms of this dispersion.
 
-**Empirical structural identity (verified to machine precision at N=3, 4, 5, 6, 7):**
+**Empirical structural identity (verified at N=3, 4, 5, 6, 7):**
 
     Spec(M) = {±2i · E : E ∈ Spec_{many-body}(H)}    (multi-set equality)
 
@@ -358,7 +358,7 @@ The originally-imagined route to Step 5 was an explicit T_Π factorization in th
 
     Spec(M) = ±2i · Spec_{nontrivial}(H_{state-level})
 
-and the eventual proof (Step 5 above) is a per-site Pauli computation deriving Π·[H,·]·Π⁻¹ = ±{H,·} directly, with no Bogoliubov construction and no projection at all; numerical verification at N=3 to 6 for all 4 Pauli pairs, and at N=7 for (X,Y), is at machine precision.
+and the eventual proof (Step 5 above) is a per-site Pauli computation deriving Π·[H,·]·Π⁻¹ = ±{H,·} directly, with no Bogoliubov construction and no projection at all; numerical verification was done at N=3 to 6 for all 4 Pauli pairs, and at N=7 for (X,Y).
 
 What enabled the discovery: comparing M's eigenvalues directly to H's many-body eigenvalues, instead of decomposing M into Bogoliubov modes and trying to factor T_Π through that basis. The brute-force data sweep at higher N made the relationship visible; the numerical signature was so clean because the structure was simpler than it looked.
 
@@ -388,10 +388,10 @@ What enabled the discovery: comparing M's eigenvalues directly to H's many-body 
 
 | Test | Path | N range | Result |
 |------|------|---------|--------|
-| Bit-exact cluster prediction | `pi2_odd_universality_data_sweep.py` | 3-6 | All match |
-| Bit-exact cluster prediction (N=7 full SVD) | `n7_bloch_signwalk_verification.txt` | 7 | All 4 clusters at predicted values, mult 4096 each |
+| Singular values against the closed form, chain, star and ring | `pi2_odd_universality_data_sweep.py` | 3-6 | All 72 lists equal, within 31 ulp of the largest value |
+| Cluster prediction, chain (full SVD) | `n7_bloch_signwalk_verification.txt` | 7 | All 4 clusters at the predicted values to four decimals, mult 4096 each |
 | Independent eigsh check (N=7) | `n7_eigsh_check.txt` | 7 | Top eigenvalues of M·M† match SV² predictions |
-| Universality across (X,Y)/(X,Z)/(Y,X)/(Z,X) | sweep | 3-6 | 100% (all 4 give bit-identical clusters) |
+| Universality across (X,Y)/(X,Z)/(Y,X)/(Z,X) | sweep | 3-6 | All 4 have the same closed form |
 | Pytest lock | `test_F80_bloch_signwalk_chain_pi2_odd` | 4, 5 | Passes |
 
 ---

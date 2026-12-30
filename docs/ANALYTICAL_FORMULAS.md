@@ -2037,9 +2037,8 @@ included): 384 / 1536 / 6144 for Heisenberg J=1 at N = 3, 4, 5.
 soft XY+YX, and any sum of such bond terms), any graph topology, any
 non-uniform γ pattern on Z-dephasing, all N ≥ 2.
 **Breaks for:** shadow-crossing couplings, where the bond-sum rule fails; [F49e](#f49e-per-letter-rates-light-along-x-y-and-z-tier-1-proven) supplies their bond term (4γ_j² for X_iZ_j).
-**Verified:** N = 3, 4, 5 across all four canonical H classes
-([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py),
-Phase 1 commit `1c6701c` + Phase 2 assertions).
+**Verified:** in whole numbers against the built generator at N = 3, 4, 5, chain and ring, for all four canonical H classes
+([`simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py`](../simulations/mirror/f49_nonuniform_gamma_crossterm_verify.py)).
 **Replaces:** the F1-OpenQuestion-era conjecture that the cross-term gains
 a Σγ_l² factor (closed by this extension; the structure is per-bond
 spectator + per-bond asymmetry, not a single Σγ_l² term).
@@ -3208,7 +3207,7 @@ cluster multiplicities; this equality is not an all-N law.
 | 6 | 3 | 6.988, 5.208, 2.000, 0.220 | 1024 |
 | 7 | 3 | 8.0547, 4.9932, 2.3978, 0.6636 | 4096 |
 
-All matches to machine precision (10⁻¹⁴) at every N.
+Checked on the built M: at N = 3 to 6 within 31 ulp of the largest value; at N = 7 for (X,Y), the two largest to 10⁻¹⁴ and all four to four decimals.
 
 **Direct structural identity (discovered 2026-04-29):** The chain Π²-odd 2-body M's spectrum is **directly related to the many-body Hamiltonian H's spectrum**:
 

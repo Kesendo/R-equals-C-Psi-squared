@@ -116,7 +116,7 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
     public override string Summary =>
         "Pythagorean split of the F1 T1-residual along Π-conjugation; anti side = F82/F84 " +
         "amplitude-damping content (local-only, coeffs (1, 0)); sym side carries the cooperative " +
-        "cross-site piece (coeffs (2, 4)); the two sum bit-exact to F1T1ResidualClosedForm";
+        "cross-site piece (coeffs (2, 4)); the two sum to F1T1ResidualClosedForm";
 
     protected override IEnumerable<IInspectable> ExtraChildren
     {
@@ -147,8 +147,8 @@ public sealed class F1T1ResidualPi2Decomposition : Claim
             double exampleSym = PredictSymmetricUniform(exampleN, exampleGamma);
             double exampleTotal = F1T1ResidualClosedForm.PredictUniform(exampleN, exampleGamma);
             yield return new InspectableNode("verification",
-                summary: $"section 6 of simulations/mirror/f1_t1_residual_verify.py: N={exampleN} uniform γ_T1={exampleGamma} → " +
-                         $"‖M‖²={exampleTotal:F2}, ‖M_anti‖²={exampleAnti:F2}, ‖M_sym‖²={exampleSym:F2} (machine precision)");
+                summary: $"section 7 of simulations/mirror/f1_t1_residual_verify.py splits the built M; N={exampleN} uniform γ_T1={exampleGamma} → " +
+                         $"‖M‖²={exampleTotal:F2}, ‖M_anti‖²={exampleAnti:F2}, ‖M_sym‖²={exampleSym:F2}");
         }
     }
 }

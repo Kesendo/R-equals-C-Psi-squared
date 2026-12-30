@@ -71,8 +71,8 @@ public class GoldenRouterClaimRegistrationTests
     {
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var child = registry.Get<GoldenRouterClaim>().Tier;
-        Assert.True(TierStrength.IsAtLeastAsStrong(Tier.Tier1Derived, child),
-            "F1PalindromeIdentity (Tier1Derived) must be at least as strong as the router claim");
+        Assert.True(TierStrength.IsAtLeastAsStrong(registry.Get<F1PalindromeIdentity>().Tier, child),
+            "F1PalindromeIdentity must be at least as strong as the router claim");
         Assert.True(TierStrength.IsAtLeastAsStrong(
             registry.Get<WindowedConverseThresholdClaim>().Tier, child),
             "WindowedConverseThresholdClaim must be at least as strong as the router claim");
@@ -106,18 +106,16 @@ public class GoldenRouterClaimRegistrationTests
     }
 
     [Fact]
-    public void GoldenRouterClaim_MetallicMean_LiveMatchesClosedForm_AtGoldenAndSilver()
+    public void GoldenRouterClaim_MetallicMean_LiveMatchesClosedForm_AtFourWeights()
     {
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var claim = registry.Get<GoldenRouterClaim>();
 
-        // The genuine check: the live router-derived frame ratio (root of ‖{W,S}‖_F = 0) equals the
-        // closed-form metallic mean r(c) = (c+√(c²+4))/2. Golden c=1 → φ, silver c=2 → 1+√2.
-        var golden = claim.MetallicReadings.Single(r => r.C == 1.0);
-        Assert.True(golden.Matches, $"golden c=1: live r={golden.LiveRatio} vs closed φ={golden.ClosedForm}");
-
-        var silver = claim.MetallicReadings.Single(r => r.C == 2.0);
-        Assert.True(silver.Matches, $"silver c=2: live r={silver.LiveRatio} vs closed 1+√2={silver.ClosedForm}");
+        // The live router-derived frame ratio (root of ‖{W,S}‖_F = 0) equals the closed-form metallic mean
+        // r(c) = (c+√(c²+4))/2: 1 at c=0, φ at c=1, 1+√2 at c=2, (3+√13)/2 at c=3.
+        Assert.Equal(new[] { 0.0, 1.0, 2.0, 3.0 }, claim.MetallicReadings.Select(r => r.C));
+        Assert.All(claim.MetallicReadings,
+            r => Assert.True(r.Matches, $"c={r.C}: live r={r.LiveRatio}, closed form {r.ClosedForm}"));
     }
 
     [Fact]
@@ -217,7 +215,8 @@ public class GoldenRouterClaimRegistrationTests
         var registry = KnowledgeRegistryFactory.BuildDefault();
         var claim = registry.Get<GoldenRouterClaim>();
 
-        // PROOF §5: five signs per site; 512 products reverse [H, ·], 128 of them the dephasing, at every length.
+        // PROOF §5: five signs per site; 512 products reverse [H, ·], 128 of them the dephasing, at every length. Counted
+        // with the sign rule; metallic_router_family.py holds the rule against built commutators.
         Assert.Equal(Enumerable.Repeat((512, 128), 5), claim.RouterCounts);
         Assert.Equal(new[] { ("aabbaabb", 32), ("abbaabba", 32), ("baabbaab", 32), ("bbaabbaa", 32) }, claim.RouterRhythms);
 
@@ -236,7 +235,7 @@ public class GoldenRouterClaimRegistrationTests
         var claim = registry.Get<GoldenRouterClaim>();
         Assert.True(claim.SelfCheckPasses,
             "the full live self-check (window-summed golden + sibling routing certified, per-term declines, " +
-            "metallic mean live = closed form at golden + silver, residual vanishes at the mean) must pass");
+            "metallic mean live = closed form at c = 0, 1, 2, 3, residual vanishes at the mean) must pass");
         Assert.Equal(claim.Battery.Count, claim.PassCount);
     }
 }

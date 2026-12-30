@@ -665,7 +665,8 @@ public sealed class GoldenRouterClaim : Claim
     /// <summary>The routers counted by their signs (PROOF §5): a site map is five signs, one for whether left and right
     /// change sides and one for each of â, b̂ from the left and from the right. The chains of n maps that send the four
     /// words âZâ, b̂Zb̂ (left, right) of every window to the words of −[h_w, ·]; with <paramref name="light"/> also
-    /// Z·ρ·Z to minus itself on every site.</summary>
+    /// Z·ρ·Z to minus itself on every site. This counts with the sign rule; the rule itself is held against built
+    /// commutators, all 32³ products of one window, in simulations/metallic_router_family.py.</summary>
     private static List<int[]> SignProducts(int n, bool light)
     {
         var maps = Enumerable.Range(0, 32).ToArray();
@@ -894,20 +895,13 @@ public sealed class GoldenRouterClaim : Claim
             Expected: KBodyPalindromeRouting.GoldenMirrorDescription,
             Actual: SiblingRoutes ?? "null"));
 
-        // The genuine metallic check: live router root = closed-form mean at the golden + silver stations.
-        var golden = MetallicReadings.Single(r => r.C == 1.0);
-        cases.Add(new BatteryCase(
-            Name: "golden mean live = closed form (c=1 → φ)",
-            Detail: $"|live {golden.LiveRatio.ToString("0.######", Inv)} − closed {golden.ClosedForm.ToString("0.######", Inv)}| < {MatchTolerance:0.0e+00}",
-            Expected: "MATCH",
-            Actual: golden.Matches ? "MATCH" : "MISMATCH"));
-
-        var silver = MetallicReadings.Single(r => r.C == 2.0);
-        cases.Add(new BatteryCase(
-            Name: "silver mean live = closed form (c=2 → 1+√2)",
-            Detail: $"|live {silver.LiveRatio.ToString("0.######", Inv)} − closed {silver.ClosedForm.ToString("0.######", Inv)}| < {MatchTolerance:0.0e+00}",
-            Expected: "MATCH",
-            Actual: silver.Matches ? "MATCH" : "MISMATCH"));
+        // The root of the live residual against the closed form, at c = 0, 1, 2, 3.
+        foreach (var r in MetallicReadings)
+            cases.Add(new BatteryCase(
+                Name: $"c={r.C.ToString(Inv)}: the live frame ratio is the metallic mean",
+                Detail: $"|live {r.LiveRatio.ToString("0.######", Inv)} − closed {r.ClosedForm.ToString("0.######", Inv)}| < {MatchTolerance:0.0e+00}",
+                Expected: "MATCH",
+                Actual: r.Matches ? "MATCH" : "MISMATCH"));
 
         // Where the direction comes from, exactly: the window's letter table and the uniform chiral.
         foreach (var t in LetterTableReadings)

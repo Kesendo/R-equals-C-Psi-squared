@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "date": "2026-12-30 20:08:49.577581",
+    "date": "2026-12-30 20:09:38.676884",
     "gamma": 0.05
   },
   "results": [
@@ -60,7 +60,7 @@
     },
     {
       "N": 3,
-      "model": "Ising (0,0,1)",
+      "model": "Ising, ZZ only (0,0,1)",
       "type": "diagonal",
       "rel_ortho": 0.14433756729740643,
       "predicted": 0.14433756729740643,
@@ -83,15 +83,6 @@
       "rel_ortho": 0.14433756729740646,
       "predicted": 0.14433756729740643,
       "deviation": 2.7755575615628914e-17,
-      "match": true
-    },
-    {
-      "N": 3,
-      "model": "ZZ only (0,0,1)",
-      "type": "diagonal",
-      "rel_ortho": 0.14433756729740643,
-      "predicted": 0.14433756729740643,
-      "deviation": 0.0,
       "match": true
     },
     {
@@ -150,7 +141,7 @@
     },
     {
       "N": 4,
-      "model": "Ising (0,0,1)",
+      "model": "Ising, ZZ only (0,0,1)",
       "type": "diagonal",
       "rel_ortho": 0.08838834764831845,
       "predicted": 0.08838834764831845,
@@ -169,15 +160,6 @@
     {
       "N": 4,
       "model": "YY only (0,1,0)",
-      "type": "diagonal",
-      "rel_ortho": 0.08838834764831845,
-      "predicted": 0.08838834764831845,
-      "deviation": 0.0,
-      "match": true
-    },
-    {
-      "N": 4,
-      "model": "ZZ only (0,0,1)",
       "type": "diagonal",
       "rel_ortho": 0.08838834764831845,
       "predicted": 0.08838834764831845,
