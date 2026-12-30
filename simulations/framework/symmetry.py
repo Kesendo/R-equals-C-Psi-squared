@@ -127,7 +127,8 @@ def is_both_parity_even(idx_pair):
 # ----------------------------------------------------------------------
 # F71: chain-mirror spatial symmetry (Section 17)
 # ----------------------------------------------------------------------
-# F71 is the chain-reflection symmetry of uniform-J Liouvillian:
+# F71 is the reflection symmetry of a uniform XY/Heisenberg chain under Z-dephasing
+# of equal rate on every site:
 # R: |b₀b₁…b_{N-1}⟩ → |b_{N-1}…b₁b₀⟩ commutes with H, D, hence L. Proved
 # in docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md.
 #
@@ -135,10 +136,6 @@ def is_both_parity_even(idx_pair):
 # bonds. Symmetric/antisymmetric subspaces have sizes:
 #   odd N (even bond count):  balanced k+k split.
 #   even N (odd bond count):  unbalanced (k+1)+k split (one self-mirror bond).
-#
-# Empirical (EQ-024 2026-04-28): F71-eigenstate receivers are
-# capacity-optimal at odd N, capacity-suboptimal at even N. See
-# experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
 
 def zn_mirror_state(psi_or_rho, N):
     """Apply Z⊗N (= ⊗_l Z_l) globally to a state vector or density matrix.
@@ -207,9 +204,13 @@ def f71_antisymmetric_projector(N):
 def f71_eigenstate_class(psi, tol=1e-6):
     """Classify state psi as F71-eigenstate.
 
-    Returns +1, -1, or None (F71-mixed/breaking).
-    F71-eigenstates of either sign trigger the bond-block decomposition
-    of the J-Jacobian.
+    Returns +1 or -1 if the mirror R gives psi back up to that sign, else None.
+
+    With +1 or -1 the first-order response of ρ(t) to the bonds splits into the
+    two blocks of bond_mirror_basis, if everything that acts on the chain reads
+    the same from both ends. With None it can split too: |0101⟩ is its own mirror
+    image with every qubit flipped, and neither XY or Heisenberg bonds nor
+    Z-dephasing notice the flip.
     """
     N = int(round(np.log2(len(psi))))
     if 2 ** N != len(psi):
@@ -236,7 +237,7 @@ def bond_mirror_basis(N):
     R̄: J_b → J_{N-2-b} acts on R^{N-1}. Returns (sym_basis, asym_basis)
     as orthonormal arrays.
 
-    Dimensional structure (verified at N=3..8):
+    Dimensional structure:
       odd N: balanced k+k split, n_sym = n_asym = (N-1)/2
       even N: unbalanced (k+1)+k split, self-mirror bond at (N-2)/2
     """
@@ -263,34 +264,27 @@ def bond_mirror_basis(N):
 
 
 def receiver_engineering_signature(psi):
-    """F71-based receiver-engineering favorability forecast.
+    """The F71 class of a start and the mirror split of an open chain's N-1 bonds.
 
-    Returns dict with N, f71_eigenvalue (+1/-1/None), bond_block_dims,
-    bond_block_balanced, prediction (str). Combines f71_eigenstate_class
-    with bond_mirror_basis.
+    Returns dict with N, f71_eigenvalue (+1/-1/None), bond_block_dims (sym, asym),
+    bond_block_balanced. Combines f71_eigenstate_class with bond_mirror_basis: the
+    class belongs to the start, the two block sizes follow from N alone.
 
-    Tier 2: verified at N=5 (balanced, F71-eigenstate optimal) and N=6
-    (unbalanced, F71-breaking wins). See J_BLIND_RECEIVER_CLASSES.md.
+    How strongly the start answers to the bonds does not follow from these:
+    |00000⟩ and |01010⟩ have the same signature; no XY or Heisenberg bond moves
+    the first, every one moves the second. See
+    experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
     """
     N = int(round(np.log2(len(psi))))
     eig = f71_eigenstate_class(psi)
     sym, asym = bond_mirror_basis(N)
     n_sym, n_asym = len(sym), len(asym)
-    balanced = (n_sym == n_asym)
-
-    if eig is None:
-        prediction = 'no-prediction (F71-mixed state — no block structure)'
-    elif balanced:
-        prediction = 'capacity-optimal (balanced split, F71-eigenstate)'
-    else:
-        prediction = 'capacity-suboptimal (unbalanced split, F71-eigenstate)'
 
     return {
         'N': N,
         'f71_eigenvalue': eig,
         'bond_block_dims': (n_sym, n_asym),
-        'bond_block_balanced': balanced,
-        'prediction': prediction,
+        'bond_block_balanced': n_sym == n_asym,
     }
 
 

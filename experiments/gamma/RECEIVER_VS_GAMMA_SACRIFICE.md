@@ -349,9 +349,9 @@ For the Shannon capacity of J-modulation, another measure, the parity of N gives
 
 - `f71_eigenstate_class(psi)`: returns +1 / −1 / None
 - `bond_mirror_basis(N)`: returns (sym_basis, asym_basis) for the bond-input space
-- `receiver_engineering_signature(psi)`: combines both into a one-line forecast (`'capacity-optimal'` / `'capacity-suboptimal'` / `'no-prediction'`)
+- `receiver_engineering_signature(psi)`: returns the class of the start and the sizes of the two blocks
 
-For a start that keeps the mirror the forecast rests on the parity of N alone, and that is no rule for the capacity: at N=3 random product starts that keep it carry less, and |0⟩⁵, which the forecast calls optimal, carries nothing. Bonding modes ψ_k are F71-eigenstates with sign (−1)^(k+1); the block split is balanced iff N is odd.
+None of them says how much a start carries: |0⟩⁵ keeps the mirror and carries nothing. (The archived copy of the last one still adds a verdict from the parity of N, "capacity-optimal" or "capacity-suboptimal", which is no rule.) Bonding modes ψ_k are F71-eigenstates with sign (−1)^(k+1); the block split is balanced iff N is odd.
 
 ---
 

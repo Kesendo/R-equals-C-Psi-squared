@@ -241,7 +241,7 @@ For the registered hardware entries on top of these formulas, see
 |----|-----------|
 | `Receiver.BondingMode(chain, k)` | **F65** single-excitation handshake (no exchange step needed when both sides pick the same k) |
 | `Receiver.F71Eigenvalue` | **F71** chain-mirror eigenstate class (+1 / −1 / null) |
-| `Receiver.Signature()` | F71-based receiver-engineering favorability forecast (Tier 2: J_BLIND_RECEIVER_CLASSES.md) |
+| `Receiver.Signature()` | **F71** class of the start and the mirror split of the N−1 bonds |
 
 ## Confirmations
 

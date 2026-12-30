@@ -8,15 +8,14 @@ using ComplexVector = MathNet.Numerics.LinearAlgebra.Vector<System.Numerics.Comp
 
 namespace RCPsiSquared.Core.Receivers;
 
-/// <summary>F71 receiver-engineering signature for a state ψ on a chain. See
-/// experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.</summary>
+/// <summary>The F71 class of a state ψ and the mirror split of an open chain's N−1 bonds. See
+/// <see cref="Receiver.Signature"/>.</summary>
 public sealed record ReceiverSignature(
     int N,
     int? F71Eigenvalue,
     int NSym,
     int NAsym,
-    bool BondBlockBalanced,
-    string Prediction);
+    bool BondBlockBalanced);
 
 /// <summary>State-bearing wrapper for a quantum state ψ on a chain, with cached F71 classification
 /// and density matrix.
@@ -60,7 +59,7 @@ public sealed class Receiver
         return new Receiver(psi, chain);
     }
 
-    /// <summary>F71 eigenstate class of ψ (+1 / −1 / null for mixed). Cached.</summary>
+    /// <summary>F71 eigenstate class of ψ (+1 / −1 / null if ψ is no eigenstate). Cached.</summary>
     public int? F71Eigenvalue
     {
         get
@@ -77,20 +76,15 @@ public sealed class Receiver
     /// <summary>Density matrix ρ = |ψ⟩⟨ψ|. Cached.</summary>
     public ComplexMatrix Rho => _rho ??= DensityMatrix.FromStateVector(Psi);
 
-    /// <summary>F71-based receiver-engineering favorability forecast.
-    /// Tier 2: verified at N=5 (balanced, F71-eigenstate optimal) and N=6 (unbalanced, F71-breaking wins).
-    /// See experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.</summary>
+    /// <summary>The F71 class of ψ and the mirror split of an open chain's N−1 bonds: the class
+    /// belongs to ψ, the two block sizes follow from N alone.
+    ///
+    /// How strongly ψ answers to the bonds does not follow from these: |00000⟩ and |01010⟩ have the
+    /// same signature; no XY or Heisenberg bond moves the first, every one moves the second. See
+    /// experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.</summary>
     public ReceiverSignature Signature()
     {
         var (nSym, nAsym) = ChainMirror.BondMirrorCounts(N);
-        bool balanced = nSym == nAsym;
-        var eig = F71Eigenvalue;
-
-        string prediction;
-        if (eig is null) prediction = "no-prediction (F71-mixed state — no block structure)";
-        else if (balanced) prediction = "capacity-optimal (balanced split, F71-eigenstate)";
-        else prediction = "capacity-suboptimal (unbalanced split, F71-eigenstate)";
-
-        return new ReceiverSignature(N, eig, nSym, nAsym, balanced, prediction);
+        return new ReceiverSignature(N, F71Eigenvalue, nSym, nAsym, nSym == nAsym);
     }
 }

@@ -24,3 +24,13 @@ def test_bond_mirror_basis_dimensions():
         sym, asym = fw.bond_mirror_basis(N)
         assert (len(sym), len(asym)) == (expected_sym, expected_asym), \
             f"N={N}: got ({len(sym)}, {len(asym)}), expected ({expected_sym}, {expected_asym})"
+
+
+def test_bond_mirror_basis_read_from_the_other_end():
+    """An even row reads the same from the other end, an odd one with the other sign;
+    together they reach every setting of the bonds."""
+    for N in range(3, 9):
+        sym, asym = fw.bond_mirror_basis(N)
+        assert np.array_equal(sym[:, ::-1], sym)
+        assert np.array_equal(asym[:, ::-1], -asym)
+        assert np.linalg.matrix_rank(np.vstack([sym, asym])) == N - 1

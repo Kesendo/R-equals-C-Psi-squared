@@ -64,4 +64,19 @@ public class ChainMirrorTests
         Assert.Equal(nSym, sym.Length);
         Assert.Equal(nAsym, asym.Length);
     }
+
+    /// <summary>An even row reads the same from the other end, an odd one with the other sign; together they
+    /// reach every setting of the bonds.</summary>
+    [Theory]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void BondMirrorBasis_ReadFromTheOtherEnd(int N)
+    {
+        var (sym, asym) = ChainMirror.BondMirrorBasis(N);
+        Assert.All(sym, row => Assert.Equal(row, Enumerable.Reverse(row)));
+        Assert.All(asym, row => Assert.Equal(row.Select(x => -x), Enumerable.Reverse(row)));
+        Assert.Equal(N - 1, Matrix<double>.Build.DenseOfRowArrays(sym.Concat(asym).ToArray()).Rank());
+    }
 }

@@ -26,9 +26,9 @@ Quick start:
     chain = fw.ChainSystem(N=5)
     fw.classify_pauli_pair(chain, [('Y','Z'), ('Z','Y')])  # → 'soft'
 
-    # Receiver-engineering forecast
+    # Is a start its own mirror image? (+1, -1 or None)
     r = fw.Receiver(psi)
-    r.signature()['prediction']
+    r.signature()['f71_eigenvalue']
 
     # Full Lebensader analysis
     fw.cockpit_panel(chain, r, terms=[('Y','Z'),('Z','Y')], gamma_t1=0.005)

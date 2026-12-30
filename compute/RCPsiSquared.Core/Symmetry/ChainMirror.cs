@@ -8,11 +8,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <summary>F71 chain-mirror spatial symmetry: R |b₀ b₁ … b_{N-1}⟩ = |b_{N-1} … b₁ b₀⟩.
 ///
 /// R is real, symmetric, and involutory (R² = I). It commutes with the uniform XY/Heisenberg
-/// chain Hamiltonian and Z-dephasing dissipator, hence with the full Liouvillian L.
+/// chain Hamiltonian and with Z-dephasing of equal rate on every site, hence with the full
+/// Liouvillian L.
 /// Proven in docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md.
-///
-/// Empirically (EQ-024 2026-04-28): F71-eigenstate receivers are capacity-optimal at odd N,
-/// capacity-suboptimal at even N. See experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md.
 /// </summary>
 public static class ChainMirror
 {
@@ -50,7 +48,12 @@ public static class ChainMirror
     }
 
     /// <summary>Classify a state vector ψ as F71-eigenstate.
-    /// Returns +1, −1, or null (F71-mixed/breaking).</summary>
+    /// Returns +1 or −1 if the mirror R gives ψ back up to that sign, else null.
+    ///
+    /// With +1 or −1 the first-order response of ρ(t) to the bonds splits into the two blocks of
+    /// <see cref="BondMirrorBasis"/>, if everything that acts on the chain reads the same from both
+    /// ends. With null it can split too: |0101⟩ is its own mirror image with every qubit flipped, and
+    /// neither XY or Heisenberg bonds nor Z-dephasing notice the flip.</summary>
     public static int? EigenstateClass(ComplexVector psi, double tolerance = 1e-6)
     {
         int N = (int)Math.Round(Math.Log2(psi.Count));
@@ -81,7 +84,7 @@ public static class ChainMirror
     /// <summary>Bond-mirror basis: orthonormal sym/asym vectors on the (N-1)-dim bond-input space.
     /// R̄: J_b → J_{N-2-b} acts on R^{N-1}. Returns (sym_basis, asym_basis) row-stacked.
     ///
-    /// Dimensional structure (verified at N=3..8):
+    /// Dimensional structure:
     ///   odd N: balanced k+k split
     ///   even N: unbalanced (k+1)+k split (one self-mirror bond)
     /// </summary>

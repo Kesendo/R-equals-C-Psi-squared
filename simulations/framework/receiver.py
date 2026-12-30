@@ -25,8 +25,7 @@ class Receiver:
         psi_arr = np.asarray(psi, dtype=complex)
         if psi_arr.ndim != 1:
             raise ValueError(
-                f"psi must be a 1D state vector; got shape {psi_arr.shape}. "
-                f"To wrap a density matrix, use Receiver.from_rho(rho, chain) instead."
+                f"psi must be a 1D state vector; got shape {psi_arr.shape}."
             )
         self.psi = psi_arr
         self.N = int(round(np.log2(len(self.psi))))
@@ -88,4 +87,8 @@ class Receiver:
         return self._rho_cache
 
     def signature(self):
+        """The F71 class of psi and the mirror split of an open chain's N-1 bonds.
+
+        See receiver_engineering_signature.
+        """
         return receiver_engineering_signature(self.psi)
