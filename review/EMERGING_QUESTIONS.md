@@ -95,7 +95,13 @@ Step 2 of the sector projection theorem (per-sector ergodicity, unique fixed poi
 The theorem is asymptotic. It says nothing about rates, timescales, trajectories, or coherence decay rates between sectors. The lens and cusp dynamics live in this dynamic layer. Is there an analogous theorem for the rates?
 
 **Status:** closed (structural bounds, no closed-form theorem)
-**Result:** A simple rate theorem analogous to the sector projection theorem does not exist: rates depend on the Hamiltonian's eigenvector structure within each sector, not just on sector labels. But structural bounds are provable. For the SE sector with uniform γ: 0 < Δ_SE < 4γ, with Δ_SE = 2γ⟨n_XY⟩_slow where ⟨n_XY⟩_slow ∈ (0,2) is the XY-weight of the slow mode. Upper bound from absorption theorem (Hamiltonian can only reduce ⟨n_XY⟩ below the pure-dephasing value of 2). Scaling: Δ_SE → 4γ as N → ∞ (departure ∝ 1/N), confirmed N=3-10. For non-uniform γ: upper bound is 2(γ_min₁ + γ_min₂). See [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) for the nonlinearity mechanism (eigenvector rotation).
+**Result:** A simple rate theorem analogous to the sector projection theorem does not exist: rates depend on the Hamiltonian's eigenvector structure within each sector, not just on sector labels. But structural bounds are provable. For the SE sector with uniform γ: 0 < Δ_SE < 4γ, with Δ_SE = 2γ⟨n_XY⟩_slow where ⟨n_XY⟩_slow ∈ (0,2) is the XY-weight of the slow mode. Upper bound from absorption theorem (Hamiltonian can only reduce ⟨n_XY⟩ below the pure-dephasing value of 2). Scaling: Δ_SE → 4γ as N → ∞ (departure ∝ 1/N), confirmed N=3-10. For non-uniform γ: upper bound is 2(γ_min₁ + γ_min₂). [both superseded 2026-12-29: see the update below] See [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) for why the rates bend.
+
+### EQ-006 Update 2026-12-29: the slowest rate of one excitation on a long chain
+
+Δ_SE rises toward 4γ only while the chain is short against J/γ; at J/γ = 20 it still does at N = 28. At fixed J and γ it goes to 0. The excitation hops with 2J and every coherence between two sites fades at 4γ, so its place spreads by diffusion with D = 2J²/γ, and the slowest pattern along the chain decays at D·(π/N)² = 2π²J²/(γN²). On the Heisenberg chain at J/γ = 2 the rate is highest at N = 5, 0.729·4γ, and at N = 28 it is 0.0255·4γ, one percent above that law. The bounds 0 < Δ_SE < 4γ stand.
+
+For uneven light 2(γ_min₁ + γ_min₂) is no upper bound: under the profile of [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) it is 0.203 and the slowest rate is 0.318. What holds is Δ_SE ≤ 4Σγ/(N + 1), the mean of the sector's N² − 1 decaying rates: each of its N(N − 1) coherences |i⟩⟨j| costs 2(γ_i + γ_j), the Hamiltonian adds nothing to the trace, and a least rate lies at or below the mean.
 
 ---
 
@@ -119,7 +125,7 @@ If boundaries are visibility artifacts, what is the next level of description th
 The two independent sectors do not see each other. But they are both shaped by γ. They receive different amounts of light (sacrifice vs quiet sites) and develop properties for an overall state. Derived question: what effect does γ have on each sector, and how do the sectors relate through the binding parameter γ?
 
 **Status:** closed by experiment ([GAMMA_AS_BINDING](../experiments/gamma/GAMMA_AS_BINDING.md) V1, [LIGHT_DOSE_RESPONSE](../experiments/gamma/LIGHT_DOSE_RESPONSE.md) V2)
-**Result:** γ is a nonlinear common modulator. Per-sector rates do NOT scale linearly with γ (deviations up to 134%). V2 identified the mechanism: eigenvector rotation (as γ scales, the Hamiltonian-dissipator balance shifts, rotating each mode's Pauli content and making individual rates nonlinear). Zero level crossings; mode-crossing ruled out. γ does not couple sectors directly (sector conservation is exact), but different sectors respond with different sensitivity to γ changes.
+**Result:** γ is a nonlinear common modulator. Per-sector rates do NOT scale linearly with γ (deviations up to 134%). V2 follows the slowest modes: as γ scales, the Hamiltonian-dissipator balance shifts each mode's Pauli content and single rates bend, and in four of the five sectors followed first another mode takes over on the way. γ does not couple sectors directly (sector conservation is exact), but different sectors respond with different sensitivity to γ changes.
 
 ---
 
