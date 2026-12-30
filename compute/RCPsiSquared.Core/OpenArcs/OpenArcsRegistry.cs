@@ -282,8 +282,8 @@ public static class OpenArcsRegistry
                 "At EVEN N cross-conj(even~odd) ~ 1e-13 (sigma_even = conj sigma_odd EXACTLY) with self-conj defect O(20) (neither " +
                 "sector self-conjugate) -> real-axis collisions DEFECTIVE; at ODD N self-conj defect ~ 1e-14 in BOTH sectors (each " +
                 "self-conjugate), cross-conj undefined (dims differ) -> R-even carries real eigenvalues that cross semisimply. The " +
-                "diabolic eigenvectors carry ~0.18-0.20 weight on center-SE states. The fixed-site object is SLOW_MODE_R_PARITY's " +
-                "reflection-fixed JW band-centre zero mode k=(N+1)/2 (an integer mode only at odd N), distinct from the N=4 self-fold " +
+                "diabolic eigenvectors carry ~0.18-0.20 weight on center-SE states. The operators behind it are the (N-1)/2 that " +
+                "the reflection fixes, |centre><i, N-1-i| (only at odd N), distinct from the N=4 self-fold " +
                 "(antiunitary T=P*K, N=4-only, fixes Re lambda=-4; the odd-N diabolics are real but NOT at -4/-N). REMAINING EDGES: " +
                 "(a) the within-odd THRESHOLD - the one non-Route-B edge in 'RESUMING IN ONE LINE' above. NOTE (corrected by a 2026-06-30 cold-" +
                 "read): this is mostly DONE, not an unstarted probe; the dated JOURNAL layers below describe these moves as if still " +

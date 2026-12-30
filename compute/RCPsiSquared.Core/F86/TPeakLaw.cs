@@ -5,12 +5,11 @@ using RCPsiSquared.Core.Knowledge;
 namespace RCPsiSquared.Core.F86;
 
 /// <summary>F86 Statement 1: <c>t_peak = 1/(4γ₀)</c> — universal e-folding time at the
-/// slowest channel pair, independent of c, N, n, bond position. Bit-exact verified against
-/// full block-L numerics across all tested cases.
+/// slowest channel pair of the 2-level reduction, independent of c, N, n, bond position.
 ///
-/// <para>This is THE most-derived F86 claim — the analytic 2-level reduction's answer that
-/// matches the full Liouvillian numerics exactly. Construct from γ₀ and the value falls out
-/// trivially via <see cref="EpAlgebra.TPeak"/>.</para>
+/// <para>The response |K| of the full block peaks near it and not at it, 4 to 11 % later at Q_peak at
+/// c = 2, N = 5 and 6 (<c>simulations/f86_envelope_second_route.py --continuous</c>). Construct from γ₀ and
+/// the value falls out via <see cref="EpAlgebra.TPeak"/>.</para>
 /// </summary>
 public sealed class TPeakLaw : Claim
 {

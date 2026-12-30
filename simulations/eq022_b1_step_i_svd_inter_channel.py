@@ -177,9 +177,10 @@ def main():
 
         # Direct test: build L_eff from this basis and check eigenvalue structure
         # L_eff(Q) = D_2 + Q·γ₀·sum(V_b) ≈ D_2 + Q·γ₀·M_H_2 (uniform J = Qγ₀)
-        # At J = 2γ₀/σ_0, EP should occur with eigenvalue Re=-4γ₀
+        # At J = 2γ₀/σ_0 the pair coalesces at -4γ₀ at odd N. At even N σ_0 is twofold and the pair the SVD
+        # returns also carries a diagonal (experiments/spectral/SLOW_MODE_R_PARITY.md).
         Q_EP_pred = 2.0 / sigma_0
-        J_EP = sigma_0 * gamma_0 * Q_EP_pred  # = 2γ₀ ✓
+        J_EP = gamma_0 * Q_EP_pred
         L_eff_at_EP = D_2 + J_EP * M_H_2
         evals_at_EP = np.linalg.eigvals(L_eff_at_EP)
         print(f"   At Q_EP_pred = 2/σ_0 = {Q_EP_pred:.4f}, J = {J_EP:.5f}:")

@@ -11,8 +11,8 @@ THE SURVEY (from below, 3-agent) sharpened WHICH mirror -- and pre-flagged one b
            X-parity -- PREDICTED ODD (-1): an ANTI-fixed point, NOT the lens's "+1 fixed".
   LIVE     U = X^(x)N . prod_{l odd} Z_l  (the staggered/bipartite half-filling particle-hole
            c_i -> (-1)^i c_i^dag):  UNBUILT in the repo (no staggered operator exists anywhere).
-           The real condensed-matter tool.  Maps XX+YY -> -(XX+YY): an E->-E symmetry of XY,
-           NOT a clean symmetry of Heisenberg.  Does it fix the survivor?  (open ground)
+           The real condensed-matter tool.  Maps XX+YY -> -(XX+YY): on the XY chain U H U^+ = -H, so conjugation by U
+           turns -i[H,.] into +i[H,.] and is no symmetry of L, with or without the ZZ term (G6).
   BONUS    R = spatial reflection (site l -> N-1-l):  the survivor's ACTUAL typed symmetry
            (density gradient mirror-symmetric, SurvivorDiffusionGradientClaim).  Self-mirror, spatial.
 
@@ -23,7 +23,7 @@ GATES (gate-first; a FIRING gate is the FIND -- diagnose, do not loosen):
       (commute / anticommute)?  The relationship sets the MEANING of G2.
   G2  the FIXED-POINT PROBE: is the survivor an eigenvector of S (parity +-1)?
       PREDICTION: X -> -1 (dark anti-fixed, control), R -> +1 (the real self-mirror),
-      U -> the open question.  A clean separation X(-1)/R(+1) IS the find.
+      U -> not an eigenvector.  A clean separation X(-1)/R(+1) IS the find.
   G3  CAUSE vs CORRELATION: across the (p,p) spectrum, does S-parity sort DARK from BRIGHT
       (<n_XY> = -Re(lambda)/2gamma, the Absorption Theorem)?  Is light content == a definite parity?
   G4  THE LEVEL, not the solver's pick: X and R commute with L and with each other, so the half-filling block
@@ -40,6 +40,9 @@ GATES (gate-first; a FIRING gate is the FIND -- diagnose, do not loosen):
       its shape, so only the reflection reads the shape).
   G5  the Heisenberg chain's handover Q*_gap(N) (N = 4, 6), read by bisection: the Q where the diagonal
       blocks' slowest <n_XY> reaches the band edge's 1, the edge of the regime this note reads.
+  G6  THE STAGGERED MAP ON BOTH CHAINS, on the half-filling block: rho -> U rho U^+ commutes with neither generator;
+      with a transposition before it, rho -> U rho^T U^+, it commutes with the XY chain's and not with the Heisenberg
+      chain's.  Read with the sign the slowest level of the block returns under the second map.
   MATH-LENS GUARD: U and X must COMPLEMENT (|a> -> |~a>), non-trivial on diagonals;
       a pure Z-string would fix ANY diagonal mode trivially.  Assert they actually complement.
 """
@@ -140,6 +143,16 @@ def superop(bs, kind, N):
         for j in range(d):
             S[pi[i] * d + pi[j], i * d + j] = phi[i] * np.conj(phi[j])
     return S
+
+
+def superop_after_transpose(bs, kind, N):
+    """vec(U rho^T U^dag) = S vec(rho) (row-major), for a (p,p) block."""
+    d = len(bs)
+    T = np.zeros((d * d, d * d), dtype=complex)
+    for i in range(d):
+        for j in range(d):
+            T[j * d + i, i * d + j] = 1.0
+    return superop(bs, kind, N) @ T
 
 
 # ---------------------------------------------------------------- spectral helpers
@@ -362,7 +375,7 @@ def main():
     for N, topo in ((4, "chain"), (4, "ring"), (6, "ring")):
         for g in (1.0, 0.5):
             run(N, J, g, topo, "heisenberg")
-    # XY control: U_PH is the clean E->-E symmetry of XY (no ZZ)
+    # XY control: every filling ties for the slowest rate, G0 stops there; G6 below reads the staggered map on this chain
     run(6, J, 1.0, "chain", "xy")
     # counter-case: the star has NO interior half-filling survivor (G0 should fire gracefully)
     run(6, J, 1.0, "star", "heisenberg")
@@ -382,6 +395,22 @@ def main():
             lo, hi = (mid, hi) if kmin(mid) < 1 else (lo, mid)
         print(f"G5  Heisenberg chain N={N}: the diagonal blocks' slowest <n_XY> reaches the band edge's 1 at "
               f"Q*_gap = {0.5 * (lo + hi):.4f}", flush=True)
+    # G6 -- the staggered map on both chains, alone and after a transposition
+    for N in (4, 6):
+        for model in ("xy", "heisenberg"):
+            for g in (1.0, 0.5):
+                L, bs, _ = block_L(N, N // 2, N // 2, J, g, bonds(N, "chain"), model)
+                U, UT = superop(bs, "UPH", N), superop_after_transpose(bs, "UPH", N)
+                cu, ct = rel(U @ L, L @ U), rel(UT @ L, L @ UT)
+                _, v = slowest_eig(L)
+                fid, sign = parity(v, UT)
+                print(f"G6  {model:10s} chain N={N} Q={J / g:g}: ||[U,L]||/||L|| = {cu:.3f},  after a transposition {ct:.1e};  "
+                      f"the slowest mode of the half-filling block under the second map: fidelity {fid:.4f}, sign {sign:+.0f}", flush=True)
+                if model == "xy":
+                    assert ct < 1e-12 and cu > 0.5, "on the XY chain the staggered map needs the transposition"
+                    assert fid > 1 - 1e-9 and sign < 0, "the slowest half-filled mode is odd under it"
+                else:
+                    assert ct > 0.1 and cu > 0.5, "on the Heisenberg chain both maps fail"
     print("\n=== done ===", flush=True)
 
 

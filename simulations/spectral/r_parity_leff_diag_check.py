@@ -2,7 +2,7 @@
 
 Two parallel calculations:
 1. Standard F86 L_eff: project L onto channel-uniform basis {|c_1⟩, |c_3⟩},
-   find 2x2 eigenvalues vs Q. EP at Q_peak = 2/g_eff (≈ 1.15 for Endpoint N=4).
+   find 2x2 eigenvalues vs Q. EP at Q_EP = 2/g_eff (≈ 1.15 for Endpoint N=4).
 2. R-odd L_eff candidate: project L onto a chosen R-antisymmetric basis at
    HD=1 and HD=3, find 2x2 eigenvalues vs Q. Check for an R-odd EP at
    the same or different Q value.

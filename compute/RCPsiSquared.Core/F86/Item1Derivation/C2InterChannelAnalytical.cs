@@ -23,7 +23,9 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <para><b>Algebraic obstruction observed at this session.</b> The top singular value
 /// σ_0 of V_inter is <i>exactly degenerate</i> at even N (degeneracy = 2 at N=6 and N=8,
 /// degeneracy = 1 at N=5 and N=7). The chain-mirror R splits the 2D top eigenspace into
-/// one R-even and one R-odd direction with the SAME σ_0. Inside that 2D subspace the SVD
+/// one R-even and one R-odd direction with the SAME σ_0: V_inter never mixes coherences whose
+/// flipped site is even with those whose flipped site is odd, and at even N the mirror exchanges
+/// the two kinds (<c>experiments/spectral/SLOW_MODE_R_PARITY.md</c>, Step 6). Inside that 2D subspace the SVD
 /// "top vector" is library-dependent (MathNet's SVD picks one canonical direction; numpy
 /// picks another); a closed-form ansatz can only match the numerical reference at
 /// machine precision if it accidentally coincides with MathNet's tiebreaker. This means
@@ -32,7 +34,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// MathNet SVD tiebreaker. Both are real work, neither was achieved in the A3 time-box.</para>
 ///
 /// <para>Anchor: <c>docs/proofs/PROOF_F86_QPEAK.md</c> Item 1 (c=2), Item 5
-/// (σ_0 → 2√2 conjecture).</para>
+/// (σ_0).</para>
 /// </summary>
 public sealed class C2InterChannelAnalytical : Claim
 {
@@ -46,8 +48,8 @@ public sealed class C2InterChannelAnalytical : Claim
     /// (unit-normalised).</summary>
     public ComplexVector V0 { get; }
 
-    /// <summary>Top singular value σ_0 of V_inter. Empirically approaches 2√2 as N grows
-    /// (Item 5 conjecture); bit-exact 2√2 at N=7 to ~10⁻¹⁵.</summary>
+    /// <summary>Top singular value σ_0 of V_inter: 2√2 at N=7 (to ~10⁻¹⁵), above it from N=8 on, with the
+    /// limit ≈ 2.8629 (<see cref="SigmaZeroCommutatorNormClaim"/>).</summary>
     public double Sigma0 { get; }
 
     /// <summary>True iff a closed-form ansatz reached overlap ≥ 1−1e-10 against the numerical

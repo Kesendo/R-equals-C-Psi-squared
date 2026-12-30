@@ -9,14 +9,17 @@ SVD each R-block independently:
 - top σ_0⁺ with vectors u_0⁺ ∈ R-even HD=1, v_0⁺ ∈ R-even HD=3
 - top σ_0⁻ with vectors u_0⁻ ∈ R-odd HD=1, v_0⁻ ∈ R-odd HD=3
 
-For each R-parity, the 2×2 L_eff on span{u_0, v_0} has structure:
+For each R-parity, the 2×2 L_eff on span{u_0, v_0} has at odd N the structure:
 
     L_eff = [[ −2γ, iJ·σ_0 ],
              [ iJ·σ_0, −6γ ]]
 
-EP at J·σ_0 = 2γ, i.e. Q_EP = 2/σ_0.
+EP at J·σ_0 = 2γ, i.e. Q_EP = 2/σ_0. At even N the hopping adds a diagonal
+beside the two rates (step6_c2_v_inter.py prints it); at N = 4 it is the same on
+both levels and the EP stays, at N = 6 it is not.
 
-If σ_0⁺ ≠ σ_0⁻, R-parity-resolved EP positions exist: a genuinely new diagnostic.
+If σ_0⁺ ≠ σ_0⁻, the two 2×2 coalesce at different Q. L itself does not: the hops lead out of the pair
+(step6_c2_v_inter.py prints how far the nearest level of L stands).
 
 Run: python simulations/spectral/v_inter_svd_r_parity.py [N]
 """

@@ -3311,7 +3311,7 @@ foreach (int n in new[] { 3, 4, 5, 6 })
     Console.WriteLine($"  N={n}: {(epSplits ? "EP SPLITS by R-parity (sigma+ != sigma-)" : "EP isospectral (sigma+ = sigma-, no split)")};  " +
                       $"mod-4: {(amplifies ? "self-Pi SE mode R-odd, amplifies (~2.2x)" : "non-amplifying")}");
 }
-Console.WriteLine("  even N: PH partners (k,N+1-k) carry opposite R-parity -> isospectral; odd N: same R-parity + a lone R-fixed zero mode -> split");
+Console.WriteLine("  the coupling never mixes coherences whose flipped site is even with those whose flipped site is odd; even N: the mirror exchanges the two kinds -> same singular values; odd N: it keeps them apart -> split (measured at N=3, 5)");
 
 // F-registry closed forms, adopted verbatim (J=1).
 Console.WriteLine();

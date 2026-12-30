@@ -63,7 +63,7 @@ namespace RCPsiSquared.Core.F86.Item1Derivation;
 /// <list type="bullet">
 ///   <item>HD-parity split (group {c_1, u_0} = HD=1 vs {c_3, v_0} = HD=3): commutator residual
 ///   ~0.4 across N=5..8. The HD=1 ↔ HD=3 coupling at the [u_0, v_0] entry of M_h_total_eff
-///   (≈ σ_0 ≈ 2√2 asymptotically) is exactly the inter-channel SVD-top coupling, which is
+///   (σ_0, 2.77 to 2.84 at N = 5..8) is exactly the inter-channel SVD-top coupling, which is
 ///   the dominant entry of M_h_total_eff at c=2 — it cannot be made block-diagonal under
 ///   HD parity.</item>
 ///   <item>Probe vs SVD split (group {c_1, c_3} vs {u_0, v_0}): commutator residual ~0.5; the
@@ -376,7 +376,7 @@ public sealed class C2EffectiveSpectrum : Claim
                "Structural ansätze tried (commutator [P, L_eff] = 0 candidate):\n" +
                "  - HD-parity split (P = perm c_1↔u_0 swap with c_3↔v_0 fixed):\n" +
                "    ‖[P, L]‖_F ~ 0.4 across N=5..8. The HD=1 ↔ HD=3 coupling at the\n" +
-               "    [u_0, v_0] entry of M_h_total_eff (≈ σ_0 ≈ 2√2 asymptotically) is exactly\n" +
+               "    [u_0, v_0] entry of M_h_total_eff (σ_0, 2.77 to 2.84 at N = 5..8) is exactly\n" +
                "    the inter-channel SVD-top coupling — dominant, not perturbative.\n" +
                "  - Probe vs SVD split (P = identity on {c_1, c_3} and {u_0, v_0}):\n" +
                "    ‖[P, L]‖_F ~ 0.5; cross-block V_b[α, j] coupling is the bond-class\n" +

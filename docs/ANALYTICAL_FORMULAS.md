@@ -8808,13 +8808,16 @@ lift of the sublattice chirality K·H·K = −H ([`ChiralKClaim`](../compute/RCP
 proved in [PROOF_K_PARTNERSHIP](proofs/PROOF_K_PARTNERSHIP.md)), it is adopted in MirrorWorld as
 `Mirror.GaugeSign` under the equivalent definition "parity of the excitations on odd sites" (the same
 number, since even indices contribute nothing mod 2), and its p + q = 3 case is derived independently in
-[F89_SEED_EXISTENCE_REDUCTION](../experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md). The criterion is not new
-either at weight 1: [SLOW_MODE_R_PARITY](../experiments/spectral/SLOW_MODE_R_PARITY.md) records it as a bonus
-structural finding under the name K_chiral, with this exact mechanism and the global (−1)^(N−1) factor.
-What this entry adds is the statement at arbitrary two-sided weights, where the factor becomes
-(−1)^((p+q)(N−1)) and decides the R-sector structure; the first gate and the first typed carrier; and the
+[F89_SEED_EXISTENCE_REDUCTION](../experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md). What this entry adds is
+the statement at arbitrary two-sided weights, where the factor (−1)^((p+q)(N−1)) decides the R-sector
+structure; the first gate and the first typed carrier; and the
 reading that this one character subsumes the odd-N effect. The statement had been committed prose in
 `FoldResultantCertificate` since the census, unheld by any test.
+
+**The odd character does a job of its own.** Where (p+q)(N−1) is odd, 𝒟 carries the R-even sector onto the
+R-odd one and L_H onto −L_H, so any coupling that L_H makes between two Hamming layers has the same singular
+values in both sectors. [SLOW_MODE_R_PARITY](../experiments/spectral/SLOW_MODE_R_PARITY.md) (Step 6) reads it at
+even N on the coupling between the one-flip and the three-flip coherences.
 
 **Three different "even in q" conditions now coexist and must not be conflated.** This entry's is
 (p+q)(N−1) even, about a SECTOR being a real family. [F150](#f150-the-fold-checkerboard-on-a-fold-fixed-block-the-bivariate-charpoly-has-a-support-parity-j--k--d-mod-2-and-its-discriminant-is-therefore-even-in-q-and-real-derived-2026-08-12-registered-2026-08-13)'s

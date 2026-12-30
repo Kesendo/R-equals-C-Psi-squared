@@ -47,8 +47,8 @@ public sealed record RealResidualReading(
 /// sector, from the full block.</para>
 ///
 /// <para>Anchor: <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> (the "mechanism, grounded from below" section);
-/// the precedent is <c>experiments/spectral/SLOW_MODE_R_PARITY.md</c> (the reflection-fixed odd-N JW band-centre
-/// zero mode). The persistent evidence for the <c>diabolic_over_higher_n</c> arc's mechanism.</para></summary>
+/// the precedent is <c>experiments/spectral/SLOW_MODE_R_PARITY.md</c> (at odd N more reflection-even than
+/// reflection-odd operators, through the fixed central site). The persistent evidence for the <c>diabolic_over_higher_n</c> arc's mechanism.</para></summary>
 public sealed class DiabolicReflectionParityWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -93,8 +93,8 @@ public sealed class DiabolicReflectionParityWitness : IInspectable
     /// (<see cref="PathKMonodromyScout.ResidualRootsExact"/>, the same AT-free F_d strands the diabolic scout
     /// uses; <c>ResidualRootsExact</c> compresses onto the complement of the q-independent AT invariant subspace,
     /// and that subspace lives in the S₂-symmetric block = the R-even sector). At odd N the R-even sector is
-    /// self-conjugate, so it carries genuine real eigenvalues; at even N it is conjugate-paired with R-odd, so
-    /// this is empty (a real residual root would need a real partner in R-odd, which the cross-pairing forbids).</summary>
+    /// self-conjugate, so it carries genuine real eigenvalues; at even N it is conjugate to R-odd and
+    /// not to itself, so nothing forces a root to be real, and the window shows none.</summary>
     private static double[] RealResidualParts(int k, double q)
     {
         var roots = PathKMonodromyScout.ResidualRootsExact(k, new Complex(q, 0));

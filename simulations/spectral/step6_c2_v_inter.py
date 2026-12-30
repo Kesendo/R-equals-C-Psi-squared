@@ -1,15 +1,14 @@
-"""Step 6 attempt with JW infrastructure: V_inter R-parity split on c=2 stratum.
+"""V_inter on the block (1, 2): the singular values of its two R-parity blocks.
 
-Restricts V_inter to the c=2 coherence sub-block (popcount-1 ↔ popcount-2,
-which is exactly the stratum covered by RCPsiSquared.Core/F86/JordanWigner/
-JwBlockBasis). Checks whether the parity-of-N effect (σ_0⁺ = σ_0⁻ at even N,
-≠ at odd N) holds on this restricted sub-block too.
-
-If yes, the JwClusterDEigenstructure 'same-size W_c matrices are unitarily
-equivalent via F71-mirror invariance' (Tier1Derived) argument structurally
-matches the V⁺⁺ ≅ V⁻⁻ structure on c=2; Step 6's open formal step reduces
-to extending the cluster-equivalence argument from W_c (D-matrix clusters)
-to V_inter (HD-block cross-section).
+V_inter couples the coherences |a><b| with one flipped site (HD = 1) to those with three
+(HD = 3). This script keeps only the coherences between popcount 1 and popcount 2, the c = 2
+block of RCPsiSquared.Core/F86/JordanWigner/JwBlockBasis. At even N the two R-blocks have the
+same singular values: V_inter never mixes an even flipped site with an odd one, and the
+reflection exchanges the two kinds (experiments/spectral/SLOW_MODE_R_PARITY.md, Step 6). At
+N = 3 and 5 the largest ones differ. For the top pair (u, v) of each R-block it also prints the
+diagonal d1 = <u, [H, u]>, d3 = <v, [H, v]> that the hopping adds to the rates -2 gamma, -6 gamma
+in the 2x2 L_eff, and how close the two levels come over real Q. A top pair taken from one of the
+two halves (flipped site even, or odd) has d1 = d3 = 0, so its levels meet at 2 / sigma_0 at every N.
 
 Run: python simulations/spectral/step6_c2_v_inter.py
 """
@@ -107,7 +106,38 @@ def analyse(N, J_ref=1.0):
     s_pp = np.linalg.svd(V_pp, compute_uv=False)
     s_mm = np.linalg.svd(V_mm, compute_uv=False)
 
+    def diagonal(ops, idx, x):
+        """<x, [H, x]> for x a vector on the operators |a><b| of ops (H is real)."""
+        M = np.zeros((len(ops), len(ops)))
+        for (a, b), j in idx.items():
+            for (p1, p2), i in idx.items():
+                M[i, j] = (H[p1, a].real if p2 == b else 0.0) - (H[b, p2].real if p1 == a else 0.0)
+        return float((x.conj() @ M @ x).real)
+
+    def two_by_two(V, side1, side3):
+        U, s, Wh = np.linalg.svd(V)
+        d1 = diagonal(hd1_c2_ops, hd1_idx, side1 @ U[:, 0])
+        d3 = diagonal(hd3_c2_ops, hd3_idx, side3 @ Wh[0].conj())
+        # levels -4 gamma - iJ(d1+d3)/2 +- sqrt((2 gamma - iJ(d1-d3)/2)^2 - (J s)^2); distance in units of gamma
+        Q = np.append(np.linspace(0.3, 1.5, 120001), 2 / s[0])
+        distance = 2 * np.abs(np.sqrt((2 - 0.5j * Q * (d1 - d3)) ** 2 - (Q * s[0]) ** 2))
+        i = int(np.argmin(distance))
+        return d1, d3, distance[i], Q[i]
+
+    # the halves of Step 6: HD-1 operators by the parity of the flipped site, HD-3 operators opposite in the
+    # sign (-1)^(sum of the occupied sites)
+    def gauge(ops):
+        return np.array([(-1) ** sum(l for l in range(N) if (a >> l ^ b >> l) & 1) for a, b in ops])
+
+    halves = {}
+    for sign in (1, -1):
+        side1 = np.eye(len(hd1_c2_ops))[:, gauge(hd1_c2_ops) == sign]
+        side3 = np.eye(len(hd3_c2_ops))[:, gauge(hd3_c2_ops) == -sign]
+        if side3.shape[1]:
+            halves[sign] = two_by_two(side1.T @ V_inter @ side3, side1, side3)
+
     return {
+        "halves": halves,
         "N": N,
         "hd1_c2_dim": len(hd1_c2_ops),
         "hd3_c2_dim": len(hd3_c2_ops),
@@ -120,10 +150,12 @@ def analyse(N, J_ref=1.0):
         "V_cross_norm": np.linalg.norm(V_pm) + np.linalg.norm(V_mp),
         "s_pp": s_pp,
         "s_mm": s_mm,
+        "top_pp": two_by_two(V_pp, even_hd1, even_hd3),
+        "top_mm": two_by_two(V_mm, odd_hd1, odd_hd3),
     }
 
 
-for N in [3, 4, 5, 6]:
+for N in [3, 4, 5, 6, 8]:
     r = analyse(N)
     print(f"\n# N = {N}")
     print(f"#   c=2 HD=1 dim: {r['hd1_c2_dim']}, HD=3 dim: {r['hd3_c2_dim']}")
@@ -137,3 +169,10 @@ for N in [3, 4, 5, 6]:
     print(f"#   Top σ V_--: {[f'{s:.4f}' for s in r['s_mm'][:n_show_m]]}")
     if r['s_pp'][0] > 1e-9 and r['s_mm'][0] > 1e-9:
         print(f"#   |σ_0⁺ − σ_0⁻| = {abs(r['s_pp'][0] - r['s_mm'][0]):.6e}")
+        for name, key in (("even", "top_pp"), ("odd ", "top_mm")):
+            d1, d3, dist, at = r[key]
+            print(f"#   R-{name}: d1 = {d1:+.4f}, d3 = {d3:+.4f}, levels closest at Q = {at:.4f}: {dist:.4f} gamma")
+    for sign, (d1, d3, dist, at) in r["halves"].items():
+        print(f"#   one half, flipped site {'even' if sign > 0 else 'odd '}: d1 = {d1:.1e}, d3 = {d3:.1e}, "
+              f"levels closest at Q = {at:.4f}: {dist:.1e} gamma")
+        assert max(abs(d1), abs(d3)) < 1e-12 and dist < 1e-6, "a pair of one half does not meet"

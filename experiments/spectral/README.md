@@ -39,7 +39,7 @@ Spectral structure at fixed N: F89, Route B, monodromy, Galois groups, exception
 - [The end-bond crossing at N=4 and N=5](ROUTE_B_OTHER_N_UNFOLDING.md)
 - [The seed holonomy is the third clock: generic EP2 geometry, not Π's Z₄](SEED_HOLONOMY_THIRD_CLOCK.md)
 - [Signal Processing View: Quantum Dynamics as Classical Coupled Oscillators](SIGNAL_PROCESSING_VIEW.md)
-- [Slow-Mode R-Parity Decomposition: F86 Lives in R-Even, a Parallel R-Odd Channel Awaits a Probe](SLOW_MODE_R_PARITY.md)
+- [Slow-Mode R-Parity Decomposition: F86 Lives in R-Even, and at Even N the R-Odd Half Repeats It](SLOW_MODE_R_PARITY.md)
 - [Spectral Form Factor of the Palindromic Liouvillian](SPECTRAL_FORM_FACTOR.md)
 - [The Star Spread: Im_max = J·N/2, and What That Does and Does Not Distinguish](STAR_CONFOCAL_LIMIT.md)
 - [The Chain's Density-Wave Survivor is Spin-Flip-Odd and Reflection-Odd](SURVIVOR_FLIP_AND_REFLECTION_ODD.md)

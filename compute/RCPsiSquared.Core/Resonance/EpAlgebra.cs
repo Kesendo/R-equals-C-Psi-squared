@@ -10,8 +10,7 @@ namespace RCPsiSquared.Core.Resonance;
 /// point Q_EP = 2/g_eff, where the two eigenvalues coalesce at λ_± = −4γ₀·k.</para>
 ///
 /// <para>The slowest mode k=1 sets a universal e-folding time t_peak = 1/(4γ₀),
-/// independent of c, N, n, and bond position. Bit-exact verified against full block-L
-/// numerics across all tested cases.</para>
+/// independent of c, N, n, and bond position.</para>
 /// </summary>
 public static class EpAlgebra
 {

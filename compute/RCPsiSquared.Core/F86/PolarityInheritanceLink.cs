@@ -230,8 +230,8 @@ public sealed class PolarityInheritanceLink : Claim
         "Q_peak structure that requires per-orbit witness decomposition. The N=5..8 pinned " +
         "table stands as a frozen empirical anchor at fixed grid; extension to higher N must " +
         "decompose by F71 orbit rather than by Endpoint/Interior bond-class label alone. " +
-        "σ_0 → 2√2 (Item 5 conjecture) holds at N=9 (σ_0=2.8484, 1.0070·2√2) and N=10 " +
-        "(σ_0=2.8525, 1.0085·2√2), approaching from above with O(1%) deviation.";
+        "σ_0 passes 2√2 at N=7 and goes on rising, 2.8484 at N=9 and 2.8525 at N=10, toward " +
+        "≈ 2.8629 (SigmaZeroCommutatorNormClaim).";
 
     /// <summary>Tier 2 reflection: a Tier 1 sub-result (the closed-form composition for r_Q
     /// via BareDoubledPtfXPeak · Q_EP) DID land in the Direction (α) attempt, but does not by

@@ -867,8 +867,8 @@ The sign
 law is owned in at least six places, none of them about F157:
 [PROOF_COLLISION_GAP_ODD_ORDERS](PROOF_COLLISION_GAP_ODD_ORDERS.md) §(b) states it as *"which
 sector one is in is decided by the parity of k"*;
-[SLOW_MODE_R_PARITY](../../experiments/spectral/SLOW_MODE_R_PARITY.md) derives it, *"b_k is R-even when k
-is odd, R-odd when k is even"*; [PROOF_K_PARTNERSHIP](PROOF_K_PARTNERSHIP.md) writes
+[SLOW_MODE_R_PARITY](../../experiments/spectral/SLOW_MODE_R_PARITY.md) derives it as an operator statement,
+R·b_k·R⁻¹ = (−1)^{k+1}·P·b_k with P the fermion parity; [PROOF_K_PARTNERSHIP](PROOF_K_PARTNERSHIP.md) writes
 Rψ_k = (−1)^{k+1}ψ_k and credits F71; [HANDSHAKE_GEOMETRY](../../hypotheses/HANDSHAKE_GEOMETRY.md) carries it with a
 carrier-parity generalization (−1)^{k−c}; `Diagnostics/Ptf/DefectReadingEquivarianceClaim.cs`
 types it Tier 1; and `compute/MirrorWorld/Formulas.cs` holds it as a member,

@@ -5,10 +5,10 @@ R-parity and track the two slowest non-stationary modes in each block.
 EP coalescence appears as the Re-gap |Re(λ_1) − Re(λ_2)| reaching a local
 minimum while the Im-gap opens (complex-conjugate pair regime).
 
-Standard F86 Endpoint Q_peak at small N ≈ 1.15 (= 2/g_eff with g_eff ≈ 1.74).
-The R-even block contains F86's channel-uniform L_eff so its EP should
-correspond to the standard F86 prediction. The R-odd block is independent;
-if its slowest pair coalesces at a different Q, that is a new diagnostic.
+Standard F86 Endpoint Q_EP at small N ≈ 1.15 (= 2/g_eff with g_eff ≈ 1.74).
+What the sweep shows is another feature, the slow density waves: at the end it
+locates, per block, the Q at which the slowest non-stationary mode reaches −2γ₀,
+and prints the coefficient A of its rate A·Q²·γ₀ at small Q.
 
 Run: python simulations/spectral/r_parity_q_sweep.py [N]
   N = chain length (default 4; practical 4, 5)
@@ -104,3 +104,18 @@ for Q in Q_grid:
           f"({e2.real:+.5f},{e2.imag:+.5f}) | {re_gap_e:.6f}   | "
           f"({o1.real:+.5f},{o1.imag:+.5f}) | "
           f"({o2.real:+.5f},{o2.imag:+.5f}) | {re_gap_o:.6f}")
+
+
+def slowest(basis, Q):
+    """Rate of the slowest non-stationary mode of one R-block, in units of γ₀."""
+    rates = -np.linalg.eigvals(basis.T @ build_L(N, 1.0, Q) @ basis).real
+    return min(rates[rates > 1e-7])
+
+
+print()
+for name, basis in (("R-even", even_basis), ("R-odd ", odd_basis)):
+    lo, hi = 1.0, 3.0
+    while hi - lo > 1e-3:
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if slowest(basis, mid) < 2 - 1e-6 else (lo, mid)
+    print(f"# {name}: slowest mode reaches −2γ₀ at Q = {hi:.2f}; A = {slowest(basis, 0.02) / 0.02**2:.3f} at Q = 0.02")

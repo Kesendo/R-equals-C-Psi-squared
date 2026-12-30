@@ -101,7 +101,7 @@ The R-even-only clusters (18 + 2 + 2 = 22) plus the silent kernel (18) account f
 
 In the JW-Bogoliubov basis, single-particle modes are labelled by k ∈ {1, ..., N}. The single-particle dispersion ε(k) = 2cos(πk/(N+1)) satisfies ε(N+1−k) = −ε(k), i.e. the momentum mirror k ↔ N+1−k is the particle-hole map on Bogoliubov modes.
 
-On the open chain, site-reflection R does not act as this momentum reversal: it maps b_k to (−1)^(k+1)·P·b_k with P the fermion parity ([Slow-Mode R-Parity](SLOW_MODE_R_PARITY.md), Step 3), so a bilinear b_p†·b_q carries the R-sign (−1)^(p+q), and particle-hole partners carry opposite signs at even N. The candidate split below was read under the momentum-reversal premise and is not re-derived with that action:
+On the open chain, site-reflection R does not act as this momentum reversal: it maps b_k to (−1)^(k+1)·P·b_k with P the fermion parity ([Slow-Mode R-Parity](SLOW_MODE_R_PARITY.md), Step 3), so a bilinear b_p†·b_q carries the R-sign (−1)^(p+q), and particle-hole partners carry opposite signs at even N; b_p·b_q carries the opposite sign, −(−1)^(p+q). With ε₃ = −ε₂ and ε₄ = −ε₁ the frequency ε₁ + ε₂ = √5 belongs to b₁·b₂, b₃·b₄, b₁†·b₃ and b₂†·b₄, all R-even, and ε₁ − ε₂ = 1 to b₁†·b₂, b₃†·b₄, b₁·b₃ and b₂·b₄, all R-odd. So at N = 4:
 - Sum-type bilinears (operators on Bogoliubov modes (p, q) with both same particle-hole sign) are R-EVEN.
 - Difference-type bilinears (one particle, one hole) are R-ODD.
 
@@ -167,7 +167,7 @@ The earlier notebook tried to unify four threads in one geometric picture:
 
 - **F80 Spec(M) = ±2i·Spec(H):** At N=4 Π²-odd, M's nontrivial Im eigenvalues are exactly {±2√5, ±2} (F80 numerical verification). Our axis-modes Im distribution carries both under the one factor 2 of F80's sign-walk (cluster value 2|c|·|±ε₁ ± ε₂|): the sum-type ±√5 = ε₁ + ε₂ (R-even-only, 18 modes) maps to M's ±2√5, and the difference-type ±1 = ε₁ − ε₂ (R-odd-only, 20 modes) maps to M's ±2. The richer Im set of the Π²-even XY-summed Hamiltonian (±1, ±φ², ±√5+φ, etc.) reflects its richer many-body spectrum, which is no longer Π-projected.
 - **F86B golden-ratio observation:** Integer combinations of {φ, 1/φ, 1, √5} are concretely identified as Majorana-bilinear sums on the single-particle dispersion {±φ, ±1/φ}.
-- **Slow-mode end of the spectrum (Re(λ) ≈ 0):** the same R-parity decomposition sorts the slow-mode landscape too. The stationary subspace is exclusively R-even at every tested N; the first slow band (Re=−2γ₀) is R-balanced; F86's L_eff lives entirely in R-even, with a parallel R-odd channel invisible to standard F86 probes. See [the slow-mode R-parity decomposition](SLOW_MODE_R_PARITY.md).
+- **Slow-mode end of the spectrum (Re(λ) ≈ 0):** the same R-parity decomposition sorts the slow-mode landscape too. The stationary subspace is exclusively R-even at every tested N; the first slow band (Re=−2γ₀) is R-balanced; F86's L_eff lives entirely in R-even, and on its coherences the R-odd half is at every even N the complex conjugate of the R-even one. See [the slow-mode R-parity decomposition](SLOW_MODE_R_PARITY.md).
 
 ---
 
@@ -180,7 +180,7 @@ The earlier notebook tried to unify four threads in one geometric picture:
 
    The qualitative pattern (Im-cluster decomposition into integer combinations of single-particle dispersion) holds at N=6. The quantitative details (silent-mode count, R-even/R-odd balance, axis-layer protection) do NOT generalize directly from N=4. N=4's specific silent-mode richness appears to be a small-N coincidence tied to the golden-ratio degeneracy structure.
 
-2. **Odd N (N=3, 5): ill-posed as written.** For odd N, n_XY = N/2 is not integer, so there is no exact axis layer at Re(λ) = −Nγ₀ on the absorption grid. The Majorana zero mode at k = (N+1)/2 (which motivated the original question) instead manifests in the V_inter SVD R-parity split at odd N (σ_0⁺ ≠ σ_0⁻ at N=3, 5; σ_0⁺ = σ_0⁻ at N=4, 6), documented in [Slow-Mode R-Parity](SLOW_MODE_R_PARITY.md) "V_inter SVD R-parity decomposition" section. The odd-N structural effect is real and characterised, just not in the axis-layer language.
+2. **Odd N (N=3, 5): ill-posed as written.** For odd N, n_XY = N/2 is not integer, so there is no exact axis layer at Re(λ) = −Nγ₀ on the absorption grid. What odd N does change is the coupling V_inter between the coherences with one flipped site and those with three: its largest singular value is the same in both R-blocks at every even N and differs at N = 3 and 5 ([Slow-Mode R-Parity](SLOW_MODE_R_PARITY.md), Steps 6 and 7). The reason there is what the mirror does to the parity of the flipped site, not the zero mode at k = (N+1)/2.
 
 3. **Whether R and Π act alike across the degenerate axis blocks: open.** The finite
    R-parity census was read through a momentum-reversal lens, which the open
