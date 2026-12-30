@@ -66,8 +66,7 @@ def framework_prediction(terms, t=0.8, gamma_Z=0.1, J=1.0):
 
     H = _build_bilinear(N, bonds, terms) * J
     L = lindbladian_z_dephasing(H, [gamma_Z] * N)
-    rho_t_vec = expm(L * t) @ rho_0.flatten('F')
-    rho_t = rho_t_vec.reshape(2 ** N, 2 ** N, order='F')
+    rho_t = (expm(L * t) @ rho_0.flatten()).reshape(2 ** N, 2 ** N)
     return reduce_q1_out(rho_t)
 
 

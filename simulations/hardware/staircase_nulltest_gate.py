@@ -31,6 +31,9 @@ sys.path.insert(0, 'simulations')
 from framework.lindblad import lindbladian_general
 from framework.pauli import _site_op_kron, pauli_matrix
 
+# The framework's generator acts on row-stacked rho; this gate stacks by columns throughout, which turns the sign of <Y>
+# and with it of every fringe. It stays as frozen: the verdicts read |C| and Z, and of the frequency only the size is
+# predicted (P4). Stacked by rows, a coefficient zeta_c shifts the frequency of C = <X> + i<Y> by -4*zeta_c.
 rng = np.random.default_rng(31415)
 N = 3
 D = 2**N

@@ -232,11 +232,11 @@ def test_sector_populations_conserved_under_xy_z_dephasing():
 
     # Propagate to several timepoints and verify p stays fixed
     L = chain.L
-    rho_vec_0 = rho_0.flatten('F')
+    rho_vec_0 = rho_0.flatten()
     d_phys = 2 ** N
     for t in (0.1, 1.0, 5.0):
         rho_vec_t = expm(L * t) @ rho_vec_0
-        rho_t = rho_vec_t.reshape(d_phys, d_phys, order='F')
+        rho_t = rho_vec_t.reshape(d_phys, d_phys)
         p_t = fw.sector_populations(rho_t, N=N)['p']
         assert np.allclose(p_t, p_0, atol=1e-9), \
             f"sector populations drifted at t={t}: max |Δp| = {np.max(np.abs(p_t - p_0)):.2e}"

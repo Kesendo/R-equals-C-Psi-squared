@@ -39,29 +39,18 @@ Z2 = np.array([[1, 0], [0, -1]], dtype=complex)
 SM = np.array([[0, 1], [0, 0]], dtype=complex)
 SP = SM.conj().T
 
-# The framework's vec convention, read off lindbladian_general's kron structure:
-# L @ vec(rho) with rho flattened the same way palindrome_residual's transform
-# flattens Pauli strings ('F'). We PIN the convention empirically below (gate),
-# rather than trusting either docstring.
 
 
-def vec_F(rho):
-    return rho.flatten("F")
+def vec(rho):
+    """Row stacking, the order the framework's generators act on; the gate in main() pins it."""
+    return rho.flatten()
 
 
-def devec_F(v, d):
-    return v.reshape((d, d), order="F")
+def devec(v, d):
+    return v.reshape(d, d)
 
 
-def vec_C(rho):
-    return rho.flatten("C")
-
-
-def devec_C(v, d):
-    return v.reshape((d, d), order="C")
-
-
-def zdot_at_state(L_vec, rho, N, vec, devec):
+def zdot_at_state(L_vec, rho, N):
     """d<Z_l>/dt at state rho: propagate rho through L once (no entry inspection)."""
     d = 2 ** N
     rdot = devec(L_vec @ vec(rho), d)
@@ -90,23 +79,20 @@ def main():
     print("S4 grounding: is f81_violation the identity-state polarization velocity?")
     print("=" * 88)
 
-    # Gate: pin the vec convention empirically. Known truth: pure sigma- at
-    # rate g on N=1 from |1><1| must give d<Z>/dt = +2g (z=-1, dz/dt=g(1-z)).
-    g = 0.01
+    # Gate. The stacking: under H = (w/2) Z the state |+><+| turns toward +Y, d<Y>/dt = +w; column stacking gives -w.
+    # (d<Z>/dt is the same in both.) The jump: pure sigma- at rate g from |1><1| gives d<Z>/dt = +2g (dz/dt = g(1-z)).
+    g, w = 0.01, 0.13
+    Y2 = np.array([[0, -1j], [1j, 0]])
+    turn = build_L((w / 2) * Z2, [0.0], [0.0], [0.0], 1)
+    ydot = float(np.real(np.trace(Y2 @ devec(turn @ vec(np.full((2, 2), 0.5, dtype=complex)), 2))))
     L1 = build_L(np.zeros((2, 2), dtype=complex), [0.0], [g], [0.0], 1)
-    rho_e = np.array([[0, 0], [0, 1]], dtype=complex)  # |1><1|
-    zF = zdot_at_state(L1, rho_e, 1, vec_F, devec_F)[0]
-    zC = zdot_at_state(L1, rho_e, 1, vec_C, devec_C)[0]
+    z1 = zdot_at_state(L1, np.array([[0, 0], [0, 1]], dtype=complex), 1)[0]
     print()
-    print(f"  vec-convention gate (truth: d<Z>/dt = +2g = {2*g}):  'F': {zF:+.6f}   'C': {zC:+.6f}")
-    if abs(zF - 2 * g) < 1e-12:
-        vec, devec, conv = vec_F, devec_F, "F"
-    elif abs(zC - 2 * g) < 1e-12:
-        vec, devec, conv = vec_C, devec_C, "C"
-    else:
-        print("  ABORT: neither convention reproduces the known velocity.")
+    print(f"  vec-convention gate: d<Y>/dt = {ydot:+.6f} (truth +w = {w}), d<Z>/dt = {z1:+.6f} (truth +2g = {2*g})")
+    if abs(ydot - w) > 1e-12 or abs(z1 - 2 * g) > 1e-12:
+        print("  ABORT: the generator does not act on row-stacked rho.")
         sys.exit(1)
-    print(f"  -> framework builders act on '{conv}'-flattened rho. GATE PASS")
+    print("  -> framework builders act on row-stacked rho. GATE PASS")
 
     # (1) + (2): the fitted Kingston L, identity-state velocity by propagation
     print()
@@ -118,7 +104,7 @@ def main():
         H = (omega / 2.0) * sum(site_op(2, l, "Z") for l in range(2))
         L_fit = lindbladian_z_plus_t1(H, [gz, gz], [gt1, gt1])
         rho_id = np.eye(4, dtype=complex) / 4.0
-        v = zdot_at_state(L_fit, rho_id, 2, vec, devec)
+        v = zdot_at_state(L_fit, rho_id, 2)
         pack = (2 ** (2 - 1)) * np.sqrt(sum(x * x for x in v))
         # independent reference from the scout: F82 closed form of gt1
         ref = np.sqrt(2 * gt1 * gt1) * 2
@@ -131,7 +117,7 @@ def main():
     H1 = 0.065 * Z2  # the omega=0.13 drive, present to keep it honest
     for c in [0.0, 0.003, 0.01, 0.05]:
         L1t = build_L(H1, [0.1], [0.007 + c], [c], 1)
-        v = zdot_at_state(L1t, np.eye(2, dtype=complex) / 2, 1, vec, devec)[0]
+        v = zdot_at_state(L1t, np.eye(2, dtype=complex) / 2, 1)[0]
         print(f"      c = {c:<6}: v = {v:+.10f}   (predicts +0.007 for every c)")
 
     # (4) the R2 measurement recipe on the exact generator: a = z_inf / T1

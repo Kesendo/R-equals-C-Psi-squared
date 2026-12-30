@@ -32,8 +32,8 @@ non_local, and the full 1024-map scan runs only if all of those miss. For the
 36 combos here the cheap branches always resolve, so the expensive scan is never
 reached in practice; it remains as the guarantee for any future unresolved combo.
 
-Convention note: all superoperators live in the COLUMN-STACK vec basis
-(flatten('F')), the convention used by both simulations/pi_operator_entanglement.py
+Convention note: all superoperators live in the ROW-STACK vec basis
+(rho.flatten()), the convention used by both simulations/pi_operator_entanglement.py
 and the framework's lindbladian_z_dephasing. Per-site maps use the standalone
 index convention I, X, Y, Z = 0, 1, 2, 3 (NOT the framework's Klein bits), since
 the reused builders live in pi_operator_entanglement.py. We reuse those builders

@@ -154,5 +154,5 @@ def test_F84_pauli_string_boundary():
     assert violation([np.sqrt(g) * (np.eye(2, dtype=complex) - Z) / 2], 1) == 0.0
     L = lindbladian_general(np.zeros((2, 2), dtype=complex), [tilt])
     rho_id = np.eye(2, dtype=complex) / 2
-    rdot = (L @ rho_id.flatten('F')).reshape(2, 2, order='F')
+    rdot = (L @ rho_id.flatten()).reshape(2, 2)
     assert abs(np.real(np.trace(Z @ rdot))) < 1e-14

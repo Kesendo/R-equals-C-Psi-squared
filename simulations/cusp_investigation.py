@@ -76,8 +76,7 @@ def main():
     print('-' * 90)
     for t in t_grid:
         cpsi_t = cpsi_bell_plus(0.0, 0.0, gamma, t)
-        rho_t_vec = expm(L * t) @ rho_0.flatten('F')
-        rho_t = rho_t_vec.reshape(2 ** N, 2 ** N, order='F')
+        rho_t = (expm(L * t) @ rho_0.flatten()).reshape(2 ** N, 2 ** N)
         rho_t = 0.5 * (rho_t + rho_t.conj().T)
         decomp = fw.d_zero_decomposition(rho_t, chain)
         sp = fw.sector_populations(rho_t, N=N)
@@ -100,8 +99,7 @@ def main():
     print()
     print(f'Off-diagonal coherence ρ_{{00,11}}(t) = 0.5·exp(-4γt) (analytic):')
     for t in [0.0, t_cusp/2, t_cusp, 2*t_cusp]:
-        rho_t_vec = expm(L * t) @ rho_0.flatten('F')
-        rho_t = rho_t_vec.reshape(4, 4, order='F')
+        rho_t = (expm(L * t) @ rho_0.flatten()).reshape(4, 4)
         analytic = 0.5 * np.exp(-4 * gamma * t)
         numerical = np.real(rho_t[0, 3])
         print(f'  t={t:.4f}: analytic={analytic:.4f}, numerical={numerical:.4f}')

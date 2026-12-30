@@ -270,10 +270,11 @@ def _build_bilinear(N, bonds, terms):
 def lindbladian_general(H, c_ops):
     """General Lindbladian L(ρ) = -i[H, ρ] + Σ_k (c_k ρ c_k† − ½{c_k†c_k, ρ}).
 
-    c_ops: list of Lindblad jump operators (each a d×d matrix). Returned in the
-    operator-vec convention used throughout this repository (flatten('F')):
+    c_ops: list of Lindblad jump operators (each a d×d matrix). Acts on
+    rho.flatten(), the rows of rho one after the other:
         L = -i(H⊗I - I⊗Hᵀ) + Σ_k [ c_k ⊗ c_k* − ½(c_k†c_k ⊗ I) − ½(I ⊗ (c_k†c_k)ᵀ) ].
-    Compatible with `_vec_to_pauli_basis_transform` and `palindrome_residual`.
+    `_vec_to_pauli_basis_transform` below stacks the Pauli strings by columns, which turns the
+    sign of every string with an odd number of Y's.
     """
     if not np.allclose(H, H.conj().T):
         raise ValueError("Hamiltonian H must be Hermitian.")

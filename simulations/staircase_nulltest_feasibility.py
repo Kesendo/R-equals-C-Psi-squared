@@ -146,11 +146,11 @@ c_ops_coll = c_ops + [0.15 * sum(cvec[l] * _site_op_kron(Z, l, N) for l in range
 def cell_traj_manual(s, c_ops_use):
     from scipy.linalg import expm
     L = lindbladian_general(H0, c_ops_use)
-    r0 = rho_init(s).flatten('F')
+    r0 = rho_init(s).flatten()
     i, j = cell_indices(s)
     out = np.empty(len(T_GRID), dtype=complex)
     for k, t in enumerate(T_GRID):
-        rho_t = (expm(L * t) @ r0).reshape(2**N, 2**N, order='F')
+        rho_t = (expm(L * t) @ r0).reshape(2**N, 2**N)
         out[k] = rho_t[j, i]
     return out
 
