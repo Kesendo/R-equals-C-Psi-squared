@@ -171,7 +171,7 @@ public static class ConfirmationsRegistry
                 "of a 2-qubit ρ. Initial state (|D_0⟩+|D_1⟩)/√2 saturates Theorem 1 at 88.2% of the 1/4 ceiling on Kingston q13–q14. " +
                 "The Theorem-3 closed-form trajectory C_block(t) = (1/4)·exp(-4γ·t) fits the 5 t-points with R² = 0.9977 (pristine log-linear decay). " +
                 "Fitted γ_fit = 1.795e-3 μs⁻¹ corresponds to T2_eff = 278.5 μs from the C_block decay alone, vs T2_min = 480 μs from the morning calibration; " +
-                "the 1.72× speedup quantifies the gate-noise + readout contribution beyond pure single-qubit T2 dephasing. " +
+                "the block fades 1.72× faster than that T2 says. The rate is the slope of a fit with a free intercept, so a preparation or readout error that scales all five points alike cannot account for it; what does is open. " +
                 "First Tier-2-Verified hardware anchor for the Mandelbrot 1/4 boundary on a state engineered to sit on it.",
             QubitPath: new[] { 13, 14 }),
 

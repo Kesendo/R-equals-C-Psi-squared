@@ -67,15 +67,16 @@ public sealed class DickeSuperpositionQuarterPi2Inheritance : Claim, IF99AnchorB
     public IReadOnlyList<double> F99AnchorValues { get; } = Array.Empty<double>();
 
     /// <inheritdoc />
-    /// <remarks>DickeSuperposition Theorem 1 is a
-    /// <see cref="DickeAnchorRole.Direct"/> claim about
-    /// <see cref="DickeAnchor.KIntermediate"/>: the C_block saturation at
-    /// 1/4 occurs on the uniform K-intermediate Dicke superposition
-    /// (|D_n⟩+|D_{n+1}⟩)/√2 at γ=1/2 (uniform amplitude c=1). Theorem 2's
-    /// AM-GM equality condition p_n = p_{n+1} = 1/2 is the K-intermediate
-    /// case. This claim is therefore Dicke-Direct (about the K-intermediate
-    /// anchor's static behaviour) while being F99-Parent (the 1/4 it derives
-    /// lives in C_block algebra, not on the F86b α-axis).</remarks>
+    /// <remarks>Theorem 1 holds at every N and n, so its superposition
+    /// (|D_n⟩+|D_{n+1}⟩)/√2 meets all three <see cref="DickeAnchor"/> cases:
+    /// C_block = 1/4 at γ = ⟨X⊗N⟩ = 1, 1/2 and 0 alike. The 1/2 of
+    /// Theorem 2's equality condition p_n = p_{n+1} = 1/2 is a population,
+    /// not the γ = 1/2 of the K-intermediate case. The claim is listed at
+    /// <see cref="DickeAnchor.KIntermediate"/> beside F98, which starts from
+    /// that member and takes this claim as its static side
+    /// (<see cref="KIntermediateAsymptoteQuarterInheritance.StaticSide"/>).
+    /// It is F99-Parent, since the 1/4 it derives lives in C_block algebra,
+    /// not on the F86b α-axis.</remarks>
     public DickeAnchorRole DickeRole => DickeAnchorRole.Direct;
 
     /// <inheritdoc />

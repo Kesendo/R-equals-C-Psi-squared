@@ -8,8 +8,9 @@ summed |rho_ab|^2 at even and at odd heights. Then
 
 and every block between n and n+1 excitations lies at odd heights.
 
-Sections 1 to 4 are exact (integers, fractions, sympy). Section 5 compares slopes with the
-bound 2 gamma_min; its two single states, the pump and the turn without light are exact.
+Sections 1 to 4 are exact (integers, fractions, sympy). In section 5 the comparison of slopes with
+the bound 2 gamma_min is in floats; its two single states, the slope of any pure state, the state the
+pump holds and the turn without light are exact; the pump rate on the level is a numerical root.
 Section 6 prints the page's table from the stored Kingston run; its shot noise is simulated.
 
 Run: python simulations/who_sits_on_the_quarter.py      (a few seconds)
@@ -134,6 +135,46 @@ for N, n, p in [(1, 0, F(1, 4)), (3, 1, F(9, 13)), (3, 1, F(1, 2)), (4, 2, F(13,
     check(f"N={N}, n={n}, p={p}: C_block = {c} = p(1-p), overlap {over} = (1-2p)^2 = 1 - 4 C_block, roots {sorted(map(str, roots))}",
           c == p * (1 - p) and over == (1 - 2 * p) ** 2 == 1 - 4 * c and roots == {p, 1 - p})
 
+print("   the turn by any angle: overlap = sum over d of W_d cos(d theta), d the difference of the two counts")
+
+
+def overlap_turned(m, N, theta):
+    """Tr(m U m U+) with U = diag(1, e^(i theta)) on every qubit, as a product of matrices."""
+    U = sp.eye(1)
+    for _ in range(N):
+        U = sp.kronecker_product(U, sp.diag(1, sp.exp(sp.I * theta)))
+    return sp.simplify(sp.expand((m * U * m * U.H).trace(), complex=True))
+
+
+def by_label(sq, N, label):
+    out = [0] * (N + 1)
+    for a, b in product(range(2 ** N), repeat=2):
+        out[label(a, b)] += sq[a][b]
+    return out
+
+
+draw = np.random.default_rng(60)                             # a generator of its own, the draws of section 5 stay as they are
+bad = bad_h = 0
+for N in (1, 2, 2, 3):                                       # mixed states with integer entries, a turn by 60 degrees
+    A = draw.integers(-2, 3, (2 ** N, 2)) + 1j * draw.integers(-2, 3, (2 ** N, 2))
+    m = sp.Matrix(2 ** N, 2 ** N, lambda a, b: sum((int(q.real) + sp.I * int(q.imag)) for q in (A[a] * A[b].conj())))
+    sq = [[int(sp.expand(m[a, b] * sp.conjugate(m[a, b]))) for b in range(2 ** N)] for a in range(2 ** N)]
+    direct = overlap_turned(m, N, sp.pi / 3)
+    by_count, by_height = (sum(w * sp.cos(d * sp.pi / 3) for d, w in enumerate(by_label(sq, N, label)))
+                           for label in (lambda a, b: abs(pop(a) - pop(b)), lambda a, b: pop(a ^ b)))
+    bad += sp.simplify(direct - by_count) != 0
+    bad_h += sp.simplify(direct - by_height) != 0
+check(f"four mixed states turned by 60 degrees: {bad} misses; with the height in the place of d {bad_h} misses, so the check can fail", bad == 0 and bad_h > 0)
+r2, r3, r6 = (1 / sp.sqrt(k) for k in (2, 3, 6))
+for name, N, v, want in [                                    # overlaps at 60, 90 and 180 degrees, on the ceiling 3/4, 1/2, 0
+        ("on the ceiling, (|001> + (|011> + i sqrt2 |110>)/sqrt3)/sqrt2", 3, {1: r2, 3: r6, 6: sp.I * r3}, ("3/4", "1/2", "0")),
+        ("(|000>+|111>)/sqrt2", 3, {0: r2, 7: r2}, ("0", "1/2", "0")),
+        ("(|00>+|11>)/sqrt2", 2, {0: r2, 3: r2}, ("1/4", "0", "1")),
+        ("two qubits along X", 2, {a: sp.Rational(1, 2) for a in range(4)}, ("9/16", "1/4", "0"))]:
+    vec = sp.Matrix([v.get(a, 0) for a in range(2 ** N)])
+    got = [overlap_turned(vec * vec.H, N, sp.pi / k) for k in (3, 2, 1)]
+    check(f"{name}: {', '.join(map(str, got))} at 60, 90, 180 degrees", got == [sp.Rational(w) for w in want])
+
 print("3. The level: two pure states with CPsi = purity * (sum of moduli)/3 = 1/4")
 co, si = sp.sqrt((1 + sp.sqrt(7) / 4) / 2), sp.sqrt((1 - sp.sqrt(7) / 4) / 2)      # sin 2a = 3/4
 for name, v, conc_want, over_want in [("|00>, |10>", (co, 0, si, 0), 0, sp.Rational(7, 16)),
@@ -192,6 +233,21 @@ half[:2, :2] = 0.5                                           # (|00> + |01>)/sqr
 check(f"(|00>+|01>)/sqrt2, rate 0.25 where the terms differ: slope {slope(half, none, (0.25, 0.5))}, on the bound -2 * 0.25",
       slope(half, none, (0.25, 0.5)) == -0.5)
 check(f"the same with that qubit dark: slope {slope(half, none, (0.0, 0.5))}, it stays", slope(half, none, (0.0, 0.5)) == 0)
+bad = swapped = 0
+rates = (F(1, 7), F(2, 5), F(3, 11))
+for _ in range(60):                                          # any pure state of three qubits, integer amplitudes
+    v = [(int(a), int(b)) for a, b in draw.integers(-3, 4, (8, 2))]
+    p = [a * a + b * b for a, b in v]
+    entries = sum(2 * g * ((-1) ** ((a ^ b) >> l & 1) - 1) * p[a] * p[b] for l, g in enumerate(rates) for a in range(8) for b in range(8))
+    z = [sum(q * (-1) ** (a >> l & 1) for a, q in enumerate(p)) for l in range(3)]
+    formula = [-2 * sum(g * (sum(p) ** 2 - w * w) for g, w in zip(order, z)) for order in (rates, rates[::-1])]
+    bad += entries != formula[0]
+    swapped += entries != formula[1]
+check(f"any pure state, light alone: slope = -2 sum_l gamma_l (1 - <Z_l>^2): {bad} misses in 60; with the rates in the wrong order {swapped}",
+      bad == 0 and swapped > 0)
+pair = np.zeros((4, 4), complex)
+pair[np.ix_([0, 3], [0, 3])] = 0.5
+check(f"(|00>+|11>)/sqrt2, not on the ceiling, rates 0.25 and 0.5: slope {slope(pair, none, (0.25, 0.5))}", slope(pair, none, (0.25, 0.5)) == -1.5)
 worst = -np.inf
 for trial in range(2000):
     N = 1 + trial % 3
@@ -217,6 +273,13 @@ moves = [sp.expand((drift * s).trace()) for s in (sX, sY, sZ)]
 check("one qubit under light gamma and the jump |+><-| at rate kappa: x' = kappa (1 - x) - 2 gamma x, y and z only fade",
       [sp.expand(a - b) for a, b in zip(moves, (kap * (1 - x) - 2 * g * x, -(2 * g + kap / 2) * y, -kap / 2 * z))] == [0, 0, 0])
 check(f"at rest at x = {rest}", sp.simplify(moves[0].subs(x, rest)) == 0)
+still = r.subs({x: rest, y: 0, z: 0})
+cpsi = sp.simplify((still * still).trace() * (still[0, 1] + still[1, 0]))       # the coherences of one qubit add up to 1 at most
+q = sp.symbols("q", positive=True)                           # q = kappa/gamma
+on_level = [w for w in sp.Poly(sp.numer(sp.together(cpsi.subs(kap, q * g) - sp.Rational(1, 4))), q).nroots() if w.is_real and w > 0]
+check(f"at rest: C_block = x^2/4, CPsi = x (1 + x^2)/2; CPsi = 1/4 at one pump only, kappa/gamma = {on_level[0]:.5f}, x = {on_level[0] / (on_level[0] + 2):.5f}",
+      sp.simplify(still[0, 1] ** 2 - rest ** 2 / 4) == 0 and sp.simplify(cpsi - rest * (1 + rest ** 2) / 2) == 0 and len(on_level) == 1
+      and [f"{on_level[0]:.3f}", f"{on_level[0] / (on_level[0] + 2):.3f}"] == ["1.471", "0.424"])
 start = sp.Matrix([1, sp.I]) / sp.sqrt(2)                    # along +Y, on the ceiling
 back = []
 for t in (sp.pi / 4, sp.pi / 2):

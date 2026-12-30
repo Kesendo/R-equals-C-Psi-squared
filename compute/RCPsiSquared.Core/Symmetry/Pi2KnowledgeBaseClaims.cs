@@ -289,18 +289,15 @@ public sealed class BilinearApexClaim : Claim
 /// <see cref="BilinearApexClaim"/>: 1/4 = (1/2)² is the universal maximum value of any
 /// bilinear form p·(1−p) on [0,1], attained at the argmax p = 1/2. This is the calculus
 /// identity max_{p ∈ [0,1]} p(1−p) = 1/4 at p = 1/2, derivable from d/dp[p − p²] = 1 − 2p.
-/// The same maxval surfaces at three independent layers of the framework: the Mandelbrot
-/// cardioid cusp where R = CΨ²'s discriminant 1 − 4CΨ vanishes (PROOF_ROADMAP_QUARTER_BOUNDARY
-/// Layer 1), the Theorem 2 ceiling on the (popcount-n, popcount-n+1) coherence-block CΨ
-/// over any density matrix on 2^N (operationalised in F86/BlockCpsiTrajectory.cs +
-/// F86/BlockCpsiClosedForm.cs). Both are EXTREMA: a vanishing discriminant and an AM-GM
-/// maximum. A third layer was once counted here, the maximally-mixed purity at the dephasing
-/// horizon (PROOF_ASYMPTOTIC_SECTOR_PROJECTION), and it is withdrawn: Tr((I/d)²) = 1/d, which
-/// is 1/2 at d = 2 and reaches 1/4 only at d = 4. That is a value on a curve, not a maximum
-/// the structure forces, and the cited proof explicitly does not address CΨ = 1/4. It could be
-/// re-hung at d = 4, but then an extremum-list would carry one entry that is merely read off.
-/// Two forcing layers, not three, and that is the sharper statement: this framework's quarter
-/// comes from maximising a bilinear, not from counting a dimension.</summary>
+/// The same maxval surfaces at two layers of the framework: the Mandelbrot cardioid cusp
+/// where R = CΨ²'s discriminant 1 − 4CΨ vanishes (PROOF_ROADMAP_QUARTER_BOUNDARY Layer 1), and
+/// the Theorem 2 ceiling on the (popcount-n, popcount-n+1) coherence-block CΨ over any density
+/// matrix on 2^N (operationalised in F86/BlockCoherenceContent.cs). Both are maxima of x·(1−x):
+/// of CΨ = u·(1−u) over the real fixed points u = C(Ψ+R), and of p_n·p_{n+1} by AM-GM; without
+/// a real fixed point CΨ goes above 1/4, C_block never does. The maximally-mixed purity
+/// is not a third layer: Tr((I/d)²) = 1/d is 1/2 at d = 2 and 1/4 only at d = 4, a value on a
+/// curve and not a maximum the structure forces. This framework's quarter comes from maximising
+/// a bilinear, not from counting a dimension.</summary>
 public sealed class QuarterAsBilinearMaxvalClaim : Claim, IF99AnchorBearing
 {
     /// <inheritdoc />
@@ -334,7 +331,7 @@ public sealed class QuarterAsBilinearMaxvalClaim : Claim, IF99AnchorBearing
             yield return new InspectableNode("Mandelbrot cardioid cusp",
                 summary: "discriminant 1 − 4CΨ = 0 at CΨ = 1/4 = (1/2)²; factor 4 = 2² from completing the square (PROOF_ROADMAP_QUARTER_BOUNDARY Layer 1)");
             yield return new InspectableNode("Theorem 2 c-block ceiling",
-                summary: "C_block ≤ p_n · p_{n+1} ≤ 1/4 over any density matrix on 2^N, AM-GM-saturated at p_n = p_{n+1} = 1/2; chromaticity-universal (PROOF_BLOCK_CPSI_QUARTER Theorem 2; operationalised in F86.BlockCpsiTrajectory + F86.BlockCpsiClosedForm)");
+                summary: "C_block ≤ p_n · p_{n+1} ≤ 1/4 over any density matrix on 2^N, AM-GM-saturated at p_n = p_{n+1} = 1/2; chromaticity-universal (PROOF_BLOCK_CPSI_QUARTER Theorem 2; operationalised in F86.BlockCoherenceContent)");
             yield return new InspectableNode("maximally-mixed purity",
                 summary: "Tr((I/d)²) = 1/d, so the asymptotic-horizon purity of ρ_mm = I/2 is 1/2, not 1/4; the quarter appears in this family only at d = 4. NOT a third quarter-anchor beside the cardioid cusp and the Theorem 2 ceiling (PROOF_ASYMPTOTIC_SECTOR_PROJECTION does not address CΨ = 1/4)");
             yield return new InspectableNode("companion to BilinearApexClaim",

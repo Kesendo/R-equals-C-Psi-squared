@@ -18,7 +18,7 @@ The Heisenberg chain under Z-dephasing has (at least) two distinct decoherence e
 
 2. **The cusp exit** (saddle-node sheet): Bell-type states cross the Mandelbrot cusp at CΨ = 1/4, experience critical slowing, and thermalize within each occupied sector. After decoherence, only the population distribution across sectors survives: coherence is gone.
 
-These exits operate in different regions of CΨ-space (SE states at CΨ ≈ 0.07, Bell states at CΨ ≈ 0.33) and protect different things. They are not complementary halves of a unified mechanism; they are geometrically separated consequences of the sector structure.
+The exits protect different things. Of the states compared here, the SE states (psi_opt, W_5, sac_tuned_W5) start below 1/4 on every pair, and those with a Bell pair start above it on that pair. That is a property of these starts, not of the sector: a single excitation can also start above 1/4, or cross it on the way ([the corollary on W_N](#cψ0-for-w_n-analytical)). The exits are not complementary halves of a unified mechanism; both are consequences of the sector structure.
 
 ---
 
@@ -38,9 +38,9 @@ The theorem holds for any N, any graph topology, and any Z-dephasing profile. It
 
 CΨ = Tr(rho_pair^2) * L1_pair / (d_pair - 1), where rho_pair is the 2-qubit reduced density matrix of an adjacent pair. For a single-excitation state on N qubits, each pair's reduced state is obtained by tracing out N-2 qubits. This tracing reduces the purity: Tr(rho_pair^2) < 1 whenever the pair is entangled with the rest of the chain.
 
-The CΨ budget for SE states is geometrically limited. At t=0, a generic SE state on N=5 has CΨ_mean ≈ 0.07, a factor 3.4x below the cusp at 1/4. This gap grows with N because per-pair entanglement dilutes as the excitation spreads across more qubits.
+The CΨ budget of an evenly spread excitation is limited. At t=0, W_5 has CΨ = 0.069 on every pair, a factor 3.6 below the cusp at 1/4. (psi_opt, whose weight grows towards site 4, has 0.073 in the mean over neighbouring pairs and 0.155 on its best pair.) For W_N the gap grows with N: the normalized coherence of a pair is 2/(3N) and dilutes as the excitation spreads across more qubits.
 
-F60 in `docs/ANALYTICAL_FORMULAS.md` shows the same pattern for a different state class: GHZ_N starts at CΨ(0) = 1/(2^N - 1), which falls below 1/4 at N >= 3. The mechanism differs (GHZ spreads one coherence across 2^N dimensions; SE states spread across N dimensions), but the conclusion is the same: multi-qubit states that distribute coherence across large subspaces start geometrically below the cusp.
+F60 in `docs/ANALYTICAL_FORMULAS.md` has a low start for a different state class, read on the whole state and not on a pair: GHZ_N starts at CΨ(0) = 1/(2^N - 1), which falls below 1/4 at N >= 3. The mechanism differs: GHZ has one coherence among 2^N dimensions, SE states spread across N dimensions.
 
 The cusp crossing at CΨ = 1/4 requires strong coherence within one pair of qubits, as a Bell pair has it; the pair need not be entangled ([Who Sits on the Quarter](WHO_SITS_ON_THE_QUARTER.md#on-the-level-nothing-found)). A single excitation spread evenly over three or more sites starts without it (the corollary on W_N below).
 
@@ -198,8 +198,8 @@ The initial conclusion was "independent budgets." Tom pushed the analysis furthe
 
 | | Lens exit (SE states) | Cusp exit (multi-sector states) |
 |---|---|---|
-| Starting CΨ | below 1/4 for the spread states tested here | above 1/4 |
-| Crosses cusp? | No, for these | Yes |
+| Starting CΨ | below 1/4 for the spread states tested here | above 1/4 for the states with a Bell pair tested here; GHZ_N for N ≥ 3 starts below |
+| Crosses cusp? | No, for these | Yes, for those with a Bell pair |
 | What is protected | Coherences within sector | Pair purity |
 | Protection mechanism | Slow eigenmode (spectral gap) | Saddle-node bifurcation |
 | Asymptotic state | Maximally mixed in sector (N states) | Block-diagonal: maximally mixed per sector |
