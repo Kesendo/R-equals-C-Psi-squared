@@ -52,7 +52,7 @@ F100 ([proof](../proofs/PROOF_F100_C1_QPEAK_MIRROR_J_PARITY.md), Tier 1 derived)
 
 For the selected odd-chain profile, this makes those **framework readings** odd in `δ`. It does not make either reading a spectroscopic observable or assign its `Q_peak` coordinate to a material `Q`.
 
-F101 ([proof](../proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md), Tier 1 derived) is a separate γ-axis statement: with uniform coupling `J` and the proof's non-uniform per-site local-Z rate profile, the `c₁` bond-mirror deviation is odd in the anti-palindromic rate component. F101 is not an assertion about a physical SSH bath and does not extend the `Q_peak` statement to a non-uniform γ profile. The uniform local-Z choice used by F92 is a different selected condition.
+F101 ([proof](../proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md), Tier 1 derived) is a separate γ-axis statement: with uniform coupling `J` and the proof's non-uniform per-site local-Z rate profile, the `c₁` bond-mirror deviation is odd in the anti-palindromic rate component. The same holds for the per-bond `Q_peak` reading with `γ₀` the mean of the rates. F101 is not an assertion about a physical SSH bath. The uniform local-Z choice used by F92 is a different selected condition.
 
 ---
 

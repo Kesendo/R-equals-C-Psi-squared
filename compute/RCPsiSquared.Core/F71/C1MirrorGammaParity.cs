@@ -20,13 +20,13 @@ namespace RCPsiSquared.Core.F71;
 ///
 /// <list type="bullet">
 ///   <item>D ≡ 0 for every palindromic γ (γ_anti = 0), however non-uniform γ_sym is. F71
-///         never required uniform γ; it requires palindromic (R-symmetric) γ.</item>
+///         does not need uniform γ; a palindromic (R-symmetric) one is enough.</item>
 ///   <item>D(γ_sym, −γ_anti) = −D(γ_sym, γ_anti): exactly odd in γ_anti, all orders. The
 ///         Taylor series of D in γ_anti has odd powers only, so the breakdown is graceful
 ///         (leading-order linear in the per-site asymmetry), never a hard jump.</item>
 ///   <item>The leading coefficient κ_γ generically DEPENDS on γ_sym (Tier 2 empirical):
 ///         the parity argument fixes the oddness, not the coefficient. No closed form for
-///         κ_γ is held: it is ∂c₁/∂γ, and c₁ is read by a numerical fit. See the
+///         κ_γ is held: it is a derivative of c₁, and c₁ is read by a numerical fit. See the
 ///         κ section of <c>docs/proofs/PROOF_F101_C1_MIRROR_GAMMA_PARITY.md</c>.</item>
 /// </list>
 ///
@@ -38,11 +38,12 @@ namespace RCPsiSquared.Core.F71;
 /// F91 says the F71-refined diagonal-block spectrum depends only on γ_sym; F101 says the
 /// c₁ bond-mirror deviation lives in γ_anti.</para>
 ///
-/// <para>Scope: covers c₁ (closure-breaking coefficient, vac+SE probe states). The F86c
-/// Q_peak observable is NOT covered: its Q-axis Q = J/γ₀ is defined against a scalar γ₀,
-/// which a non-uniform γ profile does not provide; the γ_avg-anchored Q_peak route is a
-/// separable extension noted in the proof. Numerically witnessed with residuals ≤ 5e-9 at
-/// N=3,4,5 (<c>simulations/f71_nonuniform_gamma_verification.py</c>).</para>
+/// <para>c₁ is read from a reflection-symmetric start (the vac+SE probe states), numerically
+/// witnessed with residuals ≤ 5e-9 at N=3,4,5
+/// (<c>simulations/f71_nonuniform_gamma_verification.py</c>). The F86c per-bond Q_peak obeys
+/// the same law with γ₀ the mean of the rates, which a profile shares with its mirror image:
+/// K_b(Q, t; γ) = K_{N−2−b}(Q, t; F71(γ)) at every Q and t, witnessed at N=4,5,6
+/// (<c>simulations/f100_qpeak_nonuniform_j_verification.py --light</c>).</para>
 /// </summary>
 public sealed class C1MirrorGammaParity : Claim
 {
@@ -53,8 +54,7 @@ public sealed class C1MirrorGammaParity : Claim
     { }
 
     /// <summary>F71-palindromic component γ_sym = (γ + F71(γ))/2, where F71 maps site
-    /// l ↔ N−1−l. Palindromic by construction (γ_sym[l] = γ_sym[N−1−l]). The c₁
-    /// bond-mirror deviation D is blind to this component.</summary>
+    /// l ↔ N−1−l. Palindromic by construction (γ_sym[l] = γ_sym[N−1−l]).</summary>
     public static double[] PalindromicComponent(IReadOnlyList<double> siteGamma)
     {
         if (siteGamma is null) throw new ArgumentNullException(nameof(siteGamma));
@@ -67,7 +67,7 @@ public sealed class C1MirrorGammaParity : Claim
 
     /// <summary>F71-anti-palindromic component γ_anti = (γ − F71(γ))/2. Anti-palindromic
     /// by construction (γ_anti[l] = −γ_anti[N−1−l]); the deviation D is exactly odd in it,
-    /// and zero iff γ_anti is zero.</summary>
+    /// and so zero when γ_anti is zero.</summary>
     public static double[] AntiPalindromicComponent(IReadOnlyList<double> siteGamma)
     {
         if (siteGamma is null) throw new ArgumentNullException(nameof(siteGamma));
@@ -80,7 +80,7 @@ public sealed class C1MirrorGammaParity : Claim
 
     /// <summary>Norm ‖γ_anti‖ = sqrt(Σ_l γ_anti[l]²) of the anti-palindromic component:
     /// the deviation of γ from being F71-palindromic. Zero iff γ_l = γ_{N−1−l} for all l.
-    /// The c₁ bond-mirror deviation D vanishes iff this is zero.</summary>
+    /// The c₁ bond-mirror deviation D vanishes when this is zero.</summary>
     public static double PalindromicDeviation(IReadOnlyList<double> siteGamma)
     {
         double sum = 0.0;
@@ -108,13 +108,13 @@ public sealed class C1MirrorGammaParity : Claim
             yield return new InspectableNode("parity mechanism",
                 summary: "R-equivariance gives c₁(b;γ) = c₁(N−2−b;F71(γ)); hence D(b;F71(γ)) = −D(b;γ), exactly odd in γ_anti (all orders)");
             yield return new InspectableNode("palindromic survival",
-                summary: "D ≡ 0 for every palindromic γ (γ_anti = 0), however non-uniform γ_sym; F71 needs palindromic γ, not uniform γ");
+                summary: "D ≡ 0 for every palindromic γ (γ_anti = 0), however non-uniform γ_sym; palindromic γ is enough, uniform γ is not needed");
             yield return new InspectableNode("graceful breakdown",
                 summary: "Taylor of D in γ_anti has odd powers only → leading-order linear in the per-site asymmetry; no hard violation");
             yield return new InspectableNode("γ_sym-dependence (Tier 2 empirical)",
-                summary: "the leading coefficient κ_γ depends on γ_sym; parity fixes the oddness, not κ_γ; no closed form for κ_γ is held (∂c₁/∂γ, and c₁ is read by a fit; see PROOF_F101)");
-            yield return new InspectableNode("scope: c₁ only",
-                summary: "covers c₁ (closure-breaking coefficient); F86c Q_peak is not covered (its Q-axis needs a scalar γ₀); the γ_avg-anchored Q_peak route is a separable extension");
+                summary: "the leading coefficient κ_γ depends on γ_sym; parity fixes the oddness, not κ_γ; no closed form for κ_γ is held (it is a derivative of c₁, and c₁ is read by a fit; see PROOF_F101)");
+            yield return new InspectableNode("Q_peak as well",
+                summary: "with γ₀ the mean of the rates, which a profile shares with its mirror image, K_b(Q,t;γ) = K_{N−2−b}(Q,t;F71(γ)) at every Q and t; so the F86c per-bond ΔQ_peak(b) is odd in γ_anti too (simulations/f100_qpeak_nonuniform_j_verification.py --light)");
             yield return new InspectableNode("twin of F91",
                 summary: "observable-side counterpart of F91 (diagonal-block spectrum depends only on γ_sym); J-side counterpart is F100");
             yield return new InspectableNode("verified",

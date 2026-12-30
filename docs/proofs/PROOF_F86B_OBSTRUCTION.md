@@ -18,7 +18,7 @@ None of the six routes we tried reaches one, and each fails for a reason of its 
 
 g_eff is a position-dependent number downstream of a fit or projection. F100 and F101 meet a number of the same kind in the leading coefficient κ of the bond-mirror deviation, and no closed form is held there either. What the effort did return is the symmetry (F86a, F86c) and a common shape (F86b), not the numbers per (c, N, b).
 
-Until a route is found, these numbers are anchored empirically: the fitted (α, β) of F86b₂'s c=2 per-bond description, the κ spreads of F100's witness. They carry diagnostic value, since a deviation between predicted and measured reveals hardware deviation.
+Until a route is found, these numbers are anchored empirically: the fitted (α, β) of F86b₂'s c=2 per-bond description, the κ values on F100's page. They carry diagnostic value, since a deviation between predicted and measured reveals hardware deviation.
 
 ---
 

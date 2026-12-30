@@ -23,7 +23,11 @@ Write the base profile gamma_base(s) = gamma_sym + s * gamma_anti_dir. Predictio
   (c) D(b; s) = kappa_gamma * s + O(s^3) -- leading order linear; even powers
                                         vanish.
   (d) kappa_gamma generically DEPENDS on gamma_sym (Tier 2 empirical, no closed
-      form). This run maps the gamma_sym-dependence.
+      form).
+
+The number printed and recorded as `kappa` is the linear coefficient of one cubic
+fitted over the sweep. It differs by up to 1.04 from the slope kappa_gamma at s = 0,
+which f100_kappa_perturbation_diagnostic.py computes itself.
 
 c_1 is the EQ-018 closure-breaking coefficient (PROOF_C1_MIRROR_SYMMETRY): the
 first-order response of Sum_i ln(alpha_i) to a single-bond dJ probe, extracted

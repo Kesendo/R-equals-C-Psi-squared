@@ -71,27 +71,26 @@ public static class BlockSpectrumOpenQuestions
             "(the quartic dissipator)"),
 
         new OpenQuestion(
-            "Builder-side F100 anti-palindromic-J spectral-invariance regression test",
-            "F100 (Tier 1 derived; C1QPeakMirrorJParity) predicts that anti-palindromic per-bond " +
-            "J profiles give zero c₁/Q_peak mirror-deviation, while palindromic J profiles " +
-            "preserve the full F1 palindrome structure. Task A (commit 12f3edd) wired per-bond " +
+            "Builder-side regression test for per-bond J profiles (F92, F100)",
+            "F92: the spectra of the two diagonal mirror blocks depend on J only through the sums " +
+            "J_b + J_{N-2-b}. F100 (Tier 1 derived; C1QPeakMirrorJParity): the c₁/Q_peak " +
+            "mirror-deviation is zero for palindromic J. Task A (commit 12f3edd) wired per-bond " +
             "J support into KleinFourGroupSelfPairedRefinement.BuildSubBlockL and " +
             "LiouvillianSectorSweep (plus PauliHamiltonian.XYChain overloads), so the Builder " +
-            "can now run F100-territory J profiles directly. What is missing is a dedicated " +
+            "can now run such J profiles directly. What is missing is a dedicated " +
             "Builder-side regression test that sweeps {palindromic, anti-palindromic, generic} " +
-            "J profiles and asserts the predicted spectral invariance / asymmetry pattern, " +
+            "J profiles and asserts both, " +
             "exercising the per-bond plumbing end-to-end at N=4..6.",
             "Add a test (under compute/RCPsiSquared.Core.Tests/BlockSpectrum/) that builds " +
             "L via ComputeSpectrumPerBlock with palindromic J profiles (e.g. J = [1, 2, 1] " +
-            "for N=4) and anti-palindromic profiles (e.g. J = [1, -1, 1] for N=4), then " +
-            "verifies the F100-predicted c₁/Q_peak mirror-deviation pattern against an " +
+            "for N=4) and profiles anti-palindromic about their mean (e.g. J = [1.5, 1, 0.5] for N=4), then " +
+            "verifies the block spectra of F92 and the mirror-deviation of F100 against an " +
             "external full-L reference at N=4..6. Effort: S. Payoff: S (mostly regression " +
-            "coverage of the per-bond plumbing; F100 itself is Tier1Derived and verified " +
-            "independently at N=3,4,5 via the framework package).",
+            "coverage of the per-bond plumbing; F92 and F100 are Tier1Derived).",
             "compute/RCPsiSquared.Core/BlockSpectrum/KleinFourGroupSelfPairedRefinement.cs " +
             "(per-bond BuildSubBlockL overload; commit 12f3edd); " +
             "compute/RCPsiSquared.Core/Pauli/PauliHamiltonian.cs (XYChain per-bond overload); " +
             "compute/RCPsiSquared.Core/F71/C1QPeakMirrorJParity.cs (F100 typed claim); " +
-            "framework Confirmations: F100 (C1QPeakMirrorJParity)"),
+            "simulations/f100_qpeak_nonuniform_j_verification.py"),
     };
 }

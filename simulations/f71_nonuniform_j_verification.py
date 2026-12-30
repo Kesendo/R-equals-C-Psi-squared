@@ -20,9 +20,13 @@ J_sym palindromic (J_sym[b] = J_sym[N-2-b]) and J_anti_dir anti-palindromic
   (b) D(b; -s) = -D(b; +s)           -- exactly odd in s, all orders.
   (c) D(b; s) = kappa_b * s + O(s^3) -- leading order linear, generically
                                         kappa_b != 0; even powers vanish.
-  (d) kappa_b generically DEPENDS on J_sym. The memory prose "depends only on
-      J_anti" overshoots: the parity argument only forces oddness + vanishing
-      at s=0. This run maps the J_sym-dependence of kappa_b.
+  (d) kappa_b generically DEPENDS on J_sym: the parity argument only forces
+      oddness + vanishing at s=0.
+
+The number printed and recorded as `kappa` is the linear coefficient of ONE cubic
+fitted over the whole sweep. At |s| = 0.12 D is no cubic any more, so it is NOT the
+slope kappa_b at s = 0 and can have the other sign;
+f100_kappa_perturbation_diagnostic.py computes the slope itself.
 
 c_1 is the EQ-018 closure-breaking coefficient (PROOF_C1_MIRROR_SYMMETRY): the
 first-order response of Sum_i ln(alpha_i) to a single-bond dJ probe, extracted
@@ -309,8 +313,8 @@ def run_one_N(N, s_values):
 
 
 def analyse_N(N, c1, s_values, pairs, state_names):
-    """Per-N verdict: palindromic survival, oddness, leading coefficient,
-    even-power suppression, J_sym-dependence of kappa."""
+    """Per-N verdict: palindromic survival, oddness, the cubic fit's linear term
+    `kappa` and its J_sym-dependence, even-power suppression."""
     s_arr = np.array(s_values)
     pos_s = sorted(s for s in s_values if s > 0)
     sym_names = list(c1.keys())
@@ -374,14 +378,14 @@ def analyse_N(N, c1, s_values, pairs, state_names):
           f"   (typ |D| at max s = {D_typ_inf:.2e})", flush=True)
     print(f"      even powers            max|const|={const_res:.1e}  "
           f"max|quad|={quad_res:.1e}   (expect ~oddness scale)", flush=True)
-    print(f"  (c) leading coefficient    informative |kappa| in "
+    print(f"  (c) cubic fit's linear term, informative |kappa| in "
           f"[{kappa_min_inf:.4f}, {kappa_max_inf:.4f}]"
           f"   ({len(inf)} informative records)", flush=True)
     print(f"  (d) J_sym-dependence       max relative kappa spread across "
           f"the {len(sym_names)} J_sym profiles = {max_rel_spread*100:.1f}%",
           flush=True)
 
-    print(f"\n  kappa_b table (leading coeff of D(b;s) = c_1(b) - c_1(N-2-b)):",
+    print(f"\n  kappa table (linear term of the cubic fitted to D(b;s) = c_1(b) - c_1(N-2-b), not the slope at 0):",
           flush=True)
     for st in state_names:
         print(f"    probe state {st}:", flush=True)

@@ -22,9 +22,9 @@ the bond-b coupling,
     rho(t)    = exp(L(Q) t) rho_0,    rho_0 = Dicke block probe,
     S(t)      = <rho(t)| S_kernel |rho(t)> = Sum_i 2 |(rho_i(t))_{0,1}|^2.
 
-It is read at the fixed F86a EP time t_peak = 1/(4 gamma_0): there the secular
-t*exp(-4 gamma_0 t) Liouvillian response peaks, and K_b(Q, t_peak) is a cleanly
-single-peaked function of Q. This fixed-t slice is the witness's own
+It is read at the fixed F86a EP time t_peak = 1/(4 gamma_0), where the secular
+term t*exp(-4 gamma_0 t) of the two-level model's propagator at its exceptional
+point peaks; K_b(Q, t_peak) is a cleanly single-peaked function of Q. This fixed-t slice is the witness's own
 observable: F86's Q_peak (ResonanceScan) is the argmax over Q of the envelope
 max_t |K_b(Q, t)|, which differs in value and is not single-peaked (past its
 first maximum the envelope rises again). F100's parity holds for both, since
@@ -70,12 +70,21 @@ F86c uniform-J mirror D(b) ~ 0 (F100's J_anti=0 corner, which the canonical C#
 C2BondLQPeakScan / PerF71OrbitLQPeakTable verify bit-exact). The gate validates
 this Python Q_peak engine independently of the C# ResonanceScan.
 
+UNEVEN LIGHT (F101's side, --light). With one dephasing rate per site, Q is J
+over the MEAN rate, which a profile shares with its mirror image, so both are
+read on one axis and at one time, and the same R-equivariance gives
+K_b(Q, t; rates) = K_{N-2-b}(Q, t; mirrored rates) at every Q and t. The mode
+checks that on K_b itself, prints what is missing when the rates are not
+turned, and reads the oddness of the Q_peak deviation in the uneven part of the
+rates. It writes no file.
+
 The block engine (block_L_split_xy + the eigenbasis Duhamel d rho/d J_b) is the
 same algorithm as the canonical C# ResonanceScan.ScanAtQ; here it is driven
 with a non-uniform L assembly and read at the fixed EP time.
 
 Usage:
   python -u f100_qpeak_nonuniform_j_verification.py --cases 4:1,5:1,6:1,5:2
+  python -u f100_qpeak_nonuniform_j_verification.py --light
 """
 from __future__ import annotations
 
@@ -155,10 +164,11 @@ def assert_decomposition(N):
 # ---------------------------------------------------------------------------
 # Per-bond Q_peak engine (block-L Duhamel at the fixed EP time; non-uniform L)
 # ---------------------------------------------------------------------------
-def per_bond_K_curves(N, n, gamma_0, j_shape, Q_grid):
-    """Per-bond resonance curve g_b(Q) = |K_b(Q, t_peak)| for one profile shape
-    j_shape (length N-1), evaluated at the F86a EP time t_peak = 1/(4 gamma_0).
-    Returns an (N-1, len(Q_grid)) array.
+def per_bond_K(N, n, gamma_0, j_shape, Q_grid, rates=None, t=None):
+    """Per-bond response K_b(Q, t), with its sign, for one profile shape
+    j_shape (length N-1), evaluated at the F86a EP time t_peak = 1/(4 gamma_0)
+    unless another t is given. With rates, one per site, the light is theirs and
+    gamma_0 is the rate that Q is counted in. Returns an (N-1, len(Q_grid)) array.
 
     K_b(Q, t) = 2 Re <rho(t)| S_kernel |d rho / d J_b>;
     L(Q) = D + Sum_b (Q gamma_0 j_shape[b]) M_H_per_bond[b];
@@ -171,7 +181,10 @@ def per_bond_K_curves(N, n, gamma_0, j_shape, Q_grid):
     S_kernel = fw.spatial_sum_coherence_kernel(N, n)
     nb = N - 1
     j_shape = np.asarray(j_shape, dtype=float)
-    t = 1.0 / (4.0 * gamma_0)                          # F86a EP time, from the passed gamma_0
+    if rates is not None:
+        D = light_diagonal(N, n, rates)
+    if t is None:
+        t = 1.0 / (4.0 * gamma_0)                      # F86a EP time, from the passed gamma_0
 
     curves = np.zeros((nb, len(Q_grid)))
     for iQ, Q in enumerate(Q_grid):
@@ -191,9 +204,17 @@ def per_bond_K_curves(N, n, gamma_0, j_shape, Q_grid):
         for b in range(nb):
             X_b = R_inv @ M_H_per_bond[b] @ R              # bond kernel in eigenbasis
             drho = R @ ((X_b * I_mat) @ c0)                # d rho / d J_b
-            K = 2.0 * float(np.real(np.vdot(rho_t, S_kernel @ drho)))
-            curves[b, iQ] = abs(K)
+            curves[b, iQ] = 2.0 * float(np.real(np.vdot(rho_t, S_kernel @ drho)))
     return curves
+
+
+def light_diagonal(N, n, rates):
+    """The light's part of the (n, n+1) block for one rate per site: |p><q| decays
+    at twice the sum of the rates of the sites where p and q differ. Site 0 is the
+    most significant bit, as in block_L_split_xy."""
+    _, _, P_n, P_np1 = fw.block_L_split_xy(N, n, 1.0)
+    return np.diag([-2.0 * sum(rates[l] for l in range(N) if (p ^ q) >> (N - 1 - l) & 1)
+                    for p in P_n for q in P_np1]).astype(complex)
 
 
 def parabolic_peak(Q_grid, curve):
@@ -212,12 +233,12 @@ def parabolic_peak(Q_grid, curve):
     return float(Q_grid[i] + 0.5 * dQ * (y0 - y2) / denom)
 
 
-def qpeak_per_bond(N, n, gamma_0, j_shape, Q_grid):
+def qpeak_per_bond(N, n, gamma_0, j_shape, Q_grid, rates=None):
     """Per-bond Q_peak(b) = argmax_Q |K_b(Q, t_peak)|, parabola-refined.
     The central self-paired bond (odd bond count) is left NaN: it maps to
     itself under F71, so D(central) = 0 identically and it carries no F100
     content. Returns a length-(N-1) array."""
-    curves = per_bond_K_curves(N, n, gamma_0, j_shape, Q_grid)
+    curves = np.abs(per_bond_K(N, n, gamma_0, j_shape, Q_grid, rates))
     nb = N - 1
     cb = central_bond(N)
     out = np.full(nb, np.nan)
@@ -253,6 +274,56 @@ def gate_uniform_mirror(c2_N_values, gamma_0):
     print(f"  uniform-J mirror holds (max {worst:.2e} < {GATE_TOL:.0e}); "
           f"endpoint and interior bonds peak in distinct Q-bands "
           f"(F86c per-bond structure).\n", flush=True)
+
+
+# ---------------------------------------------------------------------------
+# F101's side: one rate per site, Q = J / (mean rate)
+# ---------------------------------------------------------------------------
+def gate_light_block(N=4, n=1):
+    """Gate: the block with one rate per site is the block cut out of the full
+    generator. Rates AND bonds are all different, so a rate on a wrong site shows."""
+    rates, J = GAMMA_0 * np.arange(1, N + 1), 0.1 * np.arange(1, N)
+    _, M_H_per_bond, P_n, P_np1 = fw.block_L_split_xy(N, n, 1.0)
+    H = fw._build_bilinear(N, [(b, b + 1) for b in range(N - 1)],
+                           [("X", "X", 0.5), ("Y", "Y", 0.5)], bond_weights=J)
+    kept = [p * 2**N + q for p in P_n for q in P_np1]          # row-stacked rho
+    full = fw.lindbladian_z_dephasing(H, rates)[np.ix_(kept, kept)]
+    here = light_diagonal(N, n, rates) + sum(j * M for j, M in zip(J, M_H_per_bond))
+    diff = float(np.max(np.abs(full - here)))
+    print(f"Gate -- block with one rate per site against the full generator, N={N}: "
+          f"max|difference| = {diff:.2e}", flush=True)
+    assert diff < 1e-14, f"Gate FAIL: the block's light is not the generator's, {diff:.2e}"
+
+
+def run_light(N, n, s_values=(0.15, 0.3)):
+    """One block under uneven light. Rates = mean * (base + s * ramp), base
+    palindromic with mean 1, ramp anti-palindromic, bonds uniform."""
+    ramp, bonds = np.linspace(-1.0, 1.0, N), np.ones(N - 1)
+    valley = 0.8 + 0.4 * np.abs(ramp)
+    pairs = [(b, N - 2 - b) for b in range(N - 1) if b < N - 2 - b]
+    relabel = unturned = survival = oddness = signal = 0.0
+    for base in (np.ones(N), valley / valley.mean()):
+        for t in (0.5 * T_PEAK, T_PEAK, 2.0 * T_PEAK):
+            K, K_mirrored = (per_bond_K(N, n, GAMMA_0, bonds, Q_GRID[::10],
+                                        GAMMA_0 * (base + s * ramp), t)
+                             for s in (s_values[-1], -s_values[-1]))
+            relabel = max(relabel, np.max(np.abs(K - K_mirrored[::-1])) / np.max(np.abs(K)))
+            unturned = max(unturned, np.max(np.abs(K - K[::-1])) / np.max(np.abs(K)))
+        D = {}
+        for s in (0.0,) + tuple(s_values) + tuple(-s for s in s_values):
+            qp = qpeak_per_bond(N, n, GAMMA_0, bonds, Q_GRID, GAMMA_0 * (base + s * ramp))
+            D[s] = np.array([qp[lo] - qp[hi] for lo, hi in pairs])
+        survival = max(survival, np.max(np.abs(D[0.0])))
+        oddness = max(oddness, max(np.max(np.abs(D[s] + D[-s])) for s in s_values))
+        signal = max(signal, np.max(np.abs(D[s_values[-1]])))
+    ok = bool(relabel < GATE_TOL and unturned > SIGNAL_FLOOR and survival < VERIFY_TOL
+              and oddness < VERIFY_TOL and signal > SIGNAL_FLOOR)
+    print(f"  N={N} c={fw.chromaticity(N, n)}  K_b against its partner bond under mirrored "
+          f"rates {relabel:.1e} of max|K|, under the same rates {unturned:.2f}", flush=True)
+    print(f"           Q_peak deviation: max|D(s=0)| = {survival:.1e}   "
+          f"max|D(+s)+D(-s)| = {oddness:.1e}   |D| at s={s_values[-1]}: {signal:.2f}   "
+          f"-> {'PASS' if ok else 'FAIL'}", flush=True)
+    return ok
 
 
 # ---------------------------------------------------------------------------
@@ -421,7 +492,15 @@ def main():
                         help="Comma-separated N:n cases (default 4:1,5:1,6:1,5:2; "
                              "n=1 is c=2 across the F86 Q_peak N range; 5:2 is a "
                              "block-agnostic c=3 spot check)")
+    parser.add_argument("--light", action="store_true",
+                        help="F101's side: one rate per site, Q = J / (mean rate); "
+                             "the c=2 blocks at N = 4, 5, 6, no file written")
     args = parser.parse_args()
+    if args.light:
+        gate_light_block()
+        passed = [run_light(N, 1) for N in (4, 5, 6)]
+        print("ALL PASS" if all(passed) else "FAILURE", flush=True)
+        sys.exit(0 if all(passed) else 1)
     cases = parse_cases(args.cases)
 
     print("=" * 74, flush=True)

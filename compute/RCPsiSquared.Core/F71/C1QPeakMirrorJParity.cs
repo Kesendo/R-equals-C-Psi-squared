@@ -20,14 +20,14 @@ namespace RCPsiSquared.Core.F71;
 ///
 /// <list type="bullet">
 ///   <item>D ≡ 0 for every palindromic J (J_anti = 0), however non-uniform J_sym is. F71
-///         never required uniform J; it requires palindromic J. Uniform is merely the
+///         does not need uniform J; a palindromic one is enough. Uniform is merely the
 ///         simplest palindromic profile.</item>
 ///   <item>D(J_sym, −J_anti) = −D(J_sym, J_anti): exactly odd in J_anti, all orders. The
 ///         Taylor series of D in J_anti has odd powers only, so the breakdown is graceful
-///         (leading-order linear in B_b = J_b − J_{N−2−b}), never a hard jump.</item>
+///         (leading-order linear in the asymmetries of all bond pairs), never a hard jump.</item>
 ///   <item>The leading coefficient κ_b generically DEPENDS on J_sym (Tier 2 empirical):
 ///         the parity argument fixes the oddness, not the coefficient. No closed form for
-///         κ_b is held: it is ∂c₁/∂J, and c₁ is read by a numerical fit. See the
+///         κ_b is held: it is a derivative of c₁, and c₁ is read by a numerical fit. See the
 ///         κ section of <c>docs/proofs/PROOF_F100_C1_QPEAK_MIRROR_J_PARITY.md</c>.</item>
 /// </list>
 ///
@@ -40,7 +40,7 @@ namespace RCPsiSquared.Core.F71;
 ///
 /// <para>Scope: covers c₁ (closure-breaking coefficient, vac+SE) and Q_peak (F86c per-bond
 /// observable; the identical F71-conjugation argument). Both numerically witnessed with
-/// residuals ≤ 1e-9: c₁ at N=3,4,5 (<c>simulations/f71_nonuniform_j_verification.py</c>),
+/// residuals ≤ 5e-9: c₁ at N=3,4,5 (<c>simulations/f71_nonuniform_j_verification.py</c>),
 /// Q_peak at N=4,5,6 (<c>simulations/f100_qpeak_nonuniform_j_verification.py</c>).</para>
 /// </summary>
 public sealed class C1QPeakMirrorJParity : Claim
@@ -52,8 +52,7 @@ public sealed class C1QPeakMirrorJParity : Claim
     { }
 
     /// <summary>F71-palindromic component J_sym = (J + F71(J))/2, where F71 maps bond
-    /// b ↔ N−2−b. Palindromic by construction (J_sym[b] = J_sym[N−2−b]). The c₁/Q_peak
-    /// bond-mirror deviation D is blind to this component.</summary>
+    /// b ↔ N−2−b. Palindromic by construction (J_sym[b] = J_sym[N−2−b]).</summary>
     public static double[] PalindromicComponent(IReadOnlyList<double> bondJ)
     {
         if (bondJ is null) throw new ArgumentNullException(nameof(bondJ));
@@ -66,7 +65,7 @@ public sealed class C1QPeakMirrorJParity : Claim
 
     /// <summary>F71-anti-palindromic component J_anti = (J − F71(J))/2. Anti-palindromic
     /// by construction (J_anti[b] = −J_anti[N−2−b]); the deviation D is exactly odd in it,
-    /// and zero iff J_anti is zero.</summary>
+    /// and so zero when J_anti is zero.</summary>
     public static double[] AntiPalindromicComponent(IReadOnlyList<double> bondJ)
     {
         if (bondJ is null) throw new ArgumentNullException(nameof(bondJ));
@@ -79,7 +78,7 @@ public sealed class C1QPeakMirrorJParity : Claim
 
     /// <summary>Norm ‖J_anti‖ = sqrt(Σ_b J_anti[b]²) of the anti-palindromic component:
     /// the deviation of J from being F71-palindromic. Zero iff J_b = J_{N−2−b} for all b.
-    /// The c₁/Q_peak bond-mirror deviation D vanishes iff this is zero; it is the palindromic-axis
+    /// The c₁/Q_peak bond-mirror deviation D vanishes when this is zero; it is the palindromic-axis
     /// twin of F92's AntiPalindromicDeviation.</summary>
     public static double PalindromicDeviation(IReadOnlyList<double> bondJ)
     {
@@ -108,17 +107,17 @@ public sealed class C1QPeakMirrorJParity : Claim
             yield return new InspectableNode("parity mechanism",
                 summary: "R-equivariance gives c₁(b;J) = c₁(N−2−b;F71(J)); hence D(b;F71(J)) = −D(b;J), exactly odd in J_anti (all orders)");
             yield return new InspectableNode("palindromic survival",
-                summary: "D ≡ 0 for every palindromic J (J_anti = 0), however non-uniform J_sym; F71 needs palindromic J, not uniform J");
+                summary: "D ≡ 0 for every palindromic J (J_anti = 0), however non-uniform J_sym; palindromic J is enough, uniform J is not needed");
             yield return new InspectableNode("graceful breakdown",
-                summary: "Taylor of D in J_anti has odd powers only → leading-order linear in B_b = J_b − J_{N−2−b}; no hard violation");
+                summary: "Taylor of D in J_anti has odd powers only → leading-order linear in the asymmetries J_b' − J_{N−2−b'} of all bond pairs; no hard violation");
             yield return new InspectableNode("J_sym-dependence (Tier 2 empirical)",
-                summary: "the leading coefficient κ_b depends on J_sym; parity fixes the oddness, not κ; 62–143% relative κ spread across J_sym profiles, N=3,4,5; no closed form for κ is held (∂c₁/∂J, and c₁ is read by a fit; see PROOF_F100)");
+                summary: "the leading coefficient κ_b depends on J_sym; parity fixes the oddness, not κ; the slope at s = 0 spreads by up to 61 to 108 % across the J_sym profiles at N=3,4,5, on the witness's sample times (simulations/f100_kappa_perturbation_diagnostic.py); no closed form for κ is held (it is a derivative of c₁, and c₁ is read by a fit; see PROOF_F100)");
             yield return new InspectableNode("scope: c₁ and Q_peak",
                 summary: "covers c₁ (closure-breaking coefficient) and Q_peak (F86c per-bond observable); the identical F71-conjugation argument");
             yield return new InspectableNode("twin of F92",
                 summary: "observable-side counterpart of F92 (diagonal-block spectrum depends only on J_sym); F92 and F100 are the two faces of the J_sym/J_anti split");
             yield return new InspectableNode("verified",
-                summary: "c₁ via the α-rescaling pipeline, ψ_1+vac / ψ_2+vac, N=3,4,5: oddness residual ≤ 1.0e-9, palindromic survival ≤ 4.0e-10 (simulations/f71_nonuniform_j_verification.py)");
+                summary: "c₁ via the α-rescaling pipeline, ψ_1+vac / ψ_2+vac, N=3,4,5: oddness residual ≤ 4.8e-9, palindromic survival ≤ 8.4e-10 (simulations/f71_nonuniform_j_verification.py)");
         }
     }
 }
