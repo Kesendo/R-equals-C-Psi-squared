@@ -26,9 +26,13 @@ public static class F71OpenQuestions
     {
         new OpenQuestion(
             "asymmetric initial states: per-site purity reflection",
-            "F71 requires ρ₀ R-symmetric in per-site purities (not in ρ itself). " +
-            "Open: classify initial states for which the per-site purity reflection fails, and " +
-            "characterise the residual mirror structure (if any) for those states.",
+            "F71 rests on P_B(b, i, t) = P_B(N−2−b, N−1−i, t), where P_B(b, i, t) is the purity of site i " +
+            "with bond b changed. On the uniform chain under uniform dephasing it holds for a ρ₀ that is " +
+            "its own mirror image up to a product of single-site unitaries that is a symmetry of L " +
+            "whichever bond is changed. Equal purities at mirrored sites of ρ₀, the case t = 0, are " +
+            "not enough: |0100⟩ has them and breaks it. Open: classify all initial states that keep " +
+            "it (settled for bit strings in the proof's Scope section), and characterise the " +
+            "residual mirror structure (if any) for the others.",
             "Sweep ρ₀ by Bloch-vector parameter; look for hidden conserved quantities under R.",
             Anchor),
         new OpenQuestion(

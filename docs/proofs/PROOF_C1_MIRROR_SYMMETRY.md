@@ -10,17 +10,17 @@
 
 ## Abstract
 
-F71 is the spatial-mirror law of the closure-breaking coefficient. For a uniform N-qubit XY chain under uniform Z-dephasing and any reflection-symmetric initial state, perturbing the coupling at bond b produces the same first-order purity response as perturbing its mirror partner bond N−2−b:
+F71 is the spatial-mirror law of the closure-breaking coefficient. For a uniform N-qubit XY chain under uniform Z-dephasing and any reflection-symmetric initial state, perturbing the coupling at bond b produces, summed over the sites, the same first-order purity response as perturbing its mirror partner bond N−2−b:
 
     c₁(N, b, ρ₀) = c₁(N, N−2−b, ρ₀)   for all b ∈ {0, …, N−2},
 
-where c₁ is the leading coefficient of the closure sum Σ_i ln α_i under a single-bond δJ. The proof is purely kinematic: the spatial reflection R (site i ↔ N−1−i) commutes with the uniform Hamiltonian and with Z-dephasing, so the bond-wise profile is blind to handedness. The chain does not care which half you flip; the count of independent c₁ components drops from N−1 to ⌈(N−1)/2⌉.
+where c₁ is the leading coefficient of the closure sum Σ_i ln α_i under a single-bond δJ. The proof is purely kinematic: the spatial reflection R (site i ↔ N−1−i) commutes with the uniform Hamiltonian and with uniform Z-dephasing, so the bond-wise profile is blind to handedness. The chain does not care which half you flip; the count of independent c₁ components drops from N−1 to at most ⌈(N−1)/2⌉.
 
-The law degrades gracefully off the uniform line. Its observable-side twin F100 carries the same mirror to the F86c Q_peak, with the bond-mirror deviation D(b) = c₁(b) − c₁(N−2−b) exactly odd in the F71-anti-palindromic part of J (any palindromic J keeps D = 0; asymmetry breaks it only at linear order); F101 is the dephasing-axis version, and the spectrum-side partner F91 says the two diagonal mirror blocks of L see only the symmetric part of γ. Orthogonal to all of these is [the K₁ chiral mirror](PROOF_K_PARTNERSHIP.md) (PTF), which pairs single-excitation modes by sublattice color rather than bonds across the center.
+The law degrades gracefully off the uniform line. F100 carries the same mirror to the F86c Q_peak, with the bond-mirror deviation D(b) = c₁(b) − c₁(N−2−b) exactly odd in the F71-anti-palindromic part of J (any palindromic J keeps D = 0); F101 is the dephasing-axis version, and the spectrum-side partner F91 says the two diagonal mirror blocks of L see only the symmetric part of γ. Orthogonal to all of these is [the K₁ chiral mirror](PROOF_K_PARTNERSHIP.md) (PTF), which pairs single-excitation modes by sublattice color rather than bonds across the center.
 
 ## Statement
 
-For a uniform N-qubit XY chain with uniform Z-dephasing γ₀ and any reflection-symmetric initial state ρ₀, the closure-breaking coefficient c₁ satisfies:
+For a uniform N-qubit XY chain with uniform Z-dephasing γ₀ and any reflection-symmetric initial state ρ₀ (defined in the Proof section), the closure-breaking coefficient c₁ satisfies:
 
     c₁(N, b, ρ₀) = c₁(N, N−2−b, ρ₀)
 
@@ -97,9 +97,9 @@ Let ρ₀ be a **reflection-symmetric initial state**, meaning:
 
     R · ρ₀ · R = U · ρ₀ · U†
 
-for some product of single-site phase unitaries U = ⊗_i U_i that is a symmetry of the Liouvillian, [L, U_sup] = 0 (with U_sup(ρ) = U ρ U†). For everything in scope here the only U needed is the excitation-parity operator U = ∏_i Z_i = (−1)^n̂ (or U = I): every XX+YY bond term and the Z-dephasing dissipator commute with conjugation by it, bond-wise, so [L_B(b), U_sup] = 0 for every b, perturbed or not.
+for some product of single-site unitaries U = ⊗_i U_i that is a symmetry of the Liouvillian whichever bond is changed, [L_B(b), U_sup] = 0 for every b (with U_sup(ρ) = U ρ U†). Every XX+YY bond term and the Z-dephasing dissipator commute with conjugation by the excitation-parity operator U = ∏_i Z_i = (−1)^n̂ and by the flip of every qubit U = ∏_i X_i, so both are such symmetries. For ψ_k + vac, Dicke, GHZ and W states the first of them (or U = I) is all that is needed; |0101⟩, whose mirror image |1010⟩ is |0101⟩ flipped, needs the second.
 
-Why this is the right class: conjugation by a product of single-site unitaries commutes with the partial trace onto any site, Tr_{¬i}(U σ U†) = U_i · Tr_{¬i}(σ) · U_i†, and purity is invariant under unitary conjugation. So ρ₀ and R_sup · ρ₀ have identical per-site purities at every site, and (Step 2) this persists under evolution.
+Why this is enough: conjugation by a product of single-site unitaries commutes with the partial trace onto any site, Tr_{¬i}(U σ U†) = U_i · Tr_{¬i}(σ) · U_i†, and purity is invariant under unitary conjugation. So ρ₀ and R_sup · ρ₀ have identical per-site purities at every site, and (Step 2) this persists under evolution.
 
 **Example (ψ_k + vac).** For ρ₀ = (|vac⟩ + |ψ_k⟩)(⟨vac| + ⟨ψ_k|) / 2:
 
@@ -142,7 +142,7 @@ Finally, evolve R_sup · ρ₀ under L_B(N−2−b). By reflection-symmetry (as 
 
     exp(L_B(N−2−b) · t) · (U ρ₀ U†) = U · [exp(L_B(N−2−b) · t) · ρ₀] · U†,
 
-and conjugation by the product-of-single-site-phases U leaves every per-site purity unchanged (Tr_{¬i}(U σ U†) = U_i Tr_{¬i}(σ) U_i†). So:
+and conjugation by U, a product of single-site unitaries, leaves every per-site purity unchanged (Tr_{¬i}(U σ U†) = U_i Tr_{¬i}(σ) U_i†). So:
 
     Tr[(Tr_{¬(N−1−i)}(exp(L_B(N−2−b) · t) · (R_sup · ρ₀)))²]
     = Tr[(Tr_{¬(N−1−i)}(exp(L_B(N−2−b) · t) · ρ₀))²]
@@ -150,15 +150,13 @@ and conjugation by the product-of-single-site-phases U leaves every per-site pur
 
 **Step 3: From purity identity to α identity.**
 
-The α_i fitting matches P_B(b, i, t) against P_A(i, α_i · t). The fit is a model ansatz (hence the ≈), but Step 2 makes the two purity traces pointwise identical in t, so any deterministic fitting procedure returns bit-identical α on both sides; the identity below is exact regardless of fit quality. From Step 2:
+The α_i fitting matches P_B(b, i, t) against P_A(i, α_i · t). The fit is a model ansatz (hence the ≈), but Step 2 makes the two purity traces pointwise identical in t, so any deterministic fitting procedure returns the same α on both sides; the identity below is exact regardless of fit quality. From Step 2:
 
     P_B(b, i, t) = P_B(N−2−b, N−1−i, t)
 
 By the same reflection argument on the unperturbed chain:
 
     P_A(i, t) = P_A(N−1−i, t)
-
-(uniform chain is reflection-symmetric at all times).
 
 Therefore the α fit at (bond b, site i) gives the same result as the α fit at (bond N−2−b, site N−1−i):
 
@@ -184,18 +182,20 @@ So the closure sums agree at every δJ: C(b, δJ) = C(N−2−b, δJ). Every coe
 
 **Valid for:**
 - Any uniform XY chain (all J_b = J) with uniform Z-dephasing (all γ_i = γ₀)
-- Any reflection-symmetric initial state in the sense defined in the Proof section: R · ρ₀ · R = U · ρ₀ · U† for a product of single-site phases U with [L, U_sup] = 0 (includes ψ_k + vac for all k, Dicke states, GHZ, W)
+- Any reflection-symmetric initial state in the sense defined in the Proof section, among them ψ_k + vac for all k, Dicke states, GHZ, W, and every bit string that reads from the other end as the same string (|0110⟩, U = I) or as its flip (|0101⟩, U = ∏_i X_i)
 - Any N ≥ 2
 
-**Does NOT require:**
-- Specific form of the Hamiltonian beyond reflection symmetry, IF the initial state is exactly R-invariant (R · ρ₀ · R = ρ₀, e.g. odd-k ψ_k + vac, Dicke, GHZ, W): then U = I and the argument runs for any Hamiltonian with [H, R] = 0 and any dissipator with [D, R_sup] = 0.
-- U(1) (excitation-number) conservation. Uniform amplitude damping breaks U(1) yet preserves the mirror identity, because it still commutes with (−1)^n̂-conjugation. The operative extra ingredient for the up-to-sign states is the local symmetry [L, U_sup] = 0, not number conservation.
+Where a site purity never moves, as for GHZ and the half-filled Dicke state, always ½, the fit fixes no α_i and c₁ is not defined; the purity identity of Step 2 holds there too.
 
-**Breaks for:**
+**Does NOT require:**
+- Specific form of the Hamiltonian beyond reflection symmetry, IF the initial state is exactly R-invariant (R · ρ₀ · R = ρ₀, e.g. odd-k ψ_k + vac, Dicke, GHZ, W): then U = I and the argument runs for any Hamiltonian with [H, R] = 0 whose changed bond term satisfies R · T_b · R = T_{N−2−b}, and any dissipator with [D, R_sup] = 0.
+- Excitation-number conservation. Uniform amplitude damping breaks it yet preserves the mirror identity for U = (−1)^n̂, because it still commutes with conjugation by that U. The operative extra ingredient for even-k ψ_k + vac is that local symmetry, not number conservation. Amplitude damping does not commute with the flip of every qubit (the flip turns the loss into a gain), and with damping |0101⟩ loses the purity identity.
+
+**Breaks for:** (in general)
 - Non-uniform coupling (J_b ≠ J_{N−2−b}): reflection symmetry of L_A lost
 - Non-uniform dephasing (γ_i ≠ γ_{N−1−i}): reflection symmetry of D lost
-- Initial states that are NOT reflection-symmetric in the sense above
-- Up-to-sign initial states (even-k ψ_k + vac) combined with a Hamiltonian that has [H, R] = 0 but no (−1)^n̂ symmetry: a uniform transverse field h · Σ_i X_i anticommutes with U site-wise, and the mirror identity fails at linear order in h (residual ~7·10⁻² at N = 4, h = 0.3, ψ₂ + vac), while exactly R-invariant states survive the same field at machine precision. Probe: [`simulations/mirror/c1_mirror_scope_probe.py`](../../simulations/mirror/c1_mirror_scope_probe.py)
+- Initial states that are not reflection-symmetric in that sense; which of them keep the purity identity of Step 2 all the same is open. For bit strings on the uniform XY chain under uniform Z-dephasing it is settled: none does. At order t² the purity of a site falls by 2J²t² for each neighbour in the other state, and only a string that reads from the other end as itself or as its flip has at every site as many such neighbours as at the mirror site (compare from the ends inward).
+- Up-to-sign initial states (even-k ψ_k + vac) in a uniform transverse field h · Σ_i X_i: [H, R] = 0 still holds, but the field anticommutes with U site-wise, and the purity identity fails at linear order in h (by up to ~7·10⁻² at N = 4, h = 0.3, ψ₂ + vac, t = 0.3 and 0.8), while exactly R-invariant states survive the same field at machine precision. Probe: [`simulations/mirror/c1_mirror_scope_probe.py`](../../simulations/mirror/c1_mirror_scope_probe.py)
 
 **Verified:**
 - N = 3, 4, 5, 6, ψ_1 + vac: residual < 2·10⁻⁹ (largest 1.32·10⁻⁹ at N = 6)
@@ -206,7 +206,7 @@ So the closure sums agree at every δJ: C(b, δJ) = C(N−2−b, δJ). Every coe
 
 ## Generalisation to non-uniform J (F100)
 
-The proof above takes uniform J as a hypothesis (Ingredient 4: \[L_A, R_sup\] = 0 requires uniform coupling). F100 extends it: the mirror identity holds not just for uniform J but for every **palindromic** J (J_b = J_{N−2−b}), however non-uniform the palindromic part is. Uniform is merely the simplest palindromic profile.
+The proof above takes uniform J as a hypothesis (Ingredient 4: \[L_A, R_sup\] = 0 for uniform coupling). F100 extends it: the mirror identity holds not just for uniform J but for every **palindromic** J (J_b = J_{N−2−b}), however non-uniform the palindromic part is. Uniform is merely the simplest palindromic profile.
 
 For a general non-uniform J the bond-mirror **breaks gracefully, not hard**. Write the mirrored profile F71(J)_b := J_{N−2−b} and split J = J_sym + J_anti into its F71-palindromic and F71-anti-palindromic parts. The R-equivariant version of this proof's apparatus gives c₁(b; J) = c₁(N−2−b; F71(J)), from which the deviation D(b) = c₁(b) − c₁(N−2−b) is an **exactly odd function of J_anti**: D(b; J_sym, −J_anti) = −D(b; J_sym, J_anti). Hence D = 0 for any palindromic J (J_anti = 0), and D is leading-order linear in the asymmetries J_b' − J_{N−2−b'} of the bond pairs otherwise. See [F100](../ANALYTICAL_FORMULAS.md#f100) and [the bond-mirror parity proof](PROOF_F100_C1_QPEAK_MIRROR_J_PARITY.md).
 
@@ -214,8 +214,8 @@ For a general non-uniform J the bond-mirror **breaks gracefully, not hard**. Wri
 
 - **F1 (Palindrome):** The Π operator is a different symmetry (a map of the Pauli letters at every site, not a spatial reflection). F71 uses spatial R, not Π. R is an involution and commutes with the uniform-chain Liouvillian L. Π has order four, Π² being conjugation by X^⊗N, and it does not commute with L but reverses it: Π·L·Π⁻¹ = −L − 2Nγ₀·I. They act on different things too: Π maps XY-weight w to N−w, R maps site i to site N−1−i.
 - **F70 (ΔN selection rule):** F70 restricts WHICH sectors contribute to c₁. F71 restricts the SPATIAL structure of c₁ across bonds. Complementary, not overlapping.
-- **EQ-019 (bond-position dependence):** F71 halves the independent components of the c₁ bond profile: only ⌈(N−1)/2⌉ values are independent instead of N−1.
-- **F100 (non-uniform-J generalisation):** extends F71 from uniform to palindromic J; non-uniform J breaks the bond-mirror gracefully, with the deviation odd in the F71-anti-palindromic component of J.
+- **EQ-019 (bond-position dependence):** F71 halves the independent components of the c₁ bond profile: at most ⌈(N−1)/2⌉ values are independent instead of N−1.
+- **F100 (non-uniform-J generalisation):** extends F71 from uniform to palindromic J; for any other J the deviation is odd in the F71-anti-palindromic component of J.
 
 ---
 

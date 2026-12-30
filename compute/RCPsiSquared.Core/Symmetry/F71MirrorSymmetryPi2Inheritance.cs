@@ -50,8 +50,9 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>Proof sketch (per ANALYTICAL_FORMULAS): the spatial reflection
 /// R (site i ↔ site N−1−i) commutes with the uniform Liouvillian:
 /// [L_A, R_sup] = 0. Under R, bond b maps to bond N−2−b. Per-site purity
-/// is quadratic in ρ; any phase from R squares away. Result: c_1(b) =
-/// c_1(N−2−b). Purely kinematic.</para>
+/// does not see single-site unitaries, and the sign R puts on the coherences
+/// of ψ_k + vac for even k is conjugation by a product of them (∏ Z_i) that commutes
+/// with L. Result: c_1(b) = c_1(N−2−b). Purely kinematic.</para>
 ///
 /// <para>Tier1Derived: F71 is Tier 1 proven kinematic
 /// (PROOF_C1_MIRROR_SYMMETRY); verified ψ_1 N=3..6 &lt; 2·10⁻⁹, ψ_2 N=4..6 &lt; 5·10⁻¹⁰.

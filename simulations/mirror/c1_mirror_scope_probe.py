@@ -3,9 +3,10 @@
 Pins the boundary of the "Does NOT require" clause: the extension of the
 bond-mirror identity to any [H, R] = 0 Hamiltonian and any [D, R_sup] = 0
 dissipator holds for exactly R-invariant initial states, but for states that
-are reflection-symmetric only up to coherence signs (even-k psi_k + vac) one
-more ingredient is load-bearing: the sign flip must be a local symmetry of L,
-i.e. conjugation by U = prod_i Z_i = (-1)^n must leave L invariant.
+are reflection-symmetric only up to coherence signs (even-k psi_k + vac) it
+needs one more ingredient, and it is enough that the sign flip is a local
+symmetry of L, i.e. that conjugation by U = prod_i Z_i = (-1)^n leaves L
+invariant.
 
 Four checks at N = 4, 5 (self-contained dense build, no framework imports):
 
@@ -16,13 +17,25 @@ Four checks at N = 4, 5 (self-contained dense build, no framework imports):
      mirror identity fails at linear order in h (residual ~1e-2 .. 1e-1).
   3. Control: exactly R-invariant state (psi_1 + vac) under the same field:
      identity survives (U = I suffices, no sign flip to transport).
-  4. Control: uniform amplitude damping instead of the field. It breaks U(1)
-     (excitation number decays) yet commutes with U-conjugation, and the
-     mirror identity survives at machine precision. This pins that the
-     operative mechanism is the local (-1)^n symmetry, not U(1) conservation.
+  4. Control: uniform amplitude damping instead of the field. The excitation
+     number decays, yet the damping commutes with U-conjugation, and the
+     mirror identity survives at machine precision: the identity does not
+     need number conservation.
+
+Two checks at N = 4 on the condition on the start:
+
+  5. The 16 bit strings, every one with purity 1 at every site at t = 0. The
+     identity holds for the eight that read from the other end as themselves
+     or flipped (conjugation by prod_i X_i leaves L invariant too), and it
+     breaks for the other eight.
+  6. |0101>, one of the eight, under uniform amplitude damping, which the flip
+     turns into a gain: the identity breaks.
 
 Companion of docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md (Scope section).
 """
+
+from functools import lru_cache
+from itertools import product
 
 import numpy as np
 from scipy.linalg import expm
@@ -81,6 +94,12 @@ def psi_k_plus_vac(N, k):
     return np.outer(v, v.conj())
 
 
+def basis_state(word):
+    v = np.zeros(2 ** len(word), dtype=complex)
+    v[int(word, 2)] = 1.0
+    return np.outer(v, v.conj())
+
+
 def site_purities(rho, N):
     out = []
     d = 2 ** N
@@ -96,21 +115,24 @@ def site_purities(rho, N):
     return np.array(out)
 
 
-def mirror_residual(N, k, gamma, h=0.0, g_ad=0.0, dJ=0.02, times=(0.3, 0.8)):
-    """max over bonds, sites, times of |P_B(b,i,t) - P_B(N-2-b,N-1-i,t)|."""
-    rho0 = psi_k_plus_vac(N, k).reshape(-1)
+@lru_cache(maxsize=8)
+def propagator(N, b, t, gamma, h, g_ad, dJ):
+    J = np.full(N - 1, 1.0)
+    J[b] += dJ
+    return expm(liouvillian(N, J, gamma, h, g_ad) * t)
+
+
+def mirror_residual(N, start, gamma, h=0.0, g_ad=0.0, dJ=0.02, times=(0.3, 0.8)):
+    """max over bonds, sites, times of |P_B(b,i,t) - P_B(N-2-b,N-1-i,t)|.
+
+    start: k for psi_k + vac, or a bit string such as "0101" (site 0 first)."""
+    rho0 = basis_state(start) if isinstance(start, str) else psi_k_plus_vac(N, start)
     res = 0.0
-    for b in range(N - 1):
-        J1 = np.full(N - 1, 1.0)
-        J1[b] += dJ
-        J2 = np.full(N - 1, 1.0)
-        J2[N - 2 - b] += dJ
-        L1 = liouvillian(N, J1, gamma, h, g_ad)
-        L2 = liouvillian(N, J2, gamma, h, g_ad)
-        for t in times:
-            p1 = site_purities((expm(L1 * t) @ rho0).reshape(2 ** N, 2 ** N), N)
-            p2 = site_purities((expm(L2 * t) @ rho0).reshape(2 ** N, 2 ** N), N)
-            res = max(res, float(np.max(np.abs(p1 - p2[::-1]))))
+    for t in times:
+        p = [site_purities((propagator(N, b, t, gamma, h, g_ad, dJ) @ rho0.reshape(-1))
+                           .reshape(2 ** N, 2 ** N), N) for b in range(N - 1)]
+        for b in range(N - 1):
+            res = max(res, float(np.max(np.abs(p[b] - p[N - 2 - b][::-1]))))
     return res
 
 
@@ -126,9 +148,25 @@ if __name__ == "__main__":
         print(f"N={N}  1) headline XY+dephasing, psi_2+vac:          {r_head:.3e}  (machine zero)")
         print(f"N={N}  2) + transverse field h=0.3, psi_2+vac:       {r_field:.3e}  (BREAKS)")
         print(f"N={N}  3) + transverse field h=0.3, psi_1+vac:       {r_ctrl:.3e}  (R-invariant: holds)")
-        print(f"N={N}  4) + amplitude damping 0.07 (U(1) broken),")
-        print(f"        psi_2+vac:                                   {r_ad:.3e}  (holds: mechanism is (-1)^n, not U(1))")
+        print(f"N={N}  4) + amplitude damping 0.07 (number decays),")
+        print(f"        psi_2+vac:                                   {r_ad:.3e}  (holds: (-1)^n commutes with it)")
         assert r_head < 1e-12 and r_ctrl < 1e-12 and r_ad < 1e-12
         assert r_field > 1e-3
         print()
-    print("All four checks behave as the Scope section states.")
+    slope = [mirror_residual(4, 2, gamma, h=h) / h for h in (0.01, 0.001)]
+    print(f"N=4  2) residual/h at h = 0.01, 0.001:              {slope[0]:.5f}, {slope[1]:.5f}  (linear in h)")
+    assert slope[0] > 1e-3 and abs(slope[0] / slope[1] - 1) < 1e-3
+    words = ["".join(w) for w in product("01", repeat=4)]
+    keeps = {w: w[::-1] in (w, w.translate(str.maketrans("01", "10"))) for w in words}
+    r_bits = {w: mirror_residual(4, w, gamma) for w in words}
+    r_hold = max(r_bits[w] for w in words if keeps[w])
+    r_break = min(r_bits[w] for w in words if not keeps[w])
+    r_flip_ad = mirror_residual(4, "0101", gamma, g_ad=0.07)
+    print(f"N=4  5) the {sum(keeps.values())} bit strings that read back as themselves")
+    print(f"        or flipped, largest residual:                {r_hold:.3e}  (hold)")
+    print(f"        the other {16 - sum(keeps.values())}, smallest residual:              {r_break:.3e}  (BREAK)")
+    print(f"N=4  6) |0101> + amplitude damping 0.07:             {r_flip_ad:.3e}  (BREAKS)")
+    assert r_hold < 1e-12
+    assert r_break > 1e-3 and r_flip_ad > 1e-3
+    print()
+    print("All six checks behave as the Scope section states.")
