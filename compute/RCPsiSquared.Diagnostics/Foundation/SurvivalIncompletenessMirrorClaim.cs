@@ -63,7 +63,9 @@ public sealed class SurvivalIncompletenessMirrorClaim : Claim
         public bool Passes => string.Equals(Expected, Actual, StringComparison.Ordinal);
     }
 
-    public IReadOnlyList<BatteryCase> Cases { get; }
+    // Lazy: the battery solves the N = 6 survivor sectors, and the registry build constructs every claim.
+    private readonly Lazy<IReadOnlyList<BatteryCase>> _cases;
+    public IReadOnlyList<BatteryCase> Cases => _cases.Value;
     public int PassCount => Cases.Count(c => c.Passes);
 
     public SurvivalIncompletenessMirrorClaim(AbsorptionTheoremClaim survival, HalfAsStructuralFixedPointClaim incompleteness)
@@ -85,7 +87,7 @@ public sealed class SurvivalIncompletenessMirrorClaim : Claim
     {
         Survival = survival ?? throw new ArgumentNullException(nameof(survival));
         Incompleteness = incompleteness ?? throw new ArgumentNullException(nameof(incompleteness));
-        Cases = BuildBattery(survival);
+        _cases = new(() => BuildBattery(survival));
     }
 
     /// <summary>a_0 = 2 (the survival quantum, == the qubit dimension d), live from the ladder.</summary>

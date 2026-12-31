@@ -106,19 +106,23 @@ public sealed class GoldenRouterClaim : Claim
         public bool Matches => Difference < MatchTolerance;
     }
 
-    // --- live readings, recomputed once at construct time from the reused router helper ---
+    // --- live readings, recomputed from the reused router helper; the three router searches when first read, since
+    // the registry build constructs every claim ---
 
     /// <summary>The window-summed router certificate for the golden case XZX+XZY+YZX, or null. Expected
     /// <see cref="KBodyPalindromeRouting.GoldenDescription"/>.</summary>
-    public string? GoldenRoutes { get; }
+    public string? GoldenRoutes => _goldenRoutes.Value;
+    private readonly Lazy<string?> _goldenRoutes;
 
     /// <summary>True iff the per-term lens DECLINES the golden case (the documented cross-template coverage
     /// gap, NOT non-locality): the window-summed router certifies what the per-term lens cannot.</summary>
-    public bool GoldenPerTermDeclines { get; }
+    public bool GoldenPerTermDeclines => _goldenPerTermDeclines.Value;
+    private readonly Lazy<bool> _goldenPerTermDeclines;
 
     /// <summary>The window-summed router certificate for the X↔Y sibling YZY+XZY+YZX, or null. Expected
     /// <see cref="KBodyPalindromeRouting.GoldenMirrorDescription"/>.</summary>
-    public string? SiblingRoutes { get; }
+    public string? SiblingRoutes => _siblingRoutes.Value;
+    private readonly Lazy<string?> _siblingRoutes;
 
     /// <summary>The metallic family evaluated live at c ∈ {0, 1, 2, 3}: live root vs closed-form mean.</summary>
     public IReadOnlyList<MetallicReading> MetallicReadings { get; }
@@ -155,9 +159,9 @@ public sealed class GoldenRouterClaim : Claim
         // Re-run the reused router machinery from below, once.
         var golden = Terms("XZX", "XZY", "YZX");
         var sibling = Terms("YZY", "XZY", "YZX");
-        GoldenRoutes = KBodyPalindromeRouting.RoutesWindowSummed(golden, CheckN);
-        GoldenPerTermDeclines = !KBodyPalindromeRouting.Routes(golden, CheckN);
-        SiblingRoutes = KBodyPalindromeRouting.RoutesWindowSummed(sibling, CheckN);
+        _goldenRoutes = new(() => KBodyPalindromeRouting.RoutesWindowSummed(golden, CheckN));
+        _goldenPerTermDeclines = new(() => !KBodyPalindromeRouting.Routes(golden, CheckN));
+        _siblingRoutes = new(() => KBodyPalindromeRouting.RoutesWindowSummed(sibling, CheckN));
 
         var readings = new List<MetallicReading>();
         foreach (double c in new[] { 0.0, 1.0, 2.0, 3.0 })
