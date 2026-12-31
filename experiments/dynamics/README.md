@@ -39,3 +39,4 @@ Readings of time evolution: clocks, walk times, standing waves, concentrators, r
 - [The Cracked Bell: the ring's wrap-bond crack read in the time domain](THE_CRACKED_BELL.md)
 - [The Decoder and the Front: Which Carrier Confuses](THE_DECODER_AND_THE_FRONT.md)
 - [Where Trapped Light Concentrates](TRAPPED_LIGHT_LOCALIZATION.md)
+- [Which Bond Answers Most: Bonds That Pull Outwards or Inwards, and Middle Seats That Answer Less](WHICH_BOND_ANSWERS_MOST.md)

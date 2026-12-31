@@ -355,7 +355,8 @@ the same.
 
 A quantitative reconstruction of c_1(b) from these overlaps was not
 attempted in this task (Phase 2, last paragraph) but is the natural
-next step.
+next step. The shape of the ψ_1 profile, without its size, is read in
+[Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md).
 
 ### Why ψ_1 and ψ_2 agree at N=4
 
