@@ -10,8 +10,8 @@ namespace RCPsiSquared.Core.Numerics;
 /// <see cref="GapMatch"/> of the strict gap.
 ///
 /// <para>Shared so the reading is defined once: <c>Symphony.Clock</c> reads it off the one shared evolution
-/// (capped at MaxN=5), while <c>TopologyBandEdgeWitness</c> builds the dense Liouvillian directly to reach
-/// N=6 (above that cap) and reads the IDENTICAL clock here. Pure spectrum post-processing — no Liouvillian
+/// of one start state, while <c>TopologyBandEdgeWitness</c>, which needs no state, builds the dense Liouvillian
+/// directly and reads the IDENTICAL clock here. Pure spectrum post-processing, no Liouvillian
 /// build — so it lives in Core/Numerics next to the other spectral helpers.</para></summary>
 public static class EigenvalueClockExtraction
 {

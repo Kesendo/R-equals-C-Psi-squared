@@ -19,7 +19,7 @@ namespace RCPsiSquared.Core.BlockSpectrum;
 /// <c>LiouvillianBlockSpectrum.ComputeSpectrumPerBlock</c>: six solves at once on four threads took
 /// 27 s with the Π-fixed centre through its chiral split and 38 s under the plain Π-orbit pairing
 /// (medians of three runs, spread under half a second; CPU time over wall time about 3.7 and 6.5),
-/// against 48 to 55 s and 72 to 91 s with the count at MklDirect's lazy default of 24, at 695 to
+/// against 48 to 55 s and 72 to 91 s with 24 threads for each solve, at 695 to
 /// 1666 s of CPU time (five runs per pairing). Eight solves on three threads, and eight or twelve on
 /// two, won the chiral centre and lost the Π-orbit pairing (23 s and 43 s; 25 s and 49 s); four on
 /// four lost the chiral centre and was marginally faster under the Π-orbit pairing (30 s; 38.1

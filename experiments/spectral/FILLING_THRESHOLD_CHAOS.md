@@ -170,7 +170,7 @@ This is a GinUE benchmark, not a symmetry-class assignment. The full filling lad
 the reconnaissance tests in
 `compute/RCPsiSquared.Diagnostics.Tests/Foundation/FillingThresholdCsrTests.cs`
 (`Reconnaissance_FillingLadder_N6`, `Reconnaissance_DenseSizeScaling`, `Reconnaissance_DenseN8_Full`),
-tagged `[Trait("Category", "SLOW_FILLCSR")]` (the N=8 EVDs run minutes); run them with
+tagged `[Trait("Category", "SLOW_FILLCSR")]` (about two minutes together); run them with
 `--filter "Category=SLOW_FILLCSR"`.
 
 ## See also

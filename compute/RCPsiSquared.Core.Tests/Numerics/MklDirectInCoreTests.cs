@@ -64,6 +64,34 @@ public class MklDirectInCoreTests
                 $"x[{i}]: expected {x[i]}, got {b[i]}");
     }
 
+    /// <summary>1 on the diagonal, i below it: the inverse holds (−i)^(r−c) at (r, c) for r ≥ c and 0 above. Every
+    /// number on the way is a unit, so the result is exact, and a transposed answer would differ.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(5)]
+    [InlineData(300)]
+    public void InverseRaw_OfAUnitTriangularMatrix_IsExact(int n)
+    {
+        var a = new Complex[n * n];
+        for (int c = 0; c < n; c++)
+        {
+            a[c * n + c] = Complex.One;
+            if (c + 1 < n) a[c * n + c + 1] = Complex.ImaginaryOne;
+        }
+        var inverse = MklDirect.InverseRaw(a, n);
+        var powers = new Complex[] { new(1, 0), new(0, -1), new(-1, 0), new(0, 1) };
+        for (int c = 0; c < n; c++)
+            for (int r = 0; r < n; r++)
+                Assert.Equal(r >= c ? powers[(r - c) % 4] : Complex.Zero, inverse[c * n + r]);
+    }
+
+    [Fact]
+    public void InverseRaw_RefusesASingularMatrixAndAWrongLength()
+    {
+        Assert.Throws<InvalidOperationException>(() => MklDirect.InverseRaw(new Complex[] { 1, 1, 1, 1 }, 2));
+        Assert.Throws<ArgumentException>(() => MklDirect.InverseRaw(new Complex[3], 2));
+    }
+
     [Fact]
     public void LuSolveRaw_ConjugateTranspose_SolvesAHermitianTransposeSystem()
     {

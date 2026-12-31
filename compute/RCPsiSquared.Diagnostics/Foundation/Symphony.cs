@@ -47,7 +47,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// extremum), so coincidences between lenses show up as adjacency on a single axis.</para>
 ///
 /// <para>Diagnostic scale: the full dense d²×d² Liouvillian is materialised and eigendecomposed, so
-/// N is capped at <see cref="MaxN"/> (= 5, d²=1024). More instruments (more lenses) can join later as
+/// N is capped at <see cref="MaxN"/> (= 6, d² = 4096). More instruments (more lenses) can join later as
 /// further child nodes reading the same <see cref="States"/>; the engine is built to hand the one
 /// trajectory to all of them.</para></summary>
 public sealed class Symphony : IInspectable
@@ -216,29 +216,22 @@ public sealed class Symphony : IInspectable
         int d = Dim;
         int dim2 = d * d;
 
-        // vec(ρ(t)) = R · exp(Λ t) · R⁻¹ · vec(ρ(0)). One eigendecomposition, then a mat-vec per step.
-        var evd = L.Evd();
-        var R = evd.EigenVectors;
-        var Rinv = R.Inverse();
-        var lambda = evd.EigenValues;
-
+        // vec(ρ(t)) = R · exp(Λ t) · R⁻¹ · vec(ρ(0)). One eigendecomposition, of the blocks the start
+        // touches, then a mat-vec per step.
         var rho0 = BuildInitialState(d);
         var vec0 = ComplexVector.Build.Dense(dim2);
         for (int a = 0; a < d; a++)
             for (int b = 0; b < d; b++)
                 vec0[a * d + b] = rho0[a, b];
-        var c0 = Rinv * vec0;
+        var evolution = new LiouvillianEvolution(L, vec0);
 
         var tGrid = new double[TPoints];
         for (int i = 0; i < TPoints; i++) tGrid[i] = TMax * i / (TPoints - 1);
 
         var states = new ComplexMatrix[TPoints];
-        var expDiag = ComplexVector.Build.Dense(dim2);
         for (int s = 0; s < TPoints; s++)
         {
-            double t = tGrid[s];
-            for (int i = 0; i < dim2; i++) expDiag[i] = Complex.Exp(lambda[i] * t) * c0[i];
-            var vecT = R * expDiag;
+            var vecT = evolution.At(tGrid[s]);
             var rhoT = Matrix<Complex>.Build.Dense(d, d);
             for (int a = 0; a < d; a++)
                 for (int b = 0; b < d; b++)
@@ -248,7 +241,7 @@ public sealed class Symphony : IInspectable
 
         _tGrid = tGrid;
         _states = states;
-        _lambdaA = lambda.ToArray();
+        _lambdaA = evolution.Eigenvalues();
         _evolveCount++;
     }
 
@@ -1024,27 +1017,19 @@ public sealed class PaintersMovement : IInspectable
         int d = rho0.RowCount;
         int dim2 = d * d;
 
-        var evd = L.Evd();
-        var R = evd.EigenVectors;
-        var Rinv = R.Inverse();
-        var lambda = evd.EigenValues;
-
         var vec0 = ComplexVector.Build.Dense(dim2);
         for (int a = 0; a < d; a++)
             for (int b = 0; b < d; b++)
                 vec0[a * d + b] = rho0[a, b];
-        var c0 = Rinv * vec0;
+        var evolution = new LiouvillianEvolution(L, vec0);
 
         var purity = new double[n][];
         for (int i = 0; i < n; i++) purity[i] = new double[tGrid.Length];
 
-        var expDiag = ComplexVector.Build.Dense(dim2);
         var rhoT = ComplexMatrix.Build.Dense(d, d);
         for (int s = 0; s < tGrid.Length; s++)
         {
-            double t = tGrid[s];
-            for (int k = 0; k < dim2; k++) expDiag[k] = Complex.Exp(lambda[k] * t) * c0[k];
-            var vecT = R * expDiag;
+            var vecT = evolution.At(tGrid[s]);
             for (int a = 0; a < d; a++)
                 for (int b = 0; b < d; b++)
                     rhoT[a, b] = vecT[a * d + b];

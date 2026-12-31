@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Linq;
 using MathNet.Numerics.LinearAlgebra;
+using RCPsiSquared.Core.BlockSpectrum;
 
 namespace RCPsiSquared.Core.Numerics;
 
@@ -109,16 +111,12 @@ public static class ComplexSpacingRatio
         return pts;
     }
 
-    /// <summary>A GinUE spectrum: eigenvalues of an n×n complex Gaussian matrix (managed MathNet EVD,
-    /// no native dependency). CSR is scale-invariant, so the entries need no 1/√n normalisation.</summary>
+    /// <summary>A GinUE spectrum: eigenvalues of an n×n complex Gaussian matrix. CSR is scale-invariant, so the entries need no 1/√n normalisation.</summary>
     private static List<Complex> GinueCloud(int n, int seed)
     {
         var r = new Random(seed);
         var m = Matrix<Complex>.Build.Dense(n, n, (_, _) => new Complex(Gauss(r), Gauss(r)));
-        var vals = m.Evd().EigenValues;
-        var pts = new List<Complex>(n);
-        for (int i = 0; i < n; i++) pts.Add(vals[i]);
-        return pts;
+        return LiouvillianBlockSpectrum.EigenvaluesOnly(m).ToList();
     }
 
     /// <summary>A transposition-symmetric spectrum: eigenvalues of M = A + Aᵀ, A an n×n complex Gaussian
@@ -128,10 +126,7 @@ public static class ComplexSpacingRatio
     {
         var r = new Random(seed);
         var a = Matrix<Complex>.Build.Dense(n, n, (_, _) => new Complex(Gauss(r), Gauss(r)));
-        var vals = (a + a.Transpose()).Evd().EigenValues;
-        var pts = new List<Complex>(n);
-        for (int i = 0; i < n; i++) pts.Add(vals[i]);
-        return pts;
+        return LiouvillianBlockSpectrum.EigenvaluesOnly(a + a.Transpose()).ToList();
     }
 
     /// <summary>The uncorrelated 2D-Poisson reference: ⟨|z|⟩, ⟨cos⟩ of a random point cloud, computed

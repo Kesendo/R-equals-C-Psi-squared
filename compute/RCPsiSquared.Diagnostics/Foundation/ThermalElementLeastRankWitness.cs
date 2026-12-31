@@ -623,12 +623,16 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
         }
     }
 
-    /// <summary>Decide one input set: true when some prime's trace reaches a constant and its replay over ℚ(i) proves
-    /// it (the counts are that replay's); false when two primes' modular runs close without a constant (evidence of a
-    /// point, no proof; one prime alone could be a bad one); primes whose replay mismatched are set aside.</summary>
-    private static bool DecideIdeal(List<ZPoly> exact, int nvars, List<long> setAside, ref int replayed, ref long maxBits)
+    /// <summary>What <see cref="DecideIdeal"/> found, with the replay's counts and the primes it set aside.</summary>
+    private sealed record Decision(bool ProvenEmpty, int Replayed, long MaxBits, IReadOnlyList<long> SetAside);
+
+    /// <summary>Decide one input set: proven empty when some prime's trace reaches a constant and its replay over ℚ(i)
+    /// proves it (the counts are that replay's); not when two primes' modular runs close without a constant (evidence of
+    /// a point, no proof; one prime alone could be a bad one); primes whose replay mismatched are set aside.</summary>
+    private static Decision DecideIdeal(List<ZPoly> exact, int nvars)
     {
         int open = 0;
+        var setAside = new List<long>();
         foreach (long p in Primes)
         {
             var field = new GaussianModP(p);
@@ -636,16 +640,11 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
             var trace = GroebnerTraceModP.Compute(modular, p, nvars);
             if (!trace.ContainsOneModP)
             {
-                if (++open == 2) return false;
+                if (++open == 2) return new Decision(false, 0, 0, setAside);
                 continue;
             }
             var replay = GroebnerExactReplay.ReplayUnit(trace, exact, field);
-            if (replay.ProvesUnit)
-            {
-                replayed += replay.Replayed;
-                maxBits = Math.Max(maxBits, replay.MaxBits);
-                return true;
-            }
+            if (replay.ProvesUnit) return new Decision(true, replay.Replayed, replay.MaxBits, setAside);
             setAside.Add(p);
         }
         throw new InvalidOperationException($"the {Primes.Length} primes neither proved a unit nor closed twice without one");
@@ -677,17 +676,14 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
         ZPoly Exact(QPoly f) => ToGaussianIntegers(Rename(f, position));
         var inA = new HashSet<int>(sys.SectorVariables[0].Concat(sys.SectorVariables[1]).Concat(sys.SectorVariables[2]));
         var eqVars = sys.Equations.Select(Variables).ToList();
-        int charts = 0, skipped = 0, proven = 0, replayed = 0;
-        long maxBits = 0;
-        var survivors = new List<string>();
-        var setAside = new List<long>();
-        foreach (var c0 in Charts(sys.SectorVariables[0]))
-            foreach (var c1 in Charts(sys.SectorVariables[1]))
+
+        // the charts are independent of each other: decided side by side, read in their order
+        List<Dictionary<int, int>> ChartPairs(IEnumerable<Dictionary<int, int>> second) =>
+            (from c0 in Charts(sys.SectorVariables[0]) from c1 in second select c0.Concat(c1).ToDictionary(kv => kv.Key, kv => kv.Value)).ToList();
+        var decided = ChartPairs(Charts(sys.SectorVariables[1]).ToList()).AsParallel().AsOrdered().Select(sub =>
             {
-                var sub = c0.Concat(c1).ToDictionary(kv => kv.Key, kv => kv.Value);
                 var ds = Enumerable.Range(-2, 5).ToDictionary(m => m, m => Substitute(sys.SectorDeterminants[m], sub));
-                if (ds.Values.Any(d => d.Count == 0)) { skipped++; continue; }
-                charts++;
+                if (ds.Values.Any(d => d.Count == 0)) return (Chart: sub, A: null, Both: null);
                 var stageA = new List<QPoly>();
                 var stageB = new List<QPoly>();
                 for (int q = 0; q < sys.Equations.Count; q++)
@@ -699,11 +695,15 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
                 for (int m = 0; m <= 2; m++) stageA.Add(Rabinowitsch(n, m, ds[m]));
                 for (int m = -2; m < 0; m++) stageB.Add(Rabinowitsch(n, m, ds[m]));
                 var exactA = stageA.Select(Exact).ToList();
-                bool emptyA = DecideIdeal(exactA, nvars, setAside, ref replayed, ref maxBits);
-                if (!emptyA) survivors.Add(ChartLabel(sub));
-                bool empty = emptyA || DecideIdeal(exactA.Concat(stageB.Select(Exact)).ToList(), nvars, setAside, ref replayed, ref maxBits);
-                if (empty) proven++;
-            }
+                var a = DecideIdeal(exactA, nvars);
+                return (Chart: sub, A: (Decision?)a, Both: a.ProvenEmpty ? null : DecideIdeal(exactA.Concat(stageB.Select(Exact)).ToList(), nvars));
+            }).ToList();
+        var runs = decided.SelectMany(x => new[] { x.A, x.Both }).OfType<Decision>().ToList();
+        int charts = decided.Count(x => x.A is not null), skipped = decided.Count - charts;
+        int proven = runs.Count(r => r.ProvenEmpty), replayed = runs.Sum(r => r.Replayed);
+        long maxBits = runs.Select(r => r.MaxBits).DefaultIfEmpty(0).Max();
+        var survivors = decided.Where(x => x.A is { ProvenEmpty: false }).Select(x => ChartLabel(x.Chart)).ToList();
+        var setAside = runs.SelectMany(r => r.SetAside).ToList();
         // where the shape is refused: the sectors S alone
         Localisation Localise(int[] sectors)
         {
@@ -711,16 +711,10 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
             var inSystem = Enumerable.Range(0, sys.Equations.Count).Where(q => eqVars[q].IsSubsetOf(inS)).ToArray();
             var second = sectors.Contains(1) ? sys.SectorVariables[1] : sectors.Contains(-1) ? sys.SectorVariables[-1] : new List<int>();
             var secondCharts = second.Count > 0 ? Charts(second).ToList() : new List<Dictionary<int, int>> { new() };
-            int ch = 0, sk = 0, pr = 0, cl = 0, rep = 0;
-            long bits = 0;
-            var aside = new List<long>();
-            foreach (var c0 in Charts(sys.SectorVariables[0]))
-                foreach (var c1 in secondCharts)
+            var found = ChartPairs(secondCharts).AsParallel().AsOrdered().Select(sub =>
                 {
-                    var sub = c0.Concat(c1).ToDictionary(kv => kv.Key, kv => kv.Value);
                     var ds = sectors.ToDictionary(m => m, m => Substitute(sys.SectorDeterminants[m], sub));
-                    if (ds.Values.Any(d => d.Count == 0)) { sk++; continue; }
-                    ch++;
+                    if (ds.Values.Any(d => d.Count == 0)) return null;
                     var system = new List<QPoly>();
                     foreach (int q in inSystem)
                     {
@@ -728,9 +722,12 @@ public sealed class ThermalElementLeastRankWitness : IInspectable
                         if (e.Count > 0) system.Add(e);
                     }
                     foreach (int m in sectors) system.Add(Rabinowitsch(n, m, ds[m]));
-                    if (DecideIdeal(system.Select(Exact).ToList(), nvars, aside, ref rep, ref bits)) pr++; else cl++;
-                }
-            return new Localisation(SectorLabel(sectors), inS.Count, inSystem.Length, ch, sk, pr, cl, aside);
+                    return DecideIdeal(system.Select(Exact).ToList(), nvars);
+                }).ToList();
+            var ran = found.OfType<Decision>().ToList();
+            int empty = ran.Count(r => r.ProvenEmpty);
+            return new Localisation(SectorLabel(sectors), inS.Count, inSystem.Length, ran.Count, found.Count - ran.Count,
+                empty, ran.Count - empty, ran.SelectMany(r => r.SetAside).ToList());
         }
         var upper = Localise(new[] { 0, 1, 2 });
         var fromStageA = new Localisation("0, 1, 2", inA.Count, eqVars.Count(v => v.IsSubsetOf(inA)), charts, skipped, charts - survivors.Count, survivors.Count, Array.Empty<long>());

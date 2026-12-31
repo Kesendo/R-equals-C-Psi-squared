@@ -199,6 +199,49 @@ public class EpCharacterTests
         Assert.Equal(1.0, p.Trace().Real, 4);
     }
 
+    /// <summary>At an eigenvalue λ the M-point midpoint rule gives 1/(1 + w^M), w = (λ − center)/radius, in place of 1
+    /// inside and 0 outside; M = 8 leaves the difference in plain sight.</summary>
+    [Fact]
+    public void RieszProjector_WithFewPoints_IsTheMidpointRulesOwnFilter()
+    {
+        Complex center = new(-1, 0.5);
+        const double radius = 2.0;
+        var levels = new Complex[] { center + new Complex(0.9, 0.4), center + new Complex(0, 3.1), center };
+        var l = Matrix<Complex>.Build.DenseOfDiagonalArray(levels);
+        var p = EpCharacter.RieszProjector(l, center, radius, quadPoints: 8);
+        for (int i = 0; i < levels.Length; i++)
+        {
+            var expected = 1.0 / (1.0 + Complex.Pow((levels[i] - center) / radius, 8));
+            Assert.True((p[i, i] - expected).Magnitude < 1e-14, $"level {i}: {p[i, i]} against {expected}");
+        }
+        Assert.True((p[1, 1] - Complex.Zero).Magnitude > 1e-2);   // the filter, not yet the projector
+    }
+
+    /// <summary>The points read off the spectrum give the projector of six hundred: a Jordan pair at 0 in a triangle that
+    /// couples it to three levels outside, the nearest at 2.5 radii.</summary>
+    [Fact]
+    public void QuadraturePoints_FromTheSpectrum_GiveTheProjectorOfTheFullContour()
+    {
+        var l = Mat(new Complex[,]
+        {
+            { 0, 1, 2, 0, 1 },
+            { 0, 0, 0, 3, 1 },
+            { 0, 0, 1, 1, 0 },
+            { 0, 0, 0, new Complex(0, -1.5), 2 },
+            { 0, 0, 0, 0, -4 },
+        });
+        var spectrum = new Complex[] { 0, 0, 1, new(0, -1.5), -4 };
+        int points = EpCharacter.QuadraturePoints(spectrum, Complex.Zero, 0.4);
+        Assert.Equal(61, points);                                   // 24 / log₁₀(2.5) = 60.3
+        var few = EpCharacter.RieszProjector(l, Complex.Zero, 0.4, points);
+        var full = EpCharacter.RieszProjector(l, Complex.Zero, 0.4);
+        Assert.True((few - full).FrobeniusNorm() < 1e-13 * full.FrobeniusNorm(), $"{(few - full).FrobeniusNorm():E2}");
+        Assert.True((few * few - few).FrobeniusNorm() < 1e-13 * full.FrobeniusNorm());
+
+        // an eigenvalue almost on the contour keeps the full count
+        Assert.Equal(EpCharacter.DefaultQuadraturePoints, EpCharacter.QuadraturePoints(spectrum, Complex.Zero, 0.99));
+    }
+
     [Fact]
     public void DepartureFromNormality_IsZeroForNormal_PositiveForJordan()
     {

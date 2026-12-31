@@ -149,7 +149,22 @@ public static class MklDirect
         Volatile.Write(ref _threadsConfigured, true);
     }
 
-    /// <summary>Lazily set OpenBLAS to all logical processors, once: on the first zgeev, zgemm or
+    /// <summary>The thread count OpenBLAS runs on until someone sets another. All cores is the wrong number for the
+    /// solves done here (24 cores, 8 performance and 16 efficiency; random dense matrices, one timing each,
+    /// 2026-12-31): complex eigenvalues of 800 rows took 0.57 s on one thread and 0.60 s on four, of 2000 rows 5.7 and
+    /// 3.2 s; real ones of 2000 rows 1.8, 1.3, and 5.2 s on 24; the LU factors of 800 rows 27, 15 and 337 ms, of 4000
+    /// rows 2.7, 0.75 and 1.3 s. Many small solves side by side want one thread each: a lease
+    /// (<see cref="BlockSpectrum.BlockSolveParallelism.LeaseSolveThreads"/>) sets that; large LU factorizations want
+    /// many, and <see cref="LuFactorizeRaw"/> takes a lease for them itself.
+    ///
+    /// <para>Apart from those leases the number does not follow the size of a solve, because it is one number for the
+    /// whole process: moved for one solve, it moves under the others that are running. Their answers stay right (within 4e-13 of the
+    /// reference in 3600 solves up to 1500 rows) and stop repeating: ten solves of one matrix gave ten different last
+    /// digits and orders, where a fixed count gave the same bits ten times, side by side with other solves
+    /// too.</para></summary>
+    internal static int DefaultThreads => Math.Min(4, Environment.ProcessorCount);
+
+    /// <summary>Lazily set OpenBLAS to <see cref="DefaultThreads"/>, once: on the first zgeev, zgemm or
     /// LU factorisation through this class or the first <see cref="CurrentThreads"/>, unless
     /// <see cref="ConfigureThreads"/> came first. Callers in Core have no startup hook, so this
     /// keeps the direct-LAPACK path off OpenBLAS's own default. The check and the setting share
@@ -164,7 +179,7 @@ public static class MklDirect
         lock (ThreadsGate)
         {
             if (_threadsConfigured) return;
-            ConfigureThreadsLocked(Environment.ProcessorCount, null);
+            ConfigureThreadsLocked(DefaultThreads, null);
         }
     }
 
@@ -586,12 +601,16 @@ public static class MklDirect
     /// OpenBLAS). On return, 'a' holds the packed L and U factors and 'ipiv' (length >= n)
     /// holds the 1-based pivot indices; both are inputs to <see cref="LuSolveRaw"/>.
     /// WARNING: 'a' is overwritten with the factorization; the original matrix is destroyed.
+    ///
+    /// <para>From 5000 rows on it runs on all cores, through a lease (an earlier lease keeps its own count): 9000 rows
+    /// took 9.4 s on four threads, 5.5 on eight and 3.3 on 24, 13000 rows 15.3 s on eight and 9.2 on 24.</para>
     /// </summary>
     public static unsafe void LuFactorizeRaw(Complex[] a, int n, int[] ipiv, Action<string>? log = null)
     {
         EnsureThreadsConfigured();
         if (ipiv.Length < n)
             throw new ArgumentException($"ipiv must have length >= {n}; got {ipiv.Length}.", nameof(ipiv));
+        using var allCores = n >= 5000 ? BlockSpectrum.BlockSolveParallelism.LeaseSolveThreads(1) : null;
 
         int m = n;
         int info = 0;
@@ -639,6 +658,26 @@ public static class MklDirect
             throw new InvalidOperationException($"zgetrs failed: info={info} (illegal argument).");
 
         log?.Invoke($"zgetrs solve complete (trans={(char)trans}).");
+    }
+
+    /// <summary>The inverse of a column-major n × n matrix, from the LU factors with partial pivoting (zgesv on the
+    /// identity; LP64, OpenBLAS). 'a' is overwritten with the factors.</summary>
+    public static unsafe Complex[] InverseRaw(Complex[] a, int n)
+    {
+        EnsureThreadsConfigured();
+        if (a.LongLength != (long)n * n)
+            throw new ArgumentException($"a must hold {n} × {n} entries; got {a.LongLength}.", nameof(a));
+        var inverse = new Complex[a.Length];
+        for (int i = 0; i < n; i++) inverse[i * n + i] = Complex.One;
+        var ipiv = new int[n];
+        int info = 0;
+        fixed (Complex* pA = a, pB = inverse)
+        fixed (int* pIpiv = ipiv)
+            zgesv_openblas(&n, &n, pA, &n, pIpiv, pB, &n, &info);
+        if (info != 0)
+            throw new InvalidOperationException(
+                $"zgesv failed: info={info} " + (info < 0 ? "(illegal argument)" : "(the matrix is exactly singular)") + ".");
+        return inverse;
     }
 
     /// <summary>LU-factorizes an n × n band matrix in place via LAPACK zgbtrf (LP64, OpenBLAS), with partial pivoting.

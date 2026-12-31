@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RCPsiSquared.Core.F89PathK;
 using RCPsiSquared.Diagnostics.Foundation;
 using Xunit;
 using Xunit.Abstractions;
@@ -50,6 +51,24 @@ public sealed class RealSeedCensusTests
                                : "semisimple (tangency/graze)"));
     }
 
+    /// <summary>The census finds the recorded loci (<see cref="RealDefectiveSeeds"/>) and no other, each in its parity:
+    /// q* to the record's six decimals beside the census's own 1e-7 bracket, λ to its four.</summary>
+    private static void AssertTheRecordedLoci(int n, List<PathKMonodromyScout.PtBreakPoint> even,
+        List<PathKMonodromyScout.PtBreakPoint> odd)
+    {
+        foreach (var (found, parity) in new[] { (even, +1), (odd, -1) })
+        {
+            var defective = found.Where(p => p.IsDefective).OrderBy(p => p.QStar).ToList();
+            var recorded = RealDefectiveSeeds.ForN(n).Where(s => s.RParity == parity).OrderBy(s => s.QStar).ToList();
+            Assert.Equal(recorded.Count, defective.Count);
+            foreach (var (p, s) in defective.Zip(recorded))
+            {
+                Assert.True(Math.Abs(p.QStar - s.QStar) <= 5e-7 + 1e-7, $"N={n}: q* = {p.QStar:R}, recorded {s.QStar}");
+                Assert.True((p.Lambda - s.LambdaA).Magnitude <= 5e-5 + 1e-6, $"N={n}, q* = {s.QStar}: λ = {p.Lambda}, recorded {s.LambdaA}");
+            }
+        }
+    }
+
     [Fact]
     [Trait("Category", "SEEDCENSUS")]
     public void N5_Validation_KnownSeeds_Recovered()
@@ -62,6 +81,7 @@ public sealed class RealSeedCensusTests
         Assert.Contains(even, p => p.IsDefective && Math.Abs(p.QStar - 0.620878) < 2e-3);
         Assert.Contains(even, p => p.IsDefective && Math.Abs(p.QStar - 1.077615) < 2e-3);
         Assert.Contains(odd, p => p.IsDefective && Math.Abs(p.QStar - 2.804888) < 2e-3);
+        AssertTheRecordedLoci(5, even, odd);
     }
 
     [Fact]
@@ -74,6 +94,7 @@ public sealed class RealSeedCensusTests
 
         // The known N=7 seed q* = 1.5148 — the locus the R-even gap-field scan MISSES at F_53 density.
         Assert.Contains(all, p => p.IsDefective && Math.Abs(p.QStar - 1.5148) < 3e-3);
+        AssertTheRecordedLoci(7, even, odd);
     }
 
     [Fact]
@@ -93,10 +114,9 @@ public sealed class RealSeedCensusTests
             : "VERDICT N=9: NO real defective EP found in the window ⟹ the seed input does NOT extend here; " +
               "the corollary stays conditional at N=9 (window-scoped statement).");
 
-        // Instrument sanity: at odd N the real residual population must drain as q grows (the strands leave
-        // the axis pairwise), so the scan cannot come back empty. (The documented 0.4755 tangency is a GRAZE:
-        // no net count change across the interval, invisible to a grid count by design — see the docstring.)
-        Assert.NotEmpty(even);
+        // The documented 0.4755 tangency is a GRAZE: no net count change across the interval, invisible to a grid
+        // count by design (see the docstring).
+        AssertTheRecordedLoci(9, even, odd);
     }
 
     [Fact]
@@ -113,6 +133,6 @@ public sealed class RealSeedCensusTests
             ? $"VERDICT N=11: {classified.Count} real loci classified defective on (1,2) in the window; " +
               "classified, not certified (no exact layer certificate reaches N=11)."
             : "VERDICT N=11: no count-change locus with a defective reading found in the window (window-scoped).");
-        Assert.NotEmpty(all);   // at minimum the real-population structure must produce SOME count change
+        AssertTheRecordedLoci(11, even, odd);
     }
 }

@@ -271,6 +271,7 @@ public class XyChainSpin4SpectrumTests
         long largest = (long)XyChainSpin4Spectrum.Components(N).Max(c => c.Dimension);
         long budget = largest * largest * 8L;
         int solves = 0;
+        using var oneCount = BlockSolveParallelism.LeaseSolveThreads(BlockSolveParallelism.Outer);   // over both runs
         var tight = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, budget, log: _ => Interlocked.Increment(ref solves));
         var (peak, waits) = XyChainSpin4Spectrum.LastBudgetUse;
         _out.WriteLine($"N={N}: budget {budget} bytes, peak held {peak}, waits {waits}, solves {solves}");
@@ -312,6 +313,7 @@ public class XyChainSpin4SpectrumTests
             largest = Math.Max(largest, XyChainSpin4Spectrum.GaugeCommutesWithReflection(N, c.TwoJEta)
                 ? 8 * Math.Max(np * np, nm * nm) : 16 * np * np);
         }
+        using var oneCount = BlockSolveParallelism.LeaseSolveThreads(BlockSolveParallelism.Outer);   // over both runs
         var tight = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, largest, log: null);
         var (peak, waits) = XyChainSpin4Spectrum.LastBudgetUse;
         _out.WriteLine($"N={N}: budget {largest} bytes, peak held {peak}, waits {waits}");

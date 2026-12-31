@@ -21,8 +21,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// exposes — the slowest nonzero decay rate (the Takt gap) and the max |Im λ| among the modes AT that strict
 /// gap (ω_mem). The witness builds the dense d²×d² Liouvillian directly via
 /// <see cref="ChainSystem.BuildLiouvillian"/> and eigendecomposes it (rather than through
-/// <see cref="Symphony"/>, whose <c>MaxN</c>=5 cap could not reach the N=6 ceiling case). For N≤5 this
-/// produces the identical clock to <see cref="Symphony.Clock"/> (same L, same EVD, same tolerances).</para></summary>
+/// <see cref="Symphony"/>, which would evolve a state nobody reads here). This produces the identical clock to <see cref="Symphony.Clock"/> (same L, same EVD, same tolerances).</para></summary>
 public sealed class TopologyBandEdgeWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -46,7 +45,7 @@ public sealed class TopologyBandEdgeWitness : IInspectable
 
     /// <summary>The clock (Takt gap, ω_mem) at the given (topology, N, Q): the slowest nonzero decay rate
     /// and the max |Im λ| among the modes at that strict gap, read off the dense L spectrum. Same reading
-    /// as <see cref="Symphony.Clock"/>; built directly so it reaches N=6 (above Symphony's MaxN=5). The
+    /// as <see cref="Symphony.Clock"/>; built directly, with no state to evolve. The
     /// coupling is J=Q·γ (the band edge scales with it), so the Q-sweep is a genuine sweep, not a rescale.</summary>
     private (double Gap, double Omega) ClockAt(TopologyKind topo, int n, double q)
     {

@@ -5,8 +5,10 @@ using System.Numerics;
 using System.Threading.Tasks;
 using MathNet.Numerics.LinearAlgebra;
 using MathNet.Numerics.LinearAlgebra.Factorization;
+using RCPsiSquared.Core.BlockSpectrum;
 using RCPsiSquared.Core.F89PathK;
 using RCPsiSquared.Core.Numerics;
+using static RCPsiSquared.Core.BlockSpectrum.LiouvillianBlockSpectrum;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
 
@@ -27,6 +29,9 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// stays the validated N=4 special case.</para></summary>
 public static class PathKMonodromyScout
 {
+    /// <summary>For the scans, which solve their points side by side.</summary>
+    private static IDisposable OneThreadEach() => BlockSolveParallelism.LeaseSolveThreads(Environment.ProcessorCount);
+
     private static Complex[,] ToComplex(RCPsiSquared.Core.Numerics.GaussianInteger[,] g)
     {
         int d = g.GetLength(0);
@@ -55,7 +60,7 @@ public static class PathKMonodromyScout
     {
         int d = a.GetLength(0);
         var m = Matrix<Complex>.Build.Dense(d, d, (r, s) => a[r, s] + q * c[r, s]);
-        return m.Evd().EigenValues.Select(v => v / 2).ToArray();
+        return EigenvaluesOnly(m).Select(v => v / 2).ToArray();
     }
 
     // the AT-locked eigenvalues λ_AT at integer q0, from the exact reconstructed AT factor (roots 2·λ_AT).
@@ -69,7 +74,7 @@ public static class PathKMonodromyScout
         for (int i = 0; i < d; i++)
             comp[i, d - 1] = -new Complex((double)coeffs[i].Re, (double)coeffs[i].Im);
         for (int i = 1; i < d; i++) comp[i, i - 1] = Complex.One;
-        return comp.Evd().EigenValues.Select(v => v / 2).ToArray();    // 2·λ_AT → λ_AT
+        return EigenvaluesOnly(comp).Select(v => v / 2).ToArray();    // 2·λ_AT → λ_AT
     }
 
     /// <summary>The residual (H_B-mixed, non-AT) start-indices among the block roots at q0, identified by
@@ -316,6 +321,7 @@ public static class PathKMonodromyScout
     {
         int nRe = Math.Max(1, (int)((reHi - reLo) / cell)), nIm = Math.Max(1, (int)((imHi - imLo) / cell));
         var fires = new bool[nRe, nIm];
+        using (OneThreadEach())
         Parallel.For(0, nRe, ir =>
         {
             double re = reLo + ir * cell + cell / 2;
@@ -479,6 +485,7 @@ public static class PathKMonodromyScout
     {
         var (a, c) = BuildLinear(k + 1);
         var q0 = new Complex(2, 0);
+        using var oneThread = OneThreadEach();     // residual numbers the roots at q0 in the order the solver returns them
         var (residual, _) = ResidualIndices(k, AllRootsAt(a, c, q0));
         var residualSet = new HashSet<int>(residual);
         // residualOnly (N>=6): rootsScan = the residual strands ONLY, tracked by continuity from q0=2, so the
@@ -633,7 +640,7 @@ public static class PathKMonodromyScout
     public static Complex[] ResidualRootsExact(int k, Complex q)
     {
         var (a, c, uRes, _) = ExactSetup(k);
-        return CompressionAt(a, c, uRes, q).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(CompressionAt(a, c, uRes, q));
     }
 
     /// <summary>The AT-locked roots at q (the complement reading of <see cref="ResidualRootsExact"/>): the
@@ -642,7 +649,7 @@ public static class PathKMonodromyScout
     public static Complex[] AtRootsExact(int k, Complex q)
     {
         var (a, c, _, uAt) = ExactSetup(k);
-        return CompressionAt(a, c, uAt, q).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(CompressionAt(a, c, uAt, q));
     }
 
     /// <summary>The full XXZ (q, Δ) block spectrum in F89's mirror basis: eig of (A + qC + qΔ·G)/2, with G the
@@ -652,7 +659,7 @@ public static class PathKMonodromyScout
     public static Complex[] AllRootsXxz(int k, Complex q, double delta)
     {
         var (a, c, _, _) = ExactSetup(k);
-        return XxzLinearAt(a, c, ZzGenerator(k), q, delta).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(XxzLinearAt(a, c, ZzGenerator(k), q, delta));
     }
 
     /// <summary>Eigenvalues of M_xxz(q,Δ) compressed onto the fixed Delta=0 AT complement.
@@ -665,7 +672,7 @@ public static class PathKMonodromyScout
     {
         var (a, c, uRes, _) = ExactSetup(k);
         var m = XxzLinearAt(a, c, ZzGenerator(k), q, delta);
-        return (uRes.ConjugateTranspose() * m * uRes).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(uRes.ConjugateTranspose() * m * uRes);
     }
 
     /// <summary>The path-k diabolic hunt on the EXACT residual roots (<see cref="ResidualRootsExact"/>): the
@@ -678,11 +685,12 @@ public static class PathKMonodromyScout
         double cell, double mask = 0.20, double gapTol = 1e-3, double loopRadius = 0.004)
     {
         var (a, c, uRes, _) = ExactSetup(k);                                 // primes the cache; captured locally
-        Func<Complex, Complex[]> roots = q => CompressionAt(a, c, uRes, q).Evd().EigenValues.ToArray();
+        Func<Complex, Complex[]> roots = q => EigenvaluesOnly(CompressionAt(a, c, uRes, q));
         Func<Complex, Complex[]> rootsFull = qq => AllRootsAt(a, c, qq);     // for the AT-aware enclosing radius
 
         int nRe = Math.Max(1, (int)((reHi - reLo) / cell)), nIm = Math.Max(1, (int)((imHi - imLo) / cell));
         var gap = new double[nRe, nIm];
+        using (OneThreadEach())
         Parallel.For(0, nRe, ir =>
         {
             double re = reLo + ir * cell + cell / 2;
@@ -813,7 +821,7 @@ public static class PathKMonodromyScout
     public static Complex[] ResidualRootsExactROdd(int k, Complex q)
     {
         var (a, c, uRes, _) = ExactSetupROdd(k);
-        return (uRes.ConjugateTranspose() * BlockAtOdd(a, c, q) * uRes).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(uRes.ConjugateTranspose() * BlockAtOdd(a, c, q) * uRes);
     }
 
     /// <summary>The R-ODD AT-locked roots at q (the complement reading of
@@ -826,7 +834,7 @@ public static class PathKMonodromyScout
     {
         var (a, c, _, uAt) = ExactSetupROdd(k);
         if (uAt.ColumnCount == 0) return Array.Empty<Complex>();
-        return (uAt.ConjugateTranspose() * BlockAtOdd(a, c, q) * uAt).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(uAt.ConjugateTranspose() * BlockAtOdd(a, c, q) * uAt);
     }
 
     /// <summary>All R-ODD sector roots at q (AT ⊎ residual; the full-block spectrum is these united with the
@@ -834,7 +842,7 @@ public static class PathKMonodromyScout
     public static Complex[] AllRootsROdd(int k, Complex q)
     {
         var (a, c, _, _) = ExactSetupROdd(k);
-        return BlockAtOdd(a, c, q).Evd().EigenValues.ToArray();
+        return EigenvaluesOnly(BlockAtOdd(a, c, q));
     }
 
     /// <summary>The EpCharacter reading on the full R-odd sector at physical (q, λ), in the
@@ -869,11 +877,12 @@ public static class PathKMonodromyScout
     {
         var (a, c, uRes, _) = ExactSetupROdd(k);                              // primes the cache; captured locally
         Func<Complex, Complex[]> roots = q =>
-            (uRes.ConjugateTranspose() * BlockAtOdd(a, c, q) * uRes).Evd().EigenValues.ToArray();
-        Func<Complex, Complex[]> rootsFull = qq => BlockAtOdd(a, c, qq).Evd().EigenValues.ToArray();
+            EigenvaluesOnly(uRes.ConjugateTranspose() * BlockAtOdd(a, c, q) * uRes);
+        Func<Complex, Complex[]> rootsFull = qq => EigenvaluesOnly(BlockAtOdd(a, c, qq));
 
         int nRe = Math.Max(1, (int)((reHi - reLo) / cell)), nIm = Math.Max(1, (int)((imHi - imLo) / cell));
         var gap = new double[nRe, nIm];
+        using (OneThreadEach())
         Parallel.For(0, nRe, ir =>
         {
             double re = reLo + ir * cell + cell / 2;
@@ -970,11 +979,18 @@ public static class PathKMonodromyScout
             : q => ResidualRootsExact(k, new Complex(q, 0));
         int Count(double q) => roots(q).Count(z => Math.Abs(z.Imaginary) < imTol);
 
+        var grid = new List<double> { qLo };
+        for (double q = qLo + step; q <= qHi + 1e-12; q += step) grid.Add(q);
+        var counts = new int[grid.Count];
+        using (OneThreadEach())
+        Parallel.For(0, grid.Count, i => counts[i] = Count(grid[i]));
+
         var result = new List<PtBreakPoint>();
-        int prev = Count(qLo);
-        for (double q = qLo + step; q <= qHi + 1e-12; q += step)
+        int prev = counts[0];
+        for (int i = 1; i < grid.Count; i++)
         {
-            int cur = Count(q);
+            double q = grid[i];
+            int cur = counts[i];
             if (cur != prev)
             {
                 double lo = q - step, hi = q;
@@ -1034,7 +1050,7 @@ public static class PathKMonodromyScout
         var hop = full - dephase;                            // q·C, the coherent part at this q
         if (radius <= 0)                                     // auto-size to enclose ONLY the coalescing pair
         {
-            var dists = full.Evd().EigenValues.Select(z => (z - lambda).Magnitude).OrderBy(x => x).ToArray();
+            var dists = EigenvaluesOnly(full).Select(z => (z - lambda).Magnitude).OrderBy(x => x).ToArray();
             double third = dists.Length > 2 ? dists[2] : 1.0;    // distance to the nearest non-pair eigenvalue
             radius = Math.Clamp(0.4 * third, 0.005, 0.5);
         }
@@ -1056,6 +1072,7 @@ public static class PathKMonodromyScout
         int blockDim = a.GetLength(0);
         Func<Complex, Complex[]> roots = qq => AllRootsAt(a, c, qq);
 
+        using var oneThread = OneThreadEach();     // the strands are numbered in the order the solver returns the roots at q0
         var r0 = roots(q0);
         var (residual, at) = ResidualIndices(k, r0);
         int rd = residual.Length;

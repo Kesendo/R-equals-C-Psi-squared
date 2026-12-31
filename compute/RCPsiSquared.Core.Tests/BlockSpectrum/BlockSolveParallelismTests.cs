@@ -8,10 +8,10 @@ using Xunit;
 namespace RCPsiSquared.Core.Tests.BlockSpectrum;
 
 /// <summary>The OpenBLAS thread count is one number for the whole process, so these tests run
-/// alone, after the parallel ones. Exact comparisons of two runs outside this collection
-/// (F108DispatchTests, LiouvillianSectorSweepTests) hold because every lease in the parallel phase
-/// asks for the same count, ProcessorCount / Outer: a test that takes a lease with another outer,
-/// forces EigenPath.MklDirectNative or calls MklDirect.ConfigureThreads belongs in here.</summary>
+/// alone, after the parallel ones. An exact comparison of two runs outside this collection
+/// holds one lease over both (F108DispatchTests, LiouvillianSectorSweepTests, XyChainSpin4SpectrumTests): whatever count the
+/// lease finds or sets stays until it is released. A test that forces EigenPath.MklDirectNative or
+/// calls MklDirect.ConfigureThreads belongs in here.</summary>
 [CollectionDefinition("OpenBLAS thread count", DisableParallelization = true)]
 public class OpenBlasThreadCountCollection { }
 

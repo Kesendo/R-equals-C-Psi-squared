@@ -288,14 +288,12 @@ public class XxzDeltaFlipTests
     [Fact]
     public void ResidualRootsTrackedXxz_Path5_MatchesLocatorResidual_AtBase()
     {
-        var xxz = XxzCoherenceBlock.ResidualRootsTrackedXxz(5, new Complex(2, 0), 0.0)
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
-        var loc = PathKMonodromyScout.ResidualRootsAt(5, new Complex(2, 0))
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
+        var xxz = XxzCoherenceBlock.ResidualRootsTrackedXxz(5, new Complex(2, 0), 0.0);
+        var loc = PathKMonodromyScout.ResidualRootsAt(5, new Complex(2, 0));
         Assert.Equal(32, xxz.Length);                            // F_d degree for path-5 (not 45 = full sym block)
         Assert.Equal(loc.Length, xxz.Length);
-        for (int i = 0; i < xxz.Length; i++)
-            Assert.True((xxz[i] - loc[i]).Magnitude < 1e-7, $"strand {i}: xxz {xxz[i]} vs locator {loc[i]}");
+        double distance = HolomorphicFoldIdentityTests.MultisetDist(xxz, loc);
+        Assert.True(distance < 1e-7, $"set distance {distance:E2}");
     }
 
     private static readonly (Complex Q, Complex Lam, Complex Crossing, (Complex Q, double Dep)[] At002, (Complex Q, double Dep)[] At01)[] N6Seeds =

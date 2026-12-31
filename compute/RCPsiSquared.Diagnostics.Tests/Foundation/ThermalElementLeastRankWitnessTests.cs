@@ -7,7 +7,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// γ↓ = (3, 2), γ↑ = (1, 1), J = 1, ZZ at Δ = 1. The counts are the second route's,
 /// simulations/kms_element_least_rank.py (sympy's Gröbner over ℚ(i)): element spaces 36/28, 18 keeping d, 18/10
 /// reversing it; 32 charts in each case with 320, 320 and 352 rank-4 equations; the one stage-A survivor t1 = t3 = 1.
-/// The witness decides every chart exactly when built, which takes minutes; hence the trait.</summary>
+/// The witness decides every chart exactly when built, which takes about half a minute; hence the trait.</summary>
 [Trait("Category", "SLOW_LEASTRANK")]
 public class ThermalElementLeastRankWitnessTests
 {

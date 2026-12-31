@@ -125,6 +125,7 @@ public class LiouvillianSectorSweepTests
         int fullCap = 1 << (2 * N);
         var bondJUniform = Enumerable.Repeat(1.0, N - 1).ToArray();
 
+        using var oneCount = BlockSolveParallelism.LeaseSolveThreads(BlockSolveParallelism.Outer);   // over both runs
         var perBondSweep = LiouvillianSectorSweep.Build(N, gamma, fullCap, bondJUniform);
         var scalarSweep = LiouvillianSectorSweep.Build(N, gamma, fullCap, J: 1.0);
 

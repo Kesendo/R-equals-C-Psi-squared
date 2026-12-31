@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
+using RCPsiSquared.Core.BlockSpectrum;
 using RCPsiSquared.Core.Numerics;
 
 namespace RCPsiSquared.Diagnostics.Foundation;
@@ -62,8 +63,7 @@ public static class IntegrabilityBreakingCsr
     /// H_B-mixed labels the remaining values. The filter selects recomputed eigenvalues by their current real parts;
     /// this is not an invariant AT/residual decomposition as Delta changes.</summary>
     private static List<Complex> HalfEigs(int n, double q, double delta, Half half, Domain domain)
-        => Filter(Matrix<Complex>.Build.DenseOfArray(XxzCoherenceBlock.BuildFull(n, new Complex(q, 0), delta))
-            .Evd().EigenValues, half, domain);
+        => Filter(FullSpectrum(n, q, delta), half, domain);
 
     /// <summary>Filter a spectrum to the chosen half (AT-locked Re∈{−2,−6} / H_B-mixed residue / full)
     /// inside the CSR domain (UpperHalf or OffReal).</summary>
@@ -93,14 +93,13 @@ public static class IntegrabilityBreakingCsr
     /// filter. For the symmetry-class diagnostic (is the spectrum conjugation-symmetric, validating the
     /// upper-half-plane CSR restriction? does it carry a reflection about the AT midpoint?).</summary>
     public static Complex[] FullSpectrum(int n, double q, double delta)
-        => Matrix<Complex>.Build.DenseOfArray(XxzCoherenceBlock.BuildFull(n, new Complex(q, 0), delta))
-            .Evd().EigenValues.ToArray();
+        => LiouvillianBlockSpectrum.EigenvaluesOnly(
+            Matrix<Complex>.Build.DenseOfArray(XxzCoherenceBlock.BuildFull(n, new Complex(q, 0), delta)));
 
     /// <summary>The pooled per-spectrum z-values of the chosen half over the q-grid. Each spectrum first
     /// contributes one representative per finite-precision cluster under <see cref="ClusteringScope"/>.</summary>
     private static IReadOnlyList<Complex>[] ZGrid(int n, double delta, double[] qs, Half half, Domain domain)
-        => qs.Select(q => (IReadOnlyList<Complex>)ComplexSpacingRatio.ZValues(
-            HalfEigs(n, q, delta, half, domain))).ToArray();
+        => SpectrumEnsemble.Solve(qs.Length, i => ComplexSpacingRatio.ZValues(HalfEigs(n, qs[i], delta, half, domain)));
 
     /// <summary>The pooled-z CSR of the chosen half at anisotropy Δ over a fixed q-grid. This is a
     /// deterministic descriptive sweep, not a random sample, so CiLo/CiHi are NaN. Pass the CSR domain
@@ -120,15 +119,15 @@ public static class IntegrabilityBreakingCsr
     public static CsrReading DisorderSweep(int n, double q, double delta, double w, int realizations, Half half, int seed)
     {
         var rng = new Random(seed);
-        var spectra = new List<IReadOnlyList<Complex>>();
+        var fields = new double[realizations][];                                          // drawn in order, solved side by side
         for (int r = 0; r < realizations; r++)
         {
-            var field = new double[n];
+            var field = fields[r] = new double[n];
             for (int k = 0; k < n; k++) field[k] = (2 * rng.NextDouble() - 1) * w;        // U[−w, w]
-            var block = XxzCoherenceBlock.BuildFullWithField(n, new Complex(q, 0), delta, field);
-            var vals = Matrix<Complex>.Build.DenseOfArray(block).Evd().EigenValues;
-            spectra.Add(ComplexSpacingRatio.ZValues(Filter(vals, half, Domain.OffReal)));
         }
+        var spectra = SpectrumEnsemble.Solve(realizations, r => ComplexSpacingRatio.ZValues(Filter(
+            LiouvillianBlockSpectrum.EigenvaluesOnly(Matrix<Complex>.Build.DenseOfArray(
+                XxzCoherenceBlock.BuildFullWithField(n, new Complex(q, 0), delta, fields[r]))), half, Domain.OffReal)));
         return w == 0.0
             ? ReduceDeterministicGrid(spectra)
             : ReduceIndependentSpectra(spectra, seed + 7919);
@@ -158,9 +157,8 @@ public static class IntegrabilityBreakingCsr
     /// of <paramref name="size"/> eigenvalues each.</summary>
     public static CsrReading GinueReference(int size, int draws, int seed)
     {
-        var spectra = new List<IReadOnlyList<Complex>>();
-        for (int d = 0; d < draws; d++) spectra.Add(ComplexSpacingRatio.GinueZValues(size, seed + d));
-        return ReduceIndependentSpectra(spectra, seed + 9973);
+        return ReduceIndependentSpectra(
+            SpectrumEnsemble.Solve(draws, d => ComplexSpacingRatio.GinueZValues(size, seed + d)), seed + 9973);
     }
 
     internal static CsrReading ReduceDeterministicGrid(IReadOnlyList<IReadOnlyList<Complex>> spectra)

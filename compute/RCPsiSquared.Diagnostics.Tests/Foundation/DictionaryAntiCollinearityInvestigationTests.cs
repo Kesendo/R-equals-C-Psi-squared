@@ -111,7 +111,7 @@ public class DictionaryAntiCollinearityInvestigationTests
         Assert.True(anti[5] < -0.9, $"N=5 α dictionary should be strongly anti-collinear; got {anti[5]:F4}");
     }
 
-    /// <summary>N = 6 at Symphony's ceiling (5 bonds, 4096² eig, about 30 min; tagged SLOW_DICTANTICOLLINEAR so it
+    /// <summary>N = 6 at Symphony's ceiling (5 bonds, d² = 4096, about 25 s; tagged SLOW_DICTANTICOLLINEAR so it
     /// skips by default; run via <c>--filter "Category=SLOW_DICTANTICOLLINEAR"</c>). Over all sites the α
     /// anti-collinearity reads weak (−0.378); over the sites the painters' reliability rule accepts for every
     /// bond (four of six) the same dictionary reads strong (−0.962), so the weak reading is carried by the two

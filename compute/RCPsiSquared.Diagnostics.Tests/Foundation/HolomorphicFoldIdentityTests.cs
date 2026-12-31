@@ -55,7 +55,7 @@ public sealed class HolomorphicFoldIdentityTests
 
     // Rigorous multiset distance: greedy nearest-with-removal. For equal multisets it returns ~machine zero and
     // is a valid witness of set-equality; it is NOT fooled by the plane-reflecting fold the way sort-zip is.
-    private static double MultisetDist(Complex[] a, Complex[] b)
+    internal static double MultisetDist(Complex[] a, Complex[] b)
     {
         if (a.Length != b.Length) return double.NaN;
         var used = new bool[b.Length];

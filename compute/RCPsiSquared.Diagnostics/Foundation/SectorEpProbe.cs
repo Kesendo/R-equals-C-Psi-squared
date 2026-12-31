@@ -102,8 +102,7 @@ public static class SectorEpProbe
         var raw = SectorBlock.Build(N, p, qTilde, q0);
         var m = Matrix<Complex>.Build.DenseOfArray(raw);
 
-        // Eigenvalues only, via the same MathNet dense EVD path used across the block-spectrum layer.
-        var spectrum = m.Evd().EigenValues.ToArray();
+        var spectrum = LiouvillianBlockSpectrum.EigenvaluesOnly(m);
 
         // A size-1 sector has no pair to coalesce: the corners (0,0), (0,N), (N,0), (N,N) are C(N,0)² = 1
         // at every N, so a full census sweep hits them. Report "no coalescence here" (MinGap = +∞, Normal,
@@ -119,7 +118,7 @@ public static class SectorEpProbe
         Complex center = 0.5 * (spectrum[iBest] + spectrum[jBest]);
         double radius = IsolatingRadius(spectrum, center, minGap);
 
-        var reading = EpCharacter.Characterize(m, center, radius);
+        var reading = EpCharacter.Characterize(m, center, radius, EpCharacter.QuadraturePoints(spectrum, center, radius));
         return new ProbeReading(reading.Kind, minGap, q0, center, reading.ProjectorNorm);
     }
 
@@ -160,7 +159,7 @@ public static class SectorEpProbe
     {
         var raw = SectorBlock.Build(N, p, qTilde, q0);
         var m = Matrix<Complex>.Build.DenseOfArray(raw);
-        var spectrum = m.Evd().EigenValues.ToArray();
+        var spectrum = LiouvillianBlockSpectrum.EigenvaluesOnly(m);
         int d = spectrum.Length;
 
         // Fewer than two eigenvalues (the size-1 corners C(N,0)² = 1 at every N): no pair can coalesce.
@@ -193,7 +192,7 @@ public static class SectorEpProbe
             radius = Math.Max(radius, GapEnclosureFactor * Math.Max(maxIntra, 1e-13));
             radius = Math.Min(radius, MaxRadiusFraction * minInter);
 
-            var reading = EpCharacter.Characterize(m, center, radius);
+            var reading = EpCharacter.Characterize(m, center, radius, EpCharacter.QuadraturePoints(spectrum, center, radius));
             if (reading.Kind == EpCharacter.EpKind.Defective)
             {
                 anyDefective = true;

@@ -1,7 +1,10 @@
 using System;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.ExceptionServices;
+using System.Threading.Tasks;
 using MathNet.Numerics.LinearAlgebra;
+using RCPsiSquared.Core.BlockSpectrum;
 using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Complex>;
 
 namespace RCPsiSquared.Core.Numerics;
@@ -105,6 +108,18 @@ public static class EpCharacter
     /// resolvent is smooth on a circle that cleanly separates the cluster, so this is plenty.</summary>
     public const int DefaultQuadraturePoints = 600;
 
+    /// <summary>How many points the contour needs when the spectrum is known. The midpoint rule puts 1/(1 + w^M) in
+    /// place of 1 inside and 0 outside, w = (λ − center)/radius, so it misses by |w|^M at an eigenvalue inside and by
+    /// |w|^−M at one outside. The points returned bring both to 10⁻²⁴, far enough below the rounding of a resolvent
+    /// that neither a Jordan coupling nor oblique eigenvectors lift them back to it; never more than
+    /// <see cref="DefaultQuadraturePoints"/>.</summary>
+    public static int QuadraturePoints(IEnumerable<Complex> spectrum, Complex center, double radius)
+    {
+        double worst = spectrum.Select(z => (z - center).Magnitude / radius).Max(w => Math.Min(w, 1.0 / w));
+        double points = worst < 1.0 ? Math.Ceiling(-24.0 / Math.Log10(worst)) : DefaultQuadraturePoints;
+        return (int)Math.Clamp(points, 24, DefaultQuadraturePoints);
+    }
+
     private const double DepartureRelTolerance = 1e-2;   // dep/‖A‖ below this ⟹ "normal" compression
     private const double NearEpProjectorNorm = 10.0;     // ‖P‖₂ above this on a simple eigenvalue ⟹ near-EP
 
@@ -118,28 +133,50 @@ public static class EpCharacter
         int quadPoints = DefaultQuadraturePoints)
     {
         int d = l.RowCount;
-        var id = Matrix<Complex>.Build.DenseIdentity(d);
-        var p = Matrix<Complex>.Build.Dense(d, d);
-        double twoPi = 2.0 * Math.PI;
-        for (int k = 0; k < quadPoints; k++)
+        var minusL = (-l).ToColumnMajorArray();
+        const double twoPi = 2.0 * Math.PI;
+
+        // The resolvents are independent of each other: arcs of the contour, summed side by side. The number of arcs
+        // is fixed and their sums are added in order, so the result does not depend on which arc ends first.
+        const int arcs = 24;
+        var sums = new Complex[arcs][];
+        int atOnce = d < 1000 ? Environment.ProcessorCount : BlockSolveParallelism.Outer;
+        void Sum(int arc)
         {
-            double th = twoPi * (k + 0.5) / quadPoints;
-            Complex z = center + radius * Complex.FromPolarCoordinates(1.0, th);
-            // dz = i·r·e^{iθ}·(2π/M); the integrand is (zI − L)⁻¹.
-            Complex dz = Complex.ImaginaryOne * radius * Complex.FromPolarCoordinates(1.0, th) * (twoPi / quadPoints);
-            var resolvent = (z * id - l).Inverse();
-            p += resolvent.Multiply(dz);
+            var sum = sums[arc] = new Complex[minusL.Length];
+            for (int k = quadPoints * arc / arcs; k < quadPoints * (arc + 1) / arcs; k++)
+            {
+                double th = twoPi * (k + 0.5) / quadPoints;
+                Complex z = center + radius * Complex.FromPolarCoordinates(1.0, th);
+                // dz = i·r·e^{iθ}·(2π/M); the integrand is (zI − L)⁻¹.
+                Complex dz = Complex.ImaginaryOne * radius * Complex.FromPolarCoordinates(1.0, th) * (twoPi / quadPoints);
+                var shifted = (Complex[])minusL.Clone();
+                for (int i = 0; i < d; i++) shifted[i * d + i] += z;
+                var resolvent = MklDirect.InverseRaw(shifted, d);
+                for (int i = 0; i < sum.Length; i++) sum[i] += resolvent[i] * dz;
+            }
         }
-        return p.Divide(new Complex(0, twoPi));   // /(2πi)
+        try
+        {
+            using (BlockSolveParallelism.LeaseSolveThreads(atOnce))
+                Parallel.For(0, arcs, new ParallelOptions { MaxDegreeOfParallelism = atOnce }, Sum);
+        }
+        catch (AggregateException e) when (e.InnerException is not null)
+        {
+            ExceptionDispatchInfo.Capture(e.InnerException).Throw();   // a contour point on an eigenvalue, as itself
+        }
+        var p = sums[0];
+        for (int arc = 1; arc < arcs; arc++)
+            for (int i = 0; i < p.Length; i++) p[i] += sums[arc][i];
+        return Matrix<Complex>.Build.Dense(d, d, p).Divide(new Complex(0, twoPi));   // /(2πi)
     }
 
-    /// <summary>An orthonormal basis of range(P): the first <paramref name="rank"/> left singular vectors
-    /// of P (its dominant <paramref name="rank"/>-dimensional column space). Returned as a d×rank matrix
-    /// V with VᴴV = I.</summary>
-    private static ComplexMatrix RangeBasis(ComplexMatrix p, int rank)
+    /// <summary>‖P‖₂ and an orthonormal basis of range(P): the first <paramref name="rank"/> left singular vectors
+    /// of P (its dominant <paramref name="rank"/>-dimensional column space), a d×rank matrix V with VᴴV = I.</summary>
+    private static (double Norm, ComplexMatrix Basis) NormAndRange(ComplexMatrix p, int rank)
     {
         var svd = p.Svd();
-        return svd.U.SubMatrix(0, p.RowCount, 0, rank);
+        return (svd.S.Select(sv => sv.Real).Max(), svd.U.SubMatrix(0, p.RowCount, 0, rank));
     }
 
     /// <summary>Departure-from-normality of A: √(max(0, ‖A‖_F² − Σ|λ(A)|²)). Zero for a normal matrix,
@@ -206,12 +243,16 @@ public static class EpCharacter
     public static Reading Characterize(ComplexMatrix l, Complex center, double radius,
         int quadPoints = DefaultQuadraturePoints)
     {
-        var p = RieszProjector(l, center, radius, quadPoints);
-        double projNorm = SpectralNorm(p);                // ‖P‖₂ = largest singular value
+        return Characterize(l, center, RieszProjector(l, center, radius, quadPoints)).Reading;
+    }
+
+    /// <summary>The reading off a Riesz projector P of L, with the basis V of range(P) it was taken in.</summary>
+    private static (Reading Reading, ComplexMatrix V) Characterize(ComplexMatrix l, Complex center, ComplexMatrix p)
+    {
         double algRaw = p.Trace().Real;
         int alg = Math.Max((int)Math.Round(algRaw), 1);
 
-        var v = RangeBasis(p, alg);
+        var (projNorm, v) = NormAndRange(p, alg);
         var a = v.ConjugateTranspose() * l * v;           // the compression onto range(P)
         var eigA = a.Evd().EigenValues.ToArray();
         double dep = DepartureFromNormality(a);
@@ -226,7 +267,7 @@ public static class EpCharacter
         double relDep = dep / Math.Max(1.0, aNorm);
         EpKind kind = Classify(alg, geo, relDep, projNorm);
 
-        return new Reading(kind, projNorm, algRaw, alg, geo, dep, aNorm, eigA, mergeCos);
+        return (new Reading(kind, projNorm, algRaw, alg, geo, dep, aNorm, eigA, mergeCos), v);
     }
 
     /// <summary>The verdict from the three measures. Mirrors the Python <c>classify</c>: the primary
@@ -269,9 +310,7 @@ public static class EpCharacter
         Complex center, double radius, int quadPoints = DefaultQuadraturePoints)
     {
         var l = dephase + hop;
-        var reading = Characterize(l, center, radius, quadPoints);
-        var p = RieszProjector(l, center, radius, quadPoints);
-        var v = RangeBasis(p, reading.Algebraic);
+        var (reading, v) = Characterize(l, center, RieszProjector(l, center, radius, quadPoints));
         var vh = v.ConjugateTranspose();
         var aRes = vh * dephase * v;                       // A₂ = VᴴAV, the D-half restriction
         var hRes = vh * hop * v;                           // (qC)₂ = Vᴴ(qC)V, the H-half restriction

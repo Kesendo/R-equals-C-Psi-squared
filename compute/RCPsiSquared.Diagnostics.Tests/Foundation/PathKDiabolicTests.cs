@@ -18,13 +18,12 @@ public class PathKDiabolicTests
     [Fact]
     public void ResidualRootsAt_Path3_MatchesOcticWitness()
     {
-        var pk = PathKMonodromyScout.ResidualRootsAt(3, new Complex(2, 0))
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
-        var oc = GaloisMonodromyWitness.OcticRootsAt(new Complex(2, 0))
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
+        // compared as sets: several roots share Re λ = −4, so a sorted order is rounding's
+        var pk = PathKMonodromyScout.ResidualRootsAt(3, new Complex(2, 0));
+        var oc = GaloisMonodromyWitness.OcticRootsAt(new Complex(2, 0));
         Assert.Equal(8, pk.Length);
-        for (int i = 0; i < 8; i++)
-            Assert.True((pk[i] - oc[i]).Magnitude < 1e-9, $"strand {i}: {pk[i]} vs {oc[i]}");
+        double distance = HolomorphicFoldIdentityTests.MultisetDist(pk, oc);
+        Assert.True(distance < 1e-9, $"set distance {distance:E2}");
     }
 
     // Task 2 — the diabolic classifier MUST re-find the known path-3 diabolic q_EP≈0.659 at λ=−4+iJ·2
@@ -74,13 +73,11 @@ public class PathKDiabolicTests
     [Fact]
     public void ResidualRootsTracked_Path3_MatchesDirectResidual_AtBase()
     {
-        var tracked = PathKMonodromyScout.ResidualRootsTracked(3, new Complex(2, 0))
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
-        var direct = PathKMonodromyScout.ResidualRootsAt(3, new Complex(2, 0))
-            .OrderBy(z => z.Real).ThenBy(z => z.Imaginary).ToArray();
+        var tracked = PathKMonodromyScout.ResidualRootsTracked(3, new Complex(2, 0));
+        var direct = PathKMonodromyScout.ResidualRootsAt(3, new Complex(2, 0));
         Assert.Equal(8, tracked.Length);
-        for (int i = 0; i < 8; i++)
-            Assert.True((tracked[i] - direct[i]).Magnitude < 1e-9, $"strand {i}: {tracked[i]} vs {direct[i]}");
+        double distance = HolomorphicFoldIdentityTests.MultisetDist(tracked, direct);
+        Assert.True(distance < 1e-9, $"set distance {distance:E2}");
     }
 
     // The whole point of the fix: at a generic q away from the base, tracking returns EXACTLY the residual

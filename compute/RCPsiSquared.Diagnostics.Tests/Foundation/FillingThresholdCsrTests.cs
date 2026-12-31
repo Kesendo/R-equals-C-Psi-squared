@@ -149,7 +149,7 @@ public class FillingThresholdCsrTests
     }
 
     /// <summary>Timing/feasibility probe for the N=8 dense block (4,5)=3920-dim: one disordered spectrum, to gauge
-    /// MathNet managed-EVD cost before any multi-realization run. Prints the per-spectrum CSR (one 3920-point cloud
+    /// the cost of one before any multi-realization run. Prints the per-spectrum CSR (one 3920-point cloud
     /// already gives a tight single-spectrum statistic).</summary>
     [Fact]
     [Trait("Category", "SLOW_FILLCSR")]
@@ -163,7 +163,7 @@ public class FillingThresholdCsrTests
     }
 
     /// <summary>The N=8 capstone of the size trend: dense (4,5)=3920 with a spectrum-cluster CI (R realizations) and a
-    /// size-matched GinUE reference, beside the cheap dilute (1,2) control. ~50s/EVD, so this is a minutes-long run.</summary>
+    /// size-matched GinUE reference, beside the cheap dilute (1,2) control.</summary>
     [Fact]
     [Trait("Category", "SLOW_FILLCSR")]
     public void Reconnaissance_DenseN8_Full()

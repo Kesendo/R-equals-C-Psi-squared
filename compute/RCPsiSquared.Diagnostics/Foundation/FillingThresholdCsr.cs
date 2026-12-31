@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
+using RCPsiSquared.Core.BlockSpectrum;
 using RCPsiSquared.Core.F89PathK;
 using RCPsiSquared.Core.Numerics;
 
@@ -47,10 +48,12 @@ public static class FillingThresholdCsr
         return res;
     }
 
-    private static List<Complex> OffRealSpectrum(int n, int wKet, int wBra, double q, double delta, double[]? field)
-        => OffReal(Matrix<Complex>.Build
-            .DenseOfArray(WeightCoherenceBlock.Build(n, wKet, wBra, new Complex(q, 0), delta, field))
-            .Evd().EigenValues);
+    private static Complex[] Spectrum(int n, int wKet, int wBra, double q, double delta, double[]? field)
+        => LiouvillianBlockSpectrum.EigenvaluesOnly(Matrix<Complex>.Build
+            .DenseOfArray(WeightCoherenceBlock.Build(n, wKet, wBra, new Complex(q, 0), delta, field)));
+
+    private static IReadOnlyList<Complex> ZValues(int n, int wKet, int wBra, double q, double delta, double[]? field)
+        => ComplexSpacingRatio.ZValues(OffReal(Spectrum(n, wKet, wBra, q, delta, field)));
 
     /// <summary>The disorder-ensemble pooled CSR of the (wKet,wBra) block at (q, Δ). For each of
     /// <paramref name="realizations"/> realizations draw a per-site field w_k ~ U[−w, w], build the block with that
@@ -62,17 +65,14 @@ public static class FillingThresholdCsr
         int n, int wKet, int wBra, double q, double delta, double w, int realizations, int seed)
     {
         var rng = new Random(seed);
-        var spectra = new List<IReadOnlyList<Complex>>();
-        for (int r = 0; r < realizations; r++)
-        {
-            double[]? field = null;
-            if (w != 0.0)
+        var fields = new double[]?[realizations];                                        // drawn in order, solved side by side
+        if (w != 0.0)
+            for (int r = 0; r < realizations; r++)
             {
-                field = new double[n];
+                var field = fields[r] = new double[n];
                 for (int k = 0; k < n; k++) field[k] = (2 * rng.NextDouble() - 1) * w;   // U[−w, w]
             }
-            spectra.Add(ComplexSpacingRatio.ZValues(OffRealSpectrum(n, wKet, wBra, q, delta, field)));
-        }
+        var spectra = SpectrumEnsemble.Solve(realizations, r => ZValues(n, wKet, wBra, q, delta, fields[r]));
         return w == 0.0
             ? IntegrabilityBreakingCsr.ReduceDeterministicGrid(spectra)
             : IntegrabilityBreakingCsr.ReduceIndependentSpectra(spectra, seed + 7919);
@@ -84,10 +84,8 @@ public static class FillingThresholdCsr
     /// The q-grid is deterministic, so this method reports no sampling CI. OffReal throughout.</summary>
     public static IntegrabilityBreakingCsr.CsrReading CleanSweep(int n, int wKet, int wBra, double[] qs, double delta)
     {
-        var spectra = new List<IReadOnlyList<Complex>>();
-        foreach (var q in qs)
-            spectra.Add(ComplexSpacingRatio.ZValues(OffRealSpectrum(n, wKet, wBra, q, delta, null)));
-        return IntegrabilityBreakingCsr.ReduceDeterministicGrid(spectra);
+        return IntegrabilityBreakingCsr.ReduceDeterministicGrid(
+            SpectrumEnsemble.Solve(qs.Length, i => ZValues(n, wKet, wBra, qs[i], delta, null)));
     }
 
     /// <summary>The fraction of eigenvalues λ whose conjugate λ* is also in the spectrum (within tol). ≈ 1 ⟹
@@ -108,18 +106,16 @@ public static class FillingThresholdCsr
     /// readers read against ≈ 0 and are unaffected.</para></summary>
     public static double ConjugationMatchFraction(int n, int wKet, int wBra, double q, double delta, double[]? field)
     {
-        var spec = Matrix<Complex>.Build
-            .DenseOfArray(WeightCoherenceBlock.Build(n, wKet, wBra, new Complex(q, 0), delta, field))
-            .Evd().EigenValues;
+        var spec = Spectrum(n, wKet, wBra, q, delta, field);
         const double tol = 1e-6;
-        var taken = new bool[spec.Count];
+        var taken = new bool[spec.Length];
         int matched = 0;
-        for (int i = 0; i < spec.Count; i++)
+        for (int i = 0; i < spec.Length; i++)
         {
             var c = Complex.Conjugate(spec[i]);
             int best = -1;
             double bestDist = double.MaxValue;
-            for (int j = 0; j < spec.Count; j++)
+            for (int j = 0; j < spec.Length; j++)
             {
                 if (taken[j]) continue;
                 double d = (spec[j] - c).Magnitude;
@@ -127,6 +123,6 @@ public static class FillingThresholdCsr
             }
             if (best >= 0 && bestDist < tol) { taken[best] = true; matched++; }
         }
-        return spec.Count == 0 ? double.NaN : (double)matched / spec.Count;
+        return spec.Length == 0 ? double.NaN : (double)matched / spec.Length;
     }
 }

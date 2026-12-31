@@ -13,12 +13,12 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// inverse iteration delivers (<see cref="EigNearShift"/>). The wall crossed is TIME, not memory: the LU
 /// still materialises one dense block (4.03 GB at 15876², a >2 GB array, so the host process needs
 /// AllowVeryLargeObjects; the test project sets it, the Cli does not, which is why the live witness stays
-/// at N ≤ 7). Only the CONTROL half and the ladder applies are genuinely sparse
+/// at N ≤ 7). Only the CONTROL half and the ladders are genuinely sparse
 /// (≤ 2(N−1)+1 nonzeros per L row, ≤ N per ladder column).
 ///
 /// <para>What is checked and what is imported. CONTROL (both ladders intertwine exactly, per column,
-/// compared to 0.0) is recomputed here sparsely, column by column: (L_t·M − M·L_s)e_j from ladder applies
-/// and per-column sparse accumulation, the same case-1 comparison as the dense walk. The rung norms come
+/// compared to 0.0) is recomputed here sparsely, column by column: (L_t·M − M·L_s)e_j from the sparse
+/// columns of the ladder and of both generators, the same case-1 comparison as the dense walk. The rung norms come
 /// from dense zgeev below <see cref="DenseCutoff"/> and from LU shift-invert above it. SHAPE and COUNT
 /// are NOT re-derived at N=9: the diamond membership at N=9 is census-verified in full (the step-3 σ_min
 /// shell census, see <c>SpectatorIntertwinerClaim</c>), and the walk verifies per source that the fold
@@ -126,11 +126,11 @@ public static class SidewaysSpinLadderSparse
         return new WeightCoherenceSectorCsr.Csr(dim, rowPtr, cols.ToArray(), vals.ToArray());
     }
 
-    /// <summary>Apply a ladder to a vector: y = M·x with M = S⁺ (phi: false) or Φ (phi: true), block
-    /// (p,q̃) → (p+1, q̃±1), the same coefficients as <see cref="SpectatorIntertwiner.BuildSPlus"/> /
-    /// <see cref="SpectatorIntertwiner.BuildW"/> (gated identical at N=5). y must have the target
-    /// block's dimension; it is cleared first.</summary>
-    public static void ApplyLadder(int n, int p, int qt, bool phi, Complex[] x, Complex[] y)
+    /// <summary>The ladder M = S⁺ (phi: false) or Φ (phi: true), block (p,q̃) → (p+1, q̃±1), column by column: column
+    /// c holds the entries ColPtr[c] … ColPtr[c+1]−1, each ±1 (at most n of them), the same coefficients as
+    /// <see cref="SpectatorIntertwiner.BuildSPlus"/> / <see cref="SpectatorIntertwiner.BuildW"/> (gated identical at
+    /// N=5).</summary>
+    private static (int[] ColPtr, int[] Row, int[] Sign) LadderColumns(int n, int p, int qt, bool phi)
     {
         var inP = BlockBasis.PopcountStates(n, p);
         var inQ = BlockBasis.PopcountStates(n, qt);
@@ -140,12 +140,12 @@ public static class SidewaysSpinLadderSparse
         for (int i = 0; i < outP.Count; i++) outPIdx[outP[i]] = i;
         var outQIdx = new Dictionary<long, int>();
         for (int i = 0; i < outQ.Count; i++) outQIdx[outQ[i]] = i;
-        Array.Clear(y);
+        var colPtr = new int[inP.Count * inQ.Count + 1];
+        var rows = new List<int>();
+        var signs = new List<int>();
         for (int i = 0; i < inP.Count; i++)
             for (int k = 0; k < inQ.Count; k++)
             {
-                var xv = x[i * inQ.Count + k];
-                if (xv == Complex.Zero) continue;
                 long a = inP[i], b = inQ[k];
                 for (int l = 0; l < n; l++)
                 {
@@ -154,10 +154,26 @@ public static class SidewaysSpinLadderSparse
                     long nb = phi ? b | SpectatorIntertwiner.SiteMask(n, l) : b & ~SpectatorIntertwiner.SiteMask(n, l);
                     int sign = SpectatorIntertwiner.JwSign(n, a, l) * SpectatorIntertwiner.JwSign(n, b, l);
                     if (!phi && (l & 1) == 1) sign = -sign;
-                    int row = outPIdx[a | SpectatorIntertwiner.SiteMask(n, l)] * outQ.Count + outQIdx[nb];
-                    y[row] += sign * xv;
+                    rows.Add(outPIdx[a | SpectatorIntertwiner.SiteMask(n, l)] * outQ.Count + outQIdx[nb]);
+                    signs.Add(sign);
                 }
+                colPtr[i * inQ.Count + k + 1] = rows.Count;
             }
+        return (colPtr, rows.ToArray(), signs.ToArray());
+    }
+
+    /// <summary>Apply a ladder to a vector: y = M·x, M as <see cref="LadderColumns"/> writes it. y must have the target
+    /// block's dimension; it is cleared first.</summary>
+    public static void ApplyLadder(int n, int p, int qt, bool phi, Complex[] x, Complex[] y)
+    {
+        var (colPtr, row, sign) = LadderColumns(n, p, qt, phi);
+        Array.Clear(y);
+        for (int c = 0; c < colPtr.Length - 1; c++)
+        {
+            var xv = x[c];
+            if (xv == Complex.Zero) continue;
+            for (int e = colPtr[c]; e < colPtr[c + 1]; e++) y[row[e]] += sign[e] * xv;
+        }
     }
 
     // -------------------------------------------------------------------------- CONTROL, sparsely
@@ -174,33 +190,34 @@ public static class SidewaysSpinLadderSparse
         var lsCols = ToColumns(BuildCsr(n, p, qt, j));
         var ltCols = ToColumns(BuildCsr(n, p + 1, qt + (phi ? 1 : -1), j));
 
-        var ej = new Complex[sdim];
-        var mej = new Complex[tdim];
-        var lsej = new Complex[sdim];
-        var mlsej = new Complex[tdim];
-        var acc = new Complex[tdim];
+        var (colPtr, row, sign) = LadderColumns(n, p, qt, phi);
+
+        // the columns are independent; each worker keeps one accumulator and clears only what a column touched
         double worst = 0.0;
-        for (int col = 0; col < sdim; col++)
-        {
-            ej[col] = Complex.One;
-            ApplyLadder(n, p, qt, phi, ej, mej);                     // M·e_j (≤ n entries)
-            ej[col] = Complex.Zero;
-
-            foreach (var (r, v) in lsCols[col]) lsej[r] = v;         // L_s·e_j = column col of L_s
-            ApplyLadder(n, p, qt, phi, lsej, mlsej);                 // M·(L_s·e_j)
-            foreach (var (r, _) in lsCols[col]) lsej[r] = Complex.Zero;
-
-            // acc = L_t·(M·e_j) − M·(L_s·e_j), accumulated sparsely.
-            for (int i = 0; i < tdim; i++) acc[i] = -mlsej[i];
-            for (int i = 0; i < tdim; i++)
+        var gate = new object();
+        Parallel.For(0, sdim, () => (Acc: new Complex[tdim], Seen: new bool[tdim], Touched: new List<int>(), Worst: 0.0),
+            (col, _, w) =>
             {
-                if (mej[i] == Complex.Zero) continue;
-                foreach (var (r, v) in ltCols[i]) acc[r] += v * mej[i];
-            }
-            for (int i = 0; i < tdim; i++)
-                if (acc[i] != Complex.Zero)
-                    worst = Math.Max(worst, acc[i].Magnitude);
-        }
+                void Add(int r, Complex v)
+                {
+                    if (!w.Seen[r]) { w.Seen[r] = true; w.Touched.Add(r); }
+                    w.Acc[r] += v;
+                }
+                foreach (var (r, v) in lsCols[col])                       // −M·(L_s·e_j)
+                    for (int e = colPtr[r]; e < colPtr[r + 1]; e++) Add(row[e], -(sign[e] * v));
+                foreach (int e in Enumerable.Range(colPtr[col], colPtr[col + 1] - colPtr[col]).OrderBy(e => row[e]))
+                    foreach (var (r, v) in ltCols[row[e]]) Add(r, v * sign[e]);   // L_t·(M·e_j)
+                double here = w.Worst;
+                foreach (int r in w.Touched)
+                {
+                    here = Math.Max(here, w.Acc[r].Magnitude);
+                    w.Acc[r] = Complex.Zero;
+                    w.Seen[r] = false;
+                }
+                w.Touched.Clear();
+                return w with { Worst = here };
+            },
+            w => { lock (gate) worst = Math.Max(worst, w.Worst); });
         return worst;
     }
 

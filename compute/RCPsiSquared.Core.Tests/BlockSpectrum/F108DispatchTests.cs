@@ -203,6 +203,7 @@ public class F108DispatchTests
         var H = PauliHamiltonian.HeisenbergChain(N, 1.0).ToMatrix();
         var gamma = Enumerable.Repeat(0.05, N).ToArray();
 
+        using var oneCount = BlockSolveParallelism.LeaseSolveThreads(BlockSolveParallelism.Outer);   // over both runs
         var defaultSpectrum = LiouvillianBlockSpectrum.ComputeSpectrumPerBlock(H, gamma, N);
         var explicitZSpectrum = LiouvillianBlockSpectrum
             .ComputeSpectrumPerBlock(H, gamma, N, LiouvillianBlockSpectrum.EigenPath.Auto, PauliLetter.Z);
