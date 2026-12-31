@@ -9085,3 +9085,13 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** Why 0.5·V(N) lies near c₁ at N = 4 to 8. At N = 9 and 10 it does not (ratios 0.73 and 0.78).
 - **Shapes.** New: 692, an amount read as a share of a whole nobody had added up. 693, what is left after an elimination named by its most visible part, with nobody asking which part answers.
 - **Anchor:** `review/EQ021_FINDINGS.md`, "What is different at N=3"; `simulations/eq021_c1_parts.py`. Fixed in 2fe1e576.
+
+## 2026-12-31, the end bond that was said to answer most
+
+- **What was wrong.** `review/EMERGING_QUESTIONS.md` (April) listed "endpoint dominance" of c₁ as a positive result in the closure of EQ-021, with a reason: the amplitude of the lowest sine mode ψ₁ at the end of the chain "controls the endpoint sensitivity". EQ-019 repeated it as "open-boundary Fourier geometry". c₁(b) is the first-order answer of the site purities to a change of bond b, for the start of ψ₁ together with the empty chain. `hypotheses/PERSPECTIVAL_TIME_FIELD.md` said the end bond's c₁ "appears to follow" 0.5·(1 + cos(π/N)), resting on N = 5 and 7.
+- **What holds.** At J = 1, γ₀ = 0.05 and 0 ≤ t ≤ 20, from N = 4 on: the end bond has the largest |c₁| at N = 4 and 5. At N = 6 the centre bond has it, and up to N = 12 the end bond does not have it again. The amplitude does not set its c₁: the end bond's share of ψ₁'s bond density falls from 28 % to 2 % between N = 4 and 12, while its c₁ stays between 0.7 and 1.03. It lies near 0.5·(1 + cos(π/N)) at N = 4 to 8, not at 9 and 10 (0.73 and 0.78 of it), and near it again at 11 and 12.
+- **How caught.** While the N = 3 passage was put right (the entry above), by a run of all bonds up to N = 12. It could have been read in April: the table in `review/EQ021_FINDINGS.md` already had −1.243 at the centre against 1.019 at the end for N = 6, and the summary at the top of that page said the centre is larger.
+- **In the repair.** One reader. My sentences gave no setting: at γ₀ = 0.01 the centre bond leads already at N = 4. They also left out that the ratio comes back at N = 11 and 12.
+- **Left open.** What sets the profile of c₁ over the bonds.
+- **Shape.** No new one. Known: 174, the headline outran the table beneath it.
+- **Anchor:** `review/EQ021_FINDINGS.md`, "Bond-profile c_1(b) at ψ_1+vac"; `simulations/eq021_c1_parts.py`. Fixed in d97de30b.
