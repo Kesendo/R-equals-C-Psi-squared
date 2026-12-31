@@ -9104,3 +9104,12 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** Why the change goes against the beats in the middle and with them at the end.
 - **Shapes.** New: 694, a cancellation offered as the reason for a small ratio, where what cancels is the denominator. 695, a near-zero overlap told as "unlike", where two overlaps of opposite sign cancel.
 - **Anchor:** `experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md` §3; `simulations/c1_bond_pull.py`. Fixed in 1c5064e1.
+
+## 2026-12-31, "out of reach" at N = 9, which was our program and not the block
+
+- **What was wrong.** Seven places said the C# certificate that bounds the multiplicities of the discriminant cannot reach N = 9 because the block has 324 dimensions and its exact characteristic polynomial is "a different engineering problem, not a longer run". The polynomial was built with growing integers on one core. Through primes it takes seconds, and at one prime per sector the route finds the layers that the gcd certificate had proved: [576, 2144] and [572, 2042].
+- **How caught.** By a speedup made for another reason (the slow tests), when the sentences around the faster function were read again.
+- **In the repair.** The reader of the repair found three more of the seven, and four relatives: a price of 8 to 67 hours for a step that had become cheap, "12 physical" cores on a machine with 24, cell counts "that do not exist and must not be invented" beside the page that now lists them (6210 odd, 6435 even), and a parallel factor of 15 where the measured times give 13 to 15.
+- **Left open.** The certificate itself at N = 9 (6691 and 6580 primes) has not been run in C#.
+- **Shape.** New: 696, a limit of the program told as a property of the object.
+- **Anchor:** `compute/RCPsiSquared.Core/F89PathK/PencilCharpoly.cs`; `DiscMultiplicityCertificateTests.N9_OnePrime_ReadsTheLayersOfTheGcdCertificate`; `experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md`. Fixed in 785d332e and 41554b70.
