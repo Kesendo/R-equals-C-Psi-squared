@@ -23,7 +23,7 @@ namespace RCPsiSquared.Core.F71;
 ///         does not need uniform γ; a palindromic (R-symmetric) one is enough.</item>
 ///   <item>D(γ_sym, −γ_anti) = −D(γ_sym, γ_anti): exactly odd in γ_anti, all orders. The
 ///         Taylor series of D in γ_anti has odd powers only, so the breakdown is graceful
-///         (leading-order linear in the per-site asymmetry), never a hard jump.</item>
+///         (leading-order linear in the asymmetries of all site pairs), never a hard jump.</item>
 ///   <item>The leading coefficient κ_γ generically DEPENDS on γ_sym (Tier 2 empirical):
 ///         the parity argument fixes the oddness, not the coefficient. No closed form for
 ///         κ_γ is held: it is a derivative of c₁, and c₁ is read by a numerical fit. See the
@@ -110,7 +110,7 @@ public sealed class C1MirrorGammaParity : Claim
             yield return new InspectableNode("palindromic survival",
                 summary: "D ≡ 0 for every palindromic γ (γ_anti = 0), however non-uniform γ_sym; palindromic γ is enough, uniform γ is not needed");
             yield return new InspectableNode("graceful breakdown",
-                summary: "Taylor of D in γ_anti has odd powers only → leading-order linear in the per-site asymmetry; no hard violation");
+                summary: "Taylor of D in γ_anti has odd powers only → leading-order linear in the asymmetries γ_l − γ_{N−1−l} of all site pairs; no hard violation");
             yield return new InspectableNode("γ_sym-dependence (Tier 2 empirical)",
                 summary: "the leading coefficient κ_γ depends on γ_sym; parity fixes the oddness, not κ_γ; no closed form for κ_γ is held (it is a derivative of c₁, and c₁ is read by a fit; see PROOF_F101)");
             yield return new InspectableNode("Q_peak as well",

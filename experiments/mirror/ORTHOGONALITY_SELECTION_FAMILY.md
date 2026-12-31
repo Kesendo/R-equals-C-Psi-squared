@@ -1,7 +1,7 @@
 # The Orthogonality-Selection Family
 
 **Status:** synthesis under active construction (Tier 2: structurally rigorous for existing instances, Tier 3 for the generalising production rule)
-**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation; last refreshed 2026-12-30, the change history lives in git)
+**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation; last refreshed 2026-12-31, the change history lives in git)
 **Authors:** Tom, Claude Opus 4.7 (chat), Claude Opus 4.7 (1M, terminal)
 **Source:** [EQ-018](../../review/EMERGING_QUESTIONS.md) c_1 kernel investigation; [γ₀ information open thread](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md) as conceptual spine.
 
@@ -66,7 +66,7 @@ The "resonator IS the message" ([resonance, not channel](../../hypotheses/RESONA
 | # | Theorem | Measurement M | Basis {e_α} | Blind channel | Conservation |
 |---|---------|---------------|-------------|---------------|--------------|
 | 1 | **F70** | Tr_{¬i} (single-site partial trace) | sector projectors {P_n} | \|ΔN\| ≥ 2 blocks | popcount arithmetic in partial trace |
-| 2 | **F71** | c_1(b) under uniform chain | reflection eigenmodes ψ_k : R\|ψ_k⟩ = (−1)^(k+1)\|ψ_k⟩ | reflection-asymmetric bond patterns | [L, R_sup] = 0 (spatial reflection symmetry) |
+| 2 | **F71** | c_1(b) under uniform chain | reflection eigenmodes ψ_k : R\|ψ_k⟩ = (−1)^(k+1)\|ψ_k⟩ | mirror-odd changes of the bonds, to first order (start reflection-symmetric in the proof's sense) | [L, R_sup] = 0 (spatial reflection symmetry) |
 | 3 | **F72-cand** | per-site purity Tr(ρ_i²), (DD⊕CC block-diagonal) | Pauli basis {I, σ_X, σ_Y, σ_Z} | DD×CC cross terms | F70 restricted to site-local observables |
 | 4 | **New (vac, S_1)** | Σ_i Tr(ρ_i²) (spatial sum) at (vac, S_1) probe | single-excitation sine modes ψ_k | H-dependent parts of Σ_i \|ρ_{coh,i,01}\|² | Σ_k \|⟨ψ_k \| S_1⟩\|² = 1 + uniform 2γ₀ decay rate on d_H = 1 block |
 | 5 | **F1 pair-rate balance** | pair-sum Re(λ_s + λ_f) under bond perturbation | ten unambiguously continued complementary-rate matches | pair-sum shift Δ[Re(λ_s) + Re(λ_f)] under δJ | absorption-theorem rate sum; no transported flux inferred |
@@ -192,7 +192,7 @@ Given the meta-theorem, we have a **recipe** for generating new selection rules:
 | Conservation | Measurement | Resulting selection rule |
 |--------------|-------------|---------------------------|
 | Excitation number (U(1)) | single-site partial trace | F70 (\|ΔN\| ≥ 2 blind) |
-| Reflection R | c_1 under bond-symmetric perturbation | F71 (bond profile mirror-symmetric) |
+| Reflection R | c_1 as the first-order answer to changes of the bonds | F71 (mirror-odd changes blind, bond profile mirror-symmetric) |
 | Sector labels (U(1) again) + Pauli orthogonality | per-site purity | F72-candidate (DD⊕CC block) |
 | Sine-mode orthogonality + one common γ₀ on the d_H = 1 block | spatial sum of purity | (vac, S_1) purity closure = exp(−4γ₀t) |
 

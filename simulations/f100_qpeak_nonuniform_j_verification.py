@@ -24,8 +24,10 @@ the bond-b coupling,
 
 It is read at the fixed F86a EP time t_peak = 1/(4 gamma_0), where the secular
 term t*exp(-4 gamma_0 t) of the two-level model's propagator at its exceptional
-point peaks; K_b(Q, t_peak) is a cleanly single-peaked function of Q. This fixed-t slice is the witness's own
-observable: F86's Q_peak (ResonanceScan) is the argmax over Q of the envelope
+point peaks. On the window of Q_GRID |K_b(Q, t_peak)| has a single peak
+on every bond read here; further out it has more maxima, for some bonds and
+profiles higher ones. This fixed-t slice is the witness's own observable:
+F86's Q_peak (ResonanceScan) is the argmax over Q of the envelope
 max_t |K_b(Q, t)|, which differs in value and is not single-peaked (past its
 first maximum the envelope rises again). F100's parity holds for both, since
 the R-relabelling of K_b holds at every t and hence for max_t as well.

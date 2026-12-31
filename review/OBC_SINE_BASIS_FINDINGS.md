@@ -28,9 +28,9 @@ Four phases executed, all numerical verifications to machine precision:
 
 2. **Phase 2 (matrix elements):** The closed form
    `⟨ψ_k|T_b|ψ_m⟩ = ψ_k(b)·ψ_m(b+1) + ψ_k(b+1)·ψ_m(b)` is exact
-   (residual 10⁻¹⁷). Key geometric fact: `⟨ψ_N|T_0|ψ_1⟩ = 0` at every
-   N. The k=N mode decouples entirely from the endpoint bond for
-   ψ_1 input. This is Dirichlet-boundary geometry.
+   (residual 10⁻¹⁷). Key fact: `⟨ψ_N|T_b|ψ_1⟩ = 0` at every N and on
+   every bond. ψ_N is ψ_1 with alternating signs, and no bond connects
+   a real mode with its own staggered copy.
 
 3. **Phase 3 (mirror symmetry):** R|ψ_k⟩ = (−1)^(k+1)·|ψ_k⟩ verified
    to 10⁻¹⁶. R·T_b·R = T_{N−2−b} exact. Combined with [L_A, R] = 0
@@ -190,11 +190,11 @@ verified to 10⁻¹⁷ against the direct Hamiltonian matrix elements.
 | 5 | 0.289  | 0.394  | 0.289  | 0.106  | 0      |        |
 | 6 | 0.194  | 0.296  | 0.272  | 0.164  | 0.054  | 0      |
 
-**Key observation:** ⟨ψ_N | T_0 | ψ_1⟩ = 0 exactly at every N. The
-highest-frequency mode k=N never couples to the endpoint bond via
-T_0 when ψ_1 is the input. This is a Dirichlet-boundary fact:
-ψ_N(0)·ψ_1(1) + ψ_N(1)·ψ_1(0) vanishes because ψ_N is the staggered
-version of ψ_1 (up to sign).
+**Key observation:** ⟨ψ_N | T_0 | ψ_1⟩ = 0 exactly at every N, and the
+same on every other bond. ψ_N(i) = (−1)^i·ψ_1(i), so the two terms of
+ψ_N(b)·ψ_1(b+1) + ψ_N(b+1)·ψ_1(b) cancel. This holds for every pair of
+modes ψ_k, ψ_{N+1−k}; see
+[the K partnership as a selection rule](../hypotheses/HANDSHAKE_GEOMETRY.md#the-k-partnership-is-a-selection-rule-tier-1-derived).
 
 ### Bond density ⟨ψ_1 | T_b | ψ_1⟩
 
@@ -315,7 +315,7 @@ rule). Should be added to ANALYTICAL_FORMULAS.md as F71 or similar
 | 5 | +0.281 | +0.357 | +0.357 | +0.281 |        | all +, interior dominates |
 | 6 | +0.213 | +0.740 | +0.224 | +0.740 | +0.213 | next-to-endpoint dominant |
 
-Mirror symmetry holds (residuals 10⁻¹⁰ or better). But the
+Mirror symmetry holds (residuals at most 4.2·10⁻¹⁰). At N=5 and 6 the
 sign/magnitude pattern differs drastically from ψ_1+vac.
 
 ### Comparison ψ_1 vs ψ_2
@@ -327,40 +327,82 @@ sign/magnitude pattern differs drastically from ψ_1+vac.
 | 5 | (+0.922, −0.212, −0.212, +0.922)     | (+0.281, +0.357, +0.357, +0.281)     |
 | 6 | (+1.019, +0.660, −1.243, +0.660, +1.019) | (+0.213, +0.740, +0.224, +0.740, +0.213) |
 
-At N=4 ψ_1 and ψ_2 give identical profiles, a non-trivial coincidence
-that needs structural explanation (two matrix elements align). At N=5,
-6 the profiles differ qualitatively: ψ_1 has sign alternation, ψ_2
-has purely positive profile with interior dominance.
+At N=4 ψ_1 and ψ_2 give the same profile (why: the last subsection of
+this phase). At N=5, 6 the profiles differ qualitatively: ψ_1 has sign
+alternation, ψ_2 has purely positive profile with interior dominance.
 
 ### Why sign patterns differ (qualitative)
 
 The bond profile c_1(b) depends on:
 
-- ⟨ψ_k | T_b | ψ_k⟩ (energy shift for the populated mode): this is
-  ψ_k(b)·ψ_k(b+1) + h.c., largest where both sine amplitudes are
-  large (bulk for ψ_1, specific offsets for ψ_2).
+- ⟨ψ_k | T_b | ψ_k⟩ (energy shifts of the modes): this is
+  2·ψ_k(b)·ψ_k(b+1), largest where both sine amplitudes are large
+  (bulk for ψ_1, specific offsets for ψ_2). Only the differences
+  between the shifts can count: a shift common to all modes turns X
+  and Y by the same angle at every site, and purity does not see that.
 - ⟨ψ_m | T_b | ψ_k⟩ for m ≠ k (eigenvector mixing): these determine
   the direction of the rotation.
 
 For ψ_1 (no nodes inside the chain), the density ψ_1(b)·ψ_1(b+1) is
-strictly positive but peaked in the centre. For ψ_2 (one node at
-i = (N−1)/2 for odd N, between two sites for even N), ψ_2(b) changes
-sign at the node, so ψ_2(b)·ψ_2(b+1) is negative near the node and
-positive away from it. This already predicts different bond profiles
-at first order.
+strictly positive but peaked in the centre. ψ_2 has one node, at
+i = (N−1)/2. For even N it lies between the two middle sites, and
+ψ_2(b)·ψ_2(b+1) is negative on the middle bond alone; for odd N it lies
+on the middle site, the products on the two bonds beside it are 0 and
+none is negative. A difference in these products need not show in the
+profile: at N=4 they differ on the middle bond, and the two profiles are
+the same.
 
 A quantitative reconstruction of c_1(b) from these overlaps was not
 attempted in this task (Phase 2, last paragraph) but is the natural
 next step.
 
-### The N=4 coincidence
+### Why ψ_1 and ψ_2 agree at N=4
 
-c_1(ψ_1+vac, b) = c_1(ψ_2+vac, b) exactly at N=4 for every b. At
-N=5, 6 this fails. At N=4 the ψ_1 and ψ_2 modes have specific
-amplitudes that make ⟨ψ_1|T_b|ψ_1⟩² + cross-terms equal to
-⟨ψ_2|T_b|ψ_2⟩² + cross-terms for each b. This is an algebraic
-identity at N=4 but not at other N. Not investigated further in this
-task.
+As the slope at δJ = 0, c_1(ψ_1+vac, b) = c_1(ψ_2+vac, b) at N=4 for
+every b. At N=3, 5, 6 this fails. With mirror-symmetric bonds and equal
+light the two starts differ at N=4, for the site purities, only in that
+the end sites and the inner sites have changed places.
+
+The purity of a site is 1 − n + n²/2 + |φ|²/2, with n its population
+and φ its amplitude in the coherence with the vacuum, both counted
+within the excitation (n sums to 1 over the chain).
+
+1. **The two populations add to ½ at every site and every time.** ψ_k
+   and ψ_{N+1−k} have the same populations at all times, whatever the
+   bonds and the rates
+   ([the K partnership, Lemma 4](../docs/proofs/PROOF_K_PARTNERSHIP.md)).
+   So ψ_4 has those of ψ_1, and ψ_3 those of ψ_2. The four modes
+   together start as the identity, which stays as it is, so the four
+   populations add to 1 at every site and those of ψ_1 and ψ_2 to ½.
+2. **When the bonds and the light are mirror-symmetric, an end and an
+   inner site add to ½ as well**, for each start alone, because n is
+   the same at mirrored sites and sums to 1. Together with step 1, the
+   ends of the one start have the population of the inner sites of the
+   other.
+3. **The same holds for |φ|, in equal light.** ψ_1 is even and ψ_2 odd
+   under the mirror. On (end, inner) the even half of the hopping is
+   [[0, J_0], [J_0, J_1]], the odd half [[0, J_0], [J_0, −J_1]], which
+   is the even half with the two places exchanged, less J_1 times the
+   identity. That is a common shift, and |φ| does not see it. The
+   starts are exchanged in the same way, (end, inner) is
+   (0.372, 0.602) in ψ_1 and (0.602, 0.372) in ψ_2, and equal light
+   multiplies φ by one factor at every site.
+
+A change of the middle bond keeps the chain mirror-symmetric, so there
+the two starts give the same Σ_i ln α_i, for a change of any size. A
+change of one outer bond alone breaks the mirror. A change of both
+keeps it, and by the mirror symmetry of Phase 3 each of the two has half
+of the first-order answer, summed over a site and its mirror site.
+So on the outer bonds these sums change places and not the single
+sites, and only at first order: with the step δJ = 0.01 of this task
+the two values of c_1 are 0.8979 and 0.8975.
+
+Step 1 needs N=4: only there do two modes make up half the identity, at
+N=6 it takes three. ψ_k and ψ_{N+1−k} give the same purities
+([the chiral mirror law](../docs/proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md)),
+so at N=4 all four modes have one profile. The argument holds for every
+mirror-symmetric choice of the bonds in equal light, with the same two
+starts.
 
 ## Recommendations for ANALYTICAL_FORMULAS.md
 

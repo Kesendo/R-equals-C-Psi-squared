@@ -2783,7 +2783,7 @@ For a uniform N-qubit chain with reflection-symmetric coupling and dephasing, th
 
     c₁(N, b, ρ₀) = c₁(N, N−2−b, ρ₀)
 
-for all bond indices b ∈ {0, ..., N−2} and any reflection-symmetric initial state ρ₀.
+for all bond indices b ∈ {0, ..., N−2} and any reflection-symmetric initial state ρ₀ from which c₁ can be read at all (GHZ, whose site purities never move, gives none).
 
 **Proof sketch.** The spatial reflection R (site i ↔ site N−1−i) commutes with the uniform Liouvillian: \[L_A, R_sup\] = 0. Under R, bond b maps to bond N−2−b: R · T_b · R = T_{N−2−b}. Therefore exp(L_B(b) · t) · ρ₀ and exp(L_B(N−2−b) · t) · (R · ρ₀ · R) are related by R_sup. Per-site purity does not see single-site unitaries, and the sign that R puts on the coherences (R |ψ_k⟩ = (−1)^(k+1) |ψ_k⟩) is conjugation by a product of them that commutes with the evolution (Valid for, below). This gives P_B(b, i, t) = P_B(N−2−b, N−1−i, t), from which α_i(bond b) = α_{N−1−i}(bond N−2−b). Summing ln(α_i) over all sites and re-indexing yields c₁(b) = c₁(N−2−b).
 
@@ -2791,7 +2791,7 @@ for all bond indices b ∈ {0, ..., N−2} and any reflection-symmetric initial 
 
 **Generalisation to F86 per-bond Q_peak (Tier 1 derived 2026-05-03).** The same kinematic argument extends from c₁ in vac+SE probes to the F86 K_CC_pr per-bond observable on the (n, n+1) popcount coherence block:
 
-    Q_peak(b)  =  Q_peak(N−2−b)        (bit-exactly, all c, N)
+    Q_peak(b)  =  Q_peak(N−2−b)        (exact, all c, N)
 
 Proof: the F86 observable is `K_b(Q, t) = 2·Re ⟨ρ(t)| S_kernel | ∂ρ/∂J_b ⟩`. Under R, every component is invariant (uniform Z-dephasing L_D, uniform-J Hamiltonian H_xy, the Dicke probe, and the spatial-sum kernel S), while the bond-flip transforms as `R · ∂L/∂J_b · R⁻¹ = ∂L/∂J_{N−2−b}`. Hence K_b(Q, t) = K_{N−2−b}(Q, t) as functions of (Q, t), and their argmax-Q values coincide. Numerical verification: max deviation < 10⁻¹⁰ across c=2 N=5..7 and c=3 N=5..6 (`F86NewIdeasTests.F71MirrorInvariance_PerBondQPeak_BitExactSymmetricUnderBondMirror`). The per-F71-orbit substructure observed in F86 (Interior bonds not uniform within the F71-orbit grouping; central self-paired bond differs from flanking) refines the simple Endpoint/Interior dichotomy into a per-orbit classification: the F71 symmetry gives the pairing, not the value. See [the F86c F71-mirror proof, Statement 3](proofs/PROOF_F86C_F71_MIRROR.md#statement-3-f71-spatial-mirror-invariance-of-per-bond-q_peak-tier-1-derived).
 
@@ -4370,7 +4370,7 @@ DickeAnchor.cs), companion bridge [F98](#f98) (long-time 3/8 → 1/4 via kernel 
 
 **Palindromic survival:** γ_anti = 0 ⟹ D = −D ⟹ D = 0. The F71 c₁ bond-mirror holds for every palindromic (R-symmetric) γ, however non-uniform γ_sym is. The symmetric component of γ still pairs bonds.
 
-**Graceful breakdown:** the Taylor series of D in γ_anti has odd powers only, so D is leading-order linear in the per-site asymmetry. Graceful, not a hard violation. The leading coefficient κ_γ is twice the derivative of c₁(b) along γ_anti, taken at γ_sym, and generically depends on γ_sym (Tier 2 empirical); the parity argument fixes the oddness, not the coefficient. No closed form for κ_γ is held (it is a derivative of c₁, and c₁ is read by a fit).
+**Graceful breakdown:** the Taylor series of D in γ_anti has odd powers only, so D is leading-order linear in the asymmetries γ_l − γ_{N−1−l} of all site pairs. Graceful, not a hard violation. The leading coefficient κ_γ is twice the derivative of c₁(b) along γ_anti, taken at γ_sym, and generically depends on γ_sym (Tier 2 empirical); the parity argument fixes the oddness, not the coefficient. No closed form for κ_γ is held (it is a derivative of c₁, and c₁ is read by a fit).
 
 **Derivation (Tier 1):** R-equivariance of the PROOF_C1 apparatus gives Step 1, c₁(b; γ) = c₁(N−2−b; F71(γ)), since the dephasing dissipator D[ρ] = Σ_l γ_l (Z_l ρ Z_l − ρ) is linear in each γ_l and R_sup·L(γ)·R_sup = L(F71(γ)) relabels site l ↔ N−1−l. Step 2: D(b; γ) = c₁(b; γ) − c₁(b; F71(γ)), so D(b; F71(γ)) = −D(b; γ), which with F71(γ) = γ_sym − γ_anti is the oddness.
 

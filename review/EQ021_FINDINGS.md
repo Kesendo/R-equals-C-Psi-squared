@@ -33,7 +33,7 @@ cancels instead of accumulating.
 Phase 2 rerun of `c1_veffect_scaling.py` at N=3..6 adds three strong
 structural facts:
 1. **c_1 is a signed bond-local quantity.** The full vector c_1(b) over all
-   bonds has mirror symmetry (residual 10⁻¹⁰) and alternating sign structure:
+   bonds has mirror symmetry (residual at most 1.3·10⁻⁹) and alternating sign structure:
    endpoints strongly positive, centre bond(s) negative. At N=6 the
    centre bond c_1(2,3) = −1.243 is larger in magnitude than the endpoint.
    At N=3 both bonds are endpoints by construction, so there is no sign
@@ -186,8 +186,9 @@ scans; this rerun completes Steps 3 and 4 at small N.
 | 5 | +0.9222 | −0.2119 | −0.2119 | +0.9222 |         | +1.4206    | 1.1e-10 |
 | 6 | +1.0191 | +0.6598 | −1.2433 | +0.6598 | +1.0191 | +2.1145    | 1.3e-09 |
 
-Mirror symmetry c_1(b) = c_1(N−2−b) holds to 10⁻⁹ or better (consistent
-with Π-pair structure of EQ-014).
+Mirror symmetry c_1(b) = c_1(N−2−b) holds to 1.3·10⁻⁹ or better. Its
+reason is the spatial reflection of the chain
+([the c₁ mirror symmetry proof](../docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md)).
 
 The sign structure is not monotonic in N. For N=4 and N=5 the centre
 bond(s) have c_1 < 0 and the nearest-interior bonds (where they exist at
@@ -208,8 +209,8 @@ bonds at once is therefore highly non-trivial.
 | 5 | 1.8090 | 0.9045   | +0.2811              | 0.3108  | +0.9222              |
 | 6 | 1.8660 | 0.9330   | +0.2128              | 0.2281  | +1.0191              |
 
-At N=4 the two states agree to 0.05% (coincidence of the specific ψ_k
-geometry on an even-length chain). At N=5 and N=6 they differ by factors
+At N=4 the two states agree to 0.04%; as slopes at δJ = 0 they are equal
+([why ψ_1 and ψ_2 agree at N=4](OBC_SINE_BASIS_FINDINGS.md#why-ψ_1-and-ψ_2-agree-at-n4)). At N=5 and N=6 they differ by factors
 of 3–5x. This rules out any universal "c_1 = 0.5·V(N)" law across
 initial states. The empirical relation is specific to ψ_1+vac at
 endpoints.
