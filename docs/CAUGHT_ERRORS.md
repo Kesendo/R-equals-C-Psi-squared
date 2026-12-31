@@ -9072,3 +9072,16 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** Why the profiles at other N look as they do. `review/EQ021_FINDINGS.md` says that at N = 3 the end bond carries 70 % of ψ₁'s bond density, "0.7071 out of 1.0"; the two bonds carry 0.7071 each, so it is half.
 - **Shape.** No new one. Known: 628, a pattern called a coincidence where a reason stands; 116, a repair that reached one copy of a sentence.
 - **Anchor:** `review/OBC_SINE_BASIS_FINDINGS.md`, "Why ψ_1 and ψ_2 agree at N=4". Fixed in b7cd6667.
+
+## 2026-12-31, why c₁ is small at N = 3: a share of the wrong whole, and a reason that was nearly right
+
+- **What was wrong.** `review/EQ021_FINDINGS.md` (April) asked why c₁ of the end bond, the first-order answer of the site purities to a change of that bond, is only 0.264 at N = 3 and about 0.9 to 1.0 at N = 4 to 7 (start: the lowest sine mode ψ₁ together with the empty chain).
+  - It said the end bond carries 70 % of ψ₁'s bond density there, "0.7071 out of 1.0". The whole is E₁ = 1.4142, and each of the two bonds carries half. For N = 4 and 7 the shares are 28 % and 7 %, not 45 % and 14 %.
+  - It said the sites answer almost alike, so that the logarithms cancel in the sum. They do not answer alike: +0.58, +0.18, −0.49.
+  - It called the shift of E₁ a "necessary ingredient" seen in the coherence with the empty chain. There it is only a phase, and a purity does not see it. `review/EMERGING_QUESTIONS.md` had E₁ as the "relevant spectral constant", and as the explanation why c₁ lies near 0.5·V(N).
+- **What holds.** At N = 3 the two bonds are mirror images and together the whole hopping, so c₁ of one is half the answer to a common change of both. That change leaves ψ₁ a mode. The coherence with the empty chain then answers nothing, and neither does the turning of the modes in the sum over the sites; the populations give everything. The old sentence that the change is "essentially a bulk rescaling of H" was nearly this.
+- **How caught.** The 70 % by the readers of the repair in 533c2225, left open in the entry above, taken up on Tom's word.
+- **In the repair.** The reader with the letter cube found the physical one: I had written that the populations' way to their level value depends on J/γ₀, as if the levelling answered. It hardly does (0.0006 of 0.5326); what answers is a small beat on it, at most 0.0083 high, with a frequency close to E₁ − E₃ (a third reader corrected the height, which I had read off the fitted times only). The other reader found: "one bond" for the end bond, an effect of all mode mixings given to ψ₁ and ψ₂ alone, a bound of 1 % that the ψ₂ rows break, and asserts in my script that let wrong signs and a wrong window pass. The script now reproduces the stored values and the δJ² law.
+- **Left open.** Why 0.5·V(N) lies near c₁ at N = 4 to 8. At N = 9 and 10 it does not (ratios 0.73 and 0.78).
+- **Shapes.** New: 692, an amount read as a share of a whole nobody had added up. 693, what is left after an elimination named by its most visible part, with nobody asking which part answers.
+- **Anchor:** `review/EQ021_FINDINGS.md`, "What is different at N=3"; `simulations/eq021_c1_parts.py`. Fixed in 2fe1e576.
