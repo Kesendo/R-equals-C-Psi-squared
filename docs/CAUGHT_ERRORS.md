@@ -9113,3 +9113,17 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** The certificate itself at N = 9 (6691 and 6580 primes) has not been run in C#.
 - **Shape.** No new one. Known: 691, a road that did not carry told as a wall. After a speedup, look for "out of reach", "hours", and prices derived from the old time.
 - **Anchor:** `compute/RCPsiSquared.Core/F89PathK/PencilCharpoly.cs`; `DiscMultiplicityCertificateTests.N9_OnePrime_ReadsTheLayersOfTheGcdCertificate`; `experiments/spectral/F89_BETA_EXOTIC_GENERICITY.md`. Fixed in 785d332e and 41554b70.
+
+## 2026-12-31, why the change goes against the beats in the middle, and a reason that needed the first moment
+
+- **What was wrong.** The committed page left the reason open, as the entry on the middle seat says. The drafts that answered it carried five errors of mine.
+  - They told the beats of the populations as set off again each time the light catches the excitation. My own derivation, two paragraphs below, says that only the first moment leaves a beat. What is caught later starts at other times and adds up to none.
+  - They called the beats' answer to the entry ⟨ψ₁|V|ψ₃⟩ the full slope. It is the beats' part. The slow fall answers the same entry in the middle with −0.7 to −5.5.
+  - They called a sum over the seats divided by N − 1 a mean over the seats, with a range read at another strength of the light.
+  - The repair of the first said that light rising over a time of 4 is slow enough to turn the signs round (γ₀ = 0.05). That was tested at N = 7 only. At N = 10 and 12 they do not turn. The measure is the period of the beat, 5.8 at N = 7 and 14.1 at N = 12.
+  - The opening said that because of this beat something of the pull is left in the sum at all. Without the beat as much is left, the other way round: then the middle seats answer most.
+- **What holds.** Start: the lowest sine mode ψ₁ together with the empty chain, J = 1. The beat between ψ₁ and ψ₃ has the size ψ₁(i)ψ₃(i) at seat i, and what a bond adds through ψ₃ has the same size and the same frequency. Their product is negative nowhere. The arrival, by which the factor of a seat is divided, changes sign at the node of ψ₃. So the minus in the middle comes from the arrival. In weak light that is there from the start the beats hear only that one entry of a mirror pair of bonds, and its diagonal (N up to 16; at N = 17 two frequencies coincide). Light that comes half a period later turns the signs of the end and the middle bond round, a whole period later they are back.
+- **How caught.** The condition by two readers of the first round, each with its own run of light that rises slowly. The period, the light that is late, and the quarter period between beat and swing by the referee of the second. The opening by a reader of the third who came without knowing the page. Nine readers in four rounds; no number in a table fell.
+- **Left open.** Why the factor of the end seat lies near 1. A proof of the weak-light rule. Older pages give slopes c₁ for sudden light without naming that condition; their numbers stand.
+- **Shapes.** New: 696, a cause told as ongoing that lives in the first moment only. Known: a part called the whole, and a repair that generalises from the one size it was tested on.
+- **Anchor:** `experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md` §3 and §5; `simulations/c1_bond_pull.py`. Landed in f5dc41ee.
