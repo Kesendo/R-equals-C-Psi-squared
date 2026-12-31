@@ -4939,7 +4939,7 @@ now closed structurally for all N via the Welle 11 two-lemma proof
 (Diagonal-Norm + Off-Diagonal-Orthogonality) in
 `docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md`, making the non-Hermitian
 extension Tier1Derived universal N. The 559,912-pair basis enumeration at
-N ≤ 5 (Welle 10a Python + Welle 10b C# SLOW_F112) is preserved as the
+N ≤ 5 (Welle 10a Python + Welle 10b C#) is preserved as the
 empirical anchor that motivated the search for the structural proof; it
 remains the historical numerical validation.
 
@@ -8744,7 +8744,7 @@ disc-realness are neither an absence verdict nor a defective-locus count.
 
 Gates `FoldCheckerboardParityTests` (4 theories × 2 parities = 8, Category `EVEN_DISC13_SCOUT`
 except the (1,3)@N=6 row which is `SLOW_EVEN_DISC13`) and, for the (1,4)@N=8 confirmation,
-`Disc14N8ScoutTests` (Category `SLOW_EVEN_DISC14`, over two hours). Implementation
+`Disc14N8ScoutTests` (both R-sectors, Category `SLOW_EVEN_DISC14`). Implementation
 `FoldResultantCertificate.CheckerboardRead`; note that the D-device consumes the strictly weaker
 `QNegationSupportParityExact`, which asks only for one j+k parity and not for the realness
 pattern, so the two reads must not be conflated. Sibling [F151](#f151-the-bipartite-gauge-criterion-the-gauge-commutes-with-the-site-reflection-iff-pqn1-is-even-and-then-the-r-sectors-are-conjugation-closed-derived-2026-08-10-registered-2026-08-13),

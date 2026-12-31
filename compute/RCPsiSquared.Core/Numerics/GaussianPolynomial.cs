@@ -1,10 +1,12 @@
 using System;
+using System.Numerics;
+using System.Threading.Tasks;
 
 namespace RCPsiSquared.Core.Numerics;
 
 /// <summary>Exact polynomial arithmetic over Z[i] (coefficients lowest-first, index = power,
-/// trimmed of trailing zeros; the zero polynomial is the empty array). Division is only by a
-/// MONIC divisor (leading coefficient 1), which is exact over the ring — the regime the F89
+/// trimmed of trailing zeros; the zero polynomial is the empty array). Polynomial division is only
+/// by a MONIC divisor (leading coefficient 1), which is exact over the ring, the regime the F89
 /// isolation needs: charpoly ÷ AT-factor, both monic.</summary>
 public static class GaussianPolynomial
 {
@@ -91,14 +93,49 @@ public static class GaussianPolynomial
         return s;
     }
 
-    /// <summary>det(M) over Z[i], read off the Berkowitz characteristic polynomial:
-    /// charpoly(M)[0] = det(−M) = (−1)^n det(M).</summary>
+    /// <summary>det(M) over Z[i] by fraction-free (Bareiss) elimination: with k columns eliminated every remaining
+    /// entry is, up to sign, a (k+1)-minor of M, so the division by the previous pivot is exact, and it is checked at
+    /// every entry.</summary>
     private static GaussianInteger Determinant(GaussianInteger[,] matrix)
     {
         int n = matrix.GetLength(0);
-        var charpoly = GaussianMatrixCharpoly.Characteristic(matrix);
-        var c0 = charpoly.Length > 0 ? charpoly[0] : GaussianInteger.Zero;
-        return (n % 2 == 0) ? c0 : -c0;
+        var m = (GaussianInteger[,])matrix.Clone();
+        var previous = GaussianInteger.One;
+        bool negate = false;
+        for (int k = 0; k < n - 1; k++)
+        {
+            int pivotRow = k;
+            while (pivotRow < n && m[pivotRow, k].Equals(GaussianInteger.Zero)) pivotRow++;
+            if (pivotRow == n) return GaussianInteger.Zero;
+            if (pivotRow != k)
+            {
+                for (int c = k; c < n; c++) (m[k, c], m[pivotRow, c]) = (m[pivotRow, c], m[k, c]);
+                negate = !negate;
+            }
+            var pivot = m[k, k];
+            int step = k;
+            var divisor = previous;
+            void Row(int r)
+            {
+                for (int c = step + 1; c < n; c++)
+                    m[r, c] = DivideExact(pivot * m[r, c] - m[r, step] * m[step, c], divisor);
+            }
+            if (n - k > 32) Parallel.For(k + 1, n, Row);
+            else for (int r = k + 1; r < n; r++) Row(r);
+            previous = pivot;
+        }
+        var det = n == 0 ? GaussianInteger.One : m[n - 1, n - 1];
+        return negate ? -det : det;
+    }
+
+    private static GaussianInteger DivideExact(GaussianInteger a, GaussianInteger b)
+    {
+        var norm = b.Re * b.Re + b.Im * b.Im;
+        var re = BigInteger.DivRem(a.Re * b.Re + a.Im * b.Im, norm, out var restRe);
+        var im = BigInteger.DivRem(a.Im * b.Re - a.Re * b.Im, norm, out var restIm);
+        if (!restRe.IsZero || !restIm.IsZero)
+            throw new InvalidOperationException("a division that Bareiss elimination makes exact left a remainder.");
+        return new GaussianInteger(re, im);
     }
 
     /// <summary>The formal derivative dp/dx = Σ k·p_k x^{k−1} (trimmed; empty for a constant).</summary>

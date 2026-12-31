@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace RCPsiSquared.Core.Numerics;
 
@@ -16,6 +17,12 @@ public static class GaussianMatrixCharpoly
         if (matrix.GetLength(1) != n) throw new ArgumentException("matrix must be square.");
         if (n == 0) return new[] { GaussianInteger.One };
 
+        // each row as its nonzero entries, columns ascending: the matrices met here are sparse
+        var rows = new (int Col, GaussianInteger Value)[n][];
+        for (int r = 0; r < n; r++)
+            rows[r] = Enumerable.Range(0, n).Select(col => (Col: col, Value: matrix[r, col]))
+                .Where(e => !e.Value.Equals(GaussianInteger.Zero)).ToArray();
+
         // p = C_1 · C_2 · … · C_n, each C_i a lower-triangular Toeplitz matrix built from the
         // bottom-right principal submatrix M_i. Built right-to-left; result is highest-first.
         var p = new[] { GaussianInteger.One };
@@ -24,6 +31,15 @@ public static class GaussianMatrixCharpoly
             int m = n - i + 1;                              // size of M_i (bottom-right block)
             int sub = m - 1;                                // size of M_{i+1} / R / S
             GaussianInteger aii = matrix[i - 1, i - 1];
+
+            // row r times a vector on the indices i … n−1
+            GaussianInteger RowTimes(int r, GaussianInteger[] v)
+            {
+                var s = GaussianInteger.Zero;
+                foreach (var (col, value) in rows[r])
+                    if (col >= i) s += value * v[col - i];
+                return s;
+            }
 
             // q[0]=1, q[1]=−a_ii, q[t]=−(R · M_{i+1}^{t−2} · S) for t = 2..m
             var q = new GaussianInteger[m + 1];
@@ -35,19 +51,11 @@ public static class GaussianMatrixCharpoly
                 for (int row = 0; row < sub; row++) vec[row] = matrix[i + row, i - 1];
                 for (int k = 0; k < sub; k++)
                 {
-                    GaussianInteger term = GaussianInteger.Zero;        // R · (M_{i+1}^k · S)
-                    for (int j = 0; j < sub; j++) term += matrix[i - 1, i + j] * vec[j];
-                    q[k + 2] = -term;
+                    q[k + 2] = -RowTimes(i - 1, vec);                   // R · (M_{i+1}^k · S)
                     if (k < sub - 1)
                     {
                         var next = new GaussianInteger[sub];            // M_{i+1} · vec
-                        for (int row = 0; row < sub; row++)
-                        {
-                            GaussianInteger s = GaussianInteger.Zero;
-                            for (int col = 0; col < sub; col++)
-                                s += matrix[i + row, i + col] * vec[col];
-                            next[row] = s;
-                        }
+                        for (int row = 0; row < sub; row++) next[row] = RowTimes(i + row, vec);
                         vec = next;
                     }
                 }

@@ -58,7 +58,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Gates <c>FoldCheckerboardParityTests</c> (4 theories × 2 parities = 8, Category EVEN_DISC13_SCOUT except
 /// the (1,3)@N=6 row which is SLOW_EVEN_DISC13) and, for the (1,4)@N=8 confirmation, <c>Disc14N8ScoutTests</c>
-/// (Category SLOW_EVEN_DISC14, over two hours). Implementation
+/// (both R-sectors, Category SLOW_EVEN_DISC14). Implementation
 /// <c>FoldResultantCertificate.CheckerboardRead</c>. Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> (F150) +
 /// <c>experiments/spectral/F89_PATH_K_DIABOLIC.md</c> + the arc <c>sideways_spin_ladder</c>.</para></summary>
 public sealed class FoldCheckerboardParityClaim : Claim

@@ -102,6 +102,18 @@ public class GroebnerTraceTests
         Assert.True(replay.ProvesUnit, replay.Mismatch);
     }
 
+    /// <summary>(2+i)·x = 1 and x = 3: the monic form of the first is x − (2−i)/5, so the leading coefficient is made
+    /// real by its conjugate and the longest number met is the denominator 5, three bits.</summary>
+    [Fact]
+    public void ALeadingCoefficientThatIsNotReal_IsDividedOut()
+    {
+        var (trace, replay) = Run(1, Poly((new GaussianInteger(2, 1), new[] { 1 }), (-1, new[] { 0 })),
+                                  Poly((1, new[] { 1 }), (-3, new[] { 0 })));
+        Assert.True(trace.ContainsOneModP);
+        Assert.True(replay.ProvesUnit, replay.Mismatch);
+        Assert.Equal(3, replay.MaxBits);
+    }
+
     [Fact]
     public void Rabinowitsch_TwoInvertibleFactorsWithAZeroProduct_IsEmpty()
     {

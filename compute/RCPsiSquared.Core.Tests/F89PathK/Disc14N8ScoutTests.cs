@@ -57,9 +57,7 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 /// ℤ one in the (1,2)@N=4 shape, NOT the ℚ(i) split retired at (1,2)@N=8 (retired on general
 /// grounds, a ℤ derivative-gcd count replacing it, and CertifyDiscReImGcd is by design the
 /// wrong tool on a real disc). Predicted, not measured: the mod-p discReal read at (1,4)@N=8
-/// settles it, at a cost still UNPRICED and certainly not cheap — it repeats this test's exact
-/// ℤ[i] bivariate build before any prime pass, so its floor is this test's 2 h 9 m / 2 h 23 m — and a
-/// COMPLEX answer would be a finding against B3 rather than a detail.</summary>
+/// settles it, and a COMPLEX answer would be a finding against B3 rather than a detail.</summary>
 public class Disc14N8ScoutTests
 {
     private readonly ITestOutputHelper _out;
@@ -94,38 +92,33 @@ public class Disc14N8ScoutTests
             "coupling and the whole coalescence question would be empty at this block");
     }
 
-    /// <summary>Stage 2: the three exact ℤ[i] structure reads on (1,4)@N=8, R-even, and the
+    /// <summary>Stage 2: the three exact ℤ[i] structure reads on (1,4)@N=8, and the
     /// verdict is that all three are False — the (1,3)@N=6 ℤ route does NOT reach this block.
-    /// Cost measured 2026-08-12 over two green runs, 2 h 9 m and 2 h 23 m (the faster one had
-    /// python probes sharing the machine, so quote the band and not the floor; against 1m7s at
-    /// the (1,2)@N=8 sector dimension 112, so ~116-128× for 2.5× the dimension, the ℤ[i] Berkowitz
-    /// growing in dimension AND coefficient length), hence its own category; the evenness
-    /// declining is what keeps even this cost finite, since the G/disc_M branch never runs.
     ///
-    /// R-even only, the R-odd sector being derived by the SAME gauge-swap argument the arc used
-    /// as Y2 at (1,2)@N=8 (character 21 odd), here at character 35: 𝒟 maps the R-even sector
-    /// onto the R-odd one with L(q) → L(−q), so F_odd(Λ, q) = F_even(Λ, −q) and the three reads,
-    /// all invariant under q → −q, are the same in both sectors. The contrast that keeps this
-    /// non-vacuous: at (1,3)@N=6 the character is EVEN, there is no swap, and the two parities
-    /// indeed carried DIFFERENT residual degrees, 42 and 48. The whole R-odd statement is
-    /// CONDITIONAL, not just its degrees: the swap gives charpoly_odd(Λ, q) = charpoly_even(Λ,
-    /// −q), and reads AND degrees descend to F_res = charpoly/AT only if 𝒟 maps AT strands to
-    /// AT strands — the "AT-swap premise" this arc flagged for gating at (1,2)@N=8 and never
-    /// gated. Same shape one level down: (ii)'s descent to F_res needs the AT factor to inherit
-    /// the conj-antiparity, gated for the GAUGE at (1,3)@N=6 (the a+bq ↔ a−bq strand pairing)
-    /// and not gated here. And it is UNRUN: falsifying it costs a second ~2 h 23 m run.
+    /// Both R-sectors are run, against the same values: 𝒟 maps the R-even sector onto the R-odd
+    /// one with L(q) → L(−q) (the gauge-swap argument the arc used as Y2 at (1,2)@N=8, character
+    /// 21 odd, here at character 35), which gives charpoly_odd(Λ, q) = charpoly_even(Λ, −q), and
+    /// the three reads and the degrees are all invariant under q → −q. They descend to
+    /// F_res = charpoly/AT only if 𝒟 maps AT strands to AT strands, the arc's "AT-swap premise",
+    /// and that is what the second run can refute. The contrast that keeps this non-vacuous: at
+    /// (1,3)@N=6 the character is EVEN, there is no swap, and the two parities indeed carried
+    /// DIFFERENT residual degrees, 42 and 48. Same shape one level down: (ii)'s descent to F_res
+    /// needs the AT factor to inherit the conj-antiparity, gated for the GAUGE at (1,3)@N=6 (the
+    /// a+bq ↔ a−bq strand pairing) and not gated here.
     ///
     /// One derived consequence sits inside the measured numbers already, ungated for want of an
     /// exported coefficient list: setting Λ = Λ₀ in (i)'s identity gives f(q) = f(−q), so f must
     /// be q-EVEN. deg f = 218 (even) and v_q(f) = 0 are both consistent, and an ODD deg f would
     /// have refuted (i) on the spot. Asserting every odd coefficient of f zero would turn the
     /// trivially-satisfied equivalence gate into a real one at zero compute cost.</summary>
-    [Fact(DisplayName = "N=8 (1,4) scout: F_res parity reads exact over ℤ[i], R-even (the first (p,4) block read)")]
+    [Theory(DisplayName = "N=8 (1,4) scout: F_res parity reads exact over ℤ[i], both R-sectors (the first (p,4) block read)")]
+    [InlineData(false)]
+    [InlineData(true)]
     [Trait("Category", "SLOW_EVEN_DISC14")]
-    public void N8_Weight14_Scout_SturmScoutParityReads()
+    public void N8_Weight14_Scout_SturmScoutParityReads(bool rOdd)
     {
-        var r = FoldResultantCertificate.WeightSturmScout(8, 1, 4, rOdd: false, timingNodes: 0);
-        _out.WriteLine($"N8 (1,4) R-even: real={r.ResidualIsReal} even={r.EvenInShiftedLambda} " +
+        var r = FoldResultantCertificate.WeightSturmScout(8, 1, 4, rOdd, timingNodes: 0);
+        _out.WriteLine($"N8 (1,4) R-{(rOdd ? "odd" : "even")}: real={r.ResidualIsReal} even={r.EvenInShiftedLambda} " +
                        $"qEven={r.EvenInQ} atDeg={r.AtDeg} resDeg={r.ResDeg} " +
                        $"mDeg={r.MDeg} fDeg={r.FDeg} vQf={r.VQf} square={r.FIsPerfectSquare} " +
                        $"uDeg={r.UDeg} uReal={r.UIsReal} compId={r.CompositionIdentityAtNodes} " +
@@ -179,7 +172,7 @@ public class Disc14N8ScoutTests
             Assert.Equal(-1, r.MDeg);
             Assert.False(r.CompositionIdentityAtNodes, "no G, no identity: the sentinel is false/n-a");
         }
-        // Measured 2026-08-12, this test's green run. atDeg + resDeg = 280 is definitional
+        // Measured. atDeg + resDeg = 280 is definitional
         // (resDeg is the dimension minus atDeg), so the content is the SPLIT: the AT strands
         // carry 56 of the 280, leaving a degree-224 residual — the largest residual any block
         // in this arc has produced, against 80 at (1,2)@N=8 and 42/48 at (1,3)@N=6.

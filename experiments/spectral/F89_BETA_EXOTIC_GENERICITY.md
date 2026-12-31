@@ -614,12 +614,11 @@ column records the engine's exact per-run degree bounds, 2556/2672 at N = 7, whi
 logic uses). So N = 7 runs through a separate entry point, `CertifyDiscMultiplicity`,
 which drops the corner, the resultant and the Mignotte lift (that bound certifies the *gcd*, a statement
 this one does not make). It is pinned where both can run: at N = 5 the two paths agree number for
-number, and the D-only one is about ten times faster. N = 7 then costs 2.4 and 2.7 minutes per parity.
+number, and the D-only one is about ten times faster. N = 7 then costs about a quarter of a minute per parity.
 
-**What it does not close.** Not N = 9: the block there is 324-dimensional, and its exact bivariate
-ℤ[i][q] charpoly is a different engineering problem, not a longer run of this one (the gcd
-certificate section below reaches N = 9 by a different route, the proved layer identity,
-2026-07-17). And not any N at
+**What it does not close.** Not N = 9: there this route has been read at one prime per sector and the
+certificate, 6691 and 6580 primes, has not been run (the gcd
+certificate section below reaches N = 9 by a different route, the proved layer identity). And not any N at
 once. This is a per-N certificate, not a law; it retires chain lengths one at a time. The all-N item,
 s₆ ≠ 0, stays open, and nothing here bears on it.
 
@@ -629,10 +628,11 @@ and has splitting exponent 0.500.
 Gates. Fast (Categories `FOLDRESULTANT` and `DISCMULT`, seconds):
 `DiscHasNoMultiplicityThreeRoot_ExcludesTheBetaExotic`, the agreement test
 `N5_DiscOnlyPath_ReproducesTheFullCertificate_ExactlyAndFaster`, and the independent-prime falsifier
-`TheLayerReading_DoesNotDependOnWhichPrime`. Slow (Category `SLOW_DISCMULT_N7`, about five minutes):
-`N7_DiscOnlyPath_ExcludesTheBetaExotic` and its two-prime falsifier. Typed as
+`TheLayerReading_DoesNotDependOnWhichPrime`. Slow (Category `SLOW_DISCMULT_N7`, half a minute):
+`N7_DiscOnlyPath_ExcludesTheBetaExotic` and its two-prime falsifier; and Category `SLOW_DISCMULT_N9`, the
+one-prime reading at N = 9. Typed as
 `BetaExoticPerNExclusionClaim` with the live witness `inspect --root betaexotic` (N = 5 by default;
-`--N 7` pays the minutes).
+`--N 7` on request).
 
 ## The gcd certificate: the per-N nonvanishing closes, exactly at N = 5, 7 AND 9 (2026-07-10; both N = 7 premises discharged 2026-07-16, see the two subsections inside; N = 9 landed 2026-07-17)
 
@@ -644,8 +644,8 @@ pencil builders, Faddeev-LeVerrier adjugate recursion in place of vertex-deleted
 polynomials, a second factorization library; zero discrepancies at N = 5), and extended to N = 7 by
 the mod-p/CRT engine described below. On 2026-07-17 the same engine, with the disc sweeps fanned
 out over a multiprocessing pool, extended everything to N = 9 (sector dims 164/160, F_res degrees
-116/115); at N = 9 the layer discharge is not only the premise-killer but the *only* route to max
-multiplicity 2, since the DISCMULT engine never reached N = 9.
+116/115); at N = 9 the layer discharge is not only the premise-killer but the *only* proof of max
+multiplicity 2, since the DISCMULT engine has been read there at a single prime.
 
 Everything lives per R-sector over ℤ[λ, w], w = q² (this note's unit-hop axis), with the "Three
 attacks" section's two integer polynomials S₆ = tr(P₋₆·adj(λI − L)) and S_T = tr(T·adj(λI − L)).
@@ -674,8 +674,9 @@ Four facts per sector, at each of the three N (grades per fact and per N in the 
    certificate section's fail-closed mod-p reading of "max multiplicity 2" to an exact equality
    there; the N = 7 layer degrees reproduce the DISCMULT-certified table after the unit change
    (that table is in q, this list in w = q², so every degree doubles: 2·114 = 228, 2·210 = 420,
-   2·772 = 1544). At N = 9 there is no DISCMULT table to reproduce (that engine never reached
-   N = 9); the proved identity itself delivers max multiplicity 2 there, see the second
+   2·772 = 1544). At N = 9 the DISCMULT engine, read at one prime per sector, finds the
+   same degrees (layers [576, 2144] and [572, 2042], v 8108 and 8040, in q), without certifying them; the
+   proved identity itself delivers max multiplicity 2 there, see the second
    premise-discharge subsection.
 3. **The gcds.** gcd(Res_Λ(F_res, S₆), A₁) = 1 in both sectors at all three N. And, closing a gap the
    first pass had not addressed: the **cross-sector** certificate gcd(Res_Λ(F_res_s, χ_other), A₁_s) = 1
@@ -875,7 +876,7 @@ sign −; the disc-mod-p sweeps are fanned out over a multiprocessing
 pool (~1-1.5 h per sector at 22 workers; the per-prime math is byte-identical to the serial path).
 At N = 9 this identity is doing double duty: **max multiplicity 2 off w = 0 at N = 9 is itself a
 corollary** (the proved shape C·w^v·A₁·A₂² with A₁, A₂ squarefree and coprime has no
-multiplicity-3 layer), which the DISCMULT engine could never reach at N = 9; the localization
+multiplicity-3 layer), which the DISCMULT engine has not certified at N = 9; the localization
 half of the argument is thereby served without DISCMULT.
 Validated from below at N = 5: the reconstructed (C, A₁, A₂) equal the exact-ℤ inventory
 exactly, and max|coeff(disc)| = 2^430/2^372 ≤ B_D = 2^1548/2^1393. What this deliberately does
@@ -1084,7 +1085,7 @@ seed-existence *conclusion* is that each count-dropping seed is genuinely √-ty
      real, whose per-sector reality rests on the chiral pairing being what fixes the AT slopes,
      checked at N = 5 and N = 7 rather than derived in general, and at N = 9 by the gcd
      certificate's runtime asserts (the certificate section's reality
-     paragraph is the canonical wording). Cite H1 with that qualifier. N = 9 is out of reach by the
+     paragraph is the canonical wording). Cite H1 with that qualifier. N = 9 is not certified by the
      DISCMULT route; there the max-multiplicity-2 bound comes from the proved layer identity
      instead (the second premise-discharge subsection).
      **2026-07-10, strictly more**: the gcd certificate (its own section above) proves the

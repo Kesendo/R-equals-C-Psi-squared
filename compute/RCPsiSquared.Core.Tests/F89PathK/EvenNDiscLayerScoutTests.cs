@@ -25,8 +25,8 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 /// <para>Since 2026-08-10 the class also holds the PROMOTED certificate's gates
 /// (<see cref="FoldResultantCertificate.CertifyDiscReImGcd"/>): the N=6 window-free
 /// no-real-nonzero-coalescence statement, both parities, and the N=4 real-disc control that must
-/// fail it closed. Same day, the N=8 layer scout (Category SLOW_EVEN_DISC8, ~9 min): the dim-112
-/// bivariate Berkowitz is affordable, deg_q D = 6086, v_q = 3730, layers [376, 990], so the N=8
+/// fail it closed. Same day, the N=8 layer scout (Category SLOW_EVEN_DISC8, ~20 s): the dim-112
+/// bivariate characteristic polynomial is affordable, deg_q D = 6086, v_q = 3730, layers [376, 990], so the N=8
 /// certificate object is the degree-376 simple layer.</para></summary>
 public class EvenNDiscLayerScoutTests
 {
@@ -108,9 +108,6 @@ public class EvenNDiscLayerScoutTests
     [Trait("Category", "SLOW_EVEN_DISC")]
     public void N6_Certificate_NoRealNonzeroCoalescence()
     {
-        // ~13 s per parity (26 s both), measured quiet 2026-08-10 (the D device's 499-prime
-        // sampling is ~8 s; the rest is the exact bivariate builds, once in the device and once
-        // per scout prime)
         foreach (bool rOdd in new[] { false, true })
         {
             var r = FoldResultantCertificate.CertifyDiscReImGcd(6, rOdd, log: _out.WriteLine);
@@ -132,10 +129,9 @@ public class EvenNDiscLayerScoutTests
     [Trait("Category", "SLOW_EVEN_DISC8")]
     public void N8_Scout_DiscLayers()
     {
-        // ~9 min, measured quiet 2026-08-10 (the dim-112 bivariate Berkowitz build + one prime's
-        // ~6100-node sampling); its own category so SLOW_EVEN_DISC stays a ~1 min suite. R-even
-        // only for the same reason; the R-odd conjugate twin was measured identical once the same
-        // day (even-N conjugation, as gated at N=6) and is not re-run here.
+        // ~20 s (the dim-112 bivariate build + one prime's ~6100-node sampling), in its own
+        // category beside the N=6 suite of a few seconds. R-even only; the R-odd conjugate twin was
+        // measured identical once, 2026-08-10 (even-N conjugation, as gated at N=6), and is not re-run here.
         var (degD, vD, layers) = FoldResultantCertificate.DiscLayersAtNthPrime(8, rOdd: false, nth: 0);
         _out.WriteLine($"N=8 R-even: deg_q D = {degD}, v_q = {vD}, layers [{string.Join(", ", layers)}]");
         // measured 2026-08-10, first split prime (mod-p reading; deg/v since certified by
@@ -197,15 +193,9 @@ public class EvenNDiscLayerScoutTests
     {
         // E0 of the N=8 design (2026-08-12): the certified D-device samples (cap + 1) primes,
         // each a full SamplesPerPrime-node mod-p disc pass (dBound + 25 here: the exact
-        // support-parity read declines at (1,2)@N=8, so the 2026-08-13 q-even halving does not
-        // apply and the SAMPLING price stands unchanged; the pre-loop grew by the one Taylor
-        // shift of F_res that read costs, and the ~9.5 min below predates it), so the cap
-        // decides feasibility
-        // BEFORE anything runs for days. Measured on the weight path (first run of this probe,
-        // ~9.5 min: the fRes build is ≤ 67 s, the q→∞ leading form + Qc SquarefreeLayers at
-        // deg 80 dominate — the same one-time pre-loop step that dominates the hardwired
-        // 9-min layer scout, so the per-prime marginal is NOT 8 min and is measured
-        // separately): m_D = 76 on this normalization, dBound = 6168, a BOUND and not
+        // support-parity read declines at (1,2)@N=8, so the q-even halving does not apply), so the
+        // cap decides feasibility before anything long runs.
+        // Measured on the weight path: m_D = 76 on this normalization, dBound = 6168, a BOUND and not
         // attained (the measured deg_q D = 6086, deficit 82; the hardwired (1,2) path
         // normalizes differently, m_D = 117 there, and its bound 6086 is attained).
         var p8 = FoldResultantCertificate.WeightDiscDeviceBoundProbe(8, 1, 2, rOdd: false,
@@ -239,8 +229,7 @@ public class EvenNDiscLayerScoutTests
     [Trait("Category", "SLOW_EVEN_DISC8_DEVICE")]
     public void N8_Certificate_DiscMultiplicity()
     {
-        // T1 of the N=8 design (E0-priced 2026-08-12: pre-loop ~9.5 min + 3166 primes x
-        // 545 ms ~ 29 min => ~40 min; its own category so SLOW_EVEN_DISC8 stays ~20 min).
+        // T1 of the N=8 design: 3166 primes, under three minutes on 24 cores, in its own category.
         // Upgrades the one-prime scout read to certificate grade: deg_q D and v_q certified
         // past the lc-divisor cap, layers read at a both-attaining prime, and the measured
         // MaxDiscMultiplicity bounds the true maximum from ABOVE (mod-p roots only merge),

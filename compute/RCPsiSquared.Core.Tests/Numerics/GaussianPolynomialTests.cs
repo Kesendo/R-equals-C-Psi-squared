@@ -1,3 +1,4 @@
+using System.Linq;
 using RCPsiSquared.Core.Numerics;
 using Xunit;
 
@@ -112,6 +113,33 @@ public class GaussianPolynomialTests
         // a shared root forces the resultant to vanish.
         Assert.Equal(GaussianInteger.Zero,
             GaussianPolynomial.Resultant(new GaussianInteger[] { 2, -3, 1 }, new GaussianInteger[] { 3, -4, 1 }));
+    }
+
+    /// <summary>Res(∏(x − a_i), ∏(x − b_j)) = ∏(a_i − b_j), and the discriminant of the first is ∏_{i&lt;j}(a_i − a_j)²:
+    /// read off the roots, with no determinant.</summary>
+    [Theory]
+    [InlineData(1, 6, 5, 40)]
+    [InlineData(2, 14, 13, 1000)]
+    [InlineData(3, 9, 4, 3)]                               // small roots: shared ones, so the zero is met too
+    [InlineData(4, 22, 20, 60)]                            // Sylvester matrices past the size that is eliminated in parallel
+    public void ResultantAndDiscriminant_AreTheRootProducts(int seed, int m, int n, int size)
+    {
+        var rng = new System.Random(seed);
+        GaussianInteger[] Roots(int count) => Enumerable.Range(0, count)
+            .Select(_ => new GaussianInteger(rng.Next(-size, size + 1), rng.Next(-size, size + 1))).ToArray();
+        GaussianInteger[] FromRoots(GaussianInteger[] roots) => roots.Aggregate(new[] { GaussianInteger.One },
+            (f, z) => GaussianPolynomial.Multiply(f, new[] { -z, GaussianInteger.One }));
+        for (int round = 0; round < 5; round++)
+        {
+            var a = Roots(m);
+            var b = Roots(n);
+            var resultant = GaussianInteger.One;
+            foreach (var x in a) foreach (var y in b) resultant *= x - y;
+            Assert.Equal(resultant, GaussianPolynomial.Resultant(FromRoots(a), FromRoots(b)));
+            var disc = GaussianInteger.One;
+            for (int i = 0; i < m; i++) for (int j = i + 1; j < m; j++) disc *= (a[i] - a[j]) * (a[i] - a[j]);
+            Assert.Equal(disc, GaussianPolynomial.Discriminant(FromRoots(a)));
+        }
     }
 
     // ---- Discriminant (monic; its zeros in q are the branch loci) ----

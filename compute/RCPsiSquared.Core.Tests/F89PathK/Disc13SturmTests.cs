@@ -12,9 +12,7 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 /// §5 step 3; its content is summarized in the doc section this class gates):
 /// the exact integer landing of disc_M(G) over ℤ. The evaluation grid takes the negative node
 /// half for FREE from the derived-and-gated q-evenness of F_res (the bipartite gauge
-/// T·L(q)·T = L(−q) acting within each R-sector at (1,3)@N=6), which is what brings the R-odd
-/// cost under the design's ~30 min/parity threshold (quiet-machine rate 2026-08-11: 0.87 /
-/// 2.37 s per node, measured after the load-contaminated scout figures were re-taken quiet).
+/// T·L(q)·T = L(−q) acting within each R-sector at (1,3)@N=6).
 /// Gates, all exact or at the two committed primes: deg/v of the landed polynomial against the
 /// certified-backed 768/438 and 1038/594, fresh verification nodes INCLUDING a negative one
 /// (the only end-to-end check of the mirroring), the composition identity
@@ -69,8 +67,8 @@ public class Disc13SturmTests
     }
 
     /// <summary>Route A landed on the census block, both parities, then the Sturm count and the
-    /// psc device on the landed objects (the long pole: ~10 / ~47 min per parity, the R-odd
-    /// bulk being the deg-954 psc gcd). Pins: deg/v of disc_M(G) = 768/438 (R-even) and
+    /// psc device on the landed objects (about one minute R-even, two R-odd,
+    /// on 24 cores). Pins: deg/v of disc_M(G) = 768/438 (R-even) and
     /// 1038/594 (R-odd), both certified-backed (they chain from the certified deg/v of D, the
     /// exact deg f with v_q(f) = 0, and the proven composition identity); the mod-p layer split
     /// of the landed stripped object [90, 120] / [108, 168] at both committed primes (this pair

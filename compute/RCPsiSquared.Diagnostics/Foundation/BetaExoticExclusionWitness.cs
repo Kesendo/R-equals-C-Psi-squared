@@ -43,12 +43,12 @@ public sealed class BetaExoticExclusionWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-    /// <summary>The chain lengths this route (the bivariate D-only certificate) runs at. N = 9 is out of its
-    /// reach: the block is 324-dimensional and its bivariate ℤ[i][q] charpoly is a different problem; the
+    /// <summary>The chain lengths this route (the bivariate D-only certificate) has been run at. At N = 9 it
+    /// is read at one prime per sector (DiscMultiplicityCertificateTests) and would take 6691 and 6580; the
     /// N = 9 exclusion is the gcd certificate's layer identity, in Python.</summary>
     public static readonly IReadOnlyList<int> CertifiedN = new[] { 5, 7 };
 
-    /// <summary>The default N for <c>inspect</c>: N = 7 is certified but costs ~5 minutes (both parities),
+    /// <summary>The default N for <c>inspect</c>: N = 7 is certified but costs about half a minute (both parities),
     /// so it must be asked for explicitly.</summary>
     public const int DefaultN = 5;
 
@@ -65,8 +65,7 @@ public sealed class BetaExoticExclusionWitness : IInspectable
         if (!CertifiedN.Contains(n))
             throw new ArgumentOutOfRangeException(nameof(n),
                 $"the β-exotic certificate has been run at N ∈ {{{string.Join(", ", CertifiedN)}}} only; " +
-                $"N = 9 is out of reach by this route (a 324-dimensional block, whose bivariate ℤ[i][q] " +
-                $"charpoly is a different engineering problem); got {n}");
+                $"at N = 9 it is read at one prime per sector and not certified; got {n}");
         N = n;
         // the D-only path: no corner block, no resultant, no Mignotte lift. Pinned against the full R1
         // certificate at N = 5 (identical layers, deg_q D, v_q(D)), and ~10x faster there.
@@ -144,7 +143,7 @@ public sealed class BetaExoticExclusionWitness : IInspectable
                          "needs only the multiplicity bound. And it does not touch the all-N item: the codim-2 " +
                          "β-exotic genericity, reduced to s₆ ≠ 0 at every forced seed, remains open. This is a " +
                          "per-N certificate. The claim retires N = 5, 7 and 9, one chain length at a time; this " +
-                         "route recomputes N = 5 and N = 7, and N = 9 (a 324-dimensional block, out of its reach) is " +
+                         "route recomputes N = 5 and N = 7, and N = 9 is " +
                          "certified by the gcd certificate's proved layer identity, run in Python only " +
                          "(simulations/o2b_gcd_certificate.py 9, ~3.4 h).",
                 provenance: NodeProvenance.Stored);

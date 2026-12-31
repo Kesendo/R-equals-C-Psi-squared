@@ -37,7 +37,7 @@ public readonly record struct RealSeed(
 /// change, and a Riesz-compression reading at the refined locus: nullity 1 at alg 2, gap exponent ½);
 /// the N=5,7,9 seeds are certified as well, the nine N=11 loci are not (no exact layer certificate
 /// reaches N=11). Gate: RealDefectiveSeedsTests recomputes the classification at every N=11 locus
-/// (SLOW_SEEDCHARACTER, ~90 s; the R-odd locus q* = 2.700712 in the fast suite). The lists are lower bounds. Grazes and real-real
+/// (SLOW_SEEDCHARACTER, ~25 s; the R-odd locus q* = 2.700712 in the fast suite). The lists are lower bounds. Grazes and real-real
 /// crossings make no net change of the count and are semisimple, never seeds; but two opposite changes inside
 /// one step of 0.01 cancel too, and at N=11 the census steps over such a pair, q = 1.414737 and 1.418050
 /// (R-even), both defective (simulations/f89_near_axis_count.py axis, which also has the four loci beyond the

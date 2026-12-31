@@ -880,9 +880,9 @@ public static class OpenArcsRegistry
                 +
                 "faster (307/446 ms vs 3022/2622 ms). N=7 certified readings: R-odd resDeg 52, layers [222,390], "
                 +
-                "deg_q D 2508 (bound 2556), v_q 1506, 1327 primes vs bound 1326, 2.4 min; R-even resDeg 53, layers "
+                "deg_q D 2508 (bound 2556), v_q 1506, 1327 primes vs bound 1326; R-even resDeg 53, layers "
                 +
-                "[228,420], deg_q D 2612 (bound 2672), v_q 1544, 1377 primes vs bound 1376, 2.7 min. MAX "
+                "[228,420], deg_q D 2612 (bound 2672), v_q 1544, 1377 primes vs bound 1376. MAX "
                 +
                 "MULTIPLICITY 2 IN ALL FOUR CASES. The verdict is read off ONE prime, so that dependence is separately "
                 +
@@ -892,9 +892,9 @@ public static class OpenArcsRegistry
                 +
                 "Gates: DISCMULT (fast, incl. the N=5 agreement test + the falsifier) + "
                 +
-                "SLOW_DISCMULT_N7. N=9 is OUT OF REACH by this route (324-dim block; its exact bivariate Z[i][q] "
+                "SLOW_DISCMULT_N7. At N=9 one prime per sector (SLOW_DISCMULT_N9) reads the gcd certificate's layers, "
                 +
-                "charpoly is a different engineering problem, not a longer run). Claim renamed "
+                "[576,2144] and [572,2042]; the certificate itself would take 6691 + 6580 primes, not run. Claim renamed "
                 +
                 "BetaExoticPerNExclusionClaim (it retires chain lengths one at a time); witness now runs the "
                 +
@@ -1371,7 +1371,7 @@ public static class OpenArcsRegistry
                 "Q(i)[q] = a pure q-power, BOTH parities, so at EVERY branch locus q!=0 (defective or diabolic, closed " +
                 "or unfound) the fold mu=-lambda_A-2N is NOT a corner eigenvalue; q=0 is the diagonal semisimple block. " +
                 "The two target pairs (F_18 deep 1.8141+-0.3666i, R-odd escaper 1.7701+-1.2189i) fall a fortiori, " +
-                "against the FULL corner (deg 25). Method: exact bivariate F_res over Z[i][q] (Berkowitz on the pencil, " +
+                "against the FULL corner (deg 25). Method: exact bivariate F_res over Z[i][q] (charpoly of the pencil, " +
                 "the exactly-q-linear AT strands divided out), multi-prime all-mod-p with PROVEN degree bounds " +
                 "(no-Puiseux via both hopping directions anti-self-adjoint in a positive metric, asserted per run; " +
                 "leading-form multiplicity collisions m_R/m_D by exact Q(i) gcd chains; deg R = 422/394 attained per " +
@@ -1473,7 +1473,7 @@ public static class OpenArcsRegistry
                 "global, no density masks it; classify AT-aware via SectorEpProbe.ProbeDefectiveAnywhere; gate " +
                 "RealSeedCensusTests, Category SEEDCENSUS). Loci in q in [0.2,3]: N=5: 4 (2 R-even + 2 R-odd, the " +
                 "R-odd q*=0.6430 lambda=-3.8196 previously UNKNOWN, confirmed by a tight local gap scan), N=7: 6 " +
-                "(3+3, incl. the masked 1.5148), N=9: 7 (4+3), N=11: 9 (4+5; SLOW_SEEDCENSUS, 2h31m). Blind spots " +
+                "(3+3, incl. the masked 1.5148), N=9: 7 (4+3), N=11: 9 (4+5; SLOW_SEEDCENSUS). Blind spots " +
                 "(harmless for seeds): grazes and real-real crossings make no net count change, and both are " +
                 "semisimple. One more is not harmless: two opposite changes inside one step of 0.01 cancel, which " +
                 "hides the N=11 R-even pair q = 1.414737 (+2) and 1.418050 (-2); on finer steps the window holds " +
@@ -6270,8 +6270,7 @@ public static class OpenArcsRegistry
                 "promotion certifies. N=4 control fails the certificate CLOSED (real disc, Im = 0 at " +
                 "every prime, DiscLayersCertified true so the decline is for the right reason), as it " +
                 "must: N=4 really carries four real loci. AT N=8 THE COST QUESTION IS ANSWERED, same day: " +
-                "the dim-112 bivariate Berkowitz is AFFORDABLE, ~9 min per parity for the build plus " +
-                "the first prime's ~6100-node layer sampling (gate N8_Scout_DiscLayers, Category " +
+                "the dim-112 bivariate charpoly is AFFORDABLE (gate N8_Scout_DiscLayers, Category " +
                 "SLOW_EVEN_DISC8, R-even pinned; R-odd measured identical once, the even-N conjugate " +
                 "twin, not re-run): deg_q D = 6086, v_q = 3730, layers [376, 990], aggregation " +
                 "2356 = 376 + 2*990 gated, no multiplicity->=3 layer (the beta-exotic reading at N=8, " +
@@ -6297,10 +6296,9 @@ public static class OpenArcsRegistry
                 "6087, plain Z Newton on Re/Im, no Gaussian Newton), Y2 D_odd = conj-coeff(D_even) " +
                 "(gauge swap at character 21 odd composed with Y1: ONE parity suffices, q>0 counts " +
                 "included; AT-swap premise to gate). STEP 0 LANDED 2026-08-12: " +
-                "N8_Scout_SturmScoutParityReads (SLOW_EVEN_DISC8, 1m7s) gates exactly over Z[i]: " +
-                "ResidualIsReal/EvenInQ/EvenInShiftedLambda all False, atDeg 32, sentinels; also " +
-                "measured: the exact bivariate build is <= 67 s, so the 9-min layer scout is " +
-                "SAMPLING-dominated. THE GAP THE REVIEWS NAMED (the reading lemma: at (1,3) every real defective locus " +
+                "N8_Scout_SturmScoutParityReads (SLOW_EVEN_DISC8) gates exactly over Z[i]: " +
+                "ResidualIsReal/EvenInQ/EvenInShiftedLambda all False, atDeg 32, sentinels. " +
+                "THE GAP THE REVIEWS NAMED (the reading lemma: at (1,3) every real defective locus " +
                 "is an EVEN-order disc_Lambda zero, fold-doubled, so 'defective => simple zero' " +
                 "would need deriving for (1,2) even N; CAUGHT_ERRORS :99's unscoped form is FALSE " +
                 "in doubled settings, the scoped Kato form is the safe one) went MOOT for this " +
@@ -6309,15 +6307,12 @@ public static class OpenArcsRegistry
                 "pattern): N=8 R-even m_D = 76 on the weight normalization, dBound = 6168 (a " +
                 "BOUND, not attained: measured deg 6086, deficit 82; the hardwired path has " +
                 "m_D = 117 and attains), CAP = 3165 primes, normD 47460 bits, ms/prime = 545 " +
-                "measured quiet => the certified D-device at N=8 is pre-loop (~9.5 min, " +
-                "dominated by the q->inf leading form's Qc SquarefreeLayers at deg 80, the " +
-                "same one-time step that dominates the 9-min layer scout, so the earlier " +
-                "sampling-dominated read was wrong) + ~29 min sampling: ~40 MIN PER PARITY, " +
-                "one parity sufficing by Y2. N=6 probe control: dBound 948/cap 498 beside the " +
+                "serial => the certified D-device at N=8 is ~29 min of serial sampling and runs in " +
+                "two minutes on 24 logical cores, one parity sufficing by Y2. N=6 probe control: dBound 948/cap 498 beside the " +
                 "committed 926/499. T1 RAN AND CLOSED IT 2026-08-12: WeightCertifyDiscMultiplicity(8,1,2,false) " +
                 "certified deg/v = 6086/3730 and layers [376, 990] at the both-attaining prime " +
                 "1073741833 with MaxDiscMultiplicity = 2 (all mult->=3 hideouts closed by the " +
-                "one-way lift, ~37 min at the probed price), and then the committed full-D " +
+                "one-way lift), and then the committed full-D " +
                 "CertifyDiscReImGcd at N=8 returned GcdDeg = 0: NO real q != 0 carries any " +
                 "repeated Lambda-root of the (1,2)@N=8 residual, defective or diabolic, " +
                 "window-free, THE THEOREM (same three N-general ingredients as N=6: the gcd " +
@@ -6337,9 +6332,8 @@ public static class OpenArcsRegistry
                 "fold leg f_P fixes (p, N/2) at every even N -- got the first entry point " +
                 "anywhere in the suite: gates N8_Weight14_SectorPencil_WellFormed (sub-second, " +
                 "sector dim 280, the all-2-cycle scope and the exact q-linearity) and " +
-                "N8_Weight14_Scout_SturmScoutParityReads (2 h 9 m / 2 h 23 m over two green " +
-                "runs, the faster sharing the machine with probes, Category " +
-                "SLOW_EVEN_DISC14, against 1m7s at the (1,2)@N=8 dim 112). The verdict is a " +
+                "N8_Weight14_Scout_SturmScoutParityReads (Category SLOW_EVEN_DISC14, a minute per " +
+                "R-sector). The verdict is a " +
                 "DECLINE OF THE G/M-DESCENT ONLY, and it is structural: all three exact Z[i] " +
                 "reads are FALSE (COEFFICIENT-realness of F_res, q-evenness, Lambda-evenness " +
                 "about Lambda0 = -2N), atDeg 56 + resDeg 224 = 280 (the largest residual on this " +
@@ -6366,12 +6360,13 @@ public static class OpenArcsRegistry
                 "So the route that returns is the Z one " +
                 "in the (1,2)@N=4 shape, NOT the Q(i) split retired at (1,2)@N=8 (retired on " +
                 "GENERAL grounds, a Z derivative-gcd count replacing it, and CertifyDiscReImGcd " +
-                "the wrong tool by design on a real disc). R-odd is DERIVED rather than run, by " +
-                "the same gauge-swap argument as Y2 at (1,2)@N=8, and CONDITIONALLY: the swap gives " +
+                "the wrong tool by design on a real disc). R-odd follows by " +
+                "the same gauge-swap argument as Y2 at (1,2)@N=8, CONDITIONALLY: the swap gives " +
                 "charpoly_odd(Lambda, q) = charpoly_even(Lambda, -q), and BOTH the three reads " +
                 "and the degree split descend to F_res = charpoly/AT only under the AT-swap " +
-                "premise this entry flagged at (1,2)@N=8 and still has not gated, " +
-                "so the whole R-odd statement is conditional and UNRUN (a second ~2 h 23 m run). The contrast that keeps " +
+                "premise this entry flagged at (1,2)@N=8, and the R-odd run agrees in every one of " +
+                "them (56 + 224, the three reads, deg f = 218, the checkerboard's 6210 odd and 6435 " +
+                "even cells); the premise itself is not proved. The contrast that keeps " +
                 "it non-vacuous is (1,3)@N=6, even character, no swap, where the two parities " +
                 "did differ, resDeg 42 vs 48. " +
                 "HARVESTED 2026-08-13: the checkerboard is F150 and the gauge criterion F151 in " +
@@ -6477,9 +6472,7 @@ public static class OpenArcsRegistry
                 "(1,2)@N=8 anchor 3165*(224/80)^2 gives ~24800, so quote the band 24800-25100 and " +
                 "neither end; dBound ~49952 crude, " +
                 "samples/prime ~25000 halved, ~17 s/prime by two agreeing routes, so ~5 days of " +
-                "SERIAL sampling and, ASSUMING ~16x at a sampling-dominated block (against the " +
-                "4.0-4.5x measured at N=6, where the pre-loop weighs), ~7-8 h parallel, on top " +
-                "of the ~2.2 h bivariate build the scout measured. TWO TRAPS RECORDED BEFORE " +
+                "SERIAL sampling; the pricing below carries the parallel figure. TWO TRAPS RECORDED BEFORE " +
                 "ANYONE PAYS THEM: maxPrimes DEFAULTS TO 20000, below that whole cap band, so " +
                 "the default would return " +
                 "DiscLayersCertified = false after days of compute and must be raised; and the " +
@@ -6493,14 +6486,11 @@ public static class OpenArcsRegistry
                 "verdict on the defective population (CertifyDiscReImGcd, the tool that turned " +
                 "the (1,2)@N=8 run into a theorem, is by design the wrong tool on a real disc), " +
                 "and the disc-realness it was originally priced to settle is now derived. It is " +
-                "step one of the Sturm branch on D at deg ~5e4, not the payoff. NONE of the three " +
-                "levers is applied to the (1,2)-only CertifyDiscMultiplicity: its headline " +
-                "(1,2)@N=8 run is outside the HALVING's licence, and the parallel loop and the " +
-                "sharpening skip, which are licence-independent and would work there, were simply " +
-                "not carried over. What stays OPEN, cheapest first: (1) the " +
+                "step one of the Sturm branch on D at deg ~5e4, not the payoff. The (1,2)-only " +
+                "CertifyDiscMultiplicity shares the parallel loop; the halving is outside its licence at " +
+                "(1,2)@N=8, and it takes the sharpened bound. What stays OPEN, cheapest first: (1) the " +
                 "mod-p layer scout at (1,4)@N=8, now a CONFIRMATION of the derived disc-realness " +
-                "rather than the question it was, still floored at the scout's 2 h 9 m / 2 h 23 m since it " +
-                "repeats the same exact Z[i] build; a COMPLEX answer would refute the " +
+                "rather than the question it was; a COMPLEX answer would refute the " +
                 "checkerboard corollary -- and the (1,4)@N=8 gate has since CONFIRMED it AT that very block " +
                 "(cbSign +1 on F_res AND on the full charpoly, odd cells occupied, 2026-08-12 late " +
                 "evening), so the disc there is real by derivation; (2) if real, the Z Sturm machinery applies " +
@@ -6512,7 +6502,7 @@ public static class OpenArcsRegistry
                 "piece of it already built, (1,4)@N=8 being fold-fixed, and it halves the sample " +
                 "points of a device that has never run there, so it lowers a price nobody has " +
                 "paid rather than shortening a measured run. PRICED AND PARKED 2026-08-13 " +
-                "(Tom's call: 30-37 h on paper IS the result, it says the clean and targeted " +
+                "(Tom's call, at 30-37 h on paper: the price IS the result, it says the clean and targeted " +
                 "computation is missing pieces; they will cross our path, and we return and " +
                 "optimize then). The pricing, four review rounds deep, from committed anchors " +
                 "only: (a) the branch as THIS item words it, the Z chain on D itself, is DEAD " +
@@ -6557,29 +6547,26 @@ public static class OpenArcsRegistry
                 "first, while no (1,4) analogue of u or the psc pair exists even on paper " +
                 "(no M-descent, no G, no u as constructed) -- unpriced DESIGN on top of every " +
                 "chain figure above; and the per-prime layer " +
-                "pass itself costs ~3-20 s/prime at strip degree ~10-25k (in-loop it turns " +
-                "30-37 h into ~35-75 h; " +
-                "offline on retained strips ~2.5-35 h wall at the measured 4.0x). THE TWO " +
+                "pass itself costs ~3-20 s/prime at strip degree ~10-25k, up to once more what the " +
+                "sampling costs. THE TWO " +
                 "CHEAP UNLOCKS when this returns: a SYNTHETIC PRS/Sturm scout at deg ~4000 " +
                 "with ~350k-bit coefficients (hours, needs no repo objects; the deg-704/954 " +
                 "psc objects are NOT on disk, the %TEMP% exports carry only A, B, U at " +
-                "deg <= 168, and " +
-                "GcdZ/SturmChainZ are private, so timing the real chain means instrumenting " +
-                "the slow test plus one ~10-min R-even run), and the (1,4) reading lemma for " +
-                "character-odd fold-fixed blocks. CORRECTIONS to the device paragraph " +
-                "above, from the same pricing, superseding its prime band, its parallel hours " +
-                "and its build figure: quote 23800-26400 primes x 17-19 s/prime " +
-                "(112-139 h serial), 30-37 h wall at the MEASURED 4.0x parallel factor plus " +
-                "the 2 h 9 m to 2 h 23 m build, 9-11 h only at an ASSUMED 16x, two disjoint " +
-                "estimates and not a range; the earlier 24800-25100 x ~17 s was a +-0.6% band " +
-                "read off a +-5% law, and ~7-8 h parallel and ~2.2 h build were its optimistic " +
-                "companions; (3) if complex, the " +
+                "deg <= 168, so timing the real chain means instrumenting " +
+                "SturmChainZ in the slow test plus one R-even run of a minute), and the (1,4) reading lemma for " +
+                "character-odd fold-fixed blocks. THE DEVICE'S OWN PRICE, superseding the prime band above (a +-0.6% band " +
+                "read off a +-5% law): 23800-26400 primes x 17-19 s/prime, 112-139 h serial. The " +
+                "parallel factor is measured where sampling dominates, at (1,2)@N=8: 3166 primes at " +
+                "545 ms, 29 min serial, in under two minutes on 24 logical cores, so about 15x " +
+                "(the 4.0x of N=6 is the pre-loop's share there). At that factor (1,4)@N=8 is about " +
+                "7.5-9.5 h, extrapolated from resDeg 80 to 224, plus the build, which is a minute; " +
+                "(3) if complex, the " +
                 "Z Re/Im derivative-gcd count of design v2, still unbuilt -- and priced OUT " +
                 "by the same arithmetic as (2)(a), being full-degree. Untouched entirely: " +
                 "the defective POPULATION at (p,4)@N=8 -- a route declining is not an absence " +
                 "verdict, and (1,4)@N=8 is precisely where an N=8 sibling of the (1,3)@N=6 " +
-                "fifteen would sit -- plus (3,4)@N=8, the derived-but-unrun " +
-                "R-odd sector at (1,4), and (2,4)/(4,4)@N=8 which this weight-general pencil " +
+                "fifteen would sit -- plus (3,4)@N=8, the device at the " +
+                "R-odd sector of (1,4), and (2,4)/(4,4)@N=8 which this weight-general pencil " +
                 "CANNOT REACH at all (both weights even at even N means reflection fixed points " +
                 "and the pencil throws; they need the orbit-sum metric of the (1,2) path). " +
                 "The even-N chain reading at N=6 is (1,2)-INPUT-FREE BY THEOREM, not untested for want " +
@@ -6723,7 +6710,7 @@ public static class OpenArcsRegistry
                 "CertifyDiscReImGcd stays the wrong tool by design (real disc). " +
                 "THE CLOSING STEP RAN 2026-08-11 afternoon, after the same day's walk and " +
                 "layer read below in this entry's order (Disc13SturmTests, Categories " +
-                "EVEN_DISC13_SCOUT fast + SLOW_DISC13_STURM ~10/~47 min per parity; sympy oracle " +
+                "EVEN_DISC13_SCOUT fast + SLOW_DISC13_STURM; sympy oracle " +
                 "recorded): disc_M(G) landed EXACTLY over Z by Route A (mirrored integer grid, " +
                 "the q-EVENNESS DERIVED from the bipartite gauge T L(q) T = L(-q) acting within " +
                 "the sector at (p+q)(N-1) even, gated exactly on F_res, N=4 control False as " +

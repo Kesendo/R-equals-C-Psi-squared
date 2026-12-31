@@ -70,15 +70,6 @@ public sealed class GaussianModP
 
     public long Map(GaussianInteger z) => Mod(Map(z.Re) + Mul(Map(z.Im), RootOfMinusOne));
 
-    /// <summary>The image of a Gaussian rational, null where a denominator vanishes modulo p.</summary>
-    public long? Map(GaussianRational z)
-    {
-        long dr = Map(z.Re.Denominator), di = Map(z.Im.Denominator);
-        if (dr == 0 || di == 0) return null;
-        long re = Mul(Map(z.Re.Numerator), Inverse(dr)), im = Mul(Map(z.Im.Numerator), Inverse(di));
-        return Mod(re + Mul(im, RootOfMinusOne));
-    }
-
     /// <summary>The primes p ≡ 1 (mod 4) just below the bound, by trial division, largest first.</summary>
     public static long[] PrimesOneModFour(int count, long below = (1L << 31) - 1)
     {

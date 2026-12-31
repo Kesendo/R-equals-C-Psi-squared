@@ -82,8 +82,7 @@ public class DiscMultiplicityCertificateTests
         Assert.True(first.LayerDegrees.Length <= 2);
     }
 
-    /// <summary>The same falsifier at n = 7, where a single prime carries the whole result. Slow only
-    /// because the bivariate build is ~15 s; the extra primes are seconds each.</summary>
+    /// <summary>The same falsifier at n = 7, where a single prime carries the whole result.</summary>
     [Theory]
     [Trait("Category", "SLOW_DISCMULT_N7")]
     [InlineData(true)]
@@ -104,6 +103,39 @@ public class DiscMultiplicityCertificateTests
         Assert.Equal(2, first.LayerDegrees.Length);
         // the identity that would catch any transcription or aggregation error in the four integers
         Assert.Equal(first.DegD - first.VD, first.LayerDegrees[0] + 2 * first.LayerDegrees[1]);
+    }
+
+    /// <summary>N = 9 at one prime, against the layer degrees that the gcd certificate proves by its own route
+    /// (<c>simulations/o2b_gcd_certificate.py 9</c>: a layer identity in w = q², so every degree here is twice the one
+    /// there: A₁ 288 and 286, A₂ 1072 and 1021, v 4054 and 4020). One prime that reports no layer of multiplicity 3 is a
+    /// reading and not a certificate; that needs more primes than the leading coefficient of D can hide from.</summary>
+    [Theory]
+    [Trait("Category", "SLOW_DISCMULT_N9")]
+    [InlineData(false, 288, 1072, 4054)]
+    [InlineData(true, 286, 1021, 4020)]
+    public void N9_OnePrime_ReadsTheLayersOfTheGcdCertificate(bool rOdd, int a1, int a2, int v)
+    {
+        var sw = Stopwatch.StartNew();
+        var read = FoldResultantCertificate.DiscLayersAtNthPrime(9, rOdd, nth: 0);
+        _out.WriteLine($"N=9 rOdd={rOdd}: deg {read.DegD}, v_q {read.VD}, layers [{string.Join(", ", read.LayerDegrees)}]; " +
+                       $"{sw.Elapsed.TotalSeconds:F0} s");
+        Assert.Equal(new[] { 2 * a1, 2 * a2 }, read.LayerDegrees);
+        Assert.Equal(2 * v, read.VD);
+        Assert.Equal(2 * (v + a1 + 2 * a2), read.DegD);
+    }
+
+    /// <summary>The primes N = 9 would need, read without the prime loop.</summary>
+    [Theory]
+    [Trait("Category", "SLOW_DISCMULT_N9")]
+    [InlineData(false, 164, 116)]
+    [InlineData(true, 160, 115)]
+    public void N9_Sizing(bool rOdd, int sector, int residual)
+    {
+        var r = FoldResultantCertificate.CertifyDiscMultiplicity(9, rOdd, maxPrimes: 0);
+        _out.WriteLine($"N=9 rOdd={rOdd}: block {r.BlockDimension}, residual {r.ResidualDegree}, dBound {r.DiscriminantDegreeBound}, " +
+                       $"primes {r.LcDivisorBoundD + 1}");
+        Assert.Equal((sector, residual), (r.BlockDimension, r.ResidualDegree));
+        Assert.False(r.DiscLayersCertified);
     }
 
     /// <summary>Sizing only: read lcDivisorBoundD and dBound at n = 7 without running the prime loop
@@ -128,8 +160,8 @@ public class DiscMultiplicityCertificateTests
     }
 
     /// <summary>The real thing at n = 7: ~2600 interpolation nodes per prime against an lc-divisor bound
-    /// of ~1350 primes, no corner block, no resultant, no Mignotte lift. Tagged SLOW because it is minutes,
-    /// not seconds; the sizing test above is what a fast gate reads.</summary>
+    /// of ~1350 primes, no corner block, no resultant, no Mignotte lift. Tagged SLOW because it takes about
+    /// ten seconds a case; the sizing test above is what a fast gate reads.</summary>
     [Theory]
     [Trait("Category", "SLOW_DISCMULT_N7")]
     [InlineData(true)]

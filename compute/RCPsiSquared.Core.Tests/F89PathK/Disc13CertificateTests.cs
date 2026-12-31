@@ -11,36 +11,15 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 /// proof shape as the committed (1,2) device. Controls: the weight path must reproduce the (1,2)
 /// certificate values at N=4 (52/24/[20,4], ~90 ms, Category EVEN_DISC13_SCOUT) and N=6
 /// (926/536/[124,133], 499 primes, Category SLOW_DISC13_CERT). Value pins measured 2026-08-11 and
-/// unchanged since; the (1,2)@N=6 runtime of that day, ~11 s per parity, is the reference the
-/// cost paragraph below calibrates against. Run: dotnet test compute/RCPsiSquared.Core.Tests
-/// -c Release --filter "Category=SLOW_DISC13_CERT|Category=EVEN_DISC13_SCOUT" (~30 s since the
-/// 2026-08-13 speedups, against ~2 min before them; the scout category also carries
-/// Disc13LayerScoutTests' fast members, a SEPARATE xunit collection, so that filter runs it
-/// concurrently and its cores come out of the certificate's own parallelism: time this class with
-/// --filter FullyQualifiedName~Disc13CertificateTests, which is how the figures below were taken).
+/// unchanged since. Run: dotnet test compute/RCPsiSquared.Core.Tests -c Release
+/// --filter "Category=SLOW_DISC13_CERT|Category=EVEN_DISC13_SCOUT"; the four N=6 certificates take 13 s on
+/// 24 cores.
 /// <para>Since 2026-08-13 the two FOLD-FIXED blocks here, (1,2)@N=4 and (1,3)@N=6, are certified
 /// on the q-even halved sampling path (the checkerboard corollary: D = disc_Λ(F_res) is even in
 /// q, so D(q) = E(q²) and E needs half the nodes). Every certified value is bit-identical to the
 /// dense path, which is what N4_QEvenHalving_ReproducesTheDenseCertificateExactly gates at N=4 and
 /// what the (1,3)@N=6 members below demonstrate at full size, since they now reach the values
-/// committed from the dense path on 2026-08-11 by the halved route. The same day the prime loop
-/// went PARALLEL, which is the larger of the two levers and an independent one.
-/// <para>Measured 2026-08-13, one machine (24 logical cores, 12 physical), one session, three code
-/// states of this file run in turn, so the two levers compose in a known order. They do not
-/// SEPARATE: the parallel state was measured only with the halving already in, so no interaction
-/// term exists. (1,3)@N=6, R-odd then R-even: serial and dense 109.2 s / 50.4 s; serial and halved
-/// 62.0 s / 28.6 s (ratios 0.568 and 0.567, so 1.76×, short of the naive 2× because the
-/// arbitrary-node Newton costs more per node than the unit-spaced one and the pre-loop is
-/// untouched apart from the Taylor shift the licence read adds); parallel and halved 13.9 s /
-/// 7.1 s, i.e. 4.5× and 4.0× on top, 7.9× and 7.1× overall. Well short of 24× because at N=6 the
-/// SERIAL pre-loop is already a real share of the total. How large a share is DERIVED, not
-/// measured, and the assumed core count moves it: solving 62.0 = s + (62.0 − s)/f for the R-odd
-/// pair gives s ≈ 11.8 s at f = 24 and s ≈ 9.5 s at f = 12, so read it as 10-12 s. No core count
-/// touches that part; skipLeadingFormSharpening is the lever that does, and it was NOT in any of
-/// the three states. Expect the parallel factor to improve at a large block, where sampling
-/// dominates, and never quote 24×. The dense (1,2)@N=6 sibling ran ~12 s per parity in the first
-/// two states against its committed ~11 s, which is what makes the states comparable; it is 3.6 s
-/// in the third, from the same parallelism.</para></summary>
+/// committed from the dense path on 2026-08-11 by the halved route.</para></summary>
 public class Disc13CertificateTests
 {
     private readonly ITestOutputHelper _out;
@@ -141,13 +120,10 @@ public class Disc13CertificateTests
     }
 
     /// <summary>Skipping the leading form reaches the SAME certificate through a slightly cruder
-    /// bound. The sharpened bound subtracts 2·m_D from resDeg·(resDeg−1), and m_D costs a
-    /// Qc SquarefreeLayers call whose unnormalized BigRational growth was measured at ~8 min for
-    /// degree 80 and extrapolates to hours or days at degree 224. What it buys there is under 1%
-    /// of the sample points, so at a large block the sharpening is the expensive half of the
-    /// pre-loop and the cheap half of the answer. The scout methods of this file already skip it
-    /// for exactly this reason; this gate makes the CERTIFIED path able to, and pins that the
-    /// certified invariants do not move when it does: only DiscriminantDegreeBound rises and
+    /// bound. The sharpened bound subtracts 2·m_D from resDeg·(resDeg−1), and m_D costs the
+    /// squarefree layers of the leading form and buys under 1% of the sample points at a large
+    /// block. The scout methods of this file skip it; this gate lets the CERTIFIED path skip it
+    /// too, and pins that the certified invariants do not move when it does: only DiscriminantDegreeBound rises and
     /// InfinityRepeatedD goes to its −1 sentinel. At N=4 the crude bound is 8·7 = 56 against the
     /// sharpened 52, i.e. 2 extra sample points, which is why this control is nearly free.</summary>
     [Theory]

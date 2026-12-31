@@ -239,7 +239,7 @@ All cases give F(σ_α, σ_β) = 0. **∎**
 
 ## (f) Implications for `LindbladBitBPiBalance`
 
-1. **Typed Claim update**: The C# typed Claim `compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs`'s `NonHermitianExtension` docstring (and the constructor summary) drop the "Tier1Candidate at N ≥ 6" caveat. Both Hermitian and non-Hermitian H now fall under Tier 1 derived for all N. The basis-enumeration result at N ≤ 5 (Welle 10a Python + Welle 10b C# SLOW_F112) remains the **empirical anchor** that motivated the search for the structural proof; it is preserved as the historical numerical validation.
+1. **Typed Claim update**: The C# typed Claim `compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs`'s `NonHermitianExtension` docstring (and the constructor summary) drop the "Tier1Candidate at N ≥ 6" caveat. Both Hermitian and non-Hermitian H now fall under Tier 1 derived for all N. The basis-enumeration result at N ≤ 5 (Welle 10a Python + Welle 10b C#) remains the **empirical anchor** that motivated the search for the structural proof; it is preserved as the historical numerical validation.
 
 2. **Diagnostic strength**: The `polarity_coordinates_from_L` diagnostic asymmetry is now an exact witness for the commutator superoperator −i[H,·] with H Hermitian or any non-Hermitian matrix, universally in N, under the bit_b-homogeneous-c regime (a structural identity, not the physical −i(Hρ−ρH†) generator). Asymmetry ≠ 0 detects c with cross-bit_b Pauli support, OUTSIDE the bit_b-homogeneous regime, regardless of N or H's Hermiticity.
 

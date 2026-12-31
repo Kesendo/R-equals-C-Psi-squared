@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Numerics;
 using MathNet.Numerics.LinearAlgebra;
+using RCPsiSquared.Core.BlockSpectrum;
 using RCPsiSquared.Core.F89PathK;
 using RCPsiSquared.Core.Numerics;
 using Xunit;
@@ -65,8 +66,8 @@ public class RealDefectiveSeedsTests
     /// alternatives a count drop could otherwise show, ⅓ (a 3×3 Jordan block) and 1 (a semisimple
     /// crossing, linear splitting).</para>
     ///
-    /// <para>The fast fact runs the R-odd locus q* = 2.700712 (~10 s); the theory runs all nine
-    /// (~90 s, Category SLOW_SEEDCHARACTER).</para></summary>
+    /// <para>The fast fact runs the R-odd locus q* = 2.700712; the theory runs all nine
+    /// (~25 s, Category SLOW_SEEDCHARACTER).</para></summary>
     [Fact]
     [Trait("Category", "SEEDCHARACTER")]
     public void N11_ROddLocus_2_700712_IsClassifiedDefectiveEp2() => AssertClassifiedDefectiveEp2(2.700712, -1);
@@ -128,8 +129,9 @@ public class RealDefectiveSeedsTests
         Assert.True(Math.Abs(lambdaStar.Real - record.LambdaA) <= 5e-5);
 
         // character: one Jordan pair, alg 2 and geo 1, Riesz circle inside the gap to the third eigenvalue
-        double third = m.Evd().EigenValues.Select(z => (z - lambdaStar).Magnitude).OrderBy(x => x).ElementAt(2);
-        var reading = EpCharacter.Characterize(m, lambdaStar, 0.4 * third);
+        var spectrum = LiouvillianBlockSpectrum.EigenvaluesOnly(m);
+        double third = spectrum.Select(z => (z - lambdaStar).Magnitude).OrderBy(x => x).ElementAt(2);
+        var reading = EpCharacter.Characterize(m, lambdaStar, 0.4 * third, EpCharacter.QuadraturePoints(spectrum, lambdaStar, 0.4 * third));
         _out.WriteLine($"third eigenvalue at {third:F3}; kind {reading.Kind}, alg {reading.Algebraic}, geo {reading.Geometric}, dep {reading.Departure:F3}");
         Assert.Equal(EpCharacter.EpKind.Defective, reading.Kind);
         Assert.Equal(2, reading.Algebraic);
@@ -157,7 +159,7 @@ public class RealDefectiveSeedsTests
 
     private static (Complex A, Complex B) Pair(Matrix<Complex> m, Complex anchor)
     {
-        var two = m.Evd().EigenValues.OrderBy(z => (z - anchor).Magnitude).Take(2).ToArray();
+        var two = LiouvillianBlockSpectrum.EigenvaluesOnly(m).OrderBy(z => (z - anchor).Magnitude).Take(2).ToArray();
         return (two[0], two[1]);
     }
 

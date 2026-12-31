@@ -70,12 +70,13 @@ namespace RCPsiSquared.Core.Symmetry;
 /// the R1 gcd, whose resultant runs against a corner block of dimension C(N, (N+1)/2+1)², which is 25 at
 /// N = 5 but 441 at N = 7. The D-only path drops the corner, the resultant and the Mignotte lift (that
 /// bound certifies the gcd, a statement this one does not make), and is pinned against the full
-/// certificate at N = 5, where both run and agree number for number. The same bivariate route is out
-/// of reach at N = 9 (324-dimensional block), but the max-multiplicity-2 bound there is delivered by the proved layer
+/// certificate at N = 5, where both run and agree number for number. At N = 9 the same bivariate route has
+/// been read at one prime per sector, where it finds the layers of the identity below; the certificate would take
+/// 6691 and 6580 primes and has not been run. The max-multiplicity-2 bound there is delivered by the proved layer
 /// identity disc = C·w^v·A₁·A₂² of the gcd certificate, simulations/o2b_gcd_certificate.py, the
 /// experiment doc's premise-discharge-II subsection). That leg is evidenced in Python only: the exact
 /// run (<c>python simulations/o2b_gcd_certificate.py 9</c>, ~3.4 h on a 22-worker pool) self-asserts
-/// the layer identity and the gcds, and no C# gate or live witness recomputes it; the C# gate and
+/// the layer identity and the gcds, and no C# gate or live witness recomputes the proof; the C# certificate and
 /// <c>inspect --root betaexotic</c> cover N = 5 and N = 7. The all-N
 /// item, the
 /// codim-2 β-exotic genericity, reduced to the single scalar s₆ ≠ 0 at every forced seed, is
@@ -190,8 +191,8 @@ public sealed class BetaExoticPerNExclusionClaim : Claim
                          "CertifyComplete also proves the R1 gcd, whose resultant runs against a corner " +
                          "block of dimension 441 at N = 7 (25 at N = 5). CertifyDiscMultiplicity drops " +
                          "the corner, the resultant and the Mignotte lift, and is pinned against the full " +
-                         "certificate at N = 5 where both run and agree. The bivariate route is out of reach at " +
-                         "N = 9 (a 324-dimensional block), but since 2026-07-17 the max-mult-2 bound holds there " +
+                         "certificate at N = 5 where both run and agree. At N = 9 the bivariate route is read at " +
+                         "one prime per sector and not certified; the max-mult-2 bound holds there " +
                          "via the gcd certificate's proved layer identity " +
                          "(simulations/o2b_gcd_certificate.py, run mode 9). The all-N core, the " +
                          "codim-2 β-exotic genericity, reduced to the single scalar s₆ ≠ 0 at every forced seed, " +

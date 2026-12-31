@@ -4,8 +4,8 @@ namespace RCPsiSquared.Core.Numerics;
 
 /// <summary>A Gaussian integer a + b·i (a, b ∈ ℤ, arbitrary precision over BigInteger) — the
 /// exact ring Z[i] the F89 path-k characteristic polynomial and F_d isolation live in. A value
-/// type with exact +, −, ×; no division (the algorithms stay division-free, Berkowitz +
-/// exact polynomial division). Implicit lifts from int/BigInteger make matrix literals clean.</summary>
+/// type with exact +, −, ×; no division operator (an algorithm that divides exactly, such as the Bareiss
+/// determinant, checks its own remainder). Implicit lifts from int/BigInteger make matrix literals clean.</summary>
 public readonly record struct GaussianInteger(BigInteger Re, BigInteger Im)
 {
     public static readonly GaussianInteger Zero = new(BigInteger.Zero, BigInteger.Zero);

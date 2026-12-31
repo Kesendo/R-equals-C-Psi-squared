@@ -43,8 +43,8 @@ public class BetaExoticExclusionWitnessTests
     [Trait("Category", "FOLDRESULTANT")]
     public void Witness_RefusesEveryUncertifiedN()
     {
-        // the witness must never certify an N the certificate has not been run at. N = 9 is out of reach
-        // by this route (a 324-dimensional block); N = 3 was never in scope.
+        // the witness must never certify an N the certificate has not been run at. At N = 9 it has
+        // been read at one prime per sector only; N = 3 was never in scope.
         Assert.Throws<ArgumentOutOfRangeException>(() => new BetaExoticExclusionWitness(9));
         Assert.Throws<ArgumentOutOfRangeException>(() => new BetaExoticExclusionWitness(3));
         Assert.Equal(new[] { 5, 7 }, BetaExoticExclusionWitness.CertifiedN);

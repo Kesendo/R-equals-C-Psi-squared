@@ -63,8 +63,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// both BitB-odd via support disjointness across all four Π-orbit shifts. By
 /// bilinearity + Pauli-basis spanning, F112 holds for any non-Hermitian H at any N.
 /// The basis-enumeration anchor at N ≤ 5 (Welle 10a Python 559,912 pairs all bit-exact
-/// 0; Welle 10b C# SLOW_F112 MaxImaginary &lt; 1e-10) and the sparse-rep extension at
-/// N = 6 (Welle 10d C# SLOW_F112_SPARSE, 8,390,656 pairs in ~1.5 sec on 24 cores via
+/// 0; Welle 10b C# MaxImaginary &lt; 1e-10) and the sparse-rep extension at
+/// N = 6 (Welle 10d C#, 8,390,656 pairs in ~1.5 sec on 24 cores via
 /// SparseLSigma + FrobeniusInnerSparse, MaxImaginary = 0.0 bit-exact) are preserved as
 /// the empirical motivation for the structural proof.</para>
 ///
@@ -187,9 +187,9 @@ public sealed class LindbladBitBPiBalance : Claim, IZ2AxisClaim
         "non-Hermitian extension is therefore Tier1Derived for ALL N (proof in " +
         "docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md, Welle 11 2026-05-27). The " +
         "basis-enumeration anchor at N ≤ 5 (559,912 pairs all bit-exact 0; Welle 10a " +
-        "Python simulations/f112_open_identity_basis_enum.py and Welle 10b C# SLOW_F112 " +
+        "Python simulations/f112_open_identity_basis_enum.py and Welle 10b C# " +
         "compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs) " +
-        "and the sparse-rep extension at N = 6 (Welle 10d C# SLOW_F112_SPARSE, 8,390,656 " +
+        "and the sparse-rep extension at N = 6 (Welle 10d C#, 8,390,656 " +
         "pairs in ~1.5 sec on 24 cores via SparseLSigma + FrobeniusInnerSparse, " +
         "MaxImaginary = 0.0 bit-exact) " +
         "are preserved as the empirical motivation for the structural proof. The two-lemma " +

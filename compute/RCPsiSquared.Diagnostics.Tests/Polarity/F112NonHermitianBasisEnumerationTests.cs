@@ -106,27 +106,18 @@ public class F112NonHermitianBasisEnumerationTests
             $"max |Im| at N={N} should be < 1e-10; got {result.MaxImaginary:E4}");
     }
 
-    /// <summary>SLOW (~15-30 min, ~16 GB RAM): the N=5 enumeration that served as the
-    /// empirical anchor (Welle 10b, 2026-05-26) for the universal-N closure subsequently
-    /// established structurally (Welle 11, 2026-05-27; see
-    /// <c>docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md</c>). After Welle 11 the
-    /// structural proof gives Tier1Derived for all N, so this enumeration is the
-    /// empirical anchor (historical numerical validation) rather than the
-    /// Tier-promotion mechanism. Tagged SLOW_F112 so CI can filter
-    /// via <c>--filter "Category!=SLOW_F112"</c> when needed.
-    ///
-    /// <para>Run explicitly: <c>dotnet test compute\RCPsiSquared.Diagnostics.Tests -c
-    /// Release --filter "Category=SLOW_F112"</c>.</para></summary>
+    /// <summary>The N=5 enumeration, the empirical anchor (Welle 10b, 2026-05-26) beside the universal-N closure
+    /// established structurally (Welle 11, 2026-05-27; <c>docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md</c>),
+    /// which gives Tier1Derived for all N. Read on the sparse L_σ
+    /// (<see cref="BuildSparseLSigma_MatchesDenseAtSmallN"/> holds them against the dense ones).</summary>
     [Fact]
-    [Trait("Category", "SLOW_F112")]
     public void Enumerate_AtN5_All524800UpperTriangularPairsAreBitExactZero()
     {
         // 4^5 = 1024 Pauli strings → 1024 * 1025 / 2 = 524800 upper-triangular pairs.
-        // ~16 GB working memory (1024 cached L_α,-i matrices × 16 MB each).
         const int N = 5;
         const int expectedPairs = 524_800;
 
-        var result = F112NonHermitianBasisEnumeration.Enumerate(N, tolerance: 1e-10);
+        var result = F112NonHermitianBasisEnumeration.EnumerateSparse(N, tolerance: 1e-10);
 
         Assert.Equal(N, result.N);
         Assert.Equal(expectedPairs, result.TotalPairs);
@@ -134,8 +125,7 @@ public class F112NonHermitianBasisEnumerationTests
             $"F112 non-Hermitian N=5 enumeration found {result.NonzeroCount} non-zero pairs " +
             $"(max |Im| = {result.MaxImaginary:E4}); first examples: " +
             string.Join("; ", result.NonzeroExamples.Take(5).Select(e => $"F({e.Alpha},{e.Beta})={e.Imag:E4}")));
-        Assert.True(result.MaxImaginary < 1e-10,
-            $"max |Im| at N=5 should be < 1e-10; got {result.MaxImaginary:E4}");
+        Assert.True(result.MaxImaginary == 0.0, $"max |Im| at N=5 is not exactly 0: {result.MaxImaginary:E4}");
     }
 
     [Theory]
@@ -265,23 +255,11 @@ public class F112NonHermitianBasisEnumerationTests
         Assert.Equal(denseResult.NonzeroExamples.Count, sparseResult.NonzeroExamples.Count);
     }
 
-    /// <summary>SLOW (~10-300 sec, ~200 MB sparse cache RAM): the N=6 enumeration as
-    /// an additional empirical anchor for the universal-N F112 closure (Welle 11).
-    /// At N=6 the dense path is infeasible (~1 TB cache); the sparse rep (~50 KB
-    /// per SparseLSigma matrix × 4096 = ~200 MB) makes it tractable. Tagged
-    /// SLOW_F112_SPARSE so CI can filter via <c>--filter "Category!=SLOW_F112_SPARSE"</c>.
-    ///
-    /// <para>Run explicitly: <c>dotnet test compute\RCPsiSquared.Diagnostics.Tests -c
-    /// Release --filter "Category=SLOW_F112_SPARSE"</c>.</para>
-    ///
-    /// <para>Forecast detail: 4^6 = 4096 Pauli strings ⇒ 4096·4097/2 = 8,390,656
-    /// upper-triangular pairs. Each pair is one FrobeniusInnerSparse two-pointer
-    /// merge over ~2·4^5 = 2048 entries → O(2048) per pair → ~17G ops total CPU
-    /// → ~10-30 sec wall on 24 cores, plus cache build overhead. Strict budget
-    /// is generous (300 sec) to absorb cache build + GC overhead.</para></summary>
+    /// <summary>The N=6 enumeration, an additional empirical anchor for the universal-N F112 closure (Welle 11):
+    /// 4^6 = 4096 Pauli strings, 4096·4097/2 = 8,390,656 upper-triangular pairs, each one two-pointer merge of
+    /// about 2·4^5 = 2048 entries. The dense matrices would need about 1 TB, the sparse ones about 200 MB.</summary>
     [Fact]
-    [Trait("Category", "SLOW_F112_SPARSE")]
-    public void EnumerateSparse_AtN6_All8390656UpperTriangularPairsBelowTolerance()
+    public void EnumerateSparse_AtN6_All8390656UpperTriangularPairsAreBitExactZero()
     {
         // 4^6 = 4096 Pauli strings → 4096 · 4097 / 2 = 8,390,656 upper-triangular pairs.
         // ~200 MB working memory (4096 cached SparseLSigma matrices × ~50 KB each).
@@ -296,7 +274,6 @@ public class F112NonHermitianBasisEnumerationTests
             $"F112 sparse N=6 enumeration found {result.NonzeroCount} non-zero pairs " +
             $"(max |Im| = {result.MaxImaginary:E4}); first examples: " +
             string.Join("; ", result.NonzeroExamples.Take(5).Select(e => $"F({e.Alpha},{e.Beta})={e.Imag:E4}")));
-        Assert.True(result.MaxImaginary < 1e-10,
-            $"max |Im| at N=6 should be < 1e-10; got {result.MaxImaginary:E4}");
+        Assert.True(result.MaxImaginary == 0.0, $"max |Im| at N=6 is not exactly 0: {result.MaxImaginary:E4}");
     }
 }

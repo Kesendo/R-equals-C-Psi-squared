@@ -26,8 +26,8 @@ public sealed record RouteBN6ExactPencil(
 /// is the real diagonal A, semisimple, so no Jordan chain exists there to transport). The certificate is
 /// ONE-WAY: a q-power gcd proves absence; anything else is refine-not-refute.
 ///
-/// <para>THE EXACT BIVARIATE LAYER. F_full(Λ, q) is computed EXACTLY over Z[i][q] by the division-free
-/// Berkowitz algorithm on the integer pencil A + q·C; the AT factor is exact and bivariate (its strands
+/// <para>THE EXACT BIVARIATE LAYER. F_full(Λ, q) is computed EXACTLY over Z[i][q] from the
+/// integer pencil A + q·C (<see cref="PencilCharpoly"/>); the AT factor is exact and bivariate (its strands
 /// are q-linear on the q-independent rate-confined invariant subspace,
 /// <see cref="F89AtFactorReconstruction.ClearedAtSectors"/>), and F_res = F_full/AT by exact Λ-long
 /// division (remainder asserted zero). The corner polynomial is the exact Berkowitz charpoly of the
@@ -107,7 +107,7 @@ public sealed record RouteBN6ExactPencil(
 /// (OpenArcsRegistry, and the "Verdict, scoped" paragraph of the experiment doc). First certified
 /// instance: N=6, both parities. Run: <c>dotnet test "compute/RCPsiSquared.Core.Tests" --filter
 /// "Category=SLOW_EVEN_DISC|Category=EVEN_DISC_SCOUT"</c> (EvenNDiscLayerScoutTests; the scout
-/// category carries the N=4 fail-closed control; the ~9 min N=8 layer scout sits apart as
+/// category carries the N=4 fail-closed control; the N=8 layer scout sits apart as
 /// Category=SLOW_EVEN_DISC8).</para>
 ///
 /// <para>Run: <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" --filter "Category=FOLDRESULTANT"
@@ -141,7 +141,7 @@ public static class FoldResultantCertificate
                     throw new InvalidOperationException("the sector block is not linear in q0.");
             }
 
-        var full = PencilCharpolyBivariate(blockAtQ0, c);
+        var full = PencilCharpoly.Bivariate(blockAtQ0, c);
         var at = BivariateAtFactor(F89AtFactorReconstruction.ClearedAtSectors(5, rOdd));
         var residual = BivariateDivideExact(full, at);
         return new RouteBN6ExactPencil(rOdd, dimension, RotateToT(residual), RotateToT(at));
@@ -211,7 +211,7 @@ public static class FoldResultantCertificate
     /// <summary>Runs the complete multi-prime exclusion proof for a general TARGET block (tWKet, tWBra) and
     /// Λ-composition (composeA·Λ + composeB): gcd(Res_Λ(F_res, F2_target(composeA·Λ + composeB)), disc_Λ(F_res))
     /// over Q(i) is a pure q-power, so no (1,2) residual root's composed image is a target eigenvalue at any
-    /// branch locus q ≠ 0. Remainder R1 is the corner-fold case (w, w, −1, −4N); remainder R4's interior-core
+    /// branch locus q ≠ 0. composeA must be a unit of Z[i]. Remainder R1 is the corner-fold case (w, w, −1, −4N); remainder R4's interior-core
     /// exclusion is the identity case, e.g. (1,1) with (1, 1, +1, 0): the braid eigenvalue λ_A itself (an
     /// F_res root) is not carried by the non-member (1,1) block.</summary>
     public static CompleteReport CertifyBlockExclusion(int n, bool rOdd, int tWKet, int tWBra,
@@ -259,7 +259,7 @@ public static class FoldResultantCertificate
         int resDeg = blockDim - atDeg;
 
         // exact bivariate F_res over Z[i][q]: charpoly of the pencil, divided by the AT factor
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         if (fRes.Length - 1 != resDeg)
             throw new InvalidOperationException($"bivariate residual degree {fRes.Length - 1} ≠ {resDeg}.");
@@ -271,7 +271,7 @@ public static class FoldResultantCertificate
 
         // G2 for D alone: the q → ∞ leading form of F_res fixes m_D and the proven degree bound
         var (fResLead, lcD) = ResidualLeadingForm(n, rOdd);
-        var (_, mD) = SquarefreeLayers(FromZi(fResLead));
+        var (_, mD) = SquarefreeLayers(fResLead);
         if ((mD == 0) != !lcD.Equals(GaussianInteger.Zero))
             throw new InvalidOperationException("m_D inconsistent with disc_x(f_res).");
         int dBound = resDeg * (resDeg - 1) - 2 * mD;
@@ -285,48 +285,13 @@ public static class FoldResultantCertificate
 
         const int extra = 24;
         int samples = dBound + 1 + extra;
-        var perPrime = new List<(int P, int DegD, int VD, int[] DStrip)>();
-        int sampled = 0;
-
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        long candidate = (1L << 30) + 1;
-        while (candidate % 4 != 1) candidate += 2;
-        for (int tried = 0; tried < maxPrimes && sampled <= lcDivisorBoundD; candidate += 4)
-        {
-            if (!IsPrime(candidate)) continue;
-            tried++;
-            int p = checked((int)candidate);
-            int? root = SqrtMinusOneFast(p);
-            if (root is null) continue;
-
-            var fResP = ReduceBivariate(fRes, p, root.Value);
-            var dSamp = new int[samples];
-            for (int q0 = 0; q0 < samples; q0++)
-            {
-                var fL = EvalBivariateModP(fResP, q0, p);
-                if (DegP(fL) != resDeg || fL[resDeg] != 1)
-                    throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0}.");
-                dSamp[q0] = DiscriminantModP(fL, p);
-            }
-            var dNodes = new int[dBound + 1];
-            Array.Copy(dSamp, dNodes, dBound + 1);
-            var dp = InterpolateAtIntegerNodes(dNodes, p);
-            for (int q0 = dBound + 1; q0 < samples; q0++)
-                if (EvalModP(dp, q0, p) != dSamp[q0])
-                    throw new InvalidOperationException($"D interpolant fails verification at q0={q0} (p={p}).");
-
-            // D ≡ 0 mod p (p divides the whole content) carries no information about either
-            // invariant: skip it entirely, uncounted. Such a prime divides lc_q(D) too, so it is
-            // one of the ≤ lcDivisorBoundD bad primes the sampling budget already tolerates;
-            // not counting it only demands one more prime, never weakens the certificate.
-            if (DegP(dp) < 0) continue;
-            sampled++;
-            int vDp = QValuation(dp);
-            perPrime.Add((p, DegP(dp), vDp, StripQ(dp, vDp)));
-
-            if (log is not null && sampled % 25 == 0)
-                log($"sampled={sampled} (bound {lcDivisorBoundD}), p={p}, {clock.ElapsedMilliseconds} ms");
-        }
+        // D ≡ 0 mod p (p divides the whole content) carries no information about either invariant:
+        // such a prime is left uncounted. It divides lc_q(D) too, so it is one of the
+        // ≤ lcDivisorBoundD bad primes the sampling budget already tolerates; not counting it only
+        // demands one more prime, never weakens the certificate.
+        var perPrime = SampleDiscPrimes(fRes, resDeg, samples, nodeCount: dBound + 1, halve: false,
+            lcDivisorBoundD, maxPrimes, log);
+        int sampled = perPrime.Count;
 
         // trueDegD and eD are each certified once sampled > lcDivisorBoundD; a prime attaining BOTH is
         // then searched for (their union is NOT covered by one bound), and we fail closed if none does.
@@ -387,10 +352,10 @@ public static class FoldResultantCertificate
         foreach (var s in sectors) atDeg += s.KCharpoly.Length - 1;
         int resDeg = aBlk.GetLength(0) - atDeg;
 
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         var (fResLead, _) = ResidualLeadingForm(n, rOdd);
-        var (_, mD) = SquarefreeLayers(FromZi(fResLead));
+        var (_, mD) = SquarefreeLayers(fResLead);
         int dBound = resDeg * (resDeg - 1) - 2 * mD;
         int samples = dBound + 1 + 24;
 
@@ -406,14 +371,7 @@ public static class FoldResultantCertificate
             if (seen++ < nth) continue;
 
             var fResP = ReduceBivariate(fRes, p, root.Value);
-            var dSamp = new int[samples];
-            for (int q0 = 0; q0 < samples; q0++)
-            {
-                var fL = EvalBivariateModP(fResP, q0, p);
-                if (DegP(fL) != resDeg || fL[resDeg] != 1)
-                    throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0}.");
-                dSamp[q0] = DiscriminantModP(fL, p);
-            }
+            var dSamp = DiscAtNodes(fResP, p, resDeg, samples);
             var dNodes = new int[dBound + 1];
             Array.Copy(dSamp, dNodes, dBound + 1);
             var dp = InterpolateAtIntegerNodes(dNodes, p);
@@ -547,8 +505,8 @@ public static class FoldResultantCertificate
     /// weight-general path must not drop, being exactly where a new block shape first appears: at
     /// q0 = 2, 3 the sector block is REBUILT from scratch (<see cref="WeightSectorTwoTimes"/>, a
     /// fresh WeightCoherenceBlock build; at q0 = 3 genuinely outside the pencil's construction
-    /// points 0, 1, 2), its charpoly (the per-point Faddeev route, independent of the bivariate
-    /// Berkowitz) divided by the AT factor at q0, the remainder asserted empty and the quotient
+    /// points 0, 1, 2), its charpoly (<see cref="GaussianMatrixCharpoly"/>, which shares no step with
+    /// <see cref="PencilCharpoly"/>) divided by the AT factor at q0, the remainder asserted empty and the quotient
     /// compared to the bivariate F_res at q0. Also pins deg_Λ F_res = resDeg. One leg narrower
     /// than the (1,2) original, on purpose and recorded: the AT factor at q0 is the evaluated
     /// <see cref="BivariateAtFactor"/> rather than a second AT construction route (the (1,2)
@@ -601,7 +559,7 @@ public static class FoldResultantCertificate
         foreach (var s in sectors) atDeg += s.KCharpoly.Length - 1;
         int resDeg = aBlk.GetLength(0) - atDeg;
 
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         WeightCrossCheckResidual(fRes, n, wKet, wBra, rOdd, sectors, resDeg);
         int dBound = resDeg * (resDeg - 1);
@@ -626,14 +584,7 @@ public static class FoldResultantCertificate
             foreach (var (emb, k) in new[] { (r, 0), (p - r, 1) })
             {
                 var fResP = ReduceBivariate(fRes, p, emb);
-                var dSamp = new int[samples];
-                for (int q0 = 0; q0 < samples; q0++)
-                {
-                    var fL = EvalBivariateModP(fResP, q0, p);
-                    if (DegP(fL) != resDeg || fL[resDeg] != 1)
-                        throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0} (i↦{emb}).");
-                    dSamp[q0] = DiscriminantModP(fL, p);
-                }
+                var dSamp = DiscAtNodes(fResP, p, resDeg, samples);
                 var dNodes = new int[dBound + 1];
                 Array.Copy(dSamp, dNodes, dBound + 1);
                 dp[k] = InterpolateAtIntegerNodes(dNodes, p);
@@ -808,7 +759,7 @@ public static class FoldResultantCertificate
         int atDeg = 0;
         foreach (var s in sectors) atDeg += s.KCharpoly.Length - 1;
         int resDeg = aBlk.GetLength(0) - atDeg;
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         WeightCrossCheckResidual(fRes, n, wKet, wBra, rOdd, sectors, resDeg);
 
@@ -961,7 +912,7 @@ public static class FoldResultantCertificate
         var (aBlk, cBlk) = WeightSectorPencil(n, wKet, wBra, rOdd);
         AssertHoppingSymmetry(cBlk, null);
         var sectors = F89AtFactorReconstruction.ClearedAtSectorsFromPencil(aBlk, cBlk);
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         int resDeg = aBlk.GetLength(0);
         foreach (var s in sectors) resDeg -= s.KCharpoly.Length - 1;
@@ -1022,48 +973,17 @@ public static class FoldResultantCertificate
         // asserted: G is real, so a nonzero Im is a pipeline bug.
         int mm = 2 * k;
         var vals = new BigInteger[mm + 1];
-        for (int q0 = 0; q0 <= k; q0++)
+        SideBySide(k + 1, q0 =>
         {
             var d = GaussianPolynomial.Discriminant(EvalBivariateAtQ(g, q0));
             if (!d.Im.IsZero)
                 throw new InvalidOperationException($"disc_M(G)({q0}) is not real.");
             vals[k + q0] = d.Re;
             vals[k - q0] = d.Re;
-        }
+        });
 
-        // Integer forward differences over the unit-spaced grid t = 0..2k (t = q + k), then the
-        // Newton form P(t) = Σ_j Δ^j·C(t, j) accumulated in the (2k)!-scaled falling-factorial
-        // basis: A_m = c_m, A_j = A_{j+1}·(t − j) + ((2k)!/j!)·c_j, so A_0 = (2k)!·P with every
-        // intermediate an integer (disc_M(G) is integer-valued on ℤ, so the differences are
-        // integers and the final division by (2k)! must be exact; a remainder is a bug).
-        var c = (BigInteger[])vals.Clone();
-        for (int j = 1; j <= mm; j++)
-            for (int i = mm; i >= j; i--)
-                c[i] -= c[i - 1];
-        var acc = new BigInteger[mm + 1];
-        int accLen = 1;
-        acc[0] = c[mm];
-        BigInteger scale = BigInteger.One;
-        for (int j = mm - 1; j >= 0; j--)
-        {
-            scale *= j + 1;
-            for (int i = accLen; i >= 1; i--)
-                acc[i] = acc[i - 1] - j * acc[i];
-            acc[0] = -j * acc[0] + scale * c[j];
-            accLen++;
-        }
-        var pt = new BigInteger[mm + 1];
-        for (int i = 0; i <= mm; i++)
-        {
-            pt[i] = BigInteger.DivRem(acc[i], scale, out var rem);
-            if (!rem.IsZero)
-                throw new InvalidOperationException($"interpolant coefficient t^{i} is not integral.");
-        }
-
-        // Taylor shift back to q (t = q + k): in-place Ruffini-Horner, then the landed gates.
-        for (int i = 0; i < mm; i++)
-            for (int j = mm - 1; j >= i; j--)
-                pt[j] += k * pt[j + 1];
+        // disc_M(G) is integer-valued on ℤ, so the integer Newton form on the grid t = q + k is exact
+        var pt = IntegerNewtonFromUnitGrid(vals, k);
 
         int landedDeg = -1;
         for (int i = mm; i >= 0; i--)
@@ -1111,9 +1031,7 @@ public static class FoldResultantCertificate
 
                 var fResP = ReduceBivariate(fRes, p, root.Value);
                 int samples = certifiedDegQD + 1 + 8;
-                var dSamp = new int[samples];
-                for (int q0 = 0; q0 < samples; q0++)
-                    dSamp[q0] = DiscriminantModP(EvalBivariateModP(fResP, q0, p), p);
+                var dSamp = DiscAtNodes(fResP, p, resDeg, samples);
                 var dNodes = new int[certifiedDegQD + 1];
                 Array.Copy(dSamp, dNodes, dNodes.Length);
                 var dp = InterpolateAtIntegerNodes(dNodes, p);
@@ -1216,7 +1134,7 @@ public static class FoldResultantCertificate
         int[] PinCountsA,
         BigInteger[] ACoefficients, BigInteger[] BCoefficients);
 
-    /// <summary>Design §3 + §4 on a landed disc_M(G): primitive-PRS squarefree split and the
+    /// <summary>Design §3 + §4 on a landed disc_M(G): exact squarefree split and the
     /// exact Sturm count. <paramref name="censusPins"/> are the committed census loci of THIS
     /// parity (octic q, floats from the experiment table); each is bracketed by the rational
     /// window ±1/4000 and Sturm-counted on A.</summary>
@@ -1277,7 +1195,7 @@ public static class FoldResultantCertificate
         var (aBlk, cBlk) = WeightSectorPencil(4, 1, 2, rOdd: false);
         AssertHoppingSymmetry(cBlk, null);
         var sectors = F89AtFactorReconstruction.ClearedAtSectorsFromPencil(aBlk, cBlk);
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         int resDeg = fRes.Length - 1;
         int dBound = resDeg * (resDeg - 1);
@@ -1367,7 +1285,7 @@ public static class FoldResultantCertificate
         var (aBlk, cBlk) = WeightSectorPencil(landing.N, landing.WKet, landing.WBra, landing.ROdd);
         AssertHoppingSymmetry(cBlk, null);
         var sectors = F89AtFactorReconstruction.ClearedAtSectorsFromPencil(aBlk, cBlk);
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         foreach (var qs in fRes)
             foreach (var cf in qs)
@@ -1395,14 +1313,14 @@ public static class FoldResultantCertificate
         int half = bound / 2;
         var valsP = new BigInteger[bound + 1];
         var valsS = new BigInteger[bound + 1];
-        for (int q0 = 0; q0 <= half; q0++)
+        SideBySide(half + 1, q0 =>
         {
             var (p1, s0) = Psc1PairExactAtNode(g, mDeg, q0);
             valsP[half + q0] = p1;
             valsP[half - q0] = p1;
             valsS[half + q0] = s0;
             valsS[half - q0] = s0;
-        }
+        });
         var psc = TrimZ(IntegerNewtonFromUnitGrid(valsP, half));
         var s10 = TrimZ(IntegerNewtonFromUnitGrid(valsS, half));
         foreach (int q0 in new[] { half + 1, -(half + 1) })
@@ -1656,23 +1574,78 @@ public static class FoldResultantCertificate
         return rem;
     }
 
-    /// <summary>Primitive-PRS gcd over ℤ (design §3: plain ℚ-Euclid is the blowup risk),
-    /// normalised to a positive leading coefficient.</summary>
-    private static BigInteger[] GcdZ(BigInteger[] f, BigInteger[] g)
+    /// <summary>The primitive gcd over ℤ with a positive leading coefficient, read at primes. A prime dividing neither
+    /// leading coefficient never shows a gcd of lower degree than the true one, so one prime at which the reductions
+    /// are coprime proves f and g coprime. Otherwise the monic gcds mod p, scaled by the gcd of the leading
+    /// coefficients, are joined over as many primes as the coefficients need, and the primitive part of the lift is
+    /// returned once it divides f and g over ℤ: a common divisor of at least the gcd's degree is the gcd.</summary>
+    internal static BigInteger[] GcdZ(BigInteger[] f, BigInteger[] g)
     {
+        static BigInteger[] Positive(BigInteger[] a) => a.Length > 0 && a[^1].Sign < 0 ? a.Select(z => -z).ToArray() : a;
+
         var a = PrimitiveZ(TrimZ(f));
         var b = PrimitiveZ(TrimZ(g));
-        if (DegZ(a) < DegZ(b)) (a, b) = (b, a);
-        while (DegZ(b) > 0)
+        if (a.Length == 0) return Positive(b);
+        if (b.Length == 0) return Positive(a);
+        var lead = BigInteger.GreatestCommonDivisor(a[^1], b[^1]);
+
+        int degree = int.MaxValue;
+        var have = Array.Empty<BigInteger>();
+        var modulus = BigInteger.One;
+        BigInteger[]? last = null;
+        for (long candidate = (1L << 30) + 1; candidate <= int.MaxValue; candidate += 2)
         {
-            var r = RemPositiveMultipleZ(a, b);
-            a = b;
-            b = PrimitiveZ(r);
+            if (!IsPrime(candidate)) continue;
+            int p = checked((int)candidate);
+            if (BigIntMod(a[^1], p) == 0 || BigIntMod(b[^1], p) == 0) continue;
+            var h = GcdModP(a.Select(z => BigIntMod(z, p)).ToArray(), b.Select(z => BigIntMod(z, p)).ToArray(), p);
+            int d = DegP(h);
+            if (d == 0) return new[] { BigInteger.One };
+            if (d > degree) continue;                            // a prime at which the reductions share more
+            if (d < degree)
+            {
+                degree = d;
+                have = new BigInteger[d + 1];
+                modulus = BigInteger.One;
+                last = null;
+            }
+            int leadP = BigIntMod(lead, p), step = InvModP(BigIntMod(modulus, p), p);
+            for (int k = 0; k <= d; k++) have[k] = JoinPrime(have[k], (long)h[k] * leadP % p, modulus, step, p);
+            modulus *= p;
+
+            if (last is not null && have.AsSpan().SequenceEqual(last))
+            {
+                var lift = Positive(PrimitiveZ(have));
+                if (DividesZ(lift, a) && DividesZ(lift, b)) return lift;
+            }
+            last = (BigInteger[])have.Clone();
         }
-        if (DegZ(b) == 0) a = new[] { BigInteger.One };
-        if (DegZ(a) >= 0 && a[DegZ(a)].Sign < 0)
-            for (int i = 0; i < a.Length; i++) a[i] = -a[i];
-        return a;
+        throw new InvalidOperationException("the primes below 2³¹ did not settle the gcd.");
+    }
+
+    /// <summary>The number that is <paramref name="have"/> modulo <paramref name="modulus"/> and
+    /// <paramref name="want"/> modulo p, symmetric about 0; <paramref name="step"/> is modulus⁻¹ mod p.</summary>
+    internal static BigInteger JoinPrime(BigInteger have, long want, BigInteger modulus, int step, int p)
+    {
+        long delta = ((want - BigIntMod(have, p)) % p + p) % p * step % p;
+        var joined = have + modulus * delta;
+        var next = modulus * p;
+        return 2 * joined > next ? joined - next : joined;
+    }
+
+    /// <summary>Does g divide f in ℤ[x]?</summary>
+    private static bool DividesZ(BigInteger[] g, BigInteger[] f)
+    {
+        int df = DegZ(f), dg = DegZ(g);
+        var rem = (BigInteger[])f.Clone();
+        for (int i = df; i >= dg; i--)
+        {
+            var c = BigInteger.DivRem(rem[i], g[dg], out var left);
+            if (!left.IsZero) return false;
+            if (c.IsZero) continue;
+            for (int j = 0; j <= dg; j++) rem[i - dg + j] -= c * g[j];
+        }
+        return DegZ(rem) < 0;
     }
 
     /// <summary>Exact division in ℤ[x] (throws if not exact; when f = g·h with h ∈ ℤ[x], long
@@ -1919,7 +1892,7 @@ public static class FoldResultantCertificate
         int blockDim = aBlk.GetLength(0);
         int resDeg = blockDim - atDeg;
 
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
 
         // mirrors the device's branch, and must: a probe that priced the sharpening the device
@@ -1929,7 +1902,7 @@ public static class FoldResultantCertificate
         int dBound = resDeg * (resDeg - 1);
         if (!skipLeadingFormSharpening)
         {
-            (_, mD) = SquarefreeLayers(FromZi(fResLead));
+            (_, mD) = SquarefreeLayers(fResLead);
             if ((mD == 0) != !lcD.Equals(GaussianInteger.Zero))
                 throw new InvalidOperationException("m_D inconsistent with disc_x(f_res).");
             dBound -= 2 * mD;
@@ -2035,9 +2008,8 @@ public static class FoldResultantCertificate
     /// That second purpose is UNEXERCISED: no block is known that reaches the throw, so the escape
     /// is reasoned, not gated.</param>
     /// <param name="skipLeadingFormSharpening">Use the crude Bauer-Fike bound resDeg·(resDeg−1)
-    /// instead of paying m_D for the 2·m_D sharpening. Under 1% more sample points once resDeg
-    /// reaches the hundreds, against a Qc SquarefreeLayers call measured at ~8 min for degree 80.
-    /// The leading form itself is still built, so its AT-divisibility cross-check still runs; only
+    /// instead of computing m_D for the 2·m_D sharpening: under 1% more sample points once resDeg
+    /// reaches the hundreds, against the gcd chain of the leading form. The leading form itself is still built, so its AT-divisibility cross-check still runs; only
     /// the sharpening is skipped. The certified invariants are unmoved: DiscriminantDegreeBound
     /// rises and InfinityRepeatedD becomes −1.</param>
     public static WeightDiscMultiplicityReport WeightCertifyDiscMultiplicity(
@@ -2052,17 +2024,13 @@ public static class FoldResultantCertificate
         int blockDim = aBlk.GetLength(0);
         int resDeg = blockDim - atDeg;
 
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         WeightCrossCheckResidual(fRes, n, wKet, wBra, rOdd, sectors, resDeg);
 
-        // m_D buys the SHARPENING 2·m_D off the crude Bauer-Fike bound resDeg(resDeg−1), and at a
-        // large block it is priced in the wrong direction: the Qc SquarefreeLayers call behind it
-        // was measured at ~8 min for degree 80 (a gcd chain over ℚ(i) with the coefficient blowup
-        // that makes one reach for subresultants, plus a reducing GCD on every BigRational
-        // operation; the Qc section is banner-scoped to "small degrees" and degree 80 is already
-        // not small), while what it saves is 2·m_D sample points out of resDeg(resDeg−1), under
-        // 1% once resDeg reaches the hundreds. skipLeadingFormSharpening takes the crude bound
+        // m_D buys the SHARPENING 2·m_D off the crude Bauer-Fike bound resDeg(resDeg−1): 2·m_D
+        // sample points fewer out of resDeg(resDeg−1), under 1% once resDeg reaches the hundreds,
+        // for the gcd chain of the leading form. skipLeadingFormSharpening takes the crude bound
         // instead, the same choice the scout methods of this file already make, and it weakens
         // the CERTIFICATE not at all: dBound is an UPPER bound either way, and deg_q D and v_q D
         // are read off the interpolant, never off the bound. What it must NOT skip is the leading
@@ -2075,7 +2043,7 @@ public static class FoldResultantCertificate
         var (fResLead, lcD) = ResidualLeadingFormFromPencil(cBlk, sectors);
         if (!skipLeadingFormSharpening)
         {
-            (_, mD) = SquarefreeLayers(FromZi(fResLead));
+            (_, mD) = SquarefreeLayers(fResLead);
             if ((mD == 0) != !lcD.Equals(GaussianInteger.Zero))
                 throw new InvalidOperationException("m_D inconsistent with disc_x(f_res).");
             dBound -= 2 * mD;
@@ -2103,66 +2071,8 @@ public static class FoldResultantCertificate
         const int extra = 24;
         int nodeCount = (halve ? dBound / 2 : dBound) + 1;
         int samples = nodeCount + extra;
-        var perPrime = new List<(int P, int DegD, int VD, int[] DStrip)>();
-        int sampled = 0;
-
-        // THE PRIME LOOP RUNS IN PARALLEL (2026-08-13), because it is embarrassingly so: each
-        // prime's pass reads the shared immutable fRes and allocates only locals
-        // (SampleDiscAtPrime). What is NOT left to the scheduler is the ANSWER. A batch holds
-        // exactly the number of primes still wanted, its results are folded in PRIME order, and
-        // counting stops at the same sampled = cap + 1 the sequential loop stopped at, so
-        // perPrime, PrimesSampled and the chosen LayerPrime are identical to the sequential
-        // device; the committed value pins at N=4 and N=6 are what hold that. Chunking keeps the
-        // progress log alive and bounds the retained DStrip arrays, which at a large block are
-        // the memory story (~76 KB per prime at resDeg 224).
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        long candidate = (1L << 30) + 1;
-        while (candidate % 4 != 1) candidate += 2;
-        int tried = 0;
-        const int chunk = 256;
-
-        while (sampled <= lcDivisorBoundD && tried < maxPrimes)
-        {
-            int want = Math.Min(lcDivisorBoundD + 1 - sampled, chunk);
-            var batch = new List<(int P, int Root)>(want);
-            for (; batch.Count < want && tried < maxPrimes; candidate += 4)
-            {
-                if (!IsPrime(candidate)) continue;
-                tried++;
-                int p = checked((int)candidate);
-                int? root = SqrtMinusOneFast(p);
-                if (root is null) continue;
-                batch.Add((p, root.Value));
-            }
-            if (batch.Count == 0) break;
-
-            var results = new (int P, int DegD, int VD, int[] DStrip)?[batch.Count];
-            try
-            {
-                System.Threading.Tasks.Parallel.For(0, batch.Count, i =>
-                    results[i] = SampleDiscAtPrime(
-                        fRes, batch[i].P, batch[i].Root, resDeg, samples, nodeCount, halve));
-            }
-            catch (AggregateException ae) when (ae.InnerException is not null)
-            {
-                // the per-prime throws are diagnostics (non-monic reduction, failed verification,
-                // an undersized prime); rethrow one as itself so the message survives. WHICH one
-                // is the scheduler's, not the lowest prime, so a systemic failure names a
-                // different p on each run; the siblings are dropped. That is the one place this
-                // device is not deterministic, and it is in the diagnosis, never in the answer.
-                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(ae.InnerException).Throw();
-                throw;
-            }
-
-            foreach (var r in results)
-            {
-                if (r is null) continue;        // content prime: uncounted, see the (1,2) device
-                sampled++;
-                perPrime.Add(r.Value);
-                if (log is not null && sampled % 25 == 0)
-                    log($"sampled={sampled} (bound {lcDivisorBoundD}), p={r.Value.P}, {clock.ElapsedMilliseconds} ms");
-            }
-        }
+        var perPrime = SampleDiscPrimes(fRes, resDeg, samples, nodeCount, halve, lcDivisorBoundD, maxPrimes, log);
+        int sampled = perPrime.Count;
 
         int trueDegD = -1, eD = int.MaxValue;
         foreach (var s in perPrime)
@@ -2218,7 +2128,7 @@ public static class FoldResultantCertificate
         var sectors = F89AtFactorReconstruction.ClearedAtSectorsFromPencil(aBlk, cBlk);
         int atDeg = 0;
         foreach (var s in sectors) atDeg += s.KCharpoly.Length - 1;
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         WeightCrossCheckResidual(fRes, n, wKet, wBra, rOdd, sectors, aBlk.GetLength(0) - atDeg);
 
@@ -2321,10 +2231,10 @@ public static class FoldResultantCertificate
         foreach (var s in sectors) atDeg += s.KCharpoly.Length - 1;
         int resDeg = aBlk.GetLength(0) - atDeg;
 
-        var chi = PencilCharpolyBivariate(aBlk, cBlk);
+        var chi = PencilCharpoly.Bivariate(aBlk, cBlk);
         var fRes = BivariateDivideExact(chi, BivariateAtFactor(sectors));
         var (fResLead, _) = ResidualLeadingForm(n, rOdd);
-        var (_, mD) = SquarefreeLayers(FromZi(fResLead));
+        var (_, mD) = SquarefreeLayers(fResLead);
         int dBound = resDeg * (resDeg - 1) - 2 * mD;
         int samples = dBound + 1 + 24;
 
@@ -2344,14 +2254,7 @@ public static class FoldResultantCertificate
             foreach (var (emb, k) in new[] { (r, 0), (p - r, 1) })
             {
                 var fResP = ReduceBivariate(fRes, p, emb);
-                var dSamp = new int[samples];
-                for (int q0 = 0; q0 < samples; q0++)
-                {
-                    var fL = EvalBivariateModP(fResP, q0, p);
-                    if (DegP(fL) != resDeg || fL[resDeg] != 1)
-                        throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0} (i↦{emb}).");
-                    dSamp[q0] = DiscriminantModP(fL, p);
-                }
+                var dSamp = DiscAtNodes(fResP, p, resDeg, samples);
                 var dNodes = new int[dBound + 1];
                 Array.Copy(dSamp, dNodes, dBound + 1);
                 dp[k] = InterpolateAtIntegerNodes(dNodes, p);
@@ -2542,6 +2445,8 @@ public static class FoldResultantCertificate
     {
         if (n < 5 || n % 2 == 0)
             throw new ArgumentException("odd n ≥ 5 (the corner (p_c+1, p_c+1) needs odd N).", nameof(n));
+        if (composeA.Re * composeA.Re + composeA.Im * composeA.Im != BigInteger.One)
+            throw new ArgumentException("composeA must be a unit of Z[i]: the composed charpoly has to stay monic up to one.", nameof(composeA));
 
         // ---- the exact integer pencils and the O(1)-branch premise ----
         var (aBlk, cBlk) = BlockPencil(n, rOdd);
@@ -2571,13 +2476,13 @@ public static class FoldResultantCertificate
 
         // ---- G2: the q → ∞ leading forms and the proven degree bounds ----
         var (fResLead, gLead, lcR, lcD) = LeadingFormsCore(n, rOdd, tWKet, tWBra, composeA);
-        var (fLayers, fChainSum) = SquarefreeLayers(FromZi(fResLead));
-        var (gLayers, _) = SquarefreeLayers(FromZi(gLead));
+        var (fLayers, fChainSum) = SquarefreeLayers(fResLead);
+        var (gLayers, _) = SquarefreeLayers(gLead);
         int mD = fChainSum;                                 // Σ_c C(mult_{f_res}(c), 2)
         int mR = 0;                                         // Σ_c mult_{f_res}(c)·mult_g(c)
         foreach (var e in fLayers)
             foreach (var h in gLayers)
-                mR += QcDeg(QcGcd(e, h));
+                mR += GaussianPolynomial.Degree(MonicGcd(e, h));
         if ((mR == 0) != !lcR.Equals(GaussianInteger.Zero))
             throw new InvalidOperationException("m_R inconsistent with Res_x(f_res, g).");
         if ((mD == 0) != !lcD.Equals(GaussianInteger.Zero))
@@ -2784,10 +2689,10 @@ public static class FoldResultantCertificate
         var (fRes, g) = BuildBivariate(aBlk, cBlk, aTgt, cTgt, sectors, cA, cB);
         var (fResLead, gLead, lcR, lcD) = LeadingFormsCore(n, rOdd, tWKet, tWBra, cA);
         int resDeg = fRes.Length - 1, targetDeg = aTgt.GetLength(0);
-        var (fLayers, _) = SquarefreeLayers(FromZi(fResLead));
-        var (gLayers, _) = SquarefreeLayers(FromZi(gLead));
+        var (fLayers, _) = SquarefreeLayers(fResLead);
+        var (gLayers, _) = SquarefreeLayers(gLead);
         int mR = 0;
-        foreach (var e in fLayers) foreach (var h in gLayers) mR += QcDeg(QcGcd(e, h));
+        foreach (var e in fLayers) foreach (var h in gLayers) mR += GaussianPolynomial.Degree(MonicGcd(e, h));
         int rBound = resDeg * targetDeg - mR;
         long cand = (1L << 30) + 1; while (cand % 4 != 1) cand += 2;
         while (!(IsPrime(cand) && SqrtMinusOneFast((int)cand) is not null)) cand += 4;
@@ -2807,10 +2712,10 @@ public static class FoldResultantCertificate
         GaussianInteger[,] aTarget, GaussianInteger[,] cTarget, IReadOnlyList<AtSector> sectors,
         GaussianInteger composeA, GaussianInteger composeB)
     {
-        var fFull = PencilCharpolyBivariate(aBlk, cBlk);
+        var fFull = PencilCharpoly.Bivariate(aBlk, cBlk);
         var at = BivariateAtFactor(sectors);
         var fRes = BivariateDivideExact(fFull, at);
-        var fTarget = PencilCharpolyBivariate(aTarget, cTarget);
+        var fTarget = PencilCharpoly.Bivariate(aTarget, cTarget);
         var g = BivariateComposeLinearLambda(fTarget, composeA, composeB);   // fold (−Λ−4N) OR identity (Λ)
         return (fRes, g);
     }
@@ -3049,65 +2954,6 @@ public static class FoldResultantCertificate
         return GaussianPolynomial.Trim(r);
     }
 
-    /// <summary>det(ΛI − (A + q·C)) over Z[i][q] by the division-free Berkowitz algorithm with q-poly
-    /// entries (the GaussianMatrixCharpoly algorithm, elements lifted from Z[i] to Z[i][q]). Returns the
-    /// bivariate charpoly as Λ-indexed q-polynomials, monic in Λ.</summary>
-    private static GaussianInteger[][] PencilCharpolyBivariate(GaussianInteger[,] aM, GaussianInteger[,] cM)
-    {
-        int n = aM.GetLength(0);
-        GaussianInteger[] E(int i, int j) => GaussianPolynomial.Trim(new[] { aM[i, j], cM[i, j] });
-
-        var one = new[] { GaussianInteger.One };
-        var p = new[] { one };                              // highest-first in Λ during the build
-        for (int i = n; i >= 1; i--)
-        {
-            int m = n - i + 1;
-            int sub = m - 1;
-
-            var q = new GaussianInteger[m + 1][];
-            q[0] = one;
-            q[1] = NegQ(E(i - 1, i - 1));
-            if (sub > 0)
-            {
-                var vec = new GaussianInteger[sub][];
-                for (int row = 0; row < sub; row++) vec[row] = E(i + row, i - 1);
-                for (int k = 0; k < sub; k++)
-                {
-                    var term = Array.Empty<GaussianInteger>();
-                    for (int j = 0; j < sub; j++)
-                        term = AddQ(term, GaussianPolynomial.Multiply(E(i - 1, i + j), vec[j]));
-                    q[k + 2] = NegQ(term);
-                    if (k < sub - 1)
-                    {
-                        var next = new GaussianInteger[sub][];
-                        for (int row = 0; row < sub; row++)
-                        {
-                            var s = Array.Empty<GaussianInteger>();
-                            for (int col = 0; col < sub; col++)
-                                s = AddQ(s, GaussianPolynomial.Multiply(E(i + row, i + col), vec[col]));
-                            next[row] = s;
-                        }
-                        vec = next;
-                    }
-                }
-            }
-            var pNew = new GaussianInteger[m + 1][];
-            for (int rr = 0; rr <= m; rr++)
-            {
-                var s = Array.Empty<GaussianInteger>();
-                for (int c = 0; c < p.Length; c++)
-                {
-                    int d = rr - c;
-                    if (d >= 0 && d <= m) s = AddQ(s, GaussianPolynomial.Multiply(q[d], p[c]));
-                }
-                pNew[rr] = s;
-            }
-            p = pNew;
-        }
-        Array.Reverse(p);                                   // highest-first → lowest-first in Λ
-        return p;
-    }
-
     /// <summary>The exact bivariate AT factor ∏_sectors Σ_m p_m·i^{d−m}·(Λ−r0)^m·q^{d−m} ∈ Z[i][Λ, q],
     /// monic in Λ (per sector by Horner in Λ over the q-monomial coefficients).</summary>
     private static GaussianInteger[][] BivariateAtFactor(IReadOnlyList<AtSector> sectors)
@@ -3224,7 +3070,7 @@ public static class FoldResultantCertificate
 
     // ---- mod-p reduction (i ↦ r, r² ≡ −1; the OcticGaloisCertificate idiom) ----
 
-    private static int BigIntMod(BigInteger a, int p)
+    internal static int BigIntMod(BigInteger a, int p)
     {
         int m = (int)(a % p);
         return m < 0 ? m + p : m;
@@ -3274,7 +3120,7 @@ public static class FoldResultantCertificate
         return r;
     }
 
-    private static int InvModP(int a, int p)
+    internal static int InvModP(int a, int p)
     {
         long b = (long)a % p;                               // long BEFORE the shift: a % p + p can
         if (b < 0) b += p;                                  // exceed int.MaxValue for p ≈ 2³⁰
@@ -3407,7 +3253,7 @@ public static class FoldResultantCertificate
 
     /// <summary>Newton interpolation at the unit-spaced nodes x = 0..k−1 over F_p (exact; the divided
     /// differences at unit spacing divide by the level only).</summary>
-    private static int[] InterpolateAtIntegerNodes(int[] values, int p)
+    internal static int[] InterpolateAtIntegerNodes(int[] values, int p)
     {
         int k = values.Length;
         var dd = new long[k];
@@ -3485,6 +3331,106 @@ public static class FoldResultantCertificate
         return TrimP(res);
     }
 
+    /// <summary>The nodes 0 … count−1 in parallel; what a node throws comes out as itself.</summary>
+    private static void SideBySide(int count, Action<int> node)
+    {
+        try
+        {
+            System.Threading.Tasks.Parallel.For(0, count, node);
+        }
+        catch (AggregateException e) when (e.InnerException is not null)
+        {
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e.InnerException).Throw();
+        }
+    }
+
+    /// <summary>disc_Λ F_res mod p at q0 = 0 … samples−1, the nodes side by side: for a read at ONE prime (inside
+    /// <see cref="SampleDiscPrimes"/> the primes are what runs side by side).</summary>
+    private static int[] DiscAtNodes(int[][] fResP, int p, int resDeg, int samples)
+    {
+        var d = new int[samples];
+        SideBySide(samples, q0 => d[q0] = DiscAtNode(fResP, q0, p, resDeg));
+        return d;
+    }
+
+    private static int DiscAtNode(int[][] fResP, int q0, int p, int resDeg)
+    {
+        var fL = EvalBivariateModP(fResP, q0, p);
+        if (DegP(fL) != resDeg || fL[resDeg] != 1)
+            throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0}.");
+        return DiscriminantModP(fL, p);
+    }
+
+    /// <summary>The D-device's prime loop: split primes from 2³⁰ upwards, one <see cref="SampleDiscAtPrime"/> pass
+    /// each, until <paramref name="lcDivisorBoundD"/> + 1 of them have been counted (a content prime is not) or
+    /// <paramref name="maxPrimes"/> have been tried. The passes come back in prime order.</summary>
+    private static List<(int P, int DegD, int VD, int[] DStrip)> SampleDiscPrimes(
+        GaussianInteger[][] fRes, int resDeg, int samples, int nodeCount, bool halve,
+        int lcDivisorBoundD, int maxPrimes, Action<string>? log)
+    {
+        var perPrime = new List<(int P, int DegD, int VD, int[] DStrip)>();
+        int sampled = 0;
+
+        // THE PRIME LOOP RUNS IN PARALLEL (2026-08-13), because it is embarrassingly so: each
+        // prime's pass reads the shared immutable fRes and allocates only locals
+        // (SampleDiscAtPrime). What is NOT left to the scheduler is the ANSWER. A batch holds
+        // exactly the number of primes still wanted, its results are folded in PRIME order, and
+        // counting stops at the same sampled = cap + 1 the sequential loop stopped at, so
+        // perPrime, PrimesSampled and the chosen LayerPrime are identical to the sequential
+        // device; the committed value pins at N=4 and N=6 are what hold that. Chunking keeps the
+        // progress log alive and bounds the retained DStrip arrays, which at a large block are
+        // the memory story (~76 KB per prime at resDeg 224).
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        long candidate = (1L << 30) + 1;
+        while (candidate % 4 != 1) candidate += 2;
+        int tried = 0;
+        const int chunk = 256;
+
+        while (sampled <= lcDivisorBoundD && tried < maxPrimes)
+        {
+            int want = Math.Min(lcDivisorBoundD + 1 - sampled, chunk);
+            var batch = new List<(int P, int Root)>(want);
+            for (; batch.Count < want && tried < maxPrimes; candidate += 4)
+            {
+                if (!IsPrime(candidate)) continue;
+                tried++;
+                int p = checked((int)candidate);
+                int? root = SqrtMinusOneFast(p);
+                if (root is null) continue;
+                batch.Add((p, root.Value));
+            }
+            if (batch.Count == 0) break;
+
+            var results = new (int P, int DegD, int VD, int[] DStrip)?[batch.Count];
+            try
+            {
+                System.Threading.Tasks.Parallel.For(0, batch.Count, i =>
+                    results[i] = SampleDiscAtPrime(
+                        fRes, batch[i].P, batch[i].Root, resDeg, samples, nodeCount, halve));
+            }
+            catch (AggregateException ae) when (ae.InnerException is not null)
+            {
+                // the per-prime throws are diagnostics (non-monic reduction, failed verification,
+                // an undersized prime); rethrow one as itself so the message survives. WHICH one
+                // is the scheduler's, not the lowest prime, so a systemic failure names a
+                // different p on each run; the siblings are dropped. That is the one place this
+                // device is not deterministic, and it is in the diagnosis, never in the answer.
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(ae.InnerException).Throw();
+                throw;
+            }
+
+            foreach (var r in results)
+            {
+                if (r is null) continue;        // content prime: uncounted, see the (1,2) device
+                sampled++;
+                perPrime.Add(r.Value);
+                if (log is not null && sampled % 25 == 0)
+                    log($"sampled={sampled} (bound {lcDivisorBoundD}), p={r.Value.P}, {clock.ElapsedMilliseconds} ms");
+            }
+        }
+        return perPrime;
+    }
+
     /// <summary>One prime's pass of the D-device: reduce F_res mod p, sample the Λ-discriminant at
     /// every q0, interpolate D (halved through E(q²) where licensed), verify at the trailing nodes,
     /// and return the prime's (deg_q D, v_q D, q-stripped D). Null means a CONTENT prime, D ≡ 0
@@ -3499,13 +3445,7 @@ public static class FoldResultantCertificate
         if (halve) AssertSquareAbscissaeFit(p, samples - 1);
         var fResP = ReduceBivariate(fRes, p, root);
         var dSamp = new int[samples];
-        for (int q0 = 0; q0 < samples; q0++)
-        {
-            var fL = EvalBivariateModP(fResP, q0, p);
-            if (DegP(fL) != resDeg || fL[resDeg] != 1)
-                throw new InvalidOperationException($"reduced residual not monic of degree {resDeg} at q0={q0}.");
-            dSamp[q0] = DiscriminantModP(fL, p);
-        }
+        for (int q0 = 0; q0 < samples; q0++) dSamp[q0] = DiscAtNode(fResP, q0, p, resDeg);
         var dNodes = new int[nodeCount];
         Array.Copy(dSamp, dNodes, nodeCount);
         int[] dp;
@@ -3578,7 +3518,7 @@ public static class FoldResultantCertificate
 
     // ---- prime generation (p ≡ 1 mod 4, p ≥ 2³⁰; int-ranged so the long-product F_p ops stay exact) ----
 
-    private static bool IsPrime(long n)
+    internal static bool IsPrime(long n)
     {
         if (n < 2) return false;
         foreach (long sp in new long[] { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37 })
@@ -3615,7 +3555,7 @@ public static class FoldResultantCertificate
 
     /// <summary>r with r² ≡ −1 (mod p) for a split prime p ≡ 1 (mod 4): a^{(p−1)/4} for the first
     /// quadratic non-residue a (checked; a residue yields ±1 and is skipped).</summary>
-    private static int? SqrtMinusOneFast(int p)
+    internal static int? SqrtMinusOneFast(int p)
     {
         for (int a = 2; a < 1000; a++)
         {
@@ -3651,7 +3591,7 @@ public static class FoldResultantCertificate
             }
     }
 
-    // ---- exact Q(i)[x] arithmetic for the leading forms' multiplicity structure (small degrees) ----
+    // ---- exact arithmetic over Q(i)[x] and Z[i][x] for the leading forms' multiplicity structure ----
 
     private static Qc[] FromZi(GaussianInteger[] p)
     {
@@ -3665,25 +3605,6 @@ public static class FoldResultantCertificate
     {
         for (int i = a.Length - 1; i >= 0; i--) if (!a[i].IsZero) return i;
         return -1;
-    }
-
-    private static Qc[] QcMonic(Qc[] a)
-    {
-        int d = QcDeg(a);
-        if (d < 0) return new[] { Qc.Zero };
-        var r = new Qc[d + 1];
-        for (int i = 0; i <= d; i++) r[i] = a[i] / a[d];
-        return r;
-    }
-
-    private static Qc[] QcDerivative(Qc[] a)
-    {
-        int d = QcDeg(a);
-        if (d <= 0) return new[] { Qc.Zero };
-        var r = new Qc[d];
-        for (int i = 1; i <= d; i++)
-            r[i - 1] = a[i] * new Qc(new BigRational(i), new BigRational(0));
-        return r;
     }
 
     private static Qc[] QcRem(Qc[] dividend, Qc[] divisor)
@@ -3702,54 +3623,97 @@ public static class FoldResultantCertificate
         return rem;
     }
 
-    private static Qc[] QcDivExact(Qc[] dividend, Qc[] divisor)
+    /// <summary>gcd(f, g) for a MONIC f over Z[i], monic. By Gauss's lemma it lies in Z[i][x]. Read mod p under both
+    /// embeddings i ↦ ±r and lifted over as many primes as its coefficients need; what proves it is exact: the lift
+    /// divides f and g over Z[i], so it divides the gcd, and its degree is that of a mod-p gcd of a monic f, which is
+    /// never below the gcd's.</summary>
+    internal static GaussianInteger[] MonicGcd(GaussianInteger[] f, GaussianInteger[] g)
     {
-        int df = QcDeg(divisor), da = QcDeg(dividend);
-        if (da < df) throw new InvalidOperationException("exact division with smaller dividend.");
-        var rem = new Qc[da + 1];
-        for (int i = 0; i <= da; i++) rem[i] = i < dividend.Length ? dividend[i] : Qc.Zero;
-        var quo = new Qc[da - df + 1];
-        for (int i = da; i >= df; i--)
+        int df = GaussianPolynomial.Degree(f);
+        if (df < 0 || !f[df].Equals(GaussianInteger.One))
+            throw new ArgumentException("the first polynomial must be monic.", nameof(f));
+
+        int degree = int.MaxValue;
+        var re = Array.Empty<BigInteger>();
+        var im = Array.Empty<BigInteger>();
+        var modulus = BigInteger.One;
+        GaussianInteger[]? last = null;
+        long candidate = (1L << 30) + 1;
+        while (candidate % 4 != 1) candidate += 2;
+        for (; candidate <= int.MaxValue; candidate += 4)
         {
-            var coef = rem[i] / divisor[df];
-            quo[i - df] = coef;
-            if (coef.IsZero) continue;
-            for (int j = 0; j <= df; j++)
-                rem[i - df + j] -= coef * divisor[j];
+            if (!IsPrime(candidate)) continue;
+            int p = checked((int)candidate);
+            int? root = SqrtMinusOneFast(p);
+            if (root is null) continue;
+            int r = root.Value;
+
+            var plus = GcdModP(ReduceQ(f, p, r), ReduceQ(g, p, r), p);
+            var minus = GcdModP(ReduceQ(f, p, p - r), ReduceQ(g, p, p - r), p);
+            int d = DegP(plus);
+            if (d != DegP(minus) || d > degree) continue;       // a prime at which the reductions share more
+            if (d == 0) return new[] { GaussianInteger.One };
+            if (d < degree)
+            {
+                degree = d;
+                re = new BigInteger[d + 1];
+                im = new BigInteger[d + 1];
+                modulus = BigInteger.One;
+                last = null;
+            }
+
+            // u + v·r and u − v·r give u and v mod p; the remainders are joined over the primes, symmetric about 0
+            int half = InvModP(2, p), halfOverR = (int)((long)half * InvModP(r, p) % p);
+            int step = InvModP(BigIntMod(modulus, p), p);
+            for (int k = 0; k <= d; k++)
+            {
+                re[k] = JoinPrime(re[k], ((long)plus[k] + minus[k]) % p * half % p, modulus, step, p);
+                im[k] = JoinPrime(im[k], ((long)plus[k] - minus[k] + p) % p * halfOverR % p, modulus, step, p);
+            }
+            modulus *= p;
+
+            var lift = new GaussianInteger[d + 1];
+            for (int k = 0; k <= d; k++) lift[k] = new GaussianInteger(re[k], im[k]);
+            if (last is not null && lift.AsSpan().SequenceEqual(last)
+                && GaussianPolynomial.DivMod(f, lift).Remainder.Length == 0
+                && GaussianPolynomial.DivMod(g, lift).Remainder.Length == 0)
+                return lift;
+            last = lift;
         }
-        if (QcDeg(rem) >= 0)
-            throw new InvalidOperationException("division expected to be exact left a remainder.");
-        return quo;
+        throw new InvalidOperationException("the primes below 2³¹ did not settle the gcd.");
     }
 
-    private static Qc[] QcGcd(Qc[] a, Qc[] b)
-    {
-        var x = a;
-        var y = b;
-        while (QcDeg(y) >= 0)
-        {
-            var rem = QcRem(x, y);
-            x = y;
-            y = rem;
-        }
-        return QcMonic(x);
-    }
+    private static int[] ReduceQ(GaussianInteger[] f, int p, int r) =>
+        TrimP(f.Length == 0 ? new[] { 0 } : f.Select(z => ReduceScalar(z, p, r)).ToArray());
 
     /// <summary>The squarefree layers e_i (roots of multiplicity ≥ i, each once) of f, by the gcd chain
     /// f_0 = f, f_i = gcd(f_{i−1}, f_{i−1}′), e_i = f_{i−1}/f_i. Also returns Σ_{i≥1} deg f_i, which for
     /// f = ∏ u_k^k equals Σ_k C(k,2)·deg u_k: the number of same-root pairs (the m_D count).</summary>
-    private static (List<Qc[]> Layers, int ChainDegreeSum) SquarefreeLayers(Qc[] f)
+    private static (List<GaussianInteger[]> Layers, int ChainDegreeSum) SquarefreeLayers(GaussianInteger[] f)
     {
-        var layers = new List<Qc[]>();
+        var layers = new List<GaussianInteger[]>();
         int chainSum = 0;
-        var cur = QcMonic(f);
-        while (QcDeg(cur) > 0)
+        var cur = UnitMonic(f);
+        while (GaussianPolynomial.Degree(cur) > 0)
         {
-            var g = QcGcd(cur, QcDerivative(cur));
-            chainSum += QcDeg(g);
-            layers.Add(QcDivExact(cur, g));
+            var g = MonicGcd(cur, GaussianPolynomial.Derivative(cur));
+            chainSum += GaussianPolynomial.Degree(g);
+            layers.Add(GaussianPolynomial.DivMod(cur, g).Quotient);
             cur = g;
         }
         return (layers, chainSum);
+    }
+
+    /// <summary>f divided by its leading coefficient, which must be a unit of Z[i] (a composition with −Λ leaves a
+    /// sign).</summary>
+    private static GaussianInteger[] UnitMonic(GaussianInteger[] f)
+    {
+        var t = GaussianPolynomial.Trim(f);
+        if (t.Length == 0) return t;
+        var lead = t[^1];
+        if (lead.Re * lead.Re + lead.Im * lead.Im != BigInteger.One)
+            throw new InvalidOperationException("the leading coefficient is not a unit of Z[i].");
+        var inverse = new GaussianInteger(lead.Re, -lead.Im);
+        return t.Select(z => z * inverse).ToArray();
     }
 }

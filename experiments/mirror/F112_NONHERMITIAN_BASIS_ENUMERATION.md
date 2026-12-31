@@ -3,7 +3,7 @@
 **Status:** Tier1Derived for all N (Welle 11, 2026-05-27) via the two-lemma structural proof in [`PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md`](../../docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md). The basis-enumeration result at N ≤ 6 below is preserved as the **empirical anchor** that motivated the search for the structural proof; it remains the historical numerical validation (8,950,568 pair F-values across N=2..6 all bit-exact 0 or < 1e-10).
 **Date:** 2026-05-26 (initial enumeration N≤4); 2026-05-26 Welle 10b (extended to N=5); 2026-05-27 Welle 11 (universal-N structural proof); 2026-05-27 Welle 10d (sparse-rep extension to N=6).
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Scripts:** Structural proof verifier [`simulations/f112_universal_n_proof_verify.py`](../../simulations/f112_universal_n_proof_verify.py) (Welle 11, N=1, 2, 3) + Python enumeration [`simulations/f112_open_identity_basis_enum.py`](../../simulations/f112_open_identity_basis_enum.py) (Welle 10a, N=2..5) + C# dense enumeration [`compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs`](../../compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs) (Welle 10b, N=2..5 via SLOW_F112-tagged test; Welle 10d sparse-rep path `SparseLSigma` + `BuildSparseLSigma` + `ProjectSparseOntoPiMinusI` + `FrobeniusInnerSparse` + `EnumerateSparse`, N=2..6 via SLOW_F112_SPARSE-tagged test, parallelized via Parallel.For/ForEach)
+**Scripts:** Structural proof verifier [`simulations/f112_universal_n_proof_verify.py`](../../simulations/f112_universal_n_proof_verify.py) (Welle 11, N=1, 2, 3) + Python enumeration [`simulations/f112_open_identity_basis_enum.py`](../../simulations/f112_open_identity_basis_enum.py) (Welle 10a, N=2..5) + C# dense enumeration [`compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs`](../../compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs) (Welle 10b, N=2..5; Welle 10d sparse-rep path `SparseLSigma` + `BuildSparseLSigma` + `ProjectSparseOntoPiMinusI` + `FrobeniusInnerSparse` + `EnumerateSparse`, N=2..6, parallelized via Parallel.For/ForEach)
 **Connects:** [the non-Hermitian universal-N proof](../../docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md) (the structural proof, this writeup's parent), [the Lindblad bit-b Π-balance proof](../../docs/proofs/PROOF_F112_LINDBLAD_BIT_B_PI_BALANCE.md) (Hermitian-H parent theorem), [F112 registry entry](../../docs/ANALYTICAL_FORMULAS.md), [LindbladBitBPiBalance](../../compute/RCPsiSquared.Core/Symmetry/LindbladBitBPiBalance.cs)
 
 ## The open identity
@@ -36,7 +36,7 @@ The script `f112_open_identity_basis_enum.py` enumerates F on all upper-triangul
 | 5 | 524,800 | 0.0000e+00 (Python); < 1e-10 (C#) | Python + C# | Python 90.7 min; C# 2 h 45 m (outerDop=6) → ~85 min (outerDop=24 forecast after Welle 10c) |
 | 6 | 8,390,656 | 0.0000e+00 (C# sparse) | C# sparse (SparseLSigma + FrobeniusInnerSparse) | C# sparse ~1.5 sec on 24 cores |
 
-All 8,950,568 pair F-values across N=2, 3, 4, 5, 6 give Im below the 1e-10 threshold (N=2..4 bit-exact 0.0e+00; N=5 verified by Python with bit-exact 0.0e+00 across 524,800 pairs, and re-verified independently in C# via SLOW_F112-tagged xUnit test with MaxImaginary < 1e-10; N=6 verified by the C# sparse-rep path via SLOW_F112_SPARSE-tagged xUnit test, MaxImaginary = 0.0 bit-exact across all 8,390,656 pairs). The bit_b-parity breakdown also gives bit-exact 0 in each of the four (α_bit_b, β_bit_b) cells separately at every N tested, confirming this is not a sum-cancellation artifact restricted to specific bit_b sectors.
+All 8,950,568 pair F-values across N=2, 3, 4, 5, 6 give Im below the 1e-10 threshold (N=2..4 bit-exact 0.0e+00; N=5 verified by Python with bit-exact 0.0e+00 across 524,800 pairs, and re-verified independently on the dense C# matrices with MaxImaginary < 1e-10; N=6 verified by the C# sparse-rep path, MaxImaginary = 0.0 bit-exact across all 8,390,656 pairs). The bit_b-parity breakdown also gives bit-exact 0 in each of the four (α_bit_b, β_bit_b) cells separately at every N tested, confirming this is not a sum-cancellation artifact restricted to specific bit_b sectors.
 
 The C# pipeline runs on the canonical typed-knowledge layer; the dense Python + C# pipelines (N≤5) use the same algorithm (build L_α,-i per Pauli string, then Frobenius inner product per upper-triangular pair) and share the Π conjugation construction up to language-level differences. The C# sparse path (Welle 10d, N=6) instead builds L_σ directly as a sparse COO matrix from σ's per-letter encoding (~50 KB per matrix at N=6, ~200 MB total cache vs ~1 TB dense), projects onto the Π = −i eigenspace via permutation-and-phase tables, and computes Frobenius inner products via a two-pointer merge on COO arrays in O(nnz_α + nnz_β) per pair. To match the dense convention the sparse build signs each entry by (−1)^(n_Y(row) + n_Y(col)), which is conjugation by D = diag((−1)^n_Y) ([D · Π_Z · D = Π_Y](../../docs/proofs/PROOF_D_PI_Z_EQUALS_PI_Y_UNIVERSAL_N.md)). Bit-exact parity with the dense path is verified at N=2..4 by `EnumerateSparse_MatchesDenseAtSmallN`.
 
@@ -74,20 +74,12 @@ PYTHONIOENCODING=utf-8 python simulations/f112_n5_run.py            # N=5 wrappe
 
 **C# (canonical typed-knowledge layer):**
 ```
-# Fast tests (N=2, 3, 4; both dense + sparse parity tests):
+# N=2, 3, 4 on the dense matrices, N=5 and 6 on the sparse ones, and the parity of the two:
 dotnet test compute/RCPsiSquared.Diagnostics.Tests -c Release \
-    --filter "FullyQualifiedName~F112NonHermitianBasisEnumerationTests&Category!=SLOW_F112&Category!=SLOW_F112_SPARSE"
-
-# SLOW_F112 N=5 dense test (~85 min on 24-core, ~16 GB):
-dotnet test compute/RCPsiSquared.Diagnostics.Tests -c Release \
-    --filter "Category=SLOW_F112"
-
-# SLOW_F112_SPARSE N=6 test (~10-300 sec on 24-core, ~200 MB):
-dotnet test compute/RCPsiSquared.Diagnostics.Tests -c Release \
-    --filter "Category=SLOW_F112_SPARSE"
+    --filter "FullyQualifiedName~F112NonHermitianBasisEnumerationTests"
 ```
 
-Runs N=2 + N=3 in under 5 seconds (both pipelines); N=4 in ~25 sec (Python) or ~15 sec (C# with outerDop=24). N=5: Python 90.7 min, C# 2 h 45 m at outerDop=6 (Welle 10b initial) or ~85 min at outerDop=24 (Welle 10c). N=6 via sparse rep: ~1.5 sec on 24 cores (Welle 10d).
+Python runs N=2 + N=3 in under 5 seconds, N=4 in ~25 sec and N=5 in 90.7 min. The C# tests take ~20 sec for the dense N=4 enumeration, under a second for the sparse N=5 and ~2 sec for the sparse N=6, on 24 cores. The dense N=5 enumeration of the table (`F112NonHermitianBasisEnumeration.Enumerate(5)`, ~16 GB) is in no test.
 
 ## Related
 
