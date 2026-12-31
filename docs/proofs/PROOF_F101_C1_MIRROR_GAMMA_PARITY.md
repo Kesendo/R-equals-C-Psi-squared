@@ -11,7 +11,7 @@
 
 F100 closed the bond-mirror deviation in the J direction: for the closure-breaking coefficient c₁ and for the Q_peak observable it is exactly odd in the anti-palindromic part of the bond couplings. F101 asks the same question on the orthogonal axis. What happens when the per-site Z-dephasing rates are not palindromic? Does the same odd-function form hold for the deviation, or does the γ-axis behave differently?
 
-The answer is yes. The closure-breaking coefficient c₁ obeys exactly the same odd-function law in γ as it does in J: the deviation is exactly odd in the anti-palindromic component of γ, vanishes for palindromic γ, and grows linearly in the asymmetry to leading order. The proof is the same R-equivariance argument that closes F100, applied to the dissipator parameter γ instead of the Hamiltonian parameter J. PROOF_C1's two load-bearing facts (quadratic-in-Bloch purity, partial-trace-under-reflection) do not care whether the parameter being varied sits in the Hamiltonian or in the dissipator.
+The answer is yes. The closure-breaking coefficient c₁ obeys exactly the same odd-function law in γ as it does in J: the deviation is exactly odd in the anti-palindromic component of γ, vanishes for palindromic γ, and grows linearly in the asymmetry to leading order. The proof is the same R-equivariance argument that closes F100, applied to the dissipator parameter γ instead of the Hamiltonian parameter J. What PROOF_C1 rests on does not care whether the parameter being varied is a bond or a rate: per-site purity does not see unitaries on the single sites, those that take the start to its mirror image are asked to commute with every bond and with the light on every site, and the partial trace follows the mirror.
 
 The F86c per-bond Q_peak observable follows as well. It lives on the axis Q = J/γ₀, which needs one rate to divide by, and the mean rate serves: a profile and its mirror image share it, so the same argument compares the two on one axis and at one time.
 
@@ -25,7 +25,7 @@ For an N-qubit XY chain with uniform coupling J, a per-site Z-dephasing profile 
 
 is an **exactly odd function** of the F71-anti-palindromic component of γ. It is the observable-side twin of F91 (the spectrum-side statement on the γ-axis).
 
-For palindromic γ the deviation vanishes identically: D(b) = 0 for every bond b, however non-uniform the palindromic part of γ is. F71 does not need uniform γ; a palindromic one is enough. The non-uniform breakdown is therefore graceful (leading-order linear in the per-site asymmetry), not a hard violation.
+For palindromic γ the deviation vanishes identically: D(b) = 0 for every bond b, however non-uniform the palindromic part of γ is. F71 does not need uniform γ; a palindromic one is enough. The non-uniform breakdown is therefore graceful (leading-order linear in the per-site asymmetries), not a hard violation.
 
 **Q_peak as well.** With γ₀ the mean of the rates, the F86c per-bond observable obeys the same law from its own start, the Dicke state: ΔQ_peak(b) is exactly odd in γ_anti and zero for palindromic γ (section "Q_peak, read on the mean rate").
 
@@ -45,7 +45,7 @@ This is the same orthogonal split that F91 uses on the spectrum side. Note the i
 
 F101 is the complementary face of F91. On the spectrum side, F91 keeps γ_anti **out** of the F71-refined diagonal-block eigenvalue multiset: F91's diagonal-block matrix elements are functions of the F71-pair-sums S_l = γ_l + γ_{N−1−l} = 2·γ_sym[l] alone, so γ_anti is invisible to the diagonal-block spectrum and the breaking it induces sits in the F71-cross-blocks. F101 is the complement: the c₁ bond-mirror deviation vanishes for palindromic γ and is exactly odd in γ_anti (its leading magnitude κ_γ also depends on γ_sym; see the κ_γ section).
 
-c₁(b; γ) is the EQ-018 closure-breaking coefficient at bond b for base dephasing profile γ (see [c₁ mirror symmetry](PROOF_C1_MIRROR_SYMMETRY.md)). The per-site asymmetry of a site pair is the difference γ_l − γ_{N−1−l} = 2(γ_anti)_l; F101 says D(b) is leading-order linear in that asymmetry.
+c₁(b; γ) is the EQ-018 closure-breaking coefficient at bond b for base dephasing profile γ (see [c₁ mirror symmetry](PROOF_C1_MIRROR_SYMMETRY.md)). The per-site asymmetry of a site pair is the difference γ_l − γ_{N−1−l} = 2(γ_anti)_l; F101 says D(b) is leading-order linear in these differences, those of all site pairs.
 
 ## Algebraic proof
 
@@ -61,7 +61,7 @@ is linear in each γ_l. The F71-conjugation superoperator R_sup(·) = R(·)R rel
 
 the entire Liouvillian under F71-conjugation simply reads off the mirrored dephasing profile.
 
-The PROOF_C1 apparatus carries through unchanged for a non-uniform dephasing base profile. The two load-bearing facts of PROOF_C1 are: (i) per-site purity Tr(ρ_i²) is quadratic in the Bloch components, so it is invariant under R up to coherence sign-flips that square away; and (ii) the partial-trace-under-reflection lemma, Tr_{¬i}(R · σ · R) = Tr_{¬(N−1−i)}(σ). Neither fact depends on where the parameter perturbation sits: both hold whether the non-uniformity lives in H or, as here, in D. The whole c₁ pipeline (propagation, the α-rescaling fit on per-site purity, the symmetric-difference extraction) is therefore R-equivariant for any base profile, regardless of whether that base profile is uniform. This yields the F71-conjugation parity of c₁:
+The PROOF_C1 apparatus carries through unchanged for a non-uniform dephasing base profile. PROOF_C1 rests on two facts: (i) the start obeys R · ρ₀ · R = U · ρ₀ · U† with U a product of single-site unitaries, which per-site purity Tr(ρ_i²) does not see, and conjugation by U commutes with every bond term and with the dephasing on every single site (for ψ_k + vac, U = I or ∏_i Z_i), so it is a symmetry of L(γ) for every profile γ; and (ii) the partial-trace-under-reflection lemma, Tr_{¬i}(R · σ · R) = Tr_{¬(N−1−i)}(σ). Neither fact asks the profile to be uniform: both hold whether the non-uniformity lives in the bonds or, as here, in the rates. The whole c₁ pipeline (propagation, the α-rescaling fit on per-site purity, the symmetric-difference extraction) is therefore R-equivariant for any base profile, regardless of whether that base profile is uniform. This yields the F71-conjugation parity of c₁:
 
     c₁(b; γ) = c₁(N−2−b; F71(γ)).
 
@@ -88,7 +88,7 @@ D is exactly odd in γ_anti at fixed γ_sym, to all orders. ∎
 ### Consequences
 
 - **Palindromic survival:** γ_anti = 0 ⟹ D = −D ⟹ D = 0. The F71 c₁ bond-mirror holds for **every** palindromic γ, however non-uniform γ_sym is; uniform is merely the simplest palindromic profile. Palindromic is enough; that it is necessary is not claimed.
-- **Graceful breakdown:** the Taylor series of D in γ_anti has odd powers only, so D is leading-order linear in the per-site asymmetry parameter γ_l − γ_{N−1−l} = 2(γ_anti)_l. The bond-mirror bends, it does not break: graceful, not a hard violation.
+- **Graceful breakdown:** the Taylor series of D in γ_anti has odd powers only, so D is leading-order linear in the asymmetries γ_l − γ_{N−1−l} = 2(γ_anti)_l of all site pairs. The bond-mirror bends, it does not break: graceful, not a hard violation.
 - **γ_sym-dependence (Tier 2 empirical):** the leading coefficient κ_γ is twice the derivative of c₁(b) along γ_anti, taken at the palindromic base γ_sym, and generically depends on γ_sym. The parity argument fixes the *oddness*, NOT the coefficient. No closed form for κ_γ is held; see the section "The leading coefficient κ_γ" below.
 
 ## Empirical witness
@@ -123,7 +123,7 @@ The script that witnesses the Q_peak half of F100 reads this with `--light` ([`f
 
 F91 says what stands still along γ_anti: the two F71-refined diagonal blocks of L. L's own eigenvalues move, and so do the modes K_b is built from.
 
-The h-detuning observable twin (the c₁ bond-mirror deviation under a non-uniform per-site Z-detuning field h) follows by the identical parameter-agnostic argument: Step 1's R-equivariance of the c₁ pipeline holds for any parameter axis whose perturbation R-conjugates by site-relabelling, and a per-site h-detuning does. It has no F-number and no witness here.
+The h-detuning observable twin (the c₁ bond-mirror deviation under a non-uniform per-site Z-detuning field h) follows by the same argument for ψ_k + vac: Step 1's R-equivariance of the c₁ pipeline holds for any parameter axis whose perturbation R-conjugates by site-relabelling and commutes with the U of the start, and a per-site h-detuning does both, U being I or ∏_i Z_i. A field along X is relabelled as well, but it does not commute with ∏_i Z_i, and for even k the identity fails in general. The detuning twin has no F-number and no witness here.
 
 ## The leading coefficient κ_γ: no closed form held
 
@@ -152,7 +152,7 @@ F91 and F101 are the two faces of the same γ_sym / γ_anti split, read on diffe
 
 Together they account for the full split. The spectrum-side twin keeps γ_anti out of the diagonal-block eigenvalues; the observable-side twin localises the entire bond-mirror deviation in γ_anti and proves it odd. On the palindromic orbit γ_anti = 0 the deviation vanishes and F101 reduces to PROOF_C1's c₁(b) = c₁(N−2−b), now seen to hold for every palindromic γ, not only uniform γ.
 
-This is the γ-axis instance of the spectrum/observable twin pairing that F100 and F92 carry on the J-axis: F92 keeps J_anti out of the diagonal-block spectrum, F100 localises the c₁/Q_peak bond-mirror deviation in J_anti. F101 mirrors F100 with the parameter substitution J → γ; the perturbed parameter's host changes from the Hamiltonian H to the dissipator D, but the R-equivariance argument is parameter-host-agnostic (PROOF_C1's two load-bearing facts hold for any parameter axis that R-conjugates by site-relabelling). F91 mirrors F92 with the same J → γ substitution.
+This is the γ-axis instance of the spectrum/observable twin pairing that F100 and F92 carry on the J-axis: F92 keeps J_anti out of the diagonal-block spectrum, F100 localises the c₁/Q_peak bond-mirror deviation in J_anti. F101 mirrors F100 with the parameter substitution J → γ; the perturbed parameter's host changes from the Hamiltonian H to the dissipator D, but the R-equivariance argument is the same (it holds for any parameter axis that R-conjugates by site-relabelling and commutes with the U of the start). F91 mirrors F92 with the same J → γ substitution.
 
 ## Anchors
 

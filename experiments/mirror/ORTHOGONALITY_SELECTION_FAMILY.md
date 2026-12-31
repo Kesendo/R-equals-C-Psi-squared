@@ -1,7 +1,7 @@
 # The Orthogonality-Selection Family
 
 **Status:** synthesis under active construction (Tier 2: structurally rigorous for existing instances, Tier 3 for the generalising production rule)
-**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation; last refreshed 2026-12-26, the change history lives in git)
+**Date:** 2026-04-20 (evening, emerged from the EQ-018 c_1 kernel investigation; last refreshed 2026-12-30, the change history lives in git)
 **Authors:** Tom, Claude Opus 4.7 (chat), Claude Opus 4.7 (1M, terminal)
 **Source:** [EQ-018](../../review/EMERGING_QUESTIONS.md) c_1 kernel investigation; [γ₀ information open thread](../../review/OPEN_THREAD_GAMMA0_INFORMATION.md) as conceptual spine.
 
@@ -90,7 +90,7 @@ Every row follows the **same template**:
 
 **Proof template applied:** reflection R|ψ_k⟩ = (−1)^(k+1)|ψ_k⟩ diagonalises simultaneously with the uniform Liouvillian: [L_A, R_sup] = 0. Perturbation at bond b maps under R to perturbation at bond N−2−b. Per-site purity at site i in B equals per-site purity at site N−1−i in its mirror-image chain. Sum over sites cancels the mirror → c_1(b) = c_1(N−2−b).
 
-**Orthogonality source:** R² = I, R self-adjoint, so R diagonalises in ±1 eigenspaces. The purity functional (quadratic in ρ) squares out the ±1 signs.
+**Orthogonality source:** R² = I, R self-adjoint, so R diagonalises in ±1 eigenspaces. On ψ_k + vac the sign −1 is conjugation by (−1)^n̂ = ∏_i Z_i, a product of single-site unitaries: every bond term and the dephasing commute with it, and per-site purity does not see it.
 
 **Full proof:** [`PROOF_C1_MIRROR_SYMMETRY`](../../docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md).
 

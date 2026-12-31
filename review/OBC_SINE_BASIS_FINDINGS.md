@@ -34,10 +34,12 @@ Four phases executed, all numerical verifications to machine precision:
 
 3. **Phase 3 (mirror symmetry):** R|ψ_k⟩ = (−1)^(k+1)·|ψ_k⟩ verified
    to 10⁻¹⁶. R·T_b·R = T_{N−2−b} exact. Combined with [L_A, R] = 0
-   and the fact that per-site purity is quadratic in ρ (so phases on
-   coherences square away), this proves c_1(b) = c_1(N−2−b) for ANY
-   reflection-symmetric initial state, not only ψ_1+vac. This is a
-   kinematic Tier-1 result, same class as F70.
+   and the fact that per-site purity does not see unitaries on the
+   single sites, this proves c_1(b) = c_1(N−2−b) for ANY initial state
+   that is its own mirror image up to such unitaries, as long as the
+   chain does not notice them either and c_1 can be read from it at
+   all (Phase 3), not only ψ_1+vac.
+   This is a kinematic Tier-1 result, same class as F70.
 
 4. **Phase 4 (sign pattern and ψ_2):** The bond profile is strongly
    state-dependent. For ψ_2+vac:
@@ -48,8 +50,9 @@ Four phases executed, all numerical verifications to machine precision:
      dominates
    
    ψ_1 has endpoints + / centre −; ψ_2 has different patterns depending
-   on N. Mirror symmetry holds in both cases (the (−1)^(k+1) phase in
-   R|ψ_k⟩ squares out in the purity).
+   on N. Mirror symmetry holds in both cases (for even k the sign in
+   R|ψ_k⟩ = (−1)^(k+1)·|ψ_k⟩ is conjugation by ∏_i Z_i, which neither
+   the chain nor the purity notices).
 
 ## What was computed
 
@@ -254,14 +257,15 @@ none alone reproduces c_1.
 ### The proof for c_1(b) = c_1(N−2−b)
 
 Let ρ_0 be any reflection-symmetric initial state, meaning
-R · ρ_0 · R differs from ρ_0 only by phases on coherences that
-square out in per-site purities:
-Tr[(ρ_i)²] = Tr[(R · ρ · R)_i²] where the RHS marginal is taken
-at site N−1−i.
+R · ρ_0 · R = U · ρ_0 · U† for a product U of single-site unitaries
+that is a symmetry of the chain whichever bond is changed,
+[L_B(b), U_sup] = 0 for every b, with U_sup(ρ) = U·ρ·U†. Among them are
+U = I, U = (−1)^n̂ = ∏_i Z_i and U = ∏_i X_i.
 
 For ψ_k + vac initial states, R·|ψ_k+vac⟩ = |vac⟩ + (−1)^(k+1) · |ψ_k⟩.
-For k=1 this equals the original state (R-invariant). For k=2, 4, ...
-the sign flips on the coherence but squares away in ρ_i(t) purity.
+For odd k this equals the original state (R-invariant, U = I). For
+even k the coherence changes sign, and that is conjugation by
+U = (−1)^n̂.
 
 Claim: under bond-b perturbation, the per-site purity at site i in
 the B chain equals the per-site purity at site N−1−i in the (N−2−b)
@@ -280,8 +284,10 @@ P_B(b, i, t) = Tr[(Tr_{¬i}(ρ_B(b, t)))²]
             = Tr[(Tr_{¬(N−1−i)}(R_sup·ρ_B(b, t)))²] (reflection maps
               site i → site N−1−i in the marginal)
             = Tr[(Tr_{¬(N−1−i)}(exp(L_B(N−2−b) · t) · R_sup · ρ_0))²]
-            = Tr[(Tr_{¬(N−1−i)}(ρ_B(N−2−b, t)))²] (R_sup · ρ_0 has
-              same purities as ρ_0 because coherence phases square)
+            = Tr[(Tr_{¬(N−1−i)}(U · ρ_B(N−2−b, t) · U†))²] (R_sup · ρ_0
+              = U_sup · ρ_0, and U_sup commutes with the evolution)
+            = Tr[(Tr_{¬(N−1−i)}(ρ_B(N−2−b, t)))²] (the marginal is
+              turned by U_{N−1−i} alone, which keeps its purity)
             = P_B(N−2−b, N−1−i, t). ✓
 
 Therefore α_i(δJ at bond b) = α_{N−1−i}(δJ at bond N−2−b), and
@@ -291,8 +297,9 @@ Therefore α_i(δJ at bond b) = α_{N−1−i}(δJ at bond N−2−b), and
 
 so c_1(b) = c_1(N−2−b). QED.
 
-This holds for ANY reflection-symmetric initial state
-(in particular ψ_k+vac for all k) and any uniform J chain.
+This holds for ANY reflection-symmetric initial state in this sense
+(in particular ψ_k+vac for all k) and any uniform J chain, wherever the
+fit fixes c_1 at all: a site purity that never moves (GHZ) gives no α_i.
 
 **Status:** kinematic Tier-1 result. Same class as F70 (ΔN selection
 rule). Should be added to ANALYTICAL_FORMULAS.md as F71 or similar
@@ -386,7 +393,8 @@ task.
 3. **Add the mirror-symmetry identity for c_1:**
 
        c_1(N, b, ρ_0) = c_1(N, N−2−b, ρ_0)
-       for any reflection-symmetric ρ_0 on the uniform XY+γ₀ chain.
+       for any reflection-symmetric ρ_0 (in the sense of Phase 3)
+       from which c_1 can be read, on the uniform XY+γ₀ chain.
 
    This is a kinematic Tier-1 result, proof in Phase 3 above. Same
    rigour as F70.

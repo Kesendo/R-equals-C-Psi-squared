@@ -17,7 +17,7 @@ F71 says that under palindromic bond couplings, the closure-breaking coefficient
 
 The answer is the cleanest possible odd-function form. Split J into its palindromic part and its anti-palindromic part (the asymmetric direction). The F71 bond-mirror deviation D(b) := c₁(b) − c₁(N−2−b) is exactly odd in the anti-palindromic component, at fixed palindromic part, to all orders in the Taylor expansion. For palindromic J the deviation vanishes identically; for asymmetric J it grows linearly in the asymmetry to leading order, with no quadratic or higher even-power admixture. The breakdown is graceful, not catastrophic.
 
-The proof is a single R-equivariance argument applied to the original closure-breaking-coefficient apparatus. Per-site purity is quadratic in the Bloch components and so invariant under the chain mirror up to coherence sign flips that square away; the partial-trace-under-reflection lemma carries the rest. Together they exchange c₁(b) and c₁(N−2−b) under J ↔ mirror(J). That turns the sign of the deviation, so it is odd in the anti-palindromic component.
+The proof is a single R-equivariance argument applied to the original closure-breaking-coefficient apparatus. The start is asked to differ from its mirror image at most by unitaries on the single sites, which neither the light nor any bond notices, whatever the profile J, and which per-site purity does not see; the partial-trace-under-reflection lemma carries the rest. Together they exchange c₁(b) and c₁(N−2−b) under J ↔ mirror(J). That turns the sign of the deviation, so it is odd in the anti-palindromic component.
 
 The identical conclusion holds for the F86c per-bond Q_peak observable, by the same R-equivariance argument on its construction. F100 is the observable-side twin of F92: F92 says the diagonal-block spectrum depends only on the palindromic part (anti-palindromic J is invisible to the diagonal-block eigenvalues); F100 says the bond-mirror deviation vanishes for palindromic J and is exactly odd in the anti-palindromic part (its magnitude also carries J_sym, see the κ section). Together they account for the full split. The two diagonal blocks do not see the asymmetry; the bond-mirror deviation is born of it: vanishing without it, odd in it. L's own eigenvalues do move; as a set they are even in J_anti ([F92](PROOF_F92_BOND_ANTI_PALINDROMIC_J.md), "What this is NOT").
 
@@ -57,7 +57,7 @@ The superoperator R_sup(·) = R(·)R satisfies
 
     R_sup · L(J) · R_sup = L(F71(J)),
 
-because R relabels the coupling at bond b to bond N−2−b. The PROOF_C1 apparatus (per-site purity is invariant under R up to coherence sign-flips that square away, plus the partial-trace-under-reflection lemma) carries through unchanged for a non-uniform base profile, yielding R-equivariance of the entire c₁ pipeline:
+because R relabels the coupling at bond b to bond N−2−b. The start obeys R · ρ₀ · R = U · ρ₀ · U† with U a product of single-site unitaries, and conjugation by U commutes with every XX+YY bond term and with the dephasing (for ψ_k + vac, U = I or ∏_i Z_i), so it is a symmetry of L(J) for every profile J. Per-site purity does not see such a U. So the PROOF_C1 apparatus, with its partial-trace-under-reflection lemma, carries through unchanged for a non-uniform base profile, yielding R-equivariance of the entire c₁ pipeline:
 
     c₁(b; J) = c₁(N−2−b; F71(J)).
 
