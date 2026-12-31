@@ -3,7 +3,7 @@
 **Status:** Tier 1 derived (empirical anchor; the y_par sub-refinement at k=3 is the same at N=4 and N=5, bit-exactly, with the floor at N=4 measured in §5)
 **Date:** 2026-05-24
 **Anchor:** N=5, k=3, 294 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs (pair count alphabet-only, N-independent; this anchor classifies at N=5)
-**Regenerate:** SLOW_F105_BATCH tool, ~11m 34s PLINQ on Tom's 24-core machine (sequential dense ~3h) writing `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. The separate on-demand re-verification suite (SLOW_F105 trait, not BATCH) is the dense-classifier path and runs ~3h.
+**Regenerate:** SLOW_F105_BATCH tool, under a second, writing `simulations/results/f87_z2cubed_split_n5_k3_counts.json`
 
 ## Abstract
 
@@ -27,7 +27,7 @@ without redefinition.
 
 ## 2. Method
 
-882 classifications (294 pairs × 3 dephase letters {Z, X, Y}) at N=5 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN5K3Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN5K3Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. Runtime: ~3h dense; PLINQ-parallelized Task 7 run completed in 11m 34s.
+882 classifications (294 pairs × 3 dephase letters {Z, X, Y}) at N=5 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN5K3Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN5K3Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n5_k3_counts.json`. The classifier reads the generator on the Pauli strings (`PauliStringGenerator`), where a string of H takes a string to at most one other; the six strings of H here leave blocks of at most 64 rows in place of one matrix of 1024.
 
 Enumeration constraints (identical to F103, since the 294 pairs depend only on the k=3 letter enumeration not on N):
 - Both terms are words of three letters from {I, X, Y, Z}, the all-identity word left out
@@ -37,11 +37,7 @@ Enumeration constraints (identical to F103, since the 294 pairs depend only on t
 
 Result: 294 pairs partitioned across 4 Klein cells × 2 y_par values, classified across 3 dephase letters into a 4 × 3 × 2 × 3 grid (Klein × Dephase × y_par × Trichotomy class). The JSON's `grid` array lists every non-zero cell.
 
-The on-demand re-verification mechanism is two-tiered:
-- `F87Z2CubedEnumerationN5K3Tool` (SLOW_F105_BATCH trait): PLINQ-parallelized enumeration that regenerates the frozen counts JSON; ~11m 34s on a 24-core machine.
-- `F105KBodyTrichotomyVerificationTestsN5K3` (SLOW_F105 trait): the dense-classifier verification path, parallel to `F104KBodyTrichotomyVerificationTests` (SLOW_F104, N=4); ~3h dense.
-
-Skip-by-default in CI; manual re-run via `dotnet test --filter "Category=SLOW_F105"` (dense, ~3h) or `--filter "Category=SLOW_F105_BATCH"` (PLINQ, ~12min).
+Re-verification: `F105KBodyTrichotomyVerificationTestsN5K3` classifies the grid again and compares it with the frozen counts, parallel to `F104KBodyTrichotomyVerificationTests` at N=4; `F87Z2CubedEnumerationN5K3Tool` rewrites the counts JSON (`dotnet test --filter "Category=SLOW_F105_BATCH"`).
 
 ## 3. Observed Patterns
 
@@ -169,16 +165,15 @@ bipartite in the dephasing letter's eigenbasis), which reads the 2^N Hamiltonian
 rather than the 4^N Liouvillian: the diagonal-cell counts hold unchanged through N=8
 for all three dephase letters. Two guards keep that honest. Where both are affordable,
 at N=3 and N=4, the criterion is checked against the spectral classifier pair by pair
-over all three diagonal cells, 228 pairs at each N, with 0 mismatches; and at N=6 four
-representative pairs (one for rule (a), two for rule (b), one for neither) are
-classified spectrally and agree with it.
+over all three diagonal cells, 228 pairs at each N, with 0 mismatches; and at N=6 the
+spectral classifier counts the whole grid and gives the same cells (§6, point 1).
 
 ## 6. Open Questions
 
-1. **N=6 k=3.** Requires the block-spectrum `Classify` path: the dense classifier costs ~13 min per classification at N=6 (F105's own 12.2 s at N=5 scaled by the n³ eigencost of the ×4 dimension), so the full 882-classification batch is ~8 days. The four-pair N=6 cross-check in §5 is a spot check on that path, not the batch. Open architecture work; the diagonal cell alone is read exactly by Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md): hard (42, 8) by y_par at N = 6 (`DiagonalCellComplementConnectionTests`).
+1. **N=6 k=3. Answered.** The 882 classifications at N=6 give the counts of N=4 and N=5 in every cell (`F87Z2CubedLargerGridsTests`). The diagonal cell is read a second way, exactly, by Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md): hard (42, 8) by y_par at N = 6 (`DiagonalCellComplementConnectionTests`).
 
-2. **N=5 k=4.** The full batch over every cell is not run (dense ~42h). Its diagonal cell is read exactly by Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md): hard (292, 128) by y_par under Z dephasing (`DiagonalCellComplementConnectionTests`).
+2. **N=5 and N=6 at k=4. Answered.** Every cell off the diagonal holds F106's N=4 counts. The diagonal cells hold more hard pairs and fewer soft ones: under Z and X dephasing hard (292, 128) and soft (236, 400) at N=5, hard (356, 320) and soft (172, 208) at N=6, with the two y_par entries exchanged under Y (`F87Z2CubedLargerGridsTests`). The hard counts under Z are those Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md) reads exactly (`DiagonalCellComplementConnectionTests`).
 
 3. **Closed-form derivation of the 42:8 split. ANSWERED 2026-05-29.** The diagonal-cell hardness rule in [F103](PROOF_F103_F87_Z2_CUBED_REFINEMENT.md) §6 derives the 42:8 by counting (all-diagonal pure-D templates give 34 hard pairs in the template's y_par; single-diagonal adjacency gives a symmetric 8 hard + 13 soft), with the Y-inversion forced by the templates carrying y_par=1 under Y-dephasing. Its two halves have different reach: rule (a) fires at every N, rule (b) needs the term placed at two windows and so starts at N=4 (F105 §5). F105's N=5 anchor is exactly its verification (0 mismatches). Both atomic sub-rules are since derived: F103 §7 gives the bipartite-chirality mechanism, and the windowed converse closed 2026-06-10 with no residual.
 
-4. **Hardware confirmation of k≥3 F87.** No k≥3 F87 hardware run exists; the Marrakesh entries (palindrome trichotomy, π-protected XIZ/YZZY, Lebensader skeleton/trace, d_zero sector trichotomy, the F83 run) are k=2. A k=3 QPU run targeting the diagonal-cell 42:8 prediction remains the natural next hardware probe. F105's N-invariance prediction adds a bounded licence: any N ≥ 4 carries the same 42:8 by F103 §6's rule, whose adjacency half is a window-position parity argument needing only two windows; the counts are checked spectrally at N=4 and N=5 and through F103 §7's criterion to N=8 (F105 §5). So the probe may take the cheapest chain at or above 4. **N=3 is excluded, and it is the cheapest chain of all**: its diagonal cells read 34:0 hard and 21:21 soft, so a three-qubit run would measure a different prediction under the same name.
+4. **Hardware confirmation of k≥3 F87.** No k≥3 F87 hardware run exists; the Marrakesh entries (palindrome trichotomy, π-protected XIZ/YZZY, Lebensader skeleton/trace, d_zero sector trichotomy, the F83 run) are k=2. A k=3 QPU run targeting the diagonal-cell 42:8 prediction remains the natural next hardware probe. F105's N-invariance prediction adds a bounded licence: any N ≥ 4 carries the same 42:8 by F103 §6's rule, whose adjacency half is a window-position parity argument needing only two windows; the counts are checked spectrally at N=4, 5 and 6 and through F103 §7's criterion to N=8 (F105 §5). So the probe may take the cheapest chain at or above 4. **N=3 is excluded, and it is the cheapest chain of all**: its diagonal cells read 34:0 hard and 21:21 soft, so a three-qubit run would measure a different prediction under the same name.

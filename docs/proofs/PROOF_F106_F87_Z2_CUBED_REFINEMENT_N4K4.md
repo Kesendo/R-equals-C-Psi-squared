@@ -3,7 +3,7 @@
 **Status:** Tier 1 derived (empirical anchor; mixed k-stability outcome at k=4)
 **Date:** 2026-05-24
 **Anchor:** N=4, k=4, 4248 Z₂³-homogeneous + Y-par-homogeneous Pauli pairs
-**Regenerate:** SLOW_F106_BATCH tool, ~4min PLINQ on Tom's 24-core machine (~40min sequential) writing `simulations/results/f87_z2cubed_split_n4_k4_counts.json`
+**Regenerate:** SLOW_F106_BATCH tool, about a second, writing `simulations/results/f87_z2cubed_split_n4_k4_counts.json`
 
 ## Abstract
 
@@ -46,7 +46,7 @@ The k=4 enumeration is genuinely different (4248 vs 294 pairs; 12744 vs 882 clas
 
 ## 2. Method
 
-12744 classifications (4248 pairs × 3 dephase letters {Z, X, Y}) at N=4 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN4K4Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN4K4Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n4_k4_counts.json`. Runtime: 3m 59s PLINQ on 24 cores.
+12744 classifications (4248 pairs × 3 dephase letters {Z, X, Y}) at N=4 via F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)` k≥3 overload. Implementation: `F87Z2CubedEnumerationN4K4Tool` (`compute/RCPsiSquared.Diagnostics.Tests/F87/F87Z2CubedEnumerationN4K4Tool.cs`). Output JSON: `simulations/results/f87_z2cubed_split_n4_k4_counts.json`.
 
 Enumeration constraints (k_body now 4, not 3; pair count is 4248):
 - Both terms are words of four letters from {I, X, Y, Z}, the all-identity word left out (4^4 − 1 = 255 words per term before the pair filter)
@@ -56,7 +56,7 @@ Enumeration constraints (k_body now 4, not 3; pair count is 4248):
 
 Shared enumerator: `Z2HomogeneousKBodyEnumeration.Enumerate(int k)` (replaces 3 previously duplicated k=3-only copies in F104 fixture, F105 fixture, F105 tool). At k=4 the base-4 indexing materializes all 256 k-letter sequences once; filtered Cartesian product produces 4248 unordered pairs.
 
-The on-demand re-verification mechanism lives in `F106KBodyTrichotomyVerificationTestsN4K4` (SLOW_F106 trait). Skip-by-default in CI; manual re-run via `dotnet test --filter "Category=SLOW_F106"` takes ~2-3min PLINQ.
+Re-verification: `F106KBodyTrichotomyVerificationTestsN4K4` classifies the grid again and compares it with the frozen counts.
 
 ## 3. Observed Patterns
 
@@ -139,5 +139,5 @@ Grand totals reconciliation:
 ## 5. Open Questions
 
 - **The (228, 0) / (0, 228) hard diagonal and the (300, 528) / (528, 300) soft split, in closed form. Answered** by [F111](PROOF_F111_HARD_CELL_PURE_D_TEMPLATE.md)'s rule, counted. The half of the diagonal cell whose y_par is the dephase letter's holds 8 pure-D templates and 24 mixed ones, so 8·9/2 + 8·24 = 36 + 192 = 228 pairs contain a pure-D template and are hard, and the 24·25/2 = 300 mixed pairs are soft; the other half holds no pure-D template (a pure-D template's y_par is the letter's own), so all its 32·33/2 = 528 pairs are soft.
-- **N > 4 at k = 4, and k = 5. Answered** for the diagonal cell by Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), which decides each pair exactly on a graph of 2^N bitstrings, no eigensolver (`DiagonalCellComplementConnectionTests`, Z dephasing): hard pairs by y_par (292, 128) at k = 4, N = 5 and (356, 320) at N = 6, 7, 8; (2056, 0) at k = 5, N = 5, (2952, 896) at N = 6, (4488, 2432) at N = 7 and (6536, 4480) at N = 8. The soft and truly counts of the other cells beyond N = 4 are not read there.
+- **N > 4 at k = 4, and k = 5. Answered** for the diagonal cell by Theorem 2 of the [complement connection](PROOF_PALINDROME_COMPLEMENT_CONNECTION.md), which decides each pair exactly on a graph of 2^N bitstrings, no eigensolver (`DiagonalCellComplementConnectionTests`, Z dephasing): hard pairs by y_par (292, 128) at k = 4, N = 5 and (356, 320) at N = 6, 7, 8; (2056, 0) at k = 5, N = 5, (2952, 896) at N = 6, (4488, 2432) at N = 7 and (6536, 4480) at N = 8. The other cells are counted by the classifier at k = 4, N = 5 and N = 6: each holds its N = 4 counts, and the diagonal cells are left with soft (236, 400) and (172, 208) under Z (`F87Z2CubedLargerGridsTests`).
 - Hardware k≥3 F87 confirmation (still open from F103/F105)

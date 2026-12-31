@@ -12,11 +12,11 @@ namespace RCPsiSquared.Core.Symmetry;
 /// (300 truly, 42:8 hard with Y-inversion, 13:13 diagonal soft, 0:21 mother
 /// soft, Pattern B+C off-diagonal) survive bit-exactly at N=5. The counts are
 /// captured by re-running F104's C# classifier on all 294 pairs × 3 dephase letters
-/// at N=5 (~3h batch); see <see cref="F87Z2CubedEnumerationN5K3Tool"/>.</para>
+/// at N=5; see <see cref="F87Z2CubedEnumerationN5K3Tool"/>.</para>
 ///
 /// <para>Regenerate via:
 /// <c>dotnet test "compute\RCPsiSquared.Diagnostics.Tests" --filter "Category=SLOW_F105_BATCH"</c>
-/// (~3h, writes <c>simulations/results/f87_z2cubed_split_n5_k3_counts.json</c>).
+/// (writes <c>simulations/results/f87_z2cubed_split_n5_k3_counts.json</c>).
 /// Proof: <c>docs/proofs/PROOF_F105_F87_Z2_CUBED_REFINEMENT_N5K3.md</c>.</para></summary>
 public sealed class F87Z2CubedRefinementN5K3 : F87Z2CubedRefinementBase
 {
@@ -80,8 +80,8 @@ public sealed class F87Z2CubedRefinementN5K3 : F87Z2CubedRefinementBase
             foreach (var child in base.ExtraChildren)
                 yield return child;
             yield return new InspectableNode("Scope (out-of-scope items)",
-                summary: "F106 covers N=4 k=4 (separate spec). Not run: the full batches at N=6 k=3 and N=5 k=4 " +
-                         "(their diagonal cells are read by DiagonalCellComplementConnectionTests). The closed-form " +
+                summary: "F106 covers N=4 k=4 (separate spec). At N=6 k=3 every cell holds these counts, and at " +
+                         "k=4 the grids at N=5 and N=6 are counted too (F87Z2CubedLargerGridsTests). The closed-form " +
                          "derivation of 42:8 is no longer open: F103 §6 derives it by counting " +
                          "(2026-05-29), with the two halves of the rule reaching differently in N.");
             yield return new InspectableNode("Floor in N (F105 §5)",

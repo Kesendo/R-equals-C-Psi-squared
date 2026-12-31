@@ -8,8 +8,8 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>Guard for the live eigenvector-holonomy witness: the (1,2)-block defective seed's eigenvector
 /// frame, encircling the EP, is the mod-4 memory loop i⁴=1 (M₁ eigenvalues ±i, M₂=−I, M₄=I), recomputed
-/// at inspect time. Fast (N=5, ~1 s) — run by class-name filter, never bare (Diagnostics.Tests carries a
-/// 44 GB SLOW_F104 test). Filter: <c>--filter "FullyQualifiedName~SeedHolonomyWitnessTests"</c>.</summary>
+/// at inspect time. Fast (N=5, ~1 s); run by class-name filter, never bare (Diagnostics.Tests carries
+/// marked tests that take hours). Filter: <c>--filter "FullyQualifiedName~SeedHolonomyWitnessTests"</c>.</summary>
 public class SeedHolonomyWitnessTests
 {
     [Fact]

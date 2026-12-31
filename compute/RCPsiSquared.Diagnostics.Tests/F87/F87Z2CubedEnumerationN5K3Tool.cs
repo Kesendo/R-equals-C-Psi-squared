@@ -12,8 +12,8 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// a 4×3×2×3 count grid to <c>simulations/results/f87_z2cubed_split_n5_k3_counts.json</c>
 /// for human inspection and to feed the F105 Claim's frozen counts.
 ///
-/// <para>Runtime: ~3h batch at N=5 (per-call ~12s, 882 classifications). Tagged
-/// SLOW_F105_BATCH so it skips by default in CI; re-run manually via
+/// <para>Marked because it writes the file, not because it is slow (882
+/// classifications in under a second); re-run via
 /// <c>--filter "Category=SLOW_F105_BATCH"</c>.</para></summary>
 [Trait("Category", "SLOW_F105_BATCH")]
 public class F87Z2CubedEnumerationN5K3Tool
@@ -48,9 +48,7 @@ public class F87Z2CubedEnumerationN5K3Tool
         ChainSystem chain,
         List<(PauliTerm Term1, PauliTerm Term2, (int A, int B) Klein, int YPar)> items)
     {
-        // Parallelize over (pair × dephase letter). PauliPairTrichotomy.Classify is pure
-        // (constructs fresh H/L/M per call); ChainSystem and PauliTerm are immutable records.
-        // 882 independent classifications saturate all available cores via PLINQ.
+        // PauliPairTrichotomy.Classify is pure; ChainSystem and PauliTerm are immutable records.
         var classifications = items
             .SelectMany(item => DephaseLetters.Select(d => (item, dephase: d)))
             .AsParallel()

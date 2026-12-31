@@ -4487,8 +4487,8 @@ regenerate empirical anchor via `simulations/f87_z2cubed_split_n4_k3.py` (~60s).
 
 F104 lifts the F87 trichotomy classifier to k≥3-body Hamiltonians in C#. The overload
 `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …, PauliLetter dephaseLetter)`
-builds the sliding-window k-body chain Hamiltonian (via `PauliKBodyChainExtensions.ChainKBody`)
-from a Pauli-term list and returns its truly / soft / hard class.
+reads the strings of the sliding-window k-body chain Hamiltonian (`PauliKBodyChainExtensions.ChainKBodyStrings`)
+off a Pauli-term list and returns its truly / soft / hard class.
 
 F104 is a **mechanism, not a typed Claim**: it closes F103's out-of-scope "C# k≥3 classifier
 lift" by re-classifying the 294 N=4 k=3 Z₂³-homogeneous pairs in C# and verifying bit-exact
@@ -4497,8 +4497,8 @@ that the F105 (N=5 k=3) and F106 (N=4 k=4) anchors call at larger N / k.
 
 **Verified:** 294 N=4 k=3 pairs, C# vs Python frozen counts, bit-exact match.
 **Source:** `PauliPairTrichotomy.Classify` (k≥3 overload, `compute/RCPsiSquared.Diagnostics/F87/`),
-`PauliKBodyChainExtensions.ChainKBody` (`compute/RCPsiSquared.Core/Pauli/`); re-verification test
-`F104KBodyTrichotomyVerificationTests` (SLOW_F104 trait); crosswalk
+`PauliStringGenerator` (`compute/RCPsiSquared.Core/Lindblad/`); re-verification test
+`F104KBodyTrichotomyVerificationTests`; crosswalk
 [`F_FORMULA_CROSSWALK.md`](../compute/RCPsiSquared.Core/F_FORMULA_CROSSWALK.md).
 
 ---
@@ -4523,8 +4523,10 @@ diagonal-cell records start at N=4, because F103 §6's adjacency rule (b) needs
 the term placed at two windows (k < N). At N=3 they read (34, 0) hard and
 (21, 21) soft. The other three records hold at N=3 as well.
 
-**Method:** 882 classifications via the SLOW_F105_BATCH tool; ~3h dense batch,
-accelerated to ~12 min via PLINQ in the Task 7 run.
+**Method:** 882 classifications via the SLOW_F105_BATCH tool. The classifier reads the
+generator on the Pauli strings, where it falls into blocks of at most 64 rows here
+(`PauliStringGenerator`), so the whole grid takes under a second; N=6 gives the same
+counts in every cell (`F87Z2CubedLargerGridsTests`).
 
 **Source:** [Proof](proofs/PROOF_F105_F87_Z2_CUBED_REFINEMENT_N5K3.md);
 `compute/RCPsiSquared.Core/Symmetry/F87Z2CubedRefinementN5K3.cs`
@@ -4541,8 +4543,8 @@ axis: k-stability. The Klein (0,0) enum balance shifts from 45/21 at k=3 to 780/
 structural worry was that "mother soft is y_par=1-pure" would break.
 
 **Method:** 12744 classifications (4248 pairs × 3 dephase letters) at N=4 via
-F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …)`. SLOW_F106_BATCH
-tool (~2-3min PLINQ on 24 cores; actual run 3m 59s).
+F104's `PauliPairTrichotomy.Classify(ChainSystem, IReadOnlyList<PauliTerm>, …)`, by the
+SLOW_F106_BATCH tool.
 
 **Observed outcome (mixed k-stability at k=4):**
 

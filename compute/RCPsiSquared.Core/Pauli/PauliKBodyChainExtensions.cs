@@ -21,6 +21,18 @@ namespace RCPsiSquared.Core.Pauli;
 /// F104 uses this to feed k≥3 Hamiltonians into <c>PauliPairTrichotomy.Classify</c>.</para></summary>
 public static class PauliKBodyChainExtensions
 {
+    /// <summary>The strings of <see cref="ChainKBody"/>, each template at every window, without a matrix.</summary>
+    public static IEnumerable<(PauliMask String, Complex Coefficient)> ChainKBodyStrings(
+        this IReadOnlyList<PauliTerm> templates, int N)
+    {
+        if (templates.FirstOrDefault(t => t.Letters.Count > N) is { } tooLong)
+            throw new ArgumentException($"k-body template of length {tooLong.Letters.Count} cannot fit on N={N} chain");
+        return from template in templates
+               let mask = PauliMask.FromLetters(template.Letters)
+               from l in Enumerable.Range(0, N - template.Letters.Count + 1)
+               select (new PauliMask(mask.X << l, mask.Z << l), template.Coefficient);
+    }
+
     public static ComplexMatrix ChainKBody(this IReadOnlyList<PauliTerm> templates, int N)
     {
         if (templates is null) throw new ArgumentNullException(nameof(templates));

@@ -9,16 +9,10 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// <summary>F105 verification: re-classify F105's 294 N=5 k=3 Z₂³-homogeneous pairs
 /// in C# (via the <see cref="PauliPairTrichotomy.Classify"/> k≥3 overload at N=5) and
 /// assert per-cell counts match <see cref="F87Z2CubedRefinementN5K3"/>'s frozen records
-/// bit-exactly. On-demand re-verification mechanism for the F105 anchor; parallel to
-/// <see cref="F104KBodyTrichotomyVerificationTests"/> at N=4.
+/// bit-exactly; parallel to <see cref="F104KBodyTrichotomyVerificationTests"/> at N=4.
 ///
-/// <para>Runtime: ~3h dense at N=5 (882 classifications × per-call cost). The Task 7
-/// SLOW_F105_BATCH tool run already supplied the JSON anchor; this verification suite
-/// is skip-by-default in CI. Manual re-run via
-/// <c>dotnet test "compute\RCPsiSquared.Diagnostics.Tests" -c Release --filter "Category=SLOW_F105"</c>.
-/// The full classification grid is computed once via <see cref="F105CountsFixtureN5K3"/>
+/// <para>The full classification grid is computed once via <see cref="F105CountsFixtureN5K3"/>
 /// and shared across all 4 cell-asserting tests (xUnit <c>IClassFixture</c>).</para></summary>
-[Trait("Category", "SLOW_F105")]
 public class F105KBodyTrichotomyVerificationTestsN5K3 : IClassFixture<F105CountsFixtureN5K3>
 {
     private readonly F105CountsFixtureN5K3 _fixture;
@@ -206,9 +200,7 @@ public sealed class F105CountsFixtureN5K3
     /// truth across F104/F105/F106).</summary>
     private static Dictionary<((int A, int B) Klein, char Dephase, int YPar, TrichotomyClass Cls), int> ClassifyAndGroup()
     {
-        // Parallelize over (pair × dephase letter). PauliPairTrichotomy.Classify is pure
-        // (constructs fresh H/L/M per call); ChainSystem and PauliTerm are immutable records.
-        // 882 independent classifications saturate all available cores via PLINQ.
+        // PauliPairTrichotomy.Classify is pure; ChainSystem and PauliTerm are immutable records.
         var chain = MakeChainN5();
         var classifications = Z2HomogeneousKBodyEnumeration.Enumerate(3)
             .SelectMany(item => DephaseLetters.Select(d => (item, dephase: d)))

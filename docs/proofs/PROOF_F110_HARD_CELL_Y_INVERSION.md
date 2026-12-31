@@ -81,7 +81,7 @@ step, because it comes from the templates' Y content rather than from the adjace
 
 ## 4. Empirical verification
 
-Bit-exact verification via the `HardCellYInversionPatternEnumerationTests` SLOW_F110 trait at four anchors (k=3 N=3, k=3 N=4, k=3 N=5, k=4 N=4). The C# test class uses `Z2HomogeneousKBodyEnumeration.Enumerate(k)` + `PauliPairTrichotomy.Classify(chain, terms, dephase)` to re-classify every pair and assert per-cell hard counts match F110's expected split with Y-inversion. 9/9 SLOW_F110 tests pass (k=3 N=4 counts + diagonal-only, k=3 N=5 N-stability, k=3 N=3 below the floor + the three records that hold there, k=4 N=4 counts + diagonal-only, dominant-y_par structural reading at k=3 and k=4).
+Bit-exact verification via the `HardCellYInversionPatternEnumerationTests` at four anchors (k=3 N=3, k=3 N=4, k=3 N=5, k=4 N=4). The C# test class uses `Z2HomogeneousKBodyEnumeration.Enumerate(k)` + `PauliPairTrichotomy.Classify(chain, terms, dephase)` to re-classify every pair and assert per-cell hard counts match F110's expected split with Y-inversion. All nine tests pass (k=3 N=4 counts + diagonal-only, k=3 N=5 N-stability, k=3 N=3 below the floor + the three records that hold there, k=4 N=4 counts + diagonal-only, dominant-y_par structural reading at k=3 and k=4).
 
 ## 5. Significance
 

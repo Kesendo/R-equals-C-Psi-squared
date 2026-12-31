@@ -11,11 +11,9 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// assert per-cell counts match <see cref="F87Z2CubedRefinementN4K3"/>'s frozen records
 /// bit-exactly. Closes F103's explicit out-of-scope item "C# k≥3 classifier lift".
 ///
-/// <para>Runtime: ~30-60s for 882 classifications (294 pairs × 3 dephase letters).
-/// The full classification grid is computed once via <see cref="F104CountsFixture"/>
-/// and shared across all 4 cell-asserting tests (xUnit <c>IClassFixture</c>).
-/// Tagged SLOW_F104 so CI can filter via <c>--filter "Category!=SLOW_F104"</c> when needed.</para></summary>
-[Trait("Category", "SLOW_F104")]
+/// <para>The full classification grid (294 pairs × 3 dephase letters) is computed once via
+/// <see cref="F104CountsFixture"/> and shared across all 4 cell-asserting tests
+/// (xUnit <c>IClassFixture</c>).</para></summary>
 public class F104KBodyTrichotomyVerificationTests : IClassFixture<F104CountsFixture>
 {
     private readonly F104CountsFixture _fixture;

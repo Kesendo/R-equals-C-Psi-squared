@@ -15,7 +15,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// B (228:0 Y-inversion). Aspect A of F110 in turn rests on the colouring of
 /// the three non-diagonal Klein cells (PROOF_F110 §2). The Core/Runtime layer
 /// registers the Claim itself; the Diagnostics-layer F106 anchor and the
-/// Diagnostics-layer SLOW_F111 enumeration test are independent. The proof's
+/// Diagnostics-layer F111 enumeration test are independent. The proof's
 /// parents F110 and F107 are not wired as <c>b.Get&lt;...&gt;()</c> calls; the Claim
 /// names them in its docstring and anchor. Separately, the F106 enumeration tool
 /// lives in <c>RCPsiSquared.Diagnostics.Tests</c>, which <c>RCPsiSquared.Runtime</c>

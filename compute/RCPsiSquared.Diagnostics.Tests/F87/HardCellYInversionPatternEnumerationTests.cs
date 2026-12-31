@@ -6,15 +6,10 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
-/// <summary>F110 SLOW enumeration tests: re-run the F103/F105/F106 anchors and
+/// <summary>F110 enumeration tests: re-run the F103/F105/F106 anchors and
 /// assert F110's Aspect A (hard Klein-homogeneous pairs only in the diagonal cell), Aspect B (Y-inversion),
-/// and Aspect C (purity at full support: 228:0 at k = N = 4, beside the biased 42:8 at k = 3, N = 4) bit-exactly.
-///
-/// <para>Runtime: seconds for k=3 N=3 (the floor, F105 §5), ~10s for k=3 N=4, ~30s
-/// for k=3 N=5, ~3min PLINQ for k=4 N=4.
-/// Skip-by-default in CI; manual re-run via
-/// <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" -c Release --filter "Category=SLOW_F110"</c>.</para></summary>
-[Trait("Category", "SLOW_F110")]
+/// and Aspect C (purity at full support: 228:0 at k = N = 4, beside the biased 42:8 at k = 3, N = 4) bit-exactly;
+/// k=3 N=3 is the floor (F105 §5).</summary>
 public class HardCellYInversionPatternEnumerationTests :
     IClassFixture<HardCellYInversionPatternCountsFixture>
 {
@@ -148,7 +143,6 @@ public class HardCellYInversionPatternEnumerationTests :
     }
 
     [Fact]
-    [Trait("Category", "SLOW_F110")]
     public void DominantYParity_StructuralReading_MatchesEmpiricalDominance_K3N4()
     {
         // Verify HardCellYInversionPattern.DominantYParityForDephase predicts the
@@ -158,7 +152,6 @@ public class HardCellYInversionPatternEnumerationTests :
     }
 
     [Fact]
-    [Trait("Category", "SLOW_F110")]
     public void DominantYParity_StructuralReading_MatchesEmpiricalDominance_K4N4()
     {
         // Verify HardCellYInversionPattern.DominantYParityForDephase predicts the
@@ -273,11 +266,9 @@ public sealed class HardCellYInversionPatternCountsFixture
         ClassifyAndGroup(int N, int k)
     {
         var chain = new ChainSystem(N: N, J: 1.0, GammaZero: 0.05);
-        // Cap PLINQ degree so MKL's all-core EVD inside Classify() has thread headroom (avoids O(P^2) oversubscription).
         var classifications = Z2HomogeneousKBodyEnumeration.Enumerate(k)
             .SelectMany(item => DephaseLetters.Select(d => (item, dephase: d)))
             .AsParallel()
-            .WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount / 4))
             .Select(x =>
             {
                 var templates = new[] { x.item.Term1, x.item.Term2 };

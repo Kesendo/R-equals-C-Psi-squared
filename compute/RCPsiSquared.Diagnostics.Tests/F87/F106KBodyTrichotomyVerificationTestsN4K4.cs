@@ -9,16 +9,11 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// <summary>F106 verification: re-classify the 4248 N=4 k=4 Z₂³-homogeneous pairs in C#
 /// (via the <see cref="PauliPairTrichotomy.Classify"/> k≥3 overload at N=4) and assert
 /// per-cell counts match <see cref="F87Z2CubedRefinementN4K4"/>'s frozen records
-/// bit-exactly. On-demand re-verification mechanism for the F106 anchor; parallel to
-/// <see cref="F105KBodyTrichotomyVerificationTestsN5K3"/> at k=3.
+/// bit-exactly; parallel to <see cref="F105KBodyTrichotomyVerificationTestsN5K3"/> at k=3.
 ///
-/// <para>Runtime: ~2-3min PLINQ on 24 cores at N=4 (12744 classifications). The Task 13
-/// SLOW_F106_BATCH tool run already supplied the JSON anchor; this verification suite
-/// is skip-by-default in CI. Manual re-run via
-/// <c>dotnet test "compute\RCPsiSquared.Diagnostics.Tests" -c Release --filter "Category=SLOW_F106"</c>.
-/// The full classification grid is computed once via <see cref="F106CountsFixtureN4K4"/>
-/// and shared across all 4 cell-asserting tests (xUnit <c>IClassFixture</c>).</para></summary>
-[Trait("Category", "SLOW_F106")]
+/// <para>The full classification grid (12744 classifications) is computed once via
+/// <see cref="F106CountsFixtureN4K4"/> and shared across all 4 cell-asserting tests
+/// (xUnit <c>IClassFixture</c>).</para></summary>
 public class F106KBodyTrichotomyVerificationTestsN4K4 : IClassFixture<F106CountsFixtureN4K4>
 {
     private readonly F106CountsFixtureN4K4 _fixture;

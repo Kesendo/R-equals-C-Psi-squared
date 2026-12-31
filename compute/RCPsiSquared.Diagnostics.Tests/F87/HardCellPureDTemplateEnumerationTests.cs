@@ -6,21 +6,14 @@ using Xunit;
 
 namespace RCPsiSquared.Diagnostics.Tests.F87;
 
-/// <summary>F111 SLOW enumeration tests: classify all 4248 Z₂³-homogeneous k=4 N=4
+/// <summary>F111 enumeration tests: classify all 4248 Z₂³-homogeneous k=4 N=4
 /// pairs via <see cref="PauliPairTrichotomy.Classify"/> × 3 dephase letters
-/// (12744 classifications, ~2-3 min PLINQ on 24 cores) and assert the Pure-D
+/// (12744 classifications) and assert the Pure-D
 /// Template Rule's hard/non-hard prediction matches the F87 classifier bit-exactly,
 /// plus the F110 Aspect B Y-inversion corollary holds on every hard pair.
 ///
-/// <para>Runtime: ~2-3 min for the shared per-pair classification (one-shot via
-/// <see cref="F111PerPairClassificationFixture"/>; reused across all 9 tests in
-/// this class via xUnit <see cref="IClassFixture{TFixture}"/>). Subsequent test
-/// methods are O(1) lookups into the precomputed per-cell pair lists.</para>
-///
-/// <para>Skip-by-default in CI via <c>[Trait("Category", "SLOW_F111")]</c>; manual
-/// re-run via:
-/// <c>dotnet test "compute/RCPsiSquared.Diagnostics.Tests" -c Release --filter "Category=SLOW_F111"</c>.</para></summary>
-[Trait("Category", "SLOW_F111")]
+/// <para>The pairs are classified once, in <see cref="F111PerPairClassificationFixture"/>, and
+/// reused across all 9 tests in this class via xUnit <see cref="IClassFixture{TFixture}"/>.</para></summary>
 public sealed class HardCellPureDTemplateEnumerationTests
     : IClassFixture<F111PerPairClassificationFixture>
 {
@@ -106,7 +99,7 @@ public sealed class HardCellPureDTemplateEnumerationTests
 }
 
 /// <summary>F111-dedicated shared fixture: classify all 4248 Z₂³-homogeneous
-/// k=4 N=4 pairs × 3 dephase letters once (~2-3 min PLINQ), and expose per-cell
+/// k=4 N=4 pairs × 3 dephase letters once, and expose per-cell
 /// per-class pair lists for the F111 enumeration tests. Stores actual
 /// <see cref="PauliTerm"/> tuples (not counts) so the Pure-D Template Rule can be
 /// checked per pair against the classifier's output.
@@ -116,8 +109,7 @@ public sealed class HardCellPureDTemplateEnumerationTests
 /// aggregated counts (4-tuple → int) and re-deriving pair tuples from them is
 /// impossible. Extending them would change their type signatures and risk breaking
 /// existing tests. Adding a parallel fixture is the minimal, side-effect-free
-/// change. The PLINQ classification cost is the same (~2-3 min once); we just
-/// keep the pair tuples in addition to grouping them by class.</para></summary>
+/// change: it keeps the pair tuples in addition to grouping them by class.</para></summary>
 public sealed class F111PerPairClassificationFixture
 {
     private static readonly PauliLetter[] DephaseLetters =
@@ -167,14 +159,10 @@ public sealed class F111PerPairClassificationFixture
     {
         var chain = new ChainSystem(N: 4, J: 1.0, GammaZero: 0.05);
 
-        // Parallelize over (pair × dephase letter). PauliPairTrichotomy.Classify is
-        // pure; ChainSystem and PauliTerm are immutable records. Cap PLINQ degree
-        // so MKL's all-core EVD inside Classify() has thread headroom (mirrors the
-        // F110 fixture's WithDegreeOfParallelism call; avoids O(P²) oversubscription).
+        // PauliPairTrichotomy.Classify is pure; ChainSystem and PauliTerm are immutable records.
         var classifications = Z2HomogeneousKBodyEnumeration.Enumerate(4)
             .SelectMany(item => DephaseLetters.Select(d => (item, dephase: d)))
             .AsParallel()
-            .WithDegreeOfParallelism(Math.Max(1, Environment.ProcessorCount / 4))
             .Select(x =>
             {
                 var templates = new[] { x.item.Term1, x.item.Term2 };

@@ -17,8 +17,7 @@ namespace RCPsiSquared.Core.Symmetry;
 ///
 /// <para>Regenerate via:
 /// <c>dotnet test "compute\RCPsiSquared.Diagnostics.Tests" --filter "Category=SLOW_F106_BATCH"</c>
-/// (~2-3min PLINQ on 24 cores, ~40min sequential; writes
-/// <c>simulations/results/f87_z2cubed_split_n4_k4_counts.json</c>).
+/// (writes <c>simulations/results/f87_z2cubed_split_n4_k4_counts.json</c>).
 /// Proof: <c>docs/proofs/PROOF_F106_F87_Z2_CUBED_REFINEMENT_N4K4.md</c>.</para></summary>
 public sealed class F87Z2CubedRefinementN4K4 : F87Z2CubedRefinementBase
 {
@@ -90,8 +89,8 @@ public sealed class F87Z2CubedRefinementN4K4 : F87Z2CubedRefinementBase
             yield return new InspectableNode("Scope (out-of-scope items)",
                 summary: "The diagonal cell beyond N = 4 is read exactly by Theorem 2 of the complement connection " +
                          "(DiagonalCellComplementConnectionTests): hard (292, 128) by y_par at k = 4, N = 5, " +
-                         "(356, 320) at N = 6, 7, 8. The full batches of every cell at N = 5, k = 4 and N = 6, " +
-                         "k = 3 are not run. The off-diagonal B/C " +
+                         "(356, 320) at N = 6, 7, 8. At N = 5 and 6 every other cell holds its N = 4 counts " +
+                         "(F87Z2CubedLargerGridsTests). The off-diagonal B/C " +
                          "partition is derived at every k (PROOF_F103 section 8).");
         }
     }

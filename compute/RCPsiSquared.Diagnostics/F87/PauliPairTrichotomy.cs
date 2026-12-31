@@ -1,5 +1,4 @@
 using System.Numerics;
-using MathNet.Numerics.LinearAlgebra;
 using RCPsiSquared.Core.ChainSystems;
 using RCPsiSquared.Core.Lindblad;
 using RCPsiSquared.Core.Pauli;
@@ -44,26 +43,15 @@ public static class PauliPairTrichotomy
     {
         if (terms.Count == 0) return TrichotomyClass.Truly;
 
-        var H = PauliHamiltonian.Bilinear(chain.N, chain.Bonds, terms.ToBilinearSpec(chain.J)).ToMatrix();
-        var gammaList = Enumerable.Repeat(chain.GammaZero, chain.N).ToArray();
-        var L = PauliDephasingDissipator.Build(H, gammaList, dephaseLetter);
-        double sigma = chain.SigmaGamma;
-
-        var M = PalindromeResidual.Build(L, chain.N, sigma, dephaseLetter);
-        double opNorm = M.FrobeniusNorm();
-        if (opNorm < opTolerance) return TrichotomyClass.Truly;
-
-        var evd = L.Evd();
-        var evals = evd.EigenValues.ToArray();
-        if (SpectrumPairs(evals, sigma, spectrumTolerance))
-            return TrichotomyClass.Soft;
-        return TrichotomyClass.Hard;
+        var H = PauliHamiltonian.Bilinear(chain.N, chain.Bonds, terms.ToBilinearSpec(chain.J));
+        return Classify(chain, H.Terms.Select(t => (PauliMask.FromLetters(t.Letters), t.Coefficient)),
+            opTolerance, spectrumTolerance, dephaseLetter);
     }
 
     /// <summary>k-body template overload: accepts a list
     /// of <see cref="PauliTerm"/> templates (each with Letters of length k ≤ N and a
     /// coefficient) and classifies the resulting chain Hamiltonian using the
-    /// sliding-window k-body builder (<see cref="PauliKBodyChainExtensions.ChainKBody"/>).
+    /// sliding-window k-body strings (<see cref="PauliKBodyChainExtensions.ChainKBodyStrings"/>).
     /// Parallels Python framework's <c>classify_pauli_pair</c> k-body dispatch path.
     ///
     /// <para>Templates of different lengths may stand in one call; each slides over every
@@ -71,9 +59,8 @@ public static class PauliPairTrichotomy
     /// <see cref="ChainSystem.J"/> is not read, so with k=2 templates of coefficient 1 it is the
     /// <see cref="PauliPairBondTerm"/> overload on the chain at J = 1.</para>
     ///
-    /// <para>Pipeline identical to the k=2 overload: build H via ChainKBody,
-    /// build L via dephasing dissipator, build M via palindrome residual, then
-    /// truly-test (‖M‖_F &lt; opTolerance) followed by soft/hard test
+    /// <para>Both overloads read L on the Pauli strings (<see cref="PauliStringGenerator"/>), block by block:
+    /// the truly-test on the palindrome residual (‖M‖_F &lt; opTolerance), then the soft/hard test
     /// (greedy multiset eigenvalue pairing; see <see cref="SpectrumPairs"/> for how this
     /// differs from the Python twin's exact bottleneck, and why the verdict is safe).</para>
     ///
@@ -85,20 +72,17 @@ public static class PauliPairTrichotomy
     {
         if (termTemplates.Count == 0) return TrichotomyClass.Truly;
 
-        var H = termTemplates.ChainKBody(chain.N);
+        return Classify(chain, termTemplates.ChainKBodyStrings(chain.N), opTolerance, spectrumTolerance, dephaseLetter);
+    }
+
+    private static TrichotomyClass Classify(ChainSystem chain, IEnumerable<(PauliMask, Complex)> hamiltonian,
+        double opTolerance, double spectrumTolerance, PauliLetter dephaseLetter)
+    {
         var gammaList = Enumerable.Repeat(chain.GammaZero, chain.N).ToArray();
-        var L = PauliDephasingDissipator.Build(H, gammaList, dephaseLetter);
-        double sigma = chain.SigmaGamma;
-
-        var M = PalindromeResidual.Build(L, chain.N, sigma, dephaseLetter);
-        double opNorm = M.FrobeniusNorm();
-        if (opNorm < opTolerance) return TrichotomyClass.Truly;
-
-        var evd = L.Evd();
-        var evals = evd.EigenValues.ToArray();
-        if (SpectrumPairs(evals, sigma, spectrumTolerance))
-            return TrichotomyClass.Soft;
-        return TrichotomyClass.Hard;
+        var L = new PauliStringGenerator(chain.N, hamiltonian, gammaList, dephaseLetter);
+        if (L.PalindromeResidualNorm(chain.SigmaGamma) < opTolerance) return TrichotomyClass.Truly;
+        return SpectrumPairs(L.Eigenvalues(), chain.SigmaGamma, spectrumTolerance)
+            ? TrichotomyClass.Soft : TrichotomyClass.Hard;
     }
 
     /// <summary>Greedy pairing: for each unused λ, find the closest unused λ' to the target
@@ -119,7 +103,6 @@ public static class PauliPairTrichotomy
     private static bool SpectrumPairs(Complex[] evals, double sigma, double tolerance)
     {
         var used = new bool[evals.Length];
-        double maxErr = 0;
         for (int i = 0; i < evals.Length; i++)
         {
             if (used[i]) continue;
@@ -128,15 +111,14 @@ public static class PauliPairTrichotomy
             double bestDist = double.PositiveInfinity;
             for (int j = 0; j < evals.Length; j++)
             {
-                if (used[j]) continue;
+                if (used[j] || Math.Abs(evals[j].Real - target.Real) >= bestDist) continue;
                 double dist = (evals[j] - target).Magnitude;
                 if (dist < bestDist) { bestDist = dist; bestJ = j; }
             }
-            if (bestJ < 0) return false;
+            if (bestJ < 0 || bestDist >= tolerance) return false;
             used[i] = true;
-            if (bestJ != i) used[bestJ] = true;
-            if (bestDist > maxErr) maxErr = bestDist;
+            used[bestJ] = true;
         }
-        return maxErr < tolerance;
+        return true;
     }
 }

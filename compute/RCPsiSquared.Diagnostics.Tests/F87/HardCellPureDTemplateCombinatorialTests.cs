@@ -11,11 +11,8 @@ namespace RCPsiSquared.Diagnostics.Tests.F87;
 /// F87 classification work. These tests are pure enumeration over 4^4 = 256
 /// length-4 Pauli strings; the per-test cost is microseconds.
 ///
-/// <para>Sister to the SLOW <see cref="HardCellPureDTemplateEnumerationTests"/>,
-/// which couples these combinatorial buckets to the F87 trichotomy classifier.
-/// Split out to keep the fast bookkeeping independent of the ~2-3 min PLINQ
-/// fixture so default CI sees the combinatorial sanity checks even when
-/// SLOW_F111 is filtered out.</para></summary>
+/// <para>Sister to <see cref="HardCellPureDTemplateEnumerationTests"/>,
+/// which couples these combinatorial buckets to the F87 trichotomy classifier.</para></summary>
 public sealed class HardCellPureDTemplateCombinatorialTests
 {
     [Theory]
