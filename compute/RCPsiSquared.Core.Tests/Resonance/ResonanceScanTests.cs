@@ -1,3 +1,4 @@
+using System.Numerics;
 using RCPsiSquared.Core.CoherenceBlocks;
 using RCPsiSquared.Core.Resonance;
 
@@ -70,5 +71,54 @@ public class ResonanceScanTests
             Assert.True(Math.Abs(a.HwhmLeftOverQPeak!.Value - b.HwhmLeftOverQPeak!.Value) <= 1e-10,
                 $"{cls} ratio {a.HwhmLeftOverQPeak:R} vs {b.HwhmLeftOverQPeak:R}");
         }
+    }
+
+    /// <summary>The scan against a route that never diagonalises: ρ and ∂ρ/∂J_b are carried to the reported t* together,
+    /// by the Taylor series of d/dt (ρ, δ) = (L·ρ, L·δ + M_b·ρ), and K_b = 2·|Re⟨ρ|S|δ⟩| is read there. The scan forms
+    /// its divided differences over eigenvalue gaps, so this is the check that sees an error in them. The two agree to
+    /// about 1e-13 of the bond's largest K. The grid holds Q = 3.475, where two eigenvalues of the N = 4 block nearly
+    /// meet: quotients (e_c − e_r)/(λ_c − λ_r) formed there by subtraction are off by 6e-12 and fail.</summary>
+    [Theory]
+    [InlineData(3, 1, 0.05)]
+    [InlineData(4, 1, 0.05)]
+    [InlineData(5, 1, 0.05)]
+    [InlineData(6, 1, 0.3)]
+    [InlineData(5, 2, 0.05)]
+    public void KByBond_MatchesTheTaylorSeriesOfTheStateAndItsDerivative(int N, int n, double gammaZero)
+    {
+        var block = new CoherenceBlock(N, n, gammaZero);
+        var scan = new ResonanceScan(block);
+        var curve = scan.ComputeKCurve([.. ResonanceScan.LinearQGrid(0.2, 6.0, 30), 3.475]);
+
+        double worst = 0.0;
+        for (int b = 0; b < curve.NumBonds; b++)
+        {
+            double top = Enumerable.Range(0, curve.QGrid.Count).Max(q => curve.KByBond[b, q]);
+            for (int q = 0; q < curve.QGrid.Count; q++)
+                worst = Math.Max(worst, Math.Abs(
+                    curve.KByBond[b, q] - KByTaylor(scan, b, curve.QGrid[q], curve.TAtPeakByBond[b, q])) / top);
+        }
+        Assert.True(worst < 1e-12, $"N={N} n={n} γ₀={gammaZero}: largest deviation {worst:E2} of the bond's largest K");
+    }
+
+    private static double KByTaylor(ResonanceScan scan, int bond, double q, double t)
+    {
+        var dec = scan.Block.Decomposition;
+        var L = dec.D + (Complex)(q * scan.Block.GammaZero) * dec.MhTotal;
+        int steps = (int)Math.Ceiling(2.0 * t * L.InfinityNorm());
+        double h = t / steps;
+        var rho = scan.Probe.Clone();
+        var delta = rho * Complex.Zero;
+        for (int s = 0; s < steps; s++)
+        {
+            var (a, d) = (rho, delta);
+            for (int k = 1; k <= 16; k++)   // ‖L‖·h ≤ ½, so the sixteenth term is below 1e-18 of the state
+            {
+                (a, d) = (L * a * (h / k), (L * d + dec.MhPerBond[bond] * a) * (h / k));
+                rho += a;
+                delta += d;
+            }
+        }
+        return 2.0 * Math.Abs(rho.ConjugateDotProduct(scan.SKernel * delta).Real);
     }
 }

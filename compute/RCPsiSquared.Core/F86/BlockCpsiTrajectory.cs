@@ -44,7 +44,7 @@ namespace RCPsiSquared.Core.F86;
 /// M = M_block is built once via <c>BlockLDecomposition.AssembleAt</c>. The
 /// initial Liouville-space vector ρ_0 ∈ ℂ^M has every entry equal to 1/(2·√M).
 /// Time evolution uses eigendecomposition of L_block (computed once); each time step
-/// is a matrix-vector product.</para>
+/// is a matrix-vector product. A grid that holds t = 0 alone reads ρ_0 and builds no L_block.</para>
 ///
 /// <para><b>Tier:</b> Tier1Derived for the algebraic identity CΨ_block(0) = 1/4 at any
 /// (N, c, n). Tier2Verified for the trajectory, a numerical evolution.
@@ -145,18 +145,14 @@ public sealed class BlockCpsiTrajectory : Claim
         if (timeGrid.Count == 0)
             throw new ArgumentException("timeGrid must be non-empty", nameof(timeGrid));
 
+        if (bondCouplings.Count != block.NumBonds)
+            throw new ArgumentException($"expected {block.NumBonds} bond couplings, got {bondCouplings.Count}.", nameof(bondCouplings));
+
         int M = block.Basis.MTotal;
         double sqrtM = Math.Sqrt(M);
 
-        // L_block from per-bond couplings (handles uniform and non-uniform alike).
-        var L = block.Decomposition.AssembleAt(bondCouplings);
-
-        // Eigendecomposition for repeated time-stepping: exp(L·t)·v = R·diag(exp(λ_i·t))·R⁻¹·v.
-        var evd = L.Evd();
-        var R = evd.EigenVectors;
-        var Rinv = R.Inverse();
-        var lambda = evd.EigenValues;
-        var c0 = Rinv * rho0;
+        // At t = 0 the state is ρ0 itself, so a grid that never leaves t = 0 needs no generator.
+        var stateAt = timeGrid.All(t => t == 0.0) ? _ => rho0 : Evolution(block, bondCouplings, rho0);
 
         // Ψ_block normalisation: ℓ₁_max = √M/2 calibrated to the canonical Dicke
         // symmetric superposition (saturates Cauchy-Schwarz at ℓ₁ = M·1/(2√M) = √M/2).
@@ -167,11 +163,9 @@ public sealed class BlockCpsiTrajectory : Claim
         var psiTraj = new List<double>(timeGrid.Count);
         var cPsiTraj = new List<double>(timeGrid.Count);
 
-        var expDiag = ComplexVector.Build.Dense(M);
         foreach (double t in timeGrid)
         {
-            for (int i = 0; i < M; i++) expDiag[i] = Complex.Exp(lambda[i] * t) * c0[i];
-            var rhoT = R * expDiag;
+            var rhoT = stateAt(t);
 
             double C = 0.0;
             double ell1 = 0.0;
@@ -189,6 +183,17 @@ public sealed class BlockCpsiTrajectory : Claim
 
         return new BlockCpsiTrajectory(block, q, timeGrid.ToArray(),
             cTraj, psiTraj, cPsiTraj);
+    }
+
+    /// <summary>ρ(t) = exp(L·t)·ρ0 = R·diag(e^(λ_i·t))·R⁻¹·ρ0, with L_block assembled from the per-bond couplings, equal
+    /// or not, and decomposed once.</summary>
+    private static Func<double, ComplexVector> Evolution(
+        CoherenceBlock block, IReadOnlyList<double> bondCouplings, ComplexVector rho0)
+    {
+        var evd = block.Decomposition.AssembleAt(bondCouplings).Evd();
+        var (R, lambda) = (evd.EigenVectors, evd.EigenValues);
+        var c0 = R.Inverse() * rho0;
+        return t => R * ComplexVector.Build.Dense(c0.Count, i => Complex.Exp(lambda[i] * t) * c0[i]);
     }
 
     /// <summary>First time at which CΨ_block falls strictly below the given threshold.

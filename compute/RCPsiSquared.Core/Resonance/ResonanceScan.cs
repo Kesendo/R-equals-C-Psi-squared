@@ -16,9 +16,9 @@ namespace RCPsiSquared.Core.Resonance;
 /// refines it in continuous t, so the curve is the envelope max_t, not a grid reading.
 ///
 /// Performance: Q-grid parallelised via Parallel.For; the heavy O(dim³) operations
-/// (L assembly, eigendecomposition, inverse, X_b = R⁻¹ · M_H_b · R) go through MathNet
+/// (L assembly, eigendecomposition, inverse, X_b = R⁻¹ · M_H_b · R, R†·S·R) go through MathNet
 /// matrix ops which dispatch to native MKL once <see cref="MathNetSetup"/> is initialised.
-/// Per-thread scratch is reused via <see cref="ThreadLocal{T}"/>.
+/// They run once per Q; what is read at each t is in <see cref="DuhamelReading"/>, one per thread.
 /// </summary>
 public sealed class ResonanceScan
 {
@@ -90,7 +90,7 @@ public sealed class ResonanceScan
         var tAtPeak = new double[numBonds, qArr.Length];
         var atWindowEdge = new bool[numBonds, qArr.Length];
 
-        using var workPool = new ThreadLocal<ScanWorkspace>(() => new ScanWorkspace(ctx.Dim, numBonds), trackAllValues: false);
+        using var workPool = new ThreadLocal<DuhamelReading>(() => new DuhamelReading(ctx.Dim), trackAllValues: false);
         var options = new ParallelOptions { MaxDegreeOfParallelism = maxDegreeOfParallelism };
         Parallel.For(0, qArr.Length, options, iQ =>
         {
@@ -100,10 +100,9 @@ public sealed class ResonanceScan
         return new KCurve(Block, qArr, tArr, kByBond, tAtPeak, atWindowEdge);
     }
 
-    private static void ScanAtQ(in ScanContext ctx, double q, int iQ, ScanWorkspace work,
+    private static void ScanAtQ(in ScanContext ctx, double q, int iQ, DuhamelReading work,
         double[,] kByBond, double[,] tAtPeak, bool[,] atWindowEdge)
     {
-        int dim = ctx.Dim;
         int numBonds = ctx.Decomp.NumBonds;
         double j = q * ctx.GammaZero;
 
@@ -113,97 +112,19 @@ public sealed class ResonanceScan
         var R = evd.EigenVectors;
         var Rinv = R.Inverse();
 
-        // c0 = R⁻¹ · probe (MKL matvec)
-        var c0 = Rinv * ctx.Probe;
+        // Everything that carries no t is loaded once; the reading then costs two table passes per t.
+        var G = R.ConjugateTranspose() * ctx.SKernel * R;
+        work.LoadPoint(evd.EigenValues.ToArray(), (Rinv * ctx.Probe).ToArray(), G.AsColumnMajorArray() ?? G.ToColumnMajorArray(),
+            ctx.TGrid);
 
-        // Per-bond X_b = R⁻¹ · M_H_per_bond[b] · R (MKL gemm) — the O(dim³) work that previously
-        // bypassed MKL. Extract to Complex[,] for the element-wise inner product below.
-        var xBArr = work.XbArrays;
         for (int b = 0; b < numBonds; b++)
         {
             var xB = Rinv * ctx.Decomp.MhPerBond[b] * R;
-            xBArr[b] = xB.ToArray();
-        }
+            work.LoadBond(xB.AsColumnMajorArray() ?? xB.ToColumnMajorArray());
 
-        var rArr = R.ToArray();
-        var c0Arr = c0.ToArray();
-        var evals = evd.EigenValues.ToArray();
-        var iMat = work.IMat;
-        var expLam = work.ExpLam;
-        var rhoT = work.RhoT;
-        var fbC0 = work.FbC0;
-        var sKernel = ctx.SKernel;   // an `in` parameter cannot be captured by the local functions
-        var tGrid = ctx.TGrid;
-
-        // Fills expLam, iMat and rhoT for one t; KAbsAtBond then reads |K_b(Q, t)| off them.
-        void Prepare(double t)
-        {
-            for (int i = 0; i < dim; i++) expLam[i] = Complex.Exp(evals[i] * t);
-
-            // I_mat[r, c] = (e_c - e_r) / (λ_c - λ_r) or t·e_r at degeneracy
-            for (int r = 0; r < dim; r++)
-            {
-                for (int c = 0; c < dim; c++)
-                {
-                    Complex diff = evals[c] - evals[r];
-                    iMat[r, c] = diff.Magnitude > 1e-10
-                        ? (expLam[c] - expLam[r]) / diff
-                        : t * expLam[r];
-                }
-            }
-
-            // ρ(t) = R · (expLam ⊙ c0)
-            for (int i = 0; i < dim; i++)
-            {
-                Complex s = Complex.Zero;
-                for (int kk = 0; kk < dim; kk++) s += rArr[i, kk] * (expLam[kk] * c0Arr[kk]);
-                rhoT[i] = s;
-            }
-        }
-
-        double KAbsAtBond(int b)
-        {
-            // fbC0[r] = sum_c X_b[r, c] · iMat[r, c] · c0[c]   (no `weighted` matrix; fold c0 into the inner sum)
-            var xB = xBArr[b];
-            for (int r = 0; r < dim; r++)
-            {
-                Complex s = Complex.Zero;
-                for (int c = 0; c < dim; c++) s += xB[r, c] * iMat[r, c] * c0Arr[c];
-                fbC0[r] = s;
-            }
-            // drho = R · fbC0  (MKL matvec via Vector<Complex>)
-            var fbC0Vec = ComplexVector.Build.Dense(fbC0);
-            var drho = R * fbC0Vec;
-            // sDrho = SKernel · drho (MKL matvec)
-            var sDrho = sKernel * drho;
-            // K = 2 · Re(⟨rhoT | sDrho⟩)
-            Complex inner = Complex.Zero;
-            for (int i = 0; i < dim; i++) inner += Complex.Conjugate(rhoT[i]) * sDrho[i];
-            return Math.Abs(2.0 * inner.Real);
-        }
-
-        // Seed: the grid maximum per bond.
-        var winIdx = new int[numBonds];
-        var winK = new double[numBonds];
-        for (int iT = 0; iT < tGrid.Length; iT++)
-        {
-            Prepare(tGrid[iT]);
-            for (int b = 0; b < numBonds; b++)
-            {
-                double kAbs = KAbsAtBond(b);
-                if (kAbs > winK[b]) { winK[b] = kAbs; winIdx[b] = iT; }
-            }
-        }
-
-        // Envelope: refine each bond's maximum in continuous t around its seed.
-        for (int b = 0; b < numBonds; b++)
-        {
-            int bond = b;
-            var (kMax, tStar, atEdge) = EnvelopeRefinement.Refine(tGrid, winIdx[b], winK[b],
-                t => { Prepare(t); return KAbsAtBond(bond); });
-            kByBond[b, iQ] = kMax;
-            tAtPeak[b, iQ] = tStar;
-            atWindowEdge[b, iQ] = atEdge;
+            // Seed: the grid maximum. Envelope: refined in continuous t around it.
+            var (iWin, kWin) = work.GridMaximum();
+            (kByBond[b, iQ], tAtPeak[b, iQ], atWindowEdge[b, iQ]) = EnvelopeRefinement.Refine(ctx.TGrid, iWin, kWin, work.KAbs);
         }
     }
 
@@ -226,24 +147,6 @@ public sealed class ResonanceScan
             TGrid = tGrid;
             GammaZero = block.GammaZero;
             Dim = block.Basis.MTotal;
-        }
-    }
-
-    private sealed class ScanWorkspace
-    {
-        public readonly Complex[,] IMat;
-        public readonly Complex[] ExpLam;
-        public readonly Complex[] RhoT;
-        public readonly Complex[] FbC0;
-        public readonly Complex[][,] XbArrays;
-
-        public ScanWorkspace(int dim, int numBonds)
-        {
-            IMat = new Complex[dim, dim];
-            ExpLam = new Complex[dim];
-            RhoT = new Complex[dim];
-            FbC0 = new Complex[dim];
-            XbArrays = new Complex[numBonds][,];
         }
     }
 }

@@ -493,7 +493,7 @@ public class BlockCpsiTrajectoryTests
     [InlineData(6, 2)]   // c=3, M=300
     [InlineData(7, 2)]   // c=3, M=735
     [InlineData(7, 3)]   // c=4 (mid-chain), M=1225
-    [InlineData(8, 3)]   // c=4, M=3136 — heavy but tractable
+    [InlineData(8, 3)]   // c=4, M=3920
     public void InitialCPsiBlock_EqualsOneQuarter_ChromaticityUniversal(int N, int n)
     {
         var block = new CoherenceBlock(N, n, gammaZero: 0.05);
