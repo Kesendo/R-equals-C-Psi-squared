@@ -176,13 +176,15 @@ def main():
         assert abs(off[0] / off[1] - 4) < 0.05
 
     print("\nAll bonds changed together (the hopping times a factor): Σ_b c_1(b)")
-    for N in range(2, 8):
+    for N in range(2, 13):
         n, f = slope(N, hopping(N))
         bonds = [slope(N, bond(N, b)) for b in range(N - 1)]
         c1 = [x.sum() + y.sum() for x, y in bonds]
         level, beat = levelling_and_beats(N)
         size = np.abs(populations(N, times=np.linspace(0, TIMES[-1], 4001))[1]).max()
-        print(f"{N:>2} populations {n.sum():>7.4f} (levelling {level:>7.4f}, beats {beat:>7.4f}, largest beat {size:.4f})"
+        first = int(np.argmax(np.abs(c1)))
+        print(f"{N:>2} strongest bond {first} ({c1[first]:+.3f}, the end bond {c1[0]:+.3f})  "
+              f"populations {n.sum():>7.4f} (levelling {level:>7.4f}, beats {beat:>7.4f}, largest beat {size:.4f})"
               f"  coherence {f.sum():>8.1e}   c_1(b):", np.round(c1, 4) + 0.0,
               "  coherence part by bond:", np.round([y.sum() for _, y in bonds], 4) + 0.0)
         assert abs(f).max() < 1e-10 and abs(sum(c1) - n.sum()) < 1e-9

@@ -238,6 +238,28 @@ N=6) have c_1 > 0 again. At N=6 only the exact centre bond (2,3) is
 negative; the two adjacent interior bonds (1,2) and (3,4) are positive
 (+0.66) but smaller than the endpoints (+1.02).
 
+From N=4 on, the end bond has the largest |c_1| only at N=4 and 5. As
+slopes at J = 1, γ₀ = 0.05 in the same fit window
+(`simulations/eq021_c1_parts.py`):
+
+| N | strongest bond | its c_1 | end bond |
+|---|----------------|---------|----------|
+| 4 | end | +0.905 | +0.905 |
+| 5 | end | +0.929 | +0.929 |
+| 6 | centre | −1.244 | +1.023 |
+| 7 | second | +1.364 | +0.974 |
+| 8 | centre | −2.082 | +0.940 |
+| 9 | second | +1.986 | +0.708 |
+| 10 | centre | −3.903 | +0.765 |
+| 11 | the two middle ones | −4.564 | +0.925 |
+| 12 | centre | −7.187 | +1.004 |
+
+The amplitude of ψ_1 at the end does not set the answer of the end bond:
+its share of the ψ_1 bond density falls from 28% at N=4 to 2% at N=12,
+and its c_1 stays between 0.7 and 1.03. The light has a say as well: at
+γ₀ = 0.01 the centre bond leads already at N=4 (−0.720, the end bond
++0.703). What sets the profile is open.
+
 Σ_b c_1(b) is NOT monotonic in N: it rises from N=4 to N=6 but dips at
 N=5 (1.485 → 1.421 → 2.115). As at N=3, this sum is the answer to a
 common change of all bonds and comes from the populations alone; the
@@ -292,9 +314,9 @@ No simple relation to V(N) emerges at bond-summed level.
 - There is no term-by-term identity between c_1 and 0.5·V(N) visible in
   the mode decomposition. The energies of the modes are 2cos(πk/(N+1)),
   not V(N) = 1 + cos(π/N), and a purity sees only their differences.
-- c_1 at non-endpoint bonds is NOT close to 0.5·V(N); it changes sign in
-  the chain interior. The near-match at endpoints is therefore specific
-  to the boundary geometry, not a global property of the Liouvillian.
+- c_1 at non-endpoint bonds is NOT close to 0.5·V(N) at N=4 to 8, where
+  the end bond's is; it changes sign in the chain interior. The
+  near-match is not a global property of the Liouvillian.
 - c_1(ψ_2+vac, endpoint) is not close to 0.5·V(N) at N=5, 6 (ratios 0.31,
   0.23). The relation fails under change of initial single-excitation
   mode.
