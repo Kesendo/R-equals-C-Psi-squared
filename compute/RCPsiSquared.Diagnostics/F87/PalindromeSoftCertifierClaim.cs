@@ -89,13 +89,21 @@ public sealed class PalindromeSoftCertifierClaim : Claim
     /// <summary>Chain providing N for the spectral checks.</summary>
     public ChainSystem Chain { get; }
 
-    /// <summary>Soundness battery: each case certified-and-not-hard (the one-sided soundness property).</summary>
-    public IReadOnlyList<SoundnessCase> SoundnessBattery { get; }
+    // Lazy: the two checks run eleven eigendecompositions (1024 rows each at the registry's N = 5), and
+    // KnowledgeRegistryFactory.BuildDefault builds every claim, so without this each `knowledge` and `inspect`
+    // command, and each test that builds the registry, pays for them up front.
+    private readonly Lazy<IReadOnlyList<SoundnessCase>> _soundnessBattery;
+    private readonly Lazy<IReadOnlyList<CeilingWitness>> _ceiling;
+
+    /// <summary>Soundness battery: each case certified-and-not-hard (the one-sided soundness property).
+    /// Computed when first read.</summary>
+    public IReadOnlyList<SoundnessCase> SoundnessBattery => _soundnessBattery.Value;
 
     /// <summary>The recomputed §7.12 ceiling: which of its last two named cases, the Z-middle pair, is soft and
     /// yet NotCertified. EMPTY since F116 (the golden window-summed router certifies both, the 2 to 0 step). The
-    /// claim asserts Count == 0; a non-empty list would be a regression of a certification strategy.</summary>
-    public IReadOnlyList<CeilingWitness> Ceiling { get; }
+    /// claim asserts Count == 0; a non-empty list would be a regression of a certification strategy. Computed when
+    /// first read.</summary>
+    public IReadOnlyList<CeilingWitness> Ceiling => _ceiling.Value;
 
     public PalindromeSoftCertifierClaim(ChainSystem chain)
         : base("§7.12 soft certifier: sound, the two Z-middle ceiling cases certified (F116)",
@@ -107,8 +115,8 @@ public sealed class PalindromeSoftCertifierClaim : Claim
                "compute/RCPsiSquared.Diagnostics.Tests/F87/PalindromeSoftCertifierCeilingTests.cs")
     {
         Chain = chain ?? throw new ArgumentNullException(nameof(chain));
-        SoundnessBattery = BuildSoundnessBattery(chain);
-        Ceiling = BuildCeiling(chain);
+        _soundnessBattery = new(() => BuildSoundnessBattery(chain));
+        _ceiling = new(() => BuildCeiling(chain));
     }
 
     /// <summary>How many soundness cases pass (certified-and-not-hard).</summary>
@@ -120,7 +128,7 @@ public sealed class PalindromeSoftCertifierClaim : Claim
         SoundnessBattery.All(c => c.Passes) && Ceiling.Count == 0;
 
     public override string DisplayName =>
-        $"§7.12 soft certifier (sound, both Z-middle cases certified, N={Chain.N}, {SoundnessBattery.Count} soundness cases)";
+        $"§7.12 soft certifier (sound, both Z-middle cases certified, N={Chain.N}, {BatteryCases.Length} soundness cases)";
 
     public override string Summary =>
         $"sound one-sided certifier (chiral K + routing Stufe A/B/B′ + single-site fields): " +
@@ -181,29 +189,29 @@ public sealed class PalindromeSoftCertifierClaim : Claim
     ///     RoutingWindowSummed (Stufe B′, F116: the golden period-4 router and its X↔Y conjugate, the
     ///     window-summed anticommutator condition the per-term lens cannot see; the 2 to 0 step).</item>
     /// </list></summary>
+    private static readonly (string Name, string Detail, List<PauliTerm> Terms)[] BatteryCases =
+    {
+        ("XY+YX (ExcitationPairing)", "pure pairing, bit_b-homogeneous, σ± colouring ⌊n/2⌋ mod 2", H("XY", "YX")),
+        ("XZ+ZX (ExcitationParity)", "all-odd-flip, bit_b-homogeneous, n mod 2 colouring", H("XZ", "ZX")),
+        ("XY-YX (LinearSiteColoring)", "pure hopping, chain-bipartite flip-masks (chiral K)",
+            new List<PauliTerm> { T("XY", Complex.One), T("YX", -Complex.One) }),
+        ("XX+XY+YX (SiteSwapSymmetry)", "one turn about Z makes it a sum of XX and YY", H("XX", "XY", "YX")),
+        ("XX+XZ (Routing)", "hidden-Q uniform family {P4}, non-bipartite basis-state graph",
+            H("XX", "XZ")),
+        ("XIX+XXY+YXX (RoutingKBody)", "derived per-term k-site hidden-Q routing",
+            H("XIX", "XXY", "YXX")),
+        ("IXI+IIY+YII (SingleSiteField)", "sum of single-site transverse fields, per-site crossover product",
+            H("IXI", "IIY", "YII")),
+        ("XZX+XZY+YZX (RoutingWindowSummed)", "the golden period-4 window-summed router (Stufe B′, F116)",
+            H("XZX", "XZY", "YZX")),
+        ("YZY+XZY+YZX (RoutingWindowSummed)", "the X↔Y golden sibling, window-summed router (Stufe B′, F116)",
+            H("YZY", "XZY", "YZX")),
+    };
+
     private static IReadOnlyList<SoundnessCase> BuildSoundnessBattery(ChainSystem chain)
     {
-        var battery = new (string Name, string Detail, List<PauliTerm> Terms)[]
-        {
-            ("XY+YX (ExcitationPairing)", "pure pairing, bit_b-homogeneous, σ± colouring ⌊n/2⌋ mod 2", H("XY", "YX")),
-            ("XZ+ZX (ExcitationParity)", "all-odd-flip, bit_b-homogeneous, n mod 2 colouring", H("XZ", "ZX")),
-            ("XY-YX (LinearSiteColoring)", "pure hopping, chain-bipartite flip-masks (chiral K)",
-                new List<PauliTerm> { T("XY", Complex.One), T("YX", -Complex.One) }),
-            ("XX+XY+YX (SiteSwapSymmetry)", "one turn about Z makes it a sum of XX and YY", H("XX", "XY", "YX")),
-            ("XX+XZ (Routing)", "hidden-Q uniform family {P4}, non-bipartite basis-state graph",
-                H("XX", "XZ")),
-            ("XIX+XXY+YXX (RoutingKBody)", "derived per-term k-site hidden-Q routing",
-                H("XIX", "XXY", "YXX")),
-            ("IXI+IIY+YII (SingleSiteField)", "sum of single-site transverse fields, per-site crossover product",
-                H("IXI", "IIY", "YII")),
-            ("XZX+XZY+YZX (RoutingWindowSummed)", "the golden period-4 window-summed router (Stufe B′, F116)",
-                H("XZX", "XZY", "YZX")),
-            ("YZY+XZY+YZX (RoutingWindowSummed)", "the X↔Y golden sibling, window-summed router (Stufe B′, F116)",
-                H("YZY", "XZY", "YZX")),
-        };
-
-        var cases = new List<SoundnessCase>(battery.Length);
-        foreach (var (name, detail, terms) in battery)
+        var cases = new List<SoundnessCase>(BatteryCases.Length);
+        foreach (var (name, detail, terms) in BatteryCases)
         {
             var cert = PalindromeSoftCertifier.Certify(terms, chain.N);
             var spectral = PauliPairTrichotomy.Classify(chain, terms);

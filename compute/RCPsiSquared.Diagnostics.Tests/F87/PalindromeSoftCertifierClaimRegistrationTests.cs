@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using RCPsiSquared.Core.ChainSystems;
 using RCPsiSquared.Core.Knowledge;
 using RCPsiSquared.Diagnostics.F87;
 using RCPsiSquared.Diagnostics.Knowledge;
@@ -161,5 +163,18 @@ public class PalindromeSoftCertifierClaimRegistrationTests
         var claim = registry.Get<PalindromeSoftCertifierClaim>();
         Assert.True(claim.SelfCheckPasses,
             "the full self-check (soundness battery all certified-and-not-hard, incl. the two Z-middle golden cases; the recomputed ceiling empty) must pass");
+    }
+
+    /// <summary>The two checks run eleven eigendecompositions of a 1024-row matrix at the registry's N = 5, and the
+    /// registry builds every claim it holds; so building the claim, and printing its name in a list, must leave
+    /// them alone. Two sites are the probe: the three-letter words of the cases do not fit there, so whatever
+    /// starts a check throws.</summary>
+    [Fact]
+    public void PalindromeSoftCertifierClaim_ChecksOnlyWhenRead_NotWhenBuiltOrNamed()
+    {
+        var claim = new PalindromeSoftCertifierClaim(new ChainSystem(N: 2, J: 1.0, GammaZero: 0.05));
+
+        Assert.Contains("9 soundness cases", claim.DisplayName);
+        Assert.ThrowsAny<ArgumentException>(() => claim.SoundnessBattery);
     }
 }
