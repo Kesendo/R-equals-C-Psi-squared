@@ -21,7 +21,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// exposes — the slowest nonzero decay rate (the Takt gap) and the max |Im λ| among the modes AT that strict
 /// gap (ω_mem). The witness builds the dense d²×d² Liouvillian directly via
 /// <see cref="ChainSystem.BuildLiouvillian"/> and eigendecomposes it (rather than through
-/// <see cref="Symphony"/>, which would evolve a state nobody reads here). This produces the identical clock to <see cref="Symphony.Clock"/> (same L, same EVD, same tolerances).</para></summary>
+/// <see cref="Symphony"/>, which would evolve a state nobody reads here). This produces the identical clock to <see cref="Symphony.Clock"/> (same L, same tolerances).</para></summary>
 public sealed class TopologyBandEdgeWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

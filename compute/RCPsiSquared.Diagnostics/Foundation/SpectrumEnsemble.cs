@@ -8,8 +8,8 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 
 /// <summary>Many independent spectra solved side by side, the cores shared out by
 /// <see cref="BlockSolveParallelism.LeaseSolveThreads"/>: one thread each when there are as many spectra as cores,
-/// at most as many as a sector solve of the block path gets when there are few. Everything random is drawn before the
-/// call, in order, so the readings are those of a loop.</summary>
+/// at most as many as a sector solve of the block path gets when there are few. Anything random is drawn before the
+/// call, in order, or inside it from a seed of its own index, so the readings are those of a loop.</summary>
 internal static class SpectrumEnsemble
 {
     /// <summary>solve(0), …, solve(count − 1), in that order.</summary>

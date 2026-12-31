@@ -1027,7 +1027,7 @@ public static class OpenArcsRegistry
                 "Gauss, so no degree/shape-preserving prime can misbook a layer; doc subsections 'Premise " +
                 "discharge I/II'), AND AT N=9 UNCONDITIONALLY since 2026-07-17 (the same engine with the disc " +
                 "sweeps on a multiprocessing Pool, ~2800 pool primes/sector; at N=9 the proved layer identity " +
-                "ALSO delivers max multiplicity 2 directly, replacing DISCMULT, which never reached N=9; full " +
+                "ALSO delivers max multiplicity 2 directly, replacing DISCMULT, read there at one prime per sector and not certified; full " +
                 "certificate run(9) end to end: gcd legs, psc1, cross-sector, A1 irreducibility, all 8 forced " +
                 "seeds spot-checked). Eigensolver-free. " +
                 "Per R-sector over Z[lam, w=q^2]: S6 = strands x ONE irreducible core (strands sign-fixed on the " +
@@ -6308,7 +6308,7 @@ public static class OpenArcsRegistry
                 "BOUND, not attained: measured deg 6086, deficit 82; the hardwired path has " +
                 "m_D = 117 and attains), CAP = 3165 primes, normD 47460 bits, ms/prime = 545 " +
                 "serial => the certified D-device at N=8 is ~29 min of serial sampling and runs in " +
-                "two minutes on 24 logical cores, one parity sufficing by Y2. N=6 probe control: dBound 948/cap 498 beside the " +
+                "two minutes on 24 cores, one parity sufficing by Y2. N=6 probe control: dBound 948/cap 498 beside the " +
                 "committed 926/499. T1 RAN AND CLOSED IT 2026-08-12: WeightCertifyDiscMultiplicity(8,1,2,false) " +
                 "certified deg/v = 6086/3730 and layers [376, 990] at the both-attaining prime " +
                 "1073741833 with MaxDiscMultiplicity = 2 (all mult->=3 hideouts closed by the " +
@@ -6401,8 +6401,8 @@ public static class OpenArcsRegistry
                 "invariant under negating all roots, so D = disc_Lambda(F_res) is EVEN in q even " +
                 "where the q-evenness READ is False; composed with Y1 (conj-coeff(D)(q) = D(-q)) " +
                 "that forces conj-coeff(D) = D, i.e. D REAL on every fold-fixed block. So the " +
-                "sector disc at (1,4)@N=8 is real by DERIVATION, not by the multi-hour mod-p read " +
-                "this entry priced -- and the committed N=4 closed form disc(F_8) = " +
+                "sector disc at (1,4)@N=8 is real by DERIVATION, not by a mod-p read " +
+                "-- and the committed N=4 closed form disc(F_8) = " +
                 "const*q^24*(3q^4+q^2-1)^2*P_10(q^2) had every factor even in q all along, the " +
                 "law visible and unread. THE OTHER HALF IS NOW BANKED (2026-08-13): " +
                 "WeightCertifyDiscMultiplicity consumes the support-parity fact. Where the " +
@@ -6448,23 +6448,21 @@ public static class OpenArcsRegistry
                 "fold in PRIME order, counting stops at the same sampled = cap+1, so perPrime, " +
                 "PrimesSampled and LayerPrime are bit-identical to the sequential device), and " +
                 "skipLeadingForm takes the CRUDE Bauer-Fike bound resDeg(resDeg-1) instead of " +
-                "paying the Qc SquarefreeLayers behind m_D. That second one is the surprise of " +
-                "the pricing: the sharpening is measured at ~8 min for degree 80 and extrapolates " +
-                "to 8-67 h at degree 224, and it buys 2*m_D sample points out of ~50000, i.e. " +
+                "paying the Qc SquarefreeLayers behind m_D, which " +
+                "buys 2*m_D sample points out of ~50000, i.e. " +
                 "0.85% at (1,4)@N=8, itself assuming m_D ~ 210 there by extrapolation from the " +
                 "42/48/80 blocks, since m_D at (1,4) is precisely what the skip declines to " +
-                "compute. The expensive half of the pre-loop was the cheap half of the " +
-                "answer, and the scout methods of the same file had been skipping it all along. " +
+                "compute. " +
                 "It skips only the SHARPENING: the leading form is still built, so its q -> oo " +
                 "AT-divisibility cross-check still runs, which matters most on a new block shape. " +
-                "MEASURED at (1,3)@N=6, one machine (24 logical cores, 12 physical), one session, " +
+                "MEASURED at (1,3)@N=6, one machine (24 cores), one session, " +
                 "three code states in turn (they compose in order; they do NOT separate, the " +
                 "parallel state having been measured only with the halving already in): " +
                 "serial+dense 109.2/50.4 s, serial+halved 62.0/28.6 s, " +
                 "parallel+halved 13.9/7.1 s, so 7.9x and 7.1x overall; the parallel factor alone " +
                 "is 4.5x/4.0x and NOT 24x because the serial pre-loop is a real share at N=6: " +
-                "solving 62.0 = s + (62.0-s)/f for the R-odd pair gives s ~ 11.8 s at f = 24 and " +
-                "~9.5 s at f = 12, so 10-12 s, DERIVED and not measured. No core count touches " +
+                "solving 62.0 = s + (62.0-s)/f for the R-odd pair gives s ~ 11.8 s at f = 24, " +
+                "DERIVED and not measured. No core count touches " +
                 "that part; skipLeadingFormSharpening is the lever that does, and it was in none " +
                 "of the three states. THE PRICING THIS PAID FOR, all extrapolation and " +
                 "labelled as such: at (1,4)@N=8 resDeg is 224, cap ~ 0.50*resDeg^2 (a law " +
@@ -6505,8 +6503,10 @@ public static class OpenArcsRegistry
                 "(Tom's call, at 30-37 h on paper: the price IS the result, it says the clean and targeted " +
                 "computation is missing pieces; they will cross our path, and we return and " +
                 "optimize then). The pricing, four review rounds deep, from committed anchors " +
-                "only: (a) the branch as THIS item words it, the Z chain on D itself, is DEAD " +
-                "in every schedulable region -- a primitive-PRS squarefree split at stripped " +
+                "only: (a) the branch as THIS item words it, the Z chain on D itself, is priced " +
+                "out of every schedulable region with PRS gcds (the squarefree split goes through primes " +
+                "now and is not re-priced; the Sturm chain itself still takes pseudo-remainders) -- a " +
+                "primitive-PRS squarefree split at stripped " +
                 "deg ~10-25k costs months central (~7-103 days serial if the committed " +
                 "v/deg = 0.557-0.613 band transfers, ~45-520 days at v = 0; model O(n^2) " +
                 "coefficient ops x height, a FLOOR whose unmodelled terms, content strips " +
@@ -6514,8 +6514,7 @@ public static class OpenArcsRegistry
                 "bits(normD) in [15(cap-1), 15cap-1] applied to the (1,4) cap band, SOFT " +
                 "twice since the cap law is saturated at its +-5% and resDeg 224 is 2.8x past " +
                 "the fitted range), all bands SERIAL, no parallel factor priced; the band is " +
-                "wide because NO committed number isolates one PRS gcd (the ~4.4/~26 min " +
-                "residual of the (1,3)@N=6 slow runs contains the WHOLE psc second landing) " +
+                "wide because NO committed number isolates one PRS gcd " +
                 "and no coefficient height of any landed object was ever measured; (b) exact " +
                 "reconstruction of E (D(q) = E(q^2), REAL by the checkerboard) is nearly free " +
                 "BY CRT off the device's own strips: F_res is monic in Lambda so reduction " +
@@ -6557,16 +6556,16 @@ public static class OpenArcsRegistry
                 "character-odd fold-fixed blocks. THE DEVICE'S OWN PRICE, superseding the prime band above (a +-0.6% band " +
                 "read off a +-5% law): 23800-26400 primes x 17-19 s/prime, 112-139 h serial. The " +
                 "parallel factor is measured where sampling dominates, at (1,2)@N=8: 3166 primes at " +
-                "545 ms, 29 min serial, in under two minutes on 24 logical cores, so about 15x " +
+                "545 ms, 29 min serial, against whole tests of 1 m 53 s to 2 m 11 s on 24 cores, so 13x to 15x " +
                 "(the 4.0x of N=6 is the pre-loop's share there). At that factor (1,4)@N=8 is about " +
-                "7.5-9.5 h, extrapolated from resDeg 80 to 224, plus the build, which is a minute; " +
+                "7.5-10.5 h, extrapolated from resDeg 80 to 224, plus the build, which is a minute; " +
                 "(3) if complex, the " +
                 "Z Re/Im derivative-gcd count of design v2, still unbuilt -- and priced OUT " +
                 "by the same arithmetic as (2)(a), being full-degree. Untouched entirely: " +
                 "the defective POPULATION at (p,4)@N=8 -- a route declining is not an absence " +
                 "verdict, and (1,4)@N=8 is precisely where an N=8 sibling of the (1,3)@N=6 " +
-                "fifteen would sit -- plus (3,4)@N=8, the device at the " +
-                "R-odd sector of (1,4), and (2,4)/(4,4)@N=8 which this weight-general pencil " +
+                "fifteen would sit -- plus (3,4)@N=8, the device at " +
+                "(1,4) in either sector, and (2,4)/(4,4)@N=8 which this weight-general pencil " +
                 "CANNOT REACH at all (both weights even at even N means reflection fixed points " +
                 "and the pencil throws; they need the orbit-sum metric of the (1,2) path). " +
                 "The even-N chain reading at N=6 is (1,2)-INPUT-FREE BY THEOREM, not untested for want " +

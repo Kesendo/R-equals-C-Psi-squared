@@ -127,14 +127,14 @@ public class DiscMultiplicityCertificateTests
     /// <summary>The primes N = 9 would need, read without the prime loop.</summary>
     [Theory]
     [Trait("Category", "SLOW_DISCMULT_N9")]
-    [InlineData(false, 164, 116)]
-    [InlineData(true, 160, 115)]
-    public void N9_Sizing(bool rOdd, int sector, int residual)
+    [InlineData(false, 164, 116, 6691)]
+    [InlineData(true, 160, 115, 6580)]
+    public void N9_Sizing(bool rOdd, int sector, int residual, int primes)
     {
         var r = FoldResultantCertificate.CertifyDiscMultiplicity(9, rOdd, maxPrimes: 0);
         _out.WriteLine($"N=9 rOdd={rOdd}: block {r.BlockDimension}, residual {r.ResidualDegree}, dBound {r.DiscriminantDegreeBound}, " +
                        $"primes {r.LcDivisorBoundD + 1}");
-        Assert.Equal((sector, residual), (r.BlockDimension, r.ResidualDegree));
+        Assert.Equal((sector, residual, primes), (r.BlockDimension, r.ResidualDegree, r.LcDivisorBoundD + 1));
         Assert.False(r.DiscLayersCertified);
     }
 

@@ -8692,8 +8692,8 @@ exercised by any measurement.
 the Λ-roots negate under q ↦ −q while the discriminant is invariant under that negation:
 D = disc_Λ(F_res) is **even in q**. Composed with Y1 (conj-coeff(D)(q) = D(−q), stated below)
 that forces conj-coeff(D) = D, so **D is real on every fold-fixed block**. This derives the
-disc-reality prior the multi-sector monodromy work had been asserting, and it replaced a priced multi-hour
-mod-p read with an algebraic fact. The device that consumes it halves its sample points by
+disc-reality prior the multi-sector monodromy work had been asserting, an algebraic fact where a mod-p
+read stood. The device that consumes it halves its sample points by
 interpolating D(q) = E(q²), measured at 1.76× rather than the naive 2× (109.2 s → 62.0 s
 R-odd, 50.4 s → 28.6 s R-even), the arbitrary-node Newton costing more per node than the
 unit-spaced one.
@@ -8720,8 +8720,7 @@ first draft scoped the law to the bra leg and this row refutes that; (1,3)@N=6 s
 0 odd cells and 247 (R-even) / 325 (R-odd) even ones, the degenerate side where an even
 character empties the odd cells; (1,2)@N=6 the **negative control**, fold-fixed on neither leg,
 sign 0 on F_res and on the full charpoly. Confirmed at (1,4)@N=8 at resDeg 224, sign +1 on both,
-odd cells occupied; that run gated the cell counts but did not record them, so the cell counts
-at (1,4)@N=8 are not on the page.
+with 6210 odd and 6435 even cells on F_res, in each R-sector.
 
 The N=4 closed form, registered as F89f, had it visible all along and unread:
 disc(F_8) = const·q²⁴·(3q⁴+q²−1)²·P₁₀(q²) has every factor even in q.

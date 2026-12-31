@@ -28,8 +28,8 @@ namespace RCPsiSquared.Core.Symmetry;
 /// <para>THE COROLLARY IS WHAT IT WAS DERIVED FOR. The law gives F_res(−u, −q) = ε·F_res(u, q), so the Λ-roots
 /// negate under q ↦ −q while the discriminant is invariant under that negation: D = disc_Λ(F_res) is EVEN in q.
 /// Composed with Y1 (conj-coeff(D)(q) = D(−q)) that forces conj-coeff(D) = D, so D is REAL on every fold-fixed
-/// block. This derives the disc-reality prior the multi-sector monodromy work had been asserting, replacing a
-/// priced multi-hour mod-p read with an algebraic fact. The device that consumes it halves its sample points by
+/// block. This derives the disc-reality prior the multi-sector monodromy work had been asserting, an
+/// algebraic fact where a mod-p read stood. The device that consumes it halves its sample points by
 /// interpolating D(q) = E(q²), realised at 1.76× rather than the naive 2×.</para>
 ///
 /// <para>MEASURED. (1,2)@N=4 sign +1 with 6 odd and 15 even cells, at odd character, where all three committed
@@ -38,8 +38,7 @@ namespace RCPsiSquared.Core.Symmetry;
 /// this row refutes that; (1,3)@N=6 sign +1 with 0 odd cells and 247 (R-even) / 325 (R-odd) even ones, the
 /// degenerate side where an even character empties the odd cells; (1,2)@N=6 the NEGATIVE CONTROL, fold-fixed on
 /// neither leg, sign 0 on F_res and on the full charpoly. Confirmed at (1,4)@N=8 at resDeg 224, sign +1 on both,
-/// odd cells occupied; that run gated the cell counts but did not record them, so the cell counts at (1,4)@N=8 do
-/// not exist and must not be invented. The N=4 closed form had the law visible and unread all along:
+/// with 6210 odd and 6435 even cells on F_res, in each R-sector. The N=4 closed form had the law visible and unread all along:
 /// disc(F_8) = const·q²⁴·(3q⁴+q²−1)²·P₁₀(q²) has every factor even in q.</para>
 ///
 /// <para>SCOPE, and the third fence is the one that matters. Even N and fold-fixed blocks only; off them the Λ side
@@ -104,9 +103,9 @@ public sealed class FoldCheckerboardParityClaim : Claim
         "on a fold-fixed block (EITHER leg, even N) the bare leg is a linear q-reversing rearrangement, and its " +
         "determinant identity chi_q(Lambda0+u) = (-1)^d chi_{-q}(Lambda0-u) forces a checkerboard support " +
         "j+k = d (mod 2), real on even j and imaginary on odd j. Corollary: disc_Lambda(F_res) is even in q and, " +
-        "with Y1, REAL on every fold-fixed block, closing the B3 prior algebraically and replacing a priced " +
-        "multi-hour mod-p read. Measured sign +1 at (1,2)@N=4 (6 odd / 15 even cells, non-vacuous), (2,1)@N=4 (the " +
-        "ket-leg control), (1,3)@N=6 (0 odd, 247/325 even) and (1,4)@N=8 at resDeg 224; sign 0 at the (1,2)@N=6 " +
+        "with Y1, REAL on every fold-fixed block, closing the B3 prior algebraically, without a " +
+        "mod-p read. Measured sign +1 at (1,2)@N=4 (6 odd / 15 even cells, non-vacuous), (2,1)@N=4 (the " +
+        "ket-leg control), (1,3)@N=6 (0 odd, 247/325 even) and (1,4)@N=8 at resDeg 224 (6210 odd / 6435 even); sign 0 at the (1,2)@N=6 " +
         "negative control. A THEOREM on the full charpoly with no premise; the descent to F_res is a MEASUREMENT, " +
         $"and it is not a defective-locus count ({Tier.Label()})";
 
@@ -135,8 +134,7 @@ public sealed class FoldCheckerboardParityClaim : Claim
                          "D = disc_Lambda(F_res): (1,4)@N=8 has D real and F_res coefficient-COMPLEX at the same time. It is " +
                          "also not a Lambda-evenness at fixed q, the first-draft misreading, but a Lambda-reflection tied to " +
                          "q -> -q. And it is not a census: a support parity and a disc-realness are neither an absence verdict " +
-                         "nor a defective-locus count. The (1,4)@N=8 cell counts were gated but not recorded, so they do not " +
-                         "exist and must not be invented.");
+                         "nor a defective-locus count.");
         }
     }
 }

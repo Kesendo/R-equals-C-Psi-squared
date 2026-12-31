@@ -245,8 +245,8 @@ public static class F112NonHermitianBasisEnumeration
     /// dense. Parallel.ForEach over the partitioned outer loop follows the same pattern
     /// as Enumerate (full DOP).</para>
     ///
-    /// <para>Bit-exact-matches Enumerate at N=2, 3, 4 (verified by
-    /// EnumerateSparse_MatchesDenseAtSmallN parity tests). At N=5+ the sparse path is
+    /// <para>Agrees with Enumerate at N=2, 3, 4 (EnumerateSparse_MatchesDenseAtSmallN: the
+    /// counts, and the largest and the mean |Im| within 1e-10). At N=5+ the sparse path is
     /// the only practical path.</para></summary>
     public static EnumerationResult EnumerateSparse(int N, double tolerance = 1e-10)
     {

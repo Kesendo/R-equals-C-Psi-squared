@@ -4,7 +4,7 @@ using RCPsiSquared.Runtime.ObjectManager;
 namespace RCPsiSquared.Runtime.PolarityArchitecture;
 
 /// <summary>Schicht-1 wiring of <see cref="BetaExoticPerNExclusionClaim"/> (the β-exotic excluded
-/// exactly at N = 5, N = 7, and N = 9, both R-parities, by certified disc-multiplicity readings;
+/// exactly at N = 5 and N = 7 by certified disc-multiplicity readings and at N = 9 by the proved layer identity, both R-parities;
 /// <c>experiments/spectral/F89_SEED_EXISTENCE_REDUCTION.md</c>). One typed parent edge:
 ///
 /// <list type="bullet">

@@ -6,7 +6,7 @@ using RCPsiSquared.Runtime.PolarityArchitecture;
 namespace RCPsiSquared.Runtime.Tests.PolarityArchitecture;
 
 /// <summary>Schicht-1 wiring tests for <see cref="BetaExoticPerNExclusionClaim"/>: the β-exotic
-/// excluded exactly at N = 5, N = 7, and N = 9, both R-parities, by certified disc-multiplicity readings. One typed
+/// excluded exactly at N = 5 and N = 7 by certified disc-multiplicity readings and at N = 9 by the proved layer identity, both R-parities. One typed
 /// parent edge, to <see cref="SeedExistenceCountingClaim"/>: the endpoint-surplus theorem. Literal
 /// drops and their character are additional per-N premises, not consequences of that parent.
 ///

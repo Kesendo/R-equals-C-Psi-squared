@@ -186,9 +186,9 @@ public sealed class LindbladBitBPiBalance : Claim, IZ2AxisClaim
         "L_σ and Π^m L_σ Π^{-m} under the F38 / F63 Π² eigenvalue formula. F112 " +
         "non-Hermitian extension is therefore Tier1Derived for ALL N (proof in " +
         "docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md, Welle 11 2026-05-27). The " +
-        "basis-enumeration anchor at N ≤ 5 (559,912 pairs all bit-exact 0; Welle 10a " +
-        "Python simulations/f112_open_identity_basis_enum.py and Welle 10b C# " +
-        "compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs) " +
+        "basis-enumeration anchor at N ≤ 5 (559,912 pairs; Welle 10a Python " +
+        "simulations/f112_open_identity_basis_enum.py, all bit-exact 0, and Welle 10b C# " +
+        "compute/RCPsiSquared.Diagnostics/Polarity/F112NonHermitianBasisEnumeration.cs, below 1e-10) " +
         "and the sparse-rep extension at N = 6 (Welle 10d C#, 8,390,656 " +
         "pairs in ~1.5 sec on 24 cores via SparseLSigma + FrobeniusInnerSparse, " +
         "MaxImaginary = 0.0 bit-exact) " +

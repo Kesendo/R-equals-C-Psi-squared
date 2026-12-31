@@ -106,10 +106,10 @@ public class F112NonHermitianBasisEnumerationTests
             $"max |Im| at N={N} should be < 1e-10; got {result.MaxImaginary:E4}");
     }
 
-    /// <summary>The N=5 enumeration, the empirical anchor (Welle 10b, 2026-05-26) beside the universal-N closure
+    /// <summary>The N=5 enumeration on the sparse L_σ, the counterpart of the dense Welle 10b run (2026-05-26), beside the universal-N closure
     /// established structurally (Welle 11, 2026-05-27; <c>docs/proofs/PROOF_F112_NONHERMITIAN_UNIVERSAL_N.md</c>),
-    /// which gives Tier1Derived for all N. Read on the sparse L_σ
-    /// (<see cref="BuildSparseLSigma_MatchesDenseAtSmallN"/> holds them against the dense ones).</summary>
+    /// which gives Tier1Derived for all N. <see cref="BuildSparseLSigma_MatchesDenseAtSmallN"/> holds the matrices
+    /// against the dense ones at N = 1 and 2.</summary>
     [Fact]
     public void Enumerate_AtN5_All524800UpperTriangularPairsAreBitExactZero()
     {

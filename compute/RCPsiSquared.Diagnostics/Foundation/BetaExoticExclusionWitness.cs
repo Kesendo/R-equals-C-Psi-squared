@@ -33,7 +33,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// proof, which is what the number was before 2026-07-09.</para>
 ///
 /// <para><b>Scope carried from the claim.</b> Per-N, not all-N: the claim retires N = 5, 7 and 9, one
-/// chain length at a time; this witness recomputes N = 5 and N = 7 (N = 9 is out of reach by this route,
+/// chain length at a time; this witness recomputes N = 5 and N = 7 (N = 9 is not certified by this route;
 /// its certificate is the Python layer identity). It does not
 /// exclude a cubic branch point (ord disc = 2, hiding in the multiplicity-2 layer); that is ruled out
 /// at a count-drop by elimination: a cubic point keeps one real branch and one conjugate pair on both

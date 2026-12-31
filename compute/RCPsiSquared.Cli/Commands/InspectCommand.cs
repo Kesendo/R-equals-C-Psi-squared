@@ -1307,9 +1307,9 @@ public static class InspectCommand
             "R-parities: the certified " +
             "squarefree-layer reading of disc_Λ(F_res) has maximum root multiplicity 2 off q = 0, and a " +
             "Puiseux-3/2 point (the β-exotic) would need 3. Re-runs the D-only certificate at inspect time " +
-            "(~0.4 s per parity at N = 5, ~2.5 min at N = 7, so N = 5 is the default; pass --N 7 to pay for it) " +
+            "(~0.4 s per parity at N = 5, about a quarter of a minute at N = 7; N = 5 is the default, --N 7 on request) " +
             "and reads MaxDiscMultiplicity + DiscLayersCertified; the one-way lift needs a prime good at BOTH " +
-            "ends of the q-axis. Per-N, not a law: N = 9 is out of reach by this route and rests on the Python " +
+            "ends of the q-axis. Per-N, not a law: N = 9 is read at one prime per sector by this route, not certified, and rests on the Python " +
             "certificate, the all-N scalar s₆ ≠ 0 " +
             "stays open (typed: BetaExoticPerNExclusionClaim)",
             c => new BetaExoticExclusionWitness(c.Parser.HasFlag("N") ? c.N : 5),

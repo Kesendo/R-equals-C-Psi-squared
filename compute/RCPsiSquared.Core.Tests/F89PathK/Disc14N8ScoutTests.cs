@@ -10,10 +10,10 @@ namespace RCPsiSquared.Core.Tests.F89PathK;
 /// "(1,2)@N=8 absence is not N=8 absence, the (p,4) fold-fixed blocks are unexamined").
 /// (1,4)@N=8 is the analogue of the census block (1,3)@N=6: the BRA fold leg f_P fixes exactly
 /// the (p, N/2) blocks at even N, and at N = 6 that block carried FIFTEEN real-q defective loci
-/// while its (1,2) sibling carried none. Two stages, because the sector dimension is 280 against
-/// the committed 112 and no cost for it is known: the cheap pencil gate below (sub-second, it
+/// while its (1,2) sibling carried none. Two stages, the sector dimension being 280 against
+/// the committed 112: the cheap pencil gate below (sub-second, it
 /// pins the dimension and exercises the all-2-cycle scope and the q-linearity), then the exact
-/// ℤ[i] parity scout in its own slow category.
+/// ℤ[i] parity scout in its own slow category, about a minute per sector.
 ///
 /// What is DERIVED before either runs, so that a failure is a design-level finding and not a
 /// code bug:
@@ -203,8 +203,8 @@ public class Disc14N8ScoutTests
         // derives the disc-realness the registry had priced as a separate mod-p read.
         Assert.Equal(1, r.FoldCheckerboardSign);
         Assert.Equal(1, r.FullCharpolyCheckerboardSign);
-        Assert.True(r.CheckerboardOddCellCount > 0,
-            "an EMPTY odd half at (1,4)@N=8 would contradict the three False reads above: " +
-            "Λ-evenness is exactly the checkerboard collapsing, and it is gated False here");
+        // An EMPTY odd half would contradict the three False reads above: Λ-evenness is exactly the
+        // checkerboard collapsing.
+        Assert.Equal((6210, 6435), (r.CheckerboardOddCellCount, r.CheckerboardEvenCellCount));
     }
 }
