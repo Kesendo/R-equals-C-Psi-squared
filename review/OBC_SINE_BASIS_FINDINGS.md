@@ -220,10 +220,11 @@ in δJ involves:
 The individual ingredients are all closed-form, but combining them
 into a single analytic expression for c_1(b) requires threading
 through the biorthogonal Liouvillian eigenvector expansion and the
-non-linear α fit. Left as future work; the mode-decomposition data
-from EQ-021 Phase 1 shows the three contributions (energy shift,
-eigenvector rotation, steady-state rebalance) are comparable and
-none alone reproduces c_1.
+non-linear α fit. Left as future work. How much of c_1 at the end bond
+comes from the energies and how much from the eigenvectors is
+[in the EQ-021 findings](EQ021_FINDINGS.md#why-the-sum-does-not-reduce-to-05vn);
+at N=3 it is the energies alone
+([why](EQ021_FINDINGS.md#what-is-different-at-n3)), from N=4 on both.
 
 ## Phase 3: mirror symmetry proof
 

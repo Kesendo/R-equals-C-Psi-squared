@@ -925,11 +925,11 @@ The N=3 case does NOT follow the 0.5·V(N) scaling. Is there an N ≥ 4 version 
 
 **1. Category error (conceptual).** The **V-Effect census** is a finite routing/bin classification for named generators; it does not establish an inter-layer emergence mechanism or show that connecting systems creates structure. The **F6 Q-edge gain** `V(N)=1+cos(pi/N)` is the within-one-N ratio `Q_max/Q_mean`. The c_1 observable is a state- and bond-dependent perturbation response. Reusing the historical letter V as though all three were one mechanism conflated distinct objects. Even an exact numerical match would still need a derivation.
 
-**2. Numerical falsification.** The mode decomposition (eq021_mode_decomposition.py, N=4 and N=5) identifies the dominant spectral constant as E_1 = 2cos(pi/(N+1)), not V(N) = 1 + cos(pi/N). These are structurally different expressions (argument N+1 vs N) that both converge to 2 for large N, explaining the numerical near-match in the narrow window N=4..7. Additional falsification evidence:
+**2. Numerical falsification.** The mode decomposition (eq021_mode_decomposition.py, N=4 and N=5) identifies the dominant spectral constant as E_1 = 2cos(pi/(N+1)), not V(N) = 1 + cos(pi/N). These are structurally different expressions (argument N+1 vs N), and neither gives c_1. Additional falsification evidence:
 
 - The full bond profile c_1(b) is a mirror-symmetric vector with sign changes (endpoints positive, center negative). V(N) is a single positive number. No scalar can describe a signed vector.
 - State dependence: c_1(psi_2, endpoint) differs from c_1(psi_1, endpoint) by factor 3-5x at N=5,6. A V(N) law would have to be state-independent.
-- N=3 ratio is 0.35, not ~1. The "N >= 4 only" caveat was an ad-hoc exclusion, not a structural boundary.
+- N=3 ratio is 0.35, not ~1. The "N >= 4 only" caveat was an ad-hoc exclusion. N=3 is special for c_1 itself ([what is different at N=3](EQ021_FINDINGS.md#what-is-different-at-n3)), but that gives no reason for 0.5*V(N) at N >= 4, and at N=9 the ratio is 0.73 (as a slope).
 - Power-law fit c_1 ~ V(N)^q gives q = 6.3, not q = 1. The apparent 0.5*V(N) match is an artifact of both quantities sitting in [0.85, 1.0] for N in [4,7].
 
 **What IS real from this investigation (positive results):**
@@ -937,7 +937,7 @@ The N=3 case does NOT follow the 0.5·V(N) scaling. Is there an N ≥ 4 version 
 1. **Mirror symmetry of the bond profile** c_1(b) = c_1(N-2-b), exact to 10^-9 for all tested N. Now proven as F71 (Tier 1, kinematic) from the spatial reflection symmetry R of the uniform chain. See [PROOF_C1_MIRROR_SYMMETRY](../docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md).
 2. **F70 confirmed via mode decomposition:** only Delta_N = 0 and |Delta_N| = 1 sectors contribute to per-site purity, verified by explicit mode expansion at N=4,5 (no mode with |c_s| > 10^-8 outside these sectors).
 3. **Endpoint dominance is a sine-basis geometry effect,** not a cavity-focusing effect. The ψ_1 mode amplitude at the boundary (sin(pi/(N+1))) controls the endpoint sensitivity. The "cavity window" metaphor was evocative but the mechanism is open-boundary Fourier geometry.
-4. **E_1 = 2cos(pi/(N+1)) is the relevant spectral constant** for the dominant oscillatory modes contributing to c_1. Now formalized as F2b in ANALYTICAL_FORMULAS.md (XY OBC single-excitation spectrum). Distinct from F2 (the Heisenberg chain's (0,1) coherence block) and from V(N).
+4. **E_1 = 2cos(pi/(N+1)) is the frequency of the |Delta_N| = 1 modes that ψ_1 + vac fills.** In a site purity it is a phase that drops out; c_1 sees only differences of the energies 2cos(pi*k/(N+1)). Now formalized as F2b in ANALYTICAL_FORMULAS.md (XY OBC single-excitation spectrum). Distinct from F2 (the Heisenberg chain's (0,1) coherence block) and from V(N).
 
 **Two objects, plus the c_1 regressor.** The F6 Q-edge gain `V(N)=1+cos(π/N)` is the within-one-N ratio `Q_max/Q_mean`. The V-Effect census instead records finite routing and precision-labelled bin counts; it does not prove that the N=2/N=5 comparison is an inter-layer transition or that coupling causes the difference. The `c_1 ~ 0.5·V(N)` hypothesis was only a regressor test, and its numerical/mechanistic reading failed.
 

@@ -8,7 +8,7 @@
 ## TL;DR
 
 Mode-level decomposition of c_1 at N=4 and N=5 confirms F70: only modes in
-the ΔN=0 steady-state space and the |ΔN|=1 single-excitation coherence
+the ΔN=0 sector and the |ΔN|=1 single-excitation coherence
 sector contribute to site-local purities P_i(t) for the (|vac⟩+|ψ_1⟩)/√2
 initial state. The dominant oscillatory modes have Im(λ) = E_1 = 2J·cos(π/(N+1))
 and Re(λ) = −2γ₀, matching the Absorption Theorem for a one-excitation
@@ -24,11 +24,12 @@ at 1.019 to 1.092 for N=4..7 with no monotonic structure. That finite
 near-match does not demonstrate convergence or an asymptotic law, and it is
 not a prediction.
 
-The N=3 outlier (ratio 0.35) is explained by geometry: at N=3 the
-endpoint bond (0,1) already carries 70% of the ψ_1 bond density
-(vs 45% at N=4 and 14% at N=7), so the perturbation is bulk-dominated
-rather than boundary-dominated, and the per-site α redistribution partially
-cancels instead of accumulating.
+At N=3 the value is far lower (ratio 0.35). There the two bonds are
+mirror images of each other and together the whole chain, so c_1 of one
+bond is half the answer to a common change of both. A common change
+scales the energies and leaves the modes as they are, and only the
+populations answer to it
+([what is different at N=3](#what-is-different-at-n3)).
 
 Phase 2 rerun of `c1_veffect_scaling.py` at N=3..6 adds three strong
 structural facts:
@@ -109,29 +110,35 @@ asymmetry.
 
 ## What drives c_1 (mode-level picture)
 
-### ΔN=0 sector (t=0 baseline)
+### ΔN=0 sector (the populations)
 
 Top contributors to P_0(t=0) are all zero-eigenvalue modes (steady-state
 space). These carry the |vac⟩⟨vac| + |ψ_1⟩⟨ψ_1| population weight and are
 unchanged by δJ at leading order in an infinitesimal sense (their
 eigenspace persists under perturbation). They set the purity baseline
-but do not themselves drive c_1.
+but do not themselves drive c_1. The other modes of the same sector do.
+In them the populations, counted within the excitation, go from ψ_1(i)²
+to the level value 1/N, with small beats on the way at the differences
+of the energies E_k.
 
-### ΔN=1 sector (dynamics)
+### ΔN=1 sector (the coherence with the vacuum)
 
 Sub-dominant contributors oscillate at Im(λ) = ±1.618 (N=4) and ±1.732
 (N=5), which are E_1 = 2J·cos(π/(N+1)), the single-excitation k=1
 eigenenergy. Re(λ) = −0.1 = −2γ₀ matches the Absorption Theorem for a
 one-excitation coherence (⟨n_XY⟩ = 1).
 
-These coherences carry the time-dependent purity oscillation. Under
-δJ perturbation:
+A site purity reads these coherences only through |φ_i|², φ_i their
+amplitude at site i (again within the excitation), and the oscillation
+is a phase that drops out: in the uniform chain
+|φ_i|² = ψ_1(i)²·e^{−4γ₀t}. Under δJ perturbation:
 - The eigenvalue E_1 shifts by δE_1 = δJ·⟨ψ_1|T_{01}|ψ_1⟩ =
   δJ·(4/(N+1))·sin(π/(N+1))·sin(2π/(N+1)) (endpoint bond density).
-- Eigenvectors rotate, mixing the k=1 mode with higher-k modes.
+  That is again only a phase of φ_i.
+- Eigenvectors rotate, mixing the k=1 mode with higher-k modes. This is
+  what moves |φ_i|².
 
-Both effects shift the per-site purity trajectory, and the α fit
-quantifies the net rescaling.
+The populations feel both, and the α fit quantifies the net rescaling.
 
 ### Why the sum does not reduce to 0.5·V(N)
 
@@ -146,28 +153,63 @@ d_N := ⟨ψ_1|T_{01}|ψ_1⟩ = (4/(N+1))·sin(π/(N+1))·sin(2π/(N+1)).
 | 6 | 0.1938 | 0.9330   | 1.019  |
 | 7 | 0.1353 | 0.9505   | 0.970  |
 
-c_1 is not simply proportional to d_N. The E_1 shift is a necessary
-ingredient but c_1 also picks up contributions from eigenvector rotations
-(k=1 ↔ k=2, k=3 mixing at the endpoint) and from the ΔN=0 population
-rebalance induced by the dephasing. We did not isolate a single one of
-these three contributions that matches 0.5·V(N) at both N=4 and N=5
-simultaneously.
+c_1 is not simply proportional to d_N. As a slope at δJ = 0 it splits
+exactly, by what the bond changes (the energies E_k or the eigenvectors)
+and by where the purity reads it (the populations or the coherence with
+the vacuum, the two blocks of [F72](../docs/ANALYTICAL_FORMULAS.md)).
+For the end bond
+([`eq021_c1_parts.py`](../simulations/eq021_c1_parts.py)):
 
-## Why N=3 is an outlier
+| N | energies, in the populations | energies, in the coherence | eigenvectors, in the populations | eigenvectors, in the coherence | c_1 (slope) |
+|---|---------|---|---------|---------|---------|
+| 3 | +0.2663 | 0 | 0       | 0       | +0.2663 |
+| 4 | +0.5988 | 0 | +0.4268 | −0.1204 | +0.9052 |
+| 5 | +0.3719 | 0 | +0.9422 | −0.3854 | +0.9288 |
+| 6 | +0.2268 | 0 | +1.3194 | −0.5233 | +1.0229 |
+| 7 | +0.2277 | 0 | +1.3129 | −0.5664 | +0.9742 |
 
-At N=3 the endpoint bond (0,1) carries 70% of the ψ_1 bond density
-(0.7071 out of 1.0). At N=7 the same bond carries only 14%. This is
-pure geometry: the ψ_1 sine wave has its maximum at the chain centre,
-and for N=3 the centre (site 1) is half of the endpoint bond.
+(Where this page does not say slope, a c_1 is a symmetric difference at
+δJ = ±0.01 with an interpolated fit, in magnitude up to 2% smaller.) No
+single part matches 0.5·V(N) at both N=4 and N=5.
 
-Consequence: at N=3 the δJ perturbation is essentially a bulk rescaling
-of H, not a boundary defect. The per-site α's become near-uniform, so
-ln(α_i) largely cancel in the sum. c_1 scales with the boundary/bulk
-asymmetry of the perturbation, not just with V(N).
+## What is different at N=3
 
-For N ≥ 4 the endpoint bond has < 50% of the ψ_1 density, the asymmetry
-kicks in, and c_1 enters the 0.9–1.0 regime where 0.5·V(N) happens to
-approximate it.
+The chain has two bonds, and the mirror maps one onto the other. Each
+carries half of the ψ_1 bond density (0.7071 of E_1 = 1.4142); at N=4 the
+end bond carries 28%, at N=7 7%.
+
+By the mirror symmetry c_1 is the same for both bonds, so it is half the
+answer to a common change of both, and both together are the whole
+hopping. A common change multiplies every energy by one factor and leaves
+every mode as it is. This is where the zeros of the N=3 row come from:
+
+- **The eigenvectors.** One bond alone does turn them, and the ends see
+  it, site 0 with +0.53 and site 2 with −0.53. At mirrored sites it is
+  opposite, so it drops out of the sum.
+- **The coherence with the vacuum.** ψ_1 stays a mode, φ gets another
+  phase, and |φ_i|² does not move, for a common change of any size (in
+  equal light).
+
+What remains is the populations. Within the excitation they go from
+(¼, ½, ¼) to ⅓ each, and that levelling hardly feels J. What does is a
+small beat on it, never higher than 0.0083, with a frequency close to
+E_1 − E_3 = 2√2: the light takes from the coherences between the sites,
+so the state no longer rests in ψ_1, and a common change makes the beat
+faster. Of the slope 0.5326 for both bonds together the beat gives
+0.5320, the levelling 0.0006. At N=2 there is neither: the populations
+are level from the start and stay so, and c_1 = 0.
+
+From N=4 on the end bond is no longer half of the hopping. Its
+mirror-even part turns the eigenvectors too, and from N=5 on that is the
+larger part of its c_1. The decoder's page meets the same sum over all
+bonds ([the letters add up to the common speed-up](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md#4-a-tendency-not-a-law-how-many-modes-the-carrier-holds))
+and the same silence of ψ_1 under a common change
+([who carries it](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md#6-who-carries-it-the-never-caught-front-and-the-halo)).
+
+This says where the 0.26 comes from. It gives no reason why 0.5·V(N)
+should be near c_1 at N=4 to 8, and N=3 is not the only length where it
+is not: in the same window the slope gives the ratio 0.73 at N=9 and 0.78
+at N=10.
 
 ## Phase 2: full bond-profile scan (N=3..6)
 
@@ -197,8 +239,9 @@ negative; the two adjacent interior bonds (1,2) and (3,4) are positive
 (+0.66) but smaller than the endpoints (+1.02).
 
 Σ_b c_1(b) is NOT monotonic in N: it rises from N=4 to N=6 but dips at
-N=5 (1.485 → 1.421 → 2.115). The closure response to a uniform dJ on all
-bonds at once is therefore highly non-trivial.
+N=5 (1.485 → 1.421 → 2.115). As at N=3, this sum is the answer to a
+common change of all bonds and comes from the populations alone; the
+parts read in the coherence cancel between the bonds.
 
 ### ψ_2+vac endpoint c_1
 
@@ -247,8 +290,8 @@ No simple relation to V(N) emerges at bond-summed level.
 - The closed-form comparator `0.5·V(N)` has its own limit, but the data do not
   show that `c_1` shares it. Within N=4..7 the two agree to 2–10%.
 - There is no term-by-term identity between c_1 and 0.5·V(N) visible in
-  the mode decomposition. V(N) = 1 + cos(π/N) does not match the spectral
-  factor 2cos(π/(N+1)) = E_1 that actually appears in the dynamics.
+  the mode decomposition. The energies of the modes are 2cos(πk/(N+1)),
+  not V(N) = 1 + cos(π/N), and a purity sees only their differences.
 - c_1 at non-endpoint bonds is NOT close to 0.5·V(N); it changes sign in
   the chain interior. The near-match at endpoints is therefore specific
   to the boundary geometry, not a global property of the Liouvillian.
@@ -263,17 +306,15 @@ law, or prediction. The measured content lives in the signed bond profile.
 ## What would close the question
 
 A cleaner analytical handle would require:
-1. Isolate the eigenvalue-shift contribution vs the eigenvector-rotation
-   contribution to c_1 (split the α fit into E_1-shift and V_R-rotation
-   pieces).
+1. A closed form for the parts of c_1 in the table above.
 2. Write c_1(b) for arbitrary bond b as a finite sum over the k=1..N
-   single-excitation modes weighted by ⟨ψ_k|T_{b,b+1}|ψ_1⟩, and check
+   single-excitation modes weighted by ⟨ψ_k|T_{b,b+1}|ψ_m⟩ (m = 1 alone is
+   not enough: the light fills the other modes too), and check
    whether the sign pattern (endpoints +, centre −) emerges from the
    orthogonality structure of the sine basis.
-3. Extend the numerical scan to N=7, 8, 9 to see whether the ratio
-   c_1(endpoint, ψ_1)/(0.5·V(N)) continues drifting or settles near a
-   fixed value ≠ 1, and whether the centre-bond c_1 scales like −2·V(N)
-   or similar.
+3. Follow the ratio c_1(endpoint, ψ_1)/(0.5·V(N)) to longer chains (up
+   to N=12 the slope does not settle: 0.73 at N=9, 1.02 at N=12), and the
+   centre-bond c_1.
 4. Scan c_1(ψ_k+vac, endpoint) for k=1..N at fixed N to find which k
    (if any) actually maximises c_1; the Phase 2 result that k=1 and k=2
    agree at N=4 but diverge at N=5, 6 hints at a more interesting
@@ -286,6 +327,7 @@ mode-level contribution matches V(N) uniformly.
 ## Files
 
 - `simulations/eq021_mode_decomposition.py` (Phase 1 script)
+- `simulations/eq021_c1_parts.py` (the exact first-order split of c_1)
 - `simulations/c1_veffect_scaling_small.py` (Phase 2 rerun, N=3..6)
 - `simulations/results/eq021_mode_decomposition/mode_contributions_N4.json`
 - `simulations/results/eq021_mode_decomposition/mode_contributions_N5.json`
