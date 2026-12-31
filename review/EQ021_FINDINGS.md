@@ -257,8 +257,9 @@ slopes at J = 1, γ₀ = 0.05 in the same fit window
 The amplitude of ψ_1 at the end does not set the answer of the end bond:
 its share of the ψ_1 bond density falls from 28% at N=4 to 2% at N=12,
 and its c_1 stays between 0.7 and 1.03. The light has a say as well: at
-γ₀ = 0.01 the centre bond leads already at N=4 (−0.720, the end bond
-+0.703). Its shape in weak light, not its size, is read seat by seat in
+γ₀ = 0.01, also read up to t = 20, the centre bond leads already at N=4
+(−0.720, the end bond +0.703). Where the signs of the profile come from, in
+weak light that is there from the start, is read seat by seat in
 [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md).
 
 Σ_b c_1(b) is NOT monotonic in N: it rises from N=4 to N=6 but dips at
@@ -334,8 +335,8 @@ A cleaner analytical handle would require:
    single-excitation modes weighted by ⟨ψ_k|T_{b,b+1}|ψ_m⟩ (m = 1 alone is
    not enough: the light fills the other modes too), and check
    whether the sign pattern (endpoints +, centre −) emerges from the
-   orthogonality structure of the sine basis. (For ψ_1 in weak light
-   the signs are read seat by seat in
+   orthogonality structure of the sine basis. (For ψ_1, in weak light that is there from the start, the
+   signs are read seat by seat in
    [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md).)
 3. Follow the ratio c_1(endpoint, ψ_1)/(0.5·V(N)) to longer chains (up
    to N=12 the slope does not settle: 0.73 at N=9, 1.02 at N=12), and the
