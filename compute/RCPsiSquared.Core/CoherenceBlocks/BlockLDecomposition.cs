@@ -183,12 +183,31 @@ public sealed class BlockLDecomposition
     /// DESTROYS its input array. Do not reuse the returned array after passing it.</para></summary>
     public static Complex[] BuildUniformLColumnMajorRaw(CoherenceBlock block, double J)
     {
+        int Mtot = block.Basis.MTotal;
+        var lRaw = new Complex[(long)Mtot * Mtot];
+        ForEachUniformLTerm(block, J, (row, col, value) => lRaw[(long)col * Mtot + row] += value);
+        return lRaw;
+    }
+
+    /// <summary>The uniform-J Liouvillian of <see cref="BuildUniformLAt"/>, stored by its band alone. A hop on the q side
+    /// moves the flat index p·Mq + q by less than Mq, a hop on the p side by a multiple of Mq. With one excitation on the
+    /// p side (n = 1) that multiple is one: the band is Mq = C(N, 2) wide to either side, out of N·C(N, 2) rows.</summary>
+    public static Numerics.ComplexBandMatrix BuildUniformLBand(CoherenceBlock block, double J)
+    {
+        int width = 0;
+        ForEachUniformLTerm(block, J, (row, col, _) => width = Math.Max(width, Math.Abs(row - col)));
+        var band = new Numerics.ComplexBandMatrix(block.Basis.MTotal, width, width);
+        ForEachUniformLTerm(block, J, band.Add);
+        return band;
+    }
+
+    /// <summary>Every term of L = D + J · Σ_b M_h_per_bond[b] as (row, column, value), column by column: the diagonal,
+    /// then the hops on the p side and on the q side.</summary>
+    private static void ForEachUniformLTerm(CoherenceBlock block, double J, Action<int, int, Complex> term)
+    {
         int N = block.N;
         double gamma0 = block.GammaZero;
         BlockBasis basis = block.Basis;
-        int Mtot = basis.MTotal;
-
-        var lRaw = new Complex[(long)Mtot * Mtot];
 
         var pFlips = new Dictionary<long, (int Bond, long Flipped)[]>(basis.Mp);
         foreach (long p in basis.StatesP) pFlips[p] = BondFlipTargets(p, N).ToArray();
@@ -204,22 +223,10 @@ public sealed class BlockLDecomposition
             {
                 int colFlat = basis.FlatIndex(p, q);
                 int hd = BitOperations.PopCount((ulong)(p ^ q));
-                // Diagonal: (row, col) = (colFlat, colFlat), column-major index colFlat*Mtot + colFlat.
-                lRaw[(long)colFlat * Mtot + colFlat] = new Complex(-2.0 * gamma0 * hd, 0.0);
-
-                foreach (var (_, pFlipped) in pFlips[p])
-                {
-                    int rowFlat = basis.FlatIndex(pFlipped, q);
-                    lRaw[(long)colFlat * Mtot + rowFlat] += hopP;
-                }
-                foreach (var (_, qFlipped) in qFlips[q])
-                {
-                    int rowFlat = basis.FlatIndex(p, qFlipped);
-                    lRaw[(long)colFlat * Mtot + rowFlat] += hopQ;
-                }
+                term(colFlat, colFlat, new Complex(-2.0 * gamma0 * hd, 0.0));
+                foreach (var (_, pFlipped) in pFlips[p]) term(basis.FlatIndex(pFlipped, q), colFlat, hopP);
+                foreach (var (_, qFlipped) in qFlips[q]) term(basis.FlatIndex(p, qFlipped), colFlat, hopQ);
             }
         }
-
-        return lRaw;
     }
 }

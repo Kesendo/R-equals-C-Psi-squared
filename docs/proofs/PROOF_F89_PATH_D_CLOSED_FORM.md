@@ -417,7 +417,7 @@ The claim is constructed as a Schicht-1 bridge consuming `F89UnifiedFaClosedForm
 
 ### Verification Stretching
 
-The formula is verified bit-exact at k=3..24 (22 points; tables above) and, read off the numerical block, at **k=25..30**. At k=31, 32 that reading misses its 1e-4 integrality tolerance by ~1.5-2e-4: `PredictDenominatorDeviationDiagnosticTests` finds the deviation to follow the conditioning of the Vandermonde solve (Θ(cond(V)·ε)), the precision floor of the degree-16 extraction and no disagreement with D_k. The Chebyshev pipeline has no such floor and gives the formula's D_k there exactly. Cost per data point: ~30s for k≤24, ~2min for k≤32, ~10min for k≤40 (eigendecomp at block dim 7500 → 20000+); the k≥28 stretch uses `BuildFaOnly` targeted inverse iteration, not full zgeev.
+The formula is verified bit-exact at k=3..24 (22 points; tables above) and, read off the numerical block, at **k=25..30**. At k=31, 32 that reading misses its 1e-4 integrality tolerance, with deviations of 4e-4 and 2e-4: `PredictDenominatorDeviationDiagnosticTests` finds the deviation to follow the conditioning of the Vandermonde solve (Θ(cond(V)·ε)), the precision floor of the degree-16 extraction and no disagreement with D_k. The Chebyshev pipeline has no such floor and gives the formula's D_k there exactly. The readings from k=25 on use `BuildFaOnly`, inverse iteration on the band of the block, and no full eigendecomposition: about 25 s at k=30 (block dimension 14415), 36 s at k=32 (17424).
 
 ---
 

@@ -73,6 +73,18 @@ public static class MklDirect
         byte* trans, int* n, int* nrhs, Complex* a, int* lda,
         int* ipiv, Complex* b, int* ldb, int* info);
 
+    // zgbtrf: LU factorization of a band matrix (LP64). zgbtrs: solve using its factors (LP64).
+    [DllImport("libopenblas", CallingConvention = CallingConvention.Cdecl,
+        EntryPoint = "zgbtrf_", ExactSpelling = true)]
+    private static extern unsafe void zgbtrf_openblas(
+        int* m, int* n, int* kl, int* ku, Complex* ab, int* ldab, int* ipiv, int* info);
+
+    [DllImport("libopenblas", CallingConvention = CallingConvention.Cdecl,
+        EntryPoint = "zgbtrs_", ExactSpelling = true)]
+    private static extern unsafe void zgbtrs_openblas(
+        byte* trans, int* n, int* kl, int* ku, int* nrhs, Complex* ab, int* ldab,
+        int* ipiv, Complex* b, int* ldb, int* info);
+
     // zgemm: C = alpha·op(A)·op(B) + beta·C (LP64, column-major).
     [DllImport("libopenblas", CallingConvention = CallingConvention.Cdecl,
         EntryPoint = "zgemm_", ExactSpelling = true)]
@@ -627,6 +639,45 @@ public static class MklDirect
             throw new InvalidOperationException($"zgetrs failed: info={info} (illegal argument).");
 
         log?.Invoke($"zgetrs solve complete (trans={(char)trans}).");
+    }
+
+    /// <summary>LU-factorizes an n × n band matrix in place via LAPACK zgbtrf (LP64, OpenBLAS), with partial pivoting.
+    /// 'band' is column-major with 2·lower + upper + 1 places per column (<see cref="ComplexBandMatrix"/> has the layout)
+    /// and is overwritten by the factors; 'ipiv' (length ≥ n) receives the 1-based pivot rows. Both go into
+    /// <see cref="BandLuSolveRaw"/>.</summary>
+    public static unsafe void BandLuFactorizeRaw(Complex[] band, int n, int lower, int upper, int[] ipiv)
+    {
+        EnsureThreadsConfigured();
+        if (ipiv.Length < n)
+            throw new ArgumentException($"ipiv must have length >= {n}; got {ipiv.Length}.", nameof(ipiv));
+
+        int m = n, leading = 2 * lower + upper + 1, info = 0;
+        fixed (Complex* pBand = band)
+        fixed (int* pIpiv = ipiv)
+            zgbtrf_openblas(&m, &n, &lower, &upper, pBand, &leading, pIpiv, &info);
+
+        if (info != 0)
+            throw new InvalidOperationException(
+                $"zgbtrf failed: info={info} " + (info < 0 ? "(illegal argument)" : "(U is exactly singular)") + ".");
+    }
+
+    /// <summary>Solves A·x = b, or A†·x = b, in place with the factors from <see cref="BandLuFactorizeRaw"/>, via LAPACK
+    /// zgbtrs (LP64, OpenBLAS). 'b' (length ≥ n) is overwritten with x.</summary>
+    public static unsafe void BandLuSolveRaw(
+        Complex[] band, int n, int lower, int upper, int[] ipiv, Complex[] b, bool conjugateTranspose)
+    {
+        if (b.Length < n)
+            throw new ArgumentException($"b must have length >= {n}; got {b.Length}.", nameof(b));
+
+        byte trans = conjugateTranspose ? (byte)'C' : (byte)'N';
+        int one = 1, leading = 2 * lower + upper + 1, info = 0;
+        fixed (Complex* pBand = band)
+        fixed (int* pIpiv = ipiv)
+        fixed (Complex* pB = b)
+            zgbtrs_openblas(&trans, &n, &lower, &upper, &one, pBand, &leading, pIpiv, pB, &n, &info);
+
+        if (info != 0)
+            throw new InvalidOperationException($"zgbtrs failed: info={info} (illegal argument).");
     }
 
     /// <summary>

@@ -64,13 +64,14 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
     }
 
     /// <summary>Build the F_a-mode sigma anatomy via targeted inverse iteration on the
-    /// analytically-known F_a eigenvalues (Re(λ) = −2γ₀, Im(λ) = (J/2)·y_n), using dense
-    /// LU instead of a full dense zgeev. Produces ONLY the floor(N/2) F_a witnesses — the
+    /// analytically-known F_a eigenvalues (Re(λ) = −2γ₀, Im(λ) = (J/2)·y_n), using a
+    /// band LU instead of a full dense zgeev. Produces ONLY the floor(N/2) F_a witnesses — the
     /// rest of the spectrum is never computed.
     /// <para>Use at large N where a full zgeev is infeasible: zgeev's QR/Schur iteration
     /// (zhseqr) is sequential, so a single dim-17424 decomposition is hours. The inverse
-    /// iteration here is dense LU (zgetrf), which is BLAS-3 and threads. For small N, or
-    /// when the full spectrum is needed, use <see cref="Build"/>.</para>
+    /// iteration factorizes the band alone (<see cref="ComplexBandMatrix"/>: 528 places to either side
+    /// of the diagonal at that dimension). For small N, or when the full spectrum is needed, use
+    /// <see cref="Build"/>.</para>
     /// <para>Agrees within 1e-9 with the <see cref="Build"/> zgeev path for the
     /// F_a σ values at path-3..9; see <c>C2FullBlockSigmaAnatomyTests</c>.</para></summary>
     public static C2FullBlockSigmaAnatomy BuildFaOnly(CoherenceBlock block, double q = DefaultQ)
@@ -315,8 +316,8 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
         int mTotal = basis.MTotal;
         int nBlock = block.N;
 
-        // L as a column-major raw Complex[]; kept intact for per-mode cloning + Rayleigh matvec.
-        Complex[] lRaw = BlockLDecomposition.BuildUniformLColumnMajorRaw(block, j);
+        // L by its band; kept intact for the shifted factorizations and the Rayleigh product.
+        ComplexBandMatrix L = BlockLDecomposition.BuildUniformLBand(block, j);
 
         ComplexVector probeVec = DickeBlockProbe.Build(block);
         Complex probeConst = probeVec[0];   // uniform Dicke probe: every entry identical
@@ -327,10 +328,10 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
         // 15 steps: at large N the c=2 block spectrum is dense, so fixed-shift
         // inverse iteration converges slower (the gap to the nearest non-target eigenvalue
         // shrinks). 15 steps drive the eigenvector residual well below the Vandermonde-
-        // conditioning floor, so the D_k integrality deviation of ~1.5-2e-4 at k>=31 is
+        // conditioning floor, so the D_k integrality deviation of 2e-4 to 4e-4 at k=31, 32 is
         // the amplification by cond(V) alone, not mixed with sigma-extraction error
         // (PredictDenominatorDeviationDiagnosticTests).
-        // Each extra step is one cheap zgetrs on the already-computed LU factors.
+        // Each extra step is one cheap solve on the already-computed LU factors.
         const int inverseIterationSteps = 15;
         const double rayleighResidualSanityTolerance = 1e-6;
 
@@ -342,19 +343,14 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
             // Analytic F_a eigenvalue: Re = −2γ₀, Im = (J/2)·y_n (F90 bridge: F89-J = F86-J/2).
             Complex shift = new Complex(-2.0 * block.GammaZero, 0.5 * j * yN);
 
-            // (L − shift·I): clone L, subtract shift from the diagonal, LU-factorize in place.
-            Complex[] shifted = (Complex[])lRaw.Clone();
-            for (int r = 0; r < mTotal; r++)
-                shifted[(long)r * mTotal + r] -= shift;
-            var ipiv = new int[mTotal];
-            MklDirect.LuFactorizeRaw(shifted, mTotal, ipiv);
+            var shifted = L.FactorizeShifted(shift);
 
             // Right eigenvector: inverse-iterate (L − shift·I) vr = vr.
             var vr = new Complex[mTotal];
             Array.Fill(vr, Complex.One);
             for (int step = 0; step < inverseIterationSteps; step++)
             {
-                MklDirect.LuSolveRaw(shifted, mTotal, ipiv, vr, conjugateTranspose: false);
+                shifted.Solve(vr, conjugateTranspose: false);
                 NormalizeInPlace(vr);
             }
 
@@ -363,7 +359,7 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
             Array.Fill(vl, Complex.One);
             for (int step = 0; step < inverseIterationSteps; step++)
             {
-                MklDirect.LuSolveRaw(shifted, mTotal, ipiv, vl, conjugateTranspose: true);
+                shifted.Solve(vl, conjugateTranspose: true);
                 NormalizeInPlace(vl);
             }
 
@@ -393,7 +389,7 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
 
             // Rayleigh quotient λ = (vl^H · L · vr) / (vl^H · vr) for the witness eigenvalue,
             // plus a coarse residual sanity gate ‖L·vr − λ·vr‖ / ‖vr‖.
-            Complex[] lvr = DenseMatVecColumnMajor(lRaw, vr, mTotal);
+            Complex[] lvr = L.Multiply(vr);
             Complex vlHlvr = Complex.Zero;
             for (int r = 0; r < mTotal; r++)
                 vlHlvr += Complex.Conjugate(vl[r]) * lvr[r];
@@ -438,21 +434,6 @@ public sealed class C2FullBlockSigmaAnatomy : Claim
         double inv = 1.0 / Math.Sqrt(sumSq);
         for (int i = 0; i < v.Length; i++)
             v[i] *= inv;
-    }
-
-    /// <summary>Dense matrix-vector product L·v for a column-major L of length n²:
-    /// result[i] = Σ_j L[i,j]·v[j] = Σ_j lRaw[(long)j·n + i]·v[j].</summary>
-    private static Complex[] DenseMatVecColumnMajor(Complex[] lRaw, Complex[] v, int n)
-    {
-        var result = new Complex[n];
-        for (int col = 0; col < n; col++)
-        {
-            Complex vCol = v[col];
-            long colBase = (long)col * n;
-            for (int row = 0; row < n; row++)
-                result[row] += lRaw[colBase + row] * vCol;
-        }
-        return result;
     }
 
     public override string DisplayName =>
