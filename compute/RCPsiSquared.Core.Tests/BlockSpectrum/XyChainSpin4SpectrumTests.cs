@@ -234,16 +234,38 @@ public class XyChainSpin4SpectrumTests
         Assert.True(ratios.Max() <= 30 * ratios.Min(), $"the ratio to ε·S spreads by {ratios.Max() / ratios.Min():G3} > 30");
     }
 
-    /// <summary>A budget that holds only the largest matrix (real, 8·n² bytes, the generic hops taking
-    /// the real route): no solves hold more than it at once, the
-    /// others wait while the largest runs, and the result is the same bit for bit (the same matrices
-    /// through dgeev on the same thread count; only the order of the solves differs); a budget one byte below the
-    /// largest matrix is refused before any solve. N = 8, so that the largest solve lasts long enough
-    /// for the next to find it running.</summary>
-    [SkippableFact]
-    public void MemoryBudget_WaitsWhenTight_AndRefusesWhenTooSmall()
+    /// <summary>A second solve waits while the first holds the bytes it needs, and goes on once they are
+    /// free. Two threads of the test's own: whether two solves of a real run meet is up to the machine's
+    /// load.</summary>
+    [Fact]
+    public void ByteBudget_ASolveWaitsUntilItsBytesAreFree()
     {
-        Skip.If(BlockSolveParallelism.Outer < 2, "one solve at a time: nothing can wait");
+        var patience = TimeSpan.FromMinutes(1);
+        var budget = new XyChainSpin4Spectrum.ByteBudget(100);
+        budget.Acquire(70);
+        budget.Acquire(30);
+        Assert.Equal((100L, 0), (budget.PeakBytes, budget.Waits));
+        budget.Release(30);
+
+        using var through = new ManualResetEventSlim();
+        var second = new Thread(() => { budget.Acquire(31); through.Set(); }) { IsBackground = true };
+        second.Start();
+        Assert.True(SpinWait.SpinUntil(() => budget.Waits == 1, patience), "31 bytes were asked for with 30 free, and nobody waited");
+        Assert.False(through.IsSet);
+
+        budget.Release(70);
+        Assert.True(through.Wait(patience), "the bytes are free and the solve still waits");
+        Assert.Equal(100L, budget.PeakBytes);
+    }
+
+    /// <summary>A budget that holds only the largest matrix (real, 8·n² bytes, the generic hops taking
+    /// the real route): what the solves hold at once peaks at exactly that matrix, and the result is the
+    /// same bit for bit (the same matrices through dgeev on the same thread count; only the order of the
+    /// solves differs); a budget one byte below the largest matrix is refused before any solve. That a
+    /// solve keeps its bytes until it has ended is read in ComputeComponents, not measured here.</summary>
+    [Fact]
+    public void MemoryBudget_HoldsTheLargestMatrix_AndRefusesWhenTooSmall()
+    {
         const int N = 8;
         var hops = Hops(N); var gammas = Rates(N);
         long largest = (long)XyChainSpin4Spectrum.Components(N).Max(c => c.Dimension);
@@ -252,8 +274,7 @@ public class XyChainSpin4SpectrumTests
         var tight = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, budget, log: _ => Interlocked.Increment(ref solves));
         var (peak, waits) = XyChainSpin4Spectrum.LastBudgetUse;
         _out.WriteLine($"N={N}: budget {budget} bytes, peak held {peak}, waits {waits}, solves {solves}");
-        Assert.True(peak <= budget, $"the solves held {peak} bytes at once, more than the budget {budget}");
-        Assert.True(waits > 0, "no solve waited although the budget holds only the largest matrix");
+        Assert.Equal(budget, peak);
         var roomy = XyChainSpin4Spectrum.ComputeComponents(hops, gammas, log: null)
             .ToDictionary(c => (c.TwoJEta, c.TwoJSpin));
         foreach (var c in tight)

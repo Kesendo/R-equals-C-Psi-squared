@@ -1211,7 +1211,7 @@ public static class XyChainSpin4Spectrum
     /// <summary>Bytes the solves may hold at once: a solve waits until its matrix fits. The caller
     /// refuses a matrix larger than the whole budget, so a solve that finds nothing else running
     /// always fits.</summary>
-    private sealed class ByteBudget
+    internal sealed class ByteBudget
     {
         private readonly object _gate = new();
         private readonly long _total;
