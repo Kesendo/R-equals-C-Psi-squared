@@ -9190,3 +9190,14 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** Why ψ_3's sum at the end bond is small at both ends; why the part that +δJ and −δJ share is positive at δJ = 0.1.
 - **Shapes.** New: 700, a reason that would carry the excluded case too; 701, a law of scaling read off the largest of several places.
 - **Anchor:** the page; `simulations/ptf_change_against_light.py`. Landed in 73d58990.
+
+## 2027-01-01, a reach written in a unit nobody had varied, and a check that cannot reject the case it is built for
+
+- **The object.** `DefectDecoder` and the painters' comments around it in `compute/RCPsiSquared.Diagnostics/Foundation/`: how large a change δJ of a bond the painters read on a straight line.
+- **What was wrong.** The decoder gave its reach as |δJ| ≲ 0.1·J and called the calibration at δJ = 0.02 "well inside the perturbative window". J and γ had stood at 1 and 0.05, so nothing could tell which of the two the bound belongs to. It belongs to the light: α − 1 leaves its line at a ratio of δJ to γ, by about a tenth at 0.3·γ, and 0.1·J is twice that light. The test beside it already noted a strength 80 % off at δJ = 0.05.
+- **In the repair.** Why the decoder fails in weaker light was told three times, each time with a cause that did not carry it: too few time points, points that take the beat "only" twice per period (it is the coincidence with two that hurts, fewer does not), a calibration large against the light (at γ = 0.05 it is that already, and there the decoder holds). The sentence now says only that weaker light is not covered. And "within about 15 %" was read off three lights; at γ = 0.12 and five sites it is 20 %.
+- **What the same yardstick did not explain.** I expected δJ/γ to rule `StoneSurvivorClosureWitness` too. There it is the fit: the node's purity stands still, every α fits it alike, and the search stops at the same place whatever δJ is.
+- **How caught.** The yardstick by the page `docs/proofs/PROOF_PTF_CHANGE_AGAINST_LIGHT.md`; the rest in two rounds, three readers, each with a rebuild of the painters of their own. The flat node was found on the letter cube. The last cuts are deletions, and no fresh reader has read the text since.
+- **Left open.** The painters' check for usable sites compares f = (α − 1)/δJ at δJ and at δJ/2 and allows a difference of 0.5·(|f at δJ/2| + 0.5). If α does not move with δJ, the second f is twice the first and the difference always passes. Only the cap |f| ≤ 10 keeps such a site out, and from δJ ≈ 0.09 on it no longer does. The rule stands in the C# painters and in `simulations/framework/workflows/ptf.py`, unchanged.
+- **Shapes.** New: 702, a bound given in a unit that was never varied; 703, an allowance that grows with the value under test. Known: 60, a side-claim repaired a third time, cut.
+- **Anchor:** `DefectDecoderTests`, `SingleExcitationPainterDictionaryTests`. Landed in fa46e9ec and 747562a5.
