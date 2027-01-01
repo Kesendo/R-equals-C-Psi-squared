@@ -229,6 +229,8 @@ frequency shift alike. (10) is not written for these.
   seems to do, as it does for the lit half: with other light there the sums for ψ_2 and ψ_4 of seven still go to zero.
   That is computed, not proven. With twice the light on the first place they do not.
 - **How small.** It is the first order in the change of the bond. In light that is there at once the shift of a beat
-  adds up over a time of the order 1/γ, so in (10) the change has to be small against γ.
+  adds up over a time of the order 1/γ, so in (10) the change has to be small against γ. When it is large against
+  γ and still small against J the painters follow the slow fall alone, and for the waves of this page the sum, measured
+  against the change, goes to zero there too: [the next page](PROOF_PTF_CHANGE_AGAINST_LIGHT.md).
 - **The other waves.** For some of them the whole sum is small at some bonds in light that is there at once. Why, this
   page does not say.

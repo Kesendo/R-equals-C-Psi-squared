@@ -28,9 +28,11 @@ Searched, nothing on which waves close: docs/GLOSSARY.md, compute/RCPsiSquared.C
 Painters sit along a chain, one at each site, and each paints the purity of her own site
 ([Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md)). When one bond of the chain is changed a
 little, some of them hurry and some linger, and a factor α on each one's clock says by how much. Do the hurrying and the
-lingering cancel, Σ ln α = 0? For the whole canvas that is no law, save for some waves in [weak light that comes up
-slowly](PROOF_PTF_SLOW_LIGHT_CLOSURE.md). In light that is there at once it nearly holds for some waves and bonds, and
-why it does we do not know.
+lingering cancel, Σ ln α = 0? For the whole canvas that is no law. For some waves Σ ln α, measured against the change,
+goes to zero in two limits of weak light, over a window that grows as 1/γ: [light that comes up
+slowly](PROOF_PTF_SLOW_LIGHT_CLOSURE.md), and light that is there at once when [a small change is large against
+it](PROOF_PTF_CHANGE_AGAINST_LIGHT.md). Away from these it nearly holds for some waves and bonds, and why it does we do
+not know.
 
 The purity of a site is ½ + ½z² + ½(x² + y²), with x, y and z the expectation values of its Pauli letters: every
 canvas has a shadow, ½z², and a lit half, ½(x² + y²). For the lit half alone it *is* a law, for some waves, at first
@@ -198,4 +200,5 @@ Places 2 and 6 cancel, and 1, 3, 5 and 7 cancel.
   purity, summed over all seven places, has the largest first order of the seven waves, 2.1. So this page does not
   explain why the whole sum stays small for other waves at some bonds. The 2.1 is for light that is there at once. In
   the limit of weak light that comes up slowly the shadow does join in, for the same waves: [the whole canvas in slow
-  light](PROOF_PTF_SLOW_LIGHT_CLOSURE.md).
+  light](PROOF_PTF_SLOW_LIGHT_CLOSURE.md). In weak light that is there at once it does so when [a small change is
+  large against it](PROOF_PTF_CHANGE_AGAINST_LIGHT.md). Both are for a window that grows as 1/γ.

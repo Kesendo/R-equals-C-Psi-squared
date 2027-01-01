@@ -295,7 +295,9 @@ turns them too, at γ₀ = 0.01 and at 0.05; what it leaves of the beat, 3/π² 
 **Other starts.** In weak light without any beats the first orders of ln α, added up over the seats, give zero at every
 bond for the starts ψ_k whose zeros, the two just beyond the ends counted with them, stand two, three or four bonds
 apart: [the whole canvas in slow light](../../docs/proofs/PROOF_PTF_SLOW_LIGHT_CLOSURE.md). The page also says what the
-beats add when the light is there at once.
+beats add when the light is there at once. They add it as long as the change is small against the light. When it is
+[large against the light](../../docs/proofs/PROOF_PTF_CHANGE_AGAINST_LIGHT.md) and still small against J, each seat
+follows the slow fall alone.
 
 ## 6. Where it ends
 
