@@ -344,6 +344,25 @@ public static class InspectCommand
         return new QuditPartialPalindromeWitness(d, n, gamma);
     }
 
+    /// <summary>The one-ratio chain of PROOF_ONE_RATIO_STEADY_CURRENT.md, exact. Args: <c>--N</c> (default 4),
+    /// <c>--drive R|B</c>, and the fractions <c>--tau</c>, <c>--J</c>, <c>--rate</c> written p/q.</summary>
+    private static IInspectable BuildOneRatioRoot(ArgParser p, int n)
+    {
+        var drive = (p.OptionalString("drive") ?? "R").Trim().ToUpperInvariant() switch
+        {
+            "R" => OneRatioSteadyCurrentWitness.DriveKind.ReturnJump,
+            "B" => OneRatioSteadyCurrentWitness.DriveKind.TwoBaths,
+            var other => throw new ArgumentException($"--drive must be R or B; got '{other}'"),
+        };
+        RCPsiSquared.Core.Numerics.BigRational? Fraction(string key)
+        {
+            if (p.OptionalString(key) is { } text) return OneRatioSteadyCurrentWitness.ParseRational(text);
+            if (p.HasFlag(key)) throw new ArgumentException($"--{key} needs a value written p/q");
+            return null;
+        }
+        return new OneRatioSteadyCurrentWitness(n, drive, Fraction("tau"), Fraction("J"), gamma: null, Fraction("rate"));
+    }
+
     /// <summary>The eigenVECTOR holonomy around the (1,2)-block defective seed (i⁴=1 memory loop): encircle
     /// the EP q* in the complex plane and recompute the frame-monodromy of the two coalescing eigenvectors
     /// in the biorthogonal vᵀv gauge. Arg: <c>--N</c> (default 5; the full 50-dim block tracks cleanly).
@@ -973,6 +992,18 @@ public static class InspectCommand
             c => BuildBetweenRoot(c.Parser, c.N)),
         new("qudit", "F121 qudit partial palindrome, recomputed live",
             c => BuildQuditRoot(c.Parser), RequiresN: false),
+        new("oneratio", "ONE RATIO OF STEP TO WIDTH (proof PROOF_ONE_RATIO_STEADY_CURRENT.md, witness " +
+            "OneRatioSteadyCurrentWitness): a hopping chain J·Σ(XX + YY) + Σ h_n Z_n under Z-dephasing at a rate per site, " +
+            "with a steady current kept by a return jump from the last site to the first (one excitation) or by two baths at the ends. " +
+            "Where the energy step of every bond, 2(h_(n+1) − h_n), stands in one ratio τ to its pair width, " +
+            "2(γ_n + γ_(n+1)) plus the drive's share, the one-body matrix ⟨c_b†c_a⟩ of the steady state holds no entry beyond nearest neighbours, every " +
+            "neighbour entry is (τ + i)·η/(4J), and the current η is the classical hopping value, at every J. Recomputed " +
+            "live and exactly over ℚ(i): the bridge from the full Lindbladian at N = 3, the steady state by elimination, " +
+            "the closed form against it, and a control with another ratio on one bond, whose far entries must appear. " +
+            "Args: --N (default 4, from 3 to 8), --drive R|B (default R), --tau p/q (default 1), --J p/q (default 1), " +
+            "--rate p/q (default 1)",
+            c => BuildOneRatioRoot(c.Parser, c.Parser.HasFlag("N") ? c.N : 4),
+            RequiresN: false, HonorsOptionalN: true),
         new("blind", "F157 THE BLIND SEAT (proof PROOF_BLIND_SEAT_SPAN_AND_NODE_LEMMA.md, claim " +
             "SeatCutBlindnessClaim): put the watching on ONE seat and count what it cannot touch, " +
             "blind(j) = N − rank of the seat's Krylov matrix, read live from GF(p) ranks at two primes with no " +

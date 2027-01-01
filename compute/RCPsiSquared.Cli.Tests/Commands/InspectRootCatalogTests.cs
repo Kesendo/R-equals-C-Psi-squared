@@ -136,6 +136,29 @@ public class InspectRootCatalogTests
     }
 
     [Fact]
+    public void Catalog_OneRatioFactory_BuildsTheLiveWitness_ThePageExampleAndTheArguments()
+    {
+        var entry = InspectCommand.Catalog.Single(e => e.Name == "oneratio");
+        Assert.False(entry.RequiresN);
+        Assert.True(entry.HonorsOptionalN);
+        Assert.Contains("PROOF_ONE_RATIO_STEADY_CURRENT", entry.Description);
+        var ctx = new InspectRootContext(new ArgParser(Array.Empty<string>()), N: 1,
+            WithQSweep: false, WithMeasured: false, QGridPoints: null);
+        var root = Assert.IsType<OneRatioSteadyCurrentWitness>(entry.Factory(ctx));
+        Assert.Equal(4, root.N);                                        // the default, not the context's N
+        Assert.Contains("8/53", root.Summary);
+        Assert.Contains("ALL HOLD", root.Summary);
+
+        var args = new ArgParser(new[] { "--N", "5", "--drive", "B", "--tau", "-7/4", "--J", "7/13", "--rate", "4/17" });
+        var ctx2 = new InspectRootContext(args, N: 5, WithQSweep: false, WithMeasured: false, QGridPoints: null);
+        var root2 = Assert.IsType<OneRatioSteadyCurrentWitness>(entry.Factory(ctx2));
+        Assert.Equal(5, root2.N);
+        Assert.Equal(OneRatioSteadyCurrentWitness.DriveKind.TwoBaths, root2.Drive);
+        Assert.Equal(OneRatioSteadyCurrentWitness.ParseRational("-7/4"), root2.Tau);
+        Assert.True(root2.AllHold);
+    }
+
+    [Fact]
     public void Catalog_WorldAndQudit_DoNotRequireN()
     {
         Assert.False(InspectCommand.Catalog.Single(e => e.Name == "world").RequiresN);
