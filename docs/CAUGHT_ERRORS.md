@@ -9179,3 +9179,14 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **How caught.** Five rounds, seven readers (2, 2, 1, 1, 1), each with code of their own. The repair after the last one is computed and gated, and no fresh reader has read it since.
 - **Shapes.** New: 699, a control that asks only for a large number.
 - **Anchor:** the page; `simulations/ptf_slow_light_closure.py`. Landed in 39d30116 and be6d6a68.
+
+## 2027-01-01, a reason that would have closed every wave, and a window that did not travel with its theorem
+
+- **The object.** `docs/proofs/PROOF_PTF_CHANGE_AGAINST_LIGHT.md`: in weak light that is there at once Σ ln α_i/δJ goes to zero for the waves whose whole canvas closes in slow light, when the small change δJ is large against the light. The theorem, its proof and both tables held in every reading; three readers rebuilt them with code of their own. What fell stood in the sentences around them and in one gate, all in the draft.
+- **Two reasons that carried too much.** The entry gave as the reason for the cancelling that the slow fall takes from one place what it gives to another. Weight does that for every wave, and ψ_1's slow falls add up to −1.61 per δJ at the end bond; what cancels is places of one height. And it said that a painter who lets the beat go misses something as large as the light. For a small change that would make her follow the beat alone; what she misses grows with the change and is capped at about the beat.
+- **Conditions left behind.** "For small x … the average of slow fall and tempos" holds without a swing, and six of the twelve rows below it have one (ψ_1 at the end bond: 0.91, where that average is 0.11). The comparison with the evolved chain is for half the difference of +δJ and −δJ; one sign alone is off by up to 0.11, and the page did not say which was meant. On the neighbours' pages the window was gone: it is fixed in s = 4γt, so it grows as 1/γ, while the painters' page keeps t ≤ 20.
+- **In the program.** A gate on how the bound falls read its largest value over the places. At N = 11 that place has no swing and falls like 1/x, and it hid the places that fall like 1/√x. Read place by place, the gate shows both.
+- **How caught.** Three rounds, six readers (3, 2, 1). The first reason by the reader with the letter cube, the second by a reader who put in a small change, the window by one who only collected conditions. The repairs after the last round are four short sentences, and no fresh reader has read them since.
+- **Left open.** Why ψ_3's sum at the end bond is small at both ends; why the part that +δJ and −δJ share is positive at δJ = 0.1.
+- **Shapes.** New: 700, a reason that would carry the excluded case too; 701, a law of scaling read off the largest of several places.
+- **Anchor:** the page; `simulations/ptf_change_against_light.py`. Landed in 73d58990.
