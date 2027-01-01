@@ -233,24 +233,29 @@ def beat_period(N):
     return np.pi / (np.cos(np.pi / (N + 1)) - np.cos(3 * np.pi / (N + 1)))
 
 
-def purities(J, gamma, window, late=0.0, rise=0.0, dt=0.05, every=2):
-    """Second solver: every seat's purity on a time grid; the light sets in at t = late and rises smoothly
+def second_solver(J, gamma, window, late=0.0, rise=0.0, dt=0.05, every=2, start=1):
+    """Every seat's population and |φ|² on a time grid; the light sets in at t = late and rises smoothly
     over the time rise."""
     N = len(J) + 1
     E, V = np.linalg.eigh(np.diag(J, 1) + np.diag(J, -1))
-    half, q = (V * np.exp(-1j * E * dt / 2)) @ V.T, parts.modes(N)[0]
-    rho, phi, out = np.outer(q, q).astype(complex), q.astype(complex), []
+    half, q = (V * np.exp(-1j * E * dt / 2)) @ V.T, parts.modes(N)[start - 1]
+    rho, phi, n, f2 = np.outer(q, q).astype(complex), q.astype(complex), [], []
     for k in range(int(round(window / dt)) + 1):
         if k % every == 0:
-            n = rho.diagonal().real
-            out.append(1 - n + n ** 2 / 2 + np.abs(phi) ** 2 / 2)
+            n.append(rho.diagonal().real)
+            f2.append(np.abs(phi) ** 2)
         t = (k + 0.5) * dt - late
         x = 0.0 if t < 0 else min(1.0, t / rise) if rise else 1.0
         g = gamma * x * x * (3 - 2 * x)
         rho = half @ rho @ half.conj().T
         rho = rho * np.where(np.eye(N) > 0, 1, np.exp(-4 * g * dt))
         rho, phi = half @ rho @ half.conj().T, half @ (np.exp(-2 * g * dt) * (half @ phi))
-    return np.array(out)
+    return np.array(n), np.array(f2)
+
+
+def purities(*args, **kwargs):
+    n, f2 = second_solver(*args, **kwargs)
+    return 1 - n + n ** 2 / 2 + f2 / 2
 
 
 def check_start():

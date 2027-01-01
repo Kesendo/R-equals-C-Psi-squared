@@ -19,10 +19,10 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 ///   δJ: the spectrum is kept mirror-symmetric (the mirror is the contract, not the eigenvalues).</item>
 ///   <item><b>The spectrum moves.</b> Unlike the crossover's frozen marks, the eigenvalues genuinely
 ///   drift with δJ. It is a real perturbation, not a similarity.</item>
-///   <item><b>The in-between is mixing, not rotation.</b> The first-order matrix elements
+///   <item><b>The in-between is more than a rotation.</b> The first-order matrix elements
 ///   ⟨W_s|V_L|M_{s'}⟩ have a protected kernel (the steady states, shift ≈ 0 by U(1)) but a live
-///   off-diagonal (the eigenvectors mix, the PTF α_i). A pure rotation would leave the off-diagonal
-///   near zero.</item>
+///   off-diagonal (the eigenvectors mix; the shifts and this mixing together make the PTF α_i). A pure rotation mixes
+///   too, but leaves the whole diagonal at zero.</item>
 /// </list>
 ///
 /// <para>A plain <see cref="IInspectable"/> (a live reading, not a Claim). N ≤ 6 (dense Liouvillian +
@@ -208,8 +208,8 @@ public sealed class JDefectField : IInspectable
                 payload: new InspectablePayload.Curve(
                     "spectrum movement from δJ=0", deltaJ, movement, "δJ", "max nearest |Δλ|"));
 
-            // 3. The mixing: the kernel is protected (U(1)) but the off-diagonal is alive (the in-between
-            // is eigenvector mixing, not a rotation). Two readings: the per-mode shift profile, the matrix.
+            // 3. The mixing: the kernel is protected (U(1)), most other marks shift (a rotation would leave
+            // them all) and the off-diagonal is alive. Two readings: the per-mode shift profile, the matrix.
             var (kernelCount, maxKernelShift) = KernelProtection();
             var shifts = Mixing.DiagonalShiftMagnitudes;
             var shiftVec = ComplexVector.Build.Dense(shifts.Count, i => new Complex(shifts[i], 0.0));

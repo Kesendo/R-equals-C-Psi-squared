@@ -13,9 +13,8 @@ at decreasing δJ shows that the Perspectival-Time-Field closure law
 coefficient Σ f_i ≡ lim_{δJ→0} Σ ln(α_i(δJ)) / δJ is **nonzero and
 state-dependent**, ranging from 0.05 (ψ_2) to 1.29 (|+⟩⁷) at N=7 with
 bond (0,1) defect. PTF's empirical observation that Σ_i ln(α_i) falls
-within ±0.05 at |δJ| ≤ 0.1 is consistent with a small but nonzero
-first-order coefficient combined with partial second-order cancellation,
-not with an exact conservation law.
+within about ±0.05 at |δJ| ≤ 0.1 for ψ_1 to ψ_3 at this bond is not the
+trace of an exact conservation law.
 
 This downgrades the closure-law aspect of PTF from "candidate Tier 1
 theorem" to "observed perturbative regularity that holds to ~5% at the
@@ -81,18 +80,26 @@ and reading off lim Σ ln(α_i) / δJ. Results (bond (0,1)):
 
 (Data from `simulations/results/eq014_first_order_scan.log`.)
 
+The light is there at full strength when the wave starts. If it rises
+smoothly over the first 4 time units, the four coefficients are −0.87,
+0.09, 0.24 and 1.46
+([script](../simulations/ptf_shifts_and_closure.py)).
+
 ## What this means for PTF
 
-1. The closure law **holds empirically within ±0.05** at δJ = 0.1 for the
-   four bonding-mode initial states (matches PTF Section 2.1).
+1. The closure law **holds empirically within ±0.05** at δJ = +0.1 for the
+   four bonding-mode initial states, with the defect at bond (0,1)
+   (matches PTF Section 2.1; at δJ = −0.1 ψ_4 gives 0.27, and with the
+   defect further in the same states reach 0.18 to 0.36).
 2. The closure law **does not hold as a first-order theorem**. Σ f_i is
    nonzero and state-dependent, with magnitudes between 0.05 and 1.3
    across the tested states.
-3. The small empirical values at δJ = 0.1 arise from a combination of
-   a first-order coefficient that happens to be small for some states
-   (ψ_2 ≈ 0.05) and partial cancellation against second-order O(δJ²)
-   terms for states where the first-order coefficient is large (ψ_1,
-   |+⟩⁷).
+3. The small empirical values at δJ = 0.1 have no common reason. For
+   ψ_2 the first-order coefficient happens to be small (≈ 0.05). For ψ_1
+   the first order alone gives 0.097, and the α_i have left their
+   first-order course, site 4 most of all, by 0.07; half of it remains
+   ([script](../simulations/ptf_shifts_and_closure.py)). For |+⟩⁷ nothing
+   is taken back: 0.128 is the first order itself.
 4. **The structural identity Σ f_i = 0 that would promote PTF to Tier 1
    is falsified.** Σ f_i depends on the state and is generically O(1).
 
@@ -131,8 +138,9 @@ the definitive first-order measurement.
 - Only the specific claim "Σ_i ln(α_i) = 0 as an exact first-order
   identity" is falsified.
 - PTF's other structural observations remain:
-  - eigenvalue protection for the slowest 22 modes (|Re λ| ≤ 0.1) is
-    exact to machine precision under Π-invariant J perturbations,
+  - the 8 steady modes and the decay rate 2γ₀ of the 98 modes next to
+    them do not change with the bonds; the frequencies of those 98 do
+    (PTF Section 3.2),
   - single-site purity does factor into an immune Z block plus a
     Z-dephased XY block (PTF Section 3),
   - the empirical per-site α_i pattern is reproducible and state-
@@ -145,8 +153,8 @@ the definitive first-order measurement.
 Update `hypotheses/PERSPECTIVAL_TIME_FIELD.md`:
 
 - Section 2.1 "closure law" paragraph: replace "state-independent
-  closure law ... within 0.05" with "state-independent empirical
-  regularity that holds to ±0.05 in the tested window and is **not**
+  closure law ... within 0.05" with "empirical regularity that holds
+  to about ±0.05 for ψ_1 to ψ_3 at bond (0,1) and is **not**
   a first-order theorem; Σ f_i is nonzero and state-dependent per
   EQ-014".
 - Tier status: keep **Tier 2**. The promotion to Tier 1 (explicit
@@ -154,7 +162,7 @@ Update `hypotheses/PERSPECTIVAL_TIME_FIELD.md`:
   via this route.
 - Open questions: replace "Analytical structure of the closure law"
   with "Why does the first-order coefficient Σ f_i happen to be small
-  (≤ 0.1) for bonding-mode states but large (1.3) for |+⟩⁷?"; this
+  (0.05) for ψ_2 but of order one for ψ_1 and |+⟩⁷?"; this
   is the surviving scientific puzzle.
 
 ## Scripts

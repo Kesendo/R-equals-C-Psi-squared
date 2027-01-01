@@ -51,8 +51,8 @@ Relation to typed knowledge (the two Klein axes are already in the registry):
   - bit_a → U(1) excitation conservation: elementary (X, Y flip spins; Z does not),
     the magnetization cousin of F61's n_XY-parity grading.
 The new content here is neither axis but their DISSOCIATION at the PTF closure:
-the closure rides on bit_a (U(1), PTF Layer 3.2 protection #1, the F4 stationary
-sector projectors) and is independent of protection #2 (Π-invariance) and
+the closure rides on bit_a (U(1), PTF Layer 3.2, point 1, the F4 stationary
+sector projectors) and is independent of Π-invariance and
 of the spectral palindrome. See experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md.
 """
 from __future__ import annotations
@@ -364,7 +364,7 @@ def phase2():
     print("  mirror-symmetric about −Σγ) yet BREAKS U(1) excitation conservation.")
     print("  So the PTF closure law that Phase 1 shows collapsing is NOT guarded")
     print("  by the spectral palindrome; it is guarded by U(1) sector conservation")
-    print("  (PTF doc Layer 3.2, protection #1: the stationary sector projectors).")
+    print("  (PTF doc Layer 3.2, point 1: the stationary sector projectors).")
     print("  The doc's premise 'a transverse field breaks Π' is imprecise: X breaks")
     print("  the protection via U(1), not via the mirror. The Z-field is the mirror")
     print("  image: it conserves U(1) but breaks the spectral palindrome (pairErr ≠ 0);")

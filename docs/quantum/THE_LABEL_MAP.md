@@ -114,7 +114,7 @@ The repository performing the same act on its own names.
 |---------------|-----------|-------|
 | C = "Consciousness", Ψ = "Possibility", R = "Reality" | C = coupling scalar / concurrence, Ψ = coherence, R = the CΨ² fixed point; philosophical names retired to legacy | [Glossary](../GLOSSARY.md) core notation (the owner), [The Interpretation](../THE_INTERPRETATION.md) (the retirement); [Mirror Theory](../../MIRROR_THEORY.md) keeps the reading at the front door, fenced as interpretation |
 | "Site-Local Time" (sites own their clocks) | "Perspectival Time Field"; the ψ₂ test falsified the label, every α_i survived; the naming note is the in-house protocol | [Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md) |
-| PTF closure law as a theorem | An empirical regularity (±0.05, perturbative window), not a theorem; the survivor at the right level is the chiral mirror rate law | [EQ-014 Findings](../../review/EQ014_FINDINGS.md), [PTF chiral mirror proof](../proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md) |
+| PTF closure law as a theorem | An empirical regularity (about ±0.05 for the modes ψ_1 to ψ_3, small defect at the end bond, N = 7), not a theorem; the survivor at the right level is the chiral mirror rate law | [EQ-014 Findings](../../review/EQ014_FINDINGS.md), [PTF chiral mirror proof](../proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md) |
 | γ-variation as gravity | A γ-variation whose K-invariance is the state's (Bell⁺ is a Heisenberg eigenstate, so J never enters its trajectory), not a general γ-scaling; the gravitational reading RETIRED | [Predictions](../PREDICTIONS.md) §8-9, [Gravitational Invariance](../../experiments/crossing/GRAVITATIONAL_INVARIANCE.md), [archived hypothesis](../../hypotheses/archive/GAMMA_TO_GRAVITY.md) |
 | The system as a channel | A finite response calculation, with “resonator,” inner/outer mirror, and round-trip retained only as an interpretive soundbox lens | [Resonance Not Channel](../../hypotheses/RESONANCE_NOT_CHANNEL.md), [The Interpretation](../THE_INTERPRETATION.md) (What Fell #8) |
 | One “V-Effect” mechanism | Two objects: the **V-Effect census** (finite N=3 classifier and precision-labelled historical bins) and the **F6 Q-edge gain** `V(N)=Q_max/Q_mean=1+cos(pi/N)`; neither supplies eigenmode ancestry or a cross-level causal arrow | [V-Effect Palindrome](../../experiments/mirror/V_EFFECT_PALINDROME.md), [D02](../proofs/derivations/D02_VEFFECT_QMAX_QMEAN.md) |
@@ -176,8 +176,8 @@ Caught by reviews; the chronological record is
   in [The Interpretation](../THE_INTERPRETATION.md); an acknowledged seam
   left open by design.
 - **EQ-014's level question:** the question itself is marked closed (the
-  closure law is not a theorem), but why Σ f_i is small for bonding-mode
-  states and order-unity for |+⟩^⊗7 is "a pattern in the data, not (yet) a
+  closure law is not a theorem), but why Σ f_i is small for the mode ψ_2
+  and order-unity for ψ_1 and |+⟩^⊗7 is "a pattern in the data, not (yet) a
   theorem" ([Emerging Questions](../../review/EMERGING_QUESTIONS.md)); the
   right name and level for that coefficient are unsettled.
 - **The agent register is half-swept.** Naming γ an eye is retired

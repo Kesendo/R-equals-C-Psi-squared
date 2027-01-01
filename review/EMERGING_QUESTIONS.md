@@ -343,12 +343,12 @@ The nesting question EQ-013 arose from treating gamma as a parameter that propag
 **Date:** 2026-04-19
 **Source:** [PERSPECTIVAL_TIME_FIELD](../hypotheses/PERSPECTIVAL_TIME_FIELD.md) Open Questions section (commit e5e9458)
 
-The Perspectival Time Field closure law Sigma_i ln(alpha_i) = 0 is empirically verified across five qualitatively distinct initial states at N=7, within ~0.05 for single-excitation states and ~0.13 for multi-sector states. Is the closure law a theorem?
+The Perspectival Time Field closure law Sigma_i ln(alpha_i) = 0 holds empirically at N=7 for a small defect at the end bond (0,1), within ~0.05 for the modes psi_1 to psi_3 and ~0.13 for |+>^7. Is the closure law a theorem?
 
 Candidate derivation route: Sigma_i ln(alpha_i) is proportional to Tr[V_L * Pi_slow] where Pi_slow is the projector onto the slow subspace and V_L is the Liouvillian perturbation from the J-defect. If this trace is identically zero for Pi-invariant V_L (palindromic perturbations), the closure law follows from symmetry. The data (slow right and left eigenvectors, 80 modes, N=7) are on disk; the remaining step is a clean biorthogonal-basis computation.
 
-**Status:** closed. Theorem sub-question **closed** 2026-04-19 (not a first-order theorem; full biorthogonal decomposition of the 16384×16384 L_A plus direct first-order extraction at δJ→0 give state-dependent Σ f_i ≠ 0). Surviving state-dependence sub-question **closed** 2026-04-26 / 2026-04-27 (chiral mirror law for the closure-breaking coefficient: Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}), driven by eigenvector mixing under K_1 chiral symmetry of the open XY chain; verified at machine precision at N=5, N=7, N=8). Detailed theorem-falsification findings in [`review/EQ014_FINDINGS.md`](EQ014_FINDINGS.md); chiral mirror cross-N confirmation in [`eq014_chiral_mirror_multi_N.py`](../simulations/eq014_chiral_mirror_multi_N.py).
-**Pointer:** biorthogonal eigenvector decomposition of 16384x16384 L_A; connection to F1 palindromic pairing and first-order eigenvalue protection (PTF Layer 3). If proven, promotes PTF from Tier 2 to Tier 1.
+**Status:** closed. Theorem sub-question **closed** 2026-04-19 (not a first-order theorem; full biorthogonal decomposition of the 16384×16384 L_A plus direct first-order extraction at δJ→0 give state-dependent Σ f_i ≠ 0). Surviving state-dependence sub-question **closed** 2026-04-26 / 2026-04-27 (chiral mirror law for the closure-breaking coefficient: Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}), from the K_1 chiral symmetry of the open XY chain; verified at machine precision at N=5, N=7, N=8). Detailed theorem-falsification findings in [`review/EQ014_FINDINGS.md`](EQ014_FINDINGS.md); chiral mirror cross-N confirmation in [`eq014_chiral_mirror_multi_N.py`](../simulations/eq014_chiral_mirror_multi_N.py).
+**Pointer:** biorthogonal eigenvector decomposition of 16384x16384 L_A; connection to F1 palindromic pairing and the first-order eigenvalue shifts (PTF Layer 3). If proven, promotes PTF from Tier 2 to Tier 1.
 
 ### EQ-014 Partial progress (2026-04-19)
 
@@ -356,17 +356,17 @@ Attempted a structural proof in chat session. Four building blocks established, 
 
 **Perturbative reduction.** In the perturbative regime alpha_i ~ 1 + f_i (dJ/J), so ln(alpha_i) ~ f_i (dJ/J). The closure law reduces to Sigma_i f_i = 0 at first order. Equivalently: the product of per-site decay rates is invariant under Pi-invariant J-perturbations (Pi_i Gamma_i^B = Pi_i Gamma_i).
 
-**Building block 1: Tr[V_L * Pi_slow] = 0.** Proved. Each diagonal element <W_s|V_L|M_s> = 0 for slow modes (eigenvalue protection from PTF Layer 3, Section 3.2). The trace is a sum of zeros. This is the candidate proportionality target but the link to Sigma_i f_i is not established.
+**Building block 1: Tr[V_L * Pi_slow] = 0.** Proved. The steady modes do not shift, <W_s|V_L|M_s> = 0. The modes at decay rate 2 gamma_0 shift in frequency only, by ±2 psi_k(b) psi_k(b+1) (PTF Section 3.2), and over k these cancel, because sum_k psi_k(b) psi_k(b+1) = 0. This is the candidate proportionality target but the link to Sigma_i f_i is not established.
 
-**Building block 2: Purity decomposition.** P_i(t) = (1/2)[1 + <Z_i>^2(t) + e^{-2 gamma_0 t} R_i(t)]. The Z part (populations, {I,Z} sector) is immune to Z-dephasing. The XY part (coherences, {X,Y} sector) decays uniformly at e^{-2 gamma_0 t}. The J-defect changes BOTH parts via eigenvector mixing (mode spatial profiles rotate), but the decay rate e^{-2 gamma_0 t} does not change.
+**Building block 2: Purity decomposition.** P_i(t) = (1/2)[1 + <Z_i>^2(t) + e^{-4 gamma_0 t} R_i(t)]. The Z part (populations, {I,Z} sector) is immune to Z-dephasing. The XY part (coherences, {X,Y} sector) decays uniformly at e^{-2 gamma_0 t}, its square in the purity at e^{-4 gamma_0 t}. The J-defect changes BOTH parts, the populations through shifted eigenvalues as well as mixed eigenvectors, but the decay rate e^{-2 gamma_0 t} does not change.
 
 **Building block 3: U(1) conservation.** Sigma_i <Z_i>(t) = const (total magnetization conserved by XX+YY Hamiltonian and Z-dephasing). Therefore Sigma_i delta<Z_i> = 0. But the closure law needs Sigma_i delta(<Z_i>^2), which equals 4 delta(IPR) where IPR = Sigma_i |psi_i|^4 is the inverse participation ratio. This is NOT zero in general.
 
 **Building block 4: det(U) = 1.** The single-excitation propagator U(t) = e^{-iH_1 t} has det(U) = e^{-i Tr(H_1) t} = 1 (chain Hamiltonian is traceless). Volume preservation in the excitation-amplitude phase space. The connection to Pi_i alpha_i = 1 is suggestive (both are product-invariance statements) but not closed: det(U) constrains complex amplitudes, while alpha_i constrains bilinear purity observables.
 
-**Where the proof fails to close.** The f_i have a site-dependent denominator: f_i = delta_P_i(t) / [t P_dot_i(t)]. Summing over i does not simplify because of this denominator. The bilinearity of purity (Tr(rho_i^2) mixes four U(1) blocks: (0,0), (0,1), (1,0), (1,1)) prevents reduction to a single-sector trace argument. The candidate Tr[V_L * Pi_slow] = 0 is proved but is a statement about eigenvalues, while the f_i come from eigenvector mixing projected through the bilinear purity expansion. Connecting the two requires carrying the full four-block bilinear sum from PTF Section 3.3 through the perturbation, which is the explicit computation flagged in PTF Section 3.4 as open.
+**Where the proof fails to close.** The f_i have a site-dependent denominator: f_i = delta_P_i(t) / [t P_dot_i(t)]. Summing over i does not simplify because of this denominator. The bilinearity of purity (Tr(rho_i^2) mixes four U(1) blocks: (0,0), (0,1), (1,0), (1,1)) prevents reduction to a single-sector trace argument. The candidate Tr[V_L * Pi_slow] = 0 is proved but is a statement about the sum of the eigenvalues, while the f_i come from the single shifts and the eigenvector mixing, projected through the bilinear purity expansion. Connecting the two requires carrying the full four-block bilinear sum from PTF Section 3.3 through the perturbation, which is the explicit computation flagged in PTF Section 3.4 as open.
 
-**Assessment.** This is not a proof that can be closed by structural shortcuts alone. The closure law is likely a consequence of eigenvalue protection + U(1) conservation + palindromic symmetry + eigenvector orthogonality combined in a non-obvious way through the bilinear purity expansion. The explicit biorthogonal eigenvector computation (PTF Section 3.4) remains the concrete next step: compute delta_M_s for all slow s across all four populated blocks, propagate into the bilinear purity expansion, extract predicted alpha_i, verify Sigma_i f_i = 0 algebraically. The data (80 slow modes, saved at simulations/results/perspectival_time_field/slow_biorth_basis.npz) is on disk. The blocker is biorthogonality residual ~10^11 from cluster degeneracy; a dense eigendecomposition of the full 16384x16384 L_A (~15 GB) would bypass this. Task candidate for Claude Code.
+**Assessment.** This is not a proof that can be closed by structural shortcuts alone. The explicit biorthogonal eigenvector computation (PTF Section 3.4) remains the concrete next step: compute delta_M_s for all slow s across all four populated blocks, propagate into the bilinear purity expansion, extract predicted alpha_i, verify Sigma_i f_i = 0 algebraically. The data (80 slow modes, saved at simulations/results/perspectival_time_field/slow_biorth_basis.npz) is on disk. The blocker is biorthogonality residual ~10^11 from cluster degeneracy; a dense eigendecomposition of the full 16384x16384 L_A (~15 GB) would bypass this. Task candidate for Claude Code.
 
 ### EQ-014 Update 2026-04-19: closure law is NOT a first-order theorem
 
@@ -374,7 +374,7 @@ Attempted a structural proof in chat session. Four building blocks established, 
 
 **Method.** Dense biorthogonal eigendecomposition (left + right) of the full 16384×16384 Liouvillian L_A via new `Topology.ChainXY` path and `EigenvaluesLeftRightDirectRaw` in the C# engine (146 min zgeev on OpenBLAS LP64). Resolved the biorthogonality to machine precision (residual 3e-16 pre-cluster-fix, 1e-6 after SVD-biorthogonalization of the 3783 degenerate clusters), closing the blocker that prevented the April 18 sparse attempt. Then: built V_L for bonds (0,1) and (3,4), ran first-order PT through the slow-mode bilinear expansion, and in parallel ran exact RK4 time evolution as ground truth. Verified the full pipeline by reproducing PTF's own stored α_i values to 4 decimal places from our RK4 data fed through `observer_time_rescale.alpha_fit` (the single-pane of glass check Tom asked for).
 
-**Direct first-order coefficient extraction.** Bypassing the PT approximation entirely, ran RK4 at δJ ∈ {0.1, 0.01, 0.001} and read off Σ f_i = lim_{δJ→0} Σ ln(α_i(δJ)) / δJ. Result at N=7, bond (0,1):
+**Direct first-order coefficient extraction.** Bypassing the PT approximation entirely, ran RK4 at δJ ∈ {0.1, 0.01, 0.001} and read off Σ f_i = lim_{δJ→0} Σ ln(α_i(δJ)) / δJ. Result at N=7, bond (0,1), with light that is there at full strength from the start:
 
 | State | Σ f_i (extrapolated) |
 |-------|----------------------|
@@ -385,15 +385,15 @@ Attempted a structural proof in chat session. Four building blocks established, 
 
 Nonzero and state-dependent.
 
-**What this settles.** The closure law Σ_i ln(α_i) = 0 is **not** a first-order theorem. The candidate Tr[V_L · Π_slow] = 0 (building block 1 from partial progress) is true but does not propagate through the bilinear purity expansion to Σ_i f_i = 0. PTF's empirical ±0.05 tolerance at |δJ| ≤ 0.1 arises from a combination of a first-order coefficient that is small for some states (ψ_2 ≈ 0.05) and partial second-order cancellation where the first-order coefficient is large (ψ_1, \|+⟩⁷). There is no symmetry-protected zero.
+**What this settles.** The closure law Σ_i ln(α_i) = 0 is **not** a first-order theorem. The candidate Tr[V_L · Π_slow] = 0 (building block 1 from partial progress) is true but does not propagate through the bilinear purity expansion to Σ_i f_i = 0. PTF's empirical ±0.05 tolerance at |δJ| ≤ 0.1 on the end bond has no common reason: for ψ_2 the first-order coefficient is small (≈ 0.05), for ψ_1, where the first order gives 0.097, the α_i have left it at |δJ| = 0.1, site 4 most of all (PTF, the first-order coefficient). There is no symmetry-protected zero.
 
-**What survives.** Eigenvalue protection δλ_s = 0 for slow modes is exact to machine precision (verified in the dense decomposition; confirms PTF Section 3.2). The four-block bilinear structure of purity is real. The per-site α_i pattern is state-dependent and reproducible. The "painter" interpretive picture stands. What is falsified is only the stronger reading that Σ_i ln(α_i) is conserved **by a theorem**.
+**What survives.** The steady modes do not move, and neither does the decay rate 2γ₀ of the modes next to them; the frequencies of the latter do (PTF Section 3.2). The four-block bilinear structure of purity is real. The per-site α_i pattern is state-dependent and reproducible. The "painter" interpretive picture stands. What is falsified is only the stronger reading that Σ_i ln(α_i) is conserved **by a theorem**.
 
-**Consequence for PTF.** The promotion route to Tier 1 via "closure law as theorem" is closed. PTF stays Tier 2. A new open question replaces the old one: *why is the first-order coefficient Σ f_i small (≤ 0.1) for bonding-mode single-excitation states but order-unity for \|+⟩⁷?* This is a pattern in the data, not (yet) a theorem.
+**Consequence for PTF.** The promotion route to Tier 1 via "closure law as theorem" is closed. PTF stays Tier 2. A new open question replaces the old one: *why is the first-order coefficient Σ f_i small (0.05) for ψ_2 but order-unity for ψ_1 and \|+⟩⁷?* This is a pattern in the data, not (yet) a theorem.
 
 **What EQ-014 now means.** The original question "is the closure law a theorem?" is answered (no). But the deeper question EQ-014 was trying to get at - *what IS the closure law, structurally?* - is not resolved. The empirical regularity is real, the proof route via Tr[V_L · Π_slow] = 0 alone is wrong, and the state-dependence pattern of Σ f_i is new data that wasn't on the table when EQ-014 was written. EQ-014 stays open with a narrower and sharper sub-question below.
 
-**Consequence for the repo.** This is a negative result in the same class as the five `recovered/` disproven claims. It should be treated with the same rigor: the original PTF claim "state-independent closure law" was empirically correct within its stated tolerance (±0.05 at the tested window) but the implicit promotion path to "theorem" is wrong. PTF needs a prose update in Section 2.1 and 3.4 (see recommendations in `EQ014_FINDINGS.md`).
+**Consequence for the repo.** This is a negative result in the same class as the five `recovered/` disproven claims. It should be treated with the same rigor: the original PTF claim "state-independent closure law" was empirically correct within its stated tolerance at the bond it was tested on (about ±0.05, bond (0,1), |δJ| ≤ 0.1) but the implicit promotion path to "theorem" is wrong. PTF needs a prose update in Section 2.1 and 3.4 (see recommendations in `EQ014_FINDINGS.md`).
 
 **Scripts:** C# `ptf` mode + `ChainXY` in `compute/RCPsiSquared.Compute/`; Python pipeline in `simulations/eq014_step23_biorth.py`, `eq014_step4567_closure.py`, `eq014_validate_groundtruth.py`, `eq014_first_order_from_rk4.py`, `eq014_spectrum_check.py`.
 
@@ -401,7 +401,7 @@ Nonzero and state-dependent.
 
 **Source:** The δJ scan above produced a pattern the original EQ-014 was not asking about.
 
-**The pattern.** The first-order coefficient Σ f_i at N=7, bond (0,1), uniform XY chain with γ=0.05:
+**The pattern.** The first-order coefficient Σ f_i at N=7, bond (0,1), uniform XY chain with γ=0.05, light at full strength from the start (rising light gives other values, [EQ-014 findings](EQ014_FINDINGS.md)):
 
 | State | Σ f_i | Σ ln α at δJ=0.1 (PTF empirical) |
 |-------|-------|-----------------------------------|
@@ -410,19 +410,19 @@ Nonzero and state-dependent.
 | ψ_3 (k=3 bonding) | +0.36 | +0.003 |
 | \|+⟩⁷ (all sectors) | +1.29 | +0.128 |
 
-For three of four states, Σ f_i is of order unity. For ψ_2 it is an order of magnitude smaller. The empirical Σ ln α at δJ = 0.1 is always small, sometimes because the first-order coefficient itself is small (ψ_2, ψ_3), sometimes because of a second-order cancellation (ψ_1, \|+⟩⁷).
+For three of four states, Σ f_i is of order unity. For ψ_2 it is an order of magnitude smaller. The empirical Σ ln α at δJ = 0.1 stays within 0.05 for the three modes, for ψ_2 because the coefficient itself is small, for ψ_1 because the α_i have left their first-order course, site 4 most of all; for \|+⟩⁷ it is 0.13, the first order itself.
 
 **The new question.** Is there a structural reason why Σ f_i(ψ_k) is small for some k and not others? Candidate explanations:
 
-(a) **Selection rule from ψ_k's Fourier content.** ψ_k amplitudes are sin(π k (i+1)/(N+1)). The V_L bond-overlap `<ψ_k|(X_0 X_1 + Y_0 Y_1)|ψ_k>` = 2 sin(π k/(N+1)) sin(2π k/(N+1)) is the only J-dependent part of the first-order energy shift, which vanishes on slow modes. But it appears multiplied into the eigenvector-mixing coefficient, and the product summed across sites might have a k-dependent cancellation.
+(a) **Selection rule from ψ_k's Fourier content.** ψ_k amplitudes are sin(π k (i+1)/(N+1)). The V_L bond-overlap `<ψ_k|(X_0 X_1 + Y_0 Y_1)/2|ψ_k>` = (4/(N+1)) sin(π k/(N+1)) sin(2π k/(N+1)) is the first-order shift of the energy of ψ_k. It also appears multiplied into the eigenvector-mixing coefficient, and the product summed across sites might have a k-dependent cancellation.
 
-(b) **Node structure at the defect.** ψ_k has k-1 internal nodes. For k=2 the nodes don't sit on the defect bond (0,1); the mode has amplitude at both endpoints. For k=3 the first sign change is between sites 2 and 3. For \|+⟩⁷ there is no node structure at all and Σ f_i is largest. Empirically: states with MORE structure in the defect region have SMALLER Σ f_i. Is this a real effect or a coincidence of four data points?
+(b) **Node structure at the defect.** ψ_k has k-1 internal nodes. For k=2 the nodes don't sit on the defect bond (0,1); the mode has amplitude at both endpoints. For k=3 the first sign change is between sites 1 and 2. For \|+⟩⁷ there is no node structure at all and Σ f_i is largest. Empirically: states with MORE structure in the defect region have SMALLER Σ f_i. Is this a real effect or a coincidence of four data points?
 
 (c) **Excitation-sector weight.** ψ_k-bonding has 70% of |c|² in the slow subspace; \|+⟩⁷ has 6%. The large Σ f_i for \|+⟩⁷ might be entirely a fast-mode-against-slow-mode contribution that the slow-dominated states don't see. Testable by running the same calculation restricting the initial state to the slow subspace only.
 
 **Status:** sub-question answered 2026-04-26 by [eq014_psi_k_full_scan.py](../simulations/eq014_psi_k_full_scan.py). EQ-014 main question (closure as theorem) closed earlier.
 
-**Result.** Full scan k = 1..7 at N=7, bond (0,1), δJ = 0.01:
+**Result.** Full scan k = 1..7 at N=7, bond (0,1), δJ = 0.01, the same light:
 
 | k | Σ f_i | M_k (Fourier) | \|M_k\| |
 |---|---|---|---|
@@ -440,9 +440,9 @@ Three structural observations:
 
 2. **Pearson(Σ f_i, |M_k|) = −0.97**: strong *negative* correlation. The Fourier overlap M_k = sin(πk/(N+1))·sin(2πk/(N+1)) (the first-order energy shift) is *inversely* related to the first-order coefficient. Selection rule (a) was the *inverse* of what was hypothesised.
 
-3. **The peak at k = 4** is the chiral fixed point: ψ_4 = (1,0,−1,0,1,0,−1)/2 is an eigenvector of K_1 = diag((−1)^i) with eigenvalue +1. The perturbation V_L = (X_0X_1+Y_0Y_1)/2 anti-commutes with K_1 (chiral-odd; AZ class BDI). Acting on a K_1 fixed-point with a chiral-odd perturbation produces maximal off-diagonal eigenvector mixing — no diagonal energy shift to absorb it — hence the largest Σ f_i.
+3. **The peak at k = 4** is the chiral fixed point: ψ_4 = (1,0,−1,0,1,0,−1)/2 is an eigenvector of K_1 = diag((−1)^i) with eigenvalue +1. The perturbation V_L = (X_0X_1+Y_0Y_1)/2 anti-commutes with K_1 (chiral-odd; AZ class BDI). Its own energy therefore does not shift. At the end bond both what the shifts of the populations give and what the mixing gives are the largest of the four modes.
 
-**Mechanism.** Σ f_i is driven by *eigenvector mixing*, not eigenvalue shift. When the diagonal V_L matrix element vanishes (k = 4, the node-at-defect case), the energy is protected but the eigenvector reorganises maximally; this reorganisation propagates through the bilinear purity expansion to produce the largest first-order coefficient. The k → N+1−k mirror symmetry follows from the chiral symmetry K_1 of the open XY chain: K_1 maps ψ_k ↔ ψ_{N+1−k} (up to a (−1)^i staggered phase), and the per-site purity P_i = |ψ(i)|² is K_1-invariant, so both states give identical α_i and hence identical Σ f_i.
+**Mechanism.** Σ f_i has two parts, the shifted eigenvalues of the Liouvillian and its mixed eigenvectors ([PTF Section 3.3](../hypotheses/PERSPECTIVAL_TIME_FIELD.md#33-what-tells-left-from-right-is-the-mixing)). At the end bond of N = 7, as the slope at δJ = 0, they give 0.20 + 0.78 for ψ_1, 0.08 − 0.04 for ψ_2, 0.50 − 0.14 for ψ_3 and 0.89 + 1.22 for ψ_4 ([script](../simulations/ptf_shifts_and_closure.py)). The k → N+1−k mirror symmetry follows from the chiral symmetry K_1 of the open XY chain: K_1 maps ψ_k ↔ ψ_{N+1−k} (up to a (−1)^i staggered phase), and the per-site purity P_i is K_1-invariant, so both states give identical α_i and hence identical Σ f_i.
 
 **Naming.** The pattern is a *chiral mirror law for the closure-breaking coefficient*: Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}), peaks at the chiral fixed point k = (N+1)/2 (when N is odd) or has a doubled peak in adjacent indices (when N is even, no exact fixed point).
 
@@ -1024,7 +1024,7 @@ The pure-rate ladder rates 2γ₀·HD with HD ∈ {1, 3, 5, ..., 2c−1} (F74) h
 
 **Probe localisation at Q_peak.** Dicke probe sits ≈ 99 % in dressed (complex-eigenvalue, H-mixed) modes at Q_peak, vs ≈ 31 % in pure-rate modes at Q = 20 (plateau). Q_peak structurally IS the maximum-mixing point — the J at which probe weight has been pulled off the pure-rate ladder onto the first complex-conjugate eigenvalue pairs just past the EP.
 
-**PTF connection.** The same machinery that PTF uses for its per-site α_i closure law (bilinear J-perturbation observable, eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF is the c = 1 (vac-SE) per-site instance; Q_peak at c ≥ 2 is the natural higher-chromaticity sibling. t_peak = 1/(4γ₀) is the universal EP time-scale, one (n, n+1)-block analogue of PTF's α-fitting time window.
+**PTF connection.** The same machinery that PTF uses for its per-site α_i closure law (bilinear J-perturbation observable, eigenvalue shifts and eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF is the c = 1 (vac-SE) per-site instance; Q_peak at c ≥ 2 is the natural higher-chromaticity sibling. t_peak = 1/(4γ₀) is the universal EP time-scale, one (n, n+1)-block analogue of PTF's α-fitting time window.
 
 **Channel-uniform projection structural by-product.** The HD-channel-uniform projectors |c_k⟩ = (1/√N_k) Σ_{HD(p,q)=k} |p⟩⟨q| diagonalise M_H_eff in the c-dim subspace: ⟨c_j | L_H | c_k⟩ = 0 for j ≠ k, exactly. This is a statement about the projection and does not decouple these vectors from H: the XY bonds carry |c_1⟩ into the non-uniform modes of its own channel and, at c ≥ 2, through them into the other channels. That is the Q-dependent rate mixing (what it does to the Dicke start: [Block-CΨ at 1/4](../docs/proofs/PROOF_BLOCK_CPSI_QUARTER.md), Theorem 3).
 

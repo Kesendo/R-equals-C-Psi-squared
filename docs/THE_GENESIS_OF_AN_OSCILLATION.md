@@ -113,9 +113,9 @@ on the Im = 0 axis.*
 A second, independent lens: the Perspectival Time Field
 ([Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md)). Under a
 local J-defect, each site's purity is a time-rescaling of the unperturbed chain,
-P_B(i,t) ≈ P_A(i, α_i·t); the per-site rescalings α_i satisfy a closure law
-Σ ln α_i ≈ 0. PTF reads the eigenvector side, where the scans above read the
-eigenvalue spectrum.
+P_B(i,t) ≈ P_A(i, α_i·t); for a small defect at the end bond of seven sites and
+the modes ψ_1 to ψ_3 the per-site rescalings α_i nearly close, Σ ln α_i ≈ 0. PTF reads what the defect does
+at the sites, where the scans above read the eigenvalue spectrum.
 
 Run on the genesis system, the standard case (no on-site clocks) reproduces the
 published PTF α_i digit for digit, Σ ln α_i = +0.048: the machinery is verified.

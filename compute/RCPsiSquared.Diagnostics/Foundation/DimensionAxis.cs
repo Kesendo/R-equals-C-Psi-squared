@@ -72,9 +72,9 @@ public sealed record DimensionAxis(
     /// <para>This is the contrast to <see cref="Crossover"/>. The crossover is an EXACT similarity
     /// (the eigenvalues are frozen, the in-between is a pure rotation). The J-defect is Π-invariant
     /// (Π H Π⁻¹ = −H), so it keeps the spectrum palindromic (the contract holds, palindrome residual
-    /// ~10⁻¹⁵) but it is NOT a similarity: the spectrum genuinely moves, the slow-mode eigenvalues are
-    /// protected only to first order (shift O(δJ²)), and the slow eigenVECTORS mix. The in-between
-    /// here carries more than a rotation, the eigenvector mixing PTF computed. LitSites is empty: the
+    /// ~10⁻¹⁵) but it is NOT a similarity: the spectrum genuinely moves (the steady modes and, but for
+    /// four of the 22 at N = 3, the decay rate of the modes at 2γ stay), and the eigenVECTORS mix. The in-between
+    /// here carries more than a rotation: eigenvalues shift while the eigenvectors mix. LitSites is empty: the
     /// defect is not a per-site rotation, so the crossover's lit/shadow split does not apply.</para>
     ///
     /// <para>The defect bond is a chain bond index b ∈ [0, N−2] (the bond on sites b, b+1); the

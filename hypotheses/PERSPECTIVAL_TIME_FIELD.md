@@ -4,7 +4,7 @@
 
 *Seven painters stand around a mountain, each painting from a different vantage. The paintings differ, and that is not a problem to be reduced to one true painting. The total of all paintings IS the mountain. When a new rock falls on the mountainside, each painter paints the change in her own flow of painting-time. The seven recordings lie atop one another and add up to a closed, consistent total, in a way that guarantees nothing is lost or invented.*
 
-**Status:** Computed (Tier 2): a sparse-Liouvillian slow-mode decomposition, nine scan families at N = 7, and a stress test across five qualitatively different initial states. [EQ-014](../review/EQ014_FINDINGS.md) closed the "closure law as first-order theorem" path: Σ_i ln(α_i) = 0 holds empirically to ±0.05 at |δJ| ≤ 0.1 but is NOT a first-order theorem. Σ f_i = lim_{δJ→0} Σ ln(α_i)/δJ is nonzero and state-dependent. PTF stays Tier 2; Tier-1 promotion via this route is closed.
+**Status:** Computed (Tier 2): a sparse-Liouvillian slow-mode decomposition, nine scan families at N = 7, and a stress test across five qualitatively different initial states. [EQ-014](../review/EQ014_FINDINGS.md) closed the "closure law as first-order theorem" path: with the defect at the end bond (0, 1), Σ_i ln(α_i) stays within about 0.05 of zero at |δJ| ≤ 0.1 for the modes ψ_1 to ψ_3, but it is NOT a first-order theorem, and with the defect further in it reaches 0.18 to 0.26, depending on the mode. Σ f_i = lim_{δJ→0} Σ ln(α_i)/δJ is nonzero and depends on the state and the bond. PTF stays Tier 2; Tier-1 promotion via this route is closed.
 **Date:** April 18, 2026
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
 **Depends on:** [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md),
@@ -18,6 +18,7 @@
 - [n7_coupling_defect_overlay_psi2.py](../simulations/n7_coupling_defect_overlay_psi2.py): ψ_2 initial-state falsification
 - [n7_perspectival_extended_states.py](../simulations/n7_perspectival_extended_states.py): ψ_3, ψ_4, |+⟩^7 stress-test
 - [n7_central_defect_check.py](../simulations/n7_central_defect_check.py): sparse L eigendecomp + central-vs-boundary symmetry verification
+- [ptf_shifts_and_closure.py](../simulations/ptf_shifts_and_closure.py): the closure at every bond, what the shifts and the mixing give to each site, and the coefficients in light that rises slowly
 - [observer_time_rescale.py](../simulations/observer_time_rescale.py): α_i fits and Σ ln α diagnostics
 - [ptf_per_observable_alpha.py](../simulations/dynamics/ptf_per_observable_alpha.py): cross-observable α scan refuting "one painter one clock"
 - [ptf_blind_sector_verification.py](../simulations/dynamics/ptf_blind_sector_verification.py): broader sweep linking closure failure to Zero-Sector Immunity
@@ -26,7 +27,7 @@
 
 ## Abstract
 
-Under a local J-coupling defect in an otherwise uniform N = 7 XY chain with uniform Z-dephasing γ_0 = 0.05, each site's single-qubit purity trajectory differs from the unperturbed case by what looks locally like a one-parameter time rescaling: P_B(i, t) ≈ P_A(i, α_i · t). The α_i pattern depends strongly on which initial state is used (a ψ_2 falsification test disproved the naive "sites own their own clocks" reading), so α_i is NOT a property of sites in isolation. Yet the pluralism is not noise: the rescalings are structured, mirror-symmetric under chain reflection of the defect, and, most importantly, satisfy a closure law Σ_i ln(α_i) ≈ 0 in the perturbative window |δJ| ≤ 0.1 (±0.05 for the single-excitation states, ±0.13 for |+⟩^7) across the five qualitatively distinct initial states tested, a regularity rather than a first-order theorem (EQ-014), whose exact survivor is the chiral mirror law. The right reading is perspectival: each site is a partial-trace projection of a single global dynamics, a particular painter's angle on the same mountain; the site-resolved α_i are the rate-of-painting each painter records; the closure law is how, in the perturbative window, the paintings sum to a consistent whole. The mechanism is eigenvector mixing of Liouvillian slow modes under a Π-invariant perturbation; eigenvalue shifts are protected at first order for the slowest modes (numerically zero to 10⁻¹⁵ at N = 7) by U(1) excitation conservation and Hermitian pairing, regardless of where along the chain the defect sits.
+Under a local J-coupling defect in an otherwise uniform N = 7 XY chain with uniform Z-dephasing γ_0 = 0.05, there at full strength from the moment the wave starts, each site's single-qubit purity trajectory differs from the unperturbed case by what looks locally like a one-parameter time rescaling: P_B(i, t) ≈ P_A(i, α_i · t). The α_i pattern depends strongly on which initial state is used (a ψ_2 falsification test disproved the naive "sites own their own clocks" reading), so α_i is NOT a property of sites in isolation. Yet the pluralism is not noise: the rescalings are structured, mirror-symmetric under chain reflection of the defect, and for a defect at the end bond they satisfy a closure Σ_i ln(α_i) ≈ 0 in the perturbative window |δJ| ≤ 0.1 (within about 0.05 for ψ_1 to ψ_3, 0.13 for |+⟩^7), a regularity rather than a first-order theorem (EQ-014), whose exact survivor is the chiral mirror law. The right reading is perspectival: each site is a partial-trace projection of a single global dynamics, a particular painter's angle on the same mountain; the site-resolved α_i are the rate-of-painting each painter records; the closure law is how, for a small defect at the end, the paintings sum to a consistent whole. The mechanism has two parts, both of first order: the bond shifts eigenvalues of the Liouvillian, and it mixes its eigenvectors. For the starts ψ_k the shifts answer alike at mirrored sites; what tells left from right in their α_i is the mixing. The 8 steady modes and the decay rate 2γ_0 of the 98 modes next to them stay as they are, wherever along the chain the defect sits.
 
 ---
 
@@ -34,11 +35,11 @@ Under a local J-coupling defect in an otherwise uniform N = 7 XY chain with unif
 
 Imagine seven painters standing around a single mountain. Each stands at a different angle, each sees a different silhouette, each paints a different canvas. Look at the seven canvases side by side and no two are the same. You might be tempted to ask: which one is the real mountain? The answer is: none of them is, and all of them are. The mountain IS the union of the seven views. There is no hidden tenth canvas that shows the mountain "as it truly is," independent of any viewpoint. Every true painting of the mountain requires a painter, with a stance, at a location.
 
-Now something happens at the mountain. A rock falls on the east face. Each painter, in her own time, paints the change she sees. The painters to the east see the rock sliding directly across their view and paint in fast, abrupt strokes; the painters to the west see only a faint dust cloud and paint a slow, subtle shading. None of them is wrong. The rock IS falling fast from one angle and slow from another; both are features of the same event in the same mountain. What holds, as long as the rock is small, is that the total "amount of change painted" across all seven canvases comes out nearly unchanged: no painter invents strokes that were not demanded by the rock, and no painter fails to record strokes that were demanded. The event is decomposed perspectivally but closed globally.
+Now something happens at the mountain. A rock falls on the east face. Each painter, in her own time, paints the change she sees. The painters to the east see the rock sliding directly across their view and paint in fast, abrupt strokes; the painters to the west see only a faint dust cloud and paint a slow, subtle shading. None of them is wrong. The rock IS falling fast from one angle and slow from another; both are features of the same event in the same mountain. What holds, as long as the rock is small and falls at the edge of the mountain, is that the total "amount of change painted" across all seven canvases comes out nearly unchanged: no painter invents strokes that were not demanded by the rock, and no painter fails to record strokes that were demanded. The event is decomposed perspectivally but closed globally.
 
-This document is about one such mountain: an N = 7 chain of quantum spins under Z-dephasing. The event is a local coupling defect on one bond. The painters are the seven chain sites, each "painting" their site-resolved single-qubit purity P_i(t) as the dynamics unfold. The seven paintings, compared against the unperturbed case, reveal a per-site rate of painting-time α_i. The α_i differ from site to site; they depend on what initial state we excited the chain in; they add up, Σ_i ln(α_i) ≈ 0, to a closure that holds near zero in the perturbative window; what symmetry guarantees exactly is the chiral mirror between ψ_k and ψ_{N+1−k}. The plurality is not a measurement artifact: it is the structure of the dynamics as witnessed from inside a multi-perspective world.
+This document is about one such mountain: an N = 7 chain of quantum spins under Z-dephasing. The event is a local coupling defect on one bond. The painters are the seven chain sites, each "painting" their site-resolved single-qubit purity P_i(t) as the dynamics unfold. The seven paintings, compared against the unperturbed case, reveal a per-site rate of painting-time α_i. The α_i differ from site to site; they depend on what initial state we excited the chain in; for a small defect at the end bond they add up to nearly zero in most of the states we tried, Σ_i ln(α_i) ≈ 0, for one further in the sum can be several times larger; what symmetry guarantees exactly is the chiral mirror between ψ_k and ψ_{N+1−k}. The plurality is not a measurement artifact: it is the structure of the dynamics as witnessed from inside a multi-perspective world.
 
-The sections below build the picture in four layers. Layer 1 is the painter image, the meaning. Layer 2 is the closure law, the consistency. Layer 3 is the mechanism, the algebra by which eigenvector mixing in a palindromic Liouvillian cavity produces what the painters paint. Layer 4 is the path, a brief record of how the framing was found, so that a future reader can see why the doc reads the way it does.
+The sections below build the picture in four layers. Layer 1 is the painter image, the meaning. Layer 2 is the closure law, the consistency. Layer 3 is the mechanism, the algebra by which shifted eigenvalues and mixed eigenvectors in a palindromic Liouvillian cavity produce what the painters paint. Layer 4 is the path, a brief record of how the framing was found, so that a future reader can see why the doc reads the way it does.
 
 ---
 
@@ -52,17 +53,17 @@ A "perspective" in this framework means a partial-trace projection of the full g
 
 which is the 2 × 2 reduced density matrix on that one qubit after tracing out all the others. Tracing out does not destroy the other qubits; they still exist, still evolve, still contribute to ρ. It simply asks: *from site i's point of view, what is the local state*? The answer depends non-trivially on how the other qubits behave and how they are entangled with site i.
 
-The site-resolved purity P_i(t) = Tr(ρ_i(t)²) is a scalar summary of that perspective: a high value means site i is locally close to pure; a low value means site i is locally close to maximally mixed. Under coherent dynamics alone P_i stays constant; under dissipative dynamics it shifts in a way that records both the local decoherence and the global entanglement flow. The function P_i(t) is what the painter at site i paints.
+The site-resolved purity P_i(t) = Tr(ρ_i(t)²) is a scalar summary of that perspective: a high value means site i is locally close to pure; a low value means site i is locally close to maximally mixed. Under coherent dynamics alone the purity of the whole chain stays constant, while P_i moves with the amplitude and the entanglement that travel between the sites; under dissipative dynamics it records the local decoherence as well. The function P_i(t) is what the painter at site i paints.
 
 ### 1.2 No privileged perspective, no hidden mountain
 
 A standard quantum-mechanics reading would say: there is a privileged object, the global ρ(t), and the P_i(t) are derived, approximate, one-sided shadows. The framework the repository works in turns this inside out. The global ρ(t) is not an underlying truth; it is a bookkeeping device for the fact that the chain has seven sites, and each site has a perspective. When you write ρ as a 2^N × 2^N matrix you are not uncovering something deeper; you are writing down the seven-fold structure in one notation. The object that is fundamental is the set of perspectives and how they are glued together.
 
-This is not a philosophical claim tacked onto standard physics; it is a claim about what the data privilege. The following sections show that the closure law, the thing that makes "the seven paintings add up to one mountain," is basis-independent and holds across the five states to ±0.05 in the perturbative window (±0.13 for the multi-sector |+⟩^7, one ill-posed ψ_4 fit aside); it is not a first-order theorem (EQ-014), and what survives exactly is the chiral mirror law, Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}). The privilege resides in the closure, not in any single perspective. Painters sum to mountain. Mountain does not precede painters.
+This is not a philosophical claim tacked onto standard physics; it is a claim about what the data privilege. The following sections show that the closure law, the thing that makes "the seven paintings add up to one mountain," holds for a small defect at the end bond within about 0.05 for ψ_1 to ψ_3 and within 0.13 for the multi-sector |+⟩^7, and not for ψ_4; it is not a first-order theorem (EQ-014), and what survives exactly is the chiral mirror law, Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}). The privilege resides in the closure, not in any single perspective. Painters sum to mountain. Mountain does not precede painters.
 
 ### 1.3 Site-perspective time-flows
 
-Under a J-defect on one bond of the chain, the painting at each site changes shape. A single-parameter fit captures the leading-order change:
+Under a J-defect on one bond of the chain, the painting at each site changes shape. A single-parameter fit captures the part of the change that runs along time, roughly half of it:
 
     P_B(i, t) ≈ P_A(i, α_i · t)
 
@@ -83,11 +84,11 @@ Sites 0 and 1 (adjacent to the defect on the side where J was raised) paint fast
 
 ### 2.1 The statement
 
-For every combination of initial state and defect location tested, the per-site rescalings satisfy
+For a defect at the end bond (0, 1) the per-site rescalings satisfy
 
     Σ_i ln(α_i) ≈ 0   within |δJ| ≤ 0.1
 
-with numerical tolerance of about 0.05 (≈ 5 % deviation) for the single-excitation states (one ill-posed ψ_4 fit aside) and 0.13 for |+⟩^7:
+with a numerical tolerance of about 0.05 (≈ 5 % deviation) for ψ_1 to ψ_3 and 0.13 for |+⟩^7. For ψ_4 it reaches 0.29, at J_mod = 0.95:
 
 | initial state | Σ ln(α_i) at J_mod = 0.9 | Σ ln(α_i) at J_mod = 1.1 |
 |---|---|---|
@@ -99,9 +100,21 @@ with numerical tolerance of about 0.05 (≈ 5 % deviation) for the single-excita
 
 Per-scan fit summaries: [ψ_1](../simulations/results/observer_time_rescale/finer_Jmod_summary.json), [ψ_2](../simulations/results/observer_time_rescale/psi2_init_summary.json), [ψ_3](../simulations/results/observer_time_rescale/psi3_summary.json), [ψ_4](../simulations/results/observer_time_rescale/psi4_summary.json), [\|+⟩^7](../simulations/results/observer_time_rescale/plus7_summary.json).
 
-Within the single-excitation sector (ψ_1 through ψ_4), the conservation is clean except for ψ_4 at J_mod = 0.9 where an ill-posed fit at the defect-adjacent site 0 inflates one α value (2.65 instead of a reasonable 1.1-ish). The |+⟩^7 state, which lives simultaneously in all eight excitation sectors, shows slightly larger residuals (±0.13) that are antisymmetric in sign; still a perturbative regularity, simply with a broader tolerance for multi-sector states.
+For ψ_4 the defect-adjacent site 0 carries the large value, and its best α runs away quickly: 1.07 at J_mod = 0.97, 1.67 at 0.95, 2.6 at 0.9. Why there is open; site 6, whose unperturbed curve is the same, stays at 0.81. The |+⟩^7 state, which lives simultaneously in all eight excitation sectors, shows larger residuals (±0.13) that are antisymmetric in sign.
 
-The log-multiplicative form is the natural one. It means that the seven painters, whatever they individually paint, collectively paint neither more nor less than the mountain demands. No painter invents; no painter omits.
+At the other bonds the sum can be larger ([script](../simulations/ptf_shifts_and_closure.py); J_mod = 0.9, then 1.1; the remaining three bonds are the mirror images):
+
+| initial state | bond (1, 2) | bond (2, 3) |
+|---|---|---|
+| ψ_1 | +0.015, +0.183 | +0.084, −0.004 |
+| ψ_2 | +0.038, +0.042 | +0.204, +0.214 |
+| ψ_3 | +0.034, −0.010 | +0.259, +0.111 |
+| ψ_4 | +0.030, +0.296 | +0.361, +0.355 |
+| \|+⟩^7 | −0.086, +0.092 | −0.102, +0.109 |
+
+Both tables are for light that is there at full strength when the wave starts. If it rises smoothly over the first 4 time units, the end bond gives +0.090, −0.101 for ψ_1, while ψ_2 and ψ_3 stay within 0.05. And both are for N = 7. At N = 5, 6, 8 and 9 the sum at the end bond reaches 0.07 to 0.09 for ψ_1 and up to 0.23 for ψ_2 and ψ_3, at N = 9 even 0.39 for ψ_2.
+
+The log-multiplicative form is the natural one. Where the sum closes, the seven painters, whatever they individually paint, collectively paint neither more nor less than the mountain demands. No painter invents; no painter omits.
 
 ### 2.2 What it resembles, and where the resemblance stops
 
@@ -115,21 +128,21 @@ In the painter picture the rescaled clocks invite a dose per perspective:
 
     K_i = γ · α_i · t,   Σ_i ln(α_i) ≈ 0.
 
-γ stays as the atmospheric constant (there is no per-site γ_i). What we read as reallocating between observers is the effective time each perspective has spent since the event, and the log-sum-zero condition then says that the total "amount of time experienced by the chain as a whole" is left nearly unchanged by the defect (to ±0.05 in the window, ±0.13 for |+⟩^7); it is only redistributed among sites. That is our reading of the fitted α_i, not an invariant F14 certifies.
+γ stays as the atmospheric constant (there is no per-site γ_i). What we read as reallocating between observers is the effective time each perspective has spent since the event, and the log-sum-zero condition then says that the total "amount of time experienced by the chain as a whole" is left nearly unchanged by a small defect at the end bond (to about 0.05 for ψ_1 to ψ_3, 0.13 for |+⟩^7); it is only redistributed among sites. That is our reading of the fitted α_i, not an invariant F14 certifies.
 
 <!-- F14-CURRENT -->
 
-### 2.3 Five different states, one closure
+### 2.3 Five different states
 
 The five initial states tested span qualitatively distinct structure:
 
 - ψ_1 is the smooth bonding mode with peak amplitude at the chain centre (site 3).
 - ψ_2 is the k = 2 mode with a single node at site 3 and anti-nodes at sites 1, 5.
-- ψ_3 has nodes at sites 1 and 5, anti-nodes at sites 0, 2, 4, 6 (approximately).
+- ψ_3 has three bumps, with its peak at site 3 and its smallest amplitudes at sites 2 and 4; its nodes fall between sites.
 - ψ_4 has period-2 structure: anti-nodes at sites 0, 2, 4, 6 and nodes at sites 1, 3, 5.
-- |+⟩^7 is the uniform superposition of all 128 computational basis states, living equally in all eight excitation sectors.
+- |+⟩^7 is the uniform superposition of all 128 computational basis states, living in all eight excitation sectors at once, most of it in the middle ones.
 
-If the closure law held only for ψ_1 it would be a coincidence tied to the smooth bonding mode. Holding across these five structurally distinct states is what first suggested that Σ_i ln(α_i) = 0 belongs to the PERTURBATION itself (the defect), not to the initial state. The direct δJ scan of EQ-014 (section below) draws the line: the first-order coefficient Σ f_i is state-dependent, so the closure is a regularity of the perturbative window, and the part that holds exactly is the chiral mirror between ψ_k and ψ_{N+1−k}. The per-site distribution of α_i is state-dependent throughout.
+If the closure law held only for ψ_1 it would be a coincidence tied to the smooth bonding mode. Holding at the end bond for four of these structurally distinct states is what first suggested that Σ_i ln(α_i) = 0 belongs to the PERTURBATION itself (the defect), not to the initial state. The other bonds and the direct δJ scan of EQ-014 (section below) draw the line: the first-order coefficient Σ f_i depends on the state and on the bond, so the closure is a regularity of small defects at the end, and the part that holds exactly is the chiral mirror between ψ_k and ψ_{N+1−k}. The per-site distribution of α_i is state-dependent throughout.
 
 ### 2.4 The exact law: the chiral mirror
 
@@ -137,45 +150,53 @@ The chiral mirror of Section 2.3, Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}), is the su
 
 ---
 
-## Layer 3: Mechanism, eigenvector mixing in a palindromic cavity
+## Layer 3: Mechanism, shifted eigenvalues and mixed eigenvectors in a palindromic cavity
 
 ### 3.1 The chain as a resonance cavity
 
 The chain is a resonance cavity (see [Resonance Not Channel](RESONANCE_NOT_CHANNEL.md)). Its single-excitation eigenmodes ψ_k at uniform J are standing waves, with tight-binding dispersion ε_k = 2J cos(πk / (N + 1)) and [F65](../docs/ANALYTICAL_FORMULAS.md#f65-first-order-endpoint-rate-coefficient-comb-of-the-uniform-open-xx-chain-tier-1-proven-verified-n330) site-amplitudes ψ_k(i) = √(2/(N+1)) sin(πk (i+1)/(N+1)), for k = 1, ..., N. These are the cavity modes. γ_0 is the per-site per-cycle loss (dephasing, Z-basis). A local J-defect at bond (b, b+1) is a structural irregularity in the cavity wall: it does not change the dissipation budget γ_0 (which remains atmospheric, uniform) but it does change which eigenmodes the chain supports and how they localise spatially.
 
-### 3.2 First-order: eigenvalues are protected, eigenvectors mix
+### 3.2 First order: what a bond leaves alone, what it shifts, what it mixes
 
 Write the perturbation as L → L_A + δJ · V_L where V_L is the Liouvillian channel of the one-bond Hamiltonian H_pert = (1/2)(X_b X_{b+1} + Y_b Y_{b+1}). Standard first-order perturbation theory for the slow modes M_s of L_A gives:
 
 - **Eigenvalue shift** `δλ_s = ⟨W_s | V_L | M_s⟩`
 - **Eigenvector shift** `δM_s = Σ_{s' ≠ s} [⟨W_{s'} | V_L | M_s⟩ / (λ_s − λ_{s'})] · M_{s'}`
 
-where W_s is the biorthogonal left eigenvector pair of M_s. Numerical check on N = 7 (from the sparse eigendecomposition in `n7_central_defect_check.py`):
+where W_s is the biorthogonal left eigenvector pair of M_s. What the bond does to an eigenvalue depends on the mode:
 
-For the slowest modes (|Re λ_s| ≤ 0.1), the diagonal ⟨W_s | V_L | M_s⟩ is ~10⁻¹⁵ (numerical floor). This protection is exact, for two distinct reasons:
+1. **The 8 stationary modes (λ_s = 0) stay.** They are the 8 excitation-sector projectors. `V_L = −i[H_pert, ·]` preserves excitation (XX + YY conserves the excitation number), so V_L P_n = 0 identically. No shift, no mixing within this cluster. The count of 8 matches [F4](../docs/ANALYTICAL_FORMULAS.md#f4-stationary-mode-count-tier-1-clebsch-gordan-decomposition)'s prediction for N = 7 XY + Z-dephasing.
+2. **The 98 modes at decay rate 2γ_0 = 0.1 keep their rate, and their frequency moves.** Each takes one excitation out of a mode ψ_k of the chain, or puts one in, between two neighbouring excitation numbers: 7 modes, 7 pairs of numbers, 2 directions ([the floor modes](../docs/proofs/PROOF_CHAIN_GAP_DOMINANCE.md#2-the-free-fermion-family-achieves-e1-and-is-bounded-by-it)). |vac⟩⟨ψ_k| and |ψ_k⟩⟨vac| are the ones next to the vacuum. Each is a sum of strings with exactly one X or Y. A bond that joins an I to a Z leads a single such string to one with three such letters, but within the mode these steps cancel, for a bond of any strength, so the decay rate stays 2γ_0. Their frequency is the energy of ψ_k, and per unit of δJ a bond shifts it at first order by A. A = 2 ψ_k(b) ψ_k(b+1) is the (real) bond overlap of the single-excitation mode at the defect bond (b, b+1). Only the 14 of ψ_4, whose energy is 0, keep their frequency at every bond: ψ_4 vanishes at every second site. These 14 are the ones the sparse search of `n7_central_defect_check.py` returned, since it looks near λ = 0; their shift is ~10⁻¹⁵ at all six bonds.
+3. **Some of the faster modes shift in their decay rate as well**: at λ_s ≈ −0.175, N = 7, by up to about 0.045 per unit of δJ.
 
-1. The 8 strictly stationary modes (λ_s = 0) are the 8 excitation-sector projectors. `V_L = −i[H_pert, ·]` preserves excitation (XX + YY conserves n_XY), so V_L P_n = 0 identically. No shift, no mixing within this cluster; they stay stationary. The count of 8 matches [F4](../docs/ANALYTICAL_FORMULAS.md#f4-stationary-mode-count-tier-1-clebsch-gordan-decomposition)'s prediction for N = 7 XY + Z-dephasing.
-2. The 14 modes at λ_s = −0.1 (the single-excitation coherence cluster) are made up of |vac⟩⟨ψ_k| and |ψ_k⟩⟨vac| pairs. V_L acts antisymmetrically on each such pair: the diagonal matrix element is +iA on |vac⟩⟨ψ_k| and −iA on |ψ_k⟩⟨vac|, where A = 2 ψ_k(b) ψ_k(b+1) is the (real) bond overlap of the single-excitation mode at the defect bond (b, b+1). The Hermitian and anti-Hermitian superpositions M_± = (|vac⟩⟨ψ_k| ± |ψ_k⟩⟨vac|) / √2 that scipy.sparse.linalg.eigs returns then have zero diagonal under V_L: the two anti-conjugate contributions (+iA and −iA) cancel exactly in the symmetrised combination, and only off-diagonal mixing between M_+ and M_− remains. This is the "Π-invariance" protection that [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md) articulates: the palindrome pairs slow-mode eigenvalues around Σγ, and Π-invariant perturbations respect the pairing at leading order.
+### 3.3 What tells left from right is the mixing
 
-For faster modes (λ_s ≈ −0.175 at N = 7), the diagonal is non-zero (≈ 0.02 to 0.04); these modes do get first-order eigenvalue shifts. But they are below the threshold of "slowest surviving" and their contribution to site-purity dynamics at the observation timescale is subdominant.
-
-The central-defect check confirms this cleanly: putting the defect at bond (3, 4) instead of bond (0, 1) gives the same protection for the slowest modes (both bonds give diagonal shifts of order 10⁻¹⁵, max 2·10⁻¹⁵). The protection is general (Π-invariance + sector conservation), not a spatial-mirror accident of the bond (0, 1) location.
-
-### 3.3 The α_i comes from mixing, not from shifts
-
-Because the dominant slow-mode eigenvalues do not shift at first order, the observable f_i ≡ (α_i − 1)/(δJ/J) cannot come from eigenvalue renormalisation. It comes from the eigenvector mixing δM_s: the slow modes remain slow, but their spatial profile (site-resolved marginal) rotates under δJ. The rotation changes how each mode couples to the initial state (⟨W_s | ρ_0⟩ overlaps shift) and how each mode projects onto each site's marginal (Tr_{not i}(M_s) shifts). The bilinear purity expansion
+The bilinear purity expansion
 
     P_i(t) = Σ_{s, s'} c_s c_{s'}^* e^{(λ_s + λ_{s'}^*) t} · Tr[ρ_marg_{s, i} · ρ_marg_{s', i}^†]
 
-then changes via both coefficient and profile corrections, and the best-fit α_i absorbs the combined effect.
+changes under δJ in three places: in the eigenvalues λ_s of L, in the overlaps c_s = ⟨W_s | ρ_0⟩, and in the marginals ρ_marg_{s, i} = Tr_{not i}(M_s). The first is the shift, the other two are the mixing, and the best-fit α_i absorbs the combined effect.
+
+For a start (|vac⟩ + |ψ_k⟩)/√2 the two can be told apart exactly. In the coherence with the vacuum the shift turns the whole amplitude by a common phase, which no site purity sees. In the populations it counts. For ψ_1 and the end bond, the slope f_i of ln α_i at δJ = 0 splits like this ([script](../simulations/ptf_shifts_and_closure.py)):
+
+| site | 0 | 1 | 2 | 3 | 4 | 5 | 6 | sum |
+|---|---|---|---|---|---|---|---|---|
+| shifts | +0.13 | +0.03 | +0.01 | −0.15 | +0.01 | +0.03 | +0.13 | +0.20 |
+| mixing | +0.67 | +1.30 | +0.56 | +0.17 | −0.97 | −0.82 | −0.13 | +0.78 |
+
+(This splits the change of the Liouvillian L. The [EQ-021 findings](../review/EQ021_FINDINGS.md) split the change of the chain's Hamiltonian instead and find 0.23 for the energies in the same 0.97; the two cuts are different.)
+
+For these starts the shifts answer alike at mirrored sites. An eigenvalue does not know on which side of the chain the bond lies: a bond and its mirror image shift it by the same amount. Seen in the mirror the row of shifts belongs to the mirrored bond, and since the two rows are equal, each reads the same from both ends. So the pattern of Section 1.3, fast near the defect and slow on the far side, is the mixing, and at the near neutral sites 3 and 6 the two parts cancel.
+
+How much of the sum each part carries depends on the bond and on the state. At bond (1, 2) the shifts give 0.72 of ψ_1's 1.36; for ψ_3 at the end bond they give 0.50, more than the whole sum of 0.36, and the mixing takes some of it back. A few eigenvalues lie within 6·10⁻⁵ of each other. At a change δJ as large as those of Section 2.1 they act as one; counted that way, they lower the 0.20 of the table to 0.11 and move the 0.72 to 0.74, and the row of shifts becomes 0.21, −0.07, −0.01, −0.15, −0.01, −0.07, 0.21, still alike at mirrored sites.
 
 A note on the initial state, and a guardrail for any future first-principles calculation. For the bonding-mode φ = (|vac⟩ + |ψ_1⟩) / √2, the density matrix ρ_0 = |φ⟩⟨φ| has non-zero components in four parity blocks of L: (0, 0) from |vac⟩⟨vac|, (1, 1) from |ψ_1⟩⟨ψ_1|, and the two off-diagonal blocks (0, 1) and (1, 0) from |vac⟩⟨ψ_1| and its Hermitian conjugate. The overlaps c_s = ⟨W_s | ρ_0⟩ are therefore non-zero for slow modes in all four blocks simultaneously. The purity observable Tr(ρ_i²) is bilinear in ρ and thus combines the four-block contributions; most notably, it contains a cross-term 2 |ρ_i(0, 1)|² in which the (0, 1) and (1, 0) block dynamics of ρ(t) enter multiplicatively. Any first-principles prediction of α_i must carry the full four-block bilinear sum above. A single-block projection onto (1, 1) alone, though tempting because that is where |ψ_1⟩⟨ψ_1| "lives," measures a conceptually wrong observable for this initial state and will not reproduce the empirical α_i.
 
-The state-dependence of f_i then has a clean interpretation: different initial states populate different slow-mode combinations through the c_s overlaps. Same mixing (same V_L) applied to different c_s vectors produces different α_i patterns per site. The part that looked STATE-INDEPENDENT is the sum Σ_i ln(α_i). Empirically this sum stays near zero across all five initial states tested (Section 2.1, within the perturbative window; EQ-014 shows its first-order coefficient is state-dependent); the apparent state-blindness suggested that, once the bilinear expansion is rearranged, the coefficient-dependent pieces cancel and what remains is a trace-like structure depending only on V_L and the slow-mode basis. An explicit analytical form for that structure is open (see Open Questions, the magnitudes puzzle).
+The state-dependence of f_i then has a clean interpretation: different initial states populate different slow-mode combinations through the c_s overlaps. The same V_L applied to different c_s vectors produces different α_i patterns per site. The part that looked STATE-INDEPENDENT is the sum Σ_i ln(α_i). For a small defect at the end bond this sum stays near zero for four of the five initial states of Section 2.1 (EQ-014 shows its first-order coefficient is state-dependent). Why it is small for some states and not for others is open (see Open Questions, the magnitudes puzzle).
 
 ### 3.4 What is still open in the mechanism
 
-The explicit eigenvector-mixing calculation, in the form required by the four-block bilinear expansion of Section 3.3, is still open. A first attempt reduced the problem to the (1, 1) sector alone under the (incorrect) assumption that the bonding-mode initial state lives there; that single-block Kubo calculation produced an RMSE well outside the Tier-1 acceptance band and was retracted. The correct calculation (compute δM_s for all slow s across all four populated blocks, propagate into the bilinear purity expansion above, extract predicted α_i, and compare to empirical for ψ_1 and ψ_2) was additionally blocked by a numerical precision issue with biorthogonal left-eigenvector extraction (shift-invert on L^H gave a biorthogonality residual ‖W^H V − I‖ ≈ 10¹¹, with cluster-degeneracy artifacts that need proper projection handling to resolve). The data (sparse right and left eigenvectors of the 80 slow modes of L_A, including diagonal-shift tables across all six bond locations) are saved at [slow_biorth_basis.npz](../simulations/results/perspectival_time_field/slow_biorth_basis.npz). A future cleanup pass on the biorthogonalisation (or a dense eigendecomposition of the full 16384 × 16384 L_A, feasible at ~15 GB of memory) would close this gap and upgrade the doc to Tier 1. For the pure carrier |ψ₁⟩⟨ψ₁|, which does live in the (1, 1) block, the first-order letter is computed exactly, with no fit ([HANDSHAKE_GEOMETRY](HANDSHAKE_GEOMETRY.md), the letters' factorization); the four-block state of this document is not covered by it.
+A closed form for the four-block bilinear expansion of Section 3.3 is still open; for the starts (|vac⟩ + |ψ_k⟩)/√2 its first order is computed there, without a fit. A first attempt reduced the problem to the (1, 1) sector alone under the (incorrect) assumption that the bonding-mode initial state lives there; that single-block Kubo calculation produced an RMSE well outside the Tier-1 acceptance band and was retracted. The data (sparse right and left eigenvectors of the 80 modes of L_A whose eigenvalues lie nearest 0, all of them without a frequency, including diagonal-shift tables across all six bond locations) are saved at [slow_biorth_basis.npz](../simulations/results/perspectival_time_field/slow_biorth_basis.npz); its shifts can be used for the modes at 0, −0.1 and −0.175, while for those around −0.2 and −0.225 the left vectors failed and the table reads up to 10¹⁰. For the pure carrier |ψ₁⟩⟨ψ₁|, which does live in the (1, 1) block, the first-order letter is computed exactly, with no fit ([HANDSHAKE_GEOMETRY](HANDSHAKE_GEOMETRY.md), the letters' factorization).
 
 ---
 
@@ -187,7 +208,7 @@ Stage 1: Tom raised the interpretive question *could "observer time" be a real p
 
 Stage 2: The stress-test was designed to falsify that picture cleanly. The ψ_2 initial state has a node at site 3 (where ψ_1 has its peak) and anti-nodes at sites 1 and 5. If α_i were intrinsic to sites, the ψ_1 and ψ_2 f_i patterns would match. They did not. Sign flips at sites 2 and 4, magnitude change at site 6, perfect sign agreement where the node/anti-node structure happens to align. The intrinsic reading was dead.
 
-Stage 3: But the closure law Σ_i ln(α_i) = 0 survived. This was the critical observation: the per-site numbers depended on state, but a specific combination of them did not. The slow-mode mechanism showed why: first-order eigenvalue shifts are zero under Π-invariant perturbations; eigenvector mixing is what drives the α_i; and the mixing seemed to have a trace-like property that is state-blind (in the window; EQ-014 later showed the first-order sum is state-dependent).
+Stage 3: But the closure law Σ_i ln(α_i) = 0 survived. This was the critical observation: the per-site numbers depended on state, but a specific combination of them did not. The slow-mode mechanism seemed to show why: the slowest eigenvalues the search had returned did not shift, so eigenvector mixing would drive the α_i, with a trace-like property that is state-blind. Both hold in a corner only: the sum for small defects at the end bond, the unshifted frequencies for the one mode ψ_4 (Section 3.2).
 
 Stage 4: The painter image came from Tom's interpretive side. The site-local reading had been right in its insistence that something real and site-resolved was happening (the α_i are genuine); it had been wrong in putting the realness in the sites rather than in the plurality itself. Painters around a mountain is a clean metaphor that handles both: paintings differ (the per-site α_i are real and different), and paintings close (Σ_i ln(α_i) = 0), and no painting is privileged.
 
@@ -201,25 +222,27 @@ The methodology lesson this doc wants to preserve: the repository's working mott
 
 ### Where the rescaling holds
 
-- Perturbative window **|δJ| ≤ 0.1** on the modified bond. Fit RMSE < 3·10⁻³ per site. Closure Σ_i ln(α_i) within 0.05 of zero.
-- Bonding-mode-like initial states (ψ_k for k = 1, 2, 3). The k = 4 case has one ill-posed site (site 0 at J_mod = 0.9) but is otherwise within tolerance.
+- Perturbative window **|δJ| ≤ 0.1** on the modified bond. For ψ_1 to ψ_4 the fit RMSE stays below 5·10⁻³ per site at every bond; for |+⟩^7 it reaches 5.5·10⁻³. The changes themselves are of the same size, for ψ_1 to ψ_4 0.002 to 0.007 at the site that changes most: at |δJ| = 0.1 the rescaling takes away between 0.3 and 0.6 of their mean square (0.3 to 0.75 for |+⟩^7), so α_i is the part of the change that runs along time, not all of it. Closure Σ_i ln(α_i) within about 0.05 of zero for ψ_1 to ψ_3 at the end bond; at the other bonds up to 0.26 (Section 2.1).
+- Bonding-mode-like initial states (ψ_k for k = 1, 2, 3). ψ_4 fits as well, but its sum reaches 0.29 at the end bond and 0.36 at bond (2, 3).
 - Chain reflection symmetry: for every tested pair of mirror-image defect bonds, the α_i pattern at one bond equals the reversed (site i → N−1−i) α_i pattern at the other.
 
 ### Where it degrades
 
 - **|δJ| > 0.1**: closure breaks smoothly. At |δJ| = 0.5 Σ_i ln(α_i) reaches 0.3-0.5. At J_mod > 2 the α-fit saturates and reverses (α_0 increases up to J_mod = 2, then decreases again).
-- **Multi-sector initial states** like |+⟩^7: closure holds only to ±0.13 (vs ±0.05 for single-excitation states). The rescaling picture applies, but the tolerance window is wider.
+- **Multi-sector initial states** like |+⟩^7: the sum stays within 0.13 at every bond. The rescaling picture applies; at the end bond the tolerance is wider than for ψ_1 to ψ_3.
 - **Strongly localised initial states** like |1_3⟩ (single-site excitation at the chain centre): the rescaling picture breaks entirely. RMSE of the α-fit is 4× worse than for bonding-mode states, and Σ_i ln(α_i) takes on nonsensical values. Physically: a single-site excitation spreads over many single-excitation eigenmodes (the centre site over ψ₁, ψ₃, ψ₅ and ψ₇, in equal parts, the other three vanishing at the centre); the defect-induced rearrangement affects each of those components differently, and no single α_i captures their combined effect at any one site. What such a carrier loses in the rescaling picture it keeps in its raw response: the whole population trajectory of a carrier on one or two sites reads a bond defect through a well-conditioned dictionary with no nearly opposite pair, where the bonding mode's letters are nearly opposite ([THE_DECODER_AND_THE_FRONT](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md) §2).
 
 ### Precision caveat
 
-A log-log slope of +1.0 in the finer J_mod scan suggests α_0 = J_mod exactly at the defect-adjacent endpoint. The slope is a fit artifact: at J_mod = 1.5 α_0 = 2.27 and at J_mod = 2.0 α_0 = 3.54 (both considerably larger than J_mod), and the apparent linearity comes from averaging a compensating non-monotonic pattern (α_0 peaks near J_mod = 2 and decreases above it). The correct statement is: **in the perturbative window |δJ| ≤ 0.1, α_0 ≈ J_mod to within 15 %, not exactly**. Beyond the perturbative window, α_0 is a non-trivial function of J_mod with saturation and reversal.
+A log-log slope of +1.0 in the finer J_mod scan suggests α_0 = J_mod exactly at the defect-adjacent endpoint. The slope is a fit artifact: at J_mod = 1.5 α_0 = 2.27 and at J_mod = 2.0 α_0 = 3.54 (both considerably larger than J_mod), and the apparent linearity comes from averaging a compensating non-monotonic pattern (α_0 peaks near J_mod = 2 and decreases above it). The correct statement is: **in the perturbative window |δJ| ≤ 0.1, α_0 ≈ J_mod to within 3 % for ψ_1 and ψ_2, not exactly; for ψ_3 and ψ_4 site 0 answers the other way, slower for a stronger bond**. Beyond the perturbative window, α_0 is a non-trivial function of J_mod with saturation and reversal.
 
 ---
 
 ## The first-order coefficient: EQ-014 and the Π-pair law
 
 The δJ → 0 limit decides what the closure is. [EQ-014](../review/EMERGING_QUESTIONS.md#eq-014) takes that limit and [its findings](../review/EQ014_FINDINGS.md) hold the report; the tables below carry it across N = 5, 6, 7, with one analytical selection rule.
+
+The coefficients of the modes ψ_k below, their signs included, belong to light that is there at full strength when the wave starts. If the light rises smoothly over the first 4 time units, the end bond's value at N = 7 goes from 0.97 to −0.87 for ψ_1 and from about 2.1 to 0.03 for ψ_4; for |+⟩^7 it goes from 1.29 to 1.46 ([script](../simulations/ptf_shifts_and_closure.py)). Where the sign comes from is read for ψ_1 in [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md).
 
 **EQ-014 δJ scan (bond (0,1), N=7).** Direct RK4 at δJ ∈ {0.1, 0.01, 0.001}, extrapolation to δJ → 0:
 
@@ -230,7 +253,7 @@ The δJ → 0 limit decides what the closure is. [EQ-014](../review/EMERGING_QUE
 | ψ_3 | 0.36 |
 | \|+⟩^7 | 1.29 |
 
-Σ f_i is nonzero and state-dependent. The ±0.05 empirical window at δJ = 0.1 arises from a combination of small first-order coefficients (ψ_2) and partial second-order cancellation (ψ_1, |+⟩^7), not from an exact conservation law.
+Σ f_i is nonzero and state-dependent. That the sum is small at |δJ| = 0.1 on this bond has no common reason, and no conservation law behind it. For ψ_2 the coefficient is small. For ψ_1 the first order alone gives ±0.097. The α_i follow it up to |δJ| ≈ 0.05; at 0.1 ln α_4 runs 0.07 beyond it, on both sides, and ln α_1 lies 0.02 to 0.03 above it, so that −0.004 and +0.048 are left. For |+⟩^7 nothing is taken back, its ±0.13 is the first order itself.
 
 **Full Π-spectrum at N=7 (c1_past_future_test).** Independent direct RK4 with symmetric δJ = ±0.01 extends across all seven single-excitation modes:
 
@@ -257,7 +280,7 @@ The δJ → 0 limit decides what the closure is. [EQ-014](../review/EMERGING_QUE
 
 Π-pair c_1 identity holds EXACTLY across parity boundaries: c_1(ψ_1 sym) = c_1(ψ_6 antisym) (diff 7·10⁻¹¹), c_1(ψ_2 antisym) = c_1(ψ_5 sym) (diff 2·10⁻¹⁰), c_1(ψ_3 sym) = c_1(ψ_4 antisym) (diff 4·10⁻¹⁰).
 
-**Reading:** Π-pair identity is the primary symmetry governing c_1; reflection parity is secondary and coincides with Π-pair grouping at N=7 only because N+1 = 8 is even. So at N=7 the small c_1 of the antisymmetric pair ψ_2, ψ_6 belongs to its Π-pair, not to its parity. The real magnitude-determining factor is the Π-pair's distance from E=0 on the single-excitation spectrum: closer to the zero-energy axis, sharper closure-breaking. At odd N the innermost "pair" is a single self-Π-partner zero-mode with extreme magnitude (c_1 = +2.14 at N=7); at even N the innermost is a pair flanking E = 0 (c_1 = +1.48 at N=6), large but softer. Outermost pairs at high |E| record moderately; intermediate pairs record faintly. Non-monotonic in |E|.
+**Reading:** Π-pair identity is the primary symmetry governing c_1; reflection parity is secondary and coincides with Π-pair grouping at N=7 only because N+1 = 8 is even. So at N=7 the small c_1 of the antisymmetric pair ψ_2, ψ_6 belongs to its Π-pair, not to its parity. At the end bond of N = 6 and 7 the Π-pair nearest E=0 on the single-excitation spectrum has the largest c_1: at N=7 a single self-Π-partner zero-mode (+2.14), at N=6 a pair flanking E = 0 (+1.48). Outermost pairs at high |E| record moderately; intermediate pairs record faintly. Non-monotonic in |E|.
 
 **Bilinear sector-kernel structure (c1_bilinearity_test at N=5).** Testing c_1 across an extended basis of initial states (pure Dicke states |S_n⟩, coherent superpositions (|S_n⟩+|S_m⟩)/√2, and classical mixtures (|S_n⟩⟨S_n|+|S_m⟩⟨S_m|)/2) exposes an approximately bilinear structure: c_1(ρ_0) ≈ Σ_{μν} K^{μν} (ρ_0)_μ (ρ_0)_ν, with the kernel K indexed by sector blocks of ρ_0. Measured pure Dicke c_1 values at N=5:
 
@@ -350,13 +373,13 @@ The painter's closure lives on the *belichtete* half of operator space, and the 
 
 So the painter's lit half *is* the far bank, the open water. A perspective only ever paints where things are still being decided; what it cannot paint, the shadow, is precisely what has already crossed into the past. The rate-of-painting α_i was a far-side quantity all along. This adds no claim and changes no tier; it only tells us which shore the painters stand on. The deeper identity the reflection leaves open, whether the angle the far side carries (F95's θ at the quarter) and the one off-map direction seen at maximum zoom are a single direction met from both ends, stays open here too: the painter paints up to that edge but does not settle it.
 
-That open identity is the explicit target of [Navigating the Dimensions](../docs/NAVIGATING_THE_DIMENSIONS.md), which recognizes this document as the same picture painted from the other side: the closure Σ ln(α_i) = 0 is the marks-contract (zero information), the eigenvector mixing that produces the α_i is the in-between (the content), and the protected eigenvalues are why the marks do not move. The crossover result (F99: the angle 45° at the quarter-door 1/4, the operator-space √ of the 90°) is one end of the single direction; this document's far-bank angle is the other. It is not settled; it is approached from both ends at once.
+That open identity is the explicit target of [Navigating the Dimensions](../docs/NAVIGATING_THE_DIMENSIONS.md), which recognizes this document as the same picture painted from the other side: the closure Σ ln(α_i) ≈ 0, where it holds, is the marks-contract (zero information), the steady modes and the decay rate 2γ_0 are the marks that do not move, and the shifts and the mixing that produce the α_i are the in-between (the content). The crossover result (F99: the angle 45° at the quarter-door 1/4, the operator-space √ of the 90°) is one end of the single direction; this document's far-bank angle is the other. It is not settled; it is approached from both ends at once.
 
 ---
 
 ## Perturbations that break U(1) or the mirror
 
-The J-defect respects the palindromic structure, so it cannot tell which protection the closure rides on. [The palindrome-breaking experiment](../experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) asks with single-site fields, and the answer is U(1), not Π: where the field breaks U(1) the closure breaks entirely. A single-site transverse X-field (h σ_x) does NOT break the spectral palindrome (its residual ‖M‖ is machine-zero, exactly the truly case of [F78](../docs/ANALYTICAL_FORMULAS.md)). Single-site fields populate all four Klein cells, and the two break-axes are the two Klein bits: bit_a = 1 (X, Y) breaks U(1) excitation conservation, bit_b = 1 (Y, Z) fails the canonical Π, and of Y and Z only Z breaks the spectral palindrome (the phase diag(1, −i) on every site carries the Y field onto the X field and leaves the chain and the dephasing unchanged; F78 records the same split, Y soft and Z hard, for a field alone). The closure law collapses (Σ ln α → O(few), fit RMSE up by one to two orders of magnitude at matched ε) iff bit_a = 1. The longitudinal Z-field is the decisive control: it breaks the palindrome yet conserves U(1), and the closure SURVIVES with a clean fit; the X-field does the opposite. Driven arbitrarily hard (to ε = 8, eighty-fold), the Z-field's effect saturates and its fit stays clean (RMSE ≤ 2·10⁻², Σ ln α bounded), so the split is structural, not a magnitude artifact. So the closure rides on protection 1 of Section 3.2 (U(1) sector conservation; under the X-field the 6 stationary projectors at N=5 collapse 6→1) and is independent of protection 2 (Π-invariance) and of the spectral palindrome. Verified N = 5, 6, 7.
+The J-defect respects the palindromic structure, so it cannot tell what the closure rides on. [The palindrome-breaking experiment](../experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) asks with single-site fields, and the answer is U(1), not Π: where the field breaks U(1) the closure breaks entirely. A single-site transverse X-field (h σ_x) does NOT break the spectral palindrome (its residual ‖M‖ is machine-zero, exactly the truly case of [F78](../docs/ANALYTICAL_FORMULAS.md)). Single-site fields populate all four Klein cells, and the two break-axes are the two Klein bits: bit_a = 1 (X, Y) breaks U(1) excitation conservation, bit_b = 1 (Y, Z) fails the canonical Π, and of Y and Z only Z breaks the spectral palindrome (the phase diag(1, −i) on every site carries the Y field onto the X field and leaves the chain and the dephasing unchanged; F78 records the same split, Y soft and Z hard, for a field alone). The closure law collapses (Σ ln α → O(few), fit RMSE up by one to two orders of magnitude at matched ε) iff bit_a = 1. The longitudinal Z-field is the decisive control: it breaks the palindrome yet conserves U(1), and the closure SURVIVES with a clean fit; the X-field does the opposite. Driven arbitrarily hard (to ε = 8, eighty-fold), the Z-field's effect saturates and its fit stays clean (RMSE ≤ 2·10⁻², Σ ln α bounded), so the split is structural, not a magnitude artifact. So the closure rides on the U(1) sector conservation of Section 3.2 (point 1; under the X-field the 6 stationary projectors at N=5 collapse 6→1) and is independent of Π-invariance and of the spectral palindrome. Verified N = 5, 6, 7.
 
 **The Z-field's palindrome break is theorem-grade.** The m = 3 face of the girth ladder is cell-free (any Hermitian H with a single-site-Z component breaks the spectral palindrome at every γ > 0, with p₃(γ) = 6·4^N·Σ_l c_l²·γ exactly; [the F87 windowed-monomial converse proof §4](../docs/proofs/PROOF_F87_WINDOWED_MONOMIAL_CONVERSE.md)). The break the experiment measured at one ε and one γ holds at every γ > 0, with a closed-form coefficient, on this document's own chain.
 
@@ -367,10 +390,10 @@ The J-defect respects the palindromic structure, so it cannot tell which protect
 ## Open questions
 
 - **Magnitudes puzzle.** Why does Σ f_i happen to be small (~0.05 for ψ_2) for some bonding-mode states and large (1.29 for |+⟩^7, 2.14 for ψ_4) for others? Is there a structural pattern in how Σ f_i depends on the overlap distribution c_s = ⟨W_s | ρ_0⟩ across the Liouvillian's slow modes? The [pi_pair_closure_investigation](../simulations/results/pi_pair_closure_investigation/FINDINGS.md) shows Σ ln(α_i) is linear in δJ at leading order with coefficient c₁ = ⟨c₁(state, bond), δJ⟩ that is superposition-linear across bonds; an analytical form for c₁ as a functional of ρ_0 remains open. How c₁ of ψ_1 is spread over the bonds has a reading: [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md).
-- **Zero-energy Π-pair amplification.** The magnitude of c_1 is controlled by the Π-pair's distance from E = 0, not by reflection parity. At odd N the center of the spectrum is a single self-Π-partner zero-mode and its c_1 is extreme (ψ_3 at N=5: c_1 = 0.677; ψ_4 at N=7: c_1 = 2.14). At even N there is no exact zero-mode but the innermost pair flanks E = 0 (ψ_3↔ψ_4 at N=6: c_1 = 1.48), still large but softer. The outermost high-|E| pairs record moderately (c_1 ≈ 1 across tested N); intermediate pairs record faintly (c_1 < 0.3). The pattern is non-monotonic in |E|, peaked at the center and attenuated toward the middle energies. Is there an analytical formula for c_1(pair) as a function of Π-pair energy and N? See the [N=6 test](../simulations/results/c1_even_N_degeneracy_test/c1_even_N_test.json) that established Π-pair identity dominates reflection parity.
+- **Zero-energy Π-pair amplification.** At the end bond of N = 6 and 7 the Π-pair nearest E = 0 has the largest c_1. At odd N the center of the spectrum is a single self-Π-partner zero-mode and at N=7 its c_1 is extreme (ψ_4: c_1 = 2.14); at N=5 it is not (ψ_3: 0.677, the outer pair 0.93). At even N there is no exact zero-mode but the innermost pair flanks E = 0 (ψ_3↔ψ_4 at N=6: c_1 = 1.48), still large but softer. The outermost high-|E| pairs record moderately (c_1 ≈ 1 across tested N); intermediate pairs record faintly (c_1 < 0.4). The pattern is non-monotonic in |E|. It belongs to light that is there from the start: in light that rises over 4 time units c_1 of the center mode stays within 0.05 of zero at every bond of N = 5 and 7. Is there an analytical formula for c_1(pair) as a function of Π-pair energy and N? See the [N=6 test](../simulations/results/c1_even_N_degeneracy_test/c1_even_N_test.json) that established Π-pair identity dominates reflection parity.
 - **Nearest-sector kernel.** The c_1 bilinear kernel K is supported only on |ΔN| ≤ 1 blocks of ρ_0 by the [site-local partial-trace selection rule](../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md). K entries are organised by pairs of sector blocks. The open question is the explicit form of the nonzero K entries: pure-Dicke diagonal c_1(|S_n⟩) values, diagonal-cross K_{(n,n)(m,m)}, and nearest-neighbour coherence block K_{(n,n±1)(n±1,n)}. Empirical samples at N=5 are in [c1_sector_kernel/sector_kernel.json](../simulations/results/c1_sector_kernel/sector_kernel.json); the analytical expression remains open.
 - **Pair-local observable extension.** The site-local α_i restricts c_1 to |ΔN| ≤ 1 sector blocks. A pair-local analog α_{ij} (constructed from the 4×4 reduced state on sites i, j) would open |ΔN| ≤ 2 contributions and expose the sector-kernel's second-nearest-neighbour structure. This is a concrete next experiment if further structure is needed.
-- **Chain-length scaling of the perturbative window.** Only N = 7 tested by PTF; N = 3 and N = 5 tested by [pi_pair_closure_investigation](../simulations/results/pi_pair_closure_investigation/FINDINGS.md) with endpoint c₁ values (0.26, 0.93). For ψ_1+vacuum the endpoint c₁ lies near 0.5 · (1 + cos(π/N)), half the F6 Q-edge gain, at N = 4 to 8 for J = 1, γ₀ = 0.05 and 0 ≤ t ≤ 20 (from N = 9 to 12 the ratio goes 0.73, 0.78, 0.94, 1.02, [the EQ-021 findings](../review/EQ021_FINDINGS.md#bond-profile-c_1b-at-ψ_1vac)); no derivation is known.
+- **Chain-length scaling of the perturbative window.** The tables are for N = 7, with the end bond at N = 5, 6, 8 and 9 beside them (Section 2.1); N = 3 and N = 5 tested by [pi_pair_closure_investigation](../simulations/results/pi_pair_closure_investigation/FINDINGS.md) with endpoint c₁ values (0.26, 0.93). For ψ_1+vacuum the endpoint c₁ lies near 0.5 · (1 + cos(π/N)), half the F6 Q-edge gain, at N = 4 to 8 for J = 1, γ₀ = 0.05 and 0 ≤ t ≤ 20 (from N = 9 to 12 the ratio goes 0.73, 0.78, 0.94, 1.02, [the EQ-021 findings](../review/EQ021_FINDINGS.md#bond-profile-c_1b-at-ψ_1vac)); no derivation is known.
 
 ---
 
@@ -378,25 +401,26 @@ The J-defect respects the palindromic structure, so it cannot tell which protect
 
 ### Positive core (survives)
 
-- **Σ_i ln(α_i) ≈ 0 empirical regularity** in the perturbative regime, holding to ±0.05 for single-excitation states and ±0.13 for multi-sector states across five initial states. It is an empirical regularity, not a theorem: direct RK4 at decreasing δJ shows Σ f_i is nonzero and state-dependent (EQ-014).
+- **Σ_i ln(α_i) ≈ 0 empirical regularity** for small defects (|δJ| ≤ 0.1) at the end bond, holding to about 0.05 for ψ_1 to ψ_3 and to 0.13 for |+⟩^7, not for ψ_4, in light that is there from the start. It is an empirical regularity, not a theorem: direct RK4 at decreasing δJ shows Σ f_i is nonzero and state-dependent (EQ-014).
 - **Chain reflection symmetry of α_i** under mirror of the defect bond: exact at all tested mirror pairs.
-- **First-order eigenvalue protection** for the slowest 22 Liouvillian modes (|Re λ| ≤ 0.1) under Π-invariant J perturbations, at any bond location. Verified numerically at bonds (0, 1) and (3, 4).
+- **What a bond cannot touch:** the 8 steady modes, and the decay rate 2γ_0 of the 98 modes next to them, at any bond and any strength. The frequencies of those 98 are the energies of the chain's modes and shift with it.
+- **For the starts ψ_k the left-right pattern of the α_i is eigenvector mixing**; the eigenvalue shifts answer alike at mirrored sites.
 - **F4 stationary-count regression**: sparse eigendecomposition recovers exactly 8 strict stationary modes, matching N + 1 = 8 excitation sectors.
 
 ### State-dependent (per-perspective)
 
 - The per-site α_i pattern depends on the initial state's slow-mode overlaps. Same defect, different painter, different rate-of-painting. This is the feature, not a bug.
-- Zero-f_i sites depend on the initial state: ψ_2 gives f_3 ≈ 0 (node of ψ_2); ψ_4 gives f_1 ≈ f_3 ≈ f_5 ≈ 0 (nodes of ψ_4): at a node of the initial state no rescaling is observed. ψ_1 gives f_3 ≈ f_6 ≈ 0 without a node: site 6 is the far end, and the centre, where ψ_1 is largest, answers little to what a bond moves there ([Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md)).
+- Zero-f_i sites depend on the initial state: ψ_2 gives f_3 ≈ 0 (node of ψ_2); ψ_4 gives f_1 ≈ f_3 ≈ f_5 ≈ 0 (nodes of ψ_4): at a node of the initial state no rescaling is observed. ψ_1 gives f_3 ≈ f_6 ≈ 0 without a node: site 6 is the far end, and the centre, where ψ_1 is largest, answers little to what a bond moves there ([Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md)). The centre's near zero needs light that is there from the start; in light that rises over 4 time units f_3 is −0.92 for the end bond.
 
 ### Falsified (don't claim these)
 
 - "α_i is an intrinsic property of site i" (the "site-local time" reading). Ruled out by the ψ_2 test.
-- "α_0 = J_mod exactly at the defect-adjacent endpoint." It holds to ~15 % in the perturbative window, with non-monotonic behaviour beyond.
+- "α_0 = J_mod exactly at the defect-adjacent endpoint." It holds to 3 % in the perturbative window for ψ_1 and ψ_2, not for ψ_3 and ψ_4, with non-monotonic behaviour beyond.
 - "α_i is observable-independent at site i" (one painter, one clock). Ruled out by the per-observable α scan. The same site has different α^O for P_i vs Z_i vs X_i; the clock is per-(site, observable). Pure-Z observables (n_XY = 0) live in the Zero-Sector-Immunity kernel and have no closure law. See "Which observables close".
 
 ### Tier status
 
-**Tier 2.** The phenomenon is computed, stable across five scan variations, and has a precise perturbative mechanism (eigenvector mixing under symmetry-protected eigenvalues). Promotion to Tier 1 requires completing the explicit mixing calculation and matching empirical f_i within ~20 % per site for both ψ_1 and ψ_2. The alternative path, "derive Σ_i ln(α_i) = 0 as an analytical theorem from V_L structure", is closed by EQ-014: Σ f_i is nonzero and state-dependent, so no such theorem exists. The surviving Tier-1 path is the bilinear sector-kernel analytical derivation restricted to |ΔN| ≤ 1 (see "The first-order coefficient" and the Open Questions section).
+**Tier 2.** The phenomenon is computed and has a precise perturbative mechanism: for the starts ψ_k the first order is computed site by site without a fit (Section 3.3). What it lacks for Tier 1 is a closed form. The path "derive Σ_i ln(α_i) = 0 as an analytical theorem from V_L structure" is closed by EQ-014: Σ f_i is nonzero and depends on the state and the bond, so no such theorem exists. The surviving Tier-1 path is the bilinear sector-kernel analytical derivation restricted to |ΔN| ≤ 1 (see "The first-order coefficient" and the Open Questions section).
 
 ---
 

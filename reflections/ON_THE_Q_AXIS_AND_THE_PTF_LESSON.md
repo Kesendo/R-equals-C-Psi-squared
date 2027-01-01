@@ -24,13 +24,13 @@ The Perspectival Time Field reading (`hypotheses/PERSPECTIVAL_TIME_FIELD.md`) pr
 
 The empirical pattern was striking. The painters-around-a-mountain image carried the interpretation. Under the surface, the closure looked like a theorem.
 
-EQ-014 closed it. Direct first-order extraction `Σ f_i = lim_{δJ → 0} Σ ln(α_i)/δJ` from exact RK4 evolution gave +0.05 to +1.29 across initial states (state-dependent, nonzero). The ±0.05 closure at δJ = 0.1 was a fortuitous combination of small first-order coefficients (some states) and partial second-order cancellation (others), not an exact identity. The theorem route closed.
+EQ-014 closed it. Direct first-order extraction `Σ f_i = lim_{δJ → 0} Σ ln(α_i)/δJ` from exact RK4 evolution gave +0.05 to +1.29 across initial states (state-dependent, nonzero). The ±0.05 closure at δJ = 0.1, read at the end bond alone, was fortuitous, a small first-order coefficient for one mode and, for another, sites that leave their first-order course, not an exact identity. The theorem route closed.
 
 What survived was the chiral mirror law
 
     Σ f_i(ψ_k)  =  Σ f_i(ψ_{N+1−k})     (machine-precision exact across N=5, 7, 8)
 
-This is symmetry-enforced: K_1 = diag((−1)^i) is the chiral sublattice symmetry of the open XY chain, and the J-defect perturbation V_L is K_1-odd. Eigenvector mixing peaks at the K_1-fixed point ψ_4 at N=7, where Σ f_i = +2.14 (more than twice the outermost pair). Symmetry forces the equality. The closure law was the wrong-level claim; the chiral mirror is the right-level one.
+This is symmetry-enforced: K_1 = diag((−1)^i) is the chiral sublattice symmetry of the open XY chain, and the J-defect perturbation V_L is K_1-odd. For the end bond the sum peaks at the K_1-fixed point ψ_4 at N=7, Σ f_i = +2.14 (more than twice the outermost pair), in light that is there from the start. Symmetry forces the equality. The closure law was the wrong-level claim; the chiral mirror is the right-level one.
 
 ### F86 (this session, 2026-05-02)
 

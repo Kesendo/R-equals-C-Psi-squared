@@ -3675,7 +3675,7 @@ Endpoints (b = 0 and b = N−2) form one F71 orbit; interior bonds split into fu
 
 The F86c symmetry pairs bonds exactly but does NOT supply the per-orbit Q_peak value, and neither do the other two: F86a gives the EP-time and EP-location of the two-level model, F86b the resonance shape around Q_peak in relative-Q coordinates, within each bond class.
 
-**Connection to PTF.** The same machinery that produces PTF's per-site α_i closure law (bilinear J-perturbation observables, eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF's per-site is the c=1 (vac-SE) instance; F86's c ≥ 2 cases are the natural higher-chromaticity siblings. t_peak = 1/(4γ₀) is the EP time-scale universal to all c, one (n, n+1)-block analogue of PTF's α-fitting time window.
+**Connection to PTF.** The same machinery that produces PTF's per-site α_i closure law (bilinear J-perturbation observables, eigenvalue shifts and eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF's per-site is the c=1 (vac-SE) instance; F86's c ≥ 2 cases are the natural higher-chromaticity siblings. t_peak = 1/(4γ₀) is the EP time-scale universal to all c, one (n, n+1)-block analogue of PTF's α-fitting time window.
 
 #### F86d. Endpoint orbit Q ≈ 2.5 \[Tier 2 empirical; promotion candidate\]
 

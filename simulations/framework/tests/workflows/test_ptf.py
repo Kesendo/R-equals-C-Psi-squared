@@ -2,7 +2,7 @@
 
 Validates:
   - bond_perturbation primitive structure
-  - pt_matrix_elements on slow modes (Π-invariance protection at first order)
+  - pt_matrix_elements on slow modes (the steady modes do not move at first order)
   - ptf_alpha_fit returns trivial α=1 under no-defect (J_mod=1) and sensible
     α-pattern under a real defect
   - perspectives_panel: global clock (Takt/Rotation, from the spectrum) beside the
@@ -154,8 +154,8 @@ def test_ptf_painter_panel_with_matrix_elements():
     assert 'eigenvalue_shifts' in panel
     assert panel['V_L'].shape == (4 ** N, 4 ** N)
     assert panel['matrix_elements'].shape == (10, 10)
-    # First-order shifts on slow modes: Re(δλ_s) ≈ 0 (Π-invariance + U(1)
-    # excitation conservation protect the decay-rate component). Im(δλ_s)
+    # First-order shifts on the modes next to the steady ones, at rate 2γ:
+    # Re(δλ_s) ≈ 0 (free hopping keeps their decay rate). Im(δλ_s)
     # is the energy shift, which is not generically protected.
     slow_re_shift = np.real(panel['eigenvalue_shifts'][:5])
     assert np.all(np.abs(slow_re_shift) < 1e-9), \

@@ -8,8 +8,8 @@ per-site location. If they ALL miss (low R^2 / high residual), the response is "
 is no simple closed form, only the exact (computable) painter / Liouville-mixing recipe.
 
 This is NOT a loosening: it is the positive statement. A closed form that FIT would refute the membership.
-Anchors: (i) the rate is rate-PROTECTED (re_shift(0,1)~0, U(1)+Pi, proven elsewhere) so f is eigenvector
-mixing not a rate functional; (ii) the painter computes f exactly + reproducibly (carrier-independent to
+Anchors: (i) the decay rate next to the vacuum is PROTECTED (re_shift(0,1)~0, U(1)), so f is not a functional
+of that rate; (ii) the painter computes f exactly + reproducibly (carrier-independent to
 0.999, shown in handshake_carrier_compare). What remains untested is only whether a SIMPLE closed form
 exists -- this gate answers that.
 """
@@ -55,7 +55,7 @@ def main():
     # anchor: the (0,1) single-excitation rate is protected (f is NOT a rate functional)
     rp = max(abs(re_shift(N, 0, 1, J, g, bonds(N, "chain"), bonds(N, "chain")[len(bonds(N, "chain")) // 2])[0])
              for N in (4, 5, 6))
-    print(f"ANCHOR  max |re_shift(0,1)| over N=4,5,6 = {rp:.1e}  (rate PROTECTED -> f is eigenvector mixing)\n",
+    print(f"ANCHOR  max |re_shift(0,1)| over N=4,5,6 = {rp:.1e}  (rate PROTECTED -> f does not read it)\n",
           flush=True)
     print(f"{'N':>3} | best R^2 of STRENGTH(b) vs a simple closed form           | best LOCATION R^2", flush=True)
     for N in (4, 5, 6, 7, 8, 9):

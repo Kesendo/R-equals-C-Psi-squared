@@ -168,8 +168,8 @@ def bond_perturbation(N, bond, kind='XY'):
       - V_L^b describes how L itself changes when bond b moves: ∂L/∂J_b = V_L^b.
         I.e. V_L^b is the variation-Liouvillian, "the dynamics of the dynamics".
 
-    Used by the PTF (Perspectival Time Field) workflow to compute first-order
-    eigenvector mixing of slow modes under a bond defect.
+    Used by the PTF (Perspectival Time Field) workflow to compute the first-order
+    shifts and mixing of the slow modes under a bond defect.
 
     Args:
         N: chain length.

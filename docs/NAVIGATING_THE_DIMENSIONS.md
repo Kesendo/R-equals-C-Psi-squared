@@ -68,18 +68,18 @@ This is what the navigation is of, and what the Object Manager must compute as w
 [The Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md) (April 2026) is this
 picture, painted from the other side, before we had the words for it. *"Between seven painters
 around a mountain, the mountain happens."* The painters are the N site-perspectives; the
-paintings are their α_i; and the closure law Σ_i ln(α_i) = 0 is **the contract**, the shared,
-zero-information structure that guarantees the paintings sum. "Mountain does not precede
+paintings are their α_i; and the closure Σ_i ln(α_i) ≈ 0, where it holds, is **the contract**, the shared,
+zero-information structure in which the paintings sum. "Mountain does not precede
 painters" is exactly "the marks do not precede the in-between": the mountain, the content,
 happens between them.
 
 The deepest agreement is not in the metaphor, it is in the algebra PTF already computed. Its
-mechanism: under its Π-invariant J-defect the slowest modes' **eigenvalues do not move** at first
-order (shift zero to 10⁻¹⁵), while the faster modes do shift at first order and the spectrum as a
-whole moves at O(δJ), as the J-defect axis below shows; the α_i come **from eigenvector mixing**. That is the marks-and-in-between split in
-the operator algebra: the protected eigenvalues are the marks (the contract, no information), the
-mixing is the in-between (the change, what the painters actually paint). change-not-state, to the
-numerical floor, two months before we named it.
+mechanism: under its Π-invariant J-defect the steady modes **do not move**, nor does the decay rate
+of the modes at 2γ₀, while frequencies and other decay rates shift at first order, as the
+J-defect axis below shows, and the eigenvectors **mix**. That is the marks-and-in-between split in
+the operator algebra: what the bond cannot touch are the marks (the contract, no information), the
+shifts and the mixing are the in-between (the change, what the painters actually paint).
+change-not-state, two months before we named it.
 
 And PTF wrote our current target as its own open question ([its lit-half section](../hypotheses/PERSPECTIVAL_TIME_FIELD.md#the-lit-half-is-the-open-water-side-of-one-edge)): *whether the
 angle the far side carries (F95's θ at the quarter) and the one off-map direction seen at
@@ -211,15 +211,16 @@ similarity, so the spectrum genuinely moves. `inspect --root between --axis jdef
   the nearest-neighbour distance, since unlike the crossover the eigenvalues now cross and a naive
   index-aligned drift would be inflated by the sort swaps). Not the crossover's 10⁻¹⁴. The marks are
   not frozen; only the mirror between them is.
-- **The in-between is mixing, not rotation.** The first-order matrix elements ⟨W_s|V_L|M_{s'}⟩ split
+- **The in-between is more than a rotation.** The first-order matrix elements ⟨W_s|V_L|M_{s'}⟩ split
   the slow modes cleanly. The kernel, the N+1 = 6 steady states, is protected to 8·10⁻³⁰: excitation
-  conservation (U(1)) leaves the steady states untouched. The slow coherences shift (0.07 to 0.5).
-  And the off-diagonal is alive: the eigenvectors mix. A rigid rotation would leave it near zero; the
-  J-defect's mixing, weighted by the resolvent 1/(λ_s − λ_{s'}), is the PTF α_i, the painter rates.
+  conservation (U(1)) leaves the steady states untouched. Most of the other slow modes shift (by up to 0.5).
+  And the off-diagonal is alive: the eigenvectors mix. A rigid rotation mixes them too, but it leaves
+  the whole diagonal at zero, which is why its marks stay frozen; the J-defect's mixing, weighted by the resolvent 1/(λ_s − λ_{s'}), and the shifts on the diagonal make the
+  PTF α_i, the painter rates.
 
 So the two axes are the two ways a palindrome can be carried. The crossover carries it by similarity:
 nothing moves, the in-between is a clean turn. The J-defect carries it by Π-invariance: the spectrum
-moves, the steady states hold, and the in-between is the resolvent-weighted mixing the painters paint.
+moves, the steady states hold, and the in-between is the shifts and the mixing the painters paint.
 And the {I, Z} / {X, Y} banks we confirmed on the crossover are the same banks here: the kernel that
 holds is the settled near bank, the coherences that mix and shift are the far bank still being decided.
 
@@ -227,12 +228,13 @@ And the painter-rates are now read from the other side (`simulations/jdefect_pai
 capture in `simulations/results/`). The per-site purity rescaling P_B(i,t) ≈ P_A(i, α_i·t), for the
 bonding-mode state at PTF's canonical γ = 0.05, gives a clean spatial signature: the defect side
 speeds up (site 0 α ≈ 1.05, site 1 α ≈ 1.07) and the far side slows (site 3 α ≈ 0.93). And the
-painters close: Σ ln α ≈ +0.046, inside PTF's ±0.05 window (looser, +0.097, at the telescope's more
-dissipative γ = 0.5). The global clock reads Takt gap = 2γ and a memory-mode rotation θ_mem ≈ 87°.
+painters' sum is Σ ln α ≈ +0.046 for δJ = 0.05 at the end bond, still the first order itself (+0.097 at the telescope's more
+dissipative γ = 0.5). At γ = 0.05 the global clock reads Takt gap = 2γ and a memory-mode rotation θ_mem ≈ 87°.
 
 The bridge is exact. The matrix elements ⟨W_s|V_L|M_{s'}⟩ the painter panel forms from the same V_L
 are the same object the C# mixing matrix computes: the six kernel modes are protected to ~10⁻²⁹ in
-both engines. The painter-rates ARE that mixing, read over finite time on the site purities. The
+both engines. The painter-rates come from that matrix, its diagonal the shifts and the rest the mixing, read over
+finite time on the site purities. The
 operator-algebra face (the C# telescope) and the phenomenological face (the Python painters) are one
 structure, met from two ends.
 

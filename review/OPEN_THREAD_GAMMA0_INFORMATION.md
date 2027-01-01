@@ -299,9 +299,8 @@ reinterpretation bullets above):
    (details: [`EQ014_FINDINGS.md`](EQ014_FINDINGS.md)): the first-order
    coefficient Σ f_i = lim_{δJ→0} Σ ln(α_i(δJ))/δJ is **not zero and
    depends on the initial state**, with values from +0.05 (ψ_2) to +1.29
-   (|+⟩⁷) at N=7, bond (0,1). The empirical ±0.05 tolerance PTF observed
-   at |δJ| ≤ 0.1 is a combination of state-dependent first-order
-   coefficients and partial second-order cancellation, not a conservation
+   (|+⟩⁷) at N=7, bond (0,1). The ±0.05 or so that PTF observed at
+   |δJ| ≤ 0.1 on that bond, for the modes ψ_1 to ψ_3, is not a conservation
    law. *What this means for the channel reading:* "J-perturbations
    conserve something that couples to information capacity" is falsified
    as a strict identity. It may survive as an approximate statement for

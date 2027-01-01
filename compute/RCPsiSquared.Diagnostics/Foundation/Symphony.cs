@@ -787,9 +787,10 @@ public sealed class Symphony : IInspectable
 ///         clean run, P_B(i, t) ≈ P_A(i, α_i·t); α_i is fitted per site (bounded [0.1, 10], L2 over
 ///         the grid, P_A cubic-interpolated). f_i = (α_i − 1)/δJ at δJ and at the guard δJ/2; sites
 ///         where the two disagree (or whose α is not of sane magnitude) are unreliable and excluded.</item>
-///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within ±0.05 for the canonical
-///         XY/Z-dephasing/|δJ|≤0.1/real-ψ protocol (EQ-014, a perturbative empirical regularity, NOT
-///         a per-site intrinsic clock).</item>
+///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within about ±0.05 for the canonical
+///         XY/Z-dephasing protocol at N = 7 with |δJ|≤0.1 on the end bond and ψ_1 to ψ_3 (EQ-014, a perturbative
+///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 ψ_1 reaches 0.09, and at
+///         other bonds the sum can leave the window too.</item>
 ///   <item><b>chiral mirror</b> — K₁ = Π_{l odd} Z_l; P_i(t; K₁ψ) = P_i(t; ψ) exactly site-wise for
 ///         the defected XY chain and real ψ (<see cref="Ptf.ChiralMirrorTrajectoryClaim"/>). Reported
 ///         live as the max site-wise purity deviation between the ψ and K₁ψ defected runs.</item>

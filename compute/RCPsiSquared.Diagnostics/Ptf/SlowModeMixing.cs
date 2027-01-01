@@ -10,15 +10,15 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 /// <para>On the crossover axis the in-between is a pure rotation Ad_{R_z} (a unitary on operator
 /// space) and every eigenvalue is frozen. On the J-defect axis it is this mixing: the diagonal entry
 /// ⟨W_s|V_L|M_s⟩ is the first-order eigenvalue shift δλ_s, and the off-diagonal entries drive the
-/// eigenvector mixing δM_s = Σ_{s'≠s} [⟨W_{s'}|V_L|M_s⟩ / (λ_s − λ_{s'})] M_{s'}, the PTF α_i.</para>
+/// eigenvector mixing δM_s = Σ_{s'≠s} [⟨W_{s'}|V_L|M_s⟩ / (λ_s − λ_{s'})] M_{s'}; the PTF α_i carry both.</para>
 ///
 /// <para>The shift profile is the telling reading. The kernel (the steady states, Re λ ≈ 0) is
 /// protected to machine zero by U(1) excitation conservation: V_L (a hopping bilinear) preserves the
 /// excitation sector, so its diagonal on the excitation-projector modes vanishes exactly. The slow
 /// coherences (Re λ ≈ −2γ) are NOT protected: their diagonal is the bond-energy expectation
 /// ⟨ψ|H_bond|ψ⟩ and they shift at first order. So the J-defect protects the kernel but moves the
-/// rest of the spectrum (which nonetheless stays palindromic), and the off-diagonal mixing is alive
-/// throughout, unlike the crossover's rigid rotation.</para>
+/// rest of the spectrum (which nonetheless stays palindromic), and that moving diagonal, not the
+/// off-diagonal mixing, is what the crossover's rigid rotation does not have.</para>
 ///
 /// <para>Slow modes are the <c>slowCount</c> eigenvalues of smallest |Re λ| (slowest decay). Left
 /// covectors W are the rows of R⁻¹ (R the right-eigenvector matrix); this assumes L_A is

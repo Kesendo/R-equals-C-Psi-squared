@@ -38,7 +38,13 @@ structural facts:
    endpoints strongly positive, centre bond(s) negative. At N=6 the
    centre bond c_1(2,3) = −1.243 is larger in magnitude than the endpoint.
    At N=3 both bonds are endpoints by construction, so there is no sign
-   flip and no "centre" to pin the structure.
+   flip and no "centre" to pin the structure. These signs, and the
+   closeness of the endpoint value to 0.5·V(N), belong to light that is
+   there at full strength when the wave starts. If it rises smoothly
+   over the first 4 time units, the three bonds of N=6 give −0.87,
+   +0.31, +1.40 in place of +1.02, +0.66, −1.24
+   ([script](../simulations/ptf_shifts_and_closure.py); why:
+   [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md)).
 2. **Power-law fits fail.** Neither c_1 ~ N^p (p=1.87) nor c_1 ~ V(N)^q
    (q=6.3) fits N=3..6 to better than 30–40% at N=3.
 3. **State-dependence is strong.** c_1(ψ_2+vac, endpoint) equals

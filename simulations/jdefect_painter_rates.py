@@ -1,7 +1,7 @@
 """The painter-rates of the J-defect: the phenomenological twin of the mixing matrix.
 
 The C# telescope (JDefectField, `inspect --root between --axis jdefect`) reads the J-defect's
-in-between as the first-order eigenvector mixing <W_s|V_L|M_s'>: a kernel protected by U(1) and a
+in-between as the first-order matrix <W_s|V_L|M_s'>: a kernel protected by U(1) and a
 live off-diagonal. This script reads the SAME defect from the other side, the phenomenological side
 PTF named: the per-site painter-rates alpha_i (how far the defect rescales each site's purity
 trajectory, P_B(i, t) ~ P_A(i, alpha_i * t)) and their closure Sum ln(alpha_i) ~ 0, the contract
@@ -9,7 +9,7 @@ among the painters.
 
 The two are one structure. The matrix elements <W_s|V_L|M_s'> printed here (kernel shifts ~0,
 off-diagonal alive) are the same object the C# SlowModeMixing computes; the painter-rates are what
-that mixing does to the site-resolved purity over finite time. "Between N painters around a mountain,
+shifts and mixing together do to the site-resolved purity over finite time. "Between N painters around a mountain,
 the mountain happens" (hypotheses/PERSPECTIVAL_TIME_FIELD.md).
 
 Run: python simulations/jdefect_painter_rates.py
@@ -77,7 +77,7 @@ def painter_rates(N, gamma, defect_bond, delta_J, t_max=20.0, n_t=400):
     print("connection to the C# mixing matrix (the same <W_s|V_L|M_s'>):")
     print(f"  kernel modes {int(kernel.sum())}: max |first-order shift| = {max_kernel_shift:.2e} (protected, U(1))")
     print(f"  off-diagonal mixing mass = {off_mass:.3f} (alive: the eigenvectors mix)")
-    print("  -> the painter-rates ARE this mixing, read over finite time on the site purities")
+    print("  -> the painter-rates are the shifts and this mixing, read over finite time on the site purities")
     return panel
 
 

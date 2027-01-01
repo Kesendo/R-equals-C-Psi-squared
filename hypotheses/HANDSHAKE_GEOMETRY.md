@@ -96,8 +96,8 @@ Valid readings conserve. Total light is exact: ⟨n_XY⟩_s + ⟨n_XY⟩_f = N
 machine-exact under δJ. Here the design spec's honesty distinction is load-bearing: the
 per-site rescaling sum Σ ln α ≈ 0 of the Perspectival Time Field (PTF; α is the per-site
 time-rescaling a bond defect induces, the quantity the painters read, see "Live
-instruments" below) is Tier-2 *empirical*, holding within ±0.05 only in its perturbative
-window; the *exact* closure is the chiral mirror trajectory identity
+instruments" below) is Tier-2 *empirical*, holding within about ±0.05 for the modes ψ₁ to ψ₃ and a small
+defect at the end bond of seven sites, not in general; the *exact* closure is the chiral mirror trajectory identity
 (`ChiralMirrorTrajectoryClaim`, Tier-1). The mirror law is the exact parity-check; the
 PTF sum is its empirical companion.
 

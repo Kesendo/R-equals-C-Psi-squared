@@ -189,10 +189,8 @@ in the sine-mode basis, and THE_COMB_ON_THE_ROAD carries the DIAGONAL element of
 **nothing** holds is the OFF-diagonal element and the rank-one-per-sector consequence, which is
 Lemma B.
 - **[`hypotheses/`](../../hypotheses/).** PERSPECTIVAL_TIME_FIELD §3.2 (Tier 2) carries
-  the first-order bond overlap 2ψ_k(b)ψ_k(b+1), instantiated at the TERMINAL bond (0,1),
-  which shares site 0 with the wrap bond, and at the central bond (3,4) as its control.
-  Nothing beyond first order OF A LEVEL there; the file does reach second order, on a
-  rescaling sum, where it reports a partial second-order cancellation.
+  the first-order bond overlap 2ψ_k(b)ψ_k(b+1) at every bond of the chain, the TERMINAL bond
+  (0,1) sharing site 0 with the wrap bond. Nothing beyond first order OF A LEVEL there.
 - **[`fw.Confirmations`](../../simulations/framework/confirmations.py) and the C#
   `ConfirmationsRegistry`.** Twenty-four entries in each. Confirmation 24,
   `f129_standing_fringe_kingston_july2026`, IS this census's n = 9 pair (1,5,7) ~ (2,4,8),

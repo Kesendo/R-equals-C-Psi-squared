@@ -292,7 +292,9 @@ on average.
 Dephasing breaks the cancellation only through the halo (§6), the scale of the bonds entering there through J/γ
 ([THE_BOND_AND_THE_SEAT_AT_FIXED_GAMMA](THE_BOND_AND_THE_SEAT_AT_FIXED_GAMMA.md) sums the bonding mode's six bond
 slopes at one site into the response to that changed J/γ₀): at Q = 20 the stationary carriers' κ is 0.03 to 0.06 at N = 5 and 7, against 0.63 to 0.71 for
-the site seed (κ = 1 when all letters are parallel and of one sign). The slow beat (ψ₁ + ψ₂)/√2 reads 0.41 and 0.21
+the site seed (κ = 1 when all letters are parallel and of one sign). Both of ψ₁'s numbers, the conditioning and κ,
+are for light that is there at full strength from the start: if it rises smoothly over 4 time units, they fall to
+0.02 to 0.03 and to 0.01 at N = 5, 7, 9 ([script](../../simulations/ptf_shifts_and_closure.py)). The slow beat (ψ₁ + ψ₂)/√2 reads 0.41 and 0.21
 at N = 5 and 7, the centre site 0.90 and 0.68. Over the 132 random carriers of the table above, κ tracks the worst
 signed cosine more closely than the mode participation: correlation +0.90 against PR's +0.81 at Q = 20, +0.86
 against +0.68 without dephasing; κ and PR themselves correlate +0.74 (+0.60), and one set of 132 draws makes

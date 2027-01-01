@@ -120,10 +120,10 @@ public class EpistemicFacetTests
     [Fact]
     public void HandshakeRk_IsAStaticDeadEnd_LikeXPeak()
     {
-        // The bonding-mode per-bond defect response f(b) (handshake_decoder R_k): rate-protected
-        // (U(1) + Π => re_shift(0,1) ~ 0) so it is eigenvector mixing, NOT a rate functional, and no
+        // The bonding-mode per-bond defect response f(b) (handshake_decoder R_k) is NOT a rate functional: the decay
+        // rate next to the vacuum does not move (re_shift(0,1) ~ 0), yet f(b) is not zero. No
         // simple closed form fits it across N (EQ-021 power-law fails; the only-computable gate's
-        // battery stays R^2 0.38-0.73 at N>=6). It is the PTF mixing calc instanced -- computable
+        // battery stays R^2 0.38-0.73 at N>=6). It is the PTF shifts and mixing instanced -- computable
         // (the painter, exact, carrier-independent to 0.999) but not derivable. A pure, static
         // dead-end like x_peak: nothing core rides on its value, and the per-N profile does not stir.
         var rk = EpistemicFacetMap.Facet("handshake_Rk");

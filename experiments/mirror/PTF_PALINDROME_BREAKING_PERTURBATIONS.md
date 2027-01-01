@@ -12,7 +12,7 @@ carries the answer in [Perturbations that break U(1) or the mirror](../../hypoth
 ## The question
 
 The [Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md) closure law was
-established only for perturbations that respect the mirror: a single-bond J-coupling defect.
+established only for perturbations that respect the mirror: a small J-coupling defect on the end bond.
 Each site's purity trajectory under the defect looks like a one-parameter time rescaling of
 the unperturbed one, P_B(i, t) ≈ P_A(i, α_i·t), and the per-site rescalings close,
 Σ_i ln(α_i) ≈ 0. The defect is special in one way the doc named but did not isolate: it
@@ -131,10 +131,10 @@ The split is structural (U(1) / bit_a), not a magnitude accident.
 
 ## Why (the mechanism)
 
-The PTF doc's Layer 3.2 already lists two protections: #1, U(1) excitation conservation keeps
-the [F4](../../docs/ANALYTICAL_FORMULAS.md) stationary sector-projectors at λ = 0; #2, Π-invariance
-pairs the slow single-excitation coherence modes. The doc treated both as required. The
-dissociation shows the closure needs only #1. The smoking gun is the stationary count: at
+The J-defect respects two things at once: U(1) excitation conservation, which keeps the
+[F4](../../docs/ANALYTICAL_FORMULAS.md) stationary sector-projectors at λ = 0 (PTF Layer 3.2,
+point 1), and Π-invariance, which keeps the spectrum palindromic. The
+dissociation shows the closure needs only U(1). The smoking gun is the stationary count: at
 N = 5 the baseline has 6 stationary modes (the 6 excitation-sector projectors). Under the
 J-defect all 6 stay pinned at λ = 0 to ~10⁻¹⁵; under the transverse field only 1 survives, the
 other 5 acquire decay rates 0.02 to 0.06. A field that breaks U(1) lifts the stationary modes,
@@ -197,7 +197,7 @@ palindrome stays the orthogonal axis this experiment said it was.
 
 ## What this is and is not
 
-It is a sharpening of the PTF doc's own protection #1 vs #2, using the framework's existing
+It separates the two things the J-defect respects together, U(1) and Π, using the framework's existing
 Klein lens, with the Z-field as the control that isolates which axis the closure rides on. It
 does not warrant a new typed claim: both Klein axes are already typed (F78/F38 for the
 canonical Π, F61 for n_XY parity), and the dissociation hangs on the PTF closure law, which is
@@ -208,7 +208,7 @@ guardian is named; the closure itself stays empirical.
 ## Cross-references
 
 - [Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md): the closure law, the
-  painter picture, Layer 3.2 protection #1 (U(1)) vs #2 (Π).
+  painter picture, Layer 3.2 on what a bond leaves alone.
 - [F78](../../docs/ANALYTICAL_FORMULAS.md), [F38](../../docs/ANALYTICAL_FORMULAS.md),
   [F61](../../docs/ANALYTICAL_FORMULAS.md), [F4](../../docs/ANALYTICAL_FORMULAS.md): the typed pieces
   the Klein 2×2 reuses.

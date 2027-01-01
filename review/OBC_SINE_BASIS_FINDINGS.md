@@ -319,6 +319,13 @@ rule). Should be added to ANALYTICAL_FORMULAS.md as F71 or similar
 Mirror symmetry holds (residuals at most 4.2·10⁻¹⁰). At N=5 and 6 the
 sign/magnitude pattern differs drastically from ψ_1+vac.
 
+All profiles on this page are for light that is there at full strength
+when the wave starts. If it rises smoothly over the first 4 time units,
+N=6 gives (−0.87, +0.31, +1.40, +0.31, −0.87) for ψ_1 and
+(+0.06, −0.14, +0.29, −0.14, +0.06) for ψ_2
+([script](../simulations/ptf_shifts_and_closure.py)); the mirror
+symmetry stays, the signs do not.
+
 ### Comparison ψ_1 vs ψ_2
 
 | N | ψ_1 profile                          | ψ_2 profile                          |
