@@ -8,6 +8,8 @@ and the two zero sums of §1, the closed form of §3 and the sum to 1 of §4 are
 limit of weak light and checked there; the seat factors of §2 and the splits of §3 and §4 are measured, by
 [`c1_bond_pull.py`](../../simulations/c1_bond_pull.py), which prints the numbers below.
 
+**Authors:** Thomas Wicht, Claude (Opus 5.6)
+
 <!-- STAGE 0 SWEEP RECORD (for us, not for the reader)
 
 Hits. review/EQ021_FINDINGS.md: the profiles, the strongest bond per N, the common change of all bonds and its beats.
@@ -289,6 +291,10 @@ for beats, not for the step, and does not turn. Light that rises over 20 leaves 
 the middle seat answers more to an arrival than the end, 1.59 against 0.95, as the slow fall alone would have it. At
 N = 6 and 8 the end and the middle bond turn in the same way in both cases. At N = 7, 9 and 12 a rise over one period
 turns them too, at γ₀ = 0.01 and at 0.05; what it leaves of the beat, 3/π² of its size, runs against the swing.
+
+**Other starts.** In weak light without any beats the sum over the seats is zero at every bond for the starts ψ_k whose
+zeros, the two just beyond the ends counted with them, stand two, three or four bonds apart: [the whole canvas in slow
+light](../../docs/proofs/PROOF_PTF_SLOW_LIGHT_CLOSURE.md), with what the beats leave of it in light that is there at once.
 
 ## 6. Where it ends
 

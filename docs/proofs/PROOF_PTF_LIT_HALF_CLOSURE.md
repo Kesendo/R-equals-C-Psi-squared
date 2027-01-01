@@ -2,6 +2,7 @@
 
 **Date**: 2027-01-01 · **Status**: the criterion is proven for every N and every start (|vac⟩ + |ψ_k⟩)/√2 of
 the uniform XY chain with equal Z-dephasing on every site, at first order in the change of one bond
+**Authors:** Thomas Wicht, Claude (Opus 5.6)
 **Script**: [`ptf_lit_half_closure.py`](../../simulations/ptf_lit_half_closure.py)
 
 <!-- STAGE 0 SWEEP RECORD
@@ -27,8 +28,9 @@ Searched, nothing on which waves close: docs/GLOSSARY.md, compute/RCPsiSquared.C
 Painters sit along a chain, one at each site, and each paints the purity of her own site
 ([Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md)). When one bond of the chain is changed a
 little, some of them hurry and some linger, and a factor α on each one's clock says by how much. Do the hurrying and the
-lingering cancel, Σ ln α = 0? For the whole canvas that is no law. It nearly holds for some waves and bonds, and why it
-does we do not know.
+lingering cancel, Σ ln α = 0? For the whole canvas that is no law, save for some waves in [weak light that comes up
+slowly](PROOF_PTF_SLOW_LIGHT_CLOSURE.md). In light that is there at once it nearly holds for some waves and bonds, and
+why it does we do not know.
 
 The purity of a site is ½ + ½z² + ½(x² + y²), with x, y and z the expectation values of its Pauli letters: every
 canvas has a shadow, ½z², and a lit half, ½(x² + y²). For the lit half alone it *is* a law, for some waves, at first
@@ -191,7 +193,9 @@ Places 2 and 6 cancel, and 1, 3, 5 and 7 cancel.
   one with one height on each of two sides, if all bonds run between the sides, all with real strength, and no place has
   an energy of its own. The uniform wave on a ring of six is of the first kind, the top wave of a star with four leaves
   of the second (½ in the middle, ⅛ on each leaf).
-- **The shadow does not join in.** In ½z² the light and the hopping mix, and nothing here speaks about it. The middle
+- **The shadow is another matter.** In ½z² the light and the hopping mix, and nothing here speaks about it. The middle
   wave ψ_4 of seven shows how far apart the two are. Its lit half closes at every bond, and at the end bond its whole
   purity, summed over all seven places, has the largest first order of the seven waves, 2.1. So this page does not
-  explain why the whole sum stays small for other waves.
+  explain why the whole sum stays small for other waves at some bonds. The 2.1 is for light that is there at once. In
+  the limit of weak light that comes up slowly the shadow does join in, for the same waves: [the whole canvas in slow
+  light](PROOF_PTF_SLOW_LIGHT_CLOSURE.md).
