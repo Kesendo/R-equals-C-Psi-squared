@@ -816,9 +816,9 @@ public sealed class PaintersMovement : IInspectable
     private const double AlphaLo = 0.1, AlphaHi = 10.0;
     private const double FMax = 10.0, ConsistencyTol = 0.5, FFloor = 0.5;
 
-    /// <summary>A clean purity that moves by no more than this is taken to stand still. Rounding moved standing purities by
-    /// up to 6e-14 at N ≤ 5, and by 4e-10 at an exceptional point, where this does not see them. From ψ₁, at
-    /// 3 ≤ N ≤ 12 and γ ≤ J, every site moves by 9e-6 or more. A probe of polarization 1e-5, or γ = 10·J at N = 11, moves sites by less than the floor, and those are
+    /// <summary>A clean purity that moves by no more than this is taken to stand still. In the Python twin rounding moved
+    /// standing purities by up to 6e-14 at N ≤ 5, and by 4e-10 at an exceptional point, where this does not see
+    /// them. From ψ₁, at 3 ≤ N ≤ 12 and γ ≤ J, every site moves by 9e-6 or more. A probe of polarization 1e-5, or γ = 10·J at N = 11, moves sites by less than the floor, and those are
     /// refused though they have an α.</summary>
     private const double StillTol = 1e-10;
 
