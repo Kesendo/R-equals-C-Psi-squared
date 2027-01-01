@@ -246,7 +246,8 @@ public sealed class ReadingPowerWitness : IInspectable
     }
 
     /// <summary>The dephasing rate at which the decode demo calibrates and plants its defects: the
-    /// witness's high-Q end (Q = 20 at J = 1), well inside the perturbative window.</summary>
+    /// witness's high-Q end (Q = 20 at J = 1). The calibration δJ = 0.02 is 0.4·γ: the letters it paints lie
+    /// 6 % off the linear ones at N = 4 and 17 % at N = 5 (<see cref="Ptf.DecoderAntiCollinearitySeesawClaim"/>).</summary>
     const double DemoGamma = 0.05, DemoDeltaJCal = 0.02;
 
     /// <summary>the decoder (read a planted defect) — the closed loop. Calibrate a DefectDecoder at this
@@ -307,7 +308,7 @@ public sealed class ReadingPowerWitness : IInspectable
                      $"Honest scope: at nearly every N the painted alphabet contains a near-anti-collinear letter pair " +
                      $"(a chain-mirror pair or a pair across the centre, e.g. bond 3 ≈ bond 1 at N=5: weakening one reads " +
                      $"like strengthening the other; N = 4 is the weak exception), so sign+location are not always separable " +
-                     $"by a single α-profile; the decoder reports the ambiguity rather than guessing, and the signed per-site " +
+                     $"by a single α-profile; the decoder flags a reading whose two residuals lie close, and the signed per-site " +
                      $"deviation profile is that second feature axis, demonstrated live in the de-loss node below. The " +
                      $"anti-collinearity is the seesaw's, a Q=20 painting effect, not a bare-dictionary law " +
                      $"(DecoderAntiCollinearitySeesawClaim; structural cousin: DefectReadingEquivarianceClaim).",

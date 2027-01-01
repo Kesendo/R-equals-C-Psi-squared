@@ -20,7 +20,7 @@ public class PtfMovementTests
     private static PaintersMovement Movement(Symphony s) =>
         Children(s).OfType<PaintersMovement>().Single();
 
-    // The canonical PTF protocol: XY chain, Z-dephasing, |δJ| ≤ 0.1, and a BONDING-MODE
+    // The canonical PTF protocol: XY chain, Z-dephasing γ = 0.05, δJ = 0.02, and a BONDING-MODE
     // initial state (the delocalized k=1 sine mode, F67, here without the vacuum). The per-site
     // reliability guard does not tell it from Bell+, which also rescales per-site (α ≈ 1, all
     // reliable); see StateClass_PerSiteGuardDoesNotRefuseBellPair below.
@@ -119,9 +119,9 @@ public class PtfMovementTests
         // δJ = 0.025 (a small step off the 0.02 calibration point) is used rather than 0.05: the C#
         // painters' EDGE-bond (bond 0) α-response is steeply nonlinear — its f-profile peaks at the far
         // site, so δJ=0.05 already sits outside the linear window for this bond (the projected δĴ runs to
-        // ~0.09, an 80% error, and the read even becomes ambiguous). At δJ=0.025 the bond is still well
-        // inside the window: the point of the test is the no-longer-circular contract, which only needs
-        // δJ ≠ δJ_cal, so it is exercised in the regime where the linear dictionary is honest.
+        // ~0.09, an 80% error, and the read even becomes ambiguous). At δJ=0.025, half the
+        // light, the letter is a third off its straight line, yet the bond is read right and the strength within
+        // 12 %: the point of the test is the no-longer-circular contract, which only needs δJ ≠ δJ_cal.
         const double offDeltaJ = 0.025;
         var s = new Symphony(n: 5, j: 1.0, gamma: 0.05, hType: HamiltonianType.XY,
                              initialState: InitialStateKind.BondingMode, defectBond: 0, deltaJ: offDeltaJ);

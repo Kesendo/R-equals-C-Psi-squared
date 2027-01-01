@@ -371,6 +371,29 @@ public class SingleExcitationPainterDictionaryTests
         Assert.True(Math.Abs(worst - expected) < 5e-5, $"N={n}: {worst:F5}");
     }
 
+    /// <summary>How far the letters stay linear goes with δJ/γ and not with δJ/J. The time step is held at 1/3, so the
+    /// beats are resolved alike in every light; the reference is the letter at δJ = 0.01·γ. Over five-fold light the
+    /// same ratio gives the same verdict, and one δJ = 0.015 is inside at γ = 0.05 and outside at γ = 0.01.</summary>
+    [Theory]
+    [InlineData(3, 0.05)]
+    [InlineData(3, 0.02)]
+    [InlineData(3, 0.01)]
+    [InlineData(5, 0.05)]
+    [InlineData(5, 0.02)]
+    [InlineData(5, 0.01)]
+    public void StraightLineOfTheLetters_IsHeldAgainstTheLight(int n, double gamma)
+    {
+        int points = (int)Math.Round(3.0 / gamma);
+        double[][] Letters(double x) => new SingleExcitationPainterDictionary(n, gamma: gamma, deltaJ: x * gamma, timePoints: points).F;
+        double[][] slope = Letters(0.01), inside = Letters(0.3), outside = Letters(1.5);
+        for (int b = 0; b < n / 2; b++)
+        {
+            double Off(double[][] f) => Math.Sqrt(f[b].Zip(slope[b], (u, v) => (u - v) * (u - v)).Sum() / slope[b].Sum(v => v * v));
+            Assert.True(Off(inside) < 0.15, $"N={n} γ={gamma} bond {b}: off by {Off(inside):F3} at 0.3·γ");
+            Assert.True(Off(outside) > 0.5, $"N={n} γ={gamma} bond {b}: off by only {Off(outside):F3} at 1.5·γ");
+        }
+    }
+
     [Fact]
     public void Guard_RejectsOutOfRange()
     {

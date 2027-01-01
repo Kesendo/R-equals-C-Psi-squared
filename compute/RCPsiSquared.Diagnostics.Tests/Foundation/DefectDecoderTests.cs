@@ -11,7 +11,7 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 /// defect sits and how strong it is, with the least-squares residual as confidence. The dictionary is
 /// the painters' per-bond f-profiles, calibrated once at δJ_cal through the SAME PaintersMovement
 /// pipeline the Symphony uses (one source of α semantics). These tests pin the spec's feasibility
-/// table: exact-bond identification across the linear window, strength to ≤10% inside it, honest
+/// table: exact-bond identification across the linear window, strength to ≤10% inside it (N = 4, γ = 0.05), honest
 /// degradation at the edge (bond still exact, strength may drift), the residual growing from window
 /// center to edge (the confidence), and the N=5 mirror-pair degeneracy (site order distinguishes the
 /// bonds, or it is reported as a real finding).</summary>
@@ -26,9 +26,9 @@ public class DefectDecoderTests
 
     /// <summary>Build the per-site α-profile a real run with a defect (bond b, δJ) would show, through
     /// the same painters pipeline — this is what the decoder must invert.</summary>
-    static double[] AlphaProfile(int n, int bond, double deltaJ)
+    static double[] AlphaProfile(int n, int bond, double deltaJ, double gamma = Gamma)
     {
-        var s = new Symphony(n: n, j: J, gamma: Gamma, hType: HamiltonianType.XY,
+        var s = new Symphony(n: n, j: J, gamma: gamma, hType: HamiltonianType.XY,
                              initialState: InitialStateKind.BondingMode, defectBond: bond, deltaJ: deltaJ);
         var pm = ((IInspectable)s).Children.OfType<PaintersMovement>().Single();
         Assert.True(pm.HasLenses);
@@ -226,6 +226,45 @@ public class DefectDecoderTests
             $"N=5 deviation dictionary worst |cos| = {dec5.DeviationDictionaryWorstCos:F4} must be below {DefectDecoder.DeviationDegeneracyCos}");
         Assert.False(dec5.DecodeDeviation(DeviationProfileObs(5, 3, -0.02)).IsAmbiguous,
             "the N=5 mirror pair must still resolve clean (the guard does not over-fire)");
+    }
+
+    /// <summary>The reach in the units it belongs to: planted at ±0.1·γ and ±0.3·γ, the true bond wins or is the
+    /// runner-up of a reading flagged ambiguous, and where it wins its strength is within 12 % at N = 3 and 4 and
+    /// within a fifth at N = 5, whose worst light is γ = 0.12.</summary>
+    [Theory]
+    [InlineData(3, 0.05)]
+    [InlineData(3, 0.1)]
+    [InlineData(3, 0.2)]
+    [InlineData(4, 0.05)]
+    [InlineData(4, 0.1)]
+    [InlineData(4, 0.2)]
+    [InlineData(5, 0.12)]
+    public void WithinThreeTenthsOfTheLight_TheTrueBondIsReported(int n, double gamma)
+    {
+        var dec = DefectDecoder.Calibrate(n, J, gamma);
+        for (int b = 0; b < n - 1; b++)
+            foreach (double x in new[] { 0.1, -0.1, 0.3, -0.3 })
+            {
+                var r = dec.Decode(AlphaProfile(n, b, x * gamma, gamma));
+                Assert.True(r.Bond == b || (r.IsAmbiguous && r.RunnerUpBond == b),
+                    $"N={n} γ={gamma} bond {b} at {x}·γ: read {r.Bond}, runner-up {r.RunnerUpBond}, ambiguous {r.IsAmbiguous}");
+                if (r.Bond == b)
+                    Assert.True(Math.Abs(r.DeltaJ / (x * gamma) - 1) < (n < 5 ? 0.12 : 0.2), $"N={n} γ={gamma} bond {b} at {x}·γ: strength {r.DeltaJ}");
+            }
+    }
+
+    /// <summary>Where it ends past the reach: weakened by 0.4·γ at γ = 0.1, each bond of N = 3 reads as the other one
+    /// strengthened, and no flag is raised.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void PastTheReach_AWrongBondWinsUnflagged_N3(int bond)
+    {
+        const double gamma = 0.1;
+        var r = DefectDecoder.Calibrate(3, J, gamma).Decode(AlphaProfile(3, bond, -0.4 * gamma, gamma));
+        Assert.Equal(1 - bond, r.Bond);
+        Assert.True(r.DeltaJ > 0);
+        Assert.False(r.IsAmbiguous);
     }
 
     [Theory]

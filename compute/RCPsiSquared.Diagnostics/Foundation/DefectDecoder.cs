@@ -12,7 +12,7 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// decoder CLOSES the loop. Given an observed per-site α-profile, it returns the bond the defect sits
 /// on and how strong it is, with the least-squares residual as a confidence.
 ///
-/// <para>The mechanism is a linear dictionary. In the perturbative window α ≈ 1 + δJ·f⁽ᵇ⁾, so the
+/// <para>The mechanism is a linear dictionary. For a change small against the light α ≈ 1 + δJ·f⁽ᵇ⁾, so the
 /// per-bond per-site f-profiles — calibrated once at δJ_cal through the SAME PaintersMovement pipeline
 /// the Symphony uses (one source of α semantics, never a reimplemented fit) — ARE the dictionary. To
 /// decode an observed α: for each candidate bond, project (α−1) onto that bond's f-profile by least
@@ -21,10 +21,21 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// residual carries the decoder's own error bar (it grows orders of magnitude from the linear window's
 /// center to its edge).</para>
 ///
+/// <para>How large a change it reads goes with the light. The painters watch for t ∈ [0, 1/γ], and from ψ₁
+/// without the vacuum, the start used here, α − 1 leaves its straight line at a ratio of δJ to γ, not of δJ to J,
+/// as long as γ is well below J. At N = 3 and 5, in light of 0.05·J and weaker and with the beats resolved in time,
+/// the letter of a bond is off by about a tenth or less at |δJ| = 0.3·γ and by more than half at 2·γ; N = 4 holds longer.
+/// At γ = 0.05·J that is 0.015·J and 0.1·J.</para>
+///
+/// <para>What comes back, at J = 1, δJ_cal = 0.02 and γ from 0.05 to 0.2: up to |δJ| = 0.3·γ the true bond wins or is
+/// the runner-up of a reading flagged ambiguous, and where it wins its strength is right within about a fifth. Past that
+/// a wrong bond can win without a flag, as at N = 3 and γ = 0.1 for a bond weakened by 0.4·γ. Weaker light is not
+/// covered: there δJ_cal is itself large against γ.</para>
+///
 /// <para>Honest scope (inherited from the painters): the canonical PTF protocol — XY chain, bonding-mode
-/// carrier, Z-dephasing, |δJ| ≲ 0.1·J — and N in 3..5 (location needs an interior bond; the dense
-/// d²×d² eigendecomposition caps N). Design:
-/// docs/superpowers/specs/2026-06-12-defect-decoder-m2b-design.md.</para></summary>
+/// carrier, Z-dephasing — and N in 3..5 (location needs an interior bond; the dense d²×d²
+/// eigendecomposition caps N). Design:
+/// docs/superpowers/specs/2026-06-12-defect-decoder-m2b-design.md (its bound |δJ| ≲ 0.1·J is not the reach).</para></summary>
 public sealed class DefectDecoder
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;

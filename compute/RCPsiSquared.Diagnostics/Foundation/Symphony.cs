@@ -789,7 +789,7 @@ public sealed class Symphony : IInspectable
 ///         the grid, P_A cubic-interpolated). f_i = (α_i − 1)/δJ at δJ and at the guard δJ/2; sites
 ///         where the two disagree (or whose α is not of sane magnitude) are unreliable and excluded.</item>
 ///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within about ±0.05 for the canonical
-///         XY/Z-dephasing protocol at N = 7, γ₀ = 0.05 with |δJ|≤0.1 on the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3 (EQ-014, a perturbative
+///         XY/Z-dephasing protocol at N = 7, γ₀ = 0.05 with |δJ|≤0.1 on the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3 (EQ-014, an
 ///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 k = 1 reaches 0.09, and at
 ///         other bonds the sum can leave the window too. ψ₁ without the vacuum, the BondingMode start here,
 ///         is outside it at N = 7 on the end bond already at δJ = ±0.02 (+0.13, −0.12).</item>
@@ -1342,7 +1342,7 @@ public sealed class PaintersMovement : IInspectable
                      $"{(ClosureInWindow ? "IN" : "OUT OF")} the ±{ClosureWindow.ToString("0.##", Inv)} window " +
                      $"(Σ over all sites = {_closureAll.ToString("0.####", Inv)}). " +
                      "HONEST SCOPE: α_i is per-(site, purity, state, event); the closure is the EQ-014 " +
-                     "perturbative empirical regularity for (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, on the XY chain at N = 7, γ₀ = 0.05 " +
+                     "empirical regularity for (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, on the XY chain at N = 7, γ₀ = 0.05 " +
                      "with |δJ|≤0.1 on the end bond, NOT an intrinsic per-site clock.");
 
     private InspectableNode ChiralMirrorLens() =>

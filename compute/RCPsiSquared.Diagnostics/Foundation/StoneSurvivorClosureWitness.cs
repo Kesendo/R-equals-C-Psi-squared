@@ -44,7 +44,10 @@ public readonly record struct ModeClosure(
 /// dominated but POLARIZED state holds); Sum ln alpha != 0 certifies a rate shift only via the
 /// SIGN-COHERENCE of the reliable per-site f (asserted: <see cref="ModeClosure.IsRateShift"/>); the
 /// magnitude is scaling + sign, not quantitative. The standing-wave NODE site (odd N) drops out of the
-/// reliable set (|f|>10), exactly as Symphony's guard intends.</para></summary>
+/// reliable set (|f|>10), exactly as Symphony's guard intends, as long as δJ is
+/// small enough: the node's purity stands at ½, every α fits it alike, and the search stops near the lower end of its
+/// range whatever δJ is, so |f| falls as 1/δJ. At N = 5, Q = 1.5 and δJ = 0.1 the node is counted and both readings
+/// come out wrong.</para></summary>
 public sealed class StoneSurvivorClosureWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -62,7 +65,7 @@ public sealed class StoneSurvivorClosureWitness : IInspectable
         if (n < 4 || n > 5)
             throw new ArgumentOutOfRangeException(nameof(n), n, "N in 4..5 (interior (2,2) needs N>=4; the canonical alpha-fit path is N<=5)");
         if (q <= 0) throw new ArgumentOutOfRangeException(nameof(q), q, "Q must be > 0");
-        if (deltaJ <= 0 || deltaJ > 0.1) throw new ArgumentOutOfRangeException(nameof(deltaJ), deltaJ, "deltaJ in (0, 0.1] (perturbative)");
+        if (deltaJ <= 0 || deltaJ > 0.1) throw new ArgumentOutOfRangeException(nameof(deltaJ), deltaJ, "deltaJ in (0, 0.1]");
         N = n; Q = q; DeltaJ = deltaJ;
     }
 
