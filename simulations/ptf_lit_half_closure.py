@@ -260,6 +260,16 @@ def check_elsewhere():
     f = first(warm, np.where(np.add.outer(range(5), range(5)) == 1, 1.0, 0), np.abs(np.linalg.eigh(warm)[1][:, -1]))
     print(f"   the same star with an energy in the middle: sum {f.sum():+.2f}")
     assert abs(f.sum()) > 0.1
+    turned = np.zeros((5, 5), complex)                         # two sides of two and three places, strengths 1 + 2iM
+    turned[:2, 2:] = 1 + 2j * np.array([[1, -1, 0], [-1, 1, 0]])
+    turned = turned + turned.conj().T
+    wave = np.array([1 / 4, 1 / 4, 1 / 6, 1 / 6, 1 / 6]) ** 0.5
+    assert np.abs(turned @ wave - 6 ** 0.5 * wave).max() < 1e-12
+    bond = np.zeros((5, 5), complex)
+    bond[0, 2], bond[2, 0] = turned[0, 2], turned[2, 0]
+    size = [gain_sum(turned, V, wave) for V in (bond, bond.real)]
+    print(f"   two sides of two and three places, bonds with an imaginary part, the sum of the gains: one bond made stronger {size[0]:.2f}, its real part alone {size[1]:.0e}")
+    assert size[0] > 0.1 and size[1] < 1e-5
     f = first(hopping(6), one_bond(6, 0), still)
     print(f"   one height but no eigenwave, the uniform start on an open chain of six: sum {f.sum():+.2f}")
     assert abs(f.sum()) > 0.1
