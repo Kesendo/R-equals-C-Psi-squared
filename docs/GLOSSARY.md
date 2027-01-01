@@ -253,7 +253,7 @@ For the full discovery story, see
 | **Concentrator** (formerly "sacrifice zone") | A specified edge-heavy Z-dephasing profile tested for peak created Sum-MI under a fixed total-noise budget. It is not a profile-independent optimum and does not imply that the edge carries no relevant information. |
 | **Concentrator formula** | `gamma_edge = N*gamma_base − (N−1)*epsilon`, `gamma_other = epsilon`. This parameterizes the edge-heavy profile; its advantage belongs to the stated chain, objective, and epsilon-floor comparison. |
 | **V-shape profile** | Hand-designed dephasing profile with edges higher than center (e.g., [0.070, 0.060, 0.050, 0.060, 0.070]). Baseline for comparison. |
-| **ENAQT** | Environment-Assisted Quantum Transport. Field founded by Plenio & Huelga (2008). Optimizes a uniform scalar dephasing rate for transport efficiency. Achieves 2-3x improvement. Does not consider spatial profiles. |
+| **ENAQT** | Environment-Assisted Quantum Transport: the literature on transport that dephasing assists, entered here through Plenio & Huelga (2008). What it does with dephasing rates, and for what target: [Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt). |
 | **Sum-MI** | Sum of mutual information between all adjacent qubit pairs. The observable used to evaluate dephasing profile quality in the Resonant Return experiments. |
 | **DE optimizer** | Differential Evolution global optimizer. Found 100x (N=7) in 90 minutes. The formula found 180x in 3 seconds. |
 

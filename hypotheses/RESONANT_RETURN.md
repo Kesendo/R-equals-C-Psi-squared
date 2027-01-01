@@ -3,7 +3,7 @@
 <!-- CROSSING-CURRENT -->
 
 <!-- Keywords: sacrifice zone dephasing formula, single edge qubit noise concentration,
-spatial gamma profile optimization 180x, ENAQT environment-assisted transport comparison,
+spatial gamma profile optimization 180x,
 resonant return hypothesis, SVD response matrix observables against site rates
 mode 2 edge-hot center-cold, frequency pulsing falsified, relay protocol deferred spectral-timing candidate,
 spatial contrast not temporal modulation, R=CPsi2 resonant return -->
@@ -29,10 +29,9 @@ against the site rates (10x improvement), led to numerical optimization
 (100x) and that to a closed-form formula (180x): concentrate all noise on
 one edge qubit,
 protect the rest. The formula gamma_edge = N * gamma_base - (N-1) * epsilon
-reaches 139-360x at N = 5-9 in the ε→0 simulation ideal, against the
-2-3x the ENAQT literature reports with uniform dephasing; the two are
-different quantities, ours a transport metric (peak created
-nearest-neighbour MI); selective over uniform DD on hardware gave
+reaches 139-360x against a V-shaped profile at N = 5-9 in the ε→0
+simulation ideal, in a transport metric (peak created nearest-neighbour MI);
+selective over uniform DD on hardware gave
 1.4-3.2x; and "protect the rest" is design intent, not a
 measured lifetime (see the experiment's 2026-07-05 label note).
 Temporal modulation (frequency pulsing) was

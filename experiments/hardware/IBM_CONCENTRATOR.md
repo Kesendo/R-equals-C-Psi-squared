@@ -356,16 +356,18 @@ doc's flat /2.5 disclosure describes its own Kingston estimates, not these.)
 
 | Method | System | Improvement | What's optimized |
 |--------|--------|------------|-----------------|
-| ENAQT (Plenio & Huelga 2008) | N=3 theory | ~2x | scalar uniform gamma |
 | IBM Bayesian PST (2025) | N=4 hardware | +8% | J-couplings |
 | **This work (simulation)** | **N=5 theory** | **360x** | **spatial gamma profile** |
 | **This work (hardware)** | **N=5 ibm_torino** | **1.4-3.2x** | **selective DD** |
 
 The rows are different quantities against different baselines (selective-vs-
-uniform DD here; optimal-γ-vs-no-γ in ENAQT; coupling tuning at IBM), so the
-table places this work in the landscape rather than ranking it; no direct
-"exceeds" comparison is claimed (wording corrected 2026-07-05; the ratio-size
-caveat in the Results section applies here too).
+uniform DD on hardware; the V-shaped profile in simulation; coupling tuning
+at IBM), so the table places this work in
+the landscape rather than ranking it; no direct "exceeds" comparison is
+claimed (the ratio-size caveat in the Results section applies here too).
+What the literature on noise-assisted transport does with dephasing rates
+per site, and for what target:
+[Literature Review](../../docs/LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt).
 
 ### Connection to the Formula
 

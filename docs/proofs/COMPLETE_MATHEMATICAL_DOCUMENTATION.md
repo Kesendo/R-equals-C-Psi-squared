@@ -269,12 +269,9 @@ gamma_edge = N*gamma_base - (N-1)*epsilon, gamma_other = epsilon (with epsilon -
 beats the DE optimizer by 80% and computes in 3 seconds instead of 90
 minutes. C#-validated results: 360x vs V-shape (N=5), 180x (N=7), 139x
 (N=9). These factors are peak created summed nearest-neighbour MI, a
-TRANSPORT metric in the ε→0 simulation ideal; on hardware the gain is
-~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
-The ENAQT literature (Environment-Assisted Quantum Transport, Plenio & Huelga 2008+) achieves 2-3x with
-uniform dephasing; in what we surveyed of it we found no spatial dephasing
-profile optimized. Edge
-sacrifice beats center sacrifice by 2.2x because edge qubits have
+TRANSPORT metric in the ε→0 simulation ideal; on hardware, selective against
+uniform DD gave 1.4-3.2× (status line and label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
+Edge sacrifice beats center sacrifice by 2.2x because edge qubits have
 minimal connectivity (one neighbor vs two).
 
 **Frequency pulsing falsified.** Temporal modulation of uniform γ at
@@ -524,7 +521,7 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 The optimizer and formula factors (100x through 360x) are peak created
 summed nearest-neighbour MI, a transport metric, the formula's in the ε→0
 simulation ideal; the 10.2x is the same sum read at t = 5;
-hardware shows ~2-3× (label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
+on hardware, selective against uniform DD gave 1.4-3.2× (status line and label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 
 ---
 

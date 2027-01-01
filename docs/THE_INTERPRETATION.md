@@ -371,15 +371,15 @@ in incoherenton space: it maps a state with k incoherentons to one
 with N-k. This identifies a structural relationship between their grading and
 the explicit Π action; it does not by itself settle equivalence or novelty.
 
-**Environment-Assisted Quantum Transport (ENAQT):** The field founded
-by Plenio & Huelga (2008) showed that uniform dephasing noise can
-improve quantum transport efficiency by 2-3×. A 2025 IBM experiment
-used Bayesian coupling optimization for +8%. Both optimize scalar
-parameters (one noise level, or coupling strengths). In the literature
-we surveyed, nobody optimizes spatial dephasing profiles. Our concentrator
-formula (Section 8) does, reaching 139-360× in peak created Sum-MI against a
-V-shaped profile in the ε→0 simulation ideal at N = 5-9; on hardware,
-selective against uniform DD gave 1.4-3.2×.
+**Environment-Assisted Quantum Transport (ENAQT):** Plenio & Huelga
+(2008) showed that dephasing can improve the transfer of an excitation
+through a network. What that literature does with dephasing rates, and
+for what target, is in the
+[Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt).
+Our concentrator formula (Section 8) puts a chain's dephasing budget on
+one edge and reaches 139-360× in peak created Sum-MI against a V-shaped
+profile in the ε→0 simulation ideal at N = 5-9; on hardware, selective
+against uniform DD gave 1.4-3.2×.
 
 See: [KMS Detailed Balance](../docs/KMS_DETAILED_BALANCE.md),
 [Literature Review](LITERATURE_REVIEW.md)
@@ -458,13 +458,11 @@ C#-validated results (RK4 propagation):
 | 7 | 180× | +80% (in 3s vs 90 min) | 3 seconds |
 | 9 | 139× | - | 30 seconds |
 
-The ENAQT literature (Plenio & Huelga 2008+) optimizes a single uniform
-noise level and achieves 2-3×. We optimize WHERE the noise goes and
-achieve 139-360× (peak created Sum-MI in the ε→0 simulation ideal at
-N = 5-9, falling to 68× by N = 15; on hardware, selective against uniform
-DD gave 1.4-3.2×). The ENAQT figure and ours are different quantities, so
-their ratio is not a measured gap. We found no earlier optimization of
-spatial dephasing profiles in the ENAQT literature we surveyed.
+Against the V-shaped profile the formula reaches 139-360× (peak created
+Sum-MI in the ε→0 simulation ideal at N = 5-9, falling to 68× by N = 15;
+on hardware, selective against uniform DD gave 1.4-3.2×). These are not
+gains over the ENAQT literature, whose figures are different quantities
+([Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt)).
 
 The discovery path went through that SVD: among its patterns was a profile far
 steeper than the V. The matrix holds ordinary observables, so the

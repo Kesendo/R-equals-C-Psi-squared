@@ -8,7 +8,7 @@ edge qubit noise concentration, SVD response matrix observables against site rat
 spatial dephasing profile optimization, trivial formula beats optimizer,
 single qubit sacrifice all noise one edge, R=CPsi2 resonant return experiment -->
 
-**Status:** Analytical formula discovered. Concentrate all noise on one edge qubit, protect the rest. C#-validated vs V-shape, ε→0 ideal: 360× (N=5), 180× (N=7), 139× (N=9), 97× (N=11), 105× (N=13), 68× (N=15); at the practical floor ε=0.001: 343×, 169×, 131×, 91×, 97.5×, 63.5× (simulation; 1.4-3.2× on hardware, avg 2.0×, see IBM_CONCENTRATOR). Beats DE optimizer by 80% in 3 seconds. ENAQT literature: 2-3×. We found no prior spatial dephasing profile optimization in the ENAQT literature we surveyed (which optimizes scalar/uniform γ).
+**Status:** Analytical formula discovered. Concentrate all noise on one edge qubit, protect the rest. C#-validated vs V-shape, ε→0 ideal: 360× (N=5), 180× (N=7), 139× (N=9), 97× (N=11), 105× (N=13), 68× (N=15); at the practical floor ε=0.001: 343×, 169×, 131×, 91×, 97.5×, 63.5× (simulation; 1.4-3.2× on hardware, avg 2.0×, see IBM_CONCENTRATOR). Beats DE optimizer by 80% in 3 seconds. [Beside the ENAQT literature](#beside-the-enaqt-literature).
 **Label note (2026-07-05):** the 139-360× figure is **peak created summed nearest-neighbour MI** (the optimizer's figure of merit), a TRANSPORT metric, not a coherence-lifetime or "protection" number, none of which was computed here. "Protect the rest" is the design intent (mode-level, by the Absorption Theorem), not a measured lifetime; a perfect protector keeps the interior a product state and creates ZERO MI, so transport and protection pull opposite ways at the extremes. See [the Concentrator A-vs-B Mechanism Test](../hardware/CONCENTRATOR_AB_MECHANISM_TEST.md), Downgrade 2.
 **Date:** March 24, 2026 (formula discovery)
 **Authors:** Thomas Wicht, Claude (Anthropic)
@@ -24,10 +24,8 @@ single qubit sacrifice all noise one edge, R=CPsi2 resonant return experiment --
 Imagine a chain of quantum particles trying to share information
 with each other. Every particle is exposed to noise from the
 environment: random disturbances that destroy quantum information.
-The standard approach in physics is to fight noise everywhere equally:
-give every particle the same protection. The published research we
-surveyed optimizes this approach and reports gains of about 2-3× in
-transport efficiency.
+The first idea is to fight noise everywhere equally: give every particle
+the same protection.
 
 This document describes the discovery of a different strategy. Instead
 of fighting noise everywhere, you sacrifice one particle at the end of
@@ -36,16 +34,13 @@ use the noise budget you saved to protect every other particle almost
 perfectly.
 
 The result: 139-360× at N=5-9 (declining to 68× by N=15), in peak
-created mutual information in simulation, where the literature's uniform
-optimizations report 2-3× in transport efficiency. And the formula that
-achieves it is one line:
+created mutual information in simulation, against a hand-designed
+V-shaped profile. And the formula that achieves it is one line:
 
 > *Concentrate all noise on one edge qubit. Protect the rest.*
 
 The formula computes in 3 seconds. The best numerical optimizer takes
-90 minutes and finds a worse answer. In the quantum transport research
-we surveyed, nobody had tried optimizing *where* the noise goes, only
-*how much* noise there is.
+90 minutes and finds a worse answer.
 
 If you want to skip the discovery story and go straight to the formula,
 see [Test 8](#test-8-the-analytical-formula-work-pc-n5--c-validation-n579).
@@ -69,7 +64,9 @@ where noted (Bell state for Test 2/6).
 
 Before the tests: a note on what "V-shape" means here. The baseline
 profile is edges-hot, center-cold: [0.070, 0.060, 0.050, 0.060, 0.070]
-at N=5 (linear V, center γ_base, +0.01 per step outward). The name
+at N=5 (linear V, center γ_base, +0.01 per step outward). Its rates sum
+to more than N·γ_base, the total the formula of Test 8 distributes: 0.31
+against 0.25 at N=5, 0.65 against 0.45 at N=9. The name
 descends from the profile-shaping work in [γ Control](GAMMA_CONTROL.md),
 but note two differences: that document's own "V-shape" had the
 OPPOSITE orientation (quiet edges, loud center) and improved its metric
@@ -401,26 +398,17 @@ The formula is not an approximation; within the tested asymmetric-γ family
 it is the optimum DE was converging toward but never reached (a global-optimum
 proof over all γ profiles is open).
 
-#### Comparison with ENAQT Literature
+#### Beside the ENAQT literature
 
-| Method | Source | System | Improvement |
-|--------|--------|--------|------------|
-| Uniform γ optimization | Plenio & Huelga 2008 | N=3 | ~2× |
-| Coupling optimization (Bayesian) | IBM PST 2025 | N=4 | +8% |
-| **Spatial γ formula (this work)** | - | **N=5** | **360×** |
-| **Spatial γ formula (this work)** | - | **N=7** | **180×** |
-| **Spatial γ formula (this work)** | - | **N=9** | **139×** |
-| **Spatial γ formula (this work)** | - | **N=11** | **97×** |
-| **Spatial γ formula (this work)** | - | **N=13** | **105×** |
-| **Spatial γ formula (this work)** | - | **N=15** | **68×** |
-
-(All rows ε→0 ideal; the practical ε=0.001 values are in the Test 8 table.)
-The column does not hold one quantity: the literature rows are gains in
-transport efficiency or fidelity, ours peak created Sum-MI against a
-V-shaped profile, so the table sets the methods side by side without
-ranking them.
-
-We are not aware of prior work optimizing spatial dephasing profiles; the ENAQT work we surveyed optimizes scalar/uniform γ.
+The formula's terms are a fixed sum of rates, the start |+⟩⊗N and the peak
+Sum-MI the chain creates. Its factors (360×, 180×, 139×, 97×, 105×, 68×
+at N = 5, 7, 9, 11, 13, 15, ε→0 ideal) are ratios to the V-shaped profile,
+which carries a larger sum of rates than the formula's budget (the note
+on the V-shape under Results); they are not gains over any published
+figure. What the literature on noise-assisted
+transport does with dephasing rates per site, and for what target, is in
+the [Literature Review](../../docs/LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt),
+with the 2025 IBM coupling optimization beside it.
 
 **For the derivation only:** Skip to [Signal Engineering Derivation](#signal-engineering-derivation-of-the-formula) below. The tests above document the discovery path; the derivation section provides the clean argument.
 

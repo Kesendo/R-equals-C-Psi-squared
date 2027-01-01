@@ -50,10 +50,8 @@ simulation code in external repository (Stability, .NET/C#).
 
 **Problem:** Quantum information transfer through a spin chain has
 contradictory requirements. Dephasing noise destroys coherence (the
-information carrier). But some noise is necessary for transport
-(environment-assisted quantum transport, ENAQT). Uniform noise
-forces a trade-off: too little and transport stalls, too much and
-coherence dies.
+information carrier). But noise can also assist transport
+(environment-assisted quantum transport, ENAQT).
 
 **Solution:** Separate the noise spatially. Concentrate all dephasing
 on one edge qubit (the sacrifice). Protect the rest of the chain at
@@ -63,8 +61,8 @@ minimum noise.
 
 | Configuration | Sum MI | Improvement |
 |---------------|--------|-------------|
-| Uniform noise (literature standard) | baseline | 1.0x |
-| V-shape profile (hand-designed) | higher | ~1x |
+| Uniform noise | none created | no ratio |
+| V-shape profile (hand-designed) | baseline | 1.0x |
 | **Edge sacrifice (separated)** | **highest** | **139-360x** (sim ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x) |
 
 In the separated configuration the edge qubit absorbs the entire noise

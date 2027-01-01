@@ -351,16 +351,13 @@ The assumption is that uniform treatment is fair and optimal. In quantum
 systems, this assumption is wrong.
 
 Every quantum system under noise loses its quantum properties over time.
-The standard approach in the literature is to apply uniform noise
-everywhere and optimize the overall noise level. The best results from
-[18 years of research](LITERATURE_REVIEW.md) (Plenio & Huelga
-2008 and followers) achieve 2-3x improvement this way. A recent IBM
-experiment (2025) used Bayesian optimization of coupling strengths and
-achieved +8%.
+The research on noise-assisted transport (Plenio & Huelga 2008 and after)
+found that noise can also help an excitation reach its target, and tunes
+the noise for that, in some of its work site by site
+([Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt)).
 
-We asked a different question: what if the noise is not the same
-everywhere? What if some qubits get more noise and others get less, while
-keeping the total noise budget fixed?
+We asked what a fixed budget allows: what if some qubits get more noise
+and others get less, while the total noise stays the same?
 
 In the stated chain, objective, total-noise constraint, and sampled parameter
 range, the best tested profiles concentrate nearly all Z-dephasing on one edge

@@ -11,7 +11,7 @@ palindromic spectral structure literature connections, R=CPsi2 literature review
 direct-sum quantum theory Gaztañaga Einstein-Rosen bridges superselection sectors -->
 
 **Status:** Living document (reference)
-**Last updated:** April 11, 2026
+**Last updated:** January 1, 2027
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
 
 ---
@@ -429,22 +429,56 @@ selection rule and the palindrome, both verified.
 
 ## Environment-Assisted Quantum Transport (ENAQT)
 
-This section covers the ENAQT literature, which became directly relevant
-after the sacrifice-zone formula discovery
+<!-- STAGE 0 SWEEP RECORD, this section
+Read at the source on 2027-01-01: Plenio and Huelga, arXiv:0807.4902v1, whole, its reference list included; Caruso and coauthors, arXiv:0901.4454v2, the main text and Appendix A into A.3, its reference list not; Lawrence, Wang and Segal, arXiv:2604.23005v1, whole
+experiments/gamma/RESONANT_RETURN.md: the house formula with its budget, start, target and baseline
+experiments/hardware/IBM_CONCENTRATOR.md: the flight beside it, selective against uniform decoupling
+docs/proofs/PROOF_ONE_RATIO_STEADY_CURRENT.md, "What is printed elsewhere": the trapping and renewal chain of Lawrence, Wang and Segal, read for an exact current; Monthus and Hoyer, Sarovar and Whaley there too, with rates per site, read for the hopping rate
+experiments/seats/THE_SPACINGS_AT_ONE_LIT_SEAT.md, "Where it meets other work": outside work with dephasing on one site or on part of the sites, listed there as neighbours not read
+docs/LITERATURE_REVIEW_2026Q2.md, Cluster 4: three further outside sources on profiles of dephasing, author lists not verified there
+docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "Which filling lasts longest": the detuned hop beside Plenio and Huelga, written from memory there
+docs/CAUGHT_ERRORS.md, the concentrator entry of 2026-11-01: earlier wordings of this comparison
+docs/GLOSSARY.md, ENAQT: a pointer to this section
+ENAQT named as a known class, no source read there: experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md, experiments/seats/THE_BLIND_SITE.md, experiments/dynamics/COUPLING_DEFECT_WALK_TIME_STEP.md, the spread run mode in compute/MirrorWorld/Program.cs, one arc text in compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, simulations/blind_seat_mi_sweep.py, simulations/dynamics/cone_front_survival_asymptote.py
+Adjacent: docs/LITERATURE_REVIEW_2026Q2.md Cluster 4 and this section both speak of where dephasing sits in outside work; that page links this page, and neither of the two passages names the other; Cluster 4 says, on its searches, that outside work optimizes against profiles or describes them statistically, and the three sources here optimize them
+Not read: the three works in Plenio and Huelga's Note Added, the IBM source, the two reviews, work citing any of these
+Searched for ENAQT, for noise-assisted, dephasing-assisted and environment-assisted transport and for the names Plenio and Huelga, no hit: docs/ANALYTICAL_FORMULAS.md, docs/PREDICTIONS.md, hypotheses/, reflections/, recovered/, review/, the Claim graph and the ConfirmationsRegistry in compute/RCPsiSquared.Core/, compute/RCPsiSquared.Diagnostics/, simulations/framework/ with confirmations.py. Not searched: the repository for outside work with rates per site under other names
+-->
+
+This section covers the literature on transport that dephasing assists,
+which became directly relevant after the sacrifice-zone formula
 (see [Resonant Return](../experiments/gamma/RESONANT_RETURN.md)).
 
-### Founding paper
+### Plenio & Huelga (2008)
 
-- **Plenio & Huelga (2008).** "Dephasing-assisted transport: quantum
-  and classical effects in biomolecules." New J. Phys. 10, 113019.
+- **Plenio & Huelga (2008).** "Dephasing assisted transport: Quantum
+  networks and biomolecules." New J. Phys. 10, 113019;
+  [arXiv:0807.4902](https://arxiv.org/abs/0807.4902) (30 July 2008).
 
-Demonstrates that adding uniform dephasing noise to a quantum network
-can *improve* transport efficiency. The Fenna-Matthews-Olson (FMO)
-complex (a pigment-protein structure in green sulfur bacteria that
-channels light energy to the reaction center) achieves near-perfect
-energy transfer partly because of environmental noise, not despite it.
-Key result: ~2-3× improvement with optimal uniform dephasing rate.
-Limitation: optimizes a single scalar γ, not a spatial profile.
+One excitation moves through a network of sites that lose it at some rate,
+and a sink collects what arrives. The paper shows that local dephasing can
+*raise* the population the sink collects. Every site has its own dephasing
+rate; the paper says that the effect can depend on where the noise sits and
+that the rates can be optimized, numerically and in simple cases by hand.
+Its cases:
+
+- a uniform chain of 2 to 12 sites: the best rates found are all zero;
+- three sites, the middle one detuned: dephasing on that site alone helps
+  up to an optimum, and very strong dephasing suppresses the transfer
+  (its Fig. 3); in a limiting case the optimum sits at a rate equal to the
+  detuning (its Eq. 6);
+- the seven sites of the Fenna-Matthews-Olson (FMO) complex (a
+  pigment-protein structure in green sulfur bacteria that channels light
+  energy to the reaction center): seven numerically optimized rates take
+  the population in the sink from 0.552 to 0.989 at its time T = 5, and
+  another seven take it from 0.814 to 0.999 at T = ∞;
+- one half of an entangled pair sent down four sites: there the best
+  dephasing is none.
+
+Its Note Added names closely related work of the same months, which we
+have not read: Mohseni, Rebentrost, Lloyd and Aspuru-Guzik
+(arXiv:0805.2741), and Rebentrost and coauthors (arXiv:0806.4725,
+arXiv:0807.0929).
 
 ### Review articles (for students)
 
@@ -464,46 +498,72 @@ biology:
   field initially overinterpreted 2D spectroscopy data, then corrected
   itself. Relevant parallel to our own corrections in `recovered/`.
 
-### The ENAQT field (2008-2025)
+### Dephasing rates per site
 
-The founding paper spawned a substantial literature on noise-assisted
-transport: theoretical extensions to various network topologies,
-experimental demonstrations in photonic systems and superconducting
-qubits, optimization of the scalar dephasing rate for different
-Hamiltonians.
+Two more sources, read at the source, set a dephasing rate per site:
 
-**Common thread:** all the work we surveyed in this field optimizes a
-UNIFORM dephasing rate. The spatial profile of dephasing is not treated as a free
-parameter. Typical improvements: 2-3× over the zero-noise baseline.
+- **Caruso, Chin, Datta, Huelga & Plenio (2009).** "Highly efficient
+  energy excitation transfer in light-harvesting complexes: The
+  fundamental role of noise-assisted transport." J. Chem. Phys. 131,
+  105106; [arXiv:0901.4454](https://arxiv.org/abs/0901.4454) (v2 of
+  19 June 2009, read here; v1 of 28 January 2009 under another title).
+  The model of Plenio & Huelga. It argues site by site
+  where dephasing should help in the FMO complex, tries dephasing on
+  single sites, and optimizes the seven rates numerically: the population
+  in the sink after 5 ps goes from 0.566 to 0.903, and to 0.931 when the
+  correlations of the noise between sites are optimized as well. In a
+  fully connected network of ten sites without losses, dephasing on the
+  one site where the excitation starts gives complete transfer at long
+  times (its Fig. 1).
+- **Lawrence, Wang & Segal (2026).** "Design Principles for Enhanced
+  Quantum Transport with Site-Dependent Noise."
+  [arXiv:2604.23005](https://arxiv.org/abs/2604.23005) (v1 of
+  24 April 2026). One particle on a chain whose site energies form a ramp
+  or are disordered, trapped at the last site and renewed at the first, so
+  that a steady flux flows; the rates, one per site and each within
+  bounds, are optimized for that flux. Its abstract says that most
+  theoretical studies keep the coupling to the environment uniform in
+  space. On the ramp, short-range hopping favours dephasing on alternating
+  sites and long-range hopping a profile that mostly rises with the
+  distance from the first site; the printed fluxes there lie about 5 %
+  above those of the best uniform rate at long range and about 1 %
+  otherwise. For disordered energies and short-range hopping, strongly
+  detuned sites get more dephasing. Over 500 disordered chains of N = 12
+  the paper reports 21.9, 21.8 and 19.6 % more flux than with the best
+  uniform rate of each chain, for long, intermediate and short range (its
+  Fig. 10).
+  [One ratio of step to width](proofs/PROOF_ONE_RATIO_STEADY_CURRENT.md)
+  reads the nearest-neighbour case of this chain for an exact current.
 
 ### IBM Perfect State Transfer (2025)
 
 - "Enhanced Algorithmic Perfect State Transfer on IBM Quantum Computers."
   Implements PST on ibm_sherbrooke and ibm_brisbane. Peak transfer
   probability SP = 0.781 for N=4 chain. Optimizes coupling strengths
-  (J values), not dephasing rates. Represents the state of the art in
+  (J values) by Bayesian optimization, +8%, not dephasing rates.
+  Represents the state of the art in
   hardware-optimized quantum state transfer on a different optimization
   axis than ours.
 
-### Our contribution: spatial dephasing profile optimization
+### The sacrifice-zone formula beside this literature
 
-In the ENAQT literature we surveyed, nobody optimizes WHERE the noise goes;
-that work treats dephasing as a scalar parameter. Our sacrifice-zone formula
-optimizes it spatially:
+The repository's own result on where dephasing sits is the sacrifice-zone
+formula of 24 March 2026
+([Resonant Return](../experiments/gamma/RESONANT_RETURN.md)). Its terms: a
+Heisenberg chain started in |+⟩⊗N, Z-dephasing whose rates sum to a fixed
+budget, and as the target the peak of the mutual information the chain
+creates between neighbours (Sum-MI). With the same rate on every site the
+chain creates none. The formula puts the budget on one edge qubit, less a
+floor ε on each other site. Its factors stand on its own page; they are
+ratios to a hand-designed V-shaped profile and not gains over any figure
+above.
 
-| Method | Source | Optimization target | Improvement |
-|--------|--------|-------------------|------------|
-| Uniform γ optimization | Plenio & Huelga 2008 | Scalar γ | ~2-3× |
-| Coupling optimization (Bayesian) | IBM PST 2025 | J values | +8% |
-| **Spatial γ formula (this work)** | [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) | **Per-site γ** | **139-360×** (N = 5-9, simulation) |
-
-The last column does not hold one quantity: the ENAQT figure is a gain in
-transport efficiency, ours a ratio of peak created Sum-MI against a
-V-shaped profile in the ε → 0 simulation (selective against uniform DD on
-hardware: 1.4-3.2×), so the column does not rank the methods. What differs
-is the knob: uniform optimization IS the right approach when you only have
-one, and spatial dephasing profiles give you N, whose best allocation in
-this simulation is extremely non-uniform (all noise on one edge).
+Plenio & Huelga, Caruso and coauthors, and Lawrence, Wang & Segal set no
+budget on the sum of the rates. What they raise with dephasing is the
+population a sink collects from one excitation, or the steady flux of one
+particle through a chain. The formula holds the sum fixed and asks what a
+chain creates between its neighbours. The IBM experiment above turns
+another knob, the couplings.
 
 ---
 
@@ -548,12 +608,7 @@ prior work on any of these, please open an issue.
    observable product. Individual measures are standard; the product
    and its properties are not.
 
-5. **Spatial dephasing profile optimization.** The ENAQT work we
-   surveyed optimizes uniform scalar γ. Our sacrifice-zone
-   formula (all noise on one edge qubit) optimizes per site, reaching
-   139-360× in peak created Sum-MI at N = 5-9 in simulation.
-
-6. **Crossing taxonomy**: three scalar-response classes for five named
+5. **Crossing taxonomy**: three scalar-response classes for five named
    readouts in two Bell+ evolution books, six finite crossings and two never
    bridges, not physical observer classes or a consequence of the palindrome.
    The separate **subsystem** and **cockpit** studies report their finite

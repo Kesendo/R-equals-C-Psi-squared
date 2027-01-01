@@ -67,8 +67,7 @@ Concentrate all dephasing on one edge qubit, protect the rest.
 gamma_edge = N*gamma_base - (N-1)*epsilon. C#-validated from N=5 (360×)
 through N=15 (68×) vs V-shape (peak created Sum-MI, a transport metric,
 ε→0 sim ideal; selective over uniform DD on hardware: 1.4-3.2×, a
-different comparison). The ENAQT literature reports 2-3× in transport
-efficiency for uniform dephasing, a different quantity. In the finite N=2–15 scan, SumMI
+different comparison). In the finite N=2–15 scan, SumMI
 increases while the earlier quadratic fit increasingly overpredicts N=11–15.
 On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one run, Tier 2; the formula itself not flown).
 

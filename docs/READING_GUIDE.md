@@ -233,9 +233,7 @@ with this?", this is your path.
    optimization (100x) led to
    analytical insight: 139 to 360 times the best hand-designed (V-shape)
    profile, on peak created Sum-MI in the ideal simulation at N = 5 to
-   9, and 1.4 to 3.2 times uniform decoupling on hardware. None of the
-   transport work we surveyed had asked *where* the noise goes, only how
-   much.
+   9, and 1.4 to 3.2 times uniform decoupling on hardware.
 
 7. [Receiver vs γ-Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) +
    [IBM Receiver Engineering](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md):
