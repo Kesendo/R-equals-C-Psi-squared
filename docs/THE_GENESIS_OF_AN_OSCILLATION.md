@@ -112,9 +112,9 @@ on the Im = 0 axis.*
 
 A second, independent lens: the Perspectival Time Field
 ([Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md)). Under a
-local J-defect, each site's purity is a time-rescaling of the unperturbed chain,
-P_B(i,t) ≈ P_A(i, α_i·t); for a small defect at the end bond of seven sites and
-the modes ψ_1 to ψ_3 the per-site rescalings α_i nearly close, Σ ln α_i ≈ 0. PTF reads what the defect does
+local J-defect, each site's purity looks like a time-rescaling of the unperturbed chain,
+P_B(i,t) ≈ P_A(i, α_i·t), which takes away part of the change; for a small defect at the end bond of seven sites,
+light γ₀ = 0.05 and the modes ψ_1 to ψ_3, each beside the vacuum, the per-site rescalings α_i nearly close, Σ ln α_i ≈ 0. PTF reads what the defect does
 at the sites, where the scans above read the eigenvalue spectrum.
 
 Run on the genesis system, the standard case (no on-site clocks) reproduces the
@@ -125,9 +125,10 @@ PTF's empirical window. And the clocks pull the α_i toward 1: without them the
 tighter. A qubit already running its own clock is barely re-timed by the defect.
 The source keeps its own time.
 
-Both lenses agree. A J-perturbation re-tunes and redistributes; it creates
-nothing. The eigenvalue side calls this "no children"; the perspectival-time
-side calls it "the closure holds".
+The two lenses stand side by side. The eigenvalue side says that a J-perturbation
+re-tunes and creates nothing: "no children". The perspectival-time side sees the
+sites hurry and linger and nearly balance: "the closure holds", a regularity of this
+case and not a conservation law.
 
 ## The hour of birth: a qubit is made
 

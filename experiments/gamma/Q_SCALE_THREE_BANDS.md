@@ -145,7 +145,7 @@ Block-structure across N:
 
 **c = 1 blocks (n=0 and n=N-1) are mono-chromatic.** They have W = 0 identically for all J. F73 and its particle-hole mirror live here.
 
-**Odd N has a unique c_max block at center.** Even N has two adjacent c_max blocks. This is the algebraic origin of the center-bond dip observed in the N=6 |S_1⟩-c_1 bond profile (in the earlier bond-scan data from `simulations/results/c1_bond_scan_multi_N/`).
+**Odd N has a unique c_max block at center.** Even N has two adjacent c_max blocks.
 
 **Formalised as [F74](../../docs/ANALYTICAL_FORMULAS.md); rigorous combinatorial proof in [the chromaticity proof](../../docs/proofs/PROOF_CHROMATICITY.md) (2026-04-22).**
 

@@ -7,7 +7,7 @@
 - [the EQ-014 findings](../../review/EQ014_FINDINGS.md): the EQ-014 audit that retracted the PTF closure law Σ ln α_i = 0 and isolated the mirror law Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}) as the machine-exact survivor.
 - [the Q-axis and the PTF lesson](../../reflections/ON_THE_Q_AXIS_AND_THE_PTF_LESSON.md): named the survivor "PTF's surviving Tier-1 law" and identified K₁ as the symmetry behind it.
 - [the Perspectival Time Field](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md): the PTF time-rescaling framing whose per-site fits α_i define the rates f_i.
-- [the K-partnership proof](PROOF_K_PARTNERSHIP.md) + `compute/RCPsiSquared.Core/Symmetry/ChiralKClaim.cs`: the same sublattice chirality K₁ on the eigenvalue side (spectrum inversion E_{N+1−k} = −E_k; bipartite ⟹ soft). This proof is its eigenvector/dynamics sibling.
+- [the K-partnership proof](PROOF_K_PARTNERSHIP.md) + `compute/RCPsiSquared.Core/Symmetry/ChiralKClaim.cs`: the same sublattice chirality K₁ on the eigenvalue side (spectrum inversion E_{N+1−k} = −E_k). This proof is its eigenvector/dynamics sibling.
 
 ## Abstract
 
@@ -86,13 +86,19 @@ The argument needs exactly four ingredients and nothing else:
 
 It does NOT need: uniformity of J, the specific XY form (any K₁-odd real bipartite hopping works, including site-dependent couplings and multiple defects, as long as every term joins the two sublattices), single-excitation states (any real ψ with K₁ψ identified gives a trajectory identity between ψ and K₁ψ), or first-order perturbation theory (the identity is exact at every δJ, which is why the fitted f_i mirror at finite δJ = 0.1 came out machine-exact in EQ-014 rather than merely first-order-exact).
 
-What breaks it: a Z-field or any K₁-even Hamiltonian component (Step 1 fails), complex hopping phases (Step 3 fails), or a dissipator that is not a Z-string algebra element (T1 amplitude damping breaks Step 2's dissipator invariance).
+What breaks it: a Z-field or any K₁-even Hamiltonian component (Step 1 fails), complex hopping phases (Step 3 fails), or a dissipator that K₁ changes (Step 2 fails), such as a jump X + Z on an odd site. Amplitude damping does not break it: K₁ turns σ⁻ into ±σ⁻, and the sign drops out of the dissipator.
+
+A Z field breaks the law in this form and has one of its own. K₁ flips the hopping and keeps the field, so for a field ε·Z on any site, added to H+V, Step 1 gives K₁(H+V+εZ)K₁ = −(H+V−εZ), and the other steps run as before:
+
+  **P_i(t; φ_k, +ε) = P_i(t; φ_{N+1−k}, −ε)  for every site i and time t, exactly.**
+
+The partner sees the same curves under the opposite field. For the middle mode of an odd chain, its own partner, every purity is even in ε. Numerically at N = 5, field on site 0, ε = 0.1, all five modes: [`ptf_final_canvas.py`](../../simulations/ptf_final_canvas.py), part 6.
 
 ## §6 History
 
 The law was found 2026-04 in EQ-014 as a Σ-law: the audit that retracted PTF's closure claim (Σ ln α_i = 0 is not a first-order theorem; Σ f_i is state-dependent and O(1)) noticed that the sums were nonetheless **pairwise equal** between ψ_k and ψ_{N+1−k}, machine-exact at N = 5, 7, 8, and `ON_THE_Q_AXIS_AND_THE_PTF_LESSON` named K₁ as the enforcing symmetry without writing the derivation down. It lived untyped for five weeks: in those two documents and a comment in `compute/RCPsiSquared.Diagnostics/Ptf/PerturbationMatrixElements.cs`.
 
-Derived 2026-06-10 as a site-wise trajectory identity, using the involution-plus-sign-table idiom of the windowed-converse wave (PROOF_F87_WINDOWED_MONOMIAL_CONVERSE: pick the involutions, read the sign table, let reality or a U(1) phase close the loop). The derivation strengthened the law twice in passing: from Σ-level to site-wise, and from fitted-rate-level to trajectory-level. The eigenvalue side of the same K₁ (spectrum inversion, bipartite ⟹ soft) was already typed as `ChiralKClaim`; this proof adds the eigenvector/dynamics side, typed as `ChiralMirrorTrajectoryClaim`.
+Derived 2026-06-10 as a site-wise trajectory identity, using the involution-plus-sign-table idiom of the windowed-converse wave (PROOF_F87_WINDOWED_MONOMIAL_CONVERSE: pick the involutions, read the sign table, let reality or a U(1) phase close the loop). The derivation strengthened the law twice in passing: from Σ-level to site-wise, and from fitted-rate-level to trajectory-level. The eigenvalue side of the same K₁ (spectrum inversion) was already typed as `ChiralKClaim`; this proof adds the eigenvector/dynamics side, typed as `ChiralMirrorTrajectoryClaim`.
 
 ## §7 Verification
 

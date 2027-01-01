@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
-"""PTF light/shadow verification: closure law Σ ln α vs n_XY across many observables.
+"""The best rescaling α for every one-site and two-site Pauli string of the PTF chain, by light dose n_XY.
 
-Hypothesis (from ptf_per_observable_alpha.py + Tom's Licht/Schatten reading):
-  PTF closure law Σ ln α ≈ 0 holds for observables touched by light
-  (n_XY ≥ 1), fails for observables in the shadow (n_XY = 0).
+N = 7, bond (0,1) at 1.1, γ₀ = 0.05, start (|vac⟩ + |ψ_1⟩)/√2 (hypotheses/PERSPECTIVAL_TIME_FIELD.md).
+Strings X_i, Y_i, Z_i and all nine letter pairs on every pair of sites; α between 0.1 and 10, the
+whole range searched, the undisturbed curve held constant beyond t = 20.
 
-This script tests the hypothesis by sweeping a large family of single-site
-and two-site Pauli observables on the same N=7 PTF setup, classifying each
-by light dose n_XY (= number of X or Y letters in the operator), and
-checking the closure law per family.
-
-Single-site (Σ over N=7 sites): X_i, Y_i, Z_i
-Two-site adjacent (Σ over N-1=6 bonds): aa+bb for a, b ∈ {X, Y, Z}
-Two-site non-adjacent: same operators on bonds with gap > 1
-
-Plus ⟨P_i⟩ purity (PTF reference) for sanity.
+Where α run to an end of the range (column #bound) or far from 1, Σ ln α says nothing. The table with
+the undisturbed curve run on beyond t = 20 and the first-order sums beside it is
+simulations/ptf_final_canvas.py.
 """
 from __future__ import annotations
 
@@ -140,11 +133,13 @@ def alpha_fit(t, obs_A, obs_B):
         d = interp(alpha * t) - obs_B
         return float(np.mean(d * d))
 
-    res = minimize_scalar(mse, bounds=ALPHA_BOUNDS, method='bounded',
+    tries = np.geomspace(*ALPHA_BOUNDS, 201)
+    k = min(max(int(np.argmin([mse(a) for a in tries])), 1), len(tries) - 2)
+    res = minimize_scalar(mse, bounds=(tries[k - 1], tries[k + 1]), method='bounded',
                           options={'xatol': 1e-7})
     alpha = float(res.x)
     rmse = float(np.sqrt(res.fun))
-    boundary = abs(alpha - ALPHA_BOUNDS[0]) < 1e-3 or abs(alpha - ALPHA_BOUNDS[1]) < 1e-3
+    boundary = alpha < 1.02 * ALPHA_BOUNDS[0] or alpha > ALPHA_BOUNDS[1] / 1.02
     return alpha, rmse, boundary
 
 
@@ -154,7 +149,6 @@ def expectation_traj(rhos, op):
 
 def main():
     print(f"PTF blind-sector verification (N={N}, J_mod={J_MOD} on bond {DEFECT_BOND})")
-    print(f"  Hypothesis: Σ ln α ≈ 0 for n_XY ≥ 1 (light), fails for n_XY = 0 (shadow)")
     print()
 
     print("Propagating A (uniform J)...")
@@ -169,7 +163,7 @@ def main():
     # then sum ln α_i (the per-site closure law).
     print()
     print("=== Single-site observables (Σ over sites i=0..N−1) ===")
-    print(f"  {'Pauli':>5}  {'n_XY':>5}  {'Σ ln α':>10}  {'min α':>8}  {'max α':>8}  {'#bound':>6}  {'closure?':>10}")
+    print(f"  {'Pauli':>5}  {'n_XY':>5}  {'Σ ln α':>10}  {'min α':>8}  {'max α':>8}  {'#bound':>6}")
     single_results = {}
     for L in ['X', 'Y', 'Z']:
         alphas = []
@@ -184,17 +178,15 @@ def main():
                 n_bound += 1
         alphas = np.array(alphas)
         sum_ln = float(np.sum(np.log(alphas)))
-        verdict = ('YES' if abs(sum_ln) < 0.10 else
-                   'NO' if abs(sum_ln) > 0.30 else '~marginal')
         nxy = n_XY({0: L})
         single_results[L] = (nxy, sum_ln, alphas)
         print(f"  {L:>5}  {nxy:>5}  {sum_ln:>+10.4f}  {alphas.min():>8.3f}  "
-              f"{alphas.max():>8.3f}  {n_bound:>6}  {verdict:>10}")
+              f"{alphas.max():>8.3f}  {n_bound:>6}")
 
     # ---- Two-site Pauli observables (adjacent + non-adjacent gaps) ----
     print()
     print("=== Two-site observables L_i M_j  (Σ over i<j pairs) ===")
-    print(f"  {'L M':>5}  {'n_XY':>5}  {'Σ ln α':>10}  {'min α':>8}  {'max α':>8}  {'#bound':>6}  {'closure?':>10}")
+    print(f"  {'L M':>5}  {'n_XY':>5}  {'Σ ln α':>10}  {'min α':>8}  {'max α':>8}  {'#bound':>6}")
     two_letter_results = {}
     for L1, L2 in product(['X', 'Y', 'Z'], repeat=2):
         alphas = []
@@ -215,18 +207,16 @@ def main():
         if len(alphas) == 0:
             continue
         sum_ln = float(np.sum(np.log(alphas)))
-        verdict = ('YES' if abs(sum_ln) < 0.20 else
-                   'NO' if abs(sum_ln) > 1.00 else '~marginal')
         nxy = n_XY({0: L1, 1: L2})
         key = f"{L1}{L2}"
         two_letter_results[key] = (nxy, sum_ln, len(alphas))
         print(f"  {key:>5}  {nxy:>5}  {sum_ln:>+10.4f}  {alphas.min():>8.3f}  "
-              f"{alphas.max():>8.3f}  {n_bound:>6}  {verdict:>10}")
+              f"{alphas.max():>8.3f}  {n_bound:>6}")
 
     # ---- Aggregate by n_XY ----
     print()
     print("=== Aggregate by light dose n_XY ===")
-    print(f"  {'n_XY':>5}  {'#families':>10}  {'mean |Σ ln α|':>15}  {'failure rate':>14}  reading")
+    print(f"  {'n_XY':>5}  {'#families':>10}  {'mean |Σ ln α|':>15}")
     by_dose = {}
     for src in [single_results, two_letter_results]:
         for k, v in src.items():
@@ -235,13 +225,8 @@ def main():
             by_dose.setdefault(nxy, []).append(abs(sum_ln))
     for nxy in sorted(by_dose.keys()):
         vals = by_dose[nxy]
-        n_fail = sum(1 for v in vals if v > 0.30)
         n = len(vals)
-        reading = ('shadow (closure fails)' if nxy == 0 else
-                   'weak light (mixed)' if nxy == 1 else
-                   'full light (closure holds)')
-        print(f"  {nxy:>5}  {n:>10}  {np.mean(vals):>15.4f}  "
-              f"{n_fail}/{n:<3}  {reading}")
+        print(f"  {nxy:>5}  {n:>10}  {np.mean(vals):>15.4f}")
 
 
 if __name__ == "__main__":

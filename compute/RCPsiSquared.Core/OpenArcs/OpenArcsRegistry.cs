@@ -2765,7 +2765,7 @@ public static class OpenArcsRegistry
             ParkedAt: "THE GATHERED THREAD (all data-backed this session). " +
                 "(1) THE FOUR-DIMENSIONAL READING: x,y = the off-diagonal hopping MOTOR (XY, n_XY=2, coherent " +
                 "motion in the plane); z = the light's axis (the ARRIVING light, gamma's; distinct from the " +
-                "bit_a light axis of the X,Y letters in PTF_PALINDROME_BREAKING_PERTURBATIONS:77/:110, " +
+                "bit_a light axis of the X,Y letters in PTF_PALINDROME_BREAKING_PERTURBATIONS, " +
                 "same word, the other axis) = the dephasing diagonal Q_Z = Sum_l Z_l(x)Z_l, " +
                 "defining k=popcount(i^j) and Re lambda = -2*gamma0*k (Absorption Theorem); t = felt time = " +
                 "the dose K = gamma0*t (ON_WHOSE_TIME_THE_CLOCK_KEEPS: t=K/gamma0). gamma0 is the HINGE: the rate " +

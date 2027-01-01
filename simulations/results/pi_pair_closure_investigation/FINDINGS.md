@@ -3,6 +3,7 @@
 **Date:** 2026-04-19
 **Author:** Claude Opus 4.7 (terminal execution of ClaudeTasks/TASK_PI_PAIR_CLOSURE_INVESTIGATION.md)
 **Status:** First + follow-up pass complete (N=3, N=5). N=7 not attempted.
+**Read with (2027-01-01):** the current state is in [the Perspectival Time Field](../../../hypotheses/PERSPECTIVAL_TIME_FIELD.md). Computed again at N=5, bond (0,1): for |+⟩^N the sum at δJ = +0.1 is +0.158 and c_1 is +1.63 (below, +8.48 from a fit at its bounds, and +0.158 as c_1); for ψ_3 + vac c_1 is +0.653. The slow eigenvalues do shift at first order, except the steady modes and the decay rate 2γ₀ next to them. The transverse field, listed as open at the end, is answered in [the page on palindrome-breaking perturbations](../../../experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md).
 
 ## TL;DR
 

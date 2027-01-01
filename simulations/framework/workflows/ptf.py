@@ -8,8 +8,8 @@ a one-parameter time rescaling of P_A(i, t):
 
 The α_i depend on the initial state. The closure law Σ_i ln(α_i) ≈ 0 holds
 within about ±0.05 in the perturbative window |δJ| ≤ 0.1 for a defect at the end
-bond and the modes ψ_1 to ψ_3 at N=7 (Tier 2; downgraded by EQ-014 from "first-order theorem"
-to "perturbative empirical bound"). See hypotheses/PERSPECTIVAL_TIME_FIELD.md.
+bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, at N=7 and γ₀=0.05
+(Tier 2; downgraded by EQ-014 from "first-order theorem" to "perturbative empirical bound"). See hypotheses/PERSPECTIVAL_TIME_FIELD.md.
 
 Public API:
   ptf_alpha_fit(chain, rho_0, defect_bond, J_mod, t_max=20.0, n_t=400)

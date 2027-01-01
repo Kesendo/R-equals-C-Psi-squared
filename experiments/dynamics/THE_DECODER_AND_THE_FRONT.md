@@ -197,11 +197,9 @@ this one finds that, for the trajectory, a localized carrier does.
 On the linear letter the localized carriers lose the opposite pairs too, but their letters become nearly the same
 instead (largest cosine 0.96 to 1.00 at N = 5 to 9): the sign confusion is exchanged for a location blindness, and the
 dictionary is conditioned just as poorly as ψ₁'s (0.004 to 0.05, against ψ₁'s 0.0004 to 0.14), better at some N and
-worse at others. For these carriers the linear letter is a projection that exists, not a fit the decoder's painting
-stage would accept: [PERSPECTIVAL_TIME_FIELD](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md) records ("Where it degrades")
-that for a localized carrier the rescaling picture behind the α fit does not describe the data, and the near-identical
-letters are the same failure read from the dictionary. One stretch per site discards what a localized carrier's
-response carries. So for a carrier that holds few modes no observable tried avoids the confusion, and for a localized
+worse at others. [PERSPECTIVAL_TIME_FIELD](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md) shows the same thing from
+the painters' side ("Where it degrades"): from a start at the centre of seven sites all painters hurry or linger
+together when the end bond changes by a tenth, by 1 to 2 %. So for a carrier that holds few modes no observable tried avoids the confusion, and for a localized
 one the observable matters as much as the carrier.
 
 At even N the end pair and the end mixture read the same numbers. That is exact for real nearest-neighbour hopping,

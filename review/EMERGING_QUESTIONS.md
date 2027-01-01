@@ -343,7 +343,7 @@ The nesting question EQ-013 arose from treating gamma as a parameter that propag
 **Date:** 2026-04-19
 **Source:** [PERSPECTIVAL_TIME_FIELD](../hypotheses/PERSPECTIVAL_TIME_FIELD.md) Open Questions section (commit e5e9458)
 
-The Perspectival Time Field closure law Sigma_i ln(alpha_i) = 0 holds empirically at N=7 for a small defect at the end bond (0,1), within ~0.05 for the modes psi_1 to psi_3 and ~0.13 for |+>^7. Is the closure law a theorem?
+The Perspectival Time Field closure law Sigma_i ln(alpha_i) = 0 holds empirically at N=7 and gamma_0 = 0.05 for a small defect at the end bond (0,1), within ~0.05 for the modes psi_1 to psi_3, each beside the vacuum, and ~0.13 for |+>^7. Is the closure law a theorem?
 
 Candidate derivation route: Sigma_i ln(alpha_i) is proportional to Tr[V_L * Pi_slow] where Pi_slow is the projector onto the slow subspace and V_L is the Liouvillian perturbation from the J-defect. If this trace is identically zero for Pi-invariant V_L (palindromic perturbations), the closure law follows from symmetry. The data (slow right and left eigenvectors, 80 modes, N=7) are on disk; the remaining step is a clean biorthogonal-basis computation.
 
@@ -716,16 +716,18 @@ Hardware slopes are 61.1 to 109.3 times the pre-scan floor slopes and 28.5 to 55
 **Date:** 2026-04-20
 **Source:** [c_1 investigation](../simulations/results/pi_pair_closure_investigation/FINDINGS.md), [PROOF_DELTA_N_SELECTION_RULE](../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md), [F70](../docs/ANALYTICAL_FORMULAS.md)
 
-The closure-breaking coefficient c_1 is bilinear in ρ_0 with kernel K_{(n,m)(n',m')}[bond], and the kinematic selection rule (F70) restricts the kernel to sector-block pairs with |n−m| ≤ 1 and |n'−m'| ≤ 1 when the observable is site-local. What is the explicit analytical form of the surviving K entries? Three sub-questions:
+The painters' purities are bilinear in ρ_0, and so is their response to a change of one bond, c_1_pr. It has a kernel K_{(n,m)(n',m')}[bond], and the kinematic selection rule (F70) restricts the kernel to sector-block pairs with |n−m| ≤ 1 and |n'−m'| ≤ 1 when the observable is site-local. What is the explicit analytical form of the surviving K entries? Three sub-questions:
 
-(a) Pure Dicke diagonal K_{(n,n)(n,n)}[bond], measured at N=5: 0, +0.392, −0.312, −0.312, +0.392, 0 at bond (0, 1). How do these arise from the slow-mode Dyson expansion?
+(a) Pure Dicke diagonal K_{(n,n)(n,n)}[bond]. How does it arise from the slow-mode Dyson expansion?
 
-(b) Diagonal-cross K_{(n,n)(m,m)}[bond] for n ≠ m, measured non-trivially at N=5 (the (|vac⟩+|S_2⟩)/√2 c_1 = −0.29 is pure diagonal-cross). Analytical form?
+(b) Diagonal-cross K_{(n,n)(m,m)}[bond] for n ≠ m. Analytical form?
 
-(c) Coherence-block K_{(n,n±1)(n±1,n)}[bond], measured +0.53 for (0, 1) at N=5. Only |ΔN| = 1 blocks contribute, by F70. Closed form?
+(c) Coherence-block K_{(n,n±1)(n±1,n)}[bond]. Only |ΔN| = 1 blocks contribute, by F70. Closed form?
 
-**Status:** partial close 2026-04-21. (a) and (b) structurally explained by [F72](../docs/ANALYTICAL_FORMULAS.md) (DD⊕CC block-diagonal) plus the endpoint rule K_DD[0,m]_pr = K_DD[N,m]_pr = 0 from excitation-number conservation; interior kernel values remain non-closed. LSQ c_1 is rational, not bilinear, so LSQ K values are probe-specific rather than universal kernel entries ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)). (c) closed-form at the (0,1) endpoint under the c_1_pr variant via [F73](../docs/ANALYTICAL_FORMULAS.md): Σ_i 2|(ρ_coh,i)_{0,1}|² = (1/2)·exp(−4γ₀·t), giving K_CC[0,1]_pr = 0 exactly; interior K_CC[n,n+1]_pr and all LSQ K_CC values remain non-closed.
-**Pointer:** slow-mode Dyson expansion restricted to |ΔN| ≤ 1 blocks, carried through the bilinear purity expansion per PTF Section 3.3 four-block rearrangement. Compare against empirical values measured at N=5 in [c1_sector_kernel](../simulations/results/c1_sector_kernel/sector_kernel.json) and [c1_bilinearity_test](../simulations/results/c1_bilinearity_test/bilinearity_test.json).
+The painters' own c_1, the first order of Σ_i ln α_i, is a ratio of such forms and has no kernel. Its values for the Dicke states at N=5, bond (0, 1), are 0.841, 2.003, 2.003, 0.841 for |S_1⟩ to |S_4⟩, and 2.016 for (|vac⟩+|S_2⟩)/√2 ([`ptf_final_canvas.py`](../simulations/ptf_final_canvas.py)).
+
+**Status:** partial close 2026-04-21. (a) and (b) structurally explained by [F72](../docs/ANALYTICAL_FORMULAS.md) (DD⊕CC block-diagonal) plus the endpoint rule K_DD[0,m]_pr = K_DD[N,m]_pr = 0 from excitation-number conservation; interior kernel values remain non-closed. LSQ c_1 is rational, not bilinear, so it has no kernel entries of its own ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)). (c) closed-form at the (0,1) endpoint under the c_1_pr variant via [F73](../docs/ANALYTICAL_FORMULAS.md): Σ_i 2|(ρ_coh,i)_{0,1}|² = (1/2)·exp(−4γ₀·t), giving K_CC[0,1]_pr = 0 exactly; interior K_CC[n,n+1]_pr remain non-closed.
+**Pointer:** slow-mode Dyson expansion restricted to |ΔN| ≤ 1 blocks, carried through the bilinear purity expansion per PTF Section 3.3 four-block rearrangement.
 
 ### EQ-018 Update 2026-04-21/22: K_CC interior structure, chromaticity as inner axis, Q-scale imprint
 
@@ -748,32 +750,39 @@ The closure-breaking coefficient c_1 is bilinear in ρ_0 with kernel K_{(n,m)(n'
 ## EQ-019
 
 **Date:** 2026-04-20
-**Source:** [c1_bond_scan](../simulations/results/c1_bond_scan/bond_scan.json) at N=5
+**Source:** [`ptf_final_canvas.py`](../simulations/ptf_final_canvas.py), part 4
 
-The Dicke-state c_1 is bond-position-dependent by a large factor. At N=5 with bond (0, 1) (endpoint-touching), c_1(|S_2⟩) = −0.312. At bond (1, 2) (interior), c_1(|S_2⟩) = −0.012, a factor-26 suppression. |S_1⟩ instead goes from +0.392 to +0.507, a 30% enhancement at the interior bond. |S_2⟩ is site-symmetric, so the bond-position effect is not about the state's internal asymmetry but about how the (Hamiltonian + bond perturbation) structure couples to the state.
+The Dicke-state c_1 depends on the bond, and differently for different states. At N=5 the end bond (0, 1) gives c_1(|S_2⟩) = 2.003 and the inner bond (1, 2) gives 0.488, a quarter of it. For |S_1⟩ the inner bond is the stronger one, 1.630 against 0.841. Both states are site-symmetric, so the bond-position effect is not about the state's internal asymmetry but about how the (Hamiltonian + bond perturbation) structure couples to the state.
 
-Why do interior bonds near-kill mid-sector Dicke contributions while boosting single-excitation Dicke contributions? Is there a closed form for K_diag[bond] as a function of bond position in the chain?
+Why does the inner bond at N = 5 weaken the answer of the two-excitation Dicke state and strengthen that of the one-excitation state? Is there a closed form for c_1 as a function of bond position in the chain?
 
 **Status:** open
 **Pointer:** the asymmetry is rooted in open-boundary conditions (endpoint sites have one neighbour, interior sites have two). Likely explainable by restricting the slow-mode eigenvectors of the interior-bond perturbation V_L to the |S_n⟩-projected subspace and computing the overlap structure explicitly at each bond. Empirical fit at more N values would clarify the N-dependence. Closely related to EQ-018(a).
 
-### EQ-019 Update 2026-04-21/22: bond-position structure via chromaticity; LSQ-α as non-palindrome-preserving metric
+### EQ-019 Update 2026-04-21/22: bond-position structure at other N
 
-**Source:** RESULT_TASK_EQ018_EQ019_J_RESPONSE_MATRIX.md Direction C, [Q_SCALE_THREE_BANDS](../experiments/gamma/Q_SCALE_THREE_BANDS.md) Result 3.
+**Source:** [`ptf_final_canvas.py`](../simulations/ptf_final_canvas.py), part 4.
 
-Extended the N=5 c_1(bond, Dicke) matrix to N in {3, 4, 6} using the LSQ α-fit metric. Two findings:
+First orders by bond, end bond first:
 
-**Chromaticity as structural origin of the N-parity bond pattern.** Odd N has a unique c_max center block; even N has two adjacent c_max blocks. The N=6 |S_1⟩-c_1 bond profile (0.1491, 1.6861, 0.4955, 1.6861, 0.1491) is F71-palindromic but two-peaked with a dip at center bond 2, not the single-peaked sine-k=1 pattern (0.097, 0.218, 0.272, 0.218, 0.097). Interpretation: palindrome holds, the form within palindrome is an acoustic chord of multiple sine-modes, not a single tone. The two-peak structure reflects the two-adjacent-c_max topology of even N.
+| N | \|S_1⟩ | \|S_2⟩ |
+|---|---|---|
+| 3 | 1.493, 1.493 | (as \|S_1⟩) |
+| 4 | 1.608, 0.757, 1.608 | none |
+| 5 | 0.841, 1.630, 1.630, 0.841 | 2.003, 0.488, 0.488, 2.003 |
+| 6 | 0.424, 2.147, 0.717, 2.147, 0.424 | 2.147, 0.464, 0.717, 0.464, 2.147 |
 
-**LSQ-α metric is a non-palindrome-preserving measurement on palindrome-preserving physics.** Middle-Dicke states at even N (N=4 |S_2⟩: +213/−403 at mirror bonds; N=6 |S_3⟩: up to +587) show F71 mirror residuals of O(100). Root cause: per-site purity is near-J-invariant at interior-Dicke states, LSQ ratio α_i saturates its fit bounds. The physical observable (K_CC_pr from S functional, pointwise c_1) does not have this issue. Metric-level pathology, not physics.
+**The profile is mirror-symmetric and, at N=6, two-peaked for |S_1⟩,** with a dip at the centre bond, not the single-peaked sine-k=1 pattern (0.097, 0.218, 0.272, 0.218, 0.097).
 
-**Status:** open. c_1_pointwise at N ∈ {4, 6} under the S-functional metric is the natural next step.
+**Half-filled Dicke states have no c_1.** |S_2⟩ at N=4 and |S_3⟩ at N=6 keep every site's purity at ½ throughout, with the bond changed or not, so there is no time to rescale.
 
-**Surviving sub-question:** is the two-peak bond pattern at N=6 |S_1⟩ a clean multi-sine-mode superposition under pointwise-c_1, and if so what is the mode decomposition?
+**Status:** open.
+
+**Surviving sub-question:** what sets the two-peak bond pattern at N=6 |S_1⟩, and does it decompose into sine modes?
 
 ### EQ-019 Update 2026-04-27: chain-adjacency layer hypothesis falsified
 
-**Source:** [eq019_chain_adjacency_analysis](../simulations/eq019_chain_adjacency_analysis.py); reads existing bond_scan JSONs at N ∈ {3, 4, 5, 6}.
+**Source:** the table above.
 
 The V-Effect compatibility-layer derivation (project_v_effect_combinatorial, commits 81caf67 / 079c7ce / 8030ef2) introduces a "chain-adjacency" layer that activates at N=3 chain and depends on whether a bond is endpoint (1-sided chain-adjacent) or interior (2-sided). Natural hypothesis: bond-position dependence of c_1 is a manifestation of this layer.
 
@@ -783,24 +792,21 @@ The V-Effect compatibility-layer derivation (project_v_effect_combinatorial, com
 
 | state | N=4 | N=5 | N=6 |
 |-------|-----|-----|-----|
-| \|S_1⟩ | 1.83 | 0.77 | 0.12 |
-| \|S_2⟩ | 0.95 | 25.27 | 1.51 |
-| \|S_3⟩ | — | 25.27 | 1.57 |
+| \|S_1⟩ | 2.12 | 0.52 | 0.25 |
+| \|S_2⟩ | none | 4.10 | 3.92 |
 
-The ratio inverts state-by-state and N-by-N: \|S_1⟩ has interior LARGER than endpoint at N=5, N=6; \|S_2⟩ has the famous factor-26 only at N=5, becomes ~1.5 at N=6. No monotone scaling in either direction. Chain-adjacency degree alone does NOT determine |c_1| ordering.
+The ratio inverts state-by-state and N-by-N: \|S_1⟩ has the end bond larger at N=4 and the inner bonds larger at N=5 and N=6; \|S_2⟩ has the end bond larger at both. Chain-adjacency degree alone does NOT determine |c_1| ordering.
 
 **Conclusion.** The V-Effect chain-adjacency layer governs truly/soft/hard compatibility (a yes/no spectrum-pairing test). It does not transfer to the closure-breaking coefficient c_1, which is a state-dependent perturbation-response metric. What sets the bond-position dependence of c_1 for the Dicke states is open. For ψ_1 + vac there is a reading, [Which Bond Answers Most](../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md); there, too, the strongest bond changes with N ([the strongest bond up to N=12](EQ021_FINDINGS.md#bond-profile-c_1b-at-ψ_1vac)).
-
-**The factor-26 at N=5 |S_2⟩, |S_3⟩ stands as a real (N=5)-specific resonance,** clean in numerics (rmse machine-precision, mirror-symmetric across bonds), but NOT a manifestation of any layer-stack rule that generalizes across (N, n).
 
 ---
 
 ## EQ-020
 
 **Date:** 2026-04-20
-**Source:** [c1_pair_local](../simulations/results/c1_pair_local/pair_local.json), [PROOF_DELTA_N_SELECTION_RULE](../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md)
+**Source:** [`ptf_final_canvas.py`](../simulations/ptf_final_canvas.py), part 4, [PROOF_DELTA_N_SELECTION_RULE](../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md)
 
-The PTF per-site α_i framework uses single-site purity as the per-observer signal. The kinematic selection rule says site-local observables capture only |ΔN| ≤ 1 sector coherences; pair-local observables capture |ΔN| ≤ 2; k-local observables capture |ΔN| ≤ k. Tested at N=5: pair-local c_1 for (|vac⟩+|S_2⟩)/√2 (|ΔN|=2 coherence) jumps from −0.29 (site-local, pure diagonal-cross) to +2.24 (pair-local, coherence block visible). The ΔN = 2 coherence dominates the pair-local signal.
+The PTF per-site α_i framework uses single-site purity as the per-observer signal. The kinematic selection rule says site-local observables capture only |ΔN| ≤ 1 sector coherences; pair-local observables capture |ΔN| ≤ 2; k-local observables capture |ΔN| ≤ k. Tested at N=5, end bond: over single sites (|vac⟩+|S_2⟩)/√2 and the mixture of its two parts give the same c_1, 2.016. Over pairs of sites they differ, 3.303 and 3.363: the ΔN = 2 coherence is visible there, and it is a small part of the signal.
 
 Does the pair-local closure Σ_{(i,j)} ln(α_{ij}) have its own symmetry structure? Is there a pair-painter version of PTF where each pair of sites paints a joint-purity trajectory, and the closure over all C(N, 2) pairs has a different geometrical meaning? What is the triple-painter extension (|ΔN| ≤ 3)? At what observational resolution does the closure become trivial (|ΔN| ≤ N = full state)?
 
@@ -809,7 +815,7 @@ Does the pair-local closure Σ_{(i,j)} ln(α_{ij}) have its own symmetry structu
 
 ### EQ-020 partial closure 2026-04-27: chiral mirror law extends to pair-painter
 
-**Source:** [eq020_pair_painter_chiral_mirror.py](../simulations/eq020_pair_painter_chiral_mirror.py), [eq020_pair_painter_delta_n2.py](../simulations/eq020_pair_painter_delta_n2.py).
+**Source:** [eq020_pair_painter_chiral_mirror.py](../simulations/eq020_pair_painter_chiral_mirror.py).
 
 **Structural finding.** The chiral mirror law Σ f_i(ψ_k) = Σ f_i(ψ_{N+1−k}) extends from site-painter (EQ-014) to pair-painter:
 
@@ -1290,7 +1296,7 @@ Block-restricted L is mathematically exact (L preserves popcount blocks; project
 
 [GAMMA_AS_SIGNAL](../experiments/gamma/GAMMA_AS_SIGNAL.md) and [F30](../docs/ANALYTICAL_FORMULAS.md) estimate 15.45 bits at N=5, for a linearized model at one operating point, by letting Alice modulate the per-qubit γ profile. Under γ₀ = const ([PRIMORDIAL_GAMMA_CONSTANT](../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md)) Alice cannot do that: γ is uniform everywhere. The only sender-side lever is J (couplings and topology). What is the channel capacity for Alice modulating J at fixed γ₀, and how does it compare to the γ-modulation 15.45 bits?
 
-The two settings are structurally different. γ-modulation is read there through observables: their derivatives with respect to the site rates form the response matrix for the SVD, at one operating point. J-modulation is nonlinear: it rotates the Liouvillian eigenvectors, the ⟨n_XY⟩ values themselves shift, and the response is bilinear in ρ_0 with the same K-kernel structure that organizes the EQ-014/EQ-018 complex. The Meta-Theorem ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)) gives the kinematic structure (which detector modes are visible) but not the bit count at given SNR.
+The two settings are structurally different. γ-modulation is read there through observables: their derivatives with respect to the site rates form the response matrix for the SVD, at one operating point. J-modulation is nonlinear: it rotates the Liouvillian eigenvectors, the ⟨n_XY⟩ values themselves shift, and the response of the purities is bilinear in ρ_0 with the same K-kernel structure that organizes the EQ-014/EQ-018 complex. The Meta-Theorem ([ORTHOGONALITY_SELECTION_FAMILY](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md)) gives the kinematic structure (which detector modes are visible) but not the bit count at given SNR.
 
 Three sub-questions:
 

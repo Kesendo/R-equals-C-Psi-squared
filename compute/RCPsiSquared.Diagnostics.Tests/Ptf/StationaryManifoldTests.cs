@@ -6,23 +6,19 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 
 namespace RCPsiSquared.Diagnostics.Tests.Ptf;
 
-/// <summary>The closure guardian's six pinned cases (Edge 5, 2026-06-10): the PTF closure
-/// holds iff the Liouvillian keeps its complete N+1 stationary sector manifold, counted in
-/// any frame.
+/// <summary>The stationary modes of six chains: how many independent states a chain can come to rest in.
 ///
 /// <para>All six integer counts below were pinned by a Python convention check at N = 4,
-/// γ = 0.05, J = 1 against the Edge-5 probe's builders
+/// γ = 0.05, J = 1 against the builders of the Python probe
 /// (<c>simulations/ptf_carrier_seam_retrodiction.py</c>: H_A = (J/2)·Σ_b (XX+YY),
 /// perturbations ε·V with V at unit coefficient per term on every bond, replacement chain
 /// H = V alone, stationary tolerance |λ| &lt; 10⁻¹⁰). The measured gap is wide on both sides
-/// of the tolerance: surviving projectors sit at |λ| ≤ 2·10⁻¹⁵, lifted ones at
+/// of the tolerance: stationary modes sit at |λ| ≤ 2·10⁻¹⁵, the next ones at
 /// |λ| ≥ 3.3·10⁻³ (X-field) / 1.41·10⁻¹ (XY+YX perturbation). Pinned counts:
 /// baseline 5, J-defect 5, Z-field 5, X-field 1, +ε(XY+YX) 2 (the parity remnant),
 /// replacement XY+YX 5 (the hidden sublattice-flip U(1)).</para>
 ///
-/// <para>Sources: <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5
-/// result"), <c>reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md</c> ("Seen again
-/// 2026-06-10").</para></summary>
+/// <para>Source: <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c>.</para></summary>
 public class StationaryManifoldTests
 {
     private const int N = 4;
@@ -36,19 +32,19 @@ public class StationaryManifoldTests
     /// <summary>Baseline H_A = (J/2)·Σ_b (XX+YY) at J = 1, the canonical chain.</summary>
     private static ComplexMatrix BaselineH() => PauliHamiltonian.XYChain(N, 1.0).ToMatrix();
 
-    /// <summary>Edge-5 perturbation convention: V = Σ_bonds Σ_terms σσ at unit coefficient,
+    /// <summary>The probe's perturbation convention: V = Σ_bonds Σ_terms σσ at unit coefficient,
     /// scaled here by ε directly in the term coefficients.</summary>
     private static ComplexMatrix Bilinear(PauliLetter a, PauliLetter b, double coeff) =>
         PauliHamiltonian.Bilinear(N, ChainBonds,
             new[] { (a, b, (System.Numerics.Complex)coeff), (b, a, (System.Numerics.Complex)coeff) }).ToMatrix();
 
-    private static void AssertPinned(ComplexMatrix liouvillian, int expectedCount, bool expectedHolds)
+    private static void AssertPinned(ComplexMatrix liouvillian, int expectedCount, bool expectedFull)
     {
         Assert.Equal(expectedCount, StationaryManifold.Count(liouvillian));
-        var forecast = StationaryManifold.Forecast(N, liouvillian);
-        Assert.Equal(expectedCount, forecast.StationaryCount);
-        Assert.Equal(N + 1, forecast.FullManifold);
-        Assert.Equal(expectedHolds, forecast.PredictsClosureHolds);
+        var reading = StationaryManifold.Read(N, liouvillian);
+        Assert.Equal(expectedCount, reading.StationaryCount);
+        Assert.Equal(N + 1, reading.FullManifold);
+        Assert.Equal(expectedFull, reading.IsFull);
     }
 
     [Fact]
@@ -56,17 +52,16 @@ public class StationaryManifoldTests
     {
         // Pinned: 5 stationary (= N+1, the F4 excitation-sector projectors); next |λ| = 0.160.
         var l = new ChainSystem(N, J: 1.0, GammaZero: Gamma).BuildLiouvillian();
-        AssertPinned(l, expectedCount: 5, expectedHolds: true);
+        AssertPinned(l, expectedCount: 5, expectedFull: true);
     }
 
     [Fact]
     public void JDefect_OnBond01_KeepsFullManifold()
     {
         // δJ = 0.1 on bond (0, 1): the hopping bilinear conserves U(1), all 5 projectors
-        // survive. Pinned: 5 stationary; next |λ| = 0.157. The canonical hold control of the
-        // Edge-5 probe (S = +0.097 vs +8.3..+11.3 for the breaking bilinears).
+        // survive. Pinned: 5 stationary; next |λ| = 0.157.
         var h = PauliHamiltonian.XYChain(N, new[] { 1.0 + Eps, 1.0, 1.0 }).ToMatrix();
-        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedHolds: true);
+        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedFull: true);
     }
 
     [Fact]
@@ -75,7 +70,7 @@ public class StationaryManifoldTests
         // ε·Z₀ commutes with N̂ (and with the dephasers): full manifold intact.
         // Pinned: 5 stationary; next |λ| = 0.161.
         var h = BaselineH() + Eps * PauliString.SiteOp(N, 0, PauliLetter.Z);
-        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedHolds: true);
+        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedFull: true);
     }
 
     [Fact]
@@ -83,32 +78,30 @@ public class StationaryManifoldTests
     {
         // ε·X₀ breaks U(1) with ΔN = ±1 content: only the trace steady state survives.
         // Pinned: 1 stationary; lifted projectors start at |λ| = 3.3·10⁻³ (still far above
-        // the 10⁻¹⁰ tolerance: the verdict is robust).
+        // the 10⁻¹⁰ tolerance).
         var h = BaselineH() + Eps * PauliString.SiteOp(N, 0, PauliLetter.X);
-        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 1, expectedHolds: false);
+        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 1, expectedFull: false);
     }
 
     [Fact]
-    public void XYplusYXPerturbation_KeepsOnlyParityRemnant_AndThatBuysNothing()
+    public void XYplusYXPerturbation_KeepsOnlyTheTwoParities()
     {
         // H_A + ε·Σ_b (XY+YX): ΔN = ±2, parity-conserving, so exactly the 2 parity projectors
-        // survive (pinned: 2 stationary; lifted at |λ| = 0.141). This is the refutation case
-        // for the weaker guardian: despite keeping the parity remnant it breaks the closure
-        // FASTEST of the five tour bilinears (canonical protocol S = +11.3). The forecast is
-        // the equality test, so 2 < 5 correctly predicts the break.
+        // survive (pinned: 2 stationary; the next at |λ| = 0.141). A single site cannot tell the
+        // even numbers from the odd ones, so its purity ends at ½ as under the X field.
         var h = BaselineH() + Bilinear(PauliLetter.X, PauliLetter.Y, Eps);
-        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 2, expectedHolds: false);
+        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 2, expectedFull: false);
     }
 
     [Fact]
     public void ReplacementPureXYplusYXChain_HiddenU1_KeepsFullManifold()
     {
-        // The tour's replacement reading: H = Σ_b (XY+YX) at unit coefficient INSTEAD of
-        // XX+YY. The bare [H, N̂] ≠ 0 lens misfires here; the sublattice X-flip frame
+        // The whole Hamiltonian replaced: H = Σ_b (XY+YX) at unit coefficient INSTEAD of
+        // XX+YY. Here [H, N̂] ≠ 0, and still the sublattice X-flip frame
         // (mask 0101) maps this chain to a U(1)-conserving one while commuting with the
         // Z-dephasers, and the frame-independent count sees it without any frame search.
         // Pinned: 5 stationary (full manifold); next |λ| = 0.160.
         var h = Bilinear(PauliLetter.X, PauliLetter.Y, 1.0);
-        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedHolds: true);
+        AssertPinned(PauliDephasingDissipator.BuildZ(h, Gammas), expectedCount: 5, expectedFull: true);
     }
 }

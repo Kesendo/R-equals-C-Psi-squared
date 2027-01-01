@@ -1,33 +1,13 @@
 #!/usr/bin/env python3
-"""PTF observable-independence test: do α_i agree across observables?
+"""The best rescaling α for five observables of the PTF chain, not only the site purity.
 
-PTF (hypotheses/PERSPECTIVAL_TIME_FIELD.md) showed:
-    P_B(i, t) ≈ P_A(i, α_i · t)
-at N=7 with J_mod=1.1 on bond (0,1), uniform γ₀=0.05, initial state
-φ = (|vac⟩ + |ψ_1⟩)/√2. Per-site α_i extracted via 1-parameter fit, with
-closure law Σ_i ln(α_i) ≈ 0.
+N = 7, bond (0,1) at 1.1, γ₀ = 0.05, start (|vac⟩ + |ψ_1⟩)/√2 (hypotheses/PERSPECTIVAL_TIME_FIELD.md).
+Per site P_i, ⟨X_i⟩, ⟨Z_i⟩ and per bond ⟨X_i X_{i+1}⟩, ⟨Z_i Z_{i+1}⟩; α between 0.1 and 10, the
+whole range searched, the undisturbed curve held constant beyond t = 20.
 
-OPEN: tested only for site purity P_i. Whether the SAME α_i applies to
-other site-i observables — ⟨Z_i⟩, ⟨X_i X_{i+1}⟩, etc. — is unknown.
-
-This script tests three observables per site at the same N=7 PTF setup:
-  P_i(t)        = Tr(ρ_i(t)²)              site purity (PTF reference)
-  Z_i(t)        = ⟨Z_i⟩(t)                  site-Z expectation
-  XX_i(t)       = ⟨X_i X_{i+1}⟩(t)         adjacent-pair XX correlation
-                                             (i=0..N-2; one less than N)
-
-For each observable, fit α_i^O via the same 1-parameter rescale as PTF.
-Compare α_i^P (sanity check vs published 1.095, 1.182, 1.051, 0.991,
-0.845, 0.923, 0.997) against α_i^Z and α_i^XX.
-
-Three possible outcomes:
-  (a) α_i^P ≈ α_i^Z ≈ α_i^XX for every site: α_i is a per-site property,
-      independent of which observable is "painted". Strong PTF result.
-  (b) α_i^O differs by observable but in some structured way (e.g.,
-      α_i^Z = α_i^P · f(i)): observable-specific clocks with a clean
-      relation.
-  (c) α_i^O scattered across observables: no clean per-site clock; each
-      observable measures time in its own way.
+The α differ from observable to observable. For Z and ZZ some run to an end of the range or far
+from 1, and there Σ ln α says nothing. The table with the undisturbed curve run on beyond t = 20 and the
+first-order sums beside it is simulations/ptf_final_canvas.py.
 """
 from __future__ import annotations
 
@@ -240,7 +220,9 @@ def alpha_fit(t, obs_A, obs_B, t_max=T_FIT, alpha_bounds=ALPHA_BOUNDS):
         d = interp(alpha * t_eval) - b
         return float(np.mean(d * d))
 
-    res = minimize_scalar(mse, bounds=alpha_bounds, method='bounded',
+    tries = np.geomspace(*alpha_bounds, 201)
+    k = min(max(int(np.argmin([mse(a) for a in tries])), 1), len(tries) - 2)
+    res = minimize_scalar(mse, bounds=(tries[k - 1], tries[k + 1]), method='bounded',
                           options={'xatol': 1e-7})
     alpha = float(res.x)
     rmse = float(np.sqrt(res.fun))
@@ -270,10 +252,6 @@ def main():
 
     # Per-site / per-bond α fits
     print()
-    print("Light-dose hypothesis: α-closure Σ ln α ≈ 0 holds for n_XY ≥ 1")
-    print("(observables touched by light), fails for n_XY = 0 (in shadow).")
-    print()
-
     # Light-dose classification (n_XY = number of X or Y letters per Pauli string):
     #   ⟨Z_i⟩         n_XY=0  (shadow)
     #   ⟨Z_i Z_{i+1}⟩  n_XY=0  (shadow)
@@ -312,29 +290,20 @@ def main():
         print(f"  {f'({i},{i+1})':>10s}  {alpha_XX[i]:>8.4f}  {alpha_ZZ[i]:>8.4f}  "
               f"{rmse_XX[i]:>10.2e}  {rmse_ZZ[i]:>10.2e}")
 
-    # Closure laws by light dose
     print()
-    print(f"{'Observable':>20s}  {'n_XY':>5s}  {'Σ ln α':>10s}  {'closure?':>10s}")
-    print(f"{'-' * 20}  {'-' * 5}  {'-' * 10}  {'-' * 10}")
-    closures = [
-        ('P_i (purity)',       'mixed', np.sum(np.log(alpha_P))),
-        ('Z_i  (single)',      0,       np.sum(np.log(alpha_Z))),
-        ('Z_i Z_{i+1} (pair)', 0,       np.sum(np.log(alpha_ZZ))),
-        ('X_i  (single)',      1,       np.sum(np.log(alpha_X))),
-        ('X_i X_{i+1} (pair)', 2,       np.sum(np.log(alpha_XX))),
-    ]
-    for label, dose, val in closures:
-        verdict = 'YES' if abs(val) < 0.10 else 'NO' if abs(val) > 0.30 else '~marginal'
-        print(f"{label:>20s}  {str(dose):>5s}  {val:>+10.4f}  {verdict:>10s}")
-
+    print(f"{'Observable':>20s}  {'n_XY':>5s}  {'Σ ln α':>10s}  {'α from':>8s}  {'to':>8s}")
+    print(f"{'-' * 20}  {'-' * 5}  {'-' * 10}  {'-' * 8}  {'-' * 8}")
+    for label, dose, alpha in [
+        ('P_i (purity)',       'mixed', alpha_P),
+        ('Z_i  (single)',      0,       alpha_Z),
+        ('Z_i Z_{i+1} (pair)', 0,       alpha_ZZ),
+        ('X_i  (single)',      1,       alpha_X),
+        ('X_i X_{i+1} (pair)', 2,       alpha_XX),
+    ]:
+        print(f"{label:>20s}  {str(dose):>5s}  {np.sum(np.log(alpha)):>+10.4f}  "
+              f"{alpha.min():>8.3f}  {alpha.max():>8.3f}")
     print()
-    print("Reading: closure law Σ ln α ≈ 0 holds for observables WITH light")
-    print("(n_XY ≥ 1: X and XX), fails for observables IN SHADOW (n_XY = 0:")
-    print("Z and ZZ). Tom's Licht-vs-Schatten reading is structurally correct:")
-    print("the Π-protected slow-mode algebra that produces PTF closure requires")
-    print("γ-dose to act as the protection mechanism. Pure-Z observables are")
-    print("dissipator-invariant (D(Z) = 0) and don't see the closure-generating")
-    print("symmetry.")
+    print("A sum with an α at 0.1 or 10 is no sum: that curve is no rescaled copy of the other.")
 
 
 if __name__ == "__main__":

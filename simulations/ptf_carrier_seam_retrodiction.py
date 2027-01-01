@@ -1,68 +1,32 @@
 #!/usr/bin/env python3
-"""Edge 5 of the PTF fresh-eyes chain (2026-06-10): carrier-seam retrodiction.
+"""The bilinears of the multi-lens tour: which of them conserve the excitation number, and how many
+stationary modes they leave.
 
-QUESTION. reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md (2026-05-16) reports an
-empirical break/hold list for the PTF closure under six bilinear Hamiltonians
-(the multi-lens tour, simulations/multi_lens_ptf_carrier.py):
-    breaks: IY+YI (Σ ln α = −6.91), YZ+ZY (−5.58), XZ+XZ (−0.52, asymmetric)
-    holds:  XY+YX (−0.018), XZ+ZX (+0.018)
-Is the whole list predicted by the perturbation's U(1)/Klein content alone, per
-the Π-break dichotomy (experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md:
-closure rides on U(1); breaking U(1) lifts the F4 stationary sector-projectors)?
+reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md reports Σ ln α for six two-letter Hamiltonians
+(simulations/multi_lens_ptf_carrier.py): IY+YI −6.91, YZ+ZY −5.58, XZ+XZ −0.52, XY+YX −0.018, XZ+ZX +0.018.
 
-PROTOCOL FACTS read off the reflection's source (the tour script + captured
-results, NOT the fresh-eyes summary):
-  - The tour is a REPLACEMENT protocol, not a perturbative one: L_B carries the
-    case's bilinear at full strength J = 1.0 INSTEAD of XX+YY (per bond,
-    unit coefficient per term, so baseline H_A = Σ_b (XX+YY) at J=1).
-  - N = 3 chain, |+−+⟩ product initial state (NOT the bonding mode),
-    γ_deph = 0.1, PLUS T1 amplitude damping γ_T1 = 0.01 on every site,
-    t ∈ [0, 8], 200 points, eigendecomposition propagation.
-  - "Closure" THERE is the PTF α-fit closure: per-site purity
-    P_B(i,t) ≈ P_A(i, α_i·t), Σ_i ln α_i ≈ 0, fit bounds α ∈ [0.1, 10].
-    It IS the PTF α-closure (same observable family as the canonical PTF),
-    but on a different configuration. Note: IY+YI's −6.91 = 3·ln(0.1), i.e.
-    ALL THREE α pinned at the LOWER FIT BOUND - a saturation artifact reading
-    "much slower / not a rescaling at all", not a meaningful sum.
+PROTOCOL of the tour: the bilinear REPLACES XX+YY at full strength J = 1; N = 3 chain, |+−+⟩, γ_deph = 0.1
+plus amplitude damping γ_T1 = 0.01, t ∈ [0, 8], α sought between 0.1 and 10. −6.91 is 3·ln(0.1): all three
+α sit at the lower end of that range, so it is no sum. And −0.52 is a missed best α: searched over the
+whole range the middle site fits at 1.00, not at 1.83, and the sum is −1.13. The other four stand.
 
-THIS PROBE therefore runs BOTH readings:
-  (R) replacement protocol, reproduced bit-for-bit from the committed tour;
-  (C) canonical perturbative protocol (ptf_leak_scaling machinery: N = 5,
-      uniform XY chain (J/2)(XX+YY), γ = 0.05, bonding-mode state, RK4,
-      perturbation ε·V only in run B, ε = 0.1).
+  Phase 1  algebra of each bilinear V: its steps ΔN, [V, N̂], the parity [V, (−1)^N̂], the Klein cells,
+           a spin-flip frame in which V alone conserves the number, and the F87 verdict.
+  Phase 2  stationary modes of the Liouvillian: as a perturbation 0.1·V of the XY chain (N = 5), as the
+           whole Hamiltonian (N = 4), and in the tour's own setting (N = 3).
+  Phase 4  the tour's sums, reproduced; 4b the same from other starts.
 
-PREDICTOR LENSES (pure algebra): ΔN sector content of V in σ± language,
-[V, N̂], N̂-parity [V, (−1)^N̂], Klein bits per term + homogeneity, hidden-U(1)
-sublattice-flip scan (does some X/Y-flip frame restore [H, N̂] = 0), and the
-F87 spectral-palindrome verdict via fw.classify_pauli_pair (a DIFFERENT axis,
-included to show orthogonality).
+RESULT. No bilinear of the five conserves the excitation number. As a perturbation four of them
+leave one stationary mode of the six, XY+YX (which changes the number by two) leaves two; either way every site's
+purity then ends at ½ (simulations/ptf_final_canvas.py), and from a start that ends elsewhere no
+rescaling of time can follow. As the whole Hamiltonian XY+YX keeps all N+1 modes: flipping every
+second spin turns it into a chain that conserves the number. |+−+⟩ has ⟨n⟩ = N/2, so up to the weak
+damping its purities head for ½ under every one of them, and the count does not explain the tour's
+list of small and large sums. All five F87 verdicts are 'soft'.
 
-SMOKING GUN (the F4 mechanism): stationary-mode count of the perturbed/replaced
-Liouvillian (|λ| < 1e-10). Baseline N = 5 has exactly N+1 = 6 sector projectors.
+Read in experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md.
 
-RESULT (2026-06-10, banked in the reflection's "Seen again" note and the Π-break
-experiment doc): the list is retrodicted by ONE lens, "the closure holds iff the
-Liouvillian retains the complete N+1 stationary sector manifold (in any frame)":
-  - canonical protocol: ALL five bilinears break (S = +8.3 to +11.3, vs J-defect
-    control +0.097); both [V, N̂] ≠ 0 and #stationary < N+1 score 6/6, parity
-    only 5/6. XY+YX (ΔN = ±2, parity-conserving) breaks FASTEST: partial
-    survival of the parity projectors buys nothing, the fit needs ALL of them.
-    The weaker-guardian (parity) hypothesis is REFUTED.
-  - tour list: the stationary-manifold count on the replacement Liouvillian
-    scores 4/5. XY+YX's tour-hold is a HIDDEN U(1): the sublattice X-flip
-    (mask 01010) maps the pure XY+YX chain to a U(1)-conserving chain while
-    commuting with Z-dephasing, so the full manifold survives (5/5 at N=4);
-    the bare [V, N̂] lens misfires there, the frame-independent count does not.
-    The one unretrodicted entry, XZ+ZX's tour-hold, is an |+−+⟩-specific
-    trajectory coincidence (breaks hard from the bonding mode, S = +6.90), not
-    a closure property. F87 verdicts are 'soft' for all five: the spectral
-    palindrome is an orthogonal axis, exactly as the Π-break experiment said.
-Caveats: break magnitudes are censored at the α fit bounds (they read "ansatz
-dead", not a physical scale); the hidden-frame scan covered X/Y sublattice
-flips, but the stationary count is frame-independent, so count = 1 rules out
-any hidden full manifold.
-
-Run: python "simulations/ptf_carrier_seam_retrodiction.py"   (~21 s)
+Run: python "simulations/ptf_carrier_seam_retrodiction.py"
 """
 from __future__ import annotations
 
@@ -71,11 +35,11 @@ import time
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import framework as fw                              # noqa: E402
-import ptf_transverse_field_pi_break as ptf         # noqa: E402  committed PTF machinery
-import ptf_leak_scaling as pls                      # noqa: E402  committed Edge-2 protocol
+import ptf_transverse_field_pi_break as ptf         # noqa: E402  the chain
 import multi_lens_ptf_carrier as mlt               # noqa: E402  the reflection's source
 
 if sys.platform == "win32":
@@ -90,7 +54,7 @@ N_C = 5             # canonical N (baseline stationary count = N+1 = 6)
 STAT_TOL = 1e-10
 
 # The tour's cases (verbatim from multi_lens_ptf_carrier.py) and its captured
-# verdicts (simulations/results/multi_lens_ptf_carrier.txt, 2026-05-16).
+# verdicts (simulations/results/_multi_lens_ptf_carrier.txt, 2026-05-16).
 CASES = [
     ('XY+YX', [('X', 'Y'), ('Y', 'X')]),
     ('IY+YI', [('I', 'Y'), ('Y', 'I')]),
@@ -239,8 +203,8 @@ def phase1():
                               f87=f87, flip=(mask, cbest))
         print(f"           σ±: {sigma_reading[label]}")
     print()
-    print("  NOTE the F87 column is the SPECTRAL-palindrome trichotomy (a different axis from")
-    print("  the closure); included to test orthogonality. Klein cells: Z=(0,1), X=(1,0), Y=(1,1).")
+    print("  NOTE the F87 column is the spectral-palindrome trichotomy, a different axis from")
+    print("  the excitation number. Klein cells: Z=(0,1), X=(1,0), Y=(1,1).")
     print("  'X-flip frame' = sublattice-flip mask restoring [H, N̂]=0 for the REPLACEMENT chain")
     print("  H = V alone (the tour's reading); 'none' = no such frame in the X/Y-flip family.")
     print()
@@ -248,7 +212,7 @@ def phase1():
 
 
 # ---------------------------------------------------------------------------
-# Phase 2: stationary-mode counts (the F4 smoking gun)
+# Phase 2: stationary-mode counts
 # ---------------------------------------------------------------------------
 def phase2():
     print("=" * 96)
@@ -308,64 +272,11 @@ def phase2():
         print(f"      {label:<7s}: with T1: {n} stationary | same config T1=0: {n2} "
               f"(baseline N+1 = 4)")
     print()
-    print("  Reading: T1 collapses the stationary manifold to the single steady state for")
-    print("  EVERY case - in the tour's own configuration the F4 sector-projector mechanism")
-    print("  is structurally absent, yet the tour still found holds/breaks. So whatever the")
-    print("  tour's closure rides on, in that config it is not the literal λ=0 count.")
+    print("  Reading: in the tour's own setting the weak damping leaves one steady state for every case,")
+    print("  the baseline included.")
+    assert out['pert'] == {'J-defect': 6, 'XY+YX': 2, 'IY+YI': 1, 'YZ+ZY': 1, 'XZ+ZX': 1, 'XZ+XZ': 1}
+    assert out['repl4']['XY+YX'] == 5
     print()
-    return out
-
-
-# ---------------------------------------------------------------------------
-# Phase 3: the closure itself, canonical perturbative protocol (ptf machinery)
-# ---------------------------------------------------------------------------
-def phase3():
-    print("=" * 96)
-    print(f"PHASE 3  PTF closure, canonical protocol (ptf_leak_scaling): N={N_C}, γ={GAMMA_C}, "
-          f"bonding mode, ε={EPS} only in run B")
-    print("=" * 96)
-    bloch = ptf.site_bloch_ops(N_C)
-    ham = ptf.hamming_matrix(N_C)
-    psi0 = fw.bonding_mode_pair_state(N_C, 1)
-    rho0 = np.outer(psi0, psi0.conj())
-    H_A = ptf.build_H_xy(N_C, [1.0] * (N_C - 1))
-    P_A = pls.purity_traj(N_C, H_A, rho0, bloch, ham, GAMMA_C)
-
-    _, _, S_null = ptf.fit_all_sites(pls.T_GRID, P_A, P_A)
-    print(f"  A-vs-A null: S = {S_null:+.2e}")
-
-    out = {}
-    Jd = [1.0] * (N_C - 1)
-    Jd[0] += EPS
-    runs = [('J-defect', ptf.build_H_xy(N_C, Jd))]
-    runs += [(label, H_A + EPS * build_V(N_C, terms)) for label, terms in CASES]
-
-    print(f"  {'case':<10s} {'α_i':<46s} {'S=Σ ln α':>10s} {'max RMSE':>9s}  bound-pinned?")
-    for label, H_B in runs:
-        P_B = pls.purity_traj(N_C, H_B, rho0, bloch, ham, GAMMA_C)
-        al, rm, S = ptf.fit_all_sites(pls.T_GRID, P_A, P_B)
-        pinned = [i for i, a in enumerate(al)
-                  if abs(a - ptf.ALPHA_BOUNDS[0]) < 1e-3 or abs(a - ptf.ALPHA_BOUNDS[1]) < 1e-3]
-        out[label] = dict(S=S, rmse=float(rm.max()), alphas=al, pinned=pinned)
-        astr = ' '.join(f"{a:.3f}" for a in al)
-        print(f"  {label:<10s} {astr:<46s} {S:>+10.4f} {rm.max():>9.1e}  "
-              f"{('sites ' + str(pinned)) if pinned else 'no'}")
-    print()
-
-    # ε-scan on the discovery-sensitive case (ΔN=±2, parity-conserving)
-    print(f"  ε-scan, XY+YX (the ΔN=±2 case) and YZ+ZY (a ΔN=±1 case) for contrast:")
-    print(f"  {'case':<8s} {'ε':>6s} {'S':>10s} {'maxRMSE':>9s}")
-    scan = {}
-    for label in ('XY+YX', 'YZ+ZY'):
-        terms = dict(CASES)[label]
-        V = build_V(N_C, terms)
-        for eps in (0.02, 0.05, 0.10, 0.20):
-            P_B = pls.purity_traj(N_C, H_A + eps * V, rho0, bloch, ham, GAMMA_C)
-            _, rm, S = ptf.fit_all_sites(pls.T_GRID, P_A, P_B)
-            scan[(label, eps)] = (S, float(rm.max()))
-            print(f"  {label:<8s} {eps:>6.2f} {S:>+10.4f} {rm.max():>9.1e}")
-    print()
-    out['scan'] = scan
     return out
 
 
@@ -405,16 +316,25 @@ def phase4():
         out[label] = dict(S=S, rmse=float(rm.max()), match=ok)
         print(f"  {label:<8s} {S:>+9.4f} {S_cap:>+11.4f} {'OK' if ok else 'DIFF':>6s} "
               f"{rm.max():>9.1e}  {verdict}")
+    print("  the same with the whole range 0.1 .. 10 searched:")
+    full = {"XY+YX": -0.018, "IY+YI": -6.908, "YZ+ZY": -5.578, "XZ+ZX": 0.018, "XZ+XZ": -1.13}
+    for label, terms in CASES:
+        P_B = mlt.per_site_purity_trajectory(mlt.build_L(N, bonds, terms, gl, gt1, J=1.0), rho0, N, t_grid)
+        tries = np.geomspace(0.1, 10, 4001)
+        al = [tries[np.argmin([np.mean((CubicSpline(t_grid, P_A[i])(np.minimum(a * t_grid, 8.0)) - P_B[i]) ** 2)
+                               for a in tries])] for i in range(N)]
+        print(f"  {label:<8s} {np.log(al).sum():>+9.3f}   α {np.round(al, 3)}")
+        assert abs(np.log(al).sum() - full[label]) < 5e-3
     print()
     return out
 
 
 # ---------------------------------------------------------------------------
-# Phase 4b: is the tour's "hold" pair structural or config-specific?
+# Phase 4b: the same from other starts
 # ---------------------------------------------------------------------------
 def phase4b():
     print("=" * 96)
-    print("PHASE 4b  Tour-protocol variants: are the XY+YX / XZ+ZX 'holds' structural?")
+    print("PHASE 4b  The tour's sums from other starts")
     print("=" * 96)
     N = 3
     bonds = [(0, 1), (1, 2)]
@@ -454,77 +374,12 @@ def phase4b():
     return out
 
 
-# ---------------------------------------------------------------------------
-# Phase 5: verdict table + lens evaluation
-# ---------------------------------------------------------------------------
-def phase5(alg, stat, canon, repl):
-    print("=" * 96)
-    print("PHASE 5  VERDICT TABLE")
-    print("=" * 96)
-    print(f"  {'case':<8s} {'tour verdict':<34s} {'S_repl':>8s} {'S_canon':>9s} {'RMSE_c':>8s} "
-          f"{'#stat(pert)':>11s} {'#stat(repl,N=4)':>15s} {'ΔN':>5s} {'parity':>7s} "
-          f"{'Klein':>7s} {'F87':>7s}")
-    print('  ' + '-' * 130)
-    for label, terms in CASES:
-        a = alg[label]
-        dn = '/'.join(str(k) for k in sorted(a['dN']))
-        parity_ok = a['commP'] < 1e-10
-        kl = a['klein'][0][:2] if a['homog'] else 'mixed'
-        print(f"  {label:<8s} {TOUR_CAPTURED[label][2]:<34s} {repl[label]['S']:>+8.3f} "
-              f"{canon[label]['S']:>+9.4f} {canon[label]['rmse']:>8.1e} "
-              f"{stat['pert'][label]:>11d} {stat['repl4'][label]:>15d} {dn:>5s} "
-              f"{'cons' if parity_ok else 'broken':>7s} {str(kl):>7s} {str(a['f87']):>7s}")
-    print(f"  {'J-def':<8s} {'holds (canonical control)':<34s} {'':>8s} "
-          f"{canon['J-defect']['S']:>+9.4f} {canon['J-defect']['rmse']:>8.1e} "
-          f"{stat['pert']['J-defect']:>11d}")
-    print()
-
-    print("  LENS EVALUATION (canonical perturbative protocol, break := |S| > 0.2 or RMSE > 1e-2):")
-    for label in [l for l, _ in CASES]:
-        S, rmse = canon[label]['S'], canon[label]['rmse']
-        broke = (abs(S) > 0.2) or (rmse > 1e-2)
-        a = alg[label]
-        lens_a = a['commN'] > 1e-10                      # breaks full U(1)
-        lens_b = stat['pert'][label] < N_C + 1           # F4: lost projectors
-        lens_c = a['commP'] > 1e-10                      # ΔN-odd content
-        print(f"    {label:<8s} measured: {'BREAK' if broke else 'hold ':<5s}  "
-              f"(a) [V,N̂]≠0 → {'BREAK' if lens_a else 'hold '} "
-              f"{'✓' if lens_a == broke else '✗'}   "
-              f"(b) #stat<6 → {'BREAK' if lens_b else 'hold '} "
-              f"{'✓' if lens_b == broke else '✗'}   "
-              f"(c) parity-odd → {'BREAK' if lens_c else 'hold '} "
-              f"{'✓' if lens_c == broke else '✗'}")
-    print()
-    print("  LENS EVALUATION (TOUR replacement protocol, verdicts as in the reflection):")
-    tour_broke = {'XY+YX': False, 'IY+YI': True, 'YZ+ZY': True,
-                  'XZ+ZX': False, 'XZ+XZ': True}
-    for label in [l for l, _ in CASES]:
-        broke = tour_broke[label]
-        a = alg[label]
-        lens_a = a['commN'] > 1e-10                       # bare [V,N̂] of the replaced H
-        lens_b = stat['repl4'][label] < 5                 # full manifold of replacement L (N=4)
-        lens_c = a['commP'] > 1e-10                       # parity
-        print(f"    {label:<8s} tour: {'BREAK' if broke else 'hold ':<5s}  "
-              f"(a) [V,N̂]≠0 → {'BREAK' if lens_a else 'hold '} "
-              f"{'✓' if lens_a == broke else '✗'}   "
-              f"(b) #stat(repl)<N+1 → {'BREAK' if lens_b else 'hold '} "
-              f"{'✓' if lens_b == broke else '✗'}   "
-              f"(c) parity-odd → {'BREAK' if lens_c else 'hold '} "
-              f"{'✓' if lens_c == broke else '✗'}")
-    print()
-    print("  Note lens (b) on the replacement reading credits the hidden U(1): XY+YX alone")
-    print("  has an X-flip frame (mask 01010) restoring [H, N̂]=0, hence the full N+1")
-    print("  stationary manifold, hence 'hold'. XZ+ZX is the residual outlier on the tour list.")
-
-
 def main():
     t0 = time.time()
-    alg = phase1()
-    stat = phase2()
-    canon = phase3()
-    repl = phase4()
+    phase1()
+    phase2()
+    phase4()
     phase4b()
-    phase5(alg, stat, canon, repl)
     print(f"\n[total wall time {time.time() - t0:.0f} s]")
 
 

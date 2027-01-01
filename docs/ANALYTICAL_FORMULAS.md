@@ -2768,13 +2768,13 @@ Consequence: every site-local observable (per-site purity, per-site expectation,
 
 **Generalisation.** k-local partial trace annihilates |ΔN| ≥ k + 1 blocks. Pair-observables see up to |ΔN| = 2; triple-observables up to 3; global observables unrestricted.
 
-**Valid for:** any Hamiltonian conserving excitation number, any sector-preserving dissipator, any initial state. Purely kinematic.
+**Valid for:** any operator ρ at one moment, purely kinematic. For what is read along an evolution (α_i, c_1): any Hamiltonian conserving excitation number, any sector-preserving dissipator, any initial state.
 
-**Verified:** 9 |ΔN| ≥ 2 pairs tested at N=5 via coherence-block isolation (pure superposition vs classical mixture), eight non-trivial plus the trivial (0, 5); all give zero contribution to machine precision. [sector_kernel.json](../simulations/results/c1_sector_kernel/sector_kernel.json).
+**Verified:** at N=5 for all ten pairs of Dicke states with |ΔN| ≥ 2: superposition and classical mixture have the same per-site purity curves to 10⁻¹², with the chain uniform and with the end bond changed.
 
-**Replaces:** the empirical observation "c_1 coherence contribution vanishes for |ΔN| ≥ 2" with an analytical lemma and bounds the sector-kernel for PTF's α_i closure structure. It does not explain all F23 endpoint one-site zeros: `X^N P_k` has `|ΔN|=|N−2k|`, while its one-site partial trace vanishes independently because every basis term differs on all N bits.
+**Replaces:** the empirical observation "c_1 coherence contribution vanishes for |ΔN| ≥ 2" with an analytical lemma. It does not explain all F23 endpoint one-site zeros: `X^N P_k` has `|ΔN|=|N−2k|`, while its one-site partial trace vanishes independently because every basis term differs on all N bits.
 
-**Scripts:** [`c1_sector_kernel.py`](../simulations/c1_sector_kernel.py), [`c1_bilinearity_test.py`](../simulations/c1_bilinearity_test.py).
+**Script:** [`ptf_final_canvas.py`](../simulations/ptf_final_canvas.py), part 4.
 **Source:** [the ΔN selection-rule proof](proofs/PROOF_DELTA_N_SELECTION_RULE.md), [The Perspectival Time Field](../hypotheses/PERSPECTIVAL_TIME_FIELD.md) (its first-order-coefficient section), [XOR Space](../experiments/spectral/XOR_SPACE.md).
 
 ### F71. Mirror symmetry of the closure-breaking coefficient c₁ (Tier 1, proven kinematic)
@@ -2817,13 +2817,13 @@ with no cross term coupling the diagonal block (ΔN = 0) and the coherence block
 
 Squaring keeps each contribution in its own sector class, so ⟨Z_i⟩² is bilinear in ρ₀^(diag) and ⟨X_i⟩² + ⟨Y_i⟩² is bilinear in ρ₀^(coh). No cross term arises.
 
-**Consequence.** Any closure-breaking coefficient c₁ built from per-site purities decomposes, at the pre-α-fit bilinear level, into a DD-kernel (acting on diagonal block content) and a CC-kernel (acting on coherence block content) with no mixing. Finding the closed form of c₁ reduces to finding K_DD and K_CC separately.
+**Consequence.** Every quantity linear in the per-site purities, their response to a bond (c₁_pr) among them, decomposes into a DD-kernel (acting on diagonal block content) and a CC-kernel (acting on coherence block content) with no mixing. Finding its closed form reduces to finding K_DD and K_CC separately. The painters' own c₁, the first order of Σ_i ln α_i, is a ratio of such quantities, not one of them: thinning |S₁⟩ with the even mixture of everything leaves it unchanged (F70's script).
 
 **Generalisation.** For k-site partial traces (F70 generalisation to |ΔN| ≤ k), the Bloch-like decomposition has k+1 sub-blocks. At k = 2 (pair-site) this yields three sub-blocks DD ⊕ DC ⊕ CC, with DC a new diagonal-coherence cross specific to pair observables.
 
 **Valid for:** any Hamiltonian conserving excitation number, any sector-preserving dissipator, any ρ₀. Purely kinematic.
 
-**Verified:** w-scan at N = 5 with ρ₀(w) = cos(w)|vac⟩ + sin(w)|S₁⟩ under the purity-response c₁ definition confirms block-diagonal coupling at machine precision across the full w range; LSQ α-fit c₁ inherits the block structure at the pre-fit bilinear level. Pure-coherence probe gives K_CC/2 to 10⁻¹². [bilin_probe.json](../simulations/results/eq018_kernel_bilin_probe/bilin_probe.json), [kernel_extract.json](../simulations/results/eq018_kernel_extract/kernel_extract.json).
+**Verified:** w-scan at N = 5 with ρ₀(w) = cos(w)|vac⟩ + sin(w)|S₁⟩ under the purity-response c₁ definition confirms block-diagonal coupling at machine precision across the full w range. Pure-coherence probe gives K_CC/2 to 10⁻¹². [bilin_probe.json](../simulations/results/eq018_kernel_bilin_probe/bilin_probe.json), [kernel_extract.json](../simulations/results/eq018_kernel_extract/kernel_extract.json).
 
 **Scripts:** [`eq018_kernel_extract.py`](../simulations/eq018_kernel_extract.py), [`eq018_kernel_bilin_probe.py`](../simulations/eq018_kernel_bilin_probe.py), [`eq018_c1_purity_response.py`](../simulations/eq018_c1_purity_response.py).
 **Source:** F70, [The Orthogonality-Selection Family](../experiments/mirror/ORTHOGONALITY_SELECTION_FAMILY.md) §2.3.
@@ -3675,7 +3675,7 @@ Endpoints (b = 0 and b = N−2) form one F71 orbit; interior bonds split into fu
 
 The F86c symmetry pairs bonds exactly but does NOT supply the per-orbit Q_peak value, and neither do the other two: F86a gives the EP-time and EP-location of the two-level model, F86b the resonance shape around Q_peak in relative-Q coordinates, within each bond class.
 
-**Connection to PTF.** The same machinery that produces PTF's per-site α_i closure law (bilinear J-perturbation observables, eigenvalue shifts and eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF's per-site is the c=1 (vac-SE) instance; F86's c ≥ 2 cases are the natural higher-chromaticity siblings. t_peak = 1/(4γ₀) is the EP time-scale universal to all c, one (n, n+1)-block analogue of PTF's α-fitting time window.
+**Connection to PTF.** The same machinery that produces PTF's per-site α_i (bilinear J-perturbation observables, eigenvalue shifts and eigenvector mixing under V_L) produces Q_peak at the (n, n+1)-block level. PTF's per-site is the c=1 (vac-SE) instance; F86's c ≥ 2 cases are the natural higher-chromaticity siblings. t_peak = 1/(4γ₀) is the EP time-scale universal to all c, one (n, n+1)-block analogue of PTF's α-fitting time window.
 
 #### F86d. Endpoint orbit Q ≈ 2.5 \[Tier 2 empirical; promotion candidate\]
 

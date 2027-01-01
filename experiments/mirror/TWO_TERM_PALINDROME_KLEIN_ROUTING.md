@@ -255,9 +255,9 @@ the Π²-even-always-palindromic result ([F108](../../docs/ANALYTICAL_FORMULAS.m
 out exactly, which is the signature of a viewpoint, not new content; the contribution is the explicit
 Q per combination (closing Q6) and the second condition (closing Q7).
 
-The [PTF result](PTF_PALINDROME_BREAKING_PERTURBATIONS.md) is another statement. There, the per-site closure
-law was found to ride on bit_a (the light / U(1) axis), not on the spectral palindrome, and it governs a
-trajectory. Here the question is whether a spectral symmetry operator exists, and bit_a alone does not decide it.
+The [PTF result](PTF_PALINDROME_BREAKING_PERTURBATIONS.md) is another statement. There, a field on one site
+whose letter has bit_a = 1 changes the excitation number and so moves the value at which a site's purity ends,
+unless it ends at ½ already, whatever the spectral palindrome does; it is about a trajectory. Here the question is whether a spectral symmetry operator exists, and bit_a alone does not decide it.
 
 No new typed claim is warranted. The two axes are already typed (F87/F88a/F108 and the trichotomy
 classifier), and the result is a reading of them plus an explicit construction; like the PTF finding it

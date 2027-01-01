@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
 """c1_bilinearity_test.py
 
-Approach D from the "how to solve the magnitudes puzzle" analysis.
+c_1 of several Dicke states and superpositions at N=5, set beside what a bilinear form would give.
 
-The prior investigation showed that c_1 is bilinear in rho_0 (per-site
-purity Tr(rho_i^2) is bilinear in rho, and c_1 = Sum_i f_i comes from
-that bilinear). So:
-
-    c_1(rho_0) = Sum_{mu, nu} K^{mu, nu} (rho_0)_mu (rho_0)_nu
-
-This script tests the bilinearity by using Dicke states as a probe basis
-and measuring c_1 for several pure-sector and cross-sector initial states.
+c_1, the first order of Sum_i ln(alpha_i), is NOT bilinear in rho_0: the purities are, and alpha_i is
+a ratio of such forms. So the "pred from diag" lines below are no predictions and their residuals no
+kernel entries. The fit behind the c_1 printed here misses the best alpha for several of these states;
+the values to use are in simulations/ptf_final_canvas.py, part 4 (review/EMERGING_QUESTIONS.md, EQ-018).
 
 Dicke state S_n at N=5:
     |S_n> = (1/sqrt(C(N,n))) * Sum_{|x|=n} |x>
@@ -28,10 +24,6 @@ Initial states tested:
   H. |S_1> (pure Dicke state, no superpos)  sector-diagonal, (1,1) only
   I. |S_2>                                  (2,2) only
   J. (|vac> + |S_1> + |S_2>)/sqrt(3)        three-component superposition
-
-Bilinearity test: if c_1 is bilinear, then the cross-sector state
-coherences should give predictable combinations of the diagonal c_1
-values. Concrete test: does c_1(E) relate to c_1(H) + c_1(I) + (cross-term)?
 
 N=5 with d^2 = 1024, three eigendecompositions take ~15 seconds total.
 Propagation per state is fast. Whole run ~1-2 minutes.

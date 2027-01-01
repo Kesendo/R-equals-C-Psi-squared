@@ -68,8 +68,8 @@ The framework is determined by eight givens.
   PTF (Perspectival Time Field). Each site i has its own
   time-rescaling α_i under local perturbation. The sum over sites of
   the log time-rates nearly closes to zero for a small change
-  (|δJ| ≤ 0.1) of the end bond of seven sites, for every mode of the chain
-  but the middle one. This is the "no painter is
+  (|δJ| ≤ 0.1) of the end bond of seven sites in light γ₀ = 0.05, for every mode
+  of the chain beside the vacuum but the middle one. This is the "no painter is
   privileged" rule in measurable form: the multiplicity of
   perspectives sums to a consistent global account.
   Unlike L1–L7, this is Tier 2, not a structural law: EQ-014

@@ -9,8 +9,8 @@ namespace RCPsiSquared.Diagnostics.Tests.Foundation;
 
 /// <summary>The painters' movement inside the Symphony: the PTF read off ONE evolution, the piece
 /// played a second (defected) and a guard third (δJ/2) time. The assertions guard the contract — the
-/// closure Σ ln α stays in the ±0.05 window for canonical XY N=4 δJ=0.02; the K₁ chiral mirror is
-/// EXACT (≤1e-10) on the defected run; each movement trajectory is built exactly once; a non-XY chain
+/// closure Σ ln α for ψ₁ without the vacuum, bond 1 changed by δJ=0.02, lies in the ±0.05 window at N=5
+/// and outside it at N=4; the K₁ chiral mirror is EXACT (≤1e-10) on the defected run; each movement trajectory is built exactly once; a non-XY chain
 /// declines honestly; and absent --defect-bond the Symphony is unchanged (the movement is absent).</summary>
 public class PtfMovementTests
 {
@@ -21,10 +21,9 @@ public class PtfMovementTests
         Children(s).OfType<PaintersMovement>().Single();
 
     // The canonical PTF protocol: XY chain, Z-dephasing, |δJ| ≤ 0.1, and a BONDING-MODE
-    // initial state (the delocalized k=1 sine mode, F67). The bonding-state class shows up in
-    // the CLOSURE (Σ ln α inside the ±0.05 window), NOT in the per-site reliability guard: Bell+
-    // also rescales per-site (α ≈ 1, all reliable) but does not close — see
-    // StateClass_PerSiteGuardDoesNotRefuseBellPair below.
+    // initial state (the delocalized k=1 sine mode, F67, here without the vacuum). The per-site
+    // reliability guard does not tell it from Bell+, which also rescales per-site (α ≈ 1, all
+    // reliable); see StateClass_PerSiteGuardDoesNotRefuseBellPair below.
     private static Symphony Canonical(int n = 4) =>
         new Symphony(n: n, j: 1.0, gamma: 0.05, hType: HamiltonianType.XY,
                      initialState: InitialStateKind.BondingMode, defectBond: 1, deltaJ: 0.02);
@@ -61,14 +60,14 @@ public class PtfMovementTests
         // (FitAlpha), Bell+ rescales just like the bonding mode at the per-site level: α ≈ 1.016 on
         // every site, all RELIABLE (brute-grid + Python perspectives_panel agree; the global min is
         // α ≈ 1.016, MSE ~100–300× below the trapped α ≈ 4–6). So the per-site reliability guard does
-        // NOT enforce the bonding-state class. The class distinction lives in the CLOSURE (Σ ln α):
-        // Bell+ stays OUT of the ±0.05 window where the canonical bonding mode closes (N=5: −0.0444).
+        // NOT enforce the bonding-state class. Nor does the closure Σ ln α at this N: Bell+ stands outside
+        // the ±0.05 window, and so does the bonding mode (−0.0671, the test above).
         var s = new Symphony(n: 4, j: 1.0, gamma: 0.05, hType: HamiltonianType.XY,
                              initialState: InitialStateKind.BellPair, defectBond: 1, deltaJ: 0.02);
         var m = Movement(s);
         Assert.Equal(4, m.Reliable.Count(r => r));            // the guard does NOT refuse Bell+
         Assert.All(m.Alphas, x => Assert.InRange(x, 0.9, 1.1));  // it rescales per-site, like bonding
-        Assert.False(m.ClosureInWindow);                      // but Bell+ does not close (the discriminator)
+        Assert.False(m.ClosureInWindow);                      // outside the window, as the bonding mode is at N=4
     }
 
     [Fact]

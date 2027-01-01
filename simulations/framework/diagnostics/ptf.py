@@ -8,8 +8,8 @@ per-site rate-of-painting α_i.
 Background: hypotheses/PERSPECTIVAL_TIME_FIELD.md (Tier 2, downgraded from
 Tier 1 by EQ-014). The α_i pattern is state-dependent; the closure law
 Σ_i ln(α_i) ≈ 0 holds within about ±0.05 in the perturbative window |δJ| ≤ 0.1
-for a defect at the end bond and the modes ψ_1 to ψ_3 at N=7. See
-ON_THE_PAINTER_PRINCIPLE.md for the painter framing.
+for a defect at the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, at N=7
+and γ₀=0.05. See ON_THE_PAINTER_PRINCIPLE.md for the painter framing.
 
 Public API:
   pt_matrix_elements(slow_modes_dict, V_L)

@@ -8,6 +8,10 @@ b in {0, ..., N-2}, for each Dicke state |S_n> with n in {0, ..., N},
 measures c_1 from alpha-fit on per-site purity (standard EQ-018 c_1
 metric). Produces the full (bond, n) matrix.
 
+Its fit searches the whole range with one bounded minimisation and holds the undisturbed curve
+constant beyond its end, so it can miss the best alpha; the values at N = 3 to 6 are computed
+without a fit in simulations/ptf_final_canvas.py, part 4.
+
 Task context: EQ-019 bond-position dependence of K_diag = c_1(|S_n>).
 The acoustics lens asks whether this matrix shows clean node/antinode
 structure, comparable to sine-basis psi_k amplitudes at each bond's

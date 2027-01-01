@@ -3,9 +3,9 @@
 **Status:** Proven (elementary kinematic lemma, Tier 1)
 **Date:** 2026-04-20
 **Authors:** Thomas Wicht, Claude (Opus 4.7)
-**Context:** Explains the empirical ΔN = 1 selection rule observed in the c₁ closure-breaking coefficient at N = 5 (verified for 9 |ΔN| ≥ 2 coherence-block pairs, eight non-trivial plus the trivial (0, 5); all zero to machine precision). Any site-local observable on an N-qubit chain couples only to density-matrix sector blocks with |ΔN| ≤ 1; higher-ΔN coherences are invisible. The rule is purely kinematic: it holds for any Hamiltonian, any dissipator, any model that admits an excitation-number decomposition.
+**Context:** Explains the empirical ΔN = 1 selection rule observed in the c₁ closure-breaking coefficient at N = 5 (for all ten pairs of Dicke states with |ΔN| ≥ 2 the coherence changes no purity curve). Any site-local observable on an N-qubit chain couples only to density-matrix sector blocks with |ΔN| ≤ 1; higher-ΔN coherences are invisible. The rule is purely kinematic: it holds for any operator ρ at any one moment. For a quantity read from a whole curve in time, such as c₁, the evolution must keep n − m as well (Scope).
 
-**Empirical data:** [sector_kernel.json](../../simulations/results/c1_sector_kernel/sector_kernel.json), [c1_bilinearity_test](../../simulations/results/c1_bilinearity_test/bilinearity_test.json).
+**Computation:** [`ptf_final_canvas.py`](../../simulations/ptf_final_canvas.py), part 4.
 
 ---
 
@@ -15,7 +15,7 @@ F70 is the kinematic skeleton of the sector structure: a selection rule not abou
 
     Tr_{¬i}(ρ^(n,m)) = 0   whenever |n − m| ≥ 2,
 
-and more generally a k-local trace kills |ΔN| ≥ k+1, so a k-local observable sees at most |ΔN| ≤ k. The proof is pure popcount arithmetic on computational basis states; it holds for any Hamiltonian, any dissipator, any evolution. A single-qubit observable therefore reads only the |n⟩⟨n| populations and the |n⟩⟨n±1| coherences; everything deeper is locally invisible.
+and more generally a k-local trace kills |ΔN| ≥ k+1, so a k-local observable sees at most |ΔN| ≤ k. The proof is pure popcount arithmetic on computational basis states; it holds for any operator, whatever evolution brought it about. A single-qubit observable therefore reads only the |n⟩⟨n| populations and the |n⟩⟨n±1| coherences; everything deeper is locally invisible.
 
 This is the observability gate behind the closure-breaking coefficient c₁: only |ΔN| ≤ 1 blocks are not excluded by F70. For the F23 endpoint eigenoperators `X^N P_k`, however, the excitation-number difference is `|N−2k|`, not N for every k. At N=3 the k=1 and k=2 members have |ΔN|=1, so F70 does not explain their vanishing one-site marginals. Those marginals vanish by a different kinematic fact: every basis term `|x̄⟩⟨x|` differs on every bit, so tracing out any site gives zero. F70 runs on the excitation-number axis; the all-bit support statement runs on Hamming support, and neither should be substituted for the other.
 
@@ -55,9 +55,9 @@ Any observable that factors through the per-site reduced states ρ_i = Tr_{¬i}(
 - **Per-site purity** Tr(ρ_i²): bilinear in ρ_i, bilinear in the |ΔN| ≤ 1 content.
 - **Per-site fidelities** with a fixed 2×2 reference: linear in ρ_i.
 - **Observer-time rescalings α_i** ([PTF](../../hypotheses/PERSPECTIVAL_TIME_FIELD.md)), derived by fitting per-site purity: functionals of the |ΔN| ≤ 1 content.
-- **Closure-breaking coefficient c₁ = Σ_i f_i**, first derivative of Σ_i ln α_i at δJ = 0, likewise restricted to |ΔN| ≤ 1 bilinear contributions.
+- **Closure-breaking coefficient c₁ = Σ_i f_i**, first derivative of Σ_i ln α_i at δJ = 0, likewise a functional of the |ΔN| ≤ 1 content. It is a ratio, not bilinear itself.
 
-Sector blocks with |ΔN| ≥ 2 contribute zero to all of these.
+Sector blocks with |ΔN| ≥ 2 contribute zero to the first three at the moment they are read. α_i and c₁ are read from whole curves, so for them the blocks must also stay where they are, which they do when the evolution keeps n − m (Scope).
 
 ## Generalisation to k-site observables
 
@@ -72,23 +72,22 @@ A k-local observable can see at most |ΔN| ≤ k sector blocks.
 - **Triple observables:** |ΔN| ≤ 3.
 - **Full-state observables** (trace, global purity): |ΔN| ≤ N (unrestricted).
 
-This predicts that moving from the site-local α_i picture to a pair-local α_{ij} picture would open the ΔN = 2 sector to contribution, and a richer closure structure would emerge. The c₁ story on per-site purity is specifically single-qubit-bound.
+This predicts that moving from the site-local α_i picture to a pair-local α_{ij} picture would open the ΔN = 2 sector to contribution, and it does: at N = 5 the superposition of |S_0⟩ and |S_2⟩ gives c₁ = 3.303 over pairs of sites and their mixture 3.363, while over single sites both give 2.016. The c₁ story on per-site purity is specifically single-qubit-bound.
 
 ## Empirical confirmation
 
-At N = 5, bond (0, 1), γ₀ = 0.05, δJ = ±0.01: coherence-block-only contribution to c₁, isolated by c₁(|S_n⟩+|S_m⟩ / √2) − c₁((|S_n⟩⟨S_n|+|S_m⟩⟨S_m|) / 2):
+At N = 5, bond (0, 1), γ₀ = 0.05: two Dicke states |S_n⟩ and |S_m⟩, once as the mixture (|S_n⟩⟨S_n| + |S_m⟩⟨S_m|)/2 and once as the superposition (|S_n⟩ + |S_m⟩)/√2, which differ by the coherence block alone.
 
-| ΔN | pairs tested | coherence contribution |
-|----|-------------|------------------------|
-| 1  | (0,1), (4,5) | +0.527 (reliable) |
-| 2  | (0,2), (1,3), (2,4), (3,5) | 0.000 exactly (four pairs) |
-| 3  | (0,3), (2,5) | 0.000 exactly (two pairs) |
-| 4  | (0,4), (1,5) | 0.000 exactly (two pairs) |
-| 5  | (0,5) | 0.000 trivially |
+| ΔN | pairs | the coherence, seen at one site |
+|----|-------|------------------------|
+| 1  | (0,1), (4,5) | c₁ = 0.837 without it, 0.808 with it |
+| 1  | (1,2), (3,4) | c₁ = 2.241 without it, 1.579 with it |
+| 1  | (2,3) | without it every purity stays ½; with it c₁ = 1.320 |
+| 2 to 5 | all ten | nothing: every purity curve is the same |
 
-All nine |ΔN| ≥ 2 pairs tested give zero to machine precision (eight non-trivial at |ΔN| ∈ {2, 3, 4}, plus the trivial (0, 5) at |ΔN| = 5). The pairs with fit artefacts ((1, 2), (2, 3), (3, 4), (1, 4), all involving two middle-sector Dicke states and producing non-monotonic purity trajectories that the time-rescaling ansatz does not capture) are excluded from the reliable subset; the coherent-state c₁ for those pairs was captured earlier in the pure-superposition measurement and is nonzero only for |ΔN| = 1.
+For the ten pairs with |ΔN| ≥ 2 the purities of mixture and superposition agree to 10⁻¹² at every site and every time, with the bond as it was and with the bond changed, so everything computed from them agrees as well. (For (0,5) and (1,4) they stay at ½ throughout.)
 
-Data: [c1_sector_kernel/sector_kernel.json](../../simulations/results/c1_sector_kernel/sector_kernel.json).
+Script: [`ptf_final_canvas.py`](../../simulations/ptf_final_canvas.py), part 4.
 
 ## Scope
 
@@ -100,10 +99,10 @@ Excitation-number conservation by the Hamiltonian is needed only for the sector 
 - **Any dissipator** that preserves the sector structure (Z-dephasing, amplitude damping within sector, any Kraus channel commuting with the sector projectors).
 - **Any initial state**.
 
-It does NOT say which |ΔN| ≤ 1 contributions are nonzero; those are determined by the dynamics. The |ΔN| = 1 contributions to c₁ observed in [c1_sector_kernel](../../simulations/results/c1_sector_kernel/sector_kernel.json) are a dynamical fact, separate from this kinematic selection rule. The rule only says: the dynamics cannot generate nonzero contributions from |ΔN| ≥ 2 blocks, no matter how the Liouvillian is shaped.
+It does NOT say which |ΔN| ≤ 1 contributions are nonzero; those are determined by the dynamics. The |ΔN| = 1 contributions to c₁ in the table are a dynamical fact, separate from this kinematic selection rule. The rule only says: a block that has |ΔN| ≥ 2 at the moment of reading contributes nothing. An evolution that changes n − m can carry such a block into what one site sees: with an X field of strength 0.1 on the first site of the N = 5 chain, mixture and superposition of |S_0⟩ and |S_2⟩ differ by up to 0.0055 in a site's purity ([script](../../simulations/ptf_final_canvas.py), part 6).
 
 ## Relation to existing repo results
 
 - **[XOR Space](../../experiments/spectral/XOR_SPACE.md):** The N+1 endpoint eigenoperators are `X^N P_k`, mapping excitation sector k to N−k and therefore carrying `|ΔN|=|N−2k|`. Their one-site partial traces vanish because every basis term has all-bit Hamming disagreement. Only k=0,N have |ΔN|=N; the interior members are not all consequences of F70.
 - **[F61 n_XY parity selection rule](../ANALYTICAL_FORMULAS.md):** a different selection (about Pauli-string XY parity under dephasing). Related but orthogonal.
-- **[Pi-pair closure investigation](../../simulations/results/pi_pair_closure_investigation/FINDINGS.md):** the kinematic |ΔN| ≤ 1 restriction plus Π-pair identity together explain the c₁ patterns observed at N = 3, 5, 6, 7.
+- **[Pi-pair closure investigation](../../simulations/results/pi_pair_closure_investigation/FINDINGS.md):** the c₁ of the sine modes, equal for ψ_k and ψ_{N+1−k} by [the chiral mirror](PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md).

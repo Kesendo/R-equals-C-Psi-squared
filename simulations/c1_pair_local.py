@@ -8,6 +8,9 @@ density matrix rho_{ij} = Tr_{not {i, j}}(rho). Fit alpha_{ij} such
 that P_B(i, j, t) ~ P_A(i, j, alpha_{ij} * t). Closure:
 Sum_{(i,j)} ln(alpha_{ij}), with c_1 = first derivative in dJ.
 
+Its fit can miss the best alpha; the values are computed without a fit in
+simulations/ptf_final_canvas.py, part 4.
+
 Kinematic prediction: single-site alpha_i captures only |Delta N| <= 1
 sector blocks of rho_0. Pair-local alpha_{ij} captures |Delta N| <= 2.
 Therefore coherence blocks previously invisible (|Delta N| = 2) should
@@ -15,7 +18,7 @@ now contribute, while |Delta N| >= 3 remains invisible.
 
 Empirical test:
 - (|vac> + |S_2>)/sqrt(2) at N=5: Delta N = 2 coherence. Site-local
-  c_1 = -0.29 (all from diagonal-cross); coherence contribution was 0.
+  c_1 does not see the coherence (F70).
   Pair-local should now show a coherence contribution.
 - (|vac> + |S_3>)/sqrt(2) at N=5: Delta N = 3. Pair-local still
   invisible. Coherence contribution should stay 0.

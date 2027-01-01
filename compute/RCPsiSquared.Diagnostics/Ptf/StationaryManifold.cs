@@ -2,57 +2,43 @@ using ComplexMatrix = MathNet.Numerics.LinearAlgebra.Matrix<System.Numerics.Comp
 
 namespace RCPsiSquared.Diagnostics.Ptf;
 
-/// <summary>The closure guardian: count the stationary manifold of a Liouvillian and forecast
-/// whether the PTF closure survives.
+/// <summary>Count the stationary modes of a Liouvillian: how many independent states the whole chain
+/// can come to rest in.
 ///
-/// <para><b>The law (Edge 5, 2026-06-10)</b>: the PTF closure, the one-parameter time-rescaling
-/// fit P_B(i, t) ≈ P_A(i, α_i·t) with Σ_i ln α_i ≈ 0 (the EQ-014 observable family), holds iff
-/// the dynamics retains its COMPLETE set of N+1 stationary sector projectors, where the count
-/// may be taken in any frame. For the uniform XY chain under Z-dephasing the baseline manifold
-/// is the N+1 excitation-sector projectors (F4); a perturbation that lifts any of them off
-/// λ = 0 kills the closure.</para>
+/// <para>The uniform XY chain under Z-dephasing has N+1 of them, one even table for each
+/// excitation number (F4). A start keeps its weight in each, and every site's purity ends at
+/// ½(1 + (1 − 2⟨n⟩/N)²). A perturbation that conserves the excitation number (a bond changed but not cut, a
+/// Z field) leaves all N+1, so the ends stay where they are. An X field leaves one and the XY+YX
+/// perturbation two (the even and the odd numbers); every site's purity then ends at ½ from any
+/// start, and where the start ended elsewhere no rescaling of time P_B(i, t) ≈ P_A(i, α_i·t) can
+/// follow.</para>
 ///
 /// <para><b>Frame independence</b>: a unitary frame change ρ → UρU† conjugates the Liouvillian
 /// by the unitary U ⊗ U* on operator space, which preserves the spectrum; hence the stationary
-/// count is the same in every frame. Hidden-frame conservation laws are therefore captured by
-/// the bare count with no frame search: the pure XY+YX chain has a sublattice-X-flip frame that
-/// restores U(1) while commuting with the Z-dephasers, and its bare count is already the full
-/// N+1 (the tour-protocol hold). Conversely, a count below N+1 rules out a hidden full manifold
-/// in ANY frame, not just the scanned ones.</para>
+/// count is the same in every frame. The pure XY+YX chain has a sublattice-X-flip frame that
+/// restores U(1) while commuting with the Z-dephasers, and its bare count is the full N+1 with no
+/// frame search. A count below N+1 rules out a hidden full manifold in any frame.</para>
 ///
-/// <para><b>Partial survival buys nothing</b>: the forecast is the EQUALITY test
-/// (count == N+1), not a "how many projectors are left" heuristic. The XY+YX perturbation keeps
-/// the two parity projectors yet breaks the closure fastest of all five tour bilinears
-/// (canonical protocol, S = +11.3 vs J-defect control +0.097). The weaker-guardian hypothesis
-/// (parity survival predicts the hold) was tested and REFUTED by the Edge-5 probe: parity
-/// scored 5/6 on the canonical sweep, the full-manifold count 6/6.</para>
+/// <para><b>What the count does not say</b>: how large Σ_i ln α_i is. At N = 7, from ψ_1 and at
+/// strength +0.1, the end bond and a Z field on the centre site both keep all eight, and the sums
+/// are 0.05 and 0.24.</para>
 ///
-/// <para><b>Scope, stated honestly</b>: the law is established for the canonical PTF protocol
-/// (uniform XY chain, Z-dephasing, bonding-mode initial state) and the 2026-05-16 multi-lens
-/// tour cases at N = 3..5. It is a verified empirical law, not a derived theorem; no typed
-/// Claim is created. This is a compute primitive of the same standing as
-/// <see cref="SlowModeMixing"/>.</para>
-///
-/// <para><b>Sources</b>: probe <c>simulations/ptf_carrier_seam_retrodiction.py</c> (Edge 5 of
-/// the 2026-06-10 PTF fresh-eyes chain); experiment
-/// <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c> ("Edge 5 result"); reflection
-/// <c>reflections/ON_HOW_THE_CARRIER_SHOWS_ITSELF.md</c> ("Seen again 2026-06-10"); the PTF
-/// α-closure observable itself is EQ-014.</para></summary>
+/// <para><b>Sources</b>: <c>experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md</c>;
+/// <c>simulations/ptf_final_canvas.py</c> (the ends and the sums) and
+/// <c>simulations/ptf_carrier_seam_retrodiction.py</c> (the counts). A compute primitive of the
+/// same standing as <see cref="SlowModeMixing"/>.</para></summary>
 public static class StationaryManifold
 {
     /// <summary>The baseline stationary tolerance. At N = 4, γ = 0.05 the gap is wide:
-    /// surviving projectors sit at |λ| ≲ 2·10⁻¹⁵, lifted ones at |λ| ≳ 3·10⁻³.</summary>
+    /// stationary modes sit at |λ| ≲ 2·10⁻¹⁵, the next ones at |λ| ≳ 3·10⁻³.</summary>
     public const double DefaultTolerance = 1e-10;
 
-    /// <summary>The forecast: the measured stationary count, the full-manifold size N+1, and
-    /// the closure verdict. <see cref="PredictsClosureHolds"/> is the equality test
-    /// (count == full manifold); any deficit, however small, predicts a break (partial
-    /// survival buys nothing, see the class doc).</summary>
-    public readonly record struct ClosureForecast(int StationaryCount, int FullManifold)
+    /// <summary>The measured stationary count beside N+1, the count of a connected chain that
+    /// conserves the excitation number.</summary>
+    public readonly record struct ManifoldReading(int StationaryCount, int FullManifold)
     {
-        /// <summary>True iff the complete stationary manifold survives. This is the law's
-        /// verdict, not a heuristic score.</summary>
-        public bool PredictsClosureHolds => StationaryCount == FullManifold;
+        /// <summary>True iff all N+1 stationary modes are there, in whatever frame.</summary>
+        public bool IsFull => StationaryCount == FullManifold;
     }
 
     /// <summary>Count the stationary modes of <paramref name="liouvillian"/>: the number of
@@ -67,9 +53,8 @@ public static class StationaryManifold
         return count;
     }
 
-    /// <summary>Forecast the PTF closure for an N-site system: measure the stationary count of
-    /// <paramref name="liouvillian"/> and compare it with the full manifold N+1 (the F4
-    /// excitation-sector projector count of the unperturbed chain).</summary>
-    public static ClosureForecast Forecast(int n, ComplexMatrix liouvillian, double tolerance = DefaultTolerance) =>
+    /// <summary>Read an N-site system: the stationary count of <paramref name="liouvillian"/>
+    /// beside N+1 (F4).</summary>
+    public static ManifoldReading Read(int n, ComplexMatrix liouvillian, double tolerance = DefaultTolerance) =>
         new(Count(liouvillian, tolerance), FullManifold: n + 1);
 }

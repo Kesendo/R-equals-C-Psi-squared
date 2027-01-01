@@ -96,8 +96,8 @@ Valid readings conserve. Total light is exact: ⟨n_XY⟩_s + ⟨n_XY⟩_f = N
 machine-exact under δJ. Here the design spec's honesty distinction is load-bearing: the
 per-site rescaling sum Σ ln α ≈ 0 of the Perspectival Time Field (PTF; α is the per-site
 time-rescaling a bond defect induces, the quantity the painters read, see "Live
-instruments" below) is Tier-2 *empirical*, holding within about ±0.05 for the modes ψ₁ to ψ₃ and a small
-defect at the end bond of seven sites, not in general; the *exact* closure is the chiral mirror trajectory identity
+instruments" below) is Tier-2 *empirical*, holding within about ±0.05 for the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, and a small
+defect at the end bond of seven sites in light γ₀ = 0.05, not in general; the *exact* closure is the chiral mirror trajectory identity
 (`ChiralMirrorTrajectoryClaim`, Tier-1). The mirror law is the exact parity-check; the
 PTF sum is its empirical companion.
 
@@ -217,8 +217,7 @@ half on the painted Gram's uniform eigenvector and half on its staggered one (0.
 With the observable held fixed instead, the carrier moves the angle: on the whole population trajectory a
 localized carrier (one excitation at site 0, or at the ends, or at the centre) reads no nearly opposite pair and a
 dictionary several times better conditioned than ψ₁'s, while carriers holding few modes stay anti-collinear; on
-the one-stretch-per-site letter, a projection the α fit does not support for such carriers, the localized carriers
-trade the opposite pairs for nearly identical letters
+the one-stretch-per-site letter the localized carriers trade the opposite pairs for nearly identical letters
 ([THE_DECODER_AND_THE_FRONT](../experiments/dynamics/THE_DECODER_AND_THE_FRONT.md) §2).
 
 **Identifiability is not FI(Q).** The Gram spectrum is a *rank* statement (which bond directions are

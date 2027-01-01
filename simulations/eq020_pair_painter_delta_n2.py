@@ -9,6 +9,9 @@ Test: for initial states with specific ΔN-coherence content, compare
 site-local vs pair-local Σ f. The ΔN=2 boost is the structural signature
 of the pair-painter extension.
 
+The fit here can miss the best alpha, and a raw pair minus site difference does not test the rule:
+superposition against mixture does (simulations/ptf_final_canvas.py, part 4).
+
 States tested (N=5):
   - (|vac> + |ψ_1>)/√2:  ΔN=1 (sine bonding, baseline)
   - (|vac> + |S_2>)/√2:  ΔN=2 — site invisible, pair visible

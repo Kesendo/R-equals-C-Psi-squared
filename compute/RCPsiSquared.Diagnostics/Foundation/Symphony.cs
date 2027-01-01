@@ -261,11 +261,12 @@ public sealed class Symphony : IInspectable
             case InitialStateKind.BondingMode:
             {
                 // ψ₁ = Σ_l sin(π(l+1)/(N+1)) |1_l⟩: the delocalized single-excitation sine mode
-                // (the F67 receiver state). The canonical carrier of the PTF painter protocol. A
-                // localized state breaks the rescaling picture (hypotheses/PERSPECTIVAL_TIME_FIELD.md,
-                // "Where it degrades"); Bell+ on sites 0,1 rescales per site like the bonding mode and
-                // the per-site guard passes it, the closure law Σ ln α being what keeps it out (the
-                // retired arc ptf_bonding_class_guard).
+                // (the F67 receiver state). The canonical carrier of the PTF painter protocol. From a
+                // start at the centre of seven sites all painters hurry or linger together when the end bond
+                // changes by a tenth (hypotheses/PERSPECTIVAL_TIME_FIELD.md, "Where it degrades"). That page paints
+                // (|vac⟩ + |ψ_k⟩)/√2; here ψ₁ stands without the vacuum, so no site has a lit part. Bell+ on
+                // sites 0,1 rescales per site like the bonding mode, and the per-site guard passes both
+                // (the retired arc ptf_bonding_class_guard).
                 double norm = 0.0;
                 for (int l = 0; l < N; l++)
                 {
@@ -788,9 +789,10 @@ public sealed class Symphony : IInspectable
 ///         the grid, P_A cubic-interpolated). f_i = (α_i − 1)/δJ at δJ and at the guard δJ/2; sites
 ///         where the two disagree (or whose α is not of sane magnitude) are unreliable and excluded.</item>
 ///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within about ±0.05 for the canonical
-///         XY/Z-dephasing protocol at N = 7 with |δJ|≤0.1 on the end bond and ψ_1 to ψ_3 (EQ-014, a perturbative
-///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 ψ_1 reaches 0.09, and at
-///         other bonds the sum can leave the window too.</item>
+///         XY/Z-dephasing protocol at N = 7, γ₀ = 0.05 with |δJ|≤0.1 on the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3 (EQ-014, a perturbative
+///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 k = 1 reaches 0.09, and at
+///         other bonds the sum can leave the window too. ψ₁ without the vacuum, the BondingMode start here,
+///         is outside it at N = 7 on the end bond already at δJ = ±0.02 (+0.13, −0.12).</item>
 ///   <item><b>chiral mirror</b> — K₁ = Π_{l odd} Z_l; P_i(t; K₁ψ) = P_i(t; ψ) exactly site-wise for
 ///         the defected XY chain and real ψ (<see cref="Ptf.ChiralMirrorTrajectoryClaim"/>). Reported
 ///         live as the max site-wise purity deviation between the ψ and K₁ψ defected runs.</item>
@@ -1340,8 +1342,8 @@ public sealed class PaintersMovement : IInspectable
                      $"{(ClosureInWindow ? "IN" : "OUT OF")} the ±{ClosureWindow.ToString("0.##", Inv)} window " +
                      $"(Σ over all sites = {_closureAll.ToString("0.####", Inv)}). " +
                      "HONEST SCOPE: α_i is per-(site, purity, state, event); the closure is the EQ-014 " +
-                     "perturbative empirical regularity for the canonical XY / Z-dephasing / |δJ|≤0.1 / real-ψ " +
-                     "protocol, NOT an intrinsic per-site clock.");
+                     "perturbative empirical regularity for (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3, on the XY chain at N = 7, γ₀ = 0.05 " +
+                     "with |δJ|≤0.1 on the end bond, NOT an intrinsic per-site clock.");
 
     private InspectableNode ChiralMirrorLens() =>
         new InspectableNode("lens: chiral mirror",

@@ -200,7 +200,7 @@ All timings measured on Intel Core Ultra 9 285k (24 cores), 128 GB RAM, Windows 
 | [Cavity Modes Formula](../../experiments/dynamics/CAVITY_MODES_FORMULA.md) | Zero-noise eigenfrequencies N=2-7. Closed-form via Clebsch-Gordan. Topology comparison |
 | [IBM Cavity Spectral](../../experiments/hardware/IBM_CAVITY_SPECTRAL_ANALYSIS.md) | Sacrifice zone protects cavity modes at 2.80x. Real IBM T2* data |
 | [Random Matrix Theory](../../experiments/spectral/RANDOM_MATRIX_THEORY.md) | Direct raw-multiset consecutive-gap ratios of 21,840 eigenvalues (N=2-7), including zero gaps and separately counted undefined 0/0; no standard-ensemble calibration for this degenerate unresolved population. The centered shifted generator has a sectorwise P symmetry after resolving Π²; its full irreducible symmetry class remains OPEN. Uses `rmt` CSV export |
-| [PTF Palindrome-Breaking Perturbations](../../experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md) | Full left+right eigendecomposition at N=7 (XY chain, PTF convention) for EP / channel-uniform mode geometry. Uses `ptf` binary export |
+| [EQ-014 Findings](../../review/EQ014_FINDINGS.md) | Full left+right eigendecomposition at N=7 (XY chain, PTF convention), for the painters' closure sum. Uses `ptf` binary export |
 
 ## Related standalone analyses (no Compute dependency)
 

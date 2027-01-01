@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """c1_even_N_degeneracy_test.py
 
+What is called Pi pair here (k with N+1-k) is the pair of the chiral turn K_1, not of Pi
+(hypotheses/PERSPECTIVAL_TIME_FIELD.md, "The first-order coefficient").
+
 Falsification test for the "antisymmetric + self-Pi-partner -> amplification"
 hypothesis, evaluated at N=6.
 

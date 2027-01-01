@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """c1_past_future_test.py
 
+What is called Pi pair here (k with N+1-k) is the pair of the chiral turn K_1, not of Pi
+(hypotheses/PERSPECTIVAL_TIME_FIELD.md, "The first-order coefficient").
+
 Test of the hypothesis: single-excitation modes psi_k split into
 past-like (E<0, k < (N+1)/2) and future-like (E>0, k > (N+1)/2) under
 the Pi = time reversal operator, with the zero mode psi_{(N+1)/2} (odd N

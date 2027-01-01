@@ -2,8 +2,9 @@
 """EQ-019 chain-adjacency analysis.
 
 The Dicke c_1 bond-position scan (c1_bond_scan_multi_N) shows c_1(|S_n>, b)
-varies with bond b. At N=5 the factor between endpoint and interior is ~26
-for |S_2>, |S_3>.
+varies with bond b. The stored scans come from a fit that misses the best alpha for
+several states; the values to use, and the ratios from them, are in
+review/EMERGING_QUESTIONS.md (EQ-019) and simulations/ptf_final_canvas.py, part 4.
 
 Hypothesis tested today: chain-adjacency layer (V-Effect / project_v_effect_
 combinatorial) — endpoint bonds have 1-sided chain-adjacency, interior bonds

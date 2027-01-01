@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
-"""Edge 2 of the PTF fresh-eyes chain (2026-06-10): leak-channel scaling probe.
+"""How the sum Σ_i ln α_i answers a small Z field on one seat (N = 5, 6), and whether it is the broken
+mirror showing through (experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md).
 
-QUESTION. The Π-break experiment (experiments/mirror/PTF_PALINDROME_BREAKING_PERTURBATIONS.md)
-found the Z-field arm keeps the PTF closure Σ_i ln α_i ≈ 0, but with a small honest
-residual that wanders O(0.5), peaking near ε ≈ 1 before receding. The leak channel
-got a closed form the same day (simulations/f87_deg1_face_cell_free.py): the palindrome
-asymmetry enters the odd power-sums first at m = 3 with p₃(γ) = 6·4^N·ε²·γ. Does the
-small-ε closure residual scale like ε²·γ (the leak channel's leading coefficient)?
+QUESTION. A Z field ε·Z₀ breaks the spectral palindrome; the asymmetry enters the odd power sums first at
+m = 3, Tr((L + Σγ)³) = 6·4^N·ε²·γ (simulations/f87_deg1_face_cell_free.py). Does S = Σ_i ln α_i scale
+like ε²·γ too?
 
-RESULT (the answer is NO, a clean refutation, banked in the experiment doc's 2026-06-10
-update): the residual is FIRST order in ε with a nearly γ-independent coefficient,
-S ≈ k·ε with k ≈ −0.58…−0.61 across γ ∈ [0.025, 0.1] (ε-exponent 0.88-0.99 at
-R² ≥ 0.997 down to ε = 0.005; the ε²γ collapse table varies ~50× with a sign change).
-The wander is not the spectral-palindrome break leaking in; it is EQ-014's first-order
-non-closure (review/EQ014_FINDINGS.md), seen here for a Z-field perturbation instead of
-a J-defect, with a site-dependent first-order profile whose imperfect cancellation IS
-the residual. γ-blindness is the fingerprint of the Hamiltonian-side mechanism.
+RESULT. No. That alone does not part S from the broken mirror, since single eigenvalues miss their partners by
+2ε, at first order as well; what parts them is the sign: the spectrum is the same at +ε and −ε, and S changes
+its sign (simulations/ptf_final_canvas.py, part 6). S is of FIRST order in ε, S ≈ k·ε with k ≈ −0.58…−0.61 for γ ∈ [0.025, 0.1] at N = 5
+(ε-exponent 0.88-0.99 at R² ≥ 0.997 down to ε = 0.005; the ε²γ collapse table varies ~50× with a sign
+change). It is a first-order coefficient like the bonds' c₁ (review/EQ014_FINDINGS.md), with a profile
+over the seats that does not cancel. It depends on the light: at N = 6 and seat 0 it lies between −0.62 and
+−0.97 for γ from 0.0125 to 0.2 (simulations/ptf_final_canvas.py, which computes it without a fit).
 
-PROTOCOL (reused verbatim from simulations/ptf_transverse_field_pi_break.py, the
-committed experiment):
+PROTOCOL (propagator and fit from simulations/ptf_transverse_field_pi_break.py):
   - uniform open XY chain H = Σ_b (J/2)(X_b X_{b+1} + Y_b Y_{b+1}), J = 1.0;
   - Z-dephasing via the Hamming mask, dρ −= 2γ·h⊙ρ; RK4 with dt = 0.05, T_max = 20,
     401-point uniform time grid;
@@ -26,16 +22,12 @@ committed experiment):
   - per-site purity P_i(t) = ½(1 + ⟨X⟩² + ⟨Y⟩² + ⟨Z⟩²), α-fit P_A(α·t) ≈ P_B(t) with
     cubic interpolation, bounded minimize_scalar on [0.1, 10], xatol = 1e-7;
     S = Σ_i ln α_i (ptf.fit_all_sites, imported, not re-implemented);
-  - Z-field on SITE 0 (the committed Phase-4/5 site, the site of the hard-drive scan
-    that produced the O(0.5) wandering note).
+  - Z-field on SITE 0. Beyond ε ≈ 0.2 single α_i move far and the sum says little.
 
-IMPORTANT PROTOCOL FACT (determined from the committed script): the Z-field arm has NO
-J-defect. The closure comparison is baseline (uniform XY, no field) vs the SAME chain
-+ ε·Z₀; the Z-field is present only in run B. The J-defect (δJ on bond (0,1)) is the
-separate CONTROL arm of the experiment. Hence S(0, γ) = 0 identically (A-vs-A null
-control) and the leak ΔS(ε, γ) = S(ε, γ) − S(0, γ) = S(ε, γ) up to fit noise.
-A secondary panel below ALSO runs the other reading (Z-field present in BOTH runs of
-the δJ = 0.1 J-defect closure) so both designs are on the table.
+No bond is changed: run A is the uniform chain without a field, run B the same chain with ε·Z₀.
+Hence S(0, γ) = 0 identically (the A-vs-A null control) and the answer ΔS(ε, γ) = S(ε, γ) − S(0, γ)
+is S(ε, γ) up to fit noise. Panel 5 runs the other design, the field in BOTH runs and the bond
+(0,1) changed by δJ = 0.1 in run B.
 
 Panels:
   1  faithfulness check: local γ-parameterized propagator == ptf.purity_trajectory
@@ -54,13 +46,13 @@ Panels:
   5  other design: Z-field in BOTH runs of the δJ = 0.1 J-defect closure (N = 5,
      γ = 0.05): ΔS_B(ε) = S_J(ε) − S_J(0).
   6  small-ε refinement (N = 5, site 0): ε down to 0.005; dS/ε converges to a
-     constant k(γ) ⟹ the leak's leading order is ε¹, with k nearly γ-independent;
+     constant k(γ) ⟹ the leading order is ε¹;
      Richardson residual (dS/ε − k)/ε probes any subleading ε² term and its γ-trend;
      γ = 0 degeneracy note (the α-ansatz needs decaying trajectories); per-site
      ln α_i / ε profile showing the first-order response site-by-site.
 
 Run: python simulations/ptf_leak_scaling.py
-WIP probe - not committed, no files written.
+Writes no files.
 """
 from __future__ import annotations
 
@@ -301,7 +293,7 @@ def report_grid(N, grid, field_site=0):
     print()
 
     # --- (c) collapse table ---
-    print("  (c) COLLAPSE ΔS/(ε²γ) (std window; constant across the grid ⟺ the leak")
+    print("  (c) COLLAPSE ΔS/(ε²γ) (std window; constant across the grid ⟺ S")
     print("      rides the m=3 channel):")
     print(f"    {'ε \\ γ':>8s}" + "".join(f"{g:>10.3f}" for g in GAMMA_GRID))
     for eps in EPS_GRID[1:]:
@@ -373,7 +365,7 @@ def panel5(N=5, gamma=0.05):
         S_of_eps[eps] = S
         if eps == 0.0:
             print(f"  {eps:>6.2f} {S:>+12.3e} {'—':>12s} {'—':>12s} {r.max():>9.1e}"
-                  f"   (the committed control-arm closure)")
+                  f"   (the changed bond alone)")
         else:
             dS = S - S_of_eps[0.0]
             print(f"  {eps:>6.2f} {S:>+12.3e} {dS:>+12.3e} "
@@ -390,7 +382,7 @@ def panel5(N=5, gamma=0.05):
 # ---------------------------------------------------------------------------
 def panel6(N=5):
     print("=" * 78)
-    print(f"PANEL 6  Small-ε refinement (N={N}, Z on site 0): the leak's true order")
+    print(f"PANEL 6  Small-ε refinement (N={N}, Z on site 0): the leading order")
     print("=" * 78)
     bloch = ptf.site_bloch_ops(N)
     ham = ptf.hamming_matrix(N)
@@ -444,8 +436,8 @@ def panel6(N=5):
             prof = np.log(al) / eps
             print(f"    field@site{site}, ε={eps}: "
                   f"{np.array2string(prof, precision=3)}  (Σ·ε = S = {S:+.4e})")
-    print("  Stable profiles across ε ⟹ a genuine per-site FIRST-order α response;")
-    print("  S is its imperfect cancellation. Sign and magnitude depend on the")
+    print("  Stable profiles across ε ⟹ a per-site FIRST-order α response, and S is its")
+    print("  sum. Sign and magnitude depend on the")
     print("  field site (site 0: mixed signs; center: all positive, symmetric).")
     print()
 

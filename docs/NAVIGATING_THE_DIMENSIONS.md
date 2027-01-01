@@ -86,9 +86,9 @@ angle the far side carries (F95's θ at the quarter) and the one off-map directi
 maximum zoom are a single direction met from both ends.* That is exactly the navigation here:
 the angle at the quarter-door (F99, 45° to 1/4) and the off-map direction (the in-between, the
 not-tabulable), as one direction met from two ends. We are walking into the question we left
-open then. PTF also fixed which shore the painters stand on: the lit {X, Y} half, the far bank,
-where things are still being decided; the shadow {I, Z}, the settled past, is what a perspective
-cannot paint. The in-between we navigate is the lit, far-bank side.
+open then. PTF also names the two shores the painters stand on: the lit {X, Y} half, the far bank,
+where things are still being decided, and the shadow {I, Z}, the settled past, which alone is left
+on a finished canvas. The in-between we navigate is the lit, far-bank side.
 
 ## The frame is already built, for one in-between
 

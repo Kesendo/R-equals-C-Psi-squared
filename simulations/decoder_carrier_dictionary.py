@@ -15,9 +15,8 @@ point). A letter is the derivative of a reading with respect to one bond's delta
       stationary eigenmodes, a mirror-broken mode superposition, mirror-even localized carriers, the site seed.
   [3] the decoder's own letter (the linear letter, the delta -> 0 limit of the painters' alpha fit: per site
       <g, dP>/<g, g>, g = t * dP/dt, P the purity, t on [0, 1/gamma], 60 points) for the same carriers. For
-      the bonding mode it reproduces DecoderAntiCollinearitySeesawClaim's linear-letter row; for a localized
-      carrier the alpha rescaling picture does not describe the data (hypotheses/PERSPECTIVAL_TIME_FIELD.md,
-      "Where it degrades"), so that column reads a projection, not a fit the painters would accept.
+      the bonding mode it reproduces DecoderAntiCollinearitySeesawClaim's linear-letter row; from a start at
+      the centre of seven sites all painters hurry or linger together when the end bond changes by a tenth (hypotheses/PERSPECTIVAL_TIME_FIELD.md, "Where it degrades").
   [2b] stationary carriers (mixtures of modes, [H, rho] = 0) against moving ones, both observables.
   [5] at equal cost: the per-shot Fisher information of the full Z-position readout for several carriers and
       schedules, two handshakes with the house's Fisher apparatus, and the efficiency of the decoder's own estimate.

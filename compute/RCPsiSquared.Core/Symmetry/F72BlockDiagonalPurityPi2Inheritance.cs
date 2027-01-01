@@ -38,11 +38,11 @@ namespace RCPsiSquared.Core.Symmetry;
 ///         a typed corollary, not an independent claim.</item>
 /// </list>
 ///
-/// <para>Operational consequence (per ANALYTICAL_FORMULAS): "Any
-/// closure-breaking coefficient c₁ built from per-site purities decomposes,
-/// at the pre-α-fit bilinear level, into a DD-kernel and a CC-kernel with
-/// no mixing. Finding the closed form of c₁ reduces to finding K_DD and
-/// K_CC separately." Verified at N=5 with w-scan ρ₀(w) = cos(w)|vac⟩ +
+/// <para>Operational consequence (per ANALYTICAL_FORMULAS): every quantity
+/// linear in the per-site purities, their response to a bond among them,
+/// decomposes into a DD-kernel and a CC-kernel with no mixing. The painters'
+/// c₁, the first order of Σ ln α_i, is a ratio of such quantities and has no
+/// kernel of its own. Verified at N=5 with w-scan ρ₀(w) = cos(w)|vac⟩ +
 /// sin(w)|S₁⟩; block-diagonal coupling at machine precision; pure-coherence
 /// probe gives K_CC/2 to 10⁻¹².</para>
 ///
@@ -158,7 +158,7 @@ public sealed class F72BlockDiagonalPurityPi2Inheritance : Claim, IZ2AxisClaim
             yield return new InspectableNode("F70 ↔ F72 inheritance",
                 summary: "F70 says |ΔN| ≤ 1 for single-site (k=1) → F72 says Bloch components separate into DD (ΔN=0) and CC (|ΔN|=1); the 2-block decomposition IS F70's k=1 threshold +1");
             yield return new InspectableNode("Operational consequence",
-                summary: "c_1 closure-breaking coefficient decomposes at pre-α-fit bilinear level into K_DD + K_CC kernels with no mixing; closed form for c_1 reduces to finding K_DD and K_CC separately");
+                summary: "every quantity linear in the per-site purities decomposes into K_DD + K_CC kernels with no mixing; the painters' c_1 is a ratio of such quantities and has no kernel of its own");
             for (int k = 1; k <= 4; k++)
             {
                 yield return new InspectableNode(

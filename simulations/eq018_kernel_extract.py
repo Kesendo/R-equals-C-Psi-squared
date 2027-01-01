@@ -5,7 +5,8 @@ Numerical extraction of the c_1 bilinear kernel K at the Dicke-sector level.
 
 Background
 ----------
-c_1[rho_0] is bilinear in rho_0. By F70 only |Delta_N| <= 1 sector blocks
+This script treats c_1[rho_0] as bilinear in rho_0. It is not: the purities are, c_1 is a ratio of
+such forms (simulations/ptf_final_canvas.py, part 4). By F70 only |Delta_N| <= 1 sector blocks
 contribute. The per-site purity decomposes as
 
     Tr(rho_i^2) = 1/2 * (1 + <Z_i>^2 + <X_i>^2 + <Y_i>^2)

@@ -24,8 +24,8 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 /// the corollary obtained by summing the site-wise f_i equality over sites.
 ///
 /// <para>The eigenvector/dynamics side of the same sublattice chirality whose eigenvalue side
-/// is <see cref="Core.Symmetry.ChiralKClaim"/> (spectrum inversion E_{N+1−k} = −E_k;
-/// bipartite ⟹ soft). Anchor: <c>docs/proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md</c> +
+/// is <see cref="Core.Symmetry.ChiralKClaim"/> (spectrum inversion E_{N+1−k} = −E_k).
+/// Anchor: <c>docs/proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md</c> +
 /// <c>simulations/ptf_chiral_mirror_trajectory.py</c> + <c>review/EQ014_FINDINGS.md</c>.</para></summary>
 public sealed class ChiralMirrorTrajectoryClaim : Claim
 {
@@ -73,7 +73,8 @@ public sealed class ChiralMirrorTrajectoryClaim : Claim
         "Needs: real H and V, K₁-odd H and V (one chirality for chain AND defect), K₁-invariant " +
         "dissipator, real initial state modulo a U(1) phase. Does NOT need: uniformity, the specific " +
         "XY form, single-excitation states, or perturbation theory (exact at every δJ). Breaks under: " +
-        "Z-fields (K₁-even component), complex hopping phases, T1 amplitude damping.";
+        "Z-fields (K₁-even component; the partners then agree under opposite fields, +ε and −ε), complex hopping phases, a dissipator that K₁ changes (amplitude " +
+        "damping is not one: K₁ turns σ⁻ into ±σ⁻ and the sign drops out).";
 
     public string History =>
         "Found 2026-04 in EQ-014 as a Σ-law (the survivor of the closure-law retraction; " +
@@ -84,7 +85,7 @@ public sealed class ChiralMirrorTrajectoryClaim : Claim
 
     public string Sibling =>
         "ChiralKClaim rides the same sublattice chirality on the eigenvalue side (KHK = −H ⟹ " +
-        "E_{N+1−k} = −E_k spectrum inversion; bipartite ⟹ soft). This claim is the " +
+        "E_{N+1−k} = −E_k spectrum inversion). This claim is the " +
         "eigenvector/dynamics side: the same K₁ forces whole purity trajectories to coincide pairwise.";
 
     public override string DisplayName =>

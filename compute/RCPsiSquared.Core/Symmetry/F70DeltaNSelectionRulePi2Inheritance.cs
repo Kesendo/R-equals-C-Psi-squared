@@ -38,20 +38,20 @@ namespace RCPsiSquared.Core.Symmetry;
 /// </list>
 ///
 /// <para>Operational consequence (per ANALYTICAL_FORMULAS): sector blocks
-/// with |ΔN| ≥ 2 vanish under a single-qubit partial trace. This bounds the
-/// sector-kernel for PTF's α_i closure structure. It does not explain all
+/// with |ΔN| ≥ 2 vanish under a single-qubit partial trace, so PTF's α_i do
+/// not see them. It does not explain all
 /// F23 endpoint zeros: <c>X^N P_k</c> has <c>|ΔN|=|N−2k|</c>, while every
 /// one-site partial trace vanishes independently because its basis terms
 /// differ on all N bits.</para>
 ///
 /// <para>Tier1Derived: F70 is Tier 1 proven kinematic
-/// (PROOF_DELTA_N_SELECTION_RULE); verified at N=5 with 9 |ΔN| ≥ 2 pairs
-/// giving zero contribution to machine precision. The Pi2-Foundation
+/// (PROOF_DELTA_N_SELECTION_RULE); verified at N=5: for all ten pairs of Dicke
+/// states with |ΔN| ≥ 2, mixture and superposition have the same purity curves. The Pi2-Foundation
 /// anchoring is algebraic-trivial composition.</para>
 ///
-/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F70 (line 1540) +
+/// <para>Anchors: <c>docs/ANALYTICAL_FORMULAS.md</c> F70 +
 /// <c>docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md</c> +
-/// <c>simulations/c1_sector_kernel.py</c> +
+/// <c>simulations/ptf_final_canvas.py</c> +
 /// <c>compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs</c>.</para></summary>
 public sealed class F70DeltaNSelectionRulePi2Inheritance : Claim, IZ2AxisClaim
 {
@@ -153,7 +153,7 @@ public sealed class F70DeltaNSelectionRulePi2Inheritance : Claim, IZ2AxisClaim
                Tier.Tier1Derived,
                "docs/ANALYTICAL_FORMULAS.md F70 + " +
                "docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md + " +
-               "simulations/c1_sector_kernel.py + " +
+               "simulations/ptf_final_canvas.py + " +
                "compute/RCPsiSquared.Core/Symmetry/Pi2DyadicLadderClaim.cs")
     {
         Ladder = ladder ?? throw new ArgumentNullException(nameof(ladder));
@@ -171,7 +171,7 @@ public sealed class F70DeltaNSelectionRulePi2Inheritance : Claim, IZ2AxisClaim
         get
         {
             yield return new InspectableNode("F70 closed form",
-                summary: "Tr_{¬i}(ρ^(n, m)) = 0 for |n − m| ≥ 2; k-local trace sees |ΔN| ≤ k; Tier 1 proven kinematic; verified N=5 with 9 |ΔN| ≥ 2 pairs giving zero to machine precision");
+                summary: "Tr_{¬i}(ρ^(n, m)) = 0 for |n − m| ≥ 2; k-local trace sees |ΔN| ≤ k; Tier 1 proven kinematic; verified N=5 for all ten pairs of Dicke states with |ΔN| ≥ 2");
             yield return new InspectableNode("Pi2-Foundation anchoring",
                 summary: "SingleSiteMaxDeltaN = a_1 = 1 (self-mirror, F77 anchor); PairMaxDeltaN = a_0 = 2 (polynomial root, F1/F66/F86 Q_EP anchor); k ≥ 3 combinatorial");
             yield return InspectableNode.RealScalar("SingleSiteMaxDeltaN (= a_1 = 1, F77 sibling)", SingleSiteMaxDeltaN);

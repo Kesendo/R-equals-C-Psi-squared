@@ -16,7 +16,7 @@ namespace RCPsiSquared.Runtime.PolarityArchitecture;
 /// </list>
 ///
 /// <para>Tier consistency: F70 is Tier 1 proven kinematic; verified at N=5
-/// with 9 |ΔN| ≥ 2 pairs giving zero to machine precision. Both claims
+/// for all ten pairs of Dicke states with |ΔN| ≥ 2. Both claims
 /// Tier1Derived (5 ≥ 5).</para>
 ///
 /// <para>Requires: <see cref="Pi2DyadicLadderRegistration.RegisterPi2DyadicLadder"/>

@@ -11,12 +11,10 @@ For two states |A> and |B>:
 Difference rho_coh - rho_mix = (1/2)(|A><B| + |B><A|)
                             = pure off-diagonal (A, B) block
 
-Bilinearity: c_1(coh) = c_1(mix) + (coherence-only contribution).
-
-The coherence-only contribution is the bilinear form's value on the
-off-diagonal block paired with itself and with the diagonal blocks.
-Testing across Dicke-state pairs (S_n, S_m) for various |n - m| gives
-the sector-kernel K as a function of Delta N and sector position.
+c_1 is a ratio of forms bilinear in rho_0, not such a form, so the difference c_1(coh) - c_1(mix) is
+no kernel entry. For |n - m| >= 2 it is zero, because a single site does not see the coherence (F70). The fit
+behind the c_1 printed here misses the best alpha for several of these states; the values to use are in
+simulations/ptf_final_canvas.py, part 4.
 
 N=5, same setup. ~2 minutes compute.
 """

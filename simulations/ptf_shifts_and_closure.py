@@ -17,9 +17,14 @@ compared on 0 <= t <= 20. One bond is changed by δJ, α_i is the time rescaling
 
 Prints only; about a quarter of a minute.
 """
+import sys
+
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 import eq021_c1_parts as parts
 from c1_bond_pull import by_bond, change, norm, own_motion, purities, second_solver, setting
@@ -236,6 +241,11 @@ def check_light():
             print(f"{N} seats, ψ_{start}  " + "   ".join(f"{r}: {np.round(v, 2) + 0.0}" for r, v in c1.items()))
             if start == 1:
                 assert c1[0][0] > 0.85 and c1[4][0] < 0 and c1[8][0] < 0 and c1[0][-1] < 0 < min(c1[4][-1], c1[8][-1])
+    print("7 seats, c_1 by bond when the light rises over 2, 3, 5, 6:")
+    for start in (1, 4):
+        row = {rise: [answer(lambda J: purities(J, GAMMA, WINDOW, 0, rise, start=start), N7, b).sum() for b in range(3)] for rise in (2, 3, 5, 6)}
+        print(f"   ψ_{start}  " + "   ".join(f"{r}: {np.round(v, 2) + 0.0}" for r, v in row.items()))
+        assert abs(row[3][0] - {1: -0.15, 4: 1.41}[start]) < 0.02 and abs(row[5][0] - {1: -1.28, 4: -0.33}[start]) < 0.02
     seats = [answer(lambda J: purities(J, GAMMA, WINDOW, 0, rise), N7, 0) for rise in (0, 4)]
     print("7 seats, ψ_1, end bond, by seat:", *(np.round(s, 2) + 0.0 for s in seats))
     assert abs(seats[0][3]) < 0.05 < 0.8 < abs(seats[1][3])

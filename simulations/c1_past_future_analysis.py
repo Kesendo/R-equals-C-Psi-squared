@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """c1_past_future_analysis.py
 
+What is called Pi pair here (k with N+1-k) is the pair of the chiral turn K_1, not of Pi
+(hypotheses/PERSPECTIVAL_TIME_FIELD.md, "The first-order coefficient").
+
 Recovery script: the c1_past_future_test.py run completed all 3 heavy
 eigendecomps and all 7 per-state fits (6 hours of CPU), then crashed
 on a format-string bug in the Π-pair table header. The c_1 values

@@ -4,8 +4,11 @@
 Approach A: does the Dicke-state c_1 signature depend on which bond
 the perturbation sits on?
 
+Its fit can miss the best alpha; the values are computed without a fit in
+simulations/ptf_final_canvas.py, part 4.
+
 Setup: N=5, Dicke states |S_n> for n=0..5, four bonds tested b in
-{0, 1, 2, 3} where bond b is (b, b+1). Bonds come in Pi-pairs under
+{0, 1, 2, 3} where bond b is (b, b+1). Bonds come in mirror pairs under
 site reflection: (0,1) <-> (3,4) and (1,2) <-> (2,3).
 
 Test:

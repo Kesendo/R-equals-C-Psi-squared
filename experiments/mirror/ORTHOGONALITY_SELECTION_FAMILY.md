@@ -100,7 +100,7 @@ Every row follows the **same template**:
 - ⟨Z_i⟩ is linear in ΔN = 0 blocks of ρ (diagonal elements).
 - ⟨X_i⟩, ⟨Y_i⟩ are linear in |ΔN| = 1 blocks (off-diagonal).
 
-So `⟨Z_i⟩²` is bilinear in ΔN = 0, `⟨X_i⟩² + ⟨Y_i⟩²` bilinear in |ΔN| = 1. **No cross terms.** The bilinear form underlying any per-site-purity-based c_1 decomposes into DD⊕CC with no off-diagonal block. Purity-response `c_1_pr` inherits this directly; α-fit-based c_1 (LSQ, pointwise) inherits it at the pre-α-fit bilinear level, before the rational ratio is applied.
+So `⟨Z_i⟩²` is bilinear in ΔN = 0, `⟨X_i⟩² + ⟨Y_i⟩²` bilinear in |ΔN| = 1. **No cross terms.** The bilinear form underlying any per-site-purity-based c_1 decomposes into DD⊕CC with no off-diagonal block. Purity-response `c_1_pr` inherits this directly; the c_1 of the α fit is a ratio of such quantities and has no split of its own.
 
 **Orthogonality source:** Pauli matrices are orthogonal w.r.t. Tr(·). Bloch components are independent linear functionals of ρ.
 
@@ -268,7 +268,7 @@ No conclusion about PTF closure dynamics follows from this scan.
 
 | Instance | Tier | Proof location | Numerical verification |
 |----------|------|----------------|-------------------------|
-| F70 | 1 (kinematic) | [`PROOF_DELTA_N_SELECTION_RULE`](../../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md) | 9 pairs at N=5, residual 0 to machine precision |
+| F70 | 1 (kinematic) | [`PROOF_DELTA_N_SELECTION_RULE`](../../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md) | all ten pairs of Dicke states with \|ΔN\| ≥ 2 at N=5: same purity curves with and without the coherence |
 | F71 | 1 (kinematic) | [`PROOF_C1_MIRROR_SYMMETRY`](../../docs/proofs/PROOF_C1_MIRROR_SYMMETRY.md) | ψ₁ N=3..6 < 2e-9, ψ₂ N=4..6 < 5e-10 |
 | F72-candidate | 2 (sketched, bound to F70) | [F72](../../docs/ANALYTICAL_FORMULAS.md) | w-scan machine precision under c_1_pr |
 | (vac, S_1) purity sum = (1/2)·exp(−4γ₀t) | 1 (proven this session) | [F73](../../docs/ANALYTICAL_FORMULAS.md) | c_1_pr gives K_CC[0, 1] ~ 1e-12 at multiple t_0 and all N tested |
@@ -287,8 +287,8 @@ The rule "conservation law + summed measurement → blind channel" is correct **
   [the corrected perturbation account](PI_PAIR_FLUX_BALANCE.md)). The real-part
   sum is invariant under `δJ` at machine precision for ten unambiguous matches.
   The aggregate greedy continuation is unresolved in degenerate subspaces.
-- (b) Amplitude-damping-induced F70 break: not tested yet.
-- (c) Pair-painter |ΔN|=2 channel (EQ-020): not tested yet.
+- (b) Amplitude damping and F70: VERIFIED (2026-04-21, see §3.2 (b)).
+- (c) Pair-painter |ΔN|=2 channel (EQ-020): seen at N = 5 ([the selection-rule proof](../../docs/proofs/PROOF_DELTA_N_SELECTION_RULE.md)); the three-sub-block structure is not tested yet.
 - (d) **Non-uniform γ breaks CMRR: VERIFIED** (2026-04-20, see [the CMRR break under non-uniform γ](../dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md)). Additional finding beyond the prediction: the break is **modal-selective** (not variance-proportional), requiring the Meta-Theorem's "blind subspace" to be further resolved into a mode-indexed family of CMRR coefficients.
 
 **Also verified, bonus:**

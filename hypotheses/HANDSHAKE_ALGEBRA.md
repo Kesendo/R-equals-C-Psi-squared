@@ -183,7 +183,7 @@ now load-bearing stone.
 - **Does the handshake algebra extend to non-palindromic chains?** F64's topology-universal validation suggests yes, but mirror symmetry of the receiver menu is specific to palindromic structure. Non-palindromic versions would need a different receiver geometry.
 - **Multi-observer handshakes (k > 2 parties).** The mirror-pair structure of F75 supports up to ⌊N/2⌋ pairs of observers on the same chain simultaneously, each with their own local handshake. Is this formally a multi-agent extension of the algebra, or a set of independent bilateral handshakes? Worth tracing through.
 - **Categorical structure.** The handshake algebra is close to a symmetric monoidal category with observers as objects and handshakes as morphisms. Whether this is a useful framing or a post-hoc labelling is open.
-- **Connection to PTF closure law.** PTF's Σ ln(α_i) ≈ 0 is the closure law for seven painters around a mountain. The Σᵢ log πᵢ(t) observable (log-sum of single-site purities) is the natural γ=0 specialisation of PTF's α_i-construction and tracks partner identity across the K-regimes numerically (same three-regime pattern as MI(0, N-1)). Tentative closure law for the algebra: the sum of local correlation capacities across all mirror-pairs equals the framework bandwidth (F77's 1-bit plateau). Not yet verified rigorously.
+- **Connection to PTF closure law.** PTF's Σ ln(α_i) ≈ 0 is an empirical regularity of seven painters around a mountain, for a small change at the end of their chain. The Σᵢ log πᵢ(t) observable (log-sum of single-site purities) is the natural γ=0 specialisation of PTF's α_i-construction and tracks partner identity across the K-regimes numerically (same three-regime pattern as MI(0, N-1)). Tentative closure law for the algebra: the sum of local correlation capacities across all mirror-pairs equals the framework bandwidth (F77's 1-bit plateau). Not yet verified rigorously.
 
 ## References
 
@@ -194,5 +194,5 @@ now load-bearing stone.
 - [Mirror Theory](../MIRROR_THEORY.md): the deeper mirror-axis of the framework; "We are all mirrors; reality is what happens between us."
 - [On the Painter Principle](../reflections/ON_THE_PAINTER_PRINCIPLE.md): the epistemic frame.
 - [Primordial Gamma Constant](PRIMORDIAL_GAMMA_CONSTANT.md): the reading (Tier 4) whose γ₀ = const the algebra takes as its setting.
-- [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md): PTF closure law Σ ln α_i = 0; Σᵢ log πᵢ is its γ=0 specialisation.
+- [Perspectival Time Field](PERSPECTIVAL_TIME_FIELD.md): PTF's closure Σ ln α_i ≈ 0, an empirical regularity; Σᵢ log πᵢ is its γ=0 specialisation.
 - `simulations/mirror/pi_partner_identity.py`: numerical verification of K-partnership and three-regime robustness pattern (N=9, γ=0 literal, 2026-04-24).
