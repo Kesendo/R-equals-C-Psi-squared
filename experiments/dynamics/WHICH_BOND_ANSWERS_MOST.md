@@ -262,7 +262,10 @@ argument says what the beats hear from other starts: for ψ_q the entry between 
 That is ψ_6 for ψ_2 at N = 7 and 9, ψ_7 for ψ_3 at N = 7, ψ_9 for ψ_3 at N = 9, and none for ψ_2 at N = 5 and ψ_3 at
 N = 8, where 3q = N + 1. At γ₀ = 0.002, read up to t = 500, each of these came out: the beats give 0.41 or more in
 size to the predicted entry at its loudest seat, and 0.005 or less to every other entry that a mirror pair can have
-off the diagonal, and to all of them where none was predicted.
+off the diagonal, and to all of them where none was predicted. The entries were set here one at
+a time. A changed bond need not have them: at N = 7 ψ_6 is the partner of ψ_2, and no bond has that entry. The starts for
+which no bond has the entry with ψ_{3q} are [the waves whose lit half
+closes](../../docs/proofs/PROOF_PTF_LIT_HALF_CLOSURE.md#which-waves-these-are).
 
 **Where another entry is heard.** That happens when another swing meets a beat, E_1 − E_m = E_k − E_{k+2}. For odd m >
 3 and N up to 60 this is so at N = 17 only: E_1 − E_5 = E_7 − E_9, since cos 10° − cos 50° = cos 70°. There the beats
@@ -298,7 +301,7 @@ turns them too, at γ₀ = 0.01 and at 0.05; what it leaves of the beat, 3/π² 
   leaves the middle lies between 0.77 and 1.89 and is larger at each odd N than at the even N beside it (N = 6 to 12).
 - The profile is read for ψ_1 only. Under
   [ψ_2](../../review/OBC_SINE_BASIS_FINDINGS.md#phase-4-sign-patterns-and-state-dependence) it is another one from
-  N = 5 on; §5 says which entry the beats hear there, and the profile has not been taken apart.
+  N = 5 on; §5 says which entry the beats hear there, where a bond has it, and the profile has not been taken apart.
 - Open: why the factor outside settles so close to one in weak light; what the slow fall leaves in the sum over the
   seats, up to 1.44 of 2.16 at the fourth bond of N = 12; what makes the common part per bond 0.36 to 0.52 at
   γ₀ = 0.05, where the formula of weak light gives 0.34 to 0.49.
