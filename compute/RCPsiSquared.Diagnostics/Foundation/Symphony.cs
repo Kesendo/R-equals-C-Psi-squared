@@ -787,8 +787,8 @@ public sealed class Symphony : IInspectable
 ///   <item><b>painters</b> — per-site purity P_i(t) of the defected run is a time-rescaling of the
 ///         clean run, P_B(i, t) ≈ P_A(i, α_i·t); α_i is fitted per site (bounded [0.1, 10], L2 over
 ///         the grid, P_A cubic-interpolated). f_i = (α_i − 1)/δJ at δJ and at the guard δJ/2; sites
-///         where the two disagree, whose clean purity does not move, whose α stays while δJ is halved, or
-///         whose α is not of sane magnitude are unreliable and excluded (<see cref="IsReliable"/>).</item>
+///         where the two disagree, whose clean purity does not move, whose search ends at an end of its range,
+///         whose α stays while δJ is halved, or whose α is not of sane magnitude are unreliable and excluded (<see cref="IsReliable"/>).</item>
 ///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within about ±0.05 for the canonical
 ///         XY/Z-dephasing protocol at N = 7, γ₀ = 0.05 with |δJ|≤0.1 on the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3 (EQ-014, an
 ///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 k = 1 reaches 0.09, and at
@@ -818,26 +818,34 @@ public sealed class PaintersMovement : IInspectable
 
     /// <summary>A clean purity that moves by no more than this is taken to stand still. In the Python twin rounding moved
     /// standing purities by up to 6e-14 at N ≤ 5, and by 4e-10 at an exceptional point, where this does not see
-    /// them. From ψ₁, at 3 ≤ N ≤ 12 and γ ≤ J, every site moves by 9e-6 or more. A probe of polarization 1e-5, or γ = 10·J at N = 11, moves sites by less than the floor, and those are
-    /// refused though they have an α.</summary>
+    /// them. From ψ₁, at 3 ≤ N ≤ 12 and γ ≤ J, every site moves by 9e-6 or more. A probe of polarization 1e-5, or
+    /// γ = 10·J at N = 11, moves sites by less than the floor, and those are refused though they have an α.</summary>
     private const double StillTol = 1e-10;
 
-    /// <summary>The painters' check whether a site's α can be used, from its clean purity and from f = (α − 1)/δJ at
-    /// δJ and at the guard δJ/2. Four questions. Moving: does the clean purity move at all? If it does not, every α
-    /// fits alike and the fit stops where rounding leaves it. Sane: |f| ≤ 10. Linear: the two f agree within
-    /// ½·(|f_guard| + ½). Not standing: α − 1 at δJ/2 lies nearer to half of α − 1 at δJ, where a straight line puts
-    /// it, than to all of it; an α that stays has f_guard = 2f, and the linear test passes that. Two f within ¼ of
-    /// each other are never called standing, so an α that stays within δJ/4 of 1 is kept. An α at the end of its
-    /// range is not asked for, and can be kept when the fit at δJ/2 does not end there.</summary>
-    internal static bool IsReliable(double[] cleanPurity, double f, double fGuard)
+    /// <summary>An α this close to either end of the search range counts as the end of the search.</summary>
+    private const double EndTol = 1e-3;
+
+    /// <summary>The painters' check whether a site's α can be used, from its clean purity and from the fits at δJ and
+    /// at the guard δJ/2. Five questions, f = (α − 1)/δJ. Moving: does the clean purity move at all? If it does not,
+    /// every α fits alike and the fit stops where rounding leaves it. Inside: did both fits end inside the range that
+    /// was searched? At an end the best α may lie beyond it, and the number is the range's and not the site's.
+    /// Sane: |f| ≤ 10. Linear: the two f agree within ½·(|f_guard| + ½). Not standing: α − 1 at δJ/2 lies nearer to
+    /// half of α − 1 at δJ, where a straight line puts it, than to all of it; an α that stays has f_guard = 2f, and
+    /// the linear test passes that. Two f within ¼ of each other are never called standing, so an α that stays
+    /// within δJ/4 of 1 is kept.</summary>
+    internal static bool IsReliable(double[] cleanPurity, double alpha, double alphaGuard, double deltaJ)
     {
+        static bool Inside(double a) => a - AlphaLo >= EndTol && AlphaHi - a >= EndTol;
+
+        double f = (alpha - 1.0) / deltaJ, fGuard = (alphaGuard - 1.0) / (deltaJ / 2.0);
         double atHalf = fGuard / 2.0;   // α − 1 at δJ/2, in units of δJ, where f is α − 1 at δJ
         bool moving = cleanPurity.Max() - cleanPurity.Min() > StillTol;
+        bool inside = Inside(alpha) && Inside(alphaGuard);
         bool sane = Math.Abs(f) <= FMax;
         bool linear = Math.Abs(f - fGuard) <= ConsistencyTol * (Math.Abs(fGuard) + FFloor);
         bool standing = Math.Abs(atHalf - f) < Math.Abs(atHalf - f / 2.0)
                      && Math.Abs(f - fGuard) > ConsistencyTol * FFloor;
-        return moving && sane && linear && !standing;
+        return moving && inside && sane && linear && !standing;
     }
 
     public Symphony Parent { get; }
@@ -1019,7 +1027,7 @@ public sealed class PaintersMovement : IInspectable
         {
             _f[i] = (_alpha[i] - 1.0) / DeltaJ;
             _fGuard[i] = (alphaGuard[i] - 1.0) / (DeltaJ / 2.0);
-            _reliable[i] = IsReliable(_pA[i], _f[i], _fGuard[i]);
+            _reliable[i] = IsReliable(_pA[i], _alpha[i], alphaGuard[i], DeltaJ);
         }
 
         double sumReliable = 0.0; int nReliable = 0;
@@ -1091,7 +1099,7 @@ public sealed class PaintersMovement : IInspectable
     }
 
     /// <summary>Fit α ∈ [0.1, 10] minimizing Σ_t (P_A(α·t) − P_B(t))² (golden-section search; P_A is
-    /// natural-cubic-spline-interpolated to match scipy's interp1d(kind='cubic'), clamped to the
+    /// interpolated by a natural cubic spline (the Python twin's interp1d takes not-a-knot ends), clamped to the
     /// endpoint values off-grid, the scipy fill_value=(y0, y_end) the reference uses).</summary>
     internal static double FitAlpha(double[] tGrid, double[] pA, double[] pB)
     {
@@ -1141,9 +1149,9 @@ public sealed class PaintersMovement : IInspectable
         return Mse(refined) <= fBest ? refined : aBest;   // never worse than the best grid point
     }
 
-    /// <summary>A natural cubic spline through (x, y), the same construction scipy's
-    /// interp1d(kind='cubic') uses (second derivative zero at both ends), with the endpoint values
-    /// clamped off-grid (scipy fill_value=(y[0], y[-1])). x must be strictly ascending.</summary>
+    /// <summary>A natural cubic spline through (x, y), second derivative zero at both ends. The Python twin's
+    /// interp1d(kind='cubic') is not-a-knot at the ends, so the two curves differ there. Off the grid it holds
+    /// the endpoint values (scipy fill_value=(y[0], y[-1])). x must be strictly ascending.</summary>
     private sealed class NaturalCubicSpline
     {
         private readonly double[] _x, _y, _m;   // _m = second derivatives at the knots
@@ -1355,7 +1363,7 @@ public sealed class PaintersMovement : IInspectable
         int nReliable = _reliable!.Count(r => r);
         return new InspectableNode("lens: painters",
             summary: $"per-site time-rescaling α_i: P_B(i, t) ≈ P_A(i, α_i·t); {nReliable}/{_n} sites reliable " +
-                     $"(clean purity moving, |f|≤{FMax.ToString("0", Inv)}, and α following δJ when it is halved).",
+                     $"(clean purity moving, α inside the searched range, |f|≤{FMax.ToString("0", Inv)}, and α following δJ when it is halved).",
             children: children);
     }
 

@@ -75,10 +75,10 @@ public sealed class SingleExcitationPainterDictionary
             Reliable[b] = new bool[n];
             for (int i = 0; i < n; i++)
             {
-                double f = (PaintersMovement.FitAlpha(t, pA[i], pB[i]) - 1.0) / deltaJ;
-                double fg = (PaintersMovement.FitAlpha(t, pA[i], pG[i]) - 1.0) / (deltaJ / 2);
-                F[b][i] = f;
-                Reliable[b][i] = PaintersMovement.IsReliable(pA[i], f, fg);
+                double alpha = PaintersMovement.FitAlpha(t, pA[i], pB[i]);
+                double alphaGuard = PaintersMovement.FitAlpha(t, pA[i], pG[i]);
+                F[b][i] = (alpha - 1.0) / deltaJ;
+                Reliable[b][i] = PaintersMovement.IsReliable(pA[i], alpha, alphaGuard, deltaJ);
             }
         }
     }

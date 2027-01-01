@@ -67,16 +67,31 @@ public class PtfMovementTests
     [InlineData(11.0, 11.0, false)]
     [InlineData(6.0, 2.0, false)]
     public void AStandingAlphaIsNotReliable(double f, double fGuard, bool reliable) =>
-        Assert.Equal(reliable, PaintersMovement.IsReliable(new[] { 1.0, 0.8, 0.6 }, f, fGuard));
+        Assert.Equal(reliable, Reliable(new[] { 1.0, 0.8, 0.6 }, f, fGuard));
+
+    private static bool Reliable(double[] cleanPurity, double f, double fGuard, double dJ = 0.02) =>
+        PaintersMovement.IsReliable(cleanPurity, 1 + f * dJ, 1 + fGuard * dJ / 2, dJ);
+
+    /// <summary>An α at an end of the searched range, 0.1 to 10, is refused though the two f agree; a little inside it
+    /// is kept.</summary>
+    [Theory]
+    [InlineData(0.1, 0.55, 0.1, false)]
+    [InlineData(0.11, 0.55, 0.1, true)]
+    [InlineData(10.0, 5.5, 1.0, false)]
+    [InlineData(9.9, 5.5, 1.0, true)]
+    [InlineData(0.15, 0.1, -4.0, false)]
+    [InlineData(0.15, 0.11, -4.0, true)]
+    public void AnAlphaAtAnEndOfTheRangeIsNotReliable(double alpha, double alphaGuard, double dJ, bool reliable) =>
+        Assert.Equal(reliable, PaintersMovement.IsReliable(new[] { 1.0, 0.8, 0.6 }, alpha, alphaGuard, dJ));
 
     /// <summary>A clean purity that stands still has no α: the same two f that pass for a moving one are refused,
     /// with rounding on the curve as well.</summary>
     [Fact]
     public void AStandingCleanPurityIsNotReliable()
     {
-        Assert.True(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5001 }, 0.7, 0.7));
-        Assert.False(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5 }, 0.7, 0.7));
-        Assert.False(PaintersMovement.IsReliable(new[] { 0.58, 0.58 + 5e-14, 0.58 }, 0.7, 0.7));
+        Assert.True(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5001 }, 1.014, 1.007, 0.02));
+        Assert.False(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5 }, 1.014, 1.007, 0.02));
+        Assert.False(PaintersMovement.IsReliable(new[] { 0.58, 0.58 + 5e-14, 0.58 }, 1.014, 1.007, 0.02));
     }
 
     [Fact]

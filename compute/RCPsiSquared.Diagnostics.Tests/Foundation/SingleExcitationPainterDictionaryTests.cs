@@ -370,13 +370,15 @@ public class SingleExcitationPainterDictionaryTests
         Assert.True(Math.Abs(worst - expected) < 5e-5, $"N={n}: {worst:F5}");
     }
 
-    /// <summary>At N = 6, γ = 0.05 and δJ = 0.2 the fit of some sites stops at the lower end of its range, α = 0.1, and
-    /// at δJ/2 close to it as well. Such an α stays while δJ is halved, and none of these sites is counted.</summary>
-    [Fact]
-    public void AnAlphaThatStaysAtTheEndOfItsRange_IsNotCounted_N6()
+    /// <summary>At N = 6 the fit of some sites stops at the lower end of its range, α = 0.1. At γ = 0.05 and δJ = 0.2 it
+    /// stops close to the end for δJ/2 as well; at γ = 1 and δJ = 0.1 the fit at δJ/2 gives 0.60, and the two f agree.
+    /// The end is where the search stops and not a reading: none of these sites is counted.</summary>
+    [Theory]
+    [InlineData(0.05, 0.2)]
+    [InlineData(1.0, 0.1)]
+    public void AnAlphaAtTheEndOfItsRange_IsNotCounted_N6(double gamma, double dJ)
     {
-        const double dJ = 0.2;
-        var d = new SingleExcitationPainterDictionary(6, deltaJ: dJ);
+        var d = new SingleExcitationPainterDictionary(6, gamma: gamma, deltaJ: dJ);
         var atEnd = (from b in Enumerable.Range(0, 5) from i in Enumerable.Range(0, 6)
                      where Math.Abs(1 + dJ * d.F[b][i] - 0.1) < 1e-3 select (b, i)).ToArray();
         Assert.NotEmpty(atEnd);

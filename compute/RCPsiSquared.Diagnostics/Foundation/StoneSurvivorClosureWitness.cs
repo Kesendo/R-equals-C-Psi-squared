@@ -166,8 +166,7 @@ public sealed class StoneSurvivorClosureWitness : IInspectable
         for (int i = 0; i < N; i++)
         {
             double f = (alpha[i] - 1.0) / DeltaJ;
-            double fGuard = (alphaGuard[i] - 1.0) / (DeltaJ / 2.0);
-            if (PaintersMovement.IsReliable(pA[i], f, fGuard)) { sumLn += Math.Log(Math.Max(alpha[i], 1e-30)); sumF += f; sumAbsF += Math.Abs(f); nrel++; }
+            if (PaintersMovement.IsReliable(pA[i], alpha[i], alphaGuard[i], DeltaJ)) { sumLn += Math.Log(Math.Max(alpha[i], 1e-30)); sumF += f; sumAbsF += Math.Abs(f); nrel++; }
         }
         double closure = nrel > 0 ? sumLn : double.NaN;
         double coh = sumAbsF > 0 ? Math.Abs(sumF) / sumAbsF : double.NaN;

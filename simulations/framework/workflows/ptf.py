@@ -263,8 +263,9 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
        (alpha_i - 1) proportional to delta_J, so f_i = (alpha_i - 1)/delta_J should be
        (a) of sane magnitude and (b) stable across two small delta_J. (c) alpha_i - 1 should
        shrink with delta_J: an alpha that stays passes (b) when guard_delta_J is half of
-       delta_J or closer to it. And (d) the clean purity has to move: where it stands still
-       every alpha fits alike. Sites that fail one of the tests (a featureless / plateaued
+       delta_J or closer to it. (d) The clean purity has to move: where it stands still
+       every alpha fits alike. And (e) both fits have to end inside the searched range: at an
+       end the best alpha may lie beyond it. Sites that fail one of the tests (a featureless / plateaued
        trajectory, e.g. one far from the defect, fits a confident but meaningless huge
        alpha at low RMSE; see the (a)-lesson in the_dial_at_many_body and PTF) are flagged
        unreliable and excluded from the closure Sigma ln(alpha).
@@ -290,9 +291,10 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
         'clock': {stopped, gap, tau, omega_mem, theta_mem_deg} - the global clock.
         'alphas': per-site alpha_i at delta_J.
         'f', 'f_guard': per-site f_i at delta_J and guard_delta_J.
-        'moving', 'sane', 'linear', 'standing', 'reliable': per-site booleans
-            (reliable = moving & sane & linear & not standing); a site is 'moving' iff its clean
-            purity is, and 'standing' iff alpha_i - 1 at guard_delta_J lies nearer to alpha_i - 1
+        'moving', 'inside', 'sane', 'linear', 'standing', 'reliable': per-site booleans
+            (reliable = moving & inside & sane & linear & not standing); a site is 'moving' iff
+            its clean purity is, 'inside' iff neither fit ends within 1e-3 of an end of the
+            searched range (0.1 to 10), and 'standing' iff alpha_i - 1 at guard_delta_J lies nearer to alpha_i - 1
             at delta_J than to guard_delta_J/delta_J of it and the two f differ by more than
             consistency_tol*f_floor.
         'sigma_log_alpha_reliable': Sigma ln(alpha) over reliable sites (nan if none).
@@ -314,12 +316,13 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
     f = (alphas - 1.0) / delta_J
     f_guard = (np.asarray(out_guard['alphas']) - 1.0) / guard_delta_J
     moving = np.ptp(out['P_A'], axis=1) > _STILL_TOL
+    inside = ~(out['on_boundary'] | out_guard['on_boundary'])
     sane = np.abs(f) <= f_max
     linear = np.abs(f - f_guard) <= consistency_tol * (np.abs(f_guard) + f_floor)
     shift, shift_guard = f * delta_J, f_guard * guard_delta_J          # alpha - 1 at the two defects
     standing = ((np.abs(shift_guard - shift) < np.abs(shift_guard - shift * guard_delta_J / delta_J))
                 & (np.abs(f - f_guard) > consistency_tol * f_floor))
-    reliable = moving & sane & linear & ~standing
+    reliable = moving & inside & sane & linear & ~standing
 
     log_a = np.log(np.clip(alphas, 1e-30, None))
     sigma_reliable = float(np.sum(log_a[reliable])) if reliable.any() else float('nan')
@@ -330,6 +333,7 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
         'f': f,
         'f_guard': f_guard,
         'moving': moving,
+        'inside': inside,
         'sane': sane,
         'linear': linear,
         'standing': standing,

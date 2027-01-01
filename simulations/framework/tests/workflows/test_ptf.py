@@ -245,15 +245,15 @@ def test_perspectives_panel_drops_a_site_that_stands_still():
 
 
 def test_perspectives_panel_drops_an_alpha_that_stays(monkeypatch):
-    """An α that stays at the end of its range for the whole defect and for half of it is not
-    a reading, though 'sane' and 'linear' pass it. Here the first site's α is set to 0.1 by
+    """An α that is the same for the whole defect and for half of it does not follow the
+    defect, though 'sane' and 'linear' can pass it. Here the first site's α is set to 0.2 by
     hand, and the second's to 1.02: that one stays as well, but within ¼ in f, and is kept."""
     workflow = importlib.import_module('framework.workflows.ptf')
     fit = workflow.ptf_alpha_fit
 
     def two_sites_stay(*args, **kwargs):
         out = fit(*args, **kwargs)
-        out['alphas'] = np.array([0.1, 1.02, *out['alphas'][2:]])
+        out['alphas'] = np.array([0.2, 1.02, *out['alphas'][2:]])
         return out
 
     monkeypatch.setattr(workflow, 'ptf_alpha_fit', two_sites_stay)
@@ -263,6 +263,19 @@ def test_perspectives_panel_drops_an_alpha_that_stays(monkeypatch):
     assert panel['moving'][0] and panel['sane'][0] and panel['linear'][0]
     assert panel['standing'].tolist() == [True, False, False]
     assert panel['reliable'].tolist()[:2] == [False, True]
+
+
+def test_perspectives_panel_drops_an_alpha_at_the_end_of_the_range():
+    """A fit that stops at an end of the searched range says where the search ended. With
+    γ = J and the end bond all but cut (δJ = −0.9), the first site's α is 0.1, and 0.64 for
+    half of the change. The two f agree, and only 'inside' tells."""
+    chain = fw.ChainSystem(N=3, gamma_0=1.0, J=1.0, H_type='xy')
+    panel = fw.perspectives_panel(chain, _bonding_mode_state(3), 0,
+                                  delta_J=-0.9, guard_delta_J=-0.45)
+    assert abs(panel['alphas'][0] - 0.1) < 1e-3
+    assert panel['moving'][0] and panel['sane'][0] and panel['linear'][0] and not panel['standing'][0]
+    assert panel['inside'].tolist() == [False, True, True]
+    assert not panel['reliable'][0]
 
 
 def test_perspectives_panel_reads_a_weak_probe_as_a_strong_one():
