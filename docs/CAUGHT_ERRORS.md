@@ -9212,3 +9212,14 @@ The objects are the pages on chains made uneven (F91 to F93, F100, F101), the ch
 - **Left open.** An α at the end of the search range is still counted when the fit at δJ/2 does not end there: ψ₁, N = 6, γ = J, δJ = 0.1, second bond, second site gives 0.1 and 0.60. Two scripts carry the old rule as a copy, `simulations/stone_mine.py` and `simulations/stone_seam.py`; where they run the new one gives the same flags.
 - **Shapes.** New: 704, the symptom tested in the cause's place.
 - **Anchor:** `PtfMovementTests`, `StoneSurvivorClosureWitnessTests`, `simulations/framework/tests/workflows/test_ptf.py`. Landed in bba743a9.
+
+## 2027-01-01, the end of a search counted as a reading, in the check that sorts readings
+
+- **The object.** The same check of the painters, `PaintersMovement.IsReliable` and `perspectives_panel`: what the entry above left open.
+- **What was wrong.** α is searched between 0.1 and 10, and a fit that stopped at an end was counted when the fit at δJ/2 did not stop there. ψ₁, N = 6, γ = J, δJ = 0.1, second bond, second site: 0.1 and 0.60, the two f agree. There the clean purity rises and the changed one falls; no stretching turns a curve round, and the search stops at the slowest clock it has. Such a site is refused now. Of 6408 cells (ψ₁, N = 3 to 10, γ = 0.05, 0.2 and 1, |δJ| from 0.02 to 0.2) 21 fall out, all at |δJ| ≥ 0.1. At a smaller change |f| ≤ 10 had refused them already.
+- **In the repair.** "Chains of six sites do this at γ = J" stood in a test that starts with the vacuum, where at δJ up to 0.2 they do not; it is so for ψ₁ alone. The test had set the α by hand; it now takes a case the real fit gives, three sites with the end bond all but cut.
+- **Found beside it.** Two comments in `Symphony.cs` gave the painters' natural spline as the one behind scipy's `interp1d(kind='cubic')`. That one is not-a-knot, and the two curves differ near the ends of the grid.
+- **What the other new question costs.** Since bba743a9 a clean purity that moves by 1e-10 or less is taken to stand still. A probe of polarization 1e-5, or γ = 10·J at N = 11, moves sites by less than that, and they are refused though they have a good α.
+- **How caught.** The case by both readers of the round above; the sentence and the real case by one reader of this change, with a rebuild of the painters and a run of the real panel.
+- **Shapes.** Known: 698, the end of a search read as the size of an effect.
+- **Anchor:** `PtfMovementTests`, `SingleExcitationPainterDictionaryTests`, `simulations/framework/tests/workflows/test_ptf.py`. Landed in b9147a68.
